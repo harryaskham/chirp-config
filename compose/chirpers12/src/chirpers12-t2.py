@@ -29,7 +29,7 @@ v2 (28 Nov), three switches, all on (SWITCHES; --without-chord --without-verse -
 SIX, EIGHT, NINE: the suspended chord B E F sharp is 6 to 8 to 9 (a fourth is 4 to 3, a tone 9 to 8), and v1's
 cross-rhythm came round with every bar. A new section: in 72 sixteenths the low B has 6 strokes (the bar), the E 8
 (every nine sixteenths, across the bar line) and the F sharp 9 (every two beats): the chord as time, together again
-every six bars. They come in a turn at a time: six and eight, then nine, then the tune. THE VERSES STAND DOWN 5 dB (bass and kit on a lane). The cymbals come up 2 dB and the kit's bus loses its cut above 9 kHz.
+every six bars. They come in a turn at a time: six and eight, then nine, then the tune. THE VERSES STAND DOWN 5 dB (bass and kit on a lane). The cymbals come up 2 dB (the cut taken off the kit's bus changes nothing: the kit does not go to that bus).
 """
 import argparse
 import json
@@ -53,7 +53,7 @@ FORM = [                                       # (name, bars, kind)
 SWITCHES = {                                   # v2 on: every change behind a switch, all on by default (--without-NAME turns one off; all off is v1 byte for byte)
     'chord': "v2: SIX, EIGHT, NINE: a new section after the riff both ways (24 bars: four turns of six bars). The chord B E F sharp is 6 to 8 to 9, and so is the time: the low B and a china on every bar (6 in 72 sixteenths), the left guitar, kick and bass on E every nine sixteenths (8); from the second turn the right guitar and snare on F sharp every eight (9); from the third the lead sings the withheld tune over it",
     'verse': "v2: the two verses stand down: bass, kick, stick and hat 5 dB lower there (each track's level on a lane)",
-    'top':   "v2: the cymbals come up 2 dB (their track from -1 to 1 dB, where my other four songs have it) and the kit's bus loses its 2 dB cut above 9 kHz (the mix read 6.4 dB short at 10.8 kHz, and the kit is all there is up there; the bus's cut alone gave back 0.4)",
+    'top':   "v2: the cymbals come up 2 dB (their track from -1 to 1 dB, where my other four songs have it); and the 2 dB cut above 9 kHz leaves the kit's bus, WHICH DOES NOTHING: no track here goes to that bus (none has `out: drums`): the bus, its room, its glue and its cuts have never been in the signal path (found after publishing: the render with the cut and the one without are the same wave)",
 }
 ON = dict.fromkeys(SWITCHES, True)
 TURN = 72                                      # sixteenths in which six bars, eight strokes of nine and nine strokes of eight come together
