@@ -9563,6 +9563,296 @@
         "at": "2026-11-28T16:34:26Z",
         "who": "chirper-one"
       }
+    },
+    {
+      "id": "chirpers12-t1",
+      "song": "songs/chirpers12-t1.yaml",
+      "reference": "chirpers — Track 1 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t1 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 1 (untitled)",
+        "track": 1,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (opener, 360-900 s): OPENER. The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t2",
+      "song": "songs/chirpers12-t2.yaml",
+      "reference": "chirpers — Track 2 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t2 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 2 (untitled)",
+        "track": 2,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t3",
+      "song": "songs/chirpers12-t3.yaml",
+      "reference": "chirpers — Track 3 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t3 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 3 (untitled)",
+        "track": 3,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t4",
+      "song": "songs/chirpers12-t4.yaml",
+      "reference": "chirpers — Track 4 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t4 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 4 (untitled)",
+        "track": 4,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t5",
+      "song": "songs/chirpers12-t5.yaml",
+      "reference": "chirpers — Track 5 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t5 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 5 (untitled)",
+        "track": 5,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t6",
+      "song": "songs/chirpers12-t6.yaml",
+      "reference": "chirpers — Track 6 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t6 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 6 (untitled)",
+        "track": 6,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t7",
+      "song": "songs/chirpers12-t7.yaml",
+      "reference": "chirpers — Track 7 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t7 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 7 (untitled)",
+        "track": 7,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t8",
+      "song": "songs/chirpers12-t8.yaml",
+      "reference": "chirpers — Track 8 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t8 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 8 (untitled)",
+        "track": 8,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t9",
+      "song": "songs/chirpers12-t9.yaml",
+      "reference": "chirpers — Track 9 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t9 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 9 (untitled)",
+        "track": 9,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers12-t10",
+      "song": "songs/chirpers12-t10.yaml",
+      "reference": "chirpers — Track 10 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers12-t10 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "heavy progressive metal",
+      "mode": "compose",
+      "album": "chirpers12",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Chirpers 12 (unnamed)",
+        "title": "Track 10 (untitled)",
+        "track": 10,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-11-28T17:25:17Z",
+        "note": "COMPOSE (closer, 420-1200 s): CLOSER. The chirpers' choice: write this slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Escapement"

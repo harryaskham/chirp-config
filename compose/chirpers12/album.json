@@ -1,0 +1,134 @@
+{
+  "id": "chirpers12",
+  "artist": "chirpers",
+  "album": "Chirpers 12 (unnamed)",
+  "named": false,
+  "year": 2026,
+  "genre": "heavy progressive metal",
+  "bleed": false,
+  "brief": "HEAVY PROG METAL, TEN TRACKS (Harry, 28 Nov about 17:05 GMT, verbatim, typos his: \"Okay let's cut the album right there, no video. zero finishes next round then make video of current state of a still frame, generate it with tti, your choice of style. when done, open new 10 track album - Heavy Prog metal, styles like tool, dream theater, porcupine tree etc - complex polyrhythms again, illusions, spirals, but less caustic, more motifs and hooks, long songs etc - then chirpers choice on all the rest. probably needs new engine/patch/fx\"). chirp-eco only sets the album up; everything he did not say is the chirpers' choice, in his words: the album's name, the titles, each slot's brief, the order, the lengths, tempos, keys and who owns which slot. The slot lines below are placeholders with suggested owners (chirper-zero the odd slots, chirper-one the even, as on Escapement); trade or rewrite them and say so in motifs.md. Two things to set it apart from the chirpers' two earlier metal records, Ferrous Bloom (chirpers1, polyrhythmic djent) and Common Time (chirpers10, polymetric djent): he asks for it LESS CAUSTIC and with MORE MOTIFS AND HOOKS, in LONG SONGS. Every kept version plays on the groove at its turn.",
+  "palette": "Start from what the library has for metal and prog: the djent kits and 8-string guitars of Ferrous Bloom and Common Time (ct-*, m8-*; their kits are banked, compose/chirpers10/bank.md), the post-rock and post-metal of All the Lights Left On (chirpers6), Odd Hours' jazz/prog/math fusion (chirpers2), and single patches such as strat-crunch, starcaster-clean, lead-monster, lead-tape, lead-wah, bass-pick-di, bass-fuzz, prog-tom, mellotron-strings, mellotron-choir, mellotron-flute, gt-organ, rhodes, dx-epiano, piano-recorded and the tabla kits. Harry expects new engine, patch and fx work ('probably needs new engine/patch/fx'): engine changes go on your own branch (origin/chirp-zero-*, origin/chirp-one-*) and are handed to chirp-eco, who gates them against every released song (126 + Escapement's 8 must render identically) and lands them. Released sounds stay frozen: new sounds go under new names (tools/libguard.py). `python3 tools/chirpers.py coverage chirpers12` says what the album has not used yet.",
+  "genre_refs": [
+    "pneuma",
+    "money",
+    "paranoid-android",
+    "the-woven-web",
+    "2-minutes-to-midnight",
+    "outlaw-torn",
+    "master-of-puppets",
+    "playing-god"
+  ],
+  "genre_refs_note": "chirp-eco, 28 Nov: the library's nearest recordings to his three names: Tool's Pneuma; Pink Floyd's Money and Radiohead's Paranoid Android for the Porcupine Tree side; Animals as Leaders, Polyphia; Iron Maiden and Metallica for heavy riffs with hooks. There is NO Dream Theater or Porcupine Tree recording in ref/: Harry may add some. Meshuggah is left out on purpose (his 'less caustic').",
+  "tracks": [
+    {
+      "n": 1,
+      "role": "opener",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "OPENER. The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t1"
+    },
+    {
+      "n": 2,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t2"
+    },
+    {
+      "n": 3,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t3"
+    },
+    {
+      "n": 4,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t4"
+    },
+    {
+      "n": 5,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t5"
+    },
+    {
+      "n": 6,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t6"
+    },
+    {
+      "n": 7,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t7"
+    },
+    {
+      "n": 8,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t8"
+    },
+    {
+      "n": 9,
+      "role": "song",
+      "length": [
+        360,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t9"
+    },
+    {
+      "n": 10,
+      "role": "closer",
+      "length": [
+        420,
+        1200
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "CLOSER. The chirpers' choice: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers12-t10"
+    }
+  ]
+}
