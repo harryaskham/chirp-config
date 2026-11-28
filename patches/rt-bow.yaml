@@ -1,0 +1,25 @@
+{
+ "about": "Ring True: the bow (v29), the twelfth thing, the only one that is bowed: one low string under a bow. It sounds only while the bow moves: a sawtooth (the string catches and slips once a period), dark (little over 400 Hz), a fifth of a second to speak and to stop. Dry. BANKED by tools/patchbank.py (28 Nov 2026) from Ring True v29 (track bow): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "200ms",
+   "d": "1ms",
+   "r": "200ms"
+  },
+  "filters": [
+   {
+    "cutoff": 400
+   }
+  ],
+  "layers": [
+   {
+    "wave": "saw"
+   }
+  ]
+ }
+}

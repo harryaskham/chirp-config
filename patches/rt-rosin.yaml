@@ -1,0 +1,29 @@
+{
+ "about": "Ring True: the bow's rosin (v29): the bite of a new bow on the string: 80 ms of noise from 4 to 7.5 kHz. It has no note. BANKED by tools/patchbank.py (28 Nov 2026) from Ring True v29 (track rosin): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "vel_sens": 0.5
+ },
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "d": "80ms",
+   "r": "30ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 4000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 7500
+   }
+  ],
+  "layers": [
+   {
+    "type": "noise"
+   }
+  ]
+ }
+}
