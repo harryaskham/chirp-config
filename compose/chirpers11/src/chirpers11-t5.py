@@ -467,6 +467,14 @@ softer, by several dB. In bars 67 to 72 a small low pip on the second sixteenth 
 a bar of them alone; four bars in which every other one is 10 dB louder, so that each small
 one follows a loud one by a beat; a bar of them alone again. The small pips are all the same.
 It answers v13 (of two alike, the second sounds louder).
+
+v43 (28 Nov): A LOUD CLICK HIDES THE SMALL ONE BEFORE IT (C11T5_HIDE=0 takes it out: v42).
+Backward masking (Elliott 1962): a loud sound hides a small one that came before it, over
+about 20 ms. In bars 9 to 16, once a bar: a small high pip, and then a loud one of the same
+kind on the second sixteenth of the third beat. Bar 9: the small one alone. Bars 10 to 15:
+the small one 192, 96, 48, 24, 12 and 6 ms before the loud one. Bar 16: the loud one alone.
+The small pip is the same every time. Every note is written on a multiple of 32 samples,
+the engine's block: Standing Room v42 found a short click's level goes by its place in one.
 """
 import json
 import math
@@ -790,6 +798,22 @@ def para_tones(p):
             out.append((PARA_APART ** k, f, level))
     return out
 
+
+def hide_row():
+    """The first bar (from 0) of the row in which a loud click hides the small one before it, or None."""
+    sec = next((x for x in SECS if x[0] == HIDE_IN[0]), None)
+    return sec[1] + ROW * HIDE_IN[1] if HIDE and sec is not None and HIDE_IN[1] * ROW < sec[2] else None
+
+
+def hide_pips():
+    """(kind, bar of the row, beat of the row, blocks before the loud one or None) for every pip, each on a multiple of HIDE_BLOCK samples. Bar 0: the small one alone, at the first gap's place. Bars 1 to len(HIDE_GAPS): the small one HIDE_GAPS[bar - 1] blocks before the loud one. The last bar: the loud one alone."""
+    blk = HIDE_BLOCK * BPM / (60.0 * HIDE_SR); out = []
+    assert len(HIDE_GAPS) == ROW - 2 and abs(HIDE_AT / blk - round(HIDE_AT / blk)) < 1e-9 and abs(BEATS / blk - round(BEATS / blk)) < 1e-9
+    for bar in range(ROW):
+        at = bar * BEATS + HIDE_AT
+        if bar < ROW - 1: out.append(("small", bar, at - HIDE_GAPS[max(bar - 1, 0)] * blk, None if bar == 0 else HIDE_GAPS[bar - 1]))
+        if bar > 0: out.append(("loud", bar, at, None))
+    return out
 
 def dim_row():
     """The first bar (from 0) of the row in which a pip is softer after a loud one, or None."""
@@ -1500,6 +1524,18 @@ DIM_UP = 10.0                                          # dB the loud one is over
 DIM_TURN = {0: 3.3, 1: -0.6, 2: 1.1, 3: -0.7, 4: -0.9, 5: 3.6, 6: 0.2, 7: -0.7, 8: 2, 9: 0.9, 10: -1, 11: 3.1, 12: 0.6, 13: -1, 14: -1.2, 15: -0.8}   # dB a small pip is turned, by its number (from 0): the other way from what the master does in the 72 ms from its own instant, to the tenth of a dB, so that they are the same in the song (a PROBE before the first build: one held plain tone put into v41 across the row, less v41: -2.6 to +4.1 dB about its middle at the 16 small pips). THE FIRST BUILD, turned by the probe alone, had four of them (numbers 0, 5, 11 and 12, turned up 4.6, 5.4, 4.6 and 1.8 dB) 1.2 to 1.8 dB high on both seeds; these are the probe's turns less what that build read of each pip about the middle
 DIM_TURN_LOUD = {0: 3.6, 1: -0.7, 2: 0.1, 3: -1.1, 4: -0.7, 5: -0.8, 6: -1.3, 7: -0.5}   # the same for the loud ones, about the small pips' middle
 DIM_GAIN = os.environ.get("C11T5_DIM_GAIN", "-36.5dB")   # a small pip that is not turned; the faders are this (and DIM_UP for the loud ones) plus the highest turn. THE BENCH (the two alone at -20 and -10 dB): every small pip -29.02 dBFS in its band, the loud ones 10.00 dB over, both 329.75 Hz. The probe's lift in this row is 14.7 dB
+HIDE = os.environ.get("C11T5_HIDE", "1") != "0" and DIM   # v43: A LOUD CLICK HIDES THE SMALL ONE BEFORE IT (backward masking, Elliott 1962): the small pip is the same every time; the loud one comes sooner and sooner after it
+HIDE_IN = ("the wrong one", 1)                         # the section and its row (from 0): bars 9 to 16: the tick, the bass, the line and the fill, no drums. READ FIRST (v42, seed 0): in the octave about the pip the row reads -84.1 dBFS in the middle at instants near these
+HIDE_AT = 2.25                                         # the beat of the bar the loud one is on: the third beat's second sixteenth, where nothing else strikes
+HIDE_BLOCK = 32                                        # samples in the engine's block: every note here is written on a multiple of it (at 125 BPM a beat is 720 blocks)
+HIDE_SR = 48000
+HIDE_GAPS = (288, 144, 72, 36, 18, 9)                  # blocks from the small one to the loud one, bar by bar from the row's second bar: 192, 96, 48, 24, 12 and 6 ms. The first bar has the small one alone (at the first gap's place), the last the loud one alone
+HIDE_NOTE = "D8"                                       # 4699 Hz
+HIDE_LEN = 4                                           # ms the pip takes to die
+HIDE_UP = 18.0                                         # dB the loud one is over the small one
+HIDE_TURN = {0: 1.7, 1: 1.9, 2: -0.2, 3: -1, 4: -1.1, 5: -1.1, 6: -1.2}   # dB a small pip is turned, by bar of the row: the other way from what the master does at its own instant (a PROBE before the first build: one held plain tone put into v42 across the row, less v42; the lift in this row is 19.0 dB)
+HIDE_TURN_LOUD = {1: -1.3, 2: -1.2, 3: -1.2, 4: -1.2, 5: -1.2, 6: -1.3, 7: -1.3}   # the same for the loud ones
+HIDE_GAIN = os.environ.get("C11T5_HIDE_GAIN", "-40.5dB")   # a small pip that is not turned; the faders are this (and HIDE_UP for the loud ones) plus the highest turn. THE BENCH (the two tracks alone, no turns, the small one at -20 dB): the 7 small pips alike to the hundredth of a dB (-38.28 dBFS in their 5.5 ms), the loud ones +18.00, the gaps as written to the thousandth of a ms: on multiples of 32 samples nothing is left to turn but the master
 PARA = os.environ.get("C11T5_PARA", "1") != "0" and OCT    # v19: an octave up is a semitone down (Risset's paradox)
 PARA_IN = ("round the click", 0, 8)                       # the section, and the bars of it: its first row (the row before the answer's bells is left bare)
 PARA_APART = 2.1                                          # from each tone of the bell to the next: a little more than an octave (1284.5 cents)
@@ -2153,6 +2189,15 @@ def song():
         doc["tracks"].append({"name": "dim-loud", "patch": "ht-dim", "gain": f"{float(DIM_GAIN[:-2]) + DIM_UP + dm_topl:g}dB", "pan": 0.0, "notes": [{"at": round(dm0 + t, 6), "len": DIM_LEN, "pitch": DIM_NOTE, "vel": round(10 ** ((DIM_TURN_LOUD.get(i, 0.0) - dm_topl) / 40), 5)} for i, t in enumerate(dm_l)]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v42 the same pip is softer after a loud one (bars {dim_row() + DIM_FROM + 1} to {dim_row() + DIM_FROM + sum(DIM_BARS)}): {len(dm_s)} small pips all the same on the second sixteenth of a beat, and in the middle four bars {len(dm_l)} that are {DIM_UP:g} dB louder a beat before a small one. Generated by")
         assert "From v42" in doc["about"]
+    if hide_row() is not None:
+        hd_ = hide_pips(); hd0 = hide_row() * BEATS; hd_s = [x for x in hd_ if x[0] == "small"]; hd_l = [x for x in hd_ if x[0] == "loud"]; hd_ts = max(list(HIDE_TURN.values()) + [0.0]); hd_tl = max(list(HIDE_TURN_LOUD.values()) + [0.0])
+        assert len(hd_s) == len(hd_l) == ROW - 1 and all(0 < t < ROW * BEATS for k, b, t, g in hd_)
+        PATCHES["ht-hide"] = {"about": f"Hearing Things' pip for the loud click that hides the small one before it (chirper-zero, 28 Nov, v43): one plain tone that dies in {HIDE_LEN} ms. Its loudness goes as the square of the velocity.",
+                              "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.3ms", "d": f"{HIDE_LEN}ms", "s": 0, "r": "2ms"}}}
+        doc["tracks"].append({"name": "hide-small", "patch": "ht-hide", "gain": f"{float(HIDE_GAIN[:-2]) + hd_ts:g}dB", "pan": 0.0, "notes": [{"at": round(hd0 + t, 7), "len": 0.02, "pitch": HIDE_NOTE, "vel": round(10 ** ((HIDE_TURN.get(b, 0.0) - hd_ts) / 40), 5)} for k, b, t, g in hd_s]})
+        doc["tracks"].append({"name": "hide-loud", "patch": "ht-hide", "gain": f"{float(HIDE_GAIN[:-2]) + HIDE_UP + hd_tl:g}dB", "pan": 0.0, "notes": [{"at": round(hd0 + t, 7), "len": 0.02, "pitch": HIDE_NOTE, "vel": round(10 ** ((HIDE_TURN_LOUD.get(b, 0.0) - hd_tl) / 40), 5)} for k, b, t, g in hd_l]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v43 a loud click hides the small one before it (bars {hide_row() + 1} to {hide_row() + ROW}): the same small pip alone, then " + ", ".join(f"{g * HIDE_BLOCK * 1000 / HIDE_SR:g}" for g in HIDE_GAPS) + f" ms before a pip {HIDE_UP:g} dB louder, then the loud one alone. Generated by")
+        assert "From v43" in doc["about"]
     return doc
 
 
@@ -2169,6 +2214,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T5_SHOW"):
+        if hide_row() is not None:
+            hd_ = hide_pips(); hd_t = hide_row() * BEATS * 60 / BPM
+            print(f"a loud click hides the small one before it ({HIDE_GAIN}; the loud one {HIDE_UP:g} dB over), bars {hide_row() + 1}-{hide_row() + ROW} ({int(hd_t) // 60}:{hd_t % 60:04.1f}): a pip ({HIDE_NOTE}, {hz(HIDE_NOTE):.0f} Hz, {HIDE_LEN} ms), the loud one on beat {HIDE_AT:g} of the bar ; bar {hide_row() + 1}: the small one alone ; bars {hide_row() + 2}-{hide_row() + ROW - 1}: the small one " + " ".join(f"{g * HIDE_BLOCK * 1000 / HIDE_SR:g}" for g in HIDE_GAPS) + f" ms before the loud one ({' '.join(str(g) for g in HIDE_GAPS)} blocks of {HIDE_BLOCK} samples) ; bar {hide_row() + ROW}: the loud one alone ; the small ones at beats of their bars: " + " ".join(f"{t % BEATS:.4f}" for k, b, t, g in hd_ if k == "small") + (" ; turned (dB): " + " ".join(f"{b}:{v:+g}" for b, v in sorted(HIDE_TURN.items())) + " ; the loud ones: " + " ".join(f"{b}:{v:+g}" for b, v in sorted(HIDE_TURN_LOUD.items())) if HIDE_TURN or HIDE_TURN_LOUD else ""))
         if dim_row() is not None:
             dm_ = dim_pips(); dm_t = (dim_row() + DIM_FROM) * BEATS * 60 / BPM; dm_b = 60 / BPM * 1000
             print(f"after a loud one, the same pip is softer ({DIM_GAIN}; the loud ones {DIM_UP:g} dB over), bars {dim_row() + DIM_FROM + 1}-{dim_row() + DIM_FROM + sum(DIM_BARS)} ({int(dm_t) // 60}:{dm_t % 60:04.1f}): a plain pip ({DIM_NOTE}, {hz(DIM_NOTE):.1f} Hz, {DIM_LEN * dm_b:.0f} ms and 20 to go) on beat {DIM_PLACE:g} of every beat ; bar {dim_row() + DIM_FROM + 1}: {BEATS * DIM_BARS[0]} small ones ; bars {dim_row() + DIM_FROM + DIM_BARS[0] + 1}-{dim_row() + DIM_FROM + DIM_BARS[0] + DIM_BARS[1]}: a loud one on beats 0 and 2, a small one on beats 1 and 3, {dm_b:.0f} ms after it ; bar {dim_row() + DIM_FROM + sum(DIM_BARS)}: {BEATS * DIM_BARS[2]} small ones ; {sum(1 for k, t in dm_ if k == 'small')} small, {sum(1 for k, t in dm_ if k == 'loud')} loud ; the small ones are all the same" + (" ; turned so in the song's master (dB, by number): " + " ".join(f"{k}:{v:+g}" for k, v in sorted(DIM_TURN.items())) + " ; the loud ones: " + " ".join(f"{k}:{v:+g}" for k, v in sorted(DIM_TURN_LOUD.items())) if DIM_TURN else ""))
