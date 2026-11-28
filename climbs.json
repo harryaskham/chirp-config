@@ -9797,7 +9797,7 @@
     {
       "id": "chirpers12-t7",
       "song": "songs/chirpers12-t7.yaml",
-      "reference": "chirpers — Track 7 (untitled)",
+      "reference": "chirpers — Seven to Five",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t7 OUT.wav",
@@ -9813,7 +9813,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Open Fifth",
-        "title": "Track 7 (untitled)",
+        "title": "Seven to Five",
         "track": 7,
         "year": 2026
       },
