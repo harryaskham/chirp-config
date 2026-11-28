@@ -9271,7 +9271,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 43,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9292,7 +9292,8 @@
       "last": {
         "at": "2026-11-28T16:31:40Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t2",
@@ -9309,7 +9310,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 32,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9330,7 +9331,8 @@
       "last": {
         "at": "2026-11-28T15:32:13Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t3",
@@ -9347,7 +9349,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 41,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9374,7 +9376,8 @@
           "who": "chirper-zero",
           "at": "2026-11-28T17:08:37Z"
         }
-      ]
+      ],
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t4",
@@ -9391,7 +9394,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 31,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9412,7 +9415,8 @@
       "last": {
         "at": "2026-11-28T16:02:02Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t5",
@@ -9428,7 +9432,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 43,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9449,7 +9453,8 @@
       "last": {
         "at": "2026-11-28T16:47:04Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t6",
@@ -9466,7 +9471,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 31,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9487,7 +9492,8 @@
       "last": {
         "at": "2026-11-28T17:04:04Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t7",
@@ -9503,7 +9509,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 41,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9524,7 +9530,8 @@
       "last": {
         "at": "2026-11-28T17:02:16Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers11-t8",
@@ -9541,7 +9548,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 31,
       "priority": 1.0,
       "genre": "clicky minimal techno",
@@ -9562,7 +9569,8 @@
       "last": {
         "at": "2026-11-28T16:34:26Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t1",
@@ -9855,5 +9863,5 @@
       }
     }
   ],
-  "focus": "Escapement"
+  "focus": "Chirpers 12 (unnamed)"
 }
