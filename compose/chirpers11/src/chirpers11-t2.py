@@ -514,6 +514,23 @@ v27 (28 Nov): THE ELEVEN HAS A BIG BROTHER, AND IT IS A BEAT AHEAD. Three switch
   GREETS  where its bar is also a bar of another big brother (bars 139 and 205 the three's, bar 161 the
           five's) it is heard in the hall as their meetings are.
 
+v29 (28 Nov): THE PRIME AFTER, AND THE ONE BEAT ON WHICH THE TWO NEW PRIMES MEET. Three switches (`--without-thirteen`,
+`-multiplied`, `-given`; all three off is v28 byte for byte).
+  THIRTEEN    page 7 brought the next prime, a voice every 11 beats (v26). The last page brings the one after: a
+              voice every 13 beats from the page's head (`lc-thirteen`: the eleven's wooden bar tuned to the
+              THIRTEENTH harmonic of the drum's G, 637 Hz, 41 cents over E flat 5: another note the scale does
+              not have), its echo every 13 sixteenths between, on the other side from the eleven. Nine strokes.
+              The page is 105 beats: 8 thirteens and 1 over; the eleven's two pages are 210: 19 elevens and 1
+              over. So the eleven and the thirteen, which share no beat anywhere else, are struck TOGETHER ONCE:
+              on the last beat before home (209 = 11 x 19; 104 = 13 x 8).
+  MULTIPLIED  and on that beat the two are multiplied as they sound (`lc-product`: ring modulation, as the till
+              does in Small Change): the eleventh and thirteenth harmonics melt into their difference and
+              their sum: 13 - 11 = 2 and 13 + 11 = 24 times the drum's G: G2, the octave of home's own note,
+              and a D four octaves and a fifth up (kept about 12 dB under by a low-pass). The two notes the scale does not have make, between them,
+              the note the song comes home on, one beat early.
+  GIVEN       the drum gives that beat to them (it gave beats to the three and the five on page 4): the one
+              beat of the last page with no bass drum, so that the G that is heard there is theirs.
+
 v28 (28 Nov): THE THREE ARE ONE CLICK AT THE THIRD SIZE. Three switches on (`--without-grand`, `-lent`, `-counted`;
 all three off is v27 byte for byte) and one written and off (`--with-tolled`).
   GRAND    the three are one click twice already: on page 2, where every stroke of any of them is struck by all
@@ -537,7 +554,7 @@ all three off is v27 byte for byte) and one written and off (`--with-tolled`).
 """
 import argparse
 import json
-from math import lcm, log10
+from math import lcm, log10, log2
 from pathlib import Path
 
 BPM = 126
@@ -559,7 +576,10 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t2.yaml'
 ON = {'place': True, 'near': True, 'door': True, 'memory': True, 'roots': True, 'break': True,
       'rundown': True, 'windup': True, 'through': True, 'seven': True, 'swing': True, 'line': True, 'rest': True, 'wide': True,
       'away': True, 'home': True, 'slow': True, 'push': True, 'low': True,
-      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False}
+      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True}
+THIRTEEN = {'patch': 'lc-thirteen', 'gain': '-10dB', 'pan': 0.3, 'room': '-12dB', 'page': 7, 'beats': 13, 'note': 'G4', 'ratio': (13, 8), 'vel': 0.9, 'len': 1.0,
+            'echo': (-6, -10, -14), 'echo_vel': 0.6, 'echo_len': 0.5, 'trim': {0: 4.3, 26: 0.8, 52: -0.8, 65: 4.3, 78: 1.0}}   # v29: the thirteen: as ELEVEN: its patch, fader, place (the other side), room send; the page it begins on (from 0); its cycle (beats; its echo's is that many sixteenths); the note it is written on and the ratio its bar is tuned by; touch and length of a stroke; dB, touch and length of its three echoes; dB on each stroke by its beat from the page's head, SET FROM A FINISHED BUILD as the eleven's were (at one level the strokes came out -28.2 to -23.5 dBFS from 590 to 690 Hz, the build less v28; the eleven's on this page read -25.3 to -23.4 in its own band)
+MULTIPLIED = {'patch': 'lc-product', 'gain': '-30dB', 'lp': 700, 'note': 'G1', 'of': (11, 13), 'len': 1.0, 'vel': 0.8, 'melt': 0.5, 'hands': 0.3}   # v29 (fader and low-pass from build 1, which had -22 dB and none: its two tones were 9 dB over a stroke of the eleven, and the difference, -19 dBFS, 3 dB over home's own first beat from 85 to 112 Hz; the sum is as strong as the difference and an ear hears 1176 Hz far better than 98: the low-pass keeps it about 12 dB under): the product of the eleven and the thirteen on the beat they meet: its patch, fader and low-pass (Hz; 12 dB an octave over it); the note its two tones are harmonics of, and which; beats it sounds; touch; the share of its length over which the two melt into their difference and sum; how far to each side the two begin
 GRAND = {'bars': (70, 105), 'db': -3, 'trim': {}}   # v28: the bars of the half (from 0, to, not included) in which the big brothers are one click; LENT: dB on a stroke lent to a bar line not its own; dB by (cycle, bar from 1)
 COUNTED = {'db': -6, 'vel': 0.9}   # v28: the big eleven's own count on page 6, every ELEVEN['beats'] beats after its first stroke: dB under its strokes, touch
 BIG = {'vel': 0.9, 'len': 6, 'from': 15, 'hall': '-6dB', 'cycles': {
@@ -891,6 +911,44 @@ def eleven_notes():
         if who and ON['meets']:
             met.append({'at': s / BEAT, 'len': ELEVEN['len'], 'pitch': moved11(note, ELEVEN['up']), 'vel': ELEVEN['vel'], 'gain': f"{ELEVEN['met'] + trim:g}dB"})
     return out, met, tell
+
+
+def thirteen_patch():
+    """v29 THIRTEEN: the eleven's bar tuned 13/8 over its written note."""
+    hz = 440 * 2 ** ((31 - 69) / 12) * THIRTEEN['ratio'][0]    # G1 (MIDI 31) times thirteen
+    return {'about': f"Least Common: the thirteen (v29). The eleven's low wooden bar (a quarter of a second long, hollow), written on G4 and tuned {THIRTEEN['ratio'][0]}/{THIRTEEN['ratio'][1]} over it: the thirteenth harmonic of the drum's G1, {hz:.0f} Hz, {1200 * log2(hz / (440 * 2 ** ((75 - 69) / 12))):.0f} cents over E flat 5: another note the scale does not have.",
+            'synth': {'layers': [{'type': 'modal', 'modes': 'bar', 'decay': '260ms', 'bright': 0.35, 'strike': 0.5, 'ratio': round(THIRTEEN['ratio'][0] / THIRTEEN['ratio'][1], 6)}],
+                      'amp': {'a': '0.3ms', 'd': '450ms', 's': 0, 'r': '120ms'}}, 'play': {'event_stable': True, 'vel_sens': 0.5}}
+
+
+def thirteen_notes():
+    """v29 THIRTEEN: (the thirteen's notes, the beats of its strokes from its page's head): a stroke every THIRTEEN['beats'] beats from its page's head to home, three echoes between (every that many sixteenths)."""
+    head, out, tell = THIRTEEN['page'] * PAGE, [], []
+    for k in range((TOTAL - head) // THIRTEEN['beats'] + 1):
+        s, j = head + k * THIRTEEN['beats'], k % BEAT           # sixteenths; 0: a stroke, 1 to 3: its echoes
+        if s >= TOTAL:
+            continue
+        if j:
+            out.append({'at': s / BEAT, 'len': THIRTEEN['echo_len'], 'pitch': THIRTEEN['note'], 'vel': THIRTEEN['echo_vel'], 'gain': f"{THIRTEEN['echo'][j - 1]:g}dB"})
+            continue
+        b = (s - head) // BEAT
+        trim = THIRTEEN['trim'].get(b, 0)
+        out.append({'at': s / BEAT, 'len': THIRTEEN['len'], 'pitch': THIRTEEN['note'], 'vel': THIRTEEN['vel'], **({'gain': f'{trim:g}dB'} if trim else {})})
+        tell.append(b)
+    return out, tell
+
+
+def product_patch():
+    """v29 MULTIPLIED: two plain tones at the eleventh and thirteenth harmonics of the note, each ring-modulated by a silent copy of the other, the blend rising from 0 to 1 over MULTIPLIED['melt'] of the note: they melt into the difference and the sum (Small Change's sc-product, with these two numbers)."""
+    x, y = MULTIPLIED['of']
+    mix = {'value': 0, 'mod': [{'src': 'env.mul', 'amount': 1}]}
+    tone = lambda r, pan, src: {'type': 'osc', 'wave': 'sine', 'ratio': r, 'phase': 0, 'pan': pan, 'ringmod': {'from': src, 'mix': mix}}
+    mute = lambda r: {'type': 'osc', 'wave': 'sine', 'ratio': r, 'phase': 0, 'level': '-140dB'}
+    return {'about': f"Least Common: the eleven and the thirteen multiplied (v29): two plain tones at {x} and {y} times the drum's G1, one from each side, each ring-modulated by the other over the first {MULTIPLIED['melt']:g} of the note: they melt into {y - x} and {x + y} times it (the product of two tones is their difference and their sum): G2 and D6; its track's low-pass at {MULTIPLIED['lp']} Hz leaves the difference the one to hear.",
+            'synth': {'layers': [mute(y), tone(x, -MULTIPLIED['hands'], '0'), mute(x), tone(y, MULTIPLIED['hands'], '2')],
+                      'env': {'mul': {'a': f"{MULTIPLIED['melt'] * MULTIPLIED['len'] * 60000 / BPM:.0f}ms", 'd': '1ms', 's': 1, 'r': '50ms'}},
+                      'amp': {'a': '4ms', 'd': '10ms', 's': 1, 'r': '40ms'}},
+            'play': {'event_stable': True, 'vel_sens': 0.3, 'gate': 1}}
 
 
 def elder_notes():
@@ -1403,6 +1461,24 @@ def song():
                                  (' (none while the three are one click)' if ON['large'] else '') +
                                  ('; where it falls with one of the three the meeting rings, an octave up in the hall: ' + ', '.join(f"{b} ({' and '.join(str(c) for c in who)})" for b, who in e_tell if who) if ON['meets'] else ''), head),
                                 (f"the eleven's last stroke: {(TOTAL - head) // BEAT - last} beat before home ({(TOTAL - head) // BEAT} beats is {((TOTAL - head) // BEAT) // ELEVEN['beats']} elevens and {((TOTAL - head) // BEAT) % ELEVEN['beats']} over); it is not struck at home: with the three it would next come home {lcm(SUPER, ELEVEN['beats'])} beats on", head + last * BEAT)], key=lambda m: m[1])
+    if ON['thirteen'] and ON['eleven']:                         # v29 THIRTEEN: the prime after, from the last page's head to a beat before home
+        t_notes, t_tell = thirteen_notes()
+        doc['patches'] = {**doc['patches'], THIRTEEN['patch']: thirteen_patch()}
+        doc['tracks'].append({'name': 'thirteen', 'patch': THIRTEEN['patch'], 'gain': THIRTEEN['gain'], 'pan': THIRTEEN['pan'], 'sends': {'room': THIRTEEN['room']}, 'notes': t_notes})
+        t_head = THIRTEEN['page'] * PAGE
+        both = sorted({t_head + b * BEAT for b in t_tell} & {round(q['at'] * BEAT) for q in e_notes if q['len'] == ELEVEN['len']})   # sixteenths where the eleven and the thirteen are both struck
+        t_hz = 440 * 2 ** ((31 - 69) / 12) * THIRTEEN['ratio'][0]
+        marks = sorted(marks + [(f"the prime after: a fifth voice every {THIRTEEN['beats']} beats ({THIRTEEN['patch']}, the thirteenth harmonic of the drum's G: {t_hz:.0f} Hz, {1200 * log2(t_hz / (440 * 2 ** ((75 - 69) / 12))):.0f} cents over Eb5), on the other side from the eleven, its echo every {THIRTEEN['beats']} sixteenths between: {len(t_tell)} strokes and {len(t_notes) - len(t_tell)} echoes, at beats {' '.join(str(b) for b in t_tell)} from here", t_head)] +
+                       [(f"the eleven and the thirteen are struck together, the only time: {(TOTAL - x) // BEAT} beat before home ({(TOTAL - t_head) // BEAT} beats is {((TOTAL - t_head) // BEAT) // THIRTEEN['beats']} thirteens and {((TOTAL - t_head) // BEAT) % THIRTEEN['beats']} over, as {(TOTAL - ELEVEN['page'] * PAGE) // BEAT} is {((TOTAL - ELEVEN['page'] * PAGE) // BEAT) // ELEVEN['beats']} elevens and {((TOTAL - ELEVEN['page'] * PAGE) // BEAT) % ELEVEN['beats']} over)" +
+                         (f"; there the two are multiplied as they sound ({MULTIPLIED['patch']}): for that beat the eleventh and thirteenth harmonics melt into their difference and their sum, {MULTIPLIED['of'][1] - MULTIPLIED['of'][0]} and {sum(MULTIPLIED['of'])} times the drum's G: G2, the octave of home's own note, and D6 (the sum kept under by a low-pass at {MULTIPLIED['lp']} Hz: the difference is the one to hear)" if ON['multiplied'] else '') +
+                         ('; the drum gives that beat to them' if ON['given'] and ON['multiplied'] else ''), x) for x in both], key=lambda m: m[1])
+        if ON['multiplied'] and both:
+            doc['patches'] = {**doc['patches'], MULTIPLIED['patch']: product_patch()}
+            doc['tracks'].append({'name': 'product', 'patch': MULTIPLIED['patch'], 'gain': MULTIPLIED['gain'], 'notes': [{'at': x / BEAT, 'len': MULTIPLIED['len'], 'pitch': MULTIPLIED['note'], 'vel': MULTIPLIED['vel']} for x in both], 'fx': [f"lp cutoff={MULTIPLIED['lp']}"]})
+            if ON['given']:                                     # v29 GIVEN: the drum gives that beat to the two
+                for t_k in doc['tracks']:
+                    if t_k['name'] == 'kick':
+                        t_k['notes'] = [q for q in t_k['notes'] if round(q['at'] * BEAT) not in both]
     if ON['elder'] and ON['eleven']:                            # v27 ELDER: the eleven's big brother, every 11 bars of the half
         b_notes, b_met, b_tell = elder_notes()
         doc['patches'] = {**doc['patches'], ELDER['patch']: elder_patch()}
@@ -1438,7 +1514,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k in ON:
-        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last three off is v27, the last six v26, the last nine v25, the last thirteen v24, the last fifteen v23, the last eighteen v22, the last twenty v21, the last twenty-four v20, the last twenty-seven v19, the last twenty-nine v18, the last thirty-one v17, the last thirty-two v16, the last thirty-three v15, the last thirty-five v14, the last thirty-six v13, the last thirty-eight v12, the last forty v11, the last forty-two v10, the last forty-five v9, the last forty-eight v8, the last fifty v7, the last fifty-three v6, the last fifty-four v5, the last fifty-seven v4, the last sixty-two v3, the last seventy v2, all seventy-six v1)")
+        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last three off is v28, the last six v27, the last nine v26, the last twelve v25, the last sixteen v24, the last eighteen v23, the last twenty-one v22, the last twenty-three v21, the last twenty-seven v20, the last thirty v19, the last thirty-two v18, the last thirty-four v17, the last thirty-five v16, the last thirty-six v15, the last thirty-eight v14, the last thirty-nine v13, the last forty-one v12, the last forty-three v11, the last forty-five v10, the last forty-eight v9, the last fifty-one v8, the last fifty-three v7, the last fifty-six v6, the last fifty-seven v5, the last sixty v4, the last sixty-five v3, the last seventy-three v2, all seventy-nine v1)")
     a = ap.parse_args()
     for k in ON:
         ON[k] = not getattr(a, f'without_{k}') if ON[k] else getattr(a, f'with_{k}')

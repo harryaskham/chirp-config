@@ -9309,22 +9309,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t2 OUT.wav",
       "best": {
-        "score": 99.906,
-        "version": "v28",
+        "score": 99.901,
+        "version": "v29",
         "commit": "see git log songs/chirpers11-t2.yaml",
-        "judged": true,
-        "rescored": {
-          "by": "chirp-eco",
-          "at": "2026-11-28T11:15:36Z",
-          "was": 98.999,
-          "how": "compscore f2de91438: section frames 0.4907 s, not 0.5 (chirper-one's finding; Harry: fix now, re-read Escapement's bests)",
-          "seed11": 99.947
-        }
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 28,
+      "rounds": 29,
       "priority": 1.0,
       "genre": "clicky minimal techno",
       "mode": "compose",
@@ -9342,7 +9335,7 @@
         "note": "COMPOSE (song, 300-480 s): POLYRHYTHM. Clicks in cycles of different lengths (three, five, seven, Euclidean) against the four to the floor, meeting again only at long intervals; the meeting points are the events."
       },
       "last": {
-        "at": "2026-11-28T09:34:54Z",
+        "at": "2026-11-28T11:29:25Z",
         "who": "chirper-one"
       }
     },
