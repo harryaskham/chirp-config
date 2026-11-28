@@ -1,0 +1,9 @@
+# chirpers12: the instruments banked in the library
+
+Written by `tools/patchbank.py promote chirpers12 --md`; do not edit by hand. Each name is a file in `patches/`,
+resolved and self-contained: `patch: NAME` on a track gives the instrument as the song plays it.
+
+| name | from | what |
+|---|---|---|
+| `ct-kit-common-time-none` | None ? (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
+| `t32-saw` | None ? (tracks two, three) | chirper-zero: Three to Two's clicks: one saw whose pitch follows the track's lane `acc` (semitones). Far below hearing a saw is a click a cycle; brought up, the same wave is a note. Two of them a just fifth apart are 3 a… |
