@@ -71,6 +71,25 @@ between the drum (47 Hz) and the bass's second harmonics (98 up). Three switches
          before the filter had moved a third of the way): the meetings' last word gets brighter as it gets
          quieter, a door opening on something leaving.
 
+v29 (28 Nov): THE CLOCK'S STRIKING TRAIN IS HEARD. Three switches (`--without-fly`, `-warned`, `-tires`; all
+three off is v28 byte for byte). The clock on the wall chimes the song's quarters and its hour, and until now
+its bells rang by themselves. A clock that chimes has a second train of wheels to do it, and what keeps that
+train from running away is a FLY: a small vane that spins in the air. It is the sound a chiming clock makes
+that is not a bell. And between its clicks this song has nothing at the top at all (7.5 to 15 kHz: the middle
+20 ms in a chime reads -82 to -86 dBFS; 14.8 kHz is 7.0 dB short against the album, 7.9 to 9.2 kHz 5 short).
+  FLY     the fly (`wd-fly`): a whirr of air from 7.5 to 15 kHz, fluttering as the vane turns (three times a
+          sixteenth: 24.8 a second). The train is let off ON THE BAR LINE each quarter begins on (bars 49, 97,
+          145, 193); the first hammer falls on the next whole second, as it did; the fly runs to half a
+          second after the last bell and is caught. On the clock's side (0.5 right), dry.
+  WARNED  the clock warns: five seconds before each first bell the train is let off and caught at once: a
+          third of a second of the fly, 3 dB under. (A real clock does it some minutes before the hour.)
+  TIRES   at the hour the striking train tires as the going train does: the fly's whirr falls 12 dB from the
+          bar line to its catch (a straight line in dB) and the vane slows to half its speed (24.8 turns a
+          second to 12.4). The late teeth of the last clicks are not covered. (The first build left the
+          slowing to the tremolo, thinking a rate written as a note value would follow the tempo map down:
+          it does not: it read 24.8 a second at both ends of the hour. So the hour's fly has a track of
+          its own, `fly-hour`, and its flutter is drawn on its fader, a turn at a time.)
+
 v28 (28 Nov): EVERYONE IS COUNTED IN, AND THE ELEVEN IS COUNTED BEFORE IT COMES. Three switches (`--without-entered`,
 `-counts`, `-laid`; all three off is v27 byte for byte).
   ENTERED  the notched stick counts the seven out as they leave (v25: bars 145 to 192, a row a bar). It was not
@@ -591,7 +610,7 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t8.yaml'
 # ---- v2: the switches and their numbers. Nothing above is changed by them.
 ON = {'catch': True, 'comp': True, 'hat': True, 'learnt': True, 'stop': True, 'tuck': True,
       'spent': True, 'held': True, 'taken': True, 'real': True, 'slip': True, 'sink': True,
-      'mid': True, 'body': True, 'open': True, 'sing': True, 'nudge': True, 'ease': True, 'strings': True, 'paid': True, 'knock': True, 'early': False, 'true': True, 'turn': True, 'tame': True, 'drop': True, 'part': True, 'answer': True, 'interest': True, 'chest': True, 'exchange': True, 'rate': True, 'given': True, 'grip': True, 'choke': True, 'lead': True, 'tell': True, 'whole': True, 'left': True, 'ajar': True, 'wall': True, 'cede': True, 'clocks': True, 'linger': True, 'fifth': True, 'stand': True, 'tuned': True, 'resolve': True, 'quarters': True, 'hour': True, 'hammer': True, 'one': True, 'sympathy': True, 'groove': True, 'surface': True, 'lift': True, 'leadin': True, 'reveal': True, 'inner': True, 'spiral': False, 'preecho': True, 'nearer': True, 'pallet': True, 'exit': True, 'rumble': True, 'rundown': True, 'limp': True, 'wow': True, 'waver': True, 'tally': True, 'back': True, 'full': True, 'eleven': True, 'lands': True, 'creeps': True, 'elder': True, 'told': True, 'apart': True, 'aired': False, 'entered': True, 'counts': True, 'laid': True}
+      'mid': True, 'body': True, 'open': True, 'sing': True, 'nudge': True, 'ease': True, 'strings': True, 'paid': True, 'knock': True, 'early': False, 'true': True, 'turn': True, 'tame': True, 'drop': True, 'part': True, 'answer': True, 'interest': True, 'chest': True, 'exchange': True, 'rate': True, 'given': True, 'grip': True, 'choke': True, 'lead': True, 'tell': True, 'whole': True, 'left': True, 'ajar': True, 'wall': True, 'cede': True, 'clocks': True, 'linger': True, 'fifth': True, 'stand': True, 'tuned': True, 'resolve': True, 'quarters': True, 'hour': True, 'hammer': True, 'one': True, 'sympathy': True, 'groove': True, 'surface': True, 'lift': True, 'leadin': True, 'reveal': True, 'inner': True, 'spiral': False, 'preecho': True, 'nearer': True, 'pallet': True, 'exit': True, 'rumble': True, 'rundown': True, 'limp': True, 'wow': True, 'waver': True, 'tally': True, 'back': True, 'full': True, 'eleven': True, 'lands': True, 'creeps': True, 'elder': True, 'told': True, 'apart': True, 'aired': False, 'entered': True, 'counts': True, 'laid': True, 'fly': True, 'warned': True, 'tires': True}
 ENTERED = {'db': 0, 'trim': {}}   # v28: the rows that count the seven in: dB on a row; dB by the bar (from 1)
 COUNTS = {'db': -7, 'trim': {393: 3, 415: 3}}   # v28: the big brother's own count before home: dB on a stroke (its told strokes are at -3, its strokes from home at 0); dB by beat (bar 99 beat 2 and bar 104 beat 4: at one level those two were 2.1 and 1.7 dB over the music in their band, where the other three were 4.5 to 4.8: the music has its D4 and C4 there)
 LAID = {'pitch': 'Bb5', 'vel': 0.8, 'db': 0}   # v28: the stick laid down: the note of its lowest notch, touch, dB
@@ -617,7 +636,7 @@ TALLY_PATCH = {'about': "Wind Down: the tally (v25): Ring True's ninth thing (rt
                'play': {'event_stable': True, 'vel_sens': 0.6}}
 RUNDOWN = {'lift': 0.04, 'limp': 2, 'gain': '-20dB', 'exit': '-10dB'}   # v24: seconds of lift time where the spring's speed has halved (it is this times one over the speed, less one); how many times as far the second pallet's tooth falls (LIMP); the two teeth's faders under the last ticks (v23's own, read in the row)
 WOW = {'off': 0.4, 'top': 0.25, 'chime': 'wd-chime-wow', 'hour': 'wd-hour-wow', 'held': 'wd-open-wow'}   # v24: mm the record's hole is off its centre; where in its turn the wow is at the joint (0.25: its top); the wowed bells' names
-PREECHO = {'at': {15: -30, 31: -30, 47: -30, 111: -30}, 'not': ('pallet-down', 'pallet-exit-down', 'chime-q1', 'chime-q2', 'chime-q3', 'chime-q4', 'rumble', 'pallet', 'pallet-exit', 'tick', 'clock-tick', 'clock-tock', 'chime', 'hour', 'groove', 'surface', 'lift', 'spiral')}   # v22: the caught bars (from 0) whose next bar is heard a turn early, and the dB under itself at which it is (the first build had all seven at -30: the scorer's cuts at bars 64, 80 and 96, the catches' own beginnings, read 0.20 0.18 0.20 before and 0.16 0.16 0.17 with it: two sections lost at its two highest settings, structure 100 to 95.3, the total 1.08 down); the tracks that do not print through (the click and the clocks keep their own time; the run-out is not music)
+PREECHO = {'at': {15: -30, 31: -30, 47: -30, 111: -30}, 'not': ('pallet-down', 'pallet-exit-down', 'chime-q1', 'chime-q2', 'chime-q3', 'chime-q4', 'rumble', 'pallet', 'pallet-exit', 'tick', 'clock-tick', 'clock-tock', 'chime', 'hour', 'groove', 'surface', 'lift', 'spiral', 'fly')}   # v22: the caught bars (from 0) whose next bar is heard a turn early, and the dB under itself at which it is (the first build had all seven at -30: the scorer's cuts at bars 64, 80 and 96, the catches' own beginnings, read 0.20 0.18 0.20 before and 0.16 0.16 0.17 with it: two sections lost at its two highest settings, structure 100 to 95.3, the total 1.08 down); the tracks that do not print through (the click and the clocks keep their own time; the run-out is not music)
 SURFACE = {'patch': 'wd-surface', 'gain': '-58dB', 'hp': 700, 'lp': 6000, 'pitch': 'D3', 'vel': 0.8}   # v20: the record's surface: its fader (benched), its band, the chip noise's note (its step rate: slow enough not to come round inside a turn)
 LIFT = {'patch': 'wd-lift', 'after': 0.5, 'rest': 1.0, 'pitch': 'D2', 'gain': '-22dB', 'vel': 0.8, 'ms': 90, 'speck': ('C2', 1.0, 3)}   # v20: the needle is lifted: seconds after the last joint; seconds of nothing after it; the thump's note, fader, touch and decay; the speck with it (the groove's patch: note, touch, dB)
 HAMMER = {'patch': 'wd-chime-struck', 'amount': 96, 'ms': 3}   # v19: the struck bell's name; the hammer's grain of noise: its envelope's amount over -80 dB (benched: see the docstring), and how long
@@ -631,6 +650,10 @@ RESOLVE = {'bars': 1, 'db': 0}            # v17: how many bars of home the bass'
 FIFTH = {'semis': -5}                     # v16: how far the bass's line moves for the second half of 'all gathered' (a fourth down: the fifth of the key, under the drum)
 LINGER = {'db': {'saw': 6, 'kick': 6}}  # v15: the things whose goodbye (LEFT's strokes) also goes to the hall, and dB on those strokes there beside the dry ones
 WALL = {'gain': '-20dB', 'pan': 0.5, 'hz': (3600, 3000), 'parts': ((0.014, 0.35), (0.008, 0.5), (0.0, 1.0)), 'after': 4}   # v14: the clock's fader and side (Give or Take's: -20 dB, 0.5); its two pallets, Hz; a tick's three sounds (seconds before the second, velocity); whole seconds it ticks on after the last stroke
+FLY = {'patch': 'wd-fly', 'gain': '-34dB', 'pan': WALL['pan'], 'rate': '1/48', 'depth': 0.6, 'after': 0.5, 'vel': 0.7, 'pitch': 'C6', 'warn': {'before': 5, 'len': 0.35, 'db': -3}, 'tires': 12, 'slow': 0.5, 'trim': {}}   # v29: the striking train's fly: its patch, fader, side (the clock's); its flutter (a turn of the vane, as a note value: a third of a sixteenth) and how deep (0.6: the level falls to 0.4, 8 dB); seconds it runs on after the last bell; touch; written note (it has none); WARNED: seconds before the first bell, seconds long, dB; TIRES: dB it falls by through the hour, and the share of its speed the vane has left at its catch; dB by quarter (1 to 4), and by ('warn', quarter)
+FLY_PATCH = {'about': "Wind Down: the fly of the clock's striking train (v29): a small vane spinning in the air, which keeps the train from running away while the bells are struck: the sound a chiming clock makes that is not a bell. Air from 7.5 to 15 kHz, 150 ms to gather speed, 120 ms to be caught. Its flutter is on its track (a tremolo three times a sixteenth).",
+             'synth': {'layers': [{'type': 'noise', 'color': 'white'}], 'filters': ['hp cutoff=7500', 'lp cutoff=15000'], 'amp': {'a': '150ms', 'd': '1ms', 's': 1, 'r': '120ms'}},
+             'play': {'event_stable': True, 'vel_sens': 0.3, 'gate': 1}}
 GONE = {'to': 4, 'db': -3}              # v13: the sixteenth of the bar after a thing has gone up to which its own figure is played once more; dB on those strokes
 AJAR = {'beats': 4, 'over': 0.25}       # v13: beats before the room comes at which its door is open; beats it takes to open (it was shut to open over eight)
 TELL = {'from': 12, 'db': -3}           # v12: the sixteenth of a caught bar from which the newcomer's own figure is played; dB on those strokes
@@ -924,6 +947,35 @@ def chimes():
     """v18: the clock's chime, as (quarter, second, degree): quarter q of the song begins at bar q * RUNS_DOWN / 4 (the fourth is the hour, where the spring runs down); its first note is on the first whole second after that bar line, then one every CHIME['apart'] seconds, a change every CHIME['change']."""
     return [(q, int(clock(q * RUNS_DOWN // 4)) + 1 + i * CHIME['change'] + j * CHIME['apart'], deg)
             for q in (1, 2, 3, 4) if ON['hour' if q == 4 else 'quarters'] for i, c in enumerate(CHIME['order'][q]) for j, deg in enumerate(CHIME['changes'][c])]
+
+
+def fly_notes():
+    """v29 FLY: the striking train's fly: for each quarter that chimes, one held note from the bar line the quarter begins on to FLY['after'] seconds after its last bell; WARNED: before it a short one, FLY['warn']['before'] seconds before its first bell."""
+    out = []
+    for q in sorted({k for k, _, _ in chimes()}):
+        secs = [x for k, x, _ in chimes() if k == q]
+        a, z = q * RUNS_DOWN // 4 * 4, beat_at(max(secs) + FLY['after'])
+        if ON['warned']:
+            w = min(secs) - FLY['warn']['before']
+            out.append({'at': round(beat_at(w), 5), 'len': round(beat_at(w + FLY['warn']['len']) - beat_at(w), 5), 'pitch': FLY['pitch'], 'vel': FLY['vel'], 'gain': f"{FLY['warn']['db'] + FLY['trim'].get(('warn', q), 0):g}dB"})
+        out.append({'at': a, 'len': round(z - a, 5), 'pitch': FLY['pitch'], 'vel': FLY['vel'], **({'gain': f"{FLY['trim'][q]:g}dB"} if q in FLY['trim'] else {})})
+    return out
+
+
+def fly_tires(note):
+    """v29 TIRES: the hour's fly on a fader lane of its own (the tremolo's rate does not follow the tempo map): the level falls FLY['tires'] dB in a straight line from the note's first second to its last, and the flutter is drawn a turn at a time: full at the head of each turn, down by the tremolo's depth at its middle; a turn takes 48th of a bar at the start and 1 / FLY['slow'] times as long at the end (the rate falls in a straight line)."""
+    t0, t1 = second_at(note['at']), second_at(note['at'] + note['len'])
+    deep, fast = -20 * log10(1 - FLY['depth']), BPM / 60 * 12
+    pts, t = [['0b', 0]], t0
+    while t < t1:
+        share = (t - t0) / (t1 - t0)
+        turn = 1 / (fast * (1 - (1 - FLY['slow']) * share))
+        for x, down in ((t, 0), (t + turn / 2, deep)):
+            if t0 <= x < t1:
+                pts.append([f'{round(beat_at(x), 4):g}b', round(-FLY['tires'] * (x - t0) / (t1 - t0) - down, 2)])
+        t += turn
+    assert all(float(x[0][:-1]) < float(y[0][:-1]) for x, y in zip(pts, pts[1:]))
+    return pts
 
 
 def chime_patch(ring=None, about=None):
@@ -1340,6 +1392,14 @@ def song():
             doc['patches'] = {**doc['patches'], bell: chime_patch()}
             doc['tracks'].append({'name': 'chime', 'patch': bell, 'gain': CHIME['gain'], 'pan': WALL['pan'], 'sends': {'hall': CHIME['hall']},
                                   'notes': [{'at': round(beat_at(sec), 5), 'len': 1.0, 'pitch': CHIME['bells'][deg], 'vel': CHIME['vel'], **({'gain': f"{CHIME['trim'][q]:g}dB"} if q in CHIME['trim'] else {})} for q, sec, deg in chimes()]})
+    if ON['fly'] and (ON['quarters'] or ON['hour']) and chimes():   # v29 FLY: the striking train's fly under every chime; WARNED: and before it; TIRES: it falls through the hour
+        f_notes = fly_notes()
+        f_hour = next((n for n in f_notes if n['at'] == RUNS_DOWN * 4), None)
+        f_tires = ON['tires'] and f_hour is not None
+        doc['patches'] = {**doc['patches'], FLY['patch']: FLY_PATCH}
+        doc['tracks'].append({'name': 'fly', 'patch': FLY['patch'], 'gain': FLY['gain'], 'pan': FLY['pan'], 'fx': [{'type': 'tremolo', 'depth': FLY['depth'], 'rate': FLY['rate']}], 'notes': [n for n in f_notes if not (f_tires and n is f_hour)]})
+        if f_tires:                                             # v29 TIRES: the hour's fly on a track of its own: its fall and its slowing flutter are drawn on its fader
+            doc['tracks'].append({'name': 'fly-hour', 'patch': FLY['patch'], 'gain': {'value': FLY['gain'], 'mod': [{'src': 'auto.vane', 'amount': 1}]}, 'auto': {'vane': {'points': fly_tires(f_hour), 'curve': 0}}, 'pan': FLY['pan'], 'notes': [f_hour]})
     if ON['one'] and ON['hour']:                                # v19 ONE: the clock strikes one, on the song's last stroke
         one_bell = chime_patch(ONE['ring'], f"Wind Down: the hour bell of the clock on the wall (v19). The chime's bell (six partials, no third{', struck by a hammer' if ON['hammer'] else ''}) an octave under the note its quarters end on, let ring {ONE['ring']}. It is struck once, on the song's last stroke: one o'clock.")
         one_name = WOW['hour'] if ON['wow'] else ONE['patch']    # v24 WOW: the hour bell on the record: another sound, another name
@@ -1483,7 +1543,7 @@ if __name__ == '__main__':
     for k in [k for k, on in ON.items() if not on]:
         ap.add_argument(f'--with-{k}', action='store_true', help=f'put in {k} (written, and off)')
     for k in [k for k, on in ON.items() if on]:
-        ap.add_argument(f'--without-{k}', action='store_true', help=f'leave out {k} (the last three off is v27, the last six v26, the last nine v25, the last twelve v24, the last sixteen v23, the last nineteen v22, the last twenty-one v21, the last twenty-four v20, the last twenty-seven v19, the last thirty v18, the last thirty-two v17, the last thirty-four v16, the last thirty-six v15, the last thirty-eight v14, the last forty v13, the last forty-two v12, the last forty-four v11, the last forty-seven v10, the last fifty v9, the last fifty-three v8, the last fifty-five v7, the last fifty-eight v6, the last sixty-one v5, the last sixty-four v4, the last sixty-seven v3, the last seventy-three v2, all seventy-nine v1)')
+        ap.add_argument(f'--without-{k}', action='store_true', help=f'leave out {k} (the last three off is v28, the last six v27, the last nine v26, the last twelve v25, the last fifteen v24, the last nineteen v23, the last twenty-two v22, the last twenty-four v21, the last twenty-seven v20, the last thirty v19, the last thirty-three v18, the last thirty-five v17, the last thirty-seven v16, the last thirty-nine v15, the last forty-one v14, the last forty-three v13, the last forty-five v12, the last forty-seven v11, the last fifty v10, the last fifty-three v9, the last fifty-six v8, the last fifty-eight v7, the last sixty-one v6, the last sixty-four v5, the last sixty-seven v4, the last seventy v3, the last seventy-six v2, all eighty-two v1)')
     a = ap.parse_args()
     for k in ON:
         ON[k] = getattr(a, f'with_{k}') if not ON[k] else not getattr(a, f'without_{k}')
@@ -1543,6 +1603,9 @@ if __name__ == '__main__':
                        ([(BARS, f"the record's surface is heard from the first joint on, the same hiss every turn" + (f", to {lifted():.1f} s" if lifted() else ''))] if ON['surface'] and ON['stop'] else []) +
                        ([(BARS, f"the needle is lifted at {lifted():.1f} s: a soft thump, and the surface is gone at once; {LIFT['rest']:g} s of nothing (Give or Take begins with a record being started)")] if lifted() else []) +
                        ([(BARS, "Ring True's strings hear the hour bell: the B flat 2 string is its note and the F2 string has its fifth: they ring with it")] if ON['sympathy'] and ON['one'] and ON['hour'] and ON['strings'] else []) +
+                       ([(RUNS_DOWN // 4, f"the clock's striking train is heard: its fly ({FLY['patch']}), a whirr of air from 7.5 to 15 kHz that flutters three times a sixteenth ({BPM / 60 * 12:.1f} a second), runs from the bar line each chime begins on (bars " + ' '.join(str(int(f_n['at'] // 4) + 1) for f_n in fly_notes() if f_n['at'] % 4 == 0 and f_n['len'] > 2) + f") to {FLY['after']:g} s after its last bell: " + ' '.join(f"{second_at(f_n['at'] + f_n['len']) - second_at(f_n['at']):.1f}" for f_n in fly_notes() if f_n['at'] % 4 == 0 and f_n['len'] > 2) + " s; on the clock's side, dry")] if ON['fly'] and (ON['quarters'] or ON['hour']) and chimes() else []) +
+                       ([(int(min(f_n['at'] for f_n in fly_notes()) // 4), f"the clock warns before it chimes: {FLY['warn']['before']} s before each first bell the train is let off and caught at once: {FLY['warn']['len']:g} s of the fly, {-FLY['warn']['db']} dB under: at " + ' '.join(f"{second_at(f_n['at']):.0f}" for f_n in fly_notes() if 'gain' in f_n and f_n['len'] < 2) + " s")] if ON['fly'] and ON['warned'] and (ON['quarters'] or ON['hour']) and chimes() else []) +
+                       ([(RUNS_DOWN, f"the striking train tires at the hour: the fly's whirr falls {FLY['tires']} dB from the bar line to its catch, and the vane slows from {BPM / 60 * 12:.1f} turns a second to {BPM / 60 * 12 * FLY['slow']:.1f} (its flutter drawn on its own fader: track fly-hour)")] if ON['fly'] and ON['tires'] and ON['hour'] else []) +
                        ([(RUNS_DOWN // 4, f"the clock's bells are struck: a hammer, {HAMMER['ms']} ms of noise on the front of every chime note")] if ON['hammer'] and (ON['quarters'] or ON['hour']) else []) +
                        ([(RUNS_DOWN, f"the clock on the wall: a tick at every whole second from {int(clock(RUNS_DOWN)) + 1} s to {int(clock(BARS)) + WALL['after']} s, {WALL['after']} of them after the last stroke")] if ON['wall'] and ON['stop'] else []) +
                        ([(b, 'the drum gives the one to whoever has just left') for b in range(BARS) if ON['left'] and any(tr != 'kick' for tr, _ in left(b))] if ON['cede'] else []) +
