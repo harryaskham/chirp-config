@@ -1,0 +1,17 @@
+{
+ "about": "Standing Room's keeper (chirper-zero, 28 Nov, v39): one plain tone, held, played 120 dB down into a chain of eqs so that the engine keeps the chain running after the knock that went into it has ended. It is not there to be heard. BANKED by tools/patchbank.py (28 Nov 2026) from Standing Room v39 (tracks said-keep-1, said-keep-2, said-keep-3, said-keep-4, said-keep-5, said-keep-6, said-keep-7): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "0s",
+   "r": "5ms"
+  },
+  "layers": [
+   {}
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "about": "Standing Room's knock to be said again (chirper-zero, 28 Nov, v39): a saw that dies in 30 ms, under 3 kHz. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Standing Room v39 (tracks said-0, said-1, said-2, said-3, said-4, said-5, said-6, said-7): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.5ms",
+   "d": "30ms",
+   "r": "5ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 3000
+   }
+  ],
+  "layers": [
+   {
+    "wave": "saw"
+   }
+  ]
+ }
+}

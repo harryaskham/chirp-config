@@ -1,0 +1,29 @@
+{
+ "about": "Give or Take's wooden stroke for five against seven (chirper-zero, 28 Nov, v39): a saw under 520 Hz that dies in 40 ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Give or Take v39 (tracks even-5, even-7): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.5ms",
+   "d": "40ms",
+   "r": "5ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 520
+   },
+   {
+    "cutoff": 520
+   }
+  ],
+  "layers": [
+   {
+    "wave": "saw"
+   }
+  ]
+ }
+}
