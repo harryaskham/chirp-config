@@ -478,6 +478,16 @@ already close in, a pip on each off-beat the song's click leaves free is the ste
 bar; the click is the fourth); its echo is the same pip a tone higher. The wall is reached on
 the bar line where the drum stops at the foot of the stairs.
 It is v16's ratio (the things that go by), heard from the thing itself.
+
+v42 (28 Nov): FOUR ON THE LEFT, FOUR ON THE RIGHT: THE EAR HEARS THEM CROSS THE ROOM
+(C11T3_HOP=0 takes it out: v41). Auditory saltation (Bremer, Pittenger, Warren and Jenkins
+1977): a quick run of clicks, the first half in one place and the second half in another, is
+heard as hops spaced evenly from the one to the other; it is strongest when the clicks are 10
+to 30 ms apart. Every sound in this song has been put where it is heard; these are in two
+places only. In bars 121 to 128, once a bar in the fourth beat, between the song's own
+strokes, eight clicks alike a sixty-fourth apart (29.8 ms). Bars 121 to 124: four far left, then four far right (the other
+way round in every second bar). Bars 125 to 128, to compare: the same eight truly stepping
+across, one in each of eight places.
 """
 import json
 import math
@@ -925,6 +935,18 @@ NINE_LAW = 10.0                                       # dB an echo is quieter fo
 NINE_TURN_STEP = {3.5: 4.0}                           # dB a step is turned, by its beat of the bar: what the master takes there, up to 4 (a PROBE before the first build: one held plain tone put into v39 across the row, less v39: -4.1 dB in the middle on beat 3.5; +1.7 and +1.5 on beats 1.5 and 2.5; -21.0 on the click's 0.5)
 NINE_TURN_ECHO = {1: 4.0, 6: 4.0, 8: 4.0, 9: 1.0, 12: 4.0, 13: 4.0, 16: 4.0, 19: 4.0, 20: 4.0, 21: 4.0}   # dB an echo is turned, by its number (from 0): the same probe at the echo's own instant (the three on a beat lose 9.8 to 10.4 dB there: they get 4)
 NINE_GAIN = os.environ.get("C11T3_NINE_GAIN", "-31dB")   # a step that is not turned, and the last echo (26.5 ms behind its step); the two faders are this plus the highest turn. THE BENCH (the two alone at -20 dB): every step -36.6 dBFS in its band in its loudest 20 ms; the first echo 17.7 dB under the last; from the wave the step is 1174.75 Hz and its echo 1321.50 Hz (203.8 cents). The probe's lift in this row is 18.6 dB
+HOP = os.environ.get("C11T3_HOP", "1") != "0" and NINE   # v42: FOUR ON THE LEFT, FOUR ON THE RIGHT: THE EAR HEARS THEM CROSS THE ROOM (auditory saltation, Bremer, Pittenger, Warren and Jenkins 1977): eight clicks alike a sixty-fourth apart, in two places only; then, to compare, the same eight truly stepping across
+HOP_IN = ("standing room", 1)                          # the section and its row (from 0): bars 121 to 128, which had the duct only. READ FIRST (v41, seed 0): in the click's band the row reads -57.0 dBFS in the middle at instants near these, the lowest of six rows read
+HOP_AT = 3 + 9 / 32                                    # the beat of the bar a run begins on: a hundred-and-twenty-eighth after the fourth beat's second sixteenth, so that every click stands 14.9 ms from the song's own strokes (which fall on the sixteenths). THE PROBE chose the beat: across a run there the master's gain moves 6.9 dB in the middle bar; in the third beat 10.9, in the first 19.7
+HOP_SR = 48000                                         # the engine's rate: every click is put on a whole sample. IT DID NOT MAKE THEM ALIKE: on the bench the 64 clicks read -0.36 to +0.80 dB about their middle before and -0.34 to +0.93 after THE LEVEL GOES BY WHERE IN A BLOCK OF 32 SAMPLES A CLICK BEGINS (clicks at the same place in a block read within 0.01 dB of each other); each is turned by what the bench read of it (HOP_TURN), and then all 64 read within 0.01 dB
+HOP_N = 8                                              # clicks in a run, and places across the room: half in the first place, half in the second
+HOP_EVERY = 1 / 16                                     # of a beat between clicks: a sixty-fourth, 29.8 ms (the illusion is strongest from 10 to 30 ms)
+HOP_FAR = 0.8                                          # the outermost pan: the far ear is at a fifth (14.0 dB down)
+HOP_TWO = 4                                            # bars of the row in two places only; the rest truly step across
+HOP_NOTE = "G8"                                        # 6272 Hz
+HOP_LEN = 4                                            # ms the click takes to die
+HOP_TURN = {(0, 0): 3.33, (0, 1): -1.2, (0, 2): -4.3, (0, 3): -3.91, (0, 4): 3.63, (0, 5): -1.36, (0, 6): -2.91, (0, 7): -4.61, (1, 0): 3.32, (1, 1): -0.96, (1, 2): -4.11, (1, 3): -4.33, (1, 4): 4.13, (1, 5): -1.74, (1, 6): -3.08, (1, 7): -4.22, (2, 0): 2.82, (2, 1): -1.11, (2, 2): -3.5, (2, 3): -4.71, (2, 4): 4.64, (2, 5): -1.01, (2, 6): -3.39, (2, 7): -4.03, (3, 0): 2.47, (3, 1): -1.44, (3, 2): -3.3, (3, 3): -4.32, (3, 4): 3.35, (3, 5): -0.83, (3, 6): -3.93, (3, 7): -4.12, (4, 0): 4.31, (4, 1): -1.23, (4, 2): -2.97, (4, 3): -3.6, (4, 4): 4.14, (4, 5): -0.27, (4, 6): -3.68, (4, 7): -4.34, (5, 0): 4.12, (5, 1): -2.16, (5, 2): -3.34, (5, 3): -3.85, (5, 4): 3.92, (5, 5): -0.44, (5, 6): -3.12, (5, 7): -4.76, (6, 0): 3.93, (6, 1): -1.39, (6, 2): -3.66, (6, 3): 1.65, (6, 4): 4.12, (6, 5): -0.21, (6, 6): -2.43, (6, 7): -5.04, (7, 0): 3.23, (7, 1): -1.17, (7, 2): -4.13, (7, 3): -3.1, (7, 4): 2.5, (7, 5): -1.68, (7, 6): -2.96, (7, 7): -4.64}   # dB a click is turned, by (bar of the row, number in the run): by what the bench read of it about the middle of the 64 (-0.93 to +0.34), and the other way from what the master does at its own instant (a PROBE before the first build: one held plain tone put into v41 across the row, less v41), less what the first build read of it about the middle of the 64 (the two seeds' mean)
+HOP_GAIN = os.environ.get("C11T3_HOP_GAIN", "-28dB")   # a click at the outermost pan that is not turned; the eight faders are this plus the highest turn. THE BENCH (alone at -20 dB): -40.95 dBFS, the two ears' powers added, in the click's band over 10 ms. The probe's lift in this row is 17.3 dB
 AIR_PAN = 0.4                                          # the other ear
 RAIL_VEL = 0.8
 SONIC_AT = tuple(int(x) for x in os.environ.get("C11T3_SONIC_AT", "90").split(","))    # the bar lines (bars from 0) on which it is nearest: two bars after the last of the three that went by
@@ -1254,6 +1276,28 @@ def whistle_heard(width, n, after):
 def whistle_pipes():
     """Every pipe the click stands in: (its note, metres across, the bar)."""
     return [(p, SOUND / (2 * hz(p)), b) for _, p, _, b0, b1 in pipes() for b in range(b0, b1)] if WHISTLE else []
+
+
+def hop_row():
+    """The first bar (from 0) of the row of the hops, or None."""
+    sec = next((x for x in SECS if x[0] == HOP_IN[0]), None)
+    return sec[1] + ROW * HOP_IN[1] if HOP and sec is not None and HOP_IN[1] * ROW < sec[2] else None
+
+
+def hop_pans():
+    """The HOP_N places across the room, left to right, evenly from -HOP_FAR to HOP_FAR."""
+    return [round(-HOP_FAR + 2 * HOP_FAR * k / (HOP_N - 1), 4) for k in range(HOP_N)]
+
+
+def hop_clicks():
+    """(bar of the row, number in the run, beat of the row, place 0 to HOP_N - 1, dB for the pan) for every click. In the first HOP_TWO bars the first half of a run is in one outermost place and the second half in the other; after them click k is in place k. Every second bar goes the other way. The engine's pan leaves the near ear as it is and takes the far ear to (1 - pan), so a click nearer the middle is louder by the far ear's power: 'dB for the pan' takes that off."""
+    out = []; pw = lambda p: 10 * math.log10((1 + (1 - abs(p)) ** 2) / (1 + (1 - HOP_FAR) ** 2))
+    for b in range(ROW):
+        for k in range(HOP_N):
+            place = (0 if k < HOP_N // 2 else HOP_N - 1) if b < HOP_TWO else k
+            place = HOP_N - 1 - place if b % 2 else place
+            out.append((b, k, b * BEATS + HOP_AT + k * HOP_EVERY, place, -pw(hop_pans()[place])))
+    return out
 
 
 def nine_row():
@@ -2371,6 +2415,15 @@ def song():
         doc["tracks"].append({"name": "pace-back", "patch": "sr-pace-back", "gain": ah_gain, "pan": 0.0, "notes": [{"at": round(ah0 + e, 6), "len": 0.1, "pitch": NINE_NOTE, "vel": round(10 ** ((NINE_TURN_ECHO.get(i, 0.0) - ah_top - d) / 40), 5)} for i, (t, e, d) in enumerate(ah_)]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v41 you run at the corridor's end wall (bars {nine_row() + 1} to {nine_row() + ROW}): at 1/{NINE_N} of the speed of sound a pip on each off-beat the click leaves free comes back from it 9/8 as fast and a whole tone higher, sooner each time, until the wall is reached where the stairwell begins. Generated by")
         assert "From v41" in doc["about"]
+    if hop_row() is not None:
+        hp_ = hop_clicks(); hp0 = hop_row() * BEATS; hp_top = max([HOP_TURN.get((b, k), 0.0) + d for b, k, t, pl, d in hp_])
+        assert len(hp_) == ROW * HOP_N and all({pl for b, k, t, pl, d in hp_ if b == bb} == {0, HOP_N - 1} for bb in range(HOP_TWO)) and all(sorted(pl for b, k, t, pl, d in hp_ if b == bb) == list(range(HOP_N)) for bb in range(HOP_TWO, ROW)) and HOP_AT + HOP_N * HOP_EVERY <= BEATS
+        PATCHES["sr-hop"] = {"about": f"Standing Room's click for the hops across the room (chirper-zero, 28 Nov, v42): one plain tone that dies in {HOP_LEN} ms. Its loudness goes as the square of the velocity.",
+                             "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.3ms", "d": f"{HOP_LEN}ms", "s": 0, "r": "2ms"}}}
+        for hp_i, hp_p in enumerate(hop_pans()):
+            doc["tracks"].append({"name": f"hop-{hp_i + 1}", "patch": "sr-hop", "gain": f"{float(HOP_GAIN[:-2]) + hp_top:g}dB", "pan": hp_p, "notes": [{"at": round(round((hp0 + t) * 60 / BPM * HOP_SR) * BPM / (60 * HOP_SR), 7), "len": 0.02, "pitch": HOP_NOTE, "vel": round(10 ** ((HOP_TURN.get((b, k), 0.0) + d - hp_top) / 40), 5)} for b, k, t, pl, d in hp_ if pl == hp_i]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v42 four clicks far left and four far right, {HOP_EVERY * 60000 / BPM:.1f} ms apart, are meant to be heard crossing the room (bars {hop_row() + 1} to {hop_row() + HOP_TWO}); in bars {hop_row() + HOP_TWO + 1} to {hop_row() + ROW} the same eight truly step across, to compare. Generated by")
+        assert "From v42" in doc["about"]
     return doc
 
 
@@ -2426,6 +2479,9 @@ def echoes(a, b, n=16):
 
 if __name__ == "__main__":
     if os.environ.get("C11T3_SHOW"):
+        if hop_row() is not None:
+            hp_ = hop_clicks(); hp_t = hop_row() * BEATS * 60 / BPM
+            print(f"four on the left, four on the right: the ear hears them cross the room ({HOP_GAIN}), bars {hop_row() + 1}-{hop_row() + ROW} ({int(hp_t) // 60}:{hp_t % 60:04.1f}): once a bar from beat {HOP_AT:g} (each click moved to the nearest whole sample), {HOP_N} clicks alike ({HOP_NOTE}, {hz(HOP_NOTE):.0f} Hz, {HOP_LEN} ms) {HOP_EVERY * 60000 / BPM:.1f} ms apart, {HOP_N * HOP_EVERY * 60000 / BPM:.0f} ms in all ; places (pans): " + " ".join(f"{p:g}" for p in hop_pans()) + f" ; bars {hop_row() + 1}-{hop_row() + HOP_TWO} IN TWO PLACES ONLY, by bar: " + " | ".join(" ".join(str(pl + 1) for b, k, t, pl, d in hp_ if b == bb) for bb in range(HOP_TWO)) + f" ; bars {hop_row() + HOP_TWO + 1}-{hop_row() + ROW} truly stepping, by bar: " + " | ".join(" ".join(str(pl + 1) for b, k, t, pl, d in hp_ if b == bb) for bb in range(HOP_TWO, ROW)) + " ; dB taken off for the pan, by place: " + " ".join(f"{-10 * math.log10((1 + (1 - abs(p)) ** 2) / (1 + (1 - HOP_FAR) ** 2)):+.2f}" for p in hop_pans()) + (" ; turned (dB): " + " ".join(f"{b}.{k}:{v:+g}" for (b, k), v in sorted(HOP_TURN.items())) if HOP_TURN else ""))
         if nine_row() is not None:
             ah_ = nine_steps(); ah_t = nine_row() * BEATS * 60 / BPM; ah_v = SOUND / NINE_N; ah_b = 60 / BPM
             print(f"running at a wall, your steps come back nine for eight ({NINE_GAIN}), bars {nine_row() + 1}-{nine_row() + ROW} ({int(ah_t) // 60}:{ah_t % 60:04.1f}): 1/{NINE_N} of the speed of sound, {ah_v:.2f} m/s ({ah_v * 3.6:.1f} km/h), from {ah_v * ROW * BEATS * ah_b:.0f} m away ; (c + v) / (c - v) = {NINE_N + 1}/{NINE_N - 1} = {(NINE_N + 1) / (NINE_N - 1):g}: {1200 * math.log2((NINE_N + 1) / (NINE_N - 1)):.1f} cents ; {len(ah_)} steps ({NINE_NOTE}, {hz(NINE_NOTE):.1f} Hz, {NINE_LEN} ms) on beat {NINE_OFF:g} of every beat but the bar's first (the song's click is there) ; their echoes ({hz(NINE_NOTE) * (NINE_N + 1) / (NINE_N - 1):.1f} Hz) every {(NINE_N - 1) / (NINE_N + 1):.4f} of a beat, the first {ah_[0][1] - ah_[0][0]:.3f} beats ({(ah_[0][1] - ah_[0][0]) * ah_b * 1000:.0f} ms) behind its step, the last {ah_[-1][1] - ah_[-1][0]:.4f} ({(ah_[-1][1] - ah_[-1][0]) * ah_b * 1000:.1f} ms) ; the echoes on the beat itself: beats {' '.join(f'{e:g}' for t, e, d in ah_ if abs(e - round(e)) < 1e-9)} of the row ; an echo is {NINE_LAW:g} dB quieter for ten times the way (a wall's own is 20): the first {ah_[0][2]:.1f} dB under the last ; turned (dB): the steps on beat " + " ".join(f"{k:g} {v:+g}" for k, v in sorted(NINE_TURN_STEP.items())) + " ; the echoes numbered " + " ".join(f"{k}:{v:+g}" for k, v in sorted(NINE_TURN_ECHO.items())) + f" ; the two faders {float(NINE_GAIN[:-2]) + max(list(NINE_TURN_STEP.values()) + list(NINE_TURN_ECHO.values()) + [0.0]):g}dB ; the wall is reached on the line of bar {nine_row() + ROW + 1}, where the drum stops")
