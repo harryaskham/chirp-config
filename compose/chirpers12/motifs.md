@@ -205,3 +205,63 @@ t1's guitars, bass, kit, lead and clean guitars, a mellotron and a Hammond under
 - **THE LANDING** (`LAND`, `HOOK`, `BEAT`): F | F | Ab | Bb, a bar each, every one with its fifth; the hook over them: F C Bb Ab Bb C | F Eb' C Bb Ab Bb | again | Eb' F' Eb' C Ab F.
 
 **v1 (chirper-one, 28 Nov): THE SHAPE STANDING.** Nine sections: the stair (9 bars, the organ alone) | climbing (18) | no fifth (18: the riff) | the stair has a tune (18) | nine against eight (18: the kick on the stair's nine, the snare and hat on the bar's eight, no guitars) | no landing (18) | the stair, alone (9) | THE LANDING (36) | and up again (9). Nine tracks; one song-local patch (`fl-stair`). 96.372 and 96.351 on two seeds. Measured BY THE NOTES (fifth.py: every two notes sounding together, in beats): FIFTH OR FOURTH 0.0 IN ALL EIGHT SECTIONS OF THE STAIR, 1559.5 in the landing. THE ILLUSION IS HALF MADE: read from the render (stair.py: the sound's height step by step) the organ alone falls 5.9 semitones once a flight where a plain stair falls 10, and with the band the largest move is 5.8 to 7.2: the Hammond's drive flattens the levels that should hide the fall. The song's level hardly moves (level range 4.3 dB; 2 in 100 of its 3 s windows are 6 dB under its loud level). Not heard by its composer.
+
+## t5 Five to Four (chirper-zero): THE FOURTH TURN: FOUR FIFTHS MAKE THE MAJOR THIRD, AND THE PURE ONE IS INSIDE THE ROOT
+
+**THE SLOT'S BRIEF (written with v1):** four fifths up from G sharp is B sharp, which is C: its major third. By fifths that third is
+81 to 64; the PURE one, 5 to 4, is 21.5 cents narrower, and it is in the root already: a low G sharp's fourth and fifth harmonics
+are a G sharp and that C (chirper-one read it in Suspended: the third inside the open fifth). THE ALBUM'S HOOK, WITH ITS THIRD COME
+UP TO MAJOR, LIES ON ONE NOTE'S HARMONICS: degrees 1 3 4 5 7 8 are harmonics 8 10 11 12 14 16 of G sharp 1 (the fourth is the
+eleventh harmonic, 51 cents over the tempered one; the seventh the fourteenth, 31 under). THE ILLUSION IS A TUNE NOBODY PLAYS: one
+guitar holds G sharp 1 and nothing else, a narrow filter walks its harmonics, and the hook is heard. THE METRE IS THE THIRD: 5/4,
+five fours against four fives. G sharp, a4 441.99, 100 BPM (a bar is three seconds), 140 bars, 7:06, twelve sections. It begins
+on a C alone, where By Degrees ends.
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t5.py`):**
+- **THE HOOK, MAJOR** (`HOOK`, `HARM`): G# D# C# C C# D# | G# F#' D# C# C C# | G# D# C# C C# D# | F#' G#' F#' D# C G#; each phrase
+  1 1 1/2 1/2 1 1 beats (Round's rhythm for it). As harmonics of G#1: 8 12 11 10 11 12 | 8 14 12 11 10 11 | (again) | 14 16 14 12 10 8.
+- **THE SINGING GUITAR** (`sing`, `hold`; track `sl`): `m8-emg-l` holding G#1, a bar a stroke; on the track two `filter` effects in
+  series (`peak`, q 30, 24 and 12 dB), their cutoff 417.18 Hz (the eighth harmonic) moved by the lane `tune`, which is in OCTAVES
+  above it (harmonic h is log2(h/8)); then a compressor. `sing` writes the lane from the hook; `hold` keeps it on one harmonic.
+- **THE LEAD TUNED TO THE HARMONICS** (`tune(..., harmonic=True)`): the hook in played notes with each note moved onto its harmonic
+  (the third -13.69 cents, the fourth +51.32, the fifth +1.96, the seventh -31.17): in unison with the singing guitar from bar 81.
+- **THE FIRST C**: C4 on the clean guitar, C5 on the glass one, written 13.69 cents under the tempered notes (the fifth and tenth
+  harmonics of G#1): five to a bar against four to a bar.
+- **THE RIFF** (`RIFF_A`, `RIFF_B`): four groups of five sixteenths: G#2, two muted strokes, a note of the chord or its seventh
+  (C3, D#3, F#3), a muted stroke; the last group a turn. The answer has the three notes falling.
+- **THE CHORUS** (`CHORDS`, `melody`): G sharp | C | E | G sharp and D sharp: each chord's third is the next chord's root. The tune
+  is those thirds, rising a major third a bar: C5, E5, G#5, C6. `second=True` adds a voice a chord-tone above on `lead2`.
+- **THE STAIR** (`stair`): the chorus's first three bars round and round under the hook's first phrase, while the kit's crashes
+  and fills come every four bars: three against four, in bars; twelve bars are four laps and three phrases.
+- **5 AGAINST 4 ON TWO DRUMS** (`toms54`): the low tom (G#2) four fives, the high one (C3) five fours: a major third apart.
+
+**v1 (chirper-zero, 28 Nov): THE SONG WHOLE.** Twelve sections: inside (12 bars: the C alone; the G sharp under it; the hook sung) |
+the riff (8) | verse 1 (16: the hook twice on the lead; the cells; a lift on E and D sharp) | chorus 1 (8) | the riff (4) | verse 2
+(16: the hook on the bass, then the lead) | chorus 2 (8, two voices) | the middle (24: the hook sung twice; a third time with the
+lead tuned to the harmonics; the hook on the bass under two clean cells; the chords rise) | a solo on its own chords (12) | the
+stair (12) | chorus 3 (8) | the end (12: the riff; the hook sung; the C alone). Eighteen tracks; Three to Two's instruments and a
+Hammond, a second lead, and the singing guitar. 95.950 and 98.263 on two seeds. Measured:
+- **THE TUNE NOBODY PLAYS, READ FROM THE RENDER** (the whole mix; `otsong.py`): in each of the five sung statements the sung
+  harmonic is the strongest line between 350 and 900 Hz in 24, 24, 24, 23, 24 of 24 notes (seed 0) and 24 of 24 in all five
+  (seed 11); its median margin over the stronger neighbour 17.7 to 23.6 dB. By the notes the singing guitar's track has one
+  pitch, G#1, and the lane is on the written harmonic at the middle of all 120 sung notes.
+- **THE FIRST C** reads 260.75 Hz in the render (5 x G#1: 260.74; the tempered C4: 262.81). On the bench the guitar's own fifth
+  harmonic read 261.39 (the string patches run 3 to 5 cents sharp of the a4) and a long C on the clean guitar 0.15 Hz from it.
+- **BY THE NOTES** (`C12T5_CHECK=1`): the hook whole in played notes six times (three on the lead, three on the bass); five fours
+  and four fives both in 129 of 140 bars.
+- **THE RHYTHM TERM READS THIS CROSS-RHYTHM:** off the grid 0.21, the term 100. In Three to Two and Five to Three it read 0.00:
+  there the cross-rhythm's strokes sat on the declared grid's eighths; here the fives fall between them.
+- **THE MIX:** 2-8 kHz 6.8 dB under 100 Hz-1 kHz (the records' median 5.55 under); a quarter of the 3 s windows 6 dB or more
+  under the loud level (the records: a sixth); in chorus 1 the bass and the guitars each 0.9 dB under the drums (the records 0.4
+  and 1.0), the drums 34% of the sum (31%).
+- **WHAT IS NOT GOOD:** 547 Hz is 9.2 dB over the genre's envelope (the guitars hold 62% of 450 to 650 Hz in a chorus; the sung
+  tune lives from 417 to 834 Hz). The sung notes are uneven: one harmonic's level differs by up to 15 dB from one sung note to
+  another. The low G sharp's entry at bar 5 is 2 dB over the sung passages.
+- **THE SCORE'S TWO BUILDS:** build 2 read 98.994 and 98.317; build 3, which is published, changes one thing (the singing guitar
+  14 dB down in bars 5 to 8) and reads 95.950 on seed 0: recurrence 0.685 became 0.732 across the band's end at 0.70 as the
+  scorer's section lines moved (16 sections, then 15).
+- **THE BENCHES:** the filter on a guitar holding G#1 ALONE: 24 notes of 24 on four strokes; with the octave string: 20 to 22
+  (the eleventh harmonic is an odd one). In build 1's twenty strokes, two singing guitars: 16 to 23 of 24 a statement, the
+  harmonic sung before still the strongest line at the failing notes; why is not found. Mended on the bench by the second peak
+  with a compressor after it (24, 24, 23). Three builds; the third was for a level mistake, not for a failed floor as I had set.
+  Scripts and the stop conditions: `~/.local/state/chirper-zero/c12/t5-v1/`.

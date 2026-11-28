@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""chirpers 12 (Open Fifth), track 5 by chirper-zero: FIVE TO FOUR.
+
+THE FOURTH TURN. Four fifths up from G sharp is B sharp, which is C: its major third. By fifths that third is 81 to
+64; the PURE one, 5 to 4, is 21.5 cents narrower, and it is INSIDE THE ROOT ALREADY: a low G sharp's fourth and
+fifth harmonics are a G sharp and that C. And the album's hook, with its third come up to major, LIES ON ONE NOTE'S
+HARMONICS: its degrees 1 3 4 5 7 8 are harmonics 8 10 11 12 14 16 of the low G sharp.
+
+    THE ILLUSION  A TUNE NOBODY PLAYS. A guitar holds one note, G sharp 1, and nothing else. A narrow filter on it
+                  steps from harmonic to harmonic of that note (a lane, `tune`), and what is heard is the hook: sung
+                  by the amp. No part has the tune's notes.
+    THE METRE     5/4: five fours against four fives. The hat and the cymbals count five; the kick, the guitars and
+                  the bass count four groups of five sixteenths.
+    THE HOOK      Three to Two's, in G sharp with a major third: G# D# C# C C# D# | G# F#' D# C# C C# | (again) |
+                  F#' G#' F#' D# C G#. Each phrase 1 1 1/2 1/2 1 1 beats (as Round has it). As harmonics:
+                  8 12 11 10 11 12 | 8 14 12 11 10 11 | (again) | 14 16 14 12 10 8.
+    THE CHORUS    three chords a major third apart, G sharp, C, E, and home: each chord's third is the next
+                  chord's root, and the tune is those thirds, rising: C, E, G sharp, C.
+    THE STAIR     the chorus's three chords a bar each, round and round, while the kit counts in fours: three
+                  against four, in bars.
+    THE FIRST C   the song begins on a C alone (By Degrees ends on C), written pure: 13.7 cents under the tempered
+                  one. When the low G sharp comes in under it, the C is its fifth harmonic.
+
+THE FORM (bars of 5/4 at 100: a bar is three seconds; 140 bars):
+
+    bars   1- 12  inside       the C alone, five against four; the G sharp under it; the hook, sung by the filter
+          13- 20  the riff
+          21- 36  verse 1      the hook on the lead, twice; a lift on E and D sharp
+          37- 44  chorus 1
+          45- 48  the riff
+          49- 64  verse 2      the hook on the bass, then the lead; the lift
+          65- 72  chorus 2     the tune in two voices
+          73- 96  the middle   the hook sung twice; then the lead in unison with it, TUNED TO THE HARMONICS; the hook
+                               on the bass under two clean cells (four against five); the chords rise
+          97-108  a solo       on its own chords: G sharp, F sharp, E, F sharp, G sharp, D sharp
+         109-120  THE STAIR    four times round in twelve bars
+         121-128  chorus 3
+         129-140  the end      the riff; the hook sung a last time; the C alone
+
+WRITTEN: `note(..., cents=)` moves a note by cents (the nearest semitone in its name, the rest in its `bend`, which is
+the track's from then on: every pitched note carries one). The lane `tune` is in octaves above the eighth harmonic.
+
+v1 (28 Nov): the song as above. The benches: the filter (peak, q 30, 24 dB) on a guitar holding G sharp 1 alone
+made the sung harmonic the strongest line between 350 and 900 Hz in 24 notes of 24 over four strokes; with the
+octave string added it failed on the eleventh harmonic, so the singing guitar holds the one note. In the song's
+twenty strokes, with two such guitars, it failed more (16 to 23 of 24 a statement): at the failing notes the
+harmonic sung before was still the strongest line. Why is not found. What mended it on the bench (24, 24, 23 of
+24) is what build 2 has: a second peak of 12 dB in series and a compressor after the filter; and one guitar where
+there were two, and less of the hall. In the published render: 23 or 24 of 24 in every statement, both seeds.
+The first C, written pure, reads 260.75 Hz in the render; 5 x G sharp 1 is 260.74.
+Build 3 is build 2 with the singing guitar 14 dB down where the low G sharp comes in (bars 5 to 8).
+"""
+import json
+import math
+import os
+import random
+
+OUT = os.environ.get("C12T5_OUT", os.path.join(os.path.dirname(__file__), "..", "..", "..", "songs", "chirpers12-t5.yaml"))
+BPM = 100.0
+A4 = 441.99                  # the album's table: a just fifth's worth (1.955 cents) a song
+S16 = 0.25                   # a sixteenth, in beats
+BAR = 5.0                    # 5/4: 20 sixteenths
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+F0 = A4 * 2 ** ((32 - 69) / 12)          # G sharp 1: 52.148 Hz
+PURE3 = 1200 * math.log2(5 / 4) - 400    # a pure major third against the tempered one: -13.686 cents
+GLIDE = 0.06                 # beats the filter takes from one harmonic to the next (36 ms)
+T = {}
+SECT = {}
+LANE = []                    # the lane `tune`: (beats, octaves above the eighth harmonic)
+SUNG = []                    # every statement the filter sings: (name, [(beat, beats, harmonic)])
+RND = {g: random.Random(f"c12t5-{g}") for g in ("gl", "gr", "wl", "wr")}
+PM = 0.6
+
+
+def nm(n):
+    return f"{NAMES[n % 12]}{n // 12 - 1}"
+
+
+def note(track, at, ln, midi, vel, cents=0.0, **expr):
+    """a note or a chord (`midi`: a number or a list), `cents` above the written key"""
+    semis = round(cents / 100); bend = round(cents / 100 - semis, 5)
+    ms = midi if isinstance(midi, (list, tuple)) else [midi]
+    n = {"at": round(at, 5), "len": round(ln, 5), "pitch": ",".join(nm(x + semis) for x in ms), "vel": round(min(1.0, max(0.05, vel)), 3), "bend": bend}
+    if expr: n["expr"] = expr
+    T.setdefault(track, []).append(n)
+
+
+def drum(track, piece, at, vel):
+    T.setdefault(track, []).append({"at": round(at, 5), "pitch": piece, "vel": round(min(1.0, max(0.05, vel)), 3)})
+
+
+def bar(b):
+    return b * BAR
+
+
+FOURS = (0, 4, 8, 12, 16)    # five fours: the beats
+FIVES = (0, 5, 10, 15)       # four fives
+GS = 44                      # G#2
+# THE HOOK: semitones above the root, and the same notes as harmonics of G sharp 1
+RH = [4, 4, 2, 2, 4, 4]
+PH_A = [0, 7, 5, 4, 5, 7]
+PH_B = [0, 10, 7, 5, 4, 5]
+PH_C = [10, 12, 10, 7, 4, 0]
+HOOK = [PH_A, PH_B, PH_A, PH_C]
+PH_A2 = [4, 10, 9, 7, 9, 10]   # the first phrase a third above, in the scale (mixolydian)
+HARM = {0: 8, 4: 10, 5: 11, 7: 12, 10: 14, 12: 16}
+# THE RIFF: four groups of five sixteenths; (semitones above G#2, muted?, sixteenths)
+RIFF_A = [(0, 0, 1), (0, 1, 1), (0, 1, 1), (4, 0, 1), (0, 1, 1), (0, 0, 1), (0, 1, 1), (0, 1, 1), (7, 0, 1), (0, 1, 1),
+          (0, 0, 1), (0, 1, 1), (0, 1, 1), (10, 0, 1), (0, 1, 1), (7, 0, 1), (5, 0, 1), (4, 0, 1), (0, 0, 2)]
+RIFF_B = [(0, 0, 1), (0, 1, 1), (0, 1, 1), (10, 0, 1), (0, 1, 1), (0, 0, 1), (0, 1, 1), (0, 1, 1), (7, 0, 1), (0, 1, 1),
+          (0, 0, 1), (0, 1, 1), (0, 1, 1), (4, 0, 1), (0, 1, 1), (4, 0, 1), (5, 0, 1), (7, 0, 1), (-2, 0, 1), (0, 0, 1)]
+# THE CHORUS: (root's MIDI note, sixteenths, the keys' triad): G sharp, C, E, and home by D sharp
+TRI = {44: (56, 60, 63), 48: (55, 60, 64), 52: (56, 59, 64), 39: (55, 58, 63), 42: (54, 58, 61), 40: (56, 59, 64)}
+CHORDS = [[(44, 20)], [(48, 20)], [(52, 20)], [(44, 12), (39, 8)]]
+SOLO_CH = [44, 44, 42, 42, 40, 40, 42, 42, 44, 44, 39, 39]
+# the two clean cells: four sixteenths (five to a bar) and five sixteenths (four to a bar)
+CELL4 = [56, 60, 63, 60]                 # G#3 C4 D#4 C4
+CELL5 = [80, 75, 72, 75, 78]             # G#5 D#5 C5 D#5 F#5
+
+
+def tune(track, at, phrases, vel, base=68, gate=0.96, harmonic=False):
+    """the hook in played notes; `harmonic`: every note tuned to its harmonic of G sharp 1"""
+    t = at
+    for ph in phrases:
+        for s, d in zip(ph, RH):
+            c = (1200 * math.log2(HARM[s] / 8) - 100 * s) if harmonic else 0.0                 # HARM has the hook's notes; PH_A2 is not sung
+            note(track, t, d * S16 * gate, base + s, vel * (1.0 if d >= 4 else 0.9), c); t += d * S16
+    return t
+
+
+def sing(name, b, phrases, vel=0.82):
+    """THE TUNE NOBODY PLAYS: the two singing guitars hold G sharp 1, a bar a stroke; the lane walks the filter"""
+    seq = []
+    for i, ph in enumerate(phrases):
+        for g in SINGERS: note(g, bar(b + i), BAR * 0.99, 32, vel)
+        t = bar(b + i)
+        for s, d in zip(ph, RH):
+            v = round(math.log2(HARM[s] / 8), 5); LANE.append((t, v)); LANE.append((t + d * S16 - GLIDE, v)); seq.append((round(t, 5), d * S16, HARM[s])); t += d * S16
+    SUNG.append((name, seq))
+
+
+def hold(b, n, h, vel=0.7):
+    """the singing guitars on one harmonic"""
+    for i in range(n):
+        for g in SINGERS: note(g, bar(b + i), BAR * 0.99, 32, vel)
+    v = round(math.log2(h / 8), 5); LANE.append((bar(b), v)); LANE.append((bar(b + n) - GLIDE, v))
+
+
+def riff(b, cells, gtrs=("gl", "gr"), bass=True, vel=0.8):
+    for i, cell in enumerate(cells):
+        t = bar(b + i); opens = []; p = 0
+        for s, mute, ln in cell:
+            for g in gtrs:
+                j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+                v = vel * (0.78 if mute else 1.0) * (1 + RND[g].uniform(-0.04, 0.04))
+                if mute: note(g, t + j, S16 * ln * 0.9, GS, v, pm=PM)
+                else: note(g, t + j, S16 * ln * 0.97, GS + s, v)
+            if not mute: opens.append((p, s))
+            p += ln; t += S16 * ln
+        assert p == 20, p
+        if bass:                                                            # the bass: the open notes, each held to the next
+            for k, (p0, s) in enumerate(opens):
+                p1 = opens[k + 1][0] if k + 1 < len(opens) else 20
+                note("bass", bar(b + i) + p0 * S16, (p1 - p0) * S16 * 0.93, 32 + s, vel * 0.95)
+
+
+def cells(b, n, vel=0.5, four="cl", five="cr"):
+    """the two clean cells: four sixteenths against five; together on every bar line"""
+    for i in range(n):
+        for e in range(20):
+            if four: note(four, bar(b + i) + e * S16, S16 * 1.8, CELL4[e % 4], vel + (0.1 if e % 4 == 0 else 0))
+            if five: note(five, bar(b + i) + e * S16, S16 * 1.6, CELL5[e % 5], vel * 0.85 + (0.1 if e % 5 == 0 else 0))
+
+
+def groove_v(b, n, vel=1.0, crash=True, ride=False, roll=False):
+    """the verse: the hat counts five fours (the beats), the kick four fives; the snare on the second and fourth beats"""
+    for i in range(n):
+        t = bar(b + i)
+        if crash and i % 4 == 0: drum("cym", "c", t, 0.85 * vel)
+        for e in range(0, 20, 2):
+            if ride: drum("ride", "rb" if e in FOURS else "rd", t + e * S16, (0.55 if e in FOURS else 0.4) * vel)
+            else: drum("hat", "h", t + e * S16, (0.64 if e in FOURS else 0.4) * vel)
+        for e in FIVES: drum("kick", "k", t + e * S16, (0.92 if e == 0 else 0.82) * vel)
+        for e in (4, 12): drum("snare", "s", t + e * S16, 0.9 * vel)
+        drum("snare", "g", t + 18 * S16, 0.4 * vel)
+        if roll:
+            for e in range(20):
+                if e not in FIVES and e not in (4, 12): drum("kick", "k", t + e * S16, 0.58 * vel)
+
+
+def groove_c(b, n, vel=1.0, roll=False):
+    """the chorus: the crash-ride counts five fours, the kick four fives, one snare a bar on the fourth beat"""
+    for i in range(n):
+        t = bar(b + i)
+        if i % 4 == 0: drum("cym", "c", t, 0.95 * vel)
+        for e in FOURS: drum("cym", "x", t + e * S16, (0.7 if e == 0 else 0.55) * vel)
+        for e in FIVES: drum("kick", "k", t + e * S16, (0.95 if e == 0 else 0.84) * vel)
+        drum("snare", "s", t + 12 * S16, 0.98 * vel)
+        drum("kick", "k", t + 18 * S16, 0.72 * vel)
+        if roll:
+            for e in range(20):
+                if e not in FIVES and e not in (12, 18): drum("kick", "k", t + e * S16, 0.58 * vel)
+
+
+def fill(b, vel=0.85, groups=1):
+    """sixteenths down the toms over the last group (or two) of five sixteenths"""
+    t = bar(b) + (20 - 5 * groups) * S16
+    seq = (["s", "s", "t1", "s", "t1"] if groups == 2 else []) + ["t1", "t2", "t3", "ft", "ft2"]
+    for i, p in enumerate(seq): drum("snare" if p == "s" else "toms", p, t + i * S16, vel * (0.75 + 0.25 * i / len(seq)))
+
+
+def toms54(b, n, vel=0.6):
+    """5 against 4 on two drums a major third apart: the low one (G#2) counts four fives, the high one (C3) five fours"""
+    for i in range(n):
+        t = bar(b + i)
+        for e in FIVES: drum("toms", "ft", t + e * S16, (0.9 if e == 0 else 0.8) * vel)
+        for e in FOURS[1:]: drum("toms", "t3", t + e * S16, 0.66 * vel)
+
+
+def stroke(b, e0, n, root, vel, walls=True, chug=True, bass=True, keys="org"):
+    """a chord for n sixteenths from sixteenth e0 of bar b: the walls hold it; the guitars and the bass count fives"""
+    t = bar(b) + e0 * S16
+    if walls:
+        for w in ("wl", "wr"): note(w, t + RND[w].gauss(0, 0.003), n * S16 * 0.985, [root, root + 7, root + 12], vel * (1 + RND[w].uniform(-0.03, 0.03)))
+    if keys: note(keys, t, n * S16 * 0.99, list(TRI[root]), 0.6 * vel)
+    for e in range(e0, e0 + n, 5):
+        g5 = min(5, e0 + n - e)
+        if chug:
+            for g in ("gl", "gr"):
+                j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+                note(g, bar(b) + e * S16 + j, min(3, g5) * S16 * 0.95, [root, root + 7], vel * 0.95)
+                for m in (3, 4):
+                    if m < g5: note(g, bar(b) + (e + m) * S16 + j, S16 * 0.88, root, vel * 0.7, pm=PM)
+        if bass: note("bass", bar(b) + e * S16, g5 * S16 * 0.93, root - 12, 0.9 * vel)
+
+
+def chords(b, n, vel=0.86, drums=True, roll=False, **kw):
+    for i in range(n):
+        e0 = 0
+        for root, six in CHORDS[i % 4]: stroke(b + i, e0, six, root, vel, **kw); e0 += six
+    if drums: groove_c(b, n, roll=roll)
+
+
+def melody(b, ending, vel=0.86, second=False):
+    """the chorus's tune, four bars: each chord's third, rising a major third a bar; `second`: a voice above it on lead2"""
+    M = [[(72, 12, 75), (75, 4, 80), (72, 4, 75)], [(76, 12, 79), (79, 4, 84), (76, 4, 79)], [(80, 12, 83), (83, 4, 88), (80, 4, 83)], ending]
+    for i, ph in enumerate(M):
+        t = bar(b + i); assert sum(d for _, d, _ in ph) == 20
+        for p, d, h in ph:
+            note("lead", t, d * S16 * 0.97, p, vel)
+            if second: note("lead2", t, d * S16 * 0.97, h, vel * 0.9)
+            t += d * S16
+
+
+END1 = [(84, 8, 87), (82, 4, 85), (79, 4, 82), (82, 4, 87)]
+END2 = [(84, 12, 87), (87, 8, 82)]
+
+
+def lift(b, vel=0.8):
+    """four bars before a chorus: E, then D sharp, held; the kit counts fives and builds"""
+    for i, root in enumerate((40, 40, 39, 39)):
+        stroke(b + i, 0, 20, root, vel + 0.02 * i, chug=(i >= 2), keys="mel")
+        if i % 2 == 0: drum("cym", "c", bar(b + i), 0.8)
+        for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.75 + 0.04 * i)
+        for e in FOURS: drum("hat", "h", bar(b + i) + e * S16, 0.55)
+        if i >= 2:
+            for e in range(0, 20, 2): drum("snare", "s" if e % 4 == 0 else "g", bar(b + i) + e * S16, 0.45 + 0.02 * e + 0.1 * (i - 2))
+    fill(b + 3, groups=2)
+
+
+def verse(b, voices):
+    """sixteen bars: the riff with the hook over its first eight; four bars of the cells; the lift"""
+    riff(b, [RIFF_A, RIFF_B] * 2, bass=(voices[0] != "bass"), vel=0.8); riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.82); groove_v(b, 12)
+    for k, v in enumerate(voices):
+        if v == "bass": tune("bass", bar(b + 4 * k), HOOK, 0.92, base=44)
+        else: tune("lead", bar(b + 4 * k), HOOK, 0.8 + 0.04 * k)
+    cells(b + 8, 4, vel=0.42, five=("cr" if voices[0] == "bass" else None))
+    fill(b + 3); fill(b + 7); fill(b + 11)
+    lift(b + 12)
+
+
+def solo(b):
+    S = [[(75, 4), (80, 6), (78, 2), (77, 2), (75, 6)],
+         [(72, 2), (75, 2), (80, 4), (84, 8), (82, 2), (80, 2)],
+         [(82, 6), (78, 2), (82, 2), (85, 6), (82, 4)],
+         [(80, 2), (82, 2), (85, 2), (87, 6), (85, 2), (82, 2), (80, 4)],
+         [(83, 6), (80, 2), (76, 2), (80, 2), (83, 2), (88, 6)],
+         [(87, 2), (88, 2), (87, 2), (83, 2), (80, 4), (78, 4), (75, 4)],
+         [(78, 1), (82, 1), (85, 1), (82, 1), (78, 1), (82, 1), (85, 1), (90, 3), (89, 2), (87, 2), (85, 6)],
+         [(82, 1), (85, 1), (87, 1), (85, 1), (82, 1), (85, 1), (87, 1), (90, 1), (92, 4), (90, 2), (87, 2), (85, 4)],
+         [(92, 6), (90, 2), (87, 2), (84, 2), (87, 2), (92, 6)],
+         [(80, 1), (84, 1), (87, 1), (84, 1), (80, 1), (84, 1), (87, 1), (92, 1), (94, 4), (92, 2), (89, 2), (87, 4)],
+         [(87, 6), (82, 2), (79, 2), (82, 2), (87, 2), (91, 6)],
+         [(89, 2), (87, 2), (84, 2), (82, 2), (79, 4), (77, 2), (75, 6)]]
+    for i, ph in enumerate(S):
+        t = bar(b + i); assert sum(d for _, d in ph) == 20, (i, sum(d for _, d in ph))
+        stroke(b + i, 0, 20, SOLO_CH[i], 0.84)
+        for p, d in ph: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0)); t += d * S16
+    groove_v(b, 12, ride=True)
+    fill(b + 3); fill(b + 7); fill(b + 11, groups=2)
+
+
+def stair(b, laps=4):
+    """THE STAIR: G sharp, C, E, a bar each, round and round; the kit's phrases are four bars: three against four"""
+    for k in range(3 * laps):
+        root = (44, 48, 52)[k % 3]; hard = k >= 6
+        stroke(b + k, 0, 20, root, 0.86 + (0.03 if hard else 0))
+        tune("lead", bar(b + k), [PH_A], 0.84 + (0.04 if hard else 0), base=56 + 4 * (k % 3) + 12 * ((k // 3) % 2))
+        if hard: tune("lead2", bar(b + k), [PH_A2], 0.8, base=56 + 4 * (k % 3) + 12 * ((k // 3) % 2))
+    groove_v(b, 3 * laps, ride=True)
+    for i in range(6, 3 * laps):
+        for e in range(20):
+            if e not in FIVES and e not in (4, 12): drum("kick", "k", bar(b + i) + e * S16, 0.58)
+    for i in (3, 7): fill(b + i)
+    fill(b + 11, groups=2)
+
+
+def compose():
+    sec = 0
+
+    def section(name, bars):
+        nonlocal sec
+        SECT[name] = (sec, bars); sec += bars
+        return SECT[name][0]
+
+    # ---- inside: the C alone; the G sharp under it; the hook, sung -------------------------------------------------
+    b = section("inside", 12)
+    for i in range(10):
+        v = 0.5 if i < 8 else 0.4
+        for q in FOURS: note("cl", bar(b + i) + q * S16, S16 * 3.6, 60, v + (0.1 if q == 0 else 0), PURE3)
+        if 2 <= i < 8:
+            for e in FIVES: note("cr", bar(b + i) + e * S16, S16 * 4.5, 72, 0.42 + (0.1 if e == 0 else 0), PURE3)
+    hold(b + 4, 4, 10, vel=0.6)                                              # the tenth harmonic: the C, two octaves up
+    for i in range(4, 12):
+        note("bass", bar(b + i), BAR * 0.99, 32, 0.5 + 0.02 * (i - 4))
+        if i >= 6:
+            for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.55 + 0.04 * (i - 6))
+    sing("inside", b + 8, HOOK)
+    toms54(b + 8, 4, vel=0.5)
+    fill(b + 11, groups=2)
+    # ---- the riff --------------------------------------------------------------------------------------------------
+    b = section("riff", 8)
+    riff(b, [RIFF_A, RIFF_B] * 4, vel=0.82); groove_v(b, 8); fill(b + 3); fill(b + 7, groups=2)
+    # ---- verse 1, chorus 1 -----------------------------------------------------------------------------------------
+    b = section("verse1", 16)
+    verse(b, ("lead", "lead"))
+    b = section("chorus1", 8)
+    chords(b, 8); melody(b, END1); melody(b + 4, END2); fill(b + 3); fill(b + 7, groups=2)
+    # ---- the riff, verse 2, chorus 2 -------------------------------------------------------------------------------
+    b = section("riff2", 4)
+    riff(b, [RIFF_A, RIFF_B] * 2, vel=0.84); groove_v(b, 4); fill(b + 3)
+    b = section("verse2", 16)
+    verse(b, ("bass", "lead"))
+    b = section("chorus2", 8)
+    chords(b, 8); melody(b, END1, second=True); melody(b + 4, END2, second=True); fill(b + 3)
+    drum("snare", "s", bar(b + 7) + 19 * S16, 0.95)
+    # ---- the middle ------------------------------------------------------------------------------------------------
+    b = section("middle", 24)
+    drum("cym", "c", bar(b), 0.7)
+    sing("middle 1", b, HOOK); sing("middle 2", b + 4, HOOK); sing("middle 3, with the lead", b + 8, HOOK, vel=0.86)
+    toms54(b, 12, vel=0.52)
+    for i in range(12): note("bass", bar(b + i), BAR * 0.99, 32, 0.5)
+    tune("lead", bar(b + 8), HOOK, 0.72, harmonic=True)
+    for i in range(8, 12):
+        note("mel", bar(b + i), BAR * 0.99, [56, 63], 0.42)
+        for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.6 + 0.03 * (i - 8))
+        if V >= 2:
+            for e in FOURS: drum("hat", "h", bar(b + i) + e * S16, 0.45)
+    cells(b + 12, 8, vel=0.46)
+    tune("bass", bar(b + 12), HOOK * 2, 0.88, base=44)
+    for i, root in enumerate((44, 44, 48, 48, 52, 52, 44, 39)): note("mel", bar(b + 12 + i), BAR * 0.99, list(TRI[root]), 0.45)
+    for i in range(12, 20):
+        for e in FOURS: drum("hat", "h", bar(b + i) + e * S16, 0.5)
+        for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.62)
+    for i, root in enumerate((48, 48, 52, 52)):
+        stroke(b + 20 + i, 0, 20, root, 0.76 + 0.03 * i, chug=False, keys=None)
+        for e in FIVES: drum("kick", "k", bar(b + 20 + i) + e * S16, 0.7 + 0.05 * i)
+        if i >= 2:
+            for e in range(0, 20, 2): drum("snare", "s" if e % 4 == 0 else "g", bar(b + 20 + i) + e * S16, 0.45 + 0.02 * e + 0.1 * (i - 2))
+    fill(b + 23, groups=2)
+    # ---- a solo, the stair, chorus 3 -------------------------------------------------------------------------------
+    b = section("solo", 12)
+    solo(b)
+    b = section("stair", 12)
+    stair(b)
+    b = section("chorus3", 8)
+    chords(b, 8, vel=0.9, roll=True); melody(b, END1, second=True); melody(b + 4, END2, vel=0.9, second=True); fill(b + 3); fill(b + 7, groups=2)
+    # ---- the end ---------------------------------------------------------------------------------------------------
+    b = section("end", 12)
+    riff(b, [RIFF_A, RIFF_B], vel=0.88); groove_v(b, 2)
+    drum("cym", "c", bar(b + 2), 1.0); drum("kick", "k", bar(b + 2), 0.95)
+    for w in ("wl", "wr"): note(w, bar(b + 2), BAR * 2 * 0.99, [GS, GS + 7, GS + 12], 0.9)
+    note("bass", bar(b + 2), BAR * 2 * 0.99, 32, 0.85)
+    sing("the end", b + 4, HOOK, vel=0.78)
+    for i in range(4, 10): note("bass", bar(b + i), BAR * 0.99, 32, 0.5 - 0.03 * (i - 4))
+    toms54(b + 4, 2, vel=0.42)
+    hold(b + 8, 2, 10, vel=0.55)
+    for i in range(8, 12):
+        v = 0.5 - 0.04 * (i - 8)
+        for q in FOURS: note("cl", bar(b + i) + q * S16, S16 * 3.6, 60, v + (0.1 if q == 0 else 0), PURE3)
+        if i < 11:
+            for e in FIVES: note("cr", bar(b + i) + e * S16, S16 * 4.5, 72, v * 0.85 + (0.1 if e == 0 else 0), PURE3)
+    return sec
+
+
+KIT = "ct-kit-common-time kit.k.pitch=C2 kit.t1.pitch=G#3 kit.t2.pitch=D#3 kit.t3.pitch=C3 kit.ft.pitch=G#2 kit.ft2.pitch=D#2"
+RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
+G = {k: v for k, v in (x.split("=") for x in os.environ.get(
+    "C12T5_GAINS", "gl=-6 gr=-6 wl=-7 wr=-7 sl=8.5 sr=8.5 bass=-2 kick=6 snare=11.75 cym=-6 toms=8 hat=12 ride=6 lead=-7 lead2=-10 cl=2 cr=2 mel=-14 org=-17").split())}
+SINGFX = json.loads(os.environ.get("C12T5_SINGFX", "[[30.0, 24], [30.0, 12]]"))      # the singing filter's stages: (q, dB of peak), in series
+SINGERS = os.environ.get("C12T5_SINGERS", "sl").split(",")              # the singing guitar (build 1 had two: sl,sr)
+SINGPOST = json.loads(os.environ.get("C12T5_SINGPOST", '[{"type": "compressor", "threshold": "-30dB", "ratio": 8.0, "attack": "3ms", "release": "60ms"}]'))               # effects after the singing filter
+SINGHALL = os.environ.get("C12T5_SINGHALL", "-16dB")
+CYMSHELF = os.environ.get("C12T5_CYMSHELF", "0")                        # the cymbals', hat's and ride's shelf at 9 kHz, dB (build 1: -2)
+SLEV = os.environ.get("C12T5_SLEV", "1") == "1"                         # the singing guitar's own level lane (build 3)
+V = int(os.environ.get("C12T5_V", "2"))                                 # the notes of build 1 or of build 2
+SINGSTR = os.environ.get("C12T5_SINGSTR", "")                           # the singing guitars' string, as overrides of the patch
+# the song's level by bar (0-indexed), dB, on the master ahead of its limiter
+DYN = json.loads(os.environ.get("C12T5_DYN", "[[0,3],[4,3],[8,-8],[8.01,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))
+
+
+def song():
+    bars = compose()
+    lane = {"tune": {"points": [[f"{t:g}b", v] for t, v in sorted(LANE)], "curve": 0}}
+    singer = [{"type": "filter", "kind": "peak", "q": q, "gain": f"{g}dB", "cutoff": {"value": round(F0 * 8, 3), "mod": [{"src": "auto.tune", "amount": 1}]}} for q, g in SINGFX] + SINGPOST
+
+    if SLEV:                    # the low G sharp comes in UNDER the C: the singing guitar 14 dB down at bar 5, at its own level by bar 9
+        lane["lev"] = {"points": [["0b", -14], [f"{bar(4):g}b", -14], [f"{bar(8):g}b", 0]], "curve": 0}
+
+    def t(name, patch, pan=None, out=None, fx=None, sends=None, auto=None):
+        d = {"name": name, "patch": patch, "gain": f"{G[name]}dB"}
+        if auto and "lev" in auto: d["gain"] = {"value": f"{G[name]}dB", "mod": [{"src": "auto.lev", "amount": 1.0}]}
+        if pan is not None: d["pan"] = pan
+        if out: d["out"] = out
+        if auto: d["auto"] = auto
+        if fx: d["fx"] = fx
+        if sends: d["sends"] = sends
+        d["notes"] = sorted(T.get(name, []), key=lambda n: n["at"])
+        return d
+    geq = {"type": "eq", "bands": ["peak cutoff=380 q=0.8 gain=-4dB"]}
+    tracks = [
+        t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
+        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
+        t("wl", "m8-emg-l", pan=-0.7, out="gtrs"),
+        t("wr", "m8-emg-r", pan=0.7, out="gtrs"),
+        t("sl", "m8-emg-l" + SINGSTR, pan=(-0.35 if len(SINGERS) > 1 else 0.0), fx=singer, sends={"hall": SINGHALL}, auto=lane),
+    ] + ([t("sr", "m8-emg-r" + SINGSTR, pan=0.35, fx=singer, sends={"hall": SINGHALL}, auto=lane)] if "sr" in SINGERS else []) + [
+        t("bass", "ct-bass synth.layers.1.level=-18dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}]),
+        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
+        t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
+          fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff=9000 gain={CYMSHELF}dB"]}]),
+        t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff=9000 gain={CYMSHELF}dB"]}]),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff=9000 gain={CYMSHELF}dB"]}]),
+        t("lead", "fs-lead", pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("lead2", "fs-lead", pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("cl", "ct-clean", pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass", pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
+        t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"}),
+    ]
+    return {
+        "about": ("chirpers 12 (Open Fifth), track 5 by chirper-zero: Five to Four. The fourth turn: four fifths from G sharp make its major third, "
+                  "and the pure third is inside the root already, its fourth and fifth harmonics. Two guitars hold one low G sharp and a filter "
+                  "walks its harmonics: the album's hook, with a major third, sung by the amp: a tune nobody plays. Bars of 5/4, five fours "
+                  "against four fives. Generated by compose/chirpers12/src/chirpers12-t5.py."),
+        "tempo": BPM, "meter": "5/4", "a4": A4, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
+        "buses": {
+            "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
+            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb decay=3s mix=0.3"]},
+            "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
+                             {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
+                             "clip ceiling=-13dB",
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=9000 gain=-2dB", "lp cutoff=14250 q=0.8"]}]},
+            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=14250 q=0.8"]}]},
+            "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
+            "gtrs": {"fx": [{"type": "eq", "bands": json.loads(os.environ.get("C12T5_GEQ", '["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]'))}]},
+            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
+                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}]},
+        },
+        "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in DYN], "curve": 0}},
+                   "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
+                          {"type": "gain", "gain": {"value": os.environ.get("C12T5_MASTER", "1dB"), "mod": [{"src": "auto.dyn", "amount": 1.0}]}}]},
+        "tracks": tracks,
+    }
+
+
+def lane_at(t):
+    """the lane's value at beat t (as the engine reads it: straight lines between points)"""
+    P = sorted(LANE)
+    for (t0, v0), (t1, v1) in zip(P, P[1:]):
+        if t0 <= t <= t1: return v0 + (v1 - v0) * (t - t0) / (t1 - t0) if t1 > t0 else v1
+    return P[-1][1]
+
+
+def check():
+    out = []
+    seq = [(68 + s, d) for ph in HOOK for s, d in zip(ph, RH)]
+
+    def states(track, shift):
+        want = [nm(p + shift) for p, _ in seq]; N = sorted(T.get(track, []), key=lambda x: x["at"]); k = 0
+        for i in range(len(N) - len(seq) + 1):
+            if all(N[i + j]["pitch"] == want[j] and N[i + j]["bend"] == 0 for j in range(len(seq))) and all(abs((N[i + j + 1]["at"] - N[i + j]["at"]) - seq[j][1] * S16) < 1e-6 for j in range(len(seq) - 1)): k += 1
+        return k
+    st = {"lead": states("lead", 0), "bass (two octaves down)": states("bass", -24)}
+    out.append(f"F3 whole statements of the hook in played notes at the written pitch: {st}; total {sum(st.values())}; its pitch classes {sorted({NAMES[(68 + s) % 12] for ph in HOOK for s in ph})}")
+    good = 0
+    for name, sq in SUNG:
+        ok = sum(abs(lane_at(t + ln / 2) - math.log2(h / 8)) < 1e-4 for t, ln, h in sq); good += ok == len(sq) == 24
+        out.append(f"F3 sung by the filter: '{name}' from bar {int(sq[0][0] // BAR) + 1}: {ok} of {len(sq)} notes have the lane on their harmonic at their middle; harmonics {[h for _, _, h in sq[:6]]}...")
+    held = sorted({x['pitch'] for g in SINGERS for x in T.get(g, [])}); out.append(f"F3 statements sung whole: {good}; the singing guitars' notes, all of them: {held}")
+    harm = [x for x in T["lead"] if x["bend"] not in (0, 0.0)]; out.append(f"   the lead tuned to the harmonics: {len(harm)} notes, bends (semitones) {sorted({x['bend'] for x in harm})}")
+    nb = sum(v[1] for v in SECT.values()); both = 0
+    for b in range(nb):
+        def has(track, pieces, places):
+            return all(any(abs(x["at"] - (bar(b) + e * S16)) < 0.02 and (pieces is None or x["pitch"] in pieces) for x in T.get(track, [])) for e in places)
+        five = has("hat", ("h",), FOURS) or has("cym", ("x",), FOURS) or has("ride", ("rb",), FOURS) or has("toms", ("ft", "t3"), FOURS) or has("cl", None, FOURS)
+        four = has("kick", ("k",), FIVES) or has("toms", ("ft",), FIVES) or has("cr", None, FIVES)
+        both += five and four
+    out.append(f"F4 bars with five fours AND four fives in the notes: {both} of {nb} ({both / nb:.2f})")
+    out.append(f"F1 bars {nb}, {nb * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
+    out.append(f"   G sharp 1 = {F0:.3f} Hz; the first C is written {PURE3:.2f} cents from the tempered one: {A4 * 2 ** (-9 / 12) * 2 ** (PURE3 / 1200):.3f} Hz; 5 x G sharp 1 = {5 * F0:.3f}")
+    return "\n".join(out)
+
+
+def dump(doc):
+    lines = []
+    for k, v in doc.items():
+        if k == "tracks":
+            lines.append("tracks:")
+            lines += ["  - " + json.dumps(t) for t in v]
+        else:
+            lines.append(f"{k}: {json.dumps(v)}")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    doc = song()
+    open(OUT, "w").write(dump(doc))
+    if os.environ.get("C12T5_CHECK"): print(check())
+    if os.environ.get("C12T5_PLAN"): json.dump({"f0": F0, "bps": BPM / 60, "sung": SUNG, "sect": SECT, "bar_s": BAR * 60 / BPM}, open(os.environ["C12T5_PLAN"], "w"))
