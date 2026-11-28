@@ -194,6 +194,13 @@ class ReleasePlan(unittest.TestCase):
         self.assertTrue(all(p["tp_out"] <= -1.0 + 1e-9 for p in plan))
         json.dumps(CH.release_plan([{"lufs": np.float64(-12.0), "true_peak_dbtp": np.float64(-0.5)}] * 3)[1])  # numpy in, JSON out
 
+    def test_an_mp3_that_decodes_over_the_ceiling_is_trimmed_by_its_overshoot(self):
+        self.assertEqual(CH.MP3_PEAK_MAX, -0.3)
+        self.assertEqual(CH.mp3_trim(-0.9), 0.0)                            # under: left alone
+        self.assertEqual(CH.mp3_trim(-0.3), 0.0)                            # at the ceiling: left alone
+        self.assertEqual(CH.mp3_trim(0.38), 0.73)                           # Ring True v31: +0.38 dBFS -> -0.35
+        self.assertEqual(CH.mp3_trim(np.float64(-0.2)), 0.15)
+
 
 class RhythmTerm(unittest.TestCase):
     def _song(self, name, text):

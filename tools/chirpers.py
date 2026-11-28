@@ -544,6 +544,33 @@ def release_plan(rows, target=None, tp_ceiling=-1.0):
     return t, out
 
 
+# A released MP3 must decode under this sample peak (chirp-eco, 28 Nov, at the cut of Escapement): Ring True v31, true-peak
+# limited to -1.00 dBTP, came back from LAME at +0.38 dBFS (its rainstick and whirled tube are clean bright ticks), so
+# every player clipped it and ytpub refused the video. A track whose MP3 passes it is trimmed by the overshoot and
+# re-encoded; the trim is in release.json (mp3_trim_db), so `master` and its check follow the same gain.
+MP3_PEAK_MAX = -0.3
+
+
+def decoded_peak_db(path):
+    """A file's decoded sample peak in dBFS (float decode, streamed, so a long mix stays small in memory)."""
+    p = subprocess.Popen(["ffmpeg", "-nostats", "-loglevel", "error", "-i", path, "-map", "0:a", "-f", "f32le", "-"],
+                         stdout=subprocess.PIPE)
+    peak = 0.0
+    while True:
+        b = p.stdout.read(1 << 22)
+        if not b:
+            break
+        peak = max(peak, float(np.abs(np.frombuffer(b[:len(b) // 4 * 4], dtype="<f4")).max(initial=0.0)))
+    p.wait()
+    return float(20 * np.log10(max(peak, 1e-9)))
+
+
+def mp3_trim(peak_db, ceiling=MP3_PEAK_MAX):
+    """dB to take off a track whose MP3 decodes to PEAK_DB, so it decodes under CEILING (0 when it already does). The
+    overshoot scales with the gain, so one trim with 0.05 dB to spare lands it; 0.01 dB steps."""
+    return 0.0 if peak_db <= ceiling else round(peak_db - ceiling + 0.05, 2)
+
+
 def cmd_release(a, args):
     """Render, loudness-match and export an album as tagged MP3s with its cover (Harry's process review, 30 Oct: albums
     are started but never finished)."""
@@ -602,13 +629,32 @@ def cmd_release(a, args):
                 "-metadata", f"album_artist={album['artist']}", "-metadata", f"album={name}",
                 "-metadata", f"track={r['n']}/{len(album['tracks'])}", "-metadata", f"date={album.get('year', '')}", mp3]
             ok = subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+            pk, trim = (decoded_peak_db(mp3), 0.0) if ok else (None, 0.0)
+            for _ in range(3):
+                cut = mp3_trim(pk) if ok else 0.0
+                if not cut:
+                    break
+                trim = round(trim + cut, 2)
+                p.update({"gain_db": round(p["gain_db"] - cut, 2), "capped": True})
+                p.update({"lufs_out": round(r["lufs"] + p["gain_db"], 1), "tp_out": round(r["true_peak_dbtp"] + p["gain_db"], 2)})
+                cmd[cmd.index("-af") + 1] = f"volume={p['gain_db']}dB"
+                ok = subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+                pk = decoded_peak_db(mp3) if ok else None
+            if ok:
+                p.update({"mp3_peak_db": round(pk, 2), **({"mp3_trim_db": trim} if trim else {})})
             report["tracks"].append({**{k: r[k] for k in ("n", "id", "title", "dur", "lufs", "true_peak_dbtp",
                                                            "longest_pinned_run")}, **p, "file": os.path.basename(mp3) if ok else None})
             print(f"{r['n']:2d} {r['title'][:28]:28s} {r['lufs']:6.1f} LUFS  TP {r['true_peak_dbtp']:6.2f}  gain {p['gain_db']:+5.1f}"
                   f" -> {p['lufs_out']:6.1f} LUFS TP {p['tp_out']:6.2f}{'  (capped by true peak)' if p['capped'] else ''}"
-                  f"{'  FLAT ' + str(r['longest_pinned_run']) if r['longest_pinned_run'] >= 4 else ''}{'' if ok else '  ENCODE FAILED'}")
+                  f"{'  FLAT ' + str(r['longest_pinned_run']) if r['longest_pinned_run'] >= 4 else ''}{'' if ok else '  ENCODE FAILED'}"
+                  f"{f'  (MP3 overshoot: trimmed {trim} dB, decodes at {pk:.2f} dBFS)' if trim and pk is not None else ''}")
         if a.mix and len(rows) > 1:
             report["mix"] = mix_release(a, album, rows, plan, pin, work, out_dir, art, env)
+            if report["mix"].get("file"):
+                mpk = decoded_peak_db(os.path.join(out_dir, report["mix"]["file"]))
+                report["mix"]["mp3_peak_db"] = round(mpk, 2)
+                if mpk > MP3_PEAK_MAX:
+                    print(f"WARNING: the continuous mix's MP3 decodes at {mpk:+.2f} dBFS, over {MP3_PEAK_MAX}", file=sys.stderr)
         with open(os.path.join(out_dir, "release.json"), "w") as f:
             json.dump(report, f, indent=1)
         print(f"{name}: {len(rows)} tracks at {target:.1f} LUFS -> {out_dir}")
