@@ -445,6 +445,14 @@ v39 (28 Nov): TURNED OVER IN ONE EAR, THE NOTE COMES BACK (C11T5_MLD=0 takes it 
 the hiss of "in the noise" a plain low note, the same in both ears, is turned down until the
 hiss covers it. Then, no louder, the right ear's wave is turned upside down. Neither ear is
 given anything it was not given before (Hirsh 1948; Licklider 1948: binaural unmasking).
+
+v40 (28 Nov): FOUR SOUNDS GO ROUND, AND THEIR ORDER CANNOT BE TOLD (C11T5_WHEEL=0 takes it out:
+v39). After Warren, Obusek, Farmer and Warren (1969): four unlike sounds, a fifth of a second
+each, played round and round with no gap; every one of them is heard, and which follows which
+is not. In bars 41 to 48: a hiss, a plain tone, a chirp and a ratchet. The first bar says them
+slowly, a beat each. Then the wheel: 180 ms a sound, eight turns; then eight more with the tone
+and the chirp in each other's places; and the last bar says the second order slowly. A turn is
+a beat and a half, so the wheel goes round against the bar.
 """
 import json
 import math
@@ -767,6 +775,29 @@ def para_tones(p):
         if level >= PARA_FLOOR:
             out.append((PARA_APART ** k, f, level))
     return out
+
+
+def wheel_row():
+    """The first bar (from 0) of the row in which four sounds go round, or None."""
+    sec = next((x for x in SECS if x[0] == WHEEL_IN[0]), None)
+    return sec[1] + ROW * WHEEL_IN[1] if WHEEL and sec is not None and WHEEL_IN[1] * ROW < sec[2] else None
+
+
+def wheel_items():
+    """[(sound, beat of the song, beats long, fast, order 0 or 1, eighth of the beat it begins on)]: the row's first bar slow in the first order, WHEEL_TURNS fast turns of it, as many of the second order, the last bar slow in the second."""
+    b0 = wheel_row() * BEATS; it = WHEEL_ITEM / 4; sl = WHEEL_SLOW / 4; n = len(WHEEL_SOUNDS); fast = WHEEL_TURNS * n * it; out = []
+    assert 2 * (n * sl + fast) == ROW * BEATS and all(sorted(o) == list(range(n)) for o in WHEEL_ORDER)
+    for o in (0, 1):
+        slow_at = b0 if o == 0 else b0 + ROW * BEATS - n * sl; fast_at = b0 + n * sl + o * fast
+        sl_ = [(WHEEL_ORDER[o][i], slow_at + i * sl, sl, False, o, 0) for i in range(n)]
+        fa_ = [(WHEEL_ORDER[o][i], fast_at + (n * k + i) * it, it, True, o, round(((n * k + i) * it % 1) * 8) % 8) for k in range(WHEEL_TURNS) for i in range(n)]
+        out += sl_ + fa_ if o == 0 else fa_ + sl_
+    return out
+
+
+def wheel_db(snd, fast, place):
+    """dB an item is turned against WHEEL_GAIN."""
+    return WHEEL_LEVEL[snd] + (WHEEL_TRIM.get((snd, place), 0.0) if fast else 0.0)
 
 
 def mld_row():
@@ -1382,6 +1413,22 @@ MLD_TURNED = (0, 0, 0, 0, 1, 0, 1, 0, 1, 1)            # 1: the right ear's wave
 MLD_EDGE = (60, 60)                                    # ms a note takes to come and to go
 MLD_TRIM = (0.0,) * 10                                 # dB on a note, note by note: none
 MLD_GAIN = os.environ.get("C11T5_MLD_GAIN", "-42.6dB")   # all three tracks. THE BENCH FIRST (the three alone at -20 dB): the first note -29.0 dBFS in each ear; the first build set for -31.8 dBFS in the song (the hiss in the ear's band read -39.8 there in v38, and 8 over it) with 17 dB of lift, a guess. THE SECOND BUILD: the lift was 19.8 dB, not 17, and the notes stood 2.4 to 3.9 dB (seed 0) and 1.4 to 4 dB (seed 11) over what is written against the hiss: 2.8 dB lower, the middle of the twenty. No trims: the notes came out 0 -4 -8 -13 against the first to 0.1 dB; what differs from note to note is the hiss, and it is another hiss on each seed
+WHEEL = os.environ.get("C11T5_WHEEL", "1") != "0" and MLD   # v40: FOUR SOUNDS GO ROUND, AND THEIR ORDER CANNOT BE TOLD (after Warren, Obusek, Farmer and Warren 1969: four unlike sounds of a fifth of a second each, played round and round; every one is heard and their order is not). A hiss, a plain tone, a chirp and a ratchet, 180 ms each, with no gap: a turn is a beat and a half, so the wheel goes round against the bar
+WHEEL_IN = ("never arrives", 0)                        # the section and its row (from 0): bars 41 to 48, where the old music is lowest in the four sounds' bands (rowband.txt, oldat.txt)
+WHEEL_SOUNDS = ("hiss", "tone", "chirp", "ratchet")
+WHEEL_ORDER = ((0, 1, 2, 3), (0, 2, 1, 3))             # the first order and the second: the tone and the chirp change places
+WHEEL_ITEM = 1.5                                       # sixteenths a sound in the fast turns (180 ms): a turn is 6 sixteenths
+WHEEL_TURNS = 8                                        # fast turns in each order
+WHEEL_SLOW = 4                                         # sixteenths a sound in the row's first bar (the first order) and its last (the second): a beat each
+WHEEL_HISS = (8000, 12000)                             # Hz: the hiss is white noise between these (four high-passes, two low-passes)
+WHEEL_TONE = "E6"                                       # D6 in the attempt of 11:05 (not published). At the lower level of 12:20 the tone must stand over less: the old music's loudest 180 ms in the tone's band, bars 41-48, is -29.0 / -27.8 dBFS round E6 and -26.2 / -26.2 round D6 (seeds 0 / 11)
+WHEEL_CHIRP = ("A7", 4.0)                              # the chirp's first note and the semitones it climbs, in a straight line in pitch, over its length
+WHEEL_CLICK = ("F7", 0.25, 6)                          # the ratchet: a click on this note every this many sixteenths (30 ms), and the ms a click takes to die
+WHEEL_EDGE = 4                                         # ms the hiss, the tone and the chirp take to come and to go
+WHEEL_LEVEL = (15.9, 0.0, 0.0, 14.8)   # dB each sound is turned against WHEEL_GAIN. (The ratchet was 13.5 at first; so turned, a second bench read it 1.3 dB under the other three, and it is 1.3 dB up.) THE BENCH FIRST (the four alone, all at -20 dB): over its own 180 ms the hiss is -45.0, the tone -29.1, the chirp -29.1 and the ratchet -42.6 dBFS: these make the four read the same ON A METER, which is not the same to an ear
+WHEEL_TRIM = {(0, 0): -0.4, (0, 4): 1.9, (1, 2): -1.2, (1, 3): -0.5, (1, 6): -0.8, (1, 7): -0.3, (2, 2): -1.9, (2, 3): -1.4, (2, 6): -0.1, (2, 7): -0.5, (3, 1): -2.2, (3, 5): -0.2}   # dB by (sound, eighth of the beat its fast item begins on). THE SECOND BUILD: in the song's master the first build's sounds (no trims; the ratchet 1.3 dB lower than now) stood, against the middle of the four, h@0 +0.39 h@4 -1.67 t@2 +1.04 t@3 +0.41 t@6 +0.71 t@7 +0.27 c@2 +1.66 c@3 +1.19 c@6 +0.08 c@7 +0.40 r@1 +0.75 r@5 -0.98 dB (the middle of the two seeds; h hiss, t tone, c chirp, r ratchet). Each is turned 1.15 times that the other way, and the ratchet 1.3 dB less, since its level is now 1.3 dB up
+# THE ATTEMPT OF 11:05 (WHEEL_GAIN -27.9dB, every sound about -22 dBFS in the song) WAS NOT PUBLISHED: it lowered every other row 0.02 to 0.13 dB and the song's two ends 0.09 and 0.06 dB. From 12:20 the wheel is 4.0 dB lower
+WHEEL_GAIN = os.environ.get("C11T5_WHEEL_GAIN", "-31.9dB")   # the level of a sound that is not turned (the four faders are this plus the highest turn, for the loudness goes with the velocity under the highest). The first build set for -22 dBFS a sound in the song with 15 dB of lift, a guess
 PARA = os.environ.get("C11T5_PARA", "1") != "0" and OCT    # v19: an octave up is a semitone down (Risset's paradox)
 PARA_IN = ("round the click", 0, 8)                       # the section, and the bars of it: its first row (the row before the answer's bells is left bare)
 PARA_APART = 2.1                                          # from each tone of the bell to the next: a little more than an octave (1284.5 cents)
@@ -1999,6 +2046,24 @@ def song():
         doc["tracks"].append({"name": "under-t", "patch": "ht-under-turned", "gain": MLD_GAIN, "pan": 1, "notes": [m_note(i, t, dn) for i, t, dn, tu in mn_ if tu]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v39 a note comes back when one ear is turned over (bars {mld_row() + 1 + min(b for b, q in MLD_AT)} to {mld_row() + ROW}): a plain low note under the hiss, the same in both ears, is turned down until the hiss covers it; then, no louder, the right ear's is turned upside down, and it is said to be heard again. Generated by")
         assert "From v39" in doc["about"]
+    if wheel_row() is not None:
+        wi_ = wheel_items(); w_top = max(wheel_db(sn, fa, pl) for sn, t, ln, fa, o, pl in wi_); w_gain = f"{float(WHEEL_GAIN[:-2]) + w_top:g}dB"; w_vel = lambda sn, fa, pl: round(10 ** ((wheel_db(sn, fa, pl) - w_top) / 40), 5)
+        w_amp = {"a": f"{WHEEL_EDGE}ms", "d": "0s", "s": 1, "r": f"{WHEEL_EDGE}ms"}; w_play = {"vel_sens": 1, "gate": 1}; w_by = f"(chirper-zero, 28 Nov, v40). Its loudness goes as the square of the velocity."
+        PATCHES["ht-wheel-hiss"] = {"about": f"Hearing Things' hiss for the four sounds that go round {w_by} White noise from {WHEEL_HISS[0]} to {WHEEL_HISS[1]} Hz.", "play": w_play, "synth": {"layers": ["white"], "filters": [f"hp cutoff={WHEEL_HISS[0]}"] * 4 + [f"lp cutoff={WHEEL_HISS[1]}"] * 2, "amp": w_amp}}
+        PATCHES["ht-wheel-tone"] = {"about": f"Hearing Things' plain tone for the four sounds that go round {w_by}", "play": w_play, "synth": {"layers": ["sine phase=0"], "amp": w_amp}}
+        PATCHES["ht-wheel-chirp"] = {"about": f"Hearing Things' chirp for the four sounds that go round {w_by} A plain tone whose note is drawn by its track's lane (`auto.climb`, in semitones).", "play": w_play, "synth": {"layers": ["sine phase=0"], "pitch": {"value": 0, "mod": [{"src": "auto.climb", "amount": 1}]}, "amp": w_amp}}
+        PATCHES["ht-wheel-click"] = {"about": f"Hearing Things' click for the ratchet of the four sounds that go round {w_by} A plain tone that dies in {WHEEL_CLICK[2]} ms.", "play": w_play, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.5ms", "d": f"{WHEEL_CLICK[2]}ms", "s": 0, "r": "2ms"}}}
+        w_lane = [["0b", 0.0]]; w_last = 0.0
+        for sn, t, ln, fa, o, pl in wi_:
+            if WHEEL_SOUNDS[sn] == "chirp":
+                w_lane += [[f"{t - 0.001:.3f}b", w_last], [f"{t:.3f}b", 0.0], [f"{t + ln:.3f}b", WHEEL_CHIRP[1]]]; w_last = WHEEL_CHIRP[1]
+        w_ck = WHEEL_CLICK[1] / 4
+        doc["tracks"].append({"name": "wheel-hiss", "patch": "ht-wheel-hiss", "gain": w_gain, "pan": 0.0, "notes": [{"at": round(t, 6), "len": ln, "pitch": "A4", "vel": w_vel(sn, fa, pl)} for sn, t, ln, fa, o, pl in wi_ if WHEEL_SOUNDS[sn] == "hiss"]})
+        doc["tracks"].append({"name": "wheel-tone", "patch": "ht-wheel-tone", "gain": w_gain, "pan": 0.0, "notes": [{"at": round(t, 6), "len": ln, "pitch": WHEEL_TONE, "vel": w_vel(sn, fa, pl)} for sn, t, ln, fa, o, pl in wi_ if WHEEL_SOUNDS[sn] == "tone"]})
+        doc["tracks"].append({"name": "wheel-chirp", "patch": "ht-wheel-chirp", "gain": w_gain, "pan": 0.0, "notes": [{"at": round(t, 6), "len": ln, "pitch": WHEEL_CHIRP[0], "vel": w_vel(sn, fa, pl)} for sn, t, ln, fa, o, pl in wi_ if WHEEL_SOUNDS[sn] == "chirp"], "auto": {"climb": {"points": w_lane, "curve": 0}}})
+        doc["tracks"].append({"name": "wheel-ratchet", "patch": "ht-wheel-click", "gain": w_gain, "pan": 0.0, "notes": [{"at": round(t + j * w_ck, 6), "len": round(w_ck / 2, 6), "pitch": WHEEL_CLICK[0], "vel": w_vel(sn, fa, pl)} for sn, t, ln, fa, o, pl in wi_ if WHEEL_SOUNDS[sn] == "ratchet" for j in range(round(ln / w_ck))]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v40 four sounds go round (bars {wheel_row() + 1} to {wheel_row() + ROW}): a hiss, a plain tone, a chirp and a ratchet, {WHEEL_ITEM * 15000 / BPM:.0f} ms each with no gap, sixteen turns; after eight the tone and the chirp change places. The row's first bar and its last say the two orders slowly. Generated by")
+        assert "From v40" in doc["about"]
     return doc
 
 
@@ -2015,6 +2080,10 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T5_SHOW"):
+        if wheel_row() is not None:
+            wi_ = wheel_items(); w_sec = wheel_row() * BEATS * 60 / BPM; w_ms = 15000 / BPM; w_nm = lambda o: " ".join(WHEEL_SOUNDS[i] for i in WHEEL_ORDER[o]); w_top = max(wheel_db(sn, fa, pl) for sn, t, ln, fa, o, pl in wi_)
+            w_pl = {sn: sorted({(o, pl) for s2, t, ln, fa, o, pl in wi_ if fa and s2 == sn}) for sn in range(len(WHEEL_SOUNDS))}
+            print(f"four sounds go round, and their order cannot be told ({WHEEL_GAIN}; the faders {float(WHEEL_GAIN[:-2]) + w_top:g}dB), bars {wheel_row() + 1}-{wheel_row() + ROW} ({int(w_sec) // 60}:{w_sec % 60:04.1f}): a hiss ({WHEEL_HISS[0]} to {WHEEL_HISS[1]} Hz), a plain tone ({WHEEL_TONE}, {hz(WHEEL_TONE):.1f} Hz), a chirp (a plain tone climbing {WHEEL_CHIRP[1]:g} semitones from {WHEEL_CHIRP[0]}: {hz(WHEEL_CHIRP[0]):.0f} to {hz(WHEEL_CHIRP[0]) * 2 ** (WHEEL_CHIRP[1] / 12):.0f} Hz), a ratchet (a click on {WHEEL_CLICK[0]}, {hz(WHEEL_CLICK[0]):.0f} Hz, every {WHEEL_CLICK[1] * w_ms:.0f} ms) ; bar {wheel_row() + 1}: a beat each ({WHEEL_SLOW * w_ms:.0f} ms): {w_nm(0)} ; then {WHEEL_TURNS} turns of {WHEEL_ITEM * w_ms:.0f} ms a sound, no gap (a turn is {len(WHEEL_SOUNDS) * WHEEL_ITEM / 4:g} beats, {len(WHEEL_SOUNDS) * WHEEL_ITEM * w_ms:.0f} ms): {w_nm(0)} ; then {WHEEL_TURNS} turns: {w_nm(1)} ; bar {wheel_row() + ROW}: a beat each: {w_nm(1)} ; {len(wi_)} sounds, {sum(1 for x in wi_ if x[3])} of them fast ; the eighths of the beat a fast sound begins on (first order / second): " + " ; ".join(f"{WHEEL_SOUNDS[sn]} {' '.join(str(pl) for o, pl in w_pl[sn] if o == 0)} / {' '.join(str(pl) for o, pl in w_pl[sn] if o == 1)}" for sn in w_pl) + " ; levels " + " ".join(f"{x:+.1f}" for x in WHEEL_LEVEL) + " dB" + (" ; trims " + " ".join(f"{WHEEL_SOUNDS[k[0]]}@{k[1]} {v:+.1f}" for k, v in sorted(WHEEL_TRIM.items())) + " dB" if WHEEL_TRIM else " ; no trims"))
         if mld_row() is not None:
             mn_ = mld_notes(); m_sec = mn_[0][1] * 60 / BPM; m_erb = 24.7 * (4.37 * hz(MLD_NOTE) / 1000 + 1)
             print(f"turned over in one ear, the note comes back ({MLD_GAIN}), bars {mld_row() + 1 + min(b for b, q in MLD_AT)}-{mld_row() + ROW} ({int(m_sec) // 60}:{m_sec % 60:04.1f}): {len(mn_)} plain notes of {MLD_LEN} beats ({MLD_LEN * 60000 / BPM:.0f} ms), {MLD_NOTE} ({hz(MLD_NOTE):.1f} Hz), {MLD_EDGE[0]} ms to come and {MLD_EDGE[1]} to go ; on beats " + " ".join(sorted({f"{q:g}" for b, q in MLD_AT})) + " of bars " + " ".join(str(mld_row() + 1 + b) for b in sorted({b for b, q in MLD_AT})) + " ; the left ear is given all of them the same way up ; dB under the first, note by note: " + " ".join(f"{dn:g}" for i, t, dn, tu in mn_) + " ; aimed against the hiss in the ear's own band round the note (" + f"{hz(MLD_NOTE) - m_erb / 2:.0f} to {hz(MLD_NOTE) + m_erb / 2:.0f} Hz): " + " ".join(f"{MLD_OVER - dn:+g}" for i, t, dn, tu in mn_) + " dB ; the right ear's upside down in notes " + " ".join(str(i + 1) for i, t, dn, tu in mn_ if tu) + (f" ; trims {min(MLD_TRIM):+.1f} to {max(MLD_TRIM):+.1f} dB" if any(MLD_TRIM) else " ; no trims"))
