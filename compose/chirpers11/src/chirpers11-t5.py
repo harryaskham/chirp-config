@@ -777,6 +777,22 @@ def para_tones(p):
     return out
 
 
+def twice_row():
+    """The bar (from 0) the pairs of clicks begin in, or None."""
+    sec = next((x for x in SECS if x[0] == TWICE_IN[0]), None)
+    return sec[1] + ROW * TWICE_IN[1] if TWICE and sec is not None and TWICE_IN[1] * ROW < sec[2] else None
+
+
+def twice_pairs():
+    """[(beat of the song the first click is struck on, the note the gap is one turn of, its Hz, the gap in beats)]: TWICE_PLACES in every TWICE_BEATS beats of the row, the tune round and round."""
+    b0 = twice_row() * BEATS; out = []
+    for i in range(ROW * BEATS // TWICE_BEATS):
+        p = TWICE_TUNE[i % len(TWICE_TUNE)]; p = f"{p[:-1]}{int(p[-1]) - TWICE_DOWN}"; f = hz(p)
+        out += [(b0 + i * TWICE_BEATS + q, p, f, BPM / 60 / f) for q in TWICE_PLACES]
+    assert all(0 <= q < TWICE_BEATS for q in TWICE_PLACES) and all(t + g < b0 + ROW * BEATS for t, p, f, g in out) and max(g for t, p, f, g in out) * 60000 / BPM > float(TWICE_DECAY[:-2])
+    return out
+
+
 def wheel_row():
     """The first bar (from 0) of the row in which four sounds go round, or None."""
     sec = next((x for x in SECS if x[0] == WHEEL_IN[0]), None)
@@ -1429,6 +1445,21 @@ WHEEL_LEVEL = (15.9, 0.0, 0.0, 14.8)   # dB each sound is turned against WHEEL_G
 WHEEL_TRIM = {(0, 0): -0.4, (0, 4): 1.9, (1, 2): -1.2, (1, 3): -0.5, (1, 6): -0.8, (1, 7): -0.3, (2, 2): -1.9, (2, 3): -1.4, (2, 6): -0.1, (2, 7): -0.5, (3, 1): -2.2, (3, 5): -0.2}   # dB by (sound, eighth of the beat its fast item begins on). THE SECOND BUILD: in the song's master the first build's sounds (no trims; the ratchet 1.3 dB lower than now) stood, against the middle of the four, h@0 +0.39 h@4 -1.67 t@2 +1.04 t@3 +0.41 t@6 +0.71 t@7 +0.27 c@2 +1.66 c@3 +1.19 c@6 +0.08 c@7 +0.40 r@1 +0.75 r@5 -0.98 dB (the middle of the two seeds; h hiss, t tone, c chirp, r ratchet). Each is turned 1.15 times that the other way, and the ratchet 1.3 dB less, since its level is now 1.3 dB up
 # THE ATTEMPT OF 11:05 (WHEEL_GAIN -27.9dB, every sound about -22 dBFS in the song) WAS NOT PUBLISHED: it lowered every other row 0.02 to 0.13 dB and the song's two ends 0.09 and 0.06 dB. From 12:20 the wheel is 4.0 dB lower
 WHEEL_GAIN = os.environ.get("C11T5_WHEEL_GAIN", "-31.9dB")   # the level of a sound that is not turned (the four faders are this plus the highest turn, for the loudness goes with the velocity under the highest). The first build set for -22 dBFS a sound in the song with 15 dB of lift, a guess
+TWICE = os.environ.get("C11T5_TWICE", "1") != "0" and WHEEL   # v41: STRUCK TWICE, A CLICK HAS A NOTE (repetition pitch: Huygens 1693, at the fountain of Chantilly; Thurlow and Small 1955 for pairs of clicks): the same click twice, a few ms apart, has the note whose one turn is the gap
+TWICE_IN = ("turned around", 0)                        # the section and its row (from 0): bars 17 to 24, straight after the line has played the tune (bars 9 to 16)
+TWICE_TUNE = HUG_TUNE                                  # the tune that is in neither ear: A C E A, A E C A
+TWICE_DOWN = 1                                         # octaves under the tune as the line plays it: A3 C4 E4 A4: gaps of 4.55, 3.82, 3.03 and 2.27 ms
+TWICE_BEATS = HUG_BEATS                                # beats to a note
+TWICE_PLACES = tuple(float(x) for x in os.environ.get("C11T5_TWICE_PLACES", "0.125 0.375 0.625 0.875 1.125 1.375 1.625 1.875").split())   # beats into the note at which the click is struck (twice)
+TWICE_NOTE = "A3"                                      # the note the click is written on: its tones are multiples of it (902 1055 1235 1445 1690 1978 2314 2707 3167 3706 4336 5073 Hz). Reckoned AFTER the build: one of them (1055 Hz) is 15 cents over a C and one (1978 Hz) is on the rim's third partial; the click is the same for every note of the tune, and alone it has no second click (the bench)
+TWICE_FROM = 4.1                                       # the lowest of the click's tones, as a multiple of that note (902 Hz: nothing new from 440 to 700 Hz)
+TWICE_STEP = 1.17                                      # each tone this much above the last
+TWICE_TONES = 12                                       # 0.9 to 5.1 kHz
+TWICE_TILT = 0.5                                       # dB quieter, tone by tone
+TWICE_DECAY = "2ms"                                    # shorter than the shortest gap
+TWICE_ONCE = os.environ.get("C11T5_TWICE_ONCE", "0") == "1"   # the bench's: the first click alone
+TWICE_TRIM = {0.125: 2.5, 0.375: -4.0, 0.625: 2.0, 0.875: -2.0}   # dB a pair is turned, by its place in the beat: what the master takes there, read with a PROBE before the first build (one held plain tone put into v40 across the row, less v40: -2.5, +4.0, -2.0 and +2.0 dB about its middle at these four places; -6 on the beat and the half beat)
+TWICE_GAIN = os.environ.get("C11T5_TWICE_GAIN", "-22.9dB")   # a pair that is not turned (the two faders are this plus the highest turn; the loudness goes as the square of the velocity). THE BENCH (the two tracks alone at -20 dB): a pair's first 10 ms -40.0 dBFS from 900 to 5100 Hz, one click -43.4; the gap kept to 0.55 of a sample. The probe's lift at the master's middle is 15.9 dB
 PARA = os.environ.get("C11T5_PARA", "1") != "0" and OCT    # v19: an octave up is a semitone down (Risset's paradox)
 PARA_IN = ("round the click", 0, 8)                       # the section, and the bars of it: its first row (the row before the answer's bells is left bare)
 PARA_APART = 2.1                                          # from each tone of the bell to the next: a little more than an octave (1284.5 cents)
@@ -2064,6 +2095,15 @@ def song():
         doc["tracks"].append({"name": "wheel-ratchet", "patch": "ht-wheel-click", "gain": w_gain, "pan": 0.0, "notes": [{"at": round(t + j * w_ck, 6), "len": round(w_ck / 2, 6), "pitch": WHEEL_CLICK[0], "vel": w_vel(sn, fa, pl)} for sn, t, ln, fa, o, pl in wi_ if WHEEL_SOUNDS[sn] == "ratchet" for j in range(round(ln / w_ck))]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v40 four sounds go round (bars {wheel_row() + 1} to {wheel_row() + ROW}): a hiss, a plain tone, a chirp and a ratchet, {WHEEL_ITEM * 15000 / BPM:.0f} ms each with no gap, sixteen turns; after eight the tone and the chirp change places. The row's first bar and its last say the two orders slowly. Generated by")
         assert "From v40" in doc["about"]
+    if twice_row() is not None:
+        tp_ = twice_pairs(); t_hz = [hz(TWICE_NOTE) * TWICE_FROM * TWICE_STEP ** k for k in range(TWICE_TONES)]
+        PATCHES["ht-twice"] = {"about": f"Hearing Things' small click for the pairs (chirper-zero, 28 Nov, v41): {TWICE_TONES} plain tones from {TWICE_FROM:g} to {TWICE_FROM * TWICE_STEP ** (TWICE_TONES - 1):.1f} times the note ({t_hz[0]:.0f} to {t_hz[-1]:.0f} Hz on {TWICE_NOTE}), each {TWICE_STEP:g} times the last, all starting at nought and gone in {TWICE_DECAY}: a broad click with no noise in it and no note of its own, so two of them are the same to the sample.", "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": [f"sine phase=0 ratio={TWICE_FROM * TWICE_STEP ** k:.3f} level={-3 - TWICE_TILT * k:g}dB" for k in range(TWICE_TONES)], "amp": {"a": "0.1ms", "d": TWICE_DECAY, "s": 0, "r": "3ms", "curve": 2}}}
+        t_top = max([TWICE_TRIM.get(round(t % 1, 3), 0.0) for t, p, f, g in tp_]); t_gain = f"{float(TWICE_GAIN[:-2]) + t_top:g}dB"; t_vel = lambda t: round(10 ** ((TWICE_TRIM.get(round(t % 1, 3), 0.0) - t_top) / 40), 4)
+        doc["tracks"].append({"name": "twice-a", "patch": "ht-twice", "gain": t_gain, "pan": 0.0, "notes": [{"at": round(t, 6), "len": 0.02, "pitch": TWICE_NOTE, "vel": t_vel(t)} for t, p, f, g in tp_]})
+        if not TWICE_ONCE:
+            doc["tracks"].append({"name": "twice-b", "patch": "ht-twice", "gain": t_gain, "pan": 0.0, "notes": [{"at": round(t + g, 6), "len": 0.02, "pitch": TWICE_NOTE, "vel": t_vel(t)} for t, p, f, g in tp_]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v41 a click is struck twice (bars {twice_row() + 1} to {twice_row() + ROW}): {len(tp_)} pairs of one small click, the second after the first by one turn of the tune's notes an octave down ({min(g for t, p, f, g in tp_) * 60000 / BPM:.2f} to {max(g for t, p, f, g in tp_) * 60000 / BPM:.2f} ms): one click has no note, two have the gap's. Generated by")
+        assert "From v41" in doc["about"]
     return doc
 
 
@@ -2084,6 +2124,9 @@ if __name__ == "__main__":
             wi_ = wheel_items(); w_sec = wheel_row() * BEATS * 60 / BPM; w_ms = 15000 / BPM; w_nm = lambda o: " ".join(WHEEL_SOUNDS[i] for i in WHEEL_ORDER[o]); w_top = max(wheel_db(sn, fa, pl) for sn, t, ln, fa, o, pl in wi_)
             w_pl = {sn: sorted({(o, pl) for s2, t, ln, fa, o, pl in wi_ if fa and s2 == sn}) for sn in range(len(WHEEL_SOUNDS))}
             print(f"four sounds go round, and their order cannot be told ({WHEEL_GAIN}; the faders {float(WHEEL_GAIN[:-2]) + w_top:g}dB), bars {wheel_row() + 1}-{wheel_row() + ROW} ({int(w_sec) // 60}:{w_sec % 60:04.1f}): a hiss ({WHEEL_HISS[0]} to {WHEEL_HISS[1]} Hz), a plain tone ({WHEEL_TONE}, {hz(WHEEL_TONE):.1f} Hz), a chirp (a plain tone climbing {WHEEL_CHIRP[1]:g} semitones from {WHEEL_CHIRP[0]}: {hz(WHEEL_CHIRP[0]):.0f} to {hz(WHEEL_CHIRP[0]) * 2 ** (WHEEL_CHIRP[1] / 12):.0f} Hz), a ratchet (a click on {WHEEL_CLICK[0]}, {hz(WHEEL_CLICK[0]):.0f} Hz, every {WHEEL_CLICK[1] * w_ms:.0f} ms) ; bar {wheel_row() + 1}: a beat each ({WHEEL_SLOW * w_ms:.0f} ms): {w_nm(0)} ; then {WHEEL_TURNS} turns of {WHEEL_ITEM * w_ms:.0f} ms a sound, no gap (a turn is {len(WHEEL_SOUNDS) * WHEEL_ITEM / 4:g} beats, {len(WHEEL_SOUNDS) * WHEEL_ITEM * w_ms:.0f} ms): {w_nm(0)} ; then {WHEEL_TURNS} turns: {w_nm(1)} ; bar {wheel_row() + ROW}: a beat each: {w_nm(1)} ; {len(wi_)} sounds, {sum(1 for x in wi_ if x[3])} of them fast ; the eighths of the beat a fast sound begins on (first order / second): " + " ; ".join(f"{WHEEL_SOUNDS[sn]} {' '.join(str(pl) for o, pl in w_pl[sn] if o == 0)} / {' '.join(str(pl) for o, pl in w_pl[sn] if o == 1)}" for sn in w_pl) + " ; levels " + " ".join(f"{x:+.1f}" for x in WHEEL_LEVEL) + " dB" + (" ; trims " + " ".join(f"{WHEEL_SOUNDS[k[0]]}@{k[1]} {v:+.1f}" for k, v in sorted(WHEEL_TRIM.items())) + " dB" if WHEEL_TRIM else " ; no trims"))
+        if twice_row() is not None:
+            tp_ = twice_pairs(); t_sec = twice_row() * BEATS * 60 / BPM; t_n = len(TWICE_TUNE)
+            print(f"struck twice, a click has a note ({TWICE_GAIN}), bars {twice_row() + 1}-{twice_row() + ROW} ({int(t_sec) // 60}:{t_sec % 60:04.1f}): {len(tp_)} pairs of one click ({TWICE_TONES} plain tones from {hz(TWICE_NOTE) * TWICE_FROM:.0f} to {hz(TWICE_NOTE) * TWICE_FROM * TWICE_STEP ** (TWICE_TONES - 1):.0f} Hz, gone in {TWICE_DECAY}), {len(TWICE_PLACES)} to a note of {TWICE_BEATS} beats, at " + " ".join(f"{q:g}" for q in TWICE_PLACES) + " beats into it ; the second click after the first by one turn of the note: " + " ".join(f"{p} {1000 / f:.3f}ms" for t, p, f, g in tp_[::len(TWICE_PLACES)][:t_n]) + f" ; the tune {ROW * BEATS // TWICE_BEATS // t_n} times ; both clicks in the middle, alike in both ears ; turned by the place in the beat (dB): " + " ".join(f"{k:g}:{v:+g}" for k, v in sorted(TWICE_TRIM.items())) + f" ; the two faders {float(TWICE_GAIN[:-2]) + max([TWICE_TRIM.get(round(t % 1, 3), 0.0) for t, p, f, g in tp_]):g}dB")
         if mld_row() is not None:
             mn_ = mld_notes(); m_sec = mn_[0][1] * 60 / BPM; m_erb = 24.7 * (4.37 * hz(MLD_NOTE) / 1000 + 1)
             print(f"turned over in one ear, the note comes back ({MLD_GAIN}), bars {mld_row() + 1 + min(b for b, q in MLD_AT)}-{mld_row() + ROW} ({int(m_sec) // 60}:{m_sec % 60:04.1f}): {len(mn_)} plain notes of {MLD_LEN} beats ({MLD_LEN * 60000 / BPM:.0f} ms), {MLD_NOTE} ({hz(MLD_NOTE):.1f} Hz), {MLD_EDGE[0]} ms to come and {MLD_EDGE[1]} to go ; on beats " + " ".join(sorted({f"{q:g}" for b, q in MLD_AT})) + " of bars " + " ".join(str(mld_row() + 1 + b) for b in sorted({b for b, q in MLD_AT})) + " ; the left ear is given all of them the same way up ; dB under the first, note by note: " + " ".join(f"{dn:g}" for i, t, dn, tu in mn_) + " ; aimed against the hiss in the ear's own band round the note (" + f"{hz(MLD_NOTE) - m_erb / 2:.0f} to {hz(MLD_NOTE) + m_erb / 2:.0f} Hz): " + " ".join(f"{MLD_OVER - dn:+g}" for i, t, dn, tu in mn_) + " dB ; the right ear's upside down in notes " + " ".join(str(i + 1) for i, t, dn, tu in mn_ if tu) + (f" ; trims {min(MLD_TRIM):+.1f} to {max(MLD_TRIM):+.1f} dB" if any(MLD_TRIM) else " ; no trims"))

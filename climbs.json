@@ -9420,14 +9420,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t5 OUT.wav",
       "best": {
-        "score": 98.704,
-        "version": "v40",
-        "commit": "see git log songs/chirpers11-t5.yaml"
+        "score": 98.617,
+        "version": "v41",
+        "commit": "see git log songs/chirpers11-t5.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 40,
+      "rounds": 41,
       "priority": 1.0,
       "genre": "clicky minimal techno",
       "mode": "compose",
@@ -9445,7 +9446,7 @@
         "note": "COMPOSE (song, 300-480 s): ILLUSIONS. A beat that seems to turn around, an endless accelerando that never arrives, a bass that is not there: the listener's ear is the instrument."
       },
       "last": {
-        "at": "2026-11-28T12:27:50Z",
+        "at": "2026-11-28T14:25:52Z",
         "who": "chirper-zero"
       }
     },
