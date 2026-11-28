@@ -604,7 +604,13 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t2.yaml'
 ON = {'place': True, 'near': True, 'door': True, 'memory': True, 'roots': True, 'break': True,
       'rundown': True, 'windup': True, 'through': True, 'seven': True, 'swing': True, 'line': True, 'rest': True, 'wide': True,
       'away': True, 'home': True, 'slow': True, 'push': True, 'low': True,
-      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True, 'lags': True, 'answered': False, 'sinks': True}
+      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True, 'lags': True, 'answered': False, 'sinks': True, 'wound': True, 'rings': True}
+WOUND = {'patch': 'lc-pawl', 'gain': '-16dB', 'pan': -0.3, 'room': '-14dB', 'turns': ((7, 8), (5, 6), (3, 4), (2, 2), (1, 1)), 'hz': 2200, 'rise': 7, 'vel': (0.55, 0.9), 'len': 0.03, 'rest': (('three', 'five', 'seven', 'ping'), -15)}   # v32: the key's ratchet: its patch, fader, side and room; each turn of the key: (teeth, beats before the second half's first beat it begins): its teeth are even in one beat; the pawl's note at the first tooth (Hz) and the semitones it has risen by the last, evenly; touch, first tooth and last; beats a tooth lasts; the tracks whose fading echoes rest while the key is turned, and the dB at or under which a note of theirs is such an echo
+PAWL = {'about': "Least Common: the pawl (v32): the catch of a ratchet falling on one tooth as a key is turned: a very small steel bar (twelve milliseconds) with two milliseconds of grit on its front. Its note is written tooth by tooth: it rises as the spring tightens.",
+        'synth': {'layers': [{'type': 'modal', 'modes': 'bar', 'decay': '12ms', 'bright': 0.7, 'strike': 0.6}, {'type': 'noise', 'color': 'white', 'level': {'value': '-70dB', 'mod': [{'src': 'env.catch', 'amount': 44}]}}],
+                  'env': {'catch': {'a': '0.1ms', 'd': '2ms', 's': 0, 'r': '2ms'}}, 'amp': {'a': '0.1ms', 'd': '0s', 's': 1, 'r': '18ms'}},
+        'play': {'event_stable': True, 'vel_sens': 0.6}}
+RINGS = {'patch': 'lc-kick-spring', 'track': 'kick-spring'}   # v32: the run-down's later strokes: a patch each (the drum with a longer ring: lc-kick-spring-1 ...; the engine will not take the drum machine's ring from the note) and a track each (the drum's fader, place and eq)
 LAGS = {'strokes': 14, 'sinks': 5}   # v30: how many strokes the drum has left in the supercycle before the four stops (it had 26); semitones its note has sunk by its last stroke (SINKS: evenly, stroke by stroke)
 THIRTEEN = {'patch': 'lc-thirteen', 'gain': '-10dB', 'pan': 0.3, 'room': '-12dB', 'page': 7, 'beats': 13, 'note': 'G4', 'ratio': (13, 8), 'vel': 0.9, 'len': 1.0,
             'echo': (-6, -10, -14), 'echo_vel': 0.6, 'echo_len': 0.5, 'trim': {0: 4.3, 26: 0.8, 52: -0.8, 65: 4.3, 78: 1.0}}   # v29: the thirteen: as ELEVEN: its patch, fader, place (the other side), room send; the page it begins on (from 0); its cycle (beats; its echo's is that many sixteenths); the note it is written on and the ratio its bar is tuned by; touch and length of a stroke; dB, touch and length of its three echoes; dB on each stroke by its beat from the page's head, SET FROM A FINISHED BUILD as the eleven's were (at one level the strokes came out -28.2 to -23.5 dBFS from 590 to 690 Hz, the build less v28; the eleven's on this page read -25.3 to -23.4 in its own band)
@@ -1392,6 +1398,41 @@ def lags(doc):
     return doc, said
 
 
+def wound(doc):
+    """v32 WOUND: before the second half the spring is wound: a key is turned once for each of WOUND['turns']: (teeth, beats before the half's first beat): the pawl falls on that many teeth, even in one beat; its note rises evenly from WOUND['hz'] by WOUND['rise'] semitones over all the teeth, and its touch from WOUND['vel'][0] to WOUND['vel'][1]."""
+    head, teeth = HALF / 4, sum(n for n, _ in WOUND['turns'])
+    notes = []
+    for n, before in WOUND['turns']:
+        for j in range(n):
+            k = len(notes)
+            notes.append({'at': round(head - before + j / n, 4), 'len': WOUND['len'], 'pitch': f"{WOUND['hz'] * 2 ** (WOUND['rise'] * k / (teeth - 1) / 12):.2f}hz", 'vel': round(WOUND['vel'][0] + (WOUND['vel'][1] - WOUND['vel'][0]) * k / (teeth - 1), 3)})
+    rested = 0
+    for t in doc['tracks']:                                       # the last fading echoes of the first half's cycles rest under the key
+        if t['name'] in WOUND['rest'][0]:
+            keep = [q for q in t['notes'] if not (notes[0]['at'] <= q['at'] < head and 'gain' in q and float(q['gain'][:-2]) <= WOUND['rest'][1])]
+            rested, t['notes'] = rested + len(t['notes']) - len(keep), keep
+    doc['patches'] = {**doc['patches'], WOUND['patch']: PAWL}
+    doc['tracks'].append({'name': 'key', 'patch': WOUND['patch'], 'gain': WOUND['gain'], 'pan': WOUND['pan'], 'sends': {'room': WOUND['room']}, 'notes': notes})
+    first = HALF - WOUND['turns'][0][1] * 4
+    return doc, [(f"the spring is wound: a key is turned {len(WOUND['turns'])} times in the two bars before the second half, and its ratchet is heard ({WOUND['patch']}): " + ', '.join(f"{n} {'teeth' if n > 1 else 'tooth'} in a beat" + ('' if before - 1 == nxt else ', a beat to bring the hand back') for (n, before), nxt in zip(WOUND['turns'], [b for _, b in WOUND['turns'][1:]] + [0])) + f": the song's three numbers, and then two and one, each inside ONE beat ({teeth} teeth); the pawl's note rises as the spring tightens, {WOUND['hz']} Hz to {WOUND['hz'] * 2 ** (WOUND['rise'] / 12):.0f} Hz; the second half's first stroke is the spring let go; the last fading echoes of the first half's cycles rest under it ({rested} notes, {-WOUND['rest'][1]} dB down and more)", first)]
+
+
+def rings(doc):
+    """v32 RINGS: the drum rings longer as it runs down: each stroke of the run-down after its first rings as much longer than the drum's own 240 ms as the gap after it is longer than a beat, and is held as long: each goes to a track of its own (RINGS['track']-k: the drum's fader, place and eq) with a patch of its own (the drum with that ring)."""
+    supers = HALF // SUPER
+    a, z = (supers - 2) * SUPER, (supers - 1) * SUPER
+    kick = next(t for t in doc['tracks'] if t['name'] == 'kick')
+    run = sorted((q for q in kick['notes'] if a <= round(q['at'] * 4, 4) < z), key=lambda q: q['at'])
+    gaps = [(y['at'] - x['at']) for x, y in zip(run, run[1:])] + [z / 4 - run[-1]['at']]            # beats to the next stroke; the last, to where the four stops
+    kick['notes'] = [q for q in kick['notes'] if q not in run[1:]]
+    base = doc['patches'][kick['patch']]
+    for k, (q, g) in enumerate(zip(run[1:], gaps[1:]), 1):
+        doc['patches'] = {**doc['patches'], f"{RINGS['patch']}-{k}": {**base, 'about': f"Least Common: the drum as its spring runs down (v32), stroke {k}: the four's bass drum ringing {240 * g:.0f} ms for its own 240.",
+                                                                    'synth': {**base['synth'], 'layers': [{**base['synth']['layers'][0], 'machine': {**base['synth']['layers'][0]['machine'], 'decay': f'{240 * g:.0f}ms'}}]}}}
+        doc['tracks'].append({**{x: v for x, v in kick.items() if x != 'notes'}, 'name': f"{RINGS['track']}-{k}", 'patch': f"{RINGS['patch']}-{k}", 'notes': [{**q, 'len': round(q['len'] * g, 4)}]})
+    return doc, [(f"and the drum rings longer as it slows: each stroke rings as much longer as the gap after it is longer than a beat: " + ' '.join(f'{240 * g:.0f}' for g in gaps[1:]) + f" ms for the drum's own 240 ({len(run) - 1} strokes, a patch and a track each: {RINGS['patch']}-1 to -{len(run) - 1})", int(round(run[0]['at'] * 4)))]
+
+
 def song():
     T, marks = build()
     def track(name, patch, gain, pan=0, **more):
@@ -1564,6 +1605,12 @@ def song():
     if ON['lags']:                                              # v30 LAGS: the drum runs down in time before the four stops; ANSWERED: its knocks go with it; SINKS: its note sinks
         doc, l_said = lags(doc)
         marks = sorted(marks + l_said, key=lambda m: m[1])
+        if ON['rings']:                                          # v32 RINGS: and rings longer as it slows
+            doc, r_said = rings(doc)
+            marks = sorted(marks + r_said, key=lambda m: m[1])
+    if ON['wound']:                                             # v32 WOUND: the spring is wound before the second half: the key's ratchet
+        doc, w_said = wound(doc)
+        marks = sorted(marks + w_said, key=lambda m: m[1])
     return doc, marks
 
 
@@ -1583,7 +1630,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k in ON:
-        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last two off is v29 (v30 is this with --with-answered), the last five v28, the last eight v27, the last eleven v26, the last fourteen v25, the last eighteen v24, the last twenty v23, the last twenty-three v22, the last twenty-five v21, the last twenty-nine v20, the last thirty-two v19, the last thirty-four v18, the last thirty-six v17, the last thirty-seven v16, the last thirty-eight v15, the last forty v14, the last forty-one v13, the last forty-three v12, the last forty-five v11, the last forty-seven v10, the last fifty v9, the last fifty-three v8, the last fifty-five v7, the last fifty-eight v6, the last fifty-nine v5, the last sixty-two v4, the last sixty-seven v3, the last seventy-five v2, all eighty-one v1)")
+        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last two off is v31, the last four v29 (v30 is that with --with-answered), the last seven v28, the last ten v27, the last thirteen v26, the last sixteen v25, the last twenty v24, the last twenty-two v23, the last twenty-five v22, the last twenty-seven v21, the last thirty-one v20, the last thirty-four v19, the last thirty-six v18, the last thirty-eight v17, the last thirty-nine v16, the last forty v15, the last forty-two v14, the last forty-three v13, the last forty-five v12, the last forty-seven v11, the last forty-nine v10, the last fifty-two v9, the last fifty-five v8, the last fifty-seven v7, the last sixty v6, the last sixty-one v5, the last sixty-four v4, the last sixty-nine v3, the last seventy-seven v2, all eighty-three v1)")
     a = ap.parse_args()
     for k in ON:
         ON[k] = not getattr(a, f'without_{k}') if ON[k] else getattr(a, f'with_{k}')
