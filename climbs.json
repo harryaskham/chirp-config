@@ -9818,7 +9818,7 @@
     {
       "id": "chirpers12-t8",
       "song": "songs/chirpers12-t8.yaml",
-      "reference": "chirpers — Track 8 (untitled)",
+      "reference": "chirpers — Flight",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t8 OUT.wav",
@@ -9834,7 +9834,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Open Fifth",
-        "title": "Track 8 (untitled)",
+        "title": "Flight",
         "track": 8,
         "year": 2026
       },
