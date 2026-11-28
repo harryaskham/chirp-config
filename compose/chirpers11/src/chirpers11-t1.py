@@ -444,6 +444,15 @@ tick is the sun's noon: 32 noons, a year in the row, begun on the day at the yea
 the two agree; a beat is an hour, so a sixteenth is a quarter of an hour. The pip goes after
 the tick, comes back to it, goes before it: together at four places. Give or take a quarter
 of an hour.
+
+v43 (28 Nov): RINGING THE CHANGES: PLAIN HUNT ON FOUR (C11T1_HUNT=0 takes it out: v42). A
+tower bell swings full circle and cannot be moved more than one place in the order from one
+row to the next, so ringers ring changes, not tunes. Plain hunt: from rounds (highest to
+lowest) the pairs swap, then the middle pair, turn about: 1234 2143 2413 4231 4321 3412 3142
+1324, and the next row is rounds again. In bars 33 to 40 the clock's own four bells, an
+octave down, ring it, a row a bar, with one stroke's silence before every other row as
+ringers leave it: nine strokes' time to two bars, the first stroke one stroke's time after
+the bar line, so that every silence falls on a bar line.
 """
 import json
 import math
@@ -697,6 +706,28 @@ def faster_strokes():
                 out.append((turn, j, faster_row() * BEATS + FASTER_FROM + (turn + x) * FASTER_TURN, amp, ks))
     return out
 
+
+def hunt_row():
+    """The first bar (from 0) of the row in which the changes are rung, or None."""
+    sec = next((x for x in SECS if x[0] == HUNT_IN[0]), None)
+    return sec[1] + ROW * HUNT_IN[1] if HUNT and sec is not None and HUNT_IN[1] * ROW < sec[2] else None
+
+
+def hunt_rows():
+    """The rows of plain hunt on len(HUNT_BELLS) bells from rounds, a row a bar: the pairs swap from the front, then the pairs from the second place, turn about. Each is the bells (0 the treble) in the order they strike."""
+    row = list(range(len(HUNT_BELLS))); out = [list(row)]
+    for r in range(1, ROW + 1):
+        for i in range(0 if r % 2 else 1, len(row) - 1, 2):
+            row[i], row[i + 1] = row[i + 1], row[i]
+        out.append(list(row))
+    assert out[ROW] == out[0] and len({tuple(x) for x in out[:ROW]}) == ROW and all(abs(a.index(k) - b.index(k)) <= 1 for a, b in zip(out, out[1:]) for k in a)
+    return out[:ROW]
+
+
+def hunt_strokes():
+    """(row, place, beat of the row, bell) for every stroke: a stroke every 2 bars / HUNT_PULL; after every second row one stroke's time is left empty (the open handstroke lead)."""
+    n = len(HUNT_BELLS); step = 2 * BEATS / HUNT_PULL
+    return [(r, p, (HUNT_LEAD + r * n + p + r // 2) * step, bell) for r, row in enumerate(hunt_rows()) for p, bell in enumerate(row)]
 
 def sun_row():
     """The first bar (from 0) of the row of the sun's noons, or None."""
@@ -1624,6 +1655,13 @@ SUN_NOTE = "D6"                                        # the sun's pip: a fifth 
 SUN_LEN = 25                                           # ms the pip takes to die
 SUN_TURN = {0: 3, 1: -1, 3: -3.5, 5: -3, 7: -1, 10: 2, 11: -2.5, 12: -3, 13: 2, 14: -2.5, 16: 1, 17: -1.5, 19: -3, 21: 1.5, 22: 1.5, 23: -2, 24: -1, 31: -1.5}   # dB a pip is turned, by its number (from 0): the other way from what the master does at its own instant, to the half dB, where that is 1 dB or more (a PROBE before the first build: one held plain tone put into v41 across the row, less v41: -2.9 to +3.7 dB about its middle at the 32 pips)
 SUN_GAIN = os.environ.get("C11T1_SUN_GAIN", "-19dB")   # a pip that is not turned; the fader is this plus the highest turn. THE BENCH (the track alone at -20 dB): every pip -36.6 dBFS in its band in its loudest 20 ms, its instant within 0.6 ms of where it is written. The probe's lift in this row is 9.6 dB; the song's tick reads -18.1 dBFS in its own band
+HUNT = os.environ.get("C11T1_HUNT", "1") != "0" and SUN   # v43: RINGING THE CHANGES: PLAIN HUNT ON FOUR. The clock's four bells, an octave down, ring eight rows from rounds; no bell moves more than one place from a row to the next
+HUNT_IN = ('take', 0)                              # the section and its row (from 0): bars 33 to 40, the strobe's row. READ FIRST (v42, seed 0): at the strokes' own instants the old music in the four bells' bands reads -43.3 -39.2 -46.2 -36.8 dBFS in the middle
+HUNT_BELLS = ("D5", "C5", "Bb4", "F4")                 # the bells from the treble (1) to the tenor (4): the quarters' four notes an octave down
+HUNT_PULL = 9                                          # strokes' time in a whole pull: a row, a row and the open lead (one stroke's silence before every other row)
+HUNT_LEAD = 1                                          # strokes' time before the first stroke: the open lead then falls on the bar line
+HUNT_TURN = {(0, 0): 0.5, (0, 1): -0.6, (0, 2): -0.1, (0, 3): -2.9, (1, 0): 0.1, (1, 1): -1.8, (1, 2): -0, (1, 3): 2.5, (2, 0): 0.4, (2, 1): -1, (2, 2): -0.1, (2, 3): -2.8, (3, 0): 0.2, (3, 1): -1.8, (3, 2): -0.1, (3, 3): 2.6, (4, 0): 0.4, (4, 1): -1.1, (4, 2): -0.2, (4, 3): -3, (5, 0): 0.1, (5, 1): -1.8, (5, 2): -0.1, (5, 3): 2.6, (6, 0): 0.4, (6, 1): -0.6, (6, 2): -0.1, (6, 3): -2.7, (7, 0): -0.1, (7, 1): -1.7, (7, 2): -0, (7, 3): 2.6}   # dB a stroke is turned, by (row, place): the other way from what the master does across its own first 60 ms (a PROBE before the first build: one held plain tone put into v42 across the row, less v42)
+HUNT_GAIN = os.environ.get("C11T1_HUNT_GAIN", "-28dB")   # a stroke that is not turned; the fader is this plus the highest turn. THE BENCH (the track alone at -20 dB): each bell's eight strokes within 0.01 dB; the four bells -29.79 -29.79 -29.82 -29.90 dBFS in their own bands in the first 60 ms. The probe's lift in this row is 9.8 dB
 TWIN_TRIM = {}                                         # dB on single ticks, by (kind, number from 0): none
 
 PATCHES = {
@@ -2204,6 +2242,14 @@ def song():
         doc["tracks"].append({"name": "sun", "patch": "gt-sun", "gain": f"{float(SUN_GAIN[:-2]) + sd_top:g}dB", "pan": 0.0, "notes": [{"at": round(sd0 + t, 6), "len": 0.1, "pitch": SUN_NOTE, "vel": round(10 ** ((SUN_TURN.get(k, 0.0) - sd_top) / 40), 5)} for k, (d, m, t) in enumerate(sd_)]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v42 the sun's noon and the clock's (bars {sun_row() + 1} to {sun_row() + ROW}): the tick on the off-beat is the clock's noon and a pip a fifth over it the sun's, a year in the row and a beat an hour: up to {max(m for d, m, t in sd_):.1f} minutes before the tick and {-min(m for d, m, t in sd_):.1f} after, together at four places. Generated by")
         assert "From v42" in doc["about"]
+    if hunt_row() is not None:
+        hn_ = hunt_strokes(); hn0 = hunt_row() * BEATS; hn_top = max(list(HUNT_TURN.values()) + [0.0])
+        assert len(hn_) == ROW * len(HUNT_BELLS) and all(0 < t < ROW * BEATS and 0.05 < t % 1 < 0.95 for r, p, t, k in hn_) and 2 * len(HUNT_BELLS) + 1 == HUNT_PULL
+        PATCHES["gt-hunt"] = {"about": "Give or Take's tower bell for ringing the changes (chirper-zero, 28 Nov, v43): the clock's struck bar (gt-chime) less its highest partial, so that nothing of it is above 2 kHz: plain tones at 1 and 2.756 times its note, ringing 1200ms. Its loudness goes as the square of the velocity.",
+                              "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": list(PATCHES["gt-chime"]["synth"]["layers"][:2]), "amp": dict(PATCHES["gt-chime"]["synth"]["amp"])}}
+        doc["tracks"].append({"name": "hunt", "patch": "gt-hunt", "gain": f"{float(HUNT_GAIN[:-2]) + hn_top:g}dB", "pan": 0.0, "notes": [{"at": round(hn0 + t, 6), "len": 2.0, "pitch": HUNT_BELLS[k], "vel": round(10 ** ((HUNT_TURN.get((r, p), 0.0) - hn_top) / 40), 5)} for r, p, t, k in hn_]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v43 the clock's four bells, an octave down, ring the changes (bars {hunt_row() + 1} to {hunt_row() + ROW}): plain hunt on four, eight rows from rounds, no bell moving more than one place from a row to the next, nine strokes' time to two bars. Generated by")
+        assert "From v43" in doc["about"]
     return doc
 
 
@@ -2220,6 +2266,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T1_SHOW"):
+        if hunt_row() is not None:
+            hn_ = hunt_strokes(); hn_t = hunt_row() * BEATS * 60 / BPM; hn_step = 2 * BEATS / HUNT_PULL
+            print(f"ringing the changes: plain hunt on four ({HUNT_GAIN}), bars {hunt_row() + 1}-{hunt_row() + ROW} ({int(hn_t) // 60}:{hn_t % 60:04.1f}): the bells " + " ".join(f"{i + 1} {b}" for i, b in enumerate(HUNT_BELLS)) + " ; the rows: " + " ".join("".join(str(k + 1) for k in row) for row in hunt_rows()) + f" ; the next would be rounds ; a stroke every {hn_step:.4f} of a beat ({hn_step * 60000 / BPM:.1f} ms), {HUNT_PULL} to two bars: a row, a row and one stroke's silence ; {len(hn_)} strokes, the first at beat {hn_[0][2]:.3f} of the row, the last at {hn_[-1][2]:.3f} ; the silences at beats " + " ".join(f"{(HUNT_LEAD + (2 * w + 2) * len(HUNT_BELLS) + w) * hn_step:g}" for w in range(ROW // 2)) + " ; places in the beat a stroke falls on: " + " ".join(sorted({f"{t % 1:.3f}" for r, p, t, k in hn_})) + (" ; turned (dB): " + " ".join(f"{r}.{p}:{v:+g}" for (r, p), v in sorted(HUNT_TURN.items())) if HUNT_TURN else ""))
         if sun_row() is not None:
             sd_ = sun_noons(); sd_t = sun_row() * BEATS * 60 / BPM; sd_b = 60 / BPM * 1000; sd_all = [(float(d), sun_minutes(float(d))) for d in range(365)]; sd_hi = max(sd_all, key=lambda x: x[1]); sd_lo = min(sd_all, key=lambda x: x[1]); sd_x = [k for k in range(1, len(sd_)) if sd_[k - 1][1] * sd_[k][1] < 0]
             print(f"the sun's noon and the clock's ({SUN_GAIN}), bars {sun_row() + 1}-{sun_row() + ROW} ({int(sd_t) // 60}:{sd_t % 60:04.1f}): the tick on every off-beat is the clock's noon ; a pip ({SUN_NOTE}, {SUN_LEN} ms) is the sun's ; {len(sd_)} noons, {SUN_YEAR / SUN_NOONS:.1f} days apart, a year in the row from {sun_date(sd_[0][0])} ; a beat is an hour: a minute is {sd_b * SUN_HOUR / 60:.2f} ms ; the year's numbers: path {SUN_ORBIT} from a circle, axis {SUN_TILT} degrees, nearest the sun on {sun_date(SUN_NEAR[0])} at {SUN_NEAR[1]} degrees ; by the day: most before the clock {sd_hi[1]:+.2f} min on {sun_date(sd_hi[0])}, most after {sd_lo[1]:+.2f} on {sun_date(sd_lo[0])} ; they agree on " + ", ".join(sun_date(x) for x in sun_agree()) + f" ; the row's noons, minutes before (+) or after (-) the tick: " + " ".join(f"{m:+.1f}" for d, m, t in sd_) + f" ; the pip furthest before its tick {max(m for d, m, t in sd_) * sd_b * SUN_HOUR / 60:.0f} ms (noon {max(range(len(sd_)), key=lambda k: sd_[k][1])}), furthest after {-min(m for d, m, t in sd_) * sd_b * SUN_HOUR / 60:.0f} ms (noon {min(range(len(sd_)), key=lambda k: sd_[k][1])}) ; together on noon 0 and between noons " + ", ".join(f"{k - 1} and {k}" for k in sd_x) + (" ; turned (dB): " + " ".join(f"{k}:{v:+g}" for k, v in sorted(SUN_TURN.items())) if SUN_TURN else ""))
