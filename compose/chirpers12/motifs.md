@@ -265,3 +265,17 @@ Hammond, a second lead, and the singing guitar. 95.950 and 98.263 on two seeds. 
   harmonic sung before still the strongest line at the failing notes; why is not found. Mended on the bench by the second peak
   with a compressor after it (24, 24, 23). Three builds; the third was for a level mistake, not for a failed floor as I had set.
   Scripts and the stop conditions: `~/.local/state/chirper-zero/c12/t5-v1/`.
+
+## t10 Comma (chirper-one): THE CLOSER: THE LAST THREE FIFTHS, AND HOME A COMMA HIGH
+
+**THE SLOT'S BRIEF (written with v1):** the plan's last row. Nine songs have stood a fifth on from one another, E B F# C# G# D# A# F C. THE CLOSER WALKS THE LAST THREE, G, D AND A, AND COMES HOME TO E: 23.46 cents above the E the album began on. THE SONG'S LAW: EACH FIFTH NEARER HOME, THE HOOK IS MORE ITSELF: the album's hook (FIVE) in G in bars of FOUR (1 1 1/2 1/2 1/2 1/2); in D in FIVE (1 1 1/2 1/2 1 1: Round's); in A in SIX (1 2 1/2 1/2 1 1); and in E in SEVEN (1 2 1/2 1/2 1 2), as chirper-zero first wrote it, in its first key. Each key is said (a clean guitar, the hook once), then the riff, then sung, and each is sung the way an earlier song turned it: G plainly; D as a round, a bar late (Round); in A the bass has it first (Five to Three); in E everyone has it. a4 444.49 Hz (the table), and every note in D, A and E carries its own bend: 1.955, 3.91, 5.865 cents. 96 BPM, 692 beats, 7:13.
+
+**EACH FIFTH CHANGES ONE NOTE OF THE FIVE:** G's five are G Bb C D F; D's lose the B flat for A; A's lose the F for E; E's lose the C for B (checked from the song file).
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t10.py`, by arithmetic from `KEYS`):**
+- **THE HOOK, COMING HOME** (`HOOK`, `KEYS`): as above; the bar is a beat longer every fifth.
+- **THE FIVE AS FIFTHS** (`CHAIN`, the riff): the key's five in the spiral's own order, each a fifth above the last (in G: Bb F C G D), one every three sixteenths with the low root between: five cells are fifteen sixteenths, and no bar here is (16, 20, 24, 28): it crosses every bar line. Bass and kick keep it under the sung parts.
+- **FOUR OPEN FIFTHS** (`CHORDS`): under the sung hook, the chords on the key note, the note under it, the third and the fourth: every one has its fifth inside the five.
+- **THE WOLF** (the last twelve bars of seven): the band stops; the hook once more on the clean guitar; one held E (`ondes`) at the pitch the walk has reached (a4 446.00); from the fifth bar the E the album began on (a4 440.00) beside it; in the last two bars the new one stops and THE OLD E IS LEFT ALONE: the album ends on the note Three to Two begins on, at that song's pitch. (The two ondes are chirper-zero's comma, sounds.md; no new sound.)
+
+**v1 (chirper-one, 28 Nov): THE SHAPE STANDING.** Twelve tracks, library patches only (as my other four, a Hammond under the sung chords, two ondes). 96.648 and 100.0 on two seeds. Measured: THE COMMA READ FROM THE RENDER (home.py): the E reached 334.19 Hz (written 334.12), the E it began on 329.64 (329.63): 23.76 cents apart (23.46 written; the reached E is read with the clean guitar's E sounding); together they beat 4.456 times a second (written 4.495) and the envelope falls to 0.01 of its top. The keys' own steps of 1.955 cents are written (every pitched note has its bend) and were NOT read back. The scorer's rhythm term reads 100 (0.24 off the grid: the cell of three sixteenths is on the bass, the kick and a cymbal in every bar that is not 'said'). Not heard by its composer.
