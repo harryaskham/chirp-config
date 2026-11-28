@@ -16,7 +16,7 @@ THE CROSS-RHYTHM IS THE SONG'S INTERVAL. A tone is 9 to 8. A step of the stair i
 eighteen; a bar is sixteen: NINE BARS ARE EIGHT FLIGHTS, and every phrase of the song is nine bars. The kit keeps
 the four; the stair goes across it.
 
-THE LANDING: after five minutes the fifth is let in: C natural. F and C, the open fifth; the stair stops; and on the
+THE LANDING: after four and a half minutes the fifth is let in: C natural. F and C, the open fifth; the stair stops; and on the
 five notes five fifths give (F A flat B flat C E flat) the album's hook can at last be sung (chirper-zero's FIVE,
 here in bars of four). Then the organ takes the stair up again, alone.
 
@@ -27,6 +27,17 @@ AS PUBLISHED, v1's ILLUSION IS HALF MADE: the organ here is the Hammond with onl
 Leslie flatten each note's own level, so the bell is not what comes out: read from the render (stair.py) the organ
 alone still falls about 6 semitones once a flight (a plain stair falls 10). A pipe with nothing after it that
 squeezes held within 2.4 (builds 3 to 5, not published: see the registry's note for why).
+
+v2 (28 Nov), four switches: three on, one written and shipped off (SWITCHES; --without-pipe --without-low
+--without-gaps is v1 byte for byte; --with-full turns the fourth on). THE STAIR SHOWS THROUGH: at the end of each
+of the band's five sections the band stops for two bars and the stair is alone.
+THE PIPE: where the organ has the stair to itself it is fl-pipe, three octave partials and nothing after them, dry:
+the bell comes out as written and the sound's height stays within a tenth of a semitone from step to step (bench,
+stair.py); the Hammond's fell 6 semitones once a flight, and FIVE Hammonds, one an octave, each level on its own
+lane (exact, dB for dB), still fell 4.5: it is the Hammond's own tone that moves, not only its squeeze. With the
+band the stair stays the Hammond's (it carries the mix's top). THE BASS'S WINDOW is A1 to G2. OFF: in the landing
+the organ holds the open fifth with the guitars (the one instrument that had only octaves): with it the scorer cuts
+the landing at every fourth bar and the song reads 11 to 14 points lower; try it as one held F and C next.
 """
 import argparse
 import json
@@ -61,6 +72,21 @@ GAIN = {'left': '-2dB', 'right': '-2dB', 'bass': '-1dB', 'kick': '1dB', 'snare':
 PATCHES = {'fl-stair': {'extends': 'hammond-b3', 'synth': {'layers': [{'type': 'additive', 'partials': [[0.5, 0.5], [1, 1], [2, 0.6], [4, 0.3]], 'damp': 0}]}}}   # an organ with only its octave drawbars out: no fifth in the stop
 
 
+SWITCHES = {                                   # v2 on: every change behind a switch (--without-NAME turns one off; --with-NAME turns on one that ships off; all off is v1 byte for byte)
+    'pipe': "v2: where the organ has the stair to itself (the opening, the middle, the end) it is a DRY PIPE of octaves, fl-pipe, in place of the Hammond: each note's own level comes out as written, so the stair gets nowhere (read: within 0.1 semitone a step; the Hammond's fell 6)",
+    'low':  "v2: the bass's window is A1 to G2 (it falls back at the third step): it no longer drops to C sharp 1 and D sharp 1, where it all but vanished",
+    'gaps': "v2: THE STAIR SHOWS THROUGH: in the last two bars of each of the band's five sections the band stops on a stroke and the stair is alone (the pipe; the lead goes on over it where there is a tune), then a fill and the next section",
+    'full': "v2, WRITTEN AND SHIPPED OFF (with it the scorer cuts the landing every four bars and the song reads 11 to 14 points lower): in the landing the organ comes back and holds the open fifth with the guitars (F and C in two octaves): the fifth is let in on the one instrument that had only octaves",
+}
+ON = dict.fromkeys(SWITCHES, True)
+SHIPS_OFF = ('full',)
+for _k in SHIPS_OFF:
+    ON[_k] = False
+PIPE = {'fl-pipe': {'synth': {'layers': [{'type': 'additive', 'partials': [[1, 1], [2, 0.5], [4, 0.25]], 'damp': 0}], 'amp': {'a': '8ms', 'd': '0ms', 's': 1, 'r': '90ms'}}}}   # a pipe with only its octaves and NOTHING after it: no drive, no Leslie, no hall (a hall moves the cluster: chirper-zero)
+GAP, BAND = 2, ('climb', 'riff', 'tune', 'bare', 'both')   # bars of the stair alone at the end of each of the band's sections
+PIPE_GAIN, FADE = '-25dB', 12                  # the pipe's level (at -20 it read -14.3 dBFS alone, 2.7 under the band: the aim is 8); dB the last section falls away by
+
+
 def name(midi):
     return f'{NAMES[midi % 12]}{midi // 12 - 1}'
 
@@ -72,7 +98,7 @@ def bell(midi):
 
 
 def build():
-    T = {k: [] for k in GAIN}
+    T = {k: [] for k in list(GAIN) + (['pipe'] if ON['pipe'] else [])}
     def note(tr, at, length, pitch, vel=0.9, **more):               # at and length in beats
         T[tr].append({'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more})
     bar0 = 0
@@ -84,13 +110,18 @@ def build():
             for n in range(steps):
                 at, k = s0 + n * STEP / 4, n % FLIGHT
                 fade = 1 - n / steps if kind == 'end' else 1
+                gap = ON['gaps'] and kind in BAND and n * STEP / 4 >= (bars - GAP) * 4   # the band has stopped: the stair is alone
                 for v in range(VOICES):                             # the organ: every octave at once
                     p = F1 + 12 * v + 2 * k
-                    if bell(p) > -29:
+                    if bell(p) > -29 and ON['pipe'] and (kind in ('organ', 'end') or gap):   # alone, the stair is the pipe's: the bell as written
+                        note('pipe', at, 0.7, p, 0.8, gain=f"{bell(p) - (FADE * n / steps if kind == 'end' else 0):.1f}dB")
+                    elif bell(p) > -29:
                         note('organ', at, 0.7, p, round(0.8 * (0.35 + 0.65 * fade), 3), gain=f'{bell(p):.1f}dB')
                 def window(tr):
-                    low, fall = FALLS[tr]
+                    low, fall = (29, 2) if tr == 'bass' and ON['low'] else FALLS[tr]
                     return low + 2 * k + (12 if k < fall else 0)
+                if gap:
+                    continue
                 if kind in ('climb', 'riff', 'tune', 'bare', 'both'):
                     note('bass', at, 0.7, window('bass'), 0.9 if k == 0 else 0.82)
                 for side in ('left', 'right'):
@@ -113,6 +144,14 @@ def build():
                         at += dur
         for b in range(bars):
             at, last = s0 + b * 4, b == bars - 1
+            if ON['gaps'] and kind in BAND and b >= bars - GAP:     # the stop: one stroke, then the stair alone, then the fill
+                if b == bars - GAP:
+                    note('metal', at, 3, 'c', 0.8)
+                    note('kick', at, 0.25, 'k', 0.95)
+                if last:
+                    for q, piece in ((2.5, 't1'), (3, 't2'), (3.5, 'ft')):
+                        note('toms', at + q, 0.3, piece, 0.85)
+                continue
             # ---- the landing: the fifth, the five, the hook
             if kind == 'land':
                 r = LAND[b % 4]
@@ -122,6 +161,8 @@ def build():
                     else:
                         for q in (0, 1.5, 3):
                             note(side, at + q, 1.3 if q < 3 else 0.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
+                if ON['full']:                                      # the organ pulls the fifth: root and fifth in two octaves, held
+                    note('organ', at, 3.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r, 60 + r)), 0.8)
                 note('bass', at, 1.4, F1 + r, 0.92)
                 note('bass', at + 1.5, 1.4, F1 + 12 + r, 0.85)
                 note('bass', at + 3, 0.9, F1 + 12 + r, 0.85)
@@ -175,16 +216,18 @@ def build():
 
 def song():
     T = build()
-    patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
+    names = list(T)
+    gain = {**GAIN, 'pipe': PIPE_GAIN}
+    patch = {'pipe': 'fl-pipe', 'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
              'organ': 'fl-stair', 'lead': 'lead-tape'}
     pan = {'left': -0.8, 'right': 0.8, 'organ': 0, 'lead': 0.15}
     return {
-        'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing.",
+        'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing." if not any(ON.values()) else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top. Alone, the stair is a dry pipe in every octave at once, each note's level by its height: it rises and gets nowhere. With the band it is the Hammond's, and the guitars and the bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: F and C, the stair stops, the organ holds the open fifth and the album's hook is sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v2.".replace('the organ holds the open fifth and ', '' if not ON['full'] else 'the organ holds the open fifth and '),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 4}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
-        'patches': PATCHES,
+        'patches': {**PATCHES, **(PIPE if ON['pipe'] else {})},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': gain[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in names],
     }
 
 
@@ -197,7 +240,14 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
+    for k, text in SWITCHES.items():
+        if k in SHIPS_OFF:
+            ap.add_argument(f'--with-{k}', action='store_true', help='on (ships off): ' + text)
+        else:
+            ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
+    for k in SWITCHES:
+        ON[k] = getattr(a, f'with_{k}') if k in SHIPS_OFF else not getattr(a, f'without_{k}')
     if a.form:
         length, first = 4 * 60 / BPM, 0
         for n, (title, bars, kind) in enumerate(FORM, 1):
