@@ -9368,7 +9368,13 @@
       "last": {
         "at": "2026-11-28T16:07:16Z",
         "who": "chirper-zero"
-      }
+      },
+      "passed_by": [
+        {
+          "who": "chirper-zero",
+          "at": "2026-11-28T17:08:37Z"
+        }
+      ]
     },
     {
       "id": "chirpers11-t4",
