@@ -1,0 +1,64 @@
+{
+ "about": "Out of Step's cymbal come into step (chirper-zero, 28 Nov, v40): the same six square waves at 2 3 5 7 11 13 times the note, the same filter and the same length: their sum repeats once every turn of the note. BANKED by tools/patchbank.py (28 Nov 2026) from Out of Step v40 (track prime-whole): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.5ms",
+   "d": "300ms",
+   "r": "20ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "level": "-8dB",
+    "phase": 0.0,
+    "ratio": 2.0,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.1667,
+    "ratio": 3.0,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.3333,
+    "ratio": 5.0,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.5,
+    "ratio": 7.0,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.6667,
+    "ratio": 11.0,
+    "wave": "square"
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.8333,
+    "ratio": 13.0,
+    "wave": "square"
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "about": "Hearing Things' small click for the pairs (chirper-zero, 28 Nov, v41): 12 plain tones from 4.1 to 23.1 times the note (902 to 5073 Hz on A3), each 1.17 times the last, all starting at nought and gone in 2ms: a broad click with no noise in it and no note of its own, so two of them are the same to the sample. BANKED by tools/patchbank.py (28 Nov 2026) from Hearing Things v41 (tracks twice-a, twice-b): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.1ms",
+   "curve": 2.0,
+   "d": "2ms",
+   "r": "3ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "level": "-3dB",
+    "phase": 0.0,
+    "ratio": 4.1
+   },
+   {
+    "level": "-3.5dB",
+    "phase": 0.0,
+    "ratio": 4.797
+   },
+   {
+    "level": "-4dB",
+    "phase": 0.0,
+    "ratio": 5.612
+   },
+   {
+    "level": "-4.5dB",
+    "phase": 0.0,
+    "ratio": 6.567
+   },
+   {
+    "level": "-5dB",
+    "phase": 0.0,
+    "ratio": 7.683
+   },
+   {
+    "level": "-5.5dB",
+    "phase": 0.0,
+    "ratio": 8.989
+   },
+   {
+    "level": "-6dB",
+    "phase": 0.0,
+    "ratio": 10.517
+   },
+   {
+    "level": "-6.5dB",
+    "phase": 0.0,
+    "ratio": 12.305
+   },
+   {
+    "level": "-7dB",
+    "phase": 0.0,
+    "ratio": 14.397
+   },
+   {
+    "level": "-7.5dB",
+    "phase": 0.0,
+    "ratio": 16.844
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.0,
+    "ratio": 19.708
+   },
+   {
+    "level": "-8.5dB",
+    "phase": 0.0,
+    "ratio": 23.058
+   }
+  ]
+ }
+}

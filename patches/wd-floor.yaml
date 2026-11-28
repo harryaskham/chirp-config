@@ -1,0 +1,18 @@
+{
+ "about": "Wind Down: the floor (v30): one plain tone of the scale that falls for ever: a sine, a quarter of a second to come and a third of a second to go, so each step is drawn out of the last. Dry. BANKED by tools/patchbank.py (28 Nov 2026) from Wind Down v30 (track floor): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "250ms",
+   "d": "0s",
+   "r": "350ms"
+  },
+  "layers": [
+   {}
+  ]
+ }
+}
