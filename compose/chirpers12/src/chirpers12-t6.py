@@ -28,6 +28,13 @@ hook turned over, every interval exactly, is still on the five (and its rhythm i
 own reverse). After three to two the riff is the mirror, the kit's bar is read backwards, and then the hook is sung
 over its own reflection; in the last eight bars of five again the second lead sings the mirror under the first.
 THE LOW D SHARP: the bass holds it under the riff. THE TWO LEADS an octave apart where they are a round.
+
+v3 (28 Nov), four switches, all on (--without-near --without-deep --without-back --without-bus is v2 byte for byte).
+THE ROUND AT THREE SIXTEENTHS: the distance has shrunk through the song, a bar, two beats; in five again it is three
+sixteenths: the second lead, the right guitar's riff and the ride all come three sixteenths after the first lead,
+the left guitar and the kick and snare; then no distance at all. THREE TO TWO, TO ONE: the second time round the
+bass is a third voice at a third speed, and each slow voice's notes are marked. THE WAY BACK: after seven, the bass
+alone has the five. THE KIT ON ITS BUS.
 """
 import argparse
 import json
@@ -53,21 +60,31 @@ FORM = [                                       # (name, bars, kind)
     ('five again',          24, 'five'),
     ('one voice, twice',     8, 'end'),
 ]
+V3 = ('near', 'deep', 'back', 'bus')                   # this round's switches: all four off is v2 byte for byte
 SWITCHES = {                                   # v2 on: every change behind a switch, all on by default (--without-NAME turns one off; all off is v1 byte for byte)
     'low':    "v2: the bass holds the low D sharp (38.9 Hz) under the riff, with the tune's note on beats one and four only; under the round at two beats it is low in every bar",
     'mirror': "v2: THE TUNE UPSIDE DOWN: sixteen bars after three to two (the riff is the hook's mirror, the kit's bar read backwards; from the ninth bar the hook is sung over its own reflection), and in the last eight bars of five again the second lead sings the mirror",
     'apart':  "v2: the two leads an octave apart (the second below) where the round is at two beats and in five again",
+    'near':   "v3: FIVE AGAIN IS THE ROUND AT THREE SIXTEENTHS: the distance has been a bar, then two beats; now the second lead comes in three sixteenths after the first, the right guitar plays the riff three sixteenths after the left, and the ride goes with it onto the sixteenths between; for the last eight bars the distance closes to none",
+    'deep':   "v3: THREE TO TWO, TO ONE: the second time round (the section's last twelve bars) the bass sings the tune at a third speed, every note three times as long: in those twelve bars the clean guitar has it three times, the flute twice, the bass once; and every voice's notes are marked: the ride on the clean guitar's, a stick on the flute's, a kick on the bass's (in place of v1's held D sharp and its hat on the beat)",
+    'back':   "v3: THE WAY BACK, eight bars between seven and five again: after the tritone the bass alone says the tune, twice, on the five, over kick and floor tom: no guitars, no cymbals",
+    'bus':    "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
 }
 ON = dict.fromkeys(SWITCHES, True)
 MIRROR = tuple(tuple(4 - d for d in bar) for bar in HOOK)   # THE FIVE ARE THEIR OWN MIRROR IMAGE about G sharp, the middle of their five fifths (F# C# G# D# A#):
 assert sorted((10 - p) % 12 for p in PENT) == sorted(PENT)  # every interval of the hook turned over exactly, and still on the five. BEAT is its own reverse.
+BACK = 8                                       # bars of the way back
+NEAR = 0.75                                    # beats: three sixteenths, the round's distance in five again
+KIT = ('kick', 'snare', 'metal', 'toms')
 OVER, LAST = 8, 8                              # upside down: bars before the hook is sung over its mirror; five again: the last bars, where the second lead has the mirror
 
 
 def form():
-    f = list(FORM)
+    f = [('three to two to one', b, k) if k == 'tempo' and ON['deep'] else (t, b, k) for t, b, k in FORM]
     if ON['mirror']:
         f.insert(5, ('the tune upside down', 16, 'mirror'))
+    if ON['back']:
+        f.insert([k for _, _, k in f].index('five'), ('the way back', BACK, 'back'))
     return f
 NAMES = 'C C# D D# E F F# G G# A A# B'.split()
 GAIN = {'left': '-2dB', 'right': '-2dB', 'bass': '-1dB', 'kick': '1dB', 'snare': '2dB', 'metal': '1dB', 'toms': '0dB', 'clean': '-2dB', 'clean2': '-2dB', 'flute': '-15dB', 'lead': '-5dB', 'lead2': '-5dB'}
@@ -120,6 +137,18 @@ def build():
         if kind == 'tempo':
             voice('clean', s0, s1, 51, vel=0.8)
             voice('flute', s0, s1, 63, speed=1.5, vel=0.8)          # three notes of this to two of that... two of this to three of that
+            if ON['deep']:                                          # the second time round: one of the bass's to their three and two
+                c0 = s0 + CYCLE * BEATS
+                voice('bass', c0, s1, ROOT, speed=3.0, vel=0.85)
+                for tr, piece, speed, vel in (('metal', 'rd', 1.0, 0.5), ('snare', 'ss', 1.5, 0.7), ('kick', 'k', 3.0, 0.85)):   # the ride on the clean guitar's notes, a stick on the flute's, a kick on the bass's
+                    t = s0
+                    while t < s1 - 1e-9:
+                        for dur in BEAT:
+                            if c0 - 1e-9 <= t < s1 - 1e-9:
+                                note(tr, t, 0.25, piece, vel)
+                            t += dur * speed
+        if kind == 'back':                                          # the bass alone has the five again
+            voice('bass', s0, s1, ROOT, vel=0.9)
         if kind == 'six':
             voice('lead', s0, s1, 63, six=True)
             voice('lead2', s0 + BEATS, s1, 63, six=True)
@@ -130,11 +159,12 @@ def build():
             voice('clean', s0, s0 + ALONE * BEATS, 63)
             voice('clean2', s0 + BEATS, s0 + ALONE * BEATS, 63)
             voice('lead', s0 + ALONE * BEATS, s1, 63)
+            gap = NEAR if ON['near'] else BEATS                     # the second voice's distance: a bar (v1), or three sixteenths
             if ON['mirror']:                                        # the round, and then the tune and its mirror at no distance at all
-                voice('lead2', s0 + (ALONE + 1) * BEATS, s1 - LAST * BEATS, second)
+                voice('lead2', s0 + ALONE * BEATS + gap, s1 - LAST * BEATS, second)
                 voice('lead2', s1 - LAST * BEATS, s1, second, tune=MIRROR)
             else:
-                voice('lead2', s0 + (ALONE + 1) * BEATS, s1, second)
+                voice('lead2', s0 + ALONE * BEATS + gap, s1, second)
         if kind == 'mirror':                                        # the hook, right way up, over its own reflection
             voice('lead', s0 + OVER * BEATS, s1, 63)
         if kind == 'end':
@@ -142,6 +172,7 @@ def build():
             voice('clean2', s0 + 4 * BEATS, s1, 63, hold=True)       # the second voice comes in at no distance at all
         for b in range(bars):
             at, r, last = s0 + b * BEATS, slow(b, MIRROR if kind == 'mirror' else HOOK), b == bars - 1
+            near = ON['near'] and kind == 'five' and b >= ALONE and (b < bars - LAST or not ON['mirror'])   # the bars where the round is at three sixteenths
             if kind == 'seven' and b < STOP:                        # the band stops: the tritone alone, B and F
                 for side in ('left', 'right'):
                     note(side, at, 4.8, ','.join(name(x) for x in (ROOT + SIXTH - 12, ROOT + SEVENTH)), 0.9)
@@ -154,9 +185,13 @@ def build():
                 for d, dur in zip((MIRROR if kind == 'mirror' else HOOK)[b % 4], BEAT):
                     p = ROOT + pit(d, six)
                     for side in ('left', 'right'):
-                        note(side, t, 0.45 if dur >= 1 else 0.24, f'{name(p)},{name(p + (5 if (p - ROOT) % 12 == 7 else 7))}', 0.95, expr={'pm': 0.15})
+                        late = NEAR if near and side == 'right' else 0     # the right guitar is the round's second voice
+                        stop = at + BEATS if b == bars - 1 or (ON['mirror'] and b == bars - LAST - 1) else 1e9   # and does not run into what is not a round
+                        if t + late < stop - 1e-9:
+                            note(side, t + late, 0.45 if dur >= 1 else 0.24, f'{name(p)},{name(p + (5 if (p - ROOT) % 12 == 7 else 7))}', 0.95, expr={'pm': 0.15})
                         for k in range(2 if dur >= 1 else 1, int(dur * 4)):
-                            note(side, t + k / 4, 0.22, ROOT, 0.8, expr={'pm': 0.85})
+                            if t + late + k / 4 < stop - 1e-9:
+                                note(side, t + late + k / 4, 0.22, ROOT, 0.8, expr={'pm': 0.85})
                     t += dur
             if kind in ('riff', 'six', 'five', 'mirror') and ON['low']:   # the tune's note on beats one and four; the low D sharp held between
                 note('bass', at, 0.5, ROOT + r - 12, 0.92)
@@ -186,7 +221,7 @@ def build():
             if kind == 'bar' and b >= 8:
                 note('bass', at, 4.6, ROOT + r, 0.78)
             if kind == 'tempo':                                     # the first time round the two voices are alone; the second, a low D sharp and a hat under them
-                if b % 2 == 0 and b >= CYCLE:
+                if b % 2 == 0 and b >= CYCLE and not ON['deep']:
                     note('bass', at, 9.5, ROOT, 0.5)
             # ---- the kit
             if kind in ('riff', 'two', 'six', 'seven', 'five', 'mirror') and (b - (STOP if kind == 'seven' else 0)) % 4 == 0:
@@ -202,7 +237,10 @@ def build():
                 for t in (2, 4):
                     note('snare', at + t, 0.25, 's', 0.95)
                 for k in range(10):
-                    note('metal', at + k / 2, 0.4, 'h' if kind != 'five' else 'rd', 0.65 if k % 2 == 0 else 0.45)
+                    if near:                                        # the ride goes with the second voice: the sixteenths between, its weight where the right guitar's notes are
+                        note('metal', at + k / 2 + 0.25, 0.4, 'rd', 0.7 if k in (1, 3, 5, 6, 7, 9) else 0.4)
+                    else:
+                        note('metal', at + k / 2, 0.4, 'h' if kind != 'five' else 'rd', 0.65 if k % 2 == 0 else 0.45)
             if kind == 'mirror':                                    # the riff's bar read backwards: kick 0 2 3.5, snare 1 3, the ride's weight on the off strokes
                 for t in (0, 2, 3.5):
                     note('kick', at + t, 0.25, 'k', 0.95)
@@ -210,6 +248,13 @@ def build():
                     note('snare', at + t, 0.25, 's', 0.95)
                 for k in range(10):
                     note('metal', at + k / 2, 0.4, 'rd', 0.45 if k % 2 == 0 else 0.65)
+            if kind == 'back':                                      # the riff's bar on the drums only: kick, and the floor tom where the snare was
+                for t in (0, 1.5, 3):
+                    note('kick', at + t, 0.25, 'k', 0.9)
+                for t in (2, 4):
+                    note('toms', at + t, 0.3, 'ft', 0.8)
+                if b % 2:
+                    note('toms', at + 4.5, 0.3, 't3', 0.7)
             if kind == 'two':
                 for t in (0, 2.5):
                     note('kick', at + t, 0.25, 'k', 0.95)
@@ -225,7 +270,7 @@ def build():
                     note('metal', at + t, 1.5, 'x', 0.7)
                 for k in range(BEATS):
                     note('metal', at + k, 0.4, 'h', 0.6)
-            if kind == 'tempo' and b >= CYCLE:
+            if kind == 'tempo' and b >= CYCLE and not ON['deep']:
                 for k in range(BEATS):
                     note('metal', at + k, 0.25, 'h', 0.35)
             if last and kind in ('bar', 'riff', 'two', 'six', 'seven', 'mirror'):
@@ -245,7 +290,7 @@ def song():
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * BEATS}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
