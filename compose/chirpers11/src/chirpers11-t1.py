@@ -435,6 +435,15 @@ it is stretched while it goes and squeezed while it comes: by a half and by two.
 fifths of the row its ticks are heard an octave low and half as often, and for the last fifth
 an octave high and twice as often; and when the two are side by side again it has ticked 16
 times to the home clock's 20. Give or take: four ticks.
+
+v42 (28 Nov): THE SUN'S NOON AND THE CLOCK'S (C11T1_SUN=0 takes it out: v41). A sundial and a
+clock agree on four days of the year. Between them the sun's noon comes up to 16.4 minutes
+before the clock's or 14.2 after: the earth's path is not a circle and its axis leans. The
+song's tick, on every off-beat, is the clock's noon. In bars 65 to 72 a pip a fifth over the
+tick is the sun's noon: 32 noons, a year in the row, begun on the day at the year's end when
+the two agree; a beat is an hour, so a sixteenth is a quarter of an hour. The pip goes after
+the tick, comes back to it, goes before it: together at four places. Give or take a quarter
+of an hour.
 """
 import json
 import math
@@ -687,6 +696,47 @@ def faster_strokes():
             if amp > 0 and 20 * math.log10(amp) >= FASTER_FLOOR:
                 out.append((turn, j, faster_row() * BEATS + FASTER_FROM + (turn + x) * FASTER_TURN, amp, ks))
     return out
+
+
+def sun_row():
+    """The first bar (from 0) of the row of the sun's noons, or None."""
+    sec = next((x for x in SECS if x[0] == SUN_IN[0]), None)
+    return sec[1] + ROW * SUN_IN[1] if SUN and sec is not None and SUN_IN[1] * ROW < sec[2] else None
+
+
+def sun_minutes(day):
+    """Minutes the sun's noon is BEFORE the clock's, `day` days after noon on 1 January (the equation of time). The mean sun goes round evenly; the true one goes faster when the earth is near it (its path is not a circle) and is counted along a leaning path (the axis)."""
+    m = 2 * math.pi * (day - SUN_NEAR[0]) / SUN_YEAR; e = SUN_ORBIT; tilt = math.radians(SUN_TILT); near = math.radians(SUN_NEAR[1])
+    lam = m + 2 * e * math.sin(m) + 1.25 * e * e * math.sin(2 * m) + near            # the true sun's place along its path
+    ra = math.atan2(math.cos(tilt) * math.sin(lam), math.cos(lam))                   # ... and round the sky's equator, which is what a sundial reads
+    return ((m + near - ra + math.pi) % (2 * math.pi) - math.pi) * 720 / math.pi     # four minutes a degree
+
+
+def sun_agree():
+    """The days (after noon on 1 January) on which the sundial and the clock agree, by halving."""
+    out = []
+    for d in range(366):
+        a, b = float(d), d + 1.0
+        if sun_minutes(a) * sun_minutes(b) < 0:
+            for _ in range(40):
+                c = (a + b) / 2; a, b = (c, b) if sun_minutes(a) * sun_minutes(c) > 0 else (a, c)
+            out.append((a + b) / 2)
+    return out
+
+
+def sun_date(day):
+    """'3 Nov' for the instant `day` days after noon on 1 January (the calendar's day begins at midnight)."""
+    d = int(math.floor(day + 0.5)) % 365
+    for name, n in (("Jan", 31), ("Feb", 28), ("Mar", 31), ("Apr", 30), ("May", 31), ("Jun", 30), ("Jul", 31), ("Aug", 31), ("Sep", 30), ("Oct", 31), ("Nov", 30), ("Dec", 31)):
+        if d < n:
+            return f"{d + 1} {name}"
+        d -= n
+
+
+def sun_noons():
+    """(day, minutes the sun's noon is before the clock's, beat of the row the pip is on) for every noon: the year begins on the last day of agreement."""
+    d0 = sun_agree()[-1]
+    return [(d0 + k * SUN_YEAR / SUN_NOONS, sun_minutes(d0 + k * SUN_YEAR / SUN_NOONS), k * ROW * BEATS / SUN_NOONS + 0.5 - sun_minutes(d0 + k * SUN_YEAR / SUN_NOONS) * SUN_HOUR / 60) for k in range(SUN_NOONS)]
 
 
 def twin_row():
@@ -1562,6 +1612,18 @@ TWIN_NOTE = "C5"                                       # the tick as its own clo
 TWIN_LEN = 60                                          # ms the pip takes to die
 TWIN_PAN = (-0.25, 0.25)                               # where the two stand: the home clock, the other. THE BENCH FIRST: moved to the right as it went (0.8 at its farthest), the other fell from -34.3 to -38.6 dBFS in the sum of the two ears (the engine's pan takes the far ear down); so neither is moved, and the going and coming are told by pitch and rate alone
 TWIN_GAIN = os.environ.get("C11T1_TWIN_GAIN", "-19.9dB")   # both tracks. The first build had -21.4dB: where the master is at its middle a tick read -25.8 dBFS. THE BENCH FIRST (the two alone at -20 dB, in the middle): every home tick -33.4 dBFS in its band in its loudest 20 ms; from the wave 523.25, 261.75 and 1046.50 Hz
+SUN = os.environ.get("C11T1_SUN", "1") != "0" and TWIN   # v42: THE SUN'S NOON AND THE CLOCK'S. A sundial and a clock agree on four days of the year; between them the sun's noon is up to 16.4 minutes before the clock's or 14.2 after (the equation of time). The song's tick on the off-beat is the clock's noon; a pip is the sun's
+SUN_IN = ("both", 0)                                   # the section and its row (from 0): bars 65 to 72, which had no idea of their own. READ FIRST (v41, seed 0): at the pips' own instants the old music in the pip's band is -41.8 dBFS in the middle
+SUN_ORBIT = 0.0167                                     # how far from a circle the earth's path is (its eccentricity)
+SUN_TILT = 23.44                                       # degrees the earth's axis leans
+SUN_NEAR = (2.0, 282.94)                               # the day the earth is nearest the sun (days after noon on 1 January: 3 January) and the sun's place among the stars then (degrees along its path)
+SUN_YEAR = 365.2422                                    # days
+SUN_NOONS = 32                                         # noons in the row: one a beat, 11.4 days apart
+SUN_HOUR = 1.0                                         # beats an hour is: a sixteenth is a quarter of an hour
+SUN_NOTE = "D6"                                        # the sun's pip: a fifth over the song's tick (G5)
+SUN_LEN = 25                                           # ms the pip takes to die
+SUN_TURN = {0: 3, 1: -1, 3: -3.5, 5: -3, 7: -1, 10: 2, 11: -2.5, 12: -3, 13: 2, 14: -2.5, 16: 1, 17: -1.5, 19: -3, 21: 1.5, 22: 1.5, 23: -2, 24: -1, 31: -1.5}   # dB a pip is turned, by its number (from 0): the other way from what the master does at its own instant, to the half dB, where that is 1 dB or more (a PROBE before the first build: one held plain tone put into v41 across the row, less v41: -2.9 to +3.7 dB about its middle at the 32 pips)
+SUN_GAIN = os.environ.get("C11T1_SUN_GAIN", "-19dB")   # a pip that is not turned; the fader is this plus the highest turn. THE BENCH (the track alone at -20 dB): every pip -36.6 dBFS in its band in its loudest 20 ms, its instant within 0.6 ms of where it is written. The probe's lift in this row is 9.6 dB; the song's tick reads -18.1 dBFS in its own band
 TWIN_TRIM = {}                                         # dB on single ticks, by (kind, number from 0): none
 
 PATCHES = {
@@ -2134,6 +2196,14 @@ def song():
                               "notes": [{"at": round(tw0 + t, 6), "len": 0.1, "pitch": tw_note(sm), "vel": tw_vel(kind, sum(1 for y in tw_a[:i] if y[0] == kind))} for i, (kind, k, t, sm, far) in enumerate(tw_a)]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v41 the twin (bars {twin_row() + 1} to {twin_row() + ROW}): two clocks alike; one goes away at {TWIN_V[0]}/{TWIN_V[1]} of the speed of light and comes back; its ticks reach home an octave low and half as often, then an octave high and twice as often, and it has ticked {tw_n['out'] + tw_n['back']} times to the home clock's {tw_n['home']}. Generated by")
         assert "From v41" in doc["about"]
+    if sun_row() is not None:
+        sd_ = sun_noons(); sd0 = sun_row() * BEATS; sd_top = max(list(SUN_TURN.values()) + [0.0]); sd_days = [round(x) for x in sun_agree()]
+        assert len(sd_) == 32 and abs(sd_[0][1]) < 1e-6 and all(0 <= t < ROW * BEATS and 0.2 <= t % 1 <= 0.8 for d, m, t in sd_) and len(sd_days) == 4 and abs(max(sun_minutes(float(d)) for d in range(365)) - 16.4) < 0.1 and abs(min(sun_minutes(float(d)) for d in range(365)) + 14.2) < 0.1
+        PATCHES["gt-sun"] = {"about": f"Give or Take's pip for the sun's noon (chirper-zero, 28 Nov, v42): one plain tone that dies in {SUN_LEN} ms. Its loudness goes as the square of the velocity.",
+                             "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.5ms", "d": f"{SUN_LEN}ms", "s": 0, "r": "5ms"}}}
+        doc["tracks"].append({"name": "sun", "patch": "gt-sun", "gain": f"{float(SUN_GAIN[:-2]) + sd_top:g}dB", "pan": 0.0, "notes": [{"at": round(sd0 + t, 6), "len": 0.1, "pitch": SUN_NOTE, "vel": round(10 ** ((SUN_TURN.get(k, 0.0) - sd_top) / 40), 5)} for k, (d, m, t) in enumerate(sd_)]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v42 the sun's noon and the clock's (bars {sun_row() + 1} to {sun_row() + ROW}): the tick on the off-beat is the clock's noon and a pip a fifth over it the sun's, a year in the row and a beat an hour: up to {max(m for d, m, t in sd_):.1f} minutes before the tick and {-min(m for d, m, t in sd_):.1f} after, together at four places. Generated by")
+        assert "From v42" in doc["about"]
     return doc
 
 
@@ -2150,6 +2220,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T1_SHOW"):
+        if sun_row() is not None:
+            sd_ = sun_noons(); sd_t = sun_row() * BEATS * 60 / BPM; sd_b = 60 / BPM * 1000; sd_all = [(float(d), sun_minutes(float(d))) for d in range(365)]; sd_hi = max(sd_all, key=lambda x: x[1]); sd_lo = min(sd_all, key=lambda x: x[1]); sd_x = [k for k in range(1, len(sd_)) if sd_[k - 1][1] * sd_[k][1] < 0]
+            print(f"the sun's noon and the clock's ({SUN_GAIN}), bars {sun_row() + 1}-{sun_row() + ROW} ({int(sd_t) // 60}:{sd_t % 60:04.1f}): the tick on every off-beat is the clock's noon ; a pip ({SUN_NOTE}, {SUN_LEN} ms) is the sun's ; {len(sd_)} noons, {SUN_YEAR / SUN_NOONS:.1f} days apart, a year in the row from {sun_date(sd_[0][0])} ; a beat is an hour: a minute is {sd_b * SUN_HOUR / 60:.2f} ms ; the year's numbers: path {SUN_ORBIT} from a circle, axis {SUN_TILT} degrees, nearest the sun on {sun_date(SUN_NEAR[0])} at {SUN_NEAR[1]} degrees ; by the day: most before the clock {sd_hi[1]:+.2f} min on {sun_date(sd_hi[0])}, most after {sd_lo[1]:+.2f} on {sun_date(sd_lo[0])} ; they agree on " + ", ".join(sun_date(x) for x in sun_agree()) + f" ; the row's noons, minutes before (+) or after (-) the tick: " + " ".join(f"{m:+.1f}" for d, m, t in sd_) + f" ; the pip furthest before its tick {max(m for d, m, t in sd_) * sd_b * SUN_HOUR / 60:.0f} ms (noon {max(range(len(sd_)), key=lambda k: sd_[k][1])}), furthest after {-min(m for d, m, t in sd_) * sd_b * SUN_HOUR / 60:.0f} ms (noon {min(range(len(sd_)), key=lambda k: sd_[k][1])}) ; together on noon 0 and between noons " + ", ".join(f"{k - 1} and {k}" for k in sd_x) + (" ; turned (dB): " + " ".join(f"{k}:{v:+g}" for k, v in sorted(SUN_TURN.items())) if SUN_TURN else ""))
         if twin_row() is not None:
             tw_ = twin_ticks(); tw_t = twin_row() * BEATS * 60 / BPM; tw_v = TWIN_V[0] / TWIN_V[1]; tw_b = 60 / BPM; tw_o = [x for x in tw_ if x[0] == "out"]; tw_k = [x for x in tw_ if x[0] == "back"]; tw_h = [x for x in tw_ if x[0] == "home"]
             print(f"the twin ({TWIN_GAIN}), bars {twin_row() + 1}-{twin_row() + ROW} ({int(tw_t) // 60}:{tw_t % 60:04.1f}): two clocks alike, a tick every {TWIN_TICK:g} beats ({TWIN_TICK * tw_b * 1000:.0f} ms) by their own time, {TWIN_NOTE} ({poly_hz(TWIN_NOTE):.1f} Hz), {TWIN_LEN} ms ; one goes away at {TWIN_V[0]}/{TWIN_V[1]} of the speed of light for half the row and comes back: it runs at {math.sqrt(1 - tw_v ** 2):g} of the home clock ; the home clock ticks {len(tw_h)} times ; the other is heard {len(tw_o)} times every {tw_o[1][2] - tw_o[0][2]:g} beats, {tw_o[0][3]:+.0f} semitones ({poly_hz(TWIN_NOTE) * 2 ** (tw_o[0][3] / 12):.1f} Hz), until beat {tw_o[-1][2]:g} of the row, then {len(tw_k)} times every {tw_k[1][2] - tw_k[0][2]:g} beats, {tw_k[0][3]:+.0f} semitones ({poly_hz(TWIN_NOTE) * 2 ** (tw_k[0][3] / 12):.1f} Hz), from beat {tw_k[0][2]:g} to {tw_k[-1][2]:g} ; {len(tw_o) + len(tw_k)} ticks to {len(tw_h)} ; the home clock's first tick on beat {TWIN_START:g} of the row, the other's {TWIN_LATE * TWIN_TICK:g} beats after the row's line by its own time ({(TWIN_START - TWIN_LATE * TWIN_TICK) * tw_b * 1000:.0f} ms before the home clock's) ; none of the other's ticks is within {min(abs(x[2] - y[2]) for x in tw_o + tw_k for y in tw_h):.2f} beats of a home tick ; nearest to a beat: {min(min(x[2] % 1, 1 - x[2] % 1) for x in tw_):.3f} beats ; ticks on a beat (the drum's): {sum(1 for x in tw_ if abs(x[2] - round(x[2])) < 1e-9)} ; the home clock stands at {TWIN_PAN[0]:g}, the other at {TWIN_PAN[1]:g}: neither is moved")
