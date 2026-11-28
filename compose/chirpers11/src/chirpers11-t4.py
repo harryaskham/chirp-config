@@ -32,6 +32,23 @@ v2 (26 Nov), five switches, each `--without-…` (all five off is v1 byte for by
   HUSH   in the last bar before the weight is lifted, a hand is laid on everything else: one bar of the whole
          family stopped dead under the weight's toll, and on the next one they are all let go.
 
+v29 (28 Nov), THE TWELFTH THING IS BOWED. Three switches (`--without-bowed`, `-turns`, `-swells`; all three off
+is v28 byte for byte). Seven things are struck, one sung, one scraped, one plucked, one shaken. None is BOWED,
+and by band against the album the song is shortest at the bottom: 6.6 dB at 38 Hz, 6.1 at 71, 4.8 at 83: its
+only low thing is the weight, a drum, and a drum fills a band for a tenth of a second at a time (Small Change
+v27: a band is filled by how LONG it is filled).
+  BOWED   one low string under a bow (`rt-bow`): like the glass it sounds only while the hand moves, so it
+          cannot be let go or stopped; it is the ground wherever the weight is not there to be it: where there
+          is no weight (bars 97-112: D1, then F1, which falls to the weight's B flat when the weight is let go
+          on bar 113) and from where the weight is stopped to where the wood has closed (bars 137-168: D1 under
+          the glass's D, F1 under its F, B flat 1 under its B flat: the note the weight used to give). A bow
+          every two bars: 24 bows. Dry: a low part that must be in tune stays out of the rooms.
+  TURNS   the bow turns: at the end of each bow the string is let down a moment before the next catches it
+          (the note stops a third of a beat short), and the new bow bites: a breath of rosin (`rt-rosin`:
+          noise from 4 to 7.5 kHz, 80 ms). Without it the bows run into each other: one long tone.
+  SWELLS  each bow swells to its middle and falls back (4 dB each way, a straight line in dB on the bow's
+          fader): the arm is slowest at the two ends of the stroke.
+
 v28 (28 Nov), THE ELEVENTH THING IS SHAKEN. Four switches (`--without-shaken`, `-doubles`, `-swirls`, `-walks`;
 all four off is v27 byte for byte). By band against the album this song was 3.7 to 6.3 dB short from 5.7 to
 9.2 kHz: ten things, and none of them a hiss.
@@ -542,7 +559,16 @@ PATCH = {k: 'rt-' + k for k in STROKES}
 
 # ---- v2: the switches, and what each adds. Nothing above is changed by them.
 ON = {'plate': True, 'boom': True, 'room': True, 'toll': True, 'hush': True, 'listen': True, 'off': True, 'fore': True, 'note': True,
-      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True}
+      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True, 'bowed': True, 'turns': True, 'swells': True}
+BOW = {'patch': 'rt-bow', 'gain': '-21dB', 'pan': 0, 'bars': 2, 'vel': 0.8, 'turn': 0.33, 'swell': 4,
+       'notes': ((TOP[6], TOP[6] + SEC // 2, 'D1', 0), (TOP[6] + SEC // 2, TOP[7], 'F1', 0), (TOP[9], TOP[10], 'D1', 0), (TOP[10], TOP[11], 'F1', -1), (TOP[11], TOP[12], 'Bb1', -2)),
+       'rosin': {'patch': 'rt-rosin', 'gain': '-20dB', 'pan': 0, 'room': '-14dB', 'pitch': 'C6', 'vel': 0.7, 'len': 0.2}}   # v29: the bow: its patch, fader, place; bars to a bow; touch; beats a bow stops short of the next (TURNS); dB a bow swells by to its middle (SWELLS); (from bar, to bar, note, dB) for each stretch; the rosin's patch, fader, place, room send, written note (it has none), touch, beats
+BOW_PATCH = {'about': "Ring True: the bow (v29), the twelfth thing, the only one that is bowed: one low string under a bow. It sounds only while the bow moves: a sawtooth (the string catches and slips once a period), dark (little over 400 Hz), a fifth of a second to speak and to stop. Dry.",
+             'synth': {'layers': [{'wave': 'saw'}], 'filters': ['lp cutoff=400'], 'amp': {'a': '200ms', 'd': '1ms', 's': 1, 'r': '200ms'}},
+             'play': {'event_stable': True, 'vel_sens': 0.3, 'gate': 1}}
+ROSIN_PATCH = {'about': "Ring True: the bow's rosin (v29): the bite of a new bow on the string: 80 ms of noise from 4 to 7.5 kHz. It has no note.",
+               'synth': {'layers': [{'type': 'noise', 'color': 'white'}], 'filters': ['hp cutoff=4000', 'lp cutoff=7500'], 'amp': {'a': '20ms', 'd': '80ms', 's': 0, 'r': '30ms'}},
+               'play': {'event_stable': True, 'vel_sens': 0.5}}
 GOURD = {'patch': 'rt-seeds', 'gain': '-16dB', 'pan': 0.35, 'room': '-14dB', 'bars': (TOP[6], TOP[8]), 'fast': TOP[7], 'pitch': 'C5', 'vel': (0.9, 0.8), 'back': -2, 'len': 0.06, 'swirl': 0.3, 'hard': 5, 'trim': {4: 4, 8: 2, 12: 4}}   # v28: the gourd: patch, fader, place, send; the bars it plays (where there is no weight, and the peak); DOUBLES: the bar from which a shake is an eighth; touch of the throw and of the fall back, and the fall back's dB; a stroke's length (beats); SWIRLS: beats more at full ring; DOUBLES: dB harder at the peak (at one level its throw was 12.2 dB over what was on the bare beats and 3.6 over the peak); dB on a throw by its sixteenth where a shake is a beat (the master left beats 2 and 4 seven dB under beat 1)
 GOURD_PATCH = {'about': "Ring True: the gourd (v28), the eleventh thing, the only one that is shaken: dry seeds in a shell. They do not arrive together (a front of 3 ms), rattle on the wall for 30 ms, and a few run on round it for as long as the note is held, 14 dB under. Nothing in it has a note: noise from 4.5 to 11 kHz, most of it near 6.8 kHz.",
                'synth': {'layers': [{'type': 'noise', 'color': 'white'}], 'filters': ['hp cutoff=4500', 'lp cutoff=11000', 'peak cutoff=6800 q=1.2 gain=6dB'], 'amp': {'a': '3ms', 'd': '30ms', 's': 0.2, 'r': '25ms', 'curve': 2}},
@@ -1014,6 +1040,25 @@ def comb_patch():
     return {**COMB_PATCH, 'about': HUNT['about']} if ON['changes'] or ON['courses'] or ON['treble'] or ON['clear'] else COMB_PATCH
 
 
+def bow_notes():
+    """v29 BOWED: a bow every BOW['bars'] bars through each stretch of BOW['notes']; TURNS: each stops BOW['turn'] beats short of the next."""
+    short = BOW['turn'] if ON['turns'] else 0
+    return [{'at': bar * 4, 'len': BOW['bars'] * 4 - short, 'pitch': pitch, 'vel': BOW['vel'], **({'gain': f'{db:g}dB'} if db else {})}
+            for a, b, pitch, db in BOW['notes'] for bar in range(a, b, BOW['bars'])]
+
+
+def bow_gain(notes):
+    """v29 SWELLS: the bow's fader: BOW['swell'] dB under at each end of a bow, a straight line in dB up to its middle and back. Without it the plain fader."""
+    if not (ON['swells'] and notes):
+        return {'gain': BOW['gain']}
+    pts = [[0.0, -BOW['swell']]]
+    for q in notes:
+        whole = BOW['bars'] * 4
+        pts += ([[q['at'], -BOW['swell']]] if q['at'] > pts[-1][0] else []) + [[q['at'] + whole / 2, 0], [q['at'] + whole, -BOW['swell']]]
+    assert all(x[0] < y[0] for x, y in zip(pts, pts[1:]))
+    return {'gain': {'value': BOW['gain'], 'mod': [{'src': 'auto.arm', 'amount': 1}]}, 'auto': {'arm': {'points': [[f'{t:g}b', v] for t, v in pts], 'curve': 0}}}
+
+
 def gourd_notes():
     """v28 SHAKEN: a shake a beat (thrown on the beat, back on the off-beat) where there is no weight; it rests where a thing is listened to alone; DOUBLES: a shake an eighth from GOURD['fast']; SWIRLS: the throw held longer the more the family rings."""
     out = []
@@ -1140,6 +1185,10 @@ def build():
         T['rasp'] = rasp_notes()
     if ON['shaken']:                                              # v28 SHAKEN: the eleventh thing, shaken
         T['gourd'] = gourd_notes()
+    if ON['bowed']:                                               # v29 BOWED: the twelfth thing, bowed; TURNS: the rosin at the head of each bow
+        T['bow'] = bow_notes()
+        if ON['turns']:
+            T['rosin'] = [{'at': q['at'], 'len': BOW['rosin']['len'], 'pitch': BOW['rosin']['pitch'], 'vel': BOW['rosin']['vel']} for q in T['bow']]
     if ON['twin'] and ON['motor'] and T.get('metal'):             # v21 TWIN: the metal is a pair; QUICKEN: the gap between them doubles twice
         both, second = [], []
         for n in T['metal']:
@@ -1278,6 +1327,12 @@ def song(T, bars=BARS):
     if T.get('gourd'):                                            # v28 SHAKEN: its patch and its track
         doc['patches'] = {**doc['patches'], GOURD['patch']: GOURD_PATCH}
         doc['tracks'].append({'name': 'gourd', 'patch': GOURD['patch'], 'gain': GOURD['gain'], 'pan': GOURD['pan'], **({'sends': {'room': GOURD['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': T['gourd']})
+    if T.get('bow'):                                              # v29 BOWED: its patch and its track (dry); SWELLS: its fader rides each bow
+        doc['patches'] = {**doc['patches'], BOW['patch']: BOW_PATCH}
+        doc['tracks'].append({'name': 'bow', 'patch': BOW['patch'], **bow_gain(T['bow']), 'pan': BOW['pan'], 'notes': T['bow']})
+    if T.get('rosin'):                                            # v29 TURNS: the rosin
+        doc['patches'] = {**doc['patches'], BOW['rosin']['patch']: ROSIN_PATCH}
+        doc['tracks'].append({'name': 'rosin', 'patch': BOW['rosin']['patch'], 'gain': BOW['rosin']['gain'], 'pan': BOW['rosin']['pan'], **({'sends': {'room': BOW['rosin']['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': T['rosin']})
     if ON['comb'] and bars == BARS:                               # v26 COMB: the tenth thing, plucked
         doc['patches'] = {**doc['patches'], COMB['patch']: comb_patch()}
         doc['tracks'].append({'name': 'comb', 'patch': COMB['patch'], 'gain': COMB['gain'], 'pan': COMB['pan'], **({'sends': {'room': COMB['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': (c_mid := comb_walk(comb_notes()))[0]})
@@ -1317,7 +1372,7 @@ if __name__ == '__main__':
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     ap.add_argument('--bench', action='store_true', help='write the bench song (each thing at six rings) instead')
     for k, on in ON.items():
-        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the seventy-two that are on: all off is v1; the last sixty-seven off is v2; the last sixty-three off is v3; the last sixty off is v4; the last fifty-seven off is v5; the last fifty-six off is v6; the last fifty-three off is v7; the last fifty-one off is v8; the last forty-eight off is v9; the last forty-four off is v10; the last forty off is v11; the last thirty-eight off is v12; the last thirty-six off is v13; the last thirty-four off is v14; the last thirty-three off is v15; the last thirty-two off is v16; the last thirty-one off is v17; the last thirty off is v18; the last twenty-eight off is v19; the last twenty-five off is v20; the last twenty-two off is v21; the last nineteen off is v22; the last seventeen off is v23; the last fourteen off is v24; the last eleven off is v25; the last eight off is v26; the last four off is v27)")
+        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the seventy-five that are on: all off is v1; the last seventy off is v2; the last sixty-six off is v3; the last sixty-three off is v4; the last sixty off is v5; the last fifty-nine off is v6; the last fifty-six off is v7; the last fifty-four off is v8; the last fifty-one off is v9; the last forty-seven off is v10; the last forty-three off is v11; the last forty-one off is v12; the last thirty-nine off is v13; the last thirty-seven off is v14; the last thirty-six off is v15; the last thirty-five off is v16; the last thirty-four off is v17; the last thirty-three off is v18; the last thirty-one off is v19; the last twenty-eight off is v20; the last twenty-five off is v21; the last twenty-two off is v22; the last twenty off is v23; the last seventeen off is v24; the last fourteen off is v25; the last eleven off is v26; the last seven off is v27; the last three off is v28)")
     a = ap.parse_args()
     for k, on in list(ON.items()):
         ON[k] = on != getattr(a, f"{'without' if on else 'with'}_{k}")
@@ -1443,6 +1498,10 @@ if __name__ == '__main__':
                   (f"; the throw is held longer the more the family rings: {' '.join(f'{1000 * 60 / BPM * g_l:.0f}' for g_l in sorted({g_n['len'] for g_n in gourd_notes() if g_n['vel'] == GOURD['vel'][0]}))} ms" if ON['swirls'] else ''))
         if ON['walks'] and ON['treble'] and ON['comb']:
             print(f"    the comb's tongue to follow walks across the stereo as it walks through the bar: the first place on the left, the last on the right (two tracks at {WALK['pan']} either side, equal power): {sum(1 for w_n in comb_notes() if '_walk' in w_n)} strokes")
+        if ON['bowed']:
+            print(f"    the twelfth thing is bowed: one low string under a bow ({BOW['patch']}): it sounds only while the bow moves, and is the ground wherever the weight is not: " + ', '.join(f"bars {b_a + 1}-{b_b} {b_p}" for b_a, b_b, b_p, _ in BOW['notes']) + f": a bow every {BOW['bars']} bars, {len(bow_notes())} bows; dry" +
+                  (f"; the bow turns: each bow stops {BOW['turn']:g} of a beat short of the next ({1000 * 60 / BPM * BOW['turn']:.0f} ms), and the new one bites: a breath of rosin ({BOW['rosin']['patch']})" if ON['turns'] else '') +
+                  (f"; each bow swells {BOW['swell']} dB to its middle and falls back" if ON['swells'] else ''))
         print(f'{BARS} bars, {BARS * sec:.1f} s; strokes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
     else:
         a.out.write_text(dump(bench() if a.bench else song(build())))
