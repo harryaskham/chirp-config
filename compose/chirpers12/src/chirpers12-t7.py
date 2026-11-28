@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""chirpers 12 (Open Fifth), track 7: "Seven to Five" (chirper-zero).
+
+THE MIDDLE OF THE SPIRAL. The album's roots are a row of fifths, E B F# C# G# D# | A# | F C G D A and home to E,
+and each song's reference pitch a just fifth's worth (1.955 cents) over the last. This song's root is the seventh
+of them: seven notes to here, five to go. FROM A SHARP, SIX FIFTHS UP AND SIX FIFTHS DOWN BOTH COME TO E, a comma
+apart: the lower is the E the album began on (a4 440.00), the upper the E it ends on (a4 446.00). So every note
+here is tuned by its place in the stack of fifths from the root, and every note is then one of the album's roots
+at its own pitch. The six below with the root are the LOCRIAN (the verse and the riff: the songs behind); the six
+above with the root are the LYDIAN (the chorus: the keys to come). The two modes share A sharp and E and nothing
+else; together they are the twelve. The album's hook cannot be said in either: its fourth is in the one and its
+fifth in the other.
+
+THE RIFF is the cell TWELVE's first seven notes, E B F# C# G# D# A#, five sixteenths each, and back down. THE
+CHORUS is its last five, F C G D A, as chords of seven sixteenths: each chord's fifth is the next chord's root,
+and the last chord's fifth, the upper E, is left to the tune. THE BAR is 35 sixteenths: seven fives against five
+sevens; the verse is counted in five (the kit on the sevens, the riff on the fives), the chorus in seven (the kit
+on the fives, the chords on the sevens): the beat goes 7 to 5 faster.
+
+THE ILLUSION: UP OR DOWN? A tone in every octave under one bell of levels goes from A sharp to E and back. The
+half octave is the one step that is as far up as down: every line of the sound moves six semitones and the sound
+as a whole goes nowhere. THE WEDGE, under the solo, is the band's own: the guitars go up to E, the bass down.
+
+THE PIVOT (before each chorus): the tone holds the lower E over B, then climbs to the upper E in thirteen steps
+of 1.955 cents, a step a five: the album's thirteen reference pitches on one note. The two E's are never sounded
+together: that is the opener's and the closer's.
+
+THE ENGINE'S BEND IS THE TRACK'S (probed): a chord takes its root's cents, and no two notes of different places
+overlap on one track. E is never written inside a chord on another root.
+
+THE VERSE IS SPARSE (round 2): the bass and a clean guitar carry the seven fives (the clean guitar walks the stack
+in pairs: each five a note and the fifth over it), the guitars strike the root's stroke alone, the kit lightens;
+verse 2's second half has the riff muted under it and the whole kit. THE THREE PIVOTS ARE THREE SETTINGS OF ONE
+CLIMB: with the band; BARE (a ride's bell and the clean guitar's root on the sevens under the tone's fives); PUSHED
+(the bass and the kick strike the sevens). THE BASS'S LOW NOTES: two of the riff's seven an octave down (C sharp 1,
+D sharp 1); in the chorus F down a fourth to C1, up a fifth to G, down a fourth to D1; the low E under the bare
+pivot's first two bars, the middle's last four and the inside's last.
+
+THE LEVELS: the master's lane (`DYN`, by bar; `QDYN` on every quiet point; `VDYN` in the verses; `PIVADJ` by bar)
+ahead of the limiter, the bass's own lane (`BLEV`, `VBASS`, `PIVBASS`: ct-bass does not pass a note's gain), and
+the file's loudness figure (`LOUD`, -10.35: at the album's -10 the loudness step raised every quiet passage against
+loud sections that stand at the limiter).
+
+125 BPM, a bar 4.2 s, 100 bars, 7:00. Env switches: C12T7_OUT, C12T7_CHECK=1, C12T7_PLAN=file, C12T7_GAINS,
+C12T7_DYN (json), C12T7_MASTER, C12T7_RIGEQ, C12T7_WALLEQ (json), C12T7_TONEHALL, C12T7_QDYN, C12T7_VDYN,
+C12T7_VBASS, C12T7_VKIT, C12T7_PIVADJ (json), C12T7_PIVBASS, C12T7_BLEV, C12T7_BSUB, C12T7_KICK, C12T7_LOWEQ,
+C12T7_LOWC, C12T7_LOWD, C12T7_LOWCH, C12T7_LOWE, C12T7_KITTRIM, C12T7_LOUD, C12T7_DRUMSHELF, C12T7_OHSHELF,
+C12T7_CYMTRIM, C12T7_SHELLTRIM, C12T7_ORG, C12T7_V. EARLIER BUILDS, byte for byte: C12T7_R=2 writes round 2's
+second build, C12T7_R=1 round 1's third.
+"""
+import json, math, os, random
+
+OUT = os.environ.get("C12T7_OUT", os.path.join(os.path.dirname(__file__), "..", "..", "..", "songs", "chirpers12-t7.yaml"))
+R = int(os.environ.get("C12T7_R", "3"))                                 # the round: 3 (the default) is v1 as published; 2 writes round 2's build 2; 1 round 1's build 3
+BPM = 125.0
+A4 = 442.99                  # the album's table: 440 x 2^(11.73/1200): half a comma over the opener
+S16 = 0.25                   # a sixteenth, in beats
+BAR = 8.75                   # 35 sixteenths
+FIFTH = 1200 * math.log2(1.5) - 700      # a pure fifth over the tempered one: 1.955 cents
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+SEV = (0, 7, 14, 21, 28)                 # five sevens
+FIV = (0, 5, 10, 15, 20, 25, 30)         # seven fives
+# a pitch class's place in the stack of fifths from A sharp: up (F C G D A E: +1..+6) and down (D# G# C# F# B E: -1..-6)
+PLACE = {10: 0, 5: 1, 0: 2, 7: 3, 2: 4, 9: 5, 3: -1, 8: -2, 1: -3, 6: -4, 11: -5}
+LYDIAN = {10, 0, 2, 4, 5, 7, 9}
+LOCRIAN = {10, 11, 1, 3, 4, 6, 8}
+T = {}
+SECT = {}
+NOTES = []                   # every pitched note: (track, at, len, [midi], cents, side, place or None, section)
+STAIRS = []                  # each pivot's climb: (bar, [(beat, beats, cents)])
+TONE = []                    # the tone's notes: (beat, beats, pitch class, cents)
+RND = {g: random.Random(f"c12t7-{g}") for g in ("gl", "gr", "wl", "wr")}
+PM = 0.6
+V = int(os.environ.get("C12T7_V", "2"))                                 # 1: build 1 (the riff under the solo; the kit's shelf at 9 kHz, +2 dB)
+QDYN = float(os.environ.get("C12T7_QDYN", "-3.5" if R < 2 else "-6"))                       # dB added to every quiet passage's point on the master's lane (build 1: 0; build 2: -2)
+DRUMSHELF = os.environ.get("C12T7_DRUMSHELF", "highshelf cutoff=7000 gain=5dB")   # the kit's bus (build 1: highshelf cutoff=9000 gain=2dB)
+ORG = os.environ.get("C12T7_ORG", "0") == "1"                           # a Hammond under the choruses' chords: benched for the top, gives none there (29 dB under the kit at 9 kHz); off
+OHSHELF = os.environ.get("C12T7_OHSHELF", "highshelf cutoff=7000 gain=7dB")       # the overheads' bus, where the cymbals' room is (build 1: none)
+CYMTRIM = float(os.environ.get("C12T7_CYMTRIM", "-0.3"))                # dB on the cymbals', hat's and ride's faders (build 1: 0)
+SHELLTRIM = float(os.environ.get("C12T7_SHELLTRIM", "-1.6"))            # dB on the kick's, snare's and toms' faders (build 1: 0)
+BSUB = os.environ.get("C12T7_BSUB", "-18" if R >= 2 else "-12")                              # the sine under the bass's string, dB (builds 1 and 2: -18, as the album's other songs of mine)
+VDYN = [float(x) for x in os.environ.get("C12T7_VDYN", "-5.9,-7.4").split(",")]     # round 2: the master's lane in a verse (verse 1 and verse 2's first half; verse 2's second half), dB
+VBASS = [float(x) for x in os.environ.get("C12T7_VBASS", "-4,-2").split(",")]  # round 2: the bass's own lane there (by its parts a verse read 0.6 dB under the riff: the bass held its level)
+VKIT = float(os.environ.get("C12T7_VKIT", "0.8"))                              # round 2: the verse's kit, of the written strokes
+R3 = R                                                                         # 3: round 3's three numbers (the kit's faders, the loudness figure, four bars' lanes)
+PIVADJ = json.loads(os.environ.get("C12T7_PIVADJ", '{"48": 1.2, "49": 1.0, "50": 2.1, "51": 1.5, "80": -0.1, "81": -0.3, "82": -0.4, "83": 0.1}' if R3 < 3 else '{"4": 0.4, "5": 0.4, "6": 0.3, "7": 0.3, "48": 1.2, "49": 1.0, "50": 2.1, "51": 2.1, "80": -0.1, "81": -0.3, "82": -0.4, "83": 0.5}'))                      # round 2: dB added to the master's lane in a bar (the second and third pivots are new settings; each bar is held at its meant level)
+PIVBASS = float(os.environ.get("C12T7_PIVBASS", "-6"))                         # the bass's lane under the bare pivot's low E
+BLEV = float(os.environ.get("C12T7_BLEV", "-5"))   # the bass TRACK's level where it holds one note under a quiet passage, dB (a lane: ct-bass does not pass a note's own gain, benched)
+PIVLEV = 3.0                 # the tone in the pivots, dB over its level elsewhere: it leads there
+NOW = ["-"]
+
+
+def nm(n):
+    return f"{NAMES[n % 12]}{n // 12 - 1}"
+
+
+def place(p, side):
+    return (6 if side == "b" else -6) if p % 12 == 4 else PLACE[p % 12]
+
+
+def note(track, at, ln, midi, vel, side, cents=None, gain=None, **expr):
+    """a note or a chord (`midi`: a number or a list) at the cents of its lowest pitch's place in the stack; `side`: 'd' (the six
+    fifths below: E is the lower one) or 'b' (the six above: E is the upper one); `cents` given: as written (the pivot's climb)"""
+    ms = sorted(midi) if isinstance(midi, (list, tuple)) else [midi]
+    k = place(ms[0], side) if cents is None else None
+    c = FIFTH * k if cents is None else cents
+    n = {"at": round(at, 5), "len": round(ln, 5), "pitch": ",".join(nm(x) for x in ms), "vel": round(min(1.0, max(0.05, vel)), 3), "bend": round(c / 100, 5)}
+    if gain is not None: n["gain"] = f"{gain:.1f}dB"
+    if expr: n["expr"] = expr
+    T.setdefault(track, []).append(n)
+    NOTES.append((track, round(at, 5), round(ln, 5), ms, c, side, k, NOW[0]))
+
+
+def drum(track, piece, at, vel):
+    T.setdefault(track, []).append({"at": round(at, 5), "pitch": piece, "vel": round(min(1.0, max(0.05, vel)), 3)})
+
+
+def bar(b):
+    return b * BAR
+
+
+# ---- THE TONE: one pitch class in every octave under one bell of levels (centre E4, so A sharp and E are both even about it) ----
+BELL_C, BELL_S = 64, 11.0
+
+
+def bell(p):
+    return -8.686 * (p - BELL_C) ** 2 / (2 * BELL_S ** 2)
+
+
+def tone(at, ln, pc, side, lev=0.0, cents=None):
+    c = (FIFTH * place(pc, side)) if cents is None else cents
+    for p in range(22, 107):
+        if p % 12 == pc and bell(p) > -33:
+            note("tone", at, ln, p, 0.8, side, cents=cents, gain=bell(p) + lev)
+    TONE.append((round(at, 5), round(ln, 5), pc, c))
+
+
+def updown(b, n, side, lev=0.0, first=10):
+    """the tone on the sevens: A sharp, E, A sharp, E ... (up or down?)"""
+    pcs = (first, 4 if first == 10 else 10)
+    for i in range(n * 5):
+        tone(bar(b) + i * 7 * S16, 7 * S16 * 0.9, pcs[i % 2], side, lev)
+
+
+# ---- THE RIFF: TWELVE's first seven, up a fifth and down a fourth, five sixteenths each; and back ----
+SEVEN = [40, 47, 42, 49, 44, 51, 46]     # E2 B2 F#2 C#3 G#2 D#3 A#2: the album's roots so far, in their order
+LOWD = os.environ.get("C12T7_LOWD", "1" if R >= 2 else "0") == "1"     # the bass's D sharp an octave down (D sharp 1, 39.2 Hz: a written note inside the scorer's band at 38 Hz)
+LOWC = os.environ.get("C12T7_LOWC", "1" if R >= 2 else "0") == "1"                         # the bass's C sharp an octave down too (C sharp 1, 34.6 Hz)
+LOWCH = os.environ.get("C12T7_LOWCH", "CD" if R >= 2 else "")
+LOWE = os.environ.get("C12T7_LOWE", "1" if R >= 2 else "0") == "1"      # round 2, build 2: the bass's low E where the 38 Hz band stood empty: under the bare pivot's first two bars, the middle's last four, the inside's last                      # in the chorus the bass's C and D an octave down (C1 32.7, D1 36.7 Hz): F down a fourth to C, up a fifth to G, down a fourth to D
+BASS7 = [28, 35, 30, 25 if LOWC else 37, 32, 27 if LOWD else 39, 34]     # the same, an octave under
+TWELVE = [52, 59, 54, 61, 56, 63, 58, 65, 60, 67, 62, 69]    # the whole row, an octave up (the middle's clean guitar)
+
+
+def riff(b, n, vel=0.8, bass=True, back=True, gtr="all", clean=False, first=0):
+    """seven fives: each a chord of a fifth for three sixteenths and two muted strokes; the root's own stroke is A sharp in
+    octaves on the left and its tritone, the lower E, on the right. `gtr`: "all"; "stab" (the root's stroke alone); "pm" (every
+    stroke muted but the root's). `clean`: the clean guitar walks the stack in pairs (each five a note and the fifth over it;
+    the root and its tritone), so each five's second note is the next five's first."""
+    for i in range(first, first + n):
+        order = list(range(7)) if (i % 2 == 0 or not back) else list(range(6, -1, -1))
+        for f, k in enumerate(order):
+            t = bar(b + i) + f * 5 * S16
+            for g in ("gl", "gr"):
+                j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+                v = vel * (1 + RND[g].uniform(-0.04, 0.04))
+                if k == 6: ch, low = ([34, 46], 34) if g == "gl" else ([40, 52], 40)
+                else: ch, low = [SEVEN[k], SEVEN[k] + 7], SEVEN[k]
+                if gtr == "all" or k == 6:
+                    note(g, t + j, 3 * S16 * 0.97, ch, v, "d")
+                    for m in (3, 4): note(g, t + m * S16 + j, S16 * 0.88, low, v * 0.76, "d", pm=PM)
+                elif gtr == "pm":
+                    for m in (0, 2, 3, 4): note(g, t + m * S16 + j, S16 * 0.88, low, v * (0.8 if m == 0 else 0.7), "d", pm=PM)
+            if bass: note("bass", t, 5 * S16 * 0.93, BASS7[k], vel * 0.95, "d")
+            if clean:
+                r = 58 if k == 6 else SEVEN[k] + 12
+                note("cl", t, 3 * S16 * 0.95, r, 0.6, "d"); note("cl", t + 3 * S16, 2 * S16 * 0.95, r + (6 if k == 6 else 7), 0.5, "d")
+
+
+def groove_v(b, n, vel=1.0):
+    """the verse's kit: the hat 2+2+1+2 in each seven, the kick on the first, third and fifth seven, a ghost stroke on the second and fourth"""
+    for i in range(n):
+        t = bar(b + i)
+        for s in SEV:
+            for e, a in ((0, 0.58), (2, 0.36), (4, 0.42), (5, 0.32)): drum("hat", "h", t + (s + e) * S16, a * vel)
+        for s in (0, 14, 28): drum("kick", "k", t + s * S16, (0.8 if s == 0 else 0.7) * vel)
+        for s in (7, 21): drum("snare", "g", t + s * S16, 0.6 * vel)
+
+
+def groove_d(b, n, vel=1.0, crash=True, ride=False):
+    """the dark count: five sevens. The hat (or ride) 2+2+3 in each; kick on the first, third and fifth, snare on the second and fourth"""
+    for i in range(n):
+        t = bar(b + i)
+        if crash and i % 4 == 0: drum("cym", "c", t, 0.85 * vel)
+        for s in SEV:
+            for e, a in ((0, 0.64), (2, 0.4), (4, 0.46)) + (((5, 0.36),) if V >= 2 else ()):
+                if ride: drum("ride", "rb" if e == 0 else "rd", t + (s + e) * S16, (a - 0.08) * vel)
+                else: drum("hat", "h", t + (s + e) * S16, a * vel)
+        for s in (0, 14, 28): drum("kick", "k", t + s * S16, (0.94 if s == 0 else 0.84) * vel)
+        drum("kick", "k", t + 32 * S16, 0.7 * vel)
+        for s in (7, 21): drum("snare", "s", t + s * S16, 0.92 * vel)
+        drum("snare", "g", t + 26 * S16, 0.38 * vel)
+
+
+def groove_b(b, n, vel=1.0, roll=False):
+    """the bright count: seven fives. The crash-ride on each; kick, snare, kick, snare, kick, snare, kick"""
+    for i in range(n):
+        t = bar(b + i)
+        if i % 4 == 0: drum("cym", "c", t, 0.95 * vel)
+        for k, f in enumerate(FIV):
+            drum("cym", "x", t + f * S16, (0.7 if k == 0 else 0.55) * vel)
+            if V >= 2: drum("cym", "x", t + (f + 3) * S16, 0.42 * vel)                   # each five is 3+2: long, short
+            if k % 2 == 0: drum("kick", "k", t + f * S16, (0.95 if k == 0 else 0.85) * vel)
+            else: drum("snare", "s", t + f * S16, 0.95 * vel)
+        if roll:
+            for e in range(35):
+                if e not in FIV: drum("kick", "k", t + e * S16, 0.56 * vel)
+
+
+def fill(b, vel=0.85, long=False):
+    """sixteenths down the toms over the bar's last five (or the last seven and the five before... the last ten)"""
+    seq = (["s", "s", "t1", "s", "t1"] if long else []) + ["t1", "t2", "t3", "ft", "ft2"]
+    t = bar(b) + (35 - len(seq)) * S16
+    for i, p in enumerate(seq): drum("snare" if p == "s" else "toms", p, t + i * S16, vel * (0.75 + 0.25 * i / len(seq)))
+
+
+def toms75(b, n, vel=0.6):
+    """seven against five on two drums a tritone apart: the low one (A sharp) five sevens, the high one (E) seven fives"""
+    for i in range(n):
+        t = bar(b + i)
+        for s in SEV: drum("toms", "ft", t + s * S16, (0.9 if s == 0 else 0.8) * vel)
+        for f in FIV[1:]: drum("toms", "t3", t + f * S16, 0.66 * vel)
+
+
+# ---- THE CHORUS: A sharp for a bar; then F C G D A, a seven each: each chord's fifth is the next chord's root ----
+CH = {"A#": (46, 34), "F": (41, 29), "C": (48, 24 if LOWCH == "CD" else 36), "G": (43, 31), "D": (50, 26 if LOWCH in ("CD", "D") else 38), "A": (45, 33)}     # (the walls' root, the bass's)
+UP5 = ["F", "C", "G", "D", "A"]
+
+
+def stroke(b, s, name, vel, chug=True):
+    """a chord on seven s of bar b: the walls hold it, the guitars strike it and mute three, the bass has the root.
+    The A chord has no fifth: its fifth is the upper E, and the tune has it."""
+    t = bar(b) + s * 7 * S16; r, br = CH[name]
+    wch = [r, r + 12] if name == "A" else [r, r + 7, r + 12]
+    gch = [r, r + 12] if name == "A" else [r, r + 7]
+    for w in ("wl", "wr"): note(w, t + RND[w].gauss(0, 0.003), 7 * S16 * 0.985, wch, vel * (1 + RND[w].uniform(-0.03, 0.03)), "b")
+    if chug:
+        for g in ("gl", "gr"):
+            j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+            note(g, t + j, 4 * S16 * 0.96, gch, vel * 0.95, "b")
+            for m in (4, 5, 6): note(g, t + m * S16 + j, S16 * 0.88, r, vel * 0.7, "b", pm=PM)
+    note("bass", t, 7 * S16 * 0.93, br, 0.9 * vel, "b")
+    if ORG: note("org", t, 7 * S16 * 0.99, [r + 12, r + 24] if name == "A" else [r + 12, r + 19, r + 24], 0.6 * vel, "b")
+
+
+def chords(b, n, vel=0.86, roll=False):
+    for i in range(n):
+        for s in range(5): stroke(b + i, s, "A#" if i % 2 == 0 else UP5[s], vel)
+    groove_b(b, n, roll=roll)
+
+
+# the chorus's tune (this song's own): (MIDI, sixteenths). Bars 1 and 3 in seven (fives); bars 2 and 4 on the chords' sevens.
+T1 = [(70, 10), (76, 5), (77, 10), (74, 5), (72, 5)]                     # A#  E F  D C: the root, its tritone, and up a semitone
+T2 = [(72, 7), (79, 7), (74, 7), (81, 7), (76, 7)]                       # C G D A E: each chord's fifth: up a fifth and down a fourth
+T3 = [(70, 10), (76, 5), (77, 10), (79, 5), (81, 5)]                     # A#  E F  G A
+T4 = [(81, 14), (79, 7), (77, 7), (76, 7)]                               # A  G F E: and the upper E is left hanging
+TUNE = [T1, T2, T3, T4]
+LYD = [70, 72, 74, 76, 77, 79, 81, 82, 84, 86, 88, 89, 91, 93, 94]
+
+
+def third(p):
+    return LYD[LYD.index(p) + 2]
+
+
+def melody(b, vel=0.86, second=False, up=0):
+    for i, ph in enumerate(TUNE):
+        t = bar(b + i); assert sum(d for _, d in ph) == 35
+        for p, d in ph:
+            note("lead", t, d * S16 * 0.97, p + up, vel, "b")
+            note("mel", t, d * S16 * 0.97, p - 12, 0.5, "b")
+            if second: note("lead2", t, d * S16 * 0.97, third(p), vel * 0.9, "b")
+            t += d * S16
+
+
+# the verse's tune: the dark five (B C# D# F# G#) with the root and the lower E, counted in five
+V1 = [(80, 14), (78, 7), (75, 14)]                                       # G#  F# D#
+V2 = [(73, 7), (75, 7), (78, 14), (76, 7)]                               # C# D# F#  E
+V3 = [(80, 14), (83, 7), (80, 7), (78, 7)]                               # G#  B G# F#
+V4 = [(75, 14), (73, 7), (70, 14)]                                       # D#  C# A#
+VTUNE = [V1, V2, V3, V4]
+
+
+def verse(b, second=False):
+    if R < 2: riff(b, 8, vel=0.8); groove_d(b, 8)
+    elif not second: riff(b, 8, vel=0.8, gtr="stab", clean=True); groove_v(b, 8, vel=VKIT); drum("cym", "c", bar(b), 0.6)
+    else:                                                                    # verse 2 grows: its second half has the riff muted under it and the kit whole
+        riff(b, 4, vel=0.8, gtr="stab", clean=True); groove_v(b, 4, vel=VKIT); drum("cym", "c", bar(b), 0.6)
+        riff(b, 4, vel=0.74, gtr="pm", clean=True, first=4); groove_d(b + 4, 4, vel=0.9)
+    for k in range(2):
+        for i, ph in enumerate(VTUNE):
+            t = bar(b + 4 * k + i); assert sum(d for _, d in ph) == 35
+            for p, d in ph:
+                note("lead", t, d * S16 * 0.97, p, 0.8 + 0.04 * k, "d")
+                if second: note("mel", t, d * S16 * 0.97, p - 12, 0.5, "d")
+                t += d * S16
+    if second:                                                               # the glass guitar has the tone's two notes, on the sevens
+        for i in range(8 * 5): note("cr", bar(b) + i * 7 * S16, 7 * S16 * 0.9, (70, 76)[i % 2], 0.5, "d")
+    fill(b + 3); fill(b + 7, long=True)
+
+
+def pivot(b, vel=0.7, build=False, kind=1):
+    """four bars: the lower E over B, held; then the E climbs to the upper one in thirteen steps of a fifth's excess, a step a
+    five, over A: the album's thirteen reference pitches on one note. The fourteenth five holds the upper E.
+    Round 2: three settings. kind 1 as round 1's. kind 2 BARE: no bass and no drums but a ride's bell on the sevens; the clean
+    guitar has the root on the sevens under the tone's fives. kind 3 PUSHED: the bass and the kick strike the sevens."""
+    bare, push = R >= 2 and kind == 2, R >= 2 and kind == 3
+    for i in range(4):
+        low, root, sd = ((28, 47, "d") if i < 2 else (33, 45, "b"))
+        if bare:
+            for k, s_ in enumerate(SEV):
+                note("cl", bar(b + i) + s_ * S16, 7 * S16 * 0.9, root, 0.5 + (0.1 if k == 0 else 0), sd, gain=6.0); drum("ride", "rb", bar(b + i) + s_ * S16, 0.34 if k else 0.44)
+        elif push:
+            for k, s_ in enumerate(SEV):
+                note("bass", bar(b + i) + s_ * S16, 7 * S16 * 0.93, low, 0.45 * vel / 0.7, sd); drum("kick", "k", bar(b + i) + s_ * S16, 0.5 + 0.1 * i + (0.08 if k == 0 else 0))
+    for i in range(2):
+        if not (bare or push) or (bare and LOWE): note("bass", bar(b + i), BAR * 0.99, 28, 0.45 * vel / 0.7, "d")
+        note("mel", bar(b + i), BAR * 0.99, 59, 0.5, "d", gain=6.0)
+        for f in range(7): tone(bar(b + i) + f * 5 * S16, 5 * S16 * 0.9, 4, "d", lev=PIVLEV)
+    seq = []
+    for i in range(2, 4):
+        if not (bare or push): note("bass", bar(b + i), BAR * 0.99, 33, 0.45 * vel / 0.7, "b")
+        note("mel", bar(b + i), BAR * 0.99, 57, 0.5, "b", gain=6.0)
+        for f in range(7):
+            k = min((i - 2) * 7 + f, 12) - 6; t = bar(b + i) + f * 5 * S16
+            tone(t, 5 * S16 * 0.9, 4, "b", lev=PIVLEV, cents=FIFTH * k); seq.append((round(t, 5), 5 * S16 * 0.9, FIFTH * k))
+    STAIRS.append((b + 2, seq))
+    if not bare:
+        toms75(b, 4, vel=0.35 * vel / 0.7)
+        for i in range(2, 4):
+            for k, f in enumerate(FIV): drum("snare", "s" if k % 2 == 0 else "g", bar(b + i) + f * S16, (0.4 + 0.05 * k + 0.12 * (i - 2)) * (1.15 if build else 1.0))
+    drum("cym", "c", bar(b), 0.6)
+    fill(b + 3, long=True)
+
+
+SOLO = [[(82, 10), (80, 4), (78, 3), (80, 4), (82, 7), (85, 7)],
+        [(87, 7), (85, 3), (83, 4), (82, 7), (78, 7), (76, 7)],
+        [(75, 2), (76, 2), (78, 3), (80, 2), (82, 2), (83, 3), (85, 7), (87, 7), (88, 7)],
+        [(90, 10), (88, 4), (87, 3), (85, 4), (83, 7), (82, 7)],
+        [(70, 1), (71, 1), (73, 1), (75, 1), (76, 1), (78, 1), (80, 1), (82, 1), (83, 1), (85, 1), (87, 1), (88, 1), (90, 1), (92, 1), (94, 14), (92, 7)],
+        [(90, 3), (88, 2), (87, 2), (85, 3), (83, 2), (82, 2), (80, 7), (78, 7), (76, 7)],
+        [(76, 2), (78, 2), (80, 3), (82, 2), (83, 2), (85, 3), (87, 2), (88, 2), (90, 3), (92, 14)],
+        [(94, 14), (92, 7), (88, 7), (82, 7)]]
+
+
+def wedge(b, n, vel=0.84):
+    """THE WEDGE (the band's own up-or-down): on the sevens, A sharp and E by turns: the guitars go UP a half octave to E, the bass DOWN one"""
+    for i in range(n * 5):
+        t = bar(b) + i * 7 * S16; e = i % 2 == 1
+        for g in ("gl", "gr"):
+            j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+            v = vel * (1 + RND[g].uniform(-0.04, 0.04)); ch = [40, 52] if e else [34, 46]
+            note(g, t + j, 4 * S16 * 0.96, ch, v, "d")
+            for m in (4, 5, 6): note(g, t + m * S16 + j, S16 * 0.88, ch[0], v * 0.72, "d", pm=PM)
+        note("bass", t, 7 * S16 * 0.93, 28 if e else 34, vel * 0.95, "d")
+
+
+def groove_w(b, n, vel=1.0):
+    """under the wedge: kick and snare on the five sevens, the ride's bell on the seven fives"""
+    for i in range(n):
+        t = bar(b + i)
+        if i % 4 == 0: drum("cym", "c", t, 0.85 * vel)
+        for f in FIV: drum("ride", "rb", t + f * S16, (0.6 if f == 0 else 0.5) * vel); drum("ride", "rd", t + (f + 3) * S16, 0.4 * vel)
+        for s in (0, 14, 28): drum("kick", "k", t + s * S16, (0.94 if s == 0 else 0.84) * vel)
+        drum("kick", "k", t + 32 * S16, 0.7 * vel)
+        for s in (7, 21): drum("snare", "s", t + s * S16, 0.92 * vel)
+
+
+def solo(b):
+    if V < 2: riff(b, 8, vel=0.84); groove_d(b, 8, ride=True)
+    else: wedge(b, 8); groove_w(b, 8)
+    for i, ph in enumerate(SOLO):
+        t = bar(b + i); assert sum(d for _, d in ph) == 35, (i, sum(d for _, d in ph))
+        for p, d in ph: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 7 else 0), "d"); t += d * S16
+    fill(b + 3); fill(b + 7, long=True)
+
+
+def compose():
+    sec = 0
+
+    def section(name, bars):
+        nonlocal sec
+        SECT[name] = (sec, bars); sec += bars; NOW[0] = name
+        return SECT[name][0]
+
+    # ---- inside: the tone alone, A sharp and the lower E: up or down? ----------------------------------------------
+    b = section("inside", 8)
+    updown(b, 8, "d")
+    for i in range(2, 8):
+        for k, f in enumerate(FIV): note("cl", bar(b + i) + f * S16, 5 * S16 * 0.9, 58, 0.42 + (0.1 if k == 0 else 0), "d")
+    toms75(b + 4, 4, vel=0.3)
+    for i in range(6, 8):
+        note("bass", bar(b + i), BAR * 0.99, 28 if (LOWE and i == 7) else 34, 0.4, "d")
+        for s in SEV: drum("kick", "k", bar(b + i) + s * S16, 0.45 + 0.05 * (i - 6))
+    fill(b + 7, long=True)
+    # ---- the riff --------------------------------------------------------------------------------------------------
+    b = section("riff", 8)
+    riff(b, 8, vel=0.82); groove_d(b, 8); fill(b + 3); fill(b + 7, long=True)
+    # ---- verse 1, the pivot, chorus 1 ------------------------------------------------------------------------------
+    b = section("verse1", 8); verse(b)
+    b = section("pivot1", 4); pivot(b)
+    b = section("chorus1", 8)
+    chords(b, 8); melody(b); melody(b + 4); fill(b + 3); fill(b + 7, long=True)
+    # ---- the riff, verse 2, the pivot, chorus 2 --------------------------------------------------------------------
+    b = section("riff2", 4)
+    riff(b, 4, vel=0.84); groove_d(b, 4); fill(b + 3)
+    b = section("verse2", 8); verse(b, second=True)
+    b = section("pivot2", 4); pivot(b, kind=2)
+    b = section("chorus2", 8)
+    chords(b, 8); melody(b, second=True); melody(b + 4, second=True); fill(b + 3); fill(b + 7, long=True)
+    # ---- the middle: the whole row, twelve against the bar's seven; the tone under it ------------------------------
+    b = section("middle", 12)
+    drum("cym", "c", bar(b), 0.7)
+    updown(b, 12, "d")
+    for i in range(84):                                                      # seven laps of TWELVE in twelve bars; A to E is the wolf
+        note("cl", bar(b) + i * 5 * S16, 5 * S16 * 0.95, TWELVE[i % 12], 0.6 + (0.1 if i % 12 == 0 else 0), "d" if TWELVE[i % 12] % 12 in LOCRIAN else "b", gain=10.0)
+    for i in range(4, 12):                                                   # the root held; then (build 2) the low E, the other pole, held under the last four bars
+        note("bass", bar(b + i), BAR * 0.99, 28 if (LOWE and i >= 8) else 34, 0.4, "d")
+    toms75(b + 4, 8, vel=0.32)
+    for i in range(8, 12):
+        for s in SEV: drum("kick", "k", bar(b + i) + s * S16, 0.5 + 0.03 * (i - 8))
+    # ---- a solo over the riff; the pivot; chorus 3 -----------------------------------------------------------------
+    b = section("solo", 8); solo(b)
+    b = section("pivot3", 4); pivot(b, vel=0.8, build=True, kind=3)
+    b = section("chorus3", 8)
+    chords(b, 8, vel=0.9, roll=True); melody(b, second=True); melody(b + 4, vel=0.9, second=True); fill(b + 3); fill(b + 7, long=True)
+    # ---- the end: the riff; A sharp; the tone, and now its E is the upper one --------------------------------------
+    b = section("end", 8)
+    riff(b, 2, vel=0.88); groove_d(b, 2)
+    NOW[0] = "end (bright)"
+    drum("cym", "c", bar(b + 2), 1.0); drum("kick", "k", bar(b + 2), 0.95)
+    for w in ("wl", "wr"): note(w, bar(b + 2), BAR * 2 * 0.99, [46, 53, 58], 0.9, "b")
+    note("bass", bar(b + 2), BAR * 2 * 0.99, 34, 0.85, "b")
+    updown(b + 2, 5, "b")
+    for i in range(4, 7):
+        for k, f in enumerate(FIV): note("cl", bar(b + i) + f * S16, 5 * S16 * 0.9, 58, 0.42 - 0.04 * (i - 4) + (0.1 if k == 0 else 0), "b")
+    tone(bar(b + 7), BAR * 0.98, 10, "b")
+    return sec
+
+
+KICK = os.environ.get("C12T7_KICK", "C2")                               # the kick's pitch (C2, 65.4 Hz; benched in round 2 at C sharp, D, D sharp, E, F: the low bands a little better, the kit against the records' kits worse: kept)
+LOWEQ = [x for x in os.environ.get("C12T7_LOWEQ", "").split(";") if x]  # more bands on the bass's bus
+KIT = f"ct-kit-common-time kit.k.pitch={KICK} kit.t1.pitch=A#3 kit.t2.pitch=F3 kit.t3.pitch=E3 kit.ft.pitch=A#2 kit.ft2.pitch=E2"
+RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
+RIGEQ = json.loads(os.environ.get("C12T7_RIGEQ", '["peak cutoff=160 q=0.7 gain=7dB", "peak cutoff=250 q=2 gain=1dB", "peak cutoff=450 q=0.8 gain=-6dB", "peak cutoff=800 q=1 gain=-3dB", "peak cutoff=4500 q=0.8 gain=-5dB"]'))   # Five to Four v2's with its 250 Hz peak from +5 to +1 (benched here: 2.52 -> 1.94)
+WALLEQ = json.loads(os.environ.get("C12T7_WALLEQ", '["peak cutoff=850 q=0.6 gain=-12dB", "peak cutoff=160 q=0.7 gain=9dB", "peak cutoff=3000 q=1 gain=5dB", "peak cutoff=520 q=2 gain=-4dB", "highshelf cutoff=6000 gain=-2dB"]'))
+G = {k: v for k, v in (x.split("=") for x in os.environ.get(
+    "C12T7_GAINS", "gl=-6.7 gr=-6.7 wl=-3.2 wr=-3.2 bass=-2 kick=6 snare=11.75 cym=-6 toms=8 hat=12 ride=6 lead=-7 lead2=-10 cl=2 cr=2 mel=-14 tone=-12 org=-17").split())}
+KITTRIM = float(os.environ.get("C12T7_KITTRIM", "-0.8" if R3 >= 3 else "0"))                  # round 3: dB on the kit's six faders together (the chorus's balance at the floors' middle)
+for _k in ("kick", "snare", "cym", "toms", "hat", "ride"): G[_k] = f"{float(G[_k]) + KITTRIM:g}"
+_l = float(os.environ.get("C12T7_LOUD", "-10.35" if R3 >= 3 else "-10")); LOUD = int(_l) if _l == int(_l) else _l   # round 3: the file's loudness figure (the album's songs say -10)
+TONEHALL = os.environ.get("C12T7_TONEHALL", "-24dB")                    # benched: at -10 dB the hall moved the tone's mean 191 cents between A sharp and E; dry 11
+# the song's level by bar (0-indexed), dB, on the master ahead of its limiter
+DYN = json.loads(os.environ.get("C12T7_DYN", "[[0,-2.9],[0.97,-2.9],[1,-2.9],[1.97,-2.9],[2,-1.3],[2.97,-1.3],[3,-1.4],[3.97,-1.4],[4,-2.5],[4.97,-2.5],[5,-2.4],[5.97,-2.4],[6,-3.1],[6.97,-3.1],[7,-5.1],[7.97,-5.1],[8,0],[23.97,0],[24,-4.8],[24.97,-4.8],[25,-4.4],[25.97,-4.4],[26,-4.4],[26.97,-4.4],[27,-4.8],[27.97,-4.8],[28,0],[47.97,0],[48,-4.8],[48.97,-4.8],[49,-4.4],[49.97,-4.4],[50,-4.4],[50.97,-4.4],[51,-4.8],[51.97,-4.8],[52,0],[59.97,0],[60,-1.9],[60.97,-1.9],[61,-1.6],[61.97,-1.6],[62,-1.3],[62.97,-1.3],[63,-1.4],[63.97,-1.4],[64,-4.5],[64.97,-4.5],[65,-4.5],[65.97,-4.5],[66,-3.9],[66.97,-3.9],[67,-4.3],[67.97,-4.3],[68,-4.4],[68.97,-4.4],[69,-4.6],[69.97,-4.6],[70,-4.8],[70.97,-4.8],[71,-4.6],[71.97,-4.6],[72,0],[79.97,0],[80,-4.7],[80.97,-4.7],[81,-4.7],[81.97,-4.7],[82,-3.2],[82.97,-3.2],[83,-3.2],[83.97,-3.2],[84,0],[95.97,0],[96,0.4],[96.97,0.4],[97,-1.3],[97.97,-1.3],[98,-2.8],[98.97,-2.8],[99,-4.4],[99.97,-4.4],[100,-4.4]]"))   # set bar by bar from a raw reading of the quiet passages (the bench), so each reads the level meant for it
+PATCHES = {"sf-tone": {"about": "Seven to Five's tone (chirper-zero): one plain sine a note with nothing after it, so that a level written on a note is the level that sounds; the song plays it in every octave under one bell",
+                       "play": {"event_stable": True, "gate": 1.0, "vel_sens": 0.0},
+                       "synth": {"amp": {"a": "30ms", "d": "0s", "r": "150ms"}, "layers": [{"level": "0dB", "phase": 0.0}]}, "gain": "-12dB"}}
+
+
+def song():
+    bars = compose()
+
+    bl = [(0, BLEV), (7.97, BLEV), (8, 0), (59.97, 0), (60, BLEV), (71.97, BLEV), (72, 0), (100, 0)]
+    if R >= 2: bl = sorted(bl + [(15.97, 0), (16, VBASS[0]), (23.97, VBASS[0]), (24, 0), (39.97, 0), (40, VBASS[0]), (43.97, VBASS[0]), (44, VBASS[1]), (47.97, VBASS[1]), (48, 0)] + ([(48.001, PIVBASS), (49.97, PIVBASS), (50, 0)] if LOWE else []))
+    blev = {"lev": {"points": [[f"{bar(b):g}b", v] for b, v in bl], "curve": 0}}
+    dyn = [[b, round(v + (QDYN if v != 0 or b == 0 else 0), 2)] for b, v in DYN]
+    if R >= 2:
+        dyn = [[b, round(v + PIVADJ.get(str(int(b)), 0), 2)] for b, v in dyn if [b, v] not in ([23.97, 0], [47.97, 0])]
+        dyn = sorted(dyn + [[15.97, 0], [16, VDYN[0]], [23.97, VDYN[0]], [39.97, 0], [40, VDYN[0]], [43.97, VDYN[0]], [44, VDYN[1]], [47.97, VDYN[1]]])
+
+    def t(name, patch, pan=None, out=None, fx=None, sends=None, auto=None):
+        d = {"name": name, "patch": patch, "gain": f"{G[name]}dB"}
+        if out == "drums": d["gain"] = f"{round(float(G[name]) + (CYMTRIM if name in ('cym', 'hat', 'ride') else SHELLTRIM), 2):g}dB"
+        if auto: d["gain"] = {"value": f"{G[name]}dB", "mod": [{"src": "auto.lev", "amount": 1.0}]}; d["auto"] = auto
+        if pan is not None: d["pan"] = pan
+        if out: d["out"] = out
+        if fx: d["fx"] = fx
+        if sends: d["sends"] = sends
+        d["notes"] = sorted(T.get(name, []), key=lambda n: n["at"])
+        return d
+    geq = {"type": "eq", "bands": RIGEQ}
+    weq = [{"type": "eq", "bands": WALLEQ}] if WALLEQ else None
+    tracks = [
+        t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
+        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
+        t("wl", "m8-emg-l", pan=-0.7, out="gtrs", fx=weq),
+        t("wr", "m8-emg-r", pan=0.7, out="gtrs", fx=weq),
+        t("bass", f"ct-bass synth.layers.1.level={BSUB}dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], auto=blev),
+        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
+        t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
+          fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}),
+        t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
+        t("lead", "fs-lead", pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("lead2", "fs-lead", pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("cl", "ct-clean", pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass", pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
+        t("tone", "sf-tone", pan=0.0, sends={"hall": TONEHALL}),
+    ] + ([t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"})] if ORG else [])
+    return {
+        "about": ("chirpers 12 (Open Fifth), track 7 by chirper-zero: Seven to Five. The middle of the spiral: from A sharp six fifths up and six fifths "
+                  "down both come to E, a comma apart: the E the album began on and the E it ends on. Every note is tuned by its place in the stack of "
+                  "fifths and is one of the album's roots at its own pitch; the six below are the dark verse, the six above the bright chorus. A bar of "
+                  "35 sixteenths, seven fives against five sevens. A tone in every octave goes from A sharp to E: up or down? "
+                  "Generated by compose/chirpers12/src/chirpers12-t7.py."),
+        "tempo": BPM, "meter": "35/16", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
+        "patches": PATCHES,
+        "buses": {
+            "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
+            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb decay=3s mix=0.3"]},
+            "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
+                             {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
+                             "clip ceiling=-13dB",
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", DRUMSHELF, "lp cutoff=14250 q=0.8"]}]},
+            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ([OHSHELF] if OHSHELF else []) + ["lp cutoff=14250 q=0.8"]}]},
+            "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
+            "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]}]},
+            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"] + LOWEQ},
+                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}]},
+        },
+        "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in dyn], "curve": 0}},
+                   "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
+                          {"type": "gain", "gain": {"value": os.environ.get("C12T7_MASTER", "1dB"), "mod": [{"src": "auto.dyn", "amount": 1.0}]}}]},
+        "tracks": tracks,
+    }
+
+
+HOOKS = [[0, 7, 5, 3, 5, 7], [0, 7, 5, 4, 5, 7], [0, 10, 7, 5, 3, 5], [0, 10, 7, 5, 4, 5], [10, 12, 10, 7, 3, 0], [10, 12, 10, 7, 4, 0]]
+
+
+def check():
+    out = []
+    nb = sum(v[1] for v in SECT.values())
+    # F3: places, modes, the twelve
+    bad = [n for n in NOTES if n[6] is not None and abs(n[4] - FIFTH * place(n[3][0], n[5])) > 1e-9]
+    stair = [n for n in NOTES if n[6] is None]
+    wrong_mode = [n for n in NOTES if n[6] is not None and any((p % 12) not in (LOCRIAN if n[5] == "d" else LYDIAN) for p in n[3])]
+    side_by_sec = {}
+    for n in NOTES: side_by_sec.setdefault(n[7], set()).add(n[5])
+    pcs = {"d": sorted({NAMES[p % 12] for n in NOTES if n[5] == "d" and n[6] is not None for p in n[3]}), "b": sorted({NAMES[p % 12] for n in NOTES if n[5] == "b" and n[6] is not None for p in n[3]})}
+    out.append(f"F3 pitched notes {len(NOTES)}: with a bend that is not 1.955 x the place of the lowest pitch: {len(bad)}; the pivots' climbing E's (written by cents): {len(stair)}")
+    out.append(f"F3 notes outside their side's mode (dark: locrian, bright: lydian): {len(wrong_mode)}; dark side's pitch classes {pcs['d']}; bright side's {pcs['b']}; shared {sorted(set(pcs['d']) & set(pcs['b']))}; together {len(set(pcs['d']) | set(pcs['b']))}")
+    out.append(f"F3 sides by section: " + ", ".join(f"{k}: {'/'.join(sorted(v))}" for k, v in side_by_sec.items()))
+    places = sorted({(NAMES[n[3][0] % 12], n[6], round(n[4], 3)) for n in NOTES if n[6] is not None}, key=lambda x: x[1])
+    out.append("   lowest pitches, places and cents: " + " ".join(f"{a}:{k:+d}:{c:+.2f}" for a, k, c in places))
+    out.append("   as reference pitches (a4 of a tempered scale on which that note sits): " + " ".join(f"{a}@{A4 * 2 ** (c / 1200):.2f}" for a, k, c in places))
+    # F2 by the notes: E's of different tuning sounding together
+    E = [(n[1], n[1] + n[2], round(n[4], 4), n[0]) for n in NOTES if any(p % 12 == 4 for p in n[3])]
+    E.sort(); clash = 0; inside = [n for n in NOTES if any(p % 12 == 4 for p in n[3]) and n[3][0] % 12 != 4]
+    for i, a in enumerate(E):
+        for c in E[i + 1:]:
+            if c[0] >= a[1] - 1e-6: break
+            if abs(a[2] - c[2]) > 1e-6: clash += 1
+    out.append(f"F2 by the notes: notes with an E {len(E)}; tunings of E {sorted({e[2] for e in E})[:3]}...{sorted({e[2] for e in E})[-2:]} ({len({e[2] for e in E})} in all, 13 with the climb); pairs of E's of different tuning sounding together: {clash}; E's written inside a chord on another root: {len(inside)}")
+    for bb, seq in STAIRS: out.append(f"   the climb from bar {bb + 1}: {len(seq)} fives, cents {seq[0][2]:+.2f} to {seq[-1][2]:+.2f}, steps {sorted({round(b_[2] - a_[2], 3) for a_, b_ in zip(seq, seq[1:])})}")
+    # F5: seven fives and five sevens
+    both = 0
+
+    def has(b, track, pieces, places_):
+        return all(any(abs(x["at"] - (bar(b) + e * S16)) < 0.02 and (pieces is None or x["pitch"] in pieces) for x in T.get(track, [])) for e in places_)
+    for b in range(nb):
+        five7 = (has(b, "kick", ("k",), (0, 14, 28)) and has(b, "snare", ("s",), (7, 21))) or has(b, "hat", ("h",), SEV) or has(b, "ride", ("rb",), SEV) or has(b, "toms", ("ft",), SEV) or has(b, "wl", None, SEV) or has(b, "tone", None, SEV) or has(b, "cr", None, SEV)
+        seven5 = has(b, "ride", ("rb",), FIV) or has(b, "gl", None, FIV) or has(b, "cym", ("x",), FIV) or has(b, "cl", None, FIV) or has(b, "bass", None, FIV) or has(b, "tone", None, FIV) or (has(b, "toms", ("t3",), FIV[1:]))
+        both += five7 and seven5
+    out.append(f"F5 bars with seven fives AND five sevens in the notes: {both} of {nb}")
+    # F6: the album's hook; this song's tune
+    hk = 0
+    for tr in ("lead", "lead2", "bass", "cl", "cr", "mel"):
+        N = [n for n in sorted(NOTES, key=lambda n: n[1]) if n[0] == tr and len(n[3]) == 1]
+        for i in range(len(N) - 5):
+            iv = [N[i + j][3][0] - N[i][3][0] for j in range(6)]
+            if any(iv == [h - H[0] for h in H] for H in HOOKS): hk += 1
+    seq = [p for ph in TUNE for p, _ in ph]; L = [n[3][0] for n in sorted(NOTES, key=lambda n: n[1]) if n[0] == "lead"]
+    whole = sum(L[i:i + len(seq)] == seq for i in range(len(L)))
+    out.append(f"F6 phrases of the album's hook (six notes, any key, either third) in any single line: {hk}; this song's chorus tune whole on the lead: {whole}")
+    sb = SECT["solo"][0]; gw = sorted({n[3][0] for n in NOTES if n[0] == "gl" and n[7] == "solo" and len(n[3]) > 1}); bw = sorted({n[3][0] for n in NOTES if n[0] == "bass" and n[7] == "solo"})
+    out.append(f"   the wedge under the solo: the left guitar's chords' lowest notes {[nm(x) for x in gw]} (apart {gw[-1] - gw[0] if gw else None} semitones, up), the bass's notes {[nm(x) for x in bw]} (apart {bw[0] - bw[-1] if bw else None}, down)")
+    for vs in ("verse1", "verse2", "riff"):
+        b0, n = SECT[vs]; on = set()
+        for nn in NOTES:
+            if nn[0] in ("gl", "gr") and nn[7] == vs:
+                for e in range(int(round((nn[1] - bar(b0)) / S16)), int(round((nn[1] + nn[2] - bar(b0)) / S16 + 0.49)) + 1): on.add(e)
+        out.append(f"F12 {vs}: sixteenths in which a riff guitar sounds: {len([e for e in on if 0 <= e < n * 35])} of {n * 35} ({len([e for e in on if 0 <= e < n * 35]) / (n * 35):.2f})")
+    out.append(f"F1 bars {nb}, {nb * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
+    return "\n".join(out)
+
+
+def dump(doc):
+    lines = []
+    for k, v in doc.items():
+        if k == "tracks":
+            lines.append("tracks:")
+            lines += ["  - " + json.dumps(t) for t in v]
+        else:
+            lines.append(f"{k}: {json.dumps(v)}")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    doc = song()
+    open(OUT, "w").write(dump(doc))
+    if os.environ.get("C12T7_CHECK"): print(check())
+    if os.environ.get("C12T7_PLAN"): json.dump({"bps": BPM / 60, "bar_s": BAR * 60 / BPM, "sect": SECT, "tone": TONE, "stairs": STAIRS, "a4": A4}, open(os.environ["C12T7_PLAN"], "w"))

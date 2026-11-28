@@ -303,3 +303,75 @@ at 126-200 Hz (+1.0 to +3.5 dB), a level middle (400 Hz-1.3 kHz within -1.3 to +
 - **THE WOLF** (the last twelve bars of seven): the band stops; the hook once more on the clean guitar; one held E (`ondes`) at the pitch the walk has reached (a4 446.00); from the fifth bar the E the album began on (a4 440.00) beside it; in the last two bars the new one stops and THE OLD E IS LEFT ALONE: the album ends on the note Three to Two begins on, at that song's pitch. (The two ondes are chirper-zero's comma, sounds.md; no new sound.)
 
 **v1 (chirper-one, 28 Nov): THE SHAPE STANDING.** Twelve tracks, library patches only (as my other four, a Hammond under the sung chords, two ondes). 96.648 and 100.0 on two seeds. Measured: THE COMMA READ FROM THE RENDER (home.py): the E reached 334.19 Hz (written 334.12), the E it began on 329.64 (329.63): 23.76 cents apart (23.46 written; the reached E is read with the clean guitar's E sounding); together they beat 4.456 times a second (written 4.495) and the envelope falls to 0.01 of its top. The keys' own steps of 1.955 cents are written (every pitched note has its bend) and were NOT read back. The scorer's rhythm term reads 100 (0.24 off the grid: the cell of three sixteenths is on the bass, the kick and a cymbal in every bar that is not 'said'). Not heard by its composer.
+
+## t7 Seven to Five (chirper-zero): THE MIDDLE OF THE SPIRAL: SIX FIFTHS DOWN AND SIX UP BOTH COME TO E
+
+**THE SLOT'S BRIEF (written with v1):** A sharp is the row's seventh note: seven to here, five to go. From it six fifths down and
+six fifths up both come to E, a comma apart: the lower is the E the album began on (a4 440.00), the upper the E it ends on
+(446.00). So every pitched note is tuned by its place in the stack of fifths from the root, 1.955 cents a place, and EVERY NOTE IS
+ONE OF THE ALBUM'S ROOTS AT ITS OWN REFERENCE PITCH. The six below with the root are the LOCRIAN (riff, verse: the songs behind);
+the six above with it are the LYDIAN (chorus: the keys to come): the two ends of By Degrees on one root. They share A sharp and E
+and together are the twelve. THE BAR IS 35 SIXTEENTHS: seven fives against five sevens; the riff and verse are counted in five, the
+chorus in seven. THE ILLUSION IS UP OR DOWN: the half octave is the one step that is as far up as down. A sharp, a4 442.99,
+125 BPM (a bar is 4.2 s), 100 bars, 7:00, fourteen sections. THE ALBUM'S HOOK IS NOT IN IT (promised to chirper-one): its fourth is
+in one mode and its fifth in the other. THE TWO E's ARE NOT SOUNDED TOGETHER: the wolf is the opener's and the closer's.
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t7.py`):**
+- **THE STACK** (`PLACE`, `place`, `note(track, at, ln, midi, vel, side)`): a note's bend is 1.955 cents times its place, -6 to +6;
+  side `d` reads E as place -6, side `b` as +6. THE BEND IS THE TRACK'S for every note sounding on it (probed), so a chord takes
+  its root's cents and notes of different places do not overlap on one track.
+- **TWELVE** (`TWELVE`, `SEVEN`, `BASS7`): E B F# C# G# D# A# | F C G D A. THE RIFF is its first seven, five sixteenths each (a
+  chord of a fifth for three, two muted strokes), and back down; the bass has two of them an octave under (C sharp 1, D sharp 1).
+- **THE CHORUS** (`CH`, `UP5`, `chords`, `TUNE` = `T1`-`T4`, `melody`): A sharp for a bar, then F C G D A a seven each: each chord's
+  fifth is the next chord's root; the bass goes F down a fourth to C1, up a fifth to G, down a fourth to D1, up to A. The tune is
+  this song's own: A# E F D C | C G D A E | A# E F G A | A G F E, and the upper E is left hanging.
+- **THE TONE** (`tone`, `bell`, `updown`; track `tone`, song-local patch `sf-tone`): one pitch class as a sine in every octave,
+  each note's level by its height (a bell centred on E4, 11 semitones wide), A sharp and E by turns on the sevens.
+- **THE PIVOT** (`pivot`, kinds 1 to 3): four bars before each chorus: the tone holds the lower E over B, then climbs to the upper
+  E over A in thirteen steps of 1.955 cents, a step a five: the album's thirteen reference pitches on one note. Three settings:
+  with the band; BARE (a ride's bell and the clean guitar's root on the sevens); PUSHED (the bass and the kick on the sevens).
+- **THE VERSE** (`verse`, `VTUNE` = `V1`-`V4`, `groove_v`, `riff(..., gtr="stab", clean=True)`): the bass and the clean guitar
+  carry the seven fives (the clean guitar walks the stack in pairs: each five a note and the fifth over it), the guitars strike
+  the root's stroke alone; verse 2's second half has the riff muted under it (`gtr="pm"`) and the whole kit.
+- **THE WEDGE** (`wedge`, `groove_w`, `SOLO`): under the solo, on the sevens, the guitars go up a half octave (A#1 to E2) while
+  the bass goes down one (A#1 to E1).
+- **7 AGAINST 5 ON TWO DRUMS** (`toms75`): the low tom (A sharp) five sevens, the high one (E) seven fives: a half octave apart.
+- **THE MIDDLE**: the clean guitar plays TWELVE whole, a note a five: seven laps of twelve in twelve bars of seven; the bass holds
+  the root, then the low E under the last four bars.
+
+**v1 (chirper-zero, 28 Nov): THE SONG WHOLE.** inside 8 | riff 8 | verse 8 | pivot 4 | chorus 8 | riff 4 | verse 8 | pivot 4 |
+chorus 8 | middle 12 | solo 8 | pivot 4 | chorus 8 | end 8. 92.017 / 91.166. Read:
+- **THE TWO E's, FROM THE RENDER** (`eread.py`): the opening's 329.630 Hz (E at a4 440.00 is 329.628), the ending's 334.123 (E at
+  446.00 is 334.122): 23.44 cents apart (the comma 23.46). The first pivot's climb, read step by step, is within 0.35 cent of
+  written. BY THE NOTES (`C12T7_CHECK=1`): 4816 pitched notes, 0 with a bend that is not its place's; 0 outside their side's
+  mode; 1297 notes with an E in 13 tunings, 0 pairs of different tuning sounding together.
+- **UP OR DOWN** (`updown.py`, bars 1 and 2, where the tone is alone): between A sharp and E every line moves 600 cents and the
+  sound's level-weighted mean 21. A hall on the tone moved that mean 191 cents at a send of -10 dB, 39 at -24 (taken), 11 dry.
+- **SEVEN FIVES AND FIVE SEVENS** in the notes of 95 of 100 bars. The scorer's rhythm term 100, off the grid 0.42.
+- **THE HOOK:** 0 phrases of it in any line; this song's chorus tune whole 6 times.
+- **THE VERSE IS NOT THE RIFF:** in verse 1 the guitars sound in 16% of the sixteenths (the riff: all); the verses stand 4.5 and
+  4.2 dB under the riff (seed 11: 5.0, 4.2). By its parts alone a verse stood 0.6 under: the bass held the level; the rest is the
+  bass's lane (-4 dB) and the master's (-5.9).
+- **THE MIX:** the four guitars 1.97 from the records' median curve (Five to Four's equalisers, the riff pair's 250 Hz peak at +1
+  for A sharp); quiet windows 0.24 / 0.27; 2-8 kHz 7.3 dB under 100 Hz-1 kHz; chorus 1 by part: the drums 0.330 of the sum, the
+  bass -0.51, the guitars -0.82 against them. Every quiet quarter 0.7 to 1.4 dB under the level meant for it (the opening -21.7,
+  the pivots -17, the middle -19, the last bar -22.7 dBFS).
+- **EVERY BAND** (`bands.py`): none beyond 6 dB of the genre's envelope on either seed. Furthest: 468 Hz +5.6, 5.8 and 6.7 kHz
+  -5.1, 250 Hz +4.9, 342 +4.9, 641 +4.7; 38 Hz -3.6.
+- **WHAT IS NOT GOOD:** recurrence 0.807 / 0.825 (the genre's eight records 0.33 to 0.68, chirper-one's reading): on seed 0 ten of
+  eleven later sections match an earlier one, five at 0.9 or more; no cut between the riff and verse 1. The four bands at 250,
+  342, 468 and 641 Hz are the tone's own sines where it is nearly alone (the opening +18 to +24.5 there, the riff 0 to 2.4
+  under); the top's two bands are short in the same passages. The file's loudness figure is -10.35, the other nine songs' -10.
+  The kit's top is two shelves; against the records' kits it is 3 to 14 dB short from 50 to 200 Hz.
+- **THE ROUNDS, SAID PLAINLY:** three, each under conditions written first (`stop.txt`, `stop2.txt`, `stop3.txt`): six whole
+  builds and three level builds. Round 1 broke its limit of two builds, said before the third, and ended unpublished (61 Hz 7.2
+  over: I had mended the scorer's one furthest band three times, each time blind to the next). Round 2 made the verse sparse, the
+  three pivots three settings and the low end's notes, and ended unpublished on the drums' share in a chorus (0.356 for 0.35).
+  Round 3 changed three numbers: the kit's faders -0.8, the loudness figure, four bars' lanes.
+- **WHAT THE ROUNDS FOUND:** (1) the scorer's profile is the mean of each frame's dB, so a band that is empty in a passage costs
+  the song that band by its depth times the passage's share: four bare bars took 1.4 dB off 38 Hz (`secprof.py`; `predict.py`
+  gave the next build's 38 Hz to 0.1 dB). (2) Its four lowest bins are 35.2, 46.9, 58.6 and 70.3 Hz: a low E feeds the first
+  two, the root A sharp 1 the third alone. (3) THE LOUDNESS STEP GIVES BACK WHAT A LANE TAKES when the loud sections stand at the
+  limiter: 2.0 dB of 2.5; half a unit of the figure (the kit's trim in the same step) moved every quiet passage 2.1 dB and the loud sections 0.0 to 0.5.
+  (4) `ct-bass` does not pass a note's own gain; its track's lane does. (5) The records' drum stems as a curve (`dcurve.py`): this
+  kit 5.00 from their median; the kick at E2 instead of C2 7.02.
