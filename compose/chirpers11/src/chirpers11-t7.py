@@ -467,6 +467,17 @@ row of "home" (bars 89 to 96), where the two clicks lock, a ride is struck every
 sixteenths: four bars on the roots, then four bars on the primes: the cymbal comes into step
 and is G2. One hand, six squares, one filter; only the six numbers change. It is also a mend
 of the song's top (the 14.8 kHz band), and the note says so.
+
+v41 (28 Nov): TWO CLOCKS ON ONE BEAM (C11T7_BEAM=0 takes it out: v40). Huygens, 1665: two
+pendulum clocks hung from one beam end ticking turn and turn about, each pulled by the other
+through the beam. The song's two clicks slip past each other at a rate that never changes, and
+its swarm (v18) pulls itself together into one stroke; this is the third thing two can do:
+push each other apart until they are as far apart as they can be. In bars 17 to 24 two ticks
+alike start a hair apart on the off-beat. The gap between them grows at a rate that goes as
+the sine of the gap (the simplest law that has that rest; it is not Huygens's own): e-fold
+every bar while it is small, a quarter of a beat at the row's middle, and it stops at half a
+beat. Each gives way by half of it: one late, one early. They end on the second and fourth
+sixteenths.
 """
 import json
 import math
@@ -917,6 +928,16 @@ PRIME_PHASE = 1 / 6                                    # turns: each square star
 PRIME_LEVEL = {"root": 0.0, "whole": 0.0}              # dB each kind is turned, so that the two read alike over 10.5 kHz (the bench)
 PRIME_ONLY = os.environ.get("C11T7_PRIME_ONLY", "")    # the bench's: "root" or "whole": that kind alone
 PRIME_GAIN = os.environ.get("C11T7_PRIME_GAIN", "-7dB")   # both tracks (each plus its own turn). THE BENCH (each track alone at -20 dB): a stroke's first 60 ms over 10.5 kHz -51.8 dBFS (roots) and -51.5 (primes), the half row -58.05 each, the highest sample -36.3 / -36.0. A PROBE gave the master's lift in this row (16.7 dB) and its dents (6.5 to 9.8 dB in the 10 ms from every sixteenth)
+BEAM = os.environ.get("C11T7_BEAM", "1") != "0" and PRIME   # v41: TWO CLOCKS ON ONE BEAM (Huygens 1665): two clocks alike push each other apart until they tick turn and turn about. The gap between them, in turns of a beat: 2 atan(exp((t - mid) / BEAM_BAR)) / 2 pi: its rate goes as the sine of the gap (not Huygens's own law: the simplest with that rest)
+BEAM_IN = ("one click", 2)                             # the section and its row (from 0): bars 17 to 24, the last row before the song's two clicks go to an ear each. READ FIRST (v40, seed 0): at the 64 ticks' own instants the old music in the tick's band is -50.9 dBFS in the middle
+BEAM_BAR = 4.0                                         # beats in which the gap grows e-fold while it is small: a bar
+BEAM_MID = 0.5                                         # of the row: where the two are a quarter of a beat apart
+BEAM_ON = 0.5                                          # the place in the beat the two start from, together: the off-beat. They end on its two sides, a sixteenth from the beat
+BEAM_NOTE = "D8"                                       # both clocks' tick: 4699 Hz
+BEAM_LEN = 15                                          # ms the tick takes to die
+BEAM_PAN = (-0.4, 0.4)                                 # the late clock a little left, the early one a little right
+BEAM_TURN = {("a", 0): -2.3, ("a", 1): 3.8, ("a", 2): -2.3, ("a", 3): 5.5, ("a", 4): -2.4, ("a", 5): 11.7, ("a", 6): -2.3, ("a", 7): 10, ("a", 8): -2.6, ("a", 9): 7.6, ("a", 10): -2.5, ("a", 11): 5, ("a", 12): -2.8, ("a", 13): 2.4, ("a", 14): -3.1, ("a", 15): 0.5, ("a", 16): -3.3, ("a", 17): -1.3, ("a", 18): -3.4, ("a", 19): -1.9, ("a", 20): -3.2, ("a", 21): -2.3, ("a", 22): -3.4, ("a", 23): -2.5, ("a", 24): -3.1, ("a", 25): -2.4, ("a", 26): -1, ("a", 27): -2.2, ("a", 28): -1.3, ("a", 29): -2.2, ("a", 30): 2.2, ("a", 31): -2.3, ("b", 0): -2.6, ("b", 1): -0.2, ("b", 2): -2.6, ("b", 3): -1.6, ("b", 4): -2.6, ("b", 5): -2, ("b", 6): -2.3, ("b", 7): -2.3, ("b", 8): -2.2, ("b", 9): -2.2, ("b", 10): -2.1, ("b", 11): -2.1, ("b", 12): -1.6, ("b", 13): -1.6, ("b", 14): -1.2, ("b", 15): -0.6, ("b", 16): -0.7, ("b", 17): -0.2, ("b", 18): 0.6, ("b", 19): 1.3, ("b", 20): 2.1, ("b", 21): 3.1, ("b", 22): 3.9, ("b", 23): 4.8, ("b", 24): 7.3, ("b", 25): 8, ("b", 26): 8.7, ("b", 27): 9, ("b", 28): 8.7, ("b", 29): 8.3, ("b", 30): 8.6, ("b", 31): 8.4}   # dB a tick is turned, by (clock, number): the other way from what the master does at its own instant, to the tenth of a dB (a PROBE before the first build: one held plain tone put into v40 across the row, less v40). The song's own clicks strike on the sixteenths where the two clocks come to rest: the master takes up to 7.2 dB there. THE FIRST BUILD, turned by the probe alone, had the two clocks' ticks 15.0 and 9.8 dB apart (the ten ticks that stand up to 15 ms before one of the song's clicks were turned up for a dent that had not begun, and came out 4.7 to 9.0 dB high); these are the probe's turns less what that build read of each tick about its clock's middle
+BEAM_GAIN = os.environ.get("C11T7_BEAM_GAIN", "-31dB")   # a tick that is not turned; the two faders are this plus the highest turn. THE BENCH (the two alone at -20 dB, each clock read alone by undoing the pan): every tick -40.4 dBFS, its instant within 0.8 ms of where it is written. The probe's lift in this row is 19.1 dB
 
 OHM = os.environ.get("C11T7_OHM", "1") != "0" and UNDER   # v37: OUT OF STEP, AND THE EAR CANNOT TELL (Ohm, 1843; Helmholtz, 1863): a short note of two plain tones an octave apart, twice a bar. The first of each pair is always the same; in the second the upper tone is an eighth of a turn further out of step with the lower one, bar by bar, once round in the row. The wave on paper changes shape; the two tones do not change, and the ear, which takes a low note apart into its tones, is said not to hear which way they stand to each other
 OHM_IN = ("one click", 1)                              # the section and its row (from 0): bars 9 to 16, where the two clicks themselves go out of step and are heard to
@@ -1170,6 +1191,29 @@ def swarm_ticks():
 
 
 _HUM_MEMO = {}
+
+
+def beam_row():
+    """The first bar (from 0) of the row of the two clocks, or None."""
+    sec = next((x for x in SECS if x[0] == BEAM_IN[0]), None)
+    return sec[1] + ROW * BEAM_IN[1] if BEAM and sec is not None and BEAM_IN[1] * ROW < sec[2] else None
+
+
+def beam_gap(t):
+    """The gap between the two clocks, in turns (of a beat), at beat t of the row: the solution of d(gap)/dt = sin(2 pi gap) / (2 pi BEAM_BAR) that is a quarter at the row's middle."""
+    return 2 * math.atan(math.exp((t - BEAM_MID * ROW * BEATS) / BEAM_BAR)) / (2 * math.pi)
+
+
+def beam_ticks():
+    """(clock, number, beat of the row) for every tick. Clock 'a' is late by half the gap and clock 'b' early by half: tick k is where t -/+ gap(t) / 2 = k + BEAM_ON, found by halving."""
+    out = []
+    for clock, sign in (("a", -1.0), ("b", 1.0)):
+        for k in range(ROW * BEATS):
+            lo, hi = (k + BEAM_ON, k + BEAM_ON + 0.5) if sign < 0 else (k + BEAM_ON - 0.5, k + BEAM_ON)
+            for _ in range(60):
+                mid = (lo + hi) / 2; lo, hi = (mid, hi) if mid + sign * beam_gap(mid) / 2 < k + BEAM_ON else (lo, mid)
+            out.append((clock, k, (lo + hi) / 2))
+    return out
 
 
 def prime_row():
@@ -2177,6 +2221,15 @@ def song():
                 doc["tracks"].append({"name": name, "patch": patch, "gain": f"{float(PRIME_GAIN[:-2]) + PRIME_LEVEL[kind]:g}dB", "pan": 0.0, "notes": [{"at": round(t, 6), "len": 0.5, "pitch": PRIME_NOTE, "vel": 1.0} for t, k in ps_ if k == kind]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v40 six square waves are a cymbal and then a note (bars {prime_row() + 1} to {prime_row() + ROW}): a ride every {PRIME_EVERY} sixteenths, {sum(1 for t, k in ps_ if k == PRIME_ORDER[0])} strokes with the six at the square roots of six primes (out of step for ever), then {sum(1 for t, k in ps_ if k == PRIME_ORDER[1])} with them at the primes (in step every turn of {PRIME_NOTE}). Generated by")
         assert "From v40" in doc["about"]
+    if beam_row() is not None:
+        bm_ = beam_ticks(); bm0 = beam_row() * BEATS; bm_top = max(list(BEAM_TURN.values()) + [0.0]); bm_a = [t for c, k, t in bm_ if c == "a"]; bm_b = [t for c, k, t in bm_ if c == "b"]
+        assert len(bm_a) == len(bm_b) == ROW * BEATS and all(0 <= t < ROW * BEATS and 0.2 <= t % 1 <= 0.8 for c, k, t in bm_) and all(y - x > 0 for x, y in zip(bm_b, bm_a)) and all((bm_a[k + 1] - bm_b[k + 1]) > (bm_a[k] - bm_b[k]) for k in range(len(bm_a) - 1))
+        PATCHES["os-beam"] = {"about": f"Out of Step's tick for the two clocks on one beam (chirper-zero, 28 Nov, v41): one plain tone that dies in {BEAM_LEN} ms. Its loudness goes as the square of the velocity.",
+                              "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.5ms", "d": f"{BEAM_LEN}ms", "s": 0, "r": "5ms"}}}
+        for bm_c, bm_p in zip(("a", "b"), BEAM_PAN):
+            doc["tracks"].append({"name": f"beam-{bm_c}", "patch": "os-beam", "gain": f"{float(BEAM_GAIN[:-2]) + bm_top:g}dB", "pan": bm_p, "notes": [{"at": round(bm0 + t, 6), "len": 0.05, "pitch": BEAM_NOTE, "vel": round(10 ** ((BEAM_TURN.get((c, k), 0.0) - bm_top) / 40), 5)} for c, k, t in bm_ if c == bm_c]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v41 two clocks on one beam (bars {beam_row() + 1} to {beam_row() + ROW}): two ticks alike start {(bm_a[0] - bm_b[0]) * 60000 / BPM:.0f} ms apart on the off-beat and push each other apart, e-fold every bar, until they tick turn and turn about on the second and fourth sixteenths, {(bm_a[-1] - bm_b[-1]) * 60000 / BPM:.0f} ms apart. Generated by")
+        assert "From v41" in doc["about"]
     return doc
 
 
@@ -2205,6 +2258,9 @@ def lock(k):
 
 if __name__ == "__main__":
     if os.environ.get("C11T7_SHOW"):
+        if beam_row() is not None:
+            bm_ = beam_ticks(); bm_t = beam_row() * BEATS * 60 / BPM; bm_ms = 60000 / BPM; bm_a = [t for c, k, t in bm_ if c == "a"]; bm_b = [t for c, k, t in bm_ if c == "b"]; bm_g = [x - y for x, y in zip(bm_a, bm_b)]
+            print(f"two clocks on one beam ({BEAM_GAIN}), bars {beam_row() + 1}-{beam_row() + ROW} ({int(bm_t) // 60}:{bm_t % 60:04.1f}): two ticks alike ({BEAM_NOTE}, {hz(BEAM_NOTE):.0f} Hz, {BEAM_LEN} ms), pans {BEAM_PAN[0]:g} and {BEAM_PAN[1]:g}, {len(bm_a)} each ; the gap between them 2 atan(exp((t - {BEAM_MID * ROW * BEATS:g}) / {BEAM_BAR:g})) / 2 pi of a beat: e-fold every {BEAM_BAR:g} beats while it is small, a quarter of a beat at beat {BEAM_MID * ROW * BEATS:g}, half a beat at rest ; each gives way by half of it from beat {BEAM_ON:g} of every beat ; the gap pair by pair, ms: " + " ".join(f"{g * bm_ms:.0f}" for g in bm_g) + f" ; the first pair at beats {bm_b[0]:.4f} and {bm_a[0]:.4f}, the last at {bm_b[-1]:.4f} and {bm_a[-1]:.4f} (the rest is {ROW * BEATS - 1 + BEAM_ON - 0.25:g} and {ROW * BEATS - 1 + BEAM_ON + 0.25:g}: {(0.5 - bm_g[-1]) * bm_ms:.1f} ms short of half a beat apart)" + (" ; turned (dB): " + " ".join(f"{c}{k}:{v:+g}" for (c, k), v in sorted(BEAM_TURN.items())) if BEAM_TURN else ""))
         if prime_row() is not None:
             ps_ = prime_strokes(); p_sec = prime_row() * BEATS * 60 / BPM; p_f = hz(PRIME_NOTE)
             print(f"six square waves: out of step a cymbal, in step a note ({PRIME_GAIN}), bars {prime_row() + 1}-{prime_row() + ROW} ({int(p_sec) // 60}:{p_sec % 60:04.1f}): {len(ps_)} strokes, one every {PRIME_EVERY} sixteenths, heard from {PRIME_HP} Hz up, gone in {PRIME_DECAY} ; " + " ; ".join(f"{sum(1 for t, k in ps_ if k == kind)} strokes on the {'square roots of the primes' if kind == 'root' else 'primes'} (bars {int(min(t for t, k in ps_ if k == kind)) // BEATS + 1}-{int(max(t for t, k in ps_ if k == kind)) // BEATS + 1}): " + " ".join(f"{r * p_f:.1f}" for r in prime_ratios(kind)) + " Hz" for kind in PRIME_ORDER) + f" ; in step once every {1000 / p_f:.2f} ms (one turn of {PRIME_NOTE})")
