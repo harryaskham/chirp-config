@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Flight (chirpers12 t8), chirper-one. Generator for songs/chirpers12-t8.yaml.
+
+The album's law (chirper-zero's plan, compose/chirpers12/motifs.md): the fifth does not close. The plan's riff
+TWELVE is the twelve fifths in a row, and EVERY OTHER NOTE OF IT IS A STAIR OF WHOLE TONES: two fifths make a tone
+(9 to 8), and six tones are an octave: F G A B C sharp D sharp, and F again.
+
+THE SONG'S LAW: THE STAIR HAS NO FIFTH AND NO LANDING. Among the six notes of the whole-tone scale no two are a
+fifth apart: on this album's own chord, the open fifth, the song cannot rest; every step is like every other, and
+no step is home. So it climbs. THE STAIR is six steps, a flight; at the top it is at the bottom again. The organ
+plays it as the illusion (every octave at once, loud in the middle and nothing at the edges: it rises and gets
+nowhere); the two guitars, in octaves, and the bass each fall back an octave at a DIFFERENT step, so there is never
+a moment when everyone falls.
+
+THE CROSS-RHYTHM IS THE SONG'S INTERVAL. A tone is 9 to 8. A step of the stair is three sixteenths, a flight
+eighteen; a bar is sixteen: NINE BARS ARE EIGHT FLIGHTS, and every phrase of the song is nine bars. The kit keeps
+the four; the stair goes across it.
+
+THE LANDING: after five minutes the fifth is let in: C natural. F and C, the open fifth; the stair stops; and on the
+five notes five fifths give (F A flat B flat C E flat) the album's hook can at last be sung (chirper-zero's FIVE,
+here in bars of four). Then the organ takes the stair up again, alone.
+
+F is the root (a fifth on from the seventh song's A sharp) and the reference pitch is 443.49 Hz (the plan's table).
+v1 (28 Nov) is the shape standing, every part by arithmetic from FORM. From v2 every change is behind a switch.
+
+AS PUBLISHED, v1's ILLUSION IS HALF MADE: the organ here is the Hammond with only its octave drawbars, and its drive and
+Leslie flatten each note's own level, so the bell is not what comes out: read from the render (stair.py) the organ
+alone still falls about 6 semitones once a flight (a plain stair falls 10). A pipe with nothing after it that
+squeezes held within 2.4 (builds 3 to 5, not published: see the registry's note for why).
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+
+BPM, A4, BAR = 96, 443.49, 16                  # a bar is four beats: sixteen sixteenths
+OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers12-t8.yaml'
+F1 = 29
+STEP, FLIGHT, PHRASE = 3, 6, 9                 # sixteenths a step; steps a flight; bars a phrase (eight flights)
+VOICES = 5                                     # the organ's octaves, F1 to F6
+FALLS = {'left': (29, 6), 'right': (41, 3), 'bass': (17, 4)}   # (the window's bottom, the step at which it falls back an octave): never two together
+PENT = (0, 3, 5, 7, 10)                        # the landing's five: F Ab Bb C Eb
+HOOK = ((0, 3, 2, 1, 2, 3), (0, 4, 3, 2, 1, 2), (0, 3, 2, 1, 2, 3), (4, 5, 4, 3, 1, 0))   # the album's hook by degree of the five
+BEAT = (1, 1, 0.5, 0.5, 0.5, 0.5)              # its six notes in a bar of four
+LAND = (0, 0, 3, 5)                            # the landing's roots, a bar each: F F A flat B flat, every one with its fifth
+TUNE = ((4, 1.5), (5, 1.5), (3, 1), (2, 2), (4, 2), (1, 1.5), (0, 1.5), (2, 1))   # the stair's own tune: (step of the six, beats): three bars; said three times a phrase, a step higher each time
+FORM = [                                       # (name, bars, kind)
+    ('the stair',            9, 'organ'),
+    ('climbing',            18, 'climb'),
+    ('no fifth',            18, 'riff'),
+    ('the stair has a tune', 18, 'tune'),
+    ('nine against eight',  18, 'bare'),
+    ('no landing',          18, 'both'),
+    ('the stair, alone',     9, 'organ'),
+    ('the landing',         36, 'land'),
+    ('and up again',         9, 'end'),
+]
+BARS = sum(f[1] for f in FORM)
+NAMES = 'C C# D D# E F F# G G# A A# B'.split()
+GAIN = {'left': '-2dB', 'right': '-2dB', 'bass': '-1dB', 'kick': '1dB', 'snare': '2dB', 'metal': '1dB', 'toms': '0dB', 'organ': '-8dB', 'lead': '-5dB'}
+PATCHES = {'fl-stair': {'extends': 'hammond-b3', 'synth': {'layers': [{'type': 'additive', 'partials': [[0.5, 0.5], [1, 1], [2, 0.6], [4, 0.3]], 'damp': 0}]}}}   # an organ with only its octave drawbars out: no fifth in the stop
+
+
+def name(midi):
+    return f'{NAMES[midi % 12]}{midi // 12 - 1}'
+
+
+def bell(midi):
+    """The illusion's loudness by height: nothing at F1 and F6, full in the middle (dB)."""
+    w = math.sin(math.pi * (midi - F1) / (12 * VOICES)) ** 2
+    return max(-30.0, 20 * math.log10(max(w, 1e-6)))
+
+
+def build():
+    T = {k: [] for k in GAIN}
+    def note(tr, at, length, pitch, vel=0.9, **more):               # at and length in beats
+        T[tr].append({'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more})
+    bar0 = 0
+    for title, bars, kind in FORM:
+        s0 = bar0 * 4
+        steps = bars * BAR // STEP                                  # a phrase of nine bars is 48 steps: eight flights
+        # ---- the stair
+        if kind != 'land':
+            for n in range(steps):
+                at, k = s0 + n * STEP / 4, n % FLIGHT
+                fade = 1 - n / steps if kind == 'end' else 1
+                for v in range(VOICES):                             # the organ: every octave at once
+                    p = F1 + 12 * v + 2 * k
+                    if bell(p) > -29:
+                        note('organ', at, 0.7, p, round(0.8 * (0.35 + 0.65 * fade), 3), gain=f'{bell(p):.1f}dB')
+                def window(tr):
+                    low, fall = FALLS[tr]
+                    return low + 2 * k + (12 if k < fall else 0)
+                if kind in ('climb', 'riff', 'tune', 'bare', 'both'):
+                    note('bass', at, 0.7, window('bass'), 0.9 if k == 0 else 0.82)
+                for side in ('left', 'right'):
+                    if kind in ('riff', 'both') or (kind == 'climb' and side == 'left' and n >= steps // 2):
+                        p = window(side)
+                        note(side, at, 0.5, f'{name(p)},{name(p + 12)}', 0.95, expr={'pm': 0.15})
+                        note(side, at + 0.5, 0.22, p, 0.8, expr={'pm': 0.85})
+                    if kind == 'tune':                              # under the tune the guitars only say the steps
+                        p = window(side)
+                        note(side, at, 0.7, f'{name(p)},{name(p + 12)}', 0.85, expr={'pm': 0.3})
+                if kind == 'bare':                                  # the kick has the nine
+                    note('kick', at, 0.25, 'k', 0.95)
+        # ---- the stair's tune
+        if kind in ('tune', 'both'):
+            for ph in range(bars // PHRASE):
+                at = s0 + ph * PHRASE * 4
+                for turn in range(3):
+                    for d, dur in TUNE:
+                        note('lead', at, dur * 0.94, 65 + 2 * (d + turn), 0.88)
+                        at += dur
+        for b in range(bars):
+            at, last = s0 + b * 4, b == bars - 1
+            # ---- the landing: the fifth, the five, the hook
+            if kind == 'land':
+                r = LAND[b % 4]
+                for side in ('left', 'right'):
+                    if b < 4:                                       # first the open fifth alone, held
+                        note(side, at, 3.8, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
+                    else:
+                        for q in (0, 1.5, 3):
+                            note(side, at + q, 1.3 if q < 3 else 0.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
+                note('bass', at, 1.4, F1 + r, 0.92)
+                note('bass', at + 1.5, 1.4, F1 + 12 + r, 0.85)
+                note('bass', at + 3, 0.9, F1 + 12 + r, 0.85)
+                if b >= 4:
+                    t = at
+                    for d, dur in zip(HOOK[b % 4], BEAT):
+                        note('lead', t, dur * 0.94, 65 + PENT[d % 5] + 12 * (d // 5), 0.9)
+                        t += dur
+            # ---- the kit keeps the four
+            if kind in ('riff', 'tune', 'both', 'land') and b % (PHRASE if kind != 'land' else 4) == 0:
+                note('metal', at, 3, 'c', 0.85 if b == 0 else 0.7)
+            if kind == 'climb':
+                note('kick', at, 0.25, 'k', 0.85)
+                note('kick', at + 2, 0.25, 'k', 0.8)
+                if b >= PHRASE:
+                    note('snare', at + 1, 0.25, 'ss', 0.7)
+                    note('snare', at + 3, 0.25, 'ss', 0.7)
+                for q in range(4):
+                    note('metal', at + q, 0.25, 'h', 0.5)
+            if kind in ('riff', 'both'):
+                for q in (0, 1.75, 2):
+                    note('kick', at + q, 0.25, 'k', 0.95)
+                for q in (1, 3):
+                    note('snare', at + q, 0.25, 's', 0.95)
+                for q in range(8):
+                    note('metal', at + q / 2, 0.4, 'h' if kind == 'riff' else 'rd', 0.65 if q % 2 == 0 else 0.45)
+            if kind == 'tune':                                      # half as fast
+                note('kick', at, 0.25, 'k', 0.95)
+                note('kick', at + 2.5, 0.25, 'k', 0.85)
+                note('snare', at + 2, 0.25, 's', 0.95)
+                for q in range(4):
+                    note('metal', at + q, 0.8, 'rd', 0.65)
+            if kind == 'bare':                                      # the snare and hat have the eight
+                for q in (1, 3):
+                    note('snare', at + q, 0.25, 's', 0.9)
+                for q in range(4):
+                    note('metal', at + q, 0.25, 'h', 0.55)
+            if kind == 'land' and b >= 4:
+                for q in (0, 1.5, 2.5):
+                    note('kick', at + q, 0.25, 'k', 0.95)
+                for q in (1, 3):
+                    note('snare', at + q, 0.25, 's', 0.97)
+                for q in range(8):
+                    note('metal', at + q / 2, 0.4, 'rd' if b >= 20 else 'h', 0.7 if q % 2 == 0 else 0.5)
+            if last and kind in ('climb', 'riff', 'tune', 'bare', 'both') or (kind == 'land' and b == 3) or (kind == 'organ' and last and bar0):
+                for q, piece in ((2.5, 't1'), (3, 't2'), (3.5, 'ft')):
+                    note('toms', at + q, 0.3, piece, 0.85)
+        bar0 += bars
+    return T
+
+
+def song():
+    T = build()
+    patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
+             'organ': 'fl-stair', 'lead': 'lead-tape'}
+    pan = {'left': -0.8, 'right': 0.8, 'organ': 0, 'lead': 0.15}
+    return {
+        'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing.",
+        'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 4}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
+        'patches': PATCHES,
+        'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+    }
+
+
+def dump(doc):
+    lines = [f'{k}: {json.dumps(v)}' for k, v in doc.items() if k != 'tracks'] + ['tracks:'] + ['  - ' + json.dumps(t) for t in doc['tracks']]
+    return '\n'.join(lines) + '\n'
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out', type=Path, default=OUT)
+    ap.add_argument('--form', action='store_true', help='print the form and stop')
+    a = ap.parse_args()
+    if a.form:
+        length, first = 4 * 60 / BPM, 0
+        for n, (title, bars, kind) in enumerate(FORM, 1):
+            print(f'{n:2d}  bars {first + 1:3d}-{first + bars:3d}  {int(first * length // 60)}:{first * length % 60:05.2f}  {title}')
+            first += bars
+        print(f'{BARS} bars of four beats, {BARS * length:.1f} s at {BPM}; notes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
+    else:
+        a.out.write_text(dump(song()))
