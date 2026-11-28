@@ -1,0 +1,32 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "0ms",
+   "r": "90ms"
+  },
+  "layers": [
+   {
+    "partials": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.0,
+      0.5
+     ],
+     [
+      4.0,
+      0.25
+     ]
+    ],
+    "type": "additive"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (28 Nov 2026) from Flight v2 (track pipe): every extends and override resolved, so it stands by itself."
+}
