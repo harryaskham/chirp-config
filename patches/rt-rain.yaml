@@ -1,0 +1,43 @@
+{
+ "about": "Ring True: the rainstick (v30), the thirteenth thing, the only one that is turned over: one seed striking one pin inside the tube: a very small dry bar (ten milliseconds) at the pin's note, with two milliseconds of grit on it. Nothing in it rings. BANKED by tools/patchbank.py (28 Nov 2026) from Ring True v30 (tracks rain-1, rain-2, rain-3, rain-4, rain-5): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "vel_sens": 0.6
+ },
+ "synth": {
+  "amp": {
+   "a": "0.1ms",
+   "d": "0s",
+   "r": "15ms"
+  },
+  "env": {
+   "burst": {
+    "a": "0.1ms",
+    "d": "2ms",
+    "r": "2ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "bright": 0.8,
+    "decay": "10ms",
+    "modes": "bar",
+    "strike": 0.7,
+    "type": "modal"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 46.0,
+       "src": "env.burst"
+      }
+     ],
+     "value": "-70dB"
+    },
+    "type": "noise"
+   }
+  ]
+ }
+}

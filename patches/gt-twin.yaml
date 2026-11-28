@@ -1,0 +1,21 @@
+{
+ "about": "Give or Take's clock tick for the twin (chirper-zero, 28 Nov, v41): one plain tone that dies in 60 ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Give or Take v41 (tracks twin-home, twin-away): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "60ms",
+   "r": "5ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ]
+ }
+}
