@@ -573,9 +573,13 @@ PATCH = {k: 'rt-' + k for k in STROKES}
 
 # ---- v2: the switches, and what each adds. Nothing above is changed by them.
 ON = {'plate': True, 'boom': True, 'room': True, 'toll': True, 'hush': True, 'listen': True, 'off': True, 'fore': True, 'note': True,
-      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True, 'bowed': True, 'turns': True, 'swells': True, 'turned': True, 'placed': True, 'thins': True}
+      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True, 'bowed': True, 'turns': True, 'swells': True, 'turned': True, 'placed': True, 'thins': True, 'whirled': True, 'round': True, 'waits': True}
+WHIRL = {'patch': 'rt-whirl', 'gain': '-34dB', 'room': '-14dB', 'pipe': 116.54, 'steps': ((2, 2), (3, 2), (4, 2), (5, 1), (6, 1)), 'ends': TOP[7], 'near': 6, 'wide': 0.7, 'swell': 1, 'vel': 0.7, 'points': 8}   # v31: the whirled tube: its patch, fader and room; its pipe's note (Hz: Bb2); (harmonic, bars): it sounds harmonic n while it goes round n times a bar; the bar it stops on (the peak); ROUND: dB it falls at the far side of its turn, how far to each side it goes; dB softer for each step before the last; touch; points drawn to a turn (the fader from the bench: at -24 dB the tube alone read -26.3 to -22.8 dBFS from 150 to 1000 Hz where the rest of the song, raw, reads -22.4: as loud as everything else in its band; -34 dB puts it 10 to 14 dB under)
+WHIRL_PATCH = {'about': "Ring True: the whirled tube (v31), the fourteenth thing, the only one that is swung: a corrugated tube whirled round the head sounds only the harmonics of its pipe, and which one is how fast it goes round. A plain tone with breath in it: a sine and noise through a resonator on the note; a fifth of a second to speak and a third to stop, so each harmonic is drawn out of the last.",
+               'synth': {'layers': [{'wave': 'sine', 'level': '-6dB'}, {'type': 'noise', 'color': 'white', 'level': '-12dB'}], 'filters': [{'kind': 'bp', 'cutoff': 261.63, 'keytrack': 1, 'q': 9}], 'amp': {'a': '180ms', 'd': '0s', 's': 1, 'r': '350ms'}},
+               'play': {'vel_sens': 0.3, 'gate': 1}}
 RAIN = {'patch': 'rt-rain', 'gain': '-18dB', 'room': '-14dB', 'bars': (TOP[11], TOP[12]), 'turn': 4, 'seeds': 144, 'thins': 2 / 3, 'falls': 0.86, 'rush': 0.4, 'stray': 0.3, 'len': 0.02, 'vel': (0.5, 0.9),
-        'pins': ('5587.65hz', '6271.93hz', '7458.62hz', '8372.02hz', '9397.27hz'), 'pans': (-0.6, -0.3, 0.0, 0.3, 0.6)}   # v30: the rainstick: its patch, fader, send to the room; (from bar, to bar); bars to a turn; seeds in the first turn; the share of them in each turn after (THINS); the share of a turn the fall takes; the power that crowds the seeds to its head; how far a seed strays from the stream along the stick; a tick's length in beats; (softest, hardest) touch; the five pins (F8 G8 Bb8 C9 D9); where each is (PLACED)
+        'pins': ('5587.65hz', '6271.93hz', '7458.62hz', '8372.02hz', '9397.27hz'), 'pans': (-0.6, -0.3, 0.0, 0.3, 0.6), 'waits': 2}   # v30: the rainstick: its patch, fader, send to the room; (from bar, to bar); bars to a turn; seeds in the first turn; the share of them in each turn after (THINS); the share of a turn the fall takes; the power that crowds the seeds to its head; how far a seed strays from the stream along the stick; a tick's length in beats; (softest, hardest) touch; the five pins (F8 G8 Bb8 C9 D9); where each is (PLACED); v31 WAITS: beats after the bar line that the stick is turned (the bow bites on the bar line: the rosin was under the fall's first rush)
 RAIN_PATCH = {'about': "Ring True: the rainstick (v30), the thirteenth thing, the only one that is turned over: one seed striking one pin inside the tube: a very small dry bar (ten milliseconds) at the pin's note, with two milliseconds of grit on it. Nothing in it rings.",
               'synth': {'layers': [{'type': 'modal', 'modes': 'bar', 'decay': '10ms', 'bright': 0.8, 'strike': 0.7}, {'type': 'noise', 'color': 'white', 'level': {'value': '-70dB', 'mod': [{'src': 'env.burst', 'amount': 46}]}}],
                         'env': {'burst': {'a': '0.1ms', 'd': '2ms', 's': 0, 'r': '2ms'}}, 'amp': {'a': '0.1ms', 'd': '0s', 's': 1, 'r': '15ms'}},
@@ -1060,6 +1064,26 @@ def comb_patch():
     return {**COMB_PATCH, 'about': HUNT['about']} if ON['changes'] or ON['courses'] or ON['treble'] or ON['clear'] else COMB_PATCH
 
 
+def whirl_track():
+    """v31 WHIRLED: the fourteenth thing: a tube whirled round the head through the bars before WHIRL['ends']: for each (n, bars) of WHIRL['steps'] it sounds harmonic n of WHIRL['pipe'] and goes round n times a bar. ROUND: each turn is drawn on two lanes, WHIRL['points'] points a turn: its place (to WHIRL['wide'] each side) and its fader (WHIRL['near'] dB down at the far side)."""
+    bar = WHIRL['ends'] - sum(b for _, b in WHIRL['steps'])
+    notes, place, near = [], [(0, 0.0)], [(0, 0.0)]
+    for i, (n, bars) in enumerate(WHIRL['steps']):
+        soft = WHIRL['swell'] * (len(WHIRL['steps']) - 1 - i)
+        notes.append({'at': bar * 4, 'len': bars * 4, 'pitch': f"{WHIRL['pipe'] * n:.2f}hz", 'vel': WHIRL['vel'], **({'gain': f'{-soft:g}dB'} if soft else {})})
+        for j in range(n * bars * WHIRL['points']):
+            t, th = bar * 4 + j / WHIRL['points'] * 4 / n, 2 * pi * j / WHIRL['points']
+            if t > place[-1][0]:
+                place.append((round(t, 4), round(WHIRL['wide'] * sin(th), 3) + 0.0))
+                near.append((round(t, 4), round(-WHIRL['near'] * (1 - cos(th)) / 2, 2) + 0.0))
+        bar += bars
+    place.append((bar * 4, 0.0))
+    near.append((bar * 4, 0.0))
+    lane = lambda pts: {'points': [[f'{t:g}b', v] for t, v in pts], 'curve': 0}
+    turning = {'gain': {'value': WHIRL['gain'], 'mod': [{'src': 'auto.near', 'amount': 1}]}, 'pan': {'value': 0, 'mod': [{'src': 'auto.place', 'amount': 1}]}, 'auto': {'near': lane(near), 'place': lane(place)}} if ON['round'] else {'gain': WHIRL['gain'], 'pan': 0}
+    return {'name': 'whirl', 'patch': WHIRL['patch'], **turning, 'notes': notes}
+
+
 def rain_notes():
     """v30 TURNED: the rainstick: a turn every RAIN['turn'] bars through RAIN['bars']. Seed k of a turn lands at the place k/phi (its fraction) of the way through the fall, crowded to the fall's head by the power RAIN['rush']; it is as far down the stick as the fall is old (strayed by k * sqrt 2), and ticks on the pin there; every other turn is turned back and runs the other way. THINS: each turn has RAIN['thins'] of the seeds of the last. Each note carries its pin (_pin) for PLACED."""
     phi, out = (5 ** 0.5 - 1) / 2, []
@@ -1069,7 +1093,7 @@ def rain_notes():
             fall = 1 - (1 - u) ** RAIN['rush']                             # how far through the fall, 0 to 1: most at once
             x = min(0.999, max(0.0, fall + RAIN['stray'] * (w - 0.5)))     # how far down the stick
             pin = min(len(RAIN['pins']) - 1, int((1 - x if j % 2 else x) * len(RAIN['pins'])))
-            out.append({'at': round(bar * 4 + fall * RAIN['falls'] * RAIN['turn'] * 4, 3), 'len': RAIN['len'], 'pitch': RAIN['pins'][pin], 'vel': round(RAIN['vel'][0] + (RAIN['vel'][1] - RAIN['vel'][0]) * v, 2), '_pin': pin})
+            out.append({'at': round(bar * 4 + (RAIN['waits'] if ON['waits'] else 0) + fall * RAIN['falls'] * RAIN['turn'] * 4, 3), 'len': RAIN['len'], 'pitch': RAIN['pins'][pin], 'vel': round(RAIN['vel'][0] + (RAIN['vel'][1] - RAIN['vel'][0]) * v, 2), '_pin': pin})
     return sorted(out, key=lambda q: q['at'])
 
 
@@ -1374,6 +1398,9 @@ def song(T, bars=BARS):
         for r_i, r_pan in enumerate(RAIN['pans'] if ON['placed'] else (0,)):
             doc['tracks'].append({'name': f'rain-{r_i + 1}' if ON['placed'] else 'rain', 'patch': RAIN['patch'], 'gain': RAIN['gain'], 'pan': r_pan, **r_room,
                                   'notes': [{k: v for k, v in q.items() if k != '_pin'} for q in T['rain'] if q['_pin'] == r_i or not ON['placed']]})
+    if ON['whirled'] and bars == BARS:                            # v31 WHIRLED: the fourteenth thing, whirled; ROUND: it goes round the head
+        doc['patches'] = {**doc['patches'], WHIRL['patch']: WHIRL_PATCH}
+        doc['tracks'].append({**whirl_track(), **({'sends': {'room': WHIRL['room']}} if 'room' in doc.get('buses', {}) else {})})
     if ON['comb'] and bars == BARS:                               # v26 COMB: the tenth thing, plucked
         doc['patches'] = {**doc['patches'], COMB['patch']: comb_patch()}
         doc['tracks'].append({'name': 'comb', 'patch': COMB['patch'], 'gain': COMB['gain'], 'pan': COMB['pan'], **({'sends': {'room': COMB['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': (c_mid := comb_walk(comb_notes()))[0]})
@@ -1413,7 +1440,7 @@ if __name__ == '__main__':
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     ap.add_argument('--bench', action='store_true', help='write the bench song (each thing at six rings) instead')
     for k, on in ON.items():
-        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the seventy-eight that are on: all off is v1; the last seventy-three off is v2; the last sixty-nine off is v3; the last sixty-six off is v4; the last sixty-three off is v5; the last sixty-two off is v6; the last fifty-nine off is v7; the last fifty-seven off is v8; the last fifty-four off is v9; the last fifty off is v10; the last forty-six off is v11; the last forty-four off is v12; the last forty-two off is v13; the last forty off is v14; the last thirty-nine off is v15; the last thirty-eight off is v16; the last thirty-seven off is v17; the last thirty-six off is v18; the last thirty-four off is v19; the last thirty-one off is v20; the last twenty-eight off is v21; the last twenty-five off is v22; the last twenty-three off is v23; the last twenty off is v24; the last seventeen off is v25; the last fourteen off is v26; the last ten off is v27; the last six off is v28; the last three off is v29)")
+        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the eighty-one that are on: all off is v1; the last seventy-six off is v2; the last seventy-two off is v3; the last sixty-nine off is v4; the last sixty-six off is v5; the last sixty-five off is v6; the last sixty-two off is v7; the last sixty off is v8; the last fifty-seven off is v9; the last fifty-three off is v10; the last forty-nine off is v11; the last forty-seven off is v12; the last forty-five off is v13; the last forty-three off is v14; the last forty-two off is v15; the last forty-one off is v16; the last forty off is v17; the last thirty-nine off is v18; the last thirty-seven off is v19; the last thirty-four off is v20; the last thirty-one off is v21; the last twenty-eight off is v22; the last twenty-six off is v23; the last twenty-three off is v24; the last twenty off is v25; the last seventeen off is v26; the last thirteen off is v27; the last nine off is v28; the last six off is v29; the last three off is v30)")
     a = ap.parse_args()
     for k, on in list(ON.items()):
         ON[k] = on != getattr(a, f"{'without' if on else 'with'}_{k}")
@@ -1547,7 +1574,13 @@ if __name__ == '__main__':
             r_n = rain_notes()
             print(f"    the thirteenth thing is turned over: a rainstick ({RAIN['patch']}): seeds falling past five pins inside a tube, each seed one tick on one pin (the five notes at the top of hearing, F8 G8 Bb8 C9 D9: 5.6 to 9.4 kHz): turned at the head of every {RAIN['turn']} bars while the wood closes, bars {RAIN['bars'][0] + 1}-{RAIN['bars'][1]}: seed k lands k/phi of the way through the fall (no two together), most at once, none after {RAIN['falls']:g} of the turn (the stick lies still before it is turned again); low pins first, high last, and the other way on the next turn; seeds a turn: " + ' '.join(str(sum(1 for r_q in r_n if r_a * 4 <= r_q['at'] < (r_a + RAIN['turn']) * 4)) for r_a in range(*RAIN['bars'], RAIN['turn'])) + f": {len(r_n)}" +
                   (f"; each turn has {RAIN['thins']:.2f} of the seeds of the last: the stick runs out as the wood closes" if ON['thins'] else '') +
-                  (f"; the pins are along the stick, left to right ({' '.join(f'{r_p:g}' for r_p in RAIN['pans'])}): the fall runs from one end to the other, and back on the next turn" if ON['placed'] else ''))
+                  (f"; the pins are along the stick, left to right ({' '.join(f'{r_p:g}' for r_p in RAIN['pans'])}): the fall runs from one end to the other, and back on the next turn" if ON['placed'] else '') +
+                  (f"; the stick waits for the bow: it is turned {RAIN['waits']} beats after the bar line, so the bow's bite is heard before the rush (bars {' '.join(str(r_a + 1) for r_a in range(*RAIN['bars'], RAIN['turn']))})" if ON['waits'] else ''))
+        if ON['whirled']:
+            w_a = WHIRL['ends'] - sum(w_b for _, w_b in WHIRL['steps'])
+            print(f"    the fourteenth thing is whirled: a corrugated tube swung round the head ({WHIRL['patch']}): it can sound only the harmonics of its pipe ({WHIRL['pipe']:g} Hz, B flat 2), and which one is how fast it goes round: harmonic n when it goes round n times a bar: bars {w_a + 1}-{WHIRL['ends']}: " +
+                  ', '.join(f"{w_b} bar{'s' if w_b > 1 else ''} at {w_n} turns a bar ({WHIRL['pipe'] * w_n:.1f} Hz)" for w_n, w_b in WHIRL['steps']) + f": B flat 3, F4, B flat 4, D5, F5: faster and higher into the peak, where it stops (bar {WHIRL['ends'] + 1}); each step {WHIRL['swell']} dB over the last" +
+                  (f"; it goes round: to {WHIRL['wide']:g} of the way to each side and {WHIRL['near']} dB down at the far side of every turn ({sum(w_n * w_b for w_n, w_b in WHIRL['steps'])} turns)" if ON['round'] else ''))
         print(f'{BARS} bars, {BARS * sec:.1f} s; strokes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
     else:
         a.out.write_text(dump(bench() if a.bench else song(build())))
