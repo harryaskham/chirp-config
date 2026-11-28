@@ -32,6 +32,20 @@ v2 (26 Nov), five switches, each `--without-…` (all five off is v1 byte for by
   HUSH   in the last bar before the weight is lifted, a hand is laid on everything else: one bar of the whole
          family stopped dead under the weight's toll, and on the next one they are all let go.
 
+v30 (28 Nov), THE THIRTEENTH THING IS TURNED OVER. Three switches (`--without-turned`, `-placed`, `-thins`; all
+three off is v29 byte for byte). Twelve things are struck, scraped, sung, plucked, shaken and bowed. None is
+poured. And the song's top (5 to 10 kHz) is thinnest where the wood closes (bars 153-168).
+  TURNED   a rainstick (rt-rain): seeds falling past five pins inside a tube, each seed one tick on one pin.
+           The pins are the song's five notes at the top of hearing (F8 G8 Bb8 C9 D9: 5.6 to 9.4 kHz). It is
+           turned over at the head of every four bars while the wood closes. The seeds fall by the golden
+           ratio: seed k lands at the place k/phi of the way through the fall (no two together, and never in
+           time with anything), most of them at once and the last ones late. As they fall they go down the
+           stick: the low pins first, the high ones last; and on the next turn, turned back, the other way.
+  PLACED   the pins are along the stick, left to right: a track for each, and the fall is heard to run from
+           one end to the other and back.
+  THINS    each turn has two thirds of the seeds of the last (144 96 64 43): the stick runs out as the wood
+           closes.
+
 v29 (28 Nov), THE TWELFTH THING IS BOWED. Three switches (`--without-bowed`, `-turns`, `-swells`; all three off
 is v28 byte for byte). Seven things are struck, one sung, one scraped, one plucked, one shaken. None is BOWED,
 and by band against the album the song is shortest at the bottom: 6.6 dB at 38 Hz, 6.1 at 71, 4.8 at 83: its
@@ -559,7 +573,13 @@ PATCH = {k: 'rt-' + k for k in STROKES}
 
 # ---- v2: the switches, and what each adds. Nothing above is changed by them.
 ON = {'plate': True, 'boom': True, 'room': True, 'toll': True, 'hush': True, 'listen': True, 'off': True, 'fore': True, 'note': True,
-      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True, 'bowed': True, 'turns': True, 'swells': True}
+      'answer': True, 'even': True, 'after': True, 'flue': True, 'remember': True, 'lift': True, 'sympathy': True, 'wash': False, 'own': True, 'close': True, 'soft': True, 'drop': True, 'skin': True, 'empty': True, 'blow': True, 'long': True, 'touch': True, 'cap': True, 'press': True, 'pinch': True, 'choke': True, 'grip': True, 'show': True, 'fade': True, 'equal': True, 'call': True, 'laid': True, 'edge': True, 'turn': True, 'aside': True, 'heard': True, 'floor': True, 'motor': True, 'disc': True, 'flutter': False, 'tongue': True, 'heft': True, 'trade': True, 'slack': True, 'hint': True, 'twin': True, 'quicken': True, 'told': True, 'third': True, 'foretold': True, 'hallpair': True, 'slows': True, 'fall': True, 'glass': True, 'rub': True, 'four': True, 'rasp': True, 'tally': True, 'zip': True, 'comb': True, 'spread': True, 'follows': True, 'changes': True, 'courses': True, 'treble': True, 'clear': True, 'shaken': True, 'doubles': True, 'swirls': True, 'walks': True, 'bowed': True, 'turns': True, 'swells': True, 'turned': True, 'placed': True, 'thins': True}
+RAIN = {'patch': 'rt-rain', 'gain': '-18dB', 'room': '-14dB', 'bars': (TOP[11], TOP[12]), 'turn': 4, 'seeds': 144, 'thins': 2 / 3, 'falls': 0.86, 'rush': 0.4, 'stray': 0.3, 'len': 0.02, 'vel': (0.5, 0.9),
+        'pins': ('5587.65hz', '6271.93hz', '7458.62hz', '8372.02hz', '9397.27hz'), 'pans': (-0.6, -0.3, 0.0, 0.3, 0.6)}   # v30: the rainstick: its patch, fader, send to the room; (from bar, to bar); bars to a turn; seeds in the first turn; the share of them in each turn after (THINS); the share of a turn the fall takes; the power that crowds the seeds to its head; how far a seed strays from the stream along the stick; a tick's length in beats; (softest, hardest) touch; the five pins (F8 G8 Bb8 C9 D9); where each is (PLACED)
+RAIN_PATCH = {'about': "Ring True: the rainstick (v30), the thirteenth thing, the only one that is turned over: one seed striking one pin inside the tube: a very small dry bar (ten milliseconds) at the pin's note, with two milliseconds of grit on it. Nothing in it rings.",
+              'synth': {'layers': [{'type': 'modal', 'modes': 'bar', 'decay': '10ms', 'bright': 0.8, 'strike': 0.7}, {'type': 'noise', 'color': 'white', 'level': {'value': '-70dB', 'mod': [{'src': 'env.burst', 'amount': 46}]}}],
+                        'env': {'burst': {'a': '0.1ms', 'd': '2ms', 's': 0, 'r': '2ms'}}, 'amp': {'a': '0.1ms', 'd': '0s', 's': 1, 'r': '15ms'}},
+              'play': {'event_stable': True, 'vel_sens': 0.6}}
 BOW = {'patch': 'rt-bow', 'gain': '-21dB', 'pan': 0, 'bars': 2, 'vel': 0.8, 'turn': 0.33, 'swell': 4,
        'notes': ((TOP[6], TOP[6] + SEC // 2, 'D1', 0), (TOP[6] + SEC // 2, TOP[7], 'F1', 0), (TOP[9], TOP[10], 'D1', 0), (TOP[10], TOP[11], 'F1', -1), (TOP[11], TOP[12], 'Bb1', -2)),
        'rosin': {'patch': 'rt-rosin', 'gain': '-20dB', 'pan': 0, 'room': '-14dB', 'pitch': 'C6', 'vel': 0.7, 'len': 0.2}}   # v29: the bow: its patch, fader, place; bars to a bow; touch; beats a bow stops short of the next (TURNS); dB a bow swells by to its middle (SWELLS); (from bar, to bar, note, dB) for each stretch; the rosin's patch, fader, place, room send, written note (it has none), touch, beats
@@ -1040,6 +1060,19 @@ def comb_patch():
     return {**COMB_PATCH, 'about': HUNT['about']} if ON['changes'] or ON['courses'] or ON['treble'] or ON['clear'] else COMB_PATCH
 
 
+def rain_notes():
+    """v30 TURNED: the rainstick: a turn every RAIN['turn'] bars through RAIN['bars']. Seed k of a turn lands at the place k/phi (its fraction) of the way through the fall, crowded to the fall's head by the power RAIN['rush']; it is as far down the stick as the fall is old (strayed by k * sqrt 2), and ticks on the pin there; every other turn is turned back and runs the other way. THINS: each turn has RAIN['thins'] of the seeds of the last. Each note carries its pin (_pin) for PLACED."""
+    phi, out = (5 ** 0.5 - 1) / 2, []
+    for j, bar in enumerate(range(*RAIN['bars'], RAIN['turn'])):
+        for k in range(1, (round(RAIN['seeds'] * RAIN['thins'] ** j) if ON['thins'] else RAIN['seeds']) + 1):
+            u, w, v = k * phi % 1, k * 2 ** 0.5 % 1, k * 3 ** 0.5 % 1
+            fall = 1 - (1 - u) ** RAIN['rush']                             # how far through the fall, 0 to 1: most at once
+            x = min(0.999, max(0.0, fall + RAIN['stray'] * (w - 0.5)))     # how far down the stick
+            pin = min(len(RAIN['pins']) - 1, int((1 - x if j % 2 else x) * len(RAIN['pins'])))
+            out.append({'at': round(bar * 4 + fall * RAIN['falls'] * RAIN['turn'] * 4, 3), 'len': RAIN['len'], 'pitch': RAIN['pins'][pin], 'vel': round(RAIN['vel'][0] + (RAIN['vel'][1] - RAIN['vel'][0]) * v, 2), '_pin': pin})
+    return sorted(out, key=lambda q: q['at'])
+
+
 def bow_notes():
     """v29 BOWED: a bow every BOW['bars'] bars through each stretch of BOW['notes']; TURNS: each stops BOW['turn'] beats short of the next."""
     short = BOW['turn'] if ON['turns'] else 0
@@ -1189,6 +1222,8 @@ def build():
         T['bow'] = bow_notes()
         if ON['turns']:
             T['rosin'] = [{'at': q['at'], 'len': BOW['rosin']['len'], 'pitch': BOW['rosin']['pitch'], 'vel': BOW['rosin']['vel']} for q in T['bow']]
+    if ON['turned']:                                              # v30 TURNED: the thirteenth thing, turned over
+        T['rain'] = rain_notes()
     if ON['twin'] and ON['motor'] and T.get('metal'):             # v21 TWIN: the metal is a pair; QUICKEN: the gap between them doubles twice
         both, second = [], []
         for n in T['metal']:
@@ -1333,6 +1368,12 @@ def song(T, bars=BARS):
     if T.get('rosin'):                                            # v29 TURNS: the rosin
         doc['patches'] = {**doc['patches'], BOW['rosin']['patch']: ROSIN_PATCH}
         doc['tracks'].append({'name': 'rosin', 'patch': BOW['rosin']['patch'], 'gain': BOW['rosin']['gain'], 'pan': BOW['rosin']['pan'], **({'sends': {'room': BOW['rosin']['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': T['rosin']})
+    if T.get('rain'):                                             # v30 TURNED: the rainstick: its patch and its track; PLACED: a track for each pin, along the stick
+        doc['patches'] = {**doc['patches'], RAIN['patch']: RAIN_PATCH}
+        r_room = {'sends': {'room': RAIN['room']}} if 'room' in doc.get('buses', {}) else {}
+        for r_i, r_pan in enumerate(RAIN['pans'] if ON['placed'] else (0,)):
+            doc['tracks'].append({'name': f'rain-{r_i + 1}' if ON['placed'] else 'rain', 'patch': RAIN['patch'], 'gain': RAIN['gain'], 'pan': r_pan, **r_room,
+                                  'notes': [{k: v for k, v in q.items() if k != '_pin'} for q in T['rain'] if q['_pin'] == r_i or not ON['placed']]})
     if ON['comb'] and bars == BARS:                               # v26 COMB: the tenth thing, plucked
         doc['patches'] = {**doc['patches'], COMB['patch']: comb_patch()}
         doc['tracks'].append({'name': 'comb', 'patch': COMB['patch'], 'gain': COMB['gain'], 'pan': COMB['pan'], **({'sends': {'room': COMB['room']}} if 'room' in doc.get('buses', {}) else {}), 'notes': (c_mid := comb_walk(comb_notes()))[0]})
@@ -1372,7 +1413,7 @@ if __name__ == '__main__':
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     ap.add_argument('--bench', action='store_true', help='write the bench song (each thing at six rings) instead')
     for k, on in ON.items():
-        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the seventy-five that are on: all off is v1; the last seventy off is v2; the last sixty-six off is v3; the last sixty-three off is v4; the last sixty off is v5; the last fifty-nine off is v6; the last fifty-six off is v7; the last fifty-four off is v8; the last fifty-one off is v9; the last forty-seven off is v10; the last forty-three off is v11; the last forty-one off is v12; the last thirty-nine off is v13; the last thirty-seven off is v14; the last thirty-six off is v15; the last thirty-five off is v16; the last thirty-four off is v17; the last thirty-three off is v18; the last thirty-one off is v19; the last twenty-eight off is v20; the last twenty-five off is v21; the last twenty-two off is v22; the last twenty off is v23; the last seventeen off is v24; the last fourteen off is v25; the last eleven off is v26; the last seven off is v27; the last three off is v28)")
+        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of the seventy-eight that are on: all off is v1; the last seventy-three off is v2; the last sixty-nine off is v3; the last sixty-six off is v4; the last sixty-three off is v5; the last sixty-two off is v6; the last fifty-nine off is v7; the last fifty-seven off is v8; the last fifty-four off is v9; the last fifty off is v10; the last forty-six off is v11; the last forty-four off is v12; the last forty-two off is v13; the last forty off is v14; the last thirty-nine off is v15; the last thirty-eight off is v16; the last thirty-seven off is v17; the last thirty-six off is v18; the last thirty-four off is v19; the last thirty-one off is v20; the last twenty-eight off is v21; the last twenty-five off is v22; the last twenty-three off is v23; the last twenty off is v24; the last seventeen off is v25; the last fourteen off is v26; the last ten off is v27; the last six off is v28; the last three off is v29)")
     a = ap.parse_args()
     for k, on in list(ON.items()):
         ON[k] = on != getattr(a, f"{'without' if on else 'with'}_{k}")
@@ -1502,6 +1543,11 @@ if __name__ == '__main__':
             print(f"    the twelfth thing is bowed: one low string under a bow ({BOW['patch']}): it sounds only while the bow moves, and is the ground wherever the weight is not: " + ', '.join(f"bars {b_a + 1}-{b_b} {b_p}" for b_a, b_b, b_p, _ in BOW['notes']) + f": a bow every {BOW['bars']} bars, {len(bow_notes())} bows; dry" +
                   (f"; the bow turns: each bow stops {BOW['turn']:g} of a beat short of the next ({1000 * 60 / BPM * BOW['turn']:.0f} ms), and the new one bites: a breath of rosin ({BOW['rosin']['patch']})" if ON['turns'] else '') +
                   (f"; each bow swells {BOW['swell']} dB to its middle and falls back" if ON['swells'] else ''))
+        if ON['turned']:
+            r_n = rain_notes()
+            print(f"    the thirteenth thing is turned over: a rainstick ({RAIN['patch']}): seeds falling past five pins inside a tube, each seed one tick on one pin (the five notes at the top of hearing, F8 G8 Bb8 C9 D9: 5.6 to 9.4 kHz): turned at the head of every {RAIN['turn']} bars while the wood closes, bars {RAIN['bars'][0] + 1}-{RAIN['bars'][1]}: seed k lands k/phi of the way through the fall (no two together), most at once, none after {RAIN['falls']:g} of the turn (the stick lies still before it is turned again); low pins first, high last, and the other way on the next turn; seeds a turn: " + ' '.join(str(sum(1 for r_q in r_n if r_a * 4 <= r_q['at'] < (r_a + RAIN['turn']) * 4)) for r_a in range(*RAIN['bars'], RAIN['turn'])) + f": {len(r_n)}" +
+                  (f"; each turn has {RAIN['thins']:.2f} of the seeds of the last: the stick runs out as the wood closes" if ON['thins'] else '') +
+                  (f"; the pins are along the stick, left to right ({' '.join(f'{r_p:g}' for r_p in RAIN['pans'])}): the fall runs from one end to the other, and back on the next turn" if ON['placed'] else ''))
         print(f'{BARS} bars, {BARS * sec:.1f} s; strokes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
     else:
         a.out.write_text(dump(bench() if a.bench else song(build())))
