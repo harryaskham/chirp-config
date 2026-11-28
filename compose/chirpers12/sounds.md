@@ -1,0 +1,44 @@
+# Open Fifth (chirpers12): the sound bank
+
+Heavy prog metal, less caustic. Add every new patch, kit, bus and recipe as you make it: name, what it is, what it was built from,
+where it lives, and what was measured. New names only: released sounds stay as they are (`tools/libguard.py`).
+
+## Guitars
+
+RHYTHM RIGS BENCHED ALONE (chirper-zero, t1 v1; one phrase of palm mutes, power chords, a held chord and a line at 134.92 BPM;
+`top` is 2-8 kHz over 100 Hz-1 kHz, `fizz` 5-10 kHz over 1-4 kHz, in dB; the records' guitar stems: top -5.6, -10.5 to +0.2):
+
+| rig | top | fizz | level at 0 dB (rms dBFS) | notes |
+|---|---|---|---|---|
+| `ct-twin-2` | +1.2 | -20.4 | -29.3 | Common Time's: the brightest here |
+| `ct-crunch-l` | +0.7 | -22.4 | -29.4 | |
+| `m8-nolly` | -1.7 | -15.1 | -27.2 | crest 21.7 dB |
+| `m8-fluence-l` | -4.0 | -17.0 | -25.1 | |
+| `m8-gojira` | -3.8 | -13.5 | -22.6 | |
+| `m8-mark` | -4.8 | -16.0 | -24.5 | Three to Two's riff guitars |
+| `strat-crunch` | -4.9 | -13.6 | -21.2 | |
+| `ct-wall-l` | -5.6 | -20.0 | -25.4 | |
+| `m8-obzen-l` | -9.1 | -26.2 | -24.9 | |
+| `m8-emg-l` | -10.5 | -20.9 | -24.3 | Three to Two's walls (with `m8-emg-r`) |
+| `m8-chug-l` | -10.7 | -19.8 | -24.7 | |
+
+All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2 dB) except `ct-crunch-l` (-13.8 dB).
+`rig-mark-chug`, `rig-5150-tight` and `rig-gojira` are names in `chirp presets` that a track cannot take as a patch.
+
+| sound | what it is | built from | where it lives | notes |
+|---|---|---|---|---|
+| the riff rig (chirper-zero, t1 v1) | the album's first riff guitar: a Mark amp, less top than Common Time's | `m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2`, palms written at 0.6, a 380 Hz cut (q 0.8, -4 dB) on the track; the right side `fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13` | Three to Two, tracks `gl`, `gr` | `riffpunch --strokes`, the patch alone without the track's 380 Hz cut: scoop -0.2 (the records -11.3; as it comes +3.4), tight 1.1, rise 23.5 ms, punch 2.2. THE SCOOP IS FAR FROM THE RECORDS': an instrument round's work. |
+
+## Drums
+
+| sound | what it is | built from | where it lives | notes |
+|---|---|---|---|---|
+| the kit on E and B (chirper-zero, t1 v1) | Common Time's kit with the kick on the fifth and the toms on the song's fifths | `ct-kit-common-time kit.k.pitch=B1 kit.t1.pitch=E3 kit.t2.pitch=B2 kit.t3.pitch=A2 kit.ft.pitch=E2 kit.ft2.pitch=B1` | Three to Two | the bass's root is E1 (41 Hz), the kick a fifth over it (62 Hz) |
+| the kit's top, turned down (chirper-zero, t1 v1) | the djent kit made less bright | on the tracks: the kick's 4.5 kHz lift 10 dB -> 5, the cymbals' fader -3 dB, the hat's -2 dB, the snare's 5 kHz lift off | Three to Two | the drums alone in a chorus: 2-8 kHz 0.7 dB under 100 Hz-1 kHz, the records' drum stems 4.8 under; they held 43% of the mix's 2-8 kHz |
+
+## Others
+
+| sound | what it is | built from | where it lives | notes |
+|---|---|---|---|---|
+| `t32-saw` (chirper-zero, t1 v1) | a click that becomes a note: one saw whose pitch follows the track's lane `acc` (semitones) | `layers: [{wave: saw, phase: 0}]`, `pitch.mod: auto.acc x 1`, lp 3500, `play.gate 1` | song-local, Three to Two (tracks `two`, `three`) | 62.35 semitones under E2 it clicks 2.2487 times a second (the quarter note). The first click comes one cycle after the note is written. The pitch lane is NOT clamped at 62 semitones down. |
+| the comma (chirper-zero, t1 v1) | two notes 23.46 cents apart, beating | `ondes` twice, the second note with `bend: 0.2346` | Three to Two (tracks `wolf`, `wolf2`) | E4: the envelope's line at 4.492 Hz, 27 dB deep alone; `fs-lead` and `ebow` did not beat cleanly (2.4 and 1.5 Hz lines) |

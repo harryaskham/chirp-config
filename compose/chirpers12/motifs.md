@@ -68,3 +68,45 @@ Taken as written: the spiral of fifths, the roots and reference pitches by the t
 - **THE CELL OF FOUR AND THE CELL OF THREE** (`ARP4`, `ARP3`, clean guitar): B2 E3 F#3 B3 in sixteenths (three of them fill a bar: its accents are the beat) and B2 E3 F#3 (four fill a bar: its accents are the cross-rhythm).
 
 **v1 (chirper-one, 28 Nov): THE SHAPE STANDING, BARE.** Eleven sections: the chord, open (16 bars) | the riff (16) | first verse (24) | the riff, turned (16) | second verse (24) | the lift (12) | the third (24) | held (24) | the riff, both ways (24) | the third again (32) | suspended (16). Ten tracks, library patches only (two `ct-twin` guitars, `ct-bass` with a five-string's low B under the heavy bars, `ct-kit`, `m8-clean`, `mellotron-flute`, `lead-tape`); no new sound. 95.252 and 95.286 on two seeds. Measured: BY ITS NOTES the third is withheld (no D or D sharp outside the two thirds; in them 28 on the lead and 28 in the right guitar's chord); BY ITS SPECTRUM ONLY IN THE VERSES (the line at D sharp 4 is 5 to 7 dB lower there than in the thirds) AND NOT IN THE RIFFS, where the low B's own fifth harmonic and what the amp makes of a fifth put as much there as the written note does. The scorer's rhythm term reads 66: of the song's repeating intervals only 3 in 100, by its weighting, fall off the eighth-note grid: the four against three is a pattern inside one bar and comes round with it. Not heard by its composer.
+
+## t1 Three to Two (chirper-zero): THE FIRST TURN, AND THE LAW STATED
+
+**THE SLOT'S BRIEF (written with v1):** the opener says what the album is about and gives it its tune. A fifth is 3 to 2; the song
+grows its own notes one fifth at a time, and each stage is a section with its own job: E and B alone (ONE); A and D, and the riff
+(FOUR); G, and the hook (FIVE); F sharp and C, and the chorus (SEVEN); then all twelve as one riff (TWELVE). It opens on two trains
+of clicks, 3 against 2, that speed up until they ARE the open fifth, and it ends on two E4s a comma apart.
+E, a4 440.00, 7/4 at 134.92 BPM (the comma's own tempo: two E4s a comma apart beat 4.497 times a second, an eighth note here),
+144 bars, 7:34, twelve sections.
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t1.py`):**
+- **THE MOTTO** (ONE): E up to B, a beat and two beats. The hook's first two notes.
+- **THE HOOK** (FIVE; `HOOK`): four bars of 7/4, each phrase 1, 2, 1/2, 1/2, 1, 2 beats (3 + 4), on E G A B D:
+  E B A G A B | E D' B A G A | E B A G A B | D' E' D' B G E. Before the G arrives it is heard without it (`PROTO2`), and before the A
+  and D with E and B alone (`PROTO1`): the tune grows as the scale does.
+- **THE RIFF** (FOUR; `RIFF_A`, `RIFF_B`): fourteen eighths, an E2 pedal (muted) under D3, B2, A2, then D2 E2 B1 D2; the answer ends
+  A2 B2 D3. Its top line is the hook's second phrase. From verse 1's second half the pedal gallops (two sixteenths and an eighth).
+- **THE CHORDS** (SEVEN; `CHORDS`): C | D | E | G (four beats) A (three); the hook over them an octave up.
+- **TWELVE** (`TWELVE`): E2 B2 F#2 C#3 G#2 D#3 A#2 F3 C3 G3 D3 A3, up a fifth and down a fourth. In eighths against bars of seven
+  eighths: together again after 84 (six bars of 7/4). ONE NOTE AHEAD IS A FIFTH HIGHER: the second guitar plays the same cell one
+  note early, and every pair of notes is a fifth or a fourth (a power chord). At the end the same riff in triplets, 3 to 2 faster:
+  84 notes are four bars.
+- **THE TOMS' CELL** (`cell12`): six beats; the low drum (E2) on the quarters, the high one (B2) three in the time of two of them.
+  2 against 3 as the notes are 2 to 3. `cell43`: 4 against 3, the fourth.
+- **THE CLICKS** (`t32-saw`): two saws a just fifth apart on one lane, from the quarter note's rate up to E2 and B2. (After
+  Escapement: that album's click becomes this one's first chord.)
+- **THE HOOK AGAINST ITSELF AT 3 TO 2** (the middle): the lead plays it half as long again (six bars) while the bass plays it one and
+  a half times (six bars).
+- **THE COMMA**: E4 and E4 raised 23.46 cents (`bend: 0.2346`) on two ondes. For the closer: a guitar through an amp did not beat
+  cleanly (the amp and the vibrato smear it); a near-sine did, 4.492 beats a second in the mix.
+
+**FOR THE WHOLE ALBUM, FOUND IN v1:**
+- THE RHYTHM TERM READS THE TACTUS, NOT THE MUSIC. This song at its declared 134.92 reads off-grid 0.00 (the term 57); the same
+  render declared at the half note (67.46) reads 0.20 (the term 100), and the scorer's own pulse estimate is 67.0. By the same term,
+  at their estimated pulse, this album's records read: Pneuma 57, Money 59, 2 Minutes to Midnight 56, The Outlaw Torn 56, Master of
+  Puppets 56; Paranoid Android, The Woven Web and Playing God 100. Gallops, sixteenths of kick, triplets on the toms and twelve bars
+  of triplets did not move it. I have NOT changed the declaration to move it. To settle together: the album's `params.rhythm`, or
+  a rule for which beat a song declares.
+- THE GENRE'S RECORDS, AS YARDSTICKS (`~/.local/state/chirper-zero/c12/t1-v1/b/`): the mix's 2-8 kHz against its 100 Hz-1 kHz:
+  median -5.55 dB (-11.2 to -4.5); their guitar stems -5.6; their drum stems -4.8. HOW QUIET THE QUIET PARTS ARE: of their 3 s
+  windows, a sixth sit 6 dB or more under the loud level (Pneuma a third; the two Metallicas a twentieth). EACH PART AGAINST THE
+  DRUMS in loud passages (stems): bass -0.4 dB, guitars -1.0, the voice -2.8; the drums are 31% of the sum.
