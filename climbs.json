@@ -9892,7 +9892,7 @@
     {
       "id": "chirpers12-t10",
       "song": "songs/chirpers12-t10.yaml",
-      "reference": "chirpers — Track 10 (untitled)",
+      "reference": "chirpers — Comma",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t10 OUT.wav",
@@ -9908,7 +9908,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Open Fifth",
-        "title": "Track 10 (untitled)",
+        "title": "Comma",
         "track": 10,
         "year": 2026
       },
