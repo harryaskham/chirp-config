@@ -9649,7 +9649,7 @@
     {
       "id": "chirpers12-t3",
       "song": "songs/chirpers12-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — Five to Three",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t3 OUT.wav",
@@ -9665,7 +9665,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Open Fifth",
-        "title": "Track 3 (untitled)",
+        "title": "Five to Three",
         "track": 3,
         "year": 2026
       },
