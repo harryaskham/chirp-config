@@ -1,0 +1,27 @@
+{
+ "about": "Give or Take's tower bell for ringing the changes (chirper-zero, 28 Nov, v43): the clock's struck bar (gt-chime) less its highest partial, so that nothing of it is above 2 kHz: plain tones at 1 and 2.756 times its note, ringing 1200ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Give or Take v43 (track hunt): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.3ms",
+   "d": "1200ms",
+   "r": "300ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "level": "0dB",
+    "phase": 0.0
+   },
+   {
+    "level": "-9dB",
+    "phase": 0.0,
+    "ratio": 2.756
+   }
+  ]
+ }
+}
