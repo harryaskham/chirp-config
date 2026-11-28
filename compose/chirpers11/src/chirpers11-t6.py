@@ -58,7 +58,10 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t6.yaml'
 #          section keeps four: the song thins out to nothing. Off because with it the scorer no longer counts the
 #          drum's entry as a section (88.3 against 97), and whether the silence is a pause or a hole is not mine to say.
 ON = {'hat': True, 'debts': True, 'till': True, 'denser': False, 'long': True, 'turn': True, 'chord': True, 'wait': True,
-      'leave': True, 'flip': True, 'fill': True, 'smaller': True, 'inside': False, 'roll': True, 'gap': True, 'tumble': True, 'lone': True, 'grow': True, 'owed': True, 'zeno': True, 'meet': True, 'exchange': True, 'rate': True, 'seven': True, 'abroad': True, 'herald': True, 'count': True, 'spell': True, 'bought': True, 'back': True, 'rings': True, 'coin': True, 'through': True, 'let': True, 'bare': True, 'octave': True, 'root': True, 'follow': True, 'comes': True, 'both': True, 'three': True, 'lift': True, 'spun': True, 'lands': True, 'metal': True, 'damped': True, 'flick': True, 'tally': True, 'reckon': True, 'linger': True, 'rounded': True, 'paid': True, 'cannot': True, 'late': True, 'offkey': True, 'closing': True, 'receipt': True, 'clasp': True, 'miss': True, 'snap': True, 'product': True, 'melts': True, 'hands': True, 'term': True, 'settled': True, 'chest': False, 'interest': True, 'largest': True, 'haggled': True, 'opened': True, 'struck': False, 'shares': True, 'walks': True, 'curt': False, 'tied': True}
+      'leave': True, 'flip': True, 'fill': True, 'smaller': True, 'inside': False, 'roll': True, 'gap': True, 'tumble': True, 'lone': True, 'grow': True, 'owed': True, 'zeno': True, 'meet': True, 'exchange': True, 'rate': True, 'seven': True, 'abroad': True, 'herald': True, 'count': True, 'spell': True, 'bought': True, 'back': True, 'rings': True, 'coin': True, 'through': True, 'let': True, 'bare': True, 'octave': True, 'root': True, 'follow': True, 'comes': True, 'both': True, 'three': True, 'lift': True, 'spun': True, 'lands': True, 'metal': True, 'damped': True, 'flick': True, 'tally': True, 'reckon': True, 'linger': True, 'rounded': True, 'paid': True, 'cannot': True, 'late': True, 'offkey': True, 'closing': True, 'receipt': True, 'clasp': True, 'miss': True, 'snap': True, 'product': True, 'melts': True, 'hands': True, 'term': True, 'settled': True, 'chest': False, 'interest': True, 'largest': True, 'haggled': True, 'opened': True, 'struck': False, 'shares': True, 'walks': True, 'curt': False, 'tied': True, 'false': True, 'weighed': True, 'beam': True}
+WEIGH = {'bar': 20, 'odd': 10, 'true': 'Bb7', 'false': 'Ab7', 'places': (1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15), 'gain': '-20dB', 'pan': 0.6, 'ring': 0.08, 'vel': 0.7, 'trims': {(0, 3): 13, (0, 5): 8.5, (0, 6): 7, (0, 10): 1, (2, 3): 12.5, (2, 5): 12.5}, 'odd db': 1,
+         'pans': ((((1, 2, 3, 4), (1, 2, 3, 5)), ((5, 6, 7, 8), (9, 10, 11, 13)), 0, 14), (((9, 10, 11), (1, 2, 3)), ((1, 2, 3), (5, 6, 7)), -1, 14), (((9,), (1,)), ((10,), (3,)), 1, 6)), 'found': (9, 10, 11),
+         'beam': {'patch': 'sc-key', 'gain': '-18dB', 'level': 'G4', 'tips': 'D4', 'vel': 0.8, 'len': 0.2}}   # v31: twelve coins and a false one: the bar (from 0) the row is laid out in; which of the twelve is false; the true coin's note (the spun coin's) and the false one's (a tone under: not a note of the song); the sixteenths of a bar that are not the drum's: one for each coin; fader, how far to a side a pan of the balance is, a coin's ring (s), touch; dB on a coin by (bar of the four, sixteenth) from the first build's reading (the master gives under the seed's first change, 3, 5 and 6 sixteenths after it: coins there came out 3.5 to 8 dB under the rest; the second build's trims, 3.5 and 7.5 dB, delivered 1.4 to 4.7: this master gives back about half of what a coin is turned up there); dB on the false coin (it read 1.1 dB under the true ones: the only difference is to be its note); the three weighings, a bar each: (the coins on the left pan, their sixteenths), (the right pan's), which way the beam goes (-1 left, 0 level, 1 right), the sixteenth it says so on; the sixteenths of the last bar on which the coin that is found is heard alone; the beam: the till's wooden key, low: its fader, the note when it is level and when it tips, touch, beats (first build: -16 dB came out 5 dB over the hat's level; and the second weighing's beam, on sixteenth 10, was 9 dB under the purse's change there)
 # ---- v30 (28 Nov): THE HAGGLE IS IN MONEY, AND IT IS THE TILL'S OWN ARITHMETIC. Three switches (`--without-shares`, `-walks`, `-tied`; all
 # three off is v29 byte for byte), and one written, read and left off (`--with-curt`). v29's two voices closed on the price in semitones (8, 4, 2, 1, a half each side): F sharp, A flat and B are not notes of this song,
 # and nobody haggles in semitones.
@@ -721,6 +724,28 @@ def haggle_where():
     return tuple(sorted(HAGGLE['where'] + ((HAGGLE['tied'],) if ON['tied'] else ()), key=lambda w: next(k for k, sect in enumerate(SECTIONS) if sect[0] == w[0])))
 
 
+def weigh_notes():
+    """v31 FALSE, WEIGHED, BEAM: twelve coins, one of them false, found with a balance in three weighings (three weighings tell 27 cases apart; twelve coins that may each be heavy or light are 24). FALSE: the twelve in a row in bar WEIGH['bar'], one on every sixteenth that is not the drum's; the false one a tone low. WEIGHED: the next three bars, a weighing each: coins on the left pan, coins on the right, then (BEAM) the beam: level in the middle, or down on the side of the heavier pan; and the coin that is found, alone. Returns {track: notes}; the tracks are weigh-l -m -r and beam-l -m -r."""
+    out = {}
+    def coin(side, bar, six, k):
+        db = WEIGH['trims'].get((bar, six), 0) + (WEIGH['odd db'] if k == WEIGH['odd'] else 0)
+        out.setdefault('weigh-' + side, []).append({'at': (WEIGH['bar'] + bar) * 4 + six / 4, 'len': 0.05, 'pitch': WEIGH['false'] if k == WEIGH['odd'] else WEIGH['true'], 'vel': WEIGH['vel'], **({'gain': f'{db:g}dB'} if db else {}), 'expr': {'ring': WEIGH['ring']}})
+    if ON['false']:
+        for k, six in enumerate(WEIGH['places'], 1):
+            coin('m', 0, six, k)
+    if ON['weighed']:
+        for w, ((left, l_six), (right, r_six), tips, says) in enumerate(WEIGH['pans'], 1):
+            for k, six in zip(left, l_six):
+                coin('l', w, six, k)
+            for k, six in zip(right, r_six):
+                coin('r', w, six, k)
+            if ON['beam']:
+                out.setdefault('beam-' + 'lmr'[tips + 1], []).append({'at': (WEIGH['bar'] + w) * 4 + says / 4, 'len': WEIGH['beam']['len'], 'pitch': WEIGH['beam']['tips' if tips else 'level'], 'vel': WEIGH['beam']['vel']})
+        for six in WEIGH['found']:
+            coin('m', len(WEIGH['pans']), six, WEIGH['odd'])
+    return out
+
+
 def haggle_notes():
     """v29 HAGGLED: before a seed the price is haggled: two voices, the one asking over the price and the one bidding under it; pair k of them stands HAGGLE['apart'] / 2^k semitones from it and has BAR / 2^k sixteenths, ending on the seed: the one asking speaks at the pair's start and the one bidding a quarter of the way through. A haggle of fewer sixteenths begins at a later pair. OPENED: the first section's too. STRUCK: both say the price on the seed."""
     ask, bid = [], []
@@ -1068,6 +1093,11 @@ def build():
                     if (n - a * p) % q == 0:
                         b = (n - a * p) // q
                         T.setdefault('reckon-' + ('m' if a and b else 'l' if a else 'r'), []).append({'at': at0 + n / 4, 'len': 0.05, 'pitch': METAL['note'], 'vel': RECKON['vel'], 'gain': f"{RECKON['coin'] * (a + b):g}dB", 'expr': {'ring': RECKON['ring']}})
+    if ON['metal'] and ON['hat'] and (ON['false'] or ON['weighed']):   # v31 FALSE, WEIGHED: twelve coins and a false one; the hat rests in the bars the coins have (they are on its sixteenths)
+        w_bars = ([WEIGH['bar']] if ON['false'] else []) + ([WEIGH['bar'] + w_k for w_k in range(1, len(WEIGH['pans']) + 1)] if ON['weighed'] else [])
+        T['hat'] = [n for n in T['hat'] if int(n['at'] // 4) not in w_bars]
+        for w_key, w_notes in weigh_notes().items():
+            T[w_key] = w_notes
     return T
 
 
@@ -1185,7 +1215,7 @@ def song():
                 coin['synth']['filters'] = COIN['filters']
                 doc['patches'] = {**doc['patches'], COIN['patch']: coin}
             doc['tracks'].append({'name': 'hat-x', 'patch': COIN['patch'] if ON['coin'] else 'sc-hat', 'gain': COIN['gain'] if ON['coin'] else RATE['gain'], 'pan': RATE['pan'], 'notes': T['hat-x']})
-    metal = bool(ON['metal'] and (T.get('spun-l') or T.get('spun-r') or any(T.get('tally-' + x) for x in 'lmr')))   # v19 METAL: the spun coin's own patch (v20: and the counted coin's)
+    metal = bool(ON['metal'] and (T.get('spun-l') or T.get('spun-r') or any(T.get('tally-' + x) for x in 'lmr') or any(T.get('weigh-' + x) for x in 'lmr')))   # v19 METAL: the spun coin's own patch (v20: and the counted coin's)
     if metal:
         doc['patches'] = {**doc['patches'], METAL['patch']: metal_patch()}
     for side, key in enumerate(('spun-l', 'spun-r')):            # v18 SPUN, LANDS: the spun coin's two pallets, closing as the coin's tilt does
@@ -1202,6 +1232,13 @@ def song():
     for key, pan in (('tally-l', -TALLY['pan']), ('tally-m', 0), ('tally-r', TALLY['pan'])):   # v20 TALLY: the first coin alone on the left, the second alone on the right, both in the middle
         if T.get(key):
             doc['tracks'].append({'name': key, 'patch': METAL['patch'], 'gain': TALLY['gain'], 'pan': pan, 'notes': sorted(T[key], key=lambda n: n['at'])})
+    for key, pan in (('weigh-l', -WEIGH['pan']), ('weigh-m', 0), ('weigh-r', WEIGH['pan'])):   # v31 FALSE, WEIGHED: the coins on the balance's two pans and in the middle
+        if T.get(key):
+            doc['tracks'].append({'name': key, 'patch': METAL['patch'], 'gain': WEIGH['gain'], 'pan': pan, 'notes': sorted(T[key], key=lambda n: n['at'])})
+    for key, pan in (('beam-l', -WEIGH['pan']), ('beam-m', 0), ('beam-r', WEIGH['pan'])):   # v31 BEAM: the balance's beam: the till's key, low
+        if T.get(key):
+            doc['patches'] = {**doc['patches'], WEIGH['beam']['patch']: KEY}
+            doc['tracks'].append({'name': key, 'patch': WEIGH['beam']['patch'], 'gain': WEIGH['beam']['gain'], 'pan': pan, 'notes': T[key]})
     for key, pan in (('reckon-l', -RECKON['pan']), ('reckon-m', 0), ('reckon-r', RECKON['pan'])):   # v21 RECKON: the worn coin: the same patch through low-passes on its tracks
         if T.get(key):
             doc['tracks'].append({'name': key, 'patch': METAL['patch'], 'gain': RECKON['gain'], 'pan': pan, 'notes': sorted(T[key], key=lambda n: n['at']), 'fx': [f"lp cutoff={RECKON['lp']}"] * RECKON['walls']})
@@ -1248,7 +1285,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and the coins and stop')
     for k, on in ON.items():
-        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of those that are on: the last three off is v29, the last five v28, the last seven v27, the last nine v26, the last twelve v25, the last fifteen v24, the last eighteen v23, the last twenty-one v22, the last twenty-two v21, the last twenty-four v20, the last twenty-five v19, the last twenty-eight v18, the last thirty v17, the last thirty-four v16, the last thirty-six v15, the last thirty-eight v14, the last thirty-nine v13, the last forty-one v12, the last forty-three v11, the last forty-five v10, the last forty-eight v9, the last fifty-one v8, the last fifty-three v7, the last fifty-five v6, the last fifty-nine v5, the last sixty v4, the last sixty-three v3, the last sixty-seven v2, all seventy v1)")
+        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of those that are on: the last three off is v30, the last six v29, the last eight v28, the last ten v27, the last twelve v26, the last fifteen v25, the last eighteen v24, the last twenty-one v23, the last twenty-four v22, the last twenty-five v21, the last twenty-seven v20, the last twenty-eight v19, the last thirty-one v18, the last thirty-three v17, the last thirty-seven v16, the last thirty-nine v15, the last forty-one v14, the last forty-two v13, the last forty-four v12, the last forty-six v11, the last forty-eight v10, the last fifty-one v9, the last fifty-four v8, the last fifty-six v7, the last fifty-eight v6, the last sixty-two v5, the last sixty-three v4, the last sixty-six v3, the last seventy v2, all seventy-three v1)")
     a = ap.parse_args()
     for k, on in list(ON.items()):
         ON[k] = on != getattr(a, f"{'without' if on else 'with'}_{k}")
@@ -1394,6 +1431,12 @@ if __name__ == '__main__':
                   ("; and on the seed both say the price with it" if ON['struck'] else '') + ("; in fives and sevens every offer is a harmonic of the note the till multiplies (the price three octaves down): 12 and 4 times it, 10 and 6, 9 and 7, 8.5 and 7.5, 8.25 and 7.75, and the price is 8: the bid of seven eighths is the till's seven" if ON['tied'] and ON['shares'] else '') + ("; neither lets the other finish: a word lasts until the other answers (" + ' '.join(f'{min(HAGGLE['len'], 1 / 2 ** h_k) * 60000 / BPM:.0f}' for h_k in range(HAGGLE['steps'])) + f" ms) and is let go in {HAGGLE['let go']} ({HAGGLE['said']}: the seed, stopped)" if ON['curt'] else '') + (f"; they walk to the middle as they close: each pair half as far out as the last ({' '.join(f'{HAGGLE['pan'] / 2 ** h_k:g}' for h_k in range(HAGGLE['steps']))} of the way to a side)" if ON['walks'] else '') + f": {sum(len(h_v) for h_v in haggle_notes())} notes")
         if ON['chest']:
             print(f"    the drum has a chest: a bell on its own track: {TERM['chest']}")
+        if ON['metal'] and ON['hat'] and (ON['false'] or ON['weighed']):
+            w_b = WEIGH['bar'] + 1
+            print("    the purse is checked before it is spent: twelve coins, one of them false: it rings a tone low (" + WEIGH['false'] + " for " + WEIGH['true'] + ": not a note of the song)" +
+                  (f"; bar {w_b}: the twelve in a row, one on every sixteenth that is not the drum's ({' '.join(str(w_s) for w_s in WEIGH['places'])}): the false one is number {WEIGH['odd']}" if ON['false'] else '') +
+                  (f"; bars {w_b + 1}-{w_b + len(WEIGH['pans'])}: a balance finds it in three weighings (three weighings tell 27 cases apart; twelve coins, each heavy or light, are 24): " + '; '.join(f"coins {' '.join(str(w_k) for w_k in w_l[0])} on the left against {' '.join(str(w_k) for w_k in w_r[0])} on the right" + (f": {('the left pan goes down', 'level', 'the right pan goes down')[w_t + 1]}" if ON['beam'] else '') for w_l, w_r, w_t, _ in WEIGH['pans']) + f": it is number {WEIGH['odd']}, and heavy: heard alone, {len(WEIGH['found'])} times" if ON['weighed'] else '') +
+                  ("; the beam is the till's key, low (" + WEIGH['beam']['level'] + " level, " + WEIGH['beam']['tips'] + " on the side that goes down)" if ON['beam'] and ON['weighed'] else '') + f"; the hat rests in those bars: the coins have its sixteenths")
         print(f'{BARS} bars, {BARS * sec:.1f} s; written notes: ' + ', '.join(f'{k} {len(v)}' for k, v in T.items() if v or not k.startswith('long-')))
     else:
         a.out.write_text(dump(song()))
