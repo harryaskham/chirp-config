@@ -40,6 +40,15 @@ gives way the whole band plays the new lydian (the riff states it, the tune on l
 four chords, the band stops two bars from the end and the tune finishes alone over the held root). It measured 5 to
 6 points worse on both seeds than the song without it: one more section like the five before it, where v1's light
 band is the only relief the second half has. The law stands: between modes only the one note changes.
+
+v3 (28 Nov), three switches: one on, two written and shipped off (--without-bus is v2 byte for byte). ON: THE KIT
+ON ITS BUS (the room, the glue and the cut at 340 Hz were in the file and no track had ever gone to them). OFF
+(--with-tight): the guitars' amps let through 150 to 220 Hz: about 1 dB in the heavy sections, and 3.5 points lost
+on one seed. OFF (--with-own): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE: aeolian keeps the
+riff's drums (the kick on the cells of three); in phrygian the tune is over bass and kit alone; locrian has no
+chords, only the root and its flat fifth held: 2 to 3 points worse. Both for the same reason: where the tune takes
+over from the riff the scorer's cut sits on its line (0.12 to 0.17 against 0.15), and anything that touches the
+riff or the tune moves which of the five handovers count.
 """
 import argparse
 import json
@@ -66,12 +75,18 @@ BARS = sum(f[1] for f in FORM)
 SWITCHES = {                                   # v2 on: every change behind a switch (--without-NAME turns one off; --with-NAME turns on one that ships off; all off is v1 byte for byte)
     'land':  "v2, WRITTEN AND SHIPPED OFF (it measured 5 to 6 points worse on both seeds: one more section like the five before it): THE LANDING: when the root gives way the whole band plays the new lydian (the riff states it, then the tune on lead and flute in octaves over the four chords); the band stops two bars from the end and the tune finishes alone over the held root",
     'rest':  "v2: the clean stack rests while the riff states a mode: the riff's cells of three are alone across the bar",
+    'own':   "v3, WRITTEN AND SHIPPED OFF (--with-own: 92.118 / 91.285 where the song without it reads about 94.8: the scorer's cuts where the tune takes over sit on its line and fall differently; with the guitars out for only four bars of phrygian it read 94.977 / 91.309): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE (the notes do not change): in aeolian the kick stays on the cells of three with the ride (the riff's drums go on under the tune); in phrygian the guitars are out for the whole tune: the lead over bass and kit alone, the kick on the cells: the song is at its barest just before it is at its darkest; in locrian there are no chords at all: the guitars hold the root and its flat fifth, the chord that cannot be a power chord, through all four bars, and the kick is on the cells",
+    'tight': "v3, WRITTEN AND SHIPPED OFF (--with-tight: 94.823 / 91.271 where the song without it reads 94.715 / 94.758: it gives the heavy sections about 1 dB at 114 to 213 Hz and makes the riff different enough from the tune that the scorer cuts there on one seed and not the other): the two rhythm guitars' amp low cut from 220 Hz to 150 (fx.1.tight=150, as Round, Flight and Comma have it): the song read 6 to 8 dB short at 114 to 182 Hz",
+    'bus':   "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
     'turns': "v2: at each flat the falling semitone is said by a darker voice (flute, flute, lead, lead, lead, the two guitars, then flute and lead together) and under the stack instead of over it",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('land',)
+SHIPS_OFF = ('land', 'own', 'tight')
 for _k in SHIPS_OFF:
     ON[_k] = False
+V3 = ('own', 'tight', 'bus')                   # this round's switches: all three off is v2 byte for byte
+DROP = 12                                      # phrygian: bars of the tune without the guitars: all of it
+KIT = ('kick', 'snare', 'metal', 'toms')
 LAND = 4                                       # the band the landing has: dorian's (the kit on the bar, the guitars on the riff and the chords)
 SAYS = {1: ('flute',), 2: ('flute',), 3: ('lead',), 4: ('lead',), 5: ('lead',), 6: ('left', 'right'), 7: ('flute', 'lead')}   # who says each flat
 UNDER = {'flute': '-6dB', 'lead': '-8dB', 'left': '-10dB', 'right': '-10dB'}   # and how far down, so the stack is what is heard turning
@@ -150,6 +165,11 @@ def build():
                 r = CHORDS[b % 4]
                 low = 37 + deg(r) - (12 if r else 0)
                 for side in ('left', 'right'):
+                    if ON['own'] and kind == 'mode' and heavy == 6 and b - STATED < DROP:
+                        continue                                   # phrygian: the tune's first bars over bass and kit alone
+                    if ON['own'] and kind == 'mode' and heavy == 7:   # locrian: no chords: the root and its flat fifth, held
+                        note(side, at, 0, 6.7, ','.join(name(x) for x in (37 + deg(0), 37 + deg(4), 49 + deg(0))), 0.92)
+                        continue
                     note(side, at, 0, 6.7, ','.join(name(x) for x in (low, low + deg(r + 4) - deg(r), low + 12)), 0.92)
                 note('bass', at, 0, 3.6, low, 0.9)                 # with the guitars, not under them: the low octave is the riff's
                 note('bass', at, 4, 2.6, low, 0.8)
@@ -188,8 +208,9 @@ def build():
                 for e in ((4,) if heavy != 6 else (2, 5)):
                     note('snare', at, e, 0.5, 's', 0.97)
             if heavy >= 3 and not stated and not end:              # under the tune the kit is back on the bar, half as fast
-                for e in (0, 5) + ((1,) if heavy >= 6 else ()):
-                    note('kick', at, e, 0.5, 'k', 0.95)
+                three = ON['own'] and kind == 'mode' and (heavy in (5, 7) or (heavy == 6 and b - STATED < DROP))   # the kick keeps the three under the tune
+                for e in ([s / 2 for s in cells] if three else (0, 5) + ((1,) if heavy >= 6 else ())):
+                    note('kick', at, e, 0.5, 'k', 0.9 if three else 0.95)
                 note('snare', at, 4, 0.5, 's', 0.97)
                 for s in cells:                                    # and the ride has it under the tune
                     note('metal', at, s / 2, 0.9, 'rd', 0.75)
@@ -206,7 +227,8 @@ def build():
 
 def song():
     T = build()
-    patch = {'left': 'ct-twin fx.2.cone=4 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
+    amp = ' fx.1.tight=150' if ON['tight'] else ''
+    patch = {'left': f'ct-twin fx.2.cone=4{amp} synth.layers.0.mute=expr.pm*0.6', 'right': f'ct-twin fx.2.cone=5{amp} synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
              'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'flute': 0.2, 'lead': 0.1}
     return {
@@ -214,7 +236,7 @@ def song():
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
