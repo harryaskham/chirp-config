@@ -514,6 +514,27 @@ v27 (28 Nov): THE ELEVEN HAS A BIG BROTHER, AND IT IS A BEAT AHEAD. Three switch
   GREETS  where its bar is also a bar of another big brother (bars 139 and 205 the three's, bar 161 the
           five's) it is heard in the hall as their meetings are.
 
+v30 (28 Nov): THE DRUM RUNS DOWN TOO. Three switches (`--without-lags`, `-answered`, `-sinks`; all three
+off is v29 byte for byte). At the end of the first half "the clock begins to run down": the hat and the clap
+leave, the clicks' weak strokes fade, and then the four stops. But the one thing left of the four, the drum,
+kept perfect time to its last stroke: nothing in the song's TIME ran down. Now it does.
+  LAGS        from the first beat of that last supercycle (bar 93) the drum's beats come later and later: each
+              gap is the same share longer than the last, 14 strokes where there were 26, and the share is the
+              one for which the stroke AFTER its last would fall exactly where the four stops: so the chord
+              there is the beat the drum did not reach. The three, the five and the seven keep their time:
+              the four is heard slowing against them.
+  ANSWERED    the drum answered each click that landed on it (a knock every 3, 5 and 7 beats). Its answers
+              go with it: the knock that answered a beat answers the stroke that beat has become, late as
+              it is; the knocks on beats the drum never reaches are not struck. (Without this switch the
+              knocks stay where the beats were. The second build had them rest, all 17: the band they are
+              in, 114 Hz, became the song's worst, 6.4 dB short for 6.0.)
+  SINKS       and its note sinks as it slows, as the note of anything wound by a spring does: from G1 to D1
+              by its last stroke, an octave under the D the bass leads every turn out on; and the knocks
+              that go with it sink as far as their strokes have. (The first build
+              had each stroke 0.6 dB softer instead and no sinking: with 12 strokes fewer and the rest
+              softer the song's lowest band, 38 Hz, read 6.5 dB short for 6.2 and the total 0.07 less. A
+              drum that sinks spends its last strokes in that band.)
+
 v29 (28 Nov): THE PRIME AFTER, AND THE ONE BEAT ON WHICH THE TWO NEW PRIMES MEET. Three switches (`--without-thirteen`,
 `-multiplied`, `-given`; all three off is v28 byte for byte).
   THIRTEEN    page 7 brought the next prime, a voice every 11 beats (v26). The last page brings the one after: a
@@ -576,7 +597,8 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t2.yaml'
 ON = {'place': True, 'near': True, 'door': True, 'memory': True, 'roots': True, 'break': True,
       'rundown': True, 'windup': True, 'through': True, 'seven': True, 'swing': True, 'line': True, 'rest': True, 'wide': True,
       'away': True, 'home': True, 'slow': True, 'push': True, 'low': True,
-      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True}
+      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True, 'lags': True, 'answered': True, 'sinks': True}
+LAGS = {'strokes': 14, 'sinks': 5}   # v30: how many strokes the drum has left in the supercycle before the four stops (it had 26); semitones its note has sunk by its last stroke (SINKS: evenly, stroke by stroke)
 THIRTEEN = {'patch': 'lc-thirteen', 'gain': '-10dB', 'pan': 0.3, 'room': '-12dB', 'page': 7, 'beats': 13, 'note': 'G4', 'ratio': (13, 8), 'vel': 0.9, 'len': 1.0,
             'echo': (-6, -10, -14), 'echo_vel': 0.6, 'echo_len': 0.5, 'trim': {0: 4.3, 26: 0.8, 52: -0.8, 65: 4.3, 78: 1.0}}   # v29: the thirteen: as ELEVEN: its patch, fader, place (the other side), room send; the page it begins on (from 0); its cycle (beats; its echo's is that many sixteenths); the note it is written on and the ratio its bar is tuned by; touch and length of a stroke; dB, touch and length of its three echoes; dB on each stroke by its beat from the page's head, SET FROM A FINISHED BUILD as the eleven's were (at one level the strokes came out -28.2 to -23.5 dBFS from 590 to 690 Hz, the build less v28; the eleven's on this page read -25.3 to -23.4 in its own band)
 MULTIPLIED = {'patch': 'lc-product', 'gain': '-30dB', 'lp': 700, 'note': 'G1', 'of': (11, 13), 'len': 1.0, 'vel': 0.8, 'melt': 0.5, 'hands': 0.3}   # v29 (fader and low-pass from build 1, which had -22 dB and none: its two tones were 9 dB over a stroke of the eleven, and the difference, -19 dBFS, 3 dB over home's own first beat from 85 to 112 Hz; the sum is as strong as the difference and an ear hears 1176 Hz far better than 98: the low-pass keeps it about 12 dB under): the product of the eleven and the thirteen on the beat they meet: its patch, fader and low-pass (Hz; 12 dB an octave over it); the note its two tones are harmonics of, and which; beats it sounds; touch; the share of its length over which the two melt into their difference and sum; how far to each side the two begin
@@ -1326,6 +1348,40 @@ def build():
     return T, marks
 
 
+def note_hz(p):
+    """v30: a note's name in Hz (equal temperament, A4 = 440)."""
+    k = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}[p[0]] + (1 if '#' in p else -1 if 'b' in p[1:] else 0)
+    return 440 * 2 ** ((k + 12 * (int(p[-1]) + 1) - 69) / 12)
+
+
+def lags(doc):
+    """v30 LAGS: the drum runs down in time through the supercycle before the four stops: from its first beat there, LAGS['strokes'] strokes whose gaps grow by one share, the share for which the next stroke would fall where the four stops. ANSWERED: the knock that answered a beat goes with the stroke that beat has become; those on beats the drum never reaches are not struck. SINKS: each stroke's note (and its knock's) LAGS['sinks'] / (strokes - 1) semitones under the last. Returns the song and what to say of it."""
+    supers = HALF // SUPER
+    a, z = (supers - 2) * SUPER, (supers - 1) * SUPER             # sixteenths: the clock begins to run down; the four stops
+    kick = next(t for t in doc['tracks'] if t['name'] == 'kick')
+    old = sorted((q for q in kick['notes'] if a <= round(q['at'] * 4, 4) < z), key=lambda q: q['at'])
+    first, n = round(old[0]['at'] * 4, 4), LAGS['strokes']
+    lo, hi = 1.0001, 2.0
+    for _ in range(60):                                           # the share r for which BEAT * (r^n - 1) / (r - 1) is the way to the stop
+        r = (lo + hi) / 2
+        lo, hi = (r, hi) if BEAT * (r ** n - 1) / (r - 1) < z - first else (lo, r)
+    at = [first + BEAT * (r ** k - 1) / (r - 1) for k in range(n)]
+    sunk = lambda p, k: f"{note_hz(p) * 2 ** (-LAGS['sinks'] * k / (n - 1) / 12):.2f}hz" if ON['sinks'] and k else p
+    new = [{**q, 'at': round(t / 4, 4), 'pitch': sunk(q['pitch'], k)} for k, (q, t) in enumerate(zip(old, at))]
+    kick['notes'] = sorted([q for q in kick['notes'] if not (a <= round(q['at'] * 4, 4) < z)] + new, key=lambda q: q['at'])
+    said = [(f"the drum runs down too: its beats come later and later: {n} strokes where there were {len(old)}, each gap {r:.4f} times the last: " + ' '.join(f'{(y - x) * 60000 / BPM / 4:.0f}' for x, y in zip(at, at[1:])) + f" ms; the stroke after its last would fall where the four stops ({(z - at[-1]) * 60000 / BPM / 4:.0f} ms on); the three, the five and the seven keep their time", int(first))]
+    if ON['answered']:
+        knock = next((t for t in doc['tracks'] if t['name'] == 'knock'), None)
+        if knock:
+            was = [q for q in knock['notes'] if a <= round(q['at'] * 4, 4) < z]
+            went = [{**q, 'at': round(at[k] / 4, 4), 'pitch': sunk(q['pitch'], k)} for q in was for k in [round((q['at'] * 4 - first) / BEAT)] if 0 <= k < n]
+            knock['notes'] = sorted([q for q in knock['notes'] if q not in was] + went, key=lambda q: q['at'])
+            said.append((f"the drum's answers go with it: the knock that answered a beat answers the stroke that beat has become ({len(went)} knocks" + (', sinking as far as their strokes have' if ON['sinks'] else '') + f"); the {len(was) - len(went)} on beats the drum never reaches are not struck", int(first)))
+    if ON['sinks']:
+        said.append((f"and the drum's note sinks as it slows, as a spring-wound thing's does: {old[0]['pitch']} ({note_hz(old[0]['pitch']):.1f} Hz) to {note_hz(old[0]['pitch']) * 2 ** (-LAGS['sinks'] / 12):.1f} Hz by its last stroke ({LAGS['sinks']} semitones, evenly): D1, an octave under the D the bass leads every turn out on", int(first)))
+    return doc, said
+
+
 def song():
     T, marks = build()
     def track(name, patch, gain, pan=0, **more):
@@ -1495,6 +1551,9 @@ def song():
         if after:
             marks += [(f"the big brother keeps the count it began at the half's head: bars {' '.join(str(b) for b in after)}; the eleven, counted from its own page's head, is one beat behind it each time ({(page7 - HALF) // BEAT} beats is {(page7 - HALF) // BEAT // ELEVEN['beats']} elevens and {(page7 - HALF) // BEAT % ELEVEN['beats']} over): the big bar on the bar line, the small one on beat 2", (after[0] - 1) * BAR)]
         marks = sorted(marks, key=lambda m: m[1])
+    if ON['lags']:                                              # v30 LAGS: the drum runs down in time before the four stops; ANSWERED: its knocks go with it; SINKS: its note sinks
+        doc, l_said = lags(doc)
+        marks = sorted(marks + l_said, key=lambda m: m[1])
     return doc, marks
 
 
@@ -1514,7 +1573,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k in ON:
-        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last three off is v28, the last six v27, the last nine v26, the last twelve v25, the last sixteen v24, the last eighteen v23, the last twenty-one v22, the last twenty-three v21, the last twenty-seven v20, the last thirty v19, the last thirty-two v18, the last thirty-four v17, the last thirty-five v16, the last thirty-six v15, the last thirty-eight v14, the last thirty-nine v13, the last forty-one v12, the last forty-three v11, the last forty-five v10, the last forty-eight v9, the last fifty-one v8, the last fifty-three v7, the last fifty-six v6, the last fifty-seven v5, the last sixty v4, the last sixty-five v3, the last seventy-three v2, all seventy-nine v1)")
+        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last three off is v29, the last six v28, the last nine v27, the last twelve v26, the last fifteen v25, the last nineteen v24, the last twenty-one v23, the last twenty-four v22, the last twenty-six v21, the last thirty v20, the last thirty-three v19, the last thirty-five v18, the last thirty-seven v17, the last thirty-eight v16, the last thirty-nine v15, the last forty-one v14, the last forty-two v13, the last forty-four v12, the last forty-six v11, the last forty-eight v10, the last fifty-one v9, the last fifty-four v8, the last fifty-six v7, the last fifty-nine v6, the last sixty v5, the last sixty-three v4, the last sixty-eight v3, the last seventy-six v2, all eighty-two v1)")
     a = ap.parse_args()
     for k in ON:
         ON[k] = not getattr(a, f'without_{k}') if ON[k] else getattr(a, f'with_{k}')
