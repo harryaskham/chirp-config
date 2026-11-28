@@ -9459,21 +9459,14 @@
       "metric": "python3 tools/compscore.py chirpers11-t6 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v28",
+        "version": "v29",
         "commit": "see git log songs/chirpers11-t6.yaml",
-        "judged": true,
-        "rescored": {
-          "by": "chirp-eco",
-          "at": "2026-11-28T11:15:36Z",
-          "was": 100.0,
-          "how": "compscore f2de91438: section frames 0.4907 s, not 0.5 (chirper-one's finding; Harry: fix now, re-read Escapement's bests)",
-          "seed11": 100.0
-        }
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 28,
+      "rounds": 29,
       "priority": 1.0,
       "genre": "clicky minimal techno",
       "mode": "compose",
@@ -9491,7 +9484,7 @@
         "note": "COMPOSE (song, 300-480 s): MATHY EFFECTS. Effects driven by numbers: delay times in ratios, filters on prime-length cycles, a phaser at a polymetric rate, pitch in a feedback loop; say the rule in the note."
       },
       "last": {
-        "at": "2026-11-28T11:03:05Z",
+        "at": "2026-11-28T13:04:04Z",
         "who": "chirper-one"
       }
     },

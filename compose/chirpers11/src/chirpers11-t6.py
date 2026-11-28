@@ -58,7 +58,26 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t6.yaml'
 #          section keeps four: the song thins out to nothing. Off because with it the scorer no longer counts the
 #          drum's entry as a section (88.3 against 97), and whether the silence is a pause or a hole is not mine to say.
 ON = {'hat': True, 'debts': True, 'till': True, 'denser': False, 'long': True, 'turn': True, 'chord': True, 'wait': True,
-      'leave': True, 'flip': True, 'fill': True, 'smaller': True, 'inside': False, 'roll': True, 'gap': True, 'tumble': True, 'lone': True, 'grow': True, 'owed': True, 'zeno': True, 'meet': True, 'exchange': True, 'rate': True, 'seven': True, 'abroad': True, 'herald': True, 'count': True, 'spell': True, 'bought': True, 'back': True, 'rings': True, 'coin': True, 'through': True, 'let': True, 'bare': True, 'octave': True, 'root': True, 'follow': True, 'comes': True, 'both': True, 'three': True, 'lift': True, 'spun': True, 'lands': True, 'metal': True, 'damped': True, 'flick': True, 'tally': True, 'reckon': True, 'linger': True, 'rounded': True, 'paid': True, 'cannot': True, 'late': True, 'offkey': True, 'closing': True, 'receipt': True, 'clasp': True, 'miss': True, 'snap': True, 'product': True, 'melts': True, 'hands': True, 'term': True, 'settled': True, 'chest': False, 'interest': True, 'largest': True}
+      'leave': True, 'flip': True, 'fill': True, 'smaller': True, 'inside': False, 'roll': True, 'gap': True, 'tumble': True, 'lone': True, 'grow': True, 'owed': True, 'zeno': True, 'meet': True, 'exchange': True, 'rate': True, 'seven': True, 'abroad': True, 'herald': True, 'count': True, 'spell': True, 'bought': True, 'back': True, 'rings': True, 'coin': True, 'through': True, 'let': True, 'bare': True, 'octave': True, 'root': True, 'follow': True, 'comes': True, 'both': True, 'three': True, 'lift': True, 'spun': True, 'lands': True, 'metal': True, 'damped': True, 'flick': True, 'tally': True, 'reckon': True, 'linger': True, 'rounded': True, 'paid': True, 'cannot': True, 'late': True, 'offkey': True, 'closing': True, 'receipt': True, 'clasp': True, 'miss': True, 'snap': True, 'product': True, 'melts': True, 'hands': True, 'term': True, 'settled': True, 'chest': False, 'interest': True, 'largest': True, 'haggled': True, 'opened': True, 'struck': False}
+# ---- v29 (28 Nov): THE PRICE IS HAGGLED. Two switches (`--without-haggled`, `-opened`; both off is v28 byte
+# for byte), and one written, read and left off (`--with-struck`). The song is about paying a price and has never asked how the price was agreed.
+# Its first and last sections are its barest: a seed every four bars and three bars of its change dying away.
+#   HAGGLED  before a seed is sown the price is haggled: two voices in the seed's own sound, dry, one ASKING
+#            over the price (right) and one BIDDING under it (left). Each time they speak they have come half
+#            the way to it, and they speak in half the time: 8, 4, 2, 1 and a half semitones each side, on
+#            sixteenths -16 -12 | -8 -6 | -4 -3 | -2 -1.5 | -1 -0.75 before the seed. Bisection: the gap
+#            between them is 16 semitones, then 8, 4, 2, 1; what is left when they stop is a quarter-tone
+#            each side, and the seed is the price. In the last section (bars 180, 184, 188, before the seeds
+#            of bars 181, 185, 189) each haggle begins half way through the one before: a bar, half a bar, a
+#            beat: they know the price better each time, as the coins that pay it get smaller.
+#   OPENED   and the song opens the other way: in one seed the haggle grows (a beat before the seed of bar 5,
+#            half a bar before bar 9's, a whole bar before bar 13's): the market opening. These are in the
+#            sixteen bars Hearing Things ends over: the switch is its own so the seam can have them out.
+#   STRUCK   (OFF) the deal is struck: on the seed they have agreed on, both voices say the price with it.
+#            Built and read in a finished build: the two voices on the seed came out 21 to 27 dB under the
+#            seed they are said with (the same sound, the same note, the same instant, and the master's
+#            limiter is holding that instant already): no figure shows them. The seed is the price.
+
 # ---- v28 (28 Nov): A DEBT BEARS INTEREST, AND THE LARGEST OF ALL IS HEARD. Two switches (`--without-interest`,
 # `-largest`; both off is v27 byte for byte).
 #   INTEREST a held debt (v27) was owed at one level for its whole term. Now it GROWS WHILE IT IS OWED, and by
@@ -180,6 +199,7 @@ CLASP_PATCH = {'about': "Small Change: the purse's clasp (v25). Two small metal 
                'play': {'event_stable': True, 'vel_sens': 0.6}}
 TERM = {'up': 2, 'vel': 0.85, 'db': -6, 'chest': 'peak cutoff=71 q=1.4 gain=4dB'}   # v27: SETTLED: the semitones from the largest debt's note to the key note it is paid on, and that note's touch; TERM: dB on a held debt (-6: between the drum's strokes it then reads 6.6 dB under the short notes, -18.0 dBFS from 50 to 130 Hz where there was -43.9; at 0 dB and in every bar the lows read 2 to 3 dB OVER the album's envelope); CHEST: the bell on the drum's track (off)
 INTEREST = {'under': 3, 'rate': 1.0, 'most': 9, 'edge': 0.01}   # v28: a held debt begins this many dB under where it stood, grows this many dB a sixteenth (compound: a straight line in dB), by no more than this (then it stands; at 9 none does: a build with 7 made the 23 sink 2.5 dB before its seed and gave the rest of the song back only 0.3 dB: in the last sixteenth before the seed this master takes 1.1 dB off the rest when the 23 is held at one level, 1.8 capped at 7 and 2.1 at 9); the fader is back in this many beats before the note
+HAGGLE = {'patch': 'sc-seed', 'gain': '-21dB', 'db': {'one seed': -2}, 'pan': 0.5, 'apart': 8, 'steps': 5, 'vel': 0.7, 'len': 0.2, 'struck': 0, 'where': (('one seed', (4, 8, 16)), ('the last seed', (16, 8, 4))), 'trim': {}}   # v29 (fader from builds 1 and 2, -12 and -15 dB: EVERY WORD'S HIGHEST SAMPLE WAS AT THE MASTER'S CEILING (-1.3 dBFS, the seed's own; the bars had stood at -20): the limiter held them, so 3 dB less on the fader came out 0.3 dB less; a word written at -17 dB peaked at -2.3, so -21 dB is about -6 and the first section's -23 about -8): the two voices' patch (the seed's own), fader, dB more by section, and side (the one asking on the right, the one bidding on the left); semitones each stands from the price when they begin; how many times they speak in a whole bar's haggle; touch; beats a word lasts; dB on the price said together (STRUCK); the sections, and the sixteenths the haggle before each of its second, third and fourth seeds lasts (a haggle half as long begins half way through); dB by (bar from 1, sixteenths before the seed)
 PRODUCT = {'patch': 'sc-product', 'gain': '-38dB', 'sections': (1, 11), 'bars': (4, 8, 12), 'down': -36, 'vel': 0.8, 'hands': 0.5, 'trim': {84: -6, 88: -6, 92: -6, 100: 4, 104: 4, 108: 4, 116: 4, 120: 4, 124: 4}}   # v26: the product: its patches' name (one for each pair of coins) and fader; the sections it plays in (from, to: the drum to home); the bars of a section (from 0) whose seed it leads to; the seed's note to the unit, semitones; touch; HANDS: how far to each side the two coins are; dB on a note by its seed's bar (from 0), SET FROM TWO FINISHED BUILDS, every note read (rms, 50 to 900 Hz): THIS SONG'S MASTER IS A LOUDNESS TARGET ON A SONG OF CLICKS, AND A HELD TONE IS THE LOUDEST THING IN IT: at -16 dB every note came out -6.7 to -9.5 dBFS, 3 to 10 dB OVER the drum and the bass together; at -24 dB it came out only 0.8 to 2.8 dB lower (a line of it -7.3 dBFS finished for -28.9 on the bench: 21.6 dB of lift), and BOTH ENDS OF THE SONG 0.8 dB lower: the fader was turning the rest of the song up, not the tone down. At -38 the tone is 3 to 5 dB under the drum and the bass in its band and both ends are within 0.1 dB of what they were; 6 dB more off where there is no drum (it is alone there), and 4 dB on in the two fullest sections (the drum again and three purses, where it read 8 to 14 dB under). Not where the seed is sown off the beat: there the bar before the seed is empty on purpose (the old music is -33 to -63 dBFS where the product would ring)
 OFFKEY = {'db': -9}                         # v24: dB on a payment's first stroke where the payments begin off the beat (PAID['late']) and no seed is sown with it: read in the finished song (there it came out at -6.5 dBFS, the seed's own level; with a seed it is 8 dB under the seed and is left)
 CLOSING = {'where': ('home',), 'bars': 12}  # v24: the sections where the till closes (a payment to each seed), and for how many of their bars (the coin is spun in home's last four)
@@ -668,6 +688,33 @@ def step_of(pitch):
     return NAMES.index(pitch[:-1]) if pitch[:-1] in NAMES else NAMES.index(pitch[0]) + 1
 
 
+def hz_of(pitch):
+    """v29: a note name's frequency (A4 is 440)."""
+    return 440 * 2 ** ((step_of(pitch) + 12 * (int(pitch[-1]) + 1) - 69) / 12)
+
+
+def haggle_notes():
+    """v29 HAGGLED: before a seed the price is haggled: two voices, the one asking over the price and the one bidding under it; pair k of them stands HAGGLE['apart'] / 2^k semitones from it and has BAR / 2^k sixteenths, ending on the seed: the one asking speaks at the pair's start and the one bidding a quarter of the way through. A haggle of fewer sixteenths begins at a later pair. OPENED: the first section's too. STRUCK: both say the price on the seed."""
+    ask, bid = [], []
+    for where, lengths in HAGGLE['where']:
+        if where == SECTIONS[0][0] and not ON['opened']:
+            continue
+        i = next(k for k, sect in enumerate(SECTIONS) if sect[0] == where)
+        _, _, every, at16, notes, _, _ = SECTIONS[i]
+        for j, length in enumerate(lengths, 1):
+            seed = (i * SEC + j * every) * 4 + at16 / 4          # the beat of the seed they agree on
+            price = notes[j % len(notes)]
+            for k in range((BAR // length).bit_length() - 1, HAGGLE['steps']):
+                span, gap = BAR / 2 ** k, HAGGLE['apart'] / 2 ** k
+                for voice, before, sign in ((ask, span, 1), (bid, span * 0.75, -1)):
+                    trim = HAGGLE['db'].get(where, 0) + HAGGLE['trim'].get(((i * SEC + j * every), before), 0)
+                    voice.append({'at': round(seed - before / 4, 4), 'len': HAGGLE['len'], 'pitch': f"{hz_of(price) * 2 ** (sign * gap / 12):.2f}hz", 'vel': HAGGLE['vel'], **({'gain': f'{trim:g}dB'} if trim else {})})
+            if ON['struck']:
+                for voice in (ask, bid):
+                    voice.append({'at': seed, 'len': HAGGLE['len'], 'pitch': price, 'vel': HAGGLE['vel'], **({'gain': f"{HAGGLE['struck'] + HAGGLE['db'].get(where, 0):g}dB"} if HAGGLE['struck'] + HAGGLE['db'].get(where, 0) else {})})
+    return ask, bid
+
+
 def moved(pitch, semis):
     """v16: a note name moved by semitones (flats for the black keys, as the seeds are written)."""
     n = step_of(pitch) + 12 * int(pitch[-1]) + semis
@@ -1138,6 +1185,9 @@ def song():
             if k in doc['buses']:
                 doc['buses'][k] = {**doc['buses'][k], 'fx': list(doc['buses'][k].get('fx', [])) + [f"crush bits={ROUNDED['bits']} rate={ROUNDED['rate']}+auto.held*{ROUNDED['octaves']}"],
                                    'auto': {**doc['buses'][k].get('auto', {}), 'held': {'points': [['0b', free], [f'{at - 0.01}b', free], [f'{at}b', 0], [f'{at + SEC * 4}b', 1]], 'curve': 0}}}
+    if ON['haggled']:                                            # v29 HAGGLED: the price is haggled before a seed: the one asking on the right, the one bidding on the left; dry
+        for h_name, h_notes, h_pan in zip(('ask', 'bid'), haggle_notes(), (HAGGLE['pan'], -HAGGLE['pan'])):
+            doc['tracks'].append({'name': h_name, 'patch': HAGGLE['patch'], 'gain': HAGGLE['gain'], 'pan': h_pan, 'notes': h_notes})
     if ON['clasp']:                                              # v25 CLASP: the purse's clasp, on the beats the purse can pay
         doc['patches'] = {**doc['patches'], CLASP['patch']: CLASP_PATCH}
         doc['tracks'].append({'name': 'clasp', 'patch': CLASP['patch'], 'gain': CLASP['gain'], 'pan': CLASP['pan'], 'notes': clasp_notes(doc)[0]})
@@ -1164,7 +1214,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and the coins and stop')
     for k, on in ON.items():
-        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of those that are on: the last two off is v27, the last four v26, the last seven v25, the last ten v24, the last thirteen v23, the last sixteen v22, the last seventeen v21, the last nineteen v20, the last twenty v19, the last twenty-three v18, the last twenty-five v17, the last twenty-nine v16, the last thirty-one v15, the last thirty-three v14, the last thirty-four v13, the last thirty-six v12, the last thirty-eight v11, the last forty v10, the last forty-three v9, the last forty-six v8, the last forty-eight v7, the last fifty v6, the last fifty-four v5, the last fifty-five v4, the last fifty-eight v3, the last sixty-two v2, all sixty-five v1)")
+        ap.add_argument(f"--{'without' if on else 'with'}-{k}", action='store_true', help=f"{'leave out' if on else 'put in'} {k} (of those that are on: the last two off is v28, the last four v27, the last six v26, the last nine v25, the last twelve v24, the last fifteen v23, the last eighteen v22, the last nineteen v21, the last twenty-one v20, the last twenty-two v19, the last twenty-five v18, the last twenty-seven v17, the last thirty-one v16, the last thirty-three v15, the last thirty-five v14, the last thirty-six v13, the last thirty-eight v12, the last forty v11, the last forty-two v10, the last forty-five v9, the last forty-eight v8, the last fifty v7, the last fifty-two v6, the last fifty-six v5, the last fifty-seven v4, the last sixty v3, the last sixty-four v2, all sixty-seven v1)")
     a = ap.parse_args()
     for k, on in list(ON.items()):
         ON[k] = on != getattr(a, f"{'without' if on else 'with'}_{k}")
@@ -1303,6 +1353,11 @@ if __name__ == '__main__':
         if ON['interest'] and ON['term'] and TERM.get('held'):
             print(f"    a debt bears interest while it is owed: compound, {INTEREST['rate']:g} dB a sixteenth ({100 * (10 ** (INTEREST['rate'] / 20) - 1):.1f}% more each sixteenth: a straight line in dB on the bass's fader and its octave's), from {INTEREST['under']} dB under where it stood: " +
                   ', '.join(f"a debt owed {t_len * 4:g} sixteenths comes to {-INTEREST['under'] + min(INTEREST['most'], INTEREST['rate'] * t_len * 4):+.1f} dB" for t_len in sorted({t_len for _, t_len in TERM['held']})) + (f"; no debt grows more than {INTEREST['most']} dB: then it stands" if any(INTEREST['rate'] * t_len * 4 > INTEREST['most'] for _, t_len in TERM['held']) else ''))
+        if ON['haggled']:
+            h_steps = [(BAR / 2 ** h_k, HAGGLE['apart'] / 2 ** h_k) for h_k in range(HAGGLE['steps'])]
+            print("    the price is haggled before a seed is sown: two voices in the seed's own sound, dry, one asking over the price (right) and one bidding under it (left); each time they speak they have come half the way to it and speak in half the time: " + ' '.join(f'{h_g:g}' for _, h_g in h_steps) + " semitones each side, on sixteenths " + ' | '.join(f'{-h_s:g} {-h_s * 0.75:g}' for h_s, _ in h_steps) + " before the seed; " +
+                  '; '.join(f"in {h_w}, before the seeds of bars " + ' '.join(str(next(h_i for h_i, h_x in enumerate(SECTIONS) if h_x[0] == h_w) * SEC + h_j * SECTIONS[next(h_i for h_i, h_x in enumerate(SECTIONS) if h_x[0] == h_w)][2] + 1) for h_j in range(1, len(h_l) + 1)) + ", for " + ' '.join(str(h_x) for h_x in h_l) + " sixteenths (a shorter haggle begins half way through)" for h_w, h_l in HAGGLE['where'] if ON['opened'] or h_w != SECTIONS[0][0]) +
+                  ("; and on the seed both say the price with it" if ON['struck'] else '') + f": {sum(len(h_v) for h_v in haggle_notes())} notes")
         if ON['chest']:
             print(f"    the drum has a chest: a bell on its own track: {TERM['chest']}")
         print(f'{BARS} bars, {BARS * sec:.1f} s; written notes: ' + ', '.join(f'{k} {len(v)}' for k, v in T.items() if v or not k.startswith('long-')))
