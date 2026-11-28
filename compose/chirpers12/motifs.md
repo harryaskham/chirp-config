@@ -379,3 +379,43 @@ chorus 8 | middle 12 | solo 8 | pivot 4 | chorus 8 | end 8. 92.017 / 91.166. Rea
   limiter: 2.0 dB of 2.5; half a unit of the figure (the kit's trim in the same step) moved every quiet passage 2.1 dB and the loud sections 0.0 to 0.5.
   (4) `ct-bass` does not pass a note's own gain; its track's lane does. (5) The records' drum stems as a curve (`dcurve.py`): this
   kit 5.00 from their median; the kick at E2 instead of C2 7.02.
+
+## t9 Seven to Four (chirper-zero): THE ROOT THAT IS NOT THERE: WHY THE OPEN FIFTH IS HEAVY
+
+**THE SLOT'S BRIEF (written with v1):** C is the row's ninth note. The album's first rule was the open fifth; this song says
+why it is heavy: two notes 2 to 3 make a wave that repeats at the rate of 1, an octave under the lower note, and nobody plays it.
+The five ratios my songs are named for (3:2, 5:3, 5:4, 7:5, 7:4) are the intervals of ONE chord, the harmonics 3 4 5 6 7 of a
+note. EVERY PITCH IS WRITTEN IN Hz as a whole harmonic of its bar's fundamental, and the fundamentals are a chain of pure fifths:
+F 22 Hz (the song behind), C 16.5 (C4 = 264.0 Hz at a4 443.99), G 24.75 (the closer's first key), D 18.5625 (the last chorus). A
+harmonic's odd part is 1, 3, 5, 7 or 9: each bar has the root, its ninth, its pure third, its fifth and ITS SEVENTH HARMONIC (31
+cents under a tempered seventh). THE BAR IS 7/4, 28 SIXTEENTHS: seven fours against four sevens; riff and verse are counted in
+four, the chorus in seven (a pulse of 60 against 105). 105 BPM, a bar 4.0 s, 100 bars, 6:40, sixteen sections. THE ALBUM'S HOOK IS
+STATED BY NOBODY: its first phrase is the six roots of six triads of sines, and no part plays a root.
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t9.py`):**
+- **THE HARMONIC** (`FUND`, `KEY`, `note(track, at, ln, hs, vel)`): a note is a harmonic number of its bar's fundamental and is
+  written as `"<Hz>hz"`; a Hz pitch is the note's own (probed: five of them at once on one track read to 0.01 Hz), where a bend
+  is the track's. `LADDER` is the harmonics allowed, in order.
+- **THE OPENING** (`opening`): sines 264; +396; +330; +462 and 198: the wave's rate 264, 132, 66, 66. A note added ABOVE the
+  lowest takes the root down an octave.
+- **THE WEIGHT** (`fifths`): the two riff guitars alone on 132 and 198 Hz for two bars: the amplifier makes the 66 between them.
+- **THE RIFF** (`riff`, `CELL` = 6 7 8 9): a chug on the fourth harmonic under one note of the cell a seven, up one bar and down
+  the next; every fourth bar ends on the cell in sixteenths. The verse has its first stroke alone and the clean guitar walking
+  the cell in pairs.
+- **THE CHORUS** (`chords`, `stroke`, `TUNE` = `T1`-`T4`, `T4B`, `melody`): the guitars hold 4:6:8, the strings 8:10:12:14 (the
+  chord 4:5:6:7); on C, C, F, G. The tune, as harmonics of each bar's fundamental: 40 48 56 48 | 64 56 48 40 | 40 48 40 36 |
+  32 40 48. The last chorus is the same a pure fifth up (G, G, C, D).
+- **THE HOOK NOBODY PLAYS** (`TRIADS`, the section `phrase`): roots 66 99 88 77 88 99 Hz (C G F E flat F G: the E flat is F's
+  seventh harmonic); each triad is harmonics 3 4 5 or 2 3 4 of its root, so the three lines go 330 396 440 385 352 396,
+  264 297 352 308 264 297 and 198 198 264 231 176 198 Hz: none moves as the hook moves.
+- **THE SERIES ON THE BEATS** (`glass`): harmonics 8 10 12 14 16 18 20 on the seven beats, against the sines' four sevens.
+- **THE END**: the sines leave one at a time on G (396 495 594 693 297; then 396 495 594; 396 594; 396) over the bass's low G.
+
+**v1 (chirper-zero, 28 Nov): 99.966 and 99.976 on two seeds.** Read from the render on both: the opening's four rates 264.00,
+132.00, 66.00, 66.00 a second with nothing within 112 dB at 55 to 77 Hz; the six triads' rates 66, 99, 88, 77, 88, 99 to 0.01
+with nothing within 106 dB at the roots; the guitars' fifth puts 16.7 dB into 60 to 72 Hz. By the notes: 4666 pitches, 0 that
+are not whole harmonics; the hook's shape in 0 lines; this song's tune whole 3 times; seven fours and four sevens in 86 bars of
+100. THE PLUCKED STRINGS SOUND SHARP (found here: see sounds.md): each plucked part is written lower so that it sounds its
+harmonic, and the lead's fourteen notes read within 4.7 cents. Seams: begins on C4 alone at -20.8 dBFS; ends on G (a 396 Hz sine
+over the bass's low G) at -22.4. Not good: 400 Hz 6.4 over (the sines' 396 where they are nearly alone); two level builds spent
+uncounted; the verses' quietness is lanes; the loudness figure -10.4.
