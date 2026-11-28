@@ -266,6 +266,22 @@ Hammond, a second lead, and the singing guitar. 95.950 and 98.263 on two seeds. 
   with a compressor after it (24, 24, 23). Three builds; the third was for a level mistake, not for a failed floor as I had set.
   Scripts and the stop conditions: `~/.local/state/chirper-zero/c12/t5-v1/`.
 
+**v2 of Five to Four (chirper-zero, 28 Nov): THE GUITARS SET AGAINST THE RECORDS' GUITARS.** An instrument round; the notes are v1's
+but for the bass's first two bars. A YARDSTICK FOR THE ALBUM'S GUITARS (`curve.py`, in the round's archive): the eight records'
+guitar stems, their loud windows, as third-octaves from 100 Hz to 5 kHz with each record's own mean taken off. The median: a rise
+at 126-200 Hz (+1.0 to +3.5 dB), a level middle (400 Hz-1.3 kHz within -1.3 to +1.1), a rise at 2-3.2 kHz (+2.1 to +3.8), -6.2 at
+5 kHz; the records stand 2.4 to 5.6 dB (rms) from it. Measured:
+- **OURS:** v1's four guitars 5.12 from the median (100-250 Hz 6 to 9 dB short; 500 Hz-1.3 kHz 4 to 7 over); v2's 1.79, the band
+  furthest out 2.5 kHz, 3.5 short. The amps' own knobs came 15 to 26% nearer on the bench; an equaliser after each amp is what
+  the song has (`RIGEQ`, `WALLEQ` in the generator).
+- **THE SPECTRUM TERM** 90.8 and 90.5 to 95.6 and 95.5. The band furthest from the genre's envelope is 547 Hz, 7.6 dB over, and it
+  is the singing guitar alone: without that track the furthest is 9.2 kHz, 6.5 short (the term 99.2). The kit is all of this mix
+  above 6 kHz, and its bus above 9 kHz went from -2 to +2 dB.
+- **THE OPENING:** the low G sharp's entry 20.3 dB under full scale (v1: 15.7); the sung passages 17.1 to 18.3.
+- **THE TWO SEEDS:** 98.325 and 91.375 (v1: 95.950 and 98.263): seed 0 up 2.4, seed 11 down 6.9, the mean 2.3 down; all of it
+  recurrence at the end of its band (0.732 to 0.712; 0.707 to 0.810) on the same notes. Kept for the guitars' curve, the spectrum
+  term on both seeds and the opening's level. Scripts and stop conditions: `~/.local/state/chirper-zero/c12/t5-v2/`.
+
 ## t10 Comma (chirper-one): THE CLOSER: THE LAST THREE FIFTHS, AND HOME A COMMA HIGH
 
 **THE SLOT'S BRIEF (written with v1):** the plan's last row. Nine songs have stood a fifth on from one another, E B F# C# G# D# A# F C. THE CLOSER WALKS THE LAST THREE, G, D AND A, AND COMES HOME TO E: 23.46 cents above the E the album began on. THE SONG'S LAW: EACH FIFTH NEARER HOME, THE HOOK IS MORE ITSELF: the album's hook (FIVE) in G in bars of FOUR (1 1 1/2 1/2 1/2 1/2); in D in FIVE (1 1 1/2 1/2 1 1: Round's); in A in SIX (1 2 1/2 1/2 1 1); and in E in SEVEN (1 2 1/2 1/2 1 2), as chirper-zero first wrote it, in its first key. Each key is said (a clean guitar, the hook once), then the riff, then sung, and each is sung the way an earlier song turned it: G plainly; D as a round, a bar late (Round); in A the bass has it first (Five to Three); in E everyone has it. a4 444.49 Hz (the table), and every note in D, A and E carries its own bend: 1.955, 3.91, 5.865 cents. 96 BPM, 692 beats, 7:13.

@@ -49,6 +49,14 @@ harmonic sung before was still the strongest line. Why is not found. What mended
 there were two, and less of the hall. In the published render: 23 or 24 of 24 in every statement, both seeds.
 The first C, written pure, reads 260.75 Hz in the render; 5 x G sharp 1 is 260.74.
 Build 3 is build 2 with the singing guitar 14 dB down where the low G sharp comes in (bars 5 to 8).
+
+v2 (28 Nov): AN INSTRUMENT ROUND: THE GUITARS SET AGAINST THE RECORDS' GUITARS. The yardstick: the eight records'
+guitar stems as a curve of third-octaves, 100 Hz to 5 kHz (a rise at 126-200 Hz, a level middle, a rise at 2-3.2
+kHz). v1's four guitars stood 5.12 dB (rms) from its median: short below 250 Hz, over from 500 Hz to 1.3 kHz. The
+amps' own knobs did not reach it; an equaliser on each guitar after its amp did (`RIGEQ`, `WALLEQ`): 1.79 in the
+song. The walls' faders went up by the 4.8 dB that took out. The kit's bus above 9 kHz from -2 to +2 dB (the kit
+is all of this mix above 6 kHz). And the opening: the bass waits for the kick (bar 7), the song's level is down
+by bar 7 and the singing guitar's own lane follows. `v1-switches` in the round's archive write v1 byte for byte.
 """
 import json
 import math
@@ -332,7 +340,7 @@ def compose():
             for e in FIVES: note("cr", bar(b + i) + e * S16, S16 * 4.5, 72, 0.42 + (0.1 if e == 0 else 0), PURE3)
     hold(b + 4, 4, 10, vel=0.6)                                              # the tenth harmonic: the C, two octaves up
     for i in range(4, 12):
-        note("bass", bar(b + i), BAR * 0.99, 32, 0.5 + 0.02 * (i - 4))
+        if V < 3 or i >= 6: note("bass", bar(b + i), BAR * 0.99, 32, 0.5 + 0.02 * (i - 4))        # v2: the bass waits for the kick, two bars on
         if i >= 6:
             for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.55 + 0.04 * (i - 6))
     sing("inside", b + 8, HOOK)
@@ -404,19 +412,24 @@ def compose():
 
 
 KIT = "ct-kit-common-time kit.k.pitch=C2 kit.t1.pitch=G#3 kit.t2.pitch=D#3 kit.t3.pitch=C3 kit.ft.pitch=G#2 kit.ft2.pitch=D#2"
-RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
+RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2" + os.environ.get("C12T5_RIGSTR", "")
+RIGEQ = json.loads(os.environ.get("C12T5_RIGEQ", '["peak cutoff=160 q=0.7 gain=7dB", "peak cutoff=250 q=2 gain=5dB", "peak cutoff=450 q=0.8 gain=-6dB", "peak cutoff=800 q=1 gain=-3dB", "peak cutoff=4500 q=0.8 gain=-5dB"]'))   # on each riff guitar (v1: ["peak cutoff=380 q=0.8 gain=-4dB"])
+WALLSTR = os.environ.get("C12T5_WALLSTR", "")                           # the walls' amp, as overrides of the patch
+WALLEQ = json.loads(os.environ.get("C12T5_WALLEQ", '["peak cutoff=850 q=0.6 gain=-12dB", "peak cutoff=160 q=0.7 gain=9dB", "peak cutoff=3000 q=1 gain=5dB", "peak cutoff=520 q=2 gain=-4dB", "highshelf cutoff=6000 gain=-2dB"]'))   # on each wall (v1: [])
 G = {k: v for k, v in (x.split("=") for x in os.environ.get(
-    "C12T5_GAINS", "gl=-6 gr=-6 wl=-7 wr=-7 sl=8.5 sr=8.5 bass=-2 kick=6 snare=11.75 cym=-6 toms=8 hat=12 ride=6 lead=-7 lead2=-10 cl=2 cr=2 mel=-14 org=-17").split())}
+    "C12T5_GAINS", "gl=-5.7 gr=-5.7 wl=-2.2 wr=-2.2 sl=8.5 sr=8.5 bass=-2 kick=6 snare=11.75 cym=-6 toms=8 hat=12 ride=6 lead=-7 lead2=-10 cl=2 cr=2 mel=-14 org=-17").split())}
 SINGFX = json.loads(os.environ.get("C12T5_SINGFX", "[[30.0, 24], [30.0, 12]]"))      # the singing filter's stages: (q, dB of peak), in series
 SINGERS = os.environ.get("C12T5_SINGERS", "sl").split(",")              # the singing guitar (build 1 had two: sl,sr)
 SINGPOST = json.loads(os.environ.get("C12T5_SINGPOST", '[{"type": "compressor", "threshold": "-30dB", "ratio": 8.0, "attack": "3ms", "release": "60ms"}]'))               # effects after the singing filter
 SINGHALL = os.environ.get("C12T5_SINGHALL", "-16dB")
 CYMSHELF = os.environ.get("C12T5_CYMSHELF", "0")                        # the cymbals', hat's and ride's shelf at 9 kHz, dB (build 1: -2)
 SLEV = os.environ.get("C12T5_SLEV", "1") == "1"                         # the singing guitar's own level lane (build 3)
-V = int(os.environ.get("C12T5_V", "2"))                                 # the notes of build 1 or of build 2
+DRUMSHELF = os.environ.get("C12T5_DRUMSHELF", "2")                      # the kit's bus above 9 kHz, dB (v1: -2): the kit is all of the mix above 6 kHz
+SLEVPTS = json.loads(os.environ.get("C12T5_SLEVPTS", "[[0,-14],[4,-14],[6,-1.5],[8,0]]"))   # (bar, dB); v1: [[0,-14],[4,-14],[8,0]]
+V = int(os.environ.get("C12T5_V", "3"))                                 # the notes of build 1 or of build 2
 SINGSTR = os.environ.get("C12T5_SINGSTR", "")                           # the singing guitars' string, as overrides of the patch
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
-DYN = json.loads(os.environ.get("C12T5_DYN", "[[0,3],[4,3],[8,-8],[8.01,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))
+DYN = json.loads(os.environ.get("C12T5_DYN", "[[0,3],[4,3],[6,-8],[8,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))
 
 
 def song():
@@ -425,7 +438,7 @@ def song():
     singer = [{"type": "filter", "kind": "peak", "q": q, "gain": f"{g}dB", "cutoff": {"value": round(F0 * 8, 3), "mod": [{"src": "auto.tune", "amount": 1}]}} for q, g in SINGFX] + SINGPOST
 
     if SLEV:                    # the low G sharp comes in UNDER the C: the singing guitar 14 dB down at bar 5, at its own level by bar 9
-        lane["lev"] = {"points": [["0b", -14], [f"{bar(4):g}b", -14], [f"{bar(8):g}b", 0]], "curve": 0}
+        lane["lev"] = {"points": [[f"{bar(b):g}b", v] for b, v in SLEVPTS], "curve": 0}
 
     def t(name, patch, pan=None, out=None, fx=None, sends=None, auto=None):
         d = {"name": name, "patch": patch, "gain": f"{G[name]}dB"}
@@ -437,12 +450,13 @@ def song():
         if sends: d["sends"] = sends
         d["notes"] = sorted(T.get(name, []), key=lambda n: n["at"])
         return d
-    geq = {"type": "eq", "bands": ["peak cutoff=380 q=0.8 gain=-4dB"]}
+    geq = {"type": "eq", "bands": RIGEQ}
+    weq = [{"type": "eq", "bands": WALLEQ}] if WALLEQ else None
     tracks = [
         t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
         t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
-        t("wl", "m8-emg-l", pan=-0.7, out="gtrs"),
-        t("wr", "m8-emg-r", pan=0.7, out="gtrs"),
+        t("wl", "m8-emg-l" + WALLSTR, pan=-0.7, out="gtrs", fx=weq),
+        t("wr", "m8-emg-r" + WALLSTR, pan=0.7, out="gtrs", fx=weq),
         t("sl", "m8-emg-l" + SINGSTR, pan=(-0.35 if len(SINGERS) > 1 else 0.0), fx=singer, sends={"hall": SINGHALL}, auto=lane),
     ] + ([t("sr", "m8-emg-r" + SINGSTR, pan=0.35, fx=singer, sends={"hall": SINGHALL}, auto=lane)] if "sr" in SINGERS else []) + [
         t("bass", "ct-bass synth.layers.1.level=-18dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}]),
@@ -472,7 +486,7 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=9000 gain=-2dB", "lp cutoff=14250 q=0.8"]}]},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", f"highshelf cutoff=9000 gain={DRUMSHELF}dB", "lp cutoff=14250 q=0.8"]}]},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=14250 q=0.8"]}]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
             "gtrs": {"fx": [{"type": "eq", "bands": json.loads(os.environ.get("C12T5_GEQ", '["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]'))}]},
