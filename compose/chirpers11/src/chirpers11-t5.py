@@ -453,6 +453,20 @@ is not. In bars 41 to 48: a hiss, a plain tone, a chirp and a ratchet. The first
 slowly, a beat each. Then the wheel: 180 ms a sound, eight turns; then eight more with the tone
 and the chirp in each other's places; and the last bar says the second order slowly. A turn is
 a beat and a half, so the wheel goes round against the bar.
+
+v41 (28 Nov): STRUCK TWICE, A CLICK HAS A NOTE (C11T5_TWICE=0 takes it out: v40). Repetition
+pitch (Huygens 1693; Thurlow and Small 1955 for pairs of clicks): a click and the same click
+again a few milliseconds later have the note whose one turn is the gap between them. In bars
+17 to 24: 128 pairs of one small click on the four thirty-seconds between the sixteenths; the
+second follows the first by one turn of A3 C4 E4 A4, then A4 E4 C4 A3, twice. (This paragraph
+was left out when v41 went out; added with v42.)
+
+v42 (28 Nov): AFTER A LOUD ONE, THE SAME PIP IS SOFTER (C11T5_DIM=0 takes it out: v41).
+Induced loudness reduction: a tone that follows a stronger tone of the same pitch is heard
+softer, by several dB. In bars 67 to 72 a small low pip on the second sixteenth of every beat:
+a bar of them alone; four bars in which every other one is 10 dB louder, so that each small
+one follows a loud one by a beat; a bar of them alone again. The small pips are all the same.
+It answers v13 (of two alike, the second sounds louder).
 """
 import json
 import math
@@ -774,6 +788,21 @@ def para_tones(p):
         level = -20 * math.log10(math.e) * math.log2(f / PARA_MID) ** 2 / (2 * PARA_WIDE ** 2)
         if level >= PARA_FLOOR:
             out.append((PARA_APART ** k, f, level))
+    return out
+
+
+def dim_row():
+    """The first bar (from 0) of the row in which a pip is softer after a loud one, or None."""
+    sec = next((x for x in SECS if x[0] == DIM_IN[0]), None)
+    return sec[1] + ROW * DIM_IN[1] if DIM and sec is not None and DIM_IN[1] * ROW < sec[2] else None
+
+
+def dim_pips():
+    """(kind, beat of the row) for every pip: 'small' or 'loud'. In the middle bars the pips on beats 0 and 2 are loud."""
+    out = []
+    for j in range(sum(DIM_BARS)):
+        for q in range(BEATS):
+            out.append(("loud" if DIM_BARS[0] <= j < DIM_BARS[0] + DIM_BARS[1] and q % 2 == 0 else "small", (DIM_FROM + j) * BEATS + q + DIM_PLACE))
     return out
 
 
@@ -1460,6 +1489,17 @@ TWICE_DECAY = "2ms"                                    # shorter than the shorte
 TWICE_ONCE = os.environ.get("C11T5_TWICE_ONCE", "0") == "1"   # the bench's: the first click alone
 TWICE_TRIM = {0.125: 2.5, 0.375: -4.0, 0.625: 2.0, 0.875: -2.0}   # dB a pair is turned, by its place in the beat: what the master takes there, read with a PROBE before the first build (one held plain tone put into v40 across the row, less v40: -2.5, +4.0, -2.0 and +2.0 dB about its middle at these four places; -6 on the beat and the half beat)
 TWICE_GAIN = os.environ.get("C11T5_TWICE_GAIN", "-22.9dB")   # a pair that is not turned (the two faders are this plus the highest turn; the loudness goes as the square of the velocity). THE BENCH (the two tracks alone at -20 dB): a pair's first 10 ms -40.0 dBFS from 900 to 5100 Hz, one click -43.4; the gap kept to 0.55 of a sample. The probe's lift at the master's middle is 15.9 dB
+DIM = os.environ.get("C11T5_DIM", "1") != "0" and TWICE   # v42: AFTER A LOUD ONE, THE SAME PIP IS SOFTER (induced loudness reduction: a tone that follows a stronger tone of the same pitch is heard softer, by several dB and up to about ten; J. Acoust. Soc. Am. 122, EL74). The small pips are all the same
+DIM_IN = ("never arrives", 3)                          # the section and its row (from 0): bars 65 to 72
+DIM_FROM = 2                                           # bars into the row the part begins: the two lines cross in the row's first two bars. READ FIRST (v41, seed 0): in the pip's band the old music at the second sixteenth of every beat of bars 67 to 72 is -50 to -67 dBFS
+DIM_BARS = (1, 4, 1)                                   # bars: the small pips alone; every other one loud; the small pips alone again
+DIM_NOTE = "E4"                                        # under 440 Hz: nothing new from 440 to 700
+DIM_LEN = 0.15                                         # beats a pip is held (72 ms), and 20 ms to go
+DIM_PLACE = 0.25                                       # of every beat: its second sixteenth
+DIM_UP = 10.0                                          # dB the loud one is over the small one
+DIM_TURN = {0: 3.3, 1: -0.6, 2: 1.1, 3: -0.7, 4: -0.9, 5: 3.6, 6: 0.2, 7: -0.7, 8: 2, 9: 0.9, 10: -1, 11: 3.1, 12: 0.6, 13: -1, 14: -1.2, 15: -0.8}   # dB a small pip is turned, by its number (from 0): the other way from what the master does in the 72 ms from its own instant, to the tenth of a dB, so that they are the same in the song (a PROBE before the first build: one held plain tone put into v41 across the row, less v41: -2.6 to +4.1 dB about its middle at the 16 small pips). THE FIRST BUILD, turned by the probe alone, had four of them (numbers 0, 5, 11 and 12, turned up 4.6, 5.4, 4.6 and 1.8 dB) 1.2 to 1.8 dB high on both seeds; these are the probe's turns less what that build read of each pip about the middle
+DIM_TURN_LOUD = {0: 3.6, 1: -0.7, 2: 0.1, 3: -1.1, 4: -0.7, 5: -0.8, 6: -1.3, 7: -0.5}   # the same for the loud ones, about the small pips' middle
+DIM_GAIN = os.environ.get("C11T5_DIM_GAIN", "-36.5dB")   # a small pip that is not turned; the faders are this (and DIM_UP for the loud ones) plus the highest turn. THE BENCH (the two alone at -20 and -10 dB): every small pip -29.02 dBFS in its band, the loud ones 10.00 dB over, both 329.75 Hz. The probe's lift in this row is 14.7 dB
 PARA = os.environ.get("C11T5_PARA", "1") != "0" and OCT    # v19: an octave up is a semitone down (Risset's paradox)
 PARA_IN = ("round the click", 0, 8)                       # the section, and the bars of it: its first row (the row before the answer's bells is left bare)
 PARA_APART = 2.1                                          # from each tone of the bell to the next: a little more than an octave (1284.5 cents)
@@ -2104,6 +2144,15 @@ def song():
             doc["tracks"].append({"name": "twice-b", "patch": "ht-twice", "gain": t_gain, "pan": 0.0, "notes": [{"at": round(t + g, 6), "len": 0.02, "pitch": TWICE_NOTE, "vel": t_vel(t)} for t, p, f, g in tp_]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v41 a click is struck twice (bars {twice_row() + 1} to {twice_row() + ROW}): {len(tp_)} pairs of one small click, the second after the first by one turn of the tune's notes an octave down ({min(g for t, p, f, g in tp_) * 60000 / BPM:.2f} to {max(g for t, p, f, g in tp_) * 60000 / BPM:.2f} ms): one click has no note, two have the gap's. Generated by")
         assert "From v41" in doc["about"]
+    if dim_row() is not None:
+        dm_ = dim_pips(); dm0 = dim_row() * BEATS; dm_s = [t for k, t in dm_ if k == "small"]; dm_l = [t for k, t in dm_ if k == "loud"]; dm_top = max(list(DIM_TURN.values()) + [0.0]); dm_topl = max(list(DIM_TURN_LOUD.values()) + [0.0])
+        assert len(dm_s) == 16 and len(dm_l) == 8 and DIM_FROM + sum(DIM_BARS) <= ROW and all(t + 1 in dm_s for t in dm_l) and all(abs(t % 1 - DIM_PLACE) < 1e-9 for k, t in dm_)
+        PATCHES["ht-dim"] = {"about": f"Hearing Things' pip for the loud one and the small one after it (chirper-zero, 28 Nov, v42): one plain tone, held and let go in 20 ms. Its loudness goes as the square of the velocity.",
+                             "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "5ms", "d": "10ms", "s": 1, "r": "20ms"}}}
+        doc["tracks"].append({"name": "dim-pip", "patch": "ht-dim", "gain": f"{float(DIM_GAIN[:-2]) + dm_top:g}dB", "pan": 0.0, "notes": [{"at": round(dm0 + t, 6), "len": DIM_LEN, "pitch": DIM_NOTE, "vel": round(10 ** ((DIM_TURN.get(i, 0.0) - dm_top) / 40), 5)} for i, t in enumerate(dm_s)]})
+        doc["tracks"].append({"name": "dim-loud", "patch": "ht-dim", "gain": f"{float(DIM_GAIN[:-2]) + DIM_UP + dm_topl:g}dB", "pan": 0.0, "notes": [{"at": round(dm0 + t, 6), "len": DIM_LEN, "pitch": DIM_NOTE, "vel": round(10 ** ((DIM_TURN_LOUD.get(i, 0.0) - dm_topl) / 40), 5)} for i, t in enumerate(dm_l)]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v42 the same pip is softer after a loud one (bars {dim_row() + DIM_FROM + 1} to {dim_row() + DIM_FROM + sum(DIM_BARS)}): {len(dm_s)} small pips all the same on the second sixteenth of a beat, and in the middle four bars {len(dm_l)} that are {DIM_UP:g} dB louder a beat before a small one. Generated by")
+        assert "From v42" in doc["about"]
     return doc
 
 
@@ -2120,6 +2169,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T5_SHOW"):
+        if dim_row() is not None:
+            dm_ = dim_pips(); dm_t = (dim_row() + DIM_FROM) * BEATS * 60 / BPM; dm_b = 60 / BPM * 1000
+            print(f"after a loud one, the same pip is softer ({DIM_GAIN}; the loud ones {DIM_UP:g} dB over), bars {dim_row() + DIM_FROM + 1}-{dim_row() + DIM_FROM + sum(DIM_BARS)} ({int(dm_t) // 60}:{dm_t % 60:04.1f}): a plain pip ({DIM_NOTE}, {hz(DIM_NOTE):.1f} Hz, {DIM_LEN * dm_b:.0f} ms and 20 to go) on beat {DIM_PLACE:g} of every beat ; bar {dim_row() + DIM_FROM + 1}: {BEATS * DIM_BARS[0]} small ones ; bars {dim_row() + DIM_FROM + DIM_BARS[0] + 1}-{dim_row() + DIM_FROM + DIM_BARS[0] + DIM_BARS[1]}: a loud one on beats 0 and 2, a small one on beats 1 and 3, {dm_b:.0f} ms after it ; bar {dim_row() + DIM_FROM + sum(DIM_BARS)}: {BEATS * DIM_BARS[2]} small ones ; {sum(1 for k, t in dm_ if k == 'small')} small, {sum(1 for k, t in dm_ if k == 'loud')} loud ; the small ones are all the same" + (" ; turned so in the song's master (dB, by number): " + " ".join(f"{k}:{v:+g}" for k, v in sorted(DIM_TURN.items())) + " ; the loud ones: " + " ".join(f"{k}:{v:+g}" for k, v in sorted(DIM_TURN_LOUD.items())) if DIM_TURN else ""))
         if wheel_row() is not None:
             wi_ = wheel_items(); w_sec = wheel_row() * BEATS * 60 / BPM; w_ms = 15000 / BPM; w_nm = lambda o: " ".join(WHEEL_SOUNDS[i] for i in WHEEL_ORDER[o]); w_top = max(wheel_db(sn, fa, pl) for sn, t, ln, fa, o, pl in wi_)
             w_pl = {sn: sorted({(o, pl) for s2, t, ln, fa, o, pl in wi_ if fa and s2 == sn}) for sn in range(len(WHEEL_SOUNDS))}
