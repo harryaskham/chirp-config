@@ -12,7 +12,7 @@ fifth below the last one lowered (the fourth, the seventh, the third, the sixth,
 flats the root is at the top of the stack and the scale is the darkest there is; in it THE FIFTH ITSELF IS FLAT: the
 power chord cannot be played. There is one note left to lower: the root. Lower it, and every note of the first scale
 has gone down a semitone: it is LYDIAN AGAIN, the brightest, a semitone below where it began. Seven flats are one
-step of the spiral: the song falls for six minutes and lands in the light.
+step of the spiral: the song falls for six and a half minutes and lands in the light.
 
 THE SONG'S LAW: ONE NOTE AT A TIME. Seven sections, one for each mode, brightest to darkest; nothing changes between
 them in the stack, the riff, the tune or the chords under it but the one note. At every flat THE BAND STOPS AND THE
@@ -31,6 +31,15 @@ are the scale once; fourteen cells are three bars. It is on a bar line again onl
 C sharp is the root (a fifth on from the third song's F sharp) and the reference pitch is 441.49 Hz (the plan's
 table). v1 (28 Nov) is the shape standing, every part by arithmetic from FORM. From v2 every change is behind a
 switch.
+
+v2 (28 Nov), three switches (SWITCHES): two on, one written and shipped off (--without-rest --without-turns is v1
+byte for byte). ON: THE STACK RESTS while the riff states a mode, so the riff's cells of three are alone across the
+bar. ON: AT EACH FLAT the falling semitone is said by a darker voice (flute, flute, lead, lead, lead, the two
+guitars, then flute and lead) and from under the stack, not over it. OFF (--with-land): THE LANDING: when the root
+gives way the whole band plays the new lydian (the riff states it, the tune on lead and flute in octaves over the
+four chords, the band stops two bars from the end and the tune finishes alone over the held root). It measured 5 to
+6 points worse on both seeds than the song without it: one more section like the five before it, where v1's light
+band is the only relief the second half has. The law stands: between modes only the one note changes.
 """
 import argparse
 import json
@@ -54,6 +63,18 @@ STATED = 8                                     # bars at the head of each mode i
 CHORDS = (0, 5, 3, 4)                          # under the tune: the chords on the first, sixth, fourth and fifth degrees, a bar each
 FORM = [('the stack', 16, 0, 'open')] + [(MODES[m], 24, m, 'mode') for m in range(7)] + [('the root gives way', 24, 7, 'coda')]
 BARS = sum(f[1] for f in FORM)
+SWITCHES = {                                   # v2 on: every change behind a switch (--without-NAME turns one off; --with-NAME turns on one that ships off; all off is v1 byte for byte)
+    'land':  "v2, WRITTEN AND SHIPPED OFF (it measured 5 to 6 points worse on both seeds: one more section like the five before it): THE LANDING: when the root gives way the whole band plays the new lydian (the riff states it, then the tune on lead and flute in octaves over the four chords); the band stops two bars from the end and the tune finishes alone over the held root",
+    'rest':  "v2: the clean stack rests while the riff states a mode: the riff's cells of three are alone across the bar",
+    'turns': "v2: at each flat the falling semitone is said by a darker voice (flute, flute, lead, lead, lead, the two guitars, then flute and lead together) and under the stack instead of over it",
+}
+ON = dict.fromkeys(SWITCHES, True)
+SHIPS_OFF = ('land',)
+for _k in SHIPS_OFF:
+    ON[_k] = False
+LAND = 4                                       # the band the landing has: dorian's (the kit on the bar, the guitars on the riff and the chords)
+SAYS = {1: ('flute',), 2: ('flute',), 3: ('lead',), 4: ('lead',), 5: ('lead',), 6: ('left', 'right'), 7: ('flute', 'lead')}   # who says each flat
+UNDER = {'flute': '-6dB', 'lead': '-8dB', 'left': '-10dB', 'right': '-10dB'}   # and how far down, so the stack is what is heard turning
 NAMES = 'C C# D D# E F F# G G# A A# B'.split()
 GAIN = {'left': '-2dB', 'right': '-2dB', 'bass': '0dB', 'kick': '1dB', 'snare': '2dB', 'metal': '2dB', 'toms': '0dB', 'clean': '-6dB', 'flute': '-8dB', 'lead': '-5dB'}
 
@@ -78,7 +99,7 @@ def build():
     for title, bars, m, kind in FORM:
         iv = scale(m)
         deg = lambda d: iv[d % 7] + 12 * (d // 7)                  # a degree of this mode, over the root, going on up
-        heavy = m + 1 if kind == 'mode' else 0                     # 1 lydian ... 7 locrian; 0 in the opening and the coda
+        heavy = m + 1 if kind == 'mode' else LAND if kind == 'coda' and ON['land'] else 0   # 1 lydian ... 7 locrian; 0 in the opening (and in v1's coda)
         turn = TURN if m else 0                                    # bars at the head of every mode but the first: the flat itself
         was = scale(m - 1) if m else iv
         for b in range(bars):
@@ -87,13 +108,16 @@ def build():
                 # ---- THE TURN: the band stops; the stack alone, twice as it was and twice with its one note lowered; the flute says the note
                 for k, d in enumerate(STACK):
                     note('clean', at, k, 1.6, ROOT + (was if b < turn // 2 else iv)[d] + (12 if d in UP else 0), 0.8 if k == 0 else 0.62)
-                if b in (0, turn // 2):
+                if b in (0, turn // 2) and ON['turns']:
+                    for tr in SAYS[m]:
+                        note(tr, at, 0, 13.4, (49 if tr in ('left', 'right') else 61) + (was if b == 0 else iv)[ORDER[m - 1]], 0.8, gain=UNDER[tr])
+                elif b in (0, turn // 2):
                     note('flute', at, 0, 13.4, 61 + (was if b == 0 else iv)[ORDER[m - 1]], 0.8)
                 continue
             b -= turn
             stated = b < STATED                                    # then the riff states the mode, and the tune is sung in it
             # ---- the stack: the scale as fifths from the root, an eighth each: one bar
-            if not end:
+            if not end and not (ON['rest'] and heavy >= 3 and stated):
                 for k, d in enumerate(STACK):
                     note('clean', at, k, 1.6, ROOT + iv[d] + (12 if d in UP else 0), (0.8 if k == 0 else 0.62) - (0.1 if heavy >= 5 else 0))
             elif b == bars - turn - 2:
@@ -102,6 +126,8 @@ def build():
             if kind != 'open' and not stated:
                 for d, up, e, length in TUNE[b % 4]:
                     note('flute' if heavy <= 2 else 'lead', at, e, length - 0.2, 61 + iv[d] + 12 * up, 0.85)
+                    if kind == 'coda' and heavy:                   # the landing: the flute has it too, an octave over the lead
+                        note('flute', at, e, length - 0.2, 73 + iv[d] + 12 * up, 0.8)
             # ---- the riff: cells of three sixteenths across the bar of fourteen
             if heavy >= 3 and stated:
                 for s in range(14):
@@ -120,7 +146,7 @@ def build():
                         else:
                             note(side, at, s / 2, 0.45, 37 + iv[0], 0.8, expr={'pm': 0.85})
             # ---- under the tune: the same four chords by degree (one, six, four, five), each a root and the note a fifth up THE SCALE: the flats change them
-            if heavy >= 3 and not stated:
+            if heavy >= 3 and not stated and not end:
                 r = CHORDS[b % 4]
                 low = 37 + deg(r) - (12 if r else 0)
                 for side in ('left', 'right'):
@@ -130,17 +156,20 @@ def build():
             # ---- the bass while the band is light
             if (kind == 'open' and b >= 8) or end:
                 note('bass', at, 0, 6.8, 37 + iv[0], 0.75)
-            elif heavy in (1, 2) or kind == 'coda':
+            elif heavy in (1, 2) or (kind == 'coda' and not heavy):
                 note('bass', at, 0, 3.6, 37 + iv[0], 0.8)
                 note('bass', at, 4, 2.6, 37 + iv[4], 0.72)             # the fifth of the scale: flat in the coda's own way only when the scale's is
             # ---- the kit
-            if kind == 'mode' and b in (0, STATED):
+            if (kind == 'mode' or heavy) and b in (0, STATED):
                 note('metal', at, 0, 5, 'c', 0.85)
+            if kind == 'coda' and heavy and b == bars - turn - 2:  # the landing: the band's last stroke; the tune goes on alone
+                note('metal', at, 0, 6, 'c', 0.8)
+                note('kick', at, 0, 0.5, 'k', 0.95)
             cells = [s for s in range(14) if (b * 14 + s) % 3 == 0]   # THE THREE, counted from the head of each part of the form: one thread through the song
             if kind == 'open' and b >= 8:
                 for s in cells:
                     note('metal', at, s / 2, 0.5, 'h', 0.45)
-            if (heavy in (1, 2) or kind == 'coda') and not end:
+            if (heavy in (1, 2) or (kind == 'coda' and not heavy)) and not end:
                 note('kick', at, 0, 0.5, 'k', 0.85)
                 if heavy == 2:
                     note('kick', at, 4, 0.5, 'k', 0.8)
@@ -158,7 +187,7 @@ def build():
             if heavy >= 5 and stated:
                 for e in ((4,) if heavy != 6 else (2, 5)):
                     note('snare', at, e, 0.5, 's', 0.97)
-            if heavy >= 3 and not stated:                          # under the tune the kit is back on the bar, half as fast
+            if heavy >= 3 and not stated and not end:              # under the tune the kit is back on the bar, half as fast
                 for e in (0, 5) + ((1,) if heavy >= 6 else ()):
                     note('kick', at, e, 0.5, 'k', 0.95)
                 note('snare', at, 4, 0.5, 's', 0.97)
@@ -168,7 +197,7 @@ def build():
                     note('metal', at, 0, 3, 'x', 0.7)
                 if b % 4 == 0 and b != STATED:
                     note('metal', at, 0, 5, 'c', 0.75)
-            if heavy >= 2 and b in (STATED - 1, bars - turn - 1):         # a fill into the tune, and into the next flat
+            if heavy >= 2 and not end and b in (STATED - 1, bars - turn - 1) + ((bars - turn - 3,) if kind == 'coda' else ()):   # a fill into the tune, and into the next flat (or the stop)
                 for e, piece in ((4, 't1'), (5, 't2'), (6, 'ft')):
                     note('toms', at, e, 0.6, piece, 0.85)
         bar0 += bars
@@ -181,7 +210,7 @@ def song():
              'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'flute': 0.2, 'lead': 0.1}
     return {
-        'about': "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v1: the shape standing.",
+        'about': "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v1: the shape standing." if not any(ON.values()) else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, in the light band it began with. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2." if not ON['land'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, and the whole band lands in it. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2.",
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
@@ -198,7 +227,14 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
+    for k, text in SWITCHES.items():
+        if k in SHIPS_OFF:
+            ap.add_argument(f'--with-{k}', action='store_true', help='on (ships off): ' + text)
+        else:
+            ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
+    for k in SWITCHES:
+        ON[k] = getattr(a, f'with_{k}') if k in SHIPS_OFF else not getattr(a, f'without_{k}')
     if a.form:
         length, first = BAR / 2 * 60 / BPM, 0
         for n, (title, bars, m, kind) in enumerate(FORM, 1):
