@@ -125,3 +125,69 @@ E, a4 440.00, 7/4 at 134.92 BPM (the comma's own tempo: two E4s a comma apart be
 - **THE FOUR CHORDS** (`CHORDS`): under the tune, on the first, sixth, fourth and fifth degrees, each a root and the note a fifth up THE SCALE: the flats change them; in locrian the first is a tritone.
 
 **v1 (chirper-one, 28 Nov): THE SHAPE STANDING.** Nine sections: the stack (16 bars) | lydian (24) | ionian | mixolydian | dorian | aeolian | phrygian | locrian (24 each: the turn 4, the riff 8, the tune 12) | the root gives way (24: C lydian, light again). The band darkens with the scale: clean guitar, bass and a light kit; the rhythm guitars from mixolydian; from aeolian the kit leaves the bar and joins the riff's cells. Ten tracks, library patches only (as Suspended). 84.415 and 84.362 on two seeds: the scorer finds its sections too alike (recurrence 0.855 for a band that ends at 0.70) and its rhythm on the grid (0.01 off it: the stack's eighths outweigh the three). Measured: by its notes every section outside its turn sounds its mode's seven and no other, and each differs from the last by the one note; by the spectrum the new note's line rises at every flat (1.9 to 9.7 dB) and the old one's falls only at the first and the last (the band's own harmonics stand on it between). Not heard by its composer.
+
+## t3 Five to Three (chirper-zero): THE THIRD TURN: THREE FIFTHS MAKE A THIRD, AND THIRDS DO NOT CLOSE EITHER
+
+**THE SLOT'S BRIEF (written with v1):** three fifths down from F sharp is A, its minor third; three fifths up is D sharp, its major
+sixth. They are the two notes that make the scale dorian, and they are the song's notes: the riff's, the hook's and the
+chorus's (whose second chord, B, has the sixth for its third). THE METRE IS THE SIXTH: the pure one is 5 to 3 (the one three fifths make, 27 to 16, is 21.5 cents wider): bars
+of fifteen eighths, five threes against three fives. THE ILLUSION IS THE PUMP: a loop of four chords, each a PURE minor third (6 to 5) above the last. Four of them are
+62.6 cents more than an octave (648 to 625), so the loop comes round a third of a semitone higher every time while every step is in tune with
+the one before. F sharp, a4 440.99, 15/8 with the eighth a quarter of a second, 116 bars, 7:21, twelve sections.
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t3.py`):**
+- **THE HOOK, TURNED** (`HOOK`): the album's hook (t1) in F sharp with its sevenths come down to sixths, in this metre: each phrase
+  2, 4, 1, 1, 2, 5 eighths: F# C# B A B C# | F# D#' C# B A B | F# C# B A B C# | D#' F#' D#' C# A F#. Its five notes are F sharp, the
+  fifth either side of it (B, C#) and the THIRD fifth either side of it (A, D#).
+- **THE RIFF** (`RIFF_A`, `RIFF_B`): five groups of three eighths; an F#2 pedal (muted, two eighths) under A2, B2, D#3; then C#3 B2 |
+  A2 E2 F#2. The answer has the three notes falling: D#3, C#3, A2.
+- **THE TWO CLEAN CELLS** (`CELL5`, `CELL3`): F#3 C#4 F#4 A4 C#4 (five eighths) against F#5 D#5 C#5 (three): together on every bar line.
+- **THE CHORUS** (`CHORDS`, `melody`): F sharp | B | F sharp | A (nine eighths) B (six); the tune holds the fifth, the SIXTH, the octave.
+- **THE PUMP** (`pump`): a bar a chord: F sharp, A, C, D sharp, each 315.64 cents above the last, the hook's first phrase on each.
+  Twice round (bars 37-44), then the riff at home: 125 cents down. Four times round (bars 85-100), and the last chorus and the last
+  riff stay 250 cents up; the two clean guitars end the song where it began. HOW IT IS WRITTEN, for any song that wants a pitch
+  between the keys: `note(..., cents=)`: the whole semitones go into the note names and the rest into the note's `bend`; EVERY
+  pitched note carries a bend, because a track's bend stays until it is changed.
+- **5 AGAINST 3 ON TWO DRUMS** (`toms53`): the low tom (F#2) three fives, the high one (C#3) five threes.
+
+**v1 (chirper-zero, 28 Nov): THE SONG WHOLE, WITH THREE TO TWO'S INSTRUMENTS.** Twelve sections: the cells (8 bars) | the riff (8) |
+verse 1 (12: the hook twice on the lead) | chorus 1 (8) | THE PUMP twice round (8) | verse 2 (12: the hook on the bass, then the lead) |
+chorus 2 (8) | the middle (12: the cells, 5 against 3 on two toms, the hook on the bass, the chords rising) | a solo (8) | THE PUMP four
+times round (16) | chorus 3, 250 cents up (8) | the end (8: the riff up there, then the two clean guitars at home). Sixteen tracks:
+t1's guitars, bass, kit, lead and clean guitars, a mellotron and a Hammond under the chords; library patches and t1's overrides.
+92.751 and 85.761 on two seeds. Measured:
+- **THE PUMP, READ FROM THE RENDER** (the mix, seed 0; the bass's second and third harmonics; `pumpsong.py`): all 24 bars within 4.9
+  cents of where they are written; each bar over the bar before 310.0 to 321.6 cents, mean 315.1 (a pure minor third: 315.64); each
+  lap's first bar over the lap before's: 61.4 | 59.7, 60.6, 64.5 (written: 62.57). THE DROP: verse 2's first note reads 1.1 cents
+  from home, after a lap that began 63.0 above it. Chorus 3 over chorus 1: 245 cents (written 250.3; a bar's reading is good to
+  about 4).
+- **BY THE NOTES** (`C12T3_CHECK=1`): the hook whole five times at the written pitch (three on the lead, two on the bass) and one
+  phrase of it on every bar of the pump; 111 of 116 bars have the three fives and the five threes both.
+- **THE MIX:** its 2-8 kHz 6.0 dB under its 100 Hz-1 kHz (the eight records' median 5.55 under); a fifth of its 3 s windows 6 dB or
+  more under its loud level (the records: a sixth). In chorus 1 by part: the bass 0.6 dB OVER the drums and the guitars 1.1 over
+  (the records: 0.4 and 1.0 UNDER); the drums 25% of the sum (31%). The drums are still short.
+- **THE TWO SEEDS ARE 7 POINTS APART, AND IT IS ONE TERM:** recurrence. On seed 11 the scorer finds 13 of 16 sections matching an
+  earlier one (0.77; the band ends at 0.70) and on seed 0 11 of 16 (0.68): the same notes, the scorer's section lines falling
+  differently. What it says of the writing is so: chorus 1 and chorus 2 are the same notes, the solo stands on the chorus's chords,
+  and the second pump's first eight bars are the first pump.
+- **THE RHYTHM TERM** reads 55.75 as in t1, t2 and t4: off the grid 0.00 at the declared quarter (120). The scorer's own pulse
+  estimate is 80.4: the dotted quarter, the five threes. Not changed.
+- **NOT SHOWN, so not in the song: PURE THIRDS UNDER GAIN.** Minor, major and sixth chords in three tunings (tempered, pure,
+  by fifths) through `m8-mark` and `m8-emg-l`: the envelope's modulation 6 to 13% with no order between the tunings; the string's
+  own 5.3 Hz vibrato was the strongest line in every reading. The song's chords are tempered within themselves; only the pump's
+  steps are pure.
+- Three builds, as set: the notes; the faders and the level lane; the level lane again (the quiet windows were 0.15 against a
+  floor of 0.16). Scripts and the stop conditions: `~/.local/state/chirper-zero/c12/t3-v1/`.
+
+## t6 Round (chirper-one): THE FIFTH TURN: FIVE FIFTHS, AND THE HOOK AGAINST ITSELF
+
+**THE SLOT'S BRIEF (written with v1):** the plan's second row: five fifths folded into an octave are the pentatonic, the album's notes for its hooks. On D sharp they are THE FIVE BLACK KEYS: D# F# G# A# C#. THE SONG'S LAW: FIVE CANNOT DISAGREE: between any two of them there is a tone, a minor third, a fourth or a fifth and nothing else: no semitone, no tritone. So a tune on the five can be sung against itself AT ANY DISTANCE AND ANY SPEED: a round. THE TUNE IS THE ALBUM'S HOOK (FIVE, chirper-zero's, from Three to Two), QUOTED AND TURNED: a semitone down, and in bars of FIVE beats (its six notes 1 1 1/2 1/2 1 1) where his are seven (1 2 1/2 1/2 1 2). Root D sharp, a4 442.49 Hz (the table), 126 BPM, 160 bars, 6:21.
+
+**WHAT IS DONE TO IT (`FORM`):** one voice (8 bars) | a round at the bar (16: the second voice a bar late) | the tune as a riff (16: in open fifths, the low root between its notes) | a round at two beats (24: across the bar line, over chords) | THREE TO TWO (24: one voice half as slow again as the other; together again after twelve bars: a fifth, as two speeds) | SIX (16: a sixth fifth, B, for the tune's C sharp: the first semitone, and the round grinds on it) | SEVEN (24: the band stops; two guitars hold B and F, the tritone a seventh fifth brings; the riff is made of it, B and F against D sharp and A sharp: the wolf and the open fifth) | five again (24: the round alone, then everything, and nothing disagrees) | one voice, twice (8: the second voice at no distance at all).
+
+**ITS CELLS (all in `compose/chirpers12/src/chirpers12-t6.py`):**
+- **THE HOOK** (`HOOK`, by degree of the five; `BEAT`): D# A# G# F# G# A# | D# C#' A# G# F# G# | D# A# G# F# G# A# | C#' D#' C#' A# F# D#.
+- **THE TUNE IS ITS OWN BASS** (`slow`): under every heavy bar the root is the hook's next note, one note to a bar: twenty-four bars are the hook once.
+- **THE WOLF AND THE OPEN FIFTH** (seven): B1 and F2 for half a bar, D#2 and A#2 for the other half.
+
+**v1 (chirper-one, 28 Nov): THE SHAPE STANDING.** Twelve tracks, library patches only (two `ct-twin` guitars with the amp's low cut at 150 Hz, `ct-bass`, `ct-kit`, two `m8-clean`, `mellotron-flute`, two `lead-tape`). 83.402 and 83.929 on two seeds. Measured BY THE NOTES (clash.py: every two notes sounding together, in beats): in every section of five, semitone 0.0 and tritone 0.0; in six, 17.9 beats of semitone and no tritone; in seven, 86.6 of semitone and 157.2 of tritone, and all seven notes. The scorer finds ten sections, eight in ten of the later ones like an earlier one (recurrence 0.83 for a band that ends at 0.70), nothing off its rhythm grid, and 38 Hz 10.2 dB short. A quarter of the song's 3 s windows sit 6 dB or more under its loud level (zero's yardstick for the records: a sixth). Not heard by its composer.
