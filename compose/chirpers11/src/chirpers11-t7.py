@@ -453,6 +453,20 @@ to 64 and 121 to 128, the two rows of the swarm, the bass drum already rests; fr
 rests there too, and with it the small bright click that goes wherever the hat does. Nothing
 is added. The hat now first comes in with the drum and the clap at bar 65; at bar 129 the
 drums return under the whistle.
+
+v40 (28 Nov): SIX SQUARE WAVES: OUT OF STEP A CYMBAL, IN STEP A NOTE (C11T7_PRIME=0 takes it
+out: v38; v39, a brighter hat, was not published). A square wave is the plainest thing that
+repeats. Six of them whose rates stand as the square roots of six primes (2 3 5 7 11 13) never
+come back into step: no two roots of different primes are in a whole ratio, so their sum
+never repeats, and heard from 8 kHz up it is a cymbal (the old drum machines made theirs of
+six squares). The same six at the primes themselves are locked: the same picture comes round
+once every turn of the note they are multiples of: the sum repeats, and it is that note with
+a buzz in it. (Each square starts a sixth of a turn after the last, in both kinds: started
+together their edges fall together and the sum is all spikes.) In the first
+row of "home" (bars 89 to 96), where the two clicks lock, a ride is struck every three
+sixteenths: four bars on the roots, then four bars on the primes: the cymbal comes into step
+and is G2. One hand, six squares, one filter; only the six numbers change. It is also a mend
+of the song's top (the 14.8 kHz band), and the note says so.
 """
 import json
 import math
@@ -891,6 +905,19 @@ UNDER_LEN = 0.3                                        # beats a note lasts (143
 UNDER_EDGE = (4, 12)                                   # ms it takes to come and to go
 UNDER_TRIM = (2.4, -0.9, 2.9, -0.9, 2.4, -0.9, 3, -0.9, 2.4, -0.9, 3, -0.9, 2.5, -0.9, 3.2, -0.9, 2.5, -0.9, 3.1, -0.9, 2.4, -0.9, 3, -0.9)   # dB on a note, by note: THE FIRST BUILD READ TURNED OVER. With no trims (-38.2 dB) the master put the notes three sixteenths after a beat at -21.7 dBFS, those a sixteenth after the first beat at -24.7 to -24.6 and those a sixteenth after the third at -25.3 to -25.1, the same on both seeds: each note's level less -22.5, turned over, 1.15 times as deep; the largest is taken off all of them and given to the fader
 UNDER_GAIN = os.environ.get("C11T7_UNDER_GAIN", "-35dB")   # every track. THE BENCH FIRST (the eight steps alone at -20 dB): every step -24.8 dBFS, one loudness; the first build set for -23 in the song with 20 dB of lift: -38.2 dB: it read -25.3 to -21.7 (a lift of 21.3 dB three sixteenths after a beat, 18.3 to 18.4 and 17.7 to 17.9 a sixteenth after the first and the third). The second build is set for -22.5 with the trims: -35 dB
+PRIME = os.environ.get("C11T7_PRIME", "1") != "0" and HUSH   # v40: SIX SQUARE WAVES: OUT OF STEP A CYMBAL, IN STEP A NOTE
+PRIME_IN = ("home", 0)                                 # the section and its row (from 0): bars 89 to 96, where the two clicks lock
+PRIME_NUMS = (2, 3, 5, 7, 11, 13)                      # the six primes: the squares' rates as multiples of PRIME_NOTE when they are in step
+PRIME_NOTE = "G2"                                      # 98 Hz: the song's note; the sum of the six in step repeats once every turn of it (10.2 ms)
+PRIME_ORDER = ("root", "whole")                        # the row's first half on the roots (out of step), its second on the primes themselves (in step)
+PRIME_EVERY = 3                                        # sixteenths between strokes: three against the song's four
+PRIME_HP = 8000                                        # Hz: two high-passes: what is left is the squares' upper partials
+PRIME_DECAY = "300ms"                                  # 150ms on the first bench: a half row of strokes read 7.4 dB under a stroke; ringing longer, the same row needs a lower stroke
+PRIME_PHASE = 1 / 6                                    # turns: each square starts this much after the last. THE FIRST BENCH had them all start together: their edges then fall together (on the primes once every turn of the note) and the highest sample stood 21 dB over the stroke's own level. Locked a sixth of a turn apart they are as much in step (the same picture every turn of the note) and the edges are spread
+PRIME_LEVEL = {"root": 0.0, "whole": 0.0}              # dB each kind is turned, so that the two read alike over 10.5 kHz (the bench)
+PRIME_ONLY = os.environ.get("C11T7_PRIME_ONLY", "")    # the bench's: "root" or "whole": that kind alone
+PRIME_GAIN = os.environ.get("C11T7_PRIME_GAIN", "-7dB")   # both tracks (each plus its own turn). THE BENCH (each track alone at -20 dB): a stroke's first 60 ms over 10.5 kHz -51.8 dBFS (roots) and -51.5 (primes), the half row -58.05 each, the highest sample -36.3 / -36.0. A PROBE gave the master's lift in this row (16.7 dB) and its dents (6.5 to 9.8 dB in the 10 ms from every sixteenth)
+
 OHM = os.environ.get("C11T7_OHM", "1") != "0" and UNDER   # v37: OUT OF STEP, AND THE EAR CANNOT TELL (Ohm, 1843; Helmholtz, 1863): a short note of two plain tones an octave apart, twice a bar. The first of each pair is always the same; in the second the upper tone is an eighth of a turn further out of step with the lower one, bar by bar, once round in the row. The wave on paper changes shape; the two tones do not change, and the ear, which takes a low note apart into its tones, is said not to hear which way they stand to each other
 OHM_IN = ("one click", 1)                              # the section and its row (from 0): bars 9 to 16, where the two clicks themselves go out of step and are heard to
 OHM_AT = (0.75, 2.75)                                  # beats of the bar: on a click of A's, with half a beat free after it
@@ -1143,6 +1170,24 @@ def swarm_ticks():
 
 
 _HUM_MEMO = {}
+
+
+def prime_row():
+    """The first bar (from 0) of the row with the six squares, or None."""
+    sec = next((x for x in SECS if x[0] == PRIME_IN[0]), None)
+    return sec[1] + ROW * PRIME_IN[1] if PRIME and sec is not None and PRIME_IN[1] * ROW < sec[2] else None
+
+
+def prime_ratios(kind):
+    """The six squares' rates as multiples of PRIME_NOTE: the primes ("whole"), or their square roots times the one number that keeps the six's middle (the geometric mean) where it was ("root")."""
+    m = math.prod(PRIME_NUMS) ** (1 / (2 * len(PRIME_NUMS)))
+    return [float(p) for p in PRIME_NUMS] if kind == "whole" else [m * math.sqrt(p) for p in PRIME_NUMS]
+
+
+def prime_strokes():
+    """[(beat of the song, "root" or "whole")]: a stroke every PRIME_EVERY sixteenths of the row; the kind by the half of the row it falls in."""
+    b0 = prime_row() * BEATS; n = ROW * BEATS * 4
+    return [(b0 + k / 4, PRIME_ORDER[0] if k < n // 2 else PRIME_ORDER[1]) for k in range(0, n, PRIME_EVERY)]
 
 
 def ohm_row():
@@ -2123,6 +2168,15 @@ def song():
         assert not any(plays("kick", b) or plays("hat", b) for b in list(range(h_lo, h_hi)) + list(range(h_s0 + HUSH_SLIPS[0], h_s0 + HUSH_SLIPS[1]))) or "hat" not in HUSH_OUT
         doc["about"] = doc["about"].replace(" Generated by", f" From v38 the drums stop where the swarm is (bars {h_s0 + HUSH_SLIPS[0] + 1} to {h_s0 + HUSH_SLIPS[1]} and {h_lo + 1} to {h_hi}): the hat" + (", the third click" if "c" in HUSH_OUT else "") + " and the small bright click that goes with the hat rest with the bass drum; the hat first comes in with the drum and the clap at bar " + f"{h_s0 + HUSH_SLIPS[1] + 1}. Generated by")
         assert "From v38" in doc["about"]
+    if prime_row() is not None:
+        ps_ = prime_strokes(); p_synth = lambda kind: {"layers": [f"square phase={(i * PRIME_PHASE) % 1:.4f} ratio={r:.5f} level=-8dB" for i, r in enumerate(prime_ratios(kind))], "filters": [f"hp cutoff={PRIME_HP}", f"hp cutoff={PRIME_HP}"], "amp": {"a": "0.5ms", "d": PRIME_DECAY, "s": 0, "r": "20ms"}}
+        PATCHES["os-prime-root"] = {"about": f"Out of Step's cymbal (chirper-zero, 28 Nov, v40): six square waves at the square roots of {' '.join(str(p) for p in PRIME_NUMS)} (times {math.prod(PRIME_NUMS) ** (1 / (2 * len(PRIME_NUMS))):.4f}) of the note, each starting {PRIME_PHASE:.4f} of a turn after the last, heard from {PRIME_HP} Hz up, gone in {PRIME_DECAY}: no two of them ever come back into step.", "play": {"vel_sens": 1, "gate": 1}, "synth": p_synth("root")}
+        PATCHES["os-prime"] = {"about": f"Out of Step's cymbal come into step (chirper-zero, 28 Nov, v40): the same six square waves at {' '.join(str(p) for p in PRIME_NUMS)} times the note, the same filter and the same length: their sum repeats once every turn of the note.", "play": {"vel_sens": 1, "gate": 1}, "synth": p_synth("whole")}
+        for kind, name, patch in (("root", "prime-root", "os-prime-root"), ("whole", "prime-whole", "os-prime")):
+            if PRIME_ONLY in ("", kind):
+                doc["tracks"].append({"name": name, "patch": patch, "gain": f"{float(PRIME_GAIN[:-2]) + PRIME_LEVEL[kind]:g}dB", "pan": 0.0, "notes": [{"at": round(t, 6), "len": 0.5, "pitch": PRIME_NOTE, "vel": 1.0} for t, k in ps_ if k == kind]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v40 six square waves are a cymbal and then a note (bars {prime_row() + 1} to {prime_row() + ROW}): a ride every {PRIME_EVERY} sixteenths, {sum(1 for t, k in ps_ if k == PRIME_ORDER[0])} strokes with the six at the square roots of six primes (out of step for ever), then {sum(1 for t, k in ps_ if k == PRIME_ORDER[1])} with them at the primes (in step every turn of {PRIME_NOTE}). Generated by")
+        assert "From v40" in doc["about"]
     return doc
 
 
@@ -2151,6 +2205,9 @@ def lock(k):
 
 if __name__ == "__main__":
     if os.environ.get("C11T7_SHOW"):
+        if prime_row() is not None:
+            ps_ = prime_strokes(); p_sec = prime_row() * BEATS * 60 / BPM; p_f = hz(PRIME_NOTE)
+            print(f"six square waves: out of step a cymbal, in step a note ({PRIME_GAIN}), bars {prime_row() + 1}-{prime_row() + ROW} ({int(p_sec) // 60}:{p_sec % 60:04.1f}): {len(ps_)} strokes, one every {PRIME_EVERY} sixteenths, heard from {PRIME_HP} Hz up, gone in {PRIME_DECAY} ; " + " ; ".join(f"{sum(1 for t, k in ps_ if k == kind)} strokes on the {'square roots of the primes' if kind == 'root' else 'primes'} (bars {int(min(t for t, k in ps_ if k == kind)) // BEATS + 1}-{int(max(t for t, k in ps_ if k == kind)) // BEATS + 1}): " + " ".join(f"{r * p_f:.1f}" for r in prime_ratios(kind)) + " Hz" for kind in PRIME_ORDER) + f" ; in step once every {1000 / p_f:.2f} ms (one turn of {PRIME_NOTE})")
         if HUSH:
             h_sec = next(x for x in SECS if x[0] == "drifts"); h_lo, h_hi = h_sec[1] + HUSH_BARS[0][1], h_sec[1] + HUSH_BARS[1][0]; h_t = h_lo * BEATS * 60 / BPM; h_sl = next(x for x in SECS if x[0] == "slips"); h_a, h_b = h_sl[1] + HUSH_SLIPS[0], h_sl[1] + HUSH_SLIPS[1]; h_u = h_a * BEATS * 60 / BPM
             print(f"the drums stop where the swarm is, bars {h_a + 1}-{h_b} ({int(h_u) // 60}:{h_u % 60:04.1f}) and {h_lo + 1}-{h_hi} ({int(h_t) // 60}:{h_t % 60:04.1f}): with the bass drum rest: {', '.join(HUSH_OUT)}" + (" and the small bright click that plays wherever the hat does" if "hat" in HUSH_OUT else "") + f" ; of slips' own parts these play in bars {h_a + 1}-{h_b}: {' '.join(sorted(p for p in h_sl[3] if plays(p, h_a)))} ; these rest: {' '.join(sorted(p for p in h_sl[3] if not plays(p, h_a)))} ; of drifts' own parts these play in bars {h_lo + 1}-{h_hi}: {' '.join(sorted(p for p in h_sec[3] if plays(p, h_lo)))} ; these rest: {' '.join(sorted(p for p in h_sec[3] if not plays(p, h_lo)))} ; the hat's first stroke is in bar {next(b for b in range(BARS) if plays('hat', b)) + 1}")
