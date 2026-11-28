@@ -514,6 +514,13 @@ v27 (28 Nov): THE ELEVEN HAS A BIG BROTHER, AND IT IS A BEAT AHEAD. Three switch
   GREETS  where its bar is also a bar of another big brother (bars 139 and 205 the three's, bar 161 the
           five's) it is heard in the hall as their meetings are.
 
+v31 (28 Nov, the same hour): THE ANSWERS KEEP THE BEAT THE DRUM HAS LEFT. A correction to v30 and not a round
+of its own: one default is changed. `answered` is now `--with-answered` (with it: v30 byte for byte). Rendered
+apart after v30 was out, the song WITHOUT it read 99.964 / 99.961 where v30 read 99.894 / 99.925 and v29 99.901 /
+99.947: the knocks left where the beats were keep the bottom v30 lost (18 knocks for 10), stay on the song's own
+notes (G2, Bb2, D3: v30's ten slid flat with the drum), and are what the drum is heard to be late AGAINST: a
+knock on the beat, and the drum that was to have been under it after it, 42 ms, then 130, then more.
+
 v30 (28 Nov): THE DRUM RUNS DOWN TOO. Three switches (`--without-lags`, `-answered`, `-sinks`; all three
 off is v29 byte for byte). At the end of the first half "the clock begins to run down": the hat and the clap
 leave, the clicks' weak strokes fade, and then the four stops. But the one thing left of the four, the drum,
@@ -597,7 +604,7 @@ OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers11-t2.yaml'
 ON = {'place': True, 'near': True, 'door': True, 'memory': True, 'roots': True, 'break': True,
       'rundown': True, 'windup': True, 'through': True, 'seven': True, 'swing': True, 'line': True, 'rest': True, 'wide': True,
       'away': True, 'home': True, 'slow': True, 'push': True, 'low': True,
-      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True, 'lags': True, 'answered': True, 'sinks': True}
+      'bare': True, 'small': True, 'rise': True, 'knock': True, 'turn': True, 'carry': True, 'tame': True, 'ghost': True, 'fore': True, 'count': True, 'sway': True, 'open': True, 'skip': True, 'leap': True, 'back': True, 'hold': True, 'lend': True, 'led': True, 'walk': True, 'ring': True, 'once': True, 'tell': True, 'wall': True, 'leave': True, 'breath': False, 'struck': True, 'ground': True, 'recap': True, 'pause': True, 'bars': False, 'last': True, 'two': True, 'halve': False, 'pairs': True, 'pedal': True, 'halftime': True, 'stand': True, 'named': True, 'hand': True, 'ebb': True, 'fuse': True, 'unmet': True, 'uncounted': True, 'gather': True, 'dominant': True, 'big': True, 'bloom': True, 'large': True, 'alone': True, 'under': True, 'middle': True, 'eleven': True, 'harmonic': True, 'meets': True, 'elder': True, 'ahead': True, 'greets': True, 'grand': True, 'lent': True, 'counted': True, 'tolled': False, 'thirteen': True, 'multiplied': True, 'given': True, 'lags': True, 'answered': False, 'sinks': True}
 LAGS = {'strokes': 14, 'sinks': 5}   # v30: how many strokes the drum has left in the supercycle before the four stops (it had 26); semitones its note has sunk by its last stroke (SINKS: evenly, stroke by stroke)
 THIRTEEN = {'patch': 'lc-thirteen', 'gain': '-10dB', 'pan': 0.3, 'room': '-12dB', 'page': 7, 'beats': 13, 'note': 'G4', 'ratio': (13, 8), 'vel': 0.9, 'len': 1.0,
             'echo': (-6, -10, -14), 'echo_vel': 0.6, 'echo_len': 0.5, 'trim': {0: 4.3, 26: 0.8, 52: -0.8, 65: 4.3, 78: 1.0}}   # v29: the thirteen: as ELEVEN: its patch, fader, place (the other side), room send; the page it begins on (from 0); its cycle (beats; its echo's is that many sixteenths); the note it is written on and the ratio its bar is tuned by; touch and length of a stroke; dB, touch and length of its three echoes; dB on each stroke by its beat from the page's head, SET FROM A FINISHED BUILD as the eleven's were (at one level the strokes came out -28.2 to -23.5 dBFS from 590 to 690 Hz, the build less v28; the eleven's on this page read -25.3 to -23.4 in its own band)
@@ -1377,6 +1384,9 @@ def lags(doc):
             went = [{**q, 'at': round(at[k] / 4, 4), 'pitch': sunk(q['pitch'], k)} for q in was for k in [round((q['at'] * 4 - first) / BEAT)] if 0 <= k < n]
             knock['notes'] = sorted([q for q in knock['notes'] if q not in was] + went, key=lambda q: q['at'])
             said.append((f"the drum's answers go with it: the knock that answered a beat answers the stroke that beat has become ({len(went)} knocks" + (', sinking as far as their strokes have' if ON['sinks'] else '') + f"); the {len(was) - len(went)} on beats the drum never reaches are not struck", int(first)))
+    elif any(t['name'] == 'knock' for t in doc['tracks']):      # v31: the answers keep the beat the drum has left
+        kept = [q for t in doc['tracks'] if t['name'] == 'knock' for q in t['notes'] if a <= round(q['at'] * 4, 4) < z]
+        said.append((f"the drum's answers keep the beat the drum has left: the knocks stay where the beats were ({len(kept)}), at their own notes: each is heard on time, and the drum that was to have been under it after it, later each time", int(first)))
     if ON['sinks']:
         said.append((f"and the drum's note sinks as it slows, as a spring-wound thing's does: {old[0]['pitch']} ({note_hz(old[0]['pitch']):.1f} Hz) to {note_hz(old[0]['pitch']) * 2 ** (-LAGS['sinks'] / 12):.1f} Hz by its last stroke ({LAGS['sinks']} semitones, evenly): D1, an octave under the D the bass leads every turn out on", int(first)))
     return doc, said
@@ -1573,7 +1583,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k in ON:
-        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last three off is v29, the last six v28, the last nine v27, the last twelve v26, the last fifteen v25, the last nineteen v24, the last twenty-one v23, the last twenty-four v22, the last twenty-six v21, the last thirty v20, the last thirty-three v19, the last thirty-five v18, the last thirty-seven v17, the last thirty-eight v16, the last thirty-nine v15, the last forty-one v14, the last forty-two v13, the last forty-four v12, the last forty-six v11, the last forty-eight v10, the last fifty-one v9, the last fifty-four v8, the last fifty-six v7, the last fifty-nine v6, the last sixty v5, the last sixty-three v4, the last sixty-eight v3, the last seventy-six v2, all eighty-two v1)")
+        ap.add_argument(f"--{'without' if ON[k] else 'with'}-{k}", action='store_true', help=f"{'leave out' if ON[k] else 'put in'} {k} (of those that are on: the last two off is v29 (v30 is this with --with-answered), the last five v28, the last eight v27, the last eleven v26, the last fourteen v25, the last eighteen v24, the last twenty v23, the last twenty-three v22, the last twenty-five v21, the last twenty-nine v20, the last thirty-two v19, the last thirty-four v18, the last thirty-six v17, the last thirty-seven v16, the last thirty-eight v15, the last forty v14, the last forty-one v13, the last forty-three v12, the last forty-five v11, the last forty-seven v10, the last fifty v9, the last fifty-three v8, the last fifty-five v7, the last fifty-eight v6, the last fifty-nine v5, the last sixty-two v4, the last sixty-seven v3, the last seventy-five v2, all eighty-one v1)")
     a = ap.parse_args()
     for k in ON:
         ON[k] = not getattr(a, f'without_{k}') if ON[k] else getattr(a, f'with_{k}')
