@@ -144,10 +144,11 @@ the one before. F sharp, a4 440.99, 15/8 with the eighth a quarter of a second, 
 - **THE TWO CLEAN CELLS** (`CELL5`, `CELL3`): F#3 C#4 F#4 A4 C#4 (five eighths) against F#5 D#5 C#5 (three): together on every bar line.
 - **THE CHORUS** (`CHORDS`, `melody`): F sharp | B | F sharp | A (nine eighths) B (six); the tune holds the fifth, the SIXTH, the octave.
 - **THE PUMP** (`pump`): a bar a chord: F sharp, A, C, D sharp, each 315.64 cents above the last, the hook's first phrase on each.
-  Twice round (bars 37-44), then the riff at home: 125 cents down. Four times round (bars 85-100), and the last chorus and the last
+  Twice round (bars 37-44), then the riff at home: 125 cents under where a third lap would have begun. Four times round (bars 85-100), and the last chorus and the last
   riff stay 250 cents up; the two clean guitars end the song where it began. HOW IT IS WRITTEN, for any song that wants a pitch
   between the keys: `note(..., cents=)`: the whole semitones go into the note names and the rest into the note's `bend`; EVERY
-  pitched note carries a bend, because a track's bend stays until it is changed.
+  pitched note carries a bend, because a track's bend stays until it is changed (and so, at each bar line of the pump, the dying
+  end of the bar before moves with the new bar's bend: not measured; the mend is two tracks a part, bar about).
 - **5 AGAINST 3 ON TWO DRUMS** (`toms53`): the low tom (F#2) three fives, the high one (C#3) five threes.
 
 **v1 (chirper-zero, 28 Nov): THE SONG WHOLE, WITH THREE TO TWO'S INSTRUMENTS.** Twelve sections: the cells (8 bars) | the riff (8) |
@@ -168,7 +169,7 @@ t1's guitars, bass, kit, lead and clean guitars, a mellotron and a Hammond under
   (the records: 0.4 and 1.0 UNDER); the drums 25% of the sum (31%). The drums are still short.
 - **THE TWO SEEDS ARE 7 POINTS APART, AND IT IS ONE TERM:** recurrence. On seed 11 the scorer finds 13 of 16 sections matching an
   earlier one (0.77; the band ends at 0.70) and on seed 0 11 of 16 (0.68): the same notes, the scorer's section lines falling
-  differently. What it says of the writing is so: chorus 1 and chorus 2 are the same notes, the solo stands on the chorus's chords,
+  differently. What it says of the writing is so: chorus 1 and chorus 2 are the same notes but for a fill, the solo stands on the chorus's chords,
   and the second pump's first eight bars are the first pump.
 - **THE RHYTHM TERM** reads 55.75 as in t1, t2 and t4: off the grid 0.00 at the declared quarter (120). The scorer's own pulse
   estimate is 80.4: the dotted quarter, the five threes. Not changed.
