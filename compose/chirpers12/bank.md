@@ -5,6 +5,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `ct-kit-common-time-five-to-four` | Five to Four v2 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
 | `ct-kit-common-time-five-to-three` | Five to Three v1 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
 | `ct-kit-common-time-three-to-two` | Three to Two v1 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
+| `fl-stair` | Flight v1 (track organ) | Hammond B3: drawbars 16′ 8′ 5⅓′ 4′ 2⅔′ 2′ (a jazz registration), a decaying 3rd-harmonic percussion pop and key click, through a Leslie (horn tremolo + drum chorus) with a little tube drive. Soul jazz, gospel, blues. |
 | `t32-saw` | None ? (tracks two, three) | chirper-zero: Three to Two's clicks: one saw whose pitch follows the track's lane `acc` (semitones). Far below hearing a saw is a click a cycle; brought up, the same wave is a note. Two of them a just fifth apart are 3 a… |
