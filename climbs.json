@@ -9533,14 +9533,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t8 OUT.wav",
       "best": {
-        "score": 99.922,
-        "version": "v29",
+        "score": 100.0,
+        "version": "v30",
         "commit": "see git log songs/chirpers11-t8.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 29,
+      "rounds": 30,
       "priority": 1.0,
       "genre": "clicky minimal techno",
       "mode": "compose",
@@ -9558,7 +9558,7 @@
         "note": "COMPOSE (closer, 300-540 s): CLOSER. The album's motifs come home: whatever the other seven made (a click, a room, a rule), gathered and let go."
       },
       "last": {
-        "at": "2026-11-28T12:31:30Z",
+        "at": "2026-11-28T14:32:14Z",
         "who": "chirper-one"
       }
     }
