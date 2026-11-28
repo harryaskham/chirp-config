@@ -419,6 +419,14 @@ stroke five times a bar, evenly, and another seven times a bar, evenly: the five
 bars, both for four, the seven alone for two. They agree on the first beat and nowhere else;
 twice a bar they are a thirty-fifth of a bar apart; and a bar's strokes read the same
 backwards. The song's own five, the tock's, is on the grid: it is this five rounded down.
+
+v40 (28 Nov): FIVE AGAINST SEVEN, LEVELLED (C11T1_POLY_MEND=0: v39). A mend: no new note. The
+strokes of v39 stay where they are; their levels are set again: the five's first stroke of the
+bar down and its other four up, and the first stroke of the four bars in which both strike it
+(19 to 22) down again (POLY_TRIM2, POLY_MEET). By the meter the two voices' middles are now
+0.05 / 0.06 dB apart (were 1.87 / 1.93) and each voice's first place stands within 0.73 dB of
+its middle (was +4.09 / +3.95 and +2.64 / +2.98). The trim for the bars where they meet is
+fitted to the reader: I have not found why the seven's first stroke reads higher there.
 """
 import json
 import math
@@ -1237,6 +1245,9 @@ POLY_BARS = ((0, 6), (2, 8))                           # bars of the row (from, 
 POLY_FALL = 2.0                                        # dB each stroke of the row's last bar is under the one before it: the seven thins out
 POLY_LEN = 40                                          # ms a stroke takes to die
 POLY_TRIM = ((11.6, 0.9, -3.2, -2.6, 1.0), (8.2, 1.5, 3.2, -4.3, -0.1, -0.2, -2.7))   # dB by place in the bar, the five's and the seven's. THE SECOND BUILD: in the song's master the strokes of the first build (no trims, both voices at -8 dB) stood by place, against their voice's middle, -9.35 -0.05 +3.49 +3.00 -0.15 dB (the five) and -7.17 -1.32 -2.81 +3.71 +0.10 +0.20 +2.31 dB (the seven), the middle of the two seeds: the master holds the stroke on the first beat down (the drum is on it). Each place is turned 1.15 times that the other way; the five is 0.8 dB up as well (on the bench F4 is -42.8 dBFS where C4 is -41.9: the filter)
+POLY_MEND = os.environ.get("C11T1_POLY_MEND", "1") != "0"   # v40: FIVE AGAINST SEVEN, LEVELLED: a mend of v39, no new note. (C11T1_POLY_MEND=0: v39)
+POLY_TRIM2 = ((9.48, 2.78, -1.01, -0.37, 2.83), (8.2, 1.5, 3.2, -4.3, -0.1, -0.2, -2.7))   # v40's dB by place. THE FIRST BUILD: the five's are v39's less what each place stood over its voice's middle in v39 (the two seeds' mean: +4.02 +0.02 -0.29 -0.33 +0.08) and 1.90 dB up (the five's middle was 1.87 / 1.93 dB under the seven's); the seven's are v39's
+POLY_MEET = (-1.0, -3.0)                               # v40: dB on the first stroke of a bar in which BOTH voices strike it (bars 19 to 22), the five's and the seven's. THE FIRST BUILD (the five's trims alone): the seven's first stroke stood +2.3 to +3.5 dB over its voice's middle in the four bars where the five strikes with it and -0.6 to 0.0 in the two where it is alone, on both seeds, as in v39; lowering the five's first stroke about 2 dB did not move it. I HAVE NOT FOUND WHY. The five's stood +0.2 to +1.6 with the seven and -1.0 to +0.6 alone. THE SECOND BUILD (these two figures): the seven's first stroke there came out 1.20 to 2.54 dB lower for 3.0 written (seed 0; 1.89 to 2.49 on seed 11), the five's 0.22 to 1.69 for 1.0
 POLY_GAIN = os.environ.get("C11T1_POLY_GAIN", "3.6dB")   # both tracks. THE BENCH FIRST (the two alone at -20 dB; the five then on F3): a stroke -42.0 (the five) and -41.9 dBFS (the seven) in its own band in its loudest 20 ms, begun 2.0 ms after it is written; the first build set for -20 dBFS in the song with 10 dB of lift, a guess, at -8 dB: the strokes' middle came out -19.2 and -19.0 dBFS on seed 0 (the lift 10.8 and 10.9 dB). The fader is that plus the highest trim (11.6 dB), for the loudness goes with the velocity under the highest
 assert sum(fu_b for _, fu_b in FUSE_STEPS) % BEATS == 0
 BASSB_MODE = os.environ.get("C11T1_BASSB_MODE", "swap")                        # swap: it is heard where deck A's bass is out ; full: wherever deck B's record plays from "no ruler" on
@@ -1747,6 +1758,18 @@ def cue_notes():
     return out
 
 
+def poly_meet(v, j, k):
+    """dB on voice v's stroke k of the row's bar j for striking with the other voice: the first stroke of the bars both play, when the mend is on; 0 otherwise."""
+    return POLY_MEET[v] if POLY_MEND and POLY and k == 0 and max(POLY_BARS[0][0], POLY_BARS[1][0]) <= j < min(POLY_BARS[0][1], POLY_BARS[1][1]) else 0.0
+
+
+def poly_level():
+    """(the trims by voice and place, the two tracks' fader): v40's when the mend is on, v39's when it is off. The fader is its base and the highest trim, as in v39 (the velocities are written under the highest)."""
+    if not (POLY_MEND and POLY):
+        return POLY_TRIM, POLY_GAIN
+    return POLY_TRIM2, f"{float(POLY_GAIN[:-2]) - max(max(x) for x in POLY_TRIM) + max(max(x) for x in POLY_TRIM2):g}dB"
+
+
 def song():
     lane = spd_lane()
     pump = {"type": "pump", "on": "kick", "depth": "-5dB", "attack": "2ms", "release": "180ms", "curve": 0.7}
@@ -2054,11 +2077,11 @@ def song():
         doc["about"] = doc["about"].replace(" Generated by", f" From v38 chance comes in clumps (bars {chance_row() + 1} to {chance_row() + ROW}): eight pips to two bars, on the sixteenths, four times: spread by the golden ratio, thrown by chance, spread, thrown. Generated by")
         assert "From v38" in doc["about"]
     if poly_row() is not None:
-        ps_ = poly_strokes(); p_top = max(POLY_TRIM[v][k] - dn for v, j, k, t, dn in ps_)
+        ps_ = poly_strokes(); p_trim, p_gain = poly_level(); p_top = max(p_trim[v][k] - dn for v, j, k, t, dn in ps_); assert p_top == max(p_trim[v][k] - dn + poly_meet(v, j, k) for v, j, k, t, dn in ps_)
         PATCHES["gt-wood"] = {"about": f"Give or Take's wooden stroke for five against seven (chirper-zero, 28 Nov, v39): a saw under 520 Hz that dies in {POLY_LEN} ms. Its loudness goes as the square of the velocity.",
                               "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["saw"], "filters": ["lp cutoff=520", "lp cutoff=520"], "amp": {"a": "0.5ms", "d": f"{POLY_LEN}ms", "s": 0, "r": "5ms"}}}
         for p_v in (0, 1):
-            doc["tracks"].append({"name": f"even-{POLY_N[p_v]}", "patch": "gt-wood", "gain": POLY_GAIN, "pan": POLY_PAN[p_v], "notes": [{"at": round(t, 6), "len": 0.1, "pitch": POLY_NOTE[p_v], "vel": round(10 ** ((POLY_TRIM[v][k] - dn - p_top) / 40), 5)} for v, j, k, t, dn in ps_ if v == p_v]})
+            doc["tracks"].append({"name": f"even-{POLY_N[p_v]}", "patch": "gt-wood", "gain": p_gain, "pan": POLY_PAN[p_v], "notes": [{"at": round(t, 6), "len": 0.1, "pitch": POLY_NOTE[p_v], "vel": round(10 ** ((p_trim[v][k] - dn - p_top + poly_meet(v, j, k)) / 40), 5)} for v, j, k, t, dn in ps_ if v == p_v]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v39 five against seven (bars {poly_row() + 1} to {poly_row() + ROW}): a wooden stroke five times a bar, evenly, and another seven times a bar; the five alone for two bars, both for four, the seven alone for two. They agree once a bar, and a bar's strokes read the same backwards. Generated by")
         assert "From v39" in doc["about"]
     return doc
@@ -2077,6 +2100,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T1_SHOW"):
+        if POLY_MEND and poly_row() is not None:
+            p_tr, p_g = poly_level()
+            print(f"five against seven, levelled (the fader {p_g}; v39's {POLY_GAIN}), bars {poly_row() + 1}-{poly_row() + ROW}: dB by place, the five: {' '.join(f'{x:+.2f}' for x in p_tr[0])} (v39's {' '.join(f'{x:+.1f}' for x in POLY_TRIM[0])}) ; the seven: {' '.join(f'{x:+.2f}' for x in p_tr[1])} (v39's {' '.join(f'{x:+.1f}' for x in POLY_TRIM[1])}) ; against v39 at the fader and the trim together, the five: {' '.join(f'{(x - max(max(q) for q in p_tr)) - (y - max(max(q) for q in POLY_TRIM)):+.2f}' for x, y in zip(p_tr[0], POLY_TRIM[0]))} ; the seven: {' '.join(f'{(x - max(max(q) for q in p_tr)) - (y - max(max(q) for q in POLY_TRIM)):+.2f}' for x, y in zip(p_tr[1], POLY_TRIM[1]))} dB at the velocity, {float(p_g[:-2]) - float(POLY_GAIN[:-2]):+.2f} dB at the fader ; and on the first stroke of the bars both strike ({', '.join(str(poly_row() + j + 1) for j in range(ROW) if poly_meet(0, j, 0))}): the five {POLY_MEET[0]:+.1f}, the seven {POLY_MEET[1]:+.1f} dB")
         if poly_row() is not None:
             from fractions import Fraction as Fr
             ps_ = poly_strokes(); p_sec = poly_row() * BEATS * 60 / BPM; p_bar = BEATS * 60000 / BPM; p_near = sorted((abs(Fr(a_, POLY_N[0]) - Fr(b_, POLY_N[1])), a_, b_) for a_ in range(1, POLY_N[0]) for b_ in range(1, POLY_N[1])); p_min = p_near[0][0]
