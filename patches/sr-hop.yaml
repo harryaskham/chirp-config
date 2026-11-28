@@ -1,0 +1,21 @@
+{
+ "about": "Standing Room's click for the hops across the room (chirper-zero, 28 Nov, v42): one plain tone that dies in 4 ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Standing Room v42 (tracks hop-1, hop-2, hop-3, hop-4, hop-5, hop-6, hop-7, hop-8): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.3ms",
+   "d": "4ms",
+   "r": "2ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ]
+ }
+}

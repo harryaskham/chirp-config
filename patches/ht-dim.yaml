@@ -1,0 +1,20 @@
+{
+ "about": "Hearing Things' pip for the loud one and the small one after it (chirper-zero, 28 Nov, v42): one plain tone, held and let go in 20 ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Hearing Things v42 (tracks dim-pip, dim-loud): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "10ms",
+   "r": "20ms"
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "about": "Ring True: the whirled tube (v31), the fourteenth thing, the only one that is swung: a corrugated tube whirled round the head sounds only the harmonics of its pipe, and which one is how fast it goes round. A plain tone with breath in it: a sine and noise through a resonator on the note; a fifth of a second to speak and a third to stop, so each harmonic is drawn out of the last. BANKED by tools/patchbank.py (28 Nov 2026) from Ring True v31 (track whirl): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "180ms",
+   "d": "0s",
+   "r": "350ms"
+  },
+  "filters": [
+   {
+    "cutoff": 261.63,
+    "keytrack": 1.0,
+    "kind": "bp",
+    "q": 9
+   }
+  ],
+  "layers": [
+   {
+    "level": "-6dB"
+   },
+   {
+    "level": "-12dB",
+    "type": "noise"
+   }
+  ]
+ }
+}

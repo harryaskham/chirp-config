@@ -1,0 +1,25 @@
+{
+ "about": "Least Common: the drum as its spring runs down (v32), stroke 11: the four's bass drum ringing 610 ms for its own 240. BANKED by tools/patchbank.py (28 Nov 2026) from Least Common v32 (track kick-spring-11): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "0.1ms",
+   "d": "0s",
+   "r": "400ms"
+  },
+  "layers": [
+   {
+    "machine": {
+     "click": 0.55,
+     "decay": "610ms",
+     "drive": 0.2,
+     "punch": 20.0
+    },
+    "type": "machine"
+   }
+  ]
+ }
+}

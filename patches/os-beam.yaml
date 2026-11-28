@@ -1,0 +1,21 @@
+{
+ "about": "Out of Step's tick for the two clocks on one beam (chirper-zero, 28 Nov, v41): one plain tone that dies in 15 ms. Its loudness goes as the square of the velocity. BANKED by tools/patchbank.py (28 Nov 2026) from Out of Step v41 (tracks beam-a, beam-b): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.5ms",
+   "d": "15ms",
+   "r": "5ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ]
+ }
+}
