@@ -478,6 +478,15 @@ the sine of the gap (the simplest law that has that rest; it is not Huygens's ow
 every bar while it is small, a quarter of a beat at the row's middle, and it stops at half a
 beat. Each gives way by half of it: one late, one early. They end on the second and fourth
 sixteenths.
+
+v42 (28 Nov): ABOVE FIVE KILOHERTZ THE EAR CANNOT KEEP STEP (C11T7_NERVE=0 takes it out: v41).
+Up to about 4 or 5 kHz the ear's nerve fires in step with the wave itself, and from that it
+is said to get the size of a tune's steps (Attneave and Olson 1971). Above, it cannot keep
+step: higher and lower are still heard, the sizes are said not to be. In bars 25 to 32 a
+phrase of eight plain tones on the tune's own five notes, a bar long, every other bar: low;
+then two octaves up, every note above 5 kHz, with one note wrong; low again; then two
+octaves up and right. Each note lies between two sixteenths, where the master dips at the
+drum and the clicks (a probe chose where); the vernier's ticks fall inside them.
 """
 import json
 import math
@@ -938,6 +947,17 @@ BEAM_LEN = 15                                          # ms the tick takes to di
 BEAM_PAN = (-0.4, 0.4)                                 # the late clock a little left, the early one a little right
 BEAM_TURN = {("a", 0): -2.3, ("a", 1): 3.8, ("a", 2): -2.3, ("a", 3): 5.5, ("a", 4): -2.4, ("a", 5): 11.7, ("a", 6): -2.3, ("a", 7): 10, ("a", 8): -2.6, ("a", 9): 7.6, ("a", 10): -2.5, ("a", 11): 5, ("a", 12): -2.8, ("a", 13): 2.4, ("a", 14): -3.1, ("a", 15): 0.5, ("a", 16): -3.3, ("a", 17): -1.3, ("a", 18): -3.4, ("a", 19): -1.9, ("a", 20): -3.2, ("a", 21): -2.3, ("a", 22): -3.4, ("a", 23): -2.5, ("a", 24): -3.1, ("a", 25): -2.4, ("a", 26): -1, ("a", 27): -2.2, ("a", 28): -1.3, ("a", 29): -2.2, ("a", 30): 2.2, ("a", 31): -2.3, ("b", 0): -2.6, ("b", 1): -0.2, ("b", 2): -2.6, ("b", 3): -1.6, ("b", 4): -2.6, ("b", 5): -2, ("b", 6): -2.3, ("b", 7): -2.3, ("b", 8): -2.2, ("b", 9): -2.2, ("b", 10): -2.1, ("b", 11): -2.1, ("b", 12): -1.6, ("b", 13): -1.6, ("b", 14): -1.2, ("b", 15): -0.6, ("b", 16): -0.7, ("b", 17): -0.2, ("b", 18): 0.6, ("b", 19): 1.3, ("b", 20): 2.1, ("b", 21): 3.1, ("b", 22): 3.9, ("b", 23): 4.8, ("b", 24): 7.3, ("b", 25): 8, ("b", 26): 8.7, ("b", 27): 9, ("b", 28): 8.7, ("b", 29): 8.3, ("b", 30): 8.6, ("b", 31): 8.4}   # dB a tick is turned, by (clock, number): the other way from what the master does at its own instant, to the tenth of a dB (a PROBE before the first build: one held plain tone put into v40 across the row, less v40). The song's own clicks strike on the sixteenths where the two clocks come to rest: the master takes up to 7.2 dB there. THE FIRST BUILD, turned by the probe alone, had the two clocks' ticks 15.0 and 9.8 dB apart (the ten ticks that stand up to 15 ms before one of the song's clicks were turned up for a dent that had not begun, and came out 4.7 to 9.0 dB high); these are the probe's turns less what that build read of each tick about its clock's middle
 BEAM_GAIN = os.environ.get("C11T7_BEAM_GAIN", "-31dB")   # a tick that is not turned; the two faders are this plus the highest turn. THE BENCH (the two alone at -20 dB, each clock read alone by undoing the pan): every tick -40.4 dBFS, its instant within 0.8 ms of where it is written. The probe's lift in this row is 19.1 dB
+NERVE = os.environ.get("C11T7_NERVE", "1") != "0" and BEAM   # v42: ABOVE FIVE KILOHERTZ THE EAR CANNOT KEEP STEP (Attneave and Olson 1971): a phrase low, then two octaves up with one note wrong, low again, then two octaves up and right
+NERVE_IN = ("slips", 0)                                # the section and its row (from 0): bars 25 to 32: the drum, the two clicks an ear each, the vernier and the stair; five tracks. READ FIRST (v41, seed 0): -46.4 dBFS in the middle from 5.2 to 10 kHz, -37.7 from 1.3 to 2.5 kHz
+NERVE_LOW = ("G6", "A6", "Bb6", "D7", "Bb6", "A6", "G6", "F6")   # the phrase, low: the tune's own five notes (G A Bb D F), 1397 to 2349 Hz
+NERVE_UP = 2                                           # octaves up for the high phrase: 5588 to 9397 Hz, every note above 5 kHz
+NERVE_WRONG = (3, "C9")                                # the wrong high phrase: this note (from 0) is this instead: a tone too low; the phrase still goes up and down where the right one does
+NERVE_BARS = ((0, "low"), (2, "wrong"), (4, "low"), (6, "right"))   # bars of the row and what is played in each
+NERVE_AT = 0.30                                        # of a beat after each half beat: where a note begins. THE PROBE (before this was written): the master dips at every sixteenth of this row and is back 0.05 of a beat after
+NERVE_LEN = 0.19                                       # beats a note lasts (90 ms): between two sixteenths (the drum's and the clicks' places); the vernier's ticks and b's sliding clicks do fall inside the notes
+NERVE_TURN = {(0, 0): -2.1, (0, 1): -1.2, (0, 2): -1.1, (0, 3): -3.6, (0, 4): -2.2, (0, 5): -1.2, (0, 6): 0.1, (0, 7): -2, (2, 0): -1.4, (2, 1): -1, (2, 2): -1.2, (2, 3): -0.8, (2, 4): -1.4, (2, 5): -1, (2, 6): -1.2, (2, 7): -0.8, (4, 0): -1.4, (4, 1): -1, (4, 2): -1.3, (4, 3): -0.9, (4, 4): -1.4, (4, 5): -1, (4, 6): -1.2, (4, 7): -0.9, (6, 0): -1.4, (6, 1): -1, (6, 2): -1.2, (6, 3): -0.8, (6, 4): -1.4, (6, 5): -1, (6, 6): -1.2, (6, 7): -0.9}   # dB a note is turned, by (bar of the row, note of the phrase): the other way from what the master does across its own length (a PROBE before the generator was written: one held plain tone put into v41 across the row, less v41; the lift in this row is 17.6 dB)
+NERVE_GAIN_LOW = os.environ.get("C11T7_NERVE_LOW", "-38.5dB")    # a low note that is not turned; the fader is this plus the track's highest turn. THE BENCH (the two tracks alone at -20 dB, no turns): every note's pitch read from the wave is the note written; each track's 16 notes alike to the hundredth of a dB (-29.02 dBFS)
+NERVE_GAIN_HIGH = os.environ.get("C11T7_NERVE_HIGH", "-38.5dB")  # a high note that is not turned
 
 OHM = os.environ.get("C11T7_OHM", "1") != "0" and UNDER   # v37: OUT OF STEP, AND THE EAR CANNOT TELL (Ohm, 1843; Helmholtz, 1863): a short note of two plain tones an octave apart, twice a bar. The first of each pair is always the same; in the second the upper tone is an eighth of a turn further out of step with the lower one, bar by bar, once round in the row. The wave on paper changes shape; the two tones do not change, and the ear, which takes a low note apart into its tones, is said not to hear which way they stand to each other
 OHM_IN = ("one click", 1)                              # the section and its row (from 0): bars 9 to 16, where the two clicks themselves go out of step and are heard to
@@ -1192,6 +1212,26 @@ def swarm_ticks():
 
 _HUM_MEMO = {}
 
+
+def nerve_row():
+    """The first bar (from 0) of the row in which a phrase goes above five kilohertz, or None."""
+    sec = next((x for x in SECS if x[0] == NERVE_IN[0]), None)
+    return sec[1] + ROW * NERVE_IN[1] if NERVE and sec is not None and NERVE_IN[1] * ROW < sec[2] else None
+
+
+def nerve_up(note):
+    """A note NERVE_UP octaves higher, by name."""
+    return note[:-1] + str(int(note[-1]) + NERVE_UP)
+
+
+def nerve_notes():
+    """(track, bar of the row, note of the phrase, beat of the row, pitch) for every note: eight to a bar, each NERVE_AT of a beat after a half beat."""
+    out = []
+    for bar, kind in NERVE_BARS:
+        for k, n in enumerate(NERVE_LOW):
+            p = n if kind == "low" else (NERVE_WRONG[1] if kind == "wrong" and k == NERVE_WRONG[0] else nerve_up(n))
+            out.append(("low" if kind == "low" else "high", bar, k, bar * BEATS + k * 0.5 + NERVE_AT, p))
+    return out
 
 def beam_row():
     """The first bar (from 0) of the row of the two clocks, or None."""
@@ -2230,6 +2270,16 @@ def song():
             doc["tracks"].append({"name": f"beam-{bm_c}", "patch": "os-beam", "gain": f"{float(BEAM_GAIN[:-2]) + bm_top:g}dB", "pan": bm_p, "notes": [{"at": round(bm0 + t, 6), "len": 0.05, "pitch": BEAM_NOTE, "vel": round(10 ** ((BEAM_TURN.get((c, k), 0.0) - bm_top) / 40), 5)} for c, k, t in bm_ if c == bm_c]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v41 two clocks on one beam (bars {beam_row() + 1} to {beam_row() + ROW}): two ticks alike start {(bm_a[0] - bm_b[0]) * 60000 / BPM:.0f} ms apart on the off-beat and push each other apart, e-fold every bar, until they tick turn and turn about on the second and fourth sixteenths, {(bm_a[-1] - bm_b[-1]) * 60000 / BPM:.0f} ms apart. Generated by")
         assert "From v41" in doc["about"]
+    if nerve_row() is not None:
+        nv_ = nerve_notes(); nv0 = nerve_row() * BEATS
+        assert len(nv_) == len(NERVE_BARS) * len(NERVE_LOW) and all(0 < t < ROW * BEATS for tr, b, k, t, p in nv_) and all(hz(p) > 5000 for tr, b, k, t, p in nv_ if tr == "high") and all(hz(p) < 4000 for tr, b, k, t, p in nv_ if tr == "low")
+        PATCHES["os-nerve"] = {"about": "Out of Step's plain tone for the phrase that goes above five kilohertz (chirper-zero, 28 Nov, v42): one sine, held. Its loudness goes as the square of the velocity.",
+                               "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "5ms", "d": "0s", "s": 1, "r": "10ms"}}}
+        for nv_tr, nv_g in (("low", NERVE_GAIN_LOW), ("high", NERVE_GAIN_HIGH)):
+            nv_n = [x for x in nv_ if x[0] == nv_tr]; nv_top = max([NERVE_TURN.get((b, k), 0.0) for tr, b, k, t, p in nv_n] + [0.0])
+            doc["tracks"].append({"name": f"nerve-{nv_tr}", "patch": "os-nerve", "gain": f"{float(nv_g[:-2]) + nv_top:g}dB", "pan": 0.0, "notes": [{"at": round(nv0 + t, 6), "len": NERVE_LEN, "pitch": p, "vel": round(10 ** ((NERVE_TURN.get((b, k), 0.0) - nv_top) / 40), 5)} for tr, b, k, t, p in nv_n]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v42 a phrase goes above five kilohertz (bars {nerve_row() + 1} to {nerve_row() + ROW}): eight plain tones low ({' '.join(NERVE_LOW)}), then {NERVE_UP} octaves up with one note wrong, low again, then {NERVE_UP} octaves up and right. Generated by")
+        assert "From v42" in doc["about"]
     return doc
 
 
@@ -2258,6 +2308,9 @@ def lock(k):
 
 if __name__ == "__main__":
     if os.environ.get("C11T7_SHOW"):
+        if nerve_row() is not None:
+            nv_ = nerve_notes(); nv_t = nerve_row() * BEATS * 60 / BPM
+            print(f"above five kilohertz the ear cannot keep step (low {NERVE_GAIN_LOW}, high {NERVE_GAIN_HIGH}), bars {nerve_row() + 1}-{nerve_row() + ROW} ({int(nv_t) // 60}:{nv_t % 60:04.1f}): a phrase of {len(NERVE_LOW)} plain tones, a note every half beat from {NERVE_AT:g} of a beat, {NERVE_LEN:g} of a beat long ({NERVE_LEN * 60000 / BPM:.0f} ms) ; " + " ; ".join(f"bar {nerve_row() + 1 + bar} {kind}: " + " ".join(f"{p} ({hz(p):.0f})" for tr, b, k, t, p in nv_ if b == bar) for bar, kind in NERVE_BARS) + (" ; turned (dB): " + " ".join(f"{b}.{k}:{v:+g}" for (b, k), v in sorted(NERVE_TURN.items())) if NERVE_TURN else ""))
         if beam_row() is not None:
             bm_ = beam_ticks(); bm_t = beam_row() * BEATS * 60 / BPM; bm_ms = 60000 / BPM; bm_a = [t for c, k, t in bm_ if c == "a"]; bm_b = [t for c, k, t in bm_ if c == "b"]; bm_g = [x - y for x, y in zip(bm_a, bm_b)]
             print(f"two clocks on one beam ({BEAM_GAIN}), bars {beam_row() + 1}-{beam_row() + ROW} ({int(bm_t) // 60}:{bm_t % 60:04.1f}): two ticks alike ({BEAM_NOTE}, {hz(BEAM_NOTE):.0f} Hz, {BEAM_LEN} ms), pans {BEAM_PAN[0]:g} and {BEAM_PAN[1]:g}, {len(bm_a)} each ; the gap between them 2 atan(exp((t - {BEAM_MID * ROW * BEATS:g}) / {BEAM_BAR:g})) / 2 pi of a beat: e-fold every {BEAM_BAR:g} beats while it is small, a quarter of a beat at beat {BEAM_MID * ROW * BEATS:g}, half a beat at rest ; each gives way by half of it from beat {BEAM_ON:g} of every beat ; the gap pair by pair, ms: " + " ".join(f"{g * bm_ms:.0f}" for g in bm_g) + f" ; the first pair at beats {bm_b[0]:.4f} and {bm_a[0]:.4f}, the last at {bm_b[-1]:.4f} and {bm_a[-1]:.4f} (the rest is {ROW * BEATS - 1 + BEAM_ON - 0.25:g} and {ROW * BEATS - 1 + BEAM_ON + 0.25:g}: {(0.5 - bm_g[-1]) * bm_ms:.1f} ms short of half a beat apart)" + (" ; turned (dB): " + " ".join(f"{c}{k}:{v:+g}" for (c, k), v in sorted(BEAM_TURN.items())) if BEAM_TURN else ""))
