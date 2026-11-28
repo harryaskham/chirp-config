@@ -427,6 +427,14 @@ bar down and its other four up, and the first stroke of the four bars in which b
 0.05 / 0.06 dB apart (were 1.87 / 1.93) and each voice's first place stands within 0.73 dB of
 its middle (was +4.09 / +3.95 and +2.64 / +2.98). The trim for the bars where they meet is
 fitted to the reader: I have not found why the seven's first stroke reads higher there.
+
+v41 (28 Nov): THE TWIN (C11T1_TWIN=0 takes it out: v40). In bars 41 to 48 two clocks alike
+tick every 1.6 beats, all but in step (36 ms apart). One stays. The other goes away at three fifths of the speed of
+light and comes back. A clock that moves runs slow (four fifths here), and what reaches home of
+it is stretched while it goes and squeezed while it comes: by a half and by two. So for four
+fifths of the row its ticks are heard an octave low and half as often, and for the last fifth
+an octave high and twice as often; and when the two are side by side again it has ticked 16
+times to the home clock's 20. Give or take: four ticks.
 """
 import json
 import math
@@ -679,6 +687,24 @@ def faster_strokes():
             if amp > 0 and 20 * math.log10(amp) >= FASTER_FLOOR:
                 out.append((turn, j, faster_row() * BEATS + FASTER_FROM + (turn + x) * FASTER_TURN, amp, ks))
     return out
+
+
+def twin_row():
+    """The first bar (from 0) of the twin's row, or None."""
+    sec = next((x for x in SECS if x[0] == TWIN_IN[0]), None)
+    return sec[1] + ROW * TWIN_IN[1] if TWIN and sec is not None and TWIN_IN[1] * ROW < sec[2] else None
+
+
+def twin_ticks():
+    """(kind, number, beat of the row it is heard on, semitones from the clock's own note, how far away it was sent from: 0 to 1) for every tick heard in the row. The home clock: every TWIN_TICK beats. The other: its k-th tick is sent at home time g k P (g = 1 / sqrt(1 - v^2)) from v g k P away on the way out, and reaches home (1 + v) later for each beat it is away; it turns at half the row; on the way back what is left of the row shrinks by (1 - v)."""
+    r = ROW * BEATS; v = TWIN_V[0] / TWIN_V[1]; g = 1 / math.sqrt(1 - v * v); P = TWIN_TICK; out = [("home", k, TWIN_START + k * P, 0.0, 0.0) for k in range(int(round(r / P)))]
+    shift = 12 * math.log2(math.sqrt((1 - v) / (1 + v))); n = int(round(r / g / P)); far = v * r / 2
+    for k in range(n):
+        te = g * (k + TWIN_LATE) * P                   # home time it is sent at
+        if te <= r / 2 + 1e-9: out.append(("out", k, te * (1 + v), shift, v * te / far))
+        else: out.append(("back", k, r - (r - te) * (1 - v), -shift, v * (r - te) / far))
+    return out
+
 
 
 def poly_row():
@@ -1526,6 +1552,18 @@ def meet_notes():
     return out
 
 
+TWIN = os.environ.get("C11T1_TWIN", "1") != "0" and POLY and POLY_MEND   # v41: THE TWIN. Two clocks alike tick together; one goes away at TWIN_V of the speed of light and comes back. The clock that moves runs slow by sqrt(1 - v^2) (4/5 at 3/5), and what reaches home of it is shifted by sqrt((1 - v) / (1 + v)) going (1/2) and its inverse coming (2): its ticks are heard an octave low and half as often, then an octave high and twice as often, and when it is back it has ticked fewer times. (C11T1_TWIN=0: v40)
+TWIN_IN = ("take", 1)                                  # the section and its row (from 0): bars 41 to 48. READ FIRST (v40, both seeds; the old music in each tick's band in the 60 ms from its instant): the home clock's twenty instants never over -32.0 dBFS round 523 Hz; the eight outward ones -30.4 at most on seed 0 and one at -23.5 on seed 11 round 262 Hz; the eight returning one at -28.4 / -28.5 and the rest -33 or under round 1047 Hz
+TWIN_V = (3, 5)                                        # the speed, a fraction of light's: 3-4-5: the moving clock runs at 4/5, and the shifts are 1/2 and 2
+TWIN_TICK = 1.6                                        # beats between a clock's ticks, by its own time: the home clock ticks 20 times in the row, the other 16
+TWIN_START = 1.15                                      # the beat of the row the home clock first ticks on
+TWIN_LATE = 43 / 64                                    # of a tick, by its own time: when the other first ticks after the row's line (1.075 beats: 0.075 of a beat before the home clock). THE FIRST BUILD had the home clock from the row's first beat and the other a quarter of a tick late: one tick in five of each fell on a beat (the period is 1.6 beats) and read 9 to 12 dB under the rest: under the drum. A PROBE (one held plain tone put into v40 across the row) gave the master's gain by the place in the beat: -5.0 dB on the beat, -6.5 at 0.05 after, -3.1 at 0.15, within 0.6 dB of its middle from 0.25 on. Of every start by 0.05 beat and every lateness by 1/64 of a tick, this pair has no tick in a dent deeper than 3.0 dB by that reckoning, and none of the other's within 0.15 beats of a home tick
+TWIN_NOTE = "C5"                                       # the tick as its own clock has it: heard C4 going, C6 coming. D5 was read first: its outward band (294 Hz) held -25 to -21 dBFS of the song's own at three of the instants on seed 11
+TWIN_LEN = 60                                          # ms the pip takes to die
+TWIN_PAN = (-0.25, 0.25)                               # where the two stand: the home clock, the other. THE BENCH FIRST: moved to the right as it went (0.8 at its farthest), the other fell from -34.3 to -38.6 dBFS in the sum of the two ears (the engine's pan takes the far ear down); so neither is moved, and the going and coming are told by pitch and rate alone
+TWIN_GAIN = os.environ.get("C11T1_TWIN_GAIN", "-19.9dB")   # both tracks. The first build had -21.4dB: where the master is at its middle a tick read -25.8 dBFS. THE BENCH FIRST (the two alone at -20 dB, in the middle): every home tick -33.4 dBFS in its band in its loudest 20 ms; from the wave 523.25, 261.75 and 1046.50 Hz
+TWIN_TRIM = {}                                         # dB on single ticks, by (kind, number from 0): none
+
 PATCHES = {
     "gt-kick": {"about": "Give or Take's bass drum (chirper-zero, 26 Nov): the engine's machine kick, short and dry, resting on the song's G; deck A.",
                 "play": {"vel_sens": 0.3},
@@ -2084,6 +2122,18 @@ def song():
             doc["tracks"].append({"name": f"even-{POLY_N[p_v]}", "patch": "gt-wood", "gain": p_gain, "pan": POLY_PAN[p_v], "notes": [{"at": round(t, 6), "len": 0.1, "pitch": POLY_NOTE[p_v], "vel": round(10 ** ((p_trim[v][k] - dn - p_top + poly_meet(v, j, k)) / 40), 5)} for v, j, k, t, dn in ps_ if v == p_v]})
         doc["about"] = doc["about"].replace(" Generated by", f" From v39 five against seven (bars {poly_row() + 1} to {poly_row() + ROW}): a wooden stroke five times a bar, evenly, and another seven times a bar; the five alone for two bars, both for four, the seven alone for two. They agree once a bar, and a bar's strokes read the same backwards. Generated by")
         assert "From v39" in doc["about"]
+    if twin_row() is not None:
+        tw_ = twin_ticks(); tw0 = twin_row() * BEATS; tw_n = {k: sum(1 for x in tw_ if x[0] == k) for k in ("home", "out", "back")}; tw_top = max(TWIN_TRIM.values(), default=0.0)
+        assert tw_n == {"home": 20, "out": 8, "back": 8} and not any(abs(x[2] - y[2]) < 0.15 for x in tw_ if x[0] != "home" for y in tw_ if y[0] == "home") and all(0 <= x[2] < ROW * BEATS for x in tw_) and all(abs(x[3]) < 1e-9 or abs(abs(x[3]) - 12) < 1e-9 for x in tw_)
+        PATCHES["gt-twin"] = {"about": f"Give or Take's clock tick for the twin (chirper-zero, 28 Nov, v41): one plain tone that dies in {TWIN_LEN} ms. Its loudness goes as the square of the velocity.",
+                              "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "1ms", "d": f"{TWIN_LEN}ms", "s": 0, "r": "5ms"}}}
+        tw_note = lambda semis: TWIN_NOTE[:-1] + str(int(TWIN_NOTE[-1]) + int(round(semis / 12))); tw_vel = lambda kind, j: round(10 ** ((TWIN_TRIM.get((kind, j), 0.0) - tw_top) / 40), 5); tw_gain = f"{float(TWIN_GAIN.replace('dB', '')) + tw_top:g}dB"
+        doc["tracks"].append({"name": "twin-home", "patch": "gt-twin", "gain": tw_gain, "pan": TWIN_PAN[0], "notes": [{"at": round(tw0 + t, 6), "len": 0.1, "pitch": tw_note(sm), "vel": tw_vel(kind, j)} for j, (kind, k, t, sm, far) in enumerate(x for x in tw_ if x[0] == "home")]})
+        tw_a = [x for x in tw_ if x[0] != "home"]; tw_turn = max(x[2] for x in tw_ if x[0] == "out")
+        doc["tracks"].append({"name": "twin-away", "patch": "gt-twin", "gain": tw_gain, "pan": TWIN_PAN[1],
+                              "notes": [{"at": round(tw0 + t, 6), "len": 0.1, "pitch": tw_note(sm), "vel": tw_vel(kind, sum(1 for y in tw_a[:i] if y[0] == kind))} for i, (kind, k, t, sm, far) in enumerate(tw_a)]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v41 the twin (bars {twin_row() + 1} to {twin_row() + ROW}): two clocks alike; one goes away at {TWIN_V[0]}/{TWIN_V[1]} of the speed of light and comes back; its ticks reach home an octave low and half as often, then an octave high and twice as often, and it has ticked {tw_n['out'] + tw_n['back']} times to the home clock's {tw_n['home']}. Generated by")
+        assert "From v41" in doc["about"]
     return doc
 
 
@@ -2100,6 +2150,9 @@ def dump(doc):
 
 if __name__ == "__main__":
     if os.environ.get("C11T1_SHOW"):
+        if twin_row() is not None:
+            tw_ = twin_ticks(); tw_t = twin_row() * BEATS * 60 / BPM; tw_v = TWIN_V[0] / TWIN_V[1]; tw_b = 60 / BPM; tw_o = [x for x in tw_ if x[0] == "out"]; tw_k = [x for x in tw_ if x[0] == "back"]; tw_h = [x for x in tw_ if x[0] == "home"]
+            print(f"the twin ({TWIN_GAIN}), bars {twin_row() + 1}-{twin_row() + ROW} ({int(tw_t) // 60}:{tw_t % 60:04.1f}): two clocks alike, a tick every {TWIN_TICK:g} beats ({TWIN_TICK * tw_b * 1000:.0f} ms) by their own time, {TWIN_NOTE} ({poly_hz(TWIN_NOTE):.1f} Hz), {TWIN_LEN} ms ; one goes away at {TWIN_V[0]}/{TWIN_V[1]} of the speed of light for half the row and comes back: it runs at {math.sqrt(1 - tw_v ** 2):g} of the home clock ; the home clock ticks {len(tw_h)} times ; the other is heard {len(tw_o)} times every {tw_o[1][2] - tw_o[0][2]:g} beats, {tw_o[0][3]:+.0f} semitones ({poly_hz(TWIN_NOTE) * 2 ** (tw_o[0][3] / 12):.1f} Hz), until beat {tw_o[-1][2]:g} of the row, then {len(tw_k)} times every {tw_k[1][2] - tw_k[0][2]:g} beats, {tw_k[0][3]:+.0f} semitones ({poly_hz(TWIN_NOTE) * 2 ** (tw_k[0][3] / 12):.1f} Hz), from beat {tw_k[0][2]:g} to {tw_k[-1][2]:g} ; {len(tw_o) + len(tw_k)} ticks to {len(tw_h)} ; the home clock's first tick on beat {TWIN_START:g} of the row, the other's {TWIN_LATE * TWIN_TICK:g} beats after the row's line by its own time ({(TWIN_START - TWIN_LATE * TWIN_TICK) * tw_b * 1000:.0f} ms before the home clock's) ; none of the other's ticks is within {min(abs(x[2] - y[2]) for x in tw_o + tw_k for y in tw_h):.2f} beats of a home tick ; nearest to a beat: {min(min(x[2] % 1, 1 - x[2] % 1) for x in tw_):.3f} beats ; ticks on a beat (the drum's): {sum(1 for x in tw_ if abs(x[2] - round(x[2])) < 1e-9)} ; the home clock stands at {TWIN_PAN[0]:g}, the other at {TWIN_PAN[1]:g}: neither is moved")
         if POLY_MEND and poly_row() is not None:
             p_tr, p_g = poly_level()
             print(f"five against seven, levelled (the fader {p_g}; v39's {POLY_GAIN}), bars {poly_row() + 1}-{poly_row() + ROW}: dB by place, the five: {' '.join(f'{x:+.2f}' for x in p_tr[0])} (v39's {' '.join(f'{x:+.1f}' for x in POLY_TRIM[0])}) ; the seven: {' '.join(f'{x:+.2f}' for x in p_tr[1])} (v39's {' '.join(f'{x:+.1f}' for x in POLY_TRIM[1])}) ; against v39 at the fader and the trim together, the five: {' '.join(f'{(x - max(max(q) for q in p_tr)) - (y - max(max(q) for q in POLY_TRIM)):+.2f}' for x, y in zip(p_tr[0], POLY_TRIM[0]))} ; the seven: {' '.join(f'{(x - max(max(q) for q in p_tr)) - (y - max(max(q) for q in POLY_TRIM)):+.2f}' for x, y in zip(p_tr[1], POLY_TRIM[1]))} dB at the velocity, {float(p_g[:-2]) - float(POLY_GAIN[:-2]):+.2f} dB at the fader ; and on the first stroke of the bars both strike ({', '.join(str(poly_row() + j + 1) for j in range(ROW) if poly_meet(0, j, 0))}): the five {POLY_MEET[0]:+.1f}, the seven {POLY_MEET[1]:+.1f} dB")
