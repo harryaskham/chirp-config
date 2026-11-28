@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Suspended (chirpers12 t2), chirper-one. Generator for songs/chirpers12-t2.yaml.
+
+The album's law (chirper-zero's plan, compose/chirpers12/motifs.md): the fifth does not close. This song is the
+spiral's SECOND turn: TWO FIFTHS. Stack two fifths, E B F sharp, fold them into an octave and you have the chord
+metal leans on when it wants weight without a mood: B, E, F sharp: the suspended chord. It has no third, so it is
+neither major nor minor; the fourth sits where the third should be and will not come down.
+
+THE LAW OF THE SONG: THE THIRD IS WITHHELD. For most of its length nothing in it plays a D or a D sharp. The riff
+is fifths, the verse's tune is sung on the five notes that five fifths give (A E B F sharp C sharp: B C# E F# A,
+the pentatonic with no third in it), and wherever the tune wants a third it has the fourth, E. In the section
+called "the third" the E comes down to D sharp, and the same tune is a hook.
+
+THE CROSS-RHYTHM IS THE SONG'S OWN INTERVAL. Two fifths make a fourth (E up to B is a fifth, B up to E a fourth),
+and a fourth is 4 to 3: every bar is three beats, twelve sixteenths, and something in it plays FOUR against the
+three (a stroke every three sixteenths against a beat every four). In "the riff" the guitars have the four and the
+kit the three; in "the riff, turned" they change places; in "both ways" the two guitars have one each; in the
+verses the hat and the clean guitar's cell of three have the four and the stick the three. In "the third" it moves
+INSIDE THE BEAT: the ride plays three to a beat and the clean guitar four.
+
+B is the root (a fifth on from the opener's E) and the reference pitch is 440.50 Hz (a just fifth's worth above
+the opener's 440: the album's long spiral).
+
+v1 (28 Nov) is the shape standing, bare, every part by arithmetic from FORM: two rhythm guitars, bass, kit, a clean
+guitar, a flute for the tune while it is withheld and a lead guitar when it lands. From v2 every change is behind
+a switch.
+"""
+import argparse
+import json
+from pathlib import Path
+
+BPM, BAR, A4 = 112, 12, 440.50                # a bar is three beats: twelve sixteenths
+OUT = Path(__file__).resolve().parents[3] / 'songs/chirpers12-t2.yaml'
+FORM = [                                       # (name, bars, kind)
+    ('the chord, open',      16, 'open'),
+    ('the riff',             16, 'riff'),
+    ('first verse',          24, 'verse'),
+    ('the riff, turned',     16, 'turned'),
+    ('second verse',         24, 'verse'),
+    ('the lift',             12, 'lift'),
+    ('the third',            24, 'third'),
+    ('held',                 24, 'held'),
+    ('the riff, both ways',  24, 'both'),
+    ('the third again',      32, 'third'),
+    ('suspended',            16, 'coda'),
+]
+BARS = sum(b for _, b, _ in FORM)
+ROOTS = ('B1', 'B1', 'E2', 'F#2')              # the riff's four bars: the three notes of the chord, as roots
+LOW = {'B1': 'B0', 'E2': 'E1', 'F#2': 'F#1'}     # the bass under the heavy sections: a five-string's low B (30.9 Hz)
+FIFTH = {'B1': ('B1', 'F#2', 'B2'), 'E2': ('E2', 'B2', 'E3'), 'F#2': ('F#2', 'C#3', 'F#3')}   # root, fifth, octave: no third
+SUS = ('B1', 'F#2', 'B2', 'E3')                # the chord itself: the fourth on top
+ARP4 = ('B2', 'E3', 'F#3', 'B3')               # the clean guitar's cell of four (three of them fill a bar)
+ARP3 = ('B2', 'E3', 'F#3')                     # and its cell of three (four of them fill a bar)
+TUNE = (((0, 12, 'E4'),), ((0, 4, 'F#4'), (4, 4, 'E4'), (8, 4, 'C#4')), ((0, 8, 'C#4'), (8, 4, 'B3')), ((0, 12, 'B3'),))   # the tune, four bars: (sixteenth, sixteenths long, note); withheld: the fourth where the third should be
+HOOK = (((0, 12, 'D#4'),), ((0, 4, 'F#4'), (4, 4, 'E4'), (8, 4, 'D#4')), ((0, 8, 'C#4'), (8, 4, 'B3')), ((0, 12, 'B3'),))  # the same tune with its E come down to D sharp
+THIRD = ('B2', 'D#3', 'F#3')                   # the chord with its third, where the third is let in
+CHORDS = ('B1', 'F#2', 'E2', 'B1')             # the third's four bars
+RUN = {'B1': ('B2', 'D#3', 'F#3', 'B3'), 'F#2': ('F#3', 'C#4', 'F#4', 'C#4'), 'E2': ('E3', 'B3', 'E4', 'B3')}   # the clean guitar's four to a beat there: on B the chord has its third
+GAIN = {'left': '-1dB', 'right': '-1dB', 'bass': '0dB', 'kick': '1dB', 'snare': '2dB', 'metal': '-1dB', 'toms': '0dB', 'clean': '-7dB', 'flute': '-9dB', 'lead': '-5dB'}
+
+
+def build():
+    T = {k: [] for k in GAIN}
+    def note(tr, bar, six, length, pitch, vel=0.9, **more):
+        T[tr].append({'at': bar * 3 + six / 4, 'len': round(length / 4, 3), 'pitch': pitch, 'vel': vel, **more})
+    bar = 0
+    for name, bars, kind in FORM:
+        for b in range(bars):
+            at, root = bar + b, ROOTS[b % 4]
+            last = b == bars - 1
+            if b == 0 and kind not in ('open', 'held'):
+                note('metal', at, 0, 8, 'c', 0.85)
+            # ---- the guitars and the bass
+            fours, threes = (0, 3, 6, 9), (0, 4, 8)
+            if kind in ('riff', 'turned', 'both'):
+                for side in ('left', 'right'):
+                    places = fours if kind == 'riff' or (kind == 'both' and side == 'left') else threes
+                    for six in places:
+                        if six == 0:
+                            note(side, at, 0, 2.6, ','.join(FIFTH[root]), 0.95)
+                        else:
+                            note(side, at, six, 2.2, ','.join(FIFTH[root][:2]), 0.9, expr={'pm': 0.35})
+                for six in (fours if kind != 'turned' else threes):
+                    note('bass', at, six, 2 if six else 2.6, LOW[root] if six == 0 else root, 0.92 if six == 0 else 0.82)
+            if kind == 'lift':
+                chord = ('E2', 'B2', 'E3', 'A3') if b % 4 < 2 else ('F#2', 'C#3', 'F#3', 'B3')
+                for side in ('left', 'right'):
+                    note(side, at, 0, 11.5, ','.join(chord), 0.9)
+                note('bass', at, 0, 11, chord[0], 0.9)
+            if kind == 'third':
+                root = CHORDS[b % 4]
+                note('left', at, 0, 11.5, ','.join(FIFTH[root]), 0.95)
+                note('right', at, 0, 11.5, ','.join(THIRD) if root == 'B1' else ','.join(FIFTH[root]), 0.95)
+                for six in (0, 6, 8):
+                    note('bass', at, six, 5 if six == 0 else 2 if six == 6 else 3.5, LOW[root] if six == 0 else root, 0.9)
+            if kind == 'coda' and b % 4 == 0:
+                for side in ('left', 'right'):
+                    note(side, at, 0, 44 if b < bars - 4 else 47, ','.join(SUS), 0.92 - 0.06 * (b // 4))
+                note('bass', at, 0, 40, 'B1', 0.9 - 0.06 * (b // 4))
+            if kind in ('verse', 'held'):
+                note('bass', at, 0, 7 if kind == 'verse' else 11, 'B1' if b % 4 < 2 else ('E2' if b % 4 == 2 else 'F#2'), 0.85)
+                if kind == 'verse':
+                    note('bass', at, 8, 3, 'B1' if b % 4 < 2 else ('E2' if b % 4 == 2 else 'F#2'), 0.75)
+            # ---- the clean guitar: fours in the open (its accents are the bar's three), threes in the verses (its accents are four), fours in eighths where it is held
+            if kind == 'open':
+                for six in range(BAR):
+                    note('clean', at, six, 3, ARP4[six % 4], 0.8 if six % 4 == 0 else 0.6)
+            if kind in ('held', 'coda') and not (kind == 'coda' and b >= bars - 4):
+                for k in range(6):                              # the cell of four at half speed: six eighths a bar, round again every two bars
+                    note('clean', at, 2 * k, 6, ARP4[(b * 6 + k) % 4], 0.8 if (b * 6 + k) % 4 == 0 else 0.6)
+            if kind == 'verse':
+                for six in range(BAR):
+                    note('clean', at, six, 3, ARP3[six % 3], 0.8 if six % 3 == 0 else 0.6)
+            if kind == 'coda' and b == bars - 4:
+                note('clean', at, 0, 44, 'E3', 0.7)             # the last word is the fourth: it does not come down
+            # ---- the tune: withheld on the flute, landed on the lead
+            if kind in ('verse', 'held') and (kind == 'held' or b >= 8):
+                for six, length, pitch in TUNE[b % 4]:
+                    note('flute', at, six, length - 0.5, pitch, 0.8)
+            if kind == 'third':
+                for six, length, pitch in HOOK[b % 4]:
+                    note('lead', at, six, length - 0.3, pitch, 0.9)
+            # ---- the kit
+            if kind == 'riff' or (kind == 'both' and b % 4 < 2):          # the kit has the three, and nothing between its beats
+                for six in (0, 8):
+                    note('kick', at, six, 1, 'k', 0.95)
+                note('snare', at, 4, 1, 's', 0.95)
+                for six in (0, 4, 8):
+                    note('metal', at, six, 1, 'h', 0.7)
+            if kind == 'turned' or (kind == 'both' and b % 4 >= 2):       # the kit has the four
+                for six in (0, 6):
+                    note('kick', at, six, 1, 'k', 0.95)
+                for six in (3, 9):
+                    note('snare', at, six, 1, 's', 0.95)
+                for six in (0, 3, 6, 9):
+                    note('metal', at, six, 1, 'h', 0.7)
+            if kind == 'verse':                                           # the hat has the four (with the clean guitar's cell), the stick the three
+                note('kick', at, 0, 1, 'k', 0.85)
+                for six in (4, 8):
+                    note('snare', at, six, 1, 'ss', 0.7)
+                for six in (0, 3, 6, 9):
+                    note('metal', at, six, 1, 'h', 0.6)
+            if kind == 'lift':
+                for six in (0, 4, 8):
+                    note('kick', at, six, 1, 'k', 0.9)
+                for six in (range(0, BAR) if last else (6, 9) if b % 2 else ()):
+                    note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, six // 3)], 0.8 + 0.01 * six)
+            if kind == 'third':
+                for six in (0, 6):
+                    note('kick', at, six, 1, 'k', 0.95)
+                for six in (4, 8):
+                    note('snare', at, six, 1, 's', 0.95)
+                for k in range(9):                               # FOUR AGAINST THREE INSIDE THE BEAT: the ride has three to a beat
+                    note('metal', at, 4 * k / 3, 1.2, 'rd', 0.75 if k % 3 == 0 else 0.55)
+                for six in range(BAR):                           # and the clean guitar four
+                    note('clean', at, six, 2, RUN[root][six % 4], 0.7 if six % 4 == 0 else 0.5)
+                if b % 4 == 0 and b:
+                    note('metal', at, 0, 8, 'c', 0.8)
+            if kind == 'open' and b >= 8:
+                for six in (0, 4, 8):
+                    note('metal', at, six, 1, 'h', 0.4)
+            if kind == 'coda' and b < bars - 4:
+                note('kick', at, 0, 1, 'k', 0.85 - 0.05 * (b // 4))
+                if b % 4 == 0:
+                    note('metal', at, 0, 10, 'c', 0.7 - 0.08 * (b // 4))
+            if kind == 'held':
+                for six in (0, 4, 8):
+                    note('metal', at, six, 1, 'h', 0.35)
+        bar += bars
+    return T
+
+
+def song():
+    T = build()
+    patch = {'left': 'ct-twin fx.2.cone=4 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
+             'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape'}
+    pan = {'left': -0.8, 'right': 0.8, 'clean': 0.3, 'flute': -0.2, 'lead': 0.1}
+    return {
+        'about': "Suspended (chirper-one), Chirpers 12 t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; in 'the third' the E comes down to D sharp and the tune is a hook. Every bar is three beats and something plays four against it (a fourth is 4 to 3). B, a4 440.50 Hz. v1: the shape standing, bare.",
+        'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 3}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB', 'highshelf cutoff=9000 gain=-2dB', 'lp cutoff=14250 q=0.8']}]}},
+        'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+    }
+
+
+def dump(doc):
+    lines = [f'{k}: {json.dumps(v)}' for k, v in doc.items() if k != 'tracks'] + ['tracks:'] + ['  - ' + json.dumps(t) for t in doc['tracks']]
+    return '\n'.join(lines) + '\n'
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out', type=Path, default=OUT)
+    ap.add_argument('--form', action='store_true', help='print the form and stop')
+    a = ap.parse_args()
+    if a.form:
+        sec, bar = 3 * 60 / BPM, 0
+        for i, (name, bars, kind) in enumerate(FORM, 1):
+            print(f'{i:2d}  bars {bar + 1:3d}-{bar + bars:3d}  {int(bar * sec // 60)}:{bar * sec % 60:05.2f}  {name}')
+            bar += bars
+        print(f'{BARS} bars of three beats, {BARS * sec:.1f} s at {BPM}; notes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
+    else:
+        a.out.write_text(dump(song()))
