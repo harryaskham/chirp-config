@@ -467,6 +467,17 @@ out: v38). After Alvin Lucier's "I am sitting in a room" (1969): he recorded him
 played the recording into the room and recorded that, over and over, until the words were gone
 and only the room's own notes were left. Here: three knocks a bar in the corridor (bars 17 to
 24), and every bar they have been through the corridor once more.
+
+v41 (28 Nov): RUNNING AT THE CORRIDOR'S END WALL, YOUR STEPS COME BACK NINE FOR EIGHT
+(C11T3_NINE=0 takes it out: v39; v40, the same idea in a new row, was not published: the row
+moved the whole song). Go at a wall at a seventeenth of the speed of sound (72.6 km/h) and
+every sound you make comes back from it (c + v) / (c - v) = 18/16 = 9/8 as often and 9/8 as
+high: nine echoes for eight steps, a whole tone up, each sooner behind its step than the last,
+until you are at the wall. In the corridor's last row (bars 41 to 48), where the side walls
+already close in, a pip on each off-beat the song's click leaves free is the step (three a
+bar; the click is the fourth); its echo is the same pip a tone higher. The wall is reached on
+the bar line where the drum stops at the foot of the stairs.
+It is v16's ratio (the things that go by), heard from the thing itself.
 """
 import json
 import math
@@ -904,6 +915,16 @@ LUC_TAU = 0.080                                      # s a way's ring takes to f
 LUC_Q = 1.0                                          # 1: the textbook peak. THE ENGINE FIRST (b/again1.yaml, the rate read from 60 to 160 ms after the last knock): one pass died at 119 dB a second where 108.6 is written; with 1.3 here it died at 99. (My first reading, over 300 ms, gave 141: it had run into the floor of a 16-bit file)
 LUC_TRIM = (0.0, 5.6, 10.7, 16.0, 21.6, 21.2, 21.4, 21.5)   # dB on a bar's knocks, bar by bar: EVERY SAYING AS LOUD AS THE FIRST. Read on the bench (b/again1.txt) with none: everything's loudest 50 ms fell from -40.7 dBFS in the first bar to -64.7 in the last, the peaks' 6 dB a pass taken off and no more; those (0, 5.4, 10.7, 15.6, 19.7, 22.6, 23.8, 24) put every bar's loudest 50 ms where the first bar's is ON THE BENCH. THE SECOND BUILD: in the song's master the eight bars' loudest 50 ms came out -20.2 -20.3 -20.2 -20.6 -22.2 -18.8 -17.6 -17.6 dBFS on seed 0 and -20.4 -20.6 -20.4 -20.8 -22.0 -18.9 -18.2 -18.0 on seed 11 (the master lifts what is left of the last bars more than it lifts the knocks): each bar turned by the middle of the two seeds' distance from the first bar (-0.00 +0.19 +0.03 +0.44 +1.85 -1.38 -2.38 -2.46 dB)
 LUC_GAIN = os.environ.get("C11T3_LUC_GAIN", "-19.3dB")   # the first bar's fader; bar j is LUC_UP * j lower and LUC_TRIM[j] higher. THE BENCH FIRST (the row alone, -20 dB): every bar's loudest 50 ms -40.7 to -40.7 dBFS; the first build set for -22 dBFS in the song with 18 dB of lift, a guess
+NINE = os.environ.get("C11T3_NINE", "1") != "0" and LUC   # v41: RUNNING AT THE CORRIDOR'S END WALL, YOUR STEPS COME BACK NINE FOR EIGHT. Whoever goes at a wall at 1/NINE_N of the speed of sound hears each of his own sounds come back from it (c + v) / (c - v) = (N + 1) / (N - 1) times as often and as high, sooner each time, until he is at it: the same ratio as the things that go by in v16, heard from the thing. (v40 gave it a new row of its own and was not published: a new row moves the whole song by its own level.)
+NINE_IN = ("the corridor", 3)                         # the section and its row (from 0): bars 41 to 48, the corridor's last: the wall is reached where the stairwell begins and the drum stops (bars 49 to 52). The old music is lowest here in the step's band at the off-beats (rowsat.txt); bars 33 to 40 have a knock on D6 already
+NINE_N = 17                                           # the speed is this fraction of sound's: 18/16 = 9/8: nine echoes for eight steps, and a whole tone (203.9 cents) higher
+NINE_NOTE = "D6"                                      # the step's pip
+NINE_LEN = 25                                         # ms the pip takes to die
+NINE_OFF = 0.5                                        # the beat of every beat a step is on: the off-beat
+NINE_LAW = 10.0                                       # dB an echo is quieter for ten times the way there and back. NOT THE WALL'S (20): at 20 the first echo is 36 dB under the last and only the last three could be heard; written before any build
+NINE_TURN_STEP = {3.5: 4.0}                           # dB a step is turned, by its beat of the bar: what the master takes there, up to 4 (a PROBE before the first build: one held plain tone put into v39 across the row, less v39: -4.1 dB in the middle on beat 3.5; +1.7 and +1.5 on beats 1.5 and 2.5; -21.0 on the click's 0.5)
+NINE_TURN_ECHO = {1: 4.0, 6: 4.0, 8: 4.0, 9: 1.0, 12: 4.0, 13: 4.0, 16: 4.0, 19: 4.0, 20: 4.0, 21: 4.0}   # dB an echo is turned, by its number (from 0): the same probe at the echo's own instant (the three on a beat lose 9.8 to 10.4 dB there: they get 4)
+NINE_GAIN = os.environ.get("C11T3_NINE_GAIN", "-31dB")   # a step that is not turned, and the last echo (26.5 ms behind its step); the two faders are this plus the highest turn. THE BENCH (the two alone at -20 dB): every step -36.6 dBFS in its band in its loudest 20 ms; the first echo 17.7 dB under the last; from the wave the step is 1174.75 Hz and its echo 1321.50 Hz (203.8 cents). The probe's lift in this row is 18.6 dB
 AIR_PAN = 0.4                                          # the other ear
 RAIL_VEL = 0.8
 SONIC_AT = tuple(int(x) for x in os.environ.get("C11T3_SONIC_AT", "90").split(","))    # the bar lines (bars from 0) on which it is nearest: two bars after the last of the three that went by
@@ -1233,6 +1254,18 @@ def whistle_heard(width, n, after):
 def whistle_pipes():
     """Every pipe the click stands in: (its note, metres across, the bar)."""
     return [(p, SOUND / (2 * hz(p)), b) for _, p, _, b0, b1 in pipes() for b in range(b0, b1)] if WHISTLE else []
+
+
+def nine_row():
+    """The first bar (from 0) of the row in which you run at the wall, or None."""
+    sec = next((x for x in SECS if x[0] == NINE_IN[0]), None)
+    return sec[1] + ROW * NINE_IN[1] if NINE and sec is not None and NINE_IN[1] * ROW < sec[2] else None
+
+
+def nine_steps():
+    """(beat of the row the step is on, beat of the row its echo is on, dB the echo is under the last echo) for every step. The echo of what is sent at t comes back at (2 R + (N - 1) t) / (N + 1), R the row's beats: at t = R you are at the wall."""
+    r = ROW * BEATS; ts = [k + NINE_OFF for k in range(r) if k % BEATS]; far = lambda t: 2 * (r - t) / (NINE_N + 1)      # beats between a step and its echo
+    return [(t, (2 * r + (NINE_N - 1) * t) / (NINE_N + 1), NINE_LAW * math.log10(far(t) / far(ts[-1]))) for t in ts]
 
 
 def luc_row():
@@ -2326,6 +2359,18 @@ def song():
             doc["tracks"].append(ag_t)
         doc["about"] = doc["about"].replace(" Generated by", f" From v39 three knocks are said into the corridor again and again (bars {luc_row() + 1} to {luc_row() + ROW}): every bar they have been through the corridor's five ringing ways once more, and bar by bar the knocks go and the corridor's own notes are left (after Alvin Lucier, I am sitting in a room, 1969). Generated by")
         assert "From v39" in doc["about"]
+    if nine_row() is not None:
+        ah_ = nine_steps(); ah0 = nine_row() * BEATS; ah_up = 12 * math.log2((NINE_N + 1) / (NINE_N - 1))
+        assert all(t < e < ROW * BEATS for t, e, d in ah_) and abs(ah_[0][1] - ROW * BEATS / 9 - 8 * ah_[0][0] / 9) < 1e-9 and NINE_N == 17
+        PATCHES["sr-pace"] = {"about": f"Standing Room's step for running at the wall (chirper-zero, 28 Nov, v41): a plain tone that dies in {NINE_LEN} ms. Its loudness goes as the square of the velocity.",
+                              "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "amp": {"a": "0.5ms", "d": f"{NINE_LEN}ms", "s": 0, "r": "5ms"}}}
+        PATCHES["sr-pace-back"] = {"about": f"Standing Room's step come back from the wall ahead (chirper-zero, 28 Nov, v41): the same pip {NINE_N + 1}/{NINE_N - 1} as high ({ah_up:.4f} semitones up).",
+                                   "play": {"vel_sens": 1, "gate": 1}, "synth": {"layers": ["sine phase=0"], "pitch": {"value": round(ah_up, 4)}, "amp": {"a": "0.5ms", "d": f"{NINE_LEN}ms", "s": 0, "r": "5ms"}}}
+        ah_top = max(list(NINE_TURN_STEP.values()) + list(NINE_TURN_ECHO.values()) + [0.0]); ah_gain = f"{float(NINE_GAIN[:-2]) + ah_top:g}dB"
+        doc["tracks"].append({"name": "pace", "patch": "sr-pace", "gain": ah_gain, "pan": 0.0, "notes": [{"at": round(ah0 + t, 6), "len": 0.1, "pitch": NINE_NOTE, "vel": round(10 ** ((NINE_TURN_STEP.get(t % BEATS, 0.0) - ah_top) / 40), 5)} for t, e, d in ah_]})
+        doc["tracks"].append({"name": "pace-back", "patch": "sr-pace-back", "gain": ah_gain, "pan": 0.0, "notes": [{"at": round(ah0 + e, 6), "len": 0.1, "pitch": NINE_NOTE, "vel": round(10 ** ((NINE_TURN_ECHO.get(i, 0.0) - ah_top - d) / 40), 5)} for i, (t, e, d) in enumerate(ah_)]})
+        doc["about"] = doc["about"].replace(" Generated by", f" From v41 you run at the corridor's end wall (bars {nine_row() + 1} to {nine_row() + ROW}): at 1/{NINE_N} of the speed of sound a pip on each off-beat the click leaves free comes back from it 9/8 as fast and a whole tone higher, sooner each time, until the wall is reached where the stairwell begins. Generated by")
+        assert "From v41" in doc["about"]
     return doc
 
 
@@ -2381,6 +2426,9 @@ def echoes(a, b, n=16):
 
 if __name__ == "__main__":
     if os.environ.get("C11T3_SHOW"):
+        if nine_row() is not None:
+            ah_ = nine_steps(); ah_t = nine_row() * BEATS * 60 / BPM; ah_v = SOUND / NINE_N; ah_b = 60 / BPM
+            print(f"running at a wall, your steps come back nine for eight ({NINE_GAIN}), bars {nine_row() + 1}-{nine_row() + ROW} ({int(ah_t) // 60}:{ah_t % 60:04.1f}): 1/{NINE_N} of the speed of sound, {ah_v:.2f} m/s ({ah_v * 3.6:.1f} km/h), from {ah_v * ROW * BEATS * ah_b:.0f} m away ; (c + v) / (c - v) = {NINE_N + 1}/{NINE_N - 1} = {(NINE_N + 1) / (NINE_N - 1):g}: {1200 * math.log2((NINE_N + 1) / (NINE_N - 1)):.1f} cents ; {len(ah_)} steps ({NINE_NOTE}, {hz(NINE_NOTE):.1f} Hz, {NINE_LEN} ms) on beat {NINE_OFF:g} of every beat but the bar's first (the song's click is there) ; their echoes ({hz(NINE_NOTE) * (NINE_N + 1) / (NINE_N - 1):.1f} Hz) every {(NINE_N - 1) / (NINE_N + 1):.4f} of a beat, the first {ah_[0][1] - ah_[0][0]:.3f} beats ({(ah_[0][1] - ah_[0][0]) * ah_b * 1000:.0f} ms) behind its step, the last {ah_[-1][1] - ah_[-1][0]:.4f} ({(ah_[-1][1] - ah_[-1][0]) * ah_b * 1000:.1f} ms) ; the echoes on the beat itself: beats {' '.join(f'{e:g}' for t, e, d in ah_ if abs(e - round(e)) < 1e-9)} of the row ; an echo is {NINE_LAW:g} dB quieter for ten times the way (a wall's own is 20): the first {ah_[0][2]:.1f} dB under the last ; turned (dB): the steps on beat " + " ".join(f"{k:g} {v:+g}" for k, v in sorted(NINE_TURN_STEP.items())) + " ; the echoes numbered " + " ".join(f"{k}:{v:+g}" for k, v in sorted(NINE_TURN_ECHO.items())) + f" ; the two faders {float(NINE_GAIN[:-2]) + max(list(NINE_TURN_STEP.values()) + list(NINE_TURN_ECHO.values()) + [0.0]):g}dB ; the wall is reached on the line of bar {nine_row() + ROW + 1}, where the drum stops")
         if luc_row() is not None:
             ag_sec = luc_row() * BEATS * 60 / BPM; ag_base = float(LUC_GAIN.replace("dB", ""))
             print(f"said again and again, only the room is left ({LUC_GAIN}), bars {luc_row() + 1}-{luc_row() + ROW} ({int(ag_sec) // 60}:{ag_sec % 60:04.1f}): {len(LUC_AT)} knocks a bar (a saw on {LUC_NOTE}, {LUC_KNOCK} ms) on beats " + " ".join(f"{q:g}" for q in LUC_AT) + f" ; bar by bar they have been through 0 to {ROW - 1} passes of the corridor's ways " + " ".join(str(n) for n in LUC_WAYS) + " (" + " ".join(f"{STAND_ROOT * n:.1f}" for n in LUC_WAYS) + f" Hz) ; a pass lifts each way {LUC_UP:g} dB (q " + " ".join(f"{luc_q(n):.1f}" for n in LUC_WAYS) + f": a ring that falls to 1/e in {1000 * LUC_TAU:g} ms) and the {LUC_UP:g} dB are taken off the whole again ; the faders bar by bar: " + " ".join(f"{ag_base - LUC_UP * j + LUC_TRIM[j]:.1f}" for j in range(ROW)) + " dB" + (" ; trims " + " ".join(f"{x:+.1f}" for x in LUC_TRIM) + " dB" if any(LUC_TRIM) else " ; no trims"))
