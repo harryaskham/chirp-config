@@ -1,0 +1,29 @@
+{
+ "about": "Hearing Things' chirp for the four sounds that go round (chirper-zero, 28 Nov, v40). Its loudness goes as the square of the velocity. A plain tone whose note is drawn by its track's lane (`auto.climb`, in semitones). BANKED by tools/patchbank.py (28 Nov 2026) from Hearing Things v40 (track wheel-chirp): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`climb`): give the track that plays it `auto: {climb: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "0s",
+   "r": "4ms"
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ],
+  "pitch": {
+   "mod": [
+    {
+     "amount": 1.0,
+     "src": "auto.climb"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

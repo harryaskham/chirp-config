@@ -1,0 +1,44 @@
+{
+ "about": "Hearing Things' hiss for the four sounds that go round (chirper-zero, 28 Nov, v40). Its loudness goes as the square of the velocity. White noise from 8000 to 12000 Hz. BANKED by tools/patchbank.py (28 Nov 2026) from Hearing Things v40 (track wheel-hiss): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "0s",
+   "r": "4ms"
+  },
+  "filters": [
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 8000,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 12000
+   },
+   {
+    "cutoff": 12000
+   }
+  ],
+  "layers": [
+   {
+    "type": "noise"
+   }
+  ]
+ }
+}

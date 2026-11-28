@@ -1,0 +1,29 @@
+{
+ "about": "Wind Down: the fly of the clock's striking train (v29): a small vane spinning in the air, which keeps the train from running away while the bells are struck: the sound a chiming clock makes that is not a bell. Air from 7.5 to 15 kHz, 150 ms to gather speed, 120 ms to be caught. Its flutter is on its track (a tremolo three times a sixteenth). BANKED by tools/patchbank.py (28 Nov 2026) from Wind Down v29 (tracks fly, fly-hour): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "150ms",
+   "d": "1ms",
+   "r": "120ms"
+  },
+  "filters": [
+   {
+    "cutoff": 7500,
+    "kind": "hp"
+   },
+   {
+    "cutoff": 15000
+   }
+  ],
+  "layers": [
+   {
+    "type": "noise"
+   }
+  ]
+ }
+}

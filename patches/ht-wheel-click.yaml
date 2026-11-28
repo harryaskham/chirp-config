@@ -1,0 +1,21 @@
+{
+ "about": "Hearing Things' click for the ratchet of the four sounds that go round (chirper-zero, 28 Nov, v40). Its loudness goes as the square of the velocity. A plain tone that dies in 6 ms. BANKED by tools/patchbank.py (28 Nov 2026) from Hearing Things v40 (track wheel-ratchet): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0,
+  "vel_sens": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "0.5ms",
+   "d": "6ms",
+   "r": "2ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   }
+  ]
+ }
+}
