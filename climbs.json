@@ -9678,7 +9678,7 @@
     {
       "id": "chirpers12-t4",
       "song": "songs/chirpers12-t4.yaml",
-      "reference": "chirpers — Track 4 (untitled)",
+      "reference": "chirpers — By Degrees",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t4 OUT.wav",
@@ -9694,7 +9694,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Open Fifth",
-        "title": "Track 4 (untitled)",
+        "title": "By Degrees",
         "track": 4,
         "year": 2026
       },
