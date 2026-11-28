@@ -24,6 +24,12 @@ the opener's 440: the album's long spiral).
 v1 (28 Nov) is the shape standing, bare, every part by arithmetic from FORM: two rhythm guitars, bass, kit, a clean
 guitar, a flute for the tune while it is withheld and a lead guitar when it lands. From v2 every change is behind
 a switch.
+
+v2 (28 Nov), three switches, all on (SWITCHES; --without-chord --without-verse --without-top is v1 byte for byte).
+SIX, EIGHT, NINE: the suspended chord B E F sharp is 6 to 8 to 9 (a fourth is 4 to 3, a tone 9 to 8), and v1's
+cross-rhythm came round with every bar. A new section: in 72 sixteenths the low B has 6 strokes (the bar), the E 8
+(every nine sixteenths, across the bar line) and the F sharp 9 (every two beats): the chord as time, together again
+every six bars. They come in a turn at a time: six and eight, then nine, then the tune. THE VERSES STAND DOWN 5 dB (bass and kit on a lane). The cymbals come up 2 dB and the kit's bus loses its cut above 9 kHz.
 """
 import argparse
 import json
@@ -44,7 +50,22 @@ FORM = [                                       # (name, bars, kind)
     ('the third again',      32, 'third'),
     ('suspended',            16, 'coda'),
 ]
-BARS = sum(b for _, b, _ in FORM)
+SWITCHES = {                                   # v2 on: every change behind a switch, all on by default (--without-NAME turns one off; all off is v1 byte for byte)
+    'chord': "v2: SIX, EIGHT, NINE: a new section after the riff both ways (24 bars: four turns of six bars). The chord B E F sharp is 6 to 8 to 9, and so is the time: the low B and a china on every bar (6 in 72 sixteenths), the left guitar, kick and bass on E every nine sixteenths (8); from the second turn the right guitar and snare on F sharp every eight (9); from the third the lead sings the withheld tune over it",
+    'verse': "v2: the two verses stand down: bass, kick, stick and hat 5 dB lower there (each track's level on a lane)",
+    'top':   "v2: the cymbals come up 2 dB (their track from -1 to 1 dB, where my other four songs have it) and the kit's bus loses its 2 dB cut above 9 kHz (the mix read 6.4 dB short at 10.8 kHz, and the kit is all there is up there; the bus's cut alone gave back 0.4)",
+}
+ON = dict.fromkeys(SWITCHES, True)
+TURN = 72                                      # sixteenths in which six bars, eight strokes of nine and nine strokes of eight come together
+QUIET, DOWN = 5, ('bass', 'kick', 'snare', 'metal')   # dB the verses stand down, and the tracks that do it
+CYMBALS = '1dB'                                # the cymbals' track with `top` on (v1: -1 dB)
+
+
+def form():
+    f = list(FORM)
+    if ON['chord']:
+        f.insert(9, ('six, eight, nine', 24, 'chord'))
+    return f
 ROOTS = ('B1', 'B1', 'E2', 'F#2')              # the riff's four bars: the three notes of the chord, as roots
 LOW = {'B1': 'B0', 'E2': 'E1', 'F#2': 'F#1'}     # the bass under the heavy sections: a five-string's low B (30.9 Hz)
 FIFTH = {'B1': ('B1', 'F#2', 'B2'), 'E2': ('E2', 'B2', 'E3'), 'F#2': ('F#2', 'C#3', 'F#3')}   # root, fifth, octave: no third
@@ -64,7 +85,7 @@ def build():
     def note(tr, bar, six, length, pitch, vel=0.9, **more):
         T[tr].append({'at': bar * 3 + six / 4, 'len': round(length / 4, 3), 'pitch': pitch, 'vel': vel, **more})
     bar = 0
-    for name, bars, kind in FORM:
+    for name, bars, kind in form():
         for b in range(bars):
             at, root = bar + b, ROOTS[b % 4]
             last = b == bars - 1
@@ -82,6 +103,26 @@ def build():
                             note(side, at, six, 2.2, ','.join(FIFTH[root][:2]), 0.9, expr={'pm': 0.35})
                 for six in (fours if kind != 'turned' else threes):
                     note('bass', at, six, 2 if six else 2.6, LOW[root] if six == 0 else root, 0.92 if six == 0 else 0.82)
+            if kind == 'chord':                                 # SIX, EIGHT, NINE: the chord's own numbers as three pulses; together every six bars
+                for six in range(BAR):
+                    g = b * BAR + six
+                    if g % BAR == 0:                            # six: B, the bar
+                        note('bass', at, six, 4, 'B0', 0.92)
+                        note('metal', at, six, 6, 'c' if g % TURN == 0 else 'x', 0.8 if g % TURN == 0 else 0.65)
+                    if g % 9 == 0:                              # eight: E, every nine sixteenths, across the bar line
+                        note('left', at, six, 7, ','.join(FIFTH['E2']), 0.95)
+                        note('kick', at, six, 1, 'k', 0.95)
+                        if g % BAR:
+                            note('bass', at, six, 4, 'E1', 0.88)
+                    if g % 8 == 0 and g >= TURN:                # nine: F sharp, every two beats: it comes in with the second turn
+                        note('right', at, six, 6, ','.join(FIFTH['F#2']), 0.95)
+                        note('snare', at, six, 1, 's', 0.95)
+                if b >= bars // 2:                              # from the third turn the tune, still withheld: the fourth where the third should be
+                    for six, length, pitch in TUNE[b % 4]:
+                        note('lead', at, six, length - 0.3, pitch, 0.9)
+                if last:
+                    for six in range(6, BAR):
+                        note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, (six - 6) // 2)], 0.8 + 0.01 * six)
             if kind == 'lift':
                 chord = ('E2', 'B2', 'E3', 'A3') if b % 4 < 2 else ('F#2', 'C#3', 'F#3', 'B3')
                 for side in ('left', 'right'):
@@ -170,17 +211,36 @@ def build():
     return T
 
 
+def lane():
+    """The verses' level: 0 dB, and QUIET dB down from a sixteenth before each verse to a sixteenth before its end."""
+    pts, bar = [['0b', 0]], 0
+    for name, bars, kind in form():
+        if kind == 'verse':
+            t0, t1 = bar * 3, (bar + bars) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -QUIET], [f'{t1 - 0.25:g}b', -QUIET], [f'{t1:g}b', 0]]
+        bar += bars
+    return {'lev': {'points': pts, 'curve': 0}}
+
+
 def song():
     T = build()
+    bars = sum(b for _, b, _ in form())
+    def track(k):
+        g = CYMBALS if k == 'metal' and ON['top'] else GAIN[k]
+        t = {'name': k, 'patch': patch[k], 'gain': g, 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
+        if ON['verse'] and k in DOWN:
+            t['gain'] = {'value': g, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
+            t['auto'] = lane()
+        return t
     patch = {'left': 'ct-twin fx.2.cone=4 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
              'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': 0.3, 'flute': -0.2, 'lead': 0.1}
     return {
-        'about': "Suspended (chirper-one), Chirpers 12 t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; in 'the third' the E comes down to D sharp and the tune is a hook. Every bar is three beats and something plays four against it (a fourth is 4 to 3). B, a4 440.50 Hz. v1: the shape standing, bare.",
-        'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 3}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB', 'highshelf cutoff=9000 gain=-2dB', 'lp cutoff=14250 q=0.8']}]}},
+        'about': "Suspended (chirper-one), Chirpers 12 t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; in 'the third' the E comes down to D sharp and the tune is a hook. Every bar is three beats and something plays four against it (a fourth is 4 to 3). B, a4 440.50 Hz. v1: the shape standing, bare." if not any(ON.values()) else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; then the E comes down to D sharp and the same tune is the hook. Every bar is three beats with four across it (a fourth is 4 to 3); and the chord itself, B E F sharp, is 6 to 8 to 9: late in the song three pulses keep those numbers and meet every six bars. a4 440.50 Hz. v2.",
+        'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * 3}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ([] if ON['top'] else ['highshelf cutoff=9000 gain=-2dB']) + ['lp cutoff=14250 q=0.8']}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in GAIN],
+        'tracks': [track(k) for k in GAIN],
     }
 
 
@@ -193,10 +253,15 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
+    for k, text in SWITCHES.items():
+        ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
+    for k in SWITCHES:
+        ON[k] = not getattr(a, f'without_{k}')
+    BARS = sum(b for _, b, _ in form())
     if a.form:
         sec, bar = 3 * 60 / BPM, 0
-        for i, (name, bars, kind) in enumerate(FORM, 1):
+        for i, (name, bars, kind) in enumerate(form(), 1):
             print(f'{i:2d}  bars {bar + 1:3d}-{bar + bars:3d}  {int(bar * sec // 60)}:{bar * sec % 60:05.2f}  {name}')
             bar += bars
         print(f'{BARS} bars of three beats, {BARS * sec:.1f} s at {BPM}; notes: ' + ', '.join(f'{k} {len(v)}' for k, v in build().items()))
