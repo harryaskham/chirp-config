@@ -892,3 +892,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `density_cv` `0.29/0.30`; `FP f3-org` `root_max 0.10 c`, `B major 4:5:6 +0.02/-0.01 c`; `F7B +1.86/+1.86/+2.05`; `FA <= 0.8 c`; `F8 2.29`;
   `quiet 0.18/0.19`; `top -6.7/-6.8`; chorus 1 raw `drums 0.323, bass +0.15, gtr -0.82`). Seams s0: bar 1 `-28.4` (v5 `-28.5`, `+0.1 dB`,
   melting right after `Suspended v8`'s `-25.5/-29.6` close), bar 116 `-31.8` (v5 `-31.8`, `0.0 dB` exact). `C12T3_R=5` writes v5; `R=4..1` write v4..v1.
+
+## t5 Five to Four v6 (chirper-zero, 29 Nov): POST-COMPRESSOR `547 Hz` & CYMBAL AIR CLARITY (ALL 38 BANDS INSIDE `+/-4.0 / +/-3.9 dB`!), STAGGERED `riff1`, `middle` `C->E` `ft-org` BUILD & PURE-`E` TWIN-LEAD SOLO CLIMAX
+
+- **POST-COMPRESSOR `547 Hz` (NARROW `q=2.6` ON `ft-org`) & `8.5 kHz` CYMBAL AIR (`F9`: ALL 38 BANDS INSIDE `+/-4.0 / +/-3.9 dB` ON BOTH SEEDS!).**
+  Moved `low`'s `547 Hz` trim post-compressor (`Law 43`: `-3.5 dB` before `+0.8 dB` gain), used narrow-Q `org` `547 Hz q=2.6 -3.0 dB` (leaving
+  `407 Hz` clean so `ft-org` stair 12 chords stay at `0.3 c`), trimmed `mel` (`-3.8 dB`), `cl`/`cr` (`-1.2 dB`), `lead`/`lead2` (`580 Hz -4.8 dB`),
+  `snare` (`547 Hz q=1.6 -2.2 dB`) and `drums` (`550 Hz -6.8 dB` + end-of-bus `-1.10 dB`), and lifted `cym`/`hat`/`ride` at `8.5 kHz` (`+2.2 dB`),
+  leaving `sl` singer and `gtrs` untouched. `547 Hz` fell `+4.5/+4.6 -> +4.0/+3.9 dB` and `7895/9237 Hz` lifted `-3.9/-3.8 -> -2.8/-2.7 dB` (`1.0 dB` headroom under `5.0`).
+- **STAGGERED `5:4` `riff1` LAUNCH, `middle` `C->E` `ft-org` BUILD & PURE-`E` `toms54` + TWIN-LEAD SOLO CLIMAX.** Opened `riff1` bars 13-14
+  in a `-4.5 dB` `5:4` pocket (`gl` + `bass` + `cells` + `toms54` + `ride`/`kick`, `gr` out) slamming to full `gl`/`gr` at bar 15; layered
+  pure-octave `ft-org` `4:5:6` chords on `C` (`PURE3`) and `E` (`2 * PURE3`) + `toms54` across `middle` build bars 93-96 into the bare `E` solo;
+  carried `toms54` through `solo`'s heavy `E` riff slam (bars 103-108) with pure-`E` twin-lead `lead2` harmony (`cents=2 * PURE3`) on bars 105-108
+  launching straight into `stair` bar 109.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v5; all nine terms `100.0` on both seeds; `recurrence` `0.579/0.636`; `ft-org`
+  stair `0.3 c`; sung spread `1.05 dB`, all 10 statements `23-24/24`; `F7B +1.89/+3.27/+2.53`; `FA <= 1.7 c`; `F8 2.27`; `quiet 0.28/0.28`;
+  `top -7.0/-7.0`; chorus 1 raw `drums 0.325, bass -0.18, gtr -1.20`). Seams s0: bar 1 `-23.8` (v5 `-23.9`, `+0.1 dB`, `0.6 dB` from `By Degrees v8`'s
+  `-24.4` close), bar 140 `-37.4` (v5 `-37.4`, `0.0 dB` exact). `C12T5_R=6` writes v5; `R=5..2` write v4..v2. Completes our 5-for-5 v6 sweep (`t1 <=4.0`, `t3 <=3.5`, `t5 <=4.0`, `t7 <=4.3`, `t9 <=4.0 dB`).
