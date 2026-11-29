@@ -35,6 +35,10 @@ sixteenths: the second lead, the right guitar's riff and the ride all come three
 the left guitar and the kick and snare; then no distance at all. THREE TO TWO, TO ONE: the second time round the
 bass is a third voice at a third speed, and each slow voice's notes are marked. THE WAY BACK: after seven, the bass
 alone has the five. THE KIT ON ITS BUS.
+
+v4 (29 Nov), three switches, all on (--without-third --without-tune --without-top is v3 byte for byte). THE ROUND
+AT THE BAR HAS THREE VOICES: the bass sings the tune a bar behind the second guitar. THE LEADS AND THE CLEAN
+GUITARS IN TUNE (the pin's tune_sounding). A LOW-PASS AT 12 kHz ON THE KIT'S BUS.
 """
 import argparse
 import json
@@ -69,8 +73,18 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'deep':   "v3: THREE TO TWO, TO ONE: the second time round (the section's last twelve bars) the bass sings the tune at a third speed, every note three times as long: in those twelve bars the clean guitar has it three times, the flute twice, the bass once; and every voice's notes are marked: the ride on the clean guitar's, a stick on the flute's, a kick on the bass's (in place of v1's held D sharp and its hat on the beat)",
     'back':   "v3: THE WAY BACK, eight bars between seven and five again: after the tritone the bass alone says the tune, twice, on the five, over kick and floor tom: no guitars, no cymbals",
     'bus':    "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
+    'third':  "v4: THE ROUND AT THE BAR HAS THREE VOICES: from its seventh bar the bass sings the tune two bars behind the first guitar and one behind the second (it held one note a bar there): three voices, each a bar after the last, two bars before the kit comes in; the bass 8 dB down through that section (a lane on its track), so that it is a third voice and not a bass over two faint guitars",
+    'tune':   "v4: the two leads and the two clean guitars sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: the pin's plucked string otherwise sounds sharp, the more the higher: chirper-zero's finding, chirp-eco's fix): the round's voices an octave apart were not an octave apart",
+    'top':    "v4: a low-pass at 12 kHz on the kit's bus (the band's sections read alone stood over at 14.8 kHz: the cymbals; chirper-zero's remedy)",
 }
 ON = dict.fromkeys(SWITCHES, True)
+SHIPS_OFF = ()
+for _k in SHIPS_OFF:
+    ON[_k] = False
+V4 = ('third', 'tune', 'top')                  # this round's switches: all three off is v3 byte for byte
+THIRD = 6                                      # the round at the bar: the bar (from nought) at which the bass comes in as the third voice
+SOFT = 8                                       # dB the bass stands down there (a lane): as first written it came in 10 dB over the two guitars
+STRINGS = ('lead', 'lead2', 'clean', 'clean2') # the plucked ones that carry the tune
 MIRROR = tuple(tuple(4 - d for d in bar) for bar in HOOK)   # THE FIVE ARE THEIR OWN MIRROR IMAGE about G sharp, the middle of their five fifths (F# C# G# D# A#):
 assert sorted((10 - p) % 12 for p in PENT) == sorted(PENT)  # every interval of the hook turned over exactly, and still on the five. BEAT is its own reverse.
 BACK = 8                                       # bars of the way back
@@ -131,6 +145,8 @@ def build():
         if kind == 'bar':
             voice('clean', s0, s1, 63)
             voice('clean2', s0 + BEATS, s1, 63)
+            if ON['third']:                                         # the third voice: the bass, another bar behind
+                voice('bass', s0 + THIRD * BEATS, s1, ROOT, vel=0.8)
         if kind == 'two':
             voice('lead', s0, s1, 63)
             voice('lead2', s0 + 2, s1, second)
@@ -218,7 +234,7 @@ def build():
                             note(side, at + k / 4, 0.22, low, 0.8, expr={'pm': 0.85})
                 note('bass', at, 2.3, ROOT + SIXTH - 24, 0.92)
                 note('bass', at + 2.5, 2.3, ROOT - 12, 0.92)
-            if kind == 'bar' and b >= 8:
+            if kind == 'bar' and b >= 8 and not ON['third']:
                 note('bass', at, 4.6, ROOT + r, 0.78)
             if kind == 'tempo':                                     # the first time round the two voices are alone; the second, a low D sharp and a hat under them
                 if b % 2 == 0 and b >= CYCLE and not ON['deep']:
@@ -280,6 +296,16 @@ def build():
     return T
 
 
+def soft():
+    """The bass's level: SOFT dB down through the round at the bar, where it is the third voice."""
+    bar0 = 0
+    for title, bars, kind in form():
+        if kind == 'bar':
+            t0, t1 = bar0 * BEATS, (bar0 + bars) * BEATS
+            return {'lev': {'points': [['0b', 0], [f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
+        bar0 += bars
+
+
 def song():
     T, bars = build(), sum(f[1] for f in form())
     patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
@@ -288,9 +314,9 @@ def song():
     return {
         'about': "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v1: the shape standing." if not any(ON.values()) else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; upside down (the five are their own mirror image); and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again, and the tune with its mirror. a4 442.49 Hz. v2.",
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * BEATS}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['third'] and k == 'bass' else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
@@ -304,10 +330,13 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k, text in SWITCHES.items():
-        ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
+        if k in SHIPS_OFF:
+            ap.add_argument(f'--with-{k}', action='store_true', help='on: ' + text)
+        else:
+            ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
     for k in SWITCHES:
-        ON[k] = not getattr(a, f'without_{k}')
+        ON[k] = getattr(a, f'with_{k}') if k in SHIPS_OFF else not getattr(a, f'without_{k}')
     BARS = sum(f[1] for f in form())
     if a.form:
         length, first = BEATS * 60 / BPM, 0
