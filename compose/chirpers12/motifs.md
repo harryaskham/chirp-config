@@ -1016,3 +1016,23 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   bass +0.12, gtr -0.78`). Seams s0: bar 1 `-28.5` (v6 `-28.4`, `-0.1 dB`, `0.6 dB` from `Suspended v9` `-29.1` last 2b), bar 116 `-31.8`
   (v6 `-31.8`, `0.0 dB` exact, `1.9 dB` from `By Degrees v9` `-29.9`). `C12T3_R=6` writes v6; `R=5..1` write v5..v1. **5-for-5 v7 odd-track
   sweep complete: `t1 <=2.8`, `t3 <=2.8/2.9`, `t9 <=3.2`, `t5 <=3.4/3.3`, `t7 <=3.6 dB`.**
+
+## t7 Seven to Five v8 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-2.9/3.0 dB` (`Q=4.5-5.0` A# HARMONIC-COMB PRECISION) & LOCRIAN FINALE CLIMAX
+
+- **ULTRA-NARROW `Q=4.5-5.0` HARMONIC-COMB & `36/45 Hz` SUB PRECISION (`F9`: ALL 38 BANDS STRICTLY INSIDE `+/-2.9/3.0 dB` ON BOTH SEEDS!).**
+  Because `Seven to Five` sits on `A#` (`58.3 Hz`), its even power-chord harmonics peak at `250/342/468 Hz` while adjacent 1/6-oct bands
+  `292/400 Hz` dip; wide `Q=2.4-2.8` filters bled across neighboring bands and canceled adjacent boosts. Switching `gtrs`, post-compressor `low`
+  (`Law 43`), and `drums` to ultra-narrow `Q=4.5-5.0` surgical filters across `245/292/342/400/468 Hz` (plus `640/877 Hz` trims) and splitting
+  the `38/44 Hz` sub pair with narrow `36 Hz q=3.8 +7.8` / `45 Hz q=5.8 -4.6` on post-comp `low` + `kick` `35 Hz q=3.2 +5.8` (leaving `sf-org`
+  and `sf-tone` untouched) pulled all 38 bands down from `+/-3.6/3.6` to **`+/-2.9/3.0 dB`** on both seeds (`s0: 44 +2.9, 38 -2.9, 400 -2.9,
+  877 +2.9, 468 +2.8`; `s11: 38 -3.0, 641 +2.9, 250 +2.9, 44 +2.9, 114 +2.8` — `2.0 dB` headroom under `5.0`).
+- **LOCRIAN FINALE CLIMAX & VERSE 1 BREATH CRAFT (`0` MODE VIOLATIONS, `0` DIFFERENT-E OVERLAPS).** `end` bars 93-94 (final 2-bar heavy
+  Locrian riff after `chorus3`, launching into the bright `A#` crash + bright Shepard tone at bar 95) now carry dark-Locrian `sf-org` tritone
+  poles (`A#3/A#4 -> lower E3/E4`), `toms75`, and a soaring two-voice Locrian `lead`/`lead2` climax fanfare (`100%` Locrian pitches, `"d"` side,
+  zero E-overlaps), tightening `recurrence` `0.582/0.593 -> 0.580/0.571`; `verse1` bars 17-20 breathe `-1.8 dB` deeper on `DYN` before bar 21's
+  bass riff enters (lifting `s11` quiet share `0.25 -> 0.28`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v7; all nine terms `100.0` on both seeds; `recurrence` `0.580/0.571`;
+  `length_cv` `0.51/0.50`; `sf-org` `0.36 c` exact; `F7B +1.09/+1.40/+1.64 dB`; `FA <= 1.0 c`; `F8 1.77`; `quiet 0.22/0.28`; `top -6.2/-6.2`;
+  chorus 1 raw `drums 0.329, bass -0.22, gtr -0.99`). Seams s0: bar 1 `-21.6` (v7 `-21.9`, `+0.3 dB`), bar 100 `-22.7` (v7 `-23.0`, `+0.3 dB`,
+  `0.1 dB` match into `Flight v9` `-22.8`). `C12T7_R=9` writes v7; `R=8..3` write v6..v1. **Three of five odd tracks now sit inside `<= 3.0 dB`
+  (`t1 <=2.8`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
