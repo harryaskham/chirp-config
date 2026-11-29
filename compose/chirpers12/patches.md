@@ -67,6 +67,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `fx.3.bands.0.gain` | 1 | 1 | `-3dB` in 6 |  |
 | `fx.3.bands.1.gain` | 1 | 1 | `3dB` in 6 |  |
 
+## `m8-clean`: 5 songs, 5 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
+
 ## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 5
 
 | field | tracks | songs | values (the songs) | |
@@ -95,10 +101,4 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.layers.0.tune_sounding` | 10 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 | `fx.1.file` | 5 | 5 | `jester/cookie-monster` in 1, 3, 5, 7, 9 |  |
 | `synth.layers.0.pick` | 5 | 5 | `0.13` in 1, 3, 5, 7, 9 |  |
-
-## `m8-clean`: 4 songs, 4 tracks; never as it comes
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 4 | 4 | `true` in 2, 4, 6, 10 | AGREED |
 
