@@ -55,13 +55,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.pitch.mod.1.amount` | 10 | 5 | `0.01` in 1, 3, 5, 7, 9 | AGREED |
 | `fx.6.mix` | 10 | 5 | `0` in 1, 3, 5, 7, 9 | AGREED |
 
-## `lead-tape`: 5 songs, 7 tracks; never as it comes
+## `lead-tape`: 5 songs, 8 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `fx.6.kind` | 7 | 5 | `room` in 2, 4, 6, 8, 10 | AGREED |
-| `fx.6.decay` | 7 | 5 | `1.8s` in 2, 4, 6, 8, 10 | AGREED |
-| `synth.layers.0.tune_sounding` | 7 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
+| `fx.6.kind` | 8 | 5 | `room` in 2, 4, 6, 8, 10 | AGREED |
+| `fx.6.decay` | 8 | 5 | `1.8s` in 2, 4, 6, 8, 10 | AGREED |
+| `synth.layers.0.tune_sounding` | 8 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
 | `fx.4.mix` | 1 | 1 | `0` in 6 |  |
 | `fx.6.mix` | 1 | 1 | `0.06` in 6 |  |
 | `fx.3.bands.0.gain` | 1 | 1 | `-3dB` in 6 |  |
