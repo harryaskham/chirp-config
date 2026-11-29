@@ -71,6 +71,12 @@ ANSWER (inverse whole-tone major-third counter-voice on lead2 in the stair has a
 LIFT2 (+3 dB post-amp lane on lead2 during the landing climax b >= 20 only). C5PURE (pure 3*F3 = 528.0000 Hz C5 on
 lead and 1.5*F3 = 264.0000 Hz C4 on lead2 in the landing). GLIDE (-6 to 0 dB opening fade-in on pipe across bars
 1-6, matching Seven to Five's -23.5 ending, plus v7 about).
+
+v8 (29 Nov), five switches on (--without-fifth_bar1 --without-land_bloom --without-bare_shimmer --without-sub5
+--without-fill133 is v7 byte for byte). FIFTH_BAR1 (pure 2:3:4 fl-fifth drone blooms right at bar 1 of the landing).
+LAND_BLOOM (warm m8-clean pentatonic arpeggio F2..C4 in the landing b >= 4, adding pure 5-note clean shimmer under the landing hook (+0.1 dB at 213 Hz)). BARE_SHIMMER (clean whole-tone major-third shimmer + phrase-2 3-sixteenth toms + +5 dB pipe lane in nine against eight only, separating sec 4 from
+climbing). SUB5 (bass/kick 38 & 78/80 Hz + drums 5400 Hz +3.2 dB pulling all 38 whole-song bands inside +/-4.8 dB;
+v8 about). FILL133 (surgical 133 Hz lift on bass + right guitar filling band-alone 133 Hz).
 """
 import argparse
 import json
@@ -130,6 +136,11 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'lift2':  "v7: LIFT lead2 (+3 dB POST-AMP LANE) IN THE LANDING'S CLIMAX (b >= 20) ONLY: brings the lower-octave hook doubling (bloom) right beside lead (-5 dB effective) without touching crown or answer in the stair",
     'c5pure': "v7: PURE 3:2 FIFTH (528.0000 Hz C5 ON lead, 264.0000 Hz C4 ON lead2) IN THE LANDING: locks the climax hook's fifth degree zero-beat to fl-fifth's pure 264.0000 Hz drone",
     'glide':  "v7: GENTLE OPENING EMERGENCE OUT OF SEVEN TO FIVE (-23.5 dBFS) INTO THE STAIR (bar 1-2 -17.1 -> -22.0 dBFS, full section -18.6 dBFS): -6 dB to 0 dB auto.lev fade-in over bars 1-6 on pipe (bell ratios untouched; ending and up again unchanged at -21.4 into Seven to Four -21.1), plus v7 about string",
+    'fifth_bar1':   "v8: PURE 2:3:4 fl-fifth DRONE BLOOMS AT BAR 1 OF THE LANDING (b == 0 instead of b == 4): the moment the stair stops at 4:30, F3/C4/F4 opens with the guitars, differentiating landing bars 1-4 from no fifth and pulling rec down",
+    'land_bloom':   "v8: WARM CLEAN-GUITAR PENTATONIC ARPEGGIO IN THE LANDING (b >= 4; m8-clean tune_sounding=true, F2..C4 = 132..264 Hz, 0 off F pentatonic): adds clean pentatonic shimmer inside the landing (+0.1 dB at land-alone 213 Hz under the heavy wall; 133/156 Hz lift came from sub5 + fill133)",
+    'bare_shimmer': "v8: DIFFERENTIATE NINE AGAINST EIGHT FROM CLIMBING (0 off whole-tone): adds crisp m8-clean whole-tone stair major-third shimmer across nine against eight, phrase-2 3-sixteenth tom accents on steps 0 and 3, and +5 dB pipe lane during nine against eight only, pulling rec from 0.663/0.663 down to 0.633/0.632 and lifting barvariety 63.5/66.0 -> 67.6/68.9",
+    'sub5':         "v8: PULL ALL 38 WHOLE-SONG BANDS STRICTLY INSIDE +/-4.8 dB ON BOTH SEEDS: bass lowshelf 42 +8.5 / 38 +9 / 74 -9.5 (q=1.5) / 155 +3.5 dB, kick 44 +6.5 / 38 +11 / 74 -5.5 (q=1.5) dB, left/right 78 Hz -3.5 dB, drums 5400 Hz +4.5 dB, firmer Eb1 landing turnaround, plus v8 about string",
+    'fill133':      "v8: FILL band-alone 133/156 Hz HOLE (+2.1/+1.6 dB vs --without-fill133: -9.2/-6.3 -> -7.1/-4.7 dB): surgical 133 Hz +4.5 dB on bass and +2.5 dB on left/right guitars (barvariety 65.2/61.2 -> 67.6/68.9)",
 }
 ON = dict.fromkeys(SWITCHES, True)
 SHIPS_OFF = ('full', 'pad')
@@ -137,7 +148,12 @@ for _k in SHIPS_OFF:
     ON[_k] = False
 PIPE = {'fl-pipe': {'synth': {'layers': [{'type': 'additive', 'partials': [[1, 1], [2, 0.5], [4, 0.25]], 'damp': 0}], 'amp': {'a': '8ms', 'd': '0ms', 's': 1, 'r': '90ms'}}}}   # a pipe with only its octaves and NOTHING after it: no drive, no Leslie, no hall (a hall moves the cluster: chirper-zero)
 GAP, BAND = 2, ('climb', 'riff', 'tune', 'bare', 'both')   # bars of the stair alone at the end of each of the band's sections
-V7 = ('wide', 'answer', 'lift2', 'c5pure', 'glide')   # this round's switches: all five off is v6 byte for byte
+V8 = ('fifth_bar1', 'land_bloom', 'bare_shimmer', 'sub5', 'fill133')   # this round's switches: all five off is v7 byte for byte
+BASS_EQ8 = [{'type': 'eq', 'bands': ['lowshelf cutoff=42 gain=8.5dB', 'peak cutoff=38 q=1.2 gain=9dB', 'peak cutoff=74 q=1.5 gain=-9.5dB', 'peak cutoff=155 q=0.75 gain=3.5dB']}]
+KICK_EQ8 = [{'type': 'eq', 'bands': ['lowshelf cutoff=44 gain=6.5dB', 'peak cutoff=38 q=1.1 gain=11dB', 'peak cutoff=74 q=1.5 gain=-5.5dB']}]
+CLEAN_LAND_GAIN = '-7dB'
+BARE_PIPE_DB = 5.0                             # dB pipe lifts on its lane during nine against eight only (bare_shimmer)
+V7 = ('wide', 'answer', 'lift2', 'c5pure', 'glide')   # v7's switches
 BASS_EQ7 = [{'type': 'eq', 'bands': ['lowshelf cutoff=42 gain=5.5dB', 'peak cutoff=78 q=1.1 gain=-4.5dB', 'peak cutoff=155 q=0.75 gain=3dB']}]
 KICK_EQ7 = [{'type': 'eq', 'bands': ['lowshelf cutoff=46 gain=5dB', 'peak cutoff=38 q=0.9 gain=5dB', 'peak cutoff=82 q=1.2 gain=-2.5dB']}]
 LIFT2_DB, GLIDE_DB = 3.0, 6.0                  # dB lead2 lifts in landing bloom; dB pipe fades up from over bars 1-6
@@ -166,7 +182,7 @@ def bell(midi):
 
 
 def build():
-    T = {k: [] for k in list(GAIN) + (['pipe'] if ON['pipe'] else []) + (['drone'] if ON['fifth'] and ON['drone'] else []) + (['lead2'] if ON['crown'] or ON['bloom'] or ON['answer'] else [])}
+    T = {k: [] for k in list(GAIN) + (['pipe'] if ON['pipe'] else []) + (['drone'] if ON['fifth'] and ON['drone'] else []) + (['lead2'] if ON['crown'] or ON['bloom'] or ON['answer'] else []) + (['clean'] if ON['land_bloom'] or ON['bare_shimmer'] else [])}
     def note(tr, at, length, pitch, vel=0.9, **more):               # at and length in beats
         T[tr].append({'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more})
     bar0 = 0
@@ -207,6 +223,11 @@ def build():
                         note(side, at, 0.7, f'{name(p)},{name(p + 12)}', 0.85, expr={'pm': 0.3})
                 if kind == 'bare':                                  # the kick has the nine
                     note('kick', at, 0.25, 'k', 0.95)
+                    if ON['bare_shimmer']:
+                        cp = 53 + 2 * k                             # F3..D#4 whole-tone stair + major third (+4 = 2 whole tones, 0 fifths!)
+                        note('clean', at, 0.62, f'{name(cp)},{name(cp + 4)}', 0.72 if k == 0 else 0.58)
+                        if n >= steps // 2 and k in (0, 3):         # phrase-2 3-sixteenth tom pulse separating nine against eight from climbing
+                            note('toms', at, 0.3, 't1' if k == 0 else 'ft', 0.68)
         # ---- the Hammond does not climb: F, A, C sharp, held a phrase at a time where the whole band plays
         if ON['pad'] and ON['pipe'] and ON['through'] and kind in ('climb', 'riff', 'tune', 'both'):
             for ph in range(1 if kind == 'climb' else 0, bars // PHRASE):
@@ -256,18 +277,25 @@ def build():
                     else:
                         for q in (0, 1.5, 3):
                             note(side, at + q, 1.3 if q < 3 else 0.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
-                if ON['drone'] and b == 4:                          # ONE open fifth, held to the end of the landing
+                if ON['drone'] and b == (0 if ON['fifth_bar1'] and ON['fifth'] else 4):   # ONE open fifth, held to the end of the landing
                     if ON['fifth']:                                 # pure 2:3:4 of F3 on fl-fifth (no sub-octave, fifth drawbars restored)
                         f3 = A4 * 2 ** ((53 - 69) / 12)
                         for r0 in (1, 1.5, 2):
-                            note('drone', at, (bars - 4) * 4 - 0.5, f'{f3 * r0:.4f}hz', 0.7)
+                            note('drone', at, (bars - b) * 4 - 0.5, f'{f3 * r0:.4f}hz', 0.7)
                     else:
                         note('organ', at, (bars - 4) * 4 - 0.5, 'F3,C4,F4', 0.7)   # (with F2 and C3 in it the song read 7.0 over at 83 Hz)
                 if ON['full']:                                      # the organ pulls the fifth: root and fifth in two octaves, held
                     note('organ', at, 3.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r, 60 + r)), 0.8)
                 note('bass', at, 1.4, F1 + r, 0.92)
                 note('bass', at + 1.5, 1.4, F1 + 12 + r, 0.85)
-                note('bass', at + 3, 0.9, F1 - 2 if ON['turn'] and b % 4 in (1, 3) else F1 + 12 + r, 0.85)   # E flat 1 (39.2 Hz) turnaround to A flat and F
+                eb_turn = ON['turn'] and b % 4 in (1, 3)
+                note('bass', at + 3, 1.0 if eb_turn and ON['sub5'] else 0.9, F1 - 2 if eb_turn else F1 + 12 + r, 0.96 if eb_turn and ON['sub5'] else 0.85)   # E flat 1 (39.2 Hz) turnaround
+                if ON['land_bloom'] and b >= 4:                     # pure 5-note F-pentatonic (F Ab Bb C Eb, 0 G!) arpeggio filling 133/156/213 Hz
+                    arp = {0: (41, 48, 53, 56, 53, 48, 51, 48),
+                           3: (44, 51, 56, 60, 56, 51, 53, 51),
+                           5: (46, 53, 58, 60, 58, 53, 56, 53)}[r]
+                    for idx_a, ap in enumerate(arp):
+                        note('clean', at + idx_a * 0.5, 0.9, ap, 0.78 if idx_a in (0, 4) else 0.66)
                 if b >= 4:
                     t = at
                     f3 = A4 * 2 ** ((53 - 69) / 12)
@@ -334,25 +362,30 @@ def lead2_lane():
 
 
 def pipe_glide():
-    """pipe emerges smoothly from -GLIDE_DB to 0 dB across bars 1-6 of the stair (ending untouched)."""
-    return {'lev': {'points': [['0b', -GLIDE_DB], ['24b', 0]], 'curve': 0}}
+    """pipe emerges smoothly from -GLIDE_DB to 0 dB across bars 1-6; with bare_shimmer lifts +BARE_PIPE_DB in nine against eight."""
+    pts = [['0b', -GLIDE_DB], ['24b', 0]] if ON['glide'] else [['0b', 0]]
+    if ON['bare_shimmer']:
+        b0 = sum(b for _, b, k in FORM[:4]) * 4
+        b1 = b0 + FORM[4][1] * 4
+        pts += [[f'{b0 - 0.25:g}b', 0], [f'{b0:g}b', BARE_PIPE_DB], [f'{b1 - 0.25:g}b', BARE_PIPE_DB], [f'{b1:g}b', 0]]
+    return {'lev': {'points': pts, 'curve': 0}}
 
 
 def song():
     T = build()
     names = list(T)
-    gain = {**GAIN, 'pipe': PIPE_GAIN, 'drone': GAIN['organ'], 'lead2': LEAD2_GAIN}
+    gain = {**GAIN, 'pipe': PIPE_GAIN, 'drone': GAIN['organ'], 'lead2': LEAD2_GAIN, 'clean': CLEAN_LAND_GAIN}
     lverb = ' fx.6.kind=room fx.6.decay=1.8s' if ON['room'] else ''
     patch = {'pipe': 'fl-pipe', 'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'organ': 'fl-stair', 'drone': 'fl-fifth', 'lead': f'lead-tape{lverb}', 'lead2': f'lead-tape{lverb}'}
-    pan = {'left': -0.8, 'right': 0.8, 'organ': 0, 'lead': 0.15, 'lead2': -0.25}
+             'organ': 'fl-stair', 'drone': 'fl-fifth', 'lead': f'lead-tape{lverb}', 'lead2': f'lead-tape{lverb}', 'clean': 'm8-clean'}
+    pan = {'left': -0.8, 'right': 0.8, 'organ': 0, 'lead': 0.15, 'lead2': -0.25, 'clean': 0.28}
     return {
-        'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing." if not any(ON.values()) else ("Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a dry pipe in every octave at once all through, while guitars and bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: pure 2:3:4 F3/C4/F4 on fl-fifth and the album's hook sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v7." if ON['glide'] and ON['room'] else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a dry pipe in every octave at once all through, while guitars and bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: pure 2:3:4 F3/C4/F4 on fl-fifth and the album's hook sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v6." if ON['room'] else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top. Alone, the stair is a dry pipe in every octave at once, each note's level by its height: it rises and gets nowhere. With the band it is the Hammond's, and the guitars and the bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: F and C, the stair stops, the organ holds the open fifth and the album's hook is sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v2.".replace('the organ holds the open fifth and ', '' if not ON['full'] else 'the organ holds the open fifth and ')),
+        'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing." if not any(ON.values()) else ("Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a dry pipe in every octave at once all through, while guitars and bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: pure 2:3:4 F3/C4/F4 on fl-fifth and the album's hook sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v8." if ON['sub5'] and ON['glide'] and ON['room'] else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a dry pipe in every octave at once all through, while guitars and bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: pure 2:3:4 F3/C4/F4 on fl-fifth and the album's hook sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v7." if ON['glide'] and ON['room'] else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a dry pipe in every octave at once all through, while guitars and bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: pure 2:3:4 F3/C4/F4 on fl-fifth and the album's hook sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v6." if ON['room'] else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top. Alone, the stair is a dry pipe in every octave at once, each note's level by its height: it rises and gets nowhere. With the band it is the Hammond's, and the guitars and the bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: F and C, the stair stops, the organ holds the open fifth and the album's hook is sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v2.".replace('the organ holds the open fifth and ', '' if not ON['full'] else 'the organ holds the open fifth and ')),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 4}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['peak cutoff=5500 q=0.7 gain=1.5dB'] if ON['wide'] else []) + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ((['peak cutoff=5400 q=0.7 gain=4.5dB'] if ON['sub5'] else ['peak cutoff=5500 q=0.7 gain=1.5dB']) if ON['wide'] else []) + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'patches': {**PATCHES, **(PIPE if ON['pipe'] else {}), **(FIFTH_PATCH if ON['fifth'] and ON['drone'] else {})},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in ('lead', 'lead2') else ''), **({'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': stair_trim()} if ON['through'] and ON['pipe'] and k == 'bass' else {'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': lead2_lane()} if ON['lift2'] and k == 'lead2' else {'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': pipe_glide()} if ON['glide'] and k == 'pipe' else {'gain': gain[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': BASS_EQ7 if ON['wide'] else BASS_EQ} if ON['margin'] and k == 'bass' else {'fx': KICK_EQ7 if ON['wide'] else KICK_EQ} if ON['margin'] and k == 'kick' else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in names],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in ('lead', 'lead2', 'clean') else ''), **({'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': stair_trim()} if ON['through'] and ON['pipe'] and k == 'bass' else {'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': lead2_lane()} if ON['lift2'] and k == 'lead2' else {'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': pipe_glide()} if (ON['glide'] or ON['bare_shimmer']) and k == 'pipe' else {'gain': gain[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': [{'type': 'eq', 'bands': ((BASS_EQ8 if ON['sub5'] else BASS_EQ7) if ON['wide'] else BASS_EQ)[0]['bands'] + (['peak cutoff=133 q=1.2 gain=4.5dB'] if ON['fill133'] else [])}]} if ON['margin'] and k == 'bass' else {'fx': [{'type': 'eq', 'bands': ['peak cutoff=133 q=1.2 gain=4.5dB']}]} if ON['fill133'] and k == 'bass' else {'fx': (KICK_EQ8 if ON['sub5'] else KICK_EQ7) if ON['wide'] else KICK_EQ} if ON['margin'] and k == 'kick' else {'fx': [{'type': 'eq', 'bands': (['peak cutoff=78 q=0.8 gain=-3.5dB'] if ON['sub5'] else []) + (['peak cutoff=133 q=1.0 gain=2.5dB'] if ON['fill133'] else [])}]} if (ON['sub5'] or ON['fill133']) and k in ('left', 'right') else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in names],
     }
 
 
