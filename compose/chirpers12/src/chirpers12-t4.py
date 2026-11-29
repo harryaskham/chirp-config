@@ -49,6 +49,11 @@ riff's drums (the kick on the cells of three); in phrygian the tune is over bass
 chords, only the root and its flat fifth held: 2 to 3 points worse. Both for the same reason: where the tune takes
 over from the riff the scorer's cut sits on its line (0.12 to 0.17 against 0.15), and anything that touches the
 riff or the tune moves which of the five handovers count.
+
+v4 (29 Nov), four switches: three on, one written and shipped off (--without-early --without-soft --without-tune
+is v3 byte for byte). THE TUNE COMES EARLY: over the riff's last four bars in each heavy mode, with the stack.
+THE BASS SOFT IN THE OPENING. THE LEAD AND THE CLEAN GUITAR IN TUNE (the pin's tune_sounding). OFF (--with-over):
+the chords over the root under the tune: it clears the low octave and thins the band.
 """
 import argparse
 import json
@@ -78,12 +83,20 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'own':   "v3, WRITTEN AND SHIPPED OFF (--with-own: 92.118 / 91.285 where the song without it reads about 94.8: the scorer's cuts where the tune takes over sit on its line and fall differently; with the guitars out for only four bars of phrygian it read 94.977 / 91.309): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE (the notes do not change): in aeolian the kick stays on the cells of three with the ride (the riff's drums go on under the tune); in phrygian the guitars are out for the whole tune: the lead over bass and kit alone, the kick on the cells: the song is at its barest just before it is at its darkest; in locrian there are no chords at all: the guitars hold the root and its flat fifth, the chord that cannot be a power chord, through all four bars, and the kick is on the cells",
     'tight': "v3, WRITTEN AND SHIPPED OFF (--with-tight: 94.823 / 91.271 where the song without it reads 94.715 / 94.758: it gives the heavy sections about 1 dB at 114 to 213 Hz and makes the riff different enough from the tune that the scorer cuts there on one seed and not the other): the two rhythm guitars' amp low cut from 220 Hz to 150 (fx.1.tight=150, as Round, Flight and Comma have it): the song read 6 to 8 dB short at 114 to 182 Hz",
     'bus':   "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
+    'early': "v4: THE TUNE COMES EARLY: in each of the five heavy modes the lead sings the tune once over the riff's last four bars, and the clean stack comes back with it; then three times over the chords as before: four bars of riff alone, four of riff and tune, twelve of tune (the handover from riff to tune was one step and the scorer's cut sat on its line there)",
+    'over':  "v4, WRITTEN AND SHIPPED OFF (--with-over: 94.175 / 94.153): under the tune the chords on the sixth, fourth and fifth degrees sit OVER the root, not under it (guitars and bass an octave up: 92 to 117 Hz for 46 to 58). It does what it was for: the heavy sections read alone come from 8.0 and 9.2 dB over at 44 and 61 Hz to 0.6 under and 2.0 over; AND IT THINS THEM: 156 to 250 Hz from about 4 short to 5.3 to 7.9 short (the low chords' harmonics were the band's body there), and the whole song reads 9.0 short at 38 Hz and 10.4 at 156",
+    'soft':  "v4: in the opening the bass comes in under the stack 8 dB down (a lane on its track): as written the level rose 14.6 dB at the ninth bar, a bass with a stack somewhere over it",
+    'tune':  "v4: the lead and the clean guitar sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: chirper-zero's finding, chirp-eco's fix): read by chirper-zero's placeread.py on the lead alone, all 218 of its notes: 6.5 and 7.0 cents over in the mean on two seeds (to 14.6), with it 0.5 and 0.1 under",
     'turns': "v2: at each flat the falling semitone is said by a darker voice (flute, flute, lead, lead, lead, the two guitars, then flute and lead together) and under the stack instead of over it",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('land', 'own', 'tight')
+SHIPS_OFF = ('land', 'own', 'tight', 'over')
 for _k in SHIPS_OFF:
     ON[_k] = False
+V4 = ('early', 'over', 'soft', 'tune')         # this round's switches (over ships off): the other three off is v3 byte for byte
+EARLY = 4                                      # bars of the riff's eight over which the tune is already sung
+SOFT = 8                                       # dB the bass stands down in the opening
+STRINGS = ('lead', 'clean')                    # the plucked ones that carry the tune and the stack
 V3 = ('own', 'tight', 'bus')                   # this round's switches: all three off is v2 byte for byte
 DROP = 12                                      # phrygian: bars of the tune without the guitars: all of it
 KIT = ('kick', 'snare', 'metal', 'toms')
@@ -131,14 +144,15 @@ def build():
                 continue
             b -= turn
             stated = b < STATED                                    # then the riff states the mode, and the tune is sung in it
+            early = ON['early'] and kind == 'mode' and heavy >= 3 and stated and b >= STATED - EARLY   # the tune already, over the riff
             # ---- the stack: the scale as fifths from the root, an eighth each: one bar
-            if not end and not (ON['rest'] and heavy >= 3 and stated):
+            if not end and not (ON['rest'] and heavy >= 3 and stated and not early):
                 for k, d in enumerate(STACK):
                     note('clean', at, k, 1.6, ROOT + iv[d] + (12 if d in UP else 0), (0.8 if k == 0 else 0.62) - (0.1 if heavy >= 5 else 0))
             elif b == bars - turn - 2:
                 note('clean', at, 0, 13.5, ROOT + iv[0], 0.75)     # the last word: the root, a semitone under the first
             # ---- the tune: on the flute while the band is light, on the lead guitar when it is not
-            if kind != 'open' and not stated:
+            if kind != 'open' and (not stated or early):
                 for d, up, e, length in TUNE[b % 4]:
                     note('flute' if heavy <= 2 else 'lead', at, e, length - 0.2, 61 + iv[d] + 12 * up, 0.85)
                     if kind == 'coda' and heavy:                   # the landing: the flute has it too, an octave over the lead
@@ -163,7 +177,7 @@ def build():
             # ---- under the tune: the same four chords by degree (one, six, four, five), each a root and the note a fifth up THE SCALE: the flats change them
             if heavy >= 3 and not stated and not end:
                 r = CHORDS[b % 4]
-                low = 37 + deg(r) - (12 if r else 0)
+                low = 37 + deg(r) - (12 if r and not ON['over'] else 0)
                 for side in ('left', 'right'):
                     if ON['own'] and kind == 'mode' and heavy == 6 and b - STATED < DROP:
                         continue                                   # phrygian: the tune's first bars over bass and kit alone
@@ -225,6 +239,12 @@ def build():
     return T
 
 
+def soft():
+    """The bass's level: SOFT dB down through the opening, where it is under the stack alone."""
+    t1 = FORM[0][1] * BAR / 2
+    return {'lev': {'points': [['0b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
+
+
 def song():
     T = build()
     amp = ' fx.1.tight=150' if ON['tight'] else ''
@@ -236,7 +256,7 @@ def song():
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': GAIN[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['soft'] and k == 'bass' else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
