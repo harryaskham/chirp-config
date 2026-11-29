@@ -1,0 +1,111 @@
+{
+ "about": "Clean 8-string for dissonant arpeggios and ambient parts \u2014 bright string, chorus, delay, big room. BANKED by tools/patchbank.py (29 Nov 2026) from `m8-clean` as the songs left it: `synth.layers.0.tune_sounding=true` (5 of 5 tracks, 4 songs). The songs that use `m8-clean`: tracks 2, 4, 6, 10. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "depth": 0.4,
+   "mix": 0.25,
+   "rate": 0.6,
+   "type": "chorus"
+  },
+  {
+   "mix": 0.22,
+   "ping_pong": true,
+   "time": "3/8",
+   "tone": "2.5k",
+   "type": "delay"
+  },
+  {
+   "damp": 0.55,
+   "mix": 0.32,
+   "size": 0.85,
+   "type": "reverb"
+  }
+ ],
+ "gain": "-6dB",
+ "play": {
+  "frets": 24,
+  "gate": 1.6,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.08
+  },
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.6,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "400ms"
+  },
+  "filters": [
+   {
+    "cutoff": "6k"
+   },
+   {
+    "cutoff": 90,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "body": 0.25,
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "vel"
+      },
+      {
+       "amount": 0.05,
+       "src": "rand"
+      }
+     ],
+     "value": 0.55
+    },
+    "decay": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "vel"
+      }
+     ],
+     "value": "5s"
+    },
+    "pick": 0.18,
+    "tune_sounding": true,
+    "type": "pluck"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "600ms",
+    "fade": "800ms",
+    "rate": "4.8hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.04,
+     "src": "rand"
+    },
+    {
+     "amount": 0.08,
+     "src": "lfo.vib"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

@@ -52,11 +52,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
 | `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 
-## `lead-tape`: 5 songs, 6 tracks; as it comes in tracks 4, 6, 8
+## `lead-tape`: 5 songs, 6 tracks; as it comes in tracks 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 2 | 2 | `true` in 2, 10 |  |
+| `synth.layers.0.tune_sounding` | 5 | 4 | `true` in 2, 4, 6, 10 | AGREED |
 
 ## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 5, 7, 9
 
@@ -87,9 +87,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.layers.0.pick` | 5 | 5 | `0.13` in 1, 3, 5, 7, 9 |  |
 | `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 3 |  |
 
-## `m8-clean`: 4 songs, 5 tracks; as it comes in tracks 4, 6
+## `m8-clean`: 4 songs, 5 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 2 | 2 | `true` in 2, 10 |  |
+| `synth.layers.0.tune_sounding` | 5 | 4 | `true` in 2, 4, 6, 10 | AGREED |
 
