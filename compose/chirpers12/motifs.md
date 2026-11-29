@@ -750,3 +750,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `endless.py` `0` flagged on both seeds in `twelve`/`twelve2`; comma `4.492 Hz`; guitars curve `2.07`; chorus 1 raw `drums 0.309,
   bass -0.36, gtr -1.05`). Seams s0: bar 1 `-35.3` (v4 `-35.9`), bar 144 `-25.6` (v4 `-26.2`, right into Suspended v6 `-27.6`).
   `C12T1_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t5 Five to Four v5 (chirper-zero, 29 Nov): BARE PURE-`E` CATHEDRAL SOLO OPENING, PURE-THIRDS VERSE 2 LIFT, `5:4` CHORUS 3 COUNTER-LINE & `0` BANDS BEYOND `4.6 dB`
+
+- **BARE PURE-`E` CATHEDRAL SOLO OPENING (`bars 97-102`) -> HEAVY `E` RIFF SLAM (`bars 103-108`) & DISTINCT VERSE 2 LIFT (`bars 61-64`).**
+  Opened `solo` bars 1-6 in a sparse `-8.7 dB` pure-`E` space (pure `4:5:6` `ft-org` at `2 x PURE3 = -27.37 c`, whole-bar `E2` bass, beat-1
+  kick, soft ride, `mel`, and soft `5:4` `cl`/`cr` cells) before slamming the heavy `E` riff + full kit back in at bar 103; replaced
+  `verse2`'s verbatim `verse1` lift clone (`+0.99` match) with an ascending pure-thirds `ft-org` + `mel` + `toms54` + clean-cell bridge
+  (`E -> G# -> C -> D#`) into `chorus2`.
+- **SOARING `5:4` `FOURS` COUNTER-LINE IN `chorus3` (`bars 125-128`) & FULL-SPECTRUM LIFT.** Replaced `chorus3` bars 5-8's repeated `lead2`
+  harmony with a five-against-four counter-line (`FOURS`) over `lead`'s four fives. Surgical `+4.0 dB` air bell at `7600 Hz` on `cym`/`hat`/`ride`
+  (`-0.45 dB` drums bus trim) + `547 Hz` trims on drums/low/org/mel/lead (leaving `gtrs` untouched at v4!) pulled `7895 Hz` `-5.3 -> -3.9/-3.8`,
+  `9237 Hz` `-5.0 -> -3.8/-3.8`, and `547 Hz` `+5.0 -> +4.5/+4.6` (**`0` bands beyond `4.6 dB` on both seeds!**).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v4; all nine terms `100.0` on both seeds; `recurrence` centered at
+  **`0.581 / 0.600`** down from `0.617 / 0.672`; `structure length_cv` **`0.63 / 0.61`** down from `0.86 / 0.83`; sung hook `239/240` across
+  both seeds, spread `1.05 dB`; `ft-org` 12 stair chords `<= 0.3 c`; `F7B` `+1.87/+3.17/+2.43`; `F8` guitars curve `2.28`; quiet `0.28/0.29`;
+  `top -7.3/-7.3`; chorus 1 raw `drums 0.333, bass -0.31, gtr -1.41`). Seams s0: bar 1 `-23.9` (v4 `-23.9`, `0.0 dB`), bar 140 `-37.4`
+  (v4 `-37.4`, `0.0 dB`). `C12T5_R=5` writes v4; `R=4` writes v3; `R=2` writes v2.

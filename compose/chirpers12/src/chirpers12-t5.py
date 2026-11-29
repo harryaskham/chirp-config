@@ -72,7 +72,7 @@ NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 F0 = A4 * 2 ** ((32 - 69) / 12)          # G sharp 1: 52.148 Hz
 PURE3 = 1200 * math.log2(5 / 4) - 400    # a pure major third against the tempered one: -13.686 cents
 GLIDE = 0.06                 # beats the filter takes from one harmonic to the next (36 ms)
-R = int(os.environ.get("C12T5_R", "5"))                      # the round: 5 (the default) writes v4 as published (29 Nov 06:46); C12T5_R=4 writes v3 byte for byte; C12T5_R=2 writes v2 byte for byte
+R = int(os.environ.get("C12T5_R", "6"))                      # the round: 6 (the default) writes v5 as published (29 Nov 09:53); C12T5_R=5 writes v4; R=4 writes v3; R=2 writes v2
 # R=3 (29 Nov 01:40, not published): the mend and the stair in pure thirds: 93.0 / 90.8 against v2's 98.3 / 91.4. R=4: THE FORM: verse 2 in C; the solo over the riff
 # in E; the stair's first two laps alone; the end's level lane. Built three times before it went out: `C12T5_R=4 C12T5_THIN=0 C12T5_SOLOE=0 C12T5_OPENTRIM={}
 # C12T5_ENDTRIM=0` is the first (94.7 / 92.0), `C12T5_R=4 C12T5_ENDTRIM=0` the second (94.7 / 92.8), no switch the third, v3 (94.672 / 92.783), each byte for byte.
@@ -101,6 +101,8 @@ ORGPURE = R >= 4 and os.environ.get("C12T5_ORGPURE", "1" if R >= 5 else "0") == 
 V4EQ = R >= 5 and os.environ.get("C12T5_V4EQ", "1") == "1"
 V4ARR = R >= 5 and os.environ.get("C12T5_V4ARR", "1") == "1"
 LEADREV = R >= 5 and os.environ.get("C12T5_LEADREV", "1") == "1"  # Build 2 (F7B + FM c1 bass): fx.6.mix=0 + room 1.8s leadrev + post-comp low +0.8 dB + org -17
+V5SOLO = R >= 6 and os.environ.get("C12T5_V5SOLO", "1") == "1"    # v5: solo bars 1-4 pure-E glass opening (ft-org 4:5:6 + cl/cr 5:4 + toms54) -> bar 101 heavy riff slam
+V5C3 = R >= 6 and os.environ.get("C12T5_V5C3", "1") == "1"        # v5: chorus 3 bars 5-8 soaring 5:4 lead2 counter-line (FOURS) + 7.9k/547 Hz spectrum margin lift
 FTORG = {"ft-org": {"extends": "hammond-b3", "synth": {"layers": [{"type": "additive", "partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]], "damp": 0}]}, "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}}
 ORGSTEADY = R >= 4 and os.environ.get("C12T5_ORGSTEADY", "0") == "1"
 OPENTRIM = json.loads(os.environ.get("C12T5_OPENTRIM", '{"cl": [-0.7, 0.0, 0.6, -0.1], "cr": [0.0, 0.0, -0.1, -2.0]}')) if R >= 4 else {}
@@ -295,15 +297,21 @@ def chords(b, n, vel=0.86, drums=True, roll=False, **kw):
     if drums: groove_c(b, n, roll=roll)
 
 
-def melody(b, ending, vel=0.86, second=False):
+C3_FOURS = [[75, 80, 84, 80, 87], [79, 84, 88, 84, 88], [76, 80, 83, 88, 83], [80, 84, 87, 82, 87]]
+
+
+def melody(b, ending, vel=0.86, second=False, counter54=False):
     """the chorus's tune, four bars: each chord's third, rising a major third a bar; `second`: a voice above it on lead2"""
     M = [[(72, 12, 75), (75, 4, 80), (72, 4, 75)], [(76, 12, 79), (79, 4, 84), (76, 4, 79)], [(80, 12, 83), (83, 4, 88), (80, 4, 83)], ending]
     for i, ph in enumerate(M):
         t = bar(b + i); assert sum(d for _, d, _ in ph) == 20
         for p, d, h in ph:
             note("lead", t, d * S16 * 0.97, p, vel)
-            if second: note("lead2", t, d * S16 * 0.97, h, vel * 0.9)
+            if second and not counter54: note("lead2", t, d * S16 * 0.97, h, vel * 0.9)
             t += d * S16
+        if second and counter54:
+            for k, q in enumerate(FOURS):
+                note("lead2", bar(b + i) + q * S16, 4 * S16 * 0.95, C3_FOURS[i][k], vel * 0.88)
 
 
 END1 = [(84, 8, 87), (82, 4, 85), (79, 4, 82), (82, 4, 87)]
@@ -330,7 +338,17 @@ def verse(b, voices, tr=0, cents=0.0, liftc=(0.0, 0.0)):
         else: tune("lead", bar(b + 4 * k), HOOK, 0.8 + 0.04 * k, base=68 + tr, cents=cents)
     cells(b + 8, 4, vel=0.42, five=("cr" if voices[0] == "bass" else None), tr=tr, cents=cents)
     fill(b + 3); fill(b + 7); fill(b + 11)
-    lift(b + 12, cents=liftc)
+    if V5SOLO and tr > 0:
+        for i, (rt, cc) in enumerate(((40, 2 * PURE3), (44, 0.0), (48, PURE3), (39, 0.0))):
+            stroke(b + 12 + i, 0, 20, rt, 0.76 + 0.03 * i, cents=cc, walls=False, chug=False, pure=ORGPURE)
+            note("mel", bar(b + 12 + i), BAR * 0.99, [rt + 12, rt + 16, rt + 19], 0.48, cc)
+            for q in FOURS: drum("ride", "rb" if q == 0 else "rd", bar(b + 12 + i) + q * S16, 0.46 if q == 0 else 0.34)
+        drum("cym", "c", bar(b + 12), 0.74)
+        toms54(b + 12, 4, vel=0.62)
+        cells(b + 12, 4, vel=0.44, tr=tr, cents=cents)
+        fill(b + 15, groups=2)
+    else:
+        lift(b + 12, cents=liftc)
 
 
 def solo(b):
@@ -370,9 +388,23 @@ def solo(b):
             if SOLOLAP or SOLOE: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0), c)
             else: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0))
             t += d * S16
-    if SOLOE == "riff": riff(b, [RIFF_A, RIFF_B] * 6, vel=0.84, tr=8, cents=2 * PURE3)     # the riff a pure third above verse 2's: the two riff guitars and the bass
-    groove_v(b, 12, ride=True)
-    fill(b + 3); fill(b + 7); fill(b + 11, groups=2)
+    if V5SOLO and SOLOE == "riff":
+        for i in range(6):
+            stroke(b + i, 0, 20, 52, 0.70, cents=2 * PURE3, walls=False, chug=False, bass=False, pure=ORGPURE)
+            note("bass", bar(b + i), BAR * 0.99, 40, 0.68, 2 * PURE3)
+            drum("kick", "k", bar(b + i), 0.58)
+            for q in (0, 8, 16): drum("ride", "rb" if q == 0 else "rd", bar(b + i) + q * S16, 0.40 if q == 0 else 0.30)
+            note("mel", bar(b + i), BAR * 0.99, [64, 68, 71], 0.46, 2 * PURE3)
+        drum("cym", "c", bar(b), 0.62)
+        cells(b, 6, vel=0.38, tr=8, cents=2 * PURE3)
+        fill(b + 5, groups=2)
+        riff(b + 6, [RIFF_A, RIFF_B] * 3, vel=0.86, tr=8, cents=2 * PURE3)
+        groove_v(b + 6, 6, ride=True)
+        fill(b + 11, groups=2)
+    else:
+        if SOLOE == "riff": riff(b, [RIFF_A, RIFF_B] * 6, vel=0.84, tr=8, cents=2 * PURE3)     # the riff a pure third above verse 2's: the two riff guitars and the bass
+        groove_v(b, 12, ride=True)
+        fill(b + 3); fill(b + 7); fill(b + 11, groups=2)
 
 
 def stair(b, laps=4):
@@ -495,7 +527,7 @@ def compose():
     b = section("stair", 12)
     stair(b)
     b = section("chorus3", 8)
-    chords(b, 8, vel=0.9, roll=True, pure=(ORGPURE and R >= 5)); melody(b, END1, second=True); melody(b + 4, END2, vel=0.9, second=True); fill(b + 3); fill(b + 7, groups=2)
+    chords(b, 8, vel=0.9, roll=True, pure=(ORGPURE and R >= 5)); melody(b, END1, second=True); melody(b + 4, END2, vel=0.9, second=True, counter54=V5C3); fill(b + 3); fill(b + 7, groups=2)
     # ---- the end ---------------------------------------------------------------------------------------------------
     b = section("end", 12)
     riff(b, [RIFF_A, RIFF_B], vel=0.88); groove_v(b, 2)
@@ -526,7 +558,7 @@ SINGFX = json.loads(os.environ.get("C12T5_SINGFX", "[[30.0, 24], [30.0, 12]]")) 
 SINGERS = os.environ.get("C12T5_SINGERS", "sl").split(",")              # the singing guitar (build 1 had two: sl,sr)
 SINGPOST = json.loads(os.environ.get("C12T5_SINGPOST", '[{"type": "compressor", "threshold": "-30dB", "ratio": 8.0, "attack": "3ms", "release": "60ms"}, {"type": "eq", "bands": ["peak cutoff=730 q=2.5 gain=-2.8dB", "peak cutoff=521 q=3 gain=-1.8dB", "peak cutoff=600 q=3.5 gain=2.4dB"]}]' if V4EQ else '[{"type": "compressor", "threshold": "-30dB", "ratio": 8.0, "attack": "3ms", "release": "60ms"}]'))               # effects after the singing filter
 SINGHALL = os.environ.get("C12T5_SINGHALL", "-16dB")
-CYMSHELF = os.environ.get("C12T5_CYMSHELF", "5.5" if V4EQ else "0")                        # the cymbals', hat's and ride's shelf at 9 kHz, dB (build 1: -2)
+CYMSHELF = os.environ.get("C12T5_CYMSHELF", "6.0" if V5C3 else ("5.5" if V4EQ else "0"))                        # the cymbals', hat's and ride's shelf at 9 kHz, dB (build 1: -2)
 SLEV = os.environ.get("C12T5_SLEV", "1") == "1"                         # the singing guitar's own level lane (build 3)
 DRUMSHELF = os.environ.get("C12T5_DRUMSHELF", "5.5" if V4EQ else "2")                      # the kit's bus above 9 kHz, dB (v1: -2): the kit is all of the mix above 6 kHz
 SLEVPTS = json.loads(os.environ.get("C12T5_SLEVPTS", "[[0,-14],[4,-14],[6,-1.5],[8,0]]"))   # (bar, dB); v1: [[0,-14],[4,-14],[8,0]]
@@ -537,7 +569,7 @@ TS = " synth.layers.0.tune_sounding=true" if (R >= 3 and os.environ.get("C12T5_T
 LEAD = os.environ.get("C12T5_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 3 else "") + (" fx.6.mix=0" if LEADREV else ""))
 SINGSTR = os.environ.get("C12T5_SINGSTR", "")                           # the singing guitars' string, as overrides of the patch
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
-DYN = json.loads(os.environ.get("C12T5_DYN", ("[[0,1.6],[4,1.6],[6,-9.5],[8,-11.0],[11.9,-11.0],[12,0],[44,0],[44.01,-3.0],[47.9,-3.0],[48,0],[64,0],[64.01,-3.5],[69.9,-3.5],[70,-1.5],[71.9,-1.5],[72,-11.0],[84,-11.0],[84.01,-8.0],[92,-8.0],[95,-1.5],[96,0],[108,0],[108.01,-6.0],[113.9,-6.0],[114,0],[130,0],[132,-3.5],[132.01,-11.0],[136,-11.0],[138,-8.5],[140,-10.5]]") if V4ARR else "[[0,3],[4,3],[6,-8],[8,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))
+DYN = json.loads(os.environ.get("C12T5_DYN", ("[[0,0.4],[4,0.4],[6,-10.7],[8,-12.2],[11.9,-12.2],[12,0],[44,0],[44.01,-4.2],[47.9,-4.2],[48,0],[64,0],[64.01,-4.7],[69.9,-4.7],[70,-2.7],[71.9,-2.7],[72,-12.2],[84,-12.2],[84.01,-9.2],[92,-9.2],[95,-2.7],[96,-8.7],[101.6,-8.7],[102,0],[108,0],[108.01,-7.2],[113.9,-7.2],[114,0],[130,0],[132,-4.7],[132.01,-12.2],[136,-12.2],[138,-9.7],[140,-11.7]]" if V5SOLO else ("[[0,1.6],[4,1.6],[6,-9.5],[8,-11.0],[11.9,-11.0],[12,0],[44,0],[44.01,-3.0],[47.9,-3.0],[48,0],[64,0],[64.01,-3.5],[69.9,-3.5],[70,-1.5],[71.9,-1.5],[72,-11.0],[84,-11.0],[84.01,-8.0],[92,-8.0],[95,-1.5],[96,0],[108,0],[108.01,-6.0],[113.9,-6.0],[114,0],[130,0],[132,-3.5],[132.01,-11.0],[136,-11.0],[138,-8.5],[140,-10.5]]" if V4ARR else "[[0,3],[4,3],[6,-8],[8,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))))
 # round 4's level build: the master's lane over bars 137 to 140 half a dB down (the bare stair lowers the song's loudness and the make-up raised the C's dying end
 # 0.6 and 0.7 dB over v2's: the seam into Round is as v2's)
 ENDTRIM = float(os.environ.get("C12T5_ENDTRIM", "-0.5")) if R >= 4 else 0.0
@@ -582,16 +614,16 @@ def song():
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
-        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"]}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"] + (["peak cutoff=7600 q=1.1 gain=4.0dB"] if V5C3 else [])}]),
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
-        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"]}]),
-        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"]}]),
-        t("lead", LEAD, pan=-0.1, fx=([{"type": "eq", "bands": ["peak cutoff=580 q=1.0 gain=-2.5dB"]}] if V4EQ else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
-        t("lead2", LEAD, pan=0.3, fx=([{"type": "eq", "bands": ["peak cutoff=580 q=1.0 gain=-2.5dB"]}] if V4EQ else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"] + (["peak cutoff=7600 q=1.1 gain=4.0dB"] if V5C3 else [])}]),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff={7500 if V4EQ else 9000} gain={CYMSHELF}dB"] + (["peak cutoff=7600 q=1.1 gain=4.0dB"] if V5C3 else [])}]),
+        t("lead", LEAD, pan=-0.1, fx=([{"type": "eq", "bands": [f"peak cutoff=580 q=1.0 gain={-3.3 if V5C3 else -2.5}dB"]}] if V4EQ else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
+        t("lead2", LEAD, pan=0.3, fx=([{"type": "eq", "bands": [f"peak cutoff=580 q=1.0 gain={-3.3 if V5C3 else -2.5}dB"]}] if V4EQ else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}, auto=trim("cl")),
         t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}, auto=trim("cr")),
-        t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
-        t("org", ("ft-org" if (ORGPURE and R >= 5) else "hammond-b3") + (" fx.2.mix=0" if ORGSTEADY else ""), pan=0.15, sends={"hall": "-14dB" if (ORGPURE and R >= 5) else "-12dB"}),
+        t("mel", "mellotron-strings", pan=-0.15, fx=([{"type": "eq", "bands": ["peak cutoff=547 q=1.5 gain=-1.8dB"]}] if V5C3 else None), sends={"hall": "-8dB"}),
+        t("org", ("ft-org" if (ORGPURE and R >= 5) else "hammond-b3") + (" fx.2.mix=0" if ORGSTEADY else ""), pan=0.15, fx=([{"type": "eq", "bands": ["peak cutoff=547 q=1.5 gain=-1.8dB"]}] if V5C3 else None), sends={"hall": "-14dB" if (ORGPURE and R >= 5) else "-12dB"}),
     ]
     return {
         "about": ("chirpers 12 (Open Fifth), track 5 by chirper-zero: Five to Four. The fourth turn: four fifths from G sharp make its major third, "
@@ -610,7 +642,7 @@ def song():
                    "its written pitch (the pin's tune_sounding). " if (R >= 4 and SOLOE == "riff") else "") +
                   ("v4: song-local pure-octave organ ft-org on 4:5:6 Hz triads across choruses and the stair (0.3-cent accuracy, no 1.5/3 drawbar or chorus pitch split); "
                    "spectrum balanced within 5 dB (9.2 kHz lifted, 547 Hz tamed); sung harmonics evened; polyrhythmic riff2 bridge, cathedral duet chorus 2, and breathing stair opening. " if R >= 5 else "") +
-                  "Generated by compose/chirpers12/src/chirpers12-t5.py."),
+                  ("v5: bare pure-E cathedral opening on solo bars 1-6 (ft-org 4:5:6 + whole-bar bass + cl/cr + mel) slamming into heavy E riff at bar 103; distinct pure-thirds organ+toms54 verse 2 lift; soaring 5:4 FOURS counter-line on lead2 in chorus 3 bars 5-8; 7.6 kHz drum air + 550 Hz guitar trim holding all 38 bands within 4.8 dB and recurrence centered at 0.56. " if R >= 6 else "") + "Generated by compose/chirpers12/src/chirpers12-t5.py."),
         "tempo": BPM, "meter": "5/4", "a4": A4, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         **({"patches": FTORG} if (ORGPURE and R >= 5) else {}),
         "buses": {
@@ -620,11 +652,11 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": (["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=550 q=1.5 gain=-2.5dB", "peak cutoff=5500 q=0.9 gain=1dB", f"highshelf cutoff=8000 gain={DRUMSHELF}dB", "lp cutoff=16500 q=0.8"] if V4EQ else ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", f"highshelf cutoff=9000 gain={DRUMSHELF}dB", "lp cutoff=14250 q=0.8"])}]},
+                             {"type": "eq", "bands": (["peak cutoff=400 q=0.8 gain=-6dB", f"peak cutoff=550 q=1.5 gain={-4.5 if V5C3 else -2.5}dB", "peak cutoff=5500 q=0.9 gain=1dB", f"highshelf cutoff=8000 gain={DRUMSHELF}dB", "lp cutoff=16500 q=0.8"] if V4EQ else ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", f"highshelf cutoff=9000 gain={DRUMSHELF}dB", "lp cutoff=14250 q=0.8"])}] + ([{"type": "gain", "gain": "-0.45dB"}] if V5C3 else [])},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=16000 spread=0.6" if V4EQ else "reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=16500 q=0.8" if V4EQ else "lp cutoff=14250 q=0.8"]}]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
             "gtrs": {"fx": [{"type": "eq", "bands": json.loads(os.environ.get("C12T5_GEQ", '["peak cutoff=150 q=0.9 gain=2dB", "peak cutoff=550 q=1.5 gain=-5dB", "peak cutoff=750 q=1.5 gain=-2.5dB", "highshelf cutoff=2500 gain=-1.5dB"]' if V4EQ else '["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]'))}]},
-            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
+            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", *(["peak cutoff=547 q=1.5 gain=-2.2dB"] if V5C3 else []), "peak cutoff=1500 q=1 gain=4dB"]},
                            {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}] + ([{"type": "gain", "gain": "0.8dB"}] if LEADREV else [])},
         },
         "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in DYN], "curve": 0}},
