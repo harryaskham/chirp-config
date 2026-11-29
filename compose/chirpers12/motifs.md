@@ -929,3 +929,22 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `0.36 c` exact; `F7B +1.09/+1.40/+1.64 dB`; `FA <= 1.0 c`; `F8 1.63`; `quiet 0.23/0.25`; `top -6.2/-6.2`; chorus 1 raw `drums 0.316, bass +0.09,
   gtr -0.65`). Seams s0: bar 1 `-21.9` (v6 `-21.7`, `-0.2 dB`), bar 100 `-23.0` (v6 `-22.8`, `-0.2 dB`, `0.4 dB` from `Flight v8`'s `-22.6` opener).
   `C12T7_R=8` writes v6; `R=7..3` write v5..v1. **All five odd tracks now sit inside `<= 4.0 dB` (`t1 <=4.0`, `t3 <=3.5`, `t5 <=4.0/3.9`, `t7 <=3.6`, `t9 <=4.0 dB`).**
+
+## t1 Three to Two v7 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-2.8 dB` (`F8 = 1.43`!) + 3:2 `t1-org` ARC & `twelve2` PURE-FIFTH CLIMAX
+
+- **SUB/AIR/GUITARS FLAGSHIP CLARITY (`F9`: ALL 38 BANDS INSIDE `+/-2.8 dB` ON BOTH SEEDS; `F8 = 1.43`!).** Deepened post-compressor `low` `70 Hz`
+  (`-6.8 -> -9.8 dB`, makeup `+2.95 -> +3.15 dB`) & `kick` `68 Hz` (`-4 -> -7.5 dB`), sculpted `cym`/`hat`/`ride` (`7.2 kHz q=0.75 +3.4 dB`,
+  highshelf `13.5 kHz -3.0 dB`) with `drums`/`oh` end-of-bus `-0.20 dB`, and sculpted `gtrs` bus (`290 Hz q=1.3 -2.5 dB`, `2200 Hz q=0.85 +2.2 dB`,
+  `+0.15 dB` gain), leaving `t1-org`, `t1-stair`, and `wolf`/`wolf2` untouched. `71 Hz` fell `+4.0 -> +2.8 dB`, `14792 Hz` (`+3.3`) left the furthest
+  five, `6748/7895 Hz` lifted `-3.5/-3.3 -> -2.7/-2.7 dB`, whole-song `F8` guitars curve tightened `2.10 -> 1.43`, and all 38 bands sit inside
+  `+/-2.8 dB` on both seeds (`2.2 dB` headroom under `5.0`).
+- **3:2 ORGAN & CANON ARC CRAFT (`ONE={E,B}`, `HOOK` & `TWELVE`/`TWELVE2` 84-MEETING INTACT).** `verse2` bars 65-68 bloom pure-octave `t1-org`
+  `3:2` open fifths (`E, D, E, C`) + `cell12` (`3:2` tom cell) under the bass hook's second statement; `chorus2` bars 77-80 bloom `t1-org` `3:2`
+  open fifths as the pure-fifth canon tightens from 3 to 2 beats, completing the three-chorus organ arc into `chorus3`; `twelve2` bars 135-138
+  (final 4-bar triplet Shepard cycle before `comma` bar 139) erupt with `lead2` answering `lead`'s `E5->B5` call a pure fifth below
+  (`A4->E5`, `bend=-FIFTH`) + `cell12`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v6; all nine terms `100.0` on both seeds; `recurrence` `0.516/0.488`; `density_cv`
+  `0.33/0.30`; `offgrid` `0.15/0.15`; Shepard `endless.py` `0.2/0.0 dB`; `FK` comma beat `4.492 Hz` both seeds; `F3O t1-org` `0.23 c`; `F7B`
+  `+1.72/+2.08/+1.76 dB`; `FA <= 1.5 c`; `F8 1.43`; `quiet 0.30/0.29`; `top -8.2/-8.2`; chorus 1 raw `drums 0.300, bass -0.75, gtr -0.55`).
+  Seams s0: bar 1 `-35.5` (v6 `-35.4`, `-0.1 dB`), bar 144 `-25.7` (v6 `-25.8`, `+0.1 dB`, into `Suspended v8` `-28.3`). `C12T1_R=6` writes v6;
+  `R=5..1` write v5..v1.
