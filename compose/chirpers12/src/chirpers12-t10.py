@@ -33,6 +33,11 @@ ondes on the root, a second on its fifth a bar later, tuned 3 to 2, and that fif
 is made in front of the listener, nine pure fifths of the twelve (keys.py reads them from the render). THE KIT ON
 ITS BUS: the room, the glue and the cut at 340 Hz were in the file and no track went to them. THE BAND GROWS: 3 dB
 down in G, 2 in D, 1 in A, whole at home.
+
+v3 (29 Nov), three switches, all on (--without-twelve --without-tune --without-under is v2 byte for byte). ALL
+TWELVE FIFTHS ARE SOUNDED: after G, after D and after A one bar in which the band is gone and the walk's two
+ondes make the next fifth, 3 to 2. THE LEAD AND THE CLEAN GUITAR IN TUNE (the pin's tune_sounding). THE WALK
+HAS A FLOOR: a third ondes an octave under, from its fifth key.
 """
 import argparse
 import json
@@ -62,8 +67,16 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'walk': "v2: THE WALK SO FAR, a prelude of 18 bars of four (45 s): the nine keys the album has stood in, E B F sharp C sharp G sharp D sharp A sharp F C, two bars each, each at its own pitch (the opener's a4 440.00 up to 444.00). An ondes holds the key's root; in the second bar a second ondes has its fifth, A JUST FIFTH (3 to 2: it does not beat), and that note is the next key's root exactly: nine pure fifths, and the pitch has risen 17.6 cents. The clean guitar says one phrase of the hook in each key",
     'bus':  "v2: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
     'grow': "v2: each fifth nearer home the band is bigger: the band's tracks 3 dB down in G, 2 in D, 1 in A and whole in E (each track's level on a lane)",
+    'twelve': "v3: ALL TWELVE FIFTHS ARE SOUNDED: the walk makes nine (E to C, each key's fifth the next key's root); now the last three are made the same way, by the same two ondes alone, in one bar after each key of the song: G and its fifth D, then D is said; D and A; A and E: three bars (of four, five and six beats) in which the band is gone, a hat counts, and one ondes holds the root while the other comes in on the second beat a pure fifth over it, 3 to 2: the next key's root. The twelfth fifth lands on the E that is a comma high",
+    'tune':  "v3: the lead and the clean guitar sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: the pin's plucked string otherwise sounds sharp, the more the higher: chirper-zero's finding, chirp-eco's fix): in a song whose keys are 1.955 cents apart the hook was 5 to 12 cents over the ondes it is said against",
+    'under': "v3: THE WALK HAS A FLOOR AND GROWS: from its fifth key (G sharp, where the hat comes in) a third ondes holds each key's root an octave under the first, at that key's pitch",
 }
 ON = dict.fromkeys(SWITCHES, True)
+SHIPS_OFF = ()
+for _k in SHIPS_OFF:
+    ON[_k] = False
+V3 = ('twelve', 'tune', 'under')               # this round's switches: all three off is v2 byte for byte
+STRINGS = ('lead', 'clean')                    # the plucked ones that carry the tune
 WALK = (('E', 40), ('B', 47), ('F#', 42), ('C#', 49), ('G#', 44), ('D#', 39), ('A#', 46), ('F', 41), ('C', 48))   # the nine keys before this song's four, and each one's low root
 PRE = 2                                        # bars of four to each key of the walk
 GROW = {'G': -3, 'D': -2, 'A': -1, 'E': 0}     # dB on the band's tracks, key by key
@@ -82,12 +95,14 @@ def form():
     for key, root, beats, _, bars in KEYS:
         for title, n in ((f'{key}: said', SAID), (f'{key}: the riff', RIFF), (f'{key}: sung', bars - SAID - RIFF)):
             out.append((title, beat, n, beats)); beat += n * beats
+        if ON['twelve'] and key != 'E':
+            out.append((f'{key} and its fifth', beat, 1, beats)); beat += beats
     out.append(('the wolf', beat, WOLF, 7)); beat += WOLF * 7
     return out, beat
 
 
 def build():
-    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] else [])}
+    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] or ON['twelve'] else []) + (['under'] if ON['walk'] and ON['under'] else [])}
     def note(tr, at, length, pitch, vel=0.9, cents=0.0, **more):    # at and length in beats; EVERY pitched note carries its own bend
         n = {'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more}
         if tr not in ('kick', 'snare', 'metal', 'toms'):
@@ -106,6 +121,8 @@ def build():
             if i >= 4:                                              # a hat counts the four from the fifth key
                 for q in range(PRE * 4):
                     note('metal', at + q, 0.25, 'h', 0.3)
+                if ON['under']:                                     # and a third ondes is the floor: the root an octave under
+                    note('under', at, PRE * 4 - 0.1, root, 0.7, c)
         s0 = PRE * len(WALK) * 4.0
     for k, (key, root, beats, beat, bars) in enumerate(KEYS):
         c = k * STEP
@@ -165,6 +182,12 @@ def build():
                 for q, piece in ((beats - 1.5, 't1'), (beats - 1, 't2'), (beats - 0.5, 'ft')):
                     note('toms', at + q, 0.3, piece, 0.85)
         s0 += bars * beats
+        if ON['twelve'] and key != 'E':                             # the key and its fifth, alone: the next key's root, 3 to 2
+            note('root', s0, beats - 0.1, root + 12, 0.7, c)
+            note('fifth', s0 + 1, beats - 1.1, root + 19, 0.6, c + STEP)
+            for q in range(beats):                                  # a hat counts the bar that is about to be a beat longer
+                note('metal', s0 + q, 0.25, 'h', 0.3)
+            s0 += beats
     # ---- the wolf: bars of seven, the band gone
     c, root, beat = 3 * STEP, 40, KEYS[3][3]
     t = s0
@@ -193,7 +216,7 @@ def lane():
 def song():
     T = build()
     def track(k):
-        t = {'name': k, 'patch': patch[k], 'gain': GAIN.get(k, '-12dB'), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
+        t = {'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), 'gain': GAIN.get(k, '-12dB'), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
         if ON['grow'] and k in BAND:
             t['gain'] = {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = lane()
@@ -201,7 +224,7 @@ def song():
             t['out'] = 'drums'
         return t
     patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', 'home': 'ondes', 'was': 'ondes', 'root': 'ondes', 'fifth': 'ondes'}
+             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', 'home': 'ondes', 'was': 'ondes', 'root': 'ondes', 'fifth': 'ondes', 'under': 'ondes'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'lead': 0.15, 'home': -0.25, 'was': 0.25, 'root': -0.15, 'fifth': 0.15}
     _, beats = form()
     return {
@@ -223,10 +246,13 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k, text in SWITCHES.items():
-        ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
+        if k in SHIPS_OFF:
+            ap.add_argument(f'--with-{k}', action='store_true', help='on: ' + text)
+        else:
+            ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
     for k in SWITCHES:
-        ON[k] = not getattr(a, f'without_{k}')
+        ON[k] = getattr(a, f'with_{k}') if k in SHIPS_OFF else not getattr(a, f'without_{k}')
     if a.form:
         parts, beats = form()
         for i, (title, at, bars, per) in enumerate(parts, 1):
