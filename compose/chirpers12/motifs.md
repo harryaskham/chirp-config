@@ -853,3 +853,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `recurrence 0.577/0.584`; `check()` `0` mode / `E` violations across 4,995 pitched notes; `sf-org 0.36 c`; `F7B +1.15/+1.35/+1.92`;
   `FA <= 1.0 c`; `F8 1.99`; quiet `0.23/0.25`; `top -7.4/-7.4`; chorus 1 raw `drums 0.314, bass -0.05, gtr -0.60`). Seams s0: bar 1 `-21.7`
   (v5 `-21.5`, `-0.2 dB`), bar 100 `-22.8` (v5 `-22.6`, `-0.2 dB`). `C12T7_R=7` writes v5; `R=6..3` write v4..v1.
+
+## t9 Seven to Four v6 (chirper-zero, 29 Nov): POST-COMPRESSOR CLARITY (ALL 38 BANDS INSIDE `+/-4.0 dB`, `F8 1.81`!), `4+4` `riff1` ESCALATION & `chorus2` `s4-org` BLOOM
+
+- **POST-COMPRESSOR & BUS CLARITY (`F9`: ALL 38 BANDS INSIDE `+/-4.0 dB` ON BOTH SEEDS; `F8 = 1.81`!).** Moved `low`'s `250 Hz` trim
+  post-compressor (`Law 43`: `250 Hz -3.0 dB`, `396 Hz -2.5 dB`, `+0.25 dB` makeup), sculpted `gtrs` (`396 Hz -5.8 dB`, `250 Hz -1.5 dB`,
+  `2600 Hz +1.0 dB`, `+0.75 dB` gain), trimmed `cl`/`cr`/`s4-org` at `396 Hz` (`-2.5/-2.8/-3.5 dB`), trimmed `drums` at `400/547 Hz`
+  (`-7.5/-1.5 dB`), and eased `end` bars 97-99 `h=16` (`396 Hz`) to `SG -4.8` (`opening`, `phrase` & bar 100 untouched). `400 Hz` fell
+  `+4.8/+4.8 -> +4.0/+4.0 dB`, `250 Hz` fell `+4.6/+4.3 -> +3.5/+3.3 dB`, and `F8` guitars curve tightened `1.93 -> 1.81`.
+- **`4+4` `riff1` HARMONIC ESCALATION, `chorus2` SEPTIMAL `s4-org` BLOOM & `riff3` HARMONIC SERIES.** Layered `toms74` + `glass()` 7-beat
+  harmonic series (`8:10:12:14:16:18:20`) + clean `cl` 4-seven cell across `riff1` bars 11-14; bloomed pure-octave `s4-org` (`5:6:7:8`) +
+  `toms74` across `chorus2` bars 47-50 (completing the three-chorus arc into `chorus3`); added `s4-org` `G` septimal chords + `glass()` across
+  `riff3` bars 83-86 launching into the bar 87-90 `7:4` `lead`/`lead2` call-and-response climax.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v5; all nine terms `100.0` on both seeds; `20/20` sections; `recurrence`
+  `0.446/0.417`; `check()` `0` harmonic-law / `F6` hook violations across 4,735 pitched notes; `F2` opening & phrase `EVERY READING HOLDS`
+  both seeds; `F4` weight `+16.6 dB`; `F4S s4-org 0.03 c`; `F7B +2.79/+1.50/+1.48`; `FA <= 1.5 c`; `F8 1.81`; quiet `0.31/0.32`; `top -5.8/-5.9`;
+  chorus 1 raw `drums 0.318, bass -0.36, gtr -1.25`). Seams s0: bar 1 `-20.9` (v5 `-20.7`, `-0.2 dB`, 1.0 dB from Flight v8 `-21.9`), bar 100
+  `-23.5` (v5 `-23.3`, `-0.2 dB`). `C12T9_R=5` writes v5; `R=4..1` write v4..v1.

@@ -62,7 +62,7 @@ PHRASE = []                  # the six triads: (beat, beats, root Hz, [Hz])
 NOW = ["-"]
 RND = {g: random.Random(f"c12t9-{g}") for g in ("gl", "gr", "wl", "wr")}
 PM = 0.6
-R = int(os.environ.get("C12T9_R", "5"))                      # the round: 5 (default) writes v5 as published (29 Nov 10:44); C12T9_R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
+R = int(os.environ.get("C12T9_R", "6"))                      # the round: 6 (default) writes v6 as published (29 Nov 11:58); C12T9_R=5 writes v5; R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
 # (A) true harmonic Hz in the YAML (STRINGS empty) + tune_sounding on all 8 plucked parts + lead vibrato restored;
 # (B) THE BASS THAT LOSES ITS BOTTOM: verse 1's bass on track bass_ph through chirp's phantom effect (remove=1.0);
 # (C) the right wall takes the pure major third (4:5:6) in the choruses.
@@ -80,6 +80,8 @@ V3CLIMAX = R >= 3 and os.environ.get("C12T9_V3CLIMAX", "1") == "1"  # v3: pure-h
 V4ORG = R >= 4 and os.environ.get("C12T9_V4ORG", "1") == "1"        # v4: pure-octave s4-org (partials 1/2/4) on exact upper septimal harmonics (5:6:7:8) in solo 5-8, chorus 3 & end 5-6
 V4C3 = R >= 4 and os.environ.get("C12T9_V4C3", "1") == "1"          # v4: soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8 + 400 Hz margin lift
 V5ARCH = R >= 5 and os.environ.get("C12T9_V5ARCH", "1") == "1"      # v5: 4+4 breathing septimal solo arch (phantom bass + s4-org) + twin-lead DD bars 73-74 + 7:4 riff2 bridge + 250 Hz trim
+V6CLR = R >= 6 and os.environ.get("C12T9_V6CLR", "1") == "1"        # v6: post-compressor low 250/396 Hz clarity + cl/s4-org 396 Hz trim -> all 38 bands inside +/-4.1 dB
+V6CRAFT = R >= 6 and os.environ.get("C12T9_V6CRAFT", "1") == "1"    # v6: 4+4 riff1 harmonic escalation + chorus2 bars 47-50 s4-org/toms74 bloom + riff3 bars 83-86 harmonic series
 NOFIFTH = os.environ.get("C12T9_NOFIFTH", "0") == "1"
 RAW = os.environ.get("C12T9_RAW", "0") == "1"
 VKIT = float(os.environ.get("C12T9_VKIT", "0.8"))
@@ -338,7 +340,12 @@ def compose():
             note(g, t + j, 4 * S16 * 0.96, [8] if NOFIFTH else [8, 12], 0.7 + 0.05 * k)
             for m in (4, 5, 6): note(g, t + m * S16 + j, S16 * 0.88, 8, (0.7 + 0.05 * k) * 0.74, pm=PM)
 
-    b = sec("riff"); riff(b, 8, vel=0.8); groove_r(b, 8)
+    b = sec("riff")
+    if V6CRAFT:
+        riff(b, 4, vel=0.8); riff(b, 4, vel=0.82, clean=True, first=4); groove_r(b, 8); toms74(b + 4, 4, vel=0.46)
+        for i in range(4, 8): glass(b + i, vel=0.44)
+    else:
+        riff(b, 8, vel=0.8); groove_r(b, 8)
     b = sec("verse1"); verse(b)
     b = sec("chorus1"); chords(b, 8); melody(b); fill(b + 7)
     b = sec("riff2")
@@ -355,6 +362,9 @@ def compose():
         riff(b, 4, vel=0.8); groove_r(b, 4)
     b = sec("verse2"); verse(b, second=True); fill(b + 7, vel=0.8)
     b = sec("chorus2"); chords(b, 8); melody(b, second=True)
+    if V6CRAFT:
+        for i in range(4, 8): note("org", bar(b + i), 28 * S16 * 0.985, ORG_HS[KEY[b + i]], 0.40)
+        toms74(b + 4, 4, vel=0.42)
 
     # THE MIDDLE. The chord: 4:5:6:7:9 of C in sines on the four sevens; the glass guitar goes up the series on the seven beats
     b = sec("chord")
@@ -418,6 +428,10 @@ def compose():
     # THE LAST CHORUS, a pure fifth up
     b = sec("chorus3"); chords(b, 8, vel=0.88, roll=True, org=V4ORG); melody(b, second=True, fifth_up=True, counter4=V4C3); fill(b + 7)
     b = sec("riff3"); riff(b, 8, vel=0.82, walls=True); groove_r(b, 8)
+    if V6CRAFT:
+        for i in range(4):
+            note("org", bar(b + i), 28 * S16 * 0.985, ORG_HS["G"], 0.42)
+            glass(b + i, vel=0.44)
     if V3CLIMAX:
         toms74(b + 4, 4, vel=0.58)
         for i in range(4):
@@ -450,7 +464,7 @@ def compose():
         note("bass", bar(b + i), 28 * S16 * 0.98, 2, 0.8)
     for h, n in ((16, 4), (24, 3), (20, 2), (28, 1), (12, 1)):
         if V4C3 and h == 16:
-            sines(bar(b + 6), 3 * BAR * 0.995, 16, level=SG - 3.5)
+            sines(bar(b + 6), 3 * BAR * 0.995, 16, level=SG - (4.8 if V6CLR else 3.5))
             sines(bar(b + 9), BAR * 0.995, 16, level=SG - 1.2)
         else:
             sines(bar(b + 6), n * BAR * 0.995, h, level=SG + (-1.2 if (V3SPEC and h == 16) else 0.0))
@@ -538,10 +552,10 @@ def song():
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
         t("lead", LEAD, pan=-0.1, sends={"leadrev" if V3ROOM else ("plate" if PLATE else "hall"): "-9dB" if V3ROOM else "-10dB", "dly": "-14dB"}),
         t("lead2", LEAD, pan=0.3, sends={"leadrev" if V3ROOM else ("plate" if PLATE else "hall"): "-9dB" if V3ROOM else "-10dB", "dly": "-14dB"}),
-        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cl", "ct-clean" + TS, pan=-0.45, fx=([{"type": "eq", "bands": ["peak cutoff=396 q=1.6 gain=-2.5dB"]}] if V6CLR else None), sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass" + TS, pan=0.45, fx=([{"type": "eq", "bands": ["peak cutoff=396 q=1.6 gain=-2.8dB"]}] if V6CLR else None), sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=396 q=1.8 gain=-5.5dB"]}] if V4C3 else None),
-        *([t("org", "s4-org", pan=0.15, fx=([{"type": "eq", "bands": ["peak cutoff=396 q=1.8 gain=-3.2dB"]}] if V5ARCH else None), sends={"hall": "-14dB"})] if V4ORG else []),
+        *([t("org", "s4-org", pan=0.15, fx=([{"type": "eq", "bands": ["peak cutoff=396 q=1.8 gain=-3.5dB" if V6CLR else "peak cutoff=396 q=1.8 gain=-3.2dB"]}] if V5ARCH else None), sends={"hall": "-14dB"})] if V4ORG else []),
         t("sine", "s4-sine", pan=0.0, sends={"hall": SINEHALL}),
     ]
     doc = {
@@ -554,7 +568,7 @@ def song():
                    "fundamental through the phantom effect while its harmonics keep the wave's period; the right wall takes the pure major third (4:5:6) in the choruses. " if R >= 2 else "") +
                   ("v3: 400 Hz cured via pure-harmonic upper shimmer in end bars 7-9 and chord counterpoint (opening and phrase left dry for the missing-fundamental proof), "
                    "gtrs curve sculpted, lead/lead2 moved to comb-free room 1.8s reverb, and a pure-harmonic 7:4 lead/lead2 call-and-response climax added in riff3 bars 5-8. " if R >= 3 else "") +
-                  ("v4: song-local pure-octave upper organ s4-org (partials 1/2/4) playing pure septimal 5:6:7:8 harmonics in solo bars 5-8, chorus 3 and end bars 5-6; soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8; 400 Hz lifted down to +4.3/+4.4 dB (0 bands > 4.8 dB, opening and phrase untouched). " if R >= 4 else "") + ("v5: 4+4 breathing septimal solo opening (bars 67-70: pure s4-org 5:6:7:8 + phantom bass_ph + toms74) slamming into full band + twin-lead pure-harmonic lead2 on DD bars 73-74; distinct 7:4 phantom-bass + glass harmonic-series riff2 bridge (bars 31-34); 0 bands beyond 4.8 dB. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t9.py."),
+                  ("v4: song-local pure-octave upper organ s4-org (partials 1/2/4) playing pure septimal 5:6:7:8 harmonics in solo bars 5-8, chorus 3 and end bars 5-6; soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8; 400 Hz lifted down to +4.3/+4.4 dB (0 bands > 4.8 dB, opening and phrase untouched). " if R >= 4 else "") + ("v5: 4+4 breathing septimal solo opening (bars 67-70: pure s4-org 5:6:7:8 + phantom bass_ph + toms74) slamming into full band + twin-lead pure-harmonic lead2 on DD bars 73-74; distinct 7:4 phantom-bass + glass harmonic-series riff2 bridge (bars 31-34); 0 bands beyond 4.8 dB. " if R >= 5 else "") + ("v6: post-compressor low 250/396 Hz + gtrs/drums/cl/cr/s4-org clarity pull all 38 bands inside +/-4.0 dB and F8 to 1.81; 4+4 riff1 harmonic escalation, chorus 2 bars 47-50 s4-org septimal foreshadowing + toms74, and riff3 bars 83-86 harmonic series. " if R >= 6 else "") + "Generated by compose/chirpers12/src/chirpers12-t9.py."),
         "tempo": BPM, "meter": "7/4", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
         "buses": {
@@ -564,12 +578,12 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=7000 gain=5dB"] + KITLP}]},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-7.5dB" if V6CLR else "peak cutoff=400 q=0.8 gain=-6dB", *(["peak cutoff=547 q=1.5 gain=-1.5dB"] if V6CLR else []), "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=7000 gain=5dB"] + KITLP}]},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["highshelf cutoff=7000 gain=7dB"] + KITLP}]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
-            "gtrs": {"fx": [{"type": "eq", "bands": (["peak cutoff=105 q=1.0 gain=2.2dB", "peak cutoff=150 q=0.9 gain=1.5dB", "peak cutoff=396 q=1.3 gain=-4.2dB" if V4C3 else "peak cutoff=340 q=0.9 gain=-2.4dB", "peak cutoff=1600 q=1.0 gain=1.0dB", "highshelf cutoff=2500 gain=-2.6dB"] if V3SPEC else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])}] + ([{"type": "gain", "gain": "0.35dB"}] if V4C3 else [])},
-            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", *(["peak cutoff=250 q=1.4 gain=-2.4dB"] if V5ARCH else []), "peak cutoff=1500 q=1 gain=4dB"]},
-                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": LOWMAKE}]},
+            "gtrs": {"fx": [{"type": "eq", "bands": (["peak cutoff=105 q=1.0 gain=2.2dB", "peak cutoff=150 q=0.9 gain=1.5dB", "peak cutoff=396 q=1.4 gain=-5.8dB" if V6CLR else ("peak cutoff=396 q=1.3 gain=-4.2dB" if V4C3 else "peak cutoff=340 q=0.9 gain=-2.4dB"), *(["peak cutoff=250 q=1.5 gain=-1.5dB", "peak cutoff=2600 q=1.0 gain=1.0dB"] if V6CLR else []), "peak cutoff=1600 q=1.0 gain=1.0dB", "highshelf cutoff=2500 gain=-2.6dB"] if V3SPEC else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])}] + ([{"type": "gain", "gain": "0.75dB" if V6CLR else "0.35dB"}] if V4C3 else [])},
+            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", *(["peak cutoff=250 q=1.4 gain=-2.4dB"] if (V5ARCH and not V6CLR) else []), "peak cutoff=1500 q=1 gain=4dB"]},
+                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": LOWMAKE}, *([{"type": "eq", "bands": ["peak cutoff=250 q=1.5 gain=-3.0dB", "peak cutoff=396 q=1.6 gain=-2.5dB"]}, {"type": "gain", "gain": "0.25dB"}] if V6CLR else [])]},
         },
         "master": {"auto": {"dyn": lane({} if RAW else DYN)},
                    "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
