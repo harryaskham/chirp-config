@@ -52,11 +52,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
 | `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 
-## `lead-tape`: 5 songs, 6 tracks; as it comes in tracks 8
+## `lead-tape`: 5 songs, 6 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 5 | 4 | `true` in 2, 4, 6, 10 | AGREED |
+| `synth.layers.0.tune_sounding` | 6 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
 
 ## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 5, 7, 9
 
