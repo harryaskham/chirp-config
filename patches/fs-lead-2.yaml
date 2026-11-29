@@ -1,5 +1,5 @@
 {
- "about": "chirper-zero: the library's lead-tape with a speaker on top: its captured cabinet files replaced by the engine's cabinet, the microphone near the cone's centre, and its tape saturator's drive at nothing (the saturator sat after the speaker and put back the top a speaker takes away); two peaks in its eq keep the voice it had below 4 kHz. The same string, amp, echo and hall. BANKED by tools/patchbank.py (29 Nov 2026) from `fs-lead` as the songs left it: `synth.pitch.mod.0.amount=0.05` (9 of 9 tracks, 5 songs); `synth.pitch.mod.1.amount=0.01` (9 of 9 tracks, 5 songs); `synth.layers.0.tune_sounding=true` (5 of 9 tracks, 3 songs). The songs that use `fs-lead`: tracks 1, 3, 5, 7, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "about": "chirper-zero: the library's lead-tape with a speaker on top: its captured cabinet files replaced by the engine's cabinet, the microphone near the cone's centre, and its tape saturator's drive at nothing (the saturator sat after the speaker and put back the top a speaker takes away); two peaks in its eq keep the voice it had below 4 kHz. The same string, amp, echo and hall. BANKED by tools/patchbank.py (29 Nov 2026) from `fs-lead` as the songs left it: `synth.layers.0.tune_sounding=true` (10 of 10 tracks, 5 songs); `synth.pitch.mod.0.amount=0.05` (10 of 10 tracks, 5 songs); `synth.pitch.mod.1.amount=0.01` (10 of 10 tracks, 5 songs); `fx.6.mix=0` (6 of 10 tracks, 3 songs). The songs that use `fs-lead`: tracks 1, 3, 5, 7, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "mix": 0.06,
@@ -69,7 +69,7 @@
   },
   {
    "decay": "2.8s",
-   "mix": 0.22,
+   "mix": 0,
    "predelay": "30ms",
    "type": "reverb",
    "width": 1.3

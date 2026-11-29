@@ -1,0 +1,30 @@
+{
+ "about": "chirper-zero: Three to Two's endless Shepard staircase voice (pure octave partials 1, 2, 4; steady amplitude; no LFO). BANKED by tools/patchbank.py (29 Nov 2026) from Three to Two v4 (tracks sh0, sh1, sh2, sh3, sh4): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "40ms",
+   "r": "25ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   },
+   {
+    "level": "-10dB",
+    "phase": 0.0,
+    "semi": 12
+   },
+   {
+    "level": "-20dB",
+    "phase": 0.0,
+    "semi": 24
+   }
+  ]
+ }
+}
