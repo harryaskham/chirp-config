@@ -874,3 +874,21 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   both seeds; `F4` weight `+16.6 dB`; `F4S s4-org 0.03 c`; `F7B +2.79/+1.50/+1.48`; `FA <= 1.5 c`; `F8 1.81`; quiet `0.31/0.32`; `top -5.8/-5.9`;
   chorus 1 raw `drums 0.318, bass -0.36, gtr -1.25`). Seams s0: bar 1 `-20.9` (v5 `-20.7`, `-0.2 dB`, 1.0 dB from Flight v8 `-21.9`), bar 100
   `-23.5` (v5 `-23.3`, `-0.2 dB`). `C12T9_R=5` writes v5; `R=4..1` write v4..v1.
+
+## t3 Five to Three v6 (chirper-zero, 29 Nov): CYMBAL AIR & POST-COMPRESSOR CLARITY (ALL 38 BANDS INSIDE `+/-3.5 dB`!), STAGGERED `riff1` `10:6` ORGAN SHIFT & `pump1` LAP-2 ESCALATION
+
+- **CYMBAL AIR & POST-COMPRESSOR `547 Hz` CLARITY (`F9`: ALL 38 BANDS INSIDE `+/-3.5 dB` ON BOTH SEEDS!).** Lifted `cym`/`hat`/`ride`
+  at `7.5 kHz` (`+5.5 dB` shelf) and `8.2 kHz` (`+3.2 dB` peak) + `drums` `9 kHz` shelf (`+0.5 -> +2.5 dB`), trimmed `drums` at `547 Hz`
+  (`-3.0 dB`) with `KITBUS -0.90 dB`, added post-compressor `low` `547 Hz` (`-2.2 dB` + `0.15 dB` makeup, `Law 43`), and trimmed `mel`
+  (`547 Hz -2.0 dB`) & `lead`/`lead2` (`550 Hz -2.0 dB`) while leaving `f3-org` and `gtrs` untouched. `7895/9237 Hz` (`-4.4 dB` in v5)
+  dropped out of the furthest five, `547 Hz` fell `+4.1/+4.2 -> +3.1/+3.2 dB`, and all 38 bands sit inside `+/-3.5 dB` (`156 Hz -3.5/-3.5`,
+  `292 Hz +3.3/+3.5`, `547 Hz +3.1/+3.2`, `114 Hz -3.0/-3.1`, `1200 Hz +3.0/+3.0` — `1.5 dB` headroom under `5.0`).
+- **STAGGERED `riff1` `10:6` ORGAN SHIFT, `pump1` LAP-2 ESCALATION & `middle` `f3-org` BUILD.** Opened `riff1` bars 9-10 in a `-3.2 dB`
+  `5:3` single-guitar + `10:6` clean cells + `toms53` pocket (`gr` out), slamming to full `gl`/`gr` at bar 11 and igniting bar 13's `10:6`
+  gear shift with pure `f3-org` `F#` Dorian fifths + `toms53`; layered `toms53` + a consonant pure-minor-third `lead2` harmony (`cents=c`)
+  on `pump1` lap 2 (bars 41-44) heightening the `125`-cent floor-drop into `verse2`; layered pure `f3-org` + `toms53` alongside `mel` across
+  `middle` build bars 73-76 bridging into the bare Dorian `solo`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v5; all nine terms `100.0` on both seeds; `recurrence` `0.523/0.458`;
+  `density_cv` `0.29/0.30`; `FP f3-org` `root_max 0.10 c`, `B major 4:5:6 +0.02/-0.01 c`; `F7B +1.86/+1.86/+2.05`; `FA <= 0.8 c`; `F8 2.29`;
+  `quiet 0.18/0.19`; `top -6.7/-6.8`; chorus 1 raw `drums 0.323, bass +0.15, gtr -0.82`). Seams s0: bar 1 `-28.4` (v5 `-28.5`, `+0.1 dB`,
+  melting right after `Suspended v8`'s `-25.5/-29.6` close), bar 116 `-31.8` (v5 `-31.8`, `0.0 dB` exact). `C12T3_R=5` writes v5; `R=4..1` write v4..v1.
