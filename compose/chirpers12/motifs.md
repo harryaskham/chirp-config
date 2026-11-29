@@ -972,3 +972,23 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `F4S s4-org` `0.03 c`; `F7B +2.46/+2.49/+1.44 dB`; `FA <= 1.5 c`; `F8 1.71`; `quiet 0.30/0.30`; `top -5.9/-5.9`; chorus 1 raw `drums 0.337,
   bass -0.52, gtr -1.43`). Seams s0: bar 1 `-20.4` (v6 `-20.9`, `+0.5 dB`), bar 100 `-22.7` (v6 `-23.5`, `+0.8 dB`, `0.5 dB` from `Comma v8` `-23.2`).
   `C12T9_R=6` writes v6; `R=5..1` write v5..v1.
+
+## t5 Five to Four v7 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-3.4/3.3 dB` (`F8 = 1.53`!), `rec <= 0.60` + 5:4 ARC & FINAL CLIMAX CRAFT
+
+- **547/182/AIR CLARITY & GUITARS PRECISION (`F9`: ALL 38 BANDS INSIDE `+/-3.4/3.3 dB` ON BOTH SEEDS; `F8 = 1.53`!).** Sculpted `gtrs` bus
+  (`290 Hz q=1.2 -2.8`, narrow `540 Hz q=2.4 -4.4`, `1050 Hz q=1.4 -2.4`, `2400 Hz +1.2`, `+0.50 dB` gain), post-compressor `low` (`Law 43`:
+  `182 Hz q=1.2 +2.8 dB`, `547 Hz q=1.5 -7.2 dB`, makeup `+0.25 dB`), `drums` (`550 Hz -12.0`, `750 Hz -2.0`), `snare` (`547 Hz -3.8`),
+  `cym`/`hat`/`ride` (`8.5 kHz +3.2`), `lead`/`lead2` (`580 Hz -6.2`, `750 Hz -1.6`), `mel` (`547 Hz -6.0`), `cl`/`cr` (`547 Hz -2.4`), keeping
+  `ft-org` at v6's narrow-Q `547 Hz q=2.6 -3.0 dB` (`0.3 c` stair accuracy) and singing guitar `sl` untouched. `547 Hz` fell `+4.0/+3.9 ->
+  +3.4/+3.3 dB`, `182 Hz` lifted `-3.3 -> -2.9/-3.0 dB`, whole-song `F8` guitars curve tightened `2.27 -> 1.53`, and all 38 bands sit inside
+  `+/-3.4/3.3 dB` on both seeds (`1.6 dB` headroom under `5.0`).
+- **5:4 DYNAMIC ARC & FINAL CLIMAX CRAFT (`recurrence` `0.579/0.636 -> 0.575/0.591 <= 0.60` ON BOTH SEEDS).** `verse1` bars 21-24 open `lead`'s
+  first hook statement in a bare 5:4 pocket (`bass` + stereo clean `cells` + `toms54` + sparse `ride`/`kick`, `gl`/`gr` out) slamming into the
+  heavy riff at bar 25; `middle` bars 85-92 layer pure `4:5:6` `ft-org` triads + `toms54` over the bass-hook groove (leaving singing guitar bars
+  73-84 untouched, pulling `middle`'s match with `inside` down `0.64/0.65 -> 0.52/0.53`); `end` bars 129-130 layer pure `4:5:6` `ft-org` `G#`
+  triad + `toms54` + soaring pure-third `lead`/`lead2` fanfare into the final singing hook.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v6; all nine terms `100.0` on both seeds; `recurrence` `0.575/0.591`; `length_cv`
+  `0.56/0.61`; sung hook spread `1.05 dB`, `[24,24,24,23,24]` & `[24,24,24,24,24]`; `F4 ft-org` stair `0.3 c`; `F7B +2.07/+3.42/+2.65 dB`;
+  `FA <= 1.5 c`; `F8 1.53`; `quiet 0.25/0.26`; `top -6.7/-6.7`; chorus 1 raw `drums 0.322, bass -0.10, gtr -0.97`). Seams s0: bar 1 `-23.7`
+  (v6 `-23.8`, `+0.1 dB`, 1.8 dB from `By Degrees v9` `-25.5`), bar 140 `-37.2` (v6 `-37.4`, `+0.2 dB`). `C12T5_R=7` writes v6; `R=6..4,2` write
+  v5..v2. **All five odd tracks now sit inside `<= 3.6 dB` (`t1 <=2.8`, `t9 <=3.2`, `t5 <=3.4/3.3`, `t3 <=3.5`, `t7 <=3.6 dB`).**
