@@ -165,3 +165,7 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   by seed from -0.032 to +0.024). b/novread.py prints the novelty a bar: how near a seam is to being a cut.
 - A BARE PASSAGE RAISES EVERY QUIET BAR: with the stair's first two laps bare the loudness step's make-up rose 0.2 dB and the song's
   last two bars (-27 and -37 dBFS) read 0.6 and 0.7 over v2's. A master lane over those bars is dB for dB (half a dB down: +0.1, +0.2).
+- THE ORGAN'S TWO LINES ARE NOT THE NOTE'S OWN (chirp-eco's probe, 29 Nov 03:19): one `hammond-b3` note at 318.3 Hz alone is one line at
+  +0.00 Hz. The patch is additive (partials 0.5, 1, 1.5, 2, 3, 4, each an exact ratio of its own note), so in a chord one note's partial
+  lands beside another note's line. My 'engine or patch question' (above, and in the climb's next) is answered: no engine change is
+  needed. Not yet read in my chords by voicing.
