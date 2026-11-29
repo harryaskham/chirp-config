@@ -201,3 +201,16 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - **COMMA BEAT PHASE ALIGNMENT BY 32-SAMPLE BLOCKS.** Shifting `wolf2` (`ondes` at E4 + comma, 334.12 Hz) by -50 blocks of 32 samples
   (-0.074956 beats) shifted the 4.492 Hz beat envelope's circular mean from 0.17 / 0.16 right onto 0.01 / 0.01 on both seeds
   (concentration 0.40 -> 0.51 / 0.51).
+
+## Clean-guitar onset-variance dominance and `room 1.8s` vs `hall`/`plate` comb spikes in Five to Three v3 (chirper-zero, 29 Nov 06:12)
+
+- **CLEAN PLUCKED GUITARS DOMINATE ONSET-AUTOCORRELATION VARIANCE.** In Five to Three, extending 10:6 (`TEN` vs `SIX` sixteenths) to
+  all distorted sections pushed each heavy section's own `offgrid_share` to `0.31-0.41`, yet whole-song `offgrid_share` stayed `0.022`
+  because clean plucked guitars (`cl`/`cr` picking 15 straight eighths/bar) carried 71% of the song's spectral-flux onset variance vs
+  19% for the six distorted sections combined. Moving `cl`/`cr` themselves onto true 10:6 (`CELL5` on `TEN` vs `CELL3` on `SIX`) lifted
+  whole-song `offgrid_share` from `0.022` to `0.19 / 0.19` (`rhythm` `100.0`).
+- **SHORT `room 1.8s` REVERB AVOIDS BOTH `hall` AND `plate` COMB PEAKS ON SWEEPING PITCHES.** During Five to Three's microtonal pump,
+  `fs-lead` with internal `fx.6` hall + `hall` bus spiked `+5.3 / +6.2 dB` on bar 39 (`pump1`) and `+3.7 / +4.1 dB` on bar 87 (`pump2`);
+  `plate 3.0s` cured the pump but bumped `solo` bar 84 on seed 11 (`+2.7 dB`, spread `4.0 dB`, consistent with eco's 05:19 probe). A
+  dedicated `room 1.8s` bus (`predelay=25ms low_cut=200`) with `fx.6.mix=0` and `dly` `kind=room decay=1.8s mix=0.25` held every active
+  bar across all 8 sections within `+2.14 / +2.00 dB` of its neighbours on both seeds (`lead2` `+1.53 dB`).

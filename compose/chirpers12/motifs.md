@@ -588,3 +588,26 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   envelope's circular mean from 0.17 / 0.16 to 0.01 / 0.01 (concentration 0.40 -> 0.51 / 0.51).
 - **SCORE & SEAMS.** **97.425 / 97.366** (v2 93.269 / 94.547; eight of nine terms 100.0 on both seeds; recurrence 0.620 / 0.681). Seams:
   bar 1 -34.8 dBFS (v2 -34.0), last bar -25.1 dBFS (v2 -24.1). `C12T1_R=2` writes v2 byte for byte; `C12T1_R=1` writes v1.
+
+## t3 Five to Three v3 (chirper-zero, 29 Nov): SCULPTED GUITARS, BAND-WIDE 10:6 POLYMETER, DORIAN COUNTER-LINE & OWN SOLO CHORDS, AND COMB-FREE LEAD ROOM
+
+- **SCULPTED GUITARS & FLAT SPECTRUM.** Put `RIGEQ` on `gl`/`gr` and `WALLEQ` on `wl`/`wr`, trimmed `KITBUS` `+1.5 -> +0.2 dB`, raised
+  `gl`/`gr`/`wl`/`wr` to `-4.2` and `bass` to `-1.5`, and dropped the 9 kHz shelf cut on `cym`/`hat`/`ride`. Guitars' curve distance
+  fell `4.92 -> 2.19` (top `-6.4`), `547 Hz` dropped `+6.5 -> +3.9 / +4.0 dB` (`0` bands beyond `4.0 dB` on either seed, `spectrum`
+  `100.0 / 100.0`), and chorus 1 raw balance landed dead center (drums' share `0.335`, bass `-0.24`, guitars `-1.08`).
+- **BAND-WIDE 10:6 POLYMETER FROM BAR 1.** Clean `cells()` now play true 10:6 stereo polymeter (`cl` `CELL5` on `TEN` threes of
+  sixteenths vs `cr` `CELL3` on `SIX` fives of sixteenths, locking twice per bar), and distorted `chords()` / `pump()` carry `3+3`
+  dotted-eighth `TEN` chugs (`gl`/`gr`) over `SIX` bass & kick across `84` TEN / `82` SIX bars (keeping `SIX` intact under `pump2`
+  hard kicks and `chorus3`'s roll). Whole-song `offgrid_share` rose `0.001 -> 0.19 / 0.19` (`rhythm` `55.9 -> 100.0 / 100.0`;
+  `variety` `density_cv` `0.24 / 0.23`, `100.0 / 100.0`).
+- **CHORUS 2 & 3 COUNTER-LINE + SOLO'S OWN F# DORIAN CHORDS.** Added `lead2` (`fs-lead + tune_sounding`, `+0.25` pan, `4.03 / 4.48 dB`
+  under `lead`) singing a Dorian minor-third / major-sixth answer in chorus 2 and +250 cents up in chorus 3; replaced the solo's chorus
+  chords (bars 77-84) with `A -> E -> B -> C#m-E` (twice) and a matching solo in `F#4-F#6` (organ + mellotron + ride `TEN` on bars 1-4,
+  `gl`/`gr` entering bars 5-8); gave verse 2 bars 1-4 a mellotron + organ pad under the solo bass hook. Recurrence settled safely at
+  `0.657 / 0.648` (v2 seed 0 stood at `0.688`).
+- **COMB-FREE ROOM REVERB ON LEAD/LEAD2 (Build 2).** Build 1 scored `100.0 / 100.0` but per-bar inspection caught `+5.3 / +6.2 dB` comb
+  spikes in `pump1` bar 39 (`+3.7 / +4.1 dB` in `pump2` bar 87) from `fs-lead`'s internal `fx.6` hall reverb + `hall` bus. Setting
+  `fx.6.mix=0` + dedicated `room 1.8s` bus (`leadrev`) and `dly` `kind=room 1.8s` flattened every active bar across all 8 sections to
+  `<= +2.14 / +2.00 dB` over neighbours (`lead2` `+1.53 dB`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (v2 `94.444 / 93.682`; all nine terms `100.0` on both seeds). Seams: `cells` q1 `-28.3 dBFS`
+  (v2 `-28.3`), `end` q4 `-29.6 dBFS` (v2 `-29.1`). `C12T3_R=2` writes v2; `C12T3_R=1` writes v1; `C12T3_LEADREV=0` writes build 1.
