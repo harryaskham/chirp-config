@@ -30,13 +30,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.layers.0.mute` | 10 | 5 | `expr.pm*0.6` in 2, 4, 6, 8, 10 | AGREED |
 | `fx.1.tight` | 6 | 3 | `150` in 6, 8, 10 | AGREED |
 
-## `fs-lead`: 5 songs, 9 tracks; as it comes in tracks 1, 3, 5, 7
+## `fs-lead`: 5 songs, 9 tracks; as it comes in tracks 1, 3, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.pitch.mod.0.amount` | 2 | 1 | `0.05` in 9 |  |
-| `synth.pitch.mod.1.amount` | 2 | 1 | `0.01` in 9 |  |
-| `synth.pitch.mod.2.amount` | 2 | 1 | `0.08` in 9 |  |
+| `synth.pitch.mod.0.amount` | 4 | 2 | `0.05` in 7, 9 |  |
+| `synth.pitch.mod.1.amount` | 4 | 2 | `0.01` in 7, 9 |  |
+| `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
 
 ## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 3, 5, 7, 9
 
