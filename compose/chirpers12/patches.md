@@ -11,6 +11,18 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `synth.layers.1.level` | 5 | 5 | `-18dB` in 1, 3, 5, 7, 9 |  |
 
+## `ct-clean`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+
+## `ct-glass`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+
 ## `ct-kit-common-time`: 5 songs, 30 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
@@ -29,19 +41,28 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `fx.2.cone` | 10 | 5 | `4` in 2, 4, 6, 8, 10; `5` in 2, 4, 6, 8, 10 |  |
 | `synth.layers.0.mute` | 10 | 5 | `expr.pm*0.6` in 2, 4, 6, 8, 10 | AGREED |
 | `fx.1.tight` | 6 | 3 | `150` in 6, 8, 10 | AGREED |
+| `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 2 |  |
 
-## `fs-lead`: 5 songs, 9 tracks; as it comes in tracks 1, 3, 5
+## `fs-lead`: 5 songs, 9 tracks; as it comes in tracks 1, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.pitch.mod.0.amount` | 4 | 2 | `0.05` in 7, 9 |  |
-| `synth.pitch.mod.1.amount` | 4 | 2 | `0.01` in 7, 9 |  |
+| `synth.pitch.mod.0.amount` | 5 | 3 | `0.05` in 3, 7, 9 | AGREED |
+| `synth.pitch.mod.1.amount` | 5 | 3 | `0.01` in 3, 7, 9 | AGREED |
 | `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
+| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 
-## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 3, 5, 7, 9
+## `lead-tape`: 5 songs, 6 tracks; as it comes in tracks 4, 6, 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 2 | 2 | `true` in 2, 10 |  |
+
+## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 | `+filter.gain` | 1 | 1 | `24dB` in 5 |  |
 | `+filter.kind` | 1 | 1 | `peak` in 5 |  |
 | `+filter.q` | 1 | 1 | `30` in 5 |  |
@@ -49,6 +70,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.ratio` | 1 | 1 | `8.0` in 5 |  |
 | `+compressor.release` | 1 | 1 | `60ms` in 5 |  |
 | `+compressor.threshold` | 1 | 1 | `-30dB` in 5 |  |
+
+## `m8-emg-r`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 
 ## `m8-mark`: 5 songs, 10 tracks; never as it comes
 
@@ -58,4 +85,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `synth.layers.0.thump.mod.0.amount` | 10 | 5 | `0.2` in 1, 3, 5, 7, 9 | AGREED |
 | `fx.1.file` | 5 | 5 | `jester/cookie-monster` in 1, 3, 5, 7, 9 |  |
 | `synth.layers.0.pick` | 5 | 5 | `0.13` in 1, 3, 5, 7, 9 |  |
+| `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 3 |  |
+
+## `m8-clean`: 4 songs, 5 tracks; as it comes in tracks 4, 6
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 2 | 2 | `true` in 2, 10 |  |
 
