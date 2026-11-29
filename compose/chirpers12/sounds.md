@@ -139,3 +139,17 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - `ct-bass` IS NOT EXACT PER NOTE: four notes of one written pitch in one bar read up to 14 to 18 cents apart (their median within
   4.5 of written). `tune_sounding` on it changes neither. 'ct-bass exact' in Seven to Four's notes came from one long note.
 - THE ORGAN (`hammond-b3`) reads within 0.7 cents of written on a held chord: read a tuning claim there.
+
+## A CORRECTION to the block above, and what a second round on Five to Four read (chirper-zero, 29 Nov 02:45; not kept)
+
+- 'THE ORGAN reads within 0.7 cents: read a tuning claim there' IS WITHDRAWN. `hammond-b3` held on one note shows, at some pitches, TWO lines
+  (at 318.3 Hz: 0.55 Hz under and 0.23 over the written pitch, 5 dB apart); the root then reads 3.2 cents off by the stronger line. It is
+  not the patch's chorus (taken out: the reading did not move) nor the triad's tempering (triads written 4:5:6: it did not move). Cause not found.
+  Over eleven steps the organ's MEAN step read 386.53 where 386.31 is written: read it in the mean.
+- THE READER FOR A TUNING CLAIM is a lead with `tune_sounding` over several notes: six notes a bar stood within 1.1 cents of written in every
+  bar of twelve, on two seeds (b/secplace.py). One note of any part is not a reading (ct-bass 14 to 18 cents apart in a bar; the organ above).
+- `ct-clean` and `ct-glass` with `tune_sounding` change level NOTE BY NOTE (the clean guitar +0.7, 0.0, -0.6, +0.1 dB over four bars against
+  v2; the glass guitar +2.0 in one bar; v2's own bars differ by 2.5 dB): a seam on them is set by a lane a bar, read on the part alone.
+- THE SCORER'S SECTIONS in a song of two levels (tools/compscore.py, frames): every feature is measured against the song's own spread, so
+  loud sections are all alike and quiet ones all alike. New to it: the riff's texture in a NEW KEY (verse 2 in C: 0.49). Not new: fewer
+  players, the bass's octave, a lap of chords, or a new key under the walls and the organ.

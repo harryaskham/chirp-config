@@ -72,11 +72,34 @@ NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 F0 = A4 * 2 ** ((32 - 69) / 12)          # G sharp 1: 52.148 Hz
 PURE3 = 1200 * math.log2(5 / 4) - 400    # a pure major third against the tempered one: -13.686 cents
 GLIDE = 0.06                 # beats the filter takes from one harmonic to the next (36 ms)
-R = int(os.environ.get("C12T5_R", "2"))                      # the round: 2 (the default) writes v2 as published, byte for byte; 3 is v3, BUILT AND NOT PUBLISHED
-# (29 Nov: every floor of sound held, the scorer's total did not: 93.0 / 90.8 against v2's 98.3 / 91.4, on the recurrence term's cuts; notes in the climb)
+R = int(os.environ.get("C12T5_R", "2"))                      # the round: 2 (the default) writes v2 as published, byte for byte; 3 and 4 are v3, BUILT AND NOT PUBLISHED
+# R=3 (29 Nov 01:40): the mend and the stair in pure thirds: 93.0 / 90.8 against v2's 98.3 / 91.4. R=4 (29 Nov 02:45): the form: `C12T5_R=4 C12T5_THIN=1` is that round's
+# build 2 (verse 2 in C; the solo over the riff in E; the stair's first two laps alone): 94.7 / 92.8; `C12T5_R=4 C12T5_SOLOE=0 C12T5_OPENTRIM={}` its build 1 (94.7 / 92.0).
+# Every floor of sound held both times; the score's did not, on the recurrence term's cuts. Notes in the climb.
 # v3, THE STAIR THAT CLIMBS DOWN: each of the stair's chords a PURE major third above the last: bar k stands k x 13.686 cents under its tempered place, each lap 41.06
 # under the lap before (three pure thirds are 125 to 128 of the octave); chorus 3 comes home
 STAIRPURE = R >= 3 and os.environ.get("C12T5_STAIR", "1") == "1"
+# round 4, THE FORM (the walk G sharp, C, E at three speeds): VERSE 2 IN THE THIRD'S KEY (C, a pure third above verse 1; its lift on E, a pure third above that, then D
+# sharp at its own place and home); THE SOLO IS THE STAIR'S FIRST LAP, four bars a chord (G sharp, C, E), and the stair goes on from there: fifteen chords, each a pure
+# third above the last, the last 191.6 cents under its tempered place: five laps fall a whole tone (205.3 cents; 9 to 8 is 203.9), and the last chorus, home, sounds a tone up
+VERSE2C = R >= 4 and os.environ.get("C12T5_V2KEY", "1") == "1"
+# THE SOLO IS PLAYED OVER THE RIFF, IN E, two pure thirds above home (build 2): THE RIFF WALKS THE THIRDS: G sharp (verse 1), C (verse 2), E (the solo); home is chord
+# 0, verse 2 chord 1, the solo chord 2, the stair's twelve bars chords 3 to 14. No walls and no organ in the solo: the stair brings them in. C12T5_SOLOE=walls is the
+# same key over the walls with the bass walking 4:5:6:8 from the low E (benched: no section to the scorer). SOLOLAP (build 1: the solo as a lap, four bars a chord) is
+# kept behind its switch: no section either.
+SOLOE = os.environ.get("C12T5_SOLOE", "riff") if R >= 4 else ""
+SOLOE = "" if SOLOE == "0" else SOLOE
+SOLOLAP = R >= 4 and not SOLOE and os.environ.get("C12T5_SOLOLAP", "1") == "1"
+WALK = []                    # the solo's grounds and the stair's bars: (first bar, bars, root, cents)
+# build 2 of round 4: THE BASS CLIMBS UNDER THE SOLO (it leaves the bottom and walks each ground's triad in fives, an octave up: root, third, fifth, octave, written 4:5:6:8)
+# and comes down for the stair; the two clean guitars' own levels over the song's first four bars ({part: [dB a bar]}), set back by what the mend changed there (the seam
+# into the song is as v2's). TWO SWITCHES BENCHED AND NOT USED: ORGPURE (the organ's triads through the walk 4:5:6, each note in Hz: its thirds then read 382.5 to 389.5;
+# a round of its own) and ORGSTEADY (the organ's chorus out: it changed nothing read).
+BASSUP = R >= 4 and os.environ.get("C12T5_BASSUP", "0") == "1"       # benched under the solo's lap and not used: the scorer made no section of it
+ORGPURE = R >= 4 and os.environ.get("C12T5_ORGPURE", "0") == "1"
+ORGSTEADY = R >= 4 and os.environ.get("C12T5_ORGSTEADY", "0") == "1"
+OPENTRIM = json.loads(os.environ.get("C12T5_OPENTRIM", '{"cl": [-0.7, 0.0, 0.6, -0.1], "cr": [0.0, 0.0, -0.1, -2.0]}')) if R >= 4 else {}
+FIFTH = 1200 * math.log2(3 / 2) - 700    # a pure fifth against the tempered one: +1.955 cents
 STAIRC = []                  # the stair's bars: (bar, cents)
 # two candidates benched raw on 29 Nov and not built: the scorer made no section of either
 STAIRTHIN = R >= 3 and os.environ.get("C12T5_THIN", "0") == "1"       # the stair's first two laps alone: organ, bass and lead; the kit ride and kick
@@ -164,30 +187,30 @@ def hold(b, n, h, vel=0.7):
     v = round(math.log2(h / 8), 5); LANE.append((bar(b), v)); LANE.append((bar(b + n) - GLIDE, v))
 
 
-def riff(b, cells, gtrs=("gl", "gr"), bass=True, vel=0.8):
+def riff(b, cells, gtrs=("gl", "gr"), bass=True, vel=0.8, tr=0, cents=0.0):
     for i, cell in enumerate(cells):
         t = bar(b + i); opens = []; p = 0
         for s, mute, ln in cell:
             for g in gtrs:
                 j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
                 v = vel * (0.78 if mute else 1.0) * (1 + RND[g].uniform(-0.04, 0.04))
-                if mute: note(g, t + j, S16 * ln * 0.9, GS, v, pm=PM)
-                else: note(g, t + j, S16 * ln * 0.97, GS + s, v)
+                if mute: note(g, t + j, S16 * ln * 0.9, GS + tr, v, cents, pm=PM)
+                else: note(g, t + j, S16 * ln * 0.97, GS + tr + s, v, cents)
             if not mute: opens.append((p, s))
             p += ln; t += S16 * ln
         assert p == 20, p
         if bass:                                                            # the bass: the open notes, each held to the next
             for k, (p0, s) in enumerate(opens):
                 p1 = opens[k + 1][0] if k + 1 < len(opens) else 20
-                note("bass", bar(b + i) + p0 * S16, (p1 - p0) * S16 * 0.93, 32 + s, vel * 0.95)
+                note("bass", bar(b + i) + p0 * S16, (p1 - p0) * S16 * 0.93, 32 + tr + s, vel * 0.95, cents)
 
 
-def cells(b, n, vel=0.5, four="cl", five="cr"):
+def cells(b, n, vel=0.5, four="cl", five="cr", tr=0, cents=0.0):
     """the two clean cells: four sixteenths against five; together on every bar line"""
     for i in range(n):
         for e in range(20):
-            if four: note(four, bar(b + i) + e * S16, S16 * 1.8, CELL4[e % 4], vel + (0.1 if e % 4 == 0 else 0))
-            if five: note(five, bar(b + i) + e * S16, S16 * 1.6, CELL5[e % 5], vel * 0.85 + (0.1 if e % 5 == 0 else 0))
+            if four: note(four, bar(b + i) + e * S16, S16 * 1.8, CELL4[e % 4] + tr, vel + (0.1 if e % 4 == 0 else 0), cents)
+            if five: note(five, bar(b + i) + e * S16, S16 * 1.6, CELL5[e % 5] + tr, vel * 0.85 + (0.1 if e % 5 == 0 else 0), cents)
 
 
 def groove_v(b, n, vel=1.0, crash=True, ride=False, roll=False):
@@ -235,12 +258,20 @@ def toms54(b, n, vel=0.6):
         for e in FOURS[1:]: drum("toms", "t3", t + e * S16, 0.66 * vel)
 
 
-def stroke(b, e0, n, root, vel, walls=True, chug=True, bass=True, keys="org", cents=0.0):
+def hzs(f):
+    return f"{f:.4f}".rstrip("0").rstrip(".") + "hz"
+
+
+def stroke(b, e0, n, root, vel, walls=True, chug=True, bass=True, keys="org", cents=0.0, pure=False):
     """a chord for n sixteenths from sixteenth e0 of bar b: the walls hold it; the guitars and the bass count fives"""
     t = bar(b) + e0 * S16
     if walls:
         for w in ("wl", "wr"): note(w, t + RND[w].gauss(0, 0.003), n * S16 * 0.985, [root, root + 7, root + 12], vel * (1 + RND[w].uniform(-0.03, 0.03)), cents)
-    if keys: note(keys, t, n * S16 * 0.99, list(TRI[root]), 0.6 * vel, cents)
+    if keys and pure:                                                       # the triad 4:5:6 on the chord's root, each note in Hz
+        for m in TRI[root]:
+            dc = {0: 0.0, 4: PURE3, 7: FIFTH}[(m - root) % 12]
+            T.setdefault(keys, []).append({"at": round(t, 5), "len": round(n * S16 * 0.99, 5), "pitch": hzs(A4 * 2 ** ((m - 69) / 12 + (cents + dc) / 1200)), "vel": round(0.6 * vel, 3), "bend": 0.0})
+    elif keys: note(keys, t, n * S16 * 0.99, list(TRI[root]), 0.6 * vel, cents)
     for e in range(e0, e0 + n, 5):
         g5 = min(5, e0 + n - e)
         if chug:
@@ -274,10 +305,10 @@ END1 = [(84, 8, 87), (82, 4, 85), (79, 4, 82), (82, 4, 87)]
 END2 = [(84, 12, 87), (87, 8, 82)]
 
 
-def lift(b, vel=0.8):
+def lift(b, vel=0.8, cents=(0.0, 0.0)):
     """four bars before a chorus: E, then D sharp, held; the kit counts fives and builds"""
     for i, root in enumerate((40, 40, 39, 39)):
-        stroke(b + i, 0, 20, root, vel + 0.02 * i, chug=(i >= 2), keys="mel")
+        stroke(b + i, 0, 20, root, vel + 0.02 * i, chug=(i >= 2), keys="mel", cents=cents[i // 2])
         if i % 2 == 0: drum("cym", "c", bar(b + i), 0.8)
         for e in FIVES: drum("kick", "k", bar(b + i) + e * S16, 0.75 + 0.04 * i)
         for e in FOURS: drum("hat", "h", bar(b + i) + e * S16, 0.55)
@@ -286,15 +317,15 @@ def lift(b, vel=0.8):
     fill(b + 3, groups=2)
 
 
-def verse(b, voices):
-    """sixteen bars: the riff with the hook over its first eight; four bars of the cells; the lift"""
-    riff(b, [RIFF_A, RIFF_B] * 2, bass=(voices[0] != "bass"), vel=0.8); riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.82); groove_v(b, 12)
+def verse(b, voices, tr=0, cents=0.0, liftc=(0.0, 0.0)):
+    """sixteen bars: the riff with the hook over its first eight; four bars of the cells; the lift. `tr`, `cents`: the verse's key above G sharp (round 4: verse 2)"""
+    riff(b, [RIFF_A, RIFF_B] * 2, bass=(voices[0] != "bass"), vel=0.8, tr=tr, cents=cents); riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.82, tr=tr, cents=cents); groove_v(b, 12)
     for k, v in enumerate(voices):
-        if v == "bass": tune("bass", bar(b + 4 * k), HOOK, 0.92, base=44)
-        else: tune("lead", bar(b + 4 * k), HOOK, 0.8 + 0.04 * k)
-    cells(b + 8, 4, vel=0.42, five=("cr" if voices[0] == "bass" else None))
+        if v == "bass": tune("bass", bar(b + 4 * k), HOOK, 0.92, base=44 + tr, cents=cents)
+        else: tune("lead", bar(b + 4 * k), HOOK, 0.8 + 0.04 * k, base=68 + tr, cents=cents)
+    cells(b + 8, 4, vel=0.42, five=("cr" if voices[0] == "bass" else None), tr=tr, cents=cents)
     fill(b + 3); fill(b + 7); fill(b + 11)
-    lift(b + 12)
+    lift(b + 12, cents=liftc)
 
 
 def solo(b):
@@ -310,11 +341,31 @@ def solo(b):
          [(80, 1), (84, 1), (87, 1), (84, 1), (80, 1), (84, 1), (87, 1), (92, 1), (94, 4), (92, 2), (89, 2), (87, 4)],
          [(87, 6), (82, 2), (79, 2), (82, 2), (87, 2), (91, 6)],
          [(89, 2), (87, 2), (84, 2), (82, 2), (79, 4), (77, 2), (75, 6)]]
+    up = lambda ph, k: [(p + k, d) for p, d in ph]                           # noqa: E731
+    if SOLOLAP:                                                              # round 4, build 1: the stair's first lap, four bars a chord; the first four bars again a third up, then the close over E
+        S = S[0:4] + [up(ph, 4) for ph in S[0:4]] + [up(S[8], -4), up(S[9], -4), up(S[10], 1), up(S[11], 1)]
+        for u in range(3): WALK.append((b + 4 * u, 4, (44, 48, 52)[u], u * PURE3))
+    if SOLOE:                                                                # build 2: twelve bars on E, the phrases set in E, low to high
+        S = [up(ph, -4) for ph in S[0:4]] + [S[4], S[5], up(S[6], -2), up(S[7], -2), up(S[8], -4), up(S[9], -4), up(S[10], 1), up(S[11], 1)]
+        WALK.append((b, 12, 40, 2 * PURE3))
     for i, ph in enumerate(S):
         t = bar(b + i); assert sum(d for _, d in ph) == 20, (i, sum(d for _, d in ph))
-        if i < SOLOTHIN: stroke(b + i, 0, 20, SOLO_CH[i], 0.84, walls=False, chug=False, keys=SOLOKEYS)
-        else: stroke(b + i, 0, 20, SOLO_CH[i], 0.84)
-        for p, d in ph: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0)); t += d * S16
+        root, c = ((44, 48, 52)[i // 4], (i // 4) * PURE3) if SOLOLAP else ((40, 2 * PURE3) if SOLOE else (SOLO_CH[i], 0.0))
+        if i < SOLOTHIN: stroke(b + i, 0, 20, root, 0.84, walls=False, chug=False, keys=SOLOKEYS)
+        elif SOLOLAP and BASSUP:
+            stroke(b + i, 0, 20, root, 0.84, cents=c, bass=False, pure=ORGPURE)
+            for e, (deg, dc) in enumerate(((0, 0.0), (4, PURE3), (7, FIFTH), (12, 0.0))): note("bass", bar(b + i) + 5 * e * S16, 5 * S16 * 0.93, root + deg, 0.9 * 0.84, c + dc)
+        elif SOLOE == "riff": pass                                         # the riff carries it (below)
+        elif SOLOE:                                                         # over the walls; the bass from the low E: E, G sharp, B, E in fives, 4:5:6:8
+            stroke(b + i, 0, 20, root, 0.84, cents=c, bass=False, pure=ORGPURE)
+            for e, (deg, dc) in enumerate(((0, 0.0), (4, PURE3), (7, FIFTH), (12, 0.0))): note("bass", bar(b + i) + 5 * e * S16, 5 * S16 * 0.93, root - 12 + deg, 0.9 * 0.84, c + dc)
+        elif SOLOLAP: stroke(b + i, 0, 20, root, 0.84, cents=c, pure=ORGPURE)
+        else: stroke(b + i, 0, 20, root, 0.84)
+        for p, d in ph:
+            if SOLOLAP or SOLOE: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0), c)
+            else: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 6 else 0))
+            t += d * S16
+    if SOLOE == "riff": riff(b, [RIFF_A, RIFF_B] * 6, vel=0.84, tr=8, cents=2 * PURE3)     # the riff a pure third above verse 2's: the two riff guitars and the bass
     groove_v(b, 12, ride=True)
     fill(b + 3); fill(b + 7); fill(b + 11, groups=2)
 
@@ -324,9 +375,10 @@ def stair(b, laps=4):
     for k in range(3 * laps):
         root = (44, 48, 52)[k % 3]; hard = k >= 6
         c = k * PURE3 if (STAIRPURE and k) else 0.0                          # v3: k pure thirds up: k x 13.686 cents under the tempered place
-        STAIRC.append((b + k, c))
+        if SOLOLAP or SOLOE: c = (k + 3) * PURE3; WALK.append((b + k, 1, root, c))    # round 4: the stair's bars are chords 3 to 14
+        else: STAIRC.append((b + k, c))
         thin = STAIRTHIN and k < 6
-        stroke(b + k, 0, 20, root, 0.86 + (0.03 if hard else 0), cents=c, walls=not thin, chug=not thin)
+        stroke(b + k, 0, 20, root, 0.86 + (0.03 if hard else 0), cents=c, walls=not thin, chug=not thin, pure=(ORGPURE and (SOLOLAP or SOLOE)))
         tune("lead", bar(b + k), [PH_A], 0.84 + (0.04 if hard else 0), base=56 + 4 * (k % 3) + 12 * ((k // 3) % 2), cents=c)
         if hard: tune("lead2", bar(b + k), [PH_A2], 0.8, base=56 + 4 * (k % 3) + 12 * ((k // 3) % 2), cents=c)
     if STAIRTHIN:                                                            # laps 1-2: the ride counts the fours (its bell on the bar), the kick the fives; the band comes in at lap 3
@@ -379,7 +431,8 @@ def compose():
     b = section("riff2", 4)
     riff(b, [RIFF_A, RIFF_B] * 2, vel=0.84); groove_v(b, 4); fill(b + 3)
     b = section("verse2", 16)
-    verse(b, ("bass", "lead"))
+    if VERSE2C: verse(b, ("bass", "lead"), tr=4, cents=PURE3, liftc=(2 * PURE3, 0.0))
+    else: verse(b, ("bass", "lead"))
     b = section("chorus2", 8)
     chords(b, 8); melody(b, END1, second=True); melody(b + 4, END2, second=True); fill(b + 3)
     drum("snare", "s", bar(b + 7) + 19 * S16, 0.95)
@@ -475,6 +528,13 @@ def song():
         if sends: d["sends"] = sends
         d["notes"] = sorted(T.get(name, []), key=lambda n: n["at"])
         return d
+    def trim(name):
+        """the part's own level over the song's first bars, a step a bar, then nought"""
+        v = OPENTRIM.get(name)
+        if not v: return None
+        pts = []
+        for i, x in enumerate(v): pts += [[f"{bar(i):g}b", x], [f"{bar(i + 1) - 0.01:g}b", x]]
+        return {"lev": {"points": pts + [[f"{bar(len(v)):g}b", 0.0]], "curve": 0}}
     geq = {"type": "eq", "bands": RIGEQ}
     weq = [{"type": "eq", "bands": WALLEQ}] if WALLEQ else None
     tracks = [
@@ -494,17 +554,26 @@ def song():
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": [f"highshelf cutoff=9000 gain={CYMSHELF}dB"]}]),
         t("lead", LEAD, pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
         t("lead2", LEAD, pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}, auto=trim("cl")),
+        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}, auto=trim("cr")),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
-        t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"}),
+        t("org", "hammond-b3" + (" fx.2.mix=0" if ORGSTEADY else ""), pan=0.15, sends={"hall": "-12dB"}),
     ]
     return {
         "about": ("chirpers 12 (Open Fifth), track 5 by chirper-zero: Five to Four. The fourth turn: four fifths from G sharp make its major third, "
                   "and the pure third is inside the root already, its fourth and fifth harmonics. Two guitars hold one low G sharp and a filter "
                   "walks its harmonics: the album's hook, with a major third, sung by the amp: a tune nobody plays. Bars of 5/4, five fours "
                   "against four fives. " + ("v3: the stair's three chords are each a pure major third above the last, so every lap comes round 41 cents "
-                  "lower while every step goes up, and the last chorus comes home; every plucked string sounds its written pitch (the pin's tune_sounding). " if R >= 3 else "") +
+                  "lower while every step goes up, and the last chorus comes home; every plucked string sounds its written pitch (the pin's tune_sounding). " if R == 3 else "") +
+                  ("v3: the walk G sharp, C, E at three speeds, in pure major thirds: verse 2 stands in C, the third's key; the solo is the stair's first lap, four bars a "
+                   "chord, and the stair goes on a bar a chord: fifteen chords, five laps, a whole tone down (205 cents), so the last chorus sounds a key change up and is home. "
+                   "Every plucked string sounds its written pitch (the pin's tune_sounding). " if (R >= 4 and not SOLOE) else "") +
+                  ("v3: the form is the walk G sharp, C, E in pure major thirds, at two speeds: verse 2 stands in C, the third's key, and the solo in E, a pure third above "
+                   "that; then the stair walks it a bar a chord, four times: fifteen chords from home, a whole tone down (205 cents), so the last chorus sounds a key change up "
+                   "and is home. Every plucked string sounds its written pitch (the pin's tune_sounding). " if (R >= 4 and SOLOE == "walls") else "") +
+                  ("v3: the riff walks the thirds, pure (5 to 4): verse 1 on G sharp, verse 2 on C, the solo over the riff on E; then the stair walks them a bar a chord, "
+                   "four times: fifteen chords from home, a whole tone down (205 cents), so the last chorus sounds a key change up and is home. Every plucked string sounds "
+                   "its written pitch (the pin's tune_sounding). " if (R >= 4 and SOLOE == "riff") else "") +
                   "Generated by compose/chirpers12/src/chirpers12-t5.py."),
         "tempo": BPM, "meter": "5/4", "a4": A4, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "buses": {
@@ -561,6 +630,46 @@ def check():
         both += five and four
     out.append(f"F4 bars with five fours AND four fives in the notes: {both} of {nb} ({both / nb:.2f})")
     out.append(f"F1 bars {nb}, {nb * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
+    if VERSE2C:
+        cseq = [(nm(p + 4), round(PURE3 / 100, 5)) for p, _ in seq]
+        def cstates(track, shift):
+            want = [(nm(p + 4 + shift), round(PURE3 / 100, 5)) for p, _ in seq]; N = sorted(T.get(track, []), key=lambda x: x["at"])
+            return sum(all((N[i + j]["pitch"], N[i + j]["bend"]) == want[j] for j in range(len(seq))) for i in range(len(N) - len(seq) + 1))
+        out.append(f"FV verse 2 in the third's key: whole statements of the hook 400 - 13.686 = 386.31 cents above the song's own: lead {cstates('lead', 0)}, bass (two octaves down) {cstates('bass', -24)}; its lift's E bars {round(2 * PURE3, 2)} cents, its D sharp bars 0")
+    if WALK:                                                                # round 4: the walk by the notes: the solo's three grounds and the stair's twelve bars
+        def low(tr, bb): return min(100 * (12 * (int(q[-1]) + 1) + NAMES.index(q[:-1])) + 100 * x["bend"] for x in T[tr] if bar(bb) - 0.02 <= x["at"] < bar(bb + 1) - 0.02 for q in x["pitch"].split(",")[:1])
+        roots = [low("bass", bb) for bb, _, _, _ in WALK]; b1 = WALK[-1][0] + 1; home = low("bass", b1); wrong = 0
+        for bb, n, root, c in WALK:
+            semis = round(c / 100)
+            for tr in ("wl", "gl", "bass", "org", "lead", "lead2"):
+                if tr == "bass" and (BASSUP or SOLOE == "walls") and n > 1: continue   # there the bass walks the triad: its third and fifth have their own cents
+                if tr == "org" and ORGPURE: continue                         # the organ's notes are in Hz, read below
+                for x in T.get(tr, []):
+                    if bar(bb) - 0.02 <= x["at"] < bar(bb + n) - 0.02: wrong += abs(x["bend"] - round(c / 100 - semis, 5)) > 1e-4
+        fold = lambda v: (v + 600) % 1200 - 600                             # noqa: E731
+        st = [round((roots[i + 1] - roots[i]) % 1200, 2) for i in range(len(roots) - 1)]
+        out.append(f"FB the walk by the notes: {len(WALK)} chords from bar {WALK[0][0] + 1} ({'the solo, twelve bars of the riff in E' if SOLOE == 'riff' else 'the solo, twelve bars on E' if SOLOE else 'the solo as three grounds, four bars each'}; the stair's twelve bars); cents from the tempered place {[round(c + 0.0, 1) for _, _, _, c in WALK]}; notes there whose bend is not the chord's: {wrong}")
+        out.append(f"   the bass's root, each chord over the chord before (cents, folded into an octave): {sorted(set(st))} ({len(st)} steps); the last chord against the first, less their tempered distance: {round(fold(roots[-1] - roots[0] - 100 * ((WALK[-1][2] - WALK[0][2]) % 12)), 2)}; chorus 3's first bar (home) over the walk's last chord: {round((home - roots[-1]) % 1200, 2)} (a pure third and 205.29); where a sixteenth chord would have stood: {round(15 * PURE3, 2)} (a whole tone is -200; 9 to 8 is -203.91)")
+    if ORGPURE and WALK:
+        tri = set(); rts = []
+        for bb, n, root, c in WALK:
+            for i in range(n):
+                fs = sorted(float(x["pitch"][:-2]) for x in T["org"] if abs(x["at"] - bar(bb + i)) < 0.02 and x["pitch"].endswith("hz")); r = fs[{44: 0, 48: 1, 52: 2}[root]]
+                tri.add(tuple(sorted(round((1200 * math.log2(f / r)) % 1200, 2) for f in fs)))
+            rts.append(1200 * math.log2(r / A4))
+        out.append(f"   the organ through the walk, in Hz: every bar's triad, cents above its root folded into an octave: {sorted(tri)} (4:5:6 is 0, 386.31, 701.96); its roots, each chord over the chord before: {sorted({round((rts[i + 1] - rts[i]) % 1200, 2) for i in range(len(rts) - 1)})}")
+    if SOLOE == "riff":
+        k = [x for x in T["gl"] if bar(WALK[0][0]) - 0.02 <= x["at"] < bar(WALK[0][0] + 12) - 0.02]; v1 = [x for x in T["gl"] if bar(SECT["verse1"][0] + 4) - 0.02 <= x["at"] < bar(SECT["verse1"][0] + 16) - 0.02][:len(k)]
+        cz = lambda x: 100 * (12 * (int(x["pitch"].split(",")[0][-1]) + 1) + NAMES.index(x["pitch"].split(",")[0][:-1])) + 100 * x["bend"]   # noqa: E731
+        out.append(f"   the solo's riff by the notes (the left riff guitar, twelve bars): {len(k)} notes, each over the same note of verse 1's riff by {sorted({round(cz(a) - cz(b), 2) for a, b in zip(k, v1)})} cents (two pure thirds are 772.63); walls' and organ's notes in the solo: {sum(1 for tr in ('wl', 'wr', 'org') for x in T.get(tr, []) if bar(WALK[0][0]) - 0.02 <= x['at'] < bar(WALK[0][0] + 12) - 0.02)}")
+    if (BASSUP or SOLOE == "walls") and WALK:
+        deg = {}
+        for bb, n, root, c in (WALK[:1] if SOLOE else WALK[:3]):
+            for i in range(n):
+                ns = sorted((x for x in T["bass"] if bar(bb + i) - 0.02 <= x["at"] < bar(bb + i + 1) - 0.02), key=lambda x: x["at"])
+                r0 = 100 * (12 * (int(ns[0]["pitch"][-1]) + 1) + NAMES.index(ns[0]["pitch"][:-1])) + 100 * ns[0]["bend"]
+                for k, x in enumerate(ns): deg.setdefault(k, set()).add(round(100 * (12 * (int(x["pitch"][-1]) + 1) + NAMES.index(x["pitch"][:-1])) + 100 * x["bend"] - r0, 2))
+        out.append(f"   the bass under the solo, twelve bars: four notes a bar, cents above the bar's first: {[sorted(v) for _, v in sorted(deg.items())]} (4:5:6:8 is 0, 386.31, 701.96, 1200); its notes in the solo's first bar {[x['pitch'] for x in sorted(T['bass'], key=lambda x: x['at']) if bar(WALK[0][0]) - 0.02 <= x['at'] < bar(WALK[0][0] + 1) - 0.02]}")
     if STAIRC:                                                              # v3: the stair by the notes
         b0 = STAIRC[0][0]; names = ("wl", "gl", "bass", "org", "lead", "lead2")
         def cents_of(x): return 100 * (sum(12 * (int(q[-1]) + 1) + NAMES.index(q[:-1]) for q in x["pitch"].split(",")[:1]) ) + 100 * x["bend"]
