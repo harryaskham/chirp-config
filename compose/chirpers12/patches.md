@@ -5,23 +5,26 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `ct-bass`: 10 songs, 10 tracks; as it comes in tracks 2, 4, 6, 8, 10
+## `ct-bass`: 10 songs, 11 tracks; as it comes in tracks 2, 4, 6, 8, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.1.level` | 5 | 5 | `-18dB` in 1, 3, 5, 7, 9 |  |
+| `synth.layers.1.level` | 6 | 5 | `-18dB` in 1, 3, 5, 7, 9 | AGREED |
+| `+phantom.cutoff` | 1 | 1 | `160` in 9 |  |
+| `+phantom.harmonics` | 1 | 1 | `6dB` in 9 |  |
+| `+phantom.remove` | 1 | 1 | `1.0` in 9 |  |
 
-## `ct-clean`: 5 songs, 5 tracks; as it comes in tracks 7, 9
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
-
-## `ct-glass`: 5 songs, 5 tracks; as it comes in tracks 7, 9
+## `ct-clean`: 5 songs, 5 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
+| `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
+
+## `ct-glass`: 5 songs, 5 tracks; never as it comes
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 
 ## `ct-kit-common-time`: 5 songs, 30 tracks; never as it comes
 
@@ -40,17 +43,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `fx.2.cone` | 10 | 5 | `4` in 2, 4, 6, 8, 10; `5` in 2, 4, 6, 8, 10 |  |
 | `synth.layers.0.mute` | 10 | 5 | `expr.pm*0.6` in 2, 4, 6, 8, 10 | AGREED |
-| `fx.1.tight` | 6 | 3 | `150` in 6, 8, 10 | AGREED |
+| `fx.1.tight` | 8 | 4 | `150` in 4, 6, 8, 10 | AGREED |
 | `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 2 |  |
 
 ## `fs-lead`: 5 songs, 9 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
+| `synth.layers.0.tune_sounding` | 9 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 | `synth.pitch.mod.0.amount` | 9 | 5 | `0.05` in 1, 3, 5, 7, 9 | AGREED |
 | `synth.pitch.mod.1.amount` | 9 | 5 | `0.01` in 1, 3, 5, 7, 9 | AGREED |
-| `synth.layers.0.tune_sounding` | 5 | 3 | `true` in 1, 3, 5 | AGREED |
-| `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
+| `fx.6.mix` | 2 | 1 | `0` in 9 |  |
 
 ## `lead-tape`: 5 songs, 6 tracks; never as it comes
 
@@ -62,11 +65,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `fx.3.bands.0.gain` | 1 | 1 | `-3dB` in 6 |  |
 | `fx.3.bands.1.gain` | 1 | 1 | `3dB` in 6 |  |
 
-## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 5, 7, 9
+## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 |  |
+| `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 | `+filter.gain` | 1 | 1 | `24dB` in 5 |  |
 | `+filter.kind` | 1 | 1 | `peak` in 5 |  |
 | `+filter.q` | 1 | 1 | `30` in 5 |  |
@@ -75,11 +78,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `60ms` in 5 |  |
 | `+compressor.threshold` | 1 | 1 | `-30dB` in 5 |  |
 
-## `m8-emg-r`: 5 songs, 5 tracks; as it comes in tracks 7, 9
+## `m8-emg-r`: 5 songs, 5 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
+| `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 
 ## `m8-mark`: 5 songs, 10 tracks; never as it comes
 
@@ -87,7 +90,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `synth.filters.0.cutoff.mod.0.amount` | 10 | 5 | `-2` in 1, 3, 5, 7, 9 | AGREED |
 | `synth.layers.0.thump.mod.0.amount` | 10 | 5 | `0.2` in 1, 3, 5, 7, 9 | AGREED |
-| `synth.layers.0.tune_sounding` | 6 | 3 | `true` in 1, 3, 5 | AGREED |
+| `synth.layers.0.tune_sounding` | 10 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
 | `fx.1.file` | 5 | 5 | `jester/cookie-monster` in 1, 3, 5, 7, 9 |  |
 | `synth.layers.0.pick` | 5 | 5 | `0.13` in 1, 3, 5, 7, 9 |  |
 
