@@ -818,3 +818,19 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   both seeds; `F4` weight `+16.6 dB`; `F4S s4-org 0.03 c`; `F7B +2.79/+1.50/+1.48`; `FA <= 1.3 c`; `F8 1.93`; quiet `0.25/0.28`; `top -6.4/-6.5`;
   chorus 1 raw `drums 0.325, bass -0.49, gtr -1.34`). Seams s0: bar 1 `-20.7` (v4 `-21.1`, `+0.4 dB`, 0.5 dB from Flight v7 `-21.2`!), bar 100
   `-23.3` (v4 `-23.6`, `+0.3 dB`, 1.7 dB from Comma v7 `-21.6`!). `C12T9_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t1 Three to Two v6 (chirper-zero, 29 Nov): ALBUM-OPENER AIR & SUB LIFT (ALL 38 BANDS INSIDE `+/-4.0 dB`!), DISTINCT `3:2` POST-CHORUS BRIDGES & `t1-org` CONTINUITY
+
+- **ALBUM-OPENER AIR & SUB-TIGHTNESS LIFT (`F9`: ALL 38 BANDS INSIDE `+/-4.0 dB` ON BOTH SEEDS!).** Lifted `drums`/`oh` LP `14.25 -> 16 kHz`,
+  `oh high_cut 12 -> 15 kHz`, removed `drums`' `-2 dB 9 kHz` shelf, gave `cym`/`hat`/`ride` an `8.5 kHz +2.2 dB` air bell with `-0.45 dB`
+  end-of-bus `drums` trim (holding `chorus 1` raw `drums` at `0.301`), and deepened `low` post-compressor `70 Hz -6.8 dB` (`+2.95 dB` makeup).
+  `71 Hz` fell `+4.9/+4.8 -> +4.0/+4.0 dB`, `7895 Hz` rose `-4.4 -> -3.3 dB`, pulling EVERY ONE of all 38 bands inside `+/-4.0 dB` on both seeds.
+- **DISTINCT `3:2` POST-CHORUS BRIDGES & `t1-org` CONTINUITY.** Replaced `seven`'s post-chorus riff clone (`bars 45-48`) with bars 45-46 bare
+  `-4.2 dB` `3:2` tom-cell (`cell12`) + pure `t1-org` `E3-B3` fifth + stereo `cl`/`cr` `3:2` call slamming at bar 47 into heavy gallop -> `TWELVE`;
+  added a soaring `lead` open-fifth cadence + `t1-org` pure fifth across `chorus2`'s tail (`bars 81-84`); wove `t1-org` pure `3:2` fifths through
+  `middle`'s `4:3` build (`bars 97-102`) and softly (`vel 0.22`) under `comma`'s closing motto (`bars 142-144`, AFTER the untouched `4.492 Hz` wolf beat).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v5; all nine terms `100.0` on both seeds; `14/14` sections, `length_cv 0.76/0.76`
+  down from `0.86/0.77`; `recurrence 0.427/0.420`; `level_range 11.5/11.5`; `density_cv 0.31/0.30`; `endless.py` `0` marked both seeds; comma beat
+  `4.492 Hz` depth `16.5/16.1 dB` both seeds; `t1-org` `0.23 c`; `F7B +1.72/+2.08/+1.26`; `FA <= 1.3 c`; `F8 2.10`; quiet `0.31/0.31`; `top -9.3/-9.4`;
+  chorus 1 raw `drums 0.301, bass -0.17, gtr -0.88`). Seams s0: bar 1 `-35.4` (v5 `-35.3`, `-0.1 dB`), bar 144 `-25.8` (v5 `-25.6`, `-0.2 dB`).
+  `C12T1_R=5` writes v5; `R=4..1` write v4..v1.

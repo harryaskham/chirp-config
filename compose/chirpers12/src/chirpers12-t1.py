@@ -68,12 +68,14 @@ E8 = 0.5                     # an eighth, in beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 T = {}                       # track name -> notes
 SECT = {}                    # section name -> (first bar, bars), 0-indexed
-R = int(os.environ.get("C12T1_R", "5"))                      # the round: 5 (default) writes v5 as published (29 Nov 09:14); C12T1_R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
+R = int(os.environ.get("C12T1_R", "6"))                      # the round: 6 (default) writes v6 as published (29 Nov 11:06); C12T1_R=5 writes v5; R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
 # (A) the pin's tune_sounding on the eight plucked parts; (B) THE ANSWER CLOSES: a second lead answers the hook a pure fifth below the lead (3 to 2), three beats behind
 # and then two in chorus 2, one beat behind and then together in chorus 3; (C) chorus 3's bass says ONE's pulse on every chord: root, root, fifth, root, fifth.
 TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T1_TS", "1") == "1") else ""
 V5ROOM = R >= 5 and os.environ.get("C12T1_ROOM", "1") == "1"        # v5: Law 45 comb-free room 1.8s leadrev
 V5ARCH = R >= 5 and os.environ.get("C12T1_V5ARCH", "1") == "1"      # v5: pure 3:2 t1-org + FIVE bars 1-4 bare hook entry + 6+6 legato-to-slam solo
+V6AIR = R >= 6 and os.environ.get("C12T1_V6AIR", "1") == "1"        # v6: cymbal air lift + 70 Hz sub trim -> all 38 bands inside +/-4.2 dB
+V6CRAFT = R >= 6 and os.environ.get("C12T1_V6CRAFT", "1") == "1"    # v6: distinct 3:2 post-chorus bridges (seven bare tom-cell + t1-org, chorus2 lead fifths) + middle/comma t1-org
 LEADP = os.environ.get("C12T1_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 2 else "") + (" fx.6.mix=0" if V5ROOM else ""))
 CANON = R >= 2 and os.environ.get("C12T1_CANON", "1") == "1"
 ANS = int(os.environ.get("C12T1_ANS", "5"))                  # the answer's shift over the hook as written (the lead plays it 12 up): 5 is a fifth below the lead
@@ -429,8 +431,23 @@ def compose():
     chords(b, 8, kick32=V3GROOVE)
     tune("lead", bar(b), HOOK, 0.86, shift=12); tune("lead", bar(b + 4), HOOK, 0.88, shift=12)
     fill(b + 7, long=True)
-    riff(b + 8, [RIFF_A, RIFF_B, RIFF_A, RIFF_G], vel=0.88, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
-    for i in range(8, 12): note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
+    if V6CRAFT:
+        # bars 45-46: bare 3:2 tom-cell + pure t1-org E3-B3 fifth + stereo cl/cr call -> bars 47-48: heavy gallop slamming into TWELVE!
+        drum("cym", "c", bar(b + 8), 0.85)
+        for i in (8, 9):
+            note("bass", bar(b + i), BAR * 0.985, "E1", 0.82)
+            org_fifth(bar(b + i), BAR * 0.985, "E3", 0.56)
+            for k in range(int(round(7 * 1.5))):
+                tk = bar(b + i) + k * 2 / 3
+                note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.7, ["E4", "B4", "E5", "B5", "E5", "B4", "E4"][k % 7], 0.50 if k % 3 == 0 else 0.38)
+                if k % 3 == 0: drum("kick", "k", tk, 0.72)
+            drum("ride", "rb", bar(b + i), 0.48)
+        cell12(bar(b + 8), 2, vel=0.72)
+        riff(b + 10, [RIFF_A, RIFF_G], vel=0.90, gallop=True); groove_a(b + 10, 2, double=True, three2=V3GROOVE)
+        for i in (10, 11): note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.48)
+    else:
+        riff(b + 8, [RIFF_A, RIFF_B, RIFF_A, RIFF_G], vel=0.88, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
+        for i in range(8, 12): note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
     fill(b + 11, long=True)
     # ---- TWELVE -----------------------------------------------------------------------------------------------
     b = section("twelve", 12)
@@ -480,7 +497,14 @@ def compose():
     if CANON: answer(bar(b), 3, ANSVEL, cut=1); answer(bar(b + 4), 2, ANSVEL)   # v2: the answer three beats behind, then two
     fill(b + 7, long=True)
     riff(b + 8, [RIFF_A, RIFF_B, RIFF_A, RIFF_B], vel=0.88, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
-    for i in range(8, 12): note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
+    for i in range(8, 12):
+        note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
+        if V6CRAFT: org_fifth(bar(b + i), BAR * 0.985, "E3", 0.50)
+    if V6CRAFT:
+        for i, ph in enumerate([[("E5", 1.5), ("B5", 2.5), ("A5", 1), ("G5", 2)], [("F#5", 1.5), ("B5", 2.5), ("A5", 1), ("E5", 2)],
+                                [("G5", 1.5), ("D6", 2.5), ("B5", 1), ("A5", 2)], [("B5", 2), ("E6", 2), ("B5", 1.5), ("E5", 1.0)]]):
+            t_c = bar(b + 8 + i)
+            for p_, d_ in ph: note("lead", t_c, d_ * 0.95, p_, 0.84); t_c += d_
     drum("snare", "s", bar(b + 11) + 6.5, 0.95)
     # ---- the middle -------------------------------------------------------------------------------------------
     b = section("middle", 18)
@@ -500,7 +524,7 @@ def compose():
         for e in range(0, 14, 2): drum("ride", "rd", t + e * E8, 0.45)
         drum("kick", "k", t, 0.66)
         note("mel", t, BAR * 0.995, ["E3,B3,E4", "D3,A3,D4", "E3,B3,E4", "C3,G3,C4", "E3,B3,E4", "D3,A3,D4"][i - 6], 0.42)
-    chords(b + 12, 6, vel=0.74, walls=True, chug=False, drums=False)        # the chords rise; the toms at 4 against 3
+    chords(b + 12, 6, vel=0.74, walls=True, chug=False, drums=False, org=V6CRAFT)        # the chords rise; the toms at 4 against 3
     cell43(bar(b + 12), 7, vel=0.7, swell=lambda x: 0.7 + 0.3 * x)
     if V4RHYTHM:
         for k in range(int(round(6 * 7 * 1.5))):
@@ -570,6 +594,7 @@ def compose():
         tune("cl", bar(b + i), [["E4", "B4"]], 0.5 - 0.06 * (i - 3), rh=[1, 2], gate=0.99)
         note("cr", bar(b + i) + 4, 3 * 0.98, "B5" if i % 2 else "E5", 0.42 - 0.05 * (i - 3))
     note("mel", bar(b + 3), BAR * 3 * 0.99, "E3,B3", 0.4)
+    if V6CRAFT: org_fifth(bar(b + 3), BAR * 3 * 0.985, "E3", 0.22)
     return sec
 
 
@@ -583,8 +608,8 @@ SAW = {"about": "chirper-zero: Three to Two's clicks: one saw whose pitch follow
                                       "filters": ["lp cutoff=3500 q=0.6"], "amp": {"a": "0.5ms", "s": 1, "r": "20ms"}}}
 # THE SONG'S LEVEL, in dB by bar (0-indexed), on the master ahead of its limiter: the quiet passages are played quietly.
 # (The records' quiet passages: a sixth of their 3 s windows sit 6 dB or more under their loud level; build 2 had a twentieth.)
-DYN = ([(0, -5.3), (6, -6.3), (9, -5.3), (12, 0), (14, -2), (18, -1), (20, 0), *([(23.9, 0), (24, -4.0), (27.4, -4.0), (28, 0)] if V5ARCH else []), (59.9, 0), (60, -5.3), (67, -5.3), (68, 0), (83.9, 0), (84, -8.3), (90, -8.3), (90.01, -7.3),
-       (96, -6.3), *([(101, -1.5), (102, -4.5), (107.4, -4.5), (108, 0)] if V5ARCH else [(101, -1.5), (102, 0)]), (139, 0), (141, -5.3), (144, -7.5)] if V3EQ else
+DYN = ([(0, -5.3), (6, -6.3), (9, -5.3), (12, 0), (14, -2), (18, -1), (20, 0), *([(23.9, 0), (24, -4.0), (27.4, -4.0), (28, 0)] if V5ARCH else []), *([(43.9, 0), (44, -4.2), (45.7, -4.2), (46, 0)] if V6CRAFT else []), (59.9, 0), (60, -5.3), (67, -5.3), (68, 0), (83.9, 0), (84, -8.3), (90, -8.3), (90.01, -7.3),
+       (96, -6.3), *([(101, -1.5), (102, -4.5), (107.4, -4.5), (108, 0)] if V5ARCH else [(101, -1.5), (102, 0)]), (139, 0), (141, -5.3), (144, -9.2 if V6CRAFT else -7.5)] if V3EQ else
        [(0, -4), (6, -5), (9, -4), (12, 0), (14, -2), (18, -1), (20, 0), (59.9, 0), (60, -4), (67, -4), (68, 0), (83.9, 0), (84, -7), (90, -7), (90.01, -6),
        (96, -5), (101, -1), (102, 0), (139, 0), (141, -4), (144, -6)])
 # the bass's lane, in dB by bar (0-indexed): the drones are quiet
@@ -721,10 +746,10 @@ def song():
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"] + (["peak cutoff=68 q=1.4 gain=-4dB"] if V3EQ else [])}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
-        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=8500 q=0.8 gain=2.2dB" if V6AIR else "highshelf cutoff=9000 gain=-2dB"]}]),
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
-        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
-        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=8500 q=0.8 gain=2.2dB" if V6AIR else "highshelf cutoff=9000 gain=-2dB"]}]),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=8500 q=0.8 gain=2.2dB" if V6AIR else "highshelf cutoff=9000 gain=-2dB"]}]),
         t("lead", LEADP, sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB", "dly": "-14dB"}),
         t("lead2", LEADP, pan=0.25, sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB"}),
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
@@ -751,7 +776,8 @@ def song():
                    "21-against-14 (3:2) kick & chorus chug cross-pulse across the song; comma beat phase aligned to the eighth note. " if R >= 3 else "") +
                   ("v4: TWELVE and TWELVE2 layered with a five-voice endless Shepard staircase (song-local t1-stair, +7/-5 climbing an octave every 12 notes under a fixed Gaussian bell); "
                    "21-against-14 (3:2) cross-pulse extended to verse 2's clean stereo arpeggio, four/five hi-hat, and the middle snare build. " if R >= 4 else "") +
-                  ("v5: comb-free room 1.8s reverb on lead/lead2; song-local pure-octave organ t1-org playing exact 3:2 open fifths under solo, chorus 3 and twelve2; bare pentatonic pocket on the album hook's first statement (five bars 1-4) and a 6+6 legato-to-slam solo arch with pure-fifth lead2 harmony on bars 11-12. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t1.py."),
+                  ("v5: comb-free room 1.8s reverb on lead/lead2; song-local pure-octave organ t1-org playing exact 3:2 open fifths under solo, chorus 3 and twelve2; bare pentatonic pocket on the album hook's first statement (five bars 1-4) and a 6+6 legato-to-slam solo arch with pure-fifth lead2 harmony on bars 11-12. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t1.py." +
+                  (" v6: album-opener air lift (cym/hat/ride 8.5 kHz +2.2 dB, drums/oh LP 16 kHz, 70 Hz sub trim -> all 38 bands inside +/-4.0 dB); distinct 3:2 post-chorus bridges (seven bare tom-cell + t1-org, chorus2 lead fifths + t1-org) + t1-org pure 3:2 fifths in middle build and comma close." if R >= 6 else "")),
         "tempo": BPM, "meter": "7/4", "a4": 440.0, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{int(bars * BAR)}b", "event_stable": True,
         "patches": ({**({"t32-saw": SAW} if CLICKS else {}), **({"t1-stair": STAIR_PATCH} if STAIR else {}), **({"t1-org": {"about": "Three to Two's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb.", "extends": "hammond-b3", "synth": {"layers": [{"partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]}]}, "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}} if V5ARCH else {})}),
         "buses": {
@@ -761,13 +787,13 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=9000 gain=-2dB", "lp cutoff=14250 q=0.8"]}]},
-            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=14250 q=0.8"]}]},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", *([] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]), "lp cutoff=16000 q=0.8" if V6AIR else "lp cutoff=14250 q=0.8"]}, *([{"type": "gain", "gain": "-0.45dB"}] if V6AIR else [])]},
+            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=15000 spread=0.6" if V6AIR else "reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=16000 q=0.8" if V6AIR else "lp cutoff=14250 q=0.8"]}, *([{"type": "gain", "gain": "-0.45dB"}] if V6AIR else [])]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
             "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]}]},
             "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=41.5 q=1.5 gain=-3.5dB", "peak cutoff=85 q=1 gain=2dB" if V3EQ else "peak cutoff=85 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
                            {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}]
-                           + ([{"type": "eq", "bands": ["peak cutoff=70 q=1.6 gain=-5.5dB", "peak cutoff=145 q=1.0 gain=3.5dB"]}, {"type": "gain", "gain": "2.3dB"}] if V3EQ else [])},
+                           + ([{"type": "eq", "bands": ["peak cutoff=70 q=1.6 gain=-6.8dB" if V6AIR else "peak cutoff=70 q=1.6 gain=-5.5dB", "peak cutoff=145 q=1.0 gain=3.5dB"]}, {"type": "gain", "gain": "2.95dB" if V6AIR else "2.3dB"}] if V3EQ else [])},
         },
         "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in DYN], "curve": 0}},
                    "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
