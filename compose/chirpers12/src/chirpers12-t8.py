@@ -38,6 +38,12 @@ lane (exact, dB for dB), still fell 4.5: it is the Hammond's own tone that moves
 band the stair stays the Hammond's (it carries the mix's top). THE BASS'S WINDOW is A1 to G2. OFF: in the landing
 the organ holds the open fifth with the guitars (the one instrument that had only octaves): with it the scorer cuts
 the landing at every fourth bar and the song reads 11 to 14 points lower; try it as one held F and C next.
+
+v3 (28 Nov), three switches: two on, one written and shipped off (--without-drone --without-bus is v2 byte for
+byte). ON: IN THE LANDING the organ holds one open fifth, F3, C4 and F4, from the band's entrance to the
+end. ON: THE KIT ON ITS BUS. OFF (--with-through): THE PIPE HAS THE STAIR ALL THROUGH, 5 dB up where the band plays
+over it, and the Hammond is kept for the landing: the stair then moves half as much with the band, and the band's
+sections lose their top, which was the Hammond's: off until the top comes from somewhere else.
 """
 import argparse
 import json
@@ -76,14 +82,20 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'pipe': "v2: where the organ has the stair to itself (the opening, the middle, the end) it is a DRY PIPE of octaves, fl-pipe, in place of the Hammond: each note's own level comes out as written, so the stair gets nowhere (read: within 0.1 semitone a step; the Hammond's fell 6)",
     'low':  "v2: the bass's window is A1 to G2 (it falls back at the third step): it no longer drops to C sharp 1 and D sharp 1, where it all but vanished",
     'gaps': "v2: THE STAIR SHOWS THROUGH: in the last two bars of each of the band's five sections the band stops on a stroke and the stair is alone (the pipe; the lead goes on over it where there is a tune), then a fill and the next section",
-    'full': "v2, WRITTEN AND SHIPPED OFF (with it the scorer cuts the landing every four bars and the song reads 11 to 14 points lower): in the landing the organ comes back and holds the open fifth with the guitars (F and C in two octaves): the fifth is let in on the one instrument that had only octaves",
+    'through': "v3, WRITTEN AND SHIPPED OFF (--with-through: 96.465 / 96.415: with the band the sound's largest move in a flight falls from 2.2-3.6 semitones to 0.5-2.6, and the band's sections lose 6 to 8 dB from 5 to 11 kHz: the Hammond was the band's top): THE PIPE HAS THE STAIR ALL THROUGH: with the band too the stair is the dry pipe's, 5 dB up, so it does not get higher there either (the Hammond's own tone fell 6 semitones at one step however its notes were levelled). THE HAMMOND IS KEPT FOR THE LANDING: it is not heard until the fifth is",
+    'drone': "v3: in the landing the organ holds ONE open fifth, F3, C4 and F4, from the band's entrance to the last bar: the fifth the song withheld, held (v2's `full` changed the chord every bar and the scorer cut on it)",
+    'bus':  "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
+    'full': "v2, WRITTEN AND SHIPPED OFF (with it the scorer cuts the landing every four bars: from v2's published build it read 95.576 / 94.129, 4.4 and 5.8 lower; the first build's 11 to 14 was without the stops): in the landing the organ comes back and holds the open fifth with the guitars (F and C in two octaves): the fifth is let in on the one instrument that had only octaves",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('full',)
+SHIPS_OFF = ('full', 'through')
 for _k in SHIPS_OFF:
     ON[_k] = False
 PIPE = {'fl-pipe': {'synth': {'layers': [{'type': 'additive', 'partials': [[1, 1], [2, 0.5], [4, 0.25]], 'damp': 0}], 'amp': {'a': '8ms', 'd': '0ms', 's': 1, 'r': '90ms'}}}}   # a pipe with only its octaves and NOTHING after it: no drive, no Leslie, no hall (a hall moves the cluster: chirper-zero)
 GAP, BAND = 2, ('climb', 'riff', 'tune', 'bare', 'both')   # bars of the stair alone at the end of each of the band's sections
+V3 = ('through', 'drone', 'bus')                   # this round's switches: all three off is v2 byte for byte
+LIFT = 5                                       # dB the pipe's stair comes up where the band plays over it
+KIT = ('kick', 'snare', 'metal', 'toms')
 PIPE_GAIN, FADE = '-25dB', 12                  # the pipe's level (at -20 it read -14.3 dBFS alone, 2.7 under the band: the aim is 8); dB the last section falls away by
 
 
@@ -115,6 +127,8 @@ def build():
                     p = F1 + 12 * v + 2 * k
                     if bell(p) > -29 and ON['pipe'] and (kind in ('organ', 'end') or gap):   # alone, the stair is the pipe's: the bell as written
                         note('pipe', at, 0.7, p, 0.8, gain=f"{bell(p) - (FADE * n / steps if kind == 'end' else 0):.1f}dB")
+                    elif bell(p) > -29 and ON['pipe'] and ON['through'] and kind in BAND:   # with the band it is the pipe's too, LIFT dB up
+                        note('pipe', at, 0.7, p, 0.8, gain=f'{bell(p) + LIFT:.1f}dB')
                     elif bell(p) > -29:
                         note('organ', at, 0.7, p, round(0.8 * (0.35 + 0.65 * fade), 3), gain=f'{bell(p):.1f}dB')
                 def window(tr):
@@ -161,6 +175,8 @@ def build():
                     else:
                         for q in (0, 1.5, 3):
                             note(side, at + q, 1.3 if q < 3 else 0.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
+                if ON['drone'] and b == 4:                          # ONE open fifth, held to the end of the landing
+                    note('organ', at, (bars - 4) * 4 - 0.5, 'F3,C4,F4', 0.7)   # (with F2 and C3 in it the song read 7.0 over at 83 Hz)
                 if ON['full']:                                      # the organ pulls the fifth: root and fifth in two octaves, held
                     note('organ', at, 3.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r, 60 + r)), 0.8)
                 note('bass', at, 1.4, F1 + r, 0.92)
@@ -227,7 +243,7 @@ def song():
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
         'patches': {**PATCHES, **(PIPE if ON['pipe'] else {})},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k], 'gain': gain[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])} for k in names],
+        'tracks': [{'name': k, 'patch': patch[k], 'gain': gain[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in names],
     }
 
 
