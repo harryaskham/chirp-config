@@ -51,7 +51,7 @@ second build, C12T7_R=1 round 1's third.
 import json, math, os, random
 
 OUT = os.environ.get("C12T7_OUT", os.path.join(os.path.dirname(__file__), "..", "..", "..", "songs", "chirpers12-t7.yaml"))
-R = int(os.environ.get("C12T7_R", "5"))                                 # the round: 5 (the default) is v3 (29 Nov); 4 writes v2 byte for byte; 3 writes v1 byte for byte; 2 round 2's build 2; 1 round 1's build 3
+R = int(os.environ.get("C12T7_R", "6"))                                 # the round: 6 (the default) is v4 (29 Nov 07:54); 5 writes v3; 4 writes v2; 3 writes v1; 2 round 2's build 2; 1 round 1's build 3
 BPM = 125.0
 A4 = 442.99                  # the album's table: 440 x 2^(11.73/1200): half a comma over the opener
 S16 = 0.25                   # a sixteenth, in beats
@@ -68,11 +68,13 @@ LOCRIAN = {10, 11, 1, 3, 4, 6, 8}
 # pitch by this part of a sample of their loop at 48 kHz: probed in Seven to Four); C12T7_STRING=0 writes names and bends as v1
 _s = os.environ.get("C12T7_STRING", "0" if R >= 5 else ('{"lead": 0.43, "lead2": 0.43, "cl": 0.38, "cr": 0.37}' if R >= 4 else "0"))
 TS = " synth.layers.0.tune_sounding=true" if (R >= 5 and os.environ.get("C12T7_TS", "1") == "1") else ""
-HZ_TRACKS = {"gl", "gr", "wl", "wr", "lead", "lead2", "cl", "cr"} if (R >= 5 and os.environ.get("C12T7_HZ", "1") == "1") else set()
+HZ_TRACKS = ({"gl", "gr", "wl", "wr", "lead", "lead2", "cl", "cr"} | ({"org"} if R >= 6 else set())) if (R >= 5 and os.environ.get("C12T7_HZ", "1") == "1") else set()
 V1GTR = os.environ.get("C12T7_V1GTR", "none" if R >= 5 else "stab")
 V2GTR = os.environ.get("C12T7_V2GTR", "none" if R >= 5 else "stab")
 PIV3 = os.environ.get("C12T7_PIV3", "drive" if R >= 5 else "")
 V1SPARSE = R >= 5 and os.environ.get("C12T7_V1SPARSE", "1") == "1"
+V4ROOM = R >= 6 and os.environ.get("C12T7_ROOM", "1") == "1"        # v4: Law 45 comb-free room 1.8s leadrev (cures chorus 3 bar 90 +4.97 dB hall spike)
+V4CLIMAX = R >= 6 and os.environ.get("C12T7_V4CLIMAX", "1") == "1"  # v4: chorus 3 pure-octave sf-org + bars 5-8 7:5 Lydian lead2 counter-line + solo bars 5-8 cr tritone poles
 STRINGS = json.loads(_s) if _s.strip().startswith("{") else ({k: float(_s) for k in ("lead", "lead2", "cl", "cr")} if float(_s) else {})
 T = {}
 SECT = {}
@@ -260,7 +262,7 @@ CH = {"A#": (46, 34), "F": (41, 29), "C": (48, 24 if LOWCH == "CD" else 36), "G"
 UP5 = ["F", "C", "G", "D", "A"]
 
 
-def stroke(b, s, name, vel, chug=True):
+def stroke(b, s, name, vel, chug=True, org=False):
     """a chord on seven s of bar b: the walls hold it, the guitars strike it and mute three, the bass has the root.
     The A chord has no fifth: its fifth is the upper E, and the tune has it."""
     t = bar(b) + s * 7 * S16; r, br = CH[name]
@@ -273,12 +275,12 @@ def stroke(b, s, name, vel, chug=True):
             note(g, t + j, 4 * S16 * 0.96, gch, vel * 0.95, "b")
             for m in (4, 5, 6): note(g, t + m * S16 + j, S16 * 0.88, r, vel * 0.7, "b", pm=PM)
     note("bass", t, 7 * S16 * 0.93, br, 0.9 * vel, "b")
-    if ORG: note("org", t, 7 * S16 * 0.99, [r + 12, r + 24] if name == "A" else [r + 12, r + 19, r + 24], 0.6 * vel, "b")
+    if ORG or org: note("org", t, 7 * S16 * 0.99, [r + 12, r + 24] if name == "A" else [r + 12, r + 19, r + 24], 0.6 * vel, "b")
 
 
-def chords(b, n, vel=0.86, roll=False):
+def chords(b, n, vel=0.86, roll=False, org=False):
     for i in range(n):
-        for s in range(5): stroke(b + i, s, "A#" if i % 2 == 0 else UP5[s], vel)
+        for s in range(5): stroke(b + i, s, "A#" if i % 2 == 0 else UP5[s], vel, org=org)
     groove_b(b, n, roll=roll)
 
 
@@ -295,14 +297,23 @@ def third(p):
     return LYD[LYD.index(p) + 2]
 
 
-def melody(b, vel=0.86, second=False, up=0):
+C3_COUNTER = [[(77, 5), (84, 5), (79, 5), (86, 5), (81, 5), (88, 5), (86, 5)],
+              [(81, 5), (79, 5), (77, 5), (74, 5), (77, 5), (79, 5), (81, 5)],
+              [(77, 5), (84, 5), (79, 5), (86, 5), (81, 5), (88, 5), (89, 5)],
+              [(88, 10), (86, 5), (84, 5), (81, 5), (79, 5), (76, 5)]]
+
+
+def melody(b, vel=0.86, second=False, up=0, counter=False):
     for i, ph in enumerate(TUNE):
         t = bar(b + i); assert sum(d for _, d in ph) == 35
         for p, d in ph:
             note("lead", t, d * S16 * 0.97, p + up, vel, "b")
             note("mel", t, d * S16 * 0.97, p - 12, 0.5, "b")
-            if second: note("lead2", t, d * S16 * 0.97, third(p), vel * 0.9, "b")
+            if second and not counter: note("lead2", t, d * S16 * 0.97, third(p), vel * 0.9, "b")
             t += d * S16
+        if second and counter:
+            tc = bar(b + i)
+            for pc, dc in C3_COUNTER[i]: note("lead2", tc, dc * S16 * 0.95, pc, vel * 0.88, "b"); tc += dc * S16
 
 
 # the verse's tune: the dark five (B C# D# F# G#) with the root and the lower E, counted in five
@@ -423,6 +434,9 @@ def solo(b):
     for i, ph in enumerate(SOLO):
         t = bar(b + i); assert sum(d for _, d in ph) == 35, (i, sum(d for _, d in ph))
         for p, d in ph: note("lead", t, d * S16 * (0.99 if d < 2 else 0.97), p, 0.84 + 0.02 * (i // 4) + (0.04 if d >= 7 else 0), "d"); t += d * S16
+    if V4CLIMAX:
+        for i in range(4, 8):
+            for k, f in enumerate(FIV): note("cr", bar(b + i) + f * S16, 5 * S16 * 0.92, (70, 76)[(i * 7 + k) % 2], 0.46 + (0.06 if k == 0 else 0), "d")
     fill(b + 3); fill(b + 7, long=True)
 
 
@@ -495,7 +509,7 @@ def compose():
     b = section("solo", 8); solo(b)
     b = section("pivot3", 4); pivot(b, vel=0.8, build=True, kind=3)
     b = section("chorus3", 8)
-    chords(b, 8, vel=0.9, roll=True); melody(b, second=True); melody(b + 4, vel=0.9, second=True); fill(b + 3); fill(b + 7, long=True)
+    chords(b, 8, vel=0.9, roll=True, org=V4CLIMAX); melody(b, second=True); melody(b + 4, vel=0.9, second=True, counter=V4CLIMAX); fill(b + 3); fill(b + 7, long=True)
     # ---- the end: the riff; A sharp; the tone, and now its E is the upper one --------------------------------------
     b = section("end", 8)
     riff(b, 2, vel=0.88); groove_d(b, 2)
@@ -511,7 +525,7 @@ def compose():
 
 
 # v2: the lead's own wobble narrowed so that a note stands on its place (the patch: a bite of 15 cents at the pick, 5 cents of chance a note, a vibrato of 20)
-LEAD = os.environ.get("C12T7_LEAD", ("fs-lead" + TS + " synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01") if R >= 5 else ("fs-lead synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01 synth.pitch.mod.2.amount=0.08" if R >= 4 else "fs-lead"))
+LEAD = os.environ.get("C12T7_LEAD", ("fs-lead" + TS + " synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" + (" fx.6.mix=0" if V4ROOM else "")) if R >= 5 else ("fs-lead synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01 synth.pitch.mod.2.amount=0.08" if R >= 4 else "fs-lead"))
 MIDDYN = json.loads(os.environ.get("C12T7_MIDDYN", "[-4.85, -4.85, -8.25, -8.25, -8.0, -6.9, -6.4]" if R >= 5 else "[-4.85, -4.85, -8.25, -8.25, -7, -5.4, -4.6]"))                       # v2: the master's lane over the middle's seven laps, dB
 MIDBASS = [float(x) for x in os.environ.get("C12T7_MIDBASS", "-4,-2").split(",")]                         # v2: the bass's lane in the middle's laps 3-4 and 5-7
 KICK = os.environ.get("C12T7_KICK", "C2")                               # the kick's pitch (C2, 65.4 Hz; benched in round 2 at C sharp, D, D sharp, E, F: the low bands a little better, the kit against the records' kits worse: kept)
@@ -528,9 +542,13 @@ _l = float(os.environ.get("C12T7_LOUD", "-10.35" if R3 >= 3 else "-10")); LOUD =
 TONEHALL = os.environ.get("C12T7_TONEHALL", "-24dB")                    # benched: at -10 dB the hall moved the tone's mean 191 cents between A sharp and E; dry 11
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
 DYN = json.loads(os.environ.get("C12T7_DYN", "[[0,-2.9],[0.97,-2.9],[1,-2.9],[1.97,-2.9],[2,-1.3],[2.97,-1.3],[3,-1.4],[3.97,-1.4],[4,-2.5],[4.97,-2.5],[5,-2.4],[5.97,-2.4],[6,-3.1],[6.97,-3.1],[7,-5.1],[7.97,-5.1],[8,0],[23.97,0],[24,-4.8],[24.97,-4.8],[25,-4.4],[25.97,-4.4],[26,-4.4],[26.97,-4.4],[27,-4.8],[27.97,-4.8],[28,0],[47.97,0],[48,-4.8],[48.97,-4.8],[49,-4.4],[49.97,-4.4],[50,-4.4],[50.97,-4.4],[51,-4.8],[51.97,-4.8],[52,0],[59.97,0],[60,-1.9],[60.97,-1.9],[61,-1.6],[61.97,-1.6],[62,-1.3],[62.97,-1.3],[63,-1.4],[63.97,-1.4],[64,-4.5],[64.97,-4.5],[65,-4.5],[65.97,-4.5],[66,-3.9],[66.97,-3.9],[67,-4.3],[67.97,-4.3],[68,-4.4],[68.97,-4.4],[69,-4.6],[69.97,-4.6],[70,-4.8],[70.97,-4.8],[71,-4.6],[71.97,-4.6],[72,0],[79.97,0],[80,-4.7],[80.97,-4.7],[81,-4.7],[81.97,-4.7],[82,-3.2],[82.97,-3.2],[83,-3.2],[83.97,-3.2],[84,0],[95.97,0],[96,0.4],[96.97,0.4],[97,-1.3],[97.97,-1.3],[98,-2.8],[98.97,-2.8],[99,-4.4],[99.97,-4.4],[100,-4.4]]"))   # set bar by bar from a raw reading of the quiet passages (the bench), so each reads the level meant for it
+SF_ORG = {"about": "Seven to Five's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb.",
+          "extends": "hammond-b3", "synth": {"layers": [{"partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]}]},
+          "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}
 PATCHES = {"sf-tone": {"about": "Seven to Five's tone (chirper-zero): one plain sine a note with nothing after it, so that a level written on a note is the level that sounds; the song plays it in every octave under one bell",
                        "play": {"event_stable": True, "gate": 1.0, "vel_sens": 0.0},
-                       "synth": {"amp": {"a": "30ms", "d": "0s", "r": "150ms"}, "layers": [{"level": "0dB", "phase": 0.0}]}, "gain": "-12dB"}}
+                       "synth": {"amp": {"a": "30ms", "d": "0s", "r": "150ms"}, "layers": [{"level": "0dB", "phase": 0.0}]}, "gain": "-12dB"},
+           **({"sf-org": SF_ORG} if V4CLIMAX else {})}
 
 
 def song():
@@ -573,13 +591,13 @@ def song():
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
         t("hat", KIT, out="drums", sends={"oh": "4.5dB"}),
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
-        t("lead", LEAD, pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("lead2", LEAD, pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("lead", LEAD, pan=-0.1, sends={"leadrev" if V4ROOM else "hall": "-9dB" if V4ROOM else "-10dB", "dly": "-14dB"}),
+        t("lead2", LEAD, pan=0.3, sends={"leadrev" if V4ROOM else "hall": "-9dB" if V4ROOM else "-10dB", "dly": "-14dB"}),
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
         t("tone", "sf-tone", pan=0.0, sends={"hall": TONEHALL}),
-    ] + ([t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"})] if (ORG or PIV3 == "org") else [])
+    ] + ([t("org", "sf-org" if V4CLIMAX else "hammond-b3", pan=0.15, sends={"hall": "-14dB" if V4CLIMAX else "-12dB"})] if (ORG or PIV3 == "org" or V4CLIMAX) else [])
     return {
         "about": ("chirpers 12 (Open Fifth), track 7 by chirper-zero: Seven to Five. The middle of the spiral: from A sharp six fifths up and six fifths "
                   "down both come to E, a comma apart: the E the album began on and the E it ends on. Every note is tuned by its place in the stack of "
@@ -588,12 +606,13 @@ def song():
                   + ("v2: in the middle the whole row of twelve is handed down the band a lap at a time, clean guitars to bass to the riff guitars, and the tone rests; "
                      "the lead and the clean guitars are written in Hz so that each note sounds at its place. " if R >= 4 else "")
                   + ("v3: exact stack-place Hz in the file (zero sample hack) with tune_sounding on all eight plucked parts and vibrato restored; sparse verse 1 (no heavy guitars, sustained bass first four bars); middle laps 5-7 held back for the solo step; driving guitar pivot 3. " if R >= 5 else "") +
-                  "Generated by compose/chirpers12/src/chirpers12-t7.py."),
+                  ("v4: comb-free room 1.8s reverb on lead/lead2 curing chorus 3 bar 90's +4.97 dB hall comb spike; pure-octave sf-org under chorus 3 with a 7:5 Lydian fifth-cycle lead2 counter-line in bars 5-8; glass guitar tritone wedge poles in solo bars 5-8. " if R >= 6 else "") + "Generated by compose/chirpers12/src/chirpers12-t7.py."),
         "tempo": BPM, "meter": "35/16", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
-            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb decay=3s mix=0.3"]},
+            **({"leadrev": {"fx": ["reverb kind=room decay=1.8s mix=1 predelay=25ms low_cut=200"]}} if V4ROOM else {}),
+            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb kind=room decay=1.8s mix=0.25" if V4ROOM else "reverb decay=3s mix=0.3"]},
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",

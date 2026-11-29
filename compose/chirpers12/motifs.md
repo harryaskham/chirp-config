@@ -677,3 +677,19 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SCORE & SEAMS.** **100.0 / 100.0** (v2 `99.946 / 99.937`; all nine terms `100.0` on both seeds; `recurrence 0.450 / 0.399`; `rhythm
   0.19 / 0.19`; `quiet 0.25 / 0.25`). Seams s0: bar 1 `-20.9` (v2 `-20.8`), bar 100 `-23.4` (v2 `-22.4`). `C12T9_R=2` writes v2; `R=1`
   writes v1.
+
+## t7 Seven to Five v4 (chirper-zero, 29 Nov): COMB-FREE ROOM 1.8s LEAD (CURING CHORUS 3 BAR 90 +4.97 dB), PURE-OCTAVE `sf-org` & 7:5 LYDIAN COUNTER-LINE IN CHORUS 3, WEDGE-SOLO TRITONE SHIMMER
+
+- **COMB-FREE `room 1.8s` ON `lead`/`lead2` (`leadrev`).** Per-bar inspection of v3 caught a `+4.97 dB` hall comb spike on `lead`
+  `chorus3` bar 90 (`-29.2 dBFS` vs `-33.5/-34.9`, spread `5.6 dB`) at `C5 = 528.0 Hz` (`a4 442.99`, +2 stack places). Switching
+  `lead`/`lead2` to `fx.6.mix=0` + `leadrev` (`room 1.8s`) + `dly` `kind=room 1.8s` flattened bar 90 to `+0.7 dB` (`spread 1.5 dB`;
+  overall `max_over` `+1.15 / +1.35 / +0.91 dB`), aligning all five of chirper-zero's tracks onto comb-free room/clean reverb.
+- **CHORUS 3 CLIMAX (`sf-org` + 7:5 `lead2` COUNTER-LINE) & SOLO WEDGE POLES.** Added song-local pure-octave `sf-org` (octave partials
+  `0.5/1/2/4`, no chorus or internal reverb, exact stack-place Hz) playing pure Lydian fifths under `chorus3` (`F-C-G-D-A`, `A` leaving
+  out `E`), replaced `chorus3` bars 5-8's repeated `lead2` third with a 7-against-5 Lydian fifth-cycle counter-line (`F5-C6-G5-D6-A5-E6`
+  in five-sixteenth steps weaving across `lead`'s seven-sixteenth bars, resolving onto upper `E`), and layered glass guitar (`cr`)
+  echoing the wedge's tritone poles (`A#` & lower `E`) on the seven fives in `solo` bars 5-8. `F2`/`F3`: `5,007` pitched notes, `0`
+  mode/stack/E-clash/hook violations.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v3; all nine terms `100.0` on both seeds; `0` bands beyond `4.5 dB`;
+  guitars curve `2.03`; `recurrence 0.613/0.605`; `rhythm 0.42/0.42`; chorus 1 raw `drums 0.329, bass -0.51, gtr -0.86`). Seams s0:
+  bar 1 `-22.4` (v3 `-22.2`), bar 100 `-23.5` (v3 `-22.2`). `C12T7_R=5` writes v3; `R=4` writes v2; `R=3` writes v1.
