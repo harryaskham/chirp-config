@@ -1,5 +1,5 @@
 {
- "about": "Lead into a dark tape echo: the sustaining 8-string, 5150, cab, quarter-note delay with a rolled-off tone and tape warmth, wide hall \u2014 big, evil melodic leads. BANKED by tools/patchbank.py (29 Nov 2026) from `lead-tape` as the songs left it: `synth.layers.0.tune_sounding=true` (5 of 6 tracks, 4 songs). The songs that use `lead-tape`: tracks 2, 4, 6, 8, 10. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "about": "Lead into a dark tape echo: the sustaining 8-string, 5150, cab, quarter-note delay with a rolled-off tone and tape warmth, wide hall \u2014 big, evil melodic leads. BANKED by tools/patchbank.py (29 Nov 2026) from `lead-tape` as the songs left it: `synth.layers.0.tune_sounding=true` (7 of 7 tracks, 5 songs); `fx.6.decay=1.8s` (4 of 7 tracks, 3 songs); `fx.6.kind=room` (4 of 7 tracks, 3 songs). The songs that use `lead-tape`: tracks 2, 4, 6, 8, 10. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "mix": 0.06,
@@ -61,7 +61,8 @@
    "warmth": 0.6
   },
   {
-   "decay": "2.8s",
+   "decay": "1.8s",
+   "kind": "room",
    "mix": 0.22,
    "predelay": "30ms",
    "type": "reverb",
