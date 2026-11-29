@@ -68,6 +68,15 @@ E8 = 0.5                     # an eighth, in beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 T = {}                       # track name -> notes
 SECT = {}                    # section name -> (first bar, bars), 0-indexed
+R = int(os.environ.get("C12T1_R", "2"))                      # the round: 2 (default) writes v2 as published (29 Nov); C12T1_R=1 writes v1 byte for byte:
+# (A) the pin's tune_sounding on the eight plucked parts; (B) THE ANSWER CLOSES: a second lead answers the hook a pure fifth below the lead (3 to 2), three beats behind
+# and then two in chorus 2, one beat behind and then together in chorus 3; (C) chorus 3's bass says ONE's pulse on every chord: root, root, fifth, root, fifth.
+TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T1_TS", "1") == "1") else ""
+LEADP = os.environ.get("C12T1_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 2 else ""))
+CANON = R >= 2 and os.environ.get("C12T1_CANON", "1") == "1"
+ANS = int(os.environ.get("C12T1_ANS", "5"))                  # the answer's shift over the hook as written (the lead plays it 12 up): 5 is a fifth below the lead
+ANSVEL = float(os.environ.get("C12T1_ANSVEL", "0.8"))
+ONEBASS = R >= 2 and os.environ.get("C12T1_ONEBASS", "1") == "1"
 
 
 def m(name):
@@ -237,8 +246,18 @@ def cell43(at, cells, vel=0.75, swell=None):
 # ---------------------------------------------------------------------------------------------------------------
 # THE SECTIONS
 # ---------------------------------------------------------------------------------------------------------------
-def chords(b, bars, vel=0.85, walls=True, chug=True, bass=True, mel=True, choir=False, drums=True, pick=False, roll=None):
-    """the chorus's chords from bar b, a bar each (the fourth bar split)"""
+def answer(at, delay, vel, cut=0.0):
+    """v2: the hook answered a pure fifth below the lead (3 to 2: the tempered fifth and 1.955 cents), `delay` beats behind it; its last note `cut` beats short where
+    the next statement begins under it"""
+    seq = [(p, d) for ph in HOOK for p, d in zip(ph, RH)]; t = at + delay
+    for i, (p, d) in enumerate(seq):
+        note("lead2", t, (d - (cut if i == len(seq) - 1 else 0)) * 0.96, tr(p, ANS), vel * (1.0 if d >= 1 else 0.9), bend=round(-FIFTH, 5))
+        t += d
+
+
+def chords(b, bars, vel=0.85, walls=True, chug=True, bass=True, mel=True, choir=False, drums=True, pick=False, roll=None, onebass=False):
+    """the chorus's chords from bar b, a bar each (the fourth bar split); onebass (v2, chorus 3): the bass says ONE's pulse on every chord: root, root, fifth, root,
+    fifth on the bar's five accents"""
     for i in range(bars):
         t = bar(b + i)
         for name, beats in CHORDS[i % 4]:
@@ -257,7 +276,7 @@ def chords(b, bars, vel=0.85, walls=True, chug=True, bass=True, mel=True, choir=
                         else: note(g, bar(b + i) + e * E8 + j, E8 * 0.88, root, vel * 0.7, pm=PM)
                 if bass and acc:
                     nxt = min([a for a in ACC if a > e] + [14, e1])
-                    note("bass", bar(b + i) + e * E8, (nxt - e) * E8 * 0.93, BASSROOT[name], 0.9 * vel)
+                    note("bass", bar(b + i) + e * E8, (nxt - e) * E8 * 0.93, tr(BASSROOT[name], 7) if (onebass and ACC.index(e) in (2, 4)) else BASSROOT[name], 0.9 * vel)
             t += beats
     if drums: groove_b(b, bars, pick=pick, roll=roll)
 
@@ -350,6 +369,7 @@ def compose():
     b = section("chorus2", 12)
     chords(b, 8, pick=True)
     tune("lead", bar(b), HOOK, 0.88, shift=12); tune("lead", bar(b + 4), HOOK, 0.9, shift=12)
+    if CANON: answer(bar(b), 3, ANSVEL, cut=1); answer(bar(b + 4), 2, ANSVEL)   # v2: the answer three beats behind, then two
     fill(b + 7, long=True)
     riff(b + 8, [RIFF_A, RIFF_B, RIFF_A, RIFF_B], vel=0.88, gallop=True); groove_a(b + 8, 4, double=True)
     for i in range(8, 12): note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
@@ -388,10 +408,11 @@ def compose():
     fill(b + 3); fill(b + 7); fill(b + 11, long=True)
     # ---- chorus 3 ---------------------------------------------------------------------------------------------
     b = section("chorus3", 12)
-    chords(b, 12, vel=0.9, choir=True, pick=True, roll=8)
+    chords(b, 12, vel=0.9, choir=True, pick=True, roll=8, onebass=ONEBASS)
     for k in range(3):
         tune("lead", bar(b + 4 * k), HOOK, 0.9, shift=12)
-        tune("lead2", bar(b + 4 * k), HOOK, 0.8, shift=7)                   # a fourth below the lead: the hook in fifths, turned over
+        if CANON: answer(bar(b + 4 * k), 1 if k == 0 else 0, ANSVEL, cut=1 if k == 0 else 0)   # v2: one beat behind, then together: the hook in pure fifths
+        else: tune("lead2", bar(b + 4 * k), HOOK, 0.8, shift=7)             # a fourth below the lead: the hook in fifths, turned over
     fill(b + 3); fill(b + 7, long=True); fill(b + 11, long=True)
     # ---- TWELVE again -----------------------------------------------------------------------------------------
     b = section("twelve2", 12)
@@ -514,10 +535,10 @@ def song():
         return d
     geq = {"type": "eq", "bands": ["peak cutoff=380 q=0.8 gain=-4dB"]}
     tracks = [
-        t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
-        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
-        t("wl", "m8-emg-l", pan=-0.7, out="gtrs"),
-        t("wr", "m8-emg-r", pan=0.7, out="gtrs"),
+        t("gl", RIG + TS, pan=-0.9, out="gtrs", fx=[geq]),
+        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13" + TS, pan=0.9, out="gtrs", fx=[geq]),
+        t("wl", "m8-emg-l" + TS, pan=-0.7, out="gtrs"),
+        t("wr", "m8-emg-r" + TS, pan=0.7, out="gtrs"),
         t("bass", "ct-bass synth.layers.1.level=-18dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], lane="sec",
           auto={"sec": {"points": [[f"{bar(b):g}b", v] for b, v in BASSLANE], "curve": 0}}),
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
@@ -527,10 +548,10 @@ def song():
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
         t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
-        t("lead", "fs-lead", sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("lead2", "fs-lead", pan=0.25, sends={"hall": "-10dB"}),
-        t("cl", "ct-clean", pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("cr", "ct-glass", pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("lead", LEADP, sends={"hall": "-10dB", "dly": "-14dB"}),
+        t("lead2", LEADP, pan=0.25, sends={"hall": "-10dB"}),
+        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
         t("choir", "mellotron-choir", pan=0.15, sends={"hall": "-8dB"}),
         t("wolf", "ondes", pan=-0.2, sends={"hall": "-12dB"}),
@@ -542,7 +563,10 @@ def song():
         "about": ("chirpers 12, track 1 by chirper-zero: Three to Two. The album's idea, stated: a fifth is 3 to 2 and fifths do not close. "
                   "The song grows its notes a fifth at a time: E and B alone; then A and D and the riff; G, and the hook (five notes, four "
                   "bars of 7/4); F sharp and C, and the chorus; then all twelve as one riff of twelve eighths against bars of seven, "
-                  "together again after 84. It ends on two E4s a comma apart, beating once an eighth. "
+                  "together again after 84. It ends on two E4s a comma apart, beating once an eighth. " +
+                  ("v2: in the second chorus a second lead answers the hook a pure fifth below (3 to 2), three beats behind and then two; in the last chorus one beat "
+                   "behind and then together: the answer closes, three, two, one, none. The last chorus's bass says root, root, fifth, root, fifth on every chord. "
+                   "Every plucked string sounds its written pitch (the pin's tune_sounding). " if R >= 2 else "") +
                   "Generated by compose/chirpers12/src/chirpers12-t1.py."),
         "tempo": BPM, "meter": "7/4", "a4": 440.0, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{int(bars * BAR)}b", "event_stable": True,
         "patches": ({"t32-saw": SAW} if CLICKS else {}),
@@ -566,6 +590,10 @@ def song():
     }
 
 
+def SECT_OF(t):
+    return next(k for k, (b0, n) in SECT.items() if bar(b0) - 1e-6 <= t < bar(b0 + n) - 1e-6)
+
+
 def check():
     """the floors that can be read from the notes (stop.txt F2, F3, F4)"""
     out = []
@@ -585,7 +613,23 @@ def check():
             if all(N[i + j]["pitch"] == seq[j][0] for j in range(len(seq))) and all(abs((N[i + j + 1]["at"] - N[i + j]["at"]) - seq[j][1]) < 1e-6 for j in range(len(seq) - 1)): k += 1
         return k
     st = {"lead (as written)": states("lead", 0), "lead (octave up)": states("lead", 12), "lead (half as long again)": states("lead", 0, 1.5), "bass (octave down)": states("bass", -12), "lead2 (a fourth below the lead)": states("lead2", 7)}
+    if CANON: st["lead2 (a fifth below the lead)"] = states("lead2", ANS)
     out.append(f"F3 whole statements of the hook, read from the notes: {st}; total {sum(st.values())}")
+    if CANON:
+        seq = [tr(p_, ANS) for ph in HOOK for p_ in ph]; N = sorted(T["lead2"], key=lambda x: x["at"]); L = sorted(T["lead"], key=lambda x: x["at"]); lseq = [tr(p_, 12) for ph in HOOK for p_ in ph]
+        ls = [L[i]["at"] for i in range(len(L) - 23) if [x["pitch"] for x in L[i:i + 24]] == lseq]; rows = []
+        for i in range(0, len(N), 24):
+            blk = N[i:i + 24]; t0 = blk[0]["at"]; near = max(t for t in ls if t <= t0 + 1e-6)
+            rows.append((SECT_OF(t0), round(t0 - near, 3), [x["pitch"] for x in blk] == seq, sorted({x["bend"] for x in blk}), round(blk[-1]["len"], 3)))
+        iv = sorted({(m(a) + 12) - (m(a) + ANS) for a in ("E4",)})
+        out.append(f"FB the answer by the notes: {len(N)} notes on the second lead in {len(rows)} statements: (section, beats behind the lead's statement, the hook's notes whole, bend in semitones, its last note's length) {rows}")
+        out.append(f"   the lead plays the hook 12 semitones up, the answer {ANS} up: the answer is {iv[0]} semitones and {round(-100 * FIFTH, 3)} cents under the lead: {round(100 * iv[0] + 100 * FIFTH, 3)} cents (3 to 2 is {round(1200 * math.log2(1.5), 3)}); the answer's pitch classes {sorted({NAMES[m(x) % 12] for x in seq})}")
+    if ONEBASS:
+        b0, n = SECT["chorus3"]; rows = []
+        for i in range(4):
+            bs = [x["pitch"] for x in sorted(T["bass"], key=lambda x: x["at"]) if bar(b0 + i) - 1e-6 <= x["at"] < bar(b0 + i + 1) - 1e-6]; rows.append((" ".join(nm_ for nm_, _ in CHORDS[i]), bs))
+        alln = [x["pitch"] for x in T["bass"] if bar(b0) - 1e-6 <= x["at"] < bar(b0 + n) - 1e-6]; b1, _ = SECT["seven"]; c1 = [x["pitch"] for x in sorted(T["bass"], key=lambda x: x["at"]) if bar(b1) - 1e-6 <= x["at"] < bar(b1 + 1) - 1e-6]
+        out.append(f"FC chorus 3's bass by the notes, the first four bars (chord: the bass's notes on the five accents): {rows}; {len(alln)} notes in its twelve bars; chorus 1's first bar: {c1}")
     b0, n = SECT["twelve"]; g = sorted([x for x in T["gl"] if bar(b0) <= x["at"] < bar(b0 + n)], key=lambda x: x["at"])
     cellstarts = [round((x["at"] - bar(b0)) / E8) for x in g if x["pitch"] == "E2"]; barstarts = [i * 7 for i in range(n * 2)]
     both = sorted(set(cellstarts) & set(barstarts))
@@ -612,3 +656,4 @@ if __name__ == "__main__":
     doc = song()
     open(OUT, "w").write(dump(doc))
     if os.environ.get("C12T1_CHECK"): print(check())
+    if os.environ.get("C12T1_PLAN"): json.dump({"bps": BPM / 60, "sect": SECT, "bar_s": BAR * 60 / BPM, "sung": []}, open(os.environ["C12T1_PLAN"], "w"))

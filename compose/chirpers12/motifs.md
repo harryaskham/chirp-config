@@ -500,3 +500,22 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SWITCHES**: `C12T5_R=3` the first round's build; `C12T5_R=4 C12T5_ENDTRIM=0` and `C12T5_R=4 C12T5_THIN=0 C12T5_SOLOE=0
   C12T5_OPENTRIM={} C12T5_ENDTRIM=0` the second round's two, each byte for byte. Benched and off: `C12T5_SOLOE=walls`, `C12T5_SOLOLAP`,
   `C12T5_BASSUP`, `C12T5_ORGPURE`, `C12T5_ORGSTEADY`, `C12T5_SOLOTHIN`.
+
+## t1 Three to Two v2 (chirper-zero, 29 Nov): THE ANSWER AT THE FIFTH CLOSES ON THE HOOK, AND EVERY STRING IN TUNE
+
+- **EVERY PLUCKED STRING AT ITS WRITTEN PITCH.** Read from v1's render before the round, the lead stood +12.5 / +12.3 cents sharp
+  (choruses +13.7 to +15.4), second lead +11.6, clean +5.0, glass +8.2, riff guitar +3.1, wall +2.8. With the pin's `tune_sounding`
+  on the eight plucked parts (and lead pitch mod narrowed to 0.05 / 0.01, vibrato kept): lead -0.4 / -0.5, second lead -0.4, clean
+  -0.4, glass -0.3, riff guitar +0.3, wall -0.1.
+- **THE ANSWER CLOSES: 3, 2, 1, 0.** Chorus 1 stays the hook alone. In chorus 2 a second lead answers the hook a pure fifth below
+  the lead (701.955 cents, 2 to 3; pitch classes A C D E G), three beats behind on the first statement and two beats behind on the
+  second; in chorus 3 it enters one beat behind on the first statement and together on the second and third. Five whole statements
+  (120 notes; the hook whole 18 times). Read from the render: second lead -0.3 cents from written in chorus 2 and -0.4 in chorus 3;
+  4.16 dB under the lead in chorus 2 (-35.78 against -31.62 dBFS raw).
+- **CHORUS 3 OVER ONE'S PULSE.** On every chord the bass plays root, root, fifth, root, fifth on the chorus's five accents
+  (3 + 3 + 2 + 3 + 3 eighths: `C C G C G | D D A D A | E E B E B | G G D A E`; v1 played the root five times). Alone through
+  chorus 3: -27.57 dBFS raw (v1 -27.83).
+- **MIX, COMMA, SEAMS, SCORE.** Top -6.1 / -6.2 dB (v1 -6.0); quiet windows 0.20 / 0.19; one band beyond 6 dB (71 Hz +7.1 / +7.0;
+  v1 +7.2); comma beat 4.504 / 4.492 Hz (v1 4.492). Seams (seed 0, dBFS a bar): first four -34.0 -26.4 -28.4 -31.1, last four -13.8
+  -17.5 -22.7 -24.1 (within 0.1 dB of v1 in every bar). Score 93.269 / 94.547 (v1 92.898 / 93.443; cuts moved on seed 0 and
+  density_cv rose 0.17 to 0.20 on seed 11; chorus 2 still returns 0.85 and chorus 3 0.89). `C12T1_R=1` writes v1 byte for byte.
