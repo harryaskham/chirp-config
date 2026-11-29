@@ -950,3 +950,23 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `+1.72/+2.08/+1.76 dB`; `FA <= 1.5 c`; `F8 1.43`; `quiet 0.30/0.29`; `top -8.2/-8.2`; chorus 1 raw `drums 0.300, bass -0.75, gtr -0.55`).
   Seams s0: bar 1 `-35.5` (v6 `-35.4`, `-0.1 dB`), bar 144 `-25.7` (v6 `-25.8`, `+0.1 dB`, into `Suspended v8` `-28.3`). `C12T1_R=6` writes v6;
   `R=5..1` write v5..v1.
+
+## t9 Seven to Four v7 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-3.2 dB` (`F8 = 1.71`!) + PURE-HARMONIC 7:4 `s4-org`/`toms74`/`glass` CRAFT
+
+- **SUB/MID CLARITY & TOP CONTROL (`F9`: ALL 38 BANDS INSIDE `+/-3.2 dB` ON BOTH SEEDS; `s4-sine` UNTOUCHED).** Post-compressor `low` (`Law 43`:
+  lowshelf `48 Hz +3.2 dB`, `97 Hz -4.3`, `145 Hz +2.2`, `250 Hz -4.6`, `396 Hz -5.8`, `547 Hz -2.4`, makeup `+0.10 dB`), `drums` (`400 Hz -11.2`,
+  `547 Hz -3.2`, `750 Hz -2.6`, `2800 Hz -3.8`, `7 kHz +3.0`, end-of-bus `-0.75 dB`; `oh` `7 kHz +4.6 dB`), `gtrs` (`130 Hz -3.8`, `200 Hz -1.4`,
+  `250 Hz -2.2`, `396 Hz -8.6`, `1270 Hz -2.2`, highshelf `2000 -6.4 dB`, `+3.25 dB` gain), `lead`/`lead2`/`cl`/`cr`/`mel` `396/547/750 Hz` +
+  `2.2 kHz` shelf trims, narrow-Q `s4-org` (`396 Hz q=2.6 -6.8`, `547 Hz q=2.8 -2.5`, `750 Hz q=2.8 -2.8` -> `0.03 c` exact), plus per-bar-flat
+  master `DYN` trims on `opening` bars 2-4 (`-3.3`) & `phrase` bars 55-58 (`-3.8`). `400 Hz` fell `+4.0 -> +3.1 dB`, `547 Hz` fell `+4.0 -> +2.9 dB`,
+  `97 Hz` fell `+3.9 -> +2.7/+3.0 dB`, `38/44 Hz` (`-3.3`) left the furthest five, `F8` tightened `1.81 -> 1.71`, and all 38 bands sit inside
+  `+/-3.2 dB` on both seeds (`1.8 dB` headroom under `5.0`).
+- **PURE-HARMONIC 7:4 SEPTIMAL CRAFT (`0` harmonic-law violations, `0` bar overlaps, `0` hook-shape lines).** `verse2` bars 39-42 layer `toms74` +
+  `s4-org` `5:6:7:8` under the muted riff escalating into `chorus2`; `build` bars 63-66 swell `s4-org` `5:6:7:8` on `G` + `cr` glass harmonic
+  series bridging `clean` straight into `solo`'s bare `s4-org` + phantom-bass opening at bar 67; `end` bars 91-94 decrescendo `s4-org` + `toms74`
+  into bar 95's sine chord shimmer.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v6; all nine terms `100.0` on both seeds; `recurrence` `0.458/0.401`; `density_cv`
+  `0.51/0.49`; `offgrid` `0.22/0.20`; `F2` missing-root `EVERY READING HOLDS` both seeds; `F4` weight `+16.7 dB`; `F4B` phantom bass `-24.4/-15.3 dB`;
+  `F4S s4-org` `0.03 c`; `F7B +2.46/+2.49/+1.44 dB`; `FA <= 1.5 c`; `F8 1.71`; `quiet 0.30/0.30`; `top -5.9/-5.9`; chorus 1 raw `drums 0.337,
+  bass -0.52, gtr -1.43`). Seams s0: bar 1 `-20.4` (v6 `-20.9`, `+0.5 dB`), bar 100 `-22.7` (v6 `-23.5`, `+0.8 dB`, `0.5 dB` from `Comma v8` `-23.2`).
+  `C12T9_R=6` writes v6; `R=5..1` write v5..v1.
