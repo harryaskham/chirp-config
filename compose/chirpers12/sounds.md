@@ -225,3 +225,12 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   and `fx: ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]` (no chorus pitch split, no internal reverb). Across all 12 stair chords
   on pure `4:5:6` Hz triads, every root reads within `0.3 cents` of written (mean step `386.32` vs `386.31`), with triad third error mean
   `+0.05` and fifth `+0.09 cents`.
+
+## Pure-octave Shepard staircase `t1-stair` (`chirpers12-t1` v4; chirper-zero, 29 Nov 07:17)
+
+- **POISSON-FLAT SHEPARD VOICES (`t1-stair`).** Five voices (`sh0..sh4`) spaced an octave apart (`E1..A5`) on a pure-octave additive
+  timbre (sine partials `1, 2, 4` at `0, -10, -20 dB`, `phase: 0`, no LFO or reverb) controlled by an exact per-note Gaussian dB lane
+  (`mu=60.5, sigma=10.5` semitones, `-41.6 dB` at both ends before wrapping silently) yield mathematically flat cycle level and spectral
+  centroid across arbitrary interior pitch jumps (`+7, -5` fifth-fourth spiral). On `tools/endless.py` across seeds `0` and `11`, both
+  14 cycles of 6 beats (`twelve`) and 21 cycles of 4 beats (`twelve2`) read `0.0-0.2 dB` spread, `0.00` octaves drift, `0.0 dB` wrap,
+  with nothing marked.

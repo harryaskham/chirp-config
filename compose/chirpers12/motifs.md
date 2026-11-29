@@ -638,3 +638,21 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SCORE & SEAMS.** **100.0 / 100.0** (v3 `94.672 / 92.783`; all nine terms `100.0` on both seeds). Seams s0: first four `-23.9 -23.5
   -22.2 -22.3` (v3 `-23.5 -22.7 -21.8 -22.0`), last four `-18.1 -16.8 -27.8 -37.4` (v3 `-17.8 -16.5 -27.3 -37.6`). `C12T5_R=4` writes v3;
   `R=2` writes v2; `LEADREV=0` writes build 1.
+
+## t1 Three to Two v4 (chirper-zero, 29 Nov): ENDLESS SHEPARD STAIRCASE OVER TWELVE & TWELVE2 (`tools/endless.py` HOLDS) AND BAND-WIDE 3:2 CROSS-PULSE
+
+- **ENDLESS SHEPARD STAIRCASE OVER `TWELVE` & `TWELVE2` (`t1-stair`).** `TWELVE`'s 12-note fifth cycle (`+7, -5` six times) climbs one
+  octave (`+12` semitones) per cell, with the cell wrap (`+7, -5`) identical to every interior step. Five octave-spaced voices
+  (`sh0..sh4`, song-local pure-octave patch `t1-stair`, sine partials `1, 2, 4`, fixed Gaussian bell `mu=60.5, sigma=10.5` via per-note
+  dB lane `auto.lev`, gain `-17 dB`) run across `twelve` (bars 49-60, 14 cells of 6 beats) and `twelve2` (bars 127-138, 21 cells of 4
+  beats). `tools/endless.py` holds with nothing marked on both seeds (`0, 11`) on both passages (`0.0-0.2 dB` spread, `0.00` oct drift,
+  `0.0 dB` wrap), sitting `-2.7 / -3.2 dB` under the raw mix.
+- **3:2 CROSS-PULSE EXTENDED TO CLEAN ARPEGGIO, HI-HAT & MIDDLE BUILD (`rhythm` `79.4 -> 100.0`).** S1 onset-variance audit on v3 showed
+  straight-eighth `verse2` (15.7% var, `offgrid 0.000`), `middle` (14.6%, `0.059`), and `four` (8.5%, `0.000`) diluted v3's 3:2 kick/chug.
+  Moving `verse2`'s `cl`/`cr` onto a 21-against-14 (`2/3`-beat) stereo arpeggio (open without ride on bars 1-4 before sparse 3:2 ride
+  enters bars 5-8), moving `four` and `groove_a` hi-hat onto 3:2 (with `1/3`-beat ghost hat on double-kick bars keeping `five`'s drive
+  and `density_cv 0.22`), and putting the `middle` snare swell on 3:2 lifted `offgrid_share` `0.07/0.06 -> 0.15/0.15` (`rhythm` `100.0`).
+- **SCORE, COMMA & SEAMS.** **100.0 / 100.0** (v3 `97.425 / 97.366`; all nine terms `100.0` on both seeds; `recurrence` `0.551 / 0.565`;
+  `0` bands beyond `4.7 dB`; guitars curve `2.08`; chorus 1 raw `drums 0.312, bass -0.36, gtr -1.02`; comma `4.492 Hz`, `16.4/16.5 dB`,
+  circular mean `0.02/0.00`; per-bar comb `lead +2.69/+2.97`, `lead2 +2.16 dB`). Seams s0: bar 1 `-35.9` (v3 `-34.8`), last bar `-26.2`
+  (v3 `-25.1`). `C12T1_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.

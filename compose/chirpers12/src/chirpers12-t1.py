@@ -68,7 +68,7 @@ E8 = 0.5                     # an eighth, in beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 T = {}                       # track name -> notes
 SECT = {}                    # section name -> (first bar, bars), 0-indexed
-R = int(os.environ.get("C12T1_R", "3"))                      # the round: 3 (default) writes v3 as published (29 Nov); C12T1_R=2 writes v2 byte for byte; C12T1_R=1 writes v1:
+R = int(os.environ.get("C12T1_R", "4"))                      # the round: 4 (default) writes v4 as published (29 Nov 07:17); C12T1_R=3 writes v3; C12T1_R=2 writes v2; C12T1_R=1 writes v1:
 # (A) the pin's tune_sounding on the eight plucked parts; (B) THE ANSWER CLOSES: a second lead answers the hook a pure fifth below the lead (3 to 2), three beats behind
 # and then two in chorus 2, one beat behind and then together in chorus 3; (C) chorus 3's bass says ONE's pulse on every chord: root, root, fifth, root, fifth.
 TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T1_TS", "1") == "1") else ""
@@ -80,6 +80,8 @@ ONEBASS = R >= 2 and os.environ.get("C12T1_ONEBASS", "1") == "1"
 V3EQ = R >= 3 and os.environ.get("C12T1_V3EQ", "1") == "1"
 V3SOLO = R >= 3 and os.environ.get("C12T1_V3SOLO", "1") == "1"
 V3GROOVE = R >= 3 and os.environ.get("C12T1_V3GROOVE", "1") == "1"
+V4RHYTHM = R >= 4 and os.environ.get("C12T1_V4RHYTHM", "1") == "1"
+STAIR = R >= 4 and os.environ.get("C12T1_STAIR", "1") == "1"
 WOLF2_SHIFT = float(os.environ.get("C12T1_WOLF2", "-0.074956" if R >= 3 else "0"))  # -50 blocks of 32 samples at 48 kHz -> aligns comma beat peaks to eighth notes
 
 
@@ -188,15 +190,19 @@ def groove_a(b, n, crash=True, hat="h", ghosts=True, vel=1.0, double=False, thre
     if three2:
         for k in range(int(round(n * 7 * 1.5))):
             tk = bar(b) + k * 2 / 3; bo = (tk - bar(b)) % 7
+            if V4RHYTHM and hat == "h":
+                drum("hat", "h", tk, (0.64 if k % 3 == 0 else 0.44) * vel)
+                if double: drum("hat", "h", tk + 1 / 3, 0.34 * vel)
             if abs(bo - 2.0) < 0.05 or abs(bo - 6.0) < 0.05: continue       # leave beats 3 and 7 clean for the snare
             drum("kick", "k", tk, (0.92 if k % 3 == 0 else 0.76) * vel)
     for i in range(n):
         t = bar(b + i)
         if crash and i % 4 == 0: drum("cym", "c", t, 0.85 * vel)
-        for e in range(14):
-            if hat == "h": drum("hat", "h", t + e * E8, (0.62 if e % 2 == 0 else 0.42) * vel)
-            elif e % 2 == 0: drum("ride", "rd", t + e * E8, 0.6 * vel)
-            if hat != "h" and e in (0, 6): drum("ride", "rb", t + e * E8, 0.55 * vel)
+        if not (V4RHYTHM and three2 and hat == "h"):
+            for e in range(14):
+                if hat == "h": drum("hat", "h", t + e * E8, (0.62 if e % 2 == 0 else 0.42) * vel)
+                elif e % 2 == 0: drum("ride", "rd", t + e * E8, 0.6 * vel)
+                if hat != "h" and e in (0, 6): drum("ride", "rb", t + e * E8, 0.55 * vel)
         if not three2:
             for e in (0, 3, 6, 9): drum("kick", "k", t + e * E8, (0.9 if e == 0 else 0.78) * vel)
             if double:
@@ -362,12 +368,19 @@ def compose():
         riff(b + 6, [RIFF_A, RIFF_B], vel=0.82); riff(b + 8, [RIFF_A, RIFF_B] * 2, vel=0.84, gallop=True)
     else:
         riff(b + 6, [RIFF_A, RIFF_B] * 3, vel=0.82)
-    for i in range(0, 6):
-        t = bar(b + i)
-        for e in range(14): drum("hat", "h", t + e * E8, (0.5 if e % 2 == 0 else 0.34))
-        if i >= 2:
-            for e in (0, 3, 6, 9): drum("kick", "k", t + e * E8, 0.7)
-            drum("toms", "ft", t + 12 * E8, 0.7)
+    if V4RHYTHM:
+        for k in range(int(round(6 * 7 * 1.5))):
+            tk = bar(b) + k * 2 / 3
+            drum("hat", "h", tk, (0.54 if k % 3 == 0 else 0.36))
+            if tk >= bar(b + 2) - 1e-6 and k % 2 == 0: drum("kick", "k", tk, 0.72)
+        for i in range(2, 6): drum("toms", "ft", bar(b + i) + 12 * E8, 0.7)
+    else:
+        for i in range(0, 6):
+            t = bar(b + i)
+            for e in range(14): drum("hat", "h", t + e * E8, (0.5 if e % 2 == 0 else 0.34))
+            if i >= 2:
+                for e in (0, 3, 6, 9): drum("kick", "k", t + e * E8, 0.7)
+                drum("toms", "ft", t + 12 * E8, 0.7)
     fill(b + 5)
     if V3GROOVE:
         groove_a(b + 6, 2, three2=True); groove_a(b + 8, 4, double=True, three2=True)
@@ -397,6 +410,7 @@ def compose():
     # ---- TWELVE -----------------------------------------------------------------------------------------------
     b = section("twelve", 12)
     twelve(b, 14, canon_from=7)
+    if STAIR: shepard(b, 14, unit=E8)
     if V3GROOVE:
         groove_c(b, 12, three2=True)
     else:
@@ -406,16 +420,30 @@ def compose():
     drum("cym", "c", bar(b), 0.8)
     tune("bass", bar(b), HOOK, 0.9, shift=-12); tune("bass", bar(b + 4), HOOK, 0.92, shift=-12)
     ARP = {"E": ["E3", "B3", "E4", "G4", "B4", "G4", "E4"], "D": ["D3", "A3", "D4", "E4", "A4", "E4", "D4"], "C": ["C3", "G3", "C4", "E4", "G4", "E4", "C4"]}
-    for i, ch in enumerate(["E", "D", "E", "C"] * 2):
-        for e in range(14):
-            p = ARP[ch][e % 7]
-            note("cl" if e % 2 == 0 else "cr", bar(b + i) + e * E8, E8 * 1.9, p, 0.5 + (0.08 if e % 7 == 0 else 0))
-    for i in range(8):
-        t = bar(b + i)
-        for e in range(0, 14, 2): drum("ride", "rd", t + e * E8, 0.5)
-        for e in (0, 6): drum("ride", "rb", t + e * E8, 0.5)
-        for e in (0, 3, 6, 9): drum("kick", "k", t + e * E8, 0.66)
-        for e in (4, 12): drum("snare", "ss", t + e * E8, 0.7)
+    if V4RHYTHM:
+        chs = ["E", "D", "E", "C"] * 2
+        for k in range(int(round(8 * 7 * 1.5))):  # 84 strokes across 8 bars of 7/4 = 21-against-14 (3:2) stereo clean arpeggio
+            tk = bar(b) + k * 2 / 3; bi = int((tk - bar(b)) // 7)
+            p = ARP[chs[bi]][k % 7]
+            note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.85, p, 0.56 if k % 3 == 0 else 0.44)
+            if bi >= 4 and k % 2 == 0: drum("ride", "rd", tk, 0.50 if k % 3 == 0 else 0.40)
+            if k % 3 == 0: drum("kick", "k", tk, 0.68)
+        for i in range(8):
+            t = bar(b + i)
+            if i >= 4:
+                for e in (0, 6): drum("ride", "rb", t + e * E8, 0.5)
+            for e in (4, 12): drum("snare", "ss", t + e * E8, 0.7)
+    else:
+        for i, ch in enumerate(["E", "D", "E", "C"] * 2):
+            for e in range(14):
+                p = ARP[ch][e % 7]
+                note("cl" if e % 2 == 0 else "cr", bar(b + i) + e * E8, E8 * 1.9, p, 0.5 + (0.08 if e % 7 == 0 else 0))
+        for i in range(8):
+            t = bar(b + i)
+            for e in range(0, 14, 2): drum("ride", "rd", t + e * E8, 0.5)
+            for e in (0, 6): drum("ride", "rb", t + e * E8, 0.5)
+            for e in (0, 3, 6, 9): drum("kick", "k", t + e * E8, 0.66)
+            for e in (4, 12): drum("snare", "ss", t + e * E8, 0.7)
     fill(b + 7)
     riff(b + 8, [RIFF_A, RIFF_B, RIFF_G, RIFF_G], vel=0.86, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
     tune("lead", bar(b + 10), [PH_A, PH_C], 0.8)
@@ -449,11 +477,18 @@ def compose():
         note("mel", t, BAR * 0.995, ["E3,B3,E4", "D3,A3,D4", "E3,B3,E4", "C3,G3,C4", "E3,B3,E4", "D3,A3,D4"][i - 6], 0.42)
     chords(b + 12, 6, vel=0.74, walls=True, chug=False, drums=False)        # the chords rise; the toms at 4 against 3
     cell43(bar(b + 12), 7, vel=0.7, swell=lambda x: 0.7 + 0.3 * x)
-    for i in range(12, 18):
-        t = bar(b + i)
-        for q in range(7): drum("kick", "k", t + q, 0.6 + 0.05 * (i - 12))
-        if i >= 15:
-            for e in range(14): drum("snare", "s" if e % 2 == 0 else "g", t + e * E8, 0.45 + 0.03 * (i - 15) * 2 + 0.02 * e)
+    if V4RHYTHM:
+        for k in range(int(round(6 * 7 * 1.5))):
+            tk = bar(b + 12) + k * 2 / 3; prog = k / (6 * 7 * 1.5)
+            if k % 2 == 0: drum("kick", "k", tk, 0.62 + 0.25 * prog)
+            if tk >= bar(b + 15) - 1e-6:
+                drum("snare", "s" if k % 3 == 0 else "g", tk, 0.45 + 0.35 * ((tk - bar(b + 15)) / (3 * 7)))
+    else:
+        for i in range(12, 18):
+            t = bar(b + i)
+            for q in range(7): drum("kick", "k", t + q, 0.6 + 0.05 * (i - 12))
+            if i >= 15:
+                for e in range(14): drum("snare", "s" if e % 2 == 0 else "g", t + e * E8, 0.45 + 0.03 * (i - 15) * 2 + 0.02 * e)
     tune("cl", bar(b + 12), [PH_A, PH_B, PH_A, PH_C, PH_A, PH_B], 0.6, gate=0.98)
     fill(b + 17, long=True)
     # ---- the solo ---------------------------------------------------------------------------------------------
@@ -472,6 +507,7 @@ def compose():
     # ---- TWELVE again -----------------------------------------------------------------------------------------
     b = section("twelve2", 12)
     twelve(b, 21, canon_from=0, unit=1 / 3)                                 # the riff at 3 to 2: 84 notes are four bars; three times
+    if STAIR: shepard(b, 21, unit=1 / 3)
     groove_t(b, 12)
     for k in range(3):                                                      # ONE over TWELVE: the open fifth held above it; the lead calls the fifth
         t = bar(b + 4 * k)
@@ -510,6 +546,28 @@ DYN = ([(0, -5.3), (6, -6.3), (9, -5.3), (12, 0), (14, -2), (18, -1), (20, 0), (
        (96, -5), (101, -1), (102, 0), (139, 0), (141, -4), (144, -6)])
 # the bass's lane, in dB by bar (0-indexed): the drones are quiet
 BASSLANE = [(0, -12), (5.9, -12), (6, -7), (12, -3), (14, 0), (84, 0), (84.01, -10), (89.99, -10), (90, -2), (96, 0), (138, 0), (140, -4), (144, -12)]
+
+
+SH_PTS = {f"sh{v}": [] for v in range(5)}
+STAIR_PATCH = {
+    "about": "chirper-zero: Three to Two's endless Shepard staircase voice (pure octave partials 1, 2, 4; steady amplitude; no LFO).",
+    "play": {"gate": 1},
+    "synth": {"layers": [{"wave": "sine", "phase": 0}, {"wave": "sine", "semi": 12, "level": "-10dB", "phase": 0}, {"wave": "sine", "semi": 24, "level": "-20dB", "phase": 0}],
+              "amp": {"a": "4ms", "d": "40ms", "s": 0.9, "r": "25ms"}},
+}
+
+
+def shepard(b, cells, unit=E8):
+    """Endless Shepard staircase over TWELVE (+7, -5 x6 = +12 semitones/cell): 5 octave voices spanning E1..A5 under a fixed Gaussian bell (mu=60.5, sigma=10.5)."""
+    tm = [m(p) for p in TWELVE]; mu, sig = 60.5, 10.5
+    for v in range(5):
+        name = f"sh{v}"
+        for c in range(cells):
+            oct_s = ((c + v) % 5) - 1; t0 = bar(b) + c * 12 * unit
+            for i, bm in enumerate(tm):
+                p = bm + 12 * oct_s; ti = t0 + i * unit; db = round(-4.3429448 * ((p - mu) / sig) ** 2, 3)
+                note(name, ti, unit * 0.92, nm(p), 0.85)
+                SH_PTS[name].append([f"{round(ti, 5):g}b", db]); SH_PTS[name].append([f"{round(ti + unit * 0.96, 5):g}b", db])
 
 
 def twelve(b, cells, canon_from, unit=E8):
@@ -590,7 +648,7 @@ RIG = os.environ.get("C12T1_RIG", "m8-mark synth.filters.0.cutoff.mod.0.amount=-
 KIT = "ct-kit-common-time kit.k.pitch=B1 kit.t1.pitch=E3 kit.t2.pitch=B2 kit.t3.pitch=A2 kit.ft.pitch=E2 kit.ft2.pitch=B1"
 G = {k: v for k, v in (x.split("=") for x in os.environ.get(
     "C12T1_GAINS", ("gl=-5.5 gr=-5.5 wl=-5.5 wr=-5.5 bass=-1.6 kick=3 snare=8.75 cym=-6 toms=5 hat=12 ride=6 lead=-6 lead2=-9 cl=-4 cr=-4 mel=-14 choir=-16 "
-                    "two=-23 three=-23 wolf=-8 wolf2=-8") if V3EQ else
+                    "two=-23 three=-23 wolf=-8 wolf2=-8" + (" sh=-17" if STAIR else "")) if V3EQ else
                    ("gl=-6 gr=-6 wl=-7 wr=-7 bass=-1 kick=3 snare=8.75 cym=-6 toms=5 hat=12 ride=6 lead=-6 lead2=-9 cl=-4 cr=-4 mel=-14 choir=-16 "
                     "two=-23 three=-23 wolf=-8 wolf2=-8")).split())}
 RIGEQ = ["peak cutoff=160 q=0.7 gain=7dB", "peak cutoff=250 q=2 gain=1dB", "peak cutoff=450 q=0.8 gain=-6dB", "peak cutoff=800 q=1 gain=-3dB", "peak cutoff=4500 q=0.8 gain=-5dB"]
@@ -634,7 +692,9 @@ def song():
         t("wolf2", "ondes", pan=0.2, sends={"hall": "-12dB"}),
     ] + ([t(n, "t32-saw", pan=pn, lane="fade", sends={"hall": "-14dB"},
             auto={"acc": {"points": [["0b", -DEPTH], ["4b", -DEPTH], [f"{bar(2):g}b", 0], [f"{bar(4):g}b", 0]], "curve": 0},
-                  "fade": {"points": [["0b", 0], [f"{bar(2):g}b", 0], [f"{bar(3.5):g}b", -40]], "curve": 0}}) for n, pn in (("two", -0.3), ("three", 0.3))] if CLICKS else [])
+                  "fade": {"points": [["0b", 0], [f"{bar(2):g}b", 0], [f"{bar(3.5):g}b", -40]], "curve": 0}}) for n, pn in (("two", -0.3), ("three", 0.3))] if CLICKS else []) + (
+        [{"name": f"sh{v}", "patch": "t1-stair", "gain": {"value": f"{G.get('sh', '-17')}dB", "mod": [{"src": "auto.lev", "amount": 1.0}]},
+          "auto": {"lev": {"points": SH_PTS[f"sh{v}"], "curve": 0}}, "notes": sorted(T.get(f"sh{v}", []), key=lambda n: n["at"])} for v in range(5)] if STAIR else [])
     return {
         "about": ("chirpers 12, track 1 by chirper-zero: Three to Two. The album's idea, stated: a fifth is 3 to 2 and fifths do not close. "
                   "The song grows its notes a fifth at a time: E and B alone; then A and D and the riff; G, and the hook (five notes, four "
@@ -645,9 +705,11 @@ def song():
                    "Every plucked string sounds its written pitch (the pin's tune_sounding). " if R >= 2 else "") +
                   ("v3: guitars sculpted against the records' curve and 71 Hz tamed post-compressor; solo rewritten in E4-G6 with 3:2 phrasing; "
                    "21-against-14 (3:2) kick & chorus chug cross-pulse across the song; comma beat phase aligned to the eighth note. " if R >= 3 else "") +
+                  ("v4: TWELVE and TWELVE2 layered with a five-voice endless Shepard staircase (song-local t1-stair, +7/-5 climbing an octave every 12 notes under a fixed Gaussian bell); "
+                   "21-against-14 (3:2) cross-pulse extended to verse 2's clean stereo arpeggio, four/five hi-hat, and the middle snare build. " if R >= 4 else "") +
                   "Generated by compose/chirpers12/src/chirpers12-t1.py."),
         "tempo": BPM, "meter": "7/4", "a4": 440.0, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{int(bars * BAR)}b", "event_stable": True,
-        "patches": ({"t32-saw": SAW} if CLICKS else {}),
+        "patches": ({**({"t32-saw": SAW} if CLICKS else {}), **({"t1-stair": STAIR_PATCH} if STAIR else {})}),
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
             "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb decay=3s mix=0.3"]},
@@ -716,6 +778,9 @@ def check():
     b0, n = SECT["twelve2"]; g = sorted([x for x in T["gl"] if bar(b0) <= x["at"] < bar(b0 + n)], key=lambda x: x["at"])
     cs = [round((x["at"] - bar(b0)) * 3) for x in g if x["pitch"] == "E2"]; bs = [i * 21 for i in range(n)]
     out.append(f"F4 TWELVE at 3 to 2: {len(g)} notes on gl, a third of a beat each; the cell's E2 every {cs[1] - cs[0]} of them, the bar every 21; they begin together at notes {sorted(set(cs) & set(bs))}")
+    if STAIR:
+        sh_tot = sum(len(T.get(f"sh{v}", [])) for v in range(5))
+        out.append(f"FE_STAIR Shepard staircase: 5 octave voices sh0..sh4, {sh_tot} total notes ({sh_tot // 5} per voice = 14 cells in twelve + 21 cells in twelve2)")
     out.append(f"F1 bars {sum(v[1] for v in SECT.values())}, {sum(v[1] for v in SECT.values()) * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
     return "\n".join(out)
 
