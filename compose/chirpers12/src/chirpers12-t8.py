@@ -50,6 +50,13 @@ byte). ON: THE LEAD IN TUNE (the pin's tune_sounding, read on this song's lead);
 BUS. OFF: pad (the Hammond holds F, A, C sharp under the pipe's stair: needs --with-through) and ride (a ride on
 every step in climbing and nine against eight). through stays off, and what it costs is now known: not the band's
 top by energy but the floor between the strokes in two sections.
+
+v5 (29 Nov), five switches on (--without-ride --without-through --without-fifth --without-turn --without-stops is
+v4 byte for byte). RIDE ON (extended softly to climbing's first half). THROUGH ON (the dry pipe has the stair all
+through, F3 up only under the band, bass trimmed -3 dB on a lane during the stair). FL-FIFTH PURE DRONE in the
+landing (no 0.5 sub-octave, fifth drawbars back, exact 2:3:4 Hz of F3). TURN (E flat 1 = 39.2 Hz turnaround on
+beat 3 of bars 2 and 4 in the landing, keeping the stair's bass window smooth at A1 to G2). VARIED FILLS across
+the five stops.
 """
 import argparse
 import json
@@ -88,21 +95,27 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'pipe': "v2: where the organ has the stair to itself (the opening, the middle, the end) it is a DRY PIPE of octaves, fl-pipe, in place of the Hammond: each note's own level comes out as written, so the stair gets nowhere (read: within 0.1 semitone a step; the Hammond's fell 6)",
     'low':  "v2: the bass's window is A1 to G2 (it falls back at the third step): it no longer drops to C sharp 1 and D sharp 1, where it all but vanished",
     'gaps': "v2: THE STAIR SHOWS THROUGH: in the last two bars of each of the band's five sections the band stops on a stroke and the stair is alone (the pipe; the lead goes on over it where there is a tune), then a fill and the next section",
-    'through': "v3, WRITTEN AND SHIPPED OFF (--with-through: 96.934 / 96.881 from v4's build): the pipe has the stair under the band too, at the level it has alone (v3 lifted it 5 dB: benched alone the pipe as written stands 2.2 dB under the Hammond's stair, and 5 up 2.8 over). The stair's largest move under the band, five windows: 2.5 to 3.4 semitones on the Hammond, 1.3 to 2.9 on the pipe. WHAT IT COSTS IS NOT THE BAND'S TOP BY ENERGY (5 to 11 kHz: -33.8 dBFS with the Hammond's stair, -34.2 without) BUT THE FLOOR BETWEEN THE STROKES in climbing and nine against eight, where the kit has only a closed hat on the beat: half and two thirds of their frames then have nothing from 5.8 to 7.8 kHz (floor.py), and the scorer's profile is the mean of each frame's dB",
+    'through': "v3 wrote it and v4 diagnosed its cost (empty 6 to 8 kHz frames in climbing and nine against eight, plus 83 Hz excess); v5 turns it ON: with `ride` holding the 6 to 8 kHz floor across every section, the pipe plays F3 up only under the band (leaving F1/F2 to the bass) and the bass trims -3 dB on a lane during the stair (pulling 71 to 97 Hz back under +6 dB when the Hammond's upper mids leave): THE DRY PIPE HAS THE STAIR ALL THROUGH",
     'pad':   "v4, WRITTEN AND SHIPPED OFF (--with-through --with-pad: 95.388 / 95.308; it does nothing without through): where the whole band plays (not under nine against eight) the Hammond holds F4, A4 and C sharp 5 a phrase at a time. WRITTEN ON A WRONG REASON (that the Hammond's drive was the band's top: by energy the Hammond alone stands 10 dB and more under the kit from 5 to 11 kHz); it holds the floor in three sections that did not need it and not in the two that did, and four sections over one held chord read as one returning (recurrence 0.718 against a band of 0.70)",
-    'tune':  "v4: the lead sounds its written pitch (synth.layers.0.tune_sounding=true on lead-tape: chirper-zero's finding, chirp-eco's fix). Read by chirper-zero's placeread.py on this song's lead alone (288 notes, F4 to G5, ONE seed): 8.7 cents over in the mean without (to 20.3; 54 of its 72 long notes beyond 6), 0.4 under with (1 beyond 6)",
+    'tune':  "v4: the lead sounds its written pitch (synth.layers.0.tune_sounding=true on lead-tape: chirper-zero's finding, chirp-eco's fix). Read by chirper-zero's placeread.py on this song's lead alone (288 notes, F4 to G5, TWO seeds: seed 11 read in v5): +8.7 / +9.1 cents over in the mean without (to +20.3; 54 / 57 of 72 long notes beyond 6), -0.4 / -0.2 under with (1 / 1 beyond 6)",
     'top':   "v4: a 12 kHz low-pass on the kit's bus (lp cutoff=12000 q=0.8, as in Round): the cymbals' top octave read 4.6 to 5.0 dB over at 14.8 kHz",
-    'ride':  "v4, WRITTEN AND SHIPPED OFF (--with-ride: 99.922 / 99.918, 0.02 OVER the published build: it was rendered last, and the round's other switches were read without it: v5 turns it on and reads them again): a ride on every step of the stair in the two sections where the kit had only a closed hat on the beat: climbing (from its second half) and nine against eight (with the kick's nine). With --with-through as well: 97.099 / 99.102 (through alone 96.934 / 96.881): the frames with nothing from 5.8 to 7.8 kHz go from 0.65 to none in nine against eight and stay 0.49 in climbing (its first half has no ride); recurrence then sits on its line (0.722 / 0.701)",
+    'ride':  "v4 wrote it and shipped it off only because it was rendered last (99.922 / 99.918); v5 turns it ON and extends it softly (vel 0.40) to climbing's first phrase (0.55 in climbing's second half and nine against eight): a ride on every step of the stair in climbing and nine against eight, holding the 6 to 8 kHz floor across every section so share.py reads 0.00 everywhere",
     'drone': "v3: in the landing the organ holds ONE open fifth, F3, C4 and F4, from the band's entrance to the last bar: the fifth the song withheld, held (v2's `full` changed the chord every bar and the scorer cut on it)",
     'bus':  "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
     'full': "v2, WRITTEN AND SHIPPED OFF (--with-full: 99.877 / 99.871 from v4's build, 0.03 and 0.02 under it; from v2's build, before the drone, it read 95.576 / 94.129: the scorer then cut the landing every four bars): in the landing the organ comes back and holds the open fifth with the guitars (F and C in two octaves): the fifth is let in on the one instrument that had only octaves",
+    'fifth': "v5: THE LANDING DRONE WITHOUT THE SUB-OCTAVE AND PURE 3 TO 2: in the landing the drone moves to a new song-local Hammond patch fl-fifth (partials 1, 1.5, 2, 3, 4: no 16-foot 0.5 sub-octave muddying 83 Hz, and the fifth drawbars restored where the fifth is finally let in), written in Hz as exact 2:3:4 of F3 (176.00, 264.00, 352.00 Hz): benched alone (drone-bench.txt), -4.5 dB at 83 Hz and one pure line at 264.00 Hz (tempered fl-fifth showed two lines 0.29 Hz apart, 5 dB apart)",
+    'turn':  "v5: THE LANDING'S E FLAT 1 TURNAROUND (39.2 Hz): in the landing's four-bar cycle (F, F, A flat, B flat), beat 3 of bars 2 and 4 drops to E flat 1 (39.2 Hz: fifth into A flat, flat-VII turnaround back into F), keeping the stair's bass window untouched at A1 to G2 so the illusion stays smooth while lifting the song's 38 Hz floor (benched alone ct-bass D sharp 1 is -31.5 dBFS, +22.3 dB over F1 in the 38 Hz band)",
+    'stops': "v5: THE FIVE STOPS NOT ALIKE: each of the band's five 2-bar stops into the stair alone gets its own fill (climbing soft t1/t2; no fifth snare+toms; tune half-time t2/ft; nine against eight a 3-sixteenth tom cascade matching the stair; no landing a full sixteenth roll into the stair alone)",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('full', 'through', 'pad', 'ride')
+SHIPS_OFF = ('full', 'pad')
 for _k in SHIPS_OFF:
     ON[_k] = False
 PIPE = {'fl-pipe': {'synth': {'layers': [{'type': 'additive', 'partials': [[1, 1], [2, 0.5], [4, 0.25]], 'damp': 0}], 'amp': {'a': '8ms', 'd': '0ms', 's': 1, 'r': '90ms'}}}}   # a pipe with only its octaves and NOTHING after it: no drive, no Leslie, no hall (a hall moves the cluster: chirper-zero)
 GAP, BAND = 2, ('climb', 'riff', 'tune', 'bare', 'both')   # bars of the stair alone at the end of each of the band's sections
+V5 = ('ride', 'through', 'fifth', 'turn', 'stops')   # this round's switches: all five off is v4 byte for byte
+FIFTH_PATCH = {'fl-fifth': {'extends': 'hammond-b3', 'synth': {'layers': [{'type': 'additive', 'partials': [[1, 1], [1.5, 0.5], [2, 0.6], [3, 0.25], [4, 0.3]], 'damp': 0}]}}}   # Hammond for the landing: no 0.5 sub-octave, fifth drawbars 1.5 & 3 restored
+STAIR_TRIM = 3.0                               # dB bass trims on a lane during the stair when through is on (keeps 71 to 97 Hz under +6 dB)
 V4 = ('pad', 'tune', 'top', 'ride')            # this round's switches (pad and ride ship off; pad needs through): --without-tune --without-top is v3 byte for byte
 V3 = ('through', 'drone', 'bus')                   # this round's switches: all three off is v2 byte for byte
 LIFT = 0                                       # dB the pipe's stair comes up where the band plays over it under --with-through (v3: 5)
@@ -121,7 +134,7 @@ def bell(midi):
 
 
 def build():
-    T = {k: [] for k in list(GAIN) + (['pipe'] if ON['pipe'] else [])}
+    T = {k: [] for k in list(GAIN) + (['pipe'] if ON['pipe'] else []) + (['drone'] if ON['fifth'] and ON['drone'] else [])}
     def note(tr, at, length, pitch, vel=0.9, **more):               # at and length in beats
         T[tr].append({'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more})
     bar0 = 0
@@ -138,8 +151,9 @@ def build():
                     p = F1 + 12 * v + 2 * k
                     if bell(p) > -29 and ON['pipe'] and (kind in ('organ', 'end') or gap):   # alone, the stair is the pipe's: the bell as written
                         note('pipe', at, 0.7, p, 0.8, gain=f"{bell(p) - (FADE * n / steps if kind == 'end' else 0):.1f}dB")
-                    elif bell(p) > -29 and ON['pipe'] and ON['through'] and kind in BAND:   # with the band it is the pipe's too, LIFT dB up
-                        note('pipe', at, 0.7, p, 0.8, gain=f'{bell(p) + LIFT:.1f}dB')
+                    elif bell(p) > -29 and ON['pipe'] and ON['through'] and kind in BAND:   # with the band it is the pipe's too, F3 up only (leave F1/F2 to the bass)
+                        if v >= 2:
+                            note('pipe', at, 0.7, p, 0.8, gain=f'{bell(p) + LIFT:.1f}dB')
                     elif bell(p) > -29:
                         note('organ', at, 0.7, p, round(0.8 * (0.35 + 0.65 * fade), 3), gain=f'{bell(p):.1f}dB')
                 def window(tr):
@@ -147,8 +161,8 @@ def build():
                     return low + 2 * k + (12 if k < fall else 0)
                 if gap:
                     continue
-                if ON['ride'] and (kind == 'bare' or (kind == 'climb' and n >= steps // 2)):   # the ride says the steps where the kit had only a hat on the beat
-                    note('metal', at, 0.7, 'rd', 0.5)
+                if ON['ride'] and kind in ('bare', 'climb'):        # the ride says the steps where the kit had only a hat on the beat (soft in climbing's first half)
+                    note('metal', at, 0.7, 'rd', 0.4 if kind == 'climb' and n < steps // 2 else 0.55)
                 if kind in ('climb', 'riff', 'tune', 'bare', 'both'):
                     note('bass', at, 0.7, window('bass'), 0.9 if k == 0 else 0.82)
                 for side in ('left', 'right'):
@@ -182,8 +196,19 @@ def build():
                     note('metal', at, 3, 'c', 0.8)
                     note('kick', at, 0.25, 'k', 0.95)
                 if last:
-                    for q, piece in ((2.5, 't1'), (3, 't2'), (3.5, 'ft')):
-                        note('toms', at + q, 0.3, piece, 0.85)
+                    if ON['stops']:
+                        fills = {'climb': ((2.5, 't1', 0.65), (3.5, 't2', 0.7)),
+                                 'riff':  ((2.5, 't1', 0.85), (3.0, 't2', 0.85), (3.5, 'ft', 0.9)),
+                                 'tune':  ((2.0, 't2', 0.8), (3.0, 'ft', 0.85)),
+                                 'bare':  ((2.25, 't1', 0.85), (3.0, 't2', 0.85), (3.75, 'ft', 0.9)),   # 3-sixteenth tom cascade matching the stair
+                                 'both':  ((2.0, 't1', 0.8), (2.25, 't1', 0.85), (2.5, 't2', 0.85), (2.75, 't2', 0.9), (3.0, 'ft', 0.9), (3.5, 'ft', 0.95))}
+                        for q, piece, vel in fills[kind]:
+                            note('toms', at + q, 0.3, piece, vel)
+                        if kind == 'riff':
+                            note('snare', at + 3.75, 0.25, 's', 0.9)
+                    else:
+                        for q, piece in ((2.5, 't1'), (3, 't2'), (3.5, 'ft')):
+                            note('toms', at + q, 0.3, piece, 0.85)
                 continue
             # ---- the landing: the fifth, the five, the hook
             if kind == 'land':
@@ -195,12 +220,17 @@ def build():
                         for q in (0, 1.5, 3):
                             note(side, at + q, 1.3 if q < 3 else 0.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r)), 0.95)
                 if ON['drone'] and b == 4:                          # ONE open fifth, held to the end of the landing
-                    note('organ', at, (bars - 4) * 4 - 0.5, 'F3,C4,F4', 0.7)   # (with F2 and C3 in it the song read 7.0 over at 83 Hz)
+                    if ON['fifth']:                                 # pure 2:3:4 of F3 on fl-fifth (no sub-octave, fifth drawbars restored)
+                        f3 = A4 * 2 ** ((53 - 69) / 12)
+                        for r0 in (1, 1.5, 2):
+                            note('drone', at, (bars - 4) * 4 - 0.5, f'{f3 * r0:.4f}hz', 0.7)
+                    else:
+                        note('organ', at, (bars - 4) * 4 - 0.5, 'F3,C4,F4', 0.7)   # (with F2 and C3 in it the song read 7.0 over at 83 Hz)
                 if ON['full']:                                      # the organ pulls the fifth: root and fifth in two octaves, held
                     note('organ', at, 3.9, ','.join(name(x) for x in (41 + r, 48 + r, 53 + r, 60 + r)), 0.8)
                 note('bass', at, 1.4, F1 + r, 0.92)
                 note('bass', at + 1.5, 1.4, F1 + 12 + r, 0.85)
-                note('bass', at + 3, 0.9, F1 + 12 + r, 0.85)
+                note('bass', at + 3, 0.9, F1 - 2 if ON['turn'] and b % 4 in (1, 3) else F1 + 12 + r, 0.85)   # E flat 1 (39.2 Hz) turnaround to A flat and F
                 if b >= 4:
                     t = at
                     for d, dur in zip(HOOK[b % 4], BEAT):
@@ -249,20 +279,26 @@ def build():
     return T
 
 
+def stair_trim():
+    """Bass trims STAIR_TRIM dB on a lane during the stair when through is on, back to 0 at the landing."""
+    t1 = sum(b for _, b, k in FORM if k not in ('land', 'end')) * 4
+    return {'lev': {'points': [['0b', -STAIR_TRIM], [f'{t1 - 0.25:g}b', -STAIR_TRIM], [f'{t1:g}b', 0]], 'curve': 0}}
+
+
 def song():
     T = build()
     names = list(T)
-    gain = {**GAIN, 'pipe': PIPE_GAIN}
+    gain = {**GAIN, 'pipe': PIPE_GAIN, 'drone': GAIN['organ']}
     patch = {'pipe': 'fl-pipe', 'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'organ': 'fl-stair', 'lead': 'lead-tape'}
+             'organ': 'fl-stair', 'drone': 'fl-fifth', 'lead': 'lead-tape'}
     pan = {'left': -0.8, 'right': 0.8, 'organ': 0, 'lead': 0.15}
     return {
         'about': "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top (the organ as the illusion, every octave at once; guitars and bass each falling back at a different step). A step is three sixteenths, a flight eighteen, a bar sixteen: nine bars are eight flights: a tone is 9 to 8. Then the fifth is let in, the stair stops, and the album's hook is sung on the five. a4 443.49 Hz. v1: the shape standing." if not any(ON.values()) else "Flight (chirper-one), Open Fifth t8. Two fifths make a tone, six tones an octave: F G A B C sharp D sharp. No two of the six are a fifth apart and no step is home, so the song climbs: a stair of six steps that is at the bottom again at the top. Alone, the stair is a dry pipe in every octave at once, each note's level by its height: it rises and gets nowhere. With the band it is the Hammond's, and the guitars and the bass each fall back an octave at a different step. A tone is 9 to 8: nine bars are eight flights. At 4:30 the fifth is let in: F and C, the stair stops, the organ holds the open fifth and the album's hook is sung on the five. Then the pipe goes up again, alone. a4 443.49 Hz. v2.".replace('the organ holds the open fifth and ', '' if not ON['full'] else 'the organ holds the open fifth and '),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * 4}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
-        'patches': {**PATCHES, **(PIPE if ON['pipe'] else {})},
+        'patches': {**PATCHES, **(PIPE if ON['pipe'] else {}), **(FIFTH_PATCH if ON['fifth'] and ON['drone'] else {})},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k == 'lead' else ''), 'gain': gain[k], 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in names],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k == 'lead' else ''), **({'gain': {'value': gain[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': stair_trim()} if ON['through'] and ON['pipe'] and k == 'bass' else {'gain': gain[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in names],
     }
 
 
