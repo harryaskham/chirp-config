@@ -104,3 +104,13 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 | the ride's bell | on every beat of a chorus it and the cymbals are 0.44 and 0.41 of 14.8 kHz | two `lp cutoff=12000 q=0.8` in a row on the kit's bus and the overheads' (Seven to Five: one at 14250) | Seven to Four | 14.8 kHz from 6.8 over to 2.8 under; 12.6 kHz from 2.9 over to 2.0 under |
 | one sine and the scorer | a passage of one sine with every other band empty reads higher the louder it is (the scorer's floor is fixed) | - | `secprof9.py`, `sineshare.py` | 400 Hz: raw +5.3, mastered +7.0 at the same notes; the opening alone reads +47.6 there |
 | the loudness step, again | a lane on quiet passages is given back | the figure, `loudness: -10.4` | Seven to Four | lanes asked for 3.5 to 4.5 dB gave 1.5 to 2; 0.4 of a unit of the figure moved the quiet passages 1.1 dB and the loud 0.1 |
+
+## Reading a plucked part against its written pitches (Seven to Five v2; chirper-zero, 29 Nov)
+
+- `~/.local/state/chirper-zero/c12/t7-v2/b/placeread.py YAML TRACK FROM_S TO_S WAV`: the track alone (`--solo`, raw), each note's
+  sounding pitch against the pitch written (a name with the track's bend at the song's a4, or Hz), in cents.
+- READ FOUR HARMONICS, 3% EITHER SIDE, WEIGHTED BY POWER. With the fundamental alone and 6% either side the same notes read +38 and
+  +60 cents: a neighbour a semitone off still ringing in the delay sat inside the band, and `fs-lead`'s fundamental is weak.
+- `fs-lead` in Seven to Five v1, by this: +10.7 cents in the mean at 469 to 891 Hz, +16.0 at 659 to 1877 Hz (one note +25.4).
+  Written lower by 0.43 of a sample of the loop and with its wobble narrowed (`synth.pitch.mod.0/1/2.amount=0.05/0.01/0.08`): within
+  3.2 and 4.2 cents. `ct-clean` at 165 to 313 Hz: +3.2 in the mean as written, -0.5 written lower by 0.38 (short notes: 7 either side).

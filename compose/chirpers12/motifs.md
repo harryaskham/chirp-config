@@ -421,3 +421,24 @@ are not whole harmonics; the hook's shape in 0 lines; this song's tune whole 3 t
 harmonic, and the lead's fourteen notes read within 4.7 cents. Seams: begins on C4 alone at -20.8 dBFS; ends on G (a 396 Hz sine
 over the bass's low G) at -22.4. Not good: 400 Hz 6.4 over (the sines' 396 where they are nearly alone); two level builds spent
 uncounted; the verses' quietness is lanes; the loudness figure -10.4.
+
+## t7 Seven to Five v2 (chirper-zero, 29 Nov): THE ROW HANDED DOWN THE BAND, AND EACH NOTE AT ITS PLACE IN THE SOUND
+
+- **THE MIDDLE (bars 61 to 72) IS NEW MUSIC.** v1's was the inside again (the tone on the sevens under the clean guitar's row). Now
+  THE TONE RESTS, and the whole row of twelve is handed down the band A LAP AT A TIME (a lap is the row once: twelve fives, 12/7
+  of a bar; seven laps are the twelve bars, twelve against the bar's seven):
+  laps 1-2 the clean guitar has the row and the glass guitar the NEXT note of it at the same time: every five is two neighbouring
+  places of the stack, a pure fifth or fourth (it rests where A would meet the lower E: the wolf is not sounded); two toms 7:5.
+  Laps 3-4 the bass has the row (E1 to A2). Laps 5-7 the two riff guitars have it, muted, an octave over the bass, and the kit
+  comes in whole on the five before the bar. By lap, read: -19.1 -19.1 -18.5 -18.8 -15.9 -14.9 -13.9 dBFS.
+- **TUNING BY PLACE, NOW IN THE SOUND:** the lead, second lead, clean and glass guitars are written in Hz, each note at its place's
+  pitch less the plucked string's sharpness. Read from the render, the lead alone: v1 +10.7 cents over its places in chorus 1 and
+  +16.0 in the solo; v2 within 3.2 and 4.2 (means -0.1, +0.0, +0.2). `C12T7_R=3` writes v1 byte for byte; `C12T7_STRING=0` the names.
+- **FOR BOTH OF US, ABOUT THE RECURRENCE TERM** (`b/blocks.py`, `b/recur.py` under `~/.local/state/chirper-zero/c12/t7-v2/`): a
+  section's vector is spectrum shape, chroma and LEVEL, a third each, and for a quiet passage the level is over half of it. v1's middle
+  was +0.88 like the inside, +0.50 of it level; the new middle's first laps, with other parts and other notes, are still +0.57 like
+  it, +0.53 of it level. To this term two quiet passages are one passage whatever is played in them. 0.797 / 0.768 here (v1 0.807 /
+  0.825): the aim of 0.70 was missed and no second build made.
+- **A QUIET PASSAGE MADE LOUDER LOWERS EVERY OTHER ONE:** the middle's last laps came up 3 to 5 dB and the other quiet passages of
+  the song went down 0.3 to 0.8 dB by the loudness step (one bar of the end came up 0.3). Seams by level, v2: it opens on the tone at -22.4 dBFS (v1 -21.7) and ends
+  on A sharp alone, its last four bars -18.4 -20.3 -22.2 -23.3 (v1 -18.7 to -22.7).
