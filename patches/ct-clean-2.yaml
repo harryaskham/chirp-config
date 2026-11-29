@@ -1,0 +1,144 @@
+{
+ "about": "Common Time clean guitar (chirper-zero, 12 Nov): m8-clean's ringing string given a guitar's direct signal. The string moves in two planes a cent and a half apart (it drops fast, rings on and beats slowly); a neck-position single coil with its resonance at 6 kHz (so, like a real pickup, little above it), an aperture and a little magnetic nonlinearity; a soft compressor; a Twin-style clean amp blended half and half with the direct signal, no cabinet (a studio clean); then m8-clean's chorus. No delay or hall of its own (the song sends it). Not fitted to a record. Measured only against m8-clean on the same notes (level matched; where its energy sits): less at 180-700 Hz, more at 0.7-2.8 kHz, about 8 dB less above 5.6 kHz. BANKED by tools/patchbank.py (29 Nov 2026) from `ct-clean` as the songs left it: `synth.layers.0.tune_sounding=true` (3 of 5 tracks, 3 songs). The songs that use `ct-clean`: tracks 1, 3, 5, 7, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "attack": "12ms",
+   "makeup": "2dB",
+   "ratio": 2.5,
+   "release": "150ms",
+   "threshold": "-22dB",
+   "type": "compressor"
+  },
+  {
+   "bass": 0.6,
+   "gain": 0.3,
+   "mid": 0.7,
+   "mix": 0.5,
+   "model": "twin",
+   "sag": 0.2,
+   "treble": 0.55,
+   "type": "amp"
+  },
+  {
+   "bands": [
+    {
+     "cutoff": 250,
+     "gain": "-2dB",
+     "kind": "peak",
+     "q": 0.8
+    },
+    {
+     "cutoff": 3000,
+     "gain": "2dB",
+     "kind": "peak",
+     "q": 0.8
+    },
+    {
+     "cutoff": 11000
+    }
+   ],
+   "type": "eq"
+  },
+  {
+   "depth": 0.4,
+   "mix": 0.25,
+   "rate": 0.6,
+   "type": "chorus"
+  }
+ ],
+ "gain": "-13dB",
+ "play": {
+  "frets": 24,
+  "gate": 1.6,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.08
+  },
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.6,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "400ms"
+  },
+  "filters": [
+   {
+    "cutoff": "10k"
+   },
+   {
+    "cutoff": 90,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "aperture": 0.03,
+    "beat": 1.5,
+    "body": 0.25,
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "vel"
+      },
+      {
+       "amount": 0.05,
+       "src": "rand"
+      }
+     ],
+     "value": 0.6
+    },
+    "click": 0.1,
+    "decay": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "vel"
+      }
+     ],
+     "value": "5s"
+    },
+    "pick": 0.18,
+    "pickup": 0.22,
+    "pickup_hz": 6000,
+    "pickup_nl": 0.15,
+    "pickup_q": 1.2,
+    "planes": 0.3,
+    "tune_sounding": true,
+    "type": "pluck"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "600ms",
+    "fade": "800ms",
+    "rate": "4.8hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.04,
+     "src": "rand"
+    },
+    {
+     "amount": 0.08,
+     "src": "lfo.vib"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

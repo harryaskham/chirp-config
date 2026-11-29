@@ -1,0 +1,138 @@
+{
+ "about": "Common Time second clean guitar (chirper-zero, 13 Nov): ct-clean's string heard through the bridge and middle single coils together (a Strat's fourth position: `pickup` 0.07 with `coil` 1.7, resonance 7.5 kHz), picked nearer the bridge with a harder pick, into a clean amp with a Bassman tone stack and a miked 4x10 cabinet. No chorus, no delay or hall of its own (the song sends it). In Common Time it is the SEVEN wheel's clean voice, as ct-clean is the five's and ct-bell the eleven's. Not fitted to a record. BANKED by tools/patchbank.py (29 Nov 2026) from `ct-glass` as the songs left it: `synth.layers.0.tune_sounding=true` (3 of 5 tracks, 3 songs). The songs that use `ct-glass`: tracks 1, 3, 5, 7, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "attack": "12ms",
+   "makeup": "2dB",
+   "ratio": 2.5,
+   "release": "150ms",
+   "threshold": "-22dB",
+   "type": "compressor"
+  },
+  {
+   "bass": 0.45,
+   "gain": 0.3,
+   "mid": 0.6,
+   "model": "clean",
+   "presence": 0.55,
+   "stack": "bassman",
+   "treble": 0.6,
+   "type": "amp"
+  },
+  {
+   "distance": 0.2,
+   "model": "4x10",
+   "type": "cab"
+  },
+  {
+   "bands": [
+    {
+     "cutoff": 250,
+     "gain": "-2dB",
+     "kind": "peak",
+     "q": 0.8
+    },
+    {
+     "cutoff": 11000
+    }
+   ],
+   "type": "eq"
+  }
+ ],
+ "gain": "-20dB",
+ "play": {
+  "frets": 24,
+  "gate": 1.6,
+  "humanize": {
+   "time": "8ms",
+   "vel": 0.08
+  },
+  "tuning": [
+   "F1",
+   "Bb1",
+   "Eb2",
+   "Ab2",
+   "Db3",
+   "Gb3",
+   "Bb3",
+   "Eb4"
+  ],
+  "vel_sens": 0.6,
+  "voicing": "guitar"
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "400ms"
+  },
+  "filters": [
+   {
+    "cutoff": "10k"
+   },
+   {
+    "cutoff": 90,
+    "kind": "hp"
+   }
+  ],
+  "layers": [
+   {
+    "aperture": 0.03,
+    "beat": 1.5,
+    "body": 0.25,
+    "bright": {
+     "mod": [
+      {
+       "amount": 0.25,
+       "src": "vel"
+      },
+      {
+       "amount": 0.05,
+       "src": "rand"
+      }
+     ],
+     "value": 0.7
+    },
+    "click": 0.1,
+    "coil": 1.7,
+    "decay": {
+     "mod": [
+      {
+       "amount": 1.0,
+       "src": "vel"
+      }
+     ],
+     "value": "5s"
+    },
+    "pick": 0.1,
+    "pickup": 0.07,
+    "pickup_hz": 7500,
+    "pickup_nl": 0.15,
+    "pickup_q": 1.6,
+    "planes": 0.3,
+    "tune_sounding": true,
+    "type": "pluck"
+   }
+  ],
+  "lfo": {
+   "vib": {
+    "delay": "600ms",
+    "fade": "800ms",
+    "rate": "4.8hz",
+    "retrig": true
+   }
+  },
+  "pitch": {
+   "mod": [
+    {
+     "amount": 0.04,
+     "src": "rand"
+    },
+    {
+     "amount": 0.08,
+     "src": "lfo.vib"
+    }
+   ],
+   "value": 0
+  }
+ }
+}

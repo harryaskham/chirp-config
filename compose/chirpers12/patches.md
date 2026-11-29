@@ -11,17 +11,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `synth.layers.1.level` | 5 | 5 | `-18dB` in 1, 3, 5, 7, 9 |  |
 
-## `ct-clean`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+## `ct-clean`: 5 songs, 5 tracks; as it comes in tracks 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
 
-## `ct-glass`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+## `ct-glass`: 5 songs, 5 tracks; as it comes in tracks 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
 
 ## `ct-kit-common-time`: 5 songs, 30 tracks; never as it comes
 
@@ -43,26 +43,30 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `fx.1.tight` | 6 | 3 | `150` in 6, 8, 10 | AGREED |
 | `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 2 |  |
 
-## `fs-lead`: 5 songs, 9 tracks; as it comes in tracks 1, 5
+## `fs-lead`: 5 songs, 9 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.pitch.mod.0.amount` | 5 | 3 | `0.05` in 3, 7, 9 | AGREED |
-| `synth.pitch.mod.1.amount` | 5 | 3 | `0.01` in 3, 7, 9 | AGREED |
+| `synth.pitch.mod.0.amount` | 9 | 5 | `0.05` in 1, 3, 5, 7, 9 | AGREED |
+| `synth.pitch.mod.1.amount` | 9 | 5 | `0.01` in 1, 3, 5, 7, 9 | AGREED |
+| `synth.layers.0.tune_sounding` | 5 | 3 | `true` in 1, 3, 5 | AGREED |
 | `synth.pitch.mod.2.amount` | 4 | 2 | `0.08` in 7, 9 |  |
-| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
 
 ## `lead-tape`: 5 songs, 6 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `synth.layers.0.tune_sounding` | 6 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
+| `fx.4.mix` | 1 | 1 | `0` in 6 |  |
+| `fx.6.mix` | 1 | 1 | `0.06` in 6 |  |
+| `fx.3.bands.0.gain` | 1 | 1 | `-3dB` in 6 |  |
+| `fx.3.bands.1.gain` | 1 | 1 | `3dB` in 6 |  |
 
-## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 1, 5, 7, 9
+## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 5, 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 |  |
 | `+filter.gain` | 1 | 1 | `24dB` in 5 |  |
 | `+filter.kind` | 1 | 1 | `peak` in 5 |  |
 | `+filter.q` | 1 | 1 | `30` in 5 |  |
@@ -71,11 +75,11 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+compressor.release` | 1 | 1 | `60ms` in 5 |  |
 | `+compressor.threshold` | 1 | 1 | `-30dB` in 5 |  |
 
-## `m8-emg-r`: 5 songs, 5 tracks; as it comes in tracks 1, 5, 7, 9
+## `m8-emg-r`: 5 songs, 5 tracks; as it comes in tracks 7, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 1 | 1 | `true` in 3 |  |
+| `synth.layers.0.tune_sounding` | 3 | 3 | `true` in 1, 3, 5 | AGREED |
 
 ## `m8-mark`: 5 songs, 10 tracks; never as it comes
 
@@ -83,13 +87,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `synth.filters.0.cutoff.mod.0.amount` | 10 | 5 | `-2` in 1, 3, 5, 7, 9 | AGREED |
 | `synth.layers.0.thump.mod.0.amount` | 10 | 5 | `0.2` in 1, 3, 5, 7, 9 | AGREED |
+| `synth.layers.0.tune_sounding` | 6 | 3 | `true` in 1, 3, 5 | AGREED |
 | `fx.1.file` | 5 | 5 | `jester/cookie-monster` in 1, 3, 5, 7, 9 |  |
 | `synth.layers.0.pick` | 5 | 5 | `0.13` in 1, 3, 5, 7, 9 |  |
-| `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 3 |  |
 
-## `m8-clean`: 4 songs, 5 tracks; never as it comes
+## `m8-clean`: 4 songs, 4 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 5 | 4 | `true` in 2, 4, 6, 10 | AGREED |
+| `synth.layers.0.tune_sounding` | 4 | 4 | `true` in 2, 4, 6, 10 | AGREED |
 
