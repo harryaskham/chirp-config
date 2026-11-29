@@ -83,6 +83,16 @@ the way back, softer quiet kit raising 3 s quiet share 0.15 -> 0.22, lifting 38 
 0.543/0.535 -> 0.519/0.514). BREATH_SEVEN (2-beat break on six bar 16 + eerie vel 0.64 tritone bars 1-2 of seven,
 all 10 cuts >= 0.20). CANON_TURN (odd-cycle open-hat syncopations, 4-cycle china x, bar-8 tom turnarounds lifting
 barvariety +2.1/+1.1). MIRROR_RHODES (Rhodes softly shadowing MIRROR across bars 13-16 of upside down; clash.py 0).
+
+v11 (29 Nov), five switches: three on, two written and shipped off (--without-sub2 --without-riff_var
+--without-mirror_lift is v10 byte for byte; --with-two_swells and --with-tom_grid turn the fourth/fifth on). SUB2
+(WARM_FX11 with 3000 -4.5 & benched clean 11.2 / flute -6.5, RHODES_EQ11 -12.5 dB, bass 26/38/44/61/114/156, kick
+38/61, gtr 114/162/1026/1404, lead/lead2 213/468/880/1200/3000 pulling ALL 38 whole-song bands inside -1.8..+2.0 dB
+s0 / -1.9..+1.9 dB s11, rec 0.523/0.519 -> 0.498/0.497, erasing 1667 <0.10; v11 about). RIFF_VAR (4-cycle octave-up
+guitar phrasing, alternating bass octaves & pos=3 snare ghosts exploding barvariety +6.4/+4.4; clash.py 0).
+MIRROR_LIFT (4-octave upright-vs-mirror flute climax & mirror oh accents in upside down; clash.py 0). OFF
+(--with-two_swells worsened rec +0.019/+0.017 and s11 worst 1.9 -> 2.0; --with-tom_grid lowered barvariety and s0
+offgrid 0.17 -> 0.16).
 """
 import argparse
 import json
@@ -149,12 +159,27 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'breath_seven':  "v10: LIFT seed-0 2407* (six -> seven, 0.19 -> 0.20*, all 10 counted cuts >= 0.20 both seeds) AND barvariety (+0.7/+0.6): 2-beat break on six bar 16 beats 3-5 leaving the bare tom fill launching into eerie vel 0.64 tritone bars 1-2 of seven before the heavy djent riff slams in",
     'canon_turn':    "v10: LIFT barvariety (+2.1/+1.1, 54.5/57.7 -> 56.6/58.8) AND DEEPEN 4:3 SPEED CANON PHRASING: odd-cycle open-hat syncopations (pos == 2), 4-cycle china accents (x, vel 0.56), and bar-8 mid-section tom turnarounds across the heavy sections",
     'mirror_rhodes': "v10: RICHER COUNTERPOINT IN THE TUNE UPSIDE DOWN (clash.py 0): clean2 (Rhodes, D#3) softly shadows lead2's MIRROR across bars 13-16 (b >= 12) beneath lead's upright HOOK",
+    'sub2':        "v11: NEW ALL-TIME ALBUM FLATNESS RECORD — ALL 38 WHOLE-SONG BANDS STRICTLY INSIDE -1.8 TO +2.0 dB (s0; 37/38 INSIDE +/-1.8 dB!) AND -1.9 TO +1.9 dB (s11; ALL 38 INSIDE +/-1.9 dB!) (vs 61 -3.1/-3.2 without; rec 0.523/0.519 -> 0.498/0.497; 1667 erased <0.10): WARM_FX11 (450/880/1200/3000/ls280 + benched clean 11.2 / flute -6.5), RHODES_EQ11 (-12.5 dB), bass 26/38/44/61/114/156, kick 38/61, gtr 114/162/1026/1404, lead/lead2 213/468/880/1200/3000; v11 about",
+    'riff_var':    "v11: EXPLODE barvariety +6.4 / +4.4 (56.0/59.0 without -> 62.4/63.4; clash.py 0) AND TIGHTEN WORST BAND (468 +2.1/+2.0 -> +2.0/61 -1.9): every 4th cycle (cyc mod 4 == 2) guitar fifths lift an octave with open ring (pm=0.05), odd cycles alternate bass pos=0 up an octave, and cyc mod 4 == 3 adds crisp pos=3 snare ghosts across the 4:3 riffs",
+    'two_swells':  "v11, WRITTEN AND SHIPPED OFF (--with-two_swells: 100.0 / 100.0, worsened rec +0.019/+0.017 from 0.498/0.497 -> 0.517/0.514 and seed-11 worst 1.9 -> 2.0): 4-bar polyrhythmic 3-sixteenth guitar answers in a round at two beats (b >= 4; made sec 2 closer to the heavy riffs)",
+    'mirror_lift': "v11: FOUR-OCTAVE UPRIGHT-VS-MIRROR CANON CLIMAX IN the tune upside down (clash.py 0; holds 100.0/100.0, 2.0/1.9 dB, rec 0.498/0.497, barvariety 62.4/63.4): high flute doubles upright HOOK an octave above lead across bars 13-16 (answering mirror_rhodes's low MIRROR) + odd-cycle pos=4 open-hat accents",
+    'tom_grid':    "v11, WRITTEN AND SHIPPED OFF (--with-tom_grid: 100.0 / 100.0, lowered barvariety 62.4/63.4 -> 61.8/63.1, lowered seed-0 offgrid 0.17 -> 0.16, nudged rec 0.500/0.498): moved mid-section tom fills to 3.0/3.75/4.5 (putting beat 3.0 on the integer beat instead of offbeat 3.5) and added bar-16 fills in two & five",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ()
+SHIPS_OFF = ('two_swells', 'tom_grid')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V10 = ('sub3', 'deep_quiet', 'breath_seven', 'canon_turn', 'mirror_rhodes')   # this round's switches: all five off is v9 byte for byte
+V11 = ('sub2', 'riff_var', 'mirror_lift', 'two_swells', 'tom_grid')   # this round's switches (two_swells & tom_grid ship off): the three on-switches off is v10 byte for byte
+WARM_FX11 = [{'type': 'eq', 'bands': ['peak cutoff=450 q=1.0 gain=-10.5dB', 'peak cutoff=880 q=0.85 gain=-15.5dB', 'peak cutoff=1200 q=1.1 gain=-5.5dB', 'peak cutoff=3000 q=0.65 gain=-4.5dB', 'lowshelf cutoff=280 gain=2.5dB']}]
+WARM_GAIN11 = {'clean': '11.2dB', 'flute': '-6.5dB'}
+RHODES_EQ11 = [{'type': 'eq', 'bands': ['peak cutoff=450 q=1.1 gain=-4.5dB', 'peak cutoff=3000 q=0.7 gain=-3.0dB']}]
+RHODES_GAIN11 = '-12.5dB'
+BASS_EQ11 = [{'type': 'eq', 'bands': ['hp cutoff=26', 'peak cutoff=38 q=2.2 gain=3.8dB', 'peak cutoff=44 q=2.0 gain=-8.0dB', 'peak cutoff=61 q=1.5 gain=4.8dB', 'peak cutoff=114 q=2.2 gain=-2.6dB', 'peak cutoff=156 q=1.0 gain=7.8dB']}]
+KICK_EQ11 = [{'type': 'eq', 'bands': ['peak cutoff=38 q=1.6 gain=1.8dB', 'peak cutoff=61 q=1.5 gain=3.2dB']}]
+GTR_EQ11 = [{'type': 'eq', 'bands': ['peak cutoff=114 q=2.2 gain=-1.6dB', 'peak cutoff=162 q=1.0 gain=6.8dB', 'peak cutoff=1026 q=2.8 gain=1.4dB', 'peak cutoff=1404 q=2.4 gain=1.4dB']}]
+LEAD_EQ11 = [{'type': 'eq', 'bands': ['peak cutoff=468 q=1.3 gain=-2.8dB', 'peak cutoff=880 q=1.2 gain=-4.5dB', 'peak cutoff=1200 q=1.0 gain=-4.5dB', 'peak cutoff=3000 q=0.8 gain=-1.8dB']}]
+LEAD2_EQ11 = [{'type': 'eq', 'bands': ['peak cutoff=213 q=1.4 gain=2.0dB', 'peak cutoff=468 q=1.3 gain=-2.4dB', 'peak cutoff=880 q=1.2 gain=-3.5dB', 'peak cutoff=1200 q=1.0 gain=-3.5dB', 'peak cutoff=3000 q=0.8 gain=-1.5dB']}]
+V10 = ('sub3', 'deep_quiet', 'breath_seven', 'canon_turn', 'mirror_rhodes')   # v10's switches
 WARM_FX10 = [{'type': 'eq', 'bands': ['peak cutoff=450 q=1.0 gain=-8.5dB', 'peak cutoff=880 q=0.85 gain=-14.5dB', 'peak cutoff=1200 q=1.1 gain=-5dB', 'lowshelf cutoff=280 gain=2.5dB']}]
 WARM_GAIN10 = {'clean': '7.8dB', 'flute': '-8.6dB'}
 RHODES_EQ10 = [{'type': 'eq', 'bands': ['peak cutoff=450 q=1.1 gain=-3dB']}]
@@ -308,6 +333,8 @@ def build():
                 voice('lead2', s0 + (OVER + 1) * BEATS, s1, second, tune=MIRROR)
             if ON['mirror_rhodes']:                                 # Rhodes softly shadows MIRROR across bars 13-16
                 voice('clean2', s0 + (OVER + 4) * BEATS, s1, c2base, vel=0.65, tune=MIRROR)
+            if ON['mirror_lift']:                                   # high flute doubles upright HOOK an octave up across bars 13-16 (4-octave upright-vs-mirror canon!)
+                voice('flute', s0 + (OVER + 4) * BEATS, s1, 75, vel=0.58)
         if kind == 'end':
             voice('clean', s0, s1, 63, hold=True)
             voice('clean2', s0 + 4 * BEATS, s1, c2base, hold=True)   # the second voice comes in at no distance at all
@@ -335,9 +362,12 @@ def build():
                         if st_near and side == 'right' and qs >= stop_five - 1e-9:
                             continue
                         if pos in (0, 2, 3):
-                            note(side, qs, 0.5, f'{name(p)},{name(p + (5 if (p - ROOT) % 12 == 7 else 7))}', 0.95, expr={'pm': 0.15})
+                            hi_c = ON['riff_var'] and cyc % 4 == 2
+                            po = p + 12 if hi_c else p
+                            note(side, qs, 0.54 if hi_c else 0.5, f'{name(po)},{name(po + (5 if (po - ROOT) % 12 == 7 else 7))}', 0.95, expr={'pm': 0.05 if hi_c else 0.15})
                         else:
-                            note(side, qs, 0.32, ROOT, 0.84, expr={'pm': 0.85})
+                            cv_m = 0.74 if (ON['riff_var'] and cyc % 4 == 2) else 0.84
+                            note(side, qs, 0.32, ROOT, cv_m, expr={'pm': 0.85})
                 if kind == 'seven':                                 # 4:3 tritone vs open fifth djent across 5-step cycles
                     low, dyad = (ROOT + SIXTH - 12, (ROOT + SIXTH - 12, ROOT + SEVENTH)) if pos < 3 else (ROOT, (ROOT, ROOT + 7))
                     for side in ('left', 'right'):
@@ -349,7 +379,7 @@ def build():
                                 note(side, q + 0.375, 0.24, low, 0.82, expr={'pm': 0.88})
                 # ---- bass in 3:2 speed (except in 'two', where triple's bass sings the 3rd canon voice!)
                 if kind in ('riff', 'mirror', 'six', 'five') and ON['low']:
-                    p_b = (ROOT + r_c - 12) if pos == 0 else (ROOT + r_c if pos == 3 else ROOT - 12)
+                    p_b = (ROOT + r_c if (ON['riff_var'] and cyc % 2 == 1) else ROOT + r_c - 12) if pos == 0 else (ROOT + r_c if pos == 3 else ROOT - 12)
                     note('bass', q, 0.58, p_b, 0.92 if pos == 0 else 0.85)
                 if kind == 'seven':
                     note('bass', q, 0.58, ROOT + SIXTH - 24 if pos < 3 else ROOT - 12, 0.92 if pos in (0, 3) else 0.84)
@@ -372,6 +402,8 @@ def build():
                     if pos in (1, 3):
                         note('snare', q, 0.25, 's', 0.95)
                     note('metal', q, 0.55, 'rd', 0.68 if pos == 0 else 0.58)
+                    if ON['mirror_lift'] and pos == 4 and cyc % 2 == 1:
+                        note('metal', q, 0.35, 'oh', 0.40)
                 elif kind == 'seven':
                     if pos in (0, 2, 3):
                         note('kick', q, 0.25, 'k', 0.95)
@@ -390,6 +422,8 @@ def build():
                         note('metal', q, 0.35, 'oh', 0.36)
                     if ON['canon_turn'] and pos == 0 and cyc % 4 == 3 and kind in ('riff', 'six', 'five'):
                         note('metal', q, 1.5, 'x', 0.56)
+                    if ON['riff_var'] and pos == 3 and cyc % 4 == 3 and kind in ('riff', 'six', 'five'):
+                        note('snare', q, 0.2, 's', 0.48)
         for b in range(bars):
             at, r, last = s0 + b * BEATS, slow(b, MIRROR if kind == 'mirror' else HOOK), b == bars - 1
             near = ON['near'] and kind == 'five' and b >= ALONE and (b < bars - LAST or not ON['mirror'])   # the bars where the round is at three sixteenths
@@ -427,6 +461,10 @@ def build():
                 if not (ON['cut788'] and b < 4):                    # cut788: guitars rest bars 1-4 so the three-voice canon enters clear
                     for side in ('left', 'right'):
                         note(side, at, 0.9 if ON['triple'] else 4.7, ','.join(name(x) for x in chord(r)), 0.92)
+                        if ON['two_swells'] and ON['triple'] and b % 4 != 0:
+                            ans = (2.25,) if b % 4 == 1 else (1.5, 3.75) if b % 4 == 2 else (2.25, 3.75)
+                            for qa in ans:
+                                note(side, at + qa, 0.62, ','.join(name(x) for x in chord(r)), 0.84, expr={'pm': 0.48})
                 if not ON['triple']:
                     note('bass', at, 2.3, ROOT + r - (12 if b % 4 == 0 or ON['low'] else 0), 0.9)
                     note('bass', at + 3, 1.6, ROOT + r, 0.8)
@@ -544,8 +582,9 @@ def build():
             if kind == 'tempo' and b >= CYCLE and not ON['deep']:
                 for k in range(BEATS):
                     note('metal', at + k, 0.25, 'h', 0.35)
-            if (last and kind in ('bar', 'riff', 'two', 'six', 'seven', 'mirror')) or (ON['canon_turn'] and b == 7 and kind in ('riff', 'two', 'six', 'seven', 'five')):
-                for t, piece in ((3.5, 't1'), (4, 't2'), (4.5, 'ft')):
+            if (last and kind in ('bar', 'riff', 'two', 'six', 'seven', 'mirror')) or (ON['canon_turn'] and b == 7 and kind in ('riff', 'two', 'six', 'seven', 'five')) or (ON['tom_grid'] and b == 15 and kind in ('two', 'five')):
+                tfill = ((3.0, 't1'), (3.75, 't2'), (4.5, 'ft')) if (ON['tom_grid'] and not last) else ((3.5, 't1'), (4, 't2'), (4.5, 'ft'))
+                for t, piece in tfill:
                     note('toms', at + t, 0.3, piece, 0.85)
         bar0 += bars
     return T
@@ -588,11 +627,11 @@ def song():
              'clean': 'm8-clean', 'clean2': 'rhodes' if ON['colour'] else 'm8-clean', 'flute': 'mellotron-flute', 'lead': f'lead-tape{lverb}', 'lead2': f'lead-tape{lverb}' + (DRY_FX if ON['dry'] else '')}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.45, 'clean2': 0.45, 'flute': 0.3, 'lead': -0.35, 'lead2': 0.35}
     return {
-        'about': "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v1: the shape standing." if not any(ON.values()) else ("Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v10." if ON['sub3'] and ON['sub4'] and ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v9." if ON['sub4'] and ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v8." if ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v7." if ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; upside down (the five are their own mirror image); and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again, and the tune with its mirror. a4 442.49 Hz. v2."),
+        'about': "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v1: the shape standing." if not any(ON.values()) else ("Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v11." if ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v10." if ON['sub3'] and ON['sub4'] and ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v9." if ON['sub4'] and ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v8." if ON['sub_warm'] and ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic (D# F# G# A# C#): five cannot disagree at any distance or any speed. The album's hook is sung against itself at the bar, two beats, three to two to one, upside down, and three sixteenths, while the heavy band locks into a 4:3 speed canon (3-sixteenth steps, four cycles across three bars of five). A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v7." if ON['room'] else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; upside down (the five are their own mirror image); and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again, and the tune with its mirror. a4 442.49 Hz. v2."),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * BEATS}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ((['peak cutoff=9000 q=0.7 gain=2.2dB', 'lp cutoff=11800 q=0.8'] if ON['sub3'] else ['lp cutoff=12000 q=0.8']) if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS and not (ON['colour'] and k == 'clean2') else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['third'] and k == 'bass' else {'gain': {'value': (RHODES_GAIN10 if ON['sub3'] else RHODES_GAIN) if ON['colour'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': voice3_lane()} if ON['voice3'] and ON['clear'] and k == 'clean2' else {'gain': (RHODES_GAIN10 if ON['sub3'] else RHODES_GAIN) if ON['colour'] and k == 'clean2' else DRY_GAIN if ON['dry'] and k == 'lead2' else ((((WARM_GAIN10[k] if ON['sub3'] else WARM_GAIN9[k]) if ON['sub4'] else WARM_GAIN8[k]) if ON['bal_clean'] else WARM_GAIN7[k]) if ON['basshp'] else WARM_GAIN[k]) if ON['warm'] and k in WARM_GAIN else GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': ((WARM_FX10 if ON['sub3'] else WARM_FX9) if ON['sub4'] else WARM_FX7) if ON['basshp'] else WARM_FX} if ON['warm'] and k in ('clean', 'flute') else {'fx': RHODES_EQ10} if ON['sub3'] and ON['colour'] and k == 'clean2' else {'fx': ((BASS_EQ10 if ON['sub3'] else BASS_EQ9) if ON['sub4'] else BASS_EQ8) if ON['sub_warm'] else BASS_EQ} if ON['basshp'] and k == 'bass' else {'fx': ((LEAD_EQ10 if ON['sub3'] else LEAD_EQ9) if ON['sub4'] else LEAD_EQ8) if ON['sub_warm'] else LEAD_EQ7} if ON['basshp'] and k == 'lead' else {'fx': LEAD2_EQ10 if ON['sub3'] else LEAD2_EQ9} if ON['sub4'] and k == 'lead2' else {'fx': KICK_EQ10 if ON['sub3'] else KICK_EQ9} if ON['sub4'] and k == 'kick' else {'fx': GTR_EQ10 if ON['sub3'] else GTR_EQ9} if ON['sub4'] and k in ('left', 'right') else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS and not (ON['colour'] and k == 'clean2') else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['third'] and k == 'bass' else {'gain': {'value': ((RHODES_GAIN11 if ON['sub2'] else RHODES_GAIN10) if ON['sub3'] else RHODES_GAIN) if ON['colour'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': voice3_lane()} if ON['voice3'] and ON['clear'] and k == 'clean2' else {'gain': ((RHODES_GAIN11 if ON['sub2'] else RHODES_GAIN10) if ON['sub3'] else RHODES_GAIN) if ON['colour'] and k == 'clean2' else DRY_GAIN if ON['dry'] and k == 'lead2' else (((((WARM_GAIN11[k] if ON['sub2'] else WARM_GAIN10[k]) if ON['sub3'] else WARM_GAIN9[k]) if ON['sub4'] else WARM_GAIN8[k]) if ON['bal_clean'] else WARM_GAIN7[k]) if ON['basshp'] else WARM_GAIN[k]) if ON['warm'] and k in WARM_GAIN else GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': (((WARM_FX11 if ON['sub2'] else WARM_FX10) if ON['sub3'] else WARM_FX9) if ON['sub4'] else WARM_FX7) if ON['basshp'] else WARM_FX} if ON['warm'] and k in ('clean', 'flute') else {'fx': RHODES_EQ11 if ON['sub2'] else RHODES_EQ10} if ON['sub3'] and ON['colour'] and k == 'clean2' else {'fx': (((BASS_EQ11 if ON['sub2'] else BASS_EQ10) if ON['sub3'] else BASS_EQ9) if ON['sub4'] else BASS_EQ8) if ON['sub_warm'] else BASS_EQ} if ON['basshp'] and k == 'bass' else {'fx': (((LEAD_EQ11 if ON['sub2'] else LEAD_EQ10) if ON['sub3'] else LEAD_EQ9) if ON['sub4'] else LEAD_EQ8) if ON['sub_warm'] else LEAD_EQ7} if ON['basshp'] and k == 'lead' else {'fx': (LEAD2_EQ11 if ON['sub2'] else LEAD2_EQ10) if ON['sub3'] else LEAD2_EQ9} if ON['sub4'] and k == 'lead2' else {'fx': (KICK_EQ11 if ON['sub2'] else KICK_EQ10) if ON['sub3'] else KICK_EQ9} if ON['sub4'] and k == 'kick' else {'fx': (GTR_EQ11 if ON['sub2'] else GTR_EQ10) if ON['sub3'] else GTR_EQ9} if ON['sub4'] and k in ('left', 'right') else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
