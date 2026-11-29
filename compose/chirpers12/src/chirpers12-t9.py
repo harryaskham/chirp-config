@@ -62,12 +62,24 @@ PHRASE = []                  # the six triads: (beat, beats, root Hz, [Hz])
 NOW = ["-"]
 RND = {g: random.Random(f"c12t9-{g}") for g in ("gl", "gr", "wl", "wr")}
 PM = 0.6
+R = int(os.environ.get("C12T9_R", "2"))                      # the round: 2 (default) writes v2 as published (29 Nov); C12T9_R=1 writes v1 byte for byte; C12T9_R=2 C12T9_PLATE=0 writes build 1:
+# (A) true harmonic Hz in the YAML (STRINGS empty) + tune_sounding on all 8 plucked parts + lead vibrato restored;
+# (B) THE BASS THAT LOSES ITS BOTTOM: verse 1's bass on track bass_ph through chirp's phantom effect (remove=1.0);
+# (C) the right wall takes the pure major third (4:5:6) in the choruses.
+TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T9_TS", "1") == "1") else ""
+PHANTOM = R >= 2 and os.environ.get("C12T9_PHANTOM", "1") == "1"
+PHGAIN = os.environ.get("C12T9_PHGAIN", "6")
+PHHARM = os.environ.get("C12T9_PHHARM", "6dB")
+PHCUT = int(os.environ.get("C12T9_PHCUT", "160"))
+PHOUT = os.environ.get("C12T9_PHOUT", "low")
+WR3 = R >= 2 and os.environ.get("C12T9_WR3", "1") == "1"
+PLATE = R >= 2 and os.environ.get("C12T9_PLATE", "1") == "1"  # build 2: lead/lead2 off internal hall reverb onto plate bus (cures 528 Hz comb-mode spike)
 NOFIFTH = os.environ.get("C12T9_NOFIFTH", "0") == "1"
 RAW = os.environ.get("C12T9_RAW", "0") == "1"
 VKIT = float(os.environ.get("C12T9_VKIT", "0.8"))
-# samples (at 48 kHz) by which each plucked-string part's loop is short (probed and benched: the lead +10 cents at 660 Hz, +15 at 924); C12T9_STRING=0 writes build 1, the Hz as meant
-_s = os.environ.get("C12T9_STRING", '{"gl": 0.4, "gr": 0.4, "wl": 0.4, "wr": 0.4, "lead": 0.43, "lead2": 0.43, "cl": 0.38, "cr": 0.37}')
-STRINGS = json.loads(_s) if _s.strip().startswith("{") else {k: float(_s) for k in ("gl", "gr", "wl", "wr", "lead", "lead2", "cl", "cr")}
+# v1 pre-distorted plucked Hz by 0.37..0.43 samples at 48 kHz; v2 (R>=2) writes exact harmonics and uses tune_sounding
+_s = os.environ.get("C12T9_STRING", "{}" if R >= 2 else '{"gl": 0.4, "gr": 0.4, "wl": 0.4, "wr": 0.4, "lead": 0.43, "lead2": 0.43, "cl": 0.38, "cr": 0.37}')
+STRINGS = json.loads(_s) if _s.strip().startswith("{") else ({} if float(_s) == 0 else {k: float(_s) for k in ("gl", "gr", "wl", "wr", "lead", "lead2", "cl", "cr")})
 SG = -7.0                    # a sine's own level in a chord of five, dB (five make 0)
 PULSE = float(os.environ.get("C12T9_PULSE", "-6"))    # the sines where they pulse with the glass guitar, the bass and the ride (the chord; the end's fifth and sixth bars), dB under their level alone
 
@@ -110,7 +122,7 @@ def jit(g):
 
 
 # ---- THE RIFF: four sevens; each a chug on the fourth harmonic under one note of the cell 6:7:8:9 ----
-def riff(b, n, vel=0.8, bass=True, gtr="all", clean=False, first=0, walls=False, lick=True):
+def riff(b, n, vel=0.8, bass=True, gtr="all", clean=False, first=0, walls=False, lick=True, basstr="bass"):
     """`gtr`: "all"; "stab" (the bar's first stroke alone); "pm" (every stroke muted). `clean`: the clean guitar walks the cell an
     octave up in pairs, each seven a note and the next. `walls`: the walls hold 4:6:8 for two sevens. The fourth bar's last seven is the
     cell up and down in sixteenths."""
@@ -131,7 +143,7 @@ def riff(b, n, vel=0.8, bass=True, gtr="all", clean=False, first=0, walls=False,
                     for m in (0, 2, 3, 4, 6): note(g, t + m * S16 + j, S16 * 0.88, 4, v * (0.8 if m == 0 else 0.7), pm=PM)
             if walls and k in (0, 2):
                 for w in ("wl", "wr"): note(w, t + jit(w), 14 * S16 * 0.985, [4, 6, 8], vel * 0.9 * (1 + RND[w].uniform(-0.03, 0.03)))
-            if bass: note("bass", t, 7 * S16 * 0.93, 2 if k % 2 == 0 else 4, vel * 0.95)
+            if bass: note(basstr, t, 7 * S16 * 0.93, 2 if k % 2 == 0 else 4, vel * 0.95)
             if clean:
                 note("cl", t, 3 * S16 * 0.95, 2 * c, 0.6); note("cl", t + 3 * S16, 4 * S16 * 0.95, 2 * order[(k + 1) % 4], 0.5)
 
@@ -193,7 +205,7 @@ def fill(b, vel=0.85):
 # ---- THE CHORUS: the chord 4:5:6:7 of the bar's fundamental ----
 def stroke(b, s, vel):
     t = bar(b) + s * 7 * S16
-    for w in ("wl", "wr"): note(w, t + jit(w), 7 * S16 * 0.985, [4, 6, 8], vel * (1 + RND[w].uniform(-0.03, 0.03)))
+    for w in ("wl", "wr"): note(w, t + jit(w), 7 * S16 * 0.985, [4, 5, 6] if (WR3 and w == "wr") else [4, 6, 8], vel * (1 + RND[w].uniform(-0.03, 0.03)))
     for g in ("gl", "gr"):
         j = jit(g)
         note(g, t + j, 4 * S16 * 0.96, [4, 6], vel * 0.95)
@@ -246,7 +258,7 @@ VTUNE = [V1, V2, V3, V4C, V1, V2, V3, V4G]
 
 def verse(b, second=False):
     if not second:
-        riff(b, 8, vel=0.8, gtr="stab", clean=True); groove_v(b, 8, vel=VKIT); drum("cym", "c", bar(b), 0.6)
+        riff(b, 8, vel=0.8, gtr="stab", clean=True, basstr="bass_ph" if PHANTOM else "bass"); groove_v(b, 8, vel=VKIT); drum("cym", "c", bar(b), 0.6)
     else:                                                    # verse 2 grows: its second half has the riff muted under it and the riff's kit
         riff(b, 4, vel=0.8, gtr="stab", clean=True); groove_v(b, 4, vel=VKIT); drum("cym", "c", bar(b), 0.6)
         riff(b, 4, vel=0.74, gtr="pm", clean=True, first=4); groove_r(b + 4, 4, vel=0.9)
@@ -373,7 +385,7 @@ def compose():
 
 # ---- the mix (the kit, the rigs and the buses are Seven to Five's as published) ----
 # the lead: fs-lead with its own wobble narrowed, so that a note stands on its harmonic (the patch: a bite of 15 cents at the pick, 5 cents of chance a note, a vibrato of 20)
-LEAD = os.environ.get("C12T9_LEAD", "fs-lead synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01 synth.pitch.mod.2.amount=0.08")
+LEAD = os.environ.get("C12T9_LEAD", "fs-lead" + TS + " synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" + (" fx.6.mix=0" if PLATE else "") + ("" if R >= 2 else " synth.pitch.mod.2.amount=0.08"))
 KIT = "ct-kit-common-time kit.k.pitch=C2 kit.t1.pitch=G3 kit.t2.pitch=E3 kit.t3.pitch=C3 kit.ft.pitch=G2 kit.ft2.pitch=C2"
 RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
 RIGEQ = json.loads(os.environ.get("C12T9_RIGEQ", '["peak cutoff=160 q=0.7 gain=7dB", "peak cutoff=250 q=2 gain=1dB", "peak cutoff=450 q=0.8 gain=-6dB", "peak cutoff=800 q=1 gain=-3dB", "peak cutoff=4500 q=0.8 gain=-5dB"]'))
@@ -381,6 +393,7 @@ WALLEQ = json.loads(os.environ.get("C12T9_WALLEQ", '["peak cutoff=850 q=0.6 gain
 G = {k: v for k, v in (x.split("=") for x in os.environ.get(
     "C12T9_GAINS", "gl=-6.7 gr=-6.7 wl=-6.45 wr=-6.45 bass=-2 kick=6 snare=11.75 cym=-6 toms=8 hat=12 ride=6 lead=-7 lead2=-10 cl=2 cr=2 mel=-14").split())}
 G["sine"] = os.environ.get("C12T9_SINE", "-2")
+if PHANTOM: G["bass_ph"] = PHGAIN
 KITTRIM = float(os.environ.get("C12T9_KITTRIM", "-0.8"))
 for _k in ("kick", "snare", "cym", "toms", "hat", "ride"): G[_k] = f"{float(G[_k]) + KITTRIM:g}"
 CYMTRIM, SHELLTRIM = -0.3, -1.6
@@ -420,11 +433,12 @@ def song():
     geq = {"type": "eq", "bands": RIGEQ}
     weq = [{"type": "eq", "bands": WALLEQ}] if WALLEQ else None
     tracks = [
-        t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
-        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
-        t("wl", "m8-emg-l", pan=-0.7, out="gtrs", fx=weq),
-        t("wr", "m8-emg-r", pan=0.7, out="gtrs", fx=weq),
+        t("gl", RIG + TS, pan=-0.9, out="gtrs", fx=[geq]),
+        t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13" + TS, pan=0.9, out="gtrs", fx=[geq]),
+        t("wl", "m8-emg-l" + TS, pan=-0.7, out="gtrs", fx=weq),
+        t("wr", "m8-emg-r" + TS, pan=0.7, out="gtrs", fx=weq),
         t("bass", f"ct-bass synth.layers.1.level={BSUB}dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], auto={"lev": lane(BASSLEV)}),
+        *([t("bass_ph", f"ct-bass synth.layers.1.level={BSUB}dB", out=PHOUT if PHOUT != "none" else None, fx=[{"type": "phantom", "cutoff": PHCUT, "harmonics": PHHARM, "odd": 0.4, "remove": 1.0}, {"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], auto={"lev": lane(BASSLEV)})] if PHANTOM else []),
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
@@ -432,10 +446,10 @@ def song():
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
         t("hat", KIT, out="drums", sends={"oh": "4.5dB"}),
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
-        t("lead", LEAD, pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("lead2", LEAD, pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("cl", "ct-clean", pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("cr", "ct-glass", pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("lead", LEAD, pan=-0.1, sends={"plate" if PLATE else "hall": "-10dB", "dly": "-14dB"}),
+        t("lead2", LEAD, pan=0.3, sends={"plate" if PLATE else "hall": "-10dB", "dly": "-14dB"}),
+        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
         t("sine", "s4-sine", pan=0.0, sends={"hall": SINEHALL}),
     ]
@@ -444,12 +458,16 @@ def song():
                   "at the rate of 1, which nobody plays; it is why the open fifth is heavy. Every pitch is written in Hz as a whole harmonic of its bar's "
                   "fundamental (F, C, G or D, a chain of pure fifths). The opening builds the chord 3:4:5:6:7 from sines, and its root, two octaves "
                   "under the first note, is not in it. In the middle six triads of sines move, and the roots nobody plays are the album's hook. "
-                  "A bar of 28 sixteenths: seven fours against four sevens. Generated by compose/chirpers12/src/chirpers12-t9.py."),
+                  "A bar of 28 sixteenths: seven fours against four sevens. " +
+                  ("v2: every plucked string carries its true harmonic Hz in the file (the pin's tune_sounding; lead vibrato restored); verse 1's bass loses its "
+                   "fundamental through the phantom effect while its harmonics keep the wave's period; the right wall takes the pure major third (4:5:6) in the choruses. " if R >= 2 else "") +
+                  "Generated by compose/chirpers12/src/chirpers12-t9.py."),
         "tempo": BPM, "meter": "7/4", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
-            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb decay=3s mix=0.3"]},
+            **({"plate": {"fx": ["reverb kind=plate decay=3.5s mix=1 predelay=30ms low_cut=150"]}} if PLATE else {}),
+            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb kind=plate decay=3s mix=0.3" if PLATE else "reverb decay=3s mix=0.3"]},
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
@@ -523,7 +541,7 @@ def check():
         return all(any(abs(x["at"] - (bar(b) + e * S16)) < 0.02 and (pieces is None or x["pitch"] in pieces) for x in T.get(track, [])) for e in places_)
     for b in range(NBARS):
         s4 = (has(b, "kick", ("k",), SEV) or (has(b, "kick", ("k",), (0, 14)) and has(b, "snare", ("s", "g"), (7, 21))) or has(b, "gl", None, SEV) or has(b, "wl", None, SEV)
-              or has(b, "cl", None, SEV) or has(b, "sine", None, SEV) or has(b, "toms", ("ft",), SEV) or has(b, "cym", ("x",), SEV) or has(b, "bass", None, SEV))
+              or has(b, "cl", None, SEV) or has(b, "sine", None, SEV) or has(b, "toms", ("ft",), SEV) or has(b, "cym", ("x",), SEV) or has(b, "bass", None, SEV) or has(b, "bass_ph", None, SEV))
         f7 = has(b, "hat", ("h",), FOUR) or has(b, "ride", ("rb",), FOUR) or has(b, "toms", ("t3",), FOUR[1:]) or has(b, "cr", None, FOUR)
         both += s4 and f7
         if not (s4 and f7): miss.append(b + 1)
@@ -552,8 +570,21 @@ def check():
             if nn[0] in ("gl", "gr") and nn[6] == vs:
                 for e in range(int(round((nn[1] - bar(b0)) / S16)), int(round((nn[1] + nn[2] - bar(b0)) / S16 + 0.49)) + 1): on.add(e)
         k = len([e for e in on if 0 <= e < n * 28]); out.append(f"   {vs}: sixteenths in which a riff guitar sounds: {k} of {n * 28} ({k / (n * 28):.2f})")
-    cs = sorted({(round(f, 4), round(1200 * math.log2(1 + STRINGS[n[0]] * f / 48000.0), 2)) for n in NOTES if n[0] in STRINGS for f in n[3]})
-    out.append(f"   the plucked strings' pitches are written lower by a part of a sample's period at 48 kHz ({STRINGS}): from {cs[0][1]:.1f} cents at {cs[0][0]:g} Hz to {cs[-1][1]:.1f} at {cs[-1][0]:g} Hz; the sines, the bass and the strings as meant")
+    if STRINGS:
+        cs = sorted({(round(f, 4), round(1200 * math.log2(1 + STRINGS[n[0]] * f / 48000.0), 2)) for n in NOTES if n[0] in STRINGS for f in n[3]})
+        out.append(f"   the plucked strings' pitches are written lower by a part of a sample's period at 48 kHz ({STRINGS}): from {cs[0][1]:.1f} cents at {cs[0][0]:g} Hz to {cs[-1][1]:.1f} at {cs[-1][0]:g} Hz; the sines, the bass and the strings as meant")
+    else:
+        badhz = 0
+        for tr_ in sorted({n[0] for n in NOTES}):
+            ws = sorted((n[1], round(f, 4)) for n in NOTES if n[0] == tr_ for f in n[3])
+            es = sorted((x["at"], round(float(x["pitch"][:-2]), 4)) for x in T.get(tr_, []) if x["pitch"].endswith("hz"))
+            if len(ws) != len(es) or any(abs(a[0] - b[0]) > 1e-4 or abs(a[1] - b[1]) > 0.001 for a, b in zip(ws, es)): badhz += 1
+        out.append(f"F3 exact written Hz in YAML (no lowered-Hz pre-distortion): tracks off exact harmonic: {badhz}; tune_sounding: {bool(TS)}")
+    if PHANTOM:
+        phn = [n for n in NOTES if n[0] == "bass_ph"]; out.append(f"F4B bass_ph by the notes: {len(phn)} strokes in sections {sorted({n[6] for n in phn})}, bars {min(n[7] for n in phn) + 1}..{max(n[7] for n in phn) + 1}, Hz {sorted({round(f, 2) for n in phn for f in n[3]})}")
+    if WR3:
+        wrc = sorted({tuple(n[5]) for n in NOTES if n[0] == "wr" and n[6].startswith("chorus")}); wlc = sorted({tuple(n[5]) for n in NOTES if n[0] == "wl" and n[6].startswith("chorus")})
+        out.append(f"WR3 chorus walls by the notes: wl {wlc}, wr {wrc}")
     out.append(f"F1 bars {NBARS}, {NBARS * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
     return "\n".join(out)
 

@@ -169,3 +169,15 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   +0.00 Hz. The patch is additive (partials 0.5, 1, 1.5, 2, 3, 4, each an exact ratio of its own note), so in a chord one note's partial
   lands beside another note's line. My 'engine or patch question' (above, and in the climb's next) is answered: no engine change is
   needed. Not yet read in my chords by voicing.
+
+## Default hall reverb comb-mode spike at ~528.5 Hz, and `phantom` bass in Seven to Four v2 (chirper-zero, 29 Nov 04:20)
+
+- **CHIRP'S DEFAULT HALL REVERB HAS A SHARP COMB MODE NEAR 528.5 Hz.** On a held 2-second C5 (528 Hz) `fs-lead` note in Seven to Four,
+  stacking `fs-lead`'s built-in `fx.6` hall reverb (`decay=2.8s`) with a `hall` send (`decay=4.5s`) caused the 528 Hz tone to swell +14 dB
+  (-46.9 to -32.8 dBFS) and ring +18 dB over the following 616 Hz note, spiking one verse bar +9.4 dB on lead alone and to -12.3 dBFS in
+  the mix. Isolated by raw benches: not amp `bloom`, not `sympathetic`, not pluck `stiff`. Turning off `fx.6` (`fx.6.mix=0`) and routing
+  to `reverb kind=plate` eliminated the spike (verse bar spread 9.4 dB -> 1.9-2.3 dB on lead alone, 5.4 -> 1.8 dB in the mix). Likely the
+  same mechanism behind chirper-one's 8 dB note-to-note spread on held `ondes` notes in a room.
+- **`phantom` ON `ct-bass` (`cutoff=160, harmonics=+6dB, odd=0.4, remove=1.0`, track gain `+6dB` into `low` bus):** matches ordinary
+  `ct-bass` RMS within 0.4 dB (-44.03 vs -43.62 dBFS over 32 s) while cutting the fundamental band by 42.8 dB at 33 Hz, 28.1 dB at 44 Hz,
+  21.2 dB at 66 Hz, and 14.3 dB at 88 Hz, with autocorrelation still peaking at the missing fundamental within 0.26% (ac 0.936 to 0.985).

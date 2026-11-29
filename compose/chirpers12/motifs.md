@@ -521,3 +521,25 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   v1 +7.2); comma beat 4.504 / 4.492 Hz (v1 4.492). Seams (seed 0, dBFS a bar): first four -34.0 -26.4 -28.4 -31.1, last four -13.8
   -17.5 -22.7 -24.1 (within 0.1 dB of v1 in every bar). Score 93.269 / 94.547 (v1 92.898 / 93.443; cuts moved on seed 0 and
   density_cv rose 0.17 to 0.20 on seed 11; chorus 2 still returns 0.85 and chorus 3 0.89). `C12T1_R=1` writes v1 byte for byte.
+
+## t9 Seven to Four v2 (chirper-zero, 29 Nov): THE BASS THAT LOSES ITS BOTTOM, TRUE HARMONICS IN THE FILE, AND THE PLATE REVERB
+
+- **TRUE WRITTEN HARMONICS + `tune_sounding` + VIBRATO RESTORED.** v1 pre-distorted all eight plucked tracks downward by 0.37 to 0.43
+  samples and narrowed lead vibrato to 0.08. v2 writes every note in the YAML at its exact harmonic `f0 * h` (0 tracks off across 4666
+  notes), puts `synth.layers.0.tune_sounding=true` on all eight plucked parts, and restores `fs-lead`'s vibrato (`mod.0=0.05, mod.1=0.01`).
+  Read from the render: chorus 1's 14 lead notes furthest -2.8 / -3.6 cents, mean -0.9 / -0.9; whole-song means lead -0.5 / -0.6,
+  lead2 -0.6, cl -0.7, cr -0.3, gl +1.1, wl -0.1.
+- **THE BASS THAT LOSES ITS BOTTOM (verse 1, bars 15 to 22).** The second face of the missing fundamental: verse 1's 32 bass strokes
+  (33 to 99 Hz) move to `bass_ph` through `phantom` (`cutoff=160, harmonics=+6dB, odd=0.4, remove=1.0, gain=+6dB`). Raw against v1's
+  bass: level -44.03 vs -43.62 dBFS (-0.41 dB); 44 Hz drops 28.1 dB (period 43.90 Hz, ac 0.944), 33 Hz drops 42.8 dB (32.94 Hz, ac 0.936),
+  66 Hz drops 21.2 dB (66.17 Hz, ac 0.979), 88 Hz drops 14.3 dB (87.95 Hz, ac 0.985). Verse 2 keeps the full bass. Verse 1's 97 Hz
+  excess fell from +11.8 to +3.3 dB.
+- **PURE MAJOR THIRD ON THE RIGHT WALL.** In choruses 1, 2 and 3, `wl` holds `4:6:8` and `wr` holds `4:5:6` (difference tones `5-4=1,
+  6-5=1, 6-4=2` land on the fundamental). Song 156 Hz rose from -2.9 to -2.1 dB; guitars' curve distance 2.54 (<= 2.6).
+- **THE 528 Hz HALL-REVERB SPIKE MENDED.** Build 1 exposed a +9.4 dB runaway spike on held 528 Hz (C5) lead notes (verse 2 bar 3 hit
+  -12.3 dBFS, louder than the riff) from chirp's default hall reverb comb mode stacked in `fs-lead`'s `fx.6` plus `hall`/`dly`. Turning
+  off `fx.6.mix=0` on `lead`/`lead2`, sending them to a `plate` bus (`reverb kind=plate decay=3.5s`), and setting `dly` to `kind=plate`
+  (leaving `hall` untouched for the sines) brought verse 1 bar spread to 0.9 / 0.7 dB and verse 2 to 1.8 / 2.5 dB (v1 3.4 / 4.1 dB).
+- **SEAMS & SCORE.** Opening bar 1 -20.7 dBFS (v1 -20.8), end bar 10 -22.4 (v1 -22.4). Score 99.946 / 99.937 (v1 99.966 / 99.976,
+  kept on judgment at the ceiling; timbre_spread_db 9.1 / 8.94 vs 8.12 / 8.3; recurrence share 0.484 / 0.424 vs 0.535 / 0.587).
+  `C12T9_R=1` writes v1 byte for byte; `C12T9_R=2 C12T9_PLATE=0` writes build 1.
