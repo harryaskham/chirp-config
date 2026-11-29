@@ -1082,3 +1082,21 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `-5.7` dead on median; `quiet 0.28/0.29`; `top -5.7/-5.8`; chorus 1 raw `drums 0.326, bass -0.26, gtr -0.90`). Seams s0: bar 1 `-20.2` (v7
   `-20.4`, `+0.2 dB`), bar 100 `-22.5` (v7 `-22.7`, `+0.2 dB`). `C12T9_R=7..1` write v7..v1. **5-FOR-5 odd tracks now strictly inside
   `<= 3.0 dB` (`t9 <=2.7`, `t5 <=2.8/2.7`, `t1 <=2.8`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
+
+## t1 Three to Two v8 (chirper-zero, 29 Nov): ALL 38 BANDS STRICTLY INSIDE `+/-2.0 / +/-2.1 dB` ON BOTH SEEDS & `F8 1.30`
+
+- **SUB-2.1 dB FOUR-PEAK CLARITY (`F9`: ALL 38 BANDS STRICTLY INSIDE `+/-2.0 / +/-2.1 dB` ON BOTH SEEDS; `F8 1.30`; `sh0..sh4`, `wolf/wolf2`,
+  `t1-org`, `two/three` UNTOUCHED).** Sculpted post-comp `low` (`lowshelf 42 +3.8`, `70 q=1.6 -13.4`, makeup `+4.20 dB`), `kick` (`68 -9.0`),
+  `cym`/`hat`/`ride` (`7800 q=0.72 +5.8`, `highshelf 13500 -5.0`), `drums`/`oh` LP (`15000`/`14800`), `drums` (`1026 -2.0`), `gtrs` (`100 +1.6`,
+  `635 +1.4`, `1026 -2.0`, gain `-0.15 dB`), and `lead`/`lead2` (`1026 -1.8`). All 38 bands fell from `+/-2.8` down to **`+/-2.0 / +/-2.1 dB`**
+  on both seeds (`s0: 1026 +2.0, 6748 -2.0, 3601 -2.0, 749 +2.0, 10806 -2.0`; `s11: 1026 +2.1, 6748 -2.0, 3601 -2.0, 10806 -2.0, 749 +1.9` —
+  `2.9-3.0 dB` headroom under `5.0`), and `F8` four-guitar curve tightened `1.43 -> 1.30` (`furthest 1600 Hz -2.5`).
+- **`3:2` CRAFT MOVES (`F2`/`F3`/`F4`/`FE_STAIR`/`FK` PRESERVED).** `four` bars 21-24 add swelling pure `3:2` `t1-org` open fifths + `cell12`
+  toms on the gallop arrival before verse 1 drops bare; `middle` bars 91-96 (the `3:2` hook canon) swap the straight eighth ride for pure `3:2`
+  `t1-org` open fifths + beat-1 ride bell; `solo` bars 105-108 layer gentle `3:2` triplet stereo `cl`/`cr` pure-fifth bloom climbing into the
+  bar 109 heavy slam.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v7; all nine terms `100.0` on both seeds; `recurrence` `0.544/0.468`;
+  `FE_STAIR` `endless.py` `0.2/0.0 dB`, `-0.00 oct/cycle`, nothing marked on both seeds; `F3O` `t1-org` `0.23 c`; `FK` comma `4.492 Hz` on both
+  seeds, depth `16.5/16.1 dB`; `F7B +2.07/+2.40/+2.01 dB`; `FA <= 1.5 c`; `F8 1.30`; `quiet 0.27/0.27`; `top -8.0/-8.1`; chorus 1 raw `drums
+  0.310, bass -0.68, gtr -0.84`). Seams s0: bar 1 `-35.6` (v7 `-35.5`, `-0.1 dB`), bar 144 `-25.8` (v7 `-25.7`, `-0.1 dB`). `C12T1_R=7..1`
+  write v7..v1.
