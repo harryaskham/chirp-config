@@ -994,3 +994,23 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `FA <= 1.5 c`; `F8 1.53`; `quiet 0.25/0.26`; `top -6.7/-6.7`; chorus 1 raw `drums 0.322, bass -0.10, gtr -0.97`). Seams s0: bar 1 `-23.7`
   (v6 `-23.8`, `+0.1 dB`, 1.8 dB from `By Degrees v9` `-25.5`), bar 140 `-37.2` (v6 `-37.4`, `+0.2 dB`). `C12T5_R=7` writes v6; `R=6..4,2` write
   v5..v2. **All five odd tracks now sit inside `<= 3.6 dB` (`t1 <=2.8`, `t9 <=3.2`, `t5 <=3.4/3.3`, `t3 <=3.5`, `t7 <=3.6 dB`).**
+
+## t3 Five to Three v7 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-2.8/2.9 dB`, `F8 = 1.91` & `+250 c` DORIAN CLIMAX CRAFT (5-FOR-5 v7 SWEEP COMPLETE!)
+
+- **LOW-MID/PRESENCE CLARITY & GUITARS PRECISION (`F9`: ALL 38 BANDS STRICTLY INSIDE `+/-2.8/2.9 dB` ON BOTH SEEDS; `F8 = 1.91`!).** Sculpted
+  `gtrs` bus (`154 Hz q=1.8 +4.2`, `275 Hz q=1.1 -4.4`, narrow `540 Hz q=2.8 -2.2`, `640 Hz q=2.4 +4.5`, `750 Hz q=2.4 -1.6`, `1200 Hz -1.8`,
+  `2400 Hz +1.1`, gain `+0.85 dB`), post-compressor `low` (`Law 43`: `135 Hz q=0.85 +3.8`, `292 Hz q=1.5 -3.4`, `547 Hz q=2.2 -4.2`, makeup
+  `-2.25 dB`), `drums` (`547 Hz q=2.2 -5.8`, `750 Hz -1.8`, `1200 Hz -3.2`), `lead`/`lead2` (`550 Hz -3.8`), `mel` (`547 Hz -3.8`),
+  `cym`/`hat`/`ride` (`highshelf 7500 +4.8`, `peak 7800 +3.0`), leaving `f3-org` untouched (`pump1`/`pump2` `0.10 c` exact, `B major 4:5:6`
+  `+0.02/-0.01 c` exact). `156/114 Hz` lifted `-3.5/-3.1 -> -2.7/-2.6 dB`, `292/547/1200 Hz` fell `+3.5/+3.2/+3.0 -> +2.8-2.9/+2.7-2.8/+2.6 dB`,
+  `F8` tightened `2.29 -> 1.91`, and all 38 bands sit inside `+/-2.8/2.9 dB` on both seeds (`2.1-2.2 dB` headroom under `5.0`).
+- **5:3 DORIAN ARC & `+250 c` CLIMAX CRAFT.** `verse1` bars 17-20 deepen into a bare `-3.8 dB` breath under the clean+bass+lead Dorian hook
+  before slamming heavy at bar 21; `verse2` bars 53-56 layer pure `10:12:15` `f3-org` `F#m` triads + `toms53` surging into `chorus2` bar 57;
+  `end` bars 109-110 ignite the `+250 c` finale with pure `10:12:15` `f3-org` `F#m` at `cents=up` + `toms53` + two-voice Dorian fifth/sixth
+  fanfare on `lead`/`lead2` before crashing open and dropping 250 cents back home.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v6; all nine terms `100.0` on both seeds; `length_cv` `0.71/0.74` vs v6
+  `0.76/0.86`; `recurrence` `0.571/0.504`; `density_cv` `0.29/0.30`; `FP` bass pump `315.48/315.71 c`, `f3-org` `0.10 c`, `B major`
+  `+0.02/-0.01 c`; `F7B +1.73/+2.01/+2.12 dB`; `FA <= 0.9 c`; `F8 1.91`; `quiet 0.20/0.19`; `top -6.1/-6.1`; chorus 1 raw `drums 0.325,
+  bass +0.12, gtr -0.78`). Seams s0: bar 1 `-28.5` (v6 `-28.4`, `-0.1 dB`, `0.6 dB` from `Suspended v9` `-29.1` last 2b), bar 116 `-31.8`
+  (v6 `-31.8`, `0.0 dB` exact, `1.9 dB` from `By Degrees v9` `-29.9`). `C12T3_R=6` writes v6; `R=5..1` write v5..v1. **5-for-5 v7 odd-track
+  sweep complete: `t1 <=2.8`, `t3 <=2.8/2.9`, `t9 <=3.2`, `t5 <=3.4/3.3`, `t7 <=3.6 dB`.**
