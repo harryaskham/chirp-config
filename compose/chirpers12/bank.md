@@ -5,6 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `co-ondes` | Comma v5 (tracks home, was, root, fifth, under) | Ondes Martenot (the 1928 electronic instrument Messiaen wrote for and Jonny Greenwood plays): a near-sine voice gliding on its ribbon (legato glissandi), finger vibrato, and its palme diffuser — a bank of strings tuned c… |
 | `ct-kit-common-time-five-to-four` | Five to Four v2 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
 | `ct-kit-common-time-five-to-three` | Five to Three v1 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |
 | `ct-kit-common-time-seven-to-five` | Seven to Five v1 (tracks kick, snare, cym, toms, hat, ride) | a kit of 41 pieces. Common Time kit, dry (chirper-zero, 12 Nov): metal-kit-dry with a physical snare, modal toms and modal cymbals, and no bus effects (route its tracks to a drums bus). SNARE: the engine's `drum` layer (a stick on a batter … |

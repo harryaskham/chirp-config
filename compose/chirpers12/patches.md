@@ -43,17 +43,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `fx.2.cone` | 10 | 5 | `4` in 2, 4, 6, 8, 10; `5` in 2, 4, 6, 8, 10 |  |
 | `synth.layers.0.mute` | 10 | 5 | `expr.pm*0.6` in 2, 4, 6, 8, 10 | AGREED |
-| `fx.1.tight` | 8 | 4 | `150` in 4, 6, 8, 10 | AGREED |
+| `fx.1.tight` | 10 | 5 | `150` in 2, 4, 6, 8, 10 | AGREED |
 | `synth.layers.0.tune_sounding` | 2 | 1 | `true` in 2 |  |
 
-## `fs-lead`: 5 songs, 9 tracks; never as it comes
+## `fs-lead`: 5 songs, 10 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `synth.layers.0.tune_sounding` | 9 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
-| `synth.pitch.mod.0.amount` | 9 | 5 | `0.05` in 1, 3, 5, 7, 9 | AGREED |
-| `synth.pitch.mod.1.amount` | 9 | 5 | `0.01` in 1, 3, 5, 7, 9 | AGREED |
-| `fx.6.mix` | 2 | 1 | `0` in 9 |  |
+| `synth.layers.0.tune_sounding` | 10 | 5 | `true` in 1, 3, 5, 7, 9 | AGREED |
+| `synth.pitch.mod.0.amount` | 10 | 5 | `0.05` in 1, 3, 5, 7, 9 | AGREED |
+| `synth.pitch.mod.1.amount` | 10 | 5 | `0.01` in 1, 3, 5, 7, 9 | AGREED |
+| `fx.6.mix` | 4 | 2 | `0` in 3, 9 |  |
 
 ## `lead-tape`: 5 songs, 6 tracks; never as it comes
 
