@@ -615,3 +615,24 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `<= +2.14 / +2.00 dB` over neighbours (`lead2` `+1.53 dB`).
 - **SCORE & SEAMS.** **100.0 / 100.0** (v2 `94.444 / 93.682`; all nine terms `100.0` on both seeds). Seams: `cells` q1 `-28.3 dBFS`
   (v2 `-28.3`), `end` q4 `-29.6 dBFS` (v2 `-29.1`). `C12T3_R=2` writes v2; `C12T3_R=1` writes v1; `C12T3_LEADREV=0` writes build 1.
+
+## t5 Five to Four v4 (chirper-zero, 29 Nov): PURE-OCTAVE 4:5:6 ORGAN (ft-org), BALANCED SPECTRUM, EVENED SUNG HARMONICS, CATHEDRAL CHORUS 2 & BREATHING STAIR, COMB-FREE LEAD
+
+- **PURE-OCTAVE 4:5:6 ORGAN (`ft-org`, 0.3-CENT STAIR).** Solved v3's two-line mystery at `203.7 / 318.3 Hz`: `hammond-b3`'s `1.5`/`3` fifth
+  drawbars plus `chorus rate=0.9 Hz` created `0.82 Hz` sidebands above a reverb notch (`+4.4 / -3.3 cents`). Song-local `ft-org` (octave
+  partials `0.5, 1, 2, 4`, drive + Leslie horn tremolo, no chorus or internal reverb) on pure `4:5:6` Hz triads across choruses and the
+  stair brought all 12 stair roots within `0.3 cents` of written (mean step `386.32` vs `386.31`, last `-191.3` vs `-191.60`; third err
+  mean `+0.05`, fifth `+0.09` cents).
+- **SPECTRUM BALANCED & SUNG HARMONICS EVENED.** Lifted drums/cymbals above 7.5 kHz (`CYMSHELF +5.5`, `DRUMSHELF +5.5`, `oh high_cut 16k`,
+  `lp 16.5k`) and trimmed `550/750 Hz` on `gtrs`/`drums`/`lead`/`lead2` (`9237 Hz -7.1 -> -5.0 dB`, `7895 Hz -6.6 -> -5.3`, `547 Hz +6.8
+  -> +5.0`, `0` bands beyond `5.3 dB`, `spectrum 100.0 / 100.0`, guitars curve `2.28`, chorus 1 raw balance `drums 0.330, bass -0.31, gtr
+  -1.42`). Post-compressor EQ on `sl` narrowed the six sung harmonics from `2.50 dB` down to `1.05 dB` (`tune nobody plays` 24/24 on 9/10
+  readings).
+- **FORM CONTRAST & COMB-FREE LEAD ROOM (`leadrev`).** Replaced verbatim `riff2` with a 5:4 tom + rising bass (`G# -> A# -> B -> C`) +
+  mellotron bridge into verse 2's C; turned `chorus2` into a 6+2 cathedral duet (`ft-org` + `bass` + `toms54` + `ride` + `lead`/`lead2`,
+  walls swelling bars 71-72); gave `stair` laps 1-2 a `-6 dB` breath before lap 3 slams in (`recurrence` `0.758 / 0.787 -> 0.617 / 0.672`,
+  `quiet windows 0.27 / 0.27`). Build 2 switched `lead`/`lead2` to `fx.6.mix=0` + `room 1.8s` bus (`leadrev`), curing a `+5.86 dB` hall comb
+  spike on `lead2` `chorus3` bar 122 (`max_over` `+2.00 / +3.10 / +2.37 dB`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (v3 `94.672 / 92.783`; all nine terms `100.0` on both seeds). Seams s0: first four `-23.9 -23.5
+  -22.2 -22.3` (v3 `-23.5 -22.7 -21.8 -22.0`), last four `-18.1 -16.8 -27.8 -37.4` (v3 `-17.8 -16.5 -27.3 -37.6`). `C12T5_R=4` writes v3;
+  `R=2` writes v2; `LEADREV=0` writes build 1.
