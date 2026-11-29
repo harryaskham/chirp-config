@@ -783,3 +783,19 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `f3-org` pump `root_max 0.10 c`, `m3_err -0.07/+0.08 c`, common-tone `+0.08/-0.07 c`, B major `4:5:6` `+0.02/-0.01 c`; `F7B`
   `+2.14/+2.00/+2.22`; `FA` `<= 0.8 c`; `F8` `2.22`). Seams s0: bar 1 `-28.5` (v4 `-28.7`, `+0.2 dB`), bar 116 `-31.8` (v4 `-32.1`, `+0.3 dB`).
   `C12T3_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t7 Seven to Five v5 (chirper-zero, 29 Nov): 4+4 BREATHING `sf-org` LOCRIAN WEDGE SOLO ARCH, TWIN-LEAD BARS 79-80 & DISTINCT `7:5` `riff2` BRIDGE
+
+- **4+4 BREATHING `sf-org` LOCRIAN WEDGE `solo` ARCH (`bars 73-80`) & `7:5` `riff2` BRIDGE (`bars 37-40`).** Opened `solo` bars 1-4 in a
+  sparse `-7.8 dB` space where pure-octave `sf-org` climbs `A#3 -> lower E4` (exact stack-place Hz, `side='d'`) against sustained `bass`
+  descending `A#1 -> E1` on the five sevens + `toms75` + sparse ride/kick before slamming at bar 77 into the heavy distorted wedge + `cr`
+  tritone poles + Locrian twin-lead `lead2` harmony on bars 79-80 into `pivot3`. Replaced `riff2`'s verbatim `riff1` clone with a `7:5`
+  bridge (bars 37-38 bare `bass` + clean `cl` Locrian row + `cr` tritone poles + `toms75` -> bars 39-40 palm-muted `gl`/`gr` + full kit).
+- **`sf-org` BENCHED DIRECTLY (`sounds.md`).** Solo `sf-org` across all 20 seven-slots of `solo` bars 73-76 reads `A#3` `-0.32 c` -> lower
+  `E4` `+0.04 c` (pure 6-fifths-down Locrian tritone `588.63 c` vs `588.27 c`, err `+0.36 c`), and `chorus3` bar 86 `F3 -> C4` fifth step
+  `702.09 c` (`+0.14 c` from pure `3:2`). Dedicated `### sf-org` entry recorded in `compose/chirpers12/sounds.md`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v4; all nine terms `100.0` on both seeds; `17/17` sections, `length_cv`
+  **`0.51 / 0.53`** down from `0.68 / 0.68`; `recurrence` **`0.574 / 0.574`** down from `0.613 / 0.605`; `check()` `0` mode / `E` violations
+  across 4,887 pitched notes; `F7B +1.15/+1.35/+1.92`; `FA <= 1.0 c`; `F8` guitars curve **`1.99`**; `0` bands beyond `4.8 dB`; quiet
+  `0.18/0.23`; `top -7.8/-7.8`; chorus 1 raw `drums 0.329, bass -0.51, gtr -0.86`). Seams s0: bar 1 `-21.5` (v4 `-22.4`, `+0.9 dB`),
+  bar 100 `-22.6` (v4 `-23.5`, `+0.9 dB` — right beside Flight v7 `-22.0` opening!). `C12T7_R=6` writes v4; `R=5` writes v3; `R=4` writes v2; `R=3` writes v1.
