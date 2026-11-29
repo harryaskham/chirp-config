@@ -801,3 +801,18 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   across 4,887 pitched notes; `F7B +1.15/+1.35/+1.92`; `FA <= 1.0 c`; `F8` guitars curve **`1.99`**; `0` bands beyond `4.8 dB`; quiet
   `0.18/0.23`; `top -7.8/-7.8`; chorus 1 raw `drums 0.329, bass -0.51, gtr -0.86`). Seams s0: bar 1 `-21.5` (v4 `-22.4`, `+0.9 dB`),
   bar 100 `-22.6` (v4 `-23.5`, `+0.9 dB` — right beside Flight v7 `-22.0` opening!). `C12T7_R=6` writes v4; `R=5` writes v3; `R=4` writes v2; `R=3` writes v1.
+
+## t9 Seven to Four v5 (chirper-zero, 29 Nov): 4+4 BREATHING SEPTIMAL SOLO ARCH (PHANTOM BASS + `s4-org`), TWIN-LEAD `DD` & `7:4` PHANTOM-BASS `riff2` BRIDGE
+
+- **4+4 BREATHING SEPTIMAL `solo` ARCH (`bars 67-74`) & `7:4` PHANTOM-BASS `riff2` BRIDGE (`bars 31-34`).** Opened `solo` bars 1-4 (`CCFF`)
+  in a sparse `-5.8 dB` septimal space (`s4-org` `5:6:7:8` + phantom bass `bass_ph` losing its bottom fundamental again + `toms74` + sparse
+  ride/kick) before slamming bar 71 (`CCDD`) into full muted riff + walls + `s4-org` + `cr` harmonic ladder + pure-harmonic twin-lead `lead2`
+  harmony on bars 73-74 (`DD`, the first `D` in the song) launching into `chorus3` up a fifth on `G`. Replaced `riff2`'s verbatim `riff1` clone
+  with bars 31-32 bare `7:4` pocket (`bass_ph` + `glass()` `8:10:12:14:16:18:20` + clean `cl` + `toms74`) -> bars 33-34 palm-muted `gl`/`gr` + full kit.
+- **SPECTRUM & FLOORS (`0` BANDS BEYOND `4.8 dB`).** Surgical `396 Hz` trims on `s4-org` (`-3.2 dB`) and `bass_ph` (`-2.5 dB`) plus `low`
+  `250 Hz -2.4 dB` (leaving `gtrs` untouched at `F8 = 1.93`!) held all 38 bands inside `+/-4.8 dB` on both seeds (`400 Hz +4.8/+4.8`, `250 Hz +4.6/+4.3`).
+- **SCORE & SEAMS (COMPLETING 5-FOR-5 v5 SWEEP!).** **100.0 / 100.0** (kept on `100.0` tie with v4; all nine terms `100.0` on both seeds;
+  `recurrence 0.478/0.451`; `check()` `0` harmonic-law violations across 4,615 notes; `F2` missing-root opening & phrase `EVERY READING HOLDS`
+  both seeds; `F4` weight `+16.6 dB`; `F4S s4-org 0.03 c`; `F7B +2.79/+1.50/+1.48`; `FA <= 1.3 c`; `F8 1.93`; quiet `0.25/0.28`; `top -6.4/-6.5`;
+  chorus 1 raw `drums 0.325, bass -0.49, gtr -1.34`). Seams s0: bar 1 `-20.7` (v4 `-21.1`, `+0.4 dB`, 0.5 dB from Flight v7 `-21.2`!), bar 100
+  `-23.3` (v4 `-23.6`, `+0.3 dB`, 1.7 dB from Comma v7 `-21.6`!). `C12T9_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.

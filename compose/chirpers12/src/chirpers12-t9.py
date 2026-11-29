@@ -62,7 +62,7 @@ PHRASE = []                  # the six triads: (beat, beats, root Hz, [Hz])
 NOW = ["-"]
 RND = {g: random.Random(f"c12t9-{g}") for g in ("gl", "gr", "wl", "wr")}
 PM = 0.6
-R = int(os.environ.get("C12T9_R", "4"))                      # the round: 4 (default) writes v4 as published (29 Nov 08:43); C12T9_R=3 writes v3; C12T9_R=2 writes v2; C12T9_R=1 writes v1:
+R = int(os.environ.get("C12T9_R", "5"))                      # the round: 5 (default) writes v5 as published (29 Nov 10:44); C12T9_R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
 # (A) true harmonic Hz in the YAML (STRINGS empty) + tune_sounding on all 8 plucked parts + lead vibrato restored;
 # (B) THE BASS THAT LOSES ITS BOTTOM: verse 1's bass on track bass_ph through chirp's phantom effect (remove=1.0);
 # (C) the right wall takes the pure major third (4:5:6) in the choruses.
@@ -79,6 +79,7 @@ V3SPEC = R >= 3 and os.environ.get("C12T9_V3SPEC", "1") == "1"  # v3: 400 Hz cur
 V3CLIMAX = R >= 3 and os.environ.get("C12T9_V3CLIMAX", "1") == "1"  # v3: pure-harmonic 7:4 lead/lead2 call-and-response + toms74 in riff3 bars 5-8
 V4ORG = R >= 4 and os.environ.get("C12T9_V4ORG", "1") == "1"        # v4: pure-octave s4-org (partials 1/2/4) on exact upper septimal harmonics (5:6:7:8) in solo 5-8, chorus 3 & end 5-6
 V4C3 = R >= 4 and os.environ.get("C12T9_V4C3", "1") == "1"          # v4: soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8 + 400 Hz margin lift
+V5ARCH = R >= 5 and os.environ.get("C12T9_V5ARCH", "1") == "1"      # v5: 4+4 breathing septimal solo arch (phantom bass + s4-org) + twin-lead DD bars 73-74 + 7:4 riff2 bridge + 250 Hz trim
 NOFIFTH = os.environ.get("C12T9_NOFIFTH", "0") == "1"
 RAW = os.environ.get("C12T9_RAW", "0") == "1"
 VKIT = float(os.environ.get("C12T9_VKIT", "0.8"))
@@ -340,7 +341,18 @@ def compose():
     b = sec("riff"); riff(b, 8, vel=0.8); groove_r(b, 8)
     b = sec("verse1"); verse(b)
     b = sec("chorus1"); chords(b, 8); melody(b); fill(b + 7)
-    b = sec("riff2"); riff(b, 4, vel=0.8); groove_r(b, 4)
+    b = sec("riff2")
+    if V5ARCH:
+        riff(b, 2, vel=0.78, gtr="none", bass=False, clean=True)
+        for i in range(2):
+            glass(b + i, vel=0.48)
+            note("bass_ph" if PHANTOM else "bass", bar(b + i), 28 * S16 * 0.98, 2, 0.80)
+            for e in FOUR: drum("ride", "rb" if e == 0 else "rd", bar(b + i) + e * S16, 0.44 if e == 0 else 0.30)
+            for s_ in SEV: drum("kick", "k", bar(b + i) + s_ * S16, 0.62 if s_ == 0 else 0.50)
+        toms74(b, 2, vel=0.50); drum("cym", "c", bar(b), 0.70)
+        riff(b, 2, vel=0.80, gtr="pm", clean=True, first=2); groove_r(b + 2, 2, vel=0.92); fill(b + 3)
+    else:
+        riff(b, 4, vel=0.8); groove_r(b, 4)
     b = sec("verse2"); verse(b, second=True); fill(b + 7, vel=0.8)
     b = sec("chorus2"); chords(b, 8); melody(b, second=True)
 
@@ -378,11 +390,25 @@ def compose():
     for e in range(14, 28): drum("snare", "s", bar(b + 3) + e * S16, 0.4 + 0.035 * (e - 14))
 
     # THE SOLO: the riff muted with the walls over it; the lead on each bar's ladder
-    b = sec("solo"); riff(b, 8, vel=0.76, gtr="pm", walls=True); groove_r(b, 8, ride=True)
+    b = sec("solo")
+    if V5ARCH:
+        # bars 1-4 (CCFF): bare septimal space — s4-org 5:6:7:8 + phantom bass (bass_ph!) + toms74 + beat-1 kick + sparse ride
+        drum("cym", "c", bar(b), 0.65)
+        for i in range(4):
+            note("org", bar(b + i), 28 * S16 * 0.985, ORG_HS[KEY[b + i]], 0.60)
+            note("bass_ph" if PHANTOM else "bass", bar(b + i), 28 * S16 * 0.98, 2, 0.80)
+            drum("kick", "k", bar(b + i), 0.58)
+            for e in (0, 8, 16, 24): drum("ride", "rb" if e == 0 else "rd", bar(b + i) + e * S16, 0.42 if e == 0 else 0.28)
+        toms74(b, 4, vel=0.40); fill(b + 3)
+        riff(b + 4, 4, vel=0.80, gtr="pm", walls=True); groove_r(b + 4, 4, ride=True)
+    else:
+        riff(b, 8, vel=0.76, gtr="pm", walls=True); groove_r(b, 8, ride=True)
     for i, ph in enumerate(SOLO):
         t = bar(b + i); L = ladder(KEY[b + i]); assert sum(d for _, d in ph) == 28
         for k, d in ph:
-            note("lead", t, d * S16 * 0.97, L[k], 0.84); t += d * S16
+            note("lead", t, d * S16 * 0.97, L[k], 0.84)
+            if V5ARCH and i >= 6: note("lead2", t, d * S16 * 0.96, L[max(0, k - 2)], 0.78)
+            t += d * S16
     if V4ORG:
         for i in range(4, 8):
             note("org", bar(b + i), 28 * S16 * 0.985, ORG_HS[KEY[b + i]], 0.54)
@@ -460,6 +486,9 @@ LOWMAKE = os.environ.get("C12T9_LOWMAKE", "1.55dB")                      # the b
 KITLP = [f"lp cutoff={os.environ.get('C12T9_KITLP', '12000')} q=0.8"] * int(os.environ.get("C12T9_KITLPN", "2"))      # the low-pass on the kit's bus and on the overheads' (Seven to Five: one at 14250), and how many of it in a row
 _l = float(os.environ.get("C12T9_LOUD", "-10.4")); LOUD = int(_l) if _l == int(_l) else _l
 DYN = {int(k): v for k, v in json.loads(os.environ.get("C12T9_DYN", '{"0": -7.4, "1": -9.7, "2": -10.4, "3": -12.3, "4": 2.5, "5": 2.5, "14": -5.3, "15": -5.3, "16": -5.3, "17": -5.3, "18": -5.3, "19": -5.3, "20": -5.3, "21": -5.3, "34": -5.6, "35": -5.6, "36": -5.6, "37": -5.6, "38": -6.9, "39": -6.9, "40": -6.9, "41": -6.9, "50": -8.7, "51": -8.7, "52": -8.7, "53": -8.7, "54": -11.35, "55": -11.35, "56": -11.35, "57": -11.35, "58": -6.45, "59": -6.45, "60": -6.45, "61": -6.45, "62": -5.8, "63": -6.0, "64": -5.2, "65": -3.9, "90": -3.9, "91": -5.3, "92": -5.3, "93": -6.4, "94": -7.6, "95": -7.5, "96": -11.65, "97": -11.1, "98": -10.6, "99": -10.3}')).items()}              # the master's lane: bar (from 0) -> dB; bars not named are 0
+if V5ARCH:
+    DYN = {k: round(v - (0.8 if v < -3 else 0.0), 2) for k, v in DYN.items()}
+    DYN.update({30: -5.2, 31: -5.2, 32: -1.8, 33: -1.8, 66: -5.8, 67: -5.8, 68: -5.8, 69: -5.8})
 BASSLEV = {int(k): v for k, v in json.loads(os.environ.get("C12T9_BASSLEV", json.dumps({**{b: -4 for b in list(range(14, 22)) + list(range(34, 38))}, **{b: -2 for b in range(38, 42)}, **{b: -3 for b in list(range(50, 54)) + list(range(58, 62)) + list(range(94, 97))}, 97: -4, 98: -5, 99: -6}))).items()}      # the bass's lane, the same
 S4_ORG = {"about": "Seven to Four's pure-octave upper organ (chirper-zero): octave partials 1/2/4 (no 0.5 sub-octave), drive + horn tremolo, no chorus pitch split or internal reverb.",
           "extends": "hammond-b3", "synth": {"layers": [{"partials": [[1, 1], [2, 0.55], [4, 0.25]]}]},
@@ -512,7 +541,7 @@ def song():
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=396 q=1.8 gain=-5.5dB"]}] if V4C3 else None),
-        *([t("org", "s4-org", pan=0.15, sends={"hall": "-14dB"})] if V4ORG else []),
+        *([t("org", "s4-org", pan=0.15, fx=([{"type": "eq", "bands": ["peak cutoff=396 q=1.8 gain=-3.2dB"]}] if V5ARCH else None), sends={"hall": "-14dB"})] if V4ORG else []),
         t("sine", "s4-sine", pan=0.0, sends={"hall": SINEHALL}),
     ]
     doc = {
@@ -525,7 +554,7 @@ def song():
                    "fundamental through the phantom effect while its harmonics keep the wave's period; the right wall takes the pure major third (4:5:6) in the choruses. " if R >= 2 else "") +
                   ("v3: 400 Hz cured via pure-harmonic upper shimmer in end bars 7-9 and chord counterpoint (opening and phrase left dry for the missing-fundamental proof), "
                    "gtrs curve sculpted, lead/lead2 moved to comb-free room 1.8s reverb, and a pure-harmonic 7:4 lead/lead2 call-and-response climax added in riff3 bars 5-8. " if R >= 3 else "") +
-                  ("v4: song-local pure-octave upper organ s4-org (partials 1/2/4) playing pure septimal 5:6:7:8 harmonics in solo bars 5-8, chorus 3 and end bars 5-6; soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8; 400 Hz lifted down to +4.3/+4.4 dB (0 bands > 4.8 dB, opening and phrase untouched). " if R >= 4 else "") + "Generated by compose/chirpers12/src/chirpers12-t9.py."),
+                  ("v4: song-local pure-octave upper organ s4-org (partials 1/2/4) playing pure septimal 5:6:7:8 harmonics in solo bars 5-8, chorus 3 and end bars 5-6; soaring 7:4 pure-harmonic lead2 counter-line (FOUR) in chorus 3 bars 5-8; 400 Hz lifted down to +4.3/+4.4 dB (0 bands > 4.8 dB, opening and phrase untouched). " if R >= 4 else "") + ("v5: 4+4 breathing septimal solo opening (bars 67-70: pure s4-org 5:6:7:8 + phantom bass_ph + toms74) slamming into full band + twin-lead pure-harmonic lead2 on DD bars 73-74; distinct 7:4 phantom-bass + glass harmonic-series riff2 bridge (bars 31-34); 0 bands beyond 4.8 dB. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t9.py."),
         "tempo": BPM, "meter": "7/4", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
         "buses": {
@@ -539,7 +568,7 @@ def song():
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["highshelf cutoff=7000 gain=7dB"] + KITLP}]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
             "gtrs": {"fx": [{"type": "eq", "bands": (["peak cutoff=105 q=1.0 gain=2.2dB", "peak cutoff=150 q=0.9 gain=1.5dB", "peak cutoff=396 q=1.3 gain=-4.2dB" if V4C3 else "peak cutoff=340 q=0.9 gain=-2.4dB", "peak cutoff=1600 q=1.0 gain=1.0dB", "highshelf cutoff=2500 gain=-2.6dB"] if V3SPEC else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])}] + ([{"type": "gain", "gain": "0.35dB"}] if V4C3 else [])},
-            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
+            "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", *(["peak cutoff=250 q=1.4 gain=-2.4dB"] if V5ARCH else []), "peak cutoff=1500 q=1 gain=4dB"]},
                            {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": LOWMAKE}]},
         },
         "master": {"auto": {"dyn": lane({} if RAW else DYN)},
