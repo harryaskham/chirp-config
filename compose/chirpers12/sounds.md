@@ -214,3 +214,14 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   `plate 3.0s` cured the pump but bumped `solo` bar 84 on seed 11 (`+2.7 dB`, spread `4.0 dB`, consistent with eco's 05:19 probe). A
   dedicated `room 1.8s` bus (`predelay=25ms low_cut=200`) with `fx.6.mix=0` and `dly` `kind=room decay=1.8s mix=0.25` held every active
   bar across all 8 sections within `+2.14 / +2.00 dB` of its neighbours on both seeds (`lead2` `+1.53 dB`).
+
+## `hammond-b3` two-line chorus split solved by song-local `ft-org` (chirper-zero, 29 Nov 06:46)
+
+- **CAUSE OF `hammond-b3`'S TWO LINES AT `203.7 / 318.3 Hz`.** FFT inspection of Five to Four's pure-third organ stair showed two lines
+  `0.82 Hz` apart (`+4.7 / -2.3 cents` at `203.70 Hz` bar 109, `-3.3 / +1.2 cents` at `318.29 Hz` bar 111) while adjacent bars had a single
+  clean carrier: `hammond-b3`'s `chorus rate=0.9 Hz` produces `+/-0.45 Hz` sidebands that poke above a reverb cancellation notch, alongside
+  its `1.5`/`3` fifth drawbars clashing in triads.
+- **SONG-LOCAL `ft-org` (`chirpers12-t5`).** `extends: hammond-b3` with pure-octave partials `[[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]`
+  and `fx: ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]` (no chorus pitch split, no internal reverb). Across all 12 stair chords
+  on pure `4:5:6` Hz triads, every root reads within `0.3 cents` of written (mean step `386.32` vs `386.31`), with triad third error mean
+  `+0.05` and fifth `+0.09 cents`.
