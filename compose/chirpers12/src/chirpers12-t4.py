@@ -46,7 +46,7 @@ ON ITS BUS (the room, the glue and the cut at 340 Hz were in the file and no tra
 (--with-tight): the guitars' amps let through 150 to 220 Hz: about 1 dB in the heavy sections, and 3.5 points lost
 on one seed. OFF (--with-own): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE: aeolian keeps the
 riff's drums (the kick on the cells of three); in phrygian the tune is over bass and kit alone; locrian has no
-chords, only the root and its flat fifth held: 2 to 3 points worse. Both for the same reason: where the tune takes
+chords, only the root and its flat fifth held: 0.5 and 1.8 under v3 (corrected from '2 to 3'; turned on in v5). Both for the same reason: where the tune takes
 over from the riff the scorer's cut sits on its line (0.12 to 0.17 against 0.15), and anything that touches the
 riff or the tune moves which of the five handovers count.
 
@@ -54,6 +54,13 @@ v4 (29 Nov), four switches: three on, one written and shipped off (--without-ear
 is v3 byte for byte). THE TUNE COMES EARLY: over the riff's last four bars in each heavy mode, with the stack.
 THE BASS SOFT IN THE OPENING. THE LEAD AND THE CLEAN GUITAR IN TUNE (the pin's tune_sounding). OFF (--with-over):
 the chords over the root under the tune: it clears the low octave and thins the band.
+
+v5 (29 Nov), five switches: four on, one written and shipped off (--without-tight --without-own --without-top
+--without-loc is v4 byte for byte). NOW THAT THE HANDOVER COIN IS GONE: tight (amps to 150 Hz) and own (each of
+the three darkest modes has its own band under the tune) ARE TURNED ON. Plus top (12 kHz low-pass on the kit bus)
+and loc (track-level lane -4.5 dB levelling locrian's turn, where per-note gain did not pass through ct-twin).
+OFF (--with-up): only the bass an octave up under the tune on degrees 6, 4, 5 (clears heavy 44/61 Hz and costs
+whole-song 38 and 156 Hz).
 """
 import argparse
 import json
@@ -80,20 +87,25 @@ BARS = sum(f[1] for f in FORM)
 SWITCHES = {                                   # v2 on: every change behind a switch (--without-NAME turns one off; --with-NAME turns on one that ships off; all off is v1 byte for byte)
     'land':  "v2, WRITTEN AND SHIPPED OFF (it measured 5 to 6 points worse on both seeds: one more section like the five before it): THE LANDING: when the root gives way the whole band plays the new lydian (the riff states it, then the tune on lead and flute in octaves over the four chords); the band stops two bars from the end and the tune finishes alone over the held root",
     'rest':  "v2: the clean stack rests while the riff states a mode: the riff's cells of three are alone across the bar",
-    'own':   "v3, WRITTEN AND SHIPPED OFF (--with-own: 92.118 / 91.285 where the song without it reads about 94.8: the scorer's cuts where the tune takes over sit on its line and fall differently; with the guitars out for only four bars of phrygian it read 94.977 / 91.309): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE (the notes do not change): in aeolian the kick stays on the cells of three with the ride (the riff's drums go on under the tune); in phrygian the guitars are out for the whole tune: the lead over bass and kit alone, the kick on the cells: the song is at its barest just before it is at its darkest; in locrian there are no chords at all: the guitars hold the root and its flat fifth, the chord that cannot be a power chord, through all four bars, and the kick is on the cells",
-    'tight': "v3, WRITTEN AND SHIPPED OFF (--with-tight: 94.823 / 91.271 where the song without it reads 94.715 / 94.758: it gives the heavy sections about 1 dB at 114 to 213 Hz and makes the riff different enough from the tune that the scorer cuts there on one seed and not the other): the two rhythm guitars' amp low cut from 220 Hz to 150 (fx.1.tight=150, as Round, Flight and Comma have it): the song read 6 to 8 dB short at 114 to 182 Hz",
+    'own':   "v3 wrote it and shipped it off ONLY because v3's five riff-to-tune handovers sat on the scorer's 0.15 line; v5 turns it ON (with early settling the handovers, --with-own alone gains +0.23 / +0.23 over v4: 94.864 / 94.859): THE THREE DARKEST MODES EACH HAVE THEIR OWN BAND UNDER THE TUNE (the notes do not change): in aeolian the kick stays on the cells of three with the ride; in phrygian the guitars are out for the whole tune (lead over bass and kit, kick on the cells); in locrian there are no chords, only the root and its flat fifth held, kick on the cells",
+    'tight': "v3 wrote it and shipped it off because of the handover coin; v5 turns it ON (with early settling the handovers, --with-tight alone gains +0.10 / +0.09 over v4: 94.737 / 94.718, spectrum 96.53 to 97.32): the two rhythm guitars' amp low cut from 220 Hz to 150 (fx.1.tight=150, as Round, Flight and Comma have it), filling 156 Hz",
     'bus':   "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
     'early': "v4: THE TUNE COMES EARLY: in each of the five heavy modes the lead sings the tune once over the riff's last four bars, and the clean stack comes back with it; then three times over the chords as before: four bars of riff alone, four of riff and tune, twelve of tune (the handover from riff to tune was one step and the scorer's cut sat on its line there)",
     'over':  "v4, WRITTEN AND SHIPPED OFF (--with-over: 94.175 / 94.153): under the tune the chords on the sixth, fourth and fifth degrees sit OVER the root, not under it (guitars and bass an octave up: 92 to 117 Hz for 46 to 58). It does what it was for: the heavy sections read alone come from 8.0 and 9.2 dB over at 44 and 61 Hz to 0.6 under and 2.0 over; AND IT THINS THEM: 156 to 250 Hz from about 4 short to 5.3 to 7.9 short (the low chords' harmonics were the band's body there), and the whole song reads 9.0 short at 38 Hz and 10.4 at 156",
     'soft':  "v4: in the opening the bass comes in under the stack 8 dB down (a lane on its track): as written the level rose 14.6 dB at the ninth bar, a bass with a stack somewhere over it",
-    'tune':  "v4: the lead and the clean guitar sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: chirper-zero's finding, chirp-eco's fix): read by chirper-zero's placeread.py on the lead alone, all 218 of its notes: 6.5 and 7.0 cents over in the mean on two seeds (to 14.6), with it 0.5 and 0.1 under",
+    'tune':  "v4: the lead and the clean guitar sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: chirper-zero's finding, chirp-eco's fix): read by chirper-zero's placeread.py on each part alone, two seeds each: lead (218 notes) +6.5 / +7.0 without, -0.5 / -0.1 with; clean (1303 notes, read in v5) +2.9 / +3.0 without, +0.0 / +0.1 with",
     'turns': "v2: at each flat the falling semitone is said by a darker voice (flute, flute, lead, lead, lead, the two guitars, then flute and lead together) and under the stack instead of over it",
+    'top':   "v5: a 12 kHz low-pass on the kit's bus (lp cutoff=12000 q=0.8, as in Round and Flight): the heavy sections read alone stood 5.9 dB over at 14.8 kHz",
+    'loc':   "v5: THE LOCRIAN TURN LEVELLED: a track-level lane (-4.5 dB) on left and right guitars during locrian's four-bar turn (bars 161 to 164): per-note gain (-10 dB in UNDER) does not pass through ct-twin's amp (benched: -10 to -18 dB all read -31.7 dBFS), which left locrian's turn 3.5 dB over every other turn",
+    'up':    "v5, WRITTEN AND SHIPPED OFF (--with-up: 94.735 / 94.691 against 94.937 / 94.907 without): OVER IN PART: under the tune in heavy modes, ONLY the bass moves an octave up on the sixth, fourth and fifth degrees (92 to 117 Hz for 46 to 58), while the guitars stay low. It brings every heavy-section band within 5.9 dB (44 Hz +0.9, 61 Hz +3.7, 156 Hz -5.9), AND costs 3.4 points in whole-song spectrum (38 Hz -8.4, 156 Hz -9.4: moving the bass out of 46 to 58 Hz moves its third harmonic out of 156 Hz)",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('land', 'own', 'tight', 'over')
+SHIPS_OFF = ('land', 'over', 'up')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V4 = ('early', 'over', 'soft', 'tune')         # this round's switches (over ships off): the other three off is v3 byte for byte
+V5 = ('tight', 'own', 'top', 'loc', 'up')      # this round's switches (tight and own turned on from v3's SHIPS_OFF; top, loc on; up ships off): the four on-switches off is v4 byte for byte
+LOC_DOWN = 4.5                                 # dB left and right stand down on a lane during locrian's turn (benched: lands at -35.3 dBFS, matching ionian/aeolian)
+V4 = ('early', 'over', 'soft', 'tune')         # v4's switches
 EARLY = 4                                      # bars of the riff's eight over which the tune is already sung
 SOFT = 8                                       # dB the bass stands down in the opening
 STRINGS = ('lead', 'clean')                    # the plucked ones that carry the tune and the stack
@@ -185,8 +197,9 @@ def build():
                         note(side, at, 0, 6.7, ','.join(name(x) for x in (37 + deg(0), 37 + deg(4), 49 + deg(0))), 0.92)
                         continue
                     note(side, at, 0, 6.7, ','.join(name(x) for x in (low, low + deg(r + 4) - deg(r), low + 12)), 0.92)
-                note('bass', at, 0, 3.6, low, 0.9)                 # with the guitars, not under them: the low octave is the riff's
-                note('bass', at, 4, 2.6, low, 0.8)
+                blow = 37 + deg(r) if ON['up'] and r and not ON['over'] else low   # with up on, only the bass sits over the root on 6, 4, 5
+                note('bass', at, 0, 3.6, blow, 0.9)                # with the guitars, not under them: the low octave is the riff's
+                note('bass', at, 4, 2.6, blow, 0.8)
             # ---- the bass while the band is light
             if (kind == 'open' and b >= 8) or end:
                 note('bass', at, 0, 6.8, 37 + iv[0], 0.75)
@@ -245,6 +258,13 @@ def soft():
     return {'lev': {'points': [['0b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
 
 
+def loc_lane():
+    """Left and right guitars' level: LOC_DOWN dB down during locrian's four-bar turn (bars 161 to 164)."""
+    b0 = sum(b for _, b, m, _ in FORM if m < 6)
+    t0, t1 = b0 * BAR / 2, (b0 + TURN) * BAR / 2
+    return {'lev': {'points': [['0b', 0], [f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -LOC_DOWN], [f'{t1 - 0.25:g}b', -LOC_DOWN], [f'{t1:g}b', 0]], 'curve': 0}}
+
+
 def song():
     T = build()
     amp = ' fx.1.tight=150' if ON['tight'] else ''
@@ -254,9 +274,9 @@ def song():
     return {
         'about': "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v1: the shape standing." if not any(ON.values()) else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, in the light band it began with. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2." if not ON['land'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, and the whole band lands in it. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2.",
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['soft'] and k == 'bass' else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['soft'] and k == 'bass' else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': loc_lane()} if ON['loc'] and k in ('left', 'right') else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
