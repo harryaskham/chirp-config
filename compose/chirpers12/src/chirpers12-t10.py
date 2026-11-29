@@ -42,6 +42,13 @@ HAS A FLOOR: a third ondes an octave under, from its fifth key.
 v4 (29 Nov), three switches: two on, one written and shipped off (--without-even --without-pure is v3 byte for
 byte). THE ONDES ARE LEVEL (each note's gain from a reading of it alone). THE ORGAN'S FIFTHS ARE 3 TO 2 (written
 in Hz). OFF (--with-two): each key and its fifth two bars long, as the walk makes them.
+
+v5 (29 Nov), five switches on (--without-two --without-round --without-answer --without-big --without-calm is v4
+byte for byte). TWO ON, FIXED (each key and its fifth two bars long, matching the walk's nine; hat only on the
+3-sixteenth cells in bar 2). ROUND IN D IN THREE VOICES (bass sings the hook two bars late for bars 3 to 10).
+ANSWER IN A (lead answers bar 4 of the bass verse; clean doubles lead in bars 9 to 12). BIG IN E (organ adds pure
+3*f0 and 4*f0; ride brighter + open-hat shimmer in E: sung). CALM (new song-local patch co-ondes with sympathetic
+bank and hall reverb off: 0.0 dB pitch/length spread, 71.6 dB wolf beat depth).
 """
 import argparse
 import json
@@ -74,15 +81,21 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'twelve': "v3: ALL TWELVE FIFTHS ARE SOUNDED: the walk makes nine (E to C, each key's fifth the next key's root); now the last three are made the same way, by the same two ondes alone, in one bar after each key of the song: G and its fifth D, then D is said; D and A; A and E: three bars (of four, five and six beats) in which the band is gone, a hat counts, and one ondes holds the root while the other comes in on the second beat a pure fifth over it, 3 to 2: the next key's root. The twelfth fifth lands on the E that is a comma high",
     'tune':  "v3: the lead and the clean guitar sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: chirper-zero's finding, chirp-eco's fix). READ IN v4 with chirper-zero's placeread.py on this song's lead alone (360 notes, D4 to A5, two seeds): 8.3 / 8.6 cents over in the mean without it (to 20.4; 32 / 34 of its 40 long notes beyond 6) and 0.5 / 0.2 under with it (2 / 2 beyond 6, the furthest 7.7). The clean guitar was not read here (in Suspended: 2.7 over without, 0.8 with)",
     'under': "v3: THE WALK HAS A FLOOR AND GROWS: from its fifth key (G sharp, where the hat comes in) a third ondes holds each key's root an octave under the first, at that key's pitch",
-    'two':   "v4, WRITTEN AND SHIPPED OFF (--with-two: 99.959 / 99.718 against 100.0 / 99.999 without): each key and its fifth is TWO bars, as the walk makes them: the root a bar alone (the hat counting), then its fifth over it for a bar (v3: one bar, the fifth a beat in). What it gives, read by twelve2.py on both seeds alike: D's root 0.13 cents from written (it read 0.9 off in one bar) and its fifth 702.24 (702.89); G's fifth no nearer (703.03 for 702.95); A's 701.94 (701.81). What it costs: fifteen more beats of hat on the beat take the song's off-grid share from 0.11 to under the scorer's 0.10",
+    'two':   "v4 wrote it and shipped it off only because 15 added beats of on-the-beat hat pulled offgrid_share under 0.10; v5 turns it ON and fixes the hat: each key and its fifth is TWO bars (matching the walk's nine keys, so all twelve fifths share one cadence), silent in bar 1 (root ondes alone), and in bar 2 a quiet hat (vel 0.32) enters on the cells of three sixteenths (the band's own cross-rhythm pulse) as the fifth enters",
     'even':  "v4: THE ONDES ARE LEVEL: each of the walk's nine roots and nine fifths, and the three later pairs, carries its own gain, set from a reading of that note alone (walklev.py, even.txt): the patch's held level lies 8 dB apart from note to note, by its pitch and by its length, the same on every seed (read, not explained): the walk's first three keys stood 5 to 6 dB under the six after them; now its first four are within 0.2 dB and the step is where the third ondes and the hat come in",
     'pure':  "v4: THE ORGAN'S FIFTHS ARE 3 TO 2: under the sung hook each chord (root, fifth, octave) is written in Hz as 2 to 3 to 4 of its root at the key's pitch. chirp-eco's probe (03:19): each Hammond key's second drawbar is an exact 3/2 of it, so a tempered fifth on the organ is two lines 1.955 cents apart; benched on one chord held 12 s: tempered, two lines at the fifth 0.34 Hz apart and 6 dB apart; in Hz, one",
+    'round':  "v5: THE ROUND IN D IN THREE VOICES (mirroring Round): in D: sung, lead sings the hook, clean enters a bar late, and bass sings the third voice two bars late for bars 3 to 10 (two full statements of the hook in D2 register) before rejoining the 3-sixteenth cells for the final six bars",
+    'answer': "v5: THE A BASS VERSE ANSWERED BY THE LEAD: in A: sung, the lead enters in bar 4 (m=3) answering the bass's closing phrase of the hook as the baton passes to lead, and clean doubles the lead an octave higher in bars 9 to 12 (m>=8)",
+    'big':    "v5: AT HOME IN E, THE BAND IS BIGGER BY PARTS: in E: sung (7/4 homecoming), the organ adds pure 3*f0 and 4*f0 (fifth and octave up, vel 0.42), and the ride lifts to vel 0.78 on the 3-sixteenth cells with a soft open-hat shimmer (vel 0.38) in the second half (m>=8), lifting 9.2 kHz off its -6.0 edge and reinforcing the 3-sixteenth pulse",
+    'calm':   "v5: NEW SONG-LOCAL PATCH co-ondes (row in sounds.md): extends ondes with gain=-12dB and fx=[] (sympathetic C4..B4 bank and 3 s hall reverb off). Diagnosed in v5 (ondes-diag.txt, co-ondes-bench.txt): the 8.5 dB spread came from BOTH fx.0 sympathetic (+5.3 dB on C4, +2.8 on C#4) and fx.1 hall comb modes (5.7 dB spread across keys). Dry co-ondes reads -37.3 dBFS on all nine walk roots (0.0 dB spread across pitch and length, making per-note EVEN lookup unnecessary) and lifts the wolf's 4.50 Hz beat depth from 24.4 to 71.6 dB at the exact same -34.8 dBFS level",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('two',)
+SHIPS_OFF = ()
 for _k in SHIPS_OFF:
     ON[_k] = False
-V4 = ('two', 'even', 'pure')                   # this round's switches (two ships off): --without-even --without-pure is v3 byte for byte
+V5 = ('two', 'round', 'answer', 'big', 'calm')   # this round's switches: all five off is v4 byte for byte
+CO_ONDES = {'co-ondes': {'extends': 'ondes', 'gain': '-12dB', 'fx': []}}   # dry ondes: 0.0 dB pitch/length spread, 71.6 dB wolf beat depth
+V4 = ('two', 'even', 'pure')                   # v4's switches
 EVEN = {'root': (2.3, 0.3, 3.8, -4.5, 1.0, 0.0, -3.6, -0.9, -4.0), 'fifth': (4.3, 2.6, 0.0, -2.5, -4.1, -1.0, 0.8, -0.5, 0.5)}   # dB on each of the walk's ondes notes, key by key, from a reading of each alone (walklev.py)
 EVEN12 = {False: {'root': {'G': -1.0, 'D': -6.3, 'A': 1.1}, 'fifth': {'G': 0.6, 'D': 5.0, 'A': 0.8}},    # and on the three later pairs: as they are, one bar;
           True: {'root': {'G': -1.0, 'D': -5.5, 'A': 1.1}, 'fifth': {'G': 4.3, 'D': 5.3, 'A': 2.3}}}      # and two bars long (the same note at another length reads up to 3.7 dB apart)
@@ -123,7 +136,7 @@ def build():
     if ON['walk']:                                                  # ---- the walk so far: nine keys, nine just fifths
         for i, (key, root) in enumerate(WALK):
             c, at = OPENER + i * STEP, i * PRE * 4.0                # the opener's pitch, and 1.955 cents more with every key
-            lev = lambda tr: {'gain': f'{EVEN[tr][i]:.1f}dB'} if ON['even'] else {}
+            lev = lambda tr: {'gain': f'{EVEN[tr][i]:.1f}dB'} if ON['even'] and not ON['calm'] else {}
             note('root', at, PRE * 4 - 0.1, root + 12, 0.7, c, **lev('root'))
             note('fifth', at + 4, PRE * 4 - 4.1, root + 19, 0.6, c + STEP, **lev('fifth'))   # a tempered fifth and 1.955 cents: 3 to 2; the next key's root
             t = at
@@ -151,14 +164,19 @@ def build():
             n = b - SAID                                            # bars since the riff began
             m = b - SAID - RIFF                                     # bars since the singing began
             onbass = part == 'sung' and key == 'A' and m < 4        # in A the bass sings it first (Five to Three's way)
+            d_bass = part == 'sung' and ON['round'] and key == 'D' and 2 <= m < 10   # in D: bass sings the 3rd voice of the round two bars late
             if part == 'sung':
                 t = at
                 for d, dur in zip(HOOK[m % 4], beat):
                     p = PENT[d % 5] + 12 * (d // 5)
                     if onbass:
                         note('bass', t, dur * 0.94, root + p, 0.92, c)
+                        if ON['answer'] and m == 3:                 # lead answers bar 4 of the bass verse
+                            note('lead', t, dur * 0.94, root + 24 + p, 0.85, c)
                     else:
                         note('lead', t, dur * 0.94, root + 24 + p, 0.9, c)
+                        if ON['answer'] and key == 'A' and m >= 8:  # clean doubles lead an octave up in A's closing 4 bars
+                            note('clean', t, dur * 0.94, root + 36 + p, 0.65, c)
                     if key == 'E':                                  # at home everyone has it: the clean guitar an octave over the lead
                         note('clean', t, dur * 0.94, root + 36 + p, 0.7, c)
                     t += dur
@@ -167,6 +185,11 @@ def build():
                     for d, dur in zip(HOOK[(m - 1) % 4], beat):
                         note('clean', t, dur * 0.94, root + 24 + PENT[d % 5] + 12 * (d // 5), 0.75, c)
                         t += dur
+                if d_bass:                                          # third voice in D: bass two bars late
+                    t = at
+                    for d, dur in zip(HOOK[(m - 2) % 4], beat):
+                        note('bass', t, dur * 0.94, root + PENT[d % 5] + 12 * (d // 5), 0.92, c)
+                        t += dur
                 ch = root + CHORDS[m % 4]
                 for side in ('left', 'right'):
                     note(side, at, beats - 0.3, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.92, c)
@@ -174,6 +197,9 @@ def build():
                     f0 = A4 * 2 ** ((ch + 12 - 69) / 12 + c / 1200)
                     for r in (1, 1.5, 2):
                         T['organ'].append({'at': round(at, 4), 'len': round(beats - 0.1, 4), 'pitch': f'{f0 * r:.4f}hz', 'vel': 0.6})
+                    if ON['big'] and key == 'E':                    # at home in E, organ opens up an octave higher as well
+                        for r in (3, 4):
+                            T['organ'].append({'at': round(at, 4), 'len': round(beats - 0.1, 4), 'pitch': f'{f0 * r:.4f}hz', 'vel': 0.42})
                 else:
                     note('organ', at, beats - 0.1, ','.join(name(x) for x in (ch + 12, ch + 19, ch + 24)), 0.6, c)
             for s in range(beats * 4):                              # the cells: three sixteenths, across every bar line
@@ -181,10 +207,12 @@ def build():
                 q = at + s / 4
                 if r == 0:
                     a = CHAIN[j % 5]
-                    if not onbass:
+                    if not onbass and not d_bass:
                         note('bass', q, 0.6, root - 12 + a, 0.9, c)
                     note('kick', q, 0.25, 'k', 0.95 if part == 'riff' else 0.85)
-                    note('metal', q, 0.4, 'h' if part == 'riff' else 'rd', 0.65)
+                    note('metal', q, 0.4, 'h' if part == 'riff' else 'rd', 0.78 if ON['big'] and part == 'sung' and key == 'E' else 0.65)
+                    if ON['big'] and part == 'sung' and key == 'E' and m >= 8:
+                        note('metal', q, 0.35, 'oh', 0.38)
                 if part == 'riff':
                     for side in ('left', 'right'):
                         if r == 0:
@@ -201,11 +229,15 @@ def build():
         s0 += bars * beats
         if ON['twelve'] and key != 'E':                             # the key and its fifth, alone: the next key's root, 3 to 2
             span, late = beats * (2 if ON['two'] else 1), beats if ON['two'] else 1   # two bars, the fifth on the second; or v3's one, the fifth a beat in
-            lev = lambda tr: {'gain': f"{EVEN12[ON['two']][tr][key]:.1f}dB"} if ON['even'] else {}
+            lev = lambda tr: {'gain': f"{EVEN12[ON['two']][tr][key]:.1f}dB"} if ON['even'] and not ON['calm'] else {}
             note('root', s0, span - 0.1, root + 12, 0.7, c, **lev('root'))
             note('fifth', s0 + late, span - late - 0.1, root + 19, 0.6, c + STEP, **lev('fifth'))
-            for q in range(span):                                   # a hat counts the bar that is about to be a beat longer
-                note('metal', s0 + q, 0.25, 'h', 0.3)
+            if ON['two']:                                           # bar 1 root alone; bar 2 quiet hat on the 3-sixteenth cells as the fifth enters
+                for s in range(0, beats * 4, 3):
+                    note('metal', s0 + beats + s / 4, 0.25, 'h', 0.32)
+            else:
+                for q in range(span):                               # a hat counts the bar that is about to be a beat longer
+                    note('metal', s0 + q, 0.25, 'h', 0.3)
             s0 += span
     # ---- the wolf: bars of seven, the band gone
     c, root, beat = 3 * STEP, 40, KEYS[3][3]
@@ -243,13 +275,14 @@ def song():
             t['out'] = 'drums'
         return t
     patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', 'home': 'ondes', 'was': 'ondes', 'root': 'ondes', 'fifth': 'ondes', 'under': 'ondes'}
+             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', **{k: 'co-ondes' if ON['calm'] else 'ondes' for k in ('home', 'was', 'root', 'fifth', 'under')}}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'lead': 0.15, 'home': -0.25, 'was': 0.25, 'root': -0.15, 'fifth': 0.15}
     _, beats = form()
     return {
         'about': "Comma (chirper-one), Open Fifth t10, the closer. The last three fifths of the album's twelve, G, D and A, and home to E: a comma above the E it began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; a riff of the five as fifths across every bar line. Then the band stops: one E at the pitch the walk has reached, the E the album began on beside it, 23.46 cents apart, beating; and the old one left alone. a4 444.49 Hz, each key 1.955 cents up. v1: the shape standing." if not any(ON.values()) else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far: the album's nine keys, E to C, two bars each, an ondes on each root and its just fifth, which is the next root: nine pure fifths and the pitch is 17.6 cents up. Then the last three fifths, G, D and A, and home to E, a comma above the E the album began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; the band a little bigger with each. Then the wolf: the E reached and the E it began on, side by side, beating four and a half times a second; and the old one left alone. a4 444.49 Hz. v2.",
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{beats:g}b', 'tail': '6s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB']}]}},
+        **({'patches': CO_ONDES} if ON['calm'] else {}),
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
         'tracks': [track(k) for k in T],
     }
