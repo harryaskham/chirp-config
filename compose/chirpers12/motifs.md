@@ -767,3 +767,19 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   both seeds, spread `1.05 dB`; `ft-org` 12 stair chords `<= 0.3 c`; `F7B` `+1.87/+3.17/+2.43`; `F8` guitars curve `2.28`; quiet `0.28/0.29`;
   `top -7.3/-7.3`; chorus 1 raw `drums 0.333, bass -0.31, gtr -1.41`). Seams s0: bar 1 `-23.9` (v4 `-23.9`, `0.0 dB`), bar 140 `-37.4`
   (v4 `-37.4`, `0.0 dB`). `C12T5_R=5` writes v4; `R=4` writes v3; `R=2` writes v2.
+
+## t3 Five to Three v5 (chirper-zero, 29 Nov): 4+4 BREATHING DORIAN SOLO ARCH, `5:3` CHORUS 3 COUNTER-LINE & `0` BANDS BEYOND `4.4 dB`
+
+- **4+4 BREATHING DORIAN `solo` ARCH (`bars 77-84`) & SOARING `5:3` `chorus3` COUNTER-LINE (`bars 105-108`).** Stripped `solo` bars 1-4
+  to a `-6.0 dB` open Dorian space (`f3-org` pure triads + `mel` + whole-bar bass + beat-1 kick + sparse ride bell over `A -> E -> B -> C#m/E`),
+  then slammed bar 81 into heavy walls/chugs + full `10:6` kit + twin-lead `lead2` harmony on bars 83-84 (`-17.9 -> -11.3 dBFS`, lifting
+  `density_cv` `0.25/0.24 -> 0.28/0.29` and quiet windows `0.20/0.18 -> 0.21/0.21`). Replaced `chorus3` bars 5-8's repeated `chorus2`
+  counter-line with a five-against-three (`FIVE`) Dorian `lead2` counter-line up `+250.3 c`.
+- **AIR LIFT ABOVE `8 kHz` (`0` BANDS BEYOND `4.4 dB` ON BOTH SEEDS!).** Opened `drums`/`oh` LP `14250 -> 16000 Hz`, `oh` `high_cut`
+  `12000 -> 15000 Hz`, `+2.8 dB` shelf at `8500 Hz` on `cym`/`hat`/`ride`, `drums` `9 kHz` `-1 -> +0.5 dB`, and `KITBUS 0.2 -> 0.0`, lifting
+  `10806 Hz` `-5.1/-5.0 -> -4.0/-3.9` and `9237 Hz` `-5.0/-4.9 -> -4.4/-4.4` (all 38 bands inside `+/-4.4 dB`, `top -7.0/-7.0`, chorus 1 raw
+  `drums 0.335, bass -0.24, gtr -1.08`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v4; all nine terms `100.0` on both seeds; `recurrence 0.591/0.544`;
+  `f3-org` pump `root_max 0.10 c`, `m3_err -0.07/+0.08 c`, common-tone `+0.08/-0.07 c`, B major `4:5:6` `+0.02/-0.01 c`; `F7B`
+  `+2.14/+2.00/+2.22`; `FA` `<= 0.8 c`; `F8` `2.22`). Seams s0: bar 1 `-28.5` (v4 `-28.7`, `+0.2 dB`), bar 116 `-31.8` (v4 `-32.1`, `+0.3 dB`).
+  `C12T3_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.

@@ -58,7 +58,7 @@ BAR = 15 * E8                # 7.5 beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 THIRD = 1200 * math.log2(6 / 5)          # a pure minor third, 315.641 cents
 LAP = 4 * THIRD - 1200                   # four of them over an octave: 62.565 cents
-R = int(os.environ.get("C12T3_R", "4"))                      # the round: 4 (the default) is v4 (29 Nov 08:14); 3 writes v3; 2 writes v2; 1 writes v1
+R = int(os.environ.get("C12T3_R", "5"))                      # the round: 5 (the default) is v5 (29 Nov 10:06); 4 writes v4; 3 writes v3; 2 writes v2; 1 writes v1
 # v2, FIVE TO THREE TWICE AS FAST: the bar's thirty sixteenths hold TEN threes and SIX fives; the sections whose kit counts them (C12T3_TEN: names, commas)
 TEN = tuple(range(0, 30, 3)); SIX = tuple(range(0, 30, 5))
 LEVEL2 = {x for x in os.environ.get("C12T3_TEN", "riff,verse1,chorus1,pump1,verse2,chorus2,middle,solo,pump2,chorus3,end" if R >= 3 else ("verse2,chorus2,middle,solo,chorus3,end" if R >= 2 else "")).split(",") if x}
@@ -67,6 +67,7 @@ V3ARR = R >= 3 and os.environ.get("C12T3_V3ARR", "1") == "1"   # chorus 2 & 3 co
 LEADREV = R >= 3 and os.environ.get("C12T3_LEADREV", "1") == "1"  # Build 2 (F7B): fx.6.mix=0 + room 1.8s bus on lead/lead2, curing +5.3/+6.2 dB comb spike in pump1/pump2
 V4ORG = R >= 4 and os.environ.get("C12T3_V4ORG", "1") == "1"      # v4: song-local pure-octave f3-org on exact 10:12:15 minor & 4:5:6 major Hz triads
 V4PUMP = R >= 4 and os.environ.get("C12T3_V4PUMP", "1") == "1"    # v4: pump2 laps 1-2 bare -5.5 dB "glass pump" -> laps 3-4 full band + two-octave lead/lead2 slam
+V5ARCH = R >= 5 and os.environ.get("C12T3_V5ARCH", "1") == "1"  # v5: 4+4 breathing Dorian solo + 5:3 chorus3 counter-line + >8k air lift
 T = {}
 SECT = {}
 PUMPS = []                   # (first bar, bars, [cents of each bar])
@@ -291,6 +292,14 @@ def counter(b, ending, vel=0.78, cents=0.0):
         for s, d in ph: note("lead2", t, d * E8 * 0.96, 66 + s, vel, cents); t += d * E8
 
 
+def counter53(b, vel=0.82, cents=0.0):
+    """v5: soaring 5:3 Dorian counter-line on lead2 in chorus 3 bars 5-8 (FIVE 3-eighth pulses per 15/8 bar!)"""
+    C5 = [[3, 7, 10, 9, 7], [5, 9, 12, 9, 7], [7, 10, 12, 15, 12], [10, 12, 14, 12, 9]]
+    for i, row in enumerate(C5):
+        for k, sc in enumerate(row):
+            note("lead2", bar(b + i) + FIVE[k] * E8, 3 * E8 * 0.95, 66 + sc, vel, cents)
+
+
 def pump(b, laps, vel=0.86, lead_base=66, hard_from=None, two=False, glass_until=0):
     """THE PUMP: a bar a chord, each a pure minor third above the last (folded to stay near the written key)"""
     cs = []
@@ -478,16 +487,35 @@ def compose():
     fill(b + 11, groups=2)
     # ---- a solo ------------------------------------------------------------------------------------------------
     b = section("solo", 8)
-    if V3ARR:
+    if V5ARCH:
+        chords(b, 4, vel=0.76, walls=False, chug=False, bass=False, keys="org", drums=False, prog=SOLO_CHORDS)
+        drum("cym", "c", bar(b), 0.65)
+        for i in range(4):
+            e0 = 0
+            for root, eighths, triad in SOLO_CHORDS[i % 4]:
+                note("mel", bar(b + i) + e0 * E8, eighths * E8 * 0.99, list(triad), 0.50)
+                br = root - 12 if root >= 40 else root
+                note("bass", bar(b + i) + e0 * E8, eighths * E8 * 0.98, br, 0.70)
+                e0 += eighths
+            drum("kick", "k", bar(b + i), 0.60)
+            for e in (0, 6, 12): drum("ride", "rb" if e == 0 else "rd", bar(b + i) + e * E8, 0.42 if e == 0 else 0.30)
+        chords(b + 4, 4, vel=0.88, walls=True, chug=True, keys="org", roll=False, two="solo" in LEVEL2, prog=SOLO_CHORDS, ride=True)
+        for i, ph in enumerate([[(71, 1), (75, 1), (78, 3), (81, 3), (80, 1), (78, 2), (76, 1), (75, 3)],
+                                [(76, 1), (80, 2), (78, 1), (76, 2), (75, 3), (80, 3), (76, 1), (75, 1), (71, 1)]]):
+            t = bar(b + 6 + i)
+            for p, d in ph: note("lead2", t, d * E8 * 0.96, p, 0.80); t += d * E8
+        solo(b); fill(b + 3, groups=2); fill(b + 7, groups=2)
+    elif V3ARR:
         chords(b, 4, vel=0.82, walls=False, chug=False, keys="org", roll=False, two="solo" in LEVEL2, prog=SOLO_CHORDS, ride=True)
         for i in range(4):
             e0 = 0
             for _, eighths, triad in SOLO_CHORDS[i % 4]:
                 note("mel", bar(b + i) + e0 * E8, eighths * E8 * 0.99, list(triad), 0.52); e0 += eighths
         chords(b + 4, 4, vel=0.88, walls=False, chug=True, keys="org", roll=False, two="solo" in LEVEL2, prog=SOLO_CHORDS, ride=True)
+        solo(b); fill(b + 3); fill(b + 7, groups=2)
     else:
         chords(b, 8, vel=0.86, roll=False, two="solo" in LEVEL2)
-    solo(b); fill(b + 3); fill(b + 7, groups=2)
+        solo(b); fill(b + 3); fill(b + 7, groups=2)
     # ---- THE PUMP, four times round ----------------------------------------------------------------------------
     b = section("pump2", 16)
     up = pump(b, 4, hard_from=8, two="pump2" in LEVEL2, glass_until=(8 if V4PUMP else 0))
@@ -497,7 +525,8 @@ def compose():
     b = section("chorus3", 8)
     chords(b, 8, vel=0.9, cents=up, roll=True, two="chorus3" in LEVEL2)
     melody(b, [(10, 6), (7, 3), (9, 6)], cents=up); melody(b + 4, [(10, 6), (12, 3), (9, 3), (5, 3)], cents=up, vel=0.9)
-    if V3ARR: counter(b, [(3, 6), (5, 3), (5, 6)], cents=up); counter(b + 4, [(3, 6), (7, 3), (5, 3), (0, 3)], cents=up, vel=0.82)
+    if V5ARCH: counter(b, [(3, 6), (5, 3), (5, 6)], cents=up); counter53(b + 4, vel=0.82, cents=up)
+    elif V3ARR: counter(b, [(3, 6), (5, 3), (5, 6)], cents=up); counter(b + 4, [(3, 6), (7, 3), (5, 3), (0, 3)], cents=up, vel=0.82)
     fill(b + 3); fill(b + 7, groups=2)
     # ---- the end -----------------------------------------------------------------------------------------------
     b = section("end", 8)
@@ -532,12 +561,12 @@ WALLEQ = ["peak cutoff=850 q=0.6 gain=-12dB", "peak cutoff=160 q=0.7 gain=9dB", 
 TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T3_TS", "1") == "1") else ""
 LEAD = os.environ.get("C12T3_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 2 else "") + (" fx.6.mix=0" if LEADREV else ""))
 KITTRIM = float(os.environ.get("C12T3_KITTRIM", "0"))                  # bench only: dB on the kit's six faders together (they give half: the bus's glue and clipper)
-KITBUS = float(os.environ.get("C12T3_KITBUS", "0.2" if R >= 3 else ("1.5" if R >= 2 else "0")))  # v2: dB at the END of the kit's three buses (dB for dB): the kit against the rest
+KITBUS = float(os.environ.get("C12T3_KITBUS", "0.0" if V5ARCH else ("0.2" if R >= 3 else ("1.5" if R >= 2 else "0"))))  # v2: dB at the END of the kit's three buses (dB for dB): the kit against the rest
 BASSEQ = [x for x in os.environ.get("C12T3_BASSEQ", "peak cutoff=150 q=1 gain=3dB" if R >= 2 else "").split(";") if x]   # v2: more bands on the bass's bus (114 to 156 Hz stood 4 to 6 short)
 if KITTRIM:
     for _k in ("kick", "snare", "cym", "toms", "hat", "ride"): G[_k] = f"{float(G[_k]) + KITTRIM:g}"
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
-DYN = ([(0, -1), (4, -6), (6.9, -6), (7, -3), (8, 0), (64, 0), (64.01, -7), (68, -6), (72, -6.5), (74, -6), (75, -2.5), (76, -2.0), (79.9, -2.0), (80, 0)] + ([(83.9, 0), (84, -5.5), (90.9, -5.5), (91.5, -2.5), (92, 0)] if V4PUMP else []) + [(110, 0), (112, -4), (112.01, -1), (116, -4)]
+DYN = ([(0, -1), (4, -6), (6.9, -6), (7, -3), (8, 0), (64, 0), (64.01, -7), (68, -6), (72, -6.5), (74, -6), (75, -2.5), (76, -6.0 if V5ARCH else -2.0), (79.6 if V5ARCH else 79.9, -6.0 if V5ARCH else -2.0), (80, 0)] + ([(83.9, 0), (84, -5.5), (90.9, -5.5), (91.5, -2.5), (92, 0)] if V4PUMP else []) + [(110, 0), (112, -4), (112.01, -1), (116, -4)]
        if V3ARR else [(0, -1), (4, -6), (6.9, -6), (7, -3), (8, 0), (64, 0), (64.01, -7), (68, -6), (72, -6.5), (74, -6), (75, -1), (76, 0), (110, 0), (112, -4), (112.01, -1), (116, -4)])
 
 
@@ -562,10 +591,10 @@ def song():
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
-        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])),
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
-        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
-        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}]),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])),
         t("lead", LEAD, sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
     ] + ([t("lead2", LEAD, pan=0.25, sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB"})] if V3ARR else []) + [
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
@@ -582,7 +611,7 @@ def song():
                   "fives of sixteenths; and every plucked string sounds its written pitch (the pin's tune_sounding). " if R >= 2 else "") +
                   ("v3: guitars sculpted against the records' curve; true 10:6 polymeter carried across clean cells, chugs, bass and drums; "
                   "Dorian counter-line on lead2 in chorus 2 and 3; solo over its own F# Dorian chords (A-E-B-C#m/E) in F#4-F#6. " if R >= 3 else "") +
-                  ("v4: pure-octave f3-org playing exact 10:12:15 minor triads (0.0-cent common-tone lock across every bar of pump1 and pump2) and 4:5:6 major triads (sounding the pure 5:3 Dorian sixth on B major); bare -5.5 dB glass pump over microtonal 10:6 cells in pump2 laps 1-2 slamming into full band + two-octave lead/lead2 at lap 3. " if R >= 4 else "") + "Generated by compose/chirpers12/src/chirpers12-t3.py."),
+                  ("v4: pure-octave f3-org playing exact 10:12:15 minor triads (0.0-cent common-tone lock across every bar of pump1 and pump2) and 4:5:6 major triads (sounding the pure 5:3 Dorian sixth on B major); bare -5.5 dB glass pump over microtonal 10:6 cells in pump2 laps 1-2 slamming into full band + two-octave lead/lead2 at lap 3. " if R >= 4 else "") + ("v5: 4+4 breathing Dorian solo opening (f3-org + mel + whole-bar bass + sparse ride/kick at -6.0 dB) slamming into full band + lead2 harmony at bar 81; soaring 5:3 FIVE counter-line on lead2 in chorus 3 bars 5-8; 8.5-16 kHz cymbal air lift holding all 38 bands inside +/-4.4 dB and density_cv at 0.28/0.29. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t3.py."),
         "tempo": BPM, "meter": "15/8", "a4": A4, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         **({"patches": {"f3-org": {"about": "Five to Three's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb.", "extends": "hammond-b3", "synth": {"layers": [{"partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]}]}, "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}}} if V4ORG else {}),
         "buses": {
@@ -592,8 +621,8 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=9000 gain=-1dB" if V4PUMP else "highshelf cutoff=9000 gain=-2dB", "lp cutoff=14250 q=0.8"]}] + kg},
-            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=14250 q=0.8"]}] + kg},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=9000 gain=0.5dB" if V5ARCH else ("highshelf cutoff=9000 gain=-1dB" if V4PUMP else "highshelf cutoff=9000 gain=-2dB"), "lp cutoff=16000 q=0.8" if V5ARCH else "lp cutoff=14250 q=0.8"]}] + kg},
+            "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=15000 spread=0.6" if V5ARCH else "reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=16000 q=0.8" if V5ARCH else "lp cutoff=14250 q=0.8"]}] + kg},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}] + kg},
             "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]}]},
             "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=46 q=1.5 gain=-3.5dB", "peak cutoff=92 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"] + BASSEQ},
