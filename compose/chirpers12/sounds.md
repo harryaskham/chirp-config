@@ -153,3 +153,15 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - THE SCORER'S SECTIONS in a song of two levels (tools/compscore.py, frames): every feature is measured against the song's own spread, so
   loud sections are all alike and quiet ones all alike. New to it: the riff's texture in a NEW KEY (verse 2 in C: 0.49). Not new: fewer
   players, the bass's octave, a lap of chords, or a new key under the walls and the organ.
+
+## What a third round on Five to Four read of the scorer's cuts and of a level (chirper-zero, 29 Nov 03:20; v3 published, kept on judgment)
+
+- A SCORE ON MANY SEEDS DOES NOT TAKE OUT A CUT'S PLACE. v2 and v3 on eight seeds, paired: v3 1.46 under in the mean, steadily (1.15 to
+  2.33 under on six; seeds 0 and 11 are -3.65 and +1.41). Through a chorus with a chord a bar the scorer's novelty lies flat about its
+  line (0.14 to 0.21 against 0.15) and it cuts where a tie falls: v2 at bars 40 and 44 on seven seeds, v3 at 42 on five. A tie falls one
+  way for one file on every seed, so more seeds do not average it away.
+- TO READ TWO VERSIONS LIKE FOR LIKE: force the same cut places in both and take the scorer's own section vectors (b/forcedall.py in
+  ~/.local/state/chirper-zero/c12/t5-v3/b/). Here: +0.021 of share with their own cuts, -0.0025 with the cuts alike (sixteen readings;
+  by seed from -0.032 to +0.024). b/novread.py prints the novelty a bar: how near a seam is to being a cut.
+- A BARE PASSAGE RAISES EVERY QUIET BAR: with the stair's first two laps bare the loudness step's make-up rose 0.2 dB and the song's
+  last two bars (-27 and -37 dBFS) read 0.6 and 0.7 over v2's. A master lane over those bars is dB for dB (half a dB down: +0.1, +0.2).

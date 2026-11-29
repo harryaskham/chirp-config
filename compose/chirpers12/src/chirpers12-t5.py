@@ -72,10 +72,11 @@ NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 F0 = A4 * 2 ** ((32 - 69) / 12)          # G sharp 1: 52.148 Hz
 PURE3 = 1200 * math.log2(5 / 4) - 400    # a pure major third against the tempered one: -13.686 cents
 GLIDE = 0.06                 # beats the filter takes from one harmonic to the next (36 ms)
-R = int(os.environ.get("C12T5_R", "2"))                      # the round: 2 (the default) writes v2 as published, byte for byte; 3 and 4 are v3, BUILT AND NOT PUBLISHED
-# R=3 (29 Nov 01:40): the mend and the stair in pure thirds: 93.0 / 90.8 against v2's 98.3 / 91.4. R=4 (29 Nov 02:45): the form: `C12T5_R=4 C12T5_THIN=1` is that round's
-# build 2 (verse 2 in C; the solo over the riff in E; the stair's first two laps alone): 94.7 / 92.8; `C12T5_R=4 C12T5_SOLOE=0 C12T5_OPENTRIM={}` its build 1 (94.7 / 92.0).
-# Every floor of sound held both times; the score's did not, on the recurrence term's cuts. Notes in the climb.
+R = int(os.environ.get("C12T5_R", "4"))                      # the round: 4 (the default) writes v3 as published (29 Nov 03:20); C12T5_R=2 writes v2 byte for byte
+# R=3 (29 Nov 01:40, not published): the mend and the stair in pure thirds: 93.0 / 90.8 against v2's 98.3 / 91.4. R=4: THE FORM: verse 2 in C; the solo over the riff
+# in E; the stair's first two laps alone; the end's level lane. Built three times before it went out: `C12T5_R=4 C12T5_THIN=0 C12T5_SOLOE=0 C12T5_OPENTRIM={}
+# C12T5_ENDTRIM=0` is the first (94.7 / 92.0), `C12T5_R=4 C12T5_ENDTRIM=0` the second (94.7 / 92.8), no switch the third, v3 (94.672 / 92.783), each byte for byte.
+# v3 is KEPT ON JUDGMENT: over eight seeds it reads 1.46 under v2 in the mean, on where the scorer cuts chorus 1 (notes in the climb).
 # v3, THE STAIR THAT CLIMBS DOWN: each of the stair's chords a PURE major third above the last: bar k stands k x 13.686 cents under its tempered place, each lap 41.06
 # under the lap before (three pure thirds are 125 to 128 of the octave); chorus 3 comes home
 STAIRPURE = R >= 3 and os.environ.get("C12T5_STAIR", "1") == "1"
@@ -102,7 +103,7 @@ OPENTRIM = json.loads(os.environ.get("C12T5_OPENTRIM", '{"cl": [-0.7, 0.0, 0.6, 
 FIFTH = 1200 * math.log2(3 / 2) - 700    # a pure fifth against the tempered one: +1.955 cents
 STAIRC = []                  # the stair's bars: (bar, cents)
 # two candidates benched raw on 29 Nov and not built: the scorer made no section of either
-STAIRTHIN = R >= 3 and os.environ.get("C12T5_THIN", "0") == "1"       # the stair's first two laps alone: organ, bass and lead; the kit ride and kick
+STAIRTHIN = R >= 3 and os.environ.get("C12T5_THIN", "1" if R >= 4 else "0") == "1"       # the stair's first two laps alone: organ, bass and lead; the kit ride and kick
 SOLOTHIN = int(os.environ.get("C12T5_SOLOTHIN", "0")) if R >= 3 else 0  # the solo's first bars over keys, bass and kit alone (bars)
 SOLOKEYS = os.environ.get("C12T5_SOLOKEYS", "org")
 T = {}
@@ -508,6 +509,10 @@ LEAD = os.environ.get("C12T5_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount
 SINGSTR = os.environ.get("C12T5_SINGSTR", "")                           # the singing guitars' string, as overrides of the patch
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
 DYN = json.loads(os.environ.get("C12T5_DYN", "[[0,3],[4,3],[6,-8],[8,-9.5],[11.9,-9.5],[12,0],[72,0],[72.01,-9.5],[84,-9.5],[84.01,-6.5],[92,-6.5],[95,-1],[96,0],[130,0],[132,-3],[132.01,-9.5],[136,-9.5],[138,-7],[140,-9]]"))
+# round 4's level build: the master's lane over bars 137 to 140 half a dB down (the bare stair lowers the song's loudness and the make-up raised the C's dying end
+# 0.6 and 0.7 dB over v2's: the seam into Round is as v2's)
+ENDTRIM = float(os.environ.get("C12T5_ENDTRIM", "-0.5")) if R >= 4 else 0.0
+if ENDTRIM: DYN = [p for p in DYN if p[0] <= 136] + [[136.01, -9.5 + ENDTRIM], [138, -7 + ENDTRIM], [140, -9 + ENDTRIM]]
 
 
 def song():

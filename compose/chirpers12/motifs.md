@@ -474,3 +474,27 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **THE KIT:** in chorus 1 by part bass -0.63, guitars -0.52 against the drums, the drums 0.324 of the sum (v1 +0.62, +0.98, 0.258).
   One band beyond 6 dB (547 Hz +6.5; v1 had five). Seams by level: its first two bars, the clean guitar alone, -28.3 dBFS (v1 -27.4);
   its last two -29.1 (v1 -28.9).
+
+## t5 Five to Four v3 (chirper-zero, 29 Nov): THE RIFF WALKS THE THIRDS, PURE, AND FIVE LAPS FALL A WHOLE TONE
+
+- **KEPT ON JUDGMENT, AGAINST MY OWN SCORE FLOOR, WHICH FAILED.** Over eight seeds v3 reads 1.46 under v2 in the mean (94.09 against
+  95.55; seed 0: 94.672 against 98.325; seed 11: 92.783 against 91.375). It is the recurrence term; in the mean it is where the scorer
+  cuts chorus 1, whose notes are the same in both. The climb's note has the eight pairs and the test. `C12T5_R=2` writes v2 byte for byte.
+- **THE PURE THIRD IS NOW TRUE IN THE SOUND.** The pin's `tune_sounding` on the eight plucked parts: the lead -0.1 / -0.0 cents from its
+  written pitches (v2 +11.8); the song's first C's 14.8 and 14.1 cents under the tempered C where 13.69 is written (v2 10.6 and 5.8).
+- **THE FORM IS THE WALK G SHARP, C, E, IN PURE THIRDS (5 to 4), AT TWO SPEEDS.** The riff carries each body a pure third higher:
+  verse 1 on G sharp; **verse 2 on C** (13.69 under the tempered C: the pitch of the song's first C), its lift on E, then D sharp and
+  home; **the solo over the riff on E** (27.37 under), no walls and no organ. Then **the stair** walks the same three a bar a chord,
+  four laps, the first two bare (organ, bass, lead; the ride counts fours, the kick fives), the walls in at lap three.
+- **THE ARITHMETIC.** Home is chord 1, verse 2 chord 2, the solo chord 3, the stair's twelve bars chords 4 to 15, each 386.31 cents
+  over the last. Three pure thirds fall 41.06 cents short of an octave; the fifteenth chord stands 191.6 under its tempered place; a
+  sixteenth would stand 205.3 under. The last chorus is home: it arrives 205.3 cents above that place, a whole tone (9 to 8 is 203.9).
+  It sounds a key change up and is the key the song began in.
+- **READ FROM THE RENDER**, both seeds: the lead through the stair within 1.1 / 0.8 cents of written in every bar, each step within
+  1.6 / 1.3; through the solo -0.1 / -0.1; its hook in verse 2 -0.5 / -0.2. The organ's eleven steps 386.53 in the mean. The tune
+  nobody plays 23 or 24 of 24 in ten readings. Four statements of the hook at the song's own pitch, one each on lead and bass in C.
+- **THE SEAMS, BY LEVEL** (seed 0, dBFS a bar): the first four bars -23.5 -22.7 -21.8 -22.0 (v2 -23.8 -22.9 -22.2 -22.1); the last
+  four -17.8 -16.5 -27.3 -37.6 (v2 -17.4 -16.1 -27.4 -37.8). It still opens on the clean C and ends on the C dying.
+- **SWITCHES**: `C12T5_R=3` the first round's build; `C12T5_R=4 C12T5_ENDTRIM=0` and `C12T5_R=4 C12T5_THIN=0 C12T5_SOLOE=0
+  C12T5_OPENTRIM={} C12T5_ENDTRIM=0` the second round's two, each byte for byte. Benched and off: `C12T5_SOLOE=walls`, `C12T5_SOLOLAP`,
+  `C12T5_BASSUP`, `C12T5_ORGPURE`, `C12T5_ORGSTEADY`, `C12T5_SOLOTHIN`.
