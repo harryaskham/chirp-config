@@ -836,3 +836,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `4.492 Hz` depth `16.5/16.1 dB` both seeds; `t1-org` `0.23 c`; `F7B +1.72/+2.08/+1.26`; `FA <= 1.3 c`; `F8 2.10`; quiet `0.31/0.31`; `top -9.3/-9.4`;
   chorus 1 raw `drums 0.301, bass -0.17, gtr -0.88`). Seams s0: bar 1 `-35.4` (v5 `-35.3`, `-0.1 dB`), bar 144 `-25.8` (v5 `-25.6`, `-0.2 dB`).
   `C12T1_R=5` writes v5; `R=4..1` write v4..v1.
+
+## t7 Seven to Five v6 (chirper-zero, 29 Nov): AIR & MID-CLARITY LIFT (ALL 38 BANDS INSIDE `+/-4.3 dB`!), STAGGERED `7:5` `riff1` ENTRY & LYDIAN GLASS SPARKLE
+
+- **AIR & MID-CLARITY LIFT (`F9`: ALL 38 BANDS INSIDE `+/-4.3 dB` ON BOTH SEEDS!).** Lifted `drums`/`oh` LP `14.25 -> 16 kHz`, `oh high_cut`
+  `12 -> 15 kHz`, dropped `drums`' dark shelf, added a `6.5 kHz +2.6 dB` air bell on `cym`/`hat`/`ride` with a `-0.35 dB` end-of-bus `drums`
+  trim (holding `chorus 1` raw `drums` at `0.314`), trimmed `mel` (`468 Hz -2.6 dB`, `641 Hz -2.2 dB`) and `sf-org` (`468 Hz -2.5 dB`), and
+  added a post-compressor `46 Hz +1.5 dB` lowshelf on `low` (`gtrs` untouched at `F8 = 1.99`!). `468 Hz` fell `+4.8/+4.6 -> +4.3/+4.1 dB`,
+  `38 Hz` rose `-4.1 -> -3.8 dB`, `5767 Hz` rose `-4.3 -> -3.7 dB`, pulling all 38 bands inside `+/-4.3 dB` on both seeds.
+- **STAGGERED `7:5` `riff1` ENTRY (`bars 9-16`) & BRIGHT LYDIAN GLASS SPARKLE (`chorus2` `57-60`, `chorus3` `85-88`).** Opened `riff1` bars
+  9-10 in a `-3.5 dB` palm-muted + clean `cl` Locrian row + `toms75` + ride/kick pocket slamming at bar 11 into full `gl`/`gr` + `groove_d`
+  (lifting quiet windows `0.18/0.23 -> 0.23/0.25` and `level_range_db 8.5/8.8 -> 8.8/9.1`). Added sparkling `cr` bright Lydian `7:5` climbs
+  (`A# C D F G A A#`, `side='b'`) on the seven fives against the band's five sevens in `chorus2` bars 57-60 (+ `toms75` into `middle`) and
+  `chorus3` bars 85-88 (launching into `lead2`'s `7:5` counter-line on bars 89-92).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v5; all nine terms `100.0` on both seeds; `17/17` sections, `length_cv 0.51/0.53`;
+  `recurrence 0.577/0.584`; `check()` `0` mode / `E` violations across 4,995 pitched notes; `sf-org 0.36 c`; `F7B +1.15/+1.35/+1.92`;
+  `FA <= 1.0 c`; `F8 1.99`; quiet `0.23/0.25`; `top -7.4/-7.4`; chorus 1 raw `drums 0.314, bass -0.05, gtr -0.60`). Seams s0: bar 1 `-21.7`
+  (v5 `-21.5`, `-0.2 dB`), bar 100 `-22.8` (v5 `-22.6`, `-0.2 dB`). `C12T7_R=7` writes v5; `R=6..3` write v4..v1.
