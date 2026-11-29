@@ -39,6 +39,12 @@ alone has the five. THE KIT ON ITS BUS.
 v4 (29 Nov), three switches, all on (--without-third --without-tune --without-top is v3 byte for byte). THE ROUND
 AT THE BAR HAS THREE VOICES: the bass sings the tune a bar behind the second guitar. THE LEADS AND THE CLEAN
 GUITARS IN TUNE (the pin's tune_sounding). A LOW-PASS AT 12 kHz ON THE KIT'S BUS.
+
+v5 (29 Nov), four switches, all on (--without-colour --without-triple --without-shape --without-dry is v4 byte for
+byte). TWO COLOURS AND TWO OCTAVES IN THE QUIET ROUND (clean2 is Rhodes at -15 dB, an octave under clean). A
+THREE-VOICE ROUND WHERE THE BAND IS (in a round at two beats the bass sings the hook two beats behind lead2 in the
+low octave while the rhythm guitars punch beat 1 only). THE WAY BACK SHAPED (kick rests for the first four bars).
+THE SECOND LEAD A SECOND COLOUR (lead2 dry and closer, 800 Hz cut and 250 Hz lifted).
 """
 import argparse
 import json
@@ -74,14 +80,22 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'back':   "v3: THE WAY BACK, eight bars between seven and five again: after the tritone the bass alone says the tune, twice, on the five, over kick and floor tom: no guitars, no cymbals",
     'bus':    "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to",
     'third':  "v4: THE ROUND AT THE BAR HAS THREE VOICES: from its seventh bar the bass sings the tune two bars behind the first guitar and one behind the second (it held one note a bar there): three voices, each a bar after the last, two bars before the kit comes in; the bass 8 dB down through that section (a lane on its track), so that it is a third voice and not a bass over two faint guitars",
-    'tune':   "v4: the two leads and the two clean guitars sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: the pin's plucked string otherwise sounds sharp, the more the higher: chirper-zero's finding, chirp-eco's fix): the round's voices an octave apart were not an octave apart",
+    'tune':   "v4: the two leads and the two clean guitars sound their written pitch (synth.layers.0.tune_sounding=true on lead-tape and m8-clean: chirper-zero's finding, chirp-eco's fix). READ IN v5 with chirper-zero's placeread.py on Round's own parts alone (two seeds each): lead (540 notes, D sharp 4 to D sharp 5) +6.8 / +6.9 without, -0.7 / -0.6 with; lead2 (482 notes, C sharp 3 to D sharp 5) +5.1 / +5.2 without, -0.6 / -0.5 with; clean (360 notes, D sharp 3 to D sharp 5) +4.5 / +4.4 without, +0.3 / +0.3 with",
     'top':    "v4: a low-pass at 12 kHz on the kit's bus (the band's sections read alone stood over at 14.8 kHz: the cymbals; chirper-zero's remedy)",
+    'colour': "v5: THE SECOND QUIET VOICE IS A SECOND COLOUR AND AN OCTAVE LOWER: clean2 is rhodes at -15 dB, base D sharp 3 (benched alone: -41.6 dBFS against clean's -41.7, +0.1 cents by placeread, 5.6 dB less at 600 to 1500 Hz where the quiet sections piled up at 877): in a round at the bar three voices are now three instruments in three consecutive octaves (clean guitar D sharp 4, Rhodes D sharp 3, bass D sharp 2); in five again the quiet round mirrors the two leads' octaves; at the end the Rhodes joins the clean guitar an octave under at no distance",
+    'triple': "v5: A THREE-VOICE ROUND WHERE THE BAND IS: in a round at two beats (24 bars), after one opening low root on beats 1 to 4, the bass leaves the roots and sings the hook two beats behind the second lead (four behind the first) in the low octave (D sharp 1 to D sharp 2, keeping the 44 to 71 Hz floor full); and the rhythm guitars punch their chords on beat 1 (beat 1 only, length 0.9 beats instead of holding 4.7 across the bar) so the three-voice canon breathes across beats 2 to 5 and the section steps cleanly apart from the riff",
+    'shape':  "v5: THE WAY BACK SHAPED: after seven's tritone wall, the kick rests for the first four bars of the way back (bass and floor tom only) and joins for the last four",
+    'dry':    "v5: THE SECOND LEAD A SECOND COLOUR: lead2 dry and closer (no quarter-note tape echo smearing the three-sixteenth round in five again, hall mix 0.06 for 0.22, 250 Hz +3 dB and 800 Hz -3 dB, gain -6 dB to match lead's level within 0.1 dB)",
 }
 ON = dict.fromkeys(SWITCHES, True)
 SHIPS_OFF = ()
 for _k in SHIPS_OFF:
     ON[_k] = False
-V4 = ('third', 'tune', 'top')                  # this round's switches: all three off is v3 byte for byte
+V5 = ('colour', 'triple', 'shape', 'dry')      # this round's switches: all four off is v4 byte for byte
+RHODES_GAIN = '-15dB'                          # clean2 with colour on (matches m8-clean at -2 dB within 0.1 dB, benched alone)
+DRY_GAIN = '-6dB'                              # lead2 with dry on (matches lead-tape at -5 dB within 0.1 dB, benched alone)
+DRY_FX = ' fx.4.mix=0 fx.6.mix=0.06 fx.3.bands.0.gain=-3dB fx.3.bands.1.gain=3dB'
+V4 = ('third', 'tune', 'top')                  # v4's switches
 THIRD = 6                                      # the round at the bar: the bar (from nought) at which the bass comes in as the third voice
 SOFT = 8                                       # dB the bass stands down there (a lane): as first written it came in 10 dB over the two guitars
 STRINGS = ('lead', 'lead2', 'clean', 'clean2') # the plucked ones that carry the tune
@@ -136,6 +150,7 @@ def build():
         return (ROOT + r, ROOT + r + (5 if r == 7 else 7), ROOT + r + 12)
     bar0 = 0
     second = 51 if ON['apart'] else 63                              # the second lead's octave where the two are meant to be told apart
+    c2base = 51 if ON['colour'] else 63                             # the second quiet voice's octave: an octave under clean when it is Rhodes
     for title, bars, kind in form():
         s0, s1 = bar0 * BEATS, (bar0 + bars) * BEATS
         six = kind in ('six', 'seven')
@@ -144,12 +159,15 @@ def build():
             voice('clean', s0, s1, 63)
         if kind == 'bar':
             voice('clean', s0, s1, 63)
-            voice('clean2', s0 + BEATS, s1, 63)
+            voice('clean2', s0 + BEATS, s1, c2base)
             if ON['third']:                                         # the third voice: the bass, another bar behind
                 voice('bass', s0 + THIRD * BEATS, s1, ROOT, vel=0.8)
         if kind == 'two':
             voice('lead', s0, s1, 63)
             voice('lead2', s0 + 2, s1, second)
+            if ON['triple']:                                        # the third voice: the bass, two beats behind lead2 (after one opening low root)
+                note('bass', s0, 3.8, ROOT + slow(0) - 12, 0.9)
+                voice('bass', s0 + 4, s1, ROOT - 12, vel=0.9)
         if kind == 'tempo':
             voice('clean', s0, s1, 51, vel=0.8)
             voice('flute', s0, s1, 63, speed=1.5, vel=0.8)          # three notes of this to two of that... two of this to three of that
@@ -173,7 +191,7 @@ def build():
             voice('lead2', s0 + STOP * BEATS + 2, s1, 63, six=True)
         if kind == 'five':                                          # first the round alone, as it was at the start; then everything
             voice('clean', s0, s0 + ALONE * BEATS, 63)
-            voice('clean2', s0 + BEATS, s0 + ALONE * BEATS, 63)
+            voice('clean2', s0 + BEATS, s0 + ALONE * BEATS, c2base)
             voice('lead', s0 + ALONE * BEATS, s1, 63)
             gap = NEAR if ON['near'] else BEATS                     # the second voice's distance: a bar (v1), or three sixteenths
             if ON['mirror']:                                        # the round, and then the tune and its mirror at no distance at all
@@ -185,7 +203,7 @@ def build():
             voice('lead', s0 + OVER * BEATS, s1, 63)
         if kind == 'end':
             voice('clean', s0, s1, 63, hold=True)
-            voice('clean2', s0 + 4 * BEATS, s1, 63, hold=True)       # the second voice comes in at no distance at all
+            voice('clean2', s0 + 4 * BEATS, s1, c2base, hold=True)   # the second voice comes in at no distance at all
         for b in range(bars):
             at, r, last = s0 + b * BEATS, slow(b, MIRROR if kind == 'mirror' else HOOK), b == bars - 1
             near = ON['near'] and kind == 'five' and b >= ALONE and (b < bars - LAST or not ON['mirror'])   # the bars where the round is at three sixteenths
@@ -221,9 +239,10 @@ def build():
                 note('bass', at + 3, 1.6, ROOT + r, 0.82)
             if kind == 'two':
                 for side in ('left', 'right'):
-                    note(side, at, 4.7, ','.join(name(x) for x in chord(r)), 0.92)
-                note('bass', at, 2.3, ROOT + r - (12 if b % 4 == 0 or ON['low'] else 0), 0.9)
-                note('bass', at + 3, 1.6, ROOT + r, 0.8)
+                    note(side, at, 0.9 if ON['triple'] else 4.7, ','.join(name(x) for x in chord(r)), 0.92)
+                if not ON['triple']:
+                    note('bass', at, 2.3, ROOT + r - (12 if b % 4 == 0 or ON['low'] else 0), 0.9)
+                    note('bass', at + 3, 1.6, ROOT + r, 0.8)
             if kind == 'seven':                                     # the wolf and the open fifth: B and F, then D sharp and A sharp
                 for side in ('left', 'right'):
                     for k in range(20):
@@ -264,9 +283,10 @@ def build():
                     note('snare', at + t, 0.25, 's', 0.95)
                 for k in range(10):
                     note('metal', at + k / 2, 0.4, 'rd', 0.45 if k % 2 == 0 else 0.65)
-            if kind == 'back':                                      # the riff's bar on the drums only: kick, and the floor tom where the snare was
-                for t in (0, 1.5, 3):
-                    note('kick', at + t, 0.25, 'k', 0.9)
+            if kind == 'back':                                      # the riff's bar on the drums only; with shape, the kick rests for the first four bars
+                if not (ON['shape'] and b < BACK // 2):
+                    for t in (0, 1.5, 3):
+                        note('kick', at + t, 0.25, 'k', 0.9)
                 for t in (2, 4):
                     note('toms', at + t, 0.3, 'ft', 0.8)
                 if b % 2:
@@ -309,14 +329,14 @@ def soft():
 def song():
     T, bars = build(), sum(f[1] for f in form())
     patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'clean': 'm8-clean', 'clean2': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape', 'lead2': 'lead-tape'}
+             'clean': 'm8-clean', 'clean2': 'rhodes' if ON['colour'] else 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape', 'lead2': 'lead-tape' + (DRY_FX if ON['dry'] else '')}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.45, 'clean2': 0.45, 'flute': 0.3, 'lead': -0.35, 'lead2': 0.35}
     return {
         'about': "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again. a4 442.49 Hz. v1: the shape standing." if not any(ON.values()) else "Round (chirper-one), Open Fifth t6. Five fifths folded are the pentatonic: on D sharp, the five black keys. Five cannot disagree (no semitone, no tritone between any two), so a tune on them can be sung against itself at any distance and any speed: the album's hook, in bars of five, alone; a bar late; as its own riff; two beats late; at three to two; upside down (the five are their own mirror image); and one note to a bar as its own bass. A sixth fifth brings the semitone, a seventh the tritone; then five again, and the tune with its mirror. a4 442.49 Hz. v2.",
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * BEATS}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['third'] and k == 'bass' else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS and not (ON['colour'] and k == 'clean2') else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['third'] and k == 'bass' else {'gain': RHODES_GAIN if ON['colour'] and k == 'clean2' else DRY_GAIN if ON['dry'] and k == 'lead2' else GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
