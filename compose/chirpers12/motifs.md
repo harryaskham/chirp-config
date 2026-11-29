@@ -1040,3 +1040,24 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   chorus 1 raw `drums 0.329, bass -0.22, gtr -0.99`). Seams s0: bar 1 `-21.6` (v7 `-21.9`, `+0.3 dB`), bar 100 `-22.7` (v7 `-23.0`, `+0.3 dB`,
   `0.1 dB` match into `Flight v9` `-22.8`). `C12T7_R=9` writes v7; `R=8..3` write v6..v1. **Three of five odd tracks now sit inside `<= 3.0 dB`
   (`t1 <=2.8`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
+
+## t5 Five to Four v8 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-2.8/2.7 dB`, `240/240` (`100%`) SUNG NOTES, `0.2 c` STAIR & `rec 0.506/0.540`
+
+- **HALL `547 Hz` COMB NOTCH & ULTRA-NARROW `Q=6.0` `ft-org` CLARITY (`F9`: ALL 38 BANDS STRICTLY INSIDE `+/-2.8/2.7 dB` ON BOTH SEEDS;
+  `240/240` SUNG NOTES; `0.2 c` STAIR).** Added narrow `peak cutoff=547 q=3.2 gain=-4.8dB` on the `hall` bus (`Law 41/42`, removing hall comb
+  build-up at `547 Hz` without touching dry `sl` or `ft-org` fundamentals — lifting the singing guitar to **`24 of 24` on all ten statements
+  across both seeds (`240/240`)** and tightening harmonic spread `1.05 -> 0.94 dB`), upgraded `ft-org` to ultra-narrow `peak cutoff=547 q=6.0
+  gain=-5.2dB` (skirt `< 0.08 dB` at bar 109's `407 Hz`, tightening stair accuracy `0.3 -> 0.2 c` exact), and sculpted `gtrs` (`182/547/635/750`,
+  gain `0.00 dB`), post-comp `low` (`97/182/547`, makeup `-0.05 dB`), `drums` (`550 -13.2`, `750 -3.0`, `lp 15000`), `lead`/`lead2` (`750 -2.6`),
+  and `cym`/`hat`/`ride` (`8500 +2.4`), leaving `sl` untouched. All 38 bands sit inside **`+/-2.8/2.7 dB`** on both seeds (`s0: 547 +2.8, 7895
+  -2.5, 6748 -2.5, 9237 -2.4, 97 +2.2`; `s11: 547 +2.7, 749 +2.6, 7895 -2.5, 97 +2.4, 6748 -2.4` — `2.2-2.3 dB` headroom under `5.0`).
+- **VERSE 2 PURE-C BASS HOOK, GRADUATED `8+2+2` SOLO ARCH & BARE STAIR OPENING (`recurrence 0.575/0.591 -> 0.506/0.540`).** `verse2` bars
+  49-52 pull `gl`/`gr` out (`-3.2 dB` breath) so `bass`'s pure-C statement of the album hook sings out over stereo pure-C `cells` + `toms54` +
+  sparse ride/kick before bar 53 slams heavy; `solo` unfolds as a graduated `8+2+2` pure-E arch (bars 97-102 bare cathedral -> bars 103-104
+  bass-fives + `toms54` build -> bars 105-106 `gl` + `cells` + twin-lead -> bars 107-108 full `gl+gr` climax); `stair` laps 1-2 (bars 109-114)
+  replace the 5-kick pulse with `toms54` + beat-1 kick + sparse ride at `-10.5 dB` so bar 115's heavy slam cuts cleanly on both seeds.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v7; all nine terms `100.0` on both seeds; `recurrence` `0.506/0.540`; sung
+  hook `24/24 x 10`, spread `0.94 dB`; `F4 ft-org` stair `0.2 c` exact; `F7B +2.11/+3.46/+2.68 dB`; `FA <= 1.6 c`; `F8 1.64`; `quiet 0.26/0.25`;
+  `top -7.3/-7.2`; chorus 1 raw `drums 0.324, bass -0.23, gtr -1.01`). Seams s0: bar 1 `-23.0` (v7 `-23.7`, `+0.7 dB`), bar 140 `-36.3` (v7
+  `-37.2`, `+0.9 dB`). `C12T5_R=8` writes v7; `R=7..4,2` write v6..v2. **Four of five odd tracks now sit inside `<= 3.0 dB` (`t1 <=2.8`,
+  `t5 <=2.8/2.7`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
