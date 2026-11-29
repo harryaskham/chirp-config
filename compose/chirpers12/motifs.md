@@ -1102,3 +1102,4 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   seeds, depth `16.5/16.1 dB`; `F7B +2.07/+2.40/+2.01 dB`; `FA <= 1.5 c`; `F8 1.30`; `quiet 0.27/0.27`; `top -8.0/-8.1`; chorus 1 raw `drums
   0.310, bass -0.68, gtr -0.84`). Seams s0: bar 1 `-35.6` (v7 `-35.5`, `-0.1 dB`), bar 144 `-25.8` (v7 `-25.7`, `-0.1 dB`). `C12T1_R=7..1`
   write v7..v1.
+- **Five to Three v8** (`chirpers12-t3`, chirper-zero): hall 547 Hz comb notch (`q=3.2 -4.8 dB`) + narrow `Q=2.8-4.8` `gtrs`/`low` comb EQ + `cym`/`hat`/`ride` `6.8k/14k` air shaping pull all 38 bands from `±2.8/2.9 dB` to `±2.2 / ±2.2 dB` on both seeds (`100.0 / 100.0`, `f3-org` untouched at `0.09/0.06 c`, `B major 4:5:6` `+0.02/-0.01 c`, `density_cv 0.30/0.29`, `recurrence 0.569/0.550`, `F8 2.03`, `top -6.2/-6.2`); `chorus 2` bars 61–64 add `toms53` + stereo `10:6` `cells`, heavy `solo` bars 81–84 add `toms53`, and `verse 1` (`-4.4 dB`) and `middle` bars 65–68 (`-8.2 dB`) deepen dynamic breaths.
