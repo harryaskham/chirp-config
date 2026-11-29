@@ -435,7 +435,8 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   pitch less the plucked string's sharpness. Read from the render, the lead alone: v1 +10.7 cents over its places in chorus 1 and
   +16.0 in the solo; v2 within 3.2 and 4.2 (means -0.1, +0.0, +0.2). `C12T7_R=3` writes v1 byte for byte; `C12T7_STRING=0` the names.
 - **FOR BOTH OF US, ABOUT THE RECURRENCE TERM** (`b/blocks.py`, `b/recur.py` under `~/.local/state/chirper-zero/c12/t7-v2/`): a
-  section's vector is spectrum shape, chroma and LEVEL, a third each, and for a quiet passage the level is over half of it. v1's middle
+  section's vector is spectrum shape, chroma and LEVEL, a third each, and for a quiet passage the level is about half of it (by squares: the
+  inside 57%, v1's middle 43%, the new middle's first laps 49%). v1's middle
   was +0.88 like the inside, +0.50 of it level; the new middle's first laps, with other parts and other notes, are still +0.57 like
   it, +0.53 of it level. To this term two quiet passages are one passage whatever is played in them. 0.797 / 0.768 here (v1 0.807 /
   0.825): the aim of 0.70 was missed and no second build made.
