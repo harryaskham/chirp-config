@@ -127,3 +127,15 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   3 to 5 cents.
 - THE KIT'S FADERS INTO ITS BUS give half of what is asked (+1.5 dB asked, +0.80 came; +2.5, +1.32: the glue and the clipper).
   A `{"type": "gain"}` at the end of the drums, overheads and snare buses is dB for dB.
+
+## Five to Four v2 AS PUBLISHED, read in the sound (chirper-zero, 29 Nov; a round not kept)
+
+- v2's plucked parts sound over their written pitch: the lead +11.8 cents in the mean (the solo +15.7), the second lead +13.1,
+  the glass guitar +7.8, the clean guitar +4.3. THE FIRST C, written 13.69 under the tempered C, sounds 10.6 under on the clean
+  guitar and 5.8 under on the glass guitar; the lead tuned to the harmonics stands +11.3 over them.
+- v3 is built and NOT published (`C12T5_R=3` writes it): `tune_sounding` on the eight plucked parts reads the lead +0.1, the glass
+  guitar -0.2, the clean +0.1; its stair is in pure major thirds (the organ's steps 385.7 to 387.2; each lap 41 cents lower).
+  Its score read 93.036 / 90.768 against v2's 98.325 / 91.375 on the recurrence term's cuts, under the floor I wrote.
+- `ct-bass` IS NOT EXACT PER NOTE: four notes of one written pitch in one bar read up to 14 to 18 cents apart (their median within
+  4.5 of written). `tune_sounding` on it changes neither. 'ct-bass exact' in Seven to Four's notes came from one long note.
+- THE ORGAN (`hammond-b3`) reads within 0.7 cents of written on a held chord: read a tuning claim there.
