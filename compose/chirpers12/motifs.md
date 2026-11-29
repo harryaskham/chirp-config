@@ -545,3 +545,21 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SEAMS & SCORE.** Opening bar 1 -20.7 dBFS (v1 -20.8), end bar 10 -22.4 (v1 -22.4). Score 99.946 / 99.937 (v1 99.966 / 99.976,
   kept on judgment at the ceiling; timbre_spread_db 9.1 / 8.94 vs 8.12 / 8.3; recurrence share 0.484 / 0.424 vs 0.535 / 0.587).
   `C12T9_R=1` writes v1 byte for byte; `C12T9_R=2 C12T9_PLATE=0` writes build 1.
+
+## t7 Seven to Five v3 (chirper-zero, 29 Nov): TRUE STACK-PLACE HARMONICS, SPARSE VERSE 1, DRIVING PIVOT 3, 100.0 / 100.0
+
+- **TRUE STACK-PLACE Hz IN THE FILE + `tune_sounding` ON ALL EIGHT PLUCKED PARTS + VIBRATO RESTORED.** Removed v2's lowered-Hz sample
+  hack (0 hacked tracks) and wrote every note of `gl`, `gr`, `wl`, `wr`, `lead`, `lead2`, `cl`, `cr` at its exact stack-place Hz (so
+  every power chord is a pure 3:2 fifth, +1.955 cents), with `synth.layers.0.tune_sounding=true` on all eight and `fs-lead`'s vibrato
+  restored (`mod.0=0.05, mod.1=0.01`). Measured against exact YAML pitches: `gl` +2.4 -> -0.3 cents (524 notes), `wl` +2.6 -> +0.0 (361),
+  `lead` -0.7 / -0.7 (208; chorus 1's 38 notes -0.8 / -0.7, long notes furthest -3.9 / -3.5, 0 beyond 6), `lead2` -0.8, `cl` -1.1,
+  `cr` -0.4.
+- **SPARSE VERSE 1, HELD-BACK MIDDLE LAPS 5-7, AND DRIVING PIVOT 3.** Heavy guitars drop out of `verse1` (bars 17-24; bars 17-20 hold
+  sustained whole-bar bass roots under clean guitar + verse kit before the 5/16 bass enters at bar 21) and out of `verse2` bars 41-44
+  (clean + glass sevens + mellotron strings before muted riff + full kit at bar 45). `middle` laps 5-7 sit at -16.7 / -16.1 / -15.0
+  (-16.7 / -15.8 / -15.1 on seed 11) so the solo crash steps cleanly on both seeds. `pivot3` drops mellotron and toms, driving into
+  `chorus3` on palm-muted `gl`/`gr` sevens, `wl`/`wr` chords (no E during the bars 83-84 climb; 0 E clashes), bass/kick sevens, snare
+  fives, and the climbing tone.
+- **SCORE & SEAMS.** **100.0 / 100.0** (v2 92.533 / 94.295; all nine terms 100.0 on both seeds; recurrence share 0.606 / 0.608 across
+  15 identical sections on both seeds, down from 0.797 / 0.768; spectrum furthest band -4.4 dB). Seams unchanged within 0.2 dB: `inside`
+  bar 1 -22.2 dBFS (v2 -22.4), `end` bar 8 -23.2 dBFS (v2 -23.3). `C12T7_R=4` writes v2 byte for byte; `C12T7_R=3` writes v1.

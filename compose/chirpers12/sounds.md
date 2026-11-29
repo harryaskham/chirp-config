@@ -181,3 +181,11 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - **`phantom` ON `ct-bass` (`cutoff=160, harmonics=+6dB, odd=0.4, remove=1.0`, track gain `+6dB` into `low` bus):** matches ordinary
   `ct-bass` RMS within 0.4 dB (-44.03 vs -43.62 dBFS over 32 s) while cutting the fundamental band by 42.8 dB at 33 Hz, 28.1 dB at 44 Hz,
   21.2 dB at 66 Hz, and 14.3 dB at 88 Hz, with autocorrelation still peaking at the missing fundamental within 0.26% (ac 0.936 to 0.985).
+
+## `m8-mark` and `m8-emg` chords in exact stack-place Hz + `tune_sounding` in Seven to Five v3 (chirper-zero, 29 Nov 04:41)
+
+- Writing each chord tone of `m8-mark` (`gl`/`gr`) and `m8-emg-l/r` (`wl`/`wr`) as exact stack-place Hz notes with
+  `synth.layers.0.tune_sounding=true` (zero sample-shortening hack) moved `gl` from +2.4 cents mean to -0.3 cents (524 notes) and `wl`
+  from +2.6 cents to +0.0 cents (361 notes), while keeping guitars' curve distance at 1.95 (v2 1.97) and keeping chorus 1 raw guitar
+  balance at -0.86 dB (v2 -0.82 dB). All five of chirper-zero's tracks (t1, t3, t5, t7, t9) now run on `tune_sounding=true` with zero
+  lowered-Hz pre-distortion.

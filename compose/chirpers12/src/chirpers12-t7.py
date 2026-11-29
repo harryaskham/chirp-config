@@ -51,7 +51,7 @@ second build, C12T7_R=1 round 1's third.
 import json, math, os, random
 
 OUT = os.environ.get("C12T7_OUT", os.path.join(os.path.dirname(__file__), "..", "..", "..", "songs", "chirpers12-t7.yaml"))
-R = int(os.environ.get("C12T7_R", "4"))                                 # the round: 4 (the default) is v2; 3 writes v1 as published, byte for byte; 2 round 2's build 2; 1 round 1's build 3
+R = int(os.environ.get("C12T7_R", "5"))                                 # the round: 5 (the default) is v3 (29 Nov); 4 writes v2 byte for byte; 3 writes v1 byte for byte; 2 round 2's build 2; 1 round 1's build 3
 BPM = 125.0
 A4 = 442.99                  # the album's table: 440 x 2^(11.73/1200): half a comma over the opener
 S16 = 0.25                   # a sixteenth, in beats
@@ -66,7 +66,13 @@ LYDIAN = {10, 0, 2, 4, 5, 7, 9}
 LOCRIAN = {10, 11, 1, 3, 4, 6, 8}
 # v2: the upper plucked parts are written in Hz, each note at its place's pitch less the string's own sharpness (the pin's plucked strings sound over a written
 # pitch by this part of a sample of their loop at 48 kHz: probed in Seven to Four); C12T7_STRING=0 writes names and bends as v1
-_s = os.environ.get("C12T7_STRING", '{"lead": 0.43, "lead2": 0.43, "cl": 0.38, "cr": 0.37}' if R >= 4 else "0")
+_s = os.environ.get("C12T7_STRING", "0" if R >= 5 else ('{"lead": 0.43, "lead2": 0.43, "cl": 0.38, "cr": 0.37}' if R >= 4 else "0"))
+TS = " synth.layers.0.tune_sounding=true" if (R >= 5 and os.environ.get("C12T7_TS", "1") == "1") else ""
+HZ_TRACKS = {"gl", "gr", "wl", "wr", "lead", "lead2", "cl", "cr"} if (R >= 5 and os.environ.get("C12T7_HZ", "1") == "1") else set()
+V1GTR = os.environ.get("C12T7_V1GTR", "none" if R >= 5 else "stab")
+V2GTR = os.environ.get("C12T7_V2GTR", "none" if R >= 5 else "stab")
+PIV3 = os.environ.get("C12T7_PIV3", "drive" if R >= 5 else "")
+V1SPARSE = R >= 5 and os.environ.get("C12T7_V1SPARSE", "1") == "1"
 STRINGS = json.loads(_s) if _s.strip().startswith("{") else ({k: float(_s) for k in ("lead", "lead2", "cl", "cr")} if float(_s) else {})
 T = {}
 SECT = {}
@@ -108,10 +114,11 @@ def note(track, at, ln, midi, vel, side, cents=None, gain=None, **expr):
     ms = sorted(midi) if isinstance(midi, (list, tuple)) else [midi]
     k = place(ms[0], side) if cents is None else None
     c = FIFTH * k if cents is None else cents
-    if track in STRINGS:                                     # v2: Hz, a note's own (a bend is the track's): each note of a chord at its own place
+    if track in STRINGS or track in HZ_TRACKS:               # v2: pre-distorted Hz; v3 (R>=5): exact stack-place Hz (0 sample hack) + tune_sounding on all 8 plucked parts
         for x in ms:
             cx = FIFTH * place(x, side) if cents is None else cents
-            f = A4 * 2 ** ((x - 69) / 12) * 2 ** (cx / 1200); f = f / (1 + STRINGS[track] * f / 48000.0)
+            f = A4 * 2 ** ((x - 69) / 12) * 2 ** (cx / 1200)
+            if track in STRINGS: f = f / (1 + STRINGS[track] * f / 48000.0)
             n = {"at": round(at, 5), "len": round(ln, 5), "pitch": f"{f:.4f}".rstrip("0").rstrip(".") + "hz", "vel": round(min(1.0, max(0.05, vel)), 3)}
             if gain is not None: n["gain"] = f"{gain:.1f}dB"
             if expr: n["expr"] = dict(expr)
@@ -177,11 +184,12 @@ def riff(b, n, vel=0.8, bass=True, back=True, gtr="all", clean=False, first=0):
         for f, k in enumerate(order):
             t = bar(b + i) + f * 5 * S16
             for g in ("gl", "gr"):
+                if gtr == "none": continue
                 j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
                 v = vel * (1 + RND[g].uniform(-0.04, 0.04))
                 if k == 6: ch, low = ([34, 46], 34) if g == "gl" else ([40, 52], 40)
                 else: ch, low = [SEVEN[k], SEVEN[k] + 7], SEVEN[k]
-                if gtr == "all" or k == 6:
+                if gtr == "all" or (gtr == "stab" and k == 6) or (gtr == "pm" and k == 6):
                     note(g, t + j, 3 * S16 * 0.97, ch, v, "d")
                     for m in (3, 4): note(g, t + m * S16 + j, S16 * 0.88, low, v * 0.76, "d", pm=PM)
                 elif gtr == "pm":
@@ -307,9 +315,16 @@ VTUNE = [V1, V2, V3, V4]
 
 def verse(b, second=False):
     if R < 2: riff(b, 8, vel=0.8); groove_d(b, 8)
-    elif not second: riff(b, 8, vel=0.8, gtr="stab", clean=True); groove_v(b, 8, vel=VKIT); drum("cym", "c", bar(b), 0.6)
+    elif not second:
+        if V1SPARSE:
+            riff(b, 4, vel=0.8, bass=False, gtr=V1GTR, clean=True)
+            for i in range(4): note("bass", bar(b + i), BAR * 0.99, 28 if i % 2 else 34, 0.55, "d")
+            riff(b, 4, vel=0.8, gtr=V1GTR, clean=True, first=4)
+            groove_v(b, 8, vel=VKIT)
+        else:
+            riff(b, 8, vel=0.8, gtr=V1GTR, clean=True); groove_v(b, 8, vel=VKIT); drum("cym", "c", bar(b), 0.6)
     else:                                                                    # verse 2 grows: its second half has the riff muted under it and the kit whole
-        riff(b, 4, vel=0.8, gtr="stab", clean=True); groove_v(b, 4, vel=VKIT); drum("cym", "c", bar(b), 0.6)
+        riff(b, 4, vel=0.8, gtr=V2GTR, clean=True); groove_v(b, 4, vel=VKIT); drum("cym", "c", bar(b), 0.6)
         riff(b, 4, vel=0.74, gtr="pm", clean=True, first=4); groove_d(b + 4, 4, vel=0.9)
     for k in range(2):
         for i, ph in enumerate(VTUNE):
@@ -337,20 +352,32 @@ def pivot(b, vel=0.7, build=False, kind=1):
         elif push:
             for k, s_ in enumerate(SEV):
                 note("bass", bar(b + i) + s_ * S16, 7 * S16 * 0.93, low, 0.45 * vel / 0.7, sd); drum("kick", "k", bar(b + i) + s_ * S16, 0.5 + 0.1 * i + (0.08 if k == 0 else 0))
+                if PIV3 in ("chug", "drive"):
+                    gp = 40 if i < 2 else 45
+                    for g in ("gl", "gr"):
+                        j = RND[g].gauss(0, 0.003) if g != "gl" else 0.0
+                        for m in (0, 2, 4): note(g, bar(b + i) + (s_ + m) * S16 + j, S16 * 0.88, gp, (0.64 + 0.08 * i) * (1.0 if m == 0 else 0.84), sd, pm=PM)
+            if PIV3 == "drive":
+                wc = [40, 47, 52] if i < 2 else [45, 57]
+                for w in ("wl", "wr"): note(w, bar(b + i), BAR * 0.96, wc, 0.52 + 0.09 * i, sd)
+            if PIV3 == "org":
+                op = [47, 54] if i < 2 else [45, 57]
+                for x in op: note("org", bar(b + i), BAR * 0.98, x, 0.72 + 0.05 * i, sd)
+    drive = push and PIV3 == "drive"
     for i in range(2):
         if not (bare or push) or (bare and LOWE): note("bass", bar(b + i), BAR * 0.99, 28, 0.45 * vel / 0.7, "d")
-        note("mel", bar(b + i), BAR * 0.99, 59, 0.5, "d", gain=6.0)
+        if not drive: note("mel", bar(b + i), BAR * 0.99, 59, 0.5, "d", gain=6.0)
         for f in range(7): tone(bar(b + i) + f * 5 * S16, 5 * S16 * 0.9, 4, "d", lev=PIVLEV)
     seq = []
     for i in range(2, 4):
         if not (bare or push): note("bass", bar(b + i), BAR * 0.99, 33, 0.45 * vel / 0.7, "b")
-        note("mel", bar(b + i), BAR * 0.99, 57, 0.5, "b", gain=6.0)
+        if not drive: note("mel", bar(b + i), BAR * 0.99, 57, 0.5, "b", gain=6.0)
         for f in range(7):
             k = min((i - 2) * 7 + f, 12) - 6; t = bar(b + i) + f * 5 * S16
             tone(t, 5 * S16 * 0.9, 4, "b", lev=PIVLEV, cents=FIFTH * k); seq.append((round(t, 5), 5 * S16 * 0.9, FIFTH * k))
     STAIRS.append((b + 2, seq))
     if not bare:
-        toms75(b, 4, vel=0.35 * vel / 0.7)
+        if not drive: toms75(b, 4, vel=0.35 * vel / 0.7)
         for i in range(2, 4):
             for k, f in enumerate(FIV): drum("snare", "s" if k % 2 == 0 else "g", bar(b + i) + f * S16, (0.4 + 0.05 * k + 0.12 * (i - 2)) * (1.15 if build else 1.0))
     drum("cym", "c", bar(b), 0.6)
@@ -484,13 +511,13 @@ def compose():
 
 
 # v2: the lead's own wobble narrowed so that a note stands on its place (the patch: a bite of 15 cents at the pick, 5 cents of chance a note, a vibrato of 20)
-LEAD = os.environ.get("C12T7_LEAD", "fs-lead synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01 synth.pitch.mod.2.amount=0.08" if R >= 4 else "fs-lead")
-MIDDYN = json.loads(os.environ.get("C12T7_MIDDYN", "[-4.85, -4.85, -8.25, -8.25, -7, -5.4, -4.6]"))                       # v2: the master's lane over the middle's seven laps, dB
+LEAD = os.environ.get("C12T7_LEAD", ("fs-lead" + TS + " synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01") if R >= 5 else ("fs-lead synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01 synth.pitch.mod.2.amount=0.08" if R >= 4 else "fs-lead"))
+MIDDYN = json.loads(os.environ.get("C12T7_MIDDYN", "[-4.85, -4.85, -8.25, -8.25, -8.0, -6.9, -6.4]" if R >= 5 else "[-4.85, -4.85, -8.25, -8.25, -7, -5.4, -4.6]"))                       # v2: the master's lane over the middle's seven laps, dB
 MIDBASS = [float(x) for x in os.environ.get("C12T7_MIDBASS", "-4,-2").split(",")]                         # v2: the bass's lane in the middle's laps 3-4 and 5-7
 KICK = os.environ.get("C12T7_KICK", "C2")                               # the kick's pitch (C2, 65.4 Hz; benched in round 2 at C sharp, D, D sharp, E, F: the low bands a little better, the kit against the records' kits worse: kept)
 LOWEQ = [x for x in os.environ.get("C12T7_LOWEQ", "").split(";") if x]  # more bands on the bass's bus
 KIT = f"ct-kit-common-time kit.k.pitch={KICK} kit.t1.pitch=A#3 kit.t2.pitch=F3 kit.t3.pitch=E3 kit.ft.pitch=A#2 kit.ft2.pitch=E2"
-RIG = "m8-mark synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
+RIG = "m8-mark" + TS + " synth.filters.0.cutoff.mod.0.amount=-2 synth.layers.0.thump.mod.0.amount=0.2"
 RIGEQ = json.loads(os.environ.get("C12T7_RIGEQ", '["peak cutoff=160 q=0.7 gain=7dB", "peak cutoff=250 q=2 gain=1dB", "peak cutoff=450 q=0.8 gain=-6dB", "peak cutoff=800 q=1 gain=-3dB", "peak cutoff=4500 q=0.8 gain=-5dB"]'))   # Five to Four v2's with its 250 Hz peak from +5 to +1 (benched here: 2.52 -> 1.94)
 WALLEQ = json.loads(os.environ.get("C12T7_WALLEQ", '["peak cutoff=850 q=0.6 gain=-12dB", "peak cutoff=160 q=0.7 gain=9dB", "peak cutoff=3000 q=1 gain=5dB", "peak cutoff=520 q=2 gain=-4dB", "highshelf cutoff=6000 gain=-2dB"]'))
 G = {k: v for k, v in (x.split("=") for x in os.environ.get(
@@ -536,8 +563,8 @@ def song():
     tracks = [
         t("gl", RIG, pan=-0.9, out="gtrs", fx=[geq]),
         t("gr", RIG + " fx.1.file=jester/cookie-monster synth.layers.0.pick=0.13", pan=0.9, out="gtrs", fx=[geq]),
-        t("wl", "m8-emg-l", pan=-0.7, out="gtrs", fx=weq),
-        t("wr", "m8-emg-r", pan=0.7, out="gtrs", fx=weq),
+        t("wl", "m8-emg-l" + TS, pan=-0.7, out="gtrs", fx=weq),
+        t("wr", "m8-emg-r" + TS, pan=0.7, out="gtrs", fx=weq),
         t("bass", f"ct-bass synth.layers.1.level={BSUB}dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], auto=blev),
         t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
@@ -548,18 +575,19 @@ def song():
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
         t("lead", LEAD, pan=-0.1, sends={"hall": "-10dB", "dly": "-14dB"}),
         t("lead2", LEAD, pan=0.3, sends={"hall": "-10dB", "dly": "-14dB"}),
-        t("cl", "ct-clean", pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("cr", "ct-glass", pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
+        t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
         t("tone", "sf-tone", pan=0.0, sends={"hall": TONEHALL}),
-    ] + ([t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"})] if ORG else [])
+    ] + ([t("org", "hammond-b3", pan=0.15, sends={"hall": "-12dB"})] if (ORG or PIV3 == "org") else [])
     return {
         "about": ("chirpers 12 (Open Fifth), track 7 by chirper-zero: Seven to Five. The middle of the spiral: from A sharp six fifths up and six fifths "
                   "down both come to E, a comma apart: the E the album began on and the E it ends on. Every note is tuned by its place in the stack of "
                   "fifths and is one of the album's roots at its own pitch; the six below are the dark verse, the six above the bright chorus. A bar of "
                   "35 sixteenths, seven fives against five sevens. A tone in every octave goes from A sharp to E: up or down? "
                   + ("v2: in the middle the whole row of twelve is handed down the band a lap at a time, clean guitars to bass to the riff guitars, and the tone rests; "
-                     "the lead and the clean guitars are written in Hz so that each note sounds at its place. " if R >= 4 else "") +
+                     "the lead and the clean guitars are written in Hz so that each note sounds at its place. " if R >= 4 else "")
+                  + ("v3: exact stack-place Hz in the file (zero sample hack) with tune_sounding on all eight plucked parts and vibrato restored; sparse verse 1 (no heavy guitars, sustained bass first four bars); middle laps 5-7 held back for the solo step; driving guitar pivot 3. " if R >= 5 else "") +
                   "Generated by compose/chirpers12/src/chirpers12-t7.py."),
         "tempo": BPM, "meter": "35/16", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
@@ -639,6 +667,9 @@ def check():
             if nn[0] in ("gl", "gr") and nn[7] == vs:
                 for e in range(int(round((nn[1] - bar(b0)) / S16)), int(round((nn[1] + nn[2] - bar(b0)) / S16 + 0.49)) + 1): on.add(e)
         out.append(f"F12 {vs}: sixteenths in which a riff guitar sounds: {len([e for e in on if 0 <= e < n * 35])} of {n * 35} ({len([e for e in on if 0 <= e < n * 35]) / (n * 35):.2f})")
+    if R >= 5:
+        bad_hz = sum(1 for k in HZ_TRACKS if k in STRINGS)
+        out.append(f"F3 exact stack-place Hz in YAML: {len(HZ_TRACKS)} plucked tracks, sample-hacked tracks {bad_hz}, tune_sounding {bool(TS)}")
     out.append(f"F1 bars {nb}, {nb * BAR * 60 / BPM:.1f} s before the tail; sections {[(k, v[0] + 1, v[0] + v[1]) for k, v in SECT.items()]}")
     return "\n".join(out)
 
