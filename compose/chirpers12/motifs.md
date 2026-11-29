@@ -729,3 +729,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `F2` opening & phrase EVERY READING HOLDS; `F4` fifths `+16.6 dB`; `F4B` phantom bass `28.1/42.8/21.2 dB`; `F7B` comb-free
   `+2.79/+1.50/+1.48 dB`; guitars curve `1.99`; chorus 1 raw `drums 0.323, bass -0.39, gtr -1.34`). Seams s0: bar 1 `-21.1` (v3 `-20.9`),
   bar 100 `-23.6` (v3 `-23.4`). `C12T9_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t1 Three to Two v5 (chirper-zero, 29 Nov): COMB-FREE ROOM 1.8s LEAD, PURE `3:2` ORGAN `t1-org`, BARE PENTATONIC HOOK ENTRY & 6+6 LEGATO-TO-SLAM SOLO ARCH
+
+- **COMB-FREE `room 1.8s` ON `lead`/`lead2` (`leadrev`) & PURE `3:2` `t1-org` (`sounds.md`).** Moved `lead`/`lead2` off `hall` onto
+  `fx.6.mix=0` + `leadrev` (`room 1.8s`) + `dly` `kind=room 1.8s`, pulling per-bar `max_over` down from `+2.69/+2.97/+2.16 dB` to
+  **`+1.72/+2.08/+1.26 dB`** — unifying all five of chirper-zero's tracks on comb-free `room 1.8s`. Added song-local pure-octave
+  `t1-org` (`partials 0.5/1/2/4`, exact `3:2` Hz open fifths `f0, f0*1.5, f0*2.0`) under `solo`, `chorus3`, and `twelve2` (measured
+  `twelve2` `E-B` `701.97 c`, `+0.01 c`; `chorus3` `C-G` `701.72 c`, `-0.23 c`).
+- **BARE FIRST HOOK ENTRY (`five` bars 1-4) & 6+6 LEGATO-TO-SLAM `solo` ARCH.** `five` bars 1-4 let the album hook's first statement
+  shine bare over bass + strictly-pentatonic `3:2` `cl`/`cr` fifth-arpeggios + sparse pocket drums (`-4.0 dB`) before heavy `gl`/`gr`
+  explode at bar 29; `solo` bars 1-6 open in a sparse `-4.5 dB` legato space (`t1-org` + `mel` + held bass + half-time pocket drums)
+  before slamming into full band + double-kick roll + `lead2` pure-fifth harmony on bars 11-12 into `chorus3`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v4; all nine terms `100.0` on both seeds; `variety density_cv` lifted
+  from `0.22/0.22` up to **`0.31/0.30`**; `structure length_cv 0.86/0.77`; `recurrence 0.437/0.400`; `0` bands beyond `4.9 dB`;
+  `endless.py` `0` flagged on both seeds in `twelve`/`twelve2`; comma `4.492 Hz`; guitars curve `2.07`; chorus 1 raw `drums 0.309,
+  bass -0.36, gtr -1.05`). Seams s0: bar 1 `-35.3` (v4 `-35.9`), bar 144 `-25.6` (v4 `-26.2`, right into Suspended v6 `-27.6`).
+  `C12T1_R=4` writes v4; `R=3` writes v3; `R=2` writes v2; `R=1` writes v1.

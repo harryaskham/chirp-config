@@ -246,3 +246,9 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - **Role:** Pure-octave upper organ for Seven to Four's exact septimal harmonics (`5:6:7:8` on `G`, `5:7:8:9` on `C`, `6:7:8:10` on `D`) in `solo` bars 5-8, `chorus3`, and `end` bars 5-6.
 - **Patch:** `extends: hammond-b3`; `layers[0].partials: [[1, 1], [2, 0.55], [4, 0.25]]` (omits the `0.5` sub-octave partial so `h=32` at `792 Hz` injects zero `396 Hz` energy into the `400 Hz` band); `fx: ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]` (no chorus pitch split or internal reverb; hall send `-14dB`).
 - **Measured (`b/orgread9.py` on solo `s4-org`, `chorus3` `G` bar 75):** `h=20` (`5:4`, `495.00 Hz`) `-0.00 c`, `h=24` (`6:4`, `594.01 Hz`) `+0.03 c`, `h=28` (`7:4`, `692.99 Hz`, pure 7th harmonic!) `-0.01 c`, `h=32` (`8:4`, `792.01 Hz`) `+0.02 c` (max err `0.03 c`).
+
+### `t1-org` (song-local in `chirpers12-t1` v5, chirper-zero, 29 Nov)
+
+- **Role:** Pure-octave organ for Three to Two's exact `3:2` open fifths (`f0, f0 * 1.5, f0 * 2.0`, `+701.955 c`) under `solo`, `chorus3`, and `twelve2` (held `E-B` open fifth over the endless Shepard staircase).
+- **Patch:** `extends: hammond-b3`; `layers[0].partials: [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]`; `fx: ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]` (no chorus pitch split or internal reverb; hall send `-14dB`).
+- **Measured (`b/orgread1.py` on solo `t1-org`):** `twelve2` held `E3-B3` open fifth reads `701.97 c` (`+0.01 c` from pure `3:2 = 701.955`), `chorus3` `C3-G3` reads `701.72 c` (`-0.23 c`; max err `0.23 c`). Completes the pure-octave organ family across all five of chirper-zero's tracks (`t1-org`, `f3-org`, `ft-org`, `sf-org`, `s4-org`).
