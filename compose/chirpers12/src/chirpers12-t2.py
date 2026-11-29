@@ -41,6 +41,12 @@ STRINGS IN TUNE (the pin's tune_sounding). THE KIT ON ITS BUS. OFF (--with-tight
 v4 (29 Nov), two switches, both on (--without-count --without-sweet is v3 byte for byte). SIX, EIGHT, NINE,
 COUNTED: one turn of six bars before six, eight, nine in which the kit alone says the three numbers. THE THIRD
 IS PURE where it is let in: in the third and the third again the chord on B is 4 to 5 to 6 of B.
+
+v5 (29 Nov), five switches on (--without-tight --without-count5 --without-full5 --without-second --without-soar is
+v4 byte for byte). TIGHT ON (amps to 150 Hz). FOUR, FIVE, SIX, COUNTED (five bars of kit counting 4 to 5 to 6,
+then both guitars and HOOK5 from bar 1, taking 3481 off 0.15). FULL5 (three octaves on D sharp and F sharp, clean
+on the five). SECOND VERSE & HELD EVOLVE (A3 = 220 Hz in the suspended pentatonic, 4-against-3 kick in verse 2).
+SOAR (lead an octave higher + 4-against-3 kick in the second half of the third again).
 """
 import argparse
 import json
@@ -67,16 +73,21 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'top':   "v2: the cymbals come up 2 dB (their track from -1 to 1 dB, where my other four songs have it); and the 2 dB cut above 9 kHz leaves the kit's bus, WHICH DOES NOTHING: no track here goes to that bus (none has `out: drums`): the bus, its room, its glue and its cuts have never been in the signal path (found after publishing: the render with the cut and the one without are the same wave)",
     'major': "v3: FOUR, FIVE, SIX: a new section after the third again (20 bars: four turns of five bars). The chord with its third, B D sharp F sharp, is 4 to 5 to 6, and so is the time, AND SO IS THE TUNING: D sharp has the bar (5 in 60 sixteenths: the right guitar's octave and a china: the third is home), B every fifteen sixteenths (4: bass and kick), F sharp every ten (6: the left guitar's octave and the snare; it comes in with the second turn); every note there is a ratio of B (D sharp 5/4, 13.7 cents under the tempered one; F sharp 3/2; the tune's E 4/3 and C sharp 9/8), so the chord does not beat. From the third turn the tune with its third, over five bars",
     'tune':  "v3: the plucked strings sound their written pitch (synth.layers.0.tune_sounding=true on the lead, the clean guitar and both rhythm guitars: chirper-zero's finding, chirp-eco's fix). READ IN v4 with chirper-zero's placeread.py, each part alone against its written notes: THE LEAD 4.8 cents over in the mean without it (to 11.5; 20 of its 59 long notes beyond 6) and 0.6 under with it (none beyond 6), one seed; THE CLEAN GUITAR 2.7 / 2.6 over without and 0.8 / 0.7 with (long notes beyond 6: 12 / 7, then 1 / 0), two seeds; THE LEFT RHYTHM GUITAR 1.9 / 1.5 over without and 0.8 / 0.6 under with, its notes scattered 12 to 18 cents either way with it or without: not shown to matter there; the right one not read. Level by the bar, with against without (bybar.py): the clean guitar's bars differ by 0.4 dB (sd; two seeds of the one patch differ by 0.8), the rhythm guitar's by 0.1, the lead's by 0.75",
-    'tight': "v3, WRITTEN AND SHIPPED OFF (--with-tight: 96.467 / 96.473 from v4's build, against 96.454 / 96.448 without; from v3's 96.240 / 95.799 against 96.225 / 96.225): the rhythm guitars' amps let through 150 to 220 Hz (fx.1.tight=150, as my other songs' guitars have it). The heavy sections read alone are 7.0 short at 156 Hz and at 213; with it 6.4 and 6.4: the hole is not the amps': the band at 156 Hz is D sharp 3's, THE THIRD THE SONG WITHHOLDS (and E3's, played one bar in four), and no note of B, E and F sharp lies in 197 to 230 Hz",
+    'tight': "v3 wrote it and shipped it off on v3's seed coin; v5 turns it ON (from v4's build --with-tight beat v4 on both seeds: 96.467 / 96.473 against 96.454 / 96.448): the rhythm guitars' amps let through 150 to 220 Hz (fx.1.tight=150, as my other songs' guitars have it), filling 156 and 213 Hz",
     'bus':   "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to (so `top`'s 2 dB above 9 kHz on that bus is now real when `top` is off)",
     'count': "v4: SIX, EIGHT, NINE, COUNTED: six bars (one turn) before six, eight, nine in which the kit alone says the three numbers: a china on the bar (six), the kick every nine sixteenths (eight), the snare every eight (nine): they meet at the turn, and there the band comes in and gives the three pulses their three notes",
-    'sweet': "v4: THE THIRD, WHERE IT IS LET IN, IS WRITTEN PURE: in the third and the third again, on the bars of B, the chord B D sharp F sharp is written as 4 to 5 to 6 of B (as four, five, six has it): both guitars, the clean guitar's run and the lead's D sharp: the D sharp 13.7 cents under the tempered one. NOT SHOWN IN THE SOUND: on the two guitars alone (beat2.py, line.py) the chord's envelope wavers no less than the tempered one's at any rate it should beat at, and the line near D sharp 3 lies 7 under to 20 over the pure one by the seed in both: the rhythm guitar's own notes scatter 12 to 18 cents (placeread), as much as the change. It stands on the clean guitar and the lead, whose pitch is within a cent in the mean, and those were not read in this build",
+    'sweet': "v4: THE THIRD, WHERE IT IS LET IN, IS WRITTEN PURE: in the third and the third again, on the bars of B, the chord B D sharp F sharp is written as 4 to 5 to 6 of B (as four, five, six has it): both guitars, the clean guitar's run and the lead's D sharp (13.7 cents under tempered). Not shown on the rhythm guitars (scatter 12 to 18 cents); VERIFIED IN v5 ON LEAD AND CLEAN ALONE (sweet-lead-clean.txt, seed 0): lead pure D sharp 4 (n=16, >=1b) reads -1.85 cents vs pure (-15.54 vs tempered); clean pure D sharp 3 (n=84) reads +0.46 cents vs pure (median -1.56; -13.23 vs tempered)",
+    'count5': "v5: FOUR, FIVE, SIX, COUNTED (mirrors six, eight, nine, counted) AND TUNE ENTRANCE OFF THE LINE: five bars (one turn) before four, five, six in which the kit alone counts 4 to 5 to 6 (kick every fifteen sixteenths, china on the bar, snare every ten); then in four, five, six BOTH guitars, bass and the five-bar tune HOOK5 enter together from bar 1 (eliminating the 3481 / 3485 cut that sat on 0.15 / 0.14)",
+    'full5':  "v5: FOUR, FIVE, SIX FULLER WITHOUT BREAKING ITS RULE (each pulse one note of the chord, pure ratios of B): right guitar's D sharp in three octaves (D#2, D#3, D#4: putting pure D#3 right in the 156 Hz hole), left guitar's F sharp in three octaves (F#2, F#3, F#4), and clean guitar pulsing pure D#3/D#4 on the five",
+    'second': "v5: SECOND VERSE AND HELD EVOLVE (still strictly on the suspended pentatonic B C# E F# A, zero D or D#): second verse's clean guitar adds A3 (220.25 Hz, filling the 213 Hz hole) in suspended voicings and its kick adds the 4-against-3 cross-rhythm (six=9, and six=3 once the flute enters); held's clean cell becomes (B2, E3, A3, F#3)",
+    'soar':   "v5: CLIMAX IN THE THIRD AGAIN: in the second half of the 32-bar reprise (bars 17 to 32), the lead jumps an octave higher (still pure ratios on B bars when sweet is on) and the kick adds a 4-against-3 accent on six=9",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('tight',)
+SHIPS_OFF = ()
 for _k in SHIPS_OFF:
     ON[_k] = False
-V4 = ('count', 'sweet')                        # this round's switches: both off is v3 byte for byte
+V5 = ('tight', 'count5', 'full5', 'second', 'soar')   # this round's switches: all five off is v4 byte for byte
+V4 = ('count', 'sweet')                        # v4's switches
 V3 = ('major', 'tune', 'bus', 'tight')         # this round's switches (tight ships off): the other three off is v2 byte for byte
 TURN5 = 60                                     # sixteenths in which five bars, four strokes of fifteen and six strokes of ten come together
 KIT = ('kick', 'snare', 'metal', 'toms')
@@ -102,6 +113,8 @@ def form():
             f.insert(9, ('six, eight, nine, counted', 6, 'count'))
     if ON['major']:
         f.insert(len(f) - 1, ('four, five, six', 20, 'major'))
+        if ON['count5']:
+            f.insert(len(f) - 2, ('four, five, six, counted', 5, 'count5'))
     return f
 ROOTS = ('B1', 'B1', 'E2', 'F#2')              # the riff's four bars: the three notes of the chord, as roots
 LOW = {'B1': 'B0', 'E2': 'E1', 'F#2': 'F#1'}     # the bass under the heavy sections: a five-string's low B (30.9 Hz)
@@ -150,6 +163,15 @@ def build():
                         note('kick', at, six, 1, 'k', 0.95)
                     if g % 8 == 0:
                         note('snare', at, six, 1, 's', 0.9)
+            if kind == 'count5':                                # 4 to 5 to 6 on the kit alone, one turn of five bars: 4 kicks (15), 5 chinas (12), 6 snares (10)
+                for six in range(BAR):
+                    g = b * BAR + six
+                    if g % BAR == 0 and b:
+                        note('metal', at, six, 6, 'x', 0.65)
+                    if g % 15 == 0:
+                        note('kick', at, six, 1, 'k', 0.95)
+                    if g % 10 == 0:
+                        note('snare', at, six, 1, 's', 0.9)
             if kind == 'chord':                                 # SIX, EIGHT, NINE: the chord's own numbers as three pulses; together every six bars
                 for six in range(BAR):
                     g = b * BAR + six
@@ -174,18 +196,21 @@ def build():
                 for six in range(BAR):
                     g = b * BAR + six
                     if g % BAR == 0:                            # five: D sharp, the bar: the third is home
-                        for n in ('D#3', 'D#4'):                # (a chord cannot be written in Hz: two notes)
+                        for n in (('D#2', 'D#3', 'D#4') if ON['full5'] else ('D#3', 'D#4')):   # (a chord cannot be written in Hz: a note each)
                             note('right', at, six, 11, pure(n), 0.95)
+                        if ON['full5']:
+                            for n in ('D#3', 'D#4'):
+                                note('clean', at, six, 8, pure(n), 0.7)
                         if b:
                             note('metal', at, six, 6, 'c' if g % TURN5 == 0 else 'x', 0.8 if g % TURN5 == 0 else 0.65)
                     if g % 15 == 0:                             # four: B, every fifteen sixteenths, across the bar line
                         note('bass', at, six, 14, 'B1' if g % TURN5 else 'B0', 0.92)
                         note('kick', at, six, 1, 'k', 0.95)
-                    if g % 10 == 0 and g >= TURN5:              # six: F sharp, every ten: it comes in with the second turn
-                        for n in ('F#2', 'F#3'):
+                    if g % 10 == 0 and (ON['count5'] or g >= TURN5):   # six: F sharp, every ten (from bar 1 when count5 already stated it)
+                        for n in (('F#2', 'F#3', 'F#4') if ON['full5'] else ('F#2', 'F#3')):
                             note('left', at, six, 9, pure(n), 0.95)
                         note('snare', at, six, 1, 's', 0.95)
-                if b >= bars // 2:                              # from the third turn the tune with its third, every note a ratio of B
+                if ON['count5'] or b >= bars // 2:              # from bar 1 when count5 preceded it, else third turn
                     for six, length, pitch in HOOK5[b % 5]:
                         note('lead', at, six, length - 0.3, pure(pitch), 0.9)
                 if last:
@@ -221,11 +246,13 @@ def build():
                 for six in range(BAR):
                     note('clean', at, six, 3, ARP4[six % 4], 0.8 if six % 4 == 0 else 0.6)
             if kind in ('held', 'coda') and not (kind == 'coda' and b >= bars - 4):
+                cell = ('B2', 'E3', 'A3', 'F#3') if ON['second'] and kind == 'held' else ARP4
                 for k in range(6):                              # the cell of four at half speed: six eighths a bar, round again every two bars
-                    note('clean', at, 2 * k, 6, ARP4[(b * 6 + k) % 4], 0.8 if (b * 6 + k) % 4 == 0 else 0.6)
+                    note('clean', at, 2 * k, 6, cell[(b * 6 + k) % 4], 0.8 if (b * 6 + k) % 4 == 0 else 0.6)
             if kind == 'verse':
+                arp = (('B2', 'E3', 'A3') if b % 4 < 2 else ('E3', 'A3', 'B3') if b % 4 == 2 else ('F#3', 'A3', 'C#4')) if ON['second'] and name == 'second verse' else ARP3
                 for six in range(BAR):
-                    note('clean', at, six, 3, ARP3[six % 3], 0.8 if six % 3 == 0 else 0.6)
+                    note('clean', at, six, 3, arp[six % 3], 0.8 if six % 3 == 0 else 0.6)
             if kind == 'coda' and b == bars - 4:
                 note('clean', at, 0, 44, 'E3', 0.7)             # the last word is the fourth: it does not come down
             # ---- the tune: withheld on the flute, landed on the lead
@@ -233,8 +260,10 @@ def build():
                 for six, length, pitch in TUNE[b % 4]:
                     note('flute', at, six, length - 0.5, pitch, 0.8)
             if kind == 'third':
+                hi = ON['soar'] and name == 'the third again' and b >= bars // 2
                 for six, length, pitch in HOOK[b % 4]:
-                    note('lead', at, six, length - 0.3, pure(pitch) if ON['sweet'] and CHORDS[b % 4] == 'B1' else pitch, 0.9)
+                    p0 = f'{pitch[:-1]}{int(pitch[-1]) + 1}' if hi else pitch
+                    note('lead', at, six, length - 0.3, pure(p0) if ON['sweet'] and CHORDS[b % 4] == 'B1' else p0, 0.9)
             # ---- the kit
             if kind == 'riff' or (kind == 'both' and b % 4 < 2):          # the kit has the three, and nothing between its beats
                 for six in (0, 8):
@@ -251,6 +280,10 @@ def build():
                     note('metal', at, six, 1, 'h', 0.7)
             if kind == 'verse':                                           # the hat has the four (with the clean guitar's cell), the stick the three
                 note('kick', at, 0, 1, 'k', 0.85)
+                if ON['second'] and name == 'second verse':
+                    note('kick', at, 9, 1, 'k', 0.72)
+                    if b >= 8:
+                        note('kick', at, 3, 1, 'k', 0.68)
                 for six in (4, 8):
                     note('snare', at, six, 1, 'ss', 0.7)
                 for six in (0, 3, 6, 9):
@@ -261,8 +294,8 @@ def build():
                 for six in (range(0, BAR) if last else (6, 9) if b % 2 else ()):
                     note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, six // 3)], 0.8 + 0.01 * six)
             if kind == 'third':
-                for six in (0, 6):
-                    note('kick', at, six, 1, 'k', 0.95)
+                for six in ((0, 6, 9) if ON['soar'] and name == 'the third again' and b >= bars // 2 else (0, 6)):
+                    note('kick', at, six, 1, 'k', 0.85 if six == 9 else 0.95)
                 for six in (4, 8):
                     note('snare', at, six, 1, 's', 0.95)
                 for k in range(9):                               # FOUR AGAINST THREE INSIDE THE BEAT: the ride has three to a beat
