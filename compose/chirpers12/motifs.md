@@ -693,3 +693,18 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v3; all nine terms `100.0` on both seeds; `0` bands beyond `4.5 dB`;
   guitars curve `2.03`; `recurrence 0.613/0.605`; `rhythm 0.42/0.42`; chorus 1 raw `drums 0.329, bass -0.51, gtr -0.86`). Seams s0:
   bar 1 `-22.4` (v3 `-22.2`), bar 100 `-23.5` (v3 `-22.2`). `C12T7_R=5` writes v3; `R=4` writes v2; `R=3` writes v1.
+
+## t3 Five to Three v4 (chirper-zero, 29 Nov): PURE-OCTAVE `f3-org` ON EXACT `10:12:15` MINOR & `4:5:6` MAJOR TRIADS (0.08-CENT COMMON-TONE PUMP LOCK) & GLASS-TO-SLAM ARCH IN PUMP 2
+
+- **PURE `10:12:15` MINOR & `4:5:6` MAJOR TRIADS ON `f3-org`.** Replaced `hammond-b3` (tempered thirds + 1.5/3 drawbars + 0.9 Hz chorus)
+  with song-local pure-octave `f3-org` (octave partials `0.5/1/2/4`, drive + horn tremolo, exact Hz). Across all 24 pump bars, each
+  bar's `6:5` minor third (`+315.641 c`) now becomes the next bar's root to **0.08 cents** (`pump1` root max `0.10 c`, third `-0.07 c`,
+  fifth `-0.02 c`, common tone `+0.08 c`; `pump2` root max `0.10 c`, third `+0.08 c`, fifth `+0.04 c`, common tone `-0.07 c`), eliminating
+  v3's `15.64`-cent common-tone jump at every bar line; `B`, `A`, and `E` sound pure `4:5:6` major triads (`chorus2` `B` major third `+0.02 c`).
+- **GLASS-TO-SLAM ARCH IN `pump2` (bars 85-100).** Laps 1-2 strip walls, chugs, kick, snare, and ride for a bare `-5.5 dB` glass pump
+  (`f3-org` + microtonal `10:6` stereo `cl`/`cr` cells + sustained bass pedal + `5:3` toms + clean lead climbing `+125.1 c`), then slam
+  back into full band + two-octave `lead`/`lead2` at bar 93 (`-16.6 -> -12.1 dBFS`, `+4.5 dB` lift) driving up to `+250.3 c` into `chorus3`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v3; all nine terms `100.0` on both seeds; `recurrence` aligned `17/17`
+  and dropped from `0.657/0.648` to `0.551/0.568`; `0` bands beyond `5.1 dB`; `F7B` comb-free `+2.70/+2.61/+1.94 dB`; guitars curve `2.22`;
+  all 8 plucked parts within `0.8 c`; chorus 1 raw `drums 0.336, bass -0.27, gtr -1.10`). Seams (`seclev3.py` quarters, s0): `cells` Q1 `-27.8`
+  (v3 `-28.3`), `end` Q4 `-29.0` (v3 `-29.6`). `C12T3_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.

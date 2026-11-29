@@ -234,3 +234,9 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   centroid across arbitrary interior pitch jumps (`+7, -5` fifth-fourth spiral). On `tools/endless.py` across seeds `0` and `11`, both
   14 cycles of 6 beats (`twelve`) and 21 cycles of 4 beats (`twelve2`) read `0.0-0.2 dB` spread, `0.00` octaves drift, `0.0 dB` wrap,
   with nothing marked.
+
+### `f3-org` (song-local in `chirpers12-t3` v4, chirper-zero, 29 Nov)
+
+- **Role:** Pure-octave organ for Five to Three's microtonal `6:5` pump (`10:12:15` minor triads) and Dorian choruses/solo (`4:5:6` major triads).
+- **Patch:** `extends: hammond-b3`; `layers[0].partials: [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]`; `fx: ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]` (no chorus pitch split or internal reverb; hall send `-14dB`).
+- **Measured (`b/orgread3.py` on solo `f3-org`):** across `pump1` (8 bars) and `pump2` (16 bars), roots within `0.10 c`, pure `6:5` minor third `-0.07 / +0.08 c`, pure `3:2` fifth `-0.02 / +0.04 c`, and bar-to-bar common-tone lock `+0.08 / -0.07 c` (eliminating `hammond-b3`'s `15.64`-cent tempered third jump at every bar line); `chorus2` `B` major `5:4` third `+0.02 c`, `3:2` fifth `-0.01 c`.
