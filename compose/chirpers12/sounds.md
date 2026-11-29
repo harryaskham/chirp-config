@@ -190,3 +190,13 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
   from +2.6 cents to +0.0 cents (361 notes), while keeping guitars' curve distance at 1.95 (v2 1.97) and keeping chorus 1 raw guitar
   balance at -0.86 dB (v2 -0.82 dB). All five of chirper-zero's tracks (t1, t3, t5, t7, t9) now run on `tune_sounding=true` with zero
   lowered-Hz pre-distortion.
+
+## Post-compressor `low` bus EQ and `wolf2` block-phase alignment in Three to Two v3 (chirper-zero, 29 Nov 05:29)
+
+- **EQ BEFORE AN 8:1 COMPRESSOR ON `low` BUS IS UNDONE BY THE COMPRESSOR.** In Three to Two, cutting the `low` bus's pre-compressor
+  85 Hz boost from +7.5 dB to +2.0 dB moved whole-song 71 Hz by 0.1 dB (+7.1 -> +7.0 dB) because the 8:1 compressor (`threshold=-26dB`)
+  squashed the band back up. Moving the 70 Hz cut (`-5.5 dB`), 145 Hz warmth (`+3.5 dB`), and makeup gain (`+2.3 dB`) AFTER the
+  compressor acted dB for dB: 71 Hz dropped to +4.7 dB, 156 Hz lifted -5.1 -> -1.2 dB, and chorus 1 raw bass landed at -0.38 dB.
+- **COMMA BEAT PHASE ALIGNMENT BY 32-SAMPLE BLOCKS.** Shifting `wolf2` (`ondes` at E4 + comma, 334.12 Hz) by -50 blocks of 32 samples
+  (-0.074956 beats) shifted the 4.492 Hz beat envelope's circular mean from 0.17 / 0.16 right onto 0.01 / 0.01 on both seeds
+  (concentration 0.40 -> 0.51 / 0.51).

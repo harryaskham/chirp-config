@@ -567,3 +567,22 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **SCORE & SEAMS.** **100.0 / 100.0** (v2 92.533 / 94.295; all nine terms 100.0 on both seeds; recurrence share 0.606 / 0.608 across
   15 identical sections on both seeds, down from 0.797 / 0.768; spectrum furthest band -4.4 dB). Seams unchanged within 0.2 dB: `inside`
   bar 1 -22.2 dBFS (v2 -22.4), `end` bar 8 -23.2 dBFS (v2 -23.3). `C12T7_R=4` writes v2 byte for byte; `C12T7_R=3` writes v1.
+
+## t1 Three to Two v3 (chirper-zero, 29 Nov): SCULPTED GUITARS, REWRITTEN 3:2 SOLO, 21-AGAINST-14 CROSS-PULSE, AND LOCKED COMMA PHASE
+
+- **GUITARS SCULPTED, 71 Hz TAMED, CHORUS 1 BALANCED.** Put `RIGEQ` on `gl`/`gr` and `WALLEQ` on `wl`/`wr` (guitars' curve distance
+  4.80 -> 1.92, top -6.0), trimmed `kick` at 68 Hz (-4 dB), and placed low-end EQ (`70 Hz -5.5 dB, 145 Hz +3.5 dB`) plus `+2.3 dB`
+  gain AFTER the `low` bus's 8:1 compressor. Whole-song 71 Hz dropped +7.1 -> +4.7 dB and 156 Hz lifted -5.1 -> -1.2 dB (0 bands beyond
+  5 dB on either seed, `spectrum` 100.0 / 100.0); chorus 1 raw balance landed at drums' share 0.313 (v2 0.242), bass -0.38 (+1.37),
+  guitars -1.06 (+0.73).
+- **REWRITTEN THREE-TO-TWO SOLO (bars 103-114).** Replaced v1's straight eighth-note noodle (peaking at B6) with a 12-bar solo in E4-G6:
+  hook theme with triplet turns -> climbing 3:2 triplet fifth leaps & 2/3-beat cross-bar arcs -> sixteenth climax landing on `PH_A` and
+  `PH_C` into chorus 3 (tuning -0.6 / -0.5 cents, bar spread 1.6 / 1.6 dB).
+- **21-AGAINST-14 (3:2) CROSS-PULSE.** Brought 3-against-2 across the heavy sections: 21 strokes of 2/3 beat per two 7/4 bars (locking
+  to beat 1 every 14 beats) on kick in `four` bars 7-12, `five`, `chorus1`, `twelve1`, `chorus2`, `solo`, `chorus3`, and on `gl`/`gr`
+  chugs in `chorus2`, `solo`, `chorus3` (keeping `chorus1`'s straight `3+3+2+3+3` chugs and sparse `verse2` distinct). Lifted `rhythm`
+  57.0 / 57.1 -> 79.4 / 78.9 and `variety` 93.3 / 100 -> 100 / 100 (`density_cv` 0.21 / 0.21).
+- **COMMA BEAT PHASE LOCKED TO THE EIGHTH.** Shifting `wolf2` by -50 blocks of 32 samples (-0.074956 beats) moved the 4.492 Hz comma
+  envelope's circular mean from 0.17 / 0.16 to 0.01 / 0.01 (concentration 0.40 -> 0.51 / 0.51).
+- **SCORE & SEAMS.** **97.425 / 97.366** (v2 93.269 / 94.547; eight of nine terms 100.0 on both seeds; recurrence 0.620 / 0.681). Seams:
+  bar 1 -34.8 dBFS (v2 -34.0), last bar -25.1 dBFS (v2 -24.1). `C12T1_R=2` writes v2 byte for byte; `C12T1_R=1` writes v1.
