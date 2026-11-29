@@ -1063,3 +1063,22 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `top -7.3/-7.2`; chorus 1 raw `drums 0.324, bass -0.23, gtr -1.01`). Seams s0: bar 1 `-23.0` (v7 `-23.7`, `+0.7 dB`), bar 140 `-36.3` (v7
   `-37.2`, `+0.9 dB`). `C12T5_R=8` writes v7; `R=7..4,2` write v6..v2. **Four of five odd tracks now sit inside `<= 3.0 dB` (`t1 <=2.8`,
   `t5 <=2.8/2.7`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
+
+## t9 Seven to Four v8 (chirper-zero, 29 Nov): ALL 38 BANDS INSIDE `+/-2.7 dB` ON BOTH SEEDS — 5-FOR-5 ODD TRACKS STRICTLY INSIDE `<= 3.0 dB`
+
+- **HALL `396/547 Hz` COMB NOTCHES & SIX-PEAK CLARITY (`F9`: ALL 38 BANDS STRICTLY INSIDE `+/-2.7 dB` ON BOTH SEEDS; `s4-sine` UNTOUCHED).**
+  Added narrow `396 Hz q=3.0 -5.6 dB` + `547 Hz q=3.2 -4.2 dB` comb notches on the `hall` bus (`Law 41/42`, leaving dry `s4-sine` untouched so
+  `F2` opening & hidden-hook phrase hold autocorrelation `1.000` and `55-77 Hz -113..-116 dB` on both seeds), and sculpted post-comp `low`
+  (`71/97/145/250/396/547`, makeup `-0.15 dB`), `gtrs` (`130/250/396/750/1200`, highshelf `2000 -9.0`, gain `+4.75 dB`), `drums`
+  (`250/400/547/750/1200/2800/4800`, highshelf `7000 +1.6`, gain `-1.00 dB`), `oh` (`7000 +2.6`), `lead`/`lead2` (`400/547/750/1200`),
+  `cl`/`cr` (`396/750`), `mel` (`396/547`), and `s4-org` (`Q >= 3.2` on `396/547/750`, holding `F4S` septimal `5:6:7:8` max err `0.02 c` exact).
+  All 38 bands fell from `+/-3.2` down to **`+/-2.7 / +/-2.7 dB`** on both seeds (`s0: 400 +2.7, 6748 -2.6, 749 +2.6, 7895 -2.5, 14792 -2.5`;
+  `s11: 400 +2.7, 749 +2.6, 6748 -2.6, 14792 -2.6, 7895 -2.6` — `2.3 dB` headroom under `5.0`), and `F7B` comb fell to `+1.93/+1.68/+0.92 dB`.
+- **HARMONIC-PURE `7:4` CRAFT (`F3 = 0`, `F6 = 0`).** `verse1` bars 19-22 add pure harmonic-series `glass()` (`8..20` on seven fours) +
+  `toms74` building verse 1 in a `4+4` arc into `chorus1`; `clean` bars 61-62 bloom pure septimal `s4-org` (`5:6:7:8` of `F`) stepping a pure
+  fifth up into `build` (`G`, bars 63-66).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v7; all nine terms `100.0` on both seeds; `recurrence` `0.450/0.398`; `F2`
+  autocorr `1.000`; `F3 = 0`; `F6 = 0`; `F4` weight `+16.6 dB`; `F4S` `0.02 c`; `F7B +1.93/+1.68/+0.92`; `FA <= 1.6 c`; `F8 1.94`, guitar top
+  `-5.7` dead on median; `quiet 0.28/0.29`; `top -5.7/-5.8`; chorus 1 raw `drums 0.326, bass -0.26, gtr -0.90`). Seams s0: bar 1 `-20.2` (v7
+  `-20.4`, `+0.2 dB`), bar 100 `-22.5` (v7 `-22.7`, `+0.2 dB`). `C12T9_R=7..1` write v7..v1. **5-FOR-5 odd tracks now strictly inside
+  `<= 3.0 dB` (`t9 <=2.7`, `t5 <=2.8/2.7`, `t1 <=2.8`, `t3 <=2.8/2.9`, `t7 <=2.9/3.0`).**
