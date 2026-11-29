@@ -911,3 +911,19 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   stair `0.3 c`; sung spread `1.05 dB`, all 10 statements `23-24/24`; `F7B +1.89/+3.27/+2.53`; `FA <= 1.7 c`; `F8 2.27`; `quiet 0.28/0.28`;
   `top -7.0/-7.0`; chorus 1 raw `drums 0.325, bass -0.18, gtr -1.20`). Seams s0: bar 1 `-23.8` (v5 `-23.9`, `+0.1 dB`, `0.6 dB` from `By Degrees v8`'s
   `-24.4` close), bar 140 `-37.4` (v5 `-37.4`, `0.0 dB` exact). `C12T5_R=6` writes v5; `R=5..2` write v4..v2. Completes our 5-for-5 v6 sweep (`t1 <=4.0`, `t3 <=3.5`, `t5 <=4.0`, `t7 <=4.3`, `t9 <=4.0 dB`).
+
+## t7 Seven to Five v7 (chirper-zero, 29 Nov): GUITARS & BUS CLARITY (ALL 38 BANDS INSIDE `+/-3.6 dB`, `F8 = 1.63`!) & MODE-PURE `sf-org` ARC IN `verse2` & `chorus2`
+
+- **GUITARS & BUS CLARITY + SUB/AIR POLISH (`F9`: ALL 38 BANDS INSIDE `+/-3.6 dB` ON BOTH SEEDS; `F8 = 1.63`!).** Sculpted `gtrs` (`240 Hz q=1.8 -1.5 dB`,
+  `560 Hz q=1.5 -2.4 dB`, `2800 Hz +1.4 dB`, `+0.55 dB` gain), post-compressor `low` (`Law 43`: `46 Hz` lowshelf `+2.6 dB`, `245 Hz q=1.8 -1.6 dB`,
+  `560 Hz q=1.8 -2.2 dB`, `+0.25 dB` gain), `cym`/`hat`/`ride` (`+5.8 kHz q=0.9 +2.2 dB` alongside `6.5 kHz +2.6 dB`), `drums` (`540 Hz -2.5 dB`,
+  end-of-bus `-0.55 dB`), `lead`/`lead2` (`560 Hz -2.0 dB`), and `cl`/`cr` (`540 Hz -1.5 dB`), leaving `sf-org` untouched. `468/641 Hz` fell
+  `+4.3/+4.3 -> +3.4/+3.3 dB`, `38 Hz` lifted `-3.8 -> -3.4/-3.5 dB`, `5767 Hz` dropped out of the furthest five, `F8` guitars curve tightened
+  `1.99 -> 1.63`, and all 38 bands sit inside `+/-3.6 dB` (`1.4 dB` headroom under `5.0`).
+- **MODE-PURE `sf-org` ARC IN `verse2` & `chorus2` (`0` mode violations, `0` different-`E` overlaps).** Layered `toms75` + dark-Locrian `sf-org`
+  `A#-E` tritone pedal on the sevens across `verse2` bars 45-48 (foreshadowing `solo`'s `sf-org` wedge straight into bare `pivot2`); bloomed
+  bright-Lydian upper-octave `sf-org` pure fifths (`[r+24, r+31]`) across `chorus2` bars 57-60, completing the three-chorus organ arc into `chorus3`.
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v6; all nine terms `100.0` on both seeds; `recurrence` `0.582/0.593`; `F3O sf-org`
+  `0.36 c` exact; `F7B +1.09/+1.40/+1.64 dB`; `FA <= 1.0 c`; `F8 1.63`; `quiet 0.23/0.25`; `top -6.2/-6.2`; chorus 1 raw `drums 0.316, bass +0.09,
+  gtr -0.65`). Seams s0: bar 1 `-21.9` (v6 `-21.7`, `-0.2 dB`), bar 100 `-23.0` (v6 `-22.8`, `-0.2 dB`, `0.4 dB` from `Flight v8`'s `-22.6` opener).
+  `C12T7_R=8` writes v6; `R=7..3` write v5..v1. **All five odd tracks now sit inside `<= 4.0 dB` (`t1 <=4.0`, `t3 <=3.5`, `t5 <=4.0/3.9`, `t7 <=3.6`, `t9 <=4.0 dB`).**
