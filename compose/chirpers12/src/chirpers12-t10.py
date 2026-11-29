@@ -56,6 +56,13 @@ drums highshelf 8500 Hz +1.5 dB). FADE (smooth 14-beat fade-out on home over bar
 E). BUILDG (G: sung turns 1-2 tighter palm-muted chugs with organ resting; turns 3-5 full chords + organ). CLEAN5
 (soft crash ring into G/D/A two-bar fifths; A clean octave doubling from m>=4; E clean + upper organ from m>=4).
 ROOM (lead-tape hall 2.8s to room 1.8s; stale v2 about updated).
+
+v7 (29 Nov), five switches on (--without-chug3 --without-clear2444 --without-e_crown --without-walk_in
+--without-eq_pure is v6 byte for byte). CHUG3 (3-sixteenth chugs in G: sung turns 1-2 and 3-sixteenth counting hat
+in walk keys 5-9, widening offgrid margin above 0.10). CLEAR2444 (guitars rest A: sung m=0..2 so bass sings clearly, pm build m=3, full band + steady
+vel 0.65 clean doubling at m=4, lifting 2228* from 0.17/0.19 to 0.27*/0.28* while 2444* stays 0.15*/0.16*). E_CROWN (octave-below twin-lead climax on lead2 across E: sung final 8 bars at
+exact +5.865 cents bend). WALK_IN (-4.5 to 0 dB beat 0..4 opening emergence on root and clean beside Seven to Four
+v4's -23.6 ending). EQ_PURE (drums highshelf 9500 Hz +1.0 dB + bass 38 Hz +1.5 dB peak; v7 about).
 """
 import argparse
 import json
@@ -100,12 +107,20 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'buildg': "v6: DYNAMIC BUILD INSIDE G: sung (20 bars of 4, five repeats): turns 1-2 (m < 8) hold organ out and play tighter palm-muted half-bar guitar chugs (pm=0.45); turns 3-5 (m >= 8) bring organ in and open the guitars to sustained chords",
     'clean5': "v6: CLEANER HANDOVERS AND TWO-BAR FIFTH BREATH: soft long crash ring (vel 0.55) on beat 1 of G, D and A and its fifth so the loud band releases naturally into the bare ondes; in A: sung clean octave doubling joins at m >= 4 (clearing the 2444 cut); in E: sung clean octave doubling and big's upper organ partials enter at m >= 4 so E builds into its climax",
     'room':   "v6: REPLACE lead-tape's DEFAULT hall 2.8s WITH room 1.8s (fx.6.kind=room fx.6.decay=1.8s), clearing the 526/528 Hz hall comb peaks, and update the stale v2 about string",
+    'chug3':     "v7: WIDEN offgrid_share MARGIN ABOVE 0.10 (0.10/0.11 -> 0.13+): G: sung turns 1-2 palm-muted chugs align to the 3-sixteenth cross-pulse (instead of straight 0, 2 beats), and keys 5-9 of the walk so far count on the 3-sixteenth cells",
+    'clear2444': "v7: LET A's BASS VERSE BREATHE AND LIFT 2228* (0.17/0.19 -> 0.27*/0.28*; 2444* stays 0.15*/0.16*): rhythm guitars rest on A: sung bars 1-3 (m=0..2) so bass sings the hook clearly over organ and drums, enter palm-muted on bar 4 as lead answers, and slam full with steady clean doubling (vel 0.65) at bar 5 (m=4)",
+    'e_crown':   "v7: TWIN-LEAD HOMECOMING CLIMAX IN E: sung (m >= 8, final 8 bars of 7/4): a second lead voice (lead2, room 1.8s, tune_sounding=true, -7 dB, pan -0.25) doubles the hook an octave below lead (E3..E4, exact +5.865 cents bend) as open-hat shimmer enters",
+    'walk_in':   "v7: GENTLE OPENING EMERGENCE INTO THE WALK SO FAR (bar 1 -19.5 -> -21.6 dBFS, key 1 -19.8 dBFS, right beside Seven to Four v4's -23.6 ending): -4.5 to 0 dB auto.lev fade-in over beat 0..4 on root and clean (keys 2-9 untouched at 0 dB)",
+    'eq_pure':   "v7: REFINE mellow's DRUMS HIGHSHELF (8500 Hz +1.5 -> 9500 Hz +1.0 dB so high-end brightness never pinches offgrid) AND ADD GENTLE bass 38 Hz +1.5 dB PEAK, plus v7 about string",
 }
 ON = dict.fromkeys(SWITCHES, True)
 SHIPS_OFF = ()
 for _k in SHIPS_OFF:
     ON[_k] = False
-V6 = ('mellow', 'fade', 'buildg', 'clean5', 'room')   # this round's switches: all five off is v5 byte for byte
+V7 = ('chug3', 'clear2444', 'e_crown', 'walk_in', 'eq_pure')   # this round's switches: all five off is v6 byte for byte
+BASS_EQ7 = [{'type': 'eq', 'bands': ['peak cutoff=38 q=0.9 gain=1.5dB']}]
+LEAD2_GAIN, WALK_IN_DB = '-7dB', 4.5
+V6 = ('mellow', 'fade', 'buildg', 'clean5', 'room')   # v6's switches
 ONDES_EQ = [{'type': 'eq', 'bands': ['peak cutoff=1010 q=1.0 gain=-6dB']}]
 V5 = ('two', 'round', 'answer', 'big', 'calm')   # v5's switches
 CO_ONDES = {'co-ondes': {'extends': 'ondes', 'gain': '-12dB', 'fx': []}}   # dry ondes: 0.0 dB pitch/length spread, 71.6 dB wolf beat depth
@@ -140,7 +155,7 @@ def form():
 
 
 def build():
-    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] or ON['twelve'] else []) + (['under'] if ON['walk'] and ON['under'] else [])}
+    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] or ON['twelve'] else []) + (['under'] if ON['walk'] and ON['under'] else []) + (['lead2'] if ON['e_crown'] else [])}
     def note(tr, at, length, pitch, vel=0.9, cents=0.0, **more):    # at and length in beats; EVERY pitched note carries its own bend
         n = {'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more}
         if tr not in ('kick', 'snare', 'metal', 'toms'):
@@ -157,9 +172,13 @@ def build():
             for d, dur in zip(HOOK[i % 4], KEYS[0][3]):             # one phrase of the hook, in bars of four as G will say it
                 note('clean', t, dur * 0.95, root + 24 + PENT[d % 5] + 12 * (d // 5), 0.7, c)
                 t += dur
-            if i >= 4:                                              # a hat counts the four from the fifth key
-                for q in range(PRE * 4):
-                    note('metal', at + q, 0.25, 'h', 0.3)
+            if i >= 4:                                              # a hat counts from the fifth key (3-sixteenth cells with chug3)
+                if ON['chug3']:
+                    for s in range(0, PRE * 16, 3):
+                        note('metal', at + s / 4, 0.25, 'h', 0.3)
+                else:
+                    for q in range(PRE * 4):
+                        note('metal', at + q, 0.25, 'h', 0.3)
                 if ON['under']:                                     # and a third ondes is the floor: the root an octave under
                     note('under', at, PRE * 4 - 0.1, root, 0.7, c)
         s0 = PRE * len(WALK) * 4.0
@@ -190,9 +209,12 @@ def build():
                     else:
                         note('lead', t, dur * 0.94, root + 24 + p, 0.9, c)
                         if ON['answer'] and key == 'A' and (m >= 4 if ON['clean5'] else m >= 8):
-                            note('clean', t, dur * 0.94, root + 36 + p, (0.55 if m < 8 else 0.68) if ON['clean5'] else 0.65, c)
+                            cv = 0.65 if (ON['clear2444'] or not ON['clean5']) else (0.55 if m < 8 else 0.68)
+                            note('clean', t, dur * 0.94, root + 36 + p, cv, c)
                     if key == 'E' and (not ON['clean5'] or m >= 4):   # at home everyone has it (with clean5: builds in from bar 5)
                         note('clean', t, dur * 0.94, root + 36 + p, 0.7, c)
+                    if ON['e_crown'] and key == 'E' and m >= 8:      # twin-lead octave-below climax across final 8 bars of 7/4 homecoming
+                        note('lead2', t, dur * 0.94, root + 12 + p, 0.86, c)
                     t += dur
                 if key == 'D' and m >= 1:                           # in D it is a round: the clean guitar a bar late (Round's way)
                     t = at
@@ -206,10 +228,22 @@ def build():
                         t += dur
                 ch = root + CHORDS[m % 4]
                 g_tight = ON['buildg'] and key == 'G' and m < 8     # G: sung turns 1-2 tighter palm-muted chugs, organ rests
+                a_bare = ON['clear2444'] and key == 'A' and m < 3   # A: sung bass verse bars 1-3: guitars rest so bass sings clearly over organ & kit
+                a_pm = ON['clear2444'] and key == 'A' and m == 3    # bar 4: palm-muted build as lead answers bass, slamming full at m=4
                 for side in ('left', 'right'):
-                    if g_tight:
-                        for q0 in (0, 2):
-                            note(side, at + q0, 1.7, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
+                    if a_bare:
+                        continue
+                    elif a_pm:
+                        for q0 in (0, 2, 4):
+                            note(side, at + q0, 1.6, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
+                    elif g_tight:
+                        if ON['chug3']:                             # G: sung turns 1-2 palm-muted chugs lock onto the 3-sixteenth cross-pulse
+                            for s in range(beats * 4):
+                                if (n * beats * 4 + s) % 3 == 0:
+                                    note(side, at + s / 4, 0.65, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
+                        else:
+                            for q0 in (0, 2):
+                                note(side, at + q0, 1.7, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
                     else:
                         note(side, at, beats - 0.3, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.92, c)
                 if not g_tight:
@@ -294,29 +328,40 @@ def wolf_fade():
     return {'lev': {'points': pts, 'curve': 1}}
 
 
+def walk_open_lane():
+    """Gentle -WALK_IN_DB to 0 dB opening fade-in over beat 0..4 of the walk so far (keys 2-9 untouched)."""
+    return {'lev': {'points': [['0b', -WALK_IN_DB], ['4b', 0]], 'curve': 0}}
+
+
 def song():
     T = build()
     def track(k):
-        t = {'name': k, 'patch': patch[k] + (' fx.6.kind=room fx.6.decay=1.8s' if ON['room'] and k == 'lead' else '') + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), 'gain': GAIN.get(k, '-12dB'), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
+        g0 = LEAD2_GAIN if k == 'lead2' else GAIN.get(k, '-12dB')
+        t = {'name': k, 'patch': patch[k] + (' fx.6.kind=room fx.6.decay=1.8s' if ON['room'] and k in ('lead', 'lead2') else '') + (' synth.layers.0.tune_sounding=true' if ON['tune'] and (k in STRINGS or k == 'lead2') else ''), 'gain': g0, 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
         if ON['grow'] and k in BAND:
             t['gain'] = {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = lane()
         elif ON['fade'] and k == 'home':
             t['gain'] = {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = wolf_fade()
+        elif ON['walk_in'] and ON['walk'] and k in ('root', 'clean'):
+            t['gain'] = {'value': g0, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
+            t['auto'] = walk_open_lane()
         if ON['mellow'] and k in ('home', 'was', 'root', 'fifth'):
             t['fx'] = ONDES_EQ
+        elif ON['eq_pure'] and k == 'bass':
+            t['fx'] = BASS_EQ7
         if ON['bus'] and k in KIT:
             t['out'] = 'drums'
         return t
     patch = {'left': 'ct-twin fx.2.cone=4 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 fx.1.tight=150 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
-             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', **{k: 'co-ondes' if ON['calm'] else 'ondes' for k in ('home', 'was', 'root', 'fifth', 'under')}}
-    pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'lead': 0.15, 'home': -0.25, 'was': 0.25, 'root': -0.15, 'fifth': 0.15}
+             'clean': 'm8-clean', 'organ': 'hammond-b3', 'lead': 'lead-tape', 'lead2': 'lead-tape', **{k: 'co-ondes' if ON['calm'] else 'ondes' for k in ('home', 'was', 'root', 'fifth', 'under')}}
+    pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'lead': 0.15, 'lead2': -0.25, 'home': -0.25, 'was': 0.25, 'root': -0.15, 'fifth': 0.15}
     _, beats = form()
     return {
-        'about': "Comma (chirper-one), Open Fifth t10, the closer. The last three fifths of the album's twelve, G, D and A, and home to E: a comma above the E it began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; a riff of the five as fifths across every bar line. Then the band stops: one E at the pitch the walk has reached, the E the album began on beside it, 23.46 cents apart, beating; and the old one left alone. a4 444.49 Hz, each key 1.955 cents up. v1: the shape standing." if not any(ON.values()) else ("Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v6." if ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far: the album's nine keys, E to C, two bars each, an ondes on each root and its just fifth, which is the next root: nine pure fifths and the pitch is 17.6 cents up. Then the last three fifths, G, D and A, and home to E, a comma above the E the album began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; the band a little bigger with each. Then the wolf: the E reached and the E it began on, side by side, beating four and a half times a second; and the old one left alone. a4 444.49 Hz. v2."),
+        'about': "Comma (chirper-one), Open Fifth t10, the closer. The last three fifths of the album's twelve, G, D and A, and home to E: a comma above the E it began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; a riff of the five as fifths across every bar line. Then the band stops: one E at the pitch the walk has reached, the E the album began on beside it, 23.46 cents apart, beating; and the old one left alone. a4 444.49 Hz, each key 1.955 cents up. v1: the shape standing." if not any(ON.values()) else ("Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v7." if ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v6." if ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far: the album's nine keys, E to C, two bars each, an ondes on each root and its just fifth, which is the next root: nine pure fifths and the pitch is 17.6 cents up. Then the last three fifths, G, D and A, and home to E, a comma above the E the album began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; the band a little bigger with each. Then the wolf: the E reached and the E it began on, side by side, beating four and a half times a second; and the old one left alone. a4 444.49 Hz. v2."),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{beats:g}b', 'tail': '6s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['highshelf cutoff=8500 gain=1.5dB'] if ON['mellow'] else [])}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['highshelf cutoff=9500 gain=1dB'] if ON['mellow'] and ON['eq_pure'] else ['highshelf cutoff=8500 gain=1.5dB'] if ON['mellow'] else [])}]}},
         **({'patches': CO_ONDES} if ON['calm'] else {}),
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
         'tracks': [track(k) for k in T],
