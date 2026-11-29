@@ -658,3 +658,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   `0` bands beyond `4.7 dB`; guitars curve `2.08`; chorus 1 raw `drums 0.312, bass -0.36, gtr -1.02`; comma `4.492 Hz`, `16.4/16.5 dB`,
   circular mean `0.02/0.00`; per-bar comb `lead +2.69/+2.97`, `lead2 +2.16 dB`). Seams s0: bar 1 `-35.9` (v3 `-34.8`), last bar `-26.2`
   (v3 `-25.1`). `C12T1_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t9 Seven to Four v3 (chirper-zero, 29 Nov): 400 Hz CURED (END UPPER-HARMONIC SHIMMER & CHORD COUNTERPOINT), COMB-FREE ROOM 1.8s LEAD, PURE-HARMONIC RIFF3 CLIMAX & GUITARS CURVE 1.81
+
+- **400 Hz CURED WITHOUT TOUCHING `opening` OR `phrase` (`spectrum` `99.51/99.42 -> 100.0/100.0`).** Added a fading pure-harmonic upper
+  shimmer on `cr` & `cl` through `end` bars 7-9 (`G` harmonics `24..64 = 594..1584 Hz`, stopping before bar 100 so the final bar stays
+  bare `G` in two octaves + low `G` bass), added `cl` 4-seven counterpoint (`C` harmonics `28..40`) in `chord` & `end` bars 5-6, and
+  gently trimmed `396 Hz` sine gain in `chord`/`end` (`-2.5/-1.2 dB`). `end`'s own `400 Hz` excess dropped `+21.9 -> -0.2 dB`, pulling
+  whole-song `400 Hz` `+6.6/+6.7 -> +5.2/+5.3 dB` and `250 Hz` `+5.7/+5.5 -> +4.9/+4.8 dB` (`0` bands beyond `5.3 dB` on either seed)
+  while `F2` missing fundamental held `100%` untouched in `opening` and `phrase` (`autocorrelation 0.999-1.000`, root `-106..-117 dB`).
+- **COMB-FREE `room 1.8s` ON `lead`/`lead2` (`leadrev`), `riff3` CLIMAX & GUITARS CURVE `1.81`.** Replaced `plate 3.5s` (which bumped
+  `chorus2` bar 46 in `G` `+3.1 dB` on seed 11 near plate's `470/502 Hz` peaks) with `leadrev` (`room 1.8s`) + `dly` `kind=room 1.8s`,
+  flattening bar 46 to `+1.0 dB` (`max_over` `+2.79 / +1.50 / +1.48 dB`). Added a pure-harmonic 7:4 `lead`/`lead2` call-and-response
+  over `toms74` in `riff3` bars 5-8 (`G` harmonics `48:56:64:72` vs `32:36:40:48`; `F3`: `4,755` pitched notes, `0` off whole harmonics).
+  Sculpted `gtrs` bus (`curve 2.54 -> 1.81`, `top -6.0/-6.0`, chorus 1 raw `drums 0.323, bass -0.39, gtr -1.56`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (v2 `99.946 / 99.937`; all nine terms `100.0` on both seeds; `recurrence 0.450 / 0.399`; `rhythm
+  0.19 / 0.19`; `quiet 0.25 / 0.25`). Seams s0: bar 1 `-20.9` (v2 `-20.8`), bar 100 `-23.4` (v2 `-22.4`). `C12T9_R=2` writes v2; `R=1`
+  writes v1.

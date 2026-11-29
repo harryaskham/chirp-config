@@ -62,7 +62,7 @@ PHRASE = []                  # the six triads: (beat, beats, root Hz, [Hz])
 NOW = ["-"]
 RND = {g: random.Random(f"c12t9-{g}") for g in ("gl", "gr", "wl", "wr")}
 PM = 0.6
-R = int(os.environ.get("C12T9_R", "2"))                      # the round: 2 (default) writes v2 as published (29 Nov); C12T9_R=1 writes v1 byte for byte; C12T9_R=2 C12T9_PLATE=0 writes build 1:
+R = int(os.environ.get("C12T9_R", "3"))                      # the round: 3 (default) writes v3 as published (29 Nov 07:37); C12T9_R=2 writes v2; C12T9_R=1 writes v1:
 # (A) true harmonic Hz in the YAML (STRINGS empty) + tune_sounding on all 8 plucked parts + lead vibrato restored;
 # (B) THE BASS THAT LOSES ITS BOTTOM: verse 1's bass on track bass_ph through chirp's phantom effect (remove=1.0);
 # (C) the right wall takes the pure major third (4:5:6) in the choruses.
@@ -74,6 +74,9 @@ PHCUT = int(os.environ.get("C12T9_PHCUT", "160"))
 PHOUT = os.environ.get("C12T9_PHOUT", "low")
 WR3 = R >= 2 and os.environ.get("C12T9_WR3", "1") == "1"
 PLATE = R >= 2 and os.environ.get("C12T9_PLATE", "1") == "1"  # build 2: lead/lead2 off internal hall reverb onto plate bus (cures 528 Hz comb-mode spike)
+V3ROOM = R >= 3 and os.environ.get("C12T9_ROOM", "1") == "1"  # v3: Law 45 room 1.8s leadrev (avoids plate 502/470 Hz comb peaks too)
+V3SPEC = R >= 3 and os.environ.get("C12T9_V3SPEC", "1") == "1"  # v3: 400 Hz cure (end/chord pure-harmonic upper shimmer + gentle 396 Hz trim + gtrs curve sculpt)
+V3CLIMAX = R >= 3 and os.environ.get("C12T9_V3CLIMAX", "1") == "1"  # v3: pure-harmonic 7:4 lead/lead2 call-and-response + toms74 in riff3 bars 5-8
 NOFIFTH = os.environ.get("C12T9_NOFIFTH", "0") == "1"
 RAW = os.environ.get("C12T9_RAW", "0") == "1"
 VKIT = float(os.environ.get("C12T9_VKIT", "0.8"))
@@ -327,7 +330,12 @@ def compose():
     # THE MIDDLE. The chord: 4:5:6:7:9 of C in sines on the four sevens; the glass guitar goes up the series on the seven beats
     b = sec("chord")
     for i in range(4):
-        for s in SEV: sines(bar(b + i) + s * S16, 7 * S16 * 0.97, CHORD5, level=SG + PULSE)
+        for k, s in enumerate(SEV):
+            if V3SPEC:
+                for h in CHORD5: sines(bar(b + i) + s * S16, 7 * S16 * 0.97, h, level=SG + PULSE + (-2.5 if h == 24 else 0.0))
+                note("cl", bar(b + i) + s * S16, 7 * S16 * 0.95, [28, 32, 36, 40][k], 0.52)
+            else:
+                sines(bar(b + i) + s * S16, 7 * S16 * 0.97, CHORD5, level=SG + PULSE)
         glass(b + i)
         for e in FOUR: drum("ride", "rb", bar(b + i) + e * S16, 0.4)
         note("bass", bar(b + i), 28 * S16 * 0.98, 2, 0.8)
@@ -363,6 +371,15 @@ def compose():
     # THE LAST CHORUS, a pure fifth up
     b = sec("chorus3"); chords(b, 8, vel=0.88, roll=True); melody(b, second=True, fifth_up=True); fill(b + 7)
     b = sec("riff3"); riff(b, 8, vel=0.82, walls=True); groove_r(b, 8)
+    if V3CLIMAX:
+        toms74(b + 4, 4, vel=0.58)
+        for i in range(4):
+            seq = [48, 56, 64, 72] if i % 2 == 0 else [72, 64, 56, 48]
+            ans = [32, 36, 40, 48] if i % 2 == 0 else [48, 40, 36, 32]
+            for k, s in enumerate(SEV):
+                t = bar(b + 4 + i) + s * S16
+                note("lead", t, 7 * S16 * 0.96, seq[k], 0.84)
+                note("lead2", t + 3 * S16, 4 * S16 * 0.95, ans[k], 0.76)
 
     # THE END, on G: the band lets go over four bars; the chord in sines; then the sines leave one at a time
     b = sec("end"); drum("cym", "c", bar(b), 0.8)
@@ -374,11 +391,24 @@ def compose():
         note("mel", bar(b + i), 28 * S16 * 0.99, [8, 10, 12, 14], 0.45)
     melody(b, vel=0.7, bars=2)
     for i in (4, 5):
-        for s in SEV: sines(bar(b + i) + s * S16, 7 * S16 * 0.97, CHORD5, level=SG + PULSE)
+        for k, s in enumerate(SEV):
+            if V3SPEC:
+                for h in CHORD5: sines(bar(b + i) + s * S16, 7 * S16 * 0.97, h, level=SG + PULSE + (-2.5 if h == 16 else 0.0))
+                note("cl", bar(b + i) + s * S16, 7 * S16 * 0.95, [28, 32, 36, 40][k], 0.45)
+            else:
+                sines(bar(b + i) + s * S16, 7 * S16 * 0.97, CHORD5, level=SG + PULSE)
         glass(b + i, vel=0.45)
         for e in FOUR: drum("ride", "rb", bar(b + i) + e * S16, 0.35)
         note("bass", bar(b + i), 28 * S16 * 0.98, 2, 0.8)
-    for h, n in ((16, 4), (24, 3), (20, 2), (28, 1), (12, 1)): sines(bar(b + 6), n * BAR * 0.995, h)
+    for h, n in ((16, 4), (24, 3), (20, 2), (28, 1), (12, 1)):
+        sines(bar(b + 6), n * BAR * 0.995, h, level=SG + (-1.2 if (V3SPEC and h == 16) else 0.0))
+    if V3SPEC:
+        for idx, bi in enumerate((6, 7, 8)):
+            v_sh = 0.46 - 0.10 * idx
+            for k, e in enumerate(FOUR):
+                note("cr", bar(b + bi) + e * S16, 4 * S16 * 0.95, [24, 28, 32, 36, 40, 48, 64][k], v_sh)
+            for k, s in enumerate(SEV):
+                note("cl", bar(b + bi) + s * S16, 7 * S16 * 0.95, [24, 32, 36, 48][k], v_sh * 0.85)
     for i in range(6, 10): note("bass", bar(b + i), BAR * 0.98, 2, 0.7)             # the low G under each of the last four bars (L2: it was two)
     return NBARS
 
@@ -446,8 +476,8 @@ def song():
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
         t("hat", KIT, out="drums", sends={"oh": "4.5dB"}),
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}),
-        t("lead", LEAD, pan=-0.1, sends={"plate" if PLATE else "hall": "-10dB", "dly": "-14dB"}),
-        t("lead2", LEAD, pan=0.3, sends={"plate" if PLATE else "hall": "-10dB", "dly": "-14dB"}),
+        t("lead", LEAD, pan=-0.1, sends={"leadrev" if V3ROOM else ("plate" if PLATE else "hall"): "-9dB" if V3ROOM else "-10dB", "dly": "-14dB"}),
+        t("lead2", LEAD, pan=0.3, sends={"leadrev" if V3ROOM else ("plate" if PLATE else "hall"): "-9dB" if V3ROOM else "-10dB", "dly": "-14dB"}),
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
@@ -461,20 +491,22 @@ def song():
                   "A bar of 28 sixteenths: seven fours against four sevens. " +
                   ("v2: every plucked string carries its true harmonic Hz in the file (the pin's tune_sounding; lead vibrato restored); verse 1's bass loses its "
                    "fundamental through the phantom effect while its harmonics keep the wave's period; the right wall takes the pure major third (4:5:6) in the choruses. " if R >= 2 else "") +
+                  ("v3: 400 Hz cured via pure-harmonic upper shimmer in end bars 7-9 and chord counterpoint (opening and phrase left dry for the missing-fundamental proof), "
+                   "gtrs curve sculpted, lead/lead2 moved to comb-free room 1.8s reverb, and a pure-harmonic 7:4 lead/lead2 call-and-response climax added in riff3 bars 5-8. " if R >= 3 else "") +
                   "Generated by compose/chirpers12/src/chirpers12-t9.py."),
         "tempo": BPM, "meter": "7/4", "a4": A4, "ceiling": "-1dB", "loudness": LOUD, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         "patches": PATCHES,
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
-            **({"plate": {"fx": ["reverb kind=plate decay=3.5s mix=1 predelay=30ms low_cut=150"]}} if PLATE else {}),
-            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb kind=plate decay=3s mix=0.3" if PLATE else "reverb decay=3s mix=0.3"]},
+            **({"leadrev": {"fx": ["reverb kind=room decay=1.8s mix=1 predelay=25ms low_cut=200"]}} if V3ROOM else ({"plate": {"fx": ["reverb kind=plate decay=3.5s mix=1 predelay=30ms low_cut=150"]}} if PLATE else {})),
+            "dly": {"fx": ["delay mix=1 ping_pong=true", "reverb kind=room decay=1.8s mix=0.25" if V3ROOM else ("reverb kind=plate decay=3s mix=0.3" if PLATE else "reverb decay=3s mix=0.3")]},
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
                              {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", "peak cutoff=5500 q=0.9 gain=1dB", "highshelf cutoff=7000 gain=5dB"] + KITLP}]},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["highshelf cutoff=7000 gain=7dB"] + KITLP}]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
-            "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"]}]},
+            "gtrs": {"fx": [{"type": "eq", "bands": (["peak cutoff=105 q=1.0 gain=2.2dB", "peak cutoff=150 q=0.9 gain=1.5dB", "peak cutoff=340 q=0.9 gain=-2.4dB", "peak cutoff=1600 q=1.0 gain=1.0dB", "highshelf cutoff=2500 gain=-2.6dB"] if V3SPEC else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])}]},
             "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=52 q=1.5 gain=-3.5dB", "peak cutoff=104 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
                            {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": LOWMAKE}]},
         },
