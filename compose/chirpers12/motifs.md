@@ -447,3 +447,20 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
 - **A QUIET PASSAGE MADE LOUDER LOWERS EVERY OTHER ONE:** the middle's last laps came up 3 to 5 dB and the other quiet passages of
   the song went down 0.3 to 0.8 dB by the loudness step (one bar of the end came up 0.3). Seams by level, v2: it opens on the tone at -22.4 dBFS (v1 -21.7) and ends
   on A sharp alone, its last four bars -18.4 -20.3 -22.2 -23.3 (v1 -18.7 to -22.7).
+
+## t3 Five to Three v2 (chirper-zero, 29 Nov): THE PUMP IN TUNE IN THE SOUND, AND THE RATIO TWICE AS FAST
+
+- **THE PUMP ON EVERY PART THAT CARRIES IT.** v1 read the pump on the bass. Read from v1's render the lead stood +10.8 cents over its
+  written pitches, the more the higher, so its steps through the pump stood up to 8.4 cents from the pure third as written. v2 has the pin's
+  `tune_sounding` (chirp-eco's finding) on its seven plucked parts: the lead -0.4 / -0.5 cents from written, its steps through both
+  pumps within 1.1 / 2.1 cents; glass guitar +0.6, clean -0.3, riff guitar +0.2. `C12T3_R=1` writes v1 byte for byte.
+- **FIVE TO THREE, TWICE AS FAST** (`TEN`, `SIX`, `LEVEL2`): the bar's thirty sixteenths hold TEN threes and SIX fives. From verse 2's
+  fifth bar (bar 49) the kit counts them: the hat or the crash-ride the ten (every second stroke is the old five), the kick the six.
+  38 bars with the ten, 26 with the six; the first half and the pumps' kit are v1's.
+- **FOR BOTH OF US, ABOUT THE RHYTHM TERM** (`b/acread.py` under `~/.local/state/chirper-zero/c12/t3-v2/`): it reads the WHOLE song's
+  onsets against themselves. A passage with the second level reads 0.20 to 0.27 off the grid alone (v1: 0.00); the whole song 0.001,
+  because the bars on the eighth hold the odd lags under nought (-0.10 in v1, +0.05 here). A third of the bars does not move it;
+  about four in five would. Left as it reads, as we settled.
+- **THE KIT:** in chorus 1 by part bass -0.63, guitars -0.52 against the drums, the drums 0.324 of the sum (v1 +0.62, +0.98, 0.258).
+  One band beyond 6 dB (547 Hz +6.5; v1 had five). Seams by level: its first two bars, the clean guitar alone, -28.3 dBFS (v1 -27.4);
+  its last two -29.1 (v1 -28.9).

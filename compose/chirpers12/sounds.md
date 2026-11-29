@@ -114,3 +114,16 @@ All of them hold a chord for a second (0.15 to 1.15 s after the stroke: within 2
 - `fs-lead` in Seven to Five v1, by this: +10.7 cents in the mean at 469 to 891 Hz, +16.0 at 659 to 1877 Hz (one note +25.4).
   Written lower by 0.43 of a sample of the loop and with its wobble narrowed (`synth.pitch.mod.0/1/2.amount=0.05/0.01/0.08`): within
   3.2 and 4.2 cents. `ct-clean` at 165 to 313 Hz: +3.2 in the mean as written, -0.5 written lower by 0.38 (short notes: 7 either side).
+
+## A plucked string at its written pitch: the pin's `tune_sounding` (Five to Three v2; chirper-zero, 29 Nov; found by chirp-eco)
+
+- WRITE: the track's patch with `synth.layers.0.tune_sounding=true` (the pluck layer; it is layer 0 in `fs-lead`, `ct-clean`,
+  `ct-glass`, `m8-mark`, `m8-emg-l/r`). No Hz, no bends changed: names and bends sound where they are written.
+- READ in a song's own notes, each part alone, raw (`secplace.py`, four harmonics at 3%): `fs-lead` +10.8 cents as it was, -0.1 with
+  it; with its bite and chance narrowed too (`synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01`) and its vibrato kept,
+  a step between two bars' means reads within 1.1 cents of written (2.4 without the narrowing). `ct-glass` +10.1 to +0.6,
+  `ct-clean` +4.1 to -0.3, `m8-mark` +2.6 to +0.2, `m8-emg-l` +2.2 to -0.5. The first bars of `ct-clean` alone came out 0.9 dB lower.
+- Seven to Four v1 and Seven to Five v2 mend the same fault by writing Hz lower (before this was known); either way reads within
+  3 to 5 cents.
+- THE KIT'S FADERS INTO ITS BUS give half of what is asked (+1.5 dB asked, +0.80 came; +2.5, +1.32: the glue and the clipper).
+  A `{"type": "gain"}` at the end of the drums, overheads and snare buses is dB for dB.
