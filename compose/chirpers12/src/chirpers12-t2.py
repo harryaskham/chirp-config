@@ -30,6 +30,13 @@ SIX, EIGHT, NINE: the suspended chord B E F sharp is 6 to 8 to 9 (a fourth is 4 
 cross-rhythm came round with every bar. A new section: in 72 sixteenths the low B has 6 strokes (the bar), the E 8
 (every nine sixteenths, across the bar line) and the F sharp 9 (every two beats): the chord as time, together again
 every six bars. They come in a turn at a time: six and eight, then nine, then the tune. THE VERSES STAND DOWN 5 dB (bass and kit on a lane). The cymbals come up 2 dB (the cut taken off the kit's bus changes nothing: the kit does not go to that bus).
+
+v3 (29 Nov), four switches: three on, one written and shipped off (--without-major --without-tune --without-bus is
+v2 byte for byte). FOUR, FIVE, SIX: a new section after the third again: the chord with its third is 4 to 5 to 6,
+and so is the time (B every fifteen sixteenths, D sharp every bar, F sharp every ten: together every five bars),
+and so is the tuning (every note there a ratio of B: the third 13.7 cents under the tempered one). THE PLUCKED
+STRINGS IN TUNE (the pin's tune_sounding). THE KIT ON ITS BUS. OFF (--with-tight): the guitars' amps opened to
+150 Hz: 0.6 dB where the song is short, and a cut on the scorer's line on one seed.
 """
 import argparse
 import json
@@ -50,12 +57,31 @@ FORM = [                                       # (name, bars, kind)
     ('the third again',      32, 'third'),
     ('suspended',            16, 'coda'),
 ]
-SWITCHES = {                                   # v2 on: every change behind a switch, all on by default (--without-NAME turns one off; all off is v1 byte for byte)
+SWITCHES = {                                   # v2 on: every change behind a switch (--without-NAME turns one off; --with-NAME turns on one that ships off; v2's three off is v1 byte for byte)
     'chord': "v2: SIX, EIGHT, NINE: a new section after the riff both ways (24 bars: four turns of six bars). The chord B E F sharp is 6 to 8 to 9, and so is the time: the low B and a china on every bar (6 in 72 sixteenths), the left guitar, kick and bass on E every nine sixteenths (8); from the second turn the right guitar and snare on F sharp every eight (9); from the third the lead sings the withheld tune over it",
     'verse': "v2: the two verses stand down: bass, kick, stick and hat 5 dB lower there (each track's level on a lane)",
     'top':   "v2: the cymbals come up 2 dB (their track from -1 to 1 dB, where my other four songs have it); and the 2 dB cut above 9 kHz leaves the kit's bus, WHICH DOES NOTHING: no track here goes to that bus (none has `out: drums`): the bus, its room, its glue and its cuts have never been in the signal path (found after publishing: the render with the cut and the one without are the same wave)",
+    'major': "v3: FOUR, FIVE, SIX: a new section after the third again (20 bars: four turns of five bars). The chord with its third, B D sharp F sharp, is 4 to 5 to 6, and so is the time, AND SO IS THE TUNING: D sharp has the bar (5 in 60 sixteenths: the right guitar's octave and a china: the third is home), B every fifteen sixteenths (4: bass and kick), F sharp every ten (6: the left guitar's octave and the snare; it comes in with the second turn); every note there is a ratio of B (D sharp 5/4, 13.7 cents under the tempered one; F sharp 3/2; the tune's E 4/3 and C sharp 9/8), so the chord does not beat. From the third turn the tune with its third, over five bars",
+    'tune':  "v3: the plucked strings sound their written pitch (synth.layers.0.tune_sounding=true on the lead, the clean guitar and both rhythm guitars: the pin's string otherwise sounds sharp, the lead's D sharp 4 by 7.7 cents: chirper-zero's finding, chirp-eco's fix)",
+    'tight': "v3, WRITTEN AND SHIPPED OFF (--with-tight: 96.240 / 95.799 on two seeds against 96.225 / 96.225 without): the rhythm guitars' amps let through 150 to 220 Hz (fx.1.tight=150, as my other songs' guitars have it). The heavy sections read alone are 7.0 short at 156 Hz and at 213; with it 6.4 and 6.4: the hole is not the amps': the band at 156 Hz is D sharp 3's, THE THIRD THE SONG WITHHOLDS (and E3's, played one bar in four), and no note of B, E and F sharp lies in 197 to 230 Hz",
+    'bus':   "v3: the kit goes to its bus (out: drums on kick, snare, cymbals and toms): the room, the glue and the 7 dB cut at 340 Hz that the song file has had since v1 and that nothing was ever sent to (so `top`'s 2 dB above 9 kHz on that bus is now real when `top` is off)",
 }
 ON = dict.fromkeys(SWITCHES, True)
+SHIPS_OFF = ('tight',)
+for _k in SHIPS_OFF:
+    ON[_k] = False
+V3 = ('major', 'tune', 'bus', 'tight')         # this round's switches (tight ships off): the other three off is v2 byte for byte
+TURN5 = 60                                     # sixteenths in which five bars, four strokes of fifteen and six strokes of ten come together
+KIT = ('kick', 'snare', 'metal', 'toms')
+STRINGS = ('left', 'right', 'clean', 'lead')   # the plucked ones: the pin's string sounds over its written pitch unless told (tune_sounding)
+RATIO = {'B': 1, 'C#': 9 / 8, 'D#': 5 / 4, 'E': 4 / 3, 'F#': 3 / 2}   # B major as ratios of B
+
+
+def pure(n):
+    """A note of B major as a ratio of the B under it, in Hz ('D#4' is 5/4 of B3): the chord B D sharp F sharp as 4 to 5 to 6."""
+    pc, octave = n[:-1], int(n[-1])
+    b = A4 * 2 ** ((12 * (octave + (1 if pc == 'B' else 0)) + 11 - 69) / 12)
+    return f'{b * RATIO[pc]:.4f}hz'
 TURN = 72                                      # sixteenths in which six bars, eight strokes of nine and nine strokes of eight come together
 QUIET, DOWN = 5, ('bass', 'kick', 'snare', 'metal')   # dB the verses stand down, and the tracks that do it
 CYMBALS = '1dB'                                # the cymbals' track with `top` on (v1: -1 dB)
@@ -65,6 +91,8 @@ def form():
     f = list(FORM)
     if ON['chord']:
         f.insert(9, ('six, eight, nine', 24, 'chord'))
+    if ON['major']:
+        f.insert(len(f) - 1, ('four, five, six', 20, 'major'))
     return f
 ROOTS = ('B1', 'B1', 'E2', 'F#2')              # the riff's four bars: the three notes of the chord, as roots
 LOW = {'B1': 'B0', 'E2': 'E1', 'F#2': 'F#1'}     # the bass under the heavy sections: a five-string's low B (30.9 Hz)
@@ -74,6 +102,7 @@ ARP4 = ('B2', 'E3', 'F#3', 'B3')               # the clean guitar's cell of four
 ARP3 = ('B2', 'E3', 'F#3')                     # and its cell of three (four of them fill a bar)
 TUNE = (((0, 12, 'E4'),), ((0, 4, 'F#4'), (4, 4, 'E4'), (8, 4, 'C#4')), ((0, 8, 'C#4'), (8, 4, 'B3')), ((0, 12, 'B3'),))   # the tune, four bars: (sixteenth, sixteenths long, note); withheld: the fourth where the third should be
 HOOK = (((0, 12, 'D#4'),), ((0, 4, 'F#4'), (4, 4, 'E4'), (8, 4, 'D#4')), ((0, 8, 'C#4'), (8, 4, 'B3')), ((0, 12, 'B3'),))  # the same tune with its E come down to D sharp
+HOOK5 = HOOK + (((0, 12, 'F#4'),),)            # the tune with its third over five bars: its last bar goes up to the fifth
 THIRD = ('B2', 'D#3', 'F#3')                   # the chord with its third, where the third is let in
 CHORDS = ('B1', 'F#2', 'E2', 'B1')             # the third's four bars
 RUN = {'B1': ('B2', 'D#3', 'F#3', 'B3'), 'F#2': ('F#3', 'C#4', 'F#4', 'C#4'), 'E2': ('E3', 'B3', 'E4', 'B3')}   # the clean guitar's four to a beat there: on B the chord has its third
@@ -120,6 +149,27 @@ def build():
                 if b >= bars // 2:                              # from the third turn the tune, still withheld: the fourth where the third should be
                     for six, length, pitch in TUNE[b % 4]:
                         note('lead', at, six, length - 0.3, pitch, 0.9)
+                if last:
+                    for six in range(6, BAR):
+                        note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, (six - 6) // 2)], 0.8 + 0.01 * six)
+            if kind == 'major':                                 # FOUR, FIVE, SIX: the chord with its third, as three pulses and as three ratios; together every five bars
+                for six in range(BAR):
+                    g = b * BAR + six
+                    if g % BAR == 0:                            # five: D sharp, the bar: the third is home
+                        for n in ('D#3', 'D#4'):                # (a chord cannot be written in Hz: two notes)
+                            note('right', at, six, 11, pure(n), 0.95)
+                        if b:
+                            note('metal', at, six, 6, 'c' if g % TURN5 == 0 else 'x', 0.8 if g % TURN5 == 0 else 0.65)
+                    if g % 15 == 0:                             # four: B, every fifteen sixteenths, across the bar line
+                        note('bass', at, six, 14, 'B1' if g % TURN5 else 'B0', 0.92)
+                        note('kick', at, six, 1, 'k', 0.95)
+                    if g % 10 == 0 and g >= TURN5:              # six: F sharp, every ten: it comes in with the second turn
+                        for n in ('F#2', 'F#3'):
+                            note('left', at, six, 9, pure(n), 0.95)
+                        note('snare', at, six, 1, 's', 0.95)
+                if b >= bars // 2:                              # from the third turn the tune with its third, every note a ratio of B
+                    for six, length, pitch in HOOK5[b % 5]:
+                        note('lead', at, six, length - 0.3, pure(pitch), 0.9)
                 if last:
                     for six in range(6, BAR):
                         note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, (six - 6) // 2)], 0.8 + 0.01 * six)
@@ -227,7 +277,9 @@ def song():
     bars = sum(b for _, b, _ in form())
     def track(k):
         g = CYMBALS if k == 'metal' and ON['top'] else GAIN[k]
-        t = {'name': k, 'patch': patch[k], 'gain': g, 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
+        t = {'name': k, 'patch': patch[k] + (' fx.1.tight=150' if ON['tight'] and k in ('left', 'right') else '') + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), 'gain': g, 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
+        if ON['bus'] and k in KIT:
+            t['out'] = 'drums'
         if ON['verse'] and k in DOWN:
             t['gain'] = {'value': g, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = lane()
@@ -254,10 +306,13 @@ if __name__ == '__main__':
     ap.add_argument('--out', type=Path, default=OUT)
     ap.add_argument('--form', action='store_true', help='print the form and stop')
     for k, text in SWITCHES.items():
-        ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
+        if k in SHIPS_OFF:
+            ap.add_argument(f'--with-{k}', action='store_true', help='on: ' + text)
+        else:
+            ap.add_argument(f'--without-{k}', action='store_true', help='off: ' + text)
     a = ap.parse_args()
     for k in SWITCHES:
-        ON[k] = not getattr(a, f'without_{k}')
+        ON[k] = getattr(a, f'with_{k}') if k in SHIPS_OFF else not getattr(a, f'without_{k}')
     BARS = sum(b for _, b, _ in form())
     if a.form:
         sec, bar = 3 * 60 / BPM, 0
