@@ -61,6 +61,13 @@ the three darkest modes has its own band under the tune) ARE TURNED ON. Plus top
 and loc (track-level lane -4.5 dB levelling locrian's turn, where per-note gain did not pass through ct-twin).
 OFF (--with-up): only the bass an octave up under the tune on degrees 6, 4, 5 (clears heavy 44/61 Hz and costs
 whole-song 38 and 156 Hz).
+
+v6 (29 Nov), five switches: four on, one written and shipped off (--without-cells --without-shape --without-bridge
+--without-coda is v5 byte for byte). CELLS (the 3-sixteenth thread runs through mixolydian/dorian riffs, bass
+under every heavy tune, and light-mode kicks). SHAPE (bass track EQ hp 46, 65 Hz -3.5 dB, 160 Hz +4.5 dB + bass
+-10 dB in opening and -3 dB in light modes). BRIDGE (mixolydian flute doubles lead an octave up; dorian flute
+pedal on lowered 3rd and natural 6th + 3-sixteenth kick). CODA (post-amp -3.5 dB lanes levelling the coda's turn).
+OFF (--with-glow): clean stack 165 Hz +4 dB track EQ (unneeded once shape fills 156 Hz; costs 0.02 / 0.10).
 """
 import argparse
 import json
@@ -98,12 +105,21 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'top':   "v5: a 12 kHz low-pass on the kit's bus (lp cutoff=12000 q=0.8, as in Round and Flight): the heavy sections read alone stood 5.9 dB over at 14.8 kHz",
     'loc':   "v5: THE LOCRIAN TURN LEVELLED: a track-level lane (-4.5 dB) on left and right guitars during locrian's four-bar turn (bars 161 to 164): per-note gain (-10 dB in UNDER) does not pass through ct-twin's amp (benched: -10 to -18 dB all read -31.7 dBFS), which left locrian's turn 3.5 dB over every other turn",
     'up':    "v5, WRITTEN AND SHIPPED OFF (--with-up: 94.735 / 94.691 against 94.937 / 94.907 without): OVER IN PART: under the tune in heavy modes, ONLY the bass moves an octave up on the sixth, fourth and fifth degrees (92 to 117 Hz for 46 to 58), while the guitars stay low. It brings every heavy-section band within 5.9 dB (44 Hz +0.9, 61 Hz +3.7, 156 Hz -5.9), AND costs 3.4 points in whole-song spectrum (38 Hz -8.4, 156 Hz -9.4: moving the bass out of 46 to 58 Hz moves its third harmonic out of 156 Hz)",
+    'cells':  "v6: THE THREAD OF THREE ALL THE WAY THROUGH: mixolydian and dorian riffs' hat joins the 3-sixteenth cells (dorian riff kick too); under the tune in all five heavy modes bass pulses on the 3-sixteenth cells (same pitch, 0 off the law); light modes' kick adds soft every-other-cell pulses",
+    'shape':  "v6: BASS EQ + LIGHT-MODE BALANCE + OPENING 134 CLEAR: track EQ on bass (hp 46 Hz, peak 65 Hz -3.5 dB, peak 160 Hz +4.5 dB) taming heavy 44/61 Hz and light 61-83 Hz boom while filling 114-182 Hz; bass lane steps to -10 dB in opening (clearing 134 off 0.14) and -3 dB in light modes (lydian, ionian, coda) so clean and flute breathe",
+    'bridge': "v6: MIXOLYDIAN AND DORIAN EACH GET THEIR OWN BAND TOO (0 off the law): in mixolydian's tune flute doubles lead an octave up (bridging from ionian); in dorian's tune flute holds a soft modal pedal on dorian's newly lowered minor 3rd (E) and natural 6th (A#) while kick joins the 3-sixteenth cells",
+    'coda':   "v6: THE CODA'S TURN LEVELLED ON POST-AMP LANES (-3.5 dB on flute and lead during bars 185 to 188, beats 644 to 658): benched alone (coda-turn-bench.txt), lead-tape compressed per-note gain, leaving the coda's turn 2.4 dB over the other six turns",
+    'glow':   "v6, WRITTEN AND SHIPPED OFF (--with-glow: 99.980 / 99.854 against 100.0 / 99.949 without): track EQ on clean (peak cutoff=165 q=0.9 gain=4dB). shape's bass EQ already brought spectrum to 100.0 / 100.0 without it, and glow slightly softened clean's attack (rhythm -0.76 on seed 11) and pushed 10806 Hz to -6.0",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('land', 'over', 'up')
+SHIPS_OFF = ('land', 'over', 'up', 'glow')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V5 = ('tight', 'own', 'top', 'loc', 'up')      # this round's switches (tight and own turned on from v3's SHIPS_OFF; top, loc on; up ships off): the four on-switches off is v4 byte for byte
+V6 = ('cells', 'shape', 'bridge', 'coda', 'glow')   # this round's switches (glow ships off): the four on-switches off is v5 byte for byte
+BASS_EQ = [{'type': 'eq', 'bands': ['hp cutoff=46', 'peak cutoff=65 q=1.0 gain=-3.5dB', 'peak cutoff=160 q=0.9 gain=4.5dB']}]
+CLEAN_EQ = [{'type': 'eq', 'bands': ['peak cutoff=165 q=0.9 gain=4dB']}]
+LIGHT_DOWN, OPEN_DOWN, CODA_DOWN = 3, 10, 3.5  # dB bass down in light modes / opening (with shape); flute & lead down in coda turn (with coda)
+V5 = ('tight', 'own', 'top', 'loc', 'up')      # v5's switches (tight and own turned on from v3's SHIPS_OFF; top, loc on; up ships off): the four on-switches off is v4 byte for byte
 LOC_DOWN = 4.5                                 # dB left and right stand down on a lane during locrian's turn (benched: lands at -35.3 dBFS, matching ionian/aeolian)
 V4 = ('early', 'over', 'soft', 'tune')         # v4's switches
 EARLY = 4                                      # bars of the riff's eight over which the tune is already sung
@@ -169,6 +185,10 @@ def build():
                     note('flute' if heavy <= 2 else 'lead', at, e, length - 0.2, 61 + iv[d] + 12 * up, 0.85)
                     if kind == 'coda' and heavy:                   # the landing: the flute has it too, an octave over the lead
                         note('flute', at, e, length - 0.2, 73 + iv[d] + 12 * up, 0.8)
+                    if ON['bridge'] and kind == 'mode' and heavy == 3 and not stated:   # mixolydian bridges from ionian: flute doubles lead an octave up
+                        note('flute', at, e, length - 0.2, 73 + iv[d] + 12 * up, 0.68)
+            if ON['bridge'] and kind == 'mode' and heavy == 4 and not stated and not end and b % 2 == 0:   # dorian modal pedal on lowered 3rd (deg 2) and natural 6th (deg 5)
+                note('flute', at, 0, 13.5, 61 + iv[2 if (b // 2) % 2 == 0 else 5], 0.52)
             # ---- the riff: cells of three sixteenths across the bar of fourteen
             if heavy >= 3 and stated:
                 for s in range(14):
@@ -198,8 +218,13 @@ def build():
                         continue
                     note(side, at, 0, 6.7, ','.join(name(x) for x in (low, low + deg(r + 4) - deg(r), low + 12)), 0.92)
                 blow = 37 + deg(r) if ON['up'] and r and not ON['over'] else low   # with up on, only the bass sits over the root on 6, 4, 5
-                note('bass', at, 0, 3.6, blow, 0.9)                # with the guitars, not under them: the low octave is the riff's
-                note('bass', at, 4, 2.6, blow, 0.8)
+                if ON['cells']:                                    # bass carries the 3-sixteenth pulse under the tune too
+                    c_bar = [s for s in range(14) if (b * 14 + s) % 3 == 0]
+                    for idx_c, s in enumerate(c_bar):
+                        note('bass', at, s / 2, 1.3, blow, 0.9 if idx_c == 0 else 0.78)
+                else:
+                    note('bass', at, 0, 3.6, blow, 0.9)            # with the guitars, not under them: the low octave is the riff's
+                    note('bass', at, 4, 2.6, blow, 0.8)
             # ---- the bass while the band is light
             if (kind == 'open' and b >= 8) or end:
                 note('bass', at, 0, 6.8, 37 + iv[0], 0.75)
@@ -218,24 +243,36 @@ def build():
                     note('metal', at, s / 2, 0.5, 'h', 0.45)
             if (heavy in (1, 2) or (kind == 'coda' and not heavy)) and not end:
                 note('kick', at, 0, 0.5, 'k', 0.85)
+                if ON['cells']:                                    # soft kick pulses on every other 3-sixteenth cell in the light band
+                    for s in cells[::2]:
+                        if s > 0:
+                            note('kick', at, s / 2, 0.5, 'k', 0.78)
                 if heavy == 2:
-                    note('kick', at, 4, 0.5, 'k', 0.8)
+                    if not ON['cells']:
+                        note('kick', at, 4, 0.5, 'k', 0.8)
                     note('snare', at, 2, 0.5, 's', 0.85)
                 else:
                     note('snare', at, 4, 0.5, 'ss', 0.7)
                 for s in cells:                                    # the hat has the three while the band is light
                     note('metal', at, s / 2, 0.5, 'h', 0.6)
             if heavy in (3, 4) and stated:
-                for e in (0, 4) + ((5,) if heavy == 4 else ()):
-                    note('kick', at, e, 0.5, 'k', 0.95)
-                note('snare', at, 2, 0.5, 's', 0.95)
-                for e in range(BAR):
-                    note('metal', at, e, 0.9, 'h', 0.65 if e % 2 == 0 else 0.45)
+                if ON['cells']:
+                    for e in ([s / 2 for s in cells] if heavy == 4 else (0, 4)):
+                        note('kick', at, e, 0.5, 'k', 0.92 if heavy == 4 else 0.95)
+                    note('snare', at, 2, 0.5, 's', 0.95)
+                    for s in cells:                                # hat joins the thread of three in mixolydian and dorian riffs too
+                        note('metal', at, s / 2, 0.7, 'h', 0.65)
+                else:
+                    for e in (0, 4) + ((5,) if heavy == 4 else ()):
+                        note('kick', at, e, 0.5, 'k', 0.95)
+                    note('snare', at, 2, 0.5, 's', 0.95)
+                    for e in range(BAR):
+                        note('metal', at, e, 0.9, 'h', 0.65 if e % 2 == 0 else 0.45)
             if heavy >= 5 and stated:
                 for e in ((4,) if heavy != 6 else (2, 5)):
                     note('snare', at, e, 0.5, 's', 0.97)
             if heavy >= 3 and not stated and not end:              # under the tune the kit is back on the bar, half as fast
-                three = ON['own'] and kind == 'mode' and (heavy in (5, 7) or (heavy == 6 and b - STATED < DROP))   # the kick keeps the three under the tune
+                three = (ON['own'] and kind == 'mode' and (heavy in (5, 7) or (heavy == 6 and b - STATED < DROP))) or (ON['bridge'] and kind == 'mode' and heavy == 4)   # kick keeps the three in dorian (bridge) and darker modes (own)
                 for e in ([s / 2 for s in cells] if three else (0, 5) + ((1,) if heavy >= 6 else ())):
                     note('kick', at, e, 0.5, 'k', 0.9 if three else 0.95)
                 note('snare', at, 4, 0.5, 's', 0.97)
@@ -253,9 +290,16 @@ def build():
 
 
 def soft():
-    """The bass's level: SOFT dB down through the opening, where it is under the stack alone."""
+    """The bass's level: SOFT (or OPEN_DOWN) dB down through the opening; with shape also LIGHT_DOWN in light modes."""
     t1 = FORM[0][1] * BAR / 2
-    return {'lev': {'points': [['0b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
+    if not ON['shape']:
+        return {'lev': {'points': [['0b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
+    b_mix = sum(b for _, b, m, _ in FORM if m < 2) * BAR / 2
+    b_coda = sum(b for _, b, _, k in FORM if k != 'coda') * BAR / 2
+    pts = [['0b', -OPEN_DOWN], [f'{t1 - 0.25:g}b', -OPEN_DOWN], [f'{t1:g}b', -LIGHT_DOWN],
+           [f'{b_mix - 0.25:g}b', -LIGHT_DOWN], [f'{b_mix:g}b', 0],
+           [f'{b_coda - 0.25:g}b', 0], [f'{b_coda:g}b', -LIGHT_DOWN]]
+    return {'lev': {'points': pts, 'curve': 0}}
 
 
 def loc_lane():
@@ -263,6 +307,13 @@ def loc_lane():
     b0 = sum(b for _, b, m, _ in FORM if m < 6)
     t0, t1 = b0 * BAR / 2, (b0 + TURN) * BAR / 2
     return {'lev': {'points': [['0b', 0], [f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -LOC_DOWN], [f'{t1 - 0.25:g}b', -LOC_DOWN], [f'{t1:g}b', 0]], 'curve': 0}}
+
+
+def coda_lane():
+    """Flute and lead level: CODA_DOWN dB down during the coda's four-bar turn (bars 185 to 188)."""
+    b0 = sum(b for _, b, _, k in FORM if k != 'coda')
+    t0, t1 = b0 * BAR / 2, (b0 + TURN) * BAR / 2
+    return {'lev': {'points': [['0b', 0], [f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -CODA_DOWN], [f'{t1 - 0.25:g}b', -CODA_DOWN], [f'{t1:g}b', 0]], 'curve': 0}}
 
 
 def song():
@@ -276,7 +327,7 @@ def song():
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
         'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if ON['soft'] and k == 'bass' else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': loc_lane()} if ON['loc'] and k in ('left', 'right') else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if (ON['soft'] or ON['shape']) and k == 'bass' else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': loc_lane()} if ON['loc'] and k in ('left', 'right') else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': coda_lane()} if ON['coda'] and k in ('flute', 'lead') else {'gain': GAIN[k]}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': BASS_EQ} if ON['shape'] and k == 'bass' else {'fx': CLEAN_EQ} if ON['glow'] and k == 'clean' else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
