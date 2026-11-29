@@ -710,3 +710,18 @@ uncounted; the verses' quietness is lanes; the loudness figure -10.4.
   and dropped from `0.657/0.648` to `0.551/0.568`; `0` bands beyond `5.1 dB`; `F7B` comb-free `+2.70/+2.61/+1.94 dB`; guitars curve `2.22`;
   all 8 plucked parts within `0.8 c`; chorus 1 raw `drums 0.336, bass -0.27, gtr -1.10`). Seams (`seclev3.py` quarters, s0): `cells` Q1 `-27.8`
   (v3 `-28.3`), `end` Q4 `-29.0` (v3 `-29.6`). `C12T3_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
+
+## t9 Seven to Four v4 (chirper-zero, 29 Nov): PURE-OCTAVE UPPER ORGAN `s4-org` ON EXACT SEPTIMAL HARMONICS (5:6:7:8 TO 0.03 CENTS), 7:4 CHORUS 3 COUNTER-LINE & 400 Hz MARGIN CURE
+
+- **PURE-OCTAVE UPPER ORGAN `s4-org` (`sounds.md`).** Song-local `s4-org` (`partials 1/2/4`, omitting `0.5` so `h=32` at `792 Hz`
+  adds zero `396 Hz` bleed) plays exact upper septimal chords (`G: 5:6:7:8`, `C: 5:7:8:9`, `D: 6:7:8:10`) across `solo` bars 5-8
+  (+ `cr` on the seven fours `FOUR`), `chorus3`, and `end` bars 5-6. Measured on solo `s4-org` `chorus3` `G` bar 75: `495.00 (-0.00 c)`,
+  `594.01 (+0.03 c)`, `692.99 (-0.01 c, pure 7th harmonic)`, `792.01 (+0.02 c)` — max error `0.03 c`.
+- **SOARING 7:4 COUNTER-LINE IN `chorus3` BARS 5-8 & 400 Hz CURE.** Replaced `chorus3` bars 5-8's repeated `lead2` third with a
+  pure-harmonic 7-against-4 counter-line on `FOUR` weaving against `lead`'s `SEV` (`4,852` pitched notes, `0` non-harmonic violations).
+  Surgical `396 Hz` EQ on `mel`/`gtrs` (+ `+0.35 dB` `gtrs` bus gain) and eased pulsing `396 Hz` sine in `chord` and `end` bars 5-9
+  (leaving `opening`, `phrase`, and `end` bar 10 untouched) dropped `400 Hz` from `+5.2/+5.3 dB` to **`+4.4/+4.5 dB`** (`0` bands beyond `4.8 dB`).
+- **SCORE & SEAMS.** **100.0 / 100.0** (kept on `100.0` tie with v3; all nine terms `100.0` on both seeds; `recurrence 0.474/0.485`;
+  `F2` opening & phrase EVERY READING HOLDS; `F4` fifths `+16.6 dB`; `F4B` phantom bass `28.1/42.8/21.2 dB`; `F7B` comb-free
+  `+2.79/+1.50/+1.48 dB`; guitars curve `1.99`; chorus 1 raw `drums 0.323, bass -0.39, gtr -1.34`). Seams s0: bar 1 `-21.1` (v3 `-20.9`),
+  bar 100 `-23.6` (v3 `-23.4`). `C12T9_R=3` writes v3; `R=2` writes v2; `R=1` writes v1.
