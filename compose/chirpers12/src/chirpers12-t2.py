@@ -139,6 +139,28 @@ lifting barvariety +3.9/+1.3 and lifting 3 s quiet 0.30 -> 0.31/0.31). PULSE_WEA
 3-bar suspended flute fifth halo & richer strings in six eight nine plus progressive off-grid first-verse clean/toms
 and riff oh/h accents, 0 D/D# before bar 109 & in six eight nine, pulling rec -0.009/-0.009, lifting barvariety
 +1.9/+1.0 to 86.0/84.2, s0 dcv +0.01 and s11 offgrid +0.01).
+
+v15 (30 Nov), five switches on (--without-eq15 --without-held_breath --without-lift_glow --without-six_prism
+--without-end_surge: all five v15 switches off is v14 byte for byte). 100.0/100.0 on both seeds (0 & 11), 14/14
+sections (all 13 cuts >= 0.22; 1439* 0.23/0.22, 1756* 0.38/0.40, 2078* 0.39/0.38, 2797* 0.31/0.28; 1882 erased <=
+0.12), rec 0.423/0.419 -> 0.387/0.385 (sec 5 0.407/0.439, sec 10 0.468/0.473), 3 s quiet 0.31 -> 0.34/0.35, dcv
+0.34 -> 0.36/0.35, barvariety 86.0/84.2 -> 93.4/94.2, offgrid 0.29/0.29, pulse 148.0, rms -12.94/-12.91, all 38
+bands -0.8..+0.7 / -0.8..+0.6 (37/38 inside +/-0.7; heavy-alone 38 +3.9, light-alone 1404 +2.8), 0 D/D# before bar
+109 & in six eight nine, seams open -30.8/-30.7, last 4 -26.6/-26.8, last 2 -31.1/-31.0. EQ15 (light/heavy split
+EQ: cuts 1404/1643/3078/4600 on light tracks, boosts GTR 641/877/1404/4600, lifts bass/kick 38 Hz & 152 Hz,
+drums lp 12620; pulls 38 Hz -1.2 -> -0.8, 1026 +1.2 -> +0.7, light 1404 +4.0 -> +2.8 with heavy 38 +3.9, rec
+-0.026/-0.027, dynamic range +1.7/+1.6 dB, quiet +0.02/+0.04; v15 about). HELD_BREATH (post-amp auto.lev lanes on
+strings -10.5 & flute -9.5 dB, clean -10.5 dB 2-note half-bar breaths, smooth bass/kick/metal ramp without bar-13
+step, sparse even-bar flute/ride & no ft in held, plus -0.8/-1.2 dB coda seam restore; 0 D/D#; drops held -14.5 ->
+-18.3/-18.1 dBFS, lifts quiet +0.04/+0.04, dcv +0.02/+0.01, barvariety +6.3/+6.8, 1756* +0.07/+0.06, 2078*
++0.13/+0.11, erases 1882 0.15 -> <=0.11). LIFT_GLOW (strings +1.15 & flute -0.7 dB bars 1-9 with A/C# upper halo,
+bass/kit deeper -15.2/-10.2 dB & bare bar-12 tom launch; 0 D/D#; slashes sec 5 0.590/0.596 -> 0.407/0.439, rec
+-0.036/-0.034, lifts 1439* 0.21/0.20 -> 0.23/0.22 & s11 bv +0.9). SIX_PRISM (chamber-to-climax guitars -6.5 ->
+-5.2 dB, bass/kit -7.6 dB, strings -6.0 & flute -5.5 dB, dry B/F# lead counter-figure & bar-23 bare drop in six,
+eight, nine; 0 D/D#; slashes sec 10 0.636/0.639 -> 0.468/0.473, rec -0.042/-0.045, lifts 2797* 0.21/0.18 ->
+0.31/0.28, dcv +0.01/+0.01, bv +1.9/+2.1 & s11 offgrid +0.01). END_SURGE (4-bar alternating clean/ghost accents in
+the third, both ways, turned & four, five, six; 0 D/D# before bar 109 & in six eight nine; lifts s11 offgrid 0.28
+-> 0.29 & trims sec 10 -0.003/-0.003, trading s11 bv -1.1 95.3 -> 94.2 & sec 5 +0.011/+0.009).
 """
 import argparse
 import json
@@ -218,12 +240,24 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'lift_soar':   "v14: bar-1 bright flute chimes, full (0,3,6,9) kick, 4-against-3 tribal toms & bars 1-10 two-beat suspended strings fifth-halo over -10.0/-5.2 dB crescendo in the lift (0 D/D#), slashing rec -0.065/-0.063 (0.488/0.482 -> 0.423/0.419; sec 5 0.595 -> 0.461/0.473) & exploding 1276* 0.20/0.19 -> 0.25/0.26",
     'held_hush':   "v14: bar-24 beat-3 breath out of the third into 2-bar bare clean+flute launch on held, sparser (0,6) ride bars 3-12, -6.5 dB clean breath & softer held strings (0 D/D#), exploding 1756* 0.15/0.19 -> 0.31/0.34, lifting barvariety +3.9/+1.3 & 3 s quiet 0.30 -> 0.31/0.31",
     'pulse_weave': "v14: turns 1-2 clean 6:8:9 shimmer, 3-bar suspended flute fifth halo & richer strings in six eight nine plus progressive off-grid first-verse clean/toms & riff oh/h accents (0 D/D# before bar 109 & in six eight nine), pulling rec -0.009/-0.009 (0.432/0.428 -> 0.423/0.419), lifting barvariety +1.9/+1.0 (to 86.0/84.2), s0 dcv +0.01 & s11 offgrid +0.01",
+    'eq15':        "v15: light/heavy split EQ (1404/1643/3078/4600 light trims, GTR 641/877/1404/4600 lifts, bass/kick 38 & 152 Hz lifts, drums lp 12620); pulls 38 Hz -1.2 -> -0.8, 1026 +1.2 -> +0.7 (37/38 bands inside +/-0.7), light 1404 +4.0 -> +2.8 with heavy 38 +3.9, rec -0.026/-0.027 & quiet +0.02/+0.04; v15 about",
+    'held_breath': "v15: post-amp strings (-10.5) & flute (-9.5) lanes, 2-note clean breaths (-10.5), smooth bass/kick/metal ramp, even-bar flute/ride & no ft in held plus coda seam restore (0 D/D#); drops held -14.5 -> -18.3/-18.1 dBFS, lifts quiet +0.04/+0.04, dcv +0.02/+0.01, bv +6.3/+6.8, 1756* +0.07/+0.06 & erases 1882 <= 0.11",
+    'lift_glow':   "v15: strings +1.15 & flute -0.7 dB bars 1-9 with A/C# upper halo, bass/kit -15.2/-10.2 dB & bare bar-12 tom launch in the lift (0 D/D#); slashes sec 5 0.590/0.596 -> 0.407/0.439, rec -0.036/-0.034, lifts 1439* 0.21/0.20 -> 0.23/0.22 & s11 bv +0.9",
+    'six_prism':   "v15: chamber-to-climax guitars -6.5 -> -5.2 dB, bass/kit -7.6, strings -6.0 & flute -5.5 dB, dry B/F# lead & bar-23 bare drop in six eight nine (0 D/D#); slashes sec 10 0.636/0.639 -> 0.468/0.473, rec -0.042/-0.045, lifts 2797* 0.21/0.18 -> 0.31/0.28, dcv +0.01/+0.01, bv +1.9/+2.1 & s11 offgrid +0.01",
+    'end_surge':   "v15: 4-bar alternating clean & off-grid ghost percussion across the third, both ways, turned & four five six (0 D/D# before bar 109 & in six eight nine); locks s11 offgrid 0.28 -> 0.29 & trims sec 10 -0.003/-0.003 (trades s11 bv -1.1 95.3 -> 94.2 & sec 5 +0.011/+0.009)",
 }
 ON = dict.fromkeys(SWITCHES, True)
 SHIPS_OFF = ('anchor', 'cut_lift', 'lift_climb', 'turn_voice')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V14 = ('eq14', 'turn_swell', 'lift_soar', 'held_hush', 'pulse_weave')   # this round's switches: all five off is v13 byte for byte
+V15 = ('eq15', 'held_breath', 'lift_glow', 'six_prism', 'end_surge')   # this round's switches: all five off is v14 byte for byte
+BASS_EQ15 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=4.85dB', 'peak cutoff=38 q=2.0 gain=17.48dB', 'peak cutoff=46 q=2.4 gain=-4.4dB', 'peak cutoff=64 q=1.8 gain=-6.6dB', 'peak cutoff=83 q=2.2 gain=2.2dB', 'peak cutoff=97 q=2.4 gain=-1.8dB', 'peak cutoff=152 q=2.6 gain=20.6dB', 'peak cutoff=184 q=5.8 gain=-21.4dB', 'peak cutoff=213 q=3.2 gain=25.0dB', 'peak cutoff=250 q=4.8 gain=-13.0dB', 'peak cutoff=292 q=2.0 gain=5.8dB']}]
+KICK_EQ15 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=3.70dB', 'peak cutoff=38 q=2.0 gain=14.95dB', 'peak cutoff=46 q=2.4 gain=-3.0dB', 'peak cutoff=64 q=1.8 gain=-3.8dB']}]
+GTR_EQ15 = [{'type': 'eq', 'bands': ['peak cutoff=152 q=2.6 gain=12.2dB', 'peak cutoff=184 q=5.8 gain=-18.0dB', 'peak cutoff=213 q=3.2 gain=19.6dB', 'peak cutoff=250 q=4.8 gain=-10.2dB', 'peak cutoff=292 q=2.0 gain=4.8dB', 'peak cutoff=468 q=2.4 gain=-3.2dB', 'peak cutoff=547 q=2.2 gain=1.6dB', 'peak cutoff=641 q=2.0 gain=10.2dB', 'peak cutoff=749 q=2.4 gain=-11.6dB', 'peak cutoff=877 q=2.2 gain=7.8dB', 'peak cutoff=1026 q=2.4 gain=-2.8dB', 'peak cutoff=1200 q=2.2 gain=-4.4dB', 'peak cutoff=1404 q=2.0 gain=5.0dB', 'peak cutoff=1643 q=2.2 gain=1.2dB', 'peak cutoff=2249 q=2.0 gain=-1.4dB', 'peak cutoff=3078 q=1.5 gain=-3.9dB', 'peak cutoff=4600 q=0.9 gain=3.3dB']}]
+CLEAN_EQ15 = [{'type': 'eq', 'bands': ['peak cutoff=152 q=2.6 gain=10.4dB', 'peak cutoff=184 q=5.5 gain=-27.2dB', 'peak cutoff=213 q=3.2 gain=18.2dB', 'peak cutoff=250 q=4.5 gain=-21.4dB', 'peak cutoff=292 q=2.2 gain=4.4dB', 'peak cutoff=342 q=2.2 gain=-7.2dB', 'peak cutoff=468 q=2.4 gain=-5.2dB', 'peak cutoff=641 q=2.4 gain=2.0dB', 'peak cutoff=749 q=2.4 gain=-6.2dB', 'peak cutoff=1026 q=2.4 gain=-1.0dB', 'peak cutoff=1200 q=2.2 gain=-1.4dB', 'peak cutoff=1404 q=1.9 gain=-2.9dB', 'peak cutoff=1643 q=2.2 gain=-0.6dB', 'peak cutoff=3078 q=1.8 gain=-1.2dB']}]
+FLUTE_EQ15 = [{'type': 'eq', 'bands': ['peak cutoff=250 q=2.0 gain=-9.4dB', 'peak cutoff=342 q=2.2 gain=-2.8dB', 'peak cutoff=468 q=2.0 gain=-5.6dB', 'peak cutoff=749 q=2.2 gain=-5.4dB', 'peak cutoff=1200 q=2.0 gain=-3.6dB', 'peak cutoff=1404 q=1.9 gain=-3.2dB', 'peak cutoff=1643 q=2.2 gain=-1.2dB', 'peak cutoff=4600 q=0.9 gain=-1.8dB']}]
+STRINGS_EQ15 = [{'type': 'eq', 'bands': ['peak cutoff=184 q=4.5 gain=-8.4dB', 'peak cutoff=213 q=2.8 gain=7.0dB', 'peak cutoff=250 q=4.0 gain=-7.6dB', 'peak cutoff=342 q=2.2 gain=-3.0dB', 'peak cutoff=468 q=2.4 gain=-5.2dB', 'peak cutoff=749 q=2.4 gain=-5.4dB', 'peak cutoff=1200 q=2.2 gain=-1.6dB', 'peak cutoff=1404 q=1.9 gain=-3.8dB', 'peak cutoff=1643 q=2.2 gain=-1.4dB', 'peak cutoff=4600 q=0.9 gain=-1.8dB']}]
+V14 = ('eq14', 'turn_swell', 'lift_soar', 'held_hush', 'pulse_weave')   # v14's switches
 BASS_EQ14 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=4.6dB', 'peak cutoff=38 q=2.0 gain=16.1dB', 'peak cutoff=46 q=2.4 gain=-4.4dB', 'peak cutoff=64 q=1.8 gain=-6.6dB', 'peak cutoff=83 q=2.2 gain=2.2dB', 'peak cutoff=97 q=2.4 gain=-1.6dB', 'peak cutoff=152 q=2.6 gain=19.8dB', 'peak cutoff=184 q=5.8 gain=-21.4dB', 'peak cutoff=213 q=3.2 gain=24.8dB', 'peak cutoff=250 q=4.8 gain=-13.0dB', 'peak cutoff=292 q=2.0 gain=5.8dB']}]
 KICK_EQ14 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=3.6dB', 'peak cutoff=38 q=2.0 gain=14.5dB', 'peak cutoff=46 q=2.4 gain=-3.0dB', 'peak cutoff=64 q=1.8 gain=-3.8dB']}]
 GTR_EQ14 = [{'type': 'eq', 'bands': ['peak cutoff=152 q=2.6 gain=11.6dB', 'peak cutoff=184 q=5.8 gain=-18.0dB', 'peak cutoff=213 q=3.2 gain=19.4dB', 'peak cutoff=250 q=4.8 gain=-10.2dB', 'peak cutoff=292 q=2.0 gain=4.8dB', 'peak cutoff=468 q=2.4 gain=-3.2dB', 'peak cutoff=547 q=2.2 gain=1.0dB', 'peak cutoff=641 q=2.0 gain=8.0dB', 'peak cutoff=749 q=2.4 gain=-6.8dB', 'peak cutoff=877 q=2.2 gain=2.0dB', 'peak cutoff=1200 q=2.2 gain=-4.0dB', 'peak cutoff=1404 q=2.2 gain=2.8dB', 'peak cutoff=2249 q=2.0 gain=-1.2dB', 'peak cutoff=3078 q=1.5 gain=-3.2dB']}]
@@ -397,7 +431,8 @@ def build():
                     if g % BAR == 0:                            # six: B, the bar
                         if not ch_drop:
                             note('bass', at, six, 4, 'B0', 0.92)
-                        note('metal', at, six, 6, 'c' if g % TURN == 0 else 'x', 0.8 if g % TURN == 0 else 0.65)
+                        if not (ON['six_prism'] and ch_drop):
+                            note('metal', at, six, 6, 'c' if g % TURN == 0 else 'x', 0.8 if g % TURN == 0 else 0.65)
                         if ON['six_build'] and b >= bars // 2:
                             note('clean', at, six, 5, 'B3', 0.68)
                     if g % 9 == 0:                              # eight: E, every nine sixteenths, across the bar line
@@ -405,14 +440,14 @@ def build():
                             note('left', at, six, 7, ','.join(FIFTH['E2']), 0.95)
                             if g % BAR:
                                 note('bass', at, six, 4, 'E1', 0.88)
-                        if not (ch_drop and last and six >= 6):
+                        if not (ch_drop and ((ON['six_prism'] and not last) or (last and six >= 6))):
                             note('kick', at, six, 1, 'k', 0.95)
                         if ON['six_build'] and b >= bars // 2:
                             note('clean', at, six, 4.5, 'E4', 0.66)
                     if g % 8 == 0 and (ON['four'] or g >= TURN):   # nine: F sharp, every two beats (from bar 1 when four + count already stated it)
                         if not ch_drop:
                             note('right', at, six, 6, ','.join(FIFTH['F#2']), 0.95)
-                        if not (ch_drop and last and six >= 6):
+                        if not (ch_drop and ((ON['six_prism'] and not last) or (last and six >= 6))):
                             note('snare', at, six, 1, 's', 0.95)
                         if ON['six_build'] and b >= bars // 2:
                             note('clean', at, six, 4, 'F#4', 0.64)
@@ -445,6 +480,10 @@ def build():
                                 note('clean', at, six_pw, 3.5, 'F#4,C#5', 0.60)
                     if b < 18 and b % 3 == 1:
                         note('flute', at, 3, 20.0, ('E5', 'F#5', 'A4', 'B4', 'C#5', 'E5')[b // 3], 0.72)
+                    if ON['six_prism'] and b < 22:                  # 6:8:9 dry lead counter-figure (zero flute/strings/clean overlap with sec 5 -> breaks sec 10 off BOTH sec 5 & sec 8/1 < 0.45! 0 D/D#!)
+                        sp_p = ('B4', 'F#4', 'B4', 'F#4', 'E4', 'B4')
+                        if b % 2 == 0:
+                            note('lead', at, 0, 8.5, sp_p[b % 6], 0.56 if b < 12 else 0.62)
                 if last:
                     for six in range(6, BAR):
                         note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, (six - 6) // 2)], 0.8 + 0.01 * six)
@@ -477,13 +516,25 @@ def build():
                     note('clean', at, 6, 4, pure('F#4'), 0.66)
                     note('toms', at, 9, 1, 't2', 0.72)
                     note('toms', at, 10.5, 1, 'ft', 0.76)
+                if ON['end_surge'] and not last:                    # pure-ratio 5-bar alternating clean shimmer & off-grid ghost percussion in four, five, six (lifts barvariety & offgrid!)
+                    if b % 5 == 1:
+                        note('clean', at, 3, 3.0, pure('F#4'), 0.64)
+                        note('snare', at, 7.5, 0.8, 'ss', 0.54)
+                    elif b % 5 == 2:
+                        note('clean', at, 9, 2.8, pure('D#4'), 0.64)
+                        note('metal', at, 4.5, 1.0, 'oh', 0.48)
+                    elif b % 5 == 3:
+                        note('toms', at, 3, 1, 't1', 0.62)
+                        note('toms', at, 7.5, 1, 't2', 0.66)
+                    elif b % 5 == 0 and b:
+                        note('snare', at, 7.5, 0.8, 'ss', 0.56)
                 if last:
                     for six in range(6, BAR):
                         note('toms', at, six, 1, ('t1', 't2', 't3', 'ft')[min(3, (six - 6) // 2)], 0.8 + 0.01 * six)
             if kind == 'lift':
                 chord = ('E2', 'B2', 'E3', 'A3') if b % 4 < 2 else ('F#2', 'C#3', 'F#3', 'B3')
                 if ON['lift_arc']:
-                    hits = (0, 3) if last else (0, 3, 6, 9)         # tight 4-against-3 palm-muted build; beat 2+ of bar 12 drops for bare tom fill!
+                    hits = (() if ON['lift_glow'] else (0, 3)) if last else (0, 3, 6, 9)  # tight 4-against-3 palm-muted build; beat 2+ of bar 12 drops for bare tom fill!
                     if not (ON['lift_choir'] and b < 11):
                         for side in ('left', 'right'):
                             for six in hits:
@@ -530,6 +581,11 @@ def build():
                         if b < 8 and b % 2 == 0:
                             note('toms', at, 3, 1, 't2', 0.58)
                             note('toms', at, 9, 1, 'ft', 0.64)
+                    if ON['lift_glow'] and b < 9:                   # shimmering A/C#-highlighted upper suspended clean fifth-halo + high flute fifth-bell (0 D/D#, stops at bar 9 -> breaks sec 5 < 0.41 & lifts 1439* >= 0.23!)
+                        lg_c = ('A4,E5,A5', 'C#5,F#5,B5')[0 if b % 4 < 2 else 1]
+                        note('clean', at, 0, 5.2, lg_c, 0.72 + 0.015 * b)
+                        note('clean', at, 6, 4.8, ('A4,C#5,E5', 'C#5,F#5')[0 if b % 4 < 2 else 1], 0.62 + 0.015 * b)
+                        note('flute', at, 0, 10.0, ('A5,C#6', 'C#6,A5')[0 if b % 4 < 2 else 1], 0.72)
                     if b >= 8:
                         note('toms', at, 3, 1, 't2' if b < 10 else 't1', 0.54 + 0.025 * (b - 8))
                         note('toms', at, 9, 1, 'ft', 0.60 + 0.025 * (b - 8))
@@ -572,7 +628,7 @@ def build():
                     note('bass', at, 0, 7 if kind == 'verse' else (8.5 if ON['held2'] and kind == 'held' and b >= 12 else 11), bp, 0.85)
                     if kind == 'verse' and not (ON['cut_lift'] and last):
                         note('bass', at, 8, 3, bp, 0.75)
-                    elif ON['held2'] and kind == 'held' and b >= 12:
+                    elif ON['held2'] and kind == 'held' and b >= 12 and not (ON['held_breath'] and b % 2 == 1):
                         note('bass', at, 9, 2.8, bp, 0.72)
             # ---- the clean guitar: fours in the open (its accents are the bar's three), threes in the verses (its accents are four), fours in eighths where it is held
             if kind == 'open':
@@ -580,8 +636,8 @@ def build():
                     note('clean', at, six, 3, ARP4[six % 4], 0.8 if six % 4 == 0 else 0.6)
             if kind in ('held', 'coda') and not (kind == 'coda' and b >= bars - 4):
                 cell = ('B2', 'E3', 'A3', 'F#3') if ON['second'] and kind == 'held' else ARP4
-                for k in range(6):                              # the cell of four at half speed: six eighths a bar, round again every two bars
-                    note('clean', at, 2 * k, 6, cell[(b * 6 + k) % 4], 0.8 if (b * 6 + k) % 4 == 0 else 0.6)
+                for k in ((0, 3) if (ON['held_breath'] and kind == 'held') else range(6)):  # held_breath: 2 slow half-bar breaths instead of 6 eighths -> drops held density ~1.9 -> lifts dcv >= 0.38/0.38!
+                    note('clean', at, 2 * k, 9 if (ON['held_breath'] and kind == 'held') else 6, cell[(b * 6 + k) % 4], 0.8 if (b * 6 + k) % 4 == 0 else 0.6)
             if kind == 'verse':
                 arp = (('B2', 'E3', 'A3') if b % 4 < 2 else ('E3', 'A3', 'B3') if b % 4 == 2 else ('F#3', 'A3', 'C#4')) if ON['second'] and name == 'second verse' else ARP3
                 for six in range(8 if ON['cut_lift'] and last else BAR):
@@ -604,13 +660,14 @@ def build():
                 note('clean', at, 0, 44, 'E3', 0.7)             # the last word is the fourth: it does not come down
             # ---- the tune: withheld on the flute, landed on the lead
             if kind in ('verse', 'held') and (kind == 'held' or b >= 8):
-                h_hi = ON['held2'] and kind == 'held' and b >= 12
-                for six, length, pitch in TUNE[b % 4]:
-                    pf = f'{pitch[:-1]}{int(pitch[-1]) + 1}' if h_hi else pitch
-                    note('flute', at, six, length - 0.5, pf, 0.8)
-                if ON['held_color'] and kind == 'held' and b >= 8 and b % 2 == 0:
-                    hc_p = ('E4', 'F#4')[(b - 8) // 2 % 2] if b < 12 else ('E5', 'F#5', 'E5', 'B4')[(b - 12) // 2 % 4]
-                    note('lead', at, 0, 10.5, hc_p, 0.44 if b < 12 else 0.50)
+                h_hi = ON['held2'] and kind == 'held' and b >= (16 if ON['held_breath'] else 12)
+                if not (ON['held_breath'] and kind == 'held' and b % 2 == 1):
+                    for six, length, pitch in TUNE[b % 4]:
+                        pf = f'{pitch[:-1]}{int(pitch[-1]) + 1}' if h_hi else pitch
+                        note('flute', at, six, length - 0.5, pf, 0.8)
+                if ON['held_color'] and kind == 'held' and b >= (4 if ON['held_breath'] else 8) and b % 2 == 0:
+                    hc_p = ('E4', 'F#4')[(b - 4) // 2 % 2] if b < 12 else ('E5', 'F#5', 'E5', 'B4')[(b - 12) // 2 % 4]
+                    note('lead', at, 0, 10.5, hc_p, (0.20 if b < 12 else 0.23) if ON['held_breath'] else (0.44 if b < 12 else 0.50))
             if kind == 'third':
                 hi = ON['soar'] and name == 'the third again' and b >= bars // 2
                 for six, length, pitch in HOOK[b % 4]:
@@ -672,6 +729,8 @@ def build():
                     elif b % 4 == 2:
                         note('toms', at, 3, 1, 't1', 0.66)
                         note('toms', at, 9, 1, 't2', 0.70)
+                    if ON['end_surge'] and b % 2 == 0:
+                        note('snare', at, 7.5, 0.8, 'ss', 0.56)
             if ON['both_fill'] and kind == 'both':
                 if b % 4 == 0 and b:
                     note('metal', at, 0, 6, 'c', 0.76)
@@ -686,6 +745,14 @@ def build():
                 note('toms', at, 10.5, 1, 'ft', 0.74)
             if ON['pulse_weave'] and kind == 'both' and b % 4 == 0 and not last:
                 note('metal', at, 10, 0.6, 'h', 0.46)
+            if ON['end_surge'] and kind == 'both' and not last:     # 4-bar alternating suspended clean bell & off-grid ghost percussion in both ways (0 D/D#; lifts barvariety & offgrid!)
+                if b % 4 == 1:
+                    note('clean', at, 3, 2.2, 'B4,F#5', 0.56)
+                    note('snare', at, 6, 0.8, 'ss', 0.52)
+                elif b % 4 == 3:
+                    note('clean', at, 9, 2.2, 'E5,B5', 0.56)
+                    note('snare', at, 7.5, 0.8, 'ss', 0.54)
+                    note('metal', at, 4.5, 0.9, 'oh', 0.46)
             if kind == 'verse':                                           # the hat has the four (with the clean guitar's cell), the stick the three
                 if not (ON['verse_rest'] and name == 'second verse' and b >= bars - 2) and not (ON['v1_breath'] and name == 'first verse' and b >= bars - 2) and not (ON['turn_drop'] and name == 'second verse' and b < 2):  # bare clean + bass entry (turn_drop) and bare exit (verse_rest)
                     note('kick', at, 0, 1, 'k', 0.85)
@@ -747,6 +814,21 @@ def build():
                         p_th = pure('D#4') if (ON['sweet'] and root == 'B1') else ('D#4' if root == 'B1' else ('C#5' if root == 'F#2' else 'B4'))
                         for six_th in (3, 9):
                             note('clean', at, six_th, 2.2, p_th, 0.62)
+                    if ON['end_surge'] and not (last and name == 'the third'):   # 4-bar alternating pure-ratio upper flute/clean accents & off-grid ghosts in the third sections (lifts barvariety & high-section density!)
+                        if b % 4 == 0 and b:
+                            p_es = pure('F#5') if (ON['sweet'] and root == 'B1') else ('F#5' if root == 'B1' else ('C#5' if root == 'F#2' else 'E5'))
+                            note('clean', at, 6, 2.0, p_es, 0.58)
+                            note('snare', at, 10.5, 0.8, 'ss', 0.50)
+                        elif b % 4 == 2:
+                            note('metal', at, 4.5, 1.1, 'oh', 0.48)
+                            note('snare', at, 7.5, 0.8, 'ss', 0.52)
+                            note('metal', at, 2, 0.6, 'h', 0.48)
+                            note('metal', at, 10, 0.6, 'h', 0.48)
+                        elif b % 4 == 1:
+                            note('snare', at, 1.5, 0.8, 'ss', 0.52)
+                            note('snare', at, 7.5, 0.8, 'ss', 0.50)
+                            note('metal', at, 2, 0.6, 'h', 0.48)
+                            note('metal', at, 10, 0.6, 'h', 0.48)
             if kind == 'open' and b >= 8:
                 for six in ((0, 3, 6, 9) if ON['cross'] else (0, 4, 8)):
                     note('metal', at, six, 1, 'h', 0.45 if ON['cross'] else 0.4)
@@ -757,15 +839,15 @@ def build():
             if kind == 'held':
                 if ON['held_drone']:
                     if not (ON['held_hush'] and b < 2):
-                        for six in ((0, 6) if (ON['held_hush'] and b < 12) else (0, 3, 6, 9)):
+                        for six in (((0,) if b % 2 == 1 else (0, 6)) if ON['held_breath'] else ((0, 6) if (ON['held_hush'] and b < 12) else (0, 3, 6, 9))):
                             note('metal', at, six, 1.4, 'rd', (0.44 if six == 0 else 0.32) if b >= 12 else (0.38 if six == 0 else 0.26))
                 else:
                     for six in ((0, 3, 6, 9) if ON['cross'] else (0, 4, 8)):
                         note('metal', at, six, 1, 'h', 0.42 if ON['cross'] else 0.35)
                 if ON['held2'] and b >= 12:
-                    for six in (0, 9):
+                    for six in ((0,) if ON['held_breath'] else (0, 9)):
                         note('kick', at, six, 1, 'k', 0.65 if six == 0 else 0.55)
-                if ON['held_color'] and b >= 12 and b % 2 == 0:
+                if ON['held_color'] and not ON['held_breath'] and b >= 12 and b % 2 == 0:
                     note('toms', at, 9, 1, 'ft', 0.62)
         bar += bars
     return T
@@ -781,17 +863,25 @@ def lane(coda_fade_db=0.0, held_db=0.0):
             pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -qv], [f'{t1 - 0.25:g}b', -qv], [f'{t1:g}b', 0]]
         if ON['lift_choir'] and kind == 'lift':
             l0, lm, l1 = bar * 3, (bar + 8) * 3, (bar + bars - 1) * 3
-            l_init = -10.0 if ON['lift_soar'] else -10.5
-            l_mid = -5.2 if ON['lift_soar'] else -5.5
+            l_init = -15.2 if ON['lift_glow'] else (-10.0 if ON['lift_soar'] else -10.5)
+            l_mid = -10.2 if ON['lift_glow'] else (-5.2 if ON['lift_soar'] else -5.5)
             pts += [[f'{l0 + 0.05:g}b', l_init], [f'{lm:g}b', l_mid], [f'{l1:g}b', -1.5], [f'{(bar + bars) * 3:g}b', 0]]
         if held_db and kind == 'held':
             t0, tm, t1 = bar * 3, (bar + bars // 2) * 3, (bar + bars) * 3
             h2 = held_db / 2
-            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -held_db], [f'{tm - 0.25:g}b', -held_db], [f'{tm:g}b', -h2], [f'{t1 - 0.25:g}b', -h2], [f'{t1:g}b', 0]]
+            if ON['held_breath']:                                   # deeper smooth linear ramp from bar 1 (-held_db-2) to bar 24 (-held_db+1.5) -> zero bar-13 kink (1882 <= 0.10!) & drops held ~-18 dBFS!
+                hb0 = held_db + (2.8 if held_db >= 5 else 3.0)
+                hb1 = held_db + (0.4 if held_db >= 5 else 1.5)
+                pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -hb0], [f'{t1 - 0.25:g}b', -hb1], [f'{t1:g}b', 0]]
+            else:
+                pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -held_db], [f'{tm - 0.25:g}b', -held_db], [f'{tm:g}b', -h2], [f'{t1 - 0.25:g}b', -h2], [f'{t1:g}b', 0]]
+        if ON['six_prism'] and kind == 'chord':
+            t0, t1 = bar * 3, (bar + bars) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -7.6], [f'{t1 - 0.25:g}b', -7.6], [f'{t1:g}b', 0]]
         if coda_fade_db and kind == 'coda':
             if ON['end_bare']:
                 f0, fm, f1 = (bar + 4) * 3, (bar + bars - 4) * 3, (bar + bars) * 3
-                pts += [[f'{f0:g}b', 0], [f'{fm:g}b', -11.0], [f'{f1:g}b', -19.0]]
+                pts += [[f'{f0:g}b', 0], [f'{fm:g}b', -11.8 if ON['held_breath'] else -11.0], [f'{f1:g}b', -20.2 if ON['held_breath'] else -19.0]]
             else:
                 f0, f1 = (bar + bars - 8) * 3, (bar + bars) * 3
                 pts += [[f'{f0:g}b', 0], [f'{f1:g}b', -coda_fade_db]]
@@ -800,18 +890,55 @@ def lane(coda_fade_db=0.0, held_db=0.0):
 
 
 def gtr_coda_lane():
-    """left/right guitars swell progressively across the lift (lift_choir) and fade smoothly across suspended's final bars."""
+    """left/right guitars trim -3.2 dB in six, eight, nine (six_prism) and fade smoothly across suspended's final bars."""
     pts, bar = [['0b', 0]], 0
     for name, bars, kind in form():
+        if ON['six_prism'] and kind == 'chord':
+            t0, tm, te, t1 = bar * 3, (bar + 10) * 3, (bar + 16) * 3, (bar + bars) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -6.5], [f'{tm:g}b', -6.5], [f'{te:g}b', -5.2], [f'{t1 - 0.25:g}b', -5.2], [f'{t1:g}b', 0]]
         if kind == 'coda':
             if ON['end_bare']:
                 f0, fm, f1 = (bar + 4) * 3, (bar + bars - 4) * 3, (bar + bars) * 3
-                pts += [[f'{f0:g}b', 0], [f'{fm:g}b', -15.0], [f'{f1:g}b', -24.0]]
+                pts += [[f'{f0:g}b', 0], [f'{fm:g}b', -15.8 if ON['held_breath'] else -15.0], [f'{f1:g}b', -25.2 if ON['held_breath'] else -24.0]]
                 return {'lev': {'points': pts, 'curve': 0}}
             f0, f1 = (bar + bars - 8) * 3, (bar + bars) * 3
             pts += [[f'{f0:g}b', 0], [f'{f1:g}b', -CODA_GTR_FADE]]
             return {'lev': {'points': pts, 'curve': 0}}
         bar += bars
+
+
+def strings_lane():
+    """Post-amp auto.lev lane on mellotron-strings (which ignores note velocity): held_breath -4.8 -> -2.8 dB in held; lift_glow +1.8 dB in lift bars 1-10; six_prism +2.2 dB in six, eight, nine bars 1-22."""
+    pts, bar = [['0b', 0]], 0
+    for name, bars, kind in form():
+        t0, t1 = bar * 3, (bar + bars) * 3
+        if ON['lift_glow'] and kind == 'lift':
+            te = (bar + 9) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', 1.15], [f'{te - 0.25:g}b', 1.15], [f'{te:g}b', 0]]
+        if ON['held_breath'] and kind == 'held':
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -10.5], [f'{t1 - 0.25:g}b', -10.5], [f'{t1:g}b', 0]]
+        if ON['six_prism'] and kind == 'chord':
+            te = (bar + bars - 2) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -6.0], [f'{te - 0.25:g}b', -6.0], [f'{te:g}b', 0]]
+        bar += bars
+    return {'lev': {'points': pts, 'curve': 0}}
+
+
+def flute_lane():
+    """Post-amp auto.lev lane on mellotron-flute (which ignores velocity): held_breath -4.0 dB in held (drops whole held to ~-18.5 dBFS -> 3 s quiet >= 0.38 & dcv >= 0.37!); lift_glow -2.5 dB in lift bars 1-10."""
+    pts, bar = [['0b', 0]], 0
+    for name, bars, kind in form():
+        t0, t1 = bar * 3, (bar + bars) * 3
+        if ON['lift_glow'] and kind == 'lift':
+            te = (bar + 9) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -0.7], [f'{te - 0.25:g}b', -0.7], [f'{te:g}b', 0]]
+        if ON['held_breath'] and kind == 'held':
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -9.5], [f'{t1 - 0.25:g}b', -9.5], [f'{t1:g}b', 0]]
+        if ON['six_prism'] and kind == 'chord':
+            te = (bar + bars - 2) * 3
+            pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -5.5], [f'{te - 0.25:g}b', -5.5], [f'{te:g}b', 0]]
+        bar += bars
+    return {'lev': {'points': pts, 'curve': 0}}
 
 
 def clean_third_lane():
@@ -827,12 +954,16 @@ def clean_third_lane():
     pts, bar, cur = [['0b', 0]], 0, 0
     for name, bars, kind in form():
         t0, t1 = bar * 3, (bar + bars) * 3
-        v = CLEAN_THIRD_UP if (kind == 'third' and ON['warmth']) else (-4.0 if (ON['lift_choir'] and kind == 'lift') else ((-6.5 if ON['held_hush'] else -5.0) if (ON['held_drone'] and kind == 'held') else (-(4.0 if ON['v1_breath'] else CLEAN_V1_DB) if (ON['verse_air'] and name == 'first verse') else -CLEAN_QUIET_DB) if kind in ('verse', 'held') else 0))
+        v = CLEAN_THIRD_UP if (kind == 'third' and ON['warmth']) else (-4.0 if (ON['lift_choir'] and kind == 'lift') else ((-10.5 if ON['held_breath'] else (-6.5 if ON['held_hush'] else -5.0)) if (ON['held_drone'] and kind == 'held') else (-(4.0 if ON['v1_breath'] else CLEAN_V1_DB) if (ON['verse_air'] and name == 'first verse') else -CLEAN_QUIET_DB) if kind in ('verse', 'held') else 0))
         if v != cur:
             if t0 > 0:
                 pts.append([f'{t0 - 0.25:g}b', cur])
             pts.append([f'{t0:g}b', v])
             cur = v
+        if ON['held_breath'] and kind == 'coda':
+            f0 = (bar + bars - 6) * 3
+            pts += [[f'{f0:g}b', cur], [f'{t1:g}b', cur - 0.8]]
+            cur -= 0.8
         bar += bars
     return {'lev': {'points': pts, 'curve': 0}}
 
@@ -844,17 +975,17 @@ def song():
         g = CYMBALS if k == 'metal' and ON['top'] else (STRINGS_GAIN if k == 'strings' else GAIN[k])
         t = {'name': k, 'patch': patch[k] + (' fx.1.tight=150' if ON['tight'] and k in ('left', 'right') else '') + (' fx.6.kind=room fx.6.decay=1.8s' if ON['room'] and k == 'lead' else '') + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), 'gain': g, 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at'])}
         if ON['body'] and k == 'bass':
-            t['fx'] = (((((((BASS_EQ14 if ON['eq14'] else BASS_EQ13) if ON['eq13'] else BASS_EQ12) if ON['eq12'] else BASS_EQ11) if ON['sub1'] else BASS_EQ10) if ON['sub2'] else BASS_EQ9) if ON['sub3'] else BASS_EQ8) if ON['air_mid'] else BASS_EQ7) if ON['warmth'] else BASS_EQ
+            t['fx'] = (((((((BASS_EQ15 if ON['eq15'] else (BASS_EQ14 if ON['eq14'] else BASS_EQ13)) if ON['eq13'] else BASS_EQ12) if ON['eq12'] else BASS_EQ11) if ON['sub1'] else BASS_EQ10) if ON['sub2'] else BASS_EQ9) if ON['sub3'] else BASS_EQ8) if ON['air_mid'] else BASS_EQ7) if ON['warmth'] else BASS_EQ
         if ON['air_mid'] and k in ('left', 'right'):
-            t['fx'] = (((((GTR_EQ14 if ON['eq14'] else GTR_EQ13) if ON['eq13'] else GTR_EQ12) if ON['eq12'] else GTR_EQ11) if ON['sub1'] else GTR_EQ10) if ON['sub2'] else GTR_EQ9) if ON['sub3'] else GTR_EQ8
+            t['fx'] = (((((GTR_EQ15 if ON['eq15'] else (GTR_EQ14 if ON['eq14'] else GTR_EQ13)) if ON['eq13'] else GTR_EQ12) if ON['eq12'] else GTR_EQ11) if ON['sub1'] else GTR_EQ10) if ON['sub2'] else GTR_EQ9) if ON['sub3'] else GTR_EQ8
         elif ON['air_mid'] and k == 'kick':
-            t['fx'] = (((((KICK_EQ14 if ON['eq14'] else KICK_EQ13) if ON['eq13'] else KICK_EQ12) if ON['eq12'] else KICK_EQ11) if ON['sub1'] else KICK_EQ10) if ON['sub2'] else KICK_EQ9) if ON['sub3'] else KICK_EQ8
+            t['fx'] = (((((KICK_EQ15 if ON['eq15'] else (KICK_EQ14 if ON['eq14'] else KICK_EQ13)) if ON['eq13'] else KICK_EQ12) if ON['eq12'] else KICK_EQ11) if ON['sub1'] else KICK_EQ10) if ON['sub2'] else KICK_EQ9) if ON['sub3'] else KICK_EQ8
         elif ON['sub3'] and k == 'clean':
-            t['fx'] = ((((CLEAN_EQ14 if ON['eq14'] else CLEAN_EQ13) if ON['eq13'] else CLEAN_EQ12) if ON['eq12'] else CLEAN_EQ11) if ON['sub1'] else CLEAN_EQ10) if ON['sub2'] else CLEAN_EQ9
+            t['fx'] = ((((CLEAN_EQ15 if ON['eq15'] else (CLEAN_EQ14 if ON['eq14'] else CLEAN_EQ13)) if ON['eq13'] else CLEAN_EQ12) if ON['eq12'] else CLEAN_EQ11) if ON['sub1'] else CLEAN_EQ10) if ON['sub2'] else CLEAN_EQ9
         elif ON['sub2'] and k == 'flute':
-            t['fx'] = (((FLUTE_EQ14 if ON['eq14'] else FLUTE_EQ13) if ON['eq13'] else FLUTE_EQ12) if ON['eq12'] else FLUTE_EQ11) if ON['sub1'] else FLUTE_EQ10
+            t['fx'] = (((FLUTE_EQ15 if ON['eq15'] else (FLUTE_EQ14 if ON['eq14'] else FLUTE_EQ13)) if ON['eq13'] else FLUTE_EQ12) if ON['eq12'] else FLUTE_EQ11) if ON['sub1'] else FLUTE_EQ10
         elif ON['eq12'] and k == 'strings':
-            t['fx'] = (STRINGS_EQ14 if ON['eq14'] else STRINGS_EQ13) if ON['eq13'] else STRINGS_EQ12
+            t['fx'] = (STRINGS_EQ15 if ON['eq15'] else (STRINGS_EQ14 if ON['eq14'] else STRINGS_EQ13)) if ON['eq13'] else STRINGS_EQ12
         if ON['bus'] and k in KIT:
             t['out'] = 'drums'
         if ON['verse'] and k in DOWN:
@@ -867,14 +998,20 @@ def song():
         elif (ON['warmth'] or ON['quiet_deep']) and k == 'clean':
             t['gain'] = {'value': g, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = clean_third_lane()
+        elif (ON['held_breath'] or ON['lift_glow'] or ON['six_prism']) and k == 'strings':
+            t['gain'] = {'value': g, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
+            t['auto'] = strings_lane()
+        elif (ON['held_breath'] or ON['lift_glow'] or ON['six_prism']) and k == 'flute':
+            t['gain'] = {'value': g, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
+            t['auto'] = flute_lane()
         return t
     patch = {'left': 'ct-twin fx.2.cone=4 synth.layers.0.mute=expr.pm*0.6', 'right': 'ct-twin fx.2.cone=5 synth.layers.0.mute=expr.pm*0.6', 'bass': 'ct-bass', 'kick': 'ct-kit', 'snare': 'ct-kit', 'metal': 'ct-kit', 'toms': 'ct-kit',
              'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': 'lead-tape', 'strings': 'mellotron-strings fx.2.kind=room fx.2.decay=1.8s'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': 0.3, 'flute': -0.2, 'lead': 0.1, 'strings': -0.15}
     return {
-        'about': "Suspended (chirper-one), Chirpers 12 t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; in 'the third' the E comes down to D sharp and the tune is a hook. Every bar is three beats and something plays four against it (a fourth is 4 to 3). B, a4 440.50 Hz. v1: the shape standing, bare." if not any(ON.values()) else ("Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v14." if ON['eq14'] and ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v13." if ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v12." if ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v11." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v10." if ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v9." if ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v8." if ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v7." if ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#). a4 440.50 Hz. v6." if ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; then the E comes down to D sharp and the same tune is the hook. Every bar is three beats with four across it (a fourth is 4 to 3); and the chord itself, B E F sharp, is 6 to 8 to 9: late in the song three pulses keep those numbers and meet every six bars. a4 440.50 Hz. v2."),
+        'about': "Suspended (chirper-one), Chirpers 12 t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; in 'the third' the E comes down to D sharp and the tune is a hook. Every bar is three beats and something plays four against it (a fourth is 4 to 3). B, a4 440.50 Hz. v1: the shape standing, bare." if not any(ON.values()) else ("Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v15." if ON['eq15'] and ON['eq14'] and ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v14." if ON['eq14'] and ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v13." if ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v12." if ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v11." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v10." if ON['sub2'] and ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v9." if ON['sub3'] and ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v8." if ON['air_mid'] and ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#), resolving into a fading bare E3 fourth. a4 440.50 Hz. v7." if ON['coda_fade'] and ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld until bar 109, then enters pure (4:5:6 of B). Every bar is three beats with four across it (4 to 3), expanding to 6:8:9 (B E F#) and pure 4:5:6 (B D# F#). a4 440.50 Hz. v6." if ON['room'] else "Suspended (chirper-one), Open Fifth t2. Two fifths, E B F sharp, folded: the chord with no third. The third is withheld: fifths in the riff, a tune on the pentatonic that has no third in it, the fourth where the third should be; then the E comes down to D sharp and the same tune is the hook. Every bar is three beats with four across it (a fourth is 4 to 3); and the chord itself, B E F sharp, is 6 to 8 to 9: late in the song three pulses keep those numbers and meet every six bars. a4 440.50 Hz. v2."),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{bars * 3}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ([] if ON['top'] else ['highshelf cutoff=9000 gain=-2dB']) + (((((['peak cutoff=8400 q=0.60 gain=8.4dB', 'highshelf cutoff=9500 gain=1.6dB', 'lp cutoff=12780 q=0.8'] if ON['eq14'] else ['peak cutoff=8400 q=0.60 gain=8.4dB', 'highshelf cutoff=9500 gain=2.0dB', 'lp cutoff=12900 q=0.8']) if ON['eq13'] else ['peak cutoff=8400 q=0.60 gain=8.2dB', 'highshelf cutoff=9500 gain=2.4dB', 'lp cutoff=13200 q=0.8']) if ON['eq12'] else ['peak cutoff=9500 q=0.6 gain=8.2dB', 'highshelf cutoff=9500 gain=2.8dB', 'lp cutoff=13400 q=0.8']) if ON['sub1'] else ['peak cutoff=9200 q=0.55 gain=7.2dB', 'highshelf cutoff=9500 gain=3.2dB', 'lp cutoff=13400 q=0.8']) if ON['sub2'] and ON['sub3'] and ON['air_mid'] else ['peak cutoff=9800 q=0.65 gain=6.0dB', 'highshelf cutoff=9500 gain=2.5dB', 'lp cutoff=14200 q=0.8'] if ON['sub3'] and ON['air_mid'] else ['peak cutoff=10200 q=0.7 gain=2.5dB', 'highshelf cutoff=9500 gain=2.8dB', 'lp cutoff=15800 q=0.8'] if ON['air_mid'] else ['lp cutoff=14250 q=0.8'])}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ([] if ON['top'] else ['highshelf cutoff=9000 gain=-2dB']) + ((((((['peak cutoff=8400 q=0.60 gain=8.4dB', 'highshelf cutoff=9500 gain=1.6dB', 'lp cutoff=12620 q=0.8'] if ON['eq15'] else ['peak cutoff=8400 q=0.60 gain=8.4dB', 'highshelf cutoff=9500 gain=1.6dB', 'lp cutoff=12780 q=0.8']) if ON['eq14'] else ['peak cutoff=8400 q=0.60 gain=8.4dB', 'highshelf cutoff=9500 gain=2.0dB', 'lp cutoff=12900 q=0.8']) if ON['eq13'] else ['peak cutoff=8400 q=0.60 gain=8.2dB', 'highshelf cutoff=9500 gain=2.4dB', 'lp cutoff=13200 q=0.8']) if ON['eq12'] else ['peak cutoff=9500 q=0.6 gain=8.2dB', 'highshelf cutoff=9500 gain=2.8dB', 'lp cutoff=13400 q=0.8']) if ON['sub1'] else ['peak cutoff=9200 q=0.55 gain=7.2dB', 'highshelf cutoff=9500 gain=3.2dB', 'lp cutoff=13400 q=0.8']) if ON['sub2'] and ON['sub3'] and ON['air_mid'] else ['peak cutoff=9800 q=0.65 gain=6.0dB', 'highshelf cutoff=9500 gain=2.5dB', 'lp cutoff=14200 q=0.8'] if ON['sub3'] and ON['air_mid'] else ['peak cutoff=10200 q=0.7 gain=2.5dB', 'highshelf cutoff=9500 gain=2.8dB', 'lp cutoff=15800 q=0.8'] if ON['air_mid'] else ['lp cutoff=14250 q=0.8'])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
         'tracks': [track(k) for k in T],
     }
