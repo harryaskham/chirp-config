@@ -140,14 +140,18 @@ def opt(a, k, d=None):
 
 
 def multi(a, k):
-    """Values after a flag up to the next flag (`--with a b c`)."""
-    if k not in a:
-        return []
-    out = []
-    for x in a[a.index(k) + 1:]:
-        if x.startswith("--"):
-            break
-        out.append(x)
+    """Values after a flag up to the next flag (`--with a b c`), from every time the flag is given (`--with a --with
+    b`). Until 30 Nov only the first `--with` was read: the files after a second one were left out of the commit and
+    out of the library and board gates, silently (chirper-zero's Seven to Five v10, ec65aeb7e, mended by hand in
+    e55528910)."""
+    out, on = [], False
+    for x in a:
+        if x == k:
+            on = True
+        elif x.startswith("--"):
+            on = False
+        elif on:
+            out.append(x)
     return out
 
 
