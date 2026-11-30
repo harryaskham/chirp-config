@@ -58,7 +58,7 @@ BAR = 15 * E8                # 7.5 beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 THIRD = 1200 * math.log2(6 / 5)          # a pure minor third, 315.641 cents
 LAP = 4 * THIRD - 1200                   # four of them over an octave: 62.565 cents
-R = int(os.environ.get("C12T3_R", "10"))                      # the round: 9 (the default) is v9 (30 Nov 00:20); 8 writes v8; 7 writes v7; 6 writes v6; 5 writes v5; 4 writes v4; 3 writes v3; 2 writes v2; 1 writes v1
+R = int(os.environ.get("C12T3_R", "11"))                      # the round: 9 (the default) is v9 (30 Nov 00:20); 8 writes v8; 7 writes v7; 6 writes v6; 5 writes v5; 4 writes v4; 3 writes v3; 2 writes v2; 1 writes v1
 # v2, FIVE TO THREE TWICE AS FAST: the bar's thirty sixteenths hold TEN threes and SIX fives; the sections whose kit counts them (C12T3_TEN: names, commas)
 TEN = tuple(range(0, 30, 3)); SIX = tuple(range(0, 30, 5))
 LEVEL2 = {x for x in os.environ.get("C12T3_TEN", "riff,verse1,chorus1,pump1,verse2,chorus2,middle,solo,pump2,chorus3,end" if R >= 3 else ("verse2,chorus2,middle,solo,chorus3,end" if R >= 2 else "")).split(",") if x}
@@ -78,6 +78,8 @@ V9CLR = R >= 9 and os.environ.get("C12T3_V9CLR", "1") == "1"        # v9: gtrs 1
 V9CRAFT = R >= 9 and os.environ.get("C12T3_V9CRAFT", "1") == "1"    # v9: sustained-wall verse 1a, unveiled pure 10:12:15 pump1 lap 1, low-density verse 2a, exposed chorus 2a Dorian counterpoint, two-stage f3-org middle, pure-legato solo a, microtonal +250 c cells chorus 3a + progressive 15/8 phrasing
 V10CLR = R >= 10 and os.environ.get("C12T3_V10CLR", "1") == "1"        # v10: F8 <= 1.50 gtrs recovery + post-comp low 42/61/78/114/156 + drums/lead/mel 750/1200/2050 + cym 14k -> all 38 bands <= 1.7 dB
 V10CRAFT = R >= 10 and os.environ.get("C12T3_V10CRAFT", "1") == "1"    # v10: shatter 48 s bars 22-35 flat run via verse1 bars 25-26 5:3 suspension + staggered riff launch + deeper pump1/verse2a/chorus3a breaths
+V11CLR = R >= 11 and os.environ.get("C12T3_V11CLR", "1") == "1"        # v11: F8 <= 1.35 + all 38 bands <= 1.50 dB (f3-org untouched)
+V11CRAFT = R >= 11 and os.environ.get("C12T3_V11CRAFT", "1") == "1"    # v11: 9+6 breath in chorus2b/3b + bare Dorian chamber pocket in verse2 bars 53-54 + deepened valleys + t2 v14 seam
 T = {}
 SECT = {}
 PUMPS = []                   # (first bar, bars, [cents of each bar])
@@ -145,17 +147,20 @@ def tune(track, at, phrases, vel, base=66, cents=0.0, gate=0.96):
     return t
 
 
-def riff(b, cells, gtrs=("gl", "gr"), bass=True, vel=0.8, cents=0.0):
+def riff(b, cells, gtrs=("gl", "gr"), bass=True, vel=0.8, cents=0.0, prog2=False):
     for i, cell in enumerate(cells):
-        t = bar(b + i)
+        t = bar(b + i); e_ = 0
         for s, mute, ln in cell:
+            sh = (5, -2, 3, 5)[i % 4] if (prog2 and e_ >= 9) else 0
             for g in gtrs:
                 j = RND[g].gauss(0, 0.004) if g != "gl" else 0.0
                 v = vel * (0.78 if mute else 1.0) * (1 + RND[g].uniform(-0.04, 0.04))
-                if mute: note(g, t + j, E8 * ln * 0.9, FS + s, v, cents, pm=PM)
-                else: note(g, t + j, E8 * ln * 0.97, FS + s, v, cents)
-            if bass: note("bass", t, E8 * ln * (0.8 if mute else 0.95), FS - 12 if mute else FS + s - (12 if s >= 3 else 0), vel * (0.8 if mute else 0.95), cents)
-            t += E8 * ln
+                if mute: note(g, t + j, E8 * ln * 0.9, FS + s + sh, v, cents, pm=PM)
+                else: note(g, t + j, E8 * ln * 0.97, FS + s + sh, v, cents)
+            if bass:
+                bp = (FS - 12 + sh) if mute else (FS + s + sh - (12 if (s + sh) >= 3 else 0))
+                note("bass", t, E8 * ln * (0.8 if mute else 0.95), bp, vel * (0.8 if mute else 0.95), cents)
+            t += E8 * ln; e_ += ln
 
 
 def cells(b, n, vel=0.5, cents=0.0, five="cl", three="cr"):
@@ -253,14 +258,16 @@ def toms53(b, n, vel=0.6):
         for e in FIVE[1:]: drum("toms", "t2", t + e * E8, 0.66 * vel)
 
 
-def chords(b, n, vel=0.86, cents=0.0, walls=True, chug=True, bass=True, keys="org", drums=True, roll=False, two=False, prog=None, ride=False, cprog=False):
+def chords(b, n, vel=0.86, cents=0.0, walls=True, chug=True, bass=True, keys="org", drums=True, roll=False, two=False, prog=None, ride=False, cprog=False, breath=False):
     P = prog or CHORDS
     for i in range(n):
         e0 = 0
         for root, eighths, triad in P[i % 4]:
             t = bar(b + i) + e0 * E8
-            if walls:
-                for w in ("wl", "wr"): note(w, t + RND[w].gauss(0, 0.004), eighths * E8 * 0.985, [root, root + 7, root + 12], vel * (1 + RND[w].uniform(-0.03, 0.03)), cents)
+            open_w = (breath == "all") or (breath and (i % 2 == 0))
+            if walls and not (open_w and e0 >= 9):
+                we = min(eighths, 9 - e0) if open_w else eighths
+                for w in ("wl", "wr"): note(w, t + RND[w].gauss(0, 0.004), we * E8 * 0.985, [root, root + 7, root + 12], vel * (1 + RND[w].uniform(-0.03, 0.03)), cents)
             if keys:
                 if V4ORG and keys == "org":
                     rm = {42: (54, True), 35: (59, False), 33: (57, False), 40: (52, False), 37: (61, True)}[root]
@@ -271,6 +278,7 @@ def chords(b, n, vel=0.86, cents=0.0, walls=True, chug=True, bass=True, keys="or
                 s0, s1 = e0 * 2, (e0 + eighths) * 2
                 if chug:
                     for sx in range(s0, s1, 6):
+                        if open_w and sx >= 18: continue
                         for g in ("gl", "gr"):
                             j = RND[g].gauss(0, 0.004) if g != "gl" else 0.0
                             note(g, bar(b + i) + sx * S16 + j, S16 * 2.85, [root, root + 7], vel * 0.95, cents)
@@ -445,15 +453,19 @@ def compose():
     b = section("riff", 8)
     if V6CRAFT:
         if V10CRAFT:
-            riff(b, [RIFF_A, RIFF_B], gtrs=("gl",), vel=0.74); cells(b, 2, vel=0.50); toms53(b, 2, vel=0.56); drum("cym", "c", bar(b), 0.78)
+            riff(b, [RIFF_A, RIFF_B], gtrs=("gl",), vel=0.74, prog2=V11CRAFT); cells(b, 2, vel=0.50); toms53(b, 2, vel=0.56); drum("cym", "c", bar(b), 0.78)
             for _i in range(2):
                 drum("kick", "k", bar(b + _i), 0.74)
                 for _e in FIVE: drum("ride", "rb" if _e == 0 else "rd", bar(b + _i) + _e * E8, 0.44 if _e == 0 else 0.34)
             fill(b + 1)
         else:
             riff(b, [RIFF_A, RIFF_B], gtrs=("gl",), vel=0.78); cells(b, 2, vel=0.46); toms53(b, 2, vel=0.52); groove_v(b, 2); fill(b + 1)
-        riff(b + 2, [RIFF_A, RIFF_B], vel=0.82); groove_v(b + 2, 2); fill(b + 3)
-        riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.84); groove_v(b + 4, 4, two=("riff" in LEVEL2)); toms53(b + 4, 4, vel=0.50)
+        riff(b + 2, [RIFF_A, RIFF_B], vel=0.82, prog2=V11CRAFT); groove_v(b + 2, 2); fill(b + 3)
+        if V11CRAFT:
+            for _k in range(2, 8):
+                note("cl", bar(b + _k) + 9 * E8, 6 * E8 * 0.94, [61, 66, 69] if _k % 2 == 0 else [63, 66, 71], 0.42)
+                note("cr", bar(b + _k) + 9 * E8, 6 * E8 * 0.94, [66, 73] if _k % 2 == 0 else [64, 71], 0.38)
+        riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.84, prog2=V11CRAFT); groove_v(b + 4, 4, two=("riff" in LEVEL2)); toms53(b + 4, 4, vel=0.50)
         for i in range(4):
             f0 = fhz(54)
             for f in (f0, f0 * 1.5, f0 * 2.0): T.setdefault("org", []).append({"at": round(bar(b + 4 + i), 5), "len": round(BAR * 0.99, 5), "pitch": f"{f:.4f}".rstrip("0").rstrip(".") + "hz", "vel": 0.44})
@@ -469,12 +481,15 @@ def compose():
         drum("cym", "c", bar(b), 0.76)
         for _i in range(4):
             _ti = bar(b + _i)
-            for _w in ("wl", "wr"): note(_w, _ti + RND[_w].gauss(0, 0.004), BAR * 0.985, [FS, FS + 7, FS + 12], 0.68)
-            note("bass", _ti, BAR * 0.99, FS - 12, 0.80)
+            _r1 = (FS, 45, 47, 40)[_i] if V11CRAFT else FS
+            for _w in ("wl", "wr"): note(_w, _ti + RND[_w].gauss(0, 0.004), BAR * 0.985, [_r1, _r1 + 7, _r1 + 12], 0.68)
+            note("bass", _ti, BAR * 0.99, _r1 - 12 if _r1 >= 40 else _r1, 0.80)
             drum("kick", "k", _ti, 0.72); drum("snare", "s", _ti + 9 * E8, 0.74)
             for _e in (0, 6, 12): drum("ride", "rb" if _e == 0 else "rd", _ti + _e * E8, 0.44 if _e == 0 else 0.34)
         if V10CRAFT:
-            riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.82); groove_v(b + 4, 4, two=True)
+            riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.82, prog2=V11CRAFT); groove_v(b + 4, 4, two=True)
+            if V11CRAFT:
+                for _k in range(4): note("mel", bar(b + 4 + _k) + 9 * E8, 6 * E8 * 0.96, [61, 64, 66] if _k % 2 == 0 else [59, 63, 66], 0.44)
             tune("lead", bar(b), HOOK, 0.84); tune("lead", bar(b + 4), HOOK, 0.84)
             drum("cym", "c", bar(b + 8), 0.78)
             for _i in (8, 9):
@@ -483,7 +498,7 @@ def compose():
                 drum("kick", "k", _ti, 0.74)
                 for _e in FIVE: drum("ride", "rb" if _e == 0 else "rd", _ti + _e * E8, 0.44 if _e == 0 else 0.34)
             cells(b + 8, 2, vel=0.52); toms53(b + 8, 2, vel=0.56); fill(b + 9)
-            riff(b + 10, [RIFF_A, RIFF_B], vel=0.88); groove_v(b + 10, 2, two=True); cells(b + 10, 2, vel=0.44); toms53(b + 10, 2, vel=0.54)
+            riff(b + 10, [RIFF_A, RIFF_B], vel=0.88, prog2=V11CRAFT); groove_v(b + 10, 2, two=True); cells(b + 10, 2, vel=0.44); toms53(b + 10, 2, vel=0.54)
         else:
             riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.82); groove_v(b + 4, 8, two=True)
             tune("lead", bar(b), HOOK, 0.84); tune("lead", bar(b + 4), HOOK, 0.84)
@@ -516,20 +531,43 @@ def compose():
     drum("cym", "c", bar(b), 0.95)
     if V3ARR:
         for i in range(4):
-            note("mel", bar(b + i), BAR * 0.99, [54, 57, 61], 0.56)
+            if V11CRAFT:
+                note("mel", bar(b + i), 9 * E8 * 0.97, [54, 57, 61], 0.54)
+                note("mel", bar(b + i) + 9 * E8, 6 * E8 * 0.97, [61, 64, 66] if i % 2 == 0 else [59, 63, 66], 0.58)
+            else:
+                note("mel", bar(b + i), BAR * 0.99, [54, 57, 61], 0.56)
             if V4ORG:
                 f0 = fhz(54)
                 for f in (f0, f0 * 1.5, f0 * 2.0): T.setdefault("org", []).append({"at": round(bar(b + i), 5), "len": round(BAR * 0.99, 5), "pitch": f"{f:.4f}".rstrip("0").rstrip(".") + "hz", "vel": 0.48})
             else:
                 note("org", bar(b + i), BAR * 0.99, [54, 61, 66], 0.42)
-        riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.84)
+        if V11CRAFT:
+            _v2ch = [((54, True, 42, 4), (57, False, 33, 3), (59, True, 35, 4), (52, False, 40, 4)),
+                     ((59, True, 35, 5), (52, False, 40, 4), (57, False, 33, 3), (61, True, 37, 3))]
+            for _k in range(4):
+                _ti = bar(b + 4 + _k); _ep = 0
+                for _or, _mn, _br, _du in _v2ch[_k % 2]:
+                    org_triad(_ti + _ep * E8, _du * E8 * 0.97, _or, _mn, 0.56)
+                    note("bass", _ti + _ep * E8, _du * E8 * 0.93, _br, 0.80)
+                    _ep += _du
+                drum("kick", "k", _ti, 0.72)
+                for _e in ((0, 4, 7, 11) if _k % 2 == 0 else (0, 5, 9, 12)):
+                    drum("ride", "rb" if _e == 0 else "rd", _ti + _e * E8, 0.46 if _e == 0 else 0.34)
+            cells(b + 4, 4, vel=0.44); toms53(b + 4, 4, vel=0.30)
+            riff(b + 8, [RIFF_A, RIFF_B] * 2, vel=0.86, prog2=V11CRAFT)
+            for _k in range(4): note("mel", bar(b + 8 + _k) + 9 * E8, 6 * E8 * 0.96, [61, 64, 66] if _k % 2 == 0 else [59, 63, 66], 0.44)
+        else:
+            riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.84)
     else:
         riff(b, [RIFF_A, RIFF_B] * 2, bass=False, vel=0.8); riff(b + 4, [RIFF_A, RIFF_B] * 4, vel=0.84)
     if V9CRAFT:
         for _i in range(4):
             drum("kick", "k", bar(b + _i), 0.70); drum("snare", "s", bar(b + _i) + 9 * E8, 0.68)
             for _e in FIVE: drum("ride", "rb" if _e == 0 else "rd", bar(b + _i) + _e * E8, 0.44 if _e == 0 else 0.34)
-        groove_v(b + 4, 8, crash=False, two=True)
+        if V11CRAFT:
+            groove_v(b + 8, 4, crash=False, two=True)
+        else:
+            groove_v(b + 4, 8, crash=False, two=True)
     elif "verse2" in LEVEL2: groove_v(b, 4, vel=(0.78 if V3ARR else 1.0), crash=False); groove_v(b + 4, 8, crash=False, two=True)      # v2: the second level arrives with the riff's bass
     else: groove_v(b, 12, crash=False)
     tune("bass", bar(b), HOOK, 0.92, base=54); tune("lead", bar(b + 4), HOOK, 0.84)
@@ -550,7 +588,7 @@ def compose():
                 note("mel", _ti + _e0 * E8, _ei * E8 * 0.99, list(_tr), 0.48); _e0 += _ei
             drum("kick", "k", _ti, 0.76); drum("snare", "s", _ti + 9 * E8, 0.84)
             for _e in FIVE: drum("ride", "rb" if _e == 0 else "rd", _ti + _e * E8, 0.46 if _e == 0 else 0.34)
-        chords(b + 4, 4, two="chorus2" in LEVEL2, cprog=True)
+        chords(b + 4, 4, walls=not V11CRAFT, chug=not V11CRAFT, two="chorus2" in LEVEL2, cprog=True)
     else:
         chords(b, 8, two="chorus2" in LEVEL2)
     melody(b, [(10, 6), (7, 3), (9, 6)]); melody(b + 4, [(10, 6), (12, 3), (9, 3), (5, 3)])
@@ -562,8 +600,12 @@ def compose():
     drum("cym", "c", bar(b), 0.7)
     if V9CRAFT:
         cells(b + 8, 4, vel=0.46)
-        for _i, (_r3, _mn) in enumerate([(48, False), (52, True), (55, False), (49, True)]): org_triad(bar(b + _i), BAR * 0.99, _r3, _mn, 0.84, 0.0)
-        for _i, (_r3, _mn) in enumerate([(55, False), (52, True), (48, False), (52, False)]): org_triad(bar(b + 4 + _i), BAR * 0.99, _r3, _mn, 0.78, 0.0)
+        for _i, (_r3, _mn) in enumerate([(48, False), (52, True), (55, False), (49, True)]):
+            org_triad(bar(b + _i), BAR * 0.99, _r3, _mn, 0.84, 0.0)
+            if V11CRAFT: note("mel", bar(b + _i) + 9 * E8, 6 * E8 * 0.96, [_r3 + 12, _r3 + 19], 0.42)
+        for _i, (_r3, _mn) in enumerate([(55, False), (52, True), (48, False), (52, False)]):
+            org_triad(bar(b + 4 + _i), BAR * 0.99, _r3, _mn, 0.78, 0.0)
+            if V11CRAFT: note("mel", bar(b + 4 + _i) + 9 * E8, 6 * E8 * 0.96, [_r3 + 12, _r3 + 19], 0.42)
     else:
         cells(b, 12, vel=0.46)
     toms53(b, 8, vel=0.68 if V9CRAFT else 0.55)
@@ -576,7 +618,7 @@ def compose():
     tune("bass", bar(b + 4), HOOK, 0.88, base=54)
     if not V9CRAFT:
         for i, tr3 in enumerate([(54, 57, 61), (54, 59, 63), (54, 57, 61), (52, 57, 61)]): note("mel", bar(b + 4 + i), BAR * 0.99, list(tr3), 0.45)
-    chords(b + 8, 4, vel=0.76, chug=False, keys="mel", drums=False)
+    chords(b + 8, 4, vel=0.76, chug=False, keys="mel", drums=False, breath="all" if V11CRAFT else False)
     if V6CRAFT:
         chords(b + 8, 4, vel=0.66, walls=False, chug=False, bass=False, keys="org", drums=False)
         toms53(b + 8, 4 if V9CRAFT else 2, vel=0.54 if V9CRAFT else 0.52)
@@ -593,7 +635,11 @@ def compose():
         for i in range(4):
             e0 = 0
             for root, eighths, triad in SOLO_CHORDS[i % 4]:
-                note("mel", bar(b + i) + e0 * E8, eighths * E8 * 0.99, list(triad), 0.50)
+                if V11CRAFT and e0 == 0 and eighths == 15:
+                    note("mel", bar(b + i), 9 * E8 * 0.97, list(triad), 0.50)
+                    note("mel", bar(b + i) + 9 * E8, 6 * E8 * 0.97, [p + 12 for p in triad], 0.50)
+                else:
+                    note("mel", bar(b + i) + e0 * E8, eighths * E8 * 0.99, list(triad), 0.50)
                 br = root - 12 if root >= 40 else root
                 note("bass", bar(b + i) + e0 * E8, eighths * E8 * 0.98, br, 0.70)
                 e0 += eighths
@@ -602,7 +648,7 @@ def compose():
             if not V9CRAFT:
                 for e in (0, 6, 12): drum("ride", "rb" if e == 0 else "rd", bar(b + i) + e * E8, 0.42 if e == 0 else 0.30)
         if V8CRAFT: toms53(b + 4, 4, vel=0.48)
-        chords(b + 4, 4, vel=0.88, walls=True, chug=True, keys="org", roll=False, two="solo" in LEVEL2, prog=SOLO_CHORDS, ride=True, cprog=True)
+        chords(b + 4, 4, vel=0.88, walls=not V11CRAFT, chug=True, keys="org", roll=False, two="solo" in LEVEL2, prog=SOLO_CHORDS, ride=True, cprog=True, breath="all" if V11CRAFT else False)
         for i, ph in enumerate([[(71, 1), (75, 1), (78, 3), (81, 3), (80, 1), (78, 2), (76, 1), (75, 3)],
                                 [(76, 1), (80, 2), (78, 1), (76, 2), (75, 3), (80, 3), (76, 1), (75, 1), (71, 1)]]):
             t = bar(b + 6 + i)
@@ -634,12 +680,19 @@ def compose():
             _ti = bar(b + _i); _e0 = 0
             for _rt, _ei, _tr in CHORDS[_i % 4]:
                 note("bass", _ti + _e0 * E8, _ei * E8 * 0.98, _rt - 12 if _rt >= 40 else _rt, 0.84, up)
-                note("mel", _ti + _e0 * E8, _ei * E8 * 0.99, list(_tr), 0.58, up); _e0 += _ei
+                if V11CRAFT and _e0 >= 9:
+                    note("mel", _ti + _e0 * E8, _ei * E8 * 0.99, [p + 12 for p in _tr], 0.56, up)
+                elif V11CRAFT and _e0 == 0 and _ei == 15:
+                    note("mel", _ti, 9 * E8 * 0.97, list(_tr), 0.56, up)
+                    note("mel", _ti + 9 * E8, 6 * E8 * 0.97, [p + 12 for p in _tr], 0.58, up)
+                else:
+                    note("mel", _ti + _e0 * E8, _ei * E8 * 0.99, list(_tr), 0.58, up)
+                _e0 += _ei
             if V10CRAFT:
                 for _e in FIVE: drum("ride", "rb" if _e == 0 else "rd", _ti + _e * E8, 0.42 if _e == 0 else 0.30)
                 if _i == 3: drum("kick", "k", _ti, 0.78); drum("snare", "s", _ti + 9 * E8, 0.82)
             elif _i >= 2: drum("kick", "k", _ti, 0.84); drum("kick", "k", _ti + 5 * E8, 0.74); drum("snare", "s", _ti + 9 * E8, 0.90)
-        chords(b + 4, 4, vel=0.9, cents=up, roll=True, two="chorus3" in LEVEL2, cprog=True)
+        chords(b + 4, 4, vel=0.9, cents=up, roll=True, two="chorus3" in LEVEL2, cprog=True, breath="all" if V11CRAFT else False)
     else:
         chords(b, 8, vel=0.9, cents=up, roll=True, two="chorus3" in LEVEL2)
     melody(b, [(10, 6), (7, 3), (9, 6)], cents=up); melody(b + 4, [(10, 6), (12, 3), (9, 3), (5, 3)], cents=up, vel=0.9)
@@ -648,7 +701,7 @@ def compose():
     fill(b + 3); fill(b + 7, groups=2)
     # ---- the end -----------------------------------------------------------------------------------------------
     b = section("end", 8)
-    riff(b, [RIFF_A, RIFF_B], vel=0.88, cents=up); groove_v(b, 2, two="end" in LEVEL2)
+    riff(b, [RIFF_A, RIFF_B], vel=0.88, cents=up, prog2=V11CRAFT); groove_v(b, 2, two="end" in LEVEL2)
     if V7CRAFT:
         for _i in range(2): org_triad(bar(b + _i), BAR * 0.99, 54, True, 0.62, up)
         toms53(b, 2, vel=0.58)
@@ -686,19 +739,19 @@ WALLEQ = ["peak cutoff=850 q=0.6 gain=-12dB", "peak cutoff=160 q=0.7 gain=9dB", 
 TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T3_TS", "1") == "1") else ""
 LEAD = os.environ.get("C12T3_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 2 else "") + (" fx.6.mix=0" if LEADREV else ""))
 KITTRIM = float(os.environ.get("C12T3_KITTRIM", "0"))                  # bench only: dB on the kit's six faders together (they give half: the bus's glue and clipper)
-KITBUS = float(os.environ.get("C12T3_KITBUS", "-0.65" if V10CLR else ("-0.90" if V6CLR else ("0.0" if V5ARCH else ("0.2" if R >= 3 else ("1.5" if R >= 2 else "0"))))))  # v2: dB at the END of the kit's three buses (dB for dB): the kit against the rest
+KITBUS = float(os.environ.get("C12T3_KITBUS", "-1.14" if V11CLR else ("-0.65" if V10CLR else ("-0.90" if V6CLR else ("0.0" if V5ARCH else ("0.2" if R >= 3 else ("1.5" if R >= 2 else "0")))))))  # v2: dB at the END of the kit's three buses (dB for dB): the kit against the rest
 BASSEQ = [x for x in os.environ.get("C12T3_BASSEQ", "peak cutoff=150 q=1 gain=3dB" if R >= 2 else "").split(";") if x]   # v2: more bands on the bass's bus (114 to 156 Hz stood 4 to 6 short)
 if KITTRIM:
     for _k in ("kick", "snare", "cym", "toms", "hat", "ride"): G[_k] = f"{float(G[_k]) + KITTRIM:g}"
 # the song's level by bar (0-indexed), dB, on the master ahead of its limiter
-DYN = ([(0, -1.9 if V10CRAFT else -1), (4, -6.8 if V10CRAFT else -6), (6.9, -6.8 if V10CRAFT else -6), (7, -3.6 if V10CRAFT else -3),
+DYN = ([(0, -3.8 if V11CRAFT else (-1.9 if V10CRAFT else -1)), (4, -8.0 if V11CRAFT else (-6.8 if V10CRAFT else -6)), (6.9, -8.0 if V11CRAFT else (-6.8 if V10CRAFT else -6)), (7, -3.6 if V10CRAFT else -3),
         *(((8, -5.6 if V10CRAFT else -3.2), (9.8, -5.6 if V10CRAFT else -3.2), (10, 0)) if V6CRAFT else ((8, 0),)),
         *(((15.9, 0), (16, -5.8 if V10CRAFT else (-3.4 if V9CRAFT else (-4.4 if V8CRAFT else -3.8))), (19.8, -5.8 if V10CRAFT else (-3.4 if V9CRAFT else (-4.4 if V8CRAFT else -3.8))), (20, 0)) if V7CRAFT else ()),
         *(((23.9, 0), (24, -7.4), (25.7, -7.4), (26, 0)) if V10CRAFT else ()),
-        *(((35.9, 0), (36, -6.8 if V10CRAFT else -2.6), (39.7, -6.8 if V10CRAFT else -2.6), (40, 0), (43.9, 0), (44, -6.4 if V10CRAFT else -2.8), (47.7, -6.4 if V10CRAFT else -2.8), (48, 0), (55.9, 0), (56, -6.8), (59.7, -6.8), (60, 0)) if V9CRAFT else ()),
-        (64, 0), (64.01, -11.4 if V10CRAFT else (-10.4 if V9CRAFT else (-8.2 if V8CRAFT else -7))), (68, -9.6 if V10CRAFT else (-8.8 if V9CRAFT else -6)), (72, -5.0 if V9CRAFT else -6.5), (74, -4.0 if V9CRAFT else -6), (75, -2.5), (76, -8.0 if V9CRAFT else (-6.0 if V5ARCH else -2.0)), (79.6 if V5ARCH else 79.9, -8.0 if V9CRAFT else (-6.0 if V5ARCH else -2.0)), (80, 0)] +
-       ([(83.9, 0), (84, -10.2 if V10CRAFT else (-9.2 if V9CRAFT else -5.5)), (90.9, -10.2 if V10CRAFT else (-9.2 if V9CRAFT else -5.5)), (91.5, -2.5), (92, 0)] if V4PUMP else []) +
-       [*(((99.9, 0), (100, -8.2 if V10CRAFT else -2.0), (103.7, -8.2 if V10CRAFT else -2.0), (104, 0)) if V9CRAFT else ()), (110, 0), (112, -4), (112.01, -1.9 if V10CRAFT else -1), (116, -4.8 if V10CRAFT else -4)]
+        *(((35.9, 0), (36, -8.0 if V11CRAFT else (-6.8 if V10CRAFT else -2.6)), (39.7, -8.0 if V11CRAFT else (-6.8 if V10CRAFT else -2.6)), (40, 0), (43.9, 0), (44, -8.2 if V11CRAFT else (-6.4 if V10CRAFT else -2.8)), (47.7, -8.2 if V11CRAFT else (-6.4 if V10CRAFT else -2.8)), *(((48, -7.8), (51.7, -7.8), (52, 0)) if V11CRAFT else ((48, 0),)), (55.9, 0), (56, -8.0 if V11CRAFT else -6.8), (59.7, -8.0 if V11CRAFT else -6.8), (60, 0)) if V9CRAFT else ()),
+        (64, 0), (64.01, -12.6 if V11CRAFT else (-11.4 if V10CRAFT else (-10.4 if V9CRAFT else (-8.2 if V8CRAFT else -7)))), (68, -10.4 if V11CRAFT else (-9.6 if V10CRAFT else (-8.8 if V9CRAFT else -6))), (72, -5.0 if V9CRAFT else -6.5), (74, -4.0 if V9CRAFT else -6), (75, -2.5), (76, -9.6 if V11CRAFT else (-8.0 if V9CRAFT else (-6.0 if V5ARCH else -2.0))), (79.6 if V5ARCH else 79.9, -9.6 if V11CRAFT else (-8.0 if V9CRAFT else (-6.0 if V5ARCH else -2.0))), (80, 0)] +
+       ([(83.9, 0), (84, -11.4 if V11CRAFT else (-10.2 if V10CRAFT else (-9.2 if V9CRAFT else -5.5))), (90.9, -11.4 if V11CRAFT else (-10.2 if V10CRAFT else (-9.2 if V9CRAFT else -5.5))), (91.5, -2.5), (92, 0)] if V4PUMP else []) +
+       [*(((99.9, 0), (100, -9.6 if V11CRAFT else (-8.2 if V10CRAFT else -2.0)), (103.7, -9.6 if V11CRAFT else (-8.2 if V10CRAFT else -2.0)), (104, 0)) if V9CRAFT else ()), (110, 0), (112, -4), (112.01, -1.9 if V10CRAFT else -1), (116, -5.4 if V11CRAFT else (-4.8 if V10CRAFT else -4))]
        if V3ARR else [(0, -1), (4, -6), (6.9, -6), (7, -3), (8, 0), (64, 0), (64.01, -7), (68, -6), (72, -6.5), (74, -6), (75, -1), (76, 0), (110, 0), (112, -4), (112.01, -1), (116, -4)])
 
 
@@ -720,18 +773,18 @@ def song():
         t("wl", "m8-emg-l" + TS, pan=-0.7, out="gtrs", fx=weq),
         t("wr", "m8-emg-r" + TS, pan=0.7, out="gtrs", fx=weq),
         t("bass", "ct-bass synth.layers.1.level=-18dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}]),
-        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"]}]),
+        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"] + (["peak cutoff=38 q=2.6 gain=14.4dB", "peak cutoff=74 q=2.6 gain=5.2dB", "peak cutoff=114 q=3.2 gain=10.6dB", "peak cutoff=156 q=3.2 gain=9.8dB"] if V11CLR else [])}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
         t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-7.4dB"]}] if V10CLR else ([{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-4.4dB"]}] if V8CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=4.8dB", "peak cutoff=7800 q=0.9 gain=3.0dB"]}] if V7CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=5.5dB", "peak cutoff=8200 q=0.9 gain=3.2dB"]}] if V6CLR else ([{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])))))),
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
         t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-7.4dB"]}] if V10CLR else ([{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-4.4dB"]}] if V8CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=4.8dB", "peak cutoff=7800 q=0.9 gain=3.0dB"]}] if V7CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=5.5dB", "peak cutoff=8200 q=0.9 gain=3.2dB"]}] if V6CLR else ([{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])))))),
         t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-7.4dB"]}] if V10CLR else ([{"type": "eq", "bands": ["highshelf cutoff=6800 gain=7.0dB", "peak cutoff=8200 q=0.9 gain=2.4dB", "highshelf cutoff=14000 gain=-4.4dB"]}] if V8CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=4.8dB", "peak cutoff=7800 q=0.9 gain=3.0dB"]}] if V7CLR else ([{"type": "eq", "bands": ["highshelf cutoff=7500 gain=5.5dB", "peak cutoff=8200 q=0.9 gain=3.2dB"]}] if V6CLR else ([{"type": "eq", "bands": ["highshelf cutoff=8500 gain=2.8dB"]}] if V5ARCH else (None if V3EQ else [{"type": "eq", "bands": ["highshelf cutoff=9000 gain=-2dB"]}])))))),
-        t("lead", LEAD, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-4.2dB", "peak cutoff=1200 q=2.2 gain=-3.0dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V10CLR else (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-2.4dB", "peak cutoff=1200 q=2.2 gain=-2.2dB"] if V9CLR else ["peak cutoff=550 q=1.2 gain=-3.8dB" if V7CLR else "peak cutoff=550 q=1.2 gain=-2.0dB"])}] if V6CLR else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
-    ] + ([t("lead2", LEAD, pan=0.25, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-4.2dB", "peak cutoff=1200 q=2.2 gain=-3.0dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V10CLR else (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-2.4dB", "peak cutoff=1200 q=2.2 gain=-2.2dB"] if V9CLR else ["peak cutoff=550 q=1.2 gain=-3.8dB" if V7CLR else "peak cutoff=550 q=1.2 gain=-2.0dB"])}] if V6CLR else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB"})] if V3ARR else []) + [
+        t("lead", LEAD, fx=([{"type": "eq", "bands": (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=3.0 gain=-6.0dB", "peak cutoff=750 q=3.6 gain=-8.2dB", "peak cutoff=1200 q=3.0 gain=-4.2dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V11CLR else ["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-4.2dB", "peak cutoff=1200 q=2.2 gain=-3.0dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"]) if V10CLR else (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-2.4dB", "peak cutoff=1200 q=2.2 gain=-2.2dB"] if V9CLR else ["peak cutoff=550 q=1.2 gain=-3.8dB" if V7CLR else "peak cutoff=550 q=1.2 gain=-2.0dB"])}] if V6CLR else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB", "dly": "-14dB"}),
+    ] + ([t("lead2", LEAD, pan=0.25, fx=([{"type": "eq", "bands": (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=3.0 gain=-6.0dB", "peak cutoff=750 q=3.6 gain=-8.2dB", "peak cutoff=1200 q=3.0 gain=-4.2dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V11CLR else ["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-4.2dB", "peak cutoff=1200 q=2.2 gain=-3.0dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"]) if V10CLR else (["peak cutoff=292 q=2.5 gain=-3.2dB", "peak cutoff=550 q=1.2 gain=-3.8dB", "peak cutoff=750 q=2.2 gain=-2.4dB", "peak cutoff=1200 q=2.2 gain=-2.2dB"] if V9CLR else ["peak cutoff=550 q=1.2 gain=-3.8dB" if V7CLR else "peak cutoff=550 q=1.2 gain=-2.0dB"])}] if V6CLR else None), sends={"leadrev" if LEADREV else "hall": "-9dB" if LEADREV else "-10dB"})] if V3ARR else []) + [
         t("cl", "ct-clean" + TS, pan=-0.45, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=3.0 gain=-4.5dB"]}] if V9CLR else None), sends={"dly": "-9dB", "hall": "-7dB"}),
         t("cr", "ct-glass" + TS, pan=0.45, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=3.0 gain=-4.5dB"]}] if V9CLR else None), sends={"dly": "-9dB", "hall": "-7dB"}),
-        t("mel", "mellotron-strings", pan=-0.15, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=2.4 gain=-4.2dB", "peak cutoff=547 q=1.5 gain=-4.2dB", "peak cutoff=750 q=2.2 gain=-3.8dB", "peak cutoff=1200 q=2.2 gain=-3.6dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V10CLR else (["peak cutoff=292 q=2.4 gain=-4.2dB", "peak cutoff=547 q=1.5 gain=-4.2dB", "peak cutoff=750 q=2.2 gain=-3.2dB", "peak cutoff=1200 q=2.2 gain=-2.8dB"] if V9CLR else ["peak cutoff=547 q=1.5 gain=-3.8dB" if V7CLR else "peak cutoff=547 q=1.5 gain=-2.0dB"])}] if V6CLR else None), sends={"hall": "-8dB"}),
+        t("mel", "mellotron-strings", pan=-0.15, fx=([{"type": "eq", "bands": (["peak cutoff=292 q=2.4 gain=-4.2dB", "peak cutoff=547 q=3.0 gain=-6.8dB", "peak cutoff=750 q=3.6 gain=-7.4dB", "peak cutoff=1200 q=3.0 gain=-4.6dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"] if V11CLR else ["peak cutoff=292 q=2.4 gain=-4.2dB", "peak cutoff=547 q=1.5 gain=-4.2dB", "peak cutoff=750 q=2.2 gain=-3.8dB", "peak cutoff=1200 q=2.2 gain=-3.6dB", "peak cutoff=2050 q=2.4 gain=-2.2dB"]) if V10CLR else (["peak cutoff=292 q=2.4 gain=-4.2dB", "peak cutoff=547 q=1.5 gain=-4.2dB", "peak cutoff=750 q=2.2 gain=-3.2dB", "peak cutoff=1200 q=2.2 gain=-2.8dB"] if V9CLR else ["peak cutoff=547 q=1.5 gain=-3.8dB" if V7CLR else "peak cutoff=547 q=1.5 gain=-2.0dB"])}] if V6CLR else None), sends={"hall": "-8dB"}),
         t("org", "f3-org" if V4ORG else "hammond-b3", pan=0.15, fx=([{"type": "eq", "bands": ["peak cutoff=292 q=3.0 gain=-3.8dB"]}] if V9CLR else None), sends={"hall": "-14dB" if V4ORG else "-12dB"}),
     ]
     kg = [{"type": "gain", "gain": f"{KITBUS:g}dB"}] if KITBUS else []
@@ -743,8 +796,8 @@ def song():
                   "fives of sixteenths; and every plucked string sounds its written pitch (the pin's tune_sounding). " if R >= 2 else "") +
                   ("v3: guitars sculpted against the records' curve; true 10:6 polymeter carried across clean cells, chugs, bass and drums; "
                   "Dorian counter-line on lead2 in chorus 2 and 3; solo over its own F# Dorian chords (A-E-B-C#m/E) in F#4-F#6. " if R >= 3 else "") +
-                  ("v4: pure-octave f3-org playing exact 10:12:15 minor triads (0.0-cent common-tone lock across every bar of pump1 and pump2) and 4:5:6 major triads (sounding the pure 5:3 Dorian sixth on B major); bare -5.5 dB glass pump over microtonal 10:6 cells in pump2 laps 1-2 slamming into full band + two-octave lead/lead2 at lap 3. " if R >= 4 else "") + ("v5: 4+4 breathing Dorian solo opening (f3-org + mel + whole-bar bass + sparse ride/kick at -6.0 dB) slamming into full band + lead2 harmony at bar 81; soaring 5:3 FIVE counter-line on lead2 in chorus 3 bars 5-8; 8.5-16 kHz cymbal air lift holding all 38 bands inside +/-4.4 dB and density_cv at 0.28/0.29. " if R >= 5 else "") + ("v6: 7.5-8.2 kHz cymbal air + post-compressor low/drums/mel/lead 547 Hz clarity pull all 38 bands inside +/-3.5 dB; staggered riff1 launch + bar 13 10:6 f3-org fifths, pump1 lap-2 pure-minor-third lead2 + toms53 escalation, and middle f3-org build into the Dorian solo. " if R >= 6 else "") + ("v7: sculpted gtrs 154/275/540/640/750/1200/2400 + post-comp low 135/292/547 + drums 547/750/1200 + cym 7.8 kHz air pull all 38 bands inside +/-2.9 dB on both seeds and tighten F8; bare -3.8 dB verse 1 hook breath, verse 2 bridge pure 10:12:15 f3-org + toms53, and end bars 109-110 +250 c pure-triad Dorian climax fanfare. " if R >= 7 else "") + ("v8: hall 547 Hz comb notch + ultra-narrow Q=3.2-4.8 gtrs/low clarity + cym 6.8k/14k air pull all 38 bands strictly inside +/-2.2 dB on both seeds (f3-org untouched, 0.10 c exact); chorus 2 bars 61-64 toms53 + cells, heavy solo bars 81-84 toms53 drive, and deepened -4.4/-8.2 dB verse 1 & middle dynamic breaths. " if R >= 8 else "") + ("v9: progressive 2/4-bar 15/8 phrasing on verse/chorus/solo grooves; sustained-wall verse 1a (-3.4 dB), unveiled 10:12:15 pump1 lap 1 (-2.6 dB), FIVE-ride verse 2a (-2.8 dB), exposed chorus 2a Dorian counterpoint (-6.8 dB, B major 4:5:6 intact), modal pure-organ middle chorale (C-Em-G-C#m / G-Em-C-E under written F# bass hook), shimmering FIVE-ride/TEN-hat pump2 glass (-9.2 dB), and breathless +250 c chorus 3a suspension; ultra-narrow Q=4.5 gtrs 292 + 1750 body recover F8 below 1.80 while holding all 38 bands inside +/-2.2 dB on both seeds. " if R >= 9 else "") + ("v10: bare -7.4 dB verse 1 pre-chorus 5:3 suspension (f3-org 10:12:15 + stereo 10:6 cells + toms53) shattering the 48 s bars 22-35 flat run to 18% / 24 s (zero flat runs); staggered -5.6 dB riff launch, deeper -6.8/-6.4/-8.2 dB pump1/verse 2a/+250 c chorus 3a breaths; gtrs F8 recovery below 1.45 and post-comp low/drums/cym clarity pulling all 38 bands inside +/-1.8 dB on both seeds (f3-org untouched). " if R >= 10 else "") + "Generated by compose/chirpers12/src/chirpers12-t3.py."),
-        "tempo": BPM, "meter": "15/8", "a4": A4, "ceiling": "-1dB", "loudness": -10.05 if V10CRAFT else -10, "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
+                  ("v4: pure-octave f3-org playing exact 10:12:15 minor triads (0.0-cent common-tone lock across every bar of pump1 and pump2) and 4:5:6 major triads (sounding the pure 5:3 Dorian sixth on B major); bare -5.5 dB glass pump over microtonal 10:6 cells in pump2 laps 1-2 slamming into full band + two-octave lead/lead2 at lap 3. " if R >= 4 else "") + ("v5: 4+4 breathing Dorian solo opening (f3-org + mel + whole-bar bass + sparse ride/kick at -6.0 dB) slamming into full band + lead2 harmony at bar 81; soaring 5:3 FIVE counter-line on lead2 in chorus 3 bars 5-8; 8.5-16 kHz cymbal air lift holding all 38 bands inside +/-4.4 dB and density_cv at 0.28/0.29. " if R >= 5 else "") + ("v6: 7.5-8.2 kHz cymbal air + post-compressor low/drums/mel/lead 547 Hz clarity pull all 38 bands inside +/-3.5 dB; staggered riff1 launch + bar 13 10:6 f3-org fifths, pump1 lap-2 pure-minor-third lead2 + toms53 escalation, and middle f3-org build into the Dorian solo. " if R >= 6 else "") + ("v7: sculpted gtrs 154/275/540/640/750/1200/2400 + post-comp low 135/292/547 + drums 547/750/1200 + cym 7.8 kHz air pull all 38 bands inside +/-2.9 dB on both seeds and tighten F8; bare -3.8 dB verse 1 hook breath, verse 2 bridge pure 10:12:15 f3-org + toms53, and end bars 109-110 +250 c pure-triad Dorian climax fanfare. " if R >= 7 else "") + ("v8: hall 547 Hz comb notch + ultra-narrow Q=3.2-4.8 gtrs/low clarity + cym 6.8k/14k air pull all 38 bands strictly inside +/-2.2 dB on both seeds (f3-org untouched, 0.10 c exact); chorus 2 bars 61-64 toms53 + cells, heavy solo bars 81-84 toms53 drive, and deepened -4.4/-8.2 dB verse 1 & middle dynamic breaths. " if R >= 8 else "") + ("v9: progressive 2/4-bar 15/8 phrasing on verse/chorus/solo grooves; sustained-wall verse 1a (-3.4 dB), unveiled 10:12:15 pump1 lap 1 (-2.6 dB), FIVE-ride verse 2a (-2.8 dB), exposed chorus 2a Dorian counterpoint (-6.8 dB, B major 4:5:6 intact), modal pure-organ middle chorale (C-Em-G-C#m / G-Em-C-E under written F# bass hook), shimmering FIVE-ride/TEN-hat pump2 glass (-9.2 dB), and breathless +250 c chorus 3a suspension; ultra-narrow Q=4.5 gtrs 292 + 1750 body recover F8 below 1.80 while holding all 38 bands inside +/-2.2 dB on both seeds. " if R >= 9 else "") + ("v10: bare -7.4 dB verse 1 pre-chorus 5:3 suspension (f3-org 10:12:15 + stereo 10:6 cells + toms53) shattering the 48 s bars 22-35 flat run to 18% / 24 s (zero flat runs); staggered -5.6 dB riff launch, deeper -6.8/-6.4/-8.2 dB pump1/verse 2a/+250 c chorus 3a breaths; gtrs F8 recovery below 1.45 and post-comp low/drums/cym clarity pulling all 38 bands inside +/-1.8 dB on both seeds (f3-org untouched). " if R >= 10 else "") + ("v11: 15/8-native 9+6 harmonic riff answer (prog2 Dorian B/E/A/B on riff, verse 1b/1c, verse 2c, end), bar-by-bar Dorian verse 1a walls (F#m-A-Bm-E), asymmetric 4+3+4+4 / 5+4+3+3 pure f3-org Dorian chamber verse 2b (bars 49-52), rhythm-guitar-free percussive organ/toms53/cells chorus 2b surge (chorus 1 untouched), every-bar 9+6 breath in solo b and +250 c chorus 3b, 9+6 harmonic mel blooms in verse 2a, middle, solo a, and chorus 3a (flatness 13%/24 s, barvariety 99.9/94.0, recurrence 0.510/0.499, level_range 16.9/17.2, quiet 0.40/0.40); kick 38/74/114/156 + post-comp low + narrow Q=4.5 drums/lead/mel clarity + gtrs F8 1.19 pulling all 38 bands inside +-1.4 dB on both seeds (f3-org untouched, seams s0 -29.5 / -31.3 dBFS). " if R >= 11 else "") + "Generated by compose/chirpers12/src/chirpers12-t3.py."),
+        "tempo": BPM, "meter": "15/8", "a4": A4, "ceiling": "-1dB", "loudness": -9.95 if V11CRAFT else (-10.05 if V10CRAFT else -10), "seed": 0, "tail": "6s", "length": f"{bars * BAR:g}b", "event_stable": True,
         **({"patches": {"f3-org": {"about": "Five to Three's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb.", "extends": "hammond-b3", "synth": {"layers": [{"partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]}]}, "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}}} if V4ORG else {}),
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"] + ([{"type": "eq", "bands": ["peak cutoff=547 q=3.2 gain=-4.8dB"]}] if V8CLR else [])},
@@ -753,12 +806,12 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", *(["peak cutoff=292 q=2.4 gain=-10.2dB", "peak cutoff=547 q=2.2 gain=-8.0dB", "peak cutoff=750 q=2.0 gain=-14.2dB", "peak cutoff=1200 q=2.2 gain=-13.0dB", "peak cutoff=2050 q=2.4 gain=-4.4dB"] if V10CLR else (["peak cutoff=292 q=2.4 gain=-10.2dB", "peak cutoff=547 q=2.2 gain=-6.2dB", "peak cutoff=750 q=2.0 gain=-6.0dB", "peak cutoff=1200 q=2.2 gain=-8.8dB"] if V9CLR else (["peak cutoff=292 q=2.4 gain=-3.4dB", "peak cutoff=547 q=2.2 gain=-5.8dB", "peak cutoff=750 q=2.0 gain=-3.4dB", "peak cutoff=1200 q=2.2 gain=-5.4dB"] if V8CLR else (["peak cutoff=547 q=2.2 gain=-5.8dB", "peak cutoff=750 q=2.0 gain=-1.8dB", "peak cutoff=1200 q=1.5 gain=-3.2dB"] if V7CLR else (["peak cutoff=547 q=1.5 gain=-3.0dB"] if V6CLR else []))))), "peak cutoff=5500 q=0.9 gain=1dB", *(["highshelf cutoff=7400 gain=2.2dB", "highshelf cutoff=13500 gain=-6.0dB"] if V10CLR else (["highshelf cutoff=7400 gain=3.2dB", "highshelf cutoff=13500 gain=-3.6dB"] if V9CLR else ["highshelf cutoff=9000 gain=2.2dB" if V8CLR else ("highshelf cutoff=9000 gain=2.5dB" if V6CLR else ("highshelf cutoff=9000 gain=0.5dB" if V5ARCH else ("highshelf cutoff=9000 gain=-1dB" if V4PUMP else "highshelf cutoff=9000 gain=-2dB")))])), "lp cutoff=16000 q=0.8" if V5ARCH else "lp cutoff=14250 q=0.8"]}] + kg},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", *((["peak cutoff=182 q=4.0 gain=-6.8dB", "peak cutoff=213 q=3.8 gain=4.0dB", "peak cutoff=292 q=2.4 gain=-10.2dB", "peak cutoff=468 q=3.8 gain=3.2dB", "peak cutoff=547 q=4.5 gain=-16.6dB", "peak cutoff=641 q=3.8 gain=9.8dB", "peak cutoff=750 q=4.5 gain=-25.4dB", "peak cutoff=1200 q=3.2 gain=-15.2dB", "peak cutoff=2050 q=2.4 gain=-4.4dB"] if V11CLR else ["peak cutoff=292 q=2.4 gain=-10.2dB", "peak cutoff=547 q=2.2 gain=-8.0dB", "peak cutoff=750 q=2.0 gain=-14.2dB", "peak cutoff=1200 q=2.2 gain=-13.0dB", "peak cutoff=2050 q=2.4 gain=-4.4dB"]) if V10CLR else (["peak cutoff=292 q=2.4 gain=-10.2dB", "peak cutoff=547 q=2.2 gain=-6.2dB", "peak cutoff=750 q=2.0 gain=-6.0dB", "peak cutoff=1200 q=2.2 gain=-8.8dB"] if V9CLR else (["peak cutoff=292 q=2.4 gain=-3.4dB", "peak cutoff=547 q=2.2 gain=-5.8dB", "peak cutoff=750 q=2.0 gain=-3.4dB", "peak cutoff=1200 q=2.2 gain=-5.4dB"] if V8CLR else (["peak cutoff=547 q=2.2 gain=-5.8dB", "peak cutoff=750 q=2.0 gain=-1.8dB", "peak cutoff=1200 q=1.5 gain=-3.2dB"] if V7CLR else (["peak cutoff=547 q=1.5 gain=-3.0dB"] if V6CLR else []))))), "peak cutoff=5500 q=0.9 gain=1dB", *(["highshelf cutoff=7400 gain=2.2dB", "highshelf cutoff=13500 gain=-6.0dB"] if V10CLR else (["highshelf cutoff=7400 gain=3.2dB", "highshelf cutoff=13500 gain=-3.6dB"] if V9CLR else ["highshelf cutoff=9000 gain=2.2dB" if V8CLR else ("highshelf cutoff=9000 gain=2.5dB" if V6CLR else ("highshelf cutoff=9000 gain=0.5dB" if V5ARCH else ("highshelf cutoff=9000 gain=-1dB" if V4PUMP else "highshelf cutoff=9000 gain=-2dB")))])), "lp cutoff=16000 q=0.8" if V5ARCH else "lp cutoff=14250 q=0.8"]}] + kg},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=15000 spread=0.6" if V5ARCH else "reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": [*((["highshelf cutoff=7000 gain=3.6dB", "highshelf cutoff=14000 gain=-6.8dB"] if V10CLR else ["highshelf cutoff=7000 gain=3.6dB", "highshelf cutoff=14000 gain=-5.4dB"]) if V9CLR else []), "lp cutoff=16000 q=0.8" if V5ARCH else "lp cutoff=14250 q=0.8"]}] + kg},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}] + kg},
-            "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=100 q=2.4 gain=2.6dB", "peak cutoff=126 q=2.8 gain=-2.0dB", "peak cutoff=156 q=3.6 gain=7.0dB", "peak cutoff=182 q=3.2 gain=-4.2dB", "peak cutoff=213 q=3.2 gain=1.0dB", "peak cutoff=292 q=4.5 gain=-1.6dB", "peak cutoff=547 q=4.5 gain=-4.8dB", "peak cutoff=641 q=4.5 gain=12.3dB", "peak cutoff=750 q=4.5 gain=-4.4dB", "peak cutoff=1200 q=2.8 gain=-1.0dB", "peak cutoff=1600 q=2.4 gain=2.2dB", "peak cutoff=2540 q=1.5 gain=1.2dB", "peak cutoff=3200 q=2.0 gain=1.4dB", "highshelf cutoff=2500 gain=-1.9dB"] if V10CLR else (["peak cutoff=126 q=2.8 gain=-1.2dB", "peak cutoff=156 q=3.6 gain=6.8dB", "peak cutoff=182 q=3.2 gain=-3.4dB", "peak cutoff=292 q=4.5 gain=-4.2dB", "peak cutoff=547 q=4.5 gain=-4.6dB", "peak cutoff=641 q=4.8 gain=9.8dB", "peak cutoff=750 q=4.5 gain=-4.4dB", "peak cutoff=1200 q=2.8 gain=-2.2dB", "peak cutoff=1750 q=1.5 gain=0.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V9CLR else (["peak cutoff=156 q=3.6 gain=6.8dB", "peak cutoff=182 q=3.2 gain=-3.4dB", "peak cutoff=292 q=3.2 gain=-6.6dB", "peak cutoff=547 q=4.5 gain=-4.0dB", "peak cutoff=641 q=4.8 gain=9.0dB", "peak cutoff=750 q=4.5 gain=-3.6dB", "peak cutoff=1200 q=2.8 gain=-3.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V8CLR else (["peak cutoff=154 q=1.8 gain=4.2dB", "peak cutoff=275 q=1.1 gain=-4.4dB", "peak cutoff=540 q=2.8 gain=-2.2dB", "peak cutoff=640 q=2.4 gain=4.5dB", "peak cutoff=750 q=2.4 gain=-1.6dB", "peak cutoff=1200 q=1.5 gain=-1.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V7CLR else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])))}] + ([{"type": "gain", "gain": "-0.20dB" if V10CLR else "0.85dB"}] if V7CLR else [])},
+            "gtrs": {"fx": [{"type": "eq", "bands": (["peak cutoff=100 q=2.4 gain=4.8dB", "peak cutoff=126 q=2.8 gain=-2.0dB", "peak cutoff=156 q=3.6 gain=8.2dB", "peak cutoff=182 q=3.2 gain=-4.2dB", "peak cutoff=213 q=3.2 gain=1.4dB", "peak cutoff=250 q=3.2 gain=-1.4dB", "peak cutoff=292 q=4.5 gain=-1.6dB", "peak cutoff=400 q=2.8 gain=-0.6dB", "peak cutoff=547 q=4.5 gain=-4.8dB", "peak cutoff=641 q=4.5 gain=14.2dB", "peak cutoff=750 q=4.5 gain=-4.8dB", "peak cutoff=1008 q=2.4 gain=1.8dB", "peak cutoff=1200 q=2.8 gain=-1.4dB", "peak cutoff=1600 q=2.4 gain=3.4dB", "peak cutoff=2540 q=1.5 gain=2.4dB", "peak cutoff=3200 q=2.0 gain=2.2dB", "highshelf cutoff=2500 gain=-2.1dB"] if V11CLR else ["peak cutoff=100 q=2.4 gain=2.6dB", "peak cutoff=126 q=2.8 gain=-2.0dB", "peak cutoff=156 q=3.6 gain=7.0dB", "peak cutoff=182 q=3.2 gain=-4.2dB", "peak cutoff=213 q=3.2 gain=1.0dB", "peak cutoff=292 q=4.5 gain=-1.6dB", "peak cutoff=547 q=4.5 gain=-4.8dB", "peak cutoff=641 q=4.5 gain=12.3dB", "peak cutoff=750 q=4.5 gain=-4.4dB", "peak cutoff=1200 q=2.8 gain=-1.0dB", "peak cutoff=1600 q=2.4 gain=2.2dB", "peak cutoff=2540 q=1.5 gain=1.2dB", "peak cutoff=3200 q=2.0 gain=1.4dB", "highshelf cutoff=2500 gain=-1.9dB"]) if V10CLR else (["peak cutoff=126 q=2.8 gain=-1.2dB", "peak cutoff=156 q=3.6 gain=6.8dB", "peak cutoff=182 q=3.2 gain=-3.4dB", "peak cutoff=292 q=4.5 gain=-4.2dB", "peak cutoff=547 q=4.5 gain=-4.6dB", "peak cutoff=641 q=4.8 gain=9.8dB", "peak cutoff=750 q=4.5 gain=-4.4dB", "peak cutoff=1200 q=2.8 gain=-2.2dB", "peak cutoff=1750 q=1.5 gain=0.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V9CLR else (["peak cutoff=156 q=3.6 gain=6.8dB", "peak cutoff=182 q=3.2 gain=-3.4dB", "peak cutoff=292 q=3.2 gain=-6.6dB", "peak cutoff=547 q=4.5 gain=-4.0dB", "peak cutoff=641 q=4.8 gain=9.0dB", "peak cutoff=750 q=4.5 gain=-3.6dB", "peak cutoff=1200 q=2.8 gain=-3.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V8CLR else (["peak cutoff=154 q=1.8 gain=4.2dB", "peak cutoff=275 q=1.1 gain=-4.4dB", "peak cutoff=540 q=2.8 gain=-2.2dB", "peak cutoff=640 q=2.4 gain=4.5dB", "peak cutoff=750 q=2.4 gain=-1.6dB", "peak cutoff=1200 q=1.5 gain=-1.8dB", "peak cutoff=2400 q=0.85 gain=1.1dB", "highshelf cutoff=2500 gain=-1.5dB"] if V7CLR else ["peak cutoff=150 q=0.9 gain=2dB", "highshelf cutoff=2500 gain=-1.5dB"])))}] + ([{"type": "gain", "gain": "-0.78dB" if V11CLR else ("-0.20dB" if V10CLR else "0.85dB")}] if V7CLR else [])},
             "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=46 q=1.5 gain=-3.5dB", "peak cutoff=92 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"] + BASSEQ},
-                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}] + ([{"type": "eq", "bands": ["peak cutoff=36 q=1.8 gain=14.6dB", "lowshelf cutoff=38 gain=12.8dB", "peak cutoff=45 q=3.4 gain=-7.8dB", "peak cutoff=61 q=3.4 gain=-8.8dB", "peak cutoff=74 q=2.2 gain=13.8dB", "peak cutoff=97 q=3.2 gain=-9.6dB", "peak cutoff=114 q=2.6 gain=19.2dB", "peak cutoff=133 q=3.5 gain=-6.0dB", "peak cutoff=156 q=3.4 gain=16.2dB", "peak cutoff=182 q=3.4 gain=-6.8dB", "peak cutoff=292 q=3.2 gain=-10.2dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-11.15dB"}] if V10CLR else ([{"type": "eq", "bands": ["lowshelf cutoff=42 gain=8.2dB", "peak cutoff=78 q=1.5 gain=2.0dB", "peak cutoff=114 q=2.4 gain=7.6dB", "peak cutoff=156 q=3.4 gain=6.8dB", "peak cutoff=182 q=3.0 gain=-2.6dB", "peak cutoff=292 q=3.2 gain=-10.2dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-6.00dB"}] if V9CLR else ([{"type": "eq", "bands": ["lowshelf cutoff=42 gain=4.8dB", "peak cutoff=114 q=2.4 gain=5.0dB", "peak cutoff=156 q=3.4 gain=5.0dB", "peak cutoff=182 q=3.0 gain=-2.6dB", "peak cutoff=292 q=3.2 gain=-5.4dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-3.15dB"}] if V8CLR else ([{"type": "eq", "bands": ["peak cutoff=135 q=0.85 gain=3.8dB", "peak cutoff=292 q=1.5 gain=-3.4dB", "peak cutoff=547 q=2.2 gain=-4.2dB"]}, {"type": "gain", "gain": "-2.25dB"}] if V7CLR else ([{"type": "eq", "bands": ["peak cutoff=547 q=1.6 gain=-2.2dB"]}, {"type": "gain", "gain": "0.15dB"}] if V6CLR else [])))) )},
+                           {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}] + (([{"type": "eq", "bands": ["peak cutoff=36 q=1.8 gain=21.6dB", "lowshelf cutoff=38 gain=14.8dB", "peak cutoff=45 q=3.6 gain=-10.4dB", "peak cutoff=61 q=3.6 gain=-11.0dB", "peak cutoff=74 q=2.4 gain=18.6dB", "peak cutoff=97 q=3.4 gain=-11.8dB", "peak cutoff=114 q=2.8 gain=26.0dB", "peak cutoff=133 q=3.6 gain=-8.2dB", "peak cutoff=156 q=3.6 gain=25.8dB", "peak cutoff=182 q=3.8 gain=-11.4dB", "peak cutoff=213 q=3.5 gain=6.4dB", "peak cutoff=292 q=3.2 gain=-10.2dB", "peak cutoff=468 q=3.8 gain=3.4dB", "peak cutoff=547 q=4.5 gain=-8.0dB", "peak cutoff=641 q=3.8 gain=6.8dB"]}, {"type": "gain", "gain": "-18.30dB"}] if V11CLR else [{"type": "eq", "bands": ["peak cutoff=36 q=1.8 gain=14.6dB", "lowshelf cutoff=38 gain=12.8dB", "peak cutoff=45 q=3.4 gain=-7.8dB", "peak cutoff=61 q=3.4 gain=-8.8dB", "peak cutoff=74 q=2.2 gain=13.8dB", "peak cutoff=97 q=3.2 gain=-9.6dB", "peak cutoff=114 q=2.6 gain=19.2dB", "peak cutoff=133 q=3.5 gain=-6.0dB", "peak cutoff=156 q=3.4 gain=16.2dB", "peak cutoff=182 q=3.4 gain=-6.8dB", "peak cutoff=292 q=3.2 gain=-10.2dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-11.15dB"}]) if V10CLR else ([{"type": "eq", "bands": ["lowshelf cutoff=42 gain=8.2dB", "peak cutoff=78 q=1.5 gain=2.0dB", "peak cutoff=114 q=2.4 gain=7.6dB", "peak cutoff=156 q=3.4 gain=6.8dB", "peak cutoff=182 q=3.0 gain=-2.6dB", "peak cutoff=292 q=3.2 gain=-10.2dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-6.00dB"}] if V9CLR else ([{"type": "eq", "bands": ["lowshelf cutoff=42 gain=4.8dB", "peak cutoff=114 q=2.4 gain=5.0dB", "peak cutoff=156 q=3.4 gain=5.0dB", "peak cutoff=182 q=3.0 gain=-2.6dB", "peak cutoff=292 q=3.2 gain=-5.4dB", "peak cutoff=547 q=3.0 gain=-5.2dB"]}, {"type": "gain", "gain": "-3.15dB"}] if V8CLR else ([{"type": "eq", "bands": ["peak cutoff=135 q=0.85 gain=3.8dB", "peak cutoff=292 q=1.5 gain=-3.4dB", "peak cutoff=547 q=2.2 gain=-4.2dB"]}, {"type": "gain", "gain": "-2.25dB"}] if V7CLR else ([{"type": "eq", "bands": ["peak cutoff=547 q=1.6 gain=-2.2dB"]}, {"type": "gain", "gain": "0.15dB"}] if V6CLR else [])))) )},
         },
         "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in DYN], "curve": 0}},
                    "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
