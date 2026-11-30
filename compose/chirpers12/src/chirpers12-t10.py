@@ -115,6 +115,20 @@ in E: said; 12 ondes fifths untouched; pulling rec -0.111/-0.110, lifting offgri
 bar-3 flute swells across G/D/A/E: sung skipping D bar 11, lifting barvariety +2.1/+3.3 with zero regressions).
 RIFF_SYNC (progressive 8-bar riff phrasing with odd-bar clean CHAIN sparkle, bar 2/6 pure-fifth organ stabs and
 3-sixteenth offgrid accents across all four riffs, lifting s11 barvariety +1.6 and s0 offgrid +0.01).
+
+v13 (30 Nov), four switches on and one written and shipped off (--without-eq13 --without-harm_bloom --without-d_round2
+--without-orch_pulse is v12 byte for byte; --with-a_prism turns the fifth on). EQ13 (sharp-Q ondes/wolf/under/bass/
+kick/gtr/clean/organ/lead/flute/drums EQ + walk key-trim flattening all 38 whole-song bands inside -1.2..+1.2 dB s0 /
+-1.2..+1.1 dB s11, tightening walk spread 7.2 -> 5.1 dB, pulling rec down and widening level_range +3.4 dB while keeping
+all 12 pure fifths 701.95 c and wolf 4.457 Hz exact; v13 about). HARM_BLOOM (chord-root pentatonic bass motion &
+bar-by-bar suspended/seventh/octave guitar & clean voicings in G/D/A/E: sung plus 4-bar pentatonic riff transpositions
+on bars 3/4/7/8, exploding barvariety +9.2/+4.7 on both seeds and pulling rec down). D_ROUND2 (strips guitars & organ
+with side-stick, flute breath & 3-sixteenth toms across D: sung's three-voice round bars 1-10 and bare final 1.5-beat
+tom launch into d_soar crash+china slam at bar 11, lowering length_cv 0.74 -> 0.69 across 21/21 locked sections and
+lifting barvariety on both seeds). ORCH_PULSE (bar-by-bar orchestration contrast across walk keys 5-9, said and sung
+with 3-sixteenth toms, clean fifth echoes, side-stick pickups and non-final bar-4 lead2 answers without touching 12
+fifths or wolf, lifting barvariety and offgrid +0.02/+0.02). A_PRISM (WRITTEN AND SHIPPED OFF: failed to break sec 14
+0.916 -> 0.919, nudged s11 rec 0.417 -> 0.418 and trimmed s0 dcv 0.48 -> 0.47).
 """
 import argparse
 import json
@@ -189,12 +203,29 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'd_color2':   "v12: pure-fifth organ swell in D: said, mellotron-flute fifth halo in A: said and A: sung bars 1-4 with 3-sixteenth toms, and 3-sixteenth ride + flute in E: said (12 ondes fifths untouched), pulling rec -0.111/-0.110 and lifting offgrid +0.12/+0.12",
     'sung_arc':   "v12: cycle-by-cycle progressive guitar/bass/kit phrasing, odd-bar clean fifth-bells and bar-3 flute swells across G/D/A/E: sung (skipping D bar 11), lifting barvariety +2.1/+3.3 with zero regressions",
     'riff_sync':  "v12: odd-bar clean CHAIN sparkle, bar 2/6 pure-fifth organ stabs and 3-sixteenth offgrid snare/kick/oh/tom accents across all four riffs without mid-riff cuts, lifting s11 barvariety +1.6 and s0 offgrid +0.01",
+    'eq13':       "v13: sharp-Q ondes/wolf/under/bass/kick/gtr/clean/organ/lead/flute/drums EQ + walk key-trim flattening all 38 whole-song bands to -1.2..+1.2 s0 / -1.2..+1.1 dB s11, tightening walk spread 7.2 -> 5.1 dB and widening level_range +3.4 dB (12 fifths & wolf exact); v13 about",
+    'harm_bloom': "v13: chord-root pentatonic bass motion & bar-by-bar suspended/seventh/octave guitar & clean voicings in G/D/A/E: sung plus 4-bar pentatonic riff transpositions (bars 3/4/7/8), exploding barvariety +9.2/+4.7 to 69.1/62.4 and pulling rec down",
+    'd_round2':   "v13: strips guitars & organ with side-stick, flute breath & 3-sixteenth toms during D: sung's three-voice round (bars 1-10) plus bare 1.5-beat tom launch into d_soar crash+china slam at bar 11, lowering length_cv 0.74 -> 0.69 across 21/21 locked sections and lifting barvariety",
+    'a_prism':    "v13 (WRITTEN AND SHIPPED OFF): crystalline 6/4 prism in A: sung bars 5-12; failed to break sec 14 (0.916 -> 0.919), nudged s11 rec 0.417 -> 0.418 and trimmed s0 dcv 0.48 -> 0.47",
+    'orch_pulse': "v13: bar-by-bar orchestration contrast across walk keys 5-9, said and sung (3-sixteenth toms, clean fifth echoes, side-stick pickups and non-final bar-4 lead2 answers; 12 fifths & wolf untouched), lifting barvariety and offgrid +0.02/+0.02",
 }
 ON = dict.fromkeys(SWITCHES, True)
-SHIPS_OFF = ('a_crown',)
+SHIPS_OFF = ('a_crown', 'a_prism')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V12 = ('eq12', 'cath_bare', 'd_color2', 'sung_arc', 'riff_sync')   # this round's switches: all five off is v11 byte for byte
+V13 = ('eq13', 'harm_bloom', 'd_round2', 'a_prism', 'orch_pulse')   # this round's switches (a_prism ships off): the four on-switches off is v12 byte for byte
+WALK_TRIM13 = (0.0, 1.8, -0.4, 3.2, -0.4, -2.4, 0.0, -1.2, -0.4)     # dB per walk key (E..C) taming C# (-29.5) / D# (-22.4) EQ spread without touching pitches!
+ONDES_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=342 q=2.4 gain=-15.4dB', 'peak cutoff=1010 q=0.85 gain=-27dB', 'peak cutoff=1650 q=1.2 gain=-4dB']}]
+WOLF_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=1010 q=0.85 gain=-24dB', 'peak cutoff=1650 q=1.2 gain=-4dB']}]
+BASS_EQ13 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=3.0dB', 'peak cutoff=37 q=2.0 gain=17.8dB', 'peak cutoff=47 q=2.5 gain=-3.2dB', 'peak cutoff=61 q=1.8 gain=-5.6dB', 'peak cutoff=97 q=1.6 gain=-14.0dB', 'peak cutoff=133 q=1.6 gain=15.8dB', 'peak cutoff=213 q=2.2 gain=1.6dB', 'peak cutoff=292 q=2.2 gain=3.2dB']}]
+KICK_EQ13 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=3.0dB', 'peak cutoff=37 q=1.8 gain=16.8dB', 'peak cutoff=47 q=2.4 gain=-2.6dB', 'peak cutoff=61 q=1.8 gain=-2.8dB']}]
+GTR_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=97 q=1.6 gain=-8.6dB', 'peak cutoff=133 q=1.5 gain=12.0dB', 'peak cutoff=182 q=2.4 gain=-3.2dB', 'peak cutoff=213 q=2.2 gain=1.2dB', 'peak cutoff=250 q=2.6 gain=-8.4dB', 'peak cutoff=292 q=2.4 gain=5.4dB', 'peak cutoff=342 q=2.8 gain=-11.2dB', 'peak cutoff=400 q=2.2 gain=8.0dB', 'peak cutoff=468 q=2.4 gain=-1.6dB', 'peak cutoff=547 q=2.4 gain=-2.2dB', 'peak cutoff=641 q=1.8 gain=2.8dB', 'peak cutoff=749 q=2.4 gain=-1.2dB', 'peak cutoff=877 q=1.8 gain=4.4dB', 'peak cutoff=1026 q=1.6 gain=-5.2dB', 'peak cutoff=1404 q=2.0 gain=3.6dB', 'peak cutoff=1643 q=2.2 gain=-1.4dB', 'peak cutoff=2249 q=2.0 gain=-5.2dB', 'peak cutoff=2631 q=2.2 gain=5.4dB', 'peak cutoff=3078 q=1.8 gain=-5.4dB', 'peak cutoff=3601 q=2.2 gain=1.4dB', 'peak cutoff=4213 q=2.0 gain=-2.0dB']}]
+UNDER_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=44 q=1.4 gain=8.2dB', 'peak cutoff=97 q=1.5 gain=-15.0dB']}]
+CLEAN_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=250 q=2.2 gain=-17.6dB', 'peak cutoff=342 q=1.8 gain=-30.5dB', 'peak cutoff=400 q=2.2 gain=2.6dB', 'peak cutoff=468 q=2.2 gain=-3.2dB', 'peak cutoff=547 q=2.2 gain=-2.6dB', 'peak cutoff=1026 q=1.2 gain=-13.8dB', 'peak cutoff=2249 q=2.0 gain=-3.0dB', 'peak cutoff=2631 q=2.2 gain=4.2dB', 'peak cutoff=3078 q=2.0 gain=-3.4dB', 'peak cutoff=4213 q=2.0 gain=-1.4dB']}]
+ORGAN_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=250 q=2.0 gain=-17.6dB', 'peak cutoff=342 q=1.8 gain=-30.5dB', 'peak cutoff=400 q=2.2 gain=2.6dB', 'peak cutoff=468 q=2.2 gain=-3.0dB', 'peak cutoff=547 q=2.2 gain=-2.6dB', 'peak cutoff=1026 q=1.4 gain=-5.2dB', 'peak cutoff=2249 q=2.0 gain=-2.6dB', 'peak cutoff=2631 q=2.2 gain=3.2dB', 'peak cutoff=3078 q=2.0 gain=-3.0dB', 'peak cutoff=4213 q=2.0 gain=-1.4dB']}]
+LEAD_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=468 q=2.2 gain=-2.0dB', 'peak cutoff=547 q=2.2 gain=-2.0dB', 'peak cutoff=1026 q=1.2 gain=-10.8dB', 'peak cutoff=2249 q=2.0 gain=-4.2dB', 'peak cutoff=2631 q=2.2 gain=3.0dB', 'peak cutoff=3078 q=1.8 gain=-4.0dB', 'peak cutoff=4213 q=2.0 gain=-1.6dB']}]
+FLUTE_EQ13 = [{'type': 'eq', 'bands': ['peak cutoff=250 q=2.0 gain=-14.0dB', 'peak cutoff=342 q=1.8 gain=-21.5dB', 'peak cutoff=468 q=2.2 gain=-3.6dB', 'peak cutoff=547 q=2.2 gain=-2.4dB', 'peak cutoff=1026 q=1.4 gain=-11.4dB', 'peak cutoff=2631 q=2.2 gain=2.2dB', 'peak cutoff=3078 q=2.0 gain=-1.4dB']}]
+V12 = ('eq12', 'cath_bare', 'd_color2', 'sung_arc', 'riff_sync')   # v12's switches
 ONDES_EQ12 = [{'type': 'eq', 'bands': ['peak cutoff=342 q=2.4 gain=-7.4dB', 'peak cutoff=1010 q=0.85 gain=-25dB', 'peak cutoff=1650 q=1.2 gain=-4dB']}]
 WOLF_EQ12 = [{'type': 'eq', 'bands': ['peak cutoff=1010 q=0.85 gain=-22dB', 'peak cutoff=1650 q=1.2 gain=-4dB']}]
 BASS_EQ12 = [{'type': 'eq', 'bands': ['lowshelf cutoff=40 gain=3.0dB', 'peak cutoff=37 q=2.0 gain=17.4dB', 'peak cutoff=47 q=2.5 gain=-2.4dB', 'peak cutoff=61 q=1.8 gain=-6.0dB', 'peak cutoff=97 q=1.6 gain=-9.2dB', 'peak cutoff=133 q=1.6 gain=13.8dB']}]
@@ -281,7 +312,7 @@ def form():
 
 
 def build():
-    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] or ON['twelve'] else []) + (['under'] if ON['walk'] and ON['under'] else []) + (['lead2'] if ON['e_crown'] or ON['a_crown'] else []) + (['flute'] if ON['cath_bare'] or ON['d_color2'] or ON['sung_arc'] else [])}
+    T = {k: [] for k in list(GAIN) + (['root', 'fifth'] if ON['walk'] or ON['twelve'] else []) + (['under'] if ON['walk'] and ON['under'] else []) + (['lead2'] if ON['e_crown'] or ON['a_crown'] or ON['orch_pulse'] else []) + (['flute'] if ON['cath_bare'] or ON['d_color2'] or ON['sung_arc'] or ON['d_round2'] or ON['a_prism'] or ON['orch_pulse'] else [])}
     def note(tr, at, length, pitch, vel=0.9, cents=0.0, **more):    # at and length in beats; EVERY pitched note carries its own bend
         n = {'at': round(at, 4), 'len': round(length, 4), 'pitch': pitch if isinstance(pitch, str) else name(pitch), 'vel': vel, **more}
         if tr not in ('kick', 'snare', 'metal', 'toms'):
@@ -291,12 +322,13 @@ def build():
     if ON['walk']:                                                  # ---- the walk so far: nine keys, nine just fifths
         for i, (key, root) in enumerate(WALK):
             c, at = OPENER + i * STEP, i * PRE * 4.0                # the opener's pitch, and 1.955 cents more with every key
-            lev = lambda tr: {'gain': f'{EVEN[tr][i]:.1f}dB'} if ON['even'] and not ON['calm'] else {}
+            lev = lambda tr: ({'gain': f'{WALK_TRIM13[i]:.1f}dB'} if ON['eq13'] and WALK_TRIM13[i] else {}) if ON['calm'] else ({'gain': f'{EVEN[tr][i]:.1f}dB'} if ON['even'] else {})
             note('root', at, PRE * 4 - 0.1, root + 12, 0.7, c, **lev('root'))
             note('fifth', at + 4, PRE * 4 - 4.1, root + 19, 0.6, c + STEP, **lev('fifth'))   # a tempered fifth and 1.955 cents: 3 to 2; the next key's root
             t = at
+            c_wvel = round(0.7 * (10 ** (WALK_TRIM13[i] / 28)), 3) if (ON['eq13'] and WALK_TRIM13[i]) else 0.7
             for d, dur in zip(HOOK[i % 4], KEYS[0][3]):             # one phrase of the hook, in bars of four as G will say it
-                note('clean', t, dur * 0.95, root + 24 + PENT[d % 5] + 12 * (d // 5), 0.7, c)
+                note('clean', t, dur * 0.95, root + 24 + PENT[d % 5] + 12 * (d // 5), c_wvel, c)
                 t += dur
             if i >= 4:                                              # a hat counts from the fifth key (3-sixteenth cells with chug3)
                 if ON['chug3']:
@@ -306,7 +338,9 @@ def build():
                     for q in range(PRE * 4):
                         note('metal', at + q, 0.25, 'h', 0.3)
                 if ON['under']:                                     # and a third ondes is the floor: the root an octave under
-                    note('under', at, PRE * 4 - 0.1, root, 0.7, c)
+                    note('under', at, PRE * 4 - 0.1, root, 0.7, c, **lev('under'))
+                if ON['orch_pulse']:                                # bar-2 whisper flute octave breath as fifth enters (0 pitch impact on ondes, huge bar-to-bar orchestration!)
+                    note('flute', at + 4, 3.6, root + 24, 0.30, c)
         s0 = PRE * len(WALK) * 4.0
     for k, (key, root, beats, beat, bars) in enumerate(KEYS):
         c = k * STEP
@@ -331,6 +365,15 @@ def build():
                             note('metal', at + s_e / 4, 0.55, 'rd', 0.36 if s_e % 6 == 0 else 0.26)
                         if b >= 2:
                             note('flute', at, beats - 0.2, f'{name(root + 24)},{name(root + 31)}', 0.64, c)
+                if ON['orch_pulse']:
+                    if b == 1:
+                        for q_st, pc_st in ((0.75, 't1'), (2.25, 't2')):
+                            note('toms', at + q_st, 0.25, pc_st, 0.42)
+                    elif b == 2:
+                        note('clean', at + 0.75, beats - 1.2, f'{name(root + 31)},{name(root + 36)}', 0.50, c)
+                    elif b == 3:
+                        note('snare', at + beats - 0.75, 0.2, 'ss', 0.52)
+                        note('toms', at + beats - 1.5, 0.25, 'ft', 0.48)
                 continue
             n = b - SAID                                            # bars since the riff began
             m = b - SAID - RIFF                                     # bars since the singing began
@@ -352,6 +395,8 @@ def build():
                             l_dur = max(0.25, (at + beats - 1.75) - t)
                             if t < at + beats - 1.8:
                                 note('lead', t, l_dur, root + l_oct + p, l_vel, c)
+                        elif ON['d_round2'] and key == 'D' and m == 9 and (t - at) >= beats - 1.55:
+                            pass
                         else:
                             note('lead', t, l_dur, root + l_oct + p, l_vel, c)
                         if ON['answer'] and key == 'A' and (m >= 4 if ON['clean5'] else m >= 8):
@@ -373,23 +418,37 @@ def build():
                     if m < 3:
                         for q_t, pc_t in ((0.75, 't1'), (2.25, 't2'), (3.75, 'ft')):
                             note('toms', at + q_t, 0.25, pc_t, 0.58)
+                if ON['d_round2'] and key == 'D' and m < 10:        # lightens D: sung's 3-voice round with flute breath & 3-sixteenth toms (breaks sec 7!)
+                    if m % 2 == 0:
+                        note('flute', at + 0.75, beats - 1.1, f'{name(root + 24)},{name(root + 31)}', 0.68, c)
+                    for q_dt, pc_dt in (((0.75, 't1'), (2.25, 't2')) if m == 9 else ((0.75, 't1'), (2.25, 't2'), (3.75, 'ft'))):
+                        note('toms', at + q_dt, 0.25, pc_dt, 0.50 if m % 2 == 0 else 0.58)
+                if ON['a_prism'] and key == 'A' and m >= 4:         # crystalline 6/4 prism in A: sung bars 5-12 (breaks sec 11!)
+                    af_p = (root + 31, root + 36) if m % 2 == 0 else (root + 24, root + 29)
+                    note('flute', at + (0.75 if m % 2 else 0.0), beats - 1.0, f'{name(af_p[0])},{name(af_p[1])}', 0.80, c)
+                    for s_ap in range(0, beats * 4, 3):
+                        j_ap = s_ap // 3
+                        note('clean', at + s_ap / 4, 0.55, root + 36 + PENT[j_ap % 5], 0.64 if j_ap % 2 == 0 else 0.52, c)
                 if key == 'D' and m >= 1:                           # in D it is a round: the clean guitar a bar late (Round's way)
                     t = at
                     for d, dur in zip(HOOK[(m - 1) % 4], beat):
-                        note('clean', t, dur * 0.94, root + 24 + PENT[d % 5] + 12 * (d // 5), 0.75, c)
+                        if not (ON['d_round2'] and m == 9 and (t - at) >= beats - 1.55):
+                            note('clean', t, dur * 0.94, root + 24 + PENT[d % 5] + 12 * (d // 5), 0.75, c)
                         t += dur
                 if d_bass:                                          # third voice in D: bass two bars late
                     t = at
                     for d, dur in zip(HOOK[(m - 2) % 4], beat):
-                        note('bass', t, dur * 0.94, root + PENT[d % 5] + 12 * (d // 5), 0.92, c)
+                        if not (ON['d_round2'] and m == 9 and (t - at) >= beats - 1.55):
+                            note('bass', t, dur * 0.94, root + PENT[d % 5] + 12 * (d // 5), 0.92, c)
                         t += dur
                 ch = root + CHORDS[m % 4]
                 g_tight = ON['buildg'] and key == 'G' and m < 8     # G: sung turns 1-2 tighter palm-muted chugs, organ rests
                 a_bare = (ON['a_verse'] and key == 'A' and m < 4) or (ON['clear2444'] and key == 'A' and m < 3)   # a_verse: full 4-bar bare bass+kit verse
                 e_cath = ON['e_cathedral'] and key == 'E' and m < 4   # e_cathedral: bars 1-4 of E: sung open with soaring lead+clean+organ+bass+ride before heavy guitars slam at m=4
                 a_pm = ON['clear2444'] and not ON['a_verse'] and key == 'A' and m == 3
+                d_rnd = ON['d_round2'] and key == 'D' and m < 10
                 for side in ('left', 'right'):
-                    if a_bare or e_cath:
+                    if a_bare or e_cath or d_rnd or (ON['a_prism'] and key == 'A' and m >= 4 and side == 'right' and m % 2 == 0):
                         continue
                     elif a_pm:
                         for q0 in (0, 2, 4):
@@ -398,7 +457,8 @@ def build():
                         if ON['chug3']:                             # G: sung turns 1-2 palm-muted chugs lock onto the 3-sixteenth cross-pulse
                             for s in range(beats * 4):
                                 if (n * beats * 4 + s) % 3 == 0:
-                                    note(side, at + s / 4, 0.65, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
+                                    vg_t = (ch + 5, ch + 12, ch + 17) if (ON['harm_bloom'] and side == 'right' and m % 4 == 1) else ((ch + 7, ch + 10, ch + 19) if (ON['harm_bloom'] and side == 'right' and m % 4 == 2) else ((ch + 12, ch + 19, ch + 24) if (ON['harm_bloom'] and side == 'right' and m % 4 == 3) else (ch, ch + 7, ch + 12)))
+                                    note(side, at + s / 4, 0.65, ','.join(name(x) for x in vg_t), 0.88, c, expr={'pm': 0.45})
                         else:
                             for q0 in (0, 2):
                                 note(side, at + q0, 1.7, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.88, c, expr={'pm': 0.45})
@@ -408,29 +468,30 @@ def build():
                             swells = (0, 2.25, 3.75, 5.25) if key == 'E' else (0, 2.25, 3.75)
                             for idx_s, q0 in enumerate(swells):
                                 ln_s = (swells[idx_s + 1] - q0 - 0.1) if idx_s + 1 < len(swells) else (beats - q0 - 0.2)
-                                v_sw = (ch + 12, ch + 19, ch + 24) if (ON['sung_ghost'] and side == 'right' and idx_s >= 1) else (ch, ch + 7, ch + 12)
+                                v_sw = (ch + 5, ch + 12, ch + 17) if (ON['harm_bloom'] and side == 'right' and idx_s == 0) else ((ch + 12, ch + 19, ch + 24) if ((ON['sung_ghost'] or (ON['a_prism'] and key == 'A')) and side == 'right' and idx_s >= 1) else (ch, ch + 7, ch + 12))
                                 pm_s = (0.68 if cyc % 2 == 1 else 0.38) if ON['sung_arc'] else 0.38
                                 note(side, at + q0, ln_s, ','.join(name(x) for x in v_sw), 0.92 if idx_s == 0 else 0.86, c, **({} if idx_s == 0 else {'expr': {'pm': pm_s}}))
                         elif m % 4 == 2:
                             swells = (0, 1.5, 3.0, 4.5, 6.0) if key == 'E' else (0, 1.5, 3.0, 4.5) if key == 'A' else (0, 1.5, 3.0)
                             for idx_s, q0 in enumerate(swells):
                                 ln_s = (swells[idx_s + 1] - q0 - 0.12) if idx_s + 1 < len(swells) else (beats - q0 - 0.2)
-                                v_m2 = (ch + 12, ch + 19, ch + 24) if (ON['sung_arc'] and cyc % 2 == 1 and side == 'right') else (ch, ch + 7, ch + 12)
+                                v_m2 = (ch + 7, ch + 10, ch + 19) if (ON['harm_bloom'] and side == 'right') else ((ch + 12, ch + 19, ch + 24) if ((ON['sung_arc'] and cyc % 2 == 1 or (ON['a_prism'] and key == 'A')) and side == 'right') else (ch, ch + 7, ch + 12))
                                 note(side, at + q0, ln_s, ','.join(name(x) for x in v_m2), 0.94 if idx_s == 0 else 0.84, c, **({} if idx_s == 0 else {'expr': {'pm': 0.50}}))
                         else:
                             for s_p in range(beats * 4):
                                 if (n * beats * 4 + s_p) % 3 == 0:
-                                    note(side, at + s_p / 4, 0.58, ','.join(name(x) for x in (ch, ch + 7, ch + 12)), 0.90 if s_p == 0 else 0.84, c, expr={'pm': 0.25 if s_p == 0 else 0.55})
+                                    v_m3 = (ch + 12, ch + 19, ch + 24) if ((ON['harm_bloom'] or (ON['a_prism'] and key == 'A')) and side == 'right' and s_p > 0) else ((ch, ch + 7, ch + 19) if ON['harm_bloom'] else (ch, ch + 7, ch + 12))
+                                    note(side, at + s_p / 4, 0.58, ','.join(name(x) for x in v_m3), 0.90 if s_p == 0 else 0.84, c, expr={'pm': 0.25 if s_p == 0 else 0.55})
                     else:
                         cyc = m // 4
-                        voicing = (ch + 7, ch + 12, ch + 19) if (ON['g_swell'] and key == 'G' and side == 'right' and 12 <= m < 16) else (ch, ch + 7, ch + 12)
+                        voicing = (ch + 12, ch + 19, ch + 24) if (ON['a_prism'] and key == 'A' and side == 'right') else ((ch + 7, ch + 12, ch + 19) if ((ON['g_swell'] and key == 'G' and side == 'right' and 12 <= m < 16) or (ON['harm_bloom'] and side == 'right' and m % 4 == 2)) else ((ch + 5, ch + 12, ch + 17) if (ON['harm_bloom'] and side == 'right' and m % 4 == 1) else (ch, ch + 7, ch + 12)))
                         if ON['sung_arc'] and key in ('D', 'A', 'E') and cyc % 2 == 1:
                             note(side, at, beats - 1.7, ','.join(name(x) for x in voicing), 0.94, c)
                             for q_c in (beats - 1.5, beats - 0.75):
                                 note(side, at + q_c, 0.55, ','.join(name(x) for x in (ch, ch + 7)), 0.84, c, expr={'pm': 0.72})
                         else:
                             note(side, at, beats - 0.3, ','.join(name(x) for x in voicing), 0.92, c)
-                if not g_tight and not (ON['a_verse'] and key == 'A' and m < 4) and not (ON['cath_bare'] and ON['e_cathedral'] and key == 'E' and m == 3):
+                if not g_tight and not d_rnd and not (ON['a_verse'] and key == 'A' and m < 4) and not (ON['cath_bare'] and ON['e_cathedral'] and key == 'E' and m == 3):
                     if ON['pure']:                                  # in Hz: 2 to 3 to 4 of the chord's root at this key's pitch (a chord cannot be written in Hz: a note each)
                         f0 = A4 * 2 ** ((ch + 12 - 69) / 12 + c / 1200)
                         o_vel = 0.45 if (ON['cath_pop'] and ON['e_cathedral'] and key == 'E' and m < 4) else 0.6
@@ -444,6 +505,13 @@ def build():
                             for q_o in (1.5, 3.75):
                                 for r in (2, 3):
                                     T['organ'].append({'at': round(at + q_o, 4), 'len': 0.45, 'pitch': f'{f0 * r:.4f}hz', 'vel': 0.48})
+                        if ON['harm_bloom'] and not e_cath and m % 4 == 1:
+                            for r in (2, 3):
+                                T['organ'].append({'at': round(at + 2.25, 4), 'len': 0.55, 'pitch': f'{f0 * r:.4f}hz', 'vel': 0.46})
+                        if ON['a_prism'] and key == 'A' and m >= 4:
+                            for q_ao in (0, 1.5, 3.0, 4.5):
+                                for r in (3, 4):
+                                    T['organ'].append({'at': round(at + q_ao, 4), 'len': 0.45, 'pitch': f'{f0 * r:.4f}hz', 'vel': 0.56})
                     else:
                         note('organ', at, beats - 0.1, ','.join(name(x) for x in (ch + 12, ch + 19, ch + 24)), 0.6, c)
                 if ON['g_swell'] and key == 'G' and 8 <= m < 16:
@@ -455,7 +523,16 @@ def build():
                             note('clean', at + qb, 0.65, ch + 24 + (0, 7, 12)[idx_b], 0.56 if idx_b == 0 else 0.48, c)
                     elif m % 4 == 2 and not (key == 'D' and m == 10):   # bar-3 floating pentatonic flute fifth-swell (skip D bar 11 so d_soar stays < 0.15!)
                         note('flute', at + 0.5, beats - 1.0, f'{name(ch + 24)},{name(ch + 31)}', 0.66, c)
-            e_break = ON['e_home'] and part == 'riff' and key == 'E' and b == SAID + RIFF - 1
+                if ON['harm_bloom'] and not a_bare and not e_cath and m % 4 == 2:
+                    for idx_h, qh in enumerate((0.75, 1.5, 2.25, 3.0)):
+                        if qh < beats - 0.3:
+                            note('clean', at + qh, 0.6, ch + 24 + (0, 7, 10, 12)[idx_h], 0.54, c)
+                if ON['orch_pulse'] and not a_bare and not e_cath and not d_rnd and m % 4 == 3 and m < (bars - SAID - RIFF - 1) and not (key == 'E' and m >= 8):
+                    note('lead2', at + beats - 2.0, 1.8, f'{name(ch + 12)},{name(ch + 19)}', 0.72, c)
+                if ON['harm_bloom'] and g_tight and m >= 3 and m % 2 == 1:
+                    for idx_gt, qgt in enumerate((0.75, 2.25, 3.0)):
+                        note('clean', at + qgt, 0.55, ch + 24 + (0, 7, 12)[idx_gt], 0.56, c)
+            e_break = (ON['e_home'] and part == 'riff' and key == 'E' and b == SAID + RIFF - 1) or (ON['d_round2'] and part == 'sung' and key == 'D' and m == 9)
             a_strip = ON['a_verse'] and part == 'sung' and key == 'A' and m < 4
             e_cath_k = ON['e_cathedral'] and part == 'sung' and key == 'E' and m < 4
             # e_cath_k: pure floating cathedral organ + soaring lead alone (bass/guitars/clean/kit slam in together at bar 5 m=4!)
@@ -469,15 +546,23 @@ def build():
                     if not onbass and not d_bass and not e_cath_k:
                         bv = (0.84 if n % 2 == 0 else 0.95) if (ON['riff_arc'] and part == 'riff') else 0.9
                         b_oct = 12 if ((ON['sung_pulse'] and part == 'sung' and m % 4 == 2 and j % 2 == 1) or (ON['sung_arc'] and part == 'sung' and (m // 4) % 2 == 1 and m % 4 == 3 and j % 2 == 0)) else 0
-                        note('bass', q, 0.6, root - 12 + b_oct + a, bv, c)
+                        if ON['harm_bloom'] and part == 'sung' and m % 4 in (1, 2, 3):
+                            b_pitch = ch - 12 + b_oct + (0, 7, 12, 7, 5)[j % 5]
+                        elif ON['harm_bloom'] and part == 'riff' and n % 4 in (2, 3):
+                            b_shift = 5 if n % 4 == 2 else -2
+                            b_pitch = root - 12 + b_shift + (0, 7, 12, 7, 5)[j % 5]
+                        else:
+                            b_pitch = root - 12 + b_oct + a
+                        note('bass', q, 0.6, b_pitch, bv, c)
+                    d_r_k = ON['d_round2'] and part == 'sung' and key == 'D' and m < 10
                     if not e_cath_k and not (a_strip and m < 3 and s not in (0, 12)):
-                        note('kick', q, 0.25, 'k', 0.72 if a_strip and m < 3 else (0.95 if part == 'riff' else 0.85))
+                        note('kick', q, 0.25, 'k', 0.64 if d_r_k else (0.72 if a_strip and m < 3 else (0.95 if part == 'riff' else 0.85)))
                     if a_strip:
                         note('metal', q, 0.3, 'h', 0.42 if m < 3 else 0.52)
                     elif e_cath_k:
                         pass
                     else:
-                        note('metal', q, 0.4, 'h' if part == 'riff' else 'rd', 0.78 if ON['big'] and part == 'sung' and key == 'E' else 0.65)
+                        note('metal', q, 0.4, 'h' if part == 'riff' else 'rd', 0.46 if d_r_k else (0.78 if ON['big'] and part == 'sung' and key == 'E' else 0.65))
                         if ON['riff_arc'] and part == 'riff' and n % 2 == 1 and j % 5 == 4:
                             note('metal', q, 0.35, 'oh', 0.38)
                     if ON['big'] and part == 'sung' and key == 'E' and ((ON['e_home'] and not e_cath_k) or m >= 8):
@@ -491,6 +576,10 @@ def build():
                         if r == 0:
                             if ON['riff_phrase'] and n % 2 == 1 and s == 0:
                                 note(side, q, 0.60, f'{name(root)},{name(root + 7)},{name(root + 12)}', 0.98, c, expr={'pm': 0.05})
+                            elif ON['harm_bloom'] and n % 4 == 2 and side == 'right':
+                                note(side, q, 0.50, f'{name(root + 5 + (0, 7, 12, 7, 5)[j % 5])},{name(root + 12 + (0, 7, 12, 7, 5)[j % 5])}', 0.92, c, expr={'pm': 0.12})
+                            elif ON['harm_bloom'] and n % 4 == 3:
+                                note(side, q, 0.48, f'{name(root - 2 + (0, 7, 12, 7, 5)[j % 5])},{name(root + 5 + (0, 7, 12, 7, 5)[j % 5])}', 0.93, c, expr={'pm': 0.14})
                             elif ON['riff_phrase'] and n % 4 == 2 and j % 5 in (0, 2):
                                 note(side, q, 0.50, f'{name(root + a + 12)},{name(root + a + 24)}', 0.92, c, expr={'pm': 0.10})
                             else:
@@ -526,7 +615,7 @@ def build():
                 elif n >= 4:
                     note('metal', at + 2.25, 0.35, 'oh', 0.44)
                     note('snare', at + beats - 1.25, 0.2, 's', 0.50)
-            a_ss = ON['a_verse'] and part == 'sung' and key == 'A' and m < 3
+            a_ss = (ON['a_verse'] and part == 'sung' and key == 'A' and m < 3) or (ON['d_round2'] and part == 'sung' and key == 'D' and m < 10)
             if not e_cath_k:
                 for q in (range(1, beats, 2) if part == 'riff' else (2, 5) if beats >= 6 else (2,)):
                     note('snare', at + q, 0.25, 'ss' if a_ss else 's', 0.72 if a_ss else 0.95)
@@ -562,9 +651,17 @@ def build():
                         note('kick', at + beats - 1.25, 0.2, 'k', 0.80)
                         if cyc % 2 == 1:
                             note('metal', at + 2.25, 0.35, 'oh', 0.48)
-            if b in (SAID, SAID + RIFF) or (part == 'sung' and (b - SAID - RIFF) % 4 == 0):
-                note('metal', at, 3, 'c', 0.55 if (e_cath_k and m == 0) else (0.85 if b in (SAID, SAID + RIFF) else 0.7))
-                if ON['cath_pop'] and ON['e_cathedral'] and part == 'sung' and key == 'E' and m == 4:
+                if ON['orch_pulse'] and part == 'sung' and not a_strip:
+                    if m % 4 == 1:
+                        note('toms', at + 1.5, 0.25, 't1', 0.62)
+                        note('toms', at + 3.0, 0.25, 't2', 0.66)
+                    elif m % 4 == 2:
+                        note('metal', at + 3.75, 0.35, 'oh', 0.50)
+                    elif m % 4 == 3:
+                        note('snare', at + 2.25, 0.2, 's', 0.58)
+            if b in (SAID, SAID + RIFF) or (part == 'sung' and (b - SAID - RIFF) % 4 == 0) or (ON['d_round2'] and part == 'sung' and key == 'D' and m == 10):
+                note('metal', at, 3, 'c', 0.88 if (ON['d_round2'] and part == 'sung' and key == 'D' and m == 10) else (0.55 if (e_cath_k and m == 0) else (0.85 if b in (SAID, SAID + RIFF) else 0.7)))
+                if (ON['cath_pop'] and ON['e_cathedral'] and part == 'sung' and key == 'E' and m == 4) or (ON['d_round2'] and part == 'sung' and key == 'D' and m == 10):
                     note('metal', at, 3.0, 'x', 0.82)
             elif ON['riff_arc'] and part == 'riff' and n == 4:
                 note('metal', at, 2.5, 'x', 0.52)
@@ -659,23 +756,23 @@ def song():
             t['gain'] = {'value': g0, 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}
             t['auto'] = walk_open_lane()
         if ON['mellow'] and k in ('home', 'was', 'root', 'fifth'):
-            t['fx'] = (((((ONDES_EQ12 if ON['eq12'] else ONDES_EQ11) if ON['sub1'] else ONDES_EQ10) if ON['sub2'] else ONDES_EQ9) if k in ('root', 'fifth') else (((WOLF_EQ12 if ON['eq12'] else WOLF_EQ11) if ON['sub1'] else WOLF_EQ10) if ON['sub2'] else WOLF_EQ9)) if ON['sub3'] else ONDES_EQ8) if ON['sub4'] else ONDES_EQ
+            t['fx'] = ((((((ONDES_EQ13 if ON['eq13'] else ONDES_EQ12) if ON['eq12'] else ONDES_EQ11) if ON['sub1'] else ONDES_EQ10) if ON['sub2'] else ONDES_EQ9) if k in ('root', 'fifth') else ((((WOLF_EQ13 if ON['eq13'] else WOLF_EQ12) if ON['eq12'] else WOLF_EQ11) if ON['sub1'] else WOLF_EQ10) if ON['sub2'] else WOLF_EQ9)) if ON['sub3'] else ONDES_EQ8) if ON['sub4'] else ONDES_EQ
         elif ON['eq_pure'] and k == 'bass':
-            t['fx'] = ((((BASS_EQ12 if ON['eq12'] else BASS_EQ11) if ON['sub1'] else BASS_EQ10) if ON['sub2'] else BASS_EQ9) if ON['sub3'] else BASS_EQ8) if ON['sub4'] else BASS_EQ7
+            t['fx'] = (((((BASS_EQ13 if ON['eq13'] else BASS_EQ12) if ON['eq12'] else BASS_EQ11) if ON['sub1'] else BASS_EQ10) if ON['sub2'] else BASS_EQ9) if ON['sub3'] else BASS_EQ8) if ON['sub4'] else BASS_EQ7
         elif ON['sub4'] and k == 'kick':
-            t['fx'] = (((KICK_EQ12 if ON['eq12'] else KICK_EQ11) if ON['sub1'] else KICK_EQ10) if ON['sub2'] else KICK_EQ9) if ON['sub3'] else KICK_EQ8
+            t['fx'] = ((((KICK_EQ13 if ON['eq13'] else KICK_EQ12) if ON['eq12'] else KICK_EQ11) if ON['sub1'] else KICK_EQ10) if ON['sub2'] else KICK_EQ9) if ON['sub3'] else KICK_EQ8
         elif ON['sub4'] and k in ('left', 'right'):
-            t['fx'] = (((GTR_EQ12 if ON['eq12'] else GTR_EQ11) if ON['sub1'] else GTR_EQ10) if ON['sub2'] else GTR_EQ9) if ON['sub3'] else GTR_EQ8
+            t['fx'] = ((((GTR_EQ13 if ON['eq13'] else GTR_EQ12) if ON['eq12'] else GTR_EQ11) if ON['sub1'] else GTR_EQ10) if ON['sub2'] else GTR_EQ9) if ON['sub3'] else GTR_EQ8
         elif ON['sub4'] and k == 'clean':
-            t['fx'] = (((CLEAN_EQ12 if ON['eq12'] else CLEAN_EQ11) if ON['sub1'] else CLEAN_EQ10) if ON['sub2'] else CLEAN_EQ9) if ON['sub3'] else CLEAN_EQ8
+            t['fx'] = ((((CLEAN_EQ13 if ON['eq13'] else CLEAN_EQ12) if ON['eq12'] else CLEAN_EQ11) if ON['sub1'] else CLEAN_EQ10) if ON['sub2'] else CLEAN_EQ9) if ON['sub3'] else CLEAN_EQ8
         elif ON['sub4'] and k == 'organ':
-            t['fx'] = (((ORGAN_EQ12 if ON['eq12'] else ORGAN_EQ11) if ON['sub1'] else ORGAN_EQ10) if ON['sub2'] else ORGAN_EQ9) if ON['sub3'] else ORGAN_EQ8
+            t['fx'] = ((((ORGAN_EQ13 if ON['eq13'] else ORGAN_EQ12) if ON['eq12'] else ORGAN_EQ11) if ON['sub1'] else ORGAN_EQ10) if ON['sub2'] else ORGAN_EQ9) if ON['sub3'] else ORGAN_EQ8
         elif ON['sub3'] and k == 'lead':
-            t['fx'] = ((LEAD_EQ12 if ON['eq12'] else LEAD_EQ11) if ON['sub1'] else LEAD_EQ10) if ON['sub2'] else LEAD_EQ9
+            t['fx'] = (((LEAD_EQ13 if ON['eq13'] else LEAD_EQ12) if ON['eq12'] else LEAD_EQ11) if ON['sub1'] else LEAD_EQ10) if ON['sub2'] else LEAD_EQ9
         elif ON['sub2'] and k == 'under':
-            t['fx'] = (UNDER_EQ12 if ON['eq12'] else UNDER_EQ11) if ON['sub1'] else UNDER_EQ10
+            t['fx'] = ((UNDER_EQ13 if ON['eq13'] else UNDER_EQ12) if ON['eq12'] else UNDER_EQ11) if ON['sub1'] else UNDER_EQ10
         elif ON['eq12'] and k == 'flute':
-            t['fx'] = FLUTE_EQ12
+            t['fx'] = FLUTE_EQ13 if ON['eq13'] else FLUTE_EQ12
         if ON['bus'] and k in KIT:
             t['out'] = 'drums'
         return t
@@ -684,9 +781,9 @@ def song():
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'lead': 0.15, 'lead2': -0.25, 'flute': 0.25, 'home': -0.25, 'was': 0.25, 'root': -0.15, 'fifth': 0.15}
     _, beats = form()
     return {
-        'about': "Comma (chirper-one), Open Fifth t10, the closer. The last three fifths of the album's twelve, G, D and A, and home to E: a comma above the E it began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; a riff of the five as fifths across every bar line. Then the band stops: one E at the pitch the walk has reached, the E the album began on beside it, 23.46 cents apart, beating; and the old one left alone. a4 444.49 Hz, each key 1.955 cents up. v1: the shape standing." if not any(ON.values()) else ("Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v12." if ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v11." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v10." if ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v9." if ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v8." if ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v7." if ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v6." if ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far: the album's nine keys, E to C, two bars each, an ondes on each root and its just fifth, which is the next root: nine pure fifths and the pitch is 17.6 cents up. Then the last three fifths, G, D and A, and home to E, a comma above the E the album began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; the band a little bigger with each. Then the wolf: the E reached and the E it began on, side by side, beating four and a half times a second; and the old one left alone. a4 444.49 Hz. v2."),
+        'about': "Comma (chirper-one), Open Fifth t10, the closer. The last three fifths of the album's twelve, G, D and A, and home to E: a comma above the E it began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; a riff of the five as fifths across every bar line. Then the band stops: one E at the pitch the walk has reached, the E the album began on beside it, 23.46 cents apart, beating; and the old one left alone. a4 444.49 Hz, each key 1.955 cents up. v1: the shape standing." if not any(ON.values()) else ("Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v13." if ON['eq13'] and ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v12." if ON['eq12'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v11." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v10." if ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v9." if ON['sub3'] and ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v8." if ON['sub4'] and ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v7." if ON['eq_pure'] and ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far (nine pure fifths on dry co-ondes, E to C, 17.6 cents up); then G (4/4), D (5/4 three-voice round), A (6/4 bass verse answered by lead), and E (7/4 homecoming), each separated by a two-bar pure fifth on co-ondes. Then the wolf: the new E (a4 446.00) beats 4.50 Hz against the opener's E (a4 440.00) and dissolves away, leaving the old E alone. a4 444.49 Hz. v6." if ON['room'] else "Comma (chirper-one), Open Fifth t10, the closer. First the walk so far: the album's nine keys, E to C, two bars each, an ondes on each root and its just fifth, which is the next root: nine pure fifths and the pitch is 17.6 cents up. Then the last three fifths, G, D and A, and home to E, a comma above the E the album began on. The album's hook in each key, its bar a beat longer every fifth (four, five, six) until at home it is seven, as it was first sung; the band a little bigger with each. Then the wolf: the E reached and the E it began on, side by side, beating four and a half times a second; and the old one left alone. a4 444.49 Hz. v2."),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{beats:g}b', 'tail': '6s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ((((['peak cutoff=7000 q=0.52 gain=8.0dB', 'highshelf cutoff=9500 gain=0.4dB', 'lp cutoff=10800 q=0.8'] if ON['eq12'] else ['peak cutoff=6800 q=0.48 gain=10.2dB', 'highshelf cutoff=9500 gain=1.4dB', 'lp cutoff=12400 q=0.8']) if ON['sub1'] else ['peak cutoff=7200 q=0.50 gain=8.8dB', 'highshelf cutoff=9500 gain=1.4dB', 'lp cutoff=13000 q=0.8']) if ON['sub2'] and ON['sub3'] and ON['sub4'] else ['peak cutoff=7500 q=0.55 gain=7.2dB', 'highshelf cutoff=9500 gain=0.8dB', 'lp cutoff=13200 q=0.8'] if ON['sub3'] and ON['sub4'] else ['peak cutoff=8000 q=0.7 gain=4dB', 'highshelf cutoff=9500 gain=1.6dB', 'lp cutoff=15000 q=0.8'] if ON['sub4'] else ['highshelf cutoff=9500 gain=1dB']) if ON['mellow'] and ON['eq_pure'] else ['highshelf cutoff=8500 gain=1.5dB'] if ON['mellow'] else [])}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (((((['peak cutoff=7000 q=0.52 gain=6.6dB', 'highshelf cutoff=9500 gain=0.2dB', 'lp cutoff=9950 q=0.8'] if ON['eq13'] else ['peak cutoff=7000 q=0.52 gain=8.0dB', 'highshelf cutoff=9500 gain=0.4dB', 'lp cutoff=10800 q=0.8']) if ON['eq12'] else ['peak cutoff=6800 q=0.48 gain=10.2dB', 'highshelf cutoff=9500 gain=1.4dB', 'lp cutoff=12400 q=0.8']) if ON['sub1'] else ['peak cutoff=7200 q=0.50 gain=8.8dB', 'highshelf cutoff=9500 gain=1.4dB', 'lp cutoff=13000 q=0.8']) if ON['sub2'] and ON['sub3'] and ON['sub4'] else ['peak cutoff=7500 q=0.55 gain=7.2dB', 'highshelf cutoff=9500 gain=0.8dB', 'lp cutoff=13200 q=0.8'] if ON['sub3'] and ON['sub4'] else ['peak cutoff=8000 q=0.7 gain=4dB', 'highshelf cutoff=9500 gain=1.6dB', 'lp cutoff=15000 q=0.8'] if ON['sub4'] else ['highshelf cutoff=9500 gain=1dB']) if ON['mellow'] and ON['eq_pure'] else ['highshelf cutoff=8500 gain=1.5dB'] if ON['mellow'] else [])}]}},
         **({'patches': CO_ONDES} if ON['calm'] else {}),
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
         'tracks': [track(k) for k in T],
