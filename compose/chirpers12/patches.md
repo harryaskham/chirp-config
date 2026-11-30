@@ -14,6 +14,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+phantom.harmonics` | 1 | 1 | `6dB` in 9 |  |
 | `+phantom.remove` | 1 | 1 | `1.0` in 9 |  |
 
+## `mellotron-strings`: 6 songs, 6 tracks; as it comes in tracks 1, 3, 5, 7, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `fx.2.kind` | 1 | 1 | `room` in 2 |  |
+| `fx.2.decay` | 1 | 1 | `1.8s` in 2 |  |
+
 ## `ct-clean`: 5 songs, 5 tracks; never as it comes
 
 | field | tracks | songs | values (the songs) | |
