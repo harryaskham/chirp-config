@@ -68,7 +68,7 @@ E8 = 0.5                     # an eighth, in beats
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 T = {}                       # track name -> notes
 SECT = {}                    # section name -> (first bar, bars), 0-indexed
-R = int(os.environ.get("C12T1_R", "9"))                      # the round: 8 (default) writes v8 as published (29 Nov 18:01); C12T1_R=7 writes v7; R=6 writes v6; R=5 writes v5; R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
+R = int(os.environ.get("C12T1_R", "10"))                      # the round: 8 (default) writes v8 as published (29 Nov 18:01); C12T1_R=7 writes v7; R=6 writes v6; R=5 writes v5; R=4 writes v4; R=3 writes v3; R=2 writes v2; R=1 writes v1:
 # (A) the pin's tune_sounding on the eight plucked parts; (B) THE ANSWER CLOSES: a second lead answers the hook a pure fifth below the lead (3 to 2), three beats behind
 # and then two in chorus 2, one beat behind and then together in chorus 3; (C) chorus 3's bass says ONE's pulse on every chord: root, root, fifth, root, fifth.
 TS = " synth.layers.0.tune_sounding=true" if (R >= 2 and os.environ.get("C12T1_TS", "1") == "1") else ""
@@ -81,6 +81,8 @@ V7CRAFT = R >= 7 and os.environ.get("C12T1_V7CRAFT", "1") == "1"    # v7: verse2
 V8CLR = R >= 8 and os.environ.get("C12T1_V8CLR", "1") == "1"        # v8: sub-2.2 dB 4-peak clarity (low 42/70 + kick 68 + cym 7.8k/13.5k + gtrs 100/1026 + drums/lead 1026)
 V8CRAFT = R >= 8 and os.environ.get("C12T1_V8CRAFT", "1") == "1"    # v8: twelve bars 55-60 t1-org + cell12 fifth-canon bloom & middle bars 91-96 3:2 stereo fifth shimmer
 V9CRAFT = R >= 9 and os.environ.get("C12T1_V9CRAFT", "1") == "1"    # v9: macro dynamic arc (level_range >= 10.5 dB) + progressive 2/4-bar phrasing (barvariety >= 60, chorus 1 & laws untouched)
+V10CLR = R >= 10 and os.environ.get("C12T1_V10CLR", "1") == "1"        # v10: low 42 Hz + gtrs 3600/250/750 + drums/lead 250/750 -> all 38 bands <= 1.9 dB
+V10CRAFT = R >= 10 and os.environ.get("C12T1_V10CRAFT", "1") == "1"    # v10: shatter 5 flat runs & lift barvariety 61.5 -> 76+ via FIVE pocket, TWELVE/TWELVE2 3-stage orchestration (DYN=0), V2/C2 stagger, cathedral C3a (-10.2 dB)
 LEADP = os.environ.get("C12T1_LEAD", "fs-lead" + TS + (" synth.pitch.mod.0.amount=0.05 synth.pitch.mod.1.amount=0.01" if R >= 2 else "") + (" fx.6.mix=0" if V5ROOM else ""))
 CANON = R >= 2 and os.environ.get("C12T1_CANON", "1") == "1"
 ANS = int(os.environ.get("C12T1_ANS", "5"))                  # the answer's shift over the hook as written (the lead plays it 12 up): 5 is a fifth below the lead
@@ -147,6 +149,10 @@ RIFF_A = [("E2", 1, 1), ("E2", 1, 1), ("D3", 0, 1), ("E2", 1, 1), ("E2", 1, 1), 
           ("A2", 0, 1), ("E2", 1, 1), ("D2", 0, 1), ("E2", 0, 1), ("B1", 0, 1), ("D2", 0, 1)]
 RIFF_B = RIFF_A[:10] + [("A2", 0, 1), ("B2", 0, 1), ("D3", 0, 2)]
 RIFF_G = RIFF_A[:8] + [("G2", 0, 1), ("E2", 1, 1), ("A2", 0, 1), ("B2", 0, 1), ("D3", 0, 1), ("G3", 0, 1)]   # FIVE: with the G
+RIFF_4A = [("E2", 1, 1), ("E2", 1, 1), ("B2", 0, 1), ("E2", 1, 1), ("E2", 1, 1), ("B2", 0, 1), ("E2", 1, 1), ("A2", 0, 1), ("A2", 1, 1), ("E3", 0, 1), ("A2", 1, 1), ("D3", 0, 1), ("A2", 1, 1), ("E3", 0, 1)]
+RIFF_4D = [("D2", 1, 1), ("D2", 1, 1), ("A2", 0, 1), ("D2", 1, 1), ("D2", 1, 1), ("A2", 0, 1), ("D2", 1, 1), ("B2", 0, 1), ("B2", 1, 1), ("E3", 0, 1), ("B2", 1, 1), ("D3", 0, 1), ("B2", 1, 1), ("A2", 0, 1)]
+RIFF_5G = [("E2", 1, 1), ("E2", 1, 1), ("B2", 0, 1), ("E2", 1, 1), ("E2", 1, 1), ("B2", 0, 1), ("E2", 1, 1), ("G2", 0, 1), ("G2", 1, 1), ("D3", 0, 1), ("G2", 1, 1), ("B2", 0, 1), ("G2", 1, 1), ("D3", 0, 1)]
+RIFF_5A = [("A2", 1, 1), ("A2", 1, 1), ("E3", 0, 1), ("A2", 1, 1), ("A2", 1, 1), ("E3", 0, 1), ("A2", 1, 1), ("D2", 0, 1), ("D2", 1, 1), ("A2", 0, 1), ("D2", 1, 1), ("G2", 0, 1), ("D2", 1, 1), ("A2", 0, 1)]
 # TWELVE: the twelve fifths, up a fifth and down a fourth
 TWELVE = ["E2", "B2", "F#2", "C#3", "G#2", "D#3", "A#2", "F3", "C3", "G3", "D3", "A3"]
 # THE CHORDS (SEVEN): one bar each; the fourth bar is G for four beats and A for three
@@ -212,6 +218,8 @@ def groove_a(b, n, crash=True, hat="h", ghosts=True, vel=1.0, double=False, thre
             tk = bar(b) + k * 2 / 3; bo = (tk - bar(b)) % 7
             _bi = int((tk - bar(b)) // 7)
             if V9CRAFT and _bi % 2 == 1: continue                           # v9: even bars tight 3:2 cross-pulse; odd bars shift to displaced 3+2+2 7/4 ride groove!
+            if V10CRAFT and bo >= 3.5:
+                drum("ride", "rb" if k % 3 == 0 else "rd", tk, (0.58 if k % 3 == 0 else 0.42) * vel)
             if V4RHYTHM and hat == "h":
                 drum("hat", "h", tk, (0.64 if k % 3 == 0 else 0.44) * vel)
                 if double: drum("hat", "h", tk + 1 / 3, 0.34 * vel)
@@ -232,7 +240,14 @@ def groove_a(b, n, crash=True, hat="h", ghosts=True, vel=1.0, double=False, thre
         elif double:
             for q in range(7):
                 if q not in (2, 6): drum("kick", "k", t + q + 1 / 3, 0.58 * vel)
-        if V9CRAFT and i % 2 == 1:
+        if V10CRAFT and i % 2 == 1:
+            # 3+4 contrasting bar: beats 0..3 open ride-bell syncopation; beats 3.5..7 tom-and-china cascade
+            for _q in (0.0, 1.5, 3.0): drum("ride", "rb" if _q == 0 else "rd", t + _q, (0.68 if _q == 0 else 0.50) * vel)
+            for _k in (0.0, 2.25, 5.0): drum("kick", "k", t + _k, (0.92 if _k == 0 else 0.82) * vel)
+            drum("snare", "s", t + 1.0, 0.92 * vel); drum("snare", "s", t + 4.25, 0.94 * vel)
+            drum("toms", "t1", t + 3.5, 0.66 * vel); drum("toms", "t2", t + 5.5, 0.68 * vel); drum("toms", "ft", t + 6.25, 0.74 * vel)
+            if i % 4 == 3: drum("cym", "cch", t + 3.5, 0.82 * vel); drum("toms", "ft2", t + 6.75, 0.76 * vel)
+        elif V9CRAFT and i % 2 == 1:
             for _q in (0.0, 1.5, 3.0, 4.5, 5.5, 6.5): drum("ride", "rb" if _q in (0.0, 3.0, 5.5) else "rd", t + _q, (0.66 if _q == 0 else 0.52) * vel)
             for _k in (0.0, 2.5, 3.5, 5.75): drum("kick", "k", t + _k, (0.92 if _k == 0 else 0.82) * vel)
             for _s in (1.0, 4.5): drum("snare", "s", t + _s, 0.92 * vel)
@@ -269,13 +284,20 @@ def groove_b(b, n, vel=1.0, china=False, pick=False, roll=None, three2=False, pr
         elif roll is not None and i >= roll:
             for q in range(7):
                 for sub in (1 / 3,): drum("kick", "k", t + q + sub, 0.6 * vel)
-        if prog and V9CRAFT and i % 2 == 1:
+        if prog and V10CRAFT and i % 2 == 1:
+            drum("snare", "s", t + 1.5, 0.96 * vel); drum("snare", "s", t + 5.5, 0.96 * vel)
+            for _k in (0.0, 2.75, 4.75): drum("kick", "k", t + _k, (0.94 if _k == 0 else 0.82) * vel)
+            drum("toms", "t1", t + 3.5, 0.68 * vel); drum("toms", "t2", t + 4.0, 0.70 * vel); drum("toms", "ft", t + 6.25, 0.74 * vel)
+            if i % 4 == 3: drum("cym", "cch", t + 3.5, 0.80 * vel)
+        elif prog and V9CRAFT and i % 2 == 1:
             for _s in (1.5, 5.0): drum("snare", "s", t + _s, 0.96 * vel)
             for _k in (0.0, 2.5, 3.5, 6.25): drum("kick", "k", t + _k, (0.94 if _k == 0 else 0.82) * vel)
             drum("toms", "t1", t + 5.5, 0.64 * vel); drum("toms", "t2", t + 6.0, 0.66 * vel); drum("toms", "ft", t + 6.5, 0.70 * vel)
             if i % 4 == 3: drum("cym", "cch", t + 3.0, 0.76 * vel)
         else:
             drum("snare", "s", t + 8 * E8, 0.98 * vel)
+            if prog and V10CRAFT:
+                drum("ride", "rb", t + 3.5, 0.64 * vel); drum("toms", "t2", t + 5.5, 0.66 * vel); drum("toms", "ft", t + 6.5, 0.70 * vel)
 
 
 def groove_c(b, n, vel=1.0, run=False, three2=False):
@@ -294,7 +316,15 @@ def groove_c(b, n, vel=1.0, run=False, three2=False):
         if not three2:
             for e in (0, 2): drum("kick", "k", t + e * E8, (0.92 if e == 0 else 0.8) * vel)
             for e in ((5, 5.5, 6, 6.5) if run else (5, 6.5)): drum("kick", "k", t + e * E8, (0.72 if e == 5 else 0.64) * vel)
-        if V9CRAFT and (i // 2) % 2 == 1:
+        if V10CRAFT and (i // 2) % 2 == 1:
+            if i % 2 == 0:
+                drum("snare", "s", t + 2.5 * E8, 0.94 * vel); drum("kick", "k", t, 0.92 * vel); drum("kick", "k", t + 4 * E8, 0.80 * vel)
+                drum("toms", "t1", t + 5 * E8, 0.66 * vel); drum("toms", "t2", t + 6 * E8, 0.68 * vel)
+            else:
+                drum("snare", "s", t + 5 * E8, 0.94 * vel); drum("kick", "k", t + 1.5 * E8, 0.86 * vel)
+                drum("toms", "ft", t + 3 * E8, 0.70 * vel); drum("toms", "ft2", t + 6 * E8, 0.74 * vel)
+                drum("cym", "cch", t, 0.76 * vel)
+        elif V9CRAFT and (i // 2) % 2 == 1:
             drum("snare", "s", t + 3 * E8, 0.92 * vel); drum("kick", "k", t, 0.90 * vel); drum("kick", "k", t + 4.5 * E8, 0.78 * vel)
             drum("toms", "t1", t + 5 * E8, 0.60 * vel); drum("toms", "ft", t + 6 * E8, 0.66 * vel)
             if i % 4 == 3: drum("cym", "cch", t + 2 * E8, 0.68 * vel)
@@ -353,6 +383,9 @@ def chords(b, bars, vel=0.85, walls=True, chug=True, bass=True, mel=True, choir=
             if mel: note("mel", t, beats * 0.99, TRIAD[name], 0.6 * vel)
             if choir: note("choir", t, beats * 0.99, tr(TRIAD[name], -12), 0.6 * vel)
             if org: org_fifth(t, beats * 0.985, {"C": "C3", "D": "D3", "E": "E3", "G": "G3", "A": "A3"}[name], 0.58 * vel)
+            if prog and V10CRAFT and beats == 7:
+                _up = {"C": ("G4,D5", "D5,G5"), "D": ("A4,E5", "E5,A5"), "E": ("B4,F#5", "F#5,B5")}[name]
+                note("cl", t + 3.5, 3.3, _up[0], 0.56 * vel); note("cr", t + 4.0, 2.8, _up[1], 0.54 * vel)
             e0 = int(round((t - bar(b + i)) / E8)); e1 = e0 + int(beats * 2)
             root = POWER[name].split(",")[0]
             if chug and not three2:
@@ -410,10 +443,10 @@ def compose():
     # ---- FOUR: the riff ---------------------------------------------------------------------------------------
     b = section("four", 12)
     drum("cym", "c", bar(b), 0.8)
-    riff(b, [RIFF_A, RIFF_B], gtrs=("gl",), bass=False, vel=0.72)
-    riff(b + 2, [RIFF_A, RIFF_B] * 2, vel=0.76)
+    riff(b, [RIFF_A, RIFF_4A] if V10CRAFT else [RIFF_A, RIFF_B], gtrs=("gl",), bass=False, vel=0.72)
+    riff(b + 2, [RIFF_A, RIFF_4D, RIFF_4A, RIFF_B] if V10CRAFT else [RIFF_A, RIFF_B] * 2, vel=0.76)
     if V3GROOVE:
-        riff(b + 6, [RIFF_A, RIFF_B], vel=0.82); riff(b + 8, [RIFF_A, RIFF_B] * 2, vel=0.84, gallop=True)
+        riff(b + 6, [RIFF_4A, RIFF_4D] if V10CRAFT else [RIFF_A, RIFF_B], vel=0.82); riff(b + 8, [RIFF_A, RIFF_4A, RIFF_4D, RIFF_B] if V10CRAFT else [RIFF_A, RIFF_B] * 2, vel=0.84, gallop=True)
     else:
         riff(b + 6, [RIFF_A, RIFF_B] * 3, vel=0.82)
     if V4RHYTHM:
@@ -439,7 +472,16 @@ def compose():
         groove_a(b + 6, 6)
     tune("cl", bar(b + 6), PROTO2 * 2, 0.6, gate=0.98)                        # the hook without its G
     tune("cr", bar(b + 6), PROTO2 * 2, 0.5, shift=12, gate=0.98)
-    if V8CRAFT:
+    if V10CRAFT:
+        for _i in range(4, 12):
+            _rt = ("A2", "D3", "A2", "B2")[_i % 4]
+            _wc = ("A2,E3", "D2,A2", "B2,E3", "D2,A2")[_i % 4]
+            org_fifth(bar(b + _i) + 3.0, 3.8, _rt, 0.44 + 0.02 * (_i - 4))
+            note("cl" if _i % 2 == 0 else "cr", bar(b + _i) + 3.5, 3.2, ("A4,E5", "D5,A5", "B4,E5", "D5,A5")[_i % 4], 0.50)
+            if _i % 2 == 1:
+                for _w in ("wl", "wr"): note(_w, bar(b + _i) + 3.5 + RND[_w].gauss(0, 0.004), 3.3, _wc, 0.72)
+        cell12(bar(b + 8), 4, vel=0.52)
+    elif V8CRAFT:
         for _i in range(8, 12): org_fifth(bar(b + _i), BAR * 0.985, "E3", 0.38 + 0.03 * (_i - 8))
         cell12(bar(b + 8), 4, vel=0.46)
     fill(b + 11, long=True)
@@ -458,9 +500,24 @@ def compose():
             for q in (0, 2, 4, 6): drum("ride", "rb" if q == 0 else "rd", t_i + q, 0.44)
             if V9CRAFT and i % 2 == 1:
                 drum("toms", "ft", t_i + 3.5, 0.52); drum("snare", "g", t_i + 5.0, 0.50); drum("hat", "h", t_i + 5.5, 0.44)
-        riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.82, gallop=True)
-        riff(b + 8, [RIFF_G, RIFF_B, RIFF_G, RIFF_G], vel=0.86, gallop=True)
-        groove_a(b + 4, 8, double=True, three2=V3GROOVE)
+        riff(b + 4, [RIFF_A, RIFF_5G, RIFF_5A, RIFF_4D] if V10CRAFT else [RIFF_A, RIFF_B] * 2, vel=0.82, gallop=True)
+        if V10CRAFT:
+            groove_a(b + 4, 4, double=True, three2=V3GROOVE)
+            for _i, (_rt, _ch, _wc) in enumerate((("E3", "E4,B4", "E2,B2"), ("G2", "G4,D5", "G2,D3"), ("A2", "A4,E5", "A2,E3"), ("D3", "D5,A5", "D2,A2"))):
+                org_fifth(bar(b + 4 + _i) + 3.0, 3.8, _rt, 0.46)
+                note("cl" if _i % 2 == 0 else "cr", bar(b + 4 + _i) + 3.5, 3.2, _ch, 0.52)
+                if _i % 2 == 1:
+                    for _w in ("wl", "wr"): note(_w, bar(b + 4 + _i) + 3.5 + RND[_w].gauss(0, 0.004), 3.3, _wc, 0.70)
+            riff(b + 8, [RIFF_5G, RIFF_4D, RIFF_5A, RIFF_G], vel=0.86, gallop=True)
+            groove_a(b + 8, 4, double=True, three2=V3GROOVE)
+            for _i, (_rt, _ch, _wc) in enumerate((("G2", "G4,D5", "G2,D3"), ("D3", "D5,A5", "D2,A2"), ("A2", "A4,E5", "A2,E3"), ("E3", "E5,B5", "E2,B2"))):
+                org_fifth(bar(b + 8 + _i) + 3.0, 3.8, _rt, 0.46)
+                note("cl" if _i % 2 == 0 else "cr", bar(b + 8 + _i) + 3.5, 3.2, _ch, 0.52)
+                if _i % 2 == 0:
+                    for _w in ("wl", "wr"): note(_w, bar(b + 8 + _i) + 3.5 + RND[_w].gauss(0, 0.004), 3.3, _wc, 0.70)
+        else:
+            riff(b + 8, [RIFF_G, RIFF_B, RIFF_G, RIFF_G], vel=0.86, gallop=True)
+            groove_a(b + 4, 8, double=True, three2=V3GROOVE)
     else:
         riff(b, [RIFF_A, RIFF_B] * 2, vel=0.8)
         riff(b + 4, [RIFF_A, RIFF_B] * 2, vel=0.82, gallop=True)
@@ -479,11 +536,14 @@ def compose():
         # bars 45-46: bare 3:2 tom-cell + pure t1-org E3-B3 fifth + stereo cl/cr call -> bars 47-48: heavy gallop slamming into TWELVE!
         drum("cym", "c", bar(b + 8), 0.85)
         for i in (8, 9):
-            note("bass", bar(b + i), BAR * 0.985, "E1", 0.82)
-            org_fifth(bar(b + i), BAR * 0.985, "E3", 0.56)
+            _sr = "D1" if (V10CRAFT and i == 9) else "E1"
+            _so = "D3" if (V10CRAFT and i == 9) else "E3"
+            _sa = ["D4", "A4", "D5", "A5", "D5", "A4", "D4"] if (V10CRAFT and i == 9) else ["E4", "B4", "E5", "B5", "E5", "B4", "E4"]
+            note("bass", bar(b + i), BAR * 0.985, _sr, 0.82)
+            org_fifth(bar(b + i), BAR * 0.985, _so, 0.56)
             for k in range(int(round(7 * 1.5))):
                 tk = bar(b + i) + k * 2 / 3
-                note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.7, ["E4", "B4", "E5", "B5", "E5", "B4", "E4"][k % 7], 0.50 if k % 3 == 0 else 0.38)
+                note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.7, _sa[k % 7], 0.50 if k % 3 == 0 else 0.38)
                 if k % 3 == 0: drum("kick", "k", tk, 0.72)
             drum("ride", "rb", bar(b + i), 0.48)
         cell12(bar(b + 8), 2, vel=0.72)
@@ -495,13 +555,35 @@ def compose():
     fill(b + 11, long=True)
     # ---- TWELVE -----------------------------------------------------------------------------------------------
     b = section("twelve", 12)
-    twelve(b, 14, canon_from=7)
+    twelve(b, 14, canon_from=7, soft_to=5 if V10CRAFT else 0, gr_from=5 if V10CRAFT else 0)
     if STAIR: shepard(b, 14, unit=E8)
-    if V3GROOVE:
+    if V10CRAFT:
+        drum("cym", "c", bar(b), 0.84)
+        cell12(bar(b), 4, vel=0.62)
+        for _i, (_p1, _p2) in enumerate((("E4", "B4"), ("F#4", "C#5"), ("G#4", "D#5"), ("A#4", "F5"))):
+            for _k in range(int(round(7 * 1.5))):
+                _tk = bar(b + _i) + _k * 2 / 3
+                if _k % 3 == 0: drum("kick", "k", _tk, 0.74)
+                drum("ride", "rb" if _k % 3 == 0 else "rd", _tk, 0.48 if _k % 3 == 0 else 0.34)
+            note("cl", bar(b + _i), 2.8, _p1, 0.48); note("cr", bar(b + _i) + 3.5, 2.8, _p2, 0.48)
+        fill(b + 3)
+        groove_c(b + 4, 8, three2=True); fill(b + 5)
+        cell12(bar(b + 6), 6, vel=0.52)
+        for _i in range(6, 12):
+            _rt = ("E3", "F#3", "G#3", "A#3", "C3", "D3")[_i - 6]
+            _mp = ("E3,B3", "F#3,C#4", "G#3,D#4", "A#3,F4", "C4,G4", "D4,A4")[_i - 6]
+            if _i % 2 == 0:
+                org_fifth(bar(b + _i), 3.3, _rt, 0.48)
+                note("mel", bar(b + _i) + 3.5, 3.3, _mp, 0.48)
+            else:
+                note("cl", bar(b + _i), 2.8, _mp, 0.52)
+                org_fifth(bar(b + _i) + 3.5, 3.3, _rt, 0.50)
+                note("cr", bar(b + _i) + 3.5, 3.2, tr(_mp, 12), 0.48)
+    elif V3GROOVE:
         groove_c(b, 12, three2=True)
     else:
         groove_c(b, 12)
-    if V9CRAFT:
+    if V9CRAFT and not V10CRAFT:
         for _i in range(12):
             if _i % 2 == 1:
                 note("cl", bar(b + _i), 1.4, "E5", 0.44); note("cr", bar(b + _i) + 3.0, 1.4, "B5", 0.44); org_fifth(bar(b + _i), BAR * 0.985, "E3", 0.36)
@@ -514,7 +596,11 @@ def compose():
     if V4RHYTHM:
         chs = ["E", "D", "E", "C"] * 2
         for k in range(int(round(8 * 7 * 1.5))):  # 84 strokes across 8 bars of 7/4 = 21-against-14 (3:2) stereo clean arpeggio
-            tk = bar(b) + k * 2 / 3; bi = int((tk - bar(b)) // 7)
+            tk = bar(b) + k * 2 / 3; bi = int((tk - bar(b)) // 7); bo = (tk - bar(b)) % 7
+            if V10CRAFT and ((bi % 2 == 0 and bo >= 3.5) or (bi % 2 == 1 and bo < 3.5)):
+                note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.6, tr(ARP[chs[bi]][k % 7], 12), 0.50 if k % 3 == 0 else 0.38)
+                if k % 3 == 1: drum("toms", "t2", tk, 0.42)
+                continue
             p = tr(ARP[chs[bi]][k % 7], 12) if (V9CRAFT and bi % 2 == 1 and k % 7 in (0, 3)) else ARP[chs[bi]][k % 7]
             note("cl" if k % 2 == 0 else "cr", tk, (2 / 3) * 1.85, p, 0.56 if k % 3 == 0 else 0.44)
             if bi >= 4 and k % 2 == 0: drum("ride", "rd", tk, 0.50 if k % 3 == 0 else 0.40)
@@ -541,13 +627,21 @@ def compose():
         for i, rt in enumerate(("E3", "D3", "E3", "C3")): org_fifth(bar(b + 4 + i), BAR * 0.985, rt, 0.42)
         cell12(bar(b + 4), 4, vel=0.44)
     fill(b + 7)
-    riff(b + 8, [RIFF_A, RIFF_B, RIFF_G, RIFF_G], vel=0.86, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
+    if V10CRAFT:
+        riff(b + 8, [RIFF_A, RIFF_B], gtrs=("gl",), vel=0.80, gallop=True)
+        for _i in (8, 9):
+            drum("kick", "k", bar(b + _i), 0.78); drum("kick", "k", bar(b + _i) + 3.0, 0.70); drum("snare", "s", bar(b + _i) + 4.0, 0.80)
+            for _q in (0, 2, 4, 6): drum("hat", "h", bar(b + _i) + _q, 0.56)
+        fill(b + 9)
+        riff(b + 10, [RIFF_G, RIFF_G], vel=0.88, gallop=True); groove_a(b + 10, 2, double=True, three2=V3GROOVE)
+    else:
+        riff(b + 8, [RIFF_A, RIFF_B, RIFF_G, RIFF_G], vel=0.86, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
     tune("lead", bar(b + 10), [PH_A, PH_C], 0.8)
     fill(b + 11, long=True)
     # ---- chorus 2 ---------------------------------------------------------------------------------------------
     b = section("chorus2", 12)
     if V7CRAFT:
-        chords(b, 4, pick=True, roll=None, three2=V3GROOVE, prog=True)
+        chords(b, 4, walls=not V10CRAFT, pick=True, roll=None, three2=V3GROOVE, prog=True)
         chords(b + 4, 4, pick=True, roll=None, three2=V3GROOVE, org=True, prog=True)
     else:
         chords(b, 8, pick=True, roll=None, three2=V3GROOVE)
@@ -556,8 +650,8 @@ def compose():
     fill(b + 7, long=True)
     riff(b + 8, [RIFF_A, RIFF_B, RIFF_A, RIFF_B], vel=0.88, gallop=True); groove_a(b + 8, 4, double=True, three2=V3GROOVE)
     for i in range(8, 12):
-        note("mel", bar(b + i), BAR * 0.99, "E4,B4", 0.45)
-        if V6CRAFT: org_fifth(bar(b + i), BAR * 0.985, "E3", 0.50)
+        note("mel", bar(b + i), BAR * 0.99, ("C4,E4,G4", "D4,F#4,A4", "D4,G4,B4", "E4,B4")[i - 8] if V10CRAFT else "E4,B4", 0.48 if V10CRAFT else 0.45)
+        if V6CRAFT: org_fifth(bar(b + i), BAR * 0.985, ("C3", "D3", "G2", "E3")[i - 8] if V10CRAFT else "E3", 0.50)
     if V6CRAFT:
         for i, ph in enumerate([[("E5", 1.5), ("B5", 2.5), ("A5", 1), ("G5", 2)], [("F#5", 1.5), ("B5", 2.5), ("A5", 1), ("E5", 2)],
                                 [("G5", 1.5), ("D6", 2.5), ("B5", 1), ("A5", 2)], [("B5", 2), ("E6", 2), ("B5", 1.5), ("E5", 1.0)]]):
@@ -567,30 +661,59 @@ def compose():
     # ---- the middle -------------------------------------------------------------------------------------------
     b = section("middle", 18)
     drum("cym", "c", bar(b), 0.7)
-    for i in range(6):                                                      # ONE again
-        note("bass", bar(b + i), BAR * 0.995, "E1", 0.5)
-        tune("cl", bar(b + i), PROTO1, 0.5, gate=0.98)
-        for e, p, ln in (((8, "B5", 3), (11, "E5", 3)) if i % 2 else ((8, "E5", 3), (11, "B5", 3))): note("cr", bar(b + i) + e * E8, ln * E8 * 0.98, p, 0.45)
-        note("mel", bar(b + i), BAR * 0.995, "E3,B3" if i < 3 else "E3,B3,E4", 0.35 + 0.03 * i)
-        if V9CRAFT and i % 2 == 1:
-            org_fifth(bar(b + i), BAR * 0.985, "E3", 0.34 + 0.04 * i)
-            drum("kick", "k", bar(b + i), 0.56); drum("ride", "rb", bar(b + i) + 3.0, 0.42)
-    cell12(bar(b), 7, vel=0.6)
+    if V10CRAFT:
+        for i in range(6):
+            _br = ("D1", "C2", "G1", "A1", "C2", "D1")[i]
+            _mp = ("D3,A3,D4", "C3,G3,C4", "G3,D4", "A3,E4", "C4,G4", "D4,A4")[i]
+            _or = ("D3", "C3", "G2", "A2", "C3", "D3")[i]
+            note("bass", bar(b + i), 3.4 if i % 2 == 0 else BAR * 0.995, _br, 0.58)
+            if i % 2 == 0:
+                note("choir", bar(b + i), 3.4, _mp, 0.46)
+                note("mel", bar(b + i) + 3.5, 3.4, _mp, 0.46)
+                drum("kick", "k", bar(b + i), 0.62); drum("ride", "rb", bar(b + i) + 2.0, 0.44); drum("snare", "ss", bar(b + i) + 4.5, 0.58)
+            else:
+                org_fifth(bar(b + i), 3.4, _or, 0.48)
+                for e, p, ln in ((8, "C5", 3), (11, "G5", 3)): note("cr", bar(b + i) + e * E8, ln * E8 * 0.98, p, 0.48)
+                drum("toms", "ft", bar(b + i) + 1.0, 0.56); drum("toms", "t2", bar(b + i) + 3.5, 0.56); drum("kick", "k", bar(b + i) + 5.0, 0.62)
+        cell12(bar(b), 3, vel=0.56); cell12(bar(b + 4), 2, vel=0.60)
+    else:
+        for i in range(6):                                                      # ONE again
+            note("bass", bar(b + i), BAR * 0.995, "E1", 0.5)
+            tune("cl", bar(b + i), PROTO1, 0.5, gate=0.98)
+            for e, p, ln in (((8, "B5", 3), (11, "E5", 3)) if i % 2 else ((8, "E5", 3), (11, "B5", 3))): note("cr", bar(b + i) + e * E8, ln * E8 * 0.98, p, 0.45)
+            note("mel", bar(b + i), BAR * 0.995, "E3,B3" if i < 3 else "E3,B3,E4", 0.35 + 0.03 * i)
+            if V9CRAFT and i % 2 == 1:
+                org_fifth(bar(b + i), BAR * 0.985, "E3", 0.34 + 0.04 * i)
+                drum("kick", "k", bar(b + i), 0.56); drum("ride", "rb", bar(b + i) + 3.0, 0.42)
+        cell12(bar(b), 7, vel=0.6)
     # the hook against itself at 3 to 2: 42 beats; the lead's four phrases at one and a half times the length, the bass's six at its own
     tune("lead", bar(b + 6), HOOK, 0.8, scale=1.5, gate=0.98)
     tune("bass", bar(b + 6), HOOK + [PH_A, PH_B], 0.88, shift=-12)
-    cell12(bar(b + 6), 7, vel=0.66)
-    for i in range(6, 12):
-        t = bar(b + i)
-        if V8CRAFT:
-            drum("ride", "rb", t, 0.44)
-            org_fifth(t, BAR * 0.985, ["E3", "D3", "E3", "C3", "E3", "D3"][i - 6], 0.44)
-        else:
-            for e in range(0, 14, 2): drum("ride", "rd", t + e * E8, 0.45)
-        drum("kick", "k", t, 0.66)
-        if V9CRAFT and i % 2 == 1:
-            drum("snare", "ss", t + 3.0, 0.60); drum("kick", "k", t + 4.5, 0.62); drum("toms", "ft", t + 6.0, 0.58)
-        note("mel", t, BAR * 0.995, ["E3,B3,E4", "D3,A3,D4", "E3,B3,E4", "C3,G3,C4", "E3,B3,E4", "D3,A3,D4"][i - 6], 0.42)
+    if V10CRAFT:
+        cell12(bar(b + 6), 2, vel=0.64); cell12(bar(b + 9), 3, vel=0.66)
+        for i in range(6, 12):
+            t = bar(b + i); idx = i - 6
+            _or = ["E3", "D3", "G2", "C3", "A2", "D3"][idx]
+            _mp = ["E3,B3,E4", "D3,A3,D4", "G3,D4", "C3,G3,C4", "A3,E4", "D3,A3,D4"][idx]
+            if idx % 2 == 0:
+                org_fifth(t, 3.4, _or, 0.46); note("mel", t + 3.5, 3.4, _mp, 0.46)
+                drum("kick", "k", t, 0.70); drum("ride", "rb", t + 2.0, 0.46); drum("snare", "ss", t + 4.0, 0.66)
+            else:
+                note("cl", t, 2.8, _mp, 0.50); org_fifth(t + 3.5, 3.4, _or, 0.48)
+                drum("kick", "k", t + 1.5, 0.68); drum("snare", "ss", t + 3.0, 0.66); drum("toms", "ft", t + 5.5, 0.64)
+    else:
+        cell12(bar(b + 6), 7, vel=0.66)
+        for i in range(6, 12):
+            t = bar(b + i)
+            if V8CRAFT:
+                drum("ride", "rb", t, 0.44)
+                org_fifth(t, BAR * 0.985, ["E3", "D3", "E3", "C3", "E3", "D3"][i - 6], 0.44)
+            else:
+                for e in range(0, 14, 2): drum("ride", "rd", t + e * E8, 0.45)
+            drum("kick", "k", t, 0.66)
+            if V9CRAFT and i % 2 == 1:
+                drum("snare", "ss", t + 3.0, 0.60); drum("kick", "k", t + 4.5, 0.62); drum("toms", "ft", t + 6.0, 0.58)
+            note("mel", t, BAR * 0.995, ["E3,B3,E4", "D3,A3,D4", "E3,B3,E4", "C3,G3,C4", "E3,B3,E4", "D3,A3,D4"][i - 6], 0.42)
     chords(b + 12, 6, vel=0.74, walls=True, chug=False, drums=False, org=V6CRAFT)        # the chords rise; the toms at 4 against 3
     cell43(bar(b + 12), 7, vel=0.7, swell=lambda x: 0.7 + 0.3 * x)
     if V4RHYTHM:
@@ -642,7 +765,22 @@ def compose():
     fill(b + 5 if V5ARCH else b + 3); fill(b + 7); fill(b + 11, long=True)
     # ---- chorus 3 ---------------------------------------------------------------------------------------------
     b = section("chorus3", 12)
-    if V9CRAFT:
+    if V10CRAFT:
+        chords(b, 4, vel=0.86, walls=False, chug=False, choir=True, drums=False, onebass=ONEBASS, org=V5ARCH)
+        cell12(bar(b), 4, vel=0.58); drum("cym", "c", bar(b), 0.86)
+        for _i in range(4):
+            _ti = bar(b + _i)
+            if _i % 2 == 1:
+                drum("kick", "k", _ti, 0.82); drum("kick", "k", _ti + 2.5, 0.72); drum("snare", "s", _ti + 1.5, 0.86); drum("snare", "s", _ti + 5.0, 0.86)
+                for _q in (0, 1.5, 3.0, 4.5, 6.0): drum("ride", "rb", _ti + _q, 0.52)
+            else:
+                drum("kick", "k", _ti, 0.82); drum("kick", "k", _ti + 3.0, 0.72); drum("snare", "s", _ti + 4.0, 0.86)
+                for _q in (0, 2, 4, 6): drum("ride", "rb" if _q == 0 else "rd", _ti + _q, 0.50)
+        chords(b + 4, 8, vel=0.9, choir=True, pick=True, roll=4, onebass=ONEBASS, three2=V3GROOVE, org=V5ARCH, prog=True)
+        for _i in range(8, 12):
+            for _k in range(int(round(7 * 1.5))):
+                note("cl" if _k % 2 == 0 else "cr", bar(b + _i) + _k * 2 / 3, (2 / 3) * 1.5, "E5" if _k % 2 == 0 else "B5", 0.36)
+    elif V9CRAFT:
         chords(b, 4, vel=0.86, walls=False, chug=False, choir=True, drums=False, onebass=ONEBASS, org=V5ARCH)
         cell12(bar(b), 4, vel=0.60); drum("cym", "c", bar(b), 0.82)
         for _i in range(4):
@@ -663,13 +801,48 @@ def compose():
     fill(b + 3); fill(b + 7, long=True); fill(b + 11, long=True)
     # ---- TWELVE again -----------------------------------------------------------------------------------------
     b = section("twelve2", 12)
-    twelve(b, 21, canon_from=0, unit=1 / 3)                                 # the riff at 3 to 2: 84 notes are four bars; three times
+    twelve(b, 21, canon_from=0, unit=1 / 3, soft_to=7 if V10CRAFT else 0, gr_from=7 if V10CRAFT else 0, bass_on=not V10CRAFT)                                 # the riff at 3 to 2: 84 notes are four bars; three times
     if STAIR: shepard(b, 21, unit=1 / 3)
-    groove_t(b, 12)
+    if V10CRAFT:
+        drum("cym", "c", bar(b), 0.90); cell12(bar(b), 4, vel=0.58)
+        for _i in range(4):
+            for _k in range(int(round(7 * 1.5))):
+                _tk = bar(b + _i) + _k * 2 / 3
+                if _k % 3 == 0: drum("kick", "k", _tk, 0.76)
+                drum("ride", "rb" if _k % 3 == 0 else "rd", _tk, 0.48 if _k % 3 == 0 else 0.34)
+        groove_t(b + 4, 4, vel=0.90); groove_t(b + 8, 4, vel=1.0)
+        for _i in range(12):
+            _p1, _p2 = (("E4,B4", "B4,F#5"), ("F#4,C#5", "C#5,G#5"), ("G#4,D#5", "D#5,A#5"), ("C5,G5", "D5,A5"))[_i % 4]
+            note("cl", bar(b + _i), 3.0, _p1, 0.42 if _i < 4 else 0.48)
+            note("cr", bar(b + _i) + 3.5, 3.2, _p2, 0.42 if _i < 4 else 0.48)
+        for _i in range(8, 12):
+            for _w in ("wl", "wr"): note(_w, bar(b + _i) + RND[_w].gauss(0, 0.004), BAR * 0.985, "E2,B2,E3", 0.82)
+    else:
+        groove_t(b, 12)
     for k in range(3):                                                      # ONE over TWELVE: the open fifth held above it; the lead calls the fifth
         t = bar(b + 4 * k)
-        note("mel", t, 28 * 0.995, "E3,B3,E4", 0.5 + 0.05 * k); note("choir", t, 28 * 0.995, "E3,B3", 0.5 + 0.05 * k)
-        if V5ARCH: org_fifth(t, 28 * 0.985, "E3", 0.52 + 0.04 * k)
+        if V10CRAFT:
+            _orts = (("E3", "B2", "C3", "D3"), ("E3", "F#3", "G2", "A2"), ("C3", "D3", "G2", "E3"))[k]
+            _mels = (("E3,B3,E4", "B3,F#4", "C4,G4", "D4,A4"), ("E3,B3,E4", "F#3,C#4", "G3,D4", "A3,E4"), ("C4,G4", "D4,A4", "G3,D4,G4", "E3,B3,E4"))[k]
+            _brs = (("E1", "B1", "C2", "D2"), ("E1", "F#1", "G1", "A1"), ("C2", "D2", "G1", "E1"))[k]
+            for _bi in range(4):
+                _bt = bar(b + 4 * k + _bi)
+                note("bass", _bt, 3.4, _brs[_bi], 0.72 if k == 0 else 0.90)
+                note("bass", _bt + 3.5, 3.4, tr(_brs[_bi], 7), 0.66 if k == 0 else 0.84)
+                if k == 0 and _bi == 0:
+                    org_fifth(_bt, 2 * BAR * 0.985, "E3", 0.58)
+                    note("mel", _bt, 3.4, "E3,B3,E4", 0.52); note("choir", _bt + 3.5, 3.4, "E3,B3", 0.52)
+                elif k == 0 and _bi == 1:
+                    note("mel", _bt, 3.4, "B3,F#4", 0.52)
+                elif _bi % 2 == 0:
+                    org_fifth(_bt, 3.4, _orts[_bi], 0.56 + 0.04 * k)
+                    note("choir", _bt + 3.5, 3.4, _mels[_bi], 0.52 + 0.05 * k)
+                else:
+                    note("mel", _bt, 3.4, _mels[_bi], 0.54 + 0.05 * k)
+                    org_fifth(_bt + 3.5, 3.4, _orts[_bi], 0.54 + 0.04 * k)
+        else:
+            note("mel", t, 28 * 0.995, "E3,B3,E4", 0.5 + 0.05 * k); note("choir", t, 28 * 0.995, "E3,B3", 0.5 + 0.05 * k)
+            if V5ARCH: org_fifth(t, 28 * 0.985, "E3", 0.52 + 0.04 * k)
         for h in (0, 2):
             note("lead", bar(b + 4 * k + h), 0.97, "E5", 0.84); note("lead", bar(b + 4 * k + h) + 1, 5.9, "B5", 0.86)
             if V7CRAFT and k == 2:
@@ -702,8 +875,15 @@ SAW = {"about": "chirper-zero: Three to Two's clicks: one saw whose pitch follow
                                       "filters": ["lp cutoff=3500 q=0.6"], "amp": {"a": "0.5ms", "s": 1, "r": "20ms"}}}
 # THE SONG'S LEVEL, in dB by bar (0-indexed), on the master ahead of its limiter: the quiet passages are played quietly.
 # (The records' quiet passages: a sixth of their 3 s windows sit 6 dB or more under their loud level; build 2 had a twentieth.)
-DYN = ([(0, -5.3), (6, -6.3), (9, -5.3), (12, 0), (14, -2), (18, -1), (20, 0), *([(23.9, 0), (24, -8.0 if V9CRAFT else -4.0), (27.4, -8.0 if V9CRAFT else -4.0), (28, 0)] if V5ARCH else []), *([(43.9, 0), (44, -8.8 if V9CRAFT else -4.2), (45.7, -8.8 if V9CRAFT else -4.2), (46, 0)] if V6CRAFT else []), (59.9, 0), (60, -8.8 if V9CRAFT else -5.3), (67, -8.8 if V9CRAFT else -5.3), (68, 0), (83.9, 0), (84, -12.2 if V9CRAFT else -8.3), (90, -9.8 if V9CRAFT else -8.3), (90.01, -9.6 if V9CRAFT else -7.3),
-       (96, -7.8 if V9CRAFT else -6.3), *([(101, -1.5), (102, -8.8 if V9CRAFT else -4.5), (107.4, -8.8 if V9CRAFT else -4.5), (108, 0)] if V5ARCH else [(101, -1.5), (102, 0)]), *([(113.9, 0), (114, -2.4), (117.7, -2.4), (118, 0)] if V9CRAFT else []), (139, 0), (141, -5.3), (144, -9.2 if V6CRAFT else -7.5)] if V3EQ else
+DYN = ([(0, -5.6 if V10CRAFT else -5.3), (6, -6.6 if V10CRAFT else -6.3), (9, -5.6 if V10CRAFT else -5.3), (12, 0), (14, -2), (18, -1), (20, 0),
+        *([(23.9, 0), (24, -8.2 if V10CRAFT else (-8.0 if V9CRAFT else -4.0)), (27.4, -8.2 if V10CRAFT else (-8.0 if V9CRAFT else -4.0)), (28, 0)] if V5ARCH else []),
+        *([(43.9, 0), (44, -9.0 if V10CRAFT else (-8.8 if V9CRAFT else -4.2)), (45.7, -9.0 if V10CRAFT else (-8.8 if V9CRAFT else -4.2)), (46, 0)] if V6CRAFT else []),
+        (59.9, 0), *([(60, -12.6), (63.7, -12.6), (64, -8.4), (67, -8.4), (68, -2.5), (69.7, -2.5), (70, 0), (71.9, 0), (72, -3.4), (75.7, -3.4), (76, 0)] if V10CRAFT else [(60, -8.8 if V9CRAFT else -5.3), (67, -8.8 if V9CRAFT else -5.3), (68, 0)]),
+        (83.9, 0), (84, -14.8 if V10CRAFT else (-12.2 if V9CRAFT else -8.3)), (90, -11.6 if V10CRAFT else (-9.8 if V9CRAFT else -8.3)), (90.01, -10.2 if V10CRAFT else (-9.6 if V9CRAFT else -7.3)),
+        (96, -8.2 if V10CRAFT else (-7.8 if V9CRAFT else -6.3)),
+        *([(101, -1.5), (102, -10.2 if V10CRAFT else (-8.8 if V9CRAFT else -4.5)), (107.4, -10.2 if V10CRAFT else (-8.8 if V9CRAFT else -4.5)), (108, 0)] if V5ARCH else [(101, -1.5), (102, 0)]),
+        *([(113.9, 0), (114, -2.2 if V10CRAFT else -2.4), (117.7, -2.2 if V10CRAFT else -2.4), (118, 0)] if V9CRAFT else []),
+        (139, 0), (141, -5.3), (144, -9.2 if V6CRAFT else -7.5)] if V3EQ else
        [(0, -4), (6, -5), (9, -4), (12, 0), (14, -2), (18, -1), (20, 0), (59.9, 0), (60, -4), (67, -4), (68, 0), (83.9, 0), (84, -7), (90, -7), (90.01, -6),
        (96, -5), (101, -1), (102, 0), (139, 0), (141, -4), (144, -6)])
 # the bass's lane, in dB by bar (0-indexed): the drones are quiet
@@ -732,7 +912,7 @@ def shepard(b, cells, unit=E8):
                 SH_PTS[name].append([f"{round(ti, 5):g}b", db]); SH_PTS[name].append([f"{round(ti + unit * 0.96, 5):g}b", db])
 
 
-def twelve(b, cells, canon_from, unit=E8):
+def twelve(b, cells, canon_from, unit=E8, soft_to=0, gr_from=0, bass_on=True):
     """TWELVE: the cell of twelve notes, `cells` times from bar b; `unit` is a note's length in beats (an eighth; or a third
     of a beat, the riff at 3 to 2). From cell `canon_from` on the right guitar plays one note AHEAD (the same riff a fifth
     higher): with the left's note each pair is a fifth or a fourth."""
@@ -741,14 +921,18 @@ def twelve(b, cells, canon_from, unit=E8):
         for i, p in enumerate(TWELVE):
             low = i % 2 == 0
             v = (0.84 if low else 0.92) * (1.06 if i == 0 else 1.0)
-            if low: note("gl", t + i * unit, unit * 0.9, p, v, pm=PM * 0.75)
+            if c < soft_to:
+                note("gl", t + i * unit, unit * 0.82, p, v * 0.56, pm=0.80)
+            elif low: note("gl", t + i * unit, unit * 0.9, p, v, pm=PM * 0.75)
             else: note("gl", t + i * unit, unit * 0.96, p, v)
             q = TWELVE[(i + 1) % 12] if c >= canon_from else p
             j = RND["gr"].gauss(0, 0.004)
-            if c >= canon_from: note("gr", t + i * unit + j, unit * 0.96, q, 0.88 * (1.06 if i == 0 else 1.0))
-            elif low: note("gr", t + i * unit + j, unit * 0.9, q, v, pm=PM * 0.75)
-            else: note("gr", t + i * unit + j, unit * 0.96, q, v)
-            note("bass", t + i * unit, unit * 0.92, tr(p, -12), 0.9 if i == 0 else 0.82)
+            if c >= gr_from:
+                if c < soft_to: note("gr", t + i * unit + j, unit * 0.82, q, v * 0.54, pm=0.80)
+                elif c >= canon_from: note("gr", t + i * unit + j, unit * 0.96, q, 0.88 * (1.06 if i == 0 else 1.0))
+                elif low: note("gr", t + i * unit + j, unit * 0.9, q, v, pm=PM * 0.75)
+                else: note("gr", t + i * unit + j, unit * 0.96, q, v)
+            if bass_on: note("bass", t + i * unit, unit * 0.92, tr(p, -12), (0.64 if c < soft_to else 0.9) if i == 0 else (0.56 if c < soft_to else 0.82))
 
 
 def groove_t(b, n, vel=1.0):
@@ -757,7 +941,13 @@ def groove_t(b, n, vel=1.0):
     for i in range(n):
         t = bar(b + i)
         if (i * 7) % 28 == 0: drum("cym", "c", t, 0.98 * vel)
-        if V9CRAFT and i % 2 == 1:
+        if V10CRAFT and i % 2 == 1:
+            for q in (0, 1.333, 2.667): drum("ride", "rb" if q in (0, 2.667) else "rd", t + q, 0.64 * vel)
+            for k_ in (0.0, 2.0, 4.667): drum("kick", "k", t + k_, (0.94 if k_ == 0 else 0.82) * vel)
+            drum("snare", "s", t + 1.333, 0.96 * vel); drum("snare", "s", t + 4.333, 0.94 * vel)
+            drum("toms", "t1", t + 3.667, 0.68 * vel); drum("toms", "t2", t + 5.333, 0.70 * vel); drum("toms", "ft", t + 6.0, 0.74 * vel); drum("toms", "ft2", t + 6.667, 0.76 * vel)
+            if i % 4 == 3: drum("cym", "cch", t + 3.667, 0.80 * vel)
+        elif V9CRAFT and i % 2 == 1:
             for q in (0, 1.333, 2.667, 4.0, 5.333): drum("ride", "rb" if q in (0, 2.667, 5.333) else "rd", t + q, 0.60 * vel)
             for k_ in (0.0, 1.667, 4.333): drum("kick", "k", t + k_, (0.92 if k_ == 0 else 0.80) * vel)
             drum("snare", "s", t + 3.0, 0.96 * vel); drum("snare", "s", t + 5.333, 0.86 * vel)
@@ -844,15 +1034,15 @@ def song():
         t("wr", "m8-emg-r" + TS, pan=0.7, out="gtrs", fx=weq),
         t("bass", "ct-bass synth.layers.1.level=-18dB", out="low", fx=[{"type": "eq", "bands": ["highshelf cutoff=300 gain=-3dB"]}], lane="sec",
           auto={"sec": {"points": [[f"{bar(b):g}b", v] for b, v in BASSLANE], "curve": 0}}),
-        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"] + (["peak cutoff=68 q=1.4 gain=-9.0dB" if V8CLR else ("peak cutoff=68 q=1.4 gain=-7.5dB" if V7CLR else "peak cutoff=68 q=1.4 gain=-4dB")] if V3EQ else [])}]),
+        t("kick", KIT, out="drums", fx=[{"type": "eq", "bands": ["peak cutoff=4500 q=0.8 gain=5dB", "peak cutoff=170 q=1.1 gain=-4dB"] + (["peak cutoff=74 q=1.5 gain=-10.6dB" if V10CLR else ("peak cutoff=68 q=1.4 gain=-9.0dB" if V8CLR else ("peak cutoff=68 q=1.4 gain=-7.5dB" if V7CLR else "peak cutoff=68 q=1.4 gain=-4dB"))] if V3EQ else [])}]),
         t("snare", KIT, out="drums", sends={"oh": "-1.5dB", "snr": "-10dB"},
           fx=[{"type": "eq", "bands": ["highshelf cutoff=7000 gain=-2dB", "peak cutoff=2500 q=1.5 gain=-3dB", "peak cutoff=700 q=1.2 gain=-3dB", "peak cutoff=1250 q=2 gain=-3dB"]}]),
-        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]))}]),
+        t("cym", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=6.4dB", "peak cutoff=10800 q=1.0 gain=1.8dB", "highshelf cutoff=13500 gain=-3.9dB"] if V10CLR else (["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"])))}]),
         t("toms", KIT, out="drums", sends={"oh": "-1.5dB"}, fx=[{"type": "eq", "bands": ["lp cutoff=7000 q=0.7"]}]),
-        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]))}]),
-        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]))}]),
-        t("lead", LEADP, fx=([{"type": "eq", "bands": ["peak cutoff=1026 q=2.2 gain=-1.8dB"]}] if V8CLR else None), sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB", "dly": "-14dB"}),
-        t("lead2", LEADP, pan=0.25, fx=([{"type": "eq", "bands": ["peak cutoff=1026 q=2.2 gain=-1.8dB"]}] if V8CLR else None), sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB"}),
+        t("hat", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=6.4dB", "peak cutoff=10800 q=1.0 gain=1.8dB", "highshelf cutoff=13500 gain=-3.9dB"] if V10CLR else (["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"])))}]),
+        t("ride", KIT, out="drums", sends={"oh": "4.5dB"}, fx=[{"type": "eq", "bands": ["peak cutoff=7800 q=0.72 gain=6.4dB", "peak cutoff=10800 q=1.0 gain=1.8dB", "highshelf cutoff=13500 gain=-3.9dB"] if V10CLR else (["peak cutoff=7800 q=0.72 gain=5.8dB", "highshelf cutoff=13500 gain=-5.0dB"] if V8CLR else (["peak cutoff=7200 q=0.75 gain=3.4dB", "highshelf cutoff=13500 gain=-3.0dB"] if V7CLR else (["peak cutoff=8500 q=0.8 gain=2.2dB"] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"])))}]),
+        t("lead", LEADP, fx=([{"type": "eq", "bands": ["peak cutoff=468 q=2.8 gain=-1.6dB", "peak cutoff=750 q=2.5 gain=-1.8dB", "peak cutoff=1026 q=2.2 gain=-3.0dB"] if V10CLR else ["peak cutoff=1026 q=2.2 gain=-1.8dB"]}] if V8CLR else None), sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB", "dly": "-14dB"}),
+        t("lead2", LEADP, pan=0.25, fx=([{"type": "eq", "bands": ["peak cutoff=468 q=2.8 gain=-1.6dB", "peak cutoff=750 q=2.5 gain=-1.8dB", "peak cutoff=1026 q=2.2 gain=-3.0dB"] if V10CLR else ["peak cutoff=1026 q=2.2 gain=-1.8dB"]}] if V8CLR else None), sends={"leadrev" if V5ROOM else "hall": "-9dB" if V5ROOM else "-10dB"}),
         t("cl", "ct-clean" + TS, pan=-0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("cr", "ct-glass" + TS, pan=0.45, sends={"dly": "-9dB", "hall": "-7dB"}),
         t("mel", "mellotron-strings", pan=-0.15, sends={"hall": "-8dB"}),
@@ -878,8 +1068,8 @@ def song():
                   ("v4: TWELVE and TWELVE2 layered with a five-voice endless Shepard staircase (song-local t1-stair, +7/-5 climbing an octave every 12 notes under a fixed Gaussian bell); "
                    "21-against-14 (3:2) cross-pulse extended to verse 2's clean stereo arpeggio, four/five hi-hat, and the middle snare build. " if R >= 4 else "") +
                   ("v5: comb-free room 1.8s reverb on lead/lead2; song-local pure-octave organ t1-org playing exact 3:2 open fifths under solo, chorus 3 and twelve2; bare pentatonic pocket on the album hook's first statement (five bars 1-4) and a 6+6 legato-to-slam solo arch with pure-fifth lead2 harmony on bars 11-12. " if R >= 5 else "") + "Generated by compose/chirpers12/src/chirpers12-t1.py." +
-                  (" v6: album-opener air lift (cym/hat/ride 8.5 kHz +2.2 dB, drums/oh LP 16 kHz, 70 Hz sub trim -> all 38 bands inside +/-4.0 dB); distinct 3:2 post-chorus bridges (seven bare tom-cell + t1-org, chorus2 lead fifths + t1-org) + t1-org pure 3:2 fifths in middle build and comma close." if R >= 6 else "") + (" v7: post-compressor 70 Hz + kick 68 Hz + cym 7.2k/13.5k air + gtrs 290/2200 sculpting pull all 38 bands inside +/-2.8 dB and tighten F8 to 1.52; t1-org 3:2 open fifths + cell12 in verse 2 bars 65-68, t1-org bloom in chorus 2 bars 77-80, and pure-fifth lead2 answer + cell12 on twelve2 final cycle." if R >= 7 else "") + (" v8: sub-2.1 dB four-peak clarity (post-comp low 42/70, kick 68, cym 7.8k/13.5k, gtrs 100/635/1026, drums/lead 1026) pulls all 38 bands inside +/-2.0/2.1 dB on both seeds and F8 to 1.35 (sh0..sh4, wolf/wolf2, t1-org untouched); four bars 21-24 t1-org + cell12, middle bars 91-96 pure 3:2 t1-org fifths under the 3:2 hook canon, and solo bars 105-108 stereo 3:2 cl/cr fifth bloom." if R >= 8 else "") + (" v9: macro dynamic arc (level_range 11.1/11.1 dB across deepened five, seven bridge, verse 2, middle ONE crescendo, and bare solo pillars); displaced 7/4 progressive 2/4-bar phrasing across groove_a, groove_b (chorus 1 untouched), groove_c, groove_t, riff, four, TWELVE, middle, and bare pockets plus exposed cathedral 1-beat pure-fifth canon in chorus 3a lift barvariety 40.0/42.3 -> 61.5/61.3 and center recurrence at 0.477/0.467 while holding all 38 bands <= 2.1/2.2 dB with zero EQ changes." if R >= 9 else "")),
-        "tempo": BPM, "meter": "7/4", "a4": 440.0, "ceiling": "-1dB", "loudness": -10, "seed": 0, "tail": "6s", "length": f"{int(bars * BAR)}b", "event_stable": True,
+                  (" v6: album-opener air lift (cym/hat/ride 8.5 kHz +2.2 dB, drums/oh LP 16 kHz, 70 Hz sub trim -> all 38 bands inside +/-4.0 dB); distinct 3:2 post-chorus bridges (seven bare tom-cell + t1-org, chorus2 lead fifths + t1-org) + t1-org pure 3:2 fifths in middle build and comma close." if R >= 6 else "") + (" v7: post-compressor 70 Hz + kick 68 Hz + cym 7.2k/13.5k air + gtrs 290/2200 sculpting pull all 38 bands inside +/-2.8 dB and tighten F8 to 1.52; t1-org 3:2 open fifths + cell12 in verse 2 bars 65-68, t1-org bloom in chorus 2 bars 77-80, and pure-fifth lead2 answer + cell12 on twelve2 final cycle." if R >= 7 else "") + (" v8: sub-2.1 dB four-peak clarity (post-comp low 42/70, kick 68, cym 7.8k/13.5k, gtrs 100/635/1026, drums/lead 1026) pulls all 38 bands inside +/-2.0/2.1 dB on both seeds and F8 to 1.35 (sh0..sh4, wolf/wolf2, t1-org untouched); four bars 21-24 t1-org + cell12, middle bars 91-96 pure 3:2 t1-org fifths under the 3:2 hook canon, and solo bars 105-108 stereo 3:2 cl/cr fifth bloom." if R >= 8 else "") + (" v9: macro dynamic arc (level_range 11.1/11.1 dB across deepened five, seven bridge, verse 2, middle ONE crescendo, and bare solo pillars); displaced 7/4 progressive 2/4-bar phrasing across groove_a, groove_b (chorus 1 untouched), groove_c, groove_t, riff, four, TWELVE, middle, and bare pockets plus exposed cathedral 1-beat pure-fifth canon in chorus 3a lift barvariety 40.0/42.3 -> 61.5/61.3 and center recurrence at 0.477/0.467 while holding all 38 bands <= 2.1/2.2 dB with zero EQ changes." if R >= 9 else "") + (" v10: half-bar harmonic riffs in FOUR (E/A/D/B) and FIVE (E/G/A/B/D), 3-stage TWELVE and TWELVE2 orchestration with DYN=0 (endless.py intact), modal middle and fifth-cycle bass in TWELVE2, two-tier quiet arch (-12.6/-14.8 dB), and V10CLR sculpting pulling all 38 bands inside +/-1.6/1.5 dB." if R >= 10 else "")),
+        "tempo": BPM, "meter": "7/4", "a4": 440.0, "ceiling": "-1dB", "loudness": -9.76 if V10CRAFT else -10, "seed": 0, "tail": "6s", "length": f"{int(bars * BAR)}b", "event_stable": True,
         "patches": ({**({"t32-saw": SAW} if CLICKS else {}), **({"t1-stair": STAIR_PATCH} if STAIR else {}), **({"t1-org": {"about": "Three to Two's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb.", "extends": "hammond-b3", "synth": {"layers": [{"partials": [[0.5, 0.5], [1, 1], [2, 0.55], [4, 0.25]]}]}, "fx": ["drive drive=0.25", "tremolo rate=6.3hz depth=0.14"]}} if V5ARCH else {})}),
         "buses": {
             "hall": {"fx": ["reverb decay=4.5s mix=1 predelay=30ms low_cut=150"]},
@@ -888,13 +1078,13 @@ def song():
             "drums": {"fx": ["reverb kind=room decay=0.7s mix=0.1 predelay=8ms",
                              {"type": "glue", "threshold": "-24dB", "ratio": 2.5, "attack": "20ms", "release": "140ms", "knee": 6.0, "makeup": 1, "sidechain": 100},
                              "clip ceiling=-13dB",
-                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", *(["peak cutoff=1026 q=2.0 gain=-2.0dB"] if V8CLR else []), "peak cutoff=5500 q=0.9 gain=1dB", *([] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]), "lp cutoff=15000 q=0.8" if V8CLR else ("lp cutoff=16000 q=0.8" if V6AIR else "lp cutoff=14250 q=0.8")]}, *([{"type": "gain", "gain": "-0.20dB" if V7CLR else "-0.45dB"}] if V6AIR else [])]},
+                             {"type": "eq", "bands": ["peak cutoff=400 q=0.8 gain=-6dB", *(["peak cutoff=250 q=2.5 gain=-1.6dB", "peak cutoff=468 q=2.8 gain=-1.6dB", "peak cutoff=750 q=2.5 gain=-2.4dB", "peak cutoff=1026 q=2.0 gain=-3.2dB"] if V10CLR else (["peak cutoff=1026 q=2.0 gain=-2.0dB"] if V8CLR else [])), "peak cutoff=5500 q=0.9 gain=1dB", *([] if V6AIR else ["highshelf cutoff=9000 gain=-2dB"]), "lp cutoff=15000 q=0.8" if V8CLR else ("lp cutoff=16000 q=0.8" if V6AIR else "lp cutoff=14250 q=0.8")]}, *([{"type": "gain", "gain": "-0.20dB" if V7CLR else "-0.45dB"}] if V6AIR else [])]},
             "oh": {"fx": ["reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=15000 spread=0.6" if V6AIR else "reverb kind=room decay=0.7s mix=1 predelay=4ms low_cut=5000 high_cut=12000 spread=0.6", {"type": "eq", "bands": ["lp cutoff=14800 q=0.8" if V8CLR else ("lp cutoff=16000 q=0.8" if V6AIR else "lp cutoff=14250 q=0.8")] }, *([{"type": "gain", "gain": "-0.20dB" if V7CLR else "-0.45dB"}] if V6AIR else [])]},
             "snr": {"fx": [{"type": "eq", "bands": ["peak cutoff=300 q=0.7 gain=-12dB"]}]},
-            "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", *(["peak cutoff=100 q=2.2 gain=1.6dB", "peak cutoff=290 q=1.3 gain=-2.5dB", "peak cutoff=635 q=3.0 gain=1.4dB", "peak cutoff=1026 q=2.2 gain=-2.0dB", "peak cutoff=2200 q=0.85 gain=2.2dB"] if V8CLR else (["peak cutoff=290 q=1.3 gain=-2.5dB", "peak cutoff=2200 q=0.85 gain=2.2dB"] if V7CLR else [])), "highshelf cutoff=2500 gain=-1.5dB"]}] + ([{"type": "gain", "gain": "-0.15dB" if V8CLR else "0.15dB"}] if V7CLR else [])},
+            "gtrs": {"fx": [{"type": "eq", "bands": ["peak cutoff=150 q=0.9 gain=2dB", *(["peak cutoff=100 q=2.2 gain=1.6dB", "peak cutoff=133 q=3.0 gain=-1.4dB", "peak cutoff=250 q=2.5 gain=-1.2dB", "peak cutoff=290 q=1.3 gain=-2.5dB", "peak cutoff=635 q=2.6 gain=2.4dB", "peak cutoff=1026 q=2.4 gain=-2.0dB", "peak cutoff=2200 q=0.85 gain=2.2dB", "peak cutoff=3600 q=1.4 gain=1.4dB"] if V10CLR else (["peak cutoff=100 q=2.2 gain=1.6dB", "peak cutoff=290 q=1.3 gain=-2.5dB", "peak cutoff=635 q=3.0 gain=1.4dB", "peak cutoff=1026 q=2.2 gain=-2.0dB", "peak cutoff=2200 q=0.85 gain=2.2dB"] if V8CLR else (["peak cutoff=290 q=1.3 gain=-2.5dB", "peak cutoff=2200 q=0.85 gain=2.2dB"] if V7CLR else []))), "highshelf cutoff=2500 gain=-1.5dB"]}] + ([{"type": "gain", "gain": "0.25dB" if V10CLR else ("-0.15dB" if V8CLR else "0.15dB")}] if V7CLR else [])},
             "low": {"fx": [{"type": "eq", "bands": ["peak cutoff=41.5 q=1.5 gain=-3.5dB", "peak cutoff=85 q=1 gain=2dB" if V3EQ else "peak cutoff=85 q=1 gain=7.5dB", "peak cutoff=350 q=1 gain=-8dB", "peak cutoff=1500 q=1 gain=4dB"]},
                            {"type": "compressor", "threshold": "-26dB", "ratio": 8.0, "attack": "12ms", "makeup": "2.5dB"}]
-                           + ([{"type": "eq", "bands": [*(["lowshelf cutoff=42 gain=3.8dB"] if V8CLR else []), "peak cutoff=70 q=1.6 gain=-13.4dB" if V8CLR else ("peak cutoff=70 q=1.6 gain=-9.8dB" if V7CLR else ("peak cutoff=70 q=1.6 gain=-6.8dB" if V6AIR else "peak cutoff=70 q=1.6 gain=-5.5dB")), "peak cutoff=145 q=1.0 gain=3.5dB"]}, {"type": "gain", "gain": "4.20dB" if V8CLR else ("3.15dB" if V7CLR else ("2.95dB" if V6AIR else "2.3dB"))}] if V3EQ else [])},
+                           + ([{"type": "eq", "bands": [*(["lowshelf cutoff=42 gain=5.0dB", "peak cutoff=78 q=2.4 gain=-2.4dB", "peak cutoff=133 q=3.0 gain=-1.8dB"] if V10CLR else (["lowshelf cutoff=42 gain=3.8dB"] if V8CLR else [])), "peak cutoff=70 q=1.6 gain=-13.4dB" if V8CLR else ("peak cutoff=70 q=1.6 gain=-9.8dB" if V7CLR else ("peak cutoff=70 q=1.6 gain=-6.8dB" if V6AIR else "peak cutoff=70 q=1.6 gain=-5.5dB")), "peak cutoff=145 q=1.0 gain=3.5dB"]}, {"type": "gain", "gain": "5.15dB" if V10CLR else ("4.20dB" if V8CLR else ("3.15dB" if V7CLR else ("2.95dB" if V6AIR else "2.3dB")))}] if V3EQ else [])},
         },
         "master": {"auto": {"dyn": {"points": [[f"{bar(b):g}b", v] for b, v in DYN], "curve": 0}},
                    "fx": [{"type": "eq", "bands": ["hp cutoff=24"]},
