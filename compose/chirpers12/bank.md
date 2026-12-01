@@ -19,6 +19,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `s4-org` | Seven to Four v4 (track org) | Seven to Four's pure-octave upper organ (chirper-zero): octave partials 1/2/4 (no 0.5 sub-octave), drive + horn tremolo, no chorus pitch split or internal reverb. |
 | `s4-sine` | None ? (track sine) | Seven to Four's sine (chirper-zero): one plain sine a note with nothing after it, so that a chord of them is exactly the harmonics written and its root is not among them |
 | `sf-org` | Seven to Five v4 (track org) | Seven to Five's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb. |
+| `sf-sub` | Seven to Five v13 (track sub) | Seven to Five's pure-sine sub pedal (chirper-zero): plain sine matching sf-tone, exact stack-place tuned, in-mode fundamentals C#1/D1 and A#1. |
 | `sf-tone` | Seven to Five v1 (track tone) | Seven to Five's tone (chirper-zero): one plain sine a note with nothing after it, so that a level written on a note is the level that sounds; the song plays it in every octave under one bell |
 | `t1-org` | Three to Two v5 (track org) | Three to Two's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb. |
 | `t1-stair` | Three to Two v4 (tracks sh0, sh1, sh2, sh3, sh4) | chirper-zero: Three to Two's endless Shepard staircase voice (pure octave partials 1, 2, 4; steady amplitude; no LFO). |
