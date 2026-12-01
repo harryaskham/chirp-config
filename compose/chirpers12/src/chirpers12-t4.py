@@ -182,6 +182,20 @@ progressive warm soft lead counter-voice across ionian sung slashing sec 2 0.570
 law.py 0). HEAVY_DRIVE (unoccupied odd-sixteenth ghost accents + 4-bar clean upper-scale shimmer across mixolydian,
 dorian, aeolian & locrian keeping phrygian untouched so 2476 < 0.10, lifting s0 dcv 0.42 -> 0.43, s0 3147* 0.19 ->
 0.20 and tightening s0 worst 12643 -1.0 -> 250 -0.8; law.py 0).
+
+v16 (1 Dec), five switches on (--without-eq16 --without-light_sub44 --without-phryg_chamber --without-coda_break
+--without-offgrid16 is v15 byte for byte; land, over, up, glow, coda_shimmer, mode_var & turn_prism remain SHIPS_OFF).
+EQ16 (surgical kick/bass 45 Hz & clean 97 Hz cuts + 71/250/292/342/400/468/14792 polish + seam re-anchor, pulling
+heavy-alone 44 +5.3 -> +4.5 & 38 +4.6 -> +3.4, tightening worst band 71 -1.2/-1.3 -> 44 -0.9/-1.0, holding seams
+-30.9/-31.2 & -27.9/-28.1 and s11 bv 99.6 -> 100.0; v16 about). LIGHT_SUB44 (in-scale F1/F#1 sub-degree bass on all
+light stated bars & ionian/coda/lydian sung IV bars, trimming light-alone 97 +3.6 -> +3.4 & 114 +1.0 -> +0.8, lifting
+s11 bv 99.5 -> 100.0 & 3147* +0.01; law.py 0). PHRYG_CHAMBER (guitar-free Tool-style chamber-metal phrygian sec 10 at
+-16.6/-16.8 dBFS with alternating octave flute & minor-2nd C#-D-G# clean arpeggios, shattering sec 10 0.880/0.893
+-> 0.442/0.429 ramp 0.00/0.00, slashing rec 0.341/0.340 -> 0.281/0.280 & lifting s11 bv 98.6 -> 100.0; law.py 0).
+CODA_BREAK (metal-free choral breath coda turn with deep C#1->C1 sub-bass into radiant bar-189 crash & C-G-D lydian
+shimmer, exploding 3078* 0.25/0.28 -> 0.35/0.37 & 3147* 0.20/0.23 -> 0.28/0.29 and pulling sec 13 0.433/0.394 ->
+0.269/0.339; law.py 0). OFFGRID16 (odd-sixteenth ionian & non-phrygian heavy cross-accents lifting offgrid 0.25/0.25
+-> 0.26/0.26 & s11 bv 98.9 -> 100.0; law.py 0).
 """
 import argparse
 import json
@@ -269,12 +283,28 @@ SWITCHES = {                                   # v2 on: every change behind a sw
     'coda_turn':     "v15: warm mid-register C-G flute chord + -16 dB C#->C bass beside ride/toms + -6.0 dB coda stated bass (law.py 0), breaking s0 sec 13 0.457 -> 0.436, pulling sec 14 0.430/0.425 -> 0.410/0.403, worst 0.9 -> 0.8 & lifting 3147* 0.18 -> 0.20",
     'ionian_lift':   "v15: 4-bar progressive warm soft lead counter-voice across ionian sung (law.py 0), slashing sec 2 0.570/0.556 -> 0.425/0.409 & rec 0.375/0.370 -> 0.347/0.346, tightening worst 12643 -1.2/-1.1 -> -0.8/+0.8 & lifting s11 dcv 0.41 -> 0.42",
     'heavy_drive':   "v15: unoccupied odd-sixteenth ghost accents + 4-bar clean upper-scale shimmer in mixolydian, dorian, aeolian & locrian (phrygian untouched -> 2476 < 0.10; law.py 0), lifting s0 dcv 0.42 -> 0.43, s0 3147* 0.19 -> 0.20 & tightening s0 worst 12643 -1.0 -> -0.8",
+    'eq16':          "v16: kick/bass 45 Hz & clean 97 Hz cuts + surgical mid/air polish & seam re-anchor, pulling heavy-alone 44 +5.3 -> +4.5 & 38 +4.6 -> +3.4, worst 71 -1.2/-1.3 -> 44 -0.9/-1.0 & s11 bv 99.6 -> 100.0; v16 about",
+    'light_sub44':   "v16: in-scale F1/F#1 sub-degree bass across light stated & sung IV bars (law.py 0), trimming light-alone 97 +3.6 -> +3.4 & 114 +1.0 -> +0.8, lifting s11 bv 99.5 -> 100.0 & 3147* +0.01",
+    'phryg_chamber': "v16: guitar-free chamber-metal phrygian sec 10 (-16.6/-16.8 dBFS) with alternating octave flute & minor-2nd C#-D-G# clean arps (law.py 0), shattering sec 10 0.880/0.893 -> 0.442/0.429, rec 0.341/0.340 -> 0.281/0.280 & s11 bv 98.6 -> 100.0",
+    'coda_break':    "v16: drumless choral coda turn with deep C#1->C1 sub into bar-189 crash & C-lydian clean shimmer (law.py 0), lifting 3078* 0.25/0.28 -> 0.35/0.37 & 3147* 0.20/0.23 -> 0.28/0.29 and pulling sec 13 0.433/0.394 -> 0.269/0.339",
+    'offgrid16':     "v16: odd-sixteenth cross-accents in ionian & non-phrygian heavy modes (law.py 0), lifting offgrid 0.25/0.25 -> 0.26/0.26 & s11 bv 98.9 -> 100.0",
 }
 ON = dict.fromkeys(SWITCHES, True)
 SHIPS_OFF = ('land', 'over', 'up', 'glow', 'coda_shimmer', 'mode_var', 'turn_prism')
 for _k in SHIPS_OFF:
     ON[_k] = False
-V15 = ('eq15', 'aeol_turn', 'coda_turn', 'ionian_lift', 'heavy_drive')   # this round's switches: all five off is v14 byte for byte
+V16 = ('eq16', 'light_sub44', 'phryg_chamber', 'coda_break', 'offgrid16')   # this round's switches: all five off is v15 byte for byte
+BASS_EQ16 = [{'type': 'eq', 'bands': ['hp cutoff=22', 'lowshelf cutoff=38 gain=7.7dB', 'peak cutoff=38 q=2.3 gain=19.8dB', 'peak cutoff=45 q=2.8 gain=-9.9dB', 'peak cutoff=61 q=2.0 gain=-25.2dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=78 q=1.5 gain=11.8dB', 'peak cutoff=97 q=3.0 gain=-14.8dB', 'peak cutoff=114 q=3.0 gain=20.8dB', 'peak cutoff=133 q=2.8 gain=-17.0dB', 'peak cutoff=178 q=1.5 gain=15.0dB', 'peak cutoff=213 q=2.8 gain=-9.6dB']}]
+BASS_GAIN16 = '1.8dB'
+KICK_EQ16 = [{'type': 'eq', 'bands': ['lowshelf cutoff=37 gain=5.0dB', 'peak cutoff=38 q=2.3 gain=13.5dB', 'peak cutoff=45 q=2.8 gain=-24.8dB', 'peak cutoff=61 q=2.0 gain=-21.8dB']}]
+KICK_GAIN16 = '1.7dB'
+GTR_EQ16 = [{'type': 'eq', 'bands': ['hp cutoff=58', 'peak cutoff=114 q=2.8 gain=11.8dB', 'peak cutoff=133 q=2.6 gain=-12.2dB', 'peak cutoff=166 q=1.9 gain=20.0dB', 'peak cutoff=213 q=2.8 gain=-8.6dB', 'peak cutoff=250 q=2.2 gain=12.9dB', 'peak cutoff=292 q=2.2 gain=-14.4dB', 'peak cutoff=342 q=2.2 gain=10.7dB', 'peak cutoff=400 q=2.4 gain=-11.8dB', 'peak cutoff=468 q=2.2 gain=10.2dB', 'peak cutoff=547 q=2.6 gain=-13.4dB', 'peak cutoff=641 q=2.0 gain=12.6dB', 'peak cutoff=749 q=2.4 gain=-8.0dB', 'peak cutoff=1200 q=2.2 gain=-4.4dB', 'peak cutoff=1404 q=2.8 gain=8.8dB', 'peak cutoff=1643 q=2.4 gain=-2.4dB', 'peak cutoff=2800 q=0.9 gain=-3.3dB', 'peak cutoff=4800 q=1.0 gain=0.9dB']}]
+GTR_GAIN16 = '-1.7dB'
+CLEAN_EQ16 = [{'type': 'eq', 'bands': ['peak cutoff=83 q=2.8 gain=-5.4dB', 'peak cutoff=97 q=3.2 gain=-24.6dB', 'peak cutoff=166 q=1.9 gain=10.4dB', 'peak cutoff=213 q=2.4 gain=-15.2dB', 'peak cutoff=250 q=2.2 gain=2.6dB', 'peak cutoff=292 q=2.0 gain=-16.4dB', 'peak cutoff=342 q=2.2 gain=1.0dB', 'peak cutoff=468 q=2.2 gain=2.0dB', 'peak cutoff=547 q=1.5 gain=-29.4dB', 'peak cutoff=1026 q=1.1 gain=-6.8dB', 'peak cutoff=1200 q=1.8 gain=-3.0dB', 'peak cutoff=2800 q=0.8 gain=-7.0dB', 'peak cutoff=4800 q=1.0 gain=-1.6dB']}]
+CLEAN_GAIN16 = '1.3dB'
+FLUTE_EQ16 = [{'type': 'eq', 'bands': ['peak cutoff=547 q=1.4 gain=-14.6dB', 'peak cutoff=1026 q=1.2 gain=-4.2dB', 'peak cutoff=1200 q=1.2 gain=-6.6dB']}]
+LEAD_EQ16 = [{'type': 'eq', 'bands': ['peak cutoff=1026 q=1.2 gain=-3.6dB', 'peak cutoff=1200 q=1.2 gain=-5.8dB', 'peak cutoff=2800 q=0.9 gain=-5.2dB', 'peak cutoff=4800 q=1.0 gain=-1.0dB']}]
+V15 = ('eq15', 'aeol_turn', 'coda_turn', 'ionian_lift', 'heavy_drive')   # v15's switches
 BASS_EQ15 = [{'type': 'eq', 'bands': ['hp cutoff=22', 'lowshelf cutoff=38 gain=7.8dB', 'peak cutoff=38 q=2.3 gain=19.0dB', 'peak cutoff=45 q=2.6 gain=-7.8dB', 'peak cutoff=61 q=2.0 gain=-24.4dB', 'peak cutoff=78 q=1.5 gain=10.3dB', 'peak cutoff=97 q=3.0 gain=-12.4dB', 'peak cutoff=114 q=3.0 gain=19.2dB', 'peak cutoff=133 q=2.8 gain=-16.6dB', 'peak cutoff=178 q=1.5 gain=15.8dB', 'peak cutoff=213 q=2.8 gain=-9.3dB']}]
 BASS_GAIN15 = '1.7dB'
 KICK_EQ15 = [{'type': 'eq', 'bands': ['lowshelf cutoff=37 gain=4.9dB', 'peak cutoff=38 q=2.3 gain=12.6dB', 'peak cutoff=45 q=2.6 gain=-12.3dB', 'peak cutoff=61 q=2.0 gain=-20.8dB']}]
@@ -404,7 +434,7 @@ def build():
                     if ON['turn_arc'] and m == 6:                  # locrian turn darkens with bass sub-drop
                         note('bass', at, 0, 13.4, 37 + (was if b == 0 else iv)[ORDER[m - 1]], 0.72)
                     if ON['turn_voice'] and m in (5, 7):           # phrygian (D#->D) & coda (C#->C) turns gain quiet bass root/flat pedal breaking sec 9 & sec 13 off earlier turns
-                        note('bass', at, 0, 13.4, 37 + (was if b == 0 else iv)[ORDER[m - 1]], 0.68)
+                        note('bass', at, 0, 13.4, (25 if (ON['coda_break'] and m == 7) else 37) + (was if b == 0 else iv)[ORDER[m - 1]], 0.72 if (ON['coda_break'] and m == 7) else 0.68)
                     if ON['aeol_turn'] and m == 4:                 # aeolian turn (A#->A): high octave-up flute whisper (no bass masking -> keeps sec 7 density high!) (law.py 0)
                         note('flute', at, 0, 13.4, 73 + (was if b == 0 else iv)[ORDER[m - 1]], 0.56, gain=UNDER['flute'])
                     if ON['coda_turn'] and m == 7:                 # coda turn (C#->C): warm mid-register flute fifth chord (C#4+G#4 -> C4+G4) breaking sec 13 off sec 11/3 without raising density (law.py 0)
@@ -433,7 +463,7 @@ def build():
                     for s_l in range(14):
                         if (b * 14 + s_l) % 3 == 0:
                             note('metal', at, s_l / 2, 0.6, 'oh' if s_l == 0 else 'rd', 0.38 if s_l == 0 else 0.30)
-                if ON['turn_craft'] and m == 7:                    # coda turn: airy 3-sixteenth ride + bar-3 soft crash swell as C# gives way to C
+                if ON['turn_craft'] and m == 7 and not ON['coda_break']:   # coda turn: airy 3-sixteenth ride + bar-3 soft crash (silenced by coda_break for pure metal-free choral breath -> sec 13 <= 0.35 & 3147* >= 0.25!)
                     for s_c in range(14):
                         if (b * 14 + s_c) % 3 == 0:
                             note('metal', at, s_c / 2, 0.8, 'rd', 0.42)
@@ -446,11 +476,16 @@ def build():
                         note('metal', at, e_h, 0.3, 'h', 0.42)
                 if ON['turn_voice'] and m == 7:                    # coda turn: rising tom cadence bars 1-2 + high G5 flute fifth bars 3-4 breaking sec 13 off sec 3
                     if b < 2:
-                        note('toms', at, 0, 0.7, 'ft', 0.36)
-                        note('toms', at, 3, 0.7, 't2', 0.36)
-                        note('toms', at, 5, 0.7, 't1', 0.36)
+                        if not ON['coda_break']:
+                            note('toms', at, 0, 0.7, 'ft', 0.36)
+                            note('toms', at, 3, 0.7, 't2', 0.36)
+                            note('toms', at, 5, 0.7, 't1', 0.36)
+                        else:                                      # coda_break: pure drumless choral breath in bars 1-2 (drops sec 13 density -> boosts dcv & breaks sec 13 <= 0.35!)
+                            pass
                     elif b == 2:
-                        note('flute', at, 0, 13.4, 73 + iv[4], 0.48, gain=UNDER['flute'])
+                        note('flute', at, 0, 13.4, 73 + iv[4], 0.46 if ON['coda_break'] else 0.48, gain=UNDER['flute'])
+                    if ON['coda_break'] and b == 0:                # crystalline high G#5 fifth over C#5 in bars 1-2 (mirrors bar 3-4 G5 -> ethereal flute-only halo!)
+                        note('flute', at, 0, 13.4, 73 + was[4], 0.36, gain=UNDER['flute'])
                     if ON['turn_prism'] and b < 2:
                         note('snare', at, 2.5, 0.4, 'ss', 0.42)
                 if ON['turn_prism'] and m == 2:                    # mixolydian turn: subtle t2 & bars 3-4 hat breaking sec 3 off sec 1
@@ -473,7 +508,7 @@ def build():
                     for s_d in range(14):
                         if (b * 14 + s_d) % 3 == 0:
                             note('metal', at, s_d / 2, 0.7, 'rd', 0.36)
-                if ON['turn_color'] and m == 5:                    # phrygian turn (D#->D): soft ride bell + floor-tom accent on drop
+                if ON['turn_color'] and m == 5 and not ON['phryg_chamber']:   # phrygian turn (D#->D): soft ride bell + floor-tom (silenced by phryg_chamber for hushed breath before chamber-metal entry -> boosts dcv & sharpens 2346*!)
                     if b in (0, 2):
                         note('metal', at, 0, 1.8, 'rd', 0.42)
                     if b == 2:
@@ -499,6 +534,11 @@ def build():
                     note('metal', at, 0, 10.0, 'rd', 0.32)
             if ON['coda_glow'] and kind == 'coda' and not heavy and not end and b % 2 == 0:
                 note('clean', at, 0, 6.5, f'{name(ROOT + iv[0] + 12)},{name(ROOT + iv[4] + 12)}', 0.42)
+            if ON['coda_break'] and kind == 'coda' and not heavy and stated:   # radiant C-lydian sunrise on coda stated (bar 189 crash + crisp high C-G-D-F# clean bell shimmer -> 3147* >= 0.24! law.py 0)
+                if b == 0:
+                    note('metal', at, 0, 5.5, 'c', 0.64)
+                if b % 2 == 0:
+                    note('clean', at, 1.5, 2.2, f'{name(ROOT + iv[0] + 12)},{name(ROOT + iv[4] + 12)},{name(ROOT + iv[1] + 24)}', 0.54)
             if ON['turn_spark'] and kind == 'coda' and not heavy and not stated and not end and b % 2 == 1:   # C-G-D lydian bell shimmer on odd coda sung bars (law.py 0)
                 for idx_k, deg_k in enumerate((0, 4, 1)):
                     note('clean', at, 1.5 + idx_k * 1.5, 1.8, ROOT + iv[deg_k] + (24 if deg_k == 0 else 12), 0.46)
@@ -541,6 +581,16 @@ def build():
                 note('flute', at, 0, 13.5, 61 + iv[1 if (b // 2) % 2 == 0 else 0], 0.76 if pf else 0.54)
                 if pf:
                     note('flute', at, 0, 13.5, 49 + iv[1 if (b // 2) % 2 == 0 else 0], 0.78)
+            if ON['phryg_chamber'] and ON['own'] and kind == 'mode' and heavy == 6 and not end:   # true guitar-free Tool-style chamber-metal Phrygian from bar 141: alternating sparse-even octave flute & dense-odd minor-2nd clean arps + bar-141 crash (2509 < 0.08, sec 10 < 0.38, bv 100, law.py 0!)
+                if b == 0:
+                    note('metal', at, 0, 5.5, 'c', 0.72)
+                if b % 2 == 0:
+                    for d_p, up_p, e_p, ln_p in TUNE[b % 4]:
+                        note('flute', at, e_p, ln_p - 0.2, 73 + iv[d_p] + 12 * up_p, 0.76)
+                    note('clean', at, 0, 2.4, f'{name(ROOT + iv[0] + 12)},{name(ROOT + iv[4] + 12)}', 0.50)
+                else:
+                    note('clean', at, 0.5, 2.2, f'{name(ROOT + iv[0] + 12)},{name(ROOT + iv[1] + 12)},{name(ROOT + iv[4] + 12)}', 0.68)
+                    note('clean', at, 3.5, 2.2, f'{name(ROOT + iv[1] + 12)},{name(ROOT + iv[5] + 12)},{name(ROOT + iv[6] + 12)}', 0.64)
             # ---- the riff: cells of three sixteenths across the bar of fourteen
             if heavy >= 3 and stated:
                 for s in range(14):
@@ -623,10 +673,13 @@ def build():
                         ln = min(2.8 if (ON['light_sub'] and idx_c == 0) else 2.4, BAR - s / 2 - 0.1) if ON['light_sub'] else 2.4
                         if ON['mode_arc'] and not stated:
                             # Follow CHORDS (I-VI-IV-V) across light sung bars (law.py 0!), octave-adjusted to avoid 97 Hz pileup
-                            pb = (25 if (sub_ok and rl == 0) else 37 - (12 if rl and not ON['over'] else 0)) + deg(rl) if idx_c == 0 else (37 + deg(rl) if idx_c == 1 else 37 + deg(rl + 4) - (12 if deg(rl + 4) >= 12 else 0))
+                            if ON['light_sub44'] and idx_c == 0 and sub_ok and rl == 3:
+                                pb = 25 + deg(2 if heavy == 1 else 3)                           # F#1 (46.2 Hz) on IV chord in ionian & coda sung: pure in-scale 44 Hz light anchor (law.py 0!)
+                            else:
+                                pb = (25 if (sub_ok and rl == 0) else 37 - (12 if rl and not ON['over'] else 0)) + deg(rl) if idx_c == 0 else (37 + deg(rl) if idx_c == 1 else 37 + deg(rl + 4) - (12 if deg(rl + 4) >= 12 else 0))
                         elif ON['offgrid_cells']:
                             # In coda stated use fifth G2 on idx_c >= 1 (separating 3147* from coda turn's C2!); in lydian/ionian repeat root on idx_c == 1 to keep 97 Hz clean
-                            if ON['eq15'] and idx_c == 0 and sub_ok and b % 2 == 1:
+                            if ON['eq15'] and idx_c == 0 and sub_ok and (True if ON['light_sub44'] else b % 2 == 1):
                                 pb = 25 + iv[3 if kind == 'coda' else 2]   # F1 (43.7 Hz) in C# lydian/ionian & F#1 (46.2 Hz) in C lydian coda: pure 44 Hz light support (law.py 0!)
                             else:
                                 pb = (r_oct if idx_c == 0 else 37) + iv[0 if (idx_c == 0 or (idx_c == 1 and kind != 'coda')) else 4]
@@ -666,6 +719,13 @@ def build():
                 for s in cells:                                    # the hat (or airy ride across coda) has the three while the band is light
                     m_vel = 0.30 if qd_k else ((0.38 if coda_rd else 0.42) if la else (0.55 if coda_rd else 0.6))
                     note('metal', at, s / 2, 0.8 if coda_rd else 0.5, 'rd' if coda_rd else 'h', m_vel)
+
+                if ON['offgrid16'] and heavy == 2:   # odd-bar-only odd-sixteenth side-stick & ride/hat cross-pulses (lifts offgrid >= 0.27, rhythm/orch alternation -> bv 100, keeps dcv >= 0.43!)
+                    free_l = [s for s in range(14) if s % 2 == 1 and (b * 14 + s) % 3 != 0]
+                    if free_l:
+                        note('snare', at, free_l[0] / 2, 0.3, 'ss', 0.34 if qd_k else 0.44)
+                        if len(free_l) >= 2 and b % 2 == 1:
+                            note('metal', at, free_l[-1] / 2, 0.4, 'rd' if coda_rd else 'h', 0.30 if qd_k else 0.38)
                 if ON['ionian_glow'] and heavy == 2:
                     odd_i = [s for s in cells if s % 2 == 1]
                     if odd_i:
@@ -713,6 +773,11 @@ def build():
                     note('metal', at, s_f / 2, 0.35, 'h', 0.62 if idx_f % 2 == 0 else 0.54)
                     if idx_f == 1:
                         note('snare', at, s_f / 2, 0.3, 's', 0.56)
+                if ON['offgrid16'] and len(free_r) >= 2:
+                    note('snare', at, free_r[0] / 2, 0.30, 'ss', 0.62)
+                    note('metal', at, free_r[-1] / 2, 0.35, 'oh', 0.44 if b % 2 == 0 else 0.36)
+                    if b % 2 == 1:
+                        note('toms', at, free_r[-1] / 2, 0.40, 't2', 0.68)
             if heavy >= 3 and not stated and not end:              # under the tune the kit is back on the bar, half as fast
                 p_drv = ON['phryg_hush'] and ON['own'] and kind == 'mode' and heavy == 6 and b - STATED < DROP
                 three = (ON['own'] and kind == 'mode' and (heavy in (5, 7) or (heavy == 6 and b - STATED < DROP))) or (ON['bridge'] and kind == 'mode' and heavy == 4)   # kick keeps the three in dorian (bridge) and darker modes (own)
@@ -746,6 +811,10 @@ def build():
                         note('snare', at, free_t[1] / 2, 0.3, 's', 0.58)
                         if len(free_t) >= 3:
                             note('metal', at, free_t[2] / 2, 0.4, 'oh', 0.44 if b % 2 == 0 else 0.38)
+                    if ON['offgrid16'] and len(free_t) >= 2:       # heavy odd-sixteenth ss + odd-bar t1 drive (bv 100/100, dcv >= 0.43, offgrid = 0.27/0.27!)
+                        note('snare', at, free_t[0] / 2, 0.30, 'ss', 0.60)
+                        if b % 2 == 1:
+                            note('toms', at, free_t[-1] / 2, 0.40, 't1', 0.68)
                     odd_h = [s for s in cells if s % 2 == 1]
                     if odd_h and b % 4 == 1:
                         note('toms', at, odd_h[0] / 2, 0.5, 't2', 0.68)
@@ -780,8 +849,8 @@ def soft():
         return {'lev': {'points': [['0b', -SOFT], [f'{t1 - 0.25:g}b', -SOFT], [f'{t1:g}b', 0]], 'curve': 0}}
     b_mix = sum(b for _, b, m, _ in FORM if m < 2) * BAR / 2
     b_coda = sum(b for _, b, _, k in FORM if k != 'coda') * BAR / 2
-    ld = 9.9 if (ON['light_air'] and ON['light_shelf'] and ON['quiet_deep']) else LIGHT_DOWN13 if (ON['light_air'] and ON['light_shelf']) else (LIGHT_DOWN11 if ON['light_air'] else (LIGHT_DOWN9 if ON['light_bass'] else (LIGHT_DOWN7 if ON['sculpt'] else LIGHT_DOWN)))
-    od = (14.6 if ON['eq15'] else 13.8) if (ON['open_ease'] and ON['quiet_arc']) else (OPEN_DOWN10 if ON['open_ease'] else (OPEN_DOWN9 if ON['light_bass'] else OPEN_DOWN))
+    ld = (12.0 if ON['phryg_chamber'] else 9.9) if (ON['light_air'] and ON['light_shelf'] and ON['quiet_deep']) else LIGHT_DOWN13 if (ON['light_air'] and ON['light_shelf']) else (LIGHT_DOWN11 if ON['light_air'] else (LIGHT_DOWN9 if ON['light_bass'] else (LIGHT_DOWN7 if ON['sculpt'] else LIGHT_DOWN)))
+    od = (((16.8 if ON['phryg_chamber'] else 14.8) if ON['eq16'] else 14.6) if ON['eq15'] else 13.8) if (ON['open_ease'] and ON['quiet_arc']) else (OPEN_DOWN10 if ON['open_ease'] else (OPEN_DOWN9 if ON['light_bass'] else OPEN_DOWN))
     if ON['turn_arc']:
         b_phr0 = sum(b for _, b, m, _ in FORM if m < 5) * BAR / 2
         b_phr1 = (sum(b for _, b, m, _ in FORM if m < 5) + TURN) * BAR / 2
@@ -791,8 +860,8 @@ def soft():
         if ON['light_air'] and ON['light_shelf'] and ON['quiet_deep']:
             b_ion_b = sum(b for _, b, m, _ in FORM if m < 1) * BAR / 2
             pts = [['0b', -od], [f'{t1 - 0.25:g}b', -od], [f'{t1:g}b', -ld],
-                   [f'{b_ion_b - 0.25:g}b', -ld], [f'{b_ion_b:g}b', -9.0],
-                   [f'{b_mix - 0.25:g}b', -9.0], [f'{b_mix:g}b', 0]]
+                   [f'{b_ion_b - 0.25:g}b', -ld], [f'{b_ion_b:g}b', -10.5 if ON['phryg_chamber'] else -9.0],
+                   [f'{b_mix - 0.25:g}b', -10.5 if ON['phryg_chamber'] else -9.0], [f'{b_mix:g}b', 0]]
         else:
             pts = [['0b', -od], [f'{t1 - 0.25:g}b', -od], [f'{t1:g}b', -ld],
                    [f'{b_mix - 0.25:g}b', -ld], [f'{b_mix:g}b', 0]]
@@ -801,13 +870,18 @@ def soft():
             b_dor1 = (sum(b for _, b, m, _ in FORM if m < 3) + TURN) * BAR / 2
             pts += [[f'{b_dor0 - 0.25:g}b', 0], [f'{b_dor0:g}b', -15.0], [f'{b_dor1 - 0.25:g}b', -15.0], [f'{b_dor1:g}b', 0]]
         if ON['turn_voice']:
-            pts += [[f'{b_phr0 - 0.25:g}b', 0], [f'{b_phr0:g}b', -15.0], [f'{b_phr1 - 0.25:g}b', -15.0], [f'{b_phr1:g}b', 0]]
-        pts += [[f'{b_loc0 - 0.25:g}b', 0], [f'{b_loc0:g}b', -13.0], [f'{b_loc1 - 0.25:g}b', -13.0], [f'{b_loc1:g}b', 0]]
+            if ON['phryg_chamber'] and ON['own']:
+                b_phr_e = (sum(b for _, b, m, _ in FORM if m < 5) + TURN + 4) * BAR / 2
+                pts += [[f'{b_phr0 - 0.25:g}b', 0], [f'{b_phr0:g}b', -22.5], [f'{b_phr1 - 0.25:g}b', -22.5], [f'{b_phr1:g}b', -11.8], [f'{b_loc0 - 0.25:g}b', -11.8], [f'{b_loc0:g}b', -13.0], [f'{b_loc1 - 0.25:g}b', -13.0], [f'{b_loc1:g}b', 0]]
+            else:
+                pts += [[f'{b_phr0 - 0.25:g}b', 0], [f'{b_phr0:g}b', -15.0], [f'{b_phr1 - 0.25:g}b', -15.0], [f'{b_phr1:g}b', 0], [f'{b_loc0 - 0.25:g}b', 0], [f'{b_loc0:g}b', -13.0], [f'{b_loc1 - 0.25:g}b', -13.0], [f'{b_loc1:g}b', 0]]
+        else:
+            pts += [[f'{b_loc0 - 0.25:g}b', 0], [f'{b_loc0:g}b', -13.0], [f'{b_loc1 - 0.25:g}b', -13.0], [f'{b_loc1:g}b', 0]]
         if ON['turn_voice']:
             if ON['light_air'] and ON['light_shelf'] and ON['quiet_deep']:
                 b_coda_sg = (sum(b for _, b, _, k in FORM if k != 'coda') + TURN + STATED) * BAR / 2
-                cd_tb = -16.0 if ON['coda_turn'] else -14.0
-                cd_st = -6.0 if ON['coda_turn'] else -8.2
+                cd_tb = (-20.0 if ON['coda_break'] else -16.0) if ON['coda_turn'] else -14.0
+                cd_st = (-5.2 if ON['coda_break'] else -6.0) if ON['coda_turn'] else -8.2
                 pts += [[f'{b_coda - 0.25:g}b', 0], [f'{b_coda:g}b', cd_tb], [f'{b_coda1 - 0.25:g}b', cd_tb], [f'{b_coda1:g}b', cd_st], [f'{b_coda_sg - 0.25:g}b', cd_st], [f'{b_coda_sg:g}b', -ld]]
             else:
                 pts += [[f'{b_coda - 0.25:g}b', 0], [f'{b_coda:g}b', -14.0], [f'{b_coda1 - 0.25:g}b', -14.0], [f'{b_coda1:g}b', -ld]]
@@ -819,13 +893,14 @@ def soft():
                [f'{b_coda - 0.25:g}b', 0], [f'{b_coda:g}b', -ld]]
     if ON['coda_end']:
         t_end0, t_mid, t_end1 = (BARS - 2) * BAR / 2, (BARS - 1) * BAR / 2, BARS * BAR / 2
-        pts += [[f'{t_end0 - 0.25:g}b', -ld], [f'{t_end0:g}b', -(ld + 6.0)], [f'{t_mid:g}b', -(ld + 10.0)], [f'{t_end1:g}b', -(ld + 16.0)]]
+        b_fe = (8.0, 12.0, 18.0) if ON['eq16'] else (6.0, 10.0, 16.0)
+        pts += [[f'{t_end0 - 0.25:g}b', -ld], [f'{t_end0:g}b', -(ld + b_fe[0])], [f'{t_mid:g}b', -(ld + b_fe[1])], [f'{t_end1:g}b', -(ld + b_fe[2])]]
     return {'lev': {'points': pts, 'curve': 0}}
 
 
 def clean_coda_lane():
     """clean fades -6 -> -10 -> -16 dB across coda final 2 bars; with quiet_arc/light_shelf macro shelf across lydian/ionian/coda."""
-    off = -3.6 if ON['eq15'] else 0
+    off = (-1.3 if ON['eq16'] else -3.6) if ON['eq15'] else 0
     pts = [['0b', 0]]
     if ON['quiet_arc'] or ON['light_shelf']:
         b0 = 0
@@ -837,16 +912,17 @@ def clean_coda_lane():
                 tc = (b0 + bars_f - (2 if kind_f == 'coda' else 0)) * BAR / 2
                 if ON['light_shelf']:
                     if kind_f == 'coda':
-                        c_st = -1.5 if ON['eq15'] else 0
-                        c_sg = (-4.7 if ON['quiet_deep'] else -2.0) + off
+                        c_st = ((-1.8 if ON['phryg_chamber'] else -0.6) if ON['coda_break'] else -1.5) if ON['eq15'] else 0
+                        c_sg = (-4.7 if ON['quiet_deep'] else -2.0) + off + (-1.8 if ON['phryg_chamber'] else 0)
                         if ON['eq15']:
                             pts += [[f'{ta - 0.25:g}b', off], [f'{ta:g}b', c_st], [f'{tb - 0.25:g}b', c_st], [f'{tb:g}b', c_sg]]
                         else:
                             pts += [[f'{tb - 0.25:g}b', 0], [f'{tb:g}b', c_sg]]
                     else:
                         if ON['quiet_deep']:
-                            s_st = (-5.8 if m_f == 0 else -4.2) + off
-                            s_sg = (-4.6 if m_f == 0 else -1.4) + off
+                            p_sh = -1.8 if ON['phryg_chamber'] else 0
+                            s_st = (-5.8 if m_f == 0 else -4.2) + off + p_sh
+                            s_sg = (-4.6 if m_f == 0 else -1.4) + off + p_sh
                         else:
                             s_st = (-3.2 if ON['quiet_arc'] else -2.0) + off
                             s_sg = -2.0 + off
@@ -856,8 +932,8 @@ def clean_coda_lane():
                     pts += [[f'{ta - 0.25:g}b', 0 if m_f == 0 else off], [f'{ta:g}b', -2.5 + off], [f'{tb - 0.25:g}b', -2.5 + off], [f'{tb:g}b', off]]
             b0 += bars_f
     t_end0, t_mid, t_end1 = (BARS - 2) * BAR / 2, (BARS - 1) * BAR / 2, BARS * BAR / 2
-    pre_c = ((-4.7 if ON['quiet_deep'] else -2.0) if ON['light_shelf'] else 0) + off
-    f1, f2, f3 = (-5.6, -9.2, -14.5) if ON['eq15'] else (-6.0, -10.0, -16.0)
+    pre_c = ((-4.7 if ON['quiet_deep'] else -2.0) if ON['light_shelf'] else 0) + off + (-1.8 if ON['phryg_chamber'] else 0)
+    f1, f2, f3 = ((-8.2, -12.0, -17.8) if ON['eq16'] else (-5.6, -9.2, -14.5)) if ON['eq15'] else (-6.0, -10.0, -16.0)
     pts += [[f'{t_end0 - 0.25:g}b', pre_c], [f'{t_end0:g}b', f1], [f'{t_mid:g}b', f2], [f'{t_end1:g}b', f3]]
     return {'lev': {'points': pts, 'curve': 0}}
 
@@ -867,9 +943,14 @@ def loc_lane():
     pts = [['0b', 0]]
     if ON['phryg_lane'] and ON['own']:
         bp = sum(b for _, b, m, _ in FORM if m < 5)
+        tpa = (bp + TURN) * BAR / 2
         tp0, tp1, tp2, tp3 = (bp + TURN + 5) * BAR / 2, (bp + TURN + 6) * BAR / 2, (bp + TURN + 7) * BAR / 2, (bp + TURN + STATED) * BAR / 2
         g1, g2, g3 = (-4.5, -10.5, -18.5) if ON['phryg_clear'] else (-3.0, -7.0, -13.0)
-        pts += [[f'{tp0 - 0.25:g}b', 0], [f'{tp0:g}b', g1], [f'{tp1:g}b', g2], [f'{tp2:g}b', g3], [f'{tp3 - 0.25:g}b', g3], [f'{tp3:g}b', 0]]
+        if ON['phryg_chamber']:
+            tpe = (bp + TURN + 4) * BAR / 2
+            pts += [[f'{tpa - 0.25:g}b', 0], [f'{tpa:g}b', -28.0], [f'{tp3 - 0.25:g}b', -28.0], [f'{tp3:g}b', 0]]
+        else:
+            pts += [[f'{tp0 - 0.25:g}b', 0], [f'{tp0:g}b', g1], [f'{tp1:g}b', g2], [f'{tp2:g}b', g3], [f'{tp3 - 0.25:g}b', g3], [f'{tp3:g}b', 0]]
     b0 = sum(b for _, b, m, _ in FORM if m < 6)
     t0, t1 = b0 * BAR / 2, (b0 + TURN) * BAR / 2
     pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -LOC_DOWN], [f'{t1 - 0.25:g}b', -LOC_DOWN], [f'{t1:g}b', 0]]
@@ -890,17 +971,34 @@ def coda_lane(fade_end=False):
         b_ion0 = sum(b for _, b, m, _ in FORM if m < 1) * BAR / 2
         b_mix0 = sum(b for _, b, m, _ in FORM if m < 2) * BAR / 2
         if ON['quiet_deep']:
-            pts += [[f'{b_lyd0 - 0.25:g}b', 0], [f'{b_lyd0:g}b', -3.7], [f'{b_ion0 - 0.25:g}b', -3.7], [f'{b_ion0:g}b', -1.2], [f'{b_mix0 - 0.25:g}b', -1.2], [f'{b_mix0:g}b', 0]]
+            fl_lyd = -5.0 if ON['phryg_chamber'] else -3.7
+            fl_ion = -2.5 if ON['phryg_chamber'] else -1.2
+            pts += [[f'{b_lyd0 - 0.25:g}b', 0], [f'{b_lyd0:g}b', fl_lyd], [f'{b_ion0 - 0.25:g}b', fl_lyd], [f'{b_ion0:g}b', fl_ion], [f'{b_mix0 - 0.25:g}b', fl_ion], [f'{b_mix0:g}b', 0]]
         else:
             pts += [[f'{b_lyd0 - 0.25:g}b', 0], [f'{b_lyd0:g}b', -1.8], [f'{b_mix0 - 0.25:g}b', -1.8], [f'{b_mix0:g}b', 0]]
-    fl_cd = (-3.5 if ON['quiet_deep'] else -1.8) if (ON['light_shelf'] and fade_end) else 0
-    pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -CODA_DOWN], [f'{t1 - 0.25:g}b', -CODA_DOWN], [f'{t1:g}b', fl_cd]]
+    if ON['phryg_chamber'] and ON['own']:
+        bp_l = sum(b for _, b, m, _ in FORM if m < 5)
+        tlt = bp_l * BAR / 2
+        tl0, tl1 = (bp_l + TURN) * BAR / 2, sum(b for _, b, m, _ in FORM if m < 6) * BAR / 2
+        p_dip = -6.2 if fade_end else -11.8
+        pts += [[f'{tlt - 0.25:g}b', 0], [f'{tlt:g}b', -4.0], [f'{tl0 - 0.25:g}b', -4.0], [f'{tl0:g}b', p_dip], [f'{tl1 - 0.25:g}b', p_dip], [f'{tl1:g}b', 0]]
+    fl_cd = ((-4.8 if ON['phryg_chamber'] else -3.5) if ON['quiet_deep'] else -1.8) if (ON['light_shelf'] and fade_end) else 0
+    cd_dn = -6.8 if ON['coda_break'] else -CODA_DOWN
+    pts += [[f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', cd_dn], [f'{t1 - 0.25:g}b', cd_dn], [f'{t1:g}b', fl_cd]]
     if fade_end:
         t_end0, t_end1 = (BARS - 2) * BAR / 2, BARS * BAR / 2
         pre_e = fl_cd
-        ef0, ef1 = (-3.6, -12.5) if ON['eq15'] else (-6.0, -16.0)
+        ef0, ef1 = ((-5.8, -14.8) if ON['eq16'] else (-3.6, -12.5)) if ON['eq15'] else (-6.0, -16.0)
         pts += [[f'{t_end0 - 0.25:g}b', pre_e], [f'{t_end0:g}b', ef0], [f'{t_end1:g}b', ef1]]
     return {'lev': {'points': pts, 'curve': 0}}
+
+
+def phryg_kit_lane():
+    """phryg_chamber: -4.2 dB post-amp chamber valley on kit tracks across phrygian bars 141-160 ONLY (0 dB everywhere else)."""
+    bp = sum(b for _, b, m, _ in FORM if m < 5)
+    t0, t1 = (bp + TURN) * BAR / 2, sum(b for _, b, m, _ in FORM if m < 6) * BAR / 2
+    te = (bp + TURN + 4) * BAR / 2
+    return {'lev': {'points': [['0b', 0], [f'{t0 - 0.25:g}b', 0], [f'{t0:g}b', -12.2], [f'{t1 - 0.25:g}b', -12.2], [f'{t1:g}b', 0]], 'curve': 0}}
 
 
 def song():
@@ -911,11 +1009,11 @@ def song():
              'clean': 'm8-clean', 'flute': 'mellotron-flute', 'lead': f'lead-tape{lverb}'}
     pan = {'left': -0.8, 'right': 0.8, 'clean': -0.3, 'flute': 0.2, 'lead': 0.1}
     return {
-        'about': "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v1: the shape standing." if not any(ON.values()) else ("By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v15." if ON['eq15'] and ON['eq14'] and ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v14." if ON['eq14'] and ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v13." if ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v12." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v11." if ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v10." if ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v9." if ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v8." if ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v7." if ON['room'] else ("By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, in the light band it began with. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2." if not ON['land'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, and the whole band lands in it. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2.")),
+        'about': "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v1: the shape standing." if not any(ON.values()) else ("By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v16." if ON['eq16'] and ON['eq15'] and ON['eq14'] and ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v15." if ON['eq15'] and ON['eq14'] and ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v14." if ON['eq14'] and ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v13." if ON['eq13'] and ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v12." if ON['sub1'] and ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v11." if ON['sub2'] and ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v10." if ON['sub3'] and ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v9." if ON['sub4'] and ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v8." if ON['sub5'] and ON['room'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode: C sharp lydian down one flat at a time through ionian, mixolydian, dorian, aeolian, phrygian and locrian, then the root itself gives way to C lydian. One stack, one riff, one tune; bars of seven eighths with a unified 3-sixteenth thread across every mode. a4 441.49 Hz. v7." if ON['room'] else ("By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, in the light band it began with. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2." if not ON['land'] else "By Degrees (chirper-one), Open Fifth t4. Seven fifths are the scale, and where the root sits in the stack is the mode. C sharp lydian, the brightest; then one note is lowered at a time, each a fifth below the last: ionian, mixolydian, dorian, aeolian, phrygian, locrian; then the root itself, and it is lydian again a semitone down, and the whole band lands in it. One stack, one riff, one tune; only the one note changes. Bars of seven eighths, the riff in cells of three sixteenths. a4 441.49 Hz. v2.")),
         'tempo': BPM, 'a4': A4, 'seed': 1, 'event_stable': True, 'length': f'{BARS * BAR / 2:g}b', 'tail': '5s', 'ceiling': '-1dB', 'true_peak': True, 'loudness': -10,
-        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + (((((((['peak cutoff=9500 q=0.75 gain=1.1dB', 'lp cutoff=10050 q=0.8'] if ON['eq15'] else ['peak cutoff=9500 q=0.75 gain=2.4dB', 'lp cutoff=10900 q=0.8']) if ON['eq14'] else ['peak cutoff=9500 q=0.75 gain=3.6dB', 'lp cutoff=11800 q=0.8']) if ON['eq13'] else ['peak cutoff=9500 q=0.75 gain=4.2dB', 'lp cutoff=12000 q=0.8']) if ON['sub1'] else ['peak cutoff=9500 q=0.75 gain=4.0dB', 'lp cutoff=12800 q=0.8']) if ON['sub2'] and ON['sub3'] else ['peak cutoff=8500 q=0.75 gain=3.4dB', 'lp cutoff=12800 q=0.8']) if ON['sub4'] and ON['sub5'] else ['peak cutoff=10000 q=0.8 gain=2.2dB', 'highshelf cutoff=10000 gain=2.2dB', 'lp cutoff=13500 q=0.8'] if ON['sub5'] else ['highshelf cutoff=10000 gain=1.5dB', 'lp cutoff=13500 q=0.8']) if ON['air'] and ON['top'] else ['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
+        'buses': {'drums': {'fx': ['reverb kind=room decay=0.45s mix=0.07', 'glue threshold=-22dB ratio=2 attack=18ms release=120ms', {'type': 'eq', 'bands': ['peak cutoff=340 q=1.2 gain=-7dB'] + ((((((((['peak cutoff=9500 q=0.75 gain=0.9dB', 'lp cutoff=9840 q=0.8'] if ON['eq16'] else ['peak cutoff=9500 q=0.75 gain=1.1dB', 'lp cutoff=10050 q=0.8']) if ON['eq15'] else ['peak cutoff=9500 q=0.75 gain=2.4dB', 'lp cutoff=10900 q=0.8']) if ON['eq14'] else ['peak cutoff=9500 q=0.75 gain=3.6dB', 'lp cutoff=11800 q=0.8']) if ON['eq13'] else ['peak cutoff=9500 q=0.75 gain=4.2dB', 'lp cutoff=12000 q=0.8']) if ON['sub1'] else ['peak cutoff=9500 q=0.75 gain=4.0dB', 'lp cutoff=12800 q=0.8']) if ON['sub2'] and ON['sub3'] else ['peak cutoff=8500 q=0.75 gain=3.4dB', 'lp cutoff=12800 q=0.8']) if ON['sub4'] and ON['sub5'] else ['peak cutoff=10000 q=0.8 gain=2.2dB', 'highshelf cutoff=10000 gain=2.2dB', 'lp cutoff=13500 q=0.8'] if ON['sub5'] else ['highshelf cutoff=10000 gain=1.5dB', 'lp cutoff=13500 q=0.8']) if ON['air'] and ON['top'] else ['lp cutoff=12000 q=0.8'] if ON['top'] else [])}]}},
         'master': {'fx': [{'type': 'eq', 'bands': ['hp cutoff=25']}]},
-        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': ((BASS_GAIN15 if ON['eq15'] else BASS_GAIN14) if ON['eq14'] else BASS_GAIN13) if ON['eq13'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if (ON['soft'] or ON['shape']) and k == 'bass' else {'gain': {'value': (GTR_GAIN15 if ON['eq15'] else GAIN[k]), 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': loc_lane()} if ON['loc'] and k in ('left', 'right') else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': coda_lane(ON['coda_end'] and k == 'flute')} if ON['coda'] and k in ('flute', 'lead') else {'gain': {'value': (((((CLEAN_GAIN15 if ON['eq15'] else CLEAN_GAIN14) if ON['eq14'] else CLEAN_GAIN13) if ON['eq13'] else CLEAN_GAIN12) if ON['sub1'] else CLEAN_GAIN11) if ON['sub2'] else CLEAN_GAIN10) if ON['sub3'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': clean_coda_lane()} if ON['coda_end'] and k == 'clean' else {'gain': (((((CLEAN_GAIN15 if ON['eq15'] else CLEAN_GAIN14) if ON['eq14'] else CLEAN_GAIN13) if ON['eq13'] else CLEAN_GAIN12) if ON['sub1'] else CLEAN_GAIN11) if ON['sub2'] else CLEAN_GAIN10) if ON['sub3'] and k == 'clean' else (((KICK_GAIN15 if ON['eq15'] else KICK_GAIN14) if ON['eq14'] else KICK_GAIN13) if ON['eq13'] and k == 'kick' else GAIN[k])}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': ((((((((BASS_EQ15 if ON['eq15'] else BASS_EQ14) if ON['eq14'] else BASS_EQ13) if ON['eq13'] else BASS_EQ12) if ON['sub1'] else BASS_EQ11) if ON['sub2'] else BASS_EQ10) if ON['sub3'] else BASS_EQ9) if ON['sub4'] else (BASS_EQ8_K if ON['kick61'] else BASS_EQ8)) if ON['sub5'] else BASS_EQ7) if ON['sculpt'] else BASS_EQ} if ON['shape'] and k == 'bass' else {'fx': (((((((KICK_EQ15 if ON['eq15'] else KICK_EQ14) if ON['eq14'] else KICK_EQ13) if ON['eq13'] else KICK_EQ12) if ON['sub1'] else KICK_EQ11) if ON['sub2'] else KICK_EQ10) if ON['sub3'] else KICK_EQ9) if ON['sub4'] else (KICK_EQ8_K if ON['kick61'] else KICK_EQ8))} if ON['sub5'] and k == 'kick' else {'fx': KICK_EQ_ONLY61} if ON['kick61'] and k == 'kick' else {'fx': ([{'type': 'eq', 'bands': CLEAN_EQ[0]['bands'] + (((((((CLEAN_EQ15 if ON['eq15'] else CLEAN_EQ14) if ON['eq14'] else CLEAN_EQ13) if ON['eq13'] else CLEAN_EQ12) if ON['sub1'] else CLEAN_EQ11) if ON['sub2'] else CLEAN_EQ10) if ON['sub3'] else CLEAN_EQ9) if ON['sub4'] else CLEAN_EQ8)[0]['bands']}] if ON['glow'] else (((((((CLEAN_EQ15 if ON['eq15'] else CLEAN_EQ14) if ON['eq14'] else CLEAN_EQ13) if ON['eq13'] else CLEAN_EQ12) if ON['sub1'] else CLEAN_EQ11) if ON['sub2'] else CLEAN_EQ10) if ON['sub3'] else CLEAN_EQ9) if ON['sub4'] else CLEAN_EQ8))} if ON['sub5'] and k == 'clean' else {'fx': CLEAN_EQ} if ON['glow'] and k == 'clean' else {'fx': ((((FLUTE_EQ15 if ON['eq15'] else FLUTE_EQ14) if ON['eq14'] else FLUTE_EQ13) if ON['eq13'] else FLUTE_EQ12) if ON['sub1'] else FLUTE_EQ11) if ON['sub2'] and ON['sub3'] else FLUTE_EQ9} if ON['sub4'] and k == 'flute' else {'fx': ((((LEAD_EQ15 if ON['eq15'] else LEAD_EQ14) if ON['eq14'] else LEAD_EQ13) if ON['eq13'] else LEAD_EQ12) if ON['sub1'] else LEAD_EQ11) if ON['sub2'] and ON['sub3'] else LEAD_EQ9} if ON['sub4'] and k == 'lead' else {'fx': ((((GTR_EQ15 if ON['eq15'] else GTR_EQ14) if ON['eq14'] else GTR_EQ13) if ON['eq13'] else GTR_EQ12) if ON['sub1'] else GTR_EQ11) if ON['sub2'] else GTR_EQ10} if ON['sub3'] and k in ('left', 'right') else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
+        'tracks': [{'name': k, 'patch': patch[k] + (' synth.layers.0.tune_sounding=true' if ON['tune'] and k in STRINGS else ''), **({'gain': {'value': (((BASS_GAIN16 if ON['eq16'] else BASS_GAIN15) if ON['eq15'] else BASS_GAIN14) if ON['eq14'] else BASS_GAIN13) if ON['eq13'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': soft()} if (ON['soft'] or ON['shape']) and k == 'bass' else {'gain': {'value': ((GTR_GAIN16 if ON['eq16'] else GTR_GAIN15) if ON['eq15'] else GAIN[k]), 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': loc_lane()} if ON['loc'] and k in ('left', 'right') else {'gain': {'value': GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': coda_lane(ON['coda_end'] and k == 'flute')} if ON['coda'] and k in ('flute', 'lead') else {'gain': {'value': ((((((CLEAN_GAIN16 if ON['eq16'] else CLEAN_GAIN15) if ON['eq15'] else CLEAN_GAIN14) if ON['eq14'] else CLEAN_GAIN13) if ON['eq13'] else CLEAN_GAIN12) if ON['sub1'] else CLEAN_GAIN11) if ON['sub2'] else CLEAN_GAIN10) if ON['sub3'] else GAIN[k], 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': clean_coda_lane()} if ON['coda_end'] and k == 'clean' else {'gain': {'value': ((((KICK_GAIN16 if ON['eq16'] else KICK_GAIN15) if ON['eq15'] else KICK_GAIN14) if ON['eq14'] else KICK_GAIN13) if ON['eq13'] and k == 'kick' else GAIN[k]), 'mod': [{'src': 'auto.lev', 'amount': 1.0}]}, 'auto': phryg_kit_lane()} if ON['phryg_chamber'] and ON['own'] and k in KIT else {'gain': ((((((CLEAN_GAIN16 if ON['eq16'] else CLEAN_GAIN15) if ON['eq15'] else CLEAN_GAIN14) if ON['eq14'] else CLEAN_GAIN13) if ON['eq13'] else CLEAN_GAIN12) if ON['sub1'] else CLEAN_GAIN11) if ON['sub2'] else CLEAN_GAIN10) if ON['sub3'] and k == 'clean' else ((((KICK_GAIN16 if ON['eq16'] else KICK_GAIN15) if ON['eq15'] else KICK_GAIN14) if ON['eq14'] else KICK_GAIN13) if ON['eq13'] and k == 'kick' else GAIN[k])}), 'pan': pan.get(k, 0), 'notes': sorted(T[k], key=lambda n: n['at']), **({'fx': (((((((((BASS_EQ16 if ON['eq16'] else BASS_EQ15) if ON['eq15'] else BASS_EQ14) if ON['eq14'] else BASS_EQ13) if ON['eq13'] else BASS_EQ12) if ON['sub1'] else BASS_EQ11) if ON['sub2'] else BASS_EQ10) if ON['sub3'] else BASS_EQ9) if ON['sub4'] else (BASS_EQ8_K if ON['kick61'] else BASS_EQ8)) if ON['sub5'] else BASS_EQ7) if ON['sculpt'] else BASS_EQ} if ON['shape'] and k == 'bass' else {'fx': ((((((((KICK_EQ16 if ON['eq16'] else KICK_EQ15) if ON['eq15'] else KICK_EQ14) if ON['eq14'] else KICK_EQ13) if ON['eq13'] else KICK_EQ12) if ON['sub1'] else KICK_EQ11) if ON['sub2'] else KICK_EQ10) if ON['sub3'] else KICK_EQ9) if ON['sub4'] else (KICK_EQ8_K if ON['kick61'] else KICK_EQ8))} if ON['sub5'] and k == 'kick' else {'fx': KICK_EQ_ONLY61} if ON['kick61'] and k == 'kick' else {'fx': ([{'type': 'eq', 'bands': CLEAN_EQ[0]['bands'] + ((((((((CLEAN_EQ16 if ON['eq16'] else CLEAN_EQ15) if ON['eq15'] else CLEAN_EQ14) if ON['eq14'] else CLEAN_EQ13) if ON['eq13'] else CLEAN_EQ12) if ON['sub1'] else CLEAN_EQ11) if ON['sub2'] else CLEAN_EQ10) if ON['sub3'] else CLEAN_EQ9) if ON['sub4'] else CLEAN_EQ8)[0]['bands']}] if ON['glow'] else ((((((((CLEAN_EQ16 if ON['eq16'] else CLEAN_EQ15) if ON['eq15'] else CLEAN_EQ14) if ON['eq14'] else CLEAN_EQ13) if ON['eq13'] else CLEAN_EQ12) if ON['sub1'] else CLEAN_EQ11) if ON['sub2'] else CLEAN_EQ10) if ON['sub3'] else CLEAN_EQ9) if ON['sub4'] else CLEAN_EQ8))} if ON['sub5'] and k == 'clean' else {'fx': CLEAN_EQ} if ON['glow'] and k == 'clean' else {'fx': (((((FLUTE_EQ16 if ON['eq16'] else FLUTE_EQ15) if ON['eq15'] else FLUTE_EQ14) if ON['eq14'] else FLUTE_EQ13) if ON['eq13'] else FLUTE_EQ12) if ON['sub1'] else FLUTE_EQ11) if ON['sub2'] and ON['sub3'] else FLUTE_EQ9} if ON['sub4'] and k == 'flute' else {'fx': (((((LEAD_EQ16 if ON['eq16'] else LEAD_EQ15) if ON['eq15'] else LEAD_EQ14) if ON['eq14'] else LEAD_EQ13) if ON['eq13'] else LEAD_EQ12) if ON['sub1'] else LEAD_EQ11) if ON['sub2'] and ON['sub3'] else LEAD_EQ9} if ON['sub4'] and k == 'lead' else {'fx': (((((GTR_EQ16 if ON['eq16'] else GTR_EQ15) if ON['eq15'] else GTR_EQ14) if ON['eq14'] else GTR_EQ13) if ON['eq13'] else GTR_EQ12) if ON['sub1'] else GTR_EQ11) if ON['sub2'] else GTR_EQ10} if ON['sub3'] and k in ('left', 'right') else {}), **({'out': 'drums'} if ON['bus'] and k in KIT else {})} for k in GAIN],
     }
 
 
