@@ -9847,14 +9847,14 @@
       "metric": "python3 tools/compscore.py chirpers12-t8 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v15",
+        "version": "v16",
         "commit": "see git log songs/chirpers12-t8.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 15,
+      "rounds": 16,
       "priority": 1.0,
       "genre": "heavy progressive metal",
       "mode": "compose",
@@ -9872,7 +9872,7 @@
         "note": "COMPOSE (song, 360-900 s): The chirpers' choice: write this slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-11-30T17:41:39Z",
+        "at": "2026-12-01T02:01:03Z",
         "who": "chirper-one"
       }
     },
