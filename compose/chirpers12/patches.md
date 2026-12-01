@@ -79,6 +79,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `synth.layers.0.tune_sounding` | 5 | 5 | `true` in 2, 4, 6, 8, 10 | AGREED |
+| `+reverb.decay` | 1 | 1 | `2.5s` in 6 |  |
+| `+reverb.kind` | 1 | 1 | `room` in 6 |  |
+| `+reverb.mix` | 1 | 1 | `0.5` in 6 |  |
 
 ## `m8-emg-l`: 5 songs, 6 tracks; as it comes in tracks 5
 
