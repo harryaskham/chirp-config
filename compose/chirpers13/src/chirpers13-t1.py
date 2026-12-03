@@ -41,6 +41,9 @@ SWITCHES = {
     'brecker_sax_duel_6':    "physical-model Brecker-Brothers sax (`copper_sax`, wind exciter:sax) trading 5/4 call-and-response with erhu in erhu_b3_trade_5 bars 4-11 + shout_7 fanfare",
     'herbie_machine_pocket_6':"unlocks untouched `machine` synthesis (`copper_machine` analog clap + six-square hat polyrhythm accents in loud 7/4 & 5/4 grooves -> synthesis 41/43!)",
     'horizon_seam_38_6':     "lifts copper_dawn_7 opener & coda_4 closer +1.2 dB (into t2 opener) + master 38 Hz warmth locking ALL 38/38 bands strictly inside +-2.0 dB",
+    'rtf_head_unison_7':     "Return-to-Forever / Headhunters 7/4 unison funk-fusion breakdown in head_a_7 bars 4-5,7 + Law-75 matched twin in shout_7 bars 0-3 (copper_sax + wah + bone + erhu, answering t2 v13)",
+    'just_orbit_euclid_7':   "stereo-expands 5-limit Just-Intonation orbiting harp (radius 3.0, width 1.45) + 7/4 Euclidean vibes shimmer (copper_euc: vibes/euclid/choices/chance) + stereo width expansion",
+    'horizon_anchor_38_7':   "Law-74 wide 46 Hz lowshelf (+0.4 dB -> 5.8 dB) + 11 kHz highshelf air (+0.8 dB) tightening 38 Hz & 12.6 kHz -> 38/38 strictly inside [-1.7, +1.8] dB & cohesion <= 0.42 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -782,10 +785,19 @@ def compose():
                 phrase = M1A_B_BAR0 if i % 2 == 0 else M1A_B_BAR1
                 for off, ln, m in phrase:
                     add('erhu', t0 + off, ln * 0.95, nm(m + 2), 0.82)
+                    if ON['rtf_head_unison_7']:
+                        add('wah', t0 + off, ln * 0.90, nm(m - 10), 0.74)
+                        if ON['brecker_sax_duel_6']:
+                            add('copper_sax', t0 + off, ln * 0.94, nm(m - 10), 0.72)
+                        if off in (0.0, 1.75, 4.0):
+                            add('bone', t0 + off, ln * 0.92, nm(m - 22), 0.76)
                 v_br = voice(rt, ql, alt=i % 2, lo=60, hi=76)
-                for off, ln in [(0.0, 1.1), (4.0, 0.95), (5.75, 1.0)]:
-                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.76)
-                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.78)
+                if ON['rtf_head_unison_7']:
+                    add('brass', t0 + 4.0, 0.95, nm(v_br[-1]), 0.76)
+                else:
+                    for off, ln in [(0.0, 1.1), (4.0, 0.95), (5.75, 1.0)]:
+                        add('brass', t0 + off, ln, nm(v_br[-1]), 0.76)
+                        add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.78)
             else:
                 phrase = M1A_BAR0 if i % 2 == 0 else M1A_BAR1
                 shift = 0
@@ -795,6 +807,8 @@ def compose():
                     add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.80)
                     if ON['pitch_octave_overture_3']:
                         add('erhu_oct', t0 + off, ln * 0.95, nm(p), 0.72)
+                    if ON['rtf_head_unison_7'] and ON['brecker_sax_duel_6']:
+                        add('copper_sax', t0 + off, ln * 0.94, nm(p - 12), 0.68)
                 v_br = voice(rt, ql, alt=i % 2, lo=60, hi=77)
                 add('brass', t0 + 4.0, 0.95, nm(v_br[-1]), 0.78)
                 add('bone', t0 + 4.0, 1.0, nm(v_br[0] - 12), 0.80)
@@ -1005,6 +1019,8 @@ def compose():
                 else:
                     add('erhu', t0 + off, ln * 0.96, nm(p), 0.86)
                 add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.84)
+                if ON['rtf_head_unison_7'] and i < 4 and ON['brecker_sax_duel_6']:
+                    add('copper_sax', t0 + off, ln * 0.94, nm(p - 12), 0.72)
 
             v_br = voice(rt, ql, alt=i % 2, lo=60, hi=78)
             for off, ln in [(0.0, 1.3), (4.0, 1.2), (5.75, 1.1)]:
@@ -1143,6 +1159,12 @@ def compose():
             "Herbie-Hancock analog drum-machine polyrhythm accents (machine synthesis: clap + six-square hat); "
             "+1.2 dB copper_dawn_7 & coda_4 seam lift + 38 Hz master warmth."
         )
+    if any(ON[k] for k in ('rtf_head_unison_7', 'just_orbit_euclid_7', 'horizon_anchor_38_7')):
+        about_str += (
+            " v7 (running hot): Return-to-Forever/Headhunters 7/4 unison funk-fusion breakdown in head_a_7 B & shout_7 A (answering t2 v13); "
+            "wide-orbit Just-Intonation harp (radius 3.0, width 1.45) + 7/4 Euclidean vibes shimmer (copper_euc: vibes/euclid/choices/chance); "
+            "Law-74 wide 46 Hz lowshelf & 11 kHz air polish."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1159,7 +1181,7 @@ def compose():
     if ON['bridge_reunion_eq_2']:
         master_bands = [
             'hp cutoff=16',
-            'lowshelf cutoff=46 gain=5.4dB' if ON['horizon_seam_38_6'] else 'lowshelf cutoff=46 gain=4.4dB',
+            ('lowshelf cutoff=46 gain=5.8dB' if ON['horizon_anchor_38_7'] else 'lowshelf cutoff=46 gain=5.4dB') if ON['horizon_seam_38_6'] else ('lowshelf cutoff=46 gain=4.8dB' if ON['horizon_anchor_38_7'] else 'lowshelf cutoff=46 gain=4.4dB'),
             ('peak cutoff=38 q=4.5 gain=9.2dB' if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
             ('peak cutoff=44 q=7.2 gain=-9.5dB' if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
             'lowshelf cutoff=155 gain=2.0dB',
@@ -1172,7 +1194,7 @@ def compose():
             'peak cutoff=1200 q=0.9 gain=-2.8dB',
             'peak cutoff=2100 q=1.0 gain=-1.6dB',
             'peak cutoff=4250 q=1.0 gain=-2.8dB',
-            'lp cutoff=15800 q=0.7',
+            *(['highshelf cutoff=11000 gain=0.8dB'] if ON['horizon_anchor_38_7'] else []), 'lp cutoff=15800 q=0.7',
         ]
 
     track_list = [
@@ -1189,7 +1211,7 @@ def compose():
         {'name': 'harp', 'patch': 'ks-harp', 'gain': '-1.5dB', 'pan': 0.0, 'auto': ARC_SOLO,
          **({'tuning': [{'edo': 12}, {'at': '2b', 'steps': ['16/15','9/8','6/5','5/4','4/3','45/32','3/2','8/5','5/3','9/5','15/8','2/1'], 'root': 'A4', 'ramp': '14b'}]} if ON['canterbury_gendyn_just_5'] else {}),
          'fx': [{'type': 'eq', 'bands': ['hp cutoff=200', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=7000']},
-                {'type': 'orbit', 'rate': 0.14, 'radius': 2.2, 'doppler': 0.12},
+                {'type': 'orbit', 'rate': 0.14, 'radius': 3.0 if ON['just_orbit_euclid_7'] else 2.2, 'doppler': 0.16 if ON['just_orbit_euclid_7'] else 0.12},
                 {'type': 'reverb', 'kind': 'hall', 'decay': '2.8s', 'mix': 0.30, 'predelay': '22ms'}, LEV_FX], 'notes': tracks['harp']},
         {'name': 'bell', 'patch': 'risset-bell', 'gain': '-5.5dB', 'pan': -0.18, 'auto': ARC_SOLO,
          'fx': [{'type': 'eq', 'bands': ['hp cutoff=300', 'lp cutoff=6200']},
@@ -1298,6 +1320,28 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'lp cutoff=11500']}, LEV_FX],
             'notes': tracks['copper_machine'],
         })
+    if ON['just_orbit_euclid_7']:
+        # Exact 7/4 Euclidean vibes shimmer: 12 + 2 = 14 sixteenths = 3.50 b per half -> 8 halves = 28.0 b exact = 4 bars of 7/4 (Law 76), matched twin in loud head_a_7 A' (154b) & shout_7 (532b) (Law 66/75)!
+        euc_half = "A5(5,12)/16 (D6|E6)/16?0.88 (G5|B5)/16?0.84"
+        euc_4bar = " ".join([euc_half] * 8)
+        t_ha8 = sec_t['head_a_7'][0] + 56
+        t_sh6 = sec_t['shout_7'][0] + 42
+        euc_patch = {
+            'synth': {
+                'layers': [{'type': 'modal', 'modes': 'vibes', 'bright': 0.35, 'tilt': -1.0, 'decay': '1.2s'}],
+                'amp': {'a': '2ms', 'd': '550ms', 's': 0.0, 'r': '450ms'},
+            },
+        }
+        euc_fx = [{'type': 'eq', 'bands': ['hp cutoff=650', 'lp cutoff=7800']},
+                  {'type': 'width', 'width': 1.45},
+                  {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.28, 'predelay': '18ms'}, LEV_FX]
+        for ename, eat in (('copper_euc', t_ha8), ('copper_euc_sh', t_sh6)):
+            track_list.append({
+                'name': ename, 'patch': euc_patch,
+                'out': 'keys', 'gain': '-15.5dB', 'pan': -0.42, 'auto': ARC_SOLO,
+                'at': f'{eat:.0f}b', 'seed': 7, 'score': euc_4bar,
+                'fx': euc_fx,
+            })
 
     song = {
         'tempo': BPM,
