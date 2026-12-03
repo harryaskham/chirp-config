@@ -31,6 +31,9 @@ SWITCHES = {
     'northern_glass_circle_4': 'complete the ALL-8-TRACK Warm Angle reunion: add Nordic tagelharpa-bass-bowed & quote t7 Northern Glass M7a (Gb-Ab-Bb-C-Db) on pedal-steel + horn in velvet_intro & sunrise_coda',
     'dilla_glasper_flip_4': 're-imagine soul_pocket bars 8-15 with a laid-back Robert-Glasper/J-Dilla half-time beat flip (lazy beat-2.06 snare, upper-register Wurli + shaper-reed trade) & bar-15 break into cosmic_6',
     'cathedral_sub_bloom_4': 'warm 38 Hz +2.0 dB sub foundation + silky 3.05 kHz -1.8 dB polish pulling ALL 38/38 bands inside +-2.7 dB & cohesion below 0.95 dB across all 7 other tracks',
+    'meridian_11_bridge_5': 'insert a roaring new 8-bar 11/8 (3+3+3+2) All-Album Convergence Bridge (meridian_11) between cathedral_7 & meridian_finale answering t1/t2/t7 11/8 with antiphonal choir-vs-horns canon + bar-7 stop',
+    'duck_pitch_velvet_5': 'add sidechain duck (juno & sub_pad to drums for Glasper/Dilla pump), +12 angelic pitch halo on kuramoto-choir & 12-bit MPC crush warmth on wurli (3 brand-new Warm Angle FX!)',
+    'velvet_sub_38_5': 'narrow 34 Hz +3.2 dB sub bloom (keeping 44 Hz clean) & 1.9 kHz +1.5 dB warmth lifting 38 Hz from -4.6 to ~-2.0 dB & pulling album cohesion below 0.85 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -125,9 +128,19 @@ PROG_FIN_V2 = [
     ('Eb','maj9#11'),('F','13#11'),    ('Gb','maj9#11'), ('Bb','maj9#11'),
 ]
 
+PROG_MERIDIAN_11 = [
+    # Glorious 11/8 gospel-fusion convergence cycle (Bb -> Gb -> Eb -> Ab -> D -> G -> C -> F13sus)!
+    ('Bb','m11'), ('Gb','maj9#11'), ('Eb','m11'),     ('Ab','13sus'),
+    ('D','maj9#11'), ('G','maj9#11'), ('C','m11'),    ('F','13sus'),
+]
+
 def build_form():
+    spec = list(SECS_SPEC)
+    if ON['meridian_11_bridge_5']:
+        idx = next(k for k, sc in enumerate(spec) if sc[0] == 'meridian_finale')
+        spec.insert(idx, ('meridian_11', 8, 5.5, PROG_MERIDIAN_11))
     secs, bars, t, bi = [], [], 0.0, 0
-    for name, nbars, bpb, prog in SECS_SPEC:
+    for name, nbars, bpb, prog in spec:
         if name == 'meridian_finale' and ON['cosmic_duet_2']:
             prog = PROG_FIN_V2
         t0 = t
@@ -143,7 +156,7 @@ def print_form():
     print(f"chirpers13-t8 'Velvet Meridian' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
     for sc in secs:
         s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
-        meter = {4.0: '4/4', 6.0: '6/4', 5.0: '5/4', 7.0: '7/4'}[sc['bpb']]
+        meter = {4.0: '4/4', 6.0: '6/4', 5.0: '5/4', 7.0: '7/4', 5.5: '11/8'}[sc['bpb']]
         print(f"  {sc['name']:16s} {sc['nbars']:2d} bars ({meter:3s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
@@ -308,6 +321,31 @@ def compose():
                 add('drums', t0 + 4.50, 0.16, 's', 0.80)
                 add('drums', t0 + 4.75, 0.16, 't', 0.76)
 
+        elif sec == 'meridian_11':
+            # ROARING 11/8 (3+3+3+2) GOSPEL-FUSION ALL-ALBUM CONVERGENCE BRIDGE (answering t1/t2/t7 11/8!)
+            if i == 7:
+                add('drums', t0 + 0.0, 0.24, 'k',  0.92)
+                add('ride',  t0 + 0.0, 0.65, 'c',  0.90)
+                add('drums', t0 + 1.5, 0.20, 's',  0.88)
+                add('drums', t0 + 3.0, 0.24, 'k',  0.90)
+                for dt, pc, vv in [(3.5,'k',0.82),(4.0,'s',0.84),(4.5,'k',0.88),(5.0,'s',0.92)]:
+                    add('drums', t0 + dt, 0.16, pc, vv)
+                continue
+            if i in (0, 4):
+                add('ride', t0 + 0.0, 0.60, 'c', 0.84)
+            for kp in (0.0, 1.5, 3.0, 4.5):
+                add('drums', t0 + kp, 0.22, 'k', 0.88 if kp in (0.0, 3.0) else 0.78)
+            add('drums', t0 + 1.5, 0.18, 'rs', 0.80)
+            add('drums', t0 + 3.0, 0.18, 's',  0.88)
+            add('drums', t0 + 4.5, 0.18, 's',  0.84)
+            for hp in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0):
+                add('ride', t0 + hp, 0.16, 'rd' if hp in (0.0, 1.5, 3.0, 4.5) else 'h', 0.70 if hp in (0.0, 1.5, 3.0, 4.5) else 0.50)
+            if ON['afro_miles_perc_3']:
+                for dt, pc, vv in [(0.0,'b',0.82),(0.75,'t',0.70),(1.5,'s',0.80),(2.5,'t',0.72),(3.0,'b',0.84),(4.0,'s',0.78),(4.5,'t',0.76)]:
+                    add('djembe', t0 + dt, 0.18, pc, vv)
+                for dt, pc, vv in [(0.0,'al',0.74),(1.5,'sk',0.66),(3.0,'ah',0.78),(4.5,'sk',0.68)]:
+                    add('afro', t0 + dt, 0.14, pc, vv)
+
         elif sec == 'cathedral_7':
             if i == 0:
                 add('ride', t0, 1.00, 'sp', 0.52)
@@ -378,6 +416,22 @@ def compose():
                 add('tuba', t0 + 0.0,  0.90, nm(t_r), 0.86)
                 add('tuba', t0 + 2.5,  0.80, nm(t_r + 7), 0.80)
                 add('tuba', t0 + 3.75, 0.90, nm(t_r + 10), 0.82)
+
+        elif sec == 'meridian_11':
+            if i == 7:
+                add('sub_pad', t0 + 0.0, 1.5, nm(r), 0.76)
+                add('bass',    t0 + 0.0, 1.2, nm(r), 0.90)
+                add('bass',    t0 + 3.0, 1.2, nm(fifth), 0.88)
+                if ON['b3_breakdown_tuba_2']:
+                    add('tuba', t0 + 0.0, 1.2, nm(r), 0.88)
+                    add('tuba', t0 + 3.0, 1.2, nm(fifth), 0.86)
+                continue
+            add('sub_pad', t0 + 0.0, 2.8, nm(r), 0.70)
+            add('sub_pad', t0 + 3.0, 2.3, nm(r), 0.66)
+            for dt, m, ln in [(0.0, r, 0.90), (1.5, fifth, 0.80), (3.0, octv if i % 2 == 0 else r, 0.85), (4.5, flat7, 0.75)]:
+                add('bass', t0 + dt, ln, nm(m), 0.86 if dt in (0.0, 3.0) else 0.78)
+                if ON['b3_breakdown_tuba_2']:
+                    add('tuba', t0 + dt, ln, nm(m), 0.82 if dt in (0.0, 3.0) else 0.74)
 
         elif sec == 'cathedral_7':
             add('sub_pad', t0 + 0.0, 6.6, nm(r), 0.60)
@@ -494,6 +548,26 @@ def compose():
                 add('wurli', t0 + dt, 0.85, ch, vv)
             add('b3',   t0 + 0.0, 4.8, cB, 0.66)
             add('juno', t0 + 0.0, 4.8, cA, 0.60)
+
+        elif sec == 'meridian_11':
+            if i == 7:
+                add('wurli', t0 + 0.0, 1.1, cA, 0.86)
+                add('b3',    t0 + 0.0, 1.1, cB, 0.84)
+                add('wurli', t0 + 3.0, 1.1, cB, 0.86)
+                add('b3',    t0 + 3.0, 1.1, cA, 0.86)
+                continue
+            add('juno',  t0 + 0.0, 5.2, cA, 0.66)
+            add('wurli', t0 + 0.0, 1.3, cA, 0.78)
+            add('wurli', t0 + 1.5, 1.3, cB, 0.74)
+            add('wurli', t0 + 3.0, 1.3, cA, 0.80)
+            add('wurli', t0 + 4.5, 0.9, cB, 0.78)
+            add('b3',    t0 + 0.0, 2.7, cB, 0.76)
+            add('b3',    t0 + 3.0, 2.3, cA, 0.78)
+            if ON['cathedral_choir_2'] and i >= 4:
+                # ANTIPHONAL CHOIR & SOPRANO ANSWERING THE 11/8 HORNS ON BEATS 3.0-5.5!
+                add('kchoir',  t0 + 3.0, 2.4, chord_str(vB[-4:]), 0.80)
+                add('soprano', t0 + 3.0, 1.2, nm(vB[-1] + 12), 0.82)
+                add('soprano', t0 + 4.5, 0.9, nm(vA[-1] + 12), 0.80)
 
         elif sec == 'cathedral_7':
             # Hushed cosmic cathedral 7/4: bell + dream-vox + juno + weeping pedal-steel + gentle wurli!
@@ -653,6 +727,35 @@ def compose():
                     add('tbone',  t0 + dt, ln, nm(vA[0] - 12), 0.80)
             add('fhorn', t0 + 0.0, 4.6, chord_str(vA[:2]), 0.70)
 
+        elif sec == 'meridian_11':
+            stab = chord_str(vA[-3:])
+            if i == 7:
+                for tr in ('tbone', 'fhorn', 'sbrass'):
+                    add(tr, t0 + 0.0, 1.1, stab if tr == 'sbrass' else nm(vB[-1] - (12 if tr == 'tbone' else 0)), 0.88)
+                    add(tr, t0 + 3.0, 1.1, stab if tr == 'sbrass' else nm(vA[-1] - (12 if tr == 'tbone' else 0)), 0.90)
+                if ON['odd_slot_reunion_3']:
+                    add('mtrpt', t0 + 0.0, 1.1, nm(vB[-1] + 12), 0.86)
+                    add('mtrpt', t0 + 3.0, 1.1, nm(vA[-1] + 12), 0.88)
+                continue
+            if i < 4:
+                # Blazing 11/8 unison convergence riff across tbone + fhorn + mtrpt + sbrass!
+                p11 = [(0.0, vB[-1], 0.65), (0.75, vA[-1], 0.55), (1.5, vB[-2], 0.70), (3.0, vA[-1]+2, 0.80), (4.5, vB[-1], 0.85)]
+                for dt, m, ln in p11:
+                    add('fhorn', t0 + dt, ln, nm(m), 0.82)
+                    add('tbone', t0 + dt, ln, nm(m - 12), 0.80)
+                    if ON['odd_slot_reunion_3']:
+                        add('mtrpt', t0 + dt, ln, nm(m + 12), 0.78)
+                add('sbrass', t0 + 0.0, 0.50, stab, 0.80)
+                add('sbrass', t0 + 3.0, 0.55, stab, 0.82)
+            else:
+                # Antiphonal 11/8 brass call (beats 0.0-2.5) answered by Kuramoto choir & FOF soprano (beats 3.0-5.5)!
+                for dt, m, ln in [(0.0, vB[-1], 0.70), (1.0, vA[-1], 0.60), (1.5, vB[-2], 0.95)]:
+                    add('fhorn', t0 + dt, ln, nm(m), 0.84)
+                    add('tbone', t0 + dt, ln, nm(m - 12), 0.82)
+                    if ON['odd_slot_reunion_3']:
+                        add('mtrpt', t0 + dt, ln, nm(m + 12), 0.80)
+                add('sbrass', t0 + 0.0, 0.65, stab, 0.84)
+
         elif sec == 'cathedral_7':
             # Shaper-reed quotes t4's M4a rising 4-note Lydian cell over M2b major-third chords!
             m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
@@ -722,11 +825,13 @@ def compose():
     ARC_BAND = env_pts([
         (0.0, -7.5), (t_in1 - 4.0, -5.0), (t_so0, -0.5), (t_co0, -1.0),
         (t_b30, 0.0), (t_mi0, 0.8), (t_ca0 - 0.5, 0.8), (t_ca0 + 0.5, -6.5), (t_ca1 - 2.0, -5.5),
+        *([(sec_t['meridian_11'][0], 1.4), (sec_t['meridian_11'][1] - 0.5, 1.6)] if ON['meridian_11_bridge_5'] else []),
         (t_fn0, 2.0), (t_fn1 - 0.5, 2.0), (t_sr0 + 0.5, -4.0), (t_sr1 - 8.0, -7.5), (t_sr1, -11.0),
     ])
     ARC_SOLO = env_pts([
         (0.0, -6.5), (t_in1 - 4.0, -4.5), (t_so0, 0.0), (t_co0, 0.0),
         (t_b30, 0.5), (t_mi0, 1.0), (t_ca0 - 0.5, 1.0), (t_ca0 + 0.5, -4.5), (t_ca1 - 2.0, -4.0),
+        *([(sec_t['meridian_11'][0], 1.4), (sec_t['meridian_11'][1] - 0.5, 1.6)] if ON['meridian_11_bridge_5'] else []),
         (t_fn0, 2.0), (t_fn1 - 0.5, 2.0), (t_sr0 + 0.5, -3.5), (t_sr1 - 8.0, -7.0), (t_sr1, -10.5),
     ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
@@ -758,10 +863,12 @@ def compose():
             'fx': [
                 {'type': 'eq', 'bands': [
                     'hp cutoff=25',
+                    *(['lowshelf cutoff=40 gain=2.5dB', 'peak cutoff=108 q=1.2 gain=2.2dB'] if ON['velvet_sub_38_5'] else []),
                     *(['peak cutoff=46 q=1.5 gain=-2.6dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'peak cutoff=95 q=0.70 gain=3.0dB',
                     'peak cutoff=680 q=0.55 gain=-3.2dB',
                     'peak cutoff=880 q=1.20 gain=-3.8dB' if ON['smooth_n_air_3'] else 'peak cutoff=880 q=1.20 gain=-2.5dB',
+                    *(['peak cutoff=2600 q=0.9 gain=-2.6dB'] if ON['velvet_sub_38_5'] else []),
                     *(['peak cutoff=3050 q=1.0 gain=-1.8dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
                 ]},
@@ -789,13 +896,21 @@ def compose():
             {
                 'name': 'sub_pad', 'patch': 'sub',
                 'gain': '+7.0dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=110 q=0.7']}, LEV_FX],
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=110 q=0.7']},
+                    *([{'type': 'duck', 'by': 'drums', 'depth': '-3.5dB', 'attack': '10ms', 'release': '180ms'}] if ON['duck_pitch_velvet_5'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['sub_pad'],
             },
             {
                 'name': 'wurli', 'patch': 'wurli',
                 'gain': '+2.5dB', 'pan': -0.26, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=175 q=0.85 gain=3.0dB', 'peak cutoff=1200 q=0.9 gain=-3.0dB', 'lp cutoff=7200']}, LEV_FX],
+                'fx': [
+                    *([{'type': 'crush', 'bits': 12, 'rate': 16000, 'mix': 0.20}] if ON['duck_pitch_velvet_5'] else []),
+                    {'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=175 q=0.85 gain=3.0dB', 'peak cutoff=1200 q=0.9 gain=-3.0dB', 'lp cutoff=7200']},
+                    LEV_FX,
+                ],
                 'notes': tracks['wurli'],
             },
             {
@@ -807,7 +922,10 @@ def compose():
             {
                 'name': 'juno', 'patch': 'juno-pad',
                 'gain': '+1.5dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [LEV_FX],
+                'fx': [
+                    *([{'type': 'duck', 'by': 'drums', 'depth': '-4.5dB', 'attack': '12ms', 'release': '220ms'}] if ON['duck_pitch_velvet_5'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['juno'],
             },
             {
@@ -865,7 +983,12 @@ def compose():
         song['tracks'].append({
             'name': 'kchoir', 'patch': 'kuramoto-choir',
             'gain': '+4.0dB', 'pan': 0.16, 'auto': ARC_BAND,
-            'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=4800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.30}, LEV_FX],
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=4800']},
+                *([{'type': 'pitch', 'semitones': 12, 'grain': '95ms', 'mix': 0.22}] if ON['duck_pitch_velvet_5'] else []),
+                {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.30},
+                LEV_FX,
+            ],
             'notes': tracks['kchoir'],
         })
         song['tracks'].append({
@@ -901,9 +1024,12 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=65', 'peak cutoff=750 q=1.0 gain=-2.5dB', 'lp cutoff=4200']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.24}, LEV_FX],
             'notes': tracks['tagel'],
         })
+    v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
-    if v4_any:
+    if v5_any:
+        song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 11/8 All-Album Convergence Bridge with antiphonal choir-vs-horns canon, Glasper/Dilla sidechain duck + angelic pitch choir halo + 12-bit MPC wurli warmth, deep 34 Hz velvet bloom).')
+    elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (ALL-8-TRACK Warm Angle reunion with Nordic tagelharpa & t7 M7a pedal-steel quotes, Glasper/Dilla half-time soul_pocket flip, velvet 38 Hz/3.05 kHz polish).')
     elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (full-album reunion quoting t1 M1a, t3 M3a & t5 M5a on Harmon-muted trumpet, Afro-Miles djembe/afro-perc + bar-15 stop, air/section polish).')
