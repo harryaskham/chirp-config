@@ -36,6 +36,9 @@ SWITCHES = {
     'bhairav_reharm_m7a_4': "2-bar Raag Bhairav reharm in shakti_head_7 B (bars 4-7) + t7 M7a quote in sanctuary_6 bars 8-9",
     'himalayan_pvoc_vocoder_4': "adds 3 untouched FX: phase-vocoder `pvoc` blur mist + D-Lydian `vocoder` tanpura + `autolevel` winds_bus",
     'rupak_poly_lock_4':    "crisp 7/4 Rupak & 5/4 Jhaptal polymeter punch (s0 >= 94) + subtle cohesion polish",
+    'shehnai_bansuri_duel_5':"adds untouched `reed` (Shehnai + `shape:tanh`) & `jet` (bamboo Bansuri) Indo-jazz call-and-response across alap/head/jhaptal/jugalbandi/summit/coda",
+    'sargam_thali_vars_5':  "adds untouched `table` (vowel Sargam pad modulated by song-level `vars: silk_breath`) + struck bronze `plate` temple thali downbeats",
+    'rupak_poly96_cohesion_5':"Law 69 Jhaptal 5/4 & Rupak 7/4 accent sharpening (s0 poly >= 96 alongside s11 100.0) + cohesion <= 0.62 dB polish",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -175,6 +178,10 @@ def compose():
         t_names.append('miles_trpt')
     if ON['tanpura_comb_3']:
         t_names.append('tanpura_comb')
+    if ON['shehnai_bansuri_duel_5']:
+        t_names += ['shehnai_reed', 'bansuri_jet']
+    if ON['sargam_thali_vars_5']:
+        t_names += ['sargam_table', 'thali_plate']
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -228,9 +235,9 @@ def compose():
                      (4.0, 'na', 0.78), (4.75, 'gem', 0.82), (5.0, 'dhin', 0.92), (5.75, 're', 0.74),
                      (6.25, 'ke', 0.72), (6.75, 'te', 0.78)]
             for off, p, v in rupak:
-                p_boost = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
-                          1.05 if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else (
-                          0.80 if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 3.75, 5.75, 6.25)) else 1.0))
+                p_boost = (1.24 if ON['rupak_poly96_cohesion_5'] else 1.12) if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                          (1.10 if ON['rupak_poly96_cohesion_5'] else 1.05) if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else (
+                          (0.62 if ON['rupak_poly96_cohesion_5'] else 0.80) if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 3.75, 5.75, 6.25)) else 1.0))
                 add('tabla', t0 + off, 0.20, p, v * loud * p_boost)
 
             if acoustic_a:
@@ -256,7 +263,7 @@ def compose():
                 for q in range(7):
                     accent = (q in (0, 3, 5))
                     p = 'rb' if (accent and hot) else ('oh' if q == 6 else 'rd')
-                    vel_q = (0.88 if (q == 0 and ON['rupak_poly_lock_4']) else (0.84 if q == 0 else (0.78 if (accent and ON['rupak_poly_lock_4']) else (0.76 if accent else (0.34 if ON['rupak_poly_lock_4'] else 0.42))))) if ON['neighbour_echo_poly_2'] else (0.72 if accent else 0.48)
+                    vel_q = ((0.94 if ON['rupak_poly96_cohesion_5'] else 0.88) if (q == 0 and ON['rupak_poly_lock_4']) else (0.84 if q == 0 else ((0.82 if ON['rupak_poly96_cohesion_5'] else 0.78) if (accent and ON['rupak_poly_lock_4']) else (0.76 if accent else ((0.18 if ON['rupak_poly96_cohesion_5'] else 0.34) if ON['rupak_poly_lock_4'] else 0.42))))) if ON['neighbour_echo_poly_2'] else (0.72 if accent else 0.48)
                     add('brush', t0 + q, 0.24, p, vel_q * loud)
                     if (not ON['neighbour_echo_poly_2']) or accent:
                         if (not ON['rupak_poly_lock_4']) or (q == 0):
@@ -291,21 +298,21 @@ def compose():
                 for off, p, v in [(0.0, 'dhin', 0.88), (0.75, 'ke', 0.72), (1.0, 'na', 0.78),
                                   (1.75, 'ge', 0.78), (2.0, 'dhin', 0.90), (2.75, 'te', 0.74),
                                   (3.0, 'dhin', 0.84), (3.75, 're', 0.74), (4.25, 'na', 0.74), (4.75, 'te', 0.78)]:
-                    p_b = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
-                          1.05 if (ON['neighbour_echo_poly_2'] and off == 2.0) else (
-                          0.82 if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 2.75, 3.75)) else 1.0))
+                    p_b = (1.20 if ON['rupak_poly96_cohesion_5'] else 1.12) if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                          (1.12 if ON['rupak_poly96_cohesion_5'] else 1.05) if (ON['neighbour_echo_poly_2'] and off == 2.0) else (
+                          (0.72 if ON['rupak_poly96_cohesion_5'] else 0.82) if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 2.75, 3.75)) else 1.0))
                     add('tabla', t0 + off, 0.18, p, v * p_b)
-                add('brush', t0 + 0.0, 0.24, 'k', 0.94 if ON['rupak_poly_lock_4'] else 0.88)
-                add('brush', t0 + 1.75, 0.22, 'k', 0.56 if ON['rupak_poly_lock_4'] else 0.72)
-                add('brush', t0 + 2.0, 0.24, 'k', 0.90 if ON['rupak_poly_lock_4'] else 0.86)
-                add('brush', t0 + 3.75, 0.22, 'k', 0.56 if ON['rupak_poly_lock_4'] else 0.72)
+                add('brush', t0 + 0.0, 0.24, 'k', 0.96 if ON['rupak_poly96_cohesion_5'] else (0.94 if ON['rupak_poly_lock_4'] else 0.88))
+                add('brush', t0 + 1.75, 0.22, 'k', 0.50 if ON['rupak_poly96_cohesion_5'] else (0.56 if ON['rupak_poly_lock_4'] else 0.72))
+                add('brush', t0 + 2.0, 0.24, 'k', 0.94 if ON['rupak_poly96_cohesion_5'] else (0.90 if ON['rupak_poly_lock_4'] else 0.86))
+                add('brush', t0 + 3.75, 0.22, 'k', 0.50 if ON['rupak_poly96_cohesion_5'] else (0.56 if ON['rupak_poly_lock_4'] else 0.72))
                 add('brush', t0 + 1.0, 0.22, 'sl', 0.78)
                 add('brush', t0 + 3.0, 0.22, 'sl', 0.80)
                 add('brush', t0 + 4.25, 0.18, 's', 0.56)
                 for q in range(5):
                     accent = (q in (0, 2))
                     p = 'rb' if (i >= 8 and accent) else ('oh' if q == 4 else 'rd')
-                    vel_q = (0.84 if q == 0 else (0.76 if accent else 0.40)) if ON['neighbour_echo_poly_2'] else (0.70 if accent else 0.46)
+                    vel_q = ((0.92 if ON['rupak_poly96_cohesion_5'] else 0.84) if q == 0 else ((0.82 if ON['rupak_poly96_cohesion_5'] else 0.76) if accent else (0.20 if ON['rupak_poly96_cohesion_5'] else 0.40))) if ON['neighbour_echo_poly_2'] else (0.70 if accent else 0.46)
                     add('brush', t0 + q, 0.22, p, vel_q)
                     if (not ON['neighbour_echo_poly_2']) or accent:
                         add('brush', t0 + q + 0.5, 0.16, 'h', 0.38)
@@ -601,6 +608,12 @@ def compose():
             for idx_k, off in enumerate((0.0, 0.75, 1.75, 3.0, 3.75, 5.25, 6.25)):
                 add('kora', t0 + off, 1.3, nm(arp[(i + idx_k) % len(arp)]), 0.66 if off in (0.0, 3.0) else 0.54)
 
+            if ON['sargam_thali_vars_5']:
+                if (sec == 'rupak_groove_7' and i in (0, 2, 4, 6)) or (sec == 'shakti_head_7' and i in (4, 8, 10)) or (sec == 'yaman_summit_7' and i in (0, 2, 6, 8)):
+                    add('sargam_table', t0 + 0.0, 13.6, nm(60 + PC[rt]), 0.46)
+                    add('sargam_table', t0 + 0.0, 13.6, nm(67 + PC[rt]), 0.40)
+                if (sec == 'rupak_groove_7' and i == 0) or (sec == 'shakti_head_7' and i in (4, 8)) or (sec == 'yaman_summit_7' and i == 0):
+                    add('thali_plate', t0 + 0.0, 3.2, nm(72 + PC[rt]), 0.62)
             if (sec == 'shakti_head_7' and i >= 4) or sec == 'yaman_summit_7':
                 hv = 0.54 if sec == 'shakti_head_7' else 0.64
                 chord('harmonium', t0 + 0.0, 6.8, vLo[:3], hv)
@@ -650,9 +663,13 @@ def compose():
 
         elif sec == 'tihai_15':
             # Pure dry Shakti acoustic harp-pluck texture (NO rhodes, NO harmonium -> Law 67 anti-recurrence!)
+            if ON['sargam_thali_vars_5'] and i == 0:
+                add('thali_plate', t0 + 0.0, 3.2, 'E5', 0.66)
             if i == 7:
                 for hit_t in (0.0, 2.5, 5.0):
                     chord('kora', t0 + hit_t, 1.2, [x + 12 for x in vA[:3]], 0.84, strum=0.015)
+                    if ON['sargam_thali_vars_5']:
+                        add('thali_plate', t0 + hit_t, 2.0, 'E5', 0.68)
                 continue
             arp = vA + [vA[0] + 12, vA[1] + 12]
             for idx_k, off in enumerate((0.0, 0.5, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 6.0, 6.5)):
@@ -710,6 +727,8 @@ def compose():
         if sec == 'alap_7':
             alap_notes = [74, 78, 80, 81, 78, 76]
             add('shakuhachi', t0 + 0.5, 5.4, nm(alap_notes[i]), 0.66 + 0.03 * i)
+            if ON['shehnai_bansuri_duel_5'] and i in (1, 3, 5):
+                add('bansuri_jet', t0 + 3.0, 3.6, nm(alap_notes[i] + 12 if alap_notes[i] < 78 else alap_notes[i]), 0.58)
 
         elif sec == 'shakti_head_7':
             if i == 6:
@@ -722,6 +741,10 @@ def compose():
                 for off, ln, m in phrase:
                     add('dizi', t0 + off, ln * 0.94, nm(m), 0.80)
                     add('erhu', t0 + off, ln * 0.96, nm(m - 12), 0.78)
+                if ON['shehnai_bansuri_duel_5'] and i in (1, 3):
+                    # Soulful Shehnai echo at the tail of each 2-bar M3a statement!
+                    add('shehnai_reed', t0 + 3.0, 1.5, 'D5', 0.72)
+                    add('shehnai_reed', t0 + 4.75, 1.9, 'F#5', 0.74)
             elif i < 8:
                 phrase = M3A_BH_0 if i % 2 == 0 else M3A_BH_1
                 sh_off = (-3 if (ON['bhairav_reharm_m7a_4'] and i >= 6) else 0)
@@ -745,6 +768,14 @@ def compose():
             if 4 <= i < 8:
                 add('shakuhachi', t0 + 0.0, 2.2, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 5, 60)), 0.74)
                 add('shakuhachi', t0 + 2.5, 2.2, nm(scale_note(rt, ql, 2 if i % 2 == 0 else 3, 60)), 0.70)
+                if ON['shehnai_bansuri_duel_5']:
+                    # Intimate Bansuri-vs-Shehnai raga chamber call-and-response over naked tabla + kora!
+                    if i % 2 == 0:
+                        add('bansuri_jet', t0 + 0.0, 2.2, nm(scale_note(rt, ql, 6, 72)), 0.72)
+                        add('shehnai_reed', t0 + 2.5, 2.2, nm(scale_note(rt, ql, 4, 60)), 0.72)
+                    else:
+                        add('shehnai_reed', t0 + 0.0, 2.2, nm(scale_note(rt, ql, 5, 60)), 0.72)
+                        add('bansuri_jet', t0 + 2.5, 2.2, nm(scale_note(rt, ql, 7, 72)), 0.72)
             else:
                 for off, ln, deg in M3B_CELL:
                     m = scale_note(rt, ql, deg, 60)
@@ -866,6 +897,8 @@ def compose():
                     m = scale_note(rt, ql, deg, 60)
                     add('erhu' if i % 2 == 0 else 'dizi', t0 + off, ln * 0.94, nm(m + (12 if i % 2 == 1 else 0)), 0.86)
                     add('starcaster', t0 + off, ln * 0.90, nm(m), 0.80)
+                    if ON['shehnai_bansuri_duel_5'] and i >= 8:
+                        add('shehnai_reed', t0 + off, ln * 0.92, nm(m), 0.76)
             elif i < 8:
                 line = [(0.0, 0.65, 4), (0.75, 0.45, 5), (1.25, 0.65, 6), (2.25, 0.7, 8), (3.25, 0.65, 7), (4.25, 0.65, 6)] if i % 2 == 0 else \
                        [(0.0, 0.7, 7), (0.75, 0.65, 6), (1.75, 0.45, 5), (2.25, 1.0, 4), (3.75, 1.1, 5)]
@@ -905,6 +938,8 @@ def compose():
         elif sec == 'coda_7':
             fade = 0.70 - 0.10 * i
             add('dizi', t0 + 0.0, 3.4, nm(76 if i % 2 == 0 else 78), fade)
+            if ON['shehnai_bansuri_duel_5']:
+                add('bansuri_jet', t0 + 3.0, 3.6, nm(80 if i % 2 == 0 else 83), fade * 0.86)
 
         elif sec == 'coda_4':
             if i == 0:
@@ -999,6 +1034,12 @@ def compose():
             "3 untouched FX added (phase-vocoder pvoc blur Himalayan mist, D-Lydian vocoder tanpura, BS.1770 autolevel winds_bus); "
             "7/4 Rupak & 5/4 Jhaptal polymeter lock."
         )
+    if any(ON[k] for k in ('shehnai_bansuri_duel_5', 'sargam_thali_vars_5', 'rupak_poly96_cohesion_5')):
+        about_str += (
+            " v5 (running hot): unlocks 6 untouched Warm Angle features — Bismillah-Khan Shehnai (reed + shape:tanh) & bamboo Bansuri (jet) "
+            "Indo-jazz call-and-response + vowel-morphing Sargam wavetable (table) driven by song-level vars (silk_breath) + bronze temple thali (plate); "
+            "Law 69 Rupak/Jhaptal polymeter & cohesion polish."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -1011,11 +1052,12 @@ def compose():
         low_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=44 gain=6.8dB',
-            'peak cutoff=38 q=1.8 gain=9.4dB' if ON['rupak_poly_lock_4'] else ('peak cutoff=38 q=1.8 gain=7.8dB' if ON['phantom_sub_poly_3'] else 'peak cutoff=38 q=1.8 gain=3.2dB'),
-            *(['peak cutoff=97 q=2.0 gain=-2.6dB'] if ON['phantom_sub_poly_3'] else []),
-            'peak cutoff=133 q=1.4 gain=2.2dB',
+            ('peak cutoff=38 q=2.6 gain=14.8dB' if ON['rupak_poly96_cohesion_5'] else ('peak cutoff=38 q=1.8 gain=9.4dB' if ON['rupak_poly_lock_4'] else ('peak cutoff=38 q=1.8 gain=7.8dB' if ON['phantom_sub_poly_3'] else 'peak cutoff=38 q=1.8 gain=3.2dB'))),
+            *(['peak cutoff=44 q=6.0 gain=-3.2dB'] if ON['rupak_poly96_cohesion_5'] else []),
+            *([('peak cutoff=97 q=2.2 gain=-3.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=97 q=2.0 gain=-2.6dB')] if ON['phantom_sub_poly_3'] else []),
+            'peak cutoff=124 q=1.5 gain=5.6dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=133 q=1.4 gain=2.2dB',
             'peak cutoff=185 q=0.85 gain=2.0dB',
-            'peak cutoff=342 q=1.4 gain=2.0dB',
+            'peak cutoff=342 q=1.4 gain=3.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=342 q=1.4 gain=2.0dB',
             'peak cutoff=520 q=0.9 gain=-2.5dB',
             'lp cutoff=4200 q=0.7',
         ]
@@ -1053,6 +1095,57 @@ def compose():
             'gain': '-6.5dB', 'pan': -0.20, 'auto': ARC_SOLO,
             'fx': ([{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, {'type': 'vocoder', 'notes': 'D3,A3,E4,F#4', 'bands': 16, 'noise': 0.08, 'release': '80ms', 'mix': 0.24}, LEV_FX] if ON['himalayan_pvoc_vocoder_4'] else [{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, LEV_FX]),
             'notes': tracks['tanpura_comb'],
+        })
+    if ON['shehnai_bansuri_duel_5']:
+        track_list.append({
+            'name': 'shehnai_reed',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'wind', 'exciter': 'reed', 'breath': 0.72, 'bright': 0.56}],
+                    'filters': [{'kind': 'bp', 'cutoff': 1550, 'q': 1.2}],
+                    'amp': {'a': '35ms', 'd': '120ms', 's': 0.84, 'r': '180ms'},
+                },
+            },
+            'out': 'winds_bus', 'gain': '-4.8dB', 'pan': -0.28, 'auto': ARC_SOLO,
+            'fx': [{'type': 'drive', 'shape': 'tanh', 'drive': 1.5, 'mix': 0.30}, LEV_FX],
+            'notes': tracks['shehnai_reed'],
+        })
+        track_list.append({
+            'name': 'bansuri_jet',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'wind', 'exciter': 'jet', 'breath': 0.78, 'bright': 0.46}],
+                    'amp': {'a': '55ms', 'd': '140ms', 's': 0.82, 'r': '260ms'},
+                },
+            },
+            'out': 'winds_bus', 'gain': '-3.8dB', 'pan': 0.28, 'auto': ARC_SOLO,
+            'fx': [LEV_FX],
+            'notes': tracks['bansuri_jet'],
+        })
+    if ON['sargam_thali_vars_5']:
+        track_list.append({
+            'name': 'sargam_table',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'wavetable', 'table': 'vowel', 'position': {'value': 0.45, 'mod': [{'src': 'var.silk_breath', 'amount': 0.35}]}}],
+                    'amp': {'a': '600ms', 'd': '400ms', 's': 0.80, 'r': '1.2s'},
+                },
+            },
+            'out': 'plucked_bus', 'gain': '-14.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=350', 'lp cutoff=4200']}, LEV_FX],
+            'notes': tracks['sargam_table'],
+        })
+        track_list.append({
+            'name': 'thali_plate',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'modal', 'modes': 'plate', 'decay': '2.4s', 'bright': 0.45}],
+                    'amp': {'a': '4ms', 'd': '2.4s', 's': 0.0, 'r': '600ms'},
+                },
+            },
+            'out': 'perc_bus', 'gain': '-7.0dB', 'pan': 0.26, 'auto': ARC_SOLO,
+            'fx': [LEV_FX],
+            'notes': tracks['thali_plate'],
         })
 
     song = {
@@ -1120,7 +1213,8 @@ def compose():
                 {'type': 'eq', 'bands': [
                     'hp cutoff=16',
                     'lowshelf cutoff=44 gain=5.8dB',
-                    'peak cutoff=175 q=0.9 gain=4.0dB',
+                    *(['peak cutoff=128 q=2.2 gain=2.2dB', 'peak cutoff=156 q=4.5 gain=-2.8dB'] if ON['rupak_poly96_cohesion_5'] else []),
+                    'peak cutoff=182 q=0.95 gain=4.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=175 q=0.9 gain=4.0dB',
                     'peak cutoff=292 q=1.5 gain=-3.6dB',
                     'peak cutoff=520 q=1.2 gain=-2.8dB',
                     'peak cutoff=880 q=1.2 gain=-3.6dB',
@@ -1133,12 +1227,15 @@ def compose():
         },
         'tracks': track_list,
     }
+    if ON['sargam_thali_vars_5']:
+        song['vars'] = {'silk_breath': {'lfo': {'rate': 0.14, 'wave': 'sine', 'unipolar': True}, 'min': 0.0, 'max': 1.0}}
     return song, sec_t, total_b
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'vars', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
