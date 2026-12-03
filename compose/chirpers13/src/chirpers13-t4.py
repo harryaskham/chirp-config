@@ -29,6 +29,9 @@ SWITCHES = {
     'red_earth_tuba_bridge_4': 'roaring Bahia-Frevo/Afro-Brasil tuba in perc_baiao_6 + twilight_5 foreshadowing t5 M5b (Red Earth Tuba) + singing French horn in ecm_7 quoting t3 M3a (Silk & Tabla)',
     'ks_harp_modinha_4': 'luminous concert ks-harp cascades in dawn_5/valsa_3/ecm_7/twilight_5 + naked 4-bar Rio roda-de-choro breakdown in baiao_6 bars 12-15',
     'velvet_brazil_eq_4': 'warm velvet 3.8 kHz -3.2 dB / 115 Hz +1.8 dB studio polish taming bandolim/melodica/cavaquinho upper-mid sheen & pulling cohesion below 1.0 dB',
+    'frevo_chase_7_5': 'insert a roaring new 8-bar 7/8 (2+2+3) Recife Frevo-Samba brass/bandolim/sanfona/batucada chase (frevo_7) between perc_baiao_6 & climax_5 with bar-7 unison stop',
+    'cloud_ecm_halo_5': 'float an automated granular cloud (+12 raindrop shimmer) on ks-harp in ecm_7 & twilight_5 + reverb freeze on mellotron-flute holding the final Emaj9#11 halo',
+    'sub_warmth_71_5': 'warm 71 Hz +2.2 dB foundation & gentle 7.8 kHz -1.5 dB silk roll-off pulling all 38/38 bands inside +-2.8 dB & cohesion below 0.90 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -133,10 +136,18 @@ PROG_CLIMAX_V3 = [
     ('G#','m11'),     ('C#','13sus'),  ('F#','maj9#11'), ('B','13sus'),
 ]
 
+PROG_FREVO_7 = [
+    ('E','maj9#11'), ('G','13#11'), ('C','maj9#11'), ('B','13sus'),
+    ('A','maj9#11'), ('F','maj9#11'), ('D','13#11'), ('B','13sus'),
+]
+
 def build_form():
     spec = list(SECS_SPEC)
     if ON['valsa_modinha_3']:
         spec.insert(2, ('valsa_3', 8, 3.0, PROG_VALSA))
+    if ON['frevo_chase_7_5']:
+        idx = next(k for k, sc in enumerate(spec) if sc[0] == 'climax_5')
+        spec.insert(idx, ('frevo_7', 8, 3.5, PROG_FREVO_7))
     secs, bars, t, bi = [], [], 0.0, 0
     for name, nbars, bpb, prog in spec:
         if name == 'climax_5' and ON['climax_fsharp_lift_3']:
@@ -154,7 +165,7 @@ def print_form():
     print(f"chirpers13-t4 'Saffron Rain' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
     for sc in secs:
         s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
-        meter = '3/4' if sc['name'] == 'valsa_3' else {5.0: '5/4', 3.0: '6/8', 7.0: '7/4'}[sc['bpb']]
+        meter = '3/4' if sc['name'] == 'valsa_3' else {5.0: '5/4', 3.0: '6/8', 7.0: '7/4', 3.5: '7/8'}[sc['bpb']]
         print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:3s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
@@ -340,8 +351,44 @@ def compose():
             add('congas', t0 + 2.0,  0.20, 'lo', 0.62)
             add('congas', t0 + 2.5,  0.18, 'bh' if i % 2 == 0 else 'bl', 0.56)
 
+        elif sec == 'frevo_7':
+            # BLISTERING 7/8 (2+2+3 = 0, 1, 2..3.5) RECIFE FREVO-SAMBA STREET CHASE!
+            if i == 7:
+                add('room',  t0 + 0.0, 0.55, 'c',  0.88)
+                add('room',  t0 + 0.0, 0.24, 'k',  0.90)
+                add('samba', t0 + 0.0, 0.30, 'sd', 0.90)
+                add('samba', t0 + 0.0, 0.16, 'tm', 0.86)
+                for dt, pc, vv in [(1.5,'tm',0.82),(1.75,'tm',0.80),(2.0,'sd',0.86),(2.25,'tm',0.84),(2.5,'sd',0.88),(2.75,'tm',0.88),(3.0,'sd',0.92),(3.25,'tm',0.90)]:
+                    add('samba', t0 + dt, 0.14, pc, vv)
+                for dt, pc, vv in [(2.0,'t1',0.78),(2.5,'t2',0.82),(3.0,'t3',0.86),(3.25,'s',0.90)]:
+                    add('room', t0 + dt, 0.15, pc, vv)
+                continue
+            if i in (4, 5):
+                # SPARSE RECIFE CALL-AND-RESPONSE BREAK: hollow surdo pulse + open air before the bar-6 eruption!
+                add('samba', t0 + 0.0, 0.30, 'sd', 0.84)
+                add('samba', t0 + 2.0, 0.25, 'sm', 0.72)
+                continue
+            if i in (0, 6):
+                add('room', t0, 0.45, 'c', 0.82)
+            for dt, pc, vv in [(0.0,'sd',0.84),(0.25,'tm',0.76),(0.5,'tm',0.78),(1.0,'sm',0.74),(1.25,'tm',0.76),(1.5,'tm',0.80),(2.0,'sd',0.86),(2.25,'tm',0.78),(2.5,'tm',0.80),(2.75,'tm',0.84),(3.0,'tm',0.82),(3.25,'tm',0.80)]:
+                add('samba', t0 + dt, 0.16, pc, vv)
+            for dt, vv in [(0.0,0.72),(0.5,0.58),(1.0,0.70),(1.5,0.60),(2.0,0.74),(2.5,0.62),(3.0,0.72)]:
+                add('samba', t0 + dt, 0.14, 'pd' if dt in (0.0, 1.0, 2.0, 3.0) else 'gz', vv)
+            for kp in (0.0, 1.0, 2.0, 3.0):
+                add('room', t0 + kp, 0.20, 'k', 0.84 if kp in (0.0, 2.0) else 0.74)
+            add('room', t0 + 1.0, 0.16, 'rs', 0.82)
+            add('room', t0 + 2.5, 0.16, 's',  0.84)
+            add('congas', t0 + 0.5, 0.18, 'sl', 0.76)
+            add('congas', t0 + 1.5, 0.18, 'o',  0.72)
+            add('congas', t0 + 2.75, 0.18, 'sl', 0.78)
+
         elif sec == 'ecm_7':
             # Whispering ECM 7/4 breath: feathered ride swells + delicate pandeiro/sidestick
+            if ON['cloud_ecm_halo_5'] and i < 6:
+                # PURE CHAMBER ECM HUSH: drums drop out completely for bars 0-5 while cloud-harp raindrop shimmer floats in open 7/4 air!
+                if i == 0:
+                    add('room', t0, 0.85, 'c', 0.42)
+                continue
             if i == 0:
                 add('room', t0, 0.70, 'sp', 0.44)
             for bt in (0.0, 2.0, 4.0, 5.5):
@@ -435,6 +482,19 @@ def compose():
                 pat = [(0.0, r, 0.80), (1.0, fifth, 0.80), (2.0, third if i % 2 == 0 else octv, 0.85)]
             for dt, m, ln in pat:
                 add('bass', t0 + dt, ln, nm(m), 0.80 if dt == 0.0 else 0.72)
+
+        elif sec == 'frevo_7':
+            if i == 7:
+                add('bass', t0 + 0.0, 0.75, nm(r), 0.88)
+                add('sub_pad', t0 + 0.0, 0.80, nm(r), 0.76)
+                if ON['red_earth_tuba_bridge_4']:
+                    add('tuba', t0 + 0.0, 0.80, nm(r), 0.88)
+                continue
+            add('sub_pad', t0 + 0.0, 3.2, nm(r), 0.70)
+            for dt, m, ln in [(0.0, r, 0.65), (1.0, fifth, 0.65), (2.0, r, 0.65), (2.75, octv if i % 2 == 0 else flat7, 0.65)]:
+                add('bass', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.76)
+                if ON['red_earth_tuba_bridge_4']:
+                    add('tuba', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.76)
 
         elif sec == 'ecm_7':
             # Deep spacious ECM pedal roots + lyrical fifths
@@ -612,31 +672,79 @@ def compose():
             if is_perc and i >= 12:
                 add('strings', t0 + 0.0, 2.9, chord_str([x + 12 for x in vB[-3:]]), 0.54 + 0.02 * (i - 12))
 
+        elif sec == 'frevo_7':
+            # VIRTUOSIC RECIFE FREVO 7/8 CHASE: bandolim + sanfona + cavaquinho + fhorn + melodica trading 2-bar fireworks!
+            top3 = chord_str([x + (12 if x < 62 else 0) for x in vA[-3:]])
+            if i == 7:
+                add('piano', t0 + 0.0, 0.65, cA, 0.86)
+                add('cava',  t0 + 0.0, 0.45, top3, 0.84)
+                if ON['sanfona_baiao_2']:
+                    add('sanfona', t0 + 0.0, 0.70, chord_str(vB[-3:]), 0.86)
+                if ON['red_earth_tuba_bridge_4']:
+                    add('fhorn', t0 + 0.0, 0.75, nm(vB[-1]), 0.86)
+                continue
+            if i in (4, 5):
+                # Open-air frevo horn + bandolim call-and-response!
+                if ON['red_earth_tuba_bridge_4']:
+                    add('fhorn', t0 + 0.0, 1.4, nm(vB[-1]), 0.62)
+                if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
+                    add('bandolim', t0 + 2.0, 0.9, nm(vA[-1] + 12), 0.72)
+                continue
+            add('piano', t0 + 0.0, 1.0, cA, 0.72)
+            add('piano', t0 + 2.0, 1.2, cB, 0.70)
+            for cp in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0):
+                add('cava', t0 + cp, 0.18, top3, 0.72 if cp in (0.0, 2.0) else 0.56)
+            pool_f = sorted(set([x + 12 for x in vB]))
+            if ON['sanfona_baiao_2']:
+                for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.75)):
+                    add('sanfona', t0 + dt, 0.42, nm(pool_f[(j + i) % len(pool_f)]), 0.80 if j in (0, 4) else 0.70)
+            if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
+                for j, dt in enumerate((0.25, 0.75, 1.25, 1.75, 2.25, 3.0)):
+                    add('bandolim', t0 + dt, 0.28, nm(pool_f[(j * 2 + i) % len(pool_f)]), 0.78 if j in (0, 4) else 0.68)
+            if ON['red_earth_tuba_bridge_4']:
+                # Punchy Recife carnival brass stabs!
+                add('fhorn', t0 + 0.0, 0.55, nm(pool_f[-1] - 12), 0.62)
+                add('fhorn', t0 + 1.0, 0.45, nm(pool_f[-2] - 12), 0.58)
+                add('fhorn', t0 + 2.0, 0.85, nm(pool_f[0] - 12),  0.66)
+            if ON['melodica_bandolim_baiao_3'] and i >= 4:
+                add('melodica', t0 + 0.5, 0.65, nm(pool_f[-1]), 0.80)
+                add('melodica', t0 + 2.0, 1.05, nm(pool_f[-2]), 0.82)
+
         elif sec == 'ecm_7':
             # LUMINOUS 7/4 ECM CHAMBER-ELECTRIC: piano + nylon cascading arpeggios + golden mellotron-strings!
             add('piano', t0 + 0.0, 6.6, cA, 0.66)
-            # Crystalline piano right-hand Lydian cascade across beats 1-7
-            arp_p = vB + [x + 12 for x in vA[:3]]
-            for j, dt in enumerate((0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.25)):
-                add('piano', t0 + dt, 1.8, nm(arp_p[(j + i) % len(arp_p)] + (12 if j >= 3 else 0)), 0.60 if j in (0, 3) else 0.50)
-            if ON['choro_nylon_2']:
-                # Expressive fuller ks-nylon chord-melody duet answering low-whistle in ecm_7!
-                add('nylon', t0 + 0.0, 2.6, cA, 0.78)
-                add('nylon', t0 + 3.5, 2.8, cB, 0.76)
-                for j, dt in enumerate((0.5, 1.25, 2.0, 2.75, 4.0, 4.75, 5.5, 6.25)):
-                    m = vB[(j + i) % len(vB)] + (12 if j in (2, 3, 6, 7) else 0)
-                    add('nylon', t0 + dt, 1.4, nm(m), 0.78 if j in (0, 2, 4, 6) else 0.68)
+            if ON['cloud_ecm_halo_5'] and i < 6:
+                # PURE CATHEDRAL ECM RAINDROP SPACE (bars 0-5): sustained chords + sparse cloud-shimmer harp droplets!
+                add('nylon', t0 + 0.0, 3.3, cA, 0.66)
+                add('nylon', t0 + 3.5, 3.2, cB, 0.64)
+                add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.64)
+                if ON['ks_harp_modinha_4']:
+                    hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                    add('harp', t0 + 1.5, 3.2, nm(hp_p[(i * 2) % len(hp_p)]), 0.74)
+                    add('harp', t0 + 5.0, 3.2, nm(hp_p[(i * 2 + 3) % len(hp_p)]), 0.70)
             else:
-                # Delicate ks-nylon counter-arpeggio
-                for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
-                    add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
-            # Gossamer ECM mellotron-strings bed!
-            add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.62)
-            if ON['ks_harp_modinha_4']:
-                # Luminous ECM concert ks-harp cascades across beats 1-7!
-                hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
-                for j, dt in enumerate((0.25, 1.0, 1.75, 2.5, 3.5, 4.25, 5.25, 6.0)):
-                    add('harp', t0 + dt, 1.8, nm(hp_p[(j + i) % len(hp_p)]), 0.70 if j in (0, 4) else 0.56)
+                # Crystalline piano right-hand Lydian cascade across beats 1-7
+                arp_p = vB + [x + 12 for x in vA[:3]]
+                for j, dt in enumerate((0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.25)):
+                    add('piano', t0 + dt, 1.8, nm(arp_p[(j + i) % len(arp_p)] + (12 if j >= 3 else 0)), 0.60 if j in (0, 3) else 0.50)
+                if ON['choro_nylon_2']:
+                    # Expressive fuller ks-nylon chord-melody duet answering low-whistle in ecm_7!
+                    add('nylon', t0 + 0.0, 2.6, cA, 0.78)
+                    add('nylon', t0 + 3.5, 2.8, cB, 0.76)
+                    for j, dt in enumerate((0.5, 1.25, 2.0, 2.75, 4.0, 4.75, 5.5, 6.25)):
+                        m = vB[(j + i) % len(vB)] + (12 if j in (2, 3, 6, 7) else 0)
+                        add('nylon', t0 + dt, 1.4, nm(m), 0.78 if j in (0, 2, 4, 6) else 0.68)
+                else:
+                    # Delicate ks-nylon counter-arpeggio
+                    for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
+                        add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
+                # Gossamer ECM mellotron-strings bed!
+                add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.62)
+                if ON['ks_harp_modinha_4']:
+                    # Luminous ECM concert ks-harp cascades across beats 1-7!
+                    hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                    for j, dt in enumerate((0.25, 1.0, 1.75, 2.5, 3.5, 4.25, 5.25, 6.0)):
+                        add('harp', t0 + dt, 1.8, nm(hp_p[(j + i) % len(hp_p)]), 0.70 if j in (0, 4) else 0.56)
             if ON['red_earth_tuba_bridge_4'] and 4 <= i <= 9:
                 # SINGING FRENCH HORN QUOTING CHIRPER-ZERO'S t3 "SILK AND TABLA" M3a (Raag Yaman in E Lydian: E-F#-G#-A#-B-C#-B)!
                 if i % 2 == 0:
@@ -811,27 +919,27 @@ def compose():
             (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0),
             (t_v0 - 0.5, -1.0), (t_v0 + 0.5, -5.5), (t_v1 - 0.5, -4.5), (t_ba0, 0.5),
             (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
-            (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
+            (t_ps0, -0.5), (t_pb0, 0.0), *([(sec_t['frevo_7'][0], 1.2), (sec_t['frevo_7'][1] - 0.5, 1.2)] if ON['frevo_chase_7_5'] else []), (t_cl0 - 0.5, 0.5 if not ON['frevo_chase_7_5'] else 1.2), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
             (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0),
             (t_v0 - 0.5, 0.0), (t_v0 + 0.5, -3.5), (t_v1 - 0.5, -3.0), (t_ba0, 0.5),
             (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
-            (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
+            (t_ps0, 0.5), (t_pb0, 0.0), *([(sec_t['frevo_7'][0], 1.4), (sec_t['frevo_7'][1] - 0.5, 1.4)] if ON['frevo_chase_7_5'] else []), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
             (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
         ])
     else:
         ARC_BAND = env_pts([
             (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0), (t_ba0, 0.5),
             (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
-            (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
+            (t_ps0, -0.5), (t_pb0, 0.0), *([(sec_t['frevo_7'][0], 1.2), (sec_t['frevo_7'][1] - 0.5, 1.2)] if ON['frevo_chase_7_5'] else []), (t_cl0 - 0.5, 0.5 if not ON['frevo_chase_7_5'] else 1.2), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
             (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0), (t_ba0, 0.5),
             (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
-            (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
+            (t_ps0, 0.5), (t_pb0, 0.0), *([(sec_t['frevo_7'][0], 1.4), (sec_t['frevo_7'][1] - 0.5, 1.4)] if ON['frevo_chase_7_5'] else []), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
             (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
         ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
@@ -874,10 +982,12 @@ def compose():
                         'peak cutoff=46 q=1.2 gain=-2.5dB',
                         'peak cutoff=165 q=0.65 gain=7.2dB',
                         'peak cutoff=460 q=0.65 gain=-4.2dB',
+                        *(['peak cutoff=71 q=1.2 gain=2.2dB'] if ON['sub_warmth_71_5'] else []),
                         *(['peak cutoff=115 q=1.0 gain=1.8dB'] if ON['velvet_brazil_eq_4'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
+                        *(['peak cutoff=7800 q=1.0 gain=-1.5dB'] if ON['sub_warmth_71_5'] else []),
                         'lp cutoff=13800 q=0.75',
                     ] if ON['ogerman_strings_eq_2'] else [
                         'hp cutoff=25',
@@ -961,10 +1071,11 @@ def compose():
             },
             {
                 'name': 'flute', 'patch': 'mellotron-flute',
-                'gain': '+14.0dB', 'pan': -0.22, 'auto': ARC_SOLO,
+                'gain': '+14.0dB', 'pan': -0.22,
+                'auto': ({**ARC_SOLO, 'fz': {'points': [['0b', 0.0], [f'{t_tw0 + 29.5:g}b', 0.0], [f'{t_tw0 + 30.0:g}b', 1.0], [f'{t_tw1:g}b', 1.0]]}} if ON['cloud_ecm_halo_5'] else ARC_SOLO),
                 'fx': [
                     {'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=900 q=0.9 gain=-2.5dB', 'lp cutoff=5800']},
-                    {'type': 'reverb', 'kind': 'hall', 'decay': '2.2s', 'mix': 0.24},
+                    ({'type': 'reverb', 'kind': 'hall', 'decay': '2.2s', 'mix': 0.24, 'freeze': {'value': 0, 'mod': [{'src': 'auto.fz', 'amount': 1}]}} if ON['cloud_ecm_halo_5'] else {'type': 'reverb', 'kind': 'hall', 'decay': '2.2s', 'mix': 0.24}),
                     LEV_FX,
                 ],
                 'notes': tracks['flute'],
@@ -1014,13 +1125,22 @@ def compose():
     if ON['ks_harp_modinha_4']:
         song['tracks'].append({
             'name': 'harp', 'patch': 'ks-harp',
-            'gain': '+8.0dB', 'pan': 0.24, 'auto': ARC_SOLO,
-            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=3400 q=1.0 gain=-2.5dB', 'lp cutoff=7600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.20}, LEV_FX],
+            'gain': '+11.0dB' if ON['cloud_ecm_halo_5'] else '+8.0dB', 'pan': 0.24,
+            'auto': ({**ARC_SOLO, 'cl': {'points': [['0b', 0.0], [f'{t_e0 - 0.5:g}b', 0.0], [f'{t_e0 + 0.5:g}b', 0.32], [f'{t_e1 - 0.5:g}b', 0.32], [f'{t_e1 + 0.5:g}b', 0.0], [f'{t_tw0 - 0.5:g}b', 0.0], [f'{t_tw0 + 0.5:g}b', 0.38], [f'{t_tw1:g}b', 0.38]]}} if ON['cloud_ecm_halo_5'] else ARC_SOLO),
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=3400 q=1.0 gain=-2.5dB', 'lp cutoff=7600']},
+                {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.20},
+                *([{'type': 'cloud', 'size': '320ms', 'density': 8, 'position': '500ms', 'spray': '350ms', 'pitch': 12, 'scatter': 0.5, 'reverse': 0.35, 'spread': 0.85, 'seed': 4, 'mix': {'value': 0, 'mod': [{'src': 'auto.cl', 'amount': 1}]}}] if ON['cloud_ecm_halo_5'] else []),
+                LEV_FX,
+            ],
             'notes': tracks['harp'],
         })
+    v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if v4_any:
+    if v5_any:
+        song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 7/8 Recife Frevo-Samba street chase, automated granular cloud harp raindrop shimmer & frozen flute twilight halo, 71 Hz velvet sub warmth).')
+    elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (Bahia-Frevo tuba & t5 M5b foreshadow + t3 M3a French horn quote in ecm_7, concert ks-harp & naked roda-de-choro break, velvet 3.8 kHz polish).')
     elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (3/4 valsa/modinha chamber bridge with bandolim, F# Lydian climax key lift, Hermeto melodica & bandolim baião).')
