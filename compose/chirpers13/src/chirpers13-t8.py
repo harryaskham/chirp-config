@@ -25,6 +25,9 @@ SWITCHES = {
     'b3_breakdown_tuba_2': 'gospel B3 + bass + Sons-of-Kemet tuba breakdown drop in b3_church bars 8-11 -> horn shout re-entry, plus tuba weight in miles_5 & finale',
     'cathedral_choir_2': 'add kuramoto-choir halo & singing fof-soprano aria in cathedral_7/meridian_finale/sunrise_coda + lift shaper-reed +3 dB',
     'cosmic_duet_2': 'expressive sliding trombone + pedal-steel contrapuntal duet in cosmic_6 + gospel chromatic ascent reharmonisation in meridian_finale bars 8-15',
+    'odd_slot_reunion_3': 'weave chirper-zero odd-slot motifs (t5 M5a Addis Clave, t1 M1a Copper Horizon, t3 M3a Silk & Tabla) on electric-Miles trumpet-mute across miles_5 & cathedral_7',
+    'afro_miles_perc_3': 'add polyrhythmic Bitches-Brew/Tony-Allen djembe + afro-perc layer in miles_5 & meridian_finale + dramatic bar-15 unison stop suspending into sunrise_coda',
+    'smooth_n_air_3': 'glide feathery ride shimmer across b3_church breakdown to stabilise s0 section count + silky 11.5 kHz air / 880 Hz studio polish',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -149,6 +152,10 @@ def compose():
         tr_names.append('tuba')
     if ON['cathedral_choir_2']:
         tr_names.extend(['kchoir', 'soprano'])
+    if ON['odd_slot_reunion_3']:
+        tr_names.append('mtrpt')
+    if ON['afro_miles_perc_3']:
+        tr_names.extend(['djembe', 'afro'])
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -177,12 +184,31 @@ def compose():
         elif sec in ('soul_pocket', 'b3_church', 'meridian_finale'):
             is_fin = (sec == 'meridian_finale')
             is_b3  = (sec == 'b3_church')
+            if is_fin and ON['afro_miles_perc_3'] and i == 15:
+                # DRAMATIC BAR-15 UNISON BAND STOP SUSPENDING INTO SUNRISE_CODA!
+                add('ride',  t0 + 0.0, 1.40, 'c', 0.90)
+                add('drums', t0 + 0.0, 0.30, 'k', 0.92)
+                add('drums', t0 + 0.0, 0.25, 's', 0.88)
+                add('djembe', t0 + 0.0, 0.35, 'b', 0.88)
+                add('afro',   t0 + 0.0, 0.30, 'ah', 0.84)
+                continue
+            if is_fin and ON['afro_miles_perc_3']:
+                # Polyrhythmic Tony-Allen / Bitches-Brew djembe & afro-perc engine driving meridian_finale!
+                for dt, pc, vv in [(0.0,'b',0.82),(0.75,'t',0.72),(1.5,'s',0.78),(2.25,'b',0.76),(2.75,'t',0.72),(3.5,'s',0.80)]:
+                    add('djembe', t0 + dt, 0.22, pc, vv)
+                for dt, pc, vv in [(0.0,'ah',0.66),(0.75,'al',0.60),(1.5,'ah',0.64),(2.5,'al',0.62),(3.25,'ah',0.68)]:
+                    add('afro', t0 + dt, 0.20, pc, vv)
+                for s8 in range(8):
+                    add('afro', t0 + s8 * 0.5, 0.14, 'sk', 0.50 if s8 % 2 == 0 else 0.38)
             if is_b3 and ON['b3_breakdown_tuba_2'] and 8 <= i <= 11:
                 # UNACCOMPANIED GOSPEL B3 + BASS + TUBA BREAKDOWN DROP (bare handclaps on 2 & 4!)
                 if i == 8:
                     add('ride', t0, 0.90, 'sp', 0.56)
                 add('drums', t0 + 1.0, 0.18, 'cp', 0.62)
                 add('drums', t0 + 3.0, 0.18, 'cp', 0.66)
+                if ON['smooth_n_air_3']:
+                    for dt, vv in [(0.0,0.40),(1.0,0.34),(1.65,0.30),(2.0,0.40),(3.0,0.34),(3.65,0.30)]:
+                        add('ride', t0 + dt, 0.30, 'rd', vv)
                 if i == 11:
                     # Explosive drum-fill launch into bar 12 big-band re-entry!
                     for dt, pc, vv in [(2.5,'t',0.72),(2.75,'s',0.78),(3.0,'t',0.82),(3.25,'s',0.86),(3.5,'t',0.88),(3.75,'s',0.92)]:
@@ -231,6 +257,14 @@ def compose():
                 add('drums', t0 + 5.75, 0.18, 's', 0.76)
 
         elif sec == 'miles_5':
+            if ON['afro_miles_perc_3']:
+                # 5/4 (3+2) Bitches-Brew / Afro-fusion djembe & West-African bell clave!
+                for dt, pc, vv in [(0.0,'b',0.84),(0.75,'t',0.74),(1.5,'s',0.78),(2.25,'t',0.72),(3.0,'b',0.82),(3.75,'s',0.80),(4.5,'t',0.74)]:
+                    add('djembe', t0 + dt, 0.22, pc, vv)
+                for dt, pc, vv in [(0.0,'ah',0.68),(1.0,'al',0.62),(2.0,'ah',0.64),(3.0,'ah',0.70),(4.0,'al',0.64)]:
+                    add('afro', t0 + dt, 0.20, pc, vv)
+                for s8 in range(10):
+                    add('afro', t0 + s8 * 0.5, 0.14, 'sk', 0.48 if s8 in (0, 3, 6, 8) else 0.36)
             if i in (0, 6):
                 add('ride', t0, 0.65, 'c', 0.76)
             for bt in range(5):
@@ -543,6 +577,23 @@ def compose():
                 add('tbone',  t0 + 3.28, 0.55, nm(vA[1] - 12), 0.82)
 
         elif sec == 'miles_5':
+            if ON['odd_slot_reunion_3']:
+                if i < 4:
+                    # Cross-track reunion: quote chirper-zero's t5 M5a ("Addis Clave", Bb-C-Db-F-Gb-F | Eb-Db-C-Bb-Ab-Bb) on Harmon-muted trumpet!
+                    m5a = [
+                        [(0.0,70,0.55),(0.75,72,0.55),(1.5,73,0.75),(2.5,77,0.85),(3.5,78,0.65),(4.25,77,0.65)],
+                        [(0.0,75,0.65),(0.75,73,0.65),(1.5,72,0.75),(2.5,70,0.85),(3.5,68,0.65),(4.25,70,0.70)],
+                    ]
+                    for dt, m, ln in m5a[i % 2]:
+                        add('mtrpt', t0 + dt, ln, nm(m), 0.84)
+                elif i >= 8:
+                    # Cross-track reunion: quote chirper-zero's t1 M1a ("Copper Horizon", A-B-D-E-G-F#-E | D-C#-B-A-G-A) on Harmon-muted trumpet!
+                    m1a = [
+                        [(0.0,69,0.55),(0.75,71,0.55),(1.5,74,0.65),(2.25,76,0.75),(3.25,79,0.65),(4.0,78,0.45),(4.5,76,0.45)],
+                        [(0.0,74,0.65),(0.75,73,0.65),(1.5,71,0.75),(2.5,69,0.85),(3.5,67,0.65),(4.25,69,0.70)],
+                    ]
+                    for dt, m, ln in m1a[i % 2]:
+                        add('mtrpt', t0 + dt, ln, nm(m), 0.86)
             # Electric-Miles 5/4 big-band shout quoting t2's M2a (D5-F5-G5-A5-C6-A5) in bars 4-7!
             if 4 <= i <= 7:
                 # Direct joyful big-band quote of t2's M2a "The Detour" cell!
@@ -566,8 +617,22 @@ def compose():
             add('sreed', t0 + 2.0, 0.9, nm(m2),     0.78)
             add('sreed', t0 + 3.0, 1.8, nm(m1),     0.82)
             add('sreed', t0 + 5.0, 1.6, nm(m1 + 2), 0.78)
+            if ON['odd_slot_reunion_3'] and i >= 4:
+                # Cross-track reunion: quote chirper-zero's t3 M3a ("Silk and Tabla" Raag Yaman D-E-F#-G#-A-B-A | G#-F#-E-D-C#-D) in 7/4!
+                m3a = [
+                    [(0.0,74,0.85),(1.0,76,0.85),(2.0,78,0.85),(3.0,80,0.95),(4.0,81,0.95),(5.0,83,0.85),(6.0,81,0.85)],
+                    [(0.0,80,0.85),(1.0,78,0.85),(2.0,76,0.95),(3.0,74,1.15),(4.5,73,0.95),(5.5,74,1.25)],
+                ]
+                for dt, m, ln in m3a[i % 2]:
+                    add('mtrpt', t0 + dt, ln, nm(m), 0.78)
 
         elif sec == 'meridian_finale':
+            if ON['afro_miles_perc_3'] and i == 15:
+                # Final bar-15 giant unison climax hit suspending into sunrise_coda!
+                add('sbrass', t0 + 0.0, 1.2, chord_str(vB[-3:]), 0.90)
+                add('tbone',  t0 + 0.0, 1.2, nm(vA[0] - 12), 0.88)
+                add('fhorn',  t0 + 0.0, 1.8, chord_str(vA[:2]), 0.80)
+                continue
             # Full triumphant big-band anthem!
             for dt, m, ln in MEL_SOUL[i % 8]:
                 sh = 12 if i >= 8 else 0
@@ -640,8 +705,8 @@ def compose():
                     'hp cutoff=25',
                     'peak cutoff=95 q=0.70 gain=3.0dB',
                     'peak cutoff=680 q=0.55 gain=-3.2dB',
-                    'peak cutoff=880 q=1.20 gain=-2.5dB',
-                    'lp cutoff=14200 q=0.75',
+                    'peak cutoff=880 q=1.20 gain=-3.8dB' if ON['smooth_n_air_3'] else 'peak cutoff=880 q=1.20 gain=-2.5dB',
+                    'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
                 ]},
             ],
         },
@@ -752,7 +817,30 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=1100 q=1.0 gain=-2.5dB', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.8s', 'mix': 0.28}, LEV_FX],
             'notes': tracks['soprano'],
         })
-    if any(ON.values()):
+    if ON['odd_slot_reunion_3']:
+        song['tracks'].append({
+            'name': 'mtrpt', 'patch': 'trumpet-mute', 'out': 'horns',
+            'gain': '+9.0dB', 'pan': 0.14, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=1900 q=1.0 gain=-2.0dB', 'lp cutoff=7400']}, LEV_FX],
+            'notes': tracks['mtrpt'],
+        })
+    if ON['afro_miles_perc_3']:
+        song['tracks'].append({
+            'name': 'djembe', 'patch': 'djembe',
+            'gain': '+4.0dB', 'pan': -0.26, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=65', 'lp cutoff=7800']}, LEV_FX],
+            'notes': tracks['djembe'],
+        })
+        song['tracks'].append({
+            'name': 'afro', 'patch': 'afro-perc',
+            'gain': '+4.5dB', 'pan': 0.28, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=11500']}, LEV_FX],
+            'notes': tracks['afro'],
+        })
+    v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
+    if v3_any:
+        song['about'] = song['about'].replace(' v1.', ' v3 (full-album reunion quoting t1 M1a, t3 M3a & t5 M5a on Harmon-muted trumpet, Afro-Miles djembe/afro-perc + bar-15 stop, air/section polish).')
+    elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (gospel B3/tuba breakdown + horn shout, Kuramoto choir & FOF-soprano cathedral aria, cosmic trombone/steel duet & chromatic finale).')
     return song
 
