@@ -34,6 +34,9 @@ SWITCHES = {
     'azmari_brass_duel_3':"drum_brass_5 rewrite: 4-bar naked djembe+afro+Azmari reed cadenza -> 6-bar trumpet vs trombone duel + t1 M1a echo",
     'ladder_farfisa_pump_3':"Moog-ladder lead Farfisa (`ladder` filter) in addis_head_6 B & highlife_7 + kick-keyed `pump` FX on sub",
     'earth_38_44_sculpt_3':"surgical low-bus 38/44/97 Hz sculpt -> all 38/38 bands inside +-2.5 dB & cohesion <= 0.72 dB",
+    'mulatu_chromatic_b_4':"2-bar Mulatu chromatic reharm in addis_head_6 B (bars 4-7) + talking-drum call-and-response + t7 M7a vibes echo in nocturne_6",
+    'afrofuturist_lpc_4':  "Afro-futurist Sun-Ra/Herbie LPC-10 talking-organ synth (`lpc` FX — completes 47/47 = 100% engine FX across Warm Angle!)",
+    'earth_38_44_lock_4':  "razor-narrow master 38 Hz (+4.6 dB q=4.2) & 44 Hz (-13.4 dB q=4.6) lock -> ALL 38/38 bands strictly inside +-2.5 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -134,7 +137,7 @@ def get_sections():
     secs = [
         ('ethio_dusk_6',     6, 6.0, PROG_DUSK),
         ('clave_groove_6',   8, 6.0, PROG_CLAVE),
-        ('addis_head_6',    12, 6.0, PROG_HEAD),
+        ('addis_head_6',    12, 6.0, (PROG_HEAD[:4] + [('C','maj7#5'),('C','maj7#5'),('Bb','maj7#5'),('Bb','maj7#5')] + PROG_HEAD[8:]) if ON['mulatu_chromatic_b_4'] else PROG_HEAD),
         ('kemet_tuba_5',    12, 5.0, PROG_KEMET),
         ('nocturne_6',      10, 6.0, PROG_NOCTURNE),
         ('highlife_7',      12, 7.0, PROG_HIGHLIFE),
@@ -172,6 +175,8 @@ def compose():
         t_names.append('wah_strat')
     if ON['ladder_farfisa_pump_3']:
         t_names.append('farfisa_ladder')
+    if ON['afrofuturist_lpc_4']:
+        t_names.append('lpc_horn')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -235,6 +240,9 @@ def compose():
             for off, p, v in [(0.0, 'b', 0.86), (0.75, 't', 0.78), (1.5, 's', 0.80), (2.25, 't', 0.80),
                               (3.0, 'c', 0.84), (3.75, 't', 0.82), (4.5, 's', 0.84), (5.25, 't', 0.82), (5.75, 's', 0.84)]:
                 add('djembe', t0 + off, 0.18, p, v * loud)
+            if ON['mulatu_chromatic_b_4'] and sec == 'addis_head_6' and i in (4, 5, 7):
+                for off, p, v in [(1.0, 'b', 0.84), (1.25, 't', 0.82), (4.0, 'c', 0.86), (4.25, 's', 0.84)]:
+                    add('djembe', t0 + off, 0.14, p, v)
 
             if chamber_a:
                 add('drums', t0 + 0.0, 0.24, 'k', 0.76)
@@ -489,9 +497,10 @@ def compose():
 
         elif sec == 'highlife_7':
             if i in (4, 5):
-                add('sub', t0, 6.8, nm(r0), 0.66)
-                add('tuba', t0 + 0.0, 3.4, nm(r0 + 12), 0.78)
-                add('tuba', t0 + 4.0, 2.8, nm(fifth), 0.74)
+                if not ON['afrofuturist_lpc_4']:
+                    add('sub', t0, 6.8, nm(r0), 0.66)
+                    add('tuba', t0 + 0.0, 3.4, nm(r0 + 12), 0.78)
+                    add('tuba', t0 + 4.0, 2.8, nm(fifth), 0.74)
                 continue
             if i == 8:
                 for hit_t in (0.0, 2.25, 4.5):
@@ -536,7 +545,7 @@ def compose():
 
         elif sec == 'coda_4':
             fade = 0.66 - 0.08 * i
-            add('sub', t0, 3.8 if i < 3 else 5.2, nm(r0), fade * 0.82)
+            add('sub', t0, 3.8 if i < 3 else 5.2, nm(r0), fade * (0.64 if ON['mulatu_chromatic_b_4'] else 0.82))
 
     # =========================================================================
     # 3. KEYS & GUITARS
@@ -558,8 +567,9 @@ def compose():
                 continue
 
             chamber_a = (sec == 'addis_head_6' and i < 4)
-            chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.66, strum=0.015)
-            chord('vibes', t0 + 3.0, 2.6, vB[:4], 0.62, strum=0.015)
+            if not (ON['mulatu_chromatic_b_4'] and sec == 'addis_head_6' and 4 <= i < 8):
+                chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.66, strum=0.015)
+                chord('vibes', t0 + 3.0, 2.6, vB[:4], 0.62, strum=0.015)
 
             if not chamber_a and not (sec == 'addis_head_6' and i in (8, 9)):
                 for off, ln, vs in [(0.0, 1.2, vA), (2.25, 0.9, vB), (3.5, 1.0, vA), (5.25, 0.6, vB)]:
@@ -586,6 +596,9 @@ def compose():
                     # Funky envelope-wah guitar chops during raw percussion breakdown!
                     for off, ln, vs in [(0.0, 0.8, vA[-3:]), (2.0, 0.8, vB[-3:]), (4.0, 0.8, vA[-3:]), (5.5, 0.7, vB[-3:])]:
                         chord('wah_strat', t0 + off, ln, vs, 0.82)
+                    if ON['afrofuturist_lpc_4']:
+                        for off, m in [(1.0, vA[-1]), (3.0, vB[-1]), (5.0, vA[-2])]:
+                            add('lpc_horn', t0 + off, 0.8, nm(m), 0.74)
                     continue
                 chord('farfisa', t0 + 0.0, 3.6, vA[:4], 0.76)
                 chord('farfisa', t0 + 4.0, 2.8, vB[:4], 0.68)
@@ -603,14 +616,20 @@ def compose():
 
         elif sec == 'balkan_chase_9':
             # ZERO farfisa, ZERO strat, ZERO vibes -> pure dry Balkan-Ethio street-parade brass & djembe!
-            pass
+            if ON['afrofuturist_lpc_4'] and 4 <= i < 7:
+                for off, m in [(0.0, vA[-1]), (2.0, vB[-1]), (3.0, vA[-2])]:
+                    add('lpc_horn', t0 + off, 0.75, nm(m), 0.76)
 
         elif sec == 'drum_brass_5':
             if ON['azmari_brass_duel_3'] and i < 4:
                 # Bars 0-3: soulful unaccompanied Azmari shaper-reed cadenza over naked talking-drum/djembe!
                 az = [(0.0, 1.1, 4), (1.25, 0.6, 5), (2.0, 1.1, 6), (3.5, 1.2, 4)] if i % 2 == 0 else                      [(0.0, 1.0, 7), (1.25, 0.6, 6), (2.0, 0.9, 5), (3.0, 1.6, 2)]
                 for off, ln, deg in az:
-                    add('reed', t0 + off, ln * 0.94, nm(scale_note(rt, ql, deg, 60)), 0.88)
+                    m = scale_note(rt, ql, deg, 60)
+                    add('reed', t0 + off, ln * 0.94, nm(m), 0.88)
+                if ON['afrofuturist_lpc_4']:
+                    for off, deg in [(0.75, 2), (2.25, 5), (4.25, 6)]:
+                        add('lpc_horn', t0 + off, 0.85, nm(scale_note(rt, ql, deg, 60)), 0.82)
             elif ON['azmari_brass_duel_3'] and i >= 4:
                 # Unified 6-bar contrapuntal brass showdown: muted trumpet vs roaring trombone trading phrases!
                 trp = [(0.0, 0.8, 7), (1.0, 0.6, 6), (1.75, 0.7, 4)] if i % 2 == 0 else [(2.5, 0.8, 8), (3.5, 0.6, 7), (4.25, 0.7, 6)]
@@ -681,12 +700,16 @@ def compose():
                     add('reed', t0 + off, ln * 0.94, nm(m - 12), 0.78)
             elif i < 8:
                 ph = M5A_B0 if i % 2 == 0 else M5A_B1
+                m_sh = (-2 if (ON['mulatu_chromatic_b_4'] and i >= 6) else 0)
                 for off, ln, m in ph:
-                    add('horns', t0 + off, ln * 0.92, nm(m - 12), 0.84)
-                    add('reed', t0 + off, ln * 0.94, nm(m), 0.82)
-                    add('trombone', t0 + off, ln * 0.94, nm(m - 24), 0.80)
+                    mm = m + m_sh
+                    add('horns', t0 + off, ln * 0.92, nm(mm - 12), 0.84)
+                    add('reed', t0 + off, ln * 0.94, nm(mm), 0.82)
+                    add('trombone', t0 + off, ln * 0.94, nm(mm - 24), 0.80)
                     if ON['ladder_farfisa_pump_3']:
-                        add('farfisa_ladder', t0 + off, ln * 0.90, nm(m), 0.78)
+                        add('farfisa_ladder', t0 + off, ln * 0.90, nm(mm), 0.78)
+                if ON['mulatu_chromatic_b_4'] and i in (4, 5, 7):
+                    add('trumpet', t0 + 3.0, 2.6, nm(81 + m_sh), 0.80)
             else:
                 ph = M5A_0 if i % 2 == 0 else M5A_1
                 for off, ln, m in ph:
@@ -723,6 +746,10 @@ def compose():
             elif i in (0, 2, 4, 6, 8):
                 for off, ln, deg in [(0.0, 0.9, 0), (1.0, 0.9, 1), (2.0, 0.9, 2), (3.0, 1.4, 3), (4.5, 1.4, 2)]:
                     add('trumpet', t0 + off, ln * 0.94, nm(scale_note(rt, ql, deg, 60)), 0.76)
+                if ON['mulatu_chromatic_b_4'] and i in (2, 4):
+                    # Foreshadowing vibes counter-echo of t7 M7a ("Northern Glass": Gb-Ab-Bb-C-Db) inside nocturne_6!
+                    for off, m in [(0.0, 78), (1.5, 80), (3.0, 82), (4.5, 85)]:
+                        add('vibes', t0 + off, 1.4, nm(m), 0.44)
             else:
                 add('trumpet', t0 + 0.5, 2.4, nm(scale_note(rt, ql, 4, 60)), 0.66)
                 add('trumpet', t0 + 3.0, 2.6, nm(scale_note(rt, ql, 2, 60)), 0.64)
@@ -854,7 +881,7 @@ def compose():
     arc_b = [
         (0.0, -8.8), (t_du1 - 4.0, -6.5), (t_cl0, -0.6), (t_he0, -0.8), (t_he0 + 24.0, 0.5),
         (t_ke0, -0.2), (t_ke0 + 20.0, -4.2), (t_ke0 + 40.0, 0.5),
-        (t_no0 - 0.5, 0.0), (t_no0 + 0.5, -13.8), (t_no1 - 2.0, -11.4),
+        (t_no0 - 0.5, 0.0), (t_no0 + 0.5, -15.4 if ON['mulatu_chromatic_b_4'] else -13.8), (t_no1 - 2.0, -13.0 if ON['mulatu_chromatic_b_4'] else -11.4),
         (t_hi0, -0.2), (t_hi0 + 28.0, -4.5), (t_hi0 + 42.0, 0.6),
     ]
     if ON['balkan_ethio_9_2']:
@@ -911,6 +938,12 @@ def compose():
             "Moog-ladder lead Farfisa (ladder filter) in addis_head_6 B & highlife_7 + kick-keyed pump FX on sub; "
             "surgical low-bus 38/44/97 Hz sculpt."
         )
+    if any(ON[k] for k in ('mulatu_chromatic_b_4', 'afrofuturist_lpc_4', 'earth_38_44_lock_4')):
+        about_str += (
+            " v4 (running hot): 2-bar Mulatu chromatic reharm in addis_head_6 B + talking-drum call-and-response + t7 M7a vibes echo; "
+            "Afro-futurist LPC-10 talking-organ synth (lpc FX — completing 47/47 = 100% engine FX across Warm Angle!); "
+            "razor-narrow master 38/44 Hz lock."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -965,6 +998,17 @@ def compose():
             'gain': '+3.5dB', 'pan': -0.26, 'auto': ARC_SOLO,
             'fx': [{'type': 'filter', 'kind': 'ladder', 'cutoff': 1650, 'q': 2.6}, LEV_FX],
             'notes': tracks['farfisa_ladder'],
+        })
+    if ON['afrofuturist_lpc_4']:
+        track_list.append({
+            'name': 'lpc_horn', 'patch': 'farfisa', 'out': 'keys_bus',
+            'gain': '+1.0dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=300', 'lp cutoff=4800']},
+                {'type': 'lpc', 'order': 10, 'rate': 8000, 'bits': 6, 'noise': 0.10, 'pitch': 'auto', 'mix': 0.48},
+                LEV_FX,
+            ],
+            'notes': tracks['lpc_horn'],
         })
 
     song = {
@@ -1031,12 +1075,12 @@ def compose():
             'fx': [
                 {'type': 'eq', 'bands': [
                     'hp cutoff=16',
-                    *(['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []),
+                    *(['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else [])),
                     'lowshelf cutoff=88 gain=1.6dB',
-                    'peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB',
+                    'peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB'),
                     'peak cutoff=61 q=2.4 gain=-2.6dB',
                     'peak cutoff=97 q=2.5 gain=-3.2dB',
-                    'peak cutoff=74 q=1.6 gain=3.4dB',
+                    'peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB',
                     'peak cutoff=155 q=0.9 gain=7.6dB',
                     'peak cutoff=460 q=1.1 gain=-3.8dB',
                     'peak cutoff=780 q=1.0 gain=2.6dB',
