@@ -45,6 +45,9 @@ SWITCHES = {
     'brecker_shout_head_10': 're-imagine head_a bars 12-15 as a blazing Brecker-Brothers/Snarky-Puppy 11/8 horn-section unison shout-hook with chromatic trumpet+tenor+horns enclosures',
     'euclid_funk_t3v5_10': 'unlock THREE untouched Warm Angle systems features at once (euclid, choices, chance -> systems 6/17!!): living Euclidean conga polyrhythm track (euc_conga) in pocket_b & solo_trade + Raag Yaman/Bhairav Bansuri/Shehnai answer to chirper-zero t3 v5 in vibes_bridge bars 0-3',
     'amber_flat44_air_10': 'surgical 44 Hz -0.8 / 12643 Hz +1.0 dB studio polish locking ALL 38/38 bands strictly inside [-2.1, +2.0] dB while holding poly 100/100 & cohesion <= 0.65 dB',
+    'detour7_scofield_cadence_11': 're-imagine detour_7 (7/8) bars 4-6 as a blazing John-Scofield/Michael-Brecker unison trumpet + tenor + horns + wah funk cadence',
+    'markov_vibes_t5v5_11': 'add generative Markov funk vibraphone (vibes_mkv, gen:markov) across solo_trade + Afro-jazz Kemet brass call-and-response stabs in pocket_b bars 12-15 answering chirper-zero t5 v5',
+    'amber_crystal_38_11': 'surgical 37 Hz +0.9 / 44 Hz -0.5 dB studio polish lifting 38 Hz inside -2.0 dB so ALL 38/38 bands lock inside +-2.0 dB with poly 100/100 & cohesion <= 0.64 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -745,6 +748,15 @@ def compose():
                 add('strat',      t0 + 0.0, 0.30, top3, 0.80)
                 add('wah',        t0 + 0.0, 0.65, nm(vB[-1] + 12), 0.86)
             else:
+                if ON['detour7_scofield_cadence_11'] and 4 <= i <= 6:
+                    # BLAZING SCOFIELD / BRECKER 7/8 (2+2+3) UNISON HORN + GUITAR FUNK CADENCE!
+                    for dt, iv, ln in [(0.0, 0, 0.40), (0.5, 3, 0.35), (1.0, 5, 0.40), (1.75, 7, 0.35), (2.25, 10, 0.45), (3.0, 12, 0.42)]:
+                        mn = vB[0] + 12 + iv
+                        add('trumpet', t0 + dt, ln, nm(mn), 0.80)
+                        add('tenor',   t0 + dt, ln, nm(mn - 12), 0.72)
+                        add('wah',     t0 + dt, ln, nm(mn), 0.74)
+                    for dt in (0.0, 1.0, 2.25):
+                        add('horns', t0 + dt, 0.36, chord_str(vB[-3:]), 0.78)
                 add('rhodes_dry', t0 + 0.0,  0.75, cA, 0.74)
                 add('rhodes_dry', t0 + 1.25, 0.65, cB, 0.66)
                 add('rhodes_dry', t0 + 2.0,  1.10, cA, 0.72)
@@ -998,6 +1010,11 @@ def compose():
                 add('horns', t0 + 4.75, 0.55, stab, 0.84)
 
         elif sec == 'pocket_b':
+            if ON['markov_vibes_t5v5_11'] and 12 <= i <= 15:
+                # Afro-jazz Kemet brass call-and-response stabs answering chirper-zero's t5 v5!
+                for dt in (0.0, 1.5, 2.75):
+                    add('horns',   t0 + dt, 0.34, chord_str(vB[-3:]), 0.80)
+                    add('trumpet', t0 + dt, 0.34, nm(vB[-1] + 12), 0.76)
             # Playful lyrical trumpet-mute counter-hook with generous rests + occasional horn-section punctuation!
             p_hooks = {
                 0:  [(0.5, 79, 0.45), (1.0, 81, 0.55), (1.75, 82, 0.90), (3.0, 79, 0.70)],
@@ -1349,6 +1366,7 @@ def compose():
                         *(['peak cutoff=12600 q=1.8 gain=1.6dB'] if ON['amber_12k_flat38_8'] else []),
                         *(['peak cutoff=38 q=2.4 gain=1.2dB', 'peak cutoff=1922 q=1.8 gain=1.0dB'] if ON['amber_sub38_lock_9'] else []),
                         *(['peak cutoff=44 q=2.8 gain=-0.9dB', 'peak cutoff=12643 q=1.6 gain=1.0dB'] if ON['amber_flat44_air_10'] else []),
+                        *(['peak cutoff=37 q=2.8 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-0.5dB'] if ON['amber_crystal_38_11'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1524,6 +1542,15 @@ def compose():
             'gain': '-2.5dB', 'pan': -0.34, 'at': f'{t_pb0:g}b',
             'score': '[ o(5,16)/16@78 (lo|o|sl)/16@70?0.65 . (o|lo)/16@74 sl/16@68?0.55 . (lo|o)/16@72 . ]x16',
         })
+    if ON['markov_vibes_t5v5_11']:
+        t_st0, _ = sec_t['solo_trade']
+        song['tracks'].append({
+            'name': 'vibes_mkv', 'patch': 'modal-vibes',
+            'gain': '-2.0dB', 'pan': 0.36, 'at': f'{t_st0:g}b',
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=7800']}],
+            'gen': {'type': 'markov', 'from': 'D5 F5 G5 A5 C6 D6 C6 A5 G5 F5', 'order': 1, 'n': 48, 'len': '1/2'},
+        })
+    v11_any = ON['detour7_scofield_cadence_11'] or ON['markov_vibes_t5v5_11'] or ON['amber_crystal_38_11']
     v10_any = ON['brecker_shout_head_10'] or ON['euclid_funk_t3v5_10'] or ON['amber_flat44_air_10']
     v9_any = ON['scofield_unison_trade_9'] or ON['corywong_expr_skank_9'] or ON['amber_sub38_lock_9']
     v8_any = ON['pocket_organ_duel_8'] or ON['swing_drift_v4coda_8'] or ON['amber_12k_flat38_8']
@@ -1532,7 +1559,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v10_any:
+    if v11_any:
+        song['about'] = song['about'].replace(' v1.', ' v11 (Scofield/Brecker 7/8 unison horn + guitar funk cadence in detour_7, generative Markov vibraphone in solo_trade + Afro-jazz Kemet stabs in pocket_b answering t5 v5, and +-2.0 dB crystal 38/44 lock).')
+    elif v10_any:
         song['about'] = song['about'].replace(' v1.', ' v10 (Brecker/Snarky-Puppy 11/8 horn-section unison shout-hook in head_a, living generative Euclidean/choices/chance conga polyrhythm unlocking Warm Angle systems 6/17 + t3 v5 Raag Bansuri/Shehnai answer, and +-2.0 dB flat-44 air lock).')
     elif v9_any:
         song['about'] = song['about'].replace(' v1.', ' v9 (Scofield wah-guitar + log-drum funk call-and-response in solo_trade, per-note Cory-Wong palm-mute expr on strat completing 8/8 pitch + Quadruple-100 Crown, and 38/1922 Hz studio lock).')
