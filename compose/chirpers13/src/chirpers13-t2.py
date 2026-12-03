@@ -24,6 +24,9 @@ SWITCHES = {
     'copper_quote_bridge_3': 'quote t1 Copper Horizon M1a motif on muted trumpet & tenor in 6/4 vibes_bridge bars 4-11 + deepen vibes_bridge dynamic hush (-7.5 dB)',
     'duffing_synthbass_3': 'add Headhunters/Herbie nonlinear duffing-bass funk synth-bass layer across pocket_b, detour_7 & shout (short clean, held notes growl!)',
     'pocket_chromatic_reharm_3': 'reharmonise pocket_b bars 8-15 over a chromatic bass descent (G-Gb-F-E-Eb-D-Db-C) with horn-section funk punches & strat-quack 16th chops',
+    'farfisa_head_funk_4': '2-bar stop-time break in groove bars 6-7 launching into head_a + sizzling 70s farfisa combo-organ riffs & stabs across groove/head_a A2/shout A2',
+    'log_drum_pocket_4': 'bouncing Amapiano/modern-fusion log-drum syncopations in pocket_b bars 0-7 & solo_trade + clean 38 Hz sub warmth (+2.6 dB)',
+    'silk_foreshadow_coda_4': 'foreshadow t3 Silk and Tabla M3a (Raag Yaman D-E-F#-G#-A-B-A) on vibes + mellotron-flute + trumpet-mute in coda_11 bars 2-5 handing into t3',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -180,6 +183,10 @@ def compose():
         tr_names.append('wah')
     if ON['duffing_synthbass_3']:
         tr_names.append('duff')
+    if ON['farfisa_head_funk_4']:
+        tr_names.append('farfisa')
+    if ON['log_drum_pocket_4']:
+        tr_names.append('logd')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -217,6 +224,24 @@ def compose():
             # 11/8 (3+3+3+2 = 5.5 beats) silky rolling jazz-funk pocket!
             is_shout = (sec == 'shout')
             is_head = (sec == 'head_a')
+            if sec == 'groove' and ON['farfisa_head_funk_4'] and i in (6, 7):
+                # SURPRISE 2-BAR STOP-TIME BREAK (naked congas + fretless + sizzling farfisa riff into head_a!)
+                if i == 6:
+                    add('kit', t0 + 0.0, 0.45, 'c', 0.78)
+                    add('kit', t0 + 0.0, 0.24, 'k', 0.88)
+                    add('kit', t0 + 0.0, 0.22, 'rs', 0.84)
+                    add('congas', t0 + 1.5, 0.20, 'sl', 0.72)
+                    add('congas', t0 + 2.5, 0.20, 'o',  0.68)
+                    add('congas', t0 + 3.5, 0.20, 'lo', 0.72)
+                    add('congas', t0 + 4.5, 0.20, 'sl', 0.76)
+                else:
+                    add('kit', t0 + 0.0, 0.24, 'k', 0.86)
+                    add('kit', t0 + 0.0, 0.22, 'rs', 0.84)
+                    add('congas', t0 + 1.0, 0.20, 'o',  0.70)
+                    add('congas', t0 + 2.0, 0.20, 'sl', 0.74)
+                    for dt, pc, vv in [(3.5,'t1',0.72),(3.75,'t2',0.74),(4.0,'s',0.80),(4.5,'t3',0.82),(5.0,'ft',0.86),(5.25,'s',0.88)]:
+                        add('kit', t0 + dt, 0.16, pc, vv)
+                continue
             # Ride bell / hi-hat texture shifts by section and 4-bar phrase
             cym_hi = 'rbs' if (is_shout and i >= 8) else ('rd' if (is_shout or (is_head and i >= 8)) else 'h1')
             cym_lo = 'rds' if cym_hi in ('rd', 'rbs') else 'hs'
@@ -404,7 +429,11 @@ def compose():
                 add('kit', t0 + 5.75, 0.20, 't2', 0.64)
 
         elif sec == 'coda_11':
-            # Gently winding down out of shout
+            # Gently winding down out of shout (drumless Raag Yaman twilight in bars 2-5 under silk_foreshadow_coda_4!)
+            if ON['silk_foreshadow_coda_4'] and i >= 2:
+                if i == 2:
+                    add('kit', t0, 0.70, 'sp', 0.42)
+                continue
             fade = max(0.45, 1.0 - i * 0.09)
             for k_idx in (0, 3, 6, 9):
                 add('kit', t0 + k_idx * 0.5, 0.35, 'rd' if k_idx == 0 else 'rds', 0.58 * fade)
@@ -512,6 +541,11 @@ def compose():
                        (2.0, fifth, 0.45), (2.75, octv, 0.45), (3.25, ninth, 0.35), (3.625, flat7, 0.35)]
             for dt, m, ln in pat:
                 add('fretless', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
+            if ON['log_drum_pocket_4'] and sec == 'pocket_b' and i < 8:
+                # Bouncing South-African-Amapiano-meets-jazz-funk pitched log-drum syncopations!
+                lr_n = r + 12
+                for dt, off, vv in [(0.75, 0, 0.82), (1.75, 7, 0.76), (2.25, 10, 0.80), (3.5, 0 if i % 2 == 0 else 5, 0.86)]:
+                    add('logd', t0 + dt, 0.28, nm(lr_n + off), vv)
             if ON['duffing_synthbass_3'] and sec == 'pocket_b' and i >= 8:
                 dr = r + 12
                 add('duff', t0 + 0.0,  0.28, nm(dr), 0.82)
@@ -578,6 +612,11 @@ def compose():
                 add('starcaster', t0 + 1.5, 2.2, chord_str(vB[1:]), 0.52)
             else:
                 add('starcaster', t0 + 3.0, 1.8, chord_str(vA[1:]), 0.50)
+            if ON['farfisa_head_funk_4'] and i in (6, 7):
+                # Sizzling Canterbury/70s Farfisa riff answering the bare stop-time break!
+                fp = sorted(set([x + 12 for x in vB]))
+                for j, (dt, ln) in enumerate([(1.5,0.40),(2.0,0.40),(2.5,0.65),(3.5,0.40),(4.0,0.40),(4.5,0.85)]):
+                    add('farfisa', t0 + dt, ln, nm(fp[(j + i) % len(fp)]), 0.84 if j in (2, 5) else 0.74)
 
         elif sec == 'head_a':
             # Spacious rhodes-rotary comp leaving room for horns + vibes sparkles on A2
@@ -589,6 +628,13 @@ def compose():
                 add('vibes', t0 + 0.0, 2.4, nm(vB[-1] + 12), 0.52)
                 add('vibes', t0 + 3.0, 2.0, nm(vA[-2] + 12), 0.48)
                 add('starcaster', t0 + 1.5, 2.0, chord_str(vB[1:]), 0.50)
+                if ON['farfisa_head_funk_4']:
+                    # Reedy, fluttering 70s Farfisa syncopated funk stabs & counter-answers in head_a A2!
+                    fch = chord_str(vB[-3:])
+                    add('farfisa', t0 + 0.0,  0.40, fch, 0.74)
+                    add('farfisa', t0 + 1.5,  0.35, fch, 0.70)
+                    add('farfisa', t0 + 3.0,  0.45, fch, 0.76)
+                    add('farfisa', t0 + 4.5,  0.75, nm(vB[-1] + 12), 0.80)
 
         elif sec == 'pocket_b':
             # Crisp dry stereo rhodes funk comping + Nile Rodgers strat-quack 16th skanks!
@@ -972,6 +1018,24 @@ def compose():
                 for dt, m, ln in [(0.5, 74, 0.45), (1.0, 77, 0.45), (1.5, 79, 1.20), (3.0, 81, 1.50)]:
                     add('trumpet', t0 + dt, ln, nm(m), 0.68)
                     add('tenor',   t0 + dt, ln, nm(m - 4), 0.62)
+            elif ON['silk_foreshadow_coda_4'] and i in (2, 3, 4, 5):
+                # Cross-track foreshadowing of chirper-zero's next track t3 "Silk and Tabla" M3a (Raag Yaman D-E-F#-G#-A-B-A)!
+                if i == 2:
+                    for dt, m, ln in [(0.5,74,0.65),(1.25,76,0.65),(2.0,78,0.75),(3.0,80,0.85),(4.0,81,1.25)]:
+                        add('vibes',   t0 + dt, ln * 1.5, nm(m), 0.72)
+                        add('flute',   t0 + dt, ln * 1.2, nm(m), 0.62)
+                elif i == 3:
+                    for dt, m, ln in [(0.0,83,0.85),(1.0,81,0.85),(2.0,80,0.85),(3.0,78,1.05),(4.25,76,1.15)]:
+                        add('vibes',   t0 + dt, ln * 1.5, nm(m), 0.68)
+                        add('flute',   t0 + dt, ln * 1.2, nm(m), 0.64)
+                elif i == 4:
+                    add('horns', t0 + 0.0, 3.2, chord_str(vA[-3:]), 0.56)
+                    for dt, m, ln in [(0.5,74,1.20),(2.0,78,1.20),(3.5,80,1.60)]:
+                        add('vibes', t0 + dt, ln * 1.5, nm(m), 0.60)
+                        add('flute', t0 + dt, ln * 1.2, nm(m), 0.58)
+                elif i == 5:
+                    for dt, m, ln in [(0.5,81,1.60),(2.5,78,1.40),(4.0,74,1.40)]:
+                        add('vibes', t0 + dt, ln * 1.6, nm(m), 0.56)
             elif i == 3:
                 for dt, m, ln in [(0.5, 77, 0.50), (1.5, 81, 1.40), (3.5, 79, 1.40)]:
                     add('trumpet', t0 + dt, ln, nm(m), 0.60)
@@ -1010,14 +1074,14 @@ def compose():
         ARC_BAND = env_pts([
             (0.0, -7.5), (t_in1 - 5.0, -6.0), (t_gr0, -1.5), (t_ha0, 0.0),
             (t_pb0, -0.5), (t_d70, 0.6), (t_vb0 - 0.5, 0.6), (t_vb0 + 0.5, vb_lo), (t_vb1 - 2.0, vb_hi),
-            (t_so0, -0.5), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
-            (t_c10 + 0.5, -3.0), (t_c40, -6.5), (t_c41, -9.0),
+            (t_so0, -0.5), *([(t_so0 + 15.5, -0.5), (t_so0 + 16.5, -6.0), (t_so0 + 31.5, -5.5), (t_so0 + 32.5, 0.2)] if ON['farfisa_head_funk_4'] else []), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
+            (t_c10 + 0.5, -4.5 if ON['silk_foreshadow_coda_4'] else -3.0), (t_c40, -7.0 if ON['silk_foreshadow_coda_4'] else -6.5), (t_c41, -9.0),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.5), (t_in1 - 5.0, -5.0), (t_gr0, -1.0), (t_ha0, 0.0),
             (t_pb0, -0.5), (t_d70, 0.8), (t_vb0 - 0.5, 0.8), (t_vb0 + 0.5, -3.5), (t_vb1 - 1.5, -3.0),
             (t_so0, 0.2), (t_sh0, 1.4), (t_sh1 - 0.5, 1.4),
-            (t_c10 + 0.5, -3.0), (t_c40, -6.0), (t_c41, -8.5),
+            (t_c10 + 0.5, -4.0 if ON['silk_foreshadow_coda_4'] else -3.0), (t_c40, -6.5 if ON['silk_foreshadow_coda_4'] else -6.0), (t_c41, -8.5),
         ])
     else:
         ARC_BAND = env_pts([
@@ -1085,6 +1149,7 @@ def compose():
                 {'type': 'eq', 'bands': (
                     [
                         'hp cutoff=24',
+                        *(['peak cutoff=38 q=1.1 gain=2.6dB'] if ON['log_drum_pocket_4'] else []),
                         'lowshelf cutoff=175 gain=3.5dB',
                         'peak cutoff=165 q=0.80 gain=3.2dB',
                         'peak cutoff=640 q=0.85 gain=-6.5dB',
@@ -1211,8 +1276,25 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=65', 'peak cutoff=340 q=1.1 gain=2.0dB', 'lp cutoff=2600']}, LEV_FX],
             'notes': tracks['duff'],
         })
+    if ON['farfisa_head_funk_4']:
+        song['tracks'].append({
+            'name': 'farfisa', 'patch': 'farfisa',
+            'gain': '+15.0dB', 'pan': -0.26, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=1800 q=1.0 gain=-2.5dB', 'lp cutoff=5600']}, LEV_FX],
+            'notes': tracks['farfisa'],
+        })
+    if ON['log_drum_pocket_4']:
+        song['tracks'].append({
+            'name': 'logd', 'patch': 'log-drum', 'out': 'drums',
+            'gain': '+4.0dB', 'pan': 0.14, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=40', 'lp cutoff=1900']}, LEV_FX],
+            'notes': tracks['logd'],
+        })
+    v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v3_any:
+    if v4_any:
+        song['about'] = song['about'].replace(' v1.', ' v4 (groove stop-time + 70s Farfisa funk riffs, Amapiano log-drum pocket, t3 Silk & Tabla M3a foreshadowing in coda_11).')
+    elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (t1 Copper Horizon M1a quote in vibes_bridge, Headhunters duffing-bass funk layer, chromatic pocket_b reharm).')
     elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (7/8 wah-lead detour, half-time/band-stop solo blowout, independent tenor counterpoint).')
