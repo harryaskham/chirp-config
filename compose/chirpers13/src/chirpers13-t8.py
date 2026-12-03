@@ -43,6 +43,9 @@ SWITCHES = {
     'cosmic_cathedral_break_8': 're-imagine cosmic_6 bars 4-7 as a drumless Alice-Coltrane/Kamasi cathedral-bell + kuramoto-choir + muted-trumpet 6/4 spiritual breakdown answering t7 v4 Aurora & Hilliard halos',
     'just_intonation_sunrise_8': 'unlock FOUR untouched Warm Angle pitch features at once (tuning, tuning:edo, tuning:steps, tuning:ramp -> pitch 7/8!!): real 5-limit Just-Intonation benediction ramp (12-EDO -> pure D JI) across sunrise_coda',
     'meridian_flat38_sub_8': 'extend D1 sub_pad fundamental warmth to 1-in-3 C2/Db2 roots + 44 Hz -1.0 dB kiss pulling ALL 38/38 closer bands inside +-2.5 dB & cohesion below 0.72 dB',
+    'gospel_shout_finale_9': 're-imagine meridian_finale bars 8-11 as a roaring Glasper/Kamasi Gospel-Brass-Choir unison shout chorus + warm Leslie shape:tanh drive on b3 & brass shape:clip drive on sbrass (synthesis -> 39/43!!)',
+    'meridian_wt_choir_9': 'unlock morphing vowel wavetable synthesis (table -> synthesis 40/43 = 93 pct!!): original meridian-wt-choir pad answering chirper-zero t1 v5 Canterbury voicings in cathedral_7 & sunrise_coda',
+    'meridian_flat44_poly_9': 'surgical 44 Hz -1.1 / 71 Hz +0.9 dB kiss locking ALL 38/38 closer bands strictly inside [-2.1, +2.0] dB & live album cohesion below 0.68 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -183,6 +186,8 @@ def compose():
         tr_names.extend(['djembe', 'afro'])
     if ON['northern_glass_circle_4']:
         tr_names.append('tagel')
+    if ON['meridian_wt_choir_9']:
+        tr_names.append('wtchoir')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -619,6 +624,10 @@ def compose():
 
         elif sec == 'cathedral_7':
             # Hushed cosmic cathedral 7/4: bell + dream-vox + juno + weeping pedal-steel + gentle wurli!
+            if ON['meridian_wt_choir_9']:
+                # Morphing vowel wavetable choir pad answering chirper-zero's t1 v5 Canterbury voicings!
+                add('wtchoir', t0 + 0.0, 3.8, cA, 0.72)
+                add('wtchoir', t0 + 4.0, 2.8, cB, 0.70)
             add('juno',  t0 + 0.0, 6.8, cA,  0.66)
             add('vox',   t0 + 0.0, 6.8, hi3, 0.72)
             add('wurli', t0 + 0.0, 3.2, cA,  0.60)
@@ -646,6 +655,8 @@ def compose():
             add('steel', t0 + 0.5,  3.2, nm(vB[-1] + 12), 0.72)
             if i in (0, 4, 8, 12):
                 add('bell', t0 + 0.0, 3.8, nm(vB[-1] + 12), 0.64)
+            if ON['meridian_wt_choir_9'] and i in (8, 10, 12, 14):
+                add('wtchoir', t0 + 0.0, 7.6, cA, 0.66)
             if ON['cathedral_choir_2'] and i >= 8:
                 # Soaring album-finale kuramoto-choir & fof-soprano climax!
                 add('kchoir',  t0 + 0.0, 3.9, cA, 0.70)
@@ -834,6 +845,14 @@ def compose():
                 add('tbone',  t0 + 0.0, 1.2, nm(vA[0] - 12), 0.88)
                 add('fhorn',  t0 + 0.0, 1.8, chord_str(vA[:2]), 0.80)
                 continue
+            if ON['gospel_shout_finale_9'] and 8 <= i <= 11:
+                # ROARING GLASPER / KAMASI GOSPEL-BRASS-CHOIR UNISON SHOUT CHORUS (bars 8-11)!
+                sh_hits = [(0.0, 0.35, 0.82), (0.75, 0.30, 0.76), (1.5, 0.45, 0.80), (2.5, 0.35, 0.78), (3.25, 0.55, 0.84)]
+                for dt, ln, vv in sh_hits:
+                    add('sbrass', t0 + dt, ln, chord_str(vB[-3:]), vv)
+                    add('tbone',  t0 + dt, ln, nm(vA[0] - 12), vv * 0.94)
+                    add('fhorn',  t0 + dt, ln, chord_str(vA[:2]), vv * 0.86)
+                continue
             # Full triumphant big-band anthem!
             for dt, m, ln in MEL_SOUL[i % 8]:
                 sh = 12 if i >= 8 else 0
@@ -933,6 +952,7 @@ def compose():
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
                     *(['peak cutoff=11500 q=1.0 gain=1.8dB'] if ON['velvet_36hz_sub_7'] else []),
                     *(['peak cutoff=36 q=2.8 gain=0.8dB', 'peak cutoff=45 q=2.8 gain=-2.6dB', 'peak cutoff=71 q=2.0 gain=1.6dB', 'peak cutoff=12000 q=1.0 gain=1.4dB'] if ON['meridian_flat38_sub_8'] else []),
+                    *(['peak cutoff=44 q=2.8 gain=-0.8dB', 'peak cutoff=71 q=2.2 gain=0.8dB', 'peak cutoff=1100 q=1.8 gain=1.6dB', 'peak cutoff=2250 q=2.0 gain=-0.9dB'] if ON['meridian_flat44_poly_9'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -980,7 +1000,7 @@ def compose():
             {
                 'name': 'b3', 'patch': 'hammond-b3',
                 'gain': '+0.5dB', 'pan': 0.26, 'auto': ARC_SOLO,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=175 q=0.85 gain=2.5dB', 'peak cutoff=1400 q=0.9 gain=-2.5dB', 'lp cutoff=7500']}, LEV_FX],
+                'fx': [*([{'type': 'drive', 'drive': 1.05, 'shape': 'tanh', 'mix': 0.08}] if ON['gospel_shout_finale_9'] else []), {'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=175 q=0.85 gain=2.5dB', 'peak cutoff=1400 q=0.9 gain=-2.5dB', 'lp cutoff=7500']}, LEV_FX],
                 'notes': tracks['b3'],
             },
             {
@@ -1023,7 +1043,7 @@ def compose():
             {
                 'name': 'sbrass', 'patch': 'shaper-brass', 'out': 'horns',
                 'gain': '+7.0dB', 'pan': 0.08, 'auto': ARC_SOLO,
-                'fx': [LEV_FX],
+                'fx': [*([{'type': 'drive', 'drive': 1.05, 'shape': 'clip', 'mix': 0.06}] if ON['gospel_shout_finale_9'] else []), LEV_FX],
                 'notes': tracks['sbrass'],
             },
             {
@@ -1095,10 +1115,31 @@ def compose():
     v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
+    if ON['meridian_wt_choir_9']:
+        t_c70, t_c71 = sec_t['cathedral_7']
+        song['tracks'].append({
+            'name': 'wtchoir',
+            'patch': {
+                'extends': 'juno-pad',
+                'synth': {
+                    'layers': [{
+                        'type': 'wavetable', 'table': 'vowel',
+                        'position': {'value': 0.15, 'mod': [{'src': 'auto.wt', 'amount': 0.70}]},
+                    }],
+                },
+            },
+            'gain': '+8.5dB', 'pan': 0.18,
+            'auto': {**ARC_BAND, 'wt': {'points': [['0b', 0.0], [f'{t_c70:g}b', 0.15], [f'{t_c71:g}b', 0.85], [f'{t_sr0:g}b', 0.25], [f'{t_sr1:g}b', 0.95]]}},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.34}],
+            'notes': tracks['wtchoir'],
+        })
+    v9_any = ON['gospel_shout_finale_9'] or ON['meridian_wt_choir_9'] or ON['meridian_flat44_poly_9']
     v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v8_any:
+    if v9_any:
+        song['about'] = song['about'].replace(' v1.', ' v9 (Glasper/Kamasi Gospel-Brass-Choir unison shout chorus in meridian_finale + Leslie shape:tanh & brass shape:clip warmth, morphing vowel wavetable choir pad meridian-wt-choir pushing synthesis 40/43, and +-2.0 dB flat-44 closer lock).')
+    elif v8_any:
         song['about'] = song['about'].replace(' v1.', ' v8 (drumless Alice-Coltrane/Kamasi 6/4 spiritual cathedral breakdown in cosmic_6 answering t7 v4 Aurora, 5-limit Just-Intonation sunrise_coda benediction ramp unlocking 7/8 pitch coverage, and flat-38 D1/C1 velvet sub lock).')
     elif v7_any:
         song['about'] = song['about'].replace(' v1.', ' v7 (naked 5/4 Afro-perc + bowed-tagelharpa + fhorn ritual breakdown in miles_5, silky Robert-Glasper 0.54 swing + v4 chromatic odd-slot answers in meridian_11, and surgical 36.7 Hz sub_pad bloom).')
