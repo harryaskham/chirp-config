@@ -41,6 +41,9 @@ SWITCHES = {
     'ecm_chamber_fughetta_8': 're-imagine ecm_7 bars 4-7 as a Brazilian-Nordic chamber fughetta (nylon + harp + fhorn contrapuntal answer to t3 v4 Raag Bhairav & t5 v4 Mulatu chromatic descent)',
     'twilight_ritard_map_8': 'unlock TWO untouched Warm Angle time features at once (tempo map + meter change -> time 6/7!): full meter map across all 5/4, 3/4, 6/8, 7/4, 7/8 sections + expressive 124->114 BPM Brazilian chamber ritardando in twilight_5',
     'baiao_surdo_poly_8': 'sharpen bar-1 surdo & tamborim downbeat contrast during perc_baiao_6 bars 4-7 pandeiro break snapping polymeter back to 100.0/100.0 while keeping bv 100/100 & all 38/38 bands inside +-2.1 dB',
+    'choro_pifano_clarinet_9': 'unlock TWO untouched physical-model wind synthesis voices (jet + reed -> synthesis 31/43!!): Pixinguinha/Hermeto-Pascoal Brazilian choro flute + wooden clarinet duet in baiao_6 bars 16-23 & valsa_3 bars 0-3',
+    'climax_t7v4_aurora_9': 'soaring Brazilian-Nordic answer to chirper-zero t7 v4 Lyle-Mays lift (Fm11 -> Dbmaj7#5) on physical flute + clarinet in climax_5 bars 4-7 launching into the bar-8 F# Lydian key-change',
+    'saffron_crystal_38_9': 'surgical 38 Hz +0.9 / 44 Hz -1.0 / 71 Hz +0.7 dB polish locking ALL 38/38 bands inside [-1.9, +1.9] dB & cohesion <= 0.58 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -196,6 +199,8 @@ def compose():
         tr_names.append('melodica')
     if ON['red_earth_tuba_bridge_4']:
         tr_names.extend(['tuba', 'fhorn'])
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9']:
+        tr_names.extend(['pifano', 'clar'])
     if ON['ks_harp_modinha_4']:
         tr_names.append('harp')
     tracks = {k: [] for k in tr_names}
@@ -595,6 +600,12 @@ def compose():
                 # Sweeping Claus-Ogerman lyrical string swells & descending suspensions in bossa_5 A2!
                 add('strings', t0 + 0.5, 2.2, chord_str([vA[-2]+12, vA[-1]+12]), 0.56)
                 add('strings', t0 + 2.75, 2.1, chord_str([vB[-2]+12, vB[-1]+12]), 0.58)
+            if is_clim and ON['climax_t7v4_aurora_9'] and 4 <= i <= 7:
+                # Soaring Brazilian-Nordic answer to chirper-zero's t7 v4 Lyle-Mays lift (Fm11 -> Dbmaj7#5) before the F# Lydian key-change!
+                lm_hi = [(0.5, 77, 1.4), (2.25, 80, 1.2), (3.5, 84, 1.3)] if i % 2 == 0 else [(0.5, 73, 1.4), (2.25, 81, 1.2), (3.5, 85, 1.3)]
+                for dt, m, ln in lm_hi:
+                    add('pifano', t0 + dt, ln, nm(m), 0.72)
+                    add('clar',   t0 + dt + 0.25, ln, nm(m - 12), 0.68)
             if is_clim:
                 for dt in (0.25, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5):
                     add('cava', t0 + dt, 0.22, top3, 0.64 if dt in (0.75, 2.25, 3.75) else 0.50)
@@ -619,6 +630,10 @@ def compose():
 
         elif sec == 'valsa_3':
             # INTIMATE DRUMLESS 3/4 BRAZILIAN VALSA/MODINHA CHAMBER BRIDGE!
+            if ON['choro_pifano_clarinet_9'] and 0 <= i <= 3:
+                # Intimate Rio choro wooden clarinet + airy flute counterpoint in valsa_3 bars 0-3!
+                add('clar',   t0 + 0.0, 1.8, nm(vB[1]), 0.66)
+                add('pifano', t0 + 1.5, 1.4, nm(vB[-1] + 12), 0.62)
             if ON['ks_harp_modinha_4']:
                 # Shimmering Brazilian chamber ks-harp arpeggios floating over the 3/4 modinha!
                 hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
@@ -672,6 +687,17 @@ def compose():
                     # Soaring sanfona chromatic build launching into the bar-22 band stop!
                     for j, (dt, ln) in enumerate([(0.0,0.65),(0.75,0.65),(1.5,0.65),(2.25,0.65)]):
                         add('sanfona', t0 + dt, ln, nm(pool_s[(j + i) % len(pool_s)]), 0.76 + 0.015 * (i - 12))
+            if ON['choro_pifano_clarinet_9'] and (not is_perc) and 16 <= i <= 23:
+                # Joyous Pixinguinha / Hermeto-Pascoal 6/8 Nordeste pífano flute (jet) + wooden clarinet (reed) hemiola duet!
+                pp = sorted(set([x + (12 if x < 72 else 0) for x in vB]))
+                if i % 2 == 0:
+                    for j, (dt, ln) in enumerate([(0.0,0.45),(0.5,0.45),(1.0,0.85),(2.0,0.85)]):
+                        add('pifano', t0 + dt, ln, nm(pp[(j + i) % len(pp)]), 0.72 if j in (0, 2) else 0.64)
+                    add('clar', t0 + 1.5, 1.3, nm(pp[0] - 12), 0.68)
+                else:
+                    for j, (dt, ln) in enumerate([(0.0,0.45),(0.75,0.45),(1.5,0.65),(2.25,0.65)]):
+                        add('clar', t0 + dt, ln, nm(pp[(j + 1) % len(pp)] - 12), 0.74 if j in (0, 2) else 0.66)
+                    add('pifano', t0 + 0.5, 1.0, nm(pp[-1]), 0.68)
             # Sparkling interlocking cavaquinho + rosewood modal-marimba!
             cava_pos = [0.0, 0.5, 1.25, 1.5, 2.25, 2.5] if not hemiola else [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
             if ON['melodica_bandolim_baiao_3']:
@@ -1064,6 +1090,7 @@ def compose():
                         *(['peak cutoff=115 q=1.0 gain=1.8dB'] if ON['velvet_brazil_eq_4'] else []),
                         *(['peak cutoff=38 q=1.4 gain=2.2dB', 'peak cutoff=460 q=1.4 gain=-2.0dB', 'peak cutoff=548 q=2.2 gain=2.0dB'] if ON['saffron_body_547_6'] else []),
                         *(['peak cutoff=165 q=1.4 gain=1.4dB', 'peak cutoff=548 q=2.2 gain=1.4dB', 'peak cutoff=641 q=2.0 gain=-1.2dB'] if ON['saffron_velvet_eq_7'] else []),
+                        *(['peak cutoff=38 q=2.4 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-1.0dB', 'peak cutoff=71 q=2.2 gain=0.7dB'] if ON['saffron_crystal_38_9'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1234,7 +1261,24 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['ecm_chamber_fughetta_8'] or ON['twilight_ritard_map_8'] or ON['baiao_surdo_poly_8']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9']:
+        song['tracks'].extend([
+            {
+                'name': 'pifano', 'patch': 'flute',
+                'gain': '+5.5dB', 'pan': -0.26, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'lp cutoff=8800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.24}],
+                'notes': tracks['pifano'],
+            },
+            {
+                'name': 'clar', 'patch': 'clarinet',
+                'gain': '+7.0dB', 'pan': 0.28, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'room', 'decay': '1.5s', 'mix': 0.20}],
+                'notes': tracks['clar'],
+            },
+        ])
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['saffron_crystal_38_9']:
+        song['about'] = song['about'].replace(' v1.', ' v9 (Pixinguinha/Hermeto-Pascoal physical flute [jet] + wooden clarinet [reed] Brazilian choro duet unlocking synthesis 31/43, climax_5 Lyle-Mays t7 v4 answer, and crystal +-1.9 dB 38-band lock).')
+    elif ON['ecm_chamber_fughetta_8'] or ON['twilight_ritard_map_8'] or ON['baiao_surdo_poly_8']:
         song['about'] = song['about'].replace(' v1.', ' v8 (Brazilian-Nordic chamber fughetta in ecm_7 answering t3/t5 v4, full meter-change tempo map with 124->114 BPM twilight ritardando, and sharpened bar-1 surdo polymeter lock).')
     elif ON['baiao_pandeiro_break_7'] or ON['milton_vocoder_valsa_7'] or ON['saffron_velvet_eq_7']:
         song['about'] = song['about'].replace(' v1.', ' v7 (Rio Carnaval naked pandeiro/surdo/tamborim/conga call-and-response break in perc_baiao_6, Milton-Nascimento choral vocoder whistle + soaring strings counter-voice in valsa_3 + t5 v3 Addis frevo answer, and surgical 133/548 Hz velvet studio kiss).')
