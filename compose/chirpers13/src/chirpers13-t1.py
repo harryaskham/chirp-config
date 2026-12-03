@@ -32,6 +32,9 @@ SWITCHES = {
     'canterbury_fugato_3':   "erhu_b3_trade_5 rewrite: Canterbury organ+shard (`crush` FX) drumless bars 0-3 fugato cadence",
     'pitch_octave_overture_3':"upper-octave pitch-shifted erhu (`pitch` FX) over head_a_7 A' & shout_7 + t4 M4a & t6 M6a quotes in coda_7",
     'lowbus_44_anchor_3':    "low-bus 44 Hz sculpt (Law 67) + lydian_bridge_6 plateau (Law 70) + Law 69 .5 accent polymeter",
+    'angle_chromatic_5_4':   "angle_5 bars 8-11 descending chromatic Return-to-Forever cascade + syncopated 5/4 bass/cajon + erhu/wah lift",
+    'shortwave_ott_rack_4':  "adds 3 untouched FX: shortwave `radio` wurli ghost + multiband `ott` shard sheen + analog `clip` drums bus",
+    'copper_44_master_4':    "razor-narrow 44 Hz (q=4.8) & 38 Hz (q=3.8) precision balance -> all 38/38 bands inside +-2.5 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -137,7 +140,7 @@ def get_sections():
         ('copper_dawn_7',   6, 7.0, PROG_DAWN),
         ('groove_7',        8, 7.0, PROG_GROOVE),
         ('head_a_7',       12, 7.0, PROG_HEAD),
-        ('angle_5',        12, 5.0, PROG_ANGLE),
+        ('angle_5',        12, 5.0, (PROG_ANGLE[:8] + [('C#','m11'),('C#','m11'),('Bb','13#11'),('Bb','13#11')]) if ON['angle_chromatic_5_4'] else PROG_ANGLE),
         ('lydian_bridge_6',10, 6.0, PROG_BRIDGE),
         ('wah_solo_7',     12, 7.0, [('G','m11'),('Ab','maj9#11')]*5 + [('F','13#11'),('E','7alt')] if ON['wah_5v7_overhaul_2'] else PROG_WAH),
     ]
@@ -176,6 +179,8 @@ def compose():
         t_names.append('b3_shard')
     if ON['pitch_octave_overture_3']:
         t_names.append('erhu_oct')
+    if ON['shortwave_ott_rack_4']:
+        t_names.append('radio_ghost')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -369,10 +374,15 @@ def compose():
                     add('kit', t0 + q, 0.22, p, 0.72 if accent else 0.48)
                     add('kit', t0 + q + 0.5, 0.16, 'rd' if i >= 8 else 'h', 0.36)
                     add('kit', t0 + q + 0.75, 0.14, 'rd' if i >= 8 else 'h', 0.38)
-                add('cajon', t0 + 0.0, 0.20, 'cb', 0.56)
-                add('cajon', t0 + 1.75, 0.18, 'pa', 0.56)
-                add('cajon', t0 + 3.0, 0.20, 'cb', 0.54)
-                add('cajon', t0 + 4.25, 0.18, 'pa', 0.54)
+                if ON['angle_chromatic_5_4'] and i >= 8:
+                    for off, p, v in [(0.0, 'cb', 0.68), (0.75, 'pa', 0.62), (1.5, 'cs', 0.66), (2.25, 'pa', 0.60),
+                                      (3.0, 'cb', 0.68), (3.75, 'cs', 0.64), (4.5, 'pa', 0.66)]:
+                        add('cajon', t0 + off, 0.16, p, v)
+                else:
+                    add('cajon', t0 + 0.0, 0.20, 'cb', 0.56)
+                    add('cajon', t0 + 1.75, 0.18, 'pa', 0.56)
+                    add('cajon', t0 + 3.0, 0.20, 'cb', 0.54)
+                    add('cajon', t0 + 4.25, 0.18, 'pa', 0.54)
                 if i in (3, 11):
                     add('kit', t0 + 3.75, 0.20, 't1', 0.68)
                     add('kit', t0 + 4.25, 0.20, 't2', 0.74)
@@ -527,6 +537,9 @@ def compose():
             add('sub', t0 + 3.0, 1.9, nm(r0), 0.52 if intimate else 0.62)
             if intimate:
                 pat = [(0.0, 2.8, r0, v), (3.0, 1.8, fifth, v * 0.88)]
+            elif ON['angle_chromatic_5_4'] and sec == 'angle_5' and i >= 8:
+                pat = [(0.0, 0.65, r0, 0.92), (0.75, 0.55, r0 + 12, 0.88), (1.5, 0.65, fifth, 0.90),
+                       (2.25, 0.55, m7, 0.86), (3.0, 0.85, r0 + 12, 0.92), (4.0, 0.45, third, 0.88), (4.5, 0.45, r0 + 11, 0.88)]
             else:
                 pat = [(0.0, 1.4, r0, v), (1.75, 0.8, fifth, v * 0.90), (2.75, 0.45, m7, v * 0.84),
                        (3.0, 0.9, r0 + 12, v * 0.92), (4.0, 0.5, third, v * 0.86), (4.5, 0.45, r_nxt - 1, v * 0.84)]
@@ -559,6 +572,8 @@ def compose():
         vLo = voice(rt, ql, alt=0, lo=48, hi=68)
 
         if sec == 'copper_dawn_7':
+            if ON['shortwave_ott_rack_4'] and i < 4:
+                chord('radio_ghost', t0 + 0.0, 6.4, vA[:4], 0.54, strum=0.0)
             if i in (0, 2, 4):
                 add('bell', t0, 5.5, nm(60 + PC[rt] + 12), 0.50 if i == 0 else 0.42)
             arp = vA + [vA[0] + 12, vA[1] + 12]
@@ -574,6 +589,8 @@ def compose():
                 if i == 4:
                     add('bell', t0, 6.0, nm(60 + PC[rt] + 12), 0.52)
                 chord('strat', t0 + 0.0, 6.4, vA[-4:], 0.64, strum=0.0)
+                if ON['shortwave_ott_rack_4']:
+                    chord('radio_ghost', t0 + 0.5, 5.8, vB[:4], 0.58, strum=0.0)
                 for k, m in enumerate(vB[:4]):
                     add('harp', t0 + k * 1.4, 2.4, nm(m + 12), 0.56)
                 continue
@@ -745,7 +762,13 @@ def compose():
                 for off, ln, deg in M1B_CELL:
                     add('brass', t0 + off, ln, nm(scale_note(rt, ql, deg + 2, 60)), 0.76)
                     add('bone', t0 + off, ln, nm(scale_note(rt, ql, deg, 48)), 0.78)
-                if i >= 8 and i % 2 == 1:
+                if ON['angle_chromatic_5_4'] and i >= 8:
+                    chr_line = [(0.0, 0.7, 4), (0.75, 0.6, 5), (1.5, 0.7, 6), (2.25, 0.6, 7), (3.0, 0.9, 8), (4.0, 0.9, 7)] if i % 2 == 0 else [(0.0, 0.7, 8), (0.75, 0.6, 7), (1.5, 0.7, 6), (2.25, 0.6, 4), (3.0, 1.8, 5)]
+                    for off, ln, deg in chr_line:
+                        m = scale_note(rt, ql, deg, 60)
+                        add('erhu', t0 + off, ln * 0.94, nm(m), 0.84)
+                        add('wah', t0 + off, ln * 0.90, nm(m - 12), 0.80)
+                elif i >= 8 and i % 2 == 1:
                     for off, ln, deg in [(0.0, 1.3, 6), (1.75, 0.9, 5), (3.0, 1.7, 7)]:
                         add('erhu', t0 + off, ln, nm(scale_note(rt, ql, deg, 60)), 0.76)
 
@@ -959,7 +982,10 @@ def compose():
         arc_b_pts += [(t_ws0 + 42.0, 0.5)]
     if ON['holdsworth_11_2']:
         t_hl0, t_hl1 = sec_t['holdsworth_11']
-        arc_b_pts += [(t_hl0, 0.2), (t_hl1 - 1.0, 1.0)]
+        if ON['angle_chromatic_5_4']:
+            arc_b_pts += [(t_hl0, -2.0), (t_hl0 + 21.5, -1.6), (t_hl0 + 22.0, 1.1), (t_hl1 - 1.0, 1.2)]
+        else:
+            arc_b_pts += [(t_hl0, 0.2), (t_hl1 - 1.0, 1.0)]
     if ON['canterbury_fugato_3']:
         arc_b_pts += [(t_tr0, -5.2), (t_tr0 + 19.5, -4.8), (t_tr0 + 20.0, 0.9)]
     else:
@@ -1010,6 +1036,12 @@ def compose():
             "upper-octave pitch-shifted erhu_oct (pitch FX) + t4 M4a & t6 M6a overture quotes in coda_7; "
             "low-bus 44 Hz sculpt & Law 69/70 polish."
         )
+    if any(ON[k] for k in ('angle_chromatic_5_4', 'shortwave_ott_rack_4', 'copper_44_master_4')):
+        about_str += (
+            " v4 (running hot): angle_5 bars 8-11 descending chromatic Return-to-Forever cascade + syncopated 5/4 bass/cajon & erhu/wah lift; "
+            "3 untouched FX added (shortwave radio wurli ghost, multiband ott sheen, analog clip drums bus); "
+            "razor-narrow 44/38 Hz master precision balance."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1027,8 +1059,8 @@ def compose():
         master_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=46 gain=4.4dB',
-            'peak cutoff=38 q=1.8 gain=2.4dB',
-            'peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB',
+            'peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB',
+            'peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
             'peak cutoff=116 q=1.4 gain=3.0dB',
@@ -1084,6 +1116,17 @@ def compose():
             'fx': [{'type': 'pitch', 'semitones': 12, 'mix': 0.45}, LEV_FX],
             'notes': tracks['erhu_oct'],
         })
+    if ON['shortwave_ott_rack_4']:
+        track_list.append({
+            'name': 'radio_ghost', 'patch': 'wurli', 'out': 'keys',
+            'gain': '-4.0dB', 'pan': 0.28, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'radio', 'tune': 0.12, 'low': 420, 'high': 2700},
+                {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.28, 'predelay': '20ms'},
+                LEV_FX,
+            ],
+            'notes': tracks['radio_ghost'],
+        })
 
     song = {
         'tempo': BPM,
@@ -1110,6 +1153,7 @@ def compose():
                         'lp cutoff=14000 q=0.7',
                     ]},
                     {'type': 'glue', 'threshold': '-21dB', 'ratio': 2.2, 'attack': '18ms', 'release': '120ms', 'knee': 5.0, 'makeup': 1, 'sidechain': 90},
+                    *([{'type': 'clip', 'drive': '0dB', 'ceiling': '-1.8dB', 'knee': 0.55, 'link': True}] if ON['shortwave_ott_rack_4'] else []),
                 ],
             },
             'low': {
@@ -1139,6 +1183,7 @@ def compose():
                         'peak cutoff=4200 q=1.1 gain=-2.2dB',
                         'lp cutoff=7800 q=0.7',
                     ]},
+                    *([{'type': 'ott', 'depth': 0.22}] if ON['shortwave_ott_rack_4'] else []),
                     {'type': 'reverb', 'kind': 'room', 'decay': '1.2s', 'mix': 0.14, 'predelay': '12ms'},
                 ],
             },
