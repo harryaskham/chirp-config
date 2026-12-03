@@ -32,6 +32,22 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.mix` | 4 | 4 | `0.22` in 2, 6; `0.3` in 4; `0.34` in 8 |  |
 | `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
 
+## `rhodes`: 4 songs, 4 tracks; as it comes in tracks 2, 3, 5, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+pump.attack` | 1 | 1 | `2ms` in 2 |  |
+| `+pump.curve` | 1 | 1 | `0.6` in 2 |  |
+| `+pump.depth` | 1 | 1 | `-3.5dB` in 2 |  |
+| `+pump.on` | 1 | 1 | `kit.k` in 2 |  |
+| `+orbit.doppler` | 1 | 1 | `0.1` in 5 |  |
+| `+orbit.radius` | 1 | 1 | `2.4` in 5 |  |
+| `+orbit.rate` | 1 | 1 | `0.16` in 5 |  |
+| `+delay.feedback` | 1 | 1 | `0.24` in 5 |  |
+| `+delay.mix` | 1 | 1 | `0.22` in 5 |  |
+| `+delay.time` | 1 | 1 | `3/8` in 5 |  |
+| `+delay.tone` | 1 | 1 | `2800` in 5 |  |
+
 ## `room-kit`: 4 songs, 4 tracks; as it comes in tracks 4, 5, 8
 
 | field | tracks | songs | values (the songs) | |
@@ -138,15 +154,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.predelay` | 1 | 1 | `18ms` in 2 |  |
 | `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
 | `+pan.width` | 1 | 1 | `1.3` in 5 |  |
-
-## `rhodes`: 2 songs, 2 tracks; as it comes in tracks 2, 3
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+pump.attack` | 1 | 1 | `2ms` in 2 |  |
-| `+pump.curve` | 1 | 1 | `0.6` in 2 |  |
-| `+pump.depth` | 1 | 1 | `-3.5dB` in 2 |  |
-| `+pump.on` | 1 | 1 | `kit.k` in 2 |  |
 
 ## `risset-bell`: 2 songs, 2 tracks; as it comes in tracks 1, 6
 
