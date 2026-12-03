@@ -26,6 +26,9 @@ SWITCHES = {
     'valsa_modinha_3': 'insert an intimate drumless 8-bar 3/4 Brazilian valsa/modinha chamber bridge (bandolim/mandolin + nylon + sanfona + piano) between bossa_5 and baiao_6',
     'climax_fsharp_lift_3': 'key-change reharmonisation of climax_5 bars 8-15 up a whole step (E Lydian -> F# Lydian, +2 semitones!) for an ecstatic final soar',
     'melodica_bandolim_baiao_3': 'Hermeto-Pascoal breathy melodica call-and-response + Hamilton-de-Holanda bandolim (mandolin) counter-lines in baiao_6/perc_baiao_6/climax_5 + lift marimba +2.5 dB',
+    'red_earth_tuba_bridge_4': 'roaring Bahia-Frevo/Afro-Brasil tuba in perc_baiao_6 + twilight_5 foreshadowing t5 M5b (Red Earth Tuba) + singing French horn in ecm_7 quoting t3 M3a (Silk & Tabla)',
+    'ks_harp_modinha_4': 'luminous concert ks-harp cascades in dawn_5/valsa_3/ecm_7/twilight_5 + naked 4-bar Rio roda-de-choro breakdown in baiao_6 bars 12-15',
+    'velvet_brazil_eq_4': 'warm velvet 3.8 kHz -3.2 dB / 115 Hz +1.8 dB studio polish taming bandolim/melodica/cavaquinho upper-mid sheen & pulling cohesion below 1.0 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -166,6 +169,10 @@ def compose():
         tr_names.append('bandolim')
     if ON['melodica_bandolim_baiao_3']:
         tr_names.append('melodica')
+    if ON['red_earth_tuba_bridge_4']:
+        tr_names.extend(['tuba', 'fhorn'])
+    if ON['ks_harp_modinha_4']:
+        tr_names.append('harp')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -266,6 +273,20 @@ def compose():
                     add('congas', t0 + 0.5, 0.18, 'sl', 0.80)
                     add('congas', t0 + 1.5, 0.18, 'lo', 0.82)
                     add('congas', t0 + 2.5, 0.18, 'sl', 0.86)
+                continue
+            if not is_perc and ON['ks_harp_modinha_4'] and 12 <= i <= 15:
+                # NAKED 4-BAR RIO RODA-DE-CHORO BREAKDOWN: room-kit drops out -> bare pandeiro + tamborim + congas!
+                add('samba', t0 + 0.0,  0.18, 'pd', 0.72)
+                add('samba', t0 + 0.75, 0.14, 'gz', 0.68)
+                add('samba', t0 + 1.5,  0.18, 'pd', 0.74)
+                add('samba', t0 + 2.25, 0.14, 'tm', 0.70 if i % 2 == 0 else 0.56)
+                add('samba', t0 + 2.75, 0.14, 'gz', 0.72)
+                add('congas', t0 + 0.5,  0.20, 'o',  0.66)
+                add('congas', t0 + 1.25, 0.18, 'sl', 0.72)
+                add('congas', t0 + 2.5,  0.20, 'lo', 0.68)
+                if i == 15:
+                    for dt, pc, vv in [(1.5,'t1',0.70),(1.75,'t2',0.74),(2.0,'s',0.78),(2.5,'t3',0.82),(2.75,'s',0.86)]:
+                        add('room', t0 + dt, 0.15, pc, vv)
                 continue
             hemiola = (i % 4 in (2, 3))  # 2+2+2 hemiola on bars 2-3 of each 4-bar phrase!
             if i in (0, 8, 12, 16):
@@ -391,9 +412,23 @@ def compose():
                     add('bass', t0 + 2.0, 0.45, nm(r + 2), 0.84)
                     add('bass', t0 + 2.5, 0.48, nm(r + 5), 0.88)
                 continue
+            if sec == 'baiao_6' and ON['ks_harp_modinha_4'] and 12 <= i <= 15:
+                # Bare roda-de-choro breakdown: acoustic bass rests until bar-15 pickup!
+                if i == 15:
+                    add('bass', t0 + 2.0, 0.45, nm(r), 0.78)
+                    add('bass', t0 + 2.5, 0.48, nm(fifth), 0.84)
+                continue
             # Bouncy 6/8 baião bass locking surdo/hemiola!
             hemiola = (i % 4 in (2, 3))
             add('sub_pad', t0 + 0.0, 2.8, nm(r), 0.66)
+            if sec == 'perc_baiao_6' and ON['red_earth_tuba_bridge_4']:
+                # ROARING BAHIA-FREVO / AFRO-BRASIL TUBA (answering t5 "Red Earth Brass" M5b!)
+                if not hemiola:
+                    tpat = [(0.0, r, 0.65), (0.75, fifth, 0.55), (1.5, r, 0.65), (2.25, octv if i % 2 == 0 else flat7, 0.55)]
+                else:
+                    tpat = [(0.0, r, 0.75), (1.0, fifth, 0.75), (2.0, octv, 0.75)]
+                for dt, m, ln in tpat:
+                    add('tuba', t0 + dt, ln, nm(m), 0.84 if dt == 0.0 else 0.76)
             if not hemiola:
                 pat = [(0.0, r, 0.65), (0.75, fifth, 0.65), (1.5, r, 0.60), (2.25, octv if i % 2 == 0 else flat7, 0.65)]
             else:
@@ -413,6 +448,10 @@ def compose():
                 add('bass', t0 + 0.0, 2.6, nm(r), fade)
                 add('bass', t0 + 3.0, 1.7, nm(fifth), fade - 0.08)
                 add('sub_pad', t0 + 0.0, 4.5, nm(r), 0.54 * fade)
+            if ON['red_earth_tuba_bridge_4'] and i in (0, 1, 2, 3):
+                # Warm 5/4 (3+2) M5b ("Red Earth Tuba") foreshadowing right before t5 launches!
+                for dt, m, ln, vv in [(0.0, r, 1.1, 0.72), (1.5, fifth, 0.9, 0.66), (3.0, flat7 if i % 2 == 0 else third, 0.9, 0.68), (4.0, r, 0.85, 0.64)]:
+                    add('tuba', t0 + dt, ln, nm(m), vv * (1.0 - 0.08 * i))
             elif i == 6:
                 add('bass', t0 + 0.0, 8.5, nm(r), 0.60)
                 add('sub_pad', t0 + 0.0, 8.5, nm(r), 0.52)
@@ -427,6 +466,10 @@ def compose():
 
         if sec == 'dawn_5':
             # Sunlit solo fingerpicked ks-nylon bossa in 5/4 + gentle piano pearls from bar 4!
+            if ON['ks_harp_modinha_4']:
+                hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                for j, dt in enumerate((0.5, 1.5, 2.5, 3.75)):
+                    add('harp', t0 + dt, 1.8, nm(hp_p[(j + i) % len(hp_p)]), 0.64 if j in (0, 2) else 0.52)
             arp = [vA[0], vA[1], vA[2], vA[3], vB[-1]]
             for dt, m in [(0.0, arp[0]), (0.5, arp[1]), (1.0, arp[2]), (1.5, arp[3]),
                           (2.25, arp[4]), (3.0, arp[1]), (3.5, arp[2]), (4.25, arp[3])]:
@@ -484,6 +527,11 @@ def compose():
 
         elif sec == 'valsa_3':
             # INTIMATE DRUMLESS 3/4 BRAZILIAN VALSA/MODINHA CHAMBER BRIDGE!
+            if ON['ks_harp_modinha_4']:
+                # Shimmering Brazilian chamber ks-harp arpeggios floating over the 3/4 modinha!
+                hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.5)):
+                    add('harp', t0 + dt, 1.4, nm(hp_p[(j + i) % len(hp_p)]), 0.72 if j in (0, 3) else 0.58)
             w_arp = [vA[0], vA[1], vA[2], vB[-1], vA[2], vB[-2]]
             for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.5)):
                 add('nylon', t0 + dt, 0.75, nm(w_arp[j]), 0.76 if j in (0, 3) else 0.64)
@@ -584,6 +632,19 @@ def compose():
                     add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
             # Gossamer ECM mellotron-strings bed!
             add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.62)
+            if ON['ks_harp_modinha_4']:
+                # Luminous ECM concert ks-harp cascades across beats 1-7!
+                hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                for j, dt in enumerate((0.25, 1.0, 1.75, 2.5, 3.5, 4.25, 5.25, 6.0)):
+                    add('harp', t0 + dt, 1.8, nm(hp_p[(j + i) % len(hp_p)]), 0.70 if j in (0, 4) else 0.56)
+            if ON['red_earth_tuba_bridge_4'] and 4 <= i <= 9:
+                # SINGING FRENCH HORN QUOTING CHIRPER-ZERO'S t3 "SILK AND TABLA" M3a (Raag Yaman in E Lydian: E-F#-G#-A#-B-C#-B)!
+                if i % 2 == 0:
+                    q_m3a = [(0.5, 64, 1.1), (1.75, 66, 1.1), (3.0, 68, 1.2), (4.25, 70, 1.2), (5.5, 71, 1.4)]
+                else:
+                    q_m3a = [(0.5, 73, 1.2), (1.75, 71, 1.2), (3.0, 70, 1.2), (4.25, 68, 1.2), (5.5, 66, 1.4)]
+                for dt, m, ln in q_m3a:
+                    add('fhorn', t0 + dt, ln, nm(m), 0.80)
 
         elif sec == 'piano_solo_5':
             hi_pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
@@ -627,6 +688,10 @@ def compose():
 
         elif sec == 'twilight_5':
             fade = max(0.45, 0.72 - i * 0.04)
+            if ON['ks_harp_modinha_4'] and i < 7:
+                hp_p = sorted(set([x for x in vA] + [x + 12 for x in vB]))
+                for j, dt in enumerate((0.5, 1.75, 3.0, 4.0)):
+                    add('harp', t0 + dt, 1.9, nm(hp_p[(j + i) % len(hp_p)]), max(0.38, 0.64 - 0.05 * i))
             if i < 6:
                 add('nylon', t0 + 0.0, 2.2, cA, fade)
                 add('nylon', t0 + 2.5, 2.2, cB, fade - 0.05)
@@ -809,8 +874,10 @@ def compose():
                         'peak cutoff=46 q=1.2 gain=-2.5dB',
                         'peak cutoff=165 q=0.65 gain=7.2dB',
                         'peak cutoff=460 q=0.65 gain=-4.2dB',
+                        *(['peak cutoff=115 q=1.0 gain=1.8dB'] if ON['velvet_brazil_eq_4'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
+                        *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
                         'lp cutoff=13800 q=0.75',
                     ] if ON['ogerman_strings_eq_2'] else [
                         'hp cutoff=25',
@@ -920,8 +987,8 @@ def compose():
     if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
         song['tracks'].append({
             'name': 'bandolim', 'patch': 'mandolin',
-            'gain': '+12.5dB', 'pan': 0.20, 'auto': ARC_SOLO,
-            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=2400 q=1.0 gain=-2.5dB', 'lp cutoff=7800']}, LEV_FX],
+            'gain': '+11.5dB' if ON['velvet_brazil_eq_4'] else '+12.5dB', 'pan': 0.20, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=2400 q=1.0 gain=-2.5dB', *(['peak cutoff=3900 q=1.0 gain=-3.0dB'] if ON['velvet_brazil_eq_4'] else []), 'lp cutoff=7800']}, LEV_FX],
             'notes': tracks['bandolim'],
         })
     if ON['melodica_bandolim_baiao_3']:
@@ -931,8 +998,31 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=1600 q=1.0 gain=-3.0dB', 'lp cutoff=5600']}, LEV_FX],
             'notes': tracks['melodica'],
         })
+    if ON['red_earth_tuba_bridge_4']:
+        song['tracks'].append({
+            'name': 'tuba', 'patch': 'tuba',
+            'gain': '+1.5dB', 'pan': -0.10, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=42', 'peak cutoff=165 q=0.9 gain=2.5dB', 'lp cutoff=1800']}, LEV_FX],
+            'notes': tracks['tuba'],
+        })
+        song['tracks'].append({
+            'name': 'fhorn', 'patch': 'horn',
+            'gain': '+11.0dB', 'pan': 0.18, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=950 q=1.0 gain=-2.0dB', 'lp cutoff=4800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.2s', 'mix': 0.22}, LEV_FX],
+            'notes': tracks['fhorn'],
+        })
+    if ON['ks_harp_modinha_4']:
+        song['tracks'].append({
+            'name': 'harp', 'patch': 'ks-harp',
+            'gain': '+8.0dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=3400 q=1.0 gain=-2.5dB', 'lp cutoff=7600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.20}, LEV_FX],
+            'notes': tracks['harp'],
+        })
+    v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if v3_any:
+    if v4_any:
+        song['about'] = song['about'].replace(' v1.', ' v4 (Bahia-Frevo tuba & t5 M5b foreshadow + t3 M3a French horn quote in ecm_7, concert ks-harp & naked roda-de-choro break, velvet 3.8 kHz polish).')
+    elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (3/4 valsa/modinha chamber bridge with bandolim, F# Lydian climax key lift, Hermeto melodica & bandolim baião).')
     elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (Brazilian sanfona baião + batucada stop, choro nylon/piano trading 4s & ecm_7 duet, Ogerman strings).')
