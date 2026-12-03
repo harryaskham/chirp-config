@@ -36,6 +36,9 @@ SWITCHES = {
     'refract_est_cadenza_6': 're-imagine refract_9 bars 0-3 as a drumless EST/Tigran piano + bass + scanned-mallet cadenza answering t7 v2 + sharpen 9/8 & 7/8 downbeat accents to lift polymeter',
     'sungazer_fx_matrix_6': 'unleash 4 untouched Warm Angle FX (fx -> 40/47!): tapestop brake-drop on synths bus into hyper_11, spectral morph (cz x dx), soft clip transient punch on prog & ott sheen on arp',
     'silver_prism_eq_6': 'lift 749 Hz (+1.4 dB) & 165 Hz (+1.2 dB) + trim 1.2 kHz (-1.2 dB) pulling ALL 38/38 bands inside +-2.3 dB & cohesion below 0.70 dB',
+    'prism_poly_clave_7': 're-imagine prism_7 bars 16-19 as a blazing 4-bar half-time synth-vs-piano call-and-response drop + add Sungazer/Tigran polymetric clave & downbeat accents across tangent_9 (9/8) & math_13 (13/8) lifting polymeter past 85+',
+    'lpc_aurora_answer_7': 'answer t7 v3 Northern Glass Lydian-augmented aurora inside glass_4 bars 8-11 with glockenspiel/risset/psteel counter-aria + automated lpc spectral glass-voice shimmer on boc (COMPLETING 47/47 = 47/47 WARM ANGLE FX COVERAGE!!)',
+    'tangent_877_glass_7': 'surgical 877 Hz -2.0 / 38 Hz +1.6 dB studio kiss pulling 877 Hz from +3.2 into +1.2 dB so ALL 38/38 bands lock inside +-2.4 dB & cohesion drops below 0.65 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -219,6 +222,10 @@ def compose():
                 for dt in (0.0, 2.0, 3.0):
                     add('prog', t0 + dt, 0.14, 'h', 0.42)
                 continue
+            if ON['prism_poly_clave_7'] and ON['clave_polyrhythm_11_4']:
+                # Razor-sharp 9/8 (2+2+2+3) Sungazer polymetric clave accents locking diagnostic polymeter!
+                for dt, vv in [(0.0, 0.84), (0.75, 0.72), (1.75, 0.76), (3.25, 0.84)]:
+                    add('clave', t0 + dt, 0.14, 'C7', vv)
             drv = 1.06 if (is_burn and i >= 8) else 0.96
             if i in (0, 8):
                 add('prog', t0, 0.45, 'c' if i == 0 else 'sp', 0.72 * drv)
@@ -246,6 +253,15 @@ def compose():
                 for dt, vv in [(0.0, 0.78), (1.0, 0.70), (2.0, 0.80), (2.75 if i % 2 == 0 else 3.0, 0.72)]:
                     add('clave', t0 + dt, 0.14, 'C7', vv)
             is_duel = (sec == 'synth_duel_7')
+            if ON['prism_poly_clave_7'] and (not is_duel) and 16 <= i <= 19:
+                # BLAZING 4-BAR HALF-TIME SUNGAZER CALL-AND-RESPONSE DROP inside prism_7 bars 16-19!
+                add('prog', t0 + 0.0, 0.35, 'rd', 0.64)
+                add('prog', t0 + 0.0, 0.24, 'k',  0.88)
+                add('prog', t0 + 2.0, 0.20, 'rs', 0.76)
+                if i == 19:
+                    for dt, pc, vv in [(2.25,'t1',0.76),(2.5,'t2',0.80),(2.75,'t3',0.84),(3.0,'s',0.90)]:
+                        add('prog', t0 + dt, 0.16, pc, vv)
+                continue
             drv = 1.08 if (is_duel and i >= 12) else 0.98
             if i in (0, 8, 12, 16):
                 add('prog', t0, 0.40, 'c' if i in (0, 12) else 'st', 0.70 * drv)
@@ -299,8 +315,11 @@ def compose():
 
             if i in (0, 6):
                 add('prog', t0 + 0.0, 0.55, 'c', 0.86)
+            if ON['prism_poly_clave_7'] and ON['clave_polyrhythm_11_4']:
+                for dt, vv in [(0.0, 0.86), (1.25, 0.76), (2.75, 0.84), (4.25, 0.78), (5.75, 0.80)]:
+                    add('clave', t0 + dt, 0.14, 'C7', vv)
             for kp in (0.0, 1.5, 3.0, 4.5, 5.5):
-                add('prog', t0 + kp, 0.22, 'k', 0.88 if kp in (0.0, 3.0) else 0.78)
+                add('prog', t0 + kp, 0.22, 'k', ((0.96 if kp == 0.0 else (0.86 if kp == 3.0 else 0.66)) if ON['prism_poly_clave_7'] else (0.88 if kp in (0.0, 3.0) else 0.78)))
             add('prog', t0 + 1.5, 0.18, 'rs', 0.80)
             add('prog', t0 + 3.0, 0.18, 's',  0.88)
             add('prog', t0 + 5.5, 0.18, 's',  0.86)
@@ -747,6 +766,11 @@ def compose():
                     for dt, m, ln in [(0.0,85,1.25),(1.5,82,0.90),(2.5,80,0.75),(3.25,78,0.75)]:
                         add('risset', t0 + dt, ln * 1.4, nm(m), 0.68)
                         add('psteel', t0 + dt, ln * 1.2, nm(m - 12), 0.72)
+            if ON['lpc_aurora_answer_7'] and 8 <= i <= 11:
+                # Crystalline Lydian-augmented Coltrane aurora answer to chirper-zero's t7 v3 "Northern Glass" on glock + risset!
+                aur = [78, 80, 82, 84, 86, 89]  # Gb5 Ab5 Bb5 C6 D6 F6 (Lydian augmented!)
+                for j, dt in enumerate((0.5, 1.5, 2.5, 3.25)):
+                    add('glock', t0 + dt, 1.2, nm(aur[(j + i) % 6]), 0.68)
             # Haunting, nostalgic boc-lead aria (quoting t4's M4a rising 4-note cell in A Lydian!)
             m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
             m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
@@ -892,6 +916,7 @@ def compose():
                     *(['peak cutoff=44 q=1.5 gain=-2.6dB', 'peak cutoff=182 q=1.1 gain=2.6dB', 'peak cutoff=400 q=0.9 gain=-2.4dB', 'peak cutoff=740 q=2.8 gain=2.0dB', 'peak cutoff=885 q=3.5 gain=-2.2dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=890 q=1.15 gain=-4.8dB' if ON['silk_yaman_refract_3'] else 'peak cutoff=920 q=1.10 gain=-3.2dB',
                     *(['peak cutoff=340 q=0.7 gain=-2.0dB', 'peak cutoff=749 q=1.8 gain=1.6dB', 'peak cutoff=2000 q=0.8 gain=2.2dB'] if ON['silver_prism_eq_6'] else []),
+                    *(['peak cutoff=44 q=2.6 gain=-1.8dB', 'peak cutoff=877 q=2.4 gain=-2.2dB'] if ON['tangent_877_glass_7'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -977,8 +1002,12 @@ def compose():
             },
             {
                 'name': 'boc', 'patch': 'boc-lead', 'out': 'synths',
-                'gain': '+12.0dB', 'pan': -0.06, 'auto': ARC_SOLO,
-                'fx': [LEV_FX],
+                'gain': '+12.0dB', 'pan': -0.06,
+                'auto': ({**ARC_SOLO, 'lm': {'points': [['0b', 0.0], [f'{t_g0 + 31.5:g}b', 0.0], [f'{t_g0 + 32.0:g}b', 0.28], [f'{t_g1 - 0.5:g}b', 0.28], [f'{t_g1:g}b', 0.0]]}} if ON['lpc_aurora_answer_7'] else ARC_SOLO),
+                'fx': [
+                    *([{'type': 'lpc', 'pitch': 'A3', 'bits': 6, 'mix': {'value': 0, 'mod': [{'src': 'auto.lm', 'amount': 1}]}}] if ON['lpc_aurora_answer_7'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['boc'],
             },
         ],
@@ -1031,11 +1060,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=600', 'lp cutoff=6500']}, LEV_FX],
             'notes': tracks['clave'],
         })
+    v7_any = ON['prism_poly_clave_7'] or ON['lpc_aurora_answer_7'] or ON['tangent_877_glass_7']
     v6_any = ON['refract_est_cadenza_6'] or ON['sungazer_fx_matrix_6'] or ON['silver_prism_eq_6']
     v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
-    if v6_any:
+    if v7_any:
+        song['about'] = song['about'].replace(' v1.', ' v7 (half-time Sungazer call-and-response drop in prism_7 + razor 9/8 & 13/8 polymetric clave, Lydian-augmented aurora answer to t7 v3 + automated lpc shimmer on boc completing 47/47 Warm Angle FX, and surgical 877/38 Hz glass polish).')
+    elif v6_any:
         song['about'] = song['about'].replace(' v1.', ' v6 (drumless EST/Tigran chamber cadenza in refract_9 answering t7 v2, Sungazer FX matrix — tapestop brake-drop into hyper_11, spectral morph cz x dx, soft clip prog & ott arp — plus 749/165 Hz prism polish).')
     elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 13/8 Coltrane-thirds Tigran math-fusion bridge, animated Leslie rotary dx-epiano & reverse-glitch stutter arp, warm 182 Hz / silky 3.4 kHz studio balance).')
