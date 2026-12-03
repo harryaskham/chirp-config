@@ -1,0 +1,87 @@
+{
+ "kit": {
+  "h": {
+   "gain": "-5dB",
+   "patch": {
+    "play": {
+     "event_stable": true
+    },
+    "synth": {
+     "amp": {
+      "a": "0.5ms",
+      "d": "75ms",
+      "r": "25ms",
+      "s": 0
+     },
+     "layers": [
+      {
+       "machine": {
+        "decay": "65ms",
+        "part": "hat"
+       },
+       "type": "machine"
+      }
+     ]
+    }
+   },
+   "pitch": "E4"
+  },
+  "o": {
+   "gain": "-5dB",
+   "patch": {
+    "play": {
+     "event_stable": true
+    },
+    "synth": {
+     "amp": {
+      "a": "0.5ms",
+      "d": "260ms",
+      "r": "60ms",
+      "s": 0
+     },
+     "layers": [
+      {
+       "machine": {
+        "decay": "240ms",
+        "part": "hat"
+       },
+       "type": "machine"
+      }
+     ]
+    }
+   },
+   "pitch": "E4"
+  },
+  "p": {
+   "gain": "-1dB",
+   "patch": {
+    "play": {
+     "event_stable": true
+    },
+    "synth": {
+     "amp": {
+      "a": "0.5ms",
+      "d": "200ms",
+      "r": "60ms",
+      "s": 0
+     },
+     "layers": [
+      {
+       "machine": {
+        "bursts": 4,
+        "decay": "180ms",
+        "part": "clap"
+       },
+       "type": "machine"
+      }
+     ]
+    }
+   },
+   "pitch": "E3"
+  }
+ },
+ "play": {
+  "event_stable": true
+ },
+ "about": "BANKED by tools/patchbank.py (03 Dec 2026) from Copper Horizon v6 (track copper_machine): every extends and override resolved, so it stands by itself."
+}

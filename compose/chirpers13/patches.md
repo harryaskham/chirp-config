@@ -41,6 +41,14 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+delay.time` | 1 | 1 | `3/8` in 3 |  |
 | `+delay.tone` | 1 | 1 | `2400` in 3 |  |
 
+## `alto-sax`: 3 songs, 3 tracks; as it comes in tracks 2, 6, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+reverb.decay` | 3 | 3 | `1.6s` in 2; `1.8s` in 6; `2.8s` in 8 |  |
+| `+reverb.mix` | 3 | 3 | `0.22` in 2, 6; `0.34` in 8 |  |
+| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
+
 ## `horn`: 3 songs, 3 tracks; as it comes in tracks 4, 7, 8
 
 | field | tracks | songs | values (the songs) | |

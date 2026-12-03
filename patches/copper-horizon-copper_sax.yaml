@@ -1,0 +1,28 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "120ms",
+   "r": "140ms",
+   "s": 0.85
+  },
+  "filters": [
+   {
+    "cutoff": 4400,
+    "q": 1.1
+   }
+  ],
+  "layers": [
+   {
+    "breath": 0.45,
+    "bright": 0.54,
+    "exciter": "sax",
+    "type": "wind"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (03 Dec 2026) from Copper Horizon v6 (track copper_sax): every extends and override resolved, so it stands by itself."
+}
