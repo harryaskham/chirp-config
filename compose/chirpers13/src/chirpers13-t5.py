@@ -37,6 +37,9 @@ SWITCHES = {
     'mulatu_chromatic_b_4':"2-bar Mulatu chromatic reharm in addis_head_6 B (bars 4-7) + talking-drum call-and-response + t7 M7a vibes echo in nocturne_6",
     'afrofuturist_lpc_4':  "Afro-futurist Sun-Ra/Herbie LPC-10 talking-organ synth (`lpc` FX — completes 47/47 = 100% engine FX across Warm Angle!)",
     'earth_38_44_lock_4':  "razor-narrow master 38 Hz (+4.6 dB q=4.2) & 44 Hz (-13.4 dB q=4.6) lock -> ALL 38/38 bands strictly inside +-2.5 dB",
+    'kemet_tuba_trade_5':  "5/4 Sons-of-Kemet tuba vs muted-trumpet antiphonal trade in kemet_tuba_5 bars 8-11 + Afro-futurist bytebeat/shape:clip organ in highlife_7 & balkan_chase_9",
+    'afro_euclid_markov_5':"native West-African Euclidean agogo (euclid/chance/choices) + Ethio-pentatonic Markov vibes (gen:markov) + logistic var system (var system/gen:logistic/every/vary)",
+    'earth_coda_lift_5':   "lifts coda_4 closer ~+1.2 dB toward t6 opener + refines low/master cohesion",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -177,6 +180,8 @@ def compose():
         t_names.append('farfisa_ladder')
     if ON['afrofuturist_lpc_4']:
         t_names.append('lpc_horn')
+    if ON['kemet_tuba_trade_5']:
+        t_names.append('addis_bb_organ')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -580,15 +585,19 @@ def compose():
 
         elif sec == 'kemet_tuba_5':
             if not (4 <= i < 8):
-                for off, ln, vs in [(0.0, 1.2, vA), (2.25, 0.9, vB), (3.75, 0.9, vA)]:
-                    chord('farfisa', t0 + off, ln, vs[:4], 0.68)
+                if not (ON['kemet_tuba_trade_5'] and i >= 8):
+                    for off, ln, vs in [(0.0, 1.2, vA), (2.25, 0.9, vB), (3.75, 0.9, vA)]:
+                        chord('farfisa', t0 + off, ln, vs[:4], 0.68)
+                    chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.62)
                 for off, ln, vs in [(0.75, 0.45, vB[-3:]), (2.0, 0.5, vA[-3:]), (3.25, 0.45, vB[-3:]), (4.25, 0.45, vA[-3:])]:
                     chord('strat', t0 + off, ln, vs, 0.76)
-                chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.62)
 
         elif sec == 'nocturne_6':
             if i >= 6:
-                chord('farfisa', t0 + 0.0, 5.6, [x + 12 for x in vA[:3]], 0.50)
+                if ON['earth_coda_lift_5']:
+                    chord('piano', t0 + 0.0, 5.6, [x + 12 for x in vA[:3]], 0.48, strum=0.0)
+                else:
+                    chord('farfisa', t0 + 0.0, 5.6, [x + 12 for x in vA[:3]], 0.50)
 
         elif sec == 'highlife_7':
             if i in (4, 5):
@@ -607,9 +616,13 @@ def compose():
                 for hit_t in (0.0, 2.25, 4.5):
                     chord('farfisa', t0 + hit_t, 0.9, vA[:4], 0.84)
                 continue
-            for off, ln, vs in [(0.0, 1.4, vA), (2.25, 1.2, vB), (4.0, 1.4, vA), (5.75, 0.9, vB)]:
-                chord('farfisa', t0 + off, ln, vs[:4], 0.72)
-            chord('vibes', t0 + 0.0, 3.2, vB[:4], 0.60)
+            if ON['kemet_tuba_trade_5'] and i in (6, 7):
+                for off, m in [(0.0, vA[0] - 12), (2.0, vB[0] - 12), (4.0, vA[1] - 12), (5.5, vB[1] - 12)]:
+                    add('addis_bb_organ', t0 + off, 1.1, nm(m), 0.76)
+            else:
+                for off, ln, vs in [(0.0, 1.4, vA), (2.25, 1.2, vB), (4.0, 1.4, vA), (5.75, 0.9, vB)]:
+                    chord('farfisa', t0 + off, ln, vs[:4], 0.72)
+                chord('vibes', t0 + 0.0, 3.2, vB[:4], 0.60)
             if i >= 6:
                 for off, ln, vs in [(0.75, 0.45, vB[-3:]), (2.0, 0.5, vA[-3:]), (4.75, 0.45, vB[-3:])]:
                     chord('wah_strat' if ON['afro_wah_trade_2'] else 'strat', t0 + off, ln, vs, 0.80 if ON['afro_wah_trade_2'] else 0.76)
@@ -619,6 +632,9 @@ def compose():
             if ON['afrofuturist_lpc_4'] and 4 <= i < 7:
                 for off, m in [(0.0, vA[-1]), (2.0, vB[-1]), (3.0, vA[-2])]:
                     add('lpc_horn', t0 + off, 0.75, nm(m), 0.76)
+            if ON['kemet_tuba_trade_5'] and 4 <= i < 7:
+                for off, m in [(0.0, vA[0] - 12), (2.0, vB[0] - 12), (3.0, vA[1] - 12)]:
+                    add('addis_bb_organ', t0 + off, 0.70, nm(m), 0.72)
 
         elif sec == 'drum_brass_5':
             if ON['azmari_brass_duel_3'] and i < 4:
@@ -725,6 +741,14 @@ def compose():
                 for off, ln, deg in line:
                     m = scale_note(rt, ql, deg, 60)
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.84)
+            elif ON['kemet_tuba_trade_5'] and i >= 8:
+                # Blistering 5/4 antiphonal call-and-response: roaring tuba owns beats 0-2, muted trumpet + horns answer beats 2.5-4.75!
+                for off, ln, deg in [(2.5, 0.85, 6 if i % 2 == 0 else 7), (3.5, 0.65, 5), (4.25, 0.65, 4 if i % 2 == 0 else 2)]:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('trumpet', t0 + off, ln * 0.94, nm(m), 0.86)
+                    add('horns', t0 + off, ln * 0.90, nm(m - 12), 0.82)
+                for off, ln, deg in [(0.0, 0.8, 0), (1.0, 0.65, 2), (1.75, 0.65, 4)]:
+                    add('trombone', t0 + off, ln * 0.92, nm(scale_note(rt, ql, deg, 48)), 0.84)
             else:
                 for off, ln, deg in [(0.0, 0.7, 4), (1.0, 0.5, 5), (1.75, 0.7, 6), (3.0, 0.8, 4), (4.0, 0.7, 2)]:
                     m = scale_note(rt, ql, deg, 60)
@@ -776,6 +800,9 @@ def compose():
                     for off, ln, deg in f_ans:
                         m = scale_note(rt, ql, deg + (2 if i >= 2 else 0), 54)
                         add('farfisa' if i % 2 == 0 else 'wah_strat', t0 + off, ln * 0.90, nm(m + (12 if i % 2 == 0 else 0)), 0.86)
+                    if ON['kemet_tuba_trade_5']:
+                        add('addis_bb_organ', t0 + 0.0, 1.2, nm(scale_note(rt, ql, 0, 48)), 0.70)
+                        add('addis_bb_organ', t0 + 4.0, 1.2, nm(scale_note(rt, ql, 4, 48)), 0.68)
                 else:
                     line = [(0.0, 0.7, 0), (0.75, 0.5, 2), (1.5, 0.7, 4), (2.25, 0.7, 5), (3.0, 0.9, 6), (4.0, 0.8, 5), (5.0, 0.8, 4), (6.0, 0.8, 2)] if i % 2 == 0 else \
                            [(0.0, 0.8, 7), (1.0, 0.6, 6), (1.75, 0.7, 4), (2.75, 0.7, 5), (4.0, 1.1, 4), (5.25, 0.7, 2), (6.0, 0.8, 1)]
@@ -893,7 +920,7 @@ def compose():
         arc_b += [(t_db0, -0.4), (t_db0 + 20.0, 0.8)]
     arc_b += [
         (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 1.9), (t_sh1 - 0.5, 1.9),
-        (t_c60 + 0.5, -2.5), (t_c40, -1.2), (t_c41, -3.6),
+        (t_c60 + 0.5, -2.5), (t_c40, 0.2 if ON['earth_coda_lift_5'] else -1.2), (t_c41, -2.2 if ON['earth_coda_lift_5'] else -3.6),
     ]
 
     arc_s = [
@@ -911,7 +938,7 @@ def compose():
         arc_s += [(t_db0, 0.5)]
     arc_s += [
         (t_sh0, 1.8), (t_sh1 - 0.5, 1.8),
-        (t_c60 + 0.5, -2.5), (t_c40, -1.0), (t_c41, -3.4),
+        (t_c60 + 0.5, -2.5), (t_c40, 0.4 if ON['earth_coda_lift_5'] else -1.0), (t_c41, -2.0 if ON['earth_coda_lift_5'] else -3.4),
     ]
 
     ARC_BAND = env_pts(arc_b)
@@ -943,6 +970,12 @@ def compose():
             " v4 (running hot): 2-bar Mulatu chromatic reharm in addis_head_6 B + talking-drum call-and-response + t7 M7a vibes echo; "
             "Afro-futurist LPC-10 talking-organ synth (lpc FX — completing 47/47 = 100% engine FX across Warm Angle!); "
             "razor-narrow master 38/44 Hz lock."
+        )
+    if any(ON[k] for k in ('kemet_tuba_trade_5', 'afro_euclid_markov_5', 'earth_coda_lift_5')):
+        about_str += (
+            " v5 (running hot): 5/4 Sons-of-Kemet tuba vs muted-trumpet trade in kemet_tuba_5 bars 8-11 + Afro-futurist bytebeat/shape:clip "
+            "organ (addis_bb_organ); native West-African Euclidean agogo (euclid/chance/choices) + Ethiopian pentatonic Markov vibes "
+            "(gen:markov) + logistic var system (var system/gen:logistic/every/vary); +1.2 dB coda_4 lift toward t6 opener."
         )
 
     low_bands = [
@@ -1010,6 +1043,55 @@ def compose():
             ],
             'notes': tracks['lpc_horn'],
         })
+    if ON['kemet_tuba_trade_5']:
+        bb_filt = [{'kind': 'lp', 'cutoff': {'value': 2400, 'mod': [{'src': 'var.addis_chaos', 'amount': 1200}]}, 'q': 1.2}] if ON['afro_euclid_markov_5'] else [{'kind': 'lp', 'cutoff': 2800, 'q': 1.0}]
+        track_list.append({
+            'name': 'addis_bb_organ',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'bytebeat', 'bytebeat': {'formula': 't*(4+((t>>11)&3)+(((t>>11)&3)==3))', 'clock': 16744}},
+                    ],
+                    'filters': bb_filt,
+                    'amp': {'a': '12ms', 'd': '160ms', 's': 0.65, 'r': '140ms'},
+                },
+            },
+            'out': 'keys_bus', 'gain': '-12.0dB', 'pan': -0.20, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=3800']},
+                {'type': 'drive', 'shape': 'clip', 'drive': 1.6, 'mix': 0.30},
+                LEV_FX,
+            ],
+            'notes': tracks['addis_bb_organ'],
+        })
+    if ON['afro_euclid_markov_5']:
+        # Native West-African Euclidean (5,12) agogo bell timeline + probabilistic ghost hits + choices (clave_groove_6!)
+        track_list.append({
+            'name': 'euclid_agogo',
+            'patch': {
+                'extends': 'afro-perc',
+                'kit': {
+                    'ah': {'gain': '-2dB', 'pitch': 'B5', 'patch': {'synth': {'layers': [{'type': 'modal', 'modes': 'bell', 'decay': '0.28s', 'bright': 0.6, 'vary': 0.35}], 'amp': {'a': '1ms', 'd': '280ms', 's': 0.0, 'r': '80ms'}}}},
+                },
+            },
+            'out': 'perc_bus', 'gain': '-9.0dB', 'pan': 0.30, 'auto': ARC_BAND,
+            'at': f"{round(t_cl0, 3):g}b", 'repeat': 6, 'seed': 5,
+            'score': 'ah(5,12)/4 al/4?0.7 (ah|al)/4',
+            'fx': [LEV_FX],
+        })
+        # Ethiopian pentatonic Markov vibes counter-shimmer inside addis_head_6 A (bars 0-3)!
+        track_list.append({
+            'name': 'markov_vibes',
+            'patch': 'modal-vibes',
+            'out': 'keys_bus', 'gain': '-8.5dB', 'pan': -0.28, 'auto': ARC_SOLO,
+            'at': f"{round(t_he0 + 24.0, 3):g}b", 'seed': 5,
+            'gen': {
+                'type': 'markov',
+                'from': 'B4 D5 E5 F#5 A5 B5 A5 F#5 E5 D5',
+                'order': 1, 'n': 24, 'len': '1b',
+            },
+            'fx': [LEV_FX],
+        })
 
     song = {
         'tempo': BPM,
@@ -1075,12 +1157,12 @@ def compose():
             'fx': [
                 {'type': 'eq', 'bands': [
                     'hp cutoff=16',
-                    *(['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else [])),
+                    *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
-                    'peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB'),
+                    'peak cutoff=46.5 q=3.4 gain=-16.4dB' if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
                     'peak cutoff=61 q=2.4 gain=-2.6dB',
-                    'peak cutoff=97 q=2.5 gain=-3.2dB',
-                    'peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB',
+                    'peak cutoff=97 q=2.5 gain=-3.6dB' if ON['earth_coda_lift_5'] else 'peak cutoff=97 q=2.5 gain=-3.2dB',
+                    'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
                     'peak cutoff=460 q=1.1 gain=-3.8dB',
                     'peak cutoff=780 q=1.0 gain=2.6dB',
@@ -1095,12 +1177,21 @@ def compose():
         },
         'tracks': track_list,
     }
+    if ON['afro_euclid_markov_5']:
+        song['vars'] = {
+            'addis_chaos': {
+                'every': '1bar',
+                'smooth': '120ms',
+                'system': {'type': 'logistic', 'r': 3.75, 'x0': 0.42, 'n': 64, 'range': [0.2, 0.85]},
+            },
+        }
     return song, sec_t, total_b
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'vars', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
