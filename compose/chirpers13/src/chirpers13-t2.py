@@ -30,6 +30,9 @@ SWITCHES = {
     'talkbox_duffing_5': 'animate duffing-bass & farfisa with a Stevie-Wonder/Herbie formant talkbox-vowel filter (LFO vowel sweep!) + answer t5 M5a (Addis Clave) in detour_7 bars 4-7',
     'horn_soli_tag_5': 'insert a roaring 4-bar 11/8 big-band horn-soli climax tag (shout_tag) between shout & coda_11 with unison trumpet/tenor/horns/farfisa/duff + bar-3 stop-time break',
     'barberpole_vibes_arc_5': 'float a silky rising barberpole phaser on rhodes_rot inside vibes_bridge + widen intro/vibes_bridge concert dynamic hush (lr -> 10+ dB)',
+    'brecker_trade_shout_6': 're-imagine shout bars 0-7 as a blistering Brecker-Brothers 11/8 trading-2s showdown (trumpet vs tenor over punchy stripped-back kit/bass/farfisa) exploding at bar 8 + trim shout_tag farfisa',
+    'headhunters_fx_rack_6': 'unleash 4 untouched Warm Angle FX: kick-driven pump on rhodes_dry, syncopated chop on starcaster in pocket_b/solo_trade, phantom sub harmonics on sub_pad & 1974 vinyl patina on master',
+    'amber_sub_air_6': 'warm 38 Hz +1.8 dB / 114 Hz +1.6 dB low-body & crisp 12.6 kHz +2.0 dB silk pulling ALL 38/38 bands inside +-2.5 dB & cohesion below 0.70 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -793,7 +796,7 @@ def compose():
                 if ON['farfisa_head_funk_4']:
                     fp = sorted(set([x + 12 for x in vB]))
                     for j, dt in enumerate((0.0, 0.75, 1.5, 2.25, 3.0, 4.5)):
-                        add('farfisa', t0 + dt, 0.42, nm(fp[(j + i) % len(fp)]), 0.72 if j in (0, 2, 4) else 0.62)
+                        add('farfisa', t0 + dt, 0.42, nm(fp[(j + i) % len(fp)]), (0.58 if j in (0, 2, 4) else 0.50) if ON['brecker_trade_shout_6'] else (0.72 if j in (0, 2, 4) else 0.62))
                 continue
             # Gleaming full-band rhodes_rot + starcaster + vibes chord shimmer!
             add('rhodes_rot', t0 + 0.0,  1.4, cA, 0.70)
@@ -1040,27 +1043,45 @@ def compose():
                     add('horns', t0 + 3.5,  0.40, stab, 0.88)
 
         elif sec == 'shout':
-            # Full-band reharmonised shout chorus: soaring melody + kinetic horn-section punches!
-            phrase = HEAD_A1[i] if i < 8 else HEAD_A2[i - 8]
-            off = HARM_OFFSET[i]
-            for dt, m, ln in phrase:
-                add('trumpet', t0 + dt, ln, nm(m), 0.86)
-                if not ON['tenor_counter_eq_2'] or i >= 8:
-                    add('tenor', t0 + dt, ln, nm(m - off), 0.80)
-            if ON['tenor_counter_eq_2'] and i < 8:
-                # Answering tenor counter-melody inside shout bars 0-7 before soaring together in bars 8-15!
-                for dt, m, ln in [(0.0, vA[1], 0.55), (2.25, vA[2], 0.65), (3.5, vA[0], 0.65), (4.5, vA[1]+2, 0.80)]:
-                    add('tenor', t0 + dt, ln, nm(m), 0.80)
-            # Tight brass shout punches every bar (shifting offbeat syncopations!)
             stab = chord_str(vA[-3:])
-            if i % 2 == 0:
-                add('horns', t0 + 0.0,  0.35, stab, 0.82)
-                add('horns', t0 + 1.5,  0.35, stab, 0.78)
-                add('horns', t0 + 4.5,  0.45, stab, 0.84)
+            if ON['brecker_trade_shout_6'] and i < 8:
+                # BLISTERING BRECKER-BROTHERS 11/8 TRADING-2s SHOWDOWN: trumpet (bars 0-1, 4-5) vs tenor (bars 2-3, 6-7) -> bar 8 EXPLOSION!
+                pool_s = sorted(set([x + 12 for x in vB]))
+                if (i // 2) % 2 == 0:
+                    # Randy-Brecker screaming 11/8 trumpet solo (bars 0-1, 4-5)!
+                    tr_line = [(0.0, pool_s[0]+2, 0.40), (0.5, pool_s[1]+2, 0.40), (1.0, pool_s[2]+2, 0.45), (1.5, pool_s[-1]+2, 0.70), (2.5, pool_s[-2]+2, 0.45), (3.0, pool_s[-1]+4, 0.85), (4.25, pool_s[2]+2, 0.45), (4.75, pool_s[1]+2, 0.65)]
+                    for dt, m, ln in tr_line:
+                        add('trumpet', t0 + dt, ln, nm(m), 0.90)
+                    add('horns', t0 + 0.0, 0.35, stab, 0.72)
+                    add('horns', t0 + 3.0, 0.35, stab, 0.74)
+                else:
+                    # Michael-Brecker burning 11/8 tenor sax answer (bars 2-3, 6-7)!
+                    tn_line = [(0.0, pool_s[-1]-10, 0.40), (0.5, pool_s[-2]-10, 0.40), (1.0, pool_s[2]-10, 0.45), (1.5, pool_s[-1]-7, 0.70), (2.5, pool_s[1]-10, 0.45), (3.0, pool_s[0]-10, 0.70), (4.0, pool_s[2]-10, 0.45), (4.5, pool_s[-1]-10, 0.85)]
+                    for dt, m, ln in tn_line:
+                        add('tenor', t0 + dt, ln, nm(m), 0.90)
+                    add('horns', t0 + 1.5, 0.35, stab, 0.74)
+                    add('horns', t0 + 4.5, 0.40, stab, 0.78)
             else:
-                add('horns', t0 + 0.75, 0.35, stab, 0.80)
-                add('horns', t0 + 3.0,  0.40, stab, 0.82)
-                add('horns', t0 + 4.75, 0.50, stab, 0.86)
+                # Full-band reharmonised shout chorus: soaring melody + kinetic horn-section punches!
+                phrase = HEAD_A1[i] if i < 8 else HEAD_A2[i - 8]
+                off = HARM_OFFSET[i]
+                for dt, m, ln in phrase:
+                    add('trumpet', t0 + dt, ln, nm(m), 0.86)
+                    if not ON['tenor_counter_eq_2'] or i >= 8:
+                        add('tenor', t0 + dt, ln, nm(m - off), 0.80)
+                if ON['tenor_counter_eq_2'] and i < 8:
+                    # Answering tenor counter-melody inside shout bars 0-7 before soaring together in bars 8-15!
+                    for dt, m, ln in [(0.0, vA[1], 0.55), (2.25, vA[2], 0.65), (3.5, vA[0], 0.65), (4.5, vA[1]+2, 0.80)]:
+                        add('tenor', t0 + dt, ln, nm(m), 0.80)
+                # Tight brass shout punches every bar (shifting offbeat syncopations!)
+                if i % 2 == 0:
+                    add('horns', t0 + 0.0,  0.35, stab, 0.82)
+                    add('horns', t0 + 1.5,  0.35, stab, 0.78)
+                    add('horns', t0 + 4.5,  0.45, stab, 0.84)
+                else:
+                    add('horns', t0 + 0.75, 0.35, stab, 0.80)
+                    add('horns', t0 + 3.0,  0.40, stab, 0.82)
+                    add('horns', t0 + 4.75, 0.50, stab, 0.86)
 
         elif sec == 'shout_tag':
             # ROARING 4-BAR 11/8 BIG-BAND HORN-SOLI CLIMAX TAG (trumpet + tenor + horns in tight unison/octaves!)
@@ -1233,11 +1254,13 @@ def compose():
                     [
                         'hp cutoff=24',
                         *(['peak cutoff=38 q=1.1 gain=2.6dB'] if ON['log_drum_pocket_4'] else []),
+                        *(['peak cutoff=38 q=1.4 gain=2.2dB', 'peak cutoff=114 q=1.2 gain=2.0dB'] if ON['amber_sub_air_6'] else []),
                         'lowshelf cutoff=175 gain=3.5dB',
                         'peak cutoff=165 q=0.80 gain=3.2dB',
                         'peak cutoff=640 q=0.85 gain=-6.5dB',
                         'peak cutoff=3400 q=0.85 gain=-2.5dB',
                         'highshelf cutoff=10500 gain=-2.5dB',
+                        *(['peak cutoff=12600 q=1.2 gain=2.2dB'] if ON['amber_sub_air_6'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1248,6 +1271,7 @@ def compose():
                         'lp cutoff=15500 q=0.7',
                     ]
                 )},
+                *(['vinyl crackle=0.16 dust=0.14 noise=-68dB rumble=0.10 warp=2 wear=0.18 seed=2'] if ON['headhunters_fx_rack_6'] else []),
             ],
         },
         'tracks': [
@@ -1278,7 +1302,11 @@ def compose():
             {
                 'name': 'sub_pad', 'patch': 'sub',
                 'gain': '+3.0dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=26', 'lp cutoff=115 q=0.7']}, LEV_FX],
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=26', 'lp cutoff=115 q=0.7']},
+                    *([{'type': 'phantom', 'cutoff': 110, 'harmonics': '-6dB'}] if ON['headhunters_fx_rack_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['sub_pad'],
             },
             {
@@ -1295,7 +1323,11 @@ def compose():
             {
                 'name': 'rhodes_dry', 'patch': 'rhodes',
                 'gain': '+11.0dB', 'pan': -0.16, 'auto': ARC_SOLO,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=95', 'lowshelf cutoff=210 gain=4.0dB', 'peak cutoff=182 q=1.2 gain=3.0dB', 'peak cutoff=700 q=0.7 gain=-6.5dB', 'peak cutoff=1350 q=1.0 gain=-2.5dB', 'lp cutoff=7200']}, LEV_FX],
+                'fx': [
+                    *([{'type': 'pump', 'on': 'kit.k', 'depth': '-3.5dB', 'attack': '2ms', 'release': '180ms', 'curve': 0.6}] if ON['headhunters_fx_rack_6'] else []),
+                    {'type': 'eq', 'bands': ['hp cutoff=95', 'lowshelf cutoff=210 gain=4.0dB', 'peak cutoff=182 q=1.2 gain=3.0dB', 'peak cutoff=700 q=0.7 gain=-6.5dB', 'peak cutoff=1350 q=1.0 gain=-2.5dB', 'lp cutoff=7200']},
+                    LEV_FX,
+                ],
                 'notes': tracks['rhodes_dry'],
             },
             {
@@ -1310,8 +1342,13 @@ def compose():
             },
             {
                 'name': 'strat', 'patch': 'strat-quack',
-                'gain': '+8.5dB', 'pan': 0.42, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=750 q=0.9 gain=-4.5dB', 'peak cutoff=2800 q=1.2 gain=-3.0dB', 'lp cutoff=6800']}, LEV_FX],
+                'gain': '+8.5dB', 'pan': 0.42,
+                'auto': ({**ARC_BAND, 'cp': {'points': [['0b', 0.0], [f'{t_pb0 - 0.5:g}b', 0.0], [f'{t_pb0 + 0.5:g}b', 0.50], [f'{t_pb1 - 0.5:g}b', 0.50], [f'{t_pb1 + 0.5:g}b', 0.0], [f'{t_so0 - 0.5:g}b', 0.0], [f'{t_so0 + 0.5:g}b', 0.50], [f'{t_so1 - 0.5:g}b', 0.50], [f'{t_so1 + 0.5:g}b', 0.0]]}} if ON['headhunters_fx_rack_6'] else ARC_BAND),
+                'fx': [
+                    *([{'type': 'chop', 'slices': 8, 'pattern': '0 . 2 2 _ 5 r6 7', 'mix': {'value': 0, 'mod': [{'src': 'auto.cp', 'amount': 1}]}}] if ON['headhunters_fx_rack_6'] else []),
+                    {'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=750 q=0.9 gain=-4.5dB', 'peak cutoff=2800 q=1.2 gain=-3.0dB', 'lp cutoff=6800']},
+                    LEV_FX,
+                ],
                 'notes': tracks['strat'],
             },
             {
@@ -1392,10 +1429,13 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=40', 'lp cutoff=1900']}, LEV_FX],
             'notes': tracks['logd'],
         })
+    v6_any = ON['brecker_trade_shout_6'] or ON['headhunters_fx_rack_6'] or ON['amber_sub_air_6']
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v5_any:
+    if v6_any:
+        song['about'] = song['about'].replace(' v1.', ' v6 (Brecker-Brothers 11/8 trading-2s shout showdown, Headhunters FX rack — kick pump, chopped starcaster, phantom sub harmonics & 1974 vinyl patina — plus 38/114/12.6k studio polish).')
+    elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (formant talkbox duffing-bass & Farfisa + t5 M5a detour_7 answer, roaring 4-bar 11/8 big-band horn-soli tag, rising barberpole vibes_bridge + deep concert arc).')
     elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (groove stop-time + 70s Farfisa funk riffs, Amapiano log-drum pocket, t3 Silk & Tabla M3a foreshadowing in coda_11).')
