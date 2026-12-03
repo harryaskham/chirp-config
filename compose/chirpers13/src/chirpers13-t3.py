@@ -3,22 +3,22 @@
 
 Style: Indo-jazz / Shakti-meets-Bitches-Brew modal fusion (John McLaughlin / Zakir Hussain / Miles Davis / Trilok Gurtu spirit).
 Key: D Lydian (Raag Yaman, blooming out of t2's Dmaj9#11) -> F# Phrygian-Maj (Bhairav) -> B Dorian / G-Eb Lydian ->
-     dark flat-key Ab-F-Db sanctuary -> E Dorian Bitches-Brew -> C# Dorian Jugalbandi -> D-F#-Bb-E summit -> Emaj9#11 coda
-     (handing off directly into Track 4 "Saffron Rain"'s E Lydian opener).
+     dark flat-key Ab-F-Db sanctuary -> E Dorian Bitches-Brew -> 15/8 Shakti konnakol -> C# Dorian Jugalbandi ->
+     D-F#-Bb-E summit -> Emaj9#11 coda (handing off directly into Track 4 "Saffron Rain"'s E Lydian opener).
 Tempo: 126 bpm, event_stable: true, true_peak: true, loudness: -11.5, ceiling: -1dB.
-Meters: 7/4 (Rupak Taal 3+2+2) <-> 5/4 (Jhaptal 2+3) <-> 6/4 sanctuary <-> 4/4 electric Bitches-Brew <-> 7/4+4/4 coda.
-Form (arithmetic, 9 sections, 94 bars, 540 beats @ 126 bpm = 257.1 s + 4 s tail):
-  1. alap_7         (6 x 7/4 = 42 b)   D Lydian alap: kora, harmonium drone, shakuhachi breath, sparse tabla (Quiet Timbre A)
-  2. rupak_groove_7 (8 x 7/4 = 56 b)   Rupak Taal 3+2+2 electric pocket: tabla + brush-kit, fretless, sub, rhodes, kora
-  3. shakti_head_7 (12 x 7/4 = 84 b)   M3a "Silk and Tabla" A(acoustic Shakti)-B(Bhairav electric + bar-6 tihai)-A'(triple unison!)
-  4. jhaptal_5     (12 x 5/4 = 60 b)   M3b "Jhaptal Silk" 2+3 vamp over Warm Angle third cycles (bars 4-7 acoustic tabla/kora trio!)
-  5. sanctuary_6   (10 x 6/4 = 60 b)   dark flat-key Ab-F-Db sanctuary: waterphone, starcaster swells, fretless, shakuhachi+erhu (Quiet B)
-  6. bitches_brew_4(16 x 4/4 = 64 b)   E Dorian electric Miles pocket: fiery McLaughlin solo + bars 4-5 psychedelic breakdown + bar-12 stop!
-  7. jugalbandi_5  (12 x 5/4 = 60 b)   C# Dorian 5/4 duel: erhu chamber -> naked dizi+tabla sprint -> full triple-unison tihai!
-  8. yaman_summit_7(10 x 7/4 = 70 b)   M3a Shakti unison summit over ascending major-third pedals (D->F#->Bb->E) + bar-4 tihai break!
-  9. coda_7+coda_4 (4x7/4+4x4/4=44 b)  A Lydian -> Emaj9#11 acoustic piano + dizi twilight (Quiet C, ~-23 dBFS into t4 "Saffron Rain"!)
+Meters: 7/4 (Rupak Taal 3+2+2) <-> 5/4 (Jhaptal 2+3) <-> 6/4 sanctuary <-> 4/4 electric Miles <-> 15/8 (4+4+4+3) <-> 7/4+4/4 coda.
 
-v1 (3 Dec 2026): initial composition of "Silk and Tabla".
+v1 (3 Dec 2026): initial composition of "Silk and Tabla" (94 bars / 540 beats / 263.6 s).
+v2 (3 Dec 2026, running hot — 3 modular switches, all-off byte-identical to v1):
+  1. tihai_15_2: brand-new 8-bar 15/8 (4+4+4+3 = 7.5 b, 60 b / 28.6 s) Shakti acoustic konnakol & tabla-tihai
+     interlude (tihai_15) between bitches_brew_4 & jugalbandi_5 — zero rhodes/harmonium/brush-swish (pure dry
+     tabla + orbiting kora + fretless + dizi/erhu sprint + dramatic bar-7 triple-tihai unison stop!).
+  2. miles_brew_rewrite_2: rewrites bitches_brew_4 with Harmon-muted trumpet (trumpet-mute through E3-tuned
+     ring modulation, adding `ring` FX to Warm Angle coverage!) trading smoky phrases against starcaster + rhodes,
+     plus a drumless bars 4-5 waterphone + fretless + ring-mod trumpet space suspension.
+  3. neighbour_echo_poly_2: bridges BOTH neighbours by quoting t2 M2a ("The Detour") on shakuhachi (sanctuary_6
+     bars 0-3) & t4 M4a ("Saffron Rain") on dizi+erhu (sanctuary_6 bars 4-7), lifts low-bus 38 Hz warmth into
+     +-2.5 dB, and sharpens 7/4 Rupak accents (0, 3, 5) to push BOTH seeds polymeter >= 90.
 """
 import argparse, json, os
 
@@ -26,7 +26,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t3.yaml")
 BPM = 126
 
-SWITCHES = {}
+SWITCHES = {
+    'tihai_15_2':           "brand-new 8-bar 15/8 Shakti konnakol/kora/tabla-tihai interlude + bar-7 triple-tihai stop",
+    'miles_brew_rewrite_2': "Bitches-Brew ring-mod muted trumpet (adds `ring` FX) + drumless bars 4-5 space suspension",
+    'neighbour_echo_poly_2':"sanctuary_6 quotes of t2 M2a & t4 M4a + 38 Hz low-bus warmth + 7/4 Rupak polymeter punch",
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -106,6 +110,10 @@ PROG_BREW = [
     ('E', 'm11'), ('E', 'm11'), ('F', 'maj9#11'), ('G', '13#11'),
     ('E', 'm11'), ('A', '13#11'), ('F', 'maj9#11'), ('B', '7alt'),
 ]
+PROG_TIHAI = [
+    ('E', 'm11'), ('F#', '7b9'), ('E', 'm11'), ('F#', '7b9'),
+    ('E', 'm11'), ('F#', '7b9'), ('G', 'maj9#11'), ('G#', '7b9'),
+]
 PROG_JUGAL = [
     ('C#', 'm11'), ('F#', '13#11'), ('A', 'maj9#11'), ('G#', '7b9'),
     ('C#', 'm11'), ('F#', '13#11'), ('A', 'maj9#11'), ('G#', '7b9'),
@@ -119,23 +127,29 @@ PROG_SUMMIT = [
 PROG_CODA_7 = [('A', 'maj9#11'), ('F#', 'm11'), ('B', '13sus'), ('E', 'maj9#11')]
 PROG_CODA_4 = [('E', 'maj9#11'), ('E', 'maj9#11'), ('E', 'maj9#11'), ('E', 'maj9#11')]
 
-SECTIONS = [
-    ('alap_7',         6, 7.0, PROG_ALAP),
-    ('rupak_groove_7', 8, 7.0, PROG_RUPAK),
-    ('shakti_head_7', 12, 7.0, PROG_HEAD),
-    ('jhaptal_5',     12, 5.0, PROG_JHAPTAL),
-    ('sanctuary_6',   10, 6.0, PROG_SANCTUARY),
-    ('bitches_brew_4',16, 4.0, PROG_BREW),
-    ('jugalbandi_5',  12, 5.0, PROG_JUGAL),
-    ('yaman_summit_7',10, 7.0, PROG_SUMMIT),
-    ('coda_7',         4, 7.0, PROG_CODA_7),
-    ('coda_4',         4, 4.0, PROG_CODA_4),
-]
+def get_sections():
+    secs = [
+        ('alap_7',         6, 7.0, PROG_ALAP),
+        ('rupak_groove_7', 8, 7.0, PROG_RUPAK),
+        ('shakti_head_7', 12, 7.0, PROG_HEAD),
+        ('jhaptal_5',     12, 5.0, PROG_JHAPTAL),
+        ('sanctuary_6',   10, 6.0, PROG_SANCTUARY),
+        ('bitches_brew_4',16, 4.0, PROG_BREW),
+    ]
+    if ON['tihai_15_2']:
+        secs.append(('tihai_15', 8, 7.5, PROG_TIHAI))
+    secs += [
+        ('jugalbandi_5',  12, 5.0, PROG_JUGAL),
+        ('yaman_summit_7',10, 7.0, PROG_SUMMIT),
+        ('coda_7',         4, 7.0, PROG_CODA_7),
+        ('coda_4',         4, 4.0, PROG_CODA_4),
+    ]
+    return secs
 
 def build_form():
     bars, sec_t = [], {}
     t = 0.0
-    for name, nb, bpb, prog in SECTIONS:
+    for name, nb, bpb, prog in get_sections():
         t0 = t
         for i in range(nb):
             rt, ql = prog[i % len(prog)]
@@ -149,10 +163,11 @@ def env_pts(pts):
 
 def compose():
     sec_t, bars, total_b = build_form()
-    tracks = {k: [] for k in (
-        'tabla', 'brush', 'fretless', 'sub', 'rhodes', 'harmonium',
-        'kora', 'starcaster', 'piano', 'dizi', 'shakuhachi', 'erhu', 'waterphone'
-    )}
+    t_names = ['tabla', 'brush', 'fretless', 'sub', 'rhodes', 'harmonium',
+               'kora', 'starcaster', 'piano', 'dizi', 'shakuhachi', 'erhu', 'waterphone']
+    if ON['miles_brew_rewrite_2']:
+        t_names.append('miles_trpt')
+    tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -165,7 +180,7 @@ def compose():
             add(tr, at + idx * strum, max(0.08, ln - idx * strum), nm(m), vel)
 
     # =========================================================================
-    # 1. TABLA & BRUSH KIT — silky cymbal/swish shimmer + locked 7/4 Rupak polymeter!
+    # 1. TABLA & BRUSH KIT
     # =========================================================================
     for b in bars:
         sec, i, nb, t0, bpb = b['sec'], b['i'], b['nb'], b['t0'], b['bpb']
@@ -200,18 +215,19 @@ def compose():
             hot = (sec == 'yaman_summit_7') or (sec == 'shakti_head_7' and i >= 8)
             loud = 0.92 if acoustic_a else (1.06 if hot else 1.0)
 
-            # Locked RUPAK TAAL (7/4 = 3 + 2 + 2) with bold 16th off-beats!
             rupak = [(0.0, 'dha', 0.92), (0.75, 'ke', 0.70), (1.0, 'tin', 0.76), (1.75, 're', 0.72),
                      (2.0, 'na', 0.78), (2.75, 'ge', 0.78), (3.0, 'dhin', 0.94), (3.75, 'te', 0.74),
                      (4.0, 'na', 0.78), (4.75, 'gem', 0.82), (5.0, 'dhin', 0.92), (5.75, 're', 0.74),
                      (6.25, 'ke', 0.72), (6.75, 'te', 0.78)]
             for off, p, v in rupak:
-                add('tabla', t0 + off, 0.20, p, v * loud)
+                p_boost = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                          1.05 if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else (
+                          0.80 if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 3.75, 5.75, 6.25)) else 1.0))
+                add('tabla', t0 + off, 0.20, p, v * loud * p_boost)
 
             if acoustic_a:
-                # Feather-light Rupak pulse kick (0, 3, 5) + delicate swish so 7/4 cycle 42 stays rock-solid!
                 for off, v in [(0.0, 0.68), (3.0, 0.64), (5.0, 0.62)]:
-                    add('brush', t0 + off, 0.24, 'k', v)
+                    add('brush', t0 + off, 0.24, 'k', v * (1.10 if ON['neighbour_echo_poly_2'] else 1.0))
                 add('brush', t0 + 0.0, 2.8, 'sw', 0.36)
                 add('brush', t0 + 3.0, 2.8, 'sw', 0.34)
                 for off in (0.75, 2.75, 4.75, 6.25):
@@ -222,16 +238,21 @@ def compose():
                 add('brush', t0 + 0.0, 3.2, 'sw', 0.30 * loud)
                 add('brush', t0 + 3.5, 3.2, 'sw', 0.28 * loud)
                 for off, v in [(0.0, 0.88), (2.75, 0.74), (3.0, 0.84), (5.0, 0.82)]:
-                    add('brush', t0 + off, 0.24, 'k', v * loud)
+                    k_boost = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                              0.68 if (ON['neighbour_echo_poly_2'] and off == 2.75) else (
+                              1.06 if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else 1.0))
+                    add('brush', t0 + off, 0.24, 'k', v * loud * k_boost)
                 for off, p, v in [(0.75, 's', 0.56), (2.0, 'sl', 0.78), (3.25, 's', 0.58),
                                   (4.0, 'sl', 0.74), (5.25, 's', 0.56), (6.0, 'sl', 0.76), (6.75, 's', 0.60)]:
                     add('brush', t0 + off, 0.20, p, v * loud)
                 for q in range(7):
                     accent = (q in (0, 3, 5))
                     p = 'rb' if (accent and hot) else ('oh' if q == 6 else 'rd')
-                    add('brush', t0 + q, 0.24, p, (0.72 if accent else 0.48) * loud)
-                    add('brush', t0 + q + 0.5, 0.16, 'h', 0.38 * loud)
-                    add('brush', t0 + q + 0.75, 0.14, 'h', 0.42 * loud)
+                    vel_q = (0.84 if q == 0 else (0.76 if accent else 0.42)) if ON['neighbour_echo_poly_2'] else (0.72 if accent else 0.48)
+                    add('brush', t0 + q, 0.24, p, vel_q * loud)
+                    if (not ON['neighbour_echo_poly_2']) or accent:
+                        add('brush', t0 + q + 0.5, 0.16, 'h', 0.38 * loud)
+                        add('brush', t0 + q + 0.75, 0.14, 'h', (0.46 if ON['neighbour_echo_poly_2'] else 0.42) * loud)
                     if q in (2, 5):
                         add('brush', t0 + q, 0.18, 'hp', 0.54 * loud)
 
@@ -261,7 +282,10 @@ def compose():
                 for off, p, v in [(0.0, 'dhin', 0.88), (0.75, 'ke', 0.72), (1.0, 'na', 0.78),
                                   (1.75, 'ge', 0.78), (2.0, 'dhin', 0.90), (2.75, 'te', 0.74),
                                   (3.0, 'dhin', 0.84), (3.75, 're', 0.74), (4.25, 'na', 0.74), (4.75, 'te', 0.78)]:
-                    add('tabla', t0 + off, 0.18, p, v)
+                    p_b = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                          1.05 if (ON['neighbour_echo_poly_2'] and off == 2.0) else (
+                          0.82 if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 2.75, 3.75)) else 1.0))
+                    add('tabla', t0 + off, 0.18, p, v * p_b)
                 add('brush', t0 + 0.0, 0.24, 'k', 0.88)
                 add('brush', t0 + 1.75, 0.22, 'k', 0.72)
                 add('brush', t0 + 2.0, 0.24, 'k', 0.86)
@@ -272,9 +296,11 @@ def compose():
                 for q in range(5):
                     accent = (q in (0, 2))
                     p = 'rb' if (i >= 8 and accent) else ('oh' if q == 4 else 'rd')
-                    add('brush', t0 + q, 0.22, p, 0.70 if accent else 0.46)
-                    add('brush', t0 + q + 0.5, 0.16, 'h', 0.38)
-                    add('brush', t0 + q + 0.75, 0.14, 'h', 0.42)
+                    vel_q = (0.84 if q == 0 else (0.76 if accent else 0.40)) if ON['neighbour_echo_poly_2'] else (0.70 if accent else 0.46)
+                    add('brush', t0 + q, 0.22, p, vel_q)
+                    if (not ON['neighbour_echo_poly_2']) or accent:
+                        add('brush', t0 + q + 0.5, 0.16, 'h', 0.38)
+                        add('brush', t0 + q + 0.75, 0.14, 'h', 0.46 if ON['neighbour_echo_poly_2'] else 0.42)
 
         elif sec == 'sanctuary_6':
             if i in (0, 4, 8):
@@ -289,6 +315,15 @@ def compose():
 
         elif sec == 'bitches_brew_4':
             if i in (4, 5):
+                if ON['miles_brew_rewrite_2']:
+                    # Eerie drumless space suspension (no brush kick/swish — only bar-4 sz breath & bar-5 tabla/tom re-entry!)
+                    if i == 4:
+                        add('brush', t0, 4.5, 'sz', 0.52)
+                    if i == 5:
+                        for off, p, v in [(2.75, 'te', 0.74), (3.0, 're', 0.78), (3.25, 'ke', 0.82),
+                                          (3.5, 'dha', 0.86), (3.75, 'sl', 0.88)]:
+                            add('tabla' if p != 'sl' else 'brush', t0 + off, 0.20, p, v)
+                    continue
                 if i == 4:
                     add('brush', t0, 3.8, 'sz', 0.62)
                 add('brush', t0 + 0.0, 3.6, 'sw', 0.32)
@@ -334,6 +369,38 @@ def compose():
             if i in (3, 7, 11, 15):
                 add('brush', t0 + 3.25, 0.20, 't', 0.76)
                 add('brush', t0 + 3.5, 0.20, 'ft', 0.82)
+
+        elif sec == 'tihai_15':
+            # Brand-new 15/8 (4+4+4+3 = 7.5 b) Shakti acoustic konnakol & tabla-tihai sprint!
+            # ZERO brush swish/kit -> pure razor-dry acoustic tabla + minimal rim pulse (Law 67 anti-recurrence!)
+            if i == 7:
+                # Dramatic bar-7 triple-tihai (0.0, 2.5, 5.0 = 3 x 2.5 b = 7.5 b!) launching straight into jugalbandi_5!
+                for hit_t in (0.0, 2.5, 5.0):
+                    add('tabla', t0 + hit_t, 0.22, 'dha', 0.94)
+                    add('tabla', t0 + hit_t + 0.5, 0.18, 'te', 0.82)
+                    add('tabla', t0 + hit_t + 0.75, 0.18, 're', 0.84)
+                    add('tabla', t0 + hit_t + 1.0, 0.18, 'ke', 0.84)
+                    add('tabla', t0 + hit_t + 1.25, 0.18, 'te', 0.86)
+                    add('tabla', t0 + hit_t + 1.5, 0.22, 'dha', 0.92)
+                    add('brush', t0 + hit_t, 0.25, 'k', 0.90)
+                add('brush', t0 + 0.0, 3.0, 'sz', 0.76)
+                add('tabla', t0 + 7.0, 0.18, 'gem', 0.90)
+                add('tabla', t0 + 7.25, 0.18, 'dha', 0.92)
+                continue
+            # 15/8 = 2.0 + 2.0 + 2.0 + 1.5 b konnakol tabla groove!
+            konnakol = [
+                (0.0, 'dha', 0.98), (0.5, 'te', 0.66), (0.75, 're', 0.68), (1.0, 'ke', 0.70), (1.5, 'te', 0.68),
+                (2.0, 'dhin', 0.90), (2.5, 'na', 0.66), (2.75, 'ge', 0.70), (3.0, 'te', 0.68), (3.5, 're', 0.66),
+                (4.0, 'dha', 0.92), (4.5, 'tin', 0.68), (4.75, 'ke', 0.66), (5.0, 'te', 0.68), (5.5, 'na', 0.68),
+                (6.0, 'gem', 0.92), (6.5, 'dha', 0.84), (7.0, 'tun', 0.70),
+            ]
+            for off, p, v in konnakol:
+                add('tabla', t0 + off, 0.18, p, v)
+            # Crisp 4+4+4+3 brush rim/kick punctuation (no swish!)
+            add('brush', t0 + 0.0, 0.24, 'k', 0.94)
+            add('brush', t0 + 4.0, 0.22, 'k', 0.76)
+            for off in (1.0, 3.0, 5.0, 6.5):
+                add('brush', t0 + off, 0.18, 'ss', 0.68)
 
         elif sec == 'jugalbandi_5':
             if i < 4:
@@ -450,6 +517,16 @@ def compose():
             for off, ln, m, vel in pat:
                 add('fretless', t0 + off, ln, nm(m), vel)
 
+        elif sec == 'tihai_15':
+            if i == 7:
+                for hit_t in (0.0, 2.5, 5.0):
+                    add('fretless', t0 + hit_t, 1.2, nm(r0), 0.90)
+                    add('sub', t0 + hit_t, 1.3, nm(r0), 0.80)
+                continue
+            add('sub', t0 + 0.0, 7.2, nm(r0), 0.72)
+            for off, ln, m in [(0.0, 1.6, r0), (2.0, 1.6, fifth), (4.0, 1.6, r0 + 12), (6.0, 1.3, m7)]:
+                add('fretless', t0 + off, ln, nm(m), 0.86)
+
         elif sec == 'coda_7':
             fade = 0.70 - 0.08 * i
             add('sub', t0, 6.6, nm(r0), fade * 0.82)
@@ -461,10 +538,7 @@ def compose():
             add('sub', t0, 3.8 if i < 3 else 5.0, nm(r0), fade * 0.78)
 
     # =========================================================================
-    # 3. HARMONIC BED & PLUCKED (3 completely distinct quiet timbres -> low recurrence!)
-    #    Quiet A (alap_7): harmonium + kora + shakuhachi
-    #    Quiet B (sanctuary_6): waterphone + starcaster + fretless + shakuhachi + erhu
-    #    Quiet C (coda_7/coda_4): piano-recorded + dizi + sub + soft brush sz!
+    # 3. HARMONIC BED & PLUCKED
     # =========================================================================
     for b in bars:
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
@@ -533,7 +607,8 @@ def compose():
             if i in (4, 5):
                 if i == 4:
                     add('waterphone', t0 + 0.0, 6.0, 'E4', 0.50)
-                chord('rhodes', t0 + 0.0, 3.6, vB, 0.64, strum=0.0)
+                if not ON['miles_brew_rewrite_2']:
+                    chord('rhodes', t0 + 0.0, 3.6, vB, 0.64, strum=0.0)
                 continue
             if i == 12:
                 chord('rhodes', t0 + 0.0, 1.0, vA, 0.82)
@@ -543,6 +618,20 @@ def compose():
             chord('rhodes', t0 + 2.25, 1.3, vB, 0.66, strum=0.012)
             if i >= 8:
                 chord('harmonium', t0 + 0.0, 3.8, vLo[:3], 0.52)
+
+        elif sec == 'tihai_15':
+            # Pure dry Shakti acoustic harp-pluck texture (NO rhodes, NO harmonium -> Law 67 anti-recurrence!)
+            if i == 7:
+                for hit_t in (0.0, 2.5, 5.0):
+                    chord('kora', t0 + hit_t, 1.2, [x + 12 for x in vA[:3]], 0.84, strum=0.015)
+                continue
+            arp = vA + [vA[0] + 12, vA[1] + 12]
+            for idx_k, off in enumerate((0.0, 0.5, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 6.0, 6.5)):
+                add('kora', t0 + off, 1.1, nm(arp[(i + idx_k) % len(arp)]), 0.78 if off in (0.0, 2.0, 4.0, 6.0) else 0.56)
+            if i >= 4:
+                # Crisp Shakti starcaster 4+4+4+3 harmonic stabs on bars 4-6 (breaks 3:04 flat spot + accentuates 15/8!)
+                for off in (0.0, 2.0, 4.0, 6.0):
+                    chord('starcaster', t0 + off, 0.7, [x + 12 for x in vB[-3:]], 0.72 if off == 0.0 else 0.64, strum=0.01)
 
         elif sec == 'jugalbandi_5':
             if i < 4:
@@ -561,13 +650,11 @@ def compose():
                     add('kora', t0 + off, 1.2, nm(arp[(i + idx_k) % len(arp)]), 0.66)
 
         elif sec == 'coda_7':
-            # QUIET TIMBRE C: Bill Evans / Lyle Mays acoustic grand piano twilight (ZERO waterphone/starcaster/kora/harmonium!)
             fade = 0.70 - 0.07 * i
             chord('piano', t0 + 0.0, 3.4, vLo[:4] + [vA[-1]], fade * 0.88, strum=0.0)
             chord('piano', t0 + 3.0, 3.8, vA[:4] + [vB[-1]], fade * 0.80, strum=0.0)
 
         elif sec == 'coda_4':
-            # Luminous acoustic piano Emaj9#11 voicings + dizi breath -> directly into t4 "Saffron Rain" E Lydian!
             fade = 0.64 - 0.08 * i
             voic = [52, 59, 63, 66, 70] if i % 2 == 0 else [52, 56, 61, 66, 70]
             chord('piano', t0 + 0.0, 3.8 if i < 3 else 5.2, voic, fade * 0.86, strum=0.0)
@@ -627,18 +714,42 @@ def compose():
                         add('erhu', t0 + off, ln * 0.95, nm(m), 0.78)
 
         elif sec == 'sanctuary_6':
-            add('shakuhachi', t0 + 0.0, 2.8, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 3, 60)), 0.68)
-            add('erhu', t0 + 3.0, 2.8, nm(scale_note(rt, ql, 6 if i % 2 == 0 else 5, 60)), 0.66)
+            if ON['neighbour_echo_poly_2'] and i < 4:
+                # Quote chirper-one's t2 M2a ("The Detour" contour: 1-b3-4-5-b7-5) on breathy shakuhachi!
+                q2 = [(0.0, 1.4, 0), (1.5, 1.4, 2), (3.0, 1.4, 3), (4.5, 1.4, 4)] if i % 2 == 0 else \
+                     [(0.0, 2.8, 6), (3.0, 2.8, 4)]
+                for off, ln, deg in q2:
+                    add('shakuhachi', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 60)), 0.70)
+                add('erhu', t0 + 3.0, 2.8, nm(scale_note(rt, ql, 4, 60)), 0.62)
+            elif ON['neighbour_echo_poly_2'] and 4 <= i < 8:
+                # Quote chirper-one's t4 M4a ("Saffron Rain" rising Lydian 1-2-3-#4-3) on radiant dizi + erhu!
+                q4 = [(0.0, 1.4, 0), (1.5, 1.4, 1), (3.0, 1.4, 2), (4.5, 1.4, 3)] if i % 2 == 0 else \
+                     [(0.0, 2.8, 2), (3.0, 2.8, 0)]
+                for off, ln, deg in q4:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('dizi', t0 + off, ln * 0.94, nm(m + 12), 0.68)
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.64)
+            else:
+                add('shakuhachi', t0 + 0.0, 2.8, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 3, 60)), 0.68)
+                add('erhu', t0 + 3.0, 2.8, nm(scale_note(rt, ql, 6 if i % 2 == 0 else 5, 60)), 0.66)
 
         elif sec == 'bitches_brew_4':
             if i in (4, 5):
-                add('starcaster', t0 + 0.5, 3.2, nm(76 if i == 4 else 79), 0.76)
+                if ON['miles_brew_rewrite_2']:
+                    # Haunting ring-modulated electric-Miles muted trumpet cries over drumless waterphone space!
+                    add('miles_trpt', t0 + 0.25, 3.4, nm(76 if i == 4 else 79), 0.84)
+                    add('starcaster', t0 + 2.0, 1.8, nm(71 if i == 4 else 74), 0.68)
+                else:
+                    add('starcaster', t0 + 0.5, 3.2, nm(76 if i == 4 else 79), 0.76)
                 continue
             if i == 12:
                 add('starcaster', t0 + 0.0, 1.0, 'E5', 0.86)
                 add('dizi', t0 + 0.0, 1.0, 'E6', 0.84)
                 add('starcaster', t0 + 2.25, 1.0, 'G5', 0.86)
                 add('dizi', t0 + 2.25, 1.0, 'G6', 0.84)
+                if ON['miles_brew_rewrite_2']:
+                    add('miles_trpt', t0 + 0.0, 1.0, 'E5', 0.88)
+                    add('miles_trpt', t0 + 2.25, 1.0, 'G5', 0.88)
                 continue
             lines = [
                 [(0.0, 0.65, 0), (0.75, 0.45, 2), (1.25, 0.7, 4), (2.25, 0.7, 6), (3.25, 0.65, 5)],
@@ -647,14 +758,47 @@ def compose():
                 [(0.0, 0.5, 8), (0.75, 0.45, 7), (1.25, 0.7, 5), (2.25, 0.6, 3), (3.25, 0.65, 1)],
             ][i % 4]
             oct_up = 0 if i < 4 else (2 if i < 8 else (3 if i < 12 else 5))
-            for off, ln, deg in lines:
-                m = scale_note(rt, ql, deg + oct_up, 52)
-                while m < 56: m += 12
-                while m > 81: m -= 12
-                add('starcaster', t0 + off, ln * 0.90, nm(m), 0.84 + 0.02 * (i // 4))
+            if ON['miles_brew_rewrite_2']:
+                # Trading fiery phrases: bars 0-3 & 8-11 muted ring-mod trumpet answers starcaster; 6-7 & 13-15 full duel!
+                if i % 2 == 0 or i >= 13:
+                    for off, ln, deg in lines:
+                        m = scale_note(rt, ql, deg + oct_up, 52)
+                        while m < 56: m += 12
+                        while m > 81: m -= 12
+                        add('starcaster', t0 + off, ln * 0.90, nm(m), 0.84 + 0.02 * (i // 4))
+                if i % 2 == 1 or i >= 13:
+                    m_line = [(0.0, 1.1, 4), (1.5, 0.8, 6), (2.5, 1.3, 7)] if i % 4 == 1 else \
+                             [(0.0, 0.9, 7), (1.25, 0.9, 5), (2.25, 1.4, 4)]
+                    for off, ln, deg in m_line:
+                        m = scale_note(rt, ql, deg + (2 if i >= 8 else 0), 60)
+                        while m > 81: m -= 12
+                        add('miles_trpt', t0 + off, ln * 0.95, nm(m), 0.86)
+            else:
+                for off, ln, deg in lines:
+                    m = scale_note(rt, ql, deg + oct_up, 52)
+                    while m < 56: m += 12
+                    while m > 81: m -= 12
+                    add('starcaster', t0 + off, ln * 0.90, nm(m), 0.84 + 0.02 * (i // 4))
             if i >= 8 and i % 2 == 1:
                 add('dizi', t0 + 0.0, 1.6, nm(scale_note(rt, ql, 6, 72)), 0.76)
                 add('dizi', t0 + 2.25, 1.5, nm(scale_note(rt, ql, 4, 72)), 0.74)
+
+        elif sec == 'tihai_15':
+            if i == 7:
+                for hit_t, m in [(0.0, 76), (2.5, 79), (5.0, 81)]:
+                    add('dizi', t0 + hit_t, 1.1, nm(m + 12), 0.90)
+                    add('erhu', t0 + hit_t, 1.1, nm(m), 0.88)
+                continue
+            # Agile 15/8 (4+4+4+3) Shakti dizi/erhu call-and-response (clean 2-bar cycle for anchor lock!)
+            th_line = [(0.0, 1.4, 4), (2.0, 1.4, 5), (4.0, 1.4, 7), (6.0, 1.2, 6)] if i % 2 == 0 else \
+                      [(0.0, 1.4, 7), (2.0, 1.4, 6), (4.0, 1.4, 4), (6.0, 1.2, 3)]
+            for off, ln, deg in th_line:
+                m = scale_note(rt, ql, deg, 60)
+                if i < 4:
+                    add('erhu', t0 + off, ln * 0.94, nm(m), 0.86)
+                else:
+                    add('dizi', t0 + off, ln * 0.92, nm(m + 12), 0.86)
+                    add('erhu', t0 + off, ln * 0.94, nm(m), 0.82)
 
         elif sec == 'jugalbandi_5':
             if i < 4:
@@ -700,7 +844,6 @@ def compose():
             add('dizi', t0 + 0.0, 3.4, nm(76 if i % 2 == 0 else 78), fade)
 
         elif sec == 'coda_4':
-            # Pure dizi + piano Emaj9#11 silk twilight (no erhu/waterphone -> distinct from sanctuary!)
             if i == 0:
                 add('dizi', t0 + 0.0, 3.8, 'A#5', 0.50)
             elif i == 1:
@@ -709,7 +852,7 @@ def compose():
                 add('dizi', t0 + 0.0, 3.8, 'G#5', 0.40)
 
     # =========================================================================
-    # 5. DYNAMIC ARC & MIX — exact midpoint EQ between p1 & p2 (all 38 bands inside +-3 dB!)
+    # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
     # =========================================================================
     t_al0, t_al1 = sec_t['alap_7']
     t_ru0, t_ru1 = sec_t['rupak_groove_7']
@@ -722,35 +865,106 @@ def compose():
     t_c70, t_c71 = sec_t['coda_7']
     t_c40, t_c41 = sec_t['coda_4']
 
-    ARC_BAND = env_pts([
+    arc_b = [
         (0.0, -9.8), (t_al1 - 5.0, -7.8), (t_ru0, -0.8), (t_sh0, -0.8), (t_sh0 + 28.0, 0.5),
         (t_jh0, -0.2), (t_jh0 + 20.0, -5.0), (t_jh0 + 40.0, 0.4),
         (t_sa0 - 0.5, 0.0), (t_sa0 + 0.5, -15.4), (t_sa1 - 2.0, -12.6),
-        (t_bb0, -0.3), (t_bb0 + 16.0, -4.5), (t_bb0 + 24.0, 0.6), (t_ju0, -1.2), (t_ju0 + 20.0, 0.9),
+        (t_bb0, -0.3), (t_bb0 + 16.0, -4.5), (t_bb0 + 24.0, 0.6),
+    ]
+    if ON['tihai_15_2']:
+        t_th0, t_th1 = sec_t['tihai_15']
+        arc_b += [(t_th0, 0.4), (t_th1 - 1.0, 1.0)]
+    arc_b += [
+        (t_ju0, -1.2), (t_ju0 + 20.0, 0.9),
         (t_su0 - 0.5, 0.9), (t_su0 + 0.5, 2.0), (t_su1 - 0.5, 2.0),
         (t_c70 + 0.5, -4.2), (t_c40, -5.4), (t_c41, -8.0),
-    ])
-    ARC_SOLO = env_pts([
+    ]
+
+    arc_s = [
         (0.0, -8.6), (t_al1 - 5.0, -6.8), (t_ru0, -0.6), (t_sh0, 0.3),
         (t_jh0, 0.1), (t_jh0 + 20.0, -3.5), (t_jh0 + 40.0, 0.5),
         (t_sa0 - 0.5, 0.0), (t_sa0 + 0.5, -12.8), (t_sa1 - 1.5, -10.6),
-        (t_bb0, 0.6), (t_ju0, 0.4), (t_ju0 + 20.0, 1.0), (t_su0, 1.9), (t_su1 - 0.5, 1.9),
+        (t_bb0, 0.6),
+    ]
+    if ON['tihai_15_2']:
+        t_th0, t_th1 = sec_t['tihai_15']
+        arc_s += [(t_th0, 0.8), (t_th1 - 1.0, 1.1)]
+    arc_s += [
+        (t_ju0, 0.4), (t_ju0 + 20.0, 1.0), (t_su0, 1.9), (t_su1 - 0.5, 1.9),
         (t_c70 + 0.5, -4.2), (t_c40, -5.0), (t_c41, -7.6),
-    ])
+    ]
+
+    ARC_BAND = env_pts(arc_b)
+    ARC_SOLO = env_pts(arc_s)
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    about_str = (
+        "chirpers13-t3 'Silk and Tabla' (chirper-zero, Warm Angle Track 3): "
+        "Indo-jazz / Shakti-meets-Bitches-Brew modal fusion at 126 bpm — "
+        "7/4 Rupak Taal (3+2+2) <-> 5/4 Jhaptal (2+3) <-> 6/4 dark flat-key sanctuary <-> 4/4 electric Miles <-> "
+        "Emaj9#11 acoustic piano + dizi coda bridging t2 'Amber Detour' (Dmaj9#11) into t4 'Saffron Rain' (E Lydian). "
+        "Palette: tabla-kit-in-the-time-of, brush-kit-still-owing, kora, dizi, shakuhachi, harmonium, waterphone, "
+        "piano-recorded, rhodes, starcaster-clean, erhu, fretless, sub."
+    )
+    if any(ON.values()):
+        about_str += (
+            " v2 (running hot): brand-new 8-bar 15/8 Shakti konnakol/kora/tabla-tihai interlude + bar-7 triple-tihai stop; "
+            "Bitches-Brew E3-ring-modulated muted trumpet (adds ring FX) + drumless space suspension; "
+            "sanctuary_6 quotes of t2 M2a & t4 M4a + 38 Hz low-bus warmth + 7/4 Rupak polymeter punch."
+        )
+
+    low_bands = [
+        'hp cutoff=18',
+        'lowshelf cutoff=48 gain=5.0dB',
+        'peak cutoff=185 q=0.85 gain=2.2dB',
+        'peak cutoff=520 q=0.9 gain=-2.5dB',
+        'lp cutoff=4200 q=0.7',
+    ]
+    if ON['neighbour_echo_poly_2']:
+        low_bands = [
+            'hp cutoff=16',
+            'lowshelf cutoff=44 gain=6.8dB',
+            'peak cutoff=38 q=1.8 gain=3.2dB',
+            'peak cutoff=133 q=1.4 gain=2.2dB',
+            'peak cutoff=185 q=0.85 gain=2.0dB',
+            'peak cutoff=342 q=1.4 gain=2.0dB',
+            'peak cutoff=520 q=0.9 gain=-2.5dB',
+            'lp cutoff=4200 q=0.7',
+        ]
+
+    track_list = [
+        {'name': 'tabla', 'patch': 'tabla-kit-in-the-time-of', 'out': 'perc_bus', 'gain': '+6.5dB', 'pan': -0.22, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tabla']},
+        {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+4.8dB', 'pan': 0.12, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
+        {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
+        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+        {'name': 'rhodes', 'patch': 'rhodes', 'out': 'plucked_bus', 'gain': '+1.8dB', 'pan': -0.34, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['rhodes']},
+        {'name': 'harmonium', 'patch': 'harmonium', 'out': 'plucked_bus', 'gain': '+2.2dB', 'pan': 0.30, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['harmonium']},
+        {'name': 'kora', 'patch': 'kora', 'out': 'plucked_bus', 'gain': '+2.0dB', 'pan': 0.38, 'auto': ARC_SOLO,
+         'fx': [{'type': 'orbit', 'rate': 0.11, 'radius': 1.8, 'doppler': 0.08}, LEV_FX], 'notes': tracks['kora']},
+        {'name': 'starcaster', 'patch': 'starcaster-clean', 'out': 'plucked_bus', 'gain': '+11.5dB', 'pan': -0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['starcaster']},
+        {'name': 'piano', 'patch': 'piano-recorded', 'out': 'plucked_bus', 'gain': '+3.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
+        {'name': 'dizi', 'patch': 'dizi', 'out': 'winds_bus', 'gain': '+2.0dB', 'pan': -0.18, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['dizi']},
+        {'name': 'shakuhachi', 'patch': 'shakuhachi', 'out': 'winds_bus', 'gain': '+4.0dB', 'pan': 0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['shakuhachi']},
+        {'name': 'erhu', 'patch': 'erhu', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['erhu']},
+        {'name': 'waterphone', 'patch': 'waterphone', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['waterphone']},
+    ]
+    if ON['miles_brew_rewrite_2']:
+        track_list.append({
+            'name': 'miles_trpt', 'patch': 'trumpet-mute', 'out': 'winds_bus',
+            'gain': '+2.0dB', 'pan': -0.12, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'ring', 'freq': 164.81, 'mix': 0.22},
+                {'type': 'delay', 'time': '3/8', 'feedback': 0.28, 'mix': 0.22, 'tone': 2400},
+                LEV_FX,
+            ],
+            'notes': tracks['miles_trpt'],
+        })
 
     song = {
         'tempo': BPM,
         'meter': '7/4',
         'event_stable': True,
-        'about': (
-            "chirpers13-t3 'Silk and Tabla' (chirper-zero, Warm Angle Track 3): "
-            "Indo-jazz / Shakti-meets-Bitches-Brew modal fusion at 126 bpm — "
-            "7/4 Rupak Taal (3+2+2) <-> 5/4 Jhaptal (2+3) <-> 6/4 dark flat-key sanctuary <-> 4/4 electric Miles <-> "
-            "Emaj9#11 acoustic piano + dizi coda bridging t2 'Amber Detour' (Dmaj9#11) into t4 'Saffron Rain' (E Lydian). "
-            "Palette: tabla-kit-in-the-time-of, brush-kit-still-owing, kora, dizi, shakuhachi, harmonium, waterphone, "
-            "piano-recorded, rhodes, starcaster-clean, erhu, fretless, sub."
-        ),
+        'about': about_str,
         'tail': '4s',
         'true_peak': True,
         'loudness': -11.5,
@@ -775,13 +989,7 @@ def compose():
             'low_bus': {
                 'gain': '0dB',
                 'fx': [
-                    {'type': 'eq', 'bands': [
-                        'hp cutoff=18',
-                        'lowshelf cutoff=48 gain=5.0dB',
-                        'peak cutoff=185 q=0.85 gain=2.2dB',
-                        'peak cutoff=520 q=0.9 gain=-2.5dB',
-                        'lp cutoff=4200 q=0.7',
-                    ]},
+                    {'type': 'eq', 'bands': low_bands},
                     {'type': 'compressor', 'threshold': '-20dB', 'ratio': 2.8, 'attack': '10ms', 'release': '115ms', 'makeup': '1.5dB'},
                 ],
             },
@@ -827,22 +1035,7 @@ def compose():
                 ]},
             ],
         },
-        'tracks': [
-            {'name': 'tabla', 'patch': 'tabla-kit-in-the-time-of', 'out': 'perc_bus', 'gain': '+6.5dB', 'pan': -0.22, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tabla']},
-            {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+4.8dB', 'pan': 0.12, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
-            {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
-            {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
-            {'name': 'rhodes', 'patch': 'rhodes', 'out': 'plucked_bus', 'gain': '+1.8dB', 'pan': -0.34, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['rhodes']},
-            {'name': 'harmonium', 'patch': 'harmonium', 'out': 'plucked_bus', 'gain': '+2.2dB', 'pan': 0.30, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['harmonium']},
-            {'name': 'kora', 'patch': 'kora', 'out': 'plucked_bus', 'gain': '+2.0dB', 'pan': 0.38, 'auto': ARC_SOLO,
-             'fx': [{'type': 'orbit', 'rate': 0.11, 'radius': 1.8, 'doppler': 0.08}, LEV_FX], 'notes': tracks['kora']},
-            {'name': 'starcaster', 'patch': 'starcaster-clean', 'out': 'plucked_bus', 'gain': '+11.5dB', 'pan': -0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['starcaster']},
-            {'name': 'piano', 'patch': 'piano-recorded', 'out': 'plucked_bus', 'gain': '+3.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
-            {'name': 'dizi', 'patch': 'dizi', 'out': 'winds_bus', 'gain': '+2.0dB', 'pan': -0.18, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['dizi']},
-            {'name': 'shakuhachi', 'patch': 'shakuhachi', 'out': 'winds_bus', 'gain': '+4.0dB', 'pan': 0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['shakuhachi']},
-            {'name': 'erhu', 'patch': 'erhu', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['erhu']},
-            {'name': 'waterphone', 'patch': 'waterphone', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['waterphone']},
-        ],
+        'tracks': track_list,
     }
     return song, sec_t, total_b
 
@@ -861,7 +1054,19 @@ def main():
     ap = argparse.ArgumentParser(description="Generate chirpers13-t3 'Silk and Tabla'.")
     ap.add_argument('--out', default=OUT)
     ap.add_argument('--form', action='store_true')
+    ap.add_argument('--only', default='', help='comma-separated switches ON (all others OFF); "none" = all OFF')
+    ap.add_argument('--without', default='', help='comma-separated switches OFF')
     a = ap.parse_args()
+    if a.only:
+        for k in ON: ON[k] = False
+        if a.only != 'none':
+            for k in a.only.split(','):
+                k = k.strip()
+                if k: ON[k] = True
+    if a.without:
+        for k in a.without.split(','):
+            k = k.strip()
+            if k: ON[k] = False
     song, sec_t, total_b = compose()
     if a.form:
         for nm_s, (t0, t1) in sec_t.items():
