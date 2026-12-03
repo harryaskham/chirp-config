@@ -42,6 +42,9 @@ SWITCHES = {
     'scofield_unison_trade_9': 'add a blistering John-Scofield/Mike-Stern wah-guitar + log-drum call-and-response funk unison riff inside solo_trade bars 8-11 lifting barvariety toward 100/100',
     'corywong_expr_skank_9': 'unlock the FINAL untouched Warm Angle pitch feature (expr -> COMPLETING QUADRUPLE-100 PCT CROWN: fx 47/47, filters 10/10, time 7/7, pitch 8/8!!) with per-note Nile-Rodgers/Cory-Wong palm-mute expression on strat skanks + t7 v4 Lyle-Mays echo in coda_4',
     'amber_sub38_lock_9': 'surgical 38 Hz +1.2 / 1922 Hz +1.0 dB kiss pulling ALL 38/38 bands strictly inside [-2.1, +2.3] dB & cohesion below 0.60 dB',
+    'brecker_shout_head_10': 're-imagine head_a bars 12-15 as a blazing Brecker-Brothers/Snarky-Puppy 11/8 horn-section unison shout-hook with chromatic trumpet+tenor+horns enclosures',
+    'euclid_funk_t3v5_10': 'unlock THREE untouched Warm Angle systems features at once (euclid, choices, chance -> systems 6/17!!): living Euclidean conga polyrhythm track (euc_conga) in pocket_b & solo_trade + Raag Yaman/Bhairav Bansuri/Shehnai answer to chirper-zero t3 v5 in vibes_bridge bars 0-3',
+    'amber_flat44_air_10': 'surgical 44 Hz -0.8 / 12643 Hz +1.0 dB studio polish locking ALL 38/38 bands strictly inside [-2.1, +2.0] dB while holding poly 100/100 & cohesion <= 0.65 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -756,6 +759,12 @@ def compose():
         elif sec == 'vibes_bridge':
             # LUSH FLOATING 6/4: rhodes-rotary pads + cascading vibes arpeggios + starcaster swells + mellotron flute halo!
             add('rhodes_rot', t0 + 0.0, 5.6, cA, 0.62)
+            if ON['euclid_funk_t3v5_10'] and 0 <= i <= 3:
+                # Answer chirper-zero's brand-new t3 v5 (Bismillah-Khan Shehnai + Bansuri Raag Yaman/Bhairav duet) on flute + vibes!
+                bh_pool = [74, 75, 78, 79, 81, 82] if i % 2 == 1 else [74, 76, 78, 80, 81, 83]
+                for j, dt in enumerate((0.5, 1.5, 2.5, 4.0)):
+                    add('flute', t0 + dt, 0.85, nm(bh_pool[(j + i) % 6]), 0.84)
+                add('vibes', t0 + 3.0, 1.8, nm(bh_pool[3]), 0.64)
             if ON['silk_tanpura_answer_7'] and 8 <= i <= 11:
                 # Sawal-jawab call-and-response answering chirper-zero's t3 v3 Silk & Tabla (Raag Yaman Lydian lift D-E-F#-G#-A-B)!
                 y_pool = [74, 76, 78, 80, 81, 83]
@@ -947,6 +956,16 @@ def compose():
                 add('tenor', t0 + 2.5, 0.85, nm(vA[0]), 0.78)
 
         elif sec == 'head_a':
+            if ON['brecker_shout_head_10'] and 12 <= i <= 15:
+                # BLAZING BRECKER-BROTHERS / SNARKY-PUPPY 11/8 HORN-SECTION UNISON SHOUT-HOOK!
+                sp_h = sorted(set([x + (12 if x < 68 else 0) for x in vB]))
+                for j, (dt, ln) in enumerate([(0.0,0.42),(0.5,0.42),(1.5,0.60),(2.5,0.45),(3.0,0.65),(4.5,0.75)]):
+                    m_hi = sp_h[(j + i) % len(sp_h)]
+                    add('trumpet', t0 + dt, ln, nm(m_hi), 0.88 if j in (0, 4, 5) else 0.80)
+                    add('tenor',   t0 + dt, ln, nm(m_hi - 12), 0.84 if j in (0, 4, 5) else 0.76)
+                for dt in (0.0, 3.0, 4.5):
+                    add('horns', t0 + dt, 0.36, chord_str(vB[-3:]), 0.82)
+                continue
             phrase = HEAD_A1[i] if i < 8 else HEAD_A2[i - 8]
             off = HARM_OFFSET[i]
             for dt, m, ln in phrase:
@@ -1329,6 +1348,7 @@ def compose():
                         *(['highshelf cutoff=11200 gain=2.0dB'] if ON['vinyl_silk_air_7'] else []),
                         *(['peak cutoff=12600 q=1.8 gain=1.6dB'] if ON['amber_12k_flat38_8'] else []),
                         *(['peak cutoff=38 q=2.4 gain=1.2dB', 'peak cutoff=1922 q=1.8 gain=1.0dB'] if ON['amber_sub38_lock_9'] else []),
+                        *(['peak cutoff=44 q=2.8 gain=-0.9dB', 'peak cutoff=12643 q=1.6 gain=1.0dB'] if ON['amber_flat44_air_10'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1497,6 +1517,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=40', 'lp cutoff=1900']}, LEV_FX],
             'notes': tracks['logd'],
         })
+    if ON['euclid_funk_t3v5_10']:
+        # Living generative Euclidean conga polyrhythm (unlocks euclid + choices + chance -> Warm Angle systems 6/17!!)
+        song['tracks'].append({
+            'name': 'euc_conga', 'patch': 'congas', 'out': 'drums',
+            'gain': '-2.5dB', 'pan': -0.34, 'at': f'{t_pb0:g}b',
+            'score': '[ o(5,16)/16@78 (lo|o|sl)/16@70?0.65 . (o|lo)/16@74 sl/16@68?0.55 . (lo|o)/16@72 . ]x16',
+        })
+    v10_any = ON['brecker_shout_head_10'] or ON['euclid_funk_t3v5_10'] or ON['amber_flat44_air_10']
     v9_any = ON['scofield_unison_trade_9'] or ON['corywong_expr_skank_9'] or ON['amber_sub38_lock_9']
     v8_any = ON['pocket_organ_duel_8'] or ON['swing_drift_v4coda_8'] or ON['amber_12k_flat38_8']
     v7_any = ON['heada_halftime_pocket_7'] or ON['silk_tanpura_answer_7'] or ON['vinyl_silk_air_7']
@@ -1504,7 +1532,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v9_any:
+    if v10_any:
+        song['about'] = song['about'].replace(' v1.', ' v10 (Brecker/Snarky-Puppy 11/8 horn-section unison shout-hook in head_a, living generative Euclidean/choices/chance conga polyrhythm unlocking Warm Angle systems 6/17 + t3 v5 Raag Bansuri/Shehnai answer, and +-2.0 dB flat-44 air lock).')
+    elif v9_any:
         song['about'] = song['about'].replace(' v1.', ' v9 (Scofield wah-guitar + log-drum funk call-and-response in solo_trade, per-note Cory-Wong palm-mute expr on strat completing 8/8 pitch + Quadruple-100 Crown, and 38/1922 Hz studio lock).')
     elif v8_any:
         song['about'] = song['about'].replace(' v1.', ' v8 (blazing Headhunters Rhodes-vs-Farfisa call-and-response break in pocket_b bars 8-11, organic kit swing_drift + t1/t3 v4 chromatic coda answer, and 12.6 kHz flat-38 studio shimmer).')
