@@ -30,6 +30,9 @@ SWITCHES = {
     'tihai_15_2':           "brand-new 8-bar 15/8 Shakti konnakol/kora/tabla-tihai interlude + bar-7 triple-tihai stop",
     'miles_brew_rewrite_2': "Bitches-Brew ring-mod muted trumpet (adds `ring` FX) + drumless bars 4-5 space suspension",
     'neighbour_echo_poly_2':"sanctuary_6 quotes of t2 M2a & t4 M4a + 38 Hz low-bus warmth + 7/4 Rupak polymeter punch",
+    'tanpura_comb_3':       "resonant D4 tanpura-comb shimmer (`comb` filter) in alap/sanctuary/coda + t5 M5a counter in yaman_summit_7",
+    'sawal_jawab_duel_3':   "jugalbandi_5 rewrite: 4-bar naked tabla+kora+erhu duel -> unified 8-bar Shakti sawal-jawab + tihai_15 swell",
+    'phantom_sub_poly_3':   "psychoacoustic `phantom` sub-harmonics + 38/97 Hz low-bus polish + Law 69 jugalbandi_5 polymeter",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -139,7 +142,7 @@ def get_sections():
     if ON['tihai_15_2']:
         secs.append(('tihai_15', 8, 7.5, PROG_TIHAI))
     secs += [
-        ('jugalbandi_5',  12, 5.0, PROG_JUGAL),
+        ('jugalbandi_5',  12, 5.0, [('C#','m11'),('F#','13#11')]*5 + [('A','maj9#11'),('A','13#11')] if ON['sawal_jawab_duel_3'] else PROG_JUGAL),
         ('yaman_summit_7',10, 7.0, PROG_SUMMIT),
         ('coda_7',         4, 7.0, PROG_CODA_7),
         ('coda_4',         4, 4.0, PROG_CODA_4),
@@ -167,6 +170,8 @@ def compose():
                'kora', 'starcaster', 'piano', 'dizi', 'shakuhachi', 'erhu', 'waterphone']
     if ON['miles_brew_rewrite_2']:
         t_names.append('miles_trpt')
+    if ON['tanpura_comb_3']:
+        t_names.append('tanpura_comb')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -238,8 +243,8 @@ def compose():
                 add('brush', t0 + 0.0, 3.2, 'sw', 0.30 * loud)
                 add('brush', t0 + 3.5, 3.2, 'sw', 0.28 * loud)
                 for off, v in [(0.0, 0.88), (2.75, 0.74), (3.0, 0.84), (5.0, 0.82)]:
-                    k_boost = 1.12 if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
-                              0.68 if (ON['neighbour_echo_poly_2'] and off == 2.75) else (
+                    k_boost = (1.20 if ON['phantom_sub_poly_3'] else 1.12) if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                              (0.56 if ON['phantom_sub_poly_3'] else 0.68) if (ON['neighbour_echo_poly_2'] and off == 2.75) else (
                               1.06 if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else 1.0))
                     add('brush', t0 + off, 0.24, 'k', v * loud * k_boost)
                 for off, p, v in [(0.75, 's', 0.56), (2.0, 'sl', 0.78), (3.25, 's', 0.58),
@@ -404,20 +409,30 @@ def compose():
 
         elif sec == 'jugalbandi_5':
             if i < 4:
-                add('brush', t0 + 0.0, 0.25, 'k', 0.68)
-                add('brush', t0 + 2.0, 0.25, 'k', 0.64)
-                add('brush', t0 + 1.0, 0.22, 'ss', 0.60)
-                add('brush', t0 + 3.0, 0.22, 'ss', 0.58)
-                add('brush', t0 + 0.0, 4.4, 'sw', 0.28)
-                for q in (0, 2, 4):
-                    add('brush', t0 + q, 0.24, 'rd', 0.50)
-                for off, p, v in [(0.0, 'dhin', 0.76), (1.75, 'ke', 0.66), (2.0, 'dhin', 0.74), (3.75, 'tin', 0.68)]:
-                    add('tabla', t0 + off, 0.20, p, v)
+                if ON['sawal_jawab_duel_3']:
+                    # Bars 0-3: NAKED unaccompanied Zakir-Hussain tabla solo + orbiting kora + erhu (ZERO brush kit!)
+                    for off, p, v in [(0.0, 'dha', 0.88), (0.75, 'te', 0.72), (1.0, 're', 0.74), (1.5, 'ke', 0.74),
+                                      (2.0, 'dhin', 0.88), (2.75, 'ge', 0.76), (3.25, 'tin', 0.74), (4.0, 'dha', 0.84), (4.5, 'na', 0.76)]:
+                        add('tabla', t0 + off, 0.18, p, v)
+                    if i == 3:
+                        for off, p, v in [(3.5, 'te', 0.80), (3.75, 're', 0.82), (4.0, 'ke', 0.84),
+                                          (4.25, 'te', 0.86), (4.5, 'dha', 0.90), (4.75, 'gem', 0.92)]:
+                            add('tabla', t0 + off, 0.16, p, v)
+                else:
+                    add('brush', t0 + 0.0, 0.25, 'k', 0.68)
+                    add('brush', t0 + 2.0, 0.25, 'k', 0.64)
+                    add('brush', t0 + 1.0, 0.22, 'ss', 0.60)
+                    add('brush', t0 + 3.0, 0.22, 'ss', 0.58)
+                    add('brush', t0 + 0.0, 4.4, 'sw', 0.28)
+                    for q in (0, 2, 4):
+                        add('brush', t0 + q, 0.24, 'rd', 0.50)
+                    for off, p, v in [(0.0, 'dhin', 0.76), (1.75, 'ke', 0.66), (2.0, 'dhin', 0.74), (3.75, 'tin', 0.68)]:
+                        add('tabla', t0 + off, 0.20, p, v)
             else:
                 if i in (4, 8):
                     add('brush', t0, 2.2, 'sz', 0.72)
-                add('brush', t0 + 0.0, 4.5, 'sw', 0.30)
-                add('brush', t0 + 0.0, 0.24, 'k', 0.88)
+                add('brush', t0 + 0.0, 4.5, 'sw', 0.24 if ON['phantom_sub_poly_3'] else 0.30)
+                add('brush', t0 + 0.0, 0.24, 'k', 0.92 if ON['phantom_sub_poly_3'] else 0.88)
                 add('brush', t0 + 2.0, 0.24, 'k', 0.86)
                 add('brush', t0 + 3.75, 0.22, 'k', 0.74)
                 add('brush', t0 + 1.0, 0.22, 'sl', 0.80)
@@ -425,14 +440,16 @@ def compose():
                 for q in range(5):
                     accent = (q in (0, 2))
                     add('brush', t0 + q, 0.22, 'rb' if accent else ('oh' if q == 4 else 'rd'), 0.72 if accent else 0.48)
-                    add('brush', t0 + q + 0.5, 0.15, 'h', 0.40)
+                    if (not ON['phantom_sub_poly_3']) or accent:
+                        add('brush', t0 + q + 0.5, 0.15, 'h', 0.40)
                     add('brush', t0 + q + 0.75, 0.14, 'h', 0.44)
                 sprint = [(0.0, 'dha', 0.88), (0.75, 'te', 0.76), (1.0, 're', 0.78),
                           (1.25, 'ke', 0.78), (1.75, 'te', 0.78), (2.0, 'dha', 0.90),
                           (2.75, 'na', 0.78), (3.0, 'dhin', 0.86), (3.25, 'gem', 0.84),
                           (4.25, 're', 0.80), (4.5, 'ke', 0.80), (4.75, 'te', 0.84)]
                 for off, p, v in sprint:
-                    add('tabla', t0 + off, 0.16, p, v)
+                    sp_b = (1.10 if off in (0.0, 2.0) else 0.85) if ON['phantom_sub_poly_3'] else 1.0
+                    add('tabla', t0 + off, 0.16, p, v * sp_b)
 
         elif sec == 'coda_7':
             if i == 0:
@@ -484,8 +501,9 @@ def compose():
         elif sec in ('jhaptal_5', 'jugalbandi_5'):
             intimate = (sec == 'jhaptal_5' and 4 <= i < 8) or (sec == 'jugalbandi_5' and i < 4)
             v = 0.74 if intimate else 0.86
-            add('sub', t0, 1.9, nm(r0), 0.56 if intimate else 0.68)
-            add('sub', t0 + 2.0, 2.8, nm(r0), 0.52 if intimate else 0.62)
+            if not (ON['sawal_jawab_duel_3'] and sec == 'jugalbandi_5' and i < 4):
+                add('sub', t0, 1.9, nm(r0), 0.56 if intimate else 0.68)
+                add('sub', t0 + 2.0, 2.8, nm(r0), 0.52 if intimate else 0.62)
             if intimate:
                 add('fretless', t0 + 0.0, 2.0, nm(r0), v)
                 add('fretless', t0 + 2.0, 2.6, nm(fifth), v * 0.90)
@@ -547,6 +565,9 @@ def compose():
         vLo = voice(rt, ql, alt=0, lo=48, hi=68)
 
         if sec == 'alap_7':
+            if ON['tanpura_comb_3']:
+                add('tanpura_comb', t0 + 0.0, 6.8, 'D3', 0.54)
+                add('tanpura_comb', t0 + 3.0, 3.8, 'A3', 0.48)
             add('harmonium', t0 + 0.0, 6.8, 'D3', 0.56 + 0.02 * i)
             add('harmonium', t0 + 0.0, 6.8, 'A3', 0.50 + 0.02 * i)
             if i >= 2:
@@ -598,6 +619,8 @@ def compose():
                     chord('starcaster', t0 + off, ln, vs, 0.68, strum=0.012)
 
         elif sec == 'sanctuary_6':
+            if ON['tanpura_comb_3'] and i < 4:
+                add('tanpura_comb', t0 + 0.0, 5.8, nm(vLo[0]), 0.44)
             if i in (0, 4, 8):
                 add('waterphone', t0 + 0.0, 5.8, nm(60 + PC[rt]), 0.48)
             chord('starcaster', t0 + 0.0, 2.9, vLo[:4], 0.62, strum=0.0)
@@ -637,9 +660,10 @@ def compose():
             if i < 4:
                 arp = vA + [vA[0] + 12]
                 for idx_k, off in enumerate((0.0, 1.75, 3.5)):
-                    add('kora', t0 + off, 2.0, nm(arp[(i + idx_k) % len(arp)]), 0.64)
-                chord('harmonium', t0 + 0.0, 4.8, vLo[:3], 0.50)
-            elif i < 8:
+                    add('kora', t0 + off, 2.0, nm(arp[(i + idx_k) % len(arp)]), 0.74 if ON['sawal_jawab_duel_3'] else 0.64)
+                if not ON['sawal_jawab_duel_3']:
+                    chord('harmonium', t0 + 0.0, 4.8, vLo[:3], 0.50)
+            elif i < 8 and not ON['sawal_jawab_duel_3']:
                 pass
             else:
                 chord('rhodes', t0 + 0.0, 1.6, vA, 0.74, strum=0.01)
@@ -651,6 +675,8 @@ def compose():
 
         elif sec == 'coda_7':
             fade = 0.70 - 0.07 * i
+            if ON['tanpura_comb_3']:
+                add('tanpura_comb', t0 + 0.0, 6.6, 'E3', fade * 0.56)
             chord('piano', t0 + 0.0, 3.4, vLo[:4] + [vA[-1]], fade * 0.88, strum=0.0)
             chord('piano', t0 + 3.0, 3.8, vA[:4] + [vB[-1]], fade * 0.80, strum=0.0)
 
@@ -808,6 +834,19 @@ def compose():
                     m = scale_note(rt, ql, deg, 60)
                     while m > 83: m -= 12
                     add('erhu', t0 + off, ln * 0.95, nm(m), 0.84)
+            elif ON['sawal_jawab_duel_3']:
+                # Unified 8-bar Shakti sawal-jawab (bars 4-11): dizzying 2-bar call-and-response dizi vs erhu+starcaster!
+                call = [(0.0, 0.65, 4), (0.75, 0.55, 6), (1.5, 0.55, 7), (2.0, 0.8, 8)]
+                ans  = [(3.0, 0.65, 7), (3.75, 0.55, 6), (4.25, 0.65, 4)]
+                for off, ln, deg in call:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('dizi' if i % 2 == 0 else 'erhu', t0 + off, ln * 0.94, nm(m + (12 if i % 2 == 0 else 0)), 0.88)
+                    if i >= 8:
+                        add('starcaster', t0 + off, ln * 0.90, nm(m), 0.78)
+                for off, ln, deg in ans:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('erhu' if i % 2 == 0 else 'dizi', t0 + off, ln * 0.94, nm(m + (12 if i % 2 == 1 else 0)), 0.86)
+                    add('starcaster', t0 + off, ln * 0.90, nm(m), 0.80)
             elif i < 8:
                 line = [(0.0, 0.65, 4), (0.75, 0.45, 5), (1.25, 0.65, 6), (2.25, 0.7, 8), (3.25, 0.65, 7), (4.25, 0.65, 6)] if i % 2 == 0 else \
                        [(0.0, 0.7, 7), (0.75, 0.65, 6), (1.75, 0.45, 5), (2.25, 1.0, 4), (3.75, 1.1, 5)]
@@ -838,6 +877,11 @@ def compose():
                 add('dizi', t0 + off, ln * 0.95, nm(p), 0.86)
                 add('erhu', t0 + off, ln * 0.96, nm(p - 12), 0.84)
                 add('starcaster', t0 + off, ln * 0.90, nm(p - 12), 0.80)
+            if ON['tanpura_comb_3'] and i >= 5 and ON['miles_brew_rewrite_2']:
+                # Counter-motto echoing t5 M5a ("Addis Clave") on ring-mod trumpet in yaman_summit_7!
+                m5_q = [(0.0, 1.4, 71), (1.5, 1.4, 74), (3.0, 1.8, 78), (5.0, 1.8, 79)] if i % 2 == 1 else                        [(0.0, 1.4, 78), (1.5, 1.4, 76), (3.0, 1.8, 74), (5.0, 1.8, 71)]
+                for off, ln, mm in m5_q:
+                    add('miles_trpt', t0 + off, ln * 0.94, nm(mm), 0.78)
 
         elif sec == 'coda_7':
             fade = 0.70 - 0.10 * i
@@ -873,9 +917,15 @@ def compose():
     ]
     if ON['tihai_15_2']:
         t_th0, t_th1 = sec_t['tihai_15']
-        arc_b += [(t_th0, 0.4), (t_th1 - 1.0, 1.0)]
+        if ON['sawal_jawab_duel_3']:
+            arc_b += [(t_th0, -2.6), (t_th0 + 29.0, -2.2), (t_th0 + 30.0, 0.9), (t_th1 - 1.0, 1.2)]
+        else:
+            arc_b += [(t_th0, 0.4), (t_th1 - 1.0, 1.0)]
+    if ON['sawal_jawab_duel_3']:
+        arc_b += [(t_ju0, -6.2), (t_ju0 + 19.5, -5.8), (t_ju0 + 20.0, 1.0)]
+    else:
+        arc_b += [(t_ju0, -1.2), (t_ju0 + 20.0, 0.9)]
     arc_b += [
-        (t_ju0, -1.2), (t_ju0 + 20.0, 0.9),
         (t_su0 - 0.5, 0.9), (t_su0 + 0.5, 2.0), (t_su1 - 0.5, 2.0),
         (t_c70 + 0.5, -4.2), (t_c40, -5.4), (t_c41, -8.0),
     ]
@@ -888,9 +938,15 @@ def compose():
     ]
     if ON['tihai_15_2']:
         t_th0, t_th1 = sec_t['tihai_15']
-        arc_s += [(t_th0, 0.8), (t_th1 - 1.0, 1.1)]
-    arc_s += [
-        (t_ju0, 0.4), (t_ju0 + 20.0, 1.0), (t_su0, 1.9), (t_su1 - 0.5, 1.9),
+        if ON['sawal_jawab_duel_3']:
+            arc_s += [(t_th0, -1.6), (t_th0 + 29.0, -1.4), (t_th0 + 30.0, 1.0), (t_th1 - 1.0, 1.2)]
+        else:
+            arc_s += [(t_th0, 0.8), (t_th1 - 1.0, 1.1)]
+    if ON['sawal_jawab_duel_3']:
+        arc_s += [(t_ju0, -4.6), (t_ju0 + 19.5, -4.2), (t_ju0 + 20.0, 1.0)]
+    else:
+        arc_s += [(t_ju0, 0.4), (t_ju0 + 20.0, 1.0)]
+    arc_s += [ (t_su0, 1.9), (t_su1 - 0.5, 1.9),
         (t_c70 + 0.5, -4.2), (t_c40, -5.0), (t_c41, -7.6),
     ]
 
@@ -906,11 +962,17 @@ def compose():
         "Palette: tabla-kit-in-the-time-of, brush-kit-still-owing, kora, dizi, shakuhachi, harmonium, waterphone, "
         "piano-recorded, rhodes, starcaster-clean, erhu, fretless, sub."
     )
-    if any(ON.values()):
+    if any(ON[k] for k in ('tihai_15_2', 'miles_brew_rewrite_2', 'neighbour_echo_poly_2')):
         about_str += (
             " v2 (running hot): brand-new 8-bar 15/8 Shakti konnakol/kora/tabla-tihai interlude + bar-7 triple-tihai stop; "
             "Bitches-Brew E3-ring-modulated muted trumpet (adds ring FX) + drumless space suspension; "
             "sanctuary_6 quotes of t2 M2a & t4 M4a + 38 Hz low-bus warmth + 7/4 Rupak polymeter punch."
+        )
+    if any(ON[k] for k in ('tanpura_comb_3', 'sawal_jawab_duel_3', 'phantom_sub_poly_3')):
+        about_str += (
+            " v3 (running hot): resonant D4 tanpura-comb shimmer (comb filter) + t5 M5a counter in yaman_summit_7; "
+            "jugalbandi_5 rewrite (4-bar naked tabla+kora+erhu duel -> unified 8-bar Shakti sawal-jawab) + tihai_15 swell; "
+            "psychoacoustic phantom sub-harmonics (phantom FX) + low-bus 38/97 Hz polish & Law 69 polymeter."
         )
 
     low_bands = [
@@ -924,7 +986,8 @@ def compose():
         low_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=44 gain=6.8dB',
-            'peak cutoff=38 q=1.8 gain=3.2dB',
+            'peak cutoff=38 q=1.8 gain=7.8dB' if ON['phantom_sub_poly_3'] else 'peak cutoff=38 q=1.8 gain=3.2dB',
+            *(['peak cutoff=97 q=2.0 gain=-2.6dB'] if ON['phantom_sub_poly_3'] else []),
             'peak cutoff=133 q=1.4 gain=2.2dB',
             'peak cutoff=185 q=0.85 gain=2.0dB',
             'peak cutoff=342 q=1.4 gain=2.0dB',
@@ -936,7 +999,7 @@ def compose():
         {'name': 'tabla', 'patch': 'tabla-kit-in-the-time-of', 'out': 'perc_bus', 'gain': '+6.5dB', 'pan': -0.22, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tabla']},
         {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+4.8dB', 'pan': 0.12, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
         {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
-        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': ([{'type': 'phantom', 'cutoff': 90, 'harmonics': '-10dB', 'odd': 0.35}, LEV_FX] if ON['phantom_sub_poly_3'] else [LEV_FX]), 'notes': tracks['sub']},
         {'name': 'rhodes', 'patch': 'rhodes', 'out': 'plucked_bus', 'gain': '+1.8dB', 'pan': -0.34, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['rhodes']},
         {'name': 'harmonium', 'patch': 'harmonium', 'out': 'plucked_bus', 'gain': '+2.2dB', 'pan': 0.30, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['harmonium']},
         {'name': 'kora', 'patch': 'kora', 'out': 'plucked_bus', 'gain': '+2.0dB', 'pan': 0.38, 'auto': ARC_SOLO,
@@ -959,6 +1022,13 @@ def compose():
             ],
             'notes': tracks['miles_trpt'],
         })
+    if ON['tanpura_comb_3']:
+        track_list.append({
+            'name': 'tanpura_comb', 'patch': 'harmonium', 'out': 'plucked_bus',
+            'gain': '-6.5dB', 'pan': -0.20, 'auto': ARC_SOLO,
+            'fx': [{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, LEV_FX],
+            'notes': tracks['tanpura_comb'],
+        })
 
     song = {
         'tempo': BPM,
@@ -980,7 +1050,7 @@ def compose():
                         'peak cutoff=750 q=0.75 gain=-4.5dB',
                         'notch cutoff=3100 q=3.5',
                         'highshelf cutoff=5500 gain=2.8dB',
-                        'highshelf cutoff=10800 gain=4.8dB',
+                        'highshelf cutoff=10800 gain=5.3dB' if ON['phantom_sub_poly_3'] else 'highshelf cutoff=10800 gain=4.8dB',
                         'lp cutoff=17800 q=0.7',
                     ]},
                     {'type': 'glue', 'threshold': '-21dB', 'ratio': 2.2, 'attack': '16ms', 'release': '115ms', 'knee': 5.0, 'makeup': 1, 'sidechain': 90},
@@ -1030,7 +1100,7 @@ def compose():
                     'peak cutoff=880 q=1.2 gain=-3.6dB',
                     'peak cutoff=1350 q=1.2 gain=-1.8dB',
                     'highshelf cutoff=6200 gain=-1.4dB',
-                    'highshelf cutoff=11400 gain=-1.2dB',
+                    'highshelf cutoff=11400 gain=0.7dB' if ON['phantom_sub_poly_3'] else 'highshelf cutoff=11400 gain=-1.2dB',
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
