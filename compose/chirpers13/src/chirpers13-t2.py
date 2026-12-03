@@ -21,6 +21,9 @@ SWITCHES = {
     'detour_7_2': 'insert an 8-bar 7/8 electric jazz-funk modulation interlude (with wah lead) between pocket_b and vibes_bridge',
     'solo_blowout_2': 're-imagine solo_trade with half-time breakdown, wah/trumpet duel, and a unison band-stop break before shout',
     'tenor_counter_eq_2': 'independent contrary-motion/call-and-response tenor counter-melodies in head_a/shout + 114-182/641 Hz master polish',
+    'copper_quote_bridge_3': 'quote t1 Copper Horizon M1a motif on muted trumpet & tenor in 6/4 vibes_bridge bars 4-11 + deepen vibes_bridge dynamic hush (-7.5 dB)',
+    'duffing_synthbass_3': 'add Headhunters/Herbie nonlinear duffing-bass funk synth-bass layer across pocket_b, detour_7 & shout (short clean, held notes growl!)',
+    'pocket_chromatic_reharm_3': 'reharmonise pocket_b bars 8-15 over a chromatic bass descent (G-Gb-F-E-Eb-D-Db-C) with horn-section funk punches & strat-quack 16th chops',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -130,6 +133,14 @@ SECS_SPEC = [
     ('coda_4',       4,  4.0, PROG_CODA_4),
 ]
 
+PROG_POCKET_B_V3 = [
+    ('Eb','maj9#11'), ('C','m11'), ('Ab','maj9#11'), ('G','7alt'),
+    ('F','m11'), ('Bb','13sus'), ('Eb','maj9#11'), ('A','7alt'),
+    # Chromatic bass descent (G -> Gb -> F -> E -> Eb -> D -> Db -> C) escalating into detour_7!
+    ('G','m11'), ('Gb','13#11'), ('F','maj9#11'), ('E','7alt'),
+    ('Eb','maj9#11'), ('D','m11'), ('Db','13#11'), ('C','7alt'),
+]
+
 def build_form():
     spec = list(SECS_SPEC)
     if ON['detour_7_2']:
@@ -139,6 +150,8 @@ def build_form():
     t = 0.0
     bi = 0
     for name, nbars, bpb, prog in spec:
+        if name == 'pocket_b' and ON['pocket_chromatic_reharm_3']:
+            prog = PROG_POCKET_B_V3
         t0 = t
         for i in range(nbars):
             ch = prog[i % len(prog)]
@@ -165,6 +178,8 @@ def compose():
     ]
     if ON['detour_7_2'] or ON['solo_blowout_2']:
         tr_names.append('wah')
+    if ON['duffing_synthbass_3']:
+        tr_names.append('duff')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -446,6 +461,7 @@ def compose():
             for dt, m, ln in pat:
                 add('fretless', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
 
+
         elif sec == 'detour_7':
             if i == 7:
                 # Bar 7 unison stop hit + naked singing fretless slide into vibes_bridge!
@@ -454,11 +470,18 @@ def compose():
                 add('fretless', t0 + 1.5, 0.45, nm(fifth), 0.78)
                 add('fretless', t0 + 2.0, 0.45, nm(flat7), 0.80)
                 add('fretless', t0 + 2.5, 0.90, nm(octv),  0.84)
+                if ON['duffing_synthbass_3']:
+                    add('duff', t0 + 0.0, 1.35, nm(r + 12), 0.88)
             else:
                 add('sub_pad', t0 + 0.0, 3.3, nm(r), 0.70)
                 pat = [(0.0, r, 0.65), (0.75, octv, 0.45), (1.25, flat7, 0.45), (2.0, fifth, 0.65), (2.75, third, 0.60)]
                 for dt, m, ln in pat:
                     add('fretless', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.74)
+                if ON['duffing_synthbass_3']:
+                    dr = r + 12
+                    add('duff', t0 + 0.0, 0.30, nm(dr), 0.84)
+                    add('duff', t0 + 1.0, 0.25, nm(dr + 7), 0.76)
+                    add('duff', t0 + 2.0, 1.35 if i in (3, 6) else 0.35, nm(dr + 10 if i % 2 == 0 else dr), 0.86)
 
         elif sec in ('pocket_b', 'solo_trade'):
             if sec == 'solo_trade' and ON['solo_blowout_2'] and i in (4, 5):
@@ -489,6 +512,12 @@ def compose():
                        (2.0, fifth, 0.45), (2.75, octv, 0.45), (3.25, ninth, 0.35), (3.625, flat7, 0.35)]
             for dt, m, ln in pat:
                 add('fretless', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
+            if ON['duffing_synthbass_3'] and sec == 'pocket_b' and i >= 8:
+                dr = r + 12
+                add('duff', t0 + 0.0,  0.28, nm(dr), 0.82)
+                add('duff', t0 + 0.75, 0.22, nm(dr + 10), 0.74)
+                add('duff', t0 + 1.5,  0.28, nm(dr + 7), 0.78)
+                add('duff', t0 + 2.25, 1.55 if i in (3, 7, 11, 15) else 0.30, nm(dr + (5 if i % 2 == 0 else 0)), 0.84)
 
         elif sec == 'vibes_bridge':
             add('sub_pad', t0 + 0.0, 5.6, nm(r), 0.56)
@@ -574,9 +603,13 @@ def compose():
                 add('rhodes_dry', t0 + 2.5,  0.90, cB, 0.70)
             # Funky strat-quack 16th-note skank chops (short, percussive, airy!)
             top3 = chord_str([x + (12 if x < 62 else 0) for x in vA[-3:]])
-            skank_pos = [0.25, 0.75, 1.5, 2.25, 2.75, 3.5] if i % 2 == 0 else [0.5, 1.25, 1.75, 2.5, 3.25, 3.75]
-            for sp in skank_pos:
-                add('strat', t0 + sp, 0.14, top3, 0.64 if sp in (0.75, 2.25, 1.75, 3.25) else 0.46)
+            if ON['pocket_chromatic_reharm_3'] and i >= 8:
+                for sp, vv in [(0.25,0.68),(0.75,0.74),(1.25,0.64),(1.75,0.76),(2.25,0.68),(2.75,0.76),(3.5,0.72),(3.75,0.78)]:
+                    add('strat', t0 + sp, 0.14, top3, vv)
+            else:
+                skank_pos = [0.25, 0.75, 1.5, 2.25, 2.75, 3.5] if i % 2 == 0 else [0.5, 1.25, 1.75, 2.5, 3.25, 3.75]
+                for sp in skank_pos:
+                    add('strat', t0 + sp, 0.14, top3, 0.64 if sp in (0.75, 2.25, 1.75, 3.25) else 0.46)
 
         elif sec == 'detour_7':
             # Razor-sharp 7/8 electric funk Rhodes + Nile Rodgers Strat + Headhunters WAH lead!
@@ -610,10 +643,10 @@ def compose():
                     add('vibes', t0 + j * 1.0 + 0.5, 1.4, nm(arp[(j + i + 2) % len(arp)] + 12), 0.40)
             # Wide shimmering starcaster-clean chord swell on beat 3
             add('starcaster', t0 + 0.0 if i % 2 == 0 else 3.0, 4.5 if i % 2 == 0 else 2.8, chord_str(vB[1:]), 0.54)
-            # Airy mellotron-flute warm Lydian fifth halo (bars 4-11)
-            if i >= 4:
+            # Airy mellotron-flute warm Lydian fifth halo (bars 0-11 under copper_quote_bridge_3, else 4-11)
+            if i >= (0 if ON['copper_quote_bridge_3'] else 4):
                 hi_n = vB[-1] + (12 if vB[-1] < 72 else 0)
-                add('flute', t0 + 0.25, 5.2, f"{nm(hi_n - 7)},{nm(hi_n)}", 0.52)
+                add('flute', t0 + 0.25, 5.2, f"{nm(hi_n - 7)},{nm(hi_n)}", 0.58 if ON['copper_quote_bridge_3'] else 0.52)
 
         elif sec == 'solo_trade':
             # Dry rhodes comping (and bars 4-7: RHODES TAKES THE SOLO!!)
@@ -811,11 +844,37 @@ def compose():
                 ans = [(1.5, 70, 0.45), (2.0, 72, 0.55), (2.75, 74, 0.90)] if i < 8 else [(1.5, 72, 0.45), (2.0, 74, 0.55), (2.75, 77, 0.90)]
                 for dt, m, ln in ans:
                     add('tenor', t0 + dt, ln, nm(m), 0.72)
-            # Funky horn-section stabs on bars 3, 7, 11, 15
-            if i in (3, 7, 11, 15):
+            # Funky horn-section stabs on bars 3, 7, 11, 15 (or tight chromatic-descent punches in bars 8-15!)
+            if ON['pocket_chromatic_reharm_3'] and i >= 8:
+                stab = chord_str(vA[-3:])
+                if i % 2 == 0:
+                    add('horns', t0 + 0.0,  0.35, stab, 0.78)
+                    add('horns', t0 + 1.75, 0.30, stab, 0.74)
+                    add('horns', t0 + 3.25, 0.45, stab, 0.80)
+                else:
+                    add('horns', t0 + 0.75, 0.35, stab, 0.76)
+                    add('horns', t0 + 2.5,  0.35, stab, 0.80)
+                    add('horns', t0 + 3.5,  0.45, stab, 0.84)
+            elif i in (3, 7, 11, 15):
                 stab = chord_str(vA[-3:])
                 add('horns', t0 + 2.5,  0.30, stab, 0.76)
                 add('horns', t0 + 3.25, 0.50, stab, 0.80)
+
+        elif sec == 'vibes_bridge' and ON['copper_quote_bridge_3']:
+            # Cross-track answer to t1 "Copper Horizon" M1a (A-B-D-E-G-F#-E | D-C#-B-A-G-A) in dreamlike 6/4 Lydian!
+            if i >= 4:
+                q_bars = [
+                    ('trumpet', [(0.5, 69, 0.7), (1.25, 71, 0.7), (2.0, 74, 0.9), (3.0, 76, 1.1), (4.25, 79, 0.7), (5.0, 78, 0.8)]),
+                    ('tenor',   [(0.5, 76, 0.8), (1.5, 74, 0.8), (2.5, 73, 0.9), (3.5, 71, 0.9), (4.5, 69, 1.3)]),
+                    ('trumpet', [(0.5, 72, 0.7), (1.25, 74, 0.7), (2.0, 77, 0.9), (3.0, 79, 1.1), (4.25, 82, 0.7), (5.0, 81, 0.8)]),
+                    ('both',    [(0.5, 79, 1.3), (2.0, 77, 1.2), (3.5, 74, 2.2)]),
+                ]
+                who, phr = q_bars[(i - 4) % 4]
+                for dt, m, ln in phr:
+                    if who in ('trumpet', 'both'):
+                        add('trumpet', t0 + dt, ln, nm(m), 0.76)
+                    if who in ('tenor', 'both'):
+                        add('tenor', t0 + dt, ln, nm(m - (5 if who == 'both' else 12)), 0.74)
 
         elif sec == 'solo_trade':
             # Bars 0-3: TENOR SAX SOLO!
@@ -945,11 +1004,12 @@ def compose():
     # Real live-band fusion dynamic arc (wired to gain FX via auto.lev!):
     # intimate intro (-7.5 -> -5.5 dB) -> groove (-1.5) -> head_a (0) -> pocket_b (-0.5) ->
     # floating spacious vibes_bridge (-5.0) -> trading solos (0) -> ecstatic shout (+1.5) -> warm sunset coda (-3 -> -8)
+    vb_lo, vb_hi = (-6.5, -5.5) if ON['copper_quote_bridge_3'] else (-5.5, -5.0)
     if ON['detour_7_2']:
         t_d70, t_d71 = sec_t['detour_7']
         ARC_BAND = env_pts([
             (0.0, -7.5), (t_in1 - 5.0, -6.0), (t_gr0, -1.5), (t_ha0, 0.0),
-            (t_pb0, -0.5), (t_d70, 0.6), (t_vb0 - 0.5, 0.6), (t_vb0 + 0.5, -5.5), (t_vb1 - 2.0, -5.0),
+            (t_pb0, -0.5), (t_d70, 0.6), (t_vb0 - 0.5, 0.6), (t_vb0 + 0.5, vb_lo), (t_vb1 - 2.0, vb_hi),
             (t_so0, -0.5), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
             (t_c10 + 0.5, -3.0), (t_c40, -6.5), (t_c41, -9.0),
         ])
@@ -1144,7 +1204,17 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=680 q=0.9 gain=-3.0dB', 'lp cutoff=6200']}, LEV_FX],
             'notes': tracks['wah'],
         })
-    if any(ON.values()):
+    if ON['duffing_synthbass_3']:
+        song['tracks'].append({
+            'name': 'duff', 'patch': 'duffing-bass',
+            'gain': '0.0dB', 'pan': -0.14, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=65', 'peak cutoff=340 q=1.1 gain=2.0dB', 'lp cutoff=2600']}, LEV_FX],
+            'notes': tracks['duff'],
+        })
+    v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
+    if v3_any:
+        song['about'] = song['about'].replace(' v1.', ' v3 (t1 Copper Horizon M1a quote in vibes_bridge, Headhunters duffing-bass funk layer, chromatic pocket_b reharm).')
+    elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (7/8 wah-lead detour, half-time/band-stop solo blowout, independent tenor counterpoint).')
     return song
 
