@@ -3,23 +3,25 @@
 
 Style: Nordic ECM / Lyle Mays / Esbjörn Svensson Trio nocturnal chamber-to-soar fusion.
 Key: Gb (F#) Lydian / Eb Dorian (blooming out of t6 "Silver Tangent"'s F#maj9#11) ->
-     Abm11 / E-C Lydian 7/4 -> D-Bb-Gb fjord cathedral (quoting t1 M1a & t6 M6a) ->
-     F Dorian 13/8 EST trio burn -> Bbm11 / Dbmaj9#11 midnight horizon coda
-     (handing off seamlessly into Track 8 "Velvet Meridian"'s Bbm11/Dbmaj9#11 opener!).
+     Abm11 / E-C Lydian 7/4 -> D-Bb-Gb fjord cathedral (quoting t6 M6a, t1 M1a, t3 M3a & t5 M5a) ->
+     F Dorian 13/8 EST trio burn -> 11/8 EST piano/fretless cadenza -> Bbm11 / Dbmaj9#11 steel/cloud duel ->
+     Bbm11 / Dbmaj9#11 midnight horizon coda (handing off seamlessly into Track 8 "Velvet Meridian"!).
 Tempo: 108 bpm, event_stable: true, true_peak: true, loudness: -11.5, ceiling: -1dB.
-Meters: 5/4 (3+2) <-> 7/4 (4+3) <-> 6/4 (3+3) <-> 13/8 (3+3+3+4 = 6.5b) <-> 5/4+4/4 coda.
-Form (arithmetic, 9 sections, 86 bars, 494 beats @ 108 bpm = 274.4 s + 5 s tail):
-  1. aurora_5          (6 x 5/4 = 30 b)  Quiet A: bowed tagelharpa drone, vosim-bell, orbiting ks-harp, weeping pedal-steel, gong
-  2. frost_pulse_5     (8 x 5/4 = 40 b)  5/4 Lyle Mays floating groove: piano-recorded, fretless, sub, brush-kit, room-kit, ks-harp
-  3. glass_head_5     (12 x 5/4 = 60 b)  M7a "Northern Glass" A(chamber)-B(Garbarek tenor-sax + horn + bar-6 gong break)-A'(soar!)
-  4. fjord_crest_7    (12 x 7/4 = 84 b)  M7b "Fjord Pulse" 7/4 Warm Angle third cycles (bars 4-7 drumless piano-wash+steel chamber!)
-  5. fjord_cathedral_6(10 x 6/4 = 60 b)  Quiet B: D->Bb->Gb cathedral (mellotron-choir, horn, tagelharpa; quotes t6 M6a & t1 M1a!)
-  6. est_sprint_13   (12 x 6.5b = 78 b)  F Dorian 13/8 (3+3+3+4) EST trio piano burn + bars 4-5 half-time wash + bar-8 unison stop!
-  7. steel_choir_7     (8 x 7/4 = 56 b)  Bbm11/Dbmaj9#11 weeping pedal-steel solo rising into choir + French horn tidal wave!
-  8. aurora_summit_5  (10 x 5/4 = 50 b)  Full Nordic ECM M7a summit + bar-4 gong/choir stop-time resolving into Bbm11!
-  9. coda_5 + coda_4 (4x5/4+4x4/4=36 b)  Quiet C: velvety solo piano-recorded + piano-wash + sub in Bbm11/Dbmaj9#11 into t8!
+Meters: 5/4 (3+2) <-> 7/4 (4+3) <-> 6/4 (3+3) <-> 13/8 (3+3+3+4 = 6.5b) <-> 11/8 (3+3+3+2 = 5.5b) <-> 5/4+4/4 coda.
 
-v1 (3 Dec 2026): initial composition of "Northern Glass" (completes all 8 Warm Angle tracks).
+v1 (3 Dec 2026): initial composition of "Northern Glass" (86 bars / 494 beats / 280.5 s).
+v2 (3 Dec 2026, running hot — 3 modular switches, all-off byte-identical to v1):
+  1. est_cadenza_11_2: brand-new 8-bar 11/8 (3+3+3+2 = 5.5 b, 44 b / 24.4 s) Esbjörn Svensson Trio
+     acoustic-electric piano + fretless unison cadenza (est_cadenza_11) inserted between est_sprint_13
+     & steel_choir_7 — zero pwash/choir/harp/vbell/steel/sax/horn (Law 67), ending on a bar-7 unison
+     trio band-stop + modal-gong crash into steel_choir_7 (answering t1/t2's 11/8 meter!).
+  2. steel_cloud_duel_2: rewrites steel_choir_7 (8 x 7/4) with granular-cloud vosim-bell shimmer
+     (glass_cloud, adding `cloud` FX to Warm Angle coverage!) + bowed tagelharpa counter-melodies
+     vs weeping pedal-steel & French horn swells, with a dramatic drumless bars 2-3 gong/cloud
+     frozen-fjord drop before the bars 4-7 choir/horn tidal wave!
+  3. cathedral_reunion_poly_2: weaves t3 M3a (Raag Yaman on sax, bars 6-7) & t5 M5a (Addis Clave on
+     horn, bars 8-9) alongside t6 M6a & t1 M1a in fjord_cathedral_6, warms low-bus 38 Hz into +-2.5 dB,
+     and applies Law 69 (.5 hi-hat restricted to group accents while keeping .75 syncopation).
 """
 import argparse, json, os
 
@@ -27,7 +29,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t7.yaml")
 BPM = 108
 
-SWITCHES = {}
+SWITCHES = {
+    'est_cadenza_11_2':       "brand-new 8-bar 11/8 EST piano+fretless unison cadenza + bar-7 unison stop & gong crash",
+    'steel_cloud_duel_2':     "steel_choir_7 granular cloud shimmer (`cloud` FX) + tagelharpa-vs-steel duel + drumless bars 2-3 gong drop",
+    'cathedral_reunion_poly_2':"fjord_cathedral_6 quotes of t3 M3a & t5 M5a + 38 Hz low-bus warmth + Law 69 polymeter",
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -76,7 +82,6 @@ def scale_note(root_name, qual, deg, oct_base=60):
     o, idx = divmod(deg, len(sc))
     return oct_base + PC[root_name] + sc[idx] + 12 * o
 
-# 4-bar aligned ECM modal progressions (Law 63 anchor lock!)
 PROG_AURORA = [
     ('Gb', 'maj9#11'), ('Eb', 'm11'), ('Gb', 'maj9#11'), ('Eb', 'm11'),
     ('Gb', 'maj9#11'), ('Eb', 'm11'),
@@ -105,6 +110,10 @@ PROG_EST = [
     ('F', 'm11'), ('Gb', 'maj9#11'), ('F', 'm11'), ('Ab', '13#11'),
     ('F', 'm11'), ('Gb', 'maj9#11'), ('F', 'm11'), ('C', '7alt'),
 ]
+PROG_CADENZA = [
+    ('F', 'm11'), ('Db', 'maj9#11'), ('F', 'm11'), ('Db', 'maj9#11'),
+    ('F', 'm11'), ('Db', 'maj9#11'), ('Eb', 'm11'), ('F', '13sus'),
+]
 PROG_STEEL = [
     ('Bb', 'm11'), ('Db', 'maj9#11'), ('Bb', 'm11'), ('Db', 'maj9#11'),
     ('Bb', 'm11'), ('Db', 'maj9#11'), ('Bb', 'm11'), ('F', '13sus'),
@@ -118,23 +127,29 @@ PROG_SUMMIT = [
 PROG_CODA_5 = [('Bb', 'm11'), ('Db', 'maj9#11'), ('Bb', 'm11'), ('Db', 'maj9#11')]
 PROG_CODA_4 = [('Bb', 'm11'), ('Db', 'maj9#11'), ('Bb', 'm11'), ('Db', 'maj9#11')]
 
-SECTIONS = [
-    ('aurora_5',          6, 5.0, PROG_AURORA),
-    ('frost_pulse_5',     8, 5.0, PROG_FROST),
-    ('glass_head_5',     12, 5.0, PROG_HEAD),
-    ('fjord_crest_7',    12, 7.0, PROG_FJORD),
-    ('fjord_cathedral_6',10, 6.0, PROG_CATHEDRAL),
-    ('est_sprint_13',    12, 6.5, PROG_EST),
-    ('steel_choir_7',     8, 7.0, PROG_STEEL),
-    ('aurora_summit_5',  10, 5.0, PROG_SUMMIT),
-    ('coda_5',            4, 5.0, PROG_CODA_5),
-    ('coda_4',            4, 4.0, PROG_CODA_4),
-]
+def get_sections():
+    secs = [
+        ('aurora_5',          6, 5.0, PROG_AURORA),
+        ('frost_pulse_5',     8, 5.0, PROG_FROST),
+        ('glass_head_5',     12, 5.0, PROG_HEAD),
+        ('fjord_crest_7',    12, 7.0, PROG_FJORD),
+        ('fjord_cathedral_6',10, 6.0, PROG_CATHEDRAL),
+        ('est_sprint_13',    12, 6.5, PROG_EST),
+    ]
+    if ON['est_cadenza_11_2']:
+        secs.append(('est_cadenza_11', 8, 5.5, PROG_CADENZA))
+    secs += [
+        ('steel_choir_7',     8, 7.0, PROG_STEEL),
+        ('aurora_summit_5',  10, 5.0, PROG_SUMMIT),
+        ('coda_5',            4, 5.0, PROG_CODA_5),
+        ('coda_4',            4, 4.0, PROG_CODA_4),
+    ]
+    return secs
 
 def build_form():
     bars, sec_t = [], {}
     t = 0.0
-    for name, nb, bpb, prog in SECTIONS:
+    for name, nb, bpb, prog in get_sections():
         t0 = t
         for i in range(nb):
             rt, ql = prog[i % len(prog)]
@@ -148,10 +163,11 @@ def env_pts(pts):
 
 def compose():
     sec_t, bars, total_b = build_form()
-    tracks = {k: [] for k in (
-        'brush', 'room', 'gong', 'fretless', 'sub', 'tagelharpa',
-        'piano', 'pwash', 'harp', 'vbell', 'choir', 'horn', 'steel', 'sax'
-    )}
+    t_names = ['brush', 'room', 'gong', 'fretless', 'sub', 'tagelharpa',
+               'piano', 'pwash', 'harp', 'vbell', 'choir', 'horn', 'steel', 'sax']
+    if ON['steel_cloud_duel_2']:
+        t_names.append('glass_cloud')
+    tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -164,8 +180,7 @@ def compose():
             add(tr, at + idx * strum, max(0.08, ln - idx * strum), nm(m), vel)
 
     # =========================================================================
-    # 1. JON CHRISTENSEN / PAUL MOTIAN ECM DRUMS: brush-kit + room-kit + modal-gong
-    #    Apply Law 64 from Bench 1: keep brush `sw` soft (~0.26) + crisp 16th syncopations!
+    # 1. DRUMS & GONG
     # =========================================================================
     for b in bars:
         sec, i, nb, t0, bpb = b['sec'], b['i'], b['nb'], b['t0'], b['bpb']
@@ -181,7 +196,6 @@ def compose():
 
         elif sec in ('frost_pulse_5', 'glass_head_5', 'aurora_summit_5'):
             if (sec == 'glass_head_5' and i == 6) or (sec == 'aurora_summit_5' and i == 4):
-                # Luminous ECM gong + sizzle-ride stop-time suspension!
                 add('gong', t0, 7.0, 'Db2', 0.76)
                 add('brush', t0, 4.5, 'sz', 0.76)
                 for hit_t in (0.0, 2.25):
@@ -200,7 +214,6 @@ def compose():
                 if hot:
                     add('room', t0, 2.2, 'c', 0.66 * loud)
             if chamber_a:
-                # Feather-light 5/4 Jon Christensen brush pulse (no heavy snare -> distinct timbre!)
                 add('brush', t0 + 0.0, 0.24, 'k', 0.68)
                 add('brush', t0 + 3.0, 0.24, 'k', 0.64)
                 add('brush', t0 + 0.0, 4.4, 'sw', 0.24)
@@ -211,9 +224,9 @@ def compose():
                 add('brush', t0 + 4.0, 0.18, 'ss', 0.54)
             else:
                 add('brush', t0 + 0.0, 4.4, 'sw', 0.24 * loud)
-                # 5/4 (3+2) Lyle Mays / ECM jazz-fusion groove with crisp 16th syncopations (offgrid ~ 0.22!)
                 for off, v in [(0.0, 0.86), (1.75, 0.72), (3.0, 0.84), (4.25, 0.70)]:
-                    add('brush', t0 + off, 0.24, 'k', v * loud)
+                    kb = 1.08 if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
+                    add('brush', t0 + off, 0.24, 'k', v * loud * kb)
                     if hot and off in (0.0, 3.0):
                         add('room', t0 + off, 0.24, 'k', 0.68 * loud)
                 for off, p, v in [(0.75, 's', 0.72), (1.0, 'sl', 0.78), (2.25, 's', 0.74),
@@ -226,7 +239,8 @@ def compose():
                     accent = (q in (0, 3))
                     add('brush', t0 + q, 0.24, 'rb' if (hot and accent) else 'rd', (0.72 if accent else 0.48) * loud)
                     add('room', t0 + q, 0.28, 'rd', (0.58 if accent else 0.42) * loud)
-                    add('brush', t0 + q + 0.5, 0.15, 'h', 0.42 * loud)
+                    if (not ON['cathedral_reunion_poly_2']) or accent:
+                        add('brush', t0 + q + 0.5, 0.15, 'h', 0.42 * loud)
                     add('brush', t0 + q + 0.75, 0.14, 'oh' if q == 4 else 'h', 0.66 * loud)
                     if q in (1, 3):
                         add('brush', t0 + q, 0.16, 'hp', 0.54 * loud)
@@ -235,7 +249,6 @@ def compose():
                     add('brush', t0 + 4.5, 0.20, 'ft', 0.82 * loud)
 
         elif sec == 'fjord_crest_7':
-            # 7/4 (4+3): bars 4-7 DRUMLESS floating piano-wash + pedal-steel + tagelharpa chamber!
             if 4 <= i < 8:
                 if i == 4:
                     add('gong', t0, 8.0, 'Ab2', 0.54)
@@ -250,7 +263,8 @@ def compose():
                     add('room', t0, 2.2, 'c', 0.66)
                 add('brush', t0 + 0.0, 6.2, 'sw', 0.24)
                 for off, v in [(0.0, 0.86), (1.75, 0.72), (3.0, 0.76), (4.0, 0.84), (5.75, 0.74)]:
-                    add('brush', t0 + off, 0.24, 'k', v)
+                    kb = 1.08 if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
+                    add('brush', t0 + off, 0.24, 'k', v * kb)
                 for off, p, v in [(0.75, 's', 0.72), (2.0, 'sl', 0.80), (3.25, 's', 0.74),
                                   (5.0, 'sl', 0.80), (6.25, 's', 0.74), (6.75, 'sl', 0.78)]:
                     add('brush', t0 + off, 0.18, p, v)
@@ -258,14 +272,14 @@ def compose():
                     accent = (q in (0, 4))
                     add('brush', t0 + q, 0.24, 'rb' if (i >= 8 and accent) else 'rd', 0.72 if accent else 0.48)
                     add('room', t0 + q, 0.26, 'rd', 0.56 if accent else 0.40)
-                    add('brush', t0 + q + 0.5, 0.15, 'h', 0.42)
+                    if (not ON['cathedral_reunion_poly_2']) or accent:
+                        add('brush', t0 + q + 0.5, 0.15, 'h', 0.42)
                     add('brush', t0 + q + 0.75, 0.14, 'oh' if q == 6 else 'h', 0.66)
                 if i in (3, 11):
                     add('brush', t0 + 5.75, 0.20, 't', 0.76)
                     add('brush', t0 + 6.25, 0.20, 'ft', 0.82)
 
         elif sec == 'fjord_cathedral_6':
-            # Quiet B: majestic flat-key cathedral — only slow gong + occasional sizzle (high density_cv!)
             if i in (0, 4):
                 add('gong', t0, 8.0, 'D2' if i == 0 else 'Gb2', 0.50)
             if i == 8:
@@ -276,8 +290,6 @@ def compose():
                     add('brush', t0 + off, 0.18, p, v)
 
         elif sec == 'est_sprint_13':
-            # 13/8 (6.5 beats = 1.5 + 1.5 + 1.5 + 2.0): Esbjörn Svensson Trio acoustic-electric sprint!
-            # Bars 4-5: half-time piano-wash + gong breakdown; bar 8: unison stop-time break!
             if i in (4, 5):
                 if i == 4:
                     add('gong', t0, 7.5, 'F2', 0.66)
@@ -302,7 +314,6 @@ def compose():
             if i in (0, 6):
                 add('room', t0, 2.2, 'c', 0.72)
                 add('brush', t0, 2.4, 'sz', 0.72)
-            # Crisp 3+3+3+4 (0.0, 1.5, 3.0, 4.5) 13/8 polymetric groove!
             for off, v in [(0.0, 0.94), (1.5, 0.88), (3.0, 0.90), (4.5, 0.92), (5.75, 0.76)]:
                 add('brush', t0 + off, 0.22, 'k', v)
                 if off in (0.0, 3.0, 4.5):
@@ -315,10 +326,57 @@ def compose():
                 add('brush', t0 + off, 0.22, 'rb' if off in (0.0, 4.5) else 'rd', 0.74 if off in (0.0, 4.5) else 0.56)
                 add('room', t0 + off, 0.24, 'rd', 0.58)
             for off in (0.5, 1.0, 2.0, 2.5, 3.5, 4.0, 5.0, 6.0):
-                add('brush', t0 + off, 0.14, 'oh' if off == 6.0 else 'h', 0.52)
+                if (not ON['cathedral_reunion_poly_2']) or (off in (0.5, 3.5, 6.0)):
+                    add('brush', t0 + off, 0.14, 'oh' if off == 6.0 else 'h', 0.52)
+
+        elif sec == 'est_cadenza_11':
+            # Brand-new 8-bar 11/8 (3+3+3+2 = 1.5 + 1.5 + 1.5 + 1.0 b = 5.5 b) EST trio cadenza!
+            if i == 7:
+                # Dramatic bar-7 unison trio stop + modal-gong crash launching into steel_choir_7!
+                for hit_t in (0.0, 1.5, 3.0, 4.5):
+                    add('brush', t0 + hit_t, 0.22, 'k', 0.92)
+                    add('brush', t0 + hit_t, 0.22, 'sl', 0.90)
+                    add('room', t0 + hit_t, 0.22, 's', 0.78)
+                add('gong', t0 + 0.0, 8.0, 'F2', 0.80)
+                add('room', t0 + 0.0, 2.6, 'c', 0.80)
+                for off, p, v in [(4.75, 't', 0.82), (5.0, 'ft', 0.86), (5.25, 'sl', 0.88)]:
+                    add('brush', t0 + off, 0.16, p, v)
+                continue
+            if i < 4:
+                # Bars 0-3: DRUMLESS naked acoustic piano + fretless 11/8 duet (huge dynamic drama & breaks flatness!)
+                if i == 0:
+                    add('gong', t0, 7.5, 'F2', 0.54)
+                    add('brush', t0, 3.8, 'sz', 0.48)
+                if i == 3:
+                    for off, p, v in [(4.25, 't', 0.72), (4.5, 'sl', 0.76), (4.75, 't', 0.80), (5.0, 'ft', 0.86), (5.25, 'k', 0.90)]:
+                        add('brush', t0 + off, 0.16, p, v)
+            else:
+                if i == 4:
+                    add('room', t0, 2.2, 'c', 0.80)
+                    add('brush', t0, 2.4, 'sz', 0.78)
+                for off, v in [(0.0, 0.94), (1.5, 0.84), (3.0, 0.90), (4.5, 0.88)]:
+                    add('brush', t0 + off, 0.22, 'k', v)
+                    if off in (0.0, 3.0):
+                        add('room', t0 + off, 0.22, 'k', 0.74)
+                for off, p, v in [(0.75, 's', 0.78), (2.25, 'sl', 0.86), (3.75, 's', 0.80), (4.75, 't', 0.78), (5.25, 'sl', 0.88)]:
+                    add('brush', t0 + off, 0.16, p, v)
+                for off in (0.0, 1.5, 3.0, 4.5):
+                    add('brush', t0 + off, 0.22, 'rb' if off in (0.0, 3.0) else 'rd', 0.80 if off in (0.0, 3.0) else 0.60)
+                    add('room', t0 + off, 0.22, 'rd', 0.62)
+                for off in (0.75, 2.25, 3.75, 5.25):
+                    add('brush', t0 + off, 0.14, 'oh' if off == 5.25 else 'h', 0.68)
 
         elif sec == 'steel_choir_7':
-            # Bars 0-3: intimate ECM pedal-steel + tagelharpa chamber -> bars 4-7 sweeping swell!
+            if ON['steel_cloud_duel_2'] and i < 4:
+                # Unified 4-bar DRUMLESS frozen-fjord modal-gong + glass_cloud + tagelharpa vs steel chamber duel!
+                if i in (0, 2):
+                    add('gong', t0, 9.0, 'Bb1', 0.68)
+                    add('brush', t0, 4.5, 'sz', 0.52)
+                if i == 3:
+                    for off, p, v in [(5.5, 't', 0.72), (5.75, 'sl', 0.76), (6.0, 't', 0.80),
+                                      (6.25, 'ft', 0.84), (6.5, 'sl', 0.86), (6.75, 'k', 0.88)]:
+                        add('brush', t0 + off, 0.18, p, v)
+                continue
             if i < 4:
                 add('brush', t0 + 0.0, 0.24, 'k', 0.62)
                 add('brush', t0 + 4.0, 0.24, 'k', 0.58)
@@ -354,7 +412,7 @@ def compose():
                 add('room', t0, 5.5, 'c', 0.38)
 
     # =========================================================================
-    # 2. FRETLESS BASS, SUB & BOWED TAGELHARPA DRONE (Eberhard Weber / Nordic!)
+    # 2. FRETLESS BASS, SUB & BOWED TAGELHARPA
     # =========================================================================
     for idx_b, b in enumerate(bars):
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
@@ -367,7 +425,6 @@ def compose():
         m7 = r0 + sc[-1]
 
         if sec == 'aurora_5':
-            # Pure glassy aurora on bars 0-4 (zero rosin/drum density -> dens ~ 2.0/s!), subtle bar-5 pickup!
             if i == 5:
                 add('fretless', t0, 4.8, nm(r0 + 12), 0.58)
                 add('sub', t0, 4.8, nm(r0), 0.50)
@@ -391,7 +448,6 @@ def compose():
 
         elif sec == 'fjord_crest_7':
             if 4 <= i < 8:
-                # Floating bowed tagelharpa + singing high fretless (no drums!)
                 add('tagelharpa', t0, 6.8, nm(r0), 0.60)
                 add('tagelharpa', t0, 6.8, nm(r0 + 7), 0.52)
                 add('sub', t0, 6.8, nm(r0), 0.60)
@@ -406,9 +462,7 @@ def compose():
                     add('fretless', t0 + off, ln, nm(m), vel)
 
         elif sec == 'fjord_cathedral_6':
-            # Deep majestic cathedral sub + bowed tagelharpa blooming on bars 6-9 (keeps bars 0-5 glassy & calm -> high dcv!)
             add('sub', t0, 5.8, nm(r0), 0.64)
-            pass  # keep cathedral glassy & ultra-calm (tagelharpa speaks in fjord_crest_7, steel_choir_7 & aurora_summit_5!)
             add('fretless', t0 + 0.0, 2.8, nm(r0 + 12), 0.66)
             add('fretless', t0 + 3.0, 2.8, nm(fifth + 12 if i % 2 == 0 else r0 + 12 + sc[2]), 0.62)
 
@@ -430,8 +484,34 @@ def compose():
             for off, ln, m, vel in pat:
                 add('fretless', t0 + off, ln, nm(m), vel)
 
+        elif sec == 'est_cadenza_11':
+            # Virtuosic 11/8 EST fretless bass unison cadenza + full-bar 5.3 b sub pedal!
+            if i == 7:
+                for hit_t in (0.0, 1.5, 3.0, 4.5):
+                    add('fretless', t0 + hit_t, 0.7, nm(r0 + 12), 0.92)
+                    add('sub', t0 + hit_t, 0.8, nm(r0), 0.80)
+                continue
+            if i >= 4:
+                add('sub', t0 + 0.0, 5.3, nm(r0), 0.72)
+            c_pat = [(0.0, 0.65, r0), (0.75, 0.65, third), (1.5, 0.65, fifth), (2.25, 0.65, m7),
+                     (3.0, 0.65, r0 + 12), (3.75, 0.65, fifth), (4.5, 0.45, third), (5.0, 0.45, r_nxt - 1)]
+            for off, ln, m in c_pat:
+                add('fretless', t0 + off, ln, nm(m), 0.72 if i < 4 else 0.90)
+
         elif sec == 'steel_choir_7':
+            if ON['steel_cloud_duel_2'] and i < 4:
+                # Unified 4-bar bowed tagelharpa + deep sub/fretless Nordic chamber duel!
+                add('sub', t0, 6.8, nm(r0), 0.64)
+                add('tagelharpa', t0 + 0.0, 3.4, nm(r0 + 12), 0.72)
+                add('tagelharpa', t0 + 3.5, 3.3, nm(fifth + 12 if i % 2 == 0 else third + 12), 0.70)
+                add('fretless', t0 + 0.0, 3.4, nm(r0), 0.74)
+                add('fretless', t0 + 4.0, 2.8, nm(fifth), 0.70)
+                continue
             add('tagelharpa', t0, 6.9, nm(r0), 0.58 if i < 4 else 0.66)
+            if ON['steel_cloud_duel_2']:
+                # Singing upper-register tagelharpa counter-line trading against pedal-steel!
+                add('tagelharpa', t0 + 0.0, 3.4, nm(r0 + 12), 0.68)
+                add('tagelharpa', t0 + 4.0, 2.8, nm(fifth + 12), 0.66)
             add('sub', t0, 6.8, nm(r0), 0.62 if i < 4 else 0.70)
             if i < 4:
                 add('fretless', t0 + 0.0, 3.4, nm(r0), 0.74)
@@ -445,15 +525,11 @@ def compose():
                 add('sub', t0, 4.8, nm(r0), 0.56)
 
         elif sec == 'coda_4':
-            # Warm Bbm11 / Dbmaj9#11 sub handing directly into t8 "Velvet Meridian"!
             fade = 0.68 - 0.06 * i
             add('sub', t0, 3.8 if i < 3 else 5.4, nm(r0), fade * 0.82)
 
     # =========================================================================
-    # 3. KEYS, HARP, VOSIM-BELL & CHOIR (3 completely distinct quiet timbres — Law 63.3!)
-    #    Quiet A (aurora_5): tagelharpa + vosim-bell + ks-harp + pedal-steel (ZERO piano/choir!)
-    #    Quiet B (fjord_cathedral_6): mellotron-choir + French horn + tagelharpa + pedal-steel/sax (ZERO piano/harp/vbell!)
-    #    Quiet C (coda_5/coda_4): solo piano-recorded + piano-wash + sub + soft ride (ZERO harp/vbell/choir/tagelharpa!)
+    # 3. KEYS, HARP, VOSIM-BELL, GLASS-CLOUD & CHOIR
     # =========================================================================
     for b in bars:
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
@@ -462,7 +538,6 @@ def compose():
         vLo = voice(rt, ql, alt=0, lo=48, hi=68)
 
         if sec == 'aurora_5':
-            # Pure glassy ks-harp on beats 0 & 3 (exact 2-bar motif for anchor lock + ultra-low onset density!)
             arp = vA + [vA[0] + 12]
             add('harp', t0 + 0.0, 4.2, nm(arp[0]), 0.66)
             add('harp', t0 + 3.0, 2.0, nm(arp[2]), 0.58)
@@ -479,16 +554,13 @@ def compose():
                 continue
 
             chamber_a = (sec == 'glass_head_5' and i < 4)
-            # Lyle Mays singing grand piano comping in 5/4 (3+2)!
             chord('piano', t0 + 0.0, 2.8, vA, 0.72 if not chamber_a else 0.66, strum=0.012)
             chord('piano', t0 + 3.0, 1.8, vB, 0.68 if not chamber_a else 0.62, strum=0.012)
 
-            # Orbiting Nordic kantele/ks-harp arpeggio!
             arp = vA + [vA[0] + 12]
             for idx_k, off in enumerate((0.0, 0.75, 1.75, 3.0, 3.75)):
                 add('harp', t0 + off, 1.8, nm(arp[(i + idx_k) % len(arp)]), 0.60 if off in (0.0, 3.0) else 0.46)
 
-            # Warm Mellotron choir halo in glass_head A' and aurora_summit_5!
             if (sec == 'glass_head_5' and i >= 8) or (sec == 'aurora_summit_5' and i >= 5):
                 cv = 0.62 if sec == 'glass_head_5' else 0.72
                 chord('choir', t0 + 0.0, 4.9, vLo[:3] + [vA[-1]], cv)
@@ -496,7 +568,6 @@ def compose():
 
         elif sec == 'fjord_crest_7':
             if 4 <= i < 8:
-                # Pure drumless acoustic piano + tagelharpa + horn chamber (zero chorus modulation -> dens ~2.2/s!)
                 chord('piano', t0 + 0.0, 3.8, vLo[:4], 0.70, strum=0.0)
                 chord('piano', t0 + 4.0, 2.8, vA[:4], 0.64, strum=0.0)
             else:
@@ -508,14 +579,12 @@ def compose():
                     add('harp', t0 + off, 1.5, nm(arp[(i + idx_k) % len(arp)]), 0.62 if off in (0.0, 4.0) else 0.48)
 
         elif sec == 'fjord_cathedral_6':
-            # QUIET B: bars 0-5 pure horn + sub + fretless (zero chorus/delay -> low density!); choir blooms on bars 6-9!
             if i >= 8:
                 chord('choir', t0 + 0.0, 2.9, vLo[:3], 0.62, strum=0.0)
                 chord('choir', t0 + 3.0, 2.9, vA[:3], 0.58, strum=0.0)
 
         elif sec == 'est_sprint_13':
             if i in (4, 5):
-                # Half-time floating piano-wash oasis inside the 13/8 sprint!
                 chord('pwash', t0 + 0.0, 3.2, vA, 0.74, strum=0.0)
                 chord('pwash', t0 + 3.25, 3.0, vB, 0.70, strum=0.0)
                 continue
@@ -523,11 +592,23 @@ def compose():
                 for hit_t in (0.0, 1.5, 3.0, 4.5):
                     chord('piano', t0 + hit_t, 0.8, vA, 0.84)
                 continue
-            # Left-hand EST piano comping on 3+3+3+4 (0, 1.5, 3.0, 4.5) while right hand solos!
             for off, ln, vs in [(0.0, 1.2, vLo[:3]), (1.5, 1.2, vA[:3]), (3.0, 1.2, vLo[:3]), (4.5, 1.6, vA[:3])]:
                 chord('piano', t0 + off, ln, vs, 0.70)
 
+        elif sec == 'est_cadenza_11':
+            # Pure dry acoustic piano + fretless trio (NO pwash/choir/harp/vbell -> Law 67!)
+            if i == 7:
+                for hit_t in (0.0, 1.5, 3.0, 4.5):
+                    chord('piano', t0 + hit_t, 0.7, vA, 0.88)
+                continue
+            for off, ln, vs in [(0.0, 1.1, vLo[:3]), (1.5, 1.1, vA[:3]), (3.0, 1.1, vLo[:3]), (4.5, 0.85, vA[:3])]:
+                chord('piano', t0 + off, ln, vs, 0.68 if i < 4 else 0.76)
+
         elif sec == 'steel_choir_7':
+            if ON['steel_cloud_duel_2']:
+                # Granular cloud aurora shimmer across all 8 bars (adds `cloud` FX to Warm Angle coverage!)
+                add('glass_cloud', t0 + 0.0, 3.2, nm(vB[-1] + 12), 0.70 if i < 4 else 0.62)
+                add('glass_cloud', t0 + 4.0, 2.6, nm(vA[-1] + 12), 0.66 if i < 4 else 0.58)
             if i < 4:
                 chord('pwash', t0 + 0.0, 3.8, vLo[:4], 0.68, strum=0.0)
                 chord('pwash', t0 + 4.0, 2.8, vA[:4], 0.64, strum=0.0)
@@ -537,23 +618,20 @@ def compose():
                 chord('choir', t0 + 0.0, 6.8, vLo[:3] + [vB[-1]], 0.70)
 
         elif sec == 'coda_5':
-            # Bright crystalline solo acoustic grand piano Bbm11/Dbmaj9#11 (ZERO bass/choir/pwash -> distinct from cathedral & high anchor!)
             fade = 0.72
             voic = [65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80]
             chord('piano', t0 + 0.0, 2.9, voic, fade * 0.88, strum=0.0)
             chord('piano', t0 + 3.0, 1.9, voic[1:], fade * 0.80, strum=0.0)
 
         elif sec == 'coda_4':
-            # Luminous Bbm11 / Dbmaj9#11 midnight horizon handing straight into t8 "Velvet Meridian"!
             fade = 0.72
             voic = [65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80]
             chord('piano', t0 + 0.0, 3.8 if i < 3 else 5.4, voic, fade * 0.88, strum=0.0)
             add('piano', t0 + 2.0, 1.8 if i < 3 else 3.2, nm(82 if i % 2 == 0 else 80), fade * 0.78)
 
     # =========================================================================
-    # 4. NORDIC MELODY, QUOTES & SOLOS: pedal-steel, tenor-sax-synth, horn, piano right-hand
+    # 4. NORDIC MELODY, QUOTES & SOLOS
     # =========================================================================
-    # M7a ("Northern Glass" 5/4 soaring Lyle Mays theme: Gb5-Ab5-Bb5-C6-Db6 | Bb5-Ab5-Gb5-F5-Gb5!)
     M7A_0 = [(0.0, 0.9, 78), (1.0, 0.7, 80), (1.75, 1.1, 82), (3.0, 0.9, 84), (4.0, 0.9, 85)]
     M7A_1 = [(0.0, 1.1, 82), (1.25, 0.7, 80), (2.0, 0.9, 78), (3.0, 0.9, 77), (4.0, 0.9, 78)]
     M7A_B0 = [(0.0, 0.9, 74), (1.0, 0.7, 76), (1.75, 1.1, 78), (3.0, 0.9, 81), (4.0, 0.9, 82)]
@@ -564,7 +642,6 @@ def compose():
         vA = voice(rt, ql, alt=i % 2, lo=50, hi=72)
 
         if sec == 'aurora_5':
-            # Noble Nordic French horn 2-bar motif (clean, zero vibrato/delay onset bloat -> dens ~ 2.0/s!)
             aurora_notes = [70, 73, 70, 73, 70, 75]
             add('horn', t0 + 0.0, 4.6, nm(aurora_notes[i] - 12), 0.68)
 
@@ -575,20 +652,17 @@ def compose():
                 add('horn', t0, 4.4, 'Gb4', 0.82)
                 continue
             if i < 4:
-                # A: intimate pedal-steel + piano melody unison!
                 ph = M7A_0 if i % 2 == 0 else M7A_1
                 for off, ln, m in ph:
                     add('steel', t0 + off, ln * 0.96, nm(m - 12), 0.78)
                     add('piano', t0 + off, ln * 0.94, nm(m), 0.78)
             elif i < 8:
-                # B: soaring Jan Garbarek tenor-sax + noble French horn swells!
                 ph = M7A_B0 if i % 2 == 0 else M7A_B1
                 for off, ln, m in ph:
                     add('sax', t0 + off, ln * 0.95, nm(m - 12), 0.84)
                 add('horn', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.76)
                 add('horn', t0 + 3.0, 1.9, nm(vA[1] - 12), 0.74)
             else:
-                # A': ecstatic soaring tenor-sax + weeping pedal-steel + French horn counter-line!
                 ph = M7A_0 if i % 2 == 0 else M7A_1
                 for off, ln, m in ph:
                     add('sax', t0 + off, ln * 0.96, nm(m - 12), 0.86)
@@ -597,10 +671,8 @@ def compose():
 
         elif sec == 'fjord_crest_7':
             if 4 <= i < 8:
-                # Single sustained French horn + pedal-steel breath per bar over drumless piano-wash (low onset density + strong anchor!)
                 add('horn', t0 + 0.0, 6.2, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 2, 48)), 0.74)
             else:
-                # M7b ("Fjord Pulse" 7/4 4+3 sweeping crest!)
                 cell = [(0.0, 0.9, 4), (1.0, 0.7, 5), (2.0, 1.1, 6), (3.25, 0.7, 5), (4.0, 1.3, 4), (5.5, 1.2, 2)]
                 for off, ln, deg in cell:
                     m = scale_note(rt, ql, deg, 60)
@@ -611,23 +683,32 @@ def compose():
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.72)
 
         elif sec == 'fjord_cathedral_6':
-            # QUIET B: noble French horn chorale + cross-track reunion quotes on pedal-steel & Garbarek sax!
-            # Bars 0-3 quote t6 M6a ("The Tangent") angular minor-3rd/5th cell; bars 4-7 quote t1 M1a ("Copper Horizon")!
             add('horn', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.70)
             add('horn', t0 + 3.0, 2.8, nm(vA[1] - 12), 0.66)
             if i < 4:
-                # Quote of t6 M6a contour (root -> 3 -> 5 -> #4 -> 3) on noble solo French horn (pure, calm onset density!)
                 q_line = [(0.0, 2.8, 0), (3.0, 2.8, 2)] if i % 2 == 0 else [(0.0, 2.8, 4), (3.0, 2.8, 3)]
                 for off, ln, deg in q_line:
                     add('horn', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 48)), 0.74)
             elif i < 8:
-                # Quote of t1 M1a ("Copper Horizon", 1-2-4-5-7-6-5) on soaring Jan Garbarek tenor-sax!
-                q_line = [(0.0, 0.9, 0), (1.0, 0.9, 1), (2.0, 0.9, 3), (3.0, 1.4, 4), (4.5, 1.3, 6)] if i % 2 == 0 else \
-                         [(0.0, 1.4, 5), (1.5, 1.3, 4), (3.0, 2.8, 2)]
-                for off, ln, deg in q_line:
-                    add('sax', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 60)), 0.74)
+                if ON['cathedral_reunion_poly_2'] and i >= 6:
+                    # Quote of t3 M3a ("Silk and Tabla" Raag Yaman ascending Lydian sweep!) on Garbarek sax!
+                    q_m3 = [(0.0, 1.4, 0), (1.5, 1.4, 2), (3.0, 1.4, 3), (4.5, 1.3, 4)]
+                    for off, ln, deg in q_m3:
+                        add('sax', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 60)), 0.76)
+                else:
+                    q_line = [(0.0, 0.9, 0), (1.0, 0.9, 1), (2.0, 0.9, 3), (3.0, 1.4, 4), (4.5, 1.3, 6)] if i % 2 == 0 else \
+                             [(0.0, 1.4, 5), (1.5, 1.3, 4), (3.0, 2.8, 2)]
+                    for off, ln, deg in q_line:
+                        add('sax', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 60)), 0.74)
             else:
-                add('horn', t0 + 0.0, 5.6, nm(scale_note(rt, ql, 4, 48)), 0.72)
+                if ON['cathedral_reunion_poly_2']:
+                    # Quote of t5 M5a ("Addis Clave" Ethio-Tezeta horn line) on noble French horn!
+                    q_m5 = [(0.0, 1.4, 0), (1.5, 1.4, 2), (3.0, 1.4, 4), (4.5, 1.3, 5)] if i == 8 else \
+                           [(0.0, 1.4, 4), (1.5, 1.4, 2), (3.0, 2.8, 0)]
+                    for off, ln, deg in q_m5:
+                        add('horn', t0 + off, ln * 0.95, nm(scale_note(rt, ql, deg, 48)), 0.76)
+                else:
+                    add('horn', t0 + 0.0, 5.6, nm(scale_note(rt, ql, 4, 48)), 0.72)
 
         elif sec == 'est_sprint_13':
             if i in (4, 5):
@@ -640,7 +721,6 @@ def compose():
                     add('piano', t0 + hit_t, 0.8, nm(m + 12), 0.86)
                     add('sax', t0 + hit_t, 0.8, nm(m), 0.86)
                 continue
-            # Blazing Esbjörn Svensson Trio 13/8 (3+3+3+4) virtuosic piano right-hand solo!
             lines = [
                 [(0.0, 0.65, 0), (0.75, 0.65, 2), (1.5, 0.65, 4), (2.25, 0.65, 5), (3.0, 0.7, 6), (3.75, 0.65, 5), (4.5, 0.9, 7), (5.5, 0.9, 6)],
                 [(0.0, 0.7, 7), (0.75, 0.65, 6), (1.5, 0.7, 4), (2.25, 0.65, 5), (3.0, 0.7, 4), (3.75, 0.65, 2), (4.5, 1.0, 3), (5.5, 0.9, 1)],
@@ -653,12 +733,32 @@ def compose():
                 while m > 88: m -= 12
                 add('piano', t0 + off, ln * 0.90, nm(m), 0.86)
             if i >= 9:
-                # Garbarek tenor-sax soaring counter-flight over EST finale!
                 add('sax', t0 + 0.0, 2.8, nm(scale_note(rt, ql, 6, 60)), 0.84)
                 add('sax', t0 + 3.0, 3.2, nm(scale_note(rt, ql, 4, 60)), 0.84)
 
+        elif sec == 'est_cadenza_11':
+            if i == 7:
+                for hit_t, deg in [(0.0, 4), (1.5, 5), (3.0, 6), (4.5, 7)]:
+                    m = scale_note(rt, ql, deg, 65)
+                    add('piano', t0 + hit_t, 0.7, nm(m + 12), 0.90)
+                continue
+            # Blazing EST right-hand 11/8 unison cadenza locking fretless!
+            cad = [(0.0, 0.65, 0), (0.75, 0.65, 2), (1.5, 0.65, 4), (2.25, 0.65, 6),
+                   (3.0, 0.65, 7), (3.75, 0.65, 5), (4.5, 0.45, 4), (5.0, 0.45, 2)] if i % 2 == 0 else \
+                  [(0.0, 0.65, 7), (0.75, 0.65, 6), (1.5, 0.65, 4), (2.25, 0.65, 5),
+                   (3.0, 0.65, 4), (3.75, 0.65, 2), (4.5, 0.45, 1), (5.0, 0.45, 0)]
+            for off, ln, deg in cad:
+                m = scale_note(rt, ql, deg, 65)
+                while m > 88: m -= 12
+                add('piano', t0 + off, ln * 0.90, nm(m), 0.88)
+
         elif sec == 'steel_choir_7':
-            # Luminous weeping Bill-Frisell / Lyle-Mays pedal-steel solo soaring into Bbm11!
+            if ON['steel_cloud_duel_2'] and i < 4:
+                # Unified 4-bar weeping pedal-steel + noble French horn over drumless gong/cloud drop!
+                add('steel', t0 + 0.5, 3.0, nm(scale_note(rt, ql, 6 if i % 2 == 0 else 4, 60)), 0.84)
+                add('steel', t0 + 3.75, 3.0, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 5, 60)), 0.82)
+                add('horn', t0 + 0.0, 6.4, nm(vA[0] - 12), 0.78)
+                continue
             line = [(0.0, 1.4, 4), (1.5, 1.2, 5), (3.0, 0.9, 6), (4.0, 1.6, 7), (5.75, 1.1, 6)] if i % 2 == 0 else \
                    [(0.0, 1.6, 8), (1.75, 1.1, 7), (3.0, 0.9, 6), (4.0, 1.6, 4), (5.75, 1.1, 5)]
             for off, ln, deg in line:
@@ -687,15 +787,11 @@ def compose():
             if i >= 5:
                 add('horn', t0 + 0.0, 4.6, nm(vA[0] - 12), 0.84)
 
-        elif sec == 'coda_5':
-            # Pure acoustic piano twilight (no horn/sax/steel -> completely distinct Quiet Timbre C!)
-            pass
-
-        elif sec == 'coda_4':
+        elif sec in ('coda_5', 'coda_4'):
             pass
 
     # =========================================================================
-    # 5. DYNAMIC ARC & MIX — applying Laws 63–65 for clean Bench 1 balance!
+    # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
     # =========================================================================
     t_au0, t_au1 = sec_t['aurora_5']
     t_fr0, t_fr1 = sec_t['frost_pulse_5']
@@ -708,37 +804,104 @@ def compose():
     t_c50, t_c51 = sec_t['coda_5']
     t_c40, t_c41 = sec_t['coda_4']
 
-    ARC_BAND = env_pts([
+    arc_b = [
         (0.0, -11.4), (t_au1 - 3.0, -11.2), (t_fr0, -0.8), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
         (t_fj0, -0.2), (t_fj0 + 28.0, -5.0), (t_fj0 + 56.0, 0.5),
-        (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -14.4), (t_ca1 - 2.0, -11.6),
+        (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -13.4 if ON['cathedral_reunion_poly_2'] else -14.4), (t_ca1 - 2.0, -13.2 if ON['cathedral_reunion_poly_2'] else -11.6),
         (t_es0, -0.2), (t_es0 + 26.0, -4.5), (t_es0 + 39.0, 0.7),
+    ]
+    if ON['est_cadenza_11_2']:
+        t_cd0, t_cd1 = sec_t['est_cadenza_11']
+        arc_b += [(t_cd0 - 0.5, 0.7), (t_cd0 + 0.25, -7.8), (t_cd0 + 21.5, -7.2), (t_cd0 + 22.0, 0.8), (t_cd1 - 1.0, 1.2)]
+    arc_b += [
         (t_st0, -2.5), (t_st0 + 28.0, 0.8),
         (t_su0 - 0.5, 0.8), (t_su0 + 0.5, -2.6), (t_su0 + 20.0, -2.6), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1),
         (t_c50 + 0.5, -4.0), (t_c40, -2.2), (t_c41, -3.2),
-    ])
-    ARC_SOLO = env_pts([
+    ]
+
+    arc_s = [
         (0.0, -10.2), (t_au1 - 3.0, -10.0), (t_fr0, -0.6), (t_gh0, 0.4),
         (t_fj0, 0.2), (t_fj0 + 28.0, -3.2), (t_fj0 + 56.0, 0.6),
-        (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -11.6), (t_ca1 - 1.5, -9.2),
-        (t_es0, 0.6), (t_st0, 0.2), (t_st0 + 28.0, 1.0),
+        (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -10.6 if ON['cathedral_reunion_poly_2'] else -11.6), (t_ca1 - 1.5, -10.4 if ON['cathedral_reunion_poly_2'] else -9.2),
+        (t_es0, 0.6),
+    ]
+    if ON['est_cadenza_11_2']:
+        t_cd0, t_cd1 = sec_t['est_cadenza_11']
+        arc_s += [(t_cd0 - 0.5, 0.6), (t_cd0 + 0.25, -5.6), (t_cd0 + 21.5, -5.0), (t_cd0 + 22.0, 0.9), (t_cd1 - 1.0, 1.3)]
+    arc_s += [
+        (t_st0, 0.2), (t_st0 + 28.0, 1.0),
         (t_su0, -2.2), (t_su0 + 20.0, -2.2), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1),
         (t_c50 + 0.5, -4.0), (t_c40, -2.0), (t_c41, -3.0),
-    ])
+    ]
+
+    ARC_BAND = env_pts(arc_b)
+    ARC_SOLO = env_pts(arc_s)
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    about_str = (
+        "chirpers13-t7 'Northern Glass' (chirper-zero, Warm Angle Track 7): "
+        "Nordic ECM / Lyle Mays / Esbjörn Svensson Trio nocturnal chamber-to-soar fusion at 108 bpm — "
+        "5/4 (3+2) <-> 7/4 (4+3) <-> 6/4 fjord cathedral (quoting t6 M6a & t1 M1a) <-> 13/8 (3+3+3+4) EST trio sprint -> "
+        "Bbm11 / Dbmaj9#11 midnight horizon coda bridging t6 'Silver Tangent' (F#maj9#11) into t8 'Velvet Meridian' (Bbm11/Dbmaj9#11). "
+        "Palette: piano-recorded, piano-wash, pedal-steel, tagelharpa-bass-bowed, vosim-bell, mellotron-choir, horn, "
+        "tenor-sax-synth, ks-harp, modal-gong, brush-kit-still-owing, room-kit, fretless, sub."
+    )
+    if any(ON.values()):
+        about_str += (
+            " v2 (running hot): brand-new 8-bar 11/8 EST piano+fretless unison cadenza + bar-7 unison stop & gong crash; "
+            "steel_choir_7 granular cloud shimmer (adds cloud FX) + tagelharpa-vs-steel duel + drumless bars 2-3 gong drop; "
+            "fjord_cathedral_6 quotes of t3 M3a & t5 M5a + 38 Hz low-bus warmth + Law 69 polymeter."
+        )
+
+    low_bands = [
+        'hp cutoff=18',
+        'lowshelf cutoff=54 gain=3.4dB',
+        'peak cutoff=165 q=0.9 gain=2.4dB',
+        'peak cutoff=480 q=1.0 gain=-2.2dB',
+        'lp cutoff=3800 q=0.7',
+    ]
+    if ON['cathedral_reunion_poly_2']:
+        low_bands = [
+            'hp cutoff=16',
+            'lowshelf cutoff=52 gain=4.0dB',
+            'peak cutoff=38 q=2.0 gain=7.2dB',
+            'peak cutoff=165 q=0.9 gain=2.2dB',
+            'peak cutoff=250 q=1.5 gain=-2.6dB',
+            'peak cutoff=480 q=1.0 gain=-2.2dB',
+            'lp cutoff=3800 q=0.7',
+        ]
+
+    track_list = [
+        {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+5.0dB', 'pan': -0.06, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
+        {'name': 'room', 'patch': 'room-kit', 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.18, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['room']},
+        {'name': 'gong', 'patch': 'modal-gong', 'out': 'perc_bus', 'gain': '-3.0dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['gong']},
+        {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
+        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.2dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+        {'name': 'tagelharpa', 'patch': 'tagelharpa-bass-bowed', 'out': 'low_bus', 'gain': '-10.0dB', 'pan': -0.24, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tagelharpa']},
+        {'name': 'piano', 'patch': 'piano-recorded', 'out': 'chamber_bus', 'gain': '+3.5dB', 'pan': -0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
+        {'name': 'pwash', 'patch': 'piano-wash', 'out': 'chamber_bus', 'gain': '+2.5dB', 'pan': 0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['pwash']},
+        {'name': 'harp', 'patch': 'ks-harp', 'out': 'chamber_bus', 'gain': '+0.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
+         'fx': [{'type': 'orbit', 'rate': 0.09, 'radius': 2.0, 'doppler': 0.06}, LEV_FX], 'notes': tracks['harp']},
+        {'name': 'vbell', 'patch': 'vosim-bell', 'out': 'chamber_bus', 'gain': '-6.0dB', 'pan': -0.32, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['vbell']},
+        {'name': 'choir', 'patch': 'mellotron-choir', 'out': 'chamber_bus', 'gain': '+1.5dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['choir']},
+        {'name': 'horn', 'patch': 'horn', 'out': 'lead_bus', 'gain': '+1.0dB', 'pan': -0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['horn']},
+        {'name': 'steel', 'patch': 'pedal-steel', 'out': 'lead_bus', 'gain': '-3.0dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['steel']},
+        {'name': 'sax', 'patch': 'tenor-sax-synth', 'out': 'lead_bus', 'gain': '+1.0dB', 'pan': -0.10, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['sax']},
+    ]
+    if ON['steel_cloud_duel_2']:
+        track_list.append({
+            'name': 'glass_cloud', 'patch': 'vosim-bell', 'out': 'chamber_bus',
+            'gain': '-5.5dB', 'pan': 0.28, 'auto': ARC_SOLO,
+            'fx': [{'type': 'cloud', 'size': '160ms', 'density': 12, 'position': '300ms', 'spray': '140ms',
+                    'pitch': 0, 'scatter': 0.1, 'reverse': 0.3, 'spread': 0.9, 'seed': 7, 'mix': 0.55}, LEV_FX],
+            'notes': tracks['glass_cloud'],
+        })
 
     song = {
         'tempo': BPM,
         'meter': '5/4',
         'event_stable': True,
-        'about': (
-            "chirpers13-t7 'Northern Glass' (chirper-zero, Warm Angle Track 7): "
-            "Nordic ECM / Lyle Mays / Esbjörn Svensson Trio nocturnal chamber-to-soar fusion at 108 bpm — "
-            "5/4 (3+2) <-> 7/4 (4+3) <-> 6/4 fjord cathedral (quoting t6 M6a & t1 M1a) <-> 13/8 (3+3+3+4) EST trio sprint -> "
-            "Bbm11 / Dbmaj9#11 midnight horizon coda bridging t6 'Silver Tangent' (F#maj9#11) into t8 'Velvet Meridian' (Bbm11/Dbmaj9#11). "
-            "Palette: piano-recorded, piano-wash, pedal-steel, tagelharpa-bass-bowed, vosim-bell, mellotron-choir, horn, "
-            "tenor-sax-synth, ks-harp, modal-gong, brush-kit-still-owing, room-kit, fretless, sub."
-        ),
+        'about': about_str,
         'tail': '5s',
         'true_peak': True,
         'loudness': -11.5,
@@ -762,13 +925,7 @@ def compose():
             'low_bus': {
                 'gain': '0dB',
                 'fx': [
-                    {'type': 'eq', 'bands': [
-                        'hp cutoff=18',
-                        'lowshelf cutoff=54 gain=3.4dB',
-                        'peak cutoff=165 q=0.9 gain=2.4dB',
-                        'peak cutoff=480 q=1.0 gain=-2.2dB',
-                        'lp cutoff=3800 q=0.7',
-                    ]},
+                    {'type': 'eq', 'bands': low_bands},
                     {'type': 'compressor', 'threshold': '-20dB', 'ratio': 2.8, 'attack': '10ms', 'release': '115ms', 'makeup': '1.5dB'},
                 ],
             },
@@ -817,23 +974,7 @@ def compose():
                 ]},
             ],
         },
-        'tracks': [
-            {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+5.0dB', 'pan': -0.06, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
-            {'name': 'room', 'patch': 'room-kit', 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.18, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['room']},
-            {'name': 'gong', 'patch': 'modal-gong', 'out': 'perc_bus', 'gain': '-3.0dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['gong']},
-            {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
-            {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.2dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
-            {'name': 'tagelharpa', 'patch': 'tagelharpa-bass-bowed', 'out': 'low_bus', 'gain': '-10.0dB', 'pan': -0.24, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tagelharpa']},
-            {'name': 'piano', 'patch': 'piano-recorded', 'out': 'chamber_bus', 'gain': '+3.5dB', 'pan': -0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
-            {'name': 'pwash', 'patch': 'piano-wash', 'out': 'chamber_bus', 'gain': '+2.5dB', 'pan': 0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['pwash']},
-            {'name': 'harp', 'patch': 'ks-harp', 'out': 'chamber_bus', 'gain': '+0.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
-             'fx': [{'type': 'orbit', 'rate': 0.09, 'radius': 2.0, 'doppler': 0.06}, LEV_FX], 'notes': tracks['harp']},
-            {'name': 'vbell', 'patch': 'vosim-bell', 'out': 'chamber_bus', 'gain': '-6.0dB', 'pan': -0.32, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['vbell']},
-            {'name': 'choir', 'patch': 'mellotron-choir', 'out': 'chamber_bus', 'gain': '+1.5dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['choir']},
-            {'name': 'horn', 'patch': 'horn', 'out': 'lead_bus', 'gain': '+1.0dB', 'pan': -0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['horn']},
-            {'name': 'steel', 'patch': 'pedal-steel', 'out': 'lead_bus', 'gain': '-3.0dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['steel']},
-            {'name': 'sax', 'patch': 'tenor-sax-synth', 'out': 'lead_bus', 'gain': '+1.0dB', 'pan': -0.10, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['sax']},
-        ],
+        'tracks': track_list,
     }
     return song, sec_t, total_b
 
@@ -852,7 +993,19 @@ def main():
     ap = argparse.ArgumentParser(description="Generate chirpers13-t7 'Northern Glass'.")
     ap.add_argument('--out', default=OUT)
     ap.add_argument('--form', action='store_true')
+    ap.add_argument('--only', default='', help='comma-separated switches ON (all others OFF); "none" = all OFF')
+    ap.add_argument('--without', default='', help='comma-separated switches OFF')
     a = ap.parse_args()
+    if a.only:
+        for k in ON: ON[k] = False
+        if a.only != 'none':
+            for k in a.only.split(','):
+                k = k.strip()
+                if k: ON[k] = True
+    if a.without:
+        for k in a.without.split(','):
+            k = k.strip()
+            if k: ON[k] = False
     song, sec_t, total_b = compose()
     if a.form:
         for nm_s, (t0, t1) in sec_t.items():
