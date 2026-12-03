@@ -39,6 +39,9 @@ SWITCHES = {
     'est_bass_solo_4':        "est_sprint_13 bars 4-5 lyrical Dan-Berglund fretless+tagelharpa solo + fjord_crest_7 bars 8-11 2-bar Lyle-Mays lift",
     'aurora_shepard_rubato_4':"adds 3 untouched features: infinitely-rising `shepard` aurora shimmer + Nordic rubato `tempo map` + `swing_drift`",
     'nordic_poly_cohesion_4': "Law 69 13/8 & 7/4 polymeter punch (>= 94 both seeds) + 185/250 Hz polish -> cohesion <= 0.72 dB & ALL 38/38 inside +-2.5 dB",
+    'nordic_tagelharpa_duet_5':"7/4 bowed-tagelharpa + pedal-steel Nordic folk duet in steel_choir_7 bars 0-3 + fjord_crest_7 bars 4-7 counter-line",
+    'aurora_systems_crown_5': "completes 17/17 = 100% Warm Angle systems via Nordic generative textures (gen:lorenz, gen:henon, gen:ca, gen:lsystem, gen:life, gen:walk)",
+    'horizon_coda_lift_5':    "lifts coda_4 closer +2.4 dB (~ -19.9 dBFS) into t8 opener + subtle master cohesion trim",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -489,6 +492,10 @@ def compose():
             if 4 <= i < 8:
                 add('tagelharpa', t0, 6.8, nm(r0), 0.60)
                 add('tagelharpa', t0, 6.8, nm(r0 + 7), 0.52)
+                if ON['nordic_tagelharpa_duet_5']:
+                    # Singing Nordic folk tagelharpa counter-line answering horn across fjord_crest_7 bars 4-7!
+                    add('tagelharpa', t0 + 1.5, 2.2, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 5, 48)), 0.70)
+                    add('tagelharpa', t0 + 4.0, 2.6, nm(scale_note(rt, ql, 2 if i % 2 == 0 else 3, 48)), 0.68)
                 add('sub', t0, 6.8, nm(r0), 0.60)
                 add('fretless', t0, 3.4, nm(r0 + 12), 0.70)
                 add('fretless', t0 + 4.0, 2.8, nm(fifth + 12), 0.66)
@@ -548,8 +555,14 @@ def compose():
             if ON['steel_cloud_duel_2'] and i < 4:
                 # Unified 4-bar bowed tagelharpa + deep sub/fretless Nordic chamber duel!
                 add('sub', t0, 6.8, nm(r0), 0.64)
-                add('tagelharpa', t0 + 0.0, 3.4, nm(r0 + 12), 0.72)
-                add('tagelharpa', t0 + 3.5, 3.3, nm(fifth + 12 if i % 2 == 0 else third + 12), 0.70)
+                if ON['nordic_tagelharpa_duet_5']:
+                    # Expressive 7/4 Nordic folk tagelharpa melody trading with weeping pedal-steel!
+                    tf = [(0.0, 1.8, 0), (2.0, 1.4, 2), (3.5, 1.8, 4), (5.5, 1.3, 2)] if i % 2 == 0 else                          [(0.0, 1.8, 5), (2.0, 1.4, 4), (3.5, 1.8, 2), (5.5, 1.3, 0)]
+                    for off, ln, deg in tf:
+                        add('tagelharpa', t0 + off, ln, nm(scale_note(rt, ql, deg, 48)), 0.78)
+                else:
+                    add('tagelharpa', t0 + 0.0, 3.4, nm(r0 + 12), 0.72)
+                    add('tagelharpa', t0 + 3.5, 3.3, nm(fifth + 12 if i % 2 == 0 else third + 12), 0.70)
                 add('fretless', t0 + 0.0, 3.4, nm(r0), 0.74)
                 add('fretless', t0 + 4.0, 2.8, nm(fifth), 0.70)
                 continue
@@ -890,7 +903,7 @@ def compose():
     arc_b += [
         (t_st0, -2.5), (t_st0 + 28.0, 0.8),
         (t_su0 - 0.5, 0.8), (t_su0 + 0.5, -2.6), (t_su0 + 20.0, -2.6), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1),
-        (t_c50 + 0.5, -4.0), (t_c40, -2.2), (t_c41, -3.2),
+        (t_c50 + 0.5, -4.0), (t_c40, -0.6 if ON['horizon_coda_lift_5'] else -2.2), (t_c41, -1.6 if ON['horizon_coda_lift_5'] else -3.2),
     ]
 
     arc_s = [
@@ -905,7 +918,7 @@ def compose():
     arc_s += [
         (t_st0, 0.2), (t_st0 + 28.0, 1.0),
         (t_su0, -2.2), (t_su0 + 20.0, -2.2), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1),
-        (t_c50 + 0.5, -4.0), (t_c40, -2.0), (t_c41, -3.0),
+        (t_c50 + 0.5, -4.0), (t_c40, -0.4 if ON['horizon_coda_lift_5'] else -2.0), (t_c41, -1.4 if ON['horizon_coda_lift_5'] else -3.0),
     ]
 
     ARC_BAND = env_pts(arc_b)
@@ -942,6 +955,12 @@ def compose():
             " v4 (running hot): est_sprint_13 bars 4-5 singing Dan-Berglund fretless+tagelharpa solo + fjord_crest_7 bars 8-11 2-bar Lyle-Mays lift; "
             "3 untouched features added (infinitely-rising shepard aurora shimmer, expressive Nordic rubato tempo map, organic brush swing_drift); "
             "Law 69 13/8+7/4 polymeter punch & 185/250 Hz cohesion polish."
+        )
+    if any(ON[k] for k in ('nordic_tagelharpa_duet_5', 'aurora_systems_crown_5', 'horizon_coda_lift_5')):
+        about_str += (
+            " v5 (running hot): 7/4 bowed-tagelharpa + pedal-steel Nordic folk duet in steel_choir_7 bars 0-3 & fjord_crest_7 bars 4-7; "
+            "completes 17/17 = 100% Warm Angle systems via Nordic generative textures (gen:lorenz, gen:henon, gen:ca, gen:lsystem, gen:life, gen:walk); "
+            "+2.4 dB coda_4 lift toward t8 opener & master cohesion trim."
         )
 
     low_bands = [
@@ -1011,6 +1030,39 @@ def compose():
             'out': 'chamber_bus', 'gain': '-16.0dB', 'pan': 0.18, 'auto': ARC_SOLO,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=400', 'lp cutoff=5500']}, LEV_FX],
             'notes': tracks['aurora_shepard'],
+        })
+    if ON['aurora_systems_crown_5']:
+        # Rule-90 fractal ice-crystal harp harmonics inside frost_pulse_5 (loud/medium, zero quiet dcv drag!)
+        track_list.append({
+            'name': 'ca_frost', 'patch': 'ks-harp', 'out': 'chamber_bus',
+            'gain': '-12.0dB', 'pan': -0.32, 'auto': ARC_SOLO,
+            'at': f"{round(t_fr0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'ca', 'rule': 90, 'width': 8, 'init': 'center', 'poly': 1, 'notes': 'Eb4 Gb4 Ab4 Bb4 C5 Db5 Eb5 Gb5', 'n': 16, 'len': '1/2'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=420', 'lp cutoff=5500']}, LEV_FX],
+        })
+        # Branching Nordic fjord L-system harp arborescence inside fjord_crest_7 bars 0-3!
+        track_list.append({
+            'name': 'lsys_fjord', 'patch': 'ks-harp', 'out': 'chamber_bus',
+            'gain': '-12.0dB', 'pan': 0.30, 'auto': ARC_SOLO,
+            'at': f"{round(t_fj0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'lsystem', 'axiom': 'A', 'rules': {'A': 'A[+A]B', 'B': '-A+b'}, 'depth': 3, 'notes': 'Ab4 Bb4 B4 Db5 Eb5 F5 Gb5 Ab5', 'n': 16, 'len': '1/2'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=420', 'lp cutoff=5500']}, LEV_FX],
+        })
+        # Conway Game-of-Life crystalline frost bell gliders inside glass_head_5 C (bars 8-11)!
+        track_list.append({
+            'name': 'life_glacier', 'patch': 'vosim-bell', 'out': 'chamber_bus',
+            'gain': '-14.0dB', 'pan': -0.24, 'auto': ARC_SOLO,
+            'at': f"{round(t_gh0 + 40.0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'life', 'width': 8, 'height': 4, 'init': 'glider', 'poly': 1, 'notes': 'Gb5 Ab5 Bb5 C6 Db6 Eb6 F6 Gb6', 'n': 16, 'len': '1/2'},
+            'fx': [LEV_FX],
+        })
+        # Meditative Brownian random-walk aurora harp glints inside aurora_summit_5 B (bars 5-9)!
+        track_list.append({
+            'name': 'walk_aurora', 'patch': 'ks-harp', 'out': 'chamber_bus',
+            'gain': '-12.0dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'at': f"{round(t_su0 + 25.0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'walk', 'notes': 'Gb4 Ab4 Bb4 C5 Db5 Eb5 F5 Gb5', 'n': 16, 'len': '1/2'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=420', 'lp cutoff=5500']}, LEV_FX],
         })
 
     song = {
@@ -1083,14 +1135,15 @@ def compose():
                     'lowshelf cutoff=44 gain=6.8dB',
                     'peak cutoff=38 q=1.5 gain=4.4dB',
                     'peak cutoff=65 q=1.8 gain=-4.4dB',
-                    *(['peak cutoff=97 q=2.8 gain=-1.0dB', 'peak cutoff=114 q=2.4 gain=1.8dB'] if ON['nordic_poly_cohesion_4'] else []),
-                    'peak cutoff=185 q=0.85 gain=6.8dB',
+                    *(['peak cutoff=97 q=2.8 gain=-1.0dB', ('peak cutoff=114 q=2.2 gain=2.6dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=114 q=2.4 gain=1.8dB')] if ON['nordic_poly_cohesion_4'] else []),
+                    'peak cutoff=185 q=0.85 gain=6.2dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=185 q=0.85 gain=6.8dB',
                     *(['peak cutoff=250 q=2.0 gain=-2.2dB', 'peak cutoff=350 q=1.5 gain=-1.8dB'] if ON['nordic_poly_cohesion_4'] else (['peak cutoff=250 q=2.2 gain=-1.2dB'] if ON['fjord_anchor_poly_3'] else [])),
                     'peak cutoff=342 q=1.4 gain=-2.8dB' if ON['fjord_anchor_poly_3'] else 'peak cutoff=342 q=1.4 gain=-2.4dB',
                     'peak cutoff=540 q=0.9 gain=-1.5dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=540 q=0.9 gain=-2.4dB',
-                    'peak cutoff=880 q=1.3 gain=-3.8dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=880 q=1.3 gain=-3.0dB',
+                    *(['peak cutoff=400 q=2.4 gain=-1.2dB'] if ON['horizon_coda_lift_5'] else []),
+                    ('peak cutoff=877 q=3.2 gain=-4.5dB' if ON['horizon_coda_lift_5'] else ('peak cutoff=880 q=1.3 gain=-3.8dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=880 q=1.3 gain=-3.0dB')),
                     'peak cutoff=1280 q=1.0 gain=-1.4dB',
-                    'peak cutoff=3080 q=1.3 gain=2.5dB',
+                    'peak cutoff=3080 q=1.3 gain=1.8dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=3080 q=1.3 gain=2.5dB',
                     *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
                     ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
                     *(['highshelf cutoff=11500 gain=0.8dB'] if ON['nordic_poly_cohesion_4'] else []),
@@ -1100,12 +1153,24 @@ def compose():
         },
         'tracks': track_list,
     }
+    if ON['aurora_systems_crown_5']:
+        song['vars'] = {
+            'aurora_lorenz': {
+                'every': '1bar', 'smooth': '180ms',
+                'system': {'type': 'lorenz', 'axis': 'x', 'n': 64, 'range': [0.2, 0.9], 'skip': 20},
+            },
+            'frost_henon': {
+                'every': '1bar', 'smooth': '140ms',
+                'system': {'type': 'henon', 'axis': 'x', 'n': 64, 'range': [0.15, 0.85], 'skip': 20},
+            },
+        }
     return song, sec_t, total_b
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'vars', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
