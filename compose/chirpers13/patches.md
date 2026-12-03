@@ -120,7 +120,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.decay` | 2 | 2 | `2.2s` in 2, 4 |  |
 | `+reverb.mix` | 2 | 2 | `0.24` in 2, 4 |  |
 
-## `modal-vibes`: 2 songs, 3 tracks; as it comes in tracks 2, 5
+## `modal-vibes`: 2 songs, 4 tracks; as it comes in tracks 2, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
