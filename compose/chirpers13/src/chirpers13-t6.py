@@ -27,6 +27,9 @@ SWITCHES = {
     'acid_squelch_duel_3': 'unleash squelching 303-style acid synth-bass solo in synth_duel_7 bars 12-23 & break_5 + expand break_5 from 8 bars (20b) to 14 bars (35b = 5x7 phase-aligned!)',
     'piano_canon_drop_3': 'drop prog-kit in piano_burn_9 bars 8-13 for a Hiromi/Tigran piano + analog-bass + vosim-bell contrapuntal canon exploding back via bar 14-15 tom cascade',
     'silk_yaman_refract_3': 'quote t3 Silk and Tabla M3a (Raag Yaman Lydian sweep) on vosim-bell + boc-lead in refract_9 bars 4-11 + clean 877 Hz master polish',
+    'northern_glass_bridge_4': 'foreshadow t7 Northern Glass M7a (Gb-Ab-Bb-C-Db) on Risset additive bell + pedal-steel in glass_4 bars 4-11 & prism_end_4 + answer t5 M5a (Addis Clave) in prism_7 bars 12-23',
+    'clave_polyrhythm_11_4': 'add crisp rosewood cm-clave polymetric cross-rhythms locking 7/8 & 11/8 + turn hyper_11 bars 8-11 into a halved-drums shimmering build before bars 12-15 apex',
+    'canon_breathing_arc_4': 'deepen dynamic contrast in piano_burn_9 canon drop (bars 8-13) & glass_4 hush so Silver Tangent breathes with wide concert range (lr 11.5+ dB)',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -163,6 +166,10 @@ def compose():
         tr_names.append('acid')
     if ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']:
         tr_names.append('vosim')
+    if ON['northern_glass_bridge_4']:
+        tr_names.extend(['risset', 'psteel'])
+    if ON['clave_polyrhythm_11_4']:
+        tr_names.append('clave')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -220,6 +227,9 @@ def compose():
 
         elif sec in ('prism_7', 'synth_duel_7'):
             # Propulsive 7/8 (2+2+3 = 0, 1, 2..3.5) Sungazer / Snarky Puppy groove!
+            if ON['clave_polyrhythm_11_4']:
+                for dt, vv in [(0.0, 0.78), (1.0, 0.70), (2.0, 0.80), (2.75 if i % 2 == 0 else 3.0, 0.72)]:
+                    add('clave', t0 + dt, 0.14, 'C7', vv)
             is_duel = (sec == 'synth_duel_7')
             drv = 1.08 if (is_duel and i >= 12) else 0.98
             if i in (0, 8, 12, 16):
@@ -278,6 +288,21 @@ def compose():
 
         elif sec == 'hyper_11':
             # Euphoric 11/8 (3+3+3+2 = 0, 1.5, 3.0, 4.5..5.5) peak fusion drive!
+            if ON['clave_polyrhythm_11_4']:
+                for dt, vv in [(0.0, 0.82), (1.5, 0.78), (3.0, 0.84), (4.5, 0.80), (5.0, 0.68)]:
+                    add('clave', t0 + dt, 0.14, 'C7', vv)
+                if 8 <= i <= 11:
+                    # HALVED-DRUMS SHIMMERING 11/8 LAUNCHPAD (bare ride bell + sidestick + clave + arp/glock!)
+                    if i == 8:
+                        add('prog', t0, 0.60, 'c', 0.74)
+                    for dt, vv in [(0.0,0.68),(1.5,0.66),(3.0,0.70),(4.5,0.66)]:
+                        add('prog', t0 + dt, 0.24, 'rb', vv)
+                    add('prog', t0 + 1.5, 0.18, 'ss', 0.70)
+                    add('prog', t0 + 4.5, 0.18, 'ss', 0.72)
+                    if i == 11:
+                        for dt, pc, vv in [(3.5,'t1',0.74),(4.0,'t2',0.78),(4.5,'s',0.84),(5.0,'t3',0.86),(5.25,'s',0.90)]:
+                            add('prog', t0 + dt, 0.16, pc, vv)
+                    continue
             if i in (0, 8):
                 add('prog', t0, 0.50, 'c', 0.86)
             for dt, vv in [(0.0,0.74),(0.75,0.56),(1.5,0.72),(2.25,0.56),(3.0,0.74),(3.75,0.58),(4.5,0.72),(5.25,0.58)]:
@@ -601,18 +626,37 @@ def compose():
                 add('rossler', t0 + 2.0, 1.3, nm(m2), 0.74)
 
         elif sec == 'prism_7' and i >= 12:
-            # Soaring synth-lead counter-hook over 7/8 prism!
-            m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
-            m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
-            if i % 2 == 0:
-                add('slead', t0 + 0.0, 0.85, nm(m2), 0.74)
-                add('slead', t0 + 1.0, 0.85, nm(m1), 0.78)
-                add('slead', t0 + 2.0, 1.25, nm(m1 + 2 if i % 4 == 0 else m2), 0.76)
+            if ON['northern_glass_bridge_4']:
+                # Answer chirper-zero's previous track t5 "Red Earth Brass" M5a ("Addis Clave": B-C#-D-F#-G-F# | E-D-C#-B-A-B) in blistering 7/8!
+                if i % 2 == 0:
+                    for dt, m, ln in [(0.0,71,0.45),(0.5,73,0.45),(1.0,74,0.65),(1.75,78,0.65),(2.5,79,0.45),(3.0,78,0.48)]:
+                        add('slead', t0 + dt, ln, nm(m), 0.80)
+                else:
+                    for dt, m, ln in [(0.0,76,0.45),(0.5,74,0.45),(1.0,73,0.65),(1.75,71,0.65),(2.5,69,0.45),(3.0,71,0.48)]:
+                        add('slead', t0 + dt, ln, nm(m), 0.78)
             else:
-                add('slead', t0 + 0.5, 0.90, nm(m1), 0.74)
-                add('slead', t0 + 2.0, 1.20, nm(m2), 0.72)
+                # Soaring synth-lead counter-hook over 7/8 prism!
+                m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
+                m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
+                if i % 2 == 0:
+                    add('slead', t0 + 0.0, 0.85, nm(m2), 0.74)
+                    add('slead', t0 + 1.0, 0.85, nm(m1), 0.78)
+                    add('slead', t0 + 2.0, 1.25, nm(m1 + 2 if i % 4 == 0 else m2), 0.76)
+                else:
+                    add('slead', t0 + 0.5, 0.90, nm(m1), 0.74)
+                    add('slead', t0 + 2.0, 1.20, nm(m2), 0.72)
 
         elif sec == 'glass_4':
+            if ON['northern_glass_bridge_4'] and i >= 4:
+                # Foreshadow chirper-zero's next track t7 "Northern Glass" M7a (Gb-Ab-Bb-C-Db | Bb-Ab-Gb-F-Gb) on Risset spectral bell + singing pedal-steel!
+                if i % 2 == 0:
+                    for dt, m, ln in [(0.0,78,0.85),(1.0,80,0.85),(2.0,82,0.85),(3.0,84,0.95)]:
+                        add('risset', t0 + dt, ln * 1.4, nm(m), 0.70)
+                        add('psteel', t0 + dt, ln * 1.2, nm(m - 12), 0.74)
+                else:
+                    for dt, m, ln in [(0.0,85,1.25),(1.5,82,0.90),(2.5,80,0.75),(3.25,78,0.75)]:
+                        add('risset', t0 + dt, ln * 1.4, nm(m), 0.68)
+                        add('psteel', t0 + dt, ln * 1.2, nm(m - 12), 0.72)
             # Haunting, nostalgic boc-lead aria (quoting t4's M4a rising 4-note cell in A Lydian!)
             m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
             m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
@@ -665,6 +709,11 @@ def compose():
                 # Tender fading echo of M6a on nostalgic boc-lead!
                 for dt, m, ln in MEL_TANG[i % 4][:4]:
                     add('boc', t0 + dt, ln * 1.1, nm(m), 0.68 - i * 0.05)
+        elif sec == 'prism_end_4' and ON['northern_glass_bridge_4'] and i < 3:
+            # Final glowing Risset bell + pedal-steel M7a shimmer melting straight into t7's Gb Lydian aurora!
+            for dt, m in ([(0.0,78),(1.5,82),(3.0,85)] if i % 2 == 0 else [(0.5,84),(2.0,80),(3.0,78)]):
+                add('risset', t0 + dt, 2.2, nm(m), max(0.42, 0.68 - 0.12 * i))
+                add('psteel', t0 + dt, 2.0, nm(m - 12), max(0.42, 0.66 - 0.12 * i))
 
     for k in tracks:
         tracks[k].sort(key=lambda n: (n['at'], str(n['pitch'])))
@@ -683,21 +732,25 @@ def compose():
     t_r0, t_r1 = sec_t['refract_9']
     t_e0, t_e1 = sec_t['prism_end_4']
 
-    g_band = (-8.5, -7.5) if ON['glass_piano_duet_2'] else (-7.0, -6.0)
-    g_solo = (-5.5, -5.0) if ON['glass_piano_duet_2'] else (-6.5, -6.0)
+    g_band = (-10.5, -9.5) if ON['canon_breathing_arc_4'] else ((-8.5, -7.5) if ON['glass_piano_duet_2'] else (-7.0, -6.0))
+    g_solo = (-7.5, -6.5) if ON['canon_breathing_arc_4'] else ((-5.5, -5.0) if ON['glass_piano_duet_2'] else (-6.5, -6.0))
     if ON['five_eight_break_2']:
         t_bk0, t_bk1 = sec_t['break_5']
         ARC_BAND = env_pts([
             (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
             (t_g0 - 0.5, 0.0), (t_g0 + 0.5, g_band[0]), (t_g1 - 2.0, g_band[1]),
-            (t_pb0, -0.5), (t_sd0, 0.5), (t_bk0, -1.0), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
-            (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
+            (t_pb0, -0.5),
+            *([(t_pb0 + 35.5, -0.5), (t_pb0 + 36.5, -7.0), (t_pb0 + 62.5, -6.0), (t_pb0 + 63.5, 0.2)] if ON['canon_breathing_arc_4'] else []),
+            (t_sd0, 0.5), (t_bk0, -1.0), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
+            (t_r0 + 0.5, -5.5 if ON['canon_breathing_arc_4'] else -4.5), (t_e0, -9.5 if ON['canon_breathing_arc_4'] else -8.5), (t_e1, -12.0 if ON['canon_breathing_arc_4'] else -11.5),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
             (t_g0 - 0.5, 0.5), (t_g0 + 0.5, g_solo[0]), (t_g1 - 2.0, g_solo[1]),
-            (t_pb0, 0.5), (t_sd0, 0.8), (t_bk0, 0.4), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
-            (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
+            (t_pb0, 0.5),
+            *([(t_pb0 + 35.5, 0.5), (t_pb0 + 36.5, -4.5), (t_pb0 + 62.5, -3.5), (t_pb0 + 63.5, 0.6)] if ON['canon_breathing_arc_4'] else []),
+            (t_sd0, 0.8), (t_bk0, 0.4), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
+            (t_r0 + 0.5, -4.5 if ON['canon_breathing_arc_4'] else -3.5), (t_e0, -7.5 if ON['canon_breathing_arc_4'] else -6.5), (t_e1, -10.5 if ON['canon_breathing_arc_4'] else -9.5),
         ])
     else:
         ARC_BAND = env_pts([
@@ -843,8 +896,31 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2600 q=1.0 gain=-2.5dB', 'lp cutoff=8800']}, LEV_FX],
             'notes': tracks['vosim'],
         })
+    if ON['northern_glass_bridge_4']:
+        song['tracks'].append({
+            'name': 'risset', 'patch': 'risset-bell',
+            'gain': '+7.5dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=3200 q=1.0 gain=-2.5dB', 'lp cutoff=8800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.24}, LEV_FX],
+            'notes': tracks['risset'],
+        })
+        song['tracks'].append({
+            'name': 'psteel', 'patch': 'pedal-steel', 'out': 'synths',
+            'gain': '+8.0dB', 'pan': -0.20, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=1600 q=1.0 gain=-2.0dB', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}, LEV_FX],
+            'notes': tracks['psteel'],
+        })
+    if ON['clave_polyrhythm_11_4']:
+        song['tracks'].append({
+            'name': 'clave', 'patch': 'cm-clave',
+            'gain': '+6.0dB', 'pan': -0.32, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=600', 'lp cutoff=6500']}, LEV_FX],
+            'notes': tracks['clave'],
+        })
+    v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
-    if v3_any:
+    if v4_any:
+        song['about'] = song['about'].replace(' v1.', ' v4 (Risset bell + pedal-steel t7 M7a foreshadow & t5 M5a prism_7 answer, cm-clave 7/8 & 11/8 polyrhythms + halved hyper_11 build, deep concert dynamic arc).')
+    elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (303 acid duel + 14-bar 5/8 break, drumless 9/8 piano/vosim canon, t3 Silk and Tabla M3a quote in refract_9).')
     elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (5/8 scanned-mallet breakdown + stop, Rössler chaotic counterpoint + 3:11 climax, glass_4 piano duet).')
