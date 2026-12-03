@@ -10115,7 +10115,7 @@
     {
       "id": "chirpers13-t5",
       "song": "songs/chirpers13-t5.yaml",
-      "reference": "chirpers — Track 5 (untitled)",
+      "reference": "chirpers — Red Earth Brass",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t5 OUT.wav",
@@ -10131,7 +10131,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 5 (untitled)",
+        "title": "Red Earth Brass",
         "track": 5,
         "year": 2026
       },
