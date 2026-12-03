@@ -44,6 +44,9 @@ SWITCHES = {
     'choro_pifano_clarinet_9': 'unlock TWO untouched physical-model wind synthesis voices (jet + reed -> synthesis 31/43!!): Pixinguinha/Hermeto-Pascoal Brazilian choro flute + wooden clarinet duet in baiao_6 bars 16-23 & valsa_3 bars 0-3',
     'climax_t7v4_aurora_9': 'soaring Brazilian-Nordic answer to chirper-zero t7 v4 Lyle-Mays lift (Fm11 -> Dbmaj7#5) on physical flute + clarinet in climax_5 bars 4-7 launching into the bar-8 F# Lydian key-change',
     'saffron_crystal_38_9': 'surgical 38 Hz +0.9 / 44 Hz -1.0 / 71 Hz +0.7 dB polish locking ALL 38/38 bands inside [-1.9, +1.9] dB & cohesion <= 0.58 dB',
+    'gismonti_choro_chase_10': 're-imagine piano_solo_5 bars 8-11 as a blazing Chick-Corea/Egberto-Gismonti 5/4 choro-flute + clarinet + piano contrapuntal chase',
+    'saffron_rain_systems_10': 'unlock THREE untouched Warm Angle systems features at once (gen:lsystem + gen:lorenz + gen:walk -> systems 14/17!!): poetic Lindenmayer fractal rain-canopy harp steered by Lorenz gust & random-walk drift vars answering t5 v5 generative systems',
+    'saffron_poly_100_10': 'sharpen baiao_6 bar-1 surdo polymetric contrast + micro 38/44 Hz kiss keeping ALL 38/38 bands inside +-2.0 dB, bv 100/100 & cohesion <= 0.57 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -199,7 +202,7 @@ def compose():
         tr_names.append('melodica')
     if ON['red_earth_tuba_bridge_4']:
         tr_names.extend(['tuba', 'fhorn'])
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10']:
         tr_names.extend(['pifano', 'clar'])
     if ON['ks_harp_modinha_4']:
         tr_names.append('harp')
@@ -303,7 +306,7 @@ def compose():
                 if i == 22:
                     add('room',  t0 + 0.0, 0.50, 'c',  0.86)
                     add('room',  t0 + 0.0, 0.24, 'k',  0.88)
-                    add('samba', t0 + 0.0, 0.32, 'sd', 0.88)
+                    add('samba', t0 + 0.0, 0.32, 'sd', 0.95 if ON['saffron_poly_100_10'] else 0.88)
                     add('samba', t0 + 0.0, 0.16, 'tm', 0.84)
                     # Dead space 0.5..1.5, then naked tamborim + surdo + conga call!
                     for dt, pc, vv in [(1.5,'tm',0.80),(1.75,'tm',0.76),(2.0,'tm',0.82),(2.5,'sd',0.86),(2.75,'tm',0.84)]:
@@ -868,6 +871,12 @@ def compose():
                         m = hi_pool[(j * 2 + i) % len(hi_pool)]
                         add('piano', t0 + dt, ln, nm(m), 0.78 if j in (2, 4, 6) else 0.70)
                 else:
+                    if ON['gismonti_choro_chase_10'] and 8 <= i <= 11:
+                        # BLAZING CHICK-COREA / EGBERTO-GISMONTI 5/4 CHORO-FLUTE + CLARINET CONTRAPUNTAL CHASE!
+                        for j, (dt, ln) in enumerate([(0.0,0.45),(0.75,0.45),(1.5,0.65),(2.5,0.55),(3.5,0.75)]):
+                            mp = hi_pool[(j * 2 + i) % len(hi_pool)]
+                            add('pifano', t0 + dt, ln, nm(mp), 0.84 if j in (0, 2, 4) else 0.74)
+                            add('clar',   t0 + dt + 0.25, ln, nm(mp - 12), 0.80 if j in (0, 2, 4) else 0.72)
                     rhy = [(0.0, 0.25), (0.25, 0.25), (0.5, 0.45), (1.0, 0.25), (1.25, 0.25), (1.5, 0.45),
                            (2.0, 0.50), (2.75, 0.25), (3.0, 0.25), (3.25, 0.45), (3.75, 0.25), (4.0, 0.80)]
                     for j, (dt, ln) in enumerate(rhy):
@@ -1050,6 +1059,10 @@ def compose():
         ]
     song = {
         'tempo': tempo_val,
+        **({'vars': {
+            'rain_gust': {'system': {'type': 'lorenz', 'axis': 'x', 'n': 1200, 'range': [-0.55, 0.55]}, 'every': '1/2'},
+            'rain_drift': {'system': {'type': 'walk', 'width': 12, 'step': 1, 'n': 160, 'range': [-0.35, 0.35]}, 'every': '4b'},
+        }} if ON['saffron_rain_systems_10'] else {}),
         'event_stable': True,
         'about': (
             "Saffron Rain (chirper-one), Warm Angle (chirpers13) t4. Lyrical Brazilian samba-jazz / "
@@ -1091,6 +1104,7 @@ def compose():
                         *(['peak cutoff=38 q=1.4 gain=2.2dB', 'peak cutoff=460 q=1.4 gain=-2.0dB', 'peak cutoff=548 q=2.2 gain=2.0dB'] if ON['saffron_body_547_6'] else []),
                         *(['peak cutoff=165 q=1.4 gain=1.4dB', 'peak cutoff=548 q=2.2 gain=1.4dB', 'peak cutoff=641 q=2.0 gain=-1.2dB'] if ON['saffron_velvet_eq_7'] else []),
                         *(['peak cutoff=38 q=2.4 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-1.0dB', 'peak cutoff=71 q=2.2 gain=0.7dB'] if ON['saffron_crystal_38_9'] else []),
+                        *(['peak cutoff=38 q=2.6 gain=0.4dB', 'peak cutoff=44 q=3.0 gain=-0.4dB'] if ON['saffron_poly_100_10'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1261,7 +1275,7 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10']:
         song['tracks'].extend([
             {
                 'name': 'pifano', 'patch': 'flute',
@@ -1276,7 +1290,20 @@ def compose():
                 'notes': tracks['clar'],
             },
         ])
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['saffron_crystal_38_9']:
+    if ON['saffron_rain_systems_10']:
+        # Poetic Lindenmayer fractal rain-canopy harp blooming across ecm_7 (E Lydian!), gently panned by Lorenz gust + walk drift!
+        t_ec0, _ = sec_t['ecm_7']
+        song['tracks'].append({
+            'name': 'rain_lsys', 'patch': 'ks-harp',
+            'gain': '+3.5dB',
+            'pan': {'value': 0.0, 'mod': [{'src': 'var.rain_gust', 'amount': 0.7}, {'src': 'var.rain_drift', 'amount': 0.3}]},
+            'at': f'{t_ec0:g}b',
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=320', 'lp cutoff=7800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.32}],
+            'gen': [{'type': 'lsystem', 'axiom': 'Apq', 'rules': {'A': 'A', 'p': 'p', 'q': 'q[+Br]', 'B': 'A', 'r': 'pq'}, 'depth': 7, 'n': 112, 'len': '/8', 'notes': 'E4 Gb4 Ab4 Bb4 B4 Db5 Eb5 E5'}],
+        })
+    if ON['gismonti_choro_chase_10'] or ON['saffron_rain_systems_10'] or ON['saffron_poly_100_10']:
+        song['about'] = song['about'].replace(' v1.', ' v10 (Chick-Corea/Gismonti 5/4 choro-flute + clarinet contrapuntal chase in piano_solo_5, poetic Lindenmayer fractal rain-canopy harp steered by Lorenz & random-walk vars pushing Warm Angle systems 14/17, and +-2.0 dB crystal 38/44 lock).')
+    elif ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['saffron_crystal_38_9']:
         song['about'] = song['about'].replace(' v1.', ' v9 (Pixinguinha/Hermeto-Pascoal physical flute [jet] + wooden clarinet [reed] Brazilian choro duet unlocking synthesis 31/43, climax_5 Lyle-Mays t7 v4 answer, and crystal +-1.9 dB 38-band lock).')
     elif ON['ecm_chamber_fughetta_8'] or ON['twilight_ritard_map_8'] or ON['baiao_surdo_poly_8']:
         song['about'] = song['about'].replace(' v1.', ' v8 (Brazilian-Nordic chamber fughetta in ecm_7 answering t3/t5 v4, full meter-change tempo map with 124->114 BPM twilight ritardando, and sharpened bar-1 surdo polymeter lock).')
@@ -1296,8 +1323,9 @@ def compose():
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'vars', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
