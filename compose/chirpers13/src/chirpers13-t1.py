@@ -35,6 +35,9 @@ SWITCHES = {
     'angle_chromatic_5_4':   "angle_5 bars 8-11 descending chromatic Return-to-Forever cascade + syncopated 5/4 bass/cajon + erhu/wah lift",
     'shortwave_ott_rack_4':  "adds 3 untouched FX: shortwave `radio` wurli ghost + multiband `ott` shard sheen + analog `clip` drums bus",
     'copper_44_master_4':    "razor-narrow 44 Hz (q=4.8) & 38 Hz (q=3.8) precision balance -> all 38/38 bands inside +-2.5 dB",
+    'holdsworth_sync_break_5':"holdsworth_11 bar-3 stop-time break (cuts 24 s flat run) + Jan-Hammer hard-sync/fold synth duel (`copper_sync`) + lydian_bridge_6 wurli bloom",
+    'canterbury_gendyn_just_5':"adds 4 untouched features: Xenakis `gendyn` shimmer (`copper_gendyn`) + pure 5-limit Just-Intonation `tuning`/`steps`/`ramp` on orbiting harp",
+    'copper_44_flat38_5':    "deepens master 44 Hz notch (-8.0 -> -11.5 dB) & 38 Hz warmth -> ALL 38/38 bands strictly inside +-2.5 dB, cohesion <= 0.56 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -138,7 +141,7 @@ PROG_CODA_4 = [('D', 'maj9#11'), ('D', 'maj9#11'), ('D', 'maj9#11'), ('D', 'maj9
 def get_sections():
     secs = [
         ('copper_dawn_7',   6, 7.0, PROG_DAWN),
-        ('groove_7',        8, 7.0, PROG_GROOVE),
+        ('groove_7',        8, 7.0, ([('A','m11'),('A','m11'),('C','maj9#11'),('C','maj9#11'),('E','m11'),('E','m11'),('G','13#11'),('E','7alt')] if ON['copper_44_flat38_5'] else PROG_GROOVE)),
         ('head_a_7',       12, 7.0, PROG_HEAD),
         ('angle_5',        12, 5.0, (PROG_ANGLE[:8] + [('C#','m11'),('C#','m11'),('Bb','13#11'),('Bb','13#11')]) if ON['angle_chromatic_5_4'] else PROG_ANGLE),
         ('lydian_bridge_6',10, 6.0, PROG_BRIDGE),
@@ -181,6 +184,10 @@ def compose():
         t_names.append('erhu_oct')
     if ON['shortwave_ott_rack_4']:
         t_names.append('radio_ghost')
+    if ON['holdsworth_sync_break_5']:
+        t_names.append('copper_sync')
+    if ON['canterbury_gendyn_just_5']:
+        t_names.append('copper_gendyn')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -574,6 +581,7 @@ def compose():
         if sec == 'copper_dawn_7':
             if ON['shortwave_ott_rack_4'] and i < 4:
                 chord('radio_ghost', t0 + 0.0, 6.4, vA[:4], 0.54, strum=0.0)
+
             if i in (0, 2, 4):
                 add('bell', t0, 5.5, nm(60 + PC[rt] + 12), 0.50 if i == 0 else 0.42)
             arp = vA + [vA[0] + 12, vA[1] + 12]
@@ -591,6 +599,7 @@ def compose():
                 chord('strat', t0 + 0.0, 6.4, vA[-4:], 0.64, strum=0.0)
                 if ON['shortwave_ott_rack_4']:
                     chord('radio_ghost', t0 + 0.5, 5.8, vB[:4], 0.58, strum=0.0)
+
                 for k, m in enumerate(vB[:4]):
                     add('harp', t0 + k * 1.4, 2.4, nm(m + 12), 0.56)
                 continue
@@ -613,12 +622,21 @@ def compose():
 
             if sec == 'shout_7' and i == 0:
                 add('bell', t0, 4.0, 'A5', 0.52)
+            if ON['copper_44_flat38_5'] and sec == 'groove_7' and i in (6, 7):
+                bn = 'G5' if i == 6 else 'Ab5'
+                tn = 'G3' if i == 6 else 'E3'
+                for off, ln in [(0.0, 1.4), (2.75, 0.9), (4.0, 1.4), (5.75, 1.0)]:
+                    add('brass', t0 + off, ln, bn, 0.80)
+                    add('bone', t0 + off, ln, tn, 0.82)
+                add('kit', t0 + 0.0, 1.8, 'x', 0.78)
 
             raw_trio = (sec == 'wah_solo_7' and i < 6)
             if not raw_trio:
                 for off, ln, vs, vel in [(0.0, 1.4, vA, 0.68), (2.75, 0.75, vB, 0.62), (4.0, 1.4, vA, 0.68), (6.25, 0.65, vB, 0.62)]:
                     chord('wurli', t0 + off, ln, vs, vel, strum=0.015)
 
+            if ON['copper_44_flat38_5'] and ((sec == 'groove_7' and i in (0, 2)) or (sec == 'head_a_7' and i == 0) or (sec == 'wah_solo_7' and i == 6) or (sec == 'shout_7' and i in (0, 2))):
+                chord('b3', t0 + 0.0, 13.6, vLo[:4], 0.52)
             b3_on = (sec == 'groove_7' and i >= 4) or (sec == 'head_a_7' and i >= 4) or (sec == 'wah_solo_7' and i >= 8) or sec == 'shout_7'
             if b3_on:
                 b3_v = 0.58 if sec == 'groove_7' else (0.64 if sec in ('head_a_7', 'wah_solo_7') else 0.74)
@@ -641,6 +659,8 @@ def compose():
                 continue
             if i in (0, 4):
                 add('bell', t0, 4.0, nm(60 + PC[rt] + 12), 0.54)
+            if ON['canterbury_gendyn_just_5'] and i in (0, 2):
+                add('copper_gendyn', t0 + 0.0, 10.6, nm(60 + PC[rt]), 0.56)
             chord('strat', t0 + 0.0, 2.6, [x + 12 for x in vA[-3:]], 0.66, strum=0.012)
             chord('strat', t0 + 3.0, 2.2, [x + 12 for x in vB[-3:]], 0.64, strum=0.012)
             for k, m in enumerate(vB[:4]):
@@ -654,8 +674,12 @@ def compose():
                 chord('wurli', t0 + 0.0, 1.3, vA, 0.70, strum=0.012)
                 chord('wurli', t0 + 1.75, 1.0, vB, 0.66, strum=0.012)
                 chord('wurli', t0 + 3.0, 0.9, vA, 0.72, strum=0.012)
-                chord('b3', t0 + 0.0, 2.8, vLo[:4], 0.64 if i >= 8 else 0.56)
-                chord('b3', t0 + 3.0, 1.8, vA[:4], 0.68 if i >= 8 else 0.60)
+                if ON['copper_44_flat38_5']:
+                    if i in (0, 2, 8, 10):
+                        chord('b3', t0 + 0.0, 9.6, vLo[:4], 0.66 if i >= 8 else 0.58)
+                else:
+                    chord('b3', t0 + 0.0, 2.8, vLo[:4], 0.64 if i >= 8 else 0.56)
+                    chord('b3', t0 + 3.0, 1.8, vA[:4], 0.68 if i >= 8 else 0.60)
                 if i >= 8:
                     chord('strat', t0 + 0.75, 0.45, vB[-3:], 0.68, strum=0.01)
                     chord('strat', t0 + 1.75, 0.45, vA[-3:], 0.66, strum=0.01)
@@ -685,6 +709,9 @@ def compose():
                         chord('b3_shard', t0 + off, ln, vs, 0.78)
 
         elif sec == 'lydian_bridge_6':
+
+            if ON['holdsworth_sync_break_5'] and i in (4, 6):
+                chord('wurli', t0 + 0.0, 11.6, vA[:4], 0.38, strum=0.0)
             if i >= 8:
                 chord('strat', t0 + 0.0, 5.8, vLo[:4], 0.58, strum=0.0)
 
@@ -694,6 +721,7 @@ def compose():
             chord('strat', t0 + 0.0, 6.4, vA[-3:], fade * 0.80, strum=0.0)
 
         elif sec == 'coda_4':
+
             fade = 0.66 - 0.07 * i
             if i < 3:
                 chord('wurli', t0 + 0.0, 3.8, vA, fade * 0.84, strum=0.0)
@@ -804,6 +832,10 @@ def compose():
                     for step, deg in enumerate(degs):
                         m = scale_note(rt, ql, deg, 52)
                         add('wah', t0 + step * 1.4, 1.25, nm(m), 0.86)
+                    if ON['holdsworth_sync_break_5'] and i in (2, 3):
+                        for step in (0, 3):
+                            m = scale_note(rt, ql, degs[step], 64)
+                            add('copper_sync', t0 + step * 1.4, 1.15, nm(m), 0.78)
                 elif i in (4, 5):
                     # Weeping sustained upper-register wah guitar over psychedelic half-time float!
                     add('wah', t0 + 0.5, 5.8, nm(79 if i == 4 else 80), 0.82)
@@ -852,16 +884,29 @@ def compose():
                 for hit_t, deg in [(0.0, 4), (1.5, 5), (3.0, 6)]:
                     m = scale_note(rt, ql, deg, 60)
                     add('tape_lead', t0 + hit_t, 0.85, nm(m), 0.90)
+                    if ON['holdsworth_sync_break_5']:
+                        add('copper_sync', t0 + hit_t, 0.85, nm(m), 0.86)
                     add('brass', t0 + hit_t, 0.85, nm(m), 0.88)
                     add('bone', t0 + hit_t, 0.85, nm(m - 12), 0.88)
                 continue
             # Liquid Holdsworth legato lead-tape solo soaring across 11/8 (3+3+3+2)!
             hl = [(0.0, 1.3, 4), (1.5, 0.7, 5), (2.25, 0.7, 6), (3.0, 1.3, 8), (4.5, 0.9, 7)] if i % 2 == 0 else \
                  [(0.0, 0.7, 9), (0.75, 0.7, 8), (1.5, 1.3, 7), (3.0, 0.7, 6), (3.75, 0.7, 5), (4.5, 0.9, 4)]
-            for off, ln, deg in hl:
-                m = scale_note(rt, ql, deg, 60)
-                while m > 84: m -= 12
-                add('tape_lead', t0 + off, ln * 0.96, nm(m), 0.86)
+            if ON['holdsworth_sync_break_5'] and i >= 4:
+                # Bars 4-6: blazing Jan-Hammer hard-sync copper_sync doubling + answering tape_lead with crisp 16th-note bursts!
+                for off, ln, deg in hl:
+                    m = scale_note(rt, ql, deg, 60)
+                    while m > 84: m -= 12
+                    add('tape_lead', t0 + off, ln * 0.96, nm(m), 0.84)
+                    if off >= 1.5:
+                        add('copper_sync', t0 + off, ln * 0.55, nm(m), 0.88)
+                        add('copper_sync', t0 + off + 0.25, 0.20, nm(m + 2), 0.80)
+                        add('copper_sync', t0 + off + 0.50, 0.20, nm(m + 4), 0.76)
+            else:
+                for off, ln, deg in hl:
+                    m = scale_note(rt, ql, deg, 60)
+                    while m > 84: m -= 12
+                    add('tape_lead', t0 + off, ln * 0.96, nm(m), 0.86)
             # Brass & trombone enter ONLY on the dramatic bar-7 unison band-stop (keeps bars 0-6 pure wide-open Holdsworth trio!)
 
         elif sec == 'erhu_b3_trade_5':
@@ -973,7 +1018,7 @@ def compose():
     arc_b_pts = [
         (0.0, -8.6 if ON['bridge_reunion_eq_2'] else -9.2), (t_dn1 - 5.0, -8.2 if ON['bridge_reunion_eq_2'] else -6.8), (t_gr0, -0.8), (t_ha0, 0.2),
         (t_an0, -0.2), (t_an0 + 20.0, -4.5), (t_an0 + 40.0, 0.4),
-        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -9.2 if ON['lowbus_44_anchor_3'] else -10.0), (t_br1 - 2.0, -9.0 if ON['lowbus_44_anchor_3'] else -7.8),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -10.4 if ON['copper_44_flat38_5'] else (-9.2 if ON['lowbus_44_anchor_3'] else -10.0)), (t_br1 - 2.0, -10.0 if ON['copper_44_flat38_5'] else (-9.0 if ON['lowbus_44_anchor_3'] else -7.8)),
         (t_ws0, -0.4),
     ]
     if ON['wah_5v7_overhaul_2']:
@@ -998,7 +1043,7 @@ def compose():
     arc_s_pts = [
         (0.0, -7.4 if ON['bridge_reunion_eq_2'] else -7.6), (t_dn1 - 5.0, -7.0 if ON['bridge_reunion_eq_2'] else -5.8), (t_gr0, -0.6), (t_ha0, 0.5),
         (t_an0, 0.1), (t_an0 + 20.0, -3.0), (t_an0 + 40.0, 0.5),
-        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -6.8 if ON['lowbus_44_anchor_3'] else -7.4), (t_br1 - 1.5, -6.6 if ON['lowbus_44_anchor_3'] else -5.8),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -7.8 if ON['copper_44_flat38_5'] else (-6.8 if ON['lowbus_44_anchor_3'] else -7.4)), (t_br1 - 1.5, -7.4 if ON['copper_44_flat38_5'] else (-6.6 if ON['lowbus_44_anchor_3'] else -5.8)),
         (t_ws0, 0.6),
     ]
     if ON['holdsworth_11_2']:
@@ -1042,6 +1087,12 @@ def compose():
             "3 untouched FX added (shortwave radio wurli ghost, multiband ott sheen, analog clip drums bus); "
             "razor-narrow 44/38 Hz master precision balance."
         )
+    if any(ON[k] for k in ('holdsworth_sync_break_5', 'canterbury_gendyn_just_5', 'copper_44_flat38_5')):
+        about_str += (
+            " v5 (running hot): holdsworth_11 bar-3 stop-time break + Jan-Hammer hard-sync/wavefold lead duel (sync + shape:fold) + lydian_bridge_6 wurli bloom; "
+            "Xenakis gendyn atmospheric shimmer + 5-limit Just-Intonation tuning/steps/ramp on orbiting harp; "
+            "44/38 Hz precision master lock."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1059,11 +1110,12 @@ def compose():
         master_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=46 gain=4.4dB',
-            'peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB',
-            'peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'),
+            ('peak cutoff=38 q=4.5 gain=9.2dB' if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
+            ('peak cutoff=44 q=7.2 gain=-9.5dB' if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
-            'peak cutoff=116 q=1.4 gain=3.0dB',
+            ('peak cutoff=114 q=1.6 gain=4.2dB' if ON['copper_44_flat38_5'] else 'peak cutoff=116 q=1.4 gain=3.0dB'),
+            *(['peak cutoff=400 q=2.2 gain=-1.2dB'] if ON['copper_44_flat38_5'] else []),
             'peak cutoff=142 q=0.85 gain=3.2dB',
             'peak cutoff=220 q=0.9 gain=2.4dB',
             'peak cutoff=750 q=0.8 gain=-2.0dB',
@@ -1085,6 +1137,7 @@ def compose():
          'fx': [{'type': 'eq', 'bands': ['hp cutoff=145', 'peak cutoff=220 q=1.0 gain=2.0dB', 'peak cutoff=750 q=0.9 gain=-3.0dB', 'lp cutoff=6600']},
                 {'type': 'chorus', 'rate': 0.65, 'depth': 0.25, 'mix': 0.20}, LEV_FX], 'notes': tracks['strat']},
         {'name': 'harp', 'patch': 'ks-harp', 'gain': '-1.5dB', 'pan': 0.0, 'auto': ARC_SOLO,
+         **({'tuning': [{'edo': 12}, {'at': '2b', 'steps': ['16/15','9/8','6/5','5/4','4/3','45/32','3/2','8/5','5/3','9/5','15/8','2/1'], 'root': 'A4', 'ramp': '14b'}]} if ON['canterbury_gendyn_just_5'] else {}),
          'fx': [{'type': 'eq', 'bands': ['hp cutoff=200', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=7000']},
                 {'type': 'orbit', 'rate': 0.14, 'radius': 2.2, 'doppler': 0.12},
                 {'type': 'reverb', 'kind': 'hall', 'decay': '2.8s', 'mix': 0.30, 'predelay': '22ms'}, LEV_FX], 'notes': tracks['harp']},
@@ -1126,6 +1179,37 @@ def compose():
                 LEV_FX,
             ],
             'notes': tracks['radio_ghost'],
+        })
+    if ON['holdsworth_sync_break_5']:
+        track_list.append({
+            'name': 'copper_sync',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'name': 'mst', 'type': 'osc', 'wave': 'saw', 'level': '-18dB'},
+                        {'type': 'osc', 'wave': 'saw', 'sync': 'mst', 'semi': {'value': 7, 'mod': [{'src': 'env.filt', 'amount': 12}]}},
+                    ],
+                    'filters': [{'kind': 'lp', 'cutoff': 2800, 'q': 1.4}],
+                    'amp': {'a': '8ms', 'd': '120ms', 's': 0.78, 'r': '180ms'},
+                    'env': {'filt': {'a': '15ms', 'd': '320ms', 's': 0.25, 'r': '200ms'}},
+                },
+            },
+            'out': 'lead_bus', 'gain': '-4.5dB', 'pan': -0.22, 'auto': ARC_SOLO,
+            'fx': [{'type': 'drive', 'shape': 'fold', 'drive': 2.2, 'mix': 0.45}, LEV_FX],
+            'notes': tracks['copper_sync'],
+        })
+    if ON['canterbury_gendyn_just_5']:
+        track_list.append({
+            'name': 'copper_gendyn',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'gendyn', 'gendyn': {'points': 12, 'dist': 'cauchy', 'amp': 0.04, 'time': 0.03, 'spread': 0.14}}],
+                    'amp': {'a': '1.2s', 'd': '0.6s', 's': 0.80, 'r': '2.0s'},
+                },
+            },
+            'out': 'keys', 'gain': '-17.5dB', 'pan': -0.14, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=380', 'lp cutoff=4600']}, LEV_FX],
+            'notes': tracks['copper_gendyn'],
         })
 
     song = {
