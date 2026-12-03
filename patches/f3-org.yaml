@@ -1,13 +1,13 @@
 {
- "about": "Five to Three's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb. BANKED by tools/patchbank.py (29 Nov 2026) from Five to Three v4 (track org): every extends and override resolved, so it stands by itself.",
+ "about": "Five to Three's pure-octave organ (chirper-zero): octave partials 0.5/1/2/4, drive + horn tremolo, no chorus pitch split or internal reverb. BANKED by tools/patchbank.py (03 Dec 2026) from Five to Three v19 (track org): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "drive": 0.25,
    "type": "drive"
   },
   {
-   "depth": 0.14,
-   "rate": "6.3hz",
+   "depth": 0.05,
+   "rate": "3.8hz",
    "type": "tremolo"
   }
  ],
