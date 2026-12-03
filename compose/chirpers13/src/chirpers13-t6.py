@@ -24,6 +24,9 @@ SWITCHES = {
     'five_eight_break_2': 'insert an 8-bar 5/8 (3+2) math-fusion drum/analog-bass/scanned-mallet breakdown + bar-7 unison stop between synth_duel_7 and hyper_11',
     'rossler_counter_2': 'add chaotic rossler-lead counterpoint in tangent_9 A2 & prism_7 + 3-against-11 glock/arp cross-rhythms in hyper_11',
     'glass_piano_duet_2': 'expressive Mehldau-style piano-additive contrapuntal duet against boc-lead in glass_4 + wider glass_4 breathing contrast',
+    'acid_squelch_duel_3': 'unleash squelching 303-style acid synth-bass solo in synth_duel_7 bars 12-23 & break_5 + expand break_5 from 8 bars (20b) to 14 bars (35b = 5x7 phase-aligned!)',
+    'piano_canon_drop_3': 'drop prog-kit in piano_burn_9 bars 8-13 for a Hiromi/Tigran piano + analog-bass + vosim-bell contrapuntal canon exploding back via bar 14-15 tom cascade',
+    'silk_yaman_refract_3': 'quote t3 Silk and Tabla M3a (Raag Yaman Lydian sweep) on vosim-bell + boc-lead in refract_9 bars 4-11 + clean 877 Hz master polish',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -127,7 +130,8 @@ SECS_SPEC = [
 def build_form():
     spec = list(SECS_SPEC)
     if ON['five_eight_break_2']:
-        spec.insert(6, ('break_5', 8, 2.5, PROG_BREAK_5))
+        nb_bk = 14 if ON['acid_squelch_duel_3'] else 8
+        spec.insert(6, ('break_5', nb_bk, 2.5, PROG_BREAK_5))
     secs, bars, t, bi = [], [], 0.0, 0
     for name, nbars, bpb, prog in spec:
         t0 = t
@@ -155,6 +159,10 @@ def compose():
         tr_names.append('scanned')
     if ON['rossler_counter_2']:
         tr_names.append('rossler')
+    if ON['acid_squelch_duel_3']:
+        tr_names.append('acid')
+    if ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']:
+        tr_names.append('vosim')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -182,6 +190,13 @@ def compose():
         elif sec in ('tangent_9', 'piano_burn_9'):
             # Tight modern 9/8 (2+2+2+3 = 0, 1, 2, 3..4.5) Mark Guiliana / Hiromi math-fusion groove!
             is_burn = (sec == 'piano_burn_9')
+            if is_burn and ON['piano_canon_drop_3'] and 8 <= i <= 13:
+                # DRUMLESS HIROMI/TIGRAN 9/8 CONTRAPUNTAL CANON DROP (ghostly hi-hat pulse only!)
+                if i == 8:
+                    add('prog', t0, 0.55, 'sp', 0.58)
+                for dt in (0.0, 2.0, 3.0):
+                    add('prog', t0 + dt, 0.14, 'h', 0.42)
+                continue
             drv = 1.06 if (is_burn and i >= 8) else 0.96
             if i in (0, 8):
                 add('prog', t0, 0.45, 'c' if i == 0 else 'sp', 0.72 * drv)
@@ -226,8 +241,8 @@ def compose():
             # Razor-tight 5/8 (3+2 = 2.5 b) math-fusion drum/tom & analog-bass breakdown!
             if i == 0:
                 add('prog', t0, 0.40, 'sp', 0.72)
-            if i == 7:
-                # Bar 7 dramatic unison stop on beat 0.0 + explosive 5-tom cascade into hyper_11!
+            if i == b['nbars'] - 1:
+                # Final bar dramatic unison stop on beat 0.0 + explosive 5-tom cascade into hyper_11!
                 add('prog', t0 + 0.0, 0.45, 'c',  0.86)
                 add('prog', t0 + 0.0, 0.22, 'k',  0.90)
                 add('prog', t0 + 0.0, 0.20, 'rs', 0.88)
@@ -328,14 +343,23 @@ def compose():
             add('abass', t0 + 2.75, 1.1, nm(fifth if i % 2 == 0 else octv), 0.64)
 
         elif sec == 'break_5':
-            if i == 7:
+            if i == b['nbars'] - 1:
                 add('sub_pad', t0 + 0.0, 0.8, nm(r), 0.74)
                 add('abass',   t0 + 0.0, 0.6, nm(r), 0.88)
+                if ON['acid_squelch_duel_3']:
+                    add('acid', t0 + 0.0, 0.75, nm(r + 12), 0.94)
             else:
                 add('sub_pad', t0 + 0.0, 2.3, nm(r), 0.68)
                 pat = [(0.0, r, 0.55), (0.75, octv, 0.45), (1.5, fifth, 0.45), (2.0, flat7 if i % 2 == 0 else third, 0.45)]
                 for dt, m, ln in pat:
                     add('abass', t0 + dt, ln, nm(m), 0.86 if dt in (0.0, 1.5) else 0.76)
+                if ON['acid_squelch_duel_3'] and i >= 8:
+                    # Squelching 303 acid-fusion breakdown solo (overlapping legato slides + accent squelch!)
+                    ar = r + 12
+                    a_pat = [(0.0, ar, 0.55, 0.94), (0.5, ar+7, 0.35, 0.72), (0.75, ar+12, 0.65, 0.96),
+                             (1.5, ar+10, 0.45, 0.88), (2.0, ar+(3 if i % 2 == 0 else 5), 0.55, 0.92)]
+                    for dt, m, ln, vv in a_pat:
+                        add('acid', t0 + dt, ln, nm(m), vv)
 
         elif sec == 'hyper_11':
             add('sub_pad', t0 + 0.0, 2.9, nm(r), 0.72)
@@ -431,7 +455,8 @@ def compose():
             add('piano', t0 + 0.0, 1.4, chord_str(vA[:3]), 0.66)
             add('piano', t0 + 2.0, 1.0, chord_str(vB[:3]), 0.62)
             add('piano', t0 + 3.0, 1.4, chord_str(vA[:3]), 0.68)
-            add('dx', t0 + 0.0, 4.2, cB, 0.52)
+            if not (ON['piano_canon_drop_3'] and 8 <= i <= 13):
+                add('dx', t0 + 0.0, 4.2, cB, 0.52)
             pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
             if i < 8:
                 rhy = [(0.0,0.40),(0.5,0.40),(1.0,0.40),(1.75,0.45),(2.25,0.45),(3.0,0.40),(3.5,0.45),(4.0,0.45)]
@@ -447,8 +472,19 @@ def compose():
                     add('piano', t0 + dt, ln, nm(m), 0.90 if j in (2, 6, 9, 12) else 0.78)
                     if j in (6, 12):
                         add('glock', t0 + dt, 0.6, nm(m), 0.62)
+                    if ON['piano_canon_drop_3'] and 8 <= i <= 13 and j in (0, 6, 9, 12):
+                        # Crystalline VOSIM struck-metal bell marking the 9/8 piano canon peaks!
+                        add('vosim', t0 + dt, 0.75, nm(m), 0.82 if j in (6, 12) else 0.72)
 
         elif sec == 'synth_duel_7':
+            if ON['acid_squelch_duel_3'] and i >= 12:
+                # 303-style squelching acid synth-bass counter-line trading legato slides in synth_duel_7 bars 12-23!
+                ar = bass_root(rn) + 12
+                for j, (dt, off, ln, vv) in enumerate([
+                    (0.0, 0, 0.50, 0.94), (0.5, 12, 0.45, 0.88), (1.0, 7, 0.35, 0.74),
+                    (1.5, 10, 0.55, 0.95), (2.0, 12, 0.40, 0.90), (2.5, 15 if i % 2 == 0 else 14, 0.55, 0.94), (3.0, 7, 0.45, 0.80)
+                ]):
+                    add('acid', t0 + dt, ln, nm(ar + off), vv)
             # Driving 7/8 comping + 4-bar call-and-response piano answers!
             for s8 in range(7):
                 add('arp', t0 + s8 * 0.5, 0.20, nm(vA[(s8 + i) % len(vA)] + 12), 0.70 if s8 in (0, 2, 4) else 0.54)
@@ -464,7 +500,7 @@ def compose():
 
         elif sec == 'break_5':
             # Rippling scanned-synthesis mallet (5/8 3+2 math ostinato) + sharp piano stabs + bar-7 stop!
-            if i == 7:
+            if i == b['nbars'] - 1:
                 add('piano',   t0 + 0.0, 0.45, cA, 0.86)
                 add('dx',      t0 + 0.0, 0.45, cB, 0.82)
                 add('scanned', t0 + 0.0, 0.80, nm(vB[-1] + 12), 0.86)
@@ -612,10 +648,23 @@ def compose():
                 add('boc', t0 + 0.0, 2.8, nm(m_hi), 0.66)
                 add('boc', t0 + 3.0, 2.3, nm(m_hi - 2), 0.64)
 
-        elif sec == 'refract_9' and i < 6:
-            # Tender fading echo of M6a on nostalgic boc-lead!
-            for dt, m, ln in MEL_TANG[i % 4][:4]:
-                add('boc', t0 + dt, ln * 1.1, nm(m), 0.68 - i * 0.05)
+        elif sec == 'refract_9':
+            if ON['silk_yaman_refract_3'] and i >= 4:
+                # Cross-track answer to chirper-zero's t3 "Silk and Tabla" M3a (Raag Yaman Lydian sweep) in 9/8!
+                yaman = [
+                    [(0.0, 74, 0.65), (0.75, 76, 0.65), (1.5, 78, 0.75), (2.25, 80, 0.85), (3.25, 81, 1.10)],
+                    [(0.0, 83, 0.75), (0.75, 81, 0.70), (1.5, 80, 0.70), (2.25, 78, 0.75), (3.0, 76, 1.25)],
+                    [(0.0, 78, 0.75), (1.0, 76, 0.70), (2.0, 74, 0.85), (3.0, 73, 0.65), (3.75, 74, 0.70)],
+                    [(0.0, 78, 1.10), (1.5, 80, 1.10), (3.0, 81, 1.40)],
+                ]
+                fade_y = max(0.54, 0.78 - (i - 4) * 0.03)
+                for dt, m, ln in yaman[(i - 4) % 4]:
+                    add('boc',   t0 + dt, ln, nm(m), fade_y)
+                    add('vosim', t0 + dt, ln * 0.85, nm(m + 12), fade_y * 0.92)
+            elif i < 6:
+                # Tender fading echo of M6a on nostalgic boc-lead!
+                for dt, m, ln in MEL_TANG[i % 4][:4]:
+                    add('boc', t0 + dt, ln * 1.1, nm(m), 0.68 - i * 0.05)
 
     for k in tracks:
         tracks[k].sort(key=lambda n: (n['at'], str(n['pitch'])))
@@ -691,7 +740,7 @@ def compose():
                 {'type': 'eq', 'bands': [
                     'hp cutoff=25',
                     'peak cutoff=125 q=0.62 gain=5.0dB',
-                    'peak cutoff=920 q=1.10 gain=-3.2dB',
+                    'peak cutoff=890 q=1.15 gain=-4.8dB' if ON['silk_yaman_refract_3'] else 'peak cutoff=920 q=1.10 gain=-3.2dB',
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
                 ]},
@@ -780,7 +829,24 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=1800 q=1.0 gain=-2.5dB', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.22}, LEV_FX],
             'notes': tracks['rossler'],
         })
-    if any(ON.values()):
+    if ON['acid_squelch_duel_3']:
+        song['tracks'].append({
+            'name': 'acid', 'patch': 'acid', 'out': 'synths',
+            'gain': '+0.5dB', 'pan': 0.16, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=1100 q=1.0 gain=2.0dB', 'lp cutoff=5800']}, LEV_FX],
+            'notes': tracks['acid'],
+        })
+    if ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']:
+        song['tracks'].append({
+            'name': 'vosim', 'patch': 'vosim-bell',
+            'gain': '+7.5dB', 'pan': -0.22, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2600 q=1.0 gain=-2.5dB', 'lp cutoff=8800']}, LEV_FX],
+            'notes': tracks['vosim'],
+        })
+    v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
+    if v3_any:
+        song['about'] = song['about'].replace(' v1.', ' v3 (303 acid duel + 14-bar 5/8 break, drumless 9/8 piano/vosim canon, t3 Silk and Tabla M3a quote in refract_9).')
+    elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (5/8 scanned-mallet breakdown + stop, Rössler chaotic counterpoint + 3:11 climax, glass_4 piano duet).')
     return song
 
