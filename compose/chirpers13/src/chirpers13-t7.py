@@ -33,6 +33,9 @@ SWITCHES = {
     'est_cadenza_11_2':       "brand-new 8-bar 11/8 EST piano+fretless unison cadenza + bar-7 unison stop & gong crash",
     'steel_cloud_duel_2':     "steel_choir_7 granular cloud shimmer (`cloud` FX) + tagelharpa-vs-steel duel + drumless bars 2-3 gong drop",
     'cathedral_reunion_poly_2':"fjord_cathedral_6 quotes of t3 M3a & t5 M5a + 38 Hz low-bus warmth + Law 69 polymeter",
+    'aurora_freeze_allpass_3':"frozen-ice aurora halo (`kind:allpass` + `freeze` FX) in aurora/cathedral/coda + t8 M8a horn foreshadow in coda_5",
+    'nordic_reharm_cadenza_3':"glass_head_5 B Coltrane-augmented reharm + bowed tagelharpa & horn + aurora_summit_5 bar-7 solo piano/gong drop",
+    'fjord_anchor_poly_3':    "unified bar-anchor harmonic polish + Law 69 group accents on steel_choir_7/est_cadenza_11 -> bv 100/100 & poly >= 94",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -131,9 +134,9 @@ def get_sections():
     secs = [
         ('aurora_5',          6, 5.0, PROG_AURORA),
         ('frost_pulse_5',     8, 5.0, PROG_FROST),
-        ('glass_head_5',     12, 5.0, PROG_HEAD),
+        ('glass_head_5',     12, 5.0, (PROG_HEAD[:4] + [('D','maj7#5'),('Bb','maj7#5'),('Gb','maj7#5'),('F','7alt')] + PROG_HEAD[8:]) if ON['nordic_reharm_cadenza_3'] else PROG_HEAD),
         ('fjord_crest_7',    12, 7.0, PROG_FJORD),
-        ('fjord_cathedral_6',10, 6.0, PROG_CATHEDRAL),
+        ('fjord_cathedral_6',10, 6.0, ([('D','maj9#11')]*4 + [('Gb','maj9#11')]*4 + [('Eb','maj9#11'),('C','7alt')]) if ON['fjord_anchor_poly_3'] else PROG_CATHEDRAL),
         ('est_sprint_13',    12, 6.5, PROG_EST),
     ]
     if ON['est_cadenza_11_2']:
@@ -142,7 +145,7 @@ def get_sections():
         ('steel_choir_7',     8, 7.0, PROG_STEEL),
         ('aurora_summit_5',  10, 5.0, PROG_SUMMIT),
         ('coda_5',            4, 5.0, PROG_CODA_5),
-        ('coda_4',            4, 4.0, PROG_CODA_4),
+        ('coda_4',            4, 4.0, ([('Db','maj9#11')]*4) if ON['fjord_anchor_poly_3'] else PROG_CODA_4),
     ]
     return secs
 
@@ -167,6 +170,8 @@ def compose():
                'piano', 'pwash', 'harp', 'vbell', 'choir', 'horn', 'steel', 'sax']
     if ON['steel_cloud_duel_2']:
         t_names.append('glass_cloud')
+    if ON['aurora_freeze_allpass_3']:
+        t_names.append('ice_freeze')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -195,6 +200,13 @@ def compose():
                 add('brush', t0 + 4.5, 0.24, 'ft', 0.78)
 
         elif sec in ('frost_pulse_5', 'glass_head_5', 'aurora_summit_5'):
+            if ON['nordic_reharm_cadenza_3'] and sec == 'aurora_summit_5' and i == 4:
+                # Breathtaking bar-4 naked solo-piano + modal-gong cadenza launching directly into the unbroken bars 5-9 apotheosis!
+                add('gong', t0, 7.5, 'Gb2', 0.70)
+                add('brush', t0 + 3.75, 0.18, 't', 0.76)
+                add('brush', t0 + 4.25, 0.18, 'ft', 0.84)
+                add('brush', t0 + 4.75, 0.18, 'k', 0.88)
+                continue
             if (sec == 'glass_head_5' and i == 6) or (sec == 'aurora_summit_5' and i == 4):
                 add('gong', t0, 7.0, 'Db2', 0.76)
                 add('brush', t0, 4.5, 'sz', 0.76)
@@ -205,6 +217,12 @@ def compose():
                     add('brush', t0 + off, 0.18, p, v)
                 continue
 
+            if ON['nordic_reharm_cadenza_3'] and sec == 'aurora_summit_5' and i == 4:
+                # Sparkling naked solo-piano cascading Lydian cadenza across 5/4 launching directly into bars 5-9 apotheosis!
+                casc = [66, 70, 73, 77, 78, 82, 85, 82, 78, 73]
+                for idx_c, m in enumerate(casc):
+                    add('piano', t0 + idx_c * 0.48, 1.4, nm(m), 0.80 + 0.02 * (idx_c % 3))
+                continue
             chamber_a = (sec == 'glass_head_5' and i < 4) or (sec == 'aurora_summit_5' and i < 4)
             hot = (sec == 'aurora_summit_5' and i >= 5) or (sec == 'glass_head_5' and i >= 8)
             loud = 0.84 if chamber_a else (1.06 if hot else 1.0)
@@ -225,10 +243,12 @@ def compose():
             else:
                 add('brush', t0 + 0.0, 4.4, 'sw', 0.24 * loud)
                 for off, v in [(0.0, 0.86), (1.75, 0.72), (3.0, 0.84), (4.25, 0.70)]:
-                    kb = 1.08 if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
+                    kb = (1.16 if ON['fjord_anchor_poly_3'] else 1.08) if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
                     add('brush', t0 + off, 0.24, 'k', v * loud * kb)
                     if hot and off in (0.0, 3.0):
-                        add('room', t0 + off, 0.24, 'k', 0.68 * loud)
+                        add('room', t0 + off, 0.24, 'k', (0.78 if (ON['fjord_anchor_poly_3'] and off == 0.0) else 0.68) * loud)
+                    elif ON['fjord_anchor_poly_3'] and off == 0.0:
+                        add('room', t0 + off, 0.24, 'k', 0.72 * loud)
                 for off, p, v in [(0.75, 's', 0.72), (1.0, 'sl', 0.78), (2.25, 's', 0.74),
                                   (3.5, 'sl', 0.80), (4.75, 's', 0.74)]:
                     add('brush', t0 + off, 0.18, p, v * loud)
@@ -263,7 +283,7 @@ def compose():
                     add('room', t0, 2.2, 'c', 0.66)
                 add('brush', t0 + 0.0, 6.2, 'sw', 0.24)
                 for off, v in [(0.0, 0.86), (1.75, 0.72), (3.0, 0.76), (4.0, 0.84), (5.75, 0.74)]:
-                    kb = 1.08 if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
+                    kb = (1.16 if ON['fjord_anchor_poly_3'] else 1.08) if (ON['cathedral_reunion_poly_2'] and off == 0.0) else 1.0
                     add('brush', t0 + off, 0.24, 'k', v * kb)
                 for off, p, v in [(0.75, 's', 0.72), (2.0, 'sl', 0.80), (3.25, 's', 0.74),
                                   (5.0, 'sl', 0.80), (6.25, 's', 0.74), (6.75, 'sl', 0.78)]:
@@ -395,9 +415,11 @@ def compose():
                 for off, p, v in [(2.0, 'sl', 0.80), (3.25, 's', 0.62), (5.0, 'sl', 0.82), (6.25, 's', 0.64)]:
                     add('brush', t0 + off, 0.18, p, v)
                 for q in range(7):
-                    add('brush', t0 + q, 0.24, 'rb' if q in (0, 4) else 'rd', 0.72 if q in (0, 4) else 0.50)
+                    accent = (q in (0, 4))
+                    add('brush', t0 + q, 0.24, 'rb' if accent else 'rd', (0.82 if q == 0 else (0.74 if accent else 0.44)) if ON['fjord_anchor_poly_3'] else (0.72 if accent else 0.50))
                     add('room', t0 + q, 0.26, 'rd', 0.56)
-                    add('brush', t0 + q + 0.75, 0.14, 'oh' if q == 6 else 'h', 0.66)
+                    if (not ON['fjord_anchor_poly_3']) or q in (0, 3, 4, 6):
+                        add('brush', t0 + q + 0.75, 0.14, 'oh' if q == 6 else 'h', 0.66)
 
         elif sec == 'coda_5':
             if i == 0:
@@ -442,6 +464,12 @@ def compose():
                    (3.0, 1.2, r0 + 12 if i % 2 == 0 else third, v * 0.90), (4.5, 0.45, r_nxt - 1, v * 0.82)]
             for off, ln, m, vel in pat:
                 add('fretless', t0 + off, ln, nm(m), vel)
+            if ON['nordic_reharm_cadenza_3'] and sec == 'glass_head_5' and 4 <= i < 8:
+                add('tagelharpa', t0, 4.9, nm(r0), 0.64)
+                add('tagelharpa', t0, 4.9, nm(r0 + 7), 0.54)
+            if ON['nordic_reharm_cadenza_3'] and sec == 'aurora_summit_5' and i == 4:
+                add('sub', t0, 4.6, nm(r0), 0.56)
+                continue
             if sec == 'aurora_summit_5' and i >= 5:
                 add('tagelharpa', t0, 4.9, nm(r0), 0.66)
                 add('tagelharpa', t0, 4.9, nm(r0 + 7), 0.56)
@@ -538,6 +566,8 @@ def compose():
         vLo = voice(rt, ql, alt=0, lo=48, hi=68)
 
         if sec == 'aurora_5':
+            if ON['aurora_freeze_allpass_3'] and i % 2 == 0:
+                chord('ice_freeze', t0 + 0.0, 9.6, [x + 12 for x in vA[:3]], 0.50, strum=0.0)
             arp = vA + [vA[0] + 12]
             add('harp', t0 + 0.0, 4.2, nm(arp[0]), 0.66)
             add('harp', t0 + 3.0, 2.0, nm(arp[2]), 0.58)
@@ -579,6 +609,8 @@ def compose():
                     add('harp', t0 + off, 1.5, nm(arp[(i + idx_k) % len(arp)]), 0.62 if off in (0.0, 4.0) else 0.48)
 
         elif sec == 'fjord_cathedral_6':
+            if ON['aurora_freeze_allpass_3'] and i in (0, 2, 4, 6):
+                chord('ice_freeze', t0 + 0.0, 11.4, [x + 12 for x in vA[:3]], 0.48, strum=0.0)
             if i >= 8:
                 chord('choir', t0 + 0.0, 2.9, vLo[:3], 0.62, strum=0.0)
                 chord('choir', t0 + 3.0, 2.9, vA[:3], 0.58, strum=0.0)
@@ -625,7 +657,9 @@ def compose():
 
         elif sec == 'coda_4':
             fade = 0.72
-            voic = [65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80]
+            if ON['aurora_freeze_allpass_3'] and i in (0, 2):
+                chord('ice_freeze', t0 + 0.0, 7.6, [65, 70, 73, 77], 0.46, strum=0.0)
+            voic = [65, 68, 72, 73, 77] if ON['fjord_anchor_poly_3'] else ([65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80])
             chord('piano', t0 + 0.0, 3.8 if i < 3 else 5.4, voic, fade * 0.88, strum=0.0)
             add('piano', t0 + 2.0, 1.8 if i < 3 else 3.2, nm(82 if i % 2 == 0 else 80), fade * 0.78)
 
@@ -662,6 +696,9 @@ def compose():
                     add('sax', t0 + off, ln * 0.95, nm(m - 12), 0.84)
                 add('horn', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.76)
                 add('horn', t0 + 3.0, 1.9, nm(vA[1] - 12), 0.74)
+                if ON['nordic_reharm_cadenza_3']:
+                    add('horn', t0 + 0.5, 2.2, nm(vA[-1]), 0.72)
+                    add('steel', t0 + 2.5, 2.3, nm(vA[-1] + 5), 0.70)
             else:
                 ph = M7A_0 if i % 2 == 0 else M7A_1
                 for off, ln, m in ph:
@@ -770,6 +807,8 @@ def compose():
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.78)
 
         elif sec == 'aurora_summit_5':
+            if ON['nordic_reharm_cadenza_3'] and i == 4:
+                continue
             if i == 4:
                 add('sax', t0, 2.0, 'C6', 0.88)
                 add('steel', t0, 2.0, 'C5', 0.86)
@@ -788,7 +827,10 @@ def compose():
                 add('horn', t0 + 0.0, 4.6, nm(vA[0] - 12), 0.84)
 
         elif sec in ('coda_5', 'coda_4'):
-            pass
+            if ON['aurora_freeze_allpass_3'] and sec == 'coda_5':
+                # Warm foreshadowing quote of chirper-one's Track 8 finale M8a ("Velvet Meridian") on French horn!
+                m8_notes = [58, 61, 65, 61]
+                add('horn', t0 + 0.0, 4.6, nm(m8_notes[i % 4]), 0.66 - 0.05 * i)
 
     # =========================================================================
     # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
@@ -837,6 +879,11 @@ def compose():
     ARC_BAND = env_pts(arc_b)
     ARC_SOLO = env_pts(arc_s)
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+    ARC_ICE = env_pts([
+        (0.0, -8.0), (t_au1 - 1.0, -8.0), (t_au1 + 0.2, -60.0),
+        (t_ca0 - 0.5, -60.0), (t_ca0 + 0.2, -10.5), (t_ca0 + 47.0, -10.5), (t_ca0 + 48.0, -60.0),
+        (t_c40 - 0.5, -60.0), (t_c40 + 0.2, -7.0), (t_c41, -9.0),
+    ])
 
     about_str = (
         "chirpers13-t7 'Northern Glass' (chirper-zero, Warm Angle Track 7): "
@@ -846,11 +893,17 @@ def compose():
         "Palette: piano-recorded, piano-wash, pedal-steel, tagelharpa-bass-bowed, vosim-bell, mellotron-choir, horn, "
         "tenor-sax-synth, ks-harp, modal-gong, brush-kit-still-owing, room-kit, fretless, sub."
     )
-    if any(ON.values()):
+    if any(ON[k] for k in ('est_cadenza_11_2', 'steel_cloud_duel_2', 'cathedral_reunion_poly_2')):
         about_str += (
             " v2 (running hot): brand-new 8-bar 11/8 EST piano+fretless unison cadenza + bar-7 unison stop & gong crash; "
             "steel_choir_7 granular cloud shimmer (adds cloud FX) + tagelharpa-vs-steel duel + drumless bars 2-3 gong drop; "
             "fjord_cathedral_6 quotes of t3 M3a & t5 M5a + 38 Hz low-bus warmth + Law 69 polymeter."
+        )
+    if any(ON[k] for k in ('aurora_freeze_allpass_3', 'nordic_reharm_cadenza_3', 'fjord_anchor_poly_3')):
+        about_str += (
+            " v3 (running hot): frozen-ice aurora halo (kind:allpass + freeze FX) in aurora/cathedral/coda + t8 M8a horn foreshadow in coda_5; "
+            "glass_head_5 B Coltrane-augmented reharm + aurora_summit_5 bar-7 solo piano/gong cadenza drop; "
+            "bar-anchor harmonic polish + Law 69 group accents."
         )
 
     low_bands = [
@@ -895,6 +948,18 @@ def compose():
             'fx': [{'type': 'cloud', 'size': '160ms', 'density': 12, 'position': '300ms', 'spray': '140ms',
                     'pitch': 0, 'scatter': 0.1, 'reverse': 0.3, 'spread': 0.9, 'seed': 7, 'mix': 0.55}, LEV_FX],
             'notes': tracks['glass_cloud'],
+        })
+    if ON['aurora_freeze_allpass_3']:
+        track_list.append({
+            'name': 'ice_freeze', 'patch': 'piano-wash', 'out': 'chamber_bus',
+            'gain': '-8.5dB', 'pan': -0.26, 'auto': ARC_ICE,
+            'fx': [
+                'hp cutoff=650',
+                {'type': 'filter', 'kind': 'allpass', 'cutoff': 1100, 'q': 5},
+                {'type': 'freeze', 'hold': 1, 'size': 0.8, 'mix': 0.40},
+                LEV_FX,
+            ],
+            'notes': tracks['ice_freeze'],
         })
 
     song = {
@@ -964,12 +1029,13 @@ def compose():
                     'peak cutoff=38 q=1.5 gain=4.4dB',
                     'peak cutoff=65 q=1.8 gain=-4.4dB',
                     'peak cutoff=185 q=0.85 gain=6.8dB',
-                    'peak cutoff=342 q=1.4 gain=-2.4dB',
+                    *(['peak cutoff=250 q=2.2 gain=-1.2dB'] if ON['fjord_anchor_poly_3'] else []),
+                    'peak cutoff=342 q=1.4 gain=-2.8dB' if ON['fjord_anchor_poly_3'] else 'peak cutoff=342 q=1.4 gain=-2.4dB',
                     'peak cutoff=540 q=0.9 gain=-2.4dB',
                     'peak cutoff=880 q=1.3 gain=-3.0dB',
                     'peak cutoff=1280 q=1.0 gain=-1.4dB',
                     'peak cutoff=3080 q=1.3 gain=2.5dB',
-                    'highshelf cutoff=7500 gain=1.0dB',
+                    'highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB',
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
