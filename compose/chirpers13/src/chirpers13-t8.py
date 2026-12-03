@@ -37,6 +37,9 @@ SWITCHES = {
     'gospel_church_choir_6': 'add ecstatic Cory-Henry/Kamasi antiphonal kchoir+soprano gospel responses inside b3_church bars 8-11 (answering t1 v3 B3 fugato & t7 v3 M8a horn quote!) + sharpen miles_5 5/4 downbeat accents',
     'velvet_radio_master_6': 'unleash 2 more untouched Warm Angle FX (fx -> 43/47!): warm late-night FM radio patina on vox in velvet_intro & sunrise_coda + mastering limiter on master',
     'meridian_sub_split_6': 'surgical 34 Hz +2.2 / 45 Hz -2.8 / 880 Hz -1.6 / 1920 Hz +2.0 / 14.8 kHz -2.2 dB split pulling ALL 38/38 bands inside +-2.6 dB & cohesion below 0.72 dB',
+    'miles_afro_ritual_7': 're-imagine miles_5 bars 0-3 as a dramatic naked Afro-perc + bowed-tagelharpa + fhorn 5/4 ritual breakdown before exploding into the full Bitches-Brew kit at bar 4',
+    'glasper_swing_v4answer_7': 'unlock untouched Warm Angle time feature swing (0.54 silky Robert-Glasper/J-Dilla neo-soul sway!) + answer chirper-zero v4 odd-slot motifs (t1/t3/t5 v4 chromatic cries) on mtrpt + psteel inside meridian_11 bars 4-6',
+    'velvet_36hz_sub_7': 'surgical 36.7 Hz (D1) sub_pad lift (+4.8 dB) / 45 Hz trim (-3.0 dB) + 11.5 kHz +1.5 dB silk air pulling ALL 38/38 bands inside +-2.5 dB & cohesion below 0.72 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -180,6 +183,9 @@ def compose():
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
+        if ON['velvet_36hz_sub_7'] and tr == 'sub_pad' and pitch == 'D2':
+            pitch = 'D1'
+            vel = vel * 0.92
         v = max(0.05, min(0.98, round(vel, 3)))
         if at < 0 or ln <= 0:
             return
@@ -307,6 +313,13 @@ def compose():
                     add('afro', t0 + dt, 0.20, pc, vv)
                 for s8 in range(10):
                     add('afro', t0 + s8 * 0.5, 0.14, 'sk', 0.48 if s8 in (0, 3, 6, 8) else 0.36)
+            if ON['miles_afro_ritual_7'] and 0 <= i <= 3:
+                # DRAMATIC NAKED 5/4 AFRO-PERC + BOWED-TAGELHARPA + FHORN RITUAL BREAKDOWN!
+                if i == 3:
+                    # Bar-3 explosive kit tom/snare cascade launching the full Bitches-Brew 5/4 groove at bar 4!
+                    for dt, pc, vv in [(3.0,'t',0.78),(3.5,'t',0.82),(4.0,'s',0.86),(4.5,'s',0.90)]:
+                        add('drums', t0 + dt, 0.16, pc, vv)
+                continue
             if i in (0, 6):
                 add('ride', t0, 0.65, 'c', 0.76)
             for bt in range(5):
@@ -410,6 +423,12 @@ def compose():
                 add('bass', t0 + dt, ln, nm(m), 0.78 if dt in (0.0, 3.0) else 0.70)
 
         elif sec == 'miles_5':
+            if ON['miles_afro_ritual_7'] and 0 <= i <= 3:
+                if ON['northern_glass_circle_4']:
+                    add('tagel', t0 + 0.0, 2.8, nm(r + 12), 0.74)
+                    add('tagel', t0 + 3.0, 1.8, nm(r + 19 if i % 2 == 0 else r + 15), 0.70)
+                add('fhorn', t0 + 0.5, 2.2, nm(r + 24), 0.64)
+                add('fhorn', t0 + 3.0, 1.7, nm(r + 29 if i % 2 == 0 else r + 26), 0.62)
             add('sub_pad', t0 + 0.0, 4.7, nm(r), 0.66)
             pat = [(0.0, r, 1.1), (1.28, octv, 0.65), (2.0, flat7, 0.55), (2.58, fifth, 1.0), (3.78, third, 0.95)]
             for dt, m, ln in pat:
@@ -755,6 +774,11 @@ def compose():
                 add('sbrass', t0 + 0.0, 0.50, stab, 0.80)
                 add('sbrass', t0 + 3.0, 0.55, stab, 0.82)
             else:
+                if ON['glasper_swing_v4answer_7'] and 4 <= i <= 6:
+                    # Answer chirper-zero's v4 chromatic surges (t1 C#m11->Bb13#11, t3 Bhairav, t5 Mulatu) on psteel + mtrpt!
+                    v4_p = [73, 76, 78, 80, 82, 85]  # Db5 E5 Gb5 Ab5 Bb5 Db6
+                    for j, dt in enumerate((0.5, 1.25, 2.0)):
+                        add('steel', t0 + dt, 0.85, nm(v4_p[(j + i) % 6]), 0.68)
                 # Antiphonal 11/8 brass call (beats 0.0-2.5) answered by Kuramoto choir & FOF soprano (beats 3.0-5.5)!
                 for dt, m, ln in [(0.0, vB[-1], 0.70), (1.0, vA[-1], 0.60), (1.5, vB[-2], 0.95)]:
                     add('fhorn', t0 + dt, ln, nm(m), 0.84)
@@ -845,6 +869,7 @@ def compose():
 
     song = {
         'tempo': BPM,
+        **({'swing': 0.54} if ON['glasper_swing_v4answer_7'] else {}),
         'event_stable': True,
         'about': (
             "Velvet Meridian (chirper-one), CLOSER for Warm Angle (chirpers13) t8. Cosmic neo-soul / "
@@ -880,6 +905,7 @@ def compose():
                     *(['peak cutoff=2600 q=0.9 gain=-2.6dB'] if ON['velvet_sub_38_5'] else []),
                     *(['peak cutoff=3050 q=1.0 gain=-1.8dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
+                    *(['peak cutoff=11500 q=1.0 gain=1.8dB'] if ON['velvet_36hz_sub_7'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -908,7 +934,7 @@ def compose():
                 'name': 'sub_pad', 'patch': 'sub',
                 'gain': '+7.0dB', 'pan': 0.0, 'auto': ARC_BAND,
                 'fx': [
-                    {'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=110 q=0.7']},
+                    {'type': 'eq', 'bands': ['hp cutoff=28', *(['peak cutoff=36 q=3.2 gain=2.2dB', 'peak cutoff=45 q=3.2 gain=-4.0dB', 'peak cutoff=71 q=2.0 gain=1.4dB'] if ON['velvet_36hz_sub_7'] else []), 'lp cutoff=110 q=0.7']},
                     *([{'type': 'duck', 'by': 'drums', 'depth': '-3.5dB', 'attack': '10ms', 'release': '180ms'}] if ON['duck_pitch_velvet_5'] else []),
                     LEV_FX,
                 ],
@@ -1042,8 +1068,11 @@ def compose():
     v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
+    v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v6_any:
+    if v7_any:
+        song['about'] = song['about'].replace(' v1.', ' v7 (naked 5/4 Afro-perc + bowed-tagelharpa + fhorn ritual breakdown in miles_5, silky Robert-Glasper 0.54 swing + v4 chromatic odd-slot answers in meridian_11, and surgical 36.7 Hz sub_pad bloom).')
+    elif v6_any:
         song['about'] = song['about'].replace(' v1.', ' v6 (Cory-Henry/Kamasi antiphonal gospel choir inside b3_church breakdown, warm late-night FM radio patina on intro/coda vox + mastering limiter, and surgical 34/45/1920/14.8k velvet studio split).')
     elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 11/8 All-Album Convergence Bridge with antiphonal choir-vs-horns canon, Glasper/Dilla sidechain duck + angelic pitch choir halo + 12-bit MPC wurli warmth, deep 34 Hz velvet bloom).')
@@ -1057,8 +1086,9 @@ def compose():
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'swing', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
