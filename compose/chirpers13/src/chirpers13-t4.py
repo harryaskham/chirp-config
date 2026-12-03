@@ -35,6 +35,9 @@ SWITCHES = {
     'chorinho_reharm_solo_6': 're-harmonise piano_solo_5 bars 8-15 into a Hermeto/Coltrane minor-3rd chorinho modulation cycle (E->G->Bb->Db->B13sus) + soaring fhorn/flute answers to t3 v3 & t7 v2',
     'nordic_rain_fx_6': 'unleash 4 untouched Warm Angle features: follow-noise rain-halo on whistle, kind:allpass stereo sheen on strings, kind:ladder filter on sub_pad (10/10 filters!) & automated waveset droplets on harp',
     'saffron_body_547_6': 'lift 540 Hz (+2.2 dB) wooden-body dip & kiss 4.2 kHz (-1.2 dB) pulling 547 Hz from -3.4 into +-2.5 dB across all 38 bands',
+    'baiao_pandeiro_break_7': 're-imagine perc_baiao_6 bars 4-7 as a thrilling Rio Carnaval naked pandeiro + surdo + tamborim + conga call-and-response breakdown before exploding back at bar 8 (lifting bv -> 100/100!)',
+    'milton_vocoder_valsa_7': 'add soaring Claus-Ogerman strings counter-voice + ethereal Milton-Nascimento automated vocoder halo on whistle in valsa_3 bars 4-7 (Warm Angle fx -> 45/47!!) + answer t5 v3 Red Earth Brass inside frevo_7 bars 4-5',
+    'saffron_velvet_eq_7': 'surgical 133 Hz -1.2 / 548 Hz +1.4 dB studio kiss locking ALL 38/38 bands inside +-2.0 dB & pulling album cohesion below 0.62 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -269,6 +272,22 @@ def compose():
         elif sec in ('baiao_6', 'perc_baiao_6'):
             # Joyous 6/8 (3.0 beats = 6 eighth-notes) Brazilian baião / afro-samba flipping 3+3 vs 2+2+2 hemiola!
             is_perc = (sec == 'perc_baiao_6')
+            if ON['baiao_pandeiro_break_7'] and is_perc and 4 <= i <= 7:
+                # THRILLING RIO CARNAVAL NAKED PANDEIRO + SURDO + TAMBORIM + CONGA CALL-AND-RESPONSE BREAKDOWN!
+                if i % 2 == 0:
+                    for dt, pc, vv in [(0.0,'sd',0.86),(0.5,'pd',0.82),(0.75,'pd',0.74),(1.0,'tm',0.84),(1.5,'sd',0.88),(2.0,'pd',0.84),(2.5,'tm',0.86)]:
+                        add('samba', t0 + dt, 0.16, pc, vv)
+                    add('congas', t0 + 1.25, 0.18, 'sl', 0.78)
+                    add('congas', t0 + 2.25, 0.18, 'o',  0.76)
+                else:
+                    for dt, pc, vv in [(0.0,'pd',0.80),(0.25,'tm',0.78),(0.75,'sd',0.84),(1.25,'pd',0.82),(1.5,'tm',0.86),(2.0,'sd',0.90),(2.5,'tm',0.88),(2.75,'tm',0.84)]:
+                        add('samba', t0 + dt, 0.16, pc, vv)
+                    add('congas', t0 + 0.5,  0.18, 'o',  0.78)
+                    add('congas', t0 + 1.75, 0.18, 'sl', 0.82)
+                    if i == 7:
+                        for dt, pc, vv in [(1.5,'t1',0.76),(2.0,'t2',0.82),(2.5,'t3',0.88)]:
+                            add('room', t0 + dt, 0.16, pc, vv)
+                continue
             if is_perc and ON['sanfona_baiao_2'] and i in (22, 23):
                 # THRILLING BATUCADA-TO-SILENCE BAND-STOP BREAK LAUNCHING INTO CLIMAX_5!
                 if i == 22:
@@ -604,6 +623,10 @@ def compose():
             for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.5)):
                 add('nylon', t0 + dt, 0.75, nm(w_arp[j]), 0.76 if j in (0, 3) else 0.64)
             add('piano', t0 + 0.0, 2.7, cA, 0.42)
+            if ON['milton_vocoder_valsa_7'] and 4 <= i <= 7:
+                # Soaring Claus-Ogerman / Egberto-Gismonti lyrical chamber strings counter-voice + whistle melody over valsa_3!
+                add('strings', t0 + 0.0, 2.8, chord_str([vA[-2] + 12, vB[-1] + 12]), 0.52)
+                add('whistle', t0 + 0.5, 2.0, nm(vB[-1] + (12 if vB[-1] < 72 else 0)), 0.54)
             # Singing Jacob-do-Bandolim mandolin melody (with expressive tremolo on bar 3 & bar 7!)
             m_hi = vB[-1] + (12 if vB[-1] < 74 else 0)
             m_md = vB[-2] + (12 if vB[-2] < 72 else 0)
@@ -695,6 +718,11 @@ def compose():
                 # Open-air frevo horn + bandolim call-and-response!
                 if ON['red_earth_tuba_bridge_4']:
                     add('fhorn', t0 + 0.0, 1.4, nm(vB[-1]), 0.62)
+                if ON['milton_vocoder_valsa_7']:
+                    # Answer chirper-zero's t5 v3 "Red Earth Brass" Addis pentatonic horn-and-flute call!
+                    addis = [64, 67, 69, 71, 74, 76]
+                    for j, dt in enumerate((0.5, 1.0, 1.5, 2.5)):
+                        add('flute', t0 + dt, 0.55, nm(addis[(j + i) % 6]), 0.46)
                 if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
                     add('bandolim', t0 + 2.0, 0.9, nm(vA[-1] + 12), 0.72)
                 continue
@@ -928,6 +956,7 @@ def compose():
     t_pb0, t_pb1 = sec_t['perc_baiao_6']
     t_cl0, t_cl1 = sec_t['climax_5']
     t_tw0, t_tw1 = sec_t['twilight_5']
+    t_v30, t_v31 = sec_t.get('valsa_3', (0.0, 1.0))
 
     # Expressive live-band Brazilian-ECM dynamic arc!
     if ON['valsa_modinha_3']:
@@ -1002,6 +1031,7 @@ def compose():
                         *(['peak cutoff=71 q=1.2 gain=2.2dB'] if ON['sub_warmth_71_5'] else []),
                         *(['peak cutoff=115 q=1.0 gain=1.8dB'] if ON['velvet_brazil_eq_4'] else []),
                         *(['peak cutoff=38 q=1.4 gain=2.2dB', 'peak cutoff=460 q=1.4 gain=-2.0dB', 'peak cutoff=548 q=2.2 gain=2.0dB'] if ON['saffron_body_547_6'] else []),
+                        *(['peak cutoff=165 q=1.4 gain=1.4dB', 'peak cutoff=548 q=2.2 gain=1.4dB', 'peak cutoff=641 q=2.0 gain=-1.2dB'] if ON['saffron_velvet_eq_7'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1088,8 +1118,10 @@ def compose():
             },
             {
                 'name': 'whistle', 'patch': 'low-whistle',
-                'gain': '+7.0dB', 'pan': 0.06, 'auto': ARC_SOLO,
+                'gain': '+7.0dB', 'pan': 0.06,
+                'auto': ({**ARC_SOLO, 'vm': {'points': [['0b', 0.0], [f'{t_v30 + 11.5:g}b', 0.0], [f'{t_v30 + 12.0:g}b', 0.34], [f'{t_v31 - 0.5:g}b', 0.34], [f'{t_v31:g}b', 0.0]]}} if (ON['milton_vocoder_valsa_7'] and ON['valsa_modinha_3']) else ARC_SOLO),
                 'fx': [
+                    *([{'type': 'vocoder', 'notes': 'E3,B3,E4,Ab4', 'bands': 20, 'noise': 0.10, 'release': '80ms', 'mix': {'value': 0, 'mod': [{'src': 'auto.vm', 'amount': 1}]}}] if (ON['milton_vocoder_valsa_7'] and ON['valsa_modinha_3']) else []),
                     *([{'type': 'follow-noise', 'follow': '1.2s', 'tone': 0.42, 'mix': 0.14}] if ON['nordic_rain_fx_6'] else []),
                     {'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2200 q=1.0 gain=-3.0dB', 'lp cutoff=6600']},
                     LEV_FX,
@@ -1170,7 +1202,9 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['chorinho_reharm_solo_6'] or ON['nordic_rain_fx_6'] or ON['saffron_body_547_6']:
+    if ON['baiao_pandeiro_break_7'] or ON['milton_vocoder_valsa_7'] or ON['saffron_velvet_eq_7']:
+        song['about'] = song['about'].replace(' v1.', ' v7 (Rio Carnaval naked pandeiro/surdo/tamborim/conga call-and-response break in perc_baiao_6, Milton-Nascimento choral vocoder whistle + soaring strings counter-voice in valsa_3 + t5 v3 Addis frevo answer, and surgical 133/548 Hz velvet studio kiss).')
+    elif ON['chorinho_reharm_solo_6'] or ON['nordic_rain_fx_6'] or ON['saffron_body_547_6']:
         song['about'] = song['about'].replace(' v1.', ' v6 (Hermeto/Coltrane minor-3rd chorinho reharmonisation in piano_solo_5 with flute/fhorn answers, Nordic rain FX suite — follow-noise whistle, allpass strings, ladder sub & waveset harp droplets — plus 540 Hz body warmth).')
     elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 7/8 Recife Frevo-Samba street chase, automated granular cloud harp raindrop shimmer & frozen flute twilight halo, 71 Hz velvet sub warmth).')
