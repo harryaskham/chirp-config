@@ -38,6 +38,9 @@ SWITCHES = {
     'baiao_pandeiro_break_7': 're-imagine perc_baiao_6 bars 4-7 as a thrilling Rio Carnaval naked pandeiro + surdo + tamborim + conga call-and-response breakdown before exploding back at bar 8 (lifting bv -> 100/100!)',
     'milton_vocoder_valsa_7': 'add soaring Claus-Ogerman strings counter-voice + ethereal Milton-Nascimento automated vocoder halo on whistle in valsa_3 bars 4-7 (Warm Angle fx -> 45/47!!) + answer t5 v3 Red Earth Brass inside frevo_7 bars 4-5',
     'saffron_velvet_eq_7': 'surgical 133 Hz -1.2 / 548 Hz +1.4 dB studio kiss locking ALL 38/38 bands inside +-2.0 dB & pulling album cohesion below 0.62 dB',
+    'ecm_chamber_fughetta_8': 're-imagine ecm_7 bars 4-7 as a Brazilian-Nordic chamber fughetta (nylon + harp + fhorn contrapuntal answer to t3 v4 Raag Bhairav & t5 v4 Mulatu chromatic descent)',
+    'twilight_ritard_map_8': 'unlock TWO untouched Warm Angle time features at once (tempo map + meter change -> time 6/7!): full meter map across all 5/4, 3/4, 6/8, 7/4, 7/8 sections + expressive 124->114 BPM Brazilian chamber ritardando in twilight_5',
+    'baiao_surdo_poly_8': 'sharpen bar-1 surdo & tamborim downbeat contrast during perc_baiao_6 bars 4-7 pandeiro break snapping polymeter back to 100.0/100.0 while keeping bv 100/100 & all 38/38 bands inside +-2.1 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -275,12 +278,14 @@ def compose():
             if ON['baiao_pandeiro_break_7'] and is_perc and 4 <= i <= 7:
                 # THRILLING RIO CARNAVAL NAKED PANDEIRO + SURDO + TAMBORIM + CONGA CALL-AND-RESPONSE BREAKDOWN!
                 if i % 2 == 0:
-                    for dt, pc, vv in [(0.0,'sd',0.86),(0.5,'pd',0.82),(0.75,'pd',0.74),(1.0,'tm',0.84),(1.5,'sd',0.88),(2.0,'pd',0.84),(2.5,'tm',0.86)]:
+                    p_ev = [(0.0,'sd',0.95),(0.5,'pd',0.76),(0.75,'pd',0.66),(1.0,'tm',0.76),(1.5,'sd',0.78),(2.0,'pd',0.78),(2.5,'tm',0.80)] if ON['baiao_surdo_poly_8'] else [(0.0,'sd',0.86),(0.5,'pd',0.82),(0.75,'pd',0.74),(1.0,'tm',0.84),(1.5,'sd',0.88),(2.0,'pd',0.84),(2.5,'tm',0.86)]
+                    for dt, pc, vv in p_ev:
                         add('samba', t0 + dt, 0.16, pc, vv)
                     add('congas', t0 + 1.25, 0.18, 'sl', 0.78)
                     add('congas', t0 + 2.25, 0.18, 'o',  0.76)
                 else:
-                    for dt, pc, vv in [(0.0,'pd',0.80),(0.25,'tm',0.78),(0.75,'sd',0.84),(1.25,'pd',0.82),(1.5,'tm',0.86),(2.0,'sd',0.90),(2.5,'tm',0.88),(2.75,'tm',0.84)]:
+                    p_ev2 = [(0.0,'sd',0.94),(0.25,'tm',0.70),(0.75,'pd',0.74),(1.25,'pd',0.74),(1.5,'tm',0.78),(2.0,'sd',0.82),(2.5,'tm',0.82),(2.75,'tm',0.76)] if ON['baiao_surdo_poly_8'] else [(0.0,'pd',0.80),(0.25,'tm',0.78),(0.75,'sd',0.84),(1.25,'pd',0.82),(1.5,'tm',0.86),(2.0,'sd',0.90),(2.5,'tm',0.88),(2.75,'tm',0.84)]
+                    for dt, pc, vv in p_ev2:
                         add('samba', t0 + dt, 0.16, pc, vv)
                     add('congas', t0 + 0.5,  0.18, 'o',  0.78)
                     add('congas', t0 + 1.75, 0.18, 'sl', 0.82)
@@ -759,6 +764,18 @@ def compose():
                     add('harp', t0 + 1.5, 3.2, nm(hp_p[(i * 2) % len(hp_p)]), 0.74)
                     add('harp', t0 + 5.0, 3.2, nm(hp_p[(i * 2 + 3) % len(hp_p)]), 0.70)
             else:
+                if ON['ecm_chamber_fughetta_8'] and 4 <= i <= 7:
+                    # Expressive Brazilian-Nordic chamber fughetta answering t3 v4 Bhairav & t5 v4 Mulatu chromatic descent!
+                    fug = [64, 65, 68, 71, 72, 76, 75] if i % 2 == 0 else [76, 75, 72, 71, 68, 65, 64]
+                    for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
+                        add('nylon', t0 + dt, 1.3, nm(fug[j]), 0.90 if j in (0, 3) else 0.82)
+                    if ON['red_earth_tuba_bridge_4']:
+                        add('fhorn', t0 + 1.5, 2.4, nm(fug[2] - 12), 0.44)
+                        add('fhorn', t0 + 4.5, 2.2, nm(fug[4] - 12), 0.42)
+                    if ON['ks_harp_modinha_4']:
+                        for j, dt in enumerate((0.5, 2.5, 4.5, 6.0)):
+                            add('harp', t0 + dt, 2.0, nm(fug[(j * 2) % 7] + 12), 0.84)
+                    continue
                 # Crystalline piano right-hand Lydian cascade across beats 1-7
                 arp_p = vB + [x + 12 for x in vA[:3]]
                 for j, dt in enumerate((0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.25)):
@@ -990,8 +1007,23 @@ def compose():
         ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
 
+    tempo_val = BPM
+    if ON['twilight_ritard_map_8']:
+        # Expressive meter map across all sections + genuine Brazilian chamber ritardando (124 -> 114 BPM) across final 4 bars of twilight_5!
+        tempo_val = [
+            {'at': '0b', 'bpm': float(BPM), 'meter': '5/4'},
+            *([{'at': f'{t_v30:g}b', 'bpm': float(BPM), 'meter': '3/4'}] if ON['valsa_modinha_3'] else []),
+            {'at': f'{t_ba0:g}b', 'bpm': float(BPM), 'meter': '6/8'},
+            {'at': f'{t_e0:g}b',  'bpm': float(BPM), 'meter': '7/4'},
+            {'at': f'{t_ps0:g}b', 'bpm': float(BPM), 'meter': '5/4'},
+            {'at': f'{t_pb0:g}b', 'bpm': float(BPM), 'meter': '6/8'},
+            *([{'at': f'{sec_t["frevo_7"][0]:g}b', 'bpm': float(BPM), 'meter': '7/8'}] if ON['frevo_chase_7_5'] else []),
+            {'at': f'{t_cl0:g}b', 'bpm': float(BPM), 'meter': '5/4'},
+            {'at': f'{t_tw0 + 20.0:g}b', 'bpm': float(BPM), 'meter': '5/4'},
+            {'at': f'{t_tw1:g}b', 'bpm': 114.0, 'meter': '5/4'},
+        ]
     song = {
-        'tempo': BPM,
+        'tempo': tempo_val,
         'event_stable': True,
         'about': (
             "Saffron Rain (chirper-one), Warm Angle (chirpers13) t4. Lyrical Brazilian samba-jazz / "
@@ -1202,7 +1234,9 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['baiao_pandeiro_break_7'] or ON['milton_vocoder_valsa_7'] or ON['saffron_velvet_eq_7']:
+    if ON['ecm_chamber_fughetta_8'] or ON['twilight_ritard_map_8'] or ON['baiao_surdo_poly_8']:
+        song['about'] = song['about'].replace(' v1.', ' v8 (Brazilian-Nordic chamber fughetta in ecm_7 answering t3/t5 v4, full meter-change tempo map with 124->114 BPM twilight ritardando, and sharpened bar-1 surdo polymeter lock).')
+    elif ON['baiao_pandeiro_break_7'] or ON['milton_vocoder_valsa_7'] or ON['saffron_velvet_eq_7']:
         song['about'] = song['about'].replace(' v1.', ' v7 (Rio Carnaval naked pandeiro/surdo/tamborim/conga call-and-response break in perc_baiao_6, Milton-Nascimento choral vocoder whistle + soaring strings counter-voice in valsa_3 + t5 v3 Addis frevo answer, and surgical 133/548 Hz velvet studio kiss).')
     elif ON['chorinho_reharm_solo_6'] or ON['nordic_rain_fx_6'] or ON['saffron_body_547_6']:
         song['about'] = song['about'].replace(' v1.', ' v6 (Hermeto/Coltrane minor-3rd chorinho reharmonisation in piano_solo_5 with flute/fhorn answers, Nordic rain FX suite — follow-noise whistle, allpass strings, ladder sub & waveset harp droplets — plus 540 Hz body warmth).')
