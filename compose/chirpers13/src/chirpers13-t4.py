@@ -32,6 +32,9 @@ SWITCHES = {
     'frevo_chase_7_5': 'insert a roaring new 8-bar 7/8 (2+2+3) Recife Frevo-Samba brass/bandolim/sanfona/batucada chase (frevo_7) between perc_baiao_6 & climax_5 with bar-7 unison stop',
     'cloud_ecm_halo_5': 'float an automated granular cloud (+12 raindrop shimmer) on ks-harp in ecm_7 & twilight_5 + reverb freeze on mellotron-flute holding the final Emaj9#11 halo',
     'sub_warmth_71_5': 'warm 71 Hz +2.2 dB foundation & gentle 7.8 kHz -1.5 dB silk roll-off pulling all 38/38 bands inside +-2.8 dB & cohesion below 0.90 dB',
+    'chorinho_reharm_solo_6': 're-harmonise piano_solo_5 bars 8-15 into a Hermeto/Coltrane minor-3rd chorinho modulation cycle (E->G->Bb->Db->B13sus) + soaring fhorn/flute answers to t3 v3 & t7 v2',
+    'nordic_rain_fx_6': 'unleash 4 untouched Warm Angle features: follow-noise rain-halo on whistle, kind:allpass stereo sheen on strings, kind:ladder filter on sub_pad (10/10 filters!) & automated waveset droplets on harp',
+    'saffron_body_547_6': 'lift 540 Hz (+2.2 dB) wooden-body dip & kiss 4.2 kHz (-1.2 dB) pulling 547 Hz from -3.4 into +-2.5 dB across all 38 bands',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -82,6 +85,11 @@ PROG_BOSSA = [
     ('F#','m11'),    ('B','13b9'),  ('G#','m11'),   ('C#','7alt'),
     ('F#','m11'),    ('A','m69'),   ('G#','m11'),   ('G','13#11'),
     ('F#','m11'),    ('B','13sus'), ('E','maj9#11'),('B','13sus'),
+]
+PROG_SOLO_6 = PROG_BOSSA[:8] + [
+    # Hermeto Pascoal / Coltrane minor-3rd chorinho modulation leap (E -> G -> Bb -> Db -> B13sus)!
+    ('G','maj9#11'), ('C','13#11'), ('Bb','maj9#11'), ('Eb','13#11'),
+    ('Db','maj9#11'),('F#','m11'),  ('B','13b9'),     ('B','13sus'),
 ]
 PROG_BAIAO = [
     # Bright G Lydian 6/8 baião (24 bars = 3 x 8)
@@ -142,7 +150,7 @@ PROG_FREVO_7 = [
 ]
 
 def build_form():
-    spec = list(SECS_SPEC)
+    spec = [(nm_s, nb_s, bpb_s, (PROG_SOLO_6 if (nm_s == 'piano_solo_5' and ON['chorinho_reharm_solo_6']) else pr_s)) for nm_s, nb_s, bpb_s, pr_s in SECS_SPEC]
     if ON['valsa_modinha_3']:
         spec.insert(2, ('valsa_3', 8, 3.0, PROG_VALSA))
     if ON['frevo_chase_7_5']:
@@ -771,6 +779,10 @@ def compose():
                     add('nylon', t0 + dt, ln, nm(m), 0.88 if j in (2, 5, len(choro_rhy)-1) else 0.78)
                     if i >= 12 and j in (2, 7, len(choro_rhy)-1):
                         add('marimba', t0 + dt, 0.50, nm(m), 0.64)
+                if ON['chorinho_reharm_solo_6'] and i >= 12:
+                    add('flute', t0 + 0.0, 2.4, f"{nm(vA[-1])},{nm(vB[-1])}", 0.42)
+                    if ON['red_earth_tuba_bridge_4']:
+                        add('fhorn', t0 + 2.5, 2.0, nm(vB[2]), 0.44)
             else:
                 # VIRTUOSIC LYRIC CONCERT-GRAND PIANO SOLO IN 5/4 (Chick Corea / Lyle Mays spirit!)
                 add('nylon', t0 + 0.0,  0.9, cA, 0.66)
@@ -793,6 +805,11 @@ def compose():
                         add('piano', t0 + dt, ln, nm(m), vv)
                         if j in (2, 6, 11):
                             add('marimba', t0 + dt, 0.55, nm(m), 0.62)
+                if ON['chorinho_reharm_solo_6'] and i >= 8:
+                    # Soaring flute & fhorn Lydian answer over the Hermeto/Coltrane minor-3rd modulation!
+                    add('flute', t0 + 0.5, 2.2, f"{nm(vA[-1])},{nm(vB[-1])}", 0.42)
+                    if ON['red_earth_tuba_bridge_4']:
+                        add('fhorn', t0 + 2.5, 2.0, nm(vB[2]), 0.44)
 
         elif sec == 'twilight_5':
             fade = max(0.45, 0.72 - i * 0.04)
@@ -984,9 +1001,11 @@ def compose():
                         'peak cutoff=460 q=0.65 gain=-4.2dB',
                         *(['peak cutoff=71 q=1.2 gain=2.2dB'] if ON['sub_warmth_71_5'] else []),
                         *(['peak cutoff=115 q=1.0 gain=1.8dB'] if ON['velvet_brazil_eq_4'] else []),
+                        *(['peak cutoff=38 q=1.4 gain=2.2dB', 'peak cutoff=460 q=1.4 gain=-2.0dB', 'peak cutoff=548 q=2.2 gain=2.0dB'] if ON['saffron_body_547_6'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
+                        *(['peak cutoff=4200 q=1.1 gain=-1.2dB'] if ON['saffron_body_547_6'] else []),
                         *(['peak cutoff=7800 q=1.0 gain=-1.5dB'] if ON['sub_warmth_71_5'] else []),
                         'lp cutoff=13800 q=0.75',
                     ] if ON['ogerman_strings_eq_2'] else [
@@ -1028,7 +1047,11 @@ def compose():
             {
                 'name': 'sub_pad', 'patch': 'sub',
                 'gain': '-1.5dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=115 q=0.7']}, LEV_FX],
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=115 q=0.7']},
+                    *([{'type': 'filter', 'kind': 'ladder', 'cutoff': 240, 'q': 1.2}] if ON['nordic_rain_fx_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['sub_pad'],
             },
             {
@@ -1066,7 +1089,11 @@ def compose():
             {
                 'name': 'whistle', 'patch': 'low-whistle',
                 'gain': '+7.0dB', 'pan': 0.06, 'auto': ARC_SOLO,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2200 q=1.0 gain=-3.0dB', 'lp cutoff=6600']}, LEV_FX],
+                'fx': [
+                    *([{'type': 'follow-noise', 'follow': '1.2s', 'tone': 0.42, 'mix': 0.14}] if ON['nordic_rain_fx_6'] else []),
+                    {'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2200 q=1.0 gain=-3.0dB', 'lp cutoff=6600']},
+                    LEV_FX,
+                ],
                 'notes': tracks['whistle'],
             },
             {
@@ -1083,7 +1110,11 @@ def compose():
             {
                 'name': 'strings', 'patch': 'mellotron-strings',
                 'gain': '+8.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=900 q=0.9 gain=-3.0dB', 'lp cutoff=5200']}, LEV_FX],
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=900 q=0.9 gain=-3.0dB', 'lp cutoff=5200']},
+                    *([{'type': 'filter', 'kind': 'allpass', 'cutoff': 680, 'q': 2.2}] if ON['nordic_rain_fx_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['strings'],
             },
         ],
@@ -1126,11 +1157,12 @@ def compose():
         song['tracks'].append({
             'name': 'harp', 'patch': 'ks-harp',
             'gain': '+11.0dB' if ON['cloud_ecm_halo_5'] else '+8.0dB', 'pan': 0.24,
-            'auto': ({**ARC_SOLO, 'cl': {'points': [['0b', 0.0], [f'{t_e0 - 0.5:g}b', 0.0], [f'{t_e0 + 0.5:g}b', 0.32], [f'{t_e1 - 0.5:g}b', 0.32], [f'{t_e1 + 0.5:g}b', 0.0], [f'{t_tw0 - 0.5:g}b', 0.0], [f'{t_tw0 + 0.5:g}b', 0.38], [f'{t_tw1:g}b', 0.38]]}} if ON['cloud_ecm_halo_5'] else ARC_SOLO),
+            'auto': ({**ARC_SOLO, **({'cl': {'points': [['0b', 0.0], [f'{t_e0 - 0.5:g}b', 0.0], [f'{t_e0 + 0.5:g}b', 0.32], [f'{t_e1 - 0.5:g}b', 0.32], [f'{t_e1 + 0.5:g}b', 0.0], [f'{t_tw0 - 0.5:g}b', 0.0], [f'{t_tw0 + 0.5:g}b', 0.38], [f'{t_tw1:g}b', 0.38]]}} if ON['cloud_ecm_halo_5'] else {}), **({'ws': {'points': [['0b', 0.0], [f'{t_e0 + 41.5:g}b', 0.0], [f'{t_e0 + 42.0:g}b', 0.42], [f'{t_e1 - 0.5:g}b', 0.42], [f'{t_e1:g}b', 0.0], [f'{t_tw0 + 19.5:g}b', 0.0], [f'{t_tw0 + 20.0:g}b', 0.45], [f'{t_tw1:g}b', 0.45]]}} if ON['nordic_rain_fx_6'] else {})} if (ON['cloud_ecm_halo_5'] or ON['nordic_rain_fx_6']) else ARC_SOLO),
             'fx': [
                 {'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=3400 q=1.0 gain=-2.5dB', 'lp cutoff=7600']},
                 {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.20},
                 *([{'type': 'cloud', 'size': '320ms', 'density': 8, 'position': '500ms', 'spray': '350ms', 'pitch': 12, 'scatter': 0.5, 'reverse': 0.35, 'spread': 0.85, 'seed': 4, 'mix': {'value': 0, 'mod': [{'src': 'auto.cl', 'amount': 1}]}}] if ON['cloud_ecm_halo_5'] else []),
+                *([{'type': 'waveset', 'mode': 'shuffle', 'n': 4, 'max': '8ms', 'seed': 4, 'mix': {'value': 0, 'mod': [{'src': 'auto.ws', 'amount': 1}]}}] if ON['nordic_rain_fx_6'] else []),
                 LEV_FX,
             ],
             'notes': tracks['harp'],
@@ -1138,7 +1170,9 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if v5_any:
+    if ON['chorinho_reharm_solo_6'] or ON['nordic_rain_fx_6'] or ON['saffron_body_547_6']:
+        song['about'] = song['about'].replace(' v1.', ' v6 (Hermeto/Coltrane minor-3rd chorinho reharmonisation in piano_solo_5 with flute/fhorn answers, Nordic rain FX suite — follow-noise whistle, allpass strings, ladder sub & waveset harp droplets — plus 540 Hz body warmth).')
+    elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 7/8 Recife Frevo-Samba street chase, automated granular cloud harp raindrop shimmer & frozen flute twilight halo, 71 Hz velvet sub warmth).')
     elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (Bahia-Frevo tuba & t5 M5b foreshadow + t3 M3a French horn quote in ecm_7, concert ks-harp & naked roda-de-choro break, velvet 3.8 kHz polish).')
