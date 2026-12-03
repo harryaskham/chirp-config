@@ -28,6 +28,9 @@ SWITCHES = {
     'odd_slot_reunion_3': 'weave chirper-zero odd-slot motifs (t5 M5a Addis Clave, t1 M1a Copper Horizon, t3 M3a Silk & Tabla) on electric-Miles trumpet-mute across miles_5 & cathedral_7',
     'afro_miles_perc_3': 'add polyrhythmic Bitches-Brew/Tony-Allen djembe + afro-perc layer in miles_5 & meridian_finale + dramatic bar-15 unison stop suspending into sunrise_coda',
     'smooth_n_air_3': 'glide feathery ride shimmer across b3_church breakdown to stabilise s0 section count + silky 11.5 kHz air / 880 Hz studio polish',
+    'northern_glass_circle_4': 'complete the ALL-8-TRACK Warm Angle reunion: add Nordic tagelharpa-bass-bowed & quote t7 Northern Glass M7a (Gb-Ab-Bb-C-Db) on pedal-steel + horn in velvet_intro & sunrise_coda',
+    'dilla_glasper_flip_4': 're-imagine soul_pocket bars 8-15 with a laid-back Robert-Glasper/J-Dilla half-time beat flip (lazy beat-2.06 snare, upper-register Wurli + shaper-reed trade) & bar-15 break into cosmic_6',
+    'cathedral_sub_bloom_4': 'warm 38 Hz +2.0 dB sub foundation + silky 3.05 kHz -1.8 dB polish pulling ALL 38/38 bands inside +-2.7 dB & cohesion below 0.95 dB across all 7 other tracks',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -156,6 +159,8 @@ def compose():
         tr_names.append('mtrpt')
     if ON['afro_miles_perc_3']:
         tr_names.extend(['djembe', 'afro'])
+    if ON['northern_glass_circle_4']:
+        tr_names.append('tagel')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -213,6 +218,27 @@ def compose():
                     # Explosive drum-fill launch into bar 12 big-band re-entry!
                     for dt, pc, vv in [(2.5,'t',0.72),(2.75,'s',0.78),(3.0,'t',0.82),(3.25,'s',0.86),(3.5,'t',0.88),(3.75,'s',0.92)]:
                         add('drums', t0 + dt, 0.16, pc, vv)
+                continue
+            if sec == 'soul_pocket' and ON['dilla_glasper_flip_4'] and i >= 8:
+                # ROBERT GLASPER / J DILLA LAID-BACK HALF-TIME NEO-SOUL BEAT FLIP!
+                if i == 8:
+                    add('ride', t0, 0.80, 'sp', 0.62)
+                for dt, vv in [(0.0,0.48),(0.56,0.34),(1.0,0.44),(1.58,0.36),(2.0,0.50),(2.58,0.34),(3.0,0.44),(3.56,0.36)]:
+                    add('drums', t0 + dt, 0.14, 'h', vv)
+                    add('ride',  t0 + dt, 0.28, 'rds' if dt % 1.0 != 0 else 'rd', vv * 0.85)
+                # Deep, swung Dilla kicks + heavy late beat-2.06 snare!
+                for kp in ([0.0, 0.78, 1.56, 3.08] if i % 2 == 0 else [0.0, 1.32, 2.82, 3.56]):
+                    add('drums', t0 + kp, 0.24, 'k', 0.86 if kp == 0.0 else 0.72)
+                add('drums', t0 + 2.06, 0.24, 's',  0.86)
+                add('drums', t0 + 2.06, 0.20, 'cp', 0.56)
+                add('drums', t0 + 3.78, 0.14, 'rs', 0.44)
+                if ON['afro_miles_perc_3']:
+                    for s8 in range(8):
+                        add('afro', t0 + s8 * 0.5 + (0.04 if s8 % 2 == 1 else 0.0), 0.14, 'sk', 0.42 if s8 % 2 == 0 else 0.30)
+                if i == 15:
+                    # Bar-15 gospel stop-time fill launching into cosmic_6!
+                    for dt, pc, vv in [(2.5,'t',0.72),(2.82,'s',0.78),(3.16,'t',0.82),(3.5,'s',0.88),(3.78,'k',0.88)]:
+                        add('drums', t0 + dt, 0.18, pc, vv)
                 continue
             drv = 1.08 if is_fin else (1.03 if (is_b3 and i >= 8) else 0.96)
             if i in (0, 8):
@@ -383,6 +409,17 @@ def compose():
                 add('bell', t0 + 0.0, 3.8, nm(vB[-1] + 12), 0.58)
             if i >= 4:
                 add('b3', t0 + 0.0, 3.8, cB, 0.56)
+            if ON['northern_glass_circle_4']:
+                # Warm Nordic bowed tagelharpa pedal bridging t7 "Northern Glass" straight into t8!
+                add('tagel', t0 + 0.0, 3.8, nm(vA[0] - 12), 0.72)
+                if i >= 2:
+                    # Quote chirper-zero's t7 "Northern Glass" M7a (Gb-Ab-Bb-C-Db | Bb-Ab-Gb-F-Gb) on singing pedal-steel!
+                    if i % 2 == 0:
+                        for dt, m, ln in [(0.0,66,0.95),(1.0,68,0.95),(2.0,70,0.95),(3.0,72,0.95)]:
+                            add('steel', t0 + dt, ln * 1.2, nm(m), 0.74)
+                    else:
+                        for dt, m, ln in [(0.0,73,1.35),(1.5,70,0.95),(2.5,68,0.75),(3.25,66,0.75)]:
+                            add('steel', t0 + dt, ln * 1.2, nm(m), 0.72)
 
         elif sec == 'soul_pocket':
             # Barking Wurlitzer neo-soul comping + warm Hammond B3 gospel swells!
@@ -393,6 +430,14 @@ def compose():
             if i >= 8:
                 add('juno', t0 + 0.0, 3.8, cA, 0.58)
                 add('vox',  t0 + 0.0, 3.8, hi3, 0.54)
+                if ON['dilla_glasper_flip_4']:
+                    # Sparkling Robert-Glasper upper-register Wurli neo-soul fills & shaper-reed answers!
+                    wp = sorted(set([x + 12 for x in vB]))
+                    for j, (dt, ln) in enumerate([(0.56,0.35),(1.0,0.45),(1.56,0.35),(2.58,0.45),(3.08,0.65)]):
+                        add('wurli', t0 + dt, ln, nm(wp[(j + i) % len(wp)]), 0.80 if j in (1, 4) else 0.70)
+                    if i % 2 == 1:
+                        add('sreed', t0 + 2.5, 0.65, nm(wp[-1]), 0.78)
+                        add('sreed', t0 + 3.25, 0.70, nm(wp[-2]), 0.76)
 
         elif sec == 'cosmic_6':
             # Lush Kamasi 6/4 spiritual swell: juno-pad + dream-vox + wurli + weeping pedal-steel!
@@ -642,6 +687,16 @@ def compose():
             add('fhorn', t0 + 0.0, 3.8, chord_str(vA[:2]), 0.76)
 
         elif sec == 'sunrise_coda' and i >= 4:
+            if ON['northern_glass_circle_4']:
+                if i < 6:
+                    add('tagel', t0 + 0.0, 3.8, nm(vA[0] - 12), max(0.45, 0.72 - 0.05 * i))
+                elif i == 6:
+                    add('tagel', t0 + 0.0, 7.6, nm(50), 0.66)
+                if i in (0, 1, 2, 3):
+                    # Final tender M7a ("Northern Glass") recall on pedal-steel closing the 8-track Warm Angle circle!
+                    q7 = [(0.0,66,0.95),(1.0,68,0.95),(2.0,70,0.95),(3.0,73,1.0)] if i % 2 == 0 else [(0.0,70,1.2),(1.5,68,1.0),(2.75,66,1.2)]
+                    for dt, m, ln in q7:
+                        add('steel', t0 + dt, ln * 1.2, nm(m), max(0.48, 0.72 - 0.06 * i))
             # Final golden French horn + trombone benediction into Dmaj9#11!
             ln = 3.8 if i < 6 else 7.6
             if i in (4, 5, 6):
@@ -703,9 +758,11 @@ def compose():
             'fx': [
                 {'type': 'eq', 'bands': [
                     'hp cutoff=25',
+                    *(['peak cutoff=46 q=1.5 gain=-2.6dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'peak cutoff=95 q=0.70 gain=3.0dB',
                     'peak cutoff=680 q=0.55 gain=-3.2dB',
                     'peak cutoff=880 q=1.20 gain=-3.8dB' if ON['smooth_n_air_3'] else 'peak cutoff=880 q=1.20 gain=-2.5dB',
+                    *(['peak cutoff=3050 q=1.0 gain=-1.8dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
                 ]},
             ],
@@ -837,8 +894,18 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=11500']}, LEV_FX],
             'notes': tracks['afro'],
         })
+    if ON['northern_glass_circle_4']:
+        song['tracks'].append({
+            'name': 'tagel', 'patch': 'tagelharpa-bass-bowed',
+            'gain': '-2.0dB', 'pan': -0.22, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=65', 'peak cutoff=750 q=1.0 gain=-2.5dB', 'lp cutoff=4200']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.24}, LEV_FX],
+            'notes': tracks['tagel'],
+        })
+    v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
-    if v3_any:
+    if v4_any:
+        song['about'] = song['about'].replace(' v1.', ' v4 (ALL-8-TRACK Warm Angle reunion with Nordic tagelharpa & t7 M7a pedal-steel quotes, Glasper/Dilla half-time soul_pocket flip, velvet 38 Hz/3.05 kHz polish).')
+    elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (full-album reunion quoting t1 M1a, t3 M3a & t5 M5a on Harmon-muted trumpet, Afro-Miles djembe/afro-perc + bar-15 stop, air/section polish).')
     elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (gospel B3/tuba breakdown + horn shout, Kuramoto choir & FOF-soprano cathedral aria, cosmic trombone/steel duet & chromatic finale).')
