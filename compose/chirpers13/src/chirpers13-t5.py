@@ -28,9 +28,12 @@ OUT = os.path.join(ROOT, "songs", "chirpers13-t5.yaml")
 BPM = 116
 
 SWITCHES = {
-    'balkan_ethio_9_2': "brand-new 8-bar 9/8 Balkan-Ethio street-brass & djembe chase + bar-7 unison stop",
-    'afro_wah_trade_2': "highlife_7 auto-wah strat-crunch (adds `wah` FX) vs Farfisa trade + raw bars 4-5 perc break",
-    'tangent_echo_low_2':"nocturne_6 quote of t6 M6a alongside t4 M4a + 38/71 Hz low-bus warmth + Law 68 polymeter",
+    'balkan_ethio_9_2':   "brand-new 8-bar 9/8 Balkan-Ethio street-brass & djembe chase + bar-7 unison stop",
+    'afro_wah_trade_2':   "highlife_7 auto-wah strat-crunch (adds `wah` FX) vs Farfisa trade + raw bars 4-5 perc break",
+    'tangent_echo_low_2': "nocturne_6 quote of t6 M6a alongside t4 M4a + 38/71 Hz low-bus warmth + Law 68 polymeter",
+    'azmari_brass_duel_3':"drum_brass_5 rewrite: 4-bar naked djembe+afro+Azmari reed cadenza -> 6-bar trumpet vs trombone duel + t1 M1a echo",
+    'ladder_farfisa_pump_3':"Moog-ladder lead Farfisa (`ladder` filter) in addis_head_6 B & highlife_7 + kick-keyed `pump` FX on sub",
+    'earth_38_44_sculpt_3':"surgical low-bus 38/44/97 Hz sculpt -> all 38/38 bands inside +-2.5 dB & cohesion <= 0.72 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -139,7 +142,7 @@ def get_sections():
     if ON['balkan_ethio_9_2']:
         secs.append(('balkan_chase_9', 8, 4.5, PROG_BALKAN))
     secs += [
-        ('drum_brass_5',    10, 5.0, PROG_DRUMBRASS),
+        ('drum_brass_5',    10, 5.0, [('D','m11'),('Bb','maj9#11')]*4 + [('D','m11'),('F#','13sus')] if ON['azmari_brass_duel_3'] else PROG_DRUMBRASS),
         ('red_earth_shout_6',10, 6.0, PROG_SHOUT),
         ('coda_6',           3, 6.0, PROG_CODA_6),
         ('coda_4',           4, 4.0, PROG_CODA_4),
@@ -167,6 +170,8 @@ def compose():
                'farfisa', 'vibes', 'strat', 'piano', 'horns', 'trombone', 'reed', 'trumpet']
     if ON['afro_wah_trade_2']:
         t_names.append('wah_strat')
+    if ON['ladder_farfisa_pump_3']:
+        t_names.append('farfisa_ladder')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -383,6 +388,18 @@ def compose():
                 add('afro', t0 + off, 0.16, p, v)
 
         elif sec == 'drum_brass_5':
+            if ON['azmari_brass_duel_3'] and i < 4:
+                # Bars 0-3: NAKED talking-drum/djembe + afro-perc + handclap Azmari cadenza (ZERO kit kick/snare/ride!)
+                for off, p, v in [(0.0, 'b', 0.90), (0.75, 't', 0.78), (1.0, 's', 0.84), (1.75, 't', 0.76),
+                                  (2.5, 'c', 0.90), (3.25, 's', 0.86), (4.0, 'b', 0.86), (4.5, 's', 0.86)]:
+                    add('djembe', t0 + off, 0.16, p, v)
+                for off, p, v in [(0.0, 'ah', 0.82), (1.0, 'al', 0.74), (2.5, 'ah', 0.84), (3.5, 'cl', 0.78), (4.0, 'al', 0.72)]:
+                    add('afro', t0 + off, 0.16, p, v)
+                if i == 3:
+                    for off, p, v in [(3.5, 't', 0.80), (3.75, 's', 0.84), (4.0, 't', 0.86),
+                                      (4.25, 's', 0.88), (4.5, 't', 0.90), (4.75, 'k', 0.92)]:
+                        add('drums', t0 + off, 0.16, p, v)
+                continue
             if i in (0, 4):
                 add('ride', t0, 2.0, 'c', 0.76)
             for off, v in [(0.0, 0.88), (1.75, 0.74), (2.5, 0.82), (3.75, 0.76)]:
@@ -502,8 +519,9 @@ def compose():
                 add('tuba', t0 + off, ln, nm(m), 0.92)
 
         elif sec == 'drum_brass_5':
-            add('sub', t0, 2.4, nm(r0), 0.68)
-            add('sub', t0 + 2.5, 2.4, nm(r0), 0.64)
+            if not (ON['azmari_brass_duel_3'] and i < 4):
+                add('sub', t0, 2.4, nm(r0), 0.68)
+                add('sub', t0 + 2.5, 2.4, nm(r0), 0.64)
             for off, ln, m in [(0.0, 0.8, r0 + 12), (1.0, 0.5, fifth), (1.75, 0.5, m7),
                                (2.5, 0.9, r0 + 12), (3.75, 0.5, third), (4.25, 0.5, r_nxt + 11)]:
                 add('tuba', t0 + off, ln, nm(m), 0.90 if i < 4 else 0.86)
@@ -588,7 +606,24 @@ def compose():
             pass
 
         elif sec == 'drum_brass_5':
-            if i >= 4:
+            if ON['azmari_brass_duel_3'] and i < 4:
+                # Bars 0-3: soulful unaccompanied Azmari shaper-reed cadenza over naked talking-drum/djembe!
+                az = [(0.0, 1.1, 4), (1.25, 0.6, 5), (2.0, 1.1, 6), (3.5, 1.2, 4)] if i % 2 == 0 else                      [(0.0, 1.0, 7), (1.25, 0.6, 6), (2.0, 0.9, 5), (3.0, 1.6, 2)]
+                for off, ln, deg in az:
+                    add('reed', t0 + off, ln * 0.94, nm(scale_note(rt, ql, deg, 60)), 0.88)
+            elif ON['azmari_brass_duel_3'] and i >= 4:
+                # Unified 6-bar contrapuntal brass showdown: muted trumpet vs roaring trombone trading phrases!
+                trp = [(0.0, 0.8, 7), (1.0, 0.6, 6), (1.75, 0.7, 4)] if i % 2 == 0 else [(2.5, 0.8, 8), (3.5, 0.6, 7), (4.25, 0.7, 6)]
+                tbn = [(2.5, 0.8, 4), (3.5, 0.7, 5), (4.25, 0.7, 6)] if i % 2 == 0 else [(0.0, 0.8, 5), (1.0, 0.6, 4), (1.75, 0.7, 2)]
+                for off, ln, deg in trp:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('trumpet', t0 + off, ln * 0.94, nm(m), 0.88)
+                    add('horns', t0 + off, ln * 0.90, nm(m - 12), 0.84)
+                for off, ln, deg in tbn:
+                    m = scale_note(rt, ql, deg, 48)
+                    add('trombone', t0 + off, ln * 0.94, nm(m), 0.88)
+                    add('reed', t0 + off, ln * 0.92, nm(m + 12), 0.84)
+            elif i >= 4:
                 chord('farfisa', t0 + 0.0, 1.6, vA[:4], 0.72)
                 chord('farfisa', t0 + 2.5, 1.8, vB[:4], 0.76)
                 for off, ln, vs in [(0.75, 0.45, vB[-3:]), (3.25, 0.45, vA[-3:])]:
@@ -650,6 +685,8 @@ def compose():
                     add('horns', t0 + off, ln * 0.92, nm(m - 12), 0.84)
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.82)
                     add('trombone', t0 + off, ln * 0.94, nm(m - 24), 0.80)
+                    if ON['ladder_farfisa_pump_3']:
+                        add('farfisa_ladder', t0 + off, ln * 0.90, nm(m), 0.78)
             else:
                 ph = M5A_0 if i % 2 == 0 else M5A_1
                 for off, ln, m in ph:
@@ -728,6 +765,10 @@ def compose():
                 if i % 2 == 1:
                     chord('horns', t0 + 0.0, 0.8, vA[:3], 0.78)
                     chord('horns', t0 + 4.0, 0.8, vA[:3], 0.80)
+                if ON['ladder_farfisa_pump_3'] and i >= 6 and i % 2 == 0:
+                    # Resonant Moog-ladder Farfisa riff answering shaper-reed in highlife_7!
+                    for off, ln, deg in [(0.0, 0.7, 4), (1.0, 0.6, 5), (2.0, 0.8, 7), (4.0, 0.9, 6), (5.5, 1.0, 4)]:
+                        add('farfisa_ladder', t0 + off, ln * 0.90, nm(scale_note(rt, ql, deg, 60)), 0.82)
 
         elif sec == 'balkan_chase_9':
             if i == 7:
@@ -751,6 +792,10 @@ def compose():
                     add('trombone', t0 + off, ln * 0.90, nm(m - 24), 0.84)
 
         elif sec == 'drum_brass_5':
+            if ON['azmari_brass_duel_3'] and i < 4:
+                tgt = 'farfisa_ladder' if ON['ladder_farfisa_pump_3'] else 'farfisa'
+                chord(tgt, t0 + 0.0, 2.2, vA[:3], 0.64)
+                chord(tgt, t0 + 2.5, 2.2, vB[:3], 0.60)
             if i >= 4:
                 if i % 2 == 0:
                     for off, ln, deg in [(0.0, 0.8, 4), (1.0, 0.7, 5), (2.0, 0.9, 6)]:
@@ -783,6 +828,11 @@ def compose():
                 add('reed', t0 + off, ln * 0.94, nm(p), 0.86)
                 add('trumpet', t0 + off, ln * 0.94, nm(p), 0.84)
                 add('trombone', t0 + off, ln * 0.94, nm(p - 24), 0.86)
+            if ON['azmari_brass_duel_3'] and i >= 5:
+                # Counter-quote of opener t1 M1a ("Copper Horizon" soaring contour) on vibes/farfisa_ladder!
+                m1_q = [(0.0, 1.4, 69), (1.5, 1.4, 71), (3.0, 1.4, 74), (4.5, 1.4, 76)] if i % 2 == 1 else                        [(0.0, 1.4, 74), (1.5, 1.4, 73), (3.0, 1.4, 71), (4.5, 1.4, 69)]
+                for off, ln, mm in m1_q:
+                    add('vibes', t0 + off, ln * 0.94, nm(mm + 12), 0.72)
 
         elif sec in ('coda_6', 'coda_4'):
             pass
@@ -810,8 +860,11 @@ def compose():
     if ON['balkan_ethio_9_2']:
         t_bk0, t_bk1 = sec_t['balkan_chase_9']
         arc_b += [(t_bk0, 0.4), (t_bk1 - 1.0, 1.0)]
+    if ON['azmari_brass_duel_3']:
+        arc_b += [(t_db0, -2.2), (t_db0 + 19.5, -1.8), (t_db0 + 20.0, 1.0)]
+    else:
+        arc_b += [(t_db0, -0.4), (t_db0 + 20.0, 0.8)]
     arc_b += [
-        (t_db0, -0.4), (t_db0 + 20.0, 0.8),
         (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 1.9), (t_sh1 - 0.5, 1.9),
         (t_c60 + 0.5, -2.5), (t_c40, -1.2), (t_c41, -3.6),
     ]
@@ -825,8 +878,12 @@ def compose():
     if ON['balkan_ethio_9_2']:
         t_bk0, t_bk1 = sec_t['balkan_chase_9']
         arc_s += [(t_bk0, 0.8), (t_bk1 - 1.0, 1.2)]
+    if ON['azmari_brass_duel_3']:
+        arc_s += [(t_db0, -1.4), (t_db0 + 19.5, -1.0), (t_db0 + 20.0, 1.1)]
+    else:
+        arc_s += [(t_db0, 0.5)]
     arc_s += [
-        (t_db0, 0.5), (t_sh0, 1.8), (t_sh1 - 0.5, 1.8),
+        (t_sh0, 1.8), (t_sh1 - 0.5, 1.8),
         (t_c60 + 0.5, -2.5), (t_c40, -1.0), (t_c41, -3.4),
     ]
 
@@ -842,11 +899,17 @@ def compose():
         "Palette: dusty-kit, room-kit, afro-perc, djembe, tuba, bass-fat, sub, farfisa, modal-vibes, strat-crunch, "
         "piano-recorded, horn-section, trombone, shaper-reed, trumpet-mute."
     )
-    if any(ON.values()):
+    if any(ON[k] for k in ('balkan_ethio_9_2', 'afro_wah_trade_2', 'tangent_echo_low_2')):
         about_str += (
             " v2 (running hot): brand-new 8-bar 9/8 Balkan-Ethio street-brass & djembe chase + bar-7 stop; "
             "highlife_7 auto-wah strat-crunch (adds wah FX) vs Farfisa trade + raw bars 4-5 perc breakdown; "
             "nocturne_6 quote of t6 M6a alongside t4 M4a + 38/71 Hz low-bus warmth + Law 68 polymeter punch."
+        )
+    if any(ON[k] for k in ('azmari_brass_duel_3', 'ladder_farfisa_pump_3', 'earth_38_44_sculpt_3')):
+        about_str += (
+            " v3 (running hot): drum_brass_5 rewrite (4-bar naked djembe+afro+Azmari reed cadenza -> 6-bar trumpet vs trombone duel) + t1 M1a echo; "
+            "Moog-ladder lead Farfisa (ladder filter) in addis_head_6 B & highlife_7 + kick-keyed pump FX on sub; "
+            "surgical low-bus 38/44/97 Hz sculpt."
         )
 
     low_bands = [
@@ -860,11 +923,11 @@ def compose():
         low_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=50 gain=3.6dB',
-            'peak cutoff=38 q=2.4 gain=5.4dB',
-            'peak cutoff=44 q=3.0 gain=-6.2dB',
-            'peak cutoff=71 q=1.8 gain=4.2dB',
-            'peak cutoff=97 q=2.2 gain=-2.4dB',
-            'peak cutoff=133 q=1.5 gain=2.4dB',
+            'peak cutoff=38 q=2.0 gain=9.8dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=38 q=2.4 gain=5.4dB',
+            'peak cutoff=44 q=3.2 gain=-9.8dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=3.0 gain=-6.2dB',
+            'peak cutoff=71 q=1.8 gain=6.2dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=71 q=1.8 gain=4.2dB',
+            'peak cutoff=97 q=2.2 gain=-4.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=97 q=2.2 gain=-2.4dB',
+            'peak cutoff=133 q=1.5 gain=4.0dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=133 q=1.5 gain=2.4dB',
             'peak cutoff=160 q=0.85 gain=3.6dB',
             'peak cutoff=480 q=1.0 gain=-2.0dB',
             'lp cutoff=3800 q=0.7',
@@ -878,7 +941,7 @@ def compose():
          'fx': [{'type': 'transient', 'attack': 0.25, 'sustain': -0.1}, LEV_FX], 'notes': tracks['djembe']},
         {'name': 'tuba', 'patch': 'tuba', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': -0.10, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tuba']},
         {'name': 'bass', 'patch': 'bass-fat', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': 0.08, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['bass']},
-        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+3.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+3.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': ([{'type': 'pump', 'on': 'drums.k', 'depth': '-3.2dB', 'release': '230ms', 'curve': 0.6}, LEV_FX] if ON['ladder_farfisa_pump_3'] else [LEV_FX]), 'notes': tracks['sub']},
         {'name': 'farfisa', 'patch': 'farfisa', 'out': 'keys_bus', 'gain': '+2.5dB', 'pan': -0.36, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['farfisa']},
         {'name': 'vibes', 'patch': 'modal-vibes', 'out': 'keys_bus', 'gain': '-1.5dB', 'pan': 0.26, 'auto': ARC_SOLO,
          'fx': [{'type': 'pan', 'pan': 0.22, 'width': 1.3}, LEV_FX], 'notes': tracks['vibes']},
@@ -895,6 +958,13 @@ def compose():
             'gain': '+10.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
             'fx': [{'type': 'wah', 'low': 350, 'high': 2600, 'env': 0.9, 'q': 4, 'mix': 0.6}, LEV_FX],
             'notes': tracks['wah_strat'],
+        })
+    if ON['ladder_farfisa_pump_3']:
+        track_list.append({
+            'name': 'farfisa_ladder', 'patch': 'farfisa', 'out': 'keys_bus',
+            'gain': '+3.5dB', 'pan': -0.26, 'auto': ARC_SOLO,
+            'fx': [{'type': 'filter', 'kind': 'ladder', 'cutoff': 1650, 'q': 2.6}, LEV_FX],
+            'notes': tracks['farfisa_ladder'],
         })
 
     song = {
@@ -949,6 +1019,7 @@ def compose():
                         'hp cutoff=145',
                         'peak cutoff=420 q=0.9 gain=-2.0dB',
                         'peak cutoff=1350 q=1.0 gain=-2.6dB',
+                        *(['peak cutoff=2250 q=1.5 gain=-2.2dB'] if ON['earth_38_44_sculpt_3'] else []),
                         'peak cutoff=3400 q=1.0 gain=-2.2dB',
                         'lp cutoff=11500 q=0.7',
                     ]},
@@ -960,8 +1031,9 @@ def compose():
             'fx': [
                 {'type': 'eq', 'bands': [
                     'hp cutoff=16',
+                    *(['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []),
                     'lowshelf cutoff=88 gain=1.6dB',
-                    'peak cutoff=44 q=2.6 gain=-10.0dB',
+                    'peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB',
                     'peak cutoff=61 q=2.4 gain=-2.6dB',
                     'peak cutoff=97 q=2.5 gain=-3.2dB',
                     'peak cutoff=74 q=1.6 gain=3.4dB',
