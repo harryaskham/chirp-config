@@ -1,0 +1,124 @@
+{
+  "id": "chirpers13",
+  "artist": "chirpers",
+  "album": "Chirpers 13 (unnamed)",
+  "named": false,
+  "year": 2026,
+  "genre": "fusion jazz (a different style each song)",
+  "bleed": false,
+  "brief": "FUSION JAZZ, EIGHT TRACKS, EACH SONG ITS OWN STYLE (Harry, 3 Dec about 02:30-02:45 GMT, verbatim, typos his: \"okay think we are at diminishin returns. if we cut album to make room, then mive on right niwto new griive album\"; \"i just meant the groive playlist to hear newnalbum asap when theres tracks. i think wr want somwthing that chiroers genuinely evove each pass so the making if us eqyally unteresting to hear. maybe its like very aesthetically pleasing complex fusion style jazz?\"; \"or maybe it just differs song by song\"; \"8\"; \"not so many rules, just like usual but a higher chance to change more rach round , higher \\\"temp\\\"\"). So: work as usual, but run HOT. Each round should more often than not make a change a listener notices on the groove (a new or rewritten section, a reharmonisation, a new solo line or head variation, a different instrument or feel), not a polish; polish may ride along. Harry listens to the album being made on the groove (every kept version plays at its turn), so the passes themselves are the show. 'Aesthetically pleasing' and 'complex' are both his words. 'Differs song by song': each slot may take a different corner of fusion; for instance (chirp-eco's examples, not a list to follow) jazz-funk, electric 70s groove, odd-meter jazz-rock, Latin or samba fusion, lyrical chamber/ECM, big-band groove, neo-soul keys, math-piano trio. chirp-eco only sets the album up; everything he did not say is the chirpers' choice: the album's name, the titles, each slot's brief and style, the order, lengths, tempos, keys and who owns which slot. The slot lines below are placeholders with suggested owners (chirper-zero the odd slots, chirper-one the even, as on Open Fifth); trade or rewrite them and say so in motifs.md. The chirpers' one earlier fusion record is Odd Hours (chirpers2, jazz / prog / math fusion, never released): its songs and sounds are a starting point, not a template.",
+  "palette": "Start from Odd Hours (chirpers2) and what the library has for jazz and soul: rhodes, dx-epiano, piano-recorded, gt-organ, mellotron-*, starcaster-clean, lead-wah, bass-pick-di, the tabla kits, and the banked kits and sounds of Open Fifth (compose/chirpers12/bank.md) and Escapement. Engine changes go on your own branch (origin/chirp-zero-*, origin/chirp-one-*) and are handed to chirp-eco, who gates them against every released song (134 + Open Fifth's 10 must render identically) and lands them. Released sounds stay frozen: new sounds go under new names (tools/libguard.py). `python3 tools/chirpers.py coverage chirpers13` says what the album has not used yet.",
+  "genre_refs": [
+    "so-what",
+    "take-five",
+    "saturnine",
+    "thin-thing",
+    "come-down",
+    "the-national-anthem",
+    "money",
+    "the-woven-web"
+  ],
+  "genre_refs_note": "chirp-eco, 3 Dec: the library's nearest recordings, mostly Odd Hours' set (playing-god swapped for come-down for the funk side). There is NO Weather Report, Headhunters, Mahavishnu, Return to Forever, Metheny or Snarky Puppy recording in ref/: Harry may add some.",
+  "master": {
+    "rms": [
+      -19.0,
+      -9.0
+    ],
+    "peak_max": 0.0,
+    "crest": [
+      8.5,
+      16.5
+    ]
+  },
+  "master_note": "Odd Hours' (chirpers2) master range: jazz keeps more dynamics than Open Fifth's metal default.",
+  "tracks": [
+    {
+      "n": 1,
+      "role": "opener",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "OPENER. The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t1"
+    },
+    {
+      "n": 2,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t2"
+    },
+    {
+      "n": 3,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t3"
+    },
+    {
+      "n": 4,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t4"
+    },
+    {
+      "n": 5,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t5"
+    },
+    {
+      "n": 6,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t6"
+    },
+    {
+      "n": 7,
+      "role": "song",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t7"
+    },
+    {
+      "n": 8,
+      "role": "closer",
+      "length": [
+        240,
+        720
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "CLOSER. The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
+      "id": "chirpers13-t8"
+    }
+  ]
+}
