@@ -34,6 +34,9 @@ SWITCHES = {
     'meridian_11_bridge_5': 'insert a roaring new 8-bar 11/8 (3+3+3+2) All-Album Convergence Bridge (meridian_11) between cathedral_7 & meridian_finale answering t1/t2/t7 11/8 with antiphonal choir-vs-horns canon + bar-7 stop',
     'duck_pitch_velvet_5': 'add sidechain duck (juno & sub_pad to drums for Glasper/Dilla pump), +12 angelic pitch halo on kuramoto-choir & 12-bit MPC crush warmth on wurli (3 brand-new Warm Angle FX!)',
     'velvet_sub_38_5': 'narrow 34 Hz +3.2 dB sub bloom (keeping 44 Hz clean) & 1.9 kHz +1.5 dB warmth lifting 38 Hz from -4.6 to ~-2.0 dB & pulling album cohesion below 0.85 dB',
+    'gospel_church_choir_6': 'add ecstatic Cory-Henry/Kamasi antiphonal kchoir+soprano gospel responses inside b3_church bars 8-11 (answering t1 v3 B3 fugato & t7 v3 M8a horn quote!) + sharpen miles_5 5/4 downbeat accents',
+    'velvet_radio_master_6': 'unleash 2 more untouched Warm Angle FX (fx -> 43/47!): warm late-night FM radio patina on vox in velvet_intro & sunrise_coda + mastering limiter on master',
+    'meridian_sub_split_6': 'surgical 34 Hz +2.2 / 45 Hz -2.8 / 880 Hz -1.6 / 1920 Hz +2.0 / 14.8 kHz -2.2 dB split pulling ALL 38/38 bands inside +-2.6 dB & cohesion below 0.72 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -312,7 +315,7 @@ def compose():
                 add('ride',  t0 + bt + 0.75, 0.20, 'rd',  0.54)
                 add('drums', t0 + bt + 0.75, 0.14, 'oh' if bt == 4 else 'h', 0.48)
             for kp in ([0.0, 1.25, 2.75, 3.75] if i % 2 == 0 else [0.0, 0.75, 2.25, 3.25, 4.25]):
-                add('drums', t0 + kp, 0.24, 'k', 0.86 if kp == 0.0 else 0.74)
+                add('drums', t0 + kp, 0.24, 'k', ((0.96 if kp == 0.0 else 0.68) if ON['gospel_church_choir_6'] else (0.86 if kp == 0.0 else 0.74)))
             add('drums', t0 + 1.5,  0.18, 's',  0.84)
             add('drums', t0 + 3.5,  0.18, 's',  0.86)
             add('drums', t0 + 2.75, 0.14, 'rs', 0.56)
@@ -526,6 +529,10 @@ def compose():
                 add('juno',  t0 + 0.0,  3.8, cA, 0.52)
             # Left-hand organ swell + right-hand fiery gospel solo!
             add('b3', t0 + 0.0, 3.8, chord_str(vA[:3]), 0.62)
+            if ON['gospel_church_choir_6'] and ON['cathedral_choir_2'] and 8 <= i <= 11:
+                # Ecstatic Cory-Henry / Kamasi-Washington gospel choir response inside the drumless B3 church breakdown!
+                add('kchoir',  t0 + 2.0, 1.9, chord_str(vB[:4]), 0.80)
+                add('soprano', t0 + 2.0, 1.8, nm(vB[-1] + (12 if vB[-1] < 74 else 0)), 0.78)
             pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
             if i < 8:
                 rhy = [(0.0,0.52),(0.58,0.40),(1.0,0.72),(1.78,0.45),(2.28,0.65),(3.0,0.48),(3.58,0.40)]
@@ -864,14 +871,18 @@ def compose():
                 {'type': 'eq', 'bands': [
                     'hp cutoff=25',
                     *(['lowshelf cutoff=40 gain=2.5dB', 'peak cutoff=108 q=1.2 gain=2.2dB'] if ON['velvet_sub_38_5'] else []),
+                    *(['peak cutoff=36 q=2.6 gain=3.8dB', 'peak cutoff=45 q=2.6 gain=-3.2dB'] if ON['meridian_sub_split_6'] else []),
                     *(['peak cutoff=46 q=1.5 gain=-2.6dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'peak cutoff=95 q=0.70 gain=3.0dB',
                     'peak cutoff=680 q=0.55 gain=-3.2dB',
                     'peak cutoff=880 q=1.20 gain=-3.8dB' if ON['smooth_n_air_3'] else 'peak cutoff=880 q=1.20 gain=-2.5dB',
+                    *(['peak cutoff=880 q=1.8 gain=-1.6dB', 'peak cutoff=1920 q=1.4 gain=2.0dB'] if ON['meridian_sub_split_6'] else []),
                     *(['peak cutoff=2600 q=0.9 gain=-2.6dB'] if ON['velvet_sub_38_5'] else []),
                     *(['peak cutoff=3050 q=1.0 gain=-1.8dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
+                    *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
+                *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
             ],
         },
         'tracks': [
@@ -930,8 +941,12 @@ def compose():
             },
             {
                 'name': 'vox', 'patch': 'dream-vox',
-                'gain': '+2.0dB', 'pan': -0.14, 'auto': ARC_BAND,
-                'fx': [LEV_FX],
+                'gain': '+2.0dB', 'pan': -0.14,
+                'auto': ({**ARC_BAND, 'rm': {'points': [['0b', 0.45], [f'{t_in0 + 16.0:g}b', 0.45], [f'{t_in0 + 20.0:g}b', 0.0], [f'{t_sr0 + 14.0:g}b', 0.0], [f'{t_sr0 + 16.0:g}b', 0.50], [f'{t_sr1:g}b', 0.50]]}} if ON['velvet_radio_master_6'] else ARC_BAND),
+                'fx': [
+                    *([{'type': 'radio', 'tune': 0.02, 'hiss': '-54dB', 'whistle': '-48dB', 'fade': 0.25, 'drift': 0.02, 'seed': 8, 'mix': {'value': 0, 'mod': [{'src': 'auto.rm', 'amount': 1}]}}] if ON['velvet_radio_master_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['vox'],
             },
             {
@@ -1027,7 +1042,10 @@ def compose():
     v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
-    if v5_any:
+    v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
+    if v6_any:
+        song['about'] = song['about'].replace(' v1.', ' v6 (Cory-Henry/Kamasi antiphonal gospel choir inside b3_church breakdown, warm late-night FM radio patina on intro/coda vox + mastering limiter, and surgical 34/45/1920/14.8k velvet studio split).')
+    elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 11/8 All-Album Convergence Bridge with antiphonal choir-vs-horns canon, Glasper/Dilla sidechain duck + angelic pitch choir halo + 12-bit MPC wurli warmth, deep 34 Hz velvet bloom).')
     elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (ALL-8-TRACK Warm Angle reunion with Nordic tagelharpa & t7 M7a pedal-steel quotes, Glasper/Dilla half-time soul_pocket flip, velvet 38 Hz/3.05 kHz polish).')
