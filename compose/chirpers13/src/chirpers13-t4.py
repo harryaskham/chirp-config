@@ -1,0 +1,739 @@
+#!/usr/bin/env python3
+"""chirpers13-t4 "Saffron Rain" (chirper-one) — Album: Warm Angle (chirpers13).
+
+Style: Lyrical Brazilian samba-jazz / bossa-baião meets ECM chamber-electric fusion
+       (Pat Metheny Group / Jobim / Chick Corea / Egberto Gismonti spirit).
+Key: E Lydian / Jobim descending chromatic bassline -> G Lydian 6/8 baião -> Bb-G-Eb-C Lydian 7/4 ECM
+     (quoting t2's M2b "Warm Angle" major-third Lydian cycle) -> Emaj9#11 golden-hour coda.
+Tempo: 124 bpm, event_stable: true.
+Meters: 5/4 (3+2 floating bossa-samba = 5.0 b) <-> 6/8 (3+3 / 2+2+2 hemiola baião = 3.0 b) <-> 7/4 (4+3 ECM = 7.0 b).
+Form (arithmetic): dawn_5(8x5/4) -> bossa_5(16x5/4) -> baiao_6(24x6/8) -> ecm_7(10x7/4) ->
+                   piano_solo_5(16x5/4) -> perc_baiao_6(24x6/8) -> climax_5(16x5/4) -> twilight_5(8x5/4).
+                   534 beats @ 124 bpm = 258.4 s (~4m18s).
+
+v1 (3 Dec): initial composition of "Saffron Rain".
+"""
+import argparse, json, os, sys
+
+ROOT = "/home/harry/.config/chirp"
+OUT = os.path.join(ROOT, "songs", "chirpers13-t4.yaml")
+BPM = 124
+
+SWITCHES = {}
+ON = dict.fromkeys(SWITCHES, True)
+
+NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
+def nm(m):
+    return f"{NN[m % 12]}{m // 12 - 1}"
+
+def chord_str(midis):
+    return ','.join(nm(m) for m in sorted(set(midis)))
+
+PC_MAP = {'C':0,'Db':1,'C#':1,'D':2,'Eb':3,'D#':3,'E':4,'F':5,'Gb':6,'F#':6,'G':7,'Ab':8,'G#':8,'A':9,'Bb':10,'B':11}
+
+VOICINGS = {
+    'maj9#11': ([4, 6, 11, 14],      [11, 14, 16, 18]),
+    'm11':     ([3, 7, 10, 14, 17],  [10, 14, 15, 19]),
+    'm69':     ([3, 7, 9, 14],       [9, 14, 15, 19]),
+    'm7b5':    ([3, 6, 10, 14],      [10, 14, 15, 18]),
+    '13sus':   ([5, 10, 14, 21],     [10, 14, 17, 21]),
+    '13b9':    ([4, 9, 10, 13],      [10, 13, 16, 21]),
+    '13#11':   ([4, 6, 10, 14, 21],  [10, 14, 16, 18]),
+    '7alt':    ([4, 8, 10, 15],      [10, 15, 16, 20]),
+}
+
+def voice(rn, qual, alt=0, lo=54, hi=76):
+    r = PC_MAP[rn]
+    ivs = VOICINGS[qual][alt % 2]
+    notes = [60 + r + iv for iv in ivs]
+    while min(notes) < lo: notes = [x + 12 for x in notes]
+    while max(notes) > hi: notes = [x - 12 for x in notes]
+    return sorted(notes)
+
+def bass_root(rn):
+    # Warm acoustic/electric bass register E1-D#2 (28-39) for deep 41-78 Hz foundation!
+    r = PC_MAP[rn]
+    m = 24 + r
+    while m < 28: m += 12
+    while m > 39: m -= 12
+    return m
+
+# Harmonic progressions
+PROG_DAWN = [
+    ('E','maj9#11'), ('C#','m11'), ('A','maj9#11'), ('B','13sus'),
+    ('E','maj9#11'), ('G#','m11'), ('F#','m11'),    ('B','13sus'),
+]
+PROG_BOSSA = [
+    # Jobim-inspired descending chromatic bassline in E!
+    ('E','maj9#11'), ('D#','m7b5'), ('D','m11'),    ('C#','7alt'),
+    ('F#','m11'),    ('B','13b9'),  ('G#','m11'),   ('C#','7alt'),
+    ('F#','m11'),    ('A','m69'),   ('G#','m11'),   ('G','13#11'),
+    ('F#','m11'),    ('B','13sus'), ('E','maj9#11'),('B','13sus'),
+]
+PROG_BAIAO = [
+    # Bright G Lydian 6/8 baião (24 bars = 3 x 8)
+    ('G','maj9#11'), ('G','maj9#11'), ('E','m11'),    ('E','m11'),
+    ('C','maj9#11'), ('D','13sus'),   ('B','m11'),    ('E','7alt'),
+    ('A','m11'),     ('D','13#11'),   ('G','maj9#11'),('F#','m7b5'),
+    ('B','13b9'),    ('E','m11'),     ('C','maj9#11'),('D','13sus'),
+    ('G','maj9#11'), ('F','maj9#11'), ('E','m11'),    ('A','13#11'),
+    ('C','maj9#11'), ('B','m11'),     ('A','m11'),    ('D','13sus'),
+]
+PROG_ECM = [
+    # 7/4 luminous major-third Lydian cycles (directly quoting t2's M2b "Warm Angle"!)
+    ('Bb','maj9#11'), ('G','maj9#11'), ('Eb','maj9#11'), ('C','maj9#11'), ('Ab','maj9#11'),
+    ('E','maj9#11'),  ('C#','m11'),    ('A','maj9#11'),  ('F#','m11'),    ('B','13sus'),
+]
+PROG_PERC = [
+    # First 12 bars modal E Dorian/Lydian percussion vamp, next 12 rising chromatic build!
+    ('E','m11'), ('E','m11'), ('A','13#11'), ('A','13#11'),
+    ('E','m11'), ('E','m11'), ('D','maj9#11'), ('C','maj9#11'),
+    ('E','m11'), ('G','maj9#11'), ('A','13#11'), ('B','13sus'),
+    ('A','maj9#11'), ('A','maj9#11'), ('Bb','maj9#11'), ('Bb','maj9#11'),
+    ('B','maj9#11'), ('B','maj9#11'), ('C','maj9#11'),  ('C','maj9#11'),
+    ('D','13#11'),   ('C#','7alt'),   ('F#','m11'),     ('B','13sus'),
+]
+PROG_TWILIGHT = [
+    ('E','maj9#11'), ('A','m69'), ('G#','m11'), ('C#','m11'),
+    ('F#','m11'),    ('B','13sus'),('E','maj9#11'),('E','maj9#11'),
+]
+
+SECS_SPEC = [
+    ('dawn_5',       8,  5.0, PROG_DAWN),
+    ('bossa_5',      16, 5.0, PROG_BOSSA),
+    ('baiao_6',      24, 3.0, PROG_BAIAO),
+    ('ecm_7',        10, 7.0, PROG_ECM),
+    ('piano_solo_5', 16, 5.0, PROG_BOSSA),
+    ('perc_baiao_6', 24, 3.0, PROG_PERC),
+    ('climax_5',     16, 5.0, PROG_BOSSA),
+    ('twilight_5',   8,  5.0, PROG_TWILIGHT),
+]
+
+def build_form():
+    secs, bars, t, bi = [], [], 0.0, 0
+    for name, nbars, bpb, prog in SECS_SPEC:
+        t0 = t
+        for i in range(nbars):
+            bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
+            t += bpb
+            bi += 1
+        secs.append({'name': name, 'nbars': nbars, 'bpb': bpb, 't0': t0, 't1': t})
+    return secs, bars, t
+
+def print_form():
+    secs, bars, total = build_form()
+    print(f"chirpers13-t4 'Saffron Rain' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
+    for sc in secs:
+        s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
+        meter = {5.0: '5/4', 3.0: '6/8', 7.0: '7/4'}[sc['bpb']]
+        print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:3s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
+
+def compose():
+    secs, bars, total_b = build_form()
+    tracks = {k: [] for k in (
+        'samba', 'room', 'congas', 'bass', 'sub_pad',
+        'nylon', 'cava', 'piano', 'marimba', 'whistle', 'flute', 'strings'
+    )}
+
+    def add(tr, at, ln, pitch, vel):
+        v = max(0.05, min(0.98, round(vel, 3)))
+        if at < 0 or ln <= 0:
+            return
+        tracks[tr].append({'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v})
+
+    # === 1. PERCUSSION: SAMBA-KIT + CONGAS + FEATHERED ROOM-KIT ===
+    for b in bars:
+        sec, i, t0, bpb = b['sec'], b['i'], b['t0'], b['bpb']
+
+        if sec == 'dawn_5':
+            # Whispering ganzá + soft pandeiro entering from bar 2
+            if i >= 2:
+                for p in range(10):
+                    add('samba', t0 + p * 0.5, 0.18, 'gz', 0.34 if p % 2 == 0 else 0.24)
+                add('samba', t0 + 0.0, 0.22, 'pt', 0.44)
+                add('samba', t0 + 2.5, 0.22, 'pd', 0.38)
+                add('samba', t0 + 4.0, 0.22, 'pt', 0.42)
+            if i == 7:
+                add('samba', t0 + 3.5, 0.20, 'tm', 0.52)
+                add('samba', t0 + 4.0, 0.20, 'tm', 0.56)
+                add('samba', t0 + 4.5, 0.20, 'sm', 0.62)
+
+        elif sec in ('bossa_5', 'piano_solo_5', 'climax_5'):
+            # Buoyant 5/4 (3+2) Brazilian samba-jazz groove!
+            is_clim = (sec == 'climax_5')
+            is_solo = (sec == 'piano_solo_5')
+            drv = 1.08 if is_clim else (1.03 if (is_solo and i >= 8) else 0.94)
+
+            if i in (0, 8):
+                add('room', t0, 0.45, 'c' if i == 0 else 'sp', 0.60 * drv)
+
+            # Authentic Brazilian ganzá 16th balanço (accents on +0.25/+0.75 off-sixteenths, whisper on grid!)
+            for bt in range(5):
+                add('samba', t0 + bt + 0.00, 0.12, 'gz', 0.24 * drv)
+                add('samba', t0 + bt + 0.25, 0.14, 'gz', 0.48 * drv)
+                add('samba', t0 + bt + 0.75, 0.14, 'gz', 0.54 * drv)
+            # Surdo breathing 5/4 Brazilian anticipation (1, 1.75 pickup -> 2.75 -> 4.25!)
+            add('samba', t0 + 0.0,  0.28, 'sm', 0.62 * drv)
+            add('samba', t0 + 1.75, 0.36, 'sd', 0.78 * drv)
+            add('samba', t0 + 3.25, 0.28, 'sm', 0.60 * drv)
+            add('samba', t0 + 4.25, 0.36, 'sd', 0.74 * drv)
+            # Partido-alto 5/4 tamborim + pandeiro off-16th syncopation!
+            tm_pos = [0.25, 1.25, 2.25, 2.75, 3.75, 4.75] if i % 2 == 0 else [0.75, 1.5, 2.25, 3.25, 4.25, 4.75]
+            for tp in tm_pos:
+                add('samba', t0 + tp, 0.16, 'tm' if (is_clim or (is_solo and i >= 8)) else 'pd', 0.62 * drv)
+            add('samba', t0 + 0.75, 0.20, 'pt', 0.56 * drv)
+            add('samba', t0 + 3.75, 0.20, 'pt', 0.54 * drv)
+
+            # Feathered acoustic room-kit: silky samba-jazz ride with 16th skip-beats + bossa clave!
+            for rp, piece, vv in ([(0.0,'rd',0.58),(0.75,'rds',0.52),(1.5,'rd',0.54),(2.25,'rds',0.48),(2.75,'rd',0.56),(3.75,'rds',0.50),(4.5,'rds',0.46)]):
+                add('room', t0 + rp, 0.26, piece, vv * drv)
+            # Bossa-in-5 sidestick clave on authentic Brazilian off-16ths!
+            ss_pos = [0.75, 1.75, 3.25, 4.25] if i % 2 == 0 else [0.75, 2.25, 3.75]
+            for sp in ss_pos:
+                add('room', t0 + sp, 0.18, 'rs' if (is_clim and sp in (1.75, 2.25)) else 'ss', 0.72 * drv)
+            # Syncopated Brazilian samba-jazz kick locking surdo anticipations!
+            for kp in ([0.0, 0.75, 2.25, 3.75] if i % 2 == 0 else [0.0, 1.75, 2.75, 4.25]):
+                add('room', t0 + kp, 0.24, 'k', (0.74 if kp == 0.0 else 0.68) * drv)
+            # Musical acoustic tom/snare turnaround every 4 bars
+            if i % 4 == 3:
+                add('room', t0 + 4.0,  0.18, 't1', 0.60 * drv)
+                add('room', t0 + 4.25, 0.18, 't2', 0.64 * drv)
+                add('room', t0 + 4.5,  0.18, 's',  0.66 * drv)
+                add('room', t0 + 4.75, 0.18, 't3', 0.68 * drv)
+
+            # Warm congas off-16th Brazilian counter-pulse
+            add('congas', t0 + 0.25, 0.22, 'o',  0.54 * drv)
+            add('congas', t0 + 1.25, 0.20, 'sl', 0.60 * drv)
+            add('congas', t0 + 2.75, 0.22, 'lo', 0.58 * drv)
+            add('congas', t0 + 3.75, 0.20, 'bh' if i % 2 == 0 else 'sl', 0.56 * drv)
+
+        elif sec in ('baiao_6', 'perc_baiao_6'):
+            # Joyous 6/8 (3.0 beats = 6 eighth-notes) Brazilian baião / afro-samba flipping 3+3 vs 2+2+2 hemiola!
+            is_perc = (sec == 'perc_baiao_6')
+            hemiola = (i % 4 in (2, 3))  # 2+2+2 hemiola on bars 2-3 of each 4-bar phrase!
+            if i in (0, 8, 12, 16):
+                add('room', t0, 0.40, 'sp' if i != 0 else 'c', 0.64)
+
+            # Surdo & baião kick!
+            if not hemiola:
+                add('samba', t0 + 0.0,  0.30, 'sd', 0.82)
+                add('samba', t0 + 0.75, 0.20, 'sm', 0.66)
+                add('samba', t0 + 1.5,  0.30, 'sd', 0.78)
+                add('samba', t0 + 2.5,  0.22, 'sm', 0.68)
+                add('room',  t0 + 0.0,  0.22, 'k',  0.78)
+                add('room',  t0 + 1.5,  0.22, 'k',  0.72)
+            else:
+                # 2+2+2 hemiola! (0.0, 1.0, 2.0)
+                for p in (0.0, 1.0, 2.0):
+                    add('samba', t0 + p, 0.28, 'sd' if p != 1.0 else 'sm', 0.80)
+                    add('room',  t0 + p, 0.22, 'k', 0.74)
+
+            # Tamborim + pandeiro + ganzá interlocking with Brazilian off-16th balanço!
+            for bt in range(3):
+                add('samba', t0 + bt + 0.00, 0.12, 'gz', 0.28)
+                add('samba', t0 + bt + 0.25, 0.14, 'gz', 0.48)
+                add('samba', t0 + bt + 0.75, 0.14, 'gz', 0.54)
+            tm6 = [0.25, 0.75, 1.75, 2.25, 2.75] if not hemiola else [0.25, 1.25, 1.75, 2.25]
+            for tp in tm6:
+                add('samba', t0 + tp, 0.15, 'tm', 0.68 if is_perc else 0.60)
+            add('samba', t0 + 0.5, 0.18, 'pd', 0.52)
+            add('samba', t0 + 2.0, 0.18, 'pt', 0.56)
+
+            # Ride + snappy sidestick/snare + tom conversation in perc_baiao_6 bars 8-11!
+            for s8 in range(6):
+                if s8 in (0, 2, 3, 5):
+                    add('room', t0 + s8 * 0.5, 0.22, 'rd' if s8 in (0, 3) else 'rds', 0.64 if s8 in (0, 3) else 0.46)
+            add('room', t0 + (1.25 if not hemiola else 0.75), 0.18, 'rs' if is_perc else 'ss', 0.72)
+            add('room', t0 + 2.75, 0.16, 'ss', 0.62)
+            if is_perc and 8 <= i <= 11:
+                # Singing melodic tom solo trading with congas!
+                add('room', t0 + 0.5,  0.20, 't1', 0.72)
+                add('room', t0 + 1.25, 0.20, 't2', 0.74)
+                add('room', t0 + 2.0,  0.20, 't1' if i % 2 == 0 else 't3', 0.76)
+                add('room', t0 + 2.5,  0.20, 't2', 0.74)
+            elif i % 4 == 3:
+                add('room', t0 + 2.0,  0.16, 't1', 0.64)
+                add('room', t0 + 2.25, 0.16, 't2', 0.66)
+                add('room', t0 + 2.5,  0.16, 't3', 0.68)
+
+            # Congas baião tumbao
+            add('congas', t0 + 0.5,  0.20, 'sl', 0.64)
+            add('congas', t0 + 1.25, 0.20, 'o',  0.58)
+            add('congas', t0 + 2.0,  0.20, 'lo', 0.62)
+            add('congas', t0 + 2.5,  0.18, 'bh' if i % 2 == 0 else 'bl', 0.56)
+
+        elif sec == 'ecm_7':
+            # Whispering ECM 7/4 breath: feathered ride swells + delicate pandeiro/sidestick
+            if i == 0:
+                add('room', t0, 0.70, 'sp', 0.44)
+            for bt in (0.0, 2.0, 4.0, 5.5):
+                add('room', t0 + bt, 0.45, 'rd' if bt in (0.0, 4.0) else 'rds', 0.44 if bt in (0.0, 4.0) else 0.34)
+            add('room', t0 + 0.0, 0.30, 'k',  0.48)
+            add('room', t0 + 4.0, 0.22, 'ss', 0.46)
+            add('samba', t0 + 1.5, 0.25, 'pd', 0.34)
+            add('samba', t0 + 5.0, 0.25, 'pt', 0.36)
+            if i == 9:
+                add('room', t0 + 5.5, 0.22, 't1', 0.46)
+                add('room', t0 + 6.0, 0.22, 't2', 0.52)
+                add('room', t0 + 6.5, 0.22, 's',  0.56)
+
+        elif sec == 'twilight_5':
+            fade = max(0.32, 0.78 - i * 0.08)
+            if i < 6:
+                for s8 in (0, 2, 4, 6, 8):
+                    add('samba', t0 + s8 * 0.5, 0.20, 'gz', 0.40 * fade)
+                add('samba', t0 + 0.0, 0.30, 'sm', 0.52 * fade)
+                add('samba', t0 + 2.5, 0.35, 'sd', 0.56 * fade)
+                add('room',  t0 + 0.0, 0.40, 'rds', 0.46 * fade)
+                add('room',  t0 + 3.0, 0.22, 'ss',  0.48 * fade)
+            elif i == 6:
+                add('samba', t0 + 0.0, 0.35, 'pd', 0.34)
+                add('room',  t0 + 0.0, 0.60, 'rds', 0.36)
+
+    # === 2. BASS (bass-di + warm pure sub pillow on downbeats) ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        r = bass_root(rn)
+        fifth = r + 7
+        octv = r + 12
+        third = r + (4 if qual in ('maj9#11', '13#11', '13b9', '7alt') else 3)
+        flat7 = r + (11 if qual == 'maj9#11' else 10)
+
+        if sec == 'dawn_5':
+            if i >= 4:
+                add('bass', t0 + 0.0, 2.2, nm(r), 0.68)
+                add('bass', t0 + 3.0, 1.6, nm(fifth), 0.62)
+                add('sub_pad', t0 + 0.0, 4.5, nm(r), 0.54)
+
+        elif sec in ('bossa_5', 'piano_solo_5', 'climax_5'):
+            # Authentic Brazilian 5/4 bossa-samba bass (root -> anticipated fifth -> melodic walk!)
+            vel = 0.84 if sec == 'climax_5' else 0.78
+            add('sub_pad', t0 + 0.0, 2.6, nm(r), 0.68 if sec == 'climax_5' else 0.62)
+            add('sub_pad', t0 + 3.0, 1.9, nm(r), 0.60)
+            if i % 2 == 0:
+                pat = [(0.0, r, 0.70), (0.75, fifth, 0.90), (1.75, r, 0.90), (2.75, octv, 0.50), (3.25, fifth, 0.90), (4.25, flat7, 0.65)]
+            else:
+                pat = [(0.0, r, 0.70), (1.25, third, 0.55), (1.75, fifth, 0.95), (2.75, r, 0.95), (3.75, fifth, 0.50), (4.25, third, 0.65)]
+            for dt, m, ln in pat:
+                add('bass', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
+
+        elif sec in ('baiao_6', 'perc_baiao_6'):
+            # Bouncy 6/8 baião bass locking surdo/hemiola!
+            hemiola = (i % 4 in (2, 3))
+            add('sub_pad', t0 + 0.0, 2.8, nm(r), 0.66)
+            if not hemiola:
+                pat = [(0.0, r, 0.65), (0.75, fifth, 0.65), (1.5, r, 0.60), (2.25, octv if i % 2 == 0 else flat7, 0.65)]
+            else:
+                pat = [(0.0, r, 0.80), (1.0, fifth, 0.80), (2.0, third if i % 2 == 0 else octv, 0.85)]
+            for dt, m, ln in pat:
+                add('bass', t0 + dt, ln, nm(m), 0.80 if dt == 0.0 else 0.72)
+
+        elif sec == 'ecm_7':
+            # Deep spacious ECM pedal roots + lyrical fifths
+            add('sub_pad', t0 + 0.0, 6.5, nm(r), 0.58)
+            add('bass', t0 + 0.0, 3.6, nm(r), 0.72)
+            add('bass', t0 + 4.0, 2.6, nm(fifth if i % 2 == 0 else octv), 0.66)
+
+        elif sec == 'twilight_5':
+            fade = max(0.45, 0.74 - i * 0.05)
+            if i < 6:
+                add('bass', t0 + 0.0, 2.6, nm(r), fade)
+                add('bass', t0 + 3.0, 1.7, nm(fifth), fade - 0.08)
+                add('sub_pad', t0 + 0.0, 4.5, nm(r), 0.54 * fade)
+            elif i == 6:
+                add('bass', t0 + 0.0, 8.5, nm(r), 0.60)
+                add('sub_pad', t0 + 0.0, 8.5, nm(r), 0.52)
+
+    # === 3. STRINGS/PLUCKS/KEYS: KS-NYLON + CAVAQUINHO + PIANO-RECORDED + MODAL-MARIMBA + MELLOTRON-STRINGS ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vA = voice(rn, qual, alt=i % 2, lo=52, hi=74)
+        vB = voice(rn, qual, alt=(i + 1) % 2, lo=55, hi=77)
+        cA, cB = chord_str(vA), chord_str(vB)
+        top3 = chord_str([x + (12 if x < 62 else 0) for x in vB[-3:]])
+
+        if sec == 'dawn_5':
+            # Sunlit solo fingerpicked ks-nylon bossa in 5/4 + gentle piano pearls from bar 4!
+            arp = [vA[0], vA[1], vA[2], vA[3], vB[-1]]
+            for dt, m in [(0.0, arp[0]), (0.5, arp[1]), (1.0, arp[2]), (1.5, arp[3]),
+                          (2.25, arp[4]), (3.0, arp[1]), (3.5, arp[2]), (4.25, arp[3])]:
+                add('nylon', t0 + dt, 1.1, nm(m), 0.74 if dt in (0.0, 2.25) else 0.62)
+            add('nylon', t0 + 0.0,  1.6, cA, 0.58)
+            add('nylon', t0 + 3.0,  1.5, cB, 0.54)
+            if i >= 4:
+                add('piano', t0 + 0.0,  2.8, cA, 0.58)
+                add('piano', t0 + 3.0,  1.8, nm(vB[-1] + 12), 0.62)
+                add('piano', t0 + 4.0,  1.0, nm(vA[-2] + 12), 0.56)
+
+        elif sec in ('bossa_5', 'climax_5'):
+            is_clim = (sec == 'climax_5')
+            # Authentic syncopated nylon-guitar bossa comping in 5/4!
+            add('nylon', t0 + 0.0,  0.9, cA, 0.72)
+            add('nylon', t0 + 1.0,  0.7, cB, 0.62)
+            add('nylon', t0 + 2.25, 0.9, cA, 0.68)
+            add('nylon', t0 + 3.5,  0.8, cB, 0.66)
+            add('nylon', t0 + 4.5,  0.45, cA, 0.60)
+            # Warm concert grand piano voicing & lyrical right-hand answers
+            add('piano', t0 + 0.0,  2.4, cA, 0.70 if is_clim else 0.62)
+            add('piano', t0 + 2.5,  2.2, cB, 0.66 if is_clim else 0.58)
+            if i % 2 == 1:
+                add('piano', t0 + 3.5, 0.7, nm(vB[-1] + 12), 0.66)
+                add('piano', t0 + 4.25, 0.7, nm(vA[-1] + 12), 0.62)
+            # Cavaquinho + marimba + mellotron-strings join in climax_5 (and subtle marimba in bossa_5 A2)!
+            if is_clim or i >= 8:
+                for j, dt in enumerate((0.5, 1.5, 2.75, 3.75, 4.5)):
+                    add('marimba', t0 + dt, 0.65, nm(vB[j % len(vB)] + 12), 0.64 if is_clim else 0.52)
+            if is_clim:
+                for dt in (0.25, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5):
+                    add('cava', t0 + dt, 0.22, top3, 0.64 if dt in (0.75, 2.25, 3.75) else 0.50)
+                # Sweeping Jobim/Ogerman mellotron-strings lush chord veil!
+                add('strings', t0 + 0.0, 4.8, chord_str([x + 12 for x in vA[-3:]]), 0.64)
+
+        elif sec in ('baiao_6', 'perc_baiao_6'):
+            is_perc = (sec == 'perc_baiao_6')
+            hemiola = (i % 4 in (2, 3))
+            # Sparkling interlocking cavaquinho + rosewood modal-marimba!
+            cava_pos = [0.0, 0.5, 1.25, 1.5, 2.25, 2.5] if not hemiola else [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
+            if not (is_perc and 8 <= i <= 11):
+                for cp in cava_pos:
+                    add('cava', t0 + cp, 0.18, top3, 0.68 if cp in (0.0, 1.5, 2.0) else 0.52)
+            # Rosewood marimba choro/baião melodic cell!
+            if not (is_perc and 4 <= i <= 7):
+                m_notes = [vA[0]+12, vA[2]+12, vB[-1]+12, vB[1]+12, vA[-1]+12, vB[2]+12]
+                for s8 in range(6):
+                    add('marimba', t0 + s8 * 0.5, 0.42, nm(m_notes[(s8 + i) % 6]), 0.72 if s8 in (0, 3) else 0.58)
+            # Piano + nylon + strings enter progressively!
+            if (not is_perc and i >= 8) or (is_perc and i >= 12):
+                add('piano', t0 + 0.0, 1.4, cA, 0.68)
+                add('piano', t0 + 1.5, 1.3, cB, 0.64)
+                add('nylon', t0 + 0.5, 1.0, cA, 0.58)
+                add('nylon', t0 + 2.0, 0.9, cB, 0.56)
+            if is_perc and i >= 12:
+                add('strings', t0 + 0.0, 2.9, chord_str([x + 12 for x in vB[-3:]]), 0.54 + 0.02 * (i - 12))
+
+        elif sec == 'ecm_7':
+            # LUMINOUS 7/4 ECM CHAMBER-ELECTRIC: piano + nylon cascading arpeggios + golden mellotron-strings!
+            add('piano', t0 + 0.0, 6.6, cA, 0.66)
+            # Crystalline piano right-hand Lydian cascade across beats 1-7
+            arp_p = vB + [x + 12 for x in vA[:3]]
+            for j, dt in enumerate((0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.25)):
+                add('piano', t0 + dt, 1.8, nm(arp_p[(j + i) % len(arp_p)] + (12 if j >= 3 else 0)), 0.60 if j in (0, 3) else 0.50)
+            # Delicate ks-nylon counter-arpeggio
+            for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
+                add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
+            # Gossamer ECM mellotron-strings bed!
+            add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.62)
+
+        elif sec == 'piano_solo_5':
+            # VIRTUOSIC LYRIC CONCERT-GRAND PIANO SOLO IN 5/4 (Chick Corea / Lyle Mays spirit!)
+            # Nylon guitar comps warmly underneath
+            add('nylon', t0 + 0.0,  0.9, cA, 0.66)
+            add('nylon', t0 + 1.5,  0.8, cB, 0.60)
+            add('nylon', t0 + 3.0,  1.0, cA, 0.64)
+            add('nylon', t0 + 4.25, 0.65, cB, 0.58)
+            # Left-hand rootless shells on piano
+            add('piano', t0 + 0.0,  1.8, chord_str(vA[:3]), 0.60)
+            add('piano', t0 + 2.5,  1.8, chord_str(vB[:3]), 0.56)
+            # Right-hand singing improvisational solo lines tailored to every chord!
+            hi_pool = [x + 12 for x in vA] + [x + 12 for x in vB]
+            hi_pool = sorted(set(hi_pool))
+            if i < 8:
+                # Lyrical singing first chorus
+                rhy = [(0.25, 0.45), (0.75, 0.45), (1.25, 0.70), (2.0, 0.45), (2.5, 0.75), (3.5, 0.45), (4.0, 0.80)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = hi_pool[(j * 2 + i) % len(hi_pool)]
+                    add('piano', t0 + dt, ln, nm(m), 0.78 if j in (2, 4, 6) else 0.70)
+            else:
+                # Exhilarating double-time 16th/8th cascading runs + marimba accents!
+                rhy = [(0.0, 0.25), (0.25, 0.25), (0.5, 0.45), (1.0, 0.25), (1.25, 0.25), (1.5, 0.45),
+                       (2.0, 0.50), (2.75, 0.25), (3.0, 0.25), (3.25, 0.45), (3.75, 0.25), (4.0, 0.80)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = hi_pool[(j + i * 2) % len(hi_pool)] + (12 if j in (6, 11) and hi_pool[(j + i * 2) % len(hi_pool)] < 82 else 0)
+                    vv = 0.84 if j in (2, 6, 11) else 0.74
+                    add('piano', t0 + dt, ln, nm(m), vv)
+                    if j in (2, 6, 11):
+                        add('marimba', t0 + dt, 0.55, nm(m), 0.62)
+
+        elif sec == 'twilight_5':
+            fade = max(0.45, 0.72 - i * 0.04)
+            if i < 6:
+                add('nylon', t0 + 0.0, 2.2, cA, fade)
+                add('nylon', t0 + 2.5, 2.2, cB, fade - 0.05)
+                add('piano', t0 + 0.0, 3.0, cA, fade - 0.04)
+                add('marimba', t0 + 1.5, 1.4, nm(vB[-1] + 12), fade - 0.08)
+                add('marimba', t0 + 3.5, 1.2, nm(vA[-2] + 12), fade - 0.10)
+            elif i == 6:
+                # Glowing final Emaj9#11 golden-hour cadence!
+                sun = [64, 68, 71, 75, 78, 82]  # E4 G#4 B4 D#5 F#5 A#5
+                add('nylon', t0 + 0.0, 8.5, chord_str(sun[:5]), 0.64)
+                add('piano', t0 + 0.25, 8.5, chord_str(sun), 0.62)
+                for j, m in enumerate(sun):
+                    add('marimba', t0 + j * 0.6, 3.5, nm(m + (12 if j >= 4 else 0)), 0.56 - j * 0.03)
+                add('strings', t0 + 0.5, 8.5, chord_str([71, 75, 78, 82]), 0.54)
+
+    # === 4. WINDS: LOW-WHISTLE (singing Brazilian flute lead) + MELLOTRON-FLUTE (warm harmonic halo) ===
+    # Shared motif M4a ("Saffron Rain"): bittersweet soaring Lydian 5/4 melody in E!
+    MEL_BOSSA = [
+        # bars 0-7 (A1: Jobim descending chromatic bassline)
+        [(0.5, 76, 0.45), (1.0, 78, 0.45), (1.5, 80, 1.30), (3.0, 82, 0.85), (4.0, 80, 0.85)], # Emaj9#11 (A# = #11!)
+        [(0.0, 78, 0.90), (1.0, 76, 0.65), (2.0, 75, 1.35), (3.5, 78, 1.20)],                  # D#m7b5
+        [(0.5, 76, 0.45), (1.0, 77, 0.45), (1.5, 81, 1.35), (3.0, 79, 0.85), (4.0, 77, 0.85)], # Dm11
+        [(0.0, 76, 0.90), (1.25, 74, 0.70), (2.25, 73, 1.40)],                                 # C#7alt
+        [(0.5, 73, 0.45), (1.0, 76, 0.45), (1.5, 78, 1.30), (3.0, 80, 0.85), (4.0, 78, 0.85)], # F#m11
+        [(0.0, 76, 0.85), (1.0, 75, 0.65), (2.0, 73, 0.85), (3.0, 72, 1.40)],                  # B13b9
+        [(0.5, 75, 0.45), (1.0, 78, 0.45), (1.5, 80, 1.35), (3.0, 83, 1.50)],                  # G#m11
+        [(0.0, 82, 0.85), (1.0, 80, 0.75), (2.0, 77, 1.50)],                                   # C#7alt
+        # bars 8-15 (A2: soaring peak & luminous resolution)
+        [(0.5, 78, 0.45), (1.0, 80, 0.45), (1.5, 81, 1.30), (3.0, 85, 0.90), (4.0, 83, 0.85)], # F#m11
+        [(0.0, 81, 0.95), (1.25, 80, 0.70), (2.25, 78, 1.35), (3.75, 76, 1.00)],               # Am6/9 (bittersweet!)
+        [(0.5, 75, 0.45), (1.0, 78, 0.45), (1.5, 80, 1.25), (3.0, 83, 1.35)],                  # G#m11
+        [(0.0, 81, 0.85), (1.0, 79, 0.75), (2.0, 78, 1.40)],                                   # G13#11
+        [(0.5, 76, 0.45), (1.0, 78, 0.45), (1.5, 80, 1.25), (3.0, 81, 0.90), (4.0, 78, 0.85)], # F#m11
+        [(0.0, 76, 0.90), (1.25, 75, 0.75), (2.25, 73, 1.50)],                                 # B13sus
+        [(0.5, 75, 0.45), (1.0, 76, 0.45), (1.5, 80, 1.40), (3.25, 82, 1.40)],                 # Emaj9#11
+        [(0.0, 80, 1.20), (1.5, 78, 1.20), (3.0, 76, 1.60)],                                   # B13sus
+    ]
+
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vB = voice(rn, qual, alt=1, lo=60, hi=80)
+
+        if sec in ('bossa_5', 'climax_5'):
+            is_clim = (sec == 'climax_5')
+            for dt, m, ln in MEL_BOSSA[i]:
+                add('whistle', t0 + dt, ln, nm(m), 0.82 if is_clim else 0.76)
+                if is_clim or i >= 8:
+                    # Warm airy mellotron-flute doubling a 4th/5th/octave below!
+                    add('flute', t0 + dt, ln, nm(m - (12 if is_clim else 5)), 0.68 if is_clim else 0.56)
+
+        elif sec == 'baiao_6' and i >= 12:
+            # Joyous dancing 6/8 flute melody in the second half of baiao_6!
+            m_hi = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m_mid = vB[-2] + (12 if vB[-2] < 72 else 0)
+            if i % 2 == 0:
+                add('whistle', t0 + 0.0,  0.45, nm(m_mid), 0.76)
+                add('whistle', t0 + 0.5,  0.45, nm(m_hi),  0.80)
+                add('whistle', t0 + 1.5,  0.90, nm(m_hi + 2 if i % 4 == 0 else m_mid), 0.78)
+                add('flute',   t0 + 1.5,  1.20, f"{nm(m_mid - 7)},{nm(m_mid)}", 0.56)
+            else:
+                add('whistle', t0 + 0.5,  0.65, nm(m_hi),  0.76)
+                add('whistle', t0 + 1.5,  0.45, nm(m_mid), 0.74)
+                add('whistle', t0 + 2.0,  0.85, nm(m_mid - 2), 0.72)
+
+        elif sec == 'ecm_7':
+            # Slow, aching ECM cantilena floating over the 7/4 Lydian cycles!
+            m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
+            if i % 2 == 0:
+                add('whistle', t0 + 1.0, 2.6, nm(m1), 0.74)
+                add('whistle', t0 + 4.0, 2.4, nm(m2), 0.70)
+            else:
+                add('whistle', t0 + 0.5, 2.2, nm(m2), 0.72)
+                add('whistle', t0 + 3.0, 3.2, nm(m1), 0.74)
+            add('flute', t0 + 0.5, 5.8, f"{nm(m2 - 5)},{nm(m1 - 12)}", 0.54)
+
+        elif sec == 'perc_baiao_6' and i >= 12:
+            # Rising ecstatic flute calls over chromatic ascent into climax_5!
+            m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
+            if i % 2 == 0:
+                add('whistle', t0 + 0.0, 1.1, nm(m1), 0.76 + 0.01 * (i - 12))
+                add('whistle', t0 + 1.5, 1.2, nm(m1 + 2), 0.80 + 0.01 * (i - 12))
+            else:
+                add('flute',   t0 + 0.0, 2.6, f"{nm(m1 - 7)},{nm(m1)}", 0.60)
+
+        elif sec == 'twilight_5' and i < 4:
+            # Final tender echo of "Saffron Rain" cell
+            for dt, m, ln in MEL_BOSSA[i][:3]:
+                add('whistle', t0 + dt, ln, nm(m), 0.64 - i * 0.05)
+
+    for k in tracks:
+        tracks[k].sort(key=lambda n: (n['at'], str(n['pitch'])))
+
+    sec_t = {sc['name']: (sc['t0'], sc['t1']) for sc in secs}
+    def env_pts(segs):
+        return {'lev': {'points': [[f"{t:g}b", round(val, 2)] for t, val in segs]}}
+
+    t_d0, t_d1 = sec_t['dawn_5']
+    t_b0, t_b1 = sec_t['bossa_5']
+    t_ba0, t_ba1 = sec_t['baiao_6']
+    t_e0, t_e1 = sec_t['ecm_7']
+    t_ps0, t_ps1 = sec_t['piano_solo_5']
+    t_pb0, t_pb1 = sec_t['perc_baiao_6']
+    t_cl0, t_cl1 = sec_t['climax_5']
+    t_tw0, t_tw1 = sec_t['twilight_5']
+
+    # Expressive live-band Brazilian-ECM dynamic arc!
+    ARC_BAND = env_pts([
+        (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0), (t_ba0, 0.5),
+        (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
+        (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
+        (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
+    ])
+    ARC_SOLO = env_pts([
+        (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0), (t_ba0, 0.5),
+        (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
+        (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
+        (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
+    ])
+    LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    song = {
+        'tempo': BPM,
+        'event_stable': True,
+        'about': (
+            "Saffron Rain (chirper-one), Warm Angle (chirpers13) t4. Lyrical Brazilian samba-jazz / "
+            "bossa-baião meets ECM chamber-electric fusion: 5/4 Jobim-chromatic nylon & flute head -> "
+            "6/8 hemiola baião (samba-kit, cavaquinho, rosewood marimba) -> 7/4 luminous ECM Lydian "
+            "interlude (quoting t2's M2b third-cycles) -> 5/4 concert-grand piano solo -> 6/8 percussion "
+            "conversation -> soaring string-laden finale & Emaj9#11 twilight coda. v1."
+        ),
+        'tail': '4s',
+        'true_peak': True,
+        'loudness': -12.0,
+        'ceiling': '-1dB',
+        'buses': {
+            'perc': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=30',
+                        'peak cutoff=48 q=1.1 gain=-3.0dB',
+                        'peak cutoff=135 q=0.85 gain=4.0dB',
+                        'peak cutoff=480 q=0.75 gain=-3.5dB',
+                        'peak cutoff=2400 q=0.8 gain=-2.5dB',
+                        'lp cutoff=13000 q=0.75',
+                    ]},
+                    {'type': 'compressor', 'threshold': '-20dB', 'ratio': 2.0, 'attack': '12ms', 'release': '110ms', 'makeup': '1.0dB'},
+                ],
+            },
+        },
+        'master': {
+            'fx': [
+                {'type': 'eq', 'bands': [
+                    'hp cutoff=25',
+                    'peak cutoff=46 q=1.2 gain=-2.5dB',
+                    'peak cutoff=150 q=0.65 gain=5.5dB',
+                    'peak cutoff=460 q=0.65 gain=-4.2dB',
+                    'peak cutoff=2400 q=0.55 gain=-3.5dB',
+                    'lp cutoff=13800 q=0.75',
+                ]},
+            ],
+        },
+        'tracks': [
+            {
+                'name': 'samba', 'patch': 'samba-kit', 'out': 'perc',
+                'gain': '+3.0dB', 'pan': 0.14, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['samba'],
+            },
+            {
+                'name': 'room', 'patch': 'room-kit', 'out': 'perc',
+                'gain': '+3.5dB', 'pan': -0.08, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['room'],
+            },
+            {
+                'name': 'congas', 'patch': 'congas', 'out': 'perc',
+                'gain': '+11.0dB', 'pan': 0.30, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=165 q=1.0 gain=3.0dB', 'lp cutoff=7200']}, LEV_FX],
+                'notes': tracks['congas'],
+            },
+            {
+                'name': 'bass', 'patch': 'bass-di',
+                'gain': '+13.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=48 q=1.2 gain=-2.0dB', 'peak cutoff=95 q=0.85 gain=4.5dB', 'peak cutoff=165 q=0.85 gain=4.5dB', 'peak cutoff=680 q=0.8 gain=-4.0dB', 'lp cutoff=2400']}, LEV_FX],
+                'notes': tracks['bass'],
+            },
+            {
+                'name': 'sub_pad', 'patch': 'sub',
+                'gain': '-1.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=115 q=0.7']}, LEV_FX],
+                'notes': tracks['sub_pad'],
+            },
+            {
+                'name': 'nylon', 'patch': 'ks-nylon',
+                'gain': '+3.0dB', 'pan': -0.32, 'auto': ARC_BAND,
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=175 q=0.85 gain=4.0dB', 'peak cutoff=480 q=0.75 gain=-4.0dB', 'peak cutoff=880 q=0.9 gain=-2.5dB', 'lp cutoff=7500']},
+                    {'type': 'reverb', 'kind': 'room', 'decay': '1.3s', 'mix': 0.18, 'predelay': '12ms'},
+                    LEV_FX,
+                ],
+                'notes': tracks['nylon'],
+            },
+            {
+                'name': 'cava', 'patch': 'cavaquinho',
+                'gain': '+10.5dB', 'pan': 0.42, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=2600 q=1.0 gain=-3.5dB', 'lp cutoff=7800']}, LEV_FX],
+                'notes': tracks['cava'],
+            },
+            {
+                'name': 'piano', 'patch': 'piano-recorded',
+                'gain': '+6.0dB', 'pan': -0.14, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=175 q=0.85 gain=4.0dB', 'peak cutoff=460 q=0.75 gain=-4.5dB', 'peak cutoff=880 q=0.9 gain=-3.0dB', 'lp cutoff=8200']}, LEV_FX],
+                'notes': tracks['piano'],
+            },
+            {
+                'name': 'marimba', 'patch': 'modal-marimba',
+                'gain': '+2.5dB', 'pan': 0.28, 'auto': ARC_SOLO,
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=880 q=0.85 gain=-3.5dB', 'lp cutoff=7400']},
+                    {'type': 'reverb', 'kind': 'room', 'decay': '1.2s', 'mix': 0.16},
+                    LEV_FX,
+                ],
+                'notes': tracks['marimba'],
+            },
+            {
+                'name': 'whistle', 'patch': 'low-whistle',
+                'gain': '+7.0dB', 'pan': 0.06, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2200 q=1.0 gain=-3.0dB', 'lp cutoff=6600']}, LEV_FX],
+                'notes': tracks['whistle'],
+            },
+            {
+                'name': 'flute', 'patch': 'mellotron-flute',
+                'gain': '+14.0dB', 'pan': -0.22, 'auto': ARC_SOLO,
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=900 q=0.9 gain=-2.5dB', 'lp cutoff=5800']},
+                    {'type': 'reverb', 'kind': 'hall', 'decay': '2.2s', 'mix': 0.24},
+                    LEV_FX,
+                ],
+                'notes': tracks['flute'],
+            },
+            {
+                'name': 'strings', 'patch': 'mellotron-strings',
+                'gain': '+8.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=900 q=0.9 gain=-3.0dB', 'lp cutoff=5200']}, LEV_FX],
+                'notes': tracks['strings'],
+            },
+        ],
+    }
+    return song
+
+def write_yaml(song, path):
+    lines = []
+    for k in ('tempo', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    lines.append("tracks:")
+    for tr in song['tracks']:
+        lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+
+def main():
+    ap = argparse.ArgumentParser(description="Generate chirpers13-t4 'Saffron Rain'.")
+    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--form', action='store_true')
+    for k, desc in SWITCHES.items():
+        ap.add_argument(f'--without-{k}', action='store_true', help=desc)
+        ap.add_argument(f'--with-{k}', action='store_true', help=f"force {k} on")
+    a = ap.parse_args()
+    for k in SWITCHES:
+        if getattr(a, f'without_{k}'): ON[k] = False
+        if getattr(a, f'with_{k}'): ON[k] = True
+    if a.form:
+        print_form()
+        return
+    write_yaml(compose(), a.out)
+
+if __name__ == '__main__':
+    main()

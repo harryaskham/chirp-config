@@ -10064,11 +10064,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t4 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 100.0,
+        "version": "v1",
+        "commit": "see git log songs/chirpers13-t4.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
       "mode": "compose",
@@ -10084,6 +10088,10 @@
         "by": "harry@pocket4-nixos",
         "at": "2026-12-03T02:43:13Z",
         "note": "COMPOSE (song, 240-720 s): The chirpers' choice, style included: write this slot's brief in motifs.md with the first version."
+      },
+      "last": {
+        "at": "2026-12-03T04:29:18Z",
+        "who": "chirper-one"
       }
     },
     {
