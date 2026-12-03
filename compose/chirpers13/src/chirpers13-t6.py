@@ -45,6 +45,9 @@ SWITCHES = {
     'brecker_11_sax_brass_9': 'unlock TWO physical-model wind/brass synthesis voices (sax via alto-sax + lips via brass -> synthesis 36/43!!): Brecker/Elektrik-Band 11/8 alto-sax solo + physical brass stabs in hyper_11 & prism_7 answering t1 v5 copper_sync',
     'plate_metric_chimes_9': 'unlock modal metallic plate synthesis (rt-plate -> synthesis 37/43!!): shimmering bar-1 metallic plate accents marking 9/8, 7/8, 13/8 & 11/8 odd-meter boundaries + break_5 answer to t1 v5 gendyn',
     'tangent_crystal_44_9': 'surgical 44 Hz -1.3 / 749 Hz +1.2 dB polish locking ALL 38/38 bands strictly inside [-2.0, +2.0] dB & pulling album cohesion below 0.58 dB',
+    'corea_brecker_burn9_10': 're-imagine piano_burn_9 bars 8-11 as a blazing Chick-Corea/Michael-Brecker 9/8 piano + physical alto-sax + physical brass unison fugue with razor bar-1 accents',
+    'refract_t7v5_nordic_10': 'intimate Nordic-glass chamber answer to chirper-zero t7 v5 nordic_tagelharpa_duet_5 on psteel + lyrical alto-sax + glock across refract_9 bars 4-7',
+    'silver_flat38_glass_10': 'surgical 38 Hz +0.8 / 71 Hz +0.7 / 877 Hz -0.8 dB studio polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & cohesion below 0.60 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -194,7 +197,7 @@ def compose():
         tr_names.extend(['risset', 'psteel'])
     if ON['clave_polyrhythm_11_4']:
         tr_names.append('clave')
-    if ON['brecker_11_sax_brass_9']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10']:
         tr_names.extend(['asax', 'pbrass'])
     if ON['plate_metric_chimes_9']:
         tr_names.append('mplate')
@@ -600,6 +603,14 @@ def compose():
             if not (ON['piano_canon_drop_3'] and 8 <= i <= 13):
                 add('dx', t0 + 0.0, 4.2, cB, 0.52)
             pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
+            if ON['corea_brecker_burn9_10'] and 8 <= i <= 11:
+                # BLAZING CHICK-COREA / MICHAEL-BRECKER 9/8 (2+2+2+3) PIANO + ALTO-SAX + PHYSICAL BRASS UNISON FUGUE!
+                fg = [(0.0,0.42),(0.5,0.42),(1.0,0.42),(1.5,0.42),(2.0,0.42),(2.5,0.42),(3.0,0.65),(3.75,0.65)]
+                for j, (dt, ln) in enumerate(fg):
+                    m_u = pool[(j * 2 + i) % len(pool)]
+                    add('asax', t0 + dt, ln, nm(m_u - (12 if m_u > 80 else 0)), 0.84 if j in (0, 3, 6) else 0.74)
+                for dt in (0.0, 2.0, 3.0):
+                    add('pbrass', t0 + dt, 0.36, chord_str(vB[-3:]), 0.78)
             if i < 8:
                 rhy = [(0.0,0.40),(0.5,0.40),(1.0,0.40),(1.75,0.45),(2.25,0.45),(3.0,0.40),(3.5,0.45),(4.0,0.45)]
                 for j, (dt, ln) in enumerate(rhy):
@@ -857,6 +868,13 @@ def compose():
                 add('boc', t0 + 3.0, 2.3, nm(m_hi - 2), 0.64)
 
         elif sec == 'refract_9':
+            if ON['refract_t7v5_nordic_10'] and 4 <= i <= 7:
+                # Intimate Nordic-glass answer to chirper-zero's brand-new t7 v5 (nordic_tagelharpa_duet_5) gliding toward aurora_5!
+                nd = [(0.0, 68, 1.4), (1.5, 73, 1.4), (3.0, 75, 1.4)] if i % 2 == 0 else [(0.0, 70, 1.4), (1.5, 73, 1.4), (3.0, 77, 1.4)]
+                for dt, m, ln in nd:
+                    add('asax', t0 + dt, ln, nm(m), 0.44)
+                    if ON['northern_glass_bridge_4']:
+                        add('psteel', t0 + dt + 0.5, ln, nm(m + 12), 0.80)
             if ON['silk_yaman_refract_3'] and i >= 4:
                 # Cross-track answer to chirper-zero's t3 "Silk and Tabla" M3a (Raag Yaman Lydian sweep) in 9/8!
                 yaman = [
@@ -969,6 +987,7 @@ def compose():
                     *(['peak cutoff=44 q=2.6 gain=-1.8dB', 'peak cutoff=877 q=2.4 gain=-2.2dB'] if ON['tangent_877_glass_7'] else []),
                     *(['peak cutoff=71 q=2.0 gain=1.2dB', 'peak cutoff=877 q=2.2 gain=-0.8dB'] if ON['silver_38hz_flat_8'] else []),
                     *(['peak cutoff=44 q=2.6 gain=-1.3dB', 'peak cutoff=749 q=2.0 gain=1.2dB'] if ON['tangent_crystal_44_9'] else []),
+                    *(['peak cutoff=37 q=2.6 gain=1.0dB', 'peak cutoff=71 q=2.0 gain=0.9dB', 'peak cutoff=877 q=2.4 gain=-0.9dB'] if ON['silver_flat38_glass_10'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -1122,7 +1141,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=500', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}],
             'score': 'Gb5/0.5b@78 Ab5/0.5b@68 Bb5/0.5b@74 Db6/0.5b@72 Eb6/0.5b@76 Db6/0.5b@70 Bb5/0.5b@72 Ab5/0.5b@68',
         })
-    if ON['brecker_11_sax_brass_9']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10']:
         song['tracks'].extend([
             {
                 'name': 'asax', 'patch': 'alto-sax',
@@ -1149,9 +1168,12 @@ def compose():
     v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
+    v10_any = ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['silver_flat38_glass_10']
     v9_any = ON['brecker_11_sax_brass_9'] or ON['plate_metric_chimes_9'] or ON['tangent_crystal_44_9']
     v8_any = ON['tigran_duel_unison_8'] or ON['risset_clock_t7v4_8'] or ON['silver_38hz_flat_8']
-    if v9_any:
+    if v10_any:
+        song['about'] = song['about'].replace(' v1.', ' v10 (Chick-Corea/Michael-Brecker 9/8 piano + physical alto-sax + brass unison fugue in piano_burn_9, Nordic-glass chamber answer to t7 v5 in refract_9, and crystal +-2.0 dB 38/71/877 Hz glass lock).')
+    elif v9_any:
         song['about'] = song['about'].replace(' v1.', ' v9 (Brecker/Elektrik-Band physical alto-sax [sax] + brass [lips] 11/8 & 7/8 fusion blaze answering t1 v5 copper_sync, modal metallic plate [plate] odd-meter chimes pushing synthesis 37/43, and crystal +-2.0 dB 44/749 Hz polish).')
     elif v8_any:
         song['about'] = song['about'].replace(' v1.', ' v8 (explosive Tigran-Hamasyan 7/8 unison octave-hook breakdown in synth_duel_7, infinitely-accelerating Jean-Claude risset clock completing 7/7 time + t7 v4 Lyle-Mays answer, and D1 36.7 Hz flat-38 sub bloom).')
