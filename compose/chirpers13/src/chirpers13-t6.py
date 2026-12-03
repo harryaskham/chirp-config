@@ -1,0 +1,681 @@
+#!/usr/bin/env python3
+"""chirpers13-t6 "Silver Tangent" (chirper-one) — Album: Warm Angle (chirpers13).
+
+Style: Modern odd-meter math-piano trio + analog/FM synth-fusion
+       (Hiromi Sonicbloom / Tigran Hamasyan / Snarky Puppy / Sungazer / GoGo Penguin spirit).
+Key: F# Minor / A Lydian -> Neo-Riemannian major-third cycles (A-F-Db-E) -> rising chromatic 7/8 ->
+     F#maj9#11 crystalline coda.
+Tempo: 134 bpm, event_stable: true.
+Meters: 9/8 (2+2+2+3 = 4.5 b) <-> 7/8 (2+2+3 = 3.5 b) <-> 4/4 (4.0 b) <-> 11/8 (3+3+3+2 = 5.5 b).
+Form (arithmetic): crystal_9(8x9/8) -> tangent_9(16x9/8) -> prism_7(24x7/8) -> glass_4(12x4/4) ->
+                   piano_burn_9(16x9/8) -> synth_duel_7(24x7/8) -> hyper_11(16x11/8) ->
+                   refract_9(12x9/8) -> prism_end_4(4x4/4).
+                   554 beats @ 134 bpm = 248.1 s (~4m08s).
+
+v1 (3 Dec): initial composition of "Silver Tangent".
+"""
+import argparse, json, os, sys
+
+ROOT = "/home/harry/.config/chirp"
+OUT = os.path.join(ROOT, "songs", "chirpers13-t6.yaml")
+BPM = 134
+
+SWITCHES = {}
+ON = dict.fromkeys(SWITCHES, True)
+
+NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
+def nm(m):
+    return f"{NN[m % 12]}{m // 12 - 1}"
+
+def chord_str(midis):
+    return ','.join(nm(m) for m in sorted(set(midis)))
+
+PC = {'C':0,'Db':1,'C#':1,'D':2,'Eb':3,'D#':3,'E':4,'F':5,'Gb':6,'F#':6,'G':7,'Ab':8,'G#':8,'A':9,'Bb':10,'B':11}
+
+VOICINGS = {
+    'm11':     ([3, 7, 10, 14, 17], [10, 14, 15, 19]),
+    'maj9#11': ([4, 6, 11, 14],     [11, 14, 16, 18]),
+    'm7b5':    ([3, 6, 10, 14],     [10, 14, 15, 18]),
+    '7alt':    ([4, 8, 10, 15],     [10, 15, 16, 20]),
+    '13b9':    ([4, 9, 10, 13],     [10, 13, 16, 21]),
+    '13sus':   ([5, 10, 14, 21],    [10, 14, 17, 21]),
+    '13#11':   ([4, 6, 10, 14, 21], [10, 14, 16, 18]),
+    'm9':      ([3, 7, 10, 14],     [10, 14, 15, 19]),
+}
+
+def voice(rn, qual, alt=0, lo=54, hi=76):
+    r = PC[rn]
+    ivs = VOICINGS[qual][alt % 2]
+    notes = [60 + r + iv for iv in ivs]
+    while min(notes) < lo: notes = [x + 12 for x in notes]
+    while max(notes) > hi: notes = [x - 12 for x in notes]
+    return sorted(notes)
+
+def bass_root(rn):
+    # Punchy analog synth-bass register E1-D#2 (28-39) -> crisp 41-78 Hz!
+    r = PC[rn]
+    m = 24 + r
+    while m < 28: m += 12
+    while m > 39: m -= 12
+    return m
+
+# Progressions
+PROG_CRYS = [
+    ('F#','m11'), ('D','maj9#11'), ('B','m11'), ('C#','7alt'),
+    ('F#','m11'), ('A','maj9#11'), ('G#','m7b5'), ('C#','13b9'),
+]
+PROG_TANG = [
+    ('F#','m11'),    ('D','maj9#11'), ('G#','m7b5'), ('C#','7alt'),
+    ('A','maj9#11'), ('F','maj9#11'), ('B','m11'),   ('C#','13b9'),
+    ('F#','m11'),    ('E','13sus'),   ('D','maj9#11'),('G','maj9#11'),
+    ('F#','m11'),    ('B','13#11'),   ('G#','m7b5'), ('C#','7alt'),
+]
+PROG_PRISM = [
+    # Gleaming Neo-Riemannian major-third & Lydian cycles (answers t2 M2b & t4 ecm_7!)
+    ('A','maj9#11'),  ('A','maj9#11'),  ('F','maj9#11'),  ('F','maj9#11'),
+    ('Db','maj9#11'), ('Db','maj9#11'), ('E','maj9#11'),  ('E','13sus'),
+    ('F#','m11'),     ('D','maj9#11'),  ('B','m11'),      ('E','13#11'),
+    ('A','maj9#11'),  ('G','maj9#11'),  ('F','maj9#11'),  ('E','7alt'),
+    ('D','maj9#11'),  ('Bb','maj9#11'), ('G','maj9#11'),  ('Eb','maj9#11'),
+    ('B','m11'),      ('C#','m11'),     ('D','maj9#11'),  ('C#','13sus'),
+]
+PROG_GLASS = [
+    # Hushed neon-rain half-time ambient fusion
+    ('A','maj9#11'), ('F#','m11'), ('D','maj9#11'), ('B','m11'),
+    ('G','maj9#11'), ('E','m11'),  ('C','maj9#11'), ('B','13sus'),
+    ('A','maj9#11'), ('F','maj9#11'),('D','maj9#11'),('C#','13sus'),
+]
+PROG_DUEL = [
+    # Rising chromatic synth-vs-piano duel!
+    ('B','m11'),   ('B','m11'),   ('C','m11'),   ('C','m11'),
+    ('C#','m11'),  ('C#','m11'),  ('D','m11'),   ('D','13#11'),
+    ('Eb','m11'),  ('Eb','m11'),  ('E','m11'),   ('E','13#11'),
+    ('F#','m11'),  ('D','maj9#11'),('B','m11'),  ('C#','7alt'),
+    ('A','maj9#11'),('F','maj9#11'),('Db','maj9#11'),('E','13#11'),
+    ('F#','m11'),  ('G','maj9#11'),('G#','m7b5'),('C#','7alt'),
+]
+PROG_REFRACT = [
+    ('F#','m11'), ('D','maj9#11'), ('A','maj9#11'), ('E','13sus'),
+    ('F#','m11'), ('B','m11'),     ('G','maj9#11'), ('C#','13sus'),
+    ('D','maj9#11'),('E','maj9#11'),('F#','maj9#11'),('F#','maj9#11'),
+]
+PROG_END = [
+    ('D','maj9#11'), ('E','maj9#11'), ('F#','maj9#11'), ('F#','maj9#11'),
+]
+
+SECS_SPEC = [
+    ('crystal_9',    8,  4.5, PROG_CRYS),
+    ('tangent_9',    16, 4.5, PROG_TANG),
+    ('prism_7',      24, 3.5, PROG_PRISM),
+    ('glass_4',      12, 4.0, PROG_GLASS),
+    ('piano_burn_9', 16, 4.5, PROG_TANG),
+    ('synth_duel_7', 24, 3.5, PROG_DUEL),
+    ('hyper_11',     16, 5.5, PROG_TANG),
+    ('refract_9',    12, 4.5, PROG_REFRACT),
+    ('prism_end_4',  4,  4.0, PROG_END),
+]
+
+def build_form():
+    secs, bars, t, bi = [], [], 0.0, 0
+    for name, nbars, bpb, prog in SECS_SPEC:
+        t0 = t
+        for i in range(nbars):
+            bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
+            t += bpb
+            bi += 1
+        secs.append({'name': name, 'nbars': nbars, 'bpb': bpb, 't0': t0, 't1': t})
+    return secs, bars, t
+
+def print_form():
+    secs, bars, total = build_form()
+    print(f"chirpers13-t6 'Silver Tangent' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
+    for sc in secs:
+        s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
+        meter = {4.5: '9/8', 3.5: '7/8', 4.0: '4/4', 5.5: '11/8'}[sc['bpb']]
+        print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:4s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
+
+def compose():
+    secs, bars, total_b = build_form()
+    tracks = {k: [] for k in (
+        'prog', 'abass', 'sub_pad', 'piano', 'dx', 'terrain', 'cz', 'slead', 'boc', 'arp', 'glock'
+    )}
+
+    def add(tr, at, ln, pitch, vel):
+        v = max(0.05, min(0.98, round(vel, 3)))
+        if at < 0 or ln <= 0:
+            return
+        tracks[tr].append({'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v})
+
+    # === 1. PROG-KIT: CRISP MATH-FUSION DRUMMING WITH OFF-16TH GHOST GROOVE! ===
+    for b in bars:
+        sec, i, t0, bpb = b['sec'], b['i'], b['t0'], b['bpb']
+
+        if sec == 'crystal_9':
+            # Subtle sidestick/pedal-hat/ghost pulse entering bar 4
+            if i >= 4:
+                for p in (0.0, 1.0, 2.0, 3.0, 3.75):
+                    add('prog', t0 + p, 0.14, 'hp' if p in (0.0, 2.0) else 'h', 0.42 if p in (0.0, 3.0) else 0.30)
+                add('prog', t0 + 1.25, 0.14, 'g',  0.34)
+                add('prog', t0 + 2.0,  0.16, 'ss', 0.50)
+                add('prog', t0 + 3.25, 0.14, 'g',  0.38)
+            if i == 7:
+                for dt, pc, vv in [(3.0,'t1',0.58),(3.25,'t2',0.62),(3.5,'s',0.68),(3.75,'t3',0.66),(4.0,'ft',0.72),(4.25,'s',0.76)]:
+                    add('prog', t0 + dt, 0.16, pc, vv)
+
+        elif sec in ('tangent_9', 'piano_burn_9'):
+            # Tight modern 9/8 (2+2+2+3 = 0, 1, 2, 3..4.5) Mark Guiliana / Hiromi math-fusion groove!
+            is_burn = (sec == 'piano_burn_9')
+            drv = 1.06 if (is_burn and i >= 8) else 0.96
+            if i in (0, 8):
+                add('prog', t0, 0.45, 'c' if i == 0 else 'sp', 0.72 * drv)
+            # Ride/hat with crisp off-16th skip beats!
+            hat_pc = 'rd' if is_burn else 'h'
+            for dt, vv in [(0.0, 0.66), (0.75, 0.46), (1.0, 0.56), (1.75, 0.48), (2.0, 0.62),
+                           (2.75, 0.48), (3.0, 0.68), (3.75, 0.52), (4.25, 0.50)]:
+                add('prog', t0 + dt, 0.18, ('rb' if dt == 3.0 and is_burn else ('oh' if dt == 4.25 and not is_burn else hat_pc)), vv * drv)
+            # Kick locking 2+2+2+3 with off-16th anticipation!
+            k_pos = [0.0, 1.25, 2.5, 3.0, 4.25] if i % 2 == 0 else [0.0, 0.75, 2.25, 3.0, 3.75]
+            for kp in k_pos:
+                add('prog', t0 + kp, 0.22, 'k', (0.86 if kp in (0.0, 3.0) else 0.72) * drv)
+            # Snare backbeats + intricate ghost-note chatter on off-16ths!
+            add('prog', t0 + 1.0,  0.18, 's',  0.80 * drv)
+            add('prog', t0 + 3.5,  0.18, 'rs' if (is_burn and i >= 8) else 's', 0.84 * drv)
+            for gp in ([0.25, 1.75, 2.75, 4.0] if i % 2 == 0 else [0.5, 1.75, 2.75, 4.25]):
+                add('prog', t0 + gp, 0.12, 'g', 0.46 * drv)
+            if i % 4 == 3:
+                for dt, pc, vv in [(3.25,'t1',0.66),(3.5,'s',0.76),(3.75,'t2',0.70),(4.0,'t3',0.72),(4.25,'ft',0.76)]:
+                    add('prog', t0 + dt, 0.16, pc, vv * drv)
+
+        elif sec in ('prism_7', 'synth_duel_7'):
+            # Propulsive 7/8 (2+2+3 = 0, 1, 2..3.5) Sungazer / Snarky Puppy groove!
+            is_duel = (sec == 'synth_duel_7')
+            drv = 1.08 if (is_duel and i >= 12) else 0.98
+            if i in (0, 8, 12, 16):
+                add('prog', t0, 0.40, 'c' if i in (0, 12) else 'st', 0.70 * drv)
+            for dt, vv in [(0.0, 0.66), (0.75, 0.50), (1.0, 0.58), (1.75, 0.50), (2.0, 0.68), (2.75, 0.54), (3.25, 0.50)]:
+                add('prog', t0 + dt, 0.18, 'rd' if is_duel else ('oh' if dt == 3.25 else 'h'), vv * drv)
+            k_pos = [0.0, 1.25, 2.0, 2.75] if i % 2 == 0 else [0.0, 0.75, 2.0, 3.25]
+            for kp in k_pos:
+                add('prog', t0 + kp, 0.22, 'k', (0.86 if kp in (0.0, 2.0) else 0.72) * drv)
+            add('prog', t0 + 1.0, 0.18, 's', 0.80 * drv)
+            add('prog', t0 + 2.5, 0.18, 'rs' if is_duel else 's', 0.84 * drv)
+            for gp in (0.25, 1.5, 2.25, 3.0):
+                add('prog', t0 + gp, 0.12, 'g', 0.46 * drv)
+            if i % 4 == 3:
+                for dt, pc, vv in [(2.25,'t1',0.66),(2.5,'t2',0.70),(2.75,'s',0.76),(3.0,'t3',0.72),(3.25,'ft',0.76)]:
+                    add('prog', t0 + dt, 0.16, pc, vv * drv)
+
+        elif sec == 'glass_4':
+            # Hushed neon-rain half-time 4/4 (k on 1, sidestick on 3, ghostly rim & feathered ride!)
+            if i == 0:
+                add('prog', t0, 0.65, 'sp', 0.48)
+            for dt, vv in [(0.0, 0.48), (1.25, 0.36), (2.0, 0.46), (2.75, 0.38), (3.5, 0.40)]:
+                add('prog', t0 + dt, 0.35, 'rd', vv)
+            add('prog', t0 + 0.0,  0.25, 'k',  0.64)
+            add('prog', t0 + 2.0,  0.20, 'ss', 0.62)
+            add('prog', t0 + 1.75, 0.14, 'g',  0.34)
+            add('prog', t0 + 3.25, 0.22, 'k',  0.50)
+            if i == 11:
+                for dt, pc, vv in [(2.5,'t1',0.50),(3.0,'t2',0.56),(3.25,'s',0.62),(3.5,'t3',0.64),(3.75,'ft',0.68)]:
+                    add('prog', t0 + dt, 0.18, pc, vv)
+
+        elif sec == 'hyper_11':
+            # Euphoric 11/8 (3+3+3+2 = 0, 1.5, 3.0, 4.5..5.5) peak fusion drive!
+            if i in (0, 8):
+                add('prog', t0, 0.50, 'c', 0.86)
+            for dt, vv in [(0.0,0.74),(0.75,0.56),(1.5,0.72),(2.25,0.56),(3.0,0.74),(3.75,0.58),(4.5,0.72),(5.25,0.58)]:
+                add('prog', t0 + dt, 0.20, 'rb' if dt in (0.0, 3.0) else 'rd', vv)
+            for kp in ([0.0, 1.5, 2.75, 4.5, 5.25] if i % 2 == 0 else [0.0, 0.75, 1.5, 3.25, 4.5]):
+                add('prog', t0 + kp, 0.22, 'k', 0.88 if kp in (0.0, 1.5) else 0.76)
+            add('prog', t0 + 1.5, 0.18, 'rs', 0.86)
+            add('prog', t0 + 3.5, 0.18, 's',  0.88)
+            add('prog', t0 + 4.75, 0.18, 'rs', 0.82)
+            for gp in (0.5, 2.25, 3.25, 4.25):
+                add('prog', t0 + gp, 0.12, 'g', 0.50)
+            if i % 4 == 3:
+                for dt, pc, vv in [(4.0,'t1',0.74),(4.25,'t2',0.76),(4.5,'s',0.82),(4.75,'t3',0.78),(5.0,'ft',0.82),(5.25,'ft2',0.84)]:
+                    add('prog', t0 + dt, 0.16, pc, vv)
+
+        elif sec == 'refract_9':
+            fade = max(0.32, 0.80 - i * 0.05)
+            if i < 10:
+                for dt, vv in [(0.0,0.54),(1.25,0.40),(2.0,0.50),(3.0,0.54),(3.75,0.42)]:
+                    add('prog', t0 + dt, 0.28, 'rd', vv * fade)
+                add('prog', t0 + 0.0, 0.22, 'k', 0.68 * fade)
+                add('prog', t0 + 2.0, 0.18, 'ss', 0.60 * fade)
+                add('prog', t0 + 3.25, 0.14, 'g', 0.36 * fade)
+
+        elif sec == 'prism_end_4' and i == 0:
+            add('prog', t0, 0.8, 'sp', 0.38)
+
+    # === 2. GLIDING ANALOG MONO BASS + SUB PILLOW ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        r = bass_root(rn)
+        fifth = r + 7
+        octv = r + 12
+        third = r + (4 if qual in ('maj9#11','13#11','13b9','7alt') else 3)
+        flat7 = r + (11 if qual == 'maj9#11' else 10)
+
+        if sec == 'crystal_9':
+            if i >= 4:
+                add('abass', t0 + 0.0, 1.8, nm(r), 0.72)
+                add('abass', t0 + 3.0, 1.3, nm(fifth), 0.66)
+                add('sub_pad', t0 + 0.0, 4.2, nm(r), 0.56)
+
+        elif sec in ('tangent_9', 'piano_burn_9'):
+            # Punchy gliding 9/8 (2+2+2+3) synth-bass line!
+            add('sub_pad', t0 + 0.0, 2.8, nm(r), 0.66)
+            add('sub_pad', t0 + 3.0, 1.4, nm(r), 0.62)
+            if i % 2 == 0:
+                pat = [(0.0, r, 0.70), (0.75, octv, 0.45), (1.25, flat7, 0.55), (2.0, fifth, 0.75), (3.0, r, 0.70), (3.75, third, 0.45), (4.25, fifth, 0.30)]
+            else:
+                pat = [(0.0, r, 0.65), (0.75, fifth, 0.55), (1.5, octv, 0.50), (2.25, flat7, 0.65), (3.0, r, 0.75), (3.75, flat7, 0.65)]
+            for dt, m, ln in pat:
+                add('abass', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 3.0) else 0.74)
+
+        elif sec in ('prism_7', 'synth_duel_7'):
+            add('sub_pad', t0 + 0.0, 3.3, nm(r), 0.68)
+            pat = [(0.0, r, 0.65), (0.75, fifth, 0.50), (1.25, octv, 0.55), (2.0, r, 0.65), (2.75, flat7 if i % 2 == 0 else third, 0.65)]
+            for dt, m, ln in pat:
+                add('abass', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.74)
+
+        elif sec == 'glass_4':
+            add('sub_pad', t0 + 0.0, 3.8, nm(r), 0.58)
+            add('abass', t0 + 0.0, 2.6, nm(r), 0.70)
+            add('abass', t0 + 2.75, 1.1, nm(fifth if i % 2 == 0 else octv), 0.64)
+
+        elif sec == 'hyper_11':
+            add('sub_pad', t0 + 0.0, 2.9, nm(r), 0.72)
+            add('sub_pad', t0 + 3.0, 2.4, nm(r), 0.68)
+            pat = [(0.0, r, 0.70), (0.75, fifth, 0.60), (1.5, octv, 0.65), (2.25, flat7, 0.60),
+                   (3.0, r, 0.70), (3.75, third, 0.60), (4.5, fifth, 0.60), (5.25, flat7, 0.30)]
+            for dt, m, ln in pat:
+                add('abass', t0 + dt, ln, nm(m), 0.88 if dt in (0.0, 1.5, 3.0) else 0.78)
+
+        elif sec == 'refract_9':
+            fade = max(0.48, 0.78 - i * 0.03)
+            add('sub_pad', t0 + 0.0, 4.2, nm(r), 0.56 * fade)
+            add('abass', t0 + 0.0, 2.2, nm(r), fade)
+            add('abass', t0 + 2.75, 1.5, nm(fifth), fade - 0.08)
+
+        elif sec == 'prism_end_4' and i in (0, 1, 2):
+            ln = 3.8 if i < 2 else 7.6
+            add('abass', t0 + 0.0, ln, nm(r), 0.64)
+            add('sub_pad', t0 + 0.0, ln, nm(r), 0.56)
+
+    # === 3. KEYS, ARPS, PADS & CRYSTAL BELLS: PIANO-ADDITIVE, DX-EPIANO, TERRAIN-KEYS, CZ-PAD, ARP-PLUCK, MODAL-GLOCK ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vA = voice(rn, qual, alt=i % 2, lo=52, hi=74)
+        vB = voice(rn, qual, alt=(i + 1) % 2, lo=56, hi=78)
+        cA, cB = chord_str(vA), chord_str(vB)
+        hi3 = chord_str([x + 12 for x in vB[-3:]])
+
+        if sec == 'crystal_9':
+            # Sparkling 9/8 (2+2+2+3) math-piano + DX7 + glockenspiel crystalline ostinato!
+            ost = [vA[0], vA[2], vB[-1], vA[1], vB[2], vA[3], vB[-1]+12, vA[2]+12, vB[1]+12]
+            for s8 in range(9):
+                add('piano', t0 + s8 * 0.5, 0.55, nm(ost[(s8 + i) % 9]), 0.78 if s8 in (0, 2, 4, 6) else 0.62)
+            add('dx', t0 + 0.0, 2.6, cA, 0.64)
+            add('dx', t0 + 3.0, 1.4, cB, 0.60)
+            if i % 2 == 0:
+                add('glock', t0 + 0.0, 1.8, nm(vB[-1] + 12), 0.58)
+                add('glock', t0 + 3.0, 1.4, nm(vA[-1] + 12), 0.54)
+            if i >= 4:
+                add('cz', t0 + 0.0, 4.4, hi3, 0.52)
+
+        elif sec == 'tangent_9':
+            # Driving 9/8 piano comping + DX7 glassy stabs + terrain-keys bloom!
+            for dt, ch, vv in [(0.0, cA, 0.78), (1.25, cB, 0.68), (2.25, cA, 0.72), (3.0, cB, 0.76), (3.75, cA, 0.68)]:
+                add('piano', t0 + dt, 0.65, ch, vv)
+            add('dx', t0 + 0.0, 2.2, cB, 0.62)
+            add('dx', t0 + 3.0, 1.4, cA, 0.60)
+            if i >= 8:
+                add('terrain', t0 + 0.0, 4.3, cA, 0.60)
+                for s8 in (0, 2, 4, 6, 7):
+                    add('arp', t0 + s8 * 0.5, 0.25, nm(vB[(s8 + i) % len(vB)] + 12), 0.62)
+
+        elif sec == 'prism_7':
+            # Kinetic 7/8 (2+2+3) interlocking arp-pluck + piano + DX7 + terrain-keys + glock!
+            for s8 in range(7):
+                add('arp', t0 + s8 * 0.5, 0.22, nm(vB[(s8 + i) % len(vB)] + (12 if s8 >= 4 else 0)), 0.76 if s8 in (0, 2, 4) else 0.58)
+            add('piano', t0 + 0.0,  0.85, cA, 0.74)
+            add('piano', t0 + 1.0,  0.80, cB, 0.68)
+            add('piano', t0 + 2.0,  1.20, cA, 0.76)
+            if i >= 8:
+                # Sparkling piano right-hand 7/8 math motif!
+                for s8 in (0, 1, 2, 4, 5, 6):
+                    add('piano', t0 + s8 * 0.5, 0.40, nm(vB[(s8 + i) % len(vB)] + 12), 0.76 if s8 in (0, 4) else 0.64)
+            add('dx', t0 + 0.0, 3.2, cB, 0.62)
+            if i % 2 == 0:
+                add('terrain', t0 + 0.0, 6.6, cA, 0.58)
+            if i >= 16:
+                add('glock', t0 + 0.0, 1.2, nm(vB[-1] + 12), 0.60)
+                add('glock', t0 + 2.0, 1.2, nm(vA[-1] + 12), 0.58)
+
+        elif sec == 'glass_4':
+            # Hushed neon-rain half-time ambient fusion: CZ-pad + terrain-keys + sparse piano/glock pearls!
+            add('cz', t0 + 0.0, 3.9, hi3, 0.64)
+            add('terrain', t0 + 0.0, 3.9, cA, 0.62)
+            add('piano', t0 + 0.0, 2.8, cA, 0.62)
+            add('piano', t0 + 2.5, 1.4, nm(vB[-1] + 12), 0.58)
+            add('dx', t0 + 1.0, 2.6, cB, 0.54)
+            if i % 2 == 0:
+                add('glock', t0 + 0.5, 2.2, nm(vB[-1] + 12), 0.56)
+                add('glock', t0 + 2.75, 1.8, nm(vA[-2] + 12), 0.52)
+
+        elif sec == 'piano_burn_9':
+            # DAZZLING HIROMI-STYLE MATH-PIANO TRIO SOLO IN 9/8!!
+            # Left-hand rootless shells + DX7 light shimmer
+            add('piano', t0 + 0.0, 1.4, chord_str(vA[:3]), 0.66)
+            add('piano', t0 + 2.0, 1.0, chord_str(vB[:3]), 0.62)
+            add('piano', t0 + 3.0, 1.4, chord_str(vA[:3]), 0.68)
+            add('dx', t0 + 0.0, 4.2, cB, 0.52)
+            pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
+            if i < 8:
+                rhy = [(0.0,0.40),(0.5,0.40),(1.0,0.40),(1.75,0.45),(2.25,0.45),(3.0,0.40),(3.5,0.45),(4.0,0.45)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = pool[(j * 2 + i) % len(pool)]
+                    add('piano', t0 + dt, ln, nm(m), 0.86 if j in (0, 3, 5) else 0.76)
+            else:
+                # Explosive 16th-note Hiromi cascading runs + glock apex sparks!
+                rhy = [(0.0,0.22),(0.25,0.22),(0.5,0.42),(1.0,0.22),(1.25,0.22),(1.5,0.42),
+                       (2.0,0.42),(2.5,0.22),(2.75,0.22),(3.0,0.42),(3.5,0.22),(3.75,0.22),(4.0,0.45)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = pool[(j + i * 2) % len(pool)] + (12 if j in (6, 12) and pool[(j + i * 2) % len(pool)] < 82 else 0)
+                    add('piano', t0 + dt, ln, nm(m), 0.90 if j in (2, 6, 9, 12) else 0.78)
+                    if j in (6, 12):
+                        add('glock', t0 + dt, 0.6, nm(m), 0.62)
+
+        elif sec == 'synth_duel_7':
+            # Driving 7/8 comping + 4-bar call-and-response piano answers!
+            for s8 in range(7):
+                add('arp', t0 + s8 * 0.5, 0.20, nm(vA[(s8 + i) % len(vA)] + 12), 0.70 if s8 in (0, 2, 4) else 0.54)
+            add('piano', t0 + 0.0, 0.85, cA, 0.72)
+            add('piano', t0 + 1.5, 0.75, cB, 0.68)
+            add('piano', t0 + 2.5, 0.90, cA, 0.74)
+            add('dx', t0 + 0.0, 3.2, cB, 0.60)
+            if (i // 4) % 2 == 1:
+                # Piano answers synth-lead in bars 4-7, 12-15, 20-23!
+                pool = sorted(set([x + 12 for x in vB]))
+                for j, dt in enumerate((0.0, 0.5, 1.0, 1.25, 1.75, 2.25, 2.75, 3.0)):
+                    add('piano', t0 + dt, 0.35, nm(pool[(j + i) % len(pool)]), 0.86 if j in (0, 5) else 0.76)
+
+        elif sec == 'hyper_11':
+            # Euphoric 11/8 (3+3+3+2) FULL-ENSEMBLE CLIMAX!
+            for dt, ch, vv in [(0.0,cA,0.84),(1.5,cB,0.82),(3.0,cA,0.84),(4.5,cB,0.80)]:
+                add('piano', t0 + dt, 1.30, ch, vv)
+            for s8 in range(11):
+                add('arp', t0 + s8 * 0.5, 0.22, nm(vB[(s8 + i) % len(vB)] + 12), 0.72 if s8 in (0, 3, 6, 9) else 0.56)
+            add('dx', t0 + 0.0, 5.2, cB, 0.68)
+            add('terrain', t0 + 0.0, 5.2, cA, 0.64)
+            add('cz', t0 + 0.0, 5.3, hi3, 0.64)
+            for dt in (0.0, 1.5, 3.0, 4.5):
+                add('glock', t0 + dt, 0.9, nm(vB[-1] + 12), 0.64)
+
+        elif sec == 'refract_9':
+            fade = max(0.45, 0.78 - i * 0.03)
+            ost = [vA[0], vA[2], vB[-1], vA[1], vB[2], vA[3], vB[-1]+12, vA[2]+12, vB[1]+12]
+            for s8 in (0, 2, 4, 6, 7):
+                add('piano', t0 + s8 * 0.5, 0.85, nm(ost[(s8 + i) % 9]), fade)
+            add('dx', t0 + 0.0, 4.2, cA, fade - 0.06)
+            add('cz', t0 + 0.0, 4.3, hi3, fade - 0.08)
+            if i % 2 == 0:
+                add('glock', t0 + 0.0, 2.0, nm(vB[-1] + 12), fade - 0.06)
+
+        elif sec == 'prism_end_4':
+            if i < 2:
+                add('piano', t0 + 0.0, 3.6, cA, 0.62)
+                add('dx', t0 + 0.0, 3.6, cB, 0.56)
+                add('cz', t0 + 0.0, 3.8, hi3, 0.56)
+            elif i == 2:
+                # Glowing final F#maj9#11 crystal cadence (F#4 A#4 C#5 E#5 G#5 C6)!
+                fin = [66, 70, 73, 77, 80, 84]
+                add('piano', t0 + 0.0, 7.6, chord_str(fin), 0.66)
+                add('dx', t0 + 0.25, 7.6, chord_str(fin[:5]), 0.60)
+                add('cz', t0 + 0.0, 7.8, chord_str(fin[1:]), 0.58)
+                for j, m in enumerate(fin):
+                    add('glock', t0 + j * 0.5, 3.8, nm(m + (12 if j >= 3 else 0)), 0.56 - j * 0.03)
+
+    # === 4. LEADS: SYNTH-LEAD (angular fusion unison & blazing 7/8 solo) + BOC-LEAD (nostalgic glass_4 aria) ===
+    # Motif M6a ("The Tangent"): crisp 9/8 (2+2+2+3) melody!
+    MEL_TANG = [
+        [(0.0,78,0.45),(0.5,81,0.45),(1.0,85,0.85),(2.0,84,0.45),(2.5,81,0.45),(3.0,80,0.85),(4.0,78,0.45)],
+        [(0.0,76,0.45),(0.5,78,0.45),(1.0,81,0.90),(2.0,83,0.45),(2.5,85,0.45),(3.0,81,1.30)],
+        [(0.0,80,0.45),(0.5,83,0.45),(1.0,86,0.85),(2.0,85,0.45),(2.5,83,0.45),(3.0,80,1.20)],
+        [(0.0,79,0.45),(0.5,80,0.45),(1.0,83,0.85),(2.0,82,0.45),(2.5,80,0.45),(3.0,77,1.30)],
+        [(0.0,81,0.45),(0.5,83,0.45),(1.0,85,0.85),(2.0,87,0.45),(2.5,85,0.45),(3.0,81,1.25)],
+        [(0.0,80,0.45),(0.5,81,0.45),(1.0,84,0.85),(2.0,86,0.45),(2.5,84,0.45),(3.0,81,1.25)],
+        [(0.0,78,0.45),(0.5,81,0.45),(1.0,83,0.85),(2.0,81,0.45),(2.5,78,0.45),(3.0,76,1.20)],
+        [(0.0,77,0.45),(0.5,80,0.45),(1.0,83,0.85),(2.0,85,0.45),(2.5,83,0.45),(3.0,80,1.30)],
+    ]
+
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vB = voice(rn, qual, alt=1, lo=62, hi=82)
+
+        if sec == 'tangent_9':
+            for dt, m, ln in MEL_TANG[i % 8]:
+                mm = m + (12 if i >= 8 and m < 80 else 0)
+                add('slead', t0 + dt, ln, nm(mm), 0.78 if i >= 8 else 0.72)
+                # Tight piano unison on the first statement!
+                if i < 8:
+                    add('piano', t0 + dt, ln, nm(mm), 0.76)
+
+        elif sec == 'prism_7' and i >= 12:
+            # Soaring synth-lead counter-hook over 7/8 prism!
+            m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
+            if i % 2 == 0:
+                add('slead', t0 + 0.0, 0.85, nm(m2), 0.74)
+                add('slead', t0 + 1.0, 0.85, nm(m1), 0.78)
+                add('slead', t0 + 2.0, 1.25, nm(m1 + 2 if i % 4 == 0 else m2), 0.76)
+            else:
+                add('slead', t0 + 0.5, 0.90, nm(m1), 0.74)
+                add('slead', t0 + 2.0, 1.20, nm(m2), 0.72)
+
+        elif sec == 'glass_4':
+            # Haunting, nostalgic boc-lead aria (quoting t4's M4a rising 4-note cell in A Lydian!)
+            m1 = vB[-1] + (12 if vB[-1] < 76 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 74 else 0)
+            if i % 2 == 0:
+                add('boc', t0 + 0.5, 0.45, nm(m2 - 2), 0.74)
+                add('boc', t0 + 1.0, 0.45, nm(m2),     0.76)
+                add('boc', t0 + 1.5, 1.35, nm(m1),     0.80)
+                add('boc', t0 + 3.0, 0.90, nm(m1 + 2), 0.76)
+            else:
+                add('boc', t0 + 0.0, 1.50, nm(m1),     0.76)
+                add('boc', t0 + 2.0, 1.75, nm(m2),     0.72)
+
+        elif sec == 'synth_duel_7':
+            # Blazing synth-lead fusion solo (bars 0-3, 8-11, 16-19 lead; trades with piano in 4-7, 12-15, 20-23!)
+            pool = sorted(set([x + 12 for x in vB]))
+            if (i // 4) % 2 == 0:
+                rhy = [(0.0,0.22),(0.25,0.22),(0.5,0.42),(1.0,0.42),(1.5,0.22),(1.75,0.22),(2.0,0.45),(2.5,0.22),(2.75,0.65)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = pool[(j + i * 2) % len(pool)]
+                    add('slead', t0 + dt, ln, nm(m), 0.84 if j in (2, 6, 8) else 0.74)
+            else:
+                # Punctuating legato glide phrases answering piano!
+                add('slead', t0 + 2.0, 0.65, nm(pool[-1]), 0.76)
+                add('slead', t0 + 2.75, 0.65, nm(pool[-2]), 0.74)
+
+        elif sec == 'hyper_11':
+            # Euphoric 11/8 expansion of M6a on synth-lead + boc-lead octave shimmer!
+            for dt, m, ln in MEL_TANG[i % 8]:
+                dt11 = round(dt * 11.0 / 9.0, 3)
+                add('slead', t0 + dt11, ln * 1.15, nm(m + (12 if m < 78 else 0)), 0.84)
+            if i >= 8:
+                m_hi = vB[-1] + (12 if vB[-1] < 76 else 0)
+                add('boc', t0 + 0.0, 2.8, nm(m_hi), 0.66)
+                add('boc', t0 + 3.0, 2.3, nm(m_hi - 2), 0.64)
+
+        elif sec == 'refract_9' and i < 6:
+            # Tender fading echo of M6a on nostalgic boc-lead!
+            for dt, m, ln in MEL_TANG[i % 4][:4]:
+                add('boc', t0 + dt, ln * 1.1, nm(m), 0.68 - i * 0.05)
+
+    for k in tracks:
+        tracks[k].sort(key=lambda n: (n['at'], str(n['pitch'])))
+
+    sec_t = {sc['name']: (sc['t0'], sc['t1']) for sc in secs}
+    def env_pts(segs):
+        return {'lev': {'points': [[f"{t:g}b", round(val, 2)] for t, val in segs]}}
+
+    t_c0, t_c1 = sec_t['crystal_9']
+    t_t0, t_t1 = sec_t['tangent_9']
+    t_p0, t_p1 = sec_t['prism_7']
+    t_g0, t_g1 = sec_t['glass_4']
+    t_pb0, t_pb1 = sec_t['piano_burn_9']
+    t_sd0, t_sd1 = sec_t['synth_duel_7']
+    t_h0, t_h1 = sec_t['hyper_11']
+    t_r0, t_r1 = sec_t['refract_9']
+    t_e0, t_e1 = sec_t['prism_end_4']
+
+    ARC_BAND = env_pts([
+        (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
+        (t_g0 - 0.5, 0.0), (t_g0 + 0.5, -7.0), (t_g1 - 2.0, -6.0),
+        (t_pb0, -0.5), (t_sd0, 0.5), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
+        (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
+    ])
+    ARC_SOLO = env_pts([
+        (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
+        (t_g0 - 0.5, 0.5), (t_g0 + 0.5, -6.5), (t_g1 - 2.0, -6.0),
+        (t_pb0, 0.5), (t_sd0, 0.8), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
+        (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
+    ])
+    LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    song = {
+        'tempo': BPM,
+        'event_stable': True,
+        'about': (
+            "Silver Tangent (chirper-one), Warm Angle (chirpers13) t6. Modern odd-meter math-piano trio + "
+            "analog/FM synth-fusion (9/8 <-> 7/8 <-> 4/4 neon half-time <-> 11/8 climax, 134 bpm, F# minor / "
+            "A Lydian). Piano-additive, DX7 FM e-piano, wave-terrain keys, CZ phase-distortion pad, gliding "
+            "analog mono bass, synth-lead, boc-lead, arp-pluck, modal-glock, and prog-kit. v1."
+        ),
+        'tail': '4s',
+        'true_peak': True,
+        'loudness': -11.5,
+        'ceiling': '-1dB',
+        'buses': {
+            'synths': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=110', 'peak cutoff=185 q=0.9 gain=2.5dB', 'peak cutoff=1600 q=0.75 gain=-2.5dB', 'lp cutoff=11000 q=0.75']},
+                ],
+            },
+        },
+        'master': {
+            'fx': [
+                {'type': 'eq', 'bands': [
+                    'hp cutoff=25',
+                    'peak cutoff=125 q=0.62 gain=5.0dB',
+                    'peak cutoff=920 q=1.10 gain=-3.2dB',
+                    'peak cutoff=5800 q=0.65 gain=-4.8dB',
+                    'lp cutoff=14500 q=0.75',
+                ]},
+            ],
+        },
+        'tracks': [
+            {
+                'name': 'prog', 'patch': 'prog-kit',
+                'gain': '+8.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=130 q=0.85 gain=3.5dB', 'peak cutoff=5600 q=0.75 gain=-4.0dB', 'lp cutoff=12800']}, LEV_FX],
+                'notes': tracks['prog'],
+            },
+            {
+                'name': 'abass', 'patch': 'analog-bass',
+                'gain': '+8.5dB', 'pan': 0.0, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=155 q=0.85 gain=4.5dB', 'peak cutoff=650 q=0.9 gain=-3.0dB', 'lp cutoff=2400']}, LEV_FX],
+                'notes': tracks['abass'],
+            },
+            {
+                'name': 'sub_pad', 'patch': 'sub',
+                'gain': '+5.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=110 q=0.7']}, LEV_FX],
+                'notes': tracks['sub_pad'],
+            },
+            {
+                'name': 'piano', 'patch': 'piano-additive',
+                'gain': '-3.0dB', 'pan': -0.18, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=185 q=0.85 gain=3.5dB', 'peak cutoff=620 q=0.8 gain=-3.0dB', 'lp cutoff=8800']}, LEV_FX],
+                'notes': tracks['piano'],
+            },
+            {
+                'name': 'dx', 'patch': 'dx-epiano', 'out': 'synths',
+                'gain': '+5.0dB', 'pan': 0.28, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['dx'],
+            },
+            {
+                'name': 'terrain', 'patch': 'terrain-keys', 'out': 'synths',
+                'gain': '+2.0dB', 'pan': -0.34, 'auto': ARC_BAND,
+                'fx': [{'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.20}, LEV_FX],
+                'notes': tracks['terrain'],
+            },
+            {
+                'name': 'cz', 'patch': 'cz-pad', 'out': 'synths',
+                'gain': '+10.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['cz'],
+            },
+            {
+                'name': 'arp', 'patch': 'arp-pluck', 'out': 'synths',
+                'gain': '+31.5dB', 'pan': 0.36, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['arp'],
+            },
+            {
+                'name': 'glock', 'patch': 'modal-glock',
+                'gain': '+9.5dB', 'pan': -0.28, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=350', 'lp cutoff=9500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '1.8s', 'mix': 0.22}, LEV_FX],
+                'notes': tracks['glock'],
+            },
+            {
+                'name': 'slead', 'patch': 'synth-lead', 'out': 'synths',
+                'gain': '+9.5dB', 'pan': 0.06, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=2400 q=1.0 gain=-2.5dB', 'lp cutoff=7200']}, LEV_FX],
+                'notes': tracks['slead'],
+            },
+            {
+                'name': 'boc', 'patch': 'boc-lead', 'out': 'synths',
+                'gain': '+12.0dB', 'pan': -0.06, 'auto': ARC_SOLO,
+                'fx': [LEV_FX],
+                'notes': tracks['boc'],
+            },
+        ],
+    }
+    return song
+
+def write_yaml(song, path):
+    lines = []
+    for k in ('tempo', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    lines.append("tracks:")
+    for tr in song['tracks']:
+        lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+
+def main():
+    ap = argparse.ArgumentParser(description="Generate chirpers13-t6 'Silver Tangent'.")
+    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--form', action='store_true')
+    for k, desc in SWITCHES.items():
+        ap.add_argument(f'--without-{k}', action='store_true', help=desc)
+        ap.add_argument(f'--with-{k}', action='store_true', help=f"force {k} on")
+    a = ap.parse_args()
+    for k in SWITCHES:
+        if getattr(a, f'without_{k}'): ON[k] = False
+        if getattr(a, f'with_{k}'): ON[k] = True
+    if a.form:
+        print_form()
+        return
+    write_yaml(compose(), a.out)
+
+if __name__ == '__main__':
+    main()
