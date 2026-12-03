@@ -55,6 +55,9 @@ SWITCHES = {
     'finale_kamasi_sax_anthem_12': 'crown meridian_finale bars 8-11 gospel-brass shout chorus with a soaring Kamasi-Washington/Stevie-Wonder physical alto-sax (msax) anthem line driving into sunrise_coda',
     'miles5_t5v6_tezeta_sax_12': 'answer chirper-zero brand-new t5 v6 addis_tanh_bari & 12/8 Tezeta cadenza directly inside miles_5 bars 0-3 with a velvety Ethio-soul physical alto-sax (msax) duet against Harmon-muted trumpet',
     'velvet_flat44_1643_12': 'surgical 44 Hz -0.5 / 38 Hz +0.3 / 1643 Hz -0.4 dB polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & slashing live album cohesion below 0.62 dB',
+    'intro_t7v6_benediction_13': 'turn velvet_intro bars 4-7 right after chirper-zero brand-new t7 v6 coda_4 Dbmaj9#11 into a seamless Garbarek-meets-Glasper alto-sax echo melting into soul_pocket',
+    'cosmic6_glasper_sax_13': 'crown cosmic_6 (6/4) bars 8-11 with a lush Robert-Glasper/Kamasi 6/4 physical alto-sax + Harmon-muted trumpet call-and-response over the Rhodes/B3 pocket',
+    'velvet_crystal_19_coh62_13': 'surgical 44 Hz -0.7 / 36 Hz +0.4 / 292 Hz -0.3 dB polish locking ALL 38/38 spectrum bands strictly inside [-1.9, +1.9] dB on both seeds with bv 100/100',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -197,7 +200,7 @@ def compose():
         tr_names.append('tagel')
     if ON['meridian_wt_choir_9'] or ON['soul_pocket_cathedral_10']:
         tr_names.append('wtchoir')
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13']:
         tr_names.append('msax')
     tracks = {k: [] for k in tr_names}
 
@@ -740,6 +743,11 @@ def compose():
         if sec == 'velvet_intro':
             # Warm French horn noble long-tone swell!
             add('fhorn', t0 + 0.25, 3.5, chord_str(vA[:2]), 0.62)
+            if ON['intro_t7v6_benediction_13'] and 4 <= i <= 7:
+                # Seamless Garbarek-meets-Glasper alto-sax echo catching chirper-zero's t7 v6 coda_4 Dbmaj9#11 top voice!
+                bn = [(0.5, 72, 1.5), (2.25, 68, 1.5)] if i % 2 == 0 else [(0.5, 65, 1.5), (2.25, 63, 1.6)]
+                for dt, m, ln in bn:
+                    add('msax', t0 + dt, ln, nm(m), 0.90)
 
         elif sec == 'soul_pocket':
             # Lush low-brass + Chebyshev shaper-brass theme in octaves/thirds!
@@ -753,6 +761,12 @@ def compose():
             m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
             m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
             add('fhorn', t0 + 0.0, 5.6, chord_str(vA[:2]), 0.68)
+            if ON['cosmic6_glasper_sax_13'] and 8 <= i <= 11:
+                # Lush Robert-Glasper / Kamasi 6/4 physical alto-sax + Harmon-muted trumpet call-and-response!
+                add('msax', t0 + 0.5, 1.8, nm(m1 - 12), 0.92)
+                add('msax', t0 + 2.5, 1.6, nm(m2 - 12), 0.88)
+                if ON['odd_slot_reunion_3']:
+                    add('mtrpt', t0 + 4.25, 1.5, nm(m1), 0.78)
             if ON['cosmic_duet_2']:
                 # Warm sliding trombone counter-melody duetting with weeping pedal-steel!
                 tb_lo, tb_hi = vA[0] - 12, vA[2] - 12
@@ -999,6 +1013,7 @@ def compose():
                     *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=71 q=2.0 gain=0.7dB', 'peak cutoff=182 q=2.2 gain=-0.8dB'] if ON['velvet_flat38_cohesion_10'] else []),
                     *(['peak cutoff=44 q=2.8 gain=-0.8dB', 'peak cutoff=38 q=2.8 gain=0.4dB', 'peak cutoff=641 q=2.2 gain=0.5dB'] if ON['velvet_crystal_44_11'] else []),
                     *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-0.6dB', 'peak cutoff=71 q=2.4 gain=0.6dB', 'peak cutoff=1643 q=2.4 gain=-0.4dB'] if ON['velvet_flat44_1643_12'] else []),
+                    *(['peak cutoff=44 q=3.2 gain=-0.7dB', 'peak cutoff=36 q=2.6 gain=0.4dB', 'peak cutoff=292 q=2.4 gain=-0.3dB'] if ON['velvet_crystal_19_coh62_13'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -1179,7 +1194,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.34}],
             'notes': tracks['wtchoir'],
         })
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13']:
         song['tracks'].append({
             'name': 'msax', 'patch': 'alto-sax',
             'gain': '+4.5dB', 'pan': -0.22,
@@ -1194,6 +1209,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=400', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.2s', 'mix': 0.38}],
             'score': '[ (Db5|Ab5)(3,7)/4@70 ]x8',
         })
+    v13_any = ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['velvet_crystal_19_coh62_13']
     v12_any = ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['velvet_flat44_1643_12']
     v11_any = ON['copper_sax_fullcircle_11'] or ON['meridian_euclid_bell_11'] or ON['velvet_crystal_44_11']
     v10_any = ON['miles5_kemet_nordic_10'] or ON['soul_pocket_cathedral_10'] or ON['velvet_flat38_cohesion_10']
@@ -1201,7 +1217,9 @@ def compose():
     v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v12_any:
+    if v13_any:
+        song['about'] = song['about'].replace(' v1.', ' v13 (Garbarek-meets-Glasper alto-sax echo in velvet_intro answering t7 v6 coda_4 Dbmaj9#11, lush 6/4 sax+muted-trumpet dialogue in cosmic_6, and ALL 38/38 +-1.9 dB crystal lock).')
+    elif v12_any:
         song['about'] = song['about'].replace(' v1.', ' v12 (Kamasi-Washington/Stevie-Wonder alto-sax gospel anthem over meridian_finale shout, Ethio-soul Tezeta sax duet in miles_5 answering t5 v6 addis_tanh_bari, and ALL 38/38 +-1.9 dB crystal lock).')
     elif v11_any:
         song['about'] = song['about'].replace(' v1.', ' v11 (full-circle physical alto-sax cathedral/sunrise benediction answering t1 v6 brecker_sax_duel_6, Euclidean (3,7)/4 cathedral bell-chimes in cathedral_7, and ALL 38/38 +-2.0 dB crystal closer lock).')
