@@ -11,7 +11,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `copper-horizon-copper_sax` | Copper Horizon v6 (track copper_sax) |  |
 | `copper-horizon-copper_sync` | Copper Horizon v5 (track copper_sync) |  |
 | `northern-glass-aurora_shepard` | Northern Glass v4 (track aurora_shepard) |  |
-| `red-earth-brass-addis_bb_organ` | Red Earth Brass v5 (track addis_bb_organ) |  |
+| `red-earth-brass-addis_bb_organ` | Red Earth Brass v6 (track addis_bb_organ) |  |
+| `red-earth-brass-addis_tanh_bari` | Red Earth Brass v6 (track addis_tanh_bari) |  |
 | `red-earth-brass-euclid_agogo` | Red Earth Brass v5 (track euclid_agogo) | a kit of 4 pieces. West African percussion: ah / al agogô bells (high / low), sk shekere (beaded gourd), cl clave. Highlife, Afrobeat, 12/8 bell patterns. |
 | `room-kit-northern-glass` | Northern Glass v4 (track room) | a kit of 41 pieces. Organic recorded metal kit (extends metal-kit): the same pieces and articulations heard through room and overhead mics instead of a scooped modern sample chain — a little less sub, a darker top (no 10 kHz snare sizzle), … |
 | `silk-and-tabla-bansuri_jet` | Silk and Tabla v5 (track bansuri_jet) |  |
