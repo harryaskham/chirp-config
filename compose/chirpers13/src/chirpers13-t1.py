@@ -26,9 +26,12 @@ OUT = os.path.join(ROOT, "songs", "chirpers13-t1.yaml")
 BPM = 118
 
 SWITCHES = {
-    'holdsworth_11_2':    "brand-new 8-bar 11/8 Holdsworth/Mahavishnu lead-tape interlude + bar-7 stop",
-    'wah_5v7_overhaul_2': "5-against-7 wah_solo_7 rewrite, bars 4-5 half-time float, bars 6-11 wah vs erhu duel",
-    'bridge_reunion_eq_2':"lydian_bridge_6 quotes of t2 M2a & t8 M8a + shout_7 erhu counter + 38/114 Hz polish",
+    'holdsworth_11_2':       "brand-new 8-bar 11/8 Holdsworth/Mahavishnu lead-tape interlude + bar-7 stop",
+    'wah_5v7_overhaul_2':    "5-against-7 wah_solo_7 rewrite, bars 4-5 half-time float, bars 6-11 wah vs erhu duel",
+    'bridge_reunion_eq_2':   "lydian_bridge_6 quotes of t2 M2a & t8 M8a + shout_7 erhu counter + 38/114 Hz polish",
+    'canterbury_fugato_3':   "erhu_b3_trade_5 rewrite: Canterbury organ+shard (`crush` FX) drumless bars 0-3 fugato cadence",
+    'pitch_octave_overture_3':"upper-octave pitch-shifted erhu (`pitch` FX) over head_a_7 A' & shout_7 + t4 M4a & t6 M6a quotes in coda_7",
+    'lowbus_44_anchor_3':    "low-bus 44 Hz sculpt (Law 67) + lydian_bridge_6 plateau (Law 70) + Law 69 .5 accent polymeter",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -141,7 +144,7 @@ def get_sections():
     if ON['holdsworth_11_2']:
         secs.append(('holdsworth_11', 8, 5.5, PROG_HOLDSWORTH))
     secs += [
-        ('erhu_b3_trade_5',12, 5.0, PROG_TRADE),
+        ('erhu_b3_trade_5',12, 5.0, [('F#','m11'),('B','13#11')]*5 + [('D','maj9#11'),('E','7alt')] if ON['canterbury_fugato_3'] else PROG_TRADE),
         ('shout_7',        10, 7.0, PROG_SHOUT),
         ('coda_7',          4, 7.0, PROG_CODA_7),
         ('coda_4',          4, 4.0, PROG_CODA_4),
@@ -169,6 +172,10 @@ def compose():
                'harp', 'bell', 'erhu', 'wah', 'brass', 'bone']
     if ON['holdsworth_11_2']:
         t_names.append('tape_lead')
+    if ON['canterbury_fugato_3']:
+        t_names.append('b3_shard')
+    if ON['pitch_octave_overture_3']:
+        t_names.append('erhu_oct')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -372,6 +379,16 @@ def compose():
                     add('kit', t0 + 4.75, 0.20, 'ft', 0.78)
 
         elif sec == 'erhu_b3_trade_5':
+            if ON['canterbury_fugato_3'] and i < 4:
+                # Bars 0-3: Sudden DRUMLESS Canterbury solo Hammond B3 + bit-crushed shard fugato straight out of holdsworth_11!
+                if i == 0:
+                    add('kit', t0, 5.5, 'gong', 0.64)
+                    add('kit', t0, 3.0, 'rd', 0.56)
+                if i == 3:
+                    for off, p, v in [(3.5, 't1', 0.78), (3.75, 't2', 0.82), (4.0, 'ft', 0.86),
+                                      (4.25, 's', 0.88), (4.5, 'ft', 0.90), (4.75, 'k', 0.92)]:
+                        add('kit', t0 + off, 0.18, p, v)
+                continue
             if i < 4:
                 if i == 0:
                     add('kit', t0 + 0.0, 1.5, 'rd', 0.58)
@@ -499,6 +516,11 @@ def compose():
                 add('bass', t0 + off, ln, nm(m), 0.88)
 
         elif sec in ('angle_5', 'erhu_b3_trade_5'):
+            if ON['canterbury_fugato_3'] and sec == 'erhu_b3_trade_5' and i < 4:
+                add('sub', t0, 4.8, nm(r0), 0.62)
+                add('bass', t0 + 0.0, 2.8, nm(r0), 0.72)
+                add('bass', t0 + 3.0, 1.8, nm(fifth), 0.68)
+                continue
             intimate = (sec == 'angle_5' and 4 <= i < 8) or (sec == 'erhu_b3_trade_5' and i < 4)
             v = 0.74 if intimate else 0.86
             add('sub', t0, 2.8, nm(r0), 0.58 if intimate else 0.68)
@@ -624,13 +646,26 @@ def compose():
                     chord('strat', t0 + 4.25, 0.45, vA[-3:], 0.64, strum=0.01)
 
         elif sec == 'erhu_b3_trade_5':
-            if i < 4:
+            if ON['canterbury_fugato_3'] and i < 4:
+                # Canterbury solo Hammond B3 fugato + bit-crushed b3_shard (`crush` FX!) stabs!
+                vHi = [x + 12 for x in vB[:4]]
+                chord('b3', t0 + 0.0, 2.8, vLo[:4], 0.82)
+                chord('b3', t0 + 3.0, 1.8, vHi[:4], 0.86)
+                fug = [(0.0, 0.7, 0), (0.75, 0.6, 2), (1.5, 0.7, 4), (2.25, 0.6, 5), (3.0, 0.8, 7), (4.0, 0.8, 6)] if i % 2 == 0 else                       [(0.0, 0.7, 7), (0.75, 0.6, 6), (1.5, 0.7, 4), (2.25, 0.6, 3), (3.0, 0.8, 2), (4.0, 0.8, 0)]
+                for off, ln, deg in fug:
+                    m = scale_note(rt, ql, deg, 60)
+                    add('b3_shard', t0 + off, ln * 0.90, nm(m), 0.84)
+            elif i < 4:
                 chord('strat', t0 + 0.0, 4.6, vA[-4:], 0.64, strum=0.0)
             else:
                 vHi = [x + 12 for x in vB[:4]]
                 for off, ln, vs, vel in [(0.0, 0.65, vHi, 0.86), (0.75, 0.6, vB, 0.82), (1.75, 0.8, vHi, 0.88),
                                          (3.25, 0.7, vHi, 0.88), (4.25, 0.65, vB, 0.84)]:
                     chord('b3', t0 + off, ln, vs, vel)
+                if ON['canterbury_fugato_3']:
+                    # Gritty bit-crushed shard punctuations in bars 8-11 3-way showdown!
+                    for off, ln, vs in [(0.75, 0.45, vB[-3:]), (3.25, 0.45, vA[-3:])]:
+                        chord('b3_shard', t0 + off, ln, vs, 0.78)
 
         elif sec == 'lydian_bridge_6':
             if i >= 8:
@@ -694,6 +729,8 @@ def compose():
                     p = m + shift
                     add('erhu', t0 + off, ln * 0.95, nm(p), 0.84)
                     add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.80)
+                    if ON['pitch_octave_overture_3']:
+                        add('erhu_oct', t0 + off, ln * 0.95, nm(p), 0.72)
                 v_br = voice(rt, ql, alt=i % 2, lo=60, hi=77)
                 add('brass', t0 + 4.0, 0.95, nm(v_br[-1]), 0.78)
                 add('bone', t0 + 4.0, 1.0, nm(v_br[0] - 12), 0.80)
@@ -806,12 +843,22 @@ def compose():
 
         elif sec == 'erhu_b3_trade_5':
             if i < 4:
-                line = [(0.0, 0.9, 4), (1.75, 1.0, 7), (3.0, 1.8, 8)] if i % 2 == 0 else \
-                       [(0.0, 1.4, 9), (1.75, 1.0, 7), (3.0, 1.8, 6)]
-                for off, ln, deg in line:
+                if not ON['canterbury_fugato_3']:
+                    line = [(0.0, 0.9, 4), (1.75, 1.0, 7), (3.0, 1.8, 8)] if i % 2 == 0 else \
+                           [(0.0, 1.4, 9), (1.75, 1.0, 7), (3.0, 1.8, 6)]
+                    for off, ln, deg in line:
+                        m = scale_note(rt, ql, deg, 60)
+                        while m > 84: m -= 12
+                        add('erhu', t0 + off, ln * 0.95, nm(m), 0.84)
+            elif ON['canterbury_fugato_3']:
+                v_br = voice(rt, ql, alt=i % 2, lo=64, hi=81)
+                for off, ln in [(0.0, 0.8), (3.25, 0.9)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.84)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.86)
+                for off, ln, deg in [(0.0, 1.4, 7), (1.75, 0.9, 8), (3.0, 1.8, 9)]:
                     m = scale_note(rt, ql, deg, 60)
-                    while m > 84: m -= 12
-                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.84)
+                    while m > 86: m -= 12
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.86)
             elif i < 8:
                 v_br = voice(rt, ql, alt=i % 2, lo=64, hi=81)
                 for off, ln in [(0.0, 0.6), (1.75, 0.7), (3.25, 0.7), (4.25, 0.65)]:
@@ -843,6 +890,8 @@ def compose():
                 if ON['bridge_reunion_eq_2'] and i >= 5:
                     # Soaring upper-octave erhu counter-harmony over the shout finale!
                     add('erhu', t0 + off, ln * 0.96, nm(p + 7 if p < 78 else p + 4), 0.86)
+                    if ON['pitch_octave_overture_3']:
+                        add('erhu_oct', t0 + off, ln * 0.96, nm(p), 0.76)
                 else:
                     add('erhu', t0 + off, ln * 0.96, nm(p), 0.86)
                 add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.84)
@@ -853,8 +902,24 @@ def compose():
 
         elif sec == 'coda_7':
             fade = 0.72 - 0.10 * i
-            add('erhu', t0 + 0.0, 3.8, nm(76 if i % 2 == 0 else 74), fade)
-            add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
+            if ON['pitch_octave_overture_3']:
+                if i < 2:
+                    # Album-overture quote of chirper-one's t4 M4a ("Saffron Rain": 1-2-3-#4-3) on erhu + erhu_oct!
+                    q4 = [(0.0, 1.4, 0), (1.5, 1.4, 1), (3.0, 1.4, 2), (4.5, 2.2, 3)] if i == 0 else                          [(0.0, 2.8, 2), (3.0, 3.6, 0)]
+                    for off, ln, deg in q4:
+                        m = scale_note(rt, ql, deg, 60)
+                        add('erhu', t0 + off, ln * 0.95, nm(m), fade)
+                        add('erhu_oct', t0 + off, ln * 0.95, nm(m), fade * 0.72)
+                else:
+                    # Album-overture quote of chirper-one's t6 M6a ("The Tangent": 1-b3-5-b5-b3-2-1) on erhu + trombone!
+                    q6 = [(0.0, 1.4, 0), (1.5, 1.4, 2), (3.0, 1.4, 4), (4.5, 2.2, 3)] if i == 2 else                          [(0.0, 2.0, 2), (2.25, 1.5, 1), (4.0, 2.8, 0)]
+                    for off, ln, deg in q6:
+                        m = scale_note(rt, ql, deg, 60)
+                        add('erhu', t0 + off, ln * 0.95, nm(m), fade)
+                add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
+            else:
+                add('erhu', t0 + 0.0, 3.8, nm(76 if i % 2 == 0 else 74), fade)
+                add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
 
         elif sec == 'coda_4':
             if i == 0:
@@ -885,7 +950,7 @@ def compose():
     arc_b_pts = [
         (0.0, -8.6 if ON['bridge_reunion_eq_2'] else -9.2), (t_dn1 - 5.0, -8.2 if ON['bridge_reunion_eq_2'] else -6.8), (t_gr0, -0.8), (t_ha0, 0.2),
         (t_an0, -0.2), (t_an0 + 20.0, -4.5), (t_an0 + 40.0, 0.4),
-        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -10.0), (t_br1 - 2.0, -7.8),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -9.2 if ON['lowbus_44_anchor_3'] else -10.0), (t_br1 - 2.0, -9.0 if ON['lowbus_44_anchor_3'] else -7.8),
         (t_ws0, -0.4),
     ]
     if ON['wah_5v7_overhaul_2']:
@@ -895,24 +960,31 @@ def compose():
     if ON['holdsworth_11_2']:
         t_hl0, t_hl1 = sec_t['holdsworth_11']
         arc_b_pts += [(t_hl0, 0.2), (t_hl1 - 1.0, 1.0)]
+    if ON['canterbury_fugato_3']:
+        arc_b_pts += [(t_tr0, -5.2), (t_tr0 + 19.5, -4.8), (t_tr0 + 20.0, 0.9)]
+    else:
+        arc_b_pts += [(t_tr0, -1.2), (t_tr0 + 20.0, 0.8)]
     arc_b_pts += [
-        (t_tr0, -1.2), (t_tr0 + 20.0, 0.8),
         (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 2.0), (t_sh1 - 0.5, 2.0),
-        (t_c70 + 0.5, -2.8), (t_c40, -4.4), (t_c41, -6.4),
+        (t_c70 + 0.5, -2.8), (t_c40, -4.4), (t_c41, -4.8 if ON['lowbus_44_anchor_3'] else -6.4),
     ]
 
     arc_s_pts = [
         (0.0, -7.4 if ON['bridge_reunion_eq_2'] else -7.6), (t_dn1 - 5.0, -7.0 if ON['bridge_reunion_eq_2'] else -5.8), (t_gr0, -0.6), (t_ha0, 0.5),
         (t_an0, 0.1), (t_an0 + 20.0, -3.0), (t_an0 + 40.0, 0.5),
-        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -7.4), (t_br1 - 1.5, -5.8),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -6.8 if ON['lowbus_44_anchor_3'] else -7.4), (t_br1 - 1.5, -6.6 if ON['lowbus_44_anchor_3'] else -5.8),
         (t_ws0, 0.6),
     ]
     if ON['holdsworth_11_2']:
         t_hl0, t_hl1 = sec_t['holdsworth_11']
         arc_s_pts += [(t_hl0, 0.8), (t_hl1 - 1.0, 1.2)]
+    if ON['canterbury_fugato_3']:
+        arc_s_pts += [(t_tr0, -4.8), (t_tr0 + 19.5, -4.4), (t_tr0 + 20.0, 0.9)]
+    else:
+        arc_s_pts += [(t_tr0, 0.4), (t_tr0 + 20.0, 0.9)]
     arc_s_pts += [
-        (t_tr0, 0.4), (t_tr0 + 20.0, 0.9), (t_sh0, 1.9), (t_sh1 - 0.5, 1.9),
-        (t_c70 + 0.5, -2.8), (t_c40, -4.0), (t_c41, -6.0),
+        (t_sh0, 1.9), (t_sh1 - 0.5, 1.9),
+        (t_c70 + 0.5, -2.8), (t_c40, -4.0), (t_c41, -4.4 if ON['lowbus_44_anchor_3'] else -6.0),
     ]
 
     ARC_BAND = env_pts(arc_b_pts)
@@ -926,11 +998,17 @@ def compose():
         "handing off to Track 2 'Amber Detour'. Palette: carey-kit (modal toms/cymbals/gong + tabla), cajon, bass-pick-di, sub, "
         "wurli, hammond-b3, strat-neck, orbit ks-harp, risset-bell, erhu, lead-wah, shaper-brass, trombone."
     )
-    if any(ON.values()):
+    if any(ON[k] for k in ('holdsworth_11_2', 'wah_5v7_overhaul_2', 'bridge_reunion_eq_2')):
         about_str += (
             " v2 (running hot): brand-new 8-bar 11/8 Holdsworth/Mahavishnu lead-tape interlude + bar-7 gong/tom stop; "
             "5-against-7 wah_solo_7 rewrite with bars 4-5 psychedelic half-time float & bars 6-11 wah vs erhu duel; "
             "lydian_bridge_6 quotes of t2 M2a & t8 M8a + shout_7 upper-octave erhu counter + 38/114 Hz low-end polish."
+        )
+    if any(ON[k] for k in ('canterbury_fugato_3', 'pitch_octave_overture_3', 'lowbus_44_anchor_3')):
+        about_str += (
+            " v3 (running hot): Canterbury organ+bit-crushed shard (crush FX) drumless bars 0-3 fugato in erhu_b3_trade_5; "
+            "upper-octave pitch-shifted erhu_oct (pitch FX) + t4 M4a & t6 M6a overture quotes in coda_7; "
+            "low-bus 44 Hz sculpt & Law 69/70 polish."
         )
 
     master_bands = [
@@ -950,7 +1028,7 @@ def compose():
             'hp cutoff=16',
             'lowshelf cutoff=46 gain=4.4dB',
             'peak cutoff=38 q=1.8 gain=2.4dB',
-            'peak cutoff=44 q=2.6 gain=-3.2dB',
+            'peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB',
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
             'peak cutoff=116 q=1.4 gain=3.0dB',
@@ -992,6 +1070,20 @@ def compose():
             'gain': '+12.5dB', 'pan': 0.08, 'auto': ARC_SOLO, 'fx': [LEV_FX],
             'notes': tracks['tape_lead'],
         })
+    if ON['canterbury_fugato_3']:
+        track_list.append({
+            'name': 'b3_shard', 'patch': 'strat-neck', 'out': 'keys',
+            'gain': '+7.0dB', 'pan': -0.26, 'auto': ARC_SOLO,
+            'fx': [{'type': 'crush', 'bits': 9, 'rate': 14000, 'mix': 0.35}, LEV_FX],
+            'notes': tracks['b3_shard'],
+        })
+    if ON['pitch_octave_overture_3']:
+        track_list.append({
+            'name': 'erhu_oct', 'patch': 'erhu', 'out': 'lead_bus',
+            'gain': '-2.5dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'fx': [{'type': 'pitch', 'semitones': 12, 'mix': 0.45}, LEV_FX],
+            'notes': tracks['erhu_oct'],
+        })
 
     song = {
         'tempo': BPM,
@@ -1008,6 +1100,7 @@ def compose():
                 'fx': [
                     {'type': 'eq', 'bands': [
                         'hp cutoff=24',
+                        *(['peak cutoff=44 q=2.8 gain=-7.2dB'] if ON['lowbus_44_anchor_3'] else []),
                         'lowshelf cutoff=140 gain=3.4dB',
                         'peak cutoff=84 q=1.2 gain=-1.5dB',
                         'peak cutoff=155 q=0.9 gain=2.2dB',
@@ -1023,9 +1116,10 @@ def compose():
                 'gain': '0dB',
                 'fx': [
                     {'type': 'eq', 'bands': [
-                        'hp cutoff=20',
+                        'hp cutoff=18' if ON['lowbus_44_anchor_3'] else 'hp cutoff=20',
                         'lowshelf cutoff=48 gain=3.2dB',
-                        'peak cutoff=38 q=1.6 gain=2.4dB',
+                        'peak cutoff=38 q=2.0 gain=8.2dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=38 q=1.6 gain=2.4dB',
+                        *(['peak cutoff=44 q=3.2 gain=-8.2dB'] if ON['lowbus_44_anchor_3'] else []),
                         'peak cutoff=140 q=0.9 gain=3.0dB',
                         'peak cutoff=215 q=0.9 gain=2.4dB',
                         'peak cutoff=420 q=1.0 gain=-1.8dB',
