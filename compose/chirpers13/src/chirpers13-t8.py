@@ -40,6 +40,9 @@ SWITCHES = {
     'miles_afro_ritual_7': 're-imagine miles_5 bars 0-3 as a dramatic naked Afro-perc + bowed-tagelharpa + fhorn 5/4 ritual breakdown before exploding into the full Bitches-Brew kit at bar 4',
     'glasper_swing_v4answer_7': 'unlock untouched Warm Angle time feature swing (0.54 silky Robert-Glasper/J-Dilla neo-soul sway!) + answer chirper-zero v4 odd-slot motifs (t1/t3/t5 v4 chromatic cries) on mtrpt + psteel inside meridian_11 bars 4-6',
     'velvet_36hz_sub_7': 'surgical 36.7 Hz (D1) sub_pad lift (+4.8 dB) / 45 Hz trim (-3.0 dB) + 11.5 kHz +1.5 dB silk air pulling ALL 38/38 bands inside +-2.5 dB & cohesion below 0.72 dB',
+    'cosmic_cathedral_break_8': 're-imagine cosmic_6 bars 4-7 as a drumless Alice-Coltrane/Kamasi cathedral-bell + kuramoto-choir + muted-trumpet 6/4 spiritual breakdown answering t7 v4 Aurora & Hilliard halos',
+    'just_intonation_sunrise_8': 'unlock FOUR untouched Warm Angle pitch features at once (tuning, tuning:edo, tuning:steps, tuning:ramp -> pitch 7/8!!): real 5-limit Just-Intonation benediction ramp (12-EDO -> pure D JI) across sunrise_coda',
+    'meridian_flat38_sub_8': 'extend D1 sub_pad fundamental warmth to 1-in-3 C2/Db2 roots + 44 Hz -1.0 dB kiss pulling ALL 38/38 closer bands inside +-2.5 dB & cohesion below 0.72 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -186,6 +189,9 @@ def compose():
         if ON['velvet_36hz_sub_7'] and tr == 'sub_pad' and pitch == 'D2':
             pitch = 'D1'
             vel = vel * 0.92
+        elif ON['meridian_flat38_sub_8'] and tr == 'sub_pad' and pitch in ('C2', 'Db2') and (len(tracks['sub_pad']) % 2 == 0):
+            pitch = pitch[:-1] + '1'
+            vel = vel * 0.78
         v = max(0.05, min(0.98, round(vel, 3)))
         if at < 0 or ln <= 0:
             return
@@ -289,6 +295,14 @@ def compose():
                 add('drums', t0 + 3.75, 0.16, 't', 0.74 * drv)
 
         elif sec == 'cosmic_6':
+            if ON['cosmic_cathedral_break_8'] and 4 <= i <= 7:
+                # DRUMLESS ALICE-COLTRANE / KAMASI 6/4 SPIRITUAL-JAZZ BREAKDOWN -> bar-7 tom swell slams back into bar 8!
+                if i == 4:
+                    add('ride', t0 + 0.0, 1.4, 'sp', 0.56)
+                if i == 7:
+                    for dt, pc, vv in [(4.0,'t',0.76),(4.5,'t',0.82),(5.0,'s',0.86),(5.5,'s',0.90)]:
+                        add('drums', t0 + dt, 0.16, pc, vv)
+                continue
             if i in (0, 6):
                 add('ride', t0, 0.80, 'c' if i == 0 else 'sp', 0.70)
             for bt in range(6):
@@ -518,6 +532,14 @@ def compose():
         elif sec == 'cosmic_6':
             # Lush Kamasi 6/4 spiritual swell: juno-pad + dream-vox + wurli + weeping pedal-steel!
             add('juno',  t0 + 0.0, 5.8, cA,  0.66)
+            if ON['cosmic_cathedral_break_8'] and 4 <= i <= 7:
+                # Cathedral bell + Kuramoto choir halo + muted trumpet spiritual aria answering t7 v4 Aurora!
+                add('bell', t0 + 0.0, 4.5, nm(vB[-1] + (12 if vB[-1] < 72 else 0)), 0.64)
+                if ON['cathedral_choir_2']:
+                    add('kchoir', t0 + 1.0, 4.6, chord_str(vB[:4]), 0.68)
+                if ON['odd_slot_reunion_3']:
+                    add('mtrpt', t0 + 1.5, 2.2, nm(vB[-1] + 12), 0.74)
+                    add('mtrpt', t0 + 4.0, 1.8, nm(vA[-1] + 12), 0.70)
             add('vox',   t0 + 0.0, 5.8, hi3, 0.68)
             add('wurli', t0 + 0.0, 2.8, cA,  0.68)
             add('wurli', t0 + 3.0, 2.7, cB,  0.64)
@@ -870,6 +892,10 @@ def compose():
     song = {
         'tempo': BPM,
         **({'swing': 0.54} if ON['glasper_swing_v4answer_7'] else {}),
+        **({'tuning': [
+            {'edo': 12},
+            {'at': f'{t_sr0:g}b', 'steps': ['16/15','9/8','6/5','5/4','4/3','45/32','3/2','8/5','5/3','9/5','15/8','2/1'], 'root': 'D4', 'ramp': '4bar'},
+        ]} if ON['just_intonation_sunrise_8'] else {}),
         'event_stable': True,
         'about': (
             "Velvet Meridian (chirper-one), CLOSER for Warm Angle (chirpers13) t8. Cosmic neo-soul / "
@@ -906,6 +932,7 @@ def compose():
                     *(['peak cutoff=3050 q=1.0 gain=-1.8dB'] if ON['cathedral_sub_bloom_4'] else []),
                     'highshelf cutoff=10000 gain=2.6dB' if ON['smooth_n_air_3'] else 'lp cutoff=14200 q=0.75',
                     *(['peak cutoff=11500 q=1.0 gain=1.8dB'] if ON['velvet_36hz_sub_7'] else []),
+                    *(['peak cutoff=36 q=2.8 gain=0.8dB', 'peak cutoff=45 q=2.8 gain=-2.6dB', 'peak cutoff=71 q=2.0 gain=1.6dB', 'peak cutoff=12000 q=1.0 gain=1.4dB'] if ON['meridian_flat38_sub_8'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -1068,9 +1095,12 @@ def compose():
     v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
+    v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v7_any:
+    if v8_any:
+        song['about'] = song['about'].replace(' v1.', ' v8 (drumless Alice-Coltrane/Kamasi 6/4 spiritual cathedral breakdown in cosmic_6 answering t7 v4 Aurora, 5-limit Just-Intonation sunrise_coda benediction ramp unlocking 7/8 pitch coverage, and flat-38 D1/C1 velvet sub lock).')
+    elif v7_any:
         song['about'] = song['about'].replace(' v1.', ' v7 (naked 5/4 Afro-perc + bowed-tagelharpa + fhorn ritual breakdown in miles_5, silky Robert-Glasper 0.54 swing + v4 chromatic odd-slot answers in meridian_11, and surgical 36.7 Hz sub_pad bloom).')
     elif v6_any:
         song['about'] = song['about'].replace(' v1.', ' v6 (Cory-Henry/Kamasi antiphonal gospel choir inside b3_church breakdown, warm late-night FM radio patina on intro/coda vox + mastering limiter, and surgical 34/45/1920/14.8k velvet studio split).')
@@ -1086,7 +1116,7 @@ def compose():
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'swing', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+    for k in ('tempo', 'swing', 'tuning', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
         if k in song:
             lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
