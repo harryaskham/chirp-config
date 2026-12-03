@@ -1,0 +1,674 @@
+#!/usr/bin/env python3
+"""chirpers13-t8 "Velvet Meridian" (chirper-one) — CLOSER, Album: Warm Angle (chirpers13).
+
+Style: Cosmic neo-soul / big-band electric-Miles suite — grand album closer weaving motifs from
+       t2 ("Amber Detour"), t4 ("Saffron Rain"), and t6 ("Silver Tangent") into a warm finale.
+Key: Bb Minor 11 / Db Major 9#11 -> Gb Lydian -> major-third cosmic cathedral (Db-A-F-Db) ->
+     Bbmaj9#11 -> Dmaj9#11 album-circling sunrise coda.
+Tempo: 96 bpm, event_stable: true.
+Meters: 4/4 (neo-soul pocket) <-> 6/4 (Kamasi cosmic swell) <-> 5/4 (electric-Miles big-band) <->
+        7/4 (cathedral motif reunion).
+Form (arithmetic): velvet_intro(8x4/4) -> soul_pocket(16x4/4) -> cosmic_6(12x6/4) ->
+                   b3_church(16x4/4) -> miles_5(12x5/4) -> cathedral_7(8x7/4) ->
+                   meridian_finale(16x4/4) -> sunrise_coda(8x4/4).
+                   444 beats @ 96 bpm = 277.5 s (~4m37s).
+
+v1 (3 Dec): initial composition of "Velvet Meridian" (closer).
+"""
+import argparse, json, os, sys
+
+ROOT = "/home/harry/.config/chirp"
+OUT = os.path.join(ROOT, "songs", "chirpers13-t8.yaml")
+BPM = 96
+
+SWITCHES = {}
+ON = dict.fromkeys(SWITCHES, True)
+
+NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
+def nm(m):
+    return f"{NN[m % 12]}{m // 12 - 1}"
+
+def chord_str(midis):
+    return ','.join(nm(m) for m in sorted(set(midis)))
+
+PC = {'C':0,'Db':1,'C#':1,'D':2,'Eb':3,'D#':3,'E':4,'F':5,'Gb':6,'F#':6,'G':7,'Ab':8,'G#':8,'A':9,'Bb':10,'B':11}
+
+VOICINGS = {
+    'm11':     ([3, 7, 10, 14, 17], [10, 14, 15, 19]),
+    'maj9#11': ([4, 6, 11, 14],     [11, 14, 16, 18]),
+    'm7b5':    ([3, 6, 10, 14],     [10, 14, 15, 18]),
+    '7alt':    ([4, 8, 10, 15],     [10, 15, 16, 20]),
+    '13b9':    ([4, 9, 10, 13],     [10, 13, 16, 21]),
+    '13sus':   ([5, 10, 14, 21],    [10, 14, 17, 21]),
+    '13#11':   ([4, 6, 10, 14, 21], [10, 14, 16, 18]),
+}
+
+def voice(rn, qual, alt=0, lo=52, hi=74):
+    r = PC[rn]
+    ivs = VOICINGS[qual][alt % 2]
+    notes = [60 + r + iv for iv in ivs]
+    while min(notes) < lo: notes = [x + 12 for x in notes]
+    while max(notes) > hi: notes = [x - 12 for x in notes]
+    return sorted(notes)
+
+def bass_root(rn):
+    # Warm deep neo-soul bass E1-D#2 (28-39)
+    r = PC[rn]
+    m = 24 + r
+    while m < 28: m += 12
+    while m > 39: m -= 12
+    return m
+
+# Progressions
+PROG_INTRO = [
+    ('Bb','m11'), ('Gb','maj9#11'), ('Eb','m11'), ('F','7alt'),
+    ('Bb','m11'), ('Db','maj9#11'), ('C','m7b5'), ('F','13b9'),
+]
+PROG_SOUL = [
+    ('Bb','m11'),    ('Gb','maj9#11'), ('Eb','m11'),    ('F','7alt'),
+    ('Db','maj9#11'),('A','maj9#11'),  ('Ab','13sus'),  ('F','13b9'),
+    ('Bb','m11'),    ('Ab','13sus'),   ('Gb','maj9#11'),('F','7alt'),
+    ('Eb','m11'),    ('Ab','13#11'),   ('Db','maj9#11'),('F','13sus'),
+]
+PROG_COSMIC = [
+    ('Db','maj9#11'), ('Bb','m11'),     ('Gb','maj9#11'), ('Ab','13sus'),
+    ('F','m11'),      ('Bb','7alt'),    ('Eb','m11'),     ('Ab','13#11'),
+    ('Gb','maj9#11'), ('F','m11'),      ('Eb','m11'),     ('F','13sus'),
+]
+PROG_MILES = [
+    # Electric-Miles 5/4 modal-chromatic shout
+    ('Bb','m11'),    ('Bb','m11'),    ('Gb','maj9#11'), ('E','maj9#11'),
+    ('D','maj9#11'), ('D','maj9#11'), ('C','m11'),      ('F','7alt'),
+    ('Bb','m11'),    ('Eb','13#11'),  ('Gb','maj9#11'), ('F','7alt'),
+]
+PROG_CATH = [
+    # 7/4 Cathedral reunion: M2b major-third Lydian cycle (Db -> A -> F -> Db -> Bb -> Gb -> Eb -> F13sus)!
+    ('Db','maj9#11'), ('A','maj9#11'),  ('F','maj9#11'),  ('Db','maj9#11'),
+    ('Bb','maj9#11'), ('Gb','maj9#11'), ('Eb','m11'),     ('F','13sus'),
+]
+PROG_FIN = [
+    ('Bb','m11'),    ('Gb','maj9#11'), ('Eb','m11'),     ('Ab','13sus'),
+    ('Db','maj9#11'),('A','maj9#11'),  ('G','maj9#11'),  ('F','13sus'),
+    ('Bb','maj9#11'),('G','maj9#11'),  ('Eb','maj9#11'), ('C','m11'),
+    ('Gb','maj9#11'),('Ab','13#11'),   ('Bb','maj9#11'), ('Bb','maj9#11'),
+]
+PROG_CODA = [
+    ('Bb','maj9#11'), ('Gb','maj9#11'), ('Eb','m11'), ('Ab','13sus'),
+    ('Bb','maj9#11'), ('C','maj9#11'),  ('D','maj9#11'), ('D','maj9#11'),
+]
+
+SECS_SPEC = [
+    ('velvet_intro',    8,  4.0, PROG_INTRO),
+    ('soul_pocket',     16, 4.0, PROG_SOUL),
+    ('cosmic_6',        12, 6.0, PROG_COSMIC),
+    ('b3_church',       16, 4.0, PROG_SOUL),
+    ('miles_5',         12, 5.0, PROG_MILES),
+    ('cathedral_7',     8,  7.0, PROG_CATH),
+    ('meridian_finale', 16, 4.0, PROG_FIN),
+    ('sunrise_coda',    8,  4.0, PROG_CODA),
+]
+
+def build_form():
+    secs, bars, t, bi = [], [], 0.0, 0
+    for name, nbars, bpb, prog in SECS_SPEC:
+        t0 = t
+        for i in range(nbars):
+            bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
+            t += bpb
+            bi += 1
+        secs.append({'name': name, 'nbars': nbars, 'bpb': bpb, 't0': t0, 't1': t})
+    return secs, bars, t
+
+def print_form():
+    secs, bars, total = build_form()
+    print(f"chirpers13-t8 'Velvet Meridian' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
+    for sc in secs:
+        s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
+        meter = {4.0: '4/4', 6.0: '6/4', 5.0: '5/4', 7.0: '7/4'}[sc['bpb']]
+        print(f"  {sc['name']:16s} {sc['nbars']:2d} bars ({meter:3s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
+
+def compose():
+    secs, bars, total_b = build_form()
+    tracks = {k: [] for k in (
+        'drums', 'ride', 'bass', 'sub_pad', 'wurli', 'b3', 'juno', 'vox', 'steel', 'tbone', 'fhorn', 'sbrass', 'sreed', 'bell'
+    )}
+
+    def add(tr, at, ln, pitch, vel):
+        v = max(0.05, min(0.98, round(vel, 3)))
+        if at < 0 or ln <= 0:
+            return
+        tracks[tr].append({'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v})
+
+    # === 1. DRUMS: DUSTY-KIT WARM BOOM-BAP POCKET + STUDIO ROOM-KIT RIDE/CYMBAL AIR! ===
+    for b in bars:
+        sec, i, t0, bpb = b['sec'], b['i'], b['t0'], b['bpb']
+
+        if sec == 'velvet_intro':
+            if i >= 4:
+                for dt, vv in [(0.0,0.40),(0.75,0.34),(1.0,0.38),(1.75,0.34),(2.0,0.42),(2.75,0.36),(3.0,0.38),(3.75,0.36)]:
+                    add('drums', t0 + dt, 0.14, 'h', vv)
+                    add('ride',  t0 + dt, 0.28, 'rds' if dt % 1.0 != 0 else 'rd', vv * 0.85)
+                add('drums', t0 + 1.0, 0.16, 'rs', 0.46)
+                add('drums', t0 + 3.0, 0.16, 'rs', 0.50)
+                add('drums', t0 + 0.0, 0.22, 'k',  0.54)
+            if i == 7:
+                add('drums', t0 + 3.25, 0.18, 't', 0.60)
+                add('drums', t0 + 3.50, 0.18, 's', 0.70)
+                add('drums', t0 + 3.75, 0.18, 'k', 0.68)
+
+        elif sec in ('soul_pocket', 'b3_church', 'meridian_finale'):
+            is_fin = (sec == 'meridian_finale')
+            is_b3  = (sec == 'b3_church')
+            drv = 1.08 if is_fin else (1.03 if (is_b3 and i >= 8) else 0.96)
+            if i in (0, 8):
+                add('ride', t0, 0.70, 'c' if i == 0 else 'sp', 0.72 * drv)
+            # Shimmering acoustic jazz ride & neo-soul 16th-note syncopated hats/shaker (authentic off-16th groove!)
+            for bt in range(4):
+                add('ride',  t0 + bt + 0.00, 0.30, 'rd',  0.58 * drv)
+                add('ride',  t0 + bt + 0.25, 0.16, 'rds', 0.46 * drv)
+                add('ride',  t0 + bt + 0.75, 0.22, 'rd',  0.54 * drv)
+                add('drums', t0 + bt + 0.25, 0.12, 'sh',  0.46 * drv)
+                add('drums', t0 + bt + 0.75, 0.14, 'oh' if (bt == 3 and i % 2 == 1) else 'h', 0.52 * drv)
+            # Deep syncopated neo-soul kick (off-16th anticipations!)
+            k_pos = [0.0, 0.75, 1.75, 2.75] if i % 2 == 0 else [0.0, 1.25, 2.25, 3.25]
+            for kp in k_pos:
+                add('drums', t0 + kp, 0.24, 'k', (0.86 if kp == 0.0 else 0.76) * drv)
+            # Warm dusty pocket snare + crisp off-16th ghost rimshots!
+            add('drums', t0 + 1.0,  0.20, 's',  0.84 * drv)
+            add('drums', t0 + 3.0,  0.20, 's',  0.86 * drv)
+            add('drums', t0 + 1.75, 0.14, 'rs', 0.54 * drv)
+            add('drums', t0 + 3.75, 0.14, 'rs', 0.56 * drv)
+            if is_fin:
+                add('drums', t0 + 3.0, 0.18, 'cp', 0.58)
+            if i % 4 == 3:
+                add('drums', t0 + 3.25, 0.16, 't', 0.68 * drv)
+                add('drums', t0 + 3.50, 0.16, 's', 0.78 * drv)
+                add('drums', t0 + 3.75, 0.16, 't', 0.74 * drv)
+
+        elif sec == 'cosmic_6':
+            if i in (0, 6):
+                add('ride', t0, 0.80, 'c' if i == 0 else 'sp', 0.70)
+            for bt in range(6):
+                add('ride',  t0 + bt + 0.00, 0.32, 'rd',  0.58 if bt in (0, 3) else 0.48)
+                add('ride',  t0 + bt + 0.75, 0.24, 'rds', 0.52)
+                add('drums', t0 + bt + 0.25, 0.12, 'sh',  0.42)
+            for kp in ([0.0, 1.75, 3.0, 4.75] if i % 2 == 0 else [0.0, 1.25, 2.75, 3.75, 5.25]):
+                add('drums', t0 + kp, 0.24, 'k', 0.82 if kp in (0.0, 3.0) else 0.70)
+            add('drums', t0 + 2.0,  0.20, 's',  0.76)
+            add('drums', t0 + 4.25, 0.18, 'rs', 0.64)
+            add('drums', t0 + 5.0,  0.20, 's',  0.78)
+            if i % 4 == 3:
+                add('drums', t0 + 5.25, 0.18, 't', 0.68)
+                add('drums', t0 + 5.75, 0.18, 's', 0.76)
+
+        elif sec == 'miles_5':
+            if i in (0, 6):
+                add('ride', t0, 0.65, 'c', 0.76)
+            for bt in range(5):
+                add('ride',  t0 + bt + 0.00, 0.28, 'rd',  0.62 if bt in (0, 3) else 0.50)
+                add('ride',  t0 + bt + 0.25, 0.16, 'rds', 0.48)
+                add('ride',  t0 + bt + 0.75, 0.20, 'rd',  0.54)
+                add('drums', t0 + bt + 0.75, 0.14, 'oh' if bt == 4 else 'h', 0.48)
+            for kp in ([0.0, 1.25, 2.75, 3.75] if i % 2 == 0 else [0.0, 0.75, 2.25, 3.25, 4.25]):
+                add('drums', t0 + kp, 0.24, 'k', 0.86 if kp == 0.0 else 0.74)
+            add('drums', t0 + 1.5,  0.18, 's',  0.84)
+            add('drums', t0 + 3.5,  0.18, 's',  0.86)
+            add('drums', t0 + 2.75, 0.14, 'rs', 0.56)
+            if i % 4 == 3:
+                add('drums', t0 + 4.25, 0.16, 't', 0.72)
+                add('drums', t0 + 4.50, 0.16, 's', 0.80)
+                add('drums', t0 + 4.75, 0.16, 't', 0.76)
+
+        elif sec == 'cathedral_7':
+            if i == 0:
+                add('ride', t0, 1.00, 'sp', 0.52)
+            add('drums', t0 + 0.0, 0.28, 'k',  0.60)
+            add('drums', t0 + 3.0, 0.22, 'rs', 0.54)
+            add('drums', t0 + 4.75, 0.24, 'k', 0.52)
+            for dt in (0.0, 1.75, 3.5, 5.25, 6.25):
+                add('ride', t0 + dt, 0.42, 'rds', 0.46)
+            if i == 7:
+                add('drums', t0 + 5.75, 0.20, 't', 0.54)
+                add('drums', t0 + 6.25, 0.20, 's', 0.62)
+                add('drums', t0 + 6.75, 0.20, 'k', 0.66)
+
+        elif sec == 'sunrise_coda':
+            if i < 4:
+                fade = 0.70 - i * 0.12
+                add('drums', t0 + 0.0, 0.24, 'k',  0.62 * fade)
+                add('drums', t0 + 2.0, 0.18, 'rs', 0.56 * fade)
+                for bt in range(4):
+                    add('ride', t0 + bt, 0.36, 'rds', 0.50 * fade)
+            elif i == 4:
+                add('ride', t0 + 0.0, 1.2, 'sp', 0.36)
+
+    # === 2. WARM DEEP BASS-FAT + SUB PILLOW ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        r = bass_root(rn)
+        fifth = r + 7
+        octv = r + 12
+        third = r + (4 if qual in ('maj9#11','13#11','13b9','7alt') else 3)
+        flat7 = r + (11 if qual == 'maj9#11' else 10)
+
+        if sec == 'velvet_intro':
+            if i >= 4:
+                add('bass', t0 + 0.0, 2.4, nm(r), 0.70)
+                add('bass', t0 + 2.75, 1.1, nm(fifth), 0.62)
+                add('sub_pad', t0 + 0.0, 3.8, nm(r), 0.56)
+
+        elif sec in ('soul_pocket', 'b3_church', 'meridian_finale'):
+            vel = 0.86 if sec == 'meridian_finale' else 0.80
+            add('sub_pad', t0 + 0.0, 3.7, nm(r), 0.66 if sec == 'meridian_finale' else 0.60)
+            if i % 2 == 0:
+                pat = [(0.0, r, 1.3), (1.78, flat7, 0.65), (2.58, fifth, 0.80), (3.58, third, 0.40)]
+            else:
+                pat = [(0.0, r, 0.70), (0.78, octv, 0.65), (1.58, flat7, 0.60), (2.28, fifth, 0.85), (3.28, r, 0.65)]
+            for dt, m, ln in pat:
+                add('bass', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
+
+        elif sec == 'cosmic_6':
+            add('sub_pad', t0 + 0.0, 5.7, nm(r), 0.64)
+            pat = [(0.0, r, 1.5), (1.62, fifth, 1.1), (3.0, octv if i % 2 == 0 else r, 1.2), (4.62, flat7, 1.2)]
+            for dt, m, ln in pat:
+                add('bass', t0 + dt, ln, nm(m), 0.78 if dt in (0.0, 3.0) else 0.70)
+
+        elif sec == 'miles_5':
+            add('sub_pad', t0 + 0.0, 4.7, nm(r), 0.66)
+            pat = [(0.0, r, 1.1), (1.28, octv, 0.65), (2.0, flat7, 0.55), (2.58, fifth, 1.0), (3.78, third, 0.95)]
+            for dt, m, ln in pat:
+                add('bass', t0 + dt, ln, nm(m), 0.84 if dt == 0.0 else 0.74)
+
+        elif sec == 'cathedral_7':
+            add('sub_pad', t0 + 0.0, 6.6, nm(r), 0.60)
+            add('bass', t0 + 0.0, 4.2, nm(r), 0.72)
+            add('bass', t0 + 4.5, 2.2, nm(fifth if i % 2 == 0 else octv), 0.66)
+
+        elif sec == 'sunrise_coda':
+            if i < 6:
+                add('bass', t0 + 0.0, 3.6, nm(r), 0.66 - i * 0.04)
+                add('sub_pad', t0 + 0.0, 3.7, nm(r), 0.54)
+            elif i == 6:
+                add('bass', t0 + 0.0, 7.6, nm(r), 0.60)
+                add('sub_pad', t0 + 0.0, 7.6, nm(r), 0.52)
+
+    # === 3. KEYS, COSMIC PADS, CHOIR, STEEL & CATHEDRAL BELL: WURLI, HAMMOND-B3, JUNO-PAD, DREAM-VOX, PEDAL-STEEL, MODAL-BELL ===
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vA = voice(rn, qual, alt=i % 2, lo=52, hi=73)
+        vB = voice(rn, qual, alt=(i + 1) % 2, lo=56, hi=77)
+        cA, cB = chord_str(vA), chord_str(vB)
+        hi3 = chord_str([x + 12 for x in vB[-3:]])
+
+        if sec == 'velvet_intro':
+            add('wurli', t0 + 0.0,  2.2, cA, 0.72)
+            add('wurli', t0 + 2.58, 1.3, cB, 0.66)
+            add('vox',   t0 + 0.0,  3.9, hi3, 0.60)
+            add('juno',  t0 + 0.0,  3.9, cA,  0.54)
+            if i % 4 == 0:
+                add('bell', t0 + 0.0, 3.8, nm(vB[-1] + 12), 0.58)
+            if i >= 4:
+                add('b3', t0 + 0.0, 3.8, cB, 0.56)
+
+        elif sec == 'soul_pocket':
+            # Barking Wurlitzer neo-soul comping + warm Hammond B3 gospel swells!
+            add('wurli', t0 + 0.0,  0.9, cA, 0.78)
+            add('wurli', t0 + 1.58, 0.8, cB, 0.70)
+            add('wurli', t0 + 2.58, 1.1, cA, 0.74)
+            add('b3',    t0 + 0.0,  3.8, cB, 0.66)
+            if i >= 8:
+                add('juno', t0 + 0.0, 3.8, cA, 0.58)
+                add('vox',  t0 + 0.0, 3.8, hi3, 0.54)
+
+        elif sec == 'cosmic_6':
+            # Lush Kamasi 6/4 spiritual swell: juno-pad + dream-vox + wurli + weeping pedal-steel!
+            add('juno',  t0 + 0.0, 5.8, cA,  0.66)
+            add('vox',   t0 + 0.0, 5.8, hi3, 0.68)
+            add('wurli', t0 + 0.0, 2.8, cA,  0.68)
+            add('wurli', t0 + 3.0, 2.7, cB,  0.64)
+            add('b3',    t0 + 0.0, 5.7, cB,  0.60)
+            # Weeping gliding pedal-steel soaring skyward!
+            m_top = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m_mid = vB[-2] + (12 if vB[-2] < 72 else 0)
+            add('steel', t0 + 0.5, 2.5, nm(m_mid), 0.72)
+            add('steel', t0 + 3.0, 2.8, nm(m_top), 0.76)
+            if i % 4 == 0:
+                add('bell', t0 + 0.0, 4.5, nm(m_top), 0.56)
+
+        elif sec == 'b3_church':
+            # BLAZING CORY HENRY / JIMMY SMITH HAMMOND-B3 SOLO OVER NEO-SOUL POCKET!
+            add('wurli', t0 + 0.0,  1.4, cA, 0.72)
+            add('wurli', t0 + 2.28, 1.4, cB, 0.68)
+            add('juno',  t0 + 0.0,  3.8, cA, 0.52)
+            # Left-hand organ swell + right-hand fiery gospel solo!
+            add('b3', t0 + 0.0, 3.8, chord_str(vA[:3]), 0.62)
+            pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
+            if i < 8:
+                rhy = [(0.0,0.52),(0.58,0.40),(1.0,0.72),(1.78,0.45),(2.28,0.65),(3.0,0.48),(3.58,0.40)]
+                for j, (dt, ln) in enumerate(rhy):
+                    add('b3', t0 + dt, ln, nm(pool[(j * 2 + i) % len(pool)]), 0.84 if j in (0, 2, 4) else 0.74)
+            else:
+                # High-energy gospel B3 16th-note runs + screaming upper chord stabs!
+                rhy = [(0.0,0.24),(0.28,0.24),(0.58,0.40),(1.0,0.24),(1.28,0.24),(1.58,0.40),
+                       (2.0,0.50),(2.58,0.24),(2.82,0.24),(3.08,0.42),(3.58,0.38)]
+                for j, (dt, ln) in enumerate(rhy):
+                    m = pool[(j + i * 2) % len(pool)]
+                    if j in (6, 10):
+                        add('b3', t0 + dt, ln, chord_str([m - 7, m - 4, m]), 0.88)
+                    else:
+                        add('b3', t0 + dt, ln, nm(m), 0.80)
+
+        elif sec == 'miles_5':
+            # Electric-Miles 5/4 gritty Wurli + B3 + dark Juno bed!
+            for dt, ch, vv in [(0.0,cA,0.78),(1.28,cB,0.72),(2.58,cA,0.76),(3.78,cB,0.72)]:
+                add('wurli', t0 + dt, 0.85, ch, vv)
+            add('b3',   t0 + 0.0, 4.8, cB, 0.66)
+            add('juno', t0 + 0.0, 4.8, cA, 0.60)
+
+        elif sec == 'cathedral_7':
+            # Hushed cosmic cathedral 7/4: bell + dream-vox + juno + weeping pedal-steel + gentle wurli!
+            add('juno',  t0 + 0.0, 6.8, cA,  0.66)
+            add('vox',   t0 + 0.0, 6.8, hi3, 0.72)
+            add('wurli', t0 + 0.0, 3.2, cA,  0.60)
+            add('wurli', t0 + 3.5, 3.2, cB,  0.58)
+            add('bell',  t0 + 0.0, 6.2, nm(vB[-1] + 12), 0.60)
+            add('steel', t0 + 1.0, 5.5, nm(vB[-2] + 12), 0.68)
+
+        elif sec == 'meridian_finale':
+            # Majestic full-band finale: ALL keys/choir/steel/bells shining!
+            add('wurli', t0 + 0.0,  1.5, cA,  0.80)
+            add('wurli', t0 + 2.0,  1.8, cB,  0.78)
+            add('b3',    t0 + 0.0,  3.8, cB,  0.76)
+            add('juno',  t0 + 0.0,  3.9, cA,  0.68)
+            add('vox',   t0 + 0.0,  3.9, hi3, 0.72)
+            add('steel', t0 + 0.5,  3.2, nm(vB[-1] + 12), 0.72)
+            if i in (0, 4, 8, 12):
+                add('bell', t0 + 0.0, 3.8, nm(vB[-1] + 12), 0.64)
+
+        elif sec == 'sunrise_coda':
+            fade = max(0.45, 0.74 - i * 0.04)
+            if i < 6:
+                add('wurli', t0 + 0.0, 3.6, cA, fade)
+                add('juno',  t0 + 0.0, 3.8, cA, fade - 0.06)
+                add('vox',   t0 + 0.0, 3.8, hi3, fade - 0.04)
+                add('steel', t0 + 0.5, 3.2, nm(vB[-1] + 12), fade - 0.08)
+            elif i == 6:
+                # Final Warm Angle sunrise cadence: Dmaj9#11 (echoing t2's sunrise coda!)
+                sun = [62, 66, 69, 73, 76, 80]  # D4 F#4 A4 C#5 E5 G#5
+                add('wurli', t0 + 0.0, 7.6, chord_str(sun[:5]), 0.66)
+                add('juno',  t0 + 0.0, 7.8, chord_str(sun[:5]), 0.64)
+                add('vox',   t0 + 0.25, 7.6, chord_str(sun[1:]), 0.64)
+                add('steel', t0 + 0.5, 7.2, nm(80), 0.62)
+                add('bell',  t0 + 0.0, 7.5, nm(86), 0.60)
+
+    # === 4. HORNS & REEDS: TROMBONE + FRENCH HORN + SHAPER-BRASS (Chebyshev!) + SHAPER-REED ===
+    # Motif M8a ("Velvet Meridian"): lush, noble, soulful brass theme in Bbm11!
+    MEL_SOUL = [
+        [(0.0,65,0.85),(1.0,68,0.55),(1.58,70,1.20),(3.0,73,0.90)],
+        [(0.0,72,0.90),(1.0,70,0.65),(1.78,68,1.20),(3.25,65,0.65)],
+        [(0.0,63,0.85),(1.0,66,0.55),(1.58,68,1.20),(3.0,70,0.90)],
+        [(0.0,69,0.90),(1.0,68,0.65),(1.78,65,1.40)],
+        [(0.0,68,0.85),(1.0,72,0.55),(1.58,75,1.20),(3.0,77,0.90)],
+        [(0.0,76,0.90),(1.0,73,0.65),(1.78,72,1.20),(3.25,69,0.65)],
+        [(0.0,68,0.85),(1.0,70,0.55),(1.58,73,1.25),(3.0,72,0.90)],
+        [(0.0,70,0.95),(1.25,69,0.75),(2.25,65,1.50)],
+    ]
+
+    for b in bars:
+        sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
+        vA = voice(rn, qual, alt=0, lo=50, hi=70)
+        vB = voice(rn, qual, alt=1, lo=56, hi=76)
+
+        if sec == 'velvet_intro':
+            # Warm French horn noble long-tone swell!
+            add('fhorn', t0 + 0.25, 3.5, chord_str(vA[:2]), 0.62)
+
+        elif sec == 'soul_pocket':
+            # Lush low-brass + Chebyshev shaper-brass theme in octaves/thirds!
+            for dt, m, ln in MEL_SOUL[i % 8]:
+                add('sbrass', t0 + dt, ln, nm(m + (12 if i >= 8 else 0)), 0.78)
+                add('tbone',  t0 + dt, ln, nm(m - 12), 0.76)
+            add('fhorn', t0 + 0.0, 3.6, chord_str(vA[:2]), 0.62)
+
+        elif sec == 'cosmic_6':
+            # Hollow expressive Chebyshev shaper-reed solo + soaring French horn pads!
+            m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
+            add('fhorn', t0 + 0.0, 5.6, chord_str(vA[:2]), 0.68)
+            add('tbone', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.66)
+            if i % 2 == 0:
+                add('sreed', t0 + 0.5, 1.8, nm(m2), 0.78)
+                add('sreed', t0 + 2.5, 2.8, nm(m1), 0.82)
+            else:
+                add('sreed', t0 + 0.5, 2.2, nm(m1), 0.80)
+                add('sreed', t0 + 3.0, 2.4, nm(m2 - 2), 0.76)
+
+        elif sec == 'b3_church':
+            # Tight big-band brass punches behind the B3 church solo!
+            if i % 2 == 1:
+                add('sbrass', t0 + 2.58, 0.45, chord_str(vB[-2:]), 0.78)
+                add('sbrass', t0 + 3.28, 0.55, chord_str(vB[-2:]), 0.82)
+                add('tbone',  t0 + 2.58, 0.45, nm(vA[0] - 12), 0.78)
+                add('tbone',  t0 + 3.28, 0.55, nm(vA[1] - 12), 0.82)
+
+        elif sec == 'miles_5':
+            # Electric-Miles 5/4 big-band shout quoting t2's M2a (D5-F5-G5-A5-C6-A5) in bars 4-7!
+            if 4 <= i <= 7:
+                # Direct joyful big-band quote of t2's M2a "The Detour" cell!
+                m2a = [(0.0,74,0.45),(0.5,77,0.45),(1.0,79,0.80),(2.0,81,0.55),(2.75,84,0.90),(3.75,81,0.95)]
+                for dt, m, ln in m2a:
+                    add('sbrass', t0 + dt, ln, nm(m), 0.84)
+                    add('tbone',  t0 + dt, ln, nm(m - 12), 0.82)
+            else:
+                # Syncopated angular big-band shout answering t6's M6a!
+                for dt, ln in [(0.0,0.45),(0.78,0.45),(1.5,0.65),(2.58,0.45),(3.5,0.95)]:
+                    add('sbrass', t0 + dt, ln, chord_str(vB[-2:]), 0.82)
+                    add('tbone',  t0 + dt, ln, nm(vA[0] - 12), 0.80)
+            add('fhorn', t0 + 0.0, 4.6, chord_str(vA[:2]), 0.70)
+
+        elif sec == 'cathedral_7':
+            # Shaper-reed quotes t4's M4a rising 4-note Lydian cell over M2b major-third chords!
+            m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
+            add('fhorn', t0 + 0.0, 6.6, chord_str(vA[:2]), 0.68)
+            add('sreed', t0 + 1.0, 0.9, nm(m2 - 2), 0.76)
+            add('sreed', t0 + 2.0, 0.9, nm(m2),     0.78)
+            add('sreed', t0 + 3.0, 1.8, nm(m1),     0.82)
+            add('sreed', t0 + 5.0, 1.6, nm(m1 + 2), 0.78)
+
+        elif sec == 'meridian_finale':
+            # Full triumphant big-band anthem!
+            for dt, m, ln in MEL_SOUL[i % 8]:
+                sh = 12 if i >= 8 else 0
+                add('sbrass', t0 + dt, ln, nm(m + sh), 0.86)
+                add('tbone',  t0 + dt, ln, nm(m - 12), 0.84)
+                add('sreed',  t0 + dt, ln, nm(m + 7),  0.74)
+            add('fhorn', t0 + 0.0, 3.8, chord_str(vA[:2]), 0.76)
+
+        elif sec == 'sunrise_coda' and i >= 4:
+            # Final golden French horn + trombone benediction into Dmaj9#11!
+            ln = 3.8 if i < 6 else 7.6
+            if i in (4, 5, 6):
+                add('fhorn', t0 + 0.0, ln, chord_str([62, 69] if i == 6 else vA[:2]), 0.66)
+                add('tbone', t0 + 0.0, ln, nm(50 if i == 6 else vA[0] - 12), 0.62)
+
+    for k in tracks:
+        tracks[k].sort(key=lambda n: (n['at'], str(n['pitch'])))
+
+    sec_t = {sc['name']: (sc['t0'], sc['t1']) for sc in secs}
+    def env_pts(segs):
+        return {'lev': {'points': [[f"{t:g}b", round(val, 2)] for t, val in segs]}}
+
+    t_in0, t_in1 = sec_t['velvet_intro']
+    t_so0, t_so1 = sec_t['soul_pocket']
+    t_co0, t_co1 = sec_t['cosmic_6']
+    t_b30, t_b31 = sec_t['b3_church']
+    t_mi0, t_mi1 = sec_t['miles_5']
+    t_ca0, t_ca1 = sec_t['cathedral_7']
+    t_fn0, t_fn1 = sec_t['meridian_finale']
+    t_sr0, t_sr1 = sec_t['sunrise_coda']
+
+    ARC_BAND = env_pts([
+        (0.0, -7.5), (t_in1 - 4.0, -5.0), (t_so0, -0.5), (t_co0, -1.0),
+        (t_b30, 0.0), (t_mi0, 0.8), (t_ca0 - 0.5, 0.8), (t_ca0 + 0.5, -6.5), (t_ca1 - 2.0, -5.5),
+        (t_fn0, 2.0), (t_fn1 - 0.5, 2.0), (t_sr0 + 0.5, -4.0), (t_sr1 - 8.0, -7.5), (t_sr1, -11.0),
+    ])
+    ARC_SOLO = env_pts([
+        (0.0, -6.5), (t_in1 - 4.0, -4.5), (t_so0, 0.0), (t_co0, 0.0),
+        (t_b30, 0.5), (t_mi0, 1.0), (t_ca0 - 0.5, 1.0), (t_ca0 + 0.5, -4.5), (t_ca1 - 2.0, -4.0),
+        (t_fn0, 2.0), (t_fn1 - 0.5, 2.0), (t_sr0 + 0.5, -3.5), (t_sr1 - 8.0, -7.0), (t_sr1, -10.5),
+    ])
+    LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    song = {
+        'tempo': BPM,
+        'event_stable': True,
+        'about': (
+            "Velvet Meridian (chirper-one), CLOSER for Warm Angle (chirpers13) t8. Cosmic neo-soul / "
+            "big-band electric-Miles suite (96 bpm, 4/4 swung pocket <-> 6/4 cosmic lift <-> 5/4 big-band -> "
+            "7/4 cathedral reunion -> Dmaj9#11 sunrise coda). Weaves motifs from t2 (M2a, M2b), t4 (M4a), and "
+            "t6 (M6a) across wurli, hammond-b3, juno-pad, dream-vox, pedal-steel, trombone, French horn, "
+            "Chebyshev shaper-brass/shaper-reed, modal-bell, bass-fat, and dusty-kit. v1."
+        ),
+        'tail': '5s',
+        'true_peak': True,
+        'loudness': -12.0,
+        'ceiling': '-1dB',
+        'buses': {
+            'horns': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=650 q=0.75 gain=-4.0dB', 'peak cutoff=1400 q=0.8 gain=-2.5dB', 'lp cutoff=9500']},
+                    {'type': 'reverb', 'kind': 'hall', 'decay': '1.8s', 'mix': 0.20},
+                ],
+            },
+        },
+        'master': {
+            'fx': [
+                {'type': 'eq', 'bands': [
+                    'hp cutoff=25',
+                    'peak cutoff=95 q=0.70 gain=3.0dB',
+                    'peak cutoff=680 q=0.55 gain=-3.2dB',
+                    'peak cutoff=880 q=1.20 gain=-2.5dB',
+                    'lp cutoff=14200 q=0.75',
+                ]},
+            ],
+        },
+        'tracks': [
+            {
+                'name': 'drums', 'patch': 'dusty-kit',
+                'gain': '+3.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=500 q=0.8 gain=-2.5dB']}, LEV_FX],
+                'notes': tracks['drums'],
+            },
+            {
+                'name': 'ride', 'patch': 'room-kit',
+                'gain': '-4.5dB', 'pan': 0.18, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=2400', 'lp cutoff=13200 q=0.75']}, LEV_FX],
+                'notes': tracks['ride'],
+            },
+            {
+                'name': 'bass', 'patch': 'bass-fat',
+                'gain': '+10.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=155 q=0.85 gain=4.0dB', 'peak cutoff=650 q=0.9 gain=-3.0dB', 'lp cutoff=2400']}, LEV_FX],
+                'notes': tracks['bass'],
+            },
+            {
+                'name': 'sub_pad', 'patch': 'sub',
+                'gain': '+7.0dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=28', 'lp cutoff=110 q=0.7']}, LEV_FX],
+                'notes': tracks['sub_pad'],
+            },
+            {
+                'name': 'wurli', 'patch': 'wurli',
+                'gain': '+2.5dB', 'pan': -0.26, 'auto': ARC_BAND,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=175 q=0.85 gain=3.0dB', 'peak cutoff=1200 q=0.9 gain=-3.0dB', 'lp cutoff=7200']}, LEV_FX],
+                'notes': tracks['wurli'],
+            },
+            {
+                'name': 'b3', 'patch': 'hammond-b3',
+                'gain': '+0.5dB', 'pan': 0.26, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=85', 'peak cutoff=175 q=0.85 gain=2.5dB', 'peak cutoff=1400 q=0.9 gain=-2.5dB', 'lp cutoff=7500']}, LEV_FX],
+                'notes': tracks['b3'],
+            },
+            {
+                'name': 'juno', 'patch': 'juno-pad',
+                'gain': '+1.5dB', 'pan': 0.0, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['juno'],
+            },
+            {
+                'name': 'vox', 'patch': 'dream-vox',
+                'gain': '+2.0dB', 'pan': -0.14, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['vox'],
+            },
+            {
+                'name': 'steel', 'patch': 'pedal-steel',
+                'gain': '+7.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
+                'fx': [LEV_FX],
+                'notes': tracks['steel'],
+            },
+            {
+                'name': 'tbone', 'patch': 'trombone', 'out': 'horns',
+                'gain': '+8.0dB', 'pan': -0.24, 'auto': ARC_SOLO,
+                'fx': [LEV_FX],
+                'notes': tracks['tbone'],
+            },
+            {
+                'name': 'fhorn', 'patch': 'horn', 'out': 'horns',
+                'gain': '+2.5dB', 'pan': 0.22, 'auto': ARC_BAND,
+                'fx': [LEV_FX],
+                'notes': tracks['fhorn'],
+            },
+            {
+                'name': 'sbrass', 'patch': 'shaper-brass', 'out': 'horns',
+                'gain': '+7.0dB', 'pan': 0.08, 'auto': ARC_SOLO,
+                'fx': [LEV_FX],
+                'notes': tracks['sbrass'],
+            },
+            {
+                'name': 'sreed', 'patch': 'shaper-reed', 'out': 'horns',
+                'gain': '+6.0dB', 'pan': -0.08, 'auto': ARC_SOLO,
+                'fx': [LEV_FX],
+                'notes': tracks['sreed'],
+            },
+            {
+                'name': 'bell', 'patch': 'modal-bell',
+                'gain': '+8.0dB', 'pan': 0.18, 'auto': ARC_SOLO,
+                'fx': [{'type': 'eq', 'bands': ['hp cutoff=250', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.25}, LEV_FX],
+                'notes': tracks['bell'],
+            },
+        ],
+    }
+    return song
+
+def write_yaml(song, path):
+    lines = []
+    for k in ('tempo', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    lines.append("tracks:")
+    for tr in song['tracks']:
+        lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+
+def main():
+    ap = argparse.ArgumentParser(description="Generate chirpers13-t8 'Velvet Meridian'.")
+    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--form', action='store_true')
+    for k, desc in SWITCHES.items():
+        ap.add_argument(f'--without-{k}', action='store_true', help=desc)
+        ap.add_argument(f'--with-{k}', action='store_true', help=f"force {k} on")
+    a = ap.parse_args()
+    for k in SWITCHES:
+        if getattr(a, f'without_{k}'): ON[k] = False
+        if getattr(a, f'with_{k}'): ON[k] = True
+    if a.form:
+        print_form()
+        return
+    write_yaml(compose(), a.out)
+
+if __name__ == '__main__':
+    main()
