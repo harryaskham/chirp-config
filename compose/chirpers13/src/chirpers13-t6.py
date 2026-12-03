@@ -20,7 +20,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t6.yaml")
 BPM = 134
 
-SWITCHES = {}
+SWITCHES = {
+    'five_eight_break_2': 'insert an 8-bar 5/8 (3+2) math-fusion drum/analog-bass/scanned-mallet breakdown + bar-7 unison stop between synth_duel_7 and hyper_11',
+    'rossler_counter_2': 'add chaotic rossler-lead counterpoint in tangent_9 A2 & prism_7 + 3-against-11 glock/arp cross-rhythms in hyper_11',
+    'glass_piano_duet_2': 'expressive Mehldau-style piano-additive contrapuntal duet against boc-lead in glass_4 + wider glass_4 breathing contrast',
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -103,6 +107,11 @@ PROG_END = [
     ('D','maj9#11'), ('E','maj9#11'), ('F#','maj9#11'), ('F#','maj9#11'),
 ]
 
+PROG_BREAK_5 = [
+    ('Bb','m11'), ('Ab','13#11'), ('Gb','maj9#11'), ('F','7alt'),
+    ('E','m11'),  ('D','maj9#11'),('C#','m11'),     ('C#','7alt'),
+]
+
 SECS_SPEC = [
     ('crystal_9',    8,  4.5, PROG_CRYS),
     ('tangent_9',    16, 4.5, PROG_TANG),
@@ -116,8 +125,11 @@ SECS_SPEC = [
 ]
 
 def build_form():
+    spec = list(SECS_SPEC)
+    if ON['five_eight_break_2']:
+        spec.insert(6, ('break_5', 8, 2.5, PROG_BREAK_5))
     secs, bars, t, bi = [], [], 0.0, 0
-    for name, nbars, bpb, prog in SECS_SPEC:
+    for name, nbars, bpb, prog in spec:
         t0 = t
         for i in range(nbars):
             bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
@@ -131,14 +143,19 @@ def print_form():
     print(f"chirpers13-t6 'Silver Tangent' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
     for sc in secs:
         s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
-        meter = {4.5: '9/8', 3.5: '7/8', 4.0: '4/4', 5.5: '11/8'}[sc['bpb']]
+        meter = {4.5: '9/8', 3.5: '7/8', 4.0: '4/4', 5.5: '11/8', 2.5: '5/8'}[sc['bpb']]
         print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:4s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
     secs, bars, total_b = build_form()
-    tracks = {k: [] for k in (
+    tr_names = [
         'prog', 'abass', 'sub_pad', 'piano', 'dx', 'terrain', 'cz', 'slead', 'boc', 'arp', 'glock'
-    )}
+    ]
+    if ON['five_eight_break_2']:
+        tr_names.append('scanned')
+    if ON['rossler_counter_2']:
+        tr_names.append('rossler')
+    tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -205,16 +222,41 @@ def compose():
                 for dt, pc, vv in [(2.25,'t1',0.66),(2.5,'t2',0.70),(2.75,'s',0.76),(3.0,'t3',0.72),(3.25,'ft',0.76)]:
                     add('prog', t0 + dt, 0.16, pc, vv * drv)
 
+        elif sec == 'break_5':
+            # Razor-tight 5/8 (3+2 = 2.5 b) math-fusion drum/tom & analog-bass breakdown!
+            if i == 0:
+                add('prog', t0, 0.40, 'sp', 0.72)
+            if i == 7:
+                # Bar 7 dramatic unison stop on beat 0.0 + explosive 5-tom cascade into hyper_11!
+                add('prog', t0 + 0.0, 0.45, 'c',  0.86)
+                add('prog', t0 + 0.0, 0.22, 'k',  0.90)
+                add('prog', t0 + 0.0, 0.20, 'rs', 0.88)
+                for dt, pc, vv in [(1.0,'t1',0.72),(1.25,'t2',0.76),(1.5,'s',0.82),(1.75,'t3',0.80),(2.0,'ft',0.86),(2.25,'ft2',0.90)]:
+                    add('prog', t0 + dt, 0.16, pc, vv)
+            else:
+                for dt, vv in [(0.0,0.68),(0.5,0.48),(1.0,0.54),(1.5,0.72),(2.0,0.52)]:
+                    add('prog', t0 + dt, 0.16, 'rb' if dt in (0.0, 1.5) else 'h', vv)
+                add('prog', t0 + 0.0,  0.22, 'k',  0.86)
+                add('prog', t0 + 0.75, 0.18, 'k',  0.74)
+                add('prog', t0 + 1.5,  0.20, 'rs' if i >= 4 else 's', 0.84)
+                add('prog', t0 + 1.25, 0.12, 'g',  0.46)
+                add('prog', t0 + 2.25, 0.12, 'g',  0.48)
+                if i % 2 == 1:
+                    add('prog', t0 + 1.75, 0.16, 't1', 0.72)
+                    add('prog', t0 + 2.0,  0.16, 't2', 0.74)
+                    add('prog', t0 + 2.25, 0.16, 't3', 0.76)
+
         elif sec == 'glass_4':
             # Hushed neon-rain half-time 4/4 (k on 1, sidestick on 3, ghostly rim & feathered ride!)
+            sc_g = 0.78 if ON['glass_piano_duet_2'] else 1.0
             if i == 0:
-                add('prog', t0, 0.65, 'sp', 0.48)
+                add('prog', t0, 0.65, 'sp', 0.48 * sc_g)
             for dt, vv in [(0.0, 0.48), (1.25, 0.36), (2.0, 0.46), (2.75, 0.38), (3.5, 0.40)]:
-                add('prog', t0 + dt, 0.35, 'rd', vv)
-            add('prog', t0 + 0.0,  0.25, 'k',  0.64)
-            add('prog', t0 + 2.0,  0.20, 'ss', 0.62)
-            add('prog', t0 + 1.75, 0.14, 'g',  0.34)
-            add('prog', t0 + 3.25, 0.22, 'k',  0.50)
+                add('prog', t0 + dt, 0.35, 'rd', vv * sc_g)
+            add('prog', t0 + 0.0,  0.25, 'k',  0.64 * sc_g)
+            add('prog', t0 + 2.0,  0.20, 'ss', 0.62 * sc_g)
+            add('prog', t0 + 1.75, 0.14, 'g',  0.34 * sc_g)
+            add('prog', t0 + 3.25, 0.22, 'k',  0.50 * sc_g)
             if i == 11:
                 for dt, pc, vv in [(2.5,'t1',0.50),(3.0,'t2',0.56),(3.25,'s',0.62),(3.5,'t3',0.64),(3.75,'ft',0.68)]:
                     add('prog', t0 + dt, 0.18, pc, vv)
@@ -284,6 +326,16 @@ def compose():
             add('sub_pad', t0 + 0.0, 3.8, nm(r), 0.58)
             add('abass', t0 + 0.0, 2.6, nm(r), 0.70)
             add('abass', t0 + 2.75, 1.1, nm(fifth if i % 2 == 0 else octv), 0.64)
+
+        elif sec == 'break_5':
+            if i == 7:
+                add('sub_pad', t0 + 0.0, 0.8, nm(r), 0.74)
+                add('abass',   t0 + 0.0, 0.6, nm(r), 0.88)
+            else:
+                add('sub_pad', t0 + 0.0, 2.3, nm(r), 0.68)
+                pat = [(0.0, r, 0.55), (0.75, octv, 0.45), (1.5, fifth, 0.45), (2.0, flat7 if i % 2 == 0 else third, 0.45)]
+                for dt, m, ln in pat:
+                    add('abass', t0 + dt, ln, nm(m), 0.86 if dt in (0.0, 1.5) else 0.76)
 
         elif sec == 'hyper_11':
             add('sub_pad', t0 + 0.0, 2.9, nm(r), 0.72)
@@ -356,11 +408,19 @@ def compose():
 
         elif sec == 'glass_4':
             # Hushed neon-rain half-time ambient fusion: CZ-pad + terrain-keys + sparse piano/glock pearls!
-            add('cz', t0 + 0.0, 3.9, hi3, 0.64)
-            add('terrain', t0 + 0.0, 3.9, cA, 0.62)
-            add('piano', t0 + 0.0, 2.8, cA, 0.62)
-            add('piano', t0 + 2.5, 1.4, nm(vB[-1] + 12), 0.58)
-            add('dx', t0 + 1.0, 2.6, cB, 0.54)
+            add('cz', t0 + 0.0, 3.9, hi3, 0.56 if ON['glass_piano_duet_2'] else 0.64)
+            add('terrain', t0 + 0.0, 3.9, cA, 0.54 if ON['glass_piano_duet_2'] else 0.62)
+            if ON['glass_piano_duet_2']:
+                # Expressive Mehldau-style piano-additive contrapuntal duet weaving against boc-lead!
+                add('piano', t0 + 0.0, 2.4, cA, 0.76)
+                add('piano', t0 + 2.0, 1.8, cB, 0.72)
+                arp_g = vA + [x + 12 for x in vB]
+                for j, (dt, ln) in enumerate([(0.5,0.65),(1.25,0.65),(2.25,0.70),(2.75,0.65),(3.25,0.70)]):
+                    add('piano', t0 + dt, ln, nm(arp_g[(j + i * 2) % len(arp_g)]), 0.82 if j in (0, 2, 4) else 0.74)
+            else:
+                add('piano', t0 + 0.0, 2.8, cA, 0.62)
+                add('piano', t0 + 2.5, 1.4, nm(vB[-1] + 12), 0.58)
+            add('dx', t0 + 1.0, 2.6, cB, 0.50 if ON['glass_piano_duet_2'] else 0.54)
             if i % 2 == 0:
                 add('glock', t0 + 0.5, 2.2, nm(vB[-1] + 12), 0.56)
                 add('glock', t0 + 2.75, 1.8, nm(vA[-2] + 12), 0.52)
@@ -402,17 +462,42 @@ def compose():
                 for j, dt in enumerate((0.0, 0.5, 1.0, 1.25, 1.75, 2.25, 2.75, 3.0)):
                     add('piano', t0 + dt, 0.35, nm(pool[(j + i) % len(pool)]), 0.86 if j in (0, 5) else 0.76)
 
+        elif sec == 'break_5':
+            # Rippling scanned-synthesis mallet (5/8 3+2 math ostinato) + sharp piano stabs + bar-7 stop!
+            if i == 7:
+                add('piano',   t0 + 0.0, 0.45, cA, 0.86)
+                add('dx',      t0 + 0.0, 0.45, cB, 0.82)
+                add('scanned', t0 + 0.0, 0.80, nm(vB[-1] + 12), 0.86)
+            else:
+                sc_notes = [vA[0]+12, vA[2]+12, vB[-1]+12, vB[1]+12, vA[-1]+12]
+                for s8 in range(5):
+                    add('scanned', t0 + s8 * 0.5, 0.55, nm(sc_notes[(s8 + i) % 5]), 0.84 if s8 in (0, 3) else 0.72)
+                if i >= 4:
+                    add('piano', t0 + 0.0, 0.65, cA, 0.78)
+                    add('piano', t0 + 1.5, 0.65, cB, 0.76)
+
         elif sec == 'hyper_11':
             # Euphoric 11/8 (3+3+3+2) FULL-ENSEMBLE CLIMAX!
             for dt, ch, vv in [(0.0,cA,0.84),(1.5,cB,0.82),(3.0,cA,0.84),(4.5,cB,0.80)]:
                 add('piano', t0 + dt, 1.30, ch, vv)
-            for s8 in range(11):
-                add('arp', t0 + s8 * 0.5, 0.22, nm(vB[(s8 + i) % len(vB)] + 12), 0.72 if s8 in (0, 3, 6, 9) else 0.56)
+            if ON['rossler_counter_2'] and i % 2 == 1:
+                # Thrilling 2/4-against-11/8 cross-metric glock & arp polyrhythm on odd bars!
+                for s8 in range(11):
+                    add('arp', t0 + s8 * 0.5, 0.22, nm(vB[(s8 + i) % len(vB)] + 12), 0.76 if s8 % 2 == 0 else 0.54)
+                for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0)):
+                    add('glock', t0 + dt, 0.75, nm(vB[(j + i) % len(vB)] + 12), 0.68 if j in (0, 3) else 0.58)
+            else:
+                for s8 in range(11):
+                    add('arp', t0 + s8 * 0.5, 0.22, nm(vB[(s8 + i) % len(vB)] + 12), 0.72 if s8 in (0, 3, 6, 9) else 0.56)
+                for dt in (0.0, 1.5, 3.0, 4.5):
+                    add('glock', t0 + dt, 0.9, nm(vB[-1] + 12), 0.64)
             add('dx', t0 + 0.0, 5.2, cB, 0.68)
             add('terrain', t0 + 0.0, 5.2, cA, 0.64)
             add('cz', t0 + 0.0, 5.3, hi3, 0.64)
-            for dt in (0.0, 1.5, 3.0, 4.5):
-                add('glock', t0 + dt, 0.9, nm(vB[-1] + 12), 0.64)
+            if ON['five_eight_break_2']:
+                # Scanned-mallet returns to double the 11/8 climax accents!
+                for dt in (0.0, 1.5, 3.0, 4.5):
+                    add('scanned', t0 + dt, 0.85, nm(vA[-1] + 12), 0.74)
 
         elif sec == 'refract_9':
             fade = max(0.45, 0.78 - i * 0.03)
@@ -459,9 +544,25 @@ def compose():
             for dt, m, ln in MEL_TANG[i % 8]:
                 mm = m + (12 if i >= 8 and m < 80 else 0)
                 add('slead', t0 + dt, ln, nm(mm), 0.78 if i >= 8 else 0.72)
-                # Tight piano unison on the first statement!
                 if i < 8:
                     add('piano', t0 + dt, ln, nm(mm), 0.76)
+            if ON['rossler_counter_2'] and i >= 8:
+                # Undulating chaotic Rössler-lead counter-melody weaving through tangent_9 A2!
+                m_lo = vB[-2]
+                m_hi = vB[-1]
+                add('rossler', t0 + 0.5, 1.4, nm(m_lo), 0.76)
+                add('rossler', t0 + 2.25, 1.8, nm(m_hi), 0.80)
+
+        elif sec == 'prism_7' and ON['rossler_counter_2'] and 4 <= i < 12:
+            # Eerie, luminous Rössler chaotic counter-theme floating across prism_7 bars 4-11!
+            m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
+            if i % 2 == 0:
+                add('rossler', t0 + 0.0, 1.4, nm(m2), 0.78)
+                add('rossler', t0 + 1.5, 1.7, nm(m1), 0.82)
+            else:
+                add('rossler', t0 + 0.5, 1.3, nm(m1), 0.76)
+                add('rossler', t0 + 2.0, 1.3, nm(m2), 0.74)
 
         elif sec == 'prism_7' and i >= 12:
             # Soaring synth-lead counter-hook over 7/8 prism!
@@ -533,18 +634,35 @@ def compose():
     t_r0, t_r1 = sec_t['refract_9']
     t_e0, t_e1 = sec_t['prism_end_4']
 
-    ARC_BAND = env_pts([
-        (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
-        (t_g0 - 0.5, 0.0), (t_g0 + 0.5, -7.0), (t_g1 - 2.0, -6.0),
-        (t_pb0, -0.5), (t_sd0, 0.5), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
-        (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
-    ])
-    ARC_SOLO = env_pts([
-        (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
-        (t_g0 - 0.5, 0.5), (t_g0 + 0.5, -6.5), (t_g1 - 2.0, -6.0),
-        (t_pb0, 0.5), (t_sd0, 0.8), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
-        (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
-    ])
+    g_band = (-8.5, -7.5) if ON['glass_piano_duet_2'] else (-7.0, -6.0)
+    g_solo = (-5.5, -5.0) if ON['glass_piano_duet_2'] else (-6.5, -6.0)
+    if ON['five_eight_break_2']:
+        t_bk0, t_bk1 = sec_t['break_5']
+        ARC_BAND = env_pts([
+            (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
+            (t_g0 - 0.5, 0.0), (t_g0 + 0.5, g_band[0]), (t_g1 - 2.0, g_band[1]),
+            (t_pb0, -0.5), (t_sd0, 0.5), (t_bk0, -1.0), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
+            (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
+            (t_g0 - 0.5, 0.5), (t_g0 + 0.5, g_solo[0]), (t_g1 - 2.0, g_solo[1]),
+            (t_pb0, 0.5), (t_sd0, 0.8), (t_bk0, 0.4), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
+            (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
+        ])
+    else:
+        ARC_BAND = env_pts([
+            (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
+            (t_g0 - 0.5, 0.0), (t_g0 + 0.5, g_band[0]), (t_g1 - 2.0, g_band[1]),
+            (t_pb0, -0.5), (t_sd0, 0.5), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
+            (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
+            (t_g0 - 0.5, 0.5), (t_g0 + 0.5, g_solo[0]), (t_g1 - 2.0, g_solo[1]),
+            (t_pb0, 0.5), (t_sd0, 0.8), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
+            (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
+        ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
 
     song = {
@@ -648,6 +766,22 @@ def compose():
             },
         ],
     }
+    if ON['five_eight_break_2']:
+        song['tracks'].append({
+            'name': 'scanned', 'patch': 'scanned-mallet',
+            'gain': '+7.0dB', 'pan': 0.22, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'lp cutoff=8200']}, {'type': 'reverb', 'kind': 'room', 'decay': '1.2s', 'mix': 0.16}, LEV_FX],
+            'notes': tracks['scanned'],
+        })
+    if ON['rossler_counter_2']:
+        song['tracks'].append({
+            'name': 'rossler', 'patch': 'rossler-lead', 'out': 'synths',
+            'gain': '+5.5dB', 'pan': -0.26, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=1800 q=1.0 gain=-2.5dB', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.0s', 'mix': 0.22}, LEV_FX],
+            'notes': tracks['rossler'],
+        })
+    if any(ON.values()):
+        song['about'] = song['about'].replace(' v1.', ' v2 (5/8 scanned-mallet breakdown + stop, Rössler chaotic counterpoint + 3:11 climax, glass_4 piano duet).')
     return song
 
 def write_yaml(song, path):
