@@ -10040,7 +10040,7 @@
     {
       "id": "chirpers13-t3",
       "song": "songs/chirpers13-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — Silk and Tabla",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t3 OUT.wav",
@@ -10056,7 +10056,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 3 (untitled)",
+        "title": "Silk and Tabla",
         "track": 3,
         "year": 2026
       },
