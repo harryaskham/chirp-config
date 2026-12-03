@@ -10190,7 +10190,7 @@
     {
       "id": "chirpers13-t7",
       "song": "songs/chirpers13-t7.yaml",
-      "reference": "chirpers — Track 7 (untitled)",
+      "reference": "chirpers — Northern Glass",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t7 OUT.wav",
@@ -10206,7 +10206,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 7 (untitled)",
+        "title": "Northern Glass",
         "track": 7,
         "year": 2026
       },
