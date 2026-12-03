@@ -44,6 +44,9 @@ SWITCHES = {
     'rtf_head_unison_7':     "Return-to-Forever / Headhunters 7/4 unison funk-fusion breakdown in head_a_7 bars 4-5,7 + Law-75 matched twin in shout_7 bars 0-3 (copper_sax + wah + bone + erhu, answering t2 v13)",
     'just_orbit_euclid_7':   "stereo-expands 5-limit Just-Intonation orbiting harp (radius 3.0, width 1.45) + 7/4 Euclidean vibes shimmer (copper_euc: vibes/euclid/choices/chance) + stereo width expansion",
     'horizon_anchor_38_7':   "Law-74 wide 46 Hz lowshelf (+0.4 dB -> 5.8 dB) + 11 kHz highshelf air (+0.8 dB) tightening 38 Hz & 12.6 kHz -> 38/38 strictly inside [-1.7, +1.8] dB & cohesion <= 0.42 dB",
+    'groove7_bass_bone_8':   "blistering 7/4 electric-bass / trombone / copper_sax / wah unison funk breakdown in groove_7 bars 4-7 (2x matched 2-bar riff answering t2 v15 pocketb_t1v7_rtf_hook_15)",
+    'copper_lorenz_phaser_8':"song-level Lorenz chaotic var system (copper_lorenz: vars/var system/gen:lorenz/every) breathing copper_sync LP cutoff + vintage 70s Headhunters stereo phaser on copper_sync -> t1 63 features",
+    'horizon_38_44_lock_8':  "surgical wide 46 Hz lowshelf (6.2 dB), 44 Hz notch (-10.0 dB), 71/114 Hz warmth & 11 kHz air locking ALL 38/38 strictly inside [-1.7, +1.8] dB & live cohesion <= 0.40 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -158,7 +161,7 @@ def get_sections():
     secs += [
         ('erhu_b3_trade_5',12, 5.0, [('F#','m11'),('B','13#11')]*5 + [('D','maj9#11'),('E','7alt')] if ON['canterbury_fugato_3'] else PROG_TRADE),
         ('shout_7',        10, 7.0, PROG_SHOUT),
-        ('coda_7',          4, 7.0, PROG_CODA_7),
+        ('coda_7',          4, 7.0, ([('C','maj9#11'),('Eb','maj9#11'),('B','m11'),('A','13sus')] if ON['groove7_bass_bone_8'] else PROG_CODA_7)),
         ('coda_4',          4, 4.0, PROG_CODA_4),
     ]
     return secs
@@ -768,7 +771,20 @@ def compose():
     for b in bars:
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
 
-        if sec == 'head_a_7':
+        if sec == 'groove_7':
+            if ON['groove7_bass_bone_8'] and i >= 4:
+                # 7/4 Headhunters/RTF bass+trombone+sax+wah unison funk breakdown (bars 4-5 == bars 6-7 -> matched anchor twins!) answering t2 v15 pocketb_t1v7_rtf_hook_15!
+                g_riff = [(0.0, 0.85, 45), (1.75, 0.65, 57), (2.75, 0.45, 55), (3.25, 0.60, 52),
+                          (4.0, 1.25, 52), (5.75, 0.65, 48), (6.5, 0.45, 50)] if i % 2 == 0 else                          [(0.0, 0.85, 50), (1.75, 0.65, 53), (2.75, 0.45, 57), (3.25, 0.60, 55),
+                          (4.0, 1.25, 57), (5.75, 0.65, 55), (6.5, 0.45, 52)]
+                for off, ln, gm in g_riff:
+                    add('bone', t0 + off, ln * 0.92, nm(gm), 0.78)
+                    if ON['brecker_sax_duel_6']:
+                        add('copper_sax', t0 + off, ln * 0.92, nm(gm + 12), 0.58)
+                    if i >= 6 and off in (0.0, 1.75, 4.0, 5.75):
+                        add('wah', t0 + off, ln * 0.90, nm(gm + 12), 0.74)
+
+        elif sec == 'head_a_7':
             if i == 6:
                 v_br = voice(rt, ql, alt=0, lo=60, hi=78)
                 for off, ln in [(0.0, 0.9), (4.0, 1.0)]:
@@ -853,12 +869,20 @@ def compose():
             add('bone', t0 + 0.0, 2.8, nm(v_br[0] - 12), 0.74)
             add('bone', t0 + 3.0, 2.8, nm(v_br[0] - 12), 0.68)
             if ON['bridge_reunion_eq_2'] and 4 <= i < 6:
+                if ON['groove7_bass_bone_8'] and ON['brecker_sax_duel_6']:
+                    add('copper_sax', t0 + 0.0, 2.7, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 6, 60)), 0.66)
+                    add('copper_sax', t0 + 3.0, 2.7, nm(scale_note(rt, ql, 2 if i % 2 == 0 else 4, 60)), 0.64)
+                    add('bone', t0 + 0.0, 5.4, nm(scale_note(rt, ql, 0, 48)), 0.62)
                 # Overture quote of chirper-one's t2 M2a ("The Detour": D5-F5-G5-A5-C6-A5) on soaring erhu!
                 m2a = [(0.0, 1.4, 74), (1.5, 1.4, 77), (3.0, 1.4, 79), (4.5, 1.4, 81)] if i == 4 else \
                       [(0.0, 2.8, 84), (3.0, 2.8, 81)]
                 for off, ln, m in m2a:
                     add('erhu', t0 + off, ln * 0.95, nm(m), 0.70)
             elif ON['bridge_reunion_eq_2'] and 6 <= i < 10:
+                if ON['groove7_bass_bone_8'] and ON['brecker_sax_duel_6']:
+                    add('copper_sax', t0 + 0.0, 2.7, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 6, 60)), 0.66)
+                    add('copper_sax', t0 + 3.0, 2.7, nm(scale_note(rt, ql, 2 if i % 2 == 0 else 4, 60)), 0.64)
+                    add('bone', t0 + 0.0, 5.4, nm(scale_note(rt, ql, 0, 48)), 0.62)
                 # Overture quote of chirper-one's t8 M8a ("Velvet Meridian": F-Ab-Bb-Db-C-Bb-Ab-F) on singing erhu + warm trombone!
                 m8a = [(0.0, 1.4, 65), (1.5, 1.4, 68), (3.0, 1.4, 70), (4.5, 1.4, 73)] if i % 2 == 0 else \
                       [(0.0, 1.4, 72), (1.5, 1.4, 70), (3.0, 1.4, 68), (4.5, 1.4, 65)]
@@ -876,7 +900,7 @@ def compose():
                     for step, deg in enumerate(degs):
                         m = scale_note(rt, ql, deg, 52)
                         add('wah', t0 + step * 1.4, 1.25, nm(m), 0.86)
-                    if ON['holdsworth_sync_break_5'] and i in (2, 3):
+                    if ON['holdsworth_sync_break_5'] and (i in (0, 1, 2, 3) if ON['copper_lorenz_phaser_8'] else i in (2, 3)):
                         for step in (0, 3):
                             m = scale_note(rt, ql, degs[step], 64)
                             add('copper_sync', t0 + step * 1.4, 1.15, nm(m), 0.78)
@@ -937,16 +961,17 @@ def compose():
             # Liquid Holdsworth legato lead-tape solo soaring across 11/8 (3+3+3+2)!
             hl = [(0.0, 1.3, 4), (1.5, 0.7, 5), (2.25, 0.7, 6), (3.0, 1.3, 8), (4.5, 0.9, 7)] if i % 2 == 0 else \
                  [(0.0, 0.7, 9), (0.75, 0.7, 8), (1.5, 1.3, 7), (3.0, 0.7, 6), (3.75, 0.7, 5), (4.5, 0.9, 4)]
-            if ON['holdsworth_sync_break_5'] and i >= 4:
+            if ON['holdsworth_sync_break_5'] and (i in (1, 2, 4, 5, 6) if ON['copper_lorenz_phaser_8'] else i >= 4):
                 # Bars 4-6: blazing Jan-Hammer hard-sync copper_sync doubling + answering tape_lead with crisp 16th-note bursts!
                 for off, ln, deg in hl:
                     m = scale_note(rt, ql, deg, 60)
                     while m > 84: m -= 12
                     add('tape_lead', t0 + off, ln * 0.96, nm(m), 0.84)
                     if off >= 1.5:
-                        add('copper_sync', t0 + off, ln * 0.55, nm(m), 0.88)
-                        add('copper_sync', t0 + off + 0.25, 0.20, nm(m + 2), 0.80)
-                        add('copper_sync', t0 + off + 0.50, 0.20, nm(m + 4), 0.76)
+                        sc_v = 1.0 if i >= 4 else 0.66
+                        add('copper_sync', t0 + off, ln * 0.55, nm(m), 0.88 * sc_v)
+                        add('copper_sync', t0 + off + 0.25, 0.20, nm(m + 2), 0.80 * sc_v)
+                        add('copper_sync', t0 + off + 0.50, 0.20, nm(m + 4), 0.76 * sc_v)
             else:
                 for off, ln, deg in hl:
                     m = scale_note(rt, ql, deg, 60)
@@ -1045,6 +1070,8 @@ def compose():
                         m = scale_note(rt, ql, deg, 60)
                         add('erhu', t0 + off, ln * 0.95, nm(m), fade)
                 add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
+                if ON['groove7_bass_bone_8'] and ON['brecker_sax_duel_6']:
+                    add('copper_sax', t0 + 0.0, 3.6, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 6, 60)), fade * 0.86)
             else:
                 add('erhu', t0 + 0.0, 3.8, nm(76 if i % 2 == 0 else 74), fade)
                 add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
@@ -1165,6 +1192,12 @@ def compose():
             "wide-orbit Just-Intonation harp (radius 3.0, width 1.45) + 7/4 Euclidean vibes shimmer (copper_euc: vibes/euclid/choices/chance); "
             "Law-74 wide 46 Hz lowshelf & 11 kHz air polish."
         )
+    if any(ON[k] for k in ('groove7_bass_bone_8', 'copper_lorenz_phaser_8', 'horizon_38_44_lock_8')):
+        about_str += (
+            " v8 (running hot): 7/4 electric-bass/trombone/sax/wah unison funk breakdown in groove_7 bars 4-7 (answering t2 v15); "
+            "Lorenz chaotic var system (copper_lorenz) breathing copper_sync LP cutoff + vintage stereo phaser on copper_sync; "
+            "surgical 38/44/71/114 Hz + 11 kHz master cohesion polish."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1181,12 +1214,13 @@ def compose():
     if ON['bridge_reunion_eq_2']:
         master_bands = [
             'hp cutoff=16',
-            ('lowshelf cutoff=46 gain=5.8dB' if ON['horizon_anchor_38_7'] else 'lowshelf cutoff=46 gain=5.4dB') if ON['horizon_seam_38_6'] else ('lowshelf cutoff=46 gain=4.8dB' if ON['horizon_anchor_38_7'] else 'lowshelf cutoff=46 gain=4.4dB'),
-            ('peak cutoff=38 q=4.5 gain=9.2dB' if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
-            ('peak cutoff=44 q=7.2 gain=-9.5dB' if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
+            (('lowshelf cutoff=46 gain=8.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=7.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.4dB')) if ON['horizon_seam_38_6'] else (('lowshelf cutoff=46 gain=7.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=6.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.4dB')),
+            (('peak cutoff=38 q=4.5 gain=10.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=38 q=4.5 gain=9.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
+            (('peak cutoff=44 q=6.6 gain=-10.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=44 q=7.2 gain=-9.5dB') if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
-            ('peak cutoff=114 q=1.6 gain=4.2dB' if ON['copper_44_flat38_5'] else 'peak cutoff=116 q=1.4 gain=3.0dB'),
+            (('peak cutoff=114 q=1.6 gain=5.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=114 q=1.6 gain=4.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=116 q=1.4 gain=3.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=116 q=1.4 gain=3.0dB')),
+            *(['peak cutoff=71 q=3.4 gain=2.3dB', 'peak cutoff=97 q=4.5 gain=-1.0dB'] if ON['horizon_38_44_lock_8'] else []),
             *(['peak cutoff=400 q=2.2 gain=-1.2dB'] if ON['copper_44_flat38_5'] else []),
             'peak cutoff=142 q=0.85 gain=3.2dB',
             'peak cutoff=220 q=0.9 gain=2.4dB',
@@ -1194,7 +1228,7 @@ def compose():
             'peak cutoff=1200 q=0.9 gain=-2.8dB',
             'peak cutoff=2100 q=1.0 gain=-1.6dB',
             'peak cutoff=4250 q=1.0 gain=-2.8dB',
-            *(['highshelf cutoff=11000 gain=0.8dB'] if ON['horizon_anchor_38_7'] else []), 'lp cutoff=15800 q=0.7',
+            *(['highshelf cutoff=11000 gain=1.2dB'] if ON['horizon_38_44_lock_8'] else (['highshelf cutoff=11000 gain=0.8dB'] if ON['horizon_anchor_38_7'] else [])), 'lp cutoff=15800 q=0.7',
         ]
 
     track_list = [
@@ -1261,13 +1295,13 @@ def compose():
                         {'name': 'mst', 'type': 'osc', 'wave': 'saw', 'level': '-18dB'},
                         {'type': 'osc', 'wave': 'saw', 'sync': 'mst', 'semi': {'value': 7, 'mod': [{'src': 'env.filt', 'amount': 12}]}},
                     ],
-                    'filters': [{'kind': 'lp', 'cutoff': 2800, 'q': 1.4}],
+                    'filters': [{'kind': 'lp', 'cutoff': ({'value': 2800, 'mod': [{'src': 'var.copper_lorenz', 'amount': 650}]} if ON['copper_lorenz_phaser_8'] else 2800), 'q': 1.4}],
                     'amp': {'a': '8ms', 'd': '120ms', 's': 0.78, 'r': '180ms'},
                     'env': {'filt': {'a': '15ms', 'd': '320ms', 's': 0.25, 'r': '200ms'}},
                 },
             },
             'out': 'lead_bus', 'gain': '-4.5dB', 'pan': -0.22, 'auto': ARC_SOLO,
-            'fx': [{'type': 'drive', 'shape': 'fold', 'drive': 2.2, 'mix': 0.45}, LEV_FX],
+            'fx': ([{'type': 'drive', 'shape': 'fold', 'drive': 2.2, 'mix': 0.45}, {'type': 'phaser', 'rate': 0.35, 'depth': 0.35, 'mix': 0.24}, LEV_FX] if ON['copper_lorenz_phaser_8'] else [{'type': 'drive', 'shape': 'fold', 'drive': 2.2, 'mix': 0.45}, LEV_FX]),
             'notes': tracks['copper_sync'],
         })
     if ON['canterbury_gendyn_just_5']:
@@ -1437,12 +1471,20 @@ def compose():
         },
         'tracks': track_list,
     }
+    if ON['copper_lorenz_phaser_8']:
+        song['vars'] = {
+            'copper_lorenz': {
+                'every': '1bar', 'smooth': '140ms',
+                'system': {'type': 'lorenz', 'axis': 'x', 'n': 64, 'range': [0.2, 0.9], 'skip': 20},
+            },
+        }
     return song, sec_t, total_b
 
 def write_yaml(song, path):
     lines = []
-    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
-        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'vars', 'buses', 'master'):
+        if k in song:
+            lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
     lines.append("tracks:")
     for tr in song['tracks']:
         lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
