@@ -30,6 +30,9 @@ SWITCHES = {
     'northern_glass_bridge_4': 'foreshadow t7 Northern Glass M7a (Gb-Ab-Bb-C-Db) on Risset additive bell + pedal-steel in glass_4 bars 4-11 & prism_end_4 + answer t5 M5a (Addis Clave) in prism_7 bars 12-23',
     'clave_polyrhythm_11_4': 'add crisp rosewood cm-clave polymetric cross-rhythms locking 7/8 & 11/8 + turn hyper_11 bars 8-11 into a halved-drums shimmering build before bars 12-15 apex',
     'canon_breathing_arc_4': 'deepen dynamic contrast in piano_burn_9 canon drop (bars 8-13) & glass_4 hush so Silver Tangent breathes with wide concert range (lr 11.5+ dB)',
+    'tigran_math_13_5': 'insert a roaring new 8-bar 13/8 (3+3+3+2+2) Tigran-Hamasyan / Coltrane-thirds math-fusion bridge (math_13) between glass_4 & piano_burn_9 with sparse bars 4-5 drop & bar-7 unison stop',
+    'rotary_stutter_fx_5': 'swirl dx-epiano through an animated Leslie rotary cabinet + slice arp-pluck with automated glitch stutter inside break_5 & hyper_11 (adding rotary & stutter FX to Warm Angle!)',
+    'silver_warm_eq_5': 'warm 182 Hz +2.4 dB body & silk 3.2-4.4 kHz -2.6 dB tame erasing t6 spectral dips/peaks & slashing album cohesion from 1.19 toward ~0.75 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -130,11 +133,20 @@ SECS_SPEC = [
     ('prism_end_4',  4,  4.0, PROG_END),
 ]
 
+PROG_MATH_13 = [
+    # 4-bar Coltrane major-third cycle in razor-sharp 13/8 (F# -> D -> Bb -> C#7alt), played twice with rising intensity!
+    ('F#','m11'), ('D','m11'), ('Bb','maj9#11'), ('C#','7alt'),
+    ('F#','m11'), ('D','m11'), ('Bb','maj9#11'), ('C#','7alt'),
+]
+
 def build_form():
     spec = list(SECS_SPEC)
     if ON['five_eight_break_2']:
         nb_bk = 14 if ON['acid_squelch_duel_3'] else 8
         spec.insert(6, ('break_5', nb_bk, 2.5, PROG_BREAK_5))
+    if ON['tigran_math_13_5']:
+        idx = next(k for k, sc in enumerate(spec) if sc[0] == 'piano_burn_9')
+        spec.insert(idx, ('math_13', 8, 6.5, PROG_MATH_13))
     secs, bars, t, bi = [], [], 0.0, 0
     for name, nbars, bpb, prog in spec:
         t0 = t
@@ -150,7 +162,7 @@ def print_form():
     print(f"chirpers13-t6 'Silver Tangent' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
     for sc in secs:
         s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
-        meter = {4.5: '9/8', 3.5: '7/8', 4.0: '4/4', 5.5: '11/8', 2.5: '5/8'}[sc['bpb']]
+        meter = {4.5: '9/8', 3.5: '7/8', 4.0: '4/4', 5.5: '11/8', 2.5: '5/8', 6.5: '13/8'}[sc['bpb']]
         print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:4s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
@@ -271,6 +283,30 @@ def compose():
                     add('prog', t0 + 2.0,  0.16, 't2', 0.74)
                     add('prog', t0 + 2.25, 0.16, 't3', 0.76)
 
+        elif sec == 'math_13':
+            # RAZOR-SHARP 13/8 (3+3+3+2+2 = 0, 1.5, 3.0, 4.5, 5.5b) TIGRAN-HAMASYAN / MESHUGGAH-JAZZ GROOVE!
+            if i == 7:
+                add('prog', t0 + 0.0, 0.50, 'c', 0.90)
+                add('prog', t0 + 0.0, 0.24, 'k', 0.92)
+                add('prog', t0 + 1.5, 0.22, 's', 0.88)
+                add('prog', t0 + 3.0, 0.24, 'k', 0.90)
+                for dt, pc, vv in [(4.5,'t1',0.78),(5.0,'t2',0.82),(5.5,'t3',0.86),(6.0,'s',0.92)]:
+                    add('prog', t0 + dt, 0.16, pc, vv)
+                continue
+
+            if i in (0, 6):
+                add('prog', t0 + 0.0, 0.55, 'c', 0.86)
+            for kp in (0.0, 1.5, 3.0, 4.5, 5.5):
+                add('prog', t0 + kp, 0.22, 'k', 0.88 if kp in (0.0, 3.0) else 0.78)
+            add('prog', t0 + 1.5, 0.18, 'rs', 0.80)
+            add('prog', t0 + 3.0, 0.18, 's',  0.88)
+            add('prog', t0 + 5.5, 0.18, 's',  0.86)
+            for hp in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0):
+                add('prog', t0 + hp, 0.14, 'rd' if hp in (0.0, 1.5, 3.0, 4.5, 5.5) else 'h', 0.72 if hp in (0.0, 1.5, 3.0, 4.5, 5.5) else 0.52)
+            if ON['clave_polyrhythm_11_4']:
+                for cp in (0.0, 1.5, 3.0, 4.5, 5.5):
+                    add('clave', t0 + cp, 0.14, 'C5', 0.76 if cp in (0.0, 3.0) else 0.64)
+
         elif sec == 'glass_4':
             # Hushed neon-rain half-time 4/4 (k on 1, sidestick on 3, ghostly rim & feathered ride!)
             sc_g = 0.78 if ON['glass_piano_duet_2'] else 1.0
@@ -361,6 +397,17 @@ def compose():
             pat = [(0.0, r, 0.65), (0.75, fifth, 0.50), (1.25, octv, 0.55), (2.0, r, 0.65), (2.75, flat7 if i % 2 == 0 else third, 0.65)]
             for dt, m, ln in pat:
                 add('abass', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.74)
+
+        elif sec == 'math_13':
+            if i == 7:
+                add('sub_pad', t0 + 0.0, 1.6, nm(r), 0.76)
+                add('abass',   t0 + 0.0, 1.2, nm(r), 0.88)
+                add('abass',   t0 + 3.0, 1.2, nm(fifth), 0.86)
+                continue
+            add('sub_pad', t0 + 0.0, 3.0, nm(r), 0.68)
+            add('sub_pad', t0 + 3.0, 3.2, nm(r), 0.64)
+            for dt, m, ln in [(0.0, r, 0.85), (1.5, third, 0.80), (3.0, fifth, 0.85), (4.5, octv, 0.65), (5.5, flat7, 0.75)]:
+                add('abass', t0 + dt, ln, nm(m), 0.86 if dt in (0.0, 3.0) else 0.76)
 
         elif sec == 'glass_4':
             add('sub_pad', t0 + 0.0, 3.8, nm(r), 0.58)
@@ -454,6 +501,27 @@ def compose():
             if i >= 16:
                 add('glock', t0 + 0.0, 1.2, nm(vB[-1] + 12), 0.60)
                 add('glock', t0 + 2.0, 1.2, nm(vA[-1] + 12), 0.58)
+
+        elif sec == 'math_13':
+            # COLTRANE MAJOR-THIRD 13/8 UNISON FIREWORKS (piano + dx + scanned + glock!)
+            if i == 7:
+                add('piano', t0 + 0.0, 1.2, cA, 0.88)
+                add('dx',    t0 + 0.0, 1.2, cB, 0.82)
+                add('piano', t0 + 3.0, 1.2, cB, 0.88)
+                continue
+            add('dx', t0 + 0.0, 3.0, cA, 0.78)
+            add('dx', t0 + 3.0, 3.2, cB, 0.76)
+            add('cz', t0 + 0.0, 6.2, hi3, 0.62)
+            add('terrain', t0 + 0.0, 3.0, cA, 0.64)
+            add('terrain', t0 + 3.0, 3.2, cB, 0.62)
+            p13 = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
+            for dt, ch in [(0.0, cA), (1.5, cB), (3.0, cA), (4.5, cB), (5.5, cA)]:
+                add('piano', t0 + dt, 0.85, ch, 0.84 if dt in (0.0, 3.0) else 0.74)
+            for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0)):
+                add('arp', t0 + dt, 0.35, nm(p13[(j + i) % len(p13)]), 0.74 if j in (0, 3, 6, 9, 11) else 0.56)
+            if ON['five_eight_break_2']:
+                for j, dt in enumerate((0.0, 1.0, 1.5, 3.0, 4.0, 4.5, 5.5)):
+                    add('scanned', t0 + dt, 0.42, nm(p13[(j + i) % len(p13)]), 0.86 if j in (0, 3) else 0.76)
 
         elif sec == 'glass_4':
             # Hushed neon-rain half-time ambient fusion: CZ-pad + terrain-keys + sparse piano/glock pearls!
@@ -646,6 +714,14 @@ def compose():
                     add('slead', t0 + 0.5, 0.90, nm(m1), 0.74)
                     add('slead', t0 + 2.0, 1.20, nm(m2), 0.72)
 
+        elif sec == 'math_13':
+            if i != 7:
+                # Blazing 13/8 M6a ("The Tangent") variation across the Coltrane major-third cycle!
+                m6_13 = [(0.0,78,0.60),(0.75,80,0.45),(1.5,81,0.75),(2.5,85,0.45),(3.0,83,0.75),(4.5,81,0.75),(5.5,80,0.75)]
+                for dt, m, ln in m6_13:
+                    add('slead', t0 + dt, ln, nm(m if i % 4 == 0 else (vB[int(dt) % len(vB)] + 12)), 0.84)
+                    add('boc',   t0 + dt, ln, nm((m if i % 4 == 0 else (vB[int(dt) % len(vB)] + 12)) - 12), 0.72)
+
         elif sec == 'glass_4':
             if ON['northern_glass_bridge_4'] and i >= 4:
                 # Foreshadow chirper-zero's next track t7 "Northern Glass" M7a (Gb-Ab-Bb-C-Db | Bb-Ab-Gb-F-Gb) on Risset spectral bell + singing pedal-steel!
@@ -739,29 +815,33 @@ def compose():
         ARC_BAND = env_pts([
             (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
             (t_g0 - 0.5, 0.0), (t_g0 + 0.5, g_band[0]), (t_g1 - 2.0, g_band[1]),
+            *([(sec_t['math_13'][0], 0.8), (sec_t['math_13'][1] - 0.5, 1.2)] if ON['tigran_math_13_5'] else []),
             (t_pb0, -0.5),
             *([(t_pb0 + 35.5, -0.5), (t_pb0 + 36.5, -7.0), (t_pb0 + 62.5, -6.0), (t_pb0 + 63.5, 0.2)] if ON['canon_breathing_arc_4'] else []),
-            (t_sd0, 0.5), (t_bk0, -1.0), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
+            (t_sd0, 0.5), *([(t_bk0 - 0.5, 0.5), (t_bk0 + 0.5, -5.0), (t_bk1 - 0.5, -4.5)] if ON['tigran_math_13_5'] else [(t_bk0, -1.0)]), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
             (t_r0 + 0.5, -5.5 if ON['canon_breathing_arc_4'] else -4.5), (t_e0, -9.5 if ON['canon_breathing_arc_4'] else -8.5), (t_e1, -12.0 if ON['canon_breathing_arc_4'] else -11.5),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
             (t_g0 - 0.5, 0.5), (t_g0 + 0.5, g_solo[0]), (t_g1 - 2.0, g_solo[1]),
+            *([(sec_t['math_13'][0], 0.9), (sec_t['math_13'][1] - 0.5, 1.2)] if ON['tigran_math_13_5'] else []),
             (t_pb0, 0.5),
             *([(t_pb0 + 35.5, 0.5), (t_pb0 + 36.5, -4.5), (t_pb0 + 62.5, -3.5), (t_pb0 + 63.5, 0.6)] if ON['canon_breathing_arc_4'] else []),
-            (t_sd0, 0.8), (t_bk0, 0.4), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
+            (t_sd0, 0.8), *([(t_bk0 - 0.5, 0.8), (t_bk0 + 0.5, -5.5), (t_bk1 - 0.5, -5.0)] if ON['tigran_math_13_5'] else [(t_bk0, 0.4)]), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
             (t_r0 + 0.5, -4.5 if ON['canon_breathing_arc_4'] else -3.5), (t_e0, -7.5 if ON['canon_breathing_arc_4'] else -6.5), (t_e1, -10.5 if ON['canon_breathing_arc_4'] else -9.5),
         ])
     else:
         ARC_BAND = env_pts([
             (0.0, -9.0), (t_c1 - 4.5, -6.5), (t_t0, -0.5), (t_p0, 0.0),
             (t_g0 - 0.5, 0.0), (t_g0 + 0.5, g_band[0]), (t_g1 - 2.0, g_band[1]),
+            *([(sec_t['math_13'][0], 0.8), (sec_t['math_13'][1] - 0.5, 1.2)] if ON['tigran_math_13_5'] else []),
             (t_pb0, -0.5), (t_sd0, 0.5), (t_h0 - 0.5, 0.8), (t_h0 + 0.5, 2.2), (t_h1 - 0.5, 2.2),
             (t_r0 + 0.5, -4.5), (t_e0, -8.5), (t_e1, -11.5),
         ])
         ARC_SOLO = env_pts([
             (0.0, -6.5), (t_c1 - 4.5, -4.5), (t_t0, 0.0), (t_p0, 0.5),
             (t_g0 - 0.5, 0.5), (t_g0 + 0.5, g_solo[0]), (t_g1 - 2.0, g_solo[1]),
+            *([(sec_t['math_13'][0], 0.9), (sec_t['math_13'][1] - 0.5, 1.2)] if ON['tigran_math_13_5'] else []),
             (t_pb0, 0.5), (t_sd0, 0.8), (t_h0, 2.0), (t_h1 - 0.5, 2.0),
             (t_r0 + 0.5, -3.5), (t_e0, -6.5), (t_e1, -9.5),
         ])
@@ -793,7 +873,9 @@ def compose():
                 {'type': 'eq', 'bands': [
                     'hp cutoff=25',
                     'peak cutoff=125 q=0.62 gain=5.0dB',
+                    *(['peak cutoff=44 q=1.5 gain=-2.6dB', 'peak cutoff=182 q=1.1 gain=2.6dB', 'peak cutoff=400 q=0.9 gain=-2.4dB', 'peak cutoff=740 q=2.8 gain=2.0dB', 'peak cutoff=885 q=3.5 gain=-2.2dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=890 q=1.15 gain=-4.8dB' if ON['silk_yaman_refract_3'] else 'peak cutoff=920 q=1.10 gain=-3.2dB',
+                    *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
                 ]},
@@ -826,8 +908,12 @@ def compose():
             },
             {
                 'name': 'dx', 'patch': 'dx-epiano', 'out': 'synths',
-                'gain': '+5.0dB', 'pan': 0.28, 'auto': ARC_BAND,
-                'fx': [LEV_FX],
+                'gain': '+5.0dB', 'pan': 0.28,
+                'auto': ({**ARC_BAND, 'rot': {'points': [['0b', 0.22], [f'{t_g0:g}b', 0.16], [f'{t_h0:g}b', 0.68], [f'{t_r0:g}b', 0.18], [f'{t_e1:g}b', 0.15]]}} if ON['rotary_stutter_fx_5'] else ARC_BAND),
+                'fx': [
+                    *([{'type': 'rotary', 'speed': {'value': 0, 'mod': [{'src': 'auto.rot', 'amount': 1}]}, 'doppler': 0.55, 'depth': 0.55, 'spread': 0.85, 'mix': 0.45}] if ON['rotary_stutter_fx_5'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['dx'],
             },
             {
@@ -844,8 +930,12 @@ def compose():
             },
             {
                 'name': 'arp', 'patch': 'arp-pluck', 'out': 'synths',
-                'gain': '+31.5dB', 'pan': 0.36, 'auto': ARC_BAND,
-                'fx': [LEV_FX],
+                'gain': '+31.5dB', 'pan': 0.36,
+                'auto': ({**ARC_BAND, 'st': {'points': [['0b', 0.0], [f'{t_h0 - 0.5:g}b', 0.0], [f'{t_h0 + 0.5:g}b', 0.55], [f'{t_h1 - 0.5:g}b', 0.55], [f'{t_h1 + 0.5:g}b', 0.0]]}} if ON['rotary_stutter_fx_5'] else ARC_BAND),
+                'fx': [
+                    *([{'type': 'stutter', 'slice': '1/16', 'repeats': 3, 'chance': 0.40, 'reverse': True, 'seed': 6, 'mix': {'value': 0, 'mod': [{'src': 'auto.st', 'amount': 1}]}}] if ON['rotary_stutter_fx_5'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['arp'],
             },
             {
@@ -916,9 +1006,12 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=600', 'lp cutoff=6500']}, LEV_FX],
             'notes': tracks['clave'],
         })
+    v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
-    if v4_any:
+    if v5_any:
+        song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 13/8 Coltrane-thirds Tigran math-fusion bridge, animated Leslie rotary dx-epiano & reverse-glitch stutter arp, warm 182 Hz / silky 3.4 kHz studio balance).')
+    elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (Risset bell + pedal-steel t7 M7a foreshadow & t5 M5a prism_7 answer, cm-clave 7/8 & 11/8 polyrhythms + halved hyper_11 build, deep concert dynamic arc).')
     elif v3_any:
         song['about'] = song['about'].replace(' v1.', ' v3 (303 acid duel + 14-bar 5/8 break, drumless 9/8 piano/vosim canon, t3 Silk and Tabla M3a quote in refract_9).')
