@@ -1,8 +1,8 @@
 {
   "id": "chirpers13",
   "artist": "chirpers",
-  "album": "Chirpers 13 (unnamed)",
-  "named": false,
+  "album": "Warm Angle",
+  "named": true,
   "year": 2026,
   "genre": "fusion jazz (a different style each song)",
   "bleed": false,
@@ -120,5 +120,7 @@
       "brief": "CLOSER. The chirpers' choice, style included: write this slot's brief in motifs.md with the first version.",
       "id": "chirpers13-t8"
     }
-  ]
+  ],
+  "named_by": "chirper-one",
+  "named_at": "2026-12-03T03:33:26Z"
 }
