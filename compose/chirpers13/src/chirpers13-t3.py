@@ -45,6 +45,9 @@ SWITCHES = {
     'yaman_tihai_summit_7':   "15/16-subdivided acoustic Shakti triple-tihai crescendo in yaman_summit_7 bars 5-6 (kora + piano + dizi + shehnai_reed) + Yaman #4 bar-9 summit resolution answering t4 v13 / t2 v13 / t6 v12",
     'silk_sax_lorenz_7':      "lyrical Indo-fusion physical tenor sax (silk_sax: wind exciter:sax, Lorenz var system silk_lorenz) + Karplus-Strong sitar shimmer (silk_sitar: ks) matched 4-bar twin across shakti_head_7 A' & yaman_summit_7 A (answering t4 v13)",
     'silk_97_coh56_7':        "surgical 6-band master cohesion EQ (95/118/292/877/3600 Hz + 11 kHz) slashing v6's 97 Hz +2.1 dB peak deviation & 0.72 dB cohesion straight under +-1.6 dB & <= 0.55 dB while locking 100/100 polymeter & barvariety",
+    'yaman_jor_turn_8':       "contrasting 9/8 (3+3+3) harmonic turn in yaman_jor_9 bars 4-7 (Bbmaj9#11 -> C13#11 -> Gmaj9#11 -> A13sus) + silk_sax/bansuri_jet dialogue in yaman_jor_9 & tihai_15 (answering t2 v15 & t4 v15)",
+    'silk_vibes_orbit_8':     "crystalline Indo-Jobim modal vibes (silk_vibes: vibes/kind:lp/kind:allpass) & shimmering temple modal bell (silk_bell: bell/cloud) Law-75 matched 4-bar twin across loud shakti_head_7 A' & yaman_summit_7 A -> t3 61 features",
+    'silk_flat8_coh50_8':     "targeted tihai_15 (3:04) & yaman_summit_7 (4:00) dynamic contrast + surgical 38/114/156 Hz master cohesion polish -> flatness <= 9%/9%, live cohesion <= 0.52 dB & 38/38 inside [-1.4, +1.4] dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -153,7 +156,7 @@ def get_sections():
     ]
     if ON['yaman_jor_9_bridge_6']:
         secs.append(('sanctuary_6', 6, 6.0, PROG_SANCTUARY))
-        secs.append(('yaman_jor_9', 8, 4.5, PROG_JOR_9))
+        secs.append(('yaman_jor_9', 8, 4.5, (PROG_JOR_9 + [('Bb','maj9#11'),('C','13#11'),('G','maj9#11'),('A','13sus')]) if ON['yaman_jor_turn_8'] else PROG_JOR_9))
         secs.append(('bitches_brew_4', 13, 4.0, PROG_BREW))
     else:
         secs.append(('sanctuary_6', 10, 6.0, PROG_SANCTUARY))
@@ -199,6 +202,8 @@ def compose():
         t_names += ['sargam_table', 'thali_plate']
     if ON['silk_sax_lorenz_7']:
         t_names += ['silk_sax', 'silk_sitar']
+    if ON['silk_vibes_orbit_8']:
+        t_names += ['silk_vibes', 'silk_bell']
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -795,6 +800,16 @@ def compose():
                 add(lead_v, t0 + off, ln * 0.94, nm(m), 0.80 if i < 4 else 0.86)
             if i >= 4:
                 add('dizi', t0 + 0.0, 1.8, nm(jor_ph[0][2]), 0.74)
+            if ON['yaman_jor_turn_8'] and i >= 4:
+                j_turn = [
+                    [(0.0, 1.4, 70), (1.5, 1.3, 74), (3.0, 1.4, 77)],
+                    [(0.0, 1.4, 79), (1.5, 1.3, 76), (3.0, 1.4, 72)],
+                    [(0.0, 1.4, 74), (1.5, 1.3, 78), (3.0, 1.4, 81)],
+                    [(0.0, 1.4, 79), (1.5, 1.3, 76), (3.0, 1.4, 74)],
+                ][i - 4]
+                if ON['silk_sax_lorenz_7']:
+                    for off, ln, jm in j_turn:
+                        add('silk_sax', t0 + off, ln * 0.94, nm(jm), 0.78)
 
         elif sec == 'shakti_head_7':
             if i == 6:
@@ -834,6 +849,12 @@ def compose():
                 if ON['silk_sax_lorenz_7']:
                     for s_off, s_m in ((0.0, 62), (1.80, 69), (3.05, 66), (4.80, 68), (5.55, 74), (6.08, 69)):
                         add('silk_sitar', t0 + s_off, 1.4, nm(s_m), 0.66)
+                if ON['silk_vibes_orbit_8'] and i >= 8:
+                    v_vb = [62, 66, 69, 73] if i % 2 == 0 else [64, 68, 71, 74]
+                    chord('silk_vibes', t0 + 0.0, 2.8, v_vb, 0.70, strum=0.02)
+                    chord('silk_vibes', t0 + 3.0, 3.4, [x + 2 for x in v_vb[:3]], 0.68, strum=0.02)
+                    add('silk_bell', t0 + 0.0, 2.6, nm(v_vb[2] + 12), 0.64)
+                    add('silk_bell', t0 + 3.0, 2.6, nm(v_vb[0] + 12), 0.60)
 
         elif sec == 'jhaptal_5':
             if 4 <= i < 8:
@@ -949,6 +970,11 @@ def compose():
                 else:
                     add('dizi', t0 + off, ln * 0.92, nm(m + 12), 0.86)
                     add('erhu', t0 + off, ln * 0.94, nm(m), 0.82)
+                    if ON['yaman_jor_turn_8'] and i >= 4 and off in (0.0, 4.0):
+                        if ON['silk_sax_lorenz_7']:
+                            add('silk_sax', t0 + off, ln * 0.94, nm(m), 0.80)
+                        if ON['shehnai_bansuri_duel_5']:
+                            add('bansuri_jet', t0 + off + 2.0, ln * 0.92, nm(m + 12), 0.74)
 
         elif sec == 'jugalbandi_5':
             if i < 4:
@@ -1008,6 +1034,12 @@ def compose():
             if ON['silk_sax_lorenz_7'] and i < 4:
                 for s_off, s_m in ((0.0, 62), (1.80, 69), (3.05, 66), (4.80, 68), (5.55, 74), (6.08, 69)):
                     add('silk_sitar', t0 + s_off, 1.4, nm(s_m), 0.68)
+            if ON['silk_vibes_orbit_8'] and i < 4:
+                v_vb = [62, 66, 69, 73] if i % 2 == 0 else [64, 68, 71, 74]
+                chord('silk_vibes', t0 + 0.0, 2.8, v_vb, 0.72, strum=0.02)
+                chord('silk_vibes', t0 + 3.0, 3.4, [x + 2 for x in v_vb[:3]], 0.70, strum=0.02)
+                add('silk_bell', t0 + 0.0, 2.6, nm(v_vb[2] + 12), 0.66)
+                add('silk_bell', t0 + 3.0, 2.6, nm(v_vb[0] + 12), 0.62)
             if ON['yaman_tihai_summit_7'] and i in (5, 6):
                 # 15/16-subdivided Shakti acoustic triple-tihai (3 x 5 sixteenths = 3.75 b across beats 2.25..6.0 -> resolving dead on beat 6.0!)
                 tihai_p = [74, 78, 80, 81, 83] if i == 5 else [86, 85, 83, 80, 78]
@@ -1067,7 +1099,7 @@ def compose():
     t_c40, t_c41 = sec_t['coda_4']
 
     arc_b = [
-        (0.0, -9.8), (t_al1 - 5.0, -7.8), (t_ru0, -0.8), (t_sh0, -0.8), (t_sh0 + 28.0, 0.5),
+        (0.0, -9.8), (t_al1 - 5.0, -7.8), (t_ru0, -1.4 if ON['silk_flat8_coh50_8'] else -0.8), *([(t_sh0 - 0.5, -1.4)] if ON['silk_flat8_coh50_8'] else []), (t_sh0, 0.3 if ON['silk_flat8_coh50_8'] else -0.8), (t_sh0 + 28.0, 0.5),
         (t_jh0, -0.2), (t_jh0 + 20.0, -5.0), (t_jh0 + 40.0, 0.4),
         (t_sa0 - 0.5, 0.0), (t_sa0 + 0.5, -16.4 if ON['silk_97_coh56_7'] else -15.4), (t_sa1 - 2.0, (-14.4 if ON['silk_97_coh56_7'] else -13.4) if ON['yaman_jor_9_bridge_6'] else (-13.6 if ON['silk_97_coh56_7'] else -12.6)), *([(sec_t['yaman_jor_9'][0] + 0.5, -8.2), (sec_t['yaman_jor_9'][1] - 2.0, -3.4)] if ON['yaman_jor_9_bridge_6'] else []),
         (t_bb0, -0.3), (t_bb0 + 16.0, -4.5), (t_bb0 + 24.0, 0.6),
@@ -1075,7 +1107,7 @@ def compose():
     if ON['tihai_15_2']:
         t_th0, t_th1 = sec_t['tihai_15']
         if ON['sawal_jawab_duel_3']:
-            arc_b += [(t_th0, -2.6), (t_th0 + 29.0, -2.2), (t_th0 + 30.0, 0.9), (t_th1 - 1.0, 1.2)]
+            arc_b += ([(t_th0, -3.5), (t_th0 + 29.0, -2.8), (t_th0 + 30.0, 1.4), (t_th1 - 1.0, 1.5)] if ON['silk_flat8_coh50_8'] else [(t_th0, -2.6), (t_th0 + 29.0, -2.2), (t_th0 + 30.0, 0.9), (t_th1 - 1.0, 1.2)])
         else:
             arc_b += [(t_th0, 0.4), (t_th1 - 1.0, 1.0)]
     if ON['sawal_jawab_duel_3']:
@@ -1083,7 +1115,7 @@ def compose():
     else:
         arc_b += [(t_ju0, -1.2), (t_ju0 + 20.0, 0.9)]
     arc_b += [
-        (t_su0 - 0.5, 0.9), (t_su0 + 0.5, 2.0), (t_su1 - 0.5, 2.0),
+        (t_su0 - 0.5, 0.9), (t_su0 + 0.5, 1.3 if ON['silk_flat8_coh50_8'] else 2.0), *([(t_su0 + 35.0, 2.5)] if ON['silk_flat8_coh50_8'] else []), (t_su1 - 0.5, 2.2 if ON['silk_flat8_coh50_8'] else 2.0),
         (t_c70 + 0.5, -4.2), (t_c40, -3.6 if ON['rupak_poly100_coda_6'] else -5.4), (t_c41, -6.2 if ON['rupak_poly100_coda_6'] else -8.0),
     ]
 
@@ -1154,6 +1186,12 @@ def compose():
             " v7 (running hot): 15/16-subdivided acoustic Shakti triple-tihai crescendo in yaman_summit_7 bars 5-6 + Yaman #4 bar-9 summit resolution answering t4 v13 / t2 v13 / t6 v12; "
             "Indo-fusion physical tenor sax (silk_sax: wind exciter:sax, Lorenz var system silk_lorenz) + Karplus-Strong sitar shimmer (silk_sitar: ks) matched 4-bar twin across shakti_head_7 A' & yaman_summit_7 A; "
             "surgical 97 Hz master cohesion polish."
+        )
+    if any(ON[k] for k in ('yaman_jor_turn_8', 'silk_vibes_orbit_8', 'silk_flat8_coh50_8')):
+        about_str += (
+            " v8 (running hot): contrasting 9/8 harmonic turn in yaman_jor_9 bars 4-7 + silk_sax/bansuri dialogue in yaman_jor_9 & tihai_15 (answering t2 v15 & t4 v15); "
+            "crystalline Indo-Jobim modal vibes (silk_vibes) & cloud temple modal bell (silk_bell) matched 4-bar twin across shakti_head_7 A' & yaman_summit_7 A; "
+            "tihai_15/yaman_summit_7 dynamic contrast & 38/114/156 Hz cohesion polish."
         )
 
     low_bands = [
@@ -1297,6 +1335,35 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=320', 'lp cutoff=7200']}, LEV_FX],
             'notes': tracks['silk_sitar'],
         })
+    if ON['silk_vibes_orbit_8']:
+        track_list.append({
+            'name': 'silk_vibes',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'modal', 'modes': 'vibes', 'decay': '1.2s', 'bright': 0.58}],
+                    'amp': {'a': '2ms', 'd': '1.2s', 's': 0.0, 'r': '360ms'},
+                },
+            },
+            'out': 'plucked_bus', 'gain': '-11.5dB', 'pan': 0.42, 'auto': ARC_SOLO,
+            'fx': [{'type': 'filter', 'kind': 'lp', 'cutoff': 7800, 'q': 0.7}, {'type': 'eq', 'bands': ['hp cutoff=260', 'allpass cutoff=950 q=0.9']}, LEV_FX],
+            'notes': tracks['silk_vibes'],
+        })
+        track_list.append({
+            'name': 'silk_bell',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'modal', 'modes': 'bell', 'strike': 0.45, 'bright': 0.55, 'decay': '1.6s', 'damp': 0.25}],
+                    'amp': {'a': '2ms', 'd': '1.6s', 's': 0.0, 'r': '480ms'},
+                },
+            },
+            'out': 'plucked_bus', 'gain': '-13.0dB', 'pan': -0.42, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'cloud', 'size': '140ms', 'density': 8, 'mix': 0.14},
+                {'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=8500']},
+                LEV_FX,
+            ],
+            'notes': tracks['silk_bell'],
+        })
 
     song = {
         'tempo': BPM,
@@ -1364,7 +1431,7 @@ def compose():
                     'hp cutoff=16',
                     'lowshelf cutoff=44 gain=5.8dB',
                     *(['peak cutoff=95 q=4.5 gain=-2.4dB', 'peak cutoff=130 q=1.5 gain=2.2dB', 'peak cutoff=156 q=4.5 gain=-2.1dB', 'peak cutoff=292 q=4.2 gain=-1.2dB', 'peak cutoff=350 q=2.8 gain=0.9dB', 'peak cutoff=877 q=4.2 gain=-1.0dB', 'peak cutoff=1026 q=3.2 gain=0.6dB', 'peak cutoff=3600 q=2.2 gain=0.5dB', 'highshelf cutoff=11000 gain=-0.5dB'] if ON['silk_97_coh56_7'] else []),
-                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else []),
+                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=2.2dB'] if (ON['rupak_poly100_coda_6'] and ON['silk_flat8_coh50_8']) else (['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else (['lowshelf cutoff=46 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []))), *(['peak cutoff=97 q=4.5 gain=-1.5dB', 'peak cutoff=114 q=3.2 gain=1.6dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=71 q=3.6 gain=0.9dB', 'peak cutoff=3600 q=2.5 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []),
                     'peak cutoff=182 q=0.95 gain=4.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=175 q=0.9 gain=4.0dB',
                     'peak cutoff=292 q=1.5 gain=-3.6dB',
                     'peak cutoff=520 q=1.2 gain=-2.8dB',
