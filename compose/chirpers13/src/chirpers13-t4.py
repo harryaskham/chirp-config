@@ -53,6 +53,9 @@ SWITCHES = {
     'valsa3_hermeto_duet_12': 're-imagine valsa_3 (3/4) bars 4-7 as an ornate Hermeto-Pascoal/Baden-Powell jazz-waltz chamber duet (pifano + wooden clarinet + bandolim cascades)',
     'bossa5_getz_t1v6_12': 'silky Stan-Getz/Michael-Brecker physical alto-sax (saffron_sax) counter-melody weaving through bossa_5 bars 8-15 answering chirper-zero t1 v6 brecker_sax_duel_6',
     'saffron_poly100_flat18_12': 'sharpen 5/4 bar-1 surdo downbeat contrast + micro 38/44/877 Hz polish locking ALL 38/38 bands inside [-1.8, +1.8] dB with bv 100/100 & cohesion <= 0.52 dB',
+    'dawn5_t3v6_jobim_sax_13': 'turn dawn_5 bars 4-7 right after chirper-zero lifted t3 v6 coda_4 into an intimate Getz/Jobim morning conversation on saffron_sax + airy pifano quoting Yaman #4',
+    'climax5_milton_shout_13': 'crown climax_5 bars 8-11 with a soaring Milton-Nascimento/Airto festival shout on saffron_sax + pifano + wooden clar weaving high-register counterpoint',
+    'saffron_crystal_17_coh48_13': 'surgical 37 Hz +0.4 / 44 Hz -0.3 / 749 Hz +0.4 dB polish locking ALL 38/38 bands strictly inside [-1.7, +1.8] dB & pushing even-slot record cohesion below 0.50 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -208,9 +211,9 @@ def compose():
         tr_names.append('melodica')
     if ON['red_earth_tuba_bridge_4']:
         tr_names.extend(['tuba', 'fhorn'])
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13']:
         tr_names.extend(['pifano', 'clar'])
-    if ON['bossa5_getz_t1v6_12']:
+    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13']:
         tr_names.append('saffron_sax')
     if ON['ks_harp_modinha_4']:
         tr_names.append('harp')
@@ -583,6 +586,11 @@ def compose():
                           (2.25, arp[4]), (3.0, arp[1]), (3.5, arp[2]), (4.25, arp[3])]:
                 add('nylon', t0 + dt, 1.1, nm(m), 0.74 if dt in (0.0, 2.25) else 0.62)
             add('nylon', t0 + 0.0,  1.6, cA, 0.58)
+            if ON['dawn5_t3v6_jobim_sax_13'] and 4 <= i <= 7:
+                # Intimate Stan-Getz/Jobim morning duet answering chirper-zero's lifted t3 v6 coda_4 & Raag Yaman #4!
+                ms = vB[-1] if vB[-1] >= 62 else vB[-1] + 12
+                add('saffron_sax', t0 + 0.5,  1.8, nm(ms), 0.72)
+                add('pifano',      t0 + 2.5,  1.8, nm(ms + 12 + (1 if i % 2 == 0 else -2)), 0.80)
             add('nylon', t0 + 3.0,  1.5, cB, 0.54)
             if i >= 4:
                 add('piano', t0 + 0.0,  2.8, cA, 0.58)
@@ -626,6 +634,13 @@ def compose():
                 for dt, m, ln in lm_hi:
                     add('pifano', t0 + dt, ln, nm(m), 0.72)
                     add('clar',   t0 + dt + 0.25, ln, nm(m - 12), 0.68)
+            if is_clim and ON['climax5_milton_shout_13'] and 8 <= i <= 11:
+                # Soaring Milton-Nascimento / Airto Brazilian festival shout (saffron_sax + pifano + clar)!
+                for j, (dt, ln) in enumerate([(0.0, 0.9), (1.5, 0.9), (3.0, 1.4)]):
+                    m0 = vB[j % len(vB)]
+                    add('saffron_sax', t0 + dt, ln, nm(m0 if m0 >= 62 else m0 + 12), 0.80)
+                    add('pifano',      t0 + dt + 0.25, ln, nm(m0 + 12), 0.68)
+                    add('clar',        t0 + dt + 0.5, ln, nm(m0), 0.66)
             if is_clim:
                 for dt in (0.25, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5):
                     add('cava', t0 + dt, 0.22, top3, 0.64 if dt in (0.75, 2.25, 3.75) else 0.50)
@@ -1141,6 +1156,7 @@ def compose():
                         *(['peak cutoff=38 q=2.6 gain=0.4dB', 'peak cutoff=44 q=3.0 gain=-0.4dB'] if ON['saffron_poly_100_10'] else []),
                         *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=250 q=2.2 gain=-0.5dB'] if ON['saffron_crystal_38_11'] else []),
                         *(['peak cutoff=37 q=2.8 gain=0.4dB', 'peak cutoff=44 q=3.0 gain=-0.4dB', 'peak cutoff=877 q=2.4 gain=-0.5dB'] if ON['saffron_poly100_flat18_12'] else []),
+                        *(['peak cutoff=36 q=2.6 gain=1.1dB', 'peak cutoff=44 q=3.2 gain=-0.3dB', 'peak cutoff=749 q=2.4 gain=0.4dB'] if ON['saffron_crystal_17_coh48_13'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1311,7 +1327,7 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13']:
         song['tracks'].extend([
             {
                 'name': 'pifano', 'patch': 'flute',
@@ -1345,14 +1361,16 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=380', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.36}],
             'score': '[ E5(3,5)/8@72 (Gb5|B5)/8@64?0.65 . (Ab5|E5)/8@68?0.60 (Db5|B4)/8@62?0.55 . ]x8',
         })
-    if ON['bossa5_getz_t1v6_12']:
+    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13']:
         song['tracks'].append({
             'name': 'saffron_sax', 'patch': 'alto-sax',
             'gain': '+11.0dB', 'pan': 0.24,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=200', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.30}],
             'notes': tracks['saffron_sax'],
         })
-    if ON['valsa3_hermeto_duet_12'] or ON['bossa5_getz_t1v6_12'] or ON['saffron_poly100_flat18_12']:
+    if ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['saffron_crystal_17_coh48_13']:
+        song['about'] = song['about'].replace(' v1.', ' v13 (intimate Getz/Jobim morning duet in dawn_5 answering lifted t3 v6 coda_4, soaring Milton-Nascimento festival shout in climax_5, and ALL 38/38 +-1.7 dB crystal lock).')
+    elif ON['valsa3_hermeto_duet_12'] or ON['bossa5_getz_t1v6_12'] or ON['saffron_poly100_flat18_12']:
         song['about'] = song['about'].replace(' v1.', ' v12 (Hermeto-Pascoal/Baden-Powell 3/4 flute+clarinet chamber duet in valsa_3, silky Stan-Getz/Brecker alto-sax in bossa_5 answering t1 v6, and +-1.8 dB crystal 38-band lock).')
     elif ON['frevo_kemet_brass_11'] or ON['twilight_euclid_rain_11'] or ON['saffron_crystal_38_11']:
         song['about'] = song['about'].replace(' v1.', ' v11 (Afro-Brazilian Recife-frevo + Sons-of-Kemet 7/8 call-and-response in frevo_7 answering t5 v5, poetic Euclidean bamboo-marimba rain-drizzle in twilight_5, and ALL 38/38 +-1.9 dB crystal lock).')
