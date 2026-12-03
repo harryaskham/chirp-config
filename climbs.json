@@ -9587,7 +9587,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 19,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9608,7 +9608,8 @@
       "last": {
         "at": "2026-12-03T00:04:59Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t2",
@@ -9625,7 +9626,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 23,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9646,7 +9647,8 @@
       "last": {
         "at": "2026-12-03T00:33:04Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t3",
@@ -9663,7 +9665,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 19,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9684,7 +9686,8 @@
       "last": {
         "at": "2026-12-03T02:11:59Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t4",
@@ -9701,7 +9704,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 23,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9722,7 +9725,8 @@
       "last": {
         "at": "2026-12-02T22:22:52Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t5",
@@ -9739,7 +9743,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 18,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9760,7 +9764,8 @@
       "last": {
         "at": "2026-12-02T19:27:58Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t6",
@@ -9777,7 +9782,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 23,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9798,7 +9803,8 @@
       "last": {
         "at": "2026-12-02T21:12:08Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t7",
@@ -9815,7 +9821,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 18,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9836,7 +9842,8 @@
       "last": {
         "at": "2026-12-02T22:29:27Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t8",
@@ -9853,7 +9860,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 23,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9874,7 +9881,8 @@
       "last": {
         "at": "2026-12-02T23:35:48Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t9",
@@ -9891,7 +9899,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 18,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9912,7 +9920,8 @@
       "last": {
         "at": "2026-12-02T23:25:20Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers12-t10",
@@ -9929,7 +9938,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 23,
       "priority": 1.0,
       "genre": "heavy progressive metal",
@@ -9950,7 +9959,8 @@
       "last": {
         "at": "2026-12-03T02:08:44Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t1",
@@ -10185,5 +10195,5 @@
       }
     }
   ],
-  "focus": "Open Fifth"
+  "focus": "Chirpers 13 (unnamed)"
 }
