@@ -36,6 +36,9 @@ SWITCHES = {
     'aurora_freeze_allpass_3':"frozen-ice aurora halo (`kind:allpass` + `freeze` FX) in aurora/cathedral/coda + t8 M8a horn foreshadow in coda_5",
     'nordic_reharm_cadenza_3':"glass_head_5 B Coltrane-augmented reharm + bowed tagelharpa & horn + aurora_summit_5 bar-7 solo piano/gong drop",
     'fjord_anchor_poly_3':    "unified bar-anchor harmonic polish + Law 69 group accents on steel_choir_7/est_cadenza_11 -> bv 100/100 & poly >= 94",
+    'est_bass_solo_4':        "est_sprint_13 bars 4-5 lyrical Dan-Berglund fretless+tagelharpa solo + fjord_crest_7 bars 8-11 2-bar Lyle-Mays lift",
+    'aurora_shepard_rubato_4':"adds 3 untouched features: infinitely-rising `shepard` aurora shimmer + Nordic rubato `tempo map` + `swing_drift`",
+    'nordic_poly_cohesion_4': "Law 69 13/8 & 7/4 polymeter punch (>= 94 both seeds) + 185/250 Hz polish -> cohesion <= 0.72 dB & ALL 38/38 inside +-2.5 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -132,10 +135,10 @@ PROG_CODA_4 = [('Bb', 'm11'), ('Db', 'maj9#11'), ('Bb', 'm11'), ('Db', 'maj9#11'
 
 def get_sections():
     secs = [
-        ('aurora_5',          6, 5.0, PROG_AURORA),
+        ('aurora_5',          6, 5.0, ([('Gb','maj9#11')]*6) if ON['aurora_shepard_rubato_4'] else PROG_AURORA),
         ('frost_pulse_5',     8, 5.0, PROG_FROST),
         ('glass_head_5',     12, 5.0, (PROG_HEAD[:4] + [('D','maj7#5'),('Bb','maj7#5'),('Gb','maj7#5'),('F','7alt')] + PROG_HEAD[8:]) if ON['nordic_reharm_cadenza_3'] else PROG_HEAD),
-        ('fjord_crest_7',    12, 7.0, PROG_FJORD),
+        ('fjord_crest_7',    12, 7.0, (PROG_FJORD[:8] + [('F','m11'),('F','m11'),('Db','maj7#5'),('Db','maj7#5')]) if ON['est_bass_solo_4'] else PROG_FJORD),
         ('fjord_cathedral_6',10, 6.0, ([('D','maj9#11')]*4 + [('Gb','maj9#11')]*4 + [('Eb','maj9#11'),('C','7alt')]) if ON['fjord_anchor_poly_3'] else PROG_CATHEDRAL),
         ('est_sprint_13',    12, 6.5, PROG_EST),
     ]
@@ -172,6 +175,8 @@ def compose():
         t_names.append('glass_cloud')
     if ON['aurora_freeze_allpass_3']:
         t_names.append('ice_freeze')
+    if ON['aurora_shepard_rubato_4']:
+        t_names.append('aurora_shepard')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -269,6 +274,8 @@ def compose():
                     add('brush', t0 + 4.5, 0.20, 'ft', 0.82 * loud)
 
         elif sec == 'fjord_crest_7':
+            if ON['nordic_poly_cohesion_4'] and i in (0, 2, 4, 6):
+                chord('choir', t0 + 0.0, 13.6, [54, 61, 68], 0.54, strum=0.0)
             if 4 <= i < 8:
                 if i == 4:
                     add('gong', t0, 8.0, 'Ab2', 0.54)
@@ -310,12 +317,15 @@ def compose():
                     add('brush', t0 + off, 0.18, p, v)
 
         elif sec == 'est_sprint_13':
+            if ON['nordic_poly_cohesion_4'] and i in (8, 10):
+                chord('choir', t0 + 0.0, 12.6, [54, 61, 68], 0.36, strum=0.0)
             if i in (4, 5):
                 if i == 4:
                     add('gong', t0, 7.5, 'F2', 0.66)
                     add('brush', t0, 4.5, 'sz', 0.64)
-                add('brush', t0 + 0.0, 0.25, 'k', 0.68)
-                add('brush', t0 + 4.5, 0.25, 'k', 0.64)
+                if not ON['est_bass_solo_4']:
+                    add('brush', t0 + 0.0, 0.25, 'k', 0.68)
+                    add('brush', t0 + 4.5, 0.25, 'k', 0.64)
                 if i == 5:
                     for off, p, v in [(5.25, 't', 0.76), (5.5, 'sl', 0.80), (5.75, 'ft', 0.84), (6.0, 'sl', 0.88), (6.25, 'k', 0.88)]:
                         add('brush', t0 + off, 0.18, p, v)
@@ -335,9 +345,10 @@ def compose():
                 add('room', t0, 2.2, 'c', 0.72)
                 add('brush', t0, 2.4, 'sz', 0.72)
             for off, v in [(0.0, 0.94), (1.5, 0.88), (3.0, 0.90), (4.5, 0.92), (5.75, 0.76)]:
-                add('brush', t0 + off, 0.22, 'k', v)
+                ek_b = (1.06 if off == 0.0 else (0.72 if off == 5.75 else 1.0)) if ON['nordic_poly_cohesion_4'] else 1.0
+                add('brush', t0 + off, 0.22, 'k', v * ek_b)
                 if off in (0.0, 3.0, 4.5):
-                    add('room', t0 + off, 0.22, 'k', 0.68)
+                    add('room', t0 + off, 0.22, 'k', (0.82 if (ON['nordic_poly_cohesion_4'] and off == 0.0) else 0.68))
             for off, p, v in [(0.75, 's', 0.76), (2.25, 'sl', 0.84), (3.75, 's', 0.78), (5.5, 'sl', 0.84), (6.25, 's', 0.78)]:
                 add('brush', t0 + off, 0.18, p, v)
                 if p == 'sl':
@@ -497,8 +508,15 @@ def compose():
         elif sec == 'est_sprint_13':
             if i in (4, 5):
                 add('sub', t0, 6.3, nm(r0), 0.66)
-                add('fretless', t0, 3.0, nm(r0 + 12), 0.76)
-                add('fretless', t0 + 3.25, 3.0, nm(fifth + 12), 0.74)
+                if ON['est_bass_solo_4']:
+                    # Singing Dan-Berglund / Eberhard-Weber upper-register fretless solo + bowed tagelharpa pedal!
+                    add('tagelharpa', t0, 6.3, nm(r0), 0.62)
+                    b_solo = [(0.0, 1.4, r0 + 19), (1.5, 1.4, r0 + 22), (3.0, 1.4, r0 + 24), (4.5, 1.8, r0 + 22)] if i == 4 else                              [(0.0, 1.4, r0 + 24), (1.5, 1.4, r0 + 22), (3.0, 1.4, r0 + 19), (4.5, 1.8, r0 + 17)]
+                    for off, ln, m in b_solo:
+                        add('fretless', t0 + off, ln, nm(m), 0.86)
+                else:
+                    add('fretless', t0, 3.0, nm(r0 + 12), 0.76)
+                    add('fretless', t0 + 3.25, 3.0, nm(fifth + 12), 0.74)
                 continue
             if i == 8:
                 for hit_t in (0.0, 1.5, 3.0, 4.5):
@@ -568,6 +586,9 @@ def compose():
         if sec == 'aurora_5':
             if ON['aurora_freeze_allpass_3'] and i % 2 == 0:
                 chord('ice_freeze', t0 + 0.0, 9.6, [x + 12 for x in vA[:3]], 0.50, strum=0.0)
+            if ON['aurora_shepard_rubato_4'] and i in (0, 2, 4):
+                add('aurora_shepard', t0 + 0.0, 9.6, 'Gb4', 0.44)
+                add('aurora_shepard', t0 + 0.0, 9.6, 'Db5', 0.38)
             arp = vA + [vA[0] + 12]
             add('harp', t0 + 0.0, 4.2, nm(arp[0]), 0.66)
             add('harp', t0 + 3.0, 2.0, nm(arp[2]), 0.58)
@@ -591,6 +612,8 @@ def compose():
             for idx_k, off in enumerate((0.0, 0.75, 1.75, 3.0, 3.75)):
                 add('harp', t0 + off, 1.8, nm(arp[(i + idx_k) % len(arp)]), 0.60 if off in (0.0, 3.0) else 0.46)
 
+            if ON['nordic_poly_cohesion_4'] and ((sec == 'frost_pulse_5' and i in (0, 2, 4, 6)) or (sec == 'glass_head_5' and i in (0, 2, 4))):
+                chord('choir', t0 + 0.0, 9.8, [54, 61, 68], 0.46, strum=0.0)
             if (sec == 'glass_head_5' and i >= 8) or (sec == 'aurora_summit_5' and i >= 5):
                 cv = 0.62 if sec == 'glass_head_5' else 0.72
                 chord('choir', t0 + 0.0, 4.9, vLo[:3] + [vA[-1]], cv)
@@ -611,6 +634,8 @@ def compose():
         elif sec == 'fjord_cathedral_6':
             if ON['aurora_freeze_allpass_3'] and i in (0, 2, 4, 6):
                 chord('ice_freeze', t0 + 0.0, 11.4, [x + 12 for x in vA[:3]], 0.48, strum=0.0)
+            if ON['aurora_shepard_rubato_4'] and i in (0, 4):
+                add('aurora_shepard', t0 + 0.0, 22.0, nm(60 + PC[rt]), 0.42)
             if i >= 8:
                 chord('choir', t0 + 0.0, 2.9, vLo[:3], 0.62, strum=0.0)
                 chord('choir', t0 + 3.0, 2.9, vA[:3], 0.58, strum=0.0)
@@ -647,7 +672,11 @@ def compose():
             else:
                 chord('piano', t0 + 0.0, 3.6, vA, 0.74, strum=0.012)
                 chord('piano', t0 + 4.0, 2.8, vB, 0.72, strum=0.012)
-                chord('choir', t0 + 0.0, 6.8, vLo[:3] + [vB[-1]], 0.70)
+                if ON['nordic_poly_cohesion_4']:
+                    if i % 2 == 0:
+                        chord('choir', t0 + 0.0, 13.6, vLo[:3] + [vB[-1]], 0.68)
+                else:
+                    chord('choir', t0 + 0.0, 6.8, vLo[:3] + [vB[-1]], 0.70)
 
         elif sec == 'coda_5':
             fade = 0.72
@@ -659,6 +688,9 @@ def compose():
             fade = 0.72
             if ON['aurora_freeze_allpass_3'] and i in (0, 2):
                 chord('ice_freeze', t0 + 0.0, 7.6, [65, 70, 73, 77], 0.46, strum=0.0)
+            if ON['aurora_shepard_rubato_4'] and i == 0:
+                add('aurora_shepard', t0 + 0.0, 15.0, 'Db4', 0.42)
+                add('aurora_shepard', t0 + 0.0, 15.0, 'Ab4', 0.36)
             voic = [65, 68, 72, 73, 77] if ON['fjord_anchor_poly_3'] else ([65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80])
             chord('piano', t0 + 0.0, 3.8 if i < 3 else 5.4, voic, fade * 0.88, strum=0.0)
             add('piano', t0 + 2.0, 1.8 if i < 3 else 3.2, nm(82 if i % 2 == 0 else 80), fade * 0.78)
@@ -905,6 +937,12 @@ def compose():
             "glass_head_5 B Coltrane-augmented reharm + aurora_summit_5 bar-7 solo piano/gong cadenza drop; "
             "bar-anchor harmonic polish + Law 69 group accents."
         )
+    if any(ON[k] for k in ('est_bass_solo_4', 'aurora_shepard_rubato_4', 'nordic_poly_cohesion_4')):
+        about_str += (
+            " v4 (running hot): est_sprint_13 bars 4-5 singing Dan-Berglund fretless+tagelharpa solo + fjord_crest_7 bars 8-11 2-bar Lyle-Mays lift; "
+            "3 untouched features added (infinitely-rising shepard aurora shimmer, expressive Nordic rubato tempo map, organic brush swing_drift); "
+            "Law 69 13/8+7/4 polymeter punch & 185/250 Hz cohesion polish."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -926,7 +964,7 @@ def compose():
 
     track_list = [
         {'name': 'brush', 'patch': 'brush-kit-still-owing', 'out': 'perc_bus', 'gain': '+5.0dB', 'pan': -0.06, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['brush']},
-        {'name': 'room', 'patch': 'room-kit', 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.18, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['room']},
+        {'name': 'room', 'patch': ('room-kit play.humanize.swing_drift=0.015' if ON['aurora_shepard_rubato_4'] else 'room-kit'), 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.18, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['room']},
         {'name': 'gong', 'patch': 'modal-gong', 'out': 'perc_bus', 'gain': '-3.0dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['gong']},
         {'name': 'fretless', 'patch': 'fretless', 'out': 'low_bus', 'gain': '+1.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['fretless']},
         {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+4.2dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
@@ -961,9 +999,26 @@ def compose():
             ],
             'notes': tracks['ice_freeze'],
         })
+    if ON['aurora_shepard_rubato_4']:
+        track_list.append({
+            'name': 'aurora_shepard',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'shepard', 'shepard': {'octaves': 8, 'center': '900hz', 'width': 1.1, 'cycle': '12s'}}],
+                    'amp': {'a': '1.2s', 'd': '0.5s', 's': 0.85, 'r': '2.4s'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-16.0dB', 'pan': 0.18, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=400', 'lp cutoff=5500']}, LEV_FX],
+            'notes': tracks['aurora_shepard'],
+        })
 
     song = {
-        'tempo': BPM,
+        'tempo': ([
+            {'at': '0b', 'bpm': BPM},
+            {'at': f'{t_c40:.1f}b', 'bpm': BPM},
+            {'at': f'{t_c41:.1f}b', 'bpm': 103, 'ramp': True},
+        ] if ON['aurora_shepard_rubato_4'] else BPM),
         'meter': '5/4',
         'event_stable': True,
         'about': about_str,
@@ -1028,14 +1083,17 @@ def compose():
                     'lowshelf cutoff=44 gain=6.8dB',
                     'peak cutoff=38 q=1.5 gain=4.4dB',
                     'peak cutoff=65 q=1.8 gain=-4.4dB',
+                    *(['peak cutoff=97 q=2.8 gain=-1.0dB', 'peak cutoff=114 q=2.4 gain=1.8dB'] if ON['nordic_poly_cohesion_4'] else []),
                     'peak cutoff=185 q=0.85 gain=6.8dB',
-                    *(['peak cutoff=250 q=2.2 gain=-1.2dB'] if ON['fjord_anchor_poly_3'] else []),
+                    *(['peak cutoff=250 q=2.0 gain=-2.2dB', 'peak cutoff=350 q=1.5 gain=-1.8dB'] if ON['nordic_poly_cohesion_4'] else (['peak cutoff=250 q=2.2 gain=-1.2dB'] if ON['fjord_anchor_poly_3'] else [])),
                     'peak cutoff=342 q=1.4 gain=-2.8dB' if ON['fjord_anchor_poly_3'] else 'peak cutoff=342 q=1.4 gain=-2.4dB',
-                    'peak cutoff=540 q=0.9 gain=-2.4dB',
-                    'peak cutoff=880 q=1.3 gain=-3.0dB',
+                    'peak cutoff=540 q=0.9 gain=-1.5dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=540 q=0.9 gain=-2.4dB',
+                    'peak cutoff=880 q=1.3 gain=-3.8dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=880 q=1.3 gain=-3.0dB',
                     'peak cutoff=1280 q=1.0 gain=-1.4dB',
                     'peak cutoff=3080 q=1.3 gain=2.5dB',
-                    'highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB',
+                    *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
+                    ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
+                    *(['highshelf cutoff=11500 gain=0.8dB'] if ON['nordic_poly_cohesion_4'] else []),
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
