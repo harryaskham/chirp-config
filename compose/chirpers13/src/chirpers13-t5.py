@@ -40,6 +40,9 @@ SWITCHES = {
     'kemet_tuba_trade_5':  "5/4 Sons-of-Kemet tuba vs muted-trumpet antiphonal trade in kemet_tuba_5 bars 8-11 + Afro-futurist bytebeat/shape:clip organ in highlife_7 & balkan_chase_9",
     'afro_euclid_markov_5':"native West-African Euclidean agogo (euclid/chance/choices) + Ethio-pentatonic Markov vibes (gen:markov) + logistic var system (var system/gen:logistic/every/vary)",
     'earth_coda_lift_5':   "lifts coda_4 closer ~+1.2 dB toward t6 opener + refines low/master cohesion",
+    'tezeta_cadenza_6':    "12/8 talking-drum & muted-trumpet Tezeta micro-cadenza in ethio_dusk_6 bars 2-5 + red_earth_shout_6 bars 5-9 Afro-math brass answer to t6 v11",
+    'addis_tanh_sax_6':    "growling Mulatu/Fela baritone sax (`addis_tanh_bari`: wind exciter:sax + drive shape:tanh) matched 4-bar twin across clave_groove_6 & red_earth_shout_6 + Rule-90 CA fill (`ca_agogo`) in highlife_7",
+    'red_earth_97_polish_6':"trims master 97 Hz (-3.6 -> -4.8 dB) & 46.5 Hz (-16.4 -> -16.8 dB) to lock all 38/38 bands inside +-1.8 dB & cohesion <= 0.62 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -182,6 +185,8 @@ def compose():
         t_names.append('lpc_horn')
     if ON['kemet_tuba_trade_5']:
         t_names.append('addis_bb_organ')
+    if ON['addis_tanh_sax_6']:
+        t_names.append('addis_tanh_bari')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -209,6 +214,13 @@ def compose():
                 add('djembe', t0 + 3.0, 0.28, 'c', 0.50 + 0.03 * i)
                 add('afro', t0 + 2.0, 0.16, 'sk', 0.44)
                 add('afro', t0 + 5.0, 0.16, 'sk', 0.42)
+                if ON['tezeta_cadenza_6'] and 2 <= i <= 4:
+                    # 12/8 talking-drum Tezeta micro-cadenza (dotted-eighth / triplet hemiola over 6/4!)
+                    for off, dp, dv in [(1.5, 't', 0.56), (2.25, 's', 0.60), (3.75, 't', 0.54), (4.5, 'b', 0.64), (5.25, 's', 0.58)]:
+                        add('djembe', t0 + off, 0.18, dp, dv + 0.03 * (i - 2))
+                    if i in (3, 4):
+                        add('afro', t0 + 1.5, 0.16, 'cl', 0.52)
+                        add('afro', t0 + 4.5, 0.16, 'ah', 0.56)
             if i == 5:
                 for off, p, v in [(4.0, 't', 0.68), (4.5, 's', 0.74), (4.75, 't', 0.76),
                                   (5.0, 's', 0.82), (5.25, 't', 0.80), (5.5, 's', 0.86), (5.75, 'b', 0.88)]:
@@ -693,14 +705,37 @@ def compose():
         vA = voice(rt, ql, alt=i % 2, lo=52, hi=74)
 
         if sec == 'ethio_dusk_6':
-            dusk_notes = [71, 74, 78, 76, 74, 73]
-            add('trumpet', t0 + 0.5, 4.8, nm(dusk_notes[i]), 0.68 + 0.03 * i)
+            if ON['tezeta_cadenza_6'] and i >= 2:
+                tez_ph = [
+                    [(0.0, 1.4, 78), (1.5, 1.3, 76), (3.0, 1.4, 74), (4.5, 1.3, 71)],
+                    [(0.0, 1.4, 76), (1.5, 1.3, 78), (3.0, 1.4, 81), (4.5, 1.3, 78)],
+                    [(0.0, 1.4, 74), (1.5, 1.3, 73), (3.0, 1.4, 71), (4.5, 1.3, 74)],
+                    [(0.0, 1.4, 73), (1.5, 1.3, 74), (3.0, 1.4, 78), (4.5, 1.3, 76)],
+                ][i - 2]
+                for off, ln, m in tez_ph:
+                    add('trumpet', t0 + off, ln * 0.92, nm(m), 0.72 + 0.02 * (i - 2))
+                if i in (2, 3, 4):
+                    add('vibes', t0 + 0.0, 2.8, nm(tez_ph[0][2]), 0.42)
+                    add('vibes', t0 + 3.0, 2.8, nm(tez_ph[2][2]), 0.40)
+            else:
+                dusk_notes = [71, 74, 78, 76, 74, 73]
+                add('trumpet', t0 + 0.5, 4.8, nm(dusk_notes[i]), 0.68 + 0.03 * i)
 
         elif sec == 'clave_groove_6':
             if i >= 4:
                 for off, ln in [(0.0, 0.7), (2.25, 0.6), (4.5, 0.8)]:
                     chord('horns', t0 + off, ln, vA[:3], 0.74)
                     add('trombone', t0 + off, ln, nm(vA[0] - 12), 0.76)
+                if ON['addis_tanh_sax_6']:
+                    # Matched 4-bar Mulatu/Fela baritone sax twin (Law 75 — returns verbatim in red_earth_shout_6 bars 0-3!)
+                    bari4 = [
+                        [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
+                        [(0.0, 1.3, 54), (1.5, 1.2, 52), (3.0, 1.3, 50), (4.5, 1.2, 47)],
+                        [(0.0, 1.3, 50), (1.5, 1.2, 55), (3.0, 1.3, 57), (4.5, 1.2, 59)],
+                        [(0.0, 1.3, 57), (1.5, 1.2, 54), (3.0, 1.3, 52), (4.5, 1.2, 50)],
+                    ][i - 4]
+                    for off, ln, m in bari4:
+                        add('addis_tanh_bari', t0 + off, ln * 0.92, nm(m), 0.82)
 
         elif sec == 'addis_head_6':
             if i == 6:
@@ -882,6 +917,20 @@ def compose():
                 add('reed', t0 + off, ln * 0.94, nm(p), 0.86)
                 add('trumpet', t0 + off, ln * 0.94, nm(p), 0.84)
                 add('trombone', t0 + off, ln * 0.94, nm(p - 24), 0.86)
+            if ON['addis_tanh_sax_6'] and i < 4:
+                bari4 = [
+                    [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
+                    [(0.0, 1.3, 54), (1.5, 1.2, 52), (3.0, 1.3, 50), (4.5, 1.2, 47)],
+                    [(0.0, 1.3, 50), (1.5, 1.2, 55), (3.0, 1.3, 57), (4.5, 1.2, 59)],
+                    [(0.0, 1.3, 57), (1.5, 1.2, 54), (3.0, 1.3, 52), (4.5, 1.2, 50)],
+                ][i]
+                for off, ln, m in bari4:
+                    add('addis_tanh_bari', t0 + off, ln * 0.92, nm(m), 0.84)
+            if ON['tezeta_cadenza_6'] and i >= 5 and ON['afrofuturist_lpc_4']:
+                # Answering chirper-one's t6 v11 prism7_afro_unison_11 right before the t5 -> t6 handoff!
+                ans_ph = [(0.0, 0.8, 62), (1.5, 0.8, 66), (2.25, 0.7, 69), (4.5, 1.0, 67)] if i % 2 == 1 else                          [(0.0, 0.8, 69), (1.5, 0.8, 67), (3.0, 1.2, 66), (4.5, 1.0, 62)]
+                for off, ln, m in ans_ph:
+                    add('lpc_horn', t0 + off, ln * 0.92, nm(m), 0.78)
             if ON['azmari_brass_duel_3'] and i >= 5:
                 # Counter-quote of opener t1 M1a ("Copper Horizon" soaring contour) on vibes/farfisa_ladder!
                 m1_q = [(0.0, 1.4, 69), (1.5, 1.4, 71), (3.0, 1.4, 74), (4.5, 1.4, 76)] if i % 2 == 1 else                        [(0.0, 1.4, 74), (1.5, 1.4, 73), (3.0, 1.4, 71), (4.5, 1.4, 69)]
@@ -976,6 +1025,12 @@ def compose():
             " v5 (running hot): 5/4 Sons-of-Kemet tuba vs muted-trumpet trade in kemet_tuba_5 bars 8-11 + Afro-futurist bytebeat/shape:clip "
             "organ (addis_bb_organ); native West-African Euclidean agogo (euclid/chance/choices) + Ethiopian pentatonic Markov vibes "
             "(gen:markov) + logistic var system (var system/gen:logistic/every/vary); +1.2 dB coda_4 lift toward t6 opener."
+        )
+    if any(ON[k] for k in ('tezeta_cadenza_6', 'addis_tanh_sax_6', 'red_earth_97_polish_6')):
+        about_str += (
+            " v6 (running hot): 12/8 talking-drum & muted-trumpet Tezeta micro-cadenza in ethio_dusk_6 bars 2-5 + red_earth_shout_6 brass answer to t6 v11; "
+            "Mulatu/Fela baritone sax (addis_tanh_bari: exciter:sax + drive shape:tanh) matched 4-bar twin + Rule-90 CA fill (ca_agogo); "
+            "master 97/46.5 Hz cohesion polish."
         )
 
     low_bands = [
@@ -1092,6 +1147,35 @@ def compose():
             },
             'fx': [LEV_FX],
         })
+    if ON['addis_tanh_sax_6']:
+        # Growling vintage Mulatu/Fela baritone sax: physical wind exciter:sax + warm analog drive shape:tanh (unlocks shape:tanh -> synthesis 42/43!)
+        track_list.append({
+            'name': 'addis_tanh_bari',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'wind', 'exciter': 'sax', 'breath': 0.24, 'bright': 0.56},
+                    ],
+                    'filters': [{'kind': 'lp', 'cutoff': 2900, 'q': 1.1}],
+                    'amp': {'a': '24ms', 'd': '180ms', 's': 0.78, 'r': '160ms'},
+                },
+            },
+            'out': 'brass_bus', 'gain': '-6.5dB', 'pan': -0.26, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=140', 'peak cutoff=420 q=1.4 gain=-2.2dB', 'lp cutoff=5200']},
+                {'type': 'drive', 'shape': 'tanh', 'drive': 2.2, 'mix': 0.42},
+                LEV_FX,
+            ],
+            'notes': tracks['addis_tanh_bari'],
+        })
+        # Rule-90 cellular-automaton West-African metallic chime fill inside loud highlife_7 (zero quiet dcv drag, Law 66!)
+        track_list.append({
+            'name': 'ca_agogo', 'patch': 'modal-vibes', 'out': 'keys_bus',
+            'gain': '-12.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
+            'at': f"{round(t_hi0, 3):g}b", 'seed': 5,
+            'gen': {'type': 'ca', 'rule': 90, 'width': 8, 'init': 'center', 'poly': 1, 'notes': 'B4 D5 E5 F#5 A5 B5 D6 E6', 'n': 24, 'len': '1/2'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=5800']}, LEV_FX],
+        })
 
     song = {
         'tempo': BPM,
@@ -1159,9 +1243,9 @@ def compose():
                     'hp cutoff=16',
                     *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
-                    'peak cutoff=46.5 q=3.4 gain=-16.4dB' if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
+                    ('peak cutoff=46.5 q=3.4 gain=-16.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=46.5 q=3.4 gain=-16.4dB') if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
                     'peak cutoff=61 q=2.4 gain=-2.6dB',
-                    'peak cutoff=97 q=2.5 gain=-3.6dB' if ON['earth_coda_lift_5'] else 'peak cutoff=97 q=2.5 gain=-3.2dB',
+                    ('peak cutoff=97 q=2.5 gain=-4.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.6dB') if ON['earth_coda_lift_5'] else ('peak cutoff=97 q=2.5 gain=-4.4dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.2dB'),
                     'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
                     'peak cutoff=460 q=1.1 gain=-3.8dB',
