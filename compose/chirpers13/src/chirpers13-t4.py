@@ -47,6 +47,9 @@ SWITCHES = {
     'gismonti_choro_chase_10': 're-imagine piano_solo_5 bars 8-11 as a blazing Chick-Corea/Egberto-Gismonti 5/4 choro-flute + clarinet + piano contrapuntal chase',
     'saffron_rain_systems_10': 'unlock THREE untouched Warm Angle systems features at once (gen:lsystem + gen:lorenz + gen:walk -> systems 14/17!!): poetic Lindenmayer fractal rain-canopy harp steered by Lorenz gust & random-walk drift vars answering t5 v5 generative systems',
     'saffron_poly_100_10': 'sharpen baiao_6 bar-1 surdo polymetric contrast + micro 38/44 Hz kiss keeping ALL 38/38 bands inside +-2.0 dB, bv 100/100 & cohesion <= 0.57 dB',
+    'frevo_kemet_brass_11': 're-imagine frevo_7 (7/8) bars 0-3 as an Afro-Brazilian Recife-frevo + Sons-of-Kemet brass & woodwind call-and-response answering chirper-zero t5 v5',
+    'twilight_euclid_rain_11': 'poetic Euclidean bamboo-marimba rain-drizzle (rain_euc, modal-bar) blooming across twilight_5 ritardando using native euclid + choices + chance score syntax',
+    'saffron_crystal_38_11': 'surgical 37 Hz +0.9 / 250 Hz -0.5 dB studio polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB with bv 100/100 & cohesion <= 0.56 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -202,7 +205,7 @@ def compose():
         tr_names.append('melodica')
     if ON['red_earth_tuba_bridge_4']:
         tr_names.extend(['tuba', 'fhorn'])
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11']:
         tr_names.extend(['pifano', 'clar'])
     if ON['ks_harp_modinha_4']:
         tr_names.append('harp')
@@ -740,6 +743,14 @@ def compose():
         elif sec == 'frevo_7':
             # VIRTUOSIC RECIFE FREVO 7/8 CHASE: bandolim + sanfona + cavaquinho + fhorn + melodica trading 2-bar fireworks!
             top3 = chord_str([x + (12 if x < 62 else 0) for x in vA[-3:]])
+            if ON['frevo_kemet_brass_11'] and 0 <= i <= 3:
+                # AFRO-BRAZILIAN RECIFE FREVO + SONS-OF-KEMET 7/8 CALL-AND-RESPONSE ANSWERING t5 v5!
+                for dt, iv, ln in [(0.0, 0, 0.40), (0.75, 4, 0.40), (1.5, 7, 0.45), (2.25, 11, 0.45), (3.0, 12, 0.45)]:
+                    mf = vA[0] + 12 + iv
+                    add('pifano', t0 + dt, ln, nm(mf), 0.82)
+                    add('clar',   t0 + dt, ln, nm(mf - 12), 0.78)
+                    if ON['red_earth_tuba_bridge_4']:
+                        add('fhorn', t0 + dt, ln, nm(mf - 12), 0.50)
             if i == 7:
                 add('piano', t0 + 0.0, 0.65, cA, 0.86)
                 add('cava',  t0 + 0.0, 0.45, top3, 0.84)
@@ -1105,6 +1116,7 @@ def compose():
                         *(['peak cutoff=165 q=1.4 gain=1.4dB', 'peak cutoff=548 q=2.2 gain=1.4dB', 'peak cutoff=641 q=2.0 gain=-1.2dB'] if ON['saffron_velvet_eq_7'] else []),
                         *(['peak cutoff=38 q=2.4 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-1.0dB', 'peak cutoff=71 q=2.2 gain=0.7dB'] if ON['saffron_crystal_38_9'] else []),
                         *(['peak cutoff=38 q=2.6 gain=0.4dB', 'peak cutoff=44 q=3.0 gain=-0.4dB'] if ON['saffron_poly_100_10'] else []),
+                        *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=250 q=2.2 gain=-0.5dB'] if ON['saffron_crystal_38_11'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1275,7 +1287,7 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11']:
         song['tracks'].extend([
             {
                 'name': 'pifano', 'patch': 'flute',
@@ -1301,7 +1313,17 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=320', 'lp cutoff=7800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.6s', 'mix': 0.32}],
             'gen': [{'type': 'lsystem', 'axiom': 'Apq', 'rules': {'A': 'A', 'p': 'p', 'q': 'q[+Br]', 'B': 'A', 'r': 'pq'}, 'depth': 7, 'n': 112, 'len': '/8', 'notes': 'E4 Gb4 Ab4 Bb4 B4 Db5 Eb5 E5'}],
         })
-    if ON['gismonti_choro_chase_10'] or ON['saffron_rain_systems_10'] or ON['saffron_poly_100_10']:
+    if ON['twilight_euclid_rain_11']:
+        t_tw0, _ = sec_t['twilight_5']
+        song['tracks'].append({
+            'name': 'rain_euc', 'patch': 'marimba',
+            'gain': '-1.0dB', 'pan': -0.32, 'at': f'{t_tw0:g}b',
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=380', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.36}],
+            'score': '[ E5(3,5)/8@72 (Gb5|B5)/8@64?0.65 . (Ab5|E5)/8@68?0.60 (Db5|B4)/8@62?0.55 . ]x8',
+        })
+    if ON['frevo_kemet_brass_11'] or ON['twilight_euclid_rain_11'] or ON['saffron_crystal_38_11']:
+        song['about'] = song['about'].replace(' v1.', ' v11 (Afro-Brazilian Recife-frevo + Sons-of-Kemet 7/8 call-and-response in frevo_7 answering t5 v5, poetic Euclidean bamboo-marimba rain-drizzle in twilight_5, and ALL 38/38 +-1.9 dB crystal lock).')
+    elif ON['gismonti_choro_chase_10'] or ON['saffron_rain_systems_10'] or ON['saffron_poly_100_10']:
         song['about'] = song['about'].replace(' v1.', ' v10 (Chick-Corea/Gismonti 5/4 choro-flute + clarinet contrapuntal chase in piano_solo_5, poetic Lindenmayer fractal rain-canopy harp steered by Lorenz & random-walk vars pushing Warm Angle systems 14/17, and +-2.0 dB crystal 38/44 lock).')
     elif ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['saffron_crystal_38_9']:
         song['about'] = song['about'].replace(' v1.', ' v9 (Pixinguinha/Hermeto-Pascoal physical flute [jet] + wooden clarinet [reed] Brazilian choro duet unlocking synthesis 31/43, climax_5 Lyle-Mays t7 v4 answer, and crystal +-1.9 dB 38-band lock).')
