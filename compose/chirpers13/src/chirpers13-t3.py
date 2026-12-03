@@ -33,6 +33,9 @@ SWITCHES = {
     'tanpura_comb_3':       "resonant D4 tanpura-comb shimmer (`comb` filter) in alap/sanctuary/coda + t5 M5a counter in yaman_summit_7",
     'sawal_jawab_duel_3':   "jugalbandi_5 rewrite: 4-bar naked tabla+kora+erhu duel -> unified 8-bar Shakti sawal-jawab + tihai_15 swell",
     'phantom_sub_poly_3':   "psychoacoustic `phantom` sub-harmonics + 38/97 Hz low-bus polish + Law 69 jugalbandi_5 polymeter",
+    'bhairav_reharm_m7a_4': "2-bar Raag Bhairav reharm in shakti_head_7 B (bars 4-7) + t7 M7a quote in sanctuary_6 bars 8-9",
+    'himalayan_pvoc_vocoder_4': "adds 3 untouched FX: phase-vocoder `pvoc` blur mist + D-Lydian `vocoder` tanpura + `autolevel` winds_bus",
+    'rupak_poly_lock_4':    "crisp 7/4 Rupak & 5/4 Jhaptal polymeter punch (s0 >= 94) + subtle cohesion polish",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -134,7 +137,7 @@ def get_sections():
     secs = [
         ('alap_7',         6, 7.0, PROG_ALAP),
         ('rupak_groove_7', 8, 7.0, PROG_RUPAK),
-        ('shakti_head_7', 12, 7.0, PROG_HEAD),
+        ('shakti_head_7', 12, 7.0, (PROG_HEAD[:4] + [('F#','7b9'),('F#','7b9'),('Eb','maj7#5'),('Eb','maj7#5')] + PROG_HEAD[8:]) if ON['bhairav_reharm_m7a_4'] else PROG_HEAD),
         ('jhaptal_5',     12, 5.0, PROG_JHAPTAL),
         ('sanctuary_6',   10, 6.0, PROG_SANCTUARY),
         ('bitches_brew_4',16, 4.0, PROG_BREW),
@@ -243,9 +246,9 @@ def compose():
                 add('brush', t0 + 0.0, 3.2, 'sw', 0.30 * loud)
                 add('brush', t0 + 3.5, 3.2, 'sw', 0.28 * loud)
                 for off, v in [(0.0, 0.88), (2.75, 0.74), (3.0, 0.84), (5.0, 0.82)]:
-                    k_boost = (1.20 if ON['phantom_sub_poly_3'] else 1.12) if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
-                              (0.56 if ON['phantom_sub_poly_3'] else 0.68) if (ON['neighbour_echo_poly_2'] and off == 2.75) else (
-                              1.06 if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else 1.0))
+                    k_boost = ((1.26 if ON['rupak_poly_lock_4'] else 1.20) if ON['phantom_sub_poly_3'] else 1.12) if (ON['neighbour_echo_poly_2'] and off == 0.0) else (
+                              ((0.46 if ON['rupak_poly_lock_4'] else 0.56) if ON['phantom_sub_poly_3'] else 0.68) if (ON['neighbour_echo_poly_2'] and off == 2.75) else (
+                              (1.12 if ON['rupak_poly_lock_4'] else 1.06) if (ON['neighbour_echo_poly_2'] and off in (3.0, 5.0)) else 1.0))
                     add('brush', t0 + off, 0.24, 'k', v * loud * k_boost)
                 for off, p, v in [(0.75, 's', 0.56), (2.0, 'sl', 0.78), (3.25, 's', 0.58),
                                   (4.0, 'sl', 0.74), (5.25, 's', 0.56), (6.0, 'sl', 0.76), (6.75, 's', 0.60)]:
@@ -253,11 +256,12 @@ def compose():
                 for q in range(7):
                     accent = (q in (0, 3, 5))
                     p = 'rb' if (accent and hot) else ('oh' if q == 6 else 'rd')
-                    vel_q = (0.84 if q == 0 else (0.76 if accent else 0.42)) if ON['neighbour_echo_poly_2'] else (0.72 if accent else 0.48)
+                    vel_q = (0.88 if (q == 0 and ON['rupak_poly_lock_4']) else (0.84 if q == 0 else (0.78 if (accent and ON['rupak_poly_lock_4']) else (0.76 if accent else (0.34 if ON['rupak_poly_lock_4'] else 0.42))))) if ON['neighbour_echo_poly_2'] else (0.72 if accent else 0.48)
                     add('brush', t0 + q, 0.24, p, vel_q * loud)
                     if (not ON['neighbour_echo_poly_2']) or accent:
-                        add('brush', t0 + q + 0.5, 0.16, 'h', 0.38 * loud)
-                        add('brush', t0 + q + 0.75, 0.14, 'h', (0.46 if ON['neighbour_echo_poly_2'] else 0.42) * loud)
+                        if (not ON['rupak_poly_lock_4']) or (q == 0):
+                            add('brush', t0 + q + 0.5, 0.16, 'h', 0.38 * loud)
+                        add('brush', t0 + q + 0.75, 0.14, 'h', (0.48 if ON['rupak_poly_lock_4'] else (0.46 if ON['neighbour_echo_poly_2'] else 0.42)) * loud)
                     if q in (2, 5):
                         add('brush', t0 + q, 0.18, 'hp', 0.54 * loud)
 
@@ -291,10 +295,10 @@ def compose():
                           1.05 if (ON['neighbour_echo_poly_2'] and off == 2.0) else (
                           0.82 if (ON['neighbour_echo_poly_2'] and off in (0.75, 1.75, 2.75, 3.75)) else 1.0))
                     add('tabla', t0 + off, 0.18, p, v * p_b)
-                add('brush', t0 + 0.0, 0.24, 'k', 0.88)
-                add('brush', t0 + 1.75, 0.22, 'k', 0.72)
-                add('brush', t0 + 2.0, 0.24, 'k', 0.86)
-                add('brush', t0 + 3.75, 0.22, 'k', 0.72)
+                add('brush', t0 + 0.0, 0.24, 'k', 0.94 if ON['rupak_poly_lock_4'] else 0.88)
+                add('brush', t0 + 1.75, 0.22, 'k', 0.56 if ON['rupak_poly_lock_4'] else 0.72)
+                add('brush', t0 + 2.0, 0.24, 'k', 0.90 if ON['rupak_poly_lock_4'] else 0.86)
+                add('brush', t0 + 3.75, 0.22, 'k', 0.56 if ON['rupak_poly_lock_4'] else 0.72)
                 add('brush', t0 + 1.0, 0.22, 'sl', 0.78)
                 add('brush', t0 + 3.0, 0.22, 'sl', 0.80)
                 add('brush', t0 + 4.25, 0.18, 's', 0.56)
@@ -568,6 +572,8 @@ def compose():
             if ON['tanpura_comb_3']:
                 add('tanpura_comb', t0 + 0.0, 6.8, 'D3', 0.54)
                 add('tanpura_comb', t0 + 3.0, 3.8, 'A3', 0.48)
+            if ON['himalayan_pvoc_vocoder_4'] and i in (0, 4):
+                add('waterphone', t0 + 0.5, 6.2, 'D4' if i == 0 else 'A4', 0.44)
             add('harmonium', t0 + 0.0, 6.8, 'D3', 0.56 + 0.02 * i)
             add('harmonium', t0 + 0.0, 6.8, 'A3', 0.50 + 0.02 * i)
             if i >= 2:
@@ -718,9 +724,16 @@ def compose():
                     add('erhu', t0 + off, ln * 0.96, nm(m - 12), 0.78)
             elif i < 8:
                 phrase = M3A_BH_0 if i % 2 == 0 else M3A_BH_1
+                sh_off = (-3 if (ON['bhairav_reharm_m7a_4'] and i >= 6) else 0)
                 for off, ln, m in phrase:
-                    add('erhu', t0 + off, ln * 0.95, nm(m - 12), 0.82)
-                    add('starcaster', t0 + off, ln * 0.90, nm(m - 12), 0.76)
+                    add('erhu', t0 + off, ln * 0.95, nm(m - 12 + sh_off), 0.82)
+                    add('starcaster', t0 + off, ln * 0.90, nm(m - 12 + sh_off), 0.76)
+                if ON['bhairav_reharm_m7a_4'] and i != 6:
+                    # Antiphonal Raag Bhairav dizi + muted-trumpet counter-cry on beats 3-6!
+                    add('dizi', t0 + 3.0, 1.5, nm(85 + sh_off), 0.78)
+                    add('dizi', t0 + 4.75, 1.8, nm(83 + sh_off), 0.76)
+                    if ON['miles_brew_rewrite_2']:
+                        add('miles_trpt', t0 + 3.0, 3.2, nm(73 + sh_off), 0.76)
             else:
                 phrase = M3A_BAR0 if i % 2 == 0 else M3A_BAR1
                 for off, ln, m in phrase:
@@ -754,6 +767,12 @@ def compose():
                 for off, ln, deg in q4:
                     m = scale_note(rt, ql, deg, 60)
                     add('dizi', t0 + off, ln * 0.94, nm(m + 12), 0.68)
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.64)
+            elif ON['bhairav_reharm_m7a_4'] and i >= 8:
+                # Foreshadowing quote of t7 M7a ("Northern Glass": Gb-Ab-Bb-C-Db) on singing dizi + erhu!
+                q7 = [(0.0, 1.4, 66), (1.5, 1.4, 68), (3.0, 1.4, 70), (4.5, 1.4, 72)] if i == 8 else                      [(0.0, 2.8, 73), (3.0, 2.8, 70)]
+                for off, ln, m in q7:
+                    add('dizi', t0 + off, ln * 0.94, nm(m + 12), 0.66)
                     add('erhu', t0 + off, ln * 0.95, nm(m), 0.64)
             else:
                 add('shakuhachi', t0 + 0.0, 2.8, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 3, 60)), 0.68)
@@ -974,6 +993,12 @@ def compose():
             "jugalbandi_5 rewrite (4-bar naked tabla+kora+erhu duel -> unified 8-bar Shakti sawal-jawab) + tihai_15 swell; "
             "psychoacoustic phantom sub-harmonics (phantom FX) + low-bus 38/97 Hz polish & Law 69 polymeter."
         )
+    if any(ON[k] for k in ('bhairav_reharm_m7a_4', 'himalayan_pvoc_vocoder_4', 'rupak_poly_lock_4')):
+        about_str += (
+            " v4 (running hot): 2-bar Raag Bhairav chromatic reharm in shakti_head_7 B + t7 M7a quote in sanctuary_6 bars 8-9; "
+            "3 untouched FX added (phase-vocoder pvoc blur Himalayan mist, D-Lydian vocoder tanpura, BS.1770 autolevel winds_bus); "
+            "7/4 Rupak & 5/4 Jhaptal polymeter lock."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -986,7 +1011,7 @@ def compose():
         low_bands = [
             'hp cutoff=16',
             'lowshelf cutoff=44 gain=6.8dB',
-            'peak cutoff=38 q=1.8 gain=7.8dB' if ON['phantom_sub_poly_3'] else 'peak cutoff=38 q=1.8 gain=3.2dB',
+            'peak cutoff=38 q=1.8 gain=9.4dB' if ON['rupak_poly_lock_4'] else ('peak cutoff=38 q=1.8 gain=7.8dB' if ON['phantom_sub_poly_3'] else 'peak cutoff=38 q=1.8 gain=3.2dB'),
             *(['peak cutoff=97 q=2.0 gain=-2.6dB'] if ON['phantom_sub_poly_3'] else []),
             'peak cutoff=133 q=1.4 gain=2.2dB',
             'peak cutoff=185 q=0.85 gain=2.0dB',
@@ -1009,7 +1034,7 @@ def compose():
         {'name': 'dizi', 'patch': 'dizi', 'out': 'winds_bus', 'gain': '+2.0dB', 'pan': -0.18, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['dizi']},
         {'name': 'shakuhachi', 'patch': 'shakuhachi', 'out': 'winds_bus', 'gain': '+4.0dB', 'pan': 0.16, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['shakuhachi']},
         {'name': 'erhu', 'patch': 'erhu', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['erhu']},
-        {'name': 'waterphone', 'patch': 'waterphone', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['waterphone']},
+        {'name': 'waterphone', 'patch': 'waterphone', 'out': 'winds_bus', 'gain': '+0.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': ([{'type': 'pvoc', 'mode': 'blur', 'amount': 0.85, 'mix': 0.45}, LEV_FX] if ON['himalayan_pvoc_vocoder_4'] else [LEV_FX]), 'notes': tracks['waterphone']},
     ]
     if ON['miles_brew_rewrite_2']:
         track_list.append({
@@ -1026,7 +1051,7 @@ def compose():
         track_list.append({
             'name': 'tanpura_comb', 'patch': 'harmonium', 'out': 'plucked_bus',
             'gain': '-6.5dB', 'pan': -0.20, 'auto': ARC_SOLO,
-            'fx': [{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, LEV_FX],
+            'fx': ([{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, {'type': 'vocoder', 'notes': 'D3,A3,E4,F#4', 'bands': 16, 'noise': 0.08, 'release': '80ms', 'mix': 0.24}, LEV_FX] if ON['himalayan_pvoc_vocoder_4'] else [{'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 10}, LEV_FX]),
             'notes': tracks['tanpura_comb'],
         })
 
@@ -1085,6 +1110,7 @@ def compose():
                         'highshelf cutoff=5500 gain=1.5dB',
                         'lp cutoff=15500 q=0.7',
                     ]},
+                    *([{'type': 'autolevel', 'target': -20.0, 'speed': 0.35, 'range': 1.2}] if ON['himalayan_pvoc_vocoder_4'] else []),
                     {'type': 'reverb', 'kind': 'hall', 'decay': '2.3s', 'mix': 0.22, 'predelay': '22ms'},
                 ],
             },
