@@ -19,7 +19,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t4.yaml")
 BPM = 124
 
-SWITCHES = {}
+SWITCHES = {
+    'sanfona_baiao_2': 'add singing Brazilian sanfona (accordion) in baiao_6/perc_baiao_6/climax_5 + batucada band-stop break in perc_baiao_6 bars 22-23',
+    'choro_nylon_2': 'virtuosic Brazilian choro ks-nylon solo trading 4s with piano in piano_solo_5 + expressive nylon chord-melody duet in ecm_7',
+    'ogerman_strings_eq_2': 'sweeping Claus-Ogerman mellotron-strings counter-melodies in bossa_5 A2 & climax_5 + 182/877 Hz master polish',
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -130,10 +134,13 @@ def print_form():
 
 def compose():
     secs, bars, total_b = build_form()
-    tracks = {k: [] for k in (
+    tr_names = [
         'samba', 'room', 'congas', 'bass', 'sub_pad',
         'nylon', 'cava', 'piano', 'marimba', 'whistle', 'flute', 'strings'
-    )}
+    ]
+    if ON['sanfona_baiao_2']:
+        tr_names.append('sanfona')
+    tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -210,6 +217,30 @@ def compose():
         elif sec in ('baiao_6', 'perc_baiao_6'):
             # Joyous 6/8 (3.0 beats = 6 eighth-notes) Brazilian baião / afro-samba flipping 3+3 vs 2+2+2 hemiola!
             is_perc = (sec == 'perc_baiao_6')
+            if is_perc and ON['sanfona_baiao_2'] and i in (22, 23):
+                # THRILLING BATUCADA-TO-SILENCE BAND-STOP BREAK LAUNCHING INTO CLIMAX_5!
+                if i == 22:
+                    add('room',  t0 + 0.0, 0.50, 'c',  0.86)
+                    add('room',  t0 + 0.0, 0.24, 'k',  0.88)
+                    add('samba', t0 + 0.0, 0.32, 'sd', 0.88)
+                    add('samba', t0 + 0.0, 0.16, 'tm', 0.84)
+                    # Dead space 0.5..1.5, then naked tamborim + surdo + conga call!
+                    for dt, pc, vv in [(1.5,'tm',0.80),(1.75,'tm',0.76),(2.0,'tm',0.82),(2.5,'sd',0.86),(2.75,'tm',0.84)]:
+                        add('samba', t0 + dt, 0.16, pc, vv)
+                    add('congas', t0 + 1.5, 0.20, 'sl', 0.76)
+                    add('congas', t0 + 2.25, 0.20, 'o', 0.74)
+                else:
+                    # Bar 23 explosive batucada tom/tamborim/surdo crescendo into climax_5!
+                    for dt, pc, vv in [(0.0,'tm',0.82),(0.25,'tm',0.78),(0.5,'sm',0.82),(0.75,'tm',0.84),
+                                       (1.0,'sd',0.86),(1.25,'tm',0.84),(1.5,'tm',0.88),(1.75,'tm',0.86),
+                                       (2.0,'sd',0.90),(2.25,'tm',0.88),(2.5,'sd',0.92),(2.75,'tm',0.90)]:
+                        add('samba', t0 + dt, 0.15, pc, vv)
+                    for dt, pc, vv in [(1.5,'t1',0.76),(1.75,'t2',0.80),(2.0,'s',0.84),(2.25,'t2',0.82),(2.5,'t3',0.86),(2.75,'s',0.90)]:
+                        add('room', t0 + dt, 0.16, pc, vv)
+                    add('congas', t0 + 0.5, 0.18, 'sl', 0.80)
+                    add('congas', t0 + 1.5, 0.18, 'lo', 0.82)
+                    add('congas', t0 + 2.5, 0.18, 'sl', 0.86)
+                continue
             hemiola = (i % 4 in (2, 3))  # 2+2+2 hemiola on bars 2-3 of each 4-bar phrase!
             if i in (0, 8, 12, 16):
                 add('room', t0, 0.40, 'sp' if i != 0 else 'c', 0.64)
@@ -318,6 +349,16 @@ def compose():
                 add('bass', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
 
         elif sec in ('baiao_6', 'perc_baiao_6'):
+            if sec == 'perc_baiao_6' and ON['sanfona_baiao_2'] and i in (22, 23):
+                if i == 22:
+                    add('bass', t0 + 0.0, 0.70, nm(r), 0.88)
+                    add('sub_pad', t0 + 0.0, 0.80, nm(r), 0.74)
+                else:
+                    # Pickup bass walk on last 3 eighths into E!
+                    add('bass', t0 + 1.5, 0.45, nm(r), 0.82)
+                    add('bass', t0 + 2.0, 0.45, nm(r + 2), 0.84)
+                    add('bass', t0 + 2.5, 0.48, nm(r + 5), 0.88)
+                continue
             # Bouncy 6/8 baião bass locking surdo/hemiola!
             hemiola = (i % 4 in (2, 3))
             add('sub_pad', t0 + 0.0, 2.8, nm(r), 0.66)
@@ -383,15 +424,49 @@ def compose():
             if is_clim or i >= 8:
                 for j, dt in enumerate((0.5, 1.5, 2.75, 3.75, 4.5)):
                     add('marimba', t0 + dt, 0.65, nm(vB[j % len(vB)] + 12), 0.64 if is_clim else 0.52)
+            if ON['ogerman_strings_eq_2'] and (not is_clim) and i >= 8:
+                # Sweeping Claus-Ogerman lyrical string swells & descending suspensions in bossa_5 A2!
+                add('strings', t0 + 0.5, 2.2, chord_str([vA[-2]+12, vA[-1]+12]), 0.56)
+                add('strings', t0 + 2.75, 2.1, chord_str([vB[-2]+12, vB[-1]+12]), 0.58)
             if is_clim:
                 for dt in (0.25, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5):
                     add('cava', t0 + dt, 0.22, top3, 0.64 if dt in (0.75, 2.25, 3.75) else 0.50)
-                # Sweeping Jobim/Ogerman mellotron-strings lush chord veil!
-                add('strings', t0 + 0.0, 4.8, chord_str([x + 12 for x in vA[-3:]]), 0.64)
+                if ON['ogerman_strings_eq_2']:
+                    # Independent Claus-Ogerman contrapuntal string arch weaving against low-whistle!
+                    add('strings', t0 + 0.0, 2.4, chord_str([x + 12 for x in vA[-3:]]), 0.64)
+                    add('strings', t0 + 2.5, 1.2, nm(vB[-1] + 12), 0.68)
+                    add('strings', t0 + 3.75, 1.2, nm(vA[-2] + 12), 0.66)
+                else:
+                    # Sweeping Jobim/Ogerman mellotron-strings lush chord veil!
+                    add('strings', t0 + 0.0, 4.8, chord_str([x + 12 for x in vA[-3:]]), 0.64)
+                if ON['sanfona_baiao_2']:
+                    # Warm Brazilian sanfona bellows counterpoint soaring inside climax_5!
+                    add('sanfona', t0 + 0.0,  1.4, chord_str(vB[-2:]), 0.66)
+                    add('sanfona', t0 + 2.5,  1.2, nm(vB[-1] + 12), 0.72)
+                    add('sanfona', t0 + 3.75, 1.1, nm(vA[-1] + 12), 0.70)
 
         elif sec in ('baiao_6', 'perc_baiao_6'):
             is_perc = (sec == 'perc_baiao_6')
+            if is_perc and ON['sanfona_baiao_2'] and i in (22, 23):
+                if i == 22:
+                    # Giant unison B13sus4 band stop hit on beat 0.0 -> dead silence for batucada!
+                    add('piano',   t0 + 0.0, 0.55, cA, 0.86)
+                    add('nylon',   t0 + 0.0, 0.50, cA, 0.82)
+                    add('cava',    t0 + 0.0, 0.35, top3, 0.84)
+                    add('sanfona', t0 + 0.0, 0.60, chord_str(vB[-3:]), 0.86)
+                    add('strings', t0 + 0.0, 0.60, chord_str([x + 12 for x in vB[-3:]]), 0.80)
+                continue
             hemiola = (i % 4 in (2, 3))
+            if ON['sanfona_baiao_2']:
+                pool_s = sorted(set([x + 12 for x in vB]))
+                if (not is_perc and i >= 8):
+                    # Joyous Brazilian sanfona (accordion) baião counter-melody!
+                    for j, (dt, ln) in enumerate([(0.0,0.42),(0.5,0.42),(1.0,0.45),(1.5,0.65),(2.25,0.65)]):
+                        add('sanfona', t0 + dt, ln, nm(pool_s[(j + i) % len(pool_s)]), 0.76 if j in (0, 3) else 0.66)
+                elif is_perc and 12 <= i <= 21:
+                    # Soaring sanfona chromatic build launching into the bar-22 band stop!
+                    for j, (dt, ln) in enumerate([(0.0,0.65),(0.75,0.65),(1.5,0.65),(2.25,0.65)]):
+                        add('sanfona', t0 + dt, ln, nm(pool_s[(j + i) % len(pool_s)]), 0.76 + 0.015 * (i - 12))
             # Sparkling interlocking cavaquinho + rosewood modal-marimba!
             cava_pos = [0.0, 0.5, 1.25, 1.5, 2.25, 2.5] if not hemiola else [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
             if not (is_perc and 8 <= i <= 11):
@@ -418,41 +493,59 @@ def compose():
             arp_p = vB + [x + 12 for x in vA[:3]]
             for j, dt in enumerate((0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.25)):
                 add('piano', t0 + dt, 1.8, nm(arp_p[(j + i) % len(arp_p)] + (12 if j >= 3 else 0)), 0.60 if j in (0, 3) else 0.50)
-            # Delicate ks-nylon counter-arpeggio
-            for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
-                add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
+            if ON['choro_nylon_2']:
+                # Expressive fuller ks-nylon chord-melody duet answering low-whistle in ecm_7!
+                add('nylon', t0 + 0.0, 2.6, cA, 0.78)
+                add('nylon', t0 + 3.5, 2.8, cB, 0.76)
+                for j, dt in enumerate((0.5, 1.25, 2.0, 2.75, 4.0, 4.75, 5.5, 6.25)):
+                    m = vB[(j + i) % len(vB)] + (12 if j in (2, 3, 6, 7) else 0)
+                    add('nylon', t0 + dt, 1.4, nm(m), 0.78 if j in (0, 2, 4, 6) else 0.68)
+            else:
+                # Delicate ks-nylon counter-arpeggio
+                for j, dt in enumerate((0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)):
+                    add('nylon', t0 + dt, 1.5, nm(vA[(j + i) % len(vA)]), 0.62 if j in (0, 4) else 0.50)
             # Gossamer ECM mellotron-strings bed!
             add('strings', t0 + 0.25, 6.5, chord_str([x + 12 for x in vB[-3:]]), 0.62)
 
         elif sec == 'piano_solo_5':
-            # VIRTUOSIC LYRIC CONCERT-GRAND PIANO SOLO IN 5/4 (Chick Corea / Lyle Mays spirit!)
-            # Nylon guitar comps warmly underneath
-            add('nylon', t0 + 0.0,  0.9, cA, 0.66)
-            add('nylon', t0 + 1.5,  0.8, cB, 0.60)
-            add('nylon', t0 + 3.0,  1.0, cA, 0.64)
-            add('nylon', t0 + 4.25, 0.65, cB, 0.58)
-            # Left-hand rootless shells on piano
-            add('piano', t0 + 0.0,  1.8, chord_str(vA[:3]), 0.60)
-            add('piano', t0 + 2.5,  1.8, chord_str(vB[:3]), 0.56)
-            # Right-hand singing improvisational solo lines tailored to every chord!
-            hi_pool = [x + 12 for x in vA] + [x + 12 for x in vB]
-            hi_pool = sorted(set(hi_pool))
-            if i < 8:
-                # Lyrical singing first chorus
-                rhy = [(0.25, 0.45), (0.75, 0.45), (1.25, 0.70), (2.0, 0.45), (2.5, 0.75), (3.5, 0.45), (4.0, 0.80)]
-                for j, (dt, ln) in enumerate(rhy):
+            hi_pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
+            if ON['choro_nylon_2'] and (i // 4) % 2 == 1:
+                # VIRTUOSIC BRAZILIAN CHORO KS-NYLON SOLO (bars 4-7 & 12-15) TRADING 4s WITH PIANO!!
+                add('piano', t0 + 0.0,  2.2, chord_str(vA[:3]), 0.58)
+                add('piano', t0 + 2.5,  2.2, chord_str(vB[:3]), 0.56)
+                # Thumb bass/chord anchor + sparkling Baden-Powell 16th-note choro runs on ks-nylon!
+                add('nylon', t0 + 0.0, 0.9, nm(vA[0] - 12), 0.74)
+                add('nylon', t0 + 2.5, 0.9, nm(vB[0] - 12), 0.72)
+                choro_rhy = ([(0.25,0.28),(0.5,0.28),(0.75,0.45),(1.25,0.28),(1.5,0.45),(2.0,0.45),(2.75,0.28),(3.0,0.45),(3.5,0.28),(3.75,0.28),(4.0,0.80)]
+                             if i >= 12 else
+                             [(0.25,0.45),(0.75,0.45),(1.25,0.65),(2.0,0.45),(2.75,0.45),(3.25,0.65),(4.0,0.80)])
+                for j, (dt, ln) in enumerate(choro_rhy):
                     m = hi_pool[(j * 2 + i) % len(hi_pool)]
-                    add('piano', t0 + dt, ln, nm(m), 0.78 if j in (2, 4, 6) else 0.70)
+                    add('nylon', t0 + dt, ln, nm(m), 0.88 if j in (2, 5, len(choro_rhy)-1) else 0.78)
+                    if i >= 12 and j in (2, 7, len(choro_rhy)-1):
+                        add('marimba', t0 + dt, 0.50, nm(m), 0.64)
             else:
-                # Exhilarating double-time 16th/8th cascading runs + marimba accents!
-                rhy = [(0.0, 0.25), (0.25, 0.25), (0.5, 0.45), (1.0, 0.25), (1.25, 0.25), (1.5, 0.45),
-                       (2.0, 0.50), (2.75, 0.25), (3.0, 0.25), (3.25, 0.45), (3.75, 0.25), (4.0, 0.80)]
-                for j, (dt, ln) in enumerate(rhy):
-                    m = hi_pool[(j + i * 2) % len(hi_pool)] + (12 if j in (6, 11) and hi_pool[(j + i * 2) % len(hi_pool)] < 82 else 0)
-                    vv = 0.84 if j in (2, 6, 11) else 0.74
-                    add('piano', t0 + dt, ln, nm(m), vv)
-                    if j in (2, 6, 11):
-                        add('marimba', t0 + dt, 0.55, nm(m), 0.62)
+                # VIRTUOSIC LYRIC CONCERT-GRAND PIANO SOLO IN 5/4 (Chick Corea / Lyle Mays spirit!)
+                add('nylon', t0 + 0.0,  0.9, cA, 0.66)
+                add('nylon', t0 + 1.5,  0.8, cB, 0.60)
+                add('nylon', t0 + 3.0,  1.0, cA, 0.64)
+                add('nylon', t0 + 4.25, 0.65, cB, 0.58)
+                add('piano', t0 + 0.0,  1.8, chord_str(vA[:3]), 0.60)
+                add('piano', t0 + 2.5,  1.8, chord_str(vB[:3]), 0.56)
+                if i < 8:
+                    rhy = [(0.25, 0.45), (0.75, 0.45), (1.25, 0.70), (2.0, 0.45), (2.5, 0.75), (3.5, 0.45), (4.0, 0.80)]
+                    for j, (dt, ln) in enumerate(rhy):
+                        m = hi_pool[(j * 2 + i) % len(hi_pool)]
+                        add('piano', t0 + dt, ln, nm(m), 0.78 if j in (2, 4, 6) else 0.70)
+                else:
+                    rhy = [(0.0, 0.25), (0.25, 0.25), (0.5, 0.45), (1.0, 0.25), (1.25, 0.25), (1.5, 0.45),
+                           (2.0, 0.50), (2.75, 0.25), (3.0, 0.25), (3.25, 0.45), (3.75, 0.25), (4.0, 0.80)]
+                    for j, (dt, ln) in enumerate(rhy):
+                        m = hi_pool[(j + i * 2) % len(hi_pool)] + (12 if j in (6, 11) and hi_pool[(j + i * 2) % len(hi_pool)] < 82 else 0)
+                        vv = 0.84 if j in (2, 6, 11) else 0.74
+                        add('piano', t0 + dt, ln, nm(m), vv)
+                        if j in (2, 6, 11):
+                            add('marimba', t0 + dt, 0.55, nm(m), 0.62)
 
         elif sec == 'twilight_5':
             fade = max(0.45, 0.72 - i * 0.04)
@@ -533,6 +626,10 @@ def compose():
             add('flute', t0 + 0.5, 5.8, f"{nm(m2 - 5)},{nm(m1 - 12)}", 0.54)
 
         elif sec == 'perc_baiao_6' and i >= 12:
+            if ON['sanfona_baiao_2'] and i in (22, 23):
+                if i == 22:
+                    add('whistle', t0 + 0.0, 0.55, nm(vB[-1] + (12 if vB[-1] < 74 else 0)), 0.86)
+                continue
             # Rising ecstatic flute calls over chromatic ascent into climax_5!
             m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
             if i % 2 == 0:
@@ -609,14 +706,24 @@ def compose():
         },
         'master': {
             'fx': [
-                {'type': 'eq', 'bands': [
-                    'hp cutoff=25',
-                    'peak cutoff=46 q=1.2 gain=-2.5dB',
-                    'peak cutoff=150 q=0.65 gain=5.5dB',
-                    'peak cutoff=460 q=0.65 gain=-4.2dB',
-                    'peak cutoff=2400 q=0.55 gain=-3.5dB',
-                    'lp cutoff=13800 q=0.75',
-                ]},
+                {'type': 'eq', 'bands': (
+                    [
+                        'hp cutoff=25',
+                        'peak cutoff=46 q=1.2 gain=-2.5dB',
+                        'peak cutoff=165 q=0.65 gain=7.2dB',
+                        'peak cutoff=460 q=0.65 gain=-4.2dB',
+                        'peak cutoff=880 q=1.15 gain=-2.8dB',
+                        'peak cutoff=2400 q=0.55 gain=-3.5dB',
+                        'lp cutoff=13800 q=0.75',
+                    ] if ON['ogerman_strings_eq_2'] else [
+                        'hp cutoff=25',
+                        'peak cutoff=46 q=1.2 gain=-2.5dB',
+                        'peak cutoff=150 q=0.65 gain=5.5dB',
+                        'peak cutoff=460 q=0.65 gain=-4.2dB',
+                        'peak cutoff=2400 q=0.55 gain=-3.5dB',
+                        'lp cutoff=13800 q=0.75',
+                    ]
+                )},
             ],
         },
         'tracks': [
@@ -706,6 +813,15 @@ def compose():
             },
         ],
     }
+    if ON['sanfona_baiao_2']:
+        song['tracks'].append({
+            'name': 'sanfona', 'patch': 'accordion',
+            'gain': '+9.5dB', 'pan': -0.24, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=1200 q=1.0 gain=-3.0dB', 'lp cutoff=5600']}, LEV_FX],
+            'notes': tracks['sanfona'],
+        })
+    if any(ON.values()):
+        song['about'] = song['about'].replace(' v1.', ' v2 (Brazilian sanfona baião + batucada stop, choro nylon/piano trading 4s & ecm_7 duet, Ogerman strings).')
     return song
 
 def write_yaml(song, path):
