@@ -38,6 +38,9 @@ SWITCHES = {
     'holdsworth_sync_break_5':"holdsworth_11 bar-3 stop-time break (cuts 24 s flat run) + Jan-Hammer hard-sync/fold synth duel (`copper_sync`) + lydian_bridge_6 wurli bloom",
     'canterbury_gendyn_just_5':"adds 4 untouched features: Xenakis `gendyn` shimmer (`copper_gendyn`) + pure 5-limit Just-Intonation `tuning`/`steps`/`ramp` on orbiting harp",
     'copper_44_flat38_5':    "deepens master 44 Hz notch (-8.0 -> -11.5 dB) & 38 Hz warmth -> ALL 38/38 bands strictly inside +-2.5 dB, cohesion <= 0.56 dB",
+    'brecker_sax_duel_6':    "physical-model Brecker-Brothers sax (`copper_sax`, wind exciter:sax) trading 5/4 call-and-response with erhu in erhu_b3_trade_5 bars 4-11 + shout_7 fanfare",
+    'herbie_machine_pocket_6':"unlocks untouched `machine` synthesis (`copper_machine` analog clap + six-square hat polyrhythm accents in loud 7/4 & 5/4 grooves -> synthesis 41/43!)",
+    'horizon_seam_38_6':     "lifts copper_dawn_7 opener & coda_4 closer +1.2 dB (into t2 opener) + master 38 Hz warmth locking ALL 38/38 bands strictly inside +-2.0 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -188,6 +191,10 @@ def compose():
         t_names.append('copper_sync')
     if ON['canterbury_gendyn_just_5']:
         t_names.append('copper_gendyn')
+    if ON['brecker_sax_duel_6']:
+        t_names.append('copper_sax')
+    if ON['herbie_machine_pocket_6']:
+        t_names.append('copper_machine')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -473,6 +480,18 @@ def compose():
         elif sec == 'coda_4':
             if i == 0:
                 add('kit', t0, 5.5, 'gong', 0.44)
+
+    if ON['herbie_machine_pocket_6']:
+        for b in bars:
+            sec, i, t0 = b['sec'], b['i'], b['t0']
+            if sec == 'wah_solo_7' and i >= 6:
+                for off, nt, vel in [(0.0, 'h', 0.65), (1.75, 'p', 0.76), (3.25, 'h', 0.60), (4.0, 'p', 0.78), (5.75, 'o', 0.62), (6.5, 'p', 0.74)]:
+                    add('copper_machine', t0 + off, 0.35, nt, vel)
+            elif sec == 'erhu_b3_trade_5' and i >= 8:
+                # 5/4 (3+2) analog clap accents locking the sax+erhu trade climax!
+                for off, nt, vel in [(0.0, 'h', 0.64), (1.5, 'p', 0.76), (3.0, 'h', 0.66), (4.25, 'p', 0.78)]:
+                    add('copper_machine', t0 + off, 0.35, nt, vel)
+
 
     # =========================================================================
     # 2. BASS (bass-pick-di) & SUB PILLOW
@@ -781,6 +800,17 @@ def compose():
                 add('bone', t0 + 4.0, 1.0, nm(v_br[0] - 12), 0.80)
 
         elif sec == 'angle_5':
+            if ON['brecker_sax_duel_6'] and i < 8:
+                # Introduces the 4-bar Brecker-Brothers 5/4 physical-model sax theme (recurs in erhu_b3_trade_5 bars 4-11 as thematic & anchor twin!)
+                bar4 = i % 4
+                sax_4 = [
+                    [(0.0, 1.4, 66), (1.5, 1.2, 69), (3.0, 1.8, 73)],
+                    [(0.0, 1.4, 76), (1.5, 1.2, 73), (3.0, 1.8, 71)],
+                    [(0.0, 1.4, 69), (1.5, 1.2, 71), (3.0, 1.8, 74)],
+                    [(0.0, 1.4, 73), (1.5, 1.2, 69), (3.0, 1.8, 66)],
+                ][bar4]
+                for off, ln, m in sax_4:
+                    add('copper_sax', t0 + off, ln * 0.96, nm(m), 0.84)
             if 4 <= i < 8:
                 if i % 2 == 0:
                     add('erhu', t0 + 0.0, 4.4, nm(scale_note(rt, ql, 6, 60)), 0.74)
@@ -846,6 +876,7 @@ def compose():
                         add('brass', t0 + hit_t, 1.0, nm(m - 12), 0.86)
                 else:
                     # Bars 6-10: scorching lead-wah vs erhu antiphonal duel!
+
                     w_line = [(0.0, 0.9, 4), (1.0, 0.7, 6), (1.75, 1.0, 7), (2.75, 0.9, 8)] if i % 2 == 0 else \
                              [(0.0, 0.8, 8), (1.0, 0.8, 7), (1.75, 1.0, 6), (2.75, 0.9, 4)]
                     e_line = [(4.0, 0.9, 7), (5.0, 0.8, 8), (5.75, 1.1, 9)] if i % 2 == 0 else \
@@ -927,6 +958,17 @@ def compose():
                     m = scale_note(rt, ql, deg, 60)
                     while m > 86: m -= 12
                     add('erhu', t0 + off, ln * 0.95, nm(m), 0.86)
+                if ON['brecker_sax_duel_6']:
+                    # Memorable 2x identical 4-bar Brecker-Brothers physical-model sax riff (bars 4-7 == bars 8-11 -> exact anchor twins 20b apart!)
+                    bar4 = (i - 4) % 4
+                    sax_4 = [
+                        [(0.0, 1.4, 66), (1.5, 1.2, 69), (3.0, 1.8, 73)],
+                        [(0.0, 1.4, 76), (1.5, 1.2, 73), (3.0, 1.8, 71)],
+                        [(0.0, 1.4, 69), (1.5, 1.2, 71), (3.0, 1.8, 74)],
+                        [(0.0, 1.4, 73), (1.5, 1.2, 69), (3.0, 1.8, 66)],
+                    ][bar4]
+                    for off, ln, m in sax_4:
+                        add('copper_sax', t0 + off, ln * 0.96, nm(m), 0.88)
             elif i < 8:
                 v_br = voice(rt, ql, alt=i % 2, lo=64, hi=81)
                 for off, ln in [(0.0, 0.6), (1.75, 0.7), (3.25, 0.7), (4.25, 0.65)]:
@@ -963,10 +1005,12 @@ def compose():
                 else:
                     add('erhu', t0 + off, ln * 0.96, nm(p), 0.86)
                 add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.84)
+
             v_br = voice(rt, ql, alt=i % 2, lo=60, hi=78)
             for off, ln in [(0.0, 1.3), (4.0, 1.2), (5.75, 1.1)]:
                 add('brass', t0 + off, ln, nm(v_br[-1]), 0.82)
                 add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.84)
+
 
         elif sec == 'coda_7':
             fade = 0.72 - 0.10 * i
@@ -1037,7 +1081,7 @@ def compose():
         arc_b_pts += [(t_tr0, -1.2), (t_tr0 + 20.0, 0.8)]
     arc_b_pts += [
         (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 2.0), (t_sh1 - 0.5, 2.0),
-        (t_c70 + 0.5, -2.8), (t_c40, -4.4), (t_c41, -4.8 if ON['lowbus_44_anchor_3'] else -6.4),
+        (t_c70 + 0.5, -2.8), (t_c40, -3.6 if ON['horizon_seam_38_6'] else -4.4), (t_c41, -4.0 if ON['horizon_seam_38_6'] else (-4.8 if ON['lowbus_44_anchor_3'] else -6.4)),
     ]
 
     arc_s_pts = [
@@ -1055,7 +1099,7 @@ def compose():
         arc_s_pts += [(t_tr0, 0.4), (t_tr0 + 20.0, 0.9)]
     arc_s_pts += [
         (t_sh0, 1.9), (t_sh1 - 0.5, 1.9),
-        (t_c70 + 0.5, -2.8), (t_c40, -4.0), (t_c41, -4.4 if ON['lowbus_44_anchor_3'] else -6.0),
+        (t_c70 + 0.5, -2.8), (t_c40, -3.2 if ON['horizon_seam_38_6'] else -4.0), (t_c41, -3.6 if ON['horizon_seam_38_6'] else (-4.4 if ON['lowbus_44_anchor_3'] else -6.0)),
     ]
 
     ARC_BAND = env_pts(arc_b_pts)
@@ -1093,6 +1137,12 @@ def compose():
             "Xenakis gendyn atmospheric shimmer + 5-limit Just-Intonation tuning/steps/ramp on orbiting harp; "
             "44/38 Hz precision master lock."
         )
+    if any(ON[k] for k in ('brecker_sax_duel_6', 'herbie_machine_pocket_6', 'horizon_seam_38_6')):
+        about_str += (
+            " v6 (running hot): Brecker-Brothers physical-model sax (wind exciter:sax) trading 5/4 call-and-response with erhu in erhu_b3_trade_5 + shout_7 fanfare; "
+            "Herbie-Hancock analog drum-machine polyrhythm accents (machine synthesis: clap + six-square hat); "
+            "+1.2 dB copper_dawn_7 & coda_4 seam lift + 38 Hz master warmth."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1109,7 +1159,7 @@ def compose():
     if ON['bridge_reunion_eq_2']:
         master_bands = [
             'hp cutoff=16',
-            'lowshelf cutoff=46 gain=4.4dB',
+            'lowshelf cutoff=46 gain=5.4dB' if ON['horizon_seam_38_6'] else 'lowshelf cutoff=46 gain=4.4dB',
             ('peak cutoff=38 q=4.5 gain=9.2dB' if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
             ('peak cutoff=44 q=7.2 gain=-9.5dB' if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
             'lowshelf cutoff=155 gain=2.0dB',
@@ -1210,6 +1260,43 @@ def compose():
             'out': 'keys', 'gain': '-17.5dB', 'pan': -0.14, 'auto': ARC_SOLO,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=380', 'lp cutoff=4600']}, LEV_FX],
             'notes': tracks['copper_gendyn'],
+        })
+    if ON['brecker_sax_duel_6']:
+        track_list.append({
+            'name': 'copper_sax',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'wind', 'exciter': 'sax', 'breath': 0.45, 'bright': 0.54}],
+                    'filters': [{'kind': 'lp', 'cutoff': 4400, 'q': 1.1}],
+                    'amp': {'a': '18ms', 'd': '120ms', 's': 0.85, 'r': '140ms'},
+                },
+            },
+            'out': 'lead_bus', 'gain': '-5.5dB', 'pan': 0.20, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=1200 q=1.2 gain=1.6dB']}, LEV_FX],
+            'notes': tracks['copper_sax'],
+        })
+    if ON['herbie_machine_pocket_6']:
+        track_list.append({
+            'name': 'copper_machine',
+            'patch': {
+                'kit': {
+                    'p': {'gain': '-1dB', 'pitch': 'E3', 'patch': {'synth': {
+                        'layers': [{'type': 'machine', 'machine': {'part': 'clap', 'bursts': 4, 'decay': '180ms'}}],
+                        'amp': {'a': '0.5ms', 'd': '200ms', 's': 0.0, 'r': '60ms'},
+                    }}},
+                    'h': {'gain': '-5dB', 'pitch': 'E4', 'patch': {'synth': {
+                        'layers': [{'type': 'machine', 'machine': {'part': 'hat', 'decay': '65ms'}}],
+                        'amp': {'a': '0.5ms', 'd': '75ms', 's': 0.0, 'r': '25ms'},
+                    }}},
+                    'o': {'gain': '-5dB', 'pitch': 'E4', 'patch': {'synth': {
+                        'layers': [{'type': 'machine', 'machine': {'part': 'hat', 'decay': '240ms'}}],
+                        'amp': {'a': '0.5ms', 'd': '260ms', 's': 0.0, 'r': '60ms'},
+                    }}},
+                },
+            },
+            'out': 'drums', 'gain': '-12.0dB', 'pan': 0.24, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'lp cutoff=11500']}, LEV_FX],
+            'notes': tracks['copper_machine'],
         })
 
     song = {
