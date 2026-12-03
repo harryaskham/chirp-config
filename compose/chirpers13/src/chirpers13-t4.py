@@ -23,6 +23,9 @@ SWITCHES = {
     'sanfona_baiao_2': 'add singing Brazilian sanfona (accordion) in baiao_6/perc_baiao_6/climax_5 + batucada band-stop break in perc_baiao_6 bars 22-23',
     'choro_nylon_2': 'virtuosic Brazilian choro ks-nylon solo trading 4s with piano in piano_solo_5 + expressive nylon chord-melody duet in ecm_7',
     'ogerman_strings_eq_2': 'sweeping Claus-Ogerman mellotron-strings counter-melodies in bossa_5 A2 & climax_5 + 182/877 Hz master polish',
+    'valsa_modinha_3': 'insert an intimate drumless 8-bar 3/4 Brazilian valsa/modinha chamber bridge (bandolim/mandolin + nylon + sanfona + piano) between bossa_5 and baiao_6',
+    'climax_fsharp_lift_3': 'key-change reharmonisation of climax_5 bars 8-15 up a whole step (E Lydian -> F# Lydian, +2 semitones!) for an ecstatic final soar',
+    'melodica_bandolim_baiao_3': 'Hermeto-Pascoal breathy melodica call-and-response + Hamilton-de-Holanda bandolim (mandolin) counter-lines in baiao_6/perc_baiao_6/climax_5 + lift marimba +2.5 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -113,9 +116,28 @@ SECS_SPEC = [
     ('twilight_5',   8,  5.0, PROG_TWILIGHT),
 ]
 
+PROG_VALSA = [
+    # Romantic 3/4 Brazilian valsa/modinha modulating smoothly E Lydian -> G Lydian!
+    ('E','maj9#11'), ('G#','7alt'),   ('C#','m11'),     ('F#','13#11'),
+    ('A','maj9#11'), ('D','13#11'),   ('G','maj9#11'),  ('D','13sus'),
+]
+PROG_CLIMAX_V3 = [
+    # Bars 0-7 in radiant E Lydian, then BAR 8 LIFTS UP A WHOLE STEP TO F# LYDIAN!
+    ('E','maj9#11'),  ('D#','m7b5'),   ('D','m11'),      ('C#','7alt'),
+    ('F#','m11'),     ('B','13b9'),    ('G#','m11'),     ('C#','7alt'),
+    # Whole-step lift (+2 semitones: E -> F# Lydian!)
+    ('G#','m11'),     ('B','m69'),     ('Bb','m11'),     ('A','13#11'),
+    ('G#','m11'),     ('C#','13sus'),  ('F#','maj9#11'), ('B','13sus'),
+]
+
 def build_form():
+    spec = list(SECS_SPEC)
+    if ON['valsa_modinha_3']:
+        spec.insert(2, ('valsa_3', 8, 3.0, PROG_VALSA))
     secs, bars, t, bi = [], [], 0.0, 0
-    for name, nbars, bpb, prog in SECS_SPEC:
+    for name, nbars, bpb, prog in spec:
+        if name == 'climax_5' and ON['climax_fsharp_lift_3']:
+            prog = PROG_CLIMAX_V3
         t0 = t
         for i in range(nbars):
             bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
@@ -129,7 +151,7 @@ def print_form():
     print(f"chirpers13-t4 'Saffron Rain' @ {BPM} bpm — {len(bars)} bars, {total:g} beats ({total * 60 / BPM:.2f} s)")
     for sc in secs:
         s0, s1 = sc['t0'] * 60 / BPM, sc['t1'] * 60 / BPM
-        meter = {5.0: '5/4', 3.0: '6/8', 7.0: '7/4'}[sc['bpb']]
+        meter = '3/4' if sc['name'] == 'valsa_3' else {5.0: '5/4', 3.0: '6/8', 7.0: '7/4'}[sc['bpb']]
         print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:3s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
@@ -140,6 +162,10 @@ def compose():
     ]
     if ON['sanfona_baiao_2']:
         tr_names.append('sanfona')
+    if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
+        tr_names.append('bandolim')
+    if ON['melodica_bandolim_baiao_3']:
+        tr_names.append('melodica')
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -348,6 +374,12 @@ def compose():
             for dt, m, ln in pat:
                 add('bass', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
 
+        elif sec == 'valsa_3':
+            # Intimate acoustic bass anchoring beat 1 of the 3/4 Brazilian valsa/modinha!
+            add('sub_pad', t0 + 0.0, 2.7, nm(r), 0.50)
+            add('bass', t0 + 0.0, 1.8, nm(r), 0.72)
+            add('bass', t0 + 2.0, 0.8, nm(fifth if i % 2 == 0 else third), 0.64)
+
         elif sec in ('baiao_6', 'perc_baiao_6'):
             if sec == 'perc_baiao_6' and ON['sanfona_baiao_2'] and i in (22, 23):
                 if i == 22:
@@ -444,6 +476,35 @@ def compose():
                     add('sanfona', t0 + 0.0,  1.4, chord_str(vB[-2:]), 0.66)
                     add('sanfona', t0 + 2.5,  1.2, nm(vB[-1] + 12), 0.72)
                     add('sanfona', t0 + 3.75, 1.1, nm(vA[-1] + 12), 0.70)
+                if ON['melodica_bandolim_baiao_3']:
+                    # Sparkling Hamilton-de-Holanda bandolim (mandolin) choro counter-arpeggios in climax_5!
+                    bp = sorted(set([x + 12 for x in vB]))
+                    for j, dt in enumerate((0.25, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5)):
+                        add('bandolim', t0 + dt, 0.40, nm(bp[(j + i) % len(bp)]), 0.78 if j in (0, 3, 5) else 0.66)
+
+        elif sec == 'valsa_3':
+            # INTIMATE DRUMLESS 3/4 BRAZILIAN VALSA/MODINHA CHAMBER BRIDGE!
+            w_arp = [vA[0], vA[1], vA[2], vB[-1], vA[2], vB[-2]]
+            for j, dt in enumerate((0.0, 0.5, 1.0, 1.5, 2.0, 2.5)):
+                add('nylon', t0 + dt, 0.75, nm(w_arp[j]), 0.76 if j in (0, 3) else 0.64)
+            add('piano', t0 + 0.0, 2.7, cA, 0.42)
+            # Singing Jacob-do-Bandolim mandolin melody (with expressive tremolo on bar 3 & bar 7!)
+            m_hi = vB[-1] + (12 if vB[-1] < 74 else 0)
+            m_md = vB[-2] + (12 if vB[-2] < 72 else 0)
+            if i in (3, 7):
+                for k in range(10):
+                    add('bandolim', t0 + 0.25 + k * 0.25, 0.22, nm(m_hi if k < 6 else m_md), 0.72 + 0.02 * (k % 4))
+            elif i % 2 == 0:
+                add('bandolim', t0 + 0.0,  0.70, nm(m_md), 0.80)
+                add('bandolim', t0 + 0.75, 0.70, nm(m_hi), 0.84)
+                add('bandolim', t0 + 1.5,  0.65, nm(m_hi + 2), 0.82)
+                add('bandolim', t0 + 2.25, 0.65, nm(m_hi), 0.76)
+            else:
+                add('bandolim', t0 + 0.0,  0.90, nm(m_hi), 0.82)
+                add('bandolim', t0 + 1.0,  0.90, nm(m_md), 0.78)
+                add('bandolim', t0 + 2.0,  0.85, nm(m_md - 2), 0.74)
+            if ON['sanfona_baiao_2'] and i >= 4:
+                add('sanfona', t0 + 0.0, 2.8, chord_str(vA[-2:]), 0.62)
 
         elif sec in ('baiao_6', 'perc_baiao_6'):
             is_perc = (sec == 'perc_baiao_6')
@@ -469,6 +530,23 @@ def compose():
                         add('sanfona', t0 + dt, ln, nm(pool_s[(j + i) % len(pool_s)]), 0.76 + 0.015 * (i - 12))
             # Sparkling interlocking cavaquinho + rosewood modal-marimba!
             cava_pos = [0.0, 0.5, 1.25, 1.5, 2.25, 2.5] if not hemiola else [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
+            if ON['melodica_bandolim_baiao_3']:
+                # Hermeto-Pascoal breathy melodica playful call-and-response in bars 0-11 (where whistle rests!)
+                if i < 12:
+                    m_hi = vB[-1] + (12 if vB[-1] < 74 else 0)
+                    m_md = vB[-2] + (12 if vB[-2] < 72 else 0)
+                    if i % 2 == 0:
+                        add('melodica', t0 + 0.25, 0.65, nm(m_md), 0.80)
+                        add('melodica', t0 + 1.0,  0.70, nm(m_hi), 0.84)
+                        add('melodica', t0 + 2.0,  0.80, nm(m_hi + 2 if i % 4 == 0 else m_md), 0.78)
+                    else:
+                        add('melodica', t0 + 0.5,  0.85, nm(m_hi), 0.80)
+                        add('melodica', t0 + 1.75, 0.90, nm(m_md - 2), 0.76)
+                # Sparkling Hamilton-de-Holanda bandolim (mandolin) syncopated baião counter-picks!
+                if not is_perc and i >= 4:
+                    bp = sorted(set([x + 12 for x in vA]))
+                    for j, dt in enumerate((0.25, 0.75, 1.5, 2.0, 2.5)):
+                        add('bandolim', t0 + dt, 0.28, nm(bp[(j + i) % len(bp)]), 0.76 if j in (0, 2) else 0.66)
             if not (is_perc and 8 <= i <= 11):
                 for cp in cava_pos:
                     add('cava', t0 + cp, 0.18, top3, 0.68 if cp in (0.0, 1.5, 2.0) else 0.52)
@@ -593,11 +671,13 @@ def compose():
 
         if sec in ('bossa_5', 'climax_5'):
             is_clim = (sec == 'climax_5')
+            shift = 2 if (is_clim and ON['climax_fsharp_lift_3'] and i >= 8) else 0
             for dt, m, ln in MEL_BOSSA[i]:
-                add('whistle', t0 + dt, ln, nm(m), 0.82 if is_clim else 0.76)
+                mm = m + shift
+                add('whistle', t0 + dt, ln, nm(mm), 0.86 if shift else (0.82 if is_clim else 0.76))
                 if is_clim or i >= 8:
                     # Warm airy mellotron-flute doubling a 4th/5th/octave below!
-                    add('flute', t0 + dt, ln, nm(m - (12 if is_clim else 5)), 0.68 if is_clim else 0.56)
+                    add('flute', t0 + dt, ln, nm(mm - (12 if is_clim else 5)), 0.72 if shift else (0.68 if is_clim else 0.56))
 
         elif sec == 'baiao_6' and i >= 12:
             # Joyous dancing 6/8 flute melody in the second half of baiao_6!
@@ -660,18 +740,35 @@ def compose():
     t_tw0, t_tw1 = sec_t['twilight_5']
 
     # Expressive live-band Brazilian-ECM dynamic arc!
-    ARC_BAND = env_pts([
-        (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0), (t_ba0, 0.5),
-        (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
-        (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
-        (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
-    ])
-    ARC_SOLO = env_pts([
-        (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0), (t_ba0, 0.5),
-        (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
-        (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
-        (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
-    ])
+    if ON['valsa_modinha_3']:
+        t_v0, t_v1 = sec_t['valsa_3']
+        ARC_BAND = env_pts([
+            (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0),
+            (t_v0 - 0.5, -1.0), (t_v0 + 0.5, -5.5), (t_v1 - 0.5, -4.5), (t_ba0, 0.5),
+            (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
+            (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
+            (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0),
+            (t_v0 - 0.5, 0.0), (t_v0 + 0.5, -3.5), (t_v1 - 0.5, -3.0), (t_ba0, 0.5),
+            (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
+            (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
+            (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
+        ])
+    else:
+        ARC_BAND = env_pts([
+            (0.0, -7.0), (t_d1 - 5.0, -5.5), (t_b0, -1.0), (t_ba0, 0.5),
+            (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -7.0), (t_e1 - 2.0, -6.0),
+            (t_ps0, -0.5), (t_pb0, 0.0), (t_cl0 - 0.5, 0.5), (t_cl0 + 0.5, 2.0), (t_cl1 - 0.5, 2.0),
+            (t_tw0 + 0.5, -3.5), (t_tw1 - 10.0, -7.0), (t_tw1, -10.0),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.0), (t_d1 - 5.0, -4.5), (t_b0, 0.0), (t_ba0, 0.5),
+            (t_e0 - 0.5, 0.5), (t_e0 + 0.5, -5.0), (t_e1 - 2.0, -4.5),
+            (t_ps0, 0.5), (t_pb0, 0.0), (t_cl0, 1.8), (t_cl1 - 0.5, 1.8),
+            (t_tw0 + 0.5, -3.0), (t_tw1 - 10.0, -6.5), (t_tw1, -9.5),
+        ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
 
     song = {
@@ -781,7 +878,7 @@ def compose():
             },
             {
                 'name': 'marimba', 'patch': 'modal-marimba',
-                'gain': '+2.5dB', 'pan': 0.28, 'auto': ARC_SOLO,
+                'gain': '+5.0dB' if ON['melodica_bandolim_baiao_3'] else '+2.5dB', 'pan': 0.28, 'auto': ARC_SOLO,
                 'fx': [
                     {'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=880 q=0.85 gain=-3.5dB', 'lp cutoff=7400']},
                     {'type': 'reverb', 'kind': 'room', 'decay': '1.2s', 'mix': 0.16},
@@ -820,7 +917,24 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=1200 q=1.0 gain=-3.0dB', 'lp cutoff=5600']}, LEV_FX],
             'notes': tracks['sanfona'],
         })
-    if any(ON.values()):
+    if ON['valsa_modinha_3'] or ON['melodica_bandolim_baiao_3']:
+        song['tracks'].append({
+            'name': 'bandolim', 'patch': 'mandolin',
+            'gain': '+12.5dB', 'pan': 0.20, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'peak cutoff=2400 q=1.0 gain=-2.5dB', 'lp cutoff=7800']}, LEV_FX],
+            'notes': tracks['bandolim'],
+        })
+    if ON['melodica_bandolim_baiao_3']:
+        song['tracks'].append({
+            'name': 'melodica', 'patch': 'melodica',
+            'gain': '+12.5dB', 'pan': -0.18, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=1600 q=1.0 gain=-3.0dB', 'lp cutoff=5600']}, LEV_FX],
+            'notes': tracks['melodica'],
+        })
+    v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
+    if v3_any:
+        song['about'] = song['about'].replace(' v1.', ' v3 (3/4 valsa/modinha chamber bridge with bandolim, F# Lydian climax key lift, Hermeto melodica & bandolim baião).')
+    elif any(ON.values()):
         song['about'] = song['about'].replace(' v1.', ' v2 (Brazilian sanfona baião + batucada stop, choro nylon/piano trading 4s & ecm_7 duet, Ogerman strings).')
     return song
 
