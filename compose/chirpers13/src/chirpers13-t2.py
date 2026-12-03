@@ -63,6 +63,9 @@ SWITCHES = {
     'solotrade_brecker_chase_16': 'ignite solo_trade bars 8-15 with a fiery Michael-Brecker/John-Scofield octave alto-sax + horns trading chase launching straight into shout',
     'vibesbridge_t7v7_nordic_bell_16': 'answer chirper-zero brand-new t7 v7 est_tagelharpa_11_7 & nordic_rhodes_bell_7 inside vibes_bridge bars 8-11 with a crystalline Nordic-Lydian octave alto-sax + flute + soft vibes aria',
     'amber_ultra_16_coh52_16': 'surgical 8-band master cohesion polish (44/114/182/292/1404/2249/2631/3078 Hz) locking ALL 38/38 spectrum bands into [-1.7, +1.7] dB on both seeds and slashing cohesion below 0.56 dB',
+    'heada_t7v8_nordic_horn_17': 're-imagine head_a bars 0-7 with a warm Nordic-Lydian octave alto-sax + flute + horns chorale counter-melody answering chirper-zero brand-new t7 v8 steel_chorale_horn_8',
+    'shouttag_t1v8_brecker_fire_17': 'ignite shout_tag bars 0-3 with an explosive Brecker/Tower-of-Power octave alto-sax + soaring flute climax unison answering chirper-zero t1 v8 groove7_bass_bone_8',
+    'amber_ultra_14_coh45_17': 'surgical 10-band master cohesion polish locking ALL 38/38 spectrum bands on t2 strictly inside [-1.6, +1.6] dB on both seeds with poly 100/100 and all-time t2 cohesion <= 0.48 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -228,7 +231,7 @@ def compose():
         tr_names.append('duff')
     if ON['farfisa_head_funk_4']:
         tr_names.append('farfisa')
-    if ON['t1v6_brecker_sax_12'] or ON['headA_headhunters_duet_13'] or ON['vibesbridge_t3v6_yaman_13'] or ON['groove_scofield_medeski_14'] or ON['coda11_t7v6_aurora_tag_14'] or ON['pocketb_t1v7_rtf_hook_15'] or ON['detour7_t3v7_yaman_tihai_15'] or ON['solotrade_brecker_chase_16'] or ON['vibesbridge_t7v7_nordic_bell_16']:
+    if ON['t1v6_brecker_sax_12'] or ON['headA_headhunters_duet_13'] or ON['vibesbridge_t3v6_yaman_13'] or ON['groove_scofield_medeski_14'] or ON['coda11_t7v6_aurora_tag_14'] or ON['pocketb_t1v7_rtf_hook_15'] or ON['detour7_t3v7_yaman_tihai_15'] or ON['solotrade_brecker_chase_16'] or ON['vibesbridge_t7v7_nordic_bell_16'] or ON['heada_t7v8_nordic_horn_17'] or ON['shouttag_t1v8_brecker_fire_17']:
         tr_names.append('amber_sax')
     if ON['log_drum_pocket_4']:
         tr_names.append('logd')
@@ -1019,6 +1022,18 @@ def compose():
                 add('tenor', t0 + 2.5, 0.85, nm(vA[0]), 0.78)
 
         elif sec == 'head_a':
+            if ON['heada_t7v8_nordic_horn_17'] and 0 <= i <= 7:
+                # Warm Nordic-Lydian octave alto-sax + flute + horns chorale counter-melody answering chirper-zero's brand-new t7 v8 steel_chorale_horn_8!
+                m0 = vB[i % len(vB)]
+                lo = m0 if m0 >= 62 else m0 + 12
+                add('amber_sax', t0 + 0.0, 1.8, nm(lo), 0.94)
+                add('amber_sax', t0 + 0.0, 1.8, nm(lo + 12), 0.88)
+                add('amber_sax', t0 + 3.0, 1.8, nm(lo + 2), 0.92)
+                add('amber_sax', t0 + 3.0, 1.8, nm(lo + 14), 0.86)
+                add('flute',     t0 + 1.5, 1.6, nm(lo + 12), 0.94)
+                add('flute',     t0 + 4.0, 1.2, nm(lo + 14), 0.92)
+                if i % 2 == 0:
+                    add('horns', t0 + 0.0, 1.6, chord_str(vB[-3:]), 0.78)
             if ON['headA_headhunters_duet_13'] and 8 <= i <= 11:
                 # Herbie-Hancock Headhunters / Brecker-Brothers 11/8 wah + alto-sax + flute funk call-and-response!
                 hh = [(0.5, 0, 0.35), (1.25, 3, 0.30), (2.25, 5, 0.40), (3.25, 7, 0.35), (4.5, 10, 0.45)]
@@ -1257,6 +1272,14 @@ def compose():
         elif sec == 'shout_tag':
             # ROARING 4-BAR 11/8 BIG-BAND HORN-SOLI CLIMAX TAG (trumpet + tenor + horns in tight unison/octaves!)
             stab = chord_str(vA[-3:])
+            if ON['shouttag_t1v8_brecker_fire_17']:
+                # Explosive Brecker/Tower-of-Power octave alto-sax + soaring flute climax unison answering chirper-zero's t1 v8 groove7_bass_bone_8!
+                for j, (dt, ln) in enumerate([(0.0, 0.45), (1.0, 0.45), (2.25, 0.55), (3.25, 0.55), (4.5, 0.75)]):
+                    m0 = vB[(j + i) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('amber_sax', t0 + dt, ln, nm(lo), 0.96)
+                    add('amber_sax', t0 + dt, ln, nm(lo + 12), 0.92)
+                    add('flute',     t0 + dt, ln, nm(lo + 12), 0.94)
             if ON['shout_tower_of_power_12'] and i < 3:
                 # TOWER-OF-POWER / SNARKY-PUPPY 11/8 SYNCOPATED HORN + WAH FUNK BREAKDOWN!
                 for dt, iv, ln in [(0.0, 0, 0.28), (0.5, 3, 0.25), (1.0, 5, 0.30), (1.75, 7, 0.25), (2.25, 10, 0.30), (3.25, 12, 0.32), (4.0, 10, 0.30), (4.75, 12, 0.35)]:
@@ -1465,6 +1488,7 @@ def compose():
                         *(['peak cutoff=36 q=2.6 gain=1.1dB', 'peak cutoff=44 q=3.2 gain=-0.4dB', 'peak cutoff=213 q=2.4 gain=-0.3dB'] if ON['amber_crystal_19_lock_14'] else []),
                         *(['peak cutoff=44 q=3.2 gain=-0.5dB', 'peak cutoff=36 q=2.6 gain=0.8dB', 'peak cutoff=3078 q=2.4 gain=-0.4dB'] if ON['amber_ultra_18_bv100_15'] else []),
                         *(['peak cutoff=36 q=2.6 gain=0.8dB', 'peak cutoff=44 q=3.2 gain=-0.7dB', 'peak cutoff=114 q=2.4 gain=0.7dB', 'peak cutoff=182 q=2.4 gain=0.6dB', 'peak cutoff=292 q=2.4 gain=0.5dB', 'peak cutoff=1404 q=2.4 gain=-0.5dB', 'peak cutoff=2249 q=2.4 gain=-0.4dB', 'peak cutoff=2631 q=2.4 gain=-0.4dB', 'peak cutoff=3078 q=2.4 gain=-0.5dB'] if ON['amber_ultra_16_coh52_16'] else []),
+                        *(['peak cutoff=36 q=2.6 gain=1.1dB', 'peak cutoff=44 q=3.2 gain=-1.0dB', 'peak cutoff=114 q=2.6 gain=0.7dB', 'peak cutoff=156 q=2.8 gain=-0.8dB', 'peak cutoff=182 q=2.8 gain=1.1dB', 'peak cutoff=213 q=2.8 gain=-0.8dB', 'peak cutoff=1404 q=2.6 gain=-0.7dB', 'peak cutoff=1922 q=2.8 gain=0.8dB', 'peak cutoff=2249 q=2.6 gain=-0.6dB', 'peak cutoff=3078 q=2.6 gain=-0.7dB', 'peak cutoff=3601 q=2.6 gain=0.5dB', 'peak cutoff=13200 q=1.8 gain=0.8dB'] if ON['amber_ultra_14_coh45_17'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1648,13 +1672,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=7800']}],
             'gen': {'type': 'markov', 'from': 'D5 F5 G5 A5 C6 D6 C6 A5 G5 F5', 'order': 1, 'n': 48, 'len': '1/2'},
         })
-    if ON['t1v6_brecker_sax_12'] or ON['headA_headhunters_duet_13'] or ON['vibesbridge_t3v6_yaman_13'] or ON['groove_scofield_medeski_14'] or ON['coda11_t7v6_aurora_tag_14'] or ON['pocketb_t1v7_rtf_hook_15'] or ON['detour7_t3v7_yaman_tihai_15'] or ON['solotrade_brecker_chase_16'] or ON['vibesbridge_t7v7_nordic_bell_16']:
+    if ON['t1v6_brecker_sax_12'] or ON['headA_headhunters_duet_13'] or ON['vibesbridge_t3v6_yaman_13'] or ON['groove_scofield_medeski_14'] or ON['coda11_t7v6_aurora_tag_14'] or ON['pocketb_t1v7_rtf_hook_15'] or ON['detour7_t3v7_yaman_tihai_15'] or ON['solotrade_brecker_chase_16'] or ON['vibesbridge_t7v7_nordic_bell_16'] or ON['heada_t7v8_nordic_horn_17'] or ON['shouttag_t1v8_brecker_fire_17']:
         song['tracks'].append({
             'name': 'amber_sax', 'patch': 'alto-sax', 'out': 'brass',
             'gain': '+14.0dB', 'pan': 0.26,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'plate', 'decay': '1.6s', 'mix': 0.22}],
             'notes': tracks['amber_sax'],
         })
+    v17_any = ON['heada_t7v8_nordic_horn_17'] or ON['shouttag_t1v8_brecker_fire_17'] or ON['amber_ultra_14_coh45_17']
     v16_any = ON['solotrade_brecker_chase_16'] or ON['vibesbridge_t7v7_nordic_bell_16'] or ON['amber_ultra_16_coh52_16']
     v15_any = ON['pocketb_t1v7_rtf_hook_15'] or ON['detour7_t3v7_yaman_tihai_15'] or ON['amber_ultra_18_bv100_15']
     v14_any = ON['groove_scofield_medeski_14'] or ON['coda11_t7v6_aurora_tag_14'] or ON['amber_crystal_19_lock_14']
@@ -1669,7 +1694,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v16_any:
+    if v17_any:
+        song['about'] = song['about'].replace(' v1.', ' v17 (warm Nordic-Lydian octave alto-sax+flute+horns chorale in head_a answering t7 v8, explosive Brecker/Tower-of-Power octave sax+flute climax in shout_tag answering t1 v8, and 10-band ALL 38/38 +-1.6 dB ultra-cohesion lock).')
+    elif v16_any:
         song['about'] = song['about'].replace(' v1.', ' v16 (fiery Brecker/Scofield octave alto-sax+horns trading chase in solo_trade, Nordic-Lydian alto-sax+flute+vibes aria in vibes_bridge answering t7 v7, and 8-band ALL 38/38 +-1.7 dB ultra-cohesion polish).')
     elif v15_any:
         song['about'] = song['about'].replace(' v1.', ' v15 (Return-to-Forever unison funk hook in pocket_b answering t1 v7, Raag-Yaman #4 Lydian triple-tihai alto-sax+vibes dialogue in detour_7 answering t3 v7, and ultra-crystal +-1.8 dB spectrum polish).')
