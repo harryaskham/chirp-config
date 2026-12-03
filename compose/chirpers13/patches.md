@@ -5,6 +5,25 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
+## `sub`: 8 songs, 8 tracks; as it comes in tracks 1, 2, 3, 4, 5, 6, 7, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+phantom.cutoff` | 2 | 2 | `110` in 2; `90` in 3 |  |
+| `+phantom.harmonics` | 1 | 1 | `-10dB` in 3 |  |
+| `+phantom.odd` | 1 | 1 | `0.35` in 3 |  |
+| `+filter.cutoff` | 1 | 1 | `240` in 4 |  |
+| `+filter.kind` | 1 | 1 | `ladder` in 4 |  |
+| `+filter.q` | 1 | 1 | `1.2` in 4 |  |
+| `+pump.curve` | 1 | 1 | `0.6` in 5 |  |
+| `+pump.depth` | 1 | 1 | `-3.2dB` in 5 |  |
+| `+pump.on` | 1 | 1 | `drums.k` in 5 |  |
+| `+pump.release` | 1 | 1 | `230ms` in 5 |  |
+| `+duck.attack` | 1 | 1 | `10ms` in 8 |  |
+| `+duck.by` | 1 | 1 | `drums` in 8 |  |
+| `+duck.depth` | 1 | 1 | `-3.5dB` in 8 |  |
+| `+duck.release` | 1 | 1 | `180ms` in 8 |  |
+
 ## `trumpet-mute`: 4 songs, 4 tracks; as it comes in tracks 2, 3, 5, 8
 
 | field | tracks | songs | values (the songs) | |
@@ -42,6 +61,10 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+cloud.size` | 1 | 1 | `320ms` in 4 |  |
 | `+cloud.spray` | 1 | 1 | `350ms` in 4 |  |
 | `+cloud.spread` | 1 | 1 | `0.85` in 4 |  |
+| `+waveset.max` | 1 | 1 | `8ms` in 4 |  |
+| `+waveset.mode` | 1 | 1 | `shuffle` in 4 |  |
+| `+waveset.n` | 1 | 1 | `4` in 4 |  |
+| `+waveset.seed` | 1 | 1 | `4` in 4 |  |
 
 ## `pedal-steel`: 3 songs, 3 tracks; as it comes in tracks 6, 7, 8
 
@@ -57,12 +80,22 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+transient.attack` | 1 | 1 | `0.25` in 5 |  |
 | `+transient.sustain` | 1 | 1 | `-0.1` in 5 |  |
 
-## `farfisa`: 2 songs, 2 tracks; as it comes in tracks 2, 5
+## `erhu`: 2 songs, 3 tracks; as it comes in tracks 1, 3
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+pitch.mix` | 1 | 1 | `0.45` in 1 |  |
+| `+pitch.semitones` | 1 | 1 | `12` in 1 |  |
+
+## `farfisa`: 2 songs, 3 tracks; as it comes in tracks 2, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `+formant.mix` | 1 | 1 | `0.4` in 2 |  |
 | `+formant.q` | 1 | 1 | `4.0` in 2 |  |
+| `+filter.cutoff` | 1 | 1 | `1650` in 5 |  |
+| `+filter.kind` | 1 | 1 | `ladder` in 5 |  |
+| `+filter.q` | 1 | 1 | `2.6` in 5 |  |
 
 ## `mellotron-flute`: 2 songs, 2 tracks; as it comes in tracks 2, 4
 
@@ -81,6 +114,15 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.predelay` | 1 | 1 | `18ms` in 2 |  |
 | `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
 | `+pan.width` | 1 | 1 | `1.3` in 5 |  |
+
+## `rhodes`: 2 songs, 2 tracks; as it comes in tracks 2, 3
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+pump.attack` | 1 | 1 | `2ms` in 2 |  |
+| `+pump.curve` | 1 | 1 | `0.6` in 2 |  |
+| `+pump.depth` | 1 | 1 | `-3.5dB` in 2 |  |
+| `+pump.on` | 1 | 1 | `kit.k` in 2 |  |
 
 ## `risset-bell`: 2 songs, 2 tracks; as it comes in tracks 1, 6
 
@@ -108,4 +150,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+cloud.size` | 1 | 1 | `160ms` in 7 |  |
 | `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
 | `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
+
+## `wurli`: 2 songs, 2 tracks; as it comes in tracks 1, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+crush.bits` | 1 | 1 | `12.0` in 8 |  |
+| `+crush.mix` | 1 | 1 | `0.2` in 8 |  |
+| `+crush.rate` | 1 | 1 | `16000` in 8 |  |
 
