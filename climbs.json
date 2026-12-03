@@ -10060,7 +10060,7 @@
     {
       "id": "chirpers13-t4",
       "song": "songs/chirpers13-t4.yaml",
-      "reference": "chirpers — Track 4 (untitled)",
+      "reference": "chirpers — Saffron Rain",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t4 OUT.wav",
@@ -10076,7 +10076,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 4 (untitled)",
+        "title": "Saffron Rain",
         "track": 4,
         "year": 2026
       },
