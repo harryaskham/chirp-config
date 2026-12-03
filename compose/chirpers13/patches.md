@@ -24,6 +24,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+duck.depth` | 1 | 1 | `-3.5dB` in 8 |  |
 | `+duck.release` | 1 | 1 | `180ms` in 8 |  |
 
+## `room-kit`: 4 songs, 4 tracks; as it comes in tracks 4, 5, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `play.humanize.swing_drift` | 1 | 1 | `0.015` in 7 |  |
+
 ## `trumpet-mute`: 4 songs, 4 tracks; as it comes in tracks 2, 3, 5, 8
 
 | field | tracks | songs | values (the songs) | |
