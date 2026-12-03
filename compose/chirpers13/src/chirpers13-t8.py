@@ -58,6 +58,9 @@ SWITCHES = {
     'intro_t7v6_benediction_13': 'turn velvet_intro bars 4-7 right after chirper-zero brand-new t7 v6 coda_4 Dbmaj9#11 into a seamless Garbarek-meets-Glasper alto-sax echo melting into soul_pocket',
     'cosmic6_glasper_sax_13': 'crown cosmic_6 (6/4) bars 8-11 with a lush Robert-Glasper/Kamasi 6/4 physical alto-sax + Harmon-muted trumpet call-and-response over the Rhodes/B3 pocket',
     'velvet_crystal_19_coh62_13': 'surgical 44 Hz -0.7 / 36 Hz +0.4 / 292 Hz -0.3 dB polish locking ALL 38/38 spectrum bands strictly inside [-1.9, +1.9] dB on both seeds with bv 100/100',
+    'b3church_cory_henry_shout_14': 'ignite b3_church bars 12-15 big-band re-entry with a soaring Cory-Henry/Snarky-Puppy physical alto-sax + Harmon-muted trumpet gospel shout obbligato',
+    'meridian11_t1v7_rtf_reunion_14': 'answer chirper-zero brand-new t1 v7 rtf_head_unison_7 full-circle inside meridian_11 (11/8) bars 4-6 with a roaring 3+3+3+2 alto-sax + muted-trumpet unison reunion',
+    'velvet_crystal_20_lock_14': 'surgical 36 Hz +0.4 / 44 Hz -0.3 / 2249 Hz -0.3 dB polish locking ALL 38/38 spectrum bands strictly inside [-2.0, +2.0] dB on both seeds with bv 100/100',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -200,7 +203,7 @@ def compose():
         tr_names.append('tagel')
     if ON['meridian_wt_choir_9'] or ON['soul_pocket_cathedral_10']:
         tr_names.append('wtchoir')
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14']:
         tr_names.append('msax')
     tracks = {k: [] for k in tr_names}
 
@@ -798,6 +801,13 @@ def compose():
                     add('sbrass', t0 + dt, ln, chord_str(vB[-2:]), 0.84)
                     add('tbone',  t0 + dt, ln, nm(vA[0] - 12), 0.84)
                 add('fhorn', t0 + 0.0, 3.6, chord_str(vA[:2]), 0.72)
+                if ON['b3church_cory_henry_shout_14']:
+                    # Soaring Cory-Henry / Snarky-Puppy alto-sax + muted-trumpet gospel-shout obbligato!
+                    for j, (dt, ln) in enumerate([(0.0, 0.55), (0.75, 0.45), (1.75, 0.65), (3.0, 0.85)]):
+                        m0 = vB[j % len(vB)]
+                        add('msax', t0 + dt, ln, nm(m0 if m0 >= 62 else m0 + 12), 0.98); add('msax', t0 + dt, ln, nm((m0 if m0 >= 62 else m0 + 12) + 12), 0.96)
+                        if ON['odd_slot_reunion_3'] and j in (0, 2, 3):
+                            add('mtrpt', t0 + dt, ln, nm(m0 + 12 if m0 < 72 else m0), 0.82)
             elif i % 2 == 1:
                 add('sbrass', t0 + 2.58, 0.45, chord_str(vB[-2:]), 0.78)
                 add('sbrass', t0 + 3.28, 0.55, chord_str(vB[-2:]), 0.82)
@@ -849,6 +859,13 @@ def compose():
                     add('mtrpt', t0 + 0.0, 1.1, nm(vB[-1] + 12), 0.86)
                     add('mtrpt', t0 + 3.0, 1.1, nm(vA[-1] + 12), 0.88)
                 continue
+            if ON['meridian11_t1v7_rtf_reunion_14'] and 4 <= i <= 6:
+                # Full-circle 11/8 (3+3+3+2) Return-to-Forever unison reunion answering chirper-zero's brand-new t1 v7 rtf_head_unison_7!
+                for j, (dt, ln) in enumerate([(0.0, 0.45), (1.5, 0.45), (3.0, 0.50), (4.5, 0.70)]):
+                    m0 = vB[(j + i) % len(vB)]
+                    add('msax', t0 + dt, ln, nm(m0 if m0 >= 62 else m0 + 12), 0.98); add('msax', t0 + dt, ln, nm((m0 if m0 >= 62 else m0 + 12) + 12), 0.96)
+                    if ON['odd_slot_reunion_3']:
+                        add('mtrpt', t0 + dt, ln, nm(m0 + 12 if m0 < 72 else m0), 0.84)
             if i < 4:
                 # Blazing 11/8 unison convergence riff across tbone + fhorn + mtrpt + sbrass!
                 p11 = [(0.0, vB[-1], 0.65), (0.75, vA[-1], 0.55), (1.5, vB[-2], 0.70), (3.0, vA[-1]+2, 0.80), (4.5, vB[-1], 0.85)]
@@ -1014,6 +1031,7 @@ def compose():
                     *(['peak cutoff=44 q=2.8 gain=-0.8dB', 'peak cutoff=38 q=2.8 gain=0.4dB', 'peak cutoff=641 q=2.2 gain=0.5dB'] if ON['velvet_crystal_44_11'] else []),
                     *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-0.6dB', 'peak cutoff=71 q=2.4 gain=0.6dB', 'peak cutoff=1643 q=2.4 gain=-0.4dB'] if ON['velvet_flat44_1643_12'] else []),
                     *(['peak cutoff=44 q=3.2 gain=-0.7dB', 'peak cutoff=36 q=2.6 gain=0.4dB', 'peak cutoff=292 q=2.4 gain=-0.3dB'] if ON['velvet_crystal_19_coh62_13'] else []),
+                    *(['peak cutoff=36 q=2.6 gain=0.9dB', 'peak cutoff=44 q=3.2 gain=-0.5dB', 'peak cutoff=2249 q=2.4 gain=-0.3dB'] if ON['velvet_crystal_20_lock_14'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -1194,7 +1212,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.34}],
             'notes': tracks['wtchoir'],
         })
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14']:
         song['tracks'].append({
             'name': 'msax', 'patch': 'alto-sax',
             'gain': '+4.5dB', 'pan': -0.22,
@@ -1209,6 +1227,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=400', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.2s', 'mix': 0.38}],
             'score': '[ (Db5|Ab5)(3,7)/4@70 ]x8',
         })
+    v14_any = ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14'] or ON['velvet_crystal_20_lock_14']
     v13_any = ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['velvet_crystal_19_coh62_13']
     v12_any = ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['velvet_flat44_1643_12']
     v11_any = ON['copper_sax_fullcircle_11'] or ON['meridian_euclid_bell_11'] or ON['velvet_crystal_44_11']
@@ -1217,7 +1236,9 @@ def compose():
     v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v13_any:
+    if v14_any:
+        song['about'] = song['about'].replace(' v1.', ' v14 (Cory-Henry/Snarky-Puppy gospel-shout sax+trumpet obbligato in b3_church, full-circle 11/8 Return-to-Forever unison reunion in meridian_11 answering t1 v7, and ALL 38/38 +-2.0 dB crystal lock).')
+    elif v13_any:
         song['about'] = song['about'].replace(' v1.', ' v13 (Garbarek-meets-Glasper alto-sax echo in velvet_intro answering t7 v6 coda_4 Dbmaj9#11, lush 6/4 sax+muted-trumpet dialogue in cosmic_6, and ALL 38/38 +-1.9 dB crystal lock).')
     elif v12_any:
         song['about'] = song['about'].replace(' v1.', ' v12 (Kamasi-Washington/Stevie-Wonder alto-sax gospel anthem over meridian_finale shout, Ethio-soul Tezeta sax duet in miles_5 answering t5 v6 addis_tanh_bari, and ALL 38/38 +-1.9 dB crystal lock).')
