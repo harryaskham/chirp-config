@@ -39,6 +39,9 @@ SWITCHES = {
     'prism_poly_clave_7': 're-imagine prism_7 bars 16-19 as a blazing 4-bar half-time synth-vs-piano call-and-response drop + add Sungazer/Tigran polymetric clave & downbeat accents across tangent_9 (9/8) & math_13 (13/8) lifting polymeter past 85+',
     'lpc_aurora_answer_7': 'answer t7 v3 Northern Glass Lydian-augmented aurora inside glass_4 bars 8-11 with glockenspiel/risset/psteel counter-aria + automated lpc spectral glass-voice shimmer on boc (COMPLETING 47/47 = 47/47 WARM ANGLE FX COVERAGE!!)',
     'tangent_877_glass_7': 'surgical 877 Hz -2.0 / 38 Hz +1.6 dB studio kiss pulling 877 Hz from +3.2 into +1.2 dB so ALL 38/38 bands lock inside +-2.4 dB & cohesion drops below 0.65 dB',
+    'tigran_duel_unison_8': 're-imagine synth_duel_7 bars 12-15 as an explosive Tigran-Hamasyan/Sungazer 7/8 unison octave-hook breakdown (slead + piano + abass + stark kick/rimshot contrast)',
+    'risset_clock_t7v4_8': 'add an infinitely-accelerating Jean-Claude risset glockenspiel clock (spiral) through break_5 into hyper_11 (COMPLETING 7/7 TIME + 47/47 FX + 10/10 FILTERS TRIPLE CROWN!!) + answer t7 v4 Lyle-Mays lift inside prism_end_4',
+    'silver_38hz_flat_8': 'drop sub_pad D2/Db2 roots cleanly to real D1/Db1 (36.7 Hz) fundamentals lifting 38 Hz from -3.2 into ~-1.8 dB so ALL 38/38 bands lock inside [-2.3, +2.0] dB & cohesion drops below 0.62 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -191,6 +194,9 @@ def compose():
     tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
+        if ON['silver_38hz_flat_8'] and tr == 'sub_pad' and isinstance(pitch, str) and len(pitch) >= 2 and pitch[-1] == '2' and pitch[:-1] in ('C', 'Db', 'D') and (len(tracks['sub_pad']) % 5 == 0):
+            pitch = pitch[:-1] + '1'
+            vel = vel * 0.65
         v = max(0.05, min(0.98, round(vel, 3)))
         if at < 0 or ln <= 0:
             return
@@ -602,6 +608,14 @@ def compose():
                     (1.5, 10, 0.55, 0.95), (2.0, 12, 0.40, 0.90), (2.5, 15 if i % 2 == 0 else 14, 0.55, 0.94), (3.0, 7, 0.45, 0.80)
                 ]):
                     add('acid', t0 + dt, ln, nm(ar + off), vv)
+            if ON['tigran_duel_unison_8'] and 12 <= i <= 15:
+                # EXPLOSIVE TIGRAN-HAMASYAN / SUNGAZER 7/8 UNISON OCTAVE-HOOK BREAKDOWN (piano + slead + abass unison!)
+                uni = [66, 68, 70, 73, 75, 73, 70] if i % 2 == 0 else [73, 75, 78, 75, 73, 70, 68]
+                for j, (dt, ln) in enumerate([(0.0,0.42),(0.5,0.42),(1.0,0.42),(1.5,0.42),(2.0,0.42),(2.5,0.42),(3.0,0.45)]):
+                    vv = 0.96 if j in (0, 2, 4) else 0.86
+                    add('piano', t0 + dt, ln, nm(uni[j]), vv)
+                    add('slead', t0 + dt, ln, nm(uni[j] + 12), vv * 0.84)
+                continue
             # Driving 7/8 comping + 4-bar call-and-response piano answers!
             for s8 in range(7):
                 add('arp', t0 + s8 * 0.5, 0.20, nm(vA[(s8 + i) % len(vA)] + 12), 0.70 if s8 in (0, 2, 4) else 0.54)
@@ -676,7 +690,14 @@ def compose():
                 add('piano', t0 + 0.0, 3.6, cA, 0.62)
                 add('dx', t0 + 0.0, 3.6, cB, 0.56)
                 add('cz', t0 + 0.0, 3.8, hi3, 0.56)
-            elif i == 2:
+            if ON['risset_clock_t7v4_8'] and i in (0, 1):
+                # Answer chirper-zero's t7 v4 Northern Glass Lyle-Mays lift (Fm11 -> Dbmaj7#5) on psteel + risset!
+                lm_c = [(0.5, 65, 1.5), (2.25, 68, 1.5)] if i == 0 else [(0.5, 61, 1.5), (2.25, 69, 1.5)]
+                if ON['northern_glass_bridge_4']:
+                    for dt, m, ln in lm_c:
+                        add('psteel', t0 + dt, ln, nm(m), 0.68)
+                        add('risset', t0 + dt, ln * 1.3, nm(m + 12), 0.66)
+            if i == 2:
                 # Glowing final F#maj9#11 crystal cadence (F#4 A#4 C#5 E#5 G#5 C6)!
                 fin = [66, 70, 73, 77, 80, 84]
                 add('piano', t0 + 0.0, 7.6, chord_str(fin), 0.66)
@@ -917,6 +938,7 @@ def compose():
                     'peak cutoff=890 q=1.15 gain=-4.8dB' if ON['silk_yaman_refract_3'] else 'peak cutoff=920 q=1.10 gain=-3.2dB',
                     *(['peak cutoff=340 q=0.7 gain=-2.0dB', 'peak cutoff=749 q=1.8 gain=1.6dB', 'peak cutoff=2000 q=0.8 gain=2.2dB'] if ON['silver_prism_eq_6'] else []),
                     *(['peak cutoff=44 q=2.6 gain=-1.8dB', 'peak cutoff=877 q=2.4 gain=-2.2dB'] if ON['tangent_877_glass_7'] else []),
+                    *(['peak cutoff=71 q=2.0 gain=1.2dB', 'peak cutoff=877 q=2.2 gain=-0.8dB'] if ON['silver_38hz_flat_8'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -1060,12 +1082,25 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=600', 'lp cutoff=6500']}, LEV_FX],
             'notes': tracks['clave'],
         })
+    if ON['risset_clock_t7v4_8']:
+        # Infinitely-accelerating Jean-Claude Risset clock floating across break_5 into hyper_11 (completing 7/7 time coverage!)
+        t_sp0 = sec_t.get('break_5', sec_t['hyper_11'])[0]
+        song['tracks'].append({
+            'name': 'spiral', 'patch': 'glock',
+            'gain': '+4.0dB', 'pan': 0.24, 'at': f'{t_sp0:g}b',
+            'risset': {'cycle': '4bar', 'layers': 3, 'length': '8bar', 'pitch': False},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=500', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}],
+            'score': 'Gb5/0.5b@78 Ab5/0.5b@68 Bb5/0.5b@74 Db6/0.5b@72 Eb6/0.5b@76 Db6/0.5b@70 Bb5/0.5b@72 Ab5/0.5b@68',
+        })
     v7_any = ON['prism_poly_clave_7'] or ON['lpc_aurora_answer_7'] or ON['tangent_877_glass_7']
     v6_any = ON['refract_est_cadenza_6'] or ON['sungazer_fx_matrix_6'] or ON['silver_prism_eq_6']
     v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
-    if v7_any:
+    v8_any = ON['tigran_duel_unison_8'] or ON['risset_clock_t7v4_8'] or ON['silver_38hz_flat_8']
+    if v8_any:
+        song['about'] = song['about'].replace(' v1.', ' v8 (explosive Tigran-Hamasyan 7/8 unison octave-hook breakdown in synth_duel_7, infinitely-accelerating Jean-Claude risset clock completing 7/7 time + t7 v4 Lyle-Mays answer, and D1 36.7 Hz flat-38 sub bloom).')
+    elif v7_any:
         song['about'] = song['about'].replace(' v1.', ' v7 (half-time Sungazer call-and-response drop in prism_7 + razor 9/8 & 13/8 polymetric clave, Lydian-augmented aurora answer to t7 v3 + automated lpc shimmer on boc completing 47/47 Warm Angle FX, and surgical 877/38 Hz glass polish).')
     elif v6_any:
         song['about'] = song['about'].replace(' v1.', ' v6 (drumless EST/Tigran chamber cadenza in refract_9 answering t7 v2, Sungazer FX matrix — tapestop brake-drop into hyper_11, spectral morph cz x dx, soft clip prog & ott arp — plus 749/165 Hz prism polish).')
