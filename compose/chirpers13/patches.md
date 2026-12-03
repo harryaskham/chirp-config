@@ -151,10 +151,16 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
 | `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
 
-## `wurli`: 2 songs, 2 tracks; as it comes in tracks 1, 8
+## `wurli`: 2 songs, 3 tracks; as it comes in tracks 1, 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
+| `+radio.high` | 1 | 1 | `2700` in 1 |  |
+| `+radio.low` | 1 | 1 | `420` in 1 |  |
+| `+radio.tune` | 1 | 1 | `0.12` in 1 |  |
+| `+reverb.decay` | 1 | 1 | `2.6s` in 1 |  |
+| `+reverb.mix` | 1 | 1 | `0.28` in 1 |  |
+| `+reverb.predelay` | 1 | 1 | `20ms` in 1 |  |
 | `+crush.bits` | 1 | 1 | `12.0` in 8 |  |
 | `+crush.mix` | 1 | 1 | `0.2` in 8 |  |
 | `+crush.rate` | 1 | 1 | `16000` in 8 |  |
