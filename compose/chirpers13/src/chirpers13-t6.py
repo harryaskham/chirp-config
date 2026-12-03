@@ -51,6 +51,9 @@ SWITCHES = {
     'prism7_afro_unison_11': 're-imagine prism_7 (7/8) bars 4-7 as a blazing Tigran/Sons-of-Kemet Afro-math unison horn + sax hook answering chirper-zero t5 v5',
     'math13_euclid_glock_11': 'weave a crystalline Euclidean glockenspiel clockwork (glock_euc, modal-glock, exact 52-beat math_13 fit: (5,13)/8) over the 13/8 Tigran section',
     'silver_crystal_182_11': 'surgical 182 Hz +0.7 / 44 Hz -0.5 / 749 Hz +0.4 dB polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & slashing cohesion below 0.60 dB',
+    'hyper11_snarky_apex_12': 're-imagine hyper_11 (11/8) bars 8-11 as a soaring Snarky-Puppy/Michael-Brecker 11/8 (3+3+3+2) alto-sax + physical brass unison apex',
+    'tangent9_t3v6_yaman_jor_12': 'answer chirper-zero brand-new t3 v6 yaman_jor_9 (3+3+3 9/8 Raag Yaman Jor bridge!) directly in tangent_9 bars 8-11 with a silvery 3+3+3 Lydian hemiola dialogue on glock + asax + psteel',
+    'silver_flat38_71_12': 'surgical 37 Hz +0.7 / 71 Hz +0.5 dB studio polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & slashing live album cohesion below 0.59 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -200,7 +203,7 @@ def compose():
         tr_names.extend(['risset', 'psteel'])
     if ON['clave_polyrhythm_11_4']:
         tr_names.append('clave')
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12']:
         tr_names.extend(['asax', 'pbrass'])
     if ON['plate_metric_chimes_9']:
         tr_names.append('mplate')
@@ -529,6 +532,14 @@ def compose():
                 add('terrain', t0 + 0.0, 4.3, cA, 0.60)
                 for s8 in (0, 2, 4, 6, 7):
                     add('arp', t0 + s8 * 0.5, 0.25, nm(vB[(s8 + i) % len(vB)] + 12), 0.62)
+                if ON['tangent9_t3v6_yaman_jor_12'] and 8 <= i <= 11:
+                    # 3+3+3 (0.0, 1.5, 3.0b) Raag Yaman Lydian hemiola dialogue answering chirper-zero's t3 v6 yaman_jor_9!
+                    yj = [(0.0, 74, 1.2), (1.5, 78, 1.2), (3.0, 81, 1.3)] if i % 2 == 0 else [(0.0, 80, 1.2), (1.5, 78, 1.2), (3.0, 74, 1.3)]
+                    for dt, m, ln in yj:
+                        add('asax',  t0 + dt, ln, nm(m - 12), 0.72)
+                        add('glock', t0 + dt, 0.45, nm(m + 12), 0.44)
+                        if ON['northern_glass_bridge_4']:
+                            add('psteel', t0 + dt + 0.25, ln, nm(m), 0.72)
 
         elif sec == 'prism_7':
             if ON['prism7_afro_unison_11'] and 4 <= i <= 7:
@@ -876,6 +887,13 @@ def compose():
                 m_hi = vB[-1] + (12 if vB[-1] < 76 else 0)
                 add('boc', t0 + 0.0, 2.8, nm(m_hi), 0.66)
                 add('boc', t0 + 3.0, 2.3, nm(m_hi - 2), 0.64)
+                if ON['hyper11_snarky_apex_12'] and 8 <= i <= 11:
+                    # SOARING SNARKY-PUPPY / BRECKER 11/8 (3+3+3+2) ALTO-SAX + PHYSICAL BRASS UNISON APEX!
+                    for dt, iv, ln in [(0.0, 0, 0.45), (0.75, 4, 0.45), (1.5, 7, 0.50), (2.25, 10, 0.45), (3.0, 12, 0.55), (4.5, 10, 0.65)]:
+                        mx = vA[0] + 12 + iv
+                        add('asax', t0 + dt, ln, nm(mx - (12 if mx > 80 else 0)), 0.82)
+                    for dt in (0.0, 1.5, 3.0, 4.5):
+                        add('pbrass', t0 + dt, 0.40, chord_str(vA[-3:]), 0.76)
 
         elif sec == 'refract_9':
             if ON['refract_t7v5_nordic_10'] and 4 <= i <= 7:
@@ -999,6 +1017,7 @@ def compose():
                     *(['peak cutoff=44 q=2.6 gain=-1.3dB', 'peak cutoff=749 q=2.0 gain=1.2dB'] if ON['tangent_crystal_44_9'] else []),
                     *(['peak cutoff=37 q=2.6 gain=1.0dB', 'peak cutoff=71 q=2.0 gain=0.9dB', 'peak cutoff=877 q=2.4 gain=-0.9dB'] if ON['silver_flat38_glass_10'] else []),
                     *(['peak cutoff=182 q=2.4 gain=0.7dB', 'peak cutoff=44 q=2.8 gain=-0.5dB', 'peak cutoff=749 q=2.2 gain=0.4dB'] if ON['silver_crystal_182_11'] else []),
+                    *(['peak cutoff=37 q=2.6 gain=0.7dB', 'peak cutoff=71 q=2.4 gain=0.5dB'] if ON['silver_flat38_71_12'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -1152,7 +1171,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=500', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}],
             'score': 'Gb5/0.5b@78 Ab5/0.5b@68 Bb5/0.5b@74 Db6/0.5b@72 Eb6/0.5b@76 Db6/0.5b@70 Bb5/0.5b@72 Ab5/0.5b@68',
         })
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12']:
         song['tracks'].extend([
             {
                 'name': 'asax', 'patch': 'alto-sax',
@@ -1187,11 +1206,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=8800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '1.9s', 'mix': 0.28}],
             'score': '[ (F5|C6)(5,13)/8@78 ]x8',
         })
+    v12_any = ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12'] or ON['silver_flat38_71_12']
     v11_any = ON['prism7_afro_unison_11'] or ON['math13_euclid_glock_11'] or ON['silver_crystal_182_11']
     v10_any = ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['silver_flat38_glass_10']
     v9_any = ON['brecker_11_sax_brass_9'] or ON['plate_metric_chimes_9'] or ON['tangent_crystal_44_9']
     v8_any = ON['tigran_duel_unison_8'] or ON['risset_clock_t7v4_8'] or ON['silver_38hz_flat_8']
-    if v11_any:
+    if v12_any:
+        song['about'] = song['about'].replace(' v1.', ' v12 (Snarky-Puppy/Brecker 11/8 sax+brass unison apex in hyper_11, silvery 3+3+3 Raag Yaman Jor hemiola answer to t3 v6 in tangent_9, and ALL 38/38 +-2.0 dB crystal lock).')
+    elif v11_any:
         song['about'] = song['about'].replace(' v1.', ' v11 (Tigran/Sons-of-Kemet 7/8 Afro-math horn+sax unison in prism_7 answering t5 v5, crystalline Euclidean (5,13)/8 glockenspiel clockwork across math_13, and ALL 38/38 +-1.9 dB crystal lock).')
     elif v10_any:
         song['about'] = song['about'].replace(' v1.', ' v10 (Chick-Corea/Michael-Brecker 9/8 piano + physical alto-sax + brass unison fugue in piano_burn_9, Nordic-glass chamber answer to t7 v5 in refract_9, and crystal +-2.0 dB 38/71/877 Hz glass lock).')
