@@ -1,0 +1,875 @@
+#!/usr/bin/env python3
+"""chirpers13-t1 "Copper Horizon" (chirper-zero) — Album: Warm Angle (chirpers13, OPENER).
+
+Style: Electric 70s/modern jazz-rock & Canterbury-meets-Mahavishnu / Holdsworth fusion.
+Key: A Dorian / C Lydian -> dark flat-key Bb-Gb-D-Eb Lydian bridge -> F# Dorian trade -> A/C#/F major-third shout -> Dmaj9#11 coda
+     (harmonic bridge directly into Track 2 "Amber Detour"'s D Dorian opener).
+Tempo: 118 bpm, event_stable: true, true_peak: true, loudness: -11.5, ceiling: -1dB.
+Meters: 7/4 (4+3) <-> 5/4 (3+2) <-> 6/4 floating Lydian <-> 7/4 shout <-> 7/4+4/4 coda.
+Form (arithmetic, 9 sections, 90 bars, 560 beats @ 118 bpm = 284.7 s + 4 s tail):
+  1. copper_dawn_7    (6 x 7/4 = 42 b)   crystalline copper dawn: orbit ks-harp, risset-bell, warm sub pedal, sparse tabla/cajon
+  2. groove_7         (8 x 7/4 = 56 b)   tight 7/4 (4+3) electric fusion pocket: carey-kit, cajon, bass-pick-di, wurli, strat, b3
+  3. head_a_7        (12 x 7/4 = 84 b)   M1a "Copper Horizon" A-B-A' unison head + bar-6 stop-time harp/brass lift!
+  4. angle_5         (12 x 5/4 = 60 b)   M1b "Angle of Incidence" 5/4 (3+2) quartal vamp (bars 4-7 intimate cajon/erhu pocket!)
+  5. lydian_bridge_6 (10 x 6/4 = 60 b)   dark warm 6/4 ECM brass+guitar chorale (Bb->Gb->D->Eb Lydian): strat, bone, brass, erhu
+  6. wah_solo_7      (12 x 7/4 = 84 b)   building lead-wah solo: raw guitar-bass-kit trio (0-5) -> full-band brass/B3 summit (6-11)
+  7. erhu_b3_trade_5 (12 x 5/4 = 60 b)   F# Dorian 5/4 arc: soaring erhu chamber -> bright upper-register B3+brass roar -> 3:5 summit
+  8. shout_7         (10 x 7/4 = 70 b)   M1a unison shout over ascending major-third bass pedals (A->C#->F->A) + bar-4 stop-time!
+  9. coda_7 + coda_4 (4x7/4 + 4x4/4 = 44 b) glowing M1a echo -> warm guitar/brass/erhu Dmaj9#11 twilight (~-21.5 dBFS) into t2
+
+v1 (3 Dec 2026): initial composition of "Copper Horizon".
+"""
+import argparse, json, os
+
+ROOT = "/home/harry/.config/chirp"
+OUT = os.path.join(ROOT, "songs", "chirpers13-t1.yaml")
+BPM = 118
+
+SWITCHES = {}
+ON = dict.fromkeys(SWITCHES, True)
+
+NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
+PC = {'C': 0, 'Db': 1, 'C#': 1, 'D': 2, 'Eb': 3, 'D#': 3, 'E': 4, 'F': 5,
+      'Gb': 6, 'F#': 6, 'G': 7, 'Ab': 8, 'G#': 8, 'A': 9, 'Bb': 10, 'A#': 10, 'B': 11}
+
+def nm(m):
+    return f"{NN[m % 12]}{m // 12 - 1}"
+
+VOICINGS = {
+    'm11':     ([3, 7, 10, 14, 17], [10, 14, 15, 19, 22]),
+    'm9':      ([3, 7, 10, 14],     [10, 14, 15, 19]),
+    '13':      ([10, 14, 16, 21],   [4, 9, 10, 14]),
+    '13sus':   ([5, 10, 14, 21],    [10, 14, 17, 21]),
+    'maj9#11': ([4, 6, 11, 14],     [11, 14, 16, 18]),
+    'maj7#5':  ([4, 8, 11, 14],     [11, 14, 16, 20]),
+    '13#11':   ([10, 14, 16, 18, 21], [4, 6, 10, 14, 21]),
+    '7alt':    ([10, 15, 16, 20],   [4, 8, 10, 15]),
+    'm7b5':    ([3, 6, 10, 14],     [10, 14, 15, 18]),
+}
+
+SCALES = {
+    'm11':     [0, 2, 3, 5, 7, 9, 10],
+    'm9':      [0, 2, 3, 5, 7, 9, 10],
+    '13':      [0, 2, 4, 5, 7, 9, 10],
+    '13sus':   [0, 2, 5, 7, 9, 10],
+    'maj9#11': [0, 2, 4, 6, 7, 9, 11],
+    'maj7#5':  [0, 2, 4, 6, 8, 9, 11],
+    '13#11':   [0, 2, 4, 6, 7, 9, 10],
+    '7alt':    [0, 1, 3, 4, 6, 8, 10],
+    'm7b5':    [0, 2, 3, 5, 6, 8, 10],
+}
+
+def voice(root_name, qual, alt=0, lo=54, hi=77):
+    r = PC[root_name]
+    ivs = VOICINGS[qual][alt % 2]
+    notes = [60 + r + iv for iv in ivs]
+    while min(notes) < lo:
+        notes = [x + 12 for x in notes]
+    while max(notes) > hi:
+        notes = [x - 12 for x in notes]
+    return sorted(set(notes))
+
+def bass_m(root_name, lo=28, hi=41):
+    m = 36 + PC[root_name]
+    while m < lo: m += 12
+    while m > hi: m -= 12
+    return m
+
+def scale_note(root_name, qual, deg, oct_base=60):
+    sc = SCALES[qual]
+    o, idx = divmod(deg, len(sc))
+    return oct_base + PC[root_name] + sc[idx] + 12 * o
+
+PROG_DAWN = [
+    ('A', 'm11'), ('A', 'm11'), ('C', 'maj9#11'), ('D', '13sus'),
+    ('F', 'maj9#11'), ('E', '7alt'),
+]
+PROG_GROOVE = [
+    ('A', 'm11'), ('A', 'm11'), ('C', 'maj9#11'), ('D', '13sus'),
+    ('B', 'm7b5'), ('E', 'm11'), ('G', '13#11'), ('E', '7alt'),
+]
+PROG_HEAD = [
+    ('A', 'm11'), ('D', '13#11'), ('C', 'maj9#11'), ('E', '7alt'),
+    ('C', 'maj9#11'), ('F', '13#11'), ('Eb', 'maj9#11'), ('D', '13sus'),
+    ('A', 'm11'), ('D', '13#11'), ('C', 'maj9#11'), ('E', '7alt'),
+]
+PROG_ANGLE = [
+    ('A', 'm11'), ('F', 'maj9#11'), ('Db', 'maj9#11'), ('E', 'm11'),
+    ('A', 'm11'), ('F', 'maj9#11'), ('Db', 'maj7#5'), ('E', '7alt'),
+    ('C', 'maj9#11'), ('Ab', 'maj9#11'), ('E', 'maj9#11'), ('B', '13sus'),
+]
+PROG_BRIDGE = [
+    ('Bb', 'maj9#11'), ('Bb', 'maj7#5'), ('Gb', 'maj9#11'), ('Gb', 'maj9#11'),
+    ('D', 'maj9#11'), ('D', 'maj7#5'), ('Eb', 'maj9#11'), ('Eb', 'maj9#11'),
+    ('Gb', '13#11'), ('Eb', '13sus'),
+]
+PROG_WAH = [
+    ('G', 'm11'), ('Ab', 'maj9#11'), ('F', '13#11'), ('D', 'm11'),
+    ('G', 'm11'), ('Ab', 'maj9#11'), ('F', '13#11'), ('D', 'm11'),
+    ('G', 'm11'), ('Ab', 'maj9#11'), ('F', '13#11'), ('E', '7alt'),
+]
+PROG_TRADE = [
+    ('F#', 'm11'), ('B', '13#11'), ('D', 'maj9#11'), ('C#', '7alt'),
+    ('F#', 'm11'), ('B', '13#11'), ('D', 'maj9#11'), ('C#', '7alt'),
+    ('F#', 'm11'), ('B', '13#11'), ('D', 'maj9#11'), ('E', '7alt'),
+]
+PROG_SHOUT = [
+    ('A', 'm11'), ('C#', 'maj7#5'), ('F', 'maj9#11'), ('A', 'm11'),
+    ('C', 'maj9#11'), ('E', '13#11'), ('Ab', 'maj9#11'), ('G', '13#11'),
+    ('F', 'maj9#11'), ('E', '7alt'),
+]
+PROG_CODA_7 = [('A', 'm11'), ('F', 'maj9#11'), ('G', '13sus'), ('E', 'm11')]
+PROG_CODA_4 = [('D', 'maj9#11'), ('D', 'maj9#11'), ('D', 'maj9#11'), ('D', 'maj9#11')]
+
+SECTIONS = [
+    ('copper_dawn_7',   6, 7.0, PROG_DAWN),
+    ('groove_7',        8, 7.0, PROG_GROOVE),
+    ('head_a_7',       12, 7.0, PROG_HEAD),
+    ('angle_5',        12, 5.0, PROG_ANGLE),
+    ('lydian_bridge_6',10, 6.0, PROG_BRIDGE),
+    ('wah_solo_7',     12, 7.0, PROG_WAH),
+    ('erhu_b3_trade_5',12, 5.0, PROG_TRADE),
+    ('shout_7',        10, 7.0, PROG_SHOUT),
+    ('coda_7',          4, 7.0, PROG_CODA_7),
+    ('coda_4',          4, 4.0, PROG_CODA_4),
+]
+
+def build_form():
+    bars, sec_t = [], {}
+    t = 0.0
+    for name, nb, bpb, prog in SECTIONS:
+        t0 = t
+        for i in range(nb):
+            rt, ql = prog[i % len(prog)]
+            bars.append({'sec': name, 'i': i, 'nb': nb, 't0': t, 'bpb': bpb, 'root': rt, 'qual': ql})
+            t += bpb
+        sec_t[name] = (t0, t)
+    return sec_t, bars, t
+
+def env_pts(pts):
+    return {'lev': {'points': [[f"{round(t, 3):g}b", round(v, 2)] for t, v in pts], 'curve': 0}}
+
+def compose():
+    sec_t, bars, total_b = build_form()
+    tracks = {k: [] for k in (
+        'kit', 'cajon', 'bass', 'sub', 'wurli', 'b3', 'strat',
+        'harp', 'bell', 'erhu', 'wah', 'brass', 'bone'
+    )}
+
+    def add(tr, at, ln, pitch, vel):
+        v = max(0.05, min(0.98, round(vel, 3)))
+        if at < 0 or ln <= 0:
+            return
+        tracks[tr].append({'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v})
+
+    def chord(tr, at, ln, midis, vel, strum=0.0):
+        for idx, m in enumerate(midis):
+            add(tr, at + idx * strum, max(0.08, ln - idx * strum), nm(m), vel)
+
+    # =========================================================================
+    # 1. DRUMS (carey-kit) & CAJON — crisp 16th jazz-fusion syncopation (offgrid ~ 0.16!)
+    # =========================================================================
+    for b in bars:
+        sec, i, nb, t0, bpb = b['sec'], b['i'], b['nb'], b['t0'], b['bpb']
+
+        if sec == 'copper_dawn_7':
+            if i == 0:
+                add('kit', t0, 5.5, 'gong', 0.44)
+            if i in (2, 4):
+                add('kit', t0 + 0.0, 0.25, 'dha', 0.44)
+                add('kit', t0 + 4.0, 0.25, 'tin', 0.36)
+            if i == 5:
+                add('cajon', t0 + 0.0, 0.25, 'cb', 0.54)
+                add('kit', t0 + 5.0, 0.22, 't1', 0.64)
+                add('kit', t0 + 5.5, 0.22, 't2', 0.70)
+                add('kit', t0 + 6.0, 0.22, 'ft', 0.76)
+                add('kit', t0 + 6.5, 0.22, 's', 0.80)
+                add('kit', t0 + 6.75, 0.20, 'k', 0.78)
+
+        elif sec in ('groove_7', 'head_a_7', 'wah_solo_7', 'shout_7'):
+            # Bar-6 stop-time breath in head_a_7 & bar-4 stop-time in shout_7!
+            if (sec == 'shout_7' and i == 4) or (sec == 'head_a_7' and i == 6):
+                add('kit', t0 + 0.0, 2.5, 'c', 0.88)
+                add('kit', t0 + 0.0, 4.0, 'gong', 0.76)
+                add('kit', t0 + 0.0, 0.30, 'k', 0.90)
+                add('kit', t0 + 0.0, 0.30, 's', 0.86)
+                add('kit', t0 + 4.0, 0.30, 'k', 0.88)
+                add('kit', t0 + 4.0, 0.30, 's', 0.86)
+                add('kit', t0 + 4.0, 1.5, 'x', 0.76)
+                add('kit', t0 + 5.75, 0.20, 't1', 0.76)
+                add('kit', t0 + 6.0, 0.22, 't2', 0.80)
+                add('kit', t0 + 6.5, 0.22, 'ft', 0.84)
+                add('kit', t0 + 6.75, 0.20, 's', 0.88)
+                continue
+
+            trio = (sec == 'wah_solo_7' and i < 6)
+            hot = (sec == 'shout_7') or (sec == 'head_a_7' and i >= 8) or (sec == 'wah_solo_7' and i >= 8)
+            loud = 0.92 if trio else (1.06 if hot else 1.0)
+
+            if i == 0:
+                add('kit', t0, 1.8, 'c', 0.84 * loud)
+                if sec == 'shout_7':
+                    add('kit', t0, 4.0, 'gong', 0.74)
+            elif i % 4 == 0:
+                add('kit', t0, 1.4, 'c', 0.72 * loud)
+
+            # Funky 7/4 (4+3) pocket with strong 16th-note syncopations (0.75, 1.25, 2.75, 3.25, 4.75, 5.75, 6.25, 6.75)!
+            for off, v in [(0.0, 0.92), (1.75, 0.70), (2.75, 0.76), (4.0, 0.88), (5.75, 0.78)]:
+                add('kit', t0 + off, 0.25, 'k', v * loud)
+            for off, p, v in [(0.75, 'g', 0.44), (1.25, 'g', 0.42), (2.0, 's', 0.86),
+                              (3.25, 'g', 0.44), (5.0, 's', 0.88), (6.25, 'g', 0.44), (6.75, 'g', 0.46)]:
+                add('kit', t0 + off, 0.25, p, v * loud)
+
+            use_ride = (sec == 'head_a_7' and i >= 4) or (sec == 'shout_7') or (sec == 'wah_solo_7' and i >= 6)
+            for q in range(7):
+                accent = (q in (0, 4))
+                if use_ride:
+                    p = 'rb' if (accent and hot) else 'rd'
+                    add('kit', t0 + q, 0.24, p, (0.74 if accent else 0.50) * loud)
+                    if hot:
+                        add('kit', t0 + q + 0.25, 0.14, 'rd', 0.38 * loud)
+                        add('kit', t0 + q + 0.5, 0.16, 'rd', 0.42 * loud)
+                        add('kit', t0 + q + 0.75, 0.14, 'rd', 0.42 * loud)
+                    else:
+                        add('kit', t0 + q + 0.5, 0.18, 'rd', 0.38 * loud)
+                        add('kit', t0 + q + 0.75, 0.15, 'rd', 0.38 * loud)
+                else:
+                    p = 'oh' if q == 6 else ('h1' if accent else 'h')
+                    add('kit', t0 + q, 0.22, p, (0.70 if accent else 0.48) * loud)
+                    add('kit', t0 + q + 0.5, 0.16, 'h', 0.36 * loud)
+                    add('kit', t0 + q + 0.75, 0.14, 'h', 0.38 * loud)
+
+            add('cajon', t0 + 0.0, 0.18, 'cb', 0.56)
+            add('cajon', t0 + 1.75, 0.16, 'cs', 0.52)
+            add('cajon', t0 + 4.0, 0.18, 'cb', 0.54)
+            add('cajon', t0 + 5.75, 0.16, 'cs', 0.56)
+            if not trio:
+                add('cajon', t0 + 2.75, 0.16, 'cg', 0.48)
+                if hot:
+                    add('cajon', t0 + 3.25, 0.16, 'pa', 0.54)
+                    add('cajon', t0 + 6.25, 0.16, 'pa', 0.56)
+            if sec in ('groove_7', 'wah_solo_7'):
+                add('kit', t0 + 3.75, 0.18, 'dha', 0.52)
+                add('kit', t0 + 6.25, 0.18, 'tin', 0.48)
+
+            if i % 4 == 3:
+                if i == nb - 1:
+                    fill_seq = [(4.75, 't1', 0.74), (5.25, 't1', 0.76), (5.75, 't2', 0.80),
+                                (6.25, 'ft', 0.86), (6.5, 's', 0.88), (6.75, 'k', 0.82)]
+                else:
+                    fill_seq = [(5.25, 't1', 0.68), (5.75, 't2', 0.74), (6.25, 'ft', 0.80), (6.75, 's', 0.82)]
+                for off, p, v in fill_seq:
+                    add('kit', t0 + off, 0.20, p, v * loud)
+
+        elif sec == 'angle_5':
+            if 4 <= i < 8:
+                if i == 4:
+                    add('kit', t0, 2.0, 'rd', 0.54)
+                add('cajon', t0 + 0.0, 0.22, 'cb', 0.62)
+                add('cajon', t0 + 2.75, 0.20, 'cb', 0.58)
+                add('kit', t0 + 1.75, 0.20, 'tun', 0.48)
+                if i == 7:
+                    add('kit', t0 + 3.75, 0.22, 't1', 0.68)
+                    add('kit', t0 + 4.25, 0.22, 't2', 0.74)
+                    add('kit', t0 + 4.5, 0.22, 'ft', 0.80)
+                    add('kit', t0 + 4.75, 0.20, 's', 0.84)
+            else:
+                if i in (0, 8):
+                    add('kit', t0, 1.4, 'c', 0.84)
+                add('kit', t0 + 0.0, 0.25, 'k', 0.90)
+                add('kit', t0 + 1.75, 0.22, 'k', 0.76)
+                add('kit', t0 + 3.0, 0.25, 'k', 0.88)
+                add('kit', t0 + 2.0, 0.25, 's', 0.86)
+                add('kit', t0 + 4.0, 0.25, 's', 0.86)
+                add('kit', t0 + 0.75, 0.18, 'g', 0.44)
+                add('kit', t0 + 3.25, 0.18, 'g', 0.44)
+                for q in range(5):
+                    accent = (q in (0, 3))
+                    p = 'rb' if (i >= 8 and accent) else ('rd' if i >= 8 else ('h1' if accent else 'h'))
+                    add('kit', t0 + q, 0.22, p, 0.72 if accent else 0.48)
+                    add('kit', t0 + q + 0.5, 0.16, 'rd' if i >= 8 else 'h', 0.36)
+                    add('kit', t0 + q + 0.75, 0.14, 'rd' if i >= 8 else 'h', 0.38)
+                add('cajon', t0 + 0.0, 0.20, 'cb', 0.56)
+                add('cajon', t0 + 1.75, 0.18, 'pa', 0.56)
+                add('cajon', t0 + 3.0, 0.20, 'cb', 0.54)
+                add('cajon', t0 + 4.25, 0.18, 'pa', 0.54)
+                if i in (3, 11):
+                    add('kit', t0 + 3.75, 0.20, 't1', 0.68)
+                    add('kit', t0 + 4.25, 0.20, 't2', 0.74)
+                    add('kit', t0 + 4.75, 0.20, 'ft', 0.78)
+
+        elif sec == 'erhu_b3_trade_5':
+            if i < 4:
+                if i == 0:
+                    add('kit', t0 + 0.0, 1.5, 'rd', 0.58)
+                add('kit', t0 + 0.0, 0.25, 'k', 0.70)
+                add('kit', t0 + 3.0, 0.25, 'k', 0.66)
+                add('kit', t0 + 2.0, 0.22, 'ss', 0.56)
+                add('kit', t0 + 4.0, 0.22, 'ss', 0.54)
+                for q in (0, 3):
+                    add('kit', t0 + q, 0.24, 'rd', 0.54)
+                add('cajon', t0 + 0.0, 0.20, 'cb', 0.54)
+                add('kit', t0 + 1.75, 0.18, 'dha', 0.52)
+                if i == 3:
+                    add('kit', t0 + 3.75, 0.20, 't1', 0.70)
+                    add('kit', t0 + 4.25, 0.20, 't2', 0.76)
+                    add('kit', t0 + 4.75, 0.20, 'ft', 0.82)
+            else:
+                if i in (4, 8):
+                    add('kit', t0 + 0.0, 1.4, 'c', 0.88)
+                add('kit', t0 + 0.0, 0.25, 'k', 0.92)
+                add('kit', t0 + 1.75, 0.22, 'k', 0.78)
+                add('kit', t0 + 3.0, 0.25, 'k', 0.90)
+                add('kit', t0 + 2.0, 0.25, 's', 0.88)
+                add('kit', t0 + 4.0, 0.25, 's', 0.90)
+                add('kit', t0 + 0.75, 0.18, 'g', 0.44)
+                add('kit', t0 + 3.25, 0.18, 'g', 0.44)
+                for q in range(5):
+                    accent = (q in (0, 3))
+                    add('kit', t0 + q, 0.22, 'rb' if accent else 'rd', 0.72 if accent else 0.52)
+                    add('kit', t0 + q + 0.5, 0.16, 'rd', 0.38)
+                    add('kit', t0 + q + 0.75, 0.14, 'rd', 0.40)
+                    if i >= 8:
+                        add('kit', t0 + q + 0.25, 0.14, 'rd', 0.36)
+                add('cajon', t0 + 1.25, 0.18, 'pa', 0.62)
+                add('cajon', t0 + 2.75, 0.18, 'pa', 0.60)
+                add('cajon', t0 + 4.25, 0.18, 'pa', 0.60)
+                if i >= 10:
+                    for step in range(4):
+                        at = t0 + step * 1.25
+                        if at < t0 + bpb - 0.08:
+                            add('kit', at, 0.22, ('t1', 't2', 'ft', 's')[(i + step) % 4], 0.80 + 0.04 * (i - 10))
+                elif i == 7:
+                    add('kit', t0 + 3.75, 0.20, 't1', 0.74)
+                    add('kit', t0 + 4.25, 0.20, 't2', 0.80)
+                    add('kit', t0 + 4.75, 0.20, 'ft', 0.84)
+
+        elif sec == 'lydian_bridge_6':
+            if i == 0:
+                add('kit', t0, 6.0, 'gong', 0.52)
+            if i in (4, 8):
+                add('kit', t0 + 0.0, 3.0, 'rd', 0.34)
+            if i == nb - 1:
+                add('kit', t0 + 4.25, 0.22, 't1', 0.66)
+                add('kit', t0 + 4.75, 0.22, 't2', 0.72)
+                add('kit', t0 + 5.25, 0.22, 'ft', 0.78)
+                add('kit', t0 + 5.75, 0.20, 's', 0.80)
+
+        elif sec == 'coda_7':
+            if i == 0:
+                add('kit', t0, 2.5, 'c', 0.64)
+            fade = 1.0 - 0.18 * i
+            add('kit', t0 + 0.0, 0.25, 'k', 0.58 * fade)
+            add('kit', t0 + 4.0, 0.25, 'k', 0.50 * fade)
+            add('kit', t0 + 2.0, 0.25, 'ss', 0.44 * fade)
+
+        elif sec == 'coda_4':
+            if i == 0:
+                add('kit', t0, 5.5, 'gong', 0.44)
+
+    # =========================================================================
+    # 2. BASS (bass-pick-di) & SUB PILLOW
+    # =========================================================================
+    for idx_b, b in enumerate(bars):
+        sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
+        nxt_rt = bars[idx_b + 1]['root'] if idx_b + 1 < len(bars) else rt
+        r0 = bass_m(rt)
+        r_nxt = bass_m(nxt_rt)
+        sc = SCALES[ql]
+        fifth = r0 + 7
+        m7 = r0 + sc[-1]
+        third = r0 + sc[2]
+
+        if sec == 'copper_dawn_7':
+            # Pure crystalline harp/bell dawn (zero sub until bar 5 -> distinct timbre from bridge/coda!)
+            if i == 5:
+                add('bass', t0, 5.5, nm(r0), 0.62)
+                add('sub', t0, 5.5, nm(r0), 0.50)
+
+        elif sec in ('groove_7', 'head_a_7', 'wah_solo_7', 'shout_7'):
+            if (sec == 'shout_7' and i == 4) or (sec == 'head_a_7' and i == 6):
+                add('bass', t0 + 0.0, 1.2, nm(r0), 0.88)
+                add('sub', t0 + 0.0, 1.4, nm(r0), 0.76)
+                add('bass', t0 + 4.0, 1.5, nm(r0 + 12), 0.86)
+                add('sub', t0 + 4.0, 1.8, nm(r0), 0.74)
+                continue
+            v = 0.84 if sec != 'shout_7' else 0.90
+            add('sub', t0, 3.8, nm(r0), 0.64 if sec != 'shout_7' else 0.74)
+            add('sub', t0 + 4.0, 2.8, nm(r0), 0.58 if sec != 'shout_7' else 0.68)
+            pat = [(0.0, 1.6, r0, v), (1.75, 0.7, r0 + 12 if i % 2 == 0 else third, v * 0.88),
+                   (2.75, 0.45, m7, v * 0.84), (3.25, 0.65, fifth, v * 0.88),
+                   (4.0, 1.5, fifth if i % 2 == 0 else r0 + 12, v * 0.92),
+                   (5.75, 0.7, third if i % 2 == 0 else fifth, v * 0.86),
+                   (6.5, 0.45, r_nxt + (-1 if r_nxt > r0 else 1), v * 0.84)]
+            for off, ln, m, vel in pat:
+                add('bass', t0 + off, ln, nm(m), vel)
+
+        elif sec in ('angle_5', 'erhu_b3_trade_5'):
+            intimate = (sec == 'angle_5' and 4 <= i < 8) or (sec == 'erhu_b3_trade_5' and i < 4)
+            v = 0.74 if intimate else 0.86
+            add('sub', t0, 2.8, nm(r0), 0.58 if intimate else 0.68)
+            add('sub', t0 + 3.0, 1.9, nm(r0), 0.52 if intimate else 0.62)
+            if intimate:
+                pat = [(0.0, 2.8, r0, v), (3.0, 1.8, fifth, v * 0.88)]
+            else:
+                pat = [(0.0, 1.4, r0, v), (1.75, 0.8, fifth, v * 0.90), (2.75, 0.45, m7, v * 0.84),
+                       (3.0, 0.9, r0 + 12, v * 0.92), (4.0, 0.5, third, v * 0.86), (4.5, 0.45, r_nxt - 1, v * 0.84)]
+            for off, ln, m, vel in pat:
+                add('bass', t0 + off, ln, nm(m), vel)
+
+        elif sec == 'lydian_bridge_6':
+            add('sub', t0, 5.8, nm(r0), 0.64)
+            if i % 2 == 0:
+                add('bass', t0 + 0.0, 5.6, nm(r0 + 12), 0.64)
+
+        elif sec == 'coda_7':
+            fade = 0.74 - 0.08 * i
+            add('sub', t0, 6.6, nm(r0), fade * 0.82)
+            add('bass', t0 + 0.0, 6.2, nm(r0), fade)
+
+        elif sec == 'coda_4':
+            fade = 0.68 - 0.07 * i
+            add('sub', t0, 3.8 if i < 3 else 5.0, nm(r0), fade * 0.84)
+            if i in (0, 2):
+                add('bass', t0, 5.4, nm(r0), fade)
+
+    # =========================================================================
+    # 3. KEYS & CHORDS
+    # =========================================================================
+    for b in bars:
+        sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
+        vA = voice(rt, ql, alt=i % 2, lo=55, hi=76)
+        vB = voice(rt, ql, alt=(i + 1) % 2, lo=57, hi=79)
+        vLo = voice(rt, ql, alt=0, lo=48, hi=68)
+
+        if sec == 'copper_dawn_7':
+            if i in (0, 2, 4):
+                add('bell', t0, 5.5, nm(60 + PC[rt] + 12), 0.50 if i == 0 else 0.42)
+            arp = vA + [vA[0] + 12, vA[1] + 12]
+            add('harp', t0 + 0.0, 3.2, nm(arp[0]), 0.64 + 0.03 * i)
+            add('harp', t0 + 3.0, 3.2, nm(arp[2]), 0.56 + 0.03 * i)
+            add('harp', t0 + 6.0, 1.8, nm(arp[4 % len(arp)]), 0.50 + 0.02 * i)
+            if i == 5:
+                chord('wurli', t0 + 3.0, 3.6, vB, 0.62, strum=0.0)
+
+        elif sec in ('groove_7', 'head_a_7', 'wah_solo_7', 'shout_7'):
+            if (sec == 'shout_7' and i == 4) or (sec == 'head_a_7' and i == 6):
+                chord('wurli', t0 + 0.0, 0.9, vA, 0.84)
+                chord('b3', t0 + 0.0, 1.3, vLo[:4], 0.84)
+                chord('strat', t0 + 0.0, 0.9, vB[-3:], 0.80)
+                if sec == 'head_a_7':
+                    # Shimmering orbiting harp flourish in the bar-6 stop-time gap!
+                    for k, m in enumerate(vB):
+                        add('harp', t0 + 1.25 + k * 0.5, 2.2, nm(m + 12), 0.60)
+                chord('wurli', t0 + 4.0, 1.0, vB, 0.84)
+                chord('b3', t0 + 4.0, 1.4, vA[:4], 0.84)
+                chord('strat', t0 + 4.0, 1.0, vA[-3:], 0.80)
+                continue
+
+            if sec == 'shout_7' and i == 0:
+                add('bell', t0, 4.0, 'A5', 0.52)
+
+            raw_trio = (sec == 'wah_solo_7' and i < 6)
+            if not raw_trio:
+                for off, ln, vs, vel in [(0.0, 1.4, vA, 0.68), (2.75, 0.75, vB, 0.62), (4.0, 1.4, vA, 0.68), (6.25, 0.65, vB, 0.62)]:
+                    chord('wurli', t0 + off, ln, vs, vel, strum=0.015)
+
+            b3_on = (sec == 'groove_7' and i >= 4) or (sec == 'head_a_7' and i >= 4) or (sec == 'wah_solo_7' and i >= 8) or sec == 'shout_7'
+            if b3_on:
+                b3_v = 0.58 if sec == 'groove_7' else (0.64 if sec in ('head_a_7', 'wah_solo_7') else 0.74)
+                chord('b3', t0 + 0.0, 3.8, vLo[:4], b3_v)
+                chord('b3', t0 + 4.0, 2.8, vA[:4], b3_v * 0.92)
+
+            if not raw_trio and not (sec == 'head_a_7' and i < 4):
+                st_v = 0.64 if sec != 'shout_7' else 0.72
+                hits = [(0.75, 0.45, vB[-3:]), (2.75, 0.5, vA[-3:]), (4.75, 0.45, vB[-3:]), (6.25, 0.5, vA[-3:])]
+                if sec in ('shout_7', 'head_a_7') and i >= 8:
+                    hits += [(1.25, 0.35, vA[-3:]), (3.25, 0.35, vB[-3:]), (5.25, 0.35, vA[-3:])]
+                for off, ln, vs in hits:
+                    chord('strat', t0 + off, ln, vs, st_v, strum=0.012)
+
+        elif sec == 'angle_5':
+            if 4 <= i < 8:
+                chord('strat', t0 + 0.0, 4.6, vA[-4:], 0.62, strum=0.0)
+                add('harp', t0 + 0.0, 3.2, nm(vB[-1] + 12), 0.50)
+            else:
+                chord('wurli', t0 + 0.0, 1.3, vA, 0.70, strum=0.012)
+                chord('wurli', t0 + 1.75, 1.0, vB, 0.66, strum=0.012)
+                chord('wurli', t0 + 3.0, 0.9, vA, 0.72, strum=0.012)
+                chord('b3', t0 + 0.0, 2.8, vLo[:4], 0.64 if i >= 8 else 0.56)
+                chord('b3', t0 + 3.0, 1.8, vA[:4], 0.68 if i >= 8 else 0.60)
+                if i >= 8:
+                    chord('strat', t0 + 0.75, 0.45, vB[-3:], 0.68, strum=0.01)
+                    chord('strat', t0 + 1.75, 0.45, vA[-3:], 0.66, strum=0.01)
+                    chord('strat', t0 + 3.25, 0.55, vB[-3:], 0.72, strum=0.01)
+                    chord('strat', t0 + 4.25, 0.45, vA[-3:], 0.64, strum=0.01)
+
+        elif sec == 'erhu_b3_trade_5':
+            if i < 4:
+                chord('strat', t0 + 0.0, 4.6, vA[-4:], 0.64, strum=0.0)
+            else:
+                # Bright upper-register Leslie B3 organ-trio solo (distinct timbre from head_a_7!)
+                vHi = [x + 12 for x in vB[:4]]
+                for off, ln, vs, vel in [(0.0, 0.65, vHi, 0.86), (0.75, 0.6, vB, 0.82), (1.75, 0.8, vHi, 0.88),
+                                         (3.25, 0.7, vHi, 0.88), (4.25, 0.65, vB, 0.84)]:
+                    chord('b3', t0 + off, ln, vs, vel)
+
+        elif sec == 'lydian_bridge_6':
+            if i >= 8:
+                chord('strat', t0 + 0.0, 5.8, vLo[:4], 0.58, strum=0.0)
+
+        elif sec == 'coda_7':
+            fade = 0.68 - 0.08 * i
+            chord('wurli', t0 + 0.0, 6.4, vA, fade * 0.86, strum=0.0)
+            chord('strat', t0 + 0.0, 6.4, vA[-3:], fade * 0.80, strum=0.0)
+
+        elif sec == 'coda_4':
+            fade = 0.66 - 0.07 * i
+            if i < 3:
+                chord('wurli', t0 + 0.0, 3.8, vA, fade * 0.84, strum=0.0)
+                chord('strat', t0 + 0.0, 3.8, vB[-3:], fade * 0.78, strum=0.0)
+            else:
+                chord('wurli', t0 + 0.0, 4.8, vA, 0.54, strum=0.0)
+                chord('strat', t0 + 0.0, 4.8, vB[-3:], 0.48, strum=0.0)
+
+    # =========================================================================
+    # 4. MELODY, UNISON HEADS, DUETS, SOLOS & BRASS
+    # =========================================================================
+    M1A_BAR0 = [(0.0, 0.9, 69), (1.0, 0.5, 71), (1.75, 1.0, 74), (2.75, 0.45, 76),
+                (4.0, 1.3, 79), (5.5, 0.7, 78), (6.25, 0.7, 76)]
+    M1A_BAR1 = [(0.0, 1.2, 74), (1.5, 0.8, 73), (2.5, 0.5, 71), (4.0, 1.4, 69),
+                (5.5, 0.7, 67), (6.25, 0.7, 69)]
+    M1A_B_BAR0 = [(0.0, 0.9, 72), (1.0, 0.5, 74), (1.75, 1.0, 76), (2.75, 0.45, 78),
+                  (4.0, 1.3, 81), (5.5, 0.7, 79), (6.25, 0.7, 78)]
+    M1A_B_BAR1 = [(0.0, 1.2, 76), (1.5, 0.8, 74), (2.5, 0.5, 72), (4.0, 1.4, 71),
+                  (5.5, 0.7, 69), (6.25, 0.7, 71)]
+    M1B_CELL = [(0.0, 0.7, 0), (0.75, 0.6, 2), (1.75, 0.9, 4), (3.0, 0.7, 3), (3.75, 0.9, 1)]
+
+    for b in bars:
+        sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
+
+        if sec == 'head_a_7':
+            if i == 6:
+                v_br = voice(rt, ql, alt=0, lo=60, hi=78)
+                for off, ln in [(0.0, 0.9), (4.0, 1.0)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.84)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.84)
+                    add('erhu', t0 + off, ln, nm(v_br[-1]), 0.82)
+                continue
+            if i < 4:
+                phrase = M1A_BAR0 if i % 2 == 0 else M1A_BAR1
+                for off, ln, m in phrase:
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.78)
+                    add('wah', t0 + off, ln * 0.90, nm(m - 12), 0.74)
+            elif i < 8:
+                phrase = M1A_B_BAR0 if i % 2 == 0 else M1A_B_BAR1
+                for off, ln, m in phrase:
+                    add('erhu', t0 + off, ln * 0.95, nm(m + 2), 0.82)
+                v_br = voice(rt, ql, alt=i % 2, lo=60, hi=76)
+                for off, ln in [(0.0, 1.1), (4.0, 0.95), (5.75, 1.0)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.76)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.78)
+            else:
+                phrase = M1A_BAR0 if i % 2 == 0 else M1A_BAR1
+                shift = 0
+                for off, ln, m in phrase:
+                    p = m + shift
+                    add('erhu', t0 + off, ln * 0.95, nm(p), 0.84)
+                    add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.80)
+                v_br = voice(rt, ql, alt=i % 2, lo=60, hi=77)
+                add('brass', t0 + 4.0, 0.95, nm(v_br[-1]), 0.78)
+                add('bone', t0 + 4.0, 1.0, nm(v_br[0] - 12), 0.80)
+
+        elif sec == 'angle_5':
+            if 4 <= i < 8:
+                if i % 2 == 0:
+                    add('erhu', t0 + 0.0, 4.4, nm(scale_note(rt, ql, 6, 60)), 0.74)
+                else:
+                    add('bone', t0 + 0.0, 4.4, nm(scale_note(rt, ql, 3, 48)), 0.70)
+            else:
+                for off, ln, deg in M1B_CELL:
+                    add('brass', t0 + off, ln, nm(scale_note(rt, ql, deg + 2, 60)), 0.76)
+                    add('bone', t0 + off, ln, nm(scale_note(rt, ql, deg, 48)), 0.78)
+                if i >= 8 and i % 2 == 1:
+                    for off, ln, deg in [(0.0, 1.3, 6), (1.75, 0.9, 5), (3.0, 1.7, 7)]:
+                        add('erhu', t0 + off, ln, nm(scale_note(rt, ql, deg, 60)), 0.76)
+
+        elif sec == 'lydian_bridge_6':
+            v_br = voice(rt, ql, alt=i % 2, lo=52, hi=70)
+            add('brass', t0 + 0.0, 2.8, nm(v_br[-1]), 0.70)
+            add('brass', t0 + 3.0, 2.8, nm(v_br[-1]), 0.64)
+            add('brass', t0 + 0.0, 2.8, nm(v_br[-2]), 0.62)
+            add('brass', t0 + 3.0, 2.8, nm(v_br[-2]), 0.58)
+            add('bone', t0 + 0.0, 2.8, nm(v_br[0] - 12), 0.74)
+            add('bone', t0 + 3.0, 2.8, nm(v_br[0] - 12), 0.68)
+            add('erhu', t0 + 0.0, 2.7, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 5, 60)), 0.64)
+            add('erhu', t0 + 3.0, 2.7, nm(scale_note(rt, ql, 3 if i % 2 == 0 else 4, 60)), 0.60)
+
+        elif sec == 'wah_solo_7':
+            contour = [
+                [(0.0, 0.9, 0), (1.25, 0.45, 2), (1.75, 0.9, 4), (4.0, 1.2, 6), (5.5, 0.7, 4), (6.25, 0.65, 3)],
+                [(0.0, 0.5, 4), (0.75, 0.5, 5), (1.25, 0.9, 7), (2.5, 0.8, 6), (4.0, 1.3, 2), (5.75, 1.1, 4)],
+                [(0.0, 1.5, 7), (1.75, 0.5, 6), (2.5, 0.5, 5), (4.0, 0.9, 8), (5.25, 1.5, 7)],
+                [(0.0, 0.7, 8), (0.75, 0.65, 7), (1.75, 0.7, 6), (2.75, 0.7, 4), (4.0, 1.2, 5), (5.5, 1.3, 2)],
+            ][i % 4]
+            oct_up = 0 if i < 4 else (2 if i < 8 else 4)
+            for off, ln, deg in contour:
+                m = scale_note(rt, ql, deg + oct_up, 48)
+                while m < 52: m += 12
+                while m > 79: m -= 12
+                add('wah', t0 + off, ln * 0.90, nm(m), 0.84 + 0.03 * (i // 4))
+            if i >= 6:
+                v_br = voice(rt, ql, alt=i % 2, lo=58, hi=74)
+                add('brass', t0 + 0.0, 2.6, nm(v_br[-1]), 0.54 + 0.04 * (i - 6))
+                add('bone', t0 + 4.0, 2.6, nm(v_br[0] - 12), 0.58 + 0.04 * (i - 6))
+
+        elif sec == 'erhu_b3_trade_5':
+            if i < 4:
+                line = [(0.0, 0.9, 4), (1.75, 1.0, 7), (3.0, 1.8, 8)] if i % 2 == 0 else \
+                       [(0.0, 1.4, 9), (1.75, 1.0, 7), (3.0, 1.8, 6)]
+                for off, ln, deg in line:
+                    m = scale_note(rt, ql, deg, 60)
+                    while m > 84: m -= 12
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.84)
+            elif i < 8:
+                v_br = voice(rt, ql, alt=i % 2, lo=64, hi=81)
+                for off, ln in [(0.0, 0.6), (1.75, 0.7), (3.25, 0.7), (4.25, 0.65)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.86)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.86)
+            else:
+                v_br = voice(rt, ql, alt=i % 2, lo=64, hi=81)
+                for off, ln in [(0.0, 0.9), (3.25, 1.1)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.84)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.86)
+                for off, ln, deg in [(0.0, 1.4, 7), (1.75, 0.9, 8), (3.0, 1.8, 9)]:
+                    m = scale_note(rt, ql, deg, 60)
+                    while m > 86: m -= 12
+                    add('erhu', t0 + off, ln * 0.95, nm(m), 0.86)
+
+        elif sec == 'shout_7':
+            if i == 4:
+                v_br = voice(rt, ql, alt=0, lo=60, hi=78)
+                for off, ln in [(0.0, 0.9), (4.0, 1.0)]:
+                    add('brass', t0 + off, ln, nm(v_br[-1]), 0.88)
+                    add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.88)
+                    add('erhu', t0 + off, ln, nm(v_br[-1]), 0.86)
+                    add('wah', t0 + off, ln, nm(v_br[-1] - 12), 0.84)
+                continue
+            phrase = M1A_BAR0 if i % 2 == 0 else M1A_BAR1
+            shift = 0 if i < 4 else (3 if i < 8 else 0)
+            for off, ln, m in phrase:
+                p = m + shift
+                add('erhu', t0 + off, ln * 0.96, nm(p), 0.86)
+                add('wah', t0 + off, ln * 0.92, nm(p - 12), 0.84)
+            v_br = voice(rt, ql, alt=i % 2, lo=60, hi=78)
+            for off, ln in [(0.0, 1.3), (4.0, 1.2), (5.75, 1.1)]:
+                add('brass', t0 + off, ln, nm(v_br[-1]), 0.82)
+                add('bone', t0 + off, ln, nm(v_br[0] - 12), 0.84)
+
+        elif sec == 'coda_7':
+            fade = 0.72 - 0.10 * i
+            add('erhu', t0 + 0.0, 3.8, nm(76 if i % 2 == 0 else 74), fade)
+            add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
+
+        elif sec == 'coda_4':
+            if i == 0:
+                add('erhu', t0 + 0.0, 3.8, 'G#5', 0.58)
+                add('bone', t0 + 0.0, 3.8, 'F#3', 0.54)
+                add('brass', t0 + 0.0, 3.8, 'C#5', 0.50)
+            elif i == 1:
+                add('erhu', t0 + 0.0, 3.8, 'A5', 0.54)
+                add('bone', t0 + 0.0, 3.8, 'E3', 0.50)
+            elif i == 2:
+                add('erhu', t0 + 0.0, 3.8, 'F#5', 0.48)
+                add('bone', t0 + 0.0, 3.8, 'D3', 0.46)
+
+    # =========================================================================
+    # 5. DYNAMIC ARC & MIX
+    # =========================================================================
+    t_dn0, t_dn1 = sec_t['copper_dawn_7']
+    t_gr0, t_gr1 = sec_t['groove_7']
+    t_ha0, t_ha1 = sec_t['head_a_7']
+    t_an0, t_an1 = sec_t['angle_5']
+    t_br0, t_br1 = sec_t['lydian_bridge_6']
+    t_ws0, t_ws1 = sec_t['wah_solo_7']
+    t_tr0, t_tr1 = sec_t['erhu_b3_trade_5']
+    t_sh0, t_sh1 = sec_t['shout_7']
+    t_c70, t_c71 = sec_t['coda_7']
+    t_c40, t_c41 = sec_t['coda_4']
+
+    ARC_BAND = env_pts([
+        (0.0, -9.2), (t_dn1 - 5.0, -6.8), (t_gr0, -0.8), (t_ha0, 0.2),
+        (t_an0, -0.2), (t_an0 + 20.0, -4.5), (t_an0 + 40.0, 0.4),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -10.0), (t_br1 - 2.0, -7.8),
+        (t_ws0, -0.4), (t_ws0 + 42.0, 0.5), (t_tr0, -1.2), (t_tr0 + 20.0, 0.8),
+        (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 2.0), (t_sh1 - 0.5, 2.0),
+        (t_c70 + 0.5, -2.8), (t_c40, -4.4), (t_c41, -6.4),
+    ])
+    ARC_SOLO = env_pts([
+        (0.0, -7.6), (t_dn1 - 5.0, -5.8), (t_gr0, -0.6), (t_ha0, 0.5),
+        (t_an0, 0.1), (t_an0 + 20.0, -3.0), (t_an0 + 40.0, 0.5),
+        (t_br0 - 0.5, 0.0), (t_br0 + 0.5, -7.4), (t_br1 - 1.5, -5.8),
+        (t_ws0, 0.6), (t_tr0, 0.4), (t_tr0 + 20.0, 0.9), (t_sh0, 1.9), (t_sh1 - 0.5, 1.9),
+        (t_c70 + 0.5, -2.8), (t_c40, -4.0), (t_c41, -6.0),
+    ])
+    LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    song = {
+        'tempo': BPM,
+        'meter': '7/4',
+        'event_stable': True,
+        'about': (
+            "chirpers13-t1 'Copper Horizon' (chirper-zero, Warm Angle OPENER): "
+            "electric 70s/modern jazz-rock & Canterbury-meets-Mahavishnu / Holdsworth fusion at 118 bpm — "
+            "7/4 (4+3) <-> 5/4 (3+2) <-> 6/4 dark flat-key Lydian brass bridge -> F# Dorian trade -> 7/4 major-third shout -> Dmaj9#11 coda "
+            "handing off to Track 2 'Amber Detour'. Palette: carey-kit (modal toms/cymbals/gong + tabla), cajon, bass-pick-di, sub, "
+            "wurli, hammond-b3, strat-neck, orbit ks-harp, risset-bell, erhu, lead-wah, shaper-brass, trombone."
+        ),
+        'tail': '4s',
+        'true_peak': True,
+        'loudness': -11.5,
+        'ceiling': '-1dB',
+        'buses': {
+            'drums': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=24',
+                        'lowshelf cutoff=140 gain=3.4dB',
+                        'peak cutoff=84 q=1.2 gain=-1.5dB',
+                        'peak cutoff=155 q=0.9 gain=2.2dB',
+                        'peak cutoff=650 q=0.8 gain=-3.5dB',
+                        'peak cutoff=4250 q=1.0 gain=-3.2dB',
+                        'highshelf cutoff=8800 gain=-1.2dB',
+                        'lp cutoff=14000 q=0.7',
+                    ]},
+                    {'type': 'glue', 'threshold': '-21dB', 'ratio': 2.2, 'attack': '18ms', 'release': '120ms', 'knee': 5.0, 'makeup': 1, 'sidechain': 90},
+                ],
+            },
+            'low': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=20',
+                        'lowshelf cutoff=48 gain=3.2dB',
+                        'peak cutoff=38 q=1.6 gain=2.4dB',
+                        'peak cutoff=140 q=0.9 gain=3.0dB',
+                        'peak cutoff=215 q=0.9 gain=2.4dB',
+                        'peak cutoff=420 q=1.0 gain=-1.8dB',
+                        'lp cutoff=4200 q=0.7',
+                    ]},
+                    {'type': 'compressor', 'threshold': '-20dB', 'ratio': 3.0, 'attack': '10ms', 'release': '110ms', 'makeup': '1.5dB'},
+                ],
+            },
+            'keys': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=95',
+                        'peak cutoff=210 q=0.9 gain=2.6dB',
+                        'peak cutoff=680 q=0.8 gain=-2.5dB',
+                        'peak cutoff=1200 q=1.0 gain=-1.5dB',
+                        'peak cutoff=4200 q=1.1 gain=-2.2dB',
+                        'lp cutoff=7800 q=0.7',
+                    ]},
+                    {'type': 'reverb', 'kind': 'room', 'decay': '1.2s', 'mix': 0.14, 'predelay': '12ms'},
+                ],
+            },
+            'brass_bus': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=110',
+                        'peak cutoff=200 q=1.0 gain=2.0dB',
+                        'peak cutoff=680 q=0.8 gain=-4.0dB',
+                        'peak cutoff=1200 q=1.0 gain=-2.0dB',
+                        'peak cutoff=4200 q=1.1 gain=-3.2dB',
+                        'highshelf cutoff=6500 gain=-2.0dB',
+                        'lp cutoff=8400 q=0.7',
+                    ]},
+                    {'type': 'compressor', 'threshold': '-18dB', 'ratio': 2.2, 'attack': '14ms', 'release': '120ms', 'makeup': '1.0dB'},
+                    {'type': 'reverb', 'kind': 'plate', 'decay': '1.5s', 'mix': 0.18, 'predelay': '16ms'},
+                ],
+            },
+            'lead_bus': {
+                'gain': '0dB',
+                'fx': [
+                    {'type': 'eq', 'bands': [
+                        'hp cutoff=145',
+                        'peak cutoff=720 q=0.9 gain=-3.2dB',
+                        'peak cutoff=1250 q=1.0 gain=-1.8dB',
+                        'peak cutoff=4300 q=1.0 gain=-3.8dB',
+                        'lp cutoff=7400 q=0.7',
+                    ]},
+                    {'type': 'reverb', 'kind': 'hall', 'decay': '2.1s', 'mix': 0.20, 'predelay': '22ms'},
+                ],
+            },
+        },
+        'master': {
+            'fx': [
+                {'type': 'eq', 'bands': [
+                    'hp cutoff=18',
+                    'lowshelf cutoff=155 gain=2.0dB',
+                    'peak cutoff=83 q=1.3 gain=-3.0dB',
+                    'peak cutoff=142 q=0.85 gain=3.6dB',
+                    'peak cutoff=220 q=0.9 gain=2.8dB',
+                    'peak cutoff=750 q=0.8 gain=-2.0dB',
+                    'peak cutoff=1200 q=0.9 gain=-2.8dB',
+                    'peak cutoff=2100 q=1.0 gain=-1.6dB',
+                    'peak cutoff=4250 q=1.0 gain=-2.8dB',
+                    'lp cutoff=15400 q=0.7',
+                ]},
+            ],
+        },
+        'tracks': [
+            {'name': 'kit', 'patch': 'carey-kit', 'out': 'drums', 'gain': '+5.5dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['kit']},
+            {'name': 'cajon', 'patch': 'cajon', 'out': 'drums', 'gain': '-2.0dB', 'pan': -0.28, 'auto': ARC_BAND,
+             'fx': [{'type': 'eq', 'bands': ['hp cutoff=90', 'peak cutoff=600 q=1.0 gain=-2.5dB']}, LEV_FX], 'notes': tracks['cajon']},
+            {'name': 'bass', 'patch': 'bass-pick-di', 'out': 'low', 'gain': '+2.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['bass']},
+            {'name': 'sub', 'patch': 'sub', 'out': 'low', 'gain': '+3.6dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+            {'name': 'wurli', 'patch': 'wurli', 'out': 'keys', 'gain': '+2.5dB', 'pan': -0.35, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['wurli']},
+            {'name': 'b3', 'patch': 'hammond-b3', 'out': 'keys', 'gain': '+3.5dB', 'pan': 0.38, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['b3']},
+            {'name': 'strat', 'patch': 'strat-neck', 'gain': '+7.5dB', 'pan': 0.44, 'auto': ARC_BAND,
+             'fx': [{'type': 'eq', 'bands': ['hp cutoff=145', 'peak cutoff=220 q=1.0 gain=2.0dB', 'peak cutoff=750 q=0.9 gain=-3.0dB', 'lp cutoff=6600']},
+                    {'type': 'chorus', 'rate': 0.65, 'depth': 0.25, 'mix': 0.20}, LEV_FX], 'notes': tracks['strat']},
+            {'name': 'harp', 'patch': 'ks-harp', 'gain': '-1.5dB', 'pan': 0.0, 'auto': ARC_SOLO,
+             'fx': [{'type': 'eq', 'bands': ['hp cutoff=200', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=7000']},
+                    {'type': 'orbit', 'rate': 0.14, 'radius': 2.2, 'doppler': 0.12},
+                    {'type': 'reverb', 'kind': 'hall', 'decay': '2.8s', 'mix': 0.30, 'predelay': '22ms'}, LEV_FX], 'notes': tracks['harp']},
+            {'name': 'bell', 'patch': 'risset-bell', 'gain': '-5.5dB', 'pan': -0.18, 'auto': ARC_SOLO,
+             'fx': [{'type': 'eq', 'bands': ['hp cutoff=300', 'lp cutoff=6200']},
+                    {'type': 'reverb', 'kind': 'hall', 'decay': '3.4s', 'mix': 0.36, 'predelay': '28ms'}, LEV_FX], 'notes': tracks['bell']},
+            {'name': 'erhu', 'patch': 'erhu', 'out': 'lead_bus', 'gain': '+0.5dB', 'pan': -0.18, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['erhu']},
+            {'name': 'wah', 'patch': 'lead-wah', 'out': 'lead_bus', 'gain': '+10.5dB', 'pan': 0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['wah']},
+            {'name': 'brass', 'patch': 'shaper-brass', 'out': 'brass_bus', 'gain': '-3.0dB', 'pan': -0.26, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['brass']},
+            {'name': 'bone', 'patch': 'trombone', 'out': 'brass_bus', 'gain': '-1.0dB', 'pan': 0.26, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['bone']},
+        ],
+    }
+    return song, sec_t, total_b
+
+def write_yaml(song, path):
+    lines = []
+    for k in ('tempo', 'meter', 'event_stable', 'about', 'tail', 'true_peak', 'loudness', 'ceiling', 'buses', 'master'):
+        lines.append(f"{k}: {json.dumps(song[k], ensure_ascii=False)}")
+    lines.append("tracks:")
+    for tr in song['tracks']:
+        lines.append(f"  - {json.dumps(tr, ensure_ascii=False)}")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+
+def main():
+    ap = argparse.ArgumentParser(description="Generate chirpers13-t1 'Copper Horizon'.")
+    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--form', action='store_true')
+    a = ap.parse_args()
+    song, sec_t, total_b = compose()
+    if a.form:
+        for nm_s, (t0, t1) in sec_t.items():
+            print(f"{nm_s:18s} {t0:5.1f}..{t1:5.1f}b ({t0*60/BPM:5.1f}..{t1*60/BPM:5.1f}s)")
+        print(f"TOTAL: {total_b:.1f}b @ {BPM} bpm = {total_b*60/BPM:.1f} s + tail")
+        return
+    write_yaml(song, a.out)
+
+if __name__ == '__main__':
+    main()
