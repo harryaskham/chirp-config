@@ -62,8 +62,8 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+reverb.decay` | 3 | 2 | `2.8s` in 1; `2.0s` in 4; `2.6s` in 4 |  |
 | `+reverb.mix` | 3 | 2 | `0.3` in 1; `0.2` in 4; `0.32` in 4 |  |
-| `+orbit.doppler` | 2 | 2 | `0.12` in 1; `0.06` in 7 |  |
-| `+orbit.radius` | 2 | 2 | `2.2` in 1; `2` in 7 |  |
+| `+orbit.doppler` | 2 | 2 | `0.16` in 1; `0.06` in 7 |  |
+| `+orbit.radius` | 2 | 2 | `3` in 1; `2` in 7 |  |
 | `+orbit.rate` | 2 | 2 | `0.14` in 1; `0.09` in 7 |  |
 | `+reverb.predelay` | 1 | 1 | `22ms` in 1 |  |
 | `+cloud.density` | 1 | 1 | `8` in 4 |  |

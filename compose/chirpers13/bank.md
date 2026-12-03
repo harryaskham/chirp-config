@@ -6,6 +6,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `afro-perc-red-earth-brass` | Red Earth Brass v5 (track afro) | a kit of 4 pieces. West African percussion: ah / al agogô bells (high / low), sk shekere (beaded gourd), cl clave. Highlife, Afrobeat, 12/8 bell patterns. |
+| `copper-horizon-copper_euc` | Copper Horizon v7 (track copper_euc) |  |
+| `copper-horizon-copper_euc_sh` | Copper Horizon v7 (track copper_euc_sh) |  |
 | `copper-horizon-copper_gendyn` | Copper Horizon v5 (track copper_gendyn) |  |
 | `copper-horizon-copper_machine` | Copper Horizon v6 (track copper_machine) | a kit of 3 pieces.  |
 | `copper-horizon-copper_sax` | Copper Horizon v6 (track copper_sax) |  |
