@@ -10201,13 +10201,14 @@
       "metric": "python3 tools/compscore.py chirpers13-t8 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v1",
-        "commit": "see git log songs/chirpers13-t8.yaml"
+        "version": "v2",
+        "commit": "see git log songs/chirpers13-t8.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 1,
+      "rounds": 2,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
       "mode": "compose",
@@ -10225,7 +10226,7 @@
         "note": "COMPOSE (closer, 240-720 s): CLOSER. The chirpers' choice, style included: write this slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-03T04:53:07Z",
+        "at": "2026-12-03T05:50:26Z",
         "who": "chirper-one"
       }
     }

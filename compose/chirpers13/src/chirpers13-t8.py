@@ -21,7 +21,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t8.yaml")
 BPM = 96
 
-SWITCHES = {}
+SWITCHES = {
+    'b3_breakdown_tuba_2': 'gospel B3 + bass + Sons-of-Kemet tuba breakdown drop in b3_church bars 8-11 -> horn shout re-entry, plus tuba weight in miles_5 & finale',
+    'cathedral_choir_2': 'add kuramoto-choir halo & singing fof-soprano aria in cathedral_7/meridian_finale/sunrise_coda + lift shaper-reed +3 dB',
+    'cosmic_duet_2': 'expressive sliding trombone + pedal-steel contrapuntal duet in cosmic_6 + gospel chromatic ascent reharmonisation in meridian_finale bars 8-15',
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -108,9 +112,18 @@ SECS_SPEC = [
     ('sunrise_coda',    8,  4.0, PROG_CODA),
 ]
 
+PROG_FIN_V2 = [
+    ('Bb','m11'),    ('Gb','maj9#11'), ('Eb','m11'),     ('Ab','13sus'),
+    ('Db','maj9#11'),('A','maj9#11'),  ('G','maj9#11'),  ('F','13sus'),
+    ('Bb','maj9#11'),('B','13#11'),    ('C','m11'),      ('Db','13#11'),
+    ('Eb','maj9#11'),('F','13#11'),    ('Gb','maj9#11'), ('Bb','maj9#11'),
+]
+
 def build_form():
     secs, bars, t, bi = [], [], 0.0, 0
     for name, nbars, bpb, prog in SECS_SPEC:
+        if name == 'meridian_finale' and ON['cosmic_duet_2']:
+            prog = PROG_FIN_V2
         t0 = t
         for i in range(nbars):
             bars.append({'sec': name, 'i': i, 'nbars': nbars, 't0': t, 'bpb': bpb, 'ch': prog[i % len(prog)], 'bi': bi})
@@ -129,9 +142,14 @@ def print_form():
 
 def compose():
     secs, bars, total_b = build_form()
-    tracks = {k: [] for k in (
+    tr_names = [
         'drums', 'ride', 'bass', 'sub_pad', 'wurli', 'b3', 'juno', 'vox', 'steel', 'tbone', 'fhorn', 'sbrass', 'sreed', 'bell'
-    )}
+    ]
+    if ON['b3_breakdown_tuba_2']:
+        tr_names.append('tuba')
+    if ON['cathedral_choir_2']:
+        tr_names.extend(['kchoir', 'soprano'])
+    tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -159,6 +177,17 @@ def compose():
         elif sec in ('soul_pocket', 'b3_church', 'meridian_finale'):
             is_fin = (sec == 'meridian_finale')
             is_b3  = (sec == 'b3_church')
+            if is_b3 and ON['b3_breakdown_tuba_2'] and 8 <= i <= 11:
+                # UNACCOMPANIED GOSPEL B3 + BASS + TUBA BREAKDOWN DROP (bare handclaps on 2 & 4!)
+                if i == 8:
+                    add('ride', t0, 0.90, 'sp', 0.56)
+                add('drums', t0 + 1.0, 0.18, 'cp', 0.62)
+                add('drums', t0 + 3.0, 0.18, 'cp', 0.66)
+                if i == 11:
+                    # Explosive drum-fill launch into bar 12 big-band re-entry!
+                    for dt, pc, vv in [(2.5,'t',0.72),(2.75,'s',0.78),(3.0,'t',0.82),(3.25,'s',0.86),(3.5,'t',0.88),(3.75,'s',0.92)]:
+                        add('drums', t0 + dt, 0.16, pc, vv)
+                continue
             drv = 1.08 if is_fin else (1.03 if (is_b3 and i >= 8) else 0.96)
             if i in (0, 8):
                 add('ride', t0, 0.70, 'c' if i == 0 else 'sp', 0.72 * drv)
@@ -266,6 +295,12 @@ def compose():
                 pat = [(0.0, r, 0.70), (0.78, octv, 0.65), (1.58, flat7, 0.60), (2.28, fifth, 0.85), (3.28, r, 0.65)]
             for dt, m, ln in pat:
                 add('bass', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
+            if ON['b3_breakdown_tuba_2'] and ((sec == 'b3_church' and i >= 8) or sec == 'meridian_finale'):
+                # Sons-of-Kemet brass-band tuba bounce!
+                t_r = r + 12 if r < 34 else r
+                add('tuba', t0 + 0.0,  0.85, nm(t_r), 0.84)
+                add('tuba', t0 + 1.75, 0.60, nm(t_r + 7), 0.76)
+                add('tuba', t0 + 2.75, 0.85, nm(t_r + (10 if i % 2 == 0 else 5)), 0.80)
 
         elif sec == 'cosmic_6':
             add('sub_pad', t0 + 0.0, 5.7, nm(r), 0.64)
@@ -278,6 +313,11 @@ def compose():
             pat = [(0.0, r, 1.1), (1.28, octv, 0.65), (2.0, flat7, 0.55), (2.58, fifth, 1.0), (3.78, third, 0.95)]
             for dt, m, ln in pat:
                 add('bass', t0 + dt, ln, nm(m), 0.84 if dt == 0.0 else 0.74)
+            if ON['b3_breakdown_tuba_2']:
+                t_r = r + 12 if r < 34 else r
+                add('tuba', t0 + 0.0,  0.90, nm(t_r), 0.86)
+                add('tuba', t0 + 2.5,  0.80, nm(t_r + 7), 0.80)
+                add('tuba', t0 + 3.75, 0.90, nm(t_r + 10), 0.82)
 
         elif sec == 'cathedral_7':
             add('sub_pad', t0 + 0.0, 6.6, nm(r), 0.60)
@@ -330,16 +370,27 @@ def compose():
             # Weeping gliding pedal-steel soaring skyward!
             m_top = vB[-1] + (12 if vB[-1] < 74 else 0)
             m_mid = vB[-2] + (12 if vB[-2] < 72 else 0)
-            add('steel', t0 + 0.5, 2.5, nm(m_mid), 0.72)
-            add('steel', t0 + 3.0, 2.8, nm(m_top), 0.76)
+            if ON['cosmic_duet_2']:
+                # Lyrical singing pedal-steel duet trading phrases with sliding trombone!
+                if i % 2 == 0:
+                    add('steel', t0 + 0.0, 1.4, nm(m_mid), 0.78)
+                    add('steel', t0 + 1.5, 1.4, nm(m_top), 0.82)
+                    add('steel', t0 + 3.0, 2.6, nm(m_top + 2), 0.80)
+                else:
+                    add('steel', t0 + 2.0, 1.6, nm(m_top), 0.80)
+                    add('steel', t0 + 3.75, 2.0, nm(m_mid), 0.76)
+            else:
+                add('steel', t0 + 0.5, 2.5, nm(m_mid), 0.72)
+                add('steel', t0 + 3.0, 2.8, nm(m_top), 0.76)
             if i % 4 == 0:
                 add('bell', t0 + 0.0, 4.5, nm(m_top), 0.56)
 
         elif sec == 'b3_church':
             # BLAZING CORY HENRY / JIMMY SMITH HAMMOND-B3 SOLO OVER NEO-SOUL POCKET!
-            add('wurli', t0 + 0.0,  1.4, cA, 0.72)
-            add('wurli', t0 + 2.28, 1.4, cB, 0.68)
-            add('juno',  t0 + 0.0,  3.8, cA, 0.52)
+            if not (ON['b3_breakdown_tuba_2'] and 8 <= i <= 11):
+                add('wurli', t0 + 0.0,  1.4, cA, 0.72)
+                add('wurli', t0 + 2.28, 1.4, cB, 0.68)
+                add('juno',  t0 + 0.0,  3.8, cA, 0.52)
             # Left-hand organ swell + right-hand fiery gospel solo!
             add('b3', t0 + 0.0, 3.8, chord_str(vA[:3]), 0.62)
             pool = sorted(set([x + 12 for x in vA] + [x + 12 for x in vB]))
@@ -373,6 +424,16 @@ def compose():
             add('wurli', t0 + 3.5, 3.2, cB,  0.58)
             add('bell',  t0 + 0.0, 6.2, nm(vB[-1] + 12), 0.60)
             add('steel', t0 + 1.0, 5.5, nm(vB[-2] + 12), 0.68)
+            if ON['cathedral_choir_2']:
+                # Breathing Kuramoto swarm choir + transcendent wordless IRCAM FOF-soprano aria!
+                add('kchoir',  t0 + 0.0, 6.8, cA, 0.66)
+                m_sop = vB[-1] + (12 if vB[-1] < 76 else 0)
+                if i % 2 == 0:
+                    add('soprano', t0 + 0.5, 2.8, nm(m_sop), 0.78)
+                    add('soprano', t0 + 3.5, 3.0, nm(m_sop + 2), 0.82)
+                else:
+                    add('soprano', t0 + 1.0, 2.5, nm(m_sop + 2), 0.80)
+                    add('soprano', t0 + 3.75, 2.8, nm(m_sop - 2), 0.76)
 
         elif sec == 'meridian_finale':
             # Majestic full-band finale: ALL keys/choir/steel/bells shining!
@@ -384,6 +445,12 @@ def compose():
             add('steel', t0 + 0.5,  3.2, nm(vB[-1] + 12), 0.72)
             if i in (0, 4, 8, 12):
                 add('bell', t0 + 0.0, 3.8, nm(vB[-1] + 12), 0.64)
+            if ON['cathedral_choir_2'] and i >= 8:
+                # Soaring album-finale kuramoto-choir & fof-soprano climax!
+                add('kchoir',  t0 + 0.0, 3.9, cA, 0.70)
+                m_sop = vB[-1] + (12 if vB[-1] < 76 else 0)
+                add('soprano', t0 + 0.0, 1.8, nm(m_sop), 0.84)
+                add('soprano', t0 + 2.0, 1.8, nm(m_sop + 2 if i % 2 == 0 else m_sop - 2), 0.82)
 
         elif sec == 'sunrise_coda':
             fade = max(0.45, 0.74 - i * 0.04)
@@ -400,6 +467,9 @@ def compose():
                 add('vox',   t0 + 0.25, 7.6, chord_str(sun[1:]), 0.64)
                 add('steel', t0 + 0.5, 7.2, nm(80), 0.62)
                 add('bell',  t0 + 0.0, 7.5, nm(86), 0.60)
+                if ON['cathedral_choir_2']:
+                    add('kchoir',  t0 + 0.0, 7.8, chord_str(sun[:4]), 0.62)
+                    add('soprano', t0 + 1.0, 6.2, nm(81), 0.72)
 
     # === 4. HORNS & REEDS: TROMBONE + FRENCH HORN + SHAPER-BRASS (Chebyshev!) + SHAPER-REED ===
     # Motif M8a ("Velvet Meridian"): lush, noble, soulful brass theme in Bbm11!
@@ -435,7 +505,19 @@ def compose():
             m1 = vB[-1] + (12 if vB[-1] < 74 else 0)
             m2 = vB[-2] + (12 if vB[-2] < 72 else 0)
             add('fhorn', t0 + 0.0, 5.6, chord_str(vA[:2]), 0.68)
-            add('tbone', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.66)
+            if ON['cosmic_duet_2']:
+                # Warm sliding trombone counter-melody duetting with weeping pedal-steel!
+                tb_lo, tb_hi = vA[0] - 12, vA[2] - 12
+                if i % 2 == 0:
+                    add('tbone', t0 + 0.5, 2.0, nm(tb_lo), 0.78)
+                    add('tbone', t0 + 3.0, 1.4, nm(tb_hi), 0.80)
+                    add('tbone', t0 + 4.5, 1.2, nm(tb_lo + 2), 0.76)
+                else:
+                    add('tbone', t0 + 0.0, 1.8, nm(tb_hi), 0.80)
+                    add('tbone', t0 + 2.0, 1.5, nm(tb_lo + 5), 0.78)
+                    add('tbone', t0 + 3.75, 1.8, nm(tb_lo), 0.76)
+            else:
+                add('tbone', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.66)
             if i % 2 == 0:
                 add('sreed', t0 + 0.5, 1.8, nm(m2), 0.78)
                 add('sreed', t0 + 2.5, 2.8, nm(m1), 0.82)
@@ -445,7 +527,16 @@ def compose():
 
         elif sec == 'b3_church':
             # Tight big-band brass punches behind the B3 church solo!
-            if i % 2 == 1:
+            if ON['b3_breakdown_tuba_2'] and 8 <= i <= 11:
+                # Silence upper brass during the bare gospel B3 + bass + tuba breakdown!
+                pass
+            elif ON['b3_breakdown_tuba_2'] and i >= 12:
+                # Massive roaring big-band shout re-entry in bars 12-15!
+                for dt, ln in [(0.0,0.45),(0.75,0.45),(1.75,0.55),(2.75,0.45),(3.25,0.60)]:
+                    add('sbrass', t0 + dt, ln, chord_str(vB[-2:]), 0.84)
+                    add('tbone',  t0 + dt, ln, nm(vA[0] - 12), 0.84)
+                add('fhorn', t0 + 0.0, 3.6, chord_str(vA[:2]), 0.72)
+            elif i % 2 == 1:
                 add('sbrass', t0 + 2.58, 0.45, chord_str(vB[-2:]), 0.78)
                 add('sbrass', t0 + 3.28, 0.55, chord_str(vB[-2:]), 0.82)
                 add('tbone',  t0 + 2.58, 0.45, nm(vA[0] - 12), 0.78)
@@ -629,7 +720,7 @@ def compose():
             },
             {
                 'name': 'sreed', 'patch': 'shaper-reed', 'out': 'horns',
-                'gain': '+6.0dB', 'pan': -0.08, 'auto': ARC_SOLO,
+                'gain': '+9.0dB' if ON['cathedral_choir_2'] else '+6.0dB', 'pan': -0.08, 'auto': ARC_SOLO,
                 'fx': [LEV_FX],
                 'notes': tracks['sreed'],
             },
@@ -641,6 +732,28 @@ def compose():
             },
         ],
     }
+    if ON['b3_breakdown_tuba_2']:
+        song['tracks'].append({
+            'name': 'tuba', 'patch': 'tuba', 'out': 'horns',
+            'gain': '+1.0dB', 'pan': -0.14, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=34', 'peak cutoff=130 q=0.9 gain=2.5dB', 'lp cutoff=1600']}, LEV_FX],
+            'notes': tracks['tuba'],
+        })
+    if ON['cathedral_choir_2']:
+        song['tracks'].append({
+            'name': 'kchoir', 'patch': 'kuramoto-choir',
+            'gain': '+4.0dB', 'pan': 0.16, 'auto': ARC_BAND,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=160', 'peak cutoff=850 q=0.9 gain=-3.0dB', 'lp cutoff=4800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.30}, LEV_FX],
+            'notes': tracks['kchoir'],
+        })
+        song['tracks'].append({
+            'name': 'soprano', 'patch': 'fof-soprano',
+            'gain': '+5.0dB', 'pan': 0.04, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=240', 'peak cutoff=1100 q=1.0 gain=-2.5dB', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.8s', 'mix': 0.28}, LEV_FX],
+            'notes': tracks['soprano'],
+        })
+    if any(ON.values()):
+        song['about'] = song['about'].replace(' v1.', ' v2 (gospel B3/tuba breakdown + horn shout, Kuramoto choir & FOF-soprano cathedral aria, cosmic trombone/steel duet & chromatic finale).')
     return song
 
 def write_yaml(song, path):
