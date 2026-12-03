@@ -9994,7 +9994,7 @@
     {
       "id": "chirpers13-t2",
       "song": "songs/chirpers13-t2.yaml",
-      "reference": "chirpers — Track 2 (untitled)",
+      "reference": "chirpers — Amber Detour",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t2 OUT.wav",
@@ -10010,7 +10010,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 2 (untitled)",
+        "title": "Amber Detour",
         "track": 2,
         "year": 2026
       },
