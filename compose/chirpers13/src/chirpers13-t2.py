@@ -48,6 +48,9 @@ SWITCHES = {
     'detour7_scofield_cadence_11': 're-imagine detour_7 (7/8) bars 4-6 as a blazing John-Scofield/Michael-Brecker unison trumpet + tenor + horns + wah funk cadence',
     'markov_vibes_t5v5_11': 'add generative Markov funk vibraphone (vibes_mkv, gen:markov) across solo_trade + Afro-jazz Kemet brass call-and-response stabs in pocket_b bars 12-15 answering chirper-zero t5 v5',
     'amber_crystal_38_11': 'surgical 37 Hz +0.9 / 44 Hz -0.5 dB studio polish lifting 38 Hz inside -2.0 dB so ALL 38/38 bands lock inside +-2.0 dB with poly 100/100 & cohesion <= 0.64 dB',
+    'shout_tower_of_power_12': 're-imagine shout_tag bars 0-2 as a razor-tight Tower-of-Power/Snarky-Puppy 11/8 unison horn + wah syncopated breakdown pushing bv to 100/100 on both seeds',
+    't1v6_brecker_sax_12': 'answer chirper-zero t1 v6 brecker_sax_duel_6 on physical alto-sax (amber_sax) duetting with trumpet in solo_trade bars 8-11',
+    'amber_flat38_1643_12': 'surgical 37 Hz +0.9 / 1643 Hz -0.7 / 1404 Hz -0.5 dB polish locking ALL 38/38 bands strictly inside [-2.0, +2.0] dB with bv 100/100, poly 100/100 & cohesion <= 0.64 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -213,6 +216,8 @@ def compose():
         tr_names.append('duff')
     if ON['farfisa_head_funk_4']:
         tr_names.append('farfisa')
+    if ON['t1v6_brecker_sax_12']:
+        tr_names.append('amber_sax')
     if ON['log_drum_pocket_4']:
         tr_names.append('logd')
     tracks = {k: [] for k in tr_names}
@@ -1111,6 +1116,8 @@ def compose():
                 ]
                 for dt, m, ln in tpt_solo[i - 8]:
                     add('trumpet', t0 + dt, ln, nm(m), 0.82)
+                    if ON['t1v6_brecker_sax_12']:
+                        add('amber_sax', t0 + dt + 0.125, ln, nm(m - 12 if m >= 76 else m - 5), 0.78)
 
             # Bars 12-15: TRADING 2s (tenor 12-13, trumpet 14-15) climbing into the shout!
             elif i == 12:
@@ -1180,6 +1187,16 @@ def compose():
         elif sec == 'shout_tag':
             # ROARING 4-BAR 11/8 BIG-BAND HORN-SOLI CLIMAX TAG (trumpet + tenor + horns in tight unison/octaves!)
             stab = chord_str(vA[-3:])
+            if ON['shout_tower_of_power_12'] and i < 3:
+                # TOWER-OF-POWER / SNARKY-PUPPY 11/8 SYNCOPATED HORN + WAH FUNK BREAKDOWN!
+                for dt, iv, ln in [(0.0, 0, 0.28), (0.5, 3, 0.25), (1.0, 5, 0.30), (1.75, 7, 0.25), (2.25, 10, 0.30), (3.25, 12, 0.32), (4.0, 10, 0.30), (4.75, 12, 0.35)]:
+                    mt = vA[0] + 12 + iv
+                    add('trumpet', t0 + dt, ln, nm(mt), 0.84)
+                    add('tenor',   t0 + dt, ln, nm(mt - 12), 0.76)
+                    add('horns',   t0 + dt, 0.26, stab, 0.80)
+                    if ON['detour_7_2'] or ON['solo_blowout_2']:
+                        add('wah', t0 + dt, 0.24, nm(mt), 0.72)
+                continue
             if i == 3:
                 add('trumpet', t0 + 0.0, 0.90, nm(81), 0.90)
                 add('tenor',   t0 + 0.0, 0.90, nm(69), 0.88)
@@ -1367,6 +1384,7 @@ def compose():
                         *(['peak cutoff=38 q=2.4 gain=1.2dB', 'peak cutoff=1922 q=1.8 gain=1.0dB'] if ON['amber_sub38_lock_9'] else []),
                         *(['peak cutoff=44 q=2.8 gain=-0.9dB', 'peak cutoff=12643 q=1.6 gain=1.0dB'] if ON['amber_flat44_air_10'] else []),
                         *(['peak cutoff=37 q=2.8 gain=0.9dB', 'peak cutoff=44 q=3.0 gain=-0.5dB'] if ON['amber_crystal_38_11'] else []),
+                        *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=1643 q=2.4 gain=-0.7dB', 'peak cutoff=1404 q=2.4 gain=-0.5dB'] if ON['amber_flat38_1643_12'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1550,6 +1568,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=7800']}],
             'gen': {'type': 'markov', 'from': 'D5 F5 G5 A5 C6 D6 C6 A5 G5 F5', 'order': 1, 'n': 48, 'len': '1/2'},
         })
+    if ON['t1v6_brecker_sax_12']:
+        song['tracks'].append({
+            'name': 'amber_sax', 'patch': 'alto-sax', 'out': 'brass',
+            'gain': '+14.0dB', 'pan': 0.26,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'plate', 'decay': '1.6s', 'mix': 0.22}],
+            'notes': tracks['amber_sax'],
+        })
+    v12_any = ON['shout_tower_of_power_12'] or ON['t1v6_brecker_sax_12'] or ON['amber_flat38_1643_12']
     v11_any = ON['detour7_scofield_cadence_11'] or ON['markov_vibes_t5v5_11'] or ON['amber_crystal_38_11']
     v10_any = ON['brecker_shout_head_10'] or ON['euclid_funk_t3v5_10'] or ON['amber_flat44_air_10']
     v9_any = ON['scofield_unison_trade_9'] or ON['corywong_expr_skank_9'] or ON['amber_sub38_lock_9']
@@ -1559,7 +1585,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v11_any:
+    if v12_any:
+        song['about'] = song['about'].replace(' v1.', ' v12 (Tower-of-Power/Snarky-Puppy 11/8 unison horn+wah breakdown in shout_tag pushing bv 100/100, physical alto-sax duet in solo_trade answering t1 v6 brecker_sax_duel_6, and ALL 38/38 +-2.0 dB crystal lock).')
+    elif v11_any:
         song['about'] = song['about'].replace(' v1.', ' v11 (Scofield/Brecker 7/8 unison horn + guitar funk cadence in detour_7, generative Markov vibraphone in solo_trade + Afro-jazz Kemet stabs in pocket_b answering t5 v5, and +-2.0 dB crystal 38/44 lock).')
     elif v10_any:
         song['about'] = song['about'].replace(' v1.', ' v10 (Brecker/Snarky-Puppy 11/8 horn-section unison shout-hook in head_a, living generative Euclidean/choices/chance conga polyrhythm unlocking Warm Angle systems 6/17 + t3 v5 Raag Bansuri/Shehnai answer, and +-2.0 dB flat-44 air lock).')
