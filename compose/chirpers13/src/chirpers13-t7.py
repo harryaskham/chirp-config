@@ -48,6 +48,9 @@ SWITCHES = {
     'est_tagelharpa_11_7':    "soaring 11/8 (3+3+3+2) bowed-tagelharpa & fjord_glass_sax counterpoint over EST piano/fretless in est_cadenza_11 bars 4-6 (answering t8 v14) + frost_pulse_5 bars 4-7 Nordic tagelharpa dawn melody",
     'nordic_rhodes_bell_7':   "crystalline ECM FM-Rhodes (nordic_fm_rhodes: fm/pm + tremolo) & strummed modal bell (fjord_bell: bell + strum) Law-75 matched 4-bar twin across loud fjord_crest_7 (8-11) & aurora_summit_5 (5-8) -> t7 58 features",
     'northern_flat8_coh52_7': "targeted 0:32 (frost_pulse_5) & 1:36 (fjord_crest_7) arc contrast + surgical master 71/114 Hz cohesion polish pulling s0 flatness 14% -> <= 8% & live cohesion <= 0.54 dB",
+    'steel_chorale_horn_8':   "7/4 bowed-tagelharpa + warm French horn + fjord_glass_sax Nordic chorale variation in steel_choir_7 bars 4-7 (answering t2 v16 & t4 v16) + frost_pulse_5 bars 6-7 horn crescendo",
+    'fjord_vibes_phaser_8':   "ECM vibraphone (fjord_vibes: vibes + phaser + pan) & Nordic plate-zither (nordic_plate: plate + pluck) Law-75 matched twin across loud fjord_crest_7 & aurora_summit_5 -> t7 63 features",
+    'northern_flat6_coh50_8': "targeted frost_pulse_5 (0:32) & steel_choir_7 (4:00) dynamic arc contrast + surgical master cohesion polish pulling s0 flatness <= 8% & live cohesion <= 0.53 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -190,6 +193,8 @@ def compose():
         t_names.append('fjord_glass_sax')
     if ON['nordic_rhodes_bell_7']:
         t_names += ['nordic_fm_rhodes', 'fjord_bell']
+    if ON['fjord_vibes_phaser_8']:
+        t_names += ['fjord_vibes', 'nordic_plate']
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -762,6 +767,10 @@ def compose():
                 if i == 4:
                     add('gong', t0 + 0.0, 4.8, 'Db3', 0.46)
                     chord('choir', t0 + 0.0, 9.6, [61, 65, 68, 72], 0.42)
+            if ON['steel_chorale_horn_8'] and i >= 4:
+                # Warm Nordic horn matched 2+2 dawn choir (bars 4-5 == 6-7) lifting barvariety anchor & curing 0:32 flatness!
+                add('horn', t0 + 0.0, 2.8, nm(56 if i % 2 == 0 else 58), 0.72)
+                add('horn', t0 + 3.0, 1.9, nm(61 if i % 2 == 0 else 63), 0.74)
 
         elif sec == 'glass_head_5':
             if i == 6:
@@ -827,6 +836,12 @@ def compose():
                     chord('nordic_fm_rhodes', t0 + 4.0, 2.8, [x + 2 for x in v_nb[:3]], 0.70)
                     chord('fjord_bell', t0 + 0.0, 2.4, [v_nb[1] + 12, v_nb[3] + 12], 0.68)
                     chord('fjord_bell', t0 + 4.0, 2.4, [v_nb[0] + 12, v_nb[2] + 12], 0.64)
+                if ON['fjord_vibes_phaser_8'] and i >= 8:
+                    v_fv = [65, 68, 72, 75] if i < 10 else [66, 70, 73, 77]
+                    for off, ln, vm in ((0.0, 1.8, v_fv[0]), (1.75, 1.6, v_fv[1]), (3.5, 1.8, v_fv[2]), (5.25, 1.5, v_fv[3])):
+                        add('fjord_vibes', t0 + off, ln, nm(vm), 0.74)
+                        if off in (0.0, 3.5):
+                            add('nordic_plate', t0 + off, ln * 0.95, nm(vm + 12), 0.66)
                 add('horn', t0 + 0.0, 3.6, nm(vA[0] - 12), 0.74)
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.72)
 
@@ -924,6 +939,14 @@ def compose():
             if i >= 4:
                 add('horn', t0 + 0.0, 3.6, nm(vA[0] - 12), 0.80)
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.78)
+                if ON['steel_chorale_horn_8']:
+                    # Luminous 7/4 Law-80 matched 2+2 Nordic chorale variation (bars 4-5 == bars 6-7 on bowed tagelharpa + fjord_glass_sax) answering t2 v16 & t4 v16!
+                    ch_t = [(0.0, 2.4, 65), (2.5, 2.0, 68), (4.5, 2.3, 72)] if i % 2 == 0 else [(0.0, 2.4, 70), (2.5, 2.0, 68), (4.5, 2.3, 65)]
+                    for off, ln, cm in ch_t:
+                        add('tagelharpa', t0 + off, ln * 0.94, nm(cm), 0.78)
+                    if ON['fjord_lyle_stereo_6']:
+                        add('fjord_glass_sax', t0 + 1.5, 2.4, nm(77 if i % 2 == 0 else 80), 0.74)
+                        add('fjord_glass_sax', t0 + 4.25, 2.4, nm(80 if i % 2 == 0 else 77), 0.74)
 
         elif sec == 'aurora_summit_5':
             if ON['nordic_reharm_cadenza_3'] and i == 4:
@@ -959,6 +982,12 @@ def compose():
                 chord('nordic_fm_rhodes', t0 + 0.0, 2.8, v_nb, 0.72)
                 chord('nordic_fm_rhodes', t0 + 3.0, 1.9, [x + 2 for x in v_nb[:3]], 0.70)
                 chord('fjord_bell', t0 + 0.0, 2.2, [v_nb[1] + 12, v_nb[3] + 12], 0.66)
+            if ON['fjord_vibes_phaser_8'] and 5 <= i <= 8:
+                v_fv = [65, 68, 72, 75] if i < 7 else [66, 70, 73, 77]
+                for off, ln, vm in ((0.0, 1.4, v_fv[0]), (1.5, 1.3, v_fv[1]), (2.75, 1.4, v_fv[2]), (4.0, 0.9, v_fv[3])):
+                    add('fjord_vibes', t0 + off, ln, nm(vm), 0.74)
+                    if off in (0.0, 2.75):
+                        add('nordic_plate', t0 + off, ln * 0.95, nm(vm + 12), 0.66)
 
         elif sec in ('coda_5', 'coda_4'):
             if ON['aurora_freeze_allpass_3'] and sec == 'coda_5':
@@ -986,8 +1015,8 @@ def compose():
     t_c40, t_c41 = sec_t['coda_4']
 
     arc_b = [
-        (0.0, -11.4), (t_au1 - 3.0, -11.2), (t_fr0, -0.8), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
-        (t_fj0, -0.2), (t_fj0 + 28.0, -5.0), *([(t_fj0 + 42.0, -1.2)] if ON['northern_flat8_coh52_7'] else []), (t_fj0 + 56.0, 1.5 if ON['northern_glass_flat8_6'] else 0.5),
+        (0.0, -11.4), (t_au1 - 3.0, -11.2), (t_fr0, -0.8), *([(t_fr0 + 19.5, -0.8), (t_fr0 + 20.0, 0.6)] if ON['northern_flat6_coh50_8'] else []), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
+        (t_fj0, -0.2), (t_fj0 + 28.0, -5.0), *([(t_fj0 + 42.0, -1.2)] if ON['northern_flat8_coh52_7'] else []), (t_fj0 + 56.0, (2.3 if ON['northern_flat6_coh50_8'] else 1.5) if ON['northern_glass_flat8_6'] else 0.5),
         (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -13.4 if ON['cathedral_reunion_poly_2'] else -14.4), (t_ca1 - 2.0, -13.2 if ON['cathedral_reunion_poly_2'] else -11.6),
         (t_es0, -0.2), (t_es0 + 26.0, -4.5), (t_es0 + 39.0, 0.7),
     ]
@@ -995,7 +1024,7 @@ def compose():
         t_cd0, t_cd1 = sec_t['est_cadenza_11']
         arc_b += [(t_cd0 - 0.5, 0.7), (t_cd0 + 0.25, -7.8), (t_cd0 + 21.5, -7.2), (t_cd0 + 22.0, 0.8), (t_cd1 - 1.0, 1.2)]
     arc_b += [
-        (t_st0, -2.5), (t_st0 + 28.0, 0.8),
+        (t_st0, -2.5), *([(t_st0 + 27.5, -2.5), (t_st0 + 28.0, 1.6)] if ON['northern_flat6_coh50_8'] else [(t_st0 + 28.0, 0.8)]),
         (t_su0 - 0.5, 0.8), (t_su0 + 0.5, -2.6), (t_su0 + 20.0, -2.6), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1),
         (t_c50 + 0.5, -4.0), (t_c40, -0.6 if ON['horizon_coda_lift_5'] else -2.2), (t_c41, -1.6 if ON['horizon_coda_lift_5'] else -3.2),
     ]
@@ -1067,6 +1096,12 @@ def compose():
             " v7 (running hot): 11/8 (3+3+3+2) bowed-tagelharpa & sax counterpoint in est_cadenza_11 bars 4-6 (answering t8 v14) + frost_pulse_5 dawn melody; "
             "ECM FM-Rhodes (nordic_fm_rhodes) & strummed modal bell (fjord_bell) matched 4-bar twin across fjord_crest_7 & aurora_summit_5; "
             "0:32/1:36 arc contrast & 71/114 Hz cohesion polish."
+        )
+    if any(ON[k] for k in ('steel_chorale_horn_8', 'fjord_vibes_phaser_8', 'northern_flat6_coh50_8')):
+        about_str += (
+            " v8 (running hot): 7/4 bowed-tagelharpa + warm French horn + fjord_glass_sax Nordic chorale variation in steel_choir_7 bars 4-7 (answering t2 v16 & t4 v16) + frost_pulse_5 bars 6-7 horn crescendo; "
+            "ECM vibraphone (fjord_vibes: vibes + phaser + pan) & Nordic plate-zither (nordic_plate: plate + pluck) matched twin across fjord_crest_7 & aurora_summit_5; "
+            "0:32 & 4:00 dynamic arc contrast + surgical master cohesion polish."
         )
 
     low_bands = [
@@ -1226,6 +1261,42 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=8800']}, LEV_FX],
             'notes': tracks['fjord_bell'],
         })
+    if ON['fjord_vibes_phaser_8']:
+        track_list.append({
+            'name': 'fjord_vibes',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'modal', 'modes': 'vibes', 'strike': 0.36, 'bright': 0.52, 'decay': '1.6s', 'damp': 0.24}],
+                    'amp': {'a': '2ms', 'd': '1.4s', 's': 0.0, 'r': '420ms'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-11.5dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'phaser', 'rate': 0.26, 'depth': 0.28, 'mix': 0.20},
+                {'type': 'pan', 'pan': 0.34, 'width': 1.25},
+                {'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=7800']},
+                LEV_FX,
+            ],
+            'notes': tracks['fjord_vibes'],
+        })
+        track_list.append({
+            'name': 'nordic_plate',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'modal', 'modes': 'plate', 'strike': 0.40, 'bright': 0.56, 'decay': '1.3s', 'damp': 0.26},
+                        {'type': 'pluck', 'bright': 0.62, 'decay': '0.9s'},
+                    ],
+                    'amp': {'a': '2ms', 'd': '1.1s', 's': 0.0, 'r': '360ms'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-13.5dB', 'pan': -0.34, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'eq', 'bands': ['hp cutoff=460', 'lp cutoff=8400']},
+                LEV_FX,
+            ],
+            'notes': tracks['nordic_plate'],
+        })
 
     song = {
         'tempo': ([
@@ -1251,7 +1322,8 @@ def compose():
                         'peak cutoff=720 q=0.9 gain=-2.8dB',
                         'notch cutoff=3100 q=3.5',
                         'highshelf cutoff=7500 gain=1.2dB',
-                        'lp cutoff=16800 q=0.7',
+                        *(['peak cutoff=114 q=2.8 gain=1.1dB', 'peak cutoff=65 q=2.4 gain=0.5dB', 'peak cutoff=250 q=2.2 gain=0.6dB', 'peak cutoff=540 q=1.8 gain=-0.6dB', 'peak cutoff=2400 q=2.0 gain=0.5dB'] if ON['northern_flat6_coh50_8'] else []),
+                    'lp cutoff=16800 q=0.7',
                     ]},
                     {'type': 'glue', 'threshold': '-21dB', 'ratio': 2.2, 'attack': '16ms', 'release': '115ms', 'knee': 5.0, 'makeup': 1, 'sidechain': 90},
                 ],
