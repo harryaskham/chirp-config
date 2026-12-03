@@ -87,7 +87,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+pitch.mix` | 1 | 1 | `0.45` in 1 |  |
 | `+pitch.semitones` | 1 | 1 | `12` in 1 |  |
 
-## `farfisa`: 2 songs, 3 tracks; as it comes in tracks 2, 5
+## `farfisa`: 2 songs, 4 tracks; as it comes in tracks 2, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
@@ -96,6 +96,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 1 | 1 | `1650` in 5 |  |
 | `+filter.kind` | 1 | 1 | `ladder` in 5 |  |
 | `+filter.q` | 1 | 1 | `2.6` in 5 |  |
+| `+lpc.bits` | 1 | 1 | `6` in 5 |  |
+| `+lpc.mix` | 1 | 1 | `0.48` in 5 |  |
+| `+lpc.noise` | 1 | 1 | `0.1` in 5 |  |
 
 ## `mellotron-flute`: 2 songs, 2 tracks; as it comes in tracks 2, 4
 
