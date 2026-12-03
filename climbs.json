@@ -9965,7 +9965,7 @@
     {
       "id": "chirpers13-t1",
       "song": "songs/chirpers13-t1.yaml",
-      "reference": "chirpers — Track 1 (untitled)",
+      "reference": "chirpers — Copper Horizon",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t1 OUT.wav",
@@ -9981,7 +9981,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 1 (untitled)",
+        "title": "Copper Horizon",
         "track": 1,
         "year": 2026
       },
