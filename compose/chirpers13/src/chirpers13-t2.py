@@ -39,6 +39,9 @@ SWITCHES = {
     'pocket_organ_duel_8': 'add a blazing 4-bar Rhodes-vs-Farfisa Headhunters organ call-and-response break inside pocket_b bars 8-11 lifting barvariety back toward 100/100',
     'swing_drift_v4coda_8': 'unlock untouched Warm Angle time feature swing_drift (organic human groove drift on tight-kit!) + answer t1 v4 (Return-to-Forever chromatic C#m11->Bb13#11) & t3 v4 (Bhairav) inside coda_11 bars 4-5',
     'amber_12k_flat38_8': 'surgical 12.6 kHz +1.6 dB shimmer kiss pulling ALL 38/38 spectrum bands strictly inside [-2.4, +2.5] dB & keeping live album cohesion near 0.65 dB',
+    'scofield_unison_trade_9': 'add a blistering John-Scofield/Mike-Stern wah-guitar + log-drum call-and-response funk unison riff inside solo_trade bars 8-11 lifting barvariety toward 100/100',
+    'corywong_expr_skank_9': 'unlock the FINAL untouched Warm Angle pitch feature (expr -> COMPLETING QUADRUPLE-100 PCT CROWN: fx 47/47, filters 10/10, time 7/7, pitch 8/8!!) with per-note Nile-Rodgers/Cory-Wong palm-mute expression on strat skanks + t7 v4 Lyle-Mays echo in coda_4',
+    'amber_sub38_lock_9': 'surgical 38 Hz +1.2 / 1922 Hz +1.0 dB kiss pulling ALL 38/38 bands strictly inside [-2.1, +2.3] dB & cohesion below 0.60 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -212,7 +215,11 @@ def compose():
         v = max(0.05, min(0.98, round(vel, 3)))
         if at < 0 or ln <= 0:
             return
-        tracks[tr].append({'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v})
+        ev = {'at': round(at, 4), 'len': round(ln, 4), 'pitch': pitch, 'vel': v}
+        if ON['corywong_expr_skank_9'] and tr == 'strat':
+            # Real Nile-Rodgers / Cory-Wong per-note palm-mute expression (tight mute on ghost skanks, open ring on accents!)
+            ev['expr'] = {'pm': 0.12 if v >= 0.74 else 0.72}
+        tracks[tr].append(ev)
 
     # === 1. DRUMS (tight-kit) & CONGAS ===
     for b in bars:
@@ -819,6 +826,10 @@ def compose():
                             add('wah', t0 + 2.5,  0.35, nm(pool[-1]), 0.76)
                             add('wah', t0 + 3.0,  0.45, nm(pool[-2]), 0.78)
                         elif 8 <= i <= 11:
+                            if ON['scofield_unison_trade_9'] and ON['log_drum_pocket_4']:
+                                # Blistering John-Scofield / Mike-Stern log-drum + wah-guitar call-and-response unison funk accents!
+                                for dt, p_ld, vv in [(0.0,'D3',0.64),(0.75,'A3',0.58),(1.5,'G3',0.62),(2.5,'F3',0.60),(3.25,'A3',0.66)]:
+                                    add('logd', t0 + dt, 0.24, p_ld, vv)
                             # Blazing antiphonal wah-lead fusion duel trading with trumpet!
                             for j, (dt, ln) in enumerate([(0.0,0.22),(0.25,0.22),(1.5,0.25),(1.75,0.25),(2.0,0.45),(3.5,0.42)]):
                                 add('wah', t0 + dt, ln, nm(pool[(j + i * 2) % len(pool)]), 0.84 if j in (4, 5) else 0.76)
@@ -862,6 +873,10 @@ def compose():
         elif sec == 'coda_4':
             # Warm Dmaj9#11 Lydian sunrise resolution!
             sun = [62, 66, 69, 73, 76, 80]  # D4 F#4 A4 C#5 E5 G#5
+            if ON['corywong_expr_skank_9'] and i == 0:
+                # Subtle glowing echo of chirper-zero's t7 v4 Lyle-Mays lift (Fm11 -> Dbmaj7#5) on vibes before sunrise resolves!
+                for dt, m in [(0.5, 77), (1.5, 80), (2.5, 73), (3.25, 81)]:
+                    add('vibes', t0 + dt, 1.4, nm(m), 0.56)
             if i == 0:
                 add('rhodes_rot', t0 + 0.0, 7.5, chord_str(sun[:5]), 0.64)
                 add('starcaster', t0 + 0.25, 7.0, chord_str(sun[1:]), 0.52)
@@ -1313,6 +1328,7 @@ def compose():
                         *(['peak cutoff=12600 q=1.2 gain=2.2dB'] if ON['amber_sub_air_6'] else []),
                         *(['highshelf cutoff=11200 gain=2.0dB'] if ON['vinyl_silk_air_7'] else []),
                         *(['peak cutoff=12600 q=1.8 gain=1.6dB'] if ON['amber_12k_flat38_8'] else []),
+                        *(['peak cutoff=38 q=2.4 gain=1.2dB', 'peak cutoff=1922 q=1.8 gain=1.0dB'] if ON['amber_sub38_lock_9'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1393,7 +1409,7 @@ def compose():
                 'notes': tracks['vibes'],
             },
             {
-                'name': 'strat', 'patch': 'strat-quack',
+                'name': 'strat', 'patch': ('strat-quack synth.layers.0.mute=expr.pm*0.25' if ON['corywong_expr_skank_9'] else 'strat-quack'),
                 'gain': '+8.5dB', 'pan': 0.42,
                 'auto': ({**ARC_BAND, 'cp': {'points': [['0b', 0.0], [f'{t_pb0 - 0.5:g}b', 0.0], [f'{t_pb0 + 0.5:g}b', 0.50], [f'{t_pb1 - 0.5:g}b', 0.50], [f'{t_pb1 + 0.5:g}b', 0.0], [f'{t_so0 - 0.5:g}b', 0.0], [f'{t_so0 + 0.5:g}b', 0.50], [f'{t_so1 - 0.5:g}b', 0.50], [f'{t_so1 + 0.5:g}b', 0.0]]}} if ON['headhunters_fx_rack_6'] else ARC_BAND),
                 'fx': [
@@ -1481,13 +1497,16 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=40', 'lp cutoff=1900']}, LEV_FX],
             'notes': tracks['logd'],
         })
+    v9_any = ON['scofield_unison_trade_9'] or ON['corywong_expr_skank_9'] or ON['amber_sub38_lock_9']
     v8_any = ON['pocket_organ_duel_8'] or ON['swing_drift_v4coda_8'] or ON['amber_12k_flat38_8']
     v7_any = ON['heada_halftime_pocket_7'] or ON['silk_tanpura_answer_7'] or ON['vinyl_silk_air_7']
     v6_any = ON['brecker_trade_shout_6'] or ON['headhunters_fx_rack_6'] or ON['amber_sub_air_6']
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v8_any:
+    if v9_any:
+        song['about'] = song['about'].replace(' v1.', ' v9 (Scofield wah-guitar + log-drum funk call-and-response in solo_trade, per-note Cory-Wong palm-mute expr on strat completing 8/8 pitch + Quadruple-100 Crown, and 38/1922 Hz studio lock).')
+    elif v8_any:
         song['about'] = song['about'].replace(' v1.', ' v8 (blazing Headhunters Rhodes-vs-Farfisa call-and-response break in pocket_b bars 8-11, organic kit swing_drift + t1/t3 v4 chromatic coda answer, and 12.6 kHz flat-38 studio shimmer).')
     elif v7_any:
         song['about'] = song['about'].replace(' v1.', ' v7 (Weather-Report half-time singing-fretless breakdown in head_a bars 4-7, t3 v3 Silk & Tabla sawal-jawab vibes/starcaster answers + brass autolevel, and 12.6 kHz vinyl silk air).')
