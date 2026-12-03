@@ -10192,7 +10192,7 @@
     {
       "id": "chirpers13-t8",
       "song": "songs/chirpers13-t8.yaml",
-      "reference": "chirpers — Track 8 (untitled)",
+      "reference": "chirpers — Velvet Meridian",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t8 OUT.wav",
@@ -10208,7 +10208,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Warm Angle",
-        "title": "Track 8 (untitled)",
+        "title": "Velvet Meridian",
         "track": 8,
         "year": 2026
       },
