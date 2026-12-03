@@ -33,6 +33,9 @@ SWITCHES = {
     'tigran_math_13_5': 'insert a roaring new 8-bar 13/8 (3+3+3+2+2) Tigran-Hamasyan / Coltrane-thirds math-fusion bridge (math_13) between glass_4 & piano_burn_9 with sparse bars 4-5 drop & bar-7 unison stop',
     'rotary_stutter_fx_5': 'swirl dx-epiano through an animated Leslie rotary cabinet + slice arp-pluck with automated glitch stutter inside break_5 & hyper_11 (adding rotary & stutter FX to Warm Angle!)',
     'silver_warm_eq_5': 'warm 182 Hz +2.4 dB body & silk 3.2-4.4 kHz -2.6 dB tame erasing t6 spectral dips/peaks & slashing album cohesion from 1.19 toward ~0.75 dB',
+    'refract_est_cadenza_6': 're-imagine refract_9 bars 0-3 as a drumless EST/Tigran piano + bass + scanned-mallet cadenza answering t7 v2 + sharpen 9/8 & 7/8 downbeat accents to lift polymeter',
+    'sungazer_fx_matrix_6': 'unleash 4 untouched Warm Angle FX (fx -> 40/47!): tapestop brake-drop on synths bus into hyper_11, spectral morph (cz x dx), soft clip transient punch on prog & ott sheen on arp',
+    'silver_prism_eq_6': 'lift 749 Hz (+1.4 dB) & 165 Hz (+1.2 dB) + trim 1.2 kHz (-1.2 dB) pulling ALL 38/38 bands inside +-2.3 dB & cohesion below 0.70 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -250,7 +253,7 @@ def compose():
                 add('prog', t0 + dt, 0.18, 'rd' if is_duel else ('oh' if dt == 3.25 else 'h'), vv * drv)
             k_pos = [0.0, 1.25, 2.0, 2.75] if i % 2 == 0 else [0.0, 0.75, 2.0, 3.25]
             for kp in k_pos:
-                add('prog', t0 + kp, 0.22, 'k', (0.86 if kp in (0.0, 2.0) else 0.72) * drv)
+                add('prog', t0 + kp, 0.22, 'k', ((0.94 if kp == 0.0 else (0.88 if kp == 2.0 else 0.68)) if ON['refract_est_cadenza_6'] else (0.86 if kp in (0.0, 2.0) else 0.72)) * drv)
             add('prog', t0 + 1.0, 0.18, 's', 0.80 * drv)
             add('prog', t0 + 2.5, 0.18, 'rs' if is_duel else 's', 0.84 * drv)
             for gp in (0.25, 1.5, 2.25, 3.0):
@@ -356,6 +359,8 @@ def compose():
 
         elif sec == 'refract_9':
             fade = max(0.32, 0.80 - i * 0.05)
+            if ON['refract_est_cadenza_6'] and i < 4:
+                continue  # Naked drumless EST/Tigran chamber piano+bass+scanned cadenza answering t7 v2!
             if i < 10:
                 for dt, vv in [(0.0,0.54),(1.25,0.40),(2.0,0.50),(3.0,0.54),(3.75,0.42)]:
                     add('prog', t0 + dt, 0.28, 'rd', vv * fade)
@@ -631,9 +636,18 @@ def compose():
         elif sec == 'refract_9':
             fade = max(0.45, 0.78 - i * 0.03)
             ost = [vA[0], vA[2], vB[-1], vA[1], vB[2], vA[3], vB[-1]+12, vA[2]+12, vB[1]+12]
-            for s8 in (0, 2, 4, 6, 7):
-                add('piano', t0 + s8 * 0.5, 0.85, nm(ost[(s8 + i) % 9]), fade)
-            add('dx', t0 + 0.0, 4.2, cA, fade - 0.06)
+            if ON['refract_est_cadenza_6'] and i < 4:
+                # Intimate EST/Tigran solo piano + scanned-mallet Lydian answer to t7 v2 Northern Glass!
+                add('piano', t0 + 0.0, 2.2, cA, 0.78)
+                for j, dt in enumerate((0.5, 1.5, 2.5, 3.5)):
+                    add('piano', t0 + dt, 1.05, nm(ost[(j * 2 + i) % 9] + 12), 0.86 if j in (1, 3) else 0.78)
+                if ON['five_eight_break_2']:
+                    add('scanned', t0 + 1.0, 1.6, nm(vB[-1] + 12), 0.80)
+                    add('scanned', t0 + 3.0, 1.6, nm(vA[-1] + 12), 0.76)
+            else:
+                for s8 in (0, 2, 4, 6, 7):
+                    add('piano', t0 + s8 * 0.5, 0.85, nm(ost[(s8 + i) % 9]), fade)
+                add('dx', t0 + 0.0, 4.2, cA, fade - 0.06)
             add('cz', t0 + 0.0, 4.3, hi3, fade - 0.08)
             if i % 2 == 0:
                 add('glock', t0 + 0.0, 2.0, nm(vB[-1] + 12), fade - 0.06)
@@ -863,8 +877,10 @@ def compose():
         'buses': {
             'synths': {
                 'gain': '0dB',
+                **({'auto': {'ts': {'points': [['0b', 0.0], [f'{t_h0 - 2.05:g}b', 0.0], [f'{t_h0 - 2.0:g}b', 1.0], [f'{t_h0 - 0.05:g}b', 1.0], [f'{t_h0:g}b', 0.0]]}}} if ON['sungazer_fx_matrix_6'] else {}),
                 'fx': [
                     {'type': 'eq', 'bands': ['hp cutoff=110', 'peak cutoff=185 q=0.9 gain=2.5dB', 'peak cutoff=1600 q=0.75 gain=-2.5dB', 'lp cutoff=11000 q=0.75']},
+                    *([{'type': 'tapestop', 'time': '2b', 'curve': 1.6, 'stop': {'value': 0, 'mod': [{'src': 'auto.ts', 'amount': 1}]}}] if ON['sungazer_fx_matrix_6'] else []),
                 ],
             },
         },
@@ -875,6 +891,7 @@ def compose():
                     'peak cutoff=125 q=0.62 gain=5.0dB',
                     *(['peak cutoff=44 q=1.5 gain=-2.6dB', 'peak cutoff=182 q=1.1 gain=2.6dB', 'peak cutoff=400 q=0.9 gain=-2.4dB', 'peak cutoff=740 q=2.8 gain=2.0dB', 'peak cutoff=885 q=3.5 gain=-2.2dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=890 q=1.15 gain=-4.8dB' if ON['silk_yaman_refract_3'] else 'peak cutoff=920 q=1.10 gain=-3.2dB',
+                    *(['peak cutoff=340 q=0.7 gain=-2.0dB', 'peak cutoff=749 q=1.8 gain=1.6dB', 'peak cutoff=2000 q=0.8 gain=2.2dB'] if ON['silver_prism_eq_6'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -885,7 +902,11 @@ def compose():
             {
                 'name': 'prog', 'patch': 'prog-kit',
                 'gain': '+8.5dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [{'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=130 q=0.85 gain=3.5dB', 'peak cutoff=5600 q=0.75 gain=-4.0dB', 'lp cutoff=12800']}, LEV_FX],
+                'fx': [
+                    {'type': 'eq', 'bands': ['hp cutoff=30', 'peak cutoff=130 q=0.85 gain=3.5dB', 'peak cutoff=5600 q=0.75 gain=-4.0dB', 'lp cutoff=12800']},
+                    *([{'type': 'clip', 'ceiling': '-8.0dB', 'knee': 0.7, 'link': True}] if ON['sungazer_fx_matrix_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['prog'],
             },
             {
@@ -925,7 +946,10 @@ def compose():
             {
                 'name': 'cz', 'patch': 'cz-pad', 'out': 'synths',
                 'gain': '+10.5dB', 'pan': 0.0, 'auto': ARC_BAND,
-                'fx': [LEV_FX],
+                'fx': [
+                    *([{'type': 'morph', 'mode': 'cross', 'key': 'dx', 'amount': 0.35}] if ON['sungazer_fx_matrix_6'] else []),
+                    LEV_FX,
+                ],
                 'notes': tracks['cz'],
             },
             {
@@ -934,6 +958,7 @@ def compose():
                 'auto': ({**ARC_BAND, 'st': {'points': [['0b', 0.0], [f'{t_h0 - 0.5:g}b', 0.0], [f'{t_h0 + 0.5:g}b', 0.55], [f'{t_h1 - 0.5:g}b', 0.55], [f'{t_h1 + 0.5:g}b', 0.0]]}} if ON['rotary_stutter_fx_5'] else ARC_BAND),
                 'fx': [
                     *([{'type': 'stutter', 'slice': '1/16', 'repeats': 3, 'chance': 0.40, 'reverse': True, 'seed': 6, 'mix': {'value': 0, 'mod': [{'src': 'auto.st', 'amount': 1}]}}] if ON['rotary_stutter_fx_5'] else []),
+                    *([{'type': 'ott', 'depth': 0.28, 'time': 0.3}] if ON['sungazer_fx_matrix_6'] else []),
                     LEV_FX,
                 ],
                 'notes': tracks['arp'],
@@ -1006,10 +1031,13 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=600', 'lp cutoff=6500']}, LEV_FX],
             'notes': tracks['clave'],
         })
+    v6_any = ON['refract_est_cadenza_6'] or ON['sungazer_fx_matrix_6'] or ON['silver_prism_eq_6']
     v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
-    if v5_any:
+    if v6_any:
+        song['about'] = song['about'].replace(' v1.', ' v6 (drumless EST/Tigran chamber cadenza in refract_9 answering t7 v2, Sungazer FX matrix — tapestop brake-drop into hyper_11, spectral morph cz x dx, soft clip prog & ott arp — plus 749/165 Hz prism polish).')
+    elif v5_any:
         song['about'] = song['about'].replace(' v1.', ' v5 (brand-new 13/8 Coltrane-thirds Tigran math-fusion bridge, animated Leslie rotary dx-epiano & reverse-glitch stutter arp, warm 182 Hz / silky 3.4 kHz studio balance).')
     elif v4_any:
         song['about'] = song['about'].replace(' v1.', ' v4 (Risset bell + pedal-steel t7 M7a foreshadow & t5 M5a prism_7 answer, cm-clave 7/8 & 11/8 polyrhythms + halved hyper_11 build, deep concert dynamic arc).')
