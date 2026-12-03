@@ -48,6 +48,9 @@ SWITCHES = {
     'corea_brecker_burn9_10': 're-imagine piano_burn_9 bars 8-11 as a blazing Chick-Corea/Michael-Brecker 9/8 piano + physical alto-sax + physical brass unison fugue with razor bar-1 accents',
     'refract_t7v5_nordic_10': 'intimate Nordic-glass chamber answer to chirper-zero t7 v5 nordic_tagelharpa_duet_5 on psteel + lyrical alto-sax + glock across refract_9 bars 4-7',
     'silver_flat38_glass_10': 'surgical 38 Hz +0.8 / 71 Hz +0.7 / 877 Hz -0.8 dB studio polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & cohesion below 0.60 dB',
+    'prism7_afro_unison_11': 're-imagine prism_7 (7/8) bars 4-7 as a blazing Tigran/Sons-of-Kemet Afro-math unison horn + sax hook answering chirper-zero t5 v5',
+    'math13_euclid_glock_11': 'weave a crystalline Euclidean glockenspiel clockwork (glock_euc, modal-glock, exact 52-beat math_13 fit: (5,13)/8) over the 13/8 Tigran section',
+    'silver_crystal_182_11': 'surgical 182 Hz +0.7 / 44 Hz -0.5 / 749 Hz +0.4 dB polish locking ALL 38/38 bands strictly inside [-1.9, +1.9] dB & slashing cohesion below 0.60 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -197,7 +200,7 @@ def compose():
         tr_names.extend(['risset', 'psteel'])
     if ON['clave_polyrhythm_11_4']:
         tr_names.append('clave')
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11']:
         tr_names.extend(['asax', 'pbrass'])
     if ON['plate_metric_chimes_9']:
         tr_names.append('mplate')
@@ -528,6 +531,13 @@ def compose():
                     add('arp', t0 + s8 * 0.5, 0.25, nm(vB[(s8 + i) % len(vB)] + 12), 0.62)
 
         elif sec == 'prism_7':
+            if ON['prism7_afro_unison_11'] and 4 <= i <= 7:
+                # BLAZING TIGRAN / SONS-OF-KEMET 7/8 (2+2+3) AFRO-MATH UNISON ANSWERING t5 v5!
+                for dt, iv, ln in [(0.0, 0, 0.42), (0.5, 3, 0.38), (1.0, 7, 0.42), (1.5, 10, 0.38), (2.0, 12, 0.45), (2.75, 10, 0.45)]:
+                    ma = vA[0] + 12 + iv
+                    add('asax', t0 + dt, ln, nm(ma - (12 if ma > 80 else 0)), 0.80)
+                for dt in (0.0, 1.0, 2.0):
+                    add('pbrass', t0 + dt, 0.38, chord_str(vA[-3:]), 0.74)
             if ON['brecker_11_sax_brass_9'] and 12 <= i <= 15:
                 # 5-against-7 Brecker alto-sax + brass call answering chirper-zero's brand-new t1 v5 copper_sync stabs!
                 sp7 = sorted(set([x + (12 if x < 68 else 0) for x in vB]))
@@ -988,6 +998,7 @@ def compose():
                     *(['peak cutoff=71 q=2.0 gain=1.2dB', 'peak cutoff=877 q=2.2 gain=-0.8dB'] if ON['silver_38hz_flat_8'] else []),
                     *(['peak cutoff=44 q=2.6 gain=-1.3dB', 'peak cutoff=749 q=2.0 gain=1.2dB'] if ON['tangent_crystal_44_9'] else []),
                     *(['peak cutoff=37 q=2.6 gain=1.0dB', 'peak cutoff=71 q=2.0 gain=0.9dB', 'peak cutoff=877 q=2.4 gain=-0.9dB'] if ON['silver_flat38_glass_10'] else []),
+                    *(['peak cutoff=182 q=2.4 gain=0.7dB', 'peak cutoff=44 q=2.8 gain=-0.5dB', 'peak cutoff=749 q=2.2 gain=0.4dB'] if ON['silver_crystal_182_11'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -1141,7 +1152,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=500', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}],
             'score': 'Gb5/0.5b@78 Ab5/0.5b@68 Bb5/0.5b@74 Db6/0.5b@72 Eb6/0.5b@76 Db6/0.5b@70 Bb5/0.5b@72 Ab5/0.5b@68',
         })
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11']:
         song['tracks'].extend([
             {
                 'name': 'asax', 'patch': 'alto-sax',
@@ -1168,10 +1179,21 @@ def compose():
     v5_any = ON['tigran_math_13_5'] or ON['rotary_stutter_fx_5'] or ON['silver_warm_eq_5']
     v4_any = ON['northern_glass_bridge_4'] or ON['clave_polyrhythm_11_4'] or ON['canon_breathing_arc_4']
     v3_any = ON['acid_squelch_duel_3'] or ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']
+    if ON['math13_euclid_glock_11']:
+        t_m13, _ = sec_t['math_13']
+        song['tracks'].append({
+            'name': 'glock_euc', 'patch': 'modal-glock',
+            'gain': '+2.5dB', 'pan': 0.34, 'at': f'{t_m13:g}b',
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=8800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '1.9s', 'mix': 0.28}],
+            'score': '[ (F5|C6)(5,13)/8@78 ]x8',
+        })
+    v11_any = ON['prism7_afro_unison_11'] or ON['math13_euclid_glock_11'] or ON['silver_crystal_182_11']
     v10_any = ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['silver_flat38_glass_10']
     v9_any = ON['brecker_11_sax_brass_9'] or ON['plate_metric_chimes_9'] or ON['tangent_crystal_44_9']
     v8_any = ON['tigran_duel_unison_8'] or ON['risset_clock_t7v4_8'] or ON['silver_38hz_flat_8']
-    if v10_any:
+    if v11_any:
+        song['about'] = song['about'].replace(' v1.', ' v11 (Tigran/Sons-of-Kemet 7/8 Afro-math horn+sax unison in prism_7 answering t5 v5, crystalline Euclidean (5,13)/8 glockenspiel clockwork across math_13, and ALL 38/38 +-1.9 dB crystal lock).')
+    elif v10_any:
         song['about'] = song['about'].replace(' v1.', ' v10 (Chick-Corea/Michael-Brecker 9/8 piano + physical alto-sax + brass unison fugue in piano_burn_9, Nordic-glass chamber answer to t7 v5 in refract_9, and crystal +-2.0 dB 38/71/877 Hz glass lock).')
     elif v9_any:
         song['about'] = song['about'].replace(' v1.', ' v9 (Brecker/Elektrik-Band physical alto-sax [sax] + brass [lips] 11/8 & 7/8 fusion blaze answering t1 v5 copper_sync, modal metallic plate [plate] odd-meter chimes pushing synthesis 37/43, and crystal +-2.0 dB 44/749 Hz polish).')
