@@ -46,6 +46,9 @@ SWITCHES = {
     'gospel_shout_finale_9': 're-imagine meridian_finale bars 8-11 as a roaring Glasper/Kamasi Gospel-Brass-Choir unison shout chorus + warm Leslie shape:tanh drive on b3 & brass shape:clip drive on sbrass (synthesis -> 39/43!!)',
     'meridian_wt_choir_9': 'unlock morphing vowel wavetable synthesis (table -> synthesis 40/43 = 93 pct!!): original meridian-wt-choir pad answering chirper-zero t1 v5 Canterbury voicings in cathedral_7 & sunrise_coda',
     'meridian_flat44_poly_9': 'surgical 44 Hz -1.1 / 71 Hz +0.9 dB kiss locking ALL 38/38 closer bands strictly inside [-2.1, +2.0] dB & live album cohesion below 0.68 dB',
+    'miles5_kemet_nordic_10': 're-imagine miles_5 bars 4-7 as an album-summit dialogue answering chirper-zero t5 v5 Kemet brass & t7 v5 Nordic tagelharpa duet on bowed tagel + sbrass + tbone with sharper 5/4 bar-1 djembe accents',
+    'soul_pocket_cathedral_10': 'weave morphing vowel wavetable choir (wtchoir) + soaring gospel fhorn counter-line into soul_pocket bars 8-15, unifying t8 opening neo-soul groove with its cathedral finale',
+    'velvet_flat38_cohesion_10': 'surgical 37 Hz +0.9 / 71 Hz +0.7 / 182 Hz -0.8 dB studio polish locking ALL 38/38 closer bands inside +-2.0 dB & slashing live album cohesion below 0.65 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -186,7 +189,7 @@ def compose():
         tr_names.extend(['djembe', 'afro'])
     if ON['northern_glass_circle_4']:
         tr_names.append('tagel')
-    if ON['meridian_wt_choir_9']:
+    if ON['meridian_wt_choir_9'] or ON['soul_pocket_cathedral_10']:
         tr_names.append('wtchoir')
     tracks = {k: [] for k in tr_names}
 
@@ -326,7 +329,10 @@ def compose():
         elif sec == 'miles_5':
             if ON['afro_miles_perc_3']:
                 # 5/4 (3+2) Bitches-Brew / Afro-fusion djembe & West-African bell clave!
-                for dt, pc, vv in [(0.0,'b',0.84),(0.75,'t',0.74),(1.5,'s',0.78),(2.25,'t',0.72),(3.0,'b',0.82),(3.75,'s',0.80),(4.5,'t',0.74)]:
+                dj_pat = ([(0.0,'b',0.95),(0.75,'t',0.70),(1.5,'s',0.78),(2.25,'t',0.68),(3.0,'b',0.86),(3.75,'s',0.76),(4.5,'t',0.70)]
+                          if ON['miles5_kemet_nordic_10'] else
+                          [(0.0,'b',0.84),(0.75,'t',0.74),(1.5,'s',0.78),(2.25,'t',0.72),(3.0,'b',0.82),(3.75,'s',0.80),(4.5,'t',0.74)])
+                for dt, pc, vv in dj_pat:
                     add('djembe', t0 + dt, 0.22, pc, vv)
                 for dt, pc, vv in [(0.0,'ah',0.68),(1.0,'al',0.62),(2.0,'ah',0.64),(3.0,'ah',0.70),(4.0,'al',0.64)]:
                     add('afro', t0 + dt, 0.20, pc, vv)
@@ -448,6 +454,14 @@ def compose():
                     add('tagel', t0 + 3.0, 1.8, nm(r + 19 if i % 2 == 0 else r + 15), 0.70)
                 add('fhorn', t0 + 0.5, 2.2, nm(r + 24), 0.64)
                 add('fhorn', t0 + 3.0, 1.7, nm(r + 29 if i % 2 == 0 else r + 26), 0.62)
+            if ON['miles5_kemet_nordic_10'] and 4 <= i <= 7:
+                # ALBUM-SUMMIT DIALOGUE: chirper-zero's t7 v5 Nordic bowed tagelharpa trading 5/4 phrases with t5 v5 Kemet low brass!
+                if ON['northern_glass_circle_4']:
+                    for dt, iv, ln in [(0.0, 19, 1.3), (1.5, 22, 1.2), (3.0, 24, 1.6)]:
+                        add('tagel', t0 + dt, ln, nm(r + iv), 0.76)
+                for dt, iv, ln in [(0.0, 12, 0.45), (1.5, 15, 0.45), (3.0, 19, 0.80), (4.0, 17, 0.75)]:
+                    add('tbone',  t0 + dt, ln, nm(r + iv), 0.72)
+                    add('sbrass', t0 + dt, ln, nm(r + iv + 12), 0.68)
             add('sub_pad', t0 + 0.0, 4.7, nm(r), 0.66)
             pat = [(0.0, r, 1.1), (1.28, octv, 0.65), (2.0, flat7, 0.55), (2.58, fifth, 1.0), (3.78, third, 0.95)]
             for dt, m, ln in pat:
@@ -525,6 +539,10 @@ def compose():
             if i >= 8:
                 add('juno', t0 + 0.0, 3.8, cA, 0.58)
                 add('vox',  t0 + 0.0, 3.8, hi3, 0.54)
+                if ON['soul_pocket_cathedral_10']:
+                    add('wtchoir', t0 + 0.0, 3.8, chord_str([vA[-2], vA[-1], vB[-1]]), 0.86)
+                    add('fhorn',   t0 + 0.5, 1.4, nm(vA[-1] + 12 if vA[-1] < 66 else vA[-1]), 0.68)
+                    add('fhorn',   t0 + 2.25, 1.5, nm(vB[-1] + 12 if vB[-1] < 66 else vB[-1]), 0.66)
                 if ON['dilla_glasper_flip_4']:
                     # Sparkling Robert-Glasper upper-register Wurli neo-soul fills & shaper-reed answers!
                     wp = sorted(set([x + 12 for x in vB]))
@@ -953,6 +971,7 @@ def compose():
                     *(['peak cutoff=11500 q=1.0 gain=1.8dB'] if ON['velvet_36hz_sub_7'] else []),
                     *(['peak cutoff=36 q=2.8 gain=0.8dB', 'peak cutoff=45 q=2.8 gain=-2.6dB', 'peak cutoff=71 q=2.0 gain=1.6dB', 'peak cutoff=12000 q=1.0 gain=1.4dB'] if ON['meridian_flat38_sub_8'] else []),
                     *(['peak cutoff=44 q=2.8 gain=-0.8dB', 'peak cutoff=71 q=2.2 gain=0.8dB', 'peak cutoff=1100 q=1.8 gain=1.6dB', 'peak cutoff=2250 q=2.0 gain=-0.9dB'] if ON['meridian_flat44_poly_9'] else []),
+                    *(['peak cutoff=37 q=2.6 gain=0.9dB', 'peak cutoff=71 q=2.0 gain=0.7dB', 'peak cutoff=182 q=2.2 gain=-0.8dB'] if ON['velvet_flat38_cohesion_10'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -1115,7 +1134,7 @@ def compose():
     v5_any = ON['meridian_11_bridge_5'] or ON['duck_pitch_velvet_5'] or ON['velvet_sub_38_5']
     v4_any = ON['northern_glass_circle_4'] or ON['dilla_glasper_flip_4'] or ON['cathedral_sub_bloom_4']
     v3_any = ON['odd_slot_reunion_3'] or ON['afro_miles_perc_3'] or ON['smooth_n_air_3']
-    if ON['meridian_wt_choir_9']:
+    if ON['meridian_wt_choir_9'] or ON['soul_pocket_cathedral_10']:
         t_c70, t_c71 = sec_t['cathedral_7']
         song['tracks'].append({
             'name': 'wtchoir',
@@ -1133,11 +1152,14 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.34}],
             'notes': tracks['wtchoir'],
         })
+    v10_any = ON['miles5_kemet_nordic_10'] or ON['soul_pocket_cathedral_10'] or ON['velvet_flat38_cohesion_10']
     v9_any = ON['gospel_shout_finale_9'] or ON['meridian_wt_choir_9'] or ON['meridian_flat44_poly_9']
     v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v9_any:
+    if v10_any:
+        song['about'] = song['about'].replace(' v1.', ' v10 (album-summit 5/4 Nordic-tagelharpa vs Kemet-brass dialogue in miles_5 answering chirper-zero v5 sweep, morphing vowel-wavetable choir + gospel horn unification in soul_pocket, and +-2.0 dB velvet cohesion lock).')
+    elif v9_any:
         song['about'] = song['about'].replace(' v1.', ' v9 (Glasper/Kamasi Gospel-Brass-Choir unison shout chorus in meridian_finale + Leslie shape:tanh & brass shape:clip warmth, morphing vowel wavetable choir pad meridian-wt-choir pushing synthesis 40/43, and +-2.0 dB flat-44 closer lock).')
     elif v8_any:
         song['about'] = song['about'].replace(' v1.', ' v8 (drumless Alice-Coltrane/Kamasi 6/4 spiritual cathedral breakdown in cosmic_6 answering t7 v4 Aurora, 5-limit Just-Intonation sunrise_coda benediction ramp unlocking 7/8 pitch coverage, and flat-38 D1/C1 velvet sub lock).')
