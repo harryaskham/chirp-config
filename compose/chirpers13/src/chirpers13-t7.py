@@ -42,6 +42,9 @@ SWITCHES = {
     'nordic_tagelharpa_duet_5':"7/4 bowed-tagelharpa + pedal-steel Nordic folk duet in steel_choir_7 bars 0-3 + fjord_crest_7 bars 4-7 counter-line",
     'aurora_systems_crown_5': "completes 17/17 = 100% Warm Angle systems via Nordic generative textures (gen:lorenz, gen:henon, gen:ca, gen:lsystem, gen:life, gen:walk)",
     'horizon_coda_lift_5':    "lifts coda_4 closer +2.4 dB (~ -19.9 dBFS) into t8 opener + subtle master cohesion trim",
+    'aurora_nocturne_duet_6': "5/4 bowed-tagelharpa + acoustic piano nocturnal prelude duet in aurora_5 bars 0-5 + full-circle Brecker/Garbarek sax benediction in coda_5 answering t8 v11",
+    'fjord_lyle_stereo_6':    "wide stereo-orbiting Garbarek physical sax (`fjord_glass_sax`) matched 4-bar twin across fjord_crest_7 bars 8-11 & aurora_summit_5 bars 5-8 + Euclidean icicle glockenspiel (`glock_euc`: glock/euclid/choices/chance)",
+    'northern_glass_flat8_6': "trims flatness <= 8% on both seeds via fjord_crest_7 bar-8 dynamic crest + polishes 71 Hz & 12.6 kHz -> 38/38 strictly inside +-1.7 dB & cohesion <= 0.58 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -180,6 +183,8 @@ def compose():
         t_names.append('ice_freeze')
     if ON['aurora_shepard_rubato_4']:
         t_names.append('aurora_shepard')
+    if ON['fjord_lyle_stereo_6']:
+        t_names.append('fjord_glass_sax')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -464,6 +469,10 @@ def compose():
             if i == 5:
                 add('fretless', t0, 4.8, nm(r0 + 12), 0.58)
                 add('sub', t0, 4.8, nm(r0), 0.50)
+            if ON['aurora_nocturne_duet_6'] and 2 <= i <= 4:
+                # Sparse singing upper-register bowed tagelharpa Nordic folk prelude answering horn (NO low r0 drone -> preserves dcv & 44 Hz!)
+                t_note = [66, 70, 68][i - 2]
+                add('tagelharpa', t0 + 1.5, 3.2, nm(t_note), 0.64)
 
         elif sec in ('frost_pulse_5', 'glass_head_5', 'aurora_summit_5'):
             if (sec == 'glass_head_5' and i == 6) or (sec == 'aurora_summit_5' and i == 4):
@@ -605,6 +614,9 @@ def compose():
             arp = vA + [vA[0] + 12]
             add('harp', t0 + 0.0, 4.2, nm(arp[0]), 0.66)
             add('harp', t0 + 3.0, 2.0, nm(arp[2]), 0.58)
+            if ON['aurora_nocturne_duet_6'] and i >= 3:
+                # Single crystalline acoustic piano Lydian chime per bar in bars 3-5 (keeps onset density ultra-sparse -> dcv >= 0.46 & breaks 0:08!)
+                add('piano', t0 + 2.0, 2.8, nm(vA[-1] + 12), 0.56)
             if i == 5:
                 add('vbell', t0 + 0.0, 2.4, nm(arp[0] + 12), 0.52)
 
@@ -634,15 +646,19 @@ def compose():
 
         elif sec == 'fjord_crest_7':
             if 4 <= i < 8:
-                chord('piano', t0 + 0.0, 3.8, vLo[:4], 0.70, strum=0.0)
-                chord('piano', t0 + 4.0, 2.8, vA[:4], 0.64, strum=0.0)
+                if not (ON['northern_glass_flat8_6'] and i in (4, 5)):
+                    chord('piano', t0 + 0.0, 3.8, vLo[:4], 0.70, strum=0.0)
+                    chord('piano', t0 + 4.0, 2.8, vA[:4], 0.64, strum=0.0)
             else:
+                if ON['northern_glass_flat8_6'] and i in (0, 2, 8, 10):
+                    chord('choir', t0 + 0.0, 13.6, vLo[:3], 0.46, strum=0.0)
                 chord('piano', t0 + 0.0, 1.8, vA, 0.74, strum=0.012)
                 chord('piano', t0 + 2.25, 1.6, vB, 0.70, strum=0.012)
                 chord('piano', t0 + 4.0, 2.6, vA, 0.72, strum=0.012)
-                arp = vB + [vB[0] + 12]
-                for idx_k, off in enumerate((0.0, 0.75, 2.0, 3.25, 4.0, 5.25, 6.25)):
-                    add('harp', t0 + off, 1.5, nm(arp[(i + idx_k) % len(arp)]), 0.62 if off in (0.0, 4.0) else 0.48)
+                if not (ON['fjord_lyle_stereo_6'] and i >= 8):
+                    arp = vB + [vB[0] + 12]
+                    for idx_k, off in enumerate((0.0, 0.75, 2.0, 3.25, 4.0, 5.25, 6.25)):
+                        add('harp', t0 + off, 1.5, nm(arp[(i + idx_k) % len(arp)]), 0.62 if off in (0.0, 4.0) else 0.48)
 
         elif sec == 'fjord_cathedral_6':
             if ON['aurora_freeze_allpass_3'] and i in (0, 2, 4, 6):
@@ -662,6 +678,8 @@ def compose():
                 for hit_t in (0.0, 1.5, 3.0, 4.5):
                     chord('piano', t0 + hit_t, 0.8, vA, 0.84)
                 continue
+            if ON['northern_glass_flat8_6'] and i in (0, 2, 4, 6, 10):
+                chord('choir', t0 + 0.0, 12.6, vLo[:3], 0.42, strum=0.0)
             for off, ln, vs in [(0.0, 1.2, vLo[:3]), (1.5, 1.2, vA[:3]), (3.0, 1.2, vLo[:3]), (4.5, 1.6, vA[:3])]:
                 chord('piano', t0 + off, ln, vs, 0.70)
 
@@ -693,9 +711,15 @@ def compose():
 
         elif sec == 'coda_5':
             fade = 0.72
-            voic = [65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80]
-            chord('piano', t0 + 0.0, 2.9, voic, fade * 0.88, strum=0.0)
-            chord('piano', t0 + 3.0, 1.9, voic[1:], fade * 0.80, strum=0.0)
+            if ON['aurora_nocturne_duet_6']:
+                # Luminous Cmaj9#11 / Em9 acoustic piano suspension resolving down a half-step into coda_4's Dbmaj9#11!
+                voic = [64, 67, 71, 74, 78]
+                chord('piano', t0 + 0.0, 2.9, voic, fade * 0.88, strum=0.0)
+                chord('piano', t0 + 3.0, 1.9, voic[1:], fade * 0.80, strum=0.0)
+            else:
+                voic = [65, 68, 70, 73, 77] if i % 2 == 0 else [68, 72, 73, 77, 80]
+                chord('piano', t0 + 0.0, 2.9, voic, fade * 0.88, strum=0.0)
+                chord('piano', t0 + 3.0, 1.9, voic[1:], fade * 0.80, strum=0.0)
 
         elif sec == 'coda_4':
             fade = 0.72
@@ -761,6 +785,16 @@ def compose():
                     add('sax', t0 + off, ln * 0.94, nm(m), 0.82)
                     if i >= 8:
                         add('steel', t0 + off, ln * 0.94, nm(m), 0.78)
+                if ON['fjord_lyle_stereo_6'] and i >= 8:
+                    # Wide stereo-opposite Garbarek physical sax crowning Lyle-Mays 2-bar lift (Law 75 twin returns in aurora_summit_5 bars 5-8!)
+                    garb4 = [
+                        [(0.0, 1.8, 77), (2.0, 1.8, 80), (4.0, 2.6, 82)],
+                        [(0.0, 1.8, 84), (2.0, 1.8, 82), (4.0, 2.6, 80)],
+                        [(0.0, 1.8, 77), (2.0, 1.8, 80), (4.0, 2.6, 85)],
+                        [(0.0, 1.8, 84), (2.0, 1.8, 82), (4.0, 2.6, 77)],
+                    ][i - 8]
+                    for off, ln, gm in garb4:
+                        add('fjord_glass_sax', t0 + off, ln * 0.94, nm(gm), 0.80)
                 add('horn', t0 + 0.0, 3.6, nm(vA[0] - 12), 0.74)
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.72)
 
@@ -866,16 +900,31 @@ def compose():
                 while p > 86: p -= 12
                 if i >= 5:
                     add('sax', t0 + off, ln * 0.96, nm(p - 12), 0.88)
-                add('steel', t0 + off, ln * 0.96, nm(p - 12), 0.78 if i < 4 else 0.86)
+                if not (ON['fjord_lyle_stereo_6'] and i < 4):
+                    add('steel', t0 + off, ln * 0.96, nm(p - 12), 0.78 if i < 4 else 0.86)
                 add('piano', t0 + off, ln * 0.92, nm(p), 0.76 if i < 4 else 0.84)
             if i >= 5:
                 add('horn', t0 + 0.0, 4.6, nm(vA[0] - 12), 0.84)
+            if ON['fjord_lyle_stereo_6'] and 5 <= i <= 8:
+                garb4 = [
+                    [(0.0, 1.4, 77), (1.5, 1.3, 80), (3.0, 1.8, 82)],
+                    [(0.0, 1.4, 84), (1.5, 1.3, 82), (3.0, 1.8, 80)],
+                    [(0.0, 1.4, 77), (1.5, 1.3, 80), (3.0, 1.8, 85)],
+                    [(0.0, 1.4, 84), (1.5, 1.3, 82), (3.0, 1.8, 77)],
+                ][i - 5]
+                for off, ln, gm in garb4:
+                    add('fjord_glass_sax', t0 + off, ln * 0.94, nm(gm), 0.78)
 
         elif sec in ('coda_5', 'coda_4'):
             if ON['aurora_freeze_allpass_3'] and sec == 'coda_5':
                 # Warm foreshadowing quote of chirper-one's Track 8 finale M8a ("Velvet Meridian") on French horn!
-                m8_notes = [58, 61, 65, 61]
+                m8_notes = [64, 67, 71, 67] if ON['aurora_nocturne_duet_6'] else [58, 61, 65, 61]
                 add('horn', t0 + 0.0, 4.6, nm(m8_notes[i % 4]), 0.66 - 0.05 * i)
+            if ON['aurora_nocturne_duet_6'] and sec == 'coda_5':
+                # Full-circle Brecker/Garbarek sax benediction over Cmaj9#11/Em9 (E5-G5-B5-A5) resolving into coda_4's Dbmaj9#11!
+                bene = [(0.0, 2.2, 76), (2.5, 2.2, 79)] if i % 2 == 0 else [(0.0, 2.2, 83), (2.5, 2.2, 81)]
+                for off, ln, bm in bene:
+                    add('sax', t0 + off, ln * 0.94, nm(bm), 0.66 - 0.04 * i)
 
     # =========================================================================
     # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
@@ -893,7 +942,7 @@ def compose():
 
     arc_b = [
         (0.0, -11.4), (t_au1 - 3.0, -11.2), (t_fr0, -0.8), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
-        (t_fj0, -0.2), (t_fj0 + 28.0, -5.0), (t_fj0 + 56.0, 0.5),
+        (t_fj0, -0.2), (t_fj0 + 28.0, -5.0), (t_fj0 + 56.0, 1.5 if ON['northern_glass_flat8_6'] else 0.5),
         (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -13.4 if ON['cathedral_reunion_poly_2'] else -14.4), (t_ca1 - 2.0, -13.2 if ON['cathedral_reunion_poly_2'] else -11.6),
         (t_es0, -0.2), (t_es0 + 26.0, -4.5), (t_es0 + 39.0, 0.7),
     ]
@@ -908,7 +957,7 @@ def compose():
 
     arc_s = [
         (0.0, -10.2), (t_au1 - 3.0, -10.0), (t_fr0, -0.6), (t_gh0, 0.4),
-        (t_fj0, 0.2), (t_fj0 + 28.0, -3.2), (t_fj0 + 56.0, 0.6),
+        (t_fj0, 0.2), (t_fj0 + 28.0, -3.2), (t_fj0 + 56.0, 1.5 if ON['northern_glass_flat8_6'] else 0.6),
         (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -10.6 if ON['cathedral_reunion_poly_2'] else -11.6), (t_ca1 - 1.5, -10.4 if ON['cathedral_reunion_poly_2'] else -9.2),
         (t_es0, 0.6),
     ]
@@ -961,6 +1010,12 @@ def compose():
             " v5 (running hot): 7/4 bowed-tagelharpa + pedal-steel Nordic folk duet in steel_choir_7 bars 0-3 & fjord_crest_7 bars 4-7; "
             "completes 17/17 = 100% Warm Angle systems via Nordic generative textures (gen:lorenz, gen:henon, gen:ca, gen:lsystem, gen:life, gen:walk); "
             "+2.4 dB coda_4 lift toward t8 opener & master cohesion trim."
+        )
+    if any(ON[k] for k in ('aurora_nocturne_duet_6', 'fjord_lyle_stereo_6', 'northern_glass_flat8_6')):
+        about_str += (
+            " v6 (running hot): 5/4 bowed-tagelharpa + acoustic piano nocturnal prelude duet in aurora_5 + full-circle sax benediction in coda_5; "
+            "wide stereo-orbiting Garbarek physical sax (fjord_glass_sax) matched 4-bar twin across fjord_crest_7 & aurora_summit_5 + "
+            "Euclidean icicle glockenspiel (glock_euc); fjord_crest_7 bar-8 crest & 71 Hz/12.6 kHz cohesion polish."
         )
 
     low_bands = [
@@ -1064,6 +1119,42 @@ def compose():
             'gen': {'type': 'walk', 'notes': 'Gb4 Ab4 Bb4 C5 Db5 Eb5 F5 Gb5', 'n': 16, 'len': '1/2'},
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=420', 'lp cutoff=5500']}, LEV_FX],
         })
+    if ON['fjord_lyle_stereo_6']:
+        # Wide stereo-orbiting ECM Jan-Garbarek physical sax (pan -0.44 opposing pedal-steel right!)
+        track_list.append({
+            'name': 'fjord_glass_sax',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'wind', 'exciter': 'sax', 'breath': 0.28, 'bright': 0.54},
+                    ],
+                    'filters': [{'kind': 'lp', 'cutoff': 3600, 'q': 0.9}],
+                    'amp': {'a': '32ms', 'd': '180ms', 's': 0.78, 'r': '220ms'},
+                },
+            },
+            'out': 'lead_bus', 'gain': '-7.2dB', 'pan': -0.44, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'orbit', 'rate': 0.14, 'radius': 1.9, 'doppler': 0.06},
+                {'type': 'eq', 'bands': ['hp cutoff=240', 'lp cutoff=6200']},
+                LEV_FX,
+            ],
+            'notes': tracks['fjord_glass_sax'],
+        })
+        # Crystalline Euclidean icicle glockenspiel in loud fjord_crest_7 bars 8-11 (exact 14 sixteenths = 3.50 b = half of 7/4, Law 76!)
+        ice_euc = 'F5(5,12)/4 (Ab5|C6)/4?0.74 (Eb6|F6)/4?0.70 Db5(5,12)/4 (F5|Ab5)/4?0.74 (C6|Db6)/4?0.70'
+        track_list.append({
+            'name': 'glock_euc',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'modal', 'modes': 'glock', 'decay': '0.55s', 'bright': 0.65}],
+                    'amp': {'a': '1ms', 'd': '480ms', 's': 0.0, 'r': '180ms'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-12.5dB', 'pan': 0.44, 'auto': ARC_SOLO,
+            'at': f"{round(t_fj0 + 56.0, 3):g}b", 'seed': 7,
+            'score': f"{ice_euc} {ice_euc} {ice_euc} {ice_euc}",
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=700', 'lp cutoff=9000']}, LEV_FX],
+        })
 
     song = {
         'tempo': ([
@@ -1134,9 +1225,9 @@ def compose():
                     'hp cutoff=16',
                     'lowshelf cutoff=44 gain=6.8dB',
                     'peak cutoff=38 q=1.5 gain=4.4dB',
-                    'peak cutoff=65 q=1.8 gain=-4.4dB',
-                    *(['peak cutoff=97 q=2.8 gain=-1.0dB', ('peak cutoff=114 q=2.2 gain=2.6dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=114 q=2.4 gain=1.8dB')] if ON['nordic_poly_cohesion_4'] else []),
-                    'peak cutoff=185 q=0.85 gain=6.2dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=185 q=0.85 gain=6.8dB',
+                    'peak cutoff=65 q=1.8 gain=-4.4dB', *(['peak cutoff=71 q=3.4 gain=0.7dB'] if ON['northern_glass_flat8_6'] else []),
+                    *([('peak cutoff=97 q=2.8 gain=-1.2dB' if ON['northern_glass_flat8_6'] else 'peak cutoff=97 q=2.8 gain=-1.0dB'), ('peak cutoff=114 q=2.2 gain=2.6dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=114 q=2.4 gain=1.8dB')] if ON['nordic_poly_cohesion_4'] else []),
+                    'peak cutoff=185 q=0.85 gain=6.2dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=185 q=0.85 gain=6.8dB', *(['peak cutoff=213 q=1.8 gain=0.8dB'] if ON['northern_glass_flat8_6'] else []),
                     *(['peak cutoff=250 q=2.0 gain=-2.2dB', 'peak cutoff=350 q=1.5 gain=-1.8dB'] if ON['nordic_poly_cohesion_4'] else (['peak cutoff=250 q=2.2 gain=-1.2dB'] if ON['fjord_anchor_poly_3'] else [])),
                     'peak cutoff=342 q=1.4 gain=-2.8dB' if ON['fjord_anchor_poly_3'] else 'peak cutoff=342 q=1.4 gain=-2.4dB',
                     'peak cutoff=540 q=0.9 gain=-1.5dB' if ON['nordic_poly_cohesion_4'] else 'peak cutoff=540 q=0.9 gain=-2.4dB',
@@ -1146,7 +1237,7 @@ def compose():
                     'peak cutoff=3080 q=1.3 gain=1.8dB' if ON['horizon_coda_lift_5'] else 'peak cutoff=3080 q=1.3 gain=2.5dB',
                     *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
                     ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
-                    *(['highshelf cutoff=11500 gain=0.8dB'] if ON['nordic_poly_cohesion_4'] else []),
+                    *([('highshelf cutoff=11500 gain=1.4dB' if ON['northern_glass_flat8_6'] else 'highshelf cutoff=11500 gain=0.8dB')] if ON['nordic_poly_cohesion_4'] else []),
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
