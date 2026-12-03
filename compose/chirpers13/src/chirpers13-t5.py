@@ -4,22 +4,22 @@
 Style: Afro-jazz / Ethio-jazz polyrhythmic brass-and-percussion fusion
        (Mulatu Astatke / Fela Kuti / Tony Allen / Sons of Kemet spirit).
 Key: B Dorian / E Tezeta-minor (blooming out of t4's E Lydian) -> C#m11 / A-F major-third shifts ->
-     dark flat-key Eb-B-G nocturne (quoting t4 M4a) -> F# Dorian 7/4 -> D Dorian 5/4 ->
-     B-Eb-G-F# shout -> F#m11 / A Lydian twilight coda (handing straight into t6 "Silver Tangent"!).
+     dark flat-key Eb-B-G nocturne (quoting t4 M4a & t6 M6a) -> F# Dorian 7/4 -> 9/8 Balkan-Ethio brass chase ->
+     D Dorian 5/4 -> B-Eb-G-F# shout -> F#m11 / A Lydian twilight coda (handing straight into t6 "Silver Tangent"!).
 Tempo: 116 bpm, event_stable: true, true_peak: true, loudness: -11.5, ceiling: -1dB.
-Meters: 6/4 (12/8 Afrobeat 6:4 / 4:3 clave!) <-> 5/4 (Sons-of-Kemet tuba) <-> 7/4 (Ethio-funk) <-> 6/4+4/4 coda.
-Form (arithmetic, 9 sections, 87 bars, 502 beats @ 116 bpm = 259.7 s + 4 s tail):
-  1. ethio_dusk_6     (6 x 6/4 = 36 b)  Quiet A: Mulatu vibes + djembe + muted trumpet + shekere (E/B Tezeta)
-  2. clave_groove_6   (8 x 6/4 = 48 b)  12/8 Afrobeat clave pocket: afro-perc + djembe + dusty/room kit + tuba + strat-crunch + farfisa
-  3. addis_head_6    (12 x 6/4 = 72 b)  M5a "Addis Clave" A(chamber)-B(full brass + bar-6 stop-time)-A'(horn anthem!)
-  4. kemet_tuba_5    (12 x 5/4 = 60 b)  M5b "Red Earth Tuba" 5/4 over Warm Angle major-third shifts (bars 4-7 naked tuba+djembe+claps!)
-  5. nocturne_6      (10 x 6/4 = 60 b)  Quiet B: dark flat-key Eb-B-G brass chorale quoting t4 M4a on muted trumpet + trombone!
-  6. highlife_7      (12 x 7/4 = 84 b)  F# Dorian 7/4 Afro-funk solo (strat-crunch + farfisa -> bars 4-5 half-time -> shaper-reed summit!)
-  7. drum_brass_5    (10 x 5/4 = 50 b)  D Dorian 5/4 duel: bars 0-3 naked percussion+tuba solo -> bars 4-9 antiphonal horn shouts!
-  8. red_earth_shout_6(10 x 6/4 = 60 b) Ascending B->Eb->G->F# M5a brass summit + bar-4 handclap/tuba break!
-  9. coda_6 + coda_4 (3x6/4+4x4/4=34 b) Quiet C: acoustic piano + vibes + sub + soft ride in F#m11 / A Lydian into t6 "Silver Tangent"!
+Meters: 6/4 (12/8 Afrobeat clave) <-> 5/4 (Sons-of-Kemet tuba) <-> 7/4 (Afro-funk) <-> 9/8 (2+2+2+3 Balkan-Ethio) <-> 6/4+4/4 coda.
 
-v1 (3 Dec 2026): initial composition of "Red Earth Brass".
+v1 (3 Dec 2026): initial composition of "Red Earth Brass" (87 bars / 504 beats / 272.2 s).
+v2 (3 Dec 2026, running hot — 3 modular switches, all-off byte-identical to v1):
+  1. balkan_ethio_9_2: brand-new 8-bar 9/8 (2+2+2+3 = 4.5 b, 36 b / 18.6 s) Balkan-meets-Ethio street-brass
+     chase (balkan_chase_9) between highlife_7 & drum_brass_5 — zero farfisa/strat/vibes/bass (pure roaring
+     tuba + djembe + afro-perc + shaper-reed + horn-section + trombone + bar-7 unison stop, foreshadowing t6's 9/8!).
+  2. afro_wah_trade_2: rewrites highlife_7 with envelope-filter auto-wah strat-crunch (adding `wah` FX to
+     Warm Angle coverage!) trading blazing Fela/Ebo-Taylor phrases against Farfisa organ (bars 0-3), a raw
+     djembe+afro+tuba+wah breakdown (bars 4-5), and shaper-reed + wah-strat interplay (bars 6-11).
+  3. tangent_echo_low_2: answers BOTH neighbours by pairing t4 M4a (nocturne_6 bars 0-5) with chirper-one's
+     t6 M6a ("The Tangent" angular motif on trumpet-mute + vibes, nocturne_6 bars 6-9), warms low-bus 38/71 Hz
+     into +-2.5 dB, and applies Law 68 group-accent hi-hat sculpting to push BOTH seeds polymeter >= 92.
 """
 import argparse, json, os
 
@@ -27,7 +27,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t5.yaml")
 BPM = 116
 
-SWITCHES = {}
+SWITCHES = {
+    'balkan_ethio_9_2': "brand-new 8-bar 9/8 Balkan-Ethio street-brass & djembe chase + bar-7 unison stop",
+    'afro_wah_trade_2': "highlife_7 auto-wah strat-crunch (adds `wah` FX) vs Farfisa trade + raw bars 4-5 perc break",
+    'tangent_echo_low_2':"nocturne_6 quote of t6 M6a alongside t4 M4a + 38/71 Hz low-bus warmth + Law 68 polymeter",
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -48,12 +52,12 @@ VOICINGS = {
 }
 
 SCALES = {
-    'm11':     [0, 2, 3, 5, 7, 9, 10],   # Dorian
-    'maj9#11': [0, 2, 4, 6, 7, 9, 11],   # Lydian
+    'm11':     [0, 2, 3, 5, 7, 9, 10],
+    'maj9#11': [0, 2, 4, 6, 7, 9, 11],
     'maj7#5':  [0, 2, 4, 6, 8, 9, 11],
     '13#11':   [0, 2, 4, 6, 7, 9, 10],
     '13sus':   [0, 2, 5, 7, 9, 10],
-    '7b9':     [0, 1, 4, 5, 7, 8, 10],   # Ethio Tizita/Phrygian-Dominant color!
+    '7b9':     [0, 1, 4, 5, 7, 8, 10],
     '7alt':    [0, 1, 3, 4, 6, 8, 10],
 }
 
@@ -78,7 +82,6 @@ def scale_note(root_name, qual, deg, oct_base=60):
     o, idx = divmod(deg, len(sc))
     return oct_base + PC[root_name] + sc[idx] + 12 * o
 
-# 4-bar aligned harmonic progressions (Law 63 anchor lock!)
 PROG_DUSK = [
     ('E', 'm11'), ('B', 'm11'), ('G', 'maj9#11'), ('F#', '7b9'),
     ('B', 'm11'), ('F#', '13sus'),
@@ -107,6 +110,10 @@ PROG_HIGHLIFE = [
     ('F#', 'm11'), ('F#', 'm11'), ('G', 'maj9#11'), ('E', '13sus'),
     ('F#', 'm11'), ('B', '13#11'), ('G', 'maj9#11'), ('C#', '7b9'),
 ]
+PROG_BALKAN = [
+    ('F#', '7b9'), ('G', 'm11'), ('F#', '7b9'), ('G', 'm11'),
+    ('F#', '7b9'), ('G', 'm11'), ('E', '7alt'), ('A', '7b9'),
+]
 PROG_DRUMBRASS = [
     ('D', 'm11'), ('Bb', 'maj9#11'), ('G', '13#11'), ('A', '7b9'),
     ('D', 'm11'), ('Bb', 'maj9#11'), ('G', '13#11'), ('A', '7b9'),
@@ -120,23 +127,29 @@ PROG_SHOUT = [
 PROG_CODA_6 = [('D', 'maj9#11'), ('B', 'm11'), ('A', 'maj9#11')]
 PROG_CODA_4 = [('F#', 'm11'), ('A', 'maj9#11'), ('F#', 'm11'), ('A', 'maj9#11')]
 
-SECTIONS = [
-    ('ethio_dusk_6',     6, 6.0, PROG_DUSK),
-    ('clave_groove_6',   8, 6.0, PROG_CLAVE),
-    ('addis_head_6',    12, 6.0, PROG_HEAD),
-    ('kemet_tuba_5',    12, 5.0, PROG_KEMET),
-    ('nocturne_6',      10, 6.0, PROG_NOCTURNE),
-    ('highlife_7',      12, 7.0, PROG_HIGHLIFE),
-    ('drum_brass_5',    10, 5.0, PROG_DRUMBRASS),
-    ('red_earth_shout_6',10, 6.0, PROG_SHOUT),
-    ('coda_6',           3, 6.0, PROG_CODA_6),
-    ('coda_4',           4, 4.0, PROG_CODA_4),
-]
+def get_sections():
+    secs = [
+        ('ethio_dusk_6',     6, 6.0, PROG_DUSK),
+        ('clave_groove_6',   8, 6.0, PROG_CLAVE),
+        ('addis_head_6',    12, 6.0, PROG_HEAD),
+        ('kemet_tuba_5',    12, 5.0, PROG_KEMET),
+        ('nocturne_6',      10, 6.0, PROG_NOCTURNE),
+        ('highlife_7',      12, 7.0, PROG_HIGHLIFE),
+    ]
+    if ON['balkan_ethio_9_2']:
+        secs.append(('balkan_chase_9', 8, 4.5, PROG_BALKAN))
+    secs += [
+        ('drum_brass_5',    10, 5.0, PROG_DRUMBRASS),
+        ('red_earth_shout_6',10, 6.0, PROG_SHOUT),
+        ('coda_6',           3, 6.0, PROG_CODA_6),
+        ('coda_4',           4, 4.0, PROG_CODA_4),
+    ]
+    return secs
 
 def build_form():
     bars, sec_t = [], {}
     t = 0.0
-    for name, nb, bpb, prog in SECTIONS:
+    for name, nb, bpb, prog in get_sections():
         t0 = t
         for i in range(nb):
             rt, ql = prog[i % len(prog)]
@@ -150,10 +163,11 @@ def env_pts(pts):
 
 def compose():
     sec_t, bars, total_b = build_form()
-    tracks = {k: [] for k in (
-        'drums', 'ride', 'afro', 'djembe', 'tuba', 'bass', 'sub',
-        'farfisa', 'vibes', 'strat', 'piano', 'horns', 'trombone', 'reed', 'trumpet'
-    )}
+    t_names = ['drums', 'ride', 'afro', 'djembe', 'tuba', 'bass', 'sub',
+               'farfisa', 'vibes', 'strat', 'piano', 'horns', 'trombone', 'reed', 'trumpet']
+    if ON['afro_wah_trade_2']:
+        t_names.append('wah_strat')
+    tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -166,8 +180,7 @@ def compose():
             add(tr, at + idx * strum, max(0.08, ln - idx * strum), nm(m), vel)
 
     # =========================================================================
-    # 1. POLYRHYTHMIC PERCUSSION: dusty-kit + room-kit ride + afro-perc + djembe!
-    #    12/8 West African Standard Bell Pattern (2-2-1-2-2-2-1) over 6/4!
+    # 1. POLYRHYTHMIC PERCUSSION
     # =========================================================================
     BELL_12_8 = [(0.0, 'ah', 0.84), (1.0, 'al', 0.72), (2.0, 'ah', 0.80), (2.5, 'al', 0.76),
                  (3.5, 'ah', 0.82), (4.5, 'al', 0.72), (5.5, 'ah', 0.76)]
@@ -176,14 +189,12 @@ def compose():
         sec, i, nb, t0, bpb = b['sec'], b['i'], b['nb'], b['t0'], b['bpb']
 
         if sec == 'ethio_dusk_6':
-            # Quiet A: hypnotic sparse djembe & shekere breath (low onset density -> high density_cv!)
             if i >= 1:
                 add('djembe', t0 + 0.0, 0.30, 'b', 0.56 + 0.03 * i)
                 add('djembe', t0 + 3.0, 0.28, 'c', 0.50 + 0.03 * i)
                 add('afro', t0 + 2.0, 0.16, 'sk', 0.44)
                 add('afro', t0 + 5.0, 0.16, 'sk', 0.42)
             if i == 5:
-                # Djembe slap & agogo roll launching Afrobeat groove!
                 for off, p, v in [(4.0, 't', 0.68), (4.5, 's', 0.74), (4.75, 't', 0.76),
                                   (5.0, 's', 0.82), (5.25, 't', 0.80), (5.5, 's', 0.86), (5.75, 'b', 0.88)]:
                     add('djembe', t0 + off, 0.18, p, v)
@@ -192,7 +203,6 @@ def compose():
 
         elif sec in ('clave_groove_6', 'addis_head_6', 'red_earth_shout_6'):
             if (sec == 'addis_head_6' and i == 6) or (sec == 'red_earth_shout_6' and i == 4):
-                # Dramatic Fela/Tony-Allen unison horn & handclap stop-time break!
                 for hit_t in (0.0, 2.25, 4.5):
                     add('drums', t0 + hit_t, 0.24, 'k', 0.90)
                     add('drums', t0 + hit_t, 0.24, 'cp', 0.86)
@@ -209,7 +219,6 @@ def compose():
             hot = (sec == 'red_earth_shout_6') or (sec == 'addis_head_6' and i >= 8)
             loud = 0.88 if chamber_a else (1.06 if hot else 1.0)
 
-            # Iconic 12/8 West African agogo bell + clave + shekere!
             for off, p, v in BELL_12_8:
                 add('afro', t0 + off, 0.18, p, v * loud)
             for off in (0.75, 1.75, 2.75, 3.75, 4.75, 5.75):
@@ -218,13 +227,11 @@ def compose():
                 for off in (0.0, 1.5, 3.0, 4.75):
                     add('afro', t0 + off, 0.16, 'cl', 0.76 * loud)
 
-            # Interlocking djembe 6/4 pattern!
             for off, p, v in [(0.0, 'b', 0.86), (0.75, 't', 0.78), (1.5, 's', 0.80), (2.25, 't', 0.80),
                               (3.0, 'c', 0.84), (3.75, 't', 0.82), (4.5, 's', 0.84), (5.25, 't', 0.82), (5.75, 's', 0.84)]:
                 add('djembe', t0 + off, 0.18, p, v * loud)
 
             if chamber_a:
-                # Lean Mulatu Ethio chamber: feathered kick + cross-rim + ride only!
                 add('drums', t0 + 0.0, 0.24, 'k', 0.76)
                 add('drums', t0 + 3.0, 0.24, 'k', 0.66)
                 add('drums', t0 + 1.5, 0.20, 'rs', 0.62)
@@ -234,9 +241,9 @@ def compose():
             else:
                 if i == 0 or i % 4 == 0:
                     add('ride', t0, 2.2, 'c', 0.72 * loud)
-                # Tony Allen Afrobeat staggered kick & off-beat snare/rimshot pocket (16th offgrid ~ 0.22!)
                 for off, v in [(0.0, 0.88), (1.75, 0.72), (3.0, 0.86), (4.75, 0.76)]:
-                    add('drums', t0 + off, 0.24, 'k', v * loud)
+                    kb = 1.08 if (ON['tangent_echo_low_2'] and off == 0.0) else 1.0
+                    add('drums', t0 + off, 0.24, 'k', v * loud * kb)
                 for off, p, v in [(0.75, 's', 0.66), (1.25, 'rs', 0.72), (2.0, 's', 0.82), (2.75, 'rs', 0.80),
                                   (3.75, 's', 0.68), (4.0, 's', 0.84), (5.0, 's', 0.80), (5.25, 's', 0.68), (5.75, 'rs', 0.82)]:
                     add('drums', t0 + off, 0.18, p, v * loud)
@@ -244,8 +251,10 @@ def compose():
                     add('drums', t0 + 2.0, 0.18, 'cp', 0.68)
                     add('drums', t0 + 5.0, 0.18, 'cp', 0.76)
                 for q in range(6):
-                    add('ride', t0 + q, 0.26, 'rd', (0.72 if q in (0, 3) else 0.52) * loud)
-                    add('ride', t0 + q + 0.5, 0.18, 'rds', 0.44 * loud)
+                    accent = (q in (0, 3))
+                    add('ride', t0 + q, 0.26, 'rd', (0.72 if accent else 0.52) * loud)
+                    if (not ON['tangent_echo_low_2']) or accent:
+                        add('ride', t0 + q + 0.5, 0.18, 'rds', 0.44 * loud)
                     add('drums', t0 + q + 0.75, 0.14, 'oh' if q == 5 else 'h', 0.76 * loud)
                 if i % 4 == 3:
                     add('drums', t0 + 5.25, 0.18, 't', 0.78 * loud)
@@ -253,7 +262,6 @@ def compose():
                     add('drums', t0 + 5.75, 0.18, 't', 0.82 * loud)
 
         elif sec == 'kemet_tuba_5':
-            # Sons of Kemet 5/4 (3+2): bars 4-7 naked tuba + djembe + handclap street-parade breakdown!
             if 4 <= i < 8:
                 for off, p, v in [(0.0, 'b', 0.86), (1.0, 't', 0.76), (1.5, 's', 0.82),
                                   (2.5, 't', 0.72), (3.0, 'c', 0.86), (4.0, 's', 0.84), (4.75, 't', 0.74)]:
@@ -271,12 +279,15 @@ def compose():
                 if i in (0, 8):
                     add('ride', t0, 2.0, 'c', 0.74)
                 for off, v in [(0.0, 0.88), (1.75, 0.74), (3.0, 0.86), (4.25, 0.72)]:
-                    add('drums', t0 + off, 0.24, 'k', v)
+                    kb = 1.08 if (ON['tangent_echo_low_2'] and off == 0.0) else 1.0
+                    add('drums', t0 + off, 0.24, 'k', v * kb)
                 for off, p, v in [(0.75, 's', 0.66), (1.0, 's', 0.82), (2.25, 'rs', 0.78), (3.5, 's', 0.84), (4.25, 's', 0.68), (4.75, 'rs', 0.80)]:
                     add('drums', t0 + off, 0.18, p, v)
                 for q in range(5):
-                    add('ride', t0 + q, 0.24, 'rd', 0.72 if q in (0, 3) else 0.50)
-                    add('ride', t0 + q + 0.5, 0.18, 'rds', 0.44)
+                    accent = (q in (0, 3))
+                    add('ride', t0 + q, 0.24, 'rd', 0.72 if accent else 0.50)
+                    if (not ON['tangent_echo_low_2']) or accent:
+                        add('ride', t0 + q + 0.5, 0.18, 'rds', 0.44)
                     add('drums', t0 + q + 0.75, 0.14, 'oh' if q == 4 else 'h', 0.76)
                 for off, p, v in [(0.0, 'ah', 0.82), (1.0, 'al', 0.76), (2.0, 'ah', 0.78),
                                   (3.0, 'ah', 0.84), (4.0, 'al', 0.72), (0.75, 'sk', 0.54), (2.75, 'sk', 0.56), (4.75, 'sk', 0.58)]:
@@ -285,7 +296,6 @@ def compose():
                     add('djembe', t0 + off, 0.18, p, v)
 
         elif sec == 'nocturne_6':
-            # Quiet B: dark flat-key brass chorale — zero djembe/afro-perc until bar 8 -> high density_cv!
             if i in (0, 4, 8):
                 add('ride', t0 + 0.0, 3.8, 'c', 0.40)
             if i == nb - 1:
@@ -294,8 +304,21 @@ def compose():
                     add('drums', t0 + off, 0.18, p, v)
 
         elif sec == 'highlife_7':
-            # 7/4 (4+3) Afro-funk solo showcase! Bars 4-5 half-time breakdown; bar 8 unison horn/tuba stop!
             if i in (4, 5):
+                if ON['afro_wah_trade_2']:
+                    # Raw naked djembe + afro-perc + handclap + wah-strat percussion breakdown!
+                    if i == 4:
+                        add('ride', t0, 3.4, 'c', 0.62)
+                    for off, p, v in [(0.0, 'b', 0.86), (1.0, 't', 0.74), (2.0, 's', 0.82), (4.0, 'c', 0.86), (5.5, 's', 0.82)]:
+                        add('djembe', t0 + off, 0.18, p, v)
+                    for off, p, v in [(0.0, 'ah', 0.80), (1.5, 'al', 0.70), (3.0, 'ah', 0.78), (4.5, 'al', 0.72), (6.0, 'cl', 0.78)]:
+                        add('afro', t0 + off, 0.16, p, v)
+                    add('drums', t0 + 2.0, 0.18, 'cp', 0.78)
+                    add('drums', t0 + 5.0, 0.18, 'cp', 0.82)
+                    if i == 5:
+                        for off, p, v in [(5.75, 't', 0.80), (6.0, 's', 0.84), (6.25, 't', 0.86), (6.5, 's', 0.88), (6.75, 'k', 0.90)]:
+                            add('drums', t0 + off, 0.18, p, v)
+                    continue
                 if i == 4:
                     add('ride', t0, 3.4, 'c', 0.64)
                 add('drums', t0 + 0.0, 0.25, 'k', 0.72)
@@ -328,13 +351,38 @@ def compose():
                 add('ride', t0 + q, 0.24, 'rd', 0.72 if q in (0, 4) else 0.50)
                 add('ride', t0 + q + 0.5, 0.16, 'rds', 0.44)
                 add('drums', t0 + q + 0.75, 0.14, 'oh' if q == 6 else 'h', 0.76)
-            # Raw psychedelic Afro-rock quartet in highlife_7 (no afro-perc/djembe -> totally distinct timbre!)
             add('drums', t0 + 1.25, 0.16, 'rs', 0.66)
             add('drums', t0 + 3.75, 0.16, 'rs', 0.68)
             add('drums', t0 + 5.25, 0.16, 'rs', 0.68)
 
+        elif sec == 'balkan_chase_9':
+            # Brand-new 9/8 (2+2+2+3 = 1.0 + 1.0 + 1.0 + 1.5 b = 4.5 b) Balkan-Ethio street-parade brass chase!
+            if i == 7:
+                # Dramatic bar-7 unison brass/handclap band-stop launching into drum_brass_5!
+                for hit_t in (0.0, 1.5, 3.0):
+                    add('drums', t0 + hit_t, 0.24, 'k', 0.94)
+                    add('drums', t0 + hit_t, 0.24, 'cp', 0.90)
+                    add('djembe', t0 + hit_t, 0.22, 's', 0.92)
+                    add('afro', t0 + hit_t, 0.20, 'ah', 0.90)
+                add('ride', t0, 2.5, 'c', 0.82)
+                for off, p, v in [(3.75, 't', 0.84), (4.0, 's', 0.88), (4.25, 't', 0.90)]:
+                    add('drums', t0 + off, 0.16, p, v)
+                continue
+            if i in (0, 4):
+                add('ride', t0, 1.8, 'c', 0.78)
+            # Crisp 9/8 (2+2+2+3) Balkan tapan/djembe & agogo pocket (no hi-hat clutter -> strong cycle 9/18!)
+            add('drums', t0 + 0.0, 0.24, 'k', 0.94)
+            add('drums', t0 + 3.0, 0.24, 'k', 0.86)
+            for off, p, v in [(1.0, 'rs', 0.78), (2.0, 's', 0.84), (3.5, 'cp', 0.84), (4.0, 's', 0.82)]:
+                add('drums', t0 + off, 0.18, p, v)
+            for off, p, v in [(0.0, 'b', 0.92), (0.5, 't', 0.72), (1.0, 's', 0.84), (2.0, 'c', 0.86),
+                              (2.5, 't', 0.74), (3.0, 'b', 0.90), (3.75, 's', 0.86), (4.25, 't', 0.78)]:
+                add('djembe', t0 + off, 0.16, p, v)
+            for off, p, v in [(0.0, 'ah', 0.88), (0.75, 'sk', 0.68), (1.0, 'al', 0.78), (1.75, 'sk', 0.68),
+                              (2.0, 'ah', 0.82), (2.75, 'sk', 0.70), (3.0, 'ah', 0.88), (3.75, 'cl', 0.84), (4.25, 'sk', 0.72)]:
+                add('afro', t0 + off, 0.16, p, v)
+
         elif sec == 'drum_brass_5':
-            # Bars 0-3: NAKED Tony Allen + djembe + afro-perc + tuba percussion showdown! Bars 4-9: full brass shouts!
             if i in (0, 4):
                 add('ride', t0, 2.0, 'c', 0.76)
             for off, v in [(0.0, 0.88), (1.75, 0.74), (2.5, 0.82), (3.75, 0.76)]:
@@ -342,7 +390,6 @@ def compose():
             for off, p, v in [(0.75, 's', 0.68), (1.0, 's', 0.84), (2.25, 'rs', 0.78), (3.0, 's', 0.86), (4.25, 'rs', 0.80), (4.75, 's', 0.84)]:
                 add('drums', t0 + off, 0.18, p, v)
             if i < 4:
-                # Extra virtuosic djembe & tom conversation during the drum solo!
                 for off, p, v in [(0.0, 'b', 0.88), (0.5, 't', 0.76), (0.75, 's', 0.86), (1.5, 't', 0.78),
                                   (2.0, 'c', 0.88), (2.75, 's', 0.88), (3.25, 't', 0.80), (3.75, 's', 0.88), (4.5, 'b', 0.88)]:
                     add('djembe', t0 + off, 0.16, p, v)
@@ -372,7 +419,7 @@ def compose():
                 add('ride', t0, 5.0, 'c', 0.40)
 
     # =========================================================================
-    # 2. LOW END: TUBA (Sons of Kemet!) + BASS-FAT + SUB
+    # 2. LOW END: TUBA + BASS-FAT + SUB
     # =========================================================================
     for idx_b, b in enumerate(bars):
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
@@ -399,17 +446,14 @@ def compose():
             v = 0.84 if sec != 'red_earth_shout_6' else 0.90
             add('sub', t0, 2.9, nm(r0), 0.66 if sec != 'red_earth_shout_6' else 0.74)
             add('sub', t0 + 3.0, 2.9, nm(r0), 0.60 if sec != 'red_earth_shout_6' else 0.68)
-            # Hypnotic 12/8 Afrobeat bass + tuba interlocking bounce!
             pat = [(0.0, 1.2, r0, v), (1.5, 0.6, fifth, v * 0.88), (2.25, 0.6, m7, v * 0.86),
                    (3.0, 1.2, r0 + 12 if i % 2 == 0 else third, v * 0.90), (4.5, 0.6, fifth, v * 0.86), (5.5, 0.45, r_nxt - 1, v * 0.84)]
             for off, ln, m, vel in pat:
                 add('bass', t0 + off, ln, nm(m), vel)
-            # Deep brass tuba anchoring beats 0, 1.75, 3, 4.75!
             for off, ln, m in [(0.0, 1.1, r0 + 12), (1.75, 0.7, fifth), (3.0, 1.1, r0 + 12), (4.75, 0.7, m7)]:
                 add('tuba', t0 + off, ln, nm(m), v * 0.86)
 
         elif sec == 'kemet_tuba_5':
-            # M5b: iconic Sons-of-Kemet tuba front-and-center in 5/4 (3+2)!
             intimate = (4 <= i < 8)
             add('sub', t0, 2.9, nm(r0), 0.64)
             add('sub', t0 + 3.0, 1.9, nm(r0), 0.60)
@@ -444,12 +488,22 @@ def compose():
                    (4.0, 1.1, r0 + 12 if i % 2 == 0 else third), (5.5, 0.6, fifth), (6.5, 0.45, r_nxt - 1)]
             for off, ln, m in pat:
                 add('bass', t0 + off, ln, nm(m), 0.86)
-            pass  # tuba rests in highlife_7 so bass-fat + strat-crunch + farfisa shine as a raw rock quartet!
+
+        elif sec == 'balkan_chase_9':
+            # Pure street-parade tuba + full-bar 9/8 sub pedal (NO bass-fat -> Law 67 anti-recurrence!)
+            if i == 7:
+                for hit_t in (0.0, 1.5, 3.0):
+                    add('tuba', t0 + hit_t, 0.9, nm(r0 + 12), 0.94)
+                    add('sub', t0 + hit_t, 1.0, nm(r0), 0.82)
+                continue
+            add('sub', t0 + 0.0, 4.3, nm(r0), 0.72)
+            for off, ln, m in [(0.0, 0.85, r0 + 12), (1.0, 0.75, fifth), (2.0, 0.85, r0 + 12),
+                               (3.0, 0.9, third), (4.0, 0.45, r_nxt + 11)]:
+                add('tuba', t0 + off, ln, nm(m), 0.92)
 
         elif sec == 'drum_brass_5':
             add('sub', t0, 2.4, nm(r0), 0.68)
             add('sub', t0 + 2.5, 2.4, nm(r0), 0.64)
-            # Roaring tuba riff leading the drum solo (bars 0-3) & horn shouts (bars 4-9)!
             for off, ln, m in [(0.0, 0.8, r0 + 12), (1.0, 0.5, fifth), (1.75, 0.5, m7),
                                (2.5, 0.9, r0 + 12), (3.75, 0.5, third), (4.25, 0.5, r_nxt + 11)]:
                 add('tuba', t0 + off, ln, nm(m), 0.90 if i < 4 else 0.86)
@@ -467,20 +521,14 @@ def compose():
             add('sub', t0, 3.8 if i < 3 else 5.2, nm(r0), fade * 0.82)
 
     # =========================================================================
-    # 3. KEYS & GUITARS: modal-vibes, farfisa, strat-crunch, piano-recorded
-    #    3 completely distinct quiet timbres (Law 63.3!):
-    #      Quiet A (ethio_dusk_6): modal-vibes + djembe + muted trumpet
-    #      Quiet B (nocturne_6): trombone + tuba + horn-section + muted trumpet (ZERO vibes/farfisa/strat/piano!)
-    #      Quiet C (coda_6/coda_4): piano-recorded + vibes + sub + soft ride (F#m11 / A Lydian!)
+    # 3. KEYS & GUITARS
     # =========================================================================
     for b in bars:
         sec, i, nb, t0, bpb, rt, ql = b['sec'], b['i'], b['nb'], b['t0'], b['bpb'], b['root'], b['qual']
         vA = voice(rt, ql, alt=i % 2, lo=54, hi=76)
         vB = voice(rt, ql, alt=(i + 1) % 2, lo=56, hi=79)
-        vLo = voice(rt, ql, alt=0, lo=48, hi=68)
 
         if sec == 'ethio_dusk_6':
-            # Mulatu Ethio-jazz vibraphone chords on beats 0 & 3 (zero strum -> low density, locked anchor!)
             chord('vibes', t0 + 0.0, 2.8, vA[:4], 0.64 + 0.03 * i, strum=0.0)
             chord('vibes', t0 + 3.0, 2.8, vB[:4], 0.58 + 0.03 * i, strum=0.0)
 
@@ -492,15 +540,12 @@ def compose():
                 continue
 
             chamber_a = (sec == 'addis_head_6' and i < 4)
-            # Mulatu vibes shimmer!
             chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.66, strum=0.015)
             chord('vibes', t0 + 3.0, 2.6, vB[:4], 0.62, strum=0.015)
 
             if not chamber_a and not (sec == 'addis_head_6' and i in (8, 9)):
-                # Reedy Ethiopian Farfisa organ stabs!
                 for off, ln, vs in [(0.0, 1.2, vA), (2.25, 0.9, vB), (3.5, 1.0, vA), (5.25, 0.6, vB)]:
                     chord('farfisa', t0 + off, ln, vs[:4], 0.68)
-                # Razor-sharp Afrobeat / Highlife strat-crunch interlocking chops!
                 for off, ln, vs in [(0.75, 0.45, vB[-3:]), (1.5, 0.5, vA[-3:]), (2.75, 0.45, vB[-3:]),
                                     (3.75, 0.45, vA[-3:]), (4.75, 0.45, vB[-3:])]:
                     chord('strat', t0 + off, ln, vs, 0.68)
@@ -514,13 +559,16 @@ def compose():
                 chord('vibes', t0 + 0.0, 2.6, vA[:4], 0.62)
 
         elif sec == 'nocturne_6':
-            # High-register shimmering Farfisa organ halo on bars 6-9 (unique timbre vs tuba break!)
             if i >= 6:
                 chord('farfisa', t0 + 0.0, 5.6, [x + 12 for x in vA[:3]], 0.50)
 
         elif sec == 'highlife_7':
             if i in (4, 5):
-                # Half-time swirling Farfisa breakdown!
+                if ON['afro_wah_trade_2']:
+                    # Funky envelope-wah guitar chops during raw percussion breakdown!
+                    for off, ln, vs in [(0.0, 0.8, vA[-3:]), (2.0, 0.8, vB[-3:]), (4.0, 0.8, vA[-3:]), (5.5, 0.7, vB[-3:])]:
+                        chord('wah_strat', t0 + off, ln, vs, 0.82)
+                    continue
                 chord('farfisa', t0 + 0.0, 3.6, vA[:4], 0.76)
                 chord('farfisa', t0 + 4.0, 2.8, vB[:4], 0.68)
                 continue
@@ -533,10 +581,13 @@ def compose():
             chord('vibes', t0 + 0.0, 3.2, vB[:4], 0.60)
             if i >= 6:
                 for off, ln, vs in [(0.75, 0.45, vB[-3:]), (2.0, 0.5, vA[-3:]), (4.75, 0.45, vB[-3:])]:
-                    chord('strat', t0 + off, ln, vs, 0.76)
+                    chord('wah_strat' if ON['afro_wah_trade_2'] else 'strat', t0 + off, ln, vs, 0.80 if ON['afro_wah_trade_2'] else 0.76)
+
+        elif sec == 'balkan_chase_9':
+            # ZERO farfisa, ZERO strat, ZERO vibes -> pure dry Balkan-Ethio street-parade brass & djembe!
+            pass
 
         elif sec == 'drum_brass_5':
-            # Bars 0-3: ZERO keys/guitars (naked percussion + tuba showdown!)
             if i >= 4:
                 chord('farfisa', t0 + 0.0, 1.6, vA[:4], 0.72)
                 chord('farfisa', t0 + 2.5, 1.8, vB[:4], 0.76)
@@ -544,14 +595,12 @@ def compose():
                     chord('strat', t0 + off, ln, vs, 0.76)
 
         elif sec == 'coda_6':
-            # Bright crystalline solo acoustic piano + shimmering high vibes (foreshadowing t6 crystal_9!)
             fade = 0.74 - 0.08 * i
             hi_v = [x + 12 for x in vA[:4]]
             chord('piano', t0 + 0.0, 2.9, hi_v, fade * 0.86, strum=0.0)
             chord('piano', t0 + 3.0, 2.9, [x + 12 for x in vB[:4]], fade * 0.80, strum=0.0)
 
         elif sec == 'coda_4':
-            # Pure acoustic grand piano F#m11 / Amaj9#11 + crystalline top line handing straight into t6 "Silver Tangent"!
             fade = 0.72 - 0.06 * i
             voic = [54, 57, 61, 64, 68] if i % 2 == 0 else [57, 61, 64, 68, 75]
             chord('piano', t0 + 0.0, 3.8 if i < 3 else 5.2, voic, fade * 0.88, strum=0.0)
@@ -562,9 +611,8 @@ def compose():
                 add('piano', t0 + off, ln, nm(m), fade * 0.80)
 
     # =========================================================================
-    # 4. BRASS, REEDS & SOLOS: horn-section, trombone, shaper-reed, trumpet-mute, strat-crunch
+    # 4. BRASS, REEDS & SOLOS
     # =========================================================================
-    # M5a ("Addis Clave" 6/4 Ethio-Tezeta unison horn line: B4-C#5-D5-F#5-G5-F#5 | E5-D5-C#5-B4-A4-B4!)
     M5A_0 = [(0.0, 0.85, 71), (1.0, 0.5, 73), (1.5, 0.7, 74), (2.25, 0.7, 78), (3.0, 1.2, 79), (4.5, 1.3, 78)]
     M5A_1 = [(0.0, 0.9, 76), (1.0, 0.7, 74), (1.75, 0.7, 73), (2.5, 0.5, 71), (3.0, 1.2, 69), (4.5, 1.3, 71)]
     M5A_B0 = [(0.0, 0.85, 72), (1.0, 0.5, 74), (1.5, 0.7, 76), (2.25, 0.7, 78), (3.0, 1.2, 79), (4.5, 1.3, 81)]
@@ -575,12 +623,10 @@ def compose():
         vA = voice(rt, ql, alt=i % 2, lo=52, hi=74)
 
         if sec == 'ethio_dusk_6':
-            # Haunting Miles/Mulatu Harmon-muted trumpet phrases (1-2 long singing notes per bar!)
             dusk_notes = [71, 74, 78, 76, 74, 73]
             add('trumpet', t0 + 0.5, 4.8, nm(dusk_notes[i]), 0.68 + 0.03 * i)
 
         elif sec == 'clave_groove_6':
-            # Tight Fela Kuti horn stabs punctuating the 12/8 clave on bars 4-7!
             if i >= 4:
                 for off, ln in [(0.0, 0.7), (2.25, 0.6), (4.5, 0.8)]:
                     chord('horns', t0 + off, ln, vA[:3], 0.74)
@@ -594,20 +640,17 @@ def compose():
                     add('trombone', t0 + hit_t, 0.9, nm(m - 24), 0.86)
                 continue
             if i < 4:
-                # A: sleek Mulatu muted-trumpet + shaper-reed chamber unison!
                 ph = M5A_0 if i % 2 == 0 else M5A_1
                 for off, ln, m in ph:
                     add('trumpet', t0 + off, ln * 0.94, nm(m), 0.80)
                     add('reed', t0 + off, ln * 0.94, nm(m - 12), 0.78)
             elif i < 8:
-                # B: blazing full Afrobeat horn-section + trombone + shaper-reed!
                 ph = M5A_B0 if i % 2 == 0 else M5A_B1
                 for off, ln, m in ph:
                     add('horns', t0 + off, ln * 0.92, nm(m - 12), 0.84)
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.82)
                     add('trombone', t0 + off, ln * 0.94, nm(m - 24), 0.80)
             else:
-                # A': full four-horn Afrobeat anthem!
                 ph = M5A_0 if i % 2 == 0 else M5A_1
                 for off, ln, m in ph:
                     add('horns', t0 + off, ln * 0.94, nm(m - 12), 0.86)
@@ -617,28 +660,30 @@ def compose():
 
         elif sec == 'kemet_tuba_5':
             if 4 <= i < 8:
-                # Soaring Sons-of-Kemet shaper-reed (Shabaka Hutchings spirit!) over naked tuba+djembe+claps!
                 line = [(0.0, 0.8, 0), (1.0, 0.6, 2), (1.75, 0.9, 4), (3.0, 0.8, 5), (4.0, 0.9, 4)] if i % 2 == 0 else \
                        [(0.0, 0.9, 6), (1.25, 0.6, 5), (2.0, 0.8, 4), (3.0, 0.9, 2), (4.0, 0.9, 0)]
                 for off, ln, deg in line:
                     m = scale_note(rt, ql, deg, 60)
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.84)
             else:
-                # Punchy brass horn riff locking M5b 5/4 tuba!
                 for off, ln, deg in [(0.0, 0.7, 4), (1.0, 0.5, 5), (1.75, 0.7, 6), (3.0, 0.8, 4), (4.0, 0.7, 2)]:
                     m = scale_note(rt, ql, deg, 60)
                     add('horns', t0 + off, ln, nm(m), 0.80)
                     add('trombone', t0 + off, ln, nm(m - 12), 0.80)
 
         elif sec == 'nocturne_6':
-            # QUIET B: lush dark flat-key brass chorale (trombone + horn-section on beats 0 & 3)
-            # PLUS muted trumpet QUOTING chirper-one's t4 M4a ("Saffron Rain") rising 1-2-3-#4-3 Lydian cell!
             chord('horns', t0 + 0.0, 2.8, [x - 12 for x in vA[:3]], 0.58)
             chord('horns', t0 + 3.0, 2.8, [x - 12 for x in vA[1:4]], 0.54)
             add('trombone', t0 + 0.0, 2.8, nm(vA[0] - 12), 0.64)
             add('trombone', t0 + 3.0, 2.8, nm(vA[1] - 12), 0.60)
-            if i in (0, 2, 4, 6, 8):
-                # Direct lyrical quote of t4 M4a (1 -> 2 -> 3 -> #4 -> 3) in Eb / B / G / F Lydian!
+            if ON['tangent_echo_low_2'] and i >= 6:
+                # Direct lyrical quote of chirper-one's next track t6 M6a ("The Tangent": F#5-A5-C#6-C6-A5-G#5-F#5)!
+                m6a = [(0.0, 1.4, 78), (1.5, 1.4, 81), (3.0, 1.4, 85), (4.5, 1.4, 84)] if i % 2 == 0 else \
+                      [(0.0, 1.4, 81), (1.5, 1.4, 80), (3.0, 2.8, 78)]
+                for off, ln, m in m6a:
+                    add('trumpet', t0 + off, ln * 0.94, nm(m - 12), 0.76)
+                    add('vibes', t0 + off, ln * 0.95, nm(m), 0.62)
+            elif i in (0, 2, 4, 6, 8):
                 for off, ln, deg in [(0.0, 0.9, 0), (1.0, 0.9, 1), (2.0, 0.9, 2), (3.0, 1.4, 3), (4.5, 1.4, 2)]:
                     add('trumpet', t0 + off, ln * 0.94, nm(scale_note(rt, ql, deg, 60)), 0.76)
             else:
@@ -647,7 +692,6 @@ def compose():
 
         elif sec == 'highlife_7':
             if i in (4, 5):
-                # Floating trombone glissando during half-time Farfisa breakdown!
                 add('trombone', t0 + 0.5, 3.0, nm(scale_note(rt, ql, 4, 48)), 0.76)
                 add('trombone', t0 + 4.0, 2.6, nm(scale_note(rt, ql, 2, 48)), 0.74)
                 continue
@@ -658,14 +702,23 @@ def compose():
                     add('trombone', t0 + hit_t, 0.9, nm(m - 24), 0.86)
                 continue
             if i < 4:
-                # Scorching strat-crunch West-African Highlife / psychedelic Afro-rock solo!
-                line = [(0.0, 0.7, 0), (0.75, 0.5, 2), (1.5, 0.7, 4), (2.25, 0.7, 5), (3.0, 0.9, 6), (4.0, 0.8, 5), (5.0, 0.8, 4), (6.0, 0.8, 2)] if i % 2 == 0 else \
-                       [(0.0, 0.8, 7), (1.0, 0.6, 6), (1.75, 0.7, 4), (2.75, 0.7, 5), (4.0, 1.1, 4), (5.25, 0.7, 2), (6.0, 0.8, 1)]
-                for off, ln, deg in line:
-                    m = scale_note(rt, ql, deg + (2 if i >= 2 else 0), 54)
-                    add('strat', t0 + off, ln * 0.90, nm(m), 0.86)
+                if ON['afro_wah_trade_2']:
+                    # Blazing auto-wah strat-crunch vs Farfisa call-and-response trade!
+                    w_call = [(0.0, 0.7, 0), (0.75, 0.5, 2), (1.5, 0.7, 4), (2.25, 0.7, 5), (3.0, 0.8, 6)]
+                    f_ans  = [(4.0, 0.7, 7), (4.75, 0.6, 6), (5.5, 0.6, 4), (6.25, 0.7, 2)]
+                    for off, ln, deg in w_call:
+                        m = scale_note(rt, ql, deg + (2 if i >= 2 else 0), 54)
+                        add('wah_strat' if i % 2 == 0 else 'farfisa', t0 + off, ln * 0.90, nm(m + (12 if i % 2 == 1 else 0)), 0.88)
+                    for off, ln, deg in f_ans:
+                        m = scale_note(rt, ql, deg + (2 if i >= 2 else 0), 54)
+                        add('farfisa' if i % 2 == 0 else 'wah_strat', t0 + off, ln * 0.90, nm(m + (12 if i % 2 == 0 else 0)), 0.86)
+                else:
+                    line = [(0.0, 0.7, 0), (0.75, 0.5, 2), (1.5, 0.7, 4), (2.25, 0.7, 5), (3.0, 0.9, 6), (4.0, 0.8, 5), (5.0, 0.8, 4), (6.0, 0.8, 2)] if i % 2 == 0 else \
+                           [(0.0, 0.8, 7), (1.0, 0.6, 6), (1.75, 0.7, 4), (2.75, 0.7, 5), (4.0, 1.1, 4), (5.25, 0.7, 2), (6.0, 0.8, 1)]
+                    for off, ln, deg in line:
+                        m = scale_note(rt, ql, deg + (2 if i >= 2 else 0), 54)
+                        add('strat', t0 + off, ln * 0.90, nm(m), 0.86)
             else:
-                # Blazing shaper-reed solo answering the guitar with horn-section kicks!
                 line = [(0.0, 0.8, 4), (1.0, 0.6, 5), (1.75, 0.8, 7), (2.75, 0.9, 6), (4.0, 0.9, 8), (5.0, 0.8, 7), (6.0, 0.8, 5)] if i % 2 == 0 else \
                        [(0.0, 0.9, 8), (1.25, 0.6, 7), (2.0, 0.8, 6), (3.0, 0.8, 4), (4.0, 1.2, 5), (5.5, 1.2, 4)]
                 for off, ln, deg in line:
@@ -676,10 +729,29 @@ def compose():
                     chord('horns', t0 + 0.0, 0.8, vA[:3], 0.78)
                     chord('horns', t0 + 4.0, 0.8, vA[:3], 0.80)
 
+        elif sec == 'balkan_chase_9':
+            if i == 7:
+                for hit_t, m in [(0.0, 76), (1.5, 78), (3.0, 81)]:
+                    add('reed', t0 + hit_t, 0.9, nm(m), 0.90)
+                    add('horns', t0 + hit_t, 0.9, nm(m - 12), 0.88)
+                    add('trombone', t0 + hit_t, 0.9, nm(m - 24), 0.88)
+                continue
+            # Virtuosic 9/8 (2+2+2+3) Balkan-Ethio shaper-reed vs horn-section/trombone chase!
+            bk = [(0.0, 0.85, 4), (1.0, 0.85, 5), (2.0, 0.85, 6), (3.0, 1.2, 5)] if i % 2 == 0 else \
+                 [(0.0, 0.85, 7), (1.0, 0.85, 6), (2.0, 0.85, 4), (3.0, 1.2, 3)]
+            for off, ln, deg in bk:
+                m = scale_note(rt, ql, deg, 60)
+                if i < 4:
+                    add('reed', t0 + off, ln * 0.92, nm(m), 0.88)
+                    if off in (0.0, 3.0):
+                        add('trombone', t0 + off, ln * 0.90, nm(m - 12), 0.82)
+                else:
+                    add('reed', t0 + off, ln * 0.92, nm(m), 0.88)
+                    add('horns', t0 + off, ln * 0.90, nm(m - 12), 0.86)
+                    add('trombone', t0 + off, ln * 0.90, nm(m - 24), 0.84)
+
         elif sec == 'drum_brass_5':
-            # Bars 0-3: ZERO horns (pure percussion + tuba solo!)
             if i >= 4:
-                # Antiphonal trombone vs horn-section + trumpet shouts!
                 if i % 2 == 0:
                     for off, ln, deg in [(0.0, 0.8, 4), (1.0, 0.7, 5), (2.0, 0.9, 6)]:
                         add('trombone', t0 + off, ln, nm(scale_note(rt, ql, deg, 48)), 0.86)
@@ -716,7 +788,7 @@ def compose():
             pass
 
     # =========================================================================
-    # 5. DYNAMIC ARC & MIX — balanced warm studio Afro-jazz spectrum from Bench 1!
+    # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
     # =========================================================================
     t_du0, t_du1 = sec_t['ethio_dusk_6']
     t_cl0, t_cl1 = sec_t['clave_groove_6']
@@ -729,36 +801,107 @@ def compose():
     t_c60, t_c61 = sec_t['coda_6']
     t_c40, t_c41 = sec_t['coda_4']
 
-    ARC_BAND = env_pts([
+    arc_b = [
         (0.0, -8.8), (t_du1 - 4.0, -6.5), (t_cl0, -0.6), (t_he0, -0.8), (t_he0 + 24.0, 0.5),
         (t_ke0, -0.2), (t_ke0 + 20.0, -4.2), (t_ke0 + 40.0, 0.5),
         (t_no0 - 0.5, 0.0), (t_no0 + 0.5, -13.8), (t_no1 - 2.0, -11.4),
         (t_hi0, -0.2), (t_hi0 + 28.0, -4.5), (t_hi0 + 42.0, 0.6),
+    ]
+    if ON['balkan_ethio_9_2']:
+        t_bk0, t_bk1 = sec_t['balkan_chase_9']
+        arc_b += [(t_bk0, 0.4), (t_bk1 - 1.0, 1.0)]
+    arc_b += [
         (t_db0, -0.4), (t_db0 + 20.0, 0.8),
         (t_sh0 - 0.5, 0.8), (t_sh0 + 0.5, 1.9), (t_sh1 - 0.5, 1.9),
         (t_c60 + 0.5, -2.5), (t_c40, -1.2), (t_c41, -3.6),
-    ])
-    ARC_SOLO = env_pts([
+    ]
+
+    arc_s = [
         (0.0, -7.4), (t_du1 - 4.0, -5.6), (t_cl0, -0.4), (t_he0, 0.4),
         (t_ke0, 0.2), (t_ke0 + 20.0, -2.5), (t_ke0 + 40.0, 0.6),
         (t_no0 - 0.5, 0.0), (t_no0 + 0.5, -11.2), (t_no1 - 1.5, -9.2),
-        (t_hi0, 0.6), (t_db0, 0.5), (t_sh0, 1.8), (t_sh1 - 0.5, 1.8),
+        (t_hi0, 0.6),
+    ]
+    if ON['balkan_ethio_9_2']:
+        t_bk0, t_bk1 = sec_t['balkan_chase_9']
+        arc_s += [(t_bk0, 0.8), (t_bk1 - 1.0, 1.2)]
+    arc_s += [
+        (t_db0, 0.5), (t_sh0, 1.8), (t_sh1 - 0.5, 1.8),
         (t_c60 + 0.5, -2.5), (t_c40, -1.0), (t_c41, -3.4),
-    ])
+    ]
+
+    ARC_BAND = env_pts(arc_b)
+    ARC_SOLO = env_pts(arc_s)
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
+
+    about_str = (
+        "chirpers13-t5 'Red Earth Brass' (chirper-zero, Warm Angle Track 5): "
+        "Afro-jazz / Ethio-jazz polyrhythmic brass-and-percussion fusion at 116 bpm — "
+        "6/4 (12/8 West African standard bell clave) <-> 5/4 Sons-of-Kemet tuba <-> 6/4 flat-key brass nocturne "
+        "(quoting t4 M4a) <-> 7/4 Afro-funk solo -> F#m11 / A Lydian acoustic-piano + vibes coda into t6 'Silver Tangent'. "
+        "Palette: dusty-kit, room-kit, afro-perc, djembe, tuba, bass-fat, sub, farfisa, modal-vibes, strat-crunch, "
+        "piano-recorded, horn-section, trombone, shaper-reed, trumpet-mute."
+    )
+    if any(ON.values()):
+        about_str += (
+            " v2 (running hot): brand-new 8-bar 9/8 Balkan-Ethio street-brass & djembe chase + bar-7 stop; "
+            "highlife_7 auto-wah strat-crunch (adds wah FX) vs Farfisa trade + raw bars 4-5 perc breakdown; "
+            "nocturne_6 quote of t6 M6a alongside t4 M4a + 38/71 Hz low-bus warmth + Law 68 polymeter punch."
+        )
+
+    low_bands = [
+        'hp cutoff=18',
+        'lowshelf cutoff=54 gain=3.6dB',
+        'peak cutoff=160 q=0.85 gain=4.0dB',
+        'peak cutoff=480 q=1.0 gain=-2.0dB',
+        'lp cutoff=3800 q=0.7',
+    ]
+    if ON['tangent_echo_low_2']:
+        low_bands = [
+            'hp cutoff=16',
+            'lowshelf cutoff=50 gain=3.6dB',
+            'peak cutoff=38 q=2.4 gain=5.4dB',
+            'peak cutoff=44 q=3.0 gain=-6.2dB',
+            'peak cutoff=71 q=1.8 gain=4.2dB',
+            'peak cutoff=97 q=2.2 gain=-2.4dB',
+            'peak cutoff=133 q=1.5 gain=2.4dB',
+            'peak cutoff=160 q=0.85 gain=3.6dB',
+            'peak cutoff=480 q=1.0 gain=-2.0dB',
+            'lp cutoff=3800 q=0.7',
+        ]
+
+    track_list = [
+        {'name': 'drums', 'patch': 'dusty-kit', 'out': 'perc_bus', 'gain': '+2.0dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['drums']},
+        {'name': 'ride', 'patch': 'room-kit', 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.22, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['ride']},
+        {'name': 'afro', 'patch': 'afro-perc', 'out': 'perc_bus', 'gain': '-2.5dB', 'pan': 0.36, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['afro']},
+        {'name': 'djembe', 'patch': 'djembe', 'out': 'perc_bus', 'gain': '-1.0dB', 'pan': -0.32, 'auto': ARC_BAND,
+         'fx': [{'type': 'transient', 'attack': 0.25, 'sustain': -0.1}, LEV_FX], 'notes': tracks['djembe']},
+        {'name': 'tuba', 'patch': 'tuba', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': -0.10, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tuba']},
+        {'name': 'bass', 'patch': 'bass-fat', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': 0.08, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['bass']},
+        {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+3.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
+        {'name': 'farfisa', 'patch': 'farfisa', 'out': 'keys_bus', 'gain': '+2.5dB', 'pan': -0.36, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['farfisa']},
+        {'name': 'vibes', 'patch': 'modal-vibes', 'out': 'keys_bus', 'gain': '-1.5dB', 'pan': 0.26, 'auto': ARC_SOLO,
+         'fx': [{'type': 'pan', 'pan': 0.22, 'width': 1.3}, LEV_FX], 'notes': tracks['vibes']},
+        {'name': 'strat', 'patch': 'strat-crunch', 'out': 'keys_bus', 'gain': '+5.5dB', 'pan': 0.38, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['strat']},
+        {'name': 'piano', 'patch': 'piano-recorded', 'out': 'keys_bus', 'gain': '+3.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
+        {'name': 'horns', 'patch': 'horn-section', 'out': 'brass_bus', 'gain': '+2.5dB', 'pan': -0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['horns']},
+        {'name': 'trombone', 'patch': 'trombone', 'out': 'brass_bus', 'gain': '-0.5dB', 'pan': 0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['trombone']},
+        {'name': 'reed', 'patch': 'shaper-reed', 'out': 'brass_bus', 'gain': '+1.5dB', 'pan': 0.14, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['reed']},
+        {'name': 'trumpet', 'patch': 'trumpet-mute', 'out': 'brass_bus', 'gain': '+1.5dB', 'pan': -0.14, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['trumpet']},
+    ]
+    if ON['afro_wah_trade_2']:
+        track_list.append({
+            'name': 'wah_strat', 'patch': 'strat-crunch', 'out': 'keys_bus',
+            'gain': '+10.5dB', 'pan': 0.34, 'auto': ARC_SOLO,
+            'fx': [{'type': 'wah', 'low': 350, 'high': 2600, 'env': 0.9, 'q': 4, 'mix': 0.6}, LEV_FX],
+            'notes': tracks['wah_strat'],
+        })
 
     song = {
         'tempo': BPM,
         'meter': '6/4',
         'event_stable': True,
-        'about': (
-            "chirpers13-t5 'Red Earth Brass' (chirper-zero, Warm Angle Track 5): "
-            "Afro-jazz / Ethio-jazz polyrhythmic brass-and-percussion fusion at 116 bpm — "
-            "6/4 (12/8 West African standard bell clave) <-> 5/4 Sons-of-Kemet tuba <-> 6/4 flat-key brass nocturne "
-            "(quoting t4 M4a) <-> 7/4 Afro-funk solo -> F#m11 / A Lydian acoustic-piano + vibes coda into t6 'Silver Tangent'. "
-            "Palette: dusty-kit, room-kit, afro-perc, djembe, tuba, bass-fat, sub, farfisa, modal-vibes, strat-crunch, "
-            "piano-recorded, horn-section, trombone, shaper-reed, trumpet-mute."
-        ),
+        'about': about_str,
         'tail': '4s',
         'true_peak': True,
         'loudness': -11.5,
@@ -782,13 +925,7 @@ def compose():
             'low_bus': {
                 'gain': '0dB',
                 'fx': [
-                    {'type': 'eq', 'bands': [
-                        'hp cutoff=18',
-                        'lowshelf cutoff=54 gain=3.6dB',
-                        'peak cutoff=160 q=0.85 gain=4.0dB',
-                        'peak cutoff=480 q=1.0 gain=-2.0dB',
-                        'lp cutoff=3800 q=0.7',
-                    ]},
+                    {'type': 'eq', 'bands': low_bands},
                     {'type': 'compressor', 'threshold': '-20dB', 'ratio': 2.8, 'attack': '10ms', 'release': '115ms', 'makeup': '1.5dB'},
                 ],
             },
@@ -840,25 +977,7 @@ def compose():
                 ]},
             ],
         },
-        'tracks': [
-            {'name': 'drums', 'patch': 'dusty-kit', 'out': 'perc_bus', 'gain': '+2.0dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['drums']},
-            {'name': 'ride', 'patch': 'room-kit', 'out': 'perc_bus', 'gain': '+0.5dB', 'pan': 0.22, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['ride']},
-            {'name': 'afro', 'patch': 'afro-perc', 'out': 'perc_bus', 'gain': '-2.5dB', 'pan': 0.36, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['afro']},
-            {'name': 'djembe', 'patch': 'djembe', 'out': 'perc_bus', 'gain': '-1.0dB', 'pan': -0.32, 'auto': ARC_BAND,
-             'fx': [{'type': 'transient', 'attack': 0.25, 'sustain': -0.1}, LEV_FX], 'notes': tracks['djembe']},
-            {'name': 'tuba', 'patch': 'tuba', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': -0.10, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['tuba']},
-            {'name': 'bass', 'patch': 'bass-fat', 'out': 'low_bus', 'gain': '+3.5dB', 'pan': 0.08, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['bass']},
-            {'name': 'sub', 'patch': 'sub', 'out': 'low_bus', 'gain': '+3.8dB', 'pan': 0.0, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['sub']},
-            {'name': 'farfisa', 'patch': 'farfisa', 'out': 'keys_bus', 'gain': '+2.5dB', 'pan': -0.36, 'auto': ARC_BAND, 'fx': [LEV_FX], 'notes': tracks['farfisa']},
-            {'name': 'vibes', 'patch': 'modal-vibes', 'out': 'keys_bus', 'gain': '-1.5dB', 'pan': 0.26, 'auto': ARC_SOLO,
-             'fx': [{'type': 'pan', 'pan': 0.22, 'width': 1.3}, LEV_FX], 'notes': tracks['vibes']},
-            {'name': 'strat', 'patch': 'strat-crunch', 'out': 'keys_bus', 'gain': '+5.5dB', 'pan': 0.38, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['strat']},
-            {'name': 'piano', 'patch': 'piano-recorded', 'out': 'keys_bus', 'gain': '+3.5dB', 'pan': 0.0, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['piano']},
-            {'name': 'horns', 'patch': 'horn-section', 'out': 'brass_bus', 'gain': '+2.5dB', 'pan': -0.22, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['horns']},
-            {'name': 'trombone', 'patch': 'trombone', 'out': 'brass_bus', 'gain': '-0.5dB', 'pan': 0.24, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['trombone']},
-            {'name': 'reed', 'patch': 'shaper-reed', 'out': 'brass_bus', 'gain': '+1.5dB', 'pan': 0.14, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['reed']},
-            {'name': 'trumpet', 'patch': 'trumpet-mute', 'out': 'brass_bus', 'gain': '+1.5dB', 'pan': -0.14, 'auto': ARC_SOLO, 'fx': [LEV_FX], 'notes': tracks['trumpet']},
-        ],
+        'tracks': track_list,
     }
     return song, sec_t, total_b
 
@@ -877,7 +996,19 @@ def main():
     ap = argparse.ArgumentParser(description="Generate chirpers13-t5 'Red Earth Brass'.")
     ap.add_argument('--out', default=OUT)
     ap.add_argument('--form', action='store_true')
+    ap.add_argument('--only', default='', help='comma-separated switches ON (all others OFF); "none" = all OFF')
+    ap.add_argument('--without', default='', help='comma-separated switches OFF')
     a = ap.parse_args()
+    if a.only:
+        for k in ON: ON[k] = False
+        if a.only != 'none':
+            for k in a.only.split(','):
+                k = k.strip()
+                if k: ON[k] = True
+    if a.without:
+        for k in a.without.split(','):
+            k = k.strip()
+            if k: ON[k] = False
     song, sec_t, total_b = compose()
     if a.form:
         for nm_s, (t0, t1) in sec_t.items():
