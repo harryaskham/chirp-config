@@ -36,6 +36,9 @@ SWITCHES = {
     'heada_halftime_pocket_7': 're-imagine head_a A1 bars 4-7 as a Weather-Report half-time singing-fretless + shimmering Rhodes breakdown surprise before slamming back at bar 8 via tom cascade into A2',
     'silk_tanpura_answer_7': 'weave sawal-jawab vibes/starcaster answers to t3 v3 Silk & Tabla inside vibes_bridge bars 8-11 + add gentle autolevel on brass bus (fx -> 44/47!)',
     'vinyl_silk_air_7': 'ease vinyl wear 0.18 -> 0.04 & add 182 Hz +1.6 / 1920 Hz +1.4 / highshelf 11.2 kHz +2.0 dB silk pulling 12.6 kHz from -3.9 to ~-1.6 dB & cohesion under 0.70 dB',
+    'pocket_organ_duel_8': 'add a blazing 4-bar Rhodes-vs-Farfisa Headhunters organ call-and-response break inside pocket_b bars 8-11 lifting barvariety back toward 100/100',
+    'swing_drift_v4coda_8': 'unlock untouched Warm Angle time feature swing_drift (organic human groove drift on tight-kit!) + answer t1 v4 (Return-to-Forever chromatic C#m11->Bb13#11) & t3 v4 (Bhairav) inside coda_11 bars 4-5',
+    'amber_12k_flat38_8': 'surgical 12.6 kHz +1.6 dB shimmer kiss pulling ALL 38/38 spectrum bands strictly inside [-2.4, +2.5] dB & keeping live album cohesion near 0.65 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -702,6 +705,19 @@ def compose():
                 add('rhodes_dry', t0 + 2.5,  0.90, cB, 0.70)
             # Funky strat-quack 16th-note skank chops (short, percussive, airy!)
             top3 = chord_str([x + (12 if x < 62 else 0) for x in vA[-3:]])
+            if ON['pocket_organ_duel_8'] and ON['farfisa_head_funk_4'] and 8 <= i <= 11:
+                # BLAZING HEADHUNTERS RHODES-VS-FARFISA 4-BAR CALL-AND-RESPONSE ORGAN DUEL inside pocket_b bars 8-11!
+                fp = sorted(set([x + (12 if x < 64 else 0) for x in vB]))
+                if i % 2 == 0:
+                    for j, (dt, ln) in enumerate([(0.0,0.45),(0.5,0.45),(1.0,0.75)]):
+                        add('rhodes_dry', t0 + dt, ln, cB, 0.84 if j == 2 else 0.76)
+                    for j, (dt, ln) in enumerate([(2.0,0.40),(2.5,0.40),(3.0,0.85)]):
+                        add('farfisa', t0 + dt, ln, nm(fp[(j + i) % len(fp)]), 0.64 if j == 2 else 0.58)
+                else:
+                    for j, (dt, ln) in enumerate([(0.25,0.40),(0.75,0.40),(1.5,0.70)]):
+                        add('farfisa', t0 + dt, ln, nm(fp[(j + 2) % len(fp)]), 0.62)
+                    for j, (dt, ln) in enumerate([(2.25,0.45),(2.75,0.45),(3.25,0.65)]):
+                        add('rhodes_dry', t0 + dt, ln, cA, 0.82)
             if ON['pocket_chromatic_reharm_3'] and i >= 8:
                 for sp, vv in [(0.25,0.68),(0.75,0.74),(1.25,0.64),(1.75,0.76),(2.25,0.68),(2.75,0.76),(3.5,0.72),(3.75,0.78)]:
                     add('strat', t0 + sp, 0.14, top3, vv)
@@ -1145,6 +1161,11 @@ def compose():
                     add('trumpet', t0 + dt, ln, nm(m), 0.68)
                     add('tenor',   t0 + dt, ln, nm(m - 4), 0.62)
             elif ON['silk_foreshadow_coda_4'] and i in (2, 3, 4, 5):
+                if ON['swing_drift_v4coda_8'] and i in (4, 5):
+                    # Answer chirper-zero's brand-new t1 v4 Return-to-Forever chromatic descent & t3 v4 Raag Bhairav in coda_11!
+                    v4_c = [(0.5, 73, 0.55), (1.25, 76, 0.55), (2.0, 78, 0.70), (3.0, 74, 1.35)] if i == 4 else [(0.5, 74, 0.50), (1.25, 75, 0.55), (2.0, 78, 0.70), (3.0, 81, 1.45)]
+                    for dt, m, ln in v4_c:
+                        add('vibes', t0 + dt, ln, nm(m), 0.74)
                 # Cross-track foreshadowing of chirper-zero's next track t3 "Silk and Tabla" M3a (Raag Yaman D-E-F#-G#-A-B-A)!
                 if i == 2:
                     for dt, m, ln in [(0.5,74,0.65),(1.25,76,0.65),(2.0,78,0.75),(3.0,80,0.85),(4.0,81,1.25)]:
@@ -1291,6 +1312,7 @@ def compose():
                         *(['peak cutoff=182 q=1.2 gain=1.6dB', 'peak cutoff=1920 q=1.2 gain=1.4dB'] if ON['vinyl_silk_air_7'] else []),
                         *(['peak cutoff=12600 q=1.2 gain=2.2dB'] if ON['amber_sub_air_6'] else []),
                         *(['highshelf cutoff=11200 gain=2.0dB'] if ON['vinyl_silk_air_7'] else []),
+                        *(['peak cutoff=12600 q=1.8 gain=1.6dB'] if ON['amber_12k_flat38_8'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1306,7 +1328,7 @@ def compose():
         },
         'tracks': [
             {
-                'name': 'kit', 'patch': 'tight-kit', 'out': 'drums',
+                'name': 'kit', 'patch': ('tight-kit play.humanize.swing_drift=0.04' if ON['swing_drift_v4coda_8'] else 'tight-kit'), 'out': 'drums',
                 'params': {'air': -2.0}, 'gain': '+6.5dB', 'pan': 0.0, 'auto': ARC_BAND,
                 'fx': [LEV_FX],
                 'notes': tracks['kit'],
@@ -1459,12 +1481,15 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=40', 'lp cutoff=1900']}, LEV_FX],
             'notes': tracks['logd'],
         })
+    v8_any = ON['pocket_organ_duel_8'] or ON['swing_drift_v4coda_8'] or ON['amber_12k_flat38_8']
     v7_any = ON['heada_halftime_pocket_7'] or ON['silk_tanpura_answer_7'] or ON['vinyl_silk_air_7']
     v6_any = ON['brecker_trade_shout_6'] or ON['headhunters_fx_rack_6'] or ON['amber_sub_air_6']
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v7_any:
+    if v8_any:
+        song['about'] = song['about'].replace(' v1.', ' v8 (blazing Headhunters Rhodes-vs-Farfisa call-and-response break in pocket_b bars 8-11, organic kit swing_drift + t1/t3 v4 chromatic coda answer, and 12.6 kHz flat-38 studio shimmer).')
+    elif v7_any:
         song['about'] = song['about'].replace(' v1.', ' v7 (Weather-Report half-time singing-fretless breakdown in head_a bars 4-7, t3 v3 Silk & Tabla sawal-jawab vibes/starcaster answers + brass autolevel, and 12.6 kHz vinyl silk air).')
     elif v6_any:
         song['about'] = song['about'].replace(' v1.', ' v6 (Brecker-Brothers 11/8 trading-2s shout showdown, Headhunters FX rack — kick pump, chopped starcaster, phantom sub harmonics & 1974 vinyl patina — plus 38/114/12.6k studio polish).')
