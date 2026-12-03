@@ -17,7 +17,11 @@ ROOT = "/home/harry/.config/chirp"
 OUT = os.path.join(ROOT, "songs", "chirpers13-t2.yaml")
 BPM = 112
 
-SWITCHES = {}
+SWITCHES = {
+    'detour_7_2': 'insert an 8-bar 7/8 electric jazz-funk modulation interlude (with wah lead) between pocket_b and vibes_bridge',
+    'solo_blowout_2': 're-imagine solo_trade with half-time breakdown, wah/trumpet duel, and a unison band-stop break before shout',
+    'tenor_counter_eq_2': 'independent contrary-motion/call-and-response tenor counter-melodies in head_a/shout + 114-182/641 Hz master polish',
+}
 ON = dict.fromkeys(SWITCHES, True)
 
 NN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -109,6 +113,11 @@ PROG_CODA_4 = [
     ('D','maj9#11'), ('D','maj9#11'), ('D','maj9#11'), ('D','maj9#11'),
 ]
 
+PROG_DETOUR_7 = [
+    ('F','m11'), ('Db','13#11'), ('Gb','maj9#11'), ('C','7alt'),
+    ('D','m11'), ('Bb','maj9#11'), ('Eb','maj9#11'), ('C','13sus'),
+]
+
 SECS_SPEC = [
     ('intro',        8,  5.5, PROG_INTRO),
     ('groove',       8,  5.5, PROG_GROOVE),
@@ -122,11 +131,14 @@ SECS_SPEC = [
 ]
 
 def build_form():
+    spec = list(SECS_SPEC)
+    if ON['detour_7_2']:
+        spec.insert(4, ('detour_7', 8, 3.5, PROG_DETOUR_7))
     secs = []
     bars = []
     t = 0.0
     bi = 0
-    for name, nbars, bpb, prog in SECS_SPEC:
+    for name, nbars, bpb, prog in spec:
         t0 = t
         for i in range(nbars):
             ch = prog[i % len(prog)]
@@ -142,15 +154,18 @@ def print_form():
     for sc in secs:
         s0 = sc['t0'] * 60 / BPM
         s1 = sc['t1'] * 60 / BPM
-        meter = {5.5: '11/8', 4.0: '4/4', 6.0: '6/4'}[sc['bpb']]
+        meter = {5.5: '11/8', 4.0: '4/4', 6.0: '6/4', 3.5: '7/8'}[sc['bpb']]
         print(f"  {sc['name']:14s} {sc['nbars']:2d} bars ({meter:4s})  {sc['t0']:5.1f}-{sc['t1']:5.1f}b  ({s0:5.1f}-{s1:5.1f}s)")
 
 def compose():
     secs, bars, total_b = build_form()
-    tracks = {k: [] for k in (
+    tr_names = [
         'kit', 'congas', 'fretless', 'sub_pad', 'rhodes_rot', 'rhodes_dry',
         'vibes', 'strat', 'starcaster', 'flute', 'trumpet', 'tenor', 'horns'
-    )}
+    ]
+    if ON['detour_7_2'] or ON['solo_blowout_2']:
+        tr_names.append('wah')
+    tracks = {k: [] for k in tr_names}
 
     def add(tr, at, ln, pitch, vel):
         v = max(0.05, min(0.98, round(vel, 3)))
@@ -250,9 +265,64 @@ def compose():
             add('congas', t0 + 4.5,  0.22, 'sl', cg_v + 0.08)
             add('congas', t0 + 5.0,  0.22, 'o',  cg_v)
 
+        elif sec == 'detour_7':
+            # Razor-tight 7/8 (2+2+3 = 3.5 b) electric jazz-funk modulation detour!
+            if i == 0:
+                add('kit', t0, 0.45, 'c', 0.78)
+            if i == 7:
+                # Bar 7 dramatic unison stop on beat 0.0 + naked snare/tom pickup break into vibes_bridge!
+                add('kit', t0 + 0.0, 0.45, 'c',  0.80)
+                add('kit', t0 + 0.0, 0.24, 'k',  0.88)
+                add('kit', t0 + 0.0, 0.22, 'rs', 0.84)
+                for dt, pc, vv in [(2.0,'s',0.62),(2.25,'t1',0.68),(2.5,'t2',0.72),(2.75,'s',0.76),(3.0,'t3',0.78),(3.25,'ft',0.82)]:
+                    add('kit', t0 + dt, 0.16, pc, vv)
+            else:
+                for dt, vv in [(0.0,0.72),(0.5,0.48),(1.0,0.68),(1.5,0.48),(2.0,0.74),(2.5,0.50),(3.0,0.64),(3.25,0.46)]:
+                    add('kit', t0 + dt, 0.16, 'h2' if dt == 3.0 and i % 2 == 1 else ('h1' if dt in (0.0,1.0,2.0) else 'hs'), vv)
+                for kp in ([0.0, 0.75, 2.0, 2.75] if i % 2 == 0 else [0.0, 1.25, 2.0, 3.25]):
+                    add('kit', t0 + kp, 0.22, 'k', 0.86 if kp in (0.0, 2.0) else 0.74)
+                add('kit', t0 + 1.0, 0.20, 'rs' if i >= 4 else 's', 0.82)
+                add('kit', t0 + 2.5, 0.20, 's',  0.84)
+                for gp in (0.25, 1.75, 2.25, 3.0):
+                    add('kit', t0 + gp, 0.12, 's', 0.34)
+                if i == 3:
+                    add('kit', t0 + 2.5, 0.16, 't1', 0.70)
+                    add('kit', t0 + 2.75, 0.16, 't2', 0.74)
+                    add('kit', t0 + 3.0, 0.16, 's',  0.78)
+                    add('kit', t0 + 3.25, 0.16, 't3', 0.76)
+                add('congas', t0 + 0.5,  0.20, 'o',  0.60)
+                add('congas', t0 + 1.25, 0.20, 'sl', 0.66)
+                add('congas', t0 + 2.25, 0.20, 'lo', 0.62)
+                add('congas', t0 + 3.0,  0.20, 'sl', 0.64)
+
         elif sec in ('pocket_b', 'solo_trade'):
             # Silky, deep 4/4 jazz-funk pocket (Bernard Purdie / Yussef Dayes ghosts!)
             is_solo = (sec == 'solo_trade')
+            if is_solo and ON['solo_blowout_2'] and i in (4, 5):
+                # Half-time breakdown pocket behind Rhodes solo (bars 4-5)!
+                if i == 4:
+                    add('kit', t0, 0.50, 'sp', 0.58)
+                for bt in (0.0, 0.75, 1.5, 2.0, 2.75, 3.5):
+                    add('kit', t0 + bt, 0.26, 'rd' if bt in (0.0, 2.0) else 'rds', 0.56 if bt in (0.0, 2.0) else 0.42)
+                add('kit', t0 + 0.0,  0.26, 'k',  0.78)
+                add('kit', t0 + 2.0,  0.22, 'rs', 0.80)
+                add('kit', t0 + 1.25, 0.14, 's',  0.34)
+                add('kit', t0 + 3.25, 0.22, 'k',  0.66)
+                add('congas', t0 + 1.0, 0.24, 'lo', 0.50)
+                add('congas', t0 + 2.75, 0.22, 'o', 0.52)
+                continue
+            if is_solo and ON['solo_blowout_2'] and i == 15:
+                # SURPRISE UNISON BAND STOP ON BEAT 1.5 + NAKED DRUM EXPLOSION INTO SHOUT!
+                add('kit', t0 + 0.0, 0.30, 'c',  0.84)
+                add('kit', t0 + 0.0, 0.24, 'k',  0.90)
+                add('kit', t0 + 0.75, 0.22, 'k', 0.82)
+                add('kit', t0 + 1.0, 0.22, 'rs', 0.88)
+                add('kit', t0 + 1.5, 0.40, 'sp', 0.86)
+                add('kit', t0 + 1.5, 0.24, 'k',  0.90)
+                # Dead silence 1.75..2.5 except fretless slide, then thunderous tom/snare cascade!
+                for dt, pc, vv in [(2.75,'s',0.76),(3.0,'t1',0.82),(3.25,'t2',0.84),(3.5,'s',0.88),(3.75,'t3',0.90)]:
+                    add('kit', t0 + dt, 0.18, pc, vv)
+                continue
             if i in (0, 8):
                 add('kit', t0, 0.35, 'c' if i == 0 else 'sp', 0.68)
             # 16th-note hi-hat or jazz-funk ride
@@ -376,7 +446,37 @@ def compose():
             for dt, m, ln in pat:
                 add('fretless', t0 + dt, ln, nm(m), vel if dt == 0.0 else vel - 0.08)
 
+        elif sec == 'detour_7':
+            if i == 7:
+                # Bar 7 unison stop hit + naked singing fretless slide into vibes_bridge!
+                add('sub_pad',  t0 + 0.0, 1.2, nm(r), 0.72)
+                add('fretless', t0 + 0.0, 0.9, nm(r), 0.86)
+                add('fretless', t0 + 1.5, 0.45, nm(fifth), 0.78)
+                add('fretless', t0 + 2.0, 0.45, nm(flat7), 0.80)
+                add('fretless', t0 + 2.5, 0.90, nm(octv),  0.84)
+            else:
+                add('sub_pad', t0 + 0.0, 3.3, nm(r), 0.70)
+                pat = [(0.0, r, 0.65), (0.75, octv, 0.45), (1.25, flat7, 0.45), (2.0, fifth, 0.65), (2.75, third, 0.60)]
+                for dt, m, ln in pat:
+                    add('fretless', t0 + dt, ln, nm(m), 0.84 if dt in (0.0, 2.0) else 0.74)
+
         elif sec in ('pocket_b', 'solo_trade'):
+            if sec == 'solo_trade' and ON['solo_blowout_2'] and i in (4, 5):
+                # Half-time bass breakdown with singing Jaco high-register counter-notes!
+                add('sub_pad', t0 + 0.0, 3.6, nm(r), 0.62)
+                add('fretless', t0 + 0.0,  1.6, nm(r), 0.76)
+                add('fretless', t0 + 2.0,  0.8, nm(octv + 7), 0.74)
+                add('fretless', t0 + 3.0,  0.8, nm(octv + 10), 0.76)
+                continue
+            if sec == 'solo_trade' and ON['solo_blowout_2'] and i == 15:
+                # Unison stop + NAKED FRETLESS FUNK BREAKDOWN RUN into shout!
+                add('sub_pad',  t0 + 0.0, 1.6, nm(r), 0.72)
+                add('fretless', t0 + 0.0, 0.6, nm(r), 0.86)
+                add('fretless', t0 + 0.75, 0.5, nm(fifth), 0.82)
+                add('fretless', t0 + 1.5, 0.4, nm(octv), 0.88)
+                for dt, m in [(2.0, octv+3),(2.25, octv+5),(2.5, octv+7),(2.75, octv+10),(3.0, octv+7),(3.25, octv+5),(3.5, octv+3),(3.75, octv)]:
+                    add('fretless', t0 + dt, 0.24, nm(m), 0.84)
+                continue
             add('sub_pad', t0 + 0.0, 2.2, nm(r), 0.68)
             add('sub_pad', t0 + 2.5, 1.4, nm(r), 0.60)
             # Deep 4/4 funk pocket with melodic fills
@@ -478,6 +578,26 @@ def compose():
             for sp in skank_pos:
                 add('strat', t0 + sp, 0.14, top3, 0.64 if sp in (0.75, 2.25, 1.75, 3.25) else 0.46)
 
+        elif sec == 'detour_7':
+            # Razor-sharp 7/8 electric funk Rhodes + Nile Rodgers Strat + Headhunters WAH lead!
+            top3 = chord_str([x + (12 if x < 62 else 0) for x in vB[-3:]])
+            if i == 7:
+                # Unison band stop on beat 0.0!
+                add('rhodes_dry', t0 + 0.0, 0.55, cA, 0.84)
+                add('strat',      t0 + 0.0, 0.30, top3, 0.80)
+                add('wah',        t0 + 0.0, 0.65, nm(vB[-1] + 12), 0.86)
+            else:
+                add('rhodes_dry', t0 + 0.0,  0.75, cA, 0.74)
+                add('rhodes_dry', t0 + 1.25, 0.65, cB, 0.66)
+                add('rhodes_dry', t0 + 2.0,  1.10, cA, 0.72)
+                for sp in (0.25, 0.75, 1.5, 2.25, 2.75):
+                    add('strat', t0 + sp, 0.14, top3, 0.62 if sp in (0.75, 2.25) else 0.48)
+                # Expressive Headhunters 7/8 wah-lead riff!
+                pool = sorted(set([x + (12 if x < 64 else 0) for x in vB]))
+                wah_rhy = [(0.0,0.42),(0.5,0.42),(1.0,0.42),(1.75,0.45),(2.25,0.45),(2.75,0.65)]
+                for j, (dt, ln) in enumerate(wah_rhy):
+                    add('wah', t0 + dt, ln, nm(pool[(j + i) % len(pool)]), 0.82 if j in (0, 3, 5) else 0.72)
+
         elif sec == 'vibes_bridge':
             # LUSH FLOATING 6/4: rhodes-rotary pads + cascading vibes arpeggios + starcaster swells + mellotron flute halo!
             add('rhodes_rot', t0 + 0.0, 5.6, cA, 0.62)
@@ -525,13 +645,28 @@ def compose():
                     if vv >= 0.84:
                         add('vibes', t0 + dt, ln + 0.6, nm(m), 0.56)
             else:
-                add('rhodes_dry', t0 + 0.0,  0.75, cA, 0.66)
-                add('rhodes_dry', t0 + 1.5,  0.70, cB, 0.60)
-                add('rhodes_dry', t0 + 2.75, 0.90, cA, 0.64)
-                # Light strat-quack comping behind horn solos
-                top3 = chord_str([x + (12 if x < 62 else 0) for x in vB[-3:]])
-                for sp in (0.75, 1.75, 2.5, 3.5):
-                    add('strat', t0 + sp, 0.14, top3, 0.52)
+                if ON['solo_blowout_2'] and i == 15:
+                    # Unison band stop on beats 0.0, 0.75, 1.5 -> dead space before shout!
+                    add('rhodes_dry', t0 + 0.0,  0.45, cA, 0.84)
+                    add('rhodes_dry', t0 + 0.75, 0.45, cB, 0.82)
+                    add('rhodes_dry', t0 + 1.5,  0.45, cA, 0.88)
+                else:
+                    add('rhodes_dry', t0 + 0.0,  0.75, cA, 0.66)
+                    add('rhodes_dry', t0 + 1.5,  0.70, cB, 0.60)
+                    add('rhodes_dry', t0 + 2.75, 0.90, cA, 0.64)
+                    top3 = chord_str([x + (12 if x < 62 else 0) for x in vB[-3:]])
+                    for sp in (0.75, 1.75, 2.5, 3.5):
+                        add('strat', t0 + sp, 0.14, top3, 0.52)
+                    if ON['solo_blowout_2']:
+                        pool = sorted(set([x + (12 if x < 66 else 0) for x in vB]))
+                        if 0 <= i <= 3:
+                            # Staccato funk-wah counter-jabs answering tenor sax!
+                            add('wah', t0 + 2.5,  0.35, nm(pool[-1]), 0.76)
+                            add('wah', t0 + 3.0,  0.45, nm(pool[-2]), 0.78)
+                        elif 8 <= i <= 11:
+                            # Blazing antiphonal wah-lead fusion duel trading with trumpet!
+                            for j, (dt, ln) in enumerate([(0.0,0.22),(0.25,0.22),(1.5,0.25),(1.75,0.25),(2.0,0.45),(3.5,0.42)]):
+                                add('wah', t0 + dt, ln, nm(pool[(j + i * 2) % len(pool)]), 0.84 if j in (4, 5) else 0.76)
 
         elif sec == 'shout':
             # Gleaming full-band rhodes_rot + starcaster + vibes chord shimmer!
@@ -612,14 +747,44 @@ def compose():
         sec, i, t0, bpb, (rn, qual) = b['sec'], b['i'], b['t0'], b['bpb'], b['ch']
         vA = voice(rn, qual, alt=i % 2, lo=57, hi=76)
 
-        if sec == 'head_a':
+        if sec == 'detour_7':
+            stab = chord_str(vA[-3:])
+            if i == 7:
+                add('horns', t0 + 0.0, 0.55, stab, 0.88)
+                add('trumpet', t0 + 0.0, 0.55, nm(vA[-1] + 12), 0.86)
+            elif i in (3, 5):
+                add('horns', t0 + 2.0, 0.35, stab, 0.82)
+                add('horns', t0 + 2.75, 0.55, stab, 0.86)
+            elif i % 2 == 1:
+                add('tenor', t0 + 1.5, 0.65, nm(vA[1]), 0.76)
+                add('tenor', t0 + 2.5, 0.85, nm(vA[0]), 0.78)
+
+        elif sec == 'head_a':
             phrase = HEAD_A1[i] if i < 8 else HEAD_A2[i - 8]
             off = HARM_OFFSET[i]
             for dt, m, ln in phrase:
                 add('trumpet', t0 + dt, ln, nm(m), 0.78 if i < 8 else 0.82)
-                # Tenor doubles in warm harmony (3rd/4th/6th below) — enters on A1 bars 4-7 and full A2!
-                if i >= 4 or dt >= 1.5:
-                    add('tenor', t0 + dt, ln, nm(m - off), 0.70 if i < 8 else 0.76)
+                if not ON['tenor_counter_eq_2']:
+                    # v1 parallel harmony
+                    if i >= 4 or dt >= 1.5:
+                        add('tenor', t0 + dt, ln, nm(m - off), 0.70 if i < 8 else 0.76)
+                elif i >= 8:
+                    # A2 keeps rich contrapuntal 6th/10th harmony on climax bars
+                    add('tenor', t0 + dt, ln, nm(m - off), 0.76)
+            if ON['tenor_counter_eq_2'] and i < 8:
+                # Independent contrary-motion & call-and-response tenor sax counter-melody weaving through trumpet rests!
+                cntr = [
+                    [(0.0, 69, 0.45), (2.25, 67, 0.45), (3.0, 65, 0.45), (4.25, 62, 0.95)],
+                    [(0.5, 71, 0.50), (2.5,  69, 0.65), (3.5, 67, 0.45), (4.75, 64, 0.65)],
+                    [(0.0, 71, 0.45), (2.25, 69, 0.50), (3.0, 67, 0.45), (4.25, 64, 0.95)],
+                    [(2.0, 68, 0.45), (3.0,  67, 0.55), (3.75, 64, 0.45)],
+                    [(0.0, 72, 0.45), (2.0,  71, 0.45), (3.5, 69, 0.45), (4.75, 67, 0.65)],
+                    [(0.0, 70, 0.50), (1.75, 68, 0.45), (2.75, 65, 0.55), (3.75, 62, 0.45)],
+                    [(0.5, 70, 0.50), (2.5,  69, 0.65), (3.5, 67, 0.45), (4.75, 65, 0.65)],
+                    [(2.0, 67, 0.45), (3.0,  65, 0.55), (3.75, 61, 0.95)],
+                ][i]
+                for dt, m, ln in cntr:
+                    add('tenor', t0 + dt, ln, nm(m), 0.76)
             # Punchy horn-section stabs on the "+2" turnaround of bars 3, 7, 11, 15!
             if i in (3, 7, 11, 15):
                 stab = chord_str(vA[-3:])
@@ -702,11 +867,18 @@ def compose():
                 for dt, m, ln in [(0.25, 77, 0.30), (0.75, 81, 0.35), (1.25, 82, 0.50), (2.0, 86, 0.70), (3.0, 84, 0.70)]:
                     add('trumpet', t0 + dt, ln, nm(m), 0.84)
             elif i == 15:
-                for dt, m, ln in [(0.0, 82, 0.40), (0.5, 84, 0.40), (1.0, 86, 0.55), (1.75, 84, 0.40), (2.25, 82, 0.45)]:
-                    add('trumpet', t0 + dt, ln, nm(m), 0.86)
                 stab = chord_str(vA[-3:])
-                add('horns', t0 + 3.0,  0.30, stab, 0.84)
-                add('horns', t0 + 3.5,  0.40, stab, 0.88)
+                if ON['solo_blowout_2']:
+                    # Unison horn stop hits on 0.0, 0.75, 1.5 -> dead space for fretless/drum break!
+                    for dt in (0.0, 0.75, 1.5):
+                        add('horns',   t0 + dt, 0.40, stab, 0.88)
+                        add('trumpet', t0 + dt, 0.40, nm(82 if dt == 0.0 else (84 if dt == 0.75 else 86)), 0.88)
+                        add('tenor',   t0 + dt, 0.40, nm(70 if dt == 0.0 else (72 if dt == 0.75 else 74)), 0.84)
+                else:
+                    for dt, m, ln in [(0.0, 82, 0.40), (0.5, 84, 0.40), (1.0, 86, 0.55), (1.75, 84, 0.40), (2.25, 82, 0.45)]:
+                        add('trumpet', t0 + dt, ln, nm(m), 0.86)
+                    add('horns', t0 + 3.0,  0.30, stab, 0.84)
+                    add('horns', t0 + 3.5,  0.40, stab, 0.88)
 
         elif sec == 'shout':
             # Full-band reharmonised shout chorus: soaring melody + kinetic horn-section punches!
@@ -714,7 +886,12 @@ def compose():
             off = HARM_OFFSET[i]
             for dt, m, ln in phrase:
                 add('trumpet', t0 + dt, ln, nm(m), 0.86)
-                add('tenor',   t0 + dt, ln, nm(m - off), 0.80)
+                if not ON['tenor_counter_eq_2'] or i >= 8:
+                    add('tenor', t0 + dt, ln, nm(m - off), 0.80)
+            if ON['tenor_counter_eq_2'] and i < 8:
+                # Answering tenor counter-melody inside shout bars 0-7 before soaring together in bars 8-15!
+                for dt, m, ln in [(0.0, vA[1], 0.55), (2.25, vA[2], 0.65), (3.5, vA[0], 0.65), (4.5, vA[1]+2, 0.80)]:
+                    add('tenor', t0 + dt, ln, nm(m), 0.80)
             # Tight brass shout punches every bar (shifting offbeat syncopations!)
             stab = chord_str(vA[-3:])
             if i % 2 == 0:
@@ -768,18 +945,33 @@ def compose():
     # Real live-band fusion dynamic arc (wired to gain FX via auto.lev!):
     # intimate intro (-7.5 -> -5.5 dB) -> groove (-1.5) -> head_a (0) -> pocket_b (-0.5) ->
     # floating spacious vibes_bridge (-5.0) -> trading solos (0) -> ecstatic shout (+1.5) -> warm sunset coda (-3 -> -8)
-    ARC_BAND = env_pts([
-        (0.0, -7.5), (t_in1 - 5.0, -6.0), (t_gr0, -1.5), (t_ha0, 0.0),
-        (t_pb0, -0.5), (t_vb0 - 0.5, -0.5), (t_vb0 + 0.5, -5.5), (t_vb1 - 2.0, -5.0),
-        (t_so0, -0.5), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
-        (t_c10 + 0.5, -3.0), (t_c40, -6.5), (t_c41, -9.0),
-    ])
-    ARC_SOLO = env_pts([
-        (0.0, -6.5), (t_in1 - 5.0, -5.0), (t_gr0, -1.0), (t_ha0, 0.0),
-        (t_pb0, -0.5), (t_vb0 - 0.5, -0.5), (t_vb0 + 0.5, -3.5), (t_vb1 - 1.5, -3.0),
-        (t_so0, 0.2), (t_sh0, 1.4), (t_sh1 - 0.5, 1.4),
-        (t_c10 + 0.5, -3.0), (t_c40, -6.0), (t_c41, -8.5),
-    ])
+    if ON['detour_7_2']:
+        t_d70, t_d71 = sec_t['detour_7']
+        ARC_BAND = env_pts([
+            (0.0, -7.5), (t_in1 - 5.0, -6.0), (t_gr0, -1.5), (t_ha0, 0.0),
+            (t_pb0, -0.5), (t_d70, 0.6), (t_vb0 - 0.5, 0.6), (t_vb0 + 0.5, -5.5), (t_vb1 - 2.0, -5.0),
+            (t_so0, -0.5), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
+            (t_c10 + 0.5, -3.0), (t_c40, -6.5), (t_c41, -9.0),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.5), (t_in1 - 5.0, -5.0), (t_gr0, -1.0), (t_ha0, 0.0),
+            (t_pb0, -0.5), (t_d70, 0.8), (t_vb0 - 0.5, 0.8), (t_vb0 + 0.5, -3.5), (t_vb1 - 1.5, -3.0),
+            (t_so0, 0.2), (t_sh0, 1.4), (t_sh1 - 0.5, 1.4),
+            (t_c10 + 0.5, -3.0), (t_c40, -6.0), (t_c41, -8.5),
+        ])
+    else:
+        ARC_BAND = env_pts([
+            (0.0, -7.5), (t_in1 - 5.0, -6.0), (t_gr0, -1.5), (t_ha0, 0.0),
+            (t_pb0, -0.5), (t_vb0 - 0.5, -0.5), (t_vb0 + 0.5, -5.5), (t_vb1 - 2.0, -5.0),
+            (t_so0, -0.5), (t_sh0 - 0.5, 0.2), (t_sh0 + 0.5, 1.5), (t_sh1 - 0.5, 1.5),
+            (t_c10 + 0.5, -3.0), (t_c40, -6.5), (t_c41, -9.0),
+        ])
+        ARC_SOLO = env_pts([
+            (0.0, -6.5), (t_in1 - 5.0, -5.0), (t_gr0, -1.0), (t_ha0, 0.0),
+            (t_pb0, -0.5), (t_vb0 - 0.5, -0.5), (t_vb0 + 0.5, -3.5), (t_vb1 - 1.5, -3.0),
+            (t_so0, 0.2), (t_sh0, 1.4), (t_sh1 - 0.5, 1.4),
+            (t_c10 + 0.5, -3.0), (t_c40, -6.0), (t_c41, -8.5),
+        ])
     LEV_FX = {'type': 'gain', 'gain': {'value': '0dB', 'mod': [{'src': 'auto.lev', 'amount': 1}]}}
 
     song = {
@@ -830,14 +1022,24 @@ def compose():
         },
         'master': {
             'fx': [
-                {'type': 'eq', 'bands': [
-                    'hp cutoff=24',
-                    'lowshelf cutoff=175 gain=3.5dB',
-                    'peak cutoff=650 q=0.75 gain=-4.5dB',
-                    'peak cutoff=3400 q=0.85 gain=-2.5dB',
-                    'highshelf cutoff=10500 gain=-2.5dB',
-                    'lp cutoff=15500 q=0.7',
-                ]},
+                {'type': 'eq', 'bands': (
+                    [
+                        'hp cutoff=24',
+                        'lowshelf cutoff=175 gain=3.5dB',
+                        'peak cutoff=165 q=0.80 gain=3.2dB',
+                        'peak cutoff=640 q=0.85 gain=-6.5dB',
+                        'peak cutoff=3400 q=0.85 gain=-2.5dB',
+                        'highshelf cutoff=10500 gain=-2.5dB',
+                        'lp cutoff=15500 q=0.7',
+                    ] if ON['tenor_counter_eq_2'] else [
+                        'hp cutoff=24',
+                        'lowshelf cutoff=175 gain=3.5dB',
+                        'peak cutoff=650 q=0.75 gain=-4.5dB',
+                        'peak cutoff=3400 q=0.85 gain=-2.5dB',
+                        'highshelf cutoff=10500 gain=-2.5dB',
+                        'lp cutoff=15500 q=0.7',
+                    ]
+                )},
             ],
         },
         'tracks': [
@@ -935,6 +1137,15 @@ def compose():
             },
         ],
     }
+    if ON['detour_7_2'] or ON['solo_blowout_2']:
+        song['tracks'].append({
+            'name': 'wah', 'patch': 'lead-wah',
+            'gain': '+8.5dB', 'pan': 0.24, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=180', 'peak cutoff=680 q=0.9 gain=-3.0dB', 'lp cutoff=6200']}, LEV_FX],
+            'notes': tracks['wah'],
+        })
+    if any(ON.values()):
+        song['about'] = song['about'].replace(' v1.', ' v2 (7/8 wah-lead detour, half-time/band-stop solo blowout, independent tenor counterpoint).')
     return song
 
 def write_yaml(song, path):
