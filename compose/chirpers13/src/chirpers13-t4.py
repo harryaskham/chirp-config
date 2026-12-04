@@ -83,6 +83,9 @@ SWITCHES = {
     'baiao_perc6_t5v12_kemet_twin_22': 'Law-75 matched 6/8 alternating Ethio-Tezeta pifano + wooden clar + saffron_sax twin across baiao_6 & perc_baiao_6 bars 16-23 answering chirper-zero t5 v12 head6_kemet_twin_12 & lifting rec and bv',
     'valsa3_t1v13_copper_modinha_22': 're-imagine valsa_3 (3/4) across all 8 bars with a lyrical Copper-Horizon Lydian pifano + wooden clar + saffron_sax chamber counterpoint answering chirper-zero brand-new t1 v13 horizon7_detour_twin_13',
     'saffron_profile_13_coh21_22': '13-band spaced album-profile cohesion EQ targeting <= 0.24 dB live cohesion across 7 tracks with poly 100/100',
+    'bossa_climax5_t7v13_aurora_triplet_23': 'Law-75 matched alternating 5/4 (3+2) Nordic-Lydian pifano + wooden clar + saffron_sax triplet across bossa_5, piano_solo_5, and climax_5 bars 0-3 answering chirper-zero t7 v13 aurora5_silver_twin_13 and t5 v13 addis6_cosmic_brass_13',
+    'frevo7_t3v13_shakti_chase_23': 're-imagine frevo_7 (7/8, 2+2+3) bars 0-3 with Shakti/Yaman pifano + wooden clar + saffron_sax chase answering chirper-zero brand-new t3 v13 shakti7_sitar_twin_13',
+    'saffron_profile_11_coh18_23': '11-band spaced album-profile cohesion EQ tightening 44 Hz and 38 Hz and pulling t4 live cohesion toward <= 0.19 dB with poly 100/100',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -238,9 +241,9 @@ def compose():
         tr_names.append('melodica')
     if ON['red_earth_tuba_bridge_4']:
         tr_names.extend(['tuba', 'fhorn'])
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['ecm7_t7v9_hardanger_reed_18'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['valsa3_t3v11_sitar_modinha_20'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['ecm7_t7v9_hardanger_reed_18'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['valsa3_t3v11_sitar_modinha_20'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['bossa_climax5_t7v13_aurora_triplet_23'] or ON['frevo7_t3v13_shakti_chase_23']:
         tr_names.extend(['pifano', 'clar'])
-    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['ecm7_t7v6_nordic_sax_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22']:
+    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['ecm7_t7v6_nordic_sax_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['bossa_climax5_t7v13_aurora_triplet_23'] or ON['frevo7_t3v13_shakti_chase_23']:
         tr_names.append('saffron_sax')
     if ON['ks_harp_modinha_4']:
         tr_names.append('harp')
@@ -660,6 +663,15 @@ def compose():
                 add('pifano',      t0 + 1.5, 1.8, nm(lo + 12 if lo < 74 else lo), 0.88)
                 if ON['red_earth_tuba_bridge_4']:
                     add('fhorn',   t0 + 0.0, 3.0, nm(vA[1]), 0.62)
+            if ON['bossa_climax5_t7v13_aurora_triplet_23'] and 0 <= i <= 3:
+                # Law-75 matched alternating 5/4 (3+2) Nordic-Lydian triplet across bossa_5, piano_solo_5, and climax_5 bars 0-3 answering chirper-zero's t7 v13 aurora5_silver_twin_13.
+                pat = [(0.0, 0.90), (1.5, 0.90), (3.0, 0.90), (4.0, 0.85)] if i % 2 == 0 else [(0.5, 0.85), (2.0, 0.85), (3.25, 0.85), (4.25, 0.65)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('pifano',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.78)
+                    add('clar',        t0 + dt, ln, nm(lo), 0.76)
+                    add('saffron_sax', t0 + dt, ln, nm(lo), 0.82); add('saffron_sax', t0 + dt, ln, nm(lo + 12), 0.76)
             if ON['bossa_climax5_t5v11_kemet_twin_20'] and 8 <= i <= 11:
                 # Law-75 matched 5/4 (3+2) Ethiopian-washint + Brazilian-pifano + alto-sax triplet across bossa_5, piano_solo_5, & climax_5 bars 8-11 answering chirper-zero's brand-new t5 v11 kemet5_tuba_coda_11 & addis_washint_ott_11!
                 for j, (dt, ln) in enumerate([(0.0, 0.85), (1.5, 0.85), (3.0, 0.85), (4.0, 0.85)]):
@@ -912,6 +924,15 @@ def compose():
         elif sec == 'frevo_7':
             # VIRTUOSIC RECIFE FREVO 7/8 CHASE: bandolim + sanfona + cavaquinho + fhorn + melodica trading 2-bar fireworks!
             top3 = chord_str([x + (12 if x < 62 else 0) for x in vA[-3:]])
+            if ON['frevo7_t3v13_shakti_chase_23'] and 0 <= i <= 3:
+                # Driving 7/8 (2+2+3) Shakti/Yaman pifano + wooden clar + saffron_sax chase in frevo_7 bars 0-3 answering chirper-zero's t3 v13 shakti7_sitar_twin_13.
+                pat = [(0.0, 0.65), (1.0, 0.65), (2.0, 0.95)] if i % 2 == 0 else [(0.5, 0.55), (1.5, 0.60), (2.5, 0.85)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('pifano',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.82)
+                    add('clar',        t0 + dt, ln, nm(lo), 0.80)
+                    add('saffron_sax', t0 + dt, ln, nm(lo), 0.86); add('saffron_sax', t0 + dt, ln, nm(lo + 12), 0.80)
             if ON['frevo7_t1v8_unison_16'] and 4 <= i <= 6:
                 # Blistering 7/8 (2+2+3) Recife-Frevo meets Headhunters unison answering chirper-zero's brand-new t1 v8 groove7_bass_bone_8!
                 for j, (dt, ln) in enumerate([(0.0, 0.42), (1.0, 0.42), (2.0, 0.65)]):
@@ -1345,6 +1366,7 @@ def compose():
                         *(['peak cutoff=37 q=3.2 gain=1.4dB', 'peak cutoff=46 q=3.8 gain=-0.4dB', 'peak cutoff=71 q=3.0 gain=0.7dB', 'peak cutoff=133 q=3.0 gain=0.5dB', 'peak cutoff=292 q=3.0 gain=0.5dB', 'peak cutoff=342 q=3.2 gain=-0.6dB', 'peak cutoff=400 q=3.0 gain=0.7dB', 'peak cutoff=547 q=3.4 gain=0.8dB', 'peak cutoff=641 q=3.4 gain=-1.0dB', 'peak cutoff=749 q=3.2 gain=0.8dB', 'peak cutoff=877 q=3.0 gain=-0.6dB', 'peak cutoff=1643 q=2.8 gain=0.7dB', 'peak cutoff=6748 q=2.4 gain=-0.5dB'] if ON['saffron_profile_13_coh25_20'] else []),
                         *(['peak cutoff=37 q=3.6 gain=1.4dB', 'peak cutoff=45 q=4.0 gain=-0.6dB', 'peak cutoff=105 q=3.2 gain=-0.6dB', 'peak cutoff=156 q=3.8 gain=-0.6dB', 'peak cutoff=182 q=4.0 gain=0.4dB', 'peak cutoff=292 q=3.8 gain=0.5dB', 'peak cutoff=342 q=3.8 gain=-0.6dB', 'peak cutoff=400 q=3.8 gain=0.4dB', 'peak cutoff=468 q=3.8 gain=-0.7dB', 'peak cutoff=547 q=4.0 gain=0.5dB', 'peak cutoff=641 q=3.8 gain=-0.8dB', 'peak cutoff=749 q=3.8 gain=0.5dB', 'peak cutoff=5767 q=2.8 gain=0.5dB', 'peak cutoff=14500 q=2.0 gain=0.5dB'] if ON['saffron_profile_14_coh23_21'] else []),
                         *(['peak cutoff=37 q=3.6 gain=0.8dB', 'peak cutoff=71 q=3.6 gain=0.6dB', 'peak cutoff=83 q=3.8 gain=0.5dB', 'peak cutoff=133 q=3.6 gain=1.1dB', 'peak cutoff=182 q=3.6 gain=0.8dB', 'peak cutoff=400 q=3.8 gain=0.5dB', 'peak cutoff=468 q=3.8 gain=-0.6dB', 'peak cutoff=547 q=3.8 gain=0.6dB', 'peak cutoff=877 q=3.6 gain=-0.9dB', 'peak cutoff=1200 q=3.8 gain=-0.5dB', 'peak cutoff=1404 q=3.8 gain=-0.7dB', 'peak cutoff=1922 q=3.6 gain=-0.5dB', 'peak cutoff=10000 q=2.4 gain=-0.4dB'] if ON['saffron_profile_13_coh21_22'] else []),
+                        *(['peak cutoff=37 q=3.6 gain=0.7dB', 'peak cutoff=45 q=4.0 gain=-0.9dB', 'peak cutoff=156 q=3.8 gain=-0.5dB', 'peak cutoff=292 q=3.8 gain=0.5dB', 'peak cutoff=342 q=3.8 gain=-0.5dB', 'peak cutoff=468 q=3.8 gain=-0.5dB', 'peak cutoff=641 q=3.8 gain=-0.6dB', 'peak cutoff=749 q=3.8 gain=0.5dB', 'peak cutoff=2249 q=3.6 gain=0.6dB', 'peak cutoff=3078 q=3.6 gain=-0.5dB', 'peak cutoff=14792 q=2.4 gain=0.4dB'] if ON['saffron_profile_11_coh18_23'] else []),
                         'peak cutoff=880 q=1.15 gain=-2.8dB',
                         'peak cutoff=2400 q=0.55 gain=-3.5dB',
                         *(['peak cutoff=3850 q=0.95 gain=-3.2dB'] if ON['velvet_brazil_eq_4'] else []),
@@ -1515,7 +1537,7 @@ def compose():
     v5_any = ON['frevo_chase_7_5'] or ON['cloud_ecm_halo_5'] or ON['sub_warmth_71_5']
     v4_any = ON['red_earth_tuba_bridge_4'] or ON['ks_harp_modinha_4'] or ON['velvet_brazil_eq_4']
     v3_any = ON['valsa_modinha_3'] or ON['climax_fsharp_lift_3'] or ON['melodica_bandolim_baiao_3']
-    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['ecm7_t7v9_hardanger_reed_18'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['valsa3_t3v11_sitar_modinha_20'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22']:
+    if ON['choro_pifano_clarinet_9'] or ON['climax_t7v4_aurora_9'] or ON['gismonti_choro_chase_10'] or ON['frevo_kemet_brass_11'] or ON['valsa3_hermeto_duet_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['ecm7_t7v9_hardanger_reed_18'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['valsa3_t3v11_sitar_modinha_20'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['bossa_climax5_t7v13_aurora_triplet_23'] or ON['frevo7_t3v13_shakti_chase_23']:
         song['tracks'].extend([
             {
                 'name': 'pifano', 'patch': 'flute',
@@ -1549,14 +1571,16 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=380', 'lp cutoff=6800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.36}],
             'score': '[ E5(3,5)/8@72 (Gb5|B5)/8@64?0.65 . (Ab5|E5)/8@68?0.60 (Db5|B4)/8@62?0.55 . ]x8',
         })
-    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['ecm7_t7v6_nordic_sax_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22']:
+    if ON['bossa5_getz_t1v6_12'] or ON['dawn5_t3v6_jobim_sax_13'] or ON['climax5_milton_shout_13'] or ON['baiao6_hermeto_chase_14'] or ON['ecm7_t7v6_nordic_sax_14'] or ON['bossaclimax_t3v7_silk_twin_15'] or ON['percbaiao6_t5v7_addis_chase_15'] or ON['valsa3_t7v7_modinha_sax_16'] or ON['frevo7_t1v8_unison_16'] or ON['pianosolo5_t7v8_nordic_horn_17'] or ON['twilight5_t3v8_yaman_sunset_17'] or ON['baiao6_t5v9_ethio_fugato_18'] or ON['ecm7_t7v10_glass_break_19'] or ON['bossa_climax5_t3v10_konnakol_twin_19'] or ON['bossa_climax5_t5v11_kemet_twin_20'] or ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['bossa_climax5_t7v13_aurora_triplet_23'] or ON['frevo7_t3v13_shakti_chase_23']:
         song['tracks'].append({
             'name': 'saffron_sax', 'patch': 'alto-sax',
             'gain': '+11.0dB', 'pan': 0.24,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=200', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.30}],
             'notes': tracks['saffron_sax'],
         })
-    if ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['saffron_profile_13_coh21_22']:
+    if ON['bossa_climax5_t7v13_aurora_triplet_23'] or ON['frevo7_t3v13_shakti_chase_23'] or ON['saffron_profile_11_coh18_23']:
+        song['about'] = song['about'].replace(' v1.', ' v23 (Law-75 matched alternating 5/4 Nordic-Lydian triplet across bossa_5, piano_solo_5, and climax_5 bars 0-3 answering t7 v13, driving 7/8 Shakti/Yaman chase in frevo_7 bars 0-3 answering t3 v13, and 11-band spaced album-profile cohesion EQ).')
+    elif ON['baiao_perc6_t5v12_kemet_twin_22'] or ON['valsa3_t1v13_copper_modinha_22'] or ON['saffron_profile_13_coh21_22']:
         song['about'] = song['about'].replace(' v1.', ' v22 (Law-75 matched alternating 6/8 Ethio-Tezeta twin across baiao_6 & perc_baiao_6 bars 16-23 answering t5 v12, Copper-Horizon Lydian 3/4 chamber counterpoint across valsa_3 answering t1 v13, and 13-band spaced album-profile cohesion EQ).')
     elif ON['ecm7_t3v12_shakti_duel_21'] or ON['baiao_perc6_t1v12_lydian_twin_21'] or ON['saffron_profile_14_coh23_21']:
         song['about'] = song['about'].replace(' v1.', ' v21 (Shakti/ECM 7/4 pifano+clar+sax call-and-response across ecm_7 answering t3 v12, Law-75 matched 6/8 Lydian twin across baiao_6 & perc_baiao_6 bars 0-7 answering t1 v12, and 14-band mathematical album-profile cohesion EQ).')
