@@ -7,6 +7,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `afro-perc-red-earth-brass` | Red Earth Brass v5 (track afro) | a kit of 4 pieces. West African percussion: ah / al agogô bells (high / low), sk shekere (beaded gourd), cl clave. Highlife, Afrobeat, 12/8 bell patterns. |
 | `copper-horizon-copper_bell` | Copper Horizon v9 (track copper_bell) |  |
+| `copper-horizon-copper_cello` | Copper Horizon v11 (track copper_cello) |  |
 | `copper-horizon-copper_euc` | Copper Horizon v7 (track copper_euc) |  |
 | `copper-horizon-copper_euc_sh` | Copper Horizon v7 (track copper_euc_sh) |  |
 | `copper-horizon-copper_gendyn` | Copper Horizon v5 (track copper_gendyn) |  |
@@ -31,12 +32,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `red-earth-brass-euclid_agogo` | Red Earth Brass v5 (track euclid_agogo) | a kit of 4 pieces. West African percussion: ah / al agogô bells (high / low), sk shekere (beaded gourd), cl clave. Highlife, Afrobeat, 12/8 bell patterns. |
 | `room-kit-northern-glass` | Northern Glass v4 (track room) | a kit of 41 pieces. Organic recorded metal kit (extends metal-kit): the same pieces and articulations heard through room and overhead mics instead of a scooped modern sample chain — a little less sub, a darker top (no 10 kHz snare sizzle), … |
 | `silk-and-tabla-bansuri_jet` | Silk and Tabla v5 (track bansuri_jet) |  |
-| `silk-and-tabla-sargam_table` | Silk and Tabla v10 (track sargam_table) |  |
+| `silk-and-tabla-sargam_table` | Silk and Tabla v11 (track sargam_table) |  |
 | `silk-and-tabla-shehnai_reed` | Silk and Tabla v5 (track shehnai_reed) |  |
 | `silk-and-tabla-silk_bell` | Silk and Tabla v8 (track silk_bell) |  |
 | `silk-and-tabla-silk_glock` | Silk and Tabla v9 (track silk_glock) |  |
 | `silk-and-tabla-silk_sarangi` | Silk and Tabla v10 (track silk_sarangi) |  |
-| `silk-and-tabla-silk_sax` | Silk and Tabla v10 (track silk_sax) |  |
+| `silk-and-tabla-silk_sax` | Silk and Tabla v11 (track silk_sax) |  |
 | `silk-and-tabla-silk_sitar` | Silk and Tabla v7 (track silk_sitar) |  |
 | `silk-and-tabla-silk_vibes` | Silk and Tabla v8 (track silk_vibes) |  |
 | `silk-and-tabla-thali_plate` | Silk and Tabla v5 (track thali_plate) |  |

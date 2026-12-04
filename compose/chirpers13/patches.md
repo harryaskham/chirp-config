@@ -24,15 +24,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+duck.depth` | 1 | 1 | `-3.5dB` in 8 |  |
 | `+duck.release` | 1 | 1 | `180ms` in 8 |  |
 
-## `alto-sax`: 4 songs, 4 tracks; as it comes in tracks 2, 4, 6, 8
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+reverb.decay` | 4 | 4 | `1.6s` in 2; `2.4s` in 4; `1.8s` in 6; `2.8s` in 8 |  |
-| `+reverb.mix` | 4 | 4 | `0.22` in 2, 6; `0.3` in 4; `0.34` in 8 |  |
-| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
-
-## `modal-vibes`: 4 songs, 7 tracks; as it comes in tracks 2, 3, 5, 7
+## `modal-vibes`: 5 songs, 9 tracks; as it comes in tracks 1, 2, 3, 5, 7
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
@@ -42,6 +34,14 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.predelay` | 1 | 1 | `18ms` in 2 |  |
 | `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
 | `+pan.width` | 1 | 1 | `1.3` in 5 |  |
+
+## `alto-sax`: 4 songs, 4 tracks; as it comes in tracks 2, 4, 6, 8
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+reverb.decay` | 4 | 4 | `1.6s` in 2; `2.4s` in 4; `1.8s` in 6; `2.8s` in 8 |  |
+| `+reverb.mix` | 4 | 4 | `0.22` in 2, 6; `0.3` in 4; `0.34` in 8 |  |
+| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
 
 ## `rhodes`: 4 songs, 4 tracks; as it comes in tracks 2, 3, 5, 7
 
