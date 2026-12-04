@@ -12,6 +12,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `copper-horizon-copper_euc_sh` | Copper Horizon v7 (track copper_euc_sh) |  |
 | `copper-horizon-copper_flute` | Copper Horizon v12 (track copper_flute) |  |
 | `copper-horizon-copper_gendyn` | Copper Horizon v5 (track copper_gendyn) |  |
+| `copper-horizon-copper_horizon_drone` | Copper Horizon v13 (track copper_horizon_drone) |  |
 | `copper-horizon-copper_machine` | Copper Horizon v6 (track copper_machine) | a kit of 3 pieces.  |
 | `copper-horizon-copper_plate` | Copper Horizon v10 (track copper_plate) |  |
 | `copper-horizon-copper_sax` | Copper Horizon v6 (track copper_sax) |  |
@@ -22,6 +23,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `northern-glass-fjord_vibes` | Northern Glass v8 (track fjord_vibes) |  |
 | `northern-glass-glock_euc` | Northern Glass v6 (track glock_euc) |  |
 | `northern-glass-nordic_aurora` | Northern Glass v11 (track nordic_aurora) |  |
+| `northern-glass-nordic_glass_drone` | Northern Glass v12 (track nordic_glass_drone) |  |
 | `northern-glass-nordic_hardanger` | Northern Glass v9 (track nordic_hardanger) |  |
 | `northern-glass-nordic_kantele` | Northern Glass v10 (track nordic_kantele) |  |
 | `northern-glass-nordic_plate` | Northern Glass v8 (track nordic_plate) |  |

@@ -24,7 +24,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+duck.depth` | 1 | 1 | `-3.5dB` in 8 |  |
 | `+duck.release` | 1 | 1 | `180ms` in 8 |  |
 
-## `modal-vibes`: 5 songs, 15 tracks; as it comes in tracks 1, 2, 3, 5, 7
+## `modal-vibes`: 5 songs, 18 tracks; as it comes in tracks 1, 2, 3, 5, 7
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
@@ -114,6 +114,18 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+reverb.decay` | 1 | 1 | `2.4s` in 6 |  |
 | `+reverb.mix` | 1 | 1 | `0.26` in 6 |  |
 
+## `vosim-bell`: 3 songs, 5 tracks; as it comes in tracks 1, 6, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+cloud.mix` | 1 | 1 | `0.55` in 7 |  |
+| `+cloud.reverse` | 1 | 1 | `0.3` in 7 |  |
+| `+cloud.scatter` | 1 | 1 | `0.1` in 7 |  |
+| `+cloud.seed` | 1 | 1 | `7` in 7 |  |
+| `+cloud.size` | 1 | 1 | `160ms` in 7 |  |
+| `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
+| `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
+
 ## `djembe`: 2 songs, 2 tracks; as it comes in tracks 5, 8
 
 | field | tracks | songs | values (the songs) | |
@@ -177,18 +189,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+reverb.decay` | 1 | 1 | `2.6s` in 8 |  |
 | `+reverb.mix` | 1 | 1 | `0.24` in 8 |  |
-
-## `vosim-bell`: 2 songs, 4 tracks; as it comes in tracks 6, 7
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+cloud.mix` | 1 | 1 | `0.55` in 7 |  |
-| `+cloud.reverse` | 1 | 1 | `0.3` in 7 |  |
-| `+cloud.scatter` | 1 | 1 | `0.1` in 7 |  |
-| `+cloud.seed` | 1 | 1 | `7` in 7 |  |
-| `+cloud.size` | 1 | 1 | `160ms` in 7 |  |
-| `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
-| `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
 
 ## `wurli`: 2 songs, 3 tracks; as it comes in tracks 1, 8
 
