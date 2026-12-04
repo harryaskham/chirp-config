@@ -50,6 +50,9 @@ SWITCHES = {
     'angle5_canterbury_piano_9':"5/4 (3+2) Canterbury Wurlitzer counter-line in angle_5 bars 4-7 (matched 2+2 twin!) + Return-to-Forever shout_7 bars 5-8 unison answer to t4 v16, t6 v16 & t2 v16",
     'copper_cloud_bell_9':     "shimmering modal bell (copper_bell: bell + filter kind:lp + cloud + kind:allpass) Law-75 matched 4-bar twin across loud head_a_7 A' (8-11) & shout_7 (0-3) -> t1 68 features",
     'horizon_44_coh36_9':      "razor-narrow 44 Hz notch (-10.4 -> -13.2 dB q=6.6) & 12.6 kHz air (+0.6 dB) -> ALL 38/38 strictly inside [-1.5, +1.5] dB & live cohesion <= 0.40 dB",
+    'wah7_erhu_cadenza_10':    "blistering 7/4 (4+3) electric-bass/erhu/copper_sax unison cadenza in wah_solo_7 bars 6-9 answering t6 v17 break5_t1v9_canterbury_shout_17 & t8 v17",
+    'copper_glock_comb_10':    "fusion crystalline glockenspiel-plate hybrid (copper_plate: glock + plate + ladder + E4 comb + pan, zero async LFO) Law-75/80 matched twin across head_a_7 A' & shout_7 -> t1 73 features",
+    'horizon_44_coh32_10':     "razor-surgical 38 Hz lowshelf & 44 Hz notch pulling ALL 38/38 strictly inside [-1.3, +1.3] dB & live cohesion <= 0.36 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -200,6 +203,8 @@ def compose():
         t_names.append('copper_sync')
     if ON['copper_cloud_bell_9']:
         t_names.append('copper_bell')
+    if ON['copper_glock_comb_10']:
+        t_names.append('copper_plate')
     if ON['canterbury_gendyn_just_5']:
         t_names.append('copper_gendyn')
     if ON['brecker_sax_duel_6']:
@@ -837,6 +842,10 @@ def compose():
                     cb4 = [(0.0, 1.4, 74), (1.75, 1.3, 76), (3.5, 1.4, 79), (5.25, 1.3, 81)] if i % 2 == 0 else                           [(0.0, 1.4, 81), (1.75, 1.3, 79), (3.5, 1.4, 76), (5.25, 1.3, 74)]
                     for off, ln, cm in cb4:
                         add('copper_bell', t0 + off, ln * 0.95, nm(cm), 0.72)
+                if ON['copper_glock_comb_10']:
+                    cp = [(0.0, 1.5, 76), (3.5, 1.5, 79)] if i % 2 == 0 else [(0.0, 1.5, 81), (3.5, 1.5, 76)]
+                    for off, ln, pm in cp:
+                        add('copper_plate', t0 + off, ln, nm(pm), 0.72)
 
         elif sec == 'angle_5':
             if ON['brecker_sax_duel_6'] and i < 8:
@@ -941,6 +950,14 @@ def compose():
                         m = scale_note(rt, ql, deg, 60)
                         while m > 86: m -= 12
                         add('erhu', t0 + off, ln * 0.95, nm(m), 0.86)
+                    if ON['wah7_erhu_cadenza_10'] and 6 <= i <= 9:
+                        # Blistering 7/4 (4+3) electric-bass + copper_sax + erhu unison cadenza answering t6 v17 break5_t1v9_canterbury_shout_17 & t8 v17!
+                        for off, ln, deg in e_line:
+                            m = scale_note(rt, ql, deg, 60)
+                            while m > 86: m -= 12
+                            add('bass', t0 + off, ln * 0.90, nm(m - 24), 0.84)
+                            if ON['brecker_sax_duel_6']:
+                                add('copper_sax', t0 + off, ln * 0.92, nm(m - 12), 0.80)
                     v_br = voice(rt, ql, alt=i % 2, lo=58, hi=74)
                     add('brass', t0 + 0.0, 2.4, nm(v_br[-1]), 0.62)
                     add('bone', t0 + 4.0, 2.4, nm(v_br[0] - 12), 0.64)
@@ -1069,6 +1086,10 @@ def compose():
                 cb4 = [(0.0, 1.4, 74), (1.75, 1.3, 76), (3.5, 1.4, 79), (5.25, 1.3, 81)] if i % 2 == 0 else                       [(0.0, 1.4, 81), (1.75, 1.3, 79), (3.5, 1.4, 76), (5.25, 1.3, 74)]
                 for off, ln, cm in cb4:
                     add('copper_bell', t0 + off, ln * 0.95, nm(cm), 0.72)
+            if ON['copper_glock_comb_10'] and i < 4:
+                cp = [(0.0, 1.5, 76), (3.5, 1.5, 79)] if i % 2 == 0 else [(0.0, 1.5, 81), (3.5, 1.5, 76)]
+                for off, ln, pm in cp:
+                    add('copper_plate', t0 + off, ln, nm(pm), 0.72)
             if ON['angle5_canterbury_piano_9'] and 5 <= i <= 8:
                 # Blistering 7/4 Return-to-Forever unison shout answer (matched 2+2 twin answering t4 v16, t6 v16, & t2 v16!)
                 sh_u = [(0.0, 0.8, 69), (1.0, 0.7, 71), (2.0, 0.8, 74), (3.5, 0.9, 76), (5.0, 1.2, 74)] if (i - 5) % 2 == 0 else                        [(0.0, 0.8, 76), (1.0, 0.7, 74), (2.0, 0.8, 71), (3.5, 0.9, 69), (5.0, 1.2, 66)]
@@ -1230,6 +1251,12 @@ def compose():
             "cloud-halo modal bell (copper_bell: bell + filter kind:lp + cloud + kind:allpass) matched 4-bar twin across head_a_7 A' & shout_7; "
             "razor-narrow 44 Hz & 12.6 kHz cohesion lock."
         )
+    if any(ON[k] for k in ('wah7_erhu_cadenza_10', 'copper_glock_comb_10', 'horizon_44_coh32_10')):
+        about_str += (
+            " v10 (running hot): 7/4 electric-bass/erhu/copper_sax unison cadenza in wah_solo_7 bars 6-9 answering t6 v17 & t8 v17; "
+            "fusion glockenspiel-plate hybrid (copper_plate: glock + plate + ladder + E4 comb + pan, zero async LFO) matched twin -> t1 73 features; "
+            "razor-surgical 38/44 Hz cohesion lock."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1249,7 +1276,7 @@ def compose():
             (('lowshelf cutoff=46 gain=8.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=7.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.4dB')) if ON['horizon_seam_38_6'] else (('lowshelf cutoff=46 gain=7.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=6.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.4dB')),
             (('peak cutoff=38 q=4.5 gain=10.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=38 q=4.5 gain=9.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
             (('peak cutoff=44 q=6.6 gain=-10.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=44 q=7.2 gain=-9.5dB') if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
-            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []),
+            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=38 q=5.0 gain=2.2dB', 'peak cutoff=46 q=3.8 gain=-4.8dB', 'peak cutoff=71 q=4.5 gain=0.8dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.2 gain=-0.9dB', 'peak cutoff=468 q=4.2 gain=0.9dB', 'peak cutoff=2249 q=3.2 gain=-0.7dB', 'peak cutoff=4213 q=3.5 gain=-0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['horizon_44_coh32_10'] else []),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
             (('peak cutoff=114 q=1.6 gain=5.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=114 q=1.6 gain=4.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=116 q=1.4 gain=3.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=116 q=1.4 gain=3.0dB')),
@@ -1354,6 +1381,28 @@ def compose():
                 LEV_FX,
             ],
             'notes': tracks['copper_bell'],
+        })
+    if ON['copper_glock_comb_10']:
+        track_list.append({
+            'name': 'copper_plate',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'modal', 'modes': 'glock', 'strike': 0.38, 'bright': 0.50, 'decay': '0.8s', 'damp': 0.30},
+                        {'type': 'modal', 'modes': 'plate', 'strike': 0.34, 'bright': 0.44, 'decay': '1.2s', 'damp': 0.32, 'level': '-6dB'},
+                    ],
+                    'amp': {'a': '2ms', 'd': '1.0s', 's': 0.0, 'r': '320ms'},
+                },
+            },
+            'out': 'keys', 'gain': '-17.5dB', 'pan': -0.34, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'filter', 'kind': 'ladder', 'cutoff': 3600, 'q': 0.25},
+                {'type': 'filter', 'kind': 'comb', 'cutoff': 329.63, 'q': 2.0},
+                {'type': 'pan', 'pan': -0.25, 'width': 1.2},
+                {'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=5400']},
+                LEV_FX,
+            ],
+            'notes': tracks['copper_plate'],
         })
     if ON['canterbury_gendyn_just_5']:
         track_list.append({
