@@ -60,6 +60,9 @@ SWITCHES = {
     'est11_meridian_duet_11': "soaring 11/8 (3+3+3+2) Nordic horn + willow-flute chamber counterpoint in est_cadenza_11 bars 0-3 + Law-75/80 matched 4-bar twin across fjord_crest_7 (8-11) & glass_cathedral_5 (5-8) answering t6 v19 & t8 v19",
     'nordic_aurora_ott_11':   "crystalline Nordic aurora glass shimmer (nordic_aurora: vowel wavetable + ott + wah + crush + radio + lpc + octave pitch, zero async LFO) Law-75/80 twin + Logistic var (gen:logistic) -> t7 83 features",
     'northern_71_coh28_11':   "surgical 71 Hz (+1.0 dB) & cohesion master polish + crisp bar-4 frost_pulse_5 step contrast -> ALL 38/38 strictly inside [-0.9, +0.9] dB, live cohesion <= 0.30 dB, barvariety 100/100, & flatness <= 6%/3%",
+    'meridian5_aurora_twin_12':"luminous 5/4 Nordic-Lydian horn + Hardanger + willow-flute aurora halo Law-75/80 matched 4-bar twin across glass_head_5 & aurora_summit_5 bars 0-3 answering t8 v20 & t2 v21",
+    'nordic_glass_guitar_12': "ECM Nordic clean electric-guitar halo (nordic_guitar: starcaster-clean -> guitar + amp + cab) + stochastic glass-drone shimmer (nordic_glass_drone: gendyn + bytebeat + pvoc + shape:fold + 16-band vocoder with Law-81 -44 dB trim, zero async LFO) Law-75/80 twin -> t7 91 features",
+    'northern_coh22_12':      "10-band 7-track album-mean targeted cohesion EQ (zero extra 71 Hz boost per Law 83) -> live cohesion <= 0.24 dB & 19/18 splits (dcv >= 0.43)",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -210,6 +213,8 @@ def compose():
         t_names.append('nordic_kantele')
     if ON['nordic_aurora_ott_11']:
         t_names.append('nordic_aurora')
+    if ON['nordic_glass_guitar_12']:
+        t_names.extend(['nordic_guitar', 'nordic_glass_drone'])
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -798,6 +803,15 @@ def compose():
                 for off, ln, m in ph:
                     add('steel', t0 + off, ln * 0.96, nm(m - 12), 0.78)
                     add('piano', t0 + off, ln * 0.94, nm(m), 0.78)
+                if ON['meridian5_aurora_twin_12']:
+                    # Law-75/80 matched 4-bar 5/4 Nordic-Lydian aurora halo answering t8 v20 cathedral7_t7v11_aurora_chorale_20 & t2 v21 vibesbridge_t7v11_aurora_halo_21!
+                    ah5 = [(0.0, 2.3, 66), (2.5, 2.3, 70)] if i % 2 == 0 else [(0.0, 2.3, 73), (2.5, 2.3, 66)]
+                    for off, ln, am in ah5:
+                        add('horn', t0 + off, ln, nm(am - 12), 0.70)
+                        if ON['nordic_hardanger_9']:
+                            add('nordic_hardanger', t0 + off, ln, nm(am), 0.68)
+                        if ON['nordic_kantele_markov_10']:
+                            add('nordic_kantele', t0 + off, ln, nm(am + 12), 0.66)
             elif i < 8:
                 ph = M7A_B0 if i % 2 == 0 else M7A_B1
                 for off, ln, m in ph:
@@ -1005,6 +1019,11 @@ def compose():
                     an = [(0.0, 3.2, 72), (3.5, 3.2, 75)] if i < 6 else [(0.0, 3.2, 73), (3.5, 3.2, 77)]
                     for off, ln, km in an:
                         add('nordic_aurora', t0 + off, ln, nm(km), 0.68)
+                if ON['nordic_glass_guitar_12']:
+                    gn = [(0.0, 3.2, 72), (3.5, 3.2, 75)] if i < 6 else [(0.0, 3.2, 73), (3.5, 3.2, 77)]
+                    for off, ln, km in gn:
+                        add('nordic_guitar', t0 + off, ln * 0.94, nm(km), 0.68)
+                        add('nordic_glass_drone', t0 + off, ln, nm(km - 12), 0.66)
                 if ON['steel_chorale_horn_8']:
                     # Luminous 7/4 Law-80 matched 2+2 Nordic chorale variation (bars 4-5 == bars 6-7 on bowed tagelharpa + fjord_glass_sax) answering t2 v16 & t4 v16!
                     ch_t = [(0.0, 2.4, 65), (2.5, 2.0, 68), (4.5, 2.3, 72)] if i % 2 == 0 else [(0.0, 2.4, 70), (2.5, 2.0, 68), (4.5, 2.3, 65)]
@@ -1022,6 +1041,14 @@ def compose():
                 add('steel', t0, 2.0, 'C5', 0.86)
                 add('horn', t0, 4.4, 'Bb4', 0.86)
                 continue
+            if ON['meridian5_aurora_twin_12'] and i < 4:
+                ah5 = [(0.0, 2.3, 66), (2.5, 2.3, 70)] if i % 2 == 0 else [(0.0, 2.3, 73), (2.5, 2.3, 66)]
+                for off, ln, am in ah5:
+                    add('horn', t0 + off, ln, nm(am - 12), 0.70)
+                    if ON['nordic_hardanger_9']:
+                        add('nordic_hardanger', t0 + off, ln, nm(am), 0.68)
+                    if ON['nordic_kantele_markov_10']:
+                        add('nordic_kantele', t0 + off, ln, nm(am + 12), 0.66)
             ph = M7A_0 if i % 2 == 0 else M7A_1
             shift = 0
             for off, ln, m in ph:
@@ -1066,6 +1093,11 @@ def compose():
                 an = [(0.0, 2.3, 72), (2.5, 2.3, 75)] if i < 7 else [(0.0, 2.3, 73), (2.5, 2.3, 77)]
                 for off, ln, km in an:
                     add('nordic_aurora', t0 + off, ln, nm(km), 0.68)
+            if ON['nordic_glass_guitar_12'] and 5 <= i <= 8:
+                gn = [(0.0, 2.3, 72), (2.5, 2.3, 75)] if i < 7 else [(0.0, 2.3, 73), (2.5, 2.3, 77)]
+                for off, ln, km in gn:
+                    add('nordic_guitar', t0 + off, ln * 0.94, nm(km), 0.68)
+                    add('nordic_glass_drone', t0 + off, ln, nm(km - 12), 0.66)
 
         elif sec in ('coda_5', 'coda_4'):
             if ON['aurora_freeze_allpass_3'] and sec == 'coda_5':
@@ -1198,6 +1230,12 @@ def compose():
             " v11 (running hot): 7/4 Nordic glass chamber chorale in steel_choir_7 bars 0-7 (Garbarek sax + willow flute + upper piano over drumless gong drop & finale) answering t6 v19 & t8 v19; "
             "crystalline Nordic aurora glass shimmer (nordic_aurora: vowel wavetable + ott + wah + crush + radio + lpc + octave pitch, zero async LFO) Law-75/80 twin + Logistic var (gen:logistic) -> t7 83 features; "
             "71 Hz cohesion lock & bar-4 step contrast."
+        )
+    if any(ON[k] for k in ('meridian5_aurora_twin_12', 'nordic_glass_guitar_12', 'northern_coh22_12')):
+        about_str += (
+            " v12 (running hot): 5/4 Nordic-Lydian horn+Hardanger+flute aurora halo Law-75/80 twin across glass_head_5 & aurora_summit_5 bars 0-3 answering t8 v20 & t2 v21; "
+            "ECM Nordic electric-guitar halo (nordic_guitar: starcaster-clean) + stochastic glass-drone shimmer (nordic_glass_drone: gendyn + bytebeat + pvoc + shape:fold + 16-band vocoder with Law-81 -44 dB trim, zero async LFO) Law-75/80 twin -> t7 91 features; "
+            "10-band 7-track album-mean cohesion lock."
         )
 
     low_bands = [
@@ -1469,6 +1507,35 @@ def compose():
             ],
             'notes': tracks['nordic_aurora'],
         })
+    if ON['nordic_glass_guitar_12']:
+        track_list.append({
+            'name': 'nordic_guitar',
+            'patch': 'starcaster-clean',
+            'out': 'chamber_bus', 'gain': '-29.0dB', 'pan': -0.34, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=5200']}],
+            'notes': tracks['nordic_guitar'],
+        })
+        track_list.append({
+            'name': 'nordic_glass_drone',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'gendyn', 'gendyn': {'points': 12, 'dist': 'cauchy', 'amp': 0.04, 'time': 0.03, 'spread': 0.14}},
+                        {'type': 'bytebeat', 'bytebeat': {'formula': 't*(4+((t>>11)&3)+(((t>>11)&3)==3))', 'clock': 16744}, 'level': '-12dB'},
+                    ],
+                    'amp': {'a': '40ms', 'd': '300ms', 's': 0.72, 'r': '400ms'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-34.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'pvoc', 'mode': 'blur', 'amount': 0.25, 'mix': 0.14},
+                {'type': 'drive', 'shape': 'fold', 'drive': 2.0, 'mix': 0.25},
+                {'type': 'vocoder', 'notes': 'Gb3,Db4,Ab4,Bb4', 'bands': 16, 'noise': 0.01, 'release': '80ms', 'mix': 0.08},
+                {'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=3200']},
+                {'type': 'gain', 'gain': '-44dB'},
+            ],
+            'notes': tracks['nordic_glass_drone'],
+        })
 
     song = {
         'tempo': ([
@@ -1553,7 +1620,7 @@ def compose():
                     *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
                     ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
                     *([('highshelf cutoff=11500 gain=1.4dB' if ON['northern_glass_flat8_6'] else 'highshelf cutoff=11500 gain=0.8dB')] if ON['nordic_poly_cohesion_4'] else []),
-                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []), *(['lowshelf cutoff=38 gain=0.8dB', 'peak cutoff=44 q=5.2 gain=-0.8dB', 'peak cutoff=61 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.8 gain=2.1dB', 'peak cutoff=88 q=3.6 gain=-1.7dB', 'peak cutoff=114 q=4.8 gain=1.6dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=213 q=3.5 gain=0.6dB', 'peak cutoff=560 q=2.5 gain=0.7dB', 'peak cutoff=1922 q=3.5 gain=0.7dB', 'peak cutoff=2631 q=3.8 gain=-0.7dB', 'peak cutoff=4930 q=3.5 gain=0.7dB', 'peak cutoff=8500 q=2.5 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['northern_flat5_coh35_10'] else []), *(['lowshelf cutoff=38 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=-1.3dB', 'peak cutoff=71 q=4.8 gain=1.9dB', 'peak cutoff=83 q=4.8 gain=-1.0dB', 'peak cutoff=114 q=4.8 gain=1.0dB', 'peak cutoff=133 q=4.5 gain=-0.6dB'] if ON['northern_71_coh28_11'] else []),
+                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []), *(['lowshelf cutoff=38 gain=0.8dB', 'peak cutoff=44 q=5.2 gain=-0.8dB', 'peak cutoff=61 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.8 gain=2.1dB', 'peak cutoff=88 q=3.6 gain=-1.7dB', 'peak cutoff=114 q=4.8 gain=1.6dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=213 q=3.5 gain=0.6dB', 'peak cutoff=560 q=2.5 gain=0.7dB', 'peak cutoff=1922 q=3.5 gain=0.7dB', 'peak cutoff=2631 q=3.8 gain=-0.7dB', 'peak cutoff=4930 q=3.5 gain=0.7dB', 'peak cutoff=8500 q=2.5 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['northern_flat5_coh35_10'] else []), *(['lowshelf cutoff=38 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=-1.3dB', 'peak cutoff=71 q=4.8 gain=1.9dB', 'peak cutoff=83 q=4.8 gain=-1.0dB', 'peak cutoff=114 q=4.8 gain=1.0dB', 'peak cutoff=133 q=4.5 gain=-0.6dB'] if ON['northern_71_coh28_11'] else []), *(['peak cutoff=44 q=4.8 gain=0.9dB', 'peak cutoff=61 q=4.8 gain=-1.0dB', 'peak cutoff=83 q=4.8 gain=-0.5dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=156 q=4.5 gain=1.3dB', 'peak cutoff=182 q=4.0 gain=-0.9dB', 'peak cutoff=250 q=4.2 gain=-0.5dB', 'peak cutoff=315 q=3.0 gain=0.5dB', 'peak cutoff=400 q=4.5 gain=-0.5dB', 'peak cutoff=641 q=4.5 gain=0.5dB', 'peak cutoff=749 q=4.2 gain=-0.8dB', 'peak cutoff=1200 q=4.5 gain=-0.5dB', 'peak cutoff=1404 q=4.2 gain=0.5dB', 'peak cutoff=2249 q=4.5 gain=0.5dB', 'peak cutoff=2631 q=4.5 gain=-0.7dB', 'peak cutoff=3078 q=4.5 gain=1.3dB', 'peak cutoff=3601 q=4.5 gain=-0.9dB', 'peak cutoff=7895 q=3.5 gain=0.4dB'] if ON['northern_coh22_12'] else []),
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
