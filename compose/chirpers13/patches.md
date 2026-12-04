@@ -35,6 +35,19 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
 | `+pan.width` | 1 | 1 | `1.3` in 5 |  |
 
+## `vosim-bell`: 5 songs, 7 tracks; as it comes in tracks 1, 6, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `play.humanize.swing_drift` | 2 | 2 | `0.015` in 3, 5 |  |
+| `+cloud.mix` | 1 | 1 | `0.55` in 7 |  |
+| `+cloud.reverse` | 1 | 1 | `0.3` in 7 |  |
+| `+cloud.scatter` | 1 | 1 | `0.1` in 7 |  |
+| `+cloud.seed` | 1 | 1 | `7` in 7 |  |
+| `+cloud.size` | 1 | 1 | `160ms` in 7 |  |
+| `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
+| `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
+
 ## `alto-sax`: 4 songs, 4 tracks; as it comes in tracks 2, 4, 6, 8
 
 | field | tracks | songs | values (the songs) | |
@@ -113,18 +126,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+reverb.decay` | 1 | 1 | `2.4s` in 6 |  |
 | `+reverb.mix` | 1 | 1 | `0.26` in 6 |  |
-
-## `vosim-bell`: 3 songs, 5 tracks; as it comes in tracks 1, 6, 7
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+cloud.mix` | 1 | 1 | `0.55` in 7 |  |
-| `+cloud.reverse` | 1 | 1 | `0.3` in 7 |  |
-| `+cloud.scatter` | 1 | 1 | `0.1` in 7 |  |
-| `+cloud.seed` | 1 | 1 | `7` in 7 |  |
-| `+cloud.size` | 1 | 1 | `160ms` in 7 |  |
-| `+cloud.spray` | 1 | 1 | `140ms` in 7 |  |
-| `+cloud.spread` | 1 | 1 | `0.9` in 7 |  |
 
 ## `djembe`: 2 songs, 2 tracks; as it comes in tracks 5, 8
 

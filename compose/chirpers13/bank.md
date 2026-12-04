@@ -28,24 +28,26 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `northern-glass-nordic_kantele` | Northern Glass v10 (track nordic_kantele) |  |
 | `northern-glass-nordic_plate` | Northern Glass v8 (track nordic_plate) |  |
 | `red-earth-brass-addis_balafon` | Red Earth Brass v8 (track addis_balafon) |  |
-| `red-earth-brass-addis_bb_organ` | Red Earth Brass v12 (track addis_bb_organ) |  |
+| `red-earth-brass-addis_bb_organ` | Red Earth Brass v13 (track addis_bb_organ) |  |
 | `red-earth-brass-addis_kemet_drone` | Red Earth Brass v12 (track addis_kemet_drone) |  |
 | `red-earth-brass-addis_krar` | Red Earth Brass v8 (track addis_krar) |  |
 | `red-earth-brass-addis_masinko` | Red Earth Brass v10 (track addis_masinko) |  |
 | `red-earth-brass-addis_plate` | Red Earth Brass v9 (track addis_plate) |  |
+| `red-earth-brass-addis_sync_just` | Red Earth Brass v13 (track addis_sync_just) |  |
 | `red-earth-brass-addis_tanh_bari` | Red Earth Brass v6 (track addis_tanh_bari) |  |
 | `red-earth-brass-addis_washint` | Red Earth Brass v11 (track addis_washint) |  |
 | `red-earth-brass-euclid_agogo` | Red Earth Brass v5 (track euclid_agogo) | a kit of 4 pieces. West African percussion: ah / al agogô bells (high / low), sk shekere (beaded gourd), cl clave. Highlife, Afrobeat, 12/8 bell patterns. |
 | `room-kit-northern-glass` | Northern Glass v4 (track room) | a kit of 41 pieces. Organic recorded metal kit (extends metal-kit): the same pieces and articulations heard through room and overhead mics instead of a scooped modern sample chain — a little less sub, a darker top (no 10 kHz snare sizzle), … |
 | `silk-and-tabla-bansuri_jet` | Silk and Tabla v5 (track bansuri_jet) |  |
-| `silk-and-tabla-sargam_table` | Silk and Tabla v12 (track sargam_table) |  |
+| `silk-and-tabla-sargam_table` | Silk and Tabla v13 (track sargam_table) |  |
 | `silk-and-tabla-shehnai_reed` | Silk and Tabla v5 (track shehnai_reed) |  |
 | `silk-and-tabla-silk_bell` | Silk and Tabla v8 (track silk_bell) |  |
 | `silk-and-tabla-silk_glock` | Silk and Tabla v9 (track silk_glock) |  |
 | `silk-and-tabla-silk_sarangi` | Silk and Tabla v10 (track silk_sarangi) |  |
-| `silk-and-tabla-silk_sax` | Silk and Tabla v12 (track silk_sax) |  |
+| `silk-and-tabla-silk_sax` | Silk and Tabla v13 (track silk_sax) |  |
 | `silk-and-tabla-silk_shakti_drone` | Silk and Tabla v12 (track silk_shakti_drone) |  |
 | `silk-and-tabla-silk_sitar` | Silk and Tabla v7 (track silk_sitar) |  |
+| `silk-and-tabla-silk_sync_just` | Silk and Tabla v13 (track silk_sync_just) |  |
 | `silk-and-tabla-silk_vibes` | Silk and Tabla v8 (track silk_vibes) |  |
 | `silk-and-tabla-thali_plate` | Silk and Tabla v5 (track thali_plate) |  |
 | `tight-kit-amber-detour` | Amber Detour v8 (track kit) | a kit of 41 pieces. Tight, dry, close-miked kit for indie/jazz/trip-hop (Radiohead / The Smile / GoGo Penguin): a damped kick (short, no boom), a tight snare with less wire ring, crisp rimshot (rs) and sidestick (ss), close hats (h/hs/h1/h2… |
