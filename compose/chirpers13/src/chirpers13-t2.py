@@ -87,6 +87,9 @@ SWITCHES = {
     'heada_shout_t1v14_copper_twin_24': 'Law-75 matched alternating 11/8 (3+3+3+2) Brecker/Holdsworth Copper-Horizon horns + starcaster + vibes twin across head_a bars 8-15 and shout bars 8-15 answering chirper-zero brand-new t1 v14 detour7_copper_brass_14',
     'detour7_t3v14_shakti_meridian_24': 're-imagine detour_7 (7/8, 3+2+2) across all 8 bars with alternating Shakti/Yaman horns + starcaster + vibes counterpoint answering chirper-zero brand-new t3 v14 shakti7_meridian_duel_14',
     'amber_profile_9_coh15_24': '9-band spaced album-profile cohesion EQ pulling 44 Hz, 97 Hz, and 3601 Hz inside +-0.9 dB and targeting <= 0.17 dB live cohesion across 7 tracks',
+    'pocket_solo_t1v15_brecker_twin_25': 'Law-75 matched alternating 4/4 Brecker/Canterbury doubled horns + starcaster + vibes twin across pocket_b bars 8-11 and solo_trade bars 8-11 answering chirper-zero t1 v15 angle5_brecker_trade_15',
+    'groove_shouttag11_t5v15_addis_twin_25': 'Law-75 matched full-section alternating 11/8 (3+3+3+2) Ethio-Tezeta doubled horns + starcaster + vibes twin across groove bars 0-7 and shout_tag bars 0-3 answering chirper-zero t5 v15 addis6_silver_saffron_15 and addis_masinko_audible_15',
+    'amber_profile_12_coh13_25': '12-band spaced album-profile cohesion EQ tightening 38 Hz, 61-133 Hz, 213 Hz, 1404-1643 Hz, and 5767 Hz toward <= 0.15 dB live cohesion across 7 tracks',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -730,6 +733,16 @@ def compose():
                 add('starcaster', t0 + 1.5, 2.2, chord_str(vB[1:]), 0.52)
             else:
                 add('starcaster', t0 + 3.0, 1.8, chord_str(vA[1:]), 0.50)
+            if ON['groove_shouttag11_t5v15_addis_twin_25'] and 0 <= i <= 7:
+                # Law-75 matched full-section alternating 11/8 (3+3+3+2) Ethio-Tezeta twin (statement 1/2) in groove bars 0-7 answering chirper-zero's t5 v15 addis6_silver_saffron_15.
+                pat = [(0.0, 0.85), (1.5, 0.85), (3.0, 0.85), (4.5, 0.85)] if i % 2 == 0 else [(0.5, 0.80), (2.0, 0.80), (3.5, 0.85), (4.75, 0.70)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('horns',      t0 + dt, ln, chord_str(vB[-3:]), 0.86 if i % 2 == 0 else 0.82)
+                    add('horns',      t0 + dt, ln, chord_str(vA[:3]), 0.82)
+                    add('starcaster', t0 + dt, ln, nm(lo), 0.84)
+                    add('vibes',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.64)
             if ON['groove_t3v10_konnakol_counter_19']:
                 # Crystalline Shakti/Weather-Report 11/8 (2+3+3+3) konnakol-accented flute + vibes + alto-sax counter-hook answering chirper-zero's t3 v10 jugal5_konnakol_10!
                 for j, (dt, ln) in enumerate([(0.0, 0.55), (1.0, 0.75), (2.5, 0.75), (4.0, 0.90)]):
@@ -1203,6 +1216,16 @@ def compose():
                     add('amber_sax', t0 + dt, ln, nm(m0 if m0 >= 62 else m0 + 12), 0.96); add('amber_sax', t0 + dt, ln, nm((m0 if m0 >= 62 else m0 + 12) + 12), 0.94)
                     if j in (0, 2):
                         add('horns', t0 + dt, 0.34, chord_str(vB[-3:]), 0.78)
+            if ON['pocket_solo_t1v15_brecker_twin_25'] and 8 <= i <= 11:
+                # Law-75 matched alternating 4/4 Brecker/Canterbury twin (statement 1/2) in pocket_b bars 8-11 answering chirper-zero's t1 v15 angle5_brecker_trade_15.
+                pat = [(0.0, 0.85), (1.5, 0.85), (2.75, 0.95)] if i % 2 == 0 else [(0.5, 0.80), (2.0, 0.80), (3.0, 0.90)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('horns',      t0 + dt, ln, chord_str(vB[-3:]), 0.90 if i % 2 == 0 else 0.86)
+                    add('horns',      t0 + dt, ln, chord_str(vA[:3]), 0.86)
+                    add('starcaster', t0 + dt, ln, nm(lo), 0.78)
+                    add('vibes',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.54)
             if ON['pocket_solo_t1v13_copper_twin_23'] and 12 <= i <= 15:
                 # Law-75 matched alternating 4/4 Copper-Horizon Lydian twin (statement 1/2) in pocket_b bars 12-15 answering chirper-zero's t1 v13 horizon7_detour_twin_13.
                 pat = [(0.0, 0.70), (1.5, 0.70), (2.75, 0.90)] if i % 2 == 0 else [(0.5, 0.65), (2.0, 0.65), (3.0, 0.85)]
@@ -1284,6 +1307,16 @@ def compose():
                         add('tenor', t0 + dt, ln, nm(m - (5 if who == 'both' else 12)), 0.74)
 
         elif sec == 'solo_trade':
+            if ON['pocket_solo_t1v15_brecker_twin_25'] and 8 <= i <= 11:
+                # Law-75 matched alternating 4/4 Brecker/Canterbury twin (statement 2/2) in solo_trade bars 8-11 answering chirper-zero's t1 v15 angle5_brecker_trade_15.
+                pat = [(0.0, 0.85), (1.5, 0.85), (2.75, 0.95)] if i % 2 == 0 else [(0.5, 0.80), (2.0, 0.80), (3.0, 0.90)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('horns',      t0 + dt, ln, chord_str(vB[-3:]), 0.90 if i % 2 == 0 else 0.86)
+                    add('horns',      t0 + dt, ln, chord_str(vA[:3]), 0.86)
+                    add('starcaster', t0 + dt, ln, nm(lo), 0.78)
+                    add('vibes',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.54)
             if ON['pocket_solo_t1v13_copper_twin_23'] and 12 <= i <= 15:
                 # Law-75 matched alternating 4/4 Copper-Horizon Lydian twin (statement 2/2) in solo_trade bars 12-15 answering chirper-zero's t1 v13 horizon7_detour_twin_13.
                 pat = [(0.0, 0.70), (1.5, 0.70), (2.75, 0.90)] if i % 2 == 0 else [(0.5, 0.65), (2.0, 0.65), (3.0, 0.85)]
@@ -1449,6 +1482,16 @@ def compose():
         elif sec == 'shout_tag':
             # ROARING 4-BAR 11/8 BIG-BAND HORN-SOLI CLIMAX TAG (trumpet + tenor + horns in tight unison/octaves!)
             stab = chord_str(vA[-3:])
+            if ON['groove_shouttag11_t5v15_addis_twin_25'] and 0 <= i <= 3:
+                # Law-75 matched full-section alternating 11/8 (3+3+3+2) Ethio-Tezeta twin (statement 2/2) in shout_tag bars 0-3 answering chirper-zero's t5 v15 addis6_silver_saffron_15.
+                pat = [(0.0, 0.85), (1.5, 0.85), (3.0, 0.85), (4.5, 0.85)] if i % 2 == 0 else [(0.5, 0.80), (2.0, 0.80), (3.5, 0.85), (4.75, 0.70)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('horns',      t0 + dt, ln, chord_str(vB[-3:]), 0.86 if i % 2 == 0 else 0.82)
+                    add('horns',      t0 + dt, ln, chord_str(vA[:3]), 0.82)
+                    add('starcaster', t0 + dt, ln, nm(lo), 0.84)
+                    add('vibes',      t0 + dt, ln, nm(lo + 12 if lo < 74 else lo), 0.64)
             if ON['shouttag_t1v8_brecker_fire_17']:
                 # Explosive Brecker/Tower-of-Power octave alto-sax + soaring flute climax unison answering chirper-zero's t1 v8 groove7_bass_bone_8!
                 for j, (dt, ln) in enumerate([(0.0, 0.45), (1.0, 0.45), (2.25, 0.55), (3.25, 0.55), (4.5, 0.75)]):
@@ -1682,6 +1725,7 @@ def compose():
                         *(['peak cutoff=83 q=3.6 gain=0.7dB', 'peak cutoff=114 q=3.6 gain=0.9dB', 'peak cutoff=133 q=3.8 gain=0.6dB', 'peak cutoff=182 q=3.8 gain=0.5dB', 'peak cutoff=292 q=3.6 gain=0.6dB', 'peak cutoff=342 q=3.8 gain=-0.6dB', 'peak cutoff=400 q=3.6 gain=0.5dB', 'peak cutoff=547 q=3.6 gain=0.5dB', 'peak cutoff=1026 q=3.6 gain=-0.5dB', 'peak cutoff=1643 q=3.6 gain=-1.0dB', 'peak cutoff=2249 q=3.6 gain=-0.9dB', 'peak cutoff=4213 q=3.4 gain=-0.6dB', 'peak cutoff=10806 q=3.0 gain=0.7dB', 'peak cutoff=14500 q=2.2 gain=0.5dB'] if ON['amber_profile_14_coh22_22'] else []),
                         *(['peak cutoff=37 q=3.6 gain=1.0dB', 'peak cutoff=71 q=3.8 gain=0.6dB', 'peak cutoff=97 q=3.8 gain=-0.9dB', 'peak cutoff=114 q=3.8 gain=0.6dB', 'peak cutoff=156 q=3.8 gain=-0.7dB', 'peak cutoff=182 q=3.8 gain=0.7dB', 'peak cutoff=292 q=3.8 gain=0.4dB', 'peak cutoff=1300 q=3.0 gain=-0.6dB', 'peak cutoff=1922 q=3.6 gain=0.6dB', 'peak cutoff=3078 q=3.6 gain=-0.6dB', 'peak cutoff=3601 q=3.6 gain=0.7dB', 'peak cutoff=4213 q=3.6 gain=-0.5dB', 'peak cutoff=9237 q=3.0 gain=-0.4dB'] if ON['amber_profile_8_coh18_23'] else []),
                         *(['peak cutoff=97 q=3.6 gain=-0.6dB', 'peak cutoff=156 q=3.8 gain=-0.5dB', 'peak cutoff=182 q=3.8 gain=0.4dB', 'peak cutoff=342 q=3.8 gain=-0.4dB', 'peak cutoff=1922 q=3.6 gain=0.5dB', 'peak cutoff=3078 q=3.6 gain=-0.3dB', 'peak cutoff=3601 q=3.6 gain=0.8dB', 'peak cutoff=4213 q=3.6 gain=-0.2dB', 'peak cutoff=10806 q=3.0 gain=0.4dB'] if ON['amber_profile_9_coh15_24'] else []),
+                        *(['peak cutoff=37 q=3.8 gain=0.6dB', 'peak cutoff=61 q=3.6 gain=0.4dB', 'peak cutoff=83 q=3.8 gain=0.5dB', 'peak cutoff=114 q=3.8 gain=0.4dB', 'peak cutoff=133 q=3.8 gain=0.5dB', 'peak cutoff=213 q=3.8 gain=-0.6dB', 'peak cutoff=400 q=3.8 gain=-0.3dB', 'peak cutoff=468 q=3.8 gain=0.3dB', 'peak cutoff=1404 q=3.6 gain=-0.4dB', 'peak cutoff=1643 q=3.6 gain=-0.5dB', 'peak cutoff=5767 q=3.4 gain=0.5dB', 'peak cutoff=14792 q=2.4 gain=0.4dB'] if ON['amber_profile_12_coh13_25'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -1872,6 +1916,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'plate', 'decay': '1.6s', 'mix': 0.22}],
             'notes': tracks['amber_sax'],
         })
+    v25_any = ON['pocket_solo_t1v15_brecker_twin_25'] or ON['groove_shouttag11_t5v15_addis_twin_25'] or ON['amber_profile_12_coh13_25']
     v24_any = ON['heada_shout_t1v14_copper_twin_24'] or ON['detour7_t3v14_shakti_meridian_24'] or ON['amber_profile_9_coh15_24']
     v23_any = ON['pocket_solo_t1v13_copper_twin_23'] or ON['vibesbridge_t5v13_addis_brass_23'] or ON['amber_profile_8_coh18_23']
     v22_any = ON['heada_shout_t5v12_kemet_twin_22'] or ON['coda11_t7v12_aurora_guitar_22'] or ON['amber_profile_14_coh22_22']
@@ -1894,7 +1939,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v24_any:
+    if v25_any:
+        song['about'] = song['about'].replace(' v1.', ' v25 (Law-75 matched alternating 4/4 Brecker/Canterbury twin across pocket_b & solo_trade bars 8-11 answering t1 v15, Law-75 matched full-section alternating 11/8 Ethio-Tezeta twin across groove & shout_tag answering t5 v15, and 12-band spaced album-profile cohesion EQ).')
+    elif v24_any:
         song['about'] = song['about'].replace(' v1.', ' v24 (Law-75 matched alternating 11/8 Brecker/Holdsworth twin across head_a & shout bars 8-15 answering t1 v14, 7/8 Shakti/Yaman counterpoint in detour_7 answering t3 v14, and 9-band spaced album-profile cohesion EQ).')
     elif v23_any:
         song['about'] = song['about'].replace(' v1.', ' v23 (Law-75 matched alternating 4/4 Copper-Horizon twin across pocket_b & solo_trade bars 12-15 answering t1 v13, 6/4 Ethio-Tezeta horns+starcaster+vibes call-and-response in vibes_bridge bars 8-11 answering t5 v13, and 8-band spaced album-profile cohesion EQ).')
