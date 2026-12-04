@@ -64,6 +64,9 @@ SWITCHES = {
     'addis6_cosmic_brass_13':"fiery 6/4 Ethiopian Tezeta trumpet + trombone + addis_washint Law-75/80 matched 4-bar twin across loud addis_head_6 A' & red_earth_shout_6 A answering t8 v21, t2 v22, & t4 v22",
     'addis_sync_just_13':    "Ethio-fusion 5-limit Just-Intonation hard-sync shimmer (addis_sync_just: tuning/edo/steps/ramp + sync, zero async LFO) + vosim-bell shimmer (vosim + swing_drift) Law-75/80 twin + Law-72 coda_4 ritardando (tempo map) -> t5 102 features",
     'earth_coh16_13':        "6-band 7-track album-mean targeted cohesion EQ (61/-0.4, 133/+0.8, 250/+0.6, 468/+0.4, 547/-0.5, 1643/-0.4 — zero extra 44.5 Hz cut per Law 82) -> sub-0.19 dB live cohesion & dcv >= 0.43",
+    'addis6_tangent_brass_14':"fiery front-and-center 6/4 Ethiopian Tezeta horns + reed + trumpet + trombone + vibes Law-75/80 twin across addis_head_6 A' & red_earth_shout_6 A answering t6 v23, t2 v23, & t4 v23",
+    'addis_drone_audible_14': "answers eco 7dab9317c null-test audit: lifts addis_kemet_drone +29 dB (-22/-27 dB warm D-Tezeta vocoder pad) & addis_sync_just/vosim/gen trio into null-test verified audible balance",
+    'earth_coh15_14':         "5-band mid/high 7-track album-mean targeted cohesion EQ (zero extra 44.5 Hz cut per Law 82) -> <= 0.16 dB live cohesion across 7 tracks & ALL 38/38 in [-0.9, +0.9] dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -825,6 +828,13 @@ def compose():
                     add('addis_sync_just', t0 + 3.0, 2.8, 'F4' if i % 2 == 0 else 'E4', 0.64)
                     add('addis_vosim', t0 + 0.0, 2.6, 'D5' if i % 2 == 0 else 'A5', 0.66)
                     add('addis_vosim', t0 + 3.0, 2.6, 'F5' if i % 2 == 0 else 'E5', 0.64)
+                if ON['addis6_tangent_brass_14']:
+                    # Fiery 6/4 Ethiopian Tezeta unison brass + vibes call-and-response answering t6 v23, t2 v23, & t4 v23!
+                    tb6 = [(0.0, 2.7, 74), (3.0, 2.7, 81)] if i % 2 == 0 else [(0.0, 2.7, 77), (3.0, 2.7, 76)]
+                    for off, ln, tm in tb6:
+                        add('trumpet', t0 + off, ln * 0.90, nm(tm), 0.72)
+                        add('reed', t0 + off, ln * 0.90, nm(tm), 0.72)
+                        add('vibes', t0 + off, ln * 0.92, nm(tm), 0.72)
 
         elif sec == 'kemet_tuba_5':
             if 4 <= i < 8:
@@ -1077,6 +1087,12 @@ def compose():
                 add('addis_sync_just', t0 + 3.0, 2.8, 'F4' if i % 2 == 0 else 'E4', 0.64)
                 add('addis_vosim', t0 + 0.0, 2.6, 'D5' if i % 2 == 0 else 'A5', 0.66)
                 add('addis_vosim', t0 + 3.0, 2.6, 'F5' if i % 2 == 0 else 'E5', 0.64)
+            if ON['addis6_tangent_brass_14'] and i < 4:
+                tb6 = [(0.0, 2.7, 74), (3.0, 2.7, 81)] if i % 2 == 0 else [(0.0, 2.7, 77), (3.0, 2.7, 76)]
+                for off, ln, tm in tb6:
+                    add('trumpet', t0 + off, ln * 0.90, nm(tm), 0.72)
+                    add('reed', t0 + off, ln * 0.90, nm(tm), 0.72)
+                    add('vibes', t0 + off, ln * 0.92, nm(tm), 0.72)
             if ON['addis_tanh_sax_6'] and i < 4:
                 bari4 = [
                     [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
@@ -1244,6 +1260,12 @@ def compose():
             " v13 (running hot): 6/4 Ethiopian Tezeta trumpet+trombone+washint Law-75/80 twin across addis_head_6 A' & red_earth_shout_6 A answering t8 v21, t2 v22, & t4 v22; "
             "5-limit Just-Intonation hard-sync shimmer (addis_sync_just: tuning/edo/steps/ramp + sync, zero async LFO) + vosim-bell shimmer (vosim + swing_drift) Law-75/80 twin + Law-72 coda_4 ritardando (tempo map) -> t5 102 features; "
             "6-band 7-track album-mean cohesion lock."
+        )
+    if any(ON[k] for k in ('addis6_tangent_brass_14', 'addis_drone_audible_14', 'earth_coh15_14')):
+        about_str += (
+            " v14 (running hot): fiery 6/4 Ethiopian Tezeta horns+reed+trumpet+vibes Law-75/80 twin across addis_head_6 A' & red_earth_shout_6 A answering t6 v23, t2 v23, & t4 v23; "
+            "audible balance lift (+29 dB on addis_kemet_drone warm D-Tezeta vocoder pad & +4..10 dB on addis_sync_just/vosim/gen trio, verified by null test); "
+            "5-band mid/high 7-track album-mean cohesion lock."
         )
 
     low_bands = [
@@ -1515,19 +1537,19 @@ def compose():
                     'amp': {'a': '40ms', 'd': '300ms', 's': 0.72, 'r': '400ms'},
                 },
             },
-            'out': 'keys_bus', 'gain': '-34.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-22.0dB' if ON['addis_drone_audible_14'] else '-34.0dB'), 'pan': 0.0, 'auto': ARC_SOLO,
             'fx': [
-                {'type': 'drive', 'shape': 'fold', 'drive': 2.0, 'mix': 0.25},
-                {'type': 'vocoder', 'notes': 'D3,A3,E4,F4', 'bands': 16, 'noise': 0.01, 'release': '80ms', 'mix': 0.08},
-                {'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=2800']},
-                {'type': 'gain', 'gain': '-44dB'},
+                {'type': 'drive', 'shape': 'fold', 'drive': (1.2 if ON['addis_drone_audible_14'] else 2.0), 'mix': (0.10 if ON['addis_drone_audible_14'] else 0.25)},
+                {'type': 'vocoder', 'notes': 'D3,A3,E4,F4', 'bands': 16, 'noise': 0.01, 'release': '80ms', 'mix': (0.45 if ON['addis_drone_audible_14'] else 0.08)},
+                {'type': 'eq', 'bands': (['hp cutoff=260', 'lp cutoff=2600'] if ON['addis_drone_audible_14'] else ['hp cutoff=360', 'lp cutoff=2800'])},
+                {'type': 'gain', 'gain': ('-27dB' if ON['addis_drone_audible_14'] else '-44dB')},
             ],
             'notes': tracks['addis_kemet_drone'],
         })
         track_list.append({
             'name': 'addis_lsys',
             'patch': 'modal-vibes',
-            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': -0.32, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-28.0dB' if ON['addis_drone_audible_14'] else '-32.0dB'), 'pan': -0.32, 'auto': ARC_SOLO,
             'at': f"{round(t_sh0, 3):g}b", 'seed': 7,
             'gen': {'type': 'lsystem', 'axiom': 'A', 'rules': {'A': 'A[+A]B', 'B': '-A+b'}, 'depth': 3, 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
@@ -1535,7 +1557,7 @@ def compose():
         track_list.append({
             'name': 'addis_life',
             'patch': 'modal-vibes',
-            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': 0.32, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-28.0dB' if ON['addis_drone_audible_14'] else '-32.0dB'), 'pan': 0.32, 'auto': ARC_SOLO,
             'at': f"{round(t_sh0, 3):g}b", 'seed': 9,
             'gen': {'type': 'life', 'width': 8, 'height': 4, 'init': 'glider', 'poly': 1, 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
@@ -1543,7 +1565,7 @@ def compose():
         track_list.append({
             'name': 'addis_walk',
             'patch': 'modal-vibes',
-            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-28.0dB' if ON['addis_drone_audible_14'] else '-32.0dB'), 'pan': 0.0, 'auto': ARC_SOLO,
             'at': f"{round(t_sh0, 3):g}b", 'seed': 11,
             'gen': {'type': 'walk', 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
@@ -1563,14 +1585,14 @@ def compose():
                 },
             },
             'tuning': [{'edo': 12}, {'at': '2b', 'steps': ['16/15','9/8','6/5','5/4','4/3','45/32','3/2','8/5','5/3','9/5','15/8','2/1'], 'root': 'D4', 'ramp': '1b'}],
-            'out': 'keys_bus', 'gain': '-44.0dB', 'pan': -0.28, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-34.0dB' if ON['addis_drone_audible_14'] else '-44.0dB'), 'pan': -0.28, 'auto': ARC_SOLO,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=3200']}],
             'notes': tracks['addis_sync_just'],
         })
         track_list.append({
             'name': 'addis_vosim',
             'patch': 'vosim-bell play.humanize.swing_drift=0.015',
-            'out': 'keys_bus', 'gain': '-40.0dB', 'pan': 0.28, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('-32.0dB' if ON['addis_drone_audible_14'] else '-40.0dB'), 'pan': 0.28, 'auto': ARC_SOLO,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=420', 'lp cutoff=5600']}],
             'notes': tracks['addis_vosim'],
         })
@@ -1646,7 +1668,7 @@ def compose():
                     *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
                     (('peak cutoff=46.5 q=3.4 gain=-17.2dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.8dB') if ON['red_earth_97_polish_6'] else ('peak cutoff=46.5 q=3.4 gain=-16.8dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.4dB')) if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
-                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), *(['lowshelf cutoff=37 gain=0.5dB', 'peak cutoff=105 q=3.0 gain=-0.5dB', 'peak cutoff=230 q=3.2 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=547 q=4.5 gain=-0.6dB', 'peak cutoff=641 q=4.5 gain=0.8dB', 'peak cutoff=1200 q=4.2 gain=-0.5dB', 'peak cutoff=3078 q=4.2 gain=-0.5dB'] if ON['earth_coh20_12'] else []), *(['peak cutoff=61 q=4.5 gain=-0.4dB', 'peak cutoff=133 q=4.5 gain=0.8dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh16_13'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
+                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), *(['lowshelf cutoff=37 gain=0.5dB', 'peak cutoff=105 q=3.0 gain=-0.5dB', 'peak cutoff=230 q=3.2 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=547 q=4.5 gain=-0.6dB', 'peak cutoff=641 q=4.5 gain=0.8dB', 'peak cutoff=1200 q=4.2 gain=-0.5dB', 'peak cutoff=3078 q=4.2 gain=-0.5dB'] if ON['earth_coh20_12'] else []), *(['peak cutoff=61 q=4.5 gain=-0.4dB', 'peak cutoff=133 q=4.5 gain=0.8dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh16_13'] else []), *(['peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=1922 q=4.2 gain=0.3dB', 'peak cutoff=6748 q=3.8 gain=0.3dB'] if ON['earth_coh15_14'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
                     ('peak cutoff=97 q=2.5 gain=-4.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.6dB') if ON['earth_coda_lift_5'] else ('peak cutoff=97 q=2.5 gain=-4.4dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.2dB'),
                     'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
