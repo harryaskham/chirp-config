@@ -82,6 +82,9 @@ SWITCHES = {
     'intro_coda4_t1v12_lydian_twin_21': 'Law-75 matched 4/4 Lydian octave alto-sax + pedal-steel + muted-trumpet bookend twin across velvet_intro bars 0-7 & sunrise_coda bars 0-5 answering chirper-zero t1 v12 coda7_lydian_turn_12 & copper_flute_pvoc_12',
     'cosmic6_t5v12_kemet_brass_21': 're-imagine cosmic_6 (6/4) across all 12 bars with an Ethio-Tezeta trombone + octave alto-sax + pedal-steel call-and-response answering chirper-zero brand-new t5 v12 head6_kemet_twin_12 & addis_kemet_vars_12',
     'velvet_profile_12_coh28_21': '12-band spaced album-profile cohesion EQ tightening 44 Hz & 38 Hz and pulling t8 live cohesion toward <= 0.28 dB with bv 100/100',
+    'miles5_cath7_t7v12_aurora_twin_22': 'Law-75 matched alternating Nordic-Lydian octave alto-sax + pedal-steel + trombone twin across miles_5 bars 0-3 & cathedral_7 bars 0-3 answering chirper-zero t7 v12 meridian5_aurora_twin_12 & nordic_glass_guitar_12',
+    'meridian11_t3v13_shakti_sitar_22': 're-imagine meridian_11 (11/8, 3+3+3+2) bars 4-6 with Shakti/Yaman trombone + octave alto-sax + pedal-steel counterpoint answering chirper-zero brand-new t3 v13 shakti7_sitar_twin_13',
+    'velvet_profile_11_coh21_22': '11-band spaced album-profile cohesion EQ tightening 44 Hz & 38 Hz and pulling t8 live cohesion toward <= 0.23 dB',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -224,7 +227,7 @@ def compose():
         tr_names.append('tagel')
     if ON['meridian_wt_choir_9'] or ON['soul_pocket_cathedral_10']:
         tr_names.append('wtchoir')
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14'] or ON['cathedral7_t7v7_nordic_aria_15'] or ON['soulpocket_t5v7_addis_horns_15'] or ON['miles5_t5v8_addis_kora_16'] or ON['sunrise_t1v8_benediction_16'] or ON['velvetintro_t7v8_nordic_echo_17'] or ON['cosmic6_t5v9_ethio_fugato_17'] or ON['b3church_meridian_t7v9_hardanger_twin_18'] or ON['meridian11_t1v11_holdsworth_19'] or ON['miles5_cosmic6_t3v10_reunion_twin_19'] or ON['cathedral7_t7v11_aurora_chorale_20'] or ON['soul_finale4_t5v11_kemet_twin_20'] or ON['intro_coda4_t1v12_lydian_twin_21'] or ON['cosmic6_t5v12_kemet_brass_21']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14'] or ON['cathedral7_t7v7_nordic_aria_15'] or ON['soulpocket_t5v7_addis_horns_15'] or ON['miles5_t5v8_addis_kora_16'] or ON['sunrise_t1v8_benediction_16'] or ON['velvetintro_t7v8_nordic_echo_17'] or ON['cosmic6_t5v9_ethio_fugato_17'] or ON['b3church_meridian_t7v9_hardanger_twin_18'] or ON['meridian11_t1v11_holdsworth_19'] or ON['miles5_cosmic6_t3v10_reunion_twin_19'] or ON['cathedral7_t7v11_aurora_chorale_20'] or ON['soul_finale4_t5v11_kemet_twin_20'] or ON['intro_coda4_t1v12_lydian_twin_21'] or ON['cosmic6_t5v12_kemet_brass_21'] or ON['miles5_cath7_t7v12_aurora_twin_22'] or ON['meridian11_t3v13_shakti_sitar_22']:
         tr_names.append('msax')
     tracks = {k: [] for k in tr_names}
 
@@ -676,6 +679,15 @@ def compose():
                 add('soprano', t0 + 4.5, 0.9, nm(vA[-1] + 12), 0.80)
 
         elif sec == 'cathedral_7':
+            if ON['miles5_cath7_t7v12_aurora_twin_22'] and 0 <= i <= 3:
+                # Law-75 matched alternating Nordic-Lydian aurora twin (statement 2/2) in cathedral_7 bars 0-3 answering chirper-zero's t7 v12 meridian5_aurora_twin_12.
+                pat = [(0.0, 1.4), (2.0, 1.4), (3.5, 1.2)] if i % 2 == 0 else [(0.5, 1.4), (2.5, 1.4), (4.0, 0.9)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('msax',  t0 + dt, ln, nm(lo), 0.86); add('msax', t0 + dt, ln, nm(lo + 12), 0.82)
+                    add('steel', t0 + dt, ln, nm(lo + 12), 0.78)
+                    add('tbone', t0 + dt, ln, nm(lo - 12), 0.74)
             if ON['cathedral7_t7v11_aurora_chorale_20'] and 4 <= i <= 7:
                 # Luminous 7/4 Nordic-Lydian octave alto-sax + pedal-steel + muted-trumpet chorale answering chirper-zero's brand-new t7 v11 est11_meridian_duet_11 & nordic_aurora_ott_11!
                 ms = vB[-1] if vB[-1] >= 62 else vB[-1] + 12
@@ -978,6 +990,15 @@ def compose():
                     add('sbrass', t0 + dt, ln, chord_str(vB[-2:]), 0.82)
                     add('tbone',  t0 + dt, ln, nm(vA[0] - 12), 0.80)
             add('fhorn', t0 + 0.0, 4.6, chord_str(vA[:2]), 0.70)
+            if ON['miles5_cath7_t7v12_aurora_twin_22'] and 0 <= i <= 3:
+                # Law-75 matched alternating Nordic-Lydian aurora twin (statement 1/2) in miles_5 bars 0-3 answering chirper-zero's t7 v12 meridian5_aurora_twin_12.
+                pat = [(0.0, 1.4), (2.0, 1.4), (3.5, 1.2)] if i % 2 == 0 else [(0.5, 1.4), (2.5, 1.4), (4.0, 0.9)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('msax',  t0 + dt, ln, nm(lo), 0.86); add('msax', t0 + dt, ln, nm(lo + 12), 0.82)
+                    add('steel', t0 + dt, ln, nm(lo + 12), 0.78)
+                    add('tbone', t0 + dt, ln, nm(lo - 12), 0.74)
             if ON['miles5_cosmic6_t3v10_reunion_twin_19'] and 4 <= i <= 11:
                 # Law-75 matched 8-bar reunion counter-line (statement 2/2) in miles_5 bars 4-11 answering chirper-zero's t3 v10 jugal5_konnakol_10!
                 lo = vB[i % len(vB)]
@@ -997,6 +1018,15 @@ def compose():
                     add('mtrpt', t0 + 0.0, 1.1, nm(vB[-1] + 12), 0.86)
                     add('mtrpt', t0 + 3.0, 1.1, nm(vA[-1] + 12), 0.88)
                 continue
+            if ON['meridian11_t3v13_shakti_sitar_22'] and 4 <= i <= 6:
+                # Driving 11/8 (3+3+3+2) Shakti/Yaman trombone + octave alto-sax + pedal-steel counterpoint in meridian_11 bars 4-6 answering chirper-zero's t3 v13 shakti7_sitar_twin_13.
+                pat = [(0.0, 0.75), (1.5, 0.75), (3.0, 0.85), (4.5, 0.80)] if i % 2 == 0 else [(0.5, 0.75), (2.0, 0.75), (3.5, 0.85), (4.75, 0.65)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vB[(i + j) % len(vB)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('tbone', t0 + dt, ln, nm(lo - 12), 0.76)
+                    add('msax',  t0 + dt, ln, nm(lo), 0.88); add('msax', t0 + dt, ln, nm(lo + 12), 0.84)
+                    add('steel', t0 + dt, ln, nm(lo + 12), 0.76)
             if ON['meridian11_t1v11_holdsworth_19'] and 0 <= i <= 3:
                 # Soaring 11/8 (3+3+3+2) Holdsworth copper trombone + octave alto-sax + pedal-steel counterpoint answering chirper-zero's brand-new t1 v11 holdsworth11_reharm_11!
                 for j, (dt, ln) in enumerate([(0.0, 0.75), (1.5, 0.75), (3.0, 0.85), (4.5, 0.85)]):
@@ -1214,6 +1244,7 @@ def compose():
                     *(['peak cutoff=37 q=3.2 gain=0.8dB', 'peak cutoff=45 q=3.6 gain=-0.9dB', 'peak cutoff=61 q=2.8 gain=0.7dB', 'peak cutoff=156 q=3.2 gain=1.1dB', 'peak cutoff=213 q=3.2 gain=0.9dB', 'peak cutoff=250 q=3.2 gain=-0.7dB', 'peak cutoff=547 q=3.2 gain=-0.8dB', 'peak cutoff=749 q=2.8 gain=0.5dB', 'peak cutoff=1300 q=2.2 gain=0.7dB', 'peak cutoff=2249 q=2.8 gain=-0.7dB', 'peak cutoff=3078 q=2.8 gain=-0.7dB', 'peak cutoff=4213 q=2.8 gain=-0.7dB', 'peak cutoff=12643 q=2.0 gain=0.5dB'] if ON['velvet_profile_13_coh28_19'] else []),
                     *(['peak cutoff=37 q=3.6 gain=1.6dB', 'peak cutoff=45 q=4.0 gain=-2.2dB', 'peak cutoff=65 q=3.8 gain=0.7dB', 'peak cutoff=90 q=3.4 gain=-1.0dB', 'peak cutoff=114 q=4.5 gain=1.0dB', 'peak cutoff=133 q=4.5 gain=-1.1dB', 'peak cutoff=156 q=4.5 gain=0.8dB', 'peak cutoff=182 q=4.5 gain=-1.0dB', 'peak cutoff=213 q=4.2 gain=0.9dB', 'peak cutoff=468 q=3.6 gain=1.0dB', 'peak cutoff=547 q=3.8 gain=-0.6dB', 'peak cutoff=877 q=3.6 gain=-0.9dB', 'peak cutoff=1643 q=3.6 gain=-0.8dB', 'peak cutoff=1922 q=4.0 gain=1.2dB', 'peak cutoff=2249 q=4.0 gain=-0.9dB', 'peak cutoff=2631 q=4.0 gain=0.8dB', 'peak cutoff=3078 q=4.0 gain=-0.8dB', 'peak cutoff=3601 q=3.8 gain=1.2dB', 'peak cutoff=4213 q=4.0 gain=-0.6dB', 'peak cutoff=4930 q=3.6 gain=0.7dB', 'peak cutoff=7895 q=3.0 gain=-0.5dB'] if ON['velvet_profile_13_coh26_20'] else []),
                     *(['peak cutoff=37 q=3.6 gain=1.6dB', 'peak cutoff=45 q=4.0 gain=-2.4dB', 'peak cutoff=61 q=3.4 gain=0.7dB', 'peak cutoff=114 q=3.8 gain=0.9dB', 'peak cutoff=182 q=3.8 gain=-0.2dB', 'peak cutoff=213 q=3.8 gain=0.6dB', 'peak cutoff=468 q=3.6 gain=0.5dB', 'peak cutoff=641 q=3.8 gain=0.5dB', 'peak cutoff=749 q=3.8 gain=0.5dB', 'peak cutoff=877 q=3.8 gain=-0.8dB', 'peak cutoff=1643 q=3.6 gain=-0.6dB', 'peak cutoff=1922 q=3.8 gain=0.6dB', 'peak cutoff=2249 q=3.8 gain=-0.5dB', 'peak cutoff=3078 q=3.6 gain=-0.7dB', 'peak cutoff=4213 q=3.4 gain=-0.5dB', 'peak cutoff=7895 q=3.0 gain=-0.4dB'] if ON['velvet_profile_12_coh28_21'] else []),
+                    *(['peak cutoff=37 q=3.6 gain=1.0dB', 'peak cutoff=45 q=4.0 gain=-1.6dB', 'peak cutoff=61 q=3.6 gain=0.6dB', 'peak cutoff=133 q=3.8 gain=-0.7dB', 'peak cutoff=156 q=3.8 gain=0.5dB', 'peak cutoff=182 q=3.8 gain=-0.6dB', 'peak cutoff=250 q=3.6 gain=-0.7dB', 'peak cutoff=1643 q=3.6 gain=-0.5dB', 'peak cutoff=2249 q=3.6 gain=-0.5dB', 'peak cutoff=9237 q=3.0 gain=0.4dB', 'peak cutoff=12643 q=2.6 gain=0.4dB'] if ON['velvet_profile_11_coh21_22'] else []),
                     *(['peak cutoff=14800 q=1.2 gain=-2.2dB'] if ON['meridian_sub_split_6'] else []),
                 ]},
                 *([{'type': 'limiter', 'ceiling': '-1.2dB', 'release': '80ms'}] if ON['velvet_radio_master_6'] else []),
@@ -1394,7 +1425,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=5600']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.0s', 'mix': 0.34}],
             'notes': tracks['wtchoir'],
         })
-    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14'] or ON['cathedral7_t7v7_nordic_aria_15'] or ON['soulpocket_t5v7_addis_horns_15'] or ON['miles5_t5v8_addis_kora_16'] or ON['sunrise_t1v8_benediction_16'] or ON['velvetintro_t7v8_nordic_echo_17'] or ON['cosmic6_t5v9_ethio_fugato_17'] or ON['b3church_meridian_t7v9_hardanger_twin_18'] or ON['meridian11_t1v11_holdsworth_19'] or ON['miles5_cosmic6_t3v10_reunion_twin_19'] or ON['cathedral7_t7v11_aurora_chorale_20'] or ON['soul_finale4_t5v11_kemet_twin_20'] or ON['intro_coda4_t1v12_lydian_twin_21'] or ON['cosmic6_t5v12_kemet_brass_21']:
+    if ON['copper_sax_fullcircle_11'] or ON['finale_kamasi_sax_anthem_12'] or ON['miles5_t5v6_tezeta_sax_12'] or ON['intro_t7v6_benediction_13'] or ON['cosmic6_glasper_sax_13'] or ON['b3church_cory_henry_shout_14'] or ON['meridian11_t1v7_rtf_reunion_14'] or ON['cathedral7_t7v7_nordic_aria_15'] or ON['soulpocket_t5v7_addis_horns_15'] or ON['miles5_t5v8_addis_kora_16'] or ON['sunrise_t1v8_benediction_16'] or ON['velvetintro_t7v8_nordic_echo_17'] or ON['cosmic6_t5v9_ethio_fugato_17'] or ON['b3church_meridian_t7v9_hardanger_twin_18'] or ON['meridian11_t1v11_holdsworth_19'] or ON['miles5_cosmic6_t3v10_reunion_twin_19'] or ON['cathedral7_t7v11_aurora_chorale_20'] or ON['soul_finale4_t5v11_kemet_twin_20'] or ON['intro_coda4_t1v12_lydian_twin_21'] or ON['cosmic6_t5v12_kemet_brass_21'] or ON['miles5_cath7_t7v12_aurora_twin_22'] or ON['meridian11_t3v13_shakti_sitar_22']:
         song['tracks'].append({
             'name': 'msax', 'patch': 'alto-sax',
             'gain': '+4.5dB', 'pan': -0.22,
@@ -1409,6 +1440,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=400', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '3.2s', 'mix': 0.38}],
             'score': '[ (Db5|Ab5)(3,7)/4@70 ]x8',
         })
+    v22_any = ON['miles5_cath7_t7v12_aurora_twin_22'] or ON['meridian11_t3v13_shakti_sitar_22'] or ON['velvet_profile_11_coh21_22']
     v21_any = ON['intro_coda4_t1v12_lydian_twin_21'] or ON['cosmic6_t5v12_kemet_brass_21'] or ON['velvet_profile_12_coh28_21']
     v20_any = ON['cathedral7_t7v11_aurora_chorale_20'] or ON['soul_finale4_t5v11_kemet_twin_20'] or ON['velvet_profile_13_coh26_20']
     v19_any = ON['meridian11_t1v11_holdsworth_19'] or ON['miles5_cosmic6_t3v10_reunion_twin_19'] or ON['velvet_profile_13_coh28_19']
@@ -1425,7 +1457,9 @@ def compose():
     v8_any = ON['cosmic_cathedral_break_8'] or ON['just_intonation_sunrise_8'] or ON['meridian_flat38_sub_8']
     v7_any = ON['miles_afro_ritual_7'] or ON['glasper_swing_v4answer_7'] or ON['velvet_36hz_sub_7']
     v6_any = ON['gospel_church_choir_6'] or ON['velvet_radio_master_6'] or ON['meridian_sub_split_6']
-    if v21_any:
+    if v22_any:
+        song['about'] = song['about'].replace(' v1.', ' v22 (Law-75 matched alternating Nordic-Lydian twin across miles_5 & cathedral_7 bars 0-3 answering t7 v12, driving 11/8 Shakti/Yaman counterpoint in meridian_11 bars 4-6 answering t3 v13, and 11-band spaced album-profile cohesion EQ).')
+    elif v21_any:
         song['about'] = song['about'].replace(' v1.', ' v21 (Law-75 matched 4/4 Lydian bookend twin across velvet_intro bars 0-7 & sunrise_coda bars 0-5 answering t1 v12, Ethio-Tezeta 6/4 brass+sax+steel call-and-response across cosmic_6 answering t5 v12, and 12-band spaced album-profile cohesion EQ).')
     elif v20_any:
         song['about'] = song['about'].replace(' v1.', ' v20 (Nordic-Lydian 7/4 octave-sax+steel+mtrpt chorale in cathedral_7 bars 4-7 answering t7 v11, Law-75 matched Addis-meets-Kemet twin across soul_pocket & meridian_finale answering t5 v11, and 13-band mathematical album-profile cohesion EQ).')
