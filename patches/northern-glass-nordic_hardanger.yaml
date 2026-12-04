@@ -1,0 +1,21 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "d": "180ms",
+   "r": "260ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "breath": 0.2,
+    "bright": 0.44,
+    "type": "wind"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (04 Dec 2026) from Northern Glass v9 (track nordic_hardanger): every extends and override resolved, so it stands by itself."
+}
