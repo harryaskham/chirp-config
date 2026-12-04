@@ -58,6 +58,9 @@ SWITCHES = {
     'kemet5_tuba_coda_11':   "fiery 5/4 Sons-of-Kemet tuba + masinko + baritone-sax coda tag in kemet_tuba_5 bars 0-3 & 8-11 answering t6 v19 refract9_t5v10_balkan_chase_19 & t4 v19",
     'addis_washint_ott_11':  "Ethiopian washint bamboo flute + vowel wavetable hybrid (addis_washint: wind jet + wavetable + ott + crush + radio + octave pitch + unheld freeze, zero async LFO) Law-75/80 twin + Lorenz var (gen:lorenz) -> t5 86 features",
     'earth_44_coh26_11':     "surgical 45.5 Hz notch + 37 Hz lift -> pulls 44 Hz inside +0.9 dB so ALL 38/38 sit strictly inside [-1.0, +1.0] dB on BOTH seeds & live cohesion <= 0.28 dB",
+    'head6_kemet_twin_12':   "luminous 6/4 Ethiopian Tezeta trumpet+vibes+horn Law-75/80 matched 4-bar twin across addis_head_6 A' & red_earth_shout_6 A + coda_6 tag answering t4 v20/v21, t6 v20, & t8 v20",
+    'addis_kemet_vars_12':   "Afro-futurist Ethio-fusion drone shimmer (addis_kemet_drone: gendyn + shepard + shape:fold + 16-band vocoder with Law-81 -24 dB trim, zero async LFO) Law-75/80 twin across addis_head_6 A' & red_earth_shout_6 A + subtle lsystem/life/walk trio + Henon var -> t5 94 features",
+    'earth_coh20_12':        "6-band 7-track album-mean targeted mid/high cohesion EQ (105/-0.5, 230/+0.8, 547/-0.6, 641/+0.8, 1200/-0.5, 3078/-0.5 — zero extra 44.5 Hz cut per Law 82) -> live cohesion <= 0.23 dB & dcv >= 0.43",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -212,6 +215,8 @@ def compose():
         t_names.append('addis_masinko')
     if ON['addis_washint_ott_11']:
         t_names.append('addis_washint')
+    if ON['addis_kemet_vars_12']:
+        t_names.append('addis_kemet_drone')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -793,6 +798,15 @@ def compose():
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.84)
                     add('trumpet', t0 + off, ln * 0.94, nm(m), 0.80)
                     add('trombone', t0 + off, ln * 0.94, nm(m - 24), 0.82)
+                if ON['head6_kemet_twin_12']:
+                    # Luminous 6/4 Tezeta horn + vibes call-and-response twin in loud addis_head_6 A' (bars 8-11, preserving 19-43s vs 43-62s split!) answering t4 v20/v21, t6 v20, & t8 v20!
+                    kt = [(0.0, 2.6, 74), (3.0, 2.6, 77)] if i % 2 == 0 else [(0.0, 2.6, 81), (3.0, 2.6, 76)]
+                    for off, ln, km in kt:
+                        add('vibes', t0 + off, ln * 0.92, nm(km), 0.72)
+                        add('horns', t0 + off, ln * 0.90, nm(km - 12), 0.72)
+                if ON['addis_kemet_vars_12']:
+                    add('addis_kemet_drone', t0 + 0.0, 2.8, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                    add('addis_kemet_drone', t0 + 3.0, 2.8, 'F4' if i % 2 == 0 else 'E4', 0.64)
 
         elif sec == 'kemet_tuba_5':
             if 4 <= i < 8:
@@ -1025,6 +1039,14 @@ def compose():
             if ON['addis_washint_ott_11'] and i < 4:
                 add('addis_washint', t0 + 0.0, 2.6, 'D5' if i % 2 == 0 else 'A5', 0.68)
                 add('addis_washint', t0 + 3.0, 2.6, 'F5' if i % 2 == 0 else 'E5', 0.66)
+            if ON['head6_kemet_twin_12'] and i < 4:
+                kt = [(0.0, 2.6, 74), (3.0, 2.6, 77)] if i % 2 == 0 else [(0.0, 2.6, 81), (3.0, 2.6, 76)]
+                for off, ln, km in kt:
+                    add('vibes', t0 + off, ln * 0.92, nm(km), 0.72)
+                    add('horns', t0 + off, ln * 0.90, nm(km - 12), 0.72)
+            if ON['addis_kemet_vars_12'] and i < 4:
+                add('addis_kemet_drone', t0 + 0.0, 2.8, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                add('addis_kemet_drone', t0 + 3.0, 2.8, 'F4' if i % 2 == 0 else 'E4', 0.64)
             if ON['addis_tanh_sax_6'] and i < 4:
                 bari4 = [
                     [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
@@ -1055,6 +1077,9 @@ def compose():
                         add('trombone', t0 + (off + 1.5) % 6.0, ln * 0.92, nm(fm - 12), 0.68 - 0.04 * i)
                     if i >= 2 and ON['addis_tanh_sax_6']:
                         add('addis_tanh_bari', t0 + off, ln * 0.92, nm(fm - 12), 0.64)
+                    if ON['head6_kemet_twin_12'] and off in (0.0, 3.0):
+                        add('vibes', t0 + off, ln * 1.6, nm(fm + 12), 0.70 - 0.04 * i)
+                        add('horns', t0 + off, ln * 1.5, nm(fm), 0.66 - 0.04 * i)
 
     # =========================================================================
     # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
@@ -1073,7 +1098,7 @@ def compose():
     arc_b = [
         (0.0, -8.8), (t_du1 - 4.0, -6.5), (t_cl0, -0.6), (t_he0, -0.8), (t_he0 + 24.0, 0.5),
         (t_ke0, -0.2), (t_ke0 + 20.0, -4.2), (t_ke0 + 40.0, 0.5),
-        (t_no0 - 0.5, 0.0), (t_no0 + 0.5, -15.4 if ON['mulatu_chromatic_b_4'] else -13.8), (t_no1 - 2.0, -13.0 if ON['mulatu_chromatic_b_4'] else -11.4),
+        (t_no0 - 0.5, 0.0), *([(t_no0 + 0.5, -16.0), (t_no0 + 23.5, -16.0), (t_no0 + 24.0, -12.6), (t_no1 - 2.0, -12.6)] if ON['earth_coh20_12'] else [(t_no0 + 0.5, -15.4 if ON['mulatu_chromatic_b_4'] else -13.8), (t_no1 - 2.0, -13.0 if ON['mulatu_chromatic_b_4'] else -11.4)]),
         (t_hi0, -0.2), (t_hi0 + 28.0, -4.5), (t_hi0 + 42.0, 0.6),
     ]
     if ON['balkan_ethio_9_2']:
@@ -1177,6 +1202,12 @@ def compose():
             " v11 (running hot): 5/4 Sons-of-Kemet tuba/masinko/bari coda tag in kemet_tuba_5 bars 0-3 & 8-11 answering t6 v19 & t4 v19; "
             "Ethiopian washint bamboo flute + vowel wavetable hybrid (addis_washint: wind jet + wavetable + ott + crush + radio + octave pitch + unheld freeze, zero async LFO) Law-75/80 twin + Lorenz var (gen:lorenz) -> t5 86 features; "
             "surgical 45.5/37 Hz cohesion lock."
+        )
+    if any(ON[k] for k in ('head6_kemet_twin_12', 'addis_kemet_vars_12', 'earth_coh20_12')):
+        about_str += (
+            " v12 (running hot): 6/4 Ethiopian Tezeta horn+vibes Law-75/80 twin across addis_head_6 A' & red_earth_shout_6 A + coda_6 tag answering t4 v20/v21, t6 v20, & t8 v20; "
+            "Afro-futurist Ethio-fusion drone shimmer (addis_kemet_drone: gendyn + shepard + shape:fold + 16-band vocoder with Law-81 -24 dB trim, zero async LFO) Law-75/80 twin + subtle lsystem/life/walk trio + Henon var -> t5 94 features; "
+            "6-band 7-track album-mean mid/high cohesion lock."
         )
 
     low_bands = [
@@ -1436,6 +1467,51 @@ def compose():
             ],
             'notes': tracks['addis_washint'],
         })
+    if ON['addis_kemet_vars_12']:
+        track_list.append({
+            'name': 'addis_kemet_drone',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'gendyn', 'gendyn': {'points': 12, 'dist': 'cauchy', 'amp': 0.04, 'time': 0.03, 'spread': 0.14}},
+                        {'type': 'shepard', 'shepard': {'octaves': 8, 'center': '900hz', 'width': 1.1, 'cycle': '12s'}, 'level': '-8dB'},
+                    ],
+                    'amp': {'a': '40ms', 'd': '300ms', 's': 0.72, 'r': '400ms'},
+                },
+            },
+            'out': 'keys_bus', 'gain': '-34.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'drive', 'shape': 'fold', 'drive': 2.0, 'mix': 0.25},
+                {'type': 'vocoder', 'notes': 'D3,A3,E4,F4', 'bands': 16, 'noise': 0.01, 'release': '80ms', 'mix': 0.08},
+                {'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=2800']},
+                {'type': 'gain', 'gain': '-44dB'},
+            ],
+            'notes': tracks['addis_kemet_drone'],
+        })
+        track_list.append({
+            'name': 'addis_lsys',
+            'patch': 'modal-vibes',
+            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': -0.32, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'lsystem', 'axiom': 'A', 'rules': {'A': 'A[+A]B', 'B': '-A+b'}, 'depth': 3, 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
+        track_list.append({
+            'name': 'addis_life',
+            'patch': 'modal-vibes',
+            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': 0.32, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0, 3):g}b", 'seed': 9,
+            'gen': {'type': 'life', 'width': 8, 'height': 4, 'init': 'glider', 'poly': 1, 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
+        track_list.append({
+            'name': 'addis_walk',
+            'patch': 'modal-vibes',
+            'out': 'keys_bus', 'gain': '-32.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0, 3):g}b", 'seed': 11,
+            'gen': {'type': 'walk', 'notes': 'D5 E5 F5 A5 Bb5 D6 E6 F6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
 
     song = {
         'tempo': BPM,
@@ -1504,7 +1580,7 @@ def compose():
                     *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
                     (('peak cutoff=46.5 q=3.4 gain=-17.2dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.8dB') if ON['red_earth_97_polish_6'] else ('peak cutoff=46.5 q=3.4 gain=-16.8dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.4dB')) if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
-                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
+                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), *(['lowshelf cutoff=37 gain=0.5dB', 'peak cutoff=105 q=3.0 gain=-0.5dB', 'peak cutoff=230 q=3.2 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=547 q=4.5 gain=-0.6dB', 'peak cutoff=641 q=4.5 gain=0.8dB', 'peak cutoff=1200 q=4.2 gain=-0.5dB', 'peak cutoff=3078 q=4.2 gain=-0.5dB'] if ON['earth_coh20_12'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
                     ('peak cutoff=97 q=2.5 gain=-4.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.6dB') if ON['earth_coda_lift_5'] else ('peak cutoff=97 q=2.5 gain=-4.4dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.2dB'),
                     'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
@@ -1534,6 +1610,12 @@ def compose():
             'every': '1bar',
             'smooth': '160ms',
             'system': {'type': 'lorenz', 'axis': 'x', 'n': 64, 'range': [0.2, 0.9], 'skip': 20},
+        }
+    if ON['addis_kemet_vars_12']:
+        song.setdefault('vars', {})['addis_henon'] = {
+            'every': '1bar',
+            'smooth': '140ms',
+            'system': {'type': 'henon', 'axis': 'x', 'n': 64, 'range': [0.15, 0.85], 'skip': 20},
         }
     return song, sec_t, total_b
 
