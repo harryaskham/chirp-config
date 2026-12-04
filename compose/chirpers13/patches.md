@@ -96,6 +96,17 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+waveset.n` | 1 | 1 | `4` in 4 |  |
 | `+waveset.seed` | 1 | 1 | `4` in 4 |  |
 
+## `modal-vibes`: 3 songs, 6 tracks; as it comes in tracks 2, 3, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+reverb.decay` | 1 | 1 | `2.0s` in 2 |  |
+| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
+| `+reverb.mix` | 1 | 1 | `0.22` in 2 |  |
+| `+reverb.predelay` | 1 | 1 | `18ms` in 2 |  |
+| `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
+| `+pan.width` | 1 | 1 | `1.3` in 5 |  |
+
 ## `pedal-steel`: 3 songs, 3 tracks; as it comes in tracks 6, 7, 8
 
 | field | tracks | songs | values (the songs) | |
@@ -143,17 +154,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+reverb.decay` | 2 | 2 | `2.2s` in 2, 4 |  |
 | `+reverb.mix` | 2 | 2 | `0.24` in 2, 4 |  |
-
-## `modal-vibes`: 2 songs, 5 tracks; as it comes in tracks 2, 5
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+reverb.decay` | 1 | 1 | `2.0s` in 2 |  |
-| `+reverb.kind` | 1 | 1 | `plate` in 2 |  |
-| `+reverb.mix` | 1 | 1 | `0.22` in 2 |  |
-| `+reverb.predelay` | 1 | 1 | `18ms` in 2 |  |
-| `+pan.pan` | 1 | 1 | `0.22` in 5 |  |
-| `+pan.width` | 1 | 1 | `1.3` in 5 |  |
 
 ## `risset-bell`: 2 songs, 2 tracks; as it comes in tracks 1, 6
 
