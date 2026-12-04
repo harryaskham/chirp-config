@@ -66,6 +66,9 @@ SWITCHES = {
     'shakti7_meridian_duel_14':"fiery front-and-center 7/4 (3+2+2) Shakti/Yaman shehnai_reed + dizi + erhu + kora Law-75/80 twin across shakti_head_7 A' & yaman_summit_7 A answering t4 v23, t8 v22, & t2 v23",
     'silk_sync_audible_14':   "answers eco features.md note: lifts silk_sync_just +10 dB (-24/-24 dB warm Just-Intonation tanpura-synth) + silk_vosim/shakti_drone/gen trio +10..12 dB into null-test verified audible balance",
     'silk_coh18_flat6_14':    "11-band 7-track album-mean targeted cohesion EQ (zero aggressive 1200 Hz lift per Law 87) -> <= 0.20 dB live cohesion & ALL 12/12 100/100",
+    'shakti7_saffron_detour_15':"fiery front-and-center 7/4 (3+2+2) Shakti/Yaman bansuri_jet + silk_sitar + silk_sax + kora Law-75/80 twin STRICTLY across LOUD shakti_head_7 A' & yaman_summit_7 A (zero jhaptal_5 per Law 90) answering t4 v24 & t2 v24",
+    'silk_sarangi_audible_15':"lifts freeze-free bowed sarangi + temple gong silk_sarangi (+17.0 dB -> 0.0 dB, zero freeze tail per Law 90) with 7/4 Raag Yaman counterpoint into null-test verified audible balance",
+    'silk_coh15_15':          "pure 4-band mid-high 7-track album-mean targeted cohesion EQ (250/+0.3, 342/+0.3, 1643/+0.3, 14792/-0.3 — zero low-band or 1200 Hz lift per Law 87!) -> <= 0.16/0.16 dB live cohesion",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -935,6 +938,20 @@ def compose():
                             add('kora', t0 + off, ln * 1.1, nm(mm - 12), 0.74)
                             if ON['shehnai_bansuri_duel_5']:
                                 add('shehnai_reed', t0 + off, ln * 0.92, nm(mm), 0.74)
+                if ON['shakti7_saffron_detour_15'] and i >= 8:
+                    # Fiery 7/4 (3+2+2) Shakti/Yaman bansuri + sitar + sax + kora answer to t4 v24 & t2 v24 (strictly loud sections per Law 90)!
+                    sd7 = [(0.0, 2.8, 74), (3.0, 1.8, 78), (5.0, 1.8, 81)] if i % 2 == 0 else [(0.0, 2.8, 81), (3.0, 1.8, 78), (5.0, 1.8, 76)]
+                    for off, ln, sm in sd7:
+                        add('kora', t0 + off, ln * 0.96, nm(sm - 12), 0.72)
+                        if ON['shehnai_bansuri_duel_5']:
+                            add('bansuri_jet', t0 + off, ln * 0.90, nm(sm), 0.72)
+                        if ON['silk_sax_lorenz_7']:
+                            add('silk_sitar', t0 + off, ln * 0.90, nm(sm - 12), 0.72)
+                            if off in (0.0, 5.0):
+                                add('silk_sax', t0 + off, ln * 0.92, nm(sm - 12), 0.72)
+                if ON['silk_sarangi_audible_15'] and i >= 8 and ON['silk_sarangi_markov_10']:
+                    add('silk_sarangi', t0 + 0.0, 2.8, 'D4' if i % 2 == 0 else 'A4', 0.74)
+                    add('silk_sarangi', t0 + 3.0, 3.6, 'F#4' if i % 2 == 0 else 'E4', 0.74)
                 if ON['yaman9_sitar_duet_11'] and i >= 8:
                     du = [(0.0, 1.5, 74), (1.75, 1.4, 78), (3.5, 1.5, 81), (5.25, 1.4, 78)] if i % 2 == 0 else [(0.0, 1.5, 81), (1.75, 1.4, 78), (3.5, 1.5, 74), (5.25, 1.4, 69)]
                     for off, ln, dm in du:
@@ -1184,6 +1201,19 @@ def compose():
                         add('kora', t0 + off, ln * 1.1, nm(mm - 12), 0.74)
                         if ON['shehnai_bansuri_duel_5']:
                             add('shehnai_reed', t0 + off, ln * 0.92, nm(mm), 0.74)
+            if ON['shakti7_saffron_detour_15'] and i < 4:
+                sd7 = [(0.0, 2.8, 74), (3.0, 1.8, 78), (5.0, 1.8, 81)] if i % 2 == 0 else [(0.0, 2.8, 81), (3.0, 1.8, 78), (5.0, 1.8, 76)]
+                for off, ln, sm in sd7:
+                    add('kora', t0 + off, ln * 0.96, nm(sm - 12), 0.72)
+                    if ON['shehnai_bansuri_duel_5']:
+                        add('bansuri_jet', t0 + off, ln * 0.90, nm(sm), 0.72)
+                    if ON['silk_sax_lorenz_7']:
+                        add('silk_sitar', t0 + off, ln * 0.90, nm(sm - 12), 0.72)
+                        if off in (0.0, 5.0):
+                            add('silk_sax', t0 + off, ln * 0.92, nm(sm - 12), 0.72)
+            if ON['silk_sarangi_audible_15'] and i < 4 and ON['silk_sarangi_markov_10']:
+                add('silk_sarangi', t0 + 0.0, 2.8, 'D4' if i % 2 == 0 else 'A4', 0.74)
+                add('silk_sarangi', t0 + 3.0, 3.6, 'F#4' if i % 2 == 0 else 'E4', 0.74)
             if ON['shakti7_bansuri_duel_12'] and i in (7, 8):
                 # Law-75/80 Yaman summit bansuri+shehnai harmonic echo!
                 if ON['shehnai_bansuri_duel_5']:
@@ -1397,6 +1427,12 @@ def compose():
             "audible balance lift (+10 dB on silk_sync_just warm Just-Intonation tanpura-synth & +6..8 dB on silk_vosim/shakti_drone/gen trio, verified by null test); "
             "11-band 7-track album-mean cohesion lock."
         )
+    if any(ON[k] for k in ('shakti7_saffron_detour_15', 'silk_sarangi_audible_15', 'silk_coh15_15')):
+        about_str += (
+            " v15 (running hot): fiery 7/4 Shakti/Yaman bansuri+sitar+sax+kora Law-75/80 twin strictly across loud shakti_head_7 A' & yaman_summit_7 A answering t4 v24 & t2 v24; "
+            "audible freeze-free bowed sarangi + temple gong lift (+17.0 dB on silk_sarangi -> 0.0 dB with 7/4 Yaman counterpoint, verified by null test); "
+            "pure 4-band mid-high 7-track album-mean cohesion lock."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -1600,7 +1636,7 @@ def compose():
                     'amp': {'a': '24ms', 'd': '220ms', 's': 0.80, 'r': '320ms'},
                 },
             },
-            'out': 'plucked_bus', 'gain': '-17.0dB', 'pan': -0.28, 'auto': ARC_SOLO,
+            'out': 'plucked_bus', 'gain': ('0.0dB' if ON['silk_sarangi_audible_15'] else '-17.0dB'), 'pan': -0.28, 'auto': ARC_SOLO,
             'fx': [
                 {'type': 'transient', 'attack': 0.20, 'sustain': -0.10},
                 {'type': 'gate', 'threshold': '-42dB', 'attack': '4ms', 'release': '160ms'},
@@ -1796,7 +1832,7 @@ def compose():
                     'hp cutoff=16',
                     'lowshelf cutoff=44 gain=5.8dB',
                     *(['peak cutoff=95 q=4.5 gain=-2.4dB', 'peak cutoff=130 q=1.5 gain=2.2dB', 'peak cutoff=156 q=4.5 gain=-2.1dB', 'peak cutoff=292 q=4.2 gain=-1.2dB', 'peak cutoff=350 q=2.8 gain=0.9dB', 'peak cutoff=877 q=4.2 gain=-1.0dB', 'peak cutoff=1026 q=3.2 gain=0.6dB', 'peak cutoff=3600 q=2.2 gain=0.5dB', 'highshelf cutoff=11000 gain=-0.5dB'] if ON['silk_97_coh56_7'] else []),
-                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=2.2dB'] if (ON['rupak_poly100_coda_6'] and ON['silk_flat8_coh50_8']) else (['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else (['lowshelf cutoff=46 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []))), *(['peak cutoff=97 q=4.5 gain=-1.5dB', 'peak cutoff=114 q=3.2 gain=1.6dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=71 q=3.6 gain=0.9dB', 'peak cutoff=3600 q=2.5 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []), *(['lowshelf cutoff=40 gain=0.6dB', 'peak cutoff=44 q=5.8 gain=-0.9dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=342 q=2.4 gain=0.5dB', 'peak cutoff=720 q=2.2 gain=-0.5dB', 'peak cutoff=1026 q=3.2 gain=0.5dB', 'peak cutoff=2400 q=2.0 gain=0.5dB', 'peak cutoff=14792 q=3.0 gain=-0.6dB'] if ON['silk_flat7_coh46_9'] else []), *(['lowshelf cutoff=37 gain=1.6dB', 'peak cutoff=38 q=4.5 gain=0.9dB', 'peak cutoff=45 q=4.6 gain=-2.4dB', 'peak cutoff=97 q=4.5 gain=-1.0dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=1.1dB', 'peak cutoff=292 q=3.8 gain=-0.9dB', 'peak cutoff=820 q=2.5 gain=0.8dB', 'peak cutoff=1922 q=2.8 gain=0.8dB', 'peak cutoff=4213 q=3.2 gain=-0.8dB', 'peak cutoff=12643 q=3.5 gain=0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['silk_flat5_coh38_10'] else []), *(['lowshelf cutoff=37 gain=1.0dB', 'peak cutoff=45 q=4.8 gain=-1.7dB', 'peak cutoff=97 q=4.5 gain=-0.7dB', 'peak cutoff=114 q=4.5 gain=0.8dB', 'peak cutoff=156 q=4.5 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=0.9dB', 'peak cutoff=213 q=4.5 gain=-0.9dB', 'peak cutoff=877 q=4.5 gain=-1.3dB', 'peak cutoff=1026 q=4.8 gain=0.8dB', 'peak cutoff=1404 q=4.0 gain=-0.9dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=9237 q=3.5 gain=-0.7dB'] if ON['silk_flat3_coh28_11'] else []), *(['lowshelf cutoff=37 gain=2.2dB', 'peak cutoff=45.5 q=4.8 gain=-2.2dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=156 q=4.5 gain=-1.1dB', 'peak cutoff=182 q=4.5 gain=0.8dB', 'peak cutoff=213 q=4.5 gain=-0.7dB', 'peak cutoff=250 q=4.2 gain=0.7dB', 'peak cutoff=547 q=4.0 gain=-0.7dB', 'peak cutoff=4213 q=4.0 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['silk_coh25_flat5_12'] else []), *(['peak cutoff=38 q=4.8 gain=-0.3dB', 'peak cutoff=44 q=4.8 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=0.4dB', 'peak cutoff=71 q=4.8 gain=-1.1dB', 'peak cutoff=83 q=4.8 gain=1.3dB', 'peak cutoff=133 q=4.5 gain=0.4dB', 'peak cutoff=182 q=4.5 gain=0.5dB', 'peak cutoff=213 q=4.5 gain=-0.6dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=342 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.5 gain=-0.6dB', 'peak cutoff=1026 q=4.5 gain=-0.4dB', 'peak cutoff=1200 q=4.2 gain=0.4dB', 'peak cutoff=1404 q=4.5 gain=-0.6dB', 'peak cutoff=1922 q=4.5 gain=-0.8dB', 'peak cutoff=2249 q=4.2 gain=0.5dB', 'peak cutoff=3601 q=4.5 gain=-0.5dB'] if ON['silk_coh20_flat6_13'] else []), *(['peak cutoff=44 q=4.8 gain=0.3dB', 'peak cutoff=61 q=4.8 gain=0.3dB', 'peak cutoff=71 q=4.8 gain=-0.5dB', 'peak cutoff=83 q=4.8 gain=0.4dB', 'peak cutoff=97 q=4.8 gain=-0.4dB', 'peak cutoff=213 q=4.5 gain=-0.3dB', 'peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=400 q=4.5 gain=-0.3dB', 'peak cutoff=1643 q=4.2 gain=0.2dB', 'peak cutoff=3078 q=4.2 gain=-0.4dB', 'peak cutoff=7895 q=3.8 gain=-0.4dB'] if ON['silk_coh18_flat6_14'] else []),
+                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=2.2dB'] if (ON['rupak_poly100_coda_6'] and ON['silk_flat8_coh50_8']) else (['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else (['lowshelf cutoff=46 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []))), *(['peak cutoff=97 q=4.5 gain=-1.5dB', 'peak cutoff=114 q=3.2 gain=1.6dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=71 q=3.6 gain=0.9dB', 'peak cutoff=3600 q=2.5 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []), *(['lowshelf cutoff=40 gain=0.6dB', 'peak cutoff=44 q=5.8 gain=-0.9dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=342 q=2.4 gain=0.5dB', 'peak cutoff=720 q=2.2 gain=-0.5dB', 'peak cutoff=1026 q=3.2 gain=0.5dB', 'peak cutoff=2400 q=2.0 gain=0.5dB', 'peak cutoff=14792 q=3.0 gain=-0.6dB'] if ON['silk_flat7_coh46_9'] else []), *(['lowshelf cutoff=37 gain=1.6dB', 'peak cutoff=38 q=4.5 gain=0.9dB', 'peak cutoff=45 q=4.6 gain=-2.4dB', 'peak cutoff=97 q=4.5 gain=-1.0dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=1.1dB', 'peak cutoff=292 q=3.8 gain=-0.9dB', 'peak cutoff=820 q=2.5 gain=0.8dB', 'peak cutoff=1922 q=2.8 gain=0.8dB', 'peak cutoff=4213 q=3.2 gain=-0.8dB', 'peak cutoff=12643 q=3.5 gain=0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['silk_flat5_coh38_10'] else []), *(['lowshelf cutoff=37 gain=1.0dB', 'peak cutoff=45 q=4.8 gain=-1.7dB', 'peak cutoff=97 q=4.5 gain=-0.7dB', 'peak cutoff=114 q=4.5 gain=0.8dB', 'peak cutoff=156 q=4.5 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=0.9dB', 'peak cutoff=213 q=4.5 gain=-0.9dB', 'peak cutoff=877 q=4.5 gain=-1.3dB', 'peak cutoff=1026 q=4.8 gain=0.8dB', 'peak cutoff=1404 q=4.0 gain=-0.9dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=9237 q=3.5 gain=-0.7dB'] if ON['silk_flat3_coh28_11'] else []), *(['lowshelf cutoff=37 gain=2.2dB', 'peak cutoff=45.5 q=4.8 gain=-2.2dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=156 q=4.5 gain=-1.1dB', 'peak cutoff=182 q=4.5 gain=0.8dB', 'peak cutoff=213 q=4.5 gain=-0.7dB', 'peak cutoff=250 q=4.2 gain=0.7dB', 'peak cutoff=547 q=4.0 gain=-0.7dB', 'peak cutoff=4213 q=4.0 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['silk_coh25_flat5_12'] else []), *(['peak cutoff=38 q=4.8 gain=-0.3dB', 'peak cutoff=44 q=4.8 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=0.4dB', 'peak cutoff=71 q=4.8 gain=-1.1dB', 'peak cutoff=83 q=4.8 gain=1.3dB', 'peak cutoff=133 q=4.5 gain=0.4dB', 'peak cutoff=182 q=4.5 gain=0.5dB', 'peak cutoff=213 q=4.5 gain=-0.6dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=342 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.5 gain=-0.6dB', 'peak cutoff=1026 q=4.5 gain=-0.4dB', 'peak cutoff=1200 q=4.2 gain=0.4dB', 'peak cutoff=1404 q=4.5 gain=-0.6dB', 'peak cutoff=1922 q=4.5 gain=-0.8dB', 'peak cutoff=2249 q=4.2 gain=0.5dB', 'peak cutoff=3601 q=4.5 gain=-0.5dB'] if ON['silk_coh20_flat6_13'] else []), *(['peak cutoff=44 q=4.8 gain=0.3dB', 'peak cutoff=61 q=4.8 gain=0.3dB', 'peak cutoff=71 q=4.8 gain=-0.5dB', 'peak cutoff=83 q=4.8 gain=0.4dB', 'peak cutoff=97 q=4.8 gain=-0.4dB', 'peak cutoff=213 q=4.5 gain=-0.3dB', 'peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=400 q=4.5 gain=-0.3dB', 'peak cutoff=1643 q=4.2 gain=0.2dB', 'peak cutoff=3078 q=4.2 gain=-0.4dB', 'peak cutoff=7895 q=3.8 gain=-0.4dB'] if ON['silk_coh18_flat6_14'] else []), *(['peak cutoff=250 q=4.5 gain=0.3dB', 'peak cutoff=342 q=4.5 gain=0.3dB', 'peak cutoff=1643 q=4.2 gain=0.3dB', 'peak cutoff=14792 q=3.5 gain=-0.3dB'] if ON['silk_coh15_15'] else []),
                     'peak cutoff=182 q=0.95 gain=4.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=175 q=0.9 gain=4.0dB',
                     'peak cutoff=292 q=1.5 gain=-3.6dB',
                     'peak cutoff=520 q=1.2 gain=-2.8dB',
