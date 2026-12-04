@@ -99,6 +99,9 @@ SWITCHES = {
     'prism_synthduel7_t1v17_copper_plate_twin_27': 'Law-75 matched alternating 7/8 (2+2+3) Brecker/Canterbury alto-sax + physical-brass + glockenspiel twin across prism_7 bars 0-7 and synth_duel_7 bars 0-7 answering chirper-zero t1 v17 angle5_bossa_amber_17 and copper_plate_audible_17',
     'hyper11_t7v16_aurora_guitar_27': 'alternating 11/8 (3+3+3+2) Nordic-ECM alto-sax + physical-brass + pedal-steel counterpoint across hyper_11 bars 8-15 answering chirper-zero t7 v16 aurora5_meridian_detour_16 and nordic_guitar_audible_16',
     'silver_profile_11_coh12_27': '11-band spaced album-profile cohesion EQ tightening 38-97 Hz, 182-250 Hz, 547-877 Hz, 3078 Hz, and 10806 Hz toward <= 0.13 dB live cohesion across 7 tracks with bv 100/100',
+    'tangent_pianoburn9_t5v17_addis_sync_twin_28': 'Law-75 matched alternating 9/8 (2+2+2+3) Ethio-Tezeta alto-sax + physical-brass + glockenspiel twin across tangent_9 bars 0-7 and piano_burn_9 bars 0-7 answering chirper-zero t5 v17 addis6_tangent_saffron_17 and addis_sync_audible_17',
+    'math13_t7v17_aurora_psteel_28': 'alternating 13/8 (3+3+3+4) Nordic-ECM alto-sax + physical-brass + octave pedal-steel counterpoint across math_13 bars 0-6 answering chirper-zero t7 v17 aurora5_sunrise_groove_17 and nordic_aurora_audible_17',
+    'silver_profile_11_coh11_28': '11-band spaced album-profile cohesion EQ tightening 38 Hz, 71-97 Hz, 182-250 Hz, 641-877 Hz, 1922-2249 Hz, and 6748 Hz toward <= 0.12 dB live cohesion across 7 tracks with bv 100/100',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -244,11 +247,11 @@ def compose():
         tr_names.append('acid')
     if ON['piano_canon_drop_3'] or ON['silk_yaman_refract_3']:
         tr_names.append('vosim')
-    if ON['northern_glass_bridge_4'] or ON['hyper11_t7v16_aurora_guitar_27']:
+    if ON['northern_glass_bridge_4'] or ON['hyper11_t7v16_aurora_guitar_27'] or ON['math13_t7v17_aurora_psteel_28']:
         tr_names.extend(['risset', 'psteel'])
     if ON['clave_polyrhythm_11_4']:
         tr_names.append('clave')
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12'] or ON['refract9_t7v6_aurora_hand_13'] or ON['math13_tigran_unison_13'] or ON['synthduel7_t1v7_rtf_chase_14'] or ON['break5_t1v7_just_glock_14'] or ON['prism7_t5v7_addis_brass_15'] or ON['glass4_t7v7_nordic_bell_15'] or ON['crystal9_t3v8_yaman_bell_16'] or ON['pianoburn9_t1v8_brass_fire_16'] or ON['refract9_t3v9_glock_bell_17'] or ON['break5_t1v9_canterbury_shout_17'] or ON['tangent_pianoburn9_t1v10_glock_twin_18'] or ON['math13_t7v9_est13_sprint_18'] or ON['prism_synthduel7_t7v10_glass_twin_19'] or ON['refract9_t5v10_balkan_chase_19'] or ON['hyper11_t1v11_holdsworth_20'] or ON['tangent_pianoburn9_t5v11_washint_twin_20'] or ON['prism_synthduel7_t3v12_shakti_twin_21'] or ON['break5_t1v12_lydian_cadence_21'] or ON['tangent_pianoburn9_t5v12_kemet_twin_22'] or ON['math13_t1v13_copper_horizon_22'] or ON['prism_synthduel7_t7v13_aurora_twin_23'] or ON['hyper11_t5v13_addis_brass_23'] or ON['prism_synthduel7_t5v14_addis_twin_24'] or ON['math13_t7v14_velvet_prism_24'] or ON['prism_synthduel7_t3v15_shakti_sarangi_25'] or ON['hyper11_t5v15_addis_masinko_25'] or ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] or ON['break5_t3v16_shakti_glock_26'] or ON['prism_synthduel7_t1v17_copper_plate_twin_27'] or ON['hyper11_t7v16_aurora_guitar_27']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12'] or ON['refract9_t7v6_aurora_hand_13'] or ON['math13_tigran_unison_13'] or ON['synthduel7_t1v7_rtf_chase_14'] or ON['break5_t1v7_just_glock_14'] or ON['prism7_t5v7_addis_brass_15'] or ON['glass4_t7v7_nordic_bell_15'] or ON['crystal9_t3v8_yaman_bell_16'] or ON['pianoburn9_t1v8_brass_fire_16'] or ON['refract9_t3v9_glock_bell_17'] or ON['break5_t1v9_canterbury_shout_17'] or ON['tangent_pianoburn9_t1v10_glock_twin_18'] or ON['math13_t7v9_est13_sprint_18'] or ON['prism_synthduel7_t7v10_glass_twin_19'] or ON['refract9_t5v10_balkan_chase_19'] or ON['hyper11_t1v11_holdsworth_20'] or ON['tangent_pianoburn9_t5v11_washint_twin_20'] or ON['prism_synthduel7_t3v12_shakti_twin_21'] or ON['break5_t1v12_lydian_cadence_21'] or ON['tangent_pianoburn9_t5v12_kemet_twin_22'] or ON['math13_t1v13_copper_horizon_22'] or ON['prism_synthduel7_t7v13_aurora_twin_23'] or ON['hyper11_t5v13_addis_brass_23'] or ON['prism_synthduel7_t5v14_addis_twin_24'] or ON['math13_t7v14_velvet_prism_24'] or ON['prism_synthduel7_t3v15_shakti_sarangi_25'] or ON['hyper11_t5v15_addis_masinko_25'] or ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] or ON['break5_t3v16_shakti_glock_26'] or ON['prism_synthduel7_t1v17_copper_plate_twin_27'] or ON['hyper11_t7v16_aurora_guitar_27'] or ON['tangent_pianoburn9_t5v17_addis_sync_twin_28'] or ON['math13_t7v17_aurora_psteel_28']:
         tr_names.extend(['asax', 'pbrass'])
     if ON['plate_metric_chimes_9']:
         tr_names.append('mplate')
@@ -580,6 +583,15 @@ def compose():
                 add('piano', t0 + dt, 0.65, ch, vv)
             add('dx', t0 + 0.0, 2.2, cB, 0.62)
             add('dx', t0 + 3.0, 1.4, cA, 0.60)
+            if ON['tangent_pianoburn9_t5v17_addis_sync_twin_28'] and 0 <= i <= 7:
+                # Law-75 matched alternating 9/8 (2+2+2+3) Ethio-Tezeta twin (statement 1/2) across tangent_9 bars 0-7 answering chirper-zero's t5 v17 addis6_tangent_saffron_17.
+                pat = [(0.0, 0.70), (1.0, 0.70), (2.0, 0.70), (3.0, 0.85)] if i % 2 == 0 else [(0.5, 0.70), (1.5, 0.70), (3.0, 0.90)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vA[(i + j) % len(vA)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('asax',   t0 + dt, ln, nm(lo), 0.70)
+                    add('pbrass', t0 + dt, ln, nm(lo - 12 if lo >= 70 else lo), 0.56)
+                    add('glock',  t0 + dt, ln + 0.10, nm(lo + 12 if lo < 76 else lo), 0.46)
             if ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] and 8 <= i <= 15:
                 # Law-75 matched alternating 9/8 (2+2+2+3) Ethio-Tezeta twin (statement 1/2) across tangent_9 bars 8-15 answering chirper-zero's t5 v16 addis6_frevo_hyper_16.
                 pat = [(0.5, 0.70), (1.5, 0.70), (3.0, 0.90)] if i % 2 == 0 else [(0.0, 0.70), (1.0, 0.70), (2.0, 0.70), (3.0, 0.85)]
@@ -791,6 +803,15 @@ def compose():
                     add('glock',  t0 + dt, 0.80, nm(lo + 12), 0.56)
                     add('asax',   t0 + dt, 0.85, nm(lo), 0.56)
                     add('pbrass', t0 + dt, 0.75, nm(vA[(i + j) % len(vA)]), 0.68)
+            if ON['tangent_pianoburn9_t5v17_addis_sync_twin_28'] and 0 <= i <= 7:
+                # Law-75 matched alternating 9/8 (2+2+2+3) Ethio-Tezeta twin (statement 2/2) across piano_burn_9 bars 0-7 answering chirper-zero's t5 v17 addis6_tangent_saffron_17.
+                pat = [(0.0, 0.70), (1.0, 0.70), (2.0, 0.70), (3.0, 0.85)] if i % 2 == 0 else [(0.5, 0.70), (1.5, 0.70), (3.0, 0.90)]
+                for j, (dt, ln) in enumerate(pat):
+                    m0 = vA[(i + j) % len(vA)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('asax',   t0 + dt, ln, nm(lo), 0.70)
+                    add('pbrass', t0 + dt, ln, nm(lo - 12 if lo >= 70 else lo), 0.56)
+                    add('glock',  t0 + dt, ln + 0.10, nm(lo + 12 if lo < 76 else lo), 0.46)
             if ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] and 8 <= i <= 15:
                 # Law-75 matched alternating 9/8 (2+2+2+3) Ethio-Tezeta twin (statement 2/2) across piano_burn_9 bars 8-15 answering chirper-zero's t5 v16 addis6_frevo_hyper_16.
                 pat = [(0.5, 0.70), (1.5, 0.70), (3.0, 0.90)] if i % 2 == 0 else [(0.0, 0.70), (1.0, 0.70), (2.0, 0.70), (3.0, 0.85)]
@@ -1103,6 +1124,17 @@ def compose():
                 for dt, m, ln in m6_13:
                     add('slead', t0 + dt, ln, nm(m if i % 4 == 0 else (vB[int(dt) % len(vB)] + 12)), 0.84)
                     add('boc',   t0 + dt, ln, nm((m if i % 4 == 0 else (vB[int(dt) % len(vB)] + 12)) - 12), 0.72)
+                if ON['math13_t7v17_aurora_psteel_28'] and 0 <= i <= 6:
+                    # Alternating 13/8 (3+3+3+4) Nordic-ECM alto-sax + physical-brass + octave pedal-steel counterpoint across math_13 bars 0-6 answering chirper-zero's t7 v17 aurora5_sunrise_groove_17.
+                    dts = (0.5, 2.0, 3.5, 5.0) if i % 2 == 0 else (0.0, 1.5, 3.0, 4.5)
+                    for j, dt in enumerate(dts):
+                        m0 = vA[(i + j) % len(vA)]
+                        lo = m0 if m0 >= 62 else m0 + 12
+                        add('asax',   t0 + dt, 0.75, nm(lo), 0.72)
+                        add('pbrass', t0 + dt, 0.75, nm(lo - 12 if lo >= 70 else lo), 0.54)
+                        add('psteel', t0 + dt, 1.85, nm(lo + 12 if lo < 74 else lo), 0.98)
+                        add('psteel', t0 + dt, 1.85, nm(lo + 7), 0.94)
+                        add('psteel', t0 + dt, 1.85, nm(lo), 0.92)
                 if ON['math13_t7v14_velvet_prism_24'] and 0 <= i <= 7:
                     # Alternating 13/8 (3+3+3+4) Nordic-ECM alto-sax + physical-brass + glockenspiel counterpoint across math_13 bars 0-7 answering chirper-zero's t7 v14 aurora5_velvet_prism_14.
                     dts = (0.0, 1.5, 3.0, 4.5) if i % 2 == 0 else (0.5, 2.0, 3.5, 5.0)
@@ -1429,6 +1461,7 @@ def compose():
                     *(['peak cutoff=37 q=3.6 gain=0.6dB', 'peak cutoff=45 q=4.2 gain=-0.5dB', 'peak cutoff=71 q=3.6 gain=0.4dB', 'peak cutoff=83 q=4.0 gain=-0.6dB', 'peak cutoff=97 q=3.8 gain=0.5dB', 'peak cutoff=250 q=3.8 gain=0.3dB', 'peak cutoff=468 q=3.8 gain=-0.4dB', 'peak cutoff=641 q=3.8 gain=-0.5dB', 'peak cutoff=1922 q=3.4 gain=-0.5dB', 'peak cutoff=3601 q=3.6 gain=0.3dB', 'peak cutoff=4930 q=3.4 gain=0.3dB', 'peak cutoff=10806 q=2.8 gain=0.3dB'] if ON['silver_profile_12_coh13_25'] else []),
                     *(['peak cutoff=37 q=3.6 gain=0.5dB', 'peak cutoff=45 q=4.2 gain=-0.4dB', 'peak cutoff=71 q=3.6 gain=0.5dB', 'peak cutoff=83 q=4.0 gain=-0.6dB', 'peak cutoff=97 q=3.8 gain=0.5dB', 'peak cutoff=213 q=3.8 gain=-0.3dB', 'peak cutoff=400 q=3.8 gain=0.4dB', 'peak cutoff=468 q=3.8 gain=-0.4dB', 'peak cutoff=547 q=3.8 gain=0.5dB', 'peak cutoff=641 q=3.8 gain=-0.3dB', 'peak cutoff=1922 q=3.4 gain=-0.3dB', 'peak cutoff=9237 q=3.0 gain=-0.3dB'] if ON['silver_profile_12_coh13_26'] else []),
                     *(['peak cutoff=37 q=3.6 gain=0.5dB', 'peak cutoff=45 q=4.2 gain=-0.4dB', 'peak cutoff=71 q=3.8 gain=0.5dB', 'peak cutoff=83 q=3.8 gain=-0.9dB', 'peak cutoff=97 q=3.8 gain=0.5dB', 'peak cutoff=182 q=3.8 gain=0.3dB', 'peak cutoff=250 q=3.8 gain=-0.3dB', 'peak cutoff=547 q=3.8 gain=0.3dB', 'peak cutoff=877 q=3.6 gain=-0.4dB', 'peak cutoff=3078 q=3.6 gain=-0.3dB', 'peak cutoff=10806 q=3.0 gain=0.3dB'] if ON['silver_profile_11_coh12_27'] else []),
+                    *(['peak cutoff=37 q=3.6 gain=0.4dB', 'peak cutoff=71 q=3.8 gain=0.6dB', 'peak cutoff=83 q=3.8 gain=-0.5dB', 'peak cutoff=97 q=3.8 gain=0.6dB', 'peak cutoff=182 q=3.8 gain=0.3dB', 'peak cutoff=250 q=3.8 gain=0.4dB', 'peak cutoff=641 q=3.8 gain=-0.4dB', 'peak cutoff=877 q=3.6 gain=-0.7dB', 'peak cutoff=1922 q=3.6 gain=-0.4dB', 'peak cutoff=2249 q=3.6 gain=-0.3dB', 'peak cutoff=6748 q=3.4 gain=0.3dB'] if ON['silver_profile_11_coh11_28'] else []),
                     *(['peak cutoff=3400 q=0.85 gain=-2.8dB'] if ON['silver_warm_eq_5'] else []),
                     'peak cutoff=5800 q=0.65 gain=-4.8dB',
                     'lp cutoff=14500 q=0.75',
@@ -1552,7 +1585,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=260', 'peak cutoff=2600 q=1.0 gain=-2.5dB', 'lp cutoff=8800']}, LEV_FX],
             'notes': tracks['vosim'],
         })
-    if ON['northern_glass_bridge_4'] or ON['hyper11_t7v16_aurora_guitar_27']:
+    if ON['northern_glass_bridge_4'] or ON['hyper11_t7v16_aurora_guitar_27'] or ON['math13_t7v17_aurora_psteel_28']:
         song['tracks'].append({
             'name': 'risset', 'patch': 'risset-bell',
             'gain': '+7.5dB', 'pan': 0.24, 'auto': ARC_SOLO,
@@ -1582,7 +1615,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=500', 'lp cutoff=8500']}, {'type': 'reverb', 'kind': 'hall', 'decay': '2.4s', 'mix': 0.26}],
             'score': 'Gb5/0.5b@78 Ab5/0.5b@68 Bb5/0.5b@74 Db6/0.5b@72 Eb6/0.5b@76 Db6/0.5b@70 Bb5/0.5b@72 Ab5/0.5b@68',
         })
-    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12'] or ON['refract9_t7v6_aurora_hand_13'] or ON['math13_tigran_unison_13'] or ON['synthduel7_t1v7_rtf_chase_14'] or ON['break5_t1v7_just_glock_14'] or ON['prism7_t5v7_addis_brass_15'] or ON['glass4_t7v7_nordic_bell_15'] or ON['crystal9_t3v8_yaman_bell_16'] or ON['pianoburn9_t1v8_brass_fire_16'] or ON['refract9_t3v9_glock_bell_17'] or ON['break5_t1v9_canterbury_shout_17'] or ON['tangent_pianoburn9_t1v10_glock_twin_18'] or ON['math13_t7v9_est13_sprint_18'] or ON['prism_synthduel7_t7v10_glass_twin_19'] or ON['refract9_t5v10_balkan_chase_19'] or ON['hyper11_t1v11_holdsworth_20'] or ON['tangent_pianoburn9_t5v11_washint_twin_20'] or ON['prism_synthduel7_t3v12_shakti_twin_21'] or ON['break5_t1v12_lydian_cadence_21'] or ON['tangent_pianoburn9_t5v12_kemet_twin_22'] or ON['math13_t1v13_copper_horizon_22'] or ON['prism_synthduel7_t7v13_aurora_twin_23'] or ON['hyper11_t5v13_addis_brass_23'] or ON['prism_synthduel7_t5v14_addis_twin_24'] or ON['math13_t7v14_velvet_prism_24'] or ON['prism_synthduel7_t3v15_shakti_sarangi_25'] or ON['hyper11_t5v15_addis_masinko_25'] or ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] or ON['break5_t3v16_shakti_glock_26'] or ON['prism_synthduel7_t1v17_copper_plate_twin_27'] or ON['hyper11_t7v16_aurora_guitar_27']:
+    if ON['brecker_11_sax_brass_9'] or ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['prism7_afro_unison_11'] or ON['hyper11_snarky_apex_12'] or ON['tangent9_t3v6_yaman_jor_12'] or ON['refract9_t7v6_aurora_hand_13'] or ON['math13_tigran_unison_13'] or ON['synthduel7_t1v7_rtf_chase_14'] or ON['break5_t1v7_just_glock_14'] or ON['prism7_t5v7_addis_brass_15'] or ON['glass4_t7v7_nordic_bell_15'] or ON['crystal9_t3v8_yaman_bell_16'] or ON['pianoburn9_t1v8_brass_fire_16'] or ON['refract9_t3v9_glock_bell_17'] or ON['break5_t1v9_canterbury_shout_17'] or ON['tangent_pianoburn9_t1v10_glock_twin_18'] or ON['math13_t7v9_est13_sprint_18'] or ON['prism_synthduel7_t7v10_glass_twin_19'] or ON['refract9_t5v10_balkan_chase_19'] or ON['hyper11_t1v11_holdsworth_20'] or ON['tangent_pianoburn9_t5v11_washint_twin_20'] or ON['prism_synthduel7_t3v12_shakti_twin_21'] or ON['break5_t1v12_lydian_cadence_21'] or ON['tangent_pianoburn9_t5v12_kemet_twin_22'] or ON['math13_t1v13_copper_horizon_22'] or ON['prism_synthduel7_t7v13_aurora_twin_23'] or ON['hyper11_t5v13_addis_brass_23'] or ON['prism_synthduel7_t5v14_addis_twin_24'] or ON['math13_t7v14_velvet_prism_24'] or ON['prism_synthduel7_t3v15_shakti_sarangi_25'] or ON['hyper11_t5v15_addis_masinko_25'] or ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] or ON['break5_t3v16_shakti_glock_26'] or ON['prism_synthduel7_t1v17_copper_plate_twin_27'] or ON['hyper11_t7v16_aurora_guitar_27'] or ON['tangent_pianoburn9_t5v17_addis_sync_twin_28'] or ON['math13_t7v17_aurora_psteel_28']:
         song['tracks'].extend([
             {
                 'name': 'asax', 'patch': 'alto-sax',
@@ -1617,6 +1650,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=8800']}, {'type': 'reverb', 'kind': 'hall', 'decay': '1.9s', 'mix': 0.28}],
             'score': '[ (F5|C6)(5,13)/8@78 ]x8',
         })
+    v28_any = ON['tangent_pianoburn9_t5v17_addis_sync_twin_28'] or ON['math13_t7v17_aurora_psteel_28'] or ON['silver_profile_11_coh11_28']
     v27_any = ON['prism_synthduel7_t1v17_copper_plate_twin_27'] or ON['hyper11_t7v16_aurora_guitar_27'] or ON['silver_profile_11_coh12_27']
     v26_any = ON['tangent_pianoburn9_t5v16_addis_krar_twin_26'] or ON['break5_t3v16_shakti_glock_26'] or ON['silver_profile_12_coh13_26']
     v25_any = ON['prism_synthduel7_t3v15_shakti_sarangi_25'] or ON['hyper11_t5v15_addis_masinko_25'] or ON['silver_profile_12_coh13_25']
@@ -1637,7 +1671,9 @@ def compose():
     v10_any = ON['corea_brecker_burn9_10'] or ON['refract_t7v5_nordic_10'] or ON['silver_flat38_glass_10']
     v9_any = ON['brecker_11_sax_brass_9'] or ON['plate_metric_chimes_9'] or ON['tangent_crystal_44_9']
     v8_any = ON['tigran_duel_unison_8'] or ON['risset_clock_t7v4_8'] or ON['silver_38hz_flat_8']
-    if v27_any:
+    if v28_any:
+        song['about'] = song['about'].replace(' v1.', ' v28 (Law-75 matched alternating 9/8 Ethio-Tezeta twin across tangent_9 & piano_burn_9 bars 0-7 answering t5 v17, alternating 13/8 Nordic-ECM counterpoint with octave pedal-steel across math_13 bars 0-6 answering t7 v17, and 11-band spaced album-profile cohesion EQ).')
+    elif v27_any:
         song['about'] = song['about'].replace(' v1.', ' v27 (Law-75 matched alternating 7/8 Brecker/Canterbury twin across prism_7 & synth_duel_7 bars 0-7 answering t1 v17, alternating 11/8 Nordic-ECM counterpoint across hyper_11 bars 8-15 answering t7 v16, and 11-band spaced album-profile cohesion EQ).')
     elif v26_any:
         song['about'] = song['about'].replace(' v1.', ' v26 (Law-75 matched alternating 9/8 Ethio-Tezeta twin across tangent_9 & piano_burn_9 bars 8-15 answering t5 v16, alternating 5/8 Shakti/Yaman chase across break_5 bars 0-12 answering t3 v16, and 12-band spaced album-profile cohesion EQ).')
