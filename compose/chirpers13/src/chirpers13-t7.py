@@ -72,6 +72,9 @@ SWITCHES = {
     'aurora5_velvet_math_15': "luminous spacious 5/4 (3+2) Nordic-ECM upper-register harp + piano Law-75/80 twin across loud glass_head_5 & aurora_summit_5 bars 0-3 (zero fjord_crest_7 per Law 91) answering t8 v24 & t6 v24",
     'nordic_sync_audible_15': "lifts fjord_crest_7-free 5-limit Just-Intonation hard-sync shimmer nordic_sync_just (+43 dB -> -11.0/-6 dB, zero fjord_crest_7 overlap per Law 91!) into null-test verified audible balance",
     'northern_coh18_15':      "pure 2-band mid-high 7-track album-mean targeted cohesion EQ (641/+0.3, 3601/-0.3 — zero 44-250 Hz touches per Law 83/87!) -> <= 0.20 dB live cohesion",
+    'aurora5_meridian_detour_16': "luminous spacious 5/4 (3+2) Nordic-ECM upper-register harp + tagelharpa + piano Law-75/80 twin across loud glass_head_5 & aurora_summit_5 bars 0-3 (zero fjord_crest_7 per Law 91) answering t8 v25 & t2 v26",
+    'nordic_guitar_audible_16': "lifts 100% fjord_crest_7-free & freeze-free Nordic clean starcaster guitar nordic_guitar (+22.0 dB -> 0.0 dB, +29 dB over base) with 5/4 counterpoint into null-test verified audible balance",
+    'northern_coh16_16':      "pure 5-band mid-high 7-track album-mean targeted cohesion EQ (250/-0.4, 547/-0.3, 749/-0.3, 3078/+0.3, 4213/+0.3 — zero 44-213 Hz or 1200 Hz touch per Law 83/87!) -> <= 0.18/0.18 dB live cohesion",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -848,6 +851,18 @@ def compose():
                     for off, ln, um in vm5:
                         add('harp', t0 + off, ln, nm(um), 0.56)
                         add('piano', t0 + off, ln, nm(um), 0.54)
+                if ON['aurora5_meridian_detour_16']:
+                    # Luminous 5/4 (3+2) Nordic-ECM harp + tagelharpa + piano halo answering t8 v25 & t2 v26 (zero fjord_crest_7 per Law 91)!
+                    md5 = [(0.0, 2.3, 82), (2.5, 2.3, 87)] if i % 2 == 0 else [(0.0, 2.3, 85), (2.5, 2.3, 82)]
+                    for off, ln, nm0 in md5:
+                        add('harp', t0 + off, ln, nm(nm0), 0.54)
+                        add('piano', t0 + off, ln, nm(nm0), 0.52)
+                        if off == 0.0:
+                            add('tagelharpa', t0 + off, ln, nm(nm0 - 24), 0.54)
+                if ON['nordic_guitar_audible_16'] and ON['nordic_glass_guitar_12']:
+                    ng5 = [(0.0, 2.3, 70), (2.5, 2.3, 74)] if i % 2 == 0 else [(0.0, 2.3, 77), (2.5, 2.3, 74)]
+                    for off, ln, gm in ng5:
+                        add('nordic_guitar', t0 + off, ln * 0.94, nm(gm), 0.68)
             elif i < 8:
                 ph = M7A_B0 if i % 2 == 0 else M7A_B1
                 for off, ln, m in ph:
@@ -1111,6 +1126,17 @@ def compose():
                 for off, ln, um in vm5:
                     add('harp', t0 + off, ln, nm(um), 0.56)
                     add('piano', t0 + off, ln, nm(um), 0.54)
+            if ON['aurora5_meridian_detour_16'] and i < 4:
+                md5 = [(0.0, 2.3, 82), (2.5, 2.3, 87)] if i % 2 == 0 else [(0.0, 2.3, 85), (2.5, 2.3, 82)]
+                for off, ln, nm0 in md5:
+                    add('harp', t0 + off, ln, nm(nm0), 0.54)
+                    add('piano', t0 + off, ln, nm(nm0), 0.52)
+                    if off == 0.0:
+                        add('tagelharpa', t0 + off, ln, nm(nm0 - 24), 0.54)
+            if ON['nordic_guitar_audible_16'] and i < 4 and ON['nordic_glass_guitar_12']:
+                ng5 = [(0.0, 2.3, 70), (2.5, 2.3, 74)] if i % 2 == 0 else [(0.0, 2.3, 77), (2.5, 2.3, 74)]
+                for off, ln, gm in ng5:
+                    add('nordic_guitar', t0 + off, ln * 0.94, nm(gm), 0.68)
             ph = M7A_0 if i % 2 == 0 else M7A_1
             shift = 0
             for off, ln, m in ph:
@@ -1314,6 +1340,12 @@ def compose():
             " v14 (running hot): luminous 5/4 Nordic-ECM piano+pwash+guitar+kantele Law-75/80 twin across glass_head_5 & aurora_summit_5 bars 0-3 answering t6 v23, t4 v23, & t8 v23; "
             "audible balance lift (+24 dB on nordic_glass_drone warm Gb-Lydian 16-band vocoder pad & +7/+14 dB on nordic_guitar/nordic_sync_just, verified by null test); "
             "pure 2-band mid-high 7-track album-mean cohesion lock."
+        )
+    if any(ON[k] for k in ('aurora5_meridian_detour_16', 'nordic_guitar_audible_16', 'northern_coh16_16')):
+        about_str += (
+            " v16 (running hot): luminous spacious 5/4 Nordic-ECM harp+tagelharpa+piano Law-75/80 twin across loud glass_head_5 & aurora_summit_5 bars 0-3 (zero fjord_crest_7 per Law 91) answering t8 v25 & t2 v26; "
+            "audible fjord_crest_7-free & freeze-free Nordic clean starcaster guitar lift (+22.0 dB on nordic_guitar -> 0.0 dB with 5/4 counterpoint, verified by null test); "
+            "pure 5-band mid-high 7-track album-mean cohesion lock."
         )
     if any(ON[k] for k in ('aurora5_velvet_math_15', 'nordic_sync_audible_15', 'northern_coh18_15')):
         about_str += (
@@ -1595,7 +1627,7 @@ def compose():
         track_list.append({
             'name': 'nordic_guitar',
             'patch': 'starcaster-clean',
-            'out': 'chamber_bus', 'gain': ('-22.0dB' if ON['nordic_glass_audible_14'] else '-29.0dB'), 'pan': -0.34, 'auto': ARC_SOLO,
+            'out': 'chamber_bus', 'gain': ('0.0dB' if ON['nordic_guitar_audible_16'] else ('-22.0dB' if ON['nordic_glass_audible_14'] else '-29.0dB')), 'pan': -0.34, 'auto': ARC_SOLO,
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=5200']}],
             'notes': tracks['nordic_guitar'],
         })
@@ -1730,7 +1762,7 @@ def compose():
                     *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
                     ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
                     *([('highshelf cutoff=11500 gain=1.4dB' if ON['northern_glass_flat8_6'] else 'highshelf cutoff=11500 gain=0.8dB')] if ON['nordic_poly_cohesion_4'] else []),
-                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []), *(['lowshelf cutoff=38 gain=0.8dB', 'peak cutoff=44 q=5.2 gain=-0.8dB', 'peak cutoff=61 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.8 gain=2.1dB', 'peak cutoff=88 q=3.6 gain=-1.7dB', 'peak cutoff=114 q=4.8 gain=1.6dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=213 q=3.5 gain=0.6dB', 'peak cutoff=560 q=2.5 gain=0.7dB', 'peak cutoff=1922 q=3.5 gain=0.7dB', 'peak cutoff=2631 q=3.8 gain=-0.7dB', 'peak cutoff=4930 q=3.5 gain=0.7dB', 'peak cutoff=8500 q=2.5 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['northern_flat5_coh35_10'] else []), *(['lowshelf cutoff=38 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=-1.3dB', 'peak cutoff=71 q=4.8 gain=1.9dB', 'peak cutoff=83 q=4.8 gain=-1.0dB', 'peak cutoff=114 q=4.8 gain=1.0dB', 'peak cutoff=133 q=4.5 gain=-0.6dB'] if ON['northern_71_coh28_11'] else []), *(['peak cutoff=44 q=4.8 gain=0.9dB', 'peak cutoff=61 q=4.8 gain=-1.0dB', 'peak cutoff=83 q=4.8 gain=-0.5dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=156 q=4.5 gain=1.3dB', 'peak cutoff=182 q=4.0 gain=-0.9dB', 'peak cutoff=250 q=4.2 gain=-0.5dB', 'peak cutoff=315 q=3.0 gain=0.5dB', 'peak cutoff=400 q=4.5 gain=-0.5dB', 'peak cutoff=641 q=4.5 gain=0.5dB', 'peak cutoff=749 q=4.2 gain=-0.8dB', 'peak cutoff=1200 q=4.5 gain=-0.5dB', 'peak cutoff=1404 q=4.2 gain=0.5dB', 'peak cutoff=2249 q=4.5 gain=0.5dB', 'peak cutoff=2631 q=4.5 gain=-0.7dB', 'peak cutoff=3078 q=4.5 gain=1.3dB', 'peak cutoff=3601 q=4.5 gain=-0.9dB', 'peak cutoff=7895 q=3.5 gain=0.4dB'] if ON['northern_coh22_12'] else []), *(['peak cutoff=749 q=4.5 gain=-0.3dB', 'peak cutoff=1643 q=4.5 gain=-0.4dB', 'peak cutoff=1922 q=4.5 gain=-0.6dB', 'peak cutoff=2631 q=4.5 gain=-0.4dB'] if ON['northern_coh18_13'] else []), *(['peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=877 q=4.5 gain=0.3dB'] if ON['northern_coh19_14'] else []), *(['peak cutoff=641 q=4.5 gain=0.3dB', 'peak cutoff=3601 q=4.2 gain=-0.3dB'] if ON['northern_coh18_15'] else []),
+                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []), *(['lowshelf cutoff=38 gain=0.8dB', 'peak cutoff=44 q=5.2 gain=-0.8dB', 'peak cutoff=61 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.8 gain=2.1dB', 'peak cutoff=88 q=3.6 gain=-1.7dB', 'peak cutoff=114 q=4.8 gain=1.6dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=213 q=3.5 gain=0.6dB', 'peak cutoff=560 q=2.5 gain=0.7dB', 'peak cutoff=1922 q=3.5 gain=0.7dB', 'peak cutoff=2631 q=3.8 gain=-0.7dB', 'peak cutoff=4930 q=3.5 gain=0.7dB', 'peak cutoff=8500 q=2.5 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['northern_flat5_coh35_10'] else []), *(['lowshelf cutoff=38 gain=0.6dB', 'peak cutoff=61 q=4.8 gain=-1.3dB', 'peak cutoff=71 q=4.8 gain=1.9dB', 'peak cutoff=83 q=4.8 gain=-1.0dB', 'peak cutoff=114 q=4.8 gain=1.0dB', 'peak cutoff=133 q=4.5 gain=-0.6dB'] if ON['northern_71_coh28_11'] else []), *(['peak cutoff=44 q=4.8 gain=0.9dB', 'peak cutoff=61 q=4.8 gain=-1.0dB', 'peak cutoff=83 q=4.8 gain=-0.5dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=156 q=4.5 gain=1.3dB', 'peak cutoff=182 q=4.0 gain=-0.9dB', 'peak cutoff=250 q=4.2 gain=-0.5dB', 'peak cutoff=315 q=3.0 gain=0.5dB', 'peak cutoff=400 q=4.5 gain=-0.5dB', 'peak cutoff=641 q=4.5 gain=0.5dB', 'peak cutoff=749 q=4.2 gain=-0.8dB', 'peak cutoff=1200 q=4.5 gain=-0.5dB', 'peak cutoff=1404 q=4.2 gain=0.5dB', 'peak cutoff=2249 q=4.5 gain=0.5dB', 'peak cutoff=2631 q=4.5 gain=-0.7dB', 'peak cutoff=3078 q=4.5 gain=1.3dB', 'peak cutoff=3601 q=4.5 gain=-0.9dB', 'peak cutoff=7895 q=3.5 gain=0.4dB'] if ON['northern_coh22_12'] else []), *(['peak cutoff=749 q=4.5 gain=-0.3dB', 'peak cutoff=1643 q=4.5 gain=-0.4dB', 'peak cutoff=1922 q=4.5 gain=-0.6dB', 'peak cutoff=2631 q=4.5 gain=-0.4dB'] if ON['northern_coh18_13'] else []), *(['peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=877 q=4.5 gain=0.3dB'] if ON['northern_coh19_14'] else []), *(['peak cutoff=641 q=4.5 gain=0.3dB', 'peak cutoff=3601 q=4.2 gain=-0.3dB'] if ON['northern_coh18_15'] else []), *(['peak cutoff=250 q=4.5 gain=-0.4dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=749 q=4.5 gain=-0.3dB', 'peak cutoff=3078 q=4.2 gain=0.3dB', 'peak cutoff=4213 q=4.0 gain=0.3dB'] if ON['northern_coh16_16'] else []),
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
