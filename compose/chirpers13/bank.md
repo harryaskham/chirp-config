@@ -26,7 +26,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `northern-glass-nordic_kantele` | Northern Glass v10 (track nordic_kantele) |  |
 | `northern-glass-nordic_plate` | Northern Glass v8 (track nordic_plate) |  |
 | `red-earth-brass-addis_balafon` | Red Earth Brass v8 (track addis_balafon) |  |
-| `red-earth-brass-addis_bb_organ` | Red Earth Brass v11 (track addis_bb_organ) |  |
+| `red-earth-brass-addis_bb_organ` | Red Earth Brass v12 (track addis_bb_organ) |  |
+| `red-earth-brass-addis_kemet_drone` | Red Earth Brass v12 (track addis_kemet_drone) |  |
 | `red-earth-brass-addis_krar` | Red Earth Brass v8 (track addis_krar) |  |
 | `red-earth-brass-addis_masinko` | Red Earth Brass v10 (track addis_masinko) |  |
 | `red-earth-brass-addis_plate` | Red Earth Brass v9 (track addis_plate) |  |
