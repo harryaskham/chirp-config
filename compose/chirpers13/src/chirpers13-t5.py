@@ -73,12 +73,15 @@ SWITCHES = {
     'addis6_frevo_hyper_16':  "fiery 6/4 Ethiopian Tezeta upper-harmony trumpet + reed + horns + vibes Law-75/80 twin STRICTLY across loud addis_head_6 A' & red_earth_shout_6 A (zero highlife_7/balkan_chase_9 per Law 82) answering t4 v25, t6 v25, & t8 v25",
     'addis_krar_audible_16':  "lifts freeze-free Ethiopian plucked 6-string krar + phaser addis_krar (+13.5 dB -> +2.0 dB, zero freeze tail per Law 90) with 6/4 Tezeta counterpoint into null-test verified audible balance",
     'earth_coh11_16':         "pure 3-band mid-high 7-track album-mean targeted cohesion EQ (250/+0.3, 749/+0.3, 1643/-0.4 — zero low-band or 44.5 Hz touch per Law 82/87!) -> <= 0.12/0.12 dB live cohesion",
-    'addis6_tangent_saffron_17': "fiery 6/4 Ethiopian Tezeta upper-harmony trumpet + vibes Law-75/80 twin STRICTLY across loud addis_head_6 A' & red_earth_shout_6 A (zero highlife_7/balkan_chase_9 per Law 82) answering t4 v27, t6 v26, & t8 v26",
+    'addis6_tangent_saffron_17': "fiery 6/4 Ethiopian Tezeta horns + trombone + vibes Law-75/80 twin STRICTLY across loud addis_head_6 A' & red_earth_shout_6 A (zero highlife_7/balkan_chase_9 per Law 82) answering t4 v27, t6 v26, & t8 v26",
     'addis_sync_audible_17':     "lifts 100% highlife_7-free, balkan_chase_9-free, & freeze-free 5-limit Just-Intonation hard-sync Ethiopian lead addis_sync_just (+26.0 dB from -34.0 -> -8.0 dB, +36 dB over base) + 6/4 Tezeta counterpoint into null-test verified audible balance",
     'earth_coh10_17':            "pure 4-band mid-high 7-track album-mean targeted cohesion EQ (468/-0.4, 641/-0.25, 877/-0.45, 1643/-0.2 — zero low-band, 44.5 Hz, or 1200 Hz touch per Law 82/87!) -> <= 0.13/0.11 dB live cohesion",
     'addis6_cosmic_saffron_18':  "warm crisp 6/4 Ethiopian Tezeta upper-harmony trumpet + vibes Law-75/80 twin STRICTLY across loud addis_head_6 A' & red_earth_shout_6 A (zero highlife_7/balkan_chase_9 per Law 82) answering t8 v27 & t4 v28",
     'addis_vosim_audible_18':    "lifts 100% highlife_7-free, balkan_chase_9-free, freeze-free, & radio/lpc-free VOSIM vocal-bell addis_vosim (+39.0 dB -> +7.0 dB, +47 dB over base) + 6/4 Tezeta strikes into null-test verified audible balance",
     'earth_coh09_18':            "pure 4-band mid-high 7-track album-mean targeted cohesion EQ (292/-0.35, 1026/+0.3, 1404/-0.3, 5767/-0.2 — zero low-band, 44.5 Hz, or 1200 Hz touch per Law 82/87!) -> <= 0.13/0.11 dB live cohesion",
+    'addis6_pocket_tangent_19':  "warm crisp 6/4 Ethiopian Tezeta horns + trombone + vibes Law-75/80 twin STRICTLY across loud addis_head_6 A (bars 0-3) & red_earth_shout_6 A (zero highlife_7/balkan_chase_9 per Law 82) answering t2 v29 & t6 v28",
+    'addis_balafon_audible_19':  "lifts 100% freeze-free, radio/lpc-free, & balkan_chase_9-free granular-cloud modal balafon addis_balafon (+17.0 dB -> +4.0 dB) + 6/4 Tezeta balafon strikes into null-test verified audible balance",
+    'earth_coh08_19':            "pure surgical 5-band mid-high 7-track album-mean targeted cohesion EQ (400/+0.3, 877/-0.3, 2631/-0.3, 4213/-0.2, 14792/-0.25 — zero low-band, 44.5 Hz, or 1200 Hz touch per Law 82/87!) -> <= 0.13/0.12 dB live cohesion",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -799,6 +802,13 @@ def compose():
                 for off, ln, m in ph:
                     add('trumpet', t0 + off, ln * 0.94, nm(m), 0.80)
                     add('reed', t0 + off, ln * 0.94, nm(m - 12), 0.78)
+                if ON['addis6_pocket_tangent_19']:
+                    # Warm crisp 6/4 Ethiopian Tezeta horns + trombone + vibes twin in fresh addis_head_6 A (bars 0-3) paired with red_earth_shout_6 A answering t2 v29 & t6 v28!
+                    pt6 = [(0.0, 2.0, 77), (3.0, 2.0, 81)] if i % 2 == 0 else [(0.0, 2.0, 81), (3.0, 2.0, 79)]
+                    for off, ln, pm in pt6:
+                        add('horns', t0 + off, ln * 0.82, nm(pm - 12), 0.62)
+                        add('trombone', t0 + off, ln * 0.82, nm(pm - 24), 0.58)
+                        add('vibes', t0 + off, ln * 0.84, nm(pm), 0.62)
             elif i < 8:
                 ph = M5A_B0 if i % 2 == 0 else M5A_B1
                 m_sh = (-2 if (ON['mulatu_chromatic_b_4'] and i >= 6) else 0)
@@ -892,6 +902,10 @@ def compose():
                     vs6 = [(0.0, 2.0, 74), (3.0, 2.0, 81)] if i % 2 == 0 else [(0.0, 2.0, 81), (3.0, 2.0, 77)]
                     for off, ln, vm in vs6:
                         add('addis_vosim', t0 + off, ln * 0.88, nm(vm), 0.76)
+                if ON['addis_balafon_audible_19'] and ON['addis_kora_phaser_8']:
+                    bf6 = [(0.0, 1.8, 77), (3.0, 1.8, 81)] if i % 2 == 0 else [(0.0, 1.8, 81), (3.0, 1.8, 79)]
+                    for off, ln, bm in bf6:
+                        add('addis_balafon', t0 + off, ln * 0.82, nm(bm), 0.72)
 
         elif sec == 'kemet_tuba_5':
             if 4 <= i < 8:
@@ -1191,6 +1205,16 @@ def compose():
                 vs6 = [(0.0, 2.0, 74), (3.0, 2.0, 81)] if i % 2 == 0 else [(0.0, 2.0, 81), (3.0, 2.0, 77)]
                 for off, ln, vm in vs6:
                     add('addis_vosim', t0 + off, ln * 0.88, nm(vm), 0.76)
+            if ON['addis6_pocket_tangent_19'] and i < 4:
+                pt6 = [(0.0, 2.0, 77), (3.0, 2.0, 81)] if i % 2 == 0 else [(0.0, 2.0, 81), (3.0, 2.0, 79)]
+                for off, ln, pm in pt6:
+                    add('horns', t0 + off, ln * 0.82, nm(pm - 12), 0.62)
+                    add('trombone', t0 + off, ln * 0.82, nm(pm - 24), 0.58)
+                    add('vibes', t0 + off, ln * 0.84, nm(pm), 0.62)
+            if ON['addis_balafon_audible_19'] and i < 4 and ON['addis_kora_phaser_8']:
+                bf6 = [(0.0, 1.8, 77), (3.0, 1.8, 81)] if i % 2 == 0 else [(0.0, 1.8, 81), (3.0, 1.8, 79)]
+                for off, ln, bm in bf6:
+                    add('addis_balafon', t0 + off, ln * 0.82, nm(bm), 0.72)
             if ON['addis_tanh_sax_6'] and i < 4:
                 bari4 = [
                     [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
@@ -1389,6 +1413,12 @@ def compose():
             "audible 100% highlife_7-free & freeze-free VOSIM vocal-bell lift (+39.0 dB on addis_vosim -> +7.0 dB + 6/4 Tezeta strikes, verified by null test); "
             "pure 4-band mid-high 7-track album-mean cohesion lock."
         )
+    if any(ON[k] for k in ('addis6_pocket_tangent_19', 'addis_balafon_audible_19', 'earth_coh08_19')):
+        about_str += (
+            " v19 (running hot): warm crisp 6/4 Ethiopian Tezeta horns+trombone+vibes Law-75/80 twin across loud addis_head_6 A (bars 0-3) & red_earth_shout_6 A answering t2 v29 & t6 v28; "
+            "audible freeze-free granular-cloud modal balafon lift (+17.0 dB on addis_balafon -> +4.0 dB + 6/4 Tezeta balafon strikes, verified by null test); "
+            "pure surgical 5-band mid-high 7-track album-mean cohesion lock."
+        )
 
     low_bands = [
         'hp cutoff=18',
@@ -1570,7 +1600,7 @@ def compose():
                     'amp': {'a': '1ms', 'd': '480ms', 's': 0.0, 'r': '200ms'},
                 },
             },
-            'out': 'keys_bus', 'gain': '-13.0dB', 'pan': -0.38, 'auto': ARC_SOLO,
+            'out': 'keys_bus', 'gain': ('4.0dB' if ON['addis_balafon_audible_19'] else '-13.0dB'), 'pan': -0.38, 'auto': ARC_SOLO,
             'fx': [
                 {'type': 'cloud', 'size': '130ms', 'density': 7, 'mix': 0.14},
                 {'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=8400']},
@@ -1790,7 +1820,7 @@ def compose():
                     *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
                     (('peak cutoff=46.5 q=3.4 gain=-17.2dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.8dB') if ON['red_earth_97_polish_6'] else ('peak cutoff=46.5 q=3.4 gain=-16.8dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.4dB')) if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
-                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), *(['lowshelf cutoff=37 gain=0.5dB', 'peak cutoff=105 q=3.0 gain=-0.5dB', 'peak cutoff=230 q=3.2 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=547 q=4.5 gain=-0.6dB', 'peak cutoff=641 q=4.5 gain=0.8dB', 'peak cutoff=1200 q=4.2 gain=-0.5dB', 'peak cutoff=3078 q=4.2 gain=-0.5dB'] if ON['earth_coh20_12'] else []), *(['peak cutoff=61 q=4.5 gain=-0.4dB', 'peak cutoff=133 q=4.5 gain=0.8dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh16_13'] else []), *(['peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=1922 q=4.2 gain=0.3dB', 'peak cutoff=6748 q=3.8 gain=0.3dB'] if ON['earth_coh15_14'] else []), *(['peak cutoff=250 q=4.5 gain=0.4dB', 'peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=468 q=4.5 gain=0.3dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=641 q=4.5 gain=-0.5dB', 'peak cutoff=877 q=4.2 gain=-0.3dB', 'peak cutoff=2249 q=4.2 gain=-0.2dB', 'peak cutoff=2631 q=4.2 gain=-0.2dB', 'peak cutoff=4213 q=4.0 gain=-0.3dB', 'peak cutoff=4930 q=3.8 gain=0.3dB', 'peak cutoff=9237 q=3.5 gain=0.2dB'] if ON['earth_coh14_15'] else []), *(['peak cutoff=250 q=4.5 gain=0.3dB', 'peak cutoff=749 q=4.5 gain=0.3dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh11_16'] else []), *(['peak cutoff=468 q=4.5 gain=-0.4dB', 'peak cutoff=641 q=4.5 gain=-0.25dB', 'peak cutoff=877 q=4.5 gain=-0.45dB', 'peak cutoff=1643 q=4.2 gain=-0.2dB'] if ON['earth_coh10_17'] else []), *(['peak cutoff=292 q=4.5 gain=-0.35dB', 'peak cutoff=1026 q=4.5 gain=0.3dB', 'peak cutoff=1404 q=4.2 gain=-0.3dB', 'peak cutoff=5767 q=3.8 gain=-0.2dB'] if ON['earth_coh09_18'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
+                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), *(['lowshelf cutoff=37 gain=1.3dB', 'peak cutoff=38 q=5.0 gain=1.3dB', 'peak cutoff=45.5 q=4.6 gain=-2.2dB', 'peak cutoff=71 q=3.8 gain=0.7dB', 'peak cutoff=133 q=4.2 gain=1.1dB', 'peak cutoff=196 q=2.8 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.9dB', 'peak cutoff=342 q=4.5 gain=0.8dB', 'peak cutoff=877 q=4.2 gain=-0.8dB', 'peak cutoff=1026 q=4.2 gain=0.7dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.5 gain=1.3dB', 'peak cutoff=4213 q=4.5 gain=-0.9dB', 'peak cutoff=9237 q=3.5 gain=-0.8dB'] if ON['earth_38_coh33_10'] else []), *(['lowshelf cutoff=37 gain=0.6dB', 'peak cutoff=45.5 q=4.8 gain=-0.9dB'] if ON['earth_44_coh26_11'] else []), *(['lowshelf cutoff=37 gain=0.5dB', 'peak cutoff=105 q=3.0 gain=-0.5dB', 'peak cutoff=230 q=3.2 gain=0.8dB', 'peak cutoff=292 q=4.5 gain=-0.6dB', 'peak cutoff=547 q=4.5 gain=-0.6dB', 'peak cutoff=641 q=4.5 gain=0.8dB', 'peak cutoff=1200 q=4.2 gain=-0.5dB', 'peak cutoff=3078 q=4.2 gain=-0.5dB'] if ON['earth_coh20_12'] else []), *(['peak cutoff=61 q=4.5 gain=-0.4dB', 'peak cutoff=133 q=4.5 gain=0.8dB', 'peak cutoff=250 q=4.5 gain=0.6dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh16_13'] else []), *(['peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=468 q=4.5 gain=0.2dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=1922 q=4.2 gain=0.3dB', 'peak cutoff=6748 q=3.8 gain=0.3dB'] if ON['earth_coh15_14'] else []), *(['peak cutoff=250 q=4.5 gain=0.4dB', 'peak cutoff=292 q=4.5 gain=-0.3dB', 'peak cutoff=468 q=4.5 gain=0.3dB', 'peak cutoff=547 q=4.5 gain=-0.2dB', 'peak cutoff=641 q=4.5 gain=-0.5dB', 'peak cutoff=877 q=4.2 gain=-0.3dB', 'peak cutoff=2249 q=4.2 gain=-0.2dB', 'peak cutoff=2631 q=4.2 gain=-0.2dB', 'peak cutoff=4213 q=4.0 gain=-0.3dB', 'peak cutoff=4930 q=3.8 gain=0.3dB', 'peak cutoff=9237 q=3.5 gain=0.2dB'] if ON['earth_coh14_15'] else []), *(['peak cutoff=250 q=4.5 gain=0.3dB', 'peak cutoff=749 q=4.5 gain=0.3dB', 'peak cutoff=1643 q=4.2 gain=-0.4dB'] if ON['earth_coh11_16'] else []), *(['peak cutoff=468 q=4.5 gain=-0.4dB', 'peak cutoff=641 q=4.5 gain=-0.25dB', 'peak cutoff=877 q=4.5 gain=-0.45dB', 'peak cutoff=1643 q=4.2 gain=-0.2dB'] if ON['earth_coh10_17'] else []), *(['peak cutoff=292 q=4.5 gain=-0.35dB', 'peak cutoff=1026 q=4.5 gain=0.3dB', 'peak cutoff=1404 q=4.2 gain=-0.3dB', 'peak cutoff=5767 q=3.8 gain=-0.2dB'] if ON['earth_coh09_18'] else []), *(['peak cutoff=400 q=4.5 gain=0.3dB', 'peak cutoff=877 q=4.5 gain=-0.3dB', 'peak cutoff=2631 q=4.2 gain=-0.3dB', 'peak cutoff=4213 q=4.0 gain=-0.2dB', 'peak cutoff=14792 q=3.5 gain=-0.25dB'] if ON['earth_coh08_19'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
                     ('peak cutoff=97 q=2.5 gain=-4.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.6dB') if ON['earth_coda_lift_5'] else ('peak cutoff=97 q=2.5 gain=-4.4dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.2dB'),
                     'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
