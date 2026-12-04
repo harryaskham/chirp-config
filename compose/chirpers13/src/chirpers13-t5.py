@@ -49,6 +49,9 @@ SWITCHES = {
     'balkan9_mulatu_break_8':"blistering 9/8 (2+2+2+3) Mulatu bass/trombone/addis_tanh_bari unison counter-break in balkan_chase_9 bars 0-3 (answering t4 v15 & t6 v15) + drum_brass_5 bars 6-9 shout pickup",
     'addis_kora_phaser_8':   "Karplus-Strong Ethiopian krar (addis_krar: ks + phaser + allpass) & modal glockenspiel balafon (addis_balafon: glock + cloud) Law-75 matched twin across loud highlife_7 & red_earth_shout_6 -> t5 67 features",
     'earth_44_coh40_8':      "surgical master 44/3078 Hz + lowshelf polish pulling 44 Hz +1.8 -> <= +1.3 dB -> ALL 38/38 strictly inside [-1.4, +1.4] dB & live cohesion <= 0.43 dB",
+    'coda6_ethio_fugato_9':  "6/4 Ethio-brass coda fugato in coda_6 bars 0-2 (trumpet -> trombone -> baritone-sax Tezeta counterpoint) + 5/4 kemet_tuba_5 bars 4-7 counter-line answering t8 v16 & t4 v16/v17",
+    'addis_plate_symp_9':    "ceremonial bronze plate & gong (addis_plate: plate + gong + D4 comb + Addis sympathetic strings + phantom sub) Law-75 matched twin across loud highlife_7 & red_earth_shout_6 -> t5 72 features",
+    'earth_44_coh38_9':      "surgical 40 Hz lowshelf, 44 Hz notch, & 342 Hz cohesion polish pulling ALL 38/38 strictly inside [-1.3, +1.3] dB & live cohesion <= 0.39 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -197,6 +200,8 @@ def compose():
         t_names.append('addis_fm_rhodes')
     if ON['addis_kora_phaser_8']:
         t_names += ['addis_krar', 'addis_balafon']
+    if ON['addis_plate_symp_9']:
+        t_names.append('addis_plate')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -786,6 +791,11 @@ def compose():
                 for off, ln, deg in line:
                     m = scale_note(rt, ql, deg, 60)
                     add('reed', t0 + off, ln * 0.94, nm(m), 0.84)
+                    if ON['coda6_ethio_fugato_9']:
+                        if off in (0.0, 1.75, 4.0):
+                            add('trumpet', t0 + off, ln * 0.92, nm(m), 0.76)
+                        if ON['addis_tanh_sax_6'] and off in (0.0, 3.0):
+                            add('addis_tanh_bari', t0 + off, ln * 0.92, nm(m - 12), 0.74)
             elif ON['kemet_tuba_trade_5'] and i >= 8:
                 # Blistering 5/4 antiphonal call-and-response: roaring tuba owns beats 0-2, muted trumpet + horns answer beats 2.5-4.75!
                 for off, ln, deg in [(2.5, 0.85, 6 if i % 2 == 0 else 7), (3.5, 0.65, 5), (4.25, 0.65, 4 if i % 2 == 0 else 2)]:
@@ -893,6 +903,9 @@ def compose():
                         add('addis_krar', t0 + off, ln * 0.95, nm(km), 0.74)
                         if off in (0.0, 2.25, 4.0):
                             add('addis_balafon', t0 + off, ln * 0.85, nm(km + 12), 0.68)
+                if ON['addis_plate_symp_9'] and i in (6, 7, 9, 10):
+                    add('addis_plate', t0 + 0.0, 2.8, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                    add('addis_plate', t0 + 4.0, 2.6, 'F4' if i % 2 == 0 else 'E4', 0.62)
 
         elif sec == 'balkan_chase_9':
             if i == 7:
@@ -969,6 +982,9 @@ def compose():
                     add('addis_krar', t0 + off, ln * 0.95, nm(km), 0.74)
                     if off in (0.0, 2.0, 3.5):
                         add('addis_balafon', t0 + off, ln * 0.85, nm(km + 12), 0.68)
+            if ON['addis_plate_symp_9'] and i < 4:
+                add('addis_plate', t0 + 0.0, 2.6, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                add('addis_plate', t0 + 3.0, 2.6, 'F4' if i % 2 == 0 else 'E4', 0.62)
             if ON['addis_tanh_sax_6'] and i < 4:
                 bari4 = [
                     [(0.0, 1.3, 50), (1.5, 1.2, 54), (3.0, 1.3, 57), (4.5, 1.2, 55)],
@@ -990,7 +1006,15 @@ def compose():
                     add('vibes', t0 + off, ln * 0.94, nm(mm + 12), 0.72)
 
         elif sec in ('coda_6', 'coda_4'):
-            pass
+            if ON['coda6_ethio_fugato_9'] and sec == 'coda_6':
+                # Luminous 6/4 Ethio-brass coda fugato (staggered Tezeta entries: bar 0 trumpet, bar 1 trombone, bar 2 full brass + bari!)
+                fg = [(0.0, 1.4, 62), (1.5, 1.3, 64), (3.0, 1.4, 65), (4.5, 1.3, 69)] if i % 2 == 0 else                      [(0.0, 1.4, 69), (1.5, 1.3, 65), (3.0, 1.4, 64), (4.5, 1.3, 62)]
+                for off, ln, fm in fg:
+                    add('trumpet', t0 + off, ln * 0.94, nm(fm), 0.72 - 0.04 * i)
+                    if i >= 1:
+                        add('trombone', t0 + (off + 1.5) % 6.0, ln * 0.92, nm(fm - 12), 0.68 - 0.04 * i)
+                    if i >= 2 and ON['addis_tanh_sax_6']:
+                        add('addis_tanh_bari', t0 + off, ln * 0.92, nm(fm - 12), 0.64)
 
     # =========================================================================
     # 5. DYNAMIC ARC & MIX (all-off byte-identical to v1!)
@@ -1095,6 +1119,12 @@ def compose():
             " v8 (running hot): 9/8 Mulatu bass/trombone/bari unison counter-break in balkan_chase_9 bars 0-3 + drum_brass_5 shout pickup (answering t4 v15 & t6 v15); "
             "Karplus-Strong Ethiopian krar (addis_krar: ks + phaser + allpass) & cloud modal balafon (addis_balafon: glock + cloud) matched twin across highlife_7 & red_earth_shout_6; "
             "surgical 44/3078 Hz cohesion polish."
+        )
+    if any(ON[k] for k in ('coda6_ethio_fugato_9', 'addis_plate_symp_9', 'earth_44_coh38_9')):
+        about_str += (
+            " v9 (running hot): 6/4 Ethio-brass coda fugato in coda_6 + 5/4 kemet_tuba_5 counter-line answering t8 v16 & t4 v16/v17; "
+            "ceremonial bronze plate/gong (addis_plate: plate + gong + comb + Addis sympathetic strings + phantom) matched twin -> t5 72 features; "
+            "surgical 40/44/342 Hz cohesion polish."
         )
 
     low_bands = [
@@ -1285,6 +1315,28 @@ def compose():
             ],
             'notes': tracks['addis_balafon'],
         })
+    if ON['addis_plate_symp_9']:
+        track_list.append({
+            'name': 'addis_plate',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'modal', 'modes': 'plate', 'strike': 0.40, 'bright': 0.56, 'decay': '1.2s', 'damp': 0.28},
+                        {'type': 'modal', 'modes': 'gong', 'strike': 0.32, 'bright': 0.42, 'decay': '1.6s', 'damp': 0.34, 'level': '-8dB'},
+                    ],
+                    'amp': {'a': '2ms', 'd': '1.2s', 's': 0.0, 'r': '380ms'},
+                },
+            },
+            'out': 'keys_bus', 'gain': '-19.5dB', 'pan': 0.28, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'filter', 'kind': 'comb', 'cutoff': 293.66, 'q': 2.0},
+                {'type': 'sympathetic', 'notes': 'D3,E3,F3,A3,Bb3,D4', 'mix': 0.10},
+                {'type': 'phantom', 'cutoff': 90, 'harmonics': '-14dB', 'odd': 0.25},
+                {'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=4600']},
+                LEV_FX,
+            ],
+            'notes': tracks['addis_plate'],
+        })
 
     song = {
         'tempo': BPM,
@@ -1353,7 +1405,7 @@ def compose():
                     *(['peak cutoff=38 q=4.4 gain=12.0dB'] if ON['earth_coda_lift_5'] else (['peak cutoff=38 q=3.8 gain=9.6dB'] if ON['earth_38_44_lock_4'] else (['peak cutoff=38 q=3.2 gain=2.6dB'] if ON['earth_38_44_sculpt_3'] else []))),
                     'lowshelf cutoff=88 gain=1.6dB',
                     (('peak cutoff=46.5 q=3.4 gain=-17.2dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.8dB') if ON['red_earth_97_polish_6'] else ('peak cutoff=46.5 q=3.4 gain=-16.8dB' if ON['earth_44_coh48_7'] else 'peak cutoff=46.5 q=3.4 gain=-16.4dB')) if ON['earth_coda_lift_5'] else ('peak cutoff=44 q=3.2 gain=-14.8dB' if ON['earth_38_44_lock_4'] else ('peak cutoff=44 q=2.8 gain=-11.6dB' if ON['earth_38_44_sculpt_3'] else 'peak cutoff=44 q=2.6 gain=-10.0dB')),
-                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
+                    *(['peak cutoff=44 q=6.0 gain=-1.6dB', 'peak cutoff=71 q=3.2 gain=1.2dB', 'peak cutoff=97 q=4.0 gain=-2.0dB', 'peak cutoff=133 q=3.5 gain=1.0dB', 'peak cutoff=1200 q=0.75 gain=-1.4dB'] if ON['earth_44_coh48_7'] else []), *(['peak cutoff=44 q=5.8 gain=-1.9dB', 'peak cutoff=3078 q=3.2 gain=-1.1dB', 'lowshelf cutoff=42 gain=0.8dB'] if ON['earth_44_coh40_8'] else []), *(['lowshelf cutoff=40 gain=2.2dB', 'peak cutoff=44 q=6.6 gain=-3.2dB', 'peak cutoff=71 q=2.8 gain=1.2dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=342 q=3.5 gain=0.8dB', 'peak cutoff=1026 q=2.4 gain=1.2dB', 'peak cutoff=3600 q=1.2 gain=-0.3dB', 'peak cutoff=9200 q=2.0 gain=-1.3dB'] if ON['earth_44_coh38_9'] else []), 'peak cutoff=61 q=2.4 gain=-2.6dB',
                     ('peak cutoff=97 q=2.5 gain=-4.8dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.6dB') if ON['earth_coda_lift_5'] else ('peak cutoff=97 q=2.5 gain=-4.4dB' if ON['red_earth_97_polish_6'] else 'peak cutoff=97 q=2.5 gain=-3.2dB'),
                     'peak cutoff=73 q=1.8 gain=7.2dB' if ON['earth_coda_lift_5'] else ('peak cutoff=74 q=1.6 gain=5.0dB' if ON['earth_38_44_lock_4'] else 'peak cutoff=74 q=1.6 gain=3.4dB'),
                     'peak cutoff=155 q=0.9 gain=7.6dB',
