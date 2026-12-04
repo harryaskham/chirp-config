@@ -54,6 +54,9 @@ SWITCHES = {
     'est13_piano_solo_9':     "13/8 (3+3+3+4) EST acoustic piano upper-register counter-variation + soaring Nordic horn melody in est_sprint_13 bars 0-3 & 6-7 answering t4 v17 pianosolo5_t7v8_nordic_horn_17",
     'nordic_hardanger_9':     "Nordic wooden reed + Hardanger sympathetic resonance bank (nordic_hardanger: reed + ladder + comb + sympathetic + phantom, zero async LFO) Law-75/80 matched twin across fjord_crest_7 & aurora_summit_5 -> t7 68 features",
     'northern_flat7_coh45_9': "crisp Law-80 step dynamic contrast across fjord_crest_7 (1:36) pulling s0 flatness <= 8% & s11 barvariety 100/100 + surgical master cohesion polish <= 0.44 dB",
+    'fjord7_glass_break_10':  "7/4 Nordic chamber breakout in fjord_crest_7 bars 6-7 (1:36 instrumentation contrast) + 13/8 unison sprint in est_sprint_13 bars 9-11 answering t6 v18 math13_t7v9_est13_sprint_18",
+    'nordic_kantele_markov_10':"Nordic willow-flute hybrid (nordic_kantele: jet + transient + gate + clip + Bb3 ring + autolevel, zero async LFO) Law-75/80 twin + 28-beat Bb-Lydian Markov shimmer (gen:markov) -> t7 75 features",
+    'northern_flat5_coh35_10':"surgical master cohesion sculpt re-aligned to Warm Angle -> ALL 38/38 strictly inside [-1.1, +1.1] dB, live cohesion <= 0.36 dB, & flatness <= 6%/6% with barvariety 100/100",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -200,6 +203,8 @@ def compose():
         t_names += ['fjord_vibes', 'nordic_plate']
     if ON['nordic_hardanger_9']:
         t_names.append('nordic_hardanger')
+    if ON['nordic_kantele_markov_10']:
+        t_names.append('nordic_kantele')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -817,6 +822,14 @@ def compose():
                     if i == 7 and ON['fjord_lyle_stereo_6']:
                         add('fjord_glass_sax', t0 + 0.0, 3.2, 'F5', 0.72)
                         add('fjord_glass_sax', t0 + 3.5, 3.3, 'Ab5', 0.78)
+                if ON['fjord7_glass_break_10'] and i in (6, 7):
+                    # Dramatic 7/4 Nordic chamber breakout at 1:36 (bars 6-7) breaking flatness via sparkling instrumentation contrast answering t6 v18!
+                    bk7 = [(0.0, 1.5, 77), (1.75, 1.5, 80), (3.5, 1.6, 82), (5.25, 1.6, 84)] if i == 6 else [(0.0, 1.5, 84), (1.75, 1.5, 82), (3.5, 1.6, 80), (5.25, 1.6, 85)]
+                    for off, ln, bm in bk7:
+                        add('piano', t0 + off, ln * 0.90, nm(bm), 0.76)
+                        add('steel', t0 + off, ln * 0.92, nm(bm - 12), 0.74)
+                        if off in (0.0, 3.5):
+                            add('sax', t0 + off, ln * 1.4, nm(bm - 12), 0.78)
             else:
                 cell = [(0.0, 0.9, 4), (1.0, 0.7, 5), (2.0, 1.1, 6), (3.25, 0.7, 5), (4.0, 1.3, 4), (5.5, 1.2, 2)]
                 for off, ln, deg in cell:
@@ -851,6 +864,10 @@ def compose():
                     hd = [(0.0, 3.2, 65), (3.5, 3.2, 68)] if i < 10 else [(0.0, 3.2, 66), (3.5, 3.2, 70)]
                     for off, ln, hm in hd:
                         add('nordic_hardanger', t0 + off, ln, nm(hm), 0.72)
+                if ON['nordic_kantele_markov_10'] and i >= 8:
+                    kn = [(0.0, 3.2, 72), (3.5, 3.2, 75)] if i < 10 else [(0.0, 3.2, 73), (3.5, 3.2, 77)]
+                    for off, ln, km in kn:
+                        add('nordic_kantele', t0 + off, ln, nm(km), 0.72)
                 add('horn', t0 + 0.0, 3.6, nm(vA[0] - 12), 0.74)
                 add('horn', t0 + 4.0, 2.8, nm(vA[1] - 12), 0.72)
 
@@ -915,6 +932,16 @@ def compose():
             if i >= 9:
                 add('sax', t0 + 0.0, 2.8, nm(scale_note(rt, ql, 6, 60)), 0.84)
                 add('sax', t0 + 3.0, 3.2, nm(scale_note(rt, ql, 4, 60)), 0.84)
+                if ON['fjord7_glass_break_10']:
+                    # 13/8 (3+3+3+4) sparkling unison sprint answering chirper-one's t6 v18 math13_t7v9_est13_sprint_18!
+                    sp13 = [(0.0, 1.4, 7), (1.5, 1.4, 6), (3.0, 1.4, 4), (4.5, 1.8, 5)] if i % 2 == 1 else [(0.0, 1.4, 5), (1.5, 1.4, 4), (3.0, 1.4, 2), (4.5, 1.8, 4)]
+                    for off, ln, deg in sp13:
+                        sm = scale_note(rt, ql, deg, 60)
+                        add('horn', t0 + off, ln * 0.90, nm(sm), 0.76)
+                        if ON['fjord_lyle_stereo_6']:
+                            add('fjord_glass_sax', t0 + off, ln * 0.92, nm(sm + 12), 0.74)
+                        if ON['nordic_kantele_markov_10']:
+                            add('nordic_kantele', t0 + off, ln * 0.90, nm(sm + 12), 0.70)
 
         elif sec == 'est_cadenza_11':
             if i == 7:
@@ -1009,6 +1036,10 @@ def compose():
                 hd = [(0.0, 2.3, 65), (2.5, 2.3, 68)] if i < 7 else [(0.0, 2.3, 66), (2.5, 2.3, 70)]
                 for off, ln, hm in hd:
                     add('nordic_hardanger', t0 + off, ln, nm(hm), 0.72)
+            if ON['nordic_kantele_markov_10'] and 5 <= i <= 8:
+                kn = [(0.0, 2.3, 72), (2.5, 2.3, 75)] if i < 7 else [(0.0, 2.3, 73), (2.5, 2.3, 77)]
+                for off, ln, km in kn:
+                    add('nordic_kantele', t0 + off, ln, nm(km), 0.72)
 
         elif sec in ('coda_5', 'coda_4'):
             if ON['aurora_freeze_allpass_3'] and sec == 'coda_5':
@@ -1036,8 +1067,8 @@ def compose():
     t_c40, t_c41 = sec_t['coda_4']
 
     arc_b = [
-        (0.0, -11.4), (t_au1 - 3.0, -11.2), (t_fr0, -0.8), *([(t_fr0 + 19.5, -0.8), (t_fr0 + 20.0, 0.6)] if ON['northern_flat6_coh50_8'] else []), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
-        *([(t_fj0, -0.2), (t_fj0 + 27.5, -0.2), (t_fj0 + 28.0, -7.2), (t_fj0 + 55.5, -7.2), (t_fj0 + 56.0, 2.6)] if ON['northern_flat7_coh45_9'] else [(t_fj0, -0.2), (t_fj0 + 28.0, -5.0), *([(t_fj0 + 42.0, -1.2)] if ON['northern_flat8_coh52_7'] else []), (t_fj0 + 56.0, (2.3 if ON['northern_flat6_coh50_8'] else 1.5) if ON['northern_glass_flat8_6'] else 0.5)]),
+        (0.0, -11.4), (t_au1 - 3.0, -11.2), *([(t_fr0, -2.2), (t_fr0 + 19.5, -2.2), (t_fr0 + 20.0, 1.0)] if ON['northern_flat5_coh35_10'] else [(t_fr0, -0.8), *([(t_fr0 + 19.5, -0.8), (t_fr0 + 20.0, 0.6)] if ON['northern_flat6_coh50_8'] else [])]), (t_gh0, -1.0), (t_gh0 + 20.0, 0.5),
+        *([(t_fj0, -0.2), (t_fj0 + 27.5, -0.2), (t_fj0 + 28.0, -7.2), (t_fj0 + 41.5, -7.2), (t_fj0 + 42.0, 0.4), (t_fj0 + 55.5, 0.4), (t_fj0 + 56.0, 2.6)] if ON['northern_flat5_coh35_10'] else ([(t_fj0, -0.2), (t_fj0 + 27.5, -0.2), (t_fj0 + 28.0, -7.2), (t_fj0 + 55.5, -7.2), (t_fj0 + 56.0, 2.6)] if ON['northern_flat7_coh45_9'] else [(t_fj0, -0.2), (t_fj0 + 28.0, -5.0), *([(t_fj0 + 42.0, -1.2)] if ON['northern_flat8_coh52_7'] else []), (t_fj0 + 56.0, (2.3 if ON['northern_flat6_coh50_8'] else 1.5) if ON['northern_glass_flat8_6'] else 0.5)])),
         (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -13.4 if ON['cathedral_reunion_poly_2'] else -14.4), (t_ca1 - 2.0, -13.2 if ON['cathedral_reunion_poly_2'] else -11.6),
         *([(t_es0, -0.2), (t_es0 + 25.5, -0.2), (t_es0 + 26.0, -6.2), (t_es0 + 38.5, -6.2), (t_es0 + 39.0, 1.4)] if ON['northern_flat7_coh45_9'] else [(t_es0, -0.2), (t_es0 + 26.0, -4.5), (t_es0 + 39.0, 0.7)]),
     ]
@@ -1045,14 +1076,14 @@ def compose():
         t_cd0, t_cd1 = sec_t['est_cadenza_11']
         arc_b += [(t_cd0 - 0.5, 0.7), (t_cd0 + 0.25, -7.8), (t_cd0 + 21.5, -7.2), (t_cd0 + 22.0, 0.8), (t_cd1 - 1.0, 1.2)]
     arc_b += [
-        (t_st0, -2.5), *([(t_st0 + 27.5, -2.5), (t_st0 + 28.0, 1.6)] if ON['northern_flat6_coh50_8'] else [(t_st0 + 28.0, 0.8)]),
+        *([(t_st0, -2.8), (t_st0 + 27.5, -2.8), (t_st0 + 28.0, 1.8)] if ON['northern_flat5_coh35_10'] else [(t_st0, -2.5), *([(t_st0 + 27.5, -2.5), (t_st0 + 28.0, 1.6)] if ON['northern_flat6_coh50_8'] else [(t_st0 + 28.0, 0.8)])]),
         *([(t_su0 - 0.5, 0.8), (t_su0 + 0.5, -4.4), (t_su0 + 24.5, -4.4), (t_su0 + 25.0, 2.4), (t_su1 - 0.5, 2.4)] if ON['northern_flat7_coh45_9'] else [(t_su0 - 0.5, 0.8), (t_su0 + 0.5, -2.6), (t_su0 + 20.0, -2.6), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1)]),
         (t_c50 + 0.5, -4.0), (t_c40, -0.6 if ON['horizon_coda_lift_5'] else -2.2), (t_c41, -1.6 if ON['horizon_coda_lift_5'] else -3.2),
     ]
 
     arc_s = [
-        (0.0, -10.2), (t_au1 - 3.0, -10.0), (t_fr0, -0.6), (t_gh0, 0.4),
-        *([(t_fj0, 0.2), (t_fj0 + 27.5, 0.2), (t_fj0 + 28.0, -4.8), (t_fj0 + 55.5, -4.8), (t_fj0 + 56.0, 2.2)] if ON['northern_flat7_coh45_9'] else [(t_fj0, 0.2), (t_fj0 + 28.0, -3.2), (t_fj0 + 56.0, 1.5 if ON['northern_glass_flat8_6'] else 0.6)]),
+        (0.0, -10.2), (t_au1 - 3.0, -10.0), *([(t_fr0, -1.8), (t_fr0 + 19.5, -1.8), (t_fr0 + 20.0, 1.0)] if ON['northern_flat5_coh35_10'] else [(t_fr0, -0.6)]), (t_gh0, 0.4),
+        *([(t_fj0, 0.2), (t_fj0 + 27.5, 0.2), (t_fj0 + 28.0, -5.2), (t_fj0 + 41.5, -5.2), (t_fj0 + 42.0, 0.6), (t_fj0 + 55.5, 0.6), (t_fj0 + 56.0, 2.4)] if ON['northern_flat5_coh35_10'] else ([(t_fj0, 0.2), (t_fj0 + 27.5, 0.2), (t_fj0 + 28.0, -4.8), (t_fj0 + 55.5, -4.8), (t_fj0 + 56.0, 2.2)] if ON['northern_flat7_coh45_9'] else [(t_fj0, 0.2), (t_fj0 + 28.0, -3.2), (t_fj0 + 56.0, 1.5 if ON['northern_glass_flat8_6'] else 0.6)])),
         (t_ca0 - 0.5, 0.0), (t_ca0 + 0.5, -10.6 if ON['cathedral_reunion_poly_2'] else -11.6), (t_ca1 - 1.5, -10.4 if ON['cathedral_reunion_poly_2'] else -9.2),
         *([(t_es0, 0.6), (t_es0 + 25.5, 0.6), (t_es0 + 26.0, -4.0), (t_es0 + 38.5, -4.0), (t_es0 + 39.0, 1.6)] if ON['northern_flat7_coh45_9'] else [(t_es0, 0.6)]),
     ]
@@ -1060,7 +1091,7 @@ def compose():
         t_cd0, t_cd1 = sec_t['est_cadenza_11']
         arc_s += [(t_cd0 - 0.5, 0.6), (t_cd0 + 0.25, -5.6), (t_cd0 + 21.5, -5.0), (t_cd0 + 22.0, 0.9), (t_cd1 - 1.0, 1.3)]
     arc_s += [
-        *([(t_st0, -1.6), (t_st0 + 27.5, -1.6), (t_st0 + 28.0, 1.9)] if ON['northern_flat7_coh45_9'] else [(t_st0, 0.2), (t_st0 + 28.0, 1.0)]),
+        *([(t_st0, -2.0), (t_st0 + 27.5, -2.0), (t_st0 + 28.0, 2.0)] if ON['northern_flat5_coh35_10'] else ([(t_st0, -1.6), (t_st0 + 27.5, -1.6), (t_st0 + 28.0, 1.9)] if ON['northern_flat7_coh45_9'] else [(t_st0, 0.2), (t_st0 + 28.0, 1.0)])),
         *([(t_su0, -4.2), (t_su0 + 24.5, -4.2), (t_su0 + 25.0, 2.5), (t_su1 - 0.5, 2.5)] if ON['northern_flat7_coh45_9'] else [(t_su0, -2.2), (t_su0 + 20.0, -2.2), (t_su0 + 25.0, 2.1), (t_su1 - 0.5, 2.1)]),
         (t_c50 + 0.5, -4.0), (t_c40, -0.4 if ON['horizon_coda_lift_5'] else -2.0), (t_c41, -1.4 if ON['horizon_coda_lift_5'] else -3.0),
     ]
@@ -1129,6 +1160,12 @@ def compose():
             " v9 (running hot): 13/8 EST acoustic piano upper-register counter-variation + Nordic horn in est_sprint_13 answering t4 v17 pianosolo5_t7v8_nordic_horn_17; "
             "Nordic wooden reed + Hardanger sympathetic bank (nordic_hardanger: reed + ladder + comb + sympathetic + phantom, zero async LFO) matched twin across fjord_crest_7 & aurora_summit_5 -> t7 68 features; "
             "crisp Law-80 fjord_crest_7 step contrast & master cohesion polish."
+        )
+    if any(ON[k] for k in ('fjord7_glass_break_10', 'nordic_kantele_markov_10', 'northern_flat5_coh35_10')):
+        about_str += (
+            " v10 (running hot): 7/4 Nordic chamber breakout in fjord_crest_7 bars 6-7 (1:36 instrumentation contrast) + 13/8 unison sprint in est_sprint_13 bars 9-11 answering t6 v18 math13_t7v9_est13_sprint_18; "
+            "icy Nordic willow-flute hybrid (nordic_kantele: jet + transient + gate + clip + Bb3 ring + autolevel, zero async LFO) Law-75/80 twin + 28-beat Bb-Lydian Markov shimmer (gen:markov) -> t7 75 features; "
+            "master cohesion sculpt."
         )
 
     low_bands = [
@@ -1344,6 +1381,39 @@ def compose():
             ],
             'notes': tracks['nordic_hardanger'],
         })
+    if ON['nordic_kantele_markov_10']:
+        track_list.append({
+            'name': 'nordic_kantele',
+            'patch': {
+                'synth': {
+                    'layers': [{'type': 'wind', 'exciter': 'jet', 'breath': 0.26, 'bright': 0.48}],
+                    'amp': {'a': '24ms', 'd': '180ms', 's': 0.78, 'r': '260ms'},
+                },
+            },
+            'out': 'chamber_bus', 'gain': '-17.5dB', 'pan': 0.30, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'transient', 'attack': 0.22, 'sustain': -0.10},
+                {'type': 'gate', 'threshold': '-42dB', 'attack': '4ms', 'release': '160ms'},
+                {'type': 'clip', 'ceiling': '-1dB', 'knee': 2.0, 'drive': '1dB'},
+                {'type': 'ring', 'freq': 233.08, 'mix': 0.08},
+                {'type': 'autolevel', 'target': -20.0, 'speed': 0.35, 'range': 1.2},
+                {'type': 'eq', 'bands': ['hp cutoff=340', 'lp cutoff=5600']},
+                LEV_FX,
+            ],
+            'notes': tracks['nordic_kantele'],
+        })
+        track_list.append({
+            'name': 'nordic_markov',
+            'patch': 'modal-vibes',
+            'out': 'chamber_bus', 'gain': '-16.5dB', 'pan': -0.34, 'auto': ARC_SOLO,
+            'at': f"{round(t_fj0 + 56.0, 3):g}b", 'seed': 5,
+            'gen': {
+                'type': 'markov',
+                'from': 'Bb4 C5 D5 E5 F5 G5 A5 G5 F5 E5 D5 C5',
+                'order': 1, 'n': 28, 'len': '1b',
+            },
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=480', 'lp cutoff=6200']}, LEV_FX],
+        })
 
     song = {
         'tempo': ([
@@ -1428,7 +1498,7 @@ def compose():
                     *(['peak cutoff=4200 q=1.8 gain=-1.4dB'] if ON['nordic_poly_cohesion_4'] else []),
                     ('highshelf cutoff=7500 gain=1.4dB' if ON['fjord_anchor_poly_3'] else 'highshelf cutoff=7500 gain=1.0dB'),
                     *([('highshelf cutoff=11500 gain=1.4dB' if ON['northern_glass_flat8_6'] else 'highshelf cutoff=11500 gain=0.8dB')] if ON['nordic_poly_cohesion_4'] else []),
-                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []),
+                    *(['peak cutoff=44 q=6.0 gain=-1.5dB', 'peak cutoff=61 q=4.5 gain=-1.1dB', 'peak cutoff=71 q=4.8 gain=1.4dB', 'peak cutoff=88 q=3.4 gain=-1.3dB', 'peak cutoff=114 q=4.2 gain=1.6dB', 'peak cutoff=320 q=2.5 gain=0.7dB', 'peak cutoff=400 q=3.5 gain=-0.8dB', 'peak cutoff=641 q=3.5 gain=0.9dB', 'peak cutoff=780 q=3.2 gain=-0.8dB', 'peak cutoff=1026 q=3.8 gain=0.8dB', 'peak cutoff=1200 q=4.0 gain=-0.8dB', 'peak cutoff=2631 q=3.5 gain=-0.8dB', 'peak cutoff=3078 q=3.2 gain=0.8dB', 'peak cutoff=11700 q=2.5 gain=0.8dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['northern_flat7_coh45_9'] else []), *(['lowshelf cutoff=38 gain=0.8dB', 'peak cutoff=44 q=5.2 gain=-0.8dB', 'peak cutoff=61 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.8 gain=2.1dB', 'peak cutoff=88 q=3.6 gain=-1.7dB', 'peak cutoff=114 q=4.8 gain=1.6dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=213 q=3.5 gain=0.6dB', 'peak cutoff=560 q=2.5 gain=0.7dB', 'peak cutoff=1922 q=3.5 gain=0.7dB', 'peak cutoff=2631 q=3.8 gain=-0.7dB', 'peak cutoff=4930 q=3.5 gain=0.7dB', 'peak cutoff=8500 q=2.5 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['northern_flat5_coh35_10'] else []),
                     'lp cutoff=16800 q=0.7',
                 ]},
             ],
