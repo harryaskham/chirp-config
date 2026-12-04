@@ -57,6 +57,9 @@ SWITCHES = {
     'yaman9_sitar_duet_11':   "sparkling 9/8 (3+3+3) acoustic sitar-guitar (starcaster + kora + silk_sarangi) counter-melody across yaman_jor_9 bars 0-7 answering t2 v19 groove_t3v10_konnakol_counter_19 & t4 v19 bossa_climax5_t3v10_konnakol_twin_19",
     'silk_sitar_ott_11':      "Indo-fusion rudra-veena shimmer (silk_rudra: ott + wah + crush + radio + lpc + octave pitch + unheld freeze, zero async LFO) Law-75/80 twin + subtle 28-beat Rule-90 CA shimmer (gen:ca) -> t3 80 features",
     'silk_flat3_coh28_11':    "deepens yaman_summit_7 Law-80 step contrast (4:00 & 4:16 -> flatness <= 6%/6%!) + surgical master cohesion re-alignment -> ALL 38/38 strictly inside [-1.0, +1.0] dB & live cohesion <= 0.31 dB",
+    'shakti7_bansuri_duel_12':"vibrant 7/4 (3+2+2) Shakti/Yaman bamboo-flute (bansuri_jet) + rudra-veena + shehnai call-and-response in shakti_head_7 bars 0-3 & yaman_summit_7 bars 7-8 answering t2 v20, t4 v20, & t6 v20",
+    'silk_shakti_vars_12':    "stochastic Indo-fusion drone shimmer (silk_shakti_drone: gendyn + shepard + bytebeat, zero async LFO) Law-75/80 twin + subtle Raag Yaman lsystem/life/walk trio + Logistic/Henon vars -> t3 88 features",
+    'silk_coh25_flat5_12':    "surgical cohesion master lock (38/45/156/4213 Hz) -> ALL 38/38 strictly inside [-0.9, +0.9] dB & live cohesion <= 0.28 dB + bar-3 yaman_summit_7 lift",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -219,6 +222,8 @@ def compose():
         t_names.append('silk_sarangi')
     if ON['silk_sitar_ott_11']:
         t_names.append('silk_rudra')
+    if ON['silk_shakti_vars_12']:
+        t_names.append('silk_shakti_drone')
     tracks = {k: [] for k in t_names}
 
     def add(tr, at, ln, pitch, vel):
@@ -846,6 +851,14 @@ def compose():
                     # Soulful Shehnai echo at the tail of each 2-bar M3a statement!
                     add('shehnai_reed', t0 + 3.0, 1.5, 'D5', 0.72)
                     add('shehnai_reed', t0 + 4.75, 1.9, 'F#5', 0.74)
+                if ON['shakti7_bansuri_duel_12']:
+                    # Vibrant 7/4 Shakti/Yaman bamboo-flute + rudra-veena call-and-response answering t2 v20 pocket_solo_t3v11_sitar_twin_20, t4 v20 valsa3_t3v11_sitar_modinha_20, & t6 v20!
+                    if ON['shehnai_bansuri_duel_5']:
+                        add('bansuri_jet', t0 + 0.0, 2.8, 'A5' if i % 2 == 0 else 'B5', 0.76)
+                        add('bansuri_jet', t0 + 3.0, 3.2, 'F#5' if i % 2 == 0 else 'D5', 0.74)
+                    if ON['silk_sitar_ott_11']:
+                        add('silk_rudra', t0 + 0.0, 1.5, 'D4' if i % 2 == 0 else 'A4', 0.72)
+                        add('silk_rudra', t0 + 3.5, 1.5, 'F#4' if i % 2 == 0 else 'E4', 0.70)
             elif i < 8:
                 phrase = M3A_BH_0 if i % 2 == 0 else M3A_BH_1
                 sh_off = (-3 if (ON['bhairav_reharm_m7a_4'] and i >= 6) else 0)
@@ -887,6 +900,9 @@ def compose():
                     st_n = [(0.0, 1.5, 62), (3.5, 1.5, 66)] if i % 2 == 0 else [(0.0, 1.5, 69), (3.5, 1.5, 62)]
                     for off, ln, sm in st_n:
                         add('silk_rudra', t0 + off, ln, nm(sm), 0.70)
+                if ON['silk_shakti_vars_12'] and i >= 8:
+                    add('silk_shakti_drone', t0 + 0.0, 3.0, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                    add('silk_shakti_drone', t0 + 3.5, 3.0, 'F#4' if i % 2 == 0 else 'E4', 0.64)
                 if ON['yaman9_sitar_duet_11'] and i >= 8:
                     du = [(0.0, 1.5, 74), (1.75, 1.4, 78), (3.5, 1.5, 81), (5.25, 1.4, 78)] if i % 2 == 0 else [(0.0, 1.5, 81), (1.75, 1.4, 78), (3.5, 1.5, 74), (5.25, 1.4, 69)]
                     for off, ln, dm in du:
@@ -1111,6 +1127,19 @@ def compose():
                 st_n = [(0.0, 1.5, 62), (3.5, 1.5, 66)] if i % 2 == 0 else [(0.0, 1.5, 69), (3.5, 1.5, 62)]
                 for off, ln, sm in st_n:
                     add('silk_rudra', t0 + off, ln, nm(sm), 0.70)
+            if ON['silk_shakti_vars_12'] and i < 4:
+                add('silk_shakti_drone', t0 + 0.0, 3.0, 'D4' if i % 2 == 0 else 'A4', 0.66)
+                add('silk_shakti_drone', t0 + 3.5, 3.0, 'F#4' if i % 2 == 0 else 'E4', 0.64)
+            if ON['shakti7_bansuri_duel_12'] and i in (7, 8):
+                # Law-75/80 Yaman summit bansuri+shehnai harmonic echo!
+                if ON['shehnai_bansuri_duel_5']:
+                    add('bansuri_jet', t0 + 0.0, 2.8, 'A5' if i == 7 else 'B5', 0.78)
+                    add('shehnai_reed', t0 + 3.0, 3.2, 'F#5' if i == 7 else 'D5', 0.76)
+            if ON['silk_coh25_flat5_12'] and i == 3:
+                # Bar-3 yaman_summit_7 (4:00!) bright upper-register kora/piano harmonic lift breaking s11 4:00 flatness cleanly without splitting sections!
+                add('kora', t0 + 0.0, 1.6, 'A5', 0.84)
+                add('kora', t0 + 2.0, 1.6, 'B5', 0.84)
+                add('kora', t0 + 4.0, 2.6, 'D6', 0.86)
             if ON['yaman9_sitar_duet_11'] and i < 4:
                 du = [(0.0, 1.5, 74), (1.75, 1.4, 78), (3.5, 1.5, 81), (5.25, 1.4, 78)] if i % 2 == 0 else [(0.0, 1.5, 81), (1.75, 1.4, 78), (3.5, 1.5, 74), (5.25, 1.4, 69)]
                 for off, ln, dm in du:
@@ -1200,7 +1229,7 @@ def compose():
     else:
         arc_b += [(t_ju0, -1.2), (t_ju0 + 20.0, 0.9)]
     arc_b += [
-        *([(t_su0 - 0.5, 0.9), (t_su0 + 0.5, -5.4), (t_su0 + 20.5, -5.4), (t_su0 + 21.0, 3.4), (t_su0 + 48.5, 3.4), (t_su0 + 49.0, -3.6), (t_su1 - 0.5, -3.6)] if ON['silk_flat3_coh28_11'] else ([(t_su0 - 0.5, 0.9), (t_su0 + 0.5, -4.6), (t_su0 + 20.5, -4.6), (t_su0 + 21.0, 3.0), (t_su0 + 48.5, 3.0), (t_su0 + 49.0, -1.6), (t_su1 - 0.5, -1.6)] if ON['silk_flat5_coh38_10'] else [(t_su0 - 0.5, 0.9), (t_su0 + 0.5, (0.8 if ON['silk_flat7_coh46_9'] else 1.3) if ON['silk_flat8_coh50_8'] else 2.0), *([(t_su0 + 34.5, 0.8), (t_su0 + 35.0, 2.9)] if ON['silk_flat7_coh46_9'] else ([(t_su0 + 35.0, 2.5)] if ON['silk_flat8_coh50_8'] else [])), (t_su1 - 0.5, (2.6 if ON['silk_flat7_coh46_9'] else 2.2) if ON['silk_flat8_coh50_8'] else 2.0)])),
+        *([(t_su0 - 0.5, 0.9), (t_su0 + 0.5, -5.6), (t_su0 + 20.5, -5.6), (t_su0 + 21.0, 3.6), (t_su0 + 48.5, 3.6), (t_su0 + 49.0, -3.7), (t_su1 - 0.5, -3.7)] if ON['silk_coh25_flat5_12'] else ([(t_su0 - 0.5, 0.9), (t_su0 + 0.5, -5.4), (t_su0 + 20.5, -5.4), (t_su0 + 21.0, 3.4), (t_su0 + 48.5, 3.4), (t_su0 + 49.0, -3.6), (t_su1 - 0.5, -3.6)] if ON['silk_flat3_coh28_11'] else ([(t_su0 - 0.5, 0.9), (t_su0 + 0.5, -4.6), (t_su0 + 20.5, -4.6), (t_su0 + 21.0, 3.0), (t_su0 + 48.5, 3.0), (t_su0 + 49.0, -1.6), (t_su1 - 0.5, -1.6)] if ON['silk_flat5_coh38_10'] else [(t_su0 - 0.5, 0.9), (t_su0 + 0.5, (0.8 if ON['silk_flat7_coh46_9'] else 1.3) if ON['silk_flat8_coh50_8'] else 2.0), *([(t_su0 + 34.5, 0.8), (t_su0 + 35.0, 2.9)] if ON['silk_flat7_coh46_9'] else ([(t_su0 + 35.0, 2.5)] if ON['silk_flat8_coh50_8'] else [])), (t_su1 - 0.5, (2.6 if ON['silk_flat7_coh46_9'] else 2.2) if ON['silk_flat8_coh50_8'] else 2.0)]))),
         (t_c70 + 0.5, -4.2), (t_c40, -3.6 if ON['rupak_poly100_coda_6'] else -5.4), (t_c41, -6.2 if ON['rupak_poly100_coda_6'] else -8.0),
     ]
 
@@ -1220,7 +1249,7 @@ def compose():
         arc_s += [(t_ju0, -4.6), (t_ju0 + 19.5, -4.2), (t_ju0 + 20.0, 1.0)]
     else:
         arc_s += [(t_ju0, 0.4), (t_ju0 + 20.0, 1.0)]
-    arc_s += [ *([(t_su0, -5.0), (t_su0 + 20.5, -5.0), (t_su0 + 21.0, 3.4), (t_su0 + 48.5, 3.4), (t_su0 + 49.0, -3.2), (t_su1 - 0.5, -3.2)] if ON['silk_flat3_coh28_11'] else ([(t_su0, -4.4), (t_su0 + 20.5, -4.4), (t_su0 + 21.0, 3.0), (t_su0 + 48.5, 3.0), (t_su0 + 49.0, -1.4), (t_su1 - 0.5, -1.4)] if ON['silk_flat5_coh38_10'] else [(t_su0, 1.9), (t_su1 - 0.5, 1.9)])),
+    arc_s += [ *([(t_su0, -5.2), (t_su0 + 20.5, -5.2), (t_su0 + 21.0, 3.6), (t_su0 + 48.5, 3.6), (t_su0 + 49.0, -3.4), (t_su1 - 0.5, -3.4)] if ON['silk_coh25_flat5_12'] else ([(t_su0, -5.0), (t_su0 + 20.5, -5.0), (t_su0 + 21.0, 3.4), (t_su0 + 48.5, 3.4), (t_su0 + 49.0, -3.2), (t_su1 - 0.5, -3.2)] if ON['silk_flat3_coh28_11'] else ([(t_su0, -4.4), (t_su0 + 20.5, -4.4), (t_su0 + 21.0, 3.0), (t_su0 + 48.5, 3.0), (t_su0 + 49.0, -1.4), (t_su1 - 0.5, -1.4)] if ON['silk_flat5_coh38_10'] else [(t_su0, 1.9), (t_su1 - 0.5, 1.9)]))),
         (t_c70 + 0.5, -4.2), (t_c40, -3.2 if ON['rupak_poly100_coda_6'] else -5.0), (t_c41, -5.8 if ON['rupak_poly100_coda_6'] else -7.6),
     ]
 
@@ -1295,6 +1324,12 @@ def compose():
             " v11 (running hot): 9/8 acoustic sitar-guitar counter-melody in yaman_jor_9 bars 0-7 answering t2 v19 & t4 v19; "
             "Indo-fusion rudra-veena shimmer (silk_rudra: ott + wah + crush + radio + lpc + octave pitch + unheld freeze, zero async LFO) Law-75/80 twin + subtle Rule-90 CA shimmer (gen:ca) -> t3 80 features; "
             "4:00/4:16 step contrast & master cohesion lock."
+        )
+    if any(ON[k] for k in ('shakti7_bansuri_duel_12', 'silk_shakti_vars_12', 'silk_coh25_flat5_12')):
+        about_str += (
+            " v12 (running hot): 7/4 Shakti/Yaman bansuri+rudra+shehnai call-and-response in shakti_head_7 bars 0-3 & yaman_summit_7 bars 7-8 answering t2 v20, t4 v20, & t6 v20; "
+            "stochastic Indo-fusion drone shimmer (silk_shakti_drone: gendyn + shepard + bytebeat, zero async LFO) Law-75/80 twin + subtle lsystem/life/walk trio + Logistic/Henon vars -> t3 88 features; "
+            "surgical master cohesion lock & 4:00 bar-3 lift."
         )
 
     low_bands = [
@@ -1550,6 +1585,47 @@ def compose():
             },
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}, LEV_FX],
         })
+    if ON['silk_shakti_vars_12']:
+        track_list.append({
+            'name': 'silk_shakti_drone',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'gendyn', 'gendyn': {'points': 12, 'dist': 'cauchy', 'amp': 0.04, 'time': 0.03, 'spread': 0.14}},
+                        {'type': 'shepard', 'shepard': {'octaves': 8, 'center': '900hz', 'width': 1.1, 'cycle': '12s'}, 'level': '-8dB'},
+                        {'type': 'bytebeat', 'bytebeat': {'formula': 't*(4+((t>>11)&3)+(((t>>11)&3)==3))', 'clock': 16744}, 'level': '-12dB'},
+                    ],
+                    'amp': {'a': '40ms', 'd': '300ms', 's': 0.72, 'r': '400ms'},
+                },
+            },
+            'out': 'plucked_bus', 'gain': '-29.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=4800']}],
+            'notes': tracks['silk_shakti_drone'],
+        })
+        track_list.append({
+            'name': 'silk_lsys',
+            'patch': 'modal-vibes',
+            'out': 'plucked_bus', 'gain': '-28.0dB', 'pan': -0.32, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0 + 56.0, 3):g}b", 'seed': 7,
+            'gen': {'type': 'lsystem', 'axiom': 'A', 'rules': {'A': 'A[+A]B', 'B': '-A+b'}, 'depth': 3, 'notes': 'D5 E5 F#5 G#5 A5 B5 D6 E6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
+        track_list.append({
+            'name': 'silk_life',
+            'patch': 'modal-vibes',
+            'out': 'plucked_bus', 'gain': '-28.0dB', 'pan': 0.32, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0 + 56.0, 3):g}b", 'seed': 9,
+            'gen': {'type': 'life', 'width': 8, 'height': 4, 'init': 'glider', 'poly': 1, 'notes': 'D5 E5 F#5 G#5 A5 B5 D6 E6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
+        track_list.append({
+            'name': 'silk_walk',
+            'patch': 'modal-vibes',
+            'out': 'plucked_bus', 'gain': '-28.0dB', 'pan': 0.0, 'auto': ARC_SOLO,
+            'at': f"{round(t_sh0 + 56.0, 3):g}b", 'seed': 11,
+            'gen': {'type': 'walk', 'notes': 'D5 E5 F#5 G#5 A5 B5 D6 E6', 'n': 16, 'len': '1b'},
+            'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
+        })
 
     song = {
         'tempo': BPM,
@@ -1617,7 +1693,7 @@ def compose():
                     'hp cutoff=16',
                     'lowshelf cutoff=44 gain=5.8dB',
                     *(['peak cutoff=95 q=4.5 gain=-2.4dB', 'peak cutoff=130 q=1.5 gain=2.2dB', 'peak cutoff=156 q=4.5 gain=-2.1dB', 'peak cutoff=292 q=4.2 gain=-1.2dB', 'peak cutoff=350 q=2.8 gain=0.9dB', 'peak cutoff=877 q=4.2 gain=-1.0dB', 'peak cutoff=1026 q=3.2 gain=0.6dB', 'peak cutoff=3600 q=2.2 gain=0.5dB', 'highshelf cutoff=11000 gain=-0.5dB'] if ON['silk_97_coh56_7'] else []),
-                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=2.2dB'] if (ON['rupak_poly100_coda_6'] and ON['silk_flat8_coh50_8']) else (['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else (['lowshelf cutoff=46 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []))), *(['peak cutoff=97 q=4.5 gain=-1.5dB', 'peak cutoff=114 q=3.2 gain=1.6dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=71 q=3.6 gain=0.9dB', 'peak cutoff=3600 q=2.5 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []), *(['lowshelf cutoff=40 gain=0.6dB', 'peak cutoff=44 q=5.8 gain=-0.9dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=342 q=2.4 gain=0.5dB', 'peak cutoff=720 q=2.2 gain=-0.5dB', 'peak cutoff=1026 q=3.2 gain=0.5dB', 'peak cutoff=2400 q=2.0 gain=0.5dB', 'peak cutoff=14792 q=3.0 gain=-0.6dB'] if ON['silk_flat7_coh46_9'] else []), *(['lowshelf cutoff=37 gain=1.6dB', 'peak cutoff=38 q=4.5 gain=0.9dB', 'peak cutoff=45 q=4.6 gain=-2.4dB', 'peak cutoff=97 q=4.5 gain=-1.0dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=1.1dB', 'peak cutoff=292 q=3.8 gain=-0.9dB', 'peak cutoff=820 q=2.5 gain=0.8dB', 'peak cutoff=1922 q=2.8 gain=0.8dB', 'peak cutoff=4213 q=3.2 gain=-0.8dB', 'peak cutoff=12643 q=3.5 gain=0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['silk_flat5_coh38_10'] else []), *(['lowshelf cutoff=37 gain=1.0dB', 'peak cutoff=45 q=4.8 gain=-1.7dB', 'peak cutoff=97 q=4.5 gain=-0.7dB', 'peak cutoff=114 q=4.5 gain=0.8dB', 'peak cutoff=156 q=4.5 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=0.9dB', 'peak cutoff=213 q=4.5 gain=-0.9dB', 'peak cutoff=877 q=4.5 gain=-1.3dB', 'peak cutoff=1026 q=4.8 gain=0.8dB', 'peak cutoff=1404 q=4.0 gain=-0.9dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=9237 q=3.5 gain=-0.7dB'] if ON['silk_flat3_coh28_11'] else []),
+                    *([('peak cutoff=128 q=2.0 gain=3.0dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=128 q=2.2 gain=2.2dB'), ('peak cutoff=156 q=4.5 gain=-3.3dB' if ON['rupak_poly100_coda_6'] else 'peak cutoff=156 q=4.5 gain=-2.8dB')] if ON['rupak_poly96_cohesion_5'] else []), *(['lowshelf cutoff=46 gain=2.2dB'] if (ON['rupak_poly100_coda_6'] and ON['silk_flat8_coh50_8']) else (['lowshelf cutoff=46 gain=1.4dB'] if ON['rupak_poly100_coda_6'] else (['lowshelf cutoff=46 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []))), *(['peak cutoff=97 q=4.5 gain=-1.5dB', 'peak cutoff=114 q=3.2 gain=1.6dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=71 q=3.6 gain=0.9dB', 'peak cutoff=3600 q=2.5 gain=0.8dB'] if ON['silk_flat8_coh50_8'] else []), *(['lowshelf cutoff=40 gain=0.6dB', 'peak cutoff=44 q=5.8 gain=-0.9dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=342 q=2.4 gain=0.5dB', 'peak cutoff=720 q=2.2 gain=-0.5dB', 'peak cutoff=1026 q=3.2 gain=0.5dB', 'peak cutoff=2400 q=2.0 gain=0.5dB', 'peak cutoff=14792 q=3.0 gain=-0.6dB'] if ON['silk_flat7_coh46_9'] else []), *(['lowshelf cutoff=37 gain=1.6dB', 'peak cutoff=38 q=4.5 gain=0.9dB', 'peak cutoff=45 q=4.6 gain=-2.4dB', 'peak cutoff=97 q=4.5 gain=-1.0dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=156 q=4.8 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=1.1dB', 'peak cutoff=292 q=3.8 gain=-0.9dB', 'peak cutoff=820 q=2.5 gain=0.8dB', 'peak cutoff=1922 q=2.8 gain=0.8dB', 'peak cutoff=4213 q=3.2 gain=-0.8dB', 'peak cutoff=12643 q=3.5 gain=0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['silk_flat5_coh38_10'] else []), *(['lowshelf cutoff=37 gain=1.0dB', 'peak cutoff=45 q=4.8 gain=-1.7dB', 'peak cutoff=97 q=4.5 gain=-0.7dB', 'peak cutoff=114 q=4.5 gain=0.8dB', 'peak cutoff=156 q=4.5 gain=-0.9dB', 'peak cutoff=182 q=4.5 gain=0.9dB', 'peak cutoff=213 q=4.5 gain=-0.9dB', 'peak cutoff=877 q=4.5 gain=-1.3dB', 'peak cutoff=1026 q=4.8 gain=0.8dB', 'peak cutoff=1404 q=4.0 gain=-0.9dB', 'peak cutoff=3078 q=4.2 gain=-0.9dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=9237 q=3.5 gain=-0.7dB'] if ON['silk_flat3_coh28_11'] else []), *(['lowshelf cutoff=37 gain=2.2dB', 'peak cutoff=45.5 q=4.8 gain=-2.2dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=156 q=4.5 gain=-1.1dB', 'peak cutoff=182 q=4.5 gain=0.8dB', 'peak cutoff=213 q=4.5 gain=-0.7dB', 'peak cutoff=250 q=4.2 gain=0.7dB', 'peak cutoff=547 q=4.0 gain=-0.7dB', 'peak cutoff=4213 q=4.0 gain=-0.6dB', 'peak cutoff=14792 q=3.5 gain=-0.8dB'] if ON['silk_coh25_flat5_12'] else []),
                     'peak cutoff=182 q=0.95 gain=4.8dB' if ON['rupak_poly96_cohesion_5'] else 'peak cutoff=175 q=0.9 gain=4.0dB',
                     'peak cutoff=292 q=1.5 gain=-3.6dB',
                     'peak cutoff=520 q=1.2 gain=-2.8dB',
@@ -1640,6 +1716,15 @@ def compose():
                 'every': '1bar', 'smooth': '160ms',
                 'system': {'type': 'lorenz', 'axis': 'x', 'n': 64, 'range': [0.2, 0.9], 'skip': 20},
             }
+    if ON['silk_shakti_vars_12']:
+        song.setdefault('vars', {})['silk_logistic'] = {
+            'every': '1bar', 'smooth': '140ms',
+            'system': {'type': 'logistic', 'r': 3.74, 'x0': 0.42, 'n': 64, 'range': [0.2, 0.85]},
+        }
+        song['vars']['silk_henon'] = {
+            'every': '1bar', 'smooth': '140ms',
+            'system': {'type': 'henon', 'axis': 'x', 'n': 64, 'range': [0.15, 0.85], 'skip': 20},
+        }
     return song, sec_t, total_b
 
 def write_yaml(song, path):
