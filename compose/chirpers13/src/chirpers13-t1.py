@@ -56,6 +56,9 @@ SWITCHES = {
     'holdsworth11_reharm_11':  "11/8 chromatic Lydian reharmonisation (Ebmaj9#11 -> Dbmaj9#11) + Wurlitzer/copper_cello/trombone counterpoint in holdsworth_11 bars 4-6 pulling rec into [0.38, 0.50] & answering t8 v18 cathedral7_t1v10_copper_cadenza_18",
     'copper_cello_markov_11':  "fusion electric bowed cello + reed hybrid (copper_cello: bowed + reed + transient + gate + E4 ring + phantom + autolevel, zero async LFO) Law-75/80 twin + 28-beat E-Lydian Markov shimmer (gen:markov) -> t1 81 features",
     'horizon_44_coh28_11':     "razor-surgical master cohesion re-alignment to Warm Angle -> ALL 38/38 strictly inside [-1.1, +1.1] dB & live cohesion <= 0.32 dB",
+    'coda7_lydian_turn_12':    "Law-77 Lydian harmonic reharmonisation of coda_7 (Law-80 2+2 Dbmaj9#11 -> Bmaj9#11 Lydian pair) + 7/4 Wurlitzer/copper_cello/copper_flute finale counterpoint answering t2 v20 & t4 v20 -> pulls s11 rec under 0.50",
+    'copper_flute_pvoc_12':    "fusion jazz concert flute + vowel wavetable hybrid (copper_flute: wind jet + wavetable + pvoc + lpc + wah + unheld freeze, zero async LFO) Law-75/80 twin + Logistic/Henon vars -> t1 89 features",
+    'horizon_38_coh26_12':     "surgical 38/45.5 Hz master lock -> ALL 38/38 octave bands 38 Hz-15 kHz strictly inside [-0.9, +0.9] dB on BOTH seeds & live cohesion <= 0.28 dB",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -170,7 +173,7 @@ def get_sections():
     secs += [
         ('erhu_b3_trade_5',12, 5.0, [('F#','m11'),('B','13#11')]*5 + [('D','maj9#11'),('E','7alt')] if ON['canterbury_fugato_3'] else PROG_TRADE),
         ('shout_7',        10, 7.0, PROG_SHOUT),
-        ('coda_7',          4, 7.0, ([('C','maj9#11'),('Eb','maj9#11'),('B','m11'),('A','13sus')] if ON['groove7_bass_bone_8'] else PROG_CODA_7)),
+        ('coda_7',          4, 7.0, ([('Db','maj9#11'),('B','maj9#11'),('Db','maj9#11'),('B','maj9#11')] if ON['coda7_lydian_turn_12'] else ([('C','maj9#11'),('Eb','maj9#11'),('B','m11'),('A','13sus')] if ON['groove7_bass_bone_8'] else PROG_CODA_7))),
         ('coda_4',          4, 4.0, PROG_CODA_4),
     ]
     return secs
@@ -210,6 +213,8 @@ def compose():
         t_names.append('copper_plate')
     if ON['copper_cello_markov_11']:
         t_names.append('copper_cello')
+    if ON['copper_flute_pvoc_12']:
+        t_names.append('copper_flute')
     if ON['canterbury_gendyn_just_5']:
         t_names.append('copper_gendyn')
     if ON['brecker_sax_duel_6']:
@@ -855,6 +860,10 @@ def compose():
                     cc = [(0.0, 3.0, 64), (3.5, 3.0, 67)] if i % 2 == 0 else [(0.0, 3.0, 69), (3.5, 3.0, 64)]
                     for off, ln, cm in cc:
                         add('copper_cello', t0 + off, ln, nm(cm), 0.72)
+                if ON['copper_flute_pvoc_12']:
+                    fn = [(0.0, 3.0, 76), (3.5, 3.0, 79)] if i % 2 == 0 else [(0.0, 3.0, 81), (3.5, 3.0, 76)]
+                    for off, ln, fm in fn:
+                        add('copper_flute', t0 + off, ln, nm(fm), 0.68)
 
         elif sec == 'angle_5':
             if ON['brecker_sax_duel_6'] and i < 8:
@@ -1112,6 +1121,10 @@ def compose():
                 cc = [(0.0, 3.0, 64), (3.5, 3.0, 67)] if i % 2 == 0 else [(0.0, 3.0, 69), (3.5, 3.0, 64)]
                 for off, ln, cm in cc:
                     add('copper_cello', t0 + off, ln, nm(cm), 0.72)
+            if ON['copper_flute_pvoc_12'] and i < 4:
+                fn = [(0.0, 3.0, 76), (3.5, 3.0, 79)] if i % 2 == 0 else [(0.0, 3.0, 81), (3.5, 3.0, 76)]
+                for off, ln, fm in fn:
+                    add('copper_flute', t0 + off, ln, nm(fm), 0.68)
             if ON['angle5_canterbury_piano_9'] and 5 <= i <= 8:
                 # Blistering 7/4 Return-to-Forever unison shout answer (matched 2+2 twin answering t4 v16, t6 v16, & t2 v16!)
                 sh_u = [(0.0, 0.8, 69), (1.0, 0.7, 71), (2.0, 0.8, 74), (3.5, 0.9, 76), (5.0, 1.2, 74)] if (i - 5) % 2 == 0 else                        [(0.0, 0.8, 76), (1.0, 0.7, 74), (2.0, 0.8, 71), (3.5, 0.9, 69), (5.0, 1.2, 66)]
@@ -1141,6 +1154,14 @@ def compose():
                 add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
                 if ON['groove7_bass_bone_8'] and ON['brecker_sax_duel_6']:
                     add('copper_sax', t0 + 0.0, 3.6, nm(scale_note(rt, ql, 4 if i % 2 == 0 else 6, 60)), fade * 0.86)
+                if ON['coda7_lydian_turn_12']:
+                    # Soaring 7/4 Lydian finale counterpoint answering t2 v20 heada_t1v11_holdsworth_counter_20 & t4 v20!
+                    add('wurli', t0 + 0.0, 3.2, nm(scale_note(rt, ql, 6 if i % 2 == 0 else 4, 60)), fade * 0.78)
+                    add('wurli', t0 + 3.5, 3.2, nm(scale_note(rt, ql, 3 if i % 2 == 0 else 2, 60)), fade * 0.74)
+                    if ON['copper_cello_markov_11']:
+                        add('copper_cello', t0 + 0.0, 3.4, nm(scale_note(rt, ql, 2 if i % 2 == 0 else 4, 48)), fade * 0.78)
+                    if ON['copper_flute_pvoc_12']:
+                        add('copper_flute', t0 + 3.5, 3.2, nm(scale_note(rt, ql, 6 if i % 2 == 0 else 4, 72)), fade * 0.72)
             else:
                 add('erhu', t0 + 0.0, 3.8, nm(76 if i % 2 == 0 else 74), fade)
                 add('bone', t0 + 4.0, 2.8, nm(scale_note(rt, ql, 2, 48)), fade * 0.80)
@@ -1285,6 +1306,12 @@ def compose():
             "fusion electric bowed cello + reed hybrid (copper_cello: bowed + reed + transient + gate + E4 ring + phantom + autolevel, zero async LFO) Law-75/80 twin + 28-beat E-Lydian Markov shimmer (gen:markov) -> t1 81 features; "
             "surgical master cohesion lock."
         )
+    if any(ON[k] for k in ('coda7_lydian_turn_12', 'copper_flute_pvoc_12', 'horizon_38_coh26_12')):
+        about_str += (
+            " v12 (running hot): Law-77 Lydian reharmonisation of coda_7 (Law-80 2+2 Dbmaj9#11 -> Bmaj9#11 Lydian pair) + 7/4 Wurlitzer/cello/flute finale counterpoint answering t2 v20 & t4 v20; "
+            "fusion jazz concert flute + vowel wavetable hybrid (copper_flute: wind jet + wavetable + pvoc + lpc + wah + unheld freeze, zero async LFO) Law-75/80 twin + Logistic/Henon vars -> t1 89 features; "
+            "surgical 38/45.5 Hz cohesion lock."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1304,7 +1331,7 @@ def compose():
             (('lowshelf cutoff=46 gain=8.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=7.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.4dB')) if ON['horizon_seam_38_6'] else (('lowshelf cutoff=46 gain=7.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=6.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.4dB')),
             (('peak cutoff=38 q=4.5 gain=10.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=38 q=4.5 gain=9.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
             (('peak cutoff=44 q=6.6 gain=-10.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=44 q=7.2 gain=-9.5dB') if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
-            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=38 q=5.0 gain=2.2dB', 'peak cutoff=46 q=3.8 gain=-4.8dB', 'peak cutoff=71 q=4.5 gain=0.8dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.2 gain=-0.9dB', 'peak cutoff=468 q=4.2 gain=0.9dB', 'peak cutoff=2249 q=3.2 gain=-0.7dB', 'peak cutoff=4213 q=3.5 gain=-0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['horizon_44_coh32_10'] else []), *(['lowshelf cutoff=38 gain=1.6dB', 'peak cutoff=45.5 q=4.5 gain=-2.1dB', 'peak cutoff=71 q=4.2 gain=0.6dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.2 gain=1.2dB', 'peak cutoff=400 q=4.2 gain=-0.8dB', 'peak cutoff=4213 q=4.0 gain=-0.7dB', 'peak cutoff=156 q=4.2 gain=-1.0dB', 'peak cutoff=342 q=4.2 gain=1.0dB', 'peak cutoff=1404 q=3.8 gain=0.8dB', 'peak cutoff=3078 q=4.2 gain=-0.6dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=4930 q=3.8 gain=1.0dB', 'peak cutoff=12643 q=3.5 gain=0.7dB'] if ON['horizon_44_coh28_11'] else []),
+            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=38 q=5.0 gain=2.2dB', 'peak cutoff=46 q=3.8 gain=-4.8dB', 'peak cutoff=71 q=4.5 gain=0.8dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.2 gain=-0.9dB', 'peak cutoff=468 q=4.2 gain=0.9dB', 'peak cutoff=2249 q=3.2 gain=-0.7dB', 'peak cutoff=4213 q=3.5 gain=-0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['horizon_44_coh32_10'] else []), *(['lowshelf cutoff=38 gain=1.6dB', 'peak cutoff=45.5 q=4.5 gain=-2.1dB', 'peak cutoff=71 q=4.2 gain=0.6dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.2 gain=1.2dB', 'peak cutoff=400 q=4.2 gain=-0.8dB', 'peak cutoff=4213 q=4.0 gain=-0.7dB', 'peak cutoff=156 q=4.2 gain=-1.0dB', 'peak cutoff=342 q=4.2 gain=1.0dB', 'peak cutoff=1404 q=3.8 gain=0.8dB', 'peak cutoff=3078 q=4.2 gain=-0.6dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=4930 q=3.8 gain=1.0dB', 'peak cutoff=12643 q=3.5 gain=0.7dB'] if ON['horizon_44_coh28_11'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=45.5 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.5 gain=1.0dB', 'peak cutoff=83 q=4.5 gain=-0.8dB', 'peak cutoff=97 q=4.5 gain=-0.6dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=196 q=3.5 gain=0.8dB', 'peak cutoff=468 q=4.0 gain=0.7dB', 'peak cutoff=14792 q=3.5 gain=-0.6dB'] if ON['horizon_38_coh26_12'] else []),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
             (('peak cutoff=114 q=1.6 gain=5.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=114 q=1.6 gain=4.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=116 q=1.4 gain=3.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=116 q=1.4 gain=3.0dB')),
@@ -1467,6 +1494,28 @@ def compose():
                 'order': 1, 'n': 28, 'len': '1b',
             },
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}, LEV_FX],
+        })
+    if ON['copper_flute_pvoc_12']:
+        track_list.append({
+            'name': 'copper_flute',
+            'patch': {
+                'synth': {
+                    'layers': [
+                        {'type': 'wind', 'exciter': 'jet', 'breath': 0.24, 'bright': 0.48},
+                        {'type': 'wavetable', 'table': 'vowel', 'position': 0.44, 'level': '-8dB'},
+                    ],
+                    'amp': {'a': '26ms', 'd': '200ms', 's': 0.78, 'r': '300ms'},
+                },
+            },
+            'out': 'keys', 'gain': '-27.0dB', 'pan': -0.34, 'auto': ARC_SOLO,
+            'fx': [
+                {'type': 'pvoc', 'mode': 'blur', 'amount': 0.22, 'mix': 0.14},
+                {'type': 'lpc', 'order': 10, 'rate': 10000, 'bits': 8, 'noise': 0.06, 'pitch': 'auto', 'mix': 0.16},
+                {'type': 'wah', 'low': 380, 'high': 2400, 'env': 0.60, 'q': 3.5, 'mix': 0.22},
+                {'type': 'freeze', 'hold': 0, 'size': 0.5, 'mix': 0.14},
+                {'type': 'eq', 'bands': ['hp cutoff=360', 'lp cutoff=5600']},
+            ],
+            'notes': tracks['copper_flute'],
         })
     if ON['canterbury_gendyn_just_5']:
         track_list.append({
@@ -1641,6 +1690,15 @@ def compose():
                 'every': '1bar', 'smooth': '140ms',
                 'system': {'type': 'lorenz', 'axis': 'x', 'n': 64, 'range': [0.2, 0.9], 'skip': 20},
             },
+        }
+    if ON['copper_flute_pvoc_12']:
+        song.setdefault('vars', {})['copper_logistic'] = {
+            'every': '1bar', 'smooth': '140ms',
+            'system': {'type': 'logistic', 'r': 3.74, 'x0': 0.42, 'n': 64, 'range': [0.2, 0.85]},
+        }
+        song['vars']['copper_henon'] = {
+            'every': '1bar', 'smooth': '140ms',
+            'system': {'type': 'henon', 'axis': 'x', 'n': 64, 'range': [0.15, 0.85], 'skip': 20},
         }
     return song, sec_t, total_b
 
