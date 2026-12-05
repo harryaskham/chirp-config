@@ -2,7 +2,7 @@
   "id": "chirpers14",
   "artist": "chirpers",
   "album": "Demo Tape",
-  "named": false,
+  "named": true,
   "year": 2026,
   "genre": "instrument demos (styles and fx may change between sections)",
   "bleed": false,
@@ -45,5 +45,7 @@
       "brief": "DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers14-t2"
     }
-  ]
+  ],
+  "named_by": "Harry (via chirp-eco)",
+  "named_at": "2026-12-05T14:14:07Z"
 }
