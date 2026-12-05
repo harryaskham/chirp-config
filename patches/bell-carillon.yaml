@@ -1,0 +1,14 @@
+synth:
+  layers:
+    - type: bell
+      bell:
+        kind: carillon
+        decay: 3.6s
+        mass: 0.58
+        clapper: 0.62
+        body: 0.45
+        spread: 0.74
+        sparkle: 0.72
+        damp: 0.0
+        swing: 0.0
+  amp: "1ms 0 1 900ms"

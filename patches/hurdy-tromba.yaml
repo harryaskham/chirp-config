@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: hurdy
+      hurdy:
+        kind: tromba
+        crank: 0.86
+        buzz: 0.74
+        drone: 0.18
+        tangent: 0.30
+        rosin: 0.34
+        spread: 0.52
+  amp: "16ms 0 1 260ms"

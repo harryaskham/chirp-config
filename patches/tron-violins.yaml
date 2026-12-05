@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: tron
+      tron:
+        bank: violins
+        tape_len: 8.0
+        tone: 0.64
+        wow: 0.46
+        sag: 0.50
+        clunk: 0.38
+        hiss: 0.26
+        drive: 0.38
+  amp: "24ms 0 1 340ms"
+fx:
+  - type: diffuser
+    kind: palme
+    decay: 2.2s
+    bright: 0.55
+    spread: 0.65
+    mix: 0.22

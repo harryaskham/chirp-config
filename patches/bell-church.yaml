@@ -1,0 +1,14 @@
+synth:
+  layers:
+    - type: bell
+      bell:
+        kind: church
+        decay: 4.8s
+        mass: 0.86
+        clapper: 0.65
+        body: 0.55
+        spread: 0.76
+        sparkle: 0.68
+        damp: 0.0
+        swing: 0.88
+  amp: "1ms 0 1 1200ms"

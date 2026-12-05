@@ -1,0 +1,21 @@
+synth:
+  layers:
+    - type: wheel
+      wheel:
+        kind: b3
+        registration: "888888888"
+        upper: 0.62
+        swell: 0.85
+        drive: 0.52
+        perc: second
+        perc_decay: 0.22
+        perc_level: 0.62
+        click: 0.50
+        leakage: 0.26
+        scanner: c3
+  amp: "2ms 0 1 35ms"
+fx:
+  - type: rotary
+    speed: 6.4
+    depth: 0.72
+    mix: 0.78

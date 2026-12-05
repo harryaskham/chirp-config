@@ -1,0 +1,14 @@
+synth:
+  layers:
+    - type: bell
+      bell:
+        kind: polyphon
+        decay: 2.6s
+        mass: 0.36
+        clapper: 0.58
+        body: 0.48
+        spread: 0.80
+        sparkle: 0.78
+        damp: 0.0
+        swing: 0.0
+  amp: "1ms 0 1 700ms"

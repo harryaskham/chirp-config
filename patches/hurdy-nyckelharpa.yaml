@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: hurdy
+      hurdy:
+        kind: nyckelharpa
+        crank: 0.80
+        buzz: 0.0
+        drone: 0.24
+        tangent: 0.42
+        rosin: 0.26
+        spread: 0.68
+        sympathetic: 0.82
+  amp: "22ms 0 1 380ms"

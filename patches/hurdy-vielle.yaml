@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: hurdy
+      hurdy:
+        kind: hurdy
+        crank: 0.82
+        buzz: 0.22
+        drone: 0.58
+        drone_pitch: "D3"
+        tangent: 0.48
+        rosin: 0.30
+        spread: 0.58
+  amp: "18ms 0 1 240ms"
+fx:
+  - type: diffuser
+    kind: gourd
+    decay: 0.9s
+    bright: 0.54
+    spread: 0.45
+    mix: 0.18

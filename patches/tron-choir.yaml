@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: tron
+      tron:
+        bank: choir
+        tape_len: 8.0
+        tone: 0.62
+        wow: 0.44
+        sag: 0.48
+        clunk: 0.36
+        hiss: 0.28
+        drive: 0.36
+  amp: "30ms 0 1 420ms"

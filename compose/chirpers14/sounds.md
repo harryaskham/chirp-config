@@ -70,3 +70,20 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/timpani-dresden.yaml` | `type: timpani` | `dresden` | 32-inch copper Dresden concert kettle drum supporting live post-strike foot-pedal glissando | `chirpers14-t1` v3 |
 | `patches/timpani-surdo.yaml` | `type: timpani` | `surdo` | Rio carnival deep bass surdo with warm calfskin boom | `chirpers14-t1` v3 |
 | `patches/timpani-roto.yaml` | `type: timpani` | `roto` | Pitched Remo rototom percussion with crisp shell projection | `chirpers14-t1` v3 |
+
+## Tonewheel organs, keyed/cranked strings, Mellotron tape & cast-bronze bells (`wheel`, `hurdy`, `tron`, `bell`, pin `388d563b`)
+
+| patch | engine | kind / bank | character | first heard in |
+|---|---|---|---|---|
+| `patches/wheel-b3-jimmy.yaml` | `type: wheel` + `rotary` | `b3` (`888000000`) | Hammond B-3 jazz combo registration with 3rd harmonic percussion, 9-busbar key click, C3 scanner, and slow Leslie | `chirpers14-t2` v2 |
+| `patches/wheel-b3-gospel.yaml` | `type: wheel` + `rotary` | `b3` (`888888888`) | Full-drawbar screaming gospel B-3 with 12AX7 tube drive, 2nd percussion, and fast Leslie horn | `chirpers14-t2` v2 |
+| `patches/wheel-vox-continental.yaml` | `type: wheel` + `diffuser` | `vox` + `spring` | 1962 Vox Continental transistor combo organ projected through a spring diffuser | `chirpers14-t2` v2 |
+| `patches/hurdy-vielle.yaml` | `type: hurdy` + `diffuser` | `hurdy` + `gourd` | French *vielle à roue* with `D3` Bourdon drone, boxwood tangent clack, and live `chien` dog-bridge buzz | `chirpers14-t2` v2 |
+| `patches/hurdy-nyckelharpa.yaml` | `type: hurdy` | `nyckelharpa` | Swedish keyed fiddle with 12 resonant sympathetic under-strings and bright spruce body | `chirpers14-t2` v2 |
+| `patches/hurdy-tromba.yaml` | `type: hurdy` | `tromba` | Medieval *tromba marina* bowed marine trumpet with fluttering shoe-bridge buzzing harmonics | `chirpers14-t2` v2 |
+| `patches/tron-flute.yaml` | `type: tron` + `diffuser` | `flute` + `spring` | 1965 Mellotron M400 tape-strip flute with pinch-roller sag, wow/flutter, keybed clunk, and finite `8 s` strip | `chirpers14-t2` v2 |
+| `patches/tron-violins.yaml` | `type: tron` + `diffuser` | `violins` + `palme` | Mellotron M400 3-violin tape chamber strings singing through Diffuseur Palme | `chirpers14-t2` v2 |
+| `patches/tron-choir.yaml` | `type: tron` | `choir` | Mellotron M400 8-voice tape choir with warm oxide hysteresis and capstan drift | `chirpers14-t2` v2 |
+| `patches/bell-carillon.yaml` | `type: bell` | `carillon` | 1664 Flemish cast-bronze tower carillon with minor-third Tierce shimmer and forged-iron soundbow clapper | `chirpers14-t2` v2 |
+| `patches/bell-church.yaml` | `type: bell` | `church` | Heavy English change-ringing Bourdon swing bell with cyclical pendulum Doppler and belfry louver sweep | `chirpers14-t2` v2 |
+| `patches/bell-polyphon.yaml` | `type: bell` | `polyphon` | 1895 Leipzig 19-inch punched-steel-disc parlor music box with duplex twin steel combs (`+/-1.8 c`) | `chirpers14-t2` v2 |

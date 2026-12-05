@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: tron
+      tron:
+        bank: flute
+        tape_len: 8.0
+        tone: 0.68
+        wow: 0.42
+        sag: 0.52
+        clunk: 0.44
+        hiss: 0.24
+        drive: 0.34
+  amp: "12ms 0 1 260ms"
+fx:
+  - type: diffuser
+    kind: spring
+    decay: 1.8s
+    bright: 0.52
+    spread: 0.60
+    mix: 0.22

@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: wheel
+      wheel:
+        kind: vox
+        registration: "848464420"
+        upper: 0.60
+        swell: 0.82
+        drive: 0.36
+        click: 0.35
+        leakage: 0.12
+        scanner: v2
+  amp: "2ms 0 1 20ms"
+fx:
+  - type: diffuser
+    kind: spring
+    decay: 1.4s
+    bright: 0.62
+    spread: 0.55
+    mix: 0.24
