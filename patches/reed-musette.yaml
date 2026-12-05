@@ -1,0 +1,19 @@
+about: "Parisian triple-reed musette accordion (type: reed, chamber: accordion, wet 3-reed musette chorus, crisp button click)."
+synth:
+  layers:
+    - type: reed
+      reed:
+        chamber: accordion
+        ranks: triple
+        detune: 11.5
+        bellows:
+          value: 0.74
+          mod:
+            - {src: vel, amount: 0.20}
+        air: 0.22
+        valve: 0.44
+        sag: 0.24
+  amp: {a: 12ms, d: 90ms, s: 0.92, r: 110ms}
+fx:
+  - "reverb kind=room decay=1.0s mix=0.13 predelay=7ms"
+gain: -7dB

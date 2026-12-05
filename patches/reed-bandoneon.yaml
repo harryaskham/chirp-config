@@ -1,0 +1,19 @@
+about: "1930s Buenos Aires zinc-plate tango bandoneon (type: reed, chamber: bandoneon, octave coupler, crisp valve click and expressive bellows)."
+synth:
+  layers:
+    - type: reed
+      reed:
+        chamber: bandoneon
+        ranks: octave
+        detune: 2.8
+        bellows:
+          value: 0.70
+          mod:
+            - {src: vel, amount: 0.26}
+        air: 0.24
+        valve: 0.58
+        sag: 0.32
+  amp: {a: 10ms, d: 80ms, s: 0.90, r: 95ms}
+fx:
+  - "reverb kind=room decay=0.9s mix=0.12 predelay=6ms"
+gain: -6dB

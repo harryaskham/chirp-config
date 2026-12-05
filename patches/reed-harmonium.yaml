@@ -1,0 +1,19 @@
+about: "Hand-pumped Indian teakwood harmonium (type: reed, chamber: harmonium, double chorused reeds, live bellows expression)."
+synth:
+  layers:
+    - type: reed
+      reed:
+        chamber: harmonium
+        ranks: double
+        detune: 4.2
+        bellows:
+          value: 0.72
+          mod:
+            - {src: vel, amount: 0.22}
+        air: 0.30
+        valve: 0.34
+        sag: 0.38
+  amp: {a: 22ms, d: 120ms, s: 0.92, r: 160ms}
+fx:
+  - "reverb kind=room decay=1.1s mix=0.14 predelay=8ms"
+gain: -6dB

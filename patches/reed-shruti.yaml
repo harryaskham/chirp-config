@@ -1,0 +1,16 @@
+about: "Varanasi wooden shruti box drone (type: reed, chamber: shruti, octave bass+mid reeds, deep breathing bellows warmth)."
+synth:
+  layers:
+    - type: reed
+      reed:
+        chamber: shruti
+        ranks: octave
+        detune: 2.2
+        bellows: 0.62
+        air: 0.40
+        valve: 0.12
+        sag: 0.45
+  amp: {a: 140ms, d: 200ms, s: 0.95, r: 380ms}
+fx:
+  - "reverb kind=hall decay=1.6s mix=0.16 predelay=10ms"
+gain: -8dB

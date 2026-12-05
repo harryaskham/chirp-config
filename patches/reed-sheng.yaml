@@ -1,0 +1,19 @@
+about: "Chinese bamboo mouth-organ sheng (type: reed, chamber: sheng, single pure free reed in tuned bamboo pipe, smooth inhale/exhale bloom)."
+synth:
+  layers:
+    - type: reed
+      reed:
+        chamber: sheng
+        ranks: single
+        detune: 0.0
+        bellows:
+          value: 0.68
+          mod:
+            - {src: vel, amount: 0.24}
+        air: 0.36
+        valve: 0.14
+        sag: 0.20
+  amp: {a: 42ms, d: 140ms, s: 0.94, r: 220ms}
+fx:
+  - "reverb kind=hall decay=1.8s mix=0.18 predelay=12ms"
+gain: -6dB
