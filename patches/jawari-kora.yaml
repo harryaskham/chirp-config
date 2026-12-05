@@ -1,0 +1,24 @@
+about: "West African 21-string calabash bridge-harp (type: jawari, body: calabash, gentle nyamoo sizzle, gourd diffuser)."
+synth:
+  layers:
+    - type: jawari
+      decay: 2.3s
+      bright: 0.46
+      jawari:
+        jawari: 0.28
+        bloom: 0.24
+        pluck_pos: 0.34
+        plectrum: 0.34
+        buzz: 0.18
+        body: calabash
+        body_mix: 0.78
+  amp: {a: 2ms, d: 140ms, s: 0.90, r: 190ms}
+fx:
+  - type: diffuser
+    kind: gourd
+    decay: 1.2s
+    bright: 0.62
+    spread: 0.55
+    mix: 0.22
+  - "reverb kind=room decay=1.2s mix=0.14 predelay=8ms"
+gain: -4.5dB

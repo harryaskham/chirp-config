@@ -1,0 +1,14 @@
+about: "Tuned steel handpan (type: chime, kind: handpan, compound 1:2:3 tonefield and bottom Helmholtz Gu cavity thump)."
+synth:
+  layers:
+    - type: chime
+      decay: 2.8s
+      chime:
+        kind: handpan
+        strike: 0.26
+        cavity: 0.70
+        damp: 0.0
+  amp: {a: 2ms, d: 160ms, s: 0.94, r: 320ms}
+fx:
+  - "reverb kind=room decay=1.5s mix=0.18 predelay=10ms"
+gain: -1.5dB

@@ -1,0 +1,15 @@
+about: "Himalayan bronze singing bowl (type: chime, kind: bowl, rim-rubbed sustain and slow 2.8 Hz rim-asymmetry beating doublet)."
+synth:
+  layers:
+    - type: chime
+      decay: 4.8s
+      chime:
+        kind: bowl
+        strike: 0.22
+        ombak: 2.8
+        bow: 0.64
+        cavity: 0.42
+  amp: {a: 50ms, d: 200ms, s: 0.96, r: 650ms}
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.24 predelay=16ms"
+gain: -2.0dB

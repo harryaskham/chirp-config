@@ -1,0 +1,21 @@
+about: "Japanese Honkyoku bamboo shakuhachi (type: aero, kind: shakuhachi, live meri/kari embouchure bend, Kan overblow, muraiki gust)."
+synth:
+  layers:
+    - type: aero
+      aero:
+        kind: shakuhachi
+        breath:
+          value: 0.78
+          mod:
+            - {src: vel, amount: 0.18}
+        meri: 0.0
+        overblow: 0.0
+        muraiki: 0.44
+        chiff: 0.36
+        formant: 0.32
+        throat: 0.32
+        vibrato: 0.24
+  amp: {a: 32ms, d: 120ms, s: 0.92, r: 220ms}
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.22 predelay=14ms"
+gain: -7.5dB

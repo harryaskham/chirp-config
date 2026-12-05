@@ -1,0 +1,21 @@
+about: "Bowed bronze waterphone (type: chime, kind: waterphone, continuous water-meniscus slosh pitch glide through Diffuseur Metallique)."
+synth:
+  layers:
+    - type: chime
+      decay: 3.6s
+      chime:
+        kind: waterphone
+        strike: 0.42
+        bow: 0.78
+        slosh: 0.0
+        cavity: 0.45
+  amp: {a: 40ms, d: 200ms, s: 0.95, r: 480ms}
+fx:
+  - type: diffuser
+    kind: metallique
+    decay: 2.8s
+    bright: 0.66
+    spread: 0.85
+    mix: 0.45
+  - "reverb kind=hall decay=3.0s mix=0.26 predelay=18ms"
+gain: -5.5dB

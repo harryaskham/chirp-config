@@ -1,0 +1,18 @@
+about: "Japanese Tsugaru shamisen (type: jawari, body: skin, sawari bridge buzz, hard ivory bachi attack)."
+synth:
+  layers:
+    - type: jawari
+      decay: 1.4s
+      bright: 0.58
+      jawari:
+        jawari: 0.54
+        bloom: 0.48
+        pluck_pos: 0.11
+        plectrum: 0.92
+        buzz: 0.60
+        body: skin
+        body_mix: 0.74
+  amp: {a: 1ms, d: 100ms, s: 0.85, r: 120ms}
+fx:
+  - "reverb kind=room decay=0.9s mix=0.12 predelay=6ms"
+gain: -5.0dB

@@ -1,0 +1,14 @@
+about: "Balinese bronze metallophone (type: chime, kind: gamelan, paired-mode 6.8 Hz ombak acoustic beating shimmer)."
+synth:
+  layers:
+    - type: chime
+      decay: 3.2s
+      chime:
+        kind: gamelan
+        strike: 0.34
+        ombak: 6.8
+        cavity: 0.50
+  amp: {a: 2ms, d: 180ms, s: 0.94, r: 360ms}
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.20 predelay=12ms"
+gain: -1.5dB

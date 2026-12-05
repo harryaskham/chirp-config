@@ -1,0 +1,19 @@
+about: "Ondes Martenot voice projected through Maurice Martenot's 12-string Diffuseur Palme spruce lyre (type: diffuser, kind: palme)."
+synth:
+  layers:
+    - type: osc
+      wave: sine
+    - type: osc
+      wave: triangle
+      level: -12dB
+      ratio: 0.5
+  amp: {a: 45ms, d: 140ms, s: 0.94, r: 320ms}
+fx:
+  - type: diffuser
+    kind: palme
+    decay: 3.0s
+    bright: 0.64
+    spread: 0.88
+    mix: 0.62
+  - "reverb kind=hall decay=2.4s mix=0.22 predelay=16ms"
+gain: -7.0dB

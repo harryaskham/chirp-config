@@ -1,0 +1,14 @@
+about: "Zimbabwean Shona mbira dzavadzimu (type: chime, kind: mbira, forged iron tines, deze gourd cavity, bottle-cap metallic buzz sizzle)."
+synth:
+  layers:
+    - type: chime
+      decay: 2.1s
+      chime:
+        kind: mbira
+        strike: 0.30
+        cavity: 0.64
+        buzz: 0.68
+  amp: {a: 2ms, d: 120ms, s: 0.92, r: 220ms}
+fx:
+  - "reverb kind=room decay=1.2s mix=0.14 predelay=8ms"
+gain: -2.0dB

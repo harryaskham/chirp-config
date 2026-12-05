@@ -1,0 +1,30 @@
+about: "Hindustani sitar (type: jawari, curved parabolic bridge bloom, meend pitch scoop, sympathetic strings, tumba gourd diffuser)."
+synth:
+  layers:
+    - type: jawari
+      decay: 2.8s
+      bright: 0.48
+      jawari:
+        jawari: 0.86
+        bloom: 0.80
+        pluck_pos: 0.14
+        plectrum: 0.78
+        meend: 1.5
+        meend_time: 140ms
+        body: tumba
+        body_mix: 0.70
+  amp: {a: 2ms, d: 180ms, s: 0.92, r: 220ms}
+fx:
+  - type: sympathetic
+    notes: "D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4"
+    decay: 3.4s
+    mix: 0.34
+    tune_sounding: true
+  - type: diffuser
+    kind: gourd
+    decay: 1.5s
+    bright: 0.60
+    spread: 0.45
+    mix: 0.24
+  - "reverb kind=room decay=1.4s mix=0.14 predelay=10ms"
+gain: -5.5dB

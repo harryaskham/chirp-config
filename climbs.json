@@ -10318,11 +10318,16 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 95.95,
+        "version": "v1",
+        "commit": "see git log songs/chirpers14-t2.yaml",
+        "engine": "4a6e6f52"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10338,6 +10343,10 @@
         "by": "harry@pocket4-nixos",
         "at": "2026-12-05T14:13:47Z",
         "note": "COMPOSE (demo, 120-900 s): DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      },
+      "last": {
+        "at": "2026-12-05T20:33:27Z",
+        "who": "chirper-one"
       }
     }
   ],

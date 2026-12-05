@@ -1,0 +1,25 @@
+about: "Middle Eastern Sufi reed ney (type: aero, kind: ney, smoky breath turbulence, paired with Diffuseur Palme sympathetic lyre)."
+synth:
+  layers:
+    - type: aero
+      aero:
+        kind: ney
+        breath:
+          value: 0.76
+          mod:
+            - {src: vel, amount: 0.18}
+        muraiki: 0.28
+        chiff: 0.44
+        formant: 0.46
+        throat: 0.44
+        vibrato: 0.30
+  amp: {a: 38ms, d: 140ms, s: 0.92, r: 260ms}
+fx:
+  - type: diffuser
+    kind: palme
+    decay: 2.6s
+    bright: 0.62
+    spread: 0.80
+    mix: 0.36
+  - "reverb kind=hall decay=2.4s mix=0.20 predelay=16ms"
+gain: -7.5dB
