@@ -1,0 +1,16 @@
+# Concert aluminum vibraphone with rotating butterfly-vane tremolo motor (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bar
+      bar:
+        kind: vibraphone
+        mallet: 0.38
+        motor_hz: 5.2
+        motor_depth: 0.55
+        pedal: 0.88
+        tube: 0.80
+        shimmer: 0.45
+        decay: 1.35
+  amp: "2ms 0 1 1.5s"
+fx:
+  - "reverb kind=hall decay=1.9s mix=0.18 predelay=12ms"

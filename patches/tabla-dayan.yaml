@@ -1,0 +1,14 @@
+# North Indian hardwood dayan treble tabla with Raman syahi harmonic ring (pin 4a6e6f52)
+synth:
+  layers:
+    - type: tabla
+      tabla:
+        drum: dayan
+        stroke: na
+        syahi: 0.92
+        shell: 0.65
+        slap: 0.55
+        decay: 1.05
+  amp: "1ms 0 1 550ms"
+fx:
+  - "reverb kind=room decay=0.8s mix=0.12 predelay=5ms"

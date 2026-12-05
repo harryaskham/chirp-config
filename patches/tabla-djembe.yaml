@@ -1,0 +1,14 @@
+# West African goblet djembe with Helmholtz bass and sharp goatskin slap (pin 4a6e6f52)
+synth:
+  layers:
+    - type: tabla
+      tabla:
+        drum: djembe
+        stroke: slap
+        syahi: 0.35
+        shell: 0.78
+        slap: 0.75
+        decay: 0.95
+  amp: "1ms 0 1 420ms"
+fx:
+  - "reverb kind=room decay=0.9s mix=0.14 predelay=6ms"

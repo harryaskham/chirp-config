@@ -1,0 +1,14 @@
+# Mandé West African balafon with fire-cured rosewood & calabash gourd mirliton buzz (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bar
+      bar:
+        kind: balafon
+        mallet: 0.62
+        tube: 0.82
+        buzz: 0.68
+        shimmer: 0.35
+        decay: 0.95
+  amp: "1ms 0 1 550ms"
+fx:
+  - "reverb kind=room decay=1.0s mix=0.14 predelay=6ms"

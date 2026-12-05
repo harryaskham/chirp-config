@@ -1,0 +1,19 @@
+# Physical Cremona cello using opt-in `bow:` Helmholtz stick-slip & body formants (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bowed
+      pressure: 0.62
+      bow_speed: 0.65
+      rosin: 0.42
+      bright: 0.58
+      body: 0.72
+      bow:
+        body: cello
+        body_mix: 0.82
+        pos: 0.14
+        rebow: 0.55
+        stroke: 0.42
+        stroke_hz: 0.42
+  amp: "38ms 0 1 220ms"
+fx:
+  - "reverb kind=hall decay=1.8s mix=0.16 predelay=12ms"

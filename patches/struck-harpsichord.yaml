@@ -1,0 +1,17 @@
+# French double-choir 8'+4' concert harpsichord with crow-quill pluck & jack-fall click (pin 4a6e6f52)
+synth:
+  layers:
+    - type: struck
+      struck:
+        kind: harpsichord
+        courses: 2
+        detune: 2.6
+        octave: true
+        strike_pos: 0.11
+        hardness: 0.72
+        damper: 0.90
+        mech: 0.60
+        decay: 1.05
+  amp: "1ms 0 1 380ms"
+fx:
+  - "reverb kind=hall decay=1.6s mix=0.16 predelay=10ms"

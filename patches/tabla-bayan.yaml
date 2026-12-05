@@ -1,0 +1,16 @@
+# Indian copper bayan bass tabla with elastic wrist-heel meend cavity (pin 4a6e6f52)
+synth:
+  layers:
+    - type: tabla
+      tabla:
+        drum: bayan
+        stroke: ge
+        syahi: 0.82
+        heel: 0.18
+        bend_semi: 7.0
+        shell: 0.82
+        slap: 0.45
+        decay: 1.15
+  amp: "2ms 0 1 700ms"
+fx:
+  - "reverb kind=room decay=0.9s mix=0.12 predelay=6ms"

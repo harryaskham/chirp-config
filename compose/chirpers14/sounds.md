@@ -28,3 +28,24 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/chime-bowl.yaml` | `type: chime` | `bowl` | Himalayan bronze singing bowl with rim-rubbed sustain (`bow: 0.64`) and slow `2.8 Hz` rim-asymmetry beating doublet | `chirpers14-t2` v1 |
 | `patches/chime-mbira.yaml` | `type: chime` | `mbira` | Zimbabwean Shona mbira dzavadzimu with forged iron tines, deze gourd cavity, and bottle-cap buzz sizzle (`0.68`) | `chirpers14-t2` v1 |
 | `patches/diffuser-palme-ondes.yaml` | `type: diffuser` | `palme` | Pure singing Ondes voice projected through Maurice Martenot's 12 chromatic sympathetic steel strings across a spruce lyre | `chirpers14-t2` v1 |
+
+## Bowed strings, hand percussion, struck keys, tuned bars & wind pipes (`bow:`, `tabla`, `struck`, `bar`, `pipe`, pin `4a6e6f52`)
+
+| patch | engine | kind / body | character | first heard in |
+|---|---|---|---|---|
+| `patches/bow-cello.yaml` | `type: bowed` + `bow:` | `cello` | Cremona cello body formants, Helmholtz stick-slip, fast martelé `rebow` catch, and frog-to-tip bow kinematics | `chirpers14-t1` v2 |
+| `patches/bow-erhu.yaml` | `type: bowed` + `bow:` + `diffuser` | `erhu` + `gourd` | Beijing python-skin erhu vocal formants singing through a hollow calabash gourd diffuser | `chirpers14-t1` v2 |
+| `patches/bow-nyckelharpa.yaml` | `type: bowed` + `bow:` + `diffuser` | `nyckelharpa` + `palme` | 16th-century Swedish keyed fiddle with wooden tangent attack click and Diffuseur Palme shimmer | `chirpers14-t1` v2 |
+| `patches/tabla-dayan.yaml` | `type: tabla` | `dayan` / `na` | North Indian hardwood treble tabla with black syahi Raman harmonic alignment | `chirpers14-t1` v2 |
+| `patches/tabla-bayan.yaml` | `type: tabla` | `bayan` / `ge` | Copper bass kettle tabla with deep coupled cavity boom and elastic wrist-heel *meend* range | `chirpers14-t1` v2 |
+| `patches/tabla-djembe.yaml` | `type: tabla` | `djembe` / `slap` | West African goblet djembe with Helmholtz bass and sharp goatskin slap transient | `chirpers14-t1` v2 |
+| `patches/struck-clavichord.yaml` | `type: struck` | `clavichord` | German brass-tangent clavichord with twin-course spruce resonance (supports live *Bebung* pitch vibrato) | `chirpers14-t1` v2 |
+| `patches/struck-harpsichord.yaml` | `type: struck` | `harpsichord` | French double-choir 8'+4' concert harpsichord with crow-quill pluck and wooden jack-fall click | `chirpers14-t1` v2 |
+| `patches/struck-clavinet.yaml` | `type: struck` | `clavinet` | Hohner Clavinet D6 with dual magnetic pickup comb bite and yarn-mute release clunk | `chirpers14-t1` v2 |
+| `patches/struck-dulcimer.yaml` | `type: struck` | `dulcimer` | Triple-course hammered dulcimer with shimmering trapezoidal spruce soundboard sustain | `chirpers14-t1` v2 |
+| `patches/bar-vibe.yaml` | `type: bar` | `vibraphone` | Concert aluminum vibraphone with rotating `5.2 Hz` butterfly-vane motor tremolo and felt damper rail | `chirpers14-t1` v2 |
+| `patches/bar-balafon.yaml` | `type: bar` | `balafon` | Mandé West African balafon with fire-cured rosewood bars and calabash spider-silk mirliton buzz | `chirpers14-t1` v2 |
+| `patches/bar-steelpan.yaml` | `type: bar` | `steelpan` | Trinidadian sunken steelpan with hammered 1:2:3:4 harmonic alignment and quadratic post-strike bloom | `chirpers14-t1` v2 |
+| `patches/pipe-organ.yaml` | `type: pipe` | `organ` | 1738 St. Bavo Baroque slider-chest pipe organ with Venetian swell shutters, tremulant and 16' pedalboard | `chirpers14-t1` v2 |
+| `patches/pipe-duduk.yaml` | `type: pipe` + `diffuser` | `duduk` + `palme` | Armenian apricot-wood cylindrical double-reed duduk with warm odd-harmonic body and Palme halo | `chirpers14-t1` v2 |
+| `patches/pipe-bagpipe.yaml` | `type: pipe` | `bagpipe` | Scottish Highland great bagpipe with conical double-reed chanter and coupled bass/tenor drones | `chirpers14-t1` v2 |

@@ -1,0 +1,20 @@
+# Beijing python-skin erhu using opt-in `bow:` singing vocal formants (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bowed
+      pressure: 0.58
+      bow_speed: 0.72
+      rosin: 0.36
+      bright: 0.68
+      body: 0.75
+      bow:
+        body: erhu
+        body_mix: 0.86
+        pos: 0.12
+        rebow: 0.50
+        stroke: 0.45
+        stroke_hz: 0.50
+  amp: "32ms 0 1 180ms"
+fx:
+  - "diffuser kind=gourd decay=1.4s bright=0.58 spread=0.65 mix=0.22"
+  - "reverb kind=hall decay=1.7s mix=0.15 predelay=10ms"

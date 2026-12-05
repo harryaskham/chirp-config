@@ -1,0 +1,16 @@
+# Triple-course hammered dulcimer with trapezoidal spruce soundboard shimmer (pin 4a6e6f52)
+synth:
+  layers:
+    - type: struck
+      struck:
+        kind: dulcimer
+        courses: 3
+        detune: 4.5
+        strike_pos: 0.20
+        hardness: 0.65
+        damper: 0.10
+        mech: 0.35
+        decay: 1.50
+  amp: "1ms 0 1 1.4s"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.20 predelay=12ms"

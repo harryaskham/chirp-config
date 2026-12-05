@@ -1,0 +1,13 @@
+# Trinidadian sunken steelpan with quadratic post-strike harmonic bloom (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bar
+      bar:
+        kind: steelpan
+        mallet: 0.55
+        tube: 0.72
+        shimmer: 0.78
+        decay: 1.15
+  amp: "1ms 0 1 900ms"
+fx:
+  - "reverb kind=hall decay=1.5s mix=0.16 predelay=10ms"

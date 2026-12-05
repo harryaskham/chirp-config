@@ -1,0 +1,21 @@
+# 16th-century Swedish nyckelharpa using opt-in `bow:` spruce body & tangent click (pin 4a6e6f52)
+synth:
+  layers:
+    - type: bowed
+      pressure: 0.60
+      bow_speed: 0.68
+      rosin: 0.45
+      bright: 0.64
+      body: 0.72
+      bow:
+        body: nyckelharpa
+        body_mix: 0.84
+        pos: 0.13
+        rebow: 0.65
+        stroke: 0.38
+        stroke_hz: 0.55
+        tangent: 0.55
+  amp: "18ms 0 1 200ms"
+fx:
+  - "diffuser kind=palme decay=2.0s bright=0.55 spread=0.72 mix=0.20"
+  - "reverb kind=hall decay=1.8s mix=0.14 predelay=10ms"

@@ -1,0 +1,16 @@
+# 1738 Baroque slider-chest pipe organ with Venetian swell shutters & pedalboard 16' (pin 4a6e6f52)
+synth:
+  layers:
+    - type: pipe
+      pipe:
+        kind: organ
+        wind: 0.88
+        swell: 0.72
+        tremulant: 0.18
+        stops: 0.70
+        reed: 0.38
+        chiff: 0.48
+        drone: 0.40
+  amp: "28ms 0 1 320ms"
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.26 predelay=18ms"
