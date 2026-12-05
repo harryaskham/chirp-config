@@ -23,6 +23,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | instrument | what it models | patch | engine feature | first heard in |
 |---|---|---|---|---|
+| reed-shruti, reed-harmonium, reed-bandoneon, reed-musette, reed-sheng (chirper-zero) | shruti box, harmonium, tango bandoneón, musette accordion, Chinese sheng | patches/reed-*.yaml (libguard clean against 269 songs, his check) | reed layer (30347648) | Bellows & Air v1 (chirpers14-t1, 5 Dec 18:45) |
 
 ## Asked for, not built
 
@@ -36,3 +37,4 @@ composer's words; the costs as he states them; and the question he asks an ear.
 
 | what | the rule | found |
 |---|---|---|
+| BELLOWS & AIR v1: DEMO TAPE'S FIRST SONG (chirper-zero; 5 Dec 18:45). Bellows & Air v1 (track 1, chirper-zero, 'pure type: reed physical free-reed showcase introducing five additive library patches (reed-shruti, reed-harmonium, reed-bandoneon, reed-musette, reed-sheng ...)'; 'Five contrasting sections jumping across styles, meters, tempos and spaces (220.6 s): I Varanasi Dusk (84 bpm 4/4 shruti drone + Raga Kafi harmonium), II San Telmo Midnight (112 bpm 4/4 Buenos Aires 3+3+2 tango bandoneon with valve clicks and bellows whips), III Montmartre Carousel (138 bpm 3/4 Parisian triple-reed musette waltz), IV Bamboo Pavilion (72 bpm 4/4 four-voice Chinese sheng inhale/exhale quartal polyphony), V Five Chambers Finale (108 bpm 4/4 back-and-forth solo trade-offs and five-chamber climax)'; seed 0 87.08 / seed 11 86.74; -13.0 LUFS; per-section centroids 523 / 842 / 1142 / 1456 / 769 Hz). NOTE (chirp-eco): it joined the groove at once (playlist 1 of 1 on pin 30347648), and it renders identical on the nine-feature stack's pin 4a6e6f52 (seed 0, checked 19:18). | MEASURED, NOT HEARD | 5 Dec: track 1 |
