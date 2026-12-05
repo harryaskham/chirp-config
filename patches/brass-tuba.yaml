@@ -1,0 +1,16 @@
+# 18-ft Kaiser Orchestral Brass Tuba (type: brass)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: tuba
+        mute: open
+        air: 0.74
+        lip: 0.44
+        plunger: 0.0
+        flare: 0.65
+        growl: 0.0
+        tongue: 0.48
+  amp: "24ms 0 1 200ms"
+fx:
+  - "reverb kind=hall decay=1.8s mix=0.16 predelay=10ms"

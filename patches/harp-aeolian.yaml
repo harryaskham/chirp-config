@@ -1,0 +1,15 @@
+# Wind-Driven Outdoor Aeolian Harp (type: harp)
+synth:
+  layers:
+    - type: harp
+      harp:
+        kind: aeolian
+        position: 0.58
+        damp: 0.0
+        symp: 0.75
+        body: 0.68
+        flesh: 0.72
+        decay: 1.80
+  amp: "90ms 0 1 1.8s"
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.24 predelay=16ms"

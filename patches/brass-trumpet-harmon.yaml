@@ -1,0 +1,16 @@
+# Stem-out Harmon-Muted Jazz Trumpet (type: brass)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: trumpet
+        mute: harmon
+        air: 0.72
+        lip: 0.60
+        plunger: 0.18
+        flare: 0.68
+        growl: 0.08
+        tongue: 0.62
+  amp: "12ms 0 1 120ms"
+fx:
+  - "reverb kind=room decay=1.3s mix=0.18 predelay=8ms"

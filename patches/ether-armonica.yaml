@@ -1,0 +1,15 @@
+# 1761 Benjamin Franklin Glass Armonica (type: ether)
+synth:
+  layers:
+    - type: ether
+      ether:
+        kind: armonica
+        pressure: 0.78
+        vibrato: 0.14
+        vib_hz: 4.2
+        formant: 0.68
+        warmth: 0.50
+  amp: "85ms 0 1 480ms"
+fx:
+  - "diffuser kind=palme decay=2.4s bright=0.66 spread=0.82 mix=0.26"
+  - "reverb kind=hall decay=2.6s mix=0.22 predelay=16ms"

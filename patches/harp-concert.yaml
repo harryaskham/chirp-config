@@ -1,0 +1,15 @@
+# 47-String Lyon & Healy Concert Pedal Harp (type: harp)
+synth:
+  layers:
+    - type: harp
+      harp:
+        kind: concert
+        position: 0.26
+        damp: 0.0
+        symp: 0.58
+        body: 0.76
+        flesh: 0.64
+        decay: 1.35
+  amp: "2ms 0 1 1.6s"
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"

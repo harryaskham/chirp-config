@@ -1,0 +1,15 @@
+# 1930 Subharmonic Mixture-Trautonium (type: ether)
+synth:
+  layers:
+    - type: ether
+      ether:
+        kind: trautonium
+        pressure: 0.84
+        vibrato: 0.22
+        vib_hz: 4.8
+        formant: 0.46
+        sub: [1, 2, 3, 5]
+        warmth: 0.72
+  amp: "20ms 0 1 220ms"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"

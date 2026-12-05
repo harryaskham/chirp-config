@@ -1,0 +1,16 @@
+# Talking Rubber-Plunger Jazz Trombone (type: brass)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: trombone
+        mute: plunger
+        air: 0.80
+        lip: 0.54
+        plunger: 0.35
+        flare: 0.78
+        growl: 0.24
+        tongue: 0.58
+  amp: "16ms 0 1 140ms"
+fx:
+  - "reverb kind=room decay=1.2s mix=0.16 predelay=7ms"

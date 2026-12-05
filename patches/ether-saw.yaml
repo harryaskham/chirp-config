@@ -1,0 +1,14 @@
+# Bowed Carpenter's Musical Saw (type: ether)
+synth:
+  layers:
+    - type: ether
+      ether:
+        kind: saw
+        pressure: 0.76
+        vibrato: 0.52
+        vib_hz: 5.8
+        formant: 0.62
+        warmth: 0.58
+  amp: "55ms 0 1 300ms"
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"

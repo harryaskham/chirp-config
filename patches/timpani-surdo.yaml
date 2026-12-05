@@ -1,0 +1,15 @@
+# Rio Carnival Deep Bass Surdo (type: timpani)
+synth:
+  layers:
+    - type: timpani
+      timpani:
+        kind: surdo
+        pedal: 0.50
+        damp: 0.0
+        mallet: 0.32
+        spot: 0.25
+        kettle: 0.86
+        decay: 1.15
+  amp: "2ms 0 1 850ms"
+fx:
+  - "reverb kind=room decay=1.1s mix=0.14 predelay=6ms"

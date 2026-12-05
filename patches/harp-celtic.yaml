@@ -1,0 +1,15 @@
+# Wire-Strung Irish Clarsach Celtic Harp (type: harp)
+synth:
+  layers:
+    - type: harp
+      harp:
+        kind: celtic
+        position: 0.42
+        damp: 0.0
+        symp: 0.68
+        body: 0.70
+        flesh: 0.34
+        decay: 1.45
+  amp: "1ms 0 1 1.7s"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=10ms"

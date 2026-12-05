@@ -1,0 +1,14 @@
+# 1920 RCA Ether-Wave Theremin (type: ether)
+synth:
+  layers:
+    - type: ether
+      ether:
+        kind: theremin
+        pressure: 0.80
+        vibrato: 0.42
+        vib_hz: 5.6
+        formant: 0.58
+        warmth: 0.62
+  amp: "45ms 0 1 260ms"
+fx:
+  - "reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"

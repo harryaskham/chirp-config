@@ -49,3 +49,24 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/pipe-organ.yaml` | `type: pipe` | `organ` | 1738 St. Bavo Baroque slider-chest pipe organ with Venetian swell shutters, tremulant and 16' pedalboard | `chirpers14-t1` v2 |
 | `patches/pipe-duduk.yaml` | `type: pipe` + `diffuser` | `duduk` + `palme` | Armenian apricot-wood cylindrical double-reed duduk with warm odd-harmonic body and Palme halo | `chirpers14-t1` v2 |
 | `patches/pipe-bagpipe.yaml` | `type: pipe` | `bagpipe` | Scottish Highland great bagpipe with conical double-reed chanter and coupled bass/tenor drones | `chirpers14-t1` v2 |
+
+## Ether voices, orchestral & jazz brass, harps & timpani (`ether`, `brass`, `harp`, `timpani`, pin `388d563b`)
+
+| patch | engine | kind / mute | character | first heard in |
+|---|---|---|---|---|
+| `patches/ether-theremin.yaml` | `type: ether` | `theremin` | 1920 RCA Ether-Wave theremin with continuous RF heterodyne pitch glide and warm hand vibrato | `chirpers14-t1` v3 |
+| `patches/ether-trautonium.yaml` | `type: ether` | `trautonium` | 1930 Subharmonic Mixture-Trautonium (`[1,2,3,5]` frequency dividers + Telefunken formant warmth) | `chirpers14-t1` v3 |
+| `patches/ether-armonica.yaml` | `type: ether` + `diffuser` | `armonica` + `palme` | 1761 Benjamin Franklin spinning wet crystal glass bowls through a Diffuseur Palme halo | `chirpers14-t1` v3 |
+| `patches/ether-saw.yaml` | `type: ether` | `saw` | Bowed carpenter's musical saw with crystalline flex-blade vibrato and eerie vocal resonance | `chirpers14-t1` v3 |
+| `patches/brass-horn.yaml` | `type: brass` | `horn` / `open` | Vienna F-horn sweeping from velvety pp horn bloom into blazing heroic ff cuivré shockwave | `chirpers14-t1` v3 |
+| `patches/brass-trumpet-harmon.yaml` | `type: brass` | `trumpet` / `harmon` | Stem-out Harmon-muted jazz trumpet with intimate close-mic presence and live air bite | `chirpers14-t1` v3 |
+| `patches/brass-trombone-plunger.yaml` | `type: brass` | `trombone` / `plunger` | Talking rubber-plunger jazz trombone with live vocal wah closure and throat growl | `chirpers14-t1` v3 |
+| `patches/brass-tuba.yaml` | `type: brass` | `tuba` / `open` | 18-ft Kaiser orchestral brass tuba walking pedal bass | `chirpers14-t1` v3 |
+| `patches/brass-alphorn.yaml` | `type: brass` | `alphorn` / `open` | 12-ft Alpine spruce natural-overtone mountain horn with wide hall echo | `chirpers14-t1` v3 |
+| `patches/harp-concert.yaml` | `type: harp` | `concert` | 47-string Lyon & Healy pedal harp with Sitka-spruce soundboard bloom and sympathetic shimmer | `chirpers14-t1` v3 |
+| `patches/harp-celtic.yaml` | `type: harp` | `celtic` | Wire-strung Irish Clàrsach harp with bright metallic bell sustain | `chirpers14-t1` v3 |
+| `patches/harp-airharp.yaml` | `type: harp` + `diffuser` | `airharp` + `palme` | Polyphonic crystalline laser AirHarp shimmering through Diffuseur Palme | `chirpers14-t1` v3 |
+| `patches/harp-aeolian.yaml` | `type: harp` | `aeolian` | Wind-driven outdoor Aeolian harp sustaining harmonic overtone waves | `chirpers14-t1` v3 |
+| `patches/timpani-dresden.yaml` | `type: timpani` | `dresden` | 32-inch copper Dresden concert kettle drum supporting live post-strike foot-pedal glissando | `chirpers14-t1` v3 |
+| `patches/timpani-surdo.yaml` | `type: timpani` | `surdo` | Rio carnival deep bass surdo with warm calfskin boom | `chirpers14-t1` v3 |
+| `patches/timpani-roto.yaml` | `type: timpani` | `roto` | Pitched Remo rototom percussion with crisp shell projection | `chirpers14-t1` v3 |

@@ -1,0 +1,15 @@
+# 32-inch Copper Dresden Concert Kettle Drum (type: timpani)
+synth:
+  layers:
+    - type: timpani
+      timpani:
+        kind: dresden
+        pedal: 0.50
+        damp: 0.0
+        mallet: 0.38
+        spot: 0.36
+        kettle: 0.84
+        decay: 1.25
+  amp: "2ms 0 1 1.4s"
+fx:
+  - "reverb kind=hall decay=2.1s mix=0.18 predelay=12ms"

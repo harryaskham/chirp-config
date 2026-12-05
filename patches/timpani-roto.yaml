@@ -1,0 +1,15 @@
+# Pitched Remo Rototom Percussion (type: timpani)
+synth:
+  layers:
+    - type: timpani
+      timpani:
+        kind: roto
+        pedal: 0.50
+        damp: 0.0
+        mallet: 0.62
+        spot: 0.42
+        kettle: 0.68
+        decay: 0.95
+  amp: "1ms 0 1 650ms"
+fx:
+  - "reverb kind=room decay=1.0s mix=0.14 predelay=6ms"

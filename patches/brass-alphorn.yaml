@@ -1,0 +1,16 @@
+# 12-ft Alpine Spruce Natural Mountain Alphorn (type: brass)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: alphorn
+        mute: open
+        air: 0.78
+        lip: 0.48
+        plunger: 0.0
+        flare: 0.58
+        growl: 0.0
+        tongue: 0.40
+  amp: "32ms 0 1 260ms"
+fx:
+  - "reverb kind=hall decay=3.2s mix=0.28 predelay=22ms"

@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
-"""Generator for chirpers14-t1 v2 — 'Bellows, Bow & Swell' (Demo Tape, pin 4a6e6f52).
+"""Generate chirpers14-t1 v3 'Bellows, Brass & Ether' (Demo Tape, pin 388d563b).
 
-Six contrasting movements (~250 s) jumping across styles, meters, tempos and spaces,
-showcasing every newly live physical engine family on groove pin 4a6e6f52:
-  - type: reed    (shruti, harmonium, bandoneon, sheng)
-  - type: bowed + bow: (cello sul tasto/ponticello + rebow, erhu, nyckelharpa)
-  - type: tabla   (dayan na/tin/te, bayan live heel meend, djembe, talking drum)
-  - type: struck  (clavichord live Bebung, harpsichord 8'+4', clavinet D6, dulcimer)
-  - type: bar     (vibraphone motor, marimba, balafon mirliton buzz, steelpan, celesta)
-  - type: pipe    (Baroque organ live swell box & tremulant, duduk, bagpipe)
-  - type: diffuser FX (palme, metallique, gourd)
-
-A shared modal 'Atlas' motif (D-F-A-Bb-A-G-E-D) returns across instruments and
-movements for structural coherence while every section inhabits a fresh acoustic world.
+Ten-family physical acoustic showcase across 8 contrasting movements (480 beats,
+~288.7 s), unified by the D-Dorian 'Atlas' motif and written as songfmt-clean JSON:
+  M1 (0..48b,   88 bpm 4/4): Varanasi Courtyard — reed (shruti, harmonium bellows),
+                             tabla (dayan, bayan heel meend), bow: (erhu gourd)
+  M2 (48..104b, 112 bpm 4/4): Leipzig & San Telmo — struck (clavichord Bebung,
+                             harpsichord, clavinet), reed (bandoneon whips), bow: (cello pos)
+  M3 (104..152b, 126 bpm 3/4): Bamako & Port of Spain — bar (balafon buzz, marimba,
+                             steelpan bloom), tabla (djembe, talking drum speech)
+  M4 (152..208b, 76 bpm 4/4): Alpine Mist & Wire Strings — brass (alphorn), harp
+                             (celtic wire, aeolian wind), pipe (duduk, bagpipe), bar (vibe)
+  M5 (208..272b, 104 bpm 4/4): Midnight Brass Club — brass (Harmon trumpet live air,
+                             plunger trombone live wah, Kaiser tuba), timpani (surdo, roto),
+                             bar (vibraphone), struck (clavinet)
+  M6 (272..336b, 84 bpm 4/4): Glass & Ether Laboratory — ether (theremin live vibrato,
+                             glass armonica, Trautonium subharmonics, musical saw),
+                             harp (concert live position, laser AirHarp)
+  M7 (336..400b, 108 bpm 4/4): Cathedral Swell & Dresden Thunder — pipe (Baroque organ
+                             Venetian swell), brass (Vienna F-horn live cuivre air),
+                             timpani (Dresden kettle live pedal glissando), struck (dulcimer),
+                             bow: (nyckelharpa)
+  M8 (400..480b, 118 bpm 4/4): Grand 10-Family Acoustic Atlas Finale — solo trade-offs,
+                             full-atlas D-Dorian climax, and luminous acoustic coda.
 """
+
 from __future__ import annotations
 
 import json
@@ -22,89 +33,74 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = ROOT / "songs" / "chirpers14-t1.yaml"
 
-# Exact arithmetic form (beats from start):
-# M1 Varanasi Courtyard       : 16 bars * 4 =  64 b @  88 bpm (4/4)  ->   0.. 64  (43.6 s)
-# M2 Leipzig -> San Telmo     : 16 bars * 4 =  64 b @ 112 bpm (4/4)  ->  64..128  (34.3 s)
-# M3 Bamako -> Port of Spain  : 24 bars * 3 =  72 b @ 126 bpm (3/4)  -> 128..200  (34.3 s)
-# M4 Yerevan & Highland Mist  : 16 bars * 4 =  64 b @  74 bpm (4/4)  -> 200..264  (51.9 s)
-# M5 Cathedral Swell          : 16 bars * 4 =  64 b @ 106 bpm (4/4)  -> 264..328  (36.2 s)
-# M6 Acoustic Atlas Finale    : 24 bars * 4 =  96 b @ 116 bpm (4/4)  -> 328..424  (49.7 s)
-# Total: 424 beats (~250.0 s)
-
+# Exact arithmetic form (beats)
 B_M1 = 0
-B_M2 = 64
-B_M2B = 96   # bar 24: pivot from Leipzig Baroque to San Telmo Tango Cellar
-B_M3 = 128
-B_M4 = 200
-B_M4B = 232  # bar 64: Highland bagpipe joins duduk & vibraphone
-B_M5 = 264
-B_M6 = 328
-B_END = 424
-
-
-def rest(beats: float) -> str:
-    if beats <= 0:
-        return ""
-    if abs(beats - round(beats)) < 1e-6:
-        return f"R/{int(round(beats))}b"
-    return f"R/{beats:g}b"
+B_M2 = 48
+B_M2B = 76
+B_M3 = 104
+B_M4 = 152
+B_M5 = 208
+B_M6 = 272
+B_M7 = 336
+B_M8 = 400
+B_END = 480
 
 
 class Lane:
-    """Exact-beat score builder with zero drift."""
+    """Exact-beat score builder (notes, chords, rests, dynamics)."""
 
     def __init__(self) -> None:
-        self.tokens: list[str] = []
-        self.cursor: float = 0.0
+        self.pos = 0.0
+        self.toks: list[str] = []
 
     def seek(self, beat: float) -> None:
-        gap = beat - self.cursor
-        if gap < -1e-4:
-            raise ValueError(f"Lane overlap: cursor={self.cursor} > target={beat}")
-        if gap > 1e-4:
-            self.tokens.append(rest(gap))
-            self.cursor = beat
+        gap = round(beat - self.pos, 6)
+        if gap < -1e-6:
+            raise ValueError(f"backward seek from {self.pos} to {beat}")
+        if gap > 1e-6:
+            self.toks.append(f"R/{gap:g}b")
+            self.pos = beat
 
     def add(self, pitch: str, dur: float, vel: float | None = None) -> None:
-        d = f"{int(round(dur))}b" if abs(dur - round(dur)) < 1e-6 else f"{dur:g}b"
         if pitch == "R":
-            self.tokens.append(f"R/{d}")
-        elif vel is not None:
-            self.tokens.append(f"{pitch}/{d}@{vel:.2f}")
+            self.toks.append(f"R/{dur:g}b")
+        elif vel is None:
+            self.toks.append(f"{pitch}/{dur:g}b")
         else:
-            self.tokens.append(f"{pitch}/{d}")
-        self.cursor += dur
+            self.toks.append(f"{pitch}/{dur:g}b@{vel:.2f}")
+        self.pos = round(self.pos + dur, 6)
 
     def seq(self, items: list[tuple[str, float, float | None]]) -> None:
         for p, d, v in items:
             self.add(p, d, v)
 
-    def finish(self, end_beat: float = B_END) -> str:
-        self.seek(end_beat)
-        return " ".join(self.tokens)
+    def finish(self) -> str:
+        self.seek(B_END)
+        return " ".join(self.toks)
 
 
 def pts_list(pts: list[tuple[float, float]]) -> list[list[object]]:
     return [[f"{b:g}b", round(v, 3)] for b, v in pts]
 
 
-# Core Atlas motif phrases (D Dorian / D minor):
-ATLAS_A: list[tuple[str, float, float]] = [
-    ("D4", 1.0, 0.82), ("F4", 0.5, 0.78), ("A4", 1.0, 0.88), ("Bb4", 0.5, 0.85),
-    ("A4", 0.5, 0.82), ("G4", 0.5, 0.78), ("E4", 1.5, 0.80), ("F4", 0.5, 0.76),
-    ("D4", 2.0, 0.84),
-]
-ATLAS_B: list[tuple[str, float, float]] = [
-    ("A4", 1.0, 0.86), ("C5", 0.5, 0.84), ("D5", 1.0, 0.92), ("C5", 0.5, 0.86),
-    ("Bb4", 0.5, 0.84), ("A4", 0.5, 0.82), ("F4", 1.0, 0.80), ("G4", 0.5, 0.78),
-    ("E4", 0.5, 0.76), ("D4", 2.0, 0.84),
+# Unified D-Dorian "Atlas" motif (M1a + M1b = 16 beats)
+ATLAS_A = [
+    ("D4", 1.0, 0.84), ("F4", 0.5, 0.78), ("A4", 1.5, 0.90), ("G4", 1.0, 0.82),
+    ("F4", 0.5, 0.78), ("E4", 0.5, 0.76), ("D4", 2.0, 0.84), ("C4", 1.0, 0.74),
+]  # 8b
+ATLAS_B = [
+    ("A4", 1.0, 0.86), ("C5", 0.5, 0.82), ("D5", 1.5, 0.92), ("C5", 1.0, 0.84),
+    ("A4", 0.5, 0.80), ("G4", 0.5, 0.78), ("F4", 1.0, 0.80), ("E4", 0.5, 0.76), ("D4", 1.5, 0.86),
+]  # 8b
+
+ATLAS_HIGH = [
+    ("D5", 1.0, 0.84), ("F5", 0.5, 0.78), ("A5", 1.5, 0.88), ("G5", 1.0, 0.82),
+    ("F5", 0.5, 0.78), ("E5", 0.5, 0.76), ("D5", 2.0, 0.84), ("C5", 1.0, 0.74),
 ]
 
 
-def build_yaml() -> str:
-    # =========================================================================
-    # TRACK LANES (19 acoustic voices across all 6 newly live engine families)
-    # =========================================================================
+def build_song() -> dict:
+    # Existing 6-family lanes (1..16) + 4 brand-new z73 families (17..29)
     t_shruti = Lane()
     t_harm = Lane()
     t_bando = Lane()
@@ -127,512 +123,526 @@ def build_yaml() -> str:
     t_organ = Lane()
     t_duduk = Lane()
     t_bagpipe = Lane()
+    # Brand-new z73 showcase lanes!
+    t_alphorn = Lane()
+    t_celtic = Lane()
+    t_aeolian = Lane()
+    t_trumpet = Lane()
+    t_trombone = Lane()
+    t_tuba = Lane()
+    t_surdo = Lane()
+    t_roto = Lane()
+    t_theremin = Lane()
+    t_armonica = Lane()
+    t_traut = Lane()
+    t_saw = Lane()
+    t_harp = Lane()
+    t_airharp = Lane()
+    t_horn = Lane()
+    t_timp = Lane()
 
     # =========================================================================
-    # MOVEMENT I — VARANASI COURTYARD (0..64, 88 bpm 4/4)
-    # Showcases: reed (shruti, harmonium) + tabla (dayan + bayan heel meend) + bow: (erhu + gourd diffuser)
+    # M1 — VARANASI COURTYARD (0..48b, 88 bpm 4/4)
     # =========================================================================
-    t_shruti.seek(B_M1)
-    for _ in range(4):
-        t_shruti.add("D2,A2,D3", 16.0, 0.78)
+    t_shruti.add("D2,A2,D3", 48.0, 0.68)
 
-    # Harmonium states ATLAS_A then accompanies erhu
-    t_harm.seek(B_M1 + 4)
-    t_harm.seq(ATLAS_A)  # 4..12
-    t_harm.seq(ATLAS_B)  # 12..20
-    # Warm modal chordal comping under erhu (20..52)
-    harm_chords = [
-        ("D3,F3,A3", 4.0, 0.68), ("C3,E3,G3", 4.0, 0.66),
-        ("Bb2,D3,F3", 4.0, 0.70), ("A2,C#3,E3,G3", 4.0, 0.72),
-    ]
-    for _ in range(2):
-        t_harm.seq(harm_chords)
-    t_harm.seq(ATLAS_A)  # 52..60
-    t_harm.add("D3,A3,D4", 4.0, 0.76)
+    t_harm.seek(4)
+    t_harm.seq([
+        ("D3", 2.0, 0.76), ("F3", 1.0, 0.78), ("A3", 2.0, 0.84), ("G3", 1.0, 0.78), ("F3", 2.0, 0.76),
+        ("E3", 1.0, 0.76), ("D3", 3.0, 0.80),
+    ])  # 4..16
+    t_harm.seq(ATLAS_A)  # 16..24
+    t_harm.seq(ATLAS_B)  # 24..32
+    t_harm.seq([
+        ("D4", 1.0, 0.84), ("E4", 0.5, 0.80), ("F4", 0.5, 0.82), ("A4", 2.0, 0.88),
+        ("Bb4", 1.0, 0.86), ("A4", 1.0, 0.84), ("G4", 1.0, 0.80), ("F4", 1.0, 0.78),
+        ("E4", 1.0, 0.78), ("D4", 1.0, 0.82), ("C4", 2.0, 0.76), ("D4", 4.0, 0.82),
+    ])  # 32..48
 
-    # Erhu enters at beat 20 with soaring lyrical singing bow over gourd diffuser!
-    t_erhu.seek(B_M1 + 20)
-    t_erhu.seq([
-        ("A4", 1.5, 0.84), ("Bb4", 0.5, 0.80), ("A4", 1.0, 0.86), ("G4", 1.0, 0.82),
-        ("F4", 1.5, 0.84), ("E4", 0.5, 0.78), ("D4", 2.0, 0.85),
-        ("F4", 1.0, 0.84), ("A4", 1.0, 0.88), ("C5", 1.5, 0.92), ("D5", 0.5, 0.90),
-        ("C5", 1.0, 0.86), ("Bb4", 1.0, 0.84), ("A4", 2.0, 0.88),
-        ("D5", 1.0, 0.90), ("E5", 0.5, 0.88), ("F5", 1.0, 0.92), ("E5", 0.5, 0.86),
-        ("D5", 1.0, 0.88), ("C5", 1.0, 0.84), ("Bb4", 1.0, 0.84), ("A4", 2.0, 0.86),
-        ("G4", 1.0, 0.82), ("F4", 1.0, 0.80), ("E4", 1.0, 0.78), ("D4", 3.0, 0.82),
-    ])  # 20..50
-
-    # Tabla Teentaal (16-beat cycle) enters at beat 12!
-    t_dayan.seek(B_M1 + 12)
-    t_bayan.seek(B_M1 + 12)
-    for cyc in range(3):
-        # 16 beats of Teentaal (Dha Dhin Dhin Dha / Dha Dhin Dhin Dha / Na Tin Tin Ta / TeTe Dhin Dhin Dha)
-        dayan_bar = [
-            ("D4", 1.0, 0.88), ("D4", 0.5, 0.70), ("D4", 0.5, 0.78),
-            ("D4", 1.0, 0.84), ("D4", 0.5, 0.65), ("D4", 0.5, 0.82),
-            ("D4", 1.0, 0.88), ("D4", 0.5, 0.72), ("D4", 0.5, 0.78),
-            ("D4", 1.0, 0.84), ("D4", 0.5, 0.62), ("D4", 0.5, 0.80),
-            ("D4", 1.0, 0.76), ("D4", 0.5, 0.68), ("D4", 0.5, 0.74),
-            ("D4", 1.0, 0.78), ("D4", 0.25, 0.72), ("D4", 0.25, 0.78), ("D4", 0.25, 0.74), ("D4", 0.25, 0.86),
-            ("D4", 0.5, 0.82), ("D4", 0.5, 0.76), ("D4", 1.0, 0.86),
-            ("D4", 0.5, 0.78), ("D4", 0.5, 0.84), ("D4", 1.0, 0.92),
-        ]
-        bayan_bar = [
-            ("F2", 1.5, 0.90), ("F2", 0.5, 0.68), ("F2", 2.0, 0.84),
-            ("F2", 1.5, 0.88), ("F2", 0.5, 0.72), ("F2", 2.0, 0.82),
-            ("R", 2.0, None), ("F2", 1.0, 0.62), ("R", 1.0, None),
-            ("F2", 1.5, 0.90), ("F2", 0.5, 0.74), ("F2", 1.0, 0.86), ("F2", 1.0, 0.92),
-        ]
-        t_dayan.seq(dayan_bar)
-        t_bayan.seq(bayan_bar)
-    # 4-beat cadence fill into M2 (60..64)
-    t_dayan.seq([("D4", 0.5, 0.82), ("D4", 0.25, 0.78), ("D4", 0.25, 0.84), ("D4", 0.5, 0.86),
-                 ("D4", 0.5, 0.80), ("D4", 0.5, 0.88), ("D4", 0.5, 0.92), ("D4", 1.0, 0.95)])
-    t_bayan.seq([("F2", 1.0, 0.88), ("F2", 1.0, 0.90), ("F2", 2.0, 0.95)])
-
-    # =========================================================================
-    # MOVEMENT II — LEIPZIG PARLOUR -> SAN TELMO CELLAR (64..128, 112 bpm 4/4)
-    # Bars 16..24 (64..96): clavichord (live Bebung!) + harpsichord 8'+4' + cello baroque bass
-    # Bars 24..32 (96..128): bandoneon 3+3+2 tango + cello sul tasto->ponticello solo + clavinet D6!
-    # =========================================================================
-    # Part IIa: Leipzig Parlour (64..96)
-    t_clavi.seek(B_M2)
-    # Expressive clavichord stating ATLAS with long held notes where live Bebung vibrates!
-    t_clavi.seq([
-        ("D4", 2.0, 0.82), ("F4", 1.0, 0.78), ("A4", 3.0, 0.88), ("Bb4", 2.0, 0.86),
-        ("A4", 1.5, 0.82), ("G4", 0.5, 0.76), ("E4", 2.0, 0.80), ("F4", 1.0, 0.78), ("D4", 3.0, 0.84),
-        ("A4", 2.0, 0.86), ("C5", 1.0, 0.84), ("D5", 3.0, 0.90), ("C5", 1.0, 0.85), ("Bb4", 1.0, 0.82),
-        ("A4", 2.0, 0.86), ("G4", 1.0, 0.80), ("F4", 1.0, 0.78), ("E4", 2.0, 0.82), ("D4", 2.0, 0.84),
-    ])  # 64..96
-
-    # Harpsichord 8'+4' baroque counterpoint enters at beat 72!
-    t_harpsi.seek(B_M2 + 8)
-    harpsi_bar1 = [
-        ("D4", 0.5, 0.84), ("F4", 0.5, 0.80), ("A4", 0.5, 0.86), ("D5", 0.5, 0.88),
-        ("C5", 0.5, 0.82), ("A4", 0.5, 0.80), ("G4", 0.5, 0.82), ("E4", 0.5, 0.80),
-        ("F4", 0.5, 0.84), ("A4", 0.5, 0.82), ("D5", 0.5, 0.88), ("E5", 0.5, 0.90),
-        ("C#5", 0.5, 0.86), ("A4", 0.5, 0.82), ("G4", 0.5, 0.80), ("E4", 0.5, 0.82),
-    ]
-    t_harpsi.seq(harpsi_bar1)  # 72..80
-    t_harpsi.seq([
-        ("Bb3,D4,F4", 1.0, 0.86), ("A4", 0.5, 0.82), ("F4", 0.5, 0.80),
-        ("G3,Bb3,D4", 1.0, 0.84), ("G4", 0.5, 0.82), ("E4", 0.5, 0.80),
-        ("A3,C#4,E4", 1.0, 0.88), ("G4", 0.5, 0.84), ("E4", 0.5, 0.82),
-        ("D4,F4,A4", 1.0, 0.90), ("D5", 0.5, 0.88), ("A4", 0.5, 0.84),
-    ])  # 80..88
-    t_harpsi.seq(harpsi_bar1)  # 88..96
-
-    # Cello continuo bass in IIa (68..96), then soaring sul tasto -> sul ponticello solo in IIb (96..128)!
-    t_cello.seek(B_M2 + 4)
-    t_cello.seq([
-        ("D2", 4.0, 0.78), ("C2", 4.0, 0.76), ("Bb1", 4.0, 0.80), ("A1", 4.0, 0.82),
-        ("D2", 2.0, 0.82), ("F2", 2.0, 0.80), ("G2", 2.0, 0.82), ("A2", 2.0, 0.86),
-        ("Bb2", 2.0, 0.84), ("A2", 2.0, 0.86),
-    ])  # 68..96
-    # IIb San Telmo Tango Cellar (96..128): fiery cello solo with rebow staccato & sul ponticello sweep!
-    t_cello.seq([
-        ("D3", 1.5, 0.88), ("F3", 1.5, 0.86), ("A3", 1.0, 0.92),
-        ("Bb3", 1.5, 0.90), ("A3", 0.5, 0.84), ("G3", 1.0, 0.86), ("E3", 1.0, 0.84),
-        ("F3", 1.5, 0.88), ("E3", 0.5, 0.82), ("D3", 1.0, 0.86), ("C#3", 1.0, 0.88),
-        ("D3", 0.5, 0.90), ("F3", 0.5, 0.88), ("A3", 0.5, 0.92), ("D4", 2.5, 0.95),
-        ("C4", 1.5, 0.90), ("Bb3", 1.5, 0.88), ("A3", 1.0, 0.92),
-        ("G3", 1.0, 0.86), ("F3", 0.5, 0.84), ("E3", 0.5, 0.82), ("F3", 1.0, 0.86), ("A3", 1.0, 0.90),
-        ("G3", 1.5, 0.88), ("E3", 1.5, 0.86), ("C#3", 1.0, 0.90),
-        ("D3", 1.0, 0.92), ("A2", 0.5, 0.88), ("D3", 2.5, 0.95),
-    ])  # 96..128
-
-    # Part IIb: Bandoneon 3+3+2 Buenos Aires tango + Clavinet D6 percussive bass/funk!
-    t_bando.seek(B_M2B)
-    bando_chords = [
-        ("D3,F3,A3", "D3,F3,A3", "D3,F3,A3"),
-        ("Bb2,D3,F3", "Bb2,D3,F3", "G2,Bb2,D3"),
-        ("A2,C#3,E3", "A2,C#3,E3", "A2,E3,G3"),
-        ("D3,F3,A3", "D3,F3,A3", "A2,C#3,E3"),
-    ]
-    for _ in range(2):
-        for c1, c2, c3 in bando_chords:
-            t_bando.add(c1, 1.5, 0.88)
-            t_bando.add(c2, 1.5, 0.84)
-            t_bando.add(c3, 1.0, 0.90)
-
-    t_clavinet.seek(B_M2B)
-    clav_bars = [
-        [("D2", 0.5, 0.90), ("R", 0.5, None), ("D3", 0.5, 0.82), ("F2", 0.5, 0.84),
-         ("A2", 0.5, 0.88), ("R", 0.5, None), ("G2", 0.5, 0.82), ("A2", 0.5, 0.86)],
-        [("Bb1", 0.5, 0.90), ("R", 0.5, None), ("Bb2", 0.5, 0.82), ("D2", 0.5, 0.84),
-         ("G2", 0.5, 0.88), ("F2", 0.5, 0.80), ("E2", 0.5, 0.84), ("G2", 0.5, 0.86)],
-        [("A1", 0.5, 0.92), ("R", 0.5, None), ("A2", 0.5, 0.84), ("C#2", 0.5, 0.86),
-         ("E2", 0.5, 0.88), ("R", 0.5, None), ("G2", 0.5, 0.86), ("E2", 0.5, 0.84)],
-        [("D2", 0.5, 0.92), ("F2", 0.5, 0.84), ("A2", 0.5, 0.88), ("D3", 0.5, 0.90),
-         ("C3", 0.5, 0.84), ("A2", 0.5, 0.82), ("G2", 0.5, 0.84), ("E2", 0.5, 0.86)],
-    ]
-    for _ in range(2):
-        for bar in clav_bars:
-            t_clavinet.seq(bar)
-
-    # =========================================================================
-    # MOVEMENT III — BAMAKO TO PORT OF SPAIN (128..200, 126 bpm 3/4, 24 bars = 72 b)
-    # Showcases: bar (balafon mirliton buzz + marimba bass + steelpan bloom)
-    #            + tabla (djembe slap/bass + talking drum live heel pitch speech!)
-    # =========================================================================
-    # Marimba warm rosewood ostinato in 3/4 (128..200)
-    t_marimba.seek(B_M3)
-    marimba_prog = ["D3", "F3", "G3", "A3", "Bb2", "C3", "A2", "D3"]
-    for rep in range(3):
-        for root in marimba_prog:
-            t_marimba.add(root, 1.0, 0.88)
-            t_marimba.add("A3", 0.5, 0.72)
-            t_marimba.add("D4", 0.5, 0.76)
-            t_marimba.add(root, 0.5, 0.80)
-            t_marimba.add("F3", 0.5, 0.74)
-
-    # Balafon Mandé gourd-buzz interlocking pattern (128..200)
-    t_balafon.seek(B_M3)
-    bal_pat = [
-        ("D4", 0.5, 0.86), ("F4", 0.5, 0.80), ("A4", 0.5, 0.88), ("G4", 0.5, 0.78), ("F4", 0.5, 0.82), ("D4", 0.5, 0.76),
-        ("C4", 0.5, 0.84), ("E4", 0.5, 0.78), ("G4", 0.5, 0.86), ("A4", 0.5, 0.82), ("G4", 0.5, 0.80), ("E4", 0.5, 0.76),
-    ]
-    for _ in range(12):
-        t_balafon.seq(bal_pat)
-
-    # Djembe & Talking drum driving 3/4 groove (134..200)
-    t_djembe.seek(B_M3 + 6)
-    t_talking.seek(B_M3 + 6)
-    for bar_i in range(22):
-        t_djembe.seq([
-            ("D3", 0.5, 0.90), ("D4", 0.5, 0.72), ("D4", 0.5, 0.86),
-            ("D3", 0.5, 0.80), ("D4", 0.5, 0.92), ("D4", 0.5, 0.74),
-        ])
-        if bar_i % 2 == 0:
-            t_talking.seq([("A2", 1.0, 0.88), ("A2", 0.5, 0.78), ("A2", 1.5, 0.92)])
-        else:
-            t_talking.seq([("R", 0.5, None), ("A2", 1.0, 0.86), ("A2", 1.5, 0.90)])
-
-    # Trinidadian Steelpan dazzling lead enters at bar 40 (beat 152..200)!
-    t_steelpan.seek(B_M3 + 24)
-    steel_phrase = [
-        # Syncopated sunny calypso 3/4 melody quoting ATLAS contour!
-        ("D5", 0.5, 0.88), ("F5", 0.5, 0.86), ("A5", 1.0, 0.92), ("G5", 0.5, 0.84), ("F5", 0.5, 0.82),
-        ("E5", 0.5, 0.86), ("G5", 0.5, 0.84), ("F5", 1.0, 0.88), ("D5", 1.0, 0.84),
-        ("A4", 0.5, 0.84), ("C5", 0.5, 0.86), ("D5", 0.5, 0.90), ("F5", 0.5, 0.88), ("E5", 0.5, 0.84), ("C5", 0.5, 0.82),
-        ("D5", 1.5, 0.92), ("A4", 1.5, 0.82),
-    ]
-    for _ in range(4):
-        t_steelpan.seq(steel_phrase)
-
-    # =========================================================================
-    # MOVEMENT IV — YEREVAN STONE & HIGHLAND MIST (200..264, 74 bpm 4/4)
-    # Showcases: pipe (duduk + bagpipe coupled drones) + bar (vibraphone live motor + celesta)
-    #            + diffuser (palme + metallique)!
-    # =========================================================================
-    # Vibraphone shimmering harmonic bed with live motor tremolo automation (200..264)
-    t_vibe.seek(B_M4)
-    vibe_chords = [
-        ("D3,A3,E4,F4", 8.0, 0.82),
-        ("Bb2,F3,C4,D4", 8.0, 0.80),
-        ("C3,G3,D4,E4", 8.0, 0.82),
-        ("A2,E3,A3,C4", 8.0, 0.80),
-    ]
-    for _ in range(2):
-        t_vibe.seq(vibe_chords)
-
-    # Celesta crystalline bell raindrops through Palme diffuser (204..264)
-    t_celesta.seek(B_M4 + 4)
-    cel_pat = [
-        ("A5", 1.0, 0.78), ("F5", 1.0, 0.74), ("E5", 1.0, 0.76), ("D5", 1.0, 0.72),
-        ("R", 2.0, None), ("C5", 1.0, 0.74), ("A5", 1.0, 0.80),
-        ("Bb5", 1.0, 0.78), ("A5", 1.0, 0.76), ("G5", 1.0, 0.74), ("F5", 1.0, 0.72),
-        ("E5", 2.0, 0.76), ("D5", 2.0, 0.78),
-    ]
-    for _ in range(3):
-        t_celesta.seq(cel_pat)  # 48 b -> 204..252
-    t_celesta.seq([("A5", 2.0, 0.76), ("G5", 2.0, 0.74), ("F5", 2.0, 0.72), ("E5", 2.0, 0.74), ("D5", 4.0, 0.78)])  # 252..264
-
-    # Armenian Duduk mournful soulful solo quoting ATLAS (202..234)
-    t_duduk.seek(B_M4 + 2)
-    t_duduk.seq([
-        ("D4", 2.0, 0.84), ("F4", 1.0, 0.82), ("A4", 2.0, 0.88), ("Bb4", 1.0, 0.86),
-        ("A4", 1.0, 0.84), ("G4", 1.0, 0.80), ("E4", 2.0, 0.82), ("D4", 4.0, 0.84),
-        ("R", 2.0, None),
-        ("A4", 2.0, 0.86), ("C5", 1.0, 0.88), ("D5", 2.0, 0.90), ("C5", 1.0, 0.86),
-        ("Bb4", 1.0, 0.84), ("A4", 1.0, 0.84), ("G4", 1.0, 0.80), ("F4", 1.0, 0.80),
-        ("E4", 2.0, 0.82), ("D4", 4.0, 0.85),
-    ])  # 202..234
-
-    # Highland Great Bagpipe enters at beat 232 with coupled drones & heroic piobaireachd!
-    t_bagpipe.seek(B_M4B)
-    t_bagpipe.seq([
-        ("D4", 2.0, 0.84), ("E4", 0.5, 0.82), ("F4", 0.5, 0.84), ("A4", 2.0, 0.88), ("G4", 1.0, 0.84), ("F4", 2.0, 0.84),
-        ("E4", 1.5, 0.82), ("D4", 0.5, 0.80), ("C4", 2.0, 0.84), ("D4", 4.0, 0.86),
-        ("A4", 2.0, 0.88), ("G4", 1.0, 0.86), ("F4", 1.0, 0.84), ("E4", 1.5, 0.84), ("F4", 0.5, 0.86), ("G4", 2.0, 0.88),
-        ("A4", 2.0, 0.90), ("G4", 1.0, 0.86), ("E4", 1.0, 0.84), ("D4", 4.0, 0.86),
-    ])  # 232..264
-
-    # =========================================================================
-    # MOVEMENT V — CATHEDRAL SWELL & HAMMERED BRASS (264..328, 106 bpm 4/4)
-    # Showcases: pipe (Baroque organ live Venetian swell box 0.16 -> 0.96 + tremulant)
-    #            + struck (3-course hammered dulcimer shimmer) + bow: (nyckelharpa + cello)
-    # =========================================================================
-    t_organ.seek(B_M5)
-    organ_chords = [
-        ("D2,D3,F3,A3,D4", 8.0, 0.86),
-        ("C2,C3,E3,G3,C4", 8.0, 0.84),
-        ("Bb1,Bb2,D3,F3,Bb3", 8.0, 0.88),
-        ("A1,A2,C#3,E3,A3", 8.0, 0.90),
-    ]
-    for _ in range(2):
-        t_organ.seq(organ_chords)
-
-    # Hammered dulcimer sparkling 3-course arpeggio cascade (264..328)
-    t_dulc.seek(B_M5)
-    dulc_bars = [
-        ["D4", "F4", "A4", "D5", "A4", "F4", "A4", "D5"],
-        ["C4", "E4", "G4", "C5", "G4", "E4", "G4", "C5"],
-        ["Bb3", "D4", "F4", "Bb4", "F4", "D4", "F4", "Bb4"],
-        ["A3", "C#4", "E4", "A4", "E4", "C#4", "E4", "A4"],
-    ]
-    for _ in range(2):
-        for bar_notes in dulc_bars:
-            for rep in range(2):
-                for n in bar_notes:
-                    t_dulc.add(n, 0.5, 0.82 if rep == 0 else 0.88)
-
-    # Swedish Nyckelharpa enters at beat 280 soaring on ATLAS with tangent clicks & Palme halo!
-    t_nyckel.seek(B_M5 + 16)
-    t_nyckel.seq(ATLAS_A)  # 280..288
-    t_nyckel.seq(ATLAS_B)  # 288..296
-    t_nyckel.seq(ATLAS_A)  # 296..304
-    t_nyckel.seq(ATLAS_B)  # 304..312
-    # Ascending harmonic lift into Finale (312..328)
-    t_nyckel.seq([
-        ("D4", 1.0, 0.86), ("F4", 1.0, 0.86), ("A4", 1.0, 0.88), ("C5", 1.0, 0.90),
-        ("D5", 2.0, 0.92), ("E5", 2.0, 0.94),
-        ("F5", 2.0, 0.95), ("E5", 1.0, 0.92), ("D5", 1.0, 0.90),
-        ("C#5", 2.0, 0.92), ("E5", 2.0, 0.95),
-    ])
-
-    # Cello heroic driving octaves beneath organ & nyckelharpa (280..328)
-    t_cello.seek(B_M5 + 16)
-    for _ in range(2):
-        t_cello.seq([
-            ("D2", 2.0, 0.84), ("D3", 2.0, 0.86), ("C2", 2.0, 0.84), ("C3", 2.0, 0.86),
-            ("Bb1", 2.0, 0.86), ("Bb2", 2.0, 0.88), ("A1", 2.0, 0.88), ("A2", 2.0, 0.90),
-        ])
-    t_cello.seq([
-        ("D2", 4.0, 0.88), ("Bb1", 4.0, 0.88), ("G1", 4.0, 0.90), ("A1", 4.0, 0.94),
-    ])
-
-    # =========================================================================
-    # MOVEMENT VI — THE ACOUSTIC ATLAS FINALE (328..424, 116 bpm 4/4, 24 bars = 96 b)
-    # 328..376 (12 bars): Rapid back-and-forth solo trade-offs across all 6 families!
-    # 376..408 ( 8 bars): Full Acoustic Atlas ensemble climax on ATLAS_A + ATLAS_B!
-    # 408..424 ( 4 bars): Lush luminous final cadence on shruti + vibe + dulcimer + cello + organ!
-    # =========================================================================
-    # Driving rhythm section across 328..408 (80 beats = 20 bars): tabla + djembe + clavinet + cello
-    t_dayan.seek(B_M6)
-    t_bayan.seek(B_M6)
-    t_djembe.seek(B_M6)
-    t_clavinet.seek(B_M6)
-    t_cello.seek(B_M6)
-    for bar_i in range(20):
+    t_dayan.seek(8)
+    t_bayan.seek(8)
+    for _ in range(10):  # 40b -> 8..48
         t_dayan.seq([
-            ("D4", 0.5, 0.88), ("D4", 0.5, 0.74), ("D4", 0.5, 0.84), ("D4", 0.5, 0.72),
-            ("D4", 0.5, 0.90), ("D4", 0.25, 0.76), ("D4", 0.25, 0.80), ("D4", 0.5, 0.86), ("D4", 0.5, 0.82),
+            ("D4", 0.5, 0.86), ("D4", 0.5, 0.66), ("D4", 0.5, 0.80), ("D4", 0.5, 0.62),
+            ("D4", 0.5, 0.88), ("D4", 0.25, 0.70), ("D4", 0.25, 0.76), ("D4", 0.5, 0.84), ("D4", 0.5, 0.72),
         ])
-        t_bayan.seq([("F2", 1.5, 0.90), ("F2", 1.5, 0.86), ("F2", 1.0, 0.88)])
-        t_djembe.seq([
-            ("D3", 1.0, 0.84), ("D4", 0.5, 0.88), ("D3", 0.5, 0.78),
-            ("D3", 0.5, 0.82), ("D4", 0.5, 0.90), ("D3", 1.0, 0.86),
-        ])
-        t_clavinet.seq(clav_bars[bar_i % 4])
-        root_b = ["D2", "Bb1", "A1", "D2"][bar_i % 4]
-        t_cello.seq([(root_b, 1.5, 0.86), (root_b, 1.5, 0.84), (root_b, 1.0, 0.88)])
+        t_bayan.seq([("F2", 1.5, 0.88), ("F2", 1.0, 0.76), ("F2", 1.5, 0.86)])
 
-    # Trade-off 1 (328..336): Bandoneon solo!
-    t_bando.seek(B_M6)
-    t_bando.seq(ATLAS_A)
-    # Trade-off 2 (336..344): Steelpan solo!
-    t_steelpan.seek(B_M6 + 8)
-    t_steelpan.seq([
-        ("A5", 0.5, 0.90), ("G5", 0.5, 0.86), ("F5", 1.0, 0.90), ("E5", 0.5, 0.86), ("D5", 0.5, 0.84), ("C5", 1.0, 0.86),
-        ("D5", 0.5, 0.90), ("F5", 0.5, 0.88), ("A5", 1.0, 0.92), ("G5", 0.5, 0.86), ("E5", 0.5, 0.84), ("D5", 1.0, 0.88),
-    ])
-    # Trade-off 3 (344..352): Erhu solo!
-    t_erhu.seek(B_M6 + 16)
-    t_erhu.seq(ATLAS_B)
-    # Trade-off 4 (352..360): Harpsichord 8'+4' solo!
-    t_harpsi.seek(B_M6 + 24)
-    t_harpsi.seq(harpsi_bar1)
-    # Trade-off 5 (360..368): Duduk + Vibraphone call-and-response!
-    t_duduk.seek(B_M6 + 32)
-    t_duduk.seq([("D4", 1.5, 0.86), ("F4", 0.5, 0.84), ("A4", 2.0, 0.90), ("Bb4", 1.0, 0.88), ("A4", 1.0, 0.86), ("G4", 2.0, 0.84)])
-    t_vibe.seek(B_M6 + 32)
-    t_vibe.seq([("D4,F4,A4", 4.0, 0.82), ("Bb3,D4,F4,A4", 4.0, 0.84)])
-    # Trade-off 6 (368..376): Balafon + Dulcimer cascade into the climax!
-    t_balafon.seek(B_M6 + 40)
-    t_balafon.seq([
-        ("D4", 0.5, 0.88), ("F4", 0.5, 0.84), ("A4", 0.5, 0.90), ("C5", 0.5, 0.88),
-        ("D5", 0.5, 0.92), ("C5", 0.5, 0.86), ("A4", 0.5, 0.88), ("G4", 0.5, 0.84),
-        ("F4", 0.5, 0.88), ("A4", 0.5, 0.86), ("C5", 0.5, 0.90), ("D5", 0.5, 0.92),
-        ("E5", 0.5, 0.94), ("C#5", 0.5, 0.90), ("A4", 0.5, 0.88), ("E4", 0.5, 0.86),
-    ])
-    t_dulc.seek(B_M6 + 40)
-    t_dulc.seq([("D4", 0.5, 0.86), ("A4", 0.5, 0.88)] * 4 + [("A3", 0.5, 0.88), ("E4", 0.5, 0.90)] * 4)
+    t_erhu.seek(16)
+    t_erhu.seq([
+        ("A4", 1.5, 0.82), ("G4", 0.5, 0.78), ("F4", 1.0, 0.80), ("E4", 1.0, 0.76),
+        ("D4", 2.0, 0.84), ("R", 2.0, None),
+        ("D5", 1.5, 0.88), ("C5", 0.5, 0.82), ("A4", 1.0, 0.84), ("G4", 1.0, 0.80),
+        ("F4", 1.5, 0.82), ("E4", 0.5, 0.78), ("D4", 2.0, 0.84),
+    ])  # 16..32
+    t_erhu.seq(ATLAS_A)  # 32..40
+    t_erhu.seq([
+        ("A4", 1.0, 0.86), ("C5", 1.0, 0.88), ("D5", 2.0, 0.90),
+        ("C5", 1.0, 0.84), ("A4", 1.0, 0.82), ("D4", 2.0, 0.84),
+    ])  # 40..48
 
-    # Full Ensemble Climax (376..408, 32 beats = 8 bars):
-    # Organ + Bandoneon + Nyckelharpa + Erhu + Steelpan + Dulcimer + Vibe all uniting on ATLAS_A + ATLAS_B!
-    t_organ.seek(B_M6 + 48)
-    t_organ.seq(organ_chords)  # 376..408
+    # =========================================================================
+    # M2 — LEIPZIG & SAN TELMO (48..104b, 112 bpm 4/4)
+    # =========================================================================
+    t_clavi.seek(B_M2)
+    t_clavi.seq([
+        ("D4", 1.0, 0.80), ("F4", 0.5, 0.76), ("A4", 1.5, 0.86), ("G4", 1.0, 0.80),
+        ("F4", 2.0, 0.84), ("E4", 2.0, 0.82),
+        ("D4", 1.0, 0.80), ("A4", 1.0, 0.84), ("C5", 1.0, 0.88), ("Bb4", 1.0, 0.84),
+        ("A4", 2.0, 0.86), ("D4", 2.0, 0.80),
+        ("D4", 0.5, 0.82), ("E4", 0.5, 0.78), ("F4", 0.5, 0.80), ("G4", 0.5, 0.82),
+        ("A4", 1.0, 0.86), ("D5", 1.0, 0.90), ("C5", 1.0, 0.84), ("A4", 1.0, 0.82),
+        ("G4", 1.0, 0.80), ("F4", 1.0, 0.80), ("E4", 2.0, 0.82), ("D4", 2.0, 0.84),
+    ])  # 48..76 (28b)
 
-    t_bando.seek(B_M6 + 48)
-    for _ in range(2):
-        for c1, c2, c3 in bando_chords:
-            t_bando.add(c1, 1.5, 0.86)
-            t_bando.add(c2, 1.5, 0.82)
-            t_bando.add(c3, 1.0, 0.88)
+    t_harpsi.seek(B_M2 + 8)
+    for notes in [
+        ["D3", "A3", "D4", "F4", "A4", "F4", "D4", "A3"],
+        ["C3", "G3", "C4", "E4", "G4", "E4", "C4", "G3"],
+        ["Bb2", "F3", "Bb3", "D4", "F4", "D4", "Bb3", "F3"],
+        ["A2", "E3", "A3", "C#4", "E4", "C#4", "A3", "E3"],
+        ["D3", "F3", "A3", "D4", "F4", "D4", "A3", "F3"],
+    ]:
+        for n in notes:
+            t_harpsi.add(n, 0.5, 0.84)  # 20b -> 56..76
 
-    t_erhu.seek(B_M6 + 48)
-    t_erhu.seq(ATLAS_A)
-    t_erhu.seq(ATLAS_B)
-    t_erhu.seq(ATLAS_A)
-    t_erhu.seq(ATLAS_B)
+    t_cello.seek(B_M2)
+    t_cello.seq([
+        ("D2", 4.0, 0.80), ("C2", 4.0, 0.78), ("Bb1", 4.0, 0.80), ("A1", 4.0, 0.82),
+        ("D2", 2.0, 0.82), ("F2", 2.0, 0.82), ("G2", 2.0, 0.84), ("A2", 2.0, 0.86),
+        ("Bb2", 2.0, 0.86), ("A2", 2.0, 0.88),
+    ])  # 48..76
 
-    t_nyckel.seek(B_M6 + 48)
-    t_nyckel.seq(ATLAS_A)
-    t_nyckel.seq(ATLAS_B)
-    t_nyckel.seq(ATLAS_A)
-    t_nyckel.seq(ATLAS_B)
+    # M2b: San Telmo Tango Cellar (76..104b, 28 beats = 7 bars)
+    t_bando.seek(B_M2B)
+    for bar in range(7):
+        ch = ["D3,F3,A3", "A3,C#4,E4", "G3,Bb3,D4", "A3,C#4,E4"][bar % 4]
+        t_bando.seq([(ch, 1.5, 0.90), (ch, 1.5, 0.86), (ch, 1.0, 0.92)])
+    t_cello.seek(B_M2B)
+    t_cello.seq(ATLAS_A)  # 76..84
+    t_cello.seq(ATLAS_B)  # 84..92
+    t_cello.seq([
+        ("D3", 1.5, 0.88), ("F3", 1.5, 0.88), ("A3", 1.0, 0.92),
+        ("Bb3", 1.5, 0.92), ("A3", 1.5, 0.88), ("G3", 1.0, 0.86),
+        ("F3", 1.5, 0.88), ("E3", 1.5, 0.86), ("D3", 1.0, 0.90),
+    ])  # 92..104
 
-    t_steelpan.seek(B_M6 + 48)
-    for _ in range(4):
+    clav_bars = [
+        [("D3", 0.5, 0.88), ("R", 0.25, None), ("D3", 0.25, 0.76), ("F3", 0.5, 0.86), ("G3", 0.5, 0.84),
+         ("A3", 0.5, 0.90), ("R", 0.25, None), ("G3", 0.25, 0.78), ("F3", 0.5, 0.84), ("D3", 0.5, 0.86)],
+        [("C3", 0.5, 0.86), ("R", 0.25, None), ("C3", 0.25, 0.74), ("E3", 0.5, 0.84), ("G3", 0.5, 0.86),
+         ("A3", 0.5, 0.88), ("G3", 0.5, 0.82), ("E3", 0.5, 0.82), ("C3", 0.5, 0.84)],
+    ]
+    t_clavinet.seek(B_M2B + 4)
+    for b in range(6):
+        t_clavinet.seq(clav_bars[b % 2])  # 80..104
+
+    # =========================================================================
+    # M3 — BAMAKO & PORT OF SPAIN (104..152b, 126 bpm 3/4, 16 bars = 48b)
+    # =========================================================================
+    t_balafon.seek(B_M3)
+    t_marimba.seek(B_M3)
+    t_djembe.seek(B_M3)
+    t_talking.seek(B_M3 + 6)
+    for bar in range(16):
+        root = ["D3", "D3", "C3", "A2"][bar % 4]
+        t_marimba.seq([(root, 1.0, 0.84), (root, 0.5, 0.72), (root, 1.0, 0.82), (root, 0.5, 0.76)])
+        t_djembe.seq([("D3", 0.75, 0.86), ("D4", 0.75, 0.90), ("D3", 0.5, 0.76), ("D4", 0.5, 0.88), ("D3", 0.5, 0.80)])
+        bal = [
+            ("D4", 0.5, 0.86), ("F4", 0.5, 0.82), ("A4", 0.5, 0.90),
+            ("G4", 0.5, 0.80), ("F4", 0.5, 0.82), ("E4", 0.5, 0.78),
+        ] if bar % 2 == 0 else [
+            ("A4", 0.5, 0.88), ("C5", 0.5, 0.84), ("D5", 0.5, 0.92),
+            ("C5", 0.5, 0.82), ("A4", 0.5, 0.84), ("G4", 0.5, 0.80),
+        ]
+        t_balafon.seq(bal)
+        if bar >= 2:
+            t_talking.seq([("G3", 1.0, 0.86), ("A3", 0.5, 0.82), ("D4", 1.0, 0.90), ("A3", 0.5, 0.80)])
+
+    t_steelpan.seek(B_M3 + 12)
+    for _ in range(3):  # 36b -> 116..152
         t_steelpan.seq([
-            ("D5", 1.0, 0.86), ("F5", 0.5, 0.84), ("A5", 1.0, 0.90), ("Bb5", 0.5, 0.88),
-            ("A5", 0.5, 0.86), ("G5", 0.5, 0.84), ("E5", 1.5, 0.86), ("F5", 0.5, 0.84), ("D5", 2.0, 0.88),
+            ("D5", 0.75, 0.88), ("F5", 0.75, 0.86), ("A5", 1.5, 0.92),
+            ("G5", 0.75, 0.86), ("F5", 0.75, 0.84), ("E5", 0.75, 0.82), ("D5", 0.75, 0.86),
+            ("C5", 0.75, 0.82), ("E5", 0.75, 0.84), ("G5", 1.5, 0.88),
+            ("A5", 1.0, 0.92), ("G5", 0.5, 0.84), ("F5", 0.75, 0.86), ("D5", 0.75, 0.88),
         ])
 
-    t_dulc.seek(B_M6 + 48)
-    for bar_notes in dulc_bars:
-        for rep in range(2):
-            for n in bar_notes:
-                t_dulc.add(n, 0.5, 0.84 if rep == 0 else 0.88)
+    # =========================================================================
+    # M4 — ALPINE MIST & WIRE STRINGS (152..208b, 76 bpm 4/4, 14 bars = 56b)
+    # NEW z73: brass-alphorn + harp-celtic + harp-aeolian + pipe duduk/bagpipe + vibe
+    # =========================================================================
+    t_aeolian.seek(B_M4)
+    for ch in ["D3,A3,E4", "C3,G3,D4", "Bb2,F3,C4", "A2,E3,A3", "D3,A3,E4", "G3,D4,A4", "A2,E3,A3"]:
+        t_aeolian.add(ch, 8.0, 0.66)  # 56b
 
-    # Final luminous 4-bar cadence (408..424, inside Movement VI — zero short separate section!):
-    t_shruti.seek(B_M6 + 80)
-    t_shruti.add("D2,A2,D3", 16.0, 0.72)
+    t_vibe.seek(B_M4)
+    for ch in ["D3,F3,A3,C4", "C3,E3,G3,Bb3", "Bb2,D3,F3,A3", "A2,C3,E3,G3",
+               "D3,F3,A3,C4", "G3,Bb3,D4,F4", "A2,C#3,E3,A3"]:
+        t_vibe.add(ch, 8.0, 0.74)
 
-    t_organ.seek(B_M6 + 80)
-    t_organ.add("D2,D3,F#3,A3,D4", 12.0, 0.78)
-    t_organ.add("R", 4.0, None)
+    # Wire-strung Irish Clarsach harp sparkling modal filigree (152..208)
+    t_celtic.seek(B_M4)
+    celtic_bars = [
+        ["D4", "A4", "D5", "E5", "F5", "E5", "D5", "A4"],
+        ["C4", "G4", "C5", "D5", "E5", "D5", "C5", "G4"],
+        ["Bb3", "F4", "Bb4", "C5", "D5", "C5", "Bb4", "F4"],
+        ["A3", "E4", "A4", "B4", "C5", "B4", "A4", "E4"],
+    ]
+    for bar in range(14):
+        for n in celtic_bars[bar % 4]:
+            t_celtic.add(n, 0.5, 0.78)
 
-    t_vibe.seek(B_M6 + 80)
-    t_vibe.add("D3,A3,E4,F#4", 12.0, 0.82)
-    t_vibe.add("R", 4.0, None)
+    # 12-ft Alpine Spruce Alphorn echoing natural mountain calls (154..178)
+    t_alphorn.seek(B_M4 + 2)
+    t_alphorn.seq([
+        ("D3", 2.0, 0.82), ("A3", 1.5, 0.86), ("D4", 2.5, 0.90), ("F#4", 2.0, 0.88),
+        ("E4", 1.5, 0.84), ("D4", 2.5, 0.86), ("A3", 4.0, 0.82),
+        ("D3", 1.5, 0.82), ("A3", 1.5, 0.86), ("F#4", 2.0, 0.90), ("A4", 1.5, 0.92), ("D4", 1.5, 0.86),
+    ])  # 24b
 
-    t_dulc.seek(B_M6 + 80)
-    t_dulc.seq([("D4", 0.5, 0.80), ("F#4", 0.5, 0.78), ("A4", 0.5, 0.82), ("D5", 0.5, 0.84),
-                ("E5", 0.5, 0.82), ("F#5", 0.5, 0.80), ("A5", 1.0, 0.84), ("D5", 4.0, 0.76)])
+    # Armenian Duduk mournful reply (176..192)
+    t_duduk.seek(B_M4 + 24)
+    t_duduk.seq(ATLAS_A)  # 176..184
+    t_duduk.seq(ATLAS_B)  # 184..192
 
-    t_cello.seek(B_M6 + 80)
-    t_cello.add("D2", 12.0, 0.78)
-
-    t_celesta.seek(B_M6 + 80)
-    t_celesta.seq([("A5", 2.0, 0.76), ("F#5", 2.0, 0.74), ("D5", 4.0, 0.72), ("A5", 4.0, 0.68)])
+    # Highland Great Bagpipe heroic lift (192..208)
+    t_bagpipe.seek(B_M4 + 40)
+    t_bagpipe.seq([
+        ("D4", 1.5, 0.84), ("E4", 0.5, 0.82), ("F4", 1.0, 0.86), ("A4", 2.0, 0.90),
+        ("G4", 1.0, 0.86), ("F4", 1.0, 0.84), ("E4", 1.0, 0.82),
+        ("D4", 1.0, 0.84), ("F4", 1.0, 0.86), ("A4", 2.0, 0.90), ("G4", 1.0, 0.86), ("E4", 1.0, 0.84), ("D4", 2.0, 0.88),
+    ])  # 16b
 
     # =========================================================================
-    # EXPRESSIVE LIVE AUTOMATION CURVES (every engine feature's live physics!)
+    # M5 — MIDNIGHT BRASS CLUB (208..272b, 104 bpm 4/4, 16 bars = 64b)
+    # NEW z73: Harmon-muted trumpet (live air), plunger trombone (live wah),
+    #          Kaiser tuba walking bass, surdo & rototom rhythm + vibe/clavinet
     # =========================================================================
-    # Bayan live heel meend curves (M1 + M6): expressive Indian wrist-pressure bends!
-    bayan_heel_pts = [
-        (0, 0.10), (12, 0.08), (14, 0.58), (16, 0.12), (22, 0.65), (24, 0.10),
-        (30, 0.72), (32, 0.14), (44, 0.68), (48, 0.12), (58, 0.75), (62, 0.15),
-        (328, 0.12), (340, 0.62), (356, 0.15), (376, 0.70), (396, 0.18), (408, 0.10),
+    t_tuba.seek(B_M5)
+    t_surdo.seek(B_M5)
+    t_roto.seek(B_M5)
+    tuba_walk = [
+        [("D2", 1.0, 0.86), ("F2", 1.0, 0.82), ("A2", 1.0, 0.84), ("G2", 1.0, 0.82)],
+        [("C2", 1.0, 0.84), ("E2", 1.0, 0.80), ("G2", 1.0, 0.84), ("A2", 1.0, 0.86)],
+        [("Bb1", 1.0, 0.86), ("D2", 1.0, 0.82), ("F2", 1.0, 0.84), ("G2", 1.0, 0.84)],
+        [("A1", 1.0, 0.86), ("C#2", 1.0, 0.82), ("E2", 1.0, 0.84), ("G2", 1.0, 0.88)],
     ]
-    # Talking drum live pitch-speech curves (M3): wide hourglass squeeze bends!
-    talking_heel_pts = [
-        (128, 0.10), (135, 0.75), (138, 0.20), (144, 0.85), (148, 0.15),
-        (156, 0.80), (162, 0.25), (170, 0.90), (176, 0.15), (186, 0.82), (196, 0.20),
-    ]
-    # Clavichord live Bebung finger-pressure pitch vibrato on held notes (M2a)!
-    clavi_bebung_pts = [
-        (64, 0.0), (68, 0.0), (69, 0.75), (70, 0.15), (71, 0.82), (72, 0.0),
-        (78, 0.0), (79, 0.70), (80, 0.10), (81, 0.85), (82, 0.0),
-        (84, 0.0), (85, 0.80), (86, 0.15), (87, 0.78), (88, 0.0),
-        (92, 0.0), (93, 0.72), (95, 0.0),
-    ]
-    # Cello live bow position (sul tasto 0.34 -> fiery sul ponticello 0.04 in San Telmo Tango IIb!)
-    cello_pos_pts = [
-        (64, 0.26), (95, 0.24),
-        (96, 0.34), (104, 0.14), (110, 0.05), (116, 0.22), (122, 0.04), (127, 0.16),
-        (280, 0.16), (328, 0.12), (408, 0.32), (424, 0.36),
-    ]
-    # Vibraphone live butterfly-vane motor tremolo blooming across Movement IV & coda!
-    vibe_motor_pts = [
-        (200, 0.15), (216, 0.78), (232, 0.30), (248, 0.85), (264, 0.20),
-        (360, 0.65), (408, 0.25), (416, 0.80), (424, 0.50),
-    ]
-    # Pipe organ live Venetian Swell Box shutter sweep (closed 0.16 -> blazing open 0.96!)
-    organ_swell_pts = [
-        (264, 0.16), (280, 0.38), (296, 0.68), (312, 0.92), (326, 0.98),
-        (376, 0.88), (404, 0.98), (408, 0.42), (420, 0.14),
-    ]
-    # Bandoneon live bellows whips in Tango Cellar (M2b) & Finale (M6)!
-    bando_bel_pts = [
-        (96, 0.82), (100, 0.48), (104, 0.92), (108, 0.55), (112, 0.95), (118, 0.62), (124, 0.96),
-        (328, 0.88), (334, 0.58), (376, 0.92), (404, 0.96),
-    ]
-    # Harmonium bellows breath in Varanasi Courtyard (M1)!
-    harm_bel_pts = [
-        (0, 0.55), (8, 0.84), (16, 0.65), (28, 0.82), (44, 0.68), (56, 0.88), (63, 0.45),
-    ]
+    for bar in range(16):
+        t_tuba.seq(tuba_walk[bar % 4])
+        t_surdo.seq([("D2", 1.5, 0.86), ("R", 0.5, None), ("A2", 1.0, 0.82), ("D2", 1.0, 0.84)])
+        t_roto.seq([
+            ("R", 0.5, None), ("D4", 0.5, 0.78), ("A3", 0.5, 0.82), ("R", 0.5, None),
+            ("F4", 0.5, 0.84), ("D4", 0.5, 0.76), ("A3", 0.5, 0.80), ("G3", 0.5, 0.82),
+        ])
 
-    song = {
+    # Miles-style Harmon-muted trumpet (208..232, then trading 256..272)
+    t_trumpet.seek(B_M5)
+    t_trumpet.seq([
+        ("R", 2.0, None), ("A4", 1.5, 0.78), ("C5", 0.5, 0.82), ("D5", 2.0, 0.88), ("C5", 1.0, 0.82), ("A4", 1.0, 0.80),
+        ("G4", 1.5, 0.78), ("F4", 0.5, 0.76), ("E4", 2.0, 0.80), ("D4", 2.0, 0.82), ("R", 2.0, None),
+    ])  # 208..224
+    t_trumpet.seq(ATLAS_A)  # 224..232
+
+    # Duke-style talking rubber-plunger trombone solo (232..256)
+    t_trombone.seek(B_M5 + 24)
+    t_trombone.seq([
+        ("D3", 1.5, 0.86), ("F3", 0.5, 0.84), ("A3", 2.0, 0.92), ("Bb3", 1.0, 0.90), ("A3", 1.0, 0.86), ("G3", 2.0, 0.84),
+        ("F3", 1.5, 0.86), ("E3", 0.5, 0.82), ("D3", 2.0, 0.88), ("C3", 1.5, 0.84), ("D3", 2.5, 0.90),
+        ("A3", 1.5, 0.90), ("C4", 0.5, 0.88), ("D4", 2.0, 0.94), ("C4", 1.0, 0.88), ("A3", 1.0, 0.86), ("G3", 1.0, 0.84), ("F3", 1.0, 0.86),
+    ])  # 232..256
+
+    # Trumpet & Trombone hot call-and-response brass duel (256..272)
+    t_trumpet.seek(B_M5 + 48)
+    t_trumpet.seq([
+        ("D5", 0.75, 0.88), ("C5", 0.75, 0.86), ("A4", 1.5, 0.90), ("G4", 1.0, 0.86),
+        ("R", 4.0, None),
+        ("F5", 1.0, 0.92), ("E5", 0.5, 0.88), ("D5", 1.5, 0.92), ("C5", 1.0, 0.88), ("A4", 4.0, 0.90),
+    ])
+    t_trombone.seek(B_M5 + 52)
+    t_trombone.seq([
+        ("F3", 0.75, 0.88), ("G3", 0.75, 0.88), ("A3", 1.5, 0.92), ("D3", 1.0, 0.88),
+        ("R", 4.0, None),
+        ("A3", 1.5, 0.90), ("G3", 0.5, 0.86), ("E3", 1.0, 0.88), ("D3", 1.0, 0.90),
+    ])
+
+    t_vibe.seek(B_M5 + 8)
+    for bar in range(14):
+        ch = ["D4,F4,A4,C5", "C4,E4,G4,Bb4", "Bb3,D4,F4,A4", "A3,C#4,E4,G4"][bar % 4]
+        t_vibe.seq([("R", 1.0, None), (ch, 1.5, 0.72), ("R", 0.5, None), (ch, 1.0, 0.70)])
+
+    # =========================================================================
+    # M6 — GLASS & ETHER LABORATORY (272..336b, 84 bpm 4/4, 16 bars = 64b)
+    # NEW z73: theremin (live vibrato/formant), glass armonica, Trautonium sub,
+    #          bowed musical saw, 47-string concert harp (live pos), laser AirHarp!
+    # =========================================================================
+    # 1930 Mixture-Trautonium deep subharmonic foundation (272..336)
+    t_traut.seek(B_M6)
+    for n in ["D2", "C2", "Bb1", "A1", "D2", "G1", "Bb1", "A1"]:
+        t_traut.add(n, 8.0, 0.80)
+
+    # 1761 Benjamin Franklin Glass Armonica shimmering wet glass chords (272..336)
+    t_armonica.seek(B_M6)
+    for ch in ["D4,A4,F5", "C4,G4,E5", "Bb3,F4,D5", "A3,E4,C#5",
+               "D4,A4,F5", "G4,D5,Bb5", "Bb3,F4,D5", "A3,E4,A4"]:
+        t_armonica.add(ch, 8.0, 0.74)
+
+    # 47-string Concert Pedal Harp sweeping arpeggios (live gut -> pres de la table!)
+    t_harp.seek(B_M6)
+    harp_arps = [
+        ["D3", "A3", "D4", "F4", "A4", "D5", "A4", "F4"],
+        ["C3", "G3", "C4", "E4", "G4", "C5", "G4", "E4"],
+        ["Bb2", "F3", "Bb3", "D4", "F4", "Bb4", "F4", "D4"],
+        ["A2", "E3", "A3", "C#4", "E4", "A4", "E4", "C#4"],
+    ]
+    for bar in range(16):
+        for n in harp_arps[bar % 4]:
+            t_harp.add(n, 0.5, 0.80)
+
+    # Laser AirHarp crystalline counter-cascades (288..336)
+    t_airharp.seek(B_M6 + 16)
+    for bar in range(12):
+        pat = ["A5", "F5", "D5", "A4"] if bar % 2 == 0 else ["C6", "A5", "G5", "E5"]
+        t_airharp.seq([(pat[0], 0.5, 0.76), (pat[1], 0.5, 0.74), (pat[2], 1.0, 0.78), (pat[3], 2.0, 0.72)])
+
+    # 1920 RCA Ether-Wave Theremin soaring Atlas solo (276..308)
+    t_theremin.seek(B_M6 + 4)
+    t_theremin.seq(ATLAS_HIGH)  # 276..284
+    t_theremin.seq([
+        ("A5", 1.5, 0.86), ("C6", 0.5, 0.84), ("D6", 2.0, 0.90), ("C6", 1.0, 0.86),
+        ("A5", 1.0, 0.84), ("G5", 1.0, 0.82), ("F5", 1.0, 0.82),
+        ("E5", 2.0, 0.84), ("D5", 2.0, 0.86), ("F5", 2.0, 0.84), ("A5", 2.0, 0.88),
+        ("G5", 1.5, 0.84), ("F5", 0.5, 0.80), ("E5", 2.0, 0.82), ("D5", 4.0, 0.86),
+    ])  # 284..308
+
+    # Bowed Carpenter's Musical Saw ethereal vocal bend duet (308..336)
+    t_saw.seek(B_M6 + 36)
+    t_saw.seq([
+        ("D5", 2.0, 0.82), ("F5", 2.0, 0.84), ("A5", 3.0, 0.88), ("G5", 1.0, 0.84),
+        ("F5", 2.0, 0.84), ("E5", 2.0, 0.82), ("D5", 4.0, 0.86),
+        ("A5", 2.0, 0.88), ("Bb5", 2.0, 0.90), ("A5", 2.0, 0.86), ("G5", 2.0, 0.84),
+        ("E5", 2.0, 0.84), ("D5", 2.0, 0.86),
+    ])  # 28b
+
+    # =========================================================================
+    # M7 — CATHEDRAL SWELL & DRESDEN THUNDER (336..400b, 108 bpm 4/4, 16 bars = 64b)
+    # NEW z73: Dresden timpani LIVE PEDAL GLISSANDO + Vienna F-Horn LIVE CUIVRE
+    #          + Baroque Pipe Organ live Venetian swell + Dulcimer + Nyckelharpa!
+    # =========================================================================
+    t_organ.seek(B_M7)
+    for _ in range(2):
+        t_organ.seq([
+            ("D2,D3,F3,A3,D4", 8.0, 0.86),
+            ("C2,C3,E3,G3,C4", 8.0, 0.84),
+            ("Bb1,Bb2,D3,F3,Bb3", 8.0, 0.88),
+            ("A1,A2,C#3,E3,A3", 8.0, 0.90),
+        ])
+
+    # 32-inch Dresden Copper Timpani with dramatic LIVE PEDAL GLISSANDOS!
+    t_timp.seek(B_M7)
+    for cyc in range(4):
+        root = ["D2", "C2", "Bb1", "A1"][cyc]
+        fifth = ["A2", "G2", "F2", "E2"][cyc]
+        t_timp.seq([
+            (root, 2.0, 0.92), (fifth, 1.0, 0.86), (root, 1.0, 0.88),
+            (root, 4.0, 0.95),  # long struck pedal-glissando swell!
+            (root, 0.5, 0.84), (root, 0.5, 0.86), (fifth, 1.0, 0.90), (root, 2.0, 0.92),
+            (fifth, 4.0, 0.94),  # second live pedal glissando!
+        ])  # 16b * 4 = 64b
+
+    # Vienna F-Horn heroic cuivré fanfare (live air swell pp -> blazing ff!)
+    t_horn.seek(B_M7 + 8)
+    t_horn.seq([
+        ("D4", 2.0, 0.84), ("A4", 2.0, 0.90), ("F4", 1.5, 0.86), ("G4", 0.5, 0.86), ("A4", 2.0, 0.92),
+        ("Bb4", 2.0, 0.92), ("A4", 1.0, 0.88), ("G4", 1.0, 0.86), ("E4", 4.0, 0.90),
+    ])  # 344..360
+    t_horn.seq(ATLAS_A)  # 360..368
+    t_horn.seq(ATLAS_B)  # 368..376
+    t_horn.seq([
+        ("D4", 2.0, 0.88), ("F4", 2.0, 0.90), ("A4", 2.0, 0.94), ("C5", 2.0, 0.94),
+        ("D5", 4.0, 0.96), ("C#5", 2.0, 0.94), ("A4", 2.0, 0.92),
+        ("D5", 4.0, 0.96), ("A4", 4.0, 0.94),
+    ])  # 376..400
+
+    # Hammered dulcimer sparkling arpeggios + Swedish Nyckelharpa soaring counter-melody
+    t_dulc.seek(B_M7)
+    for bar in range(16):
+        notes = harp_arps[bar % 4]
+        for n in notes:
+            t_dulc.add(n, 0.5, 0.82)
+
+    t_nyckel.seek(B_M7 + 24)
+    t_nyckel.seq(ATLAS_A)  # 360..368
+    t_nyckel.seq(ATLAS_B)  # 368..376
+    t_nyckel.seq([
+        ("D5", 2.0, 0.90), ("C5", 1.0, 0.88), ("A4", 1.0, 0.86),
+        ("Bb4", 2.0, 0.90), ("A4", 2.0, 0.88),
+        ("G4", 2.0, 0.86), ("F4", 1.0, 0.86), ("E4", 1.0, 0.86),
+        ("D4", 2.0, 0.90), ("A4", 2.0, 0.92),
+        ("D5", 4.0, 0.94), ("E5", 4.0, 0.95),
+    ])  # 376..400
+
+    # =========================================================================
+    # M8 — GRAND 10-FAMILY ACOUSTIC ATLAS FINALE (400..480b, 118 bpm 4/4, 80b)
+    # 400..448 (48b): Rapid 8-beat solo trade-offs across old & new families!
+    # 448..468 (20b): Full 10-Family Acoustic Atlas Climax on ATLAS!
+    # 468..480 (12b): Luminous final cadence (shruti + harp + armonica + horn + celesta)!
+    # =========================================================================
+    # Driving 68b rhythm section (400..468, 17 bars): tabla + timpani + surdo + tuba + clavinet
+    t_dayan.seek(B_M8)
+    t_bayan.seek(B_M8)
+    t_timp.seek(B_M8)
+    t_tuba.seek(B_M8)
+    t_clavinet.seek(B_M8)
+    for bar in range(17):
+        t_dayan.seq([
+            ("D4", 0.5, 0.88), ("D4", 0.5, 0.72), ("D4", 0.5, 0.84), ("D4", 0.5, 0.70),
+            ("D4", 0.5, 0.90), ("D4", 0.5, 0.76), ("D4", 0.5, 0.86), ("D4", 0.5, 0.80),
+        ])
+        t_bayan.seq([("F2", 1.5, 0.88), ("F2", 1.5, 0.84), ("F2", 1.0, 0.86)])
+        rt = ["D2", "C2", "Bb1", "A1"][bar % 4]
+        t_timp.seq([(rt, 2.0, 0.90), (rt, 1.0, 0.84), (rt, 1.0, 0.88)])
+        t_tuba.seq(tuba_walk[bar % 4])
+        t_clavinet.seq(clav_bars[bar % 2])
+
+    # Solo trade-offs (400..448, 6 x 8b):
+    # 1. Bandoneon (400..408)
+    t_bando.seek(B_M8)
+    t_bando.seq(ATLAS_A)
+    # 2. Harmon Trumpet (408..416)
+    t_trumpet.seek(B_M8 + 8)
+    t_trumpet.seq(ATLAS_B)
+    # 3. Trinidadian Steelpan (416..424)
+    t_steelpan.seek(B_M8 + 16)
+    t_steelpan.seq(ATLAS_HIGH)
+    # 4. Ether Theremin (424..432)
+    t_theremin.seek(B_M8 + 24)
+    t_theremin.seq(ATLAS_HIGH)
+    # 5. Plunger Trombone (432..440)
+    t_trombone.seek(B_M8 + 32)
+    t_trombone.seq([
+        ("D3", 1.0, 0.90), ("F3", 0.5, 0.88), ("A3", 1.5, 0.94), ("G3", 1.0, 0.88),
+        ("F3", 0.5, 0.86), ("E3", 0.5, 0.84), ("D3", 2.0, 0.92), ("A3", 1.0, 0.90),
+    ])
+    # 6. Concert Pedal Harp + Erhu unison sprint (440..448)
+    t_harp.seek(B_M8 + 40)
+    t_erhu.seek(B_M8 + 40)
+    t_erhu.seq(ATLAS_B)
+    for bar in range(2):
+        for n in harp_arps[bar]:
+            t_harp.add(n, 0.5, 0.86)
+
+    # Full 10-Family Acoustic Atlas Climax (448..468 = 20b)
+    t_organ.seek(B_M8 + 48)
+    t_organ.seq([
+        ("D2,D3,F3,A3,D4", 8.0, 0.90),
+        ("Bb1,Bb2,D3,F3,Bb3", 4.0, 0.92),
+        ("A1,A2,C#3,E3,A3", 4.0, 0.94),
+        ("D2,D3,F#3,A3,D4", 4.0, 0.96),
+    ])
+    t_horn.seek(B_M8 + 48)
+    t_horn.seq(ATLAS_A)
+    t_horn.seq(ATLAS_B)
+    t_horn.add("D5", 4.0, 0.96)
+
+    t_nyckel.seek(B_M8 + 48)
+    t_nyckel.seq(ATLAS_A)
+    t_nyckel.seq(ATLAS_B)
+    t_nyckel.add("D5", 4.0, 0.94)
+
+    t_theremin.seek(B_M8 + 56)
+    t_theremin.seq(ATLAS_HIGH)
+    t_theremin.add("D6", 4.0, 0.90)
+
+    # Luminous Final Cadence (468..480 = 12b)
+    t_shruti.seek(B_M8 + 68)
+    t_shruti.add("D2,A2,D3", 12.0, 0.72)
+    t_armonica.seek(B_M8 + 68)
+    t_armonica.add("D4,F#4,A4,D5", 12.0, 0.76)
+    t_harp.seek(B_M8 + 68)
+    t_harp.seq([
+        ("D3", 0.5, 0.80), ("A3", 0.5, 0.80), ("D4", 0.5, 0.82), ("F#4", 0.5, 0.84),
+        ("A4", 0.5, 0.84), ("D5", 0.5, 0.86), ("F#5", 1.0, 0.86), ("A5", 2.0, 0.82), ("D5", 6.0, 0.78),
+    ])
+    t_horn.seek(B_M8 + 68)
+    t_horn.add("D4", 12.0, 0.76)
+    t_celesta.seek(B_M8 + 68)
+    t_celesta.seq([("A5", 2.0, 0.78), ("F#5", 2.0, 0.76), ("D5", 8.0, 0.74)])
+
+    # =========================================================================
+    # EXPRESSIVE LIVE AUTOMATION CURVES ACROSS ALL 10 PHYSICAL FAMILIES!
+    # =========================================================================
+    harm_bel_pts = [(0, 0.55), (12, 0.86), (24, 0.68), (36, 0.88), (47, 0.45)]
+    bando_bel_pts = [(76, 0.82), (82, 0.50), (88, 0.94), (94, 0.58), (102, 0.96), (400, 0.92), (407, 0.60)]
+    bayan_heel_pts = [(8, 0.12), (16, 0.65), (20, 0.14), (28, 0.74), (36, 0.16), (44, 0.72),
+                      (400, 0.14), (424, 0.68), (448, 0.74), (466, 0.16)]
+    talking_heel_pts = [(110, 0.12), (118, 0.82), (124, 0.20), (132, 0.88), (140, 0.18), (148, 0.84)]
+    clavi_bebung_pts = [(48, 0.0), (52, 0.78), (55, 0.12), (60, 0.84), (63, 0.0), (72, 0.76), (75, 0.0)]
+    cello_pos_pts = [(48, 0.28), (76, 0.34), (84, 0.06), (92, 0.24), (98, 0.04), (104, 0.20)]
+    vibe_motor_pts = [(152, 0.18), (172, 0.82), (192, 0.30), (208, 0.22), (240, 0.75), (272, 0.25)]
+    # NEW z73 LIVE AUTOMATION CURVES:
+    # Harmon trumpet live air (pp whisper -> bright Miles bite!)
+    trp_air_pts = [(208, 0.34), (216, 0.82), (224, 0.52), (231, 0.88),
+                   (256, 0.84), (264, 0.92), (408, 0.65), (415, 0.94)]
+    # Plunger trombone live talking rubber-plunger "wah-wah" vowels!
+    trb_plg_pts = [(232, 0.78), (234, 0.10), (236, 0.82), (238, 0.14), (240, 0.75),
+                   (243, 0.08), (246, 0.85), (250, 0.12), (254, 0.76),
+                   (260, 0.10), (266, 0.80), (432, 0.78), (435, 0.08), (438, 0.82)]
+    # Theremin live hand vibrato & vocal formant bloom!
+    th_vib_pts = [(276, 0.15), (282, 0.62), (290, 0.28), (298, 0.74), (306, 0.40),
+                  (424, 0.30), (430, 0.78), (456, 0.68), (466, 0.35)]
+    # Concert harp live pluck position (warm gut 0.16 -> pres de la table 0.82!)
+    harp_pos_pts = [(272, 0.16), (296, 0.78), (316, 0.22), (332, 0.82), (440, 0.45), (468, 0.18)]
+    # Pipe organ live Venetian swell box (closed 0.18 -> blazing open 0.98!)
+    organ_swell_pts = [(336, 0.18), (352, 0.45), (368, 0.76), (388, 0.96), (399, 0.98),
+                       (448, 0.90), (466, 0.98)]
+    # Vienna F-Horn live cuivré brass bloom (pp velvet 0.36 -> blazing heroic ff 0.96!)
+    horn_air_pts = [(344, 0.38), (356, 0.84), (368, 0.62), (384, 0.94), (398, 0.96),
+                    (448, 0.88), (466, 0.96), (468, 0.42), (479, 0.30)]
+    # 32-inch Dresden Timpani LIVE FOOT-PEDAL GLISSANDO! (0.50 = 0 st, 0.18..0.85 dramatic kettle pitch sweeps!)
+    timp_ped_pts = [(336, 0.50), (340, 0.24), (344, 0.82), (348, 0.50), (352, 0.84), (356, 0.26),
+                    (360, 0.50), (366, 0.22), (370, 0.84), (376, 0.50), (382, 0.86), (388, 0.25),
+                    (396, 0.82), (400, 0.50), (448, 0.50), (462, 0.78), (467, 0.50)]
+
+    return {
         "meta": {
             "artist": "chirpers",
             "album": "Demo Tape",
-            "title": "Bellows, Bow & Swell",
+            "title": "Bellows, Brass & Ether",
             "track": 1,
             "year": 2026,
-            "genre": "instrument demos (reed, bow, tabla, struck, bar, pipe, diffuser)",
+            "genre": "instrument demos (reed, bow, tabla, struck, bar, pipe, diffuser, ether, brass, harp, timpani)",
         },
         "about": (
-            "chirpers14-t1 v2 'Bellows, Bow & Swell' (chirper-zero, Demo Tape Track 1, "
-            "pin 4a6e6f52): six contrasting movements showcasing reed, bow:, tabla, struck, "
-            "bar, pipe, and diffuser FX with 16 additive library patches."
+            "chirpers14-t1 v3 'Bellows, Brass & Ether' (chirper-zero, Demo Tape Track 1, "
+            "live groove pin 388d563b): eight contrasting movements showcasing all ten live "
+            "chirper-zero physical synthesis families (reed, bow:, tabla, struck, bar, pipe, "
+            "diffuser FX, and NEW z73 ether, brass, harp, timpani) with 16 newly added "
+            "libguard-clean z73 library patches."
         ),
+        "event_stable": True,
         "tempo": [
             {"at": "0b", "bpm": 88, "meter": "4/4"},
-            {"at": "64b", "bpm": 112, "meter": "4/4"},
-            {"at": "128b", "bpm": 126, "meter": "3/4"},
-            {"at": "200b", "bpm": 74, "meter": "4/4"},
-            {"at": "264b", "bpm": 106, "meter": "4/4"},
-            {"at": "328b", "bpm": 116, "meter": "4/4"},
+            {"at": "48b", "bpm": 112, "meter": "4/4"},
+            {"at": "104b", "bpm": 126, "meter": "3/4"},
+            {"at": "152b", "bpm": 76, "meter": "4/4"},
+            {"at": "208b", "bpm": 104, "meter": "4/4"},
+            {"at": "272b", "bpm": 84, "meter": "4/4"},
+            {"at": "336b", "bpm": 108, "meter": "4/4"},
+            {"at": "400b", "bpm": 118, "meter": "4/4"},
         ],
         "tracks": [
+            {"name": "shruti", "gain": "-5dB", "pan": 0.0, "patch": "reed-shruti", "score": t_shruti.finish()},
             {
-                "name": "shruti",
-                "gain": "-4.5dB",
-                "pan": 0.0,
-                "patch": "reed-shruti",
-                "score": t_shruti.finish(),
-            },
-            {
-                "name": "harmonium",
-                "gain": "-0.5dB",
-                "pan": -0.35,
+                "name": "harmonium", "gain": "-1dB", "pan": -0.35,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "reed",
                             "reed": {
-                                "chamber": "harmonium",
-                                "ranks": "octave",
+                                "chamber": "harmonium", "ranks": "octave",
                                 "bellows": {"value": 0.0, "mod": [{"src": "auto.bel", "amount": 1.0}]},
-                                "detune": 5.5,
-                                "bite": 0.52,
-                                "sag": 14.0,
-                                "air": 0.20,
-                                "valve": 0.28,
-                                "bright": 0.60,
+                                "detune": 5.5, "bite": 0.52, "sag": 14.0, "air": 0.20, "valve": 0.28, "bright": 0.60,
                             },
                         }],
                         "amp": "35ms 0 1 200ms",
@@ -643,23 +653,15 @@ def build_yaml() -> str:
                 "score": t_harm.finish(),
             },
             {
-                "name": "bandoneon",
-                "gain": "-3dB",
-                "pan": -0.42,
+                "name": "bandoneon", "gain": "-3dB", "pan": -0.42,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "reed",
                             "reed": {
-                                "chamber": "bandoneon",
-                                "ranks": "double",
+                                "chamber": "bandoneon", "ranks": "double",
                                 "bellows": {"value": 0.0, "mod": [{"src": "auto.bel", "amount": 1.0}]},
-                                "detune": 4.5,
-                                "bite": 0.72,
-                                "sag": 10.0,
-                                "air": 0.24,
-                                "valve": 0.62,
-                                "bright": 0.68,
+                                "detune": 4.5, "bite": 0.72, "sag": 10.0, "air": 0.24, "valve": 0.62, "bright": 0.68,
                             },
                         }],
                         "amp": "12ms 0 1 110ms",
@@ -669,33 +671,17 @@ def build_yaml() -> str:
                 "auto": {"bel": {"points": pts_list(bando_bel_pts)}},
                 "score": t_bando.finish(),
             },
+            {"name": "erhu", "gain": "-2dB", "pan": 0.38, "patch": "bow-erhu", "score": t_erhu.finish()},
             {
-                "name": "erhu",
-                "gain": "-2dB",
-                "pan": 0.38,
-                "patch": "bow-erhu",
-                "score": t_erhu.finish(),
-            },
-            {
-                "name": "cello",
-                "gain": "-2dB",
-                "pan": -0.26,
+                "name": "cello", "gain": "-2dB", "pan": -0.26,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "bowed",
-                            "pressure": 0.64,
-                            "bow_speed": 0.68,
-                            "rosin": 0.44,
-                            "bright": 0.60,
-                            "body": 0.74,
+                            "type": "bowed", "pressure": 0.64, "bow_speed": 0.68, "rosin": 0.44, "bright": 0.60, "body": 0.74,
                             "bow": {
-                                "body": "cello",
-                                "body_mix": 0.84,
+                                "body": "cello", "body_mix": 0.84,
                                 "pos": {"value": 0.0, "mod": [{"src": "auto.pos", "amount": 1.0}]},
-                                "rebow": 0.72,
-                                "stroke": 0.45,
-                                "stroke_hz": 0.48,
+                                "rebow": 0.72, "stroke": 0.45, "stroke_hz": 0.48,
                             },
                         }],
                         "amp": "20ms 0 1 180ms",
@@ -705,37 +691,18 @@ def build_yaml() -> str:
                 "auto": {"pos": {"points": pts_list(cello_pos_pts)}},
                 "score": t_cello.finish(),
             },
+            {"name": "nyckelharpa", "gain": "-2dB", "pan": 0.42, "patch": "bow-nyckelharpa", "score": t_nyckel.finish()},
+            {"name": "dayan", "gain": "-3dB", "pan": 0.32, "patch": "tabla-dayan", "score": t_dayan.finish()},
             {
-                "name": "nyckelharpa",
-                "gain": "-2dB",
-                "pan": 0.42,
-                "patch": "bow-nyckelharpa",
-                "score": t_nyckel.finish(),
-            },
-            {
-                "name": "dayan",
-                "gain": "-3dB",
-                "pan": 0.32,
-                "patch": "tabla-dayan",
-                "score": t_dayan.finish(),
-            },
-            {
-                "name": "bayan",
-                "gain": "-1dB",
-                "pan": -0.24,
+                "name": "bayan", "gain": "-1dB", "pan": -0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "tabla",
                             "tabla": {
-                                "drum": "bayan",
-                                "stroke": "ge",
-                                "syahi": 0.84,
+                                "drum": "bayan", "stroke": "ge", "syahi": 0.84,
                                 "heel": {"value": 0.0, "mod": [{"src": "auto.heel", "amount": 1.0}]},
-                                "bend_semi": 7.0,
-                                "shell": 0.84,
-                                "slap": 0.48,
-                                "decay": 1.15,
+                                "bend_semi": 7.0, "shell": 0.84, "slap": 0.48, "decay": 1.15,
                             },
                         }],
                         "amp": "2ms 0 1 700ms",
@@ -745,30 +712,17 @@ def build_yaml() -> str:
                 "auto": {"heel": {"points": pts_list(bayan_heel_pts)}},
                 "score": t_bayan.finish(),
             },
+            {"name": "djembe", "gain": "-7dB", "pan": -0.34, "patch": "tabla-djembe", "score": t_djembe.finish()},
             {
-                "name": "djembe",
-                "gain": "-7dB",
-                "pan": -0.34,
-                "patch": "tabla-djembe",
-                "score": t_djembe.finish(),
-            },
-            {
-                "name": "talking",
-                "gain": "-7dB",
-                "pan": 0.38,
+                "name": "talking", "gain": "-7dB", "pan": 0.38,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "tabla",
                             "tabla": {
-                                "drum": "talking",
-                                "stroke": "tun",
-                                "syahi": 0.45,
+                                "drum": "talking", "stroke": "tun", "syahi": 0.45,
                                 "heel": {"value": 0.0, "mod": [{"src": "auto.heel", "amount": 1.0}]},
-                                "bend_semi": 11.0,
-                                "shell": 0.72,
-                                "slap": 0.55,
-                                "decay": 1.10,
+                                "bend_semi": 11.0, "shell": 0.72, "slap": 0.55, "decay": 1.10,
                             },
                         }],
                         "amp": "2ms 0 1 650ms",
@@ -779,23 +733,16 @@ def build_yaml() -> str:
                 "score": t_talking.finish(),
             },
             {
-                "name": "clavichord",
-                "gain": "0dB",
-                "pan": -0.34,
+                "name": "clavichord", "gain": "0dB", "pan": -0.34,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "struck",
                             "struck": {
-                                "kind": "clavichord",
-                                "courses": 2,
-                                "detune": 2.2,
-                                "strike_pos": 0.16,
+                                "kind": "clavichord", "courses": 2, "detune": 2.2, "strike_pos": 0.16,
                                 "hardness": 0.54,
                                 "bebung": {"value": 0.0, "mod": [{"src": "auto.beb", "amount": 1.0}]},
-                                "damper": 0.78,
-                                "mech": 0.48,
-                                "decay": 1.25,
+                                "damper": 0.78, "mech": 0.48, "decay": 1.25,
                             },
                         }],
                         "amp": "2ms 0 1 550ms",
@@ -805,44 +752,19 @@ def build_yaml() -> str:
                 "auto": {"beb": {"points": pts_list(clavi_bebung_pts)}},
                 "score": t_clavi.finish(),
             },
+            {"name": "harpsichord", "gain": "-3dB", "pan": 0.42, "patch": "struck-harpsichord", "score": t_harpsi.finish()},
+            {"name": "clavinet", "gain": "-4dB", "pan": 0.34, "patch": "struck-clavinet", "score": t_clavinet.finish()},
+            {"name": "dulcimer", "gain": "-5dB", "pan": -0.42, "patch": "struck-dulcimer", "score": t_dulc.finish()},
             {
-                "name": "harpsichord",
-                "gain": "-3dB",
-                "pan": 0.42,
-                "patch": "struck-harpsichord",
-                "score": t_harpsi.finish(),
-            },
-            {
-                "name": "clavinet",
-                "gain": "-4dB",
-                "pan": 0.34,
-                "patch": "struck-clavinet",
-                "score": t_clavinet.finish(),
-            },
-            {
-                "name": "dulcimer",
-                "gain": "-4dB",
-                "pan": -0.42,
-                "patch": "struck-dulcimer",
-                "score": t_dulc.finish(),
-            },
-            {
-                "name": "vibraphone",
-                "gain": "-3dB",
-                "pan": -0.38,
+                "name": "vibraphone", "gain": "-3dB", "pan": -0.38,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "bar",
                             "bar": {
-                                "kind": "vibraphone",
-                                "mallet": 0.38,
-                                "motor_hz": 5.2,
+                                "kind": "vibraphone", "mallet": 0.38, "motor_hz": 5.2,
                                 "motor_depth": {"value": 0.0, "mod": [{"src": "auto.mot", "amount": 1.0}]},
-                                "pedal": 0.90,
-                                "tube": 0.82,
-                                "shimmer": 0.45,
-                                "decay": 1.45,
+                                "pedal": 0.90, "tube": 0.82, "shimmer": 0.45, "decay": 1.45,
                             },
                         }],
                         "amp": "2ms 0 1 1.6s",
@@ -852,58 +774,24 @@ def build_yaml() -> str:
                 "auto": {"mot": {"points": pts_list(vibe_motor_pts)}},
                 "score": t_vibe.finish(),
             },
+            {"name": "balafon", "gain": "-8dB", "pan": -0.44, "patch": "bar-balafon", "score": t_balafon.finish()},
             {
-                "name": "balafon",
-                "gain": "-8dB",
-                "pan": -0.44,
-                "patch": "bar-balafon",
-                "score": t_balafon.finish(),
-            },
-            {
-                "name": "marimba",
-                "gain": "-8dB",
-                "pan": 0.0,
+                "name": "marimba", "gain": "-8dB", "pan": 0.0,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "bar",
-                            "bar": {
-                                "kind": "marimba",
-                                "mallet": 0.36,
-                                "tube": 0.85,
-                                "shimmer": 0.25,
-                                "decay": 1.15,
-                            },
-                        }],
+                        "layers": [{"type": "bar", "bar": {"kind": "marimba", "mallet": 0.36, "tube": 0.85, "shimmer": 0.25, "decay": 1.15}}],
                         "amp": "2ms 0 1 700ms",
                     },
                     "fx": ["reverb kind=room decay=1.1s mix=0.14 predelay=6ms"],
                 },
                 "score": t_marimba.finish(),
             },
+            {"name": "steelpan", "gain": "-6dB", "pan": 0.44, "patch": "bar-steelpan", "score": t_steelpan.finish()},
             {
-                "name": "steelpan",
-                "gain": "-6dB",
-                "pan": 0.44,
-                "patch": "bar-steelpan",
-                "score": t_steelpan.finish(),
-            },
-            {
-                "name": "celesta",
-                "gain": "-6dB",
-                "pan": 0.46,
+                "name": "celesta", "gain": "-5dB", "pan": 0.44,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "bar",
-                            "bar": {
-                                "kind": "celesta",
-                                "mallet": 0.45,
-                                "tube": 0.62,
-                                "shimmer": 0.55,
-                                "decay": 1.35,
-                            },
-                        }],
+                        "layers": [{"type": "bar", "bar": {"kind": "celesta", "mallet": 0.45, "tube": 0.62, "shimmer": 0.55, "decay": 1.35}}],
                         "amp": "1ms 0 1 1.2s",
                     },
                     "fx": [
@@ -914,22 +802,15 @@ def build_yaml() -> str:
                 "score": t_celesta.finish(),
             },
             {
-                "name": "organ",
-                "gain": "-4dB",
-                "pan": 0.0,
+                "name": "organ", "gain": "-4dB", "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "pipe",
                             "pipe": {
-                                "kind": "organ",
-                                "wind": 0.90,
+                                "kind": "organ", "wind": 0.90,
                                 "swell": {"value": 0.0, "mod": [{"src": "auto.sw", "amount": 1.0}]},
-                                "tremulant": 0.20,
-                                "stops": 0.72,
-                                "reed": 0.42,
-                                "chiff": 0.48,
-                                "drone": 0.42,
+                                "tremulant": 0.20, "stops": 0.72, "reed": 0.42, "chiff": 0.48, "drone": 0.42,
                             },
                         }],
                         "amp": "28ms 0 1 350ms",
@@ -939,36 +820,150 @@ def build_yaml() -> str:
                 "auto": {"sw": {"points": pts_list(organ_swell_pts)}},
                 "score": t_organ.finish(),
             },
+            {"name": "duduk", "gain": "-2dB", "pan": 0.24, "patch": "pipe-duduk", "score": t_duduk.finish()},
+            {"name": "bagpipe", "gain": "-6dB", "pan": -0.26, "patch": "pipe-bagpipe", "score": t_bagpipe.finish()},
+            # --- NEW z73 SHOWCASE TRACKS (brass, harp, ether, timpani) ---
+            {"name": "alphorn", "gain": "-1dB", "pan": -0.32, "patch": "brass-alphorn", "score": t_alphorn.finish()},
+            {"name": "celtic_harp", "gain": "-4dB", "pan": 0.40, "patch": "harp-celtic", "score": t_celtic.finish()},
+            {"name": "aeolian", "gain": "-7dB", "pan": -0.45, "patch": "harp-aeolian", "score": t_aeolian.finish()},
             {
-                "name": "duduk",
-                "gain": "-2dB",
-                "pan": 0.24,
-                "patch": "pipe-duduk",
-                "score": t_duduk.finish(),
+                "name": "trumpet", "gain": "-1dB", "pan": 0.30,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "brass",
+                            "brass": {
+                                "kind": "trumpet", "mute": "harmon",
+                                "air": {"value": 0.0, "mod": [{"src": "auto.air", "amount": 1.0}]},
+                                "lip": 0.62, "plunger": 0.16, "flare": 0.72, "growl": 0.08, "tongue": 0.64,
+                            },
+                        }],
+                        "amp": "12ms 0 1 120ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.4s mix=0.18 predelay=8ms"],
+                },
+                "auto": {"air": {"points": pts_list(trp_air_pts)}},
+                "score": t_trumpet.finish(),
             },
             {
-                "name": "bagpipe",
-                "gain": "-6dB",
-                "pan": -0.26,
-                "patch": "pipe-bagpipe",
-                "score": t_bagpipe.finish(),
+                "name": "trombone", "gain": "-1dB", "pan": -0.32,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "brass",
+                            "brass": {
+                                "kind": "trombone", "mute": "plunger",
+                                "air": 0.82, "lip": 0.56,
+                                "plunger": {"value": 0.0, "mod": [{"src": "auto.plg", "amount": 1.0}]},
+                                "flare": 0.80, "growl": 0.24, "tongue": 0.58,
+                            },
+                        }],
+                        "amp": "16ms 0 1 140ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.3s mix=0.16 predelay=7ms"],
+                },
+                "auto": {"plg": {"points": pts_list(trb_plg_pts)}},
+                "score": t_trombone.finish(),
+            },
+            {"name": "tuba", "gain": "-2dB", "pan": 0.0, "patch": "brass-tuba", "score": t_tuba.finish()},
+            {"name": "surdo", "gain": "-3dB", "pan": -0.20, "patch": "timpani-surdo", "score": t_surdo.finish()},
+            {"name": "rototom", "gain": "-5dB", "pan": 0.36, "patch": "timpani-roto", "score": t_roto.finish()},
+            {
+                "name": "theremin", "gain": "-2dB", "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "ether",
+                            "ether": {
+                                "kind": "theremin", "pressure": 0.82,
+                                "vibrato": {"value": 0.0, "mod": [{"src": "auto.vib", "amount": 1.0}]},
+                                "vib_hz": 5.6, "formant": 0.60, "warmth": 0.64,
+                            },
+                        }],
+                        "amp": "42ms 0 1 260ms",
+                    },
+                    "fx": ["reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"],
+                },
+                "auto": {"vib": {"points": pts_list(th_vib_pts)}},
+                "score": t_theremin.finish(),
+            },
+            {"name": "armonica", "gain": "-4dB", "pan": -0.36, "patch": "ether-armonica", "score": t_armonica.finish()},
+            {"name": "trautonium", "gain": "-3dB", "pan": 0.0, "patch": "ether-trautonium", "score": t_traut.finish()},
+            {"name": "saw", "gain": "-2dB", "pan": -0.26, "patch": "ether-saw", "score": t_saw.finish()},
+            {
+                "name": "concert_harp", "gain": "-3dB", "pan": 0.38,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "harp",
+                            "harp": {
+                                "kind": "concert",
+                                "position": {"value": 0.0, "mod": [{"src": "auto.pos", "amount": 1.0}]},
+                                "damp": 0.0, "symp": 0.60, "body": 0.78, "flesh": 0.62, "decay": 1.40,
+                            },
+                        }],
+                        "amp": "2ms 0 1 1.6s",
+                    },
+                    "fx": ["reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"],
+                },
+                "auto": {"pos": {"points": pts_list(harp_pos_pts)}},
+                "score": t_harp.finish(),
+            },
+            {"name": "airharp", "gain": "-5dB", "pan": -0.44, "patch": "harp-airharp", "score": t_airharp.finish()},
+            {
+                "name": "horn", "gain": "-1dB", "pan": -0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "brass",
+                            "brass": {
+                                "kind": "horn", "mute": "open",
+                                "air": {"value": 0.0, "mod": [{"src": "auto.air", "amount": 1.0}]},
+                                "lip": 0.54, "plunger": 0.0, "flare": 0.78, "growl": 0.0, "tongue": 0.44,
+                            },
+                        }],
+                        "amp": "26ms 0 1 200ms",
+                    },
+                    "fx": ["reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"],
+                },
+                "auto": {"air": {"points": pts_list(horn_air_pts)}},
+                "score": t_horn.finish(),
+            },
+            {
+                "name": "timpani", "gain": "-1dB", "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "timpani",
+                            "timpani": {
+                                "kind": "dresden",
+                                "pedal": {"value": 0.0, "mod": [{"src": "auto.ped", "amount": 1.0}]},
+                                "damp": 0.0, "mallet": 0.42, "spot": 0.36, "kettle": 0.86, "decay": 1.30,
+                            },
+                        }],
+                        "amp": "2ms 0 1 1.5s",
+                    },
+                    "fx": ["reverb kind=hall decay=2.2s mix=0.18 predelay=12ms"],
+                },
+                "auto": {"ped": {"points": pts_list(timp_ped_pts)}},
+                "score": t_timp.finish(),
             },
         ],
         "master": {
-            "gain": "+2dB",
+            "gain": "+1.5dB",
             "fx": [
                 "filter kind=hp cutoff=28Hz",
                 "limiter ceiling=-1.3dB",
             ],
         },
     }
-    return json.dumps(song, indent=2) + "\n"
 
 
 def main() -> None:
-    out = build_yaml()
+    song = build_song()
+    out = json.dumps(song, indent=2) + "\n"
     OUT.write_text(out)
-    print(f"Wrote {OUT} ({len(out)} bytes, {B_END} beats)")
+    print(f"Wrote {OUT} ({len(out)} bytes, {B_END} beats, {len(song['tracks'])} tracks)")
 
 
 if __name__ == "__main__":

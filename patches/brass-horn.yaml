@@ -1,0 +1,16 @@
+# Vienna F-Horn heroic orchestral brass (type: brass)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: horn
+        mute: open
+        air: 0.76
+        lip: 0.52
+        plunger: 0.0
+        flare: 0.74
+        growl: 0.0
+        tongue: 0.44
+  amp: "26ms 0 1 180ms"
+fx:
+  - "reverb kind=hall decay=2.3s mix=0.22 predelay=14ms"
