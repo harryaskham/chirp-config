@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "decay": "2.8s",
+   "mix": 0.24,
+   "predelay": "18ms",
+   "type": "reverb"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "350ms"
+  },
+  "layers": [
+   {
+    "pipe": {
+     "chiff": 0.48,
+     "drone": 0.42,
+     "reed": 0.42,
+     "stops": 0.72,
+     "swell": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0
+     },
+     "tremulant": 0.2,
+     "wind": 0.9
+    },
+    "type": "pipe"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v2 (track organ): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does."
+}

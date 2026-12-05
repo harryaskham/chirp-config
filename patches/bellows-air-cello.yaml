@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "decay": "1.7s",
+   "mix": 0.16,
+   "predelay": "10ms",
+   "type": "reverb"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "body": 0.74,
+    "bow": {
+     "body_mix": 0.84,
+     "pos": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.pos"
+       }
+      ],
+      "value": 0
+     },
+     "rebow": 0.72,
+     "stroke": 0.45,
+     "stroke_hz": 0.48
+    },
+    "bow_speed": 0.68,
+    "pressure": 0.64,
+    "rosin": 0.44,
+    "type": "bowed"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v2 (track cello): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`pos`): give the track that plays it `auto: {pos: \u2026}`, as the song does."
+}

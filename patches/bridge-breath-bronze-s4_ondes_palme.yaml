@@ -1,0 +1,38 @@
+{
+ "about": "Ondes Martenot voice projected through Maurice Martenot's 12-string Diffuseur Palme spruce lyre (type: diffuser, kind: palme). BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s4_ondes_palme): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bright": 0.64,
+   "decay": "3.0s",
+   "mix": 0.62,
+   "spread": 0.88,
+   "type": "diffuser"
+  },
+  {
+   "decay": "2.4s",
+   "mix": 0.22,
+   "predelay": "16ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-8.5dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "d": "140ms",
+   "r": "320ms",
+   "s": 0.94
+  },
+  "layers": [
+   {},
+   {
+    "level": "-12dB",
+    "ratio": 0.5,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

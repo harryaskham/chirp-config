@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "decay": "0.9s",
+   "kind": "room",
+   "mix": 0.12,
+   "predelay": "5ms",
+   "type": "reverb"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "700ms"
+  },
+  "layers": [
+   {
+    "tabla": {
+     "decay": 1.15,
+     "drum": "bayan",
+     "heel": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.heel"
+       }
+      ],
+      "value": 0
+     },
+     "shell": 0.84,
+     "slap": 0.48,
+     "stroke": "ge",
+     "syahi": 0.84
+    },
+    "type": "tabla"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v2 (track bayan): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`heel`): give the track that plays it `auto: {heel: \u2026}`, as the song does."
+}

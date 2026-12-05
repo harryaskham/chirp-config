@@ -1,0 +1,43 @@
+{
+ "about": "Himalayan bronze singing bowl (type: chime, kind: bowl, rim-rubbed sustain and slow 2.8 Hz rim-asymmetry beating doublet). BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s5_bowl): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bright": 0.62,
+   "decay": "3.0s",
+   "mix": 0.48,
+   "spread": 0.85,
+   "type": "diffuser"
+  },
+  {
+   "decay": "3.0s",
+   "mix": 0.26,
+   "predelay": "16ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-3.0dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "50ms",
+   "d": "200ms",
+   "r": "650ms",
+   "s": 0.96
+  },
+  "layers": [
+   {
+    "chime": {
+     "bow": 0.64,
+     "cavity": 0.42,
+     "kind": "bowl",
+     "ombak": 2.8,
+     "strike": 0.22
+    },
+    "decay": "4.8s",
+    "type": "chime"
+   }
+  ]
+ }
+}

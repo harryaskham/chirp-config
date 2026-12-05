@@ -1,0 +1,35 @@
+{
+ "about": "Balinese bronze metallophone (type: chime, kind: gamelan, paired-mode 6.8 Hz ombak acoustic beating shimmer). BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s5_gamelan): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "decay": "2.0s",
+   "mix": 0.2,
+   "predelay": "12ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-3.2dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "180ms",
+   "r": "360ms",
+   "s": 0.94
+  },
+  "layers": [
+   {
+    "chime": {
+     "cavity": 0.5,
+     "kind": "gamelan",
+     "ombak": 6.8,
+     "strike": 0.34
+    },
+    "decay": "3.2s",
+    "type": "chime"
+   }
+  ]
+ }
+}

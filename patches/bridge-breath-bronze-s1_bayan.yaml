@@ -1,0 +1,45 @@
+{
+ "fx": [
+  {
+   "decay": "1.0s",
+   "kind": "room",
+   "mix": 0.12,
+   "predelay": "6ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-5.5dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "140ms",
+   "r": "160ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "tabla": {
+     "decay": 1.15,
+     "drum": "bayan",
+     "heel": {
+      "mod": [
+       {
+        "amount": 0.9,
+        "src": "auto.h"
+       }
+      ],
+      "value": 0
+     },
+     "shell": 0.72,
+     "slap": 0.52,
+     "stroke": "ge"
+    },
+    "type": "tabla"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s1_bayan): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`h`): give the track that plays it `auto: {h: \u2026}`, as the song does."
+}

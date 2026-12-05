@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "decay": "1.3s",
+   "kind": "room",
+   "mix": 0.16,
+   "predelay": "8ms",
+   "type": "reverb"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "550ms"
+  },
+  "layers": [
+   {
+    "struck": {
+     "bebung": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.beb"
+       }
+      ],
+      "value": 0
+     },
+     "damper": 0.78,
+     "decay": 1.25,
+     "detune": 2.2,
+     "hardness": 0.54,
+     "mech": 0.48,
+     "strike_pos": 0.16
+    },
+    "type": "struck"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v2 (track clavichord): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`beb`): give the track that plays it `auto: {beb: \u2026}`, as the song does."
+}

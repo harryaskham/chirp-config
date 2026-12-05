@@ -1,0 +1,48 @@
+{
+ "about": "West African 21-string calabash bridge-harp (type: jawari, body: calabash, gentle nyamoo sizzle, gourd diffuser). BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s3_kora): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bright": 0.62,
+   "decay": "1.2s",
+   "kind": "gourd",
+   "mix": 0.22,
+   "spread": 0.55,
+   "type": "diffuser"
+  },
+  {
+   "decay": "1.2s",
+   "kind": "room",
+   "mix": 0.14,
+   "predelay": "8ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-4.5dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "140ms",
+   "r": "190ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "bright": 0.46,
+    "decay": "2.3s",
+    "jawari": {
+     "bloom": 0.24,
+     "body": "calabash",
+     "body_mix": 0.78,
+     "buzz": 0.18,
+     "jawari": 0.28,
+     "plectrum": 0.34,
+     "pluck_pos": 0.34
+    },
+    "type": "jawari"
+   }
+  ]
+ }
+}

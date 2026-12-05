@@ -1,0 +1,36 @@
+{
+ "fx": [
+  {
+   "decay": "0.9s",
+   "kind": "room",
+   "mix": 0.1,
+   "predelay": "6ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-6.2dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "100ms",
+   "r": "120ms",
+   "s": 0.85
+  },
+  "layers": [
+   {
+    "tabla": {
+     "decay": 0.95,
+     "shell": 0.58,
+     "slap": 0.6,
+     "stroke": "tin",
+     "syahi": 0.94
+    },
+    "type": "tabla"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bridge, Breath & Bronze v1 (track s5_dayan): every extends and override resolved, so it stands by itself."
+}
