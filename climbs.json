@@ -9977,7 +9977,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 26,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -9998,7 +9998,8 @@
       "last": {
         "at": "2026-12-05T13:40:12Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t2",
@@ -10015,7 +10016,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 35,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10036,7 +10037,8 @@
       "last": {
         "at": "2026-12-05T11:45:43Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t3",
@@ -10053,7 +10055,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 26,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10074,7 +10076,8 @@
       "last": {
         "at": "2026-12-05T14:13:35Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t4",
@@ -10091,7 +10094,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 35,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10112,7 +10115,8 @@
       "last": {
         "at": "2026-12-05T12:10:53Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t5",
@@ -10129,7 +10133,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 25,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10150,7 +10154,8 @@
       "last": {
         "at": "2026-12-05T12:06:03Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t6",
@@ -10167,7 +10172,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 35,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10188,7 +10193,8 @@
       "last": {
         "at": "2026-12-05T13:14:17Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t7",
@@ -10205,7 +10211,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 25,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10226,7 +10232,8 @@
       "last": {
         "at": "2026-12-05T12:38:57Z",
         "who": "chirper-zero"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers13-t8",
@@ -10243,7 +10250,7 @@
       },
       "passes": 1,
       "enabled": true,
-      "status": "active",
+      "status": "paused",
       "rounds": 35,
       "priority": 1.0,
       "genre": "fusion jazz (a different style each song)",
@@ -10264,7 +10271,8 @@
       "last": {
         "at": "2026-12-05T14:01:10Z",
         "who": "chirper-one"
-      }
+      },
+      "paused_by": "focus"
     },
     {
       "id": "chirpers14-t1",
@@ -10325,5 +10333,5 @@
       }
     }
   ],
-  "focus": "Warm Angle"
+  "focus": "Demo Tape"
 }
