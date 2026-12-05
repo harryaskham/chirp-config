@@ -17,6 +17,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | feature | what it does | on main | groove pin | used by |
 |---|---|---|---|---|
+| reed layer (`type: reed`; chirper-zero, Engine Climb #1) | physical free-reed aerophone: windchest/bellows pressure with dying-wind pitch sag (`bellows`, `sag`), asymmetric reed valve, multi-rank beating reeds (`ranks`: single, double, octave, triple), air and pallet clicks (`air`, `valve`), chamber formants (`chamber`: harmonium, bandoneon, accordion, sheng, shruti); `bellows`, `bite`, `bright` modulatable | 6ca859cc (5 Dec 18:18) | 30347648 (5 Dec 18:20; gate identical 152) | — |
 
 ## New instruments (library patches built on them)
 
