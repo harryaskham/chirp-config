@@ -10265,6 +10265,64 @@
         "at": "2026-12-05T14:01:10Z",
         "who": "chirper-one"
       }
+    },
+    {
+      "id": "chirpers14-t1",
+      "song": "songs/chirpers14-t1.yaml",
+      "reference": "chirpers — Track 1 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 1 (untitled)",
+        "track": 1,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-05T14:13:47Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 1. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers14-t2",
+      "song": "songs/chirpers14-t2.yaml",
+      "reference": "chirpers — Track 2 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 2 (untitled)",
+        "track": 2,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-05T14:13:47Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Warm Angle"

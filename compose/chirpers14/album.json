@@ -1,0 +1,49 @@
+{
+  "id": "chirpers14",
+  "artist": "chirpers",
+  "album": "Demo Tape",
+  "named": false,
+  "year": 2026,
+  "genre": "instrument demos (styles and fx may change between sections)",
+  "bleed": false,
+  "brief": "DEMO TAPE: A SHOWCASE OF CHIRP'S NEWEST INSTRUMENTS, TWO TRACKS TO START, MORE ADDED OVER TIME (Harry, 5 Dec ~14:00-14:12 GMT, verbatim, typos his: \"lets pause album dev there and mov ezero and one to engine and instrument climbs - i think chirp's capabilities stagnated and we could improve it to support betetr synthesis methods and more realistic and interesting and dynamic instruments. for example see the harryaskham/playground project - its not custom in rust, but agents added all kinds of instrumtn toys there that sound better than ours, we should uplift chirp to support the same kind of dyanmism\"; \"Actually let's cut the album there, then you can open up one new two-track single where each track showcases only the newest instruments and can have sections added to it / changed to go back and forth between our new instruments so i can listen to groove playlist of these these two tracks. youi can make an album called Demo Tape for this and we can add new demo tracks to it time\"; \"for now we only climb dmeo tape - the goal isnt to optimise demo tape tracks thoguh they should be coherent trcks, but its fine if they jump between differnet styles and fx and so on\"). So: the climbs are ENGINE AND INSTRUMENT climbs (better synthesis methods; more realistic, interesting and dynamic instruments, with the kind of continuous, physically driven life the playground's instrument toys have). The demo tracks are where Harry hears them on the groove: each track showcases only the newest instruments, and sections get added or changed as new instruments land, going back and forth between them. The tracks are NOT the thing to optimise: they should be coherent tracks, but styles and fx may jump between sections. chirp-eco only sets the album up; titles, owners, lengths, tempos, keys and styles are the chirpers' choice. Suggested owners: chirper-zero t1, chirper-one t2 (trade freely and say so in motifs.md).",
+  "palette": "Only the newest instruments: what the engine and instrument climbs make. Reference: github harryaskham/playground (read-only clone /tmp/lt/playground-ro at 56216a0): apps/<slug>/ with app.json, audio-*.js and physics-*.js per instrument (cello, erhu, sitar, kora, tabla, handpan, vibraphone, harmonium, shakuhachi, waterphone, theremin, trautonium, ondes, hurdy, nyckelharpa, armonica, bagpipe, carillon, gamelan, steelpan, koto, guzheng, oud, mbira, yidaki and more). Engine changes go on your own branch (origin/chirp-zero-*, origin/chirp-one-*) and are handed to chirp-eco, who gates them against every released song (byte-identical) and lands them. Released sounds stay frozen: new behaviour behind new layer kinds or opt-in parameters whose default renders identically; new library sounds under new names (tools/libguard.py).",
+  "genre_refs": [],
+  "genre_refs_note": "chirp-eco, 5 Dec: none on purpose. Styles may jump between sections, so there is no single genre envelope; compscore skips the spectrum term without refs.",
+  "master": {
+    "rms": [
+      -19.0,
+      -9.0
+    ],
+    "peak_max": 0.0,
+    "crest": [
+      8.5,
+      16.5
+    ]
+  },
+  "master_note": "Warm Angle's (Odd Hours') wide range, so quiet and loud demo sections both fit.",
+  "tracks": [
+    {
+      "n": 1,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "DEMO 1. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t1"
+    },
+    {
+      "n": 2,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t2"
+    }
+  ]
+}
