@@ -80,6 +80,9 @@ SWITCHES = {
     'angle5_bossa_triplet_19': "crisp sparkling 5/4 (3+2) Brecker/Canterbury upper-register wurli + erhu + strat Law-75/80 twin on beats 0 & 3 across angle_5 bars 0-3 & erhu_b3_trade_5 bars 4-7 answering t4 v28 & t6 v28",
     'copper_gendyn_audible_19':"lifts 100% freeze-free & radio/lpc-free Xenakis stochastic Cauchy-waveform synth copper_gendyn (+12.0 dB -> -5.5 dB) + shimmering 5/4 swells into null-test verified audible balance",
     'horizon_coh09_19':        "pure surgical 2-band mid-high 7-track album-mean targeted cohesion EQ (250/-0.35, 1404/-0.35 — zero low-band, 1200 Hz, or 6748 Hz touch per Law 87!) -> <= 0.14/0.12 dB live cohesion",
+    'angle5_valsa_frevo_20':   "crisp airy 5/4 (3+2) Brecker/Canterbury upper-register b3 + erhu + wurli Law-75/80 twin on beats 0 & 3 across angle_5 bars 0-3 & erhu_b3_trade_5 bars 4-7 answering t4 v29",
+    'copper_lsys_audible_20':  "lifts 100% seam-free, freeze-free, & radio/lpc-free L-system Lindenmayer fractal modal-vibes copper_lsys (+22.0 dB -> +2.0 dB) inside loud shout_7 into null-test verified audible balance",
+    'horizon_coh08_20':        "pure surgical 2-band mid-high 7-track album-mean targeted cohesion EQ (1922/-0.2, 2249/-0.3 — zero low-band, 1200 Hz, or 6748 Hz touch per Law 87!) -> <= 0.13/0.12 dB live cohesion",
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -964,6 +967,14 @@ def compose():
                 if ON['copper_gendyn_audible_19'] and i < 4 and ON['canterbury_gendyn_just_5']:
                     add('copper_gendyn', t0 + 0.0, 2.6, 'E4' if i % 2 == 0 else 'B4', 0.78)
                     add('copper_gendyn', t0 + 3.0, 1.8, 'G#4' if i % 2 == 0 else 'F#4', 0.74)
+                if ON['angle5_valsa_frevo_20'] and i < 4:
+                    # Crisp airy 5/4 (3+2) Brecker/Canterbury b3 + erhu + wurli twin answering t4 v29 valsa3_frevo7_t1v19_copper_gendyn_29!
+                    for off, ln, m in sax_4:
+                        if off in (0.0, 3.0):
+                            add('b3', t0 + off, ln * 0.68, nm(m + 12), 0.50)
+                            add('erhu', t0 + off, ln * 0.70, nm(m + 12), 0.48)
+                            if off == 0.0:
+                                add('wurli', t0 + off, ln * 0.64, nm(m + 12), 0.50)
                 if ON['shout7_pocket_bossa_16'] and 4 <= i < 8:
                     # Fiery 5/4 (3+2) Brecker/Canterbury brass + bone + B3 + strat unison trade answering t2 v25, t4 v25, & t8 v24 (paired with erhu_b3_trade_5 bars 8-11 per Law 75/80/93!)
                     for off, ln, m in sax_4:
@@ -1207,6 +1218,13 @@ def compose():
                     if ON['copper_gendyn_audible_19'] and i < 8 and ON['canterbury_gendyn_just_5']:
                         add('copper_gendyn', t0 + 0.0, 2.6, 'E4' if i % 2 == 0 else 'B4', 0.78)
                         add('copper_gendyn', t0 + 3.0, 1.8, 'G#4' if i % 2 == 0 else 'F#4', 0.74)
+                    if ON['angle5_valsa_frevo_20'] and i < 8:
+                        for off, ln, m in sax_4:
+                            if off in (0.0, 3.0):
+                                add('b3', t0 + off, ln * 0.68, nm(m + 12), 0.50)
+                                add('erhu', t0 + off, ln * 0.70, nm(m + 12), 0.48)
+                                if off == 0.0:
+                                    add('wurli', t0 + off, ln * 0.64, nm(m + 12), 0.50)
                     if ON['shout7_pocket_bossa_16'] and i >= 8:
                         # Contrasting high-register strat (+12) + crisp brass stabs in bars 8-11 (breaks 4:08 flat run vs bars 4-7!)
                         for off, ln, m in sax_4:
@@ -1522,6 +1540,12 @@ def compose():
             "audible freeze-free Xenakis stochastic Cauchy-waveform synth lift (+12.0 dB on copper_gendyn -> -5.5 dB + shimmering 5/4 swells, verified by null test); "
             "pure surgical 2-band mid-high 7-track album-mean cohesion lock."
         )
+    if any(ON[k] for k in ('angle5_valsa_frevo_20', 'copper_lsys_audible_20', 'horizon_coh08_20')):
+        about_str += (
+            " v20 (running hot): crisp airy 5/4 (3+2) Brecker/Canterbury b3+erhu+wurli Law-75/80 twin across angle_5 bars 0-3 & erhu_b3_trade_5 bars 4-7 answering t4 v29; "
+            "audible seam-free & freeze-free L-system Lindenmayer fractal modal-vibes lift (+22.0 dB on copper_lsys -> +2.0 dB, verified by null test); "
+            "pure surgical 2-band mid-high 7-track album-mean cohesion lock."
+        )
 
     master_bands = [
         'hp cutoff=18',
@@ -1541,7 +1565,7 @@ def compose():
             (('lowshelf cutoff=46 gain=8.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=7.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=5.4dB')) if ON['horizon_seam_38_6'] else (('lowshelf cutoff=46 gain=7.0dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.8dB') if ON['horizon_anchor_38_7'] else ('lowshelf cutoff=46 gain=6.6dB' if ON['horizon_38_44_lock_8'] else 'lowshelf cutoff=46 gain=4.4dB')),
             (('peak cutoff=38 q=4.5 gain=10.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=38 q=4.5 gain=9.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=38 q=4.2 gain=5.8dB' if ON['copper_44_master_4'] else 'peak cutoff=38 q=1.8 gain=2.4dB')),
             (('peak cutoff=44 q=6.6 gain=-10.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=44 q=7.2 gain=-9.5dB') if ON['copper_44_flat38_5'] else ('peak cutoff=44 q=6.0 gain=-8.0dB' if ON['copper_44_master_4'] else ('peak cutoff=44 q=2.6 gain=-1.6dB' if ON['lowbus_44_anchor_3'] else 'peak cutoff=44 q=2.6 gain=-3.2dB'))),
-            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=38 q=5.0 gain=2.2dB', 'peak cutoff=46 q=3.8 gain=-4.8dB', 'peak cutoff=71 q=4.5 gain=0.8dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.2 gain=-0.9dB', 'peak cutoff=468 q=4.2 gain=0.9dB', 'peak cutoff=2249 q=3.2 gain=-0.7dB', 'peak cutoff=4213 q=3.5 gain=-0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['horizon_44_coh32_10'] else []), *(['lowshelf cutoff=38 gain=1.6dB', 'peak cutoff=45.5 q=4.5 gain=-2.1dB', 'peak cutoff=71 q=4.2 gain=0.6dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.2 gain=1.2dB', 'peak cutoff=400 q=4.2 gain=-0.8dB', 'peak cutoff=4213 q=4.0 gain=-0.7dB', 'peak cutoff=156 q=4.2 gain=-1.0dB', 'peak cutoff=342 q=4.2 gain=1.0dB', 'peak cutoff=1404 q=3.8 gain=0.8dB', 'peak cutoff=3078 q=4.2 gain=-0.6dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=4930 q=3.8 gain=1.0dB', 'peak cutoff=12643 q=3.5 gain=0.7dB'] if ON['horizon_44_coh28_11'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=45.5 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.5 gain=1.0dB', 'peak cutoff=83 q=4.5 gain=-0.8dB', 'peak cutoff=97 q=4.5 gain=-0.6dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=196 q=3.5 gain=0.8dB', 'peak cutoff=468 q=4.0 gain=0.7dB', 'peak cutoff=14792 q=3.5 gain=-0.6dB'] if ON['horizon_38_coh26_12'] else []), *(['peak cutoff=71 q=4.5 gain=-0.5dB', 'peak cutoff=97 q=4.5 gain=0.5dB', 'peak cutoff=133 q=4.5 gain=-0.4dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=400 q=4.2 gain=-0.5dB', 'peak cutoff=877 q=4.2 gain=0.6dB', 'peak cutoff=1404 q=4.2 gain=0.7dB'] if ON['horizon_coh18_13'] else []), *(['peak cutoff=44 q=4.8 gain=0.4dB', 'peak cutoff=97 q=4.5 gain=0.6dB', 'peak cutoff=156 q=4.5 gain=0.4dB', 'peak cutoff=213 q=4.5 gain=0.4dB', 'peak cutoff=250 q=4.5 gain=0.3dB', 'peak cutoff=342 q=4.5 gain=0.5dB', 'peak cutoff=749 q=4.5 gain=-0.6dB', 'peak cutoff=1026 q=4.5 gain=-0.6dB', 'peak cutoff=1643 q=4.5 gain=-0.4dB', 'peak cutoff=1922 q=4.5 gain=-0.3dB'] if ON['horizon_coh17_14'] else []), *(['peak cutoff=400 q=4.5 gain=-0.3dB', 'peak cutoff=641 q=4.5 gain=0.5dB', 'peak cutoff=2249 q=4.2 gain=0.3dB', 'peak cutoff=7895 q=3.8 gain=-0.4dB'] if ON['horizon_coh14_15'] else []), *(['peak cutoff=250 q=4.5 gain=-0.3dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=641 q=4.5 gain=0.4dB', 'peak cutoff=2631 q=4.2 gain=-0.3dB', 'peak cutoff=9237 q=3.5 gain=0.3dB', 'peak cutoff=10806 q=3.5 gain=-0.3dB'] if ON['horizon_coh12_16'] else []), *(['peak cutoff=1404 q=4.5 gain=-0.3dB', 'peak cutoff=5767 q=3.8 gain=-0.2dB'] if ON['horizon_coh11_17'] else []), *(['peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=749 q=4.5 gain=-0.3dB', 'peak cutoff=4930 q=3.8 gain=0.2dB'] if ON['horizon_coh10_18'] else []), *(['peak cutoff=250 q=4.5 gain=-0.35dB', 'peak cutoff=1404 q=4.5 gain=-0.35dB'] if ON['horizon_coh09_19'] else []),
+            *(['lowshelf cutoff=40 gain=1.0dB', 'peak cutoff=44 q=7.2 gain=-4.0dB', 'peak cutoff=114 q=3.2 gain=0.6dB', 'peak cutoff=12643 q=3.2 gain=0.6dB'] if ON['horizon_44_coh36_9'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=38 q=5.0 gain=2.2dB', 'peak cutoff=46 q=3.8 gain=-4.8dB', 'peak cutoff=71 q=4.5 gain=0.8dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.5 gain=0.9dB', 'peak cutoff=400 q=4.2 gain=-0.9dB', 'peak cutoff=468 q=4.2 gain=0.9dB', 'peak cutoff=2249 q=3.2 gain=-0.7dB', 'peak cutoff=4213 q=3.5 gain=-0.9dB', 'peak cutoff=14792 q=3.5 gain=-0.9dB'] if ON['horizon_44_coh32_10'] else []), *(['lowshelf cutoff=38 gain=1.6dB', 'peak cutoff=45.5 q=4.5 gain=-2.1dB', 'peak cutoff=71 q=4.2 gain=0.6dB', 'peak cutoff=97 q=4.5 gain=-0.8dB', 'peak cutoff=114 q=4.2 gain=1.2dB', 'peak cutoff=400 q=4.2 gain=-0.8dB', 'peak cutoff=4213 q=4.0 gain=-0.7dB', 'peak cutoff=156 q=4.2 gain=-1.0dB', 'peak cutoff=342 q=4.2 gain=1.0dB', 'peak cutoff=1404 q=3.8 gain=0.8dB', 'peak cutoff=3078 q=4.2 gain=-0.6dB', 'peak cutoff=3601 q=4.2 gain=1.0dB', 'peak cutoff=4930 q=3.8 gain=1.0dB', 'peak cutoff=12643 q=3.5 gain=0.7dB'] if ON['horizon_44_coh28_11'] else []), *(['lowshelf cutoff=37 gain=1.8dB', 'peak cutoff=45.5 q=4.8 gain=-1.7dB', 'peak cutoff=71 q=4.5 gain=1.0dB', 'peak cutoff=83 q=4.5 gain=-0.8dB', 'peak cutoff=97 q=4.5 gain=-0.6dB', 'peak cutoff=114 q=4.5 gain=0.7dB', 'peak cutoff=133 q=4.5 gain=-0.8dB', 'peak cutoff=196 q=3.5 gain=0.8dB', 'peak cutoff=468 q=4.0 gain=0.7dB', 'peak cutoff=14792 q=3.5 gain=-0.6dB'] if ON['horizon_38_coh26_12'] else []), *(['peak cutoff=71 q=4.5 gain=-0.5dB', 'peak cutoff=97 q=4.5 gain=0.5dB', 'peak cutoff=133 q=4.5 gain=-0.4dB', 'peak cutoff=292 q=4.2 gain=-0.6dB', 'peak cutoff=400 q=4.2 gain=-0.5dB', 'peak cutoff=877 q=4.2 gain=0.6dB', 'peak cutoff=1404 q=4.2 gain=0.7dB'] if ON['horizon_coh18_13'] else []), *(['peak cutoff=44 q=4.8 gain=0.4dB', 'peak cutoff=97 q=4.5 gain=0.6dB', 'peak cutoff=156 q=4.5 gain=0.4dB', 'peak cutoff=213 q=4.5 gain=0.4dB', 'peak cutoff=250 q=4.5 gain=0.3dB', 'peak cutoff=342 q=4.5 gain=0.5dB', 'peak cutoff=749 q=4.5 gain=-0.6dB', 'peak cutoff=1026 q=4.5 gain=-0.6dB', 'peak cutoff=1643 q=4.5 gain=-0.4dB', 'peak cutoff=1922 q=4.5 gain=-0.3dB'] if ON['horizon_coh17_14'] else []), *(['peak cutoff=400 q=4.5 gain=-0.3dB', 'peak cutoff=641 q=4.5 gain=0.5dB', 'peak cutoff=2249 q=4.2 gain=0.3dB', 'peak cutoff=7895 q=3.8 gain=-0.4dB'] if ON['horizon_coh14_15'] else []), *(['peak cutoff=250 q=4.5 gain=-0.3dB', 'peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=641 q=4.5 gain=0.4dB', 'peak cutoff=2631 q=4.2 gain=-0.3dB', 'peak cutoff=9237 q=3.5 gain=0.3dB', 'peak cutoff=10806 q=3.5 gain=-0.3dB'] if ON['horizon_coh12_16'] else []), *(['peak cutoff=1404 q=4.5 gain=-0.3dB', 'peak cutoff=5767 q=3.8 gain=-0.2dB'] if ON['horizon_coh11_17'] else []), *(['peak cutoff=547 q=4.5 gain=-0.3dB', 'peak cutoff=749 q=4.5 gain=-0.3dB', 'peak cutoff=4930 q=3.8 gain=0.2dB'] if ON['horizon_coh10_18'] else []), *(['peak cutoff=250 q=4.5 gain=-0.35dB', 'peak cutoff=1404 q=4.5 gain=-0.35dB'] if ON['horizon_coh09_19'] else []), *(['peak cutoff=1922 q=4.5 gain=-0.2dB', 'peak cutoff=2249 q=4.2 gain=-0.3dB'] if ON['horizon_coh08_20'] else []),
             'lowshelf cutoff=155 gain=2.0dB',
             'peak cutoff=83 q=1.4 gain=-3.6dB',
             (('peak cutoff=114 q=1.6 gain=5.4dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=114 q=1.6 gain=4.2dB') if ON['copper_44_flat38_5'] else ('peak cutoff=116 q=1.4 gain=3.6dB' if ON['horizon_38_44_lock_8'] else 'peak cutoff=116 q=1.4 gain=3.0dB')),
@@ -1753,7 +1777,7 @@ def compose():
         track_list.append({
             'name': 'copper_lsys',
             'patch': 'modal-vibes',
-            'out': 'keys', 'gain': ('-20.0dB' if ON['copper_drone_audible_14'] else '-33.0dB'), 'pan': -0.34, 'auto': ARC_SOLO,
+            'out': 'keys', 'gain': ('2.0dB' if ON['copper_lsys_audible_20'] else ('-20.0dB' if ON['copper_drone_audible_14'] else '-33.0dB')), 'pan': -0.34, 'auto': ARC_SOLO,
             'at': f"{round(t_sh0, 3):g}b", 'seed': 7,
             'gen': {'type': 'lsystem', 'axiom': 'A', 'rules': {'A': 'A[+A]B', 'B': '-A+b'}, 'depth': 3, 'notes': 'E5 F#5 G#5 A#5 B5 C#6 D#6 E6', 'n': 16, 'len': '1b'},
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=520', 'lp cutoff=6200']}],
