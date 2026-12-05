@@ -111,6 +111,9 @@ SWITCHES = {
     'pocket_solo_t1v22_copper_walk_twin_32': 'Law-75 matched dotted-eighth/5-sixteenth syncopated 4/4 Brecker/Canterbury tenor + octave flute + vibes twin across pocket_b bars 0-3 and solo_trade bars 0-3 answering chirper-zero t1 v22 angle5_amber_meridian_22 and copper_walk_audible_22',
     'groove_shouttag11_t3v21_shakti_lsys_twin_32': 'Law-75 matched dotted-eighth/5-sixteenth syncopated 11/8 (3+3+3+2) Shakti/Yaman tenor + octave flute + vibes twin across groove bars 0-7 and shout_tag bars 0-3 answering chirper-zero t3 v21 shakti7_saffron_frevo_21 and silk_lsys_audible_21',
     'amber_profile_7_coh08_32': '7-band spaced album-profile cohesion EQ tightening 37 Hz, 61-114 Hz, 182 Hz, 1026 Hz, and 4213 Hz toward <= 0.09 dB live cohesion across 7 tracks',
+    'heada_shout_t1v23_copper_ca_twin_33': 'Law-75 matched dotted-eighth/5-sixteenth off-grid 11/8 (3+3+3+2) Brecker/Canterbury tenor + octave flute + vibes twin across head_a bars 0-7 and shout bars 0-7 answering chirper-zero t1 v23 angle5_pocket_soul_23 and copper_ca_audible_23',
+    'detour7_shouttag11_t3v23_shakti_ca_twin_33': 'Law-75 matched dotted-eighth/5-sixteenth off-grid odd-meter (7/8 and 11/8) Shakti/Yaman tenor + octave flute + vibes twin across detour_7 bars 0-6 and shout_tag bars 0-3 answering chirper-zero t3 v23 shakti7_saffron_groove_23 and silk_ca_audible_23',
+    'amber_profile_9_coh08_33': '9-band spaced album-profile cohesion EQ tightening 37-44 Hz, 114-182 Hz, 641 Hz, 1026-1200 Hz, 4930 Hz, and 14792 Hz toward <= 0.09 dB live cohesion across 7 tracks',
 }
 ON = dict.fromkeys(SWITCHES, True)
 
@@ -870,6 +873,16 @@ def compose():
                 add('strat',      t0 + 0.0, 0.30, top3, 0.80)
                 add('wah',        t0 + 0.0, 0.65, nm(vB[-1] + 12), 0.86)
             else:
+                if ON['detour7_shouttag11_t3v23_shakti_ca_twin_33']:
+                    # Law-75 matched dotted-eighth/5-sixteenth off-grid odd-meter Shakti/Yaman twin (statement 1/2) in detour_7 bars 0-6 answering chirper-zero's t3 v23 shakti7_saffron_groove_23.
+                    pats = [[(0.25, 0.55), (1.00, 0.55), (2.25, 0.65)], [(0.75, 0.55), (1.50, 0.55), (2.75, 0.55)]]
+                    for j, (dt, ln) in enumerate(pats[i % 2]):
+                        m0 = vB[(i + j) % len(vB)]
+                        lo = m0 if m0 >= 62 else m0 + 12
+                        add('tenor', t0 + dt, ln,        nm(lo), 0.74)
+                        add('flute', t0 + dt, ln + 0.15, nm(lo + 12 if lo < 74 else lo), 0.86)
+                        add('flute', t0 + dt, ln + 0.15, nm(lo), 0.88)
+                        add('vibes', t0 + dt, ln + 0.18, nm(lo + 12 if lo < 74 else lo), 0.60)
                 if ON['detour7_shouttag11_t3v20_shakti_life_twin_31']:
                     # Law-75 matched swing-syncopated odd-meter Shakti/Yaman twin (statement 1/2) in detour_7 bars 0-6 answering chirper-zero's t3 v20 shakti7_prism_duel_20.
                     pat = [(0.33, 0.65), (1.58, 0.65), (2.67, 0.72)] if i % 2 == 0 else [(0.67, 0.65), (1.83, 0.65), (2.83, 0.60)]
@@ -1200,6 +1213,16 @@ def compose():
                     add('flute',      t0 + dt, ln + 0.25, nm(lo + 12), 0.98)
                     add('flute',      t0 + dt, ln + 0.25, nm(lo), 0.96)
                     add('starcaster', t0 + dt, ln + 0.20, nm(lo + 12 if j % 2 == 0 else lo), 0.84)
+            if ON['heada_shout_t1v23_copper_ca_twin_33'] and 0 <= i <= 7:
+                # Law-75 matched dotted-eighth/5-sixteenth off-grid 11/8 (3+3+3+2) Brecker/Canterbury twin (statement 1/2) in head_a bars 0-7 answering chirper-zero's t1 v23 angle5_pocket_soul_23.
+                pats = [[(0.25, 0.55), (1.00, 0.55), (2.25, 0.55), (3.75, 0.55), (4.50, 0.60)], [(0.75, 0.55), (1.50, 0.55), (2.75, 0.55), (4.00, 0.55), (4.75, 0.55)]]
+                for j, (dt, ln) in enumerate(pats[i % 2]):
+                    m0 = vA[(i + j) % len(vA)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('tenor', t0 + dt, ln,        nm(lo), 0.74)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo + 12 if lo < 74 else lo), 0.86)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo), 0.88)
+                    add('vibes', t0 + dt, ln + 0.18, nm(lo + 12 if lo < 74 else lo), 0.60)
             if ON['heada_shout_t1v21_copper_life_twin_31'] and 8 <= i <= 15:
                 # Law-75 matched swing-syncopated alternating 11/8 (3+3+3+2) Brecker/Canterbury twin (statement 1/2) in head_a bars 8-15 answering chirper-zero's t1 v21 angle5_amber_lsys_21.
                 pat = [(0.33, 0.72), (1.83, 0.72), (3.33, 0.80), (4.67, 0.65)] if i % 2 == 0 else [(0.67, 0.72), (2.17, 0.72), (3.67, 0.78), (4.83, 0.55)]
@@ -1671,6 +1694,16 @@ def compose():
                     add('flute',      t0 + dt, ln + 0.25, nm(lo + 12), 0.98)
                     add('flute',      t0 + dt, ln + 0.25, nm(lo), 0.96)
                     add('starcaster', t0 + dt, ln + 0.20, nm(lo + 12 if j % 2 == 0 else lo), 0.84)
+            if ON['heada_shout_t1v23_copper_ca_twin_33'] and 0 <= i <= 7:
+                # Law-75 matched dotted-eighth/5-sixteenth off-grid 11/8 (3+3+3+2) Brecker/Canterbury twin (statement 2/2) in shout bars 0-7 answering chirper-zero's t1 v23 angle5_pocket_soul_23.
+                pats = [[(0.25, 0.55), (1.00, 0.55), (2.25, 0.55), (3.75, 0.55), (4.50, 0.60)], [(0.75, 0.55), (1.50, 0.55), (2.75, 0.55), (4.00, 0.55), (4.75, 0.55)]]
+                for j, (dt, ln) in enumerate(pats[i % 2]):
+                    m0 = vA[(i + j) % len(vA)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('tenor', t0 + dt, ln,        nm(lo), 0.74)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo + 12 if lo < 74 else lo), 0.86)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo), 0.88)
+                    add('vibes', t0 + dt, ln + 0.18, nm(lo + 12 if lo < 74 else lo), 0.60)
             if ON['heada_shout_t1v21_copper_life_twin_31'] and 8 <= i <= 15:
                 # Law-75 matched swing-syncopated alternating 11/8 (3+3+3+2) Brecker/Canterbury twin (statement 2/2) in shout bars 8-15 answering chirper-zero's t1 v21 angle5_amber_lsys_21.
                 pat = [(0.33, 0.72), (1.83, 0.72), (3.33, 0.80), (4.67, 0.65)] if i % 2 == 0 else [(0.67, 0.72), (2.17, 0.72), (3.67, 0.78), (4.83, 0.55)]
@@ -1745,6 +1778,16 @@ def compose():
                     add('flute', t0 + dt, ln + 0.15, nm(lo + 12 if lo < 74 else lo), 0.92)
                     add('flute', t0 + dt, ln + 0.15, nm(lo), 0.86)
                     add('vibes', t0 + dt, ln + 0.20, nm(lo + 12 if lo < 74 else lo), 0.54)
+            if ON['detour7_shouttag11_t3v23_shakti_ca_twin_33'] and 0 <= i <= 3:
+                # Law-75 matched dotted-eighth/5-sixteenth off-grid odd-meter Shakti/Yaman twin (statement 2/2) in shout_tag bars 0-3 answering chirper-zero's t3 v23 shakti7_saffron_groove_23.
+                pats = [[(0.25, 0.55), (1.00, 0.55), (2.25, 0.55), (3.75, 0.55), (4.50, 0.60)], [(0.75, 0.55), (1.50, 0.55), (2.75, 0.55), (4.00, 0.55), (4.75, 0.55)]]
+                for j, (dt, ln) in enumerate(pats[i % 2]):
+                    m0 = vA[(i + j) % len(vA)]
+                    lo = m0 if m0 >= 62 else m0 + 12
+                    add('tenor', t0 + dt, ln,        nm(lo), 0.74)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo + 12 if lo < 74 else lo), 0.86)
+                    add('flute', t0 + dt, ln + 0.15, nm(lo), 0.88)
+                    add('vibes', t0 + dt, ln + 0.18, nm(lo + 12 if lo < 74 else lo), 0.60)
             if ON['detour7_shouttag11_t3v20_shakti_life_twin_31'] and 0 <= i <= 3:
                 # Law-75 matched swing-syncopated odd-meter Shakti/Yaman twin (statement 2/2) in shout_tag bars 0-3 answering chirper-zero's t3 v20 shakti7_prism_duel_20.
                 pat = [(0.33, 0.72), (1.83, 0.72), (3.33, 0.80), (4.67, 0.65)] if i % 2 == 0 else [(0.67, 0.72), (2.17, 0.72), (3.67, 0.78), (4.83, 0.55)]
@@ -2038,6 +2081,7 @@ def compose():
                         *(['peak cutoff=37 q=5.2 gain=0.3dB', 'peak cutoff=44 q=5.5 gain=-0.5dB', 'peak cutoff=71 q=4.0 gain=-0.4dB', 'peak cutoff=83 q=4.2 gain=0.3dB', 'peak cutoff=97 q=4.2 gain=-0.3dB', 'peak cutoff=114 q=4.0 gain=0.4dB', 'peak cutoff=547 q=3.8 gain=0.3dB', 'peak cutoff=1026 q=3.6 gain=-0.4dB', 'peak cutoff=1404 q=3.6 gain=0.2dB', 'peak cutoff=3078 q=3.6 gain=-0.4dB', 'peak cutoff=3601 q=3.8 gain=0.4dB', 'peak cutoff=4213 q=3.6 gain=-0.4dB', 'peak cutoff=14792 q=2.6 gain=0.4dB'] if ON['amber_profile_13_coh10_30'] else []),
                         *(['peak cutoff=37 q=5.5 gain=0.2dB', 'peak cutoff=44 q=5.5 gain=-0.2dB', 'peak cutoff=97 q=4.0 gain=-0.3dB', 'peak cutoff=213 q=3.8 gain=-0.3dB', 'peak cutoff=292 q=3.8 gain=-0.2dB', 'peak cutoff=1200 q=3.6 gain=0.3dB', 'peak cutoff=2631 q=3.6 gain=0.3dB', 'peak cutoff=3601 q=3.8 gain=0.2dB', 'peak cutoff=4930 q=3.6 gain=0.5dB', 'peak cutoff=10806 q=3.0 gain=-0.3dB'] if ON['amber_profile_10_coh10_31'] else []),
                         *(['peak cutoff=37 q=5.5 gain=0.3dB', 'peak cutoff=61 q=4.2 gain=0.2dB', 'peak cutoff=83 q=4.2 gain=0.2dB', 'peak cutoff=114 q=4.0 gain=0.3dB', 'peak cutoff=182 q=3.8 gain=0.3dB', 'peak cutoff=1026 q=3.6 gain=-0.5dB', 'peak cutoff=4213 q=3.6 gain=-0.2dB'] if ON['amber_profile_7_coh08_32'] else []),
+                        *(['peak cutoff=37 q=5.5 gain=0.3dB', 'peak cutoff=44 q=5.5 gain=-0.2dB', 'peak cutoff=114 q=4.0 gain=0.2dB', 'peak cutoff=182 q=3.8 gain=0.2dB', 'peak cutoff=641 q=3.8 gain=-0.2dB', 'peak cutoff=1026 q=3.8 gain=-0.2dB', 'peak cutoff=1200 q=3.8 gain=0.4dB', 'peak cutoff=4930 q=3.6 gain=0.3dB', 'peak cutoff=14792 q=2.6 gain=0.2dB'] if ON['amber_profile_9_coh08_33'] else []),
                         'lp cutoff=15500 q=0.7',
                     ] if ON['tenor_counter_eq_2'] else [
                         'hp cutoff=24',
@@ -2228,6 +2272,7 @@ def compose():
             'fx': [{'type': 'eq', 'bands': ['hp cutoff=220', 'lp cutoff=6200']}, {'type': 'reverb', 'kind': 'plate', 'decay': '1.6s', 'mix': 0.22}],
             'notes': tracks['amber_sax'],
         })
+    v33_any = ON['heada_shout_t1v23_copper_ca_twin_33'] or ON['detour7_shouttag11_t3v23_shakti_ca_twin_33'] or ON['amber_profile_9_coh08_33']
     v32_any = ON['pocket_solo_t1v22_copper_walk_twin_32'] or ON['groove_shouttag11_t3v21_shakti_lsys_twin_32'] or ON['amber_profile_7_coh08_32']
     v31_any = ON['heada_shout_t1v21_copper_life_twin_31'] or ON['detour7_shouttag11_t3v20_shakti_life_twin_31'] or ON['amber_profile_10_coh10_31']
     v30_any = ON['heada_shout_t1v20_copper_lsys_twin_30'] or ON['pocket_solo_t3v19_shakti_drone_twin_30'] or ON['amber_profile_13_coh10_30']
@@ -2258,7 +2303,9 @@ def compose():
     v5_any = ON['talkbox_duffing_5'] or ON['horn_soli_tag_5'] or ON['barberpole_vibes_arc_5']
     v4_any = ON['farfisa_head_funk_4'] or ON['log_drum_pocket_4'] or ON['silk_foreshadow_coda_4']
     v3_any = ON['copper_quote_bridge_3'] or ON['duffing_synthbass_3'] or ON['pocket_chromatic_reharm_3']
-    if v32_any:
+    if v33_any:
+        song['about'] = song['about'].replace(' v1.', ' v33 (Law-75 matched dotted-eighth/5-sixteenth off-grid 11/8 Brecker/Canterbury twin across head_a & shout bars 0-7 answering t1 v23, dotted-eighth/5-sixteenth off-grid 7/8 & 11/8 Shakti/Yaman twin across detour_7 & shout_tag answering t3 v23, and 9-band spaced album-profile cohesion EQ).')
+    elif v32_any:
         song['about'] = song['about'].replace(' v1.', ' v32 (Law-75 matched dotted-eighth/5-sixteenth syncopated 4/4 Brecker/Canterbury twin across pocket_b & solo_trade bars 0-3 answering t1 v22, Law-75 matched dotted-eighth/5-sixteenth syncopated 11/8 Shakti/Yaman twin across groove bars 0-7 & shout_tag bars 0-3 answering t3 v21, and 7-band spaced album-profile cohesion EQ).')
     elif v31_any:
         song['about'] = song['about'].replace(' v1.', ' v31 (Law-75 matched swing-syncopated alternating 11/8 Brecker/Canterbury twin across head_a & shout bars 8-15 answering t1 v21, Law-75 matched swing-syncopated odd-meter Shakti/Yaman twin across detour_7 & shout_tag bars 0-3 answering t3 v20, and 10-band spaced album-profile cohesion EQ).')
