@@ -1,0 +1,38 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "280ms"
+  },
+  "layers": [
+   {
+    "tabla": {
+     "bend_semi": 4.2,
+     "drum": "bayan",
+     "heel": {
+      "mod": [
+       {
+        "amount": 0.52,
+        "src": "lfo.heel"
+       }
+      ],
+      "value": 0.25
+     },
+     "shell": 0.7,
+     "stroke": "ge",
+     "syahi": 0.78
+    },
+    "type": "tabla"
+   }
+  ],
+  "lfo": {
+   "heel": {
+    "rate": "0.42hz"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Tonewheel, Tape & Belfry v2 (track tabla_bayan): every extends and override resolved, so it stands by itself."
+}

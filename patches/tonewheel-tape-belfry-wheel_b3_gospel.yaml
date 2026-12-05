@@ -1,0 +1,61 @@
+{
+ "fx": [
+  {
+   "depth": 0.72,
+   "mix": 0.78,
+   "speed": 6.2,
+   "type": "rotary"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "40ms"
+  },
+  "layers": [
+   {
+    "type": "wheel",
+    "wheel": {
+     "click": 0.52,
+     "drive": 0.54,
+     "leakage": 0.26,
+     "perc": "second",
+     "perc_level": 0.65,
+     "registration": "888888888",
+     "scanner": "c3",
+     "swell": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "lfo.sw"
+       }
+      ],
+      "value": 0.65
+     },
+     "upper": {
+      "mod": [
+       {
+        "amount": 0.45,
+        "src": "lfo.bars"
+       }
+      ],
+      "value": 0.45
+     }
+    }
+   }
+  ],
+  "lfo": {
+   "bars": {
+    "rate": "0.18hz"
+   },
+   "sw": {
+    "rate": "0.28hz",
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Tonewheel, Tape & Belfry v2 (track wheel_b3_gospel): every extends and override resolved, so it stands by itself."
+}

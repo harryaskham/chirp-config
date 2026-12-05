@@ -1,0 +1,26 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "30ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "tron": {
+     "bank": "choir",
+     "clunk": 0.36,
+     "drive": 0.36,
+     "hiss": 0.28,
+     "sag": 0.48,
+     "tone": 0.62,
+     "wow": 0.44
+    },
+    "type": "tron"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Tonewheel, Tape & Belfry v2 (track tron_choir): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,50 @@
+{
+ "fx": [
+  {
+   "bright": 0.54,
+   "decay": "0.9s",
+   "kind": "gourd",
+   "mix": 0.18,
+   "spread": 0.45,
+   "type": "diffuser"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "hurdy": {
+     "buzz": {
+      "mod": [
+       {
+        "amount": 0.74,
+        "src": "lfo.chien"
+       }
+      ],
+      "value": 0.14
+     },
+     "crank": 0.84,
+     "drone": 0.56,
+     "drone_pitch": "D3",
+     "rosin": 0.3,
+     "spread": 0.58,
+     "tangent": 0.48
+    },
+    "type": "hurdy"
+   }
+  ],
+  "lfo": {
+   "chien": {
+    "rate": "0.67hz",
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Tonewheel, Tape & Belfry v2 (track hurdy_vielle): every extends and override resolved, so it stands by itself."
+}

@@ -8,6 +8,9 @@
    "type": "reverb"
   }
  ],
+ "play": {
+  "event_stable": true
+ },
  "synth": {
   "amp": {
    "a": "2ms",
@@ -26,5 +29,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v2 (track marimba): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v3 (track marimba): every extends and override resolved, so it stands by itself."
 }
