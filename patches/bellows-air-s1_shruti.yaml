@@ -1,0 +1,49 @@
+{
+ "about": "Varanasi wooden shruti box drone (type: reed, chamber: shruti, octave bass+mid reeds, deep breathing bellows warmth). BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v1 (track s1_shruti): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`b`): give the track that plays it `auto: {b: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "decay": "2.0s",
+   "mix": 0.22,
+   "predelay": "14ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-7.5dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "160ms",
+   "d": "200ms",
+   "r": "420ms",
+   "s": 0.96
+  },
+  "layers": [
+   {
+    "reed": {
+     "air": 0.42,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 0.92,
+        "src": "auto.b"
+       },
+       {
+        "amount": 0.08,
+        "src": "vel"
+       }
+      ],
+      "value": 0
+     },
+     "chamber": "shruti",
+     "detune": 2.4,
+     "ranks": "octave",
+     "sag": 0.48,
+     "valve": 0.1
+    },
+    "type": "reed"
+   }
+  ]
+ }
+}

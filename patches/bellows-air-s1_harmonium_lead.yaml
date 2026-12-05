@@ -1,0 +1,47 @@
+{
+ "about": "Hand-pumped Indian teakwood harmonium (type: reed, chamber: harmonium, double chorused reeds, live bellows expression). BANKED by tools/patchbank.py (05 Dec 2026) from Bellows & Air v1 (track s1_harmonium_lead): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`b`): give the track that plays it `auto: {b: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "decay": "1.7s",
+   "mix": 0.18,
+   "predelay": "10ms",
+   "type": "reverb"
+  }
+ ],
+ "gain": "-4.5dB",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "d": "110ms",
+   "r": "180ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "reed": {
+     "air": 0.3,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 0.92,
+        "src": "auto.b"
+       },
+       {
+        "amount": 0.08,
+        "src": "vel"
+       }
+      ],
+      "value": 0
+     },
+     "detune": 4.4,
+     "sag": 0.42,
+     "valve": 0.36
+    },
+    "type": "reed"
+   }
+  ]
+ }
+}
