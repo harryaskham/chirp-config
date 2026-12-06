@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: mandolin
+      mandolin:
+        kind: charango
+        body: 0.72
+        course: 0.84
+        bright: 0.76
+        spread: 0.76
+        tremolo: 0.72
+        pick: 0.66
+        mute: 0.0
+  amp: "2ms 0 1 360ms"
+fx:
+  - type: aura
+    kind: dolbya
+    warmth: 0.35
+    amount: 0.65
+    freq: "2600hz"
+    mix: 0.60

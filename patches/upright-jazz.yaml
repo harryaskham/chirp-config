@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: upright
+      upright:
+        kind: upright
+        body: 0.80
+        bright: 0.46
+        sustain: 0.74
+        spread: 0.68
+        slap: 0.28
+        bend: 0.0
+        bow: 0.0
+  amp: "2ms 0 1 450ms"
+fx:
+  - type: aura
+    kind: pultec
+    warmth: 0.45
+    amount: 0.60
+    freq: "65hz"
+    mix: 0.65

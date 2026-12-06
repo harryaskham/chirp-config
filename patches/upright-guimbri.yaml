@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: upright
+      upright:
+        kind: guimbri
+        body: 0.82
+        bright: 0.55
+        sustain: 0.64
+        spread: 0.68
+        slap: 0.72
+        bend: 0.0
+        bow: 0.0
+  amp: "2ms 0 1 400ms"

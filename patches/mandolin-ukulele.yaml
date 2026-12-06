@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: mandolin
+      mandolin:
+        kind: ukulele
+        body: 0.76
+        course: 0.25
+        bright: 0.50
+        spread: 0.68
+        tremolo: 0.0
+        pick: 0.34
+        mute: 0.0
+  amp: "2ms 0 1 380ms"

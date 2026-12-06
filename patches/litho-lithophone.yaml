@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: litho
+      litho:
+        kind: lithophone
+        mallet: 0.72
+        cavity: 0.70
+        decay: "2.2s"
+        spread: 0.72
+        bow: 0.0
+        shake: 0.0
+        damp: 0.0
+  amp: "2ms 0 1 650ms"

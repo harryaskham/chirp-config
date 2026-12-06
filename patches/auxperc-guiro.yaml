@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: auxperc
+      auxperc:
+        kind: guiro
+        bright: 0.68
+        decay: "0.8s"
+        spread: 0.70
+        scrape: 0.82
+        bend: 0.0
+        damp: 0.0
+  amp: "2ms 0 1 300ms"

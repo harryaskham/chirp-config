@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: upright
+      upright:
+        kind: guitarron
+        body: 0.84
+        bright: 0.50
+        sustain: 0.76
+        spread: 0.72
+        slap: 0.25
+        bend: 0.0
+        bow: 0.0
+  amp: "2ms 0 1 480ms"
+fx:
+  - type: aura
+    kind: dbx120
+    warmth: 0.40
+    amount: 0.55
+    freq: "78hz"
+    mix: 0.55

@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: upright
+      upright:
+        kind: slapbass
+        body: 0.76
+        bright: 0.64
+        sustain: 0.62
+        spread: 0.68
+        slap: 0.88
+        bend: 0.0
+        bow: 0.0
+  amp: "2ms 0 1 380ms"

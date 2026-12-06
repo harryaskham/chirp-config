@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: litho
+      litho:
+        kind: slitdrum
+        mallet: 0.60
+        cavity: 0.84
+        decay: "1.1s"
+        spread: 0.72
+        bow: 0.0
+        shake: 0.0
+        damp: 0.0
+  amp: "2ms 0 1 450ms"

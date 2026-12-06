@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: mandolin
+      mandolin:
+        kind: tres
+        body: 0.74
+        course: 0.80
+        bright: 0.74
+        spread: 0.74
+        tremolo: 0.0
+        pick: 0.70
+        mute: 0.0
+  amp: "2ms 0 1 350ms"

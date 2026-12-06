@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: litho
+      litho:
+        kind: angklung
+        mallet: 0.65
+        cavity: 0.78
+        decay: "0.7s"
+        spread: 0.76
+        bow: 0.0
+        shake: 0.85
+        damp: 0.0
+  amp: "2ms 0 1 420ms"

@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: auxperc
+      auxperc:
+        kind: vibraslap
+        bright: 0.70
+        decay: "1.8s"
+        spread: 0.74
+        scrape: 0.0
+        bend: 0.0
+        damp: 0.0
+  amp: "2ms 0 1 500ms"

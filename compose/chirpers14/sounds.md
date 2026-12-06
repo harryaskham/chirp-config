@@ -196,3 +196,28 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/plasma-tesla.yaml` | `type: plasma` | `tesla` | Singing high-voltage Tesla-coil corona arc discharge | `chirpers14-t1` v6 |
 | `patches/plasma-shortwave.yaml` | `type: plasma` | `shortwave` | SSB heterodyne shortwave radio & numbers-station chimes through Echorec | `chirpers14-t1` v6 |
 | `patches/granular-dx-cloud.yaml` | `type: dx` + `granular` | `bell` + `octave` | DX7 tubular bell blooming into stereo octave granular microsound cloud | `chirpers14-t1` v6 |
+
+## Stone/bronze/bamboo idiophones, acoustic & fretless basses, auxiliary percussion, double-course folk lutes & Aura character FX (`litho`, `upright`, `auxperc`, `mandolin`, `aura`, pin `495976da`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/litho-lithophone.yaml` | `type: litho` | `lithophone` | Vietnamese *dan da* / Cumbrian slate stone bars with mineral mallet thud | `chirpers14-t2` v6 |
+| `patches/litho-crotales.yaml` | `type: litho` | `crotales` | Orchestral antique cast-bronze discs with live continuous singing bow halo | `chirpers14-t2` v6 |
+| `patches/litho-angklung.yaml` | `type: litho` | `angklung` | Indonesian Sundanese octave-paired hollow bamboo rattle cloud | `chirpers14-t2` v6 |
+| `patches/litho-slitdrum.yaml` | `type: litho` | `slitdrum` | Hollowed-log dual-lip wooden slit drum | `chirpers14-t2` v6 |
+| `patches/litho-cristal.yaml` | `type: litho` + `aura` | `cristal` + `aphex` | 1952 Baschet Cristal wet-finger bowed glass rods brightened through Aphex Aural Exciter air | `chirpers14-t2` v6 |
+| `patches/upright-jazz.yaml` | `type: upright` + `aura` | `upright` + `pultec` | Carved spruce/maple jazz walking double bass weighted through Pultec EQP-1A low-end trick | `chirpers14-t2` v6 |
+| `patches/upright-slap.yaml` | `type: upright` | `slapbass` | Rockabilly/bluegrass percussive ebony-fingerboard slap contrabass | `chirpers14-t2` v6 |
+| `patches/upright-fretless.yaml` | `type: upright` + `aura` | `fretless` + `iron` | Jaco-style epoxy-board fretless bass with delayed `"mwah"` bloom through Neve/API iron transformer | `chirpers14-t2` v6 |
+| `patches/upright-guimbri.yaml` | `type: upright` | `guimbri` | Moroccan Gnawa 3-string camel-skin rectangular box bass (*sintir*) | `chirpers14-t2` v6 |
+| `patches/upright-guitarron.yaml` | `type: upright` + `aura` | `guitarron` + `dbx120` | Mexican Mariachi V-back octave-paired cedar bass deepened via dbx 120XP -1 octave subharmonic synth | `chirpers14-t2` v6 |
+| `patches/auxperc-tambourine.yaml` | `type: auxperc` | `tambourine` | Hammered brass zill frame tambourine with live thumb-roll shimmer | `chirpers14-t2` v6 |
+| `patches/auxperc-cabasa.yaml` | `type: auxperc` | `cabasa` | Brazilian Afuche steel-bead chain twisted across ribbed stainless cylinder | `chirpers14-t2` v6 |
+| `patches/auxperc-guiro.yaml` | `type: auxperc` | `guiro` | Cuban hollowed-gourd notched stick scraper | `chirpers14-t2` v6 |
+| `patches/auxperc-vibraslap.yaml` | `type: auxperc` | `vibraslap` | Jawbone flexing-wire wooden rattle box with decelerating loose tooth chatter | `chirpers14-t2` v6 |
+| `patches/auxperc-cuica.yaml` | `type: auxperc` | `cuica` | Brazilian Samba wet-cloth friction drum with live thumb pitch whoops | `chirpers14-t2` v6 |
+| `patches/mandolin-f5.yaml` | `type: mandolin` | `mandolin` | 1923 Gibson F-5 / Neapolitan double-course mandolin with live alternating plectrum tremolo | `chirpers14-t2` v6 |
+| `patches/mandolin-bouzouki.yaml` | `type: mandolin` | `bouzouki` | Greek *Tetrachordo* octave-paired pear-body bouzouki | `chirpers14-t2` v6 |
+| `patches/mandolin-charango.yaml` | `type: mandolin` + `aura` | `charango` + `dolbya` | Andean 10-string re-entrant *charango* lifted with Dolby-A Band-4 air expansion | `chirpers14-t2` v6 |
+| `patches/mandolin-ukulele.yaml` | `type: mandolin` | `ukulele` | Hawaiian Koa-wood 4-string nylon ukulele | `chirpers14-t2` v6 |
+| `patches/mandolin-tres.yaml` | `type: mandolin` | `tres` | Cuban 3-course steel *Tres* driving Son Montuno *guajeos* | `chirpers14-t2` v6 |

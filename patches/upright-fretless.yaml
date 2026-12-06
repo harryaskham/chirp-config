@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: upright
+      upright:
+        kind: fretless
+        body: 0.72
+        bright: 0.68
+        sustain: 0.82
+        spread: 0.68
+        slap: 0.82
+        bend: 0.0
+        bow: 0.0
+  amp: "2ms 0 1 550ms"
+fx:
+  - type: aura
+    kind: iron
+    warmth: 0.60
+    amount: 0.55
+    freq: "240hz"
+    mix: 0.60

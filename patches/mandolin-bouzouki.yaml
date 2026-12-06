@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: mandolin
+      mandolin:
+        kind: bouzouki
+        body: 0.78
+        course: 0.82
+        bright: 0.72
+        spread: 0.76
+        tremolo: 0.55
+        pick: 0.62
+        mute: 0.0
+  amp: "2ms 0 1 420ms"

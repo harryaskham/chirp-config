@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: auxperc
+      auxperc:
+        kind: tambourine
+        bright: 0.74
+        decay: "1.0s"
+        spread: 0.74
+        scrape: 0.45
+        bend: 0.0
+        damp: 0.0
+  amp: "2ms 0 1 350ms"

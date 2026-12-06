@@ -1,0 +1,20 @@
+synth:
+  layers:
+    - type: litho
+      litho:
+        kind: cristal
+        mallet: 0.45
+        cavity: 0.78
+        decay: "2.8s"
+        spread: 0.80
+        bow: 0.80
+        shake: 0.0
+        damp: 0.0
+  amp: "15ms 0 1 700ms"
+fx:
+  - type: aura
+    kind: aphex
+    warmth: 0.45
+    amount: 0.65
+    freq: "1800hz"
+    mix: 0.60
