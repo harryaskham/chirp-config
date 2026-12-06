@@ -1,0 +1,20 @@
+{
+  "about": "1983 Ahh/Fresh vocal battle-record vinyl groove with baby/chirp wrist scrubbing.",
+  "synth": {
+    "layers": [
+      {
+        "type": "scratch",
+        "scratch": {
+          "kind": "fresh",
+          "platter": 1.0,
+          "fader": 1.0,
+          "crackle": 0.18,
+          "torque": 0.74,
+          "cartridge": 0.68,
+          "pattern": 0.82
+        }
+      }
+    ],
+    "amp": "4ms 0 0.90 140ms"
+  }
+}

@@ -394,3 +394,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/spring-spaceecho.yaml` | `type: spring` | `spaceecho` | 1974 Roland RE-201 Space Echo dual-spring tank with tight metallic dub mid-bark | `chirpers14-t1` v12 |
 | `patches/spring-tubby.yaml` | `type: spring` | `tubby` | King Tubby Fisher Spacexpander dub spring tank with resonant clang and long wash | `chirpers14-t1` v12 |
 | `patches/spring-vermona.yaml` | `type: spring` | `vermona` | Vermona Retroverb exposed physical spring tank with mechanical shake-crash rattle | `chirpers14-t1` v12 |
+
+## Classic speech chips, talkbox & direct-drive vinyl battle scratching (`phoneme`, `scratch`, pin `818eadf0`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/phoneme-tms5220.yaml` | `type: phoneme` | `tms5220` | 1978 TI Speak & Spell chirp-excited LPC-10 lattice + 8 kHz clock step | `chirpers14-t1` v13 |
+| `patches/phoneme-votrax.yaml` | `type: phoneme` | `votrax` | 1980 Kraftwerk Votrax SC-01 cascade switched-capacitor phoneme chip | `chirpers14-t1` v13 |
+| `patches/phoneme-talkbox.yaml` | `type: phoneme` | `talkbox` | 1973 Heil tube-in-mouth overdriven funk vocal-tract talkbox lead | `chirpers14-t1` v13 |
+| `patches/phoneme-klatt.yaml` | `type: phoneme` | `klatt` | 1980 Dennis Klatt MIT cascade+parallel glottal/nasal singing formant synth | `chirpers14-t1` v13 |
+| `patches/phoneme-robot.yaml` | `type: phoneme` | `robot` | Poly-carrier harmonic chordal metallic speech and vocoder-voice synthesizer | `chirpers14-t1` v13 |
+| `patches/scratch-fresh.yaml` | `type: scratch` | `fresh` | 1983 Ahh/Fresh vocal battle-record vinyl groove with baby/chirp scrubbing | `chirpers14-t1` v13 |
+| `patches/scratch-horn.yaml` | `type: scratch` | `horn` | 1970s funk brass/orchestra-hit vinyl stab with transformer/crab fader cuts | `chirpers14-t1` v13 |
+| `patches/scratch-rhodes.yaml` | `type: scratch` | `rhodes` | Dusty jazz-hop electric-piano minor-7th vinyl groove with warp and backspin | `chirpers14-t1` v13 |
+| `patches/scratch-break.yaml` | `type: scratch` | `break` | Funky kick-snare-hat drum-break vinyl groove scrubbed with flare fader cuts | `chirpers14-t1` v13 |
+| `patches/scratch-siren.yaml` | `type: scratch` | `siren` | Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop | `chirpers14-t1` v13 |

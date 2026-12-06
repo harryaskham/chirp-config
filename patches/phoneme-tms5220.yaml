@@ -1,0 +1,20 @@
+{
+  "about": "1978 Texas Instruments Speak & Spell TMS5220 chirp-excited LPC-10 speech synth.",
+  "synth": {
+    "layers": [
+      {
+        "type": "phoneme",
+        "phoneme": {
+          "kind": "tms5220",
+          "vowel": 0.48,
+          "gender": 0.0,
+          "bend": 0.28,
+          "breath": 0.12,
+          "vibrato": 0.16,
+          "drive": 0.3
+        }
+      }
+    ],
+    "amp": "10ms 0 0.90 220ms"
+  }
+}

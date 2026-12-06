@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t1 v12 'Subharmonic Springs, Mu-Tron Wah & H3000 Crystals' (z82 pin 848b7cb4).
+"""Generate chirpers14-t1 v13 'Speak-&-Spell Formants, Battle Scratches, Simmons Toms & Binaural Headspace' (z83 pin 818eadf0).
 
-Showcase of ALL FOUR newly live z82 engines — subharm (all 5 Just-Intonation subharmonic &
-polyrhythmic ladder modes), envfilter (all 5 optical vactrol auto-wah, Bassballs, S&H &
-vowel-envelope filters), harmony (all 5 Eventide H3000 WSOLA dual-voice harmonizers &
-Crystals), and spring (all 5 physical helical-waveguide spring reverb tanks) — across 7
-contrasting rondo movements (464 beats, ~265 s), unified by the D-Dorian 'Atlas' motif and
-written as songfmt-clean JSON:
+Showcase of ALL FOUR newly live z83 engines — phoneme (all 5 classic vocal-tract & chip speech
+synthesizers), scratch (all 5 physical vinyl turntable & battle-mixer grooves), edrum (all 5
+1970s-1980s analog electronic drums & Buchla LPG percussion), and binaural (all 5 3D HRTF
+Woodworth/pinna spatializer profiles) — across 7 contrasting rondo movements (464 beats,
+~273 s), unified by the D-Dorian 'Atlas' motif and written as songfmt-clean JSON:
 
-  M1 (0..32b,    88 bpm 4/4): Hushed Partch Undertone Dawn, Fender 6G15 Surf Drip & Crystals
-  M2 (32..96b,   96 bpm 4/4): Mu-Tron III Funk Clavi, Bassballs & Subacid Pocket
-  M3 (96..160b, 112 bpm 4/4): Polyclock 3:4:5:7, Oberheim Step-Filter & H3000 Twin-Lead
-  M4 (160..232b,106 bpm 4/4): King Tubby Dub Springs, Talking Vowel-Wah & Quartal Shimmer
-  M5 (232..280b,122 bpm 3/4): Mixtur Choral Stack, Vermona Spring-Crash & MicroPitch Waltz
-  M6 (280..336b, 96 bpm 4/4): Hushed Undertone Cathedral, Quartal Mist & Crystal Meditation
-  M7 (336..464b, 96->112->88): Faithful M2 Funk Return (336..384), Grand All-4 z82 Climax
+  M1 (0..32b,    88 bpm 4/4): Hushed Klatt Cathedral, Dusty Rhodes Vinyl & Binaural Overhead Dawn
+  M2 (32..96b,   96 bpm 4/4): 1983 Battle-Record Funk — 'Ahh/Fresh', Talkbox & Simmons SDS-V
+  M3 (96..160b, 112 bpm 4/4): Kraftwerk Votrax, Speak-&-Spell Glitch, Synare UFOs & 3D Orbit
+  M4 (160..232b,106 bpm 4/4): Cosmic Dub Siren Spin-Stop, Robot Vocoder Choir & Headphone HRTF
+  M5 (232..280b,122 bpm 3/4): Dusty Rhodes Backspin, Klatt Vocal & Buchla LPG Bongo 3/4 Waltz
+  M6 (280..336b, 96 bpm 4/4): Whisper-Hushed Klatt Choir, Vinyl Crackle & Binaural Overhead Bridge
+  M7 (336..464b, 96->112->88): Faithful M2 Funk Return (336..384), Grand All-4 z83 Climax
                               (384..432), and Faithful Hushed M1 Dawn Coda (432..464)
 """
 
@@ -113,346 +112,351 @@ BASS_ROOTS = ["D2", "C2", "B1", "A1", "G1", "A1", "C2", "D2"]
 
 def write_dawn_coda(
     start: int,
-    t_sub_undertone: Lane,
-    t_spr_fender: Lane,
-    t_harm_crystal: Lane,
+    t_ph_klatt: Lane,
+    t_sc_rhodes: Lane,
+    t_ed_lpg: Lane,
 ) -> None:
-    """Exact 8-bar (32-beat) hushed Partch undertone + Fender 6G15 + Crystal motif (M1 & Coda)."""
-    t_sub_undertone.seek(start)
+    """Faithful 8-bar (32-beat) hushed Klatt + dusty Rhodes vinyl + LPG bongo dawn/coda."""
+    t_ph_klatt.seek(start)
     for ch, d in [("D4,A4", 8.0), ("C4,G4", 8.0), ("B3,F4", 8.0), ("D4,A4", 8.0)]:
-        t_sub_undertone.add(ch, d, 0.44)
+        t_ph_klatt.add(ch, d, 0.44)
 
-    for b_off, p in [
-        (0, "D4"), (4, "F4"), (8, "A4"), (12, "G4"), (16, "E4"),
-        (20, "A4"), (24, "G4"), (28, "D4"),
-    ]:
-        t_spr_fender.seek(start + b_off)
-        t_spr_fender.add(p, 2.0, 0.56)
+    for b_off, p in [(0, "D3"), (8, "C3"), (16, "B2"), (24, "D3")]:
+        t_sc_rhodes.seek(start + b_off)
+        t_sc_rhodes.add(p, 6.0, 0.48)
 
-    for b_off, p in [(2, "A4"), (12, "C5"), (22, "D5")]:
-        t_harm_crystal.seek(start + b_off)
-        t_harm_crystal.add(p, 5.0, 0.50)
+    for b_off, p in [(2, "D4"), (6, "A3"), (10, "F3"), (14, "G3"), (18, "A3"), (22, "F3"), (26, "D3")]:
+        t_ed_lpg.seek(start + b_off)
+        t_ed_lpg.add(p, 1.5, 0.46)
 
 
 def write_m2_groove(
     start: int,
     bars: int,
-    t_sub_subacid: Lane,
-    t_ef_mutron: Lane,
-    t_ef_bassball: Lane,
-    t_spr_accutronics: Lane,
+    t_bass: Lane,
+    t_sc_fresh: Lane,
+    t_sc_horn: Lane,
+    t_ed_simmons: Lane,
+    t_ed_syndrum: Lane,
     t_kick: Lane,
     t_snare: Lane,
-    t_ef_vowelenv: Lane,
-    t_harm_micro: Lane,
+    t_ph_talkbox: Lane,
+    t_ph_tms: Lane,
 ) -> None:
-    """Faithful Mu-Tron III / Bassballs / Subacid funk section used in both M2 and M7 return."""
+    """Faithful 1983 Turntablist Funk + Talkbox + Simmons SDS-V section (M2 & M7 return)."""
     for bar in range(bars):
         b0 = start + bar * 4
         r = BASS_ROOTS[bar % len(BASS_ROOTS)]
-        ch = CHORDS_4[bar % len(CHORDS_4)]
 
-        t_sub_subacid.seek(b0)
-        t_sub_subacid.seq([
-            (r, 0.75, 0.90), ("_", 0.25, None), (r, 0.5, 0.78), ("A2" if bar % 2 == 0 else "G2", 0.5, 0.82),
-            ("_", 0.5, None), (r, 0.75, 0.86), ("C3" if bar % 4 == 3 else "F2", 0.75, 0.84),
+        t_bass.seek(b0)
+        t_bass.seq([
+            (r, 0.75, 0.90), ("R", 0.25, None), (r, 0.5, 0.80), ("A2" if bar % 2 == 0 else "G2", 0.5, 0.84),
+            ("R", 0.5, None), (r, 0.75, 0.86), ("C3" if bar % 4 == 3 else "F2", 0.75, 0.82),
         ])
 
-        t_ef_mutron.seek(b0)
-        t_ef_mutron.seq([
-            (ch, 0.5, 0.88), ("_", 0.5, None), (ch, 0.25, 0.78), ("_", 0.25, None),
-            (ch, 0.5, 0.86), ("_", 0.5, None), (ch, 0.5, 0.82), ("_", 0.25, None), (ch, 0.75, 0.90),
-        ])
+        # scratch:fresh baby/chirp battle-record scrubbing on beats 1 & 3
+        t_sc_fresh.seek(b0)
+        t_sc_fresh.add("D3" if bar % 2 == 0 else "A2", 1.5, 0.84)
+        t_sc_fresh.rest(0.5)
+        t_sc_fresh.add("F3" if bar % 2 == 0 else "C3", 1.5, 0.82)
 
-        t_ef_bassball.seek(b0 + 0.5)
-        t_ef_bassball.seq([
-            (r, 0.5, 0.84), ("_", 1.0, None), ("D3" if bar % 2 == 0 else "C3", 0.5, 0.86),
-            ("_", 0.75, None), (r, 0.75, 0.80),
-        ])
+        # scratch:horn crab-cut brass stabs on offbeats
+        t_sc_horn.seek(b0 + 1.5)
+        t_sc_horn.add("D3", 0.5, 0.86)
+        if bar % 2 == 1:
+            t_sc_horn.seek(b0 + 3.25)
+            t_sc_horn.add("A2", 0.75, 0.84)
 
-        t_spr_accutronics.seek(b0 + 1.0)
-        t_spr_accutronics.add(ch, 0.75, 0.74)
-        t_spr_accutronics.seek(b0 + 3.0)
-        t_spr_accutronics.add(ch, 0.75, 0.76)
+        # edrum:simmons SDS-V hexagonal electronic tom fills
+        t_ed_simmons.seek(b0 + 1.0)
+        t_ed_simmons.add("D3" if bar % 2 == 0 else "A2", 0.5, 0.84)
+        t_ed_simmons.seek(b0 + 2.5)
+        t_ed_simmons.add("G2" if bar % 2 == 0 else "F2", 0.5, 0.80)
+        if bar % 4 == 3:
+            t_ed_simmons.seek(b0 + 3.0)
+            t_ed_simmons.seq([("A3", 0.25, 0.86), ("F3", 0.25, 0.84), ("D3", 0.25, 0.86), ("A2", 0.25, 0.88)])
+
+        # edrum:syndrum rubbery disco tom accents
+        if bar % 2 == 0:
+            t_ed_syndrum.seek(b0 + 3.5)
+            t_ed_syndrum.add("D3", 0.5, 0.80)
 
         t_kick.seek(b0)
-        t_kick.seq([("C2", 0.5, 0.92), ("_", 1.0, None), ("C2", 0.5, 0.84), ("_", 0.5, None), ("C2", 0.5, 0.88), ("_", 1.0, None)])
+        t_kick.seq([("C2", 0.5, 0.94), ("R", 1.0, None), ("C2", 0.5, 0.86), ("R", 0.5, None), ("C2", 0.5, 0.90), ("R", 1.0, None)])
         t_snare.seek(b0)
-        t_snare.seq([("_", 1.0, None), ("D3", 0.5, 0.86), ("_", 1.5, None), ("D3", 0.5, 0.88), ("_", 0.5, None)])
+        t_snare.seq([("R", 1.0, None), ("D3", 0.5, 0.86), ("R", 1.5, None), ("D3", 0.5, 0.88), ("R", 0.5, None)])
 
-    t_ef_vowelenv.seek(start + 8)
-    t_ef_vowelenv.seq(ATLAS_A)
-    t_harm_micro.seek(start + 24)
-    t_harm_micro.seq(ATLAS_B)
+    t_ph_talkbox.seek(start + 8)
+    t_ph_talkbox.seq(ATLAS_A)
+    t_ph_tms.seek(start + 24)
+    t_ph_tms.seq(ATLAS_B)
     if bars >= 12:
-        t_ef_vowelenv.seek(start + 36)
-        t_ef_vowelenv.seq(ATLAS_A)
+        t_ph_talkbox.seek(start + 36)
+        t_ph_talkbox.seq(ATLAS_A)
     if bars >= 16:
-        t_harm_micro.seek(start + 52)
-        t_harm_micro.seq(ATLAS_HIGH)
+        t_ph_tms.seek(start + 52)
+        t_ph_tms.seq(ATLAS_HIGH)
 
 
-def write_m3_twin(
+def write_m3_electro(
     start: int,
     bars: int,
-    t_sub_polyclock: Lane,
-    t_sub_subacid: Lane,
-    t_ef_stepfilter: Lane,
-    t_spr_spaceecho: Lane,
+    t_bass: Lane,
+    t_sc_break: Lane,
+    t_ed_synare: Lane,
+    t_ed_metal: Lane,
     t_kick: Lane,
     t_snare: Lane,
-    t_harm_fifth: Lane,
-    t_harm_third: Lane,
+    t_ph_votrax: Lane,
+    t_ph_tms: Lane,
 ) -> None:
-    """Polyclock 3:4:5:7 + Step-Filter + H3000 Twin-Lead section used in M3 and M7 Climax."""
+    """Kraftwerk Votrax + Speak-&-Spell + Synare UFOs + Flare Break + Orbit3D (M3 & M7 climax)."""
     for bar in range(bars):
         b0 = start + bar * 4
         r = BASS_ROOTS[bar % len(BASS_ROOTS)]
 
-        t_sub_polyclock.seek(b0)
-        t_sub_polyclock.add(r.replace("1", "3").replace("2", "3"), 4.0, 0.86)
+        t_bass.seek(b0)
+        for s in range(4):
+            t_bass.add(r, 0.5, 0.90 if s % 2 == 0 else 0.78)
+            t_bass.rest(0.5)
 
-        t_sub_subacid.seek(b0)
-        for step in range(4):
-            t_sub_subacid.add(r, 0.5, 0.90 if step % 2 == 0 else 0.78)
-            t_sub_subacid.rest(0.5)
+        # scratch:break funky drum-break flare scratches
+        t_sc_break.seek(b0)
+        t_sc_break.add("D3", 2.0, 0.82)
+        t_sc_break.add("A2", 2.0, 0.78)
 
-        arp = ["D4", "F4", "A4", "C5", "G4", "A4", "F4", "E4"]
-        t_ef_stepfilter.seek(b0)
-        for k in range(8):
-            t_ef_stepfilter.add(arp[(k + bar) % len(arp)], 0.5, 0.82 if k % 2 == 0 else 0.70)
+        # edrum:synare 1978 UFO laser wobble space drum
+        if bar % 2 == 0:
+            t_ed_synare.seek(b0 + 0.5)
+            t_ed_synare.add("A3" if bar % 4 == 0 else "G3", 1.0, 0.86)
+        else:
+            t_ed_synare.seek(b0 + 2.5)
+            t_ed_synare.add("D4", 1.0, 0.84)
 
-        if bar % 2 == 1:
-            t_spr_spaceecho.seek(b0 + 1.5)
-            t_spr_spaceecho.add("E3", 0.5, 0.88)
-            t_spr_spaceecho.seek(b0 + 3.5)
-            t_spr_spaceecho.add("E3", 0.5, 0.84)
+        # edrum:metalperc 6-osc metallic electronic cowbell/clang syncopation
+        t_ed_metal.seek(b0)
+        t_ed_metal.seq([("A4", 0.25, 0.76), ("R", 0.5, None), ("D5", 0.25, 0.72), ("R", 0.5, None), ("A4", 0.25, 0.78), ("R", 0.75, None), ("C5", 0.25, 0.74), ("R", 1.25, None)])
 
         t_kick.seek(b0)
-        t_kick.seq([("C2", 0.5, 0.96), ("_", 0.5, None), ("C2", 0.5, 0.84), ("_", 1.0, None), ("C2", 0.5, 0.92), ("_", 1.0, None)])
+        t_kick.seq([("C2", 0.5, 0.96), ("R", 0.5, None), ("C2", 0.5, 0.84), ("R", 1.0, None), ("C2", 0.5, 0.92), ("R", 1.0, None)])
         t_snare.seek(b0)
-        t_snare.seq([("_", 1.0, None), ("D3", 0.5, 0.92), ("_", 1.5, None), ("D3", 0.5, 0.94), ("_", 0.5, None)])
+        t_snare.seq([("R", 1.0, None), ("D3", 0.5, 0.90), ("R", 1.5, None), ("D3", 0.5, 0.92), ("R", 0.5, None)])
 
-    t_harm_fifth.seek(start + 4)
-    t_harm_fifth.seq(ATLAS_A)
-    t_harm_third.seek(start + 12)
-    t_harm_third.seq(ATLAS_B)
-    t_harm_fifth.seek(start + 24)
-    t_harm_fifth.seq(ATLAS_HIGH)
-    t_harm_third.seek(start + 32)
-    t_harm_third.seq(ATLAS_A)
+    t_ph_votrax.seek(start + 4)
+    t_ph_votrax.seq(ATLAS_A)
+    t_ph_tms.seek(start + 12)
+    t_ph_tms.seq(ATLAS_B)
+    t_ph_votrax.seek(start + 24)
+    t_ph_votrax.seq(ATLAS_HIGH)
+    t_ph_tms.seek(start + 32)
+    t_ph_tms.seq(ATLAS_A)
     if bars >= 16:
-        t_harm_fifth.seek(start + 44)
-        t_harm_fifth.seq(ATLAS_B)
-        t_harm_third.seek(start + 52)
-        t_harm_third.seq(ATLAS_HIGH)
+        t_ph_votrax.seek(start + 44)
+        t_ph_votrax.seq(ATLAS_B)
+        t_ph_tms.seek(start + 52)
+        t_ph_tms.seq(ATLAS_HIGH)
 
 
 def build_song() -> dict:
-    # 1. subharm (5 tracks — all 5 modes)
-    t_sub_undertone = Lane()
-    t_sub_subacid = Lane()
-    t_sub_polyclock = Lane()
-    t_sub_subharm = Lane()
-    t_sub_mixtur = Lane()
+    # 1. phoneme (5 modes via library patches + live binaural HRTF!)
+    t_ph_klatt = Lane()
+    t_ph_talkbox = Lane()
+    t_ph_tms = Lane()
+    t_ph_votrax = Lane()
+    t_ph_robot = Lane()
 
-    # 2. envfilter (5 tracks — all 5 modes)
-    t_ef_mutron = Lane()
-    t_ef_bassball = Lane()
-    t_ef_stepfilter = Lane()
-    t_ef_qtron = Lane()
-    t_ef_vowelenv = Lane()
+    # 2. scratch (5 modes via library patches + live platter/fader automation!)
+    t_sc_rhodes = Lane()
+    t_sc_fresh = Lane()
+    t_sc_horn = Lane()
+    t_sc_break = Lane()
+    t_sc_siren = Lane()
 
-    # 3. harmony (5 tracks — all 5 modes)
-    t_harm_crystal = Lane()
-    t_harm_fifth = Lane()
-    t_harm_third = Lane()
-    t_harm_fourth = Lane()
-    t_harm_micro = Lane()
+    # 3. edrum (5 modes inline + live sweep/snap/tone automation!)
+    t_ed_simmons = Lane()
+    t_ed_synare = Lane()
+    t_ed_syndrum = Lane()
+    t_ed_lpg = Lane()
+    t_ed_metal = Lane()
 
-    # 4. spring (5 tracks — all 5 modes)
-    t_spr_fender = Lane()
-    t_spr_accutronics = Lane()
-    t_spr_spaceecho = Lane()
-    t_spr_tubby = Lane()
-    t_spr_vermona = Lane()
-
-    # 5. Clean drum anchor (2 tracks)
+    # 4. Clean warm analog bass & drum anchor (3 tracks)
+    t_bass = Lane()
     t_kick = Lane()
     t_snare = Lane()
 
     # =========================================================================
-    # M1 (0..32b @ 88): Hushed Partch Undertone Dawn, Fender 6G15 & Crystals
+    # M1 (0..32b @ 88): Hushed Klatt Cathedral, Dusty Rhodes Vinyl & Overhead Dawn
     # =========================================================================
-    write_dawn_coda(B_M1, t_sub_undertone, t_spr_fender, t_harm_crystal)
+    write_dawn_coda(B_M1, t_ph_klatt, t_sc_rhodes, t_ed_lpg)
 
     # =========================================================================
-    # M2 (32..96b @ 96): Mu-Tron III Funk Clavi, Bassballs & Subacid Pocket
+    # M2 (32..96b @ 96): 1983 Battle-Record Funk, Talkbox & Simmons SDS-V
     # =========================================================================
     write_m2_groove(
         B_M2, 16,
-        t_sub_subacid, t_ef_mutron, t_ef_bassball, t_spr_accutronics,
-        t_kick, t_snare, t_ef_vowelenv, t_harm_micro,
+        t_bass, t_sc_fresh, t_sc_horn, t_ed_simmons, t_ed_syndrum,
+        t_kick, t_snare, t_ph_talkbox, t_ph_tms,
     )
 
     # =========================================================================
-    # M3 (96..160b @ 112): Polyclock 3:4:5:7, Step-Filter & H3000 Twin-Lead
+    # M3 (96..160b @ 112): Kraftwerk Votrax, Speak-&-Spell, Synare & 3D Orbit
     # =========================================================================
-    write_m3_twin(
+    write_m3_electro(
         B_M3, 16,
-        t_sub_polyclock, t_sub_subacid, t_ef_stepfilter, t_spr_spaceecho,
-        t_kick, t_snare, t_harm_fifth, t_harm_third,
+        t_bass, t_sc_break, t_ed_synare, t_ed_metal,
+        t_kick, t_snare, t_ph_votrax, t_ph_tms,
     )
 
     # =========================================================================
-    # M4 (160..232b @ 106): King Tubby Dub Springs, Talking Vowel-Wah & Quartal
+    # M4 (160..232b @ 106): Cosmic Dub Siren Spin-Stop, Robot Choir & Headphone HRTF
     # =========================================================================
     for bar in range(18):
         b0 = B_M4 + bar * 4
         r = BASS_ROOTS[bar % len(BASS_ROOTS)]
         ch = CHORDS_4[bar % len(CHORDS_4)]
 
-        t_sub_subharm.seek(b0)
-        t_sub_subharm.add(r.replace("1", "2").replace("2", "3"), 2.0, 0.84)
-        t_sub_subharm.rest(0.5)
-        t_sub_subharm.add(r.replace("1", "2").replace("2", "3"), 1.5, 0.78)
+        t_bass.seek(b0)
+        t_bass.add(r, 2.0, 0.88)
+        t_bass.rest(0.5)
+        t_bass.add(r, 1.5, 0.82)
 
-        t_spr_tubby.seek(b0 + 0.5)
-        t_spr_tubby.add(ch, 0.5, 0.84)
+        # phoneme:robot poly-carrier vocoder chords sweeping around the head in binaural:headphone!
         if bar % 2 == 0:
-            t_spr_tubby.seek(b0 + 2.5)
-            t_spr_tubby.add(ch, 0.5, 0.80)
+            t_ph_robot.seek(b0)
+            t_ph_robot.add(ch, 6.0, 0.76)
 
-        if bar % 2 == 0:
-            t_harm_fourth.seek(b0)
-            t_harm_fourth.add(ch, 6.0, 0.70)
+        # scratch:siren SL-1200 motor-off dub spin-stop every 2 bars!
+        if bar % 2 == 1:
+            t_sc_siren.seek(b0 + 0.5)
+            t_sc_siren.add("D3" if bar % 4 == 1 else "A2", 2.5, 0.84)
 
+        # edrum:lpgbongo & syndrum dub poly-percussion
+        t_ed_lpg.seek(b0 + 0.5)
+        t_ed_lpg.seq([("A3", 0.5, 0.78), ("R", 0.5, None), ("F3", 0.5, 0.74), ("D3", 0.5, 0.80)])
         if bar % 3 == 2:
-            t_spr_spaceecho.seek(b0 + 2.0)
-            t_spr_spaceecho.add("E3", 0.5, 0.82)
+            t_ed_syndrum.seek(b0 + 2.0)
+            t_ed_syndrum.add("G2", 0.75, 0.84)
 
         t_kick.seek(b0)
-        t_kick.seq([("C2", 0.5, 0.88), ("_", 1.5, None), ("C2", 0.5, 0.90), ("_", 1.5, None)])
+        t_kick.seq([("C2", 0.5, 0.88), ("R", 1.5, None), ("C2", 0.5, 0.90), ("R", 1.5, None)])
         t_snare.seek(b0)
-        t_snare.seq([("_", 2.0, None), ("D3", 0.5, 0.84), ("_", 1.5, None)])
+        t_snare.seq([("R", 2.0, None), ("D3", 0.5, 0.84), ("R", 1.5, None)])
 
-    t_ef_qtron.seek(B_M4 + 4)
-    t_ef_qtron.seq(ATLAS_A)
-    t_ef_vowelenv.seek(B_M4 + 16)
-    t_ef_vowelenv.seq(ATLAS_B)
-    t_ef_qtron.seek(B_M4 + 32)
-    t_ef_qtron.seq(ATLAS_HIGH)
-    t_ef_vowelenv.seek(B_M4 + 44)
-    t_ef_vowelenv.seq(ATLAS_A)
-    t_ef_qtron.seek(B_M4 + 56)
-    t_ef_qtron.seq(ATLAS_B)
+    t_ph_talkbox.seek(B_M4 + 4)
+    t_ph_talkbox.seq(ATLAS_A)
+    t_ph_klatt.seek(B_M4 + 16)
+    t_ph_klatt.seq(ATLAS_B)
+    t_ph_talkbox.seek(B_M4 + 32)
+    t_ph_talkbox.seq(ATLAS_HIGH)
+    t_ph_klatt.seek(B_M4 + 44)
+    t_ph_klatt.seq(ATLAS_A)
+    t_ph_talkbox.seek(B_M4 + 56)
+    t_ph_talkbox.seq(ATLAS_B)
 
     # =========================================================================
-    # M5 (232..280b @ 122, 3/4 Waltz): Mixtur Choral Stack, Vermona & MicroPitch
+    # M5 (232..280b @ 122, 3/4 Waltz): Dusty Rhodes Backspin, Klatt & LPG Bongo
     # =========================================================================
     for wbar in range(16):
         b0 = B_M5 + wbar * 3
         r = BASS_ROOTS[wbar % len(BASS_ROOTS)]
-        ch = CHORDS_4[wbar % len(CHORDS_4)]
 
-        t_sub_mixtur.seek(b0)
-        t_sub_mixtur.add(ch, 3.0, 0.80)
+        t_bass.seek(b0)
+        t_bass.add(r, 1.5, 0.84)
 
-        t_spr_accutronics.seek(b0 + 1.0)
-        t_spr_accutronics.add(ch, 0.75, 0.72)
-        t_spr_accutronics.seek(b0 + 2.0)
-        t_spr_accutronics.add(ch, 0.75, 0.68)
+        # scratch:rhodes warm dusty jazz-hop waltz chords in binaural:speaker
+        t_sc_rhodes.seek(b0)
+        t_sc_rhodes.add(r.replace("1", "3").replace("2", "3"), 2.5, 0.78)
 
+        # edrum:lpgbongo & metalperc waltz pulse on beats 2 & 3
+        t_ed_lpg.seek(b0 + 1.0)
+        t_ed_lpg.add("A3", 0.5, 0.76)
+        t_ed_lpg.seek(b0 + 2.0)
+        t_ed_lpg.add("F3", 0.5, 0.72)
         if wbar % 2 == 0:
-            t_spr_vermona.seek(b0)
-            t_spr_vermona.add("G2", 0.5, 0.88)
+            t_ed_metal.seek(b0 + 1.5)
+            t_ed_metal.add("D5", 0.25, 0.74)
         if wbar % 4 == 3:
-            t_spr_vermona.seek(b0 + 2.0)
-            t_spr_vermona.add("D3", 0.5, 0.90)
+            t_sc_horn.seek(b0 + 2.0)
+            t_sc_horn.add("D3", 0.75, 0.82)
 
-        t_sub_subacid.seek(b0)
-        t_sub_subacid.add(r, 1.5, 0.84)
         t_kick.seek(b0)
         t_kick.add("C2", 0.5, 0.86)
         t_snare.seek(b0 + 2.0)
         t_snare.add("D3", 0.5, 0.76)
 
-    t_harm_micro.seek(B_M5 + 0)
-    t_harm_micro.seq(ATLAS_WALTZ)
-    t_ef_vowelenv.seek(B_M5 + 12)
-    t_ef_vowelenv.seq(ATLAS_WALTZ)
-    t_harm_micro.seek(B_M5 + 24)
-    t_harm_micro.seq(ATLAS_WALTZ)
-    t_harm_third.seek(B_M5 + 36)
-    t_harm_third.seq(ATLAS_WALTZ)
+    t_ph_klatt.seek(B_M5 + 0)
+    t_ph_klatt.seq(ATLAS_WALTZ)
+    t_ph_votrax.seek(B_M5 + 12)
+    t_ph_votrax.seq(ATLAS_WALTZ)
+    t_ph_klatt.seek(B_M5 + 24)
+    t_ph_klatt.seq(ATLAS_WALTZ)
+    t_ph_talkbox.seek(B_M5 + 36)
+    t_ph_talkbox.seq(ATLAS_WALTZ)
 
     # =========================================================================
-    # M6 (280..336b @ 96): Whisper-Hushed Undertone Cathedral & Crystal Bridge
+    # M6 (280..336b @ 96): Whisper-Hushed Klatt Choir & Binaural Overhead Valley
     # =========================================================================
-    t_sub_undertone.seek(B_M6 + 1.0)
-    for ch, d in [
-        ("D4,A4", 15.0), ("C4,G4", 16.0), ("B3,F4", 12.0), ("A3,E4", 11.0),
-    ]:
-        t_sub_undertone.add(ch, d, 0.24)
+    t_ph_klatt.seek(B_M6 + 1.0)
+    for ch, d in [("D4,A4", 15.0), ("C4,G4", 16.0), ("B3,F4", 12.0), ("A3,E4", 11.0)]:
+        t_ph_klatt.add(ch, d, 0.24)
 
-    for b_off, p in [(4, "A4"), (18, "C5"), (32, "G4"), (44, "D5")]:
-        t_harm_crystal.seek(B_M6 + b_off)
-        t_harm_crystal.add(p, 4.0, 0.28)
+    for b_off, p in [(4, "D3"), (20, "C3"), (36, "B2")]:
+        t_sc_rhodes.seek(B_M6 + b_off)
+        t_sc_rhodes.add(p, 8.0, 0.28)
 
-    for b_off, p in [(10, "F4"), (24, "E4"), (38, "A4")]:
-        t_spr_fender.seek(B_M6 + b_off)
-        t_spr_fender.add(p, 1.5, 0.30)
+    for b_off, ch in [(8, "D3,F3,A3"), (28, "C3,E3,G3")]:
+        t_ph_robot.seek(B_M6 + b_off)
+        t_ph_robot.add(ch, 8.0, 0.26)
 
     # =========================================================================
     # M7 (336..464b):
     #   Part A (336..384 @ 96): Faithful 12-bar M2 Funk Return
-    #   Part B (384..432 @ 112): Faithful 12-bar M3 Twin-Lead + All-4 z82 Climax
+    #   Part B (384..432 @ 112): Faithful 12-bar M3 Electro + All-4 z83 Summit
     #   Part C (432..464 @ 88): Faithful 8-bar M1 Dawn Coda
     # =========================================================================
     write_m2_groove(
         B_M7_RET, 12,
-        t_sub_subacid, t_ef_mutron, t_ef_bassball, t_spr_accutronics,
-        t_kick, t_snare, t_ef_vowelenv, t_harm_micro,
+        t_bass, t_sc_fresh, t_sc_horn, t_ed_simmons, t_ed_syndrum,
+        t_kick, t_snare, t_ph_talkbox, t_ph_tms,
     )
 
-    write_m3_twin(
+    write_m3_electro(
         B_M7_CLX, 12,
-        t_sub_polyclock, t_sub_subacid, t_ef_stepfilter, t_spr_spaceecho,
-        t_kick, t_snare, t_harm_fifth, t_harm_third,
+        t_bass, t_sc_break, t_ed_synare, t_ed_metal,
+        t_kick, t_snare, t_ph_votrax, t_ph_tms,
     )
-    # Climax crowning accents (clean M3 twin-lead core + Vermona crash + Crystal spark)
     for bar in range(12):
         b0 = B_M7_CLX + bar * 4
         if bar % 4 == 0:
-            t_spr_vermona.seek(b0)
-            t_spr_vermona.add("G2", 0.5, 0.80)
-            t_harm_crystal.seek(b0 + 2)
-            t_harm_crystal.add("D5" if bar >= 8 else "A4", 3.0, 0.62)
+            t_sc_siren.seek(b0)
+            t_sc_siren.add("D3", 2.0, 0.80)
+            t_ph_robot.seek(b0)
+            t_ph_robot.add(CHORDS_4[bar % len(CHORDS_4)], 4.0, 0.66)
 
-    write_dawn_coda(B_M7_CODA, t_sub_undertone, t_spr_fender, t_harm_crystal)
+    write_dawn_coda(B_M7_CODA, t_ph_klatt, t_sc_rhodes, t_ed_lpg)
 
     # =========================================================================
-    # Live continuous automation curves across the 4 live z82 engines!
+    # Live continuous automation curves across all 4 live z83 engines!
     # =========================================================================
-    undertone_div_pts = [(0, 0.24), (16, 0.62), (32, 0.36), (280, 0.28), (312, 0.74), (336, 0.42), (432, 0.24), (448, 0.62), (464, 0.36)]
-    undertone_cut_pts = [(0, 0.38), (18, 0.68), (32, 0.46), (280, 0.38), (316, 0.72), (336, 0.44), (432, 0.38), (450, 0.68), (464, 0.46)]
-    polyclock_pls_pts = [(96, 0.32), (128, 0.88), (160, 0.58), (384, 0.32), (416, 0.88), (432, 0.58)]
-    polyclock_div_pts = [(96, 0.22), (132, 0.80), (160, 0.42), (384, 0.22), (420, 0.80), (432, 0.42)]
-    mutron_sens_pts = [(32, 0.64), (64, 0.90), (96, 0.72), (336, 0.64), (368, 0.90), (384, 0.72)]
-    mutron_peak_pts = [(32, 0.56), (68, 0.80), (96, 0.62), (336, 0.56), (372, 0.80), (384, 0.62)]
-    crystal_fb_pts = [(0, 0.32), (24, 0.52), (280, 0.30), (324, 0.60), (384, 0.44), (420, 0.60), (432, 0.32), (456, 0.52)]
-    fender_drip_pts = [(0, 0.68), (20, 0.94), (32, 0.78), (280, 0.74), (320, 0.92), (432, 0.68), (452, 0.94)]
-    tubby_dwell_pts = [(160, 0.55), (196, 0.88), (232, 0.65)]
+    klatt_vow_pts = [(0, 0.20), (16, 0.78), (32, 0.45), (176, 0.25), (210, 0.85), (280, 0.15), (316, 0.80), (432, 0.20), (448, 0.78), (464, 0.45)]
+    klatt_gen_pts = [(0, -0.30), (20, 0.35), (32, 0.05), (280, -0.25), (320, 0.45), (432, -0.30), (452, 0.35)]
+    talk_vow_pts = [(32, 0.12), (56, 0.90), (80, 0.28), (164, 0.85), (204, 0.15), (268, 0.88), (336, 0.12), (360, 0.90), (384, 0.35)]
+    tms_bend_pts = [(48, 0.15), (84, 0.68), (96, 0.18), (132, 0.86), (160, 0.32), (384, 0.20), (420, 0.88), (432, 0.40)]
+    fresh_plt_pts = [(32, 1.0), (48, -1.2), (52, 1.5), (72, 0.8), (88, -1.4), (96, 1.0), (336, 1.0), (352, -1.2), (356, 1.5), (376, -1.3), (384, 1.0)]
+    siren_plt_pts = [(160, 1.1), (176, 0.15), (184, -1.3), (200, 1.2), (216, 0.05), (224, -1.4), (384, 1.2), (404, 0.10), (416, -1.3)]
+    synare_swp_pts = [(96, 0.35), (128, 0.96), (160, 0.55), (384, 0.40), (420, 0.98), (432, 0.60)]
+    robot_az_pts = [(160, -95.0), (196, 95.0), (232, -65.0), (280, 0.0), (312, 55.0), (384, -110.0), (428, 110.0)]
+    votrax_az_pts = [(96, -120.0), (128, 120.0), (160, -40.0), (244, 65.0), (384, -120.0), (424, 120.0)]
 
     return {
         "meta": {
-            "title": "Subharmonic Springs, Mu-Tron Wah & H3000 Crystals",
+            "title": "Speak-&-Spell Formants, Battle Scratches, Simmons Toms & Binaural Headspace",
             "artist": "chirpers",
             "album": "Demo Tape",
         },
         "about": (
-            "Demo Tape t1 v12 on live z82 pin 848b7cb4: showcases all four newly live z82 "
-            "engines (subharm x5, envfilter x5, harmony x5, spring x5 — 20 modes) across "
+            "Demo Tape t1 v13 on live z83 pin 818eadf0: showcases all four newly live z83 "
+            "engines (phoneme x5, scratch x5, edrum x5, binaural x5 — 20 modes) across "
             "a 7-movement D-Dorian Atlas rondo."
         ),
         "event_stable": True,
@@ -468,275 +472,266 @@ def build_song() -> dict:
             {"at": f"{B_M7_CODA}b", "bpm": 88, "meter": "4/4"},
         ],
         "tracks": [
-            # --- 1. SUBHARM (5 modes inline) ---
+            # --- 1. PHONEME (5 modes via library patches) + BINAURAL HRTF (all 5 modes!) ---
             {
-                "name": "sub_undertone", "gain": "-6.5dB", "pan": -0.18,
+                "name": "ph_klatt_overhead", "gain": "-5.5dB", "pan": 0.0,
                 "patch": {
+                    "extends": "phoneme-klatt",
                     "synth": {
                         "layers": [{
-                            "type": "subharm",
-                            "subharm": {
-                                "kind": "undertone", "res": 0.34, "spread": 0.82,
-                                "divide": {"value": 0.0, "mod": [{"src": "auto.div", "amount": 1.0}]},
-                                "cutoff": {"value": 0.0, "mod": [{"src": "auto.cut", "amount": 1.0}]},
-                                "pulse": 0.12,
+                            "type": "phoneme",
+                            "phoneme": {
+                                "kind": "klatt",
+                                "vowel": {"value": 0.0, "mod": [{"src": "auto.vow", "amount": 1.0}]},
+                                "gender": {"value": 0.0, "mod": [{"src": "auto.gen", "amount": 1.0}]},
+                                "bend": 0.22, "breath": 0.18, "vibrato": 0.32, "drive": 0.18,
                             },
                         }],
-                        "amp": "120ms 0 0.90 700ms",
+                        "amp": "45ms 0 0.88 520ms",
                     },
+                    "fx": ["binaural kind=overhead azimuth=18 elevation=68 distance=0.45 width=0.72 crossfeed=0.28 mix=0.90"],
                 },
                 "auto": {
-                    "div": {"points": pts_list(undertone_div_pts)},
-                    "cut": {"points": pts_list(undertone_cut_pts)},
+                    "vow": {"points": pts_list(klatt_vow_pts)},
+                    "gen": {"points": pts_list(klatt_gen_pts)},
                 },
-                "score": t_sub_undertone.finish(),
+                "score": t_ph_klatt.finish(),
             },
             {
-                "name": "sub_subacid", "gain": "-2.0dB", "pan": 0.0,
+                "name": "ph_talkbox_studio", "gain": "-3.5dB", "pan": 0.0,
                 "patch": {
+                    "extends": "phoneme-talkbox",
                     "synth": {
                         "layers": [{
-                            "type": "subharm",
-                            "subharm": {"kind": "subacid", "res": 0.50, "spread": 0.25, "divide": 0.35, "cutoff": 0.50, "pulse": 0.28},
-                        }],
-                        "amp": "6ms 0 0.94 150ms",
-                    },
-                },
-                "score": t_sub_subacid.finish(),
-            },
-            {
-                "name": "sub_polyclock", "gain": "-4.5dB", "pan": 0.28,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "subharm",
-                            "subharm": {
-                                "kind": "polyclock", "res": 0.46, "spread": 0.86,
-                                "divide": {"value": 0.0, "mod": [{"src": "auto.div", "amount": 1.0}]},
-                                "cutoff": 0.56,
-                                "pulse": {"value": 0.0, "mod": [{"src": "auto.pls", "amount": 1.0}]},
+                            "type": "phoneme",
+                            "phoneme": {
+                                "kind": "talkbox",
+                                "vowel": {"value": 0.0, "mod": [{"src": "auto.vow", "amount": 1.0}]},
+                                "gender": -0.05, "bend": 0.48, "breath": 0.10, "vibrato": 0.26, "drive": 0.46,
                             },
                         }],
-                        "amp": "18ms 0 0.88 260ms",
+                        "amp": "8ms 0 0.92 240ms",
                     },
+                    "fx": ["binaural kind=studio azimuth=-28 elevation=10 distance=0.28 width=0.65 crossfeed=0.32 mix=0.88"],
                 },
-                "auto": {
-                    "div": {"points": pts_list(polyclock_div_pts)},
-                    "pls": {"points": pts_list(polyclock_pls_pts)},
-                },
-                "score": t_sub_polyclock.finish(),
+                "auto": {"vow": {"points": pts_list(talk_vow_pts)}},
+                "score": t_ph_talkbox.finish(),
             },
             {
-                "name": "sub_subharm", "gain": "-2.5dB", "pan": -0.14,
+                "name": "ph_tms5220_glitch", "gain": "-4.0dB", "pan": 0.0,
                 "patch": {
+                    "extends": "phoneme-tms5220",
                     "synth": {
                         "layers": [{
-                            "type": "subharm",
-                            "subharm": {"kind": "subharm", "res": 0.44, "spread": 0.62, "divide": 0.48, "cutoff": 0.48, "pulse": 0.42},
+                            "type": "phoneme",
+                            "phoneme": {
+                                "kind": "tms5220", "vowel": 0.46, "gender": 0.08,
+                                "bend": {"value": 0.0, "mod": [{"src": "auto.bend", "amount": 1.0}]},
+                                "breath": 0.14, "vibrato": 0.16, "drive": 0.30,
+                            },
                         }],
-                        "amp": "10ms 0 0.92 220ms",
+                        "amp": "10ms 0 0.90 220ms",
                     },
+                    "fx": ["binaural kind=studio azimuth=36 elevation=16 distance=0.32 width=0.68 crossfeed=0.30 mix=0.86"],
                 },
-                "score": t_sub_subharm.finish(),
+                "auto": {"bend": {"points": pts_list(tms_bend_pts)}},
+                "score": t_ph_tms.finish(),
             },
             {
-                "name": "sub_mixtur", "gain": "-5.5dB", "pan": 0.16,
+                "name": "ph_votrax_orbit3d", "gain": "-3.8dB", "pan": 0.0,
                 "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "subharm",
-                            "subharm": {"kind": "mixtur", "res": 0.36, "spread": 0.88, "divide": 0.52, "cutoff": 0.54, "pulse": 0.20},
-                        }],
-                        "amp": "45ms 0 0.88 420ms",
-                    },
+                    "extends": "phoneme-votrax",
+                    "fx": [{
+                        "type": "binaural", "kind": "orbit3d",
+                        "azimuth": {"value": 0.0, "mod": [{"src": "auto.az", "amount": 1.0}]},
+                        "elevation": 26.0, "distance": 0.34, "width": 0.72, "crossfeed": 0.28, "mix": 0.92,
+                    }],
                 },
-                "score": t_sub_mixtur.finish(),
+                "auto": {"az": {"points": pts_list(votrax_az_pts)}},
+                "score": t_ph_votrax.finish(),
+            },
+            {
+                "name": "ph_robot_headphone", "gain": "-5.5dB", "pan": 0.0,
+                "patch": {
+                    "extends": "phoneme-robot",
+                    "fx": [{
+                        "type": "binaural", "kind": "headphone",
+                        "azimuth": {"value": 0.0, "mod": [{"src": "auto.az", "amount": 1.0}]},
+                        "elevation": 18.0, "distance": 0.42, "width": 0.78, "crossfeed": 0.22, "mix": 0.92,
+                    }],
+                },
+                "auto": {"az": {"points": pts_list(robot_az_pts)}},
+                "score": t_ph_robot.finish(),
             },
 
-            # --- 2. ENVFILTER (5 modes inline — warm LP-tamed saw sources) ---
+            # --- 2. SCRATCH (5 modes via library patches + live platter/binaural!) ---
             {
-                "name": "ef_mutron_clav", "gain": "-5.0dB", "pan": -0.34,
+                "name": "sc_rhodes_speaker", "gain": "-5.5dB", "pan": 0.0,
+                "patch": {
+                    "extends": "scratch-rhodes",
+                    "fx": ["binaural kind=speaker azimuth=-34 elevation=8 distance=0.36 width=0.70 crossfeed=0.42 mix=0.85"],
+                },
+                "score": t_sc_rhodes.finish(),
+            },
+            {
+                "name": "sc_fresh_cuts", "gain": "-4.5dB", "pan": -0.30,
+                "patch": {
+                    "extends": "scratch-fresh",
+                    "synth": {
+                        "layers": [{
+                            "type": "scratch",
+                            "scratch": {
+                                "kind": "fresh",
+                                "platter": {"value": 0.0, "mod": [{"src": "auto.plt", "amount": 1.0}]},
+                                "fader": 1.0, "crackle": 0.18, "torque": 0.74, "cartridge": 0.68, "pattern": 0.84,
+                            },
+                        }],
+                        "amp": "4ms 0 0.90 140ms",
+                    },
+                },
+                "auto": {"plt": {"points": pts_list(fresh_plt_pts)}},
+                "score": t_sc_fresh.finish(),
+            },
+            {
+                "name": "sc_horn_crab", "gain": "-5.0dB", "pan": 0.34,
+                "patch": "scratch-horn",
+                "score": t_sc_horn.finish(),
+            },
+            {
+                "name": "sc_break_flare", "gain": "-6.0dB", "pan": -0.22,
+                "patch": "scratch-break",
+                "score": t_sc_break.finish(),
+            },
+            {
+                "name": "sc_siren_spinstop", "gain": "-5.0dB", "pan": 0.0,
+                "patch": {
+                    "extends": "scratch-siren",
+                    "synth": {
+                        "layers": [{
+                            "type": "scratch",
+                            "scratch": {
+                                "kind": "siren",
+                                "platter": {"value": 0.0, "mod": [{"src": "auto.plt", "amount": 1.0}]},
+                                "fader": 1.0, "crackle": 0.18, "torque": 0.34, "cartridge": 0.66, "pattern": 0.82,
+                            },
+                        }],
+                        "amp": "6ms 0 0.88 260ms",
+                    },
+                    "fx": ["binaural kind=orbit3d azimuth=45 elevation=42 distance=0.40 width=0.75 crossfeed=0.25 mix=0.90"],
+                },
+                "auto": {"plt": {"points": pts_list(siren_plt_pts)}},
+                "score": t_sc_siren.finish(),
+            },
+
+            # --- 3. EDRUM (5 modes inline + live sweep automation!) ---
+            {
+                "name": "ed_simmons_sdsv", "gain": "-3.5dB", "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "edrum",
+                            "edrum": {"kind": "simmons", "decay": "0.42s", "spread": 0.68, "sweep": 0.68, "snap": 0.62, "tone": 0.64},
+                        }],
+                        "amp": "1ms 0 1 320ms",
+                    },
+                },
+                "score": t_ed_simmons.finish(),
+            },
+            {
+                "name": "ed_synare_ufo", "gain": "-4.5dB", "pan": -0.32,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "edrum",
+                            "edrum": {
+                                "kind": "synare", "decay": "0.75s", "spread": 0.78,
+                                "sweep": {"value": 0.0, "mod": [{"src": "auto.swp", "amount": 1.0}]},
+                                "snap": 0.50, "tone": 0.66,
+                            },
+                        }],
+                        "amp": "1ms 0 1 560ms",
+                    },
+                },
+                "auto": {"swp": {"points": pts_list(synare_swp_pts)}},
+                "score": t_ed_synare.finish(),
+            },
+            {
+                "name": "ed_syndrum_tom", "gain": "-4.0dB", "pan": -0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "edrum",
+                            "edrum": {"kind": "syndrum", "decay": "0.48s", "spread": 0.60, "sweep": 0.74, "snap": 0.42, "tone": 0.58},
+                        }],
+                        "amp": "1ms 0 1 380ms",
+                    },
+                },
+                "score": t_ed_syndrum.finish(),
+            },
+            {
+                "name": "ed_lpgbongo_292", "gain": "-5.0dB", "pan": 0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "edrum",
+                            "edrum": {"kind": "lpgbongo", "decay": "0.34s", "spread": 0.64, "sweep": 0.42, "snap": 0.56, "tone": 0.62},
+                        }],
+                        "amp": "1ms 0 1 280ms",
+                    },
+                },
+                "score": t_ed_lpg.finish(),
+            },
+            {
+                "name": "ed_metalperc_clang", "gain": "-5.5dB", "pan": -0.40,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "edrum",
+                            "edrum": {"kind": "metalperc", "decay": "0.28s", "spread": 0.80, "sweep": 0.35, "snap": 0.70, "tone": 0.68},
+                        }],
+                        "amp": "1ms 0 1 220ms",
+                    },
+                },
+                "score": t_ed_metal.finish(),
+            },
+
+            # --- 4. CLEAN WARM BASS & DRUM ANCHOR ---
+            {
+                "name": "warm_bass", "gain": "-1.5dB", "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "saw", "level": 0.62},
-                            {"type": "osc", "wave": "square", "detune": "4c", "level": 0.32},
+                            {"type": "osc", "wave": "sine", "ratio": 0.5, "level": 0.52},
                         ],
-                        "filters": [{"kind": "lp", "cutoff": "2400Hz", "q": 0.8}],
-                        "amp": "3ms 0 0.88 120ms",
+                        "filters": [{"kind": "lp", "cutoff": "680Hz", "q": 1.1}],
+                        "amp": "6ms 0 0.92 160ms",
                     },
-                    "fx": [{
-                        "type": "envfilter", "kind": "mutron3",
-                        "sens": {"value": 0.0, "mod": [{"src": "auto.sens", "amount": 1.0}]},
-                        "peak": {"value": 0.0, "mod": [{"src": "auto.peak", "amount": 1.0}]},
-                        "decay": 0.38, "range": 0.76, "drive": 0.32, "spread": 0.64, "mix": 0.90,
-                    }],
                 },
-                "auto": {
-                    "sens": {"points": pts_list(mutron_sens_pts)},
-                    "peak": {"points": pts_list(mutron_peak_pts)},
-                },
-                "score": t_ef_mutron.finish(),
+                "score": t_bass.finish(),
             },
             {
-                "name": "ef_bassball_funk", "gain": "-4.5dB", "pan": 0.24,
-                "patch": {
-                    "synth": {
-                        "layers": [
-                            {"type": "osc", "wave": "saw", "level": 0.68},
-                            {"type": "osc", "wave": "tri", "level": 0.34},
-                        ],
-                        "filters": [{"kind": "lp", "cutoff": "2000Hz", "q": 0.8}],
-                        "amp": "4ms 0 0.90 160ms",
-                    },
-                    "fx": ["envfilter kind=bassball sens=0.82 peak=0.68 decay=0.42 range=0.72 drive=0.45 spread=0.60 mix=0.88"],
-                },
-                "score": t_ef_bassball.finish(),
-            },
-            {
-                "name": "ef_stepfilter_arp", "gain": "-7.5dB", "pan": -0.44,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "osc", "wave": "saw", "level": 0.70}],
-                        "filters": [{"kind": "lp", "cutoff": "2200Hz", "q": 0.8}],
-                        "amp": "4ms 0 0.84 110ms",
-                    },
-                    "fx": ["envfilter kind=stepfilter sens=0.84 peak=0.68 decay=0.36 range=0.74 drive=0.25 spread=0.74 mix=0.88"],
-                },
-                "score": t_ef_stepfilter.finish(),
-            },
-            {
-                "name": "ef_qtron_lead", "gain": "-4.5dB", "pan": 0.14,
-                "patch": {
-                    "synth": {
-                        "layers": [
-                            {"type": "osc", "wave": "saw", "level": 0.60},
-                            {"type": "osc", "wave": "square", "detune": "-5c", "level": 0.32},
-                        ],
-                        "filters": [{"kind": "lp", "cutoff": "2400Hz", "q": 0.9}],
-                        "amp": "8ms 0 0.90 220ms",
-                    },
-                    "fx": ["envfilter kind=qtron sens=0.80 peak=0.66 decay=0.44 range=0.74 drive=0.28 spread=0.58 mix=0.88"],
-                },
-                "score": t_ef_qtron.finish(),
-            },
-            {
-                "name": "ef_vowelenv_voice", "gain": "-4.5dB", "pan": -0.22,
-                "patch": {
-                    "synth": {
-                        "layers": [
-                            {"type": "osc", "wave": "saw", "level": 0.66},
-                            {"type": "osc", "wave": "tri", "detune": "6c", "level": 0.30},
-                        ],
-                        "filters": [{"kind": "lp", "cutoff": "2400Hz", "q": 0.8}],
-                        "amp": "12ms 0 0.88 260ms",
-                    },
-                    "fx": ["envfilter kind=vowelenv sens=0.84 peak=0.70 decay=0.46 range=0.76 drive=0.24 spread=0.62 mix=0.92"],
-                },
-                "score": t_ef_vowelenv.finish(),
-            },
-
-            # --- 3. HARMONY (5 modes via library patches & live automation) ---
-            {
-                "name": "harm_crystal_halo", "gain": "-8.0dB", "pan": 0.0,
-                "patch": {
-                    "extends": "harmony-crystal",
-                    "fx": [{
-                        "type": "harmony", "kind": "crystal", "shift": 0.0,
-                        "feedback": {"value": 0.0, "mod": [{"src": "auto.fb", "amount": 1.0}]},
-                        "tone": 0.68, "delay_ms": 165.0, "spread": 0.92, "mix": 0.62,
-                    }],
-                },
-                "auto": {"fb": {"points": pts_list(crystal_fb_pts)}},
-                "score": t_harm_crystal.finish(),
-            },
-            {
-                "name": "harm_fifth_lead", "gain": "-4.8dB", "pan": -0.18,
-                "patch": "harmony-fifth",
-                "score": t_harm_fifth.finish(),
-            },
-            {
-                "name": "harm_third_twin", "gain": "-5.2dB", "pan": 0.22,
-                "patch": "harmony-third",
-                "score": t_harm_third.finish(),
-            },
-            {
-                "name": "harm_fourth_ep", "gain": "-6.5dB", "pan": -0.26,
-                "patch": "harmony-fourth",
-                "score": t_harm_fourth.finish(),
-            },
-            {
-                "name": "harm_micro_waltz", "gain": "-4.8dB", "pan": 0.12,
-                "patch": "harmony-micropitch",
-                "score": t_harm_micro.finish(),
-            },
-
-            # --- 4. SPRING (5 modes via library patches & live automation) ---
-            {
-                "name": "spr_fender_surf", "gain": "-7.0dB", "pan": 0.30,
-                "patch": {
-                    "extends": "spring-fender6g15",
-                    "fx": [{
-                        "type": "spring", "kind": "fender6g15", "dwell": 0.68,
-                        "drip": {"value": 0.0, "mod": [{"src": "auto.drip", "amount": 1.0}]},
-                        "tone": 0.62, "decay": 2.8, "shake": 0.0, "mix": 0.56,
-                    }],
-                },
-                "auto": {"drip": {"points": pts_list(fender_drip_pts)}},
-                "score": t_spr_fender.finish(),
-            },
-            {
-                "name": "spr_accutronics_comp", "gain": "-6.0dB", "pan": 0.36,
-                "patch": "spring-accutronics",
-                "score": t_spr_accutronics.finish(),
-            },
-            {
-                "name": "spr_spaceecho_dub", "gain": "-6.0dB", "pan": -0.38,
-                "patch": "spring-spaceecho",
-                "score": t_spr_spaceecho.finish(),
-            },
-            {
-                "name": "spr_tubby_wash", "gain": "-6.0dB", "pan": 0.34,
-                "patch": {
-                    "extends": "spring-tubby",
-                    "fx": [{
-                        "type": "spring", "kind": "tubby",
-                        "dwell": {"value": 0.0, "mod": [{"src": "auto.dwell", "amount": 1.0}]},
-                        "drip": 0.80, "tone": 0.56, "decay": 3.2, "shake": 0.22, "mix": 0.62,
-                    }],
-                },
-                "auto": {"dwell": {"points": pts_list(tubby_dwell_pts)}},
-                "score": t_spr_tubby.finish(),
-            },
-            {
-                "name": "spr_vermona_crash", "gain": "-5.5dB", "pan": -0.28,
-                "patch": "spring-vermona",
-                "score": t_spr_vermona.finish(),
-            },
-
-            # --- 5. CLEAN DRUM ANCHOR ---
-            {
-                "name": "kick", "gain": "-0.5dB", "pan": 0.0,
-                "patch": {"synth": {"layers": [{"type": "drum", "decay": "480ms", "sweep": 1.7}], "amp": "1ms 0 1 420ms"}},
+                "name": "kick", "gain": "-0.8dB", "pan": 0.0,
+                "patch": {"synth": {"layers": [{"type": "drum", "decay": "460ms", "sweep": 1.7}], "amp": "1ms 0 1 400ms"}},
                 "score": t_kick.finish(),
             },
             {
-                "name": "snare", "gain": "-4.0dB", "pan": 0.06,
+                "name": "snare", "gain": "-3.8dB", "pan": 0.06,
                 "patch": {
-                    "synth": {"layers": [{"type": "snare", "snare": {"kind": "snare", "wires": 0.72, "shell": 0.78, "damp": 0.20}}], "amp": "1ms 0 1 240ms"},
-                    "fx": ["spring kind=accutronics dwell=0.42 drip=0.44 tone=0.58 decay=1.3 shake=0.0 mix=0.20"],
+                    "synth": {"layers": [{"type": "snare", "snare": {"kind": "snare", "wires": 0.74, "shell": 0.76, "damp": 0.18}}], "amp": "1ms 0 1 240ms"},
+                    "fx": ["binaural kind=studio azimuth=8 elevation=6 distance=0.22 width=0.55 crossfeed=0.35 mix=0.65"],
                 },
                 "score": t_snare.finish(),
             },
         ],
         "master": {
-            "gain": "0.0dB",
+            "gain": "-0.5dB",
             "fx": [
                 "filter kind=hp cutoff=34Hz",
-                "aura kind=pultec warmth=0.48 amount=0.40 freq=80Hz mix=0.46",
-                "aura kind=iron warmth=0.44 amount=0.34 freq=160Hz mix=0.40",
-                "filter kind=lowshelf cutoff=280Hz gain=3.4dB",
-                "filter kind=highshelf cutoff=2600Hz gain=-4.0dB",
+                "aura kind=pultec warmth=0.48 amount=0.38 freq=80Hz mix=0.45",
+                "aura kind=iron warmth=0.42 amount=0.32 freq=160Hz mix=0.38",
+                "filter kind=lowshelf cutoff=260Hz gain=2.6dB",
+                "filter kind=highshelf cutoff=2800Hz gain=-3.2dB",
                 "limiter ceiling=-1.3dB",
             ],
         },

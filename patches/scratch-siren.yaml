@@ -1,0 +1,20 @@
+{
+  "about": "Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop.",
+  "synth": {
+    "layers": [
+      {
+        "type": "scratch",
+        "scratch": {
+          "kind": "siren",
+          "platter": 1.0,
+          "fader": 1.0,
+          "crackle": 0.18,
+          "torque": 0.36,
+          "cartridge": 0.66,
+          "pattern": 0.82
+        }
+      }
+    ],
+    "amp": "6ms 0 0.88 260ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Funky kick-snare-hat drum-break vinyl groove scrubbed with battle flare cuts.",
+  "synth": {
+    "layers": [
+      {
+        "type": "scratch",
+        "scratch": {
+          "kind": "break",
+          "platter": 1.0,
+          "fader": 1.0,
+          "crackle": 0.2,
+          "torque": 0.8,
+          "cartridge": 0.7,
+          "pattern": 0.84
+        }
+      }
+    ],
+    "amp": "4ms 0 0.90 120ms"
+  }
+}

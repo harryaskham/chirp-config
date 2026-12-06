@@ -1,0 +1,20 @@
+{
+  "about": "Dusty jazz-hop electric-piano minor-7th vinyl groove with warp and backspin sweep.",
+  "synth": {
+    "layers": [
+      {
+        "type": "scratch",
+        "scratch": {
+          "kind": "rhodes",
+          "platter": 1.0,
+          "fader": 1.0,
+          "crackle": 0.22,
+          "torque": 0.48,
+          "cartridge": 0.62,
+          "pattern": 0.58
+        }
+      }
+    ],
+    "amp": "18ms 0 0.86 380ms"
+  }
+}

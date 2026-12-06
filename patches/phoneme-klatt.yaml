@@ -1,0 +1,20 @@
+{
+  "about": "1980 Dennis Klatt MIT cascade+parallel glottal/nasal singing formant synthesizer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "phoneme",
+        "phoneme": {
+          "kind": "klatt",
+          "vowel": 0.52,
+          "gender": 0.15,
+          "bend": 0.2,
+          "breath": 0.18,
+          "vibrato": 0.3,
+          "drive": 0.18
+        }
+      }
+    ],
+    "amp": "40ms 0 0.88 480ms"
+  }
+}

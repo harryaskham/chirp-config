@@ -1,0 +1,20 @@
+{
+  "about": "1980 Kraftwerk Votrax SC-01 cascade switched-capacitor phoneme voice.",
+  "synth": {
+    "layers": [
+      {
+        "type": "phoneme",
+        "phoneme": {
+          "kind": "votrax",
+          "vowel": 0.42,
+          "gender": 0.1,
+          "bend": 0.24,
+          "breath": 0.16,
+          "vibrato": 0.18,
+          "drive": 0.26
+        }
+      }
+    ],
+    "amp": "12ms 0 0.88 260ms"
+  }
+}

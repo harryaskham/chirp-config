@@ -1,0 +1,20 @@
+{
+  "about": "1970s funk brass/orchestra-hit vinyl stab with sharp transformer/crab fader cuts.",
+  "synth": {
+    "layers": [
+      {
+        "type": "scratch",
+        "scratch": {
+          "kind": "horn",
+          "platter": 1.0,
+          "fader": 1.0,
+          "crackle": 0.18,
+          "torque": 0.78,
+          "cartridge": 0.7,
+          "pattern": 0.86
+        }
+      }
+    ],
+    "amp": "4ms 0 0.90 140ms"
+  }
+}
