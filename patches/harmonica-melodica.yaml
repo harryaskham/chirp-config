@@ -1,0 +1,14 @@
+# Hollow blow-tube dub melodica echoed through RE-201 Space Echo (Augustus Pablo style)
+synth:
+  layers:
+    - type: harmonica
+      harmonica:
+        kind: melodica
+        breath: 0.76
+        bend: 0.0
+        cup: 0.72
+        vibrato: 0.22
+        bullet: 0.05
+  amp: "12ms 0 1 200ms"
+fx:
+  - "dub kind=space rate=0.35 feedback=0.44 wow=0.28 spring=0.32 mix=0.36"

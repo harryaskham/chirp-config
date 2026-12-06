@@ -1,0 +1,14 @@
+# 1950s Hohner Marine Band diatonic blues harp through Chicago Green-Bullet tube mic
+synth:
+  layers:
+    - type: harmonica
+      harmonica:
+        kind: blues
+        breath: 0.80
+        bend: -0.45
+        cup: 0.65
+        vibrato: 0.42
+        bullet: 0.62
+  amp: "14ms 0 1 180ms"
+fx:
+  - "reverb kind=room decay=1.1s mix=0.16 predelay=8ms"

@@ -251,3 +251,13 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/flute-recorder.yaml` | `type: flute` | `recorder` | Baroque wooden fipple alto recorder with pure labium chiff | `chirpers14-t2` v7 |
 | `patches/flute-suona.yaml` | `type: flute` + `aura` | `suona` + `iron` | Chinese conical brass-bell *Suona* festival double-reed horn | `chirpers14-t2` v7 |
 | `patches/analog-cs80-zero.yaml` | `type: analog` + `aura` | `cs80` + `pultec` | Yamaha CS-80 brass pad sweeping cutoff all the way down to `0.0` via `analog-clampfix` | `chirpers14-t2` v7 |
+
+## Mouth-blown free-reed harmonicas & dub melodica (`harmonica`, pin `a875cddc`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/harmonica-blues.yaml` | `type: harmonica` | `blues` | 1950s Hohner Marine Band diatonic blues harp through Chicago Green-Bullet mic | `chirpers14-t1` v8 |
+| `patches/harmonica-chromatic.yaml` | `type: harmonica` | `chromatic` | Hohner Super 64 valved chromatic jazz harmonica (velvet Toots warmth) | `chirpers14-t1` v8 |
+| `patches/harmonica-melodica.yaml` | `type: harmonica` + `dub` | `melodica` + `space` | Hollow blow-tube dub melodica echoed through RE-201 Space Echo | `chirpers14-t1` v8 |
+| `patches/harmonica-tremolo.yaml` | `type: harmonica` | `tremolo` | Dual-reed wet-detuned folk tremolo harmonica | `chirpers14-t1` v8 |
+| `patches/harmonica-bass.yaml` | `type: harmonica` | `bass` | Double-decker brass bass harmonica foundation | `chirpers14-t1` v8 |

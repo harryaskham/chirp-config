@@ -1,0 +1,14 @@
+# Double-decker brass bass harmonica foundation
+synth:
+  layers:
+    - type: harmonica
+      harmonica:
+        kind: bass
+        breath: 0.80
+        bend: 0.0
+        cup: 0.40
+        vibrato: 0.16
+        bullet: 0.12
+  amp: "22ms 0 1 320ms"
+fx:
+  - "reverb kind=room decay=1.2s mix=0.12 predelay=8ms"

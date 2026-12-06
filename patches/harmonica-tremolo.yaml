@@ -1,0 +1,14 @@
+# Dual-reed wet-detuned folk tremolo harmonica
+synth:
+  layers:
+    - type: harmonica
+      harmonica:
+        kind: tremolo
+        breath: 0.74
+        bend: 0.0
+        cup: 0.70
+        vibrato: 0.30
+        bullet: 0.05
+  amp: "14ms 0 1 220ms"
+fx:
+  - "reverb kind=hall decay=1.9s mix=0.18 predelay=10ms"

@@ -1,0 +1,14 @@
+# Hohner Super 64 valved chromatic jazz harmonica (Toots Thielemans velvet warmth)
+synth:
+  layers:
+    - type: harmonica
+      harmonica:
+        kind: chromatic
+        breath: 0.72
+        bend: 0.0
+        cup: 0.55
+        vibrato: 0.45
+        bullet: 0.08
+  amp: "18ms 0 1 240ms"
+fx:
+  - "reverb kind=hall decay=2.1s mix=0.20 predelay=12ms"
