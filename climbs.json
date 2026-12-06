@@ -7,14 +7,14 @@
     "4. Every song must plan with the groove's pinned binary (tools/restart-groove.sh pins origin/main builds). A song needing newer engine features is skipped (logged in /tmp/chirp-playlist.log) until the groove restarts on a newer build.",
     "5. `passes`: how many times the song plays per turn. `enabled: false` takes a climb out of rotation. Runtime overrides (ignored by git): tools/playlist-solo holds one id to play exclusively.",
     "6. To show Harry something, take over for one pass: `chirp live queue FILE --id groove --now --label NAME` (the rotation resumes after it). Render to files for measuring; never start a second stream on the shared sinks.",
-    "7. The queue (tools/climb.py; skill chirp-song-reproduction \u00a7Climb queue): any agent climbing runs `python3 tools/climb.py next` each pass \u2014 one climb, weighted towards the fewest rounds (requested songs first) \u2014 works one round on it, and records it with `climb.py done ID --note \u2026 --next \u2026` whether kept or not (the next agent reads it). Two agents on one song is fine. Rounds: climbs/ID.jsonl.",
+    "7. The queue (tools/climb.py; skill chirp-song-reproduction §Climb queue): any agent climbing runs `python3 tools/climb.py next` each pass — one climb, weighted towards the fewest rounds (requested songs first) — works one round on it, and records it with `climb.py done ID --note … --next …` whether kept or not (the next agent reads it). Two agents on one song is fine. Rounds: climbs/ID.jsonl.",
     "8. Requests: `climb.py add \"Artist - Title\"` (or --url). A requested song's first round sets it up; it joins the playlist when its first version is kept. The playlist always plays each enabled climb's `song`, its best version (rule 1). `owner` is historical: climbs belong to the pool."
   ],
   "climbs": [
     {
       "id": "shadows",
       "song": "songs/shadows.yaml",
-      "reference": "DOOM: The Dark Ages OST (Finishing Move) \u2014 When The Shadows First Lengthened (menu theme), YouTube UOXI5uSPIaQ",
+      "reference": "DOOM: The Dark Ages OST (Finishing Move) — When The Shadows First Lengthened (menu theme), YouTube UOXI5uSPIaQ",
       "owner": "chirp-climb0",
       "metric": "python3 tools/likeness.py sections ref/shadows.wav OUT.wav $(cat tools/shadows-sections.txt)",
       "best": {
@@ -39,7 +39,7 @@
     {
       "id": "bleed",
       "song": "songs/bleed.yaml",
-      "reference": "Meshuggah \u2014 Bleed (obZen, 2008), album version (YouTube U4GXNzom6ik, normalised); Songsterr tab 23825",
+      "reference": "Meshuggah — Bleed (obZen, 2008), album version (YouTube U4GXNzom6ik, normalised); Songsterr tab 23825",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/bleed.wav OUT.wav $(cat tools/bleed-sections.txt)",
       "best": {
@@ -70,7 +70,7 @@
     {
       "id": "pneuma",
       "song": "songs/pneuma.yaml",
-      "reference": "Tool \u2014 Pneuma (Fear Inoculum, 2019), official audio YouTube 5ClCaPmAA7s",
+      "reference": "Tool — Pneuma (Fear Inoculum, 2019), official audio YouTube 5ClCaPmAA7s",
       "owner": "chirper-one (chirp-climb1)",
       "metric": "python3 tools/likeness.py sections ref/pneuma.wav OUT.wav $(cat tools/pneuma-sections.txt)",
       "best": {
@@ -101,7 +101,7 @@
     {
       "id": "laid-to-rest",
       "song": "songs/laid-to-rest.yaml",
-      "reference": "Lamb of God \u2014 Laid to Rest (Ashes of the Wake, 2004), album mix from the official video (YouTube HL9kaJZw8iw); Songsterr tab 12062",
+      "reference": "Lamb of God — Laid to Rest (Ashes of the Wake, 2004), album mix from the official video (YouTube HL9kaJZw8iw); Songsterr tab 12062",
       "owner": "chirp-climb3",
       "metric": "python3 tools/likeness.py sections ref/laid-to-rest.wav OUT.wav $(cat tools/laid-to-rest-sections.txt)",
       "best": {
@@ -126,7 +126,7 @@
     {
       "id": "daydreaming",
       "song": "songs/daydreaming.yaml",
-      "reference": "Dark Dark Dark \u2014 Daydreaming",
+      "reference": "Dark Dark Dark — Daydreaming",
       "source": "https://www.youtube.com/watch?v=UvTZwhOHYVA",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/daydreaming.wav OUT.wav $(cat tools/daydreaming-sections.txt)",
@@ -156,7 +156,7 @@
     {
       "id": "saturnine",
       "song": "songs/saturnine.yaml",
-      "reference": "GoGo Penguin \u2014 Saturnine",
+      "reference": "GoGo Penguin — Saturnine",
       "source": "https://www.youtube.com/watch?v=WW6JY2WcEUI",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/saturnine.wav OUT.wav $(cat tools/saturnine-sections.txt)",
@@ -186,7 +186,7 @@
     {
       "id": "the-national-anthem",
       "song": "songs/the-national-anthem.yaml",
-      "reference": "Radiohead \u2014 The National Anthem",
+      "reference": "Radiohead — The National Anthem",
       "source": "https://www.youtube.com/watch?v=NfQD1QiQ9o4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-national-anthem.wav OUT.wav $(cat tools/the-national-anthem-sections.txt)",
@@ -222,7 +222,7 @@
     {
       "id": "thin-thing",
       "song": "songs/thin-thing.yaml",
-      "reference": "The Smile \u2014 Thin Thing",
+      "reference": "The Smile — Thin Thing",
       "source": "https://www.youtube.com/watch?v=cFqPQ0bpktQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/thin-thing.wav OUT.wav $(cat tools/thin-thing-sections.txt)",
@@ -259,7 +259,7 @@
     {
       "id": "come-down",
       "song": "songs/come-down.yaml",
-      "reference": "Anderson .Paak & The Free Nationals \u2014 Come Down, live: NPR Music Tiny Desk Concert (2016, uploaded by NPR Music); the set opener",
+      "reference": "Anderson .Paak & The Free Nationals — Come Down, live: NPR Music Tiny Desk Concert (2016, uploaded by NPR Music); the set opener",
       "source": "https://www.youtube.com/watch?v=ferZnZ0_rSM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/come-down.wav OUT.wav $(cat tools/come-down-sections.txt)",
@@ -296,7 +296,7 @@
     {
       "id": "raining-blood",
       "song": "songs/raining-blood.yaml",
-      "reference": "Slayer \u2014 Raining Blood",
+      "reference": "Slayer — Raining Blood",
       "source": "https://www.youtube.com/watch?v=CkaE237oiwE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/raining-blood.wav OUT.wav $(cat tools/raining-blood-sections.txt)",
@@ -326,7 +326,7 @@
     {
       "id": "2-minutes-to-midnight",
       "song": "songs/2-minutes-to-midnight.yaml",
-      "reference": "Iron Maiden \u2014 2 Minutes to Midnight",
+      "reference": "Iron Maiden — 2 Minutes to Midnight",
       "source": "https://www.youtube.com/watch?v=inKtFIKe68o",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/2-minutes-to-midnight.wav OUT.wav $(cat tools/2-minutes-to-midnight-sections.txt)",
@@ -356,7 +356,7 @@
     {
       "id": "flim",
       "song": "songs/flim.yaml",
-      "reference": "Aphex Twin \u2014 Flim",
+      "reference": "Aphex Twin — Flim",
       "source": "https://www.youtube.com/watch?v=-yNHlKAzyVA",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/flim.wav OUT.wav $(cat tools/flim-sections.txt)",
@@ -386,7 +386,7 @@
     {
       "id": "hajnal",
       "song": "songs/hajnal.yaml",
-      "reference": "Venetian Snares \u2014 Hajnal",
+      "reference": "Venetian Snares — Hajnal",
       "source": "https://www.youtube.com/watch?v=R8HsWeWZAN8",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/hajnal.wav OUT.wav $(cat tools/hajnal-sections.txt)",
@@ -416,7 +416,7 @@
     {
       "id": "lebanese-blonde",
       "song": "songs/lebanese-blonde.yaml",
-      "reference": "Thievery Corporation \u2014 Lebanese Blonde",
+      "reference": "Thievery Corporation — Lebanese Blonde",
       "source": "https://www.youtube.com/watch?v=zNhHhtJ1reM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/lebanese-blonde.wav OUT.wav $(cat tools/lebanese-blonde-sections.txt)",
@@ -446,7 +446,7 @@
     {
       "id": "archangel",
       "song": "songs/archangel.yaml",
-      "reference": "Burial \u2014 Archangel",
+      "reference": "Burial — Archangel",
       "source": "https://www.youtube.com/watch?v=8k_f2QK77ew",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/archangel.wav OUT.wav $(cat tools/archangel-sections.txt)",
@@ -483,7 +483,7 @@
     {
       "id": "harder-better-faster-stronger",
       "song": "songs/harder-better-faster-stronger.yaml",
-      "reference": "Daft Punk \u2014 Harder, Better, Faster, Stronger",
+      "reference": "Daft Punk — Harder, Better, Faster, Stronger",
       "source": "https://www.youtube.com/watch?v=yydNF8tuVmU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/harder-better-faster-stronger.wav OUT.wav $(cat tools/harder-better-faster-stronger-sections.txt)",
@@ -513,7 +513,7 @@
     {
       "id": "wuthering-heights",
       "song": "songs/wuthering-heights.yaml",
-      "reference": "Kate Bush \u2014 Wuthering Heights",
+      "reference": "Kate Bush — Wuthering Heights",
       "source": "https://www.youtube.com/watch?v=mj9RNQnRqPU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/wuthering-heights.wav OUT.wav $(cat tools/wuthering-heights-sections.txt)",
@@ -543,7 +543,7 @@
     {
       "id": "money",
       "song": "songs/money.yaml",
-      "reference": "Pink Floyd \u2014 Money",
+      "reference": "Pink Floyd — Money",
       "source": "https://www.youtube.com/watch?v=sndo_wdc384",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/money.wav OUT.wav $(cat tools/money-sections.txt)",
@@ -579,7 +579,7 @@
     {
       "id": "playing-god",
       "song": "songs/playing-god.yaml",
-      "reference": "Polyphia \u2014 Playing God",
+      "reference": "Polyphia — Playing God",
       "source": "https://www.youtube.com/watch?v=Do7Ubnhb-fU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/playing-god.wav OUT.wav $(cat tools/playing-god-sections.txt)",
@@ -609,7 +609,7 @@
     {
       "id": "dreams",
       "song": "songs/dreams.yaml",
-      "reference": "Fleetwood Mac \u2014 Dreams",
+      "reference": "Fleetwood Mac — Dreams",
       "source": "https://www.youtube.com/watch?v=PgagPdVM7bk",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/dreams.wav OUT.wav $(cat tools/dreams-sections.txt)",
@@ -645,7 +645,7 @@
     {
       "id": "autonomy-lost",
       "song": "songs/autonomy-lost.yaml",
-      "reference": "Meshuggah \u2014 Autonomy Lost",
+      "reference": "Meshuggah — Autonomy Lost",
       "source": "https://www.youtube.com/watch?v=Lfr2n6yWqfM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/autonomy-lost.wav OUT.wav $(cat tools/autonomy-lost-sections.txt)",
@@ -683,7 +683,7 @@
     {
       "id": "imprint-of-the-un-saved",
       "song": "songs/imprint-of-the-un-saved.yaml",
-      "reference": "Meshuggah \u2014 Imprint of the Un-Saved",
+      "reference": "Meshuggah — Imprint of the Un-Saved",
       "source": "https://www.youtube.com/watch?v=wDrMPsSYjOQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/imprint-of-the-un-saved.wav OUT.wav $(cat tools/imprint-of-the-un-saved-sections.txt)",
@@ -721,7 +721,7 @@
     {
       "id": "disenchantment",
       "song": "songs/disenchantment.yaml",
-      "reference": "Meshuggah \u2014 Disenchantment",
+      "reference": "Meshuggah — Disenchantment",
       "source": "https://www.youtube.com/watch?v=7Teljac4UrE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/disenchantment.wav OUT.wav $(cat tools/disenchantment-sections.txt)",
@@ -759,7 +759,7 @@
     {
       "id": "the-paradoxical-spiral",
       "song": "songs/the-paradoxical-spiral.yaml",
-      "reference": "Meshuggah \u2014 The Paradoxical Spiral",
+      "reference": "Meshuggah — The Paradoxical Spiral",
       "source": "https://www.youtube.com/watch?v=6SEjvMZbMqE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-paradoxical-spiral.wav OUT.wav $(cat tools/the-paradoxical-spiral-sections.txt)",
@@ -797,7 +797,7 @@
     {
       "id": "re-inanimate",
       "song": "songs/re-inanimate.yaml",
-      "reference": "Meshuggah \u2014 Re-Inanimate",
+      "reference": "Meshuggah — Re-Inanimate",
       "source": "https://www.youtube.com/watch?v=dIrClxu5lcQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/re-inanimate.wav OUT.wav $(cat tools/re-inanimate-sections.txt)",
@@ -840,7 +840,7 @@
     {
       "id": "entrapment",
       "song": "songs/entrapment.yaml",
-      "reference": "Meshuggah \u2014 Entrapment",
+      "reference": "Meshuggah — Entrapment",
       "source": "https://www.youtube.com/watch?v=WvL83L8FWvQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/entrapment.wav OUT.wav $(cat tools/entrapment-sections.txt)",
@@ -878,7 +878,7 @@
     {
       "id": "mind-s-mirrors",
       "song": "songs/mind-s-mirrors.yaml",
-      "reference": "Meshuggah \u2014 Mind's Mirrors",
+      "reference": "Meshuggah — Mind's Mirrors",
       "source": "https://www.youtube.com/watch?v=vf0ZALfOOLc",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/mind-s-mirrors.wav OUT.wav $(cat tools/mind-s-mirrors-sections.txt)",
@@ -916,7 +916,7 @@
     {
       "id": "in-death-is-life",
       "song": "songs/in-death-is-life.yaml",
-      "reference": "Meshuggah \u2014 In Death - Is Life",
+      "reference": "Meshuggah — In Death - Is Life",
       "source": "https://www.youtube.com/watch?v=IVvBqLaQhuw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/in-death-is-life.wav OUT.wav $(cat tools/in-death-is-life-sections.txt)",
@@ -954,7 +954,7 @@
     {
       "id": "in-death-is-death",
       "song": "songs/in-death-is-death.yaml",
-      "reference": "Meshuggah \u2014 In Death - Is Death",
+      "reference": "Meshuggah — In Death - Is Death",
       "source": "https://www.youtube.com/watch?v=5CwwXxOwqVY",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/in-death-is-death.wav OUT.wav $(cat tools/in-death-is-death-sections.txt)",
@@ -992,7 +992,7 @@
     {
       "id": "shed",
       "song": "songs/shed.yaml",
-      "reference": "Meshuggah \u2014 Shed",
+      "reference": "Meshuggah — Shed",
       "source": "https://www.youtube.com/watch?v=dCwOG1kWkAQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/shed.wav OUT.wav $(cat tools/shed-sections.txt)",
@@ -1030,7 +1030,7 @@
     {
       "id": "personate-non-gratae",
       "song": "songs/personate-non-gratae.yaml",
-      "reference": "Meshuggah \u2014 Personate Non Gratae",
+      "reference": "Meshuggah — Personate Non Gratae",
       "source": "https://www.youtube.com/watch?v=Xib64Y5pvqI",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/personate-non-gratae.wav OUT.wav $(cat tools/personate-non-gratae-sections.txt)",
@@ -1068,7 +1068,7 @@
     {
       "id": "dehumanization",
       "song": "songs/dehumanization.yaml",
-      "reference": "Meshuggah \u2014 Dehumanization",
+      "reference": "Meshuggah — Dehumanization",
       "source": "https://www.youtube.com/watch?v=sp-eWHnvXvU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/dehumanization.wav OUT.wav $(cat tools/dehumanization-sections.txt)",
@@ -1106,7 +1106,7 @@
     {
       "id": "sum",
       "song": "songs/sum.yaml",
-      "reference": "Meshuggah \u2014 Sum",
+      "reference": "Meshuggah — Sum",
       "source": "https://www.youtube.com/watch?v=LVpdK2-cerA",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/sum.wav OUT.wav $(cat tools/sum-sections.txt)",
@@ -1144,7 +1144,7 @@
     {
       "id": "clair-de-lune",
       "song": "songs/clair-de-lune.yaml",
-      "reference": "Claude Debussy \u2014 Clair de Lune",
+      "reference": "Claude Debussy — Clair de Lune",
       "source": "https://www.youtube.com/watch?v=U3u4pQ4WKOk",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/clair-de-lune.wav OUT.wav $(cat tools/clair-de-lune-sections.txt)",
@@ -1179,7 +1179,7 @@
     {
       "id": "so-what",
       "song": "songs/so-what.yaml",
-      "reference": "Miles Davis \u2014 So What",
+      "reference": "Miles Davis — So What",
       "source": "https://www.youtube.com/watch?v=ylXk1LBvIqU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/so-what.wav OUT.wav $(cat tools/so-what-sections.txt)",
@@ -1214,7 +1214,7 @@
     {
       "id": "take-five",
       "song": "songs/take-five.yaml",
-      "reference": "The Dave Brubeck Quartet \u2014 Take Five",
+      "reference": "The Dave Brubeck Quartet — Take Five",
       "source": "https://www.youtube.com/watch?v=-DHuW1h1wHw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/take-five.wav OUT.wav $(cat tools/take-five-sections.txt)",
@@ -1249,7 +1249,7 @@
     {
       "id": "genesis",
       "song": "songs/genesis.yaml",
-      "reference": "Grimes \u2014 Genesis",
+      "reference": "Grimes — Genesis",
       "source": "https://www.youtube.com/watch?v=WizNXQGBMEk",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/genesis.wav OUT.wav $(cat tools/genesis-sections.txt)",
@@ -1284,7 +1284,7 @@
     {
       "id": "this-charming-man",
       "song": "songs/this-charming-man.yaml",
-      "reference": "The Smiths \u2014 This Charming Man",
+      "reference": "The Smiths — This Charming Man",
       "source": "https://www.youtube.com/watch?v=UpjaTtNVwEs",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/this-charming-man.wav OUT.wav $(cat tools/this-charming-man-sections.txt)",
@@ -1319,7 +1319,7 @@
     {
       "id": "baddadan",
       "song": "songs/baddadan.yaml",
-      "reference": "Chase & Status \u2014 Baddadan",
+      "reference": "Chase & Status — Baddadan",
       "source": "https://www.youtube.com/watch?v=rkjNL4dX-U4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/baddadan.wav OUT.wav $(cat tools/baddadan-sections.txt)",
@@ -1354,7 +1354,7 @@
     {
       "id": "diplodocus",
       "song": "songs/diplodocus.yaml",
-      "reference": "Noisia \u2014 Diplodocus",
+      "reference": "Noisia — Diplodocus",
       "source": "https://www.youtube.com/watch?v=6VWxl0YUT4o",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/diplodocus.wav OUT.wav $(cat tools/diplodocus-sections.txt)",
@@ -1389,7 +1389,7 @@
     {
       "id": "dance-yrself-clean",
       "song": "songs/dance-yrself-clean.yaml",
-      "reference": "LCD Soundsystem \u2014 Dance Yrself Clean",
+      "reference": "LCD Soundsystem — Dance Yrself Clean",
       "source": "https://www.youtube.com/watch?v=9ZNkPA_zUd4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/dance-yrself-clean.wav OUT.wav $(cat tools/dance-yrself-clean-sections.txt)",
@@ -1424,7 +1424,7 @@
     {
       "id": "odyssey",
       "song": "songs/odyssey.yaml",
-      "reference": "Rival Consoles \u2014 Odyssey",
+      "reference": "Rival Consoles — Odyssey",
       "source": "https://www.youtube.com/watch?v=EFL3OVmq2VE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/odyssey.wav OUT.wav $(cat tools/odyssey-sections.txt)",
@@ -1459,7 +1459,7 @@
     {
       "id": "rasputin",
       "song": "songs/rasputin.yaml",
-      "reference": "Boney M. \u2014 Rasputin",
+      "reference": "Boney M. — Rasputin",
       "source": "https://www.youtube.com/watch?v=Nl_Eo2QzqU4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/rasputin.wav OUT.wav $(cat tools/rasputin-sections.txt)",
@@ -1494,7 +1494,7 @@
     {
       "id": "you-can-t-hurry-love",
       "song": "songs/you-can-t-hurry-love.yaml",
-      "reference": "The Supremes \u2014 You Can't Hurry Love",
+      "reference": "The Supremes — You Can't Hurry Love",
       "source": "https://www.youtube.com/watch?v=F2NUI1ELYao",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/you-can-t-hurry-love.wav OUT.wav $(cat tools/you-can-t-hurry-love-sections.txt)",
@@ -1529,7 +1529,7 @@
     {
       "id": "blue-monday",
       "song": "songs/blue-monday.yaml",
-      "reference": "New Order \u2014 Blue Monday",
+      "reference": "New Order — Blue Monday",
       "source": "https://www.youtube.com/watch?v=iOEJHNZpeck",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/blue-monday.wav OUT.wav $(cat tools/blue-monday-sections.txt)",
@@ -1564,7 +1564,7 @@
     {
       "id": "fools-gold",
       "song": "songs/fools-gold.yaml",
-      "reference": "The Stone Roses \u2014 Fools Gold",
+      "reference": "The Stone Roses — Fools Gold",
       "source": "https://www.youtube.com/watch?v=LnVTJJ3wcEo",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/fools-gold.wav OUT.wav $(cat tools/fools-gold-sections.txt)",
@@ -1599,7 +1599,7 @@
     {
       "id": "the-model",
       "song": "songs/the-model.yaml",
-      "reference": "Kraftwerk \u2014 The Model",
+      "reference": "Kraftwerk — The Model",
       "source": "https://www.youtube.com/watch?v=-s4zRw16tMA",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-model.wav OUT.wav $(cat tools/the-model-sections.txt)",
@@ -1634,7 +1634,7 @@
     {
       "id": "hmu",
       "song": "songs/hmu.yaml",
-      "reference": "Space Jesus \u2014 Hmu (feat. Clay Parnell, Rory Sweet Boy Dolan)",
+      "reference": "Space Jesus — Hmu (feat. Clay Parnell, Rory Sweet Boy Dolan)",
       "source": "https://www.youtube.com/watch?v=6Cy6Nm_-nZM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/hmu.wav OUT.wav $(cat tools/hmu-sections.txt)",
@@ -1669,7 +1669,7 @@
     {
       "id": "the-woven-web",
       "song": "songs/the-woven-web.yaml",
-      "reference": "Animals as Leaders \u2014 The Woven Web",
+      "reference": "Animals as Leaders — The Woven Web",
       "source": "https://www.youtube.com/watch?v=OJ3f_eiztR0",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-woven-web.wav OUT.wav $(cat tools/the-woven-web-sections.txt)",
@@ -1704,7 +1704,7 @@
     {
       "id": "black-swan",
       "song": "songs/black-swan.yaml",
-      "reference": "Thom Yorke \u2014 Black Swan",
+      "reference": "Thom Yorke — Black Swan",
       "source": "https://www.youtube.com/watch?v=JQ6c_SDjrHc",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/black-swan.wav OUT.wav $(cat tools/black-swan-sections.txt)",
@@ -1739,7 +1739,7 @@
     {
       "id": "ingenue",
       "song": "songs/ingenue.yaml",
-      "reference": "Atoms for Peace \u2014 Ingenue",
+      "reference": "Atoms for Peace — Ingenue",
       "source": "https://www.youtube.com/watch?v=22CPWEivGEE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/ingenue.wav OUT.wav $(cat tools/ingenue-sections.txt)",
@@ -1774,7 +1774,7 @@
     {
       "id": "xtal",
       "song": "songs/xtal.yaml",
-      "reference": "Aphex Twin \u2014 Xtal",
+      "reference": "Aphex Twin — Xtal",
       "source": "https://www.youtube.com/watch?v=sWcLccMuCA8",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/xtal.wav OUT.wav $(cat tools/xtal-sections.txt)",
@@ -1812,7 +1812,7 @@
     {
       "id": "tha",
       "song": "songs/tha.yaml",
-      "reference": "Aphex Twin \u2014 Tha",
+      "reference": "Aphex Twin — Tha",
       "source": "https://www.youtube.com/watch?v=N3G7JPTVVEQ",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/tha.wav OUT.wav $(cat tools/tha-sections.txt)",
@@ -1850,7 +1850,7 @@
     {
       "id": "pulsewidth",
       "song": "songs/pulsewidth.yaml",
-      "reference": "Aphex Twin \u2014 Pulsewidth",
+      "reference": "Aphex Twin — Pulsewidth",
       "source": "https://www.youtube.com/watch?v=OtAweb0IV14",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/pulsewidth.wav OUT.wav $(cat tools/pulsewidth-sections.txt)",
@@ -1888,7 +1888,7 @@
     {
       "id": "ageispolis",
       "song": "songs/ageispolis.yaml",
-      "reference": "Aphex Twin \u2014 Ageispolis",
+      "reference": "Aphex Twin — Ageispolis",
       "source": "https://www.youtube.com/watch?v=bdWIwpTS48s",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/ageispolis.wav OUT.wav $(cat tools/ageispolis-sections.txt)",
@@ -1926,7 +1926,7 @@
     {
       "id": "i",
       "song": "songs/i.yaml",
-      "reference": "Aphex Twin \u2014 I",
+      "reference": "Aphex Twin — I",
       "source": "https://www.youtube.com/watch?v=KqnezE0qLSM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/i.wav OUT.wav $(cat tools/i-sections.txt)",
@@ -1964,7 +1964,7 @@
     {
       "id": "green-calx",
       "song": "songs/green-calx.yaml",
-      "reference": "Aphex Twin \u2014 Green Calx",
+      "reference": "Aphex Twin — Green Calx",
       "source": "https://www.youtube.com/watch?v=6yROS-zZqFU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/green-calx.wav OUT.wav $(cat tools/green-calx-sections.txt)",
@@ -2002,7 +2002,7 @@
     {
       "id": "heliosphan",
       "song": "songs/heliosphan.yaml",
-      "reference": "Aphex Twin \u2014 Heliosphan",
+      "reference": "Aphex Twin — Heliosphan",
       "source": "https://www.youtube.com/watch?v=Xxk-ryO6J2I",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/heliosphan.wav OUT.wav $(cat tools/heliosphan-sections.txt)",
@@ -2040,7 +2040,7 @@
     {
       "id": "we-are-the-music-makers",
       "song": "songs/we-are-the-music-makers.yaml",
-      "reference": "Aphex Twin \u2014 We Are the Music Makers",
+      "reference": "Aphex Twin — We Are the Music Makers",
       "source": "https://www.youtube.com/watch?v=4acK8W65jAE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/we-are-the-music-makers.wav OUT.wav $(cat tools/we-are-the-music-makers-sections.txt)",
@@ -2073,7 +2073,7 @@
     {
       "id": "schottkey-7th-path",
       "song": "songs/schottkey-7th-path.yaml",
-      "reference": "Aphex Twin \u2014 Schottkey 7th Path",
+      "reference": "Aphex Twin — Schottkey 7th Path",
       "source": "https://www.youtube.com/watch?v=22x8jxh4aVw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/schottkey-7th-path.wav OUT.wav $(cat tools/schottkey-7th-path-sections.txt)",
@@ -2111,7 +2111,7 @@
     {
       "id": "ptolemy",
       "song": "songs/ptolemy.yaml",
-      "reference": "Aphex Twin \u2014 Ptolemy",
+      "reference": "Aphex Twin — Ptolemy",
       "source": "https://www.youtube.com/watch?v=dBubcKr93K0",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/ptolemy.wav OUT.wav $(cat tools/ptolemy-sections.txt)",
@@ -2149,7 +2149,7 @@
     {
       "id": "hedphelym",
       "song": "songs/hedphelym.yaml",
-      "reference": "Aphex Twin \u2014 Hedphelym",
+      "reference": "Aphex Twin — Hedphelym",
       "source": "https://www.youtube.com/watch?v=9gbSs6vAs_w",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/hedphelym.wav OUT.wav $(cat tools/hedphelym-sections.txt)",
@@ -2187,7 +2187,7 @@
     {
       "id": "delphium",
       "song": "songs/delphium.yaml",
-      "reference": "Aphex Twin \u2014 Delphium",
+      "reference": "Aphex Twin — Delphium",
       "source": "https://www.youtube.com/watch?v=W4YVXY5YKAE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/delphium.wav OUT.wav $(cat tools/delphium-sections.txt)",
@@ -2225,7 +2225,7 @@
     {
       "id": "actium",
       "song": "songs/actium.yaml",
-      "reference": "Aphex Twin \u2014 Actium",
+      "reference": "Aphex Twin — Actium",
       "source": "https://www.youtube.com/watch?v=pLxNh-qDIvg",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/actium.wav OUT.wav $(cat tools/actium-sections.txt)",
@@ -2263,7 +2263,7 @@
     {
       "id": "pyramid-song",
       "song": "songs/pyramid-song.yaml",
-      "reference": "Radiohead \u2014 Pyramid Song",
+      "reference": "Radiohead — Pyramid Song",
       "source": "https://www.youtube.com/watch?v=qZGrXKYbcQs",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/pyramid-song.wav OUT.wav $(cat tools/pyramid-song-sections.txt)",
@@ -2289,7 +2289,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-22T00:37:47Z",
-        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) \u2014 consonant clusters, more vowels, prosody, lyric-aligned syllables \u2014 and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). Thom Yorke's voice over piano and strings; the swung, ambiguous meter matters."
+        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) — consonant clusters, more vowels, prosody, lyric-aligned syllables — and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). Thom Yorke's voice over piano and strings; the swung, ambiguous meter matters."
       },
       "last": {
         "at": "2026-10-24T00:37:39Z",
@@ -2300,7 +2300,7 @@
     {
       "id": "i-never-learnt-to-share",
       "song": "songs/i-never-learnt-to-share.yaml",
-      "reference": "James Blake \u2014 I Never Learnt to Share",
+      "reference": "James Blake — I Never Learnt to Share",
       "source": "https://www.youtube.com/watch?v=50txsuv4xu8",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/i-never-learnt-to-share.wav OUT.wav $(cat tools/i-never-learnt-to-share-sections.txt)",
@@ -2325,7 +2325,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-22T00:37:51Z",
-        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) \u2014 consonant clusters, more vowels, prosody, lyric-aligned syllables \u2014 and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). A looped, layered, pitch-processed vocal refrain building into synth swells."
+        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) — consonant clusters, more vowels, prosody, lyric-aligned syllables — and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). A looped, layered, pitch-processed vocal refrain building into synth swells."
       },
       "last": {
         "at": "2026-10-22T09:17:20Z",
@@ -2336,7 +2336,7 @@
     {
       "id": "i-feel-love",
       "song": "songs/i-feel-love.yaml",
-      "reference": "Donna Summer \u2014 I Feel Love",
+      "reference": "Donna Summer — I Feel Love",
       "source": "https://www.youtube.com/watch?v=bHfrdQ8h2Pw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/i-feel-love.wav OUT.wav $(cat tools/i-feel-love-sections.txt)",
@@ -2361,7 +2361,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-22T00:37:54Z",
-        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) \u2014 consonant clusters, more vowels, prosody, lyric-aligned syllables \u2014 and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). The album version (not the single edit): Moroder's sequenced Moog plus Donna Summer's breathy, echoed falsetto."
+        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) — consonant clusters, more vowels, prosody, lyric-aligned syllables — and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). The album version (not the single edit): Moroder's sequenced Moog plus Donna Summer's breathy, echoed falsetto."
       },
       "last": {
         "at": "2026-10-22T14:07:18Z",
@@ -2372,7 +2372,7 @@
     {
       "id": "do-it-now",
       "song": "songs/do-it-now.yaml",
-      "reference": "Mos Def \u2014 Do It Now",
+      "reference": "Mos Def — Do It Now",
       "source": "https://www.youtube.com/watch?v=KJLML-VpFcE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/do-it-now.wav OUT.wav $(cat tools/do-it-now-sections.txt)",
@@ -2397,7 +2397,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-22T00:37:57Z",
-        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) \u2014 consonant clusters, more vowels, prosody, lyric-aligned syllables \u2014 and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). Two rappers trading verses over a sampled-sounding beat: rhythmic, intelligible speech is the goal."
+        "note": "Harry's request (2026-10-22): a vocal-focused set (Pyramid Song, I Never Learnt to Share, I Feel Love, Do It Now) climbed alone until we make good headway, then back to the shuffle. The point is the voice: push the voice engine towards believable singing and intelligible words (rap, in Do It Now) — consonant clusters, more vowels, prosody, lyric-aligned syllables — and file engine beads for what it lacks; vocal-specific metrics are coming (chirp-eco). Canonical recording: the official studio album version (one master). Two rappers trading verses over a sampled-sounding beat: rhythmic, intelligible speech is the goal."
       },
       "last": {
         "at": "2026-10-22T08:42:11Z",
@@ -2408,7 +2408,7 @@
     {
       "id": "intergalactic",
       "song": "songs/intergalactic.yaml",
-      "reference": "Beastie Boys \u2014 Intergalactic",
+      "reference": "Beastie Boys — Intergalactic",
       "source": "https://www.youtube.com/watch?v=jwqyTB_MUNg",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/intergalactic.wav OUT.wav $(cat tools/intergalactic-sections.txt)",
@@ -2437,7 +2437,7 @@
     {
       "id": "packt-like-sardines-in-a-crushd-tin-box",
       "song": "songs/packt-like-sardines-in-a-crushd-tin-box.yaml",
-      "reference": "Radiohead \u2014 Packt Like Sardines in a Crushd Tin Box",
+      "reference": "Radiohead — Packt Like Sardines in a Crushd Tin Box",
       "source": "https://www.youtube.com/watch?v=LwE4LNP8zsI",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/packt-like-sardines-in-a-crushd-tin-box.wav OUT.wav $(cat tools/packt-like-sardines-in-a-crushd-tin-box-sections.txt)",
@@ -2474,7 +2474,7 @@
     {
       "id": "pulk-pull-revolving-doors",
       "song": "songs/pulk-pull-revolving-doors.yaml",
-      "reference": "Radiohead \u2014 Pulk/Pull Revolving Doors",
+      "reference": "Radiohead — Pulk/Pull Revolving Doors",
       "source": "https://www.youtube.com/watch?v=-fuhLeD594A",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/pulk-pull-revolving-doors.wav OUT.wav $(cat tools/pulk-pull-revolving-doors-sections.txt)",
@@ -2512,7 +2512,7 @@
     {
       "id": "you-and-whose-army",
       "song": "songs/you-and-whose-army.yaml",
-      "reference": "Radiohead \u2014 You and Whose Army?",
+      "reference": "Radiohead — You and Whose Army?",
       "source": "https://www.youtube.com/watch?v=QQnc-hM80UQ",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/you-and-whose-army.wav OUT.wav $(cat tools/you-and-whose-army-sections.txt)",
@@ -2550,7 +2550,7 @@
     {
       "id": "i-might-be-wrong",
       "song": "songs/i-might-be-wrong.yaml",
-      "reference": "Radiohead \u2014 I Might Be Wrong",
+      "reference": "Radiohead — I Might Be Wrong",
       "source": "https://www.youtube.com/watch?v=_Qvlh_dvmkk",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/i-might-be-wrong.wav OUT.wav $(cat tools/i-might-be-wrong-sections.txt)",
@@ -2587,7 +2587,7 @@
     {
       "id": "knives-out",
       "song": "songs/knives-out.yaml",
-      "reference": "Radiohead \u2014 Knives Out",
+      "reference": "Radiohead — Knives Out",
       "source": "https://www.youtube.com/watch?v=jhsyc81VcB4",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/knives-out.wav OUT.wav $(cat tools/knives-out-sections.txt)",
@@ -2625,7 +2625,7 @@
     {
       "id": "morning-bell-amnesiac",
       "song": "songs/morning-bell-amnesiac.yaml",
-      "reference": "Radiohead \u2014 Morning Bell/Amnesiac",
+      "reference": "Radiohead — Morning Bell/Amnesiac",
       "source": "https://www.youtube.com/watch?v=6LGS0S8Lh4A",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/morning-bell-amnesiac.wav OUT.wav $(cat tools/morning-bell-amnesiac-sections.txt)",
@@ -2663,7 +2663,7 @@
     {
       "id": "dollars-and-cents",
       "song": "songs/dollars-and-cents.yaml",
-      "reference": "Radiohead \u2014 Dollars and Cents",
+      "reference": "Radiohead — Dollars and Cents",
       "source": "https://www.youtube.com/watch?v=egUFlyfE1PY",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/dollars-and-cents.wav OUT.wav $(cat tools/dollars-and-cents-sections.txt)",
@@ -2700,7 +2700,7 @@
     {
       "id": "hunting-bears",
       "song": "songs/hunting-bears.yaml",
-      "reference": "Radiohead \u2014 Hunting Bears",
+      "reference": "Radiohead — Hunting Bears",
       "source": "https://www.youtube.com/watch?v=6AM0q_u7XNc",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/hunting-bears.wav OUT.wav $(cat tools/hunting-bears-sections.txt)",
@@ -2738,7 +2738,7 @@
     {
       "id": "like-spinning-plates",
       "song": "songs/like-spinning-plates.yaml",
-      "reference": "Radiohead \u2014 Like Spinning Plates",
+      "reference": "Radiohead — Like Spinning Plates",
       "source": "https://www.youtube.com/watch?v=-UAElLsVOQI",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/like-spinning-plates.wav OUT.wav $(cat tools/like-spinning-plates-sections.txt)",
@@ -2776,7 +2776,7 @@
     {
       "id": "life-in-a-glasshouse",
       "song": "songs/life-in-a-glasshouse.yaml",
-      "reference": "Radiohead \u2014 Life in a Glasshouse",
+      "reference": "Radiohead — Life in a Glasshouse",
       "source": "https://www.youtube.com/watch?v=hKrAPSootn4",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/life-in-a-glasshouse.wav OUT.wav $(cat tools/life-in-a-glasshouse-sections.txt)",
@@ -2813,7 +2813,7 @@
     {
       "id": "airbag",
       "song": "songs/airbag.yaml",
-      "reference": "Radiohead \u2014 Airbag",
+      "reference": "Radiohead — Airbag",
       "source": "https://www.youtube.com/watch?v=jNY_wLukVW0",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/airbag.wav OUT.wav $(cat tools/airbag-sections.txt)",
@@ -2850,7 +2850,7 @@
     {
       "id": "paranoid-android",
       "song": "songs/paranoid-android.yaml",
-      "reference": "Radiohead \u2014 Paranoid Android",
+      "reference": "Radiohead — Paranoid Android",
       "source": "https://www.youtube.com/watch?v=Lt8AfIeJOxw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/paranoid-android.wav OUT.wav $(cat tools/paranoid-android-sections.txt)",
@@ -2888,7 +2888,7 @@
     {
       "id": "subterranean-homesick-alien",
       "song": "songs/subterranean-homesick-alien.yaml",
-      "reference": "Radiohead \u2014 Subterranean Homesick Alien",
+      "reference": "Radiohead — Subterranean Homesick Alien",
       "source": "https://www.youtube.com/watch?v=_fTWmUlTEqE",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/subterranean-homesick-alien.wav OUT.wav $(cat tools/subterranean-homesick-alien-sections.txt)",
@@ -2925,7 +2925,7 @@
     {
       "id": "exit-music-for-a-film",
       "song": "songs/exit-music-for-a-film.yaml",
-      "reference": "Radiohead \u2014 Exit Music (For a Film)",
+      "reference": "Radiohead — Exit Music (For a Film)",
       "source": "https://www.youtube.com/watch?v=Bf01riuiJWA",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/exit-music-for-a-film.wav OUT.wav $(cat tools/exit-music-for-a-film-sections.txt)",
@@ -2963,7 +2963,7 @@
     {
       "id": "let-down",
       "song": "songs/let-down.yaml",
-      "reference": "Radiohead \u2014 Let Down",
+      "reference": "Radiohead — Let Down",
       "source": "https://www.youtube.com/watch?v=EgkI1zI61bQ",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/let-down.wav OUT.wav $(cat tools/let-down-sections.txt)",
@@ -3001,7 +3001,7 @@
     {
       "id": "karma-police",
       "song": "songs/karma-police.yaml",
-      "reference": "Radiohead \u2014 Karma Police",
+      "reference": "Radiohead — Karma Police",
       "source": "https://www.youtube.com/watch?v=4IJI6soiQhI",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/karma-police.wav OUT.wav $(cat tools/karma-police-sections.txt)",
@@ -3039,7 +3039,7 @@
     {
       "id": "fitter-happier",
       "song": "songs/fitter-happier.yaml",
-      "reference": "Radiohead \u2014 Fitter Happier",
+      "reference": "Radiohead — Fitter Happier",
       "source": "https://www.youtube.com/watch?v=O4SzvsMFaek",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/fitter-happier.wav OUT.wav $(cat tools/fitter-happier-sections.txt)",
@@ -3077,7 +3077,7 @@
     {
       "id": "electioneering",
       "song": "songs/electioneering.yaml",
-      "reference": "Radiohead \u2014 Electioneering",
+      "reference": "Radiohead — Electioneering",
       "source": "https://www.youtube.com/watch?v=3DtgWrFTtQk",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/electioneering.wav OUT.wav $(cat tools/electioneering-sections.txt)",
@@ -3115,7 +3115,7 @@
     {
       "id": "climbing-up-the-walls",
       "song": "songs/climbing-up-the-walls.yaml",
-      "reference": "Radiohead \u2014 Climbing Up the Walls",
+      "reference": "Radiohead — Climbing Up the Walls",
       "source": "https://www.youtube.com/watch?v=XX4EpkR-Sp4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/climbing-up-the-walls.wav OUT.wav $(cat tools/climbing-up-the-walls-sections.txt)",
@@ -3152,7 +3152,7 @@
     {
       "id": "no-surprises",
       "song": "songs/no-surprises.yaml",
-      "reference": "Radiohead \u2014 No Surprises",
+      "reference": "Radiohead — No Surprises",
       "source": "https://www.youtube.com/watch?v=LBt60dfwEBY",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/no-surprises.wav OUT.wav $(cat tools/no-surprises-sections.txt)",
@@ -3189,7 +3189,7 @@
     {
       "id": "lucky",
       "song": "songs/lucky.yaml",
-      "reference": "Radiohead \u2014 Lucky",
+      "reference": "Radiohead — Lucky",
       "source": "https://www.youtube.com/watch?v=yuZYQvvLXVY",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/lucky.wav OUT.wav $(cat tools/lucky-sections.txt)",
@@ -3227,7 +3227,7 @@
     {
       "id": "the-tourist",
       "song": "songs/the-tourist.yaml",
-      "reference": "Radiohead \u2014 The Tourist",
+      "reference": "Radiohead — The Tourist",
       "source": "https://www.youtube.com/watch?v=HkgzObf8uVU",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-tourist.wav OUT.wav $(cat tools/the-tourist-sections.txt)",
@@ -3265,7 +3265,7 @@
     {
       "id": "the-ecstasy-of-gold",
       "song": "songs/the-ecstasy-of-gold.yaml",
-      "reference": "Metallica \u2014 The Ecstasy of Gold",
+      "reference": "Metallica — The Ecstasy of Gold",
       "source": "https://drive.google.com/file/d/1mPpBx9AgRLVVktWnlL5C71GYk4qLh-K3 (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-ecstasy-of-gold.wav OUT.wav $(cat tools/the-ecstasy-of-gold-sections.txt)",
@@ -3302,7 +3302,7 @@
     {
       "id": "the-call-of-ktulu",
       "song": "songs/the-call-of-ktulu.yaml",
-      "reference": "Metallica \u2014 The Call of Ktulu",
+      "reference": "Metallica — The Call of Ktulu",
       "source": "https://drive.google.com/file/d/1ChAPb86Luj4JYvahfjdiIWybg15gNu4w (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-call-of-ktulu.wav OUT.wav $(cat tools/the-call-of-ktulu-sections.txt)",
@@ -3339,7 +3339,7 @@
     {
       "id": "master-of-puppets",
       "song": "songs/master-of-puppets.yaml",
-      "reference": "Metallica \u2014 Master of Puppets",
+      "reference": "Metallica — Master of Puppets",
       "source": "https://drive.google.com/file/d/1vuU6jBDgE1Y03Td7JZ4UzuockD_4jUjV (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/master-of-puppets.wav OUT.wav $(cat tools/master-of-puppets-sections.txt)",
@@ -3376,7 +3376,7 @@
     {
       "id": "of-wolf-and-man",
       "song": "songs/of-wolf-and-man.yaml",
-      "reference": "Metallica \u2014 Of Wolf and Man",
+      "reference": "Metallica — Of Wolf and Man",
       "source": "https://drive.google.com/file/d/14cZj6p5NUJ7a298TDzMpoHArTsS6s3pu (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/of-wolf-and-man.wav OUT.wav $(cat tools/of-wolf-and-man-sections.txt)",
@@ -3413,7 +3413,7 @@
     {
       "id": "the-thing-that-should-not-be",
       "song": "songs/the-thing-that-should-not-be.yaml",
-      "reference": "Metallica \u2014 The Thing That Should Not Be",
+      "reference": "Metallica — The Thing That Should Not Be",
       "source": "https://drive.google.com/file/d/1717LsPeP1DfmAqZiIf348EA3uJoNdJin (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-thing-that-should-not-be.wav OUT.wav $(cat tools/the-thing-that-should-not-be-sections.txt)",
@@ -3450,7 +3450,7 @@
     {
       "id": "fuel",
       "song": "songs/fuel.yaml",
-      "reference": "Metallica \u2014 Fuel",
+      "reference": "Metallica — Fuel",
       "source": "https://drive.google.com/file/d/1j4UFkVmBUP68OPcIpESNiI5z2YmpbxFV (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/fuel.wav OUT.wav $(cat tools/fuel-sections.txt)",
@@ -3487,7 +3487,7 @@
     {
       "id": "the-memory-remains",
       "song": "songs/the-memory-remains.yaml",
-      "reference": "Metallica \u2014 The Memory Remains",
+      "reference": "Metallica — The Memory Remains",
       "source": "https://drive.google.com/file/d/1tbeo71n0yCj0DT_zpiJ9scFpFTBdi4jw (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-memory-remains.wav OUT.wav $(cat tools/the-memory-remains-sections.txt)",
@@ -3524,7 +3524,7 @@
     {
       "id": "no-leaf-clover",
       "song": "songs/no-leaf-clover.yaml",
-      "reference": "Metallica \u2014 No Leaf Clover",
+      "reference": "Metallica — No Leaf Clover",
       "source": "https://drive.google.com/file/d/1HXeZyVygvkOcmjaEdk6Y8yjBXyDOOnin (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/no-leaf-clover.wav OUT.wav $(cat tools/no-leaf-clover-sections.txt)",
@@ -3562,7 +3562,7 @@
     {
       "id": "hero-of-the-day",
       "song": "songs/hero-of-the-day.yaml",
-      "reference": "Metallica \u2014 Hero of the Day",
+      "reference": "Metallica — Hero of the Day",
       "source": "https://drive.google.com/file/d/1FEtidHthIJUHjix-BkHm0Z1g8CsOGCry (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/hero-of-the-day.wav OUT.wav $(cat tools/hero-of-the-day-sections.txt)",
@@ -3599,7 +3599,7 @@
     {
       "id": "devil-s-dance",
       "song": "songs/devil-s-dance.yaml",
-      "reference": "Metallica \u2014 Devil's Dance",
+      "reference": "Metallica — Devil's Dance",
       "source": "https://drive.google.com/file/d/1lCn-4CCySvDWcpbYVHq6dg6jBKUSLIG5 (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/devil-s-dance.wav OUT.wav $(cat tools/devil-s-dance-sections.txt)",
@@ -3637,7 +3637,7 @@
     {
       "id": "bleeding-me",
       "song": "songs/bleeding-me.yaml",
-      "reference": "Metallica \u2014 Bleeding Me",
+      "reference": "Metallica — Bleeding Me",
       "source": "https://drive.google.com/file/d/1OF3NoBcSG7EPqsxzXB0oviGuxaaLL3Cc (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/bleeding-me.wav OUT.wav $(cat tools/bleeding-me-sections.txt)",
@@ -3675,7 +3675,7 @@
     {
       "id": "nothing-else-matters",
       "song": "songs/nothing-else-matters.yaml",
-      "reference": "Metallica \u2014 Nothing Else Matters",
+      "reference": "Metallica — Nothing Else Matters",
       "source": "https://drive.google.com/file/d/1yxUDkCDXB_aMxHEY5PAhpE6MixphxTsR (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/nothing-else-matters.wav OUT.wav $(cat tools/nothing-else-matters-sections.txt)",
@@ -3712,7 +3712,7 @@
     {
       "id": "until-it-sleeps",
       "song": "songs/until-it-sleeps.yaml",
-      "reference": "Metallica \u2014 Until It Sleeps",
+      "reference": "Metallica — Until It Sleeps",
       "source": "https://drive.google.com/file/d/199FtcgCMCJwHUueIXUTzSxnLt3O-cwci (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/until-it-sleeps.wav OUT.wav $(cat tools/until-it-sleeps-sections.txt)",
@@ -3749,7 +3749,7 @@
     {
       "id": "for-whom-the-bell-tolls",
       "song": "songs/for-whom-the-bell-tolls.yaml",
-      "reference": "Metallica \u2014 For Whom the Bell Tolls",
+      "reference": "Metallica — For Whom the Bell Tolls",
       "source": "https://drive.google.com/file/d/1kMW0MlVVmj6n-h-8TTkK3num7D4LwZak (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/for-whom-the-bell-tolls.wav OUT.wav $(cat tools/for-whom-the-bell-tolls-sections.txt)",
@@ -3787,7 +3787,7 @@
     {
       "id": "human",
       "song": "songs/human.yaml",
-      "reference": "Metallica \u2014 Human",
+      "reference": "Metallica — Human",
       "source": "https://drive.google.com/file/d/1nmG0zqqXSfiZGzl3S6N2C4nSmH5yIRi2 (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/human.wav OUT.wav $(cat tools/human-sections.txt)",
@@ -3824,7 +3824,7 @@
     {
       "id": "wherever-i-may-roam",
       "song": "songs/wherever-i-may-roam.yaml",
-      "reference": "Metallica \u2014 Wherever I May Roam",
+      "reference": "Metallica — Wherever I May Roam",
       "source": "https://drive.google.com/file/d/126td2C_oHiuvyf0AGX-DBK0JFlQd2y0x (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/wherever-i-may-roam.wav OUT.wav $(cat tools/wherever-i-may-roam-sections.txt)",
@@ -3861,7 +3861,7 @@
     {
       "id": "outlaw-torn",
       "song": "songs/outlaw-torn.yaml",
-      "reference": "Metallica \u2014 Outlaw Torn",
+      "reference": "Metallica — Outlaw Torn",
       "source": "https://drive.google.com/file/d/1MaitBryppahPLLGYd7J_MZB-CdHKHiZN (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/outlaw-torn.wav OUT.wav $(cat tools/outlaw-torn-sections.txt)",
@@ -3898,7 +3898,7 @@
     {
       "id": "sad-but-true",
       "song": "songs/sad-but-true.yaml",
-      "reference": "Metallica \u2014 Sad but True",
+      "reference": "Metallica — Sad but True",
       "source": "https://drive.google.com/file/d/1zq31zN48dQYyQSNTxIBp-deipRztBqMt (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/sad-but-true.wav OUT.wav $(cat tools/sad-but-true-sections.txt)",
@@ -3935,7 +3935,7 @@
     {
       "id": "one",
       "song": "songs/one.yaml",
-      "reference": "Metallica \u2014 One",
+      "reference": "Metallica — One",
       "source": "https://drive.google.com/file/d/18pFhDU4wLPF2h1Dwp_VBzOBy74TnrMRA (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/one.wav OUT.wav $(cat tools/one-sections.txt)",
@@ -3973,7 +3973,7 @@
     {
       "id": "enter-sandman",
       "song": "songs/enter-sandman.yaml",
-      "reference": "Metallica \u2014 Enter Sandman",
+      "reference": "Metallica — Enter Sandman",
       "source": "https://drive.google.com/file/d/1fuJwMDm2oEo0t-J5shg8MkM4v61FWICy (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/enter-sandman.wav OUT.wav $(cat tools/enter-sandman-sections.txt)",
@@ -4010,7 +4010,7 @@
     {
       "id": "battery",
       "song": "songs/battery.yaml",
-      "reference": "Metallica \u2014 Battery",
+      "reference": "Metallica — Battery",
       "source": "https://drive.google.com/file/d/1W9200WG171aajdi5zvCfKiSEvpyPxCRN (Harry's Drive, Music (Old Collection); S&M per ID3 tag or live duration)",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/battery.wav OUT.wav $(cat tools/battery-sections.txt)",
@@ -4047,7 +4047,7 @@
     {
       "id": "broken-cog",
       "song": "songs/broken-cog.yaml",
-      "reference": "Meshuggah \u2014 Broken Cog",
+      "reference": "Meshuggah — Broken Cog",
       "source": "https://www.youtube.com/watch?v=ESgBunzLJyI",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/broken-cog.wav OUT.wav $(cat tools/broken-cog-sections.txt)",
@@ -4085,7 +4085,7 @@
     {
       "id": "the-abysmal-eye",
       "song": "songs/the-abysmal-eye.yaml",
-      "reference": "Meshuggah \u2014 The Abysmal Eye",
+      "reference": "Meshuggah — The Abysmal Eye",
       "source": "https://www.youtube.com/watch?v=_7XHQ09C_6I",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-abysmal-eye.wav OUT.wav $(cat tools/the-abysmal-eye-sections.txt)",
@@ -4123,7 +4123,7 @@
     {
       "id": "light-the-shortening-fuse",
       "song": "songs/light-the-shortening-fuse.yaml",
-      "reference": "Meshuggah \u2014 Light the Shortening Fuse",
+      "reference": "Meshuggah — Light the Shortening Fuse",
       "source": "https://www.youtube.com/watch?v=fvPAfWLnXV0",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/light-the-shortening-fuse.wav OUT.wav $(cat tools/light-the-shortening-fuse-sections.txt)",
@@ -4161,7 +4161,7 @@
     {
       "id": "phantoms",
       "song": "songs/phantoms.yaml",
-      "reference": "Meshuggah \u2014 Phantoms",
+      "reference": "Meshuggah — Phantoms",
       "source": "https://www.youtube.com/watch?v=t0KUzIZggIs",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/phantoms.wav OUT.wav $(cat tools/phantoms-sections.txt)",
@@ -4199,7 +4199,7 @@
     {
       "id": "ligature-marks",
       "song": "songs/ligature-marks.yaml",
-      "reference": "Meshuggah \u2014 Ligature Marks",
+      "reference": "Meshuggah — Ligature Marks",
       "source": "https://www.youtube.com/watch?v=23gPkJYoaNM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/ligature-marks.wav OUT.wav $(cat tools/ligature-marks-sections.txt)",
@@ -4237,7 +4237,7 @@
     {
       "id": "god-he-sees-in-mirrors",
       "song": "songs/god-he-sees-in-mirrors.yaml",
-      "reference": "Meshuggah \u2014 God He Sees in Mirrors",
+      "reference": "Meshuggah — God He Sees in Mirrors",
       "source": "https://www.youtube.com/watch?v=spfiiRlu0JM",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/god-he-sees-in-mirrors.wav OUT.wav $(cat tools/god-he-sees-in-mirrors-sections.txt)",
@@ -4275,7 +4275,7 @@
     {
       "id": "they-move-below",
       "song": "songs/they-move-below.yaml",
-      "reference": "Meshuggah \u2014 They Move Below",
+      "reference": "Meshuggah — They Move Below",
       "source": "https://www.youtube.com/watch?v=TM87DMK-q4o",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/they-move-below.wav OUT.wav $(cat tools/they-move-below-sections.txt)",
@@ -4313,7 +4313,7 @@
     {
       "id": "kaleidoscope",
       "song": "songs/kaleidoscope.yaml",
-      "reference": "Meshuggah \u2014 Kaleidoscope",
+      "reference": "Meshuggah — Kaleidoscope",
       "source": "https://www.youtube.com/watch?v=cSFJ7Dnp-KI",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/kaleidoscope.wav OUT.wav $(cat tools/kaleidoscope-sections.txt)",
@@ -4350,7 +4350,7 @@
     {
       "id": "black-cathedral",
       "song": "songs/black-cathedral.yaml",
-      "reference": "Meshuggah \u2014 Black Cathedral",
+      "reference": "Meshuggah — Black Cathedral",
       "source": "https://www.youtube.com/watch?v=xWOTpN5tbC8",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/black-cathedral.wav OUT.wav $(cat tools/black-cathedral-sections.txt)",
@@ -4388,7 +4388,7 @@
     {
       "id": "i-am-that-thirst",
       "song": "songs/i-am-that-thirst.yaml",
-      "reference": "Meshuggah \u2014 I Am That Thirst",
+      "reference": "Meshuggah — I Am That Thirst",
       "source": "https://www.youtube.com/watch?v=gCGYfG-Zggg",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/i-am-that-thirst.wav OUT.wav $(cat tools/i-am-that-thirst-sections.txt)",
@@ -4426,7 +4426,7 @@
     {
       "id": "the-faultless",
       "song": "songs/the-faultless.yaml",
-      "reference": "Meshuggah \u2014 The Faultless",
+      "reference": "Meshuggah — The Faultless",
       "source": "https://www.youtube.com/watch?v=K2wKFQbryP0",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/the-faultless.wav OUT.wav $(cat tools/the-faultless-sections.txt)",
@@ -4463,7 +4463,7 @@
     {
       "id": "armies-of-the-preposterous",
       "song": "songs/armies-of-the-preposterous.yaml",
-      "reference": "Meshuggah \u2014 Armies of the Preposterous",
+      "reference": "Meshuggah — Armies of the Preposterous",
       "source": "https://www.youtube.com/watch?v=950wnDB4eWw",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/armies-of-the-preposterous.wav OUT.wav $(cat tools/armies-of-the-preposterous-sections.txt)",
@@ -4501,7 +4501,7 @@
     {
       "id": "past-tense",
       "song": "songs/past-tense.yaml",
-      "reference": "Meshuggah \u2014 Past Tense",
+      "reference": "Meshuggah — Past Tense",
       "source": "https://www.youtube.com/watch?v=UhxtG-3WzzY",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/past-tense.wav OUT.wav $(cat tools/past-tense-sections.txt)",
@@ -4539,7 +4539,7 @@
     {
       "id": "combustion",
       "song": "songs/combustion.yaml",
-      "reference": "Meshuggah \u2014 Combustion",
+      "reference": "Meshuggah — Combustion",
       "source": "https://www.youtube.com/watch?v=2RTfZGysTZE",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/combustion.wav OUT.wav $(cat tools/combustion-sections.txt)",
@@ -4565,7 +4565,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:35Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/01 combustion.webm",
       "last": {
@@ -4577,7 +4577,7 @@
     {
       "id": "electric-red",
       "song": "songs/electric-red.yaml",
-      "reference": "Meshuggah \u2014 Electric Red",
+      "reference": "Meshuggah — Electric Red",
       "source": "https://www.youtube.com/watch?v=JvAZ7ewSsLg",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/electric-red.wav OUT.wav $(cat tools/electric-red-sections.txt)",
@@ -4603,7 +4603,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:36Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/02 electric-red.webm",
       "last": {
@@ -4615,7 +4615,7 @@
     {
       "id": "obzen-bleed",
       "song": "songs/obzen-bleed.yaml",
-      "reference": "Meshuggah \u2014 Bleed",
+      "reference": "Meshuggah — Bleed",
       "source": "https://www.youtube.com/watch?v=GTbYuIKibk4",
       "owner": null,
       "metric": "python3 tools/likeness.py sections ref/obzen-bleed.wav OUT.wav $(cat tools/obzen-bleed-sections.txt)",
@@ -4636,14 +4636,14 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:38Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/03 bleed.webm"
     },
     {
       "id": "lethargica",
       "song": "songs/lethargica.yaml",
-      "reference": "Meshuggah \u2014 Lethargica",
+      "reference": "Meshuggah — Lethargica",
       "source": "https://www.youtube.com/watch?v=UYLO1nqkCak",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/lethargica.wav OUT.wav $(cat tools/lethargica-sections.txt)",
@@ -4668,7 +4668,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:39Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/04 lethargica.webm",
       "last": {
@@ -4680,7 +4680,7 @@
     {
       "id": "obzen",
       "song": "songs/obzen.yaml",
-      "reference": "Meshuggah \u2014 Obzen",
+      "reference": "Meshuggah — Obzen",
       "source": "https://www.youtube.com/watch?v=bzZbTOhoOfM",
       "owner": "chirper-zero",
       "metric": "python3 tools/likeness.py sections ref/obzen.wav OUT.wav $(cat tools/obzen-sections.txt)",
@@ -4706,7 +4706,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:40Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/05 obzen.webm",
       "last": {
@@ -4718,7 +4718,7 @@
     {
       "id": "this-spiteful-snake",
       "song": "songs/this-spiteful-snake.yaml",
-      "reference": "Meshuggah \u2014 This Spiteful Snake",
+      "reference": "Meshuggah — This Spiteful Snake",
       "source": "https://www.youtube.com/watch?v=rSvdQ6cDVI8",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/this-spiteful-snake.wav OUT.wav $(cat tools/this-spiteful-snake-sections.txt)",
@@ -4743,7 +4743,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:40Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/06 this-spiteful-snake.webm",
       "last": {
@@ -4755,7 +4755,7 @@
     {
       "id": "pineal-gland-optics",
       "song": "songs/pineal-gland-optics.yaml",
-      "reference": "Meshuggah \u2014 Pineal Gland Optics",
+      "reference": "Meshuggah — Pineal Gland Optics",
       "source": "https://www.youtube.com/watch?v=Q2XyaUGPN1A",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/pineal-gland-optics.wav OUT.wav $(cat tools/pineal-gland-optics-sections.txt)",
@@ -4780,7 +4780,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:41Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/07 pineal-gland-optics.webm",
       "last": {
@@ -4792,7 +4792,7 @@
     {
       "id": "pravus",
       "song": "songs/pravus.yaml",
-      "reference": "Meshuggah \u2014 Pravus",
+      "reference": "Meshuggah — Pravus",
       "source": "https://www.youtube.com/watch?v=6JTsS2QFDqM",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/pravus.wav OUT.wav $(cat tools/pravus-sections.txt)",
@@ -4817,7 +4817,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:42Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/08 pravus.webm",
       "last": {
@@ -4829,7 +4829,7 @@
     {
       "id": "dancers-to-a-discordant-system",
       "song": "songs/dancers-to-a-discordant-system.yaml",
-      "reference": "Meshuggah \u2014 Dancers to a Discordant System",
+      "reference": "Meshuggah — Dancers to a Discordant System",
       "source": "https://www.youtube.com/watch?v=_YOhKnPq4lU",
       "owner": "chirper-one",
       "metric": "python3 tools/likeness.py sections ref/dancers-to-a-discordant-system.wav OUT.wav $(cat tools/dancers-to-a-discordant-system-sections.txt)",
@@ -4854,7 +4854,7 @@
       "requested": {
         "by": "harry",
         "at": "2026-10-27T09:53:44Z",
-        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagstr\u00f6m; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
+        "note": "Meshuggah's 2008 album, from the band's official YouTube release (OLAK5uy_nzbMHyETkwz59y37ylsotUTzi-FN9J6Us). F standard 8-string (Thordendal/Hagström; low F1 ~43.7 Hz), polymeter over 4/4; Bleed is the existing mature climb."
       },
       "ref_file": "ref/albums/obzen/09 dancers-to-a-discordant-system.webm",
       "last": {
@@ -4866,7 +4866,7 @@
     {
       "id": "chirpers1-t1",
       "song": "songs/chirpers1-t1.yaml",
-      "reference": "Chirpers \u2014 Seed Crystal",
+      "reference": "Chirpers — Seed Crystal",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers1-t1 OUT.wav",
@@ -4905,7 +4905,7 @@
     {
       "id": "chirpers1-t2",
       "song": "songs/chirpers1-t2.yaml",
-      "reference": "Chirpers \u2014 Ingot",
+      "reference": "Chirpers — Ingot",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers1-t2 OUT.wav",
@@ -4945,7 +4945,7 @@
     {
       "id": "chirpers1-t3",
       "song": "songs/chirpers1-t3.yaml",
-      "reference": "Chirpers \u2014 Moult",
+      "reference": "Chirpers — Moult",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers1-t3 OUT.wav",
@@ -4985,7 +4985,7 @@
     {
       "id": "chirpers1-t4",
       "song": "songs/chirpers1-t4.yaml",
-      "reference": "Chirpers \u2014 Splinterwork",
+      "reference": "Chirpers — Splinterwork",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers1-t4 OUT.wav",
@@ -5024,7 +5024,7 @@
     {
       "id": "chirpers1-t5",
       "song": "songs/chirpers1-t5.yaml",
-      "reference": "Chirpers \u2014 Five Breaths",
+      "reference": "Chirpers — Five Breaths",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers1-t5 OUT.wav",
@@ -5073,7 +5073,7 @@
     {
       "id": "chirpers1-t6",
       "song": "songs/chirpers1-t6.yaml",
-      "reference": "Chirpers \u2014 Thirteen Teeth",
+      "reference": "Chirpers — Thirteen Teeth",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers1-t6 OUT.wav",
@@ -5112,7 +5112,7 @@
     {
       "id": "chirpers1-t7",
       "song": "songs/chirpers1-t7.yaml",
-      "reference": "Chirpers \u2014 Iron Stairs",
+      "reference": "Chirpers — Iron Stairs",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers1-t7 OUT.wav",
@@ -5150,7 +5150,7 @@
     {
       "id": "chirpers1-t8",
       "song": "songs/chirpers1-t8.yaml",
-      "reference": "Chirpers \u2014 The Long Unwinding",
+      "reference": "Chirpers — The Long Unwinding",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers1-t8 OUT.wav",
@@ -5188,7 +5188,7 @@
     {
       "id": "chirpers2-t1",
       "song": "songs/chirpers2-t1.yaml",
-      "reference": "Chirpers \u2014 Doors at Seven",
+      "reference": "Chirpers — Doors at Seven",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers2-t1 OUT.wav",
@@ -5226,7 +5226,7 @@
     {
       "id": "chirpers2-t2",
       "song": "songs/chirpers2-t2.yaml",
-      "reference": "Chirpers \u2014 Turnstile Hours",
+      "reference": "Chirpers — Turnstile Hours",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers2-t2 OUT.wav",
@@ -5265,7 +5265,7 @@
     {
       "id": "chirpers2-t3",
       "song": "songs/chirpers2-t3.yaml",
-      "reference": "Chirpers \u2014 Glass Arithmetic",
+      "reference": "Chirpers — Glass Arithmetic",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers2-t3 OUT.wav",
@@ -5312,7 +5312,7 @@
     {
       "id": "chirpers2-t4",
       "song": "songs/chirpers2-t4.yaml",
-      "reference": "Chirpers \u2014 Palindrome for Brushes and Toms",
+      "reference": "Chirpers — Palindrome for Brushes and Toms",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers2-t4 OUT.wav",
@@ -5351,7 +5351,7 @@
     {
       "id": "chirpers2-t5",
       "song": "songs/chirpers2-t5.yaml",
-      "reference": "Chirpers \u2014 The Kettle Modulates",
+      "reference": "Chirpers — The Kettle Modulates",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers2-t5 OUT.wav",
@@ -5389,7 +5389,7 @@
     {
       "id": "chirpers2-t6",
       "song": "songs/chirpers2-t6.yaml",
-      "reference": "Chirpers \u2014 Quarter to Sixteen",
+      "reference": "Chirpers — Quarter to Sixteen",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers2-t6 OUT.wav",
@@ -5437,7 +5437,7 @@
     {
       "id": "chirpers2-t7",
       "song": "songs/chirpers2-t7.yaml",
-      "reference": "Chirpers \u2014 Cross Purposes",
+      "reference": "Chirpers — Cross Purposes",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers2-t7 OUT.wav",
@@ -5476,7 +5476,7 @@
     {
       "id": "chirpers2-t8",
       "song": "songs/chirpers2-t8.yaml",
-      "reference": "Chirpers \u2014 Mallet Chamber in Phase",
+      "reference": "Chirpers — Mallet Chamber in Phase",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers2-t8 OUT.wav",
@@ -5516,7 +5516,7 @@
     {
       "id": "chirpers2-t9",
       "song": "songs/chirpers2-t9.yaml",
-      "reference": "Chirpers \u2014 Slow Shutter",
+      "reference": "Chirpers — Slow Shutter",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers2-t9 OUT.wav",
@@ -5554,7 +5554,7 @@
     {
       "id": "chirpers2-t10",
       "song": "songs/chirpers2-t10.yaml",
-      "reference": "Chirpers \u2014 Cierre",
+      "reference": "Chirpers — Cierre",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers2-t10 OUT.wav",
@@ -5593,7 +5593,7 @@
     {
       "id": "chirpers3-t1",
       "song": "songs/chirpers3-t1.yaml",
-      "reference": "Chirpers \u2014 Crate Dig",
+      "reference": "Chirpers — Crate Dig",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers3-t1 OUT.wav",
@@ -5632,7 +5632,7 @@
     {
       "id": "chirpers3-t2",
       "song": "songs/chirpers3-t2.yaml",
-      "reference": "Chirpers \u2014 Streetlight Hiss",
+      "reference": "Chirpers — Streetlight Hiss",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers3-t2 OUT.wav",
@@ -5670,7 +5670,7 @@
     {
       "id": "chirpers3-t3",
       "song": "songs/chirpers3-t3.yaml",
-      "reference": "Chirpers \u2014 Late for the Grid",
+      "reference": "Chirpers — Late for the Grid",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers3-t3 OUT.wav",
@@ -5709,7 +5709,7 @@
     {
       "id": "chirpers3-t4",
       "song": "songs/chirpers3-t4.yaml",
-      "reference": "Chirpers \u2014 Hail on a Music Box",
+      "reference": "Chirpers — Hail on a Music Box",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers3-t4 OUT.wav",
@@ -5748,7 +5748,7 @@
     {
       "id": "chirpers3-t5",
       "song": "songs/chirpers3-t5.yaml",
-      "reference": "Chirpers \u2014 Low Pressure",
+      "reference": "Chirpers — Low Pressure",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers3-t5 OUT.wav",
@@ -5787,7 +5787,7 @@
     {
       "id": "chirpers3-t6",
       "song": "songs/chirpers3-t6.yaml",
-      "reference": "Chirpers \u2014 Late on Purpose",
+      "reference": "Chirpers — Late on Purpose",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers3-t6 OUT.wav",
@@ -5826,7 +5826,7 @@
     {
       "id": "chirpers3-t7",
       "song": "songs/chirpers3-t7.yaml",
-      "reference": "Chirpers \u2014 After the Beat, Rain",
+      "reference": "Chirpers — After the Beat, Rain",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers3-t7 OUT.wav",
@@ -5866,7 +5866,7 @@
     {
       "id": "chirpers3-t8",
       "song": "songs/chirpers3-t8.yaml",
-      "reference": "Chirpers \u2014 Window Seat",
+      "reference": "Chirpers — Window Seat",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers3-t8 OUT.wav",
@@ -5904,7 +5904,7 @@
     {
       "id": "chirpers3-t9",
       "song": "songs/chirpers3-t9.yaml",
-      "reference": "Chirpers \u2014 Glovebox",
+      "reference": "Chirpers — Glovebox",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers3-t9 OUT.wav",
@@ -5942,7 +5942,7 @@
     {
       "id": "chirpers3-t10",
       "song": "songs/chirpers3-t10.yaml",
-      "reference": "Chirpers \u2014 When the Tape Runs Out",
+      "reference": "Chirpers — When the Tape Runs Out",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers3-t10 OUT.wav",
@@ -5981,7 +5981,7 @@
     {
       "id": "chirpers4-t1",
       "song": "songs/chirpers4-t1.yaml",
-      "reference": "Chirpers \u2014 Behind the Door",
+      "reference": "Chirpers — Behind the Door",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers4-t1 OUT.wav",
@@ -6019,7 +6019,7 @@
     {
       "id": "chirpers4-t2",
       "song": "songs/chirpers4-t2.yaml",
-      "reference": "Chirpers \u2014 The Gallop Splits",
+      "reference": "Chirpers — The Gallop Splits",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers4-t2 OUT.wav",
@@ -6057,7 +6057,7 @@
     {
       "id": "chirpers4-t3",
       "song": "songs/chirpers4-t3.yaml",
-      "reference": "Chirpers \u2014 The One Comes Home",
+      "reference": "Chirpers — The One Comes Home",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers4-t3 OUT.wav",
@@ -6095,7 +6095,7 @@
     {
       "id": "chirpers4-t4",
       "song": "songs/chirpers4-t4.yaml",
-      "reference": "Chirpers \u2014 Two Floors",
+      "reference": "Chirpers — Two Floors",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers4-t4 OUT.wav",
@@ -6134,7 +6134,7 @@
     {
       "id": "chirpers4-t5",
       "song": "songs/chirpers4-t5.yaml",
-      "reference": "Chirpers \u2014 The Room Turns",
+      "reference": "Chirpers — The Room Turns",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers4-t5 OUT.wav",
@@ -6173,7 +6173,7 @@
     {
       "id": "chirpers4-t6",
       "song": "songs/chirpers4-t6.yaml",
-      "reference": "Chirpers \u2014 Beat Frequency",
+      "reference": "Chirpers — Beat Frequency",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers4-t6 OUT.wav",
@@ -6212,7 +6212,7 @@
     {
       "id": "chirpers4-t7",
       "song": "songs/chirpers4-t7.yaml",
-      "reference": "Chirpers \u2014 Under the Noise",
+      "reference": "Chirpers — Under the Noise",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers4-t7 OUT.wav",
@@ -6251,7 +6251,7 @@
     {
       "id": "chirpers4-t8",
       "song": "songs/chirpers4-t8.yaml",
-      "reference": "Chirpers \u2014 Second Stream",
+      "reference": "Chirpers — Second Stream",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers4-t8 OUT.wav",
@@ -6289,7 +6289,7 @@
     {
       "id": "chirpers4-t9",
       "song": "songs/chirpers4-t9.yaml",
-      "reference": "Chirpers \u2014 Where Is the One",
+      "reference": "Chirpers — Where Is the One",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers4-t9 OUT.wav",
@@ -6328,7 +6328,7 @@
     {
       "id": "chirpers4-t10",
       "song": "songs/chirpers4-t10.yaml",
-      "reference": "Chirpers \u2014 No Floor",
+      "reference": "Chirpers — No Floor",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers4-t10 OUT.wav",
@@ -6367,7 +6367,7 @@
     {
       "id": "chirpers5-t1",
       "song": "songs/chirpers5-t1.yaml",
-      "reference": "Chirpers \u2014 First Light",
+      "reference": "Chirpers — First Light",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers5-t1 OUT.wav",
@@ -6405,7 +6405,7 @@
     {
       "id": "chirpers5-t2",
       "song": "songs/chirpers5-t2.yaml",
-      "reference": "Chirpers \u2014 Last Night Bus",
+      "reference": "Chirpers — Last Night Bus",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers5-t2 OUT.wav",
@@ -6443,7 +6443,7 @@
     {
       "id": "chirpers5-t3",
       "song": "songs/chirpers5-t3.yaml",
-      "reference": "Chirpers \u2014 Ring Road Sunrise",
+      "reference": "Chirpers — Ring Road Sunrise",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers5-t3 OUT.wav",
@@ -6482,7 +6482,7 @@
     {
       "id": "chirpers5-t4",
       "song": "songs/chirpers5-t4.yaml",
-      "reference": "Chirpers \u2014 Hairline",
+      "reference": "Chirpers — Hairline",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers5-t4 OUT.wav",
@@ -6520,7 +6520,7 @@
     {
       "id": "chirpers5-t5",
       "song": "songs/chirpers5-t5.yaml",
-      "reference": "Chirpers \u2014 Underpass",
+      "reference": "Chirpers — Underpass",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers5-t5 OUT.wav",
@@ -6558,7 +6558,7 @@
     {
       "id": "chirpers5-t6",
       "song": "songs/chirpers5-t6.yaml",
-      "reference": "Chirpers \u2014 Overpass Rain",
+      "reference": "Chirpers — Overpass Rain",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers5-t6 OUT.wav",
@@ -6597,7 +6597,7 @@
     {
       "id": "chirpers5-t7",
       "song": "songs/chirpers5-t7.yaml",
-      "reference": "Chirpers \u2014 Concrete Hum",
+      "reference": "Chirpers — Concrete Hum",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers5-t7 OUT.wav",
@@ -6637,7 +6637,7 @@
     {
       "id": "chirpers5-t8",
       "song": "songs/chirpers5-t8.yaml",
-      "reference": "Chirpers \u2014 Wet Brick",
+      "reference": "Chirpers — Wet Brick",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers5-t8 OUT.wav",
@@ -6676,7 +6676,7 @@
     {
       "id": "chirpers5-t9",
       "song": "songs/chirpers5-t9.yaml",
-      "reference": "Chirpers \u2014 Late Shift",
+      "reference": "Chirpers — Late Shift",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers5-t9 OUT.wav",
@@ -6714,7 +6714,7 @@
     {
       "id": "chirpers5-t10",
       "song": "songs/chirpers5-t10.yaml",
-      "reference": "Chirpers \u2014 Streetlights Off",
+      "reference": "Chirpers — Streetlights Off",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers5-t10 OUT.wav",
@@ -6753,7 +6753,7 @@
     {
       "id": "chirpers6-t1",
       "song": "songs/chirpers6-t1.yaml",
-      "reference": "Chirpers \u2014 The Mast",
+      "reference": "Chirpers — The Mast",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers6-t1 OUT.wav",
@@ -6799,7 +6799,7 @@
     {
       "id": "chirpers6-t2",
       "song": "songs/chirpers6-t2.yaml",
-      "reference": "Chirpers \u2014 Every Window",
+      "reference": "Chirpers — Every Window",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers6-t2 OUT.wav",
@@ -6844,7 +6844,7 @@
     {
       "id": "chirpers6-t3",
       "song": "songs/chirpers6-t3.yaml",
-      "reference": "Chirpers \u2014 Night Freight",
+      "reference": "Chirpers — Night Freight",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers6-t3 OUT.wav",
@@ -6889,7 +6889,7 @@
     {
       "id": "chirpers6-t4",
       "song": "songs/chirpers6-t4.yaml",
-      "reference": "Chirpers \u2014 Sodium",
+      "reference": "Chirpers — Sodium",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers6-t4 OUT.wav",
@@ -6934,7 +6934,7 @@
     {
       "id": "chirpers6-t5",
       "song": "songs/chirpers6-t5.yaml",
-      "reference": "Chirpers \u2014 Leave the Lights On",
+      "reference": "Chirpers — Leave the Lights On",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers6-t5 OUT.wav",
@@ -6972,7 +6972,7 @@
     {
       "id": "chirpers6-t6",
       "song": "songs/chirpers6-t6.yaml",
-      "reference": "Chirpers \u2014 The Last Train",
+      "reference": "Chirpers — The Last Train",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers6-t6 OUT.wav",
@@ -7011,7 +7011,7 @@
     {
       "id": "chirpers6-t7",
       "song": "songs/chirpers6-t7.yaml",
-      "reference": "Chirpers \u2014 Floor 31",
+      "reference": "Chirpers — Floor 31",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers6-t7 OUT.wav",
@@ -7050,7 +7050,7 @@
     {
       "id": "chirpers6-t8",
       "song": "songs/chirpers6-t8.yaml",
-      "reference": "Chirpers \u2014 Sign-off",
+      "reference": "Chirpers — Sign-off",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers6-t8 OUT.wav",
@@ -7096,7 +7096,7 @@
     {
       "id": "chirpers7-t1",
       "song": "songs/chirpers7-t1.yaml",
-      "reference": "Chirpers \u2014 The First Step",
+      "reference": "Chirpers — The First Step",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers7-t1 OUT.wav",
@@ -7136,7 +7136,7 @@
     {
       "id": "chirpers7-t2",
       "song": "songs/chirpers7-t2.yaml",
-      "reference": "Chirpers \u2014 The Filter Never Opens",
+      "reference": "Chirpers — The Filter Never Opens",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers7-t2 OUT.wav",
@@ -7176,7 +7176,7 @@
     {
       "id": "chirpers7-t3",
       "song": "songs/chirpers7-t3.yaml",
-      "reference": "Chirpers \u2014 One More Step",
+      "reference": "Chirpers — One More Step",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers7-t3 OUT.wav",
@@ -7215,7 +7215,7 @@
     {
       "id": "chirpers7-t4",
       "song": "songs/chirpers7-t4.yaml",
-      "reference": "Chirpers \u2014 The Tritone Question",
+      "reference": "Chirpers — The Tritone Question",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers7-t4 OUT.wav",
@@ -7254,7 +7254,7 @@
     {
       "id": "chirpers7-t5",
       "song": "songs/chirpers7-t5.yaml",
-      "reference": "Chirpers \u2014 One Line, Two",
+      "reference": "Chirpers — One Line, Two",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers7-t5 OUT.wav",
@@ -7292,7 +7292,7 @@
     {
       "id": "chirpers7-t6",
       "song": "songs/chirpers7-t6.yaml",
-      "reference": "Chirpers \u2014 Nobody Plays the Bass",
+      "reference": "Chirpers — Nobody Plays the Bass",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers7-t6 OUT.wav",
@@ -7330,7 +7330,7 @@
     {
       "id": "chirpers7-t7",
       "song": "songs/chirpers7-t7.yaml",
-      "reference": "Chirpers \u2014 Which Ear",
+      "reference": "Chirpers — Which Ear",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers7-t7 OUT.wav",
@@ -7368,7 +7368,7 @@
     {
       "id": "chirpers7-t8",
       "song": "songs/chirpers7-t8.yaml",
-      "reference": "Chirpers \u2014 Through the Static",
+      "reference": "Chirpers — Through the Static",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers7-t8 OUT.wav",
@@ -7408,7 +7408,7 @@
     {
       "id": "chirpers7-t9",
       "song": "songs/chirpers7-t9.yaml",
-      "reference": "Chirpers \u2014 Where's the One",
+      "reference": "Chirpers — Where's the One",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers7-t9 OUT.wav",
@@ -7447,7 +7447,7 @@
     {
       "id": "chirpers7-t10",
       "song": "songs/chirpers7-t10.yaml",
-      "reference": "Chirpers \u2014 The Note in the Silence",
+      "reference": "Chirpers — The Note in the Silence",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers7-t10 OUT.wav",
@@ -7485,7 +7485,7 @@
     {
       "id": "chirpers7-t11",
       "song": "songs/chirpers7-t11.yaml",
-      "reference": "Chirpers \u2014 Both Ways",
+      "reference": "Chirpers — Both Ways",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers7-t11 OUT.wav",
@@ -7523,7 +7523,7 @@
     {
       "id": "chirpers7-t12",
       "song": "songs/chirpers7-t12.yaml",
-      "reference": "Chirpers \u2014 The Ghost Note",
+      "reference": "Chirpers — The Ghost Note",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers7-t12 OUT.wav",
@@ -7561,7 +7561,7 @@
     {
       "id": "chirpers7-t13",
       "song": "songs/chirpers7-t13.yaml",
-      "reference": "Chirpers \u2014 Faster Forever",
+      "reference": "Chirpers — Faster Forever",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers7-t13 OUT.wav",
@@ -7600,7 +7600,7 @@
     {
       "id": "chirpers7-t14",
       "song": "songs/chirpers7-t14.yaml",
-      "reference": "Chirpers \u2014 Top of the Stair",
+      "reference": "Chirpers — Top of the Stair",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers7-t14 OUT.wav",
@@ -7638,7 +7638,7 @@
     {
       "id": "chirpers7-t15",
       "song": "songs/chirpers7-t15.yaml",
-      "reference": "Chirpers \u2014 Slower Forever",
+      "reference": "Chirpers — Slower Forever",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers7-t15 OUT.wav",
@@ -7677,7 +7677,7 @@
     {
       "id": "chirpers7-t16",
       "song": "songs/chirpers7-t16.yaml",
-      "reference": "Chirpers \u2014 Never Arrives",
+      "reference": "Chirpers — Never Arrives",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers7-t16 OUT.wav",
@@ -7722,7 +7722,7 @@
     {
       "id": "chirpers7-t17",
       "song": "songs/chirpers7-t17.yaml",
-      "reference": "Chirpers \u2014 The Room Turns",
+      "reference": "Chirpers — The Room Turns",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers7-t17 OUT.wav",
@@ -7760,7 +7760,7 @@
     {
       "id": "chirpers7-t18",
       "song": "songs/chirpers7-t18.yaml",
-      "reference": "Chirpers \u2014 The Stair Comes Down",
+      "reference": "Chirpers — The Stair Comes Down",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers7-t18 OUT.wav",
@@ -7798,7 +7798,7 @@
     {
       "id": "chirpers8-t1",
       "song": "songs/chirpers8-t1.yaml",
-      "reference": "chirpers \u2014 Echolalia",
+      "reference": "chirpers — Echolalia",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers8-t1 OUT.wav",
@@ -7837,7 +7837,7 @@
     {
       "id": "chirpers8-t2",
       "song": "songs/chirpers8-t2.yaml",
-      "reference": "chirpers \u2014 Everything Falls to One",
+      "reference": "chirpers — Everything Falls to One",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers8-t2 OUT.wav",
@@ -7875,7 +7875,7 @@
     {
       "id": "chirpers8-t3",
       "song": "songs/chirpers8-t3.yaml",
-      "reference": "chirpers \u2014 Three Neighbours",
+      "reference": "chirpers — Three Neighbours",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers8-t3 OUT.wav",
@@ -7915,7 +7915,7 @@
     {
       "id": "chirpers8-t4",
       "song": "songs/chirpers8-t4.yaml",
-      "reference": "chirpers \u2014 Small Things Before Large",
+      "reference": "chirpers — Small Things Before Large",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers8-t4 OUT.wav",
@@ -7954,7 +7954,7 @@
     {
       "id": "chirpers8-t5",
       "song": "songs/chirpers8-t5.yaml",
-      "reference": "chirpers \u2014 Agreeing on a Speed",
+      "reference": "chirpers — Agreeing on a Speed",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers8-t5 OUT.wav",
@@ -7992,7 +7992,7 @@
     {
       "id": "chirpers8-t6",
       "song": "songs/chirpers8-t6.yaml",
-      "reference": "chirpers \u2014 No Errors Since",
+      "reference": "chirpers — No Errors Since",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers8-t6 OUT.wav",
@@ -8031,7 +8031,7 @@
     {
       "id": "chirpers8-t7",
       "song": "songs/chirpers8-t7.yaml",
-      "reference": "chirpers \u2014 Annealing",
+      "reference": "chirpers — Annealing",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers8-t7 OUT.wav",
@@ -8070,7 +8070,7 @@
     {
       "id": "chirpers8-t8",
       "song": "songs/chirpers8-t8.yaml",
-      "reference": "chirpers \u2014 Kept in Mercury",
+      "reference": "chirpers — Kept in Mercury",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers8-t8 OUT.wav",
@@ -8108,7 +8108,7 @@
     {
       "id": "chirpers8-t9",
       "song": "songs/chirpers8-t9.yaml",
-      "reference": "chirpers \u2014 Period Doubling",
+      "reference": "chirpers — Period Doubling",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers8-t9 OUT.wav",
@@ -8153,7 +8153,7 @@
     {
       "id": "chirpers8-t10",
       "song": "songs/chirpers8-t10.yaml",
-      "reference": "chirpers \u2014 Call and Return",
+      "reference": "chirpers — Call and Return",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers8-t10 OUT.wav",
@@ -8192,7 +8192,7 @@
     {
       "id": "chirpers8-t11",
       "song": "songs/chirpers8-t11.yaml",
-      "reference": "chirpers \u2014 The Weather Indoors",
+      "reference": "chirpers — The Weather Indoors",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers8-t11 OUT.wav",
@@ -8231,7 +8231,7 @@
     {
       "id": "chirpers8-t12",
       "song": "songs/chirpers8-t12.yaml",
-      "reference": "chirpers \u2014 Still Running When You Wake",
+      "reference": "chirpers — Still Running When You Wake",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers8-t12 OUT.wav",
@@ -8270,7 +8270,7 @@
     {
       "id": "chirpers9-t1",
       "song": "songs/chirpers9-t1.yaml",
-      "reference": "chirpers \u2014 Nucleation",
+      "reference": "chirpers — Nucleation",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers9-t1 OUT.wav",
@@ -8309,7 +8309,7 @@
     {
       "id": "chirpers9-t2",
       "song": "songs/chirpers9-t2.yaml",
-      "reference": "chirpers \u2014 The Long Way In",
+      "reference": "chirpers — The Long Way In",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers9-t2 OUT.wav",
@@ -8349,7 +8349,7 @@
     {
       "id": "chirpers9-t3",
       "song": "songs/chirpers9-t3.yaml",
-      "reference": "chirpers \u2014 Phase Margin",
+      "reference": "chirpers — Phase Margin",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers9-t3 OUT.wav",
@@ -8389,7 +8389,7 @@
     {
       "id": "chirpers9-t4",
       "song": "songs/chirpers9-t4.yaml",
-      "reference": "chirpers \u2014 The Warm Third",
+      "reference": "chirpers — The Warm Third",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers9-t4 OUT.wav",
@@ -8427,7 +8427,7 @@
     {
       "id": "chirpers9-t5",
       "song": "songs/chirpers9-t5.yaml",
-      "reference": "chirpers \u2014 Periapsis",
+      "reference": "chirpers — Periapsis",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers9-t5 OUT.wav",
@@ -8466,7 +8466,7 @@
     {
       "id": "chirpers9-t6",
       "song": "songs/chirpers9-t6.yaml",
-      "reference": "chirpers \u2014 Spring Tide",
+      "reference": "chirpers — Spring Tide",
       "source": null,
       "owner": "chirper-one",
       "metric": "python3 tools/compscore.py chirpers9-t6 OUT.wav",
@@ -8505,7 +8505,7 @@
     {
       "id": "chirpers9-t7",
       "song": "songs/chirpers9-t7.yaml",
-      "reference": "chirpers \u2014 Marginally Bound",
+      "reference": "chirpers — Marginally Bound",
       "source": null,
       "owner": "chirper-two",
       "metric": "python3 tools/compscore.py chirpers9-t7 OUT.wav",
@@ -8545,7 +8545,7 @@
     {
       "id": "chirpers9-t8",
       "song": "songs/chirpers9-t8.yaml",
-      "reference": "chirpers \u2014 All of It Falls",
+      "reference": "chirpers — All of It Falls",
       "source": null,
       "owner": "chirper-three",
       "metric": "python3 tools/compscore.py chirpers9-t8 OUT.wav",
@@ -8584,7 +8584,7 @@
     {
       "id": "chirpers10-t1",
       "song": "songs/chirpers10-t1.yaml",
-      "reference": "chirpers \u2014 Common Time",
+      "reference": "chirpers — Common Time",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t1 OUT.wav",
@@ -8625,7 +8625,7 @@
     {
       "id": "chirpers10-t2",
       "song": "songs/chirpers10-t2.yaml",
-      "reference": "chirpers \u2014 Odd Sympathy",
+      "reference": "chirpers — Odd Sympathy",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t2 OUT.wav",
@@ -8665,7 +8665,7 @@
     {
       "id": "chirpers10-t3",
       "song": "songs/chirpers10-t3.yaml",
-      "reference": "chirpers \u2014 Plain Hunt",
+      "reference": "chirpers — Plain Hunt",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t3 OUT.wav",
@@ -8704,7 +8704,7 @@
     {
       "id": "chirpers10-t4",
       "song": "songs/chirpers10-t4.yaml",
-      "reference": "chirpers \u2014 Running Total",
+      "reference": "chirpers — Running Total",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t4 OUT.wav",
@@ -8743,7 +8743,7 @@
     {
       "id": "chirpers10-t5",
       "song": "songs/chirpers10-t5.yaml",
-      "reference": "chirpers \u2014 False Summit",
+      "reference": "chirpers — False Summit",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t5 OUT.wav",
@@ -8782,7 +8782,7 @@
     {
       "id": "chirpers10-t6",
       "song": "songs/chirpers10-t6.yaml",
-      "reference": "chirpers \u2014 Carrying Capacity",
+      "reference": "chirpers — Carrying Capacity",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t6 OUT.wav",
@@ -8823,7 +8823,7 @@
     {
       "id": "chirpers10-t7",
       "song": "songs/chirpers10-t7.yaml",
-      "reference": "chirpers \u2014 Extreme and Mean",
+      "reference": "chirpers — Extreme and Mean",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t7 OUT.wav",
@@ -8863,7 +8863,7 @@
     {
       "id": "chirpers10-t8",
       "song": "songs/chirpers10-t8.yaml",
-      "reference": "chirpers \u2014 Common Measure",
+      "reference": "chirpers — Common Measure",
       "source": null,
       "owner": "chirper-zero",
       "metric": "python3 tools/compscore.py chirpers10-t8 OUT.wav",
@@ -8902,7 +8902,7 @@
     {
       "id": "chirpers10-t9",
       "song": "songs/chirpers10-t9.yaml",
-      "reference": "chirpers \u2014 In the Time Of",
+      "reference": "chirpers — In the Time Of",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t9 OUT.wav",
@@ -8942,7 +8942,7 @@
     {
       "id": "chirpers10-t10",
       "song": "songs/chirpers10-t10.yaml",
-      "reference": "chirpers \u2014 Still Owing",
+      "reference": "chirpers — Still Owing",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t10 OUT.wav",
@@ -8982,7 +8982,7 @@
     {
       "id": "chirpers10-t11",
       "song": "songs/chirpers10-t11.yaml",
-      "reference": "chirpers \u2014 On Its Hinge",
+      "reference": "chirpers — On Its Hinge",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t11 OUT.wav",
@@ -9022,7 +9022,7 @@
     {
       "id": "chirpers10-t12",
       "song": "songs/chirpers10-t12.yaml",
-      "reference": "chirpers \u2014 The Other Hand",
+      "reference": "chirpers — The Other Hand",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t12 OUT.wav",
@@ -9062,7 +9062,7 @@
     {
       "id": "chirpers10-t13",
       "song": "songs/chirpers10-t13.yaml",
-      "reference": "chirpers \u2014 Where It Was",
+      "reference": "chirpers — Where It Was",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t13 OUT.wav",
@@ -9102,7 +9102,7 @@
     {
       "id": "chirpers10-t14",
       "song": "songs/chirpers10-t14.yaml",
-      "reference": "chirpers \u2014 Slow Enough to Count",
+      "reference": "chirpers — Slow Enough to Count",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t14 OUT.wav",
@@ -9141,7 +9141,7 @@
     {
       "id": "chirpers10-t15",
       "song": "songs/chirpers10-t15.yaml",
-      "reference": "chirpers \u2014 Take Up the Slack",
+      "reference": "chirpers — Take Up the Slack",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t15 OUT.wav",
@@ -9180,7 +9180,7 @@
     {
       "id": "chirpers10-t16",
       "song": "songs/chirpers10-t16.yaml",
-      "reference": "chirpers \u2014 Close Enough",
+      "reference": "chirpers — Close Enough",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t16 OUT.wav",
@@ -9219,7 +9219,7 @@
     {
       "id": "chirpers10-t17",
       "song": "songs/chirpers10-t17.yaml",
-      "reference": "chirpers \u2014 So Far",
+      "reference": "chirpers — So Far",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers10-t17 OUT.wav",
@@ -9259,7 +9259,7 @@
     {
       "id": "chirpers11-t1",
       "song": "songs/chirpers11-t1.yaml",
-      "reference": "chirpers \u2014 Give or Take",
+      "reference": "chirpers — Give or Take",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t1 OUT.wav",
@@ -9298,7 +9298,7 @@
     {
       "id": "chirpers11-t2",
       "song": "songs/chirpers11-t2.yaml",
-      "reference": "chirpers \u2014 Least Common",
+      "reference": "chirpers — Least Common",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t2 OUT.wav",
@@ -9337,7 +9337,7 @@
     {
       "id": "chirpers11-t3",
       "song": "songs/chirpers11-t3.yaml",
-      "reference": "chirpers \u2014 Standing Room",
+      "reference": "chirpers — Standing Room",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t3 OUT.wav",
@@ -9382,7 +9382,7 @@
     {
       "id": "chirpers11-t4",
       "song": "songs/chirpers11-t4.yaml",
-      "reference": "chirpers \u2014 Ring True",
+      "reference": "chirpers — Ring True",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t4 OUT.wav",
@@ -9421,7 +9421,7 @@
     {
       "id": "chirpers11-t5",
       "song": "songs/chirpers11-t5.yaml",
-      "reference": "chirpers \u2014 Hearing Things",
+      "reference": "chirpers — Hearing Things",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t5 OUT.wav",
@@ -9459,7 +9459,7 @@
     {
       "id": "chirpers11-t6",
       "song": "songs/chirpers11-t6.yaml",
-      "reference": "chirpers \u2014 Small Change",
+      "reference": "chirpers — Small Change",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t6 OUT.wav",
@@ -9498,7 +9498,7 @@
     {
       "id": "chirpers11-t7",
       "song": "songs/chirpers11-t7.yaml",
-      "reference": "chirpers \u2014 Out of Step",
+      "reference": "chirpers — Out of Step",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t7 OUT.wav",
@@ -9536,7 +9536,7 @@
     {
       "id": "chirpers11-t8",
       "song": "songs/chirpers11-t8.yaml",
-      "reference": "chirpers \u2014 Wind Down",
+      "reference": "chirpers — Wind Down",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers11-t8 OUT.wav",
@@ -9575,7 +9575,7 @@
     {
       "id": "chirpers12-t1",
       "song": "songs/chirpers12-t1.yaml",
-      "reference": "chirpers \u2014 Three to Two",
+      "reference": "chirpers — Three to Two",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t1 OUT.wav",
@@ -9614,7 +9614,7 @@
     {
       "id": "chirpers12-t2",
       "song": "songs/chirpers12-t2.yaml",
-      "reference": "chirpers \u2014 Suspended",
+      "reference": "chirpers — Suspended",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t2 OUT.wav",
@@ -9653,7 +9653,7 @@
     {
       "id": "chirpers12-t3",
       "song": "songs/chirpers12-t3.yaml",
-      "reference": "chirpers \u2014 Five to Three",
+      "reference": "chirpers — Five to Three",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t3 OUT.wav",
@@ -9692,7 +9692,7 @@
     {
       "id": "chirpers12-t4",
       "song": "songs/chirpers12-t4.yaml",
-      "reference": "chirpers \u2014 By Degrees",
+      "reference": "chirpers — By Degrees",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t4 OUT.wav",
@@ -9731,7 +9731,7 @@
     {
       "id": "chirpers12-t5",
       "song": "songs/chirpers12-t5.yaml",
-      "reference": "chirpers \u2014 Five to Four",
+      "reference": "chirpers — Five to Four",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t5 OUT.wav",
@@ -9770,7 +9770,7 @@
     {
       "id": "chirpers12-t6",
       "song": "songs/chirpers12-t6.yaml",
-      "reference": "chirpers \u2014 Round",
+      "reference": "chirpers — Round",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t6 OUT.wav",
@@ -9809,7 +9809,7 @@
     {
       "id": "chirpers12-t7",
       "song": "songs/chirpers12-t7.yaml",
-      "reference": "chirpers \u2014 Seven to Five",
+      "reference": "chirpers — Seven to Five",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t7 OUT.wav",
@@ -9848,7 +9848,7 @@
     {
       "id": "chirpers12-t8",
       "song": "songs/chirpers12-t8.yaml",
-      "reference": "chirpers \u2014 Flight",
+      "reference": "chirpers — Flight",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t8 OUT.wav",
@@ -9887,7 +9887,7 @@
     {
       "id": "chirpers12-t9",
       "song": "songs/chirpers12-t9.yaml",
-      "reference": "chirpers \u2014 Seven to Four",
+      "reference": "chirpers — Seven to Four",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t9 OUT.wav",
@@ -9926,7 +9926,7 @@
     {
       "id": "chirpers12-t10",
       "song": "songs/chirpers12-t10.yaml",
-      "reference": "chirpers \u2014 Comma",
+      "reference": "chirpers — Comma",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers12-t10 OUT.wav",
@@ -9965,7 +9965,7 @@
     {
       "id": "chirpers13-t1",
       "song": "songs/chirpers13-t1.yaml",
-      "reference": "chirpers \u2014 Copper Horizon",
+      "reference": "chirpers — Copper Horizon",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t1 OUT.wav",
@@ -10004,7 +10004,7 @@
     {
       "id": "chirpers13-t2",
       "song": "songs/chirpers13-t2.yaml",
-      "reference": "chirpers \u2014 Amber Detour",
+      "reference": "chirpers — Amber Detour",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t2 OUT.wav",
@@ -10043,7 +10043,7 @@
     {
       "id": "chirpers13-t3",
       "song": "songs/chirpers13-t3.yaml",
-      "reference": "chirpers \u2014 Silk and Tabla",
+      "reference": "chirpers — Silk and Tabla",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t3 OUT.wav",
@@ -10082,7 +10082,7 @@
     {
       "id": "chirpers13-t4",
       "song": "songs/chirpers13-t4.yaml",
-      "reference": "chirpers \u2014 Saffron Rain",
+      "reference": "chirpers — Saffron Rain",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t4 OUT.wav",
@@ -10121,7 +10121,7 @@
     {
       "id": "chirpers13-t5",
       "song": "songs/chirpers13-t5.yaml",
-      "reference": "chirpers \u2014 Red Earth Brass",
+      "reference": "chirpers — Red Earth Brass",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t5 OUT.wav",
@@ -10160,7 +10160,7 @@
     {
       "id": "chirpers13-t6",
       "song": "songs/chirpers13-t6.yaml",
-      "reference": "chirpers \u2014 Silver Tangent",
+      "reference": "chirpers — Silver Tangent",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t6 OUT.wav",
@@ -10199,7 +10199,7 @@
     {
       "id": "chirpers13-t7",
       "song": "songs/chirpers13-t7.yaml",
-      "reference": "chirpers \u2014 Northern Glass",
+      "reference": "chirpers — Northern Glass",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t7 OUT.wav",
@@ -10238,7 +10238,7 @@
     {
       "id": "chirpers13-t8",
       "song": "songs/chirpers13-t8.yaml",
-      "reference": "chirpers \u2014 Velvet Meridian",
+      "reference": "chirpers — Velvet Meridian",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers13-t8 OUT.wav",
@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers \u2014 Bellows & Air",
+      "reference": "chirpers — Bellows & Air",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers \u2014 Drums, Consort & Curios",
+      "reference": "chirpers — Filters, Weather & Rooms",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Drums, Consort & Curios",
+        "title": "Filters, Weather & Rooms",
         "track": 2,
         "year": 2026
       },
