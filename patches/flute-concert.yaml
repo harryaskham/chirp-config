@@ -1,0 +1,55 @@
+{
+  "about": "Boehm silver concert flute with live breath swell and flutter-tongue modulation (type: flute)",
+  "synth": {
+    "lfo": {
+      "sw": {
+        "rate": 0.24,
+        "wave": "sine"
+      },
+      "fl": {
+        "rate": 0.14,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.62,
+          "bright": 0.66,
+          "spread": 0.7,
+          "breath": {
+            "value": 0.74,
+            "mod": [
+              {
+                "src": "lfo.sw",
+                "amount": 0.18
+              }
+            ]
+          },
+          "flutter": {
+            "value": 0.12,
+            "mod": [
+              {
+                "src": "lfo.fl",
+                "amount": 0.12
+              }
+            ]
+          },
+          "vibrato": 0.42
+        }
+      }
+    ],
+    "amp": "28ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "dolbya",
+      "amount": 0.4,
+      "freq": 5200,
+      "mix": 0.55
+    }
+  ]
+}

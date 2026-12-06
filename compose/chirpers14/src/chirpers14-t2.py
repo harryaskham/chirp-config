@@ -1,287 +1,356 @@
 #!/usr/bin/env python3
-"""Stage generator for chirpers14-t2 v6 ('Stone, Basses, Perc & Air') on z77 pin.
-Run ONLY after tools/groove-pin adopts z77 (495976da+) and make_z77_patches.py passes libguard.
-"""
-import pathlib, json, sys
+"""Generate chirpers14-t2 v7 'Flutes, Reeds & Zero Cutoff' on live z78 pin a875cddc."""
+import json
+from pathlib import Path
 
-OUT = pathlib.Path.home() / ".config/chirp/songs/chirpers14-t2.yaml"
-TOTAL = 324
+OUT = Path.home() / ".config/chirp/songs/chirpers14-t2.yaml"
 
 
-def pad(events, total=TOTAL):
-    ev = sorted(events, key=lambda x: x[0])
-    out = []
-    cur = 0.0
-    for s, d, tok in ev:
-        gap = round(s - cur, 6)
-        assert gap >= -1e-6, f"overlap at {s} (cur={cur}, tok={tok})"
-        if gap > 1e-6:
-            out.append(f"r/{gap:g}b")
-            cur += gap
-        if "@" in tok:
-            note, vel = tok.split("@", 1)
-            out.append(f"{note}/{d:g}b@{vel}")
+def pad(toks, target):
+    """Build score string summing to exact beat count (toks are (note, dur, vel) or ('~', dur, None))."""
+    s = []
+    tot = 0.0
+    for item in toks:
+        if len(item) == 2:
+            n, d = item
+            v = None
         else:
-            out.append(f"{tok}/{d:g}b")
-        cur = round(cur + d, 6)
-    rem = round(total - cur, 6)
-    assert rem >= -1e-6, f"overflow: cur={cur} > {total}"
-    if rem > 1e-6:
-        out.append(f"r/{rem:g}b")
-    return " ".join(out)
+            n, d, v = item
+        tot += d
+        if n in ("~", "r"):
+            s.append(f"r/{d:g}b")
+        elif v is None:
+            s.append(f"{n}/{d:g}b")
+        else:
+            s.append(f"{n}/{d:g}b@{v:.2f}")
+    rem = round(target - tot, 6)
+    assert rem >= -1e-4, f"overflow {tot} > {target}"
+    if rem > 1e-4:
+        s.append(f"r/{rem:g}b")
+    return " ".join(s)
 
 
-def ext(patch_name, **over):
-    d = {"extends": patch_name}
-    d.update(over)
-    return d
+def rest(beats):
+    return [("r", beats)]
 
+
+def rep(seq, times):
+    return seq * times
+
+
+# Shared Demo Tape D-Dorian Atlas motif (M1a): D4 F4 G4 A4 C5 A4 G4 F4
+M1A_4 = [
+    ("D4", 1, 0.78), ("F4", 0.5, 0.72), ("G4", 0.5, 0.76),
+    ("A4", 1, 0.82), ("C5", 0.5, 0.84), ("A4", 0.5, 0.76),
+    ("G4", 1, 0.74), ("F4", 1, 0.70), ("D4", 2, 0.68),
+]  # 8b
+
+M1A_VAR = [
+    ("A4", 1, 0.80), ("C5", 0.5, 0.84), ("D5", 0.5, 0.86),
+    ("C5", 1, 0.80), ("A4", 0.5, 0.74), ("G4", 0.5, 0.72),
+    ("F4", 1, 0.70), ("E4", 1, 0.68), ("D4", 2, 0.72),
+]  # 8b
+
+M1A_34 = [
+    ("D4", 1, 0.78), ("F4", 0.5, 0.74), ("G4", 0.5, 0.76), ("A4", 1, 0.82),
+    ("C5", 1, 0.84), ("A4", 0.5, 0.76), ("G4", 0.5, 0.72), ("F4", 1, 0.70),
+]  # 6b
+
+# Total song = 324 beats:
+# S1: 0..56 (56b @ 74 bpm 4/4)  Alto Flute, Concert Flute, Zero-Cutoff CS-80 & Cristal
+# S2: 56..116 (60b @ 112 bpm 4/4) Blues Harp, Melodica, Fretless & Samba Pocket
+# S3: 116..176 (60b @ 126 bpm 3/4) Baroque Recorder, Piccolo, Chromatic Harp & Mandolin Scherzo
+# S4: 176..232 (56b @ 92 bpm 4/4) Festival Suona, Tremolo Harp, Bass Harmonica & CS-80
+# S5: 232..324 (92b @ 114 -> 74 bpm 4/4) Summit Trade-offs & 24-beat Alto Flute / Zero-Cutoff CS-80 Coda
 
 tracks = []
 
-# S1 (0..56b, 76 bpm 4/4): Baschet Cristal, Bowed Crotales, Slate Lithophone & Arco Double Bass
-ev = [
-    (0, 8, "D4,A4@0.72"), (8, 8, "C4,G4@0.70"), (16, 8, "Bb3,F4@0.74"), (24, 8, "A3,E4@0.72"),
-    (32, 8, "D4,A4@0.76"), (40, 8, "C4,G4@0.74"), (48, 8, "D4,A4@0.72"),
-    (300, 12, "D4,A4@0.72"), (312, 12, "D4,A4@0.66"),
-]
-tracks.append({"name": "litho_cristal", "gain": "-11.5dB", "pan": -0.18, "patch": ext("litho-cristal"), "score": pad(ev)})
 
-ev = [
-    (4, 2, "D4@0.82"), (6, 2, "F4@0.84"), (8, 2, "G4@0.86"), (10, 2, "A4@0.88"),
-    (12, 4, "G4@0.82"), (16, 2, "F4@0.84"), (18, 2, "E4@0.82"), (20, 4, "D4@0.86"),
-    (32, 2, "A4@0.88"), (34, 2, "C5@0.90"), (36, 2, "A4@0.86"), (38, 2, "G4@0.84"),
-    (40, 4, "F4@0.84"), (44, 4, "D4@0.82"),
-    (232, 2, "D4@0.90"), (234, 2, "F4@0.90"), (236, 2, "G4@0.92"), (238, 2, "A4@0.92"),
-]
-tracks.append({"name": "litho_lithophone", "gain": "-2.0dB", "pan": 0.22, "patch": ext("litho-lithophone"), "score": pad(ev)})
+def add_track(name, patch, gain, pan, events):
+    tracks.append({
+        "name": name,
+        "patch": patch,
+        "gain": gain,
+        "pan": pan,
+        "score": pad(events, 324.0),
+    })
 
-ev = [
-    (16, 8, "D5@0.76"), (32, 8, "A5@0.78"), (48, 8, "D5@0.74"),
-    (300, 12, "D5@0.72"), (312, 12, "A5@0.68"),
-]
-tracks.append({"name": "litho_crotales", "gain": "-6.0dB", "pan": 0.26, "patch": ext("litho-crotales"), "score": pad(ev)})
 
-ev = [
-    (8, 8, "D2@0.82"), (16, 8, "Bb1@0.82"), (24, 8, "A1@0.84"),
-    (32, 8, "D2@0.86"), (40, 8, "C2@0.84"), (48, 8, "D2@0.80"),
-    (300, 12, "D2@0.80"), (312, 12, "D2@0.72"),
-]
-tracks.append({
-    "name": "upright_arco", "gain": "-7.5dB", "pan": 0.0,
-    "patch": {
+def harm_patch(kind, breath_val=0.72, bend_val=0.0, cup_val=0.55, cup_lfo=0.35, bend_lfo=0.0, vibrato=0.38, bullet=0.18):
+    lfo = {"cp": {"rate": 0.32, "wave": "sine"}}
+    cup = {"value": cup_val, "mod": [{"src": "lfo.cp", "amount": cup_lfo}]} if cup_lfo > 0 else cup_val
+    if bend_lfo > 0:
+        lfo["bd"] = {"rate": 0.23, "wave": "tri"}
+        bend = {"value": bend_val, "mod": [{"src": "lfo.bd", "amount": bend_lfo}]}
+    else:
+        bend = bend_val
+    return {
         "synth": {
+            "lfo": lfo,
             "layers": [{
-                "type": "upright",
-                "upright": {
-                    "kind": "upright", "body": 0.82, "bright": 0.48, "sustain": 0.76, "spread": 0.68,
-                    "slap": 0.05, "bend": 0.0,
-                    "bow": {"value": 0.55, "mod": [{"src": "lfo.b", "amount": 0.35}]},
+                "type": "harmonica",
+                "harmonica": {
+                    "kind": kind,
+                    "breath": breath_val,
+                    "bend": bend,
+                    "cup": cup,
+                    "vibrato": vibrato,
+                    "bullet": bullet,
                 },
             }],
-            "amp": "20ms 0 1 500ms",
-            "lfo": {"b": {"rate": "0.18hz", "wave": "sine"}},
-        }
-    },
-    "score": pad(ev),
-})
+            "amp": "22ms 0 1 180ms",
+        },
+        "fx": [{"type": "aura", "kind": "iron", "amount": 0.35, "freq": 1800, "mix": 0.50}],
+    }
 
-# S2 (56..116b, 114 bpm 4/4): Cuban Tres, Jazz Upright / Fretless Mwah & Samba Auxperc (Guiro, Cabasa, Cuica, Vibraslap)
-ev = []
-walk = ["D2", "F2", "G2", "A2", "C2", "E2", "G2", "A2"]
-for b in range(56, 116, 4):
-    for j in range(4):
-        ev.append((b + j, 0.9, f"{walk[(b + j) % len(walk)]}@0.86"))
-for b in range(232, 300, 4):
-    for j in range(4):
-        ev.append((b + j, 0.9, f"{walk[(b + j) % len(walk)]}@0.88"))
-tracks.append({"name": "upright_jazz", "gain": "-5.5dB", "pan": -0.08, "patch": ext("upright-jazz"), "score": pad(ev)})
 
-ev = []
-for b, n, d, v in [
-    (64, "D3", 2, 0.84), (66, "A3", 2, 0.86), (68, "G3", 2, 0.84), (70, "F3", 2, 0.82),
-    (80, "A3", 2, 0.86), (82, "C4", 2, 0.88), (84, "A3", 2, 0.84), (86, "G3", 2, 0.82),
-    (96, "D3", 3, 0.86), (99, "F3", 1, 0.84), (100, "G3", 2, 0.86), (102, "A3", 2, 0.88),
-    (240, "D3", 2, 0.88), (242, "F3", 2, 0.88), (244, "G3", 2, 0.90), (246, "A3", 2, 0.90),
-]:
-    ev.append((b, d, f"{n}@{v}"))
-tracks.append({
-    "name": "upright_fretless", "gain": "-10.5dB", "pan": 0.16,
-    "patch": {
-        "synth": {
-            "layers": [{
-                "type": "upright",
-                "upright": {
-                    "kind": "fretless", "body": 0.72, "bright": 0.68, "sustain": 0.82, "spread": 0.68,
-                    "slap": 0.84,
-                    "bend": {"value": 0.0, "mod": [{"src": "lfo.fl", "amount": 0.75}]},
-                    "bow": 0.0,
-                },
-            }],
-            "amp": "2ms 0 1 550ms",
-            "lfo": {"fl": {"rate": "0.45hz", "wave": "sine"}},
-        }
-    },
-    "score": pad(ev),
-})
+# 1. Alto Flute (S1 lead + S4 warm counter + S5 coda)
+alto_ev = (
+    [("D3", 4, 0.70), ("F3", 2, 0.72), ("G3", 2, 0.76)]
+    + [("A3", 4, 0.78), ("G3", 2, 0.72), ("F3", 2, 0.70)]
+    + [("D3", 3, 0.74), ("E3", 1, 0.68), ("F3", 2, 0.74), ("A3", 2, 0.78)]
+    + [("C4", 3, 0.80), ("A3", 1, 0.74), ("G3", 2, 0.72), ("F3", 2, 0.68)]
+    + [("D3", 4, 0.72), ("A3", 4, 0.76), ("G3", 4, 0.72), ("F3", 4, 0.68), ("D3", 8, 0.66)]  # 56b
+    + rest(120)  # S2 + S3
+    + rep([("D3", 4, 0.68), ("A3", 4, 0.72), ("G3", 4, 0.68), ("F3", 2, 0.66), ("D3", 2, 0.64)], 3)
+    + [("D3", 4, 0.66), ("A3", 4, 0.68)]  # 56b -> 232b
+    + rest(68)
+    + [("D3", 4, 0.72), ("F3", 2, 0.74), ("G3", 2, 0.76), ("A3", 4, 0.78), ("G3", 2, 0.70), ("F3", 2, 0.66), ("D3", 8, 0.60)]
+)
+add_track("flute_alto", "flute-alto", "-8dB", -0.25, alto_ev)
 
-ev = []
-guajeo = [("D4", 0.75), ("F4", 0.75), ("A4", 0.5), ("C5", 1.0), ("A4", 1.0)]
-for start_b, end_b in [(56, 116), (232, 300)]:
-    for b in range(start_b, end_b, 4):
-        off = 0.0
-        for n, d in guajeo:
-            ev.append((b + off, d * 0.9, f"{n}@0.84"))
-            off += d
-tracks.append({"name": "mandolin_tres", "gain": "-4.0dB", "pan": -0.24, "patch": ext("mandolin-tres"), "score": pad(ev)})
+# 2. Concert Flute (S1 answer + S2 flutter call + S5 solo #1 & coda)
+conc_ev = (
+    rest(16) + M1A_4 + M1A_VAR + rest(8) + M1A_4 + rest(8)  # 56b
+    + rest(16) + M1A_4 + rest(12) + M1A_VAR + rest(16)  # 60b -> 116b
+    + rest(60)  # S3
+    + rest(56)  # S4 -> 232b
+    + M1A_4 + rest(40) + M1A_VAR + rest(12)
+    + [("A4", 4, 0.72), ("G4", 2, 0.68), ("F4", 2, 0.64), ("D4", 4, 0.60), ("~", 12)]
+)
+add_track("flute_concert", "flute-concert", "-7dB", 0.28, conc_ev)
 
-ev_g, ev_cb, ev_cu, ev_vs = [], [], [], []
-for start_b, end_b in [(56, 116), (232, 300)]:
-    for b in range(start_b, end_b, 4):
-        ev_g.append((b, 1.0, "G4@0.82"))
-        ev_g.append((b + 1.5, 0.5, "G4@0.78"))
-        ev_g.append((b + 2.5, 1.0, "G4@0.84"))
-        ev_cb.append((b + 0.5, 0.5, "G4@0.76"))
-        ev_cb.append((b + 2.0, 0.5, "G4@0.78"))
-        ev_cb.append((b + 3.5, 0.5, "G4@0.80"))
-    for b in range(start_b + 8, end_b, 8):
-        ev_cu.append((b, 1.0, "G4@0.80"))
-        ev_cu.append((b + 1.5, 1.0, "C5@0.84"))
-        ev_cu.append((b + 3.0, 1.0, "A4@0.82"))
-    for b in range(start_b + 12, end_b, 16):
-        ev_vs.append((b, 3.0, "G4@0.88"))
-tracks.append({"name": "auxperc_guiro", "gain": "-5.5dB", "pan": 0.24, "patch": ext("auxperc-guiro"), "score": pad(ev_g)})
-tracks.append({"name": "auxperc_cabasa", "gain": "-6.0dB", "pan": -0.20, "patch": ext("auxperc-cabasa"), "score": pad(ev_cb)})
-tracks.append({
-    "name": "auxperc_cuica", "gain": "-8.5dB", "pan": 0.14,
-    "patch": {
-        "synth": {
-            "layers": [{
-                "type": "auxperc",
-                "auxperc": {
-                    "kind": "cuica", "bright": 0.68, "decay": "1.0s", "spread": 0.68,
-                    "scrape": 0.85,
-                    "bend": {"value": 0.0, "mod": [{"src": "lfo.w", "amount": 4.2}]},
-                    "damp": 0.0,
-                },
-            }],
-            "amp": "2ms 0 1 300ms",
-            "lfo": {"w": {"rate": "1.4hz", "wave": "sine"}},
-        }
-    },
-    "score": pad(ev_cu),
-})
-tracks.append({"name": "auxperc_vibraslap", "gain": "-4.0dB", "pan": -0.28, "patch": ext("auxperc-vibraslap"), "score": pad(ev_vs)})
+# 3. Piccolo (S3 3/4 sparkle + S5 solo #4)
+pic_ev = (
+    rest(116)
+    + rest(12)
+    + rep([("D5", 1, 0.70), ("F5", 0.5, 0.68), ("G5", 0.5, 0.72), ("A5", 1, 0.74),
+           ("C6", 1, 0.76), ("A5", 0.5, 0.70), ("G5", 0.5, 0.68), ("F5", 1, 0.66)], 4)
+    + rest(24)  # 60b -> 176b
+    + rest(56)  # S4 -> 232b
+    + rest(32)
+    + [("D5", 0.5, 0.72), ("F5", 0.5, 0.74), ("G5", 0.5, 0.76), ("A5", 0.5, 0.78),
+       ("C6", 1, 0.80), ("A5", 1, 0.74), ("G5", 1, 0.72), ("F5", 1, 0.70), ("D5", 2, 0.68)]
+    + rest(52)
+)
+add_track("flute_piccolo", "flute-piccolo", "-12dB", 0.42, pic_ev)
 
-# S3 (116..176b, 128 bpm 3/4): Mandolin F-5, Greek Bouzouki, Andean Charango, Slapbass & Tambourine
-ev = []
-for b, n, d, v in [
-    (116, "D4", 3, 0.86), (119, "F4", 1.5, 0.84), (120.5, "G4", 1.5, 0.86),
-    (122, "A4", 3, 0.90), (125, "C5", 3, 0.90), (128, "A4", 1.5, 0.84), (129.5, "G4", 1.5, 0.84),
-    (131, "F4", 3, 0.86), (134, "D4", 3, 0.84), (140, "A4", 3, 0.90), (143, "D5", 3, 0.92),
-    (146, "C5", 3, 0.88), (149, "A4", 3, 0.86), (152, "G4", 3, 0.86), (155, "F4", 3, 0.84),
-    (158, "D4", 6, 0.86), (164, "A4", 6, 0.88), (170, "D5", 6, 0.88),
-    (248, "D4", 2, 0.90), (250, "F4", 2, 0.90), (252, "A4", 2, 0.92), (254, "D5", 2, 0.92),
-]:
-    ev.append((b, d, f"{n}@{v}"))
-tracks.append({
-    "name": "mandolin_f5", "gain": "-8.0dB", "pan": -0.22,
-    "patch": {
-        "synth": {
-            "layers": [{
-                "type": "mandolin",
-                "mandolin": {
-                    "kind": "mandolin", "body": 0.76, "course": 0.78, "bright": 0.68, "spread": 0.74,
-                    "tremolo": {"value": 0.45, "mod": [{"src": "lfo.t", "amount": 0.45}]},
-                    "pick": 0.62, "mute": 0.0,
-                },
-            }],
-            "amp": "2ms 0 1 350ms",
-            "lfo": {"t": {"rate": "0.28hz", "wave": "sine"}},
-        }
-    },
-    "score": pad(ev),
-})
+# 4. Baroque Recorder (S3 3/4 melody + S5 solo #3)
+rec_ev = (
+    rest(116)
+    + rep(M1A_34, 4)
+    + rep([("A4", 1, 0.76), ("G4", 0.5, 0.72), ("F4", 0.5, 0.70), ("E4", 1, 0.68),
+           ("F4", 1, 0.72), ("G4", 1, 0.74), ("D4", 1, 0.70)], 4)
+    + M1A_34 + M1A_34  # 60b -> 176b
+    + rest(56)  # S4 -> 232b
+    + rest(24) + M1A_4 + rest(60)
+)
+add_track("flute_recorder", "flute-recorder", "-8dB", -0.35, rec_ev)
 
-ev = []
-for bar in range(116, 176, 6):
-    ev.append((bar, 3, "D4,A4,F5@0.80"))
-    ev.append((bar + 3, 3, "C4,G4,E5@0.78"))
-for j, n in enumerate(["D4", "F4", "A4", "C5", "A4", "G4", "F4", "D4"]):
-    ev.append((256 + j, 0.9, f"{n}@0.86"))
-tracks.append({"name": "mandolin_bouzouki", "gain": "-8.0dB", "pan": 0.24, "patch": ext("mandolin-bouzouki"), "score": pad(ev)})
+# 5. Chinese Suona (S4 bold festival lead + S5 solo #5)
+suo_ev = (
+    rest(176)
+    + [("D4", 1.5, 0.82), ("F4", 0.5, 0.78), ("G4", 1, 0.84), ("A4", 1, 0.86),
+       ("C5", 2, 0.88), ("A4", 1, 0.82), ("G4", 1, 0.78)]
+    + [("F4", 1, 0.76), ("G4", 1, 0.80), ("A4", 2, 0.84), ("D5", 2, 0.88), ("C5", 1, 0.80), ("A4", 1, 0.78)]
+    + rest(8)
+    + [("A4", 1, 0.84), ("C5", 1, 0.86), ("D5", 1.5, 0.88), ("C5", 0.5, 0.82),
+       ("A4", 1, 0.80), ("G4", 1, 0.78), ("F4", 1, 0.76), ("D4", 1, 0.74)]
+    + rest(8) + M1A_4 + rest(8)  # 56b -> 232b
+    + rest(40) + M1A_VAR + rest(44)
+)
+add_track("flute_suona", "flute-suona", "-11dB", 0.12, suo_ev)
 
-ev = []
-for bar in range(122, 176, 3):
-    ev.append((bar, 1.5, "D4,A4,F5@0.76"))
-    ev.append((bar + 1.5, 1.5, "C4,G4,E5@0.74"))
-tracks.append({"name": "mandolin_charango", "gain": "-10.5dB", "pan": 0.0, "patch": ext("mandolin-charango"), "score": pad(ev)})
+# 6. Yamaha CS-80 Zero-Cutoff Pad (S1 + S4 + S5 summit & coda — sweeps cutoff cleanly to 0.0!)
+cs80_ev = (
+    [("D3", 8, 0.74), ("C3", 8, 0.72), ("Bb2", 8, 0.74), ("A2", 8, 0.72),
+     ("D3", 8, 0.74), ("G2", 8, 0.72), ("D3", 8, 0.68)]  # 56b
+    + rest(120)
+    + [("D3", 8, 0.72), ("G2", 8, 0.74), ("C3", 8, 0.72), ("A2", 8, 0.74),
+       ("Bb2", 8, 0.72), ("A2", 8, 0.70), ("D3", 8, 0.72)]  # 56b -> 232b
+    + [("D3", 8, 0.76), ("C3", 8, 0.74), ("Bb2", 8, 0.76), ("A2", 8, 0.74),
+       ("D3", 8, 0.78), ("G2", 8, 0.76), ("A2", 8, 0.76), ("D3", 12, 0.74),
+       ("C3", 8, 0.68), ("Bb2", 8, 0.64), ("D3", 8, 0.58)]  # 92b -> 324b
+)
+add_track("analog_cs80_zero", "analog-cs80-zero", "-9dB", 0.0, cs80_ev)
 
-ev_sl, ev_tb = [], []
-for bar in range(116, 176, 3):
-    ev_sl.append((bar, 1.0, "D2@0.88"))
-    ev_sl.append((bar + 1.0, 1.0, "A1@0.82"))
-    ev_sl.append((bar + 2.0, 1.0, "G1@0.84"))
-    ev_tb.append((bar + 1.0, 0.5, "G4@0.80"))
-    ev_tb.append((bar + 2.0, 0.75, "G4@0.86"))
-tracks.append({"name": "upright_slap", "gain": "-5.0dB", "pan": -0.06, "patch": ext("upright-slap"), "score": pad(ev_sl)})
-tracks.append({"name": "auxperc_tambourine", "gain": "-5.0dB", "pan": 0.20, "patch": ext("auxperc-tambourine"), "score": pad(ev_tb)})
+# 7. Blues Harmonica (inline z78 harmonica: blues with live cup wah & draw bend — S2 lead + S5 solo #2)
+blues_ev = (
+    rest(56)
+    + [("D4", 1.5, 0.80), ("F4", 0.5, 0.76), ("G4", 1, 0.82), ("A4", 1, 0.84),
+       ("C5", 1.5, 0.86), ("A4", 0.5, 0.78), ("G4", 1, 0.76), ("F4", 1, 0.74)]
+    + [("D4", 2, 0.78), ("~", 2), ("A4", 1, 0.82), ("G4", 1, 0.78), ("F4", 1, 0.74), ("D4", 1, 0.76)]
+    + rest(8)
+    + M1A_4 + M1A_VAR
+    + [("G4", 1.5, 0.82), ("F4", 0.5, 0.76), ("D4", 2, 0.80), ("C4", 1, 0.74), ("D4", 3, 0.76)]
+    + rest(12)  # 60b -> 116b
+    + rest(116)  # S3 + S4 -> 232b
+    + rest(8) + M1A_4 + rest(40) + [("D4", 2, 0.80), ("F4", 1, 0.78), ("G4", 1, 0.82), ("A4", 4, 0.84)] + rest(28)
+)
+add_track("harm_blues", harm_patch("blues", 0.78, -0.5, 0.52, 0.44, 0.95, 0.42, 0.48), "-8dB", -0.18, blues_ev)
 
-# S4 (176..232b, 84 bpm 4/4): Angklung Bamboo Cloud, Hollow Slitdrum, Gnawa Guimbri, Mariachi Guitarron & Koa Ukulele
-ev = [
-    (176, 8, "D4,A4@0.78"), (184, 8, "C4,G4@0.76"), (192, 8, "Bb3,F4@0.80"),
-    (200, 8, "A3,E4@0.78"), (208, 8, "D4,A4@0.82"), (216, 8, "G3,D4@0.78"), (224, 8, "A3,E4@0.80"),
-    (264, 4, "D4,A4@0.82"), (268, 4, "C4,G4@0.80"), (272, 4, "D4,A4@0.84"),
-]
-tracks.append({"name": "litho_angklung", "gain": "-11.5dB", "pan": 0.22, "patch": ext("litho-angklung"), "score": pad(ev)})
+# 8. Dub Melodica (inline z78 harmonica: melodica — S2 chord stabs + S5 groove)
+mel_ev = (
+    rest(56)
+    + rep([("~", 1), ("D4", 0.5, 0.72), ("~", 1.5), ("F4", 0.5, 0.70), ("~", 0.5),
+           ("~", 1), ("A4", 0.5, 0.74), ("~", 1.5), ("G4", 0.5, 0.70), ("~", 0.5)], 7)
+    + [("~", 1), ("D4", 0.5, 0.70), ("~", 2.5)]  # 60b -> 116b
+    + rest(116)
+    + rep([("~", 1), ("D4", 0.5, 0.72), ("~", 1.5), ("F4", 0.5, 0.70), ("~", 0.5)], 14)
+    + rest(36)
+)
+add_track("harm_melodica", harm_patch("melodica", 0.70, 0.0, 0.62, 0.25, 0.0, 0.22, 0.12), "-11dB", 0.36, mel_ev)
 
-ev_sd, ev_gm, ev_uk = [], [], []
-for b in range(176, 232, 4):
-    ev_sd.append((b, 1.0, "D3@0.84"))
-    ev_sd.append((b + 1.5, 1.0, "A3@0.80"))
-    ev_sd.append((b + 3.0, 0.75, "F3@0.82"))
-    ev_gm.append((b, 1.5, "D2@0.84"))
-    ev_gm.append((b + 2.0, 1.5, "G2@0.82"))
-    ev_uk.append((b + 0.5, 1.5, "D4,F4,A4@0.76"))
-    ev_uk.append((b + 2.5, 1.5, "C4,E4,G4@0.74"))
-tracks.append({"name": "litho_slitdrum", "gain": "-6.5dB", "pan": -0.22, "patch": ext("litho-slitdrum"), "score": pad(ev_sd)})
-tracks.append({"name": "upright_guimbri", "gain": "-8.0dB", "pan": 0.06, "patch": ext("upright-guimbri"), "score": pad(ev_gm)})
-tracks.append({"name": "mandolin_ukulele", "gain": "-7.5dB", "pan": -0.18, "patch": ext("mandolin-ukulele"), "score": pad(ev_uk)})
+# 9. Chromatic Harmonica (inline z78 harmonica: chromatic — S3 silky jazz counterpoint)
+chro_ev = (
+    rest(116)
+    + rest(24)
+    + rep([("A4", 2, 0.76), ("C5", 1, 0.78), ("G4", 2, 0.74), ("F4", 1, 0.72)], 4)
+    + [("E4", 2, 0.72), ("G4", 1, 0.74), ("F4", 2, 0.72), ("D4", 1, 0.70)]
+    + rest(6)  # 60b -> 176b
+    + rest(148)
+)
+add_track("harm_chromatic", harm_patch("chromatic", 0.74, 0.0, 0.70, 0.20, 0.0, 0.45, 0.08), "-9dB", -0.32, chro_ev)
 
-ev_gt = [
-    (208, 4, "D2@0.84"), (212, 4, "A1@0.82"), (216, 4, "G1@0.84"), (220, 4, "A1@0.84"),
-    (224, 4, "D2@0.86"), (228, 4, "A1@0.82"),
-    (284, 8, "D2@0.86"), (292, 8, "C2@0.84"),
-]
-tracks.append({"name": "upright_guitarron", "gain": "-6.5dB", "pan": 0.0, "patch": ext("upright-guitarron"), "score": pad(ev_gt)})
+# 10. Folk Tremolo Harmonica (inline z78 harmonica: tremolo — S4 answer to Suona)
+trem_ev = (
+    rest(176)
+    + rest(16)
+    + [("F4", 2, 0.74), ("G4", 2, 0.76), ("A4", 2, 0.78), ("G4", 2, 0.74)]
+    + rest(8)
+    + [("C5", 2, 0.78), ("A4", 2, 0.74), ("G4", 2, 0.72), ("F4", 2, 0.70)]
+    + rest(8)
+    + [("A4", 2, 0.76), ("G4", 2, 0.74), ("F4", 2, 0.72), ("D4", 2, 0.70)]  # 56b -> 232b
+    + rest(92)
+)
+add_track("harm_tremolo", harm_patch("tremolo", 0.72, 0.0, 0.66, 0.22, 0.0, 0.34, 0.10), "-10dB", -0.38, trem_ev)
+
+# 11. Bass Harmonica (inline z78 harmonica: bass — S4 deep brass harmonica pedal)
+bh_ev = (
+    rest(176)
+    + rep([("D2", 2, 0.78), ("A1", 2, 0.74), ("G1", 2, 0.76), ("A1", 2, 0.74)], 7)  # 56b -> 232b
+    + rest(92)
+)
+add_track("harm_bass", harm_patch("bass", 0.80, 0.0, 0.40, 0.15, 0.0, 0.18, 0.14), "-7dB", 0.0, bh_ev)
+
+# 12. Upright Jazz Double Bass (S1 + S3 + S5)
+uj_ev = (
+    rep([("D2", 2, 0.72), ("A1", 2, 0.68), ("C2", 2, 0.70), ("G1", 2, 0.68)], 7)  # 56b
+    + rest(60)  # S2 (fretless takes S2)
+    + rep([("D2", 1, 0.76), ("A1", 1, 0.70), ("F2", 1, 0.72), ("C2", 1, 0.74), ("G1", 1, 0.70), ("A1", 1, 0.72)], 10)  # 60b -> 176b
+    + rest(56)  # S4 (bass harmonica takes S4)
+    + rep([("D2", 1, 0.78), ("F2", 1, 0.72), ("G2", 1, 0.74), ("A2", 1, 0.76),
+           ("C2", 1, 0.74), ("A1", 1, 0.72), ("G1", 1, 0.72), ("A1", 1, 0.74)], 8)
+    + [("D2", 4, 0.70), ("A1", 4, 0.66), ("Bb1", 4, 0.66), ("A1", 4, 0.64), ("D2", 12, 0.60)]  # 92b -> 324b
+)
+add_track("upright_jazz", "upright-jazz", "-6dB", -0.05, uj_ev)
+
+# 13. Fretless Bass (S2 singing groove)
+fr_ev = (
+    rest(56)
+    + rep([("D2", 1.5, 0.76), ("A2", 0.5, 0.72), ("G2", 1, 0.74), ("F2", 1, 0.72),
+           ("C2", 1.5, 0.74), ("G2", 0.5, 0.70), ("F2", 1, 0.72), ("A1", 1, 0.70)], 7)
+    + [("D2", 2, 0.74), ("A1", 2, 0.70)]  # 60b -> 116b
+    + rest(208)
+)
+add_track("upright_fretless", "upright-fretless", "-8dB", 0.08, fr_ev)
+
+# 14. Baschet Cristal (S1 halo + S5 coda)
+cr_ev = (
+    [("A4", 8, 0.56), ("G4", 8, 0.54), ("F4", 8, 0.54), ("E4", 8, 0.52),
+     ("A4", 8, 0.56), ("C5", 8, 0.54), ("D5", 8, 0.50)]  # 56b
+    + rest(244)
+    + [("A4", 8, 0.52), ("G4", 8, 0.48), ("D5", 8, 0.44)]  # 24b -> 324b
+)
+add_track("litho_cristal", "litho-cristal", "-13dB", -0.45, cr_ev)
+
+# 15. Mandolin F-5 (S3 3/4 comp + S5)
+mf_ev = (
+    rest(116)
+    + rep([("D4", 1, 0.72), ("A4", 0.5, 0.68), ("F4", 0.5, 0.68), ("A4", 1, 0.70),
+           ("C4", 1, 0.70), ("G4", 0.5, 0.66), ("E4", 0.5, 0.66), ("G4", 1, 0.68)], 10)  # 60b -> 176b
+    + rest(56)
+    + rep([("D4", 0.5, 0.70), ("A4", 0.5, 0.66), ("F4", 0.5, 0.68), ("A4", 0.5, 0.66)], 32)
+    + rest(28)
+)
+add_track("mandolin_f5", "mandolin-f5", "-10dB", 0.34, mf_ev)
+
+# 16. Cuban Tres (S2 montuno + S4 rhythm)
+tr_ev = (
+    rest(56)
+    + rep([("D4", 0.5, 0.74), ("F4", 0.5, 0.70), ("A4", 1, 0.76), ("F4", 0.5, 0.70), ("G4", 0.5, 0.72), ("A4", 1, 0.74)], 15)  # 60b -> 116b
+    + rest(60)
+    + rep([("D4", 1, 0.72), ("A4", 0.5, 0.68), ("F4", 0.5, 0.70), ("G4", 1, 0.72), ("F4", 1, 0.68)], 14)  # 56b -> 232b
+    + rest(92)
+)
+add_track("mandolin_tres", "mandolin-tres", "-10dB", -0.28, tr_ev)
+
+# 17. Samba Cabasa (S2 + S4 + S5 groove)
+cab_ev = (
+    rest(56)
+    + rep([("A4", 0.5, 0.64), ("A4", 0.5, 0.50), ("A4", 0.5, 0.72), ("A4", 0.5, 0.52)], 30)  # 60b -> 116b
+    + rest(60)
+    + rep([("A4", 0.5, 0.62), ("A4", 0.5, 0.48), ("A4", 0.5, 0.68), ("A4", 0.5, 0.50)], 28)  # 56b -> 232b
+    + rep([("A4", 0.5, 0.66), ("A4", 0.5, 0.52), ("A4", 0.5, 0.74), ("A4", 0.5, 0.54)], 32)
+    + rest(28)
+)
+add_track("aux_cabasa", "auxperc-cabasa", "-11dB", 0.38, cab_ev)
+
+# 18. Tambourine (S3 3/4 + S5 backbeat)
+tam_ev = (
+    rest(116)
+    + rep([("D5", 1, 0.68), ("~", 0.5), ("D5", 0.5, 0.54), ("D5", 1, 0.62)], 20)  # 60b -> 176b
+    + rest(56)
+    + rep([("~", 1), ("D5", 1, 0.74), ("~", 1), ("D5", 1, 0.78)], 16)
+    + rest(28)
+)
+add_track("aux_tambourine", "auxperc-tambourine", "-10dB", -0.40, tam_ev)
+
+# 19. Cuica (S2 playful whoops + S5 accents)
+cui_ev = (
+    rest(56)
+    + rep([("~", 1.5), ("A3", 0.5, 0.66), ("D4", 1, 0.70), ("~", 1), ("~", 1.5), ("G3", 0.5, 0.64), ("C4", 1, 0.68), ("~", 1)], 7)
+    + rest(4)  # 60b -> 116b
+    + rest(116)
+    + rep([("~", 2), ("A3", 0.5, 0.66), ("D4", 1.5, 0.70)], 16)
+    + rest(28)
+)
+add_track("aux_cuica", "auxperc-cuica", "-12dB", 0.22, cui_ev)
 
 song = {
-    "about": "Stone, Basses, Perc & Air (chirpers14-t2 v6, z77 pin): five contrasting Demo Tape movements showcasing newly landed litho idiophones (5 kinds), upright/fretless/world basses (5 kinds), Latin/Samba auxperc (5 kinds), double-course mandolin/folk strings (5 kinds), and 5-topology Aura studio character FX.",
-    "event_stable": True,
+    "about": (
+        "Demo Tape track 2 v7 'Flutes, Reeds & Zero Cutoff' on live z78 pin a875cddc: "
+        "showcases all five flute kinds (concert, piccolo, alto, recorder, suona), all five harmonica "
+        "kinds (blues, chromatic, melodica, tremolo, bass), and the fixed analog CS-80 sweeping cutoff "
+        "cleanly down to 0.0, over returning z77 upright, auxperc, mandolin, cristal, and aura FX."
+    ),
     "tempo": [
-        {"at": "0b", "bpm": 76, "meter": "4/4"},
-        {"at": "56b", "bpm": 114, "meter": "4/4"},
-        {"at": "116b", "bpm": 128, "meter": "3/4"},
-        {"at": "176b", "bpm": 84, "meter": "4/4"},
-        {"at": "232b", "bpm": 116, "meter": "4/4"},
-        {"at": "300b", "bpm": 76, "meter": "4/4"},
+        {"at": 0, "bpm": 74, "meter": "4/4"},
+        {"at": 56, "bpm": 112, "meter": "4/4"},
+        {"at": 116, "bpm": 126, "meter": "3/4"},
+        {"at": 176, "bpm": 92, "meter": "4/4"},
+        {"at": 232, "bpm": 114, "meter": "4/4"},
+        {"at": 296, "bpm": 74, "meter": "4/4"},
     ],
-    "tail": "4.0s",
-    "true_peak": True,
-    "loudness": -13.0,
+    "tail": "2.4s",
     "master": {
         "fx": [
-            "filter kind=hp cutoff=32 q=0.707",
-            {"type": "reverb", "decay": "1.9s", "damp": 0.45, "mix": 0.10},
-            "limiter ceiling=-1.3dB",
+            {"type": "aura", "kind": "pultec", "amount": 0.35, "freq": 80, "mix": 0.45},
+            {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": tracks,
 }
 
-if __name__ == "__main__":
-    if "--dry-run" in sys.argv:
-        print(f"DRY-RUN OK: {len(tracks)} tracks, {TOTAL} beats")
-    else:
-        OUT.write_text(json.dumps(song, indent=2) + "\n")
-        print(f"Wrote {OUT} ({len(tracks)} tracks, {TOTAL} beats)")
+OUT.write_text(json.dumps(song, indent=2) + "\n")
+print(f"Wrote {OUT} ({len(tracks)} tracks, 324 beats)")

@@ -1,0 +1,43 @@
+{
+  "about": "Chinese conical brass-bell Suona festival double-reed horn (type: flute)",
+  "synth": {
+    "lfo": {
+      "sw": {
+        "rate": 0.29,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "suona",
+          "chiff": 0.66,
+          "bright": 0.8,
+          "spread": 0.68,
+          "breath": {
+            "value": 0.78,
+            "mod": [
+              {
+                "src": "lfo.sw",
+                "amount": 0.16
+              }
+            ]
+          },
+          "flutter": 0.08,
+          "vibrato": 0.52
+        }
+      }
+    ],
+    "amp": "16ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "iron",
+      "amount": 0.45,
+      "freq": 2200,
+      "mix": 0.6
+    }
+  ]
+}

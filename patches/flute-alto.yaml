@@ -1,0 +1,43 @@
+{
+  "about": "Velvety silver alto flute in G with warm low-register breath bloom (type: flute)",
+  "synth": {
+    "lfo": {
+      "sw": {
+        "rate": 0.18,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "alto",
+          "chiff": 0.56,
+          "bright": 0.46,
+          "spread": 0.74,
+          "breath": {
+            "value": 0.7,
+            "mod": [
+              {
+                "src": "lfo.sw",
+                "amount": 0.22
+              }
+            ]
+          },
+          "flutter": 0.0,
+          "vibrato": 0.38
+        }
+      }
+    ],
+    "amp": "42ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "pultec",
+      "amount": 0.45,
+      "freq": 120,
+      "mix": 0.6
+    }
+  ]
+}

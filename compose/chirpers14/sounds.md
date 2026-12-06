@@ -240,3 +240,14 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/disperse-spring-snare.yaml` | `type: snare` + `disperse` | `snare` + `spring` | Supraphonic snare chirping through helical-coil downward spring dispersion | `chirpers14-t1` v7 |
 | `patches/disperse-prism-pluck.yaml` | `type: guitar` + `disperse` | `steel` + `prism` | Steel-string guitar burst into holographic 3D stereo phase prism | `chirpers14-t1` v7 |
 | `patches/disperse-sub-kick.yaml` | `type: snare` + `disperse` | `kick` + `sub` | Maple acoustic kick rounded with low-end all-pass sub phase rotation | `chirpers14-t1` v7 |
+
+## Orchestral flutes, Baroque recorder, Chinese suona & zero-cutoff CS-80 (`flute`, `analog` clampfix, pin `a875cddc`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/flute-concert.yaml` | `type: flute` + `aura` | `concert` + `dolbya` | Boehm silver concert flute with live breath swell and flutter-tongue modulation | `chirpers14-t2` v7 |
+| `patches/flute-piccolo.yaml` | `type: flute` + `aura` | `piccolo` + `aphex` | Grenadilla orchestral piccolo with crisp chiff and airy top sparkle | `chirpers14-t2` v7 |
+| `patches/flute-alto.yaml` | `type: flute` + `aura` | `alto` + `pultec` | Velvety silver alto flute in G with warm low-register breath bloom | `chirpers14-t2` v7 |
+| `patches/flute-recorder.yaml` | `type: flute` | `recorder` | Baroque wooden fipple alto recorder with pure labium chiff | `chirpers14-t2` v7 |
+| `patches/flute-suona.yaml` | `type: flute` + `aura` | `suona` + `iron` | Chinese conical brass-bell *Suona* festival double-reed horn | `chirpers14-t2` v7 |
+| `patches/analog-cs80-zero.yaml` | `type: analog` + `aura` | `cs80` + `pultec` | Yamaha CS-80 brass pad sweeping cutoff all the way down to `0.0` via `analog-clampfix` | `chirpers14-t2` v7 |

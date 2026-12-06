@@ -1,0 +1,44 @@
+{
+  "about": "Yamaha CS-80 brass pad sweeping cutoff all the way down to 0.0 via analog-clampfix (type: analog)",
+  "synth": {
+    "lfo": {
+      "cut": {
+        "rate": 0.16,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "cs80",
+          "drift": 0.45,
+          "sub": 0.35,
+          "drive": 0.32,
+          "spread": 0.78,
+          "cutoff": {
+            "value": 0.3,
+            "mod": [
+              {
+                "src": "lfo.cut",
+                "amount": 0.3
+              }
+            ]
+          },
+          "res": 0.35,
+          "mod_amt": 0.42
+        }
+      }
+    ],
+    "amp": "120ms 0 1 650ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "pultec",
+      "amount": 0.45,
+      "freq": 100,
+      "mix": 0.6
+    }
+  ]
+}

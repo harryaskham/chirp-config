@@ -1,0 +1,43 @@
+{
+  "about": "Grenadilla orchestral piccolo with crisp chiff and airy top sparkle (type: flute)",
+  "synth": {
+    "lfo": {
+      "sw": {
+        "rate": 0.31,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "piccolo",
+          "chiff": 0.68,
+          "bright": 0.78,
+          "spread": 0.72,
+          "breath": {
+            "value": 0.72,
+            "mod": [
+              {
+                "src": "lfo.sw",
+                "amount": 0.16
+              }
+            ]
+          },
+          "flutter": 0.05,
+          "vibrato": 0.46
+        }
+      }
+    ],
+    "amp": "20ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "aphex",
+      "amount": 0.35,
+      "freq": 4200,
+      "mix": 0.5
+    }
+  ]
+}
