@@ -1,0 +1,33 @@
+{
+  "about": "1980 Forrest Mims Atari Punk Console dual-555 stepped-tone staircase synth (type: circuit)",
+  "synth": {
+    "lfo": {
+      "bd": {
+        "rate": 0.42,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "circuit",
+        "circuit": {
+          "kind": "apc",
+          "grit": 0.48,
+          "spread": 0.72,
+          "bend": {
+            "value": 0.45,
+            "mod": [
+              {
+                "src": "lfo.bd",
+                "amount": 0.4
+              }
+            ]
+          },
+          "starve": 0.12,
+          "tone": 0.74
+        }
+      }
+    ],
+    "amp": "6ms 0 1 180ms"
+  }
+}

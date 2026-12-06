@@ -1,0 +1,28 @@
+{
+  "about": "Funky clavinet/mandolin riff through 1972 Mu-Tron Octave Divider + Ringer (type: octaver)",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "hardness": 0.76,
+          "strike_pos": 0.14
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "octaver",
+      "kind": "mutron",
+      "sub": 0.82,
+      "up": 0.72,
+      "tone": 0.72,
+      "sub2": 0.28,
+      "spread": 0.7,
+      "mix": 0.72
+    }
+  ]
+}

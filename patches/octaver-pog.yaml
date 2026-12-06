@@ -1,0 +1,28 @@
+{
+  "about": "Mandolin & flute transformed into 12-string organ wall via WSOLA polyphonic POG (type: octaver)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mandolin",
+        "mandolin": {
+          "kind": "mandolin",
+          "body": 0.78,
+          "spread": 0.55
+        }
+      }
+    ],
+    "amp": "4ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "octaver",
+      "kind": "pog",
+      "sub": 0.86,
+      "up": 0.86,
+      "tone": 0.8,
+      "sub2": 0.0,
+      "spread": 0.8,
+      "mix": 0.7
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "about": "Fretless & upright bass anchored through 1982 Boss OC-2 analog flip-flop -1/-2 octave divider (type: octaver)",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "fretless",
+          "body": 0.78,
+          "spread": 0.45
+        }
+      }
+    ],
+    "amp": "10ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "octaver",
+      "kind": "oc2",
+      "sub": 0.92,
+      "up": 0.0,
+      "tone": 0.48,
+      "sub2": 0.34,
+      "spread": 0.0,
+      "mix": 0.64
+    }
+  ]
+}

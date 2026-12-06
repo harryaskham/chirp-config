@@ -1,0 +1,33 @@
+{
+  "about": "Stanley Lunetta CD40106/CD4040 CMOS Hex-Schmitt XOR-ring binary divider synth (type: circuit)",
+  "synth": {
+    "lfo": {
+      "bd": {
+        "rate": 0.31,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "circuit",
+        "circuit": {
+          "kind": "lunetta",
+          "grit": 0.5,
+          "spread": 0.74,
+          "bend": {
+            "value": 0.52,
+            "mod": [
+              {
+                "src": "lfo.bd",
+                "amount": 0.36
+              }
+            ]
+          },
+          "starve": 0.18,
+          "tone": 0.72
+        }
+      }
+    ],
+    "amp": "8ms 0 1 200ms"
+  }
+}

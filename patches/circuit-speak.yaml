@@ -1,0 +1,33 @@
+{
+  "about": "Playable pitched 1978 TMS5220 bent speech-chip 3-formant voice sweeping oo-ah-ee (type: circuit)",
+  "synth": {
+    "lfo": {
+      "bd": {
+        "rate": 0.38,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "circuit",
+        "circuit": {
+          "kind": "speak",
+          "grit": 0.5,
+          "spread": 0.7,
+          "bend": {
+            "value": 0.5,
+            "mod": [
+              {
+                "src": "lfo.bd",
+                "amount": 0.45
+              }
+            ]
+          },
+          "starve": 0.14,
+          "tone": 0.86
+        }
+      }
+    ],
+    "amp": "10ms 0 1 200ms"
+  }
+}

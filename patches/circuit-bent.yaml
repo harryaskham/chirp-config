@@ -1,0 +1,33 @@
+{
+  "about": "Battery-starved circuit-bent toy ROM synth with voltage-sag droop and bus-short shards (type: circuit)",
+  "synth": {
+    "lfo": {
+      "st": {
+        "rate": 0.25,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "circuit",
+        "circuit": {
+          "kind": "bent",
+          "grit": 0.54,
+          "spread": 0.72,
+          "bend": 0.58,
+          "starve": {
+            "value": 0.52,
+            "mod": [
+              {
+                "src": "lfo.st",
+                "amount": 0.36
+              }
+            ]
+          },
+          "tone": 0.74
+        }
+      }
+    ],
+    "amp": "8ms 0 1 180ms"
+  }
+}

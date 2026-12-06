@@ -1,0 +1,29 @@
+{
+  "about": "Electric guitar solo singing through 1967 Roger Mayer Octavia full-wave +1 octave fuzz (type: octaver)",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.62,
+          "pickup": 0.72,
+          "body": 0.72
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "octaver",
+      "kind": "octavia",
+      "sub": 0.0,
+      "up": 0.85,
+      "tone": 0.78,
+      "sub2": 0.0,
+      "spread": 0.45,
+      "mix": 0.68
+    }
+  ]
+}

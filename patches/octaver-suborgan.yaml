@@ -1,0 +1,29 @@
+{
+  "about": "Concert flute expanded into cathedral pipe-organ -1/-2 sub + +1/+19st twelfth stack (type: octaver)",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.42,
+          "bright": 0.65,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "22ms 0 1 300ms"
+  },
+  "fx": [
+    {
+      "type": "octaver",
+      "kind": "suborgan",
+      "sub": 0.84,
+      "up": 0.82,
+      "tone": 0.82,
+      "sub2": 0.42,
+      "spread": 0.84,
+      "mix": 0.76
+    }
+  ]
+}

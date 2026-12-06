@@ -1,0 +1,33 @@
+{
+  "about": "Vintage 4-to-6-bit R-2R resistor-ladder stepped zero-order-hold DAC synth (type: circuit)",
+  "synth": {
+    "lfo": {
+      "tn": {
+        "rate": 0.28,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "circuit",
+        "circuit": {
+          "kind": "r2r",
+          "grit": 0.46,
+          "spread": 0.72,
+          "bend": 0.74,
+          "starve": 0.56,
+          "tone": {
+            "value": 0.62,
+            "mod": [
+              {
+                "src": "lfo.tn",
+                "amount": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "10ms 0 1 220ms"
+  }
+}

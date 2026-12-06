@@ -334,3 +334,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/pulsar-glitch.yaml` | `type: pulsar` + `reflect` | `glitch` + `stairwell` | Rubbery FM-chirp IDM pulsaret with Euclidean burst-masking sub-harmonics | `chirpers14-t1` v10 |
 | `patches/pulsar-sub.yaml` | `type: pulsar` | `sub` | Phase-locked fundamental sub-bass paired with compressed high-formant ping | `chirpers14-t1` v10 |
 | `patches/pulsar-prism.yaml` | `type: pulsar` + `reflect` | `prism` + `tiled` | Twin orthogonal inharmonic FM crystalline bell-pulsaret (`1 : 2.756`) | `chirpers14-t1` v10 |
+
+## Circuit-bent hardware, CMOS logic, R-2R DAC & analog/polyphonic octave pedals (`circuit`, `octaver`, pin `a20ac1ed`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/circuit-apc.yaml` | `type: circuit` | `apc` | 1980 Forrest Mims Atari Punk Console dual-555 stepped-tone staircase synth | `chirpers14-t2` v10 |
+| `patches/circuit-lunetta.yaml` | `type: circuit` | `lunetta` | Stanley Lunetta CD40106/CD4040 CMOS Hex-Schmitt XOR-ring binary divider synth | `chirpers14-t2` v10 |
+| `patches/circuit-bent.yaml` | `type: circuit` | `bent` | Battery-starved circuit-bent toy ROM synth with voltage-sag droop and bus-short shards | `chirpers14-t2` v10 |
+| `patches/circuit-speak.yaml` | `type: circuit` | `speak` | Playable pitched 1978 TMS5220 bent speech-chip 3-formant voice sweeping `oo`-`ah`-`ee` | `chirpers14-t2` v10 |
+| `patches/circuit-r2r.yaml` | `type: circuit` | `r2r` | Vintage 4-to-6-bit R-2R resistor-ladder stepped zero-order-hold DAC synth | `chirpers14-t2` v10 |
+| `patches/octaver-oc2.yaml` | `type: upright` + `octaver` | `fretless` + `oc2` | Fretless bass anchored through 1982 Boss OC-2 analog flip-flop -1/-2 octave divider | `chirpers14-t2` v10 |
+| `patches/octaver-octavia.yaml` | `type: guitar` + `octaver` | `electric` + `octavia` | Electric guitar solo singing through 1967 Roger Mayer Octavia full-wave +1 octave fuzz | `chirpers14-t2` v10 |
+| `patches/octaver-mutron.yaml` | `type: struck` + `octaver` | `clavinet` + `mutron` | Funky clavinet riff through 1972 Mu-Tron Octave Divider + Ringer | `chirpers14-t2` v10 |
+| `patches/octaver-pog.yaml` | `type: mandolin` + `octaver` | `mandolin` + `pog` | Mandolin transformed into 12-string organ wall via WSOLA polyphonic POG | `chirpers14-t2` v10 |
+| `patches/octaver-suborgan.yaml` | `type: flute` + `octaver` | `concert` + `suborgan` | Concert flute expanded into cathedral pipe-organ -1/-2 sub + +1/+19st twelfth stack | `chirpers14-t2` v10 |
