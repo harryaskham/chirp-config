@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "decay": "2.8s",
+   "mix": 0.24,
+   "predelay": "16ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "3.0s"
+  },
+  "layers": [
+   {
+    "gong": {
+     "bloom": 0.94,
+     "bow": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bow"
+       }
+      ],
+      "value": 0
+     },
+     "decay": 1.4,
+     "spot": 0.48,
+     "stick": 0.28
+    },
+    "type": "gong"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v4 (track tamtam): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bow`): give the track that plays it `auto: {bow: \u2026}`, as the song does."
+}

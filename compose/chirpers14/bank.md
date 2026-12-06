@@ -5,22 +5,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-bandoneon` | Bellows & Air v3 (track bandoneon) |  |
 | `bellows-air-bayan` | Bellows & Air v3 (track bayan) |  |
-| `bellows-air-celesta` | Bellows & Air v3 (track celesta) |  |
-| `bellows-air-cello` | Bellows & Air v3 (track cello) |  |
-| `bellows-air-clavichord` | Bellows & Air v3 (track clavichord) |  |
-| `bellows-air-concert_harp` | Bellows & Air v3 (track concert_harp) |  |
+| `bellows-air-buchla_folder` | Bellows & Air v4 (track buchla_folder) |  |
+| `bellows-air-electric_guitar` | Bellows & Air v4 (track electric_guitar) |  |
 | `bellows-air-harmonium` | Bellows & Air v3 (track harmonium) |  |
+| `bellows-air-hihat` | Bellows & Air v4 (track hihat) |  |
 | `bellows-air-horn` | Bellows & Air v3 (track horn) |  |
-| `bellows-air-marimba` | Bellows & Air v3 (track marimba) |  |
 | `bellows-air-organ` | Bellows & Air v3 (track organ) |  |
+| `bellows-air-rhodes` | Bellows & Air v4 (track rhodes) |  |
 | `bellows-air-talking` | Bellows & Air v3 (track talking) |  |
+| `bellows-air-tamtam` | Bellows & Air v4 (track tamtam) |  |
 | `bellows-air-theremin` | Bellows & Air v3 (track theremin) |  |
 | `bellows-air-timpani` | Bellows & Air v3 (track timpani) |  |
 | `bellows-air-trombone` | Bellows & Air v3 (track trombone) |  |
 | `bellows-air-trumpet` | Bellows & Air v3 (track trumpet) |  |
-| `bellows-air-vibraphone` | Bellows & Air v3 (track vibraphone) |  |
 | `tonewheel-tape-belfry-aero_shakuhachi` | Tonewheel, Tape & Belfry v2 (track aero_shakuhachi) | Japanese Honkyoku bamboo shakuhachi (type: aero, kind: shakuhachi, live meri/kari embouchure bend, Kan overblow, muraiki gust). |
 | `tonewheel-tape-belfry-bell_carillon` | Tonewheel, Tape & Belfry v2 (track bell_carillon) |  |
 | `tonewheel-tape-belfry-bell_church` | Tonewheel, Tape & Belfry v2 (track bell_church) |  |

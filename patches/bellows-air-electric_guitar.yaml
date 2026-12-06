@@ -1,0 +1,58 @@
+{
+ "fx": [
+  {
+   "decay": "1.9s",
+   "mix": 0.18,
+   "predelay": "11ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "1.4s"
+  },
+  "layers": [
+   {
+    "guitar": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bend"
+       }
+      ],
+      "value": 0
+     },
+     "body": 0.8,
+     "decay": 1.4,
+     "fret": 0.5,
+     "palm": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.palm"
+       }
+      ],
+      "value": 0
+     },
+     "pick_pos": 0.34,
+     "pickup": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.pu"
+       }
+      ],
+      "value": 0
+     }
+    },
+    "type": "guitar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v4 (track electric_guitar): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bend`, `palm`, `pu`): give the track that plays it `auto: {bend: \u2026}`, as the song does."
+}
