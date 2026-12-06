@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: vector
+      vector:
+        kind: wavestation
+        orbit: 0.72
+        rate: 0.44
+        res: 0.24
+        spread: 0.84
+        vx: 0.50
+        vy: 0.50
+        cutoff: 0.84
+  amp: "65ms 0 1 650ms"

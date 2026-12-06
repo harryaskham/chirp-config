@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: vector
+      vector:
+        kind: ppg
+        orbit: 0.64
+        rate: 0.52
+        res: 0.38
+        spread: 0.76
+        vx: 0.50
+        vy: 0.50
+        cutoff: 0.80
+  amp: "18ms 0 1 400ms"

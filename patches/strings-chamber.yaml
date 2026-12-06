@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: strings
+      strings:
+        kind: chamber
+        ensemble: 0.44
+        rosin: 0.56
+        spread: 0.72
+        bow_pos: 0.54
+        swell: 0.78
+        vibrato: 0.36
+  amp: "70ms 0 1 420ms"

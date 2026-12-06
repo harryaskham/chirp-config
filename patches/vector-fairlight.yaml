@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: vector
+      vector:
+        kind: fairlight
+        orbit: 0.48
+        rate: 0.32
+        res: 0.22
+        spread: 0.80
+        vx: 0.50
+        vy: 0.50
+        cutoff: 0.76
+  amp: "55ms 0 1 550ms"

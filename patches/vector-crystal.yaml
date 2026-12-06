@@ -1,0 +1,22 @@
+synth:
+  layers:
+    - type: vector
+      vector:
+        kind: crystal
+        orbit: 0.68
+        rate: 0.42
+        res: 0.20
+        spread: 0.86
+        vx: 0.50
+        vy: 0.50
+        cutoff: 0.86
+  amp: "30ms 0 1 600ms"
+fx:
+  - type: shimmer
+    kind: frost
+    decay: 5.5s
+    size: 0.74
+    mod_depth: 0.36
+    shimmer: 0.62
+    tone: 0.72
+    mix: 0.45

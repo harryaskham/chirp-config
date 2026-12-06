@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: strings
+      strings:
+        kind: pizzicato
+        ensemble: 0.52
+        rosin: 0.68
+        spread: 0.72
+        bow_pos: 0.50
+        swell: 0.85
+        vibrato: 0.0
+  amp: "2ms 0 1 280ms"

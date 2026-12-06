@@ -1,0 +1,21 @@
+synth:
+  layers:
+    - type: piano
+      piano:
+        kind: felt
+        hardness: 0.42
+        detune: 0.38
+        mech: 0.68
+        spread: 0.70
+        lid: 0.68
+        pedal: 0.78
+  amp: "1ms 0 1 1100ms"
+fx:
+  - type: shimmer
+    kind: octave
+    decay: 6.5s
+    size: 0.76
+    mod_depth: 0.38
+    shimmer: 0.72
+    tone: 0.72
+    mix: 0.50

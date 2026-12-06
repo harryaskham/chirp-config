@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: vector
+      vector:
+        kind: prophet
+        orbit: 0.55
+        rate: 0.36
+        res: 0.30
+        spread: 0.76
+        vx: 0.50
+        vy: 0.50
+        cutoff: 0.78
+  amp: "40ms 0 1 500ms"

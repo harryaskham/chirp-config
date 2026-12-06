@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: strings
+      strings:
+        kind: symphony
+        ensemble: 0.62
+        rosin: 0.44
+        spread: 0.80
+        bow_pos: 0.46
+        swell: 0.82
+        vibrato: 0.48
+  amp: "120ms 0 1 650ms"

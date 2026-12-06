@@ -137,3 +137,20 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/dub-echorec-guitar.yaml` | `type: guitar` + `dub` | `electric` + `echorec` | 1959 dual-pickup electric guitar through 1960 Binson Echorec B2 4-head spinning magnetic drum | `chirpers14-t1` v5 |
 | `patches/dub-tubby-trumpet.yaml` | `type: brass` + `dub` | `trumpet` + `tubby` | Harmon-muted jazz trumpet through King Tubby Kingston 1975 24 dB/oct sweeping dub echo | `chirpers14-t1` v5 |
 | `patches/dub-spring-bongo.yaml` | `type: buchla` + `dub` | `bongo` + `spring` | Buchla 292c vactrol bongo splashing through Fender 6G15 3-spring Accutronics surf/dub tank | `chirpers14-t1` v5 |
+
+## Orchestral string ensembles, 2D vector synthesis & FDN shimmer reverb (`strings`, `vector`, `shimmer`, pin `89f83b5c`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/strings-symphony.yaml` | `type: strings` | `symphony` | 6-player orchestral string ensemble with Cremona body formants and live `sul tasto -> sul ponticello` bow position | `chirpers14-t2` v4 |
+| `patches/strings-chamber.yaml` | `type: strings` | `chamber` | Intimate 4-player chamber string ensemble with crisp bow rosin articulation | `chirpers14-t2` v4 |
+| `patches/strings-tremolo.yaml` | `type: strings` | `tremolo` | Orchestral *tremolando* string section with fast bow-direction reversals | `chirpers14-t2` v4 |
+| `patches/strings-pizzicato.yaml` | `type: strings` | `pizzicato` | Plucked orchestral double-bass/cello/viola/violin pizzicato ensemble | `chirpers14-t2` v4 |
+| `patches/strings-solina.yaml` | `type: strings` | `solina` | 1974 ARP Solina BBD triple-phase analog string machine | `chirpers14-t2` v4 |
+| `patches/vector-prophet.yaml` | `type: vector` | `prophet` | 1986 Sequential Prophet VS 2D joystick 4-corner wavetable crossfade + Curtis resonant lowpass | `chirpers14-t2` v4 |
+| `patches/vector-wavestation.yaml` | `type: vector` | `wavestation` | 1990 Korg Wavestation evolving vector wave-sequence pad | `chirpers14-t2` v4 |
+| `patches/vector-ppg.yaml` | `type: vector` | `ppg` | 1982 PPG Wave metallic wavetable sweep with analog lowpass bite | `chirpers14-t2` v4 |
+| `patches/vector-fairlight.yaml` | `type: vector` | `fairlight` | 1982 Fairlight CMI IIx airy choral/lo-fi sample-style 2D voice | `chirpers14-t2` v4 |
+| `patches/vector-crystal.yaml` | `type: vector` + `shimmer` | `crystal` + `frost` | Crystalline bell/glass vector orbit through `shimmer: frost` (`+12 / +19 st` high sparkle FDN) | `chirpers14-t2` v4 |
+| `patches/shimmer-eno-piano.yaml` | `type: piano` + `shimmer` | `felt` + `octave` | Felt upright piano through Brian Eno / Daniel Lanois `+12 st` Householder FDN shimmer cathedral | `chirpers14-t2` v4 |
+| `patches/shimmer-prism-bell.yaml` | `type: bell` + `shimmer` | `carillon` + `prism` | Flemish carillon through `shimmer: prism` (`+12 / -12 st` dual octave halo) | `chirpers14-t2` v4 |

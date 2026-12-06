@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: strings
+      strings:
+        kind: solina
+        ensemble: 0.65
+        rosin: 0.25
+        spread: 0.88
+        bow_pos: 0.64
+        swell: 0.80
+        vibrato: 0.78
+  amp: "90ms 0 1 550ms"

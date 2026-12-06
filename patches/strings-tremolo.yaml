@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: strings
+      strings:
+        kind: tremolo
+        ensemble: 0.60
+        rosin: 0.62
+        spread: 0.80
+        bow_pos: 0.68
+        swell: 0.84
+        vibrato: 0.30
+  amp: "55ms 0 1 420ms"

@@ -1,0 +1,18 @@
+synth:
+  layers:
+    - type: bell
+      bell:
+        kind: carillon
+        decay: 2.6s
+        mass: 0.50
+        spread: 0.72
+  amp: "1ms 0 1 900ms"
+fx:
+  - type: shimmer
+    kind: prism
+    decay: 6.0s
+    size: 0.74
+    mod_depth: 0.34
+    shimmer: 0.68
+    tone: 0.70
+    mix: 0.52
