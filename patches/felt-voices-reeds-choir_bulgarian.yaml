@@ -1,0 +1,26 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "65ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "choir": {
+     "breath": 0.1,
+     "ensemble": 0.44,
+     "kind": "bulgarian",
+     "ring": 0.86,
+     "spread": 0.76,
+     "vibrato": 0.12,
+     "vowel": 0.64
+    },
+    "type": "choir"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Felt, Voices & Reeds v3 (track choir_bulgarian): every extends and override resolved, so it stands by itself."
+}

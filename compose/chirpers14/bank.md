@@ -19,21 +19,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bellows-air-timpani` | Bellows & Air v3 (track timpani) |  |
 | `bellows-air-trombone` | Bellows & Air v3 (track trombone) |  |
 | `bellows-air-trumpet` | Bellows & Air v3 (track trumpet) |  |
-| `tonewheel-tape-belfry-aero_shakuhachi` | Tonewheel, Tape & Belfry v2 (track aero_shakuhachi) | Japanese Honkyoku bamboo shakuhachi (type: aero, kind: shakuhachi, live meri/kari embouchure bend, Kan overblow, muraiki gust). |
-| `tonewheel-tape-belfry-bell_carillon` | Tonewheel, Tape & Belfry v2 (track bell_carillon) |  |
-| `tonewheel-tape-belfry-bell_church` | Tonewheel, Tape & Belfry v2 (track bell_church) |  |
-| `tonewheel-tape-belfry-bell_polyphon` | Tonewheel, Tape & Belfry v2 (track bell_polyphon) |  |
-| `tonewheel-tape-belfry-chime_handpan` | Tonewheel, Tape & Belfry v2 (track chime_handpan) | Tuned steel handpan (type: chime, kind: handpan, compound 1:2:3 tonefield and bottom Helmholtz Gu cavity thump). |
-| `tonewheel-tape-belfry-chime_waterphone` | Tonewheel, Tape & Belfry v2 (track chime_waterphone) | Bowed bronze waterphone (type: chime, kind: waterphone, continuous water-meniscus slosh pitch glide through Diffuseur Metallique). |
-| `tonewheel-tape-belfry-hurdy_nyckelharpa` | Tonewheel, Tape & Belfry v2 (track hurdy_nyckelharpa) |  |
-| `tonewheel-tape-belfry-hurdy_tromba` | Tonewheel, Tape & Belfry v2 (track hurdy_tromba) |  |
-| `tonewheel-tape-belfry-hurdy_vielle` | Tonewheel, Tape & Belfry v2 (track hurdy_vielle) |  |
-| `tonewheel-tape-belfry-jawari_sitar` | Tonewheel, Tape & Belfry v2 (track jawari_sitar) | Hindustani sitar (type: jawari, curved parabolic bridge bloom, meend pitch scoop, sympathetic strings, tumba gourd diffuser). |
-| `tonewheel-tape-belfry-tabla_bayan` | Tonewheel, Tape & Belfry v2 (track tabla_bayan) |  |
-| `tonewheel-tape-belfry-tabla_dayan` | Tonewheel, Tape & Belfry v2 (track tabla_dayan) |  |
-| `tonewheel-tape-belfry-tron_choir` | Tonewheel, Tape & Belfry v2 (track tron_choir) |  |
-| `tonewheel-tape-belfry-tron_flute` | Tonewheel, Tape & Belfry v2 (track tron_flute) |  |
-| `tonewheel-tape-belfry-tron_violins` | Tonewheel, Tape & Belfry v2 (track tron_violins) |  |
-| `tonewheel-tape-belfry-wheel_b3_gospel` | Tonewheel, Tape & Belfry v2 (track wheel_b3_gospel) |  |
-| `tonewheel-tape-belfry-wheel_b3_jimmy` | Tonewheel, Tape & Belfry v2 (track wheel_b3_jimmy) |  |
-| `tonewheel-tape-belfry-wheel_vox` | Tonewheel, Tape & Belfry v2 (track wheel_vox) |  |
+| `felt-voices-reeds-bell_carillon` | Felt, Voices & Reeds v3 (track bell_carillon) |  |
+| `felt-voices-reeds-choir_bulgarian` | Felt, Voices & Reeds v3 (track choir_bulgarian) |  |
+| `felt-voices-reeds-choir_cathedral` | Felt, Voices & Reeds v3 (track choir_cathedral) |  |
+| `felt-voices-reeds-choir_gregorian` | Felt, Voices & Reeds v3 (track choir_gregorian) |  |
+| `felt-voices-reeds-choir_tuvan` | Felt, Voices & Reeds v3 (track choir_tuvan) |  |
+| `felt-voices-reeds-choir_whisper` | Felt, Voices & Reeds v3 (track choir_whisper) |  |
+| `felt-voices-reeds-piano_felt` | Felt, Voices & Reeds v3 (track piano_felt) |  |
+| `felt-voices-reeds-piano_grand` | Felt, Voices & Reeds v3 (track piano_grand) |  |
+| `felt-voices-reeds-piano_honkytonk` | Felt, Voices & Reeds v3 (track piano_honkytonk) |  |
+| `felt-voices-reeds-piano_prepared` | Felt, Voices & Reeds v3 (track piano_prepared) |  |
+| `felt-voices-reeds-tabla_bayan` | Felt, Voices & Reeds v3 (track tabla_bayan) |  |
+| `felt-voices-reeds-tabla_dayan` | Felt, Voices & Reeds v3 (track tabla_dayan) |  |
+| `felt-voices-reeds-woodwind_bassoon` | Felt, Voices & Reeds v3 (track woodwind_bassoon) |  |
+| `felt-voices-reeds-woodwind_clarinet` | Felt, Voices & Reeds v3 (track woodwind_clarinet) |  |
+| `felt-voices-reeds-woodwind_oboe` | Felt, Voices & Reeds v3 (track woodwind_oboe) |  |
+| `felt-voices-reeds-woodwind_sax` | Felt, Voices & Reeds v3 (track woodwind_sax) |  |

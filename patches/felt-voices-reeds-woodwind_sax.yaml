@@ -1,0 +1,50 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "type": "woodwind",
+    "woodwind": {
+     "breath": {
+      "mod": [
+       {
+        "amount": 0.58,
+        "src": "lfo.br"
+       }
+      ],
+      "value": 0.35
+     },
+     "growl": {
+      "mod": [
+       {
+        "amount": 0.65,
+        "src": "lfo.gr"
+       }
+      ],
+      "value": 0.05
+     },
+     "keyclick": 0.44,
+     "reed": 0.68,
+     "spread": 0.54,
+     "vibrato": 0.38
+    }
+   }
+  ],
+  "lfo": {
+   "br": {
+    "rate": "0.16hz"
+   },
+   "gr": {
+    "rate": "0.22hz",
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Felt, Voices & Reeds v3 (track woodwind_sax): every extends and override resolved, so it stands by itself."
+}
