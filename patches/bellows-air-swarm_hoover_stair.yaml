@@ -1,0 +1,47 @@
+{
+ "fx": [
+  {
+   "damp": 0.22,
+   "distance": 0.48,
+   "kind": "stairwell",
+   "mix": 0.3,
+   "predelay_ms": 8.0,
+   "size": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.sz"
+     }
+    ],
+    "value": 0
+   },
+   "type": "reflect",
+   "width": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "300ms"
+  },
+  "layers": [
+   {
+    "swarm": {
+     "cutoff": 0.78,
+     "detune": 0.74,
+     "drift": 0.32,
+     "drive": 0.44,
+     "kind": "hoover",
+     "mix": 0.88,
+     "res": 0.42,
+     "sub": 0.38
+    },
+    "type": "swarm"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track swarm_hoover_stair): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sz`): give the track that plays it `auto: {sz: \u2026}`, as the song does."
+}

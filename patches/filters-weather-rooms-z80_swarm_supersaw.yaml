@@ -1,0 +1,36 @@
+{
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "swarm": {
+     "cutoff": 0.68,
+     "detune": {
+      "mod": [
+       {
+        "amount": 0.25,
+        "src": "lfo.dt"
+       }
+      ],
+      "value": 0.55
+     },
+     "drift": 0.42,
+     "drive": 0.25,
+     "mix": 0.8,
+     "res": 0.3,
+     "sub": 0.28
+    },
+    "type": "swarm"
+   }
+  ],
+  "lfo": {
+   "dt": {
+    "rate": 0.22
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Filters, Weather & Rooms v9 (track z80_swarm_supersaw): every extends and override resolved, so it stands by itself."
+}

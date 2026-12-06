@@ -1,0 +1,45 @@
+{
+ "fx": [
+  {
+   "kind": "prism",
+   "mix": 0.82,
+   "odd_even": 0.15,
+   "resonance": 0.62,
+   "spread": 0.8,
+   "tilt": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.tl"
+     }
+    ],
+    "value": 0
+   },
+   "type": "filterbank"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "r": "620ms"
+  },
+  "layers": [
+   {
+    "swarm": {
+     "cutoff": 0.76,
+     "detune": 0.48,
+     "drift": 0.26,
+     "kind": "chord",
+     "mix": 0.84,
+     "res": 0.3,
+     "sub": 0.26
+    },
+    "type": "swarm"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track swarm_chord_prism): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`tl`): give the track that plays it `auto: {tl: \u2026}`, as the song does."
+}

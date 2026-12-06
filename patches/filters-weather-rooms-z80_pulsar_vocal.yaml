@@ -1,0 +1,45 @@
+{
+ "fx": [
+  {
+   "damp": 0.24,
+   "distance": 0.5,
+   "kind": "tiled",
+   "mix": 0.46,
+   "size": 0.64,
+   "type": "reflect",
+   "width": 0.82
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "pulsar": {
+     "drive": 0.28,
+     "duty": {
+      "mod": [
+       {
+        "amount": 0.36,
+        "src": "lfo.du"
+       }
+      ],
+      "value": 0.45
+     },
+     "mask": 0.25,
+     "morph": 0.42,
+     "window": 0.6
+    },
+    "type": "pulsar"
+   }
+  ],
+  "lfo": {
+   "du": {
+    "rate": 0.28
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Filters, Weather & Rooms v9 (track z80_pulsar_vocal): every extends and override resolved, so it stands by itself."
+}

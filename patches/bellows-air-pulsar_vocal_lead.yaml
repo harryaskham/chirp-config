@@ -1,0 +1,42 @@
+{
+ "fx": [
+  {
+   "damp": 0.26,
+   "distance": 0.48,
+   "mix": 0.26,
+   "size": 0.52,
+   "type": "reflect",
+   "width": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "pulsar": {
+     "drive": 0.24,
+     "duty": {
+      "mod": [
+       {
+        "amount": 0.95,
+        "src": "auto.dt"
+       }
+      ],
+      "value": 0.05
+     },
+     "jitter": 0.14,
+     "morph": 0.52,
+     "window": 0.28
+    },
+    "type": "pulsar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track pulsar_vocal_lead): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dt`): give the track that plays it `auto: {dt: \u2026}`, as the song does."
+}

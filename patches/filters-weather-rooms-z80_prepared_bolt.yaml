@@ -1,0 +1,28 @@
+{
+ "fx": [
+  {
+   "distance": 0.52,
+   "mix": 0.45,
+   "size": 0.66,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "prepared": {
+     "decay": 2.2,
+     "mech": 0.55,
+     "prep": 0.78,
+     "rattle": 0.62
+    },
+    "type": "prepared"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Filters, Weather & Rooms v9 (track z80_prepared_bolt): every extends and override resolved, so it stands by itself."
+}

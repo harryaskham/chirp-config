@@ -1,0 +1,30 @@
+{
+ "fx": [
+  {
+   "damp": 0.4,
+   "distance": 0.32,
+   "kind": "booth",
+   "mix": 0.14,
+   "size": 0.34,
+   "type": "reflect",
+   "width": 0.6
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "400ms"
+  },
+  "layers": [
+   {
+    "decay": "460ms",
+    "sweep": 1.6,
+    "type": "drum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track arch_kick): every extends and override resolved, so it stands by itself."
+}

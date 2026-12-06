@@ -1,0 +1,53 @@
+{
+ "fx": [
+  {
+   "damp": 0.24,
+   "distance": 0.52,
+   "kind": "tiled",
+   "mix": 0.28,
+   "size": 0.58,
+   "type": "reflect",
+   "width": 0.86
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "swarm": {
+     "cutoff": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.ct"
+       }
+      ],
+      "value": 0
+     },
+     "detune": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.dt"
+       }
+      ],
+      "value": 0
+     },
+     "drift": 0.28,
+     "drive": 0.3,
+     "mix": 0.86,
+     "res": 0.36,
+     "sub": 0.24
+    },
+    "type": "swarm"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track swarm_jp8000): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ct`, `dt`): give the track that plays it `auto: {ct: \u2026}`, as the song does."
+}

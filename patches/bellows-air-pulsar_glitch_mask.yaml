@@ -1,0 +1,52 @@
+{
+ "fx": [
+  {
+   "damp": 0.22,
+   "distance": 0.44,
+   "kind": "stairwell",
+   "mix": 0.24,
+   "size": 0.48,
+   "type": "reflect"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "pulsar": {
+     "drive": 0.36,
+     "duty": {
+      "mod": [
+       {
+        "amount": 0.95,
+        "src": "auto.dt"
+       }
+      ],
+      "value": 0.05
+     },
+     "jitter": 0.28,
+     "kind": "glitch",
+     "mask": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.mk"
+       }
+      ],
+      "value": 0
+     },
+     "morph": 0.78,
+     "window": 0.56
+    },
+    "type": "pulsar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track pulsar_glitch_mask): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dt`, `mk`): give the track that plays it `auto: {dt: \u2026}`, as the song does."
+}

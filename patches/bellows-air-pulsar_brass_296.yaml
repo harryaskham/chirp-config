@@ -1,0 +1,54 @@
+{
+ "fx": [
+  {
+   "drive": 0.28,
+   "kind": "buchla296",
+   "mix": 0.8,
+   "odd_even": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.oe"
+     }
+    ],
+    "value": 0
+   },
+   "resonance": 0.56,
+   "spread": 0.78,
+   "tilt": 0.18,
+   "type": "filterbank"
+  },
+  {
+   "damp": 0.24,
+   "distance": 0.42,
+   "kind": "stairwell",
+   "mix": 0.22,
+   "size": 0.46,
+   "type": "reflect",
+   "width": 0.78
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "pulsar": {
+     "drive": 0.34,
+     "duty": 0.34,
+     "jitter": 0.12,
+     "kind": "brass",
+     "morph": 0.65,
+     "window": 0.62
+    },
+    "type": "pulsar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track pulsar_brass_296): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`oe`): give the track that plays it `auto: {oe: \u2026}`, as the song does."
+}
