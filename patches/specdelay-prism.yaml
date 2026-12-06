@@ -1,0 +1,16 @@
+{
+  "about": "Harmonic mallet ping dispersed across alternating L/R golden-ratio spectral bands (type: specdelay, kind: prism).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "900ms",
+        "bright": 0.7
+      }
+    ],
+    "amp": "2ms 0 1 420ms"
+  },
+  "fx": [
+    "specdelay kind=prism time_ms=310 feedback=0.60 tilt=0.10 spread=0.92 mix=0.72"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "about": "Warm plucked chime flowing through 12-band ascending spectral-rainbow delay (type: specdelay, kind: rise).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.2s",
+        "bright": 0.68
+      }
+    ],
+    "amp": "2ms 0 1 500ms"
+  },
+  "fx": [
+    "specdelay kind=rise time_ms=340 feedback=0.58 tilt=0.15 spread=0.82 mix=0.68"
+  ]
+}

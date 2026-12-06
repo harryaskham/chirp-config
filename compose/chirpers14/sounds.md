@@ -349,3 +349,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/octaver-mutron.yaml` | `type: struck` + `octaver` | `clavinet` + `mutron` | Funky clavinet riff through 1972 Mu-Tron Octave Divider + Ringer | `chirpers14-t2` v10 |
 | `patches/octaver-pog.yaml` | `type: mandolin` + `octaver` | `mandolin` + `pog` | Mandolin transformed into 12-string organ wall via WSOLA polyphonic POG | `chirpers14-t2` v10 |
 | `patches/octaver-suborgan.yaml` | `type: flute` + `octaver` | `concert` + `suborgan` | Concert flute expanded into cathedral pipe-organ -1/-2 sub + +1/+19st twelfth stack | `chirpers14-t2` v10 |
+
+## Bowed friction idiophones & 12-band frequency-dispersive spectral delay (`friction`, `specdelay`, pin `a20ac1ed`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/friction-daxophone.yaml` | `type: friction` | `daxophone` | 1987 Hans Reichel bowed hardwood tongue with curved dax-block vocal glides | `chirpers14-t1` v11 |
+| `patches/friction-apprehension.yaml` | `type: friction` | `apprehension` | Mark Korven bowed steel rulers and tension springs inside a dark wood resonator | `chirpers14-t1` v11 |
+| `patches/friction-bowcymbal.yaml` | `type: friction` | `bowcymbal` | Bowed orchestral Turkish B20 bronze cymbal rim with shimmering overtone halo | `chirpers14-t1` v11 |
+| `patches/friction-springdrum.yaml` | `type: friction` | `springdrum` | Bowed and scraped helical tension spring bolted to a resonant drumhead | `chirpers14-t1` v11 |
+| `patches/friction-nailviolin.yaml` | `type: friction` | `nailviolin` | 1740 Johann Wilde Nagelgeige bent iron-pin nail violin with clear singing resonance | `chirpers14-t1` v11 |
+| `patches/specdelay-rise.yaml` | `type: specdelay` | `rise` | 12-band ascending low-to-high spectral-rainbow delay bank on warm plucked chime | `chirpers14-t1` v11 |
+| `patches/specdelay-fall.yaml` | `type: specdelay` | `fall` | 12-band descending high-to-low sparkling spectral cascade on crystalline pluck | `chirpers14-t1` v11 |
+| `patches/specdelay-prism.yaml` | `type: specdelay` | `prism` | Alternating L/R golden-ratio stereo ping-pong spectral delay across 12 bands | `chirpers14-t1` v11 |
+| `patches/specdelay-smear.yaml` | `type: specdelay` | `smear` | Tight logarithmic 12-band spectral mist dissolving plucks into shimmering blur | `chirpers14-t1` v11 |
+| `patches/specdelay-bounce.yaml` | `type: specdelay` | `bounce` | Symmetric V-curve mid-first spectral delay blooming outward to bass and treble | `chirpers14-t1` v11 |

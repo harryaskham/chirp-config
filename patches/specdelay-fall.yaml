@@ -1,0 +1,16 @@
+{
+  "about": "Crystalline pluck cascading through 12-band descending high-to-low spectral delay (type: specdelay, kind: fall).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.0s",
+        "bright": 0.74
+      }
+    ],
+    "amp": "2ms 0 1 450ms"
+  },
+  "fx": [
+    "specdelay kind=fall time_ms=360 feedback=0.56 tilt=-0.10 spread=0.82 mix=0.68"
+  ]
+}

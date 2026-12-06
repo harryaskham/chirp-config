@@ -1,0 +1,16 @@
+{
+  "about": "Soft plucked glass dissolved into tight logarithmic 12-band spectral mist (type: specdelay, kind: smear).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.4s",
+        "bright": 0.6
+      }
+    ],
+    "amp": "6ms 0 1 700ms"
+  },
+  "fx": [
+    "specdelay kind=smear time_ms=260 feedback=0.64 tilt=-0.05 spread=0.86 mix=0.76"
+  ]
+}

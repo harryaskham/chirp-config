@@ -1,0 +1,20 @@
+{
+  "about": "Bowed and scraped helical tension spring bolted to a resonant drumhead (type: friction, kind: springdrum).",
+  "synth": {
+    "layers": [
+      {
+        "type": "friction",
+        "friction": {
+          "kind": "springdrum",
+          "bow": 0.72,
+          "bend": 0.0,
+          "formant": 0.45,
+          "rosin": 0.38,
+          "body": 0.86,
+          "decay": 0.74
+        }
+      }
+    ],
+    "amp": "14ms 0 1 680ms"
+  }
+}

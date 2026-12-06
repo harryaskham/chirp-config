@@ -1,0 +1,20 @@
+{
+  "about": "1740 Johann Wilde Nagelgeige iron-pin nail violin with clear singing crescent-box resonance (type: friction, kind: nailviolin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "friction",
+        "friction": {
+          "kind": "nailviolin",
+          "bow": 0.64,
+          "bend": 0.0,
+          "formant": 0.58,
+          "rosin": 0.3,
+          "body": 0.82,
+          "decay": 0.72
+        }
+      }
+    ],
+    "amp": "20ms 0 1 420ms"
+  }
+}

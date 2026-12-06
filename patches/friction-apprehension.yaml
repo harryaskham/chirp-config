@@ -1,0 +1,20 @@
+{
+  "about": "Mark Korven Apprehension Engine: bowed steel rulers & coil springs inside a dark resonant wood box (type: friction, kind: apprehension).",
+  "synth": {
+    "layers": [
+      {
+        "type": "friction",
+        "friction": {
+          "kind": "apprehension",
+          "bow": 0.58,
+          "bend": 0.0,
+          "formant": 0.38,
+          "rosin": 0.36,
+          "body": 0.88,
+          "decay": 0.82
+        }
+      }
+    ],
+    "amp": "65ms 0 1 1.2s"
+  }
+}

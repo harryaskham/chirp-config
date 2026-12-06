@@ -1,0 +1,16 @@
+{
+  "about": "Resonant pluck blooming outward via symmetric V-curve mid-first spectral delay (type: specdelay, kind: bounce).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.1s",
+        "bright": 0.72
+      }
+    ],
+    "amp": "2ms 0 1 460ms"
+  },
+  "fx": [
+    "specdelay kind=bounce time_ms=320 feedback=0.58 tilt=0.12 spread=0.84 mix=0.70"
+  ]
+}

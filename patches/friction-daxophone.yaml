@@ -1,0 +1,20 @@
+{
+  "about": "1987 Hans Reichel Daxophone: bowed hardwood tongue with curved wooden dax vocal glides (type: friction, kind: daxophone).",
+  "synth": {
+    "layers": [
+      {
+        "type": "friction",
+        "friction": {
+          "kind": "daxophone",
+          "bow": 0.68,
+          "bend": 0.0,
+          "formant": 0.52,
+          "rosin": 0.34,
+          "body": 0.84,
+          "decay": 0.65
+        }
+      }
+    ],
+    "amp": "22ms 0 1 320ms"
+  }
+}

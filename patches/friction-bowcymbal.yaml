@@ -1,0 +1,20 @@
+{
+  "about": "Bowed orchestral Turkish B20 bronze cymbal rim with shimmering inharmonic overtone halo (type: friction, kind: bowcymbal).",
+  "synth": {
+    "layers": [
+      {
+        "type": "friction",
+        "friction": {
+          "kind": "bowcymbal",
+          "bow": 0.56,
+          "bend": 0.0,
+          "formant": 0.55,
+          "rosin": 0.3,
+          "body": 0.78,
+          "decay": 0.88
+        }
+      }
+    ],
+    "amp": "75ms 0 1 1.4s"
+  }
+}
