@@ -5,20 +5,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-circ_apc` | Bellows & Air v10 (track circ_apc) |  |
-| `bellows-air-circ_bent` | Bellows & Air v10 (track circ_bent) |  |
-| `bellows-air-circ_lunetta_octavia` | Bellows & Air v10 (track circ_lunetta_octavia) |  |
-| `bellows-air-circ_r2r` | Bellows & Air v10 (track circ_r2r) |  |
-| `bellows-air-circ_speak` | Bellows & Air v10 (track circ_speak) |  |
-| `bellows-air-fric_apprehension_smear` | Bellows & Air v10 (track fric_apprehension_smear) |  |
-| `bellows-air-fric_daxophone_rise` | Bellows & Air v10 (track fric_daxophone_rise) |  |
-| `bellows-air-fric_nailviolin_bounce` | Bellows & Air v10 (track fric_nailviolin_bounce) |  |
-| `bellows-air-fric_springdrum_prism` | Bellows & Air v10 (track fric_springdrum_prism) |  |
-| `bellows-air-kick` | Bellows & Air v10 (track kick) |  |
-| `bellows-air-oct_mutron_bass` | Bellows & Air v10 (track oct_mutron_bass) |  |
-| `bellows-air-oct_oc2_bass` | Bellows & Air v10 (track oct_oc2_bass) |  |
-| `bellows-air-oct_pog_chimes` | Bellows & Air v10 (track oct_pog_chimes) |  |
-| `bellows-air-oct_suborgan_wall` | Bellows & Air v10 (track oct_suborgan_wall) |  |
-| `bellows-air-snare` | Bellows & Air v10 (track snare) |  |
-| `circuits-octaves-friction-z81_dax_specdelay` | Circuits, Octaves & Friction v10 (track z81_dax_specdelay) |  |
-| `circuits-octaves-friction-z81_specdelay_prism` | Circuits, Octaves & Friction v10 (track z81_specdelay_prism) |  |
+| `bellows-air-ef_bassball_funk` | Bellows & Air v11 (track ef_bassball_funk) |  |
+| `bellows-air-ef_mutron_clav` | Bellows & Air v11 (track ef_mutron_clav) |  |
+| `bellows-air-ef_qtron_lead` | Bellows & Air v11 (track ef_qtron_lead) |  |
+| `bellows-air-ef_stepfilter_arp` | Bellows & Air v11 (track ef_stepfilter_arp) |  |
+| `bellows-air-ef_vowelenv_voice` | Bellows & Air v11 (track ef_vowelenv_voice) |  |
+| `bellows-air-harm_crystal_halo` | Bellows & Air v11 (track harm_crystal_halo) | Regenerative Eventide H3000 Crystals ascending harmonic pitch-climbing tower. |
+| `bellows-air-kick` | Bellows & Air v11 (track kick) |  |
+| `bellows-air-snare` | Bellows & Air v11 (track snare) |  |
+| `bellows-air-spr_fender_surf` | Bellows & Air v11 (track spr_fender_surf) | 1961 Fender 6G15 outboard 6K6 tube surf reverb tank with deep helical drip chirp. |
+| `bellows-air-spr_tubby_wash` | Bellows & Air v11 (track spr_tubby_wash) | King Tubby Fisher Spacexpander dub spring tank with resonant clang and long wash. |
+| `bellows-air-sub_mixtur` | Bellows & Air v11 (track sub_mixtur) |  |
+| `bellows-air-sub_polyclock` | Bellows & Air v11 (track sub_polyclock) |  |
+| `bellows-air-sub_subacid` | Bellows & Air v11 (track sub_subacid) |  |
+| `bellows-air-sub_subharm` | Bellows & Air v11 (track sub_subharm) |  |
+| `bellows-air-sub_undertone` | Bellows & Air v11 (track sub_undertone) |  |
+| `subharmonics-auto-wah-springs-harmony-crystal` | Subharmonics, Auto-Wah & Springs v11 (track harmony-crystal) |  |
+| `subharmonics-auto-wah-springs-harmony-fifth` | Subharmonics, Auto-Wah & Springs v11 (track harmony-fifth) |  |
+| `subharmonics-auto-wah-springs-spring-tubby-dub` | Subharmonics, Auto-Wah & Springs v11 (track spring-tubby-dub) |  |

@@ -1,0 +1,37 @@
+{
+ "about": "1961 Fender 6G15 outboard 6K6 tube surf reverb tank with deep helical drip chirp. BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v11 (track spr_fender_surf): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`drip`): give the track that plays it `auto: {drip: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "decay": 2.8,
+   "drip": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.drip"
+     }
+    ],
+    "value": 0
+   },
+   "dwell": 0.68,
+   "mix": 0.56,
+   "tone": 0.62,
+   "type": "spring"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "320ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.84,
+    "type": "guitar"
+   }
+  ]
+ }
+}
