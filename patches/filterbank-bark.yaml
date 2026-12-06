@@ -1,0 +1,30 @@
+{
+  "about": "Psychoacoustic 12-band Bark critical-band resonant bass through subtle drive (type: filterbank)",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "cutoff": 0.76,
+          "res": 0.24,
+          "sub": 0.5,
+          "spread": 0.55
+        }
+      }
+    ],
+    "amp": "14ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "filterbank",
+      "kind": "bark",
+      "tilt": -0.25,
+      "odd_even": 0.0,
+      "resonance": 0.64,
+      "spread": 0.68,
+      "drive": 0.35,
+      "mix": 0.88
+    }
+  ]
+}

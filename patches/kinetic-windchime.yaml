@@ -1,0 +1,57 @@
+{
+  "about": "Suspended wind chimes morphing bamboo to brass tubing under live wind gust (type: kinetic)",
+  "synth": {
+    "lfo": {
+      "gu": {
+        "rate": 0.22,
+        "wave": "sine"
+      },
+      "mt": {
+        "rate": 0.13,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "kinetic",
+        "kinetic": {
+          "kind": "windchime",
+          "body": 0.72,
+          "decay": "2.2s",
+          "spread": 0.88,
+          "gust": {
+            "value": 0.56,
+            "mod": [
+              {
+                "src": "lfo.gu",
+                "amount": 0.34
+              }
+            ]
+          },
+          "material": {
+            "value": 0.52,
+            "mod": [
+              {
+                "src": "lfo.mt",
+                "amount": 0.38
+              }
+            ]
+          },
+          "damp": 0.08
+        }
+      }
+    ],
+    "amp": "25ms 0 1 650ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.72,
+      "damp": 0.28,
+      "distance": 0.52,
+      "width": 0.85,
+      "mix": 0.45
+    }
+  ]
+}

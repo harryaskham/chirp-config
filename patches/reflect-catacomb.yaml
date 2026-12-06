@@ -1,0 +1,45 @@
+{
+  "about": "Renaissance Cornetto placed deep inside a reverberant stone Catacomb (type: reflect)",
+  "synth": {
+    "lfo": {
+      "pr": {
+        "rate": 0.22,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "consort",
+        "consort": {
+          "kind": "cornett",
+          "body": 0.78,
+          "air": 0.34,
+          "spread": 0.55,
+          "pressure": {
+            "value": 0.72,
+            "mod": [
+              {
+                "src": "lfo.pr",
+                "amount": 0.16
+              }
+            ]
+          },
+          "ornament": 0.36
+        }
+      }
+    ],
+    "amp": "22ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "catacomb",
+      "size": 0.78,
+      "damp": 0.34,
+      "distance": 0.66,
+      "width": 0.9,
+      "predelay_ms": 10.0,
+      "mix": 0.64
+    }
+  ]
+}

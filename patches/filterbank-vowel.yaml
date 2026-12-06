@@ -1,0 +1,43 @@
+{
+  "about": "Choral resonant formant-clustered 12-band Vowel Filter Bank pad (type: filterbank)",
+  "synth": {
+    "lfo": {
+      "cf": {
+        "rate": 0.21,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": {
+            "value": 0.74,
+            "mod": [
+              {
+                "src": "lfo.cf",
+                "amount": 0.2
+              }
+            ]
+          },
+          "res": 0.2,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "36ms 0 1 380ms"
+  },
+  "fx": [
+    {
+      "type": "filterbank",
+      "kind": "vowel",
+      "tilt": 0.16,
+      "odd_even": -0.35,
+      "resonance": 0.78,
+      "spread": 0.82,
+      "drive": 0.25,
+      "mix": 0.92
+    }
+  ]
+}

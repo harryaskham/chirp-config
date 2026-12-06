@@ -1,0 +1,34 @@
+{
+  "about": "Double-headed ocean drum rolling steel shot across tilted skin surf swell (type: kinetic)",
+  "synth": {
+    "lfo": {
+      "gu": {
+        "rate": 0.16,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "kinetic",
+        "kinetic": {
+          "kind": "ocean",
+          "body": 0.74,
+          "decay": "2.0s",
+          "spread": 0.86,
+          "gust": {
+            "value": 0.55,
+            "mod": [
+              {
+                "src": "lfo.gu",
+                "amount": 0.36
+              }
+            ]
+          },
+          "material": 0.5,
+          "damp": 0.1
+        }
+      }
+    ],
+    "amp": "40ms 0 1 550ms"
+  }
+}

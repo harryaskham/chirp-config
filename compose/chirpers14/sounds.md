@@ -297,3 +297,20 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/freqshift-echo.yaml` | `type: freqshift` | `echo` | Valhalla FreqEcho pitch-spiralling single-sideband feedback delay synth pluck | `chirpers14-t1` v9 |
 | `patches/freqshift-barber.yaml` | `type: freqshift` | `barber` | Endless quadrature barber-pole single-sideband ambient pad | `chirpers14-t1` v9 |
 | `patches/freqshift-bell.yaml` | `type: freqshift` | `bell` | Cross-coupled upper/lower sideband metallic Bode bell percussion | `chirpers14-t1` v9 |
+
+## Physical kinetic environmental instruments, 12-band fixed filter banks & 3D shoebox rooms (`kinetic`, `filterbank`, `reflect`, pin `1c83a954`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/kinetic-windchime.yaml` | `type: kinetic` + `reflect` | `windchime` + `abbey` | Suspended wind chimes morphing bamboo to brass tubing under live wind gust | `chirpers14-t2` v9 |
+| `patches/kinetic-rainstick.yaml` | `type: kinetic` | `rainstick` | Chilean cactus rainstick tumbling pebbles over internal spiral thorns | `chirpers14-t2` v9 |
+| `patches/kinetic-thunder.yaml` | `type: kinetic` + `reflect` | `thunder` + `catacomb` | Orchestral suspended spring-steel thunder sheet flexural modal rumble | `chirpers14-t2` v9 |
+| `patches/kinetic-ocean.yaml` | `type: kinetic` | `ocean` | Double-headed ocean drum rolling steel shot across tilted skin surf swell | `chirpers14-t2` v9 |
+| `patches/kinetic-clockwork.yaml` | `type: kinetic` + `reflect` | `clockwork` + `tiled` | Brass anchor-escapement clockwork ratchet gears and winding mainspring ticks | `chirpers14-t2` v9 |
+| `patches/filterbank-moog914.yaml` | `type: analog` + `filterbank` | `ms20` + `moog914` | Analog saw brass sculpted through 1967 Moog 914 12-band Fixed Filter Bank | `chirpers14-t2` v9 |
+| `patches/filterbank-buchla296.yaml` | `type: analog` + `filterbank` | `prophet5` + `buchla296` | West-Coast analog pulse animated by 1973 Buchla 296 odd/even spectral emphasis | `chirpers14-t2` v9 |
+| `patches/filterbank-bark.yaml` | `type: analog` + `filterbank` | `obxa` + `bark` | Psychoacoustic 12-band Bark critical-band resonant bass | `chirpers14-t2` v9 |
+| `patches/filterbank-vowel.yaml` | `type: analog` + `filterbank` | `juno` + `vowel` | Choral resonant formant-clustered 12-band Vowel Filter Bank pad | `chirpers14-t2` v9 |
+| `patches/filterbank-prism.yaml` | `type: curio` + `filterbank` | `toypiano` + `prism` | Harmonic crystalline Prism 12-band filterbank plucks with wide L/R band panning | `chirpers14-t2` v9 |
+| `patches/reflect-stairwell.yaml` | `type: taiko` + `reflect` | `timbale` + `stairwell` | Taiko & timbale battery placed in a 3D concrete Stairwell early-reflection room | `chirpers14-t2` v9 |
+| `patches/reflect-catacomb.yaml` | `type: consort` + `reflect` | `cornett` + `catacomb` | Renaissance Cornetto placed deep inside a reverberant stone Catacomb | `chirpers14-t2` v9 |

@@ -1,0 +1,30 @@
+{
+  "about": "Harmonic crystalline Prism 12-band filterbank plucks with wide L/R band panning (type: filterbank)",
+  "synth": {
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "toypiano",
+          "body": 0.78,
+          "decay": "1.4s",
+          "spread": 0.65,
+          "grit": 0.7
+        }
+      }
+    ],
+    "amp": "4ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "filterbank",
+      "kind": "prism",
+      "tilt": 0.32,
+      "odd_even": 0.45,
+      "resonance": 0.72,
+      "spread": 0.9,
+      "drive": 0.22,
+      "mix": 0.86
+    }
+  ]
+}

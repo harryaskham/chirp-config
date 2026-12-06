@@ -1,0 +1,34 @@
+{
+  "about": "Chilean cactus rainstick tumbling pebbles over internal spiral thorns (type: kinetic)",
+  "synth": {
+    "lfo": {
+      "gu": {
+        "rate": 0.19,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "kinetic",
+        "kinetic": {
+          "kind": "rainstick",
+          "body": 0.78,
+          "decay": "1.6s",
+          "spread": 0.84,
+          "gust": {
+            "value": 0.58,
+            "mod": [
+              {
+                "src": "lfo.gu",
+                "amount": 0.32
+              }
+            ]
+          },
+          "material": 0.48,
+          "damp": 0.12
+        }
+      }
+    ],
+    "amp": "20ms 0 1 420ms"
+  }
+}

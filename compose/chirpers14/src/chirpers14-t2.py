@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t2 v8 'Drums, Consort & Curios' on live z79 pin."""
+"""Generate chirpers14-t2 v9 'Filters, Weather & Rooms' on live z80 pin."""
 import json
 from pathlib import Path
 
@@ -55,12 +55,12 @@ M1A_34 = [
     ("C5", 1, 0.84), ("A4", 0.5, 0.76), ("G4", 0.5, 0.72), ("F4", 1, 0.70),
 ]  # 6b
 
-# Total song = 324 beats across 5 contrasting movements:
-# S1: 0..56 (56b @ 74 bpm 4/4)  Renaissance Consort (Viol, Cornett, Serpent) + Gran Cassa Roll
-# S2: 56..116 (60b @ 114 bpm 4/4) Taiko Festival & Afro-Cuban Battery (O-Daiko, Timbale, Bendir, Tom) + Crumhorn & Regal
-# S3: 116..176 (60b @ 126 bpm 3/4) Curio Toybox Waltz (Toypiano, Omnichord Strum, Stylophone, Flexatone, Kazoo)
-# S4: 176..232 (56b @ 90 bpm 4/4) Resonator & Freqshift Showcase (Erhu inline + Toypiano->Resonator + Bendir->Freqshift)
-# S5: 232..324 (92b @ 116 -> 74 bpm 4/4) Full z79 Summit Trade-offs & Viol/Serpent/Omnichord Coda
+# Total = 324 beats across 5 contrasting movements showcasing all 6 z80 engines:
+# S1 (0..56b @ 74 bpm 4/4): Kinetic Weather & Abbey/Catacomb Stone Rooms (Windchime, Ocean, Thunder, Cornett-Catacomb, Vowel Bank)
+# S2 (56..116b @ 116 bpm 4/4): Fixed Filter Bank Modular Funk (Moog 914, Buchla 296, Bark Bass, Clockwork & Stairwell Reflect)
+# S3 (116..176b @ 126 bpm 3/4): Prepared Piano, Prism Bank & Rainstick 3/4 Scherzo (inline prepared bolt/tack + filterbank-prism + rainstick)
+# S4 (176..232b @ 90 bpm 4/4): Pulsar Formants & Swarm Cathedral (inline pulsar vocal/brass + swarm supersaw + thunder + ocean)
+# S5 (232..324b @ 116 -> 74 bpm 4/4): Full z80 Summit Trade-offs & Windchime/Vowel/Catacomb Coda
 
 tracks = []
 
@@ -75,227 +75,212 @@ def add_track(name, patch, gain, pan, events):
     })
 
 
-# 1. Consort Viol da Gamba (S1 lead + S4 warm counter + S5 coda; trimmed -11dB as probe ran hot)
-viol_ev = (
-    [("D3", 4, 0.70), ("F3", 2, 0.72), ("G3", 2, 0.76)]
-    + [("A3", 4, 0.78), ("G3", 2, 0.72), ("F3", 2, 0.70)]
-    + [("D3", 3, 0.74), ("E3", 1, 0.68), ("F3", 2, 0.74), ("A3", 2, 0.78)]
-    + [("C4", 3, 0.80), ("A3", 1, 0.74), ("G3", 2, 0.72), ("F3", 2, 0.68)]
-    + [("D3", 4, 0.72), ("A3", 4, 0.76), ("G3", 4, 0.72), ("F3", 4, 0.68), ("D3", 8, 0.64)]  # 56b
+# 1. Kinetic Windchime (S1 + S3 accents + S5 coda)
+wc_ev = (
+    [("D4", 8, 0.74), ("A4", 8, 0.76), ("F4", 8, 0.72), ("C5", 8, 0.76),
+     ("G4", 8, 0.74), ("D4", 8, 0.70), ("A4", 8, 0.68)]  # 56b
+    + rest(60)
+    + rep([("D5", 6, 0.66), ("r", 6)], 5)  # 60b -> 176b
+    + rest(124)
+    + [("D4", 8, 0.72), ("A4", 8, 0.68), ("D4", 8, 0.60)]
+)
+add_track("kinetic_windchime", "kinetic-windchime", "-8dB", -0.32, wc_ev)
+
+# 2. Kinetic Ocean Surf (S1 + S4 swell + S5 coda)
+oc_ev = (
+    [("D3", 16, 0.72), ("A2", 16, 0.74), ("G2", 16, 0.70), ("D3", 8, 0.66)]  # 56b
     + rest(120)
-    + [("D3", 8, 0.66), ("A3", 8, 0.68), ("G3", 8, 0.66), ("F3", 8, 0.64),
-       ("D3", 8, 0.66), ("C3", 8, 0.64), ("D3", 8, 0.66)]  # 56b -> 232b
+    + [("D3", 16, 0.72), ("C3", 16, 0.70), ("Bb2", 16, 0.72), ("D3", 8, 0.66)]  # 56b -> 232b
     + rest(68)
-    + [("D3", 4, 0.70), ("F3", 2, 0.72), ("G3", 2, 0.74), ("A3", 4, 0.76), ("G3", 2, 0.70), ("F3", 2, 0.66), ("D3", 8, 0.58)]
+    + [("D3", 24, 0.62)]
 )
-add_track("consort_viol", "consort-viol", "-11dB", -0.26, viol_ev)
+add_track("kinetic_ocean", "kinetic-ocean", "-8dB", 0.30, oc_ev)
 
-# 2. Consort Cornett (S1 answer + S5 solo #1)
-cor_ev = (
-    rest(16) + M1A_4 + M1A_VAR + rest(8) + M1A_4 + rest(8)  # 56b
+# 3. Kinetic Thunder Sheet (S1 distant rumble + S4 dramatic roll + S5 peak; trimmed -12dB as probe ran hot)
+th_ev = (
+    [("r", 8), ("D2", 8, 0.62), ("r", 16), ("A1", 8, 0.66), ("r", 16)]  # 56b
+    + rest(120)
+    + [("D2", 8, 0.64), ("r", 16), ("G1", 8, 0.66), ("r", 24)]  # 56b -> 232b
+    + rest(48) + [("D2", 16, 0.68)] + rest(28)
+)
+add_track("kinetic_thunder", "kinetic-thunder", "-12dB", 0.0, th_ev)
+
+# 4. Kinetic Rainstick (S2 shaker layer + S3 3/4 texture + S5)
+rs_ev = (
+    rest(56)
+    + rep([("A3", 2, 0.68), ("r", 2)], 15)  # 60b -> 116b
+    + rep([("D4", 3, 0.72), ("r", 3)], 10)  # 60b -> 176b
+    + rest(56)
+    + rep([("A3", 2, 0.70), ("r", 2)], 16)
+    + rest(28)
+)
+add_track("kinetic_rainstick", "kinetic-rainstick", "-7dB", 0.42, rs_ev)
+
+# 5. Kinetic Clockwork Escapement (S2 mechanical pulse + S3 + S5)
+cw_ev = (
+    rest(56)
+    + rep([("D4", 1, 0.74), ("A3", 1, 0.68), ("F4", 1, 0.72), ("A3", 1, 0.66)], 15)  # 60b -> 116b
+    + rep([("D4", 1, 0.68), ("A3", 1, 0.62), ("F4", 1, 0.66)], 20)  # 60b -> 176b
+    + rest(56)
+    + rep([("D4", 1, 0.74), ("A3", 1, 0.68), ("F4", 1, 0.72), ("A3", 1, 0.66)], 16)
+    + rest(28)
+)
+add_track("kinetic_clockwork", "kinetic-clockwork", "-6dB", -0.38, cw_ev)
+
+# 6. Reflect Catacomb Cornett (S1 stone cathedral lead + S5 coda)
+cat_ev = (
+    rest(8) + M1A_4 + M1A_VAR + rest(8) + M1A_4 + rest(16)  # 56b
     + rest(176)
-    + M1A_4 + rest(48) + M1A_VAR + rest(28)
+    + M1A_4 + rest(60)
+    + [("D4", 4, 0.72), ("F4", 2, 0.70), ("G4", 2, 0.72), ("A4", 4, 0.74), ("F4", 4, 0.66), ("D4", 8, 0.58)]
 )
-add_track("consort_cornett", "consort-cornett", "-10dB", 0.24, cor_ev)
+add_track("reflect_catacomb", "reflect-catacomb", "-9dB", 0.14, cat_ev)
 
-# 3. Consort Serpent Bass (S1 + S5 bass; trimmed -11dB as probe ran -8.0 dB)
-ser_ev = (
-    rep([("D2", 4, 0.70), ("C2", 4, 0.68), ("Bb1", 4, 0.70), ("A1", 4, 0.68)], 3)
-    + [("D2", 8, 0.66)]  # 56b
-    + rest(176)
-    + rep([("D2", 2, 0.72), ("A1", 2, 0.68), ("G1", 2, 0.70), ("A1", 2, 0.68)], 8)
-    + [("D2", 4, 0.66), ("C2", 4, 0.64), ("Bb1", 4, 0.64), ("A1", 4, 0.62), ("D2", 12, 0.56)]
+# 7. Reflect Stairwell Timbale (S2 reverberant stone percussion + S5 summit)
+stw_ev = (
+    rest(56)
+    + rep([("G3", 1, 0.78), ("r", 0.5), ("A3", 0.5, 0.72), ("G3", 1, 0.76), ("r", 1)], 15)  # 60b -> 116b
+    + rest(116)
+    + rep([("G3", 1, 0.78), ("r", 0.5), ("A3", 0.5, 0.72), ("G3", 1, 0.76), ("r", 1)], 16)
+    + rest(28)
 )
-add_track("consort_serpent", "consort-serpent", "-11dB", 0.0, ser_ev)
+add_track("reflect_stairwell", "reflect-stairwell", "-8dB", 0.36, stw_ev)
 
-# 4. Consort Crumhorn (S2 festival lead + S5 solo #2)
-cru_ev = (
+# 8. Filterbank Moog 914 Brass (S2 lead + S5 solo #1)
+m914_ev = (
     rest(56)
     + M1A_4 + M1A_VAR + rest(8) + M1A_4 + M1A_VAR + rest(20)  # 60b -> 116b
     + rest(116)
     + rest(8) + M1A_4 + rest(76)
 )
-add_track("consort_crumhorn", "consort-crumhorn", "-9dB", -0.20, cru_ev)
+add_track("fb_moog914", "filterbank-moog914", "-10dB", -0.22, m914_ev)
 
-# 5. Consort Bible Regal (S2 rhythmic organ stabs + S5 comp)
-reg_ev = (
+# 9. Filterbank Buchla 296 Odd/Even Pulse (S2 funky counter + S5 solo #2)
+b296_ev = (
     rest(56)
-    + rep([("D3", 1, 0.76), ("r", 1), ("A3", 1, 0.74), ("r", 1), ("G3", 1, 0.72), ("r", 1), ("F3", 1, 0.70), ("r", 1)], 7)
-    + [("D3", 2, 0.74), ("A3", 2, 0.72)]  # 60b -> 116b
+    + rep([("D3", 1, 0.74), ("r", 0.5), ("F3", 0.5, 0.72), ("A3", 1, 0.76), ("G3", 1, 0.70)], 15)  # 60b -> 116b
     + rest(116)
-    + rep([("D3", 1, 0.74), ("r", 1), ("A3", 1, 0.72), ("r", 1)], 16)
-    + rest(28)
+    + rest(16) + M1A_VAR + rest(68)
 )
-add_track("consort_regal", "consort-regal", "-8dB", 0.30, reg_ev)
+add_track("fb_buchla296", "filterbank-buchla296", "-10dB", 0.24, b296_ev)
 
-# 6. Japanese O-Daiko (S2 thunderous center/rim groove + S5 summit)
-oda_ev = (
+# 10. Filterbank Bark Bass (S2 + S3 + S5 foundation)
+bark_ev = (
     rest(56)
-    + rep([("D2", 1.5, 0.86), ("D2", 0.5, 0.66), ("D2", 1, 0.80), ("D2", 1, 0.74)], 15)  # 60b -> 116b
-    + rest(116)
-    + rep([("D2", 1.5, 0.86), ("D2", 0.5, 0.68), ("D2", 1, 0.82), ("D2", 1, 0.74)], 16)
-    + rest(28)
-)
-add_track("taiko_odaiko", "taiko-odaiko", "-5dB", 0.0, oda_ev)
-
-# 7. Symphonic Gran Cassa Roll (S1 swells + S4 ominous roll + S5 climax)
-gc_ev = (
-    [("G1", 8, 0.56), ("r", 8), ("G1", 8, 0.62), ("r", 8), ("G1", 8, 0.68), ("r", 16)]  # 56b
-    + rest(120)
-    + [("G1", 8, 0.62), ("r", 8), ("G1", 8, 0.66), ("r", 8), ("G1", 8, 0.64), ("r", 16)]  # 56b -> 232b
-    + rest(48) + [("G1", 16, 0.70)] + rest(28)
-)
-add_track("taiko_grancassa", "taiko-grancassa", "-9dB", 0.0, gc_ev)
-
-# 8. Studio Maple Tom (S2 fills + S5 trade-off pulse)
-tom_ev = (
-    rest(56)
-    + rep([("r", 3), ("A2", 0.5, 0.74), ("F2", 0.5, 0.76), ("r", 3), ("G2", 0.5, 0.72), ("D2", 0.5, 0.78)], 7)
-    + [("A2", 1, 0.76), ("G2", 1, 0.74), ("F2", 1, 0.72), ("D2", 1, 0.80)]  # 60b -> 116b
-    + rest(116)
-    + rep([("r", 2), ("A2", 0.5, 0.74), ("F2", 0.5, 0.74), ("D2", 1, 0.78)], 16)
-    + rest(28)
-)
-add_track("taiko_tom", "taiko-tom", "-7dB", -0.34, tom_ev)
-
-# 9. Sufi Bendir Frame Drum (S2 + S3 3/4 + S5)
-ben_ev = (
-    rest(56)
-    + rep([("G2", 1, 0.76), ("G2", 0.5, 0.64), ("G2", 0.5, 0.70), ("G2", 1, 0.74), ("G2", 1, 0.66)], 15)  # 60b -> 116b
-    + rep([("G2", 1, 0.72), ("G2", 0.5, 0.58), ("G2", 0.5, 0.62), ("G2", 1, 0.68)], 20)  # 60b -> 176b
+    + rep([("D2", 2, 0.78), ("A1", 1, 0.72), ("C2", 1, 0.74), ("D2", 2, 0.78), ("G1", 2, 0.74)], 7)
+    + [("D2", 2, 0.76), ("A1", 2, 0.72)]  # 60b -> 116b
+    + rep([("D2", 3, 0.72), ("C2", 3, 0.70), ("Bb1", 3, 0.72), ("A1", 3, 0.70)], 5)  # 60b -> 176b
     + rest(56)
-    + rep([("G2", 1, 0.76), ("G2", 0.5, 0.64), ("G2", 0.5, 0.70), ("G2", 1, 0.74), ("G2", 1, 0.68)], 16)
-    + rest(28)
+    + rep([("D2", 2, 0.78), ("A1", 2, 0.74), ("G1", 2, 0.76), ("A1", 2, 0.74)], 8)
+    + [("D2", 8, 0.68), ("C2", 8, 0.64), ("D2", 12, 0.56)]
 )
-add_track("taiko_bendir", "taiko-bendir", "-7dB", 0.34, ben_ev)
+add_track("fb_bark_bass", "filterbank-bark", "-9dB", 0.0, bark_ev)
 
-# 10. Afro-Cuban Timbale (S2 cascara + S5 accents)
-tim_ev = (
-    rest(56)
-    + rep([("G3", 0.5, 0.72), ("A3", 0.5, 0.68), ("r", 0.5), ("G3", 0.5, 0.76), ("A3", 0.5, 0.72), ("r", 0.5), ("G3", 1, 0.78)], 15)  # 60b -> 116b
-    + rest(116)
-    + rep([("G3", 0.5, 0.74), ("A3", 0.5, 0.70), ("G3", 1, 0.78)], 32)
-    + rest(28)
+# 11. Filterbank Vowel Pad (S1 cathedral bed + S4 halo + S5 coda)
+vow_ev = (
+    [("D3", 16, 0.68), ("C3", 16, 0.66), ("Bb2", 16, 0.68), ("A2", 8, 0.64)]  # 56b
+    + rest(120)
+    + [("D3", 16, 0.66), ("A2", 16, 0.68), ("G2", 16, 0.66), ("D3", 8, 0.64)]  # 56b -> 232b
+    + rest(64)
+    + [("D3", 12, 0.64), ("A2", 8, 0.60), ("D3", 8, 0.54)]
 )
-add_track("taiko_timbale", "taiko-timbale", "-6dB", 0.42, tim_ev)
+add_track("fb_vowel_pad", "filterbank-vowel", "-11dB", -0.18, vow_ev)
 
-# 11. Schoenhut Toy Piano (S3 3/4 musicbox-style waltz + S5 solo #3)
-tp_ev = (
+# 12. Filterbank Prism Pluck (S3 sparkling 3/4 + S5 solo #3)
+pri_ev = (
     rest(116)
     + rep(M1A_34, 4)
-    + rep([("D5", 0.5, 0.74), ("A4", 0.5, 0.70), ("F4", 0.5, 0.70), ("A4", 0.5, 0.72), ("C5", 1, 0.76),
-           ("G4", 0.5, 0.70), ("E4", 0.5, 0.68), ("A4", 1, 0.74), ("F4", 1, 0.70)], 4)
-    + M1A_34 + M1A_34  # 60b -> 176b
+    + rest(24) + M1A_34 + M1A_34  # 60b -> 176b
     + rest(56)
-    + rest(16) + M1A_4 + rest(68)
+    + rest(24) + M1A_4 + rest(60)
 )
-add_track("curio_toypiano", "curio-toypiano", "-5dB", -0.32, tp_ev)
+add_track("fb_prism", "filterbank-prism", "-8dB", 0.30, pri_ev)
 
-# 12. Suzuki Omnichord Strumplate (S3 lush 3/4 harp chords + S5 coda shimmer)
-om_ev = (
-    rest(116)
-    + rep([("D3", 6, 0.72), ("C3", 6, 0.70), ("Bb2", 6, 0.72), ("A2", 6, 0.70)], 2)
-    + [("D3", 6, 0.72), ("G2", 6, 0.70)]  # 60b -> 176b
-    + rest(56)
-    + [("D3", 8, 0.72), ("C3", 8, 0.70), ("Bb2", 8, 0.72), ("A2", 8, 0.70),
-       ("D3", 8, 0.74), ("G2", 8, 0.72), ("A2", 8, 0.72), ("D3", 12, 0.70),
-       ("C3", 8, 0.64), ("Bb2", 8, 0.60), ("D3", 8, 0.54)]
-)
-add_track("curio_omnichord", "curio-omnichord", "-9dB", 0.28, om_ev)
-
-# 13. Dubreq Stylophone (S3 cheeky pocket-synth counter + S5 solo #4)
-st_ev = (
-    rest(116)
-    + rest(18)
-    + rep([("A4", 1, 0.72), ("G4", 1, 0.70), ("F4", 1, 0.72), ("E4", 1, 0.68), ("F4", 1, 0.70), ("D4", 1, 0.72)], 5)
-    + rest(12)  # 60b -> 176b
-    + rest(56)
-    + rest(24) + M1A_VAR + rest(60)
-)
-add_track("curio_stylophone", "curio-stylophone", "-11dB", 0.38, st_ev)
-
-# 14. Bending Flexatone (S3 spooky accents + S4 atmospheric bend)
-flx_ev = (
-    rest(116)
-    + rest(12)
-    + rep([("A4", 3, 0.66), ("r", 9)], 4)  # 60b -> 176b
-    + rest(16) + [("D4", 4, 0.64), ("r", 12), ("A4", 4, 0.66), ("r", 20)]  # 56b -> 232b
-    + rest(92)
-)
-add_track("curio_flexatone", "curio-flexatone", "-12dB", -0.44, flx_ev)
-
-# 15. Mouth-Wah Kazoo (S3 playful break + S5 solo #5)
-kaz_ev = (
-    rest(116)
-    + rest(36) + M1A_34 + M1A_34 + rest(12)  # 60b -> 176b
-    + rest(56)
-    + rest(32) + M1A_4 + rest(52)
-)
-add_track("curio_kazoo", "curio-kazoo", "-12dB", -0.14, kaz_ev)
-
-# 16. Inline z79 Fiddle: Erhu singing solo in S4 (with live bow & microtonal slide)
-erhu_patch = {
+# 13. Inline z80 Prepared Piano (bolt Cage percussion piano in S3 3/4 + S5)
+prep_patch = {
     "synth": {
-        "lfo": {
-            "bw": {"rate": 0.24, "wave": "sine"},
-            "sl": {"rate": 0.36, "wave": "sine"},
-        },
         "layers": [{
-            "type": "fiddle",
-            "fiddle": {
-                "kind": "erhu",
-                "bow": {"value": 0.74, "mod": [{"src": "lfo.bw", "amount": 0.20}]},
-                "slide": {"value": 0.0, "mod": [{"src": "lfo.sl", "amount": 0.65}]},
-                "symp": 0.45,
-                "vibrato": 0.55,
-                "rosin": 0.38,
-                "body": 0.80,
-                "drone": 0.0,
+            "type": "prepared",
+            "prepared": {"kind": "bolt", "prep": 0.78, "rattle": 0.62, "damp": 0.12, "mech": 0.55, "body": 0.78, "decay": 2.2},
+        }],
+        "amp": "2ms 0 1 320ms",
+    },
+    "fx": [{"type": "reflect", "kind": "abbey", "size": 0.66, "damp": 0.30, "distance": 0.52, "width": 0.80, "mix": 0.45}],
+}
+prep_ev = (
+    rest(116)
+    + rep([("D3", 1, 0.76), ("A3", 1, 0.72), ("F4", 1, 0.74), ("C4", 1, 0.70), ("G3", 1, 0.72), ("A3", 1, 0.74)], 10)  # 60b -> 176b
+    + rest(56)
+    + rest(32) + M1A_VAR + rest(52)
+)
+add_track("z80_prepared_bolt", prep_patch, "-8dB", -0.26, prep_ev)
+
+# 14. Inline z80 Pulsar Formant Synth (live duty sweep vocal lead in S4 + S5 solo #4)
+pul_patch = {
+    "synth": {
+        "lfo": {"du": {"rate": 0.28, "wave": "sine"}},
+        "layers": [{
+            "type": "pulsar",
+            "pulsar": {
+                "kind": "vocal",
+                "duty": {"value": 0.45, "mod": [{"src": "lfo.du", "amount": 0.36}]},
+                "mask": 0.25,
+                "morph": 0.42,
+                "window": 0.60,
+                "jitter": 0.15,
+                "drive": 0.28,
             },
         }],
-        "amp": "32ms 0 1 260ms",
+        "amp": "18ms 0 1 260ms",
     },
-    "fx": [{"type": "freqshift", "kind": "dual", "shift": 4.5, "feedback": 0.0, "mix": 0.35}],
+    "fx": [{"type": "reflect", "kind": "tiled", "size": 0.64, "damp": 0.24, "distance": 0.50, "width": 0.82, "mix": 0.46}],
 }
-erhu_ev = (
+pul_ev = (
     rest(176)
     + M1A_4 + M1A_VAR + rest(8) + M1A_4 + M1A_VAR + rest(16)  # 56b -> 232b
     + rest(40) + M1A_4 + rest(44)
 )
-add_track("z79_erhu_dual", erhu_patch, "-9dB", 0.16, erhu_ev)
+add_track("z80_pulsar_vocal", pul_patch, "-8dB", 0.20, pul_ev)
 
-# 17. Inline z79 Resonator & Freqshift showcase: Bendir percussion spun into pitched marimba chord cloud in S4
-res_patch = {
+# 15. Inline z80 Swarm JP-8000 (lush animated supersaw cloud in S4 + S5 climax)
+sw_patch = {
     "synth": {
+        "lfo": {"dt": {"rate": 0.22, "wave": "sine"}},
         "layers": [{
-            "type": "taiko",
-            "taiko": {"kind": "bendir", "shell": 0.74, "tension": 0.66, "decay": "0.6s", "spread": 0.65, "rim": 0.40},
+            "type": "swarm",
+            "swarm": {
+                "kind": "jp8000",
+                "detune": {"value": 0.55, "mod": [{"src": "lfo.dt", "amount": 0.25}]},
+                "cutoff": 0.68,
+                "mix": 0.80,
+                "res": 0.30,
+                "sub": 0.28,
+                "drive": 0.25,
+                "drift": 0.42,
+            },
         }],
-        "amp": "2ms 0 1 220ms",
+        "amp": "45ms 0 1 420ms",
     },
-    "fx": [
-        {"type": "resonator", "kind": "marimba", "freq": 146.83, "tune": 0.0, "decay": 0.72, "bright": 0.62, "spread": 0.82, "mix": 0.78},
-        {"type": "freqshift", "kind": "echo", "shift": 36.0, "feedback": 0.32, "delay_ms": 220.0, "spread": 0.75, "mix": 0.32},
-    ],
 }
-res_ev = (
+sw_ev = (
     rest(176)
-    + rep([("D2", 1, 0.76), ("r", 1), ("A2", 0.5, 0.70), ("r", 1.5), ("G2", 1, 0.72), ("r", 3)], 7)  # 56b -> 232b
-    + rest(92)
+    + [("D3", 8, 0.72), ("C3", 8, 0.70), ("Bb2", 8, 0.72), ("A2", 8, 0.70),
+       ("D3", 8, 0.74), ("G2", 8, 0.72), ("A2", 8, 0.70)]  # 56b -> 232b
+    + rest(48) + [("D3", 16, 0.74)] + rest(28)
 )
-add_track("z79_bendir_resonator", res_patch, "-8dB", -0.22, res_ev)
+add_track("z80_swarm_supersaw", sw_patch, "-12dB", 0.0, sw_ev)
 
 song = {
     "about": (
-        "Demo Tape track 2 v8 'Drums, Consort & Curios' on live z79 pin: showcases all five taiko "
-        "concert/world drums (taiko, grancassa, tom, bendir, timbale), all five Renaissance/Baroque "
-        "consort instruments (viol, crumhorn, cornett, regal, serpent), all five curio instruments "
-        "(toypiano, omnichord, stylophone, flexatone, kazoo), plus z79 fiddle (erhu), resonator "
-        "(marimba chord bank), and freqshift (dual & echo)."
+        "Demo Tape track 2 v9 'Filters, Weather & Rooms' on live z80 pin: showcases all five "
+        "kinetic physical environmental instruments (windchime, rainstick, thunder, ocean, clockwork), "
+        "all five 12-band filterbank topologies (moog914, buchla296, bark, vowel, prism), 3D shoebox "
+        "reflect early reflections (abbey, stairwell, tiled, catacomb), plus z80 prepared piano (bolt), "
+        "pulsar synthesis (vocal), and swarm (supersaw)."
     ),
     "tempo": [
         {"at": 0, "bpm": 74, "meter": "4/4"},
-        {"at": 56, "bpm": 114, "meter": "4/4"},
+        {"at": 56, "bpm": 116, "meter": "4/4"},
         {"at": 116, "bpm": 126, "meter": "3/4"},
         {"at": 176, "bpm": 90, "meter": "4/4"},
         {"at": 232, "bpm": 116, "meter": "4/4"},
@@ -304,7 +289,7 @@ song = {
     "tail": "2.4s",
     "master": {
         "fx": [
-            {"type": "aura", "kind": "pultec", "amount": 0.32, "freq": 80, "mix": 0.40},
+            {"type": "aura", "kind": "pultec", "amount": 0.30, "freq": 80, "mix": 0.38},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },

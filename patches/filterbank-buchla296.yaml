@@ -1,0 +1,44 @@
+{
+  "about": "West-Coast analog pulse animated by 1973 Buchla 296 alternating odd/even spectral emphasis (type: filterbank)",
+  "synth": {
+    "lfo": {
+      "cf": {
+        "rate": 0.34,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": {
+            "value": 0.78,
+            "mod": [
+              {
+                "src": "lfo.cf",
+                "amount": 0.18
+              }
+            ]
+          },
+          "res": 0.25,
+          "drift": 0.3,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "12ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "filterbank",
+      "kind": "buchla296",
+      "tilt": 0.18,
+      "odd_even": 0.72,
+      "resonance": 0.74,
+      "spread": 0.84,
+      "drive": 0.28,
+      "mix": 0.95
+    }
+  ]
+}

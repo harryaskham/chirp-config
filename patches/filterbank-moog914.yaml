@@ -1,0 +1,44 @@
+{
+  "about": "Analog saw brass sculpted through 1967 Moog 914 12-band Fixed Filter Bank (type: filterbank)",
+  "synth": {
+    "lfo": {
+      "cf": {
+        "rate": 0.24,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "ms20",
+          "cutoff": {
+            "value": 0.72,
+            "mod": [
+              {
+                "src": "lfo.cf",
+                "amount": 0.22
+              }
+            ]
+          },
+          "res": 0.22,
+          "drift": 0.35,
+          "spread": 0.65
+        }
+      }
+    ],
+    "amp": "18ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "filterbank",
+      "kind": "moog914",
+      "tilt": 0.28,
+      "odd_even": 0.18,
+      "resonance": 0.68,
+      "spread": 0.78,
+      "drive": 0.32,
+      "mix": 0.92
+    }
+  ]
+}
