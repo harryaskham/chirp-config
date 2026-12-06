@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "lute": {
+     "body": 0.76,
+     "bright": 0.76,
+     "courses": 0.55,
+     "kind": "shamisen",
+     "pluck": 0.88,
+     "spread": 0.68
+    },
+    "type": "lute"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Polysynths, Lutes & Hand Drums v5 (track lute_shamisen): every extends and override resolved, so it stands by itself."
+}

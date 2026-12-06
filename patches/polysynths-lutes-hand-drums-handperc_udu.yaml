@@ -1,0 +1,39 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "480ms"
+  },
+  "layers": [
+   {
+    "handperc": {
+     "artic": 0.22,
+     "decay": "0.82s",
+     "hand": {
+      "mod": [
+       {
+        "amount": 0.42,
+        "src": "lfo.u"
+       }
+      ],
+      "value": 0.45
+     },
+     "kind": "udu",
+     "shell": 0.86,
+     "skin": 0.58,
+     "spread": 0.72
+    },
+    "type": "handperc"
+   }
+  ],
+  "lfo": {
+   "u": {
+    "rate": "0.35hz"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Polysynths, Lutes & Hand Drums v5 (track handperc_udu): every extends and override resolved, so it stands by itself."
+}

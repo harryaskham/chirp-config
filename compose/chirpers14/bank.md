@@ -5,32 +5,32 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-bayan` | Bellows & Air v3 (track bayan) |  |
-| `bellows-air-buchla_folder` | Bellows & Air v4 (track buchla_folder) |  |
-| `bellows-air-guzheng` | Bellows & Air v5 (track guzheng) |  |
-| `bellows-air-harmonium` | Bellows & Air v3 (track harmonium) |  |
-| `bellows-air-hihat` | Bellows & Air v4 (track hihat) |  |
-| `bellows-air-horn` | Bellows & Air v3 (track horn) |  |
-| `bellows-air-organ` | Bellows & Air v3 (track organ) |  |
-| `bellows-air-pedalsteel` | Bellows & Air v5 (track pedalsteel) |  |
-| `bellows-air-space_rhodes` | Bellows & Air v5 (track space_rhodes) |  |
-| `bellows-air-talking` | Bellows & Air v3 (track talking) |  |
-| `bellows-air-tamtam` | Bellows & Air v4 (track tamtam) |  |
-| `bellows-air-theremin` | Bellows & Air v3 (track theremin) |  |
-| `bellows-air-timpani` | Bellows & Air v3 (track timpani) |  |
-| `bellows-air-trombone` | Bellows & Air v3 (track trombone) |  |
-| `bellows-air-tubby_trumpet` | Bellows & Air v5 (track tubby_trumpet) |  |
-| `bows-vectors-shimmer-shimmer_eno_piano` | Bows, Vectors & Shimmer v4 (track shimmer_eno_piano) |  |
-| `bows-vectors-shimmer-shimmer_prism_bell` | Bows, Vectors & Shimmer v4 (track shimmer_prism_bell) |  |
-| `bows-vectors-shimmer-strings_chamber` | Bows, Vectors & Shimmer v4 (track strings_chamber) |  |
-| `bows-vectors-shimmer-strings_pizzicato` | Bows, Vectors & Shimmer v4 (track strings_pizzicato) |  |
-| `bows-vectors-shimmer-strings_solina` | Bows, Vectors & Shimmer v4 (track strings_solina) |  |
-| `bows-vectors-shimmer-strings_symphony` | Bows, Vectors & Shimmer v4 (track strings_symphony) |  |
-| `bows-vectors-shimmer-strings_tremolo` | Bows, Vectors & Shimmer v4 (track strings_tremolo) |  |
-| `bows-vectors-shimmer-tabla_bayan` | Bows, Vectors & Shimmer v4 (track tabla_bayan) |  |
-| `bows-vectors-shimmer-tabla_dayan` | Bows, Vectors & Shimmer v4 (track tabla_dayan) |  |
-| `bows-vectors-shimmer-vector_crystal` | Bows, Vectors & Shimmer v4 (track vector_crystal) |  |
-| `bows-vectors-shimmer-vector_fairlight_sub` | Bows, Vectors & Shimmer v4 (track vector_fairlight_sub) |  |
-| `bows-vectors-shimmer-vector_ppg` | Bows, Vectors & Shimmer v4 (track vector_ppg) |  |
-| `bows-vectors-shimmer-vector_prophet` | Bows, Vectors & Shimmer v4 (track vector_prophet) |  |
-| `bows-vectors-shimmer-vector_wavestation_fifth` | Bows, Vectors & Shimmer v4 (track vector_wavestation_fifth) |  |
+| `bellows-air-acid_tb303` | Bellows & Air v6 (track acid_tb303) |  |
+| `bellows-air-analog_cs80` | Bellows & Air v6 (track analog_cs80) |  |
+| `bellows-air-clay_udu` | Bellows & Air v6 (track clay_udu) |  |
+| `bellows-air-dx_lately` | Bellows & Air v6 (track dx_lately) |  |
+| `bellows-air-dx_tines` | Bellows & Air v6 (track dx_tines) |  |
+| `bellows-air-granular_cloud` | Bellows & Air v6 (track granular_cloud) |  |
+| `bellows-air-irish_bodhran` | Bellows & Air v6 (track irish_bodhran) |  |
+| `bellows-air-jazz_brush` | Bellows & Air v6 (track jazz_brush) |  |
+| `bellows-air-ludwig_snare` | Bellows & Air v6 (track ludwig_snare) |  |
+| `bellows-air-lute_oud` | Bellows & Air v6 (track lute_oud) |  |
+| `bellows-air-plasma_chladni` | Bellows & Air v6 (track plasma_chladni) |  |
+| `bellows-air-plasma_tesla` | Bellows & Air v6 (track plasma_tesla) |  |
+| `bellows-air-vessel_quena` | Bellows & Air v6 (track vessel_quena) |  |
+| `polysynths-lutes-hand-drums-analog_cs80` | Polysynths, Lutes & Hand Drums v5 (track analog_cs80) |  |
+| `polysynths-lutes-hand-drums-analog_juno_pad` | Polysynths, Lutes & Hand Drums v5 (track analog_juno_pad) |  |
+| `polysynths-lutes-hand-drums-analog_ms20_bass` | Polysynths, Lutes & Hand Drums v5 (track analog_ms20_bass) |  |
+| `polysynths-lutes-hand-drums-analog_obxa_brass` | Polysynths, Lutes & Hand Drums v5 (track analog_obxa_brass) |  |
+| `polysynths-lutes-hand-drums-analog_prophet5` | Polysynths, Lutes & Hand Drums v5 (track analog_prophet5) |  |
+| `polysynths-lutes-hand-drums-granular_reverse_juno` | Polysynths, Lutes & Hand Drums v5 (track granular_reverse_juno) |  |
+| `polysynths-lutes-hand-drums-granular_theorbo` | Polysynths, Lutes & Hand Drums v5 (track granular_theorbo) |  |
+| `polysynths-lutes-hand-drums-handperc_cajon` | Polysynths, Lutes & Hand Drums v5 (track handperc_cajon) |  |
+| `polysynths-lutes-hand-drums-handperc_conga` | Polysynths, Lutes & Hand Drums v5 (track handperc_conga) |  |
+| `polysynths-lutes-hand-drums-handperc_darbuka` | Polysynths, Lutes & Hand Drums v5 (track handperc_darbuka) |  |
+| `polysynths-lutes-hand-drums-handperc_djembe` | Polysynths, Lutes & Hand Drums v5 (track handperc_djembe) |  |
+| `polysynths-lutes-hand-drums-handperc_udu` | Polysynths, Lutes & Hand Drums v5 (track handperc_udu) |  |
+| `polysynths-lutes-hand-drums-lute_balalaika` | Polysynths, Lutes & Hand Drums v5 (track lute_balalaika) |  |
+| `polysynths-lutes-hand-drums-lute_oud` | Polysynths, Lutes & Hand Drums v5 (track lute_oud) |  |
+| `polysynths-lutes-hand-drums-lute_pipa` | Polysynths, Lutes & Hand Drums v5 (track lute_pipa) |  |
+| `polysynths-lutes-hand-drums-lute_shamisen` | Polysynths, Lutes & Hand Drums v5 (track lute_shamisen) |  |

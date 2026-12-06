@@ -1,0 +1,36 @@
+{
+ "fx": [
+  {
+   "density": 0.7,
+   "feedback": 0.32,
+   "kind": "reverse",
+   "mix": 0.56,
+   "size": 0.65,
+   "spread": 0.85,
+   "type": "granular"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "r": "600ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.7,
+     "drift": 0.4,
+     "drive": 0.28,
+     "kind": "juno",
+     "mod_amt": 0.45,
+     "spread": 0.82
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Polysynths, Lutes & Hand Drums v5 (track granular_reverse_juno): every extends and override resolved, so it stands by itself."
+}
