@@ -1,0 +1,24 @@
+{
+  "about": "Accutronics Type 4 triple-spring combo amplifier reverb tank on crisp chords.",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "level": 0.82
+      }
+    ],
+    "amp": "5ms 0 0.86 280ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "accutronics",
+      "dwell": 0.56,
+      "drip": 0.6,
+      "tone": 0.68,
+      "decay": 2.1,
+      "shake": 0.0,
+      "mix": 0.44
+    }
+  ]
+}

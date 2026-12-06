@@ -1,0 +1,30 @@
+{
+  "about": "1974 Roland RE-201 Space Echo dual-spring tank with tight metallic dub mid-bark.",
+  "synth": {
+    "layers": [
+      {
+        "type": "snare",
+        "snare": {
+          "kind": "snare",
+          "wires": 0.62,
+          "rim": 0.85,
+          "shell": 0.72,
+          "damp": 0.25
+        }
+      }
+    ],
+    "amp": "1ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "spaceecho",
+      "dwell": 0.66,
+      "drip": 0.72,
+      "tone": 0.64,
+      "decay": 1.9,
+      "shake": 0.12,
+      "mix": 0.56
+    }
+  ]
+}

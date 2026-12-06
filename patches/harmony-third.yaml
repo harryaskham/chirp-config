@@ -1,0 +1,38 @@
+{
+  "about": "Eventide H3000 twin-lead minor triad harmonizer (+3 st L / +7 st R).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.58
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "detune": "-4c",
+        "level": 0.28
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2800Hz",
+        "q": 1.2
+      }
+    ],
+    "amp": "12ms 0 0.84 240ms"
+  },
+  "fx": [
+    {
+      "type": "harmony",
+      "kind": "third",
+      "shift": 0.0,
+      "feedback": 0.12,
+      "tone": 0.78,
+      "delay_ms": 26.0,
+      "spread": 0.88,
+      "mix": 0.56
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "about": "1988 Eventide H3000 #231 MicroPitchShift (+9c @ 11ms L / -9c @ 19ms R) wide studio voice.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.56
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.36
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3600Hz",
+        "q": 0.9
+      }
+    ],
+    "amp": "18ms 0 0.88 340ms"
+  },
+  "fx": [
+    {
+      "type": "harmony",
+      "kind": "micropitch",
+      "shift": 0.0,
+      "feedback": 0.0,
+      "tone": 0.84,
+      "delay_ms": 14.0,
+      "spread": 0.96,
+      "mix": 0.55
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "about": "Eventide H3000 stereo power-fifth (+7 st L) and octave (+12 st R) lead harmonizer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.62
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "detune": "5c",
+        "level": 0.35
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3200Hz",
+        "q": 1.1
+      }
+    ],
+    "amp": "14ms 0 0.85 260ms"
+  },
+  "fx": [
+    {
+      "type": "harmony",
+      "kind": "fifth",
+      "shift": 0.0,
+      "feedback": 0.14,
+      "tone": 0.8,
+      "delay_ms": 22.0,
+      "spread": 0.9,
+      "mix": 0.58
+    }
+  ]
+}

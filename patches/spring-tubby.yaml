@@ -1,0 +1,37 @@
+{
+  "about": "King Tubby Fisher Spacexpander dub spring tank with resonant clang and long wash.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.62
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.28
+      }
+    ],
+    "filters": [
+      {
+        "kind": "bp",
+        "cutoff": "1100Hz",
+        "q": 1.6
+      }
+    ],
+    "amp": "3ms 0 0.85 160ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "tubby",
+      "dwell": 0.74,
+      "drip": 0.84,
+      "tone": 0.62,
+      "decay": 3.4,
+      "shake": 0.22,
+      "mix": 0.62
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "1961 Fender 6G15 outboard 6K6 tube surf reverb tank with deep helical drip chirp.",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "level": 0.84
+      }
+    ],
+    "amp": "2ms 0 0.88 320ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "fender6g15",
+      "dwell": 0.68,
+      "drip": 0.86,
+      "tone": 0.72,
+      "decay": 2.6,
+      "shake": 0.0,
+      "mix": 0.54
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "about": "Vermona Retroverb exposed physical spring tank with mechanical shake-crash rattle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "snare",
+        "snare": {
+          "kind": "tom",
+          "shell": 0.86,
+          "rim": 0.55,
+          "damp": 0.18
+        }
+      }
+    ],
+    "amp": "1ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "vermona",
+      "dwell": 0.78,
+      "drip": 0.8,
+      "tone": 0.66,
+      "decay": 2.9,
+      "shake": 0.74,
+      "mix": 0.68
+    }
+  ]
+}

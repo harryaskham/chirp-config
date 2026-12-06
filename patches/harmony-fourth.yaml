@@ -1,0 +1,24 @@
+{
+  "about": "Eventide H3000 suspended quartal shimmer (-5 st L / +5 st R) electric piano cloud.",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "level": 0.82
+      }
+    ],
+    "amp": "8ms 0 0.90 420ms"
+  },
+  "fx": [
+    {
+      "type": "harmony",
+      "kind": "fourth",
+      "shift": 0.0,
+      "feedback": 0.18,
+      "tone": 0.76,
+      "delay_ms": 34.0,
+      "spread": 0.92,
+      "mix": 0.54
+    }
+  ]
+}

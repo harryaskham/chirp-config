@@ -379,3 +379,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/specdelay-prism.yaml` | `type: specdelay` | `prism` | Alternating L/R golden-ratio stereo ping-pong spectral delay across 12 bands | `chirpers14-t1` v11 |
 | `patches/specdelay-smear.yaml` | `type: specdelay` | `smear` | Tight logarithmic 12-band spectral mist dissolving plucks into shimmering blur | `chirpers14-t1` v11 |
 | `patches/specdelay-bounce.yaml` | `type: specdelay` | `bounce` | Symmetric V-curve mid-first spectral delay blooming outward to bass and treble | `chirpers14-t1` v11 |
+
+## Eventide H3000 dual-voice harmonizer & helical-waveguide spring tanks (`harmony`, `spring`, pin `848b7cb4`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/harmony-fifth.yaml` | `type: harmony` | `fifth` | Eventide H3000 stereo power-fifth (+7 st L) and octave (+12 st R) lead harmonizer | `chirpers14-t1` v12 |
+| `patches/harmony-third.yaml` | `type: harmony` | `third` | Eventide H3000 twin-lead minor triad harmonizer (+3 st L / +7 st R) | `chirpers14-t1` v12 |
+| `patches/harmony-fourth.yaml` | `type: harmony` | `fourth` | Eventide H3000 suspended quartal shimmer (-5 st L / +5 st R) electric piano cloud | `chirpers14-t1` v12 |
+| `patches/harmony-micropitch.yaml` | `type: harmony` | `micropitch` | 1988 Eventide H3000 #231 MicroPitchShift (+9c @ 11ms L / -9c @ 19ms R) wide stereo voice | `chirpers14-t1` v12 |
+| `patches/harmony-crystal.yaml` | `type: harmony` | `crystal` | Regenerative Eventide H3000 Crystals ascending harmonic pitch-climbing shimmer tower | `chirpers14-t1` v12 |
+| `patches/spring-fender6g15.yaml` | `type: spring` | `fender6g15` | 1961 Fender 6G15 outboard 6K6 tube surf reverb tank with deep helical drip chirp | `chirpers14-t1` v12 |
+| `patches/spring-accutronics.yaml` | `type: spring` | `accutronics` | Accutronics Type 4 triple-spring combo amplifier reverb tank on crisp electric piano | `chirpers14-t1` v12 |
+| `patches/spring-spaceecho.yaml` | `type: spring` | `spaceecho` | 1974 Roland RE-201 Space Echo dual-spring tank with tight metallic dub mid-bark | `chirpers14-t1` v12 |
+| `patches/spring-tubby.yaml` | `type: spring` | `tubby` | King Tubby Fisher Spacexpander dub spring tank with resonant clang and long wash | `chirpers14-t1` v12 |
+| `patches/spring-vermona.yaml` | `type: spring` | `vermona` | Vermona Retroverb exposed physical spring tank with mechanical shake-crash rattle | `chirpers14-t1` v12 |

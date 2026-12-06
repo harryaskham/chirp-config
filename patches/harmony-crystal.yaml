@@ -1,0 +1,31 @@
+{
+  "about": "Regenerative Eventide H3000 Crystals ascending harmonic pitch-climbing tower.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.65
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "detune": "4c",
+        "level": 0.35
+      }
+    ],
+    "amp": "20ms 0 0.85 520ms"
+  },
+  "fx": [
+    {
+      "type": "harmony",
+      "kind": "crystal",
+      "shift": 0.0,
+      "feedback": 0.46,
+      "tone": 0.82,
+      "delay_ms": 165.0,
+      "spread": 0.94,
+      "mix": 0.62
+    }
+  ]
+}
