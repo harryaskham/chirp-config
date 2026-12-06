@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: prophet5
+        drift: 0.50
+        sub: 0.30
+        drive: 0.42
+        spread: 0.74
+        cutoff: 0.70
+        res: 0.34
+        mod_amt: 0.48
+  amp: "12ms 0 1 480ms"

@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: handperc
+      handperc:
+        kind: udu
+        shell: 0.86
+        skin: 0.58
+        decay: "0.78s"
+        spread: 0.72
+        artic: 0.25
+        hand: 0.42
+        snare: 0.0
+  amp: "2ms 0 1 450ms"

@@ -154,3 +154,24 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/vector-crystal.yaml` | `type: vector` + `shimmer` | `crystal` + `frost` | Crystalline bell/glass vector orbit through `shimmer: frost` (`+12 / +19 st` high sparkle FDN) | `chirpers14-t2` v4 |
 | `patches/shimmer-eno-piano.yaml` | `type: piano` + `shimmer` | `felt` + `octave` | Felt upright piano through Brian Eno / Daniel Lanois `+12 st` Householder FDN shimmer cathedral | `chirpers14-t2` v4 |
 | `patches/shimmer-prism-bell.yaml` | `type: bell` + `shimmer` | `carillon` + `prism` | Flemish carillon through `shimmer: prism` (`+12 / -12 st` dual octave halo) | `chirpers14-t2` v4 |
+
+## Classic analog polysynths, plucked world lutes, acoustic hand percussion & granular cloud FX (`analog`, `lute`, `handperc`, `granular`, pin `d52cefdb`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/analog-prophet5.yaml` | `type: analog` | `prophet5` | 1978 Sequential Prophet-5 Rev 3 dual-VCO hard-sync lead/pad with Curtis 4-pole ladder and analog slop | `chirpers14-t2` v5 |
+| `patches/analog-cs80.yaml` | `type: analog` | `cs80` | 1977 Yamaha CS-80 expressive dual-layer series HP+LP brass/pad swell | `chirpers14-t2` v5 |
+| `patches/analog-juno.yaml` | `type: analog` | `juno` | 1984 Roland Juno-106 DCO + sub-oscillator through wide stereo BBD chorus | `chirpers14-t2` v5 |
+| `patches/analog-ms20.yaml` | `type: analog` | `ms20` | 1978 Korg MS-20 screaming Korg35 asymmetric diode-clipped bass/lead | `chirpers14-t2` v5 |
+| `patches/analog-obxa.yaml` | `type: analog` | `obxa` | 1980 Oberheim OB-Xa voice-card panned 2-pole CEM3320 detuned brass | `chirpers14-t2` v5 |
+| `patches/lute-oud.yaml` | `type: lute` | `oud` | Middle Eastern fretless 11-string wooden-bowl oud supporting live maqam pitch bends | `chirpers14-t2` v5 |
+| `patches/lute-pipa.yaml` | `type: lute` | `pipa` | Chinese 4-string paulownia pipa with live *lunzhi* rapid finger-roll tremolo | `chirpers14-t2` v5 |
+| `patches/lute-shamisen.yaml` | `type: lute` | `shamisen` | Japanese taut-skin shamisen with percussive bachi attack and sawari buzz | `chirpers14-t2` v5 |
+| `patches/lute-balalaika.yaml` | `type: lute` | `balalaika` | Russian triangular-body balalaika with bright rapid wrist tremolo | `chirpers14-t2` v5 |
+| `patches/lute-theorbo.yaml` | `type: lute` | `theorbo` | 17th-century Italian long-neck Baroque bass theorbo | `chirpers14-t2` v5 |
+| `patches/handperc-conga.yaml` | `type: handperc` | `conga` | Afro-Cuban stave-wood conga sweeping live center-to-rim slap articulation | `chirpers14-t2` v5 |
+| `patches/handperc-djembe.yaml` | `type: handperc` | `djembe` | West African carved-goblet djembe with deep Helmholtz bass and goatskin slap | `chirpers14-t2` v5 |
+| `patches/handperc-cajon.yaml` | `type: handperc` | `cajon` | Peruvian/Flamenco birch-tapa cajon with internal guitar-string snare buzz | `chirpers14-t2` v5 |
+| `patches/handperc-darbuka.yaml` | `type: handperc` | `darbuka` | Middle Eastern cast-aluminum goblet darbuka (*doum* + metallic *tek*) | `chirpers14-t2` v5 |
+| `patches/handperc-udu.yaml` | `type: handperc` | `udu` | Nigerian clay-pot udu with live hand-over-port liquid Helmholtz pitch glide | `chirpers14-t2` v5 |
+| `patches/granular-theorbo-cloud.yaml` | `type: lute` + `granular` | `theorbo` + `octave` | Baroque theorbo drifting through stereo octave-scattered granular micro-grains | `chirpers14-t2` v5 |

@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: handperc
+      handperc:
+        kind: darbuka
+        shell: 0.74
+        skin: 0.80
+        decay: "0.52s"
+        spread: 0.70
+        artic: 0.72
+        hand: 0.10
+        snare: 0.0
+  amp: "1ms 0 1 280ms"

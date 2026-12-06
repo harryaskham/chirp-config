@@ -1,0 +1,23 @@
+synth:
+  layers:
+    - type: lute
+      lute:
+        kind: theorbo
+        body: 0.82
+        pluck: 0.54
+        courses: 0.78
+        spread: 0.74
+        bend: 0.0
+        tremolo: 0.0
+        bright: 0.50
+  amp: "3ms 0 1 750ms"
+fx:
+  - type: granular
+    kind: octave
+    size: 0.65
+    spread: 0.84
+    feedback: 0.34
+    density: 0.72
+    pitch: 0.0
+    freeze: 0.0
+    mix: 0.52

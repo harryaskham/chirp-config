@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: lute
+      lute:
+        kind: oud
+        body: 0.78
+        pluck: 0.66
+        courses: 0.80
+        spread: 0.72
+        bend: 0.0
+        tremolo: 0.0
+        bright: 0.58
+  amp: "2ms 0 1 520ms"

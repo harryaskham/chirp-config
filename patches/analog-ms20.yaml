@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: ms20
+        drift: 0.45
+        sub: 0.40
+        drive: 0.68
+        spread: 0.64
+        cutoff: 0.66
+        res: 0.62
+        mod_amt: 0.45
+  amp: "4ms 0 1 280ms"

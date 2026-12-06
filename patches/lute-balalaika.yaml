@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: lute
+      lute:
+        kind: balalaika
+        body: 0.72
+        pluck: 0.72
+        courses: 0.78
+        spread: 0.72
+        bend: 0.0
+        tremolo: 0.68
+        bright: 0.74
+  amp: "2ms 0 1 380ms"

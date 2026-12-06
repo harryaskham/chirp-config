@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: lute
+      lute:
+        kind: pipa
+        body: 0.72
+        pluck: 0.76
+        courses: 0.68
+        spread: 0.72
+        bend: 0.0
+        tremolo: 0.55
+        bright: 0.70
+  amp: "2ms 0 1 420ms"

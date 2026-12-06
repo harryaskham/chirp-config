@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: handperc
+      handperc:
+        kind: djembe
+        shell: 0.80
+        skin: 0.72
+        decay: "0.65s"
+        spread: 0.70
+        artic: 0.28
+        hand: 0.12
+        snare: 0.0
+  amp: "1ms 0 1 350ms"

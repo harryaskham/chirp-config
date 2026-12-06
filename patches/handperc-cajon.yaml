@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: handperc
+      handperc:
+        kind: cajon
+        shell: 0.78
+        skin: 0.72
+        decay: "0.50s"
+        spread: 0.70
+        artic: 0.68
+        hand: 0.10
+        snare: 0.75
+  amp: "1ms 0 1 300ms"

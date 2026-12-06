@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: cs80
+        drift: 0.55
+        sub: 0.25
+        drive: 0.32
+        spread: 0.82
+        cutoff: 0.68
+        res: 0.28
+        mod_amt: 0.42
+  amp: "85ms 0 1 650ms"

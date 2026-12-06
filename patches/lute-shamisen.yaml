@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: lute
+      lute:
+        kind: shamisen
+        body: 0.76
+        pluck: 0.88
+        courses: 0.55
+        spread: 0.68
+        bend: 0.0
+        tremolo: 0.0
+        bright: 0.76
+  amp: "1ms 0 1 320ms"

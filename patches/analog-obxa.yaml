@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: obxa
+        drift: 0.52
+        sub: 0.32
+        drive: 0.38
+        spread: 0.84
+        cutoff: 0.72
+        res: 0.30
+        mod_amt: 0.55
+  amp: "35ms 0 1 520ms"

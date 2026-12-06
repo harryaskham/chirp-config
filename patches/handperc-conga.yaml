@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: handperc
+      handperc:
+        kind: conga
+        shell: 0.78
+        skin: 0.68
+        decay: "0.70s"
+        spread: 0.68
+        artic: 0.38
+        hand: 0.14
+        snare: 0.0
+  amp: "1ms 0 1 380ms"

@@ -1,0 +1,13 @@
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: juno
+        drift: 0.35
+        sub: 0.48
+        drive: 0.28
+        spread: 0.86
+        cutoff: 0.72
+        res: 0.26
+        mod_amt: 0.45
+  amp: "25ms 0 1 520ms"
