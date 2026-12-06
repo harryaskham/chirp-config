@@ -1,0 +1,14 @@
+# Mouth-Resonated Wooden Musical Bow (Umrhubhe / Mouthbow) (type: jawharp)
+synth:
+  layers:
+    - type: jawharp
+      jawharp:
+        kind: mouthbow
+        vowel: 0.58
+        breath: 0.24
+        buzz: 0.54
+        flutter: 0.0
+        damp: 0.18
+  amp: "3ms 0 1 520ms"
+fx:
+  - "reverb kind=room decay=1.2s mix=0.18 predelay=10ms"

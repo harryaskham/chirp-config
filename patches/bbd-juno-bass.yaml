@@ -1,0 +1,15 @@
+# Analog Bass Widened through 1982 Roland Juno-60 / CE-1 Anti-Phase BBD Chorus (type: bbd)
+synth:
+  layers:
+    - type: acid
+      acid:
+        kind: sh101
+        cutoff: 0.44
+        res: 0.46
+        env_mod: 0.52
+        decay: 0.45
+        accent: 0.68
+        drive: 0.36
+  amp: "3ms 0 1 280ms"
+fx:
+  - "bbd kind=juno rate=0.62 depth=0.74 feedback=0.08 manual=0.48 warmth=0.58 mix=0.52"

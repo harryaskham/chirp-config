@@ -1,0 +1,14 @@
+# Vietnamese Hmong Hammered-Brass Split-Reed Lip Harp (Dan Moi) (type: jawharp)
+synth:
+  layers:
+    - type: jawharp
+      jawharp:
+        kind: danmoi
+        vowel: 0.72
+        breath: 0.34
+        buzz: 0.68
+        flutter: 0.0
+        damp: 0.18
+  amp: "3ms 0 1 550ms"
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.22 predelay=12ms"

@@ -1,0 +1,16 @@
+# Maple Acoustic Kick Rounded with Low-End All-Pass Sub Phase Rotation (type: disperse)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: kick
+        wires: 0.0
+        swirl: 0.0
+        damp: 0.24
+        rim: 0.12
+        shell: 0.82
+        beater: 0.54
+        decay: 0.95
+  amp: "1ms 0 1 550ms"
+fx:
+  - "disperse kind=sub freq=92 pinch=0.78 amount=0.85 spread=0.20 mix=0.82"

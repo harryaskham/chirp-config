@@ -1,0 +1,17 @@
+# Plucked Steel-String Guitar Burst into 3D Holographic Stereo Phase Prism (type: disperse)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: steel
+        pick_pos: 0.32
+        palm: 0.05
+        pickup: 0.50
+        bend: 0.50
+        fret: 0.52
+        body: 0.76
+        decay: 1.3
+  amp: "2ms 0 1 900ms"
+fx:
+  - "disperse kind=prism freq=680 pinch=0.78 amount=0.95 spread=0.88 mix=0.88"
+  - "reverb kind=hall decay=2.2s mix=0.18 predelay=12ms"

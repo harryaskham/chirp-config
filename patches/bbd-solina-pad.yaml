@@ -1,0 +1,17 @@
+# Warm Saw Ensemble through 1974 ARP Solina 3-Phase Triple-BBD Chorus (type: bbd)
+synth:
+  layers:
+    - type: analog
+      analog:
+        kind: juno
+        drift: 0.42
+        sub: 0.28
+        drive: 0.26
+        spread: 0.50
+        cutoff: 0.62
+        res: 0.22
+        mod_amt: 0.35
+  amp: "90ms 0 1 1.5s"
+fx:
+  - "bbd kind=solina rate=0.58 depth=0.84 feedback=0.14 manual=0.50 warmth=0.62 mix=0.88"
+  - "reverb kind=hall decay=2.6s mix=0.22 predelay=14ms"

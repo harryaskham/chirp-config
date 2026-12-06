@@ -1,0 +1,17 @@
+# Electric Guitar through 1966 Abbey Road Through-Zero Negative Tape Flanger (type: bbd)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: electric
+        pick_pos: 0.34
+        palm: 0.08
+        pickup: 0.68
+        bend: 0.50
+        fret: 0.48
+        body: 0.72
+        decay: 1.4
+  amp: "4ms 0 1 1.1s"
+fx:
+  - "bbd kind=tzero rate=0.35 depth=0.88 feedback=-0.72 manual=0.48 warmth=0.52 mix=0.86"
+  - "reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"

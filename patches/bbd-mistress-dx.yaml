@@ -1,0 +1,15 @@
+# DX7 FM Tines Jet-Flanged through 1976 Electric Mistress Bipolar BBD Flanger (type: bbd)
+synth:
+  layers:
+    - type: dx
+      dx:
+        kind: epiano
+        index: 0.68
+        feedback: 0.44
+        detune: 0.42
+        decay: 0.62
+        grit: 0.16
+  amp: "4ms 0 1 1.0s"
+fx:
+  - "bbd kind=mistress rate=0.42 depth=0.82 feedback=0.76 manual=0.44 warmth=0.50 mix=0.76"
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=10ms"

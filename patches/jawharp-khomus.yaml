@@ -1,0 +1,14 @@
+# Yakut Shamans' Deep Iron Bass Khomus with Flutter-Tongue Modulation (type: jawharp)
+synth:
+  layers:
+    - type: jawharp
+      jawharp:
+        kind: khomus
+        vowel: 0.36
+        breath: 0.52
+        buzz: 0.78
+        flutter: 8.5
+        damp: 0.10
+  amp: "4ms 0 1 850ms"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.20 predelay=12ms"

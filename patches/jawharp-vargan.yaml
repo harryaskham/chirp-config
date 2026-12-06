@@ -1,0 +1,14 @@
+# Siberian Forged-Steel Jaw Harp (Vargan) with Vocal-Tract Overtone Comb (type: jawharp)
+synth:
+  layers:
+    - type: jawharp
+      jawharp:
+        kind: vargan
+        vowel: 0.45
+        breath: 0.42
+        buzz: 0.74
+        flutter: 0.0
+        damp: 0.14
+  amp: "3ms 0 1 600ms"
+fx:
+  - "reverb kind=room decay=1.1s mix=0.18 predelay=8ms"

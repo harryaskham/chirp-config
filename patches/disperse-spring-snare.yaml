@@ -1,0 +1,17 @@
+# Supraphonic Snare Dispersed via Helical-Coil Downward Spring Chirp (type: disperse)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: snare
+        wires: 0.76
+        swirl: 0.0
+        damp: 0.16
+        rim: 0.32
+        shell: 0.72
+        beater: 0.60
+        decay: 0.95
+  amp: "1ms 0 1 650ms"
+fx:
+  - "disperse kind=spring freq=380 pinch=0.82 amount=0.88 spread=0.58 mix=0.78"
+  - "reverb kind=room decay=0.9s mix=0.14 predelay=6ms"

@@ -1,0 +1,16 @@
+# TB-303 Acid Bass Dispersed into Liquid Laser-Zap Transients (type: disperse)
+synth:
+  layers:
+    - type: acid
+      acid:
+        kind: tb303
+        cutoff: 0.38
+        res: 0.78
+        env_mod: 0.76
+        decay: 0.46
+        accent: 0.86
+        drive: 0.48
+  amp: "2ms 0 1 180ms"
+fx:
+  - "disperse kind=laser freq=420 pinch=0.84 amount=0.92 spread=0.55 mix=0.90"
+  - "reverb kind=room decay=0.9s mix=0.10 predelay=6ms"

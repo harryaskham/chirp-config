@@ -1,0 +1,16 @@
+# Fender Rhodes Suitcase Widened via 1979 Roland Dimension-D SDD-320 (type: bbd)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: rhodes
+        bark: 0.48
+        bell: 0.56
+        trem: 0.16
+        trem_rate: 4.4
+        hammer: 0.50
+        decay: 1.25
+  amp: "4ms 0 1 1.2s"
+fx:
+  - "bbd kind=dimension rate=0.48 depth=0.78 feedback=0.0 manual=0.50 warmth=0.56 mix=0.82"
+  - "reverb kind=hall decay=2.2s mix=0.18 predelay=12ms"

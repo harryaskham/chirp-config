@@ -221,3 +221,22 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/mandolin-charango.yaml` | `type: mandolin` + `aura` | `charango` + `dolbya` | Andean 10-string re-entrant *charango* lifted with Dolby-A Band-4 air expansion | `chirpers14-t2` v6 |
 | `patches/mandolin-ukulele.yaml` | `type: mandolin` | `ukulele` | Hawaiian Koa-wood 4-string nylon ukulele | `chirpers14-t2` v6 |
 | `patches/mandolin-tres.yaml` | `type: mandolin` | `tres` | Cuban 3-course steel *Tres* driving Son Montuno *guajeos* | `chirpers14-t2` v6 |
+
+## Mouth-cavity lamellophones, through-zero BBD ensembles & 48-stage wave dispersion (`jawharp`, `bbd`, `disperse`, pin `495976da`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/jawharp-vargan.yaml` | `type: jawharp` | `vargan` | Siberian forged-steel jaw harp with high-Q vocal-tract overtone comb | `chirpers14-t1` v7 |
+| `patches/jawharp-khomus.yaml` | `type: jawharp` | `khomus` | Yakut shamans' deep iron bass khomus with 8.5 Hz flutter-tongue modulation | `chirpers14-t1` v7 |
+| `patches/jawharp-danmoi.yaml` | `type: jawharp` | `danmoi` | Vietnamese Hmong hammered-brass split-reed lip harp | `chirpers14-t1` v7 |
+| `patches/jawharp-berimbau.yaml` | `type: jawharp` | `berimbau` | Brazilian Capoeira steel-wire & calabash-gourd bow with coin *chiado* buzz | `chirpers14-t1` v7 |
+| `patches/jawharp-mouthbow.yaml` | `type: jawharp` | `mouthbow` | Mouth-resonated wooden musical bow (*umrhubhe*) | `chirpers14-t1` v7 |
+| `patches/bbd-tzero-guitar.yaml` | `type: guitar` + `bbd` | `electric` + `tzero` | Electric guitar through 1966 Abbey Road through-zero negative tape flanger | `chirpers14-t1` v7 |
+| `patches/bbd-solina-pad.yaml` | `type: analog` + `bbd` | `juno` + `solina` | Warm saw ensemble through 1974 ARP Solina 3-phase triple-BBD chorus | `chirpers14-t1` v7 |
+| `patches/bbd-mistress-dx.yaml` | `type: dx` + `bbd` | `epiano` + `mistress` | DX7 FM tines jet-flanged through 1976 Electric Mistress bipolar BBD flanger | `chirpers14-t1` v7 |
+| `patches/bbd-dimension-rhodes.yaml` | `type: epiano` + `bbd` | `rhodes` + `dimension` | Fender Rhodes Suitcase widened via 1979 Roland Dimension-D SDD-320 | `chirpers14-t1` v7 |
+| `patches/bbd-juno-bass.yaml` | `type: acid` + `bbd` | `sh101` + `juno` | Analog bass widened through 1982 Roland Juno-60 / CE-1 anti-phase BBD chorus | `chirpers14-t1` v7 |
+| `patches/disperse-laser-acid.yaml` | `type: acid` + `disperse` | `tb303` + `laser` | TB-303 acid bass dispersed into liquid sci-fi laser-zap transients | `chirpers14-t1` v7 |
+| `patches/disperse-spring-snare.yaml` | `type: snare` + `disperse` | `snare` + `spring` | Supraphonic snare chirping through helical-coil downward spring dispersion | `chirpers14-t1` v7 |
+| `patches/disperse-prism-pluck.yaml` | `type: guitar` + `disperse` | `steel` + `prism` | Steel-string guitar burst into holographic 3D stereo phase prism | `chirpers14-t1` v7 |
+| `patches/disperse-sub-kick.yaml` | `type: snare` + `disperse` | `kick` + `sub` | Maple acoustic kick rounded with low-end all-pass sub phase rotation | `chirpers14-t1` v7 |
