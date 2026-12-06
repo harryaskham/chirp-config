@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: piano
+      piano:
+        kind: felt
+        hardness: 0.38
+        detune: 0.42
+        mech: 0.78
+        spread: 0.68
+        lid: 0.62
+        pedal: 0.85
+  amp: "1ms 0 1 1300ms"

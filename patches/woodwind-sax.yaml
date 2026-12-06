@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: woodwind
+      woodwind:
+        kind: sax
+        reed: 0.62
+        keyclick: 0.42
+        spread: 0.52
+        breath: 0.78
+        growl: 0.14
+        vibrato: 0.36
+  amp: "24ms 0 1 200ms"

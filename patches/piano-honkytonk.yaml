@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: piano
+      piano:
+        kind: honkytonk
+        hardness: 0.82
+        detune: 0.78
+        mech: 0.56
+        spread: 0.64
+        lid: 0.86
+        pedal: 0.25
+  amp: "1ms 0 1 650ms"

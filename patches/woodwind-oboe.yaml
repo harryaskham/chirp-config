@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: woodwind
+      woodwind:
+        kind: oboe
+        reed: 0.60
+        keyclick: 0.36
+        spread: 0.48
+        breath: 0.80
+        growl: 0.0
+        vibrato: 0.36
+  amp: "24ms 0 1 180ms"

@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: choir
+      choir:
+        kind: tuvan
+        ensemble: 0.42
+        ring: 0.88
+        spread: 0.74
+        vowel: 0.35
+        breath: 0.14
+        vibrato: 0.14
+  amp: "110ms 0 1 500ms"

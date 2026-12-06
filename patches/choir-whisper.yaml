@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: choir
+      choir:
+        kind: whisper
+        ensemble: 0.72
+        ring: 0.62
+        spread: 0.84
+        vowel: 0.66
+        breath: 0.88
+        vibrato: 0.32
+  amp: "180ms 0 1 800ms"

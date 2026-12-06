@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: piano
+      piano:
+        kind: grand
+        hardness: 0.58
+        detune: 0.36
+        mech: 0.42
+        spread: 0.72
+        lid: 0.82
+        pedal: 0.72
+  amp: "1ms 0 1 1100ms"

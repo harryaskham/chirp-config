@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: choir
+      choir:
+        kind: bulgarian
+        ensemble: 0.44
+        ring: 0.86
+        spread: 0.76
+        vowel: 0.64
+        breath: 0.10
+        vibrato: 0.12
+  amp: "65ms 0 1 320ms"

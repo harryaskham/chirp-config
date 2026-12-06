@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: piano
+      piano:
+        kind: prepared
+        hardness: 0.68
+        detune: 0.52
+        mech: 0.62
+        spread: 0.74
+        lid: 0.88
+        pedal: 0.45
+  amp: "1ms 0 1 700ms"

@@ -110,3 +110,16 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/buchla-folder.yaml` | `type: buchla` | `folder` | 5-stage asymmetric diode-bridge Buchla 259 Timbre Wavefolder | `chirpers14-t1` v4 |
 | `patches/buchla-easel.yaml` | `type: buchla` | `easel` | 1973 Buchla Music Easel complex dual-oscillator lead with symmetry warp | `chirpers14-t1` v4 |
 | `patches/buchla-serge.yaml` | `type: buchla` + `diffuser` | `serge` + `palme` | 1974 Serge Modular Wave Multiplier + glassy resonant ping through Diffuseur Palme | `chirpers14-t1` v4 |
+| `patches/piano-grand.yaml` | `type: piano` | `grand` | Steinway D-274 concert grand piano with velocity-coupled felt hammer hardness & open damper pedal bloom | `chirpers14-t2` v3 |
+| `patches/piano-felt.yaml` | `type: piano` | `felt` | Intimate Nils Frahm / Olafur Arnalds cloth-damped felt upright piano with mechanical felt thud & damper noise | `chirpers14-t2` v3 |
+| `patches/piano-prepared.yaml` | `type: piano` | `prepared` | John Cage prepared piano with metallic screw/bolt buzz and percussive muted inharmonic partials | `chirpers14-t2` v3 |
+| `patches/piano-honkytonk.yaml` | `type: piano` | `honkytonk` | Bright detuned saloon honky-tonk upright piano with tack-hammer bite and wide trichord chorusing | `chirpers14-t2` v3 |
+| `patches/choir-cathedral.yaml` | `type: choir` | `cathedral` | 6-singer SATB cathedral ensemble with staggered human vibrato, singer's formant ring & live vowel morph | `chirpers14-t2` v3 |
+| `patches/choir-bulgarian.yaml` | `type: choir` | `bulgarian` | Open-throat Bulgarian folk women's choir with bright pharyngeal ring and tight non-vibrato clusters | `chirpers14-t2` v3 |
+| `patches/choir-tuvan.yaml` | `type: choir` | `tuvan` | Tuvan Khoomei/Sygyt throat-singing overtone choir with continuous 5x..12x whistle formant sweep | `chirpers14-t2` v3 |
+| `patches/choir-gregorian.yaml` | `type: choir` | `gregorian` | Dark hooded monastic male Gregorian schola | `chirpers14-t2` v3 |
+| `patches/choir-whisper.yaml` | `type: choir` | `whisper` | Spectral aspirated whisper choir air halo | `chirpers14-t2` v3 |
+| `patches/woodwind-sax.yaml` | `type: woodwind` | `sax` | Selmer Mark VI tenor saxophone supporting live subtone->forte breath pressure & vocal-cord throat growl | `chirpers14-t2` v3 |
+| `patches/woodwind-clarinet.yaml` | `type: woodwind` | `clarinet` | Bb grenadilla clarinet with odd-harmonic cylindrical bore and warm chalumeau register | `chirpers14-t2` v3 |
+| `patches/woodwind-oboe.yaml` | `type: woodwind` | `oboe` | French Conservatoire double-reed oboe with singing nasal formant focus | `chirpers14-t2` v3 |
+| `patches/woodwind-bassoon.yaml` | `type: woodwind` | `bassoon` | Heckel maple bassoon with deep resonant double-reed low register | `chirpers14-t2` v3 |

@@ -1,0 +1,12 @@
+synth:
+  layers:
+    - type: choir
+      choir:
+        kind: gregorian
+        ensemble: 0.56
+        ring: 0.42
+        spread: 0.74
+        vowel: 0.22
+        breath: 0.24
+        vibrato: 0.20
+  amp: "130ms 0 1 650ms"
