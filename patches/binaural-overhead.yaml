@@ -1,0 +1,28 @@
+{
+  "about": "Windchimes & crystal plucks elevated to zenith via Kemar pinna notch lift (type: binaural)",
+  "synth": {
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "toypiano",
+          "body": 0.72,
+          "spread": 0.45
+        }
+      }
+    ],
+    "amp": "6ms 0 1 300ms"
+  },
+  "fx": [
+    {
+      "type": "binaural",
+      "kind": "overhead",
+      "azimuth": 0.0,
+      "elevation": 82.0,
+      "distance": 0.26,
+      "width": 0.75,
+      "crossfeed": 0.12,
+      "mix": 0.92
+    }
+  ]
+}

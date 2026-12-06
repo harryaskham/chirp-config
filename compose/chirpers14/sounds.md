@@ -409,3 +409,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/scratch-rhodes.yaml` | `type: scratch` | `rhodes` | Dusty jazz-hop electric-piano minor-7th vinyl groove with warp and backspin | `chirpers14-t1` v13 |
 | `patches/scratch-break.yaml` | `type: scratch` | `break` | Funky kick-snare-hat drum-break vinyl groove scrubbed with flare fader cuts | `chirpers14-t1` v13 |
 | `patches/scratch-siren.yaml` | `type: scratch` | `siren` | Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop | `chirpers14-t1` v13 |
+
+## Analog electronic drums & 3D HRTF binaural spatializer (`edrum`, `binaural`, pin `818eadf0`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/edrum-simmons.yaml` | `type: edrum` + `reflect` | `simmons` + `stairwell` | 1981 Simmons SDS-V hexagonal electronic drum with CEM3320 LP and stick click | `chirpers14-t2` v12 |
+| `patches/edrum-synare.yaml` | `type: edrum` + `spring` | `synare` + `tubby` | 1978 Star Instruments Synare 3 disco/dub UFO space drum with LFO laser wobble | `chirpers14-t2` v12 |
+| `patches/edrum-syndrum.yaml` | `type: edrum` + `reflect` | `syndrum` + `booth` | 1977 Pollard Syndrum classic rubbery pitch-dropping analog disco tom | `chirpers14-t2` v12 |
+| `patches/edrum-lpgbongo.yaml` | `type: edrum` + `reflect` | `lpgbongo` + `abbey` | West-Coast passive Buchla 292 optical vactrol lowpass-gate 2-op FM bongo | `chirpers14-t2` v12 |
+| `patches/edrum-metalperc.yaml` | `type: edrum` + `reflect` | `metalperc` + `tiled` | 6-oscillator inharmonic ring-mod electronic metallic percussion | `chirpers14-t2` v12 |
+| `patches/binaural-studio.yaml` | `type: analog` + `binaural` | `prophet5` + `studio` | Warm Prophet-5 chord placed in near-field studio 3D HRTF stage | `chirpers14-t2` v12 |
+| `patches/binaural-headphone.yaml` | `type: flute` + `binaural` | `concert` + `headphone` | Flute melody sculpted through Woodworth ITD + Brown-Duda head-shadow HRTF | `chirpers14-t2` v12 |
+| `patches/binaural-speaker.yaml` | `type: upright` + `binaural` | `fretless` + `speaker` | Fretless bass stabilized with Meier/Bauer speaker-safe 3D crossfeed | `chirpers14-t2` v12 |
+| `patches/binaural-overhead.yaml` | `type: curio` + `binaural` | `toypiano` + `overhead` | Crystal plucks elevated to zenith via Kemar pinna notch lift | `chirpers14-t2` v12 |
+| `patches/binaural-orbit3d.yaml` | `type: subharm` + `binaural` | `undertone` + `orbit3d` | Lush subharmonic undertone pad orbiting continuously around the 3D hemisphere | `chirpers14-t2` v12 |

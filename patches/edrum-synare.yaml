@@ -1,0 +1,44 @@
+{
+  "about": "1978 Star Instruments Synare 3 disco/dub UFO space drum with LFO laser wobble (type: edrum)",
+  "synth": {
+    "lfo": {
+      "tn": {
+        "wave": "tri",
+        "rate": 0.25
+      }
+    },
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "synare",
+          "decay": "0.72s",
+          "spread": 0.78,
+          "sweep": 0.85,
+          "snap": 0.35,
+          "tone": {
+            "value": 0.72,
+            "mod": [
+              {
+                "src": "lfo.tn",
+                "amount": 0.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "spring",
+      "kind": "tubby",
+      "dwell": 0.45,
+      "drip": 0.55,
+      "tone": 0.68,
+      "decay": 2.0,
+      "mix": 0.25
+    }
+  ]
+}

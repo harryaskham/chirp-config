@@ -1,0 +1,28 @@
+{
+  "about": "West-Coast passive Buchla 292 optical vactrol lowpass-gate 2-op FM bongo (type: edrum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "lpgbongo",
+          "decay": "0.42s",
+          "spread": 0.7,
+          "sweep": 0.52,
+          "snap": 0.82,
+          "tone": 0.76
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.45,
+      "damp": 0.42,
+      "mix": 0.24
+    }
+  ]
+}

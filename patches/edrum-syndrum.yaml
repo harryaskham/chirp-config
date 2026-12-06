@@ -1,0 +1,28 @@
+{
+  "about": "1977 Pollard Syndrum classic rubbery pitch-dropping analog disco tom (type: edrum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.52s",
+          "spread": 0.65,
+          "sweep": 0.88,
+          "snap": 0.32,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.35,
+      "damp": 0.48,
+      "mix": 0.18
+    }
+  ]
+}

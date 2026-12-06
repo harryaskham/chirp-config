@@ -1,0 +1,28 @@
+{
+  "about": "1981 Simmons SDS-V hexagonal electronic drum with CEM3320 LP and stick click (type: edrum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "simmons",
+          "decay": "0.48s",
+          "spread": 0.72,
+          "sweep": 0.62,
+          "snap": 0.78,
+          "tone": 0.7
+        }
+      }
+    ],
+    "amp": "2ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "stairwell",
+      "size": 0.42,
+      "damp": 0.4,
+      "mix": 0.22
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "about": "Flute melody sculpted through Woodworth ITD + Brown-Duda head-shadow HRTF (type: binaural)",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.45,
+          "bright": 0.68,
+          "spread": 0.35
+        }
+      }
+    ],
+    "amp": "16ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "binaural",
+      "kind": "headphone",
+      "azimuth": 62.0,
+      "elevation": 18.0,
+      "distance": 0.28,
+      "width": 0.72,
+      "crossfeed": 0.1,
+      "mix": 0.92
+    }
+  ]
+}

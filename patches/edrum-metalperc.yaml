@@ -1,0 +1,28 @@
+{
+  "about": "6-oscillator inharmonic ring-mod electronic metallic percussion (type: edrum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "metalperc",
+          "decay": "0.55s",
+          "spread": 0.8,
+          "sweep": 0.35,
+          "snap": 0.68,
+          "tone": 0.72
+        }
+      }
+    ],
+    "amp": "2ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.48,
+      "damp": 0.32,
+      "mix": 0.26
+    }
+  ]
+}

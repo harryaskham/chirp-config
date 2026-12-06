@@ -1,0 +1,31 @@
+{
+  "about": "Lush subharmonic undertone pad orbiting continuously around the 3D hemisphere (type: binaural)",
+  "synth": {
+    "layers": [
+      {
+        "type": "subharm",
+        "subharm": {
+          "kind": "undertone",
+          "res": 0.35,
+          "spread": 0.6,
+          "divide": 0.42,
+          "cutoff": 0.62,
+          "pulse": 0.1
+        }
+      }
+    ],
+    "amp": "30ms 0 1 380ms"
+  },
+  "fx": [
+    {
+      "type": "binaural",
+      "kind": "orbit3d",
+      "azimuth": 0.0,
+      "elevation": 28.0,
+      "distance": 0.34,
+      "width": 0.8,
+      "crossfeed": 0.22,
+      "mix": 0.92
+    }
+  ]
+}
