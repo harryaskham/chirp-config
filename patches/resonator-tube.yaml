@@ -1,0 +1,25 @@
+{
+  "about": "5-voice open architectural wind-tube harmonic chord resonator excited by soft breath impulses (type: resonator, kind: tube).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noise",
+        "level": 0.5
+      }
+    ],
+    "amp": "24ms 90ms 0 120ms"
+  },
+  "fx": [
+    {
+      "type": "resonator",
+      "kind": "tube",
+      "freq": 146.83,
+      "spread": 0.82,
+      "tune": 0.0,
+      "decay": 0.78,
+      "bright": 0.54,
+      "mix": 0.94
+    },
+    "reverb kind=hall decay=2.5s mix=0.20 predelay=14ms"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "Black Sea pear-body Kemenche fiddle with bright nasal singing lead and agile rosin bite (type: fiddle, kind: kemenche).",
+  "synth": {
+    "layers": [
+      {
+        "type": "fiddle",
+        "fiddle": {
+          "kind": "kemenche",
+          "bow": 0.78,
+          "slide": 0.0,
+          "symp": 0.34,
+          "vibrato": 0.44,
+          "rosin": 0.54,
+          "body": 0.8,
+          "drone": 0.28
+        }
+      }
+    ],
+    "amp": "14ms 0 1 240ms"
+  },
+  "fx": [
+    "reverb kind=room decay=1.4s mix=0.16 predelay=8ms"
+  ]
+}

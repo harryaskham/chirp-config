@@ -1,0 +1,30 @@
+{
+  "about": "5-voice rosewood modal marimba chord resonator bank excited by woody mallet impulses (type: resonator, kind: marimba).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noise",
+        "level": 0.65
+      },
+      {
+        "type": "osc",
+        "wave": "triangle",
+        "level": 0.4
+      }
+    ],
+    "amp": "2ms 24ms 0 40ms"
+  },
+  "fx": [
+    {
+      "type": "resonator",
+      "kind": "marimba",
+      "freq": 146.83,
+      "spread": 0.84,
+      "tune": 0.0,
+      "decay": 0.68,
+      "bright": 0.66,
+      "mix": 0.92
+    },
+    "reverb kind=room decay=1.4s mix=0.16 predelay=10ms"
+  ]
+}

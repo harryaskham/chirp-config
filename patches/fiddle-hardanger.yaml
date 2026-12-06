@@ -1,0 +1,24 @@
+{
+  "about": "Norwegian Hardingfele folk fiddle with arched spruce belly, open-fifth drone and sympathetic under-strings (type: fiddle, kind: hardanger).",
+  "synth": {
+    "layers": [
+      {
+        "type": "fiddle",
+        "fiddle": {
+          "kind": "hardanger",
+          "bow": 0.74,
+          "slide": 0.0,
+          "symp": 0.82,
+          "vibrato": 0.38,
+          "rosin": 0.46,
+          "body": 0.82,
+          "drone": 0.36
+        }
+      }
+    ],
+    "amp": "20ms 0 1 340ms"
+  },
+  "fx": [
+    "reverb kind=room decay=1.5s mix=0.18 predelay=10ms"
+  ]
+}

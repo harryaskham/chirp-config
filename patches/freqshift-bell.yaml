@@ -1,0 +1,25 @@
+{
+  "about": "Cross-coupled upper/lower sideband metallic Bode bell percussion (type: freqshift, kind: bell).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "triangle",
+        "level": 0.72
+      }
+    ],
+    "amp": "2ms 140ms 0 220ms"
+  },
+  "fx": [
+    {
+      "type": "freqshift",
+      "kind": "bell",
+      "shift": 96.0,
+      "feedback": 0.48,
+      "delay_ms": 92.0,
+      "spread": 0.8,
+      "mix": 0.74
+    },
+    "reverb kind=room decay=1.4s mix=0.16 predelay=8ms"
+  ]
+}

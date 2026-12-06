@@ -1,0 +1,24 @@
+{
+  "about": "North Indian carved-wood Sarangi bowed lute with lush sympathetic tarab under-string shimmer (type: fiddle, kind: sarangi).",
+  "synth": {
+    "layers": [
+      {
+        "type": "fiddle",
+        "fiddle": {
+          "kind": "sarangi",
+          "bow": 0.7,
+          "slide": 0.0,
+          "symp": 0.85,
+          "vibrato": 0.46,
+          "rosin": 0.4,
+          "body": 0.88,
+          "drone": 0.3
+        }
+      }
+    ],
+    "amp": "32ms 0 1 420ms"
+  },
+  "fx": [
+    "reverb kind=hall decay=2.6s mix=0.24 predelay=16ms"
+  ]
+}

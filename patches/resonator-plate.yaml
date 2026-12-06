@@ -1,0 +1,25 @@
+{
+  "about": "5-voice thin glass/metal sheet modal chord resonator bank for shimmering atmospheric washes (type: resonator, kind: plate).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noise",
+        "level": 0.55
+      }
+    ],
+    "amp": "14ms 60ms 0 90ms"
+  },
+  "fx": [
+    {
+      "type": "resonator",
+      "kind": "plate",
+      "freq": 146.83,
+      "spread": 0.88,
+      "tune": 0.0,
+      "decay": 0.82,
+      "bright": 0.62,
+      "mix": 0.94
+    },
+    "reverb kind=hall decay=2.6s mix=0.22 predelay=16ms"
+  ]
+}

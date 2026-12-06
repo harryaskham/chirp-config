@@ -281,3 +281,19 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/curio-stylophone.yaml` | `type: curio` | `stylophone` | 1968 Dubreq Stylophone pocket synth with stylus scratch and 1-inch speaker formant | `chirpers14-t2` v8 |
 | `patches/curio-flexatone.yaml` | `type: curio` | `flexatone` | Thumb-bent singing spring-steel Flexatone with continuous LFO glissando and rattle | `chirpers14-t2` v8 |
 | `patches/curio-kazoo.yaml` | `type: curio` | `kazoo` | Wax-paper buzzing membrane Kazoo sweeping live `oo`-`aa`-`ee` mouth-wah vowel | `chirpers14-t2` v8 |
+
+## Silk-road & folk bowed fiddles, 5-voice modal chord resonators & Hilbert SSB frequency shifters (`fiddle`, `resonator`, `freqshift`, pin `cde02779`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/fiddle-erhu.yaml` | `type: fiddle` | `erhu` | Chinese hexagonal python-skin Erhu spike fiddle with singing vocal formants and microtonal slide | `chirpers14-t1` v9 |
+| `patches/fiddle-sarangi.yaml` | `type: fiddle` | `sarangi` | North Indian carved-wood Sarangi bowed lute with sympathetic tarab under-string shimmer | `chirpers14-t1` v9 |
+| `patches/fiddle-hardanger.yaml` | `type: fiddle` | `hardanger` | Norwegian Hardingfele folk fiddle with open-fifth drone and sympathetic under-strings | `chirpers14-t1` v9 |
+| `patches/fiddle-morinkhuur.yaml` | `type: fiddle` | `morinkhuur` | Mongolian Morin Khuur horsehead fiddle with deep steppe soundbox and fifth drone | `chirpers14-t1` v9 |
+| `patches/fiddle-kemenche.yaml` | `type: fiddle` | `kemenche` | Black Sea pear-body Kemenche with incisive nasal singing lead and rosin bite | `chirpers14-t1` v9 |
+| `patches/resonator-marimba.yaml` | `type: resonator` | `marimba` | 5-voice arch-cut rosewood modal marimba chord resonator bank | `chirpers14-t1` v9 |
+| `patches/resonator-plate.yaml` | `type: resonator` | `plate` | 5-voice thin glass/metal sheet inharmonic modal chord resonator wash | `chirpers14-t1` v9 |
+| `patches/resonator-tube.yaml` | `type: resonator` | `tube` | 5-voice open architectural wind-tube harmonic chord resonator | `chirpers14-t1` v9 |
+| `patches/freqshift-echo.yaml` | `type: freqshift` | `echo` | Valhalla FreqEcho pitch-spiralling single-sideband feedback delay synth pluck | `chirpers14-t1` v9 |
+| `patches/freqshift-barber.yaml` | `type: freqshift` | `barber` | Endless quadrature barber-pole single-sideband ambient pad | `chirpers14-t1` v9 |
+| `patches/freqshift-bell.yaml` | `type: freqshift` | `bell` | Cross-coupled upper/lower sideband metallic Bode bell percussion | `chirpers14-t1` v9 |

@@ -10282,15 +10282,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
       "best": {
-        "score": 100.0,
-        "version": "v8",
+        "score": 98.81,
+        "version": "v9",
         "commit": "see git log songs/chirpers14-t1.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 8,
+      "rounds": 9,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10308,7 +10308,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 1. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-06T11:48:47Z",
+        "at": "2026-12-06T13:52:02Z",
         "who": "chirper-zero"
       },
       "title": "Cross-Harp Blues, Silver Flutes & Dispersed Jets"

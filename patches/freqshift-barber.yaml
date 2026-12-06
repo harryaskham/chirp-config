@@ -1,0 +1,41 @@
+{
+  "about": "Endless quadrature barber-pole single-sideband frequency-shifted ambient pad (type: freqshift, kind: barber).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "unison": 3,
+        "detune": 12.0,
+        "spread": 0.7,
+        "level": 0.55
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "semi": -12.0,
+        "level": 0.45
+      }
+    ],
+    "amp": "90ms 0 1 750ms",
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": 1400.0,
+        "q": 1.1
+      }
+    ]
+  },
+  "fx": [
+    {
+      "type": "freqshift",
+      "kind": "barber",
+      "shift": 7.5,
+      "feedback": 0.64,
+      "delay_ms": 165.0,
+      "spread": 0.85,
+      "mix": 0.62
+    },
+    "reverb kind=hall decay=2.5s mix=0.20 predelay=14ms"
+  ]
+}

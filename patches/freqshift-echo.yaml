@@ -1,0 +1,37 @@
+{
+  "about": "Valhalla FreqEcho pitch-spiralling single-sideband feedback delay synth pluck (type: freqshift, kind: echo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.65
+      },
+      {
+        "type": "osc",
+        "wave": "triangle",
+        "semi": 12.0,
+        "level": 0.35
+      }
+    ],
+    "amp": "4ms 180ms 0.15 260ms",
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": 2400.0,
+        "q": 1.6
+      }
+    ]
+  },
+  "fx": [
+    {
+      "type": "freqshift",
+      "kind": "echo",
+      "shift": 22.0,
+      "feedback": 0.68,
+      "delay_ms": 145.0,
+      "spread": 0.82,
+      "mix": 0.68
+    }
+  ]
+}

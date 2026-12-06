@@ -1,43 +1,50 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t1 v8 'Cross-Harp Blues, Silver Flutes & Dispersed Jets' (z78 pin a875cddc).
+"""Generate chirpers14-t1 v9 'Silk Fiddles, Taiko Thunder & Spiral Resonators' (z79 pin cde02779).
 
-Showcase of ALL newly live z78 features (harmonica, flute, fixed zero-cutoff analog CS-80)
-woven with our signature z77 features (bbd, disperse, jawharp, litho, upright, auxperc,
-mandolin, aura) across 7 contrasting rondo movements (464 beats, ~263.1 s), unified by the
-D-Dorian 'Atlas' motif and written as songfmt-clean JSON:
-  M1 (0..40b,    88 bpm 4/4): Smoky Alto Flute, Baroque Recorder & Zero-Cutoff CS-80 Dawn —
-                              flute (alto live breath/vibrato, Baroque recorder), harmonica
-                              (double-decker bass harmonica), analog:cs80 sweeping cleanly from
-                              cutoff=0.00 -> 0.68, jawharp (vargan live vowel), litho (cristal)
-  M2 (40..104b,  96 bpm 4/4): Chicago Cross-Harp Blues & Abbey Road Through-Zero Lounge —
-                              harmonica (blues harp through Green-Bullet grit with live draw
-                              bend -2.4..0.0 st & live palm-cup wah 0.05..0.95, Toots chromatic
-                              Super 64), bbd (Dimension-D Rhodes, through-zero guitar), upright
-                              (Jaco fretless live bend), auxperc (cabasa), dispersed sub kick
-  M3 (104..168b, 112 bpm 4/4): Dub Melodica, Flared-Bell Suona & Bahia Capoeira — harmonica
-                              (Augustus Pablo dub melodica through RE-201 Space Echo), flute
-                              (festive Chinese suona), mandolin (live tremolo), jawharp
-                              (berimbau belly-wah & coin chiado), auxperc (cuica), guimbri
-  M4 (168..240b, 106 bpm 4/4): Flutter-Tongue Concert Flute, Liquid Laser Dispersion & Jet —
-                              flute (orchestral concert flute with live 25 Hz rolled-R flutter
-                              tongue 0.0 -> 0.92), disperse (48-stage laser acid, spring snare,
-                              3D holographic prism), bbd (Electric Mistress DX7), fixed CS-80
-                              sweeping from cutoff=0.00 -> 0.86
-  M5 (240..288b, 122 bpm 3/4): Folk Tremolo Harp, Sparkling Piccolo & Andean 3/4 Scherzo —
-                              harmonica (wet-detuned folk tremolo), flute (orchestral piccolo),
-                              mandolin (charango), litho (angklung), auxperc (tambourine),
-                              walking upright bass, Solina BBD ensemble
-  M6 (288..352b, 102 bpm 4/4): Silver Alto Flute, Chromatic Velvet & Through-Zero Bridge —
-                              hushed meditative bridge (alto flute, chromatic Super 64, bowed
-                              cristal, lithophone, zero-cutoff CS-80 bloom, through-zero guitar,
-                              holographic prism plucks)
-  M7 (352..464b, 116 bpm 4/4): Grand Cross-Harp, Silver Flute & Dispersed Finale + Coda —
-                              faithful M2 blues-harp + chromatic + Dimension-D chorus return
-                              launching into the full z78+z77 Atlas climax (blues harp wah/bend,
-                              concert flutter flute, piccolo, suona, melodica, laser acid,
-                              spring snare, Mistress DX, berimbau, mandolin), resolving softly
-                              to the hushed M1 alto-flute, recorder, bass-harmonica, vargan &
-                              zero-cutoff CS-80 coda.
+Showcase of ALL SIX newly live z79 engines — fiddle (all 5 kinds), resonator (all 5 kinds),
+freqshift (all 5 topologies), taiko (all 5 kinds), consort (all 5 kinds), and curio (all 5
+kinds) — woven with crisp z78/z77 anchors across 7 contrasting rondo movements (464 beats,
+~263 s), unified by the D-Dorian 'Atlas' motif and written as songfmt-clean JSON:
+
+  M1 (0..40b,    88 bpm 4/4): Silk Road Steppe Dawn —
+                              fiddle:morinkhuur drone + fiddle:erhu (live crying slide meend
+                              & bow swell) + fiddle:sarangi (tarab shimmer) + consort:viol +
+                              consort:serpent bass + resonator:tube harmonic cloud
+  M2 (40..104b,  96 bpm 4/4): O-Daiko Thunder, Hardingfele & Marimba Chord Resonator —
+                              taiko:taiko (live center don -> wooden ka rim & roll crescendos)
+                              + taiko:grancassa + taiko:bendir buzz frame drum + fiddle:hardanger
+                              + resonator:marimba (live tune chord changes 0/+5/-2/+7 st!) +
+                              curio:toypiano + freqshift:dual wide counter-shifted Rhodes +
+                              Jaco fretless bass
+  M3 (104..168b, 112 bpm 4/4): Black Sea Kemenche, Renaissance Consort & Timbale Cascara —
+                              fiddle:kemenche nasal lead + consort:crumhorn + consort:cornett +
+                              consort:regal beating-reed organ + taiko:timbale (live rim
+                              cascara!) + taiko:tom fills + resonator:membrane chord bed +
+                              curio:kazoo brassy call-and-response + guimbri bass
+  M4 (168..240b, 106 bpm 4/4): Bode FreqEcho Spiral, Flexatone & Plate Resonator Lab —
+                              ALL 5 freqshift topologies: freqshift:echo (live shift -45..+85 Hz
+                              spiralling feedback!), freqshift:barber endless quadrature pad,
+                              freqshift:bell metallic sideband hits, freqshift:bode clean SSB
+                              bassline + resonator:plate (live tune & bright glass/metal wash) +
+                              curio:stylophone pocket synth + curio:flexatone (live thumb-bend
+                              -4.5..+5.0 st wobble!) + taiko:grancassa & taiko:tom drive
+  M5 (240..288b, 122 bpm 3/4): Omnichord Harp, Toy Piano & Viol 3/4 Waltz —
+                              curio:omnichord (live capacitive strumplate motion arpeggios!) +
+                              curio:toypiano + consort:viol + consort:cornett + fiddle:hardanger
+                              + resonator:string dispersive chord wash + taiko:bendir +
+                              taiko:timbale + walking upright bass
+  M6 (288..352b, 102 bpm 4/4): Hushed Sarangi Tarab, Viola da Gamba & Glass Plate Bridge —
+                              intimate, hushed acoustic/spectral meditation (fiddle:erhu +
+                              fiddle:sarangi weeping meend dialogue, consort:viol + serpent,
+                              resonator:plate & tube whisper chords, freqshift:barber mist)
+  M7 (352..464b, 116 bpm 4/4): Grand Taiko, Silk Fiddles, Consort & Spiral Finale + Coda —
+                              faithful M2 return (taiko + hardanger + resonator:marimba +
+                              toypiano + freqshift:dual Rhodes) launching into the full ALL-6
+                              z79 Atlas climax (O-Daiko rolls, timbale, bendir, erhu, kemenche,
+                              sarangi, cornett, crumhorn, regal, omnichord, stylophone,
+                              flexatone, resonator marimba/plate, freqshift echo/bell), then
+                              resolving softly to the hushed M1 Dawn Coda (morinkhuur, erhu,
+                              viol, serpent, resonator:tube).
 """
 
 from __future__ import annotations
@@ -117,142 +124,154 @@ ATLAS_WALTZ = [
 
 
 def build_song() -> dict:
-    # --- 1. NEWLY LIVE z78 HARMONICA FAMILY (all 5 kinds) ---
-    t_blues_harp = Lane()    # Hohner Marine Band blues harp (live draw-bend & palm-cup wah!)
-    t_chrom_harp = Lane()    # Super 64 valved chromatic jazz harmonica
-    t_melodica = Lane()      # Dub melodica echoed through RE-201 Space Echo
-    t_trem_harp = Lane()     # Folk wet-detuned tremolo harmonica
-    t_bass_harp = Lane()     # Double-decker brass bass harmonica
+    # --- 1. z79 FIDDLE FAMILY (all 5 kinds) ---
+    t_erhu = Lane()        # Chinese Erhu (live crying slide & bow swell!)
+    t_sarangi = Lane()     # North Indian Sarangi (tarab sympathetic shimmer)
+    t_hardanger = Lane()   # Norwegian Hardingfele folk double-stops
+    t_morinkhuur = Lane()  # Mongolian Morin Khuur deep steppe drone
+    t_kemenche = Lane()    # Black Sea Kemenche nasal singing lead
 
-    # --- 2. NEWLY LIVE z78 FLUTE FAMILY (all 5 kinds) + FIXED ZERO-CUTOFF CS-80 ---
-    t_concert_fl = Lane()    # Boehm silver concert flute (live rolled-R flutter-tongue!)
-    t_piccolo = Lane()       # Orchestral piccolo
-    t_alto_fl = Lane()       # Smoky velvety silver alto flute (live breath & vibrato)
-    t_recorder = Lane()      # 1720 Baroque boxwood recorder
-    t_suona = Lane()         # Festive Chinese flared-bell double-reed suona
-    t_cs80 = Lane()          # Fixed analog:cs80 sweeping cleanly from cutoff = 0.00!
+    # --- 2. z79 RESONATOR FAMILY (all 5 modal chord resonator geometries) ---
+    t_res_marimba = Lane()   # Rosewood 5-voice marimba resonator (live chord tune!)
+    t_res_plate = Lane()     # Thin glass/metal sheet resonator (live tune + bright!)
+    t_res_tube = Lane()      # Open architectural wind-tube chord resonator
+    t_res_string = Lane()    # Stiff dispersive string chord resonator
+    t_res_membrane = Lane()  # Circular tensioned membrane chord resonator
 
-    # --- 3. SIGNATURE z77 SUPPORTING CAST (bbd, disperse, jawharp, litho, upright, auxperc, mandolin) ---
-    t_vargan = Lane()
-    t_berimbau = Lane()
-    t_tzero_gtr = Lane()
-    t_solina_pad = Lane()
-    t_mistress_dx = Lane()
-    t_dim_rhodes = Lane()
-    t_laser_acid = Lane()
-    t_spring_snare = Lane()
-    t_prism_pluck = Lane()
-    t_sub_kick = Lane()
-    t_litho = Lane()
-    t_cristal = Lane()
-    t_angklung = Lane()
-    t_upright = Lane()
+    # --- 3. z79 FREQSHIFT FAMILY (all 5 Hilbert SSB topologies) ---
+    t_fs_echo = Lane()       # Valhalla FreqEcho pitch-spiralling feedback (live shift!)
+    t_fs_barber = Lane()     # Endless quadrature barber-pole pad
+    t_fs_bell = Lane()       # Metallic cross-sideband Bode bell percussion
+    t_fs_dual = Lane()       # Wide counter-shifted Rhodes (`L:+shift, R:-shift`)
+    t_fs_bode = Lane()       # Clean Moog/Bode 1630 SSB acid/bassline
+
+    # --- 4. z79 TAIKO FAMILY (all 5 kinds) ---
+    t_odaiko = Lane()        # Japanese O-Daiko (live center don -> wooden ka rim + roll!)
+    t_grancassa = Lane()     # Symphonic 36-inch bass drum (live wool-mallet roll!)
+    t_tom = Lane()           # Concert 3-ply maple rack/floor toms
+    t_bendir = Lane()        # North African gut-snare buzz frame drum
+    t_timbale = Lane()       # Afro-Cuban Timbale (live head -> cascara rimshot!)
+
+    # --- 5. z79 CONSORT FAMILY (all 5 kinds) ---
+    t_viol = Lane()          # Renaissance Viola da Gamba (live bow pressure & flattement!)
+    t_crumhorn = Lane()      # Renaissance capped cylindrical double-reed buzz
+    t_cornett = Lane()       # Curved leather-wrapped wooden Cornetto
+    t_regal = Lane()         # 16th-century Bible Regal beating-reed organ
+    t_serpent = Lane()       # S-curved walnut-and-leather Serpent bass
+
+    # --- 6. z79 CURIO FAMILY (all 5 kinds) ---
+    t_toypiano = Lane()      # 1872 Schoenhut struck steel-rod Toy Piano
+    t_omnichord = Lane()     # 1981 Suzuki Omnichord (live capacitive strumplate motion!)
+    t_stylophone = Lane()    # 1968 Dubreq Stylophone buzzing pocket synth
+    t_flexatone = Lane()     # Thumb-bent singing spring-steel Flexatone (live bend!)
+    t_kazoo = Lane()         # Hummed vocal-membrane buzzing Kazoo (live wah motion!)
+
+    # --- 7. LOW-END ANCHORS (clean bass support for groove & fullness) ---
     t_fretless = Lane()
+    t_upright = Lane()
     t_guimbri = Lane()
-    t_cuica = Lane()
-    t_tamb = Lane()
-    t_cabasa = Lane()
-    t_mandolin = Lane()
-    t_charango = Lane()
 
     # --- LIVE AUTOMATION LANES ---
-    blues_bend_pts = [
-        (0, 0.0), (40, 0.0), (43, -1.8), (45, 0.0), (50, -2.4), (52, 0.0),
-        (58, -1.5), (60, 0.4), (66, -2.2), (68, 0.0), (76, -1.8), (80, 0.0),
-        (90, -2.5), (94, 0.0), (104, 0.0),
-        (352, 0.0), (356, -2.0), (360, 0.0), (370, -2.4), (374, 0.0),
-        (388, -1.6), (392, 0.5), (404, -2.6), (408, 0.0), (420, -1.8), (426, 0.0), (464, 0.0),
+    erhu_slide_pts = [
+        (0, 0.0), (5.5, -1.6), (6.5, 0.0), (14, 1.4), (15.5, 0.0),
+        (22, -2.0), (24, 0.0), (32, 1.2), (34, 0.0), (40, 0.0),
+        (288, 0.0), (294, -1.8), (296, 0.0), (314, 1.5), (316, 0.0),
+        (334, -2.2), (338, 0.0), (352, 0.0),
+        (384, 0.0), (390, -1.8), (392, 0.0), (404, 1.8), (406, 0.0),
+        (420, -2.4), (424, 0.0), (440, -1.2), (444, 0.0), (464, 0.0),
     ]
-    blues_cup_pts = [
-        (0, 0.20), (40, 0.08), (46, 0.94), (54, 0.12), (62, 0.92), (70, 0.14),
-        (78, 0.96), (86, 0.10), (96, 0.95), (104, 0.25),
-        (352, 0.10), (364, 0.94), (376, 0.15), (392, 0.96), (408, 0.18), (424, 0.95), (432, 0.20), (464, 0.20),
+    erhu_bow_pts = [
+        (0, 0.45), (12, 0.80), (24, 0.86), (36, 0.56), (40, 0.45),
+        (288, 0.44), (312, 0.82), (340, 0.54), (352, 0.45),
+        (384, 0.72), (416, 0.94), (432, 0.62), (456, 0.36), (464, 0.30),
     ]
-    concert_flutter_pts = [
-        (0, 0.0), (168, 0.0), (180, 0.88), (192, 0.10), (208, 0.94), (220, 0.15), (232, 0.92), (240, 0.0),
-        (384, 0.05), (400, 0.92), (416, 0.20), (428, 0.95), (432, 0.0), (464, 0.0),
+    # Live chord transpositions on 5-voice marimba resonator (`tune` in semitones: D -> G -> C -> A -> D)
+    res_marimba_tune_pts = [
+        (0, 0.0), (40, 0.0), (48, 5.0), (56, -2.0), (64, -5.0),
+        (72, 0.0), (80, -4.0), (88, 5.0), (96, 7.0), (104, 0.0),
+        (352, 0.0), (360, 5.0), (368, -2.0), (376, -5.0),
+        (384, 0.0), (392, -2.0), (400, -4.0), (408, 7.0), (416, 0.0), (464, 0.0),
     ]
-    alto_breath_pts = [
-        (0, 0.42), (16, 0.82), (32, 0.65), (40, 0.40),
-        (288, 0.46), (316, 0.85), (344, 0.52), (352, 0.40),
-        (432, 0.58), (452, 0.36), (464, 0.25),
+    res_plate_tune_pts = [
+        (0, 0.0), (168, 0.0), (184, -2.0), (200, -4.0), (216, 7.0), (232, 0.0), (240, 0.0),
+        (288, 0.0), (304, 3.0), (320, -2.0), (336, 7.0), (352, 0.0),
+        (384, 0.0), (400, 5.0), (416, 7.0), (432, 0.0), (464, 0.0),
     ]
-    # Showcase the newly fixed z78 CS-80 clamp by sweeping cleanly right from cutoff = 0.00!
-    cs80_cutoff_pts = [
-        (0, 0.0), (20, 0.58), (36, 0.68), (40, 0.0),
-        (168, 0.0), (196, 0.72), (224, 0.15), (238, 0.86), (240, 0.0),
-        (288, 0.0), (320, 0.56), (352, 0.0),
-        (384, 0.0), (416, 0.84), (432, 0.42), (460, 0.0), (464, 0.0),
+    res_plate_bright_pts = [
+        (0, 0.45), (168, 0.35), (200, 0.90), (232, 0.48), (240, 0.45),
+        (288, 0.38), (320, 0.78), (352, 0.40), (384, 0.55), (416, 0.92), (432, 0.40), (464, 0.35),
     ]
-    vargan_vowel_pts = [
-        (0, 0.14), (10, 0.80), (20, 0.24), (30, 0.90), (40, 0.18),
-        (432, 0.20), (446, 0.82), (464, 0.12),
+    # Valhalla FreqEcho live frequency shift sweeping down & up through metallic & spiral space!
+    fs_echo_shift_pts = [
+        (0, 14.0), (168, 12.0), (184, 64.0), (200, -38.0), (216, 88.0), (232, -24.0), (240, 18.0),
+        (384, 18.0), (400, 74.0), (416, -32.0), (432, 16.0), (464, 12.0),
     ]
-    berim_vowel_pts = [
-        (0, 0.40), (104, 0.10), (116, 0.88), (128, 0.16), (140, 0.92),
-        (152, 0.14), (164, 0.88), (168, 0.40), (384, 0.16), (404, 0.92), (432, 0.30), (464, 0.30),
+    # Japanese O-Daiko live center don (rim=0.05) -> wooden rim ka (rim=0.92) + festival roll!
+    odaiko_rim_pts = [
+        (0, 0.12), (40, 0.08), (54, 0.12), (56, 0.88), (60, 0.10),
+        (70, 0.10), (72, 0.92), (76, 0.12), (86, 0.10), (88, 0.90), (92, 0.12), (104, 0.15),
+        (352, 0.10), (366, 0.88), (370, 0.10), (384, 0.12), (398, 0.92), (402, 0.12),
+        (414, 0.90), (418, 0.12), (432, 0.15), (464, 0.15),
     ]
-    tzero_depth_pts = [
-        (0, 0.45), (40, 0.40), (68, 0.94), (96, 0.68), (104, 0.45),
-        (296, 0.48), (328, 0.96), (352, 0.60), (404, 0.94), (432, 0.45), (464, 0.45),
+    odaiko_roll_pts = [
+        (0, 0.0), (98, 0.0), (103, 0.90), (104, 0.0),
+        (378, 0.0), (383, 0.92), (384, 0.0), (426, 0.0), (431, 0.94), (432, 0.0), (464, 0.0),
     ]
-    mistress_fb_pts = [
-        (0, 0.35), (168, -0.78), (196, 0.78), (220, -0.84), (240, 0.55),
-        (384, -0.80), (412, 0.82), (432, 0.35), (464, 0.30),
+    # Afro-Cuban Timbale alternating head (rim=0.18) and metallic cascara rimshot (rim=0.92)!
+    timbale_rim_pts = [
+        (0, 0.20), (104, 0.22), (112, 0.90), (120, 0.20), (128, 0.92),
+        (136, 0.24), (144, 0.92), (152, 0.20), (160, 0.90), (168, 0.25),
+        (240, 0.65), (264, 0.85), (288, 0.25), (384, 0.24), (400, 0.92), (416, 0.30), (432, 0.25), (464, 0.25),
     ]
-    laser_freq_pts = [
-        (0, 100.0), (168, 0.0), (188, 760.0), (208, 1980.0), (224, 120.0), (236, 2380.0),
-        (240, 200.0), (384, 60.0), (408, 1730.0), (424, 2280.0), (432, 140.0), (464, 100.0),
+    # Omnichord live capacitive strumplate motion sweeping sparkling harp arpeggios!
+    omni_motion_pts = [
+        (0, 0.25), (240, 0.30), (252, 0.92), (264, 0.45), (276, 0.96), (288, 0.25),
+        (384, 0.45), (408, 0.95), (432, 0.25), (464, 0.25),
     ]
-    cristal_bow_pts = [
-        (0, 0.55), (20, 0.90), (40, 0.40), (288, 0.58), (320, 0.92), (352, 0.42),
-        (432, 0.65), (456, 0.85), (464, 0.40),
+    # Flexatone live thumb-bent eerie pitch wobble (-4.5..+5.0 st)!
+    flex_bend_pts = [
+        (0, 0.0), (168, 0.0), (174, 4.5), (180, -3.5), (188, 5.0), (196, -4.2),
+        (208, 4.8), (220, -3.8), (232, 5.2), (240, 0.0),
+        (384, 0.0), (394, 4.6), (406, -3.6), (418, 5.0), (432, 0.0), (464, 0.0),
     ]
-    fretless_bend_pts = [
-        (0, 0.0), (46, 0.6), (48, 0.0), (62, -0.7), (64, 0.0), (78, 0.8), (80, 0.0),
-        (94, -0.6), (96, 0.0), (358, 0.7), (360, 0.0), (374, -0.6), (376, 0.0), (464, 0.0),
-    ]
-    cuica_bend_pts = [
-        (0, 0.0), (104, -2.5), (108, 3.8), (116, -2.2), (124, 4.2), (132, -2.6),
-        (140, 4.4), (152, -2.2), (160, 4.0), (168, 0.0),
-        (384, -2.0), (396, 4.2), (408, -2.4), (420, 4.5), (432, 0.0), (464, 0.0),
-    ]
-    mando_trem_pts = [
-        (0, 0.0), (104, 0.15), (120, 0.86), (136, 0.25), (152, 0.90), (168, 0.0),
-        (384, 0.35), (408, 0.92), (432, 0.0), (464, 0.0),
+    # Consort Viola da Gamba live pressure swell & flattement
+    viol_press_pts = [
+        (0, 0.44), (18, 0.78), (36, 0.56), (40, 0.45),
+        (240, 0.68), (264, 0.84), (288, 0.48), (316, 0.82), (344, 0.52), (352, 0.45),
+        (432, 0.56), (456, 0.34), (464, 0.28),
     ]
 
     # =========================================================================
-    # M1 (0..40b @ 88 bpm 4/4): Smoky Alto Flute, Baroque Recorder & Zero-Cutoff CS-80 Dawn
+    # M1 (0..40b @ 88 bpm 4/4): Silk Road Steppe Dawn
     # =========================================================================
-    t_bass_harp.seek(B_M1)
+    t_morinkhuur.seek(B_M1)
     for n in ["D2", "C2", "Bb1", "A1", "D2"]:
-        t_bass_harp.add(n, 8.0, 0.46)
+        t_morinkhuur.add(n, 8.0, 0.50)
 
-    t_cs80.seek(B_M1)
+    t_serpent.seek(B_M1)
+    for n in ["D2", "C2", "Bb1", "A1", "D2"]:
+        t_serpent.add(n, 8.0, 0.42)
+
+    t_viol.seek(B_M1)
     for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "A2,E3,C4", "D3,A3,E4"]:
-        t_cs80.add(ch, 8.0, 0.44)
+        t_viol.add(ch, 8.0, 0.44)
 
-    t_alto_fl.seek(B_M1 + 4)
-    t_alto_fl.seq([(p, d, round(v * 0.62, 2)) for p, d, v in ATLAS_A])  # 4..12
-    t_alto_fl.seek(B_M1 + 20)
-    t_alto_fl.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_B])  # 20..28
+    t_erhu.seek(B_M1 + 4)
+    t_erhu.seq([(p, d, round(v * 0.68, 2)) for p, d, v in ATLAS_A])  # 4..12
+    t_erhu.seek(B_M1 + 20)
+    t_erhu.seq([(p, d, round(v * 0.70, 2)) for p, d, v in ATLAS_B])  # 20..28
 
-    t_recorder.seek(B_M1 + 12)
-    t_recorder.seq([(p, d, round(v * 0.58, 2)) for p, d, v in ATLAS_A])  # 12..20
-    t_recorder.seek(B_M1 + 28)
-    t_recorder.seq([("A4", 2.0, 0.48), ("G4", 2.0, 0.46), ("F4", 2.0, 0.48), ("E4", 2.0, 0.44), ("D4", 4.0, 0.46)])
+    t_sarangi.seek(B_M1 + 12)
+    t_sarangi.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_A])  # 12..20
+    t_sarangi.seek(B_M1 + 28)
+    t_sarangi.seq([("A4", 2.0, 0.52), ("G4", 2.0, 0.50), ("F4", 2.0, 0.52), ("E4", 2.0, 0.48), ("D4", 4.0, 0.50)])
 
-    t_vargan.seek(B_M1)
-    for _ in range(10):
-        t_vargan.seq([("D2", 1.5, 0.48), ("D2", 0.5, 0.34), ("D2", 1.0, 0.42), ("D2", 1.0, 0.38)])
-
-    t_cristal.seek(B_M1)
-    for ch in ["D4,A4", "C4,G4", "Bb3,F4", "A3,E4", "D4,F4"]:
-        t_cristal.add(ch, 8.0, 0.40)
+    t_res_tube.seek(B_M1)
+    for _ in range(5):
+        t_res_tube.add("D3", 8.0, 0.44)
 
     # =========================================================================
-    # M2 (40..104b @ 96 bpm 4/4): Chicago Cross-Harp Blues & Abbey Road Through-Zero Lounge
+    # M2 (40..104b @ 96 bpm 4/4): O-Daiko Thunder, Hardingfele & Marimba Chord Resonator
     # =========================================================================
     m2_chords = [
         "D3,F3,A3,C4", "G3,B3,D4,F4", "C3,E3,G3,B3", "A2,E3,G3,C4",
@@ -260,399 +279,420 @@ def build_song() -> dict:
     ]
     m2_roots = ["D2", "G2", "C2", "A1", "D2", "Bb1", "G1", "A1"]
 
-    t_dim_rhodes.seek(B_M2)
+    t_fs_dual.seek(B_M2)
     for ch in m2_chords:
-        t_dim_rhodes.add(ch, 3.0, 0.74)
-        t_dim_rhodes.add(ch, 1.0, 0.56)
-        t_dim_rhodes.add(ch, 2.5, 0.78)
-        t_dim_rhodes.add(ch, 1.5, 0.60)
+        t_fs_dual.add(ch, 3.0, 0.72)
+        t_fs_dual.add(ch, 1.0, 0.56)
+        t_fs_dual.add(ch, 2.5, 0.76)
+        t_fs_dual.add(ch, 1.5, 0.58)
 
-    t_blues_harp.seek(B_M2)
-    t_blues_harp.seq(ATLAS_A)      # 40..48 (cross-harp draw-bend + hand-cup wah!)
-    t_blues_harp.seek(B_M2 + 16)
-    t_blues_harp.seq(ATLAS_B)      # 56..64
-    t_blues_harp.seek(B_M2 + 32)
-    t_blues_harp.seq(ATLAS_A)      # 72..80
-    t_blues_harp.seek(B_M2 + 48)
-    t_blues_harp.seq(ATLAS_B)      # 88..96
-    t_blues_harp.seq([("G4", 1.5, 0.84), ("F4", 1.5, 0.82), ("D4", 5.0, 0.86)])
+    t_hardanger.seek(B_M2)
+    t_hardanger.seq(ATLAS_A)      # 40..48
+    t_hardanger.seek(B_M2 + 16)
+    t_hardanger.seq(ATLAS_B)      # 56..64
+    t_hardanger.seek(B_M2 + 32)
+    t_hardanger.seq(ATLAS_A)      # 72..80
+    t_hardanger.seek(B_M2 + 48)
+    t_hardanger.seq(ATLAS_B)      # 88..96
+    t_hardanger.seq([("G4", 1.5, 0.84), ("F4", 1.5, 0.82), ("D4", 5.0, 0.86)])
 
-    t_chrom_harp.seek(B_M2 + 8)
-    t_chrom_harp.seq(ATLAS_B)      # 48..56 (Toots chromatic jazz answer!)
-    t_chrom_harp.seek(B_M2 + 24)
-    t_chrom_harp.seq(ATLAS_A)      # 64..72
-    t_chrom_harp.seek(B_M2 + 40)
-    t_chrom_harp.seq(ATLAS_HIGH)   # 80..88
+    t_toypiano.seek(B_M2 + 8)
+    t_toypiano.seq(ATLAS_HIGH)    # 48..56 (1872 Schoenhut bright steel-rod answer!)
+    t_toypiano.seek(B_M2 + 24)
+    t_toypiano.seq(ATLAS_A)       # 64..72
+    t_toypiano.seek(B_M2 + 40)
+    t_toypiano.seq(ATLAS_HIGH)    # 80..88
 
-    t_tzero_gtr.seek(B_M2 + 24)
-    for ch in m2_chords[3:]:
-        t_tzero_gtr.add(ch, 8.0, 0.62)
+    # Excite 5-voice marimba resonator rhythmically while live `tune` tracks chord changes!
+    t_res_marimba.seek(B_M2)
+    for _ in range(16):
+        t_res_marimba.seq([
+            ("D3", 0.75, 0.80), ("D3", 0.75, 0.68), ("D3", 0.5, 0.74),
+            ("D3", 1.0, 0.82), ("D3", 1.0, 0.70),
+        ])
+
+    t_odaiko.seek(B_M2)
+    for i in range(16):
+        if i == 15:
+            t_odaiko.add("D1", 4.0, 0.90)  # festival roll crescendo into M3!
+        else:
+            t_odaiko.seq([
+                ("D1", 1.0, 0.88), ("R", 0.5, None), ("D1", 0.5, 0.72),
+                ("D1", 1.0, 0.84), ("D1", 0.5, 0.74), ("D1", 0.5, 0.80),
+            ])
+
+    t_grancassa.seek(B_M2)
+    for _ in range(16):
+        t_grancassa.seq([("D1", 2.0, 0.76), ("R", 2.0, None)])
+
+    t_bendir.seek(B_M2)
+    for _ in range(16):
+        t_bendir.seq([
+            ("D2", 0.75, 0.76), ("A2", 0.25, 0.62), ("D2", 0.5, 0.70), ("A2", 0.5, 0.64),
+            ("D2", 0.75, 0.78), ("A2", 0.25, 0.60), ("D2", 0.5, 0.72), ("A2", 0.5, 0.66),
+        ])
 
     t_fretless.seek(B_M2)
     for r in m2_roots:
         t_fretless.seq([
-            (r, 1.5, 0.86), (r, 0.5, 0.66), ("R", 0.5, None), (r, 1.0, 0.78), ("A2", 0.5, 0.74),
-            (r, 1.5, 0.84), ("C3", 0.5, 0.72), ("G2", 1.0, 0.78), ("A2", 1.0, 0.80),
+            (r, 1.5, 0.84), (r, 0.5, 0.66), ("R", 0.5, None), (r, 1.0, 0.76), ("A2", 0.5, 0.72),
+            (r, 1.5, 0.82), ("C3", 0.5, 0.70), ("G2", 1.0, 0.76), ("A2", 1.0, 0.78),
         ])
-
-    t_cabasa.seek(B_M2)
-    for _ in range(16):
-        t_cabasa.seq([
-            ("D4", 0.75, 0.78), ("D4", 0.25, 0.56), ("D4", 0.5, 0.74), ("D4", 0.5, 0.50),
-            ("D4", 0.75, 0.82), ("D4", 0.25, 0.60), ("D4", 0.5, 0.72), ("D4", 0.5, 0.58),
-        ])
-
-    t_sub_kick.seek(B_M2)
-    for _ in range(16):
-        t_sub_kick.seq([("D1", 0.75, 0.86), ("R", 0.25, None), ("D1", 1.0, 0.78), ("D1", 0.75, 0.84), ("R", 0.25, None), ("D1", 1.0, 0.80)])
 
     # =========================================================================
-    # M3 (104..168b @ 112 bpm 4/4): Dub Melodica, Flared-Bell Suona & Bahia Capoeira
+    # M3 (104..168b @ 112 bpm 4/4): Black Sea Kemenche, Renaissance Consort & Timbale Cascara
     # =========================================================================
-    t_melodica.seek(B_M3)
-    t_melodica.seq(ATLAS_A)        # 104..112 (Augustus Pablo Space-Echo dub melodica!)
-    t_melodica.seek(B_M3 + 16)
-    t_melodica.seq(ATLAS_B)        # 120..128
-    t_melodica.seek(B_M3 + 32)
-    t_melodica.seq(ATLAS_A)        # 136..144
-    t_melodica.seek(B_M3 + 48)
-    t_melodica.seq(ATLAS_B)        # 152..160
+    t_kemenche.seek(B_M3)
+    t_kemenche.seq(ATLAS_A)        # 104..112
+    t_kemenche.seek(B_M3 + 16)
+    t_kemenche.seq(ATLAS_B)        # 120..128
+    t_kemenche.seek(B_M3 + 32)
+    t_kemenche.seq(ATLAS_A)        # 136..144
+    t_kemenche.seek(B_M3 + 48)
+    t_kemenche.seq(ATLAS_B)        # 152..160
 
-    t_suona.seek(B_M3 + 8)
-    t_suona.seq(ATLAS_B)           # 112..120 (Chinese festive flared-bell suona!)
-    t_suona.seek(B_M3 + 24)
-    t_suona.seq(ATLAS_HIGH)        # 128..136
-    t_suona.seek(B_M3 + 40)
-    t_suona.seq(ATLAS_B)           # 144..152
-    t_suona.seek(B_M3 + 56)
-    t_suona.seq([("A4", 1.0, 0.86), ("G4", 1.0, 0.82), ("F4", 1.0, 0.80), ("E4", 1.0, 0.78), ("D4", 4.0, 0.84)])
+    t_crumhorn.seek(B_M3 + 8)
+    t_crumhorn.seq(ATLAS_B)        # 112..120 (Renaissance capped double-reed buzz!)
+    t_crumhorn.seek(B_M3 + 40)
+    t_crumhorn.seq(ATLAS_B)        # 144..152
 
-    t_mandolin.seek(B_M3)
-    for ch in ["D4,A4", "C4,G4", "Bb3,F4", "A3,E4", "D4,A4", "G3,D4", "C4,G4", "A3,E4"]:
-        t_mandolin.seq([(ch, 2.0, 0.72), (ch, 2.0, 0.62), (ch, 2.0, 0.74), (ch, 2.0, 0.64)])
+    t_cornett.seek(B_M3 + 24)
+    t_cornett.seq(ATLAS_HIGH)      # 128..136 (Curved wooden lip-reed horn!)
+    t_cornett.seek(B_M3 + 56)
+    t_cornett.seq([("A4", 1.0, 0.84), ("G4", 1.0, 0.80), ("F4", 1.0, 0.78), ("E4", 1.0, 0.76), ("D4", 4.0, 0.82)])
 
-    t_berimbau.seek(B_M3)
+    t_regal.seek(B_M3)
+    for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "A2,E3,C4", "D3,A3,F4", "G2,D3,B3", "C3,G3,E4", "A2,E3,C#4"]:
+        t_regal.seq([(ch, 2.0, 0.66), (ch, 2.0, 0.58), (ch, 2.0, 0.68), (ch, 2.0, 0.60)])
+
+    t_kazoo.seek(B_M3 + 16)
+    t_kazoo.seq([("D4", 0.5, 0.72), ("F4", 0.5, 0.76), ("A4", 1.0, 0.80), ("G4", 1.0, 0.74), ("F4", 1.0, 0.72), ("R", 4.0, None)])
+    t_kazoo.seek(B_M3 + 48)
+    t_kazoo.seq([("A4", 0.5, 0.78), ("G4", 0.5, 0.74), ("F4", 1.0, 0.76), ("E4", 1.0, 0.72), ("D4", 1.0, 0.78), ("R", 4.0, None)])
+
+    t_res_membrane.seek(B_M3)
     for _ in range(16):
-        t_berimbau.seq([
-            ("G2", 0.5, 0.68), ("G2", 0.5, 0.86), ("A2", 1.0, 0.92),
-            ("G2", 0.5, 0.64), ("A2", 0.75, 0.88), ("G2", 0.75, 0.76),
+        t_res_membrane.seq([("D3", 1.5, 0.70), ("D3", 1.0, 0.64), ("D3", 1.5, 0.72)])
+
+    t_timbale.seek(B_M3)
+    for _ in range(16):
+        t_timbale.seq([
+            ("D3", 0.5, 0.76), ("A3", 0.5, 0.84), ("D3", 0.5, 0.68), ("A3", 0.5, 0.82),
+            ("D3", 0.75, 0.80), ("A3", 0.5, 0.74), ("D3", 0.75, 0.86),
         ])
 
-    t_cuica.seek(B_M3)
-    for _ in range(16):
-        t_cuica.seq([
-            ("R", 0.5, None), ("D3", 0.5, 0.76), ("A3", 0.5, 0.84), ("R", 0.5, None),
-            ("F3", 0.75, 0.82), ("D3", 0.5, 0.70), ("G3", 0.75, 0.86),
-        ])
+    t_tom.seek(B_M3)
+    for i in range(16):
+        if i % 4 == 3:
+            t_tom.seq([("D2", 0.5, 0.82), ("C2", 0.5, 0.80), ("A1", 0.5, 0.84), ("G1", 0.5, 0.86),
+                       ("D2", 0.5, 0.82), ("A1", 0.5, 0.86), ("G1", 0.5, 0.88), ("D1", 0.5, 0.90)])
+        else:
+            t_tom.seq([("D2", 1.0, 0.78), ("R", 1.0, None), ("A1", 0.75, 0.74), ("G1", 1.25, 0.78)])
 
     t_guimbri.seek(B_M3)
     for r in ["D2", "C2", "Bb1", "A1", "D2", "G1", "F1", "A1"]:
         t_guimbri.seq([
-            (r, 1.5, 0.86), (r, 0.5, 0.72), ("A2", 1.0, 0.78), (r, 1.0, 0.80),
-            (r, 1.5, 0.84), ("G2", 0.5, 0.70), ("F2", 1.0, 0.76), (r, 1.0, 0.82),
+            (r, 1.5, 0.84), (r, 0.5, 0.70), ("A2", 1.0, 0.76), (r, 1.0, 0.78),
+            (r, 1.5, 0.82), ("G2", 0.5, 0.68), ("F2", 1.0, 0.74), (r, 1.0, 0.80),
         ])
 
-    t_sub_kick.seek(B_M3)
-    for _ in range(16):
-        t_sub_kick.seq([("D1", 1.0, 0.82), ("R", 1.0, None), ("D1", 0.75, 0.74), ("D1", 1.25, 0.80)])
-
     # =========================================================================
-    # M4 (168..240b @ 106 bpm 4/4): Flutter-Tongue Concert Flute, Laser Acid & Zero-Cutoff CS-80
+    # M4 (168..240b @ 106 bpm 4/4): Bode FreqEcho Spiral, Flexatone & Plate Resonator Lab
     # =========================================================================
-    acid_bar_a = [
-        ("D2", 0.5, 0.90), ("D2", 0.25, 0.52), ("D3", 0.5, 0.86), ("F2", 0.25, 0.50),
-        ("A2", 0.5, 0.92), ("G2", 0.5, 0.54), ("F2", 0.5, 0.84), ("C2", 0.5, 0.52), ("D2", 0.5, 0.88),
+    bode_bar_a = [
+        ("D2", 0.5, 0.86), ("D2", 0.25, 0.54), ("D3", 0.5, 0.84), ("F2", 0.25, 0.52),
+        ("A2", 0.5, 0.88), ("G2", 0.5, 0.56), ("F2", 0.5, 0.82), ("C2", 0.5, 0.54), ("D2", 0.5, 0.86),
     ]
-    acid_bar_b = [
-        ("D2", 0.5, 0.92), ("A2", 0.25, 0.54), ("C3", 0.5, 0.90), ("A2", 0.25, 0.50),
-        ("G2", 0.5, 0.88), ("F2", 0.5, 0.56), ("E2", 0.5, 0.84), ("G2", 0.5, 0.60), ("A2", 0.5, 0.92),
+    bode_bar_b = [
+        ("D2", 0.5, 0.88), ("A2", 0.25, 0.56), ("C3", 0.5, 0.86), ("A2", 0.25, 0.52),
+        ("G2", 0.5, 0.84), ("F2", 0.5, 0.58), ("E2", 0.5, 0.82), ("G2", 0.5, 0.62), ("A2", 0.5, 0.88),
     ]
-    t_laser_acid.seek(B_M4)
+    t_fs_bode.seek(B_M4)
     for i in range(18):
-        t_laser_acid.seq(acid_bar_a if i % 2 == 0 else acid_bar_b)
+        t_fs_bode.seq(bode_bar_a if i % 2 == 0 else bode_bar_b)
 
-    t_cs80.seek(B_M4)
+    t_fs_barber.seek(B_M4)
     for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "A2,E3,C4",
                "D3,A3,F4", "G2,D3,B3", "Bb2,F3,D4", "A2,E3,C#4", "D3,A3,D4"]:
-        t_cs80.add(ch, 8.0, 0.68)
+        t_fs_barber.add(ch, 8.0, 0.62)
 
-    t_concert_fl.seek(B_M4 + 8)
-    t_concert_fl.seq(ATLAS_A)      # 176..184 (silver concert flute + rolled-R flutter tongue!)
-    t_concert_fl.seq(ATLAS_B)      # 184..192
-    t_concert_fl.seek(B_M4 + 32)
-    t_concert_fl.seq(ATLAS_HIGH)   # 200..208
-    t_concert_fl.seq(ATLAS_B)      # 208..216
-    t_concert_fl.seek(B_M4 + 56)
-    t_concert_fl.seq(ATLAS_HIGH)   # 224..232
-    t_concert_fl.seq([("A5", 2.0, 0.88), ("G5", 2.0, 0.84), ("F5", 2.0, 0.82), ("D5", 2.0, 0.84)])
+    t_fs_echo.seek(B_M4)
+    t_fs_echo.seq(ATLAS_A)      # 168..176 (Valhalla FreqEcho pitch-spiralling lead!)
+    t_fs_echo.seq(ATLAS_B)      # 176..184
+    t_fs_echo.seek(B_M4 + 32)
+    t_fs_echo.seq(ATLAS_HIGH)   # 200..208
+    t_fs_echo.seq(ATLAS_B)      # 208..216
+    t_fs_echo.seek(B_M4 + 56)
+    t_fs_echo.seq(ATLAS_HIGH)   # 224..232
+    t_fs_echo.seq([("A5", 2.0, 0.84), ("G5", 2.0, 0.80), ("F5", 2.0, 0.78), ("D5", 2.0, 0.82)])
 
-    t_mistress_dx.seek(B_M4)
-    for ch in ["D3,F3,A3,C4", "C3,E3,G3,B3", "Bb2,F3,A3,D4", "A2,E3,G3,C4",
-               "D3,F3,A3,E4", "G2,D3,F3,B3", "Bb2,F3,A3,D4", "A2,E3,G3,C#4", "D3,F3,A3,D4"]:
-        t_mistress_dx.seq([(ch, 2.0, 0.74), (ch, 2.0, 0.62), (ch, 2.0, 0.78), (ch, 2.0, 0.64)])
+    t_stylophone.seek(B_M4 + 16)
+    t_stylophone.seq(ATLAS_A)   # 184..192 (1968 Dubreq buzzing pocket synth!)
+    t_stylophone.seq(ATLAS_B)   # 192..200
+    t_stylophone.seek(B_M4 + 48)
+    t_stylophone.seq(ATLAS_A)   # 216..224
 
-    t_prism_pluck.seek(B_M4 + 32)
-    t_prism_pluck.seq(ATLAS_A)
-    t_prism_pluck.seq(ATLAS_B)
-    t_prism_pluck.seq(ATLAS_A)
-    t_prism_pluck.seq(ATLAS_B)
-    t_prism_pluck.seq([("D5", 2.0, 0.86), ("C5", 2.0, 0.82), ("A4", 2.0, 0.80), ("D4", 2.0, 0.78)])
+    t_flexatone.seek(B_M4 + 8)
+    for n in ["A4", "D5", "F4", "C5", "G4", "A4", "D5", "F4"]:
+        t_flexatone.add(n, 4.0, 0.66)
+        t_flexatone.add("R", 4.0, None)
 
-    t_sub_kick.seek(B_M4)
+    t_res_plate.seek(B_M4)
     for _ in range(18):
-        t_sub_kick.seq([
-            ("D1", 1.0, 0.90), ("D1", 1.0, 0.86), ("D1", 1.0, 0.90), ("D1", 0.5, 0.84), ("D1", 0.5, 0.72),
-        ])
+        t_res_plate.add("D3", 4.0, 0.64)
 
-    t_spring_snare.seek(B_M4)
+    t_fs_bell.seek(B_M4)
+    for _ in range(18):
+        t_fs_bell.seq([("R", 1.0, None), ("D4", 1.0, 0.78), ("R", 1.0, None), ("A4", 1.0, 0.82)])
+
+    t_grancassa.seek(B_M4)
+    for _ in range(18):
+        t_grancassa.seq([("D1", 1.0, 0.88), ("D1", 1.0, 0.82), ("D1", 1.0, 0.88), ("D1", 0.5, 0.80), ("D1", 0.5, 0.70)])
+
+    t_tom.seek(B_M4)
     for i in range(18):
         if i % 4 == 3:
-            t_spring_snare.seq([
-                ("R", 1.0, None), ("D3", 0.75, 0.90), ("D3", 0.25, 0.66), ("R", 0.5, None),
-                ("D3", 0.5, 0.78), ("D3", 0.5, 0.84), ("D3", 0.5, 0.94),
-            ])
+            t_tom.seq([("R", 1.0, None), ("D2", 0.75, 0.86), ("C2", 0.25, 0.66), ("A1", 0.5, 0.78),
+                       ("G1", 0.5, 0.82), ("D2", 0.5, 0.84), ("A1", 0.5, 0.90)])
         else:
-            t_spring_snare.seq([
-                ("R", 1.0, None), ("D3", 0.75, 0.90), ("D3", 0.25, 0.60),
-                ("R", 0.75, None), ("D3", 0.25, 0.64), ("D3", 1.0, 0.92),
-            ])
+            t_tom.seq([("R", 1.0, None), ("D2", 0.75, 0.84), ("A1", 0.25, 0.62), ("R", 1.0, None), ("G1", 1.0, 0.86)])
 
     # =========================================================================
-    # M5 (240..288b @ 122 bpm 3/4): Folk Tremolo Harp, Sparkling Piccolo & Andean 3/4 Scherzo
+    # M5 (240..288b @ 122 bpm 3/4): Omnichord Harp, Toy Piano & Viol 3/4 Waltz
     # =========================================================================
     waltz_chords = [
         "D3,F3,A3", "C3,E3,G3", "Bb2,D3,F3", "A2,E3,G3",
         "D3,F3,A3", "G2,D3,B3", "C3,G3,E4", "A2,E3,C#4",
     ]
-    t_solina_pad.seek(B_M5)
+    t_omnichord.seek(B_M5)
     for ch in waltz_chords:
-        t_solina_pad.add(ch, 6.0, 0.64)
+        t_omnichord.add(ch, 6.0, 0.74)
 
-    t_charango.seek(B_M5)
+    t_viol.seek(B_M5)
     for ch in waltz_chords:
-        t_charango.seq([(ch, 1.0, 0.74), (ch, 0.5, 0.56), (ch, 1.5, 0.70), (ch, 1.0, 0.76), (ch, 0.5, 0.58), (ch, 1.5, 0.72)])
+        t_viol.seq([(ch, 3.0, 0.64), (ch, 3.0, 0.60)])
 
-    t_trem_harp.seek(B_M5)
-    t_trem_harp.seq(ATLAS_WALTZ)   # 240..252 (Folk wet-detuned tremolo harmonica!)
-    t_trem_harp.seek(B_M5 + 24)
-    t_trem_harp.seq(ATLAS_WALTZ)   # 264..276
+    t_cornett.seek(B_M5)
+    t_cornett.seq(ATLAS_WALTZ)    # 240..252
+    t_cornett.seek(B_M5 + 24)
+    t_cornett.seq(ATLAS_WALTZ)    # 264..276
 
-    t_piccolo.seek(B_M5 + 12)
-    t_piccolo.seq([(p.replace("4", "5"), d, v) for p, d, v in ATLAS_WALTZ])  # 252..264 (sparkling high piccolo!)
-    t_piccolo.seek(B_M5 + 36)
-    t_piccolo.seq([
-        ("A5", 1.5, 0.82), ("G5", 1.5, 0.78), ("F5", 1.5, 0.80), ("E5", 1.5, 0.76),
-        ("D5", 3.0, 0.84), ("A4", 3.0, 0.76),
+    t_toypiano.seek(B_M5 + 12)
+    t_toypiano.seq([(p.replace("4", "5"), d, v) for p, d, v in ATLAS_WALTZ])  # 252..264
+    t_toypiano.seek(B_M5 + 36)
+    t_toypiano.seq([
+        ("A5", 1.5, 0.80), ("G5", 1.5, 0.76), ("F5", 1.5, 0.78), ("E5", 1.5, 0.74),
+        ("D5", 3.0, 0.82), ("A4", 3.0, 0.74),
     ])
 
-    t_angklung.seek(B_M5)
-    for n in ["D5", "A4", "F4", "C5", "G4", "D5", "F4", "A4",
-              "D5", "G4", "B4", "E5", "A4", "C5", "E4", "A4"]:
-        t_angklung.add(n, 3.0, 0.72)
+    t_hardanger.seek(B_M5 + 12)
+    t_hardanger.seq([(p, d, round(v * 0.72, 2)) for p, d, v in ATLAS_WALTZ])
+    t_hardanger.seek(B_M5 + 36)
+    t_hardanger.seq([("F4", 3.0, 0.70), ("E4", 3.0, 0.68), ("D4", 6.0, 0.74)])
+
+    t_res_string.seek(B_M5)
+    for _ in range(16):
+        t_res_string.add("D3", 3.0, 0.66)
 
     t_upright.seek(B_M5)
     for r in ["D2", "C2", "Bb1", "A1", "D2", "G1", "C2", "A1"]:
         t_upright.seq([(r, 1.0, 0.84), ("A2", 1.0, 0.70), ("F2", 1.0, 0.74), (r, 1.0, 0.82), ("G2", 1.0, 0.72), ("A2", 1.0, 0.76)])
 
-    t_tamb.seek(B_M5)
+    t_bendir.seek(B_M5)
     for _ in range(16):
-        t_tamb.seq([("D4", 1.0, 0.76), ("D4", 1.0, 0.60), ("D4", 1.0, 0.66)])
+        t_bendir.seq([("D2", 1.0, 0.76), ("A2", 1.0, 0.60), ("A2", 1.0, 0.64)])
 
-    t_sub_kick.seek(B_M5)
+    t_timbale.seek(B_M5)
     for _ in range(16):
-        t_sub_kick.seq([("D1", 2.0, 0.80), ("D1", 1.0, 0.64)])
+        t_timbale.seq([("R", 1.0, None), ("D3", 1.0, 0.62), ("A3", 1.0, 0.66)])
 
     # =========================================================================
-    # M6 (288..352b @ 102 bpm 4/4): Silver Alto Flute, Chromatic Velvet & Through-Zero Bridge
+    # M6 (288..352b @ 102 bpm 4/4): Hushed Sarangi Tarab, Viola da Gamba & Glass Plate Bridge
     # =========================================================================
-    t_alto_fl.seek(B_M6)
-    t_alto_fl.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_A])  # 288..296
-    t_alto_fl.seek(B_M6 + 24)
-    t_alto_fl.seq([(p, d, round(v * 0.66, 2)) for p, d, v in ATLAS_B])  # 312..320
+    t_erhu.seek(B_M6)
+    t_erhu.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_A])  # 288..296
+    t_erhu.seek(B_M6 + 24)
+    t_erhu.seq([(p, d, round(v * 0.66, 2)) for p, d, v in ATLAS_B])  # 312..320
 
-    t_chrom_harp.seek(B_M6 + 12)
-    t_chrom_harp.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_B])  # 300..308
-    t_chrom_harp.seek(B_M6 + 40)
-    t_chrom_harp.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_A])  # 328..336
+    t_sarangi.seek(B_M6 + 12)
+    t_sarangi.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_B])  # 300..308
+    t_sarangi.seek(B_M6 + 40)
+    t_sarangi.seq([(p, d, round(v * 0.64, 2)) for p, d, v in ATLAS_A])  # 328..336
 
-    t_cs80.seek(B_M6)
+    t_viol.seek(B_M6)
     for ch in ["D3,A3,F4", "F3,C4,A4", "C3,G3,E4", "Bb2,F3,D4", "G2,D3,B3", "A2,E3,C4", "D3,A3,F4", "A2,E3,C#4"]:
-        t_cs80.add(ch, 8.0, 0.44)
+        t_viol.add(ch, 8.0, 0.44)
 
-    t_litho.seek(B_M6)
-    for n in ["D5", "A5", "F5", "C5", "A4", "D5", "E5", "A5",
-              "F5", "C5", "A5", "G5", "D5", "F5", "A4", "D5"]:
-        t_litho.add(n, 4.0, 0.46)
+    t_serpent.seek(B_M6)
+    for n in ["D2", "F2", "C2", "Bb1", "G1", "A1", "D2", "A1"]:
+        t_serpent.add(n, 8.0, 0.40)
 
-    t_cristal.seek(B_M6)
-    for ch in ["D4,A4", "F4,C5", "C4,G4", "Bb3,F4", "G3,D4", "A3,E4", "D4,F4", "A3,E4"]:
-        t_cristal.add(ch, 8.0, 0.46)
+    t_res_plate.seek(B_M6)
+    for _ in range(8):
+        t_res_plate.add("D3", 8.0, 0.44)
 
-    t_tzero_gtr.seek(B_M6 + 16)
-    t_tzero_gtr.seq([(p, d, round(v * 0.70, 2)) for p, d, v in ATLAS_A])
-    t_tzero_gtr.seek(B_M6 + 48)
-    t_tzero_gtr.seq([(p, d, round(v * 0.72, 2)) for p, d, v in ATLAS_B])
+    t_res_tube.seek(B_M6)
+    for _ in range(8):
+        t_res_tube.add("D3", 8.0, 0.40)
 
-    t_prism_pluck.seek(B_M6 + 16)
+    t_fs_barber.seek(B_M6 + 16)
     for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "A2,E3,C4", "D3,A3,F4", "A2,E3,C#4"]:
-        t_prism_pluck.add(ch, 8.0, 0.50)
+        t_fs_barber.add(ch, 8.0, 0.42)
 
     # =========================================================================
-    # M7 (352..464b @ 116 bpm 4/4): Grand Cross-Harp, Silver Flute & Dispersed Finale + Coda
-    #   352..384 (32b): Faithful M2 Cross-Harp + Chromatic + Dimension-D + Fretless Chorus Return
-    #   384..432 (48b): Grand z78+z77 Atlas Climax (Blues Harp + Concert Flutter + Piccolo +
-    #                   Suona + Melodica + Zero-Cutoff CS-80 + Laser Acid + Spring Snare +
-    #                   Electric Mistress DX + Berimbau + Cuica + Mandolin)
-    #   432..464 (32b): Hushed M1 Dawn Coda (Alto Flute + Recorder + Bass Harp + Vargan +
-    #                   Cristal + CS-80 fading cleanly down to cutoff = 0.00!)
+    # M7 (352..464b @ 116 bpm 4/4): Grand Taiko, Silk Fiddles, Consort & Spiral Finale + Coda
+    #   352..384 (32b): Faithful M2 Return (O-Daiko + Hardanger + Marimba Resonator + Toypiano + Dual Rhodes)
+    #   384..432 (48b): Full ALL-6 z79 Atlas Climax
+    #   432..464 (32b): Hushed M1 Dawn Coda (Morinkhuur + Erhu + Viol + Serpent + Tube Resonator)
     # =========================================================================
-    t_dim_rhodes.seek(B_M7)
+    t_fs_dual.seek(B_M7)
     for ch in m2_chords[:4]:
-        t_dim_rhodes.add(ch, 3.0, 0.74)
-        t_dim_rhodes.add(ch, 1.0, 0.56)
-        t_dim_rhodes.add(ch, 2.5, 0.78)
-        t_dim_rhodes.add(ch, 1.5, 0.60)
+        t_fs_dual.add(ch, 3.0, 0.72)
+        t_fs_dual.add(ch, 1.0, 0.56)
+        t_fs_dual.add(ch, 2.5, 0.76)
+        t_fs_dual.add(ch, 1.5, 0.58)
 
-    t_blues_harp.seek(B_M7)
-    t_blues_harp.seq(ATLAS_A)      # 352..360 (exact M2 return!)
-    t_blues_harp.seek(B_M7 + 16)
-    t_blues_harp.seq(ATLAS_B)      # 368..376
-    t_blues_harp.seek(B_M7 + 32)
-    t_blues_harp.seq(ATLAS_A)      # 384..392 (climax!)
-    t_blues_harp.seq(ATLAS_B)      # 392..400
-    t_blues_harp.seq(ATLAS_HIGH)   # 400..408
-    t_blues_harp.seq(ATLAS_B)      # 408..416
-    t_blues_harp.seq([("A4", 2.0, 0.88), ("G4", 2.0, 0.84), ("F4", 2.0, 0.82), ("D4", 10.0, 0.86)])
+    t_hardanger.seek(B_M7)
+    t_hardanger.seq(ATLAS_A)      # 352..360 (exact M2 return!)
+    t_hardanger.seek(B_M7 + 16)
+    t_hardanger.seq(ATLAS_B)      # 368..376
 
-    t_chrom_harp.seek(B_M7 + 8)
-    t_chrom_harp.seq(ATLAS_B)      # 360..368
-    t_chrom_harp.seek(B_M7 + 24)
-    t_chrom_harp.seq(ATLAS_A)      # 376..384
+    t_toypiano.seek(B_M7 + 8)
+    t_toypiano.seq(ATLAS_HIGH)    # 360..368
+    t_toypiano.seek(B_M7 + 24)
+    t_toypiano.seq(ATLAS_A)       # 376..384
+
+    t_res_marimba.seek(B_M7)
+    for _ in range(20):           # 352..432 (M2 return + full climax!)
+        t_res_marimba.seq([
+            ("D3", 0.75, 0.80), ("D3", 0.75, 0.68), ("D3", 0.5, 0.74),
+            ("D3", 1.0, 0.82), ("D3", 1.0, 0.70),
+        ])
+
+    t_odaiko.seek(B_M7)
+    for i in range(20):           # 352..432
+        if i in (7, 19):
+            t_odaiko.add("D1", 4.0, 0.92)  # O-Daiko roll crescendo!
+        else:
+            t_odaiko.seq([
+                ("D1", 1.0, 0.88), ("R", 0.5, None), ("D1", 0.5, 0.74),
+                ("D1", 1.0, 0.86), ("D1", 0.5, 0.76), ("D1", 0.5, 0.82),
+            ])
+
+    t_grancassa.seek(B_M7)
+    for _ in range(20):
+        t_grancassa.seq([("D1", 2.0, 0.80), ("R", 2.0, None)])
+
+    t_bendir.seek(B_M7)
+    for _ in range(20):
+        t_bendir.seq([
+            ("D2", 0.75, 0.76), ("A2", 0.25, 0.62), ("D2", 0.5, 0.70), ("A2", 0.5, 0.64),
+            ("D2", 0.75, 0.78), ("A2", 0.25, 0.60), ("D2", 0.5, 0.72), ("A2", 0.5, 0.66),
+        ])
 
     t_fretless.seek(B_M7)
     for r in m2_roots + ["D2", "D2"]:
         t_fretless.seq([
-            (r, 1.5, 0.86), (r, 0.5, 0.66), ("R", 0.5, None), (r, 1.0, 0.78), ("A2", 0.5, 0.74),
-            (r, 1.5, 0.84), ("C3", 0.5, 0.72), ("G2", 1.0, 0.78), ("A2", 1.0, 0.80),
+            (r, 1.5, 0.84), (r, 0.5, 0.66), ("R", 0.5, None), (r, 1.0, 0.76), ("A2", 0.5, 0.72),
+            (r, 1.5, 0.82), ("C3", 0.5, 0.70), ("G2", 1.0, 0.76), ("A2", 1.0, 0.78),
         ])
 
-    t_cabasa.seek(B_M7)
-    for _ in range(8):
-        t_cabasa.seq([
-            ("D4", 0.75, 0.78), ("D4", 0.25, 0.56), ("D4", 0.5, 0.74), ("D4", 0.5, 0.50),
-            ("D4", 0.75, 0.82), ("D4", 0.25, 0.60), ("D4", 0.5, 0.72), ("D4", 0.5, 0.58),
-        ])
+    # 384..432 (48b): Full ALL-6 z79 Climax!
+    t_erhu.seek(B_M7 + 32)
+    t_erhu.seq(ATLAS_A)
+    t_erhu.seq(ATLAS_B)
+    t_erhu.seq(ATLAS_HIGH)
+    t_erhu.seq(ATLAS_B)
+    t_erhu.seq([("A4", 2.0, 0.88), ("G4", 2.0, 0.84), ("F4", 2.0, 0.82), ("D4", 10.0, 0.86)])
 
-    t_sub_kick.seek(B_M7)
-    for _ in range(8):
-        t_sub_kick.seq([("D1", 0.75, 0.86), ("R", 0.25, None), ("D1", 1.0, 0.78), ("D1", 0.75, 0.84), ("R", 0.25, None), ("D1", 1.0, 0.80)])
-    for _ in range(12):  # 384..432
-        t_sub_kick.seq([
-            ("D1", 1.0, 0.90), ("D1", 0.5, 0.70), ("R", 0.5, None),
-            ("D1", 1.0, 0.88), ("D1", 0.5, 0.74), ("R", 0.5, None),
-        ])
+    t_kemenche.seek(B_M7 + 48)
+    t_kemenche.seq(ATLAS_A)
+    t_kemenche.seq(ATLAS_B)
+    t_kemenche.seq(ATLAS_A)
+    t_kemenche.seq([("D5", 4.0, 0.84), ("A4", 4.0, 0.80)])
 
-    # 384..432 (48b): Full Climax!
-    t_spring_snare.seek(B_M7 + 32)
-    for i in range(12):
-        if i % 4 == 3:
-            t_spring_snare.seq([
-                ("R", 1.0, None), ("D3", 0.75, 0.90), ("D3", 0.25, 0.68), ("D3", 0.5, 0.76),
-                ("D3", 0.5, 0.84), ("D3", 0.5, 0.88), ("D3", 0.5, 0.94),
-            ])
-        else:
-            t_spring_snare.seq([("R", 1.0, None), ("D3", 1.0, 0.90), ("R", 1.0, None), ("D3", 1.0, 0.92)])
+    t_cornett.seek(B_M7 + 32)
+    t_cornett.seq(ATLAS_HIGH)
+    t_cornett.seq(ATLAS_B)
+    t_cornett.seq(ATLAS_HIGH)
+    t_cornett.seq(ATLAS_B)
+    t_cornett.seq([("A5", 2.0, 0.84), ("G5", 2.0, 0.80), ("F5", 2.0, 0.78), ("D5", 10.0, 0.82)])
 
-    t_laser_acid.seek(B_M7 + 32)
-    for i in range(12):
-        t_laser_acid.seq(acid_bar_a if i % 2 == 0 else acid_bar_b)
-
-    t_mistress_dx.seek(B_M7 + 32)
-    for ch in ["D3,F3,A3,C4", "C3,E3,G3,B3", "Bb2,F3,A3,D4", "A2,E3,G3,C#4", "D3,F3,A3,D4", "D3,A3,D4,F4"]:
-        t_mistress_dx.seq([(ch, 2.0, 0.76), (ch, 2.0, 0.64), (ch, 2.0, 0.78), (ch, 2.0, 0.66)])
-
-    t_cs80.seek(B_M7 + 32)
+    t_regal.seek(B_M7 + 32)
     for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "A2,E3,C#4", "D3,A3,D4", "D3,A3,F4"]:
-        t_cs80.add(ch, 8.0, 0.66)
+        t_regal.seq([(ch, 2.0, 0.68), (ch, 2.0, 0.58), (ch, 2.0, 0.70), (ch, 2.0, 0.60)])
 
-    t_concert_fl.seek(B_M7 + 32)
-    t_concert_fl.seq(ATLAS_HIGH)
-    t_concert_fl.seq(ATLAS_B)
-    t_concert_fl.seq(ATLAS_HIGH)
-    t_concert_fl.seq(ATLAS_B)
-    t_concert_fl.seq(ATLAS_HIGH)
-    t_concert_fl.seq([("A5", 2.0, 0.88), ("G5", 2.0, 0.84), ("F5", 2.0, 0.82), ("D5", 2.0, 0.86)])
+    t_omnichord.seek(B_M7 + 32)
+    for ch in ["D3,F3,A3", "C3,E3,G3", "Bb2,D3,F3", "A2,E3,C#4", "D3,F3,A3", "D3,A3,D4"]:
+        t_omnichord.add(ch, 8.0, 0.72)
 
-    t_suona.seek(B_M7 + 48)
-    t_suona.seq(ATLAS_A)
-    t_suona.seq(ATLAS_B)
-    t_suona.seq(ATLAS_A)
-    t_suona.seq([("D5", 4.0, 0.86), ("A4", 4.0, 0.82)])
+    t_fs_echo.seek(B_M7 + 32)
+    t_fs_echo.seq(ATLAS_HIGH)
+    t_fs_echo.seq(ATLAS_B)
+    t_fs_echo.seq(ATLAS_HIGH)
+    t_fs_echo.seq([("A5", 4.0, 0.82), ("F5", 4.0, 0.78), ("D5", 16.0, 0.80)])
 
-    t_melodica.seek(B_M7 + 32)
-    for ch in ["D4,A4", "C4,G4", "Bb3,F4", "A3,E4", "D4,A4", "D4,F4"]:
-        t_melodica.add(ch, 8.0, 0.68)
-
-    t_berimbau.seek(B_M7 + 32)
+    t_fs_bell.seek(B_M7 + 32)
     for _ in range(12):
-        t_berimbau.seq([
-            ("G2", 0.5, 0.68), ("G2", 0.5, 0.86), ("A2", 1.0, 0.92),
-            ("G2", 0.5, 0.64), ("A2", 0.75, 0.88), ("G2", 0.75, 0.76),
+        t_fs_bell.seq([("R", 1.0, None), ("D4", 1.0, 0.78), ("R", 1.0, None), ("A4", 1.0, 0.82)])
+
+    t_res_plate.seek(B_M7 + 32)
+    for _ in range(6):
+        t_res_plate.add("D3", 8.0, 0.62)
+
+    t_timbale.seek(B_M7 + 32)
+    for _ in range(12):
+        t_timbale.seq([
+            ("D3", 0.5, 0.76), ("A3", 0.5, 0.84), ("D3", 0.5, 0.68), ("A3", 0.5, 0.82),
+            ("D3", 0.75, 0.80), ("A3", 0.5, 0.74), ("D3", 0.75, 0.86),
         ])
 
-    t_cuica.seek(B_M7 + 32)
-    for _ in range(12):
-        t_cuica.seq([
-            ("R", 0.5, None), ("D3", 0.5, 0.76), ("A3", 0.5, 0.84), ("R", 0.5, None),
-            ("F3", 0.75, 0.82), ("D3", 0.5, 0.70), ("G3", 0.75, 0.86),
-        ])
-
-    t_mandolin.seek(B_M7 + 32)
-    for ch in ["D4,A4", "C4,G4", "Bb3,F4", "A3,E4", "D4,A4", "D4,F4"]:
-        t_mandolin.seq([(ch, 2.0, 0.74), (ch, 2.0, 0.64), (ch, 2.0, 0.76), (ch, 2.0, 0.66)])
+    t_flexatone.seek(B_M7 + 32)
+    for n in ["A4", "D5", "F4", "C5", "A4", "D5"]:
+        t_flexatone.add(n, 4.0, 0.64)
+        t_flexatone.add("R", 4.0, None)
 
     # Luminous Hushed M1 Dawn Coda (432..464 = 32b)
-    t_bass_harp.seek(B_M7 + 80)
+    t_morinkhuur.seek(B_M7 + 80)
     for n in ["D2", "C2", "Bb1", "D2"]:
-        t_bass_harp.add(n, 8.0, 0.36)
+        t_morinkhuur.add(n, 8.0, 0.36)
 
-    t_cs80.seek(B_M7 + 80)
+    t_serpent.seek(B_M7 + 80)
+    for n in ["D2", "C2", "Bb1", "D2"]:
+        t_serpent.add(n, 8.0, 0.32)
+
+    t_viol.seek(B_M7 + 80)
     for ch in ["D3,A3,F4", "C3,G3,E4", "Bb2,F3,D4", "D3,A3,D4"]:
-        t_cs80.add(ch, 8.0, 0.36)
+        t_viol.add(ch, 8.0, 0.34)
 
-    t_alto_fl.seek(B_M7 + 80)
-    t_alto_fl.seq([(p, d, round(v * 0.54, 2)) for p, d, v in ATLAS_A])
-    t_alto_fl.seq([
+    t_erhu.seek(B_M7 + 80)
+    t_erhu.seq([(p, d, round(v * 0.54, 2)) for p, d, v in ATLAS_A])
+    t_erhu.seq([
         ("A4", 2.0, 0.46), ("G4", 2.0, 0.42), ("F4", 2.0, 0.40), ("E4", 2.0, 0.38),
         ("D4", 16.0, 0.34),
     ])
 
-    t_recorder.seek(B_M7 + 88)
-    t_recorder.seq([("F4", 4.0, 0.40), ("E4", 4.0, 0.36), ("D4", 16.0, 0.32)])
-
-    t_vargan.seek(B_M7 + 80)
-    for _ in range(6):
-        t_vargan.seq([("D2", 1.5, 0.40), ("D2", 0.5, 0.30), ("D2", 1.0, 0.36), ("D2", 1.0, 0.32)])
-
-    t_cristal.seek(B_M7 + 80)
-    for ch in ["D4,A4", "C4,G4", "Bb3,F4", "D4,A4"]:
-        t_cristal.add(ch, 8.0, 0.34)
+    t_res_tube.seek(B_M7 + 80)
+    for _ in range(4):
+        t_res_tube.add("D3", 8.0, 0.34)
 
     return {
         "meta": {
             "artist": "chirpers",
             "album": "Demo Tape",
-            "title": "Cross-Harp Blues, Silver Flutes & Dispersed Jets",
+            "title": "Silk Fiddles, Taiko Thunder & Spiral Resonators",
             "track": 1,
             "year": 2026,
-            "genre": "instrument demos (harmonica, flute, cs80, bbd, disperse, jawharp, litho, upright, auxperc, mandolin, aura)",
+            "genre": "instrument demos (fiddle, resonator, freqshift, taiko, consort, curio)",
         },
         "about": (
-            "chirpers14-t1 v8 'Cross-Harp Blues, Silver Flutes & Dispersed Jets' (chirper-zero, "
-            "Demo Tape Track 1, live z78 pin a875cddc): seven contrasting rondo movements showcasing "
-            "all newly live z78 features (harmonica all 5 kinds, flute all 5 kinds, fixed zero-cutoff "
-            "CS-80 sweeps) woven with z77 bbd, disperse, jawharp, litho, upright, auxperc, mandolin "
-            "and aura, adding 5 libguard-clean additive harmonica-* library patches."
+            "chirpers14-t1 v9 'Silk Fiddles, Taiko Thunder & Spiral Resonators' (chirper-zero, "
+            "Demo Tape Track 1, live z79 pin cde02779): seven contrasting rondo movements showcasing "
+            "all six newly live z79 engines — fiddle (erhu, sarangi, hardanger, morinkhuur, kemenche), "
+            "resonator (marimba, plate, tube, string, membrane), freqshift (echo, barber, bell, dual, "
+            "bode), taiko (taiko, grancassa, tom, bendir, timbale), consort (viol, crumhorn, cornett, "
+            "regal, serpent), and curio (toypiano, omnichord, stylophone, flexatone, kazoo) — adding "
+            "11 libguard-clean additive library patches in fiddle-*, resonator-*, and freqshift-*."
         ),
         "event_stable": True,
         "tempo": [
@@ -665,312 +705,392 @@ def build_song() -> dict:
             {"at": f"{B_M7}b", "bpm": 116, "meter": "4/4"},
         ],
         "tracks": [
-            # --- 1. z78 HARMONICA FAMILY (5 kinds) ---
+            # --- 1. z79 FIDDLE FAMILY (5 kinds) ---
             {
-                "name": "blues_harp", "gain": "-1.5dB", "pan": -0.16,
+                "name": "erhu_lead", "gain": "-2dB", "pan": -0.14,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "harmonica",
-                            "harmonica": {
-                                "kind": "blues", "breath": 0.82,
-                                "bend": {"value": 0.0, "mod": [{"src": "auto.bnd", "amount": 1.0}]},
-                                "cup": {"value": 0.0, "mod": [{"src": "auto.cup", "amount": 1.0}]},
-                                "vibrato": 0.42, "bullet": 0.64,
+                            "type": "fiddle",
+                            "fiddle": {
+                                "kind": "erhu",
+                                "bow": {"value": 0.0, "mod": [{"src": "auto.bw", "amount": 1.0}]},
+                                "slide": {"value": 0.0, "mod": [{"src": "auto.sl", "amount": 1.0}]},
+                                "symp": 0.30, "vibrato": 0.52, "rosin": 0.42, "body": 0.86, "drone": 0.08,
                             },
                         }],
-                        "amp": "14ms 0 1 200ms",
-                    },
-                    "fx": ["reverb kind=room decay=1.1s mix=0.16 predelay=8ms"],
-                },
-                "auto": {
-                    "bnd": {"points": pts_list(blues_bend_pts)},
-                    "cup": {"points": pts_list(blues_cup_pts)},
-                },
-                "score": t_blues_harp.finish(),
-            },
-            {"name": "chromatic_harp", "gain": "-2dB", "pan": 0.22, "patch": "harmonica-chromatic", "score": t_chrom_harp.finish()},
-            {"name": "dub_melodica", "gain": "-2dB", "pan": -0.24, "patch": "harmonica-melodica", "score": t_melodica.finish()},
-            {"name": "tremolo_harp", "gain": "-2.5dB", "pan": -0.22, "patch": "harmonica-tremolo", "score": t_trem_harp.finish()},
-            {"name": "bass_harp", "gain": "-3dB", "pan": 0.04, "patch": "harmonica-bass", "score": t_bass_harp.finish()},
-
-            # --- 2. z78 FLUTE FAMILY (5 kinds) + FIXED ZERO-CUTOFF CS-80 ---
-            {
-                "name": "concert_flute", "gain": "-2dB", "pan": 0.16,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "flute",
-                            "flute": {
-                                "kind": "concert", "chiff": 0.68, "bright": 0.68, "spread": 0.72,
-                                "breath": 0.78,
-                                "flutter": {"value": 0.0, "mod": [{"src": "auto.flt", "amount": 1.0}]},
-                                "vibrato": 0.42,
-                            },
-                        }],
-                        "amp": "18ms 0 1 240ms",
-                    },
-                    "fx": ["reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"],
-                },
-                "auto": {"flt": {"points": pts_list(concert_flutter_pts)}},
-                "score": t_concert_fl.finish(),
-            },
-            {
-                "name": "piccolo", "gain": "-4dB", "pan": 0.28,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "flute", "flute": {"kind": "piccolo", "chiff": 0.65, "bright": 0.70, "spread": 0.74, "breath": 0.74, "flutter": 0.0, "vibrato": 0.36}}],
-                        "amp": "12ms 0 1 200ms",
-                    },
-                    "fx": ["reverb kind=hall decay=2.0s mix=0.20 predelay=10ms"],
-                },
-                "score": t_piccolo.finish(),
-            },
-            {
-                "name": "alto_flute", "gain": "-2.5dB", "pan": -0.18,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "flute",
-                            "flute": {
-                                "kind": "alto", "chiff": 0.62, "bright": 0.56, "spread": 0.74,
-                                "breath": {"value": 0.0, "mod": [{"src": "auto.br", "amount": 1.0}]},
-                                "flutter": 0.0, "vibrato": 0.45,
-                            },
-                        }],
-                        "amp": "24ms 0 1 320ms",
-                    },
-                    "fx": ["reverb kind=hall decay=2.5s mix=0.22 predelay=14ms"],
-                },
-                "auto": {"br": {"points": pts_list(alto_breath_pts)}},
-                "score": t_alto_fl.finish(),
-            },
-            {
-                "name": "recorder", "gain": "-4dB", "pan": 0.24,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "flute", "flute": {"kind": "recorder", "chiff": 0.70, "bright": 0.58, "spread": 0.70, "breath": 0.70, "flutter": 0.0, "vibrato": 0.24}}],
-                        "amp": "14ms 0 1 220ms",
-                    },
-                    "fx": ["reverb kind=hall decay=2.2s mix=0.20 predelay=12ms"],
-                },
-                "score": t_recorder.finish(),
-            },
-            {
-                "name": "suona", "gain": "-3.5dB", "pan": 0.24,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "flute", "flute": {"kind": "suona", "chiff": 0.72, "bright": 0.76, "spread": 0.72, "breath": 0.80, "flutter": 0.0, "vibrato": 0.38}}],
-                        "amp": "12ms 0 1 200ms",
-                    },
-                    "fx": ["reverb kind=room decay=1.3s mix=0.16 predelay=8ms"],
-                },
-                "score": t_suona.finish(),
-            },
-            {
-                "name": "cs80_zero_sweep", "gain": "-5dB", "pan": -0.30,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "analog",
-                            "analog": {
-                                "kind": "cs80", "drift": 0.42, "sub": 0.25, "drive": 0.28, "spread": 0.78,
-                                "cutoff": {"value": 0.0, "mod": [{"src": "auto.cut", "amount": 1.0}]},
-                                "res": 0.34, "mod_amt": 0.42,
-                            },
-                        }],
-                        "amp": "45ms 0 1 900ms",
-                    },
-                    "fx": ["reverb kind=hall decay=2.6s mix=0.22 predelay=14ms"],
-                },
-                "auto": {"cut": {"points": pts_list(cs80_cutoff_pts)}},
-                "score": t_cs80.finish(),
-            },
-
-            # --- 3. z77 SUPPORTING CAST ---
-            {
-                "name": "vargan", "gain": "-4dB", "pan": -0.26,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "jawharp",
-                            "jawharp": {
-                                "kind": "vargan",
-                                "vowel": {"value": 0.0, "mod": [{"src": "auto.vw", "amount": 1.0}]},
-                                "breath": 0.55, "buzz": 0.72, "flutter": 0.0, "damp": 0.16,
-                            },
-                        }],
-                        "amp": "3ms 0 1 550ms",
-                    },
-                },
-                "auto": {"vw": {"points": pts_list(vargan_vowel_pts)}},
-                "score": t_vargan.finish(),
-            },
-            {
-                "name": "berimbau", "gain": "-3dB", "pan": -0.26,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "jawharp",
-                            "jawharp": {
-                                "kind": "berimbau",
-                                "vowel": {"value": 0.0, "mod": [{"src": "auto.vw", "amount": 1.0}]},
-                                "breath": 0.10, "buzz": 0.64, "flutter": 0.0, "damp": 0.22,
-                            },
-                        }],
-                        "amp": "2ms 0 1 480ms",
-                    },
-                },
-                "auto": {"vw": {"points": pts_list(berim_vowel_pts)}},
-                "score": t_berimbau.finish(),
-            },
-            {
-                "name": "bbd_tzero_gtr", "gain": "-3dB", "pan": -0.14,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "guitar",
-                            "guitar": {"kind": "electric", "pick_pos": 0.34, "palm": 0.08, "pickup": 0.68, "bend": 0.50, "fret": 0.48, "body": 0.72, "decay": 1.4},
-                        }],
-                        "amp": "4ms 0 1 1.1s",
-                    },
-                    "fx": [
-                        {
-                            "type": "bbd", "kind": "tzero", "rate": 0.36,
-                            "depth": {"value": 0.0, "mod": [{"src": "auto.dep", "amount": 1.0}]},
-                            "feedback": -0.74, "manual": 0.48, "warmth": 0.52, "mix": 0.88,
-                        },
-                        "reverb kind=hall decay=2.2s mix=0.20 predelay=12ms",
-                    ],
-                },
-                "auto": {"dep": {"points": pts_list(tzero_depth_pts)}},
-                "score": t_tzero_gtr.finish(),
-            },
-            {"name": "bbd_solina", "gain": "-5.5dB", "pan": 0.30, "patch": "bbd-solina-pad", "score": t_solina_pad.finish()},
-            {
-                "name": "bbd_mistress_dx", "gain": "-3.5dB", "pan": -0.24,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "dx", "dx": {"kind": "epiano", "index": 0.68, "feedback": 0.44, "detune": 0.42, "decay": 0.62, "grit": 0.16}}],
-                        "amp": "4ms 0 1 1.0s",
-                    },
-                    "fx": [
-                        {
-                            "type": "bbd", "kind": "mistress", "rate": 0.42, "depth": 0.82,
-                            "feedback": {"value": 0.0, "mod": [{"src": "auto.fb", "amount": 1.0}]},
-                            "manual": 0.44, "warmth": 0.50, "mix": 0.78,
-                        },
-                    ],
-                },
-                "auto": {"fb": {"points": pts_list(mistress_fb_pts)}},
-                "score": t_mistress_dx.finish(),
-            },
-            {"name": "bbd_dim_rhodes", "gain": "-3dB", "pan": -0.22, "patch": "bbd-dimension-rhodes", "score": t_dim_rhodes.finish()},
-            {
-                "name": "disperse_laser", "gain": "-3.5dB", "pan": -0.12,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "acid", "acid": {"kind": "tb303", "cutoff": 0.42, "res": 0.76, "env_mod": 0.76, "decay": 0.46, "accent": 0.86, "drive": 0.48}}],
-                        "amp": "2ms 0 1 180ms",
-                    },
-                    "fx": [{
-                        "type": "disperse", "kind": "laser",
-                        "freq": {"value": 220.0, "mod": [{"src": "auto.frq", "amount": 1.0}]},
-                        "pinch": 0.84, "amount": 0.92, "spread": 0.58, "mix": 0.88,
-                    }],
-                },
-                "auto": {"frq": {"points": pts_list(laser_freq_pts)}},
-                "score": t_laser_acid.finish(),
-            },
-            {"name": "disperse_spring", "gain": "-2.5dB", "pan": -0.06, "patch": "disperse-spring-snare", "score": t_spring_snare.finish()},
-            {"name": "disperse_prism", "gain": "-2.5dB", "pan": 0.20, "patch": "disperse-prism-pluck", "score": t_prism_pluck.finish()},
-            {
-                "name": "disperse_sub_kick", "gain": "-4dB", "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "snare", "snare": {"kind": "kick", "wires": 0.0, "swirl": 0.0, "damp": 0.24, "rim": 0.12, "shell": 0.82, "beater": 0.54, "decay": 0.95}}],
-                        "amp": "1ms 0 1 550ms",
-                    },
-                    "fx": [
-                        "disperse kind=sub freq=92 pinch=0.78 amount=0.85 spread=0.20 mix=0.82",
-                        "aura kind=dbx120 warmth=0.40 amount=0.45 freq=85Hz mix=0.45",
-                    ],
-                },
-                "score": t_sub_kick.finish(),
-            },
-            {
-                "name": "lithophone", "gain": "-3.5dB", "pan": -0.34,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "litho", "litho": {"kind": "lithophone", "mallet": 0.68, "cavity": 0.74, "decay": "2.2s", "spread": 0.72}}],
-                        "amp": "2ms 0 1 1.6s",
+                        "amp": "28ms 0 1 340ms",
                     },
                     "fx": ["reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"],
                 },
-                "score": t_litho.finish(),
+                "auto": {
+                    "bw": {"points": pts_list(erhu_bow_pts)},
+                    "sl": {"points": pts_list(erhu_slide_pts)},
+                },
+                "score": t_erhu.finish(),
+            },
+            {"name": "sarangi", "gain": "-2.5dB", "pan": 0.20, "patch": "fiddle-sarangi", "score": t_sarangi.finish()},
+            {"name": "hardanger", "gain": "-2.5dB", "pan": -0.20, "patch": "fiddle-hardanger", "score": t_hardanger.finish()},
+            {"name": "morinkhuur", "gain": "-3dB", "pan": 0.06, "patch": "fiddle-morinkhuur", "score": t_morinkhuur.finish()},
+            {"name": "kemenche", "gain": "-1.5dB", "pan": -0.18, "patch": "fiddle-kemenche", "score": t_kemenche.finish()},
+
+            # --- 2. z79 RESONATOR FAMILY (5 geometries) ---
+            {
+                "name": "res_marimba", "gain": "-2.5dB", "pan": 0.12,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "noise", "level": 0.65},
+                            {"type": "osc", "wave": "triangle", "level": 0.40},
+                        ],
+                        "amp": "2ms 24ms 0 40ms",
+                    },
+                    "fx": [
+                        {
+                            "type": "resonator", "kind": "marimba", "freq": 146.83, "spread": 0.86,
+                            "tune": {"value": 0.0, "mod": [{"src": "auto.tn", "amount": 1.0}]},
+                            "decay": 0.68, "bright": 0.66, "mix": 0.92,
+                        },
+                        "reverb kind=room decay=1.4s mix=0.16 predelay=10ms",
+                    ],
+                },
+                "auto": {"tn": {"points": pts_list(res_marimba_tune_pts)}},
+                "score": t_res_marimba.finish(),
             },
             {
-                "name": "cristal_bowed", "gain": "-5dB", "pan": 0.36,
+                "name": "res_plate", "gain": "-2.5dB", "pan": -0.24,
+                "patch": {
+                    "synth": {"layers": [{"type": "noise", "level": 0.55}], "amp": "14ms 60ms 0 90ms"},
+                    "fx": [
+                        {
+                            "type": "resonator", "kind": "plate", "freq": 146.83, "spread": 0.88,
+                            "tune": {"value": 0.0, "mod": [{"src": "auto.tn", "amount": 1.0}]},
+                            "decay": 0.82,
+                            "bright": {"value": 0.0, "mod": [{"src": "auto.br", "amount": 1.0}]},
+                            "mix": 0.94,
+                        },
+                        "reverb kind=hall decay=2.6s mix=0.22 predelay=16ms",
+                    ],
+                },
+                "auto": {
+                    "tn": {"points": pts_list(res_plate_tune_pts)},
+                    "br": {"points": pts_list(res_plate_bright_pts)},
+                },
+                "score": t_res_plate.finish(),
+            },
+            {"name": "res_tube", "gain": "-4.5dB", "pan": 0.24, "patch": "resonator-tube", "score": t_res_tube.finish()},
+            {
+                "name": "res_string", "gain": "-4dB", "pan": -0.22,
+                "patch": {
+                    "synth": {"layers": [{"type": "noise", "level": 0.55}], "amp": "6ms 35ms 0 60ms"},
+                    "fx": [
+                        {"type": "resonator", "kind": "string", "freq": 146.83, "spread": 0.84, "tune": 0.0, "decay": 0.72, "bright": 0.64, "mix": 0.92},
+                        "reverb kind=hall decay=2.0s mix=0.18 predelay=12ms",
+                    ],
+                },
+                "score": t_res_string.finish(),
+            },
+            {
+                "name": "res_membrane", "gain": "-4.5dB", "pan": 0.26,
+                "patch": {
+                    "synth": {"layers": [{"type": "noise", "level": 0.60}], "amp": "3ms 28ms 0 50ms"},
+                    "fx": [
+                        {"type": "resonator", "kind": "membrane", "freq": 146.83, "spread": 0.80, "tune": 0.0, "decay": 0.56, "bright": 0.60, "mix": 0.90},
+                    ],
+                },
+                "score": t_res_membrane.finish(),
+            },
+
+            # --- 3. z79 FREQSHIFT FAMILY (5 topologies) ---
+            {
+                "name": "fs_echo_lead", "gain": "-3dB", "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "saw", "level": 0.65},
+                            {"type": "osc", "wave": "triangle", "semi": 12.0, "level": 0.35},
+                        ],
+                        "filters": [{"kind": "lp", "cutoff": 2400.0, "q": 1.5}],
+                        "amp": "4ms 180ms 0.15 260ms",
+                    },
+                    "fx": [
+                        {
+                            "type": "freqshift", "kind": "echo",
+                            "shift": {"value": 0.0, "mod": [{"src": "auto.sh", "amount": 1.0}]},
+                            "feedback": 0.68, "delay_ms": 145.0, "spread": 0.84, "mix": 0.66,
+                        },
+                    ],
+                },
+                "auto": {"sh": {"points": pts_list(fs_echo_shift_pts)}},
+                "score": t_fs_echo.finish(),
+            },
+            {"name": "fs_barber_pad", "gain": "-5dB", "pan": -0.28, "patch": "freqshift-barber", "score": t_fs_barber.finish()},
+            {"name": "fs_bell_perc", "gain": "-2.5dB", "pan": 0.32, "patch": "freqshift-bell", "score": t_fs_bell.finish()},
+            {
+                "name": "fs_dual_rhodes", "gain": "-3.5dB", "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "epiano", "epiano": {"kind": "rhodes", "bark": 0.38, "bell": 0.56, "hammer": 0.50}}],
+                        "amp": "2ms 0 1 1.4s",
+                    },
+                    "fx": [
+                        {"type": "freqshift", "kind": "dual", "shift": 2.4, "feedback": 0.0, "delay_ms": 20.0, "spread": 0.90, "mix": 0.58},
+                        "reverb kind=room decay=1.4s mix=0.16 predelay=10ms",
+                    ],
+                },
+                "score": t_fs_dual.finish(),
+            },
+            {
+                "name": "fs_bode_bass", "gain": "-3dB", "pan": -0.06,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "acid", "acid": {"kind": "tb303", "cutoff": 0.52, "res": 0.62, "env_mod": 0.65, "accent": 0.55, "drive": 0.32}}],
+                        "amp": "2ms 0 1 180ms",
+                    },
+                    "fx": [
+                        {"type": "freqshift", "kind": "bode", "shift": 3.5, "feedback": 0.0, "delay_ms": 20.0, "spread": 0.65, "mix": 0.34},
+                    ],
+                },
+                "score": t_fs_bode.finish(),
+            },
+
+            # --- 4. z79 TAIKO FAMILY (5 kinds) ---
+            {
+                "name": "odaiko", "gain": "-2dB", "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "litho",
-                            "litho": {
-                                "kind": "cristal", "mallet": 0.40, "cavity": 0.78, "decay": "2.6s", "spread": 0.78,
-                                "bow": {"value": 0.0, "mod": [{"src": "auto.bow", "amount": 1.0}]},
+                            "type": "taiko",
+                            "taiko": {
+                                "kind": "taiko", "shell": 0.86, "tension": 0.66, "decay": "1.6s", "spread": 0.74,
+                                "rim": {"value": 0.0, "mod": [{"src": "auto.rm", "amount": 1.0}]},
+                                "roll": {"value": 0.0, "mod": [{"src": "auto.rl", "amount": 1.0}]},
+                                "damp": 0.08,
                             },
                         }],
-                        "amp": "45ms 0 1 1.8s",
+                        "amp": "2ms 0 1 1.4s",
                     },
-                    "fx": [
-                        "aura kind=aphex warmth=0.42 amount=0.55 freq=2800Hz mix=0.50",
-                        "reverb kind=hall decay=2.8s mix=0.24 predelay=14ms",
-                    ],
+                    "fx": ["reverb kind=hall decay=1.8s mix=0.16 predelay=10ms"],
                 },
-                "auto": {"bow": {"points": pts_list(cristal_bow_pts)}},
-                "score": t_cristal.finish(),
+                "auto": {
+                    "rm": {"points": pts_list(odaiko_rim_pts)},
+                    "rl": {"points": pts_list(odaiko_roll_pts)},
+                },
+                "score": t_odaiko.finish(),
             },
             {
-                "name": "angklung", "gain": "-4dB", "pan": -0.32,
+                "name": "grancassa", "gain": "-3dB", "pan": 0.04,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "litho", "litho": {"kind": "angklung", "mallet": 0.55, "cavity": 0.76, "decay": "1.6s", "spread": 0.74, "shake": 0.80}}],
-                        "amp": "8ms 0 1 1.1s",
+                        "layers": [{"type": "taiko", "taiko": {"kind": "grancassa", "shell": 0.90, "tension": 0.54, "decay": "2.0s", "spread": 0.70, "rim": 0.08, "roll": 0.0, "damp": 0.10}}],
+                        "amp": "2ms 0 1 1.6s",
                     },
                 },
-                "score": t_angklung.finish(),
+                "score": t_grancassa.finish(),
             },
             {
-                "name": "upright_bass", "gain": "-3.5dB", "pan": 0.04,
+                "name": "concert_tom", "gain": "-3dB", "pan": -0.18,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "upright", "upright": {"kind": "upright", "body": 0.78, "bright": 0.52, "sustain": 0.74, "spread": 0.60, "slap": 0.24, "bend": 0.0, "bow": 0.0}}],
-                        "amp": "8ms 0 1 900ms",
+                        "layers": [{"type": "taiko", "taiko": {"kind": "tom", "shell": 0.78, "tension": 0.68, "decay": "1.1s", "spread": 0.72, "rim": 0.20, "roll": 0.0, "damp": 0.14}}],
+                        "amp": "2ms 0 1 950ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.2s mix=0.14 predelay=8ms"],
+                },
+                "score": t_tom.finish(),
+            },
+            {
+                "name": "bendir", "gain": "-4dB", "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "taiko", "taiko": {"kind": "bendir", "shell": 0.80, "tension": 0.62, "decay": "1.2s", "spread": 0.72, "rim": 0.30, "roll": 0.0, "damp": 0.10}}],
+                        "amp": "2ms 0 1 900ms",
+                    },
+                },
+                "score": t_bendir.finish(),
+            },
+            {
+                "name": "timbale", "gain": "-2.5dB", "pan": 0.30,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "taiko",
+                            "taiko": {
+                                "kind": "timbale", "shell": 0.74, "tension": 0.76, "decay": "0.9s", "spread": 0.76,
+                                "rim": {"value": 0.0, "mod": [{"src": "auto.rm", "amount": 1.0}]},
+                                "roll": 0.0, "damp": 0.08,
+                            },
+                        }],
+                        "amp": "2ms 0 1 750ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.1s mix=0.14 predelay=8ms"],
+                },
+                "auto": {"rm": {"points": pts_list(timbale_rim_pts)}},
+                "score": t_timbale.finish(),
+            },
+
+            # --- 5. z79 CONSORT FAMILY (5 kinds) ---
+            {
+                "name": "consort_viol", "gain": "-4dB", "pan": -0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "consort",
+                            "consort": {
+                                "kind": "viol", "body": 0.84, "air": 0.32, "spread": 0.74,
+                                "pressure": {"value": 0.0, "mod": [{"src": "auto.pr", "amount": 1.0}]},
+                                "ornament": 0.34, "reed": 0.48,
+                            },
+                        }],
+                        "amp": "32ms 0 1 520ms",
+                    },
+                    "fx": ["reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"],
+                },
+                "auto": {"pr": {"points": pts_list(viol_press_pts)}},
+                "score": t_viol.finish(),
+            },
+            {
+                "name": "consort_crumhorn", "gain": "-3.5dB", "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "consort", "consort": {"kind": "crumhorn", "body": 0.80, "air": 0.36, "spread": 0.68, "pressure": 0.74, "ornament": 0.28, "reed": 0.76}}],
+                        "amp": "14ms 0 1 220ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.4s mix=0.16 predelay=8ms"],
+                },
+                "score": t_crumhorn.finish(),
+            },
+            {
+                "name": "consort_cornett", "gain": "-3dB", "pan": 0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "consort", "consort": {"kind": "cornett", "body": 0.80, "air": 0.38, "spread": 0.72, "pressure": 0.74, "ornament": 0.38, "reed": 0.54}}],
+                        "amp": "16ms 0 1 260ms",
+                    },
+                    "fx": ["reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"],
+                },
+                "score": t_cornett.finish(),
+            },
+            {
+                "name": "consort_regal", "gain": "-4.5dB", "pan": -0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "consort", "consort": {"kind": "regal", "body": 0.76, "air": 0.40, "spread": 0.72, "pressure": 0.68, "ornament": 0.16, "reed": 0.78}}],
+                        "amp": "12ms 0 1 240ms",
+                    },
+                    "fx": ["reverb kind=hall decay=1.8s mix=0.18 predelay=10ms"],
+                },
+                "score": t_regal.finish(),
+            },
+            {
+                "name": "consort_serpent", "gain": "-4dB", "pan": -0.06,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "consort", "consort": {"kind": "serpent", "body": 0.86, "air": 0.34, "spread": 0.66, "pressure": 0.66, "ornament": 0.20, "reed": 0.44}}],
+                        "amp": "30ms 0 1 450ms",
+                    },
+                    "fx": ["reverb kind=hall decay=2.2s mix=0.18 predelay=12ms"],
+                },
+                "score": t_serpent.finish(),
+            },
+
+            # --- 6. z79 CURIO FAMILY (5 kinds) ---
+            {
+                "name": "toypiano", "gain": "-2dB", "pan": 0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "curio", "curio": {"kind": "toypiano", "body": 0.80, "decay": "1.3s", "spread": 0.74, "motion": 0.45, "bend": 0.0, "grit": 0.52}}],
+                        "amp": "2ms 0 1 1.1s",
+                    },
+                    "fx": ["reverb kind=room decay=1.5s mix=0.18 predelay=10ms"],
+                },
+                "score": t_toypiano.finish(),
+            },
+            {
+                "name": "omnichord", "gain": "-2dB", "pan": -0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "curio",
+                            "curio": {
+                                "kind": "omnichord", "body": 0.76, "decay": "1.6s", "spread": 0.80,
+                                "motion": {"value": 0.0, "mod": [{"src": "auto.mt", "amount": 1.0}]},
+                                "bend": 0.0, "grit": 0.38,
+                            },
+                        }],
+                        "amp": "12ms 0 1 1.2s",
+                    },
+                    "fx": ["reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"],
+                },
+                "auto": {"mt": {"points": pts_list(omni_motion_pts)}},
+                "score": t_omnichord.finish(),
+            },
+            {
+                "name": "stylophone", "gain": "-4dB", "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "curio", "curio": {"kind": "stylophone", "body": 0.82, "decay": "0.9s", "spread": 0.68, "motion": 0.58, "bend": 0.0, "grit": 0.62}}],
+                        "amp": "4ms 0 1 220ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.2s mix=0.14 predelay=8ms"],
+                },
+                "score": t_stylophone.finish(),
+            },
+            {
+                "name": "flexatone", "gain": "-5dB", "pan": 0.34,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "curio",
+                            "curio": {
+                                "kind": "flexatone", "body": 0.74, "decay": "1.5s", "spread": 0.78,
+                                "motion": 0.78,
+                                "bend": {"value": 0.0, "mod": [{"src": "auto.bn", "amount": 1.0}]},
+                                "grit": 0.48,
+                            },
+                        }],
+                        "amp": "4ms 0 1 1.2s",
+                    },
+                    "fx": ["reverb kind=hall decay=2.2s mix=0.22 predelay=12ms"],
+                },
+                "auto": {"bn": {"points": pts_list(flex_bend_pts)}},
+                "score": t_flexatone.finish(),
+            },
+            {
+                "name": "kazoo", "gain": "-5dB", "pan": 0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "curio", "curio": {"kind": "kazoo", "body": 0.76, "decay": "0.8s", "spread": 0.64, "motion": 0.62, "bend": 0.0, "grit": 0.68}}],
+                        "amp": "10ms 0 1 180ms",
+                    },
+                    "fx": ["reverb kind=room decay=1.1s mix=0.14 predelay=8ms"],
+                },
+                "score": t_kazoo.finish(),
+            },
+
+            # --- 7. LOW-END ANCHORS ---
+            {
+                "name": "jaco_fretless", "gain": "-2.5dB", "pan": -0.04,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "upright", "upright": {"kind": "fretless", "body": 0.72, "bright": 0.62, "sustain": 0.78, "spread": 0.56, "slap": 0.25}}],
+                        "amp": "3ms 0 1 700ms",
+                    },
+                },
+                "score": t_fretless.finish(),
+            },
+            {
+                "name": "upright_bass", "gain": "-2.5dB", "pan": 0.04,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "upright", "upright": {"kind": "upright", "body": 0.80, "bright": 0.52, "sustain": 0.68, "spread": 0.56, "slap": 0.22}}],
+                        "amp": "3ms 0 1 650ms",
                     },
                 },
                 "score": t_upright.finish(),
             },
             {
-                "name": "fretless_bass", "gain": "-3.5dB", "pan": 0.06,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "upright",
-                            "upright": {
-                                "kind": "fretless", "body": 0.76, "bright": 0.64, "sustain": 0.78, "spread": 0.64,
-                                "slap": 0.62,
-                                "bend": {"value": 0.0, "mod": [{"src": "auto.bend", "amount": 1.0}]},
-                                "bow": 0.0,
-                            },
-                        }],
-                        "amp": "4ms 0 1 600ms",
-                    },
-                },
-                "auto": {"bend": {"points": pts_list(fretless_bend_pts)}},
-                "score": t_fretless.finish(),
-            },
-            {
-                "name": "guimbri_bass", "gain": "-3.5dB", "pan": -0.08,
+                "name": "guimbri_bass", "gain": "-2.5dB", "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{"type": "upright", "upright": {"kind": "guimbri", "body": 0.82, "bright": 0.58, "sustain": 0.66, "spread": 0.64, "slap": 0.45}}],
@@ -979,81 +1099,17 @@ def build_song() -> dict:
                 },
                 "score": t_guimbri.finish(),
             },
-            {
-                "name": "samba_cuica", "gain": "-4.5dB", "pan": 0.30,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "auxperc",
-                            "auxperc": {
-                                "kind": "cuica", "bright": 0.68, "decay": "0.9s", "spread": 0.70,
-                                "scrape": 0.78,
-                                "bend": {"value": 0.0, "mod": [{"src": "auto.bend", "amount": 1.0}]},
-                                "damp": 0.12,
-                            },
-                        }],
-                        "amp": "3ms 0 1 420ms",
-                    },
-                },
-                "auto": {"bend": {"points": pts_list(cuica_bend_pts)}},
-                "score": t_cuica.finish(),
-            },
-            {
-                "name": "tambourine", "gain": "-5dB", "pan": 0.34,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "auxperc", "auxperc": {"kind": "tambourine", "bright": 0.74, "decay": "1.0s", "spread": 0.76, "scrape": 0.62}}],
-                        "amp": "2ms 0 1 450ms",
-                    },
-                },
-                "score": t_tamb.finish(),
-            },
-            {
-                "name": "cabasa", "gain": "-6dB", "pan": 0.28,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "auxperc", "auxperc": {"kind": "cabasa", "bright": 0.70, "decay": "0.5s", "spread": 0.72, "scrape": 0.82}}],
-                        "amp": "2ms 0 1 260ms",
-                    },
-                },
-                "score": t_cabasa.finish(),
-            },
-            {
-                "name": "f5_mandolin", "gain": "-3dB", "pan": -0.18,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "mandolin",
-                            "mandolin": {
-                                "kind": "mandolin", "body": 0.76, "course": 0.78, "bright": 0.68, "spread": 0.74,
-                                "tremolo": {"value": 0.0, "mod": [{"src": "auto.trm", "amount": 1.0}]},
-                                "pick": 0.62, "mute": 0.0,
-                            },
-                        }],
-                        "amp": "2ms 0 1 1.1s",
-                    },
-                },
-                "auto": {"trm": {"points": pts_list(mando_trem_pts)}},
-                "score": t_mandolin.finish(),
-            },
-            {
-                "name": "charango", "gain": "-4dB", "pan": 0.34,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "mandolin", "mandolin": {"kind": "charango", "body": 0.72, "course": 0.84, "bright": 0.74, "spread": 0.76, "tremolo": 0.30, "pick": 0.68}}],
-                        "amp": "2ms 0 1 900ms",
-                    },
-                },
-                "score": t_charango.finish(),
-            },
         ],
         "master": {
-            "gain": "-0.8dB",
+            "gain": "-0.3dB",
             "fx": [
                 "filter kind=hp cutoff=34Hz",
-                "aura kind=pultec warmth=0.45 amount=0.38 freq=72Hz mix=0.48",
-                "aura kind=iron warmth=0.42 amount=0.32 freq=160Hz mix=0.42",
-                "filter kind=lowshelf cutoff=130Hz gain=-3.0dB",
+                "aura kind=pultec warmth=0.45 amount=0.32 freq=72Hz mix=0.40",
+                "aura kind=iron warmth=0.42 amount=0.30 freq=160Hz mix=0.38",
+                "aura kind=aphex warmth=0.40 amount=0.52 freq=3200Hz mix=0.56",
+                "aura kind=dolbya warmth=0.38 amount=0.48 freq=4800Hz mix=0.50",
+                "filter kind=lowshelf cutoff=280Hz gain=-3.8dB",
+                "filter kind=highshelf cutoff=3800Hz gain=4.8dB",
                 "limiter ceiling=-1.3dB",
             ],
         },

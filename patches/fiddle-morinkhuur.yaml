@@ -1,0 +1,24 @@
+{
+  "about": "Mongolian Morin Khuur horsehead fiddle with deep steppe soundbox resonance and warm fifth drone (type: fiddle, kind: morinkhuur).",
+  "synth": {
+    "layers": [
+      {
+        "type": "fiddle",
+        "fiddle": {
+          "kind": "morinkhuur",
+          "bow": 0.68,
+          "slide": 0.0,
+          "symp": 0.4,
+          "vibrato": 0.34,
+          "rosin": 0.5,
+          "body": 0.9,
+          "drone": 0.42
+        }
+      }
+    ],
+    "amp": "40ms 0 1 480ms"
+  },
+  "fx": [
+    "reverb kind=hall decay=2.8s mix=0.24 predelay=16ms"
+  ]
+}

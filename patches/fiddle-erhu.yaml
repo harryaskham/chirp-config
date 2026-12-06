@@ -1,0 +1,24 @@
+{
+  "about": "Chinese hexagonal python-skin Erhu spike fiddle with singing vocal formants and microtonal slide (type: fiddle, kind: erhu).",
+  "synth": {
+    "layers": [
+      {
+        "type": "fiddle",
+        "fiddle": {
+          "kind": "erhu",
+          "bow": 0.72,
+          "slide": 0.0,
+          "symp": 0.28,
+          "vibrato": 0.52,
+          "rosin": 0.42,
+          "body": 0.86,
+          "drone": 0.08
+        }
+      }
+    ],
+    "amp": "28ms 0 1 320ms"
+  },
+  "fx": [
+    "reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"
+  ]
+}
