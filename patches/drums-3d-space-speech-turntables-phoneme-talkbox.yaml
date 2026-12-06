@@ -1,0 +1,46 @@
+{
+ "fx": [
+  {
+   "damp": 0.45,
+   "kind": "booth",
+   "mix": 0.2,
+   "size": 0.35,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "phoneme": {
+     "bend": 0.32,
+     "breath": 0.1,
+     "drive": 0.38,
+     "gender": -0.1,
+     "kind": "talkbox",
+     "vibrato": 0.22,
+     "vowel": {
+      "mod": [
+       {
+        "amount": 0.4,
+        "src": "lfo.vw"
+       }
+      ],
+      "value": 0.5
+     }
+    },
+    "type": "phoneme"
+   }
+  ],
+  "lfo": {
+   "vw": {
+    "rate": 0.45,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Drums, 3D Space, Speech & Turntables v12 (track phoneme-talkbox): every extends and override resolved, so it stands by itself."
+}

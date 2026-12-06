@@ -21,6 +21,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bellows-air-sc_siren_spinstop` | Bellows & Air v13 (track sc_siren_spinstop) | Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop. |
 | `bellows-air-snare` | Bellows & Air v13 (track snare) |  |
 | `bellows-air-warm_bass` | Bellows & Air v13 (track warm_bass) |  |
-| `subharmonics-auto-wah-springs-harmony-crystal` | Subharmonics, Auto-Wah & Springs v11 (track harmony-crystal) |  |
-| `subharmonics-auto-wah-springs-harmony-fifth` | Subharmonics, Auto-Wah & Springs v11 (track harmony-fifth) |  |
-| `subharmonics-auto-wah-springs-spring-tubby-dub` | Subharmonics, Auto-Wah & Springs v11 (track spring-tubby-dub) |  |
+| `drums-3d-space-speech-turntables-phoneme-klatt` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-klatt) |  |
+| `drums-3d-space-speech-turntables-phoneme-talkbox` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-talkbox) |  |
+| `drums-3d-space-speech-turntables-phoneme-tms5220` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-tms5220) |  |
+| `drums-3d-space-speech-turntables-scratch-fresh` | Drums, 3D Space, Speech & Turntables v12 (track scratch-fresh) |  |
+| `drums-3d-space-speech-turntables-scratch-rhodes` | Drums, 3D Space, Speech & Turntables v12 (track scratch-rhodes) |  |

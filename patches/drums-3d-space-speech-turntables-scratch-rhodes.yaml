@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "decay": 2.0,
+   "drip": 0.45,
+   "dwell": 0.42,
+   "kind": "spaceecho",
+   "mix": 0.24,
+   "tone": 0.62,
+   "type": "spring"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "scratch": {
+     "cartridge": 0.7,
+     "crackle": 0.26,
+     "fader": 0.9,
+     "kind": "rhodes",
+     "platter": 0.95,
+     "torque": 0.65
+    },
+    "type": "scratch"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Drums, 3D Space, Speech & Turntables v12 (track scratch-rhodes): every extends and override resolved, so it stands by itself."
+}
