@@ -1,0 +1,50 @@
+{
+ "fx": [
+  {
+   "decay": "2.2s",
+   "mix": 0.2,
+   "predelay": "14ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "1.6s"
+  },
+  "layers": [
+   {
+    "type": "zither",
+    "zither": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bend"
+       }
+      ],
+      "value": 0
+     },
+     "body": 0.82,
+     "bright": 0.68,
+     "decay": 1.4,
+     "kind": "guzheng",
+     "pick": 0.68,
+     "trem": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.trem"
+       }
+      ],
+      "value": 0
+     }
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v5 (track guzheng): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bend`, `trem`): give the track that plays it `auto: {bend: \u2026}`, as the song does."
+}

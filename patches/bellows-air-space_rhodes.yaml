@@ -1,0 +1,46 @@
+{
+ "fx": [
+  {
+   "drive": 0.48,
+   "feedback": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.fb"
+     }
+    ],
+    "value": 0
+   },
+   "heads": 7,
+   "mix": 0.44,
+   "spring": 0.36,
+   "time": "312ms",
+   "tone": 0.52,
+   "type": "dub",
+   "wow": 0.34
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "1.4s"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "bark": 0.66,
+     "bell": 0.58,
+     "decay": 1.25,
+     "hammer": 0.54,
+     "trem": 0.38,
+     "trem_rate": 4.6
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v5 (track space_rhodes): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`fb`): give the track that plays it `auto: {fb: \u2026}`, as the song does."
+}
