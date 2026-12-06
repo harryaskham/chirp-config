@@ -1,0 +1,35 @@
+{
+  "about": "Afro-Cuban shallow brass/steel Timbale sweeping open head to metallic cascara rimshot (type: taiko)",
+  "synth": {
+    "lfo": {
+      "rm": {
+        "rate": 0.41,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "taiko",
+        "taiko": {
+          "kind": "timbale",
+          "shell": 0.74,
+          "tension": 0.78,
+          "decay": "0.85s",
+          "spread": 0.72,
+          "rim": {
+            "value": 0.52,
+            "mod": [
+              {
+                "src": "lfo.rm",
+                "amount": 0.42
+              }
+            ]
+          },
+          "roll": 0.0,
+          "damp": 0.05
+        }
+      }
+    ],
+    "amp": "2ms 0 1 260ms"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "about": "Wax-paper buzzing membrane Kazoo sweeping live oo-aa-ee mouth-wah vowel (type: curio)",
+  "synth": {
+    "lfo": {
+      "wh": {
+        "rate": 0.48,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "kazoo",
+          "body": 0.82,
+          "decay": "1.0s",
+          "spread": 0.68,
+          "motion": {
+            "value": 0.5,
+            "mod": [
+              {
+                "src": "lfo.wh",
+                "amount": 0.44
+              }
+            ]
+          },
+          "bend": 0.0,
+          "grit": 0.74
+        }
+      }
+    ],
+    "amp": "14ms 0 1 180ms"
+  }
+}

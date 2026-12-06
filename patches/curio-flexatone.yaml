@@ -1,0 +1,34 @@
+{
+  "about": "Thumb-bent singing spring-steel Flexatone with continuous LFO glissando and rattle (type: curio)",
+  "synth": {
+    "lfo": {
+      "gl": {
+        "rate": 0.55,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "flexatone",
+          "body": 0.74,
+          "decay": "1.2s",
+          "spread": 0.72,
+          "motion": 0.76,
+          "bend": {
+            "value": 0.0,
+            "mod": [
+              {
+                "src": "lfo.gl",
+                "amount": 4.2
+              }
+            ]
+          },
+          "grit": 0.45
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  }
+}

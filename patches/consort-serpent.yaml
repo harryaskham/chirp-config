@@ -1,0 +1,43 @@
+{
+  "about": "Renaissance S-curved walnut-and-leather bass lip-reed Serpent (type: consort)",
+  "synth": {
+    "lfo": {
+      "pr": {
+        "rate": 0.19,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "consort",
+        "consort": {
+          "kind": "serpent",
+          "body": 0.84,
+          "air": 0.38,
+          "spread": 0.66,
+          "pressure": {
+            "value": 0.64,
+            "mod": [
+              {
+                "src": "lfo.pr",
+                "amount": 0.14
+              }
+            ]
+          },
+          "ornament": 0.22,
+          "reed": 0.42
+        }
+      }
+    ],
+    "amp": "34ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "pultec",
+      "amount": 0.4,
+      "freq": 100,
+      "mix": 0.5
+    }
+  ]
+}

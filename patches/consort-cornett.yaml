@@ -1,0 +1,34 @@
+{
+  "about": "Renaissance Cornetto leather-wrapped curved wooden lip-reed horn (type: consort)",
+  "synth": {
+    "lfo": {
+      "pr": {
+        "rate": 0.25,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "consort",
+        "consort": {
+          "kind": "cornett",
+          "body": 0.78,
+          "air": 0.36,
+          "spread": 0.68,
+          "pressure": {
+            "value": 0.72,
+            "mod": [
+              {
+                "src": "lfo.pr",
+                "amount": 0.18
+              }
+            ]
+          },
+          "ornament": 0.38,
+          "reed": 0.54
+        }
+      }
+    ],
+    "amp": "20ms 0 1 200ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1968 Dubreq Stylophone pocket synth with stylus scratch and 1-inch speaker formant (type: curio)",
+  "synth": {
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "stylophone",
+          "body": 0.82,
+          "decay": "1.0s",
+          "spread": 0.66,
+          "motion": 0.62,
+          "bend": 0.0,
+          "grit": 0.68
+        }
+      }
+    ],
+    "amp": "8ms 0 1 160ms"
+  }
+}

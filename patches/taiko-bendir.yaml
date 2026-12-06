@@ -1,0 +1,35 @@
+{
+  "about": "North African Sufi wooden frame drum with internal stretched gut buzz-snares (type: taiko)",
+  "synth": {
+    "lfo": {
+      "rm": {
+        "rate": 0.27,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "taiko",
+        "taiko": {
+          "kind": "bendir",
+          "shell": 0.76,
+          "tension": 0.62,
+          "decay": "1.1s",
+          "spread": 0.72,
+          "rim": {
+            "value": 0.34,
+            "mod": [
+              {
+                "src": "lfo.rm",
+                "amount": 0.26
+              }
+            ]
+          },
+          "roll": 0.0,
+          "damp": 0.08
+        }
+      }
+    ],
+    "amp": "2ms 0 1 320ms"
+  }
+}

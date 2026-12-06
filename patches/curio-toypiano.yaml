@@ -1,0 +1,29 @@
+{
+  "about": "1872 Schoenhut cantilevered steel-rod toy piano with hollow wooden hammer clunk (type: curio)",
+  "synth": {
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "toypiano",
+          "body": 0.8,
+          "decay": "1.3s",
+          "spread": 0.7,
+          "motion": 0.5,
+          "bend": 0.0,
+          "grit": 0.72
+        }
+      }
+    ],
+    "amp": "4ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "aphex",
+      "amount": 0.35,
+      "freq": 3600,
+      "mix": 0.45
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "about": "Studio 3-ply maple concert rack/floor tom with coupled head pitch droop (type: taiko)",
+  "synth": {
+    "layers": [
+      {
+        "type": "taiko",
+        "taiko": {
+          "kind": "tom",
+          "shell": 0.78,
+          "tension": 0.68,
+          "decay": "1.2s",
+          "spread": 0.7,
+          "rim": 0.18,
+          "roll": 0.0,
+          "damp": 0.12
+        }
+      }
+    ],
+    "amp": "2ms 0 1 360ms"
+  }
+}

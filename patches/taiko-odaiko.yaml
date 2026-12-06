@@ -1,0 +1,44 @@
+{
+  "about": "Japanese O-Daiko carved keyaki-wood barrel drum sweeping center don boom to wooden rim ka (type: taiko)",
+  "synth": {
+    "lfo": {
+      "rm": {
+        "rate": 0.17,
+        "wave": "tri"
+      }
+    },
+    "layers": [
+      {
+        "type": "taiko",
+        "taiko": {
+          "kind": "taiko",
+          "shell": 0.88,
+          "tension": 0.62,
+          "decay": "1.6s",
+          "spread": 0.72,
+          "rim": {
+            "value": 0.18,
+            "mod": [
+              {
+                "src": "lfo.rm",
+                "amount": 0.16
+              }
+            ]
+          },
+          "roll": 0.0,
+          "damp": 0.0
+        }
+      }
+    ],
+    "amp": "2ms 0 1 420ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "pultec",
+      "amount": 0.45,
+      "freq": 75,
+      "mix": 0.55
+    }
+  ]
+}

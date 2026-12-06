@@ -261,3 +261,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/harmonica-melodica.yaml` | `type: harmonica` + `dub` | `melodica` + `space` | Hollow blow-tube dub melodica echoed through RE-201 Space Echo | `chirpers14-t1` v8 |
 | `patches/harmonica-tremolo.yaml` | `type: harmonica` | `tremolo` | Dual-reed wet-detuned folk tremolo harmonica | `chirpers14-t1` v8 |
 | `patches/harmonica-bass.yaml` | `type: harmonica` | `bass` | Double-decker brass bass harmonica foundation | `chirpers14-t1` v8 |
+
+## Concert & world barrel/shell/frame drums, Renaissance consort instruments & curio toys (`taiko`, `consort`, `curio`, pin `cde02779`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/taiko-odaiko.yaml` | `type: taiko` + `aura` | `taiko` + `pultec` | Japanese *O-Daiko* carved keyaki-wood barrel drum sweeping center *don* boom to wooden rim *ka* | `chirpers14-t2` v8 |
+| `patches/taiko-grancassa.yaml` | `type: taiko` + `aura` | `grancassa` + `dbx120` | Symphonic 36-inch orchestral concert bass drum with continuous wool-mallet roll | `chirpers14-t2` v8 |
+| `patches/taiko-tom.yaml` | `type: taiko` | `tom` | Studio 3-ply maple concert rack/floor tom with coupled head pitch droop | `chirpers14-t2` v8 |
+| `patches/taiko-bendir.yaml` | `type: taiko` | `bendir` | North African Sufi wooden frame drum with internal stretched gut buzz-snares | `chirpers14-t2` v8 |
+| `patches/taiko-timbale.yaml` | `type: taiko` | `timbale` | Afro-Cuban shallow brass/steel *Timbale* sweeping open head to metallic *cáscara* rimshot | `chirpers14-t2` v8 |
+| `patches/consort-viol.yaml` | `type: consort` + `aura` | `viol` + `dolbya` | Renaissance *Viola da Gamba* 6-string fretted gut consort bow | `chirpers14-t2` v8 |
+| `patches/consort-crumhorn.yaml` | `type: consort` | `crumhorn` | Renaissance J-curved windcap cylindrical double-reed *Crumhorn* with live reed bite | `chirpers14-t2` v8 |
+| `patches/consort-cornett.yaml` | `type: consort` | `cornett` | Renaissance *Cornetto* leather-wrapped curved wooden lip-reed horn | `chirpers14-t2` v8 |
+| `patches/consort-regal.yaml` | `type: consort` + `aura` | `regal` + `iron` | 16th-century tabletop *Bible Regal* short-resonator beating-reed organ | `chirpers14-t2` v8 |
+| `patches/consort-serpent.yaml` | `type: consort` + `aura` | `serpent` + `pultec` | Renaissance S-curved walnut-and-leather bass lip-reed *Serpent* | `chirpers14-t2` v8 |
+| `patches/curio-toypiano.yaml` | `type: curio` + `aura` | `toypiano` + `aphex` | 1872 Schoenhut cantilevered steel-rod toy piano with hollow wooden hammer clunk | `chirpers14-t2` v8 |
+| `patches/curio-omnichord.yaml` | `type: curio` | `omnichord` | 1981 Suzuki Omnichord analog chord organ with live LFO SonicString harp strumplate | `chirpers14-t2` v8 |
+| `patches/curio-stylophone.yaml` | `type: curio` | `stylophone` | 1968 Dubreq Stylophone pocket synth with stylus scratch and 1-inch speaker formant | `chirpers14-t2` v8 |
+| `patches/curio-flexatone.yaml` | `type: curio` | `flexatone` | Thumb-bent singing spring-steel Flexatone with continuous LFO glissando and rattle | `chirpers14-t2` v8 |
+| `patches/curio-kazoo.yaml` | `type: curio` | `kazoo` | Wax-paper buzzing membrane Kazoo sweeping live `oo`-`aa`-`ee` mouth-wah vowel | `chirpers14-t2` v8 |

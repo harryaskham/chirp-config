@@ -1,0 +1,44 @@
+{
+  "about": "Symphonic 36-inch orchestral concert bass drum with continuous wool-mallet roll (type: taiko)",
+  "synth": {
+    "lfo": {
+      "rl": {
+        "rate": 0.18,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "taiko",
+        "taiko": {
+          "kind": "grancassa",
+          "shell": 0.9,
+          "tension": 0.46,
+          "decay": "2.4s",
+          "spread": 0.76,
+          "rim": 0.08,
+          "roll": {
+            "value": 0.68,
+            "mod": [
+              {
+                "src": "lfo.rl",
+                "amount": 0.24
+              }
+            ]
+          },
+          "damp": 0.0
+        }
+      }
+    ],
+    "amp": "12ms 0 1 650ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "dbx120",
+      "amount": 0.35,
+      "freq": 80,
+      "mix": 0.4
+    }
+  ]
+}

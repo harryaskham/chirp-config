@@ -1,0 +1,29 @@
+{
+  "about": "16th-century tabletop Bible Regal short-resonator beating-reed organ (type: consort)",
+  "synth": {
+    "layers": [
+      {
+        "type": "consort",
+        "consort": {
+          "kind": "regal",
+          "body": 0.84,
+          "air": 0.3,
+          "spread": 0.72,
+          "pressure": 0.76,
+          "ornament": 0.14,
+          "reed": 0.82
+        }
+      }
+    ],
+    "amp": "14ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "iron",
+      "amount": 0.4,
+      "freq": 2000,
+      "mix": 0.5
+    }
+  ]
+}

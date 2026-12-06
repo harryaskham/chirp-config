@@ -1,0 +1,43 @@
+{
+  "about": "Renaissance Viola da Gamba 6-string fretted gut consort bow (type: consort)",
+  "synth": {
+    "lfo": {
+      "pr": {
+        "rate": 0.22,
+        "wave": "sine"
+      }
+    },
+    "layers": [
+      {
+        "type": "consort",
+        "consort": {
+          "kind": "viol",
+          "body": 0.8,
+          "air": 0.34,
+          "spread": 0.68,
+          "pressure": {
+            "value": 0.66,
+            "mod": [
+              {
+                "src": "lfo.pr",
+                "amount": 0.16
+              }
+            ]
+          },
+          "ornament": 0.3,
+          "reed": 0.52
+        }
+      }
+    ],
+    "amp": "28ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "aura",
+      "kind": "dolbya",
+      "amount": 0.35,
+      "freq": 4800,
+      "mix": 0.45
+    }
+  ]
+}
