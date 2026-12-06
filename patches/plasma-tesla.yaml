@@ -1,0 +1,14 @@
+# Singing High-Voltage Tesla-Coil Corona Arc Discharge (type: plasma)
+synth:
+  layers:
+    - type: plasma
+      plasma:
+        kind: tesla
+        energy: 0.82
+        mode: 0.56
+        crackle: 0.48
+        inertia: 0.25
+        hum: 0.28
+  amp: "12ms 0 1 650ms"
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.20 predelay=10ms"

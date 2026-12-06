@@ -1,0 +1,15 @@
+# Terracotta Sweet-Potato Helmholtz Clay Ocarina (type: vessel)
+synth:
+  layers:
+    - type: vessel
+      vessel:
+        kind: ocarina
+        breath: 0.70
+        vibrato: 0.28
+        chiff: 0.42
+        vib_hz: 5.0
+        clay: 0.62
+        water: 0.0
+  amp: "20ms 0 1 480ms"
+fx:
+  - "reverb kind=hall decay=2.1s mix=0.22 predelay=12ms"

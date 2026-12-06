@@ -1,0 +1,15 @@
+# Andean Bamboo Edge-Blown Notch Flute (Quena) (type: vessel)
+synth:
+  layers:
+    - type: vessel
+      vessel:
+        kind: quena
+        breath: 0.76
+        vibrato: 0.34
+        chiff: 0.52
+        vib_hz: 5.4
+        clay: 0.36
+        water: 0.0
+  amp: "24ms 0 1 520ms"
+fx:
+  - "reverb kind=hall decay=2.4s mix=0.22 predelay=14ms"

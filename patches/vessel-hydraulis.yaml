@@ -1,0 +1,15 @@
+# Ancient Alexandrian Water-Column Organ (Hydraulis) (type: vessel)
+synth:
+  layers:
+    - type: vessel
+      vessel:
+        kind: hydraulis
+        breath: 0.74
+        vibrato: 0.16
+        chiff: 0.38
+        vib_hz: 4.2
+        clay: 0.40
+        water: 0.74
+  amp: "40ms 0 1 900ms"
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.26 predelay=16ms"

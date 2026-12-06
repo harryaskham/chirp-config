@@ -1,0 +1,14 @@
+# Bowed Brass Chladni Sand-Plate Eigenmode Transducer (type: plasma)
+synth:
+  layers:
+    - type: plasma
+      plasma:
+        kind: chladni
+        energy: 0.80
+        mode: 0.48
+        crackle: 0.38
+        inertia: 0.30
+        hum: 0.12
+  amp: "55ms 0 1 1.6s"
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.26 predelay=14ms"

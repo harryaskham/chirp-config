@@ -1,0 +1,14 @@
+# SSB Heterodyne Shortwave Radio & Numbers-Station Chime (type: plasma)
+synth:
+  layers:
+    - type: plasma
+      plasma:
+        kind: shortwave
+        energy: 0.74
+        mode: 0.50
+        crackle: 0.46
+        inertia: 0.30
+        hum: 0.20
+  amp: "25ms 0 1 1.1s"
+fx:
+  - "dub kind=echorec time=280ms heads=5 feedback=0.34 spring=0.12 wow=0.20 tone=0.52 drive=0.22 mix=0.28"

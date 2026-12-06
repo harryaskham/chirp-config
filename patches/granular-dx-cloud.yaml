@@ -1,0 +1,15 @@
+# DX7 Tubular Bell Cloud through Live Octave Granular Microsound (type: dx + granular)
+synth:
+  layers:
+    - type: dx
+      dx:
+        kind: bell
+        index: 0.64
+        feedback: 0.40
+        detune: 0.52
+        decay: 0.78
+        grit: 0.14
+  amp: "12ms 0 1 2.0s"
+fx:
+  - "granular kind=octave size=0.62 spread=0.84 feedback=0.28 density=0.68 pitch=0.0 freeze=0.0 mix=0.54"
+  - "reverb kind=hall decay=2.6s mix=0.22 predelay=14ms"

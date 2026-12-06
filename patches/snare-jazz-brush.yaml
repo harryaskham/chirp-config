@@ -1,0 +1,16 @@
+# Coated-Calfskin Jazz Wire Brushes with Figure-8 Swirl (type: snare)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: brush
+        wires: 0.60
+        swirl: 0.52
+        damp: 0.22
+        rim: 0.22
+        shell: 0.62
+        beater: 0.35
+        decay: 1.15
+  amp: "2ms 0 1 900ms"
+fx:
+  - "reverb kind=room decay=0.95s mix=0.16 predelay=8ms"

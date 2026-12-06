@@ -175,3 +175,24 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/handperc-darbuka.yaml` | `type: handperc` | `darbuka` | Middle Eastern cast-aluminum goblet darbuka (*doum* + metallic *tek*) | `chirpers14-t2` v5 |
 | `patches/handperc-udu.yaml` | `type: handperc` | `udu` | Nigerian clay-pot udu with live hand-over-port liquid Helmholtz pitch glide | `chirpers14-t2` v5 |
 | `patches/granular-theorbo-cloud.yaml` | `type: lute` + `granular` | `theorbo` + `octave` | Baroque theorbo drifting through stereo octave-scattered granular micro-grains | `chirpers14-t2` v5 |
+
+## Snare/drum physics, diode-ladder acid, Helmholtz vessels, 6-op FM & plasma transducers (`snare`, `acid`, `vessel`, `dx`, `plasma`, `granular`, pin `d52cefdb`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/snare-ludwig.yaml` | `type: snare` | `snare` | 1965 Ludwig Supraphonic 14x5" chrome shell with 20-wire steel snare strainer | `chirpers14-t1` v6 |
+| `patches/snare-jazz-brush.yaml` | `type: snare` | `brush` | Coated-calfskin jazz wire brushes with continuous figure-8 swirl | `chirpers14-t1` v6 |
+| `patches/snare-ludwig-kick.yaml` | `type: snare` | `kick` | 22" 3-ply maple acoustic bass drum with lambswool felt beater | `chirpers14-t1` v6 |
+| `patches/snare-bodhran.yaml` | `type: snare` | `bodhran` | Irish goatskin frame drum with tipper snap and left-hand back-of-skin pitch damping | `chirpers14-t1` v6 |
+| `patches/acid-tb303.yaml` | `type: acid` | `tb303` | 1981 Roland TB-303 diode-ladder saw acid bass with velocity accent wow-cap | `chirpers14-t1` v6 |
+| `patches/acid-reese.yaml` | `type: acid` | `reese` | Detuned phasing Reese sub-bass through diode ladder | `chirpers14-t1` v6 |
+| `patches/acid-sh101.yaml` | `type: acid` | `sh101` | 1982 Roland SH-101 punchy sub-pulse acid lead through Space Echo | `chirpers14-t1` v6 |
+| `patches/vessel-quena.yaml` | `type: vessel` | `quena` | Andean bamboo edge-blown notch flute with overblow breath bloom | `chirpers14-t1` v6 |
+| `patches/vessel-ocarina.yaml` | `type: vessel` | `ocarina` | Terracotta sweet-potato Helmholtz clay ocarina | `chirpers14-t1` v6 |
+| `patches/vessel-hydraulis.yaml` | `type: vessel` | `hydraulis` | Ancient Alexandrian water-column organ with hydrostatic slosh | `chirpers14-t1` v6 |
+| `patches/dx-fm-tines.yaml` | `type: dx` | `epiano` | 1983 Yamaha DX7 6-operator crystalline E.PIANO tines with chorus | `chirpers14-t1` v6 |
+| `patches/dx-lately-bass.yaml` | `type: dx` | `lately` | 1987 Yamaha TX81Z Lately Bass punchy 6-op FM slap-bass | `chirpers14-t1` v6 |
+| `patches/plasma-chladni.yaml` | `type: plasma` | `chladni` | Bowed brass Chladni sand-plate eigenmode transducer | `chirpers14-t1` v6 |
+| `patches/plasma-tesla.yaml` | `type: plasma` | `tesla` | Singing high-voltage Tesla-coil corona arc discharge | `chirpers14-t1` v6 |
+| `patches/plasma-shortwave.yaml` | `type: plasma` | `shortwave` | SSB heterodyne shortwave radio & numbers-station chimes through Echorec | `chirpers14-t1` v6 |
+| `patches/granular-dx-cloud.yaml` | `type: dx` + `granular` | `bell` + `octave` | DX7 tubular bell blooming into stereo octave granular microsound cloud | `chirpers14-t1` v6 |

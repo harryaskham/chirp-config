@@ -1,0 +1,16 @@
+# 1965 Ludwig Supraphonic 14x5" Chrome-over-Aluminum Snare (type: snare)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: snare
+        wires: 0.82
+        swirl: 0.0
+        damp: 0.14
+        rim: 0.28
+        shell: 0.74
+        beater: 0.58
+        decay: 1.05
+  amp: "1ms 0 1 650ms"
+fx:
+  - "reverb kind=room decay=0.85s mix=0.14 predelay=6ms"

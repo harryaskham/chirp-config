@@ -1,0 +1,15 @@
+# 1981 Roland TB-303 Diode-Ladder Saw Acid Bass (type: acid)
+synth:
+  layers:
+    - type: acid
+      acid:
+        kind: tb303
+        cutoff: 0.36
+        res: 0.76
+        env_mod: 0.74
+        decay: 0.48
+        accent: 0.84
+        drive: 0.52
+  amp: "2ms 0 1 180ms"
+fx:
+  - "reverb kind=room decay=0.9s mix=0.10 predelay=6ms"

@@ -1,0 +1,14 @@
+# 22" 3-Ply Maple Acoustic Bass Drum with Felt Beater (type: snare)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: kick
+        wires: 0.0
+        swirl: 0.0
+        damp: 0.26
+        rim: 0.10
+        shell: 0.80
+        beater: 0.52
+        decay: 0.95
+  amp: "1ms 0 1 550ms"

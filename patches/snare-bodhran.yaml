@@ -1,0 +1,16 @@
+# Irish Goatskin Bodhran Frame Drum with Tipper & Hand Pitch-Damping (type: snare)
+synth:
+  layers:
+    - type: snare
+      snare:
+        kind: bodhran
+        wires: 0.18
+        swirl: 0.0
+        damp: 0.24
+        rim: 0.30
+        shell: 0.76
+        beater: 0.60
+        decay: 1.0
+  amp: "1ms 0 1 700ms"
+fx:
+  - "reverb kind=room decay=1.0s mix=0.14 predelay=8ms"

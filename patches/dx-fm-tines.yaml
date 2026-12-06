@@ -1,0 +1,15 @@
+# 1983 Yamaha DX7 6-Operator Crystalline E.PIANO Tines (type: dx)
+synth:
+  layers:
+    - type: dx
+      dx:
+        kind: epiano
+        index: 0.68
+        feedback: 0.42
+        detune: 0.48
+        decay: 0.62
+        grit: 0.18
+  amp: "4ms 0 1 950ms"
+fx:
+  - "chorus rate=0.6Hz depth=0.45 mix=0.26"
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"

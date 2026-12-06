@@ -1,0 +1,15 @@
+# 1982 Roland SH-101 Punchy Sub-Pulse Lead (type: acid)
+synth:
+  layers:
+    - type: acid
+      acid:
+        kind: sh101
+        cutoff: 0.48
+        res: 0.62
+        env_mod: 0.60
+        decay: 0.42
+        accent: 0.72
+        drive: 0.38
+  amp: "3ms 0 1 280ms"
+fx:
+  - "dub kind=space time=310ms heads=3 feedback=0.30 spring=0.18 wow=0.14 tone=0.58 drive=0.20 mix=0.22"

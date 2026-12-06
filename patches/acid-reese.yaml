@@ -1,0 +1,13 @@
+# Detuned Phasing Reese Sub-Bass through Diode Ladder (type: acid)
+synth:
+  layers:
+    - type: acid
+      acid:
+        kind: reese
+        cutoff: 0.34
+        res: 0.42
+        env_mod: 0.38
+        decay: 0.65
+        accent: 0.55
+        drive: 0.46
+  amp: "12ms 0 1 420ms"

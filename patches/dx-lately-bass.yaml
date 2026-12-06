@@ -1,0 +1,12 @@
+# 1987 Yamaha TX81Z Lately Bass Punchy 6-Op FM Slap-Bass (type: dx)
+synth:
+  layers:
+    - type: dx
+      dx:
+        kind: lately
+        index: 0.74
+        feedback: 0.62
+        detune: 0.32
+        decay: 0.44
+        grit: 0.22
+  amp: "2ms 0 1 260ms"
