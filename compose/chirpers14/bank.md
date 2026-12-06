@@ -5,21 +5,22 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-ef_bassball_funk` | Bellows & Air v11 (track ef_bassball_funk) |  |
-| `bellows-air-ef_mutron_clav` | Bellows & Air v11 (track ef_mutron_clav) |  |
-| `bellows-air-ef_qtron_lead` | Bellows & Air v11 (track ef_qtron_lead) |  |
-| `bellows-air-ef_stepfilter_arp` | Bellows & Air v11 (track ef_stepfilter_arp) |  |
-| `bellows-air-ef_vowelenv_voice` | Bellows & Air v11 (track ef_vowelenv_voice) |  |
-| `bellows-air-harm_crystal_halo` | Bellows & Air v11 (track harm_crystal_halo) | Regenerative Eventide H3000 Crystals ascending harmonic pitch-climbing tower. |
-| `bellows-air-kick` | Bellows & Air v11 (track kick) |  |
-| `bellows-air-snare` | Bellows & Air v11 (track snare) |  |
-| `bellows-air-spr_fender_surf` | Bellows & Air v11 (track spr_fender_surf) | 1961 Fender 6G15 outboard 6K6 tube surf reverb tank with deep helical drip chirp. |
-| `bellows-air-spr_tubby_wash` | Bellows & Air v11 (track spr_tubby_wash) | King Tubby Fisher Spacexpander dub spring tank with resonant clang and long wash. |
-| `bellows-air-sub_mixtur` | Bellows & Air v11 (track sub_mixtur) |  |
-| `bellows-air-sub_polyclock` | Bellows & Air v11 (track sub_polyclock) |  |
-| `bellows-air-sub_subacid` | Bellows & Air v11 (track sub_subacid) |  |
-| `bellows-air-sub_subharm` | Bellows & Air v11 (track sub_subharm) |  |
-| `bellows-air-sub_undertone` | Bellows & Air v11 (track sub_undertone) |  |
+| `bellows-air-ed_lpgbongo_292` | Bellows & Air v13 (track ed_lpgbongo_292) |  |
+| `bellows-air-ed_metalperc_clang` | Bellows & Air v13 (track ed_metalperc_clang) |  |
+| `bellows-air-ed_simmons_sdsv` | Bellows & Air v13 (track ed_simmons_sdsv) |  |
+| `bellows-air-ed_synare_ufo` | Bellows & Air v13 (track ed_synare_ufo) |  |
+| `bellows-air-ed_syndrum_tom` | Bellows & Air v13 (track ed_syndrum_tom) |  |
+| `bellows-air-kick` | Bellows & Air v13 (track kick) |  |
+| `bellows-air-ph_klatt_overhead` | Bellows & Air v13 (track ph_klatt_overhead) | 1980 Dennis Klatt MIT cascade+parallel glottal/nasal singing formant synthesizer. |
+| `bellows-air-ph_robot_headphone` | Bellows & Air v13 (track ph_robot_headphone) | Poly-carrier harmonic chordal metallic speech and vocoder-voice synthesizer. |
+| `bellows-air-ph_talkbox_studio` | Bellows & Air v13 (track ph_talkbox_studio) | 1973 Heil tube-in-mouth overdriven funk talkbox vocal-tract lead. |
+| `bellows-air-ph_tms5220_glitch` | Bellows & Air v13 (track ph_tms5220_glitch) | 1978 Texas Instruments Speak & Spell TMS5220 chirp-excited LPC-10 speech synth. |
+| `bellows-air-ph_votrax_orbit3d` | Bellows & Air v13 (track ph_votrax_orbit3d) | 1980 Kraftwerk Votrax SC-01 cascade switched-capacitor phoneme voice. |
+| `bellows-air-sc_fresh_cuts` | Bellows & Air v13 (track sc_fresh_cuts) | 1983 Ahh/Fresh vocal battle-record vinyl groove with baby/chirp wrist scrubbing. |
+| `bellows-air-sc_rhodes_speaker` | Bellows & Air v13 (track sc_rhodes_speaker) | Dusty jazz-hop electric-piano minor-7th vinyl groove with warp and backspin sweep. |
+| `bellows-air-sc_siren_spinstop` | Bellows & Air v13 (track sc_siren_spinstop) | Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop. |
+| `bellows-air-snare` | Bellows & Air v13 (track snare) |  |
+| `bellows-air-warm_bass` | Bellows & Air v13 (track warm_bass) |  |
 | `subharmonics-auto-wah-springs-harmony-crystal` | Subharmonics, Auto-Wah & Springs v11 (track harmony-crystal) |  |
 | `subharmonics-auto-wah-springs-harmony-fifth` | Subharmonics, Auto-Wah & Springs v11 (track harmony-fifth) |  |
 | `subharmonics-auto-wah-springs-spring-tubby-dub` | Subharmonics, Auto-Wah & Springs v11 (track spring-tubby-dub) |  |

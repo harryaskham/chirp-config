@@ -1,0 +1,43 @@
+{
+ "about": "1978 Texas Instruments Speak & Spell TMS5220 chirp-excited LPC-10 speech synth. BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v13 (track ph_tms5220_glitch): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bend`): give the track that plays it `auto: {bend: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "azimuth": 36,
+   "distance": 0.32,
+   "elevation": 16,
+   "mix": 0.86,
+   "type": "binaural",
+   "width": 0.68
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "220ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "phoneme": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bend"
+       }
+      ],
+      "value": 0
+     },
+     "drive": 0.3,
+     "gender": 0.08,
+     "vibrato": 0.16,
+     "vowel": 0.46
+    },
+    "type": "phoneme"
+   }
+  ]
+ }
+}

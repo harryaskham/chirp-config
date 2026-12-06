@@ -1,0 +1,45 @@
+{
+ "about": "1973 Heil tube-in-mouth overdriven funk talkbox vocal-tract lead. BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v13 (track ph_talkbox_studio): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`vow`): give the track that plays it `auto: {vow: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "azimuth": -28,
+   "crossfeed": 0.32,
+   "distance": 0.28,
+   "elevation": 10,
+   "mix": 0.88,
+   "type": "binaural"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "240ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "phoneme": {
+     "bend": 0.48,
+     "breath": 0.1,
+     "drive": 0.46,
+     "gender": -0.05,
+     "kind": "talkbox",
+     "vibrato": 0.26,
+     "vowel": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.vow"
+       }
+      ],
+      "value": 0
+     }
+    },
+    "type": "phoneme"
+   }
+  ]
+ }
+}

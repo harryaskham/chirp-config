@@ -1,13 +1,13 @@
 {
  "fx": [
   {
-   "decay": 1.3,
-   "drip": 0.44,
-   "dwell": 0.42,
-   "kind": "accutronics",
-   "mix": 0.2,
-   "tone": 0.58,
-   "type": "spring"
+   "azimuth": 8,
+   "crossfeed": 0.35,
+   "distance": 0.22,
+   "elevation": 6,
+   "mix": 0.65,
+   "type": "binaural",
+   "width": 0.55
   }
  ],
  "play": {
@@ -21,13 +21,13 @@
   "layers": [
    {
     "snare": {
-     "damp": 0.2,
-     "shell": 0.78,
-     "wires": 0.72
+     "damp": 0.18,
+     "shell": 0.76,
+     "wires": 0.74
     },
     "type": "snare"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v11 (track snare): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v13 (track snare): every extends and override resolved, so it stands by itself."
 }

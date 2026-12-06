@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "edrum": {
+     "decay": "0.28s",
+     "kind": "metalperc",
+     "snap": 0.7,
+     "spread": 0.8,
+     "sweep": 0.35,
+     "tone": 0.68
+    },
+    "type": "edrum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v13 (track ed_metalperc_clang): every extends and override resolved, so it stands by itself."
+}

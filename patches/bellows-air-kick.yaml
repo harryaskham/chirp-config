@@ -5,15 +5,15 @@
  "synth": {
   "amp": {
    "a": "1ms",
-   "r": "420ms"
+   "r": "400ms"
   },
   "layers": [
    {
-    "decay": "480ms",
+    "decay": "460ms",
     "sweep": 1.7,
     "type": "drum"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v11 (track kick): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v13 (track kick): every extends and override resolved, so it stands by itself."
 }
