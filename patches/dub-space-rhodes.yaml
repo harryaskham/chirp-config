@@ -1,0 +1,15 @@
+# 1975 Fender Rhodes Suitcase through Roland RE-201 Space Echo (epiano + dub space)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: rhodes
+        bark: 0.64
+        bell: 0.58
+        trem: 0.36
+        trem_rate: 4.6
+        hammer: 0.54
+        decay: 1.20
+  amp: "2ms 0 1 1.3s"
+fx:
+  - "dub kind=space time=340ms heads=7 feedback=0.64 rate=1.0 spring=0.38 wow=0.34 tone=0.52 drive=0.48 mix=0.42"

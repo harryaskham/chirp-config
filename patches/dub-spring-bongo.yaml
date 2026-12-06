@@ -1,0 +1,16 @@
+# Buchla 292c Vactrol Bongo through Fender 6G15 3-Spring Accutronics Tank (buchla + dub spring)
+synth:
+  layers:
+    - type: buchla
+      buchla:
+        kind: bongo
+        fold: 0.72
+        index: 0.28
+        decay: 0.60
+        ratio: 1.414
+        symmetry: 0.14
+        resonance: 0.58
+        ping: 1.0
+  amp: "1ms 0 1 850ms"
+fx:
+  - "dub kind=spring time=150ms heads=1 feedback=0.22 spring=0.84 wow=0.12 tone=0.64 drive=0.36 mix=0.46"

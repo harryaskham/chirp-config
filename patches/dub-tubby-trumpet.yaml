@@ -1,0 +1,16 @@
+# Harmon-Muted Jazz Trumpet through King Tubby Kingston 1975 Dub Delay (brass + dub tubby)
+synth:
+  layers:
+    - type: brass
+      brass:
+        kind: trumpet
+        mute: harmon
+        air: 0.76
+        lip: 0.62
+        plunger: 0.14
+        flare: 0.72
+        growl: 0.08
+        tongue: 0.64
+  amp: "12ms 0 1 140ms"
+fx:
+  - "dub kind=tubby time=310ms heads=5 feedback=0.72 rate=1.0 spring=0.42 wow=0.30 tone=0.68 drive=0.52 mix=0.48"

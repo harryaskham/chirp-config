@@ -1,0 +1,16 @@
+# 1959 Dual-Pickup Electric Guitar through Binson Echorec B2 Drum (guitar + dub echorec)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: electric
+        pick_pos: 0.34
+        palm: 0.0
+        pickup: 0.58
+        bend: 0.50
+        fret: 0.46
+        body: 0.80
+        decay: 1.35
+  amp: "2ms 0 1 1.3s"
+fx:
+  - "dub kind=echorec time=360ms heads=15 feedback=0.68 rate=1.0 spring=0.18 wow=0.22 tone=0.60 drive=0.42 mix=0.46"

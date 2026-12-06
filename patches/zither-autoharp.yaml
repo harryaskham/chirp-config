@@ -1,0 +1,16 @@
+# 36-String Appalachian Parlor Strummed Autoharp (type: zither)
+synth:
+  layers:
+    - type: zither
+      zither:
+        kind: autoharp
+        bend: 0.0
+        swell: 1.0
+        trem: 0.0
+        pick: 0.62
+        body: 0.76
+        bright: 0.64
+        decay: 1.25
+  amp: "2ms 0 1 1.2s"
+fx:
+  - "reverb kind=room decay=1.4s mix=0.18 predelay=9ms"

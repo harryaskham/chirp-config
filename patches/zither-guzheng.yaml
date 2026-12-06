@@ -1,0 +1,16 @@
+# 21-String Chinese Paulownia Concert Guzheng (type: zither)
+synth:
+  layers:
+    - type: zither
+      zither:
+        kind: guzheng
+        bend: 0.0
+        swell: 1.0
+        trem: 0.18
+        pick: 0.68
+        body: 0.82
+        bright: 0.68
+        decay: 1.35
+  amp: "2ms 0 1 1.5s"
+fx:
+  - "reverb kind=hall decay=2.2s mix=0.20 predelay=14ms"

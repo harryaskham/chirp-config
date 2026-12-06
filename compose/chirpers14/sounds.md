@@ -123,3 +123,17 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/woodwind-clarinet.yaml` | `type: woodwind` | `clarinet` | Bb grenadilla clarinet with odd-harmonic cylindrical bore and warm chalumeau register | `chirpers14-t2` v3 |
 | `patches/woodwind-oboe.yaml` | `type: woodwind` | `oboe` | French Conservatoire double-reed oboe with singing nasal formant focus | `chirpers14-t2` v3 |
 | `patches/woodwind-bassoon.yaml` | `type: woodwind` | `bassoon` | Heckel maple bassoon with deep resonant double-reed low register | `chirpers14-t2` v3 |
+
+## Multi-head tape/spring dub & concert zithers (`dub`, `zither`, pin `89f83b5c`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/zither-pedalsteel.yaml` | `type: zither` + `dub` | `pedalsteel` + `spring` | 1972 Emmons Nashville 10-string pedal steel guitar with live Copedent pedal bend, volume-pedal swell & 3-spring tank | `chirpers14-t1` v5 |
+| `patches/zither-guzheng.yaml` | `type: zither` | `guzheng` | 21-string Chinese paulownia concert Guzheng with live *yaozhi* thumb tremolo & pentatonic left-hand bends | `chirpers14-t1` v5 |
+| `patches/zither-koto.yaml` | `type: zither` | `koto` | 13-string Japanese Kyoto silk-string Koto with crisp ivory *tsume* pluck | `chirpers14-t1` v5 |
+| `patches/zither-dobro.yaml` | `type: zither` | `dobro` | 1930s spun-aluminum brass-cone acoustic Dobro slide resonator guitar | `chirpers14-t1` v5 |
+| `patches/zither-autoharp.yaml` | `type: zither` | `autoharp` | 36-string Appalachian parlor strummed Autoharp | `chirpers14-t1` v5 |
+| `patches/dub-space-rhodes.yaml` | `type: epiano` + `dub` | `rhodes` + `space` | 1975 Fender Rhodes Suitcase through 1974 Roland RE-201 3-head Space Echo + spring tank | `chirpers14-t1` v5 |
+| `patches/dub-echorec-guitar.yaml` | `type: guitar` + `dub` | `electric` + `echorec` | 1959 dual-pickup electric guitar through 1960 Binson Echorec B2 4-head spinning magnetic drum | `chirpers14-t1` v5 |
+| `patches/dub-tubby-trumpet.yaml` | `type: brass` + `dub` | `trumpet` + `tubby` | Harmon-muted jazz trumpet through King Tubby Kingston 1975 24 dB/oct sweeping dub echo | `chirpers14-t1` v5 |
+| `patches/dub-spring-bongo.yaml` | `type: buchla` + `dub` | `bongo` + `spring` | Buchla 292c vactrol bongo splashing through Fender 6G15 3-spring Accutronics surf/dub tank | `chirpers14-t1` v5 |

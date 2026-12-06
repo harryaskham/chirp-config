@@ -1,0 +1,16 @@
+# 13-String Japanese Kyoto Silk-String Koto (type: zither)
+synth:
+  layers:
+    - type: zither
+      zither:
+        kind: koto
+        bend: 0.0
+        swell: 1.0
+        trem: 0.0
+        pick: 0.74
+        body: 0.80
+        bright: 0.62
+        decay: 1.15
+  amp: "2ms 0 1 1.1s"
+fx:
+  - "reverb kind=room decay=1.4s mix=0.18 predelay=8ms"

@@ -1,0 +1,16 @@
+# 1972 Emmons Nashville 10-String Pedal Steel Guitar (type: zither + dub spring)
+synth:
+  layers:
+    - type: zither
+      zither:
+        kind: pedalsteel
+        bend: 0.0
+        swell: 0.92
+        trem: 0.0
+        pick: 0.36
+        body: 0.78
+        bright: 0.56
+        decay: 1.65
+  amp: "18ms 0 1 1.6s"
+fx:
+  - "dub kind=spring time=160ms heads=1 feedback=0.20 spring=0.72 wow=0.10 tone=0.58 drive=0.22 mix=0.32"
