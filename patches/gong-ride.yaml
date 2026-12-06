@@ -1,0 +1,16 @@
+# 22-inch Hand-Hammered Turkish B20 Jazz Ride with Rivet Sizzle (type: gong)
+synth:
+  layers:
+    - type: gong
+      gong:
+        kind: ride
+        pedal: 1.0
+        bow: 0.0
+        bloom: 0.72
+        spot: 0.36
+        sizzle: 0.62
+        stick: 0.76
+        decay: 1.15
+  amp: "1ms 0 1 1.6s"
+fx:
+  - "reverb kind=room decay=1.2s mix=0.14 predelay=6ms"

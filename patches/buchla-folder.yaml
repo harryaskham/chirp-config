@@ -1,0 +1,16 @@
+# 5-Stage Asymmetric Buchla 259 Timbre Wavefolder (type: buchla)
+synth:
+  layers:
+    - type: buchla
+      buchla:
+        kind: folder
+        fold: 0.78
+        index: 0.20
+        decay: 0.70
+        ratio: 2.0
+        symmetry: 0.25
+        resonance: 0.42
+        ping: 0.0
+  amp: "6ms 0 1 650ms"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=10ms"

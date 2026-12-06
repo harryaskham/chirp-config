@@ -1,0 +1,16 @@
+# Beijing Jingluo Amplitude-Coupled Pitch-Glide Opera Gong (type: gong)
+synth:
+  layers:
+    - type: gong
+      gong:
+        kind: opera
+        pedal: 1.0
+        bow: 0.0
+        bloom: 0.58
+        spot: 0.40
+        sizzle: 0.0
+        stick: 0.62
+        decay: 1.15
+  amp: "2ms 0 1 1.8s"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"

@@ -1,0 +1,15 @@
+# 1972 Wurlitzer 200A Reed Electric Piano (type: epiano)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: wurli
+        bark: 0.72
+        bell: 0.48
+        trem: 0.35
+        trem_rate: 5.8
+        hammer: 0.58
+        decay: 1.05
+  amp: "2ms 0 1 900ms"
+fx:
+  - "reverb kind=room decay=1.2s mix=0.15 predelay=7ms"

@@ -1,0 +1,15 @@
+# 1975 Fender Rhodes Mk I Suitcase Electric Piano (type: epiano)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: rhodes
+        bark: 0.62
+        bell: 0.56
+        trem: 0.42
+        trem_rate: 4.8
+        hammer: 0.52
+        decay: 1.25
+  amp: "2ms 0 1 1.4s"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=12ms"

@@ -1,0 +1,16 @@
+# 5-String Frosted-Mylar Resonator Bluegrass Banjo (type: guitar)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: banjo
+        pick_pos: 0.62
+        palm: 0.0
+        pickup: 0.68
+        bend: 0.50
+        fret: 0.52
+        body: 0.86
+        decay: 0.90
+  amp: "1ms 0 1 650ms"
+fx:
+  - "reverb kind=room decay=1.0s mix=0.14 predelay=6ms"

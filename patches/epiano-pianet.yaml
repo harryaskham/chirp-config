@@ -1,0 +1,15 @@
+# Hohner Pianet N Plucked-Reed Electric Piano (type: epiano)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: pianet
+        bark: 0.42
+        bell: 0.58
+        trem: 0.0
+        trem_rate: 5.0
+        hammer: 0.44
+        decay: 1.10
+  amp: "2ms 0 1 950ms"
+fx:
+  - "reverb kind=room decay=1.3s mix=0.16 predelay=8ms"

@@ -1,0 +1,15 @@
+# 1976 Yamaha CP-70 Electric Grand (type: epiano)
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: cp70
+        bark: 0.48
+        bell: 0.64
+        trem: 0.0
+        trem_rate: 5.0
+        hammer: 0.65
+        decay: 1.15
+  amp: "2ms 0 1 1.1s"
+fx:
+  - "reverb kind=hall decay=1.8s mix=0.16 predelay=10ms"

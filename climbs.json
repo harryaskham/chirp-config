@@ -10282,14 +10282,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
       "best": {
-        "score": 97.09,
-        "version": "v3",
+        "score": 97.62,
+        "version": "v4",
         "commit": "see git log songs/chirpers14-t1.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 3,
+      "rounds": 4,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10307,7 +10307,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 1. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-05T23:07:51Z",
+        "at": "2026-12-06T01:07:07Z",
         "who": "chirper-zero"
       },
       "title": "Bellows, Brass & Ether"

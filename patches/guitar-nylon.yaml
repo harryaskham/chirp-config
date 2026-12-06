@@ -1,0 +1,16 @@
+# 1884 Torres Spanish Classical & Flamenco Nylon Guitar (type: guitar)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: nylon
+        pick_pos: 0.28
+        palm: 0.0
+        pickup: 0.35
+        bend: 0.50
+        fret: 0.30
+        body: 0.84
+        decay: 1.25
+  amp: "2ms 0 1 1.2s"
+fx:
+  - "reverb kind=room decay=1.5s mix=0.18 predelay=9ms"

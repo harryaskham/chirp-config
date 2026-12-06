@@ -1,0 +1,16 @@
+# 38-inch Symphonic Chau Tam-Tam with Von Karman Bloom (type: gong)
+synth:
+  layers:
+    - type: gong
+      gong:
+        kind: tamtam
+        pedal: 1.0
+        bow: 0.0
+        bloom: 0.92
+        spot: 0.48
+        sizzle: 0.0
+        stick: 0.28
+        decay: 1.35
+  amp: "2ms 0 1 2.8s"
+fx:
+  - "reverb kind=hall decay=2.8s mix=0.22 predelay=16ms"

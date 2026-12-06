@@ -1,0 +1,16 @@
+# 18-inch Thin Dark B20 Crash Cymbal (type: gong)
+synth:
+  layers:
+    - type: gong
+      gong:
+        kind: crash
+        pedal: 1.0
+        bow: 0.0
+        bloom: 0.90
+        spot: 0.78
+        sizzle: 0.0
+        stick: 0.70
+        decay: 1.25
+  amp: "1ms 0 1 2.0s"
+fx:
+  - "reverb kind=hall decay=2.0s mix=0.18 predelay=10ms"

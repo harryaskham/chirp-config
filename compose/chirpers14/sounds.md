@@ -87,3 +87,26 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/bell-carillon.yaml` | `type: bell` | `carillon` | 1664 Flemish cast-bronze tower carillon with minor-third Tierce shimmer and forged-iron soundbow clapper | `chirpers14-t2` v2 |
 | `patches/bell-church.yaml` | `type: bell` | `church` | Heavy English change-ringing Bourdon swing bell with cyclical pendulum Doppler and belfry louver sweep | `chirpers14-t2` v2 |
 | `patches/bell-polyphon.yaml` | `type: bell` | `polyphon` | 1895 Leipzig 19-inch punched-steel-disc parlor music box with duplex twin steel combs (`+/-1.8 c`) | `chirpers14-t2` v2 |
+
+## Electric pianos, physical guitars, B20 cymbals/gongs & West-Coast Buchla (`epiano`, `guitar`, `gong`, `buchla`, pin `ae2c393a`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/epiano-rhodes.yaml` | `type: epiano` | `rhodes` | 1975 Fender Rhodes Mk I Suitcase with cantilever steel tines, off-axis pickup bark and optical tremolo | `chirpers14-t1` v4 |
+| `patches/epiano-wurli.yaml` | `type: epiano` | `wurli` | 1972 Wurlitzer 200A reed electric piano with gritty electrostatic pickup bark and 5.8 Hz tremolo | `chirpers14-t1` v4 |
+| `patches/epiano-cp70.yaml` | `type: epiano` | `cp70` | 1976 Yamaha CP-70 electric grand with bright short-scale piezo punch | `chirpers14-t1` v4 |
+| `patches/epiano-pianet.yaml` | `type: epiano` | `pianet` | Hohner Pianet N sticky-pad plucked-reed electric piano | `chirpers14-t1` v4 |
+| `patches/guitar-nylon.yaml` | `type: guitar` | `nylon` | 1884 Torres Spanish classical/flamenco nylon guitar with 98/205/395 Hz spruce cavity | `chirpers14-t1` v4 |
+| `patches/guitar-steel.yaml` | `type: guitar` | `steel` | 1934 Martin D-28 dreadnought stiff bronze-string acoustic guitar | `chirpers14-t1` v4 |
+| `patches/guitar-electric.yaml` | `type: guitar` | `electric` | 1959 dual-pickup solidbody electric guitar supporting live neck->quack->bridge comb, palm mute & string bends | `chirpers14-t1` v4 |
+| `patches/guitar-jbass.yaml` | `type: guitar` | `bass` | 1962 fretted J-bass with magnetic pickup punch and velocity-triggered metallic fret-clank | `chirpers14-t1` v4 |
+| `patches/guitar-banjo.yaml` | `type: guitar` | `banjo` | 5-string frosted-Mylar drumhead resonator bluegrass banjo | `chirpers14-t1` v4 |
+| `patches/gong-tamtam.yaml` | `type: gong` | `tamtam` | 38-inch symphonic Chau tam-tam with delayed Von Kármán nonlinear shimmer bloom and rim bowing | `chirpers14-t1` v4 |
+| `patches/gong-ride.yaml` | `type: gong` | `ride` | 22-inch hand-hammered Turkish B20 jazz ride with bow/bell stick ping and brass rivet sizzle | `chirpers14-t1` v4 |
+| `patches/gong-crash.yaml` | `type: gong` | `crash` | 18-inch thin dark B20 crash cymbal with explosive wash | `chirpers14-t1` v4 |
+| `patches/gong-hihat.yaml` | `type: gong` | `hihat` | 14-inch paired B20 jazz hi-hat supporting live continuous foot-pedal openness and closing chick | `chirpers14-t1` v4 |
+| `patches/gong-opera.yaml` | `type: gong` | `opera` | Beijing *Jingluo* bronze gong with amplitude-coupled boss downward pitch glide | `chirpers14-t1` v4 |
+| `patches/buchla-bongo.yaml` | `type: buchla` | `bongo` | 1973 Buchla 259 + 292c pinged woody CdS Vactrol Low-Pass Gate bongo | `chirpers14-t1` v4 |
+| `patches/buchla-folder.yaml` | `type: buchla` | `folder` | 5-stage asymmetric diode-bridge Buchla 259 Timbre Wavefolder | `chirpers14-t1` v4 |
+| `patches/buchla-easel.yaml` | `type: buchla` | `easel` | 1973 Buchla Music Easel complex dual-oscillator lead with symmetry warp | `chirpers14-t1` v4 |
+| `patches/buchla-serge.yaml` | `type: buchla` + `diffuser` | `serge` + `palme` | 1974 Serge Modular Wave Multiplier + glassy resonant ping through Diffuseur Palme | `chirpers14-t1` v4 |

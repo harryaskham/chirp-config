@@ -1,0 +1,16 @@
+# 1934 Martin D-28 Dreadnought Steel-String Acoustic Guitar (type: guitar)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: steel
+        pick_pos: 0.38
+        palm: 0.0
+        pickup: 0.48
+        bend: 0.50
+        fret: 0.42
+        body: 0.82
+        decay: 1.20
+  amp: "2ms 0 1 1.1s"
+fx:
+  - "reverb kind=room decay=1.4s mix=0.16 predelay=8ms"

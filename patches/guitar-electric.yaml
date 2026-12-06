@@ -1,0 +1,16 @@
+# 1959 Dual-Pickup Solidbody Electric Guitar (type: guitar)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: electric
+        pick_pos: 0.34
+        palm: 0.0
+        pickup: 0.65
+        bend: 0.50
+        fret: 0.48
+        body: 0.78
+        decay: 1.35
+  amp: "2ms 0 1 1.3s"
+fx:
+  - "reverb kind=room decay=1.4s mix=0.16 predelay=8ms"

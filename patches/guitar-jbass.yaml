@@ -1,0 +1,16 @@
+# 1962 Fretted J-Bass with Velocity Fret-Clank (type: guitar)
+synth:
+  layers:
+    - type: guitar
+      guitar:
+        kind: bass
+        pick_pos: 0.42
+        palm: 0.08
+        pickup: 0.45
+        bend: 0.50
+        fret: 0.62
+        body: 0.80
+        decay: 1.15
+  amp: "2ms 0 1 700ms"
+fx:
+  - "reverb kind=room decay=0.8s mix=0.10 predelay=4ms"

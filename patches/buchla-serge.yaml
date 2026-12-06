@@ -1,0 +1,17 @@
+# 1974 Serge Wave Multiplier + Resonant Liquid Filter Ping (type: buchla)
+synth:
+  layers:
+    - type: buchla
+      buchla:
+        kind: serge
+        fold: 0.80
+        index: 0.34
+        decay: 0.62
+        ratio: 2.76
+        symmetry: -0.20
+        resonance: 0.64
+        ping: 0.68
+  amp: "2ms 0 1 950ms"
+fx:
+  - "diffuser kind=palme decay=2.0s bright=0.65 spread=0.78 mix=0.20"
+  - "reverb kind=hall decay=2.1s mix=0.18 predelay=12ms"

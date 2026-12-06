@@ -1,0 +1,16 @@
+# 1973 Buchla 259 + 292c Pinged Woody CdS Vactrol Bongo (type: buchla)
+synth:
+  layers:
+    - type: buchla
+      buchla:
+        kind: bongo
+        fold: 0.72
+        index: 0.26
+        decay: 0.60
+        ratio: 1.414
+        symmetry: 0.12
+        resonance: 0.58
+        ping: 1.0
+  amp: "1ms 0 1 850ms"
+fx:
+  - "reverb kind=room decay=1.4s mix=0.16 predelay=8ms"

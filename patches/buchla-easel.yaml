@@ -1,0 +1,16 @@
+# 1973 Buchla Music Easel Complex Dual-Oscillator Lead (type: buchla)
+synth:
+  layers:
+    - type: buchla
+      buchla:
+        kind: easel
+        fold: 0.66
+        index: 0.46
+        decay: 0.64
+        ratio: 2.0
+        symmetry: 0.34
+        resonance: 0.46
+        ping: 0.28
+  amp: "4ms 0 1 700ms"
+fx:
+  - "reverb kind=hall decay=1.9s mix=0.18 predelay=10ms"
