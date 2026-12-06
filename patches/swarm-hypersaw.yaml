@@ -1,0 +1,24 @@
+{
+  "about": "Access Virus TI 9-oscillator symmetric Hypersaw lead with clean -1 octave sub foundation (type: swarm, kind: hypersaw).",
+  "synth": {
+    "layers": [
+      {
+        "type": "swarm",
+        "swarm": {
+          "kind": "hypersaw",
+          "detune": 0.64,
+          "cutoff": 0.82,
+          "mix": 0.86,
+          "res": 0.32,
+          "sub": 0.36,
+          "drive": 0.34,
+          "drift": 0.24
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  },
+  "fx": [
+    "reflect kind=abbey size=0.48 damp=0.24 distance=0.45 width=0.80 mix=0.20"
+  ]
+}

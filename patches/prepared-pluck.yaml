@@ -1,0 +1,23 @@
+{
+  "about": "Direct interior cast-iron piano harp pizzicato with bright spruce soundboard bloom (type: prepared, kind: pluck).",
+  "synth": {
+    "layers": [
+      {
+        "type": "prepared",
+        "prepared": {
+          "kind": "pluck",
+          "prep": 0.64,
+          "rattle": 0.25,
+          "damp": 0.1,
+          "mech": 0.28,
+          "body": 0.84,
+          "decay": 2.6
+        }
+      }
+    ],
+    "amp": "2ms 0 1 1.6s"
+  },
+  "fx": [
+    "reflect kind=abbey size=0.48 damp=0.25 distance=0.46 width=0.82 mix=0.28"
+  ]
+}

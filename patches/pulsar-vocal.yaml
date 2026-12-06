@@ -1,0 +1,23 @@
+{
+  "about": "Curtis Roads Pulsar Synthesis dual-formant Hann-windowed vocal pulsaret synth (type: pulsar, kind: vocal).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pulsar",
+        "pulsar": {
+          "kind": "vocal",
+          "duty": 0.32,
+          "morph": 0.48,
+          "mask": 0.0,
+          "window": 0.28,
+          "jitter": 0.14,
+          "drive": 0.22
+        }
+      }
+    ],
+    "amp": "18ms 0 1 360ms"
+  },
+  "fx": [
+    "reflect kind=abbey size=0.52 damp=0.28 distance=0.48 width=0.82 mix=0.26"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "Dewanatron Swarmatron 8-voice continuous ribbon-fanned beating cluster synthesizer (type: swarm, kind: swarmatron).",
+  "synth": {
+    "layers": [
+      {
+        "type": "swarm",
+        "swarm": {
+          "kind": "swarmatron",
+          "detune": 0.58,
+          "cutoff": 0.62,
+          "mix": 0.88,
+          "res": 0.38,
+          "sub": 0.22,
+          "drive": 0.26,
+          "drift": 0.36
+        }
+      }
+    ],
+    "amp": "45ms 0 1 850ms"
+  },
+  "fx": [
+    "reflect kind=catacomb size=0.68 damp=0.38 distance=0.60 width=0.86 mix=0.32"
+  ]
+}

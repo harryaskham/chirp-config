@@ -1,0 +1,24 @@
+{
+  "about": "1990 Roland Alpha Juno-2 multi-rate chorus-swept PWM rave/industrial Hoover swarm (type: swarm, kind: hoover).",
+  "synth": {
+    "layers": [
+      {
+        "type": "swarm",
+        "swarm": {
+          "kind": "hoover",
+          "detune": 0.72,
+          "cutoff": 0.76,
+          "mix": 0.88,
+          "res": 0.42,
+          "sub": 0.4,
+          "drive": 0.45,
+          "drift": 0.32
+        }
+      }
+    ],
+    "amp": "10ms 0 1 300ms"
+  },
+  "fx": [
+    "reflect kind=stairwell size=0.52 damp=0.22 distance=0.46 width=0.82 mix=0.22"
+  ]
+}

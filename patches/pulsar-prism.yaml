@@ -1,0 +1,23 @@
+{
+  "about": "Curtis Roads Pulsar Synthesis twin orthogonal inharmonic FM crystalline bell-pulsaret (type: pulsar, kind: prism).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pulsar",
+        "pulsar": {
+          "kind": "prism",
+          "duty": 0.28,
+          "morph": 0.74,
+          "mask": 0.0,
+          "window": 0.4,
+          "jitter": 0.14,
+          "drive": 0.2
+        }
+      }
+    ],
+    "amp": "12ms 0 1 480ms"
+  },
+  "fx": [
+    "reflect kind=tiled size=0.60 damp=0.20 distance=0.52 width=0.86 mix=0.28"
+  ]
+}

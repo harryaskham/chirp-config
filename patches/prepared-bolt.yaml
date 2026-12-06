@@ -1,0 +1,23 @@
+{
+  "about": "John Cage prepared grand piano with threaded brass bolt & loose rattling washer wedged between strings (type: prepared, kind: bolt).",
+  "synth": {
+    "layers": [
+      {
+        "type": "prepared",
+        "prepared": {
+          "kind": "bolt",
+          "prep": 0.78,
+          "rattle": 0.72,
+          "damp": 0.12,
+          "mech": 0.5,
+          "body": 0.8,
+          "decay": 2.4
+        }
+      }
+    ],
+    "amp": "2ms 0 1 1.6s"
+  },
+  "fx": [
+    "reflect kind=abbey size=0.45 damp=0.28 distance=0.45 width=0.80 mix=0.26"
+  ]
+}

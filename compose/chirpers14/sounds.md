@@ -314,3 +314,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/filterbank-prism.yaml` | `type: curio` + `filterbank` | `toypiano` + `prism` | Harmonic crystalline Prism 12-band filterbank plucks with wide L/R band panning | `chirpers14-t2` v9 |
 | `patches/reflect-stairwell.yaml` | `type: taiko` + `reflect` | `timbale` + `stairwell` | Taiko & timbale battery placed in a 3D concrete Stairwell early-reflection room | `chirpers14-t2` v9 |
 | `patches/reflect-catacomb.yaml` | `type: consort` + `reflect` | `cornett` + `catacomb` | Renaissance Cornetto placed deep inside a reverberant stone Catacomb | `chirpers14-t2` v9 |
+
+## Prepared piano, PolyBLEP supersaw/Swarmatron clusters & Curtis Roads Pulsar Synthesis (`prepared`, `swarm`, `pulsar`, pin `1c83a954`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/prepared-bolt.yaml` | `type: prepared` + `reflect` | `bolt` + `abbey` | John Cage threaded brass bolt & rattling loose washer wedged between piano strings | `chirpers14-t1` v10 |
+| `patches/prepared-felt.yaml` | `type: prepared` + `reflect` | `felt` + `booth` | Close-mic thick wool-felt dampened upright piano with wooden keybed knock | `chirpers14-t1` v10 |
+| `patches/prepared-muted.yaml` | `type: prepared` + `reflect` | `muted` + `abbey` | Palm/putty-muted woody prepared strings with decelerating screw gravity bounces | `chirpers14-t1` v10 |
+| `patches/prepared-ebow.yaml` | `type: prepared` + `reflect` | `ebow` + `catacomb` | Infinite-sustain electromagnetic E-bowed piano string with harmonic overtone bloom | `chirpers14-t1` v10 |
+| `patches/prepared-pluck.yaml` | `type: prepared` + `reflect` | `pluck` + `abbey` | Direct interior cast-iron piano harp pizzicato with spruce soundboard resonance | `chirpers14-t1` v10 |
+| `patches/swarm-jp8000.yaml` | `type: swarm` + `reflect` | `jp8000` + `tiled` | 1997 Roland JP-8000 7-oscillator asymmetric PolyBLEP Supersaw + 24 dB/oct ladder | `chirpers14-t1` v10 |
+| `patches/swarm-swarmatron.yaml` | `type: swarm` + `reflect` | `swarmatron` + `catacomb` | Dewanatron Swarmatron 8-voice continuous ribbon-fanned beating cluster synth | `chirpers14-t1` v10 |
+| `patches/swarm-hypersaw.yaml` | `type: swarm` + `reflect` | `hypersaw` + `abbey` | Access Virus TI 9-oscillator symmetric Hypersaw lead with -1 octave sub | `chirpers14-t1` v10 |
+| `patches/swarm-hoover.yaml` | `type: swarm` + `reflect` | `hoover` + `stairwell` | 1990 Roland Alpha Juno-2 multi-rate chorus-swept PWM rave Hoover swarm | `chirpers14-t1` v10 |
+| `patches/swarm-chord.yaml` | `type: swarm` + `reflect` | `chord` + `tiled` | 8-voice harmonic overtonal fifth-octave stadium chord cluster wall | `chirpers14-t1` v10 |
+| `patches/pulsar-vocal.yaml` | `type: pulsar` + `reflect` | `vocal` + `abbey` | Curtis Roads Pulsar Synthesis dual-formant Hann-windowed vocal pulsaret | `chirpers14-t1` v10 |
+| `patches/pulsar-brass.yaml` | `type: pulsar` + `reflect` | `brass` + `stairwell` | Curtis Roads Pulsar Synthesis asymmetric exponential-decay odd-harmonic brass burst | `chirpers14-t1` v10 |
+| `patches/pulsar-glitch.yaml` | `type: pulsar` + `reflect` | `glitch` + `stairwell` | Rubbery FM-chirp IDM pulsaret with Euclidean burst-masking sub-harmonics | `chirpers14-t1` v10 |
+| `patches/pulsar-sub.yaml` | `type: pulsar` | `sub` | Phase-locked fundamental sub-bass paired with compressed high-formant ping | `chirpers14-t1` v10 |
+| `patches/pulsar-prism.yaml` | `type: pulsar` + `reflect` | `prism` + `tiled` | Twin orthogonal inharmonic FM crystalline bell-pulsaret (`1 : 2.756`) | `chirpers14-t1` v10 |

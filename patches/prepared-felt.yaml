@@ -1,0 +1,23 @@
+{
+  "about": "Close-mic thick wool-felt dampened upright piano with intimate wooden keybed knock (type: prepared, kind: felt).",
+  "synth": {
+    "layers": [
+      {
+        "type": "prepared",
+        "prepared": {
+          "kind": "felt",
+          "prep": 0.82,
+          "rattle": 0.18,
+          "damp": 0.2,
+          "mech": 0.65,
+          "body": 0.84,
+          "decay": 2.2
+        }
+      }
+    ],
+    "amp": "4ms 0 1 1.8s"
+  },
+  "fx": [
+    "reflect kind=booth size=0.40 damp=0.35 distance=0.38 width=0.76 mix=0.28"
+  ]
+}

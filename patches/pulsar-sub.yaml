@@ -1,0 +1,20 @@
+{
+  "about": "Curtis Roads Pulsar Synthesis phase-locked fundamental sub-bass with narrow high-formant ping (type: pulsar, kind: sub).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pulsar",
+        "pulsar": {
+          "kind": "sub",
+          "duty": 0.24,
+          "morph": 0.46,
+          "mask": 0.0,
+          "window": 0.35,
+          "jitter": 0.1,
+          "drive": 0.26
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Palm/putty-muted woody percussive prepared piano with decelerating screw/ping-pong gravity bounces (type: prepared, kind: muted).",
+  "synth": {
+    "layers": [
+      {
+        "type": "prepared",
+        "prepared": {
+          "kind": "muted",
+          "prep": 0.76,
+          "rattle": 0.84,
+          "damp": 0.42,
+          "mech": 0.55,
+          "body": 0.78,
+          "decay": 1.2
+        }
+      }
+    ],
+    "amp": "2ms 0 1 700ms"
+  },
+  "fx": [
+    "reflect kind=abbey size=0.42 damp=0.25 distance=0.42 width=0.78 mix=0.24"
+  ]
+}

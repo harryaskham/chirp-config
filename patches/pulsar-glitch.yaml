@@ -1,0 +1,23 @@
+{
+  "about": "Curtis Roads Pulsar Synthesis rubbery FM-chirp IDM pulsaret with Euclidean burst-masking sub-harmonics (type: pulsar, kind: glitch).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pulsar",
+        "pulsar": {
+          "kind": "glitch",
+          "duty": 0.24,
+          "morph": 0.78,
+          "mask": 0.42,
+          "window": 0.56,
+          "jitter": 0.28,
+          "drive": 0.36
+        }
+      }
+    ],
+    "amp": "6ms 0 1 200ms"
+  },
+  "fx": [
+    "reflect kind=stairwell size=0.46 damp=0.22 distance=0.42 width=0.80 mix=0.22"
+  ]
+}

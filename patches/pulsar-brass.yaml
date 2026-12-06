@@ -1,0 +1,23 @@
+{
+  "about": "Curtis Roads Pulsar Synthesis asymmetric exponential-decay odd-harmonic brass horn pulsaret (type: pulsar, kind: brass).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pulsar",
+        "pulsar": {
+          "kind": "brass",
+          "duty": 0.34,
+          "morph": 0.65,
+          "mask": 0.0,
+          "window": 0.62,
+          "jitter": 0.12,
+          "drive": 0.34
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  },
+  "fx": [
+    "reflect kind=stairwell size=0.48 damp=0.24 distance=0.42 width=0.78 mix=0.22"
+  ]
+}

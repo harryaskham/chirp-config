@@ -1,0 +1,24 @@
+{
+  "about": "Electromagnetic infinite-sustain E-bowed piano string with harmonic overtone bloom (type: prepared, kind: ebow; trimmed for mix balance).",
+  "synth": {
+    "layers": [
+      {
+        "type": "prepared",
+        "level": 0.45,
+        "prepared": {
+          "kind": "ebow",
+          "prep": 0.68,
+          "rattle": 0.12,
+          "damp": 0.08,
+          "mech": 0.15,
+          "body": 0.86,
+          "decay": 3.8
+        }
+      }
+    ],
+    "amp": "65ms 0 1 1.2s"
+  },
+  "fx": [
+    "reflect kind=catacomb size=0.72 damp=0.35 distance=0.62 width=0.86 mix=0.36"
+  ]
+}

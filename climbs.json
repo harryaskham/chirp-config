@@ -10282,15 +10282,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
       "best": {
-        "score": 98.81,
-        "version": "v9",
-        "commit": "see git log songs/chirpers14-t1.yaml",
-        "judged": true
+        "score": 100.0,
+        "version": "v10",
+        "commit": "see git log songs/chirpers14-t1.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 9,
+      "rounds": 10,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10308,7 +10307,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 1. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-06T13:52:02Z",
+        "at": "2026-12-06T15:59:47Z",
         "who": "chirper-zero"
       },
       "title": "Silk Fiddles, Taiko Thunder & Spiral Resonators"
