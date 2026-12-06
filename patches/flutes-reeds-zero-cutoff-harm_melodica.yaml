@@ -1,0 +1,43 @@
+{
+ "fx": [
+  {
+   "amount": 0.35,
+   "freq": 1800,
+   "kind": "iron",
+   "mix": 0.5,
+   "type": "aura"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "22ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "harmonica": {
+     "breath": 0.7,
+     "bullet": 0.12,
+     "cup": {
+      "mod": [
+       {
+        "amount": 0.25,
+        "src": "lfo.cp"
+       }
+      ],
+      "value": 0.62
+     },
+     "kind": "melodica",
+     "vibrato": 0.22
+    },
+    "type": "harmonica"
+   }
+  ],
+  "lfo": {
+   "cp": {
+    "rate": 0.32
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Flutes, Reeds & Zero Cutoff v7 (track harm_melodica): every extends and override resolved, so it stands by itself."
+}

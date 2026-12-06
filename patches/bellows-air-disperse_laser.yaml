@@ -1,7 +1,7 @@
 {
  "fx": [
   {
-   "amount": 0.94,
+   "amount": 0.92,
    "freq": {
     "mod": [
      {
@@ -11,25 +11,10 @@
     ],
     "value": 220
    },
-   "mix": 0.9,
-   "pinch": {
-    "mod": [
-     {
-      "amount": 1.0,
-      "src": "auto.pin"
-     }
-    ],
-    "value": 0
-   },
+   "mix": 0.88,
+   "pinch": 0.84,
    "spread": 0.58,
    "type": "disperse"
-  },
-  {
-   "decay": "0.9s",
-   "kind": "room",
-   "mix": 0.1,
-   "predelay": "6ms",
-   "type": "reverb"
   }
  ],
  "play": {
@@ -54,5 +39,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track disperse_laser): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`frq`, `pin`): give the track that plays it `auto: {frq: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v8 (track disperse_laser): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`frq`): give the track that plays it `auto: {frq: \u2026}`, as the song does."
 }

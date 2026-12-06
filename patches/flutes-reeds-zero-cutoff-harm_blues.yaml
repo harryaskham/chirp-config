@@ -1,0 +1,55 @@
+{
+ "fx": [
+  {
+   "amount": 0.35,
+   "freq": 1800,
+   "kind": "iron",
+   "mix": 0.5,
+   "type": "aura"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "22ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "harmonica": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 0.95,
+        "src": "lfo.bd"
+       }
+      ],
+      "value": -0.5
+     },
+     "breath": 0.78,
+     "bullet": 0.48,
+     "cup": {
+      "mod": [
+       {
+        "amount": 0.44,
+        "src": "lfo.cp"
+       }
+      ],
+      "value": 0.52
+     },
+     "vibrato": 0.42
+    },
+    "type": "harmonica"
+   }
+  ],
+  "lfo": {
+   "bd": {
+    "rate": 0.23,
+    "wave": "triangle"
+   },
+   "cp": {
+    "rate": 0.32
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Flutes, Reeds & Zero Cutoff v7 (track harm_blues): every extends and override resolved, so it stands by itself."
+}

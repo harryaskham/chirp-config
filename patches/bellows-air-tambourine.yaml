@@ -12,20 +12,12 @@
     "auxperc": {
      "bright": 0.74,
      "decay": "1.0s",
-     "scrape": {
-      "mod": [
-       {
-        "amount": 1.0,
-        "src": "auto.scr"
-       }
-      ],
-      "value": 0
-     },
+     "scrape": 0.62,
      "spread": 0.76
     },
     "type": "auxperc"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track tambourine): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`scr`): give the track that plays it `auto: {scr: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v8 (track tambourine): every extends and override resolved, so it stands by itself."
 }
