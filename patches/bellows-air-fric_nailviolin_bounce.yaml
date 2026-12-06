@@ -1,0 +1,36 @@
+{
+ "fx": [
+  {
+   "feedback": 0.54,
+   "kind": "bounce",
+   "mix": 0.44,
+   "spread": 0.84,
+   "tilt": 0.12,
+   "time_ms": 310,
+   "type": "specdelay"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "friction": {
+     "body": 0.82,
+     "bow": 0.64,
+     "decay": 0.72,
+     "formant": 0.58,
+     "kind": "nailviolin",
+     "rosin": 0.28
+    },
+    "type": "friction"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track fric_nailviolin_bounce): every extends and override resolved, so it stands by itself."
+}

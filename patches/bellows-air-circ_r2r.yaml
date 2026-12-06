@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "feedback": 0.44,
+   "kind": "smear",
+   "mix": 0.32,
+   "tilt": -0.15,
+   "time_ms": 220,
+   "type": "specdelay"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "520ms"
+  },
+  "layers": [
+   {
+    "circuit": {
+     "bend": 0.36,
+     "grit": 0.28,
+     "kind": "r2r",
+     "spread": 0.72,
+     "starve": 0.08,
+     "tone": 0.64
+    },
+    "type": "circuit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track circ_r2r): every extends and override resolved, so it stands by itself."
+}

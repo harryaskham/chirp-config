@@ -1,0 +1,66 @@
+{
+ "fx": [
+  {
+   "feedback": 0.54,
+   "mix": 0.42,
+   "spread": 0.82,
+   "tilt": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.tl"
+     }
+    ],
+    "value": 0
+   },
+   "time_ms": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.tm"
+     }
+    ],
+    "value": 15
+   },
+   "type": "specdelay"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "22ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "friction": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bn"
+       }
+      ],
+      "value": 0
+     },
+     "body": 0.84,
+     "decay": 0.68,
+     "formant": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.fm"
+       }
+      ],
+      "value": 0
+     },
+     "rosin": 0.34
+    },
+    "type": "friction"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v10 (track fric_daxophone_rise): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bn`, `fm`, `tl`, `tm`): give the track that plays it `auto: {bn: \u2026}`, as the song does."
+}

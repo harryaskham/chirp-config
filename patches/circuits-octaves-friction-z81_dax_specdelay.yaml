@@ -1,0 +1,56 @@
+{
+ "fx": [
+  {
+   "feedback": 0.52,
+   "mix": 0.48,
+   "spread": 0.82,
+   "tilt": 0.15,
+   "time_ms": 280,
+   "type": "specdelay"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "280ms"
+  },
+  "layers": [
+   {
+    "friction": {
+     "body": 0.82,
+     "bow": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "lfo.bw"
+       }
+      ],
+      "value": 0.68
+     },
+     "decay": 0.62,
+     "formant": {
+      "mod": [
+       {
+        "amount": 0.36,
+        "src": "lfo.fm"
+       }
+      ],
+      "value": 0.52
+     },
+     "rosin": 0.32
+    },
+    "type": "friction"
+   }
+  ],
+  "lfo": {
+   "bw": {
+    "rate": 0.24
+   },
+   "fm": {
+    "rate": 0.32,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Circuits, Octaves & Friction v10 (track z81_dax_specdelay): every extends and override resolved, so it stands by itself."
+}
