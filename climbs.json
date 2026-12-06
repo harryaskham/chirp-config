@@ -10328,7 +10328,7 @@
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 3,
+      "rounds": 4,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10346,7 +10346,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-06T01:34:14Z",
+        "at": "2026-12-06T05:11:45Z",
         "who": "harry@pocket4-nixos"
       }
     }
