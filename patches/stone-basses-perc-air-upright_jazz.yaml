@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "amount": 0.6,
+   "freq": "65hz",
+   "kind": "pultec",
+   "mix": 0.65,
+   "type": "aura"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "450ms"
+  },
+  "layers": [
+   {
+    "type": "upright",
+    "upright": {
+     "body": 0.8,
+     "bright": 0.46,
+     "slap": 0.28,
+     "sustain": 0.74
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Stone, Basses, Perc & Air v6 (track upright_jazz): every extends and override resolved, so it stands by itself."
+}

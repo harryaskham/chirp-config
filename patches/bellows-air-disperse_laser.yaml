@@ -1,0 +1,58 @@
+{
+ "fx": [
+  {
+   "amount": 0.94,
+   "freq": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.frq"
+     }
+    ],
+    "value": 220
+   },
+   "mix": 0.9,
+   "pinch": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.pin"
+     }
+    ],
+    "value": 0
+   },
+   "spread": 0.58,
+   "type": "disperse"
+  },
+  {
+   "decay": "0.9s",
+   "kind": "room",
+   "mix": 0.1,
+   "predelay": "6ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "acid": {
+     "accent": 0.86,
+     "cutoff": 0.42,
+     "decay": 0.46,
+     "drive": 0.48,
+     "env_mod": 0.76,
+     "res": 0.76
+    },
+    "type": "acid"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track disperse_laser): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`frq`, `pin`): give the track that plays it `auto: {frq: \u2026}`, as the song does."
+}

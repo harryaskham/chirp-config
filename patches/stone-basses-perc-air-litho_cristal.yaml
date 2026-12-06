@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "amount": 0.65,
+   "freq": "1800hz",
+   "type": "aura"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "15ms",
+   "r": "700ms"
+  },
+  "layers": [
+   {
+    "litho": {
+     "bow": 0.8,
+     "cavity": 0.78,
+     "decay": "2.8s",
+     "kind": "cristal",
+     "mallet": 0.45,
+     "spread": 0.8
+    },
+    "type": "litho"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Stone, Basses, Perc & Air v6 (track litho_cristal): every extends and override resolved, so it stands by itself."
+}

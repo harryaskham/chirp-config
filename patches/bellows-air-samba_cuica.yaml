@@ -1,0 +1,42 @@
+{
+ "fx": [
+  {
+   "decay": "1.0s",
+   "kind": "room",
+   "mix": 0.14,
+   "predelay": "8ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "auxperc": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bend"
+       }
+      ],
+      "value": 0
+     },
+     "damp": 0.12,
+     "decay": "0.9s",
+     "kind": "cuica",
+     "scrape": 0.78,
+     "spread": 0.7
+    },
+    "type": "auxperc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track samba_cuica): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bend`): give the track that plays it `auto: {bend: \u2026}`, as the song does."
+}

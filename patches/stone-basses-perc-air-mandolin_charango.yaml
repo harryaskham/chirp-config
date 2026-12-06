@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "amount": 0.65,
+   "freq": "2600hz",
+   "kind": "dolbya",
+   "type": "aura",
+   "warmth": 0.35
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "mandolin": {
+     "body": 0.72,
+     "bright": 0.76,
+     "course": 0.84,
+     "kind": "charango",
+     "pick": 0.66,
+     "spread": 0.76,
+     "tremolo": 0.72
+    },
+    "type": "mandolin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Stone, Basses, Perc & Air v6 (track mandolin_charango): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,48 @@
+{
+ "fx": [
+  {
+   "amount": 0.55,
+   "freq": "2800Hz",
+   "mix": 0.5,
+   "type": "aura",
+   "warmth": 0.42
+  },
+  {
+   "decay": "2.8s",
+   "mix": 0.24,
+   "predelay": "14ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "r": "1.8s"
+  },
+  "layers": [
+   {
+    "litho": {
+     "bow": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bow"
+       }
+      ],
+      "value": 0
+     },
+     "cavity": 0.78,
+     "decay": "2.6s",
+     "kind": "cristal",
+     "mallet": 0.4,
+     "spread": 0.78
+    },
+    "type": "litho"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track cristal_bowed): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bow`): give the track that plays it `auto: {bow: \u2026}`, as the song does."
+}

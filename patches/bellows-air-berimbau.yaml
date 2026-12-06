@@ -1,0 +1,49 @@
+{
+ "fx": [
+  {
+   "decay": "1.0s",
+   "kind": "room",
+   "mix": 0.16,
+   "predelay": "8ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "480ms"
+  },
+  "layers": [
+   {
+    "jawharp": {
+     "breath": 0.1,
+     "buzz": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bz"
+       }
+      ],
+      "value": 0
+     },
+     "damp": 0.22,
+     "kind": "berimbau",
+     "vowel": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.vw"
+       }
+      ],
+      "value": 0
+     }
+    },
+    "type": "jawharp"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track berimbau): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bz`, `vw`): give the track that plays it `auto: {bz: \u2026}`, as the song does."
+}

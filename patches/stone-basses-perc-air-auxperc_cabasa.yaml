@@ -1,0 +1,23 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "300ms"
+  },
+  "layers": [
+   {
+    "auxperc": {
+     "bright": 0.72,
+     "decay": "0.8s",
+     "kind": "cabasa",
+     "scrape": 0.82
+    },
+    "type": "auxperc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Stone, Basses, Perc & Air v6 (track auxperc_cabasa): every extends and override resolved, so it stands by itself."
+}

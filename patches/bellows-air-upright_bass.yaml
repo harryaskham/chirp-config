@@ -1,0 +1,33 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "900ms"
+  },
+  "layers": [
+   {
+    "type": "upright",
+    "upright": {
+     "body": 0.78,
+     "bow": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.bow"
+       }
+      ],
+      "value": 0
+     },
+     "bright": 0.52,
+     "slap": 0.24,
+     "spread": 0.6,
+     "sustain": 0.74
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v7 (track upright_bass): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bow`): give the track that plays it `auto: {bow: \u2026}`, as the song does."
+}

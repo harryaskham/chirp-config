@@ -1,0 +1,24 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "350ms"
+  },
+  "layers": [
+   {
+    "mandolin": {
+     "bright": 0.74,
+     "course": 0.8,
+     "kind": "tres",
+     "pick": 0.7,
+     "spread": 0.74
+    },
+    "type": "mandolin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Stone, Basses, Perc & Air v6 (track mandolin_tres): every extends and override resolved, so it stands by itself."
+}
