@@ -1,0 +1,36 @@
+{
+ "fx": [
+  {
+   "bright": 0.64,
+   "decay": 0.72,
+   "kind": "string",
+   "mix": 0.92,
+   "spread": 0.84,
+   "type": "resonator"
+  },
+  {
+   "decay": "2.0s",
+   "mix": 0.18,
+   "predelay": "12ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "35ms",
+   "r": "60ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "level": 0.55,
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v9 (track res_string): every extends and override resolved, so it stands by itself."
+}

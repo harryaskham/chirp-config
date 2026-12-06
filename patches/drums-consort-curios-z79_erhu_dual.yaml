@@ -1,0 +1,55 @@
+{
+ "fx": [
+  {
+   "kind": "dual",
+   "mix": 0.35,
+   "shift": 4.5,
+   "type": "freqshift"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "32ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "fiddle": {
+     "body": 0.8,
+     "bow": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "lfo.bw"
+       }
+      ],
+      "value": 0.74
+     },
+     "drone": 0.0,
+     "rosin": 0.38,
+     "slide": {
+      "mod": [
+       {
+        "amount": 0.65,
+        "src": "lfo.sl"
+       }
+      ],
+      "value": 0
+     },
+     "symp": 0.45,
+     "vibrato": 0.55
+    },
+    "type": "fiddle"
+   }
+  ],
+  "lfo": {
+   "bw": {
+    "rate": 0.24
+   },
+   "sl": {
+    "rate": 0.36
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Drums, Consort & Curios v8 (track z79_erhu_dual): every extends and override resolved, so it stands by itself."
+}

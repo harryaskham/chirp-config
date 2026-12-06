@@ -1,0 +1,50 @@
+{
+ "fx": [
+  {
+   "decay": "1.8s",
+   "mix": 0.16,
+   "predelay": "10ms",
+   "type": "reverb"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "1.4s"
+  },
+  "layers": [
+   {
+    "taiko": {
+     "damp": 0.08,
+     "decay": "1.6s",
+     "rim": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.rm"
+       }
+      ],
+      "value": 0
+     },
+     "roll": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.rl"
+       }
+      ],
+      "value": 0
+     },
+     "shell": 0.86,
+     "spread": 0.74,
+     "tension": 0.66
+    },
+    "type": "taiko"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v9 (track odaiko): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`rl`, `rm`): give the track that plays it `auto: {rl: \u2026}`, as the song does."
+}

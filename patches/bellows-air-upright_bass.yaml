@@ -4,21 +4,21 @@
  },
  "synth": {
   "amp": {
-   "a": "8ms",
-   "r": "900ms"
+   "a": "3ms",
+   "r": "650ms"
   },
   "layers": [
    {
     "type": "upright",
     "upright": {
-     "body": 0.78,
+     "body": 0.8,
      "bright": 0.52,
-     "slap": 0.24,
-     "spread": 0.6,
-     "sustain": 0.74
+     "slap": 0.22,
+     "spread": 0.56,
+     "sustain": 0.68
     }
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v8 (track upright_bass): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (06 Dec 2026) from Bellows & Air v9 (track upright_bass): every extends and override resolved, so it stands by itself."
 }
