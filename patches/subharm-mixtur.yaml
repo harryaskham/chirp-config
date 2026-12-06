@@ -1,0 +1,54 @@
+{
+  "about": "1952 Oskar Sala Mixtur-Trautonium 4-subharmonic neon-tube divider + formant filter",
+  "synth": {
+    "lfo": {
+      "div": {
+        "wave": "tri",
+        "rate": 0.18
+      },
+      "cut": {
+        "wave": "sine",
+        "rate": 0.26
+      }
+    },
+    "layers": [
+      {
+        "type": "subharm",
+        "subharm": {
+          "kind": "mixtur",
+          "res": 0.52,
+          "spread": 0.72,
+          "divide": {
+            "value": 0.58,
+            "mod": [
+              {
+                "src": "lfo.div",
+                "amount": 0.24
+              }
+            ]
+          },
+          "cutoff": {
+            "value": 0.68,
+            "mod": [
+              {
+                "src": "lfo.cut",
+                "amount": 0.18
+              }
+            ]
+          },
+          "pulse": 0.25
+        }
+      }
+    ],
+    "amp": "18ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "catacomb",
+      "size": 0.65,
+      "damp": 0.45,
+      "mix": 0.32
+    }
+  ]
+}

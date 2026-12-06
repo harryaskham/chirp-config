@@ -1,0 +1,35 @@
+{
+  "about": "Fretless bass through 1978 EHX Bassballs twin resonant fuzzy vocal filter",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "fretless",
+          "body": 0.75
+        }
+      }
+    ],
+    "amp": "6ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "envfilter",
+      "kind": "bassball",
+      "sens": 0.82,
+      "peak": 0.68,
+      "decay": 0.45,
+      "range": 0.78,
+      "drive": 0.52,
+      "spread": 0.45,
+      "mix": 0.86
+    },
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.32,
+      "damp": 0.5,
+      "mix": 0.16
+    }
+  ]
+}

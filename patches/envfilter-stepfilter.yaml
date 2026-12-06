@@ -1,0 +1,37 @@
+{
+  "about": "Analog poly synth sliced through 1977 Oberheim S&H resonant Step Filter",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.76,
+          "res": 0.25,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "envfilter",
+      "kind": "stepfilter",
+      "sens": 0.82,
+      "peak": 0.74,
+      "decay": 0.32,
+      "range": 0.86,
+      "drive": 0.25,
+      "spread": 0.7,
+      "mix": 0.88
+    },
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.46,
+      "damp": 0.36,
+      "mix": 0.24
+    }
+  ]
+}

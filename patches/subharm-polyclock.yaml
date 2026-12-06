@@ -1,0 +1,42 @@
+{
+  "about": "Polyrhythmic 3:4:5:7 clock-gated Moog ladder subharmonic arpeggiator",
+  "synth": {
+    "lfo": {
+      "cut": {
+        "wave": "sine",
+        "rate": 0.31
+      }
+    },
+    "layers": [
+      {
+        "type": "subharm",
+        "subharm": {
+          "kind": "polyclock",
+          "res": 0.58,
+          "spread": 0.78,
+          "divide": 0.52,
+          "cutoff": {
+            "value": 0.66,
+            "mod": [
+              {
+                "src": "lfo.cut",
+                "amount": 0.22
+              }
+            ]
+          },
+          "pulse": 0.82
+        }
+      }
+    ],
+    "amp": "8ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.42,
+      "damp": 0.35,
+      "mix": 0.26
+    }
+  ]
+}

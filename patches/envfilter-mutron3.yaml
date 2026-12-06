@@ -1,0 +1,38 @@
+{
+  "about": "Clavinet funk through 1972 Musitronics Mu-Tron III optical vactrol auto-wah",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "hardness": 0.78,
+          "strike_pos": 0.14
+        }
+      }
+    ],
+    "amp": "4ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "envfilter",
+      "kind": "mutron3",
+      "sens": 0.85,
+      "peak": 0.72,
+      "decay": 0.38,
+      "range": 0.84,
+      "drive": 0.3,
+      "spread": 0.55,
+      "mix": 0.88
+    },
+    {
+      "type": "spring",
+      "kind": "fender6g15",
+      "dwell": 0.42,
+      "drip": 0.48,
+      "tone": 0.68,
+      "decay": 1.6,
+      "mix": 0.22
+    }
+  ]
+}

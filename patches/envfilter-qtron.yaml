@@ -1,0 +1,39 @@
+{
+  "about": "Electric guitar lead through EHX Q-Tron+ up/down dual-band envelope auto-wah",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.62,
+          "pickup": 0.74,
+          "body": 0.72
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "envfilter",
+      "kind": "qtron",
+      "sens": 0.86,
+      "peak": 0.7,
+      "decay": 0.42,
+      "range": 0.85,
+      "drive": 0.32,
+      "spread": 0.65,
+      "mix": 0.88
+    },
+    {
+      "type": "spring",
+      "kind": "fender6g15",
+      "dwell": 0.55,
+      "drip": 0.72,
+      "tone": 0.72,
+      "decay": 2.4,
+      "mix": 0.3
+    }
+  ]
+}

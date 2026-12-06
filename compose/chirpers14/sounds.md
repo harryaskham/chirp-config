@@ -350,6 +350,21 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/octaver-pog.yaml` | `type: mandolin` + `octaver` | `mandolin` + `pog` | Mandolin transformed into 12-string organ wall via WSOLA polyphonic POG | `chirpers14-t2` v10 |
 | `patches/octaver-suborgan.yaml` | `type: flute` + `octaver` | `concert` + `suborgan` | Concert flute expanded into cathedral pipe-organ -1/-2 sub + +1/+19st twelfth stack | `chirpers14-t2` v10 |
 
+## Subharmonic polyrhythm synth & optical envelope auto-wah filters (`subharm`, `envfilter`, pin `848b7cb4`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/subharm-subharm.yaml` | `type: subharm` + `reflect` | `subharm` + `abbey` | Moog Subharmonicon 2-VCO + 4 Just-Intonation subharmonic divider polyrhythm synth | `chirpers14-t2` v11 |
+| `patches/subharm-undertone.yaml` | `type: subharm` + `spring` | `undertone` + `accutronics` | Rich Hindemith-Trautonium resonant subharmonic undertone chord organ | `chirpers14-t2` v11 |
+| `patches/subharm-polyclock.yaml` | `type: subharm` + `reflect` | `polyclock` + `tiled` | Polyrhythmic 3:4:5:7 clock-gated Moog ladder subharmonic arpeggiator | `chirpers14-t2` v11 |
+| `patches/subharm-mixtur.yaml` | `type: subharm` + `reflect` | `mixtur` + `catacomb` | 1952 Oskar Sala Mixtur-Trautonium 4-subharmonic neon-tube divider + formant filter | `chirpers14-t2` v11 |
+| `patches/subharm-subacid.yaml` | `type: subharm` + `reflect` | `subacid` + `booth` | Acidic resonant 4-pole ladder subharmonic bass with live divider overdrive | `chirpers14-t2` v11 |
+| `patches/envfilter-mutron3.yaml` | `type: struck` + `envfilter` | `clavinet` + `mutron3` | Clavinet funk through 1972 Musitronics Mu-Tron III optical vactrol auto-wah | `chirpers14-t2` v11 |
+| `patches/envfilter-qtron.yaml` | `type: guitar` + `envfilter` | `electric` + `qtron` | Electric guitar lead through EHX Q-Tron+ up/down dual-band envelope auto-wah | `chirpers14-t2` v11 |
+| `patches/envfilter-bassball.yaml` | `type: upright` + `envfilter` | `fretless` + `bassball` | Fretless bass through 1978 EHX Bassballs twin resonant fuzzy vocal filter | `chirpers14-t2` v11 |
+| `patches/envfilter-stepfilter.yaml` | `type: analog` + `envfilter` | `prophet5` + `stepfilter` | Analog poly synth sliced through 1977 Oberheim S&H resonant Step Filter | `chirpers14-t2` v11 |
+| `patches/envfilter-vowelenv.yaml` | `type: analog` + `envfilter` | `ms20` + `vowelenv` | MS-20 analog saw talking through envelope-driven dual-formant oo-ah-ee wah | `chirpers14-t2` v11 |
+
 ## Bowed friction idiophones & 12-band frequency-dispersive spectral delay (`friction`, `specdelay`, pin `a20ac1ed`)
 
 | patch | engine | kind | character | first heard in |

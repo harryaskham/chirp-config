@@ -1,0 +1,42 @@
+{
+  "about": "Acidic resonant 4-pole ladder subharmonic bass with live divider overdrive",
+  "synth": {
+    "lfo": {
+      "cut": {
+        "wave": "tri",
+        "rate": 0.42
+      }
+    },
+    "layers": [
+      {
+        "type": "subharm",
+        "subharm": {
+          "kind": "subacid",
+          "res": 0.74,
+          "spread": 0.48,
+          "divide": 0.28,
+          "cutoff": {
+            "value": 0.54,
+            "mod": [
+              {
+                "src": "lfo.cut",
+                "amount": 0.28
+              }
+            ]
+          },
+          "pulse": 0.55
+        }
+      }
+    ],
+    "amp": "5ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.28,
+      "damp": 0.5,
+      "mix": 0.16
+    }
+  ]
+}
