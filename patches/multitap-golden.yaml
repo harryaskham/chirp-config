@@ -1,0 +1,20 @@
+{
+  "about": "Fibonacci golden-ratio non-coincident ambient 8-tap shimmer (type: multitap, golden).",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes",
+          "bark": 0.2,
+          "bell": 0.58,
+          "trem": 0.0
+        }
+      }
+    ],
+    "amp": "22ms 0 0.86 420ms"
+  },
+  "fx": [
+    "multitap kind=golden time_ms=680 feedback=0.58 tone=0.68 spread=0.90 tilt=-0.18 mix=0.64"
+  ]
+}

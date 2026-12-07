@@ -1,0 +1,18 @@
+{
+  "about": "D minor pentatonic hard-tune pop/blues lead (type: hardtune, pentatonic).",
+  "synth": {
+    "layers": [
+      {
+        "type": "voice",
+        "vowel": 0.62,
+        "tract": 0.94,
+        "ring": 0.44,
+        "breath": 0.12
+      }
+    ],
+    "amp": "10ms 0 0.90 200ms"
+  },
+  "fx": [
+    "hardtune kind=pentatonic speed=0.95 amount=1.0 formant=1.2 root=2 humanize=0.08 mix=1.0"
+  ]
+}

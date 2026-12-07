@@ -424,3 +424,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/binaural-speaker.yaml` | `type: upright` + `binaural` | `fretless` + `speaker` | Fretless bass stabilized with Meier/Bauer speaker-safe 3D crossfeed | `chirpers14-t2` v12 |
 | `patches/binaural-overhead.yaml` | `type: curio` + `binaural` | `toypiano` + `overhead` | Crystal plucks elevated to zenith via Kemar pinna notch lift | `chirpers14-t2` v12 |
 | `patches/binaural-orbit3d.yaml` | `type: subharm` + `binaural` | `undertone` + `orbit3d` | Lush subharmonic undertone pad orbiting continuously around the 3D hemisphere | `chirpers14-t2` v12 |
+
+## Real-time YIN+WSOLA hard-tune & 8-tap geometric multitap delays (`hardtune`, `multitap`, pin `d88545a8`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/hardtune-chromatic.yaml` | `type: voice` + `hardtune` | `chromatic` | 12-TET chromatic Cher/T-Pain hard-step scale-locked vocal lead | `chirpers14-t1` v14 |
+| `patches/hardtune-major.yaml` | `type: voice` + `hardtune` | `major` | Ionian major scale-locked hard-tune singing vocal synth | `chirpers14-t1` v14 |
+| `patches/hardtune-minor.yaml` | `type: voice` + `hardtune` | `minor` | Aeolian minor scale-locked hard-tune vocal synth | `chirpers14-t1` v14 |
+| `patches/hardtune-dorian.yaml` | `type: voice` + `hardtune` | `dorian` | D-Dorian modal hard-tune singing vocal lead | `chirpers14-t1` v14 |
+| `patches/hardtune-pentatonic.yaml` | `type: voice` + `hardtune` | `pentatonic` | D minor pentatonic hard-tune pop/blues lead | `chirpers14-t1` v14 |
+| `patches/multitap-bounce.yaml` | `type: pluck` + `multitap` | `bounce` | Accelerating gravity bouncing-ball 8-tap stereo pluck | `chirpers14-t1` v14 |
+| `patches/multitap-decel.yaml` | `type: epiano` + `multitap` | `decel` | Decelerating expanding elastic comet 8-tap chime | `chirpers14-t1` v14 |
+| `patches/multitap-polyrhythm.yaml` | `type: osc` + `multitap` | `polyrhythm` | Interlocking 3:4:5:7 rational polyrhythmic 8-tap stereo synth matrix | `chirpers14-t1` v14 |
+| `patches/multitap-golden.yaml` | `type: epiano` + `multitap` | `golden` | Fibonacci golden-ratio non-coincident ambient 8-tap shimmer | `chirpers14-t1` v14 |
+| `patches/multitap-reverse.yaml` | `type: osc` + `multitap` | `reverse` | 8-tap staggered Hann-windowed reverse echo halo | `chirpers14-t1` v14 |

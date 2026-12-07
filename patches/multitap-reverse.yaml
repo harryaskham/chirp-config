@@ -1,0 +1,22 @@
+{
+  "about": "8-tap staggered Hann-windowed reverse echo halo (type: multitap, reverse).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "ratio": 2.0,
+        "level": 0.28
+      }
+    ],
+    "amp": "30ms 0 0.86 460ms"
+  },
+  "fx": [
+    "multitap kind=reverse time_ms=640 feedback=0.56 tone=0.66 spread=0.92 tilt=0.22 mix=0.68"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Decelerating expanding elastic comet 8-tap chime (type: multitap, decel).",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes",
+          "bark": 0.35,
+          "bell": 0.65,
+          "trem": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 0.88 260ms"
+  },
+  "fx": [
+    "multitap kind=decel time_ms=540 feedback=0.50 tone=0.70 spread=0.88 tilt=0.15 mix=0.60"
+  ]
+}

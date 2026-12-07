@@ -1,0 +1,16 @@
+{
+  "about": "Accelerating gravity bouncing-ball 8-tap stereo pluck (type: multitap, bounce).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.2s",
+        "bright": 0.72
+      }
+    ],
+    "amp": "2ms 0 0.90 220ms"
+  },
+  "fx": [
+    "multitap kind=bounce time_ms=480 feedback=0.48 tone=0.72 spread=0.86 tilt=-0.25 mix=0.58"
+  ]
+}

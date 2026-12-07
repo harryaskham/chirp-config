@@ -1,0 +1,23 @@
+{
+  "about": "Interlocking 3:4:5:7 polyrhythmic 8-tap stereo synth matrix (type: multitap, polyrhythm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.68
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2200Hz",
+        "q": 1.8
+      }
+    ],
+    "amp": "4ms 0 0.88 180ms"
+  },
+  "fx": [
+    "multitap kind=polyrhythm time_ms=520 feedback=0.52 tone=0.74 spread=0.92 tilt=-0.10 mix=0.62"
+  ]
+}
