@@ -1,0 +1,49 @@
+{
+ "fx": [
+  {
+   "air": 0.48,
+   "distance": 0.32,
+   "kind": "spiral",
+   "mix": 0.78,
+   "rate": 0.38,
+   "speed": 0.58,
+   "type": "doppler",
+   "width": 0.9
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "lasynth": {
+     "attack": 0.65,
+     "cutoff": 0.72,
+     "kind": "transwave",
+     "morph": {
+      "mod": [
+       {
+        "amount": 0.42,
+        "src": "lfo.tw"
+       }
+      ],
+      "value": 0.5
+     },
+     "res": 0.34,
+     "shimmer": 0.66,
+     "spread": 0.84
+    },
+    "type": "lasynth"
+   }
+  ],
+  "lfo": {
+   "tw": {
+    "rate": 0.35,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Studio Plate Reverbs, LA Workstations & 3D Doppler Motion v5 (track z89_lasynth_transwave): every extends and override resolved, so it stands by itself."
+}

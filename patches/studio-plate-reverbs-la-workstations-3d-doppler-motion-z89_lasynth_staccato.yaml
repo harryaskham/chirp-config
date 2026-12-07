@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "air": 0.32,
+   "distance": 0.28,
+   "kind": "orbit",
+   "mix": 0.65,
+   "rate": 0.46,
+   "speed": 0.56,
+   "type": "doppler",
+   "width": 0.88
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "lasynth": {
+     "attack": 0.88,
+     "cutoff": 0.84,
+     "kind": "staccato",
+     "morph": 0.62,
+     "res": 0.32,
+     "shimmer": 0.7,
+     "spread": 0.78
+    },
+    "type": "lasynth"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Studio Plate Reverbs, LA Workstations & 3D Doppler Motion v5 (track z89_lasynth_staccato): every extends and override resolved, so it stands by itself."
+}
