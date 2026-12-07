@@ -1,0 +1,47 @@
+{
+ "fx": [
+  {
+   "drive": 0.24,
+   "freq": 0.52,
+   "kind": "vowel",
+   "mix": 0.68,
+   "morph": 0.48,
+   "q": 0.55,
+   "spread": 0.65,
+   "type": "zplane"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "35ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "stringmachine": {
+     "cello": 0.48,
+     "chorus_rate": 0.42,
+     "ensemble": 0.82,
+     "formant": {
+      "mod": [
+       {
+        "amount": 0.28,
+        "src": "lfo.m"
+       }
+      ],
+      "value": 0.52
+     },
+     "spread": 0.85
+    },
+    "type": "stringmachine"
+   }
+  ],
+  "lfo": {
+   "m": {
+    "rate": 0.18,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track z90_solina_vowel): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "drive": 0.22,
+   "freq": 0.54,
+   "kind": "metal",
+   "mix": 0.58,
+   "morph": 0.42,
+   "q": 0.52,
+   "spread": 0.68,
+   "type": "zplane"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "r": "280ms"
+  },
+  "layers": [
+   {
+    "stringmachine": {
+     "bright": 0.74,
+     "cello": 0.35,
+     "chorus_rate": 0.55,
+     "ensemble": 0.78,
+     "formant": 0.56,
+     "kind": "rhapsody",
+     "spread": 0.82
+    },
+    "type": "stringmachine"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track z90_rhapsody_metal): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,46 @@
+{
+ "fx": [
+  {
+   "drive": 0.28,
+   "freq": 0.48,
+   "kind": "acid",
+   "mix": 0.6,
+   "morph": 0.46,
+   "q": 0.58,
+   "spread": 0.64,
+   "type": "zplane"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "340ms"
+  },
+  "layers": [
+   {
+    "stringmachine": {
+     "bright": 0.66,
+     "cello": 0.4,
+     "ensemble": 0.78,
+     "formant": 0.58,
+     "kind": "vp330",
+     "spread": 0.82
+    },
+    "type": "stringmachine"
+   },
+   {
+    "stringmachine": {
+     "bright": 0.6,
+     "cello": 0.52,
+     "chorus_rate": 0.35,
+     "ensemble": 0.72,
+     "formant": 0.48,
+     "kind": "logan",
+     "spread": 0.76
+    },
+    "type": "stringmachine"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track z90_vp330_logan_acid): every extends and override resolved, so it stands by itself."
+}
