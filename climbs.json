@@ -10354,7 +10354,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates",
+      "reference": "chirpers — Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10375,7 +10375,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates",
+        "title": "Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs",
         "track": 3,
         "year": 2026
       },
