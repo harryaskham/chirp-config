@@ -308,3 +308,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `rompler` (`m1organ`, `m1piano`, `orchhit`, `universe`, `slaprom`);
   - `pioneer` (`novachord`, `clavioline`, `ondioline`, `telharmonium`, `photoans`, live `resonator` automation);
   - `monitor` (`ns10`, `auratone`, `boombox`, `carstereo`, `clubpa`, live `mix` automation in the halftime bridge).
+
+### t1 v15 (2026-12-07, live z92 pin `9a8e2c0d` — 417 Hz reverse-multitap drone fix + `resynth-k5000` / `soundboard-grand` answers)
+- **Fix for Harry's 417 Hz glitch-drone report:** replaced `mt_reverse_halo`'s `feedback=0.56` (which exceeded unity loop gain in `dsp/multitap.rs` `Reverse` mode and locked to a `-13 dBFS` 417 Hz tone across 1:45-2:27, 2:42-3:15, and 3:45-4:12) with `feedback=0.18`; verified per-3s RMS and 417 Hz band share across 273 s (solo track decays to `-80.7..-93.1 dBFS` in rests; full mix 417 Hz share `-30.5 dB` at 2:10, `-55.5 dB` at 2:49, peak `-14.7 dB` across the entire song).
+- **Arrangement & master:** added live `z92` `resynth-k5000` and `soundboard-grand` chamber answer lines in M1, M4, M5, M6, and M7; re-balanced master gain (`-11.5 dB` -> `-2.6 dB`) and EQ (`hp 46 Hz`, `peak 420 Hz -4.0 dB`, `highshelf 2400 Hz +5.8 dB`) after removing the drone, lifting `chirpers14-t1` to **98.74** (seed 0) / **98.99** (seed 11) with `cohesion 100.0` (`from_album_db 2.24`), `master 100.0`, `-15.4 LUFS`, `-4.29 dBTP`.

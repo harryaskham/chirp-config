@@ -253,12 +253,37 @@ def build_song() -> dict:
     t_tu_dorian = Lane()
     t_tu_penta = Lane()
 
-    # 2. MULTITAP (5 modes via library patches multitap-*)
+    # 2. MULTITAP (5 modes; reverse halo uses feedback=0.18 to eliminate 417 Hz feedback runaway)
     t_mt_bounce = Lane()
     t_mt_decel = Lane()
     t_mt_poly = Lane()
     t_mt_gold = Lane()
     t_mt_rev = Lane()
+
+    # 2b. z92 enrichment voices (resynth-k5000 & soundboard-grand chamber answers)
+    t_z92_k5 = Lane()
+    t_z92_grand = Lane()
+    t_z92_grand.seek(B_M1 + 8.0)
+    for p in ["D4", "A4", "G4", "F4", "C5", "A4", "E4", "D4"]:
+        t_z92_grand.add(p, 3.0, 0.42)
+    t_z92_k5.seek(B_M4 + 4.0)
+    for p, d in [("D4,A4,C5", 16.0), ("C4,G4,B4", 16.0), ("B3,F4,A4", 16.0), ("A3,E4,G4", 16.0)]:
+        t_z92_k5.add(p, d, 0.46)
+    t_z92_grand.seek(B_M5 + 3.0)
+    for p in ["D4,A4", "F4,C5", "G4,D5", "E4,B4", "F4,A4", "C4,G4", "D4,A4", "A3,E4"]:
+        t_z92_grand.add(p, 5.25, 0.48)
+    t_z92_k5.seek(B_M6 + 4.0)
+    for p, d in [("D4,F4,A4,C5", 16.0), ("C4,E4,G4,B4", 16.0), ("D4,F4,A4,E5", 16.0)]:
+        t_z92_k5.add(p, d, 0.34)
+    t_z92_grand.seek(B_M7_CLX)
+    for p in ["D4,A4,D5", "C4,G4,C5", "B3,F4,B4", "A3,E4,A4", "D4,A4,C5", "C4,G4,B4"]:
+        t_z92_grand.add(p, 8.0, 0.56)
+    t_z92_k5.seek(B_M7_CLX)
+    for p in ["D4,F4,A4,C5", "C4,E4,G4,B4", "B3,D4,F4,A4", "A3,C4,E4,G4"]:
+        t_z92_k5.add(p, 12.0, 0.54)
+    t_z92_grand.seek(B_M7_CODA)
+    for p in ["D4,A4", "C4,G4", "B3,F4", "D4,A4"]:
+        t_z92_grand.add(p, 8.0, 0.34)
 
     # 3. DAC (5 modes inline: sp1200, mpc60, mirage, s950, sk1)
     t_bass_sp = Lane()
@@ -524,9 +549,30 @@ def build_song() -> dict:
                 "score": t_mt_decel.finish(),
             },
             {
-                "name": "mt_reverse_halo", "gain": "-5.2dB", "pan": 0.0,
-                "patch": "multitap-reverse",
+                "name": "mt_reverse_halo", "gain": "-5.8dB", "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "tri", "level": 0.72},
+                            {"type": "osc", "wave": "sine", "ratio": 2.0, "level": 0.28},
+                        ],
+                        "amp": "30ms 0 0.86 460ms",
+                    },
+                    "fx": [
+                        "multitap kind=reverse time_ms=640 feedback=0.18 tone=0.66 spread=0.92 tilt=0.22 mix=0.68"
+                    ],
+                },
                 "score": t_mt_rev.finish(),
+            },
+            {
+                "name": "z92_k5000_answer", "gain": "-7.5dB", "pan": -0.28,
+                "patch": {"extends": "resynth-k5000"},
+                "score": t_z92_k5.finish(),
+            },
+            {
+                "name": "z92_grand_soundboard", "gain": "-7.2dB", "pan": 0.30,
+                "patch": {"extends": "soundboard-grand"},
+                "score": t_z92_grand.finish(),
             },
 
             # --- 3. DAC (5 modes inline: sp1200, mpc60, mirage, s950, sk1) ---
@@ -658,12 +704,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-11.5dB",
-                "filter kind=hp cutoff=34Hz",
-                "aura kind=pultec warmth=0.45 amount=0.35 freq=80Hz mix=0.42",
-                "aura kind=iron warmth=0.40 amount=0.30 freq=160Hz mix=0.36",
-                "filter kind=lowshelf cutoff=260Hz gain=1.6dB",
-                "filter kind=highshelf cutoff=2800Hz gain=-2.8dB",
+                "gain gain=-2.6dB",
+                "filter kind=hp cutoff=46Hz",
+                "aura kind=pultec warmth=0.35 amount=0.22 freq=80Hz mix=0.30",
+                "aura kind=iron warmth=0.32 amount=0.25 freq=160Hz mix=0.30",
+                "filter kind=peak cutoff=420Hz q=0.70 gain=-4.0dB",
+                "filter kind=highshelf cutoff=2400Hz gain=5.8dB",
                 "limiter ceiling=-1.3dB",
             ],
         },
