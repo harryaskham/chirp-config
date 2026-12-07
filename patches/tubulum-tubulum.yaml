@@ -1,0 +1,28 @@
+{
+  "about": "Blue Man Group style tuned PVC acoustic pipe-organ struck with paddles",
+  "synth": {
+    "layers": [
+      {
+        "type": "tubulum",
+        "tubulum": {
+          "kind": "tubulum",
+          "decay": "0.75s",
+          "spread": 0.68,
+          "excite": 0.72,
+          "tone": 0.66,
+          "motion": 0.25
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.42,
+      "damp": 0.38,
+      "mix": 0.24
+    }
+  ]
+}

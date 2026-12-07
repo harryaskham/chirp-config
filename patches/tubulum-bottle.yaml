@@ -1,0 +1,46 @@
+{
+  "about": "Blown glass bottle Helmholtz cavity resonator with airy lip chiff (level-trimmed)",
+  "synth": {
+    "lfo": {
+      "ov": {
+        "wave": "tri",
+        "rate": 0.42
+      }
+    },
+    "layers": [
+      {
+        "type": "tubulum",
+        "tubulum": {
+          "kind": "bottle",
+          "decay": "0.90s",
+          "spread": 0.64,
+          "excite": 0.45,
+          "tone": 0.6,
+          "motion": {
+            "value": 0.35,
+            "mod": [
+              {
+                "src": "lfo.ov",
+                "amount": 0.28
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "22ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "gain",
+      "gain": "-8.0dB"
+    },
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.56,
+      "damp": 0.36,
+      "mix": 0.28
+    }
+  ]
+}

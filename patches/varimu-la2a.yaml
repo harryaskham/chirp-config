@@ -1,0 +1,32 @@
+{
+  "about": "1965 Teletronix LA-2A T4B dual-stage electroluminescent opto leveling on upright bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.74,
+          "bright": 0.5,
+          "sustain": 0.66,
+          "spread": 0.42,
+          "slap": 0.24,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "varimu",
+      "kind": "la2a",
+      "drive": 0.62,
+      "release": 0.58,
+      "color": 0.55,
+      "link": 0.9,
+      "sc_hp": 0.25,
+      "mix": 1.0
+    }
+  ]
+}

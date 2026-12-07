@@ -1,0 +1,31 @@
+{
+  "about": "1976 dbx 160VU OverEasy feed-forward VCA punch on electronic synth-drum/bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.42s",
+          "spread": 0.58,
+          "sweep": 0.65,
+          "snap": 0.76,
+          "tone": 0.68
+        }
+      }
+    ],
+    "amp": "2ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "varimu",
+      "kind": "dbx160",
+      "drive": 0.7,
+      "release": 0.3,
+      "color": 0.45,
+      "link": 0.85,
+      "sc_hp": 0.3,
+      "mix": 1.0
+    }
+  ]
+}

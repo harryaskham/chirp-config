@@ -1,0 +1,33 @@
+{
+  "about": "1959 Fairchild 670 remote-cutoff vari-mu vacuum-tube leveling on warm analog polysynth",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.34,
+          "sub": 0.35,
+          "drive": 0.24,
+          "spread": 0.74,
+          "cutoff": 0.62,
+          "res": 0.26,
+          "mod_amt": 0.18
+        }
+      }
+    ],
+    "amp": "16ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "varimu",
+      "kind": "fairchild",
+      "drive": 0.68,
+      "release": 0.48,
+      "color": 0.62,
+      "link": 0.85,
+      "sc_hp": 0.35,
+      "mix": 1.0
+    }
+  ]
+}

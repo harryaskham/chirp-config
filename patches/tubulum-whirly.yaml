@@ -1,0 +1,42 @@
+{
+  "about": "Corrugated spinning harmonic whirl-tube jumping cleanly across overtone steps",
+  "synth": {
+    "lfo": {
+      "sp": {
+        "wave": "tri",
+        "rate": 0.55
+      }
+    },
+    "layers": [
+      {
+        "type": "tubulum",
+        "tubulum": {
+          "kind": "whirly",
+          "decay": "0.85s",
+          "spread": 0.82,
+          "excite": 0.55,
+          "tone": 0.72,
+          "motion": {
+            "value": 0.52,
+            "mod": [
+              {
+                "src": "lfo.sp",
+                "amount": 0.36
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "18ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.52,
+      "damp": 0.34,
+      "mix": 0.28
+    }
+  ]
+}

@@ -519,3 +519,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/wavefold-lockhart.yaml` | `type: osc` + `wavefold` | `lockhart` | Cascaded BJT transistor Lockhart wavefolder with razor-sharp dynamic bite | `chirpers14-t3` v2 |
 | `patches/wavefold-cheby.yaml` | `type: osc` + `wavefold` | `cheby` | Dynamic orthogonal Chebyshev polynomial (T2..T7) harmonic sculptor | `chirpers14-t3` v2 |
 | `patches/wavefold-octave.yaml` | `type: pluck` + `wavefold` | `octave` | 1967 Roger Mayer Octavia full-wave transformer octave-up rectifier lead | `chirpers14-t3` v2 |
+
+## Tuned PVC pipes & vintage tube/opto/FET/VCA/Zener compressors (`tubulum`, `varimu`, pin `91175e9f`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/tubulum-tubulum.yaml` | `type: tubulum` | `tubulum` | Blue Man Group style tuned PVC acoustic pipe-organ struck with paddles | `chirpers14-t4` v2 |
+| `patches/tubulum-boomwhacker.yaml` | `type: tubulum` | `boomwhacker` | Hollow buoyant color-coded plastic percussion tube with crisp impact pop | `chirpers14-t4` v2 |
+| `patches/tubulum-bottle.yaml` | `type: tubulum` | `bottle` | Blown glass bottle Helmholtz resonator with airy lip chiff (trimmed -8 dB) | `chirpers14-t4` v2 |
+| `patches/tubulum-whirly.yaml` | `type: tubulum` | `whirly` | Corrugated spinning harmonic whirl-tube jumping cleanly across overtones | `chirpers14-t4` v2 |
+| `patches/tubulum-slaptube.yaml` | `type: tubulum` | `slaptube` | Deep rubber-flipper bass slap-tube with chest-thumping PVC sub transient | `chirpers14-t4` v2 |
+| `patches/varimu-fairchild.yaml` | `type: analog` + `varimu` | `obxa` + `fairchild` | 1959 Fairchild 670 remote-cutoff vari-mu tube leveling on OB-Xa polysynth | `chirpers14-t4` v2 |
+| `patches/varimu-la2a.yaml` | `type: upright` + `varimu` | `upright` + `la2a` | 1965 Teletronix LA-2A T4B dual-stage opto leveling on acoustic upright bass | `chirpers14-t4` v2 |
+| `patches/varimu-fet76.yaml` | `type: subharm` + `varimu` | `subacid` + `fet76` | 1968 UREI 1176 All-Buttons-In ultra-fast FET transient smash on subharm lead | `chirpers14-t4` v2 |
+| `patches/varimu-dbx160.yaml` | `type: edrum` + `varimu` | `syndrum` + `dbx160` | 1976 dbx 160VU OverEasy feed-forward VCA punch on electronic synth-drums | `chirpers14-t4` v2 |
+| `patches/varimu-zener.yaml` | `type: fmchip` + `varimu` | `ym2151` + `zener` | 1968 EMI TG12413 Abbey Road Zener-diode crunch limiter on FM arcade keys | `chirpers14-t4` v2 |

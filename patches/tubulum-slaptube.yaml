@@ -1,0 +1,28 @@
+{
+  "about": "Deep rubber-flipper bass slap-tube with chest-thumping PVC sub transient",
+  "synth": {
+    "layers": [
+      {
+        "type": "tubulum",
+        "tubulum": {
+          "kind": "slaptube",
+          "decay": "0.65s",
+          "spread": 0.5,
+          "excite": 0.84,
+          "tone": 0.54,
+          "motion": 0.2
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.32,
+      "damp": 0.44,
+      "mix": 0.16
+    }
+  ]
+}

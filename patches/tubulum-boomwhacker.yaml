@@ -1,0 +1,28 @@
+{
+  "about": "Hollow buoyant color-coded plastic percussion tube with crisp impact pop",
+  "synth": {
+    "layers": [
+      {
+        "type": "tubulum",
+        "tubulum": {
+          "kind": "boomwhacker",
+          "decay": "0.55s",
+          "spread": 0.62,
+          "excite": 0.8,
+          "tone": 0.7,
+          "motion": 0.18
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.36,
+      "damp": 0.4,
+      "mix": 0.2
+    }
+  ]
+}

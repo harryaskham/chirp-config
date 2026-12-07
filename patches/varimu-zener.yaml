@@ -1,0 +1,31 @@
+{
+  "about": "1968 EMI TG12413 Abbey Road Zener-diode crunch limiter on bright FM arcade keys",
+  "synth": {
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "ym2151",
+          "dac_grit": 0.36,
+          "spread": 0.72,
+          "index": 0.66,
+          "feedback": 0.52,
+          "morph": 0.48
+        }
+      }
+    ],
+    "amp": "5ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "varimu",
+      "kind": "zener",
+      "drive": 0.78,
+      "release": 0.36,
+      "color": 0.74,
+      "link": 0.8,
+      "sc_hp": 0.35,
+      "mix": 0.9
+    }
+  ]
+}

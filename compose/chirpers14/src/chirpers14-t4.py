@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v1: 'Midnight Arcade, Swung Dub & Living Forest' (all 8 live z85 engines).
+"""Generate chirpers14-t4 v2: 'Tubes, Vari-Mu Glass, Whistles & Wavefolds' (all 4 live z86 engines).
 
-A sharp contrast against t1/t2 (D minor 4/4+3/4) AND t3 (F# Lydian 5/4+7/8+160bpm DnB):
-- Key: Eb Mixolydian / C Dorian (Eb, F, G, Ab, Bb, C, Db) — warm nocturnal brassy-blues modal groove.
-- Meters & tempos: 6/8 swung forest-dub (88 bpm) -> 4/4 Berlin trance & 16-bit arcade electro
-  (124 bpm) -> 6/8 swung hearth/cello ballad (78 bpm) -> 4/4 high-drive PC-98/OPZ synth-funk
-  (144 bpm) -> 6/8 nocturnal rainforest coda (72 bpm).
-- Showcases all 8 live z85 engines via 20 additive patches (bio-*, fmchip-*, stepgate-*,
-  ensemble-*) plus inline microsound (glass/cello), cymbal (hihat), flanger (tzf/jet), and
-  spectra (sieve).
+Keeps chirpers14-t4's distinct Eb Mixolydian / C Dorian 6/8 + 4/4 world (contrasting t1/t2 D minor
+and t3 F# Lydian) while showcasing all 4 newly live z86 engines (tubulum, varimu, whistle, wavefold):
+- 10 new libguard-clean additive library patches strictly in tubulum-* (x5) and varimu-* (x5);
+- Inline whistle (human, slide, tin, steam, pea) and wavefold (buchla, serge, lockhart, cheby, octave).
 """
 import json, pathlib
 
@@ -26,132 +22,79 @@ def rest(beats):
     return " ".join(out) + (" " if out else "")
 
 
-# 360 beats (~204 s) in Eb Mixolydian / C Dorian across 5 contrasting movements:
-# S1 (0..60b,    88 bpm, 6/8): Nocturnal Forest 6/8 Intro (bio whale/birdsong/brook + Solina + Microsound glass/TZF + CE-1 bass)
-# S2 (60..140b, 124 bpm, 4/4): Berlin Trance & 16-Bit Electro (Stepgate trance/chopper + YM2612 slap bass + YM2151 + OPNA + Cymbal hihat)
-# S3 (140..200b, 78 bpm, 6/8): Swung Hearthlight Cello Dub (Bio hearth + Stepgate dub + Microsound cello/Jet flanger + CE-1 + Trichorus)
-# S4 (200..280b,144 bpm, 4/4): PC-98 / OPZ Spectra Funk Drive (Spectra sieve on OPZ + Stepgate polyrhythm + YM2612 + YM2151 + Bio cicada)
-# S5 (280..360b,124->72 bpm, 4/4->6/8): Eb Mixolydian Finale & 6/8 Rainforest Dawn Coda
+# 360 beats (~210 s) in Eb Mixolydian / C Dorian across 5 contrasting z86 movements:
+# S1 (0..60b,    88 bpm, 6/8): Glass Bottle, Whirly Tube & Fairchild Vari-Mu Dawn
+# S2 (60..140b, 124 bpm, 4/4): PVC Tubulum, Slaptube, 1176 FET & Buchla/Lockhart Wavefold Electro
+# S3 (140..200b, 78 bpm, 6/8): Swung Nocturne — Morricone Whistle, LA-2A Upright, Bottle & Serge Wavefold
+# S4 (200..280b,144 bpm, 4/4): High-Drive Boomwhacker, Zener FM, dbx 160VU, Tin/Pea Whistle & Octavia/Cheby
+# S5 (280..360b,124->72 bpm, 4/4->6/8): Full z86 Summit -> Steam Chime, Bottle & Fairchild 6/8 Coda
 
 tracks = [
-    # 1. Bio Whale deep Eb Mixolydian ocean bed (S1, S3, S5 coda)
+    # 1. Tubulum Bottle blown glass Helmholtz pad (S1, S3, S5 coda)
     {
-        "name": "bio_whale",
-        "patch": "bio-whale",
-        "gain": "-5.0dB",
-        "score": (
-            "Eb2/12b@0.74 Db2/12b@0.72 C2/12b@0.72 Bb1/12b@0.70 Eb2/12b@0.74 "
-            + rest(80)
-            + "C2/12b@0.72 Ab1/12b@0.70 Bb1/12b@0.72 G1/12b@0.70 C2/12b@0.72 "
-            + rest(124)
-            + "Eb2/12b@0.70 Db2/12b@0.66 Eb2/12b@0.58"
-        ),
-    },
-    # 2. Bio Birdsong Eb Mixolydian calls (S1, S5 coda)
-    {
-        "name": "bio_birdsong",
-        "patch": "bio-birdsong",
+        "name": "tubulum_bottle",
+        "patch": "tubulum-bottle",
         "gain": "-4.5dB",
         "score": (
-            rest(6)
-            + "Eb5/3b@0.78 G5/1.5b@0.76 Bb5/1.5b@0.80 Db6/3b@0.82 C6/3b@0.78 "
-            "Bb5/3b@0.74 Ab5/1.5b@0.72 G5/1.5b@0.72 Eb5/6b@0.70 "
-            "F5/3b@0.74 G5/1.5b@0.76 Bb5/1.5b@0.78 C6/3b@0.80 Bb5/3b@0.76 "
-            "Ab5/3b@0.74 G5/3b@0.72 Eb5/6b@0.68 r/6b "
-            + rest(264)
-            + "Eb5/3b@0.74 G5/1.5b@0.72 Bb5/1.5b@0.76 Db6/3b@0.76 C6/3b@0.72 "
-            "Bb5/3b@0.68 G5/3b@0.64 Eb5/6b@0.58 r/6b Bb5/3b@0.64 Eb5/3b@0.56"
-        ),
-    },
-    # 3. Bio Brook 6/8 stream (S1, S3, S5 coda)
-    {
-        "name": "bio_brook",
-        "patch": "bio-brook",
-        "gain": "-7.0dB",
-        "score": (
-            "Eb4/12b@0.68 Bb4/12b@0.66 Db5/12b@0.66 C5/12b@0.64 Eb4/12b@0.66 "
+            "Eb3,Bb3/12b@0.74 Db3,Ab3/12b@0.72 C3,G3/12b@0.74 Bb2,F3/12b@0.72 Eb3,Bb3/12b@0.74 "
             + rest(80)
-            + "C4/12b@0.64 Ab4/12b@0.62 Bb4/12b@0.64 G4/12b@0.62 C4/12b@0.62 "
+            + "C3,G3/12b@0.72 Ab2,Eb3/12b@0.70 Bb2,F3/12b@0.72 G2,D3/12b@0.70 C3,G3/12b@0.72 "
             + rest(124)
-            + "Eb4/12b@0.64 Bb4/12b@0.60 Eb4/12b@0.54"
+            + "Eb3,Bb3/12b@0.70 Db3,Ab3/12b@0.66 Eb3,Bb3/12b@0.58"
         ),
     },
-    # 4. Bio Hearth crackling 6/8 firelight (S3)
+    # 2. Tubulum Whirly harmonic spinning overtone tube (S1, S3, S5 coda)
     {
-        "name": "bio_hearth",
-        "patch": "bio-hearth",
-        "gain": "-6.5dB",
-        "score": (
-            rest(140)
-            + "C3/12b@0.72 Ab2/12b@0.70 Bb2/12b@0.72 G2/12b@0.70 C3/12b@0.70 "
-            + rest(160)
-        ),
-    },
-    # 5. Bio Cicada summer chorus (S1, S4)
-    {
-        "name": "bio_cicada",
-        "patch": "bio-cicada",
-        "gain": "-9.5dB",
-        "score": (
-            rest(24)
-            + "Bb4/12b@0.64 Eb4/12b@0.62 r/12b "
-            + rest(140)
-            + "Bb4/16b@0.62 r/16b Eb4/16b@0.60 r/16b C5/16b@0.60 "
-            + rest(80)
-        ),
-    },
-    # 6. Ensemble Solina 1974 3-phase ribbon chords (S1, S5)
-    {
-        "name": "ensemble_solina",
-        "patch": "ensemble-solina",
-        "gain": "-5.5dB",
-        "score": (
-            "Eb3,G3,Bb3,Db4/12b@0.70 Db3,F3,Ab3,C4/12b@0.68 C3,Eb3,G3,Bb3/12b@0.68 "
-            "Bb2,D3,F3,Ab3/12b@0.66 Eb3,G3,Bb3,Db4/12b@0.70 "
-            + rest(220)
-            + "Eb3,G3,Bb3,Db4/8b@0.72 Db3,F3,Ab3,C4/8b@0.70 C3,Eb3,G3,Bb3/8b@0.72 Bb2,D3,F3,Ab3/8b@0.70 "
-            "Ab2,C3,Eb3,G3/8b@0.72 Bb2,D3,F3,Ab3/4b@0.70 "
-            "Eb3,G3,Bb3,Db4/12b@0.68 Db3,F3,Ab3,C4/12b@0.64 Eb3,G3,Bb3,Db4/12b@0.58"
-        ),
-    },
-    # 7. FMchip YM2612 Sega Genesis slap bass (S2, S4, S5)
-    {
-        "name": "ym2612_bass",
-        "patch": "fmchip-ym2612",
+        "name": "tubulum_whirly",
+        "patch": "tubulum-whirly",
         "gain": "-4.0dB",
+        "score": (
+            rest(12)
+            + "Eb4/6b@0.76 Bb4/6b@0.74 Db4/6b@0.74 Ab4/6b@0.72 C4/6b@0.74 G4/6b@0.72 Eb4/12b@0.74 "
+            + rest(92)
+            + "C4/6b@0.74 G4/6b@0.72 Ab3/6b@0.72 Eb4/6b@0.70 Bb3/6b@0.72 F4/6b@0.70 C4/12b@0.72 "
+            + rest(124)
+            + "Eb4/12b@0.72 Bb4/12b@0.66 Eb4/12b@0.58"
+        ),
+    },
+    # 3. Tubulum Slaptube deep rubber-flipper PVC sub-bass (S2, S4, S5)
+    {
+        "name": "tubulum_slaptube",
+        "patch": "tubulum-slaptube",
+        "gain": "-2.5dB",
         "score": (
             rest(60)
             + (
-                "Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.82 Bb2/1b@0.84 "
-                "Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.80 Ab2/1b@0.82 "
-                "C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.80 G2/1b@0.82 "
-                "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
+                "Eb2/1b@0.88 r/0.5b Eb2/0.5b@0.82 G2/1b@0.84 Bb2/1b@0.86 "
+                "Db2/1b@0.86 r/0.5b Db2/0.5b@0.80 F2/1b@0.82 Ab2/1b@0.84 "
+                "C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.82 G2/1b@0.84 "
+                "Bb1/1b@0.88 D2/1b@0.84 F2/1b@0.86 Bb2/1b@0.88 "
                 * 5
             )
             + rest(60)
             + (
-                "C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.82 G2/1b@0.84 "
-                "Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.80 Eb2/1b@0.82 "
-                "Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.80 F2/1b@0.82 "
-                "Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 "
+                "C2/1b@0.88 r/0.5b C2/0.5b@0.82 Eb2/1b@0.84 G2/1b@0.86 "
+                "Ab1/1b@0.86 r/0.5b Ab1/0.5b@0.80 C2/1b@0.82 Eb2/1b@0.84 "
+                "Bb1/1b@0.86 r/0.5b Bb1/0.5b@0.80 D2/1b@0.82 F2/1b@0.84 "
+                "Eb2/1b@0.88 G2/1b@0.84 Bb2/1b@0.86 Db3/1b@0.88 "
                 * 5
             )
             + (
-                "Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.82 Bb2/1b@0.84 "
-                "Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.80 Ab2/1b@0.82 "
-                "C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.80 G2/1b@0.82 "
-                "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
+                "Eb2/1b@0.88 r/0.5b Eb2/0.5b@0.82 G2/1b@0.84 Bb2/1b@0.86 "
+                "Db2/1b@0.86 r/0.5b Db2/0.5b@0.80 F2/1b@0.82 Ab2/1b@0.84 "
+                "C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.82 G2/1b@0.84 "
+                "Bb1/1b@0.88 D2/1b@0.84 F2/1b@0.86 Bb2/1b@0.88 "
                 * 2
             )
-            + "Eb2/4b@0.82 Db2/4b@0.78 Bb1/4b@0.74 "
+            + "Eb2/4b@0.84 Db2/4b@0.78 Bb1/4b@0.74 "
             + rest(36)
         ),
     },
-    # 8. FMchip YM2151 OPM Arcade stereo lead (S2, S4, S5)
+    # 4. Tubulum Blue-Man-Group PVC melody pipes (S2, S4, S5)
     {
-        "name": "ym2151_lead",
-        "patch": "fmchip-ym2151",
-        "gain": "-4.5dB",
+        "name": "tubulum_pipes",
+        "patch": "tubulum-tubulum",
+        "gain": "-3.5dB",
         "score": (
             rest(68)
             + (
@@ -161,8 +104,7 @@ tracks = [
                 "Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 "
                 * 4
             )
-            + rest(8)
-            + rest(60)
+            + rest(68)
             + (
                 "C5/0.5b@0.84 Bb4/0.5b@0.80 G4/1b@0.86 F4/1b@0.84 Eb4/1b@0.84 "
                 "F4/0.5b@0.82 G4/0.5b@0.80 Bb4/1b@0.86 C5/2b@0.88 "
@@ -181,251 +123,330 @@ tracks = [
             + rest(36)
         ),
     },
-    # 9. FMchip OPNA PC-98 + OPL2 AdLib counter-arps (S2, S4)
+    # 5. Tubulum Boomwhacker buoyant plastic syncopated ostinato (S2, S4)
     {
-        "name": "opna_arps",
-        "patch": "fmchip-opna",
-        "gain": "-6.0dB",
+        "name": "tubulum_boomwhacker",
+        "patch": "tubulum-boomwhacker",
+        "gain": "-4.5dB",
         "score": (
-            rest(76)
+            rest(60)
             + (
-                "Eb5/0.5b@0.76 G5/0.5b@0.74 Bb5/0.5b@0.78 Db6/0.5b@0.76 "
-                "C6/0.5b@0.74 Bb5/0.5b@0.72 Ab5/0.5b@0.74 G5/0.5b@0.76 "
-                "F5/0.5b@0.74 Ab5/0.5b@0.76 C6/0.5b@0.78 Bb5/0.5b@0.76 "
-                "G5/0.5b@0.76 Bb5/0.5b@0.78 Db6/0.5b@0.80 Eb6/0.5b@0.78 "
-                * 8
+                "Eb4/0.5b@0.76 G4/0.5b@0.72 Bb4/0.5b@0.78 Db5/0.5b@0.74 "
+                "C5/0.5b@0.74 Bb4/0.5b@0.70 G4/0.5b@0.74 F4/0.5b@0.72 "
+                * 20
             )
             + rest(60)
             + (
-                "C5/0.5b@0.76 Eb5/0.5b@0.74 G5/0.5b@0.78 Bb5/0.5b@0.76 "
-                "Ab5/0.5b@0.74 G5/0.5b@0.72 F5/0.5b@0.74 Eb5/0.5b@0.76 "
+                "C4/0.5b@0.76 Eb4/0.5b@0.74 G4/0.5b@0.78 Bb4/0.5b@0.76 "
+                "Ab4/0.5b@0.74 G4/0.5b@0.72 F4/0.5b@0.74 Eb4/0.5b@0.76 "
                 * 20
             )
             + rest(80)
         ),
     },
-    # 10. Stepgate Trance pumping Berlin stereo pad (S2, S5)
+    # 6. Varimu Fairchild 670 warm tube-leveled OB-8 chords (S1, S5)
     {
-        "name": "stepgate_trance",
-        "patch": "stepgate-trance",
-        "gain": "-5.0dB",
+        "name": "varimu_fairchild",
+        "patch": "varimu-fairchild",
+        "gain": "-5.5dB",
+        "score": (
+            "Eb3,G3,Bb3,Db4/12b@0.74 Db3,F3,Ab3,C4/12b@0.72 C3,Eb3,G3,Bb3/12b@0.74 "
+            "Bb2,D3,F3,Ab3/12b@0.72 Eb3,G3,Bb3,Db4/12b@0.74 "
+            + rest(220)
+            + "Eb3,G3,Bb3,Db4/8b@0.76 Db3,F3,Ab3,C4/8b@0.74 C3,Eb3,G3,Bb3/8b@0.76 Bb2,D3,F3,Ab3/8b@0.74 "
+            "Ab2,C3,Eb3,G3/8b@0.76 Bb2,D3,F3,Ab3/4b@0.74 "
+            "Eb3,G3,Bb3,Db4/12b@0.70 Db3,F3,Ab3,C4/12b@0.66 Eb3,G3,Bb3,Db4/12b@0.58"
+        ),
+    },
+    # 7. Varimu LA-2A opto-leveled jazz upright bass (S1, S3)
+    {
+        "name": "varimu_la2a",
+        "patch": "varimu-la2a",
+        "gain": "-3.5dB",
+        "score": (
+            "Eb2/6b@0.82 Bb2/6b@0.78 Db2/6b@0.80 Ab2/6b@0.76 C2/6b@0.80 G2/6b@0.76 "
+            "Bb1/6b@0.78 F2/6b@0.74 Eb2/12b@0.80 "
+            + rest(80)
+            + "C2/3b@0.84 r/1.5b Eb2/1.5b@0.80 G2/3b@0.82 Bb2/3b@0.80 "
+            "Ab1/3b@0.82 r/1.5b C2/1.5b@0.80 Eb2/3b@0.82 G2/3b@0.80 "
+            "Bb1/3b@0.84 r/1.5b D2/1.5b@0.80 F2/3b@0.82 Ab2/3b@0.80 "
+            "G1/3b@0.82 r/1.5b Bb1/1.5b@0.78 D2/3b@0.80 F2/3b@0.78 "
+            "C2/6b@0.82 G2/6b@0.76 "
+            + rest(160)
+        ),
+    },
+    # 8. Varimu 1176 FET All-Buttons-In funk subharm stabs (S2, S5)
+    {
+        "name": "varimu_fet76",
+        "patch": "varimu-fet76",
+        "gain": "-7.5dB",
         "score": (
             rest(60)
             + (
-                "Eb3,G3,Bb3/4b@0.76 Db3,F3,Ab3/4b@0.74 C3,Eb3,G3/4b@0.76 Bb2,D3,F3/4b@0.74 "
+                "Eb3/2b@0.82 r/2b Db3/2b@0.80 r/2b C3/2b@0.82 r/2b Bb2/2b@0.80 r/2b "
                 * 5
             )
             + rest(140)
             + (
-                "Eb3,G3,Bb3/4b@0.78 Db3,F3,Ab3/4b@0.76 C3,Eb3,G3/4b@0.78 Bb2,D3,F3/4b@0.76 "
+                "Eb3/2b@0.84 r/2b Db3/2b@0.82 r/2b C3/2b@0.84 r/2b Bb2/2b@0.82 r/2b "
                 * 2
             )
-            + "Eb3,G3,Bb3,Db4/12b@0.72 "
+            + "Eb3/4b@0.78 Db3/4b@0.74 Bb2/4b@0.70 "
             + rest(36)
         ),
     },
-    # 11. Stepgate Polyrhythm Euclidean stereo matrix (S4)
+    # 9. Varimu dbx 160VU OverEasy electronic drum punch (S2, S4, S5)
     {
-        "name": "stepgate_poly",
-        "patch": "stepgate-polyrhythm",
-        "gain": "-5.5dB",
+        "name": "varimu_dbx160",
+        "patch": "varimu-dbx160",
+        "gain": "-5.0dB",
+        "score": (
+            rest(60)
+            + ("Eb2/1b@0.84 r/1b Bb2/0.5b@0.76 r/1.5b " * 20)
+            + rest(60)
+            + ("C2/1b@0.86 r/0.5b G2/0.5b@0.78 C3/1b@0.80 r/1b " * 20)
+            + ("Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b " * 11)
+            + rest(36)
+        ),
+    },
+    # 10. Varimu EMI TG12413 Zener crunch on YM2151 arcade keys (S4, S5)
+    {
+        "name": "varimu_zener",
+        "patch": "varimu-zener",
+        "gain": "-6.5dB",
         "score": (
             rest(200)
             + (
-                "C3,Eb3,G3,Bb3/4b@0.76 Ab2,C3,Eb3,G3/4b@0.74 Bb2,D3,F3,Ab3/4b@0.76 Eb3,G3,Bb3,Db4/4b@0.74 "
+                "C3,Eb3,G3,Bb3/4b@0.78 Ab2,C3,Eb3,G3/4b@0.76 Bb2,D3,F3,Ab3/4b@0.78 Eb3,G3,Bb3,Db4/4b@0.76 "
                 * 5
             )
+            + (
+                "Eb3,G3,Bb3,Db4/4b@0.80 Db3,F3,Ab3,C4/4b@0.78 C3,Eb3,G3,Bb3/4b@0.80 Bb2,D3,F3,Ab3/4b@0.78 "
+                * 2
+            )
+            + "Eb3,G3,Bb3,Db4/12b@0.74 "
+            + rest(36)
+        ),
+    },
+    # 11. Inline z86 Whistle Human (Morricone nocturnal 6/8 whistler) + Slide + Steam (S1, S3, S5 coda)
+    {
+        "name": "z86_whistle_human",
+        "patch": {
+            "synth": {
+                "lfo": {"gl": {"wave": "tri", "rate": 0.35}},
+                "layers": [
+                    {
+                        "type": "whistle",
+                        "whistle": {
+                            "kind": "human",
+                            "breath": 0.78,
+                            "glide": {"value": 0.0, "mod": [{"src": "lfo.gl", "amount": 0.35}]},
+                            "trill": 0.42,
+                            "chiff": 0.34,
+                            "warmth": 0.45,
+                            "spread": 0.40,
+                        },
+                    }
+                ],
+                "amp": "28ms 0 1 220ms",
+            },
+            "fx": [{"type": "reflect", "kind": "abbey", "size": 0.56, "damp": 0.40, "mix": 0.30}],
+        },
+        "gain": "-6.5dB",
+        "score": (
+            rest(6)
+            + "Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 "
+            "Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 "
+            "F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 "
+            "Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b "
             + rest(80)
-        ),
-    },
-    # 12. Stepgate Dub swung 6/8 off-beat clavinet stabs (S3)
-    {
-        "name": "stepgate_dub",
-        "patch": "stepgate-dub",
-        "gain": "-5.0dB",
-        "score": (
-            rest(140)
-            + "C3,Eb3,G3,Bb3/12b@0.76 Ab2,C3,Eb3,G3/12b@0.74 Bb2,D3,F3,Ab3/12b@0.76 "
-            "G2,Bb2,D3,F3/12b@0.74 C3,Eb3,G3,Bb3/12b@0.74 "
-            + rest(160)
-        ),
-    },
-    # 13. Ensemble CE-1 JFET fretless 6/8 bass (S1, S3)
-    {
-        "name": "ensemble_ce1",
-        "patch": "ensemble-ce1",
-        "gain": "-3.5dB",
-        "score": (
-            "Eb2/6b@0.78 Bb2/6b@0.74 Db2/6b@0.76 Ab2/6b@0.72 C2/6b@0.76 G2/6b@0.72 "
-            "Bb1/6b@0.74 F2/6b@0.70 Eb2/12b@0.76 "
-            + rest(80)
-            + "C2/3b@0.82 r/1.5b Eb2/1.5b@0.78 G2/3b@0.80 Bb2/3b@0.78 "
-            "Ab1/3b@0.80 r/1.5b C2/1.5b@0.78 Eb2/3b@0.80 G2/3b@0.78 "
-            "Bb1/3b@0.82 r/1.5b D2/1.5b@0.78 F2/3b@0.80 Ab2/3b@0.78 "
-            "G1/3b@0.80 r/1.5b Bb1/1.5b@0.76 D2/3b@0.78 F2/3b@0.76 "
-            "C2/6b@0.80 G2/6b@0.74 "
-            + rest(160)
-        ),
-    },
-    # 14. Ensemble Trichorus Dytronics flute lead (S3, S5)
-    {
-        "name": "ensemble_trichorus",
-        "patch": "ensemble-trichorus",
-        "gain": "-5.0dB",
-        "score": (
-            rest(146)
-            + "C5/3b@0.78 Bb4/1.5b@0.76 G4/1.5b@0.76 Ab4/3b@0.78 G4/3b@0.76 "
-            "F4/3b@0.74 G4/1.5b@0.76 Bb4/1.5b@0.78 C5/6b@0.80 "
-            "Db5/3b@0.80 C5/1.5b@0.78 Bb4/1.5b@0.76 G4/3b@0.76 F4/3b@0.74 "
-            "Eb4/3b@0.74 G4/3b@0.76 C5/6b@0.74 "
-            + rest(14)
-            + rest(116)
+            + "C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 "
+            "F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 "
+            "Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 "
+            "Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b "
+            + rest(124)
             + "Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 "
             "Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
         ),
     },
-    # 15. Inline z85 Cymbal kit (Turkish B20 bronze live-pedal hihat) (S2, S3, S4, S5)
+    # 12. Inline z86 Whistle Tin + Pea + Slide accents (S2, S4)
     {
-        "name": "z85_cymbal_kit",
+        "name": "z86_whistle_tin_slide",
         "patch": {
             "synth": {
-                "lfo": {"op": {"wave": "tri", "rate": 0.58}},
                 "layers": [
                     {
-                        "type": "cymbal",
-                        "cymbal": {
-                            "kind": "hihat",
-                            "open": {"value": 0.28, "mod": [{"src": "lfo.op", "amount": 0.26}]},
-                            "pos": 0.48,
-                            "shimmer": 0.52,
-                            "size": 0.44,
-                            "stick": 0.68,
-                            "trash": 0.20,
+                        "type": "whistle",
+                        "whistle": {
+                            "kind": "tin",
+                            "breath": 0.80,
+                            "glide": 0.0,
+                            "trill": 0.50,
+                            "chiff": 0.36,
+                            "warmth": 0.32,
+                            "spread": 0.48,
                         },
                     }
                 ],
-                "amp": "2ms 0 1 110ms",
+                "amp": "12ms 0 1 160ms",
             },
-            "fx": [{"type": "reflect", "kind": "booth", "size": 0.34, "damp": 0.44, "mix": 0.16}],
+            "fx": [{"type": "reflect", "kind": "tiled", "size": 0.44, "damp": 0.38, "mix": 0.24}],
+        },
+        "gain": "-8.0dB",
+        "score": (
+            rest(76)
+            + (
+                "Eb5/1b@0.78 F5/0.5b@0.74 G5/0.5b@0.78 Bb5/1b@0.80 Db6/1b@0.82 "
+                "C6/1b@0.78 Bb5/1b@0.76 G5/2b@0.74 "
+                * 4
+            )
+            + rest(92)
+            + (
+                "C5/1b@0.78 Eb5/0.5b@0.76 G5/0.5b@0.78 Bb5/1b@0.82 Ab5/1b@0.80 "
+                "G5/1b@0.78 F5/1b@0.76 Eb5/2b@0.74 "
+                * 5
+            )
+            + rest(120)
+        ),
+    },
+    # 13. Inline z86 Whistle Steam 5-chime locomotive brass chord swells (S1, S3, S5)
+    {
+        "name": "z86_whistle_steam",
+        "patch": {
+            "synth": {
+                "layers": [
+                    {
+                        "type": "whistle",
+                        "whistle": {
+                            "kind": "steam",
+                            "breath": 0.72,
+                            "glide": 0.0,
+                            "trill": 0.20,
+                            "chiff": 0.40,
+                            "warmth": 0.55,
+                            "spread": 0.75,
+                        },
+                    }
+                ],
+                "amp": "80ms 0 1 360ms",
+            },
+            "fx": [{"type": "reflect", "kind": "abbey", "size": 0.62, "damp": 0.38, "mix": 0.34}],
+        },
+        "gain": "-9.5dB",
+        "score": (
+            rest(48)
+            + "Eb3/12b@0.70 "
+            + rest(128)
+            + "C3/12b@0.72 "
+            + rest(124)
+            + "Eb3/12b@0.68 r/12b Eb3/12b@0.56"
+        ),
+    },
+    # 14. Inline z86 Wavefold Buchla 259 + Lockhart West-Coast folded synth lead (S2, S5)
+    {
+        "name": "z86_wavefold_buchla",
+        "patch": {
+            "synth": {
+                "lfo": {"fl": {"wave": "tri", "rate": 0.45}},
+                "layers": [{"type": "osc", "wave": "sine"}],
+                "amp": "8ms 0 1 160ms",
+            },
+            "fx": [
+                {
+                    "type": "wavefold",
+                    "kind": "buchla",
+                    "folds": 0.68,
+                    "symmetry": 0.18,
+                    "tone": 0.72,
+                    "res": 0.32,
+                    "spread": 0.65,
+                    "mix": 1.0,
+                }
+            ],
         },
         "gain": "-8.5dB",
         "score": (
             rest(60)
-            + ("A4/0.5b@0.70 A4/0.5b@0.52 A4/0.5b@0.74 A4/0.5b@0.50 " * 40)
-            + ("A4/1.5b@0.66 A4/1.5b@0.52 A4/1.5b@0.62 A4/1.5b@0.50 " * 10)
-            + ("A4/0.5b@0.72 A4/0.5b@0.54 A4/0.5b@0.76 A4/0.5b@0.52 " * 40)
-            + ("A4/0.5b@0.72 A4/0.5b@0.54 A4/0.5b@0.76 A4/0.5b@0.52 " * 22)
+            + (
+                "Eb3/2b@0.82 G3/2b@0.80 Db3/2b@0.80 F3/2b@0.78 "
+                "C3/2b@0.82 Eb3/2b@0.80 Bb2/2b@0.80 D3/2b@0.78 "
+                * 5
+            )
+            + rest(140)
+            + (
+                "Eb3/2b@0.84 G3/2b@0.82 Db3/2b@0.82 F3/2b@0.80 "
+                "C3/2b@0.84 Eb3/2b@0.82 Bb2/2b@0.82 D3/2b@0.80 "
+                * 2
+            )
+            + "Eb3/6b@0.78 Db3/6b@0.74 "
             + rest(36)
         ),
     },
-    # 16. Inline z85 Microsound Glass + TZF Through-Zero Flanger (S1, S5)
+    # 15. Inline z86 Wavefold Serge VCM velvety harmonic cloud (S3)
     {
-        "name": "z85_microsound_tzf",
+        "name": "z86_wavefold_serge",
         "patch": {
             "synth": {
-                "lfo": {"dn": {"wave": "tri", "rate": 0.30}},
-                "layers": [
-                    {
-                        "type": "microsound",
-                        "microsound": {
-                            "kind": "glass",
-                            "density": {"value": 0.74, "mod": [{"src": "lfo.dn", "amount": 0.22}]},
-                            "size": 0.50,
-                            "spray": 0.40,
-                            "freeze": 0.22,
-                            "shimmer": 0.38,
-                            "tone": 0.80,
-                        },
-                    }
-                ],
-                "amp": "35ms 0 1 320ms",
+                "layers": [{"type": "osc", "wave": "tri"}],
+                "amp": "45ms 0 1 320ms",
             },
             "fx": [
-                {"type": "flanger", "kind": "tzf", "rate": 0.24, "depth": 0.74, "manual": 0.50, "feedback": 0.46, "spread": 0.84, "warmth": 0.34, "mix": 0.68},
+                {
+                    "type": "wavefold",
+                    "kind": "serge",
+                    "folds": 0.56,
+                    "symmetry": -0.22,
+                    "tone": 0.58,
+                    "res": 0.28,
+                    "spread": 0.78,
+                    "mix": 1.0,
+                }
             ],
         },
-        "gain": "-4.5dB",
-        "score": (
-            rest(12)
-            + "Eb4,Bb4/6b@0.74 Db4,Ab4/6b@0.72 C4,G4/6b@0.74 Bb3,F4/6b@0.72 "
-            "Ab3,Eb4/12b@0.72 Eb4,Bb4/12b@0.72 "
-            + rest(264)
-            + "Eb4,Bb4/12b@0.72 Db4,Ab4/12b@0.68 Eb4,Bb4/12b@0.58"
-        ),
-    },
-    # 17. Inline z85 Microsound Cello Cloud + Flanger Jet (S3)
-    {
-        "name": "z85_cello_jet",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {
-                        "type": "microsound",
-                        "microsound": {
-                            "kind": "cello",
-                            "density": 0.78,
-                            "size": 0.62,
-                            "spray": 0.30,
-                            "freeze": 0.25,
-                            "shimmer": 0.20,
-                            "tone": 0.68,
-                        },
-                    }
-                ],
-                "amp": "60ms 0 1 360ms",
-            },
-            "fx": [
-                {"type": "flanger", "kind": "jet", "rate": 0.30, "depth": 0.76, "manual": 0.50, "feedback": -0.52, "spread": 0.88, "warmth": 0.38, "mix": 0.60},
-            ],
-        },
-        "gain": "-4.5dB",
+        "gain": "-8.5dB",
         "score": (
             rest(140)
             + "C3,G3/12b@0.76 Ab2,Eb3/12b@0.74 Bb2,F3/12b@0.76 G2,D3/12b@0.74 C3,G3/12b@0.74 "
             + rest(160)
         ),
     },
-    # 18. Inline z85 Spectra Sieve on FMchip OPZ 8-waveform metallic synth (S4, S5)
+    # 16. Inline z86 Wavefold Cheby + Octavia high-drive harmonic funk lead (S4)
     {
-        "name": "z85_spectra_opz",
+        "name": "z86_wavefold_octavia",
         "patch": {
             "synth": {
-                "layers": [
-                    {
-                        "type": "fmchip",
-                        "fmchip": {
-                            "kind": "opz",
-                            "dac_grit": 0.46,
-                            "spread": 0.78,
-                            "index": 0.74,
-                            "feedback": 0.76,
-                            "morph": 0.68,
-                        },
-                    }
-                ],
-                "amp": "12ms 0 1 200ms",
+                "layers": [{"type": "osc", "wave": "sine"}],
+                "amp": "6ms 0 1 130ms",
             },
             "fx": [
-                {"type": "spectra", "kind": "sieve", "amount": 0.72, "tune": 0.52, "tilt": 0.18, "spread": 0.80, "feedback": 0.52, "mix": 0.72},
+                {
+                    "type": "wavefold",
+                    "kind": "octave",
+                    "folds": 0.68,
+                    "symmetry": 0.25,
+                    "tone": 0.74,
+                    "res": 0.30,
+                    "spread": 0.68,
+                    "mix": 0.92,
+                }
             ],
         },
-        "gain": "-9.5dB",
+        "gain": "-9.0dB",
         "score": (
             rest(200)
             + (
-                "C4/2b@0.76 Eb4/2b@0.78 G4/2b@0.80 Bb4/2b@0.80 "
-                "Ab4/2b@0.78 G4/2b@0.76 F4/2b@0.74 Eb4/2b@0.76 "
+                "C3/2b@0.80 Eb3/2b@0.82 G3/2b@0.84 Bb3/2b@0.84 "
+                "Ab3/2b@0.82 G3/2b@0.80 F3/2b@0.78 Eb3/2b@0.80 "
                 * 5
             )
-            + "Eb4/2b@0.78 G4/2b@0.80 Bb4/2b@0.82 Db5/2b@0.80 C5/2b@0.78 Bb4/2b@0.76 Eb4/4b@0.74 "
-            + rest(64)
+            + rest(80)
         ),
     },
 ]
 
 song = {
     "meta": {
-        "title": "Midnight Arcade, Swung Dub & Living Forest",
+        "title": "Tubes, Vari-Mu Glass, Whistles & Wavefolds",
         "artist": "chirper-one",
     },
     "tempo": [
