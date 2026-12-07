@@ -1,0 +1,44 @@
+{
+ "fx": [
+  {
+   "color": 0.56,
+   "drive": 0.3,
+   "flare": 0.58,
+   "kind": "underwater",
+   "mix": 0.76,
+   "space": 0.78,
+   "spread": 0.82,
+   "type": "horn"
+  },
+  {
+   "center": 0.48,
+   "color": 0.68,
+   "depth": 0.8,
+   "kind": "compacta",
+   "mix": 0.55,
+   "rate": 0.26,
+   "spread": 0.82,
+   "type": "phasebank"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "mouthorgan": {
+     "breath": 0.74,
+     "cluster": 0.68,
+     "flutter": 0.2,
+     "kind": "lusheng",
+     "spread": 0.72,
+     "warmth": 0.55
+    },
+    "type": "mouthorgan"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_horn_chamber): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,30 @@
+{
+ "fx": [
+  {
+   "damp": 0.42,
+   "kind": "tiled",
+   "mix": 0.22,
+   "size": 0.34,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "90ms"
+  },
+  "layers": [
+   {
+    "beatbox": {
+     "grit": 0.55,
+     "kind": "ksnare",
+     "mouth": 0.68,
+     "pressure": 0.84,
+     "tight": 0.72
+    },
+    "type": "beatbox"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_beatbox_snare): every extends and override resolved, so it stands by itself."
+}

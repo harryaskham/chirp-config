@@ -5,11 +5,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `analog-monosynths-console-iron-8-bit-sid-timewarp-z87_sid6581` | Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_sid6581) |  |
-| `analog-monosynths-console-iron-8-bit-sid-timewarp-z87_sid_vrc6` | Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_sid_vrc6) |  |
-| `analog-monosynths-console-iron-8-bit-sid-timewarp-z87_timewarp_double` | Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_timewarp_double) |  |
-| `analog-monosynths-console-iron-8-bit-sid-timewarp-z87_timewarp_halftime` | Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_timewarp_halftime) |  |
-| `analog-monosynths-console-iron-8-bit-sid-timewarp-z87_timewarp_reverse` | Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_timewarp_reverse) |  |
 | `bellows-air-arp_s950_12bit` | Bellows & Air v14 (track arp_s950_12bit) |  |
 | `bellows-air-bass_sp1200` | Bellows & Air v14 (track bass_sp1200) |  |
 | `bellows-air-ht_biastrem_tweed` | Bellows & Air v14 (track ht_biastrem_tweed) |  |
@@ -41,3 +36,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_golden` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_golden) |  |
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_poly` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_poly) |  |
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_reverse` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_reverse) |  |
+| `silk-strings-bamboo-mouthorgans-analog-phasers-beatbox-horns-z88_beatbox_kick` | Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_beatbox_kick) |  |
+| `silk-strings-bamboo-mouthorgans-analog-phasers-beatbox-horns-z88_beatbox_snare` | Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_beatbox_snare) |  |
+| `silk-strings-bamboo-mouthorgans-analog-phasers-beatbox-horns-z88_beatbox_throat` | Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_beatbox_throat) |  |
+| `silk-strings-bamboo-mouthorgans-analog-phasers-beatbox-horns-z88_horn_chamber` | Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_horn_chamber) |  |

@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "110ms"
+  },
+  "layers": [
+   {
+    "beatbox": {
+     "grit": 0.35,
+     "mouth": 0.45,
+     "pressure": 0.88,
+     "prox": 0.72,
+     "tight": 0.65
+    },
+    "type": "beatbox"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns v4 (track z88_beatbox_kick): every extends and override resolved, so it stands by itself."
+}
