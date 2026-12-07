@@ -1,0 +1,30 @@
+{
+  "about": "William Basinski Disintegration Loops stereo tape micro-loop with wow & oxide decay (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.42,
+        "detune": -5
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2200Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "28ms 0 0.86 480ms"
+  },
+  "fx": [
+    "timewarp kind=melt window=0.68 speed=0.50 tone=0.64 feedback=0.45 spread=0.84 mix=0.88",
+    "console kind=pultec drive=0.42 low=0.50 high=0.44 crosstalk=0.30 mix=0.82"
+  ]
+}

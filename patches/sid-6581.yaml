@@ -1,0 +1,23 @@
+{
+  "about": "1982 MOS 6581 Commodore 64 SID warm nonlinear FET 12 dB/oct SVF lead (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sid",
+        "sid": {
+          "kind": "sid6581",
+          "cutoff": 0.72,
+          "pw": 0.45,
+          "ring": 0.25,
+          "res": 0.46,
+          "arp": 0.0,
+          "grit": 0.42
+        }
+      }
+    ],
+    "amp": "8ms 0 0.90 220ms"
+  },
+  "fx": [
+    "console kind=neve drive=0.45 low=0.48 high=0.46 crosstalk=0.22 mix=0.82"
+  ]
+}

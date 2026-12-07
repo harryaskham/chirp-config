@@ -1,0 +1,29 @@
+{
+  "about": "Cableguys HalfTime / Gross Beat 0.5x (-12 st) octave-down timewarp synth (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.75
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.5,
+        "detune": 7
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2600Hz",
+        "q": 0.85
+      }
+    ],
+    "amp": "14ms 0 0.88 320ms"
+  },
+  "fx": [
+    "timewarp kind=halftime window=0.55 speed=0.50 tone=0.78 feedback=0.18 spread=0.52 mix=0.88"
+  ]
+}

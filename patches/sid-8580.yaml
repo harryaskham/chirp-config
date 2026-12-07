@@ -1,0 +1,23 @@
+{
+  "about": "1986 MOS 8580 Commodore 64C SID PAL 50 Hz rapid min7 chord arpeggiator (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sid",
+        "sid": {
+          "kind": "sid8580",
+          "cutoff": 0.78,
+          "pw": 0.4,
+          "ring": 0.2,
+          "res": 0.36,
+          "arp": 0.85,
+          "grit": 0.25
+        }
+      }
+    ],
+    "amp": "6ms 0 0.88 180ms"
+  },
+  "fx": [
+    "console kind=ssl drive=0.42 low=0.40 high=0.55 crosstalk=0.20 mix=0.80"
+  ]
+}

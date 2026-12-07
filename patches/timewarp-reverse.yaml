@@ -1,0 +1,30 @@
+{
+  "about": "Chase Bliss Mood / Eventide -1.0x real-time reverse envelope-inverting pad (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.65
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.55,
+        "detune": -6
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3200Hz",
+        "q": 0.75
+      }
+    ],
+    "amp": "18ms 0 0.85 380ms"
+  },
+  "fx": [
+    "timewarp kind=reverse window=0.52 speed=0.50 tone=0.84 feedback=0.28 spread=0.74 mix=0.85",
+    "console kind=pultec drive=0.40 low=0.52 high=0.56 crosstalk=0.26 mix=0.80"
+  ]
+}

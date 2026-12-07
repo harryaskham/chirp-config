@@ -1,0 +1,23 @@
+{
+  "about": "1979 Atari 400/800 POKEY 17-bit LFSR poly-counter distorted square bass (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sid",
+        "sid": {
+          "kind": "pokey",
+          "cutoff": 0.68,
+          "pw": 0.5,
+          "ring": 0.55,
+          "res": 0.3,
+          "arp": 0.0,
+          "grit": 0.52
+        }
+      }
+    ],
+    "amp": "4ms 0 0.92 140ms"
+  },
+  "fx": [
+    "console kind=api drive=0.52 low=0.58 high=0.44 crosstalk=0.18 mix=0.82"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "about": "Real-time 2.0x (+12 st) octave-up varispeed double-time shimmer pad (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.75
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.45,
+        "detune": 5
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2800Hz",
+        "q": 0.8
+      }
+    ],
+    "amp": "12ms 0 0.86 280ms"
+  },
+  "fx": [
+    "timewarp kind=double window=0.36 speed=0.50 tone=0.86 feedback=0.22 spread=0.72 mix=0.78",
+    "console kind=emi drive=0.42 low=0.42 high=0.55 crosstalk=0.25 mix=0.80"
+  ]
+}

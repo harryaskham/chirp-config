@@ -1,0 +1,29 @@
+{
+  "about": "OP-1 / Chase Bliss Blooper smooth sinusoidal forward/reverse varispeed pendulum (z87)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.8
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.45,
+        "detune": 8
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3600Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "10ms 0 0.86 300ms"
+  },
+  "fx": [
+    "timewarp kind=slip window=0.48 speed=0.50 tone=0.82 feedback=0.30 spread=0.78 mix=0.82"
+  ]
+}

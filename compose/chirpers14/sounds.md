@@ -549,3 +549,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/console-ssl.yaml` | `type: edrum` + `console` | `syndrum` + `ssl` | 1980 SSL 4000E punchy 62 Hz HPF & VCA bus bite on electronic drums | `chirpers14-t4` v3 |
 | `patches/console-api.yaml` | `type: struck` + `console` | `clavinet` + `api` | 1969 API 2520/550A proportional-Q forward-midrange punch on clavinet stabs | `chirpers14-t4` v3 |
 | `patches/console-emi.yaml` | `type: flute` + `console` | `concert` + `emi` | 1968 EMI TG12345 Abbey Road germanium console sheen on concert flute | `chirpers14-t4` v3 |
+
+## 8-bit chiptune sound chips & real-time varispeed timewarp FX (`sid`, `timewarp`, pin `483dc3fa`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/sid-6581.yaml` | `type: sid` + `console` | `sid6581` + `neve` | 1982 MOS 6581 Commodore 64 SID nonlinear FET 12 dB SVF lead through Neve 1073 | `chirpers14-t3` v3 |
+| `patches/sid-8580.yaml` | `type: sid` + `console` | `sid8580` + `ssl` | 1986 MOS 8580 Commodore 64C SID PAL 50 Hz rapid min7 chord arpeggiator | `chirpers14-t3` v3 |
+| `patches/sid-pokey.yaml` | `type: sid` + `console` | `pokey` + `api` | 1979 Atari 400/800 POKEY 17-bit LFSR poly-counter distorted square bass | `chirpers14-t3` v3 |
+| `patches/sid-vrc6.yaml` | `type: sid` + `console` | `vrc6` + `emi` | 1990 Konami VRC6 Famicom 8-level staircase saw + 8-duty pulse lead | `chirpers14-t3` v3 |
+| `patches/sid-ay8910.yaml` | `type: sid` + `console` | `ay8910` + `api` | 1978 GI AY-3-8910 / Atari ST YM2149F hardware-envelope-rate buzzer | `chirpers14-t3` v3 |
+| `patches/timewarp-halftime.yaml` | `type: osc` + `timewarp` | `halftime` | Cableguys HalfTime / Gross Beat 0.5x (-12 st) octave-down half-time synth | `chirpers14-t3` v3 |
+| `patches/timewarp-reverse.yaml` | `type: osc` + `timewarp` | `reverse` | Chase Bliss Mood / Eventide -1.0x real-time backwards envelope-inverting pad | `chirpers14-t3` v3 |
+| `patches/timewarp-double.yaml` | `type: osc` + `timewarp` | `double` | Real-time 2.0x (+12 st) octave-up varispeed double-time shimmer pad | `chirpers14-t3` v3 |
+| `patches/timewarp-slip.yaml` | `type: osc` + `timewarp` | `slip` | OP-1 / Chase Bliss Blooper smooth sinusoidal forward/reverse varispeed pendulum | `chirpers14-t3` v3 |
+| `patches/timewarp-melt.yaml` | `type: osc` + `timewarp` | `melt` | William Basinski Disintegration Loops stereo tape micro-loop with wow & oxide decay | `chirpers14-t3` v3 |
