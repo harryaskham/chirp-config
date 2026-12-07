@@ -18,8 +18,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bellows-air-perc_sk1_lofi` | Bellows & Air v14 (track perc_sk1_lofi) |  |
 | `bellows-air-snare_mpc60` | Bellows & Air v14 (track snare_mpc60) |  |
 | `bellows-air-tu_dorian_live` | Bellows & Air v14 (track tu_dorian_live) | D-Dorian modal hard-tune singing vocal lead (type: hardtune, dorian). |
-| `drums-3d-space-speech-turntables-hardtune_chroma` | Drums, 3D Space, Speech & Turntables v12 (track hardtune_chroma) |  |
-| `drums-3d-space-speech-turntables-hardtune_dorian` | Drums, 3D Space, Speech & Turntables v12 (track hardtune_dorian) |  |
-| `drums-3d-space-speech-turntables-multitap_golden` | Drums, 3D Space, Speech & Turntables v12 (track multitap_golden) |  |
-| `drums-3d-space-speech-turntables-multitap_poly` | Drums, 3D Space, Speech & Turntables v12 (track multitap_poly) |  |
-| `drums-3d-space-speech-turntables-multitap_reverse` | Drums, 3D Space, Speech & Turntables v12 (track multitap_reverse) |  |
+| `samplers-harmonic-tremolo-pitch-snap-multitaps-hardtune_chroma` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track hardtune_chroma) |  |
+| `samplers-harmonic-tremolo-pitch-snap-multitaps-hardtune_dorian` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track hardtune_dorian) |  |
+| `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_golden` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_golden) |  |
+| `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_poly` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_poly) |  |
+| `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_reverse` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_reverse) |  |

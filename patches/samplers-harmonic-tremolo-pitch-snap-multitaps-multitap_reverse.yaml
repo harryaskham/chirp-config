@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "feedback": 0.36,
+   "kind": "reverse",
+   "mix": 0.62,
+   "spread": 0.9,
+   "tilt": -0.1,
+   "time_ms": 580,
+   "tone": 0.66,
+   "type": "multitap"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "struck": {
+     "detune": 0.14,
+     "hardness": 0.42,
+     "kind": "clavinet",
+     "strike_pos": 0.28
+    },
+    "type": "struck"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_reverse): every extends and override resolved, so it stands by itself."
+}

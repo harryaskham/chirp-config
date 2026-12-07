@@ -1,0 +1,45 @@
+{
+ "fx": [
+  {
+   "amount": 1,
+   "formant": -1.5,
+   "humanize": 0.05,
+   "mix": 0.92,
+   "root": 2.0,
+   "speed": 0.98,
+   "type": "hardtune"
+  },
+  {
+   "feedback": 0.46,
+   "kind": "decel",
+   "mix": 0.4,
+   "spread": 0.85,
+   "tilt": -0.15,
+   "time_ms": 480,
+   "tone": 0.68,
+   "type": "multitap"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "150ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.72,
+     "drift": 0.22,
+     "drive": 0.4,
+     "kind": "ms20",
+     "mod_amt": 0.25,
+     "res": 0.42,
+     "spread": 0.4,
+     "sub": 0.25
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track hardtune_chroma): every extends and override resolved, so it stands by itself."
+}
