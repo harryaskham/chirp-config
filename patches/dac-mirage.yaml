@@ -1,0 +1,40 @@
+{
+  "about": "1984 Ensoniq Mirage gritty 8-bit CEM3328 analog-filtered vintage sampler pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.2,
+          "sub": 0.3,
+          "drive": 0.25,
+          "spread": 0.65,
+          "cutoff": 0.68,
+          "res": 0.3,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "60ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "dac",
+      "kind": "mirage",
+      "clock": 0.42,
+      "filter": 0.56,
+      "grit": 0.76,
+      "res": 0.48,
+      "stereo": 0.65,
+      "mix": 0.92
+    },
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.55,
+      "damp": 0.45,
+      "mix": 0.22
+    }
+  ]
+}

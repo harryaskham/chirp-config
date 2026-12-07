@@ -1,0 +1,39 @@
+{
+  "about": "1985 Casio SK-1 8-bit 9.38 kHz charming lo-fi aliased pocket-sampler toy lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "curio",
+        "curio": {
+          "kind": "toypiano",
+          "body": 0.45,
+          "decay": 0.48,
+          "spread": 0.55,
+          "motion": 0.25,
+          "bend": 0.1,
+          "grit": 0.22
+        }
+      }
+    ],
+    "amp": "4ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "dac",
+      "kind": "sk1",
+      "clock": 0.36,
+      "filter": 0.52,
+      "grit": 0.78,
+      "res": 0.32,
+      "stereo": 0.6,
+      "mix": 0.92
+    },
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.42,
+      "damp": 0.4,
+      "mix": 0.2
+    }
+  ]
+}

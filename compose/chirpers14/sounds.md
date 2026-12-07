@@ -439,3 +439,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/multitap-polyrhythm.yaml` | `type: osc` + `multitap` | `polyrhythm` | Interlocking 3:4:5:7 rational polyrhythmic 8-tap stereo synth matrix | `chirpers14-t1` v14 |
 | `patches/multitap-golden.yaml` | `type: epiano` + `multitap` | `golden` | Fibonacci golden-ratio non-coincident ambient 8-tap shimmer | `chirpers14-t1` v14 |
 | `patches/multitap-reverse.yaml` | `type: osc` + `multitap` | `reverse` | 8-tap staggered Hann-windowed reverse echo halo | `chirpers14-t1` v14 |
+
+## Vintage sampler DACs & tube/varistor harmonic tremolo (`dac`, `harmtrem`, pin `d88545a8`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/dac-sp1200.yaml` | `type: edrum` + `dac` | `simmons` + `sp1200` | 1987 E-mu SP-1200 12-bit 26 kHz SSM2044 lowpass crunch on Simmons electro drums | `chirpers14-t2` v13 |
+| `patches/dac-mpc60.yaml` | `type: edrum` + `dac` | `syndrum` + `mpc60` | 1988 Akai MPC60 Roger Linn punchy 12-bit 40 kHz boom-bap crunch on Syndrum | `chirpers14-t2` v13 |
+| `patches/dac-mirage.yaml` | `type: analog` + `dac` | `juno` + `mirage` | 1984 Ensoniq Mirage gritty 8-bit CEM3328 analog-filtered vintage sampler pad | `chirpers14-t2` v13 |
+| `patches/dac-s950.yaml` | `type: subharm` + `dac` | `subacid` + `s950` | 1988 Akai S950 12-bit variable-bandwidth jungle/house sampler sub-bass | `chirpers14-t2` v13 |
+| `patches/dac-sk1.yaml` | `type: curio` + `dac` | `toypiano` + `sk1` | 1985 Casio SK-1 8-bit 9.38 kHz aliased lo-fi pocket-sampler toy lead | `chirpers14-t2` v13 |
+| `patches/harmtrem-brownface.yaml` | `type: guitar` + `harmtrem` | `electric` + `brownface` | 1961 Fender 6G9 Brownface split-band 12AX7 harmonic tremolo on electric guitar | `chirpers14-t2` v13 |
+| `patches/harmtrem-magnatone.yaml` | `type: struck` + `harmtrem` | `clavinet` + `magnatone` | 1958 Magnatone 280 varistor true pitch-bending stereo vibrato on struck keys | `chirpers14-t2` v13 |
+| `patches/harmtrem-optotrem.yaml` | `type: analog` + `harmtrem` | `prophet5` + `optotrem` | 1964 Fender Blackface optical neon-CdS photocell asymmetric swampy tremolo | `chirpers14-t2` v13 |
+| `patches/harmtrem-suitcase.yaml` | `type: subharm` + `harmtrem` | `undertone` + `suitcase` | 1973 Rhodes Suitcase stereo L/R opposite-phase auto-panning harmonic pad | `chirpers14-t2` v13 |
+| `patches/harmtrem-biastrem.yaml` | `type: flute` + `harmtrem` | `concert` + `biastrem` | 1959 Vox AC15/Princeton EL84 cathode bias-wiggle harmonic sag tremolo | `chirpers14-t2` v13 |

@@ -1,0 +1,37 @@
+{
+  "about": "1958 Magnatone 280 varistor true pitch-bending stereo vibrato on Rhodes-like struck keys",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "courses": 1,
+          "detune": 0.08,
+          "strike_pos": 0.24,
+          "hardness": 0.35
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "harmtrem",
+      "kind": "magnatone",
+      "rate": 0.48,
+      "depth": 0.8,
+      "xover": 0.52,
+      "bias": 0.38,
+      "spread": 0.88,
+      "mix": 0.95
+    },
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.52,
+      "damp": 0.46,
+      "mix": 0.22
+    }
+  ]
+}

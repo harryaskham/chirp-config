@@ -1,0 +1,38 @@
+{
+  "about": "1987 E-mu SP-1200 12-bit 26 kHz SSM2044 lowpass crunch on Simmons & electro drums",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "simmons",
+          "decay": "0.38s",
+          "spread": 0.45,
+          "sweep": 0.52,
+          "snap": 0.72,
+          "tone": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 0 1 110ms"
+  },
+  "fx": [
+    {
+      "type": "dac",
+      "kind": "sp1200",
+      "clock": 0.48,
+      "filter": 0.62,
+      "grit": 0.72,
+      "res": 0.42,
+      "stereo": 0.45,
+      "mix": 0.92
+    },
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.35,
+      "damp": 0.48,
+      "mix": 0.16
+    }
+  ]
+}

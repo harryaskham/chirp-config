@@ -1,0 +1,38 @@
+{
+  "about": "1988 Akai MPC60 Roger Linn punchy 12-bit 40 kHz boom-bap sampler crunch on Syndrum",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.42s",
+          "spread": 0.35,
+          "sweep": 0.45,
+          "snap": 0.68,
+          "tone": 0.58
+        }
+      }
+    ],
+    "amp": "2ms 0 1 100ms"
+  },
+  "fx": [
+    {
+      "type": "dac",
+      "kind": "mpc60",
+      "clock": 0.68,
+      "filter": 0.74,
+      "grit": 0.58,
+      "res": 0.28,
+      "stereo": 0.35,
+      "mix": 0.9
+    },
+    {
+      "type": "reflect",
+      "kind": "stairwell",
+      "size": 0.38,
+      "damp": 0.5,
+      "mix": 0.14
+    }
+  ]
+}
