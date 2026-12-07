@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "feedback": 0.56,
+   "kind": "golden",
+   "mix": 0.65,
+   "spread": 0.9,
+   "tilt": -0.1,
+   "time_ms": 620,
+   "tone": 0.78,
+   "type": "multitap"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "curio": {
+     "bend": 0.05,
+     "body": 0.4,
+     "decay": 0.5,
+     "grit": 0.1,
+     "motion": 0.2,
+     "spread": 0.45
+    },
+    "type": "curio"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Drums, 3D Space, Speech & Turntables v12 (track multitap_golden): every extends and override resolved, so it stands by itself."
+}

@@ -5,24 +5,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-ed_lpgbongo_292` | Bellows & Air v13 (track ed_lpgbongo_292) |  |
-| `bellows-air-ed_metalperc_clang` | Bellows & Air v13 (track ed_metalperc_clang) |  |
-| `bellows-air-ed_simmons_sdsv` | Bellows & Air v13 (track ed_simmons_sdsv) |  |
-| `bellows-air-ed_synare_ufo` | Bellows & Air v13 (track ed_synare_ufo) |  |
-| `bellows-air-ed_syndrum_tom` | Bellows & Air v13 (track ed_syndrum_tom) |  |
-| `bellows-air-kick` | Bellows & Air v13 (track kick) |  |
-| `bellows-air-ph_klatt_overhead` | Bellows & Air v13 (track ph_klatt_overhead) | 1980 Dennis Klatt MIT cascade+parallel glottal/nasal singing formant synthesizer. |
-| `bellows-air-ph_robot_headphone` | Bellows & Air v13 (track ph_robot_headphone) | Poly-carrier harmonic chordal metallic speech and vocoder-voice synthesizer. |
-| `bellows-air-ph_talkbox_studio` | Bellows & Air v13 (track ph_talkbox_studio) | 1973 Heil tube-in-mouth overdriven funk talkbox vocal-tract lead. |
-| `bellows-air-ph_tms5220_glitch` | Bellows & Air v13 (track ph_tms5220_glitch) | 1978 Texas Instruments Speak & Spell TMS5220 chirp-excited LPC-10 speech synth. |
-| `bellows-air-ph_votrax_orbit3d` | Bellows & Air v13 (track ph_votrax_orbit3d) | 1980 Kraftwerk Votrax SC-01 cascade switched-capacitor phoneme voice. |
-| `bellows-air-sc_fresh_cuts` | Bellows & Air v13 (track sc_fresh_cuts) | 1983 Ahh/Fresh vocal battle-record vinyl groove with baby/chirp wrist scrubbing. |
-| `bellows-air-sc_rhodes_speaker` | Bellows & Air v13 (track sc_rhodes_speaker) | Dusty jazz-hop electric-piano minor-7th vinyl groove with warp and backspin sweep. |
-| `bellows-air-sc_siren_spinstop` | Bellows & Air v13 (track sc_siren_spinstop) | Cosmic dub/sci-fi harmonic sweep vinyl groove with SL-1200 motor-off spin-stop. |
-| `bellows-air-snare` | Bellows & Air v13 (track snare) |  |
-| `bellows-air-warm_bass` | Bellows & Air v13 (track warm_bass) |  |
-| `drums-3d-space-speech-turntables-phoneme-klatt` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-klatt) |  |
-| `drums-3d-space-speech-turntables-phoneme-talkbox` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-talkbox) |  |
-| `drums-3d-space-speech-turntables-phoneme-tms5220` | Drums, 3D Space, Speech & Turntables v12 (track phoneme-tms5220) |  |
-| `drums-3d-space-speech-turntables-scratch-fresh` | Drums, 3D Space, Speech & Turntables v12 (track scratch-fresh) |  |
-| `drums-3d-space-speech-turntables-scratch-rhodes` | Drums, 3D Space, Speech & Turntables v12 (track scratch-rhodes) |  |
+| `bellows-air-arp_s950_12bit` | Bellows & Air v14 (track arp_s950_12bit) |  |
+| `bellows-air-bass_sp1200` | Bellows & Air v14 (track bass_sp1200) |  |
+| `bellows-air-ht_biastrem_tweed` | Bellows & Air v14 (track ht_biastrem_tweed) |  |
+| `bellows-air-ht_brownface_gtr` | Bellows & Air v14 (track ht_brownface_gtr) |  |
+| `bellows-air-ht_magnatone_vib` | Bellows & Air v14 (track ht_magnatone_vib) |  |
+| `bellows-air-ht_optotrem_pad` | Bellows & Air v14 (track ht_optotrem_pad) |  |
+| `bellows-air-ht_suitcase_rhodes` | Bellows & Air v14 (track ht_suitcase_rhodes) |  |
+| `bellows-air-kick_sp1200` | Bellows & Air v14 (track kick_sp1200) |  |
+| `bellows-air-mt_polyrhythm` | Bellows & Air v14 (track mt_polyrhythm) | Interlocking 3:4:5:7 polyrhythmic 8-tap stereo synth matrix (type: multitap, polyrhythm). |
+| `bellows-air-pad_mirage_8bit` | Bellows & Air v14 (track pad_mirage_8bit) |  |
+| `bellows-air-perc_sk1_lofi` | Bellows & Air v14 (track perc_sk1_lofi) |  |
+| `bellows-air-snare_mpc60` | Bellows & Air v14 (track snare_mpc60) |  |
+| `bellows-air-tu_dorian_live` | Bellows & Air v14 (track tu_dorian_live) | D-Dorian modal hard-tune singing vocal lead (type: hardtune, dorian). |
+| `drums-3d-space-speech-turntables-hardtune_chroma` | Drums, 3D Space, Speech & Turntables v12 (track hardtune_chroma) |  |
+| `drums-3d-space-speech-turntables-hardtune_dorian` | Drums, 3D Space, Speech & Turntables v12 (track hardtune_dorian) |  |
+| `drums-3d-space-speech-turntables-multitap_golden` | Drums, 3D Space, Speech & Turntables v12 (track multitap_golden) |  |
+| `drums-3d-space-speech-turntables-multitap_poly` | Drums, 3D Space, Speech & Turntables v12 (track multitap_poly) |  |
+| `drums-3d-space-speech-turntables-multitap_reverse` | Drums, 3D Space, Speech & Turntables v12 (track multitap_reverse) |  |

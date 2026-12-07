@@ -1,0 +1,58 @@
+{
+ "fx": [
+  {
+   "amount": 0.96,
+   "formant": 1.2,
+   "humanize": 0.12,
+   "kind": "dorian",
+   "mix": 0.95,
+   "root": 2.0,
+   "speed": 0.94,
+   "type": "hardtune"
+  },
+  {
+   "damp": 0.44,
+   "mix": 0.24,
+   "size": 0.52,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "phoneme": {
+     "breath": 0.16,
+     "drive": 0.24,
+     "gender": 0.15,
+     "kind": "klatt",
+     "vibrato": 0.35,
+     "vowel": {
+      "mod": [
+       {
+        "amount": 0.35,
+        "src": "lfo.vw"
+       }
+      ],
+      "value": 0.5
+     }
+    },
+    "type": "phoneme"
+   }
+  ],
+  "lfo": {
+   "spd": {
+    "rate": 0.28,
+    "wave": "triangle"
+   },
+   "vw": {
+    "rate": 0.42,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Drums, 3D Space, Speech & Turntables v12 (track hardtune_dorian): every extends and override resolved, so it stands by itself."
+}

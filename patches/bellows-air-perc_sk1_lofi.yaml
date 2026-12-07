@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "clock": 0.52,
+   "filter": 0.7,
+   "grit": 0.58,
+   "kind": "sk1",
+   "mix": 0.9,
+   "res": 0.3,
+   "stereo": 0.65,
+   "type": "dac"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "120ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "bright": 0.75,
+    "decay": "0.5s",
+    "type": "pluck"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Bellows & Air v14 (track perc_sk1_lofi): every extends and override resolved, so it stands by itself."
+}

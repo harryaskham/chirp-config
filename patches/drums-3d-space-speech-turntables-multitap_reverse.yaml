@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "feedback": 0.54,
+   "kind": "reverse",
+   "mix": 0.72,
+   "spread": 0.9,
+   "tilt": 0.25,
+   "time_ms": 580,
+   "tone": 0.68,
+   "type": "multitap"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "struck": {
+     "detune": 0.14,
+     "hardness": 0.42,
+     "kind": "clavinet",
+     "strike_pos": 0.28
+    },
+    "type": "struck"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Drums, 3D Space, Speech & Turntables v12 (track multitap_reverse): every extends and override resolved, so it stands by itself."
+}

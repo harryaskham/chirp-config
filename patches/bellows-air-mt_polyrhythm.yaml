@@ -1,0 +1,45 @@
+{
+ "about": "Interlocking 3:4:5:7 polyrhythmic 8-tap stereo synth matrix (type: multitap, polyrhythm). BANKED by tools/patchbank.py (07 Dec 2026) from Bellows & Air v14 (track mt_polyrhythm): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`tms`): give the track that plays it `auto: {tms: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.54,
+   "kind": "polyrhythm",
+   "mix": 0.64,
+   "spread": 0.92,
+   "tilt": -0.1,
+   "time_ms": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.tms"
+     }
+    ],
+    "value": 300
+   },
+   "tone": 0.74,
+   "type": "multitap"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "180ms",
+   "s": 0.88
+  },
+  "filters": [
+   {
+    "cutoff": "2200Hz",
+    "q": 1.8
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.68,
+    "wave": "saw"
+   }
+  ]
+ }
+}
