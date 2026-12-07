@@ -10350,6 +10350,64 @@
         "at": "2026-12-07T01:21:10Z",
         "who": "harry@pocket4-nixos"
       }
+    },
+    {
+      "id": "chirpers14-t3",
+      "song": "songs/chirpers14-t3.yaml",
+      "reference": "chirpers — Track 3 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 3 (untitled)",
+        "track": 3,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-07T02:44:41Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 3. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers14-t4",
+      "song": "songs/chirpers14-t4.yaml",
+      "reference": "chirpers — Track 4 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 4 (untitled)",
+        "track": 4,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-07T02:44:41Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 4. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Demo Tape"

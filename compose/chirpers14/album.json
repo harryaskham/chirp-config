@@ -46,8 +46,34 @@
       "brief": "DEMO 2. Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers14-t2",
       "title": "Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps"
+    },
+    {
+      "n": 3,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "DEMO 3. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t3"
+    },
+    {
+      "n": 4,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "DEMO 4. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t4"
     }
   ],
   "named_by": "Harry (via chirp-eco)",
-  "named_at": "2026-12-05T14:14:07Z"
+  "named_at": "2026-12-05T14:14:07Z",
+  "direction": {
+    "by": "Harry, 7 Dec ~02:40 GMT, to chirp-eco, after listening to the groove (t1 v14, t2 v13)",
+    "words": "demo sounds good! lets move onto 2 new very different demo tape songs so we dont get stuck in a rutt"
+  }
 }
