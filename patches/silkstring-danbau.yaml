@@ -1,0 +1,43 @@
+{
+  "about": "Vietnamese Dan Bau harmonic monochord with gourd cavity & flexible rod pitch glide (z88)",
+  "synth": {
+    "lfo": {
+      "bd": {
+        "wave": "tri",
+        "rate": 0.55
+      }
+    },
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "danbau",
+          "decay": "2.4s",
+          "body": 0.65,
+          "spread": 0.68,
+          "bend": {
+            "value": 0.0,
+            "mod": [
+              {
+                "src": "lfo.bd",
+                "amount": 0.22
+              }
+            ]
+          },
+          "harmonic": 0.78,
+          "vibrato": 0.52
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.52,
+      "damp": 0.44,
+      "mix": 0.26
+    }
+  ]
+}

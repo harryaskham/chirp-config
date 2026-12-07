@@ -1,0 +1,33 @@
+{
+  "about": "1974 Mu-Tron Bi-Phase dual 6-stage optical phaser on OB-Xa analog pad (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.3,
+          "sub": 0.2,
+          "drive": 0.25,
+          "spread": 0.75,
+          "cutoff": 0.66,
+          "res": 0.26,
+          "mod_amt": 0.16
+        }
+      }
+    ],
+    "amp": "45ms 0 1 380ms"
+  },
+  "fx": [
+    {
+      "type": "phasebank",
+      "kind": "biphase",
+      "rate": 0.32,
+      "depth": 0.85,
+      "color": 0.65,
+      "center": 0.52,
+      "spread": 0.9,
+      "mix": 0.78
+    }
+  ]
+}

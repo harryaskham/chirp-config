@@ -1,0 +1,28 @@
+{
+  "about": "Yunnan side-blown bamboo Bawu clarinet-warm free-reed solo flute (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mouthorgan",
+        "mouthorgan": {
+          "kind": "bawu",
+          "warmth": 0.64,
+          "spread": 0.45,
+          "breath": 0.72,
+          "cluster": 0.25,
+          "flutter": 0.28
+        }
+      }
+    ],
+    "amp": "24ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.48,
+      "damp": 0.48,
+      "mix": 0.26
+    }
+  ]
+}

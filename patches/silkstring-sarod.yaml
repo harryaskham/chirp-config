@@ -1,0 +1,29 @@
+{
+  "about": "North Indian fretless goat-skin Sarod with steel fingerboard meend & sympathetic taraf (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "sarod",
+          "decay": "2.2s",
+          "body": 0.64,
+          "spread": 0.74,
+          "bend": 0.0,
+          "harmonic": 0.58,
+          "vibrato": 0.4
+        }
+      }
+    ],
+    "amp": "5ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.44,
+      "damp": 0.42,
+      "mix": 0.24
+    }
+  ]
+}

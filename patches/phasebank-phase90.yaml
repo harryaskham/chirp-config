@@ -1,0 +1,33 @@
+{
+  "about": "1974 MXR Phase 90 Script-logo 4-stage warm JFET phaser on Juno chords (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.22,
+          "sub": 0.25,
+          "drive": 0.22,
+          "spread": 0.7,
+          "cutoff": 0.64,
+          "res": 0.24,
+          "mod_amt": 0.15
+        }
+      }
+    ],
+    "amp": "18ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "phasebank",
+      "kind": "phase90",
+      "rate": 0.4,
+      "depth": 0.78,
+      "color": 0.45,
+      "center": 0.5,
+      "spread": 0.72,
+      "mix": 0.68
+    }
+  ]
+}

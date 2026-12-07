@@ -1,0 +1,31 @@
+{
+  "about": "1975 Roland AP-7 Jet Phaser fuzz-plus-phase psychedelic bass lead (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "monosynth",
+        "monosynth": {
+          "kind": "minimoog",
+          "glide": 0.2,
+          "spread": 0.5,
+          "cutoff": 0.72,
+          "res": 0.36,
+          "sync": 0.45
+        }
+      }
+    ],
+    "amp": "5ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "phasebank",
+      "kind": "jetphase",
+      "rate": 0.36,
+      "depth": 0.84,
+      "color": 0.85,
+      "center": 0.44,
+      "spread": 0.78,
+      "mix": 0.76
+    }
+  ]
+}

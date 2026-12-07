@@ -1,0 +1,29 @@
+{
+  "about": "Chinese 7-string silk Guqin hollow scholar's zither with crystalline fanyin harmonics (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "guqin",
+          "decay": "2.8s",
+          "body": 0.62,
+          "spread": 0.7,
+          "bend": 0.0,
+          "harmonic": 0.72,
+          "vibrato": 0.42
+        }
+      }
+    ],
+    "amp": "8ms 0 1 360ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.54,
+      "damp": 0.46,
+      "mix": 0.28
+    }
+  ]
+}

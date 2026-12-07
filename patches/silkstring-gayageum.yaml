@@ -1,0 +1,29 @@
+{
+  "about": "Korean 12-string paulownia Gayageum with expressive left-hand nonghyeon vibrato (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "gayageum",
+          "decay": "2.0s",
+          "body": 0.58,
+          "spread": 0.72,
+          "bend": 0.0,
+          "harmonic": 0.45,
+          "vibrato": 0.78
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.42,
+      "damp": 0.44,
+      "mix": 0.22
+    }
+  ]
+}

@@ -550,6 +550,26 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/console-api.yaml` | `type: struck` + `console` | `clavinet` + `api` | 1969 API 2520/550A proportional-Q forward-midrange punch on clavinet stabs | `chirpers14-t4` v3 |
 | `patches/console-emi.yaml` | `type: flute` + `console` | `concert` + `emi` | 1968 EMI TG12345 Abbey Road germanium console sheen on concert flute | `chirpers14-t4` v3 |
 
+## East/Southeast Asian bamboo mouthorgans, classic analog phasers & silk-string lutes (`mouthorgan`, `phasebank`, `silkstring`, pin `da42ab9a`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/mouthorgan-sho.yaml` | `type: mouthorgan` | `sho` | Japanese Gagaku 17-pipe bamboo Sho celestial aitake cluster organ | `chirpers14-t4` v4 |
+| `patches/mouthorgan-lusheng.yaml` | `type: mouthorgan` | `lusheng` | Chinese Miao/Dong polyphonic bamboo Lusheng brassy reed-organ | `chirpers14-t4` v4 |
+| `patches/mouthorgan-khene.yaml` | `type: mouthorgan` | `khene` | Lao & Isan Mor Lam 16-pipe bamboo Khene rhythmic drone organ | `chirpers14-t4` v4 |
+| `patches/mouthorgan-bawu.yaml` | `type: mouthorgan` | `bawu` | Yunnan side-blown bamboo Bawu warm clarinet-like free-reed flute | `chirpers14-t4` v4 |
+| `patches/mouthorgan-hulusi.yaml` | `type: mouthorgan` | `hulusi` | Dai calabash-gourd Hulusi silk flute with coupled bamboo drones | `chirpers14-t4` v4 |
+| `patches/phasebank-biphase.yaml` | `type: analog` + `phasebank` | `obxa` + `biphase` | 1974 Mu-Tron Bi-Phase dual 6-stage optical phaser on OB-Xa pad | `chirpers14-t4` v4 |
+| `patches/phasebank-smallstone.yaml` | `type: struck` + `phasebank` | `clavinet` + `smallstone` | 1974 EHX Small Stone Color-switch OTA phaser on funk clavinet | `chirpers14-t4` v4 |
+| `patches/phasebank-phase90.yaml` | `type: analog` + `phasebank` | `juno` + `phase90` | 1974 MXR Phase 90 Script-logo 4-stage warm JFET phaser on Juno | `chirpers14-t4` v4 |
+| `patches/phasebank-compacta.yaml` | `type: analog` + `phasebank` | `prophet5` + `compacta` | 1976 Schulte Compact Phasing A 8-stage Krautrock phaser on Prophet-5 | `chirpers14-t4` v4 |
+| `patches/phasebank-jetphase.yaml` | `type: monosynth` + `phasebank` | `minimoog` + `jetphase` | 1975 Roland AP-7 Jet Phaser fuzz+phase on Minimoog bass lead | `chirpers14-t4` v4 |
+| `patches/silkstring-danbau.yaml` | `type: silkstring` | `danbau` | Vietnamese Dan Bau gourd monochord with continuous rod pitch glide | `chirpers14-t4` v4 |
+| `patches/silkstring-guqin.yaml` | `type: silkstring` | `guqin` | Chinese 7-string silk Guqin hollow scholar's zither with fanyin chime | `chirpers14-t4` v4 |
+| `patches/silkstring-gayageum.yaml` | `type: silkstring` | `gayageum` | Korean 12-string paulownia Gayageum with wide nonghyeon vibrato | `chirpers14-t4` v4 |
+| `patches/silkstring-sarod.yaml` | `type: silkstring` | `sarod` | North Indian fretless goat-skin Sarod with sympathetic taraf shimmer | `chirpers14-t4` v4 |
+| `patches/silkstring-qanun.yaml` | `type: silkstring` | `qanun` | Arabic & Turkish triple-course Qanun lap zither with fish-skin bridge | `chirpers14-t4` v4 |
+
 ## 8-bit chiptune sound chips & real-time varispeed timewarp FX (`sid`, `timewarp`, pin `483dc3fa`)
 
 | patch | engine | kind | character | first heard in |

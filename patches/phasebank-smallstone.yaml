@@ -1,0 +1,32 @@
+{
+  "about": "1974 Electro-Harmonix Small Stone Color-switch OTA phaser on Clavinet/EP (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.26,
+          "hardness": 0.7,
+          "pickup": 0.62,
+          "damper": 0.78,
+          "mech": 0.24,
+          "decay": 0.85
+        }
+      }
+    ],
+    "amp": "4ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "phasebank",
+      "kind": "smallstone",
+      "rate": 0.28,
+      "depth": 0.88,
+      "color": 0.82,
+      "center": 0.48,
+      "spread": 0.76,
+      "mix": 0.74
+    }
+  ]
+}

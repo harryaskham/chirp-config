@@ -1,0 +1,29 @@
+{
+  "about": "Arabic & Turkish triple-course shimmering Qanun lap zither with fish-skin bridge (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "qanun",
+          "decay": "1.9s",
+          "body": 0.55,
+          "spread": 0.8,
+          "bend": 0.0,
+          "harmonic": 0.52,
+          "vibrato": 0.3
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.46,
+      "damp": 0.42,
+      "mix": 0.24
+    }
+  ]
+}

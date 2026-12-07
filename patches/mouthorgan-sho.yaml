@@ -1,0 +1,42 @@
+{
+  "about": "Japanese Gagaku 17-pipe bamboo Sho celestial aitake cluster organ (z88)",
+  "synth": {
+    "lfo": {
+      "br": {
+        "wave": "tri",
+        "rate": 0.16
+      }
+    },
+    "layers": [
+      {
+        "type": "mouthorgan",
+        "mouthorgan": {
+          "kind": "sho",
+          "warmth": 0.5,
+          "spread": 0.85,
+          "breath": {
+            "value": 0.7,
+            "mod": [
+              {
+                "src": "lfo.br",
+                "amount": 0.18
+              }
+            ]
+          },
+          "cluster": 0.78,
+          "flutter": 0.12
+        }
+      }
+    ],
+    "amp": "180ms 0 1 650ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.55,
+      "damp": 0.42,
+      "mix": 0.28
+    }
+  ]
+}

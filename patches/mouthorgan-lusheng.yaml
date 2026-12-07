@@ -1,0 +1,28 @@
+{
+  "about": "Chinese Miao/Dong bamboo Lusheng polyphonic harmonic brassy reed-organ (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mouthorgan",
+        "mouthorgan": {
+          "kind": "lusheng",
+          "warmth": 0.48,
+          "spread": 0.72,
+          "breath": 0.76,
+          "cluster": 0.65,
+          "flutter": 0.22
+        }
+      }
+    ],
+    "amp": "28ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.4,
+      "damp": 0.45,
+      "mix": 0.22
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "about": "Lao & Isan Mor Lam 16-pipe double-row bamboo Khene rhythmic drone organ (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mouthorgan",
+        "mouthorgan": {
+          "kind": "khene",
+          "warmth": 0.52,
+          "spread": 0.78,
+          "breath": 0.78,
+          "cluster": 0.72,
+          "flutter": 0.3
+        }
+      }
+    ],
+    "amp": "16ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.38,
+      "damp": 0.44,
+      "mix": 0.2
+    }
+  ]
+}
