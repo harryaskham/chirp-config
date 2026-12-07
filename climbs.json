@@ -10354,7 +10354,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener",
+      "reference": "chirpers — Commodore 64 SID Arps, Minimoog/Taurus Monosynths, Half-Time Timewarp & Neve/Pultec Console",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10374,7 +10374,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener",
+        "title": "Commodore 64 SID Arps, Minimoog/Taurus Monosynths, Half-Time Timewarp & Neve/Pultec Console",
         "track": 3,
         "year": 2026
       },
