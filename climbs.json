@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — Bellows & Air",
+      "reference": "chirpers — Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10297,7 +10297,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Bellows & Air",
+        "title": "Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers",
         "track": 1,
         "year": 2026
       },
