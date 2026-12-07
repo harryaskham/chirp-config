@@ -1,0 +1,15 @@
+{
+  "about": "Hammered keys re-amped through 9-foot Steinway D Sitka-spruce soundboard & harp.",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "level": 0.85
+      }
+    ],
+    "amp": "4ms 0 0.86 680ms"
+  },
+  "fx": [
+    "soundboard kind=grand size=0.48 damp=0.38 air=0.64 wood=0.62 spread=0.80 mix=0.86"
+  ]
+}

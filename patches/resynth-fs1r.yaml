@@ -1,0 +1,23 @@
+{
+  "about": "1998 Yamaha FS1R Formant-Shaping FM voiced+unvoiced vowel choir pad.",
+  "synth": {
+    "layers": [
+      {
+        "type": "resynth",
+        "resynth": {
+          "kind": "fs1r",
+          "morph": 0.55,
+          "formant": 0.6,
+          "stretch": 0.12,
+          "harmonics": 0.72,
+          "unvoiced": 0.34,
+          "spread": 0.84
+        }
+      }
+    ],
+    "amp": "120ms 0 0.88 850ms"
+  },
+  "fx": [
+    "plate kind=lex224 decay=0.68 damp=0.42 mix=0.30"
+  ]
+}

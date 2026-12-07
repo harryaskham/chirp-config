@@ -1,0 +1,17 @@
+{
+  "about": "Plucked string re-amped through 1937 Martin D-28 Sitka spruce dreadnought guitar box.",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": 0.996,
+        "damp": 0.28,
+        "level": 0.85
+      }
+    ],
+    "amp": "2ms 0 0.90 480ms"
+  },
+  "fx": [
+    "soundboard kind=dreadnought size=0.50 damp=0.42 air=0.58 wood=0.58 spread=0.72 mix=0.85"
+  ]
+}

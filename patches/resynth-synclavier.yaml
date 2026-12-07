@@ -1,0 +1,23 @@
+{
+  "about": "1980 NED Synclavier II timbre-frame crossfade with digital FM metallic sheen.",
+  "synth": {
+    "layers": [
+      {
+        "type": "resynth",
+        "resynth": {
+          "kind": "synclavier",
+          "morph": 0.62,
+          "formant": 0.58,
+          "stretch": 0.32,
+          "harmonics": 0.85,
+          "unvoiced": 0.12,
+          "spread": 0.8
+        }
+      }
+    ],
+    "amp": "18ms 0 0.82 640ms"
+  },
+  "fx": [
+    "plate kind=emt140 decay=0.58 damp=0.38 mix=0.25"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Bowed voice re-amped through 1715 Cremona Stradivarius spruce/maple violin corpus.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3400Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "55ms 0 0.85 420ms"
+  },
+  "fx": [
+    "soundboard kind=violin size=0.50 damp=0.40 air=0.62 wood=0.68 spread=0.75 mix=0.88"
+  ]
+}

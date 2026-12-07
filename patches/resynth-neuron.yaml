@@ -1,0 +1,23 @@
+{
+  "about": "2002 Hartmann Neuron spectral-scape warped resonator (wood -> glass morph).",
+  "synth": {
+    "layers": [
+      {
+        "type": "resynth",
+        "resynth": {
+          "kind": "neuron",
+          "morph": 0.5,
+          "formant": 0.48,
+          "stretch": 0.38,
+          "harmonics": 0.76,
+          "unvoiced": 0.28,
+          "spread": 0.86
+        }
+      }
+    ],
+    "amp": "110ms 0 0.85 900ms"
+  },
+  "fx": [
+    "plate kind=lex224 decay=0.72 damp=0.48 mix=0.28"
+  ]
+}

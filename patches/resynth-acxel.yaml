@@ -1,0 +1,23 @@
+{
+  "about": "1986 Technos Acxel graph-additive resynthesizer with progressive harmonic bloom.",
+  "synth": {
+    "layers": [
+      {
+        "type": "resynth",
+        "resynth": {
+          "kind": "acxel",
+          "morph": 0.4,
+          "formant": 0.55,
+          "stretch": 0.22,
+          "harmonics": 0.82,
+          "unvoiced": 0.14,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "35ms 0 0.84 520ms"
+  },
+  "fx": [
+    "chorus rate=0.35Hz depth=0.35 mix=0.22"
+  ]
+}

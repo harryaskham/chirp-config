@@ -1,0 +1,23 @@
+{
+  "about": "1996 Kawai K5000S additive synthesizer with 3-peak formant-filter morphing.",
+  "synth": {
+    "layers": [
+      {
+        "type": "resynth",
+        "resynth": {
+          "kind": "k5000",
+          "morph": 0.45,
+          "formant": 0.52,
+          "stretch": 0.16,
+          "harmonics": 0.78,
+          "unvoiced": 0.18,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "90ms 0 0.86 780ms"
+  },
+  "fx": [
+    "plate kind=emt140 decay=0.62 damp=0.45 mix=0.26"
+  ]
+}

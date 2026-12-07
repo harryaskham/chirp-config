@@ -1,0 +1,17 @@
+{
+  "about": "Plucked kora/gourd voice re-amped through hollowed West-African calabash Helmholtz chamber.",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": 0.994,
+        "damp": 0.34,
+        "level": 0.86
+      }
+    ],
+    "amp": "2ms 0 0.88 460ms"
+  },
+  "fx": [
+    "soundboard kind=calabash size=0.52 damp=0.44 air=0.68 wood=0.40 spread=0.74 mix=0.90"
+  ]
+}

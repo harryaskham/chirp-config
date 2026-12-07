@@ -293,3 +293,12 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `noinput` (`mixer`, `guitarfb`, `tapefeed`, `matrix`, `springfb`, live `eq` automation);
   - `midsider` (`elliptical`, `mswidth`, `sidesat`, `decorr`, `focus`);
   - `dyneq` (`bss901`, `deess`, `soothe`, `pultecdyn`, `tiltdyn`).
+
+### t3 v8 (2026-12-07, live z92 pin `9a8e2c0d` — `resynth`, `soundboard`, `rompler`, `pioneer`, `monitor`)
+- **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 ROMpler/Club-PA DnB with 12-bar Auratone/Boombox/Carstereo halftime bridge `60..220b` -> 120 bpm 7/8 A Lydian Clavioline/Ondioline/Calabash/FS1R/Neuron showcase `220..332b` -> hushed Photo-ANS & M1 Universe valley `332..362b` -> 160 bpm full return `362..410b` -> transfigured 5/4 Novachord/Grand/FS1R coda `410..440b`; 440 beats, 224.0 s, 24 tracks).
+- **Showcases all five newly live z92 engines (all 25 modes):**
+  - `resynth` (`k5000`, `fs1r`, `acxel`, `synclavier`, `neuron` via `resynth-*` patches, live `morph` & `formant` automation);
+  - `soundboard` (`violin`, `dreadnought`, `grand`, `cello`, `calabash` via `soundboard-*` patches);
+  - `rompler` (`m1organ`, `m1piano`, `orchhit`, `universe`, `slaprom`);
+  - `pioneer` (`novachord`, `clavioline`, `ondioline`, `telharmonium`, `photoans`, live `resonator` automation);
+  - `monitor` (`ns10`, `auratone`, `boombox`, `carstereo`, `clubpa`, live `mix` automation in the halftime bridge).

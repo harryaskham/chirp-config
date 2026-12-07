@@ -1,0 +1,23 @@
+{
+  "about": "Warm low bowed voice re-amped through resonant luthier cello maple/spruce chest body.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.78
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2200Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "65ms 0 0.88 520ms"
+  },
+  "fx": [
+    "soundboard kind=cello size=0.48 damp=0.42 air=0.60 wood=0.44 spread=0.70 mix=0.88"
+  ]
+}

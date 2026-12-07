@@ -677,3 +677,9 @@ Additive library patches built on newly landed engine features (verified with `t
   - `scrap-oilbarrel`, `scrap-anvil`, `scrap-springcoil`, `scrap-rail`, `scrap-shard`;
   - `weather-rain`, `weather-wind`, `weather-storm`, `weather-surf`, `weather-glacier`.
 - Paired with inline `wavechip` (x5), `noinput` (x5), `midsider` (x5), and `dyneq` (x5).
+
+### t3 v8 (z92 pin `9a8e2c0d`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces:
+  - `resynth-k5000`, `resynth-fs1r`, `resynth-acxel`, `resynth-synclavier`, `resynth-neuron`;
+  - `soundboard-violin`, `soundboard-dreadnought`, `soundboard-grand`, `soundboard-cello`, `soundboard-calabash`.
+- Paired with inline `rompler` (x5), `pioneer` (x5), and `monitor` (x5).
