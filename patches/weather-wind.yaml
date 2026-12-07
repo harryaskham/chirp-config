@@ -1,0 +1,20 @@
+{
+  "about": "Aeolian canyon gusts & twin wandering vortex-shedding whistle formants (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "weather",
+        "weather": {
+          "kind": "wind",
+          "intensity": 0.66,
+          "surface": 0.52,
+          "gust": 0.56,
+          "pitch": 0.48,
+          "depth": 0.58,
+          "spread": 0.86
+        }
+      }
+    ],
+    "amp": "110ms 0 0.86 720ms"
+  }
+}

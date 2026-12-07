@@ -1,0 +1,20 @@
+{
+  "about": "55-gallon corrugated steel oil drum with pitch-drooping lid dent & shell modes (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "scrap",
+        "scrap": {
+          "kind": "oilbarrel",
+          "strike": 0.72,
+          "decay": 0.58,
+          "rattle": 0.34,
+          "size": 0.45,
+          "grit": 0.38,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "2ms 0 0.94 340ms"
+  }
+}

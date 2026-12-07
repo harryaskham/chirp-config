@@ -1,0 +1,22 @@
+{
+  "about": "1981 AMS RMX16 NonLin2 brick-wall dense reflection plateau on tuned metallic pluck (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.48,
+        "detune": 7
+      }
+    ],
+    "amp": "4ms 0 0.88 180ms"
+  },
+  "fx": [
+    "nonlin kind=nonlin time=0.38 tone=0.70 mod_depth=0.28 predelay=0.14 spread=0.82 mix=0.72"
+  ]
+}

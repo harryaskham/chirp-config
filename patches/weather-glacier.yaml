@@ -1,0 +1,20 @@
+{
+  "about": "Polar crevasse ice-shelf tension creaks & crystalline thermal micro-cracks (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "weather",
+        "weather": {
+          "kind": "glacier",
+          "intensity": 0.62,
+          "surface": 0.58,
+          "gust": 0.46,
+          "pitch": 0.52,
+          "depth": 0.66,
+          "spread": 0.86
+        }
+      }
+    ],
+    "amp": "120ms 0 0.86 780ms"
+  }
+}

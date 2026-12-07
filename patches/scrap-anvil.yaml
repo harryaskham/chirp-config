@@ -1,0 +1,20 @@
+{
+  "about": "Blacksmith forged-steel anvil & brake drum with high-Q inharmonic clang modes (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "scrap",
+        "scrap": {
+          "kind": "anvil",
+          "strike": 0.8,
+          "decay": 0.62,
+          "rattle": 0.24,
+          "size": 0.5,
+          "grit": 0.32,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "1ms 0 0.92 380ms"
+  }
+}

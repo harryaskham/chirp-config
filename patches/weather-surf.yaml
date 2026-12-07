@@ -1,0 +1,20 @@
+{
+  "about": "Coastal breaking ocean wave cycle with low undertow & receding shingle foam (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "weather",
+        "weather": {
+          "kind": "surf",
+          "intensity": 0.64,
+          "surface": 0.5,
+          "gust": 0.48,
+          "pitch": 0.34,
+          "depth": 0.62,
+          "spread": 0.88
+        }
+      }
+    ],
+    "amp": "120ms 0 0.86 760ms"
+  }
+}

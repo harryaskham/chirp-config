@@ -670,3 +670,10 @@ Additive library patches built on newly landed engine features (verified with `t
   - `stringmachine-solina`, `stringmachine-polymoog`, `stringmachine-vp330`, `stringmachine-rhapsody`, `stringmachine-logan`;
   - `zplane-neuro`, `zplane-vowel`, `zplane-phaser`, `zplane-metal`, `zplane-acid`.
 - Paired with inline `rings` (`modal`/`symp`/`inharm`/`fmvoice`/`bowed`) and `codec` (`adpcm`/`ulaw`/`cvsd`/`gsm`/`subband`).
+
+### t3 v7 (z91 pin `e298d581`)
+- Added 15 `libguard`-clean additive library patches in `chirper-zero` namespaces:
+  - `nonlin-rmx16`, `nonlin-reverse`, `nonlin-bloom`, `nonlin-gated`, `nonlin-blackhole`;
+  - `scrap-oilbarrel`, `scrap-anvil`, `scrap-springcoil`, `scrap-rail`, `scrap-shard`;
+  - `weather-rain`, `weather-wind`, `weather-storm`, `weather-surf`, `weather-glacier`.
+- Paired with inline `wavechip` (x5), `noinput` (x5), `midsider` (x5), and `dyneq` (x5).

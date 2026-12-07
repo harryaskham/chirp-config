@@ -1,0 +1,22 @@
+{
+  "about": "1986 MidiVerb II Gaussian slow-swell chorused shoegaze bloom synth cloud (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.68
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.64,
+        "detune": 11
+      }
+    ],
+    "amp": "28ms 0 0.88 460ms"
+  },
+  "fx": [
+    "nonlin kind=bloom time=0.72 tone=0.66 mod_depth=0.56 predelay=0.22 spread=0.88 mix=0.80"
+  ]
+}

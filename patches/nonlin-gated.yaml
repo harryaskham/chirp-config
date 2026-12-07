@@ -1,0 +1,7 @@
+{
+  "about": "1980s SSL listen-mic dynamic envelope-gated studio drum chamber (z91)",
+  "extends": "snare-ludwig",
+  "fx": [
+    "nonlin kind=gated time=0.34 tone=0.74 mod_depth=0.22 predelay=0.10 spread=0.80 mix=0.68"
+  ]
+}

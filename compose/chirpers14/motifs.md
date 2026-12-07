@@ -282,3 +282,14 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `zplane` (`neuro` talking Reese bassline, `vowel`, `phaser` 12-bar bridge, `metal`, `acid` 7/8 bass via `zplane-*` patches, live `morph` automation);
   - `rings` (`modal`, `symp`, `inharm`, `fmvoice`, `bowed`, live `structure` automation);
   - `codec` (`adpcm` kick, `ulaw` snare, `cvsd` hat, `gsm` metal call, `subband` Polymoog shimmer).
+
+### t3 v7 (2026-12-07, live z91 pin `e298d581` — `nonlin`, `scrap`, `weather`, `wavechip`, `noinput`, `midsider`, `dyneq`)
+- **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 scrapyard/wavechip DnB with 12-bar no-input/reverse/storm bridge `60..220b` -> 120 bpm 7/8 A Lydian mediant lift `220..332b` -> hushed Polar Glacier & Blackhole valley `332..362b` -> 160 bpm return `362..410b` -> transfigured 5/4 Surf/Bloom/SPC700 coda `410..440b`; 440 beats, 224.5 s, 27 tracks).
+- **Showcases all seven newly live z91 engines (all 35 modes):**
+  - `nonlin` (`nonlin`, `reverse`, `bloom`, `gated`, `blackhole` via `nonlin-*` patches);
+  - `scrap` (`oilbarrel`, `anvil`, `springcoil`, `rail`, `shard` via `scrap-*` patches);
+  - `weather` (`rain`, `wind`, `storm`, `surf`, `glacier` via `weather-*` patches, live `surface` automation);
+  - `wavechip` (`paula`, `spc700`, `huc6280`, `dmg01`, `dpcm`, live `morph` automation);
+  - `noinput` (`mixer`, `guitarfb`, `tapefeed`, `matrix`, `springfb`, live `eq` automation);
+  - `midsider` (`elliptical`, `mswidth`, `sidesat`, `decorr`, `focus`);
+  - `dyneq` (`bss901`, `deess`, `soothe`, `pultecdyn`, `tiltdyn`).

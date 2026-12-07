@@ -1,0 +1,20 @@
+{
+  "about": "Heavy Pyrex glass bottle, steel wrench & ceramic shard chime with micro-bounce clinks (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "scrap",
+        "scrap": {
+          "kind": "shard",
+          "strike": 0.74,
+          "decay": 0.66,
+          "rattle": 0.54,
+          "size": 0.56,
+          "grit": 0.28,
+          "spread": 0.84
+        }
+      }
+    ],
+    "amp": "1ms 0 0.90 420ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Stochastic Poisson droplet modal impacts + stereo pink rain sheet (tuned Aeolian canopy, z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "weather",
+        "weather": {
+          "kind": "rain",
+          "intensity": 0.62,
+          "surface": 0.48,
+          "gust": 0.42,
+          "pitch": 0.38,
+          "depth": 0.55,
+          "spread": 0.88
+        }
+      }
+    ],
+    "amp": "90ms 0 0.86 680ms"
+  }
+}

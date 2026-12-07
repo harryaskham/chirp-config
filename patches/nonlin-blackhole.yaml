@@ -1,0 +1,22 @@
+{
+  "about": "1994 Eventide DSP4000 cross-coupled modulated gravity-warp diffusion void (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.56,
+        "ratio": 2.0
+      }
+    ],
+    "amp": "38ms 0 0.86 580ms"
+  },
+  "fx": [
+    "nonlin kind=blackhole time=0.84 tone=0.62 mod_depth=0.66 predelay=0.24 spread=0.92 mix=0.86"
+  ]
+}

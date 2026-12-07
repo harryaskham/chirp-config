@@ -1,0 +1,20 @@
+{
+  "about": "Struck steel railroad track & scaffolding pipe with stochastic iron chain-link rattle (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "scrap",
+        "scrap": {
+          "kind": "rail",
+          "strike": 0.76,
+          "decay": 0.64,
+          "rattle": 0.48,
+          "size": 0.48,
+          "grit": 0.36,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "1ms 0 0.92 420ms"
+  }
+}

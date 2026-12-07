@@ -1,0 +1,22 @@
+{
+  "about": "1986 Alesis MidiVerb II / SPX90 backwards exponential rising reverse reverb swell (z91)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.7
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.36,
+        "detune": -6
+      }
+    ],
+    "amp": "6ms 0 0.86 240ms"
+  },
+  "fx": [
+    "nonlin kind=reverse time=0.58 tone=0.68 mod_depth=0.34 predelay=0.18 spread=0.84 mix=0.78"
+  ]
+}

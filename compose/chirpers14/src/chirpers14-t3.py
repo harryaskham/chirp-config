@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t3 v6 'Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs' (z90 pin d2d16587).
+"""Generate chirpers14-t3 v7 'Scrapyard Foundry, Elemental Weather, NonLin Reverbs, 16-Bit Wavechips, No-Input Feedback & Mastering M/S / DynEQ' (z91 pin e298d581).
 
 Keeps chirpers14-t3's F# Lydian Canopy sonic world and 2:4:3 metric modulation (80 bpm 5/4 ->
-160 bpm 4/4 liquid neuro DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian mediant lift ->
-hushed high-register valley -> 160 bpm return -> transfigured 5/4 coda; 440 beats, ~224 s) while
-spotlighting ALL FOUR newly live z90 engines (stringmachine x5, zplane x5, rings x5, codec x5 —
-all 20 modes!) with 10 libguard-clean additive library patches (stringmachine-*, zplane-*):
-
-  S1 (0..60b,    80 bpm 5/4,  12 bars): 5/4 Solina, Polymoog Vox Humana, Modal Rings & Vowel Z-Plane Canopy
-  S2 (60..220b, 160 bpm 4/4,  40 bars): 160 BPM Neuro-Liquid DnB — E-mu Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, Phaser/Logan Bridge, Metal Z-Plane & ADPCM/uLaw/CVSD/GSM Codecs
-  S3 (220..332b,120 bpm 7/8,  32 bars): 7/8 A Lydian Mediant Lift — Acid Z-Plane, Inharm & FM-Voice Rings, Polymoog & Subband Codec
-  S4 (332..362b, 80 bpm 5/4,   6 bars): Hushed High-Register VP-330 Choir, Bowed Rings & Modal Valley
-  S5 (362..410b,160 bpm 4/4,  12 bars): Faithful 160 BPM Neuro-Liquid DnB Return
-  S6 (410..440b, 80 bpm 5/4,   6 bars): Transfigured 5/4 Solina, VP-330 Choir & Logan Cello Canopy Coda
+160 bpm 4/4 industrial/wavechip DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian mediant
+lift -> hushed polar glacier & blackhole valley -> 160 bpm return -> transfigured 5/4 coda;
+440 beats, ~224 s) while spotlighting ALL SEVEN newly live z91 engines (nonlin x5, scrap x5,
+weather x5, noinput x5, midsider x5, wavechip x5, dyneq x5 — all 35 modes!) with 15 libguard-clean
+additive patches strictly in chirper-zero namespaces (nonlin-*, scrap-*, weather-*).
 """
 
 from __future__ import annotations
@@ -79,7 +73,7 @@ def pts_list(pts: list[tuple[float, float]]) -> list[list[object]]:
     return [[f"{b:g}b", round(float(v), 3)] for b, v in pts]
 
 
-# F# Lydian 'Canopy' signature motifs (F# G# A# C C# D# F)
+# F# Lydian 'Canopy' signature motifs
 CANOPY_54: list[tuple[str, float, float]] = [
     ("F#4", 1.5, 0.84), ("A#4", 1.0, 0.86), ("C#5", 1.5, 0.90), ("C5", 1.0, 0.82),
     ("G#4", 1.5, 0.80), ("A#4", 1.0, 0.84), ("F#4", 2.5, 0.78),
@@ -88,7 +82,6 @@ CANOPY_DNB: list[tuple[str, float, float]] = [
     ("F#4", 1.5, 0.88), ("C#5", 1.5, 0.92), ("C5", 1.0, 0.84),
     ("A#4", 1.5, 0.86), ("G#4", 1.0, 0.82), ("F#4", 1.5, 0.84),
 ]
-# A Lydian mediant lift for 7/8 S3 (+3 st)
 CANOPY_78: list[tuple[str, float, float]] = [
     ("A4", 1.0, 0.88), ("C#5", 0.5, 0.80), ("D#5", 0.5, 0.86), ("E5", 1.5, 0.92),
     ("F#5", 1.0, 0.88), ("E5", 0.5, 0.82), ("C#5", 0.5, 0.80), ("B4", 1.5, 0.84),
@@ -105,67 +98,24 @@ A_LYDIAN_CHORDS = [
 A_LYDIAN_BASS = ["A1", "B1", "F#1", "E1"]
 
 
-def write_s1_canopy(
-    start: int,
-    bars_54: int,
-    t_polymoog: Lane,
-    t_solina: Lane,
-    t_modal: Lane,
-    t_vowel: Lane,
-    t_logan: Lane,
-) -> None:
-    """Evolving 5/4 Solina, Polymoog Vox Humana, Modal Rings & Vowel Z-Plane Canopy (S1)."""
-    for bar in range(bars_54):
-        b0 = start + bar * 5
-        ch = LYDIAN_CHORDS[bar % len(LYDIAN_CHORDS)]
-
-        if bar % 2 == 0:
-            t_solina.seek(b0)
-            t_solina.add(ch, 9.5, 0.62)
-        if bar % 3 == 0:
-            t_logan.seek(b0)
-            t_logan.add("F#2" if bar % 6 == 0 else "C#2", 13.5, 0.68)
-        if bar % 4 == 2:
-            t_vowel.seek(b0)
-            t_vowel.add(ch, 9.0, 0.56)
-
-        if bars_54 >= 10 and bar >= 6:
-            t_modal.seek(b0)
-            t_modal.seq([
-                ("C#5" if bar % 2 == 0 else "D#5", 2.0, 0.68),
-                ("F5", 1.5, 0.64),
-                ("C#5", 1.5, 0.60),
-            ])
-        else:
-            t_modal.seek(b0)
-            t_modal.seq([
-                ("F#4" if bar % 2 == 0 else "G#4", 2.5, 0.66),
-                ("C#5" if bar % 2 == 0 else "C5", 2.5, 0.68),
-            ])
-
-    t_polymoog.seek(start + 5)
-    t_polymoog.seq(CANOPY_54)
-    if bars_54 >= 10:
-        t_polymoog.seek(start + 35)
-        t_polymoog.seq([
-            ("C#5", 1.5, 0.84), ("F5", 1.0, 0.86), ("D#5", 1.5, 0.88), ("C#5", 1.0, 0.82),
-            ("A#4", 1.5, 0.80), ("C5", 1.0, 0.84), ("F#4", 2.5, 0.78),
-        ])
-
-
 def write_s2_dnb(
     start: int,
     bars_44: int,
     t_kick: Lane,
-    t_snare: Lane,
+    t_gated: Lane,
     t_hat: Lane,
-    t_neuro: Lane,
-    t_phaser: Lane,
-    t_rhapsody: Lane,
-    t_symp: Lane,
-    t_metal: Lane,
+    t_barrel: Lane,
+    t_anvil: Lane,
+    t_rail: Lane,
+    t_dpcm: Lane,
+    t_paula: Lane,
+    t_huc: Lane,
+    t_rmx: Lane,
+    t_rev: Lane,
+    t_guitarfb: Lane,
+    t_storm: Lane,
 ) -> None:
-    """160 BPM Neuro-Liquid DnB — Talking Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, Phaser Bridge, Metal Z-Plane & Codecs (S2 & S5)."""
+    """160 BPM Industrial Foundry & 16-Bit Wavechip DnB with 12-bar No-Input/Reverse/Storm Bridge (S2 & S5)."""
     for bar in range(bars_44):
         b0 = start + bar * 4
         r = LYDIAN_BASS[(bar // 2) % len(LYDIAN_BASS)]
@@ -178,111 +128,149 @@ def write_s2_dnb(
             r = ["D#1", "C#1", "B0", "F#1"][(bar // 2) % 4]
             ch = ["D#3,F#3,A#3,C#4", "C#3,F3,G#3,C4", "B2,D#3,F#3,A#3", "F#3,A#3,C#4,F4"][(bar // 2) % 4]
 
-        # Tight codec-treated DnB break (ADPCM kick / uLaw snare / CVSD hat!)
         t_kick.seek(b0)
         if in_bridge:
-            t_kick.seq([("F#1", 0.5, 0.92), ("R", 3.5, None)])
+            t_kick.seq([("F#1", 0.5, 0.90), ("R", 3.5, None)])
         elif is_fill:
             t_kick.seq([("F#1", 0.5, 0.96), ("R", 0.5, None), ("F#1", 0.5, 0.92), ("R", 0.5, None), ("F#1", 0.5, 0.94), ("R", 1.5, None)])
         else:
             t_kick.seq([("F#1", 0.5, 0.98), ("R", 2.0, None), ("F#1", 0.5, 0.90), ("R", 1.0, None)])
 
-        t_snare.seek(b0)
+        t_gated.seek(b0)
         if in_bridge:
-            t_snare.seq([("R", 2.0, None), ("C#3", 0.5, 0.88), ("R", 1.5, None)])
+            t_gated.seq([("R", 2.0, None), ("C#3", 0.5, 0.86), ("R", 1.5, None)])
         elif is_fill:
-            t_snare.seq([("R", 1.0, None), ("C#3", 0.5, 0.94), ("R", 1.0, None), ("C#3", 0.5, 0.92), ("C#3", 0.5, 0.88), ("C#3", 0.5, 0.95)])
+            t_gated.seq([("R", 1.0, None), ("C#3", 0.5, 0.94), ("R", 1.0, None), ("C#3", 0.5, 0.90), ("C#3", 0.5, 0.88), ("C#3", 0.5, 0.96)])
         else:
-            t_snare.seq([("R", 1.0, None), ("C#3", 0.5, 0.96), ("R", 1.5, None), ("C#3", 0.5, 0.92), ("R", 0.5, None)])
+            t_gated.seq([("R", 1.0, None), ("C#3", 0.5, 0.96), ("R", 1.5, None), ("C#3", 0.5, 0.90), ("R", 0.5, None)])
 
         t_hat.seek(b0)
         for s in range(8):
             if in_bridge:
                 if s in (0, 4):
-                    t_hat.add("A3", 0.5, 0.78)
+                    t_hat.add("A3", 0.5, 0.76)
                 else:
                     t_hat.rest(0.5)
             else:
                 t_hat.add("A3", 0.5, 0.86 if s in (0, 2, 4, 6) else 0.44)
 
-        # Talking 12-pole E-mu Morpheus Z-Plane Neuro Reese bassline!
-        t_neuro.seek(b0)
-        if in_bridge:
-            t_neuro.seq([(r, 3.5, 0.84), ("R", 0.5, None)])
-        else:
-            t_neuro.seq([(r, 1.5, 0.92), ("R", 0.5, None), (r, 1.0, 0.88), ("C#2" if bar % 2 == 1 else r, 1.0, 0.86)])
-
-        # 6-stage pole-zero Phaser Z-Plane chords anchoring the 12-bar halftime bridge!
-        if bar % 4 == 0:
-            t_phaser.seek(b0)
-            t_phaser.add(ch, 14.5, 0.82 if in_bridge else 0.50)
-
-        # Elka Rhapsody 610 bright Italian divide-down string stabs!
+        # Scrapyard foundry punctuation: oilbarrel bass-toms, anvil offbeats & rail chains!
         if not in_bridge and bar % 2 == 0:
-            t_rhapsody.seek(b0)
-            t_rhapsody.seq([("F#3" if bar % 4 == 0 else "D#3", 1.5, 0.76), ("R", 0.5, None), ("C#3", 1.5, 0.72), ("R", 0.5, None)])
+            t_barrel.seek(b0)
+            t_barrel.seq([("F#2", 0.5, 0.88), ("R", 2.0, None), ("C#2", 0.5, 0.82), ("R", 1.0, None)])
+        if not in_bridge and bar % 2 == 1:
+            t_anvil.seek(b0 + 1.5)
+            t_anvil.add("F#4", 0.5, 0.78)
+            t_rail.seek(b0 + 3.0)
+            t_rail.add("C#4", 0.5, 0.76)
 
-        # Mutable Rings 4-string sympathetic waveguide liquid cascades!
-        t_symp.seek(b0)
+        # 1-bit NES DPCM + 4-bit triangle sub DnB bassline
+        t_dpcm.seek(b0)
         if in_bridge:
-            t_symp.seq([("F#4", 0.5, 0.72), ("R", 1.5, None), ("C#5", 0.5, 0.68), ("R", 1.5, None)])
+            t_dpcm.seq([(r, 3.5, 0.84), ("R", 0.5, None)])
         else:
-            t_symp.seq([
-                ("F#4", 0.5, 0.80), ("C#5", 0.5, 0.70), ("A#4", 0.5, 0.74), ("F#4", 0.5, 0.68),
-                ("C5", 0.5, 0.78), ("A#4", 0.5, 0.70), ("G#4", 0.5, 0.72), ("C#5", 0.5, 0.76),
-            ])
+            t_dpcm.seq([(r, 1.5, 0.94), ("R", 0.5, None), (r, 1.0, 0.88), ("C#2" if bar % 2 == 1 else r, 1.0, 0.86)])
 
-        # Liquid titanium Metal Z-Plane + subtle GSM codec call phrases!
-        if bar in (4, 20):
-            t_metal.seek(b0)
-            t_metal.seq(CANOPY_DNB)
-        elif bar % 8 == 3 and bar not in (3, 19):
-            t_metal.seek(b0 + 1.0)
-            t_metal.add(ch, 2.5, 0.70)
+        # Amiga Paula 50 Hz PAL tracker liquid chords + PC-Engine HuC6280 syncopated stabs
+        if bar % 4 == 0:
+            t_paula.seek(b0)
+            t_paula.add(ch, 14.5, 0.58 if not in_bridge else 0.72)
+        if not in_bridge and bar % 2 == 0:
+            t_huc.seek(b0)
+            t_huc.seq([("F#4" if bar % 4 == 0 else "D#4", 0.5, 0.74), ("R", 1.5, None), ("C#4", 0.5, 0.72), ("R", 1.5, None)])
+
+        # Bridge showcase: No-Input guitarfb singing overtone + NonLin Reverse swell + Storm thunder!
+        if in_bridge and bar in (16, 20, 24):
+            t_guitarfb.seek(b0)
+            t_guitarfb.add("C#4" if bar == 20 else "F#4", 12.0, 0.66)
+            t_rev.seek(b0)
+            t_rev.add(ch, 10.0, 0.68)
+            t_storm.seek(b0)
+            t_storm.add("F#2", 14.0, 0.60)
+
+        # NonLin RMX16 plateau call phrases
+        if bar in (4, 28):
+            t_rmx.seek(b0)
+            t_rmx.seq(CANOPY_DNB)
 
 
 def build_song() -> dict:
-    # 1. STRINGMACHINE (5 modes via stringmachine-* patches!)
-    t_solina = Lane()
-    t_polymoog = Lane()
-    t_vp330 = Lane()
-    t_rhapsody = Lane()
-    t_logan = Lane()
+    # 1. NONLIN (5 modes via nonlin-* patches!)
+    t_rmx = Lane()
+    t_rev = Lane()
+    t_bloom = Lane()
+    t_gated = Lane()
+    t_blackhole = Lane()
 
-    # 2. ZPLANE (5 modes via zplane-* patches!)
-    t_neuro = Lane()
-    t_vowel = Lane()
-    t_phaser = Lane()
-    t_metal = Lane()
-    t_acid = Lane()
+    # 2. SCRAP (5 modes via scrap-* patches!)
+    t_barrel = Lane()
+    t_anvil = Lane()
+    t_springcoil = Lane()
+    t_rail = Lane()
+    t_shard = Lane()
 
-    # 3. RINGS (5 modes inline: modal, symp, inharm, fmvoice, bowed!)
-    t_modal = Lane()
-    t_symp = Lane()
-    t_inharm = Lane()
-    t_fmvoice = Lane()
-    t_bowed = Lane()
+    # 3. WEATHER (5 modes via weather-* patches!)
+    t_rain = Lane()
+    t_wind = Lane()
+    t_storm = Lane()
+    t_surf = Lane()
+    t_glacier = Lane()
 
-    # 4. Codec-treated rhythm section (ADPCM kick, uLaw snare, CVSD hat; GSM on metal; Subband on polymoog!)
+    # 4. WAVECHIP (5 modes inline: paula, spc700, huc6280, dmg01, dpcm!)
+    t_paula = Lane()
+    t_spc = Lane()
+    t_huc = Lane()
+    t_dmg = Lane()
+    t_dpcm = Lane()
+
+    # 5. NOINPUT (5 modes inline: mixer, guitarfb, tapefeed, matrix, springfb!)
+    t_mixer = Lane()
+    t_guitarfb = Lane()
+    t_tapefeed = Lane()
+    t_matrix = Lane()
+    t_springfb = Lane()
+
+    # 6. Core DnB kick & hat (treated with midsider + dyneq!)
     t_kick = Lane()
-    t_snare = Lane()
     t_hat = Lane()
 
     # =========================================================================
-    # S1 (0..60b @ 80 bpm 5/4): Solina, Polymoog, Modal Rings, Logan & Vowel Z-Plane
+    # S1 (0..60b @ 80 bpm 5/4): Rain, Wind, Bloom, SNES SPC700 & Pyrex Shard Canopy
     # =========================================================================
-    write_s1_canopy(B_S1, 12, t_polymoog, t_solina, t_modal, t_vowel, t_logan)
+    t_rain.seek(B_S1)
+    t_rain.add("F#3", 58.0, 0.64)
+    t_wind.seek(B_S1 + 10)
+    t_wind.add("C#3", 46.0, 0.60)
+    for bar in range(12):
+        b0 = B_S1 + bar * 5
+        ch = LYDIAN_CHORDS[bar % len(LYDIAN_CHORDS)]
+        if bar % 2 == 0:
+            t_bloom.seek(b0)
+            t_bloom.add(ch, 9.5, 0.62)
+        t_shard.seek(b0)
+        t_shard.seq([
+            ("F#5" if bar % 2 == 0 else "C#5", 2.5, 0.66),
+            ("A#5" if bar % 3 == 0 else "D#5", 2.5, 0.62),
+        ])
+    t_spc.seek(B_S1 + 5)
+    t_spc.seq(CANOPY_54)
+    t_spc.seek(B_S1 + 35)
+    t_spc.seq([
+        ("C#5", 1.5, 0.84), ("F5", 1.0, 0.86), ("D#5", 1.5, 0.88), ("C#5", 1.0, 0.82),
+        ("A#4", 1.5, 0.80), ("C5", 1.0, 0.84), ("F#4", 2.5, 0.78),
+    ])
 
     # =========================================================================
-    # S2 (60..220b @ 160 bpm 4/4): 160 BPM Neuro-Liquid DnB — Z-Plane Neuro, Symp Rings, Rhapsody, Phaser Bridge & Metal
+    # S2 (60..220b @ 160 bpm 4/4): Scrapyard Foundry & Wavechip DnB + Bridge
     # =========================================================================
     write_s2_dnb(
         B_S2, 40,
-        t_kick, t_snare, t_hat, t_neuro, t_phaser, t_rhapsody, t_symp, t_metal,
+        t_kick, t_gated, t_hat, t_barrel, t_anvil, t_rail,
+        t_dpcm, t_paula, t_huc, t_rmx, t_rev, t_guitarfb, t_storm,
     )
 
     # =========================================================================
-    # S3 (220..332b @ 120 bpm 7/8, 32 bars of 3.5b): A Lydian Mediant Lift — Acid Z-Plane, Inharm & FM Rings
+    # S3 (220..332b @ 120 bpm 7/8, 32 bars): A Lydian DMG01, Springcoil & No-Input Feedback Matrix!
     # =========================================================================
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
@@ -291,81 +279,84 @@ def build_song() -> dict:
 
         t_kick.seek(b0)
         t_kick.seq([("A1", 0.5, 0.94), ("R", 1.5, None), ("A1", 0.5, 0.90), ("R", 1.0, None)])
-        t_snare.seek(b0)
-        t_snare.seq([("R", 1.0, None), ("E3", 0.5, 0.94), ("R", 1.0, None), ("E3", 0.5, 0.90), ("R", 0.5, None)])
+        t_gated.seek(b0)
+        t_gated.seq([("R", 1.0, None), ("E3", 0.5, 0.94), ("R", 1.0, None), ("E3", 0.5, 0.90), ("R", 0.5, None)])
         t_hat.seek(b0)
         for s in range(7):
             t_hat.add("A3", 0.5, 0.84 if s in (0, 2, 4) else 0.46)
 
-        t_acid.seek(b0)
-        t_acid.seq([(r, 1.0, 0.90), (r, 1.0, 0.86), (r, 1.5, 0.92)])
-
-        t_inharm.seek(b0)
-        t_inharm.seq([("A3", 1.0, 0.80), ("D#4", 1.0, 0.82), ("E4", 1.5, 0.78)])
+        t_dmg.seek(b0)
+        t_dmg.seq([(r, 1.0, 0.90), (r, 1.0, 0.86), (r, 1.5, 0.92)])
 
         if bar % 2 == 0:
-            t_polymoog.seek(b0)
-            t_polymoog.add(ch, 6.0, 0.62)
-        else:
-            t_rhapsody.seek(b0)
-            t_rhapsody.seq([("A3", 1.0, 0.76), ("E4", 1.0, 0.78), ("D#4", 0.5, 0.72), ("C#4", 1.0, 0.74)])
+            t_springcoil.seek(b0)
+            t_springcoil.seq([("A3", 1.0, 0.80), ("E4", 1.5, 0.78), ("R", 1.0, None)])
+
+        # Rotate the 4 remaining No-Input feedback architectures cleanly across S3!
+        if bar % 8 == 0:
+            t_mixer.seek(b0)
+            t_mixer.add(ch, 12.0, 0.62)
+        elif bar % 8 == 2:
+            t_tapefeed.seek(b0)
+            t_tapefeed.add("A3", 12.0, 0.60)
+        elif bar % 8 == 4:
+            t_matrix.seek(b0)
+            t_matrix.add("E3", 12.0, 0.58)
+        elif bar % 8 == 6:
+            t_springfb.seek(b0)
+            t_springfb.add("C#4", 12.0, 0.60)
 
     for phrase_off in (7.0, 35.0, 63.0, 91.0):
-        t_fmvoice.seek(B_S3 + phrase_off)
-        t_fmvoice.seq(CANOPY_78)
+        t_rmx.seek(B_S3 + phrase_off)
+        t_rmx.seq(CANOPY_78)
 
     # =========================================================================
-    # S4 (332..362b @ 80 bpm 5/4, 6 bars): Hushed VP-330 Human Choir & Bowed Rings Valley
+    # S4 (332..362b @ 80 bpm 5/4, 6 bars): Hushed Polar Glacier, Blackhole & Distant Surf Valley
     # =========================================================================
-    t_vp330.seek(B_S4)
-    t_vp330.add("D#4,F#4,A#4,C#5,F5", 28.0, 0.72)
-    t_bowed.seek(B_S4 + 5)
-    t_bowed.seq([("A#4", 5.0, 0.56), ("C#5", 5.0, 0.58), ("F#5", 5.0, 0.54), ("D#5", 5.0, 0.50)])
+    t_glacier.seek(B_S4)
+    t_glacier.add("D#3", 28.0, 0.68)
+    t_blackhole.seek(B_S4 + 5)
+    t_blackhole.add("D#4,F#4,A#4,C#5", 22.0, 0.62)
 
     # =========================================================================
-    # S5 (362..410b @ 160 bpm 4/4, 12 bars): Faithful Neuro-Liquid DnB Return
+    # S5 (362..410b @ 160 bpm 4/4, 12 bars): Faithful Industrial & Wavechip DnB Return
     # =========================================================================
     write_s2_dnb(
         B_S5, 12,
-        t_kick, t_snare, t_hat, t_neuro, t_phaser, t_rhapsody, t_symp, t_metal,
+        t_kick, t_gated, t_hat, t_barrel, t_anvil, t_rail,
+        t_dpcm, t_paula, t_huc, t_rmx, t_rev, t_guitarfb, t_storm,
     )
 
     # =========================================================================
-    # S6 (410..440b @ 80 bpm 5/4, 6 bars): Transfigured 5/4 Solina, VP-330 & Logan Canopy Coda
+    # S6 (410..440b @ 80 bpm 5/4, 6 bars): Transfigured 5/4 Coastal Surf, Rain, Bloom & SPC700 Coda
     # =========================================================================
-    t_logan.seek(B_S6)
-    t_logan.add("F#2", 28.0, 0.64)
-    t_vp330.seek(B_S6 + 5)
-    t_vp330.seq([(p, d, v * 0.90) for p, d, v in CANOPY_54])
+    t_surf.seek(B_S6)
+    t_surf.add("F#2", 28.0, 0.62)
+    t_spc.seek(B_S6 + 5)
+    t_spc.seq([(p, d, v * 0.90) for p, d, v in CANOPY_54])
     for bar in range(6):
         b0 = B_S6 + bar * 5
         if bar % 2 == 0:
-            t_solina.seek(b0)
-            t_solina.add(LYDIAN_CHORDS[(bar // 2) % len(LYDIAN_CHORDS)], 9.5, 0.64)
+            t_bloom.seek(b0)
+            t_bloom.add(LYDIAN_CHORDS[(bar // 2) % len(LYDIAN_CHORDS)], 9.5, 0.60)
 
-    # =========================================================================
-    # Live continuous automation across ALL FOUR z90 engines!
-    # =========================================================================
-    sol_ens_pts  = [(0, 0.42), (30, 0.92), (58, 0.65), (410, 0.55), (438, 0.90)]
-    neu_mor_pts  = [(60, 0.08), (108, 0.94), (144, 0.25), (192, 0.92), (362, 0.14), (404, 0.95)]
-    acd_mor_pts  = [(220, 0.18), (255, 0.92), (290, 0.30), (328, 0.88)]
-    vp_frm_pts   = [(332, 0.22), (348, 0.82), (360, 0.40), (415, 0.78), (438, 0.32)]
-    sym_str_pts  = [(60, 0.28), (140, 0.82), (210, 0.40), (362, 0.35), (408, 0.85)]
-    mod_str_pts  = [(0, 0.24), (35, 0.68), (58, 0.32)]
+    # Live continuous automation across z91 engines!
+    rain_sf_pts = [(0, 0.18), (32, 0.88), (58, 0.35)]
+    paula_mp_pts = [(60, 0.15), (120, 0.88), (180, 0.30), (362, 0.22), (408, 0.90)]
+    mix_eq_pts = [(220, 0.20), (268, 0.85), (325, 0.35)]
+    blm_tm_pts = [(0, 0.45), (40, 0.88), (410, 0.50), (438, 0.92)]
 
     return {
         "meta": {
-            "title": "Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs",
+            "title": "Scrapyard Foundry, Elemental Weather, NonLin Reverbs, 16-Bit Wavechips, No-Input Feedback & Mastering M/S / DynEQ",
             "artist": "chirpers",
             "album": "Demo Tape",
         },
         "about": (
-            "Demo Tape t3 v6 on live z90 pin d2d16587: F# Lydian Canopy 2:4:3 metric modulation "
-            "(80 bpm 5/4 Solina, Polymoog Vox Humana, Modal Rings, Logan & Vowel Z-Plane -> 160 bpm "
-            "4/4 neuro-liquid DnB with talking E-mu Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, "
-            "Phaser Z-Plane bridge, Metal Z-Plane & ADPCM/uLaw/CVSD/GSM codecs -> 120 bpm 7/8 A "
-            "Lydian Acid Z-Plane, Inharm & FM Rings & Subband codec -> hushed VP-330 Choir & Bowed "
-            "Rings valley -> return & coda), showcasing all four newly live z90 engines (all 20 modes)."
+            "Demo Tape t3 v7 on live z91 pin e298d581: F# Lydian Canopy 2:4:3 metric modulation "
+            "showcasing all seven newly live z91 engines (all 35 modes: nonlin x5, scrap x5, "
+            "weather x5, wavechip x5, noinput x5, midsider x5, dyneq x5) with 15 libguard-clean "
+            "additive patches (nonlin-*, scrap-*, weather-*)."
         ),
         "event_stable": True,
         "tempo": [
@@ -377,184 +368,221 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80, "meter": "5/4"},
         ],
         "tracks": [
-            # --- 1. STRINGMACHINE (5 modes via stringmachine-* patches!) ---
+            # --- 1. WEATHER (5 modes via weather-* patches!) ---
             {
-                "name": "sm_solina", "gain": "-7.4dB", "pan": 0.0,
+                "name": "wt_rain_54", "gain": "-9.2dB", "pan": 0.0,
                 "patch": {
-                    "extends": "stringmachine-solina",
+                    "extends": "weather-rain",
                     "synth": {
                         "layers": [{
-                            "type": "stringmachine",
-                            "stringmachine": {
-                                "kind": "solina", "cello": 0.48, "chorus_rate": 0.44, "spread": 0.84,
-                                "ensemble": {"value": 0.5, "mod": [{"src": "auto.en", "amount": 0.5}]},
-                                "bright": 0.72, "formant": 0.54,
+                            "type": "weather",
+                            "weather": {
+                                "kind": "rain", "intensity": 0.62,
+                                "surface": {"value": 0.5, "mod": [{"src": "auto.sf", "amount": 0.5}]},
+                                "gust": 0.42, "pitch": 0.38, "depth": 0.55, "spread": 0.88,
                             },
                         }],
-                        "amp": "42ms 0 0.88 520ms",
+                        "amp": "90ms 0 0.86 680ms",
                     },
+                    "fx": ["midsider kind=mswidth width=0.72 mono_hz=0.30 air=0.45 mid_focus=0.40 mix=0.75"],
                 },
-                "auto": {"en": {"points": pts_list(sol_ens_pts)}},
-                "score": t_solina.finish(),
+                "auto": {"sf": {"points": pts_list(rain_sf_pts)}},
+                "score": t_rain.finish(),
             },
-            {"name": "sm_polymoog", "gain": "-4.6dB", "pan": -0.14, "patch": "stringmachine-polymoog", "score": t_polymoog.finish()},
-            {
-                "name": "sm_vp330_choir", "gain": "-12.4dB", "pan": 0.0,
-                "patch": {
-                    "extends": "stringmachine-vp330",
-                    "synth": {
-                        "layers": [{
-                            "type": "stringmachine",
-                            "stringmachine": {
-                                "kind": "vp330", "cello": 0.38, "chorus_rate": 0.36, "spread": 0.86,
-                                "ensemble": 0.80, "bright": 0.66,
-                                "formant": {"value": 0.5, "mod": [{"src": "auto.fr", "amount": 0.5}]},
-                            },
-                        }],
-                        "amp": "48ms 0 0.88 560ms",
-                    },
-                },
-                "auto": {"fr": {"points": pts_list(vp_frm_pts)}},
-                "score": t_vp330.finish(),
-            },
-            {"name": "sm_rhapsody", "gain": "-5.8dB", "pan": -0.22, "patch": "stringmachine-rhapsody", "score": t_rhapsody.finish()},
-            {"name": "sm_logan_cello", "gain": "-5.4dB", "pan": 0.0, "patch": "stringmachine-logan", "score": t_logan.finish()},
+            {"name": "wt_wind_54", "gain": "-10.5dB", "pan": -0.18, "patch": "weather-wind", "score": t_wind.finish()},
+            {"name": "wt_storm_bridge", "gain": "-7.8dB", "pan": 0.0, "patch": "weather-storm", "score": t_storm.finish()},
+            {"name": "wt_surf_coda", "gain": "-9.8dB", "pan": 0.0, "patch": "weather-surf", "score": t_surf.finish()},
+            {"name": "wt_glacier_valley", "gain": "-16.5dB", "pan": 0.0, "patch": "weather-glacier", "score": t_glacier.finish()},
 
-            # --- 2. ZPLANE (5 modes via zplane-* patches!) ---
+            # --- 2. NONLIN (5 modes via nonlin-* patches!) ---
             {
-                "name": "zp_neuro_reese", "gain": "3.8dB", "pan": 0.0,
+                "name": "nl_rmx16_call", "gain": "-5.2dB", "pan": 0.16,
                 "patch": {
-                    "extends": "zplane-neuro",
-                    "fx": [{
-                        "type": "zplane", "kind": "neuro",
-                        "morph": {"value": 0.5, "mod": [{"src": "auto.mp", "amount": 0.5}]},
-                        "freq": 0.50, "q": 0.74, "drive": 0.45, "spread": 0.52, "mix": 0.92,
-                    }],
-                },
-                "auto": {"mp": {"points": pts_list(neu_mor_pts)}},
-                "score": t_neuro.finish(),
-            },
-            {"name": "zp_vowel_54", "gain": "-6.2dB", "pan": 0.22, "patch": "zplane-vowel", "score": t_vowel.finish()},
-            {"name": "zp_phaser_bridge", "gain": "-5.4dB", "pan": 0.0, "patch": "zplane-phaser", "score": t_phaser.finish()},
-            {
-                "name": "zp_metal_gsm", "gain": "-5.6dB", "pan": 0.20,
-                "patch": {
-                    "extends": "zplane-metal",
+                    "extends": "nonlin-rmx16",
                     "fx": [
-                        "zplane kind=metal morph=0.58 freq=0.52 q=0.80 drive=0.36 spread=0.76 mix=0.86",
-                        "codec kind=gsm bitrate=0.64 grit=0.26 tone=0.56 dropout=0.08 spread=0.55 mix=0.34",
+                        "nonlin kind=nonlin time=0.38 tone=0.70 mod_depth=0.28 predelay=0.14 spread=0.82 mix=0.72",
+                        "dyneq kind=soothe thresh=0.42 depth=0.55 freq=0.52 speed=0.45 boost=0.0 mix=0.65",
                     ],
                 },
-                "score": t_metal.finish(),
+                "score": t_rmx.finish(),
             },
+            {"name": "nl_reverse_bridge", "gain": "-6.4dB", "pan": -0.18, "patch": "nonlin-reverse", "score": t_rev.finish()},
             {
-                "name": "zp_acid_78", "gain": "1.2dB", "pan": 0.0,
+                "name": "nl_bloom_54", "gain": "-7.6dB", "pan": 0.0,
                 "patch": {
-                    "extends": "zplane-acid",
+                    "extends": "nonlin-bloom",
                     "fx": [{
-                        "type": "zplane", "kind": "acid",
-                        "morph": {"value": 0.5, "mod": [{"src": "auto.mp", "amount": 0.5}]},
-                        "freq": 0.54, "q": 0.78, "drive": 0.48, "spread": 0.56, "mix": 0.90,
+                        "type": "nonlin", "kind": "bloom",
+                        "time": {"value": 0.5, "mod": [{"src": "auto.tm", "amount": 0.5}]},
+                        "tone": 0.64, "mod_depth": 0.56, "predelay": 0.22, "spread": 0.88, "mix": 0.80,
                     }],
                 },
-                "auto": {"mp": {"points": pts_list(acd_mor_pts)}},
-                "score": t_acid.finish(),
+                "auto": {"tm": {"points": pts_list(blm_tm_pts)}},
+                "score": t_bloom.finish(),
+            },
+            {"name": "nl_gated_snare", "gain": "-0.6dB", "pan": 0.04, "patch": "nonlin-gated", "score": t_gated.finish()},
+            {
+                "name": "nl_blackhole_valley", "gain": "-15.5dB", "pan": 0.0,
+                "patch": {
+                    "extends": "nonlin-blackhole",
+                    "fx": [
+                        "nonlin kind=blackhole time=0.84 tone=0.62 mod_depth=0.66 predelay=0.24 spread=0.92 mix=0.86",
+                        "midsider kind=focus width=0.74 mono_hz=0.32 air=0.48 mid_focus=0.55 mix=0.72",
+                    ],
+                },
+                "score": t_blackhole.finish(),
             },
 
-            # --- 3. RINGS (5 modes inline!) ---
+            # --- 3. SCRAP (5 modes via scrap-* patches!) ---
+            {"name": "sc_oilbarrel", "gain": "-1.8dB", "pan": -0.14, "patch": "scrap-oilbarrel", "score": t_barrel.finish()},
+            {"name": "sc_anvil", "gain": "-6.2dB", "pan": 0.24, "patch": "scrap-anvil", "score": t_anvil.finish()},
+            {"name": "sc_springcoil", "gain": "-5.6dB", "pan": -0.22, "patch": "scrap-springcoil", "score": t_springcoil.finish()},
+            {"name": "sc_rail", "gain": "-6.0dB", "pan": 0.22, "patch": "scrap-rail", "score": t_rail.finish()},
+            {"name": "sc_shard_54", "gain": "-7.4dB", "pan": 0.20, "patch": "scrap-shard", "score": t_shard.finish()},
+
+            # --- 4. WAVECHIP (5 modes inline + midsider/dyneq!) ---
             {
-                "name": "rg_modal_54", "gain": "-5.4dB", "pan": 0.22,
+                "name": "wc_paula_dnb", "gain": "-5.2dB", "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "rings",
-                            "rings": {
-                                "kind": "modal", "position": 0.34, "spread": 0.76,
-                                "structure": {"value": 0.5, "mod": [{"src": "auto.st", "amount": 0.5}]},
-                                "bright": 0.64, "damping": 0.74,
+                            "type": "wavechip",
+                            "wavechip": {
+                                "kind": "paula", "grit": 0.34, "spread": 0.78,
+                                "morph": {"value": 0.5, "mod": [{"src": "auto.mp", "amount": 0.5}]},
+                                "tone": 0.72, "arp": 0.45,
                             },
                         }],
-                        "amp": "4ms 0 0.90 420ms",
+                        "amp": "12ms 0 0.88 320ms",
                     },
+                    "fx": ["midsider kind=sidesat width=0.68 mono_hz=0.35 air=0.52 mid_focus=0.45 mix=0.75"],
                 },
-                "auto": {"st": {"points": pts_list(mod_str_pts)}},
-                "score": t_modal.finish(),
+                "auto": {"mp": {"points": pts_list(paula_mp_pts)}},
+                "score": t_paula.finish(),
             },
             {
-                "name": "rg_symp_dnb", "gain": "-5.8dB", "pan": 0.24,
+                "name": "wc_spc700_54", "gain": "-4.6dB", "pan": -0.12,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "wavechip", "wavechip": {"kind": "spc700", "grit": 0.28, "spread": 0.76, "morph": 0.52, "tone": 0.68, "arp": 0.0}}],
+                        "amp": "18ms 0 0.88 380ms",
+                    },
+                    "fx": ["dyneq kind=tiltdyn thresh=0.40 depth=0.55 freq=0.50 speed=0.45 boost=0.30 mix=0.70"],
+                },
+                "score": t_spc.finish(),
+            },
+            {
+                "name": "wc_huc6280", "gain": "-5.8dB", "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "wavechip", "wavechip": {"kind": "huc6280", "grit": 0.36, "spread": 0.74, "morph": 0.60, "tone": 0.74, "arp": 0.0}}],
+                        "amp": "4ms 0 0.88 200ms",
+                    },
+                },
+                "score": t_huc.finish(),
+            },
+            {
+                "name": "wc_dmg01_78", "gain": "2.4dB", "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "wavechip", "wavechip": {"kind": "dmg01", "grit": 0.42, "spread": 0.45, "morph": 0.48, "tone": 0.66, "arp": 0.0}}],
+                        "amp": "4ms 0 0.94 180ms",
+                    },
+                    "fx": ["dyneq kind=bss901 thresh=0.38 depth=0.60 freq=0.48 speed=0.50 boost=0.35 mix=0.72"],
+                },
+                "score": t_dmg.finish(),
+            },
+            {
+                "name": "wc_dpcm_bass", "gain": "3.6dB", "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "wavechip", "wavechip": {"kind": "dpcm", "grit": 0.36, "spread": 0.20, "morph": 0.35, "tone": 0.60, "arp": 0.0}}],
+                        "amp": "4ms 0 0.94 200ms",
+                    },
+                    "fx": ["midsider kind=elliptical width=0.52 mono_hz=0.45 air=0.25 mid_focus=0.50 mix=0.85"],
+                },
+                "score": t_dpcm.finish(),
+            },
+
+            # --- 5. NOINPUT (5 modes inline + midsider:decorr!) ---
+            {
+                "name": "ni_mixer_78", "gain": "-6.2dB", "pan": -0.18,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "rings",
-                            "rings": {
-                                "kind": "symp", "position": 0.38, "spread": 0.78,
-                                "structure": {"value": 0.5, "mod": [{"src": "auto.st", "amount": 0.5}]},
-                                "bright": 0.68, "damping": 0.66,
+                            "type": "noinput",
+                            "noinput": {
+                                "kind": "mixer", "bloom": 0.30, "spread": 0.76, "gain": 0.68,
+                                "eq": {"value": 0.5, "mod": [{"src": "auto.eq", "amount": 0.5}]},
+                                "chaos": 0.30,
                             },
                         }],
-                        "amp": "3ms 0 0.90 280ms",
+                        "amp": "22ms 0 0.86 380ms",
                     },
+                    "fx": ["midsider kind=decorr width=0.78 mono_hz=0.30 air=0.42 mid_focus=0.40 mix=0.75"],
                 },
-                "auto": {"st": {"points": pts_list(sym_str_pts)}},
-                "score": t_symp.finish(),
+                "auto": {"eq": {"points": pts_list(mix_eq_pts)}},
+                "score": t_mixer.finish(),
             },
             {
-                "name": "rg_inharm_78", "gain": "-5.6dB", "pan": 0.24,
+                "name": "ni_guitarfb", "gain": "-6.6dB", "pan": 0.16,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "rings", "rings": {"kind": "inharm", "position": 0.32, "spread": 0.72, "structure": 0.44, "bright": 0.66, "damping": 0.68}}],
-                        "amp": "3ms 0 0.90 280ms",
+                        "layers": [{"type": "noinput", "noinput": {"kind": "guitarfb", "bloom": 0.36, "spread": 0.74, "gain": 0.72, "eq": 0.54, "chaos": 0.28}}],
+                        "amp": "30ms 0 0.86 440ms",
                     },
                 },
-                "score": t_inharm.finish(),
+                "score": t_guitarfb.finish(),
             },
             {
-                "name": "rg_fmvoice_78", "gain": "-5.2dB", "pan": -0.18,
+                "name": "ni_tapefeed", "gain": "-6.8dB", "pan": 0.18,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "rings", "rings": {"kind": "fmvoice", "position": 0.42, "spread": 0.76, "structure": 0.52, "bright": 0.70, "damping": 0.72}}],
-                        "amp": "4ms 0 0.90 320ms",
+                        "layers": [{"type": "noinput", "noinput": {"kind": "tapefeed", "bloom": 0.28, "spread": 0.76, "gain": 0.68, "eq": 0.48, "chaos": 0.34}}],
+                        "amp": "24ms 0 0.86 400ms",
                     },
                 },
-                "score": t_fmvoice.finish(),
+                "score": t_tapefeed.finish(),
             },
             {
-                "name": "rg_bowed_valley", "gain": "-12.6dB", "pan": 0.0,
+                "name": "ni_matrix", "gain": "-6.8dB", "pan": -0.16,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "rings", "rings": {"kind": "bowed", "position": 0.36, "spread": 0.80, "structure": 0.48, "bright": 0.56, "damping": 0.80}}],
-                        "amp": "45ms 0 0.88 520ms",
+                        "layers": [{"type": "noinput", "noinput": {"kind": "matrix", "bloom": 0.26, "spread": 0.74, "gain": 0.66, "eq": 0.52, "chaos": 0.38}}],
+                        "amp": "20ms 0 0.86 360ms",
                     },
                 },
-                "score": t_bowed.finish(),
+                "score": t_matrix.finish(),
+            },
+            {
+                "name": "ni_springfb", "gain": "-6.8dB", "pan": 0.14,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noinput", "noinput": {"kind": "springfb", "bloom": 0.30, "spread": 0.76, "gain": 0.70, "eq": 0.50, "chaos": 0.32}}],
+                        "amp": "24ms 0 0.86 400ms",
+                    },
+                },
+                "score": t_springfb.finish(),
             },
 
-            # --- 4. Codec-Treated Rhythm Section (ADPCM kick, uLaw snare, CVSD hat) ---
+            # --- 6. Core DnB Kick & Hat (with dyneq:pultecdyn & dyneq:deess!) ---
             {
-                "name": "dnb_kick_adpcm", "gain": "2.4dB", "pan": 0.0,
+                "name": "dnb_kick_pultec", "gain": "2.6dB", "pan": 0.0,
                 "patch": {
                     "extends": "snare-ludwig-kick",
-                    "fx": ["codec kind=adpcm bitrate=0.72 grit=0.24 tone=0.45 dropout=0.0 spread=0.20 mix=0.35"],
+                    "fx": ["dyneq kind=pultecdyn thresh=0.38 depth=0.62 freq=0.45 speed=0.52 boost=0.45 mix=0.78"],
                 },
                 "score": t_kick.finish(),
             },
             {
-                "name": "dnb_snare_ulaw", "gain": "-1.2dB", "pan": 0.04,
-                "patch": {
-                    "extends": "snare-ludwig",
-                    "fx": ["codec kind=ulaw bitrate=0.66 grit=0.28 tone=0.58 dropout=0.04 spread=0.45 mix=0.42"],
-                },
-                "score": t_snare.finish(),
-            },
-            {
-                "name": "dnb_hat_cvsd", "gain": "-11.0dB", "pan": -0.22,
+                "name": "dnb_hat_deess", "gain": "-11.4dB", "pan": -0.22,
                 "patch": {
                     "synth": {
                         "layers": [{"type": "noise", "level": 0.80}],
                         "filters": [{"kind": "hp", "cutoff": "6200Hz", "q": 0.8}],
                         "amp": "1ms 0 1 55ms",
                     },
-                    "fx": ["codec kind=cvsd bitrate=0.60 grit=0.32 tone=0.62 dropout=0.06 spread=0.60 mix=0.48"],
+                    "fx": ["dyneq kind=deess thresh=0.35 depth=0.65 freq=0.58 speed=0.60 boost=0.0 mix=0.80"],
                 },
                 "score": t_hat.finish(),
             },
@@ -564,9 +592,9 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=-1.6dB",
                 "filter kind=hp cutoff=38Hz",
-                "filter kind=peak cutoff=120Hz q=0.75 gain=6.8dB",
-                "filter kind=peak cutoff=460Hz q=0.70 gain=2.2dB",
-                "filter kind=peak cutoff=4800Hz q=0.80 gain=-6.8dB",
+                "filter kind=peak cutoff=120Hz q=0.75 gain=5.8dB",
+                "filter kind=peak cutoff=480Hz q=0.70 gain=2.2dB",
+                "filter kind=peak cutoff=4800Hz q=0.80 gain=-6.2dB",
                 "filter kind=lp cutoff=6600Hz q=0.65",
                 "limiter ceiling=-1.2dB",
             ],
