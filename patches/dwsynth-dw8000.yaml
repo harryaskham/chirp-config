@@ -1,0 +1,20 @@
+{
+  "about": "1985 Korg DW-8000 dual DWGS 16-harmonic digital waves through NJM2069 24 dB LP and stereo delay (dwsynth dw8000).",
+  "synth": {
+    "layers": [
+      {
+        "type": "dwsynth",
+        "dwsynth": {
+          "kind": "dw8000",
+          "grit": 0.3,
+          "env_amt": 0.55,
+          "spread": 0.8,
+          "wave": 0.65,
+          "cutoff": 0.72,
+          "res": 0.3
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  }
+}

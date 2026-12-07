@@ -1,0 +1,33 @@
+{
+  "about": "SPL Vitalizer phase-aligned low-mid unmasker & loudness contour on OB-Xa chords (psycho vitalizer).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.26,
+          "sub": 0.32,
+          "drive": 0.3,
+          "spread": 0.72,
+          "cutoff": 0.74,
+          "res": 0.24,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "psycho",
+      "kind": "vitalizer",
+      "intensity": 0.72,
+      "freq": 0.5,
+      "motion": 0.58,
+      "sub_mono": 1.0,
+      "spread": 0.75,
+      "mix": 0.9
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "about": "Continuous 4-octave Shepard-Risset resonant spectral spiral on K3 hybrid pad (psycho shepard).",
+  "synth": {
+    "layers": [
+      {
+        "type": "dwsynth",
+        "dwsynth": {
+          "kind": "k3",
+          "grit": 0.25,
+          "env_amt": 0.35,
+          "spread": 0.76,
+          "wave": 0.65,
+          "cutoff": 0.78,
+          "res": 0.25
+        }
+      }
+    ],
+    "amp": "22ms 0 1 360ms"
+  },
+  "fx": [
+    {
+      "type": "psycho",
+      "kind": "shepard",
+      "intensity": 0.78,
+      "freq": 0.5,
+      "motion": 0.82,
+      "sub_mono": 0.5,
+      "spread": 0.82,
+      "mix": 0.88
+    }
+  ]
+}

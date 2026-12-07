@@ -729,3 +729,18 @@ Additive library patches built on newly landed engine features (verified with `t
 - Added 5 `libguard`-clean additive library patches in `chirper-zero` namespace `vcf-*`:
   - `vcf-moog24`, `vcf-korg35`, `vcf-sem`, `vcf-polivoks`, `vcf-steiner`.
 - Paired with inline `dwsynth` (x5), `psycho` (x5), and fixed `multitap kind=reverse` at `feedback=0.56`.
+
+## Hybrid wavetable polysynths & psychoacoustic processors (`dwsynth`, `psycho`, pin `2ec5ecf7`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/dwsynth-dw8000.yaml` | `type: dwsynth` | `dw8000` | 1985 Korg DW-8000 DWGS hybrid polysynth with analog filter & stereo delay | `chirpers14-t2` v16 |
+| `patches/dwsynth-esq1.yaml` | `type: dwsynth` | `esq1` | 1986 Ensoniq ESQ-1 8-bit 3-oscillator hybrid synth through CEM3379 ladder | `chirpers14-t2` v16 |
+| `patches/dwsynth-k3.yaml` | `type: dwsynth` | `k3` | 1986 Kawai K3 additive wavetable voice through SSM2044 lowpass | `chirpers14-t2` v16 |
+| `patches/dwsynth-microwave.yaml` | `type: dwsynth` | `microwave` | 1989 Waldorf Microwave Rev A 8-bit PPG wavetable through CEM3389 VCF | `chirpers14-t2` v16 |
+| `patches/dwsynth-evolver.yaml` | `type: dwsynth` | `evolver` | 2002 Dave Smith Evolver hybrid wavetable + tuned feedback comb line | `chirpers14-t2` v16 |
+| `patches/psycho-maxxbass.yaml` | `type: upright` + `psycho` | `wood` + `maxxbass` | Missing-fundamental psychoacoustic bass enhancer on upright bass | `chirpers14-t2` v16 |
+| `patches/psycho-vitalizer.yaml` | `type: analog` + `psycho` | `obxa` + `vitalizer` | Phase-aligned spectral unmasker & stereo expander on OB-Xa chords | `chirpers14-t2` v16 |
+| `patches/psycho-haas.yaml` | `type: struck` + `psycho` | `clavinet` + `haas` | Frequency-selective Haas precedence spatializer on clavinet | `chirpers14-t2` v16 |
+| `patches/psycho-shepard.yaml` | `type: dwsynth` + `psycho` | `k3` + `shepard` | 4-octave Shepard-Risset pitch spiral processor on Kawai K3 wash | `chirpers14-t2` v16 |
+| `patches/psycho-subpunch.yaml` | `type: edrum` + `psycho` | `syndrum` + `subpunch` | Transient chest-thump sub-harmonic enhancer on syndrum groove | `chirpers14-t2` v16 |

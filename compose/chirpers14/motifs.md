@@ -334,3 +334,10 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `dwsynth` (`dw8000`, `esq1`, `k3`, `microwave`, `evolver`, live `wave` automation);
   - `psycho` (`maxxbass`, `vitalizer`, `haas`, `shepard`, `subpunch`);
   - `multitap kind=reverse` re-opened cleanly at `feedback=0.56` on live `z94` with zero runaway drone.
+
+### t2 v16 (2026-12-07, live z94 pin `2ec5ecf7` — `dwsynth`, `psycho`, `vcf`)
+- **Form:** 6-movement D minor A-B-C-D-B'-A' rondo (324 beats, 201.6 s, 15 tracks) keeping `t2`'s D4-F4-G4-A4-C5-A4-G4-F4 motif and 4/4 + 126 bpm 3/4 waltz arc: A (76 bpm 4/4 DW-8000 / K3 / Shepard / SEM opening) -> B (114 bpm 4/4 ESQ-1 / Microwave / Evolver / Haas / Subpunch / Moog24 / Korg35 groove) -> C (126 bpm 3/4 DW-8000 / Evolver / Polivoks / Steiner waltz) -> D (92 bpm 4/4 spacious Vitalizer OB-Xa / Shepard / K3 / SEM nocturne) -> B' (114 bpm 4/4 clean B return) -> A' (76 bpm 4/4 intimate A return & coda).
+- **Showcases all three newly live z94 engines (all 15 modes):**
+  - `dwsynth` (`dw8000`, `esq1`, `k3`, `microwave`, `evolver` via 5 new `dwsynth-*` patches);
+  - `psycho` (`maxxbass`, `vitalizer`, `haas`, `shepard`, `subpunch` via 5 new `psycho-*` patches);
+  - `vcf` (`moog24`, `korg35`, `sem`, `polivoks`, `steiner` inline).

@@ -1,0 +1,32 @@
+{
+  "about": "Waves MaxxBass missing-fundamental upper-harmonic sub-bass enhancer on upright bass (psycho maxxbass).",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.78,
+          "bright": 0.52,
+          "sustain": 0.74,
+          "spread": 0.45,
+          "slap": 0.2,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "psycho",
+      "kind": "maxxbass",
+      "intensity": 0.78,
+      "freq": 0.45,
+      "motion": 0.5,
+      "sub_mono": 1.0,
+      "spread": 0.65,
+      "mix": 0.9
+    }
+  ]
+}

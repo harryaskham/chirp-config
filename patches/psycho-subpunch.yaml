@@ -1,0 +1,31 @@
+{
+  "about": "Envelope-triggered transient chest-thump harmonic enhancer on syndrum groove (psycho subpunch).",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.34s",
+          "spread": 0.45,
+          "sweep": 0.55,
+          "snap": 0.76,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "psycho",
+      "kind": "subpunch",
+      "intensity": 0.8,
+      "freq": 0.48,
+      "motion": 0.65,
+      "sub_mono": 1.0,
+      "spread": 0.6,
+      "mix": 0.9
+    }
+  ]
+}
