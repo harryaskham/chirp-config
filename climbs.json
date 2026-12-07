@@ -10354,7 +10354,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors",
+      "reference": "chirpers — Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10375,7 +10375,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors",
+        "title": "Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers",
         "track": 3,
         "year": 2026
       },
