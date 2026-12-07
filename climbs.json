@@ -10392,7 +10392,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns",
+      "reference": "chirpers — Studio Plate Reverbs, LA Workstations & 3D Doppler Motion",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10413,7 +10413,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns",
+        "title": "Studio Plate Reverbs, LA Workstations & 3D Doppler Motion",
         "track": 4,
         "year": 2026
       },
