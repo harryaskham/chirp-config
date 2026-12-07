@@ -1,0 +1,29 @@
+{
+  "about": "1979 Roland Dimension D SDD-320 transparent cross-mixed stereo spatial expander on guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.3,
+          "palm": 0.06,
+          "pickup": 0.32
+        }
+      }
+    ],
+    "amp": "6ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "kind": "dimd",
+      "rate": 0.36,
+      "depth": 0.68,
+      "tone": 0.84,
+      "spread": 0.94,
+      "warmth": 0.25,
+      "mix": 0.75
+    }
+  ]
+}

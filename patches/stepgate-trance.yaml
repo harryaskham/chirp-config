@@ -1,0 +1,40 @@
+{
+  "about": "16-step euphoric Berlin/trance alternating ping-pong rhythmic gate on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.18,
+          "sub": 0.28,
+          "drive": 0.25,
+          "spread": 0.55,
+          "cutoff": 0.78,
+          "res": 0.28,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "12ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "stepgate",
+      "kind": "trance",
+      "rate": 0.54,
+      "gate": 0.62,
+      "filter": 0.55,
+      "swing": 0.1,
+      "spread": 0.88,
+      "mix": 0.92
+    },
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.48,
+      "damp": 0.44,
+      "mix": 0.2
+    }
+  ]
+}

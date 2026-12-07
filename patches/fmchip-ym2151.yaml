@@ -1,0 +1,31 @@
+{
+  "about": "1984 Yamaha OPM arcade/X68000 stereo 4-op FM lead with coarse DT2 sparkle",
+  "synth": {
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "ym2151",
+          "dac_grit": 0.35,
+          "spread": 0.84,
+          "index": 0.72,
+          "feedback": 0.54,
+          "morph": 0.62
+        }
+      }
+    ],
+    "amp": "5ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "kind": "dimd",
+      "rate": 0.36,
+      "depth": 0.6,
+      "tone": 0.82,
+      "spread": 0.9,
+      "warmth": 0.25,
+      "mix": 0.55
+    }
+  ]
+}

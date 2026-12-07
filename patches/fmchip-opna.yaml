@@ -1,0 +1,28 @@
+{
+  "about": "1987 NEC PC-98 YM2608 OPNA 4-op FM layered with built-in SSG AY square sparkle",
+  "synth": {
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "opna",
+          "dac_grit": 0.46,
+          "spread": 0.76,
+          "index": 0.66,
+          "feedback": 0.48,
+          "morph": 0.7
+        }
+      }
+    ],
+    "amp": "5ms 0 1 130ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.38,
+      "damp": 0.45,
+      "mix": 0.18
+    }
+  ]
+}

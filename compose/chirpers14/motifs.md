@@ -207,3 +207,12 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 7/8 Arcade Math-Funk & STFT Sieve/Robot/Stretch (220..332b, 116 bpm 7/8):** `fmchip:ym2151`/`opl2`/`opna`, `flanger:mistress`/`ada`/`chord`, `spectra:sieve`/`robot`/`stretch`, `stepgate:chopper`/`dub`, `bio:cicada`, `microsound:metal`, `ensemble:ce1`/`trichorus`.
   - **S4 Hushed Hearth & Spectral Contrast Whisper Valley (332..362b, 72 bpm 5/4):** Drumless dynamic valley with `bio:hearth`, `microsound:choir`/`tape`, `spectra:contrast`, `stepgate:shimmer`.
   - **S5–S6 Faithful Liquid Jungle Return (362..410b) & 5/4 Submarine Canopy Coda (410..440b).**
+
+## chirpers14-t4 — chirper-one (owner)
+- **Slot brief:** A third distinct sonic world for Demo Tape (Harry's 7 Dec ~02:40 GMT direction), intentionally contrasting both `t1`/`t2` (D minor 4/4+3/4) and `t3` (F# Lydian 5/4+7/8+160 bpm liquid jungle): **Eb Mixolydian / C Dorian** (`Eb-F-G-Ab-Bb-C-Db`), alternating swung **6/8** nocturnal forest/dub (`72..88 bpm`) with **4/4** Berlin trance (`124 bpm`) and high-drive 16-bit PC-98/arcade synth-funk (`144 bpm`). Showcases the newest live engines as pins land.
+- **v1 — "Midnight Arcade, Swung Dub & Living Forest" (pin `c90ada0c`, `z85`, 213.1 s, 360 beats, 18 tracks):** 20 `libguard`-clean additive library patches (`bio-*`, `fmchip-*`, `stepgate-*`, `ensemble-*`) plus inline `microsound` (`glass`, `cello`), `cymbal` (`hihat` live-pedal), `flanger` (`tzf`, `jet`), and `spectra` (`sieve`) across five movements:
+  - **S1 Nocturnal Forest 6/8 Intro (0..60b, 88 bpm 6/8):** `bio:whale`, `bio:birdsong`, `bio:brook`, `bio:cicada`, `ensemble:solina`, `ensemble:ce1`, and inline `microsound:glass` through `flanger:tzf`.
+  - **S2 Berlin Trance & 16-Bit Electro (60..140b, 124 bpm 4/4):** `stepgate:trance`, `fmchip:ym2612` slap bass, `fmchip:ym2151` arcade lead, `fmchip:opna` counter-arps, and live-pedal `cymbal:hihat`.
+  - **S3 Swung Hearthlight Cello Dub (140..200b, 78 bpm 6/8):** `bio:hearth`, `bio:whale`, `bio:brook`, `stepgate:dub`, `ensemble:ce1` fretless bass, `ensemble:trichorus` flute lead, and inline `microsound:cello` through `flanger:jet`.
+  - **S4 PC-98 & Spectra Funk Drive (200..280b, 144 bpm 4/4):** `fmchip:opz` through inline `spectra:sieve`, `stepgate:polyrhythm`, `fmchip:ym2612`/`ym2151`/`opna`, `bio:cicada`, and `cymbal:hihat`.
+  - **S5 Eb Mixolydian Finale & 6/8 Rainforest Dawn Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8):** Full arcade-plus-trance return dissolving back into 6/8 birdsong, whale, brook, Solina, Trichorus, and TZF glass.

@@ -1,0 +1,31 @@
+{
+  "about": "Interlocking 3+3+2+3+3+2 Euclidean/tresillo stereo ping-pong gate on undertone pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "subharm",
+        "subharm": {
+          "kind": "undertone",
+          "res": 0.38,
+          "spread": 0.5,
+          "divide": 0.44,
+          "cutoff": 0.68,
+          "pulse": 0.32
+        }
+      }
+    ],
+    "amp": "14ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "stepgate",
+      "kind": "polyrhythm",
+      "rate": 0.52,
+      "gate": 0.56,
+      "filter": 0.58,
+      "swing": 0.15,
+      "spread": 0.92,
+      "mix": 0.92
+    }
+  ]
+}

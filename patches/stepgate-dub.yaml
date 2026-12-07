@@ -1,0 +1,40 @@
+{
+  "about": "Syncopated off-beat reggae/dub chord stab gate with warm lowpass ducking on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "courses": 2,
+          "detune": 0.12,
+          "strike_pos": 0.26,
+          "hardness": 0.45
+        }
+      }
+    ],
+    "amp": "6ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "stepgate",
+      "kind": "dub",
+      "rate": 0.48,
+      "gate": 0.52,
+      "filter": 0.7,
+      "swing": 0.32,
+      "spread": 0.74,
+      "mix": 0.92
+    },
+    {
+      "type": "spring",
+      "kind": "spaceecho",
+      "dwell": 0.58,
+      "drip": 0.4,
+      "tone": 0.52,
+      "decay": 1.8,
+      "shake": 0.0,
+      "mix": 0.3
+    }
+  ]
+}

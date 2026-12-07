@@ -1,0 +1,28 @@
+{
+  "about": "Coupled thermal convection draft rumble, flame hiss, and wood-resin fracture crackle",
+  "synth": {
+    "layers": [
+      {
+        "type": "bio",
+        "bio": {
+          "kind": "hearth",
+          "density": 0.7,
+          "spread": 0.74,
+          "activity": 0.68,
+          "timbre": 0.62,
+          "motion": 0.52
+        }
+      }
+    ],
+    "amp": "50ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "catacomb",
+      "size": 0.52,
+      "damp": 0.5,
+      "mix": 0.22
+    }
+  ]
+}

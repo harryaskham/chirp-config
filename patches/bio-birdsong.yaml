@@ -1,0 +1,42 @@
+{
+  "about": "Avian syrinx dual-membrane physical songbird chirp and lyrical trill",
+  "synth": {
+    "lfo": {
+      "act": {
+        "wave": "tri",
+        "rate": 0.45
+      }
+    },
+    "layers": [
+      {
+        "type": "bio",
+        "bio": {
+          "kind": "birdsong",
+          "density": 0.65,
+          "spread": 0.72,
+          "activity": {
+            "value": 0.7,
+            "mod": [
+              {
+                "src": "lfo.act",
+                "amount": 0.22
+              }
+            ]
+          },
+          "timbre": 0.68,
+          "motion": 0.72
+        }
+      }
+    ],
+    "amp": "22ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.55,
+      "damp": 0.45,
+      "mix": 0.26
+    }
+  ]
+}

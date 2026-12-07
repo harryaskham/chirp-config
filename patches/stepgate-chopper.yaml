@@ -1,0 +1,33 @@
+{
+  "about": "Tight 16th-note pulse chopper gate with crisp resonant filter snap on Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.15,
+          "sub": 0.25,
+          "drive": 0.28,
+          "spread": 0.45,
+          "cutoff": 0.82,
+          "res": 0.34,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "8ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "stepgate",
+      "kind": "chopper",
+      "rate": 0.62,
+      "gate": 0.44,
+      "filter": 0.62,
+      "swing": 0.05,
+      "spread": 0.78,
+      "mix": 0.9
+    }
+  ]
+}

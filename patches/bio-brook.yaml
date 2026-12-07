@@ -1,0 +1,28 @@
+{
+  "about": "Marcel Minnaert rising-pitch liquid air-bubble mountain stream anchored to pitch",
+  "synth": {
+    "layers": [
+      {
+        "type": "bio",
+        "bio": {
+          "kind": "brook",
+          "density": 0.76,
+          "spread": 0.8,
+          "activity": 0.74,
+          "timbre": 0.62,
+          "motion": 0.68
+        }
+      }
+    ],
+    "amp": "40ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.5,
+      "damp": 0.4,
+      "mix": 0.24
+    }
+  ]
+}

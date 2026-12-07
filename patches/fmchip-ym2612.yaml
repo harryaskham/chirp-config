@@ -1,0 +1,28 @@
+{
+  "about": "1988 Sega Genesis OPN2 4-op FM slap bass and brass with 9-bit DAC ladder grit",
+  "synth": {
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "ym2612",
+          "dac_grit": 0.62,
+          "spread": 0.68,
+          "index": 0.78,
+          "feedback": 0.68,
+          "morph": 0.52
+        }
+      }
+    ],
+    "amp": "4ms 0 1 110ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "booth",
+      "size": 0.34,
+      "damp": 0.46,
+      "mix": 0.14
+    }
+  ]
+}

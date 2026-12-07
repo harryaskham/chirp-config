@@ -479,3 +479,28 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/spectra-robot.yaml` | `type: spectra` | `robot` | 1024-pt STFT IRCAM phase-locked glassy metallic robotizer | `chirpers14-t3` v1 |
 | `patches/spectra-contrast.yaml` | `type: spectra` | `contrast` | 1024-pt STFT spectral peak sharpener & airy whisper gate | `chirpers14-t3` v1 |
 | `patches/spectra-stretch.yaml` | `type: spectra` | `stretch` | 1024-pt STFT nonlinear FFT bin warp morphing partials into bells | `chirpers14-t3` v1 |
+
+## Nature synthesis, 16-bit arcade FM, rhythmic step-gates & BBD ensemble FX (`bio`, `fmchip`, `stepgate`, `ensemble`, pin `c90ada0c`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/bio-birdsong.yaml` | `type: bio` | `birdsong` | Syrinx two-voice vocal-tract harmonic birdsong | `chirpers14-t4` v1 |
+| `patches/bio-whale.yaml` | `type: bio` | `whale` | Deep slow-pitch humpback ocean-reverb vocal drone | `chirpers14-t4` v1 |
+| `patches/bio-cicada.yaml` | `type: bio` | `cicada` | Resonant sac + tymbal stridulation summer insect chorus | `chirpers14-t4` v1 |
+| `patches/bio-brook.yaml` | `type: bio` | `brook` | Minnaert bubble-chirp mountain brook stream texture | `chirpers14-t4` v1 |
+| `patches/bio-hearth.yaml` | `type: bio` | `hearth` | Low hearth roar + stochastic thermal-pop firelight crackle | `chirpers14-t4` v1 |
+| `patches/fmchip-ym2612.yaml` | `type: fmchip` | `ym2612` | 1988 Sega Genesis 4-op FM slap bass with 9-bit ladder DAC grit | `chirpers14-t4` v1 |
+| `patches/fmchip-opl2.yaml` | `type: fmchip` | `opl2` | 1985 AdLib/SoundBlaster 2-op log-sin/exp FM arcade chord voice | `chirpers14-t4` v1 |
+| `patches/fmchip-ym2151.yaml` | `type: fmchip` | `ym2151` | 1984 Yamaha OPM arcade stereo 4-op metallic FM lead | `chirpers14-t4` v1 |
+| `patches/fmchip-opna.yaml` | `type: fmchip` | `opna` | 1987 PC-98 / Neo Geo YM2608 warm high-headroom 4-op FM arp | `chirpers14-t4` v1 |
+| `patches/fmchip-opz.yaml` | `type: fmchip` | `opz` | 1988 Yamaha TX81Z 8-waveform 4-op crunchy metallic FM voice | `chirpers14-t4` v1 |
+| `patches/stepgate-trance.yaml` | `type: stepgate` | `trance` | 16-step pumping trance-gate on analog OB-8 stereo pad | `chirpers14-t4` v1 |
+| `patches/stepgate-chopper.yaml` | `type: stepgate` | `chopper` | Razor 32nd-note tremolo chopper gate on subharm synth | `chirpers14-t4` v1 |
+| `patches/stepgate-polyrhythm.yaml` | `type: stepgate` | `polyrhythm` | Asymmetric Euclidean polyrhythmic stereo step-gate matrix | `chirpers14-t4` v1 |
+| `patches/stepgate-dub.yaml` | `type: stepgate` | `dub` | Dub off-beat accent skank gate on struck clavinet | `chirpers14-t4` v1 |
+| `patches/stepgate-shimmer.yaml` | `type: stepgate` | `shimmer` | Velocity-tiered stereo ping-pong shimmer gate on analog pad | `chirpers14-t4` v1 |
+| `patches/ensemble-solina.yaml` | `type: ensemble` | `solina` | 1974 ARP Solina 3-phase 120-deg dual-LFO BBD string machine | `chirpers14-t4` v1 |
+| `patches/ensemble-dimd.yaml` | `type: ensemble` | `dimd` | 1979 Roland SDD-320 Dimension D stationary cross-coupled widener | `chirpers14-t4` v1 |
+| `patches/ensemble-juno.yaml` | `type: ensemble` | `juno` | 1984 Roland Juno-106 dual-MN3009 triangle-LFO synth chorus | `chirpers14-t4` v1 |
+| `patches/ensemble-ce1.yaml` | `type: ensemble` | `ce1` | 1976 Boss CE-1 warm JFET preamp + MN3002 fretless bass chorus | `chirpers14-t4` v1 |
+| `patches/ensemble-trichorus.yaml` | `type: ensemble` | `trichorus` | 1982 Dytronics CS-5 3-tap L/C/R stereo flute tri-chorus | `chirpers14-t4` v1 |

@@ -1,0 +1,33 @@
+{
+  "about": "1976 Boss CE-1 warm JFET preamp + lush MN3002 BBD chorus on fretless bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "fretless",
+          "body": 0.6,
+          "bright": 0.52,
+          "sustain": 0.74,
+          "spread": 0.45,
+          "slap": 0.55,
+          "bend": 0.0,
+          "bow": 0.0
+        }
+      }
+    ],
+    "amp": "8ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "kind": "ce1",
+      "rate": 0.42,
+      "depth": 0.74,
+      "tone": 0.66,
+      "spread": 0.86,
+      "warmth": 0.78,
+      "mix": 0.68
+    }
+  ]
+}

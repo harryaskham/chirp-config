@@ -1,0 +1,33 @@
+{
+  "about": "1982 Roland Juno-60 MN3009 dual-triangle opposite-phase creamy stereo BBD chorus",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.12,
+          "sub": 0.22,
+          "drive": 0.22,
+          "spread": 0.3,
+          "cutoff": 0.7,
+          "res": 0.24,
+          "mod_amt": 0.16
+        }
+      }
+    ],
+    "amp": "18ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "kind": "juno",
+      "rate": 0.48,
+      "depth": 0.72,
+      "tone": 0.76,
+      "spread": 0.92,
+      "warmth": 0.36,
+      "mix": 0.76
+    }
+  ]
+}

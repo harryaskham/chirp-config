@@ -1,0 +1,45 @@
+{
+  "about": "Humpback submarine resonant harmonic vocalization with deep water-column glides",
+  "synth": {
+    "lfo": {
+      "tm": {
+        "wave": "tri",
+        "rate": 0.22
+      }
+    },
+    "layers": [
+      {
+        "type": "bio",
+        "bio": {
+          "kind": "whale",
+          "density": 0.65,
+          "spread": 0.78,
+          "activity": 0.52,
+          "timbre": {
+            "value": 0.48,
+            "mod": [
+              {
+                "src": "lfo.tm",
+                "amount": 0.34
+              }
+            ]
+          },
+          "motion": 0.65
+        }
+      }
+    ],
+    "amp": "90ms 0 1 420ms"
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "kind": "solina",
+      "rate": 0.32,
+      "depth": 0.58,
+      "tone": 0.68,
+      "spread": 0.85,
+      "warmth": 0.3,
+      "mix": 0.42
+    }
+  ]
+}

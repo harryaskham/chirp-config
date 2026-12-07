@@ -1,0 +1,28 @@
+{
+  "about": "Buckled-tymbal stridulating insect summer chorus exciting tuned abdominal air sacs",
+  "synth": {
+    "layers": [
+      {
+        "type": "bio",
+        "bio": {
+          "kind": "cicada",
+          "density": 0.74,
+          "spread": 0.84,
+          "activity": 0.72,
+          "timbre": 0.68,
+          "motion": 0.55
+        }
+      }
+    ],
+    "amp": "30ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.42,
+      "damp": 0.48,
+      "mix": 0.2
+    }
+  ]
+}

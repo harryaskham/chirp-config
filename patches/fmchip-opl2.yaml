@@ -1,0 +1,42 @@
+{
+  "about": "1985 AdLib / Sound Blaster YM3812 4-waveform DOS game FM synth",
+  "synth": {
+    "lfo": {
+      "mw": {
+        "wave": "tri",
+        "rate": 0.38
+      }
+    },
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "opl2",
+          "dac_grit": 0.42,
+          "spread": 0.72,
+          "index": 0.64,
+          "feedback": 0.42,
+          "morph": {
+            "value": 0.55,
+            "mod": [
+              {
+                "src": "lfo.mw",
+                "amount": 0.35
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "6ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "stairwell",
+      "size": 0.4,
+      "damp": 0.48,
+      "mix": 0.16
+    }
+  ]
+}

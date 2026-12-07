@@ -1,0 +1,28 @@
+{
+  "about": "1987 Yamaha YM2414/TX81Z 8-waveform non-sinusoidal metallic 4-op FM synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "fmchip",
+        "fmchip": {
+          "kind": "opz",
+          "dac_grit": 0.48,
+          "spread": 0.78,
+          "index": 0.74,
+          "feedback": 0.78,
+          "morph": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 150ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "abbey",
+      "size": 0.48,
+      "damp": 0.42,
+      "mix": 0.2
+    }
+  ]
+}
