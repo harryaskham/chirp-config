@@ -1,0 +1,20 @@
+{
+  "about": "Crystalline harmonic glass-harp microsound grain cloud (type: microsound, glass).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "glass",
+          "density": 0.72,
+          "size": 0.55,
+          "spray": 0.45,
+          "freeze": 0.3,
+          "shimmer": 0.68,
+          "tone": 0.76
+        }
+      }
+    ],
+    "amp": "40ms 0 0.88 480ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Warm wow-and-flutter spliced magnetic tape grain loop (type: microsound, tape).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "tape",
+          "density": 0.6,
+          "size": 0.68,
+          "spray": 0.42,
+          "freeze": 0.35,
+          "shimmer": 0.32,
+          "tone": 0.54
+        }
+      }
+    ],
+    "amp": "50ms 0 0.88 480ms"
+  }
+}

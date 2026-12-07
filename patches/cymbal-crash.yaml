@@ -1,0 +1,20 @@
+{
+  "about": "18-inch thin dark B20 bronze crash cymbal with von Karman shimmer bloom (type: cymbal, crash).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cymbal",
+        "cymbal": {
+          "kind": "crash",
+          "open": 0.95,
+          "pos": 0.85,
+          "shimmer": 0.78,
+          "size": 0.56,
+          "stick": 0.68,
+          "trash": 0.3
+        }
+      }
+    ],
+    "amp": "1ms 0 1 1400ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Shimmering inharmonic struck bronze metallic grain texture (type: microsound, metal).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "metal",
+          "density": 0.76,
+          "size": 0.42,
+          "spray": 0.58,
+          "freeze": 0.2,
+          "shimmer": 0.72,
+          "tone": 0.78
+        }
+      }
+    ],
+    "amp": "20ms 0 0.88 420ms"
+  }
+}

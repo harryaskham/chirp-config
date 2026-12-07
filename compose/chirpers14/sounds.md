@@ -454,3 +454,28 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/harmtrem-optotrem.yaml` | `type: analog` + `harmtrem` | `prophet5` + `optotrem` | 1964 Fender Blackface optical neon-CdS photocell asymmetric swampy tremolo | `chirpers14-t2` v13 |
 | `patches/harmtrem-suitcase.yaml` | `type: subharm` + `harmtrem` | `undertone` + `suitcase` | 1973 Rhodes Suitcase stereo L/R opposite-phase auto-panning harmonic pad | `chirpers14-t2` v13 |
 | `patches/harmtrem-biastrem.yaml` | `type: flute` + `harmtrem` | `concert` + `biastrem` | 1959 Vox AC15/Princeton EL84 cathode bias-wiggle harmonic sag tremolo | `chirpers14-t2` v13 |
+
+## Microsound clouds, B20 bronze cymbals, through-zero flangers & STFT spectral FX (`microsound`, `cymbal`, `flanger`, `spectra`, pin `c90ada0c`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/microsound-cello.yaml` | `type: microsound` | `cello` | Asymmetric multi-grain bowed cello shimmer cloud | `chirpers14-t3` v1 |
+| `patches/microsound-glass.yaml` | `type: microsound` | `glass` | Crystalline harmonic glass-harp microsound cloud | `chirpers14-t3` v1 |
+| `patches/microsound-choir.yaml` | `type: microsound` | `choir` | Cathedral formant-vowel granular choir cloud | `chirpers14-t3` v1 |
+| `patches/microsound-tape.yaml` | `type: microsound` | `tape` | Warm wow-and-flutter spliced tape grain loop | `chirpers14-t3` v1 |
+| `patches/microsound-metal.yaml` | `type: microsound` | `metal` | Shimmering inharmonic struck bronze grain texture | `chirpers14-t3` v1 |
+| `patches/cymbal-hihat.yaml` | `type: cymbal` | `hihat` | 14-inch Turkish B20 bronze paired hi-hat with live foot-pedal open/choke | `chirpers14-t3` v1 |
+| `patches/cymbal-ride.yaml` | `type: cymbal` | `ride` | 22-inch hand-hammered jazz ride with brass sizzle rivets | `chirpers14-t3` v1 |
+| `patches/cymbal-crash.yaml` | `type: cymbal` | `crash` | 18-inch thin dark B20 bronze crash with von Karman shimmer | `chirpers14-t3` v1 |
+| `patches/cymbal-china.yaml` | `type: cymbal` | `china` | 20-inch upturned-flange trashy Wuhan China cymbal | `chirpers14-t3` v1 |
+| `patches/cymbal-splash.yaml` | `type: cymbal` | `splash` | 10-inch bright fast-blooming bronze accent splash | `chirpers14-t3` v1 |
+| `patches/flanger-tzf.yaml` | `type: flanger` | `tzf` | 1966 Abbey Road dual-deck through-zero tape flanged synth pad | `chirpers14-t3` v1 |
+| `patches/flanger-mistress.yaml` | `type: flanger` | `mistress` | 1976 EHX Electric Mistress silky liquid BBD chord pluck | `chirpers14-t3` v1 |
+| `patches/flanger-ada.yaml` | `type: flanger` | `ada` | 1977 A/DA Flanger 16:1 hollow negative-feedback jet synth | `chirpers14-t3` v1 |
+| `patches/flanger-jet.yaml` | `type: flanger` | `jet` | Counter-sweeping 180-deg stereo through-zero 3D psychedelic jet pad | `chirpers14-t3` v1 |
+| `patches/flanger-chord.yaml` | `type: flanger` | `chord` | Pitched regenerative metallic comb resonator flanger | `chirpers14-t3` v1 |
+| `patches/spectra-blur.yaml` | `type: spectra` | `blur` | 1024-pt STFT GRM Evolution liquid spectral smear glass pad | `chirpers14-t3` v1 |
+| `patches/spectra-sieve.yaml` | `type: spectra` | `sieve` | 1024-pt STFT pitched harmonic-comb sieve turning noise into bells | `chirpers14-t3` v1 |
+| `patches/spectra-robot.yaml` | `type: spectra` | `robot` | 1024-pt STFT IRCAM phase-locked glassy metallic robotizer | `chirpers14-t3` v1 |
+| `patches/spectra-contrast.yaml` | `type: spectra` | `contrast` | 1024-pt STFT spectral peak sharpener & airy whisper gate | `chirpers14-t3` v1 |
+| `patches/spectra-stretch.yaml` | `type: spectra` | `stretch` | 1024-pt STFT nonlinear FFT bin warp morphing partials into bells | `chirpers14-t3` v1 |

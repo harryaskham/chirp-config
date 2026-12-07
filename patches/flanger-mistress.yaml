@@ -1,0 +1,16 @@
+{
+  "about": "1976 EHX Electric Mistress silky liquid BBD flanged chord pluck (type: flanger, mistress).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.6s",
+        "bright": 0.72
+      }
+    ],
+    "amp": "4ms 0 0.90 320ms"
+  },
+  "fx": [
+    "flanger kind=mistress rate=0.32 depth=0.82 manual=0.45 feedback=0.64 spread=0.72 warmth=0.44 mix=0.84"
+  ]
+}

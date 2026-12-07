@@ -1,0 +1,20 @@
+{
+  "about": "Ethereal cathedral formant-vowel granular choir cloud (type: microsound, choir).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "choir",
+          "density": 0.65,
+          "size": 0.7,
+          "spray": 0.38,
+          "freeze": 0.4,
+          "shimmer": 0.52,
+          "tone": 0.62
+        }
+      }
+    ],
+    "amp": "80ms 0 0.86 600ms"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "about": "1966 Abbey Road dual-deck through-zero tape flanged synth pad (type: flanger, tzf).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.66
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3400Hz",
+        "q": 1.2
+      }
+    ],
+    "amp": "20ms 0 0.88 380ms"
+  },
+  "fx": [
+    "flanger kind=tzf rate=0.28 depth=0.92 manual=0.50 feedback=0.52 spread=0.78 warmth=0.38 mix=0.88"
+  ]
+}

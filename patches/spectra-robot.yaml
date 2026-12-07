@@ -1,0 +1,16 @@
+{
+  "about": "1024-pt STFT IRCAM phase-locked glassy metallic robotizer (type: spectra, robot).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.66
+      }
+    ],
+    "amp": "8ms 0 0.90 240ms"
+  },
+  "fx": [
+    "spectra kind=robot amount=0.94 tune=0.50 tilt=0.12 spread=0.72 feedback=0.42 mix=0.90"
+  ]
+}

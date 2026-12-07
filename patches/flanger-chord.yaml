@@ -1,0 +1,16 @@
+{
+  "about": "Pitched regenerative metallic comb resonator flanger (type: flanger, chord).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.0s",
+        "bright": 0.76
+      }
+    ],
+    "amp": "3ms 0 0.88 260ms"
+  },
+  "fx": [
+    "flanger kind=chord rate=0.18 depth=0.22 manual=0.36 feedback=0.78 spread=0.68 warmth=0.30 mix=0.86"
+  ]
+}

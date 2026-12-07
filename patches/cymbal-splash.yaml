@@ -1,0 +1,20 @@
+{
+  "about": "10-inch bright fast-blooming B20 bronze liquid accent splash (type: cymbal, splash).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cymbal",
+        "cymbal": {
+          "kind": "splash",
+          "open": 0.88,
+          "pos": 0.65,
+          "shimmer": 0.62,
+          "size": 0.22,
+          "stick": 0.76,
+          "trash": 0.18
+        }
+      }
+    ],
+    "amp": "1ms 0 1 650ms"
+  }
+}

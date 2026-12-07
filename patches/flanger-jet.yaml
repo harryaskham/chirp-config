@@ -1,0 +1,27 @@
+{
+  "about": "Counter-sweeping 180-deg stereo through-zero 3D psychedelic jet pad (type: flanger, jet).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.64
+      },
+      {
+        "type": "noise",
+        "level": 0.08
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "4800Hz",
+        "q": 1.2
+      }
+    ],
+    "amp": "25ms 0 0.88 420ms"
+  },
+  "fx": [
+    "flanger kind=jet rate=0.44 depth=0.95 manual=0.50 feedback=0.58 spread=0.94 warmth=0.36 mix=0.90"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "14-inch Turkish B20 bronze paired hi-hat with live foot-pedal open/choke (type: cymbal, hihat).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cymbal",
+        "cymbal": {
+          "kind": "hihat",
+          "open": 0.18,
+          "pos": 0.55,
+          "shimmer": 0.55,
+          "size": 0.44,
+          "stick": 0.74,
+          "trash": 0.24
+        }
+      }
+    ],
+    "amp": "1ms 0 1 620ms"
+  }
+}

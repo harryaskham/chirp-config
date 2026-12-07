@@ -1,0 +1,23 @@
+{
+  "about": "1024-pt STFT GRM Evolution liquid per-bin spectral smear glass pad (type: spectra, blur).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "glass",
+          "density": 0.68,
+          "size": 0.56,
+          "spray": 0.4,
+          "freeze": 0.25,
+          "shimmer": 0.62,
+          "tone": 0.74
+        }
+      }
+    ],
+    "amp": "45ms 0 0.86 580ms"
+  },
+  "fx": [
+    "spectra kind=blur amount=0.84 tune=0.55 tilt=0.18 spread=0.82 feedback=0.70 mix=0.92"
+  ]
+}

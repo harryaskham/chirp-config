@@ -1,0 +1,23 @@
+{
+  "about": "1977 A/DA Flanger 16:1 hyper-wide hollow negative-feedback jet synth (type: flanger, ada).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.68
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "4200Hz",
+        "q": 1.4
+      }
+    ],
+    "amp": "10ms 0 0.90 260ms"
+  },
+  "fx": [
+    "flanger kind=ada rate=0.38 depth=0.90 manual=0.48 feedback=-0.72 spread=0.76 warmth=0.32 mix=0.88"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Asymmetric multi-grain bowed cello shimmer cloud (type: microsound, cello).",
+  "synth": {
+    "layers": [
+      {
+        "type": "microsound",
+        "microsound": {
+          "kind": "cello",
+          "density": 0.68,
+          "size": 0.62,
+          "spray": 0.34,
+          "freeze": 0.25,
+          "shimmer": 0.45,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "60ms 0 0.88 520ms"
+  }
+}

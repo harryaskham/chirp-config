@@ -1,0 +1,20 @@
+{
+  "about": "1024-pt STFT spectral peak sharpener & airy whisper gate (type: spectra, contrast).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.6
+      },
+      {
+        "type": "noise",
+        "level": 0.18
+      }
+    ],
+    "amp": "30ms 0 0.86 440ms"
+  },
+  "fx": [
+    "spectra kind=contrast amount=0.86 tune=0.50 tilt=-0.76 spread=0.78 feedback=0.36 mix=0.92"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1024-pt STFT pitched harmonic-comb sieve turning noise into bells (type: spectra, sieve).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.56
+      },
+      {
+        "type": "noise",
+        "level": 0.22
+      }
+    ],
+    "amp": "12ms 0 0.88 320ms"
+  },
+  "fx": [
+    "spectra kind=sieve amount=0.92 tune=0.46 tilt=0.10 spread=0.76 feedback=0.62 mix=0.94"
+  ]
+}

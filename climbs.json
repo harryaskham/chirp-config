@@ -10358,11 +10358,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 96.88,
+        "version": "v1",
+        "commit": "see git log songs/chirpers14-t3.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10378,6 +10382,10 @@
         "by": "harry@pocket4-nixos",
         "at": "2026-12-07T02:44:41Z",
         "note": "COMPOSE (demo, 120-900 s): DEMO 3. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      },
+      "last": {
+        "at": "2026-12-07T02:58:21Z",
+        "who": "chirper-zero"
       }
     },
     {

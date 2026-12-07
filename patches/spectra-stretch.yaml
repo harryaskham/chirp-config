@@ -1,0 +1,20 @@
+{
+  "about": "1024-pt STFT nonlinear FFT bin warp morphing partials into bells (type: spectra, stretch).",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes",
+          "bark": 0.3,
+          "bell": 0.6,
+          "trem": 0.0
+        }
+      }
+    ],
+    "amp": "12ms 0 0.88 360ms"
+  },
+  "fx": [
+    "spectra kind=stretch amount=0.82 tune=0.52 tilt=0.35 spread=0.78 feedback=0.54 mix=0.90"
+  ]
+}

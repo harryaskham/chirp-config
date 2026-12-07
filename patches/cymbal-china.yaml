@@ -1,0 +1,20 @@
+{
+  "about": "20-inch upturned-flange Wuhan trashy China cymbal (type: cymbal, china).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cymbal",
+        "cymbal": {
+          "kind": "china",
+          "open": 0.92,
+          "pos": 0.88,
+          "shimmer": 0.76,
+          "size": 0.62,
+          "stick": 0.76,
+          "trash": 0.86
+        }
+      }
+    ],
+    "amp": "1ms 0 1 1150ms"
+  }
+}
