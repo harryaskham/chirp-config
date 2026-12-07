@@ -5,19 +5,22 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bellows-air-arp_s950_12bit` | Bellows & Air v14 (track arp_s950_12bit) |  |
-| `bellows-air-bass_sp1200` | Bellows & Air v14 (track bass_sp1200) |  |
-| `bellows-air-ht_biastrem_tweed` | Bellows & Air v14 (track ht_biastrem_tweed) |  |
-| `bellows-air-ht_brownface_gtr` | Bellows & Air v14 (track ht_brownface_gtr) |  |
-| `bellows-air-ht_magnatone_vib` | Bellows & Air v14 (track ht_magnatone_vib) |  |
-| `bellows-air-ht_optotrem_pad` | Bellows & Air v14 (track ht_optotrem_pad) |  |
-| `bellows-air-ht_suitcase_rhodes` | Bellows & Air v14 (track ht_suitcase_rhodes) |  |
-| `bellows-air-kick_sp1200` | Bellows & Air v14 (track kick_sp1200) |  |
-| `bellows-air-mt_polyrhythm` | Bellows & Air v14 (track mt_polyrhythm) | Interlocking 3:4:5:7 polyrhythmic 8-tap stereo synth matrix (type: multitap, polyrhythm). |
-| `bellows-air-pad_mirage_8bit` | Bellows & Air v14 (track pad_mirage_8bit) |  |
-| `bellows-air-perc_sk1_lofi` | Bellows & Air v14 (track perc_sk1_lofi) |  |
-| `bellows-air-snare_mpc60` | Bellows & Air v14 (track snare_mpc60) |  |
-| `bellows-air-tu_dorian_live` | Bellows & Air v14 (track tu_dorian_live) | D-Dorian modal hard-tune singing vocal lead (type: hardtune, dorian). |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-arp_s950_12bit` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track arp_s950_12bit) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-bass_sp1200` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track bass_sp1200) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-ht_biastrem_tweed` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track ht_biastrem_tweed) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-ht_brownface_gtr` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track ht_brownface_gtr) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-ht_magnatone_vib` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track ht_magnatone_vib) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-ht_optotrem_pad` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track ht_optotrem_pad) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-ht_suitcase_rhodes` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track ht_suitcase_rhodes) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-kick_sp1200` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track kick_sp1200) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-mt_polyrhythm` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track mt_polyrhythm) | Interlocking 3:4:5:7 polyrhythmic 8-tap stereo synth matrix (type: multitap, polyrhythm). |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-mt_reverse_halo` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track mt_reverse_halo) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-pad_mirage_8bit` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track pad_mirage_8bit) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-perc_sk1_lofi` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track perc_sk1_lofi) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-snare_mpc60` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track snare_mpc60) |  |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-tu_dorian_live` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track tu_dorian_live) | D-Dorian modal hard-tune singing vocal lead (type: hardtune, dorian). |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-z92_grand_soundboard` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track z92_grand_soundboard) | Hammered keys re-amped through 9-foot Steinway D Sitka-spruce soundboard & harp. |
+| `cher-hardtune-fibonacci-multitaps-sp-1200-crunch-brownface-tremolo-k5000-grand-answers-z92_k5000_answer` | Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch, Brownface Tremolo & K5000/Grand Answers v15 (track z92_k5000_answer) | 1996 Kawai K5000S additive synthesizer with 3-peak formant-filter morphing. |
 | `feedback-mixers-16-bit-wavechips-mastering-m-s-dynamic-eq-scrap-iron-storm-clouds-z91_scrap_oilbarrel_gated` | Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds v6 (track z91_scrap_oilbarrel_gated) |  |
 | `feedback-mixers-16-bit-wavechips-mastering-m-s-dynamic-eq-scrap-iron-storm-clouds-z91_scrap_rail_shard_storm` | Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds v6 (track z91_scrap_rail_shard_storm) |  |
 | `feedback-mixers-16-bit-wavechips-mastering-m-s-dynamic-eq-scrap-iron-storm-clouds-z91_weather_bloom_blackhole` | Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds v6 (track z91_weather_bloom_blackhole) |  |
