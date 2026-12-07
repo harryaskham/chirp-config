@@ -10392,7 +10392,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds",
+      "reference": "chirpers — Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10413,7 +10413,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds",
+        "title": "Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media",
         "track": 4,
         "year": 2026
       },
