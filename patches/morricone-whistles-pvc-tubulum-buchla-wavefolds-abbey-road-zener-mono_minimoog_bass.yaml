@@ -1,0 +1,43 @@
+{
+ "fx": [
+  {
+   "crosstalk": 0.18,
+   "drive": 0.54,
+   "high": 0.44,
+   "kind": "api",
+   "low": 0.62,
+   "mix": 0.85,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "220ms",
+   "s": 0.94
+  },
+  "layers": [
+   {
+    "monosynth": {
+     "cutoff": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.cut"
+       }
+      ],
+      "value": 0.5
+     },
+     "glide": 0.22,
+     "spread": 0.35,
+     "sync": 0.42
+    },
+    "type": "monosynth"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track mono_minimoog_bass): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cut`): give the track that plays it `auto: {cut: \u2026}`, as the song does."
+}

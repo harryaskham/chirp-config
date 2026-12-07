@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "crosstalk": 0.16,
+   "drive": 0.58,
+   "high": 0.62,
+   "kind": "ssl",
+   "low": 0.44,
+   "mix": 0.84,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "snare": {
+     "damp": 0.24,
+     "shell": 0.72,
+     "wires": 0.8
+    },
+    "type": "snare"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track snare_ssl): every extends and override resolved, so it stands by itself."
+}

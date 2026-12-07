@@ -1,0 +1,49 @@
+{
+ "about": "Real-time 2.0x (+12 st) octave-up varispeed double-time shimmer pad (z87) BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tw_double_78): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "feedback": 0.2,
+   "kind": "double",
+   "mix": 0.72,
+   "spread": 0.7,
+   "tone": 0.84,
+   "type": "timewarp",
+   "window": 0.62
+  },
+  {
+   "crosstalk": 0.24,
+   "high": 0.52,
+   "kind": "emi",
+   "low": 0.42,
+   "mix": 0.8,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "280ms",
+   "s": 0.86
+  },
+  "filters": [
+   {
+    "cutoff": "2800Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.75,
+    "wave": "triangle"
+   },
+   {
+    "detune": 5,
+    "level": 0.45,
+    "wave": "saw"
+   }
+  ]
+ }
+}

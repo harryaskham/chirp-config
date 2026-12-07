@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "feedback": 0.32,
+   "kind": "reverse",
+   "mix": 0.82,
+   "spread": 0.8,
+   "tone": 0.72,
+   "type": "timewarp",
+   "window": 0.58
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "30ms",
+   "r": "280ms"
+  },
+  "layers": [
+   {
+    "sid": {
+     "cutoff": 0.64,
+     "grit": 0.2,
+     "kind": "sid8580",
+     "pw": 0.5,
+     "res": 0.38,
+     "ring": 0.18
+    },
+    "type": "sid"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Analog Monosynths, Console Iron, 8-Bit SID & Timewarp v3 (track z87_timewarp_reverse): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,57 @@
+{
+ "about": "Cableguys HalfTime / Gross Beat 0.5x (-12 st) octave-down timewarp synth (z87) BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tw_halftime_dnb): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`win`): give the track that plays it `auto: {win: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.16,
+   "mix": 0.72,
+   "spread": 0.58,
+   "tone": 0.78,
+   "type": "timewarp",
+   "window": {
+    "mod": [
+     {
+      "amount": 0.3,
+      "src": "auto.win"
+     }
+    ],
+    "value": 0.65
+   }
+  },
+  {
+   "crosstalk": 0.22,
+   "drive": 0.44,
+   "high": 0.48,
+   "kind": "ssl",
+   "low": 0.5,
+   "mix": 0.8,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "14ms",
+   "r": "320ms",
+   "s": 0.88
+  },
+  "filters": [
+   {
+    "cutoff": "2600Hz",
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.75,
+    "wave": "saw"
+   },
+   {
+    "detune": 7,
+    "level": 0.5,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

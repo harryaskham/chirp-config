@@ -1,0 +1,57 @@
+{
+ "about": "William Basinski Disintegration Loops stereo tape micro-loop with wow & oxide decay (z87) BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tw_melt_valley): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`tn`): give the track that plays it `auto: {tn: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.4,
+   "kind": "melt",
+   "mix": 0.74,
+   "spread": 0.8,
+   "tone": {
+    "mod": [
+     {
+      "amount": 0.5,
+      "src": "auto.tn"
+     }
+    ],
+    "value": 0.5
+   },
+   "type": "timewarp",
+   "window": 0.78
+  },
+  {
+   "crosstalk": 0.26,
+   "high": 0.44,
+   "kind": "pultec",
+   "low": 0.46,
+   "mix": 0.8,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "480ms",
+   "s": 0.86
+  },
+  "filters": [
+   {
+    "cutoff": "2200Hz",
+    "q": 0.7
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.72,
+    "wave": "triangle"
+   },
+   {
+    "detune": -5,
+    "level": 0.42,
+    "wave": "saw"
+   }
+  ]
+ }
+}

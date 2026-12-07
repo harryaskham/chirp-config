@@ -1,0 +1,58 @@
+{
+ "about": "1982 MOS 6581 Commodore 64 SID warm nonlinear FET 12 dB/oct SVF lead (z87) BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track sid6581_lead): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cut`, `dr`, `pw`): give the track that plays it `auto: {cut: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "crosstalk": 0.22,
+   "drive": {
+    "mod": [
+     {
+      "amount": 0.5,
+      "src": "auto.dr"
+     }
+    ],
+    "value": 0.5
+   },
+   "high": 0.46,
+   "low": 0.48,
+   "mix": 0.82,
+   "type": "console"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "240ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "sid": {
+     "cutoff": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.cut"
+       }
+      ],
+      "value": 0.5
+     },
+     "grit": 0.4,
+     "pw": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.pw"
+       }
+      ],
+      "value": 0.5
+     },
+     "res": 0.46
+    },
+    "type": "sid"
+   }
+  ]
+ }
+}
