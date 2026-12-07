@@ -1,0 +1,22 @@
+{
+  "about": "Sub-octave side-mouth bilabial lip-reed wobble through live sweepable oral cavity (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "beatbox",
+        "beatbox": {
+          "kind": "liproll",
+          "mouth": 0.42,
+          "tight": 0.38,
+          "pressure": 0.88,
+          "prox": 0.68,
+          "grit": 0.46
+        }
+      }
+    ],
+    "amp": "4ms 0 0.94 260ms"
+  },
+  "fx": [
+    "phasebank kind=jetphase rate=0.32 depth=0.68 color=0.58 center=0.45 spread=0.55 mix=0.42"
+  ]
+}

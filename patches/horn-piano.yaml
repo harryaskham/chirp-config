@@ -1,0 +1,30 @@
+{
+  "about": "Open-lid Steinway spruce soundboard & 6 sympathetic cast-iron harp string resonators (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.56,
+        "detune": -4
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3600Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "16ms 0 0.88 380ms"
+  },
+  "fx": [
+    "horn kind=piano flare=0.68 drive=0.28 space=0.76 color=0.55 spread=0.78 mix=0.85",
+    "phasebank kind=biphase rate=0.26 depth=0.68 color=0.52 center=0.50 spread=0.82 mix=0.48"
+  ]
+}

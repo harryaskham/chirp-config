@@ -1,0 +1,19 @@
+{
+  "about": "Alveolar tongue-tip t-click + live-chokeable sibilant ts/tsh vocal hi-hat (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "beatbox",
+        "beatbox": {
+          "kind": "tshat",
+          "mouth": 0.68,
+          "tight": 0.76,
+          "pressure": 0.8,
+          "prox": 0.3,
+          "grit": 0.48
+        }
+      }
+    ],
+    "amp": "1ms 0 1 120ms"
+  }
+}

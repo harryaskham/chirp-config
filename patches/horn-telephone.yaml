@@ -1,0 +1,29 @@
+{
+  "about": "1955 Western Electric 500-series carbon-button handset bandpass keys (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.75
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.45,
+        "detune": 4
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3400Hz",
+        "q": 0.75
+      }
+    ],
+    "amp": "8ms 0 0.88 240ms"
+  },
+  "fx": [
+    "horn kind=telephone flare=0.62 drive=0.45 space=0.48 color=0.56 spread=0.54 mix=0.78"
+  ]
+}

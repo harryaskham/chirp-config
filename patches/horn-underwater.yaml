@@ -1,0 +1,30 @@
+{
+  "about": "Submarine hydrophone deep-water absorption & resonant ceramic pool-wall pressure dome (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.66
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.58,
+        "detune": 7
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2800Hz",
+        "q": 0.75
+      }
+    ],
+    "amp": "24ms 0 0.86 460ms"
+  },
+  "fx": [
+    "horn kind=underwater flare=0.46 drive=0.30 space=0.80 color=0.62 spread=0.82 mix=0.86",
+    "phasebank kind=compacta rate=0.22 depth=0.74 color=0.58 center=0.46 spread=0.85 mix=0.52"
+  ]
+}

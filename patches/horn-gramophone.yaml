@@ -1,0 +1,29 @@
+{
+  "about": "1925 Victor Orthophonic exponential brass horn & mica diaphragm re-amping synth (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.48,
+        "detune": 6
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3200Hz",
+        "q": 0.8
+      }
+    ],
+    "amp": "14ms 0 0.88 280ms"
+  },
+  "fx": [
+    "horn kind=gramophone flare=0.64 drive=0.42 space=0.58 color=0.60 spread=0.62 mix=0.82"
+  ]
+}

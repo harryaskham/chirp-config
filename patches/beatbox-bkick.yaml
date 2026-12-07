@@ -1,0 +1,22 @@
+{
+  "about": "Physical human vocal-percussion bilabial plosive B-kick with SM58 proximity punch (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "beatbox",
+        "beatbox": {
+          "kind": "bkick",
+          "mouth": 0.45,
+          "tight": 0.62,
+          "pressure": 0.88,
+          "prox": 0.72,
+          "grit": 0.35
+        }
+      }
+    ],
+    "amp": "1ms 0 1 280ms"
+  },
+  "fx": [
+    "phasebank kind=phase90 rate=0.22 depth=0.30 color=0.25 center=0.35 spread=0.30 mix=0.18"
+  ]
+}

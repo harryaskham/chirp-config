@@ -1,0 +1,29 @@
+{
+  "about": "1960s bullhorn reflex-horn compression driver with street slapback on saw lead (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.76
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.36,
+        "detune": -5
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3800Hz",
+        "q": 0.9
+      }
+    ],
+    "amp": "6ms 0 0.90 220ms"
+  },
+  "fx": [
+    "horn kind=megaphone flare=0.70 drive=0.52 space=0.55 color=0.58 spread=0.58 mix=0.80"
+  ]
+}

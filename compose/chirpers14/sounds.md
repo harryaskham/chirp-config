@@ -584,3 +584,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/timewarp-double.yaml` | `type: osc` + `timewarp` | `double` | Real-time 2.0x (+12 st) octave-up varispeed double-time shimmer pad | `chirpers14-t3` v3 |
 | `patches/timewarp-slip.yaml` | `type: osc` + `timewarp` | `slip` | OP-1 / Chase Bliss Blooper smooth sinusoidal forward/reverse varispeed pendulum | `chirpers14-t3` v3 |
 | `patches/timewarp-melt.yaml` | `type: osc` + `timewarp` | `melt` | William Basinski Disintegration Loops stereo tape micro-loop with wow & oxide decay | `chirpers14-t3` v3 |
+
+## Human vocal percussion & physical acoustic horn chambers (`beatbox`, `horn`, pin `da42ab9a`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/beatbox-bkick.yaml` | `type: beatbox` + `phasebank` | `bkick` + `phase90` | Bilabial plosive human B-kick with SM58 close-mic proximity punch | `chirpers14-t3` v4 |
+| `patches/beatbox-ksnare.yaml` | `type: beatbox` + `horn` | `ksnare` + `megaphone` | Velar ejective K-rimshot + turbulent labiodental pf-snare vocal percussion | `chirpers14-t3` v4 |
+| `patches/beatbox-tshat.yaml` | `type: beatbox` | `tshat` | Alveolar tongue-tip t-click + live-chokeable sibilant ts/tsh vocal hi-hat | `chirpers14-t3` v4 |
+| `patches/beatbox-liproll.yaml` | `type: beatbox` + `phasebank` | `liproll` + `jetphase` | Sub-octave side-mouth bilabial lip-reed wobble through sweepable oral cavity | `chirpers14-t3` v4 |
+| `patches/beatbox-throatbass.yaml` | `type: beatbox` + `horn` | `throatbass` + `telephone` | Ventricular false-vocal-fold f0/2 subharmonic vowel growl through handset | `chirpers14-t3` v4 |
+| `patches/horn-gramophone.yaml` | `type: osc` + `horn` | `gramophone` | 1925 Victor Orthophonic exponential brass horn & mica diaphragm re-amping | `chirpers14-t3` v4 |
+| `patches/horn-megaphone.yaml` | `type: osc` + `horn` | `megaphone` | 1960s bullhorn reflex-horn compression driver with concrete street slapback | `chirpers14-t3` v4 |
+| `patches/horn-telephone.yaml` | `type: osc` + `horn` | `telephone` | 1955 Western Electric 500-series carbon-button handset bandpass synth | `chirpers14-t3` v4 |
+| `patches/horn-piano.yaml` | `type: osc` + `horn` + `phasebank` | `piano` + `biphase` | Open-lid Steinway spruce soundboard & 6 sympathetic cast-iron harp resonators | `chirpers14-t3` v4 |
+| `patches/horn-underwater.yaml` | `type: osc` + `horn` + `phasebank` | `underwater` + `compacta` | Submarine hydrophone deep-water absorption & ceramic pool-wall pressure dome | `chirpers14-t3` v4 |

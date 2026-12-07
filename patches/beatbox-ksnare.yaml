@@ -1,0 +1,22 @@
+{
+  "about": "Velar ejective K-rimshot transient + turbulent labiodental pf-snare vocal percussion (z88)",
+  "synth": {
+    "layers": [
+      {
+        "type": "beatbox",
+        "beatbox": {
+          "kind": "ksnare",
+          "mouth": 0.6,
+          "tight": 0.68,
+          "pressure": 0.86,
+          "prox": 0.45,
+          "grit": 0.55
+        }
+      }
+    ],
+    "amp": "1ms 0 1 200ms"
+  },
+  "fx": [
+    "horn kind=megaphone flare=0.72 drive=0.35 space=0.40 color=0.45 spread=0.45 mix=0.28"
+  ]
+}
