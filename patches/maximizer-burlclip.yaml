@@ -1,0 +1,31 @@
+{
+  "about": "Burl B2 Bomber ADC converter transformer soft-clipper on slap bass (maximizer burlclip).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "slaprom",
+          "dac": 0.25,
+          "spread": 0.62,
+          "bright": 0.8,
+          "punch": 0.84,
+          "chorus": 0.36
+        }
+      }
+    ],
+    "amp": "2ms 0 1 170ms"
+  },
+  "fx": [
+    {
+      "type": "maximizer",
+      "kind": "burlclip",
+      "push": 0.65,
+      "curve": 0.62,
+      "ceiling": 0.82,
+      "link": 0.8,
+      "air": 0.52,
+      "mix": 0.9
+    }
+  ]
+}

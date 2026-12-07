@@ -1,0 +1,19 @@
+{
+  "about": "Plaits raised-cosine windowed hard-sync formant oscillator lead (macroosc windowsync).",
+  "synth": {
+    "layers": [
+      {
+        "type": "macroosc",
+        "macroosc": {
+          "kind": "windowsync",
+          "lpg": 0.0,
+          "spread": 0.74,
+          "harmonics": 0.42,
+          "timbre": 0.68,
+          "morph": 0.55
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

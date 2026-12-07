@@ -1,0 +1,19 @@
+{
+  "about": "Plaits/Braids 2D dual-axis ratio wavefolded harmonic macro oscillator (macroosc waveterrain).",
+  "synth": {
+    "layers": [
+      {
+        "type": "macroosc",
+        "macroosc": {
+          "kind": "waveterrain",
+          "lpg": 0.0,
+          "spread": 0.78,
+          "harmonics": 0.5,
+          "timbre": 0.72,
+          "morph": 0.48
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "about": "Half-inch 30 IPS Studer mastering tape ceiling & HF bias compression on Novachord pad (maximizer tapeceil).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "novachord",
+          "age": 0.28,
+          "spread": 0.8,
+          "resonator": 0.72,
+          "vibrato": 0.42,
+          "tube": 0.5
+        }
+      }
+    ],
+    "amp": "22ms 0 1 340ms"
+  },
+  "fx": [
+    {
+      "type": "maximizer",
+      "kind": "tapeceil",
+      "push": 0.6,
+      "curve": 0.54,
+      "ceiling": 0.82,
+      "link": 0.85,
+      "air": 0.5,
+      "mix": 0.9
+    }
+  ]
+}

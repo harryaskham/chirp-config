@@ -703,3 +703,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/monitor-boombox.yaml` | `type: edrum` + `monitor` | `syndrum` + `boombox` | Portable twin-driver boombox translation on syndrum groove | `chirpers14-t2` v15 |
 | `patches/monitor-carstereo.yaml` | `type: upright` + `monitor` | `upright` + `carstereo` | Sedan cabin and trunk sub translation on upright bass | `chirpers14-t2` v15 |
 | `patches/monitor-clubpa.yaml` | `type: analog` + `monitor` | `prophet5` + `clubpa` | Concert line-array PA translation on Prophet-5 brass | `chirpers14-t2` v15 |
+
+## Eurorack 3-knob macro-oscillators & mastering maximizers (`macroosc`, `maximizer`, pin `ac7b62b6`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/macroosc-waveterrain.yaml` | `type: macroosc` | `waveterrain` | Plaits/Braids dual-axis ratio wavefolded harmonic macro oscillator | `chirpers14-t4` v7 |
+| `patches/macroosc-chordbank.yaml` | `type: macroosc` | `chordbank` | Single-note 4-oscillator polyphonic morphing chord-table oscillator with subtle LPG | `chirpers14-t4` v7 |
+| `patches/macroosc-windowsync.yaml` | `type: macroosc` | `windowsync` | Raised-cosine windowed hard-sync formant oscillator lead | `chirpers14-t4` v7 |
+| `patches/macroosc-swarmdetune.yaml` | `type: macroosc` | `swarmdetune` | 7-voice stereo pitch-dispersed oscillator swarm with PM swirl | `chirpers14-t4` v7 |
+| `patches/macroosc-twopfm.yaml` | `type: macroosc` | `twopfm` | Through-zero 2-operator linear FM pluck macro with vactrol LPG | `chirpers14-t4` v7 |
+| `patches/maximizer-inflate.yaml` | `type: analog` + `maximizer` | `prophet5` + `inflate` | Waveshaping loudness maximizer on Prophet-5 brass chords | `chirpers14-t4` v7 |
+| `patches/maximizer-ultramax.yaml` | `type: rompler` + `maximizer` | `m1piano` + `ultramax` | Lookahead brickwall maximizer on M1 piano stabs | `chirpers14-t4` v7 |
+| `patches/maximizer-burlclip.yaml` | `type: rompler` + `maximizer` | `slaprom` + `burlclip` | Transformer soft-clipper on slap bass | `chirpers14-t4` v7 |
+| `patches/maximizer-mbpeak.yaml` | `type: edrum` + `maximizer` | `syndrum` + `mbpeak` | 3-band independent peak controller on syndrum groove | `chirpers14-t4` v7 |
+| `patches/maximizer-tapeceil.yaml` | `type: pioneer` + `maximizer` | `novachord` + `tapeceil` | Mastering tape ceiling and HF compression on Novachord pad | `chirpers14-t4` v7 |

@@ -1,0 +1,19 @@
+{
+  "about": "Plaits single-note 4-oscillator polyphonic morphing chord-table bank with subtle LPG decay (macroosc chordbank).",
+  "synth": {
+    "layers": [
+      {
+        "type": "macroosc",
+        "macroosc": {
+          "kind": "chordbank",
+          "lpg": 0.3,
+          "spread": 0.84,
+          "harmonics": 0.85,
+          "timbre": 0.58,
+          "morph": 0.52
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}

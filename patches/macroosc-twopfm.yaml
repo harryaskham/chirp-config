@@ -1,0 +1,19 @@
+{
+  "about": "Plaits through-zero 2-operator linear FM bell/pluck macro with vactrol LPG strike (macroosc twopfm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "macroosc",
+        "macroosc": {
+          "kind": "twopfm",
+          "lpg": 0.55,
+          "spread": 0.72,
+          "harmonics": 0.5,
+          "timbre": 0.7,
+          "morph": 0.42
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

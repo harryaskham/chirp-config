@@ -1,0 +1,19 @@
+{
+  "about": "Plaits 7-voice stereo pitch-dispersed oscillator swarm with PM swirl (macroosc swarmdetune).",
+  "synth": {
+    "layers": [
+      {
+        "type": "macroosc",
+        "macroosc": {
+          "kind": "swarmdetune",
+          "lpg": 0.0,
+          "spread": 0.88,
+          "harmonics": 0.56,
+          "timbre": 0.66,
+          "morph": 0.48
+        }
+      }
+    ],
+    "amp": "18ms 0 1 320ms"
+  }
+}

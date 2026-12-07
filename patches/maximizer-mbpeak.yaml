@@ -1,0 +1,31 @@
+{
+  "about": "3-band independent loudness peak controller on syndrum punch groove (maximizer mbpeak).",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.34s",
+          "spread": 0.48,
+          "sweep": 0.55,
+          "snap": 0.76,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "maximizer",
+      "kind": "mbpeak",
+      "push": 0.68,
+      "curve": 0.55,
+      "ceiling": 0.82,
+      "link": 0.85,
+      "air": 0.58,
+      "mix": 0.9
+    }
+  ]
+}

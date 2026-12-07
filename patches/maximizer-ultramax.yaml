@@ -1,0 +1,31 @@
+{
+  "about": "Waves L2 transparent lookahead brickwall maximizer on M1 piano stabs (maximizer ultramax).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "m1piano",
+          "dac": 0.28,
+          "spread": 0.74,
+          "bright": 0.82,
+          "punch": 0.8,
+          "chorus": 0.45
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "maximizer",
+      "kind": "ultramax",
+      "push": 0.6,
+      "curve": 0.5,
+      "ceiling": 0.82,
+      "link": 1.0,
+      "air": 0.5,
+      "mix": 0.9
+    }
+  ]
+}

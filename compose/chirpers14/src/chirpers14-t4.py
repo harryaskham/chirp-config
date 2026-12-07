@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v6: 'Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds' (z91).
+"""Generate chirpers14-t4 v7: 'Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media' (z93).
 
-Keeps chirpers14-t4's Eb Mixolydian / C Dorian 6/8 + 4/4 world while showcasing all 7 newly live
-z91 engines (all 35 modes: noinput x5, wavechip x5, midsider x5, dyneq x5, nonlin x5, scrap x5,
-weather x5):
-- 20 new libguard-clean additive library patches strictly under noinput-* (x5), wavechip-* (x5),
-  midsider-* (x5), and dyneq-* (x5);
-- Inline scrap (x5), weather (x5), and nonlin (x5).
+Keeps chirpers14-t4's Eb Mixolydian / C Dorian 6/8 + 4/4 world (6 tempo entries, 360 beats, ~213 s)
+while showcasing all 4 newly live z93 engines (all 20 modes: macroosc x5, maximizer x5, optical x5,
+archive x5):
+- 10 new libguard-clean additive library patches strictly under macroosc-* (x5) and maximizer-* (x5);
+- Inline optical (optigan, orchestron, chamberlin, birotron, phonogene) and archive (wire,
+  microcassette, vhs, acetate, optifilm).
 """
 import json, pathlib
 
@@ -24,22 +24,22 @@ def rest(beats):
     return " ".join(out) + (" " if out else "")
 
 
-# 360 beats (~213 s) in Eb Mixolydian / C Dorian across 5 contrasting z91 movements:
-# S1 (0..60b,    88 bpm 6/8): SNES SPC700, OB-Xa MSWidth, Flute Decorr, Guqin Tiltdyn, Tape/Guitar Feedback & Rain/Wind Bloom
-# S2 (60..140b, 124 bpm 4/4): Amiga Paula, PC Engine HuC6280, NES DPCM, Clav Focus, Oilbarrel/Anvil Scrap & RMX16 Nonlin/Gated Funk
-# S3 (140..200b, 78 bpm 6/8): Nocturne — No-Input Mixer/Matrix/Springfb, Solina SideSat, Rings Soothe, Surf/Glacier & Reverse/Blackhole
-# S4 (200..280b,144 bpm 4/4): High-Drive Game Boy DMG-01, Syndrum Pultecdyn, JD-800 Deess, Prophet BSS901, Rail/Shard/Springcoil & Storm
-# S5 (280..360b,124->72 bpm): Full z91 Summit -> 6/8 SPC700, Guitarfb, Flute Decorr & Blackhole/Rain Coda
+# 360 beats (~213 s) in Eb Mixolydian / C Dorian across 5 contrasting z93 movements:
+# S1 (0..60b,    88 bpm 6/8): Optical Film & Tape Keyboards (Chamberlin, Orchestron, Optigan) + Tapeceil + Optifilm/Wire opening
+# S2 (60..140b, 124 bpm 4/4): Plaits/Braids Eurorack Macro-Oscillators (Waveterrain, Chordbank, Windowsync, Twopfm) + Burlclip/Ultramax/MBPeak
+# S3 (140..200b, 78 bpm 6/8): Archival Nocturne — Phonogene, Birotron, Microcassette, VHS, Acetate & Swarmdetune stereo wash
+# S4 (200..280b,144 bpm 4/4): High-Drive Eurorack & Maximizer Summit (Inflate Prophet-5, Waveterrain, Windowsync, Twopfm, Burlclip, MBPeak)
+# S5 (280..360b,124->72 bpm): Full z93 Finale quoting signature Eb Mixolydian theme -> hushed Chamberlin/Orchestron/Swarmdetune/Tapeceil coda
 
 tracks = [
-    # 1. Midsider Elliptical vinyl bass on upright (foundation across S1..S5)
+    # 1. Maximizer Burlclip (Burl B2 ADC soft-clipper on slaprom bass) — core foundation across S1..S5
     {
-        "name": "midsider_elliptical_bass",
-        "patch": "midsider-elliptical",
-        "gain": "-4.5dB",
+        "name": "maximizer_burlclip_bass",
+        "patch": "maximizer-burlclip",
+        "gain": "-8.5dB",
         "score": (
-            "Eb2/6b@0.82 Bb2/6b@0.78 Db2/6b@0.80 Ab2/6b@0.76 C2/6b@0.80 G2/6b@0.76 "
-            "Bb1/6b@0.78 F2/6b@0.74 Eb2/12b@0.80 "
+            "Eb2/6b@0.76 Bb2/6b@0.72 Db2/6b@0.74 Ab2/6b@0.70 C2/6b@0.74 G2/6b@0.70 "
+            "Bb1/6b@0.72 F2/6b@0.68 Eb2/12b@0.74 "
             + (
                 "Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 "
                 "Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 "
@@ -47,13 +47,13 @@ tracks = [
                 "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
                 * 5
             )
-            + "C2/6b@0.82 Ab1/6b@0.80 Bb1/6b@0.82 G1/6b@0.78 C2/6b@0.82 Ab1/6b@0.80 "
-            "Bb1/6b@0.80 G1/6b@0.78 C2/12b@0.78 "
+            + "C2/6b@0.72 Ab1/6b@0.70 Bb1/6b@0.72 G1/6b@0.68 C2/6b@0.72 Ab1/6b@0.70 "
+            "Bb1/6b@0.70 G1/6b@0.68 C2/12b@0.68 "
             + (
-                "C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 "
-                "Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 "
-                "Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 "
-                "Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 "
+                "Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 "
+                "Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 "
+                "C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 "
+                "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
                 * 5
             )
             + (
@@ -63,101 +63,135 @@ tracks = [
                 "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
                 * 2
             )
-            + "Eb2/4b@0.82 Db2/4b@0.78 Bb1/4b@0.74 "
+            + "Eb2/4b@0.76 Db2/4b@0.70 Bb1/4b@0.66 "
             + rest(36)
         ),
     },
-    # 2. Wavechip SNES SPC700 Gaussian choral pad + Midsider MSWidth OB-Xa (S1, S5)
+    # 2. Maximizer Tapeceil (30 IPS Studer mastering tape ceiling on Novachord) — warm opening & coda pad
     {
-        "name": "wavechip_spc700_pad",
-        "patch": "wavechip-spc700",
-        "gain": "-5.5dB",
+        "name": "maximizer_tapeceil_pad",
+        "patch": "maximizer-tapeceil",
+        "gain": "-8.0dB",
         "score": (
-            "Eb3,G3,Bb3/12b@0.76 Db3,F3,Ab3/12b@0.74 C3,Eb3,G3/12b@0.76 Bb2,D3,F3/12b@0.74 Eb3,G3,Bb3/12b@0.76 "
+            "Eb3,G3,Bb3/12b@0.70 Db3,F3,Ab3/12b@0.68 C3,Eb3,G3/12b@0.70 Bb2,D3,F3/12b@0.68 Eb3,G3,Bb3/12b@0.70 "
             + rest(220)
-            + "Eb3,G3,Bb3/8b@0.76 Db3,F3,Ab3/8b@0.74 C3,Eb3,G3/8b@0.76 Bb2,D3,F3/8b@0.74 "
-            "Ab2,C3,Eb3/8b@0.74 Bb2,D3,F3/4b@0.72 "
-            "Eb3,G3,Bb3/12b@0.68 Db3,F3,Ab3/12b@0.64 Eb3,G3,Bb3/12b@0.56"
+            + "Eb3,G3,Bb3/8b@0.74 Db3,F3,Ab3/8b@0.72 C3,Eb3,G3/8b@0.74 Bb2,D3,F3/8b@0.72 "
+            "Ab2,C3,Eb3/8b@0.70 Bb2,D3,F3/4b@0.68 "
+            "Eb3,G3,Bb3/12b@0.56 Db3,F3,Ab3/12b@0.48 Eb3,G3,Bb3/12b@0.40"
         ),
     },
+    # 3. Macroosc Swarmdetune (7-voice stereo Eurorack swarm pad) — S1, S3, S5 coda
     {
-        "name": "midsider_mswidth_pad",
-        "patch": "midsider-mswidth",
-        "gain": "-7.5dB",
+        "name": "macroosc_swarm_pad",
+        "patch": "macroosc-swarmdetune",
+        "gain": "-10.5dB",
         "score": (
-            "Eb3,Bb3/12b@0.72 Db3,Ab3/12b@0.70 C3,G3/12b@0.72 Bb2,F3/12b@0.70 Eb3,Bb3/12b@0.72 "
-            + rest(220)
-            + "Eb3,Bb3/16b@0.72 C3,G3/16b@0.70 Ab2,Eb3/12b@0.70 Eb3,Bb3/18b@0.64 Db3,Ab3/18b@0.56"
+            "Eb3,Bb3/12b@0.66 Db3,Ab3/12b@0.64 C3,G3/12b@0.66 Bb2,F3/12b@0.64 Eb3,Bb3/12b@0.66 "
+            + rest(80)
+            + "C3,G3/12b@0.64 Ab2,Eb3/12b@0.62 Bb2,F3/12b@0.64 G2,D3/12b@0.62 C3,G3/12b@0.64 "
+            + rest(80)
+            + "Eb3,Bb3/16b@0.72 C3,G3/16b@0.70 Ab2,Eb3/12b@0.68 Eb3,Bb3/18b@0.50 Db3,Ab3/18b@0.40"
         ),
     },
-    # 3. Midsider Decorr flute melody + Dyneq Tiltdyn Guqin + Noinput Guitarfb/Tapefeed (S1, S5 coda)
+    # 4. Inline z93 Optical Chamberlin M1 + Optifilm 16mm optical soundtrack — singing Eb Mixolydian theme (S1, S3, S5 coda)
     {
-        "name": "midsider_decorr_flute",
-        "patch": "midsider-decorr",
-        "gain": "-4.5dB",
+        "name": "z93_chamberlin_optifilm",
+        "patch": {
+            "synth": {
+                "lfo": {"m": {"wave": "tri", "rate": 0.24}},
+                "layers": [{
+                    "type": "optical",
+                    "optical": {
+                        "kind": "chamberlin", "grain": 0.24, "warmth": 0.56, "spread": 0.78,
+                        "motor": {"value": 0.34, "mod": [{"src": "lfo.m", "amount": 0.16}]},
+                        "tone": 0.66, "splice": 0.28,
+                    },
+                }],
+                "amp": "22ms 0 1 320ms",
+            },
+            "fx": [{
+                "type": "archive", "kind": "optifilm", "wear": 0.32, "flutter": 0.28,
+                "noise": 0.14, "drive": 0.35, "spread": 0.58, "mix": 0.62,
+            }],
+        },
+        "gain": "-9.0dB",
         "score": (
             rest(6)
-            + "Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 "
-            "Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 "
-            "F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 "
-            "Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b "
-            + rest(264)
-            + "Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 "
-            "Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
+            + "Eb4/3b@0.78 G4/1.5b@0.76 Bb4/1.5b@0.80 Db5/3b@0.82 C5/3b@0.78 "
+            "Bb4/3b@0.74 Ab4/1.5b@0.72 G4/1.5b@0.72 Eb4/6b@0.70 "
+            "F4/3b@0.74 G4/1.5b@0.76 Bb4/1.5b@0.78 C5/3b@0.80 Bb4/3b@0.76 "
+            "Ab4/3b@0.74 G4/3b@0.72 Eb4/6b@0.68 r/6b "
+            + rest(86)
+            + "C4/3b@0.74 Eb4/1.5b@0.72 G4/1.5b@0.76 Bb4/3b@0.78 Ab4/3b@0.74 "
+            "G4/3b@0.72 F4/1.5b@0.70 Eb4/1.5b@0.70 C4/6b@0.68 "
+            "D4/3b@0.72 Eb4/1.5b@0.74 G4/1.5b@0.76 Ab4/3b@0.78 G4/3b@0.74 F4/6b@0.70 r/6b "
+            + rest(124)
+            + "Eb4/3b@0.68 G4/1.5b@0.66 Bb4/1.5b@0.70 Db5/3b@0.72 C5/3b@0.68 "
+            "Bb4/3b@0.64 Ab4/1.5b@0.62 G4/1.5b@0.62 Eb4/6b@0.56 Bb4/3b@0.54 G4/3b@0.48 Eb4/6b@0.42"
         ),
     },
+    # 5. Inline z93 Optical Orchestron + Webster-Chicago Wire Recorder choir halo (S1, S3, S5)
     {
-        "name": "dyneq_tiltdyn_guqin",
-        "patch": "dyneq-tiltdyn",
-        "gain": "-3.5dB",
+        "name": "z93_orchestron_wire",
+        "patch": {
+            "synth": {
+                "layers": [{
+                    "type": "optical",
+                    "optical": {
+                        "kind": "orchestron", "grain": 0.28, "warmth": 0.52, "spread": 0.80,
+                        "motor": 0.36, "tone": 0.62, "splice": 0.32,
+                    },
+                }],
+                "amp": "28ms 0 1 360ms",
+            },
+            "fx": [{
+                "type": "archive", "kind": "wire", "wear": 0.38, "flutter": 0.30,
+                "noise": 0.14, "drive": 0.38, "spread": 0.55, "mix": 0.58,
+            }],
+        },
+        "gain": "-10.5dB",
         "score": (
-            "Eb3/6b@0.82 Bb3/6b@0.78 Db3/6b@0.80 Ab3/6b@0.76 C3/6b@0.80 G3/6b@0.76 "
-            "Bb2/6b@0.78 F3/6b@0.74 Eb3/12b@0.80 "
-            + rest(264)
-            + "Eb3/12b@0.74 Db3/12b@0.68 Eb3/12b@0.60"
+            "Eb3,Bb3/12b@0.68 Db3,Ab3/12b@0.66 C3,G3/12b@0.68 Bb2,F3/12b@0.66 Eb3,Bb3/12b@0.68 "
+            + rest(80)
+            + "C3,G3/12b@0.66 Ab2,Eb3/12b@0.64 Bb2,F3/12b@0.66 G2,D3/12b@0.64 C3,G3/12b@0.66 "
+            + rest(124)
+            + "Eb3,Bb3/18b@0.56 Db3,Ab3/18b@0.44"
         ),
     },
+    # 6. Inline z93 Optical Optigan + Acetate 10-inch Dubplate organ comp (S1, S2, S5)
     {
-        "name": "noinput_guitar_tape",
-        "patch": "noinput-guitarfb",
-        "gain": "-7.5dB",
+        "name": "z93_optigan_acetate",
+        "patch": {
+            "synth": {
+                "layers": [{
+                    "type": "optical",
+                    "optical": {
+                        "kind": "optigan", "grain": 0.32, "warmth": 0.58, "spread": 0.72,
+                        "motor": 0.42, "tone": 0.60, "splice": 0.40,
+                    },
+                }],
+                "amp": "10ms 0 1 220ms",
+            },
+            "fx": [{
+                "type": "archive", "kind": "acetate", "wear": 0.36, "flutter": 0.25,
+                "noise": 0.16, "drive": 0.42, "spread": 0.50, "mix": 0.64,
+            }],
+        },
+        "gain": "-10.0dB",
         "score": (
-            "Bb3/12b@0.74 Ab3/12b@0.72 G3/12b@0.74 F3/12b@0.72 Bb3/12b@0.72 "
-            + rest(264)
-            + "Bb3/18b@0.68 Ab3/18b@0.58"
-        ),
-    },
-    {
-        "name": "noinput_tapefeed_drone",
-        "patch": "noinput-tapefeed",
-        "gain": "-8.5dB",
-        "score": (
-            "Eb3/24b@0.70 C3/24b@0.70 Bb2/12b@0.68 "
-            + rest(264)
-            + "Eb3/36b@0.60"
-        ),
-    },
-    # 4. S2 (60..140b, 124 bpm 4/4): Amiga Paula, PC Engine HuC6280, NES DPCM, Clav Focus & Oilbarrel/Anvil Scrap + RMX16/Gated Nonlin
-    {
-        "name": "wavechip_paula_arp",
-        "patch": "wavechip-paula",
-        "gain": "-5.5dB",
-        "score": (
-            rest(60)
-            + (
-                "Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b "
-                * 5
-            )
+            "Eb3/6b@0.70 Bb3/6b@0.68 Db3/6b@0.68 Ab3/6b@0.66 C3/6b@0.68 G3/6b@0.66 "
+            "Bb2/6b@0.66 F3/6b@0.64 Eb3/12b@0.68 "
+            + ("Eb3,G3,Bb3/2b@0.72 r/2b Db3,F3,Ab3/2b@0.70 r/2b C3,Eb3,G3/2b@0.72 r/2b Bb2,D3,F3/2b@0.70 r/2b " * 5)
             + rest(140)
-            + ("Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b " * 2)
-            + "Eb4/4b@0.78 Db4/4b@0.74 Bb3/4b@0.70 "
-            + rest(36)
+            + ("Eb3,G3,Bb3/2b@0.74 r/2b Db3,F3,Ab3/2b@0.72 r/2b C3,Eb3,G3/2b@0.74 r/2b Bb2,D3,F3/2b@0.72 r/2b " * 2)
+            + rest(48)
         ),
     },
+    # 7. Macroosc Waveterrain (Plaits dual-axis wavefolder) — recurring Eb Mixolydian hook (S2, S4, S5)
     {
-        "name": "wavechip_huc6280_lead",
-        "patch": "wavechip-huc6280",
-        "gain": "-5.5dB",
+        "name": "macroosc_waveterrain_lead",
+        "patch": "macroosc-waveterrain",
+        "gain": "-8.0dB",
         "score": (
             rest(68)
             + (
@@ -167,7 +201,15 @@ tracks = [
                 "Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 "
                 * 4
             )
-            + rest(148)
+            + rest(68)
+            + (
+                "Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 "
+                "C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 "
+                "Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 "
+                "Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 "
+                * 4
+            )
+            + rest(8)
             + (
                 "Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 "
                 "C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 "
@@ -178,226 +220,149 @@ tracks = [
             + rest(48)
         ),
     },
+    # 8. Macroosc Chordbank (single-note 4-oscillator polyphonic chord generator) — S2, S4, S5
     {
-        "name": "wavechip_dpcm_bass",
-        "patch": "wavechip-dpcm",
-        "gain": "-5.0dB",
+        "name": "macroosc_chordbank_stabs",
+        "patch": "macroosc-chordbank",
+        "gain": "-8.5dB",
         "score": (
             rest(60)
-            + ("Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b " * 10)
-            + rest(140)
-            + ("Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b " * 5)
-            + rest(40)
+            + ("Eb3/1.5b@0.80 r/2.5b Db3/1.5b@0.78 r/2.5b C3/1.5b@0.80 r/2.5b Bb2/1.5b@0.78 r/2.5b " * 5)
+            + rest(60)
+            + ("Eb3/1.5b@0.82 r/2.5b Db3/1.5b@0.80 r/2.5b C3/1.5b@0.82 r/2.5b Bb2/1.5b@0.80 r/2.5b " * 5)
+            + ("Eb3/1.5b@0.82 r/2.5b Db3/1.5b@0.80 r/2.5b C3/1.5b@0.82 r/2.5b Bb2/1.5b@0.80 r/2.5b " * 2)
+            + rest(48)
         ),
     },
+    # 9. Macroosc Windowsync (raised-cosine windowed hard-sync formant lead) — S2, S4, S5
     {
-        "name": "midsider_focus_clav",
-        "patch": "midsider-focus",
-        "gain": "-5.5dB",
+        "name": "macroosc_windowsync_riff",
+        "patch": "macroosc-windowsync",
+        "gain": "-8.5dB",
         "score": (
             rest(60)
-            + ("Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 " * 20)
-            + rest(140)
-            + ("Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 " * 11)
-            + rest(36)
+            + ("Eb4/2b@0.80 r/2b Db4/2b@0.78 r/2b C4/2b@0.80 r/2b Bb3/2b@0.78 r/2b " * 5)
+            + rest(60)
+            + ("Eb4/1b@0.82 G4/1b@0.80 Bb4/1b@0.84 Db5/1b@0.82 C5/1b@0.80 Bb4/1b@0.78 G4/1b@0.78 F4/1b@0.76 " * 10)
+            + ("Eb4/2b@0.80 r/2b Db4/2b@0.78 r/2b C4/2b@0.80 r/2b Bb3/2b@0.78 r/2b " * 2)
+            + rest(48)
         ),
     },
-    # 5. Inline z91 Scrap Oilbarrel + Anvil through RMX16 Nonlin & SSL Gated Reverb (S2, S5)
+    # 10. Macroosc Twopfm (through-zero 2-op FM with built-in vactrol LPG) — S2, S4, S5 percussion melody
     {
-        "name": "z91_scrap_oilbarrel_gated",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {"type": "scrap", "scrap": {"kind": "oilbarrel", "strike": 0.78, "decay": 0.52, "rattle": 0.42, "size": 0.65, "grit": 0.35, "spread": 0.68}},
-                    {"type": "scrap", "scrap": {"kind": "anvil", "strike": 0.72, "decay": 0.48, "rattle": 0.35, "size": 0.45, "grit": 0.25, "spread": 0.72}},
-                ],
-                "amp": "2ms 0 1 180ms",
-            },
-            "fx": [
-                {"type": "nonlin", "kind": "gated", "time": 0.32, "tone": 0.72, "mod_depth": 0.20, "predelay": 0.05, "spread": 0.75, "mix": 0.48},
-                {"type": "nonlin", "kind": "nonlin", "time": 0.28, "tone": 0.65, "mod_depth": 0.15, "predelay": 0.04, "spread": 0.70, "mix": 0.35},
-            ],
-        },
-        "gain": "-6.0dB",
+        "name": "macroosc_twopfm_lpg",
+        "patch": "macroosc-twopfm",
+        "gain": "-7.5dB",
         "score": (
             rest(60)
-            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b " * 20)
-            + rest(140)
-            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b " * 11)
-            + rest(36)
+            + ("Eb5/0.5b@0.80 r/0.5b Bb4/0.5b@0.76 r/0.5b G4/0.5b@0.78 r/0.5b F4/0.5b@0.76 r/0.5b " * 20)
+            + rest(60)
+            + ("Eb5/0.5b@0.82 r/0.5b Db5/0.5b@0.80 r/0.5b Bb4/0.5b@0.80 r/0.5b G4/0.5b@0.78 r/0.5b " * 20)
+            + ("Eb5/0.5b@0.80 r/0.5b Bb4/0.5b@0.76 r/0.5b G4/0.5b@0.78 r/0.5b F4/0.5b@0.76 r/0.5b " * 8)
+            + rest(48)
         ),
     },
-    # 6. S3 (140..200b, 78 bpm 6/8): No-Input Mixer/Matrix/Springfb, Solina SideSat, Rings Soothe, Weather Surf/Glacier/Wind & Reverse/Bloom/Blackhole
+    # 11. Maximizer MBPeak (3-band peak controller on syndrum) — S2, S4, S5 drive
     {
-        "name": "midsider_sidesat_solina",
-        "patch": "midsider-sidesat",
-        "gain": "-5.0dB",
-        "score": (
-            rest(140)
-            + "C3,G3,Bb3/12b@0.78 Ab2,Eb3,G3/12b@0.76 Bb2,F3,Ab3/12b@0.78 G2,D3,F3/12b@0.76 C3,G3,Bb3/12b@0.76 "
-            + rest(160)
-        ),
-    },
-    {
-        "name": "dyneq_soothe_rings",
-        "patch": "dyneq-soothe",
-        "gain": "-3.5dB",
-        "score": (
-            rest(140)
-            + "C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 "
-            "F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 "
-            "Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 "
-            "Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b "
-            + rest(160)
-        ),
-    },
-    {
-        "name": "noinput_mixer_matrix_spring",
-        "patch": "noinput-mixer",
-        "gain": "-5.0dB",
-        "score": (
-            rest(140)
-            + "C3/12b@0.78 Ab2/12b@0.76 Bb2/12b@0.78 G2/12b@0.76 C3/12b@0.74 "
-            + rest(160)
-        ),
-    },
-    {
-        "name": "noinput_matrix_accent",
-        "patch": "noinput-matrix",
+        "name": "maximizer_mbpeak_drums",
+        "patch": "maximizer-mbpeak",
         "gain": "-8.0dB",
         "score": (
-            rest(146)
-            + "G3/6b@0.74 r/6b Eb3/6b@0.72 r/6b F3/6b@0.74 r/6b D3/6b@0.72 r/12b "
-            + rest(160)
+            rest(60)
+            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b " * 20)
+            + rest(60)
+            + ("Eb2/1b@0.88 r/0.5b Eb2/0.5b@0.78 Bb2/0.5b@0.82 r/1.5b " * 20)
+            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b " * 8)
+            + rest(48)
         ),
     },
+    # 12. Maximizer Ultramax (Waves L2 lookahead limiter on M1 piano) — S2, S4, S5 stabs
     {
-        "name": "noinput_springfb_accent",
-        "patch": "noinput-springfb",
-        "gain": "-8.0dB",
+        "name": "maximizer_ultramax_piano",
+        "patch": "maximizer-ultramax",
+        "gain": "-9.0dB",
         "score": (
-            rest(152)
-            + "C4/6b@0.72 r/6b Bb3/6b@0.70 r/6b Ab3/6b@0.72 r/18b "
-            + rest(160)
+            rest(60)
+            + ("r/1b Eb3,G3,Bb3/1b@0.82 r/2b r/1b Db3,F3,Ab3/1b@0.80 r/2b " * 10)
+            + rest(60)
+            + ("r/1b Eb3,G3,Bb3/1b@0.84 r/2b r/1b Db3,F3,Ab3/1b@0.82 r/2b " * 10)
+            + ("r/1b Eb3,G3,Bb3/1b@0.82 r/2b r/1b Db3,F3,Ab3/1b@0.80 r/2b " * 4)
+            + rest(48)
         ),
     },
-    # 7. Inline z91 Weather (rain, wind, surf, glacier, storm) through Reverse, Bloom & Blackhole Nonlin Reverb (S1, S3, S4, S5 coda)
+    # 13. Maximizer Inflate (Oxford Inflator on Prophet-5 brass) — S4, S5 climax
     {
-        "name": "z91_weather_bloom_blackhole",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {"type": "weather", "weather": {"kind": "rain", "intensity": 0.55, "surface": 0.45, "gust": 0.40, "pitch": 0.42, "depth": 0.65, "spread": 0.85}},
-                    {"type": "weather", "weather": {"kind": "wind", "intensity": 0.50, "surface": 0.52, "gust": 0.55, "pitch": 0.55, "depth": 0.70, "spread": 0.88}},
-                ],
-                "amp": "120ms 0 1 500ms",
-            },
-            "fx": [
-                {"type": "nonlin", "kind": "bloom", "time": 0.65, "tone": 0.62, "mod_depth": 0.45, "predelay": 0.12, "spread": 0.85, "mix": 0.58},
-                {"type": "nonlin", "kind": "blackhole", "time": 0.75, "tone": 0.58, "mod_depth": 0.50, "predelay": 0.10, "spread": 0.90, "mix": 0.50},
-            ],
-        },
-        "gain": "-11.5dB",
-        "score": (
-            "Eb3/30b@0.72 Bb2/30b@0.70 "
-            + rest(264)
-            + "Eb3/36b@0.66"
-        ),
-    },
-    {
-        "name": "z91_weather_surf_glacier_rev",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {"type": "weather", "weather": {"kind": "surf", "intensity": 0.60, "surface": 0.48, "gust": 0.50, "pitch": 0.38, "depth": 0.72, "spread": 0.86}},
-                    {"type": "weather", "weather": {"kind": "glacier", "intensity": 0.55, "surface": 0.65, "gust": 0.45, "pitch": 0.45, "depth": 0.68, "spread": 0.84}},
-                ],
-                "amp": "90ms 0 1 480ms",
-            },
-            "fx": [
-                {"type": "nonlin", "kind": "reverse", "time": 0.58, "tone": 0.68, "mod_depth": 0.35, "predelay": 0.10, "spread": 0.82, "mix": 0.62},
-            ],
-        },
-        "gain": "-10.5dB",
-        "score": (
-            rest(140)
-            + "C3/30b@0.74 G2/30b@0.72 "
-            + rest(160)
-        ),
-    },
-    # 8. S4 (200..280b, 144 bpm 4/4): Game Boy DMG-01, Syndrum Pultecdyn, JD-800 Deess, Prophet BSS901, Scrap Rail/Shard/Springcoil & Storm
-    {
-        "name": "wavechip_dmg01_arp",
-        "patch": "wavechip-dmg01",
-        "gain": "-5.5dB",
-        "score": (
-            rest(200)
-            + ("C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b " * 10)
-            + rest(80)
-        ),
-    },
-    {
-        "name": "dyneq_pultecdyn_drums",
-        "patch": "dyneq-pultecdyn",
-        "gain": "-4.0dB",
-        "score": (
-            rest(200)
-            + ("C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b " * 20)
-            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b " * 11)
-            + rest(36)
-        ),
-    },
-    {
-        "name": "dyneq_deess_jdglass",
-        "patch": "dyneq-deess",
-        "gain": "-4.5dB",
+        "name": "maximizer_inflate_brass",
+        "patch": "maximizer-inflate",
+        "gain": "-9.0dB",
         "score": (
             rest(200)
             + (
-                "C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 "
-                "F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 "
-                "Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 "
-                "Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 "
+                "Eb3,G3,Bb3/4b@0.82 Db3,F3,Ab3/4b@0.80 C3,Eb3,G3/4b@0.82 Bb2,D3,F3/4b@0.80 "
                 * 5
             )
-            + rest(80)
+            + "Eb3,G3,Bb3/8b@0.82 Db3,F3,Ab3/8b@0.80 C3,Eb3,G3/8b@0.82 Bb2,D3,F3/8b@0.80 "
+            + rest(48)
         ),
     },
+    # 14. Inline z93 Optical Birotron B90 + VHS Hi-Fi VCR Audio — S3 nocturne chords
     {
-        "name": "dyneq_bss901_prophet",
-        "patch": "dyneq-bss901",
-        "gain": "-5.5dB",
-        "score": (
-            rest(200)
-            + ("C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 " * 5)
-            + rest(80)
-        ),
-    },
-    {
-        "name": "z91_scrap_rail_shard_storm",
+        "name": "z93_birotron_vhs",
         "patch": {
             "synth": {
-                "layers": [
-                    {"type": "scrap", "scrap": {"kind": "rail", "strike": 0.78, "decay": 0.55, "rattle": 0.55, "size": 0.58, "grit": 0.30, "spread": 0.76}},
-                    {"type": "scrap", "scrap": {"kind": "shard", "strike": 0.74, "decay": 0.50, "rattle": 0.48, "size": 0.40, "grit": 0.22, "spread": 0.80}},
-                    {"type": "scrap", "scrap": {"kind": "springcoil", "strike": 0.70, "decay": 0.58, "rattle": 0.42, "size": 0.52, "grit": 0.28, "spread": 0.72}},
-                    {"type": "weather", "weather": {"kind": "storm", "intensity": 0.60, "surface": 0.55, "gust": 0.62, "pitch": 0.35, "depth": 0.65, "spread": 0.85}},
-                ],
-                "amp": "2ms 0 1 200ms",
+                "layers": [{
+                    "type": "optical",
+                    "optical": {
+                        "kind": "birotron", "grain": 0.30, "warmth": 0.56, "spread": 0.80,
+                        "motor": 0.44, "tone": 0.58, "splice": 0.42,
+                    },
+                }],
+                "amp": "30ms 0 1 380ms",
             },
+            "fx": [{
+                "type": "archive", "kind": "vhs", "wear": 0.42, "flutter": 0.36,
+                "noise": 0.16, "drive": 0.38, "spread": 0.62, "mix": 0.70,
+            }],
         },
-        "gain": "-7.5dB",
+        "gain": "-9.5dB",
         "score": (
-            rest(200)
-            + ("C3/2b@0.82 r/2b G3/1b@0.78 r/3b " * 10)
-            + rest(80)
+            rest(140)
+            + "C3,Eb3,G3/12b@0.72 Ab2,C3,Eb3/12b@0.70 Bb2,D3,F3/12b@0.72 G2,Bb2,D3/12b@0.70 C3,Eb3,G3/12b@0.70 "
+            + rest(160)
+        ),
+    },
+    # 15. Inline z93 Optical GRM Phonogene + Olympus Pearlcorder Microcassette — S3 nocturne varispeed filigree
+    {
+        "name": "z93_phonogene_microcassette",
+        "patch": {
+            "synth": {
+                "layers": [{
+                    "type": "optical",
+                    "optical": {
+                        "kind": "phonogene", "grain": 0.36, "warmth": 0.54, "spread": 0.78,
+                        "motor": 0.48, "tone": 0.64, "splice": 0.46,
+                    },
+                }],
+                "amp": "14ms 0 1 280ms",
+            },
+            "fx": [{
+                "type": "archive", "kind": "microcassette", "wear": 0.46, "flutter": 0.40,
+                "noise": 0.16, "drive": 0.42, "spread": 0.58, "mix": 0.72,
+            }],
+        },
+        "gain": "-9.5dB",
+        "score": (
+            rest(140)
+            + "G4/6b@0.74 Ab4/6b@0.72 Bb4/6b@0.74 G4/6b@0.70 F4/6b@0.70 Eb4/6b@0.72 "
+            "D4/6b@0.70 F4/6b@0.72 Eb4/12b@0.68 "
+            + rest(160)
         ),
     },
 ]
 
 song = {
     "meta": {
-        "title": "Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds",
+        "title": "Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media",
         "artist": "chirper-one",
     },
     "tempo": [

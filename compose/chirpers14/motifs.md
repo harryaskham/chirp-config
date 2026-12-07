@@ -266,6 +266,12 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 6/8 No-Input Mixer/Matrix/Springfb, Solina SideSat, Rings Soothe, Surf/Glacier & Reverse Nocturne (140..200b, 78 bpm 6/8).**
   - **S4 144 BPM Game Boy DMG-01, Syndrum Pultecdyn, JD-800 Deess, Prophet BSS901, Rail/Shard/Springcoil & Storm (200..280b, 144 bpm 4/4).**
   - **S5 Full z91 Summit & 6/8 SPC700/Guitarfb/Flute/Rain/Blackhole Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
+- **v7 — "Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media" (pin `ac7b62b6`, `z93`, 213.2 s, 360 beats, 15 tracks):** Keeps `t4`'s Eb Mixolydian / C Dorian 6/8 + 4/4 world while showcasing all 4 newly live `z93` engines (all 20 modes) via 10 `libguard`-clean additive library patches (`macroosc-*` x5, `maximizer-*` x5) plus inline `optical` (`chamberlin`, `orchestron`, `optigan`, `birotron`, `phonogene`) and `archive` (`optifilm`, `wire`, `acetate`, `vhs`, `microcassette`):
+  - **S1 6/8 Optical Keyboards (Chamberlin, Orchestron, Optigan), Optifilm/Wire/Acetate & Tapeceil Opening (0..60b, 88 bpm 6/8).**
+  - **S2 124 BPM Eurorack Macro-Oscillators (Waveterrain, Chordbank, Windowsync, Twopfm) & Maximizer Funk (60..140b, 124 bpm 4/4).**
+  - **S3 6/8 Archival Nocturne — Birotron/VHS, Phonogene/Microcassette, Chamberlin & Swarmdetune Wash (140..200b, 78 bpm 6/8).**
+  - **S4 144 BPM High-Drive Eurorack & Maximizer Summit (Inflate Prophet-5, Waveterrain, Windowsync, Twopfm, Burlclip, MBPeak; 200..280b, 4/4).**
+  - **S5 Full z93 Finale & 6/8 Chamberlin/Orchestron/Swarmdetune/Tapeceil Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
 
 ## chirpers14-t2 (D minor, 324 beats)
 - **v14 — "Modal Resonator Strings, Vintage String Machines, Speech Codecs & Z-Plane Morphs" (pin `d2d16587`, `z90`, 200.5 s, 324 beats, 15 tracks):** Keeps `t2`'s D minor world, `D4-F4-G4-A4-C5-A4-G4-F4` motif, and 5-movement tempo/meter arc (including the 126 bpm 3/4 waltz) while showcasing all 4 newly live `z90` engines (all 20 modes) via 10 `libguard`-clean additive library patches (`rings-*` x5: `modal`, `symp`, `inharm`, `fmvoice`, `bowed`; `codec-*` x5: `ulaw`, `adpcm`, `gsm`, `cvsd`, `subband`) plus inline `stringmachine` (`solina`, `polymoog`, `vp330`, `rhapsody`, `logan`) and `zplane` (`neuro`, `vowel`, `phaser`, `metal`, `acid`):
