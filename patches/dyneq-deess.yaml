@@ -1,0 +1,32 @@
+{
+  "about": "1978 dbx 902 split-band sibilance & shimmer de-esser on bright JD-800 crystal lead (dyneq deess).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lasynth",
+        "lasynth": {
+          "kind": "jdglass",
+          "cutoff": 0.86,
+          "morph": 0.58,
+          "shimmer": 0.84,
+          "res": 0.28,
+          "attack": 0.82,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "5ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "dyneq",
+      "kind": "deess",
+      "thresh": 0.22,
+      "depth": 0.8,
+      "freq": 0.48,
+      "speed": 0.75,
+      "boost": 0.0,
+      "mix": 0.88
+    }
+  ]
+}

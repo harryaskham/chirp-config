@@ -1,0 +1,19 @@
+{
+  "about": "1987 NEC PC Engine HuC6280 5-bit 32-sample stereo Wave-RAM shimmering lead (wavechip huc6280).",
+  "synth": {
+    "layers": [
+      {
+        "type": "wavechip",
+        "wavechip": {
+          "kind": "huc6280",
+          "grit": 0.28,
+          "spread": 0.84,
+          "morph": 0.72,
+          "tone": 0.84,
+          "arp": 0.5
+        }
+      }
+    ],
+    "amp": "5ms 0 1 180ms"
+  }
+}

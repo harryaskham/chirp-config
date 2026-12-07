@@ -1,0 +1,19 @@
+{
+  "about": "Self-oscillating Nagra/RE-201 tape-head feedback organ with warm oxide saturation (noinput tapefeed).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noinput",
+        "noinput": {
+          "kind": "tapefeed",
+          "bloom": 0.48,
+          "spread": 0.8,
+          "gain": 0.64,
+          "eq": 0.54,
+          "chaos": 0.28
+        }
+      }
+    ],
+    "amp": "22ms 0 1 350ms"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "about": "Dynamic 260 Hz low-mid mud ducker + tight sub-punch sculptor on syndrum groove (dyneq pultecdyn).",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.34s",
+          "spread": 0.48,
+          "sweep": 0.54,
+          "snap": 0.74,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "dyneq",
+      "kind": "pultecdyn",
+      "thresh": 0.28,
+      "depth": 0.76,
+      "freq": 0.5,
+      "speed": 0.65,
+      "boost": 0.7,
+      "mix": 0.9
+    }
+  ]
+}

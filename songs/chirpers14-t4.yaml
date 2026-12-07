@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Studio Plate Reverbs, LA Workstations & 3D Doppler Motion",
+    "title": "Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds",
     "artist": "chirper-one"
   },
   "tempo": [
@@ -46,265 +46,348 @@
   },
   "tracks": [
     {
-      "name": "plate_lex224",
-      "patch": "plate-lex224",
+      "name": "midsider_elliptical_bass",
+      "patch": "midsider-elliptical",
       "gain": "-4.5dB",
-      "score": "Eb3,G3,Bb3/12b@0.74 Db3,F3,Ab3/12b@0.72 C3,Eb3,G3/12b@0.74 Bb2,D3,F3/12b@0.72 Eb3,G3,Bb3/12b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3,G3,Bb3/8b@0.74 Db3,F3,Ab3/8b@0.72 C3,Eb3,G3/8b@0.74 Bb2,D3,F3/8b@0.72 Ab2,C3,Eb3/8b@0.74 Bb2,D3,F3/4b@0.72 Eb3,G3,Bb3/12b@0.68 Db3,F3,Ab3/12b@0.64 Eb3,G3,Bb3/12b@0.56"
+      "score": "Eb2/6b@0.82 Bb2/6b@0.78 Db2/6b@0.80 Ab2/6b@0.76 C2/6b@0.80 G2/6b@0.76 Bb1/6b@0.78 F2/6b@0.74 Eb2/12b@0.80 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 C2/6b@0.82 Ab1/6b@0.80 Bb1/6b@0.82 G1/6b@0.78 C2/6b@0.82 Ab1/6b@0.80 Bb1/6b@0.80 G1/6b@0.78 C2/12b@0.78 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/4b@0.82 Db2/4b@0.78 Bb1/4b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "plate_emt140",
-      "patch": "plate-emt140",
-      "gain": "-2.5dB",
-      "score": "r/4b r/2b Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
+      "name": "wavechip_spc700_pad",
+      "patch": "wavechip-spc700",
+      "gain": "-5.5dB",
+      "score": "Eb3,G3,Bb3/12b@0.76 Db3,F3,Ab3/12b@0.74 C3,Eb3,G3/12b@0.76 Bb2,D3,F3/12b@0.74 Eb3,G3,Bb3/12b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3,G3,Bb3/8b@0.76 Db3,F3,Ab3/8b@0.74 C3,Eb3,G3/8b@0.76 Bb2,D3,F3/8b@0.74 Ab2,C3,Eb3/8b@0.74 Bb2,D3,F3/4b@0.72 Eb3,G3,Bb3/12b@0.68 Db3,F3,Ab3/12b@0.64 Eb3,G3,Bb3/12b@0.56"
     },
     {
-      "name": "plate_emt240",
-      "patch": "plate-emt240",
-      "gain": "-1.5dB",
-      "score": "Eb2/6b@0.84 Bb2/6b@0.80 Db2/6b@0.82 Ab2/6b@0.78 C2/6b@0.82 G2/6b@0.78 Bb1/6b@0.80 F2/6b@0.76 Eb2/12b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/6b@0.84 G2/6b@0.80 Ab1/6b@0.82 Eb2/6b@0.78 Bb1/6b@0.82 F2/6b@0.78 G1/6b@0.80 D2/6b@0.76 C2/12b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/12b@0.76 Db2/12b@0.72 Eb2/12b@0.64"
+      "name": "midsider_mswidth_pad",
+      "patch": "midsider-mswidth",
+      "gain": "-7.5dB",
+      "score": "Eb3,Bb3/12b@0.72 Db3,Ab3/12b@0.70 C3,G3/12b@0.72 Bb2,F3/12b@0.70 Eb3,Bb3/12b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3,Bb3/16b@0.72 C3,G3/16b@0.70 Ab2,Eb3/12b@0.70 Eb3,Bb3/18b@0.64 Db3,Ab3/18b@0.56"
     },
     {
-      "name": "plate_quantec",
-      "patch": "plate-quantec",
+      "name": "midsider_decorr_flute",
+      "patch": "midsider-decorr",
       "gain": "-4.5dB",
-      "score": "Eb2/6b@0.82 Bb2/6b@0.78 Db2/6b@0.80 Ab2/6b@0.76 C2/6b@0.80 G2/6b@0.76 Bb1/6b@0.78 F2/6b@0.74 Eb2/12b@0.80 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 C2/3b@0.84 r/1.5b Eb2/1.5b@0.80 G2/3b@0.82 Bb2/3b@0.80 Ab1/3b@0.82 r/1.5b C2/1.5b@0.80 Eb2/3b@0.82 G2/3b@0.80 Bb1/3b@0.84 r/1.5b D2/1.5b@0.80 F2/3b@0.82 Ab2/3b@0.80 G1/3b@0.82 r/1.5b Bb1/1.5b@0.78 D2/3b@0.80 F2/3b@0.78 C2/6b@0.82 G2/6b@0.76 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 Bb1/1b@0.84 r/0.5b Bb1/0.5b@0.78 D2/1b@0.82 F2/1b@0.84 Eb2/1b@0.86 G2/1b@0.82 Bb2/1b@0.84 Db3/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/1b@0.86 r/0.5b Eb2/0.5b@0.80 G2/1b@0.84 Bb2/1b@0.86 Db2/1b@0.84 r/0.5b Db2/0.5b@0.78 F2/1b@0.82 Ab2/1b@0.84 C2/1b@0.84 r/0.5b C2/0.5b@0.78 Eb2/1b@0.82 G2/1b@0.84 Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 Eb2/4b@0.82 Db2/4b@0.78 Bb1/4b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "score": "r/4b r/2b Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
     },
     {
-      "name": "plate_ecoplate",
-      "patch": "plate-ecoplate",
-      "gain": "-2.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "name": "dyneq_tiltdyn_guqin",
+      "patch": "dyneq-tiltdyn",
+      "gain": "-3.5dB",
+      "score": "Eb3/6b@0.82 Bb3/6b@0.78 Db3/6b@0.80 Ab3/6b@0.76 C3/6b@0.80 G3/6b@0.76 Bb2/6b@0.78 F3/6b@0.74 Eb3/12b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3/12b@0.74 Db3/12b@0.68 Eb3/12b@0.60"
     },
     {
-      "name": "z89_lasynth_fantasia",
+      "name": "noinput_guitar_tape",
+      "patch": "noinput-guitarfb",
+      "gain": "-7.5dB",
+      "score": "Bb3/12b@0.74 Ab3/12b@0.72 G3/12b@0.74 F3/12b@0.72 Bb3/12b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Bb3/18b@0.68 Ab3/18b@0.58"
+    },
+    {
+      "name": "noinput_tapefeed_drone",
+      "patch": "noinput-tapefeed",
+      "gain": "-8.5dB",
+      "score": "Eb3/24b@0.70 C3/24b@0.70 Bb2/12b@0.68 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3/36b@0.60"
+    },
+    {
+      "name": "wavechip_paula_arp",
+      "patch": "wavechip-paula",
+      "gain": "-5.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b Eb4/4b@0.78 Db4/4b@0.74 Bb3/4b@0.70 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "wavechip_huc6280_lead",
+      "patch": "wavechip-huc6280",
+      "gain": "-5.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "wavechip_dpcm_bass",
+      "patch": "wavechip-dpcm",
+      "gain": "-5.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "midsider_focus_clav",
+      "patch": "midsider-focus",
+      "gain": "-5.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "z91_scrap_oilbarrel_gated",
       "patch": {
         "synth": {
-          "lfo": {
-            "m": {
-              "wave": "tri",
-              "rate": 0.22
-            }
-          },
           "layers": [
             {
-              "type": "lasynth",
-              "lasynth": {
-                "kind": "fantasia",
-                "cutoff": 0.78,
-                "morph": {
-                  "value": 0.55,
-                  "mod": [
-                    {
-                      "src": "lfo.m",
-                      "amount": 0.28
-                    }
-                  ]
-                },
-                "shimmer": 0.74,
-                "res": 0.28,
-                "attack": 0.85,
-                "spread": 0.82
+              "type": "scrap",
+              "scrap": {
+                "kind": "oilbarrel",
+                "strike": 0.78,
+                "decay": 0.52,
+                "rattle": 0.42,
+                "size": 0.65,
+                "grit": 0.35,
+                "spread": 0.68
+              }
+            },
+            {
+              "type": "scrap",
+              "scrap": {
+                "kind": "anvil",
+                "strike": 0.72,
+                "decay": 0.48,
+                "rattle": 0.35,
+                "size": 0.45,
+                "grit": 0.25,
+                "spread": 0.72
               }
             }
           ],
-          "amp": "12ms 0 1 360ms"
+          "amp": "2ms 0 1 180ms"
         },
         "fx": [
           {
-            "type": "doppler",
-            "kind": "pendulum",
-            "speed": 0.42,
-            "distance": 0.35,
-            "air": 0.38,
-            "width": 0.86,
-            "rate": 0.3,
-            "mix": 0.72
+            "type": "nonlin",
+            "kind": "gated",
+            "time": 0.32,
+            "tone": 0.72,
+            "mod_depth": 0.2,
+            "predelay": 0.05,
+            "spread": 0.75,
+            "mix": 0.48
+          },
+          {
+            "type": "nonlin",
+            "kind": "nonlin",
+            "time": 0.28,
+            "tone": 0.65,
+            "mod_depth": 0.15,
+            "predelay": 0.04,
+            "spread": 0.7,
+            "mix": 0.35
           }
         ]
       },
-      "gain": "-4.0dB",
-      "score": "Eb4,Bb4/6b@0.78 Db4,Ab4/6b@0.76 C4,G4/6b@0.78 Bb3,F4/6b@0.76 Ab3,Eb4/12b@0.76 Bb3,F4/12b@0.74 Eb4,Bb4/12b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4,Bb4/12b@0.72 Db4,Ab4/12b@0.68 Eb4,Bb4/12b@0.60"
+      "gain": "-6.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "z89_lasynth_staccato",
+      "name": "midsider_sidesat_solina",
+      "patch": "midsider-sidesat",
+      "gain": "-5.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3,G3,Bb3/12b@0.78 Ab2,Eb3,G3/12b@0.76 Bb2,F3,Ab3/12b@0.78 G2,D3,F3/12b@0.76 C3,G3,Bb3/12b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "dyneq_soothe_rings",
+      "patch": "dyneq-soothe",
+      "gain": "-3.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "noinput_mixer_matrix_spring",
+      "patch": "noinput-mixer",
+      "gain": "-5.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3/12b@0.78 Ab2/12b@0.76 Bb2/12b@0.78 G2/12b@0.76 C3/12b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "noinput_matrix_accent",
+      "patch": "noinput-matrix",
+      "gain": "-8.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2b G3/6b@0.74 r/6b Eb3/6b@0.72 r/6b F3/6b@0.74 r/6b D3/6b@0.72 r/12b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "noinput_springfb_accent",
+      "patch": "noinput-springfb",
+      "gain": "-8.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C4/6b@0.72 r/6b Bb3/6b@0.70 r/6b Ab3/6b@0.72 r/18b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "z91_weather_bloom_blackhole",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "lasynth",
-              "lasynth": {
-                "kind": "staccato",
-                "cutoff": 0.84,
-                "morph": 0.62,
-                "shimmer": 0.7,
-                "res": 0.32,
-                "attack": 0.88,
-                "spread": 0.78
+              "type": "weather",
+              "weather": {
+                "kind": "rain",
+                "intensity": 0.55,
+                "surface": 0.45,
+                "gust": 0.4,
+                "pitch": 0.42,
+                "depth": 0.65,
+                "spread": 0.85
+              }
+            },
+            {
+              "type": "weather",
+              "weather": {
+                "kind": "wind",
+                "intensity": 0.5,
+                "surface": 0.52,
+                "gust": 0.55,
+                "pitch": 0.55,
+                "depth": 0.7,
+                "spread": 0.88
               }
             }
           ],
-          "amp": "4ms 0 1 180ms"
+          "amp": "120ms 0 1 500ms"
         },
         "fx": [
           {
-            "type": "doppler",
-            "kind": "orbit",
-            "speed": 0.56,
-            "distance": 0.28,
-            "air": 0.32,
-            "width": 0.88,
-            "rate": 0.46,
-            "mix": 0.65
+            "type": "nonlin",
+            "kind": "bloom",
+            "time": 0.65,
+            "tone": 0.62,
+            "mod_depth": 0.45,
+            "predelay": 0.12,
+            "spread": 0.85,
+            "mix": 0.58
+          },
+          {
+            "type": "nonlin",
+            "kind": "blackhole",
+            "time": 0.75,
+            "tone": 0.58,
+            "mod_depth": 0.5,
+            "predelay": 0.1,
+            "spread": 0.9,
+            "mix": 0.5
           }
         ]
       },
-      "gain": "-3.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb4/0.5b@0.84 F4/0.5b@0.80 G4/1b@0.86 Bb4/1b@0.88 Db5/1b@0.86 C5/0.5b@0.82 Bb4/0.5b@0.80 G4/1b@0.82 F4/2b@0.80 Ab4/1b@0.84 G4/0.5b@0.82 F4/0.5b@0.80 Eb4/1b@0.82 F4/1b@0.84 Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 Eb5/4b@0.84 Db5/4b@0.78 Bb4/4b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "gain": "-11.5dB",
+      "score": "Eb3/30b@0.72 Bb2/30b@0.70 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3/36b@0.66"
     },
     {
-      "name": "z89_lasynth_transwave",
+      "name": "z91_weather_surf_glacier_rev",
       "patch": {
         "synth": {
-          "lfo": {
-            "tw": {
-              "wave": "tri",
-              "rate": 0.35
-            }
-          },
           "layers": [
             {
-              "type": "lasynth",
-              "lasynth": {
-                "kind": "transwave",
-                "cutoff": 0.72,
-                "morph": {
-                  "value": 0.5,
-                  "mod": [
-                    {
-                      "src": "lfo.tw",
-                      "amount": 0.42
-                    }
-                  ]
-                },
-                "shimmer": 0.66,
-                "res": 0.34,
-                "attack": 0.65,
+              "type": "weather",
+              "weather": {
+                "kind": "surf",
+                "intensity": 0.6,
+                "surface": 0.48,
+                "gust": 0.5,
+                "pitch": 0.38,
+                "depth": 0.72,
+                "spread": 0.86
+              }
+            },
+            {
+              "type": "weather",
+              "weather": {
+                "kind": "glacier",
+                "intensity": 0.55,
+                "surface": 0.65,
+                "gust": 0.45,
+                "pitch": 0.45,
+                "depth": 0.68,
                 "spread": 0.84
               }
             }
           ],
-          "amp": "28ms 0 1 320ms"
+          "amp": "90ms 0 1 480ms"
         },
         "fx": [
           {
-            "type": "doppler",
-            "kind": "spiral",
-            "speed": 0.58,
-            "distance": 0.32,
-            "air": 0.48,
-            "width": 0.9,
-            "rate": 0.38,
-            "mix": 0.78
+            "type": "nonlin",
+            "kind": "reverse",
+            "time": 0.58,
+            "tone": 0.68,
+            "mod_depth": 0.35,
+            "predelay": 0.1,
+            "spread": 0.82,
+            "mix": 0.62
           }
         ]
       },
-      "gain": "-3.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3,G3,Bb3/12b@0.78 Ab2,Eb3,G3/12b@0.76 Bb2,F3,Ab3/12b@0.78 G2,D3,F3/12b@0.76 C3,G3,Bb3/12b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "gain": "-10.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3/30b@0.74 G2/30b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "z89_lasynth_waveseq",
+      "name": "wavechip_dmg01_arp",
+      "patch": "wavechip-dmg01",
+      "gain": "-5.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "dyneq_pultecdyn_drums",
+      "patch": "dyneq-pultecdyn",
+      "gain": "-4.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "dyneq_deess_jdglass",
+      "patch": "dyneq-deess",
+      "gain": "-4.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "dyneq_bss901_prophet",
+      "patch": "dyneq-bss901",
+      "gain": "-5.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "z91_scrap_rail_shard_storm",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "lasynth",
-              "lasynth": {
-                "kind": "waveseq",
-                "cutoff": 0.82,
-                "morph": 0.68,
-                "shimmer": 0.72,
-                "res": 0.28,
-                "attack": 0.78,
-                "spread": 0.86
+              "type": "scrap",
+              "scrap": {
+                "kind": "rail",
+                "strike": 0.78,
+                "decay": 0.55,
+                "rattle": 0.55,
+                "size": 0.58,
+                "grit": 0.3,
+                "spread": 0.76
               }
-            }
-          ],
-          "amp": "8ms 0 1 200ms"
-        },
-        "fx": [
-          {
-            "type": "doppler",
-            "kind": "flyby",
-            "speed": 0.72,
-            "distance": 0.26,
-            "air": 0.42,
-            "width": 0.92,
-            "rate": 0.44,
-            "mix": 0.68
-          }
-        ]
-      },
-      "gain": "-3.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b Eb3,G3,Bb3/4b@0.78 Db3,F3,Ab3/4b@0.74 Bb2,D3,F3/4b@0.70 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "z89_lasynth_jdglass",
-      "patch": {
-        "synth": {
-          "layers": [
+            },
             {
-              "type": "lasynth",
-              "lasynth": {
-                "kind": "jdglass",
-                "cutoff": 0.88,
-                "morph": 0.6,
-                "shimmer": 0.88,
-                "res": 0.3,
-                "attack": 0.84,
+              "type": "scrap",
+              "scrap": {
+                "kind": "shard",
+                "strike": 0.74,
+                "decay": 0.5,
+                "rattle": 0.48,
+                "size": 0.4,
+                "grit": 0.22,
+                "spread": 0.8
+              }
+            },
+            {
+              "type": "scrap",
+              "scrap": {
+                "kind": "springcoil",
+                "strike": 0.7,
+                "decay": 0.58,
+                "rattle": 0.42,
+                "size": 0.52,
+                "grit": 0.28,
+                "spread": 0.72
+              }
+            },
+            {
+              "type": "weather",
+              "weather": {
+                "kind": "storm",
+                "intensity": 0.6,
+                "surface": 0.55,
+                "gust": 0.62,
+                "pitch": 0.35,
+                "depth": 0.65,
                 "spread": 0.85
               }
             }
           ],
-          "amp": "5ms 0 1 220ms"
-        },
-        "fx": [
-          {
-            "type": "doppler",
-            "kind": "bounce",
-            "speed": 0.68,
-            "distance": 0.24,
-            "air": 0.34,
-            "width": 0.88,
-            "rate": 0.58,
-            "mix": 0.7
-          }
-        ]
-      },
-      "gain": "-3.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.80 G3/1b@0.86 F3/1b@0.84 Eb3/1b@0.84 F3/0.5b@0.82 G3/0.5b@0.80 Bb3/1b@0.86 C4/2b@0.88 Db4/1b@0.86 C4/0.5b@0.84 Bb3/0.5b@0.82 G3/1b@0.84 F3/1b@0.82 Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 Eb4/2b@0.84 G4/2b@0.86 Bb4/2b@0.88 Db5/2b@0.86 C5/2b@0.84 Bb4/2b@0.80 Eb4/4b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "z89_beatbox_anchor",
-      "patch": {
-        "synth": {
-          "layers": [
-            {
-              "type": "beatbox",
-              "beatbox": {
-                "kind": "bkick",
-                "mouth": 0.46,
-                "tight": 0.66,
-                "pressure": 0.86,
-                "prox": 0.7,
-                "grit": 0.32
-              }
-            }
-          ],
-          "amp": "2ms 0 1 110ms"
+          "amp": "2ms 0 1 200ms"
         }
       },
-      "gain": "-4.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/3b@0.74 r/3b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "gain": "-7.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b C3/2b@0.82 r/2b G3/1b@0.78 r/3b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     }
   ]
 }

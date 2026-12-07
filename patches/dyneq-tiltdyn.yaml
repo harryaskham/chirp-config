@@ -1,0 +1,32 @@
+{
+  "about": "Broadcast dynamic spectral-tilt equalizer auto-balancing Guqin silk zither (dyneq tiltdyn).",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "guqin",
+          "decay": "2.4s",
+          "body": 0.72,
+          "spread": 0.68,
+          "bend": 0.0,
+          "harmonic": 0.38,
+          "vibrato": 0.32
+        }
+      }
+    ],
+    "amp": "4ms 0 1 300ms"
+  },
+  "fx": [
+    {
+      "type": "dyneq",
+      "kind": "tiltdyn",
+      "thresh": 0.32,
+      "depth": 0.72,
+      "freq": 0.5,
+      "speed": 0.55,
+      "boost": 0.52,
+      "mix": 0.88
+    }
+  ]
+}

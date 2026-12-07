@@ -1,0 +1,31 @@
+{
+  "about": "Neumann EE-70 24 dB/oct Side HPF vinyl elliptical mono-maker on upright bass (midsider elliptical).",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.78,
+          "bright": 0.56,
+          "sustain": 0.74,
+          "spread": 0.55,
+          "slap": 0.22,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "midsider",
+      "kind": "elliptical",
+      "width": 0.62,
+      "mono_hz": 0.45,
+      "air": 0.4,
+      "mid_focus": 0.55,
+      "mix": 1.0
+    }
+  ]
+}

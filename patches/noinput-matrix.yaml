@@ -1,0 +1,19 @@
+{
+  "about": "Cross-coupled 4x4 EMS/Serge matrix feedback network producing growling chaotic partials (noinput matrix).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noinput",
+        "noinput": {
+          "kind": "matrix",
+          "bloom": 0.42,
+          "spread": 0.84,
+          "gain": 0.66,
+          "eq": 0.66,
+          "chaos": 0.45
+        }
+      }
+    ],
+    "amp": "18ms 0 1 300ms"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "about": "Dynamic Mid-envelope Side-ducking center-focus enhancer on struck clavinet (midsider focus).",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.22,
+          "hardness": 0.76,
+          "pickup": 0.65,
+          "damper": 0.16,
+          "mech": 0.26,
+          "decay": 0.75
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "midsider",
+      "kind": "focus",
+      "width": 0.65,
+      "mono_hz": 0.35,
+      "air": 0.48,
+      "mid_focus": 0.78,
+      "mix": 1.0
+    }
+  ]
+}

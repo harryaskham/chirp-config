@@ -1,0 +1,19 @@
+{
+  "about": "1983 NES Ricoh 2A03 1-bit delta-modulation DMC bass + 4-bit quantized triangle sub (wavechip dpcm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "wavechip",
+        "wavechip": {
+          "kind": "dpcm",
+          "grit": 0.4,
+          "spread": 0.6,
+          "morph": 0.28,
+          "tone": 0.7,
+          "arp": 0.0
+        }
+      }
+    ],
+    "amp": "3ms 0 1 160ms"
+  }
+}

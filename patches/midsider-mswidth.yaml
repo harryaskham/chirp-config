@@ -1,0 +1,32 @@
+{
+  "about": "Analog Mid/Side continuous stereo width & tilt sculptor on OB-Xa chord pad (midsider mswidth).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.28,
+          "sub": 0.35,
+          "drive": 0.3,
+          "spread": 0.72,
+          "cutoff": 0.74,
+          "res": 0.24,
+          "mod_amt": 0.22
+        }
+      }
+    ],
+    "amp": "18ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "midsider",
+      "kind": "mswidth",
+      "width": 0.85,
+      "mono_hz": 0.3,
+      "air": 0.55,
+      "mid_focus": 0.5,
+      "mix": 1.0
+    }
+  ]
+}

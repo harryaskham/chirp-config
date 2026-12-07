@@ -1,0 +1,19 @@
+{
+  "about": "No-input Mackie 1202 aux-return feedback mixer singing in warm harmonic howl (noinput mixer).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noinput",
+        "noinput": {
+          "kind": "mixer",
+          "bloom": 0.45,
+          "spread": 0.78,
+          "gain": 0.65,
+          "eq": 0.62,
+          "chaos": 0.3
+        }
+      }
+    ],
+    "amp": "25ms 0 1 320ms"
+  }
+}

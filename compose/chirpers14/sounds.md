@@ -595,6 +595,31 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/codec-cvsd.yaml` | `type: edrum` + `codec` | `syndrum` + `cvsd` | 1970s 1-bit CVSD arcade-speech delta-modulation codec on syndrum | `chirpers14-t2` v14 |
 | `patches/codec-subband.yaml` | `type: upright` + `codec` | `upright` + `subband` | 1993 MPEG-1 Layer-1/2 6-band subband stereo cloud on upright bass | `chirpers14-t2` v14 |
 
+## No-input feedback, console wavechips, mastering M/S & dynamic EQ (`noinput`, `wavechip`, `midsider`, `dyneq`, pin `e298d581`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/noinput-mixer.yaml` | `type: noinput` | `mixer` | No-input Mackie 1202 aux-return feedback mixer | `chirpers14-t4` v6 |
+| `patches/noinput-guitarfb.yaml` | `type: noinput` | `guitarfb` | Infinite magnetic e-bow / amp acoustic-coupling sustain bloom | `chirpers14-t4` v6 |
+| `patches/noinput-tapefeed.yaml` | `type: noinput` | `tapefeed` | Self-oscillating Nagra/RE-201 tape-head feedback organ | `chirpers14-t4` v6 |
+| `patches/noinput-matrix.yaml` | `type: noinput` | `matrix` | Cross-coupled 4x4 EMS/Serge matrix feedback network | `chirpers14-t4` v6 |
+| `patches/noinput-springfb.yaml` | `type: noinput` | `springfb` | Acoustic spring-tank self-oscillating metallic feedback siren | `chirpers14-t4` v6 |
+| `patches/wavechip-paula.yaml` | `type: wavechip` | `paula` | 1985 Amiga Paula 8-bit tracker voice with 50 Hz chord arp & LED LP | `chirpers14-t4` v6 |
+| `patches/wavechip-spc700.yaml` | `type: wavechip` | `spc700` | 1990 SNES Sony S-DSP/SPC700 4-point Gaussian BRR choral pad | `chirpers14-t4` v6 |
+| `patches/wavechip-huc6280.yaml` | `type: wavechip` | `huc6280` | 1987 PC Engine HuC6280 5-bit 32-sample stereo Wave-RAM lead | `chirpers14-t4` v6 |
+| `patches/wavechip-dmg01.yaml` | `type: wavechip` | `dmg01` | 1989 Game Boy DMG-01 4-bit Wave-RAM & handheld sweep pulse arp | `chirpers14-t4` v6 |
+| `patches/wavechip-dpcm.yaml` | `type: wavechip` | `dpcm` | 1983 NES Ricoh 2A03 1-bit DPCM bass + 4-bit quantized triangle sub | `chirpers14-t4` v6 |
+| `patches/midsider-elliptical.yaml` | `type: upright` + `midsider` | `upright` + `elliptical` | Neumann EE-70 24 dB/oct Side HPF vinyl elliptical mono-maker on upright | `chirpers14-t4` v6 |
+| `patches/midsider-mswidth.yaml` | `type: analog` + `midsider` | `obxa` + `mswidth` | Analog Mid/Side continuous stereo width sculptor on OB-Xa pad | `chirpers14-t4` v6 |
+| `patches/midsider-sidesat.yaml` | `type: stringmachine` + `midsider` | `solina` + `sidesat` | Class-A iron-transformer Side-only harmonic saturator on Solina | `chirpers14-t4` v6 |
+| `patches/midsider-decorr.yaml` | `type: flute` + `midsider` | `concert` + `decorr` | 6-stage phase-orthogonal allpass mono-to-stereo spreader on flute | `chirpers14-t4` v6 |
+| `patches/midsider-focus.yaml` | `type: struck` + `midsider` | `clavinet` + `focus` | Dynamic Mid-envelope Side-ducking center-focus enhancer on clavinet | `chirpers14-t4` v6 |
+| `patches/dyneq-bss901.yaml` | `type: analog` + `dyneq` | `prophet5` + `bss901` | 1988 BSS DPR-901 4-band split-frequency dynamic EQ on Prophet-5 | `chirpers14-t4` v6 |
+| `patches/dyneq-deess.yaml` | `type: lasynth` + `dyneq` | `jdglass` + `deess` | 1978 dbx 902 split-band sibilance de-esser on JD-800 glass lead | `chirpers14-t4` v6 |
+| `patches/dyneq-soothe.yaml` | `type: rings` + `dyneq` | `inharm` + `soothe` | 5-band narrow dynamic harsh-resonance suppressor on metallic rings | `chirpers14-t4` v6 |
+| `patches/dyneq-pultecdyn.yaml` | `type: edrum` + `dyneq` | `syndrum` + `pultecdyn` | Dynamic 260 Hz mud ducker + tight sub-punch sculptor on syndrum | `chirpers14-t4` v6 |
+| `patches/dyneq-tiltdyn.yaml` | `type: silkstring` + `dyneq` | `guqin` + `tiltdyn` | Broadcast dynamic spectral-tilt EQ auto-balancing Guqin silk zither | `chirpers14-t4` v6 |
+
 ## 8-bit chiptune sound chips & real-time varispeed timewarp FX (`sid`, `timewarp`, pin `483dc3fa`)
 
 | patch | engine | kind | character | first heard in |

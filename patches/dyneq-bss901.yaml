@@ -1,0 +1,33 @@
+{
+  "about": "1988 BSS DPR-901 4-band split-frequency dynamic equalizer on prophet5 brass pad (dyneq bss901).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.25,
+          "sub": 0.3,
+          "drive": 0.35,
+          "spread": 0.68,
+          "cutoff": 0.76,
+          "res": 0.28,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "14ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "dyneq",
+      "kind": "bss901",
+      "thresh": 0.32,
+      "depth": 0.7,
+      "freq": 0.5,
+      "speed": 0.62,
+      "boost": 0.25,
+      "mix": 0.88
+    }
+  ]
+}

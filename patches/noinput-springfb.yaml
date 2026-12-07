@@ -1,0 +1,19 @@
+{
+  "about": "Acoustic spring-tank self-oscillating metallic feedback siren (noinput springfb).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noinput",
+        "noinput": {
+          "kind": "springfb",
+          "bloom": 0.5,
+          "spread": 0.76,
+          "gain": 0.62,
+          "eq": 0.6,
+          "chaos": 0.32
+        }
+      }
+    ],
+    "amp": "20ms 0 1 340ms"
+  }
+}

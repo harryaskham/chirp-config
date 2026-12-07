@@ -1,0 +1,19 @@
+{
+  "about": "Infinite magnetic e-bow / amplifier acoustic-coupling guitar sustain bloom (noinput guitarfb).",
+  "synth": {
+    "layers": [
+      {
+        "type": "noinput",
+        "noinput": {
+          "kind": "guitarfb",
+          "bloom": 0.55,
+          "spread": 0.72,
+          "gain": 0.68,
+          "eq": 0.58,
+          "chaos": 0.25
+        }
+      }
+    ],
+    "amp": "30ms 0 1 380ms"
+  }
+}

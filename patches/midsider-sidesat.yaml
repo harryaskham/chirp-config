@@ -1,0 +1,31 @@
+{
+  "about": "Class-A iron-transformer Side-only harmonic saturator keeping Mid clean on Solina strings (midsider sidesat).",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "solina",
+          "cello": 0.42,
+          "chorus_rate": 0.44,
+          "spread": 0.8,
+          "ensemble": 0.78,
+          "bright": 0.68,
+          "formant": 0.52
+        }
+      }
+    ],
+    "amp": "24ms 0 1 340ms"
+  },
+  "fx": [
+    {
+      "type": "midsider",
+      "kind": "sidesat",
+      "width": 0.78,
+      "mono_hz": 0.35,
+      "air": 0.6,
+      "mid_focus": 0.52,
+      "mix": 1.0
+    }
+  ]
+}

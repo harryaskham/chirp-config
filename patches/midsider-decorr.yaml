@@ -1,0 +1,31 @@
+{
+  "about": "6-stage phase-orthogonal allpass mono-to-stereo spreader on concert flute (midsider decorr).",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.4,
+          "bright": 0.68,
+          "spread": 0.0,
+          "breath": 0.76,
+          "flutter": 0.06,
+          "vibrato": 0.28
+        }
+      }
+    ],
+    "amp": "16ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "midsider",
+      "kind": "decorr",
+      "width": 0.82,
+      "mono_hz": 0.28,
+      "air": 0.5,
+      "mid_focus": 0.48,
+      "mix": 0.9
+    }
+  ]
+}

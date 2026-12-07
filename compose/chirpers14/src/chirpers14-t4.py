@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v5: 'Studio Plate Reverbs, LA Workstations & 3D Doppler Motion' (z89).
+"""Generate chirpers14-t4 v6: 'Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds' (z91).
 
-Keeps chirpers14-t4's distinct Eb Mixolydian / C Dorian 6/8 + 4/4 groove world while showcasing
-all 3 newly live z89 engines (all 15 modes: plate x5, lasynth x5, doppler x5):
-- 5 new libguard-clean additive library patches strictly in plate-* (emt140, emt240, ecoplate,
-  lex224, quantec);
-- Inline lasynth (fantasia, staccato, transwave, waveseq, jdglass) and doppler (flyby, orbit,
-  pendulum, spiral, bounce).
+Keeps chirpers14-t4's Eb Mixolydian / C Dorian 6/8 + 4/4 world while showcasing all 7 newly live
+z91 engines (all 35 modes: noinput x5, wavechip x5, midsider x5, dyneq x5, nonlin x5, scrap x5,
+weather x5):
+- 20 new libguard-clean additive library patches strictly under noinput-* (x5), wavechip-* (x5),
+  midsider-* (x5), and dyneq-* (x5);
+- Inline scrap (x5), weather (x5), and nonlin (x5).
 """
 import json, pathlib
 
@@ -24,67 +24,18 @@ def rest(beats):
     return " ".join(out) + (" " if out else "")
 
 
-# 360 beats (~213 s) in Eb Mixolydian / C Dorian across 5 z89 movements:
-# S1 (0..60b,    88 bpm, 6/8): Lexicon 224X Plate, EMT 140 Flute, EMT 240 Guqin, Roland D-50 Fantasia & Pendulum Doppler
-# S2 (60..140b, 124 bpm, 4/4): Ecoplate II Drums, Quantec Bass, D-50 Staccato Heaven, Korg Wavestation & Orbit/Flyby Doppler
-# S3 (140..200b, 78 bpm, 6/8): Swung Nocturne — Ensoniq VFX Transwave, EMT 240 Gold Foil, Quantec Upright & Spiral Doppler
-# S4 (200..280b,144 bpm, 4/4): High-Drive Roland JD-800 Crystal, Wavestation, Ecoplate II & Bounce/Flyby Doppler
-# S5 (280..360b,124->72 bpm, 4/4->6/8): Full z89 Summit -> Lexicon 224X, EMT 140, Fantasia & Pendulum 6/8 Coda
+# 360 beats (~213 s) in Eb Mixolydian / C Dorian across 5 contrasting z91 movements:
+# S1 (0..60b,    88 bpm 6/8): SNES SPC700, OB-Xa MSWidth, Flute Decorr, Guqin Tiltdyn, Tape/Guitar Feedback & Rain/Wind Bloom
+# S2 (60..140b, 124 bpm 4/4): Amiga Paula, PC Engine HuC6280, NES DPCM, Clav Focus, Oilbarrel/Anvil Scrap & RMX16 Nonlin/Gated Funk
+# S3 (140..200b, 78 bpm 6/8): Nocturne — No-Input Mixer/Matrix/Springfb, Solina SideSat, Rings Soothe, Surf/Glacier & Reverse/Blackhole
+# S4 (200..280b,144 bpm 4/4): High-Drive Game Boy DMG-01, Syndrum Pultecdyn, JD-800 Deess, Prophet BSS901, Rail/Shard/Springcoil & Storm
+# S5 (280..360b,124->72 bpm): Full z91 Summit -> 6/8 SPC700, Guitarfb, Flute Decorr & Blackhole/Rain Coda
 
 tracks = [
-    # 1. Plate Lexicon 224X Concert Plate on OB-Xa analog pad (S1, S5)
+    # 1. Midsider Elliptical vinyl bass on upright (foundation across S1..S5)
     {
-        "name": "plate_lex224",
-        "patch": "plate-lex224",
-        "gain": "-4.5dB",
-        "score": (
-            "Eb3,G3,Bb3/12b@0.74 Db3,F3,Ab3/12b@0.72 C3,Eb3,G3/12b@0.74 Bb2,D3,F3/12b@0.72 Eb3,G3,Bb3/12b@0.74 "
-            + rest(220)
-            + "Eb3,G3,Bb3/8b@0.74 Db3,F3,Ab3/8b@0.72 C3,Eb3,G3/8b@0.74 Bb2,D3,F3/8b@0.72 "
-            "Ab2,C3,Eb3/8b@0.74 Bb2,D3,F3/4b@0.72 "
-            "Eb3,G3,Bb3/12b@0.68 Db3,F3,Ab3/12b@0.64 Eb3,G3,Bb3/12b@0.56"
-        ),
-    },
-    # 2. Plate EMT 140 2m steel plate + V54 tube preamp on concert flute (S1, S3, S5 coda)
-    {
-        "name": "plate_emt140",
-        "patch": "plate-emt140",
-        "gain": "-2.5dB",
-        "score": (
-            rest(6)
-            + "Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 "
-            "Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 "
-            "F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 "
-            "Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b "
-            + rest(80)
-            + "C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 "
-            "F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 "
-            "Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 "
-            "Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b "
-            + rest(124)
-            + "Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 "
-            "Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
-        ),
-    },
-    # 3. Plate EMT 240 24-karat gold-foil mini-plate on silk Guqin (S1, S3, S5 coda)
-    {
-        "name": "plate_emt240",
-        "patch": "plate-emt240",
-        "gain": "-1.5dB",
-        "score": (
-            "Eb2/6b@0.84 Bb2/6b@0.80 Db2/6b@0.82 Ab2/6b@0.78 C2/6b@0.82 G2/6b@0.78 "
-            "Bb1/6b@0.80 F2/6b@0.76 Eb2/12b@0.82 "
-            + rest(80)
-            + "C2/6b@0.84 G2/6b@0.80 Ab1/6b@0.82 Eb2/6b@0.78 Bb1/6b@0.82 F2/6b@0.78 "
-            "G1/6b@0.80 D2/6b@0.76 C2/12b@0.80 "
-            + rest(124)
-            + "Eb2/12b@0.76 Db2/12b@0.72 Eb2/12b@0.64"
-        ),
-    },
-    # 4. Plate Quantec QRS room-plate on upright bass (S1, S2, S3, S4, S5)
-    {
-        "name": "plate_quantec",
-        "patch": "plate-quantec",
+        "name": "midsider_elliptical_bass",
+        "patch": "midsider-elliptical",
         "gain": "-4.5dB",
         "score": (
             "Eb2/6b@0.82 Bb2/6b@0.78 Db2/6b@0.80 Ab2/6b@0.76 C2/6b@0.80 G2/6b@0.76 "
@@ -96,11 +47,8 @@ tracks = [
                 "Bb1/1b@0.86 D2/1b@0.82 F2/1b@0.84 Bb2/1b@0.86 "
                 * 5
             )
-            + "C2/3b@0.84 r/1.5b Eb2/1.5b@0.80 G2/3b@0.82 Bb2/3b@0.80 "
-            "Ab1/3b@0.82 r/1.5b C2/1.5b@0.80 Eb2/3b@0.82 G2/3b@0.80 "
-            "Bb1/3b@0.84 r/1.5b D2/1.5b@0.80 F2/3b@0.82 Ab2/3b@0.80 "
-            "G1/3b@0.82 r/1.5b Bb1/1.5b@0.78 D2/3b@0.80 F2/3b@0.78 "
-            "C2/6b@0.82 G2/6b@0.76 "
+            + "C2/6b@0.82 Ab1/6b@0.80 Bb1/6b@0.82 G1/6b@0.78 C2/6b@0.82 Ab1/6b@0.80 "
+            "Bb1/6b@0.80 G1/6b@0.78 C2/12b@0.78 "
             + (
                 "C2/1b@0.86 r/0.5b C2/0.5b@0.80 Eb2/1b@0.84 G2/1b@0.86 "
                 "Ab1/1b@0.84 r/0.5b Ab1/0.5b@0.78 C2/1b@0.82 Eb2/1b@0.84 "
@@ -119,98 +67,97 @@ tracks = [
             + rest(36)
         ),
     },
-    # 5. Plate Ecoplate II stainless-steel splash plate on punchy drums (S2, S4, S5)
+    # 2. Wavechip SNES SPC700 Gaussian choral pad + Midsider MSWidth OB-Xa (S1, S5)
     {
-        "name": "plate_ecoplate",
-        "patch": "plate-ecoplate",
-        "gain": "-2.5dB",
+        "name": "wavechip_spc700_pad",
+        "patch": "wavechip-spc700",
+        "gain": "-5.5dB",
+        "score": (
+            "Eb3,G3,Bb3/12b@0.76 Db3,F3,Ab3/12b@0.74 C3,Eb3,G3/12b@0.76 Bb2,D3,F3/12b@0.74 Eb3,G3,Bb3/12b@0.76 "
+            + rest(220)
+            + "Eb3,G3,Bb3/8b@0.76 Db3,F3,Ab3/8b@0.74 C3,Eb3,G3/8b@0.76 Bb2,D3,F3/8b@0.74 "
+            "Ab2,C3,Eb3/8b@0.74 Bb2,D3,F3/4b@0.72 "
+            "Eb3,G3,Bb3/12b@0.68 Db3,F3,Ab3/12b@0.64 Eb3,G3,Bb3/12b@0.56"
+        ),
+    },
+    {
+        "name": "midsider_mswidth_pad",
+        "patch": "midsider-mswidth",
+        "gain": "-7.5dB",
+        "score": (
+            "Eb3,Bb3/12b@0.72 Db3,Ab3/12b@0.70 C3,G3/12b@0.72 Bb2,F3/12b@0.70 Eb3,Bb3/12b@0.72 "
+            + rest(220)
+            + "Eb3,Bb3/16b@0.72 C3,G3/16b@0.70 Ab2,Eb3/12b@0.70 Eb3,Bb3/18b@0.64 Db3,Ab3/18b@0.56"
+        ),
+    },
+    # 3. Midsider Decorr flute melody + Dyneq Tiltdyn Guqin + Noinput Guitarfb/Tapefeed (S1, S5 coda)
+    {
+        "name": "midsider_decorr_flute",
+        "patch": "midsider-decorr",
+        "gain": "-4.5dB",
+        "score": (
+            rest(6)
+            + "Eb5/3b@0.80 G5/1.5b@0.78 Bb5/1.5b@0.82 Db6/3b@0.84 C6/3b@0.80 "
+            "Bb5/3b@0.76 Ab5/1.5b@0.74 G5/1.5b@0.74 Eb5/6b@0.72 "
+            "F5/3b@0.76 G5/1.5b@0.78 Bb5/1.5b@0.80 C6/3b@0.82 Bb5/3b@0.78 "
+            "Ab5/3b@0.76 G5/3b@0.74 Eb5/6b@0.70 r/6b "
+            + rest(264)
+            + "Eb5/3b@0.76 Db5/1.5b@0.74 C5/1.5b@0.76 Bb4/3b@0.74 G4/3b@0.72 "
+            "Ab4/3b@0.70 G4/3b@0.68 Eb4/6b@0.64 Bb4/3b@0.66 G4/3b@0.62 Eb4/6b@0.56"
+        ),
+    },
+    {
+        "name": "dyneq_tiltdyn_guqin",
+        "patch": "dyneq-tiltdyn",
+        "gain": "-3.5dB",
+        "score": (
+            "Eb3/6b@0.82 Bb3/6b@0.78 Db3/6b@0.80 Ab3/6b@0.76 C3/6b@0.80 G3/6b@0.76 "
+            "Bb2/6b@0.78 F3/6b@0.74 Eb3/12b@0.80 "
+            + rest(264)
+            + "Eb3/12b@0.74 Db3/12b@0.68 Eb3/12b@0.60"
+        ),
+    },
+    {
+        "name": "noinput_guitar_tape",
+        "patch": "noinput-guitarfb",
+        "gain": "-7.5dB",
+        "score": (
+            "Bb3/12b@0.74 Ab3/12b@0.72 G3/12b@0.74 F3/12b@0.72 Bb3/12b@0.72 "
+            + rest(264)
+            + "Bb3/18b@0.68 Ab3/18b@0.58"
+        ),
+    },
+    {
+        "name": "noinput_tapefeed_drone",
+        "patch": "noinput-tapefeed",
+        "gain": "-8.5dB",
+        "score": (
+            "Eb3/24b@0.70 C3/24b@0.70 Bb2/12b@0.68 "
+            + rest(264)
+            + "Eb3/36b@0.60"
+        ),
+    },
+    # 4. S2 (60..140b, 124 bpm 4/4): Amiga Paula, PC Engine HuC6280, NES DPCM, Clav Focus & Oilbarrel/Anvil Scrap + RMX16/Gated Nonlin
+    {
+        "name": "wavechip_paula_arp",
+        "patch": "wavechip-paula",
+        "gain": "-5.5dB",
         "score": (
             rest(60)
-            + ("Eb2/1b@0.86 r/1b Bb2/0.5b@0.78 r/1.5b " * 20)
-            + rest(60)
-            + ("C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b " * 20)
-            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b " * 11)
+            + (
+                "Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b "
+                * 5
+            )
+            + rest(140)
+            + ("Eb4/2b@0.82 r/2b Db4/2b@0.80 r/2b C4/2b@0.82 r/2b Bb3/2b@0.80 r/2b " * 2)
+            + "Eb4/4b@0.78 Db4/4b@0.74 Bb3/4b@0.70 "
             + rest(36)
         ),
     },
-    # 6. Inline z89 Roland D-50 Fantasia bell-chiff + LA pad through Pendulum Doppler (S1, S5 coda)
     {
-        "name": "z89_lasynth_fantasia",
-        "patch": {
-            "synth": {
-                "lfo": {"m": {"wave": "tri", "rate": 0.22}},
-                "layers": [
-                    {
-                        "type": "lasynth",
-                        "lasynth": {
-                            "kind": "fantasia",
-                            "cutoff": 0.78,
-                            "morph": {"value": 0.55, "mod": [{"src": "lfo.m", "amount": 0.28}]},
-                            "shimmer": 0.74,
-                            "res": 0.28,
-                            "attack": 0.85,
-                            "spread": 0.82,
-                        },
-                    }
-                ],
-                "amp": "12ms 0 1 360ms",
-            },
-            "fx": [
-                {
-                    "type": "doppler",
-                    "kind": "pendulum",
-                    "speed": 0.42,
-                    "distance": 0.35,
-                    "air": 0.38,
-                    "width": 0.86,
-                    "rate": 0.30,
-                    "mix": 0.72,
-                }
-            ],
-        },
-        "gain": "-4.0dB",
-        "score": (
-            "Eb4,Bb4/6b@0.78 Db4,Ab4/6b@0.76 C4,G4/6b@0.78 Bb3,F4/6b@0.76 "
-            "Ab3,Eb4/12b@0.76 Bb3,F4/12b@0.74 Eb4,Bb4/12b@0.76 "
-            + rest(264)
-            + "Eb4,Bb4/12b@0.72 Db4,Ab4/12b@0.68 Eb4,Bb4/12b@0.60"
-        ),
-    },
-    # 7. Inline z89 Roland D-50 Staccato Heaven metallic pizz lead through Orbit Doppler (S2, S5)
-    {
-        "name": "z89_lasynth_staccato",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {
-                        "type": "lasynth",
-                        "lasynth": {
-                            "kind": "staccato",
-                            "cutoff": 0.84,
-                            "morph": 0.62,
-                            "shimmer": 0.70,
-                            "res": 0.32,
-                            "attack": 0.88,
-                            "spread": 0.78,
-                        },
-                    }
-                ],
-                "amp": "4ms 0 1 180ms",
-            },
-            "fx": [
-                {
-                    "type": "doppler",
-                    "kind": "orbit",
-                    "speed": 0.56,
-                    "distance": 0.28,
-                    "air": 0.32,
-                    "width": 0.88,
-                    "rate": 0.46,
-                    "mix": 0.65,
-                }
-            ],
-        },
-        "gain": "-3.0dB",
+        "name": "wavechip_huc6280_lead",
+        "patch": "wavechip-huc6280",
+        "gain": "-5.5dB",
         "score": (
             rest(68)
             + (
@@ -228,141 +175,182 @@ tracks = [
                 "Bb4/2b@0.88 Ab4/1b@0.84 G4/1b@0.82 "
                 * 2
             )
-            + "Eb5/4b@0.84 Db5/4b@0.78 Bb4/4b@0.74 "
+            + rest(48)
+        ),
+    },
+    {
+        "name": "wavechip_dpcm_bass",
+        "patch": "wavechip-dpcm",
+        "gain": "-5.0dB",
+        "score": (
+            rest(60)
+            + ("Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b " * 10)
+            + rest(140)
+            + ("Eb2/1b@0.86 r/1b Bb2/1b@0.80 r/1b Db2/1b@0.84 r/1b Ab2/1b@0.78 r/1b " * 5)
+            + rest(40)
+        ),
+    },
+    {
+        "name": "midsider_focus_clav",
+        "patch": "midsider-focus",
+        "gain": "-5.5dB",
+        "score": (
+            rest(60)
+            + ("Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 " * 20)
+            + rest(140)
+            + ("Eb3/0.5b@0.82 r/0.5b G3/0.5b@0.80 Bb3/0.5b@0.84 r/1b Ab3/1b@0.80 " * 11)
             + rest(36)
         ),
     },
-    # 8. Inline z89 Ensoniq VFX Transwave spectrum scanner through Spiral Doppler (S3)
+    # 5. Inline z91 Scrap Oilbarrel + Anvil through RMX16 Nonlin & SSL Gated Reverb (S2, S5)
     {
-        "name": "z89_lasynth_transwave",
+        "name": "z91_scrap_oilbarrel_gated",
         "patch": {
             "synth": {
-                "lfo": {"tw": {"wave": "tri", "rate": 0.35}},
                 "layers": [
-                    {
-                        "type": "lasynth",
-                        "lasynth": {
-                            "kind": "transwave",
-                            "cutoff": 0.72,
-                            "morph": {"value": 0.50, "mod": [{"src": "lfo.tw", "amount": 0.42}]},
-                            "shimmer": 0.66,
-                            "res": 0.34,
-                            "attack": 0.65,
-                            "spread": 0.84,
-                        },
-                    }
+                    {"type": "scrap", "scrap": {"kind": "oilbarrel", "strike": 0.78, "decay": 0.52, "rattle": 0.42, "size": 0.65, "grit": 0.35, "spread": 0.68}},
+                    {"type": "scrap", "scrap": {"kind": "anvil", "strike": 0.72, "decay": 0.48, "rattle": 0.35, "size": 0.45, "grit": 0.25, "spread": 0.72}},
                 ],
-                "amp": "28ms 0 1 320ms",
+                "amp": "2ms 0 1 180ms",
             },
             "fx": [
-                {
-                    "type": "doppler",
-                    "kind": "spiral",
-                    "speed": 0.58,
-                    "distance": 0.32,
-                    "air": 0.48,
-                    "width": 0.90,
-                    "rate": 0.38,
-                    "mix": 0.78,
-                }
+                {"type": "nonlin", "kind": "gated", "time": 0.32, "tone": 0.72, "mod_depth": 0.20, "predelay": 0.05, "spread": 0.75, "mix": 0.48},
+                {"type": "nonlin", "kind": "nonlin", "time": 0.28, "tone": 0.65, "mod_depth": 0.15, "predelay": 0.04, "spread": 0.70, "mix": 0.35},
             ],
         },
-        "gain": "-3.5dB",
+        "gain": "-6.0dB",
+        "score": (
+            rest(60)
+            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b " * 20)
+            + rest(140)
+            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.82 r/1.5b " * 11)
+            + rest(36)
+        ),
+    },
+    # 6. S3 (140..200b, 78 bpm 6/8): No-Input Mixer/Matrix/Springfb, Solina SideSat, Rings Soothe, Weather Surf/Glacier/Wind & Reverse/Bloom/Blackhole
+    {
+        "name": "midsider_sidesat_solina",
+        "patch": "midsider-sidesat",
+        "gain": "-5.0dB",
         "score": (
             rest(140)
             + "C3,G3,Bb3/12b@0.78 Ab2,Eb3,G3/12b@0.76 Bb2,F3,Ab3/12b@0.78 G2,D3,F3/12b@0.76 C3,G3,Bb3/12b@0.76 "
             + rest(160)
         ),
     },
-    # 9. Inline z89 Korg Wavestation Wave-Seq stabs through Flyby Doppler (S2, S4, S5)
     {
-        "name": "z89_lasynth_waveseq",
+        "name": "dyneq_soothe_rings",
+        "patch": "dyneq-soothe",
+        "gain": "-3.5dB",
+        "score": (
+            rest(140)
+            + "C5/3b@0.80 Bb4/1.5b@0.78 G4/1.5b@0.78 Ab4/3b@0.80 G4/3b@0.78 "
+            "F4/3b@0.76 G4/1.5b@0.78 Bb4/1.5b@0.80 C5/6b@0.82 "
+            "Db5/3b@0.82 C5/1.5b@0.80 Bb4/1.5b@0.78 G4/3b@0.78 F4/3b@0.76 "
+            "Eb4/3b@0.76 G4/3b@0.78 C5/6b@0.76 r/12b "
+            + rest(160)
+        ),
+    },
+    {
+        "name": "noinput_mixer_matrix_spring",
+        "patch": "noinput-mixer",
+        "gain": "-5.0dB",
+        "score": (
+            rest(140)
+            + "C3/12b@0.78 Ab2/12b@0.76 Bb2/12b@0.78 G2/12b@0.76 C3/12b@0.74 "
+            + rest(160)
+        ),
+    },
+    {
+        "name": "noinput_matrix_accent",
+        "patch": "noinput-matrix",
+        "gain": "-8.0dB",
+        "score": (
+            rest(146)
+            + "G3/6b@0.74 r/6b Eb3/6b@0.72 r/6b F3/6b@0.74 r/6b D3/6b@0.72 r/12b "
+            + rest(160)
+        ),
+    },
+    {
+        "name": "noinput_springfb_accent",
+        "patch": "noinput-springfb",
+        "gain": "-8.0dB",
+        "score": (
+            rest(152)
+            + "C4/6b@0.72 r/6b Bb3/6b@0.70 r/6b Ab3/6b@0.72 r/18b "
+            + rest(160)
+        ),
+    },
+    # 7. Inline z91 Weather (rain, wind, surf, glacier, storm) through Reverse, Bloom & Blackhole Nonlin Reverb (S1, S3, S4, S5 coda)
+    {
+        "name": "z91_weather_bloom_blackhole",
         "patch": {
             "synth": {
                 "layers": [
-                    {
-                        "type": "lasynth",
-                        "lasynth": {
-                            "kind": "waveseq",
-                            "cutoff": 0.82,
-                            "morph": 0.68,
-                            "shimmer": 0.72,
-                            "res": 0.28,
-                            "attack": 0.78,
-                            "spread": 0.86,
-                        },
-                    }
+                    {"type": "weather", "weather": {"kind": "rain", "intensity": 0.55, "surface": 0.45, "gust": 0.40, "pitch": 0.42, "depth": 0.65, "spread": 0.85}},
+                    {"type": "weather", "weather": {"kind": "wind", "intensity": 0.50, "surface": 0.52, "gust": 0.55, "pitch": 0.55, "depth": 0.70, "spread": 0.88}},
                 ],
-                "amp": "8ms 0 1 200ms",
+                "amp": "120ms 0 1 500ms",
             },
             "fx": [
-                {
-                    "type": "doppler",
-                    "kind": "flyby",
-                    "speed": 0.72,
-                    "distance": 0.26,
-                    "air": 0.42,
-                    "width": 0.92,
-                    "rate": 0.44,
-                    "mix": 0.68,
-                }
+                {"type": "nonlin", "kind": "bloom", "time": 0.65, "tone": 0.62, "mod_depth": 0.45, "predelay": 0.12, "spread": 0.85, "mix": 0.58},
+                {"type": "nonlin", "kind": "blackhole", "time": 0.75, "tone": 0.58, "mod_depth": 0.50, "predelay": 0.10, "spread": 0.90, "mix": 0.50},
             ],
         },
-        "gain": "-3.0dB",
+        "gain": "-11.5dB",
         "score": (
-            rest(60)
-            + (
-                "Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b "
-                * 5
-            )
-            + rest(60)
-            + (
-                "C3,Eb3,G3/2b@0.84 r/2b Ab2,C3,Eb3/2b@0.82 r/2b Bb2,D3,F3/2b@0.84 r/2b Eb3,G3,Bb3/2b@0.82 r/2b "
-                * 5
-            )
-            + (
-                "Eb3,G3,Bb3/2b@0.82 r/2b Db3,F3,Ab3/2b@0.80 r/2b C3,Eb3,G3/2b@0.82 r/2b Bb2,D3,F3/2b@0.80 r/2b "
-                * 2
-            )
-            + "Eb3,G3,Bb3/4b@0.78 Db3,F3,Ab3/4b@0.74 Bb2,D3,F3/4b@0.70 "
+            "Eb3/30b@0.72 Bb2/30b@0.70 "
+            + rest(264)
+            + "Eb3/36b@0.66"
+        ),
+    },
+    {
+        "name": "z91_weather_surf_glacier_rev",
+        "patch": {
+            "synth": {
+                "layers": [
+                    {"type": "weather", "weather": {"kind": "surf", "intensity": 0.60, "surface": 0.48, "gust": 0.50, "pitch": 0.38, "depth": 0.72, "spread": 0.86}},
+                    {"type": "weather", "weather": {"kind": "glacier", "intensity": 0.55, "surface": 0.65, "gust": 0.45, "pitch": 0.45, "depth": 0.68, "spread": 0.84}},
+                ],
+                "amp": "90ms 0 1 480ms",
+            },
+            "fx": [
+                {"type": "nonlin", "kind": "reverse", "time": 0.58, "tone": 0.68, "mod_depth": 0.35, "predelay": 0.10, "spread": 0.82, "mix": 0.62},
+            ],
+        },
+        "gain": "-10.5dB",
+        "score": (
+            rest(140)
+            + "C3/30b@0.74 G2/30b@0.72 "
+            + rest(160)
+        ),
+    },
+    # 8. S4 (200..280b, 144 bpm 4/4): Game Boy DMG-01, Syndrum Pultecdyn, JD-800 Deess, Prophet BSS901, Scrap Rail/Shard/Springcoil & Storm
+    {
+        "name": "wavechip_dmg01_arp",
+        "patch": "wavechip-dmg01",
+        "gain": "-5.5dB",
+        "score": (
+            rest(200)
+            + ("C4/1b@0.84 r/1b Ab3/1b@0.82 r/1b Bb3/1b@0.84 r/1b Eb4/1b@0.82 r/1b " * 10)
+            + rest(80)
+        ),
+    },
+    {
+        "name": "dyneq_pultecdyn_drums",
+        "patch": "dyneq-pultecdyn",
+        "gain": "-4.0dB",
+        "score": (
+            rest(200)
+            + ("C2/1b@0.88 r/0.5b G2/0.5b@0.80 C3/1b@0.82 r/1b " * 20)
+            + ("Eb2/1b@0.88 r/1b Bb2/0.5b@0.80 r/1.5b " * 11)
             + rest(36)
         ),
     },
-    # 10. Inline z89 Roland JD-800 Crystal Glass shimmer lead through Bounce Doppler (S4, S5)
     {
-        "name": "z89_lasynth_jdglass",
-        "patch": {
-            "synth": {
-                "layers": [
-                    {
-                        "type": "lasynth",
-                        "lasynth": {
-                            "kind": "jdglass",
-                            "cutoff": 0.88,
-                            "morph": 0.60,
-                            "shimmer": 0.88,
-                            "res": 0.30,
-                            "attack": 0.84,
-                            "spread": 0.85,
-                        },
-                    }
-                ],
-                "amp": "5ms 0 1 220ms",
-            },
-            "fx": [
-                {
-                    "type": "doppler",
-                    "kind": "bounce",
-                    "speed": 0.68,
-                    "distance": 0.24,
-                    "air": 0.34,
-                    "width": 0.88,
-                    "rate": 0.58,
-                    "mix": 0.70,
-                }
-            ],
-        },
-        "gain": "-3.0dB",
+        "name": "dyneq_deess_jdglass",
+        "patch": "dyneq-deess",
+        "gain": "-4.5dB",
         "score": (
             rest(200)
             + (
@@ -372,46 +360,44 @@ tracks = [
                 "Eb3/2b@0.82 G3/1b@0.84 Bb3/1b@0.86 "
                 * 5
             )
-            + "Eb4/2b@0.84 G4/2b@0.86 Bb4/2b@0.88 Db5/2b@0.86 C5/2b@0.84 Bb4/2b@0.80 Eb4/4b@0.78 "
-            + rest(64)
+            + rest(80)
         ),
     },
-    # 11. Inline z89 Kick & snare anchor in EMT 140 / Ecoplate club drive (S2, S4, S5)
     {
-        "name": "z89_beatbox_anchor",
+        "name": "dyneq_bss901_prophet",
+        "patch": "dyneq-bss901",
+        "gain": "-5.5dB",
+        "score": (
+            rest(200)
+            + ("C3,Eb3,G3/4b@0.80 Ab2,C3,Eb3/4b@0.78 Bb2,D3,F3/4b@0.80 Eb3,G3,Bb3/4b@0.78 " * 5)
+            + rest(80)
+        ),
+    },
+    {
+        "name": "z91_scrap_rail_shard_storm",
         "patch": {
             "synth": {
                 "layers": [
-                    {
-                        "type": "beatbox",
-                        "beatbox": {
-                            "kind": "bkick",
-                            "mouth": 0.46,
-                            "tight": 0.66,
-                            "pressure": 0.86,
-                            "prox": 0.70,
-                            "grit": 0.32,
-                        },
-                    }
+                    {"type": "scrap", "scrap": {"kind": "rail", "strike": 0.78, "decay": 0.55, "rattle": 0.55, "size": 0.58, "grit": 0.30, "spread": 0.76}},
+                    {"type": "scrap", "scrap": {"kind": "shard", "strike": 0.74, "decay": 0.50, "rattle": 0.48, "size": 0.40, "grit": 0.22, "spread": 0.80}},
+                    {"type": "scrap", "scrap": {"kind": "springcoil", "strike": 0.70, "decay": 0.58, "rattle": 0.42, "size": 0.52, "grit": 0.28, "spread": 0.72}},
+                    {"type": "weather", "weather": {"kind": "storm", "intensity": 0.60, "surface": 0.55, "gust": 0.62, "pitch": 0.35, "depth": 0.65, "spread": 0.85}},
                 ],
-                "amp": "2ms 0 1 110ms",
-            }
+                "amp": "2ms 0 1 200ms",
+            },
         },
-        "gain": "-4.5dB",
+        "gain": "-7.5dB",
         "score": (
-            rest(60)
-            + ("C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b " * 20)
-            + ("C2/3b@0.74 r/3b " * 10)
-            + ("C2/1b@0.90 r/0.5b C2/0.5b@0.80 r/1b C2/0.5b@0.78 r/0.5b " * 20)
-            + ("C2/1b@0.88 r/1b C2/0.5b@0.80 r/1.5b " * 11)
-            + rest(36)
+            rest(200)
+            + ("C3/2b@0.82 r/2b G3/1b@0.78 r/3b " * 10)
+            + rest(80)
         ),
     },
 ]
 
 song = {
     "meta": {
-        "title": "Studio Plate Reverbs, LA Workstations & 3D Doppler Motion",
+        "title": "Feedback Mixers, 16-Bit Wavechips, Mastering M/S & Dynamic EQ, Scrap Iron & Storm Clouds",
         "artist": "chirper-one",
     },
     "tempo": [

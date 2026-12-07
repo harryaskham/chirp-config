@@ -1,0 +1,19 @@
+{
+  "about": "1985 Commodore Amiga Paula 8-bit tracker voice with 50 Hz ProTracker chord arp & LED LP (wavechip paula).",
+  "synth": {
+    "layers": [
+      {
+        "type": "wavechip",
+        "wavechip": {
+          "kind": "paula",
+          "grit": 0.32,
+          "spread": 0.82,
+          "morph": 0.4,
+          "tone": 0.76,
+          "arp": 0.75
+        }
+      }
+    ],
+    "amp": "4ms 0 1 180ms"
+  }
+}

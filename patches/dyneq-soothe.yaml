@@ -1,0 +1,31 @@
+{
+  "about": "5-band narrow dynamic harsh-resonance suppressor taming metallic rings bells (dyneq soothe).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "inharm",
+          "position": 0.3,
+          "spread": 0.75,
+          "structure": 0.68,
+          "bright": 0.78,
+          "damping": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "dyneq",
+      "kind": "soothe",
+      "thresh": 0.24,
+      "depth": 0.82,
+      "freq": 0.5,
+      "speed": 0.68,
+      "boost": 0.0,
+      "mix": 0.9
+    }
+  ]
+}

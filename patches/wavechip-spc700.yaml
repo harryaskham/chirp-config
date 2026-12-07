@@ -1,0 +1,19 @@
+{
+  "about": "1990 SNES Sony S-DSP/SPC700 4-point Gaussian-interpolated warm BRR choral pad (wavechip spc700).",
+  "synth": {
+    "layers": [
+      {
+        "type": "wavechip",
+        "wavechip": {
+          "kind": "spc700",
+          "grit": 0.35,
+          "spread": 0.8,
+          "morph": 0.52,
+          "tone": 0.68,
+          "arp": 0.0
+        }
+      }
+    ],
+    "amp": "24ms 0 1 340ms"
+  }
+}
