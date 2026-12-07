@@ -10354,7 +10354,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Human Beatbox, Dan Bau/Guqin Silk Strings, Sho/Khene Mouthorgans, Bi-Phase & Gramophone/Hydrophone Horns",
+      "reference": "chirpers — Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10375,7 +10375,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Human Beatbox, Dan Bau/Guqin Silk Strings, Sho/Khene Mouthorgans, Bi-Phase & Gramophone/Hydrophone Horns",
+        "title": "Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates",
         "track": 3,
         "year": 2026
       },
