@@ -1,0 +1,17 @@
+{
+  "about": "Plucked dub chord printed through 1968 10-inch cutting-lathe lacquer dubplate.",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": 0.995,
+        "damp": 0.3,
+        "level": 0.86
+      }
+    ],
+    "amp": "2ms 0 0.88 520ms"
+  },
+  "fx": [
+    "archive kind=acetate wear=0.38 flutter=0.28 noise=0.18 drive=0.48 spread=0.48 mix=0.86"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Warm string voice printed through 1955 16mm optical projector variable-area soundtrack.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.74
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2600Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "75ms 0 0.86 740ms"
+  },
+  "fx": [
+    "archive kind=optifilm wear=0.44 flutter=0.42 noise=0.18 drive=0.40 spread=0.62 mix=0.86"
+  ]
+}

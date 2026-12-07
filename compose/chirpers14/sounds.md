@@ -718,3 +718,9 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/maximizer-burlclip.yaml` | `type: rompler` + `maximizer` | `slaprom` + `burlclip` | Transformer soft-clipper on slap bass | `chirpers14-t4` v7 |
 | `patches/maximizer-mbpeak.yaml` | `type: edrum` + `maximizer` | `syndrum` + `mbpeak` | 3-band independent peak controller on syndrum groove | `chirpers14-t4` v7 |
 | `patches/maximizer-tapeceil.yaml` | `type: pioneer` + `maximizer` | `novachord` + `tapeceil` | Mastering tape ceiling and HF compression on Novachord pad | `chirpers14-t4` v7 |
+
+### t3 v9 (z93 pin `ac7b62b6`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces:
+  - `optical-optigan`, `optical-orchestron`, `optical-chamberlin`, `optical-birotron`, `optical-phonogene`;
+  - `archive-wire`, `archive-microcassette`, `archive-vhs`, `archive-acetate`, `archive-optifilm`.
+- Paired with inline `macroosc` (x5) and `maximizer` (x5).

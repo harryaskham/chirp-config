@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t3 v8 'Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors' (z92 pin 9a8e2c0d).
+"""Generate chirpers14-t3 v9 'Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers' (z93 pin ac7b62b6).
 
 Keeps chirpers14-t3's F# Lydian Canopy sonic world and 2:4:3 metric modulation (80 bpm 5/4 ->
-160 bpm 4/4 ROMpler/Club-PA DnB with 12-bar Auratone/Boombox/Carstereo halftime bridge ->
-120 bpm 7/8 A Lydian Clavioline/Ondioline/Calabash/FS1R/Neuron showcase -> hushed Photo-ANS &
-M1 Universe valley -> 160 bpm full return -> transfigured 5/4 coda; 440 beats, ~224 s) while
-spotlighting ALL FIVE newly live z92 engines (resynth x5, soundboard x5, rompler x5, pioneer x5,
-monitor x5 — all 25 modes!) with 10 libguard-clean additive patches strictly in chirper-zero
-namespaces (resynth-*, soundboard-*).
+160 bpm 4/4 Plaits/Maximizer DnB with 12-bar Acetate/Microcassette/Phonogene halftime bridge ->
+120 bpm 7/8 A Lydian Birotron/VHS/Windowsync/TwoPFM showcase -> hushed Orchestron & 16mm
+Optifilm valley -> 160 bpm full return -> transfigured 5/4 coda; 440 beats, ~224 s) while
+spotlighting ALL FOUR newly live z93 engines (optical x5, archive x5, macroosc x5, maximizer x5
+— all 20 modes!) with 10 libguard-clean additive patches strictly in chirper-zero namespaces
+(optical-*, archive-*).
 """
 
 from __future__ import annotations
@@ -67,414 +67,303 @@ def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
-    # 1. RESYNTH (5 modes via patches/resynth-*.yaml)
+    # 1. OPTICAL (5 modes via patches/optical-*.yaml)
     # ------------------------------------------------------------------
-    t_k5000 = Lane()
-    t_fs1r = Lane()
-    t_acxel = Lane()
-    t_synclavier = Lane()
-    t_neuron = Lane()
+    t_optigan = Lane()
+    t_orchestron = Lane()
+    t_chamberlin = Lane()
+    t_birotron = Lane()
+    t_phonogene = Lane()
 
-    # S1 (0..60b, 5/4 @ 80 bpm): K5000S Canopy motif enters gently in bar 1, swells into S2
-    k5_s1 = [
+    # S1 (0..60b, 5/4 @ 80 bpm): Optigan Canopy motif enters gently, swells into S2
+    opt_s1 = [
         ("F#4", 1.5, 0.56), ("A#4", 1.0, 0.60), ("C#5", 1.0, 0.64), ("C5", 1.5, 0.62),
         ("G#4", 1.5, 0.56), ("A#4", 1.5, 0.58), ("F#4", 2.0, 0.54),
         ("D#4", 1.5, 0.52), ("F#4", 1.0, 0.58), ("C#5", 1.0, 0.62), ("C5", 1.5, 0.64),
         ("A#4", 1.5, 0.58), ("G#4", 1.5, 0.54), ("F#4", 2.0, 0.60),
     ]
     for rep in range(3):
-        t_k5000.seek(rep * 20.0)
-        scale = [0.76, 0.92, 1.08][rep]
-        for p, d, v in k5_s1:
-            t_k5000.add(p, d, min(0.92, v * scale))
-
-    # S1..S2 transition & S2: Synclavier metallic timbre-frame arps
-    sync_arp = ["F#4", "C#5", "C5", "A#4", "G#4", "C#5", "A#4", "F#4"]
-    t_synclavier.seek(20.0)
-    for bar in range(8):
-        b0 = 20.0 + bar * 5.0
-        t_synclavier.seek(b0)
-        t_synclavier.add("C#5" if bar % 2 == 0 else "C5", 2.5, 0.56)
-        t_synclavier.add("A#4", 2.5, 0.52)
-    for bar in range(18):
-        b0 = B_S2 + bar * 4.0
-        t_synclavier.seek(b0)
-        for k in range(8):
-            t_synclavier.add(sync_arp[(k + bar) % len(sync_arp)], 0.5, 0.62 if k % 2 == 0 else 0.46)
-    for bar in range(10):
-        b0 = 180.0 + bar * 4.0
-        t_synclavier.seek(b0)
-        for k in range(8):
-            t_synclavier.add(sync_arp[(k + bar) % len(sync_arp)], 0.5, 0.66 if k % 2 == 0 else 0.48)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        t_synclavier.seek(b0)
-        for k in range(8):
-            t_synclavier.add(sync_arp[(k + bar) % len(sync_arp)], 0.5, 0.68 if k % 2 == 0 else 0.50)
-
-    # S2 & S5: Acxel graph-additive counter-line
-    acx_s2 = [
-        ("F#3,A#3,C#4", 1.5, 0.66), ("G#3,C4,D#4", 1.5, 0.64), ("F#3,A#3,C#4", 1.0, 0.62),
-        ("D#3,G#3,C4", 1.5, 0.64), ("C#3,F#3,A#3", 2.5, 0.68),
-    ]
-    for cyc in range(9):
-        t_acxel.seek(B_S2 + cyc * 8.0)
-        for p, d, v in acx_s2:
-            t_acxel.add(p, d, v)
-    for cyc in range(5):
-        t_acxel.seek(180.0 + cyc * 8.0)
-        for p, d, v in acx_s2:
-            t_acxel.add(p, d, v)
-    for cyc in range(6):
-        t_acxel.seek(B_S5 + cyc * 8.0)
-        for p, d, v in acx_s2:
-            t_acxel.add(p, d, v)
-
-    # S3 (220..332b, 7/8 A Lydian), hushed S4 Valley, quiet S6 Coda: FS1R choir + Neuron spectral scapes
-    fs1r_s3 = [
-        ("A3,C#4,E4,D#5", 7.0, 0.66),
-        ("B3,D#4,F#4,C#5", 7.0, 0.64),
-        ("F#3,A3,C#4,E4", 7.0, 0.62),
-        ("E3,G#3,B3,D#4", 7.0, 0.64),
-    ]
-    for cyc in range(4):
-        t_fs1r.seek(B_S3 + cyc * 28.0)
-        for p, d, v in fs1r_s3:
-            t_fs1r.add(p, d, v)
-    t_fs1r.seek(B_S4)
-    for ch in ["F#3,A#3,C#4,C5", "G#3,C4,D#4,A#4", "F#3,A#3,C#4,F#4"]:
-        t_fs1r.add(ch, 10.0, 0.36)
-    t_fs1r.seek(B_S6)
-    for ch in ["F#3,A#3,C#4,C5", "D#3,G#3,C4,A#4", "F#3,A#3,C#4,F#4"]:
-        t_fs1r.add(ch, 10.0, 0.42)
-
-    # Neuron warped spectral swells in S3 & hushed S4
-    for cyc in range(4):
-        t_neuron.seek(B_S3 + cyc * 28.0 + 3.5)
-        t_neuron.add("A3,D#4,A4", 10.5, 0.58)
-        t_neuron.seek(B_S3 + cyc * 28.0 + 17.5)
-        t_neuron.add("F#3,C#4,G#4", 10.5, 0.56)
-    t_neuron.seek(B_S4 + 5.0)
-    t_neuron.add("F#3,C4,F#4", 12.5, 0.36)
-    t_neuron.add("G#3,C#4,A#4", 12.5, 0.34)
-
-    # K5000 return in S5 & S6
-    t_k5000.seek(B_S5)
+        t_optigan.seek(rep * 20.0)
+        sc = [0.76, 0.92, 1.08][rep]
+        for p, d, v in opt_s1:
+            t_optigan.add(p, d, min(0.92, v * sc))
+    t_optigan.seek(B_S5)
     for rep in range(2):
-        t_k5000.seek(B_S5 + rep * 24.0)
+        t_optigan.seek(B_S5 + rep * 24.0)
         for p, d, v in [
             ("F#4", 2.0, 0.78), ("A#4", 2.0, 0.80), ("C#5", 2.0, 0.84), ("C5", 2.0, 0.82),
             ("G#4", 2.0, 0.76), ("A#4", 2.0, 0.78), ("F#4", 4.0, 0.80),
             ("D#4", 2.0, 0.74), ("F#4", 2.0, 0.78), ("C#5", 2.0, 0.82), ("A#4", 2.0, 0.76),
         ]:
-            t_k5000.add(p, d, v)
-    t_k5000.seek(B_S6)
-    for p, d, v in k5_s1:
-        t_k5000.add(p, d, v * 0.90)
-    t_k5000.add("F#4", 10.0, 0.64)
+            t_optigan.add(p, d, v)
+    t_optigan.seek(B_S6)
+    for p, d, v in opt_s1:
+        t_optigan.add(p, d, v * 0.72)
+    t_optigan.add("F#4", 10.0, 0.44)
 
-    # ------------------------------------------------------------------
-    # 2. SOUNDBOARD (5 modes via patches/soundboard-*.yaml)
-    # ------------------------------------------------------------------
-    t_sb_violin = Lane()
-    t_sb_dread = Lane()
-    t_sb_grand = Lane()
-    t_sb_cello = Lane()
-    t_sb_calabash = Lane()
+    # 1951 Chamberlin M1: warm tape brass/strings in S1, halftime bridge, S5 & quiet S6
+    for p, d, v in [("F#3,A#3,C#4", 15.0, 0.44), ("G#3,C4,D#4", 15.0, 0.52),
+                    ("D#3,F#3,A#3", 15.0, 0.58), ("C#3,F#3,A#3", 15.0, 0.64)]:
+        t_chamberlin.add(p, d, v)
+    t_chamberlin.seek(132.0)
+    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
+        t_chamberlin.add(p, 12.0, 0.62)
+    t_chamberlin.seek(B_S5)
+    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
+        t_chamberlin.add(p, 12.0, 0.74)
+    t_chamberlin.seek(B_S6)
+    t_chamberlin.add("F#3,A#3,C#4,C5", 15.0, 0.44)
+    t_chamberlin.add("F#3,A#3,C#4,F#4", 15.0, 0.36)
 
-    # Violin corpus: S1 second half lyrical melody + S5 soaring return
-    vln_s1 = [
-        ("C#5", 2.0, 0.62), ("C5", 1.5, 0.64), ("A#4", 1.5, 0.60),
-        ("G#4", 2.0, 0.58), ("A#4", 1.5, 0.62), ("F#4", 1.5, 0.60),
-        ("C#5", 2.0, 0.68), ("D#5", 1.5, 0.70), ("C5", 1.5, 0.66),
-        ("A#4", 2.5, 0.64), ("F#4", 2.5, 0.60),
-    ]
-    t_sb_violin.seek(20.0)
-    for p, d, v in vln_s1:
-        t_sb_violin.add(p, d, v)
-    t_sb_violin.seek(40.0)
-    for p, d, v in vln_s1:
-        t_sb_violin.add(p, d, v * 1.05)
-    t_sb_violin.seek(B_S5 + 8.0)
-    for p, d, v in [
-        ("F#5", 4.0, 0.78), ("C#5", 4.0, 0.80), ("C5", 4.0, 0.82), ("A#4", 4.0, 0.76),
-        ("G#4", 4.0, 0.74), ("A#4", 4.0, 0.78), ("C#5", 4.0, 0.82), ("F#5", 4.0, 0.80),
-    ]:
-        t_sb_violin.add(p, d, v)
+    # 1975 Vako Orchestron choir/cello disc: S1 tail, S3 7/8, hushed S4 valley, quiet S6 coda
+    t_orchestron.seek(40.0)
+    t_orchestron.add("F#3,C#4,C5", 20.0, 0.56)
+    for cyc in range(4):
+        t_orchestron.seek(B_S3 + cyc * 28.0)
+        for ch in ["A3,C#4,E4,D#5", "B3,D#4,F#4,C#5", "F#3,A3,C#4,E4", "E3,G#3,B3,D#4"]:
+            t_orchestron.add(ch, 7.0, 0.66)
+    t_orchestron.seek(B_S4)
+    for ch in ["F#3,A#3,C#4,C5", "G#3,C4,D#4,A#4", "F#3,A#3,C#4,F#4"]:
+        t_orchestron.add(ch, 10.0, 0.36)
+    t_orchestron.seek(B_S6)
+    for ch in ["F#3,A#3,C#4,C5", "D#3,G#3,C4,A#4", "F#3,A#3,C#4,F#4"]:
+        t_orchestron.add(ch, 10.0, 0.40)
 
-    # Grand soundboard: gentle chamber arps in S1 (4..12), sparse glass chords in S4 valley & S6 coda
-    grand_notes = ["F#3", "C#4", "F#4", "A#4", "C5", "A#4", "F#4", "C#4", "G#3", "D#4"]
+    # 1977 Birotron B90 endless 8-track pad: S3 7/8 & hushed S4 valley
+    for cyc in range(4):
+        t_birotron.seek(B_S3 + cyc * 28.0 + 3.5)
+        t_birotron.add("A3,D#4,A4", 10.5, 0.58)
+        t_birotron.seek(B_S3 + cyc * 28.0 + 17.5)
+        t_birotron.add("F#3,C#4,G#4", 10.5, 0.56)
+    t_birotron.seek(B_S4 + 5.0)
+    t_birotron.add("F#3,C4,F#4", 12.5, 0.36)
+    t_birotron.add("G#3,C#4,A#4", 12.5, 0.34)
+
+    # 1951 GRM Phonogene 12-head varispeed loop: S2 halftime bridge & S3 7/8 & S5 arps
+    phono_arp = ["F#4", "C#5", "C5", "A#4", "G#4", "C#5", "A#4", "F#4"]
     for bar in range(12):
-        t_sb_grand.seek(bar * 5.0)
+        t_phonogene.seek(132.0 + bar * 4.0)
+        for k in range(4):
+            t_phonogene.add(phono_arp[(k + bar) % len(phono_arp)], 1.0, 0.62 if k % 2 == 0 else 0.48)
+    for bar in range(32):
+        t_phonogene.seek(B_S3 + bar * 3.5)
+        for k in range(7):
+            p = ["A4", "E5", "D#5", "C#5", "A4", "B4", "E4"][(k + bar) % 7]
+            t_phonogene.add(p, 0.5, 0.64 if k in (0, 3, 5) else 0.46)
+    for bar in range(12):
+        t_phonogene.seek(B_S5 + bar * 4.0)
+        for k in range(8):
+            t_phonogene.add(phono_arp[(k + bar) % len(phono_arp)], 0.5, 0.68 if k % 2 == 0 else 0.50)
+
+    # ------------------------------------------------------------------
+    # 2. ARCHIVE (5 modes via patches/archive-*.yaml)
+    # ------------------------------------------------------------------
+    t_wire = Lane()
+    t_microcass = Lane()
+    t_vhs = Lane()
+    t_acetate = Lane()
+    t_optifilm = Lane()
+
+    # 1948 Wire recorder: sparse S1 chamber pulse -> arps, hushed S4 valley, quiet S6 coda
+    wire_notes = ["F#3", "C#4", "F#4", "A#4", "C5", "A#4", "F#4", "C#4", "G#3", "D#4"]
+    for bar in range(12):
+        t_wire.seek(bar * 5.0)
         if bar < 4:
-            # Sparse opening pulse (wide dynamic range)
-            t_sb_grand.add("F#3,C#4,A#4", 2.5, 0.42)
-            t_sb_grand.add("C#4,F#4,C5", 2.5, 0.36)
+            t_wire.add("F#3,C#4,A#4", 2.5, 0.40)
+            t_wire.add("C#4,F#4,C5", 2.5, 0.34)
         else:
             for k in range(10):
-                t_sb_grand.add(grand_notes[(k + bar) % len(grand_notes)], 0.5, 0.52 if k % 5 == 0 else 0.36)
+                t_wire.add(wire_notes[(k + bar) % len(wire_notes)], 0.5, 0.54 if k % 5 == 0 else 0.38)
     for bar in range(6):
-        t_sb_grand.seek(B_S4 + bar * 5.0)
-        t_sb_grand.add("F#3,C#4,C5" if bar % 2 == 0 else "G#3,D#4,A#4", 5.0, 0.32)
+        t_wire.seek(B_S4 + bar * 5.0)
+        t_wire.add("F#3,C#4,C5" if bar % 2 == 0 else "G#3,D#4,A#4", 5.0, 0.32)
     for bar in range(6):
-        t_sb_grand.seek(B_S6 + bar * 5.0)
-        t_sb_grand.add("F#3,A#3,C#4,F#4" if bar % 2 == 0 else "D#3,A#3,C#4,C5", 5.0, 0.36)
+        t_wire.seek(B_S6 + bar * 5.0)
+        t_wire.add("F#3,A#3,C#4,F#4" if bar % 2 == 0 else "D#3,A#3,C#4,C5", 5.0, 0.36)
 
-    # Dreadnought guitar body: rhythmic syncopated chord chugs in S2 & S5
-    dread_ch = ["F#3,C#4,F#4", "G#3,D#4,G#4", "D#3,A#3,D#4", "C#3,G#3,C#4"]
+    # 1955 16mm Optifilm: lyrical melody in S1 second half & soaring S5 return
+    film_s1 = [
+        ("C#5", 2.0, 0.60), ("C5", 1.5, 0.64), ("A#4", 1.5, 0.60),
+        ("G#4", 2.0, 0.58), ("A#4", 1.5, 0.62), ("F#4", 1.5, 0.60),
+        ("C#5", 2.0, 0.66), ("D#5", 1.5, 0.68), ("C5", 1.5, 0.64),
+        ("A#4", 2.5, 0.62), ("F#4", 2.5, 0.58),
+    ]
+    t_optifilm.seek(20.0)
+    for p, d, v in film_s1:
+        t_optifilm.add(p, d, v)
+    t_optifilm.seek(40.0)
+    for p, d, v in film_s1:
+        t_optifilm.add(p, d, v * 1.05)
+    t_optifilm.seek(B_S5 + 8.0)
+    for p, d, v in [
+        ("F#5", 4.0, 0.76), ("C#5", 4.0, 0.78), ("C5", 4.0, 0.80), ("A#4", 4.0, 0.74),
+        ("G#4", 4.0, 0.72), ("A#4", 4.0, 0.76), ("C#5", 4.0, 0.80), ("F#5", 4.0, 0.78),
+    ]:
+        t_optifilm.add(p, d, v)
+
+    # 1968 Acetate dubplate: rhythmic dub chord chops in S2 & S5
+    ace_ch = ["F#3,C#4,F#4", "G#3,D#4,G#4", "D#3,A#3,D#4", "C#3,G#3,C#4"]
     for bar in range(18):
         b0 = B_S2 + bar * 4.0
-        ch = dread_ch[(bar // 2) % len(dread_ch)]
-        t_sb_dread.seek(b0)
-        t_sb_dread.add(ch, 1.5, 0.68)
-        t_sb_dread.add(ch, 1.0, 0.56)
-        t_sb_dread.add(ch, 1.5, 0.64)
+        ch = ace_ch[(bar // 2) % len(ace_ch)]
+        t_acetate.seek(b0)
+        t_acetate.add(ch, 1.5, 0.70)
+        t_acetate.add(ch, 1.0, 0.56)
+        t_acetate.add(ch, 1.5, 0.66)
     for bar in range(10):
         b0 = 180.0 + bar * 4.0
-        ch = dread_ch[(bar // 2) % len(dread_ch)]
-        t_sb_dread.seek(b0)
-        t_sb_dread.add(ch, 1.5, 0.70)
-        t_sb_dread.add(ch, 1.0, 0.58)
-        t_sb_dread.add(ch, 1.5, 0.66)
+        ch = ace_ch[(bar // 2) % len(ace_ch)]
+        t_acetate.seek(b0)
+        t_acetate.add(ch, 1.5, 0.72)
+        t_acetate.add(ch, 1.0, 0.58)
+        t_acetate.add(ch, 1.5, 0.68)
     for bar in range(12):
         b0 = B_S5 + bar * 4.0
-        ch = dread_ch[(bar // 2) % len(dread_ch)]
-        t_sb_dread.seek(b0)
-        t_sb_dread.add(ch, 1.5, 0.72)
-        t_sb_dread.add(ch, 1.0, 0.60)
-        t_sb_dread.add(ch, 1.5, 0.68)
+        ch = ace_ch[(bar // 2) % len(ace_ch)]
+        t_acetate.seek(b0)
+        t_acetate.add(ch, 1.5, 0.74)
+        t_acetate.add(ch, 1.0, 0.60)
+        t_acetate.add(ch, 1.5, 0.70)
 
-    # Cello body: warm bass anchor enters bar 5 of S1 (20b), halftime bridge, S3 & quiet S6
-    t_sb_cello.seek(20.0)
-    cello_s1 = [("D#2", 10.0, 0.58), ("C#2", 10.0, 0.62), ("F#2", 10.0, 0.68), ("G#2", 10.0, 0.68)]
-    for p, d, v in cello_s1:
-        t_sb_cello.add(p, d, v)
-    t_sb_cello.seek(132.0)
-    for p in ["F#2", "G#2", "D#2", "C#2", "F#2", "B2"]:
-        t_sb_cello.add(p, 8.0, 0.72)
-    t_sb_cello.seek(B_S3)
+    # 1976 Microcassette: halftime bridge spacious nostalgic chords (132..180b)
+    t_microcass.seek(132.0)
+    for ch in ["F#3,A#3,C#4,F#4", "G#3,C4,D#4,G#4", "D#3,F#3,A#3,D#4", "C#3,F#3,A#3,C#4"] * 3:
+        t_microcass.add(ch, 4.0, 0.70)
+
+    # 1985 VHS Hi-Fi: warm analog tape bass/mid pad in S1 tail, S3 7/8 & S6
+    t_vhs.seek(20.0)
+    for p in ["D#2", "C#2", "F#2", "G#2"]:
+        t_vhs.add(p, 10.0, 0.64)
+    t_vhs.seek(B_S3)
     for cyc in range(4):
         for p in ["A2", "B2", "F#2", "E2"]:
-            t_sb_cello.add(p, 7.0, 0.74)
-    t_sb_cello.seek(B_S6)
+            t_vhs.add(p, 7.0, 0.72)
+    t_vhs.seek(B_S6)
     for p in ["F#2", "D#2", "F#2"]:
-        t_sb_cello.add(p, 10.0, 0.44)
-
-    # Calabash gourd: 7/8 A Lydian interlocking kora polyrhythm in S3
-    cala_pat = ["A3", "E4", "D#4", "C#4", "A4", "E4", "B3"]
-    for bar in range(32):
-        t_sb_calabash.seek(B_S3 + bar * 3.5)
-        for k in range(7):
-            t_sb_calabash.add(cala_pat[(k + bar) % len(cala_pat)], 0.5, 0.72 if k in (0, 3, 5) else 0.52)
+        t_vhs.add(p, 10.0, 0.44)
 
     # ------------------------------------------------------------------
-    # 3. ROMPLER (5 modes inline: m1organ, m1piano, orchhit, universe, slaprom)
+    # 3. MACROOSC (5 inline Plaits modes: waveterrain, chordbank, windowsync, swarmdetune, twopfm)
     # ------------------------------------------------------------------
-    t_m1organ = Lane()
-    t_m1piano = Lane()
-    t_orchhit = Lane()
-    t_universe = Lane()
-    t_slaprom = Lane()
+    t_wt_bass = Lane()
+    t_chordbank = Lane()
+    t_windowsync = Lane()
+    t_swarm = Lane()
+    t_twopfm = Lane()
 
-    # M1 Organ 2: classic jungle/house percussive bass & stabs in S2 & S5
-    org_roots = ["F#2", "F#2", "G#2", "D#2", "C#2", "C#2", "F#2", "G#2"]
-    for bar in range(18):
-        b0 = B_S2 + bar * 4.0
-        r = org_roots[bar % len(org_roots)]
-        t_m1organ.seek(b0)
-        t_m1organ.add(r, 0.75, 0.84)
-        t_m1organ.seek(b0 + 1.5)
-        t_m1organ.add(r, 0.75, 0.78)
-        t_m1organ.seek(b0 + 2.5)
-        t_m1organ.add(r, 0.75, 0.80)
-        t_m1organ.seek(b0 + 3.5)
-        t_m1organ.add(r, 0.5, 0.72)
-    for bar in range(10):
-        b0 = 180.0 + bar * 4.0
-        r = org_roots[bar % len(org_roots)]
-        t_m1organ.seek(b0)
-        t_m1organ.add(r, 0.75, 0.86)
-        t_m1organ.seek(b0 + 1.5)
-        t_m1organ.add(r, 0.75, 0.80)
-        t_m1organ.seek(b0 + 2.5)
-        t_m1organ.add(r, 0.75, 0.82)
-        t_m1organ.seek(b0 + 3.5)
-        t_m1organ.add(r, 0.5, 0.74)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        r = org_roots[bar % len(org_roots)]
-        t_m1organ.seek(b0)
-        t_m1organ.add(r, 0.75, 0.88)
-        t_m1organ.seek(b0 + 1.5)
-        t_m1organ.add(r, 0.75, 0.82)
-        t_m1organ.seek(b0 + 2.5)
-        t_m1organ.add(r, 0.75, 0.84)
-        t_m1organ.seek(b0 + 3.5)
-        t_m1organ.add(r, 0.5, 0.76)
-
-    # M1 Piano 16': classic rave piano stabs in S2 (including halftime bridge!) & S5
-    p16_ch = ["F#3,A#3,C#4,F#4", "G#3,C4,D#4,G#4", "D#3,F#3,A#3,D#4", "C#3,F#3,G#3,C#4"]
+    # Waveterrain bassline driving S2, S3 7/8, & S5
+    wt_roots = ["F#1", "F#1", "G#1", "D#1", "C#1", "C#1", "F#1", "G#1"]
     for bar in range(40):
         b0 = B_S2 + bar * 4.0
-        ch = p16_ch[(bar // 2) % len(p16_ch)]
-        t_m1piano.seek(b0)
+        r = wt_roots[bar % len(wt_roots)]
+        t_wt_bass.seek(b0)
         if 132.0 <= b0 < 180.0:
-            # Halftime bridge spacious stabs
-            t_m1piano.add(ch, 1.5, 0.74)
-            t_m1piano.seek(b0 + 2.5)
-            t_m1piano.add(ch, 1.0, 0.66)
+            t_wt_bass.add(r, 2.0, 0.72)
+            t_wt_bass.add(r, 2.0, 0.66)
         else:
-            t_m1piano.add(ch, 0.75, 0.76)
-            t_m1piano.seek(b0 + 1.5)
-            t_m1piano.add(ch, 0.5, 0.68)
-            t_m1piano.seek(b0 + 2.75)
-            t_m1piano.add(ch, 0.75, 0.74)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        ch = p16_ch[(bar // 2) % len(p16_ch)]
-        t_m1piano.seek(b0)
-        t_m1piano.add(ch, 0.75, 0.80)
-        t_m1piano.seek(b0 + 1.5)
-        t_m1piano.add(ch, 0.5, 0.72)
-        t_m1piano.seek(b0 + 2.75)
-        t_m1piano.add(ch, 0.75, 0.78)
-
-    # Orchhit: dramatic section punctuation hits
-    for b, p in [
-        (60.0, "F#3,C#4,F#4"), (92.0, "G#3,D#4,G#4"), (124.0, "C#3,G#3,C#4"),
-        (132.0, "F#3,C#4,F#4"), (180.0, "F#3,C#4,F#4"), (212.0, "C#3,G#3,C#4"),
-        (220.0, "A3,E4,A4"), (276.0, "B3,F#4,B4"),
-        (362.0, "F#3,C#4,F#4"), (394.0, "G#3,D#4,G#4"), (410.0, "F#3,C#4,F#4"),
-    ]:
-        t_orchhit.seek(b)
-        t_orchhit.add(p, 1.5, 0.84)
-
-    # M1 Universe: lush panpipe-chiff vocal pad in S1 tail, hushed S4 valley, quiet S6 coda
-    t_universe.seek(40.0)
-    t_universe.add("G#3,C4,D#4,A#4", 20.0, 0.56)
-    t_universe.seek(B_S4)
-    t_universe.add("F#3,A#3,C#4,C5", 15.0, 0.42)
-    t_universe.add("D#3,G#3,C4,A#4", 15.0, 0.40)
-    t_universe.seek(B_S6)
-    t_universe.add("F#3,A#3,C#4,C5", 15.0, 0.42)
-    t_universe.add("F#3,A#3,C#4,F#4", 15.0, 0.38)
-
-    # Slaprom: funky thumb-pop slap bass in S2 halftime bridge, S3 7/8, & S5
-    for bar in range(12):
-        b0 = 132.0 + bar * 4.0
-        r = ["F#1", "G#1", "D#1", "C#1"][(bar // 2) % 4]
-        hi = ["F#2", "G#2", "D#2", "C#2"][(bar // 2) % 4]
-        t_slaprom.seek(b0)
-        t_slaprom.add(r, 1.0, 0.84)
-        t_slaprom.add(hi, 0.5, 0.78)
-        t_slaprom.seek(b0 + 2.0)
-        t_slaprom.add(r, 1.0, 0.82)
-        t_slaprom.add(hi, 0.5, 0.80)
-    slap_s3 = ["A1", "A2", "E2", "B1", "B2", "F#2", "A1"]
+            t_wt_bass.add(r, 1.5, 0.86)
+            t_wt_bass.add(r, 1.0, 0.78)
+            t_wt_bass.add(r, 1.5, 0.84)
     for bar in range(32):
-        t_slaprom.seek(B_S3 + bar * 3.5)
+        b0 = B_S3 + bar * 3.5
         r = ["A1", "B1", "F#1", "E1"][(bar // 4) % 4]
-        hi = ["A2", "B2", "F#2", "E2"][(bar // 4) % 4]
-        t_slaprom.add(r, 1.0, 0.84)
-        t_slaprom.add(hi, 0.5, 0.76)
-        t_slaprom.add(r, 1.0, 0.80)
-        t_slaprom.add(slap_s3[bar % len(slap_s3)], 1.0, 0.78)
+        t_wt_bass.seek(b0)
+        t_wt_bass.add(r, 1.5, 0.84)
+        t_wt_bass.add(r, 2.0, 0.80)
     for bar in range(12):
         b0 = B_S5 + bar * 4.0
-        r = ["F#1", "G#1", "D#1", "C#1"][(bar // 2) % 4]
-        hi = ["F#2", "G#2", "D#2", "C#2"][(bar // 2) % 4]
-        t_slaprom.seek(b0)
-        t_slaprom.add(r, 1.0, 0.84)
-        t_slaprom.add(hi, 0.5, 0.80)
-        t_slaprom.seek(b0 + 2.5)
-        t_slaprom.add(r, 1.0, 0.82)
+        r = wt_roots[bar % len(wt_roots)]
+        t_wt_bass.seek(b0)
+        t_wt_bass.add(r, 1.5, 0.88)
+        t_wt_bass.add(r, 1.0, 0.80)
+        t_wt_bass.add(r, 1.5, 0.86)
 
-    # ------------------------------------------------------------------
-    # 4. PIONEER (5 modes inline: novachord, clavioline, ondioline, telharmonium, photoans)
-    # ------------------------------------------------------------------
-    t_novachord = Lane()
-    t_clavioline = Lane()
-    t_ondioline = Lane()
-    t_telharm = Lane()
-    t_photoans = Lane()
-
-    # 1939 Novachord: lush 163-tube polyphonic chords in S1 (quiet opening -> swell), S2 bridge, S5 & quiet S6
-    for p, d, v in [("F#3,A#3,C#4", 15.0, 0.44), ("G#3,C4,D#4", 15.0, 0.50),
-                    ("D#3,F#3,A#3", 15.0, 0.58), ("C#3,F#3,A#3", 15.0, 0.64)]:
-        t_novachord.add(p, d, v)
-    t_novachord.seek(132.0)
-    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
-        t_novachord.add(p, 12.0, 0.60)
-    t_novachord.seek(B_S5)
-    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
-        t_novachord.add(p, 12.0, 0.72)
-    t_novachord.seek(B_S6)
-    t_novachord.add("F#3,A#3,C#4,C5", 15.0, 0.44)
-    t_novachord.add("F#3,A#3,C#4,F#4", 15.0, 0.36)
-
-    # 1897 Telharmonium: dynamo additive sub-bass foundation enters at 30b, drives S2 & S5, rests in hushed S4!
-    t_telharm.seek(30.0)
-    for p, d in [("D#1", 15.0), ("C#1", 15.0)]:
-        t_telharm.add(p, d, 0.66)
+    # Chordbank: single-note 4-osc morphing Eurorack chord stabs in S2 & S5
+    cb_roots = ["F#3", "G#3", "D#3", "C#3"]
     for bar in range(40):
         b0 = B_S2 + bar * 4.0
-        r = ["F#1", "G#1", "D#1", "C#1"][(bar // 4) % 4]
-        t_telharm.seek(b0)
-        t_telharm.add(r, 4.0, 0.78 if not (132.0 <= b0 < 180.0) else 0.56)
+        r = cb_roots[(bar // 2) % 4]
+        t_chordbank.seek(b0)
+        if 132.0 <= b0 < 180.0:
+            t_chordbank.add(r, 2.0, 0.66)
+        else:
+            t_chordbank.add(r, 0.75, 0.74)
+            t_chordbank.seek(b0 + 1.5)
+            t_chordbank.add(r, 0.5, 0.68)
+            t_chordbank.seek(b0 + 2.75)
+            t_chordbank.add(r, 0.75, 0.72)
     for bar in range(12):
         b0 = B_S5 + bar * 4.0
-        r = ["F#1", "G#1", "D#1", "C#1"][(bar // 4) % 4]
-        t_telharm.seek(b0)
-        t_telharm.add(r, 4.0, 0.84)
-    t_telharm.seek(B_S6 + 10.0)
-    t_telharm.add("F#1", 20.0, 0.42)
+        r = cb_roots[(bar // 2) % 4]
+        t_chordbank.seek(b0)
+        t_chordbank.add(r, 0.75, 0.78)
+        t_chordbank.seek(b0 + 1.5)
+        t_chordbank.add(r, 0.5, 0.72)
+        t_chordbank.seek(b0 + 2.75)
+        t_chordbank.add(r, 0.75, 0.76)
 
-    # 1947 Clavioline: Telstar-style asymmetric triode buzz lead in S3 first half & S5
-    clav_s3 = [
+    # Windowsync: expressive raised-cosine hard-sync formant solo in S3 (first half) & S5
+    ws_s3 = [
         ("A4", 1.5, 0.76), ("C#5", 1.0, 0.80), ("E5", 1.0, 0.82),
         ("D#5", 1.5, 0.84), ("C#5", 1.0, 0.78), ("B4", 1.0, 0.76),
         ("A4", 1.5, 0.78), ("F#4", 1.0, 0.74), ("G#4", 1.0, 0.76),
         ("A4", 2.0, 0.80), ("E4", 1.5, 0.72),
     ]
     for rep in range(4):
-        t_clavioline.seek(B_S3 + rep * 14.0)
-        for p, d, v in clav_s3:
-            t_clavioline.add(p, d, v)
-    t_clavioline.seek(B_S5 + 16.0)
+        t_windowsync.seek(B_S3 + rep * 14.0)
+        for p, d, v in ws_s3:
+            t_windowsync.add(p, d, v)
+    t_windowsync.seek(B_S5 + 16.0)
     for p, d, v in [
         ("F#4", 1.5, 0.78), ("A#4", 1.5, 0.80), ("C#5", 1.0, 0.84),
         ("C5", 2.0, 0.82), ("A#4", 1.0, 0.78), ("G#4", 1.0, 0.76),
         ("F#4", 2.0, 0.78), ("C#5", 2.0, 0.82), ("F#5", 4.0, 0.84),
     ]:
-        t_clavioline.add(p, d, v)
+        t_windowsync.add(p, d, v)
 
-    # 1941 Ondioline: expressive hollow-formant French knee-lever solo in S3 second half
-    ondi_s3 = [
-        ("E5", 2.0, 0.76), ("D#5", 1.5, 0.80), ("C#5", 1.5, 0.78), ("B4", 2.0, 0.74),
-        ("A4", 1.5, 0.76), ("B4", 1.0, 0.78), ("C#5", 1.0, 0.80),
-        ("D#5", 2.0, 0.82), ("C#5", 1.5, 0.76),
-    ]
+    # Swarmdetune: 7-voice stereo swarm pad in S2 fast runs, S3 second half, & S5 climax
+    for bar in range(18):
+        if bar % 4 == 0:
+            t_swarm.seek(B_S2 + bar * 4.0)
+            t_swarm.add("F#3,C#4" if (bar // 4) % 2 == 0 else "D#3,A#3", 12.0, 0.56)
     for rep in range(4):
-        t_ondioline.seek(B_S3 + 56.0 + rep * 14.0)
-        for p, d, v in ondi_s3:
-            t_ondioline.add(p, d, v)
+        t_swarm.seek(B_S3 + 56.0 + rep * 14.0)
+        for p, d, v in [
+            ("E5", 2.0, 0.72), ("D#5", 1.5, 0.76), ("C#5", 1.5, 0.74), ("B4", 2.0, 0.70),
+            ("A4", 1.5, 0.72), ("B4", 1.0, 0.74), ("C#5", 1.0, 0.76),
+            ("D#5", 2.0, 0.78), ("C#5", 1.5, 0.72),
+        ]:
+            t_swarm.add(p, d, v)
+    t_swarm.seek(B_S5)
+    for ch in ["F#3,C#4,A#4", "G#3,D#4,C5", "D#3,A#3,F#4", "C#3,G#3,F4"]:
+        t_swarm.add(ch, 12.0, 0.64)
 
-    # 1958 Photo-ANS: Evgeny Murzin glass-plate microtonal cluster shimmer in hushed S4 valley & quiet S6 coda
-    t_photoans.seek(B_S4)
-    t_photoans.add("F#4,C5,F#5", 15.0, 0.42)
-    t_photoans.add("G#4,C#5,D#5", 15.0, 0.40)
-    t_photoans.seek(B_S6 + 10.0)
-    t_photoans.add("F#4,A#4,C5", 20.0, 0.36)
+    # Twopfm with vactrol LPG: snappy percussive through-zero FM synth plucks in S2 & S3
+    fm_notes = ["F#3", "C#4", "A#3", "G#3", "D#4", "C4", "F#3", "C#4"]
+    for bar in range(18):
+        b0 = B_S2 + bar * 4.0
+        t_twopfm.seek(b0)
+        for k in range(8):
+            t_twopfm.add(fm_notes[(k + bar) % len(fm_notes)], 0.5, 0.74 if k % 2 == 0 else 0.52)
+    for bar in range(10):
+        b0 = 180.0 + bar * 4.0
+        t_twopfm.seek(b0)
+        for k in range(8):
+            t_twopfm.add(fm_notes[(k + bar) % len(fm_notes)], 0.5, 0.76 if k % 2 == 0 else 0.54)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4.0
+        t_twopfm.seek(b0)
+        for k in range(8):
+            t_twopfm.add(fm_notes[(k + bar) % len(fm_notes)], 0.5, 0.78 if k % 2 == 0 else 0.56)
 
     # ------------------------------------------------------------------
-    # 5. DRUMS (routed through z92 monitor: clubpa, boombox, carstereo!)
+    # 4. DRUMS (routed through z93 maximizer: mbpeak, ultramax, tapeceil!)
     # ------------------------------------------------------------------
     t_kick = Lane()
     t_snare = Lane()
     t_hat = Lane()
-    t_bridge_kit = Lane()  # Halftime boombox/auratone breakbeat!
+    t_bridge_kit = Lane()
 
-    # S2 fast DnB (60..132b and 180..220b) + S5 return (362..410b)
     def add_dnb_bars(start_b: float, n_bars: int) -> None:
         for bar in range(n_bars):
             b0 = start_b + bar * 4.0
@@ -491,11 +380,11 @@ def build_song() -> dict:
             t_snare.add("D2", 0.5, 0.94)
             t_hat.seek(b0)
             for k in range(8):
-                t_hat.add("F#4", 0.5, 0.64 if k % 2 == 0 else 0.42)
+                t_hat.add("F#4", 0.5, 0.62 if k % 2 == 0 else 0.40)
 
-    add_dnb_bars(B_S2, 18)        # 60..132b
+    add_dnb_bars(B_S2, 18)
 
-    # Halftime bridge (132..180b): gritty boombox/auratone lo-fi drum break
+    # Halftime bridge (132..180b): Studer A800 tape-ceiling breakbeat
     for bar in range(12):
         b0 = 132.0 + bar * 4.0
         t_bridge_kit.seek(b0)
@@ -507,9 +396,8 @@ def build_song() -> dict:
         t_bridge_kit.seek(b0 + 3.5)
         t_bridge_kit.add("D2", 0.5, 0.72)
 
-    add_dnb_bars(180.0, 10)       # 180..220b
+    add_dnb_bars(180.0, 10)
 
-    # S3 7/8 groove (220..332b, 32 bars of 3.5 beats)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         t_kick.seek(b0)
@@ -522,25 +410,22 @@ def build_song() -> dict:
         t_snare.add("D2", 0.5, 0.80)
         t_hat.seek(b0)
         for k in range(7):
-            t_hat.add("F#4", 0.5, 0.58 if k in (0, 2, 5) else 0.36)
+            t_hat.add("F#4", 0.5, 0.56 if k in (0, 2, 5) else 0.34)
 
-    add_dnb_bars(B_S5, 12)        # 362..410b
+    add_dnb_bars(B_S5, 12)
 
-    # ------------------------------------------------------------------
-    # Assemble song JSON
-    # ------------------------------------------------------------------
     return {
         "meta": {
-            "title": "Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors",
+            "title": "Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v8 (z92 pin 9a8e2c0d): showcases all five live z92 engines and all 25 "
-            "modes (resynth x5, soundboard x5, rompler x5, pioneer x5, monitor x5) in F# Lydian "
-            "with 2:4:3 metric modulation (5/4 -> 4/4 DnB & halftime bridge -> 7/8 A Lydian -> "
-            "hushed Photo-ANS/Universe valley -> full return & coda)."
+            "Demo Tape t3 v9 (z93 pin ac7b62b6): showcases all four newly live z93 engines and all "
+            "20 modes (optical x5, archive x5, macroosc x5, maximizer x5) in F# Lydian Canopy with "
+            "2:4:3 metric modulation (5/4 -> 4/4 DnB & halftone bridge -> 7/8 A Lydian -> hushed "
+            "Orchestron/Optifilm valley -> 4/4 return & 5/4 coda)."
         ),
         "event_stable": True,
         "tempo": [
@@ -552,310 +437,223 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80, "meter": "5/4"},
         ],
         "tracks": [
-            # --- RESYNTH (5 patches) ---
+            # --- OPTICAL (5 patches) ---
             {
-                "name": "resynth-k5000",
-                "gain": "-4.5dB",
-                "pan": -0.15,
+                "name": "optical-optigan",
+                "gain": "-4.8dB",
+                "pan": -0.16,
                 "auto": {
-                    "morph": {"points": pts_list([(0, 0.25), (30, 0.72), (60, 0.45), (362, 0.80), (440, 0.30)])},
-                    "formant": {"points": pts_list([(0, 0.40), (40, 0.68), (380, 0.75), (440, 0.45)])},
+                    "motor": {"points": pts_list([(0, 0.25), (30, 0.62), (60, 0.38), (380, 0.68), (440, 0.30)])},
+                    "tone": {"points": pts_list([(0, 0.48), (45, 0.76), (380, 0.80), (440, 0.45)])},
                 },
                 "patch": {
-                    "extends": "resynth-k5000",
+                    "extends": "optical-optigan",
                     "synth": {
                         "layers": [{
-                            "type": "resynth",
-                            "resynth": {
-                                "kind": "k5000",
-                                "morph": {"value": 0.45, "mod": [{"src": "auto.morph", "amount": 0.5}]},
-                                "formant": {"value": 0.52, "mod": [{"src": "auto.formant", "amount": 0.4}]},
-                                "stretch": 0.16,
-                                "harmonics": 0.78,
-                                "unvoiced": 0.18,
-                                "spread": 0.78,
+                            "type": "optical",
+                            "optical": {
+                                "kind": "optigan",
+                                "motor": {"value": 0.42, "mod": [{"src": "auto.motor", "amount": 0.45}]},
+                                "tone": {"value": 0.60, "mod": [{"src": "auto.tone", "amount": 0.38}]},
+                                "splice": 0.36,
+                                "grain": 0.28,
+                                "warmth": 0.56,
+                                "spread": 0.72,
                             },
                         }],
-                        "amp": "90ms 0 0.86 780ms",
+                        "amp": "45ms 0 0.86 560ms",
                     },
                 },
-                "score": t_k5000.finish(),
+                "score": t_optigan.finish(),
             },
             {
-                "name": "resynth-fs1r",
-                "gain": "-5.5dB",
-                "pan": 0.10,
-                "patch": {"extends": "resynth-fs1r"},
-                "score": t_fs1r.finish(),
+                "name": "optical-orchestron",
+                "gain": "-5.6dB",
+                "pan": 0.12,
+                "patch": {"extends": "optical-orchestron"},
+                "score": t_orchestron.finish(),
             },
             {
-                "name": "resynth-acxel",
+                "name": "optical-chamberlin",
+                "gain": "-5.4dB",
+                "pan": -0.22,
+                "patch": {"extends": "optical-chamberlin"},
+                "score": t_chamberlin.finish(),
+            },
+            {
+                "name": "optical-birotron",
                 "gain": "-6.2dB",
-                "pan": 0.32,
-                "patch": {
-                    "extends": "resynth-acxel",
-                    "fx": ["monitor kind=ns10 drive=0.22 room=0.25 tilt=0.52 mono_sum=0.0 spread=0.60 mix=0.45"],
-                },
-                "score": t_acxel.finish(),
+                "pan": 0.26,
+                "patch": {"extends": "optical-birotron"},
+                "score": t_birotron.finish(),
             },
             {
-                "name": "resynth-synclavier",
-                "gain": "-7.2dB",
-                "pan": -0.35,
-                "patch": {"extends": "resynth-synclavier"},
-                "score": t_synclavier.finish(),
-            },
-            {
-                "name": "resynth-neuron",
-                "gain": "-6.0dB",
-                "pan": -0.20,
-                "patch": {"extends": "resynth-neuron"},
-                "score": t_neuron.finish(),
-            },
-            # --- SOUNDBOARD (5 patches) ---
-            {
-                "name": "soundboard-violin",
-                "gain": "-5.2dB",
-                "pan": 0.28,
-                "patch": {"extends": "soundboard-violin"},
-                "score": t_sb_violin.finish(),
-            },
-            {
-                "name": "soundboard-dreadnought",
-                "gain": "-5.8dB",
-                "pan": -0.38,
-                "patch": {"extends": "soundboard-dreadnought"},
-                "score": t_sb_dread.finish(),
-            },
-            {
-                "name": "soundboard-grand",
+                "name": "optical-phonogene",
                 "gain": "-6.4dB",
-                "pan": 0.18,
-                "patch": {"extends": "soundboard-grand"},
-                "score": t_sb_grand.finish(),
+                "pan": -0.32,
+                "patch": {"extends": "optical-phonogene"},
+                "score": t_phonogene.finish(),
+            },
+            # --- ARCHIVE (5 patches) ---
+            {
+                "name": "archive-wire",
+                "gain": "-6.0dB",
+                "pan": 0.20,
+                "patch": {"extends": "archive-wire"},
+                "score": t_wire.finish(),
             },
             {
-                "name": "soundboard-cello",
-                "gain": "-4.0dB",
-                "pan": -0.10,
-                "patch": {"extends": "soundboard-cello"},
-                "score": t_sb_cello.finish(),
+                "name": "archive-microcassette",
+                "gain": "-5.6dB",
+                "pan": -0.18,
+                "patch": {"extends": "archive-microcassette"},
+                "score": t_microcass.finish(),
             },
             {
-                "name": "soundboard-calabash",
-                "gain": "-5.5dB",
-                "pan": 0.36,
-                "patch": {"extends": "soundboard-calabash"},
-                "score": t_sb_calabash.finish(),
+                "name": "archive-vhs",
+                "gain": "-4.2dB",
+                "pan": -0.08,
+                "patch": {"extends": "archive-vhs"},
+                "score": t_vhs.finish(),
             },
-            # --- ROMPLER (5 inline modes) ---
             {
-                "name": "rompler-m1organ",
-                "gain": "-3.2dB",
+                "name": "archive-acetate",
+                "gain": "-5.6dB",
+                "pan": -0.36,
+                "patch": {"extends": "archive-acetate"},
+                "score": t_acetate.finish(),
+            },
+            {
+                "name": "archive-optifilm",
+                "gain": "-5.4dB",
+                "pan": 0.28,
+                "patch": {"extends": "archive-optifilm"},
+                "score": t_optifilm.finish(),
+            },
+            # --- MACROOSC (5 inline modes) + MAXIMIZER (burlclip & inflate) ---
+            {
+                "name": "macro-waveterrain",
+                "gain": "-3.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "rompler", "rompler": {
-                            "kind": "m1organ", "dac": 0.25, "spread": 0.55,
-                            "bright": 0.68, "punch": 0.78, "chorus": 0.35,
+                        "layers": [{"type": "macroosc", "macroosc": {
+                            "kind": "waveterrain", "lpg": 0.0, "spread": 0.35,
+                            "harmonics": 0.38, "timbre": 0.56, "morph": 0.45,
                         }}],
-                        "amp": "2ms 0 0.90 180ms",
+                        "filters": [{"kind": "lp", "cutoff": "900Hz", "q": 0.8}],
+                        "amp": "6ms 0 0.92 220ms",
                     },
-                    "fx": ["monitor kind=carstereo drive=0.25 room=0.22 tilt=0.45 mono_sum=0.0 spread=0.55 mix=0.42"],
+                    "fx": ["maximizer kind=burlclip push=0.32 curve=0.52 ceiling=0.86 link=1.0 air=0.18 mix=0.65"],
                 },
-                "score": t_m1organ.finish(),
+                "score": t_wt_bass.finish(),
             },
             {
-                "name": "rompler-m1piano",
-                "gain": "-5.8dB",
+                "name": "macro-chordbank",
+                "gain": "-6.2dB",
                 "pan": -0.26,
                 "auto": {
-                    "mix_mon": {"points": pts_list([(60, 0.35), (132, 0.85), (180, 0.35), (410, 0.35)])},
+                    "harm": {"points": pts_list([(60, 0.20), (120, 0.65), (160, 0.42), (380, 0.80), (410, 0.35)])},
                 },
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "rompler", "rompler": {
-                            "kind": "m1piano", "dac": 0.30, "spread": 0.72,
-                            "bright": 0.74, "punch": 0.80, "chorus": 0.42,
+                        "layers": [{"type": "macroosc", "macroosc": {
+                            "kind": "chordbank", "lpg": 0.45, "spread": 0.78,
+                            "harmonics": {"value": 0.45, "mod": [{"src": "auto.harm", "amount": 0.45}]},
+                            "timbre": 0.58, "morph": 0.48,
                         }}],
-                        "amp": "2ms 0 0.86 340ms",
+                        "amp": "4ms 0 0.86 380ms",
                     },
-                    "fx": [{
-                        "type": "monitor", "kind": "auratone",
-                        "drive": 0.32, "room": 0.30, "tilt": 0.54,
-                        "mono_sum": 0.0, "spread": 0.50,
-                        "mix": {"value": 0.45, "mod": [{"src": "auto.mix_mon", "amount": 0.50}]},
-                    }],
+                    "fx": ["maximizer kind=inflate push=0.35 curve=0.55 ceiling=0.88 link=1.0 air=0.22 mix=0.72"],
                 },
-                "score": t_m1piano.finish(),
+                "score": t_chordbank.finish(),
             },
             {
-                "name": "rompler-orchhit",
-                "gain": "-5.5dB",
-                "pan": 0.08,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "rompler", "rompler": {
-                            "kind": "orchhit", "dac": 0.42, "spread": 0.80,
-                            "bright": 0.76, "punch": 0.88, "chorus": 0.45,
-                        }}],
-                        "amp": "2ms 0 0.92 520ms",
-                    },
-                    "fx": ["plate kind=emt140 decay=0.65 damp=0.44 mix=0.30"],
-                },
-                "score": t_orchhit.finish(),
-            },
-            {
-                "name": "rompler-universe",
-                "gain": "-6.0dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "rompler", "rompler": {
-                            "kind": "universe", "dac": 0.24, "spread": 0.86,
-                            "bright": 0.66, "punch": 0.52, "chorus": 0.65,
-                        }}],
-                        "amp": "140ms 0 0.86 920ms",
-                    },
-                    "fx": ["plate kind=lex224 decay=0.74 damp=0.45 mix=0.34"],
-                },
-                "score": t_universe.finish(),
-            },
-            {
-                "name": "rompler-slaprom",
-                "gain": "-2.8dB",
-                "pan": -0.05,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "rompler", "rompler": {
-                            "kind": "slaprom", "dac": 0.26, "spread": 0.40,
-                            "bright": 0.66, "punch": 0.84, "chorus": 0.25,
-                        }}],
-                        "amp": "2ms 0 0.92 240ms",
-                    },
-                    "fx": ["monitor kind=clubpa drive=0.22 room=0.20 tilt=0.46 mono_sum=0.0 spread=0.45 mix=0.38"],
-                },
-                "score": t_slaprom.finish(),
-            },
-            # --- PIONEER (5 inline modes) ---
-            {
-                "name": "pioneer-novachord",
-                "gain": "-5.2dB",
-                "pan": -0.18,
-                "auto": {
-                    "res": {"points": pts_list([(0, 0.45), (30, 0.78), (150, 0.70), (380, 0.82), (440, 0.42)])},
-                },
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "pioneer", "pioneer": {
-                            "kind": "novachord", "age": 0.30, "spread": 0.78,
-                            "resonator": {"value": 0.60, "mod": [{"src": "auto.res", "amount": 0.35}]},
-                            "vibrato": 0.38, "tube": 0.48,
-                        }}],
-                        "amp": "120ms 0 0.88 860ms",
-                    },
-                    "fx": ["plate kind=emt140 decay=0.64 damp=0.46 mix=0.26"],
-                },
-                "score": t_novachord.finish(),
-            },
-            {
-                "name": "pioneer-telharmonium",
-                "gain": "-2.5dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "pioneer", "pioneer": {
-                            "kind": "telharmonium", "age": 0.22, "spread": 0.28,
-                            "resonator": 0.48, "vibrato": 0.16, "tube": 0.42,
-                        }}],
-                        "filters": [{"kind": "lp", "cutoff": "420Hz", "q": 0.7}],
-                        "amp": "45ms 0 0.94 420ms",
-                    },
-                },
-                "score": t_telharm.finish(),
-            },
-            {
-                "name": "pioneer-clavioline",
-                "gain": "-5.4dB",
+                "name": "macro-windowsync",
+                "gain": "-5.6dB",
                 "pan": 0.24,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "pioneer", "pioneer": {
-                            "kind": "clavioline", "age": 0.28, "spread": 0.62,
-                            "resonator": 0.68, "vibrato": 0.42, "tube": 0.56,
+                        "layers": [{"type": "macroosc", "macroosc": {
+                            "kind": "windowsync", "lpg": 0.0, "spread": 0.68,
+                            "harmonics": 0.52, "timbre": 0.64, "morph": 0.50,
                         }}],
-                        "amp": "14ms 0 0.86 320ms",
+                        "amp": "14ms 0 0.86 340ms",
                     },
-                    "fx": ["plate kind=emt140 decay=0.56 damp=0.42 mix=0.24"],
+                    "fx": ["plate kind=emt140 decay=0.56 damp=0.44 mix=0.24"],
                 },
-                "score": t_clavioline.finish(),
+                "score": t_windowsync.finish(),
             },
             {
-                "name": "pioneer-ondioline",
-                "gain": "-5.2dB",
-                "pan": -0.24,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "pioneer", "pioneer": {
-                            "kind": "ondioline", "age": 0.26, "spread": 0.68,
-                            "resonator": 0.66, "vibrato": 0.46, "tube": 0.48,
-                        }}],
-                        "amp": "18ms 0 0.88 380ms",
-                    },
-                    "fx": ["plate kind=lex224 decay=0.60 damp=0.44 mix=0.28"],
-                },
-                "score": t_ondioline.finish(),
-            },
-            {
-                "name": "pioneer-photoans",
-                "gain": "-6.8dB",
+                "name": "macro-swarmdetune",
+                "gain": "-6.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "pioneer", "pioneer": {
-                            "kind": "photoans", "age": 0.34, "spread": 0.88,
-                            "resonator": 0.64, "vibrato": 0.30, "tube": 0.38,
+                        "layers": [{"type": "macroosc", "macroosc": {
+                            "kind": "swarmdetune", "lpg": 0.0, "spread": 0.86,
+                            "harmonics": 0.58, "timbre": 0.54, "morph": 0.52,
                         }}],
-                        "amp": "220ms 0 0.84 1100ms",
+                        "amp": "65ms 0 0.84 580ms",
                     },
-                    "fx": ["plate kind=lex224 decay=0.78 damp=0.45 mix=0.38"],
+                    "fx": ["plate kind=lex224 decay=0.66 damp=0.45 mix=0.28"],
                 },
-                "score": t_photoans.finish(),
+                "score": t_swarm.finish(),
             },
-            # --- DRUMS (monitor: clubpa, boombox, ns10) ---
             {
-                "name": "kick-clubpa",
-                "gain": "-0.8dB",
+                "name": "macro-twopfm",
+                "gain": "-5.8dB",
+                "pan": 0.34,
+                "auto": {
+                    "tim": {"points": pts_list([(60, 0.35), (120, 0.78), (200, 0.55), (390, 0.82), (410, 0.40)])},
+                },
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "macroosc", "macroosc": {
+                            "kind": "twopfm", "lpg": 0.65, "spread": 0.62,
+                            "harmonics": 0.44,
+                            "timbre": {"value": 0.55, "mod": [{"src": "auto.tim", "amount": 0.40}]},
+                            "morph": 0.38,
+                        }}],
+                        "amp": "2ms 0 0.88 280ms",
+                    },
+                },
+                "score": t_twopfm.finish(),
+            },
+            # --- DRUMS + MAXIMIZER (mbpeak, ultramax, tapeceil) ---
+            {
+                "name": "kick-mbpeak",
+                "gain": "-1.2dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "snare-ludwig-kick",
-                    "fx": ["monitor kind=clubpa drive=0.24 room=0.16 tilt=0.42 mono_sum=0.0 spread=0.25 mix=0.35"],
+                    "fx": ["maximizer kind=mbpeak push=0.28 curve=0.50 ceiling=0.88 link=1.0 air=0.15 mix=0.65"],
                 },
                 "score": t_kick.finish(),
             },
             {
-                "name": "snare-clubpa",
-                "gain": "-3.2dB",
+                "name": "snare-ultramax",
+                "gain": "-3.4dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "snare-ludwig",
-                    "fx": ["monitor kind=ns10 drive=0.25 room=0.22 tilt=0.52 mono_sum=0.0 spread=0.40 mix=0.32"],
+                    "fx": ["maximizer kind=ultramax push=0.30 curve=0.48 ceiling=0.88 link=1.0 air=0.20 mix=0.62"],
                 },
                 "score": t_snare.finish(),
             },
             {
-                "name": "bridge-boombox",
-                "gain": "-2.5dB",
+                "name": "bridge-tapeceil",
+                "gain": "-2.8dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "snare-ludwig",
-                    "fx": ["monitor kind=boombox drive=0.45 room=0.36 tilt=0.58 mono_sum=0.0 spread=0.55 mix=0.78"],
+                    "fx": ["maximizer kind=tapeceil push=0.45 curve=0.58 ceiling=0.84 link=1.0 air=0.18 mix=0.78"],
                 },
                 "score": t_bridge_kit.finish(),
             },
             {
                 "name": "hat-air",
-                "gain": "-13.5dB",
+                "gain": "-13.8dB",
                 "pan": 0.22,
                 "patch": {
                     "synth": {
@@ -870,12 +668,10 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-5.4dB",
+                "gain gain=0.6dB",
                 "filter kind=hp cutoff=36Hz",
-                "filter kind=peak cutoff=115Hz q=0.75 gain=4.2dB",
-                "filter kind=peak cutoff=460Hz q=0.70 gain=1.6dB",
-                "filter kind=peak cutoff=4800Hz q=0.80 gain=-4.8dB",
-                "filter kind=lp cutoff=6800Hz q=0.65",
+                "filter kind=peak cutoff=160Hz q=0.65 gain=-5.8dB",
+                "filter kind=highshelf cutoff=2600Hz gain=5.5dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

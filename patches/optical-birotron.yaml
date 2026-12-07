@@ -1,0 +1,23 @@
+{
+  "about": "1977 Birotron B90 continuous 8-track endless-loop tape keyboard with track bleed.",
+  "synth": {
+    "layers": [
+      {
+        "type": "optical",
+        "optical": {
+          "kind": "birotron",
+          "motor": 0.44,
+          "tone": 0.58,
+          "splice": 0.42,
+          "grain": 0.3,
+          "warmth": 0.58,
+          "spread": 0.8
+        }
+      }
+    ],
+    "amp": "95ms 0 0.86 780ms"
+  },
+  "fx": [
+    "plate kind=lex224 decay=0.64 damp=0.46 mix=0.25"
+  ]
+}

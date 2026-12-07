@@ -1,0 +1,23 @@
+{
+  "about": "1975 Vako Orchestron spinning optical film-disc choir & cello synthesizer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "optical",
+        "optical": {
+          "kind": "orchestron",
+          "motor": 0.38,
+          "tone": 0.64,
+          "splice": 0.32,
+          "grain": 0.26,
+          "warmth": 0.52,
+          "spread": 0.82
+        }
+      }
+    ],
+    "amp": "110ms 0 0.88 840ms"
+  },
+  "fx": [
+    "plate kind=lex224 decay=0.68 damp=0.42 mix=0.28"
+  ]
+}

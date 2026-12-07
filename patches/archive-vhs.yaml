@@ -1,0 +1,23 @@
+{
+  "about": "Lush saw pad printed through 1985 VHS linear/Hi-Fi VCR audio track with tracking flutter.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "2800Hz",
+        "q": 0.7
+      }
+    ],
+    "amp": "90ms 0 0.86 760ms"
+  },
+  "fx": [
+    "archive kind=vhs wear=0.42 flutter=0.38 noise=0.14 drive=0.38 spread=0.68 mix=0.84"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "1971 Mattel Optigan 35mm optical celluloid soundtrack disc organ with lamp hum & grain.",
+  "synth": {
+    "layers": [
+      {
+        "type": "optical",
+        "optical": {
+          "kind": "optigan",
+          "motor": 0.42,
+          "tone": 0.6,
+          "splice": 0.36,
+          "grain": 0.28,
+          "warmth": 0.56,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "45ms 0 0.86 560ms"
+  },
+  "fx": [
+    "plate kind=emt140 decay=0.58 damp=0.45 mix=0.24"
+  ]
+}

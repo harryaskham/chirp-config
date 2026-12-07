@@ -1,0 +1,23 @@
+{
+  "about": "1951 Harry Chamberlin M1 warm pre-Mellotron open-reel studio magnetic-tape brass/strings.",
+  "synth": {
+    "layers": [
+      {
+        "type": "optical",
+        "optical": {
+          "kind": "chamberlin",
+          "motor": 0.36,
+          "tone": 0.66,
+          "splice": 0.3,
+          "grain": 0.24,
+          "warmth": 0.6,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "80ms 0 0.88 720ms"
+  },
+  "fx": [
+    "plate kind=emt140 decay=0.62 damp=0.44 mix=0.26"
+  ]
+}

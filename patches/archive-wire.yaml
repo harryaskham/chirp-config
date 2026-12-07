@@ -1,0 +1,15 @@
+{
+  "about": "Keys printed through 1948 Webster-Chicago stainless-steel magnetic wire recorder.",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "level": 0.84
+      }
+    ],
+    "amp": "8ms 0 0.86 540ms"
+  },
+  "fx": [
+    "archive kind=wire wear=0.46 flutter=0.40 noise=0.18 drive=0.42 spread=0.55 mix=0.84"
+  ]
+}

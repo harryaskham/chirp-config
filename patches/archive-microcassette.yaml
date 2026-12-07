@@ -1,0 +1,16 @@
+{
+  "about": "Warm chord voice printed through 1976 Olympus Pearlcorder 1.2 cm/s dictation microcassette.",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.8
+      }
+    ],
+    "amp": "35ms 0 0.86 580ms"
+  },
+  "fx": [
+    "archive kind=microcassette wear=0.50 flutter=0.44 noise=0.16 drive=0.44 spread=0.60 mix=0.86"
+  ]
+}
