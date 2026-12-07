@@ -1,0 +1,20 @@
+{
+  "about": "Irish penny tin whistle with fipple labium chiff & 2nd-register overblow (type: whistle, tin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "whistle",
+        "whistle": {
+          "kind": "tin",
+          "breath": 0.84,
+          "glide": 0.0,
+          "trill": 0.48,
+          "chiff": 0.52,
+          "warmth": 0.24,
+          "spread": 0.38
+        }
+      }
+    ],
+    "amp": "10ms 0 0.90 180ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Ennio Morricone / Andrew Bird oral-cavity lip whistle with scoop & vibrato (type: whistle, human).",
+  "synth": {
+    "layers": [
+      {
+        "type": "whistle",
+        "whistle": {
+          "kind": "human",
+          "breath": 0.78,
+          "glide": 0.0,
+          "trill": 0.42,
+          "chiff": 0.34,
+          "warmth": 0.36,
+          "spread": 0.35
+        }
+      }
+    ],
+    "amp": "18ms 0 0.88 260ms"
+  }
+}

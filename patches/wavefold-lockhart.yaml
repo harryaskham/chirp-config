@@ -1,0 +1,16 @@
+{
+  "about": "Cascaded BJT transistor Lockhart wavefolder with razor-sharp dynamic bite (type: wavefold, lockhart).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.74
+      }
+    ],
+    "amp": "6ms 0 0.90 180ms"
+  },
+  "fx": [
+    "wavefold kind=lockhart folds=0.74 symmetry=-0.24 tone=0.80 res=0.35 spread=0.48 mix=0.92"
+  ]
+}

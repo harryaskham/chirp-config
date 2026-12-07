@@ -1,0 +1,20 @@
+{
+  "about": "Acme Thunderer brass referee whistle with 24-38 Hz chaotic cork-pea flutter trill (type: whistle, pea).",
+  "synth": {
+    "layers": [
+      {
+        "type": "whistle",
+        "whistle": {
+          "kind": "pea",
+          "breath": 0.88,
+          "glide": 0.0,
+          "trill": 0.82,
+          "chiff": 0.56,
+          "warmth": 0.2,
+          "spread": 0.36
+        }
+      }
+    ],
+    "amp": "6ms 0 0.90 140ms"
+  }
+}

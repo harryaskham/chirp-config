@@ -1,0 +1,16 @@
+{
+  "about": "Dynamic orthogonal Chebyshev polynomial (T2..T7) harmonic sculptor (type: wavefold, cheby).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.72
+      }
+    ],
+    "amp": "10ms 0 0.88 260ms"
+  },
+  "fx": [
+    "wavefold kind=cheby folds=0.66 symmetry=0.30 tone=0.78 res=0.28 spread=0.62 mix=0.90"
+  ]
+}

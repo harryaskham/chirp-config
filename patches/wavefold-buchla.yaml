@@ -1,0 +1,16 @@
+{
+  "about": "1976 Don Buchla 259 5-stage parallel diode-bridge West-Coast wavefolded synth (type: wavefold, buchla).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.74
+      }
+    ],
+    "amp": "8ms 0 0.90 220ms"
+  },
+  "fx": [
+    "wavefold kind=buchla folds=0.68 symmetry=0.18 tone=0.76 res=0.30 spread=0.52 mix=0.92"
+  ]
+}

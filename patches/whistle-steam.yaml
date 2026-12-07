@@ -1,0 +1,20 @@
+{
+  "about": "5-chime cast-bronze locomotive steam chord whistle with boiler pressure sag (type: whistle, steam).",
+  "synth": {
+    "layers": [
+      {
+        "type": "whistle",
+        "whistle": {
+          "kind": "steam",
+          "breath": 0.74,
+          "glide": 0.0,
+          "trill": 0.2,
+          "chiff": 0.46,
+          "warmth": 0.42,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "90ms 0 0.86 620ms"
+  }
+}

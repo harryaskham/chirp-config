@@ -1,0 +1,16 @@
+{
+  "about": "1967 Roger Mayer Octavia full-wave transformer octave-up rectifier lead (type: wavefold, octave).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pluck",
+        "decay": "1.2s",
+        "bright": 0.65
+      }
+    ],
+    "amp": "4ms 0 0.90 220ms"
+  },
+  "fx": [
+    "wavefold kind=octave folds=0.62 symmetry=0.12 tone=0.76 res=0.26 spread=0.46 mix=0.92"
+  ]
+}

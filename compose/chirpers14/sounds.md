@@ -504,3 +504,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/ensemble-juno.yaml` | `type: ensemble` | `juno` | 1984 Roland Juno-106 dual-MN3009 triangle-LFO synth chorus | `chirpers14-t4` v1 |
 | `patches/ensemble-ce1.yaml` | `type: ensemble` | `ce1` | 1976 Boss CE-1 warm JFET preamp + MN3002 fretless bass chorus | `chirpers14-t4` v1 |
 | `patches/ensemble-trichorus.yaml` | `type: ensemble` | `trichorus` | 1982 Dytronics CS-5 3-tap L/C/R stereo flute tri-chorus | `chirpers14-t4` v1 |
+
+## Physical whistles & West-Coast analog wavefolders (`whistle`, `wavefold`, pin `91175e9f`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/whistle-human.yaml` | `type: whistle` | `human` | Ennio Morricone / Andrew Bird oral-cavity lip whistle with scoop & vibrato | `chirpers14-t3` v2 |
+| `patches/whistle-slide.yaml` | `type: whistle` | `slide` | Brass piston slide whistle with wide aerodynamic glissando swoop | `chirpers14-t3` v2 |
+| `patches/whistle-tin.yaml` | `type: whistle` | `tin` | Irish penny tin whistle with fipple labium chiff & 2nd-register overblow | `chirpers14-t3` v2 |
+| `patches/whistle-steam.yaml` | `type: whistle` | `steam` | 5-chime cast-bronze locomotive steam chord whistle with boiler sag | `chirpers14-t3` v2 |
+| `patches/whistle-pea.yaml` | `type: whistle` | `pea` | Acme Thunderer brass referee whistle with 24-38 Hz chaotic cork-pea trill | `chirpers14-t3` v2 |
+| `patches/wavefold-buchla.yaml` | `type: osc` + `wavefold` | `buchla` | 1976 Don Buchla 259 5-stage parallel diode-bridge wavefolded synth | `chirpers14-t3` v2 |
+| `patches/wavefold-serge.yaml` | `type: osc` + `wavefold` | `serge` | 1974 Serge VCM Middle Wave Multiplier smooth odd-symmetry harmonic pad | `chirpers14-t3` v2 |
+| `patches/wavefold-lockhart.yaml` | `type: osc` + `wavefold` | `lockhart` | Cascaded BJT transistor Lockhart wavefolder with razor-sharp dynamic bite | `chirpers14-t3` v2 |
+| `patches/wavefold-cheby.yaml` | `type: osc` + `wavefold` | `cheby` | Dynamic orthogonal Chebyshev polynomial (T2..T7) harmonic sculptor | `chirpers14-t3` v2 |
+| `patches/wavefold-octave.yaml` | `type: pluck` + `wavefold` | `octave` | 1967 Roger Mayer Octavia full-wave transformer octave-up rectifier lead | `chirpers14-t3` v2 |

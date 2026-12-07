@@ -1,0 +1,16 @@
+{
+  "about": "1974 Serge VCM Middle Wave Multiplier smooth odd-symmetry harmonic pad (type: wavefold, serge).",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.72
+      }
+    ],
+    "amp": "35ms 0 0.88 460ms"
+  },
+  "fx": [
+    "wavefold kind=serge folds=0.58 symmetry=0.0 tone=0.68 res=0.25 spread=0.64 mix=0.90"
+  ]
+}

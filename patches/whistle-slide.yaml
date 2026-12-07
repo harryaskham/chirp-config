@@ -1,0 +1,20 @@
+{
+  "about": "Brass piston slide whistle with wide aerodynamic glissando swoop (type: whistle, slide).",
+  "synth": {
+    "layers": [
+      {
+        "type": "whistle",
+        "whistle": {
+          "kind": "slide",
+          "breath": 0.82,
+          "glide": 0.0,
+          "trill": 0.25,
+          "chiff": 0.3,
+          "warmth": 0.28,
+          "spread": 0.32
+        }
+      }
+    ],
+    "amp": "12ms 0 0.90 200ms"
+  }
+}
