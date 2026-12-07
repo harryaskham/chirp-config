@@ -1,0 +1,26 @@
+{
+ "fx": [
+  {
+   "cutoff": 0.52,
+   "drive": 0.3,
+   "kind": "sem",
+   "mix": 0.9,
+   "morph": 0.42,
+   "res": 0.42,
+   "spread": 0.65,
+   "type": "vcf"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Hybrid Wavetable Polysynths, Psychoacoustic Processors & Discrete Analog VCFs v16 (track z94_vcf_sem_pad): every extends and override resolved, so it stands by itself."
+}
