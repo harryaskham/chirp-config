@@ -10354,7 +10354,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — Canopy Microsound, Liquid Jungle Bronze & Through-Zero Arcade",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10374,7 +10374,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Track 3 (untitled)",
+        "title": "Canopy Microsound, Liquid Jungle Bronze & Through-Zero Arcade",
         "track": 3,
         "year": 2026
       },
