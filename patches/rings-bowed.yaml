@@ -1,0 +1,19 @@
+{
+  "about": "Continuous bowed-glass modal resonator singing with liquid friction sustain (rings bowed).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "bowed",
+          "position": 0.38,
+          "spread": 0.82,
+          "structure": 0.36,
+          "bright": 0.62,
+          "damping": 0.76
+        }
+      }
+    ],
+    "amp": "45ms 0 1 420ms"
+  }
+}

@@ -580,6 +580,21 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/plate-lex224.yaml` | `type: analog` + `plate` | `obxa` + `lex224` | 1978 Lexicon 224X modulated Concert Plate on OB-Xa analog pad | `chirpers14-t4` v5 |
 | `patches/plate-quantec.yaml` | `type: upright` + `plate` | `upright` + `quantec` | 1982 Quantec QRS transparent architectural room-plate on upright bass | `chirpers14-t4` v5 |
 
+## Physical modal resonators & vintage audio codecs (`rings` & `codec`, pin `d2d16587`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/rings-modal.yaml` | `type: rings` | `modal` | 12-mode struck wood/metal marimba-harp physical resonator | `chirpers14-t2` v14 |
+| `patches/rings-symp.yaml` | `type: rings` | `symp` | 8-string sympathetic drone harp tuned in fourths and fifths | `chirpers14-t2` v14 |
+| `patches/rings-inharm.yaml` | `type: rings` | `inharm` | Metallic bell-bar inharmonic string resonator with dispersive overtones | `chirpers14-t2` v14 |
+| `patches/rings-fmvoice.yaml` | `type: rings` | `fmvoice` | Dual-operator modal FM vocal-bell resonator with woody tail | `chirpers14-t2` v14 |
+| `patches/rings-bowed.yaml` | `type: rings` | `bowed` | Continuous bowed-glass modal resonator with liquid friction sustain | `chirpers14-t2` v14 |
+| `patches/codec-ulaw.yaml` | `type: struck` + `codec` | `clavinet` + `ulaw` | 1972 G.711 mu-law 8-bit telephony compander on struck clavinet | `chirpers14-t2` v14 |
+| `patches/codec-adpcm.yaml` | `type: analog` + `codec` | `obxa` + `adpcm` | 1986 IMA-ADPCM 4-bit slope-overload game-sampler crunch on OB-Xa pad | `chirpers14-t2` v14 |
+| `patches/codec-gsm.yaml` | `type: flute` + `codec` | `concert` + `gsm` | 1991 GSM 06.10 13 kbps mobile-phone vocal codec on concert flute | `chirpers14-t2` v14 |
+| `patches/codec-cvsd.yaml` | `type: edrum` + `codec` | `syndrum` + `cvsd` | 1970s 1-bit CVSD arcade-speech delta-modulation codec on syndrum | `chirpers14-t2` v14 |
+| `patches/codec-subband.yaml` | `type: upright` + `codec` | `upright` + `subband` | 1993 MPEG-1 Layer-1/2 6-band subband stereo cloud on upright bass | `chirpers14-t2` v14 |
+
 ## 8-bit chiptune sound chips & real-time varispeed timewarp FX (`sid`, `timewarp`, pin `483dc3fa`)
 
 | patch | engine | kind | character | first heard in |

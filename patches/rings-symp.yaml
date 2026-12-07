@@ -1,0 +1,19 @@
+{
+  "about": "8-string sympathetic drone harp resonator shimmering in fourths and fifths (rings symp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "symp",
+          "position": 0.42,
+          "spread": 0.85,
+          "structure": 0.58,
+          "bright": 0.7,
+          "damping": 0.78
+        }
+      }
+    ],
+    "amp": "6ms 0 1 420ms"
+  }
+}

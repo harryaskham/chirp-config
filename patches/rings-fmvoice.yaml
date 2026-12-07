@@ -1,0 +1,19 @@
+{
+  "about": "Dual-operator modal FM vocal-bell resonator with woody resonant tail (rings fmvoice).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "fmvoice",
+          "position": 0.46,
+          "spread": 0.74,
+          "structure": 0.48,
+          "bright": 0.72,
+          "damping": 0.68
+        }
+      }
+    ],
+    "amp": "5ms 0 1 300ms"
+  }
+}

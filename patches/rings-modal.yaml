@@ -1,0 +1,19 @@
+{
+  "about": "Physical 12-mode resonant wood/metal marimba-harp resonator (rings modal).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "modal",
+          "position": 0.34,
+          "spread": 0.72,
+          "structure": 0.24,
+          "bright": 0.68,
+          "damping": 0.56
+        }
+      }
+    ],
+    "amp": "3ms 0 1 280ms"
+  }
+}

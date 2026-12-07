@@ -1,0 +1,31 @@
+{
+  "about": "1970s 1-bit CVSD arcade-speech delta-modulation codec on syndrum groove (codec cvsd).",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.32s",
+          "spread": 0.45,
+          "sweep": 0.52,
+          "snap": 0.74,
+          "tone": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "codec",
+      "kind": "cvsd",
+      "bitrate": 0.32,
+      "grit": 0.62,
+      "tone": 0.64,
+      "dropout": 0.1,
+      "spread": 0.52,
+      "mix": 0.8
+    }
+  ]
+}

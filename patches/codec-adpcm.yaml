@@ -1,0 +1,33 @@
+{
+  "about": "1986 IMA-ADPCM 4-bit slope-overload game-sampler crunch on OB-Xa synth chord (codec adpcm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.28,
+          "sub": 0.35,
+          "drive": 0.32,
+          "spread": 0.68,
+          "cutoff": 0.74,
+          "res": 0.24,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "codec",
+      "kind": "adpcm",
+      "bitrate": 0.3,
+      "grit": 0.55,
+      "tone": 0.68,
+      "dropout": 0.06,
+      "spread": 0.65,
+      "mix": 0.82
+    }
+  ]
+}

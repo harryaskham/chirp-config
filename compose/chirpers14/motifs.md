@@ -261,6 +261,14 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S4 144 BPM Roland JD-800 Crystal, Wavestation, Ecoplate II & Bounce/Flyby Doppler Drive (200..280b, 144 bpm 4/4).**
   - **S5 Full z89 Summit & 6/8 Lexicon 224X/EMT 140/Fantasia Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
 
+## chirpers14-t2 (D minor, 324 beats)
+- **v14 — "Modal Resonator Strings, Vintage String Machines, Speech Codecs & Z-Plane Morphs" (pin `d2d16587`, `z90`, 200.5 s, 324 beats, 15 tracks):** Keeps `t2`'s D minor world, `D4-F4-G4-A4-C5-A4-G4-F4` motif, and 5-movement tempo/meter arc (including the 126 bpm 3/4 waltz) while showcasing all 4 newly live `z90` engines (all 20 modes) via 10 `libguard`-clean additive library patches (`rings-*` x5: `modal`, `symp`, `inharm`, `fmvoice`, `bowed`; `codec-*` x5: `ulaw`, `adpcm`, `gsm`, `cvsd`, `subband`) plus inline `stringmachine` (`solina`, `polymoog`, `vp330`, `rhapsody`, `logan`) and `zplane` (`neuro`, `vowel`, `phaser`, `metal`, `acid`):
+  - **S1 76 BPM Solina + Bowed/Symp Rings + Vowel Z-Plane Cathedral (0..56b, 4/4).**
+  - **S2 114 BPM u-Law Clavinet, ADPCM OB-Xa, CVSD Drums, Subband Bass & Neuro Z-Plane Funk (56..116b, 4/4).**
+  - **S3 126 BPM 3/4 Waltz — Modal/Inharm/FMVoice Rings Trio, Elka Rhapsody & Metal Z-Plane (116..176b, 3/4).**
+  - **S4 92 BPM Dub/Nocturne — Polymoog Vox Humana, VP-330, Logan Strings, GSM Flute & Phaser/Acid Z-Plane (176..232b, 4/4).**
+  - **S5 Full z90 Summit & D minor Solina/Symp/Bowed Coda (232..324b, 114 -> 76 bpm, 4/4).**
+
 ### t3 v6 (2026-12-07, live z90 pin `d2d16587` — `stringmachine`, `zplane`, `rings`, `codec`)
 - **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 neuro-liquid DnB with 12-bar halftime bridge `60..220b` -> 120 bpm 7/8 A Lydian mediant lift `220..332b` -> hushed high-register VP-330 Choir & Bowed Rings valley `332..362b` -> 160 bpm return `362..410b` -> transfigured 5/4 coda `410..440b`; 440 beats, 224.0 s, 18 tracks).
 - **Showcases all four newly live z90 engines (all 20 modes):**

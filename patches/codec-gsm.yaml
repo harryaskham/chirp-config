@@ -1,0 +1,32 @@
+{
+  "about": "1991 GSM 06.10 13 kbps mobile-phone RPE-LTP vocal codec on concert flute (codec gsm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.42,
+          "bright": 0.68,
+          "spread": 0.45,
+          "breath": 0.76,
+          "flutter": 0.08,
+          "vibrato": 0.28
+        }
+      }
+    ],
+    "amp": "18ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "codec",
+      "kind": "gsm",
+      "bitrate": 0.28,
+      "grit": 0.52,
+      "tone": 0.58,
+      "dropout": 0.12,
+      "spread": 0.58,
+      "mix": 0.86
+    }
+  ]
+}

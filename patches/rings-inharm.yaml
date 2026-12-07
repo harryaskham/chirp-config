@@ -1,0 +1,19 @@
+{
+  "about": "Metallic bell-bar inharmonic string resonator with dispersive overtone ring (rings inharm).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rings",
+        "rings": {
+          "kind": "inharm",
+          "position": 0.28,
+          "spread": 0.76,
+          "structure": 0.72,
+          "bright": 0.76,
+          "damping": 0.64
+        }
+      }
+    ],
+    "amp": "3ms 0 1 340ms"
+  }
+}

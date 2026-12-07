@@ -1,0 +1,32 @@
+{
+  "about": "1993 MPEG-1 Layer-1/2 6-band subband bit-starved stereo cloud on upright bass (codec subband).",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.78,
+          "bright": 0.54,
+          "sustain": 0.72,
+          "spread": 0.48,
+          "slap": 0.24,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "codec",
+      "kind": "subband",
+      "bitrate": 0.34,
+      "grit": 0.58,
+      "tone": 0.66,
+      "dropout": 0.08,
+      "spread": 0.74,
+      "mix": 0.82
+    }
+  ]
+}
