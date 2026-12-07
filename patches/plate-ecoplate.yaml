@@ -1,0 +1,31 @@
+{
+  "about": "1968 Ecoplate II stainless-steel splash plate on punchy electronic snare/drums (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.35s",
+          "spread": 0.5,
+          "sweep": 0.55,
+          "snap": 0.76,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 110ms"
+  },
+  "fx": [
+    {
+      "type": "plate",
+      "kind": "ecoplate",
+      "decay": 0.52,
+      "damp": 0.24,
+      "drive": 0.32,
+      "predelay": 0.08,
+      "spread": 0.82,
+      "mix": 0.48
+    }
+  ]
+}

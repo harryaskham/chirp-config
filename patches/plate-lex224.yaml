@@ -1,0 +1,33 @@
+{
+  "about": "1978 Lexicon 224X modulated figure-8 Concert Plate on OB-Xa analog pad (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.28,
+          "sub": 0.22,
+          "drive": 0.22,
+          "spread": 0.74,
+          "cutoff": 0.64,
+          "res": 0.26,
+          "mod_amt": 0.16
+        }
+      }
+    ],
+    "amp": "45ms 0 1 420ms"
+  },
+  "fx": [
+    {
+      "type": "plate",
+      "kind": "lex224",
+      "decay": 0.86,
+      "damp": 0.32,
+      "drive": 0.4,
+      "predelay": 0.24,
+      "spread": 0.94,
+      "mix": 0.64
+    }
+  ]
+}

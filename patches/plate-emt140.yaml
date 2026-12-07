@@ -1,0 +1,32 @@
+{
+  "about": "1957 EMT 140 2m x 1m tensioned steel plate + V54 tube preamp on concert flute (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.42,
+          "bright": 0.62,
+          "spread": 0.45,
+          "breath": 0.72,
+          "flutter": 0.14,
+          "vibrato": 0.34
+        }
+      }
+    ],
+    "amp": "18ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "plate",
+      "kind": "emt140",
+      "decay": 0.72,
+      "damp": 0.35,
+      "drive": 0.42,
+      "predelay": 0.16,
+      "spread": 0.88,
+      "mix": 0.56
+    }
+  ]
+}

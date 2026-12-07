@@ -570,6 +570,16 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/silkstring-sarod.yaml` | `type: silkstring` | `sarod` | North Indian fretless goat-skin Sarod with sympathetic taraf shimmer | `chirpers14-t4` v4 |
 | `patches/silkstring-qanun.yaml` | `type: silkstring` | `qanun` | Arabic & Turkish triple-course Qanun lap zither with fish-skin bridge | `chirpers14-t4` v4 |
 
+## 1957-1982 studio plate reverbs (`plate`, pin `6aec0618`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/plate-emt140.yaml` | `type: flute` + `plate` | `concert` + `emt140` | 1957 EMT 140 2m tensioned steel plate + V54 tube preamp on concert flute | `chirpers14-t4` v5 |
+| `patches/plate-emt240.yaml` | `type: silkstring` + `plate` | `guqin` + `emt240` | 1975 EMT 240 24-karat gold-foil mini-plate on silk Guqin zither | `chirpers14-t4` v5 |
+| `patches/plate-ecoplate.yaml` | `type: edrum` + `plate` | `syndrum` + `ecoplate` | 1968 Ecoplate II stainless-steel splash plate on electronic drums | `chirpers14-t4` v5 |
+| `patches/plate-lex224.yaml` | `type: analog` + `plate` | `obxa` + `lex224` | 1978 Lexicon 224X modulated Concert Plate on OB-Xa analog pad | `chirpers14-t4` v5 |
+| `patches/plate-quantec.yaml` | `type: upright` + `plate` | `upright` + `quantec` | 1982 Quantec QRS transparent architectural room-plate on upright bass | `chirpers14-t4` v5 |
+
 ## 8-bit chiptune sound chips & real-time varispeed timewarp FX (`sid`, `timewarp`, pin `483dc3fa`)
 
 | patch | engine | kind | character | first heard in |

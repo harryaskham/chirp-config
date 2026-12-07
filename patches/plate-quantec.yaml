@@ -1,0 +1,32 @@
+{
+  "about": "1982 Quantec QRS transparent architectural room-plate on upright acoustic bass (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.62,
+          "bright": 0.52,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "slap": 0.22,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "plate",
+      "kind": "quantec",
+      "decay": 0.6,
+      "damp": 0.22,
+      "drive": 0.18,
+      "predelay": 0.18,
+      "spread": 0.86,
+      "mix": 0.4
+    }
+  ]
+}

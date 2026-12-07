@@ -1,0 +1,32 @@
+{
+  "about": "1975 EMT 240 24-karat gold-foil mini-plate on silk Guqin & Dan Bau voice (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkstring",
+        "silkstring": {
+          "kind": "guqin",
+          "decay": "2.4s",
+          "body": 0.6,
+          "spread": 0.65,
+          "bend": 0.0,
+          "harmonic": 0.68,
+          "vibrato": 0.36
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "plate",
+      "kind": "emt240",
+      "decay": 0.68,
+      "damp": 0.4,
+      "drive": 0.36,
+      "predelay": 0.12,
+      "spread": 0.84,
+      "mix": 0.58
+    }
+  ]
+}

@@ -249,3 +249,9 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 6/8 Gayageum, Guqin, Bawu/Hulusi & Throatbass Piano-Horn Nocturne (140..200b, 78 bpm 6/8):** `silkstring:gayageum`, `silkstring:guqin`, `mouthorgan:hulusi`, `phasebank:biphase`, and `beatbox:throatbass` through `horn:piano`.
   - **S4 144 BPM Sarod, Qanun, Beatbox Break & Lusheng Underwater/Compacta Drive (200..280b, 144 bpm 4/4):** `silkstring:sarod`, `silkstring:qanun`, `phasebank:jetphase`/`smallstone`, `beatbox:bkick`/`ksnare`, and `horn:underwater`.
   - **S5 Full z88 Summit & 6/8 Sho/Dan Bau/Guqin Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
+- **v5 — "Studio Plate Reverbs, LA Workstations & 3D Doppler Motion" (pin `6aec0618`, `z89`, 213.2 s, 360 beats, 11 tracks):** Keeps `t4`'s Eb Mixolydian / C Dorian 6/8 + 4/4 world while showcasing all 3 newly live `z89` engines (all 15 modes) via 5 `libguard`-clean additive library patches (`plate-*` x5: `emt140`, `emt240`, `ecoplate`, `lex224`, `quantec`) plus inline `lasynth` (`fantasia`, `staccato`, `transwave`, `waveseq`, `jdglass`) and `doppler` (`pendulum`, `orbit`, `spiral`, `flyby`, `bounce`):
+  - **S1 6/8 Lexicon 224X, EMT 140 Flute, EMT 240 Guqin, D-50 Fantasia & Pendulum Doppler (0..60b, 88 bpm 6/8).**
+  - **S2 124 BPM Ecoplate II Drums, Quantec Bass, D-50 Staccato Heaven, Wavestation & Orbit/Flyby Doppler (60..140b, 124 bpm 4/4).**
+  - **S3 6/8 Ensoniq VFX Transwave, EMT 240 Gold Foil, Quantec Upright & Spiral Doppler Nocturne (140..200b, 78 bpm 6/8).**
+  - **S4 144 BPM Roland JD-800 Crystal, Wavestation, Ecoplate II & Bounce/Flyby Doppler Drive (200..280b, 144 bpm 4/4).**
+  - **S5 Full z89 Summit & 6/8 Lexicon 224X/EMT 140/Fantasia Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
