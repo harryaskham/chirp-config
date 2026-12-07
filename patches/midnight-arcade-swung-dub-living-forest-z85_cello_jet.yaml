@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "depth": 0.76,
+   "feedback": -0.52,
+   "kind": "jet",
+   "mix": 0.6,
+   "rate": 0.3,
+   "spread": 0.88,
+   "type": "flanger",
+   "warmth": 0.38
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "60ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "microsound": {
+     "density": 0.78,
+     "freeze": 0.25,
+     "shimmer": 0.2,
+     "size": 0.62,
+     "spray": 0.3,
+     "tone": 0.68
+    },
+    "type": "microsound"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z85_cello_jet): every extends and override resolved, so it stands by itself."
+}

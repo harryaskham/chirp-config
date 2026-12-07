@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "amount": 0.72,
+   "feedback": 0.52,
+   "kind": "sieve",
+   "mix": 0.72,
+   "spread": 0.8,
+   "tilt": 0.18,
+   "tune": 0.52,
+   "type": "spectra"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "fmchip": {
+     "dac_grit": 0.46,
+     "feedback": 0.76,
+     "index": 0.74,
+     "kind": "opz",
+     "morph": 0.68,
+     "spread": 0.78
+    },
+    "type": "fmchip"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z85_spectra_opz): every extends and override resolved, so it stands by itself."
+}

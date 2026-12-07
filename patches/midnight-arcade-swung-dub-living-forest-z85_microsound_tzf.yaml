@@ -1,0 +1,48 @@
+{
+ "fx": [
+  {
+   "depth": 0.74,
+   "feedback": 0.46,
+   "mix": 0.68,
+   "rate": 0.24,
+   "spread": 0.84,
+   "type": "flanger",
+   "warmth": 0.34
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "35ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "microsound": {
+     "density": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "lfo.dn"
+       }
+      ],
+      "value": 0.74
+     },
+     "freeze": 0.22,
+     "kind": "glass",
+     "shimmer": 0.38,
+     "size": 0.5,
+     "spray": 0.4,
+     "tone": 0.8
+    },
+    "type": "microsound"
+   }
+  ],
+  "lfo": {
+   "dn": {
+    "rate": 0.3,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z85_microsound_tzf): every extends and override resolved, so it stands by itself."
+}

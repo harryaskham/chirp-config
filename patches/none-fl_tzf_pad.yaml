@@ -1,0 +1,45 @@
+{
+ "about": "1966 Abbey Road dual-deck through-zero tape flanged synth pad (type: flanger, tzf). BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track fl_tzf_pad): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`man`): give the track that plays it `auto: {man: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "depth": 0.35,
+   "feedback": 0.56,
+   "manual": {
+    "mod": [
+     {
+      "amount": 1.0,
+      "src": "auto.man"
+     }
+    ],
+    "value": 0
+   },
+   "mix": 0.9,
+   "rate": 0.2,
+   "spread": 0.78,
+   "type": "flanger",
+   "warmth": 0.38
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "r": "380ms",
+   "s": 0.88
+  },
+  "filters": [
+   {
+    "cutoff": "3400Hz",
+    "q": 1.2
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.66,
+    "wave": "saw"
+   }
+  ]
+ }
+}

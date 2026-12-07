@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "280ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "fmchip": {
+     "dac_grit": 0.35,
+     "feedback": 0.46,
+     "index": 0.68,
+     "kind": "opz",
+     "morph": 0.56
+    },
+    "type": "fmchip"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track fm_opz_lead): every extends and override resolved, so it stands by itself."
+}

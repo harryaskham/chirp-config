@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "depth": 0.72,
+   "kind": "ce1",
+   "mix": 0.86,
+   "spread": 0.82,
+   "type": "ensemble",
+   "warmth": 0.48
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "240ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "epiano": {
+     "bark": 0.36,
+     "bell": 0.48,
+     "kind": "wurli"
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track en_ce1_78): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,22 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "snare": {
+     "damp": 0.24,
+     "shell": 0.72,
+     "wires": 0.8
+    },
+    "type": "snare"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track snare): every extends and override resolved, so it stands by itself."
+}

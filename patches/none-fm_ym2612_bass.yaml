@@ -1,0 +1,33 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "140ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "fmchip": {
+     "dac_grit": 0.48,
+     "feedback": 0.58,
+     "index": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.idx"
+       }
+      ],
+      "value": 0
+     },
+     "morph": 0.45,
+     "spread": 0.25
+    },
+    "type": "fmchip"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track fm_ym2612_bass): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`idx`): give the track that plays it `auto: {idx: \u2026}`, as the song does."
+}

@@ -1,0 +1,26 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "120ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "fmchip": {
+     "dac_grit": 0.4,
+     "feedback": 0.48,
+     "index": 0.66,
+     "kind": "opl2",
+     "morph": 0.52,
+     "spread": 0.65
+    },
+    "type": "fmchip"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from None v1 (track fm_opl2_dos): every extends and override resolved, so it stands by itself."
+}
