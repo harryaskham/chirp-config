@@ -1,0 +1,33 @@
+{
+  "about": "Concert line-array folded sub-horn & compression-driver PA on Prophet-5 brass (monitor clubpa).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.24,
+          "sub": 0.4,
+          "drive": 0.35,
+          "spread": 0.72,
+          "cutoff": 0.76,
+          "res": 0.26,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "10ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "monitor",
+      "kind": "clubpa",
+      "drive": 0.45,
+      "room": 0.52,
+      "tilt": 0.55,
+      "mono_sum": 0.0,
+      "spread": 0.8,
+      "mix": 0.92
+    }
+  ]
+}

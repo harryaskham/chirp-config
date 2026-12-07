@@ -1,0 +1,31 @@
+{
+  "about": "1984 portable twin-driver ghetto-blaster with 115 Hz port hump on syndrum groove (monitor boombox).",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.34s",
+          "spread": 0.48,
+          "sweep": 0.55,
+          "snap": 0.74,
+          "tone": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "monitor",
+      "kind": "boombox",
+      "drive": 0.55,
+      "room": 0.4,
+      "tilt": 0.6,
+      "mono_sum": 0.0,
+      "spread": 0.7,
+      "mix": 0.9
+    }
+  ]
+}

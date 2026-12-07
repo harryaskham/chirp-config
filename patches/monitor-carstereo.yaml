@@ -1,0 +1,32 @@
+{
+  "about": "Sedan cabin & trunk sub-box stereo with 58 Hz cabin mode on upright bass (monitor carstereo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.78,
+          "bright": 0.55,
+          "sustain": 0.74,
+          "spread": 0.5,
+          "slap": 0.22,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "monitor",
+      "kind": "carstereo",
+      "drive": 0.38,
+      "room": 0.45,
+      "tilt": 0.48,
+      "mono_sum": 0.0,
+      "spread": 0.74,
+      "mix": 0.9
+    }
+  ]
+}

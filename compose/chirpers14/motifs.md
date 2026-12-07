@@ -274,6 +274,12 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 126 BPM 3/4 Waltz — Modal/Inharm/FMVoice Rings Trio, Elka Rhapsody & Metal Z-Plane (116..176b, 3/4).**
   - **S4 92 BPM Dub/Nocturne — Polymoog Vox Humana, VP-330, Logan Strings, GSM Flute & Phaser/Acid Z-Plane (176..232b, 4/4).**
   - **S5 Full z90 Summit & D minor Solina/Symp/Bowed Coda (232..324b, 114 -> 76 bpm, 4/4).**
+- **v15 — "Hardware ROMplers, Vacuum-Tube Pioneers, Studio Monitors, Spectral Resynth & Acoustic Soundboards" (pin `9a8e2c0d`, `z92`, 200.6 s, 324 beats, 20 tracks):** Keeps `t2`'s D minor world, `D4-F4-G4-A4-C5-A4-G4-F4` motif, and 5-movement tempo/meter arc (including the 126 bpm 3/4 waltz) while showcasing all 5 newly live `z92` engines (all 25 modes) via 15 `libguard`-clean additive library patches (`rompler-*` x5, `pioneer-*` x5, `monitor-*` x5) plus inline `resynth` (`k5000`, `fs1r`, `acxel`, `synclavier`, `neuron`) and `soundboard` (`grand`, `violin`, `dreadnought`, `calabash`, `cello`):
+  - **S1 76 BPM Tube Pioneers (Novachord, Photo-ANS, Telharmonium, Ondioline) + K5000/Grand Soundboard Opening (0..56b, 4/4).**
+  - **S2 114 BPM Hardware ROMplers (M1 Organ, M1 Piano, Slaprom, Orch Hit, Universe) + Boombox/Auratone Groove (56..116b, 4/4).**
+  - **S3 126 BPM 3/4 Waltz — Spectral Resynth (FS1R, Synclavier, Acxel, Neuron) + Violin/Dreadnought/Calabash/Cello Soundboards (116..176b, 3/4).**
+  - **S4 92 BPM Studio Monitor Nocturne — NS-10M, Auratone, Cello Soundboard, Clavioline & Photo-ANS (176..232b, 4/4).**
+  - **S5 Full z92 Finale (M1 Piano, Clavioline, Club PA, Orch Hit, Carstereo) & Novachord/ANS/Grand Coda (232..324b, 114 -> 76 bpm, 4/4).**
 
 ### t3 v6 (2026-12-07, live z90 pin `d2d16587` — `stringmachine`, `zplane`, `rings`, `codec`)
 - **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 neuro-liquid DnB with 12-bar halftime bridge `60..220b` -> 120 bpm 7/8 A Lydian mediant lift `220..332b` -> hushed high-register VP-330 Choir & Bowed Rings valley `332..362b` -> 160 bpm return `362..410b` -> transfigured 5/4 coda `410..440b`; 440 beats, 224.0 s, 18 tracks).

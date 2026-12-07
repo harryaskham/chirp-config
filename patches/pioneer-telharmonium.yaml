@@ -1,0 +1,19 @@
+{
+  "about": "1897 Thaddeus Cahill rotary alternator dynamo additive synth with locked harmonic gears (pioneer telharmonium).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "telharmonium",
+          "age": 0.34,
+          "spread": 0.66,
+          "resonator": 0.68,
+          "vibrato": 0.3,
+          "tube": 0.45
+        }
+      }
+    ],
+    "amp": "20ms 0 1 300ms"
+  }
+}

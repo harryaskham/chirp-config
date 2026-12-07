@@ -1,0 +1,19 @@
+{
+  "about": "1988 Korg M1 Organ 2 deep-house percussive click-attack 1+3 harmonic bass & chords (rompler m1organ).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "m1organ",
+          "dac": 0.25,
+          "spread": 0.72,
+          "bright": 0.74,
+          "punch": 0.8,
+          "chorus": 0.45
+        }
+      }
+    ],
+    "amp": "3ms 0 1 160ms"
+  }
+}

@@ -683,3 +683,23 @@ Additive library patches built on newly landed engine features (verified with `t
   - `resynth-k5000`, `resynth-fs1r`, `resynth-acxel`, `resynth-synclavier`, `resynth-neuron`;
   - `soundboard-violin`, `soundboard-dreadnought`, `soundboard-grand`, `soundboard-cello`, `soundboard-calabash`.
 - Paired with inline `rompler` (x5), `pioneer` (x5), and `monitor` (x5).
+
+## 1988-1991 hardware ROMplers, 1897-1958 vacuum-tube pioneers & studio monitor translation (`rompler`, `pioneer`, `monitor`, pin `9a8e2c0d`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/rompler-m1organ.yaml` | `type: rompler` | `m1organ` | Korg M1 Organ 2 percussive click-attack 1+3 harmonic bass and chords | `chirpers14-t2` v15 |
+| `patches/rompler-m1piano.yaml` | `type: rompler` | `m1piano` | Korg M1 Piano 16' bright metallic house piano stab | `chirpers14-t2` v15 |
+| `patches/rompler-orchhit.yaml` | `type: rompler` | `orchhit` | Stacked brass-string-timpani orchestra hit stab | `chirpers14-t2` v15 |
+| `patches/rompler-universe.yaml` | `type: rompler` | `universe` | Panpipe chiff into stereo vocal-formant pad | `chirpers14-t2` v15 |
+| `patches/rompler-slaprom.yaml` | `type: rompler` | `slaprom` | Snappy thumb-pop metallic slap bass | `chirpers14-t2` v15 |
+| `patches/pioneer-novachord.yaml` | `type: pioneer` | `novachord` | Hammond Novachord divide-down polyphonic tube synth with 3 resonators | `chirpers14-t2` v15 |
+| `patches/pioneer-clavioline.yaml` | `type: pioneer` | `clavioline` | Clavioline asymmetric triode nasal tube lead | `chirpers14-t2` v15 |
+| `patches/pioneer-ondioline.yaml` | `type: pioneer` | `ondioline` | Ondioline vacuum-tube synth with hollow formants | `chirpers14-t2` v15 |
+| `patches/pioneer-telharmonium.yaml` | `type: pioneer` | `telharmonium` | Cahill Telharmonium additive dynamo synth | `chirpers14-t2` v15 |
+| `patches/pioneer-photoans.yaml` | `type: pioneer` | `photoans` | Murzin photo-optical ANS microtonal spectral synth | `chirpers14-t2` v15 |
+| `patches/monitor-ns10.yaml` | `type: analog` + `monitor` | `obxa` + `ns10` | Nearfield studio monitor translation on OB-Xa chords | `chirpers14-t2` v15 |
+| `patches/monitor-auratone.yaml` | `type: struck` + `monitor` | `clavinet` + `auratone` | Single-driver mono mix-check cube translation on clavinet | `chirpers14-t2` v15 |
+| `patches/monitor-boombox.yaml` | `type: edrum` + `monitor` | `syndrum` + `boombox` | Portable twin-driver boombox translation on syndrum groove | `chirpers14-t2` v15 |
+| `patches/monitor-carstereo.yaml` | `type: upright` + `monitor` | `upright` + `carstereo` | Sedan cabin and trunk sub translation on upright bass | `chirpers14-t2` v15 |
+| `patches/monitor-clubpa.yaml` | `type: analog` + `monitor` | `prophet5` + `clubpa` | Concert line-array PA translation on Prophet-5 brass | `chirpers14-t2` v15 |

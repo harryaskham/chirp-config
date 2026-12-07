@@ -1,0 +1,19 @@
+{
+  "about": "1988 Korg M1 Piano 16' bright compressed metallic house piano stab (rompler m1piano).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "m1piano",
+          "dac": 0.3,
+          "spread": 0.76,
+          "bright": 0.84,
+          "punch": 0.82,
+          "chorus": 0.5
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  }
+}

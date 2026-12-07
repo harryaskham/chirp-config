@@ -1,0 +1,19 @@
+{
+  "about": "1958 Evgeny Murzin Russian photo-optical ANS glass-plate microtonal spectral synth (pioneer photoans).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "photoans",
+          "age": 0.24,
+          "spread": 0.88,
+          "resonator": 0.74,
+          "vibrato": 0.48,
+          "tube": 0.42
+        }
+      }
+    ],
+    "amp": "40ms 0 1 440ms"
+  }
+}

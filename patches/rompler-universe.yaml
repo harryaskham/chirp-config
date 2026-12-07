@@ -1,0 +1,19 @@
+{
+  "about": "1988 Korg M1 00 Universe / E-mu Proteus panpipe chiff into stereo vocal-formant pad (rompler universe).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "universe",
+          "dac": 0.22,
+          "spread": 0.86,
+          "bright": 0.78,
+          "punch": 0.65,
+          "chorus": 0.75
+        }
+      }
+    ],
+    "amp": "22ms 0 1 360ms"
+  }
+}

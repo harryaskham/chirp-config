@@ -1,0 +1,19 @@
+{
+  "about": "1982 Fairlight / 1991 JV-1080 stacked symphonic brass-string-timpani orchestra hit (rompler orchhit).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "orchhit",
+          "dac": 0.5,
+          "spread": 0.84,
+          "bright": 0.8,
+          "punch": 0.88,
+          "chorus": 0.48
+        }
+      }
+    ],
+    "amp": "2ms 0 1 220ms"
+  }
+}

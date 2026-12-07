@@ -1,0 +1,32 @@
+{
+  "about": "1958 Auratone 5C single 5-inch mono mix-check cube on struck clavinet (monitor auratone).",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.24,
+          "hardness": 0.76,
+          "pickup": 0.65,
+          "damper": 0.16,
+          "mech": 0.25,
+          "decay": 0.75
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "monitor",
+      "kind": "auratone",
+      "drive": 0.34,
+      "room": 0.28,
+      "tilt": 0.5,
+      "mono_sum": 0.85,
+      "spread": 0.35,
+      "mix": 0.92
+    }
+  ]
+}

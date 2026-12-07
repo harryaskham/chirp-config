@@ -1,0 +1,33 @@
+{
+  "about": "1978 Yamaha NS-10M white-cone nearfield studio monitor translation on OB-Xa chords (monitor ns10).",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "obxa",
+          "drift": 0.26,
+          "sub": 0.32,
+          "drive": 0.3,
+          "spread": 0.72,
+          "cutoff": 0.74,
+          "res": 0.24,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "monitor",
+      "kind": "ns10",
+      "drive": 0.32,
+      "room": 0.35,
+      "tilt": 0.54,
+      "mono_sum": 0.0,
+      "spread": 0.68,
+      "mix": 0.92
+    }
+  ]
+}

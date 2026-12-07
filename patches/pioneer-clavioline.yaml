@@ -1,0 +1,19 @@
+{
+  "about": "1947 Constant Martin Clavioline / Univox asymmetric triode nasal buzz lead (pioneer clavioline).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "clavioline",
+          "age": 0.26,
+          "spread": 0.68,
+          "resonator": 0.78,
+          "vibrato": 0.55,
+          "tube": 0.74
+        }
+      }
+    ],
+    "amp": "8ms 0 1 180ms"
+  }
+}

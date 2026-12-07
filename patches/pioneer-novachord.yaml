@@ -1,0 +1,19 @@
+{
+  "about": "1939 Hammond Novachord 163-tube polyphonic divide-down synth with 3 tube resonators (pioneer novachord).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "novachord",
+          "age": 0.3,
+          "spread": 0.8,
+          "resonator": 0.72,
+          "vibrato": 0.45,
+          "tube": 0.52
+        }
+      }
+    ],
+    "amp": "24ms 0 1 360ms"
+  }
+}

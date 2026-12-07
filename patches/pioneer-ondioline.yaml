@@ -1,0 +1,19 @@
+{
+  "about": "1941 Georges Jenny French knee-lever expressive vacuum-tube synth with hollow formants (pioneer ondioline).",
+  "synth": {
+    "layers": [
+      {
+        "type": "pioneer",
+        "pioneer": {
+          "kind": "ondioline",
+          "age": 0.28,
+          "spread": 0.72,
+          "resonator": 0.66,
+          "vibrato": 0.58,
+          "tube": 0.56
+        }
+      }
+    ],
+    "amp": "14ms 0 1 240ms"
+  }
+}

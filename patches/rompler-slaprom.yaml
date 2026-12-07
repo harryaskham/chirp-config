@@ -1,0 +1,19 @@
+{
+  "about": "1989 E-mu Proteus / TX81Z / M1 snappy thumb-pop metallic slap bass (rompler slaprom).",
+  "synth": {
+    "layers": [
+      {
+        "type": "rompler",
+        "rompler": {
+          "kind": "slaprom",
+          "dac": 0.28,
+          "spread": 0.62,
+          "bright": 0.82,
+          "punch": 0.86,
+          "chorus": 0.38
+        }
+      }
+    ],
+    "amp": "2ms 0 1 170ms"
+  }
+}
