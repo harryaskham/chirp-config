@@ -1,0 +1,29 @@
+{
+ "fx": [
+  {
+   "folds": 0.68,
+   "mix": 1,
+   "res": 0.32,
+   "spread": 0.65,
+   "symmetry": 0.18,
+   "tone": 0.72,
+   "type": "wavefold"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {}
+  ],
+  "lfo": {
+   "fl": {
+    "rate": 0.45,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z86_wavefold_buchla): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,31 @@
+{
+ "fx": [
+  {
+   "color": 0.44,
+   "drive": 0.68,
+   "kind": "dbx160",
+   "link": 0.95,
+   "mix": 0.85,
+   "release": 0.26,
+   "sc_hp": 0.1,
+   "type": "varimu"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "decay": "360ms",
+    "sweep": 1.9,
+    "type": "drum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track kick_dbx): every extends and override resolved, so it stands by itself."
+}

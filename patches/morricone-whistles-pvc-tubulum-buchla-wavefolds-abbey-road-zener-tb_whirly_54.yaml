@@ -1,0 +1,33 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "40ms",
+   "r": "580ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "tubulum": {
+     "decay": "1.4s",
+     "kind": "whirly",
+     "motion": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.mo"
+       }
+      ],
+      "value": 0.5
+     },
+     "spread": 0.88,
+     "tone": 0.62
+    },
+    "type": "tubulum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_whirly_54): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`mo`): give the track that plays it `auto: {mo: \u2026}`, as the song does."
+}

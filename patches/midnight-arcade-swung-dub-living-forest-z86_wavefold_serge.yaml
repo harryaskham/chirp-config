@@ -1,0 +1,26 @@
+{
+ "fx": [
+  {
+   "folds": 0.56,
+   "kind": "serge",
+   "mix": 1,
+   "res": 0.28,
+   "spread": 0.78,
+   "symmetry": -0.22,
+   "tone": 0.58,
+   "type": "wavefold"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "r": "320ms"
+  },
+  "layers": [
+   {
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z86_wavefold_serge): every extends and override resolved, so it stands by itself."
+}

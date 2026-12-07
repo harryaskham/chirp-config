@@ -18,36 +18,26 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bellows-air-perc_sk1_lofi` | Bellows & Air v14 (track perc_sk1_lofi) |  |
 | `bellows-air-snare_mpc60` | Bellows & Air v14 (track snare_mpc60) |  |
 | `bellows-air-tu_dorian_live` | Bellows & Air v14 (track tu_dorian_live) | D-Dorian modal hard-tune singing vocal lead (type: hardtune, dorian). |
-| `midnight-arcade-swung-dub-living-forest-z85_cello_jet` | Midnight Arcade, Swung Dub & Living Forest v1 (track z85_cello_jet) |  |
-| `midnight-arcade-swung-dub-living-forest-z85_cymbal_kit` | Midnight Arcade, Swung Dub & Living Forest v1 (track z85_cymbal_kit) |  |
-| `midnight-arcade-swung-dub-living-forest-z85_microsound_tzf` | Midnight Arcade, Swung Dub & Living Forest v1 (track z85_microsound_tzf) |  |
-| `midnight-arcade-swung-dub-living-forest-z85_spectra_opz` | Midnight Arcade, Swung Dub & Living Forest v1 (track z85_spectra_opz) |  |
-| `none-bio_birdsong` | None v1 (track bio_birdsong) |  |
-| `none-bio_brook` | None v1 (track bio_brook) |  |
-| `none-bio_cicada` | None v1 (track bio_cicada) |  |
-| `none-bio_hearth` | None v1 (track bio_hearth) |  |
-| `none-bio_whale` | None v1 (track bio_whale) |  |
-| `none-cy_hihat_pedal` | None v1 (track cy_hihat_pedal) | 14-inch Turkish B20 bronze paired hi-hat with live foot-pedal open/choke (type: cymbal, hihat). |
-| `none-cy_ride_sizzle` | None v1 (track cy_ride_sizzle) | 22-inch hand-hammered Turkish jazz ride cymbal with brass sizzle rivets (type: cymbal, ride). |
-| `none-en_ce1_78` | None v1 (track en_ce1_78) |  |
-| `none-en_dimd_bell` | None v1 (track en_dimd_bell) |  |
-| `none-en_juno_dnb` | None v1 (track en_juno_dnb) |  |
-| `none-en_solina_pad` | None v1 (track en_solina_pad) |  |
-| `none-en_trichorus_78` | None v1 (track en_trichorus_78) |  |
-| `none-fl_tzf_pad` | None v1 (track fl_tzf_pad) | 1966 Abbey Road dual-deck through-zero tape flanged synth pad (type: flanger, tzf). |
-| `none-fm_opl2_dos` | None v1 (track fm_opl2_dos) |  |
-| `none-fm_opna_pc98` | None v1 (track fm_opna_pc98) |  |
-| `none-fm_opz_lead` | None v1 (track fm_opz_lead) |  |
-| `none-fm_ym2151_arcade` | None v1 (track fm_ym2151_arcade) |  |
-| `none-fm_ym2612_bass` | None v1 (track fm_ym2612_bass) |  |
-| `none-kick` | None v1 (track kick) |  |
-| `none-sg_chopper_78` | None v1 (track sg_chopper_78) |  |
-| `none-sg_dub_78` | None v1 (track sg_dub_78) |  |
-| `none-sg_poly_dnb` | None v1 (track sg_poly_dnb) |  |
-| `none-sg_shimmer_val` | None v1 (track sg_shimmer_val) |  |
-| `none-sg_trance_dnb` | None v1 (track sg_trance_dnb) |  |
-| `none-snare` | None v1 (track snare) |  |
-| `none-sp_blur_glass` | None v1 (track sp_blur_glass) | 1024-pt STFT GRM Evolution liquid per-bin spectral smear glass pad (type: spectra, blur). |
+| `midnight-arcade-swung-dub-living-forest-z86_wavefold_buchla` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_wavefold_buchla) |  |
+| `midnight-arcade-swung-dub-living-forest-z86_wavefold_octavia` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_wavefold_octavia) |  |
+| `midnight-arcade-swung-dub-living-forest-z86_wavefold_serge` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_wavefold_serge) |  |
+| `midnight-arcade-swung-dub-living-forest-z86_whistle_human` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_whistle_human) |  |
+| `midnight-arcade-swung-dub-living-forest-z86_whistle_steam` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_whistle_steam) |  |
+| `midnight-arcade-swung-dub-living-forest-z86_whistle_tin_slide` | Midnight Arcade, Swung Dub & Living Forest v1 (track z86_whistle_tin_slide) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-kick_dbx` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track kick_dbx) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-snare_1176` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track snare_1176) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-tb_boom_78` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_boom_78) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-tb_bottle_54` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_bottle_54) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-tb_slaptube_bass` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_slaptube_bass) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-tb_tubulum_dnb` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_tubulum_dnb) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-tb_whirly_54` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_whirly_54) |  |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wf_buchla_bass` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wf_buchla_bass) | 1976 Don Buchla 259 5-stage parallel diode-bridge West-Coast wavefolded synth (type: wavefold, buchla). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wf_cheby_78` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wf_cheby_78) | Dynamic orthogonal Chebyshev polynomial (T2..T7) harmonic sculptor (type: wavefold, cheby). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wf_octave_78` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wf_octave_78) | 1967 Roger Mayer Octavia full-wave transformer octave-up rectifier lead (type: wavefold, octave). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wf_serge_pad` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wf_serge_pad) | 1974 Serge VCM Middle Wave Multiplier smooth odd-symmetry harmonic pad (type: wavefold, serge). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wh_human_lead` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wh_human_lead) | Ennio Morricone / Andrew Bird oral-cavity lip whistle with scoop & vibrato (type: whistle, human). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wh_slide_dnb` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wh_slide_dnb) | Brass piston slide whistle with wide aerodynamic glissando swoop (type: whistle, slide). |
+| `morricone-whistles-pvc-tubulum-buchla-wavefolds-abbey-road-zener-wh_steam_horizon` | Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track wh_steam_horizon) | 5-chime cast-bronze locomotive steam chord whistle with boiler pressure sag (type: whistle, steam). |
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-hardtune_chroma` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track hardtune_chroma) |  |
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-hardtune_dorian` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track hardtune_dorian) |  |
 | `samplers-harmonic-tremolo-pitch-snap-multitaps-multitap_golden` | Samplers, Harmonic Tremolo, Pitch-Snap & Multitaps v13 (track multitap_golden) |  |

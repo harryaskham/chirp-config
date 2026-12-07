@@ -1,0 +1,30 @@
+{
+ "fx": [
+  {
+   "damp": 0.38,
+   "mix": 0.34,
+   "size": 0.62,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "80ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "type": "whistle",
+    "whistle": {
+     "breath": 0.72,
+     "chiff": 0.4,
+     "kind": "steam",
+     "spread": 0.75,
+     "trill": 0.2,
+     "warmth": 0.55
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z86_whistle_steam): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,43 @@
+{
+ "fx": [
+  {
+   "damp": 0.4,
+   "mix": 0.3,
+   "size": 0.56,
+   "type": "reflect"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "28ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "type": "whistle",
+    "whistle": {
+     "chiff": 0.34,
+     "glide": {
+      "mod": [
+       {
+        "amount": 0.35,
+        "src": "lfo.gl"
+       }
+      ],
+      "value": 0
+     },
+     "spread": 0.4,
+     "trill": 0.42,
+     "warmth": 0.45
+    }
+   }
+  ],
+  "lfo": {
+   "gl": {
+    "rate": 0.35,
+    "wave": "triangle"
+   }
+  }
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Midnight Arcade, Swung Dub & Living Forest v1 (track z86_whistle_human): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "color": 0.52,
+   "drive": 0.68,
+   "kind": "fet76",
+   "mix": 0.8,
+   "release": 0.25,
+   "sc_hp": 0.3,
+   "type": "varimu"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "260ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "tubulum": {
+     "decay": "0.55s",
+     "excite": 0.78,
+     "spread": 0.78,
+     "tone": 0.62
+    },
+    "type": "tubulum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (07 Dec 2026) from Morricone Whistles, PVC Tubulum, Buchla Wavefolds & Abbey Road Zener v2 (track tb_tubulum_dnb): every extends and override resolved, so it stands by itself."
+}
