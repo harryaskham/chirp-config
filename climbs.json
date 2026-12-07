@@ -10392,7 +10392,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Analog Monosynths, Console Iron, 8-Bit SID & Timewarp",
+      "reference": "chirpers — Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10413,7 +10413,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Analog Monosynths, Console Iron, 8-Bit SID & Timewarp",
+        "title": "Silk Strings, Bamboo Mouthorgans, Analog Phasers, Beatbox & Horns",
         "track": 4,
         "year": 2026
       },
