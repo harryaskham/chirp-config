@@ -10353,7 +10353,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Scrapyard Foundry, Elemental Weather, NonLin Reverbs, 16-Bit Wavechips, No-Input Feedback & Mastering M/S / DynEQ",
+      "reference": "chirpers — Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10373,7 +10373,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Scrapyard Foundry, Elemental Weather, NonLin Reverbs, 16-Bit Wavechips, No-Input Feedback & Mastering M/S / DynEQ",
+        "title": "Workstation ROMplers, Spectral Resynthesis, Vacuum-Tube Pioneers, Acoustic Soundboards & Reference Monitors",
         "track": 3,
         "year": 2026
       },
