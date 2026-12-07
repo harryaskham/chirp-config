@@ -1,0 +1,22 @@
+{
+  "about": "E-mu Morpheus inharmonic 6-peak titanium liquid metallic morph synth (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.46,
+        "detune": 8
+      }
+    ],
+    "amp": "8ms 0 0.88 340ms"
+  },
+  "fx": [
+    "zplane kind=metal morph=0.55 freq=0.52 q=0.80 drive=0.36 spread=0.76 mix=0.86"
+  ]
+}

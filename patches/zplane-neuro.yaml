@@ -1,0 +1,22 @@
+{
+  "about": "1993 E-mu Morpheus / E6400 Ultra 12-pole Z-plane talking neuro Reese bass (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.78
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.68,
+        "detune": 14
+      }
+    ],
+    "amp": "6ms 0 0.94 260ms"
+  },
+  "fx": [
+    "zplane kind=neuro morph=0.45 freq=0.50 q=0.72 drive=0.45 spread=0.52 mix=0.92"
+  ]
+}

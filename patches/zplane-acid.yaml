@@ -1,0 +1,22 @@
+{
+  "about": "E-mu Morpheus dual-resonant acid bandpass -> mid-scoop growl -> warm lowpass morph synth (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.8
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.42,
+        "detune": -4
+      }
+    ],
+    "amp": "4ms 0 0.92 220ms"
+  },
+  "fx": [
+    "zplane kind=acid morph=0.64 freq=0.54 q=0.78 drive=0.48 spread=0.56 mix=0.90"
+  ]
+}

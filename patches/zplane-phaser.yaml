@@ -1,0 +1,22 @@
+{
+  "about": "E-mu Morpheus 6-stage steep coupled pole-zero comb/tube phaser morph synth (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.38,
+        "detune": 5
+      }
+    ],
+    "amp": "10ms 0 0.88 320ms"
+  },
+  "fx": [
+    "zplane kind=phaser morph=0.50 freq=0.54 q=0.76 drive=0.34 spread=0.78 mix=0.88"
+  ]
+}

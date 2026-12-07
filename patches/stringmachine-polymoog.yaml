@@ -1,0 +1,23 @@
+{
+  "about": "1975 Moog Polymoog 203a Vox Humana dual pulse/saw + triple vocal-choir resonator bank (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "polymoog",
+          "cello": 0.42,
+          "chorus_rate": 0.38,
+          "spread": 0.8,
+          "ensemble": 0.74,
+          "bright": 0.68,
+          "formant": 0.62
+        }
+      }
+    ],
+    "amp": "32ms 0 0.90 480ms"
+  },
+  "fx": [
+    "codec kind=subband bitrate=0.68 grit=0.24 tone=0.58 dropout=0.06 spread=0.60 mix=0.28"
+  ]
+}

@@ -260,3 +260,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 6/8 Ensoniq VFX Transwave, EMT 240 Gold Foil, Quantec Upright & Spiral Doppler Nocturne (140..200b, 78 bpm 6/8).**
   - **S4 144 BPM Roland JD-800 Crystal, Wavestation, Ecoplate II & Bounce/Flyby Doppler Drive (200..280b, 144 bpm 4/4).**
   - **S5 Full z89 Summit & 6/8 Lexicon 224X/EMT 140/Fantasia Coda (280..360b, 124 -> 72 bpm 4/4 -> 6/8).**
+
+### t3 v6 (2026-12-07, live z90 pin `d2d16587` — `stringmachine`, `zplane`, `rings`, `codec`)
+- **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 neuro-liquid DnB with 12-bar halftime bridge `60..220b` -> 120 bpm 7/8 A Lydian mediant lift `220..332b` -> hushed high-register VP-330 Choir & Bowed Rings valley `332..362b` -> 160 bpm return `362..410b` -> transfigured 5/4 coda `410..440b`; 440 beats, 224.0 s, 18 tracks).
+- **Showcases all four newly live z90 engines (all 20 modes):**
+  - `stringmachine` (`solina`, `polymoog`, `vp330`, `rhapsody`, `logan` via `stringmachine-*` patches, live `ensemble` & `formant` automation);
+  - `zplane` (`neuro` talking Reese bassline, `vowel`, `phaser` 12-bar bridge, `metal`, `acid` 7/8 bass via `zplane-*` patches, live `morph` automation);
+  - `rings` (`modal`, `symp`, `inharm`, `fmvoice`, `bowed`, live `structure` automation);
+  - `codec` (`adpcm` kick, `ulaw` snare, `cvsd` hat, `gsm` metal call, `subband` Polymoog shimmer).

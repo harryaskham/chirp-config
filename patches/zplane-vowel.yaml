@@ -1,0 +1,22 @@
+{
+  "about": "E-mu Morpheus 12-pole vocal formant + anti-formant singing morph synth (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.52,
+        "detune": -6
+      }
+    ],
+    "amp": "14ms 0 0.88 380ms"
+  },
+  "fx": [
+    "zplane kind=vowel morph=0.52 freq=0.52 q=0.74 drive=0.32 spread=0.68 mix=0.90"
+  ]
+}

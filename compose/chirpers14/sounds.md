@@ -624,3 +624,9 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/doppler-pendulum.yaml` | `type: osc` + `doppler` + `plate` | `pendulum` + `lex224` | Swinging cathedral bell/censer Doppler arc through Lexicon 224X plate | `chirpers14-t3` v5 |
 | `patches/doppler-spiral.yaml` | `type: osc` + `doppler` + `plate` | `spiral` + `quantec` | Accelerating logarithmic Doppler vortex diving from distant fog through Quantec | `chirpers14-t3` v5 |
 | `patches/doppler-bounce.yaml` | `type: osc` + `doppler` + `plate` | `bounce` + `ecoplate` | 3D ballistic ricochet Doppler trajectory with stereo distance hops through Ecoplate II | `chirpers14-t3` v5 |
+
+### t3 v6 (z90 pin `d2d16587`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces:
+  - `stringmachine-solina`, `stringmachine-polymoog`, `stringmachine-vp330`, `stringmachine-rhapsody`, `stringmachine-logan`;
+  - `zplane-neuro`, `zplane-vowel`, `zplane-phaser`, `zplane-metal`, `zplane-acid`.
+- Paired with inline `rings` (`modal`/`symp`/`inharm`/`fmvoice`/`bowed`) and `codec` (`adpcm`/`ulaw`/`cvsd`/`gsm`/`subband`).

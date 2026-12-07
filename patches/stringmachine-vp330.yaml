@@ -1,0 +1,20 @@
+{
+  "about": "1979 Roland VP-330 Vocoder Plus velvet human choir & strings ensemble (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "vp330",
+          "cello": 0.38,
+          "chorus_rate": 0.36,
+          "spread": 0.86,
+          "ensemble": 0.8,
+          "bright": 0.66,
+          "formant": 0.58
+        }
+      }
+    ],
+    "amp": "48ms 0 0.88 560ms"
+  }
+}

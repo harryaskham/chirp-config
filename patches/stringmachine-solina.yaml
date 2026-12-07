@@ -1,0 +1,20 @@
+{
+  "about": "1974 ARP / Eminent Solina String Ensemble phase-locked 16'+8'+4' TOG + 3-phase BBD swirl (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "solina",
+          "cello": 0.48,
+          "chorus_rate": 0.44,
+          "spread": 0.84,
+          "ensemble": 0.82,
+          "bright": 0.72,
+          "formant": 0.54
+        }
+      }
+    ],
+    "amp": "42ms 0 0.88 520ms"
+  }
+}

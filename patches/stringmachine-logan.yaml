@@ -1,0 +1,20 @@
+{
+  "about": "1976 Logan String Melody II warm melancholic German cello/viola/violin chest ensemble (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "logan",
+          "cello": 0.58,
+          "chorus_rate": 0.34,
+          "spread": 0.76,
+          "ensemble": 0.72,
+          "bright": 0.56,
+          "formant": 0.46
+        }
+      }
+    ],
+    "amp": "38ms 0 0.90 520ms"
+  }
+}

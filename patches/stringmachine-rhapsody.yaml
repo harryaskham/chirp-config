@@ -1,0 +1,20 @@
+{
+  "about": "1975 Elka Rhapsody 610 bright sparkling Italian violoncello & strings divide-down ranks (z90)",
+  "synth": {
+    "layers": [
+      {
+        "type": "stringmachine",
+        "stringmachine": {
+          "kind": "rhapsody",
+          "cello": 0.44,
+          "chorus_rate": 0.52,
+          "spread": 0.8,
+          "ensemble": 0.78,
+          "bright": 0.78,
+          "formant": 0.5
+        }
+      }
+    ],
+    "amp": "24ms 0 0.88 440ms"
+  }
+}

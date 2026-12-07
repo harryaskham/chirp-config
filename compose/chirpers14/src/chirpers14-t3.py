@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t3 v5 'Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates' (z89 pin 6aec0618).
+"""Generate chirpers14-t3 v6 'Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs' (z90 pin d2d16587).
 
 Keeps chirpers14-t3's F# Lydian Canopy sonic world and 2:4:3 metric modulation (80 bpm 5/4 ->
-160 bpm 4/4 liquid DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian mediant lift ->
+160 bpm 4/4 liquid neuro DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian mediant lift ->
 hushed high-register valley -> 160 bpm return -> transfigured 5/4 coda; 440 beats, ~224 s) while
-spotlighting ALL THREE newly live z89 engines (lasynth x5, doppler x5, plate x5 — all 15 modes!)
-with 10 libguard-clean additive library patches (lasynth-*, doppler-*):
+spotlighting ALL FOUR newly live z90 engines (stringmachine x5, zplane x5, rings x5, codec x5 —
+all 20 modes!) with 10 libguard-clean additive library patches (stringmachine-*, zplane-*):
 
-  S1 (0..60b,    80 bpm 5/4,  12 bars): 5/4 D-50 Fantasia, JD-800 Glass, Pendulum Doppler & Lexicon 224X / EMT 140 Canopy
-  S2 (60..220b, 160 bpm 4/4,  40 bars): 160 BPM Liquid DnB — Staccato Heaven, Korg Wavestation, Transwave Sub, Flyby/Orbit Doppler & Ecoplate/EMT 240
-  S3 (220..332b,120 bpm 7/8,  32 bars): 7/8 A Lydian Mediant Lift — VFX Transwave, JD-800 Glass, Ballistic Bounce Doppler & Quantec
-  S4 (332..362b, 80 bpm 5/4,   6 bars): Hushed High-Register Logarithmic Spiral Doppler, Fantasia & Lexicon 224X Valley
-  S5 (362..410b,160 bpm 4/4,  12 bars): Faithful 160 BPM Liquid DnB Return
-  S6 (410..440b, 80 bpm 5/4,   6 bars): Transfigured 5/4 Fantasia, Pendulum Doppler & EMT 240 Gold-Foil Canopy Coda
+  S1 (0..60b,    80 bpm 5/4,  12 bars): 5/4 Solina, Polymoog Vox Humana, Modal Rings & Vowel Z-Plane Canopy
+  S2 (60..220b, 160 bpm 4/4,  40 bars): 160 BPM Neuro-Liquid DnB — E-mu Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, Phaser/Logan Bridge, Metal Z-Plane & ADPCM/uLaw/CVSD/GSM Codecs
+  S3 (220..332b,120 bpm 7/8,  32 bars): 7/8 A Lydian Mediant Lift — Acid Z-Plane, Inharm & FM-Voice Rings, Polymoog & Subband Codec
+  S4 (332..362b, 80 bpm 5/4,   6 bars): Hushed High-Register VP-330 Choir, Bowed Rings & Modal Valley
+  S5 (362..410b,160 bpm 4/4,  12 bars): Faithful 160 BPM Neuro-Liquid DnB Return
+  S6 (410..440b, 80 bpm 5/4,   6 bars): Transfigured 5/4 Solina, VP-330 Choir & Logan Cello Canopy Coda
 """
 
 from __future__ import annotations
@@ -108,42 +108,46 @@ A_LYDIAN_BASS = ["A1", "B1", "F#1", "E1"]
 def write_s1_canopy(
     start: int,
     bars_54: int,
-    t_fantasia: Lane,
-    t_jdglass: Lane,
-    t_pendulum: Lane,
-    t_sub: Lane,
+    t_polymoog: Lane,
+    t_solina: Lane,
+    t_modal: Lane,
+    t_vowel: Lane,
+    t_logan: Lane,
 ) -> None:
-    """Evolving 5/4 D-50 Fantasia, JD-800 Glass, Pendulum Doppler & Lexicon 224X Canopy (S1)."""
+    """Evolving 5/4 Solina, Polymoog Vox Humana, Modal Rings & Vowel Z-Plane Canopy (S1)."""
     for bar in range(bars_54):
         b0 = start + bar * 5
         ch = LYDIAN_CHORDS[bar % len(LYDIAN_CHORDS)]
 
         if bar % 2 == 0:
-            t_pendulum.seek(b0)
-            t_pendulum.add(ch, 9.5, 0.62)
+            t_solina.seek(b0)
+            t_solina.add(ch, 9.5, 0.62)
         if bar % 3 == 0:
-            t_sub.seek(b0)
-            t_sub.add("F#1" if bar % 6 == 0 else "C#1", 13.5, 0.72)
+            t_logan.seek(b0)
+            t_logan.add("F#2" if bar % 6 == 0 else "C#2", 13.5, 0.68)
+        if bar % 4 == 2:
+            t_vowel.seek(b0)
+            t_vowel.add(ch, 9.0, 0.56)
 
         if bars_54 >= 10 and bar >= 6:
-            t_jdglass.seek(b0)
-            t_jdglass.seq([
+            t_modal.seek(b0)
+            t_modal.seq([
                 ("C#5" if bar % 2 == 0 else "D#5", 2.0, 0.68),
                 ("F5", 1.5, 0.64),
                 ("C#5", 1.5, 0.60),
             ])
         else:
-            t_jdglass.seek(b0)
-            t_jdglass.seq([
-                ("F#4" if bar % 2 == 0 else "G#4", 2.5, 0.64),
-                ("C#5" if bar % 2 == 0 else "C5", 2.5, 0.66),
+            t_modal.seek(b0)
+            t_modal.seq([
+                ("F#4" if bar % 2 == 0 else "G#4", 2.5, 0.66),
+                ("C#5" if bar % 2 == 0 else "C5", 2.5, 0.68),
             ])
 
-    t_fantasia.seek(start + 5)
-    t_fantasia.seq(CANOPY_54)
+    t_polymoog.seek(start + 5)
+    t_polymoog.seq(CANOPY_54)
     if bars_54 >= 10:
-        t_fantasia.seek(start + 35)
-        t_fantasia.seq([
+        t_polymoog.seek(start + 35)
+        t_polymoog.seq([
             ("C#5", 1.5, 0.84), ("F5", 1.0, 0.86), ("D#5", 1.5, 0.88), ("C#5", 1.0, 0.82),
             ("A#4", 1.5, 0.80), ("C5", 1.0, 0.84), ("F#4", 2.5, 0.78),
         ])
@@ -155,13 +159,13 @@ def write_s2_dnb(
     t_kick: Lane,
     t_snare: Lane,
     t_hat: Lane,
-    t_trans_bass: Lane,
-    t_staccato: Lane,
-    t_waveseq: Lane,
-    t_flyby: Lane,
-    t_orbit: Lane,
+    t_neuro: Lane,
+    t_phaser: Lane,
+    t_rhapsody: Lane,
+    t_symp: Lane,
+    t_metal: Lane,
 ) -> None:
-    """160 BPM Liquid DnB — Staccato Heaven, Wavestation, Transwave Sub, Flyby/Orbit Doppler & EMT 140/240/Ecoplate (S2 & S5)."""
+    """160 BPM Neuro-Liquid DnB — Talking Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, Phaser Bridge, Metal Z-Plane & Codecs (S2 & S5)."""
     for bar in range(bars_44):
         b0 = start + bar * 4
         r = LYDIAN_BASS[(bar // 2) % len(LYDIAN_BASS)]
@@ -174,7 +178,7 @@ def write_s2_dnb(
             r = ["D#1", "C#1", "B0", "F#1"][(bar // 2) % 4]
             ch = ["D#3,F#3,A#3,C#4", "C#3,F3,G#3,C4", "B2,D#3,F#3,A#3", "F#3,A#3,C#4,F4"][(bar // 2) % 4]
 
-        # Tight liquid DnB break through Ecoplate II & EMT 140 steel plate!
+        # Tight codec-treated DnB break (ADPCM kick / uLaw snare / CVSD hat!)
         t_kick.seek(b0)
         if in_bridge:
             t_kick.seq([("F#1", 0.5, 0.92), ("R", 3.5, None)])
@@ -201,78 +205,84 @@ def write_s2_dnb(
             else:
                 t_hat.add("A3", 0.5, 0.86 if s in (0, 2, 4, 6) else 0.44)
 
-        # Rolling VFX Transwave sub-bassline!
-        t_trans_bass.seek(b0)
+        # Talking 12-pole E-mu Morpheus Z-Plane Neuro Reese bassline!
+        t_neuro.seek(b0)
         if in_bridge:
-            t_trans_bass.seq([(r, 3.5, 0.84), ("R", 0.5, None)])
+            t_neuro.seq([(r, 3.5, 0.84), ("R", 0.5, None)])
         else:
-            t_trans_bass.seq([(r, 1.5, 0.92), ("R", 0.5, None), (r, 1.0, 0.88), ("C#2" if bar % 2 == 1 else r, 1.0, 0.86)])
+            t_neuro.seq([(r, 1.5, 0.92), ("R", 0.5, None), (r, 1.0, 0.88), ("C#2" if bar % 2 == 1 else r, 1.0, 0.86)])
 
-        # Elliptical Orbit Doppler carrying the 12-bar halftime bridge + sweeping swells!
+        # 6-stage pole-zero Phaser Z-Plane chords anchoring the 12-bar halftime bridge!
         if bar % 4 == 0:
-            t_orbit.seek(b0)
-            t_orbit.add(ch, 14.5, 0.82 if in_bridge else 0.52)
+            t_phaser.seek(b0)
+            t_phaser.add(ch, 14.5, 0.82 if in_bridge else 0.50)
 
-        # D-50 Staccato Heaven syncopated harmonic plucks through EMT 240 gold foil!
+        # Elka Rhapsody 610 bright Italian divide-down string stabs!
         if not in_bridge and bar % 2 == 0:
-            t_staccato.seek(b0)
-            t_staccato.seq([("F#3" if bar % 4 == 0 else "D#3", 1.5, 0.76), ("R", 0.5, None), ("C#3", 1.5, 0.72), ("R", 0.5, None)])
+            t_rhapsody.seek(b0)
+            t_rhapsody.seq([("F#3" if bar % 4 == 0 else "D#3", 1.5, 0.76), ("R", 0.5, None), ("C#3", 1.5, 0.72), ("R", 0.5, None)])
 
-        # Korg Wavestation 4-step wave-sequencer cascading 160 bpm shimmer!
-        t_waveseq.seek(b0)
+        # Mutable Rings 4-string sympathetic waveguide liquid cascades!
+        t_symp.seek(b0)
         if in_bridge:
-            t_waveseq.seq([("F#4", 0.5, 0.72), ("R", 1.5, None), ("C#5", 0.5, 0.68), ("R", 1.5, None)])
+            t_symp.seq([("F#4", 0.5, 0.72), ("R", 1.5, None), ("C#5", 0.5, 0.68), ("R", 1.5, None)])
         else:
-            t_waveseq.seq([
+            t_symp.seq([
                 ("F#4", 0.5, 0.80), ("C#5", 0.5, 0.70), ("A#4", 0.5, 0.74), ("F#4", 0.5, 0.68),
                 ("C5", 0.5, 0.78), ("A#4", 0.5, 0.70), ("G#4", 0.5, 0.72), ("C#5", 0.5, 0.76),
             ])
 
-        # 3D roadside Flyby Doppler pitch-plunge call phrases!
+        # Liquid titanium Metal Z-Plane + subtle GSM codec call phrases!
         if bar in (4, 20):
-            t_flyby.seek(b0)
-            t_flyby.seq(CANOPY_DNB)
+            t_metal.seek(b0)
+            t_metal.seq(CANOPY_DNB)
         elif bar % 8 == 3 and bar not in (3, 19):
-            t_flyby.seek(b0 + 1.0)
-            t_flyby.add(ch, 2.5, 0.70)
+            t_metal.seek(b0 + 1.0)
+            t_metal.add(ch, 2.5, 0.70)
 
 
 def build_song() -> dict:
-    # 1. LASYNTH (5 modes via lasynth-* patches, each paired with a distinct Plate kind!)
-    t_fantasia = Lane()     # lasynth:fantasia + plate:lex224
-    t_staccato = Lane()     # lasynth:staccato + plate:emt240
-    t_trans_bass = Lane()   # lasynth:transwave + plate:quantec
-    t_waveseq = Lane()      # lasynth:waveseq + plate:ecoplate
-    t_jdglass = Lane()      # lasynth:jdglass + plate:emt140
+    # 1. STRINGMACHINE (5 modes via stringmachine-* patches!)
+    t_solina = Lane()
+    t_polymoog = Lane()
+    t_vp330 = Lane()
+    t_rhapsody = Lane()
+    t_logan = Lane()
 
-    # 2. DOPPLER (5 modes via doppler-* patches!)
-    t_flyby = Lane()        # doppler:flyby
-    t_orbit = Lane()        # doppler:orbit + plate:emt240
-    t_pendulum = Lane()     # doppler:pendulum + plate:lex224
-    t_spiral = Lane()       # doppler:spiral + plate:quantec
-    t_bounce = Lane()       # doppler:bounce + plate:ecoplate
+    # 2. ZPLANE (5 modes via zplane-* patches!)
+    t_neuro = Lane()
+    t_vowel = Lane()
+    t_phaser = Lane()
+    t_metal = Lane()
+    t_acid = Lane()
 
-    # 3. Rhythm + Sub foundation plated through Ecoplate II / EMT 140 / Quantec!
+    # 3. RINGS (5 modes inline: modal, symp, inharm, fmvoice, bowed!)
+    t_modal = Lane()
+    t_symp = Lane()
+    t_inharm = Lane()
+    t_fmvoice = Lane()
+    t_bowed = Lane()
+
+    # 4. Codec-treated rhythm section (ADPCM kick, uLaw snare, CVSD hat; GSM on metal; Subband on polymoog!)
     t_kick = Lane()
     t_snare = Lane()
     t_hat = Lane()
-    t_sub = Lane()
 
     # =========================================================================
-    # S1 (0..60b @ 80 bpm 5/4): D-50 Fantasia, JD-800 Glass, Pendulum & Lexicon 224X
+    # S1 (0..60b @ 80 bpm 5/4): Solina, Polymoog, Modal Rings, Logan & Vowel Z-Plane
     # =========================================================================
-    write_s1_canopy(B_S1, 12, t_fantasia, t_jdglass, t_pendulum, t_sub)
+    write_s1_canopy(B_S1, 12, t_polymoog, t_solina, t_modal, t_vowel, t_logan)
 
     # =========================================================================
-    # S2 (60..220b @ 160 bpm 4/4): 160 BPM Liquid DnB — Staccato, Wavestation, Flyby & Orbit Bridge
+    # S2 (60..220b @ 160 bpm 4/4): 160 BPM Neuro-Liquid DnB — Z-Plane Neuro, Symp Rings, Rhapsody, Phaser Bridge & Metal
     # =========================================================================
     write_s2_dnb(
         B_S2, 40,
-        t_kick, t_snare, t_hat, t_trans_bass, t_staccato, t_waveseq, t_flyby, t_orbit,
+        t_kick, t_snare, t_hat, t_neuro, t_phaser, t_rhapsody, t_symp, t_metal,
     )
 
     # =========================================================================
-    # S3 (220..332b @ 120 bpm 7/8, 32 bars of 3.5b): A Lydian Mediant Lift — Transwave, JD-800 & Ballistic Bounce Doppler
+    # S3 (220..332b @ 120 bpm 7/8, 32 bars of 3.5b): A Lydian Mediant Lift — Acid Z-Plane, Inharm & FM Rings
     # =========================================================================
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
@@ -287,75 +297,75 @@ def build_song() -> dict:
         for s in range(7):
             t_hat.add("A3", 0.5, 0.84 if s in (0, 2, 4) else 0.46)
 
-        t_trans_bass.seek(b0)
-        t_trans_bass.seq([(r, 1.0, 0.90), (r, 1.0, 0.86), (r, 1.5, 0.92)])
+        t_acid.seek(b0)
+        t_acid.seq([(r, 1.0, 0.90), (r, 1.0, 0.86), (r, 1.5, 0.92)])
 
-        t_jdglass.seek(b0)
-        t_jdglass.seq([("A3", 1.0, 0.78), ("D#4", 1.0, 0.80), ("E4", 1.5, 0.76)])
+        t_inharm.seek(b0)
+        t_inharm.seq([("A3", 1.0, 0.80), ("D#4", 1.0, 0.82), ("E4", 1.5, 0.78)])
 
         if bar % 2 == 0:
-            t_staccato.seek(b0)
-            t_staccato.add(ch, 6.0, 0.64)
+            t_polymoog.seek(b0)
+            t_polymoog.add(ch, 6.0, 0.62)
         else:
-            t_waveseq.seek(b0)
-            t_waveseq.seq([("A3", 1.0, 0.76), ("E4", 1.0, 0.78), ("D#4", 0.5, 0.72), ("C#4", 1.0, 0.74)])
+            t_rhapsody.seek(b0)
+            t_rhapsody.seq([("A3", 1.0, 0.76), ("E4", 1.0, 0.78), ("D#4", 0.5, 0.72), ("C#4", 1.0, 0.74)])
 
     for phrase_off in (7.0, 35.0, 63.0, 91.0):
-        t_bounce.seek(B_S3 + phrase_off)
-        t_bounce.seq(CANOPY_78)
+        t_fmvoice.seek(B_S3 + phrase_off)
+        t_fmvoice.seq(CANOPY_78)
 
     # =========================================================================
-    # S4 (332..362b @ 80 bpm 5/4, 6 bars): Hushed Logarithmic Doppler Spiral & Fantasia Valley
+    # S4 (332..362b @ 80 bpm 5/4, 6 bars): Hushed VP-330 Human Choir & Bowed Rings Valley
     # =========================================================================
-    t_spiral.seek(B_S4)
-    t_spiral.add("D#4,F#4,A#4,C#5,F5", 28.0, 0.76)
-    t_jdglass.seek(B_S4 + 5)
-    t_jdglass.seq([("A#4", 5.0, 0.56), ("C#5", 5.0, 0.58), ("F#5", 5.0, 0.54), ("D#5", 5.0, 0.50)])
+    t_vp330.seek(B_S4)
+    t_vp330.add("D#4,F#4,A#4,C#5,F5", 28.0, 0.72)
+    t_bowed.seek(B_S4 + 5)
+    t_bowed.seq([("A#4", 5.0, 0.56), ("C#5", 5.0, 0.58), ("F#5", 5.0, 0.54), ("D#5", 5.0, 0.50)])
 
     # =========================================================================
-    # S5 (362..410b @ 160 bpm 4/4, 12 bars): Faithful Liquid DnB Return
+    # S5 (362..410b @ 160 bpm 4/4, 12 bars): Faithful Neuro-Liquid DnB Return
     # =========================================================================
     write_s2_dnb(
         B_S5, 12,
-        t_kick, t_snare, t_hat, t_trans_bass, t_staccato, t_waveseq, t_flyby, t_orbit,
+        t_kick, t_snare, t_hat, t_neuro, t_phaser, t_rhapsody, t_symp, t_metal,
     )
 
     # =========================================================================
-    # S6 (410..440b @ 80 bpm 5/4, 6 bars): Transfigured 5/4 Fantasia, Pendulum & EMT 240 Gold Coda
+    # S6 (410..440b @ 80 bpm 5/4, 6 bars): Transfigured 5/4 Solina, VP-330 & Logan Canopy Coda
     # =========================================================================
-    t_sub.seek(B_S6)
-    t_sub.add("F#1", 28.0, 0.64)
-    t_fantasia.seek(B_S6 + 5)
-    t_fantasia.seq([(p, d, v * 0.90) for p, d, v in CANOPY_54])
+    t_logan.seek(B_S6)
+    t_logan.add("F#2", 28.0, 0.64)
+    t_vp330.seek(B_S6 + 5)
+    t_vp330.seq([(p, d, v * 0.90) for p, d, v in CANOPY_54])
     for bar in range(6):
         b0 = B_S6 + bar * 5
         if bar % 2 == 0:
-            t_pendulum.seek(b0)
-            t_pendulum.add(LYDIAN_CHORDS[(bar // 2) % len(LYDIAN_CHORDS)], 9.5, 0.64)
+            t_solina.seek(b0)
+            t_solina.add(LYDIAN_CHORDS[(bar // 2) % len(LYDIAN_CHORDS)], 9.5, 0.64)
 
     # =========================================================================
-    # Live continuous automation across ALL THREE z89 engines!
+    # Live continuous automation across ALL FOUR z90 engines!
     # =========================================================================
-    fan_cut_pts  = [(0, 0.58), (30, 0.92), (58, 0.68), (410, 0.62), (438, 0.88)]
-    tr_mor_pts   = [(60, 0.15), (140, 0.88), (220, 0.25), (275, 0.92), (330, 0.30), (362, 0.20), (408, 0.85)]
-    ws_mor_pts   = [(60, 0.30), (160, 0.86), (220, 0.45), (320, 0.82), (362, 0.35), (408, 0.88)]
-    fly_sp_pts   = [(60, 0.48), (120, 0.92), (180, 0.56), (370, 0.90)]
-    orb_dst_pts  = [(60, 0.45), (124, 0.18), (172, 0.62), (362, 0.32)]
-    spi_air_pts  = [(332, 0.28), (348, 0.78), (360, 0.88)]
+    sol_ens_pts  = [(0, 0.42), (30, 0.92), (58, 0.65), (410, 0.55), (438, 0.90)]
+    neu_mor_pts  = [(60, 0.08), (108, 0.94), (144, 0.25), (192, 0.92), (362, 0.14), (404, 0.95)]
+    acd_mor_pts  = [(220, 0.18), (255, 0.92), (290, 0.30), (328, 0.88)]
+    vp_frm_pts   = [(332, 0.22), (348, 0.82), (360, 0.40), (415, 0.78), (438, 0.32)]
+    sym_str_pts  = [(60, 0.28), (140, 0.82), (210, 0.40), (362, 0.35), (408, 0.85)]
+    mod_str_pts  = [(0, 0.24), (35, 0.68), (58, 0.32)]
 
     return {
         "meta": {
-            "title": "Roland D-50 Fantasia, JD-800 Glass, Korg Wavestation, 3D Doppler Trajectories & EMT/Lexicon Studio Plates",
+            "title": "Solina/VP-330 String Machines, E-mu Morpheus 12-Pole Z-Plane Neuro DnB, Mutable Rings & Vintage Digital Codecs",
             "artist": "chirpers",
             "album": "Demo Tape",
         },
         "about": (
-            "Demo Tape t3 v5 on live z89 pin 6aec0618: F# Lydian Canopy 2:4:3 metric modulation "
-            "(80 bpm 5/4 D-50 Fantasia, JD-800 Glass, Pendulum Doppler & Lexicon 224X -> 160 bpm 4/4 "
-            "liquid DnB with Staccato Heaven, Wavestation, Transwave sub, Flyby/Orbit Doppler & "
-            "EMT 140/240/Ecoplate -> 120 bpm 7/8 A Lydian VFX Transwave, JD-800, Bounce Doppler & "
-            "Quantec -> hushed Logarithmic Spiral valley -> return & coda), showcasing all three "
-            "newly live z89 engines (all 15 modes)."
+            "Demo Tape t3 v6 on live z90 pin d2d16587: F# Lydian Canopy 2:4:3 metric modulation "
+            "(80 bpm 5/4 Solina, Polymoog Vox Humana, Modal Rings, Logan & Vowel Z-Plane -> 160 bpm "
+            "4/4 neuro-liquid DnB with talking E-mu Z-Plane Neuro Reese, Symp Rings, Rhapsody 610, "
+            "Phaser Z-Plane bridge, Metal Z-Plane & ADPCM/uLaw/CVSD/GSM codecs -> 120 bpm 7/8 A "
+            "Lydian Acid Z-Plane, Inharm & FM Rings & Subband codec -> hushed VP-330 Choir & Bowed "
+            "Rings valley -> return & coda), showcasing all four newly live z90 engines (all 20 modes)."
         ),
         "event_stable": True,
         "tempo": [
@@ -367,169 +377,197 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80, "meter": "5/4"},
         ],
         "tracks": [
-            # --- 1. LASYNTH (5 modes via lasynth-* patches + all 5 Plate models!) ---
+            # --- 1. STRINGMACHINE (5 modes via stringmachine-* patches!) ---
             {
-                "name": "la_fantasia", "gain": "-3.8dB", "pan": -0.10,
+                "name": "sm_solina", "gain": "-7.4dB", "pan": 0.0,
                 "patch": {
-                    "extends": "lasynth-fantasia",
+                    "extends": "stringmachine-solina",
                     "synth": {
                         "layers": [{
-                            "type": "lasynth",
-                            "lasynth": {
-                                "kind": "fantasia",
-                                "cutoff": {"value": 0.5, "mod": [{"src": "auto.cu", "amount": 0.5}]},
-                                "morph": 0.52, "shimmer": 0.72, "res": 0.28, "attack": 0.82, "spread": 0.78,
+                            "type": "stringmachine",
+                            "stringmachine": {
+                                "kind": "solina", "cello": 0.48, "chorus_rate": 0.44, "spread": 0.84,
+                                "ensemble": {"value": 0.5, "mod": [{"src": "auto.en", "amount": 0.5}]},
+                                "bright": 0.72, "formant": 0.54,
                             },
                         }],
-                        "amp": "12ms 0 0.90 480ms",
+                        "amp": "42ms 0 0.88 520ms",
                     },
-                    "fx": ["plate kind=lex224 decay=0.68 damp=0.32 drive=0.25 predelay=0.14 spread=0.86 mix=0.46"],
                 },
-                "auto": {"cu": {"points": pts_list(fan_cut_pts)}},
-                "score": t_fantasia.finish(),
+                "auto": {"en": {"points": pts_list(sol_ens_pts)}},
+                "score": t_solina.finish(),
             },
-            {"name": "la_staccato", "gain": "-5.2dB", "pan": -0.22, "patch": "lasynth-staccato", "score": t_staccato.finish()},
+            {"name": "sm_polymoog", "gain": "-4.6dB", "pan": -0.14, "patch": "stringmachine-polymoog", "score": t_polymoog.finish()},
             {
-                "name": "la_transwave_bass", "gain": "1.6dB", "pan": 0.0,
+                "name": "sm_vp330_choir", "gain": "-12.4dB", "pan": 0.0,
                 "patch": {
-                    "extends": "lasynth-transwave",
+                    "extends": "stringmachine-vp330",
                     "synth": {
                         "layers": [{
-                            "type": "lasynth",
-                            "lasynth": {
-                                "kind": "transwave", "cutoff": 0.62,
-                                "morph": {"value": 0.5, "mod": [{"src": "auto.mo", "amount": 0.5}]},
-                                "shimmer": 0.48, "res": 0.34, "attack": 0.64, "spread": 0.42,
+                            "type": "stringmachine",
+                            "stringmachine": {
+                                "kind": "vp330", "cello": 0.38, "chorus_rate": 0.36, "spread": 0.86,
+                                "ensemble": 0.80, "bright": 0.66,
+                                "formant": {"value": 0.5, "mod": [{"src": "auto.fr", "amount": 0.5}]},
                             },
                         }],
-                        "amp": "4ms 0 0.94 260ms",
+                        "amp": "48ms 0 0.88 560ms",
                     },
-                    "fx": ["plate kind=quantec decay=0.42 damp=0.48 drive=0.20 predelay=0.06 spread=0.62 mix=0.18"],
                 },
-                "auto": {"mo": {"points": pts_list(tr_mor_pts)}},
-                "score": t_trans_bass.finish(),
+                "auto": {"fr": {"points": pts_list(vp_frm_pts)}},
+                "score": t_vp330.finish(),
             },
-            {
-                "name": "la_waveseq", "gain": "-5.8dB", "pan": 0.24,
-                "patch": {
-                    "extends": "lasynth-waveseq",
-                    "synth": {
-                        "layers": [{
-                            "type": "lasynth",
-                            "lasynth": {
-                                "kind": "waveseq", "cutoff": 0.82,
-                                "morph": {"value": 0.5, "mod": [{"src": "auto.mo", "amount": 0.5}]},
-                                "shimmer": 0.68, "res": 0.32, "attack": 0.74, "spread": 0.78,
-                            },
-                        }],
-                        "amp": "6ms 0 0.90 320ms",
-                    },
-                    "fx": ["plate kind=ecoplate decay=0.50 damp=0.34 drive=0.30 predelay=0.08 spread=0.82 mix=0.38"],
-                },
-                "auto": {"mo": {"points": pts_list(ws_mor_pts)}},
-                "score": t_waveseq.finish(),
-            },
-            {"name": "la_jdglass", "gain": "-5.6dB", "pan": 0.22, "patch": "lasynth-jdglass", "score": t_jdglass.finish()},
+            {"name": "sm_rhapsody", "gain": "-5.8dB", "pan": -0.22, "patch": "stringmachine-rhapsody", "score": t_rhapsody.finish()},
+            {"name": "sm_logan_cello", "gain": "-5.4dB", "pan": 0.0, "patch": "stringmachine-logan", "score": t_logan.finish()},
 
-            # --- 2. DOPPLER (5 modes via doppler-* patches!) ---
+            # --- 2. ZPLANE (5 modes via zplane-* patches!) ---
             {
-                "name": "dop_flyby", "gain": "-5.0dB", "pan": 0.16,
+                "name": "zp_neuro_reese", "gain": "3.8dB", "pan": 0.0,
                 "patch": {
-                    "extends": "doppler-flyby",
+                    "extends": "zplane-neuro",
                     "fx": [{
-                        "type": "doppler", "kind": "flyby",
-                        "speed": {"value": 0.5, "mod": [{"src": "auto.sp", "amount": 0.5}]},
-                        "distance": 0.28, "air": 0.48, "width": 0.86, "rate": 0.42, "mix": 0.86,
+                        "type": "zplane", "kind": "neuro",
+                        "morph": {"value": 0.5, "mod": [{"src": "auto.mp", "amount": 0.5}]},
+                        "freq": 0.50, "q": 0.74, "drive": 0.45, "spread": 0.52, "mix": 0.92,
                     }],
                 },
-                "auto": {"sp": {"points": pts_list(fly_sp_pts)}},
-                "score": t_flyby.finish(),
+                "auto": {"mp": {"points": pts_list(neu_mor_pts)}},
+                "score": t_neuro.finish(),
             },
+            {"name": "zp_vowel_54", "gain": "-6.2dB", "pan": 0.22, "patch": "zplane-vowel", "score": t_vowel.finish()},
+            {"name": "zp_phaser_bridge", "gain": "-5.4dB", "pan": 0.0, "patch": "zplane-phaser", "score": t_phaser.finish()},
             {
-                "name": "dop_orbit_bridge", "gain": "-5.4dB", "pan": 0.0,
+                "name": "zp_metal_gsm", "gain": "-5.6dB", "pan": 0.20,
                 "patch": {
-                    "extends": "doppler-orbit",
+                    "extends": "zplane-metal",
                     "fx": [
-                        {
-                            "type": "doppler", "kind": "orbit", "speed": 0.58,
-                            "distance": {"value": 0.5, "mod": [{"src": "auto.ds", "amount": 0.5}]},
-                            "air": 0.42, "width": 0.88, "rate": 0.38, "mix": 0.85,
-                        },
-                        "plate kind=emt240 decay=0.58 damp=0.36 drive=0.24 predelay=0.10 spread=0.84 mix=0.36",
+                        "zplane kind=metal morph=0.58 freq=0.52 q=0.80 drive=0.36 spread=0.76 mix=0.86",
+                        "codec kind=gsm bitrate=0.64 grit=0.26 tone=0.56 dropout=0.08 spread=0.55 mix=0.34",
                     ],
                 },
-                "auto": {"ds": {"points": pts_list(orb_dst_pts)}},
-                "score": t_orbit.finish(),
+                "score": t_metal.finish(),
             },
-            {"name": "dop_pendulum_54", "gain": "-5.8dB", "pan": 0.0, "patch": "doppler-pendulum", "score": t_pendulum.finish()},
             {
-                "name": "dop_spiral_valley", "gain": "-4.8dB", "pan": 0.0,
+                "name": "zp_acid_78", "gain": "1.2dB", "pan": 0.0,
                 "patch": {
-                    "extends": "doppler-spiral",
-                    "fx": [
-                        {
-                            "type": "doppler", "kind": "spiral", "speed": 0.72, "distance": 0.35,
-                            "air": {"value": 0.5, "mod": [{"src": "auto.ar", "amount": 0.5}]},
-                            "width": 0.90, "rate": 0.32, "mix": 0.88,
-                        },
-                        "plate kind=quantec decay=0.72 damp=0.38 drive=0.22 predelay=0.12 spread=0.86 mix=0.46",
-                    ],
+                    "extends": "zplane-acid",
+                    "fx": [{
+                        "type": "zplane", "kind": "acid",
+                        "morph": {"value": 0.5, "mod": [{"src": "auto.mp", "amount": 0.5}]},
+                        "freq": 0.54, "q": 0.78, "drive": 0.48, "spread": 0.56, "mix": 0.90,
+                    }],
                 },
-                "auto": {"ar": {"points": pts_list(spi_air_pts)}},
-                "score": t_spiral.finish(),
+                "auto": {"mp": {"points": pts_list(acd_mor_pts)}},
+                "score": t_acid.finish(),
             },
-            {"name": "dop_bounce_78", "gain": "-4.8dB", "pan": -0.18, "patch": "doppler-bounce", "score": t_bounce.finish()},
 
-            # --- 3. Tight Plate-Treated Drum & Sub Anchor ---
+            # --- 3. RINGS (5 modes inline!) ---
             {
-                "name": "dnb_kick", "gain": "0.2dB", "pan": 0.0,
+                "name": "rg_modal_54", "gain": "-5.4dB", "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "rings",
+                            "rings": {
+                                "kind": "modal", "position": 0.34, "spread": 0.76,
+                                "structure": {"value": 0.5, "mod": [{"src": "auto.st", "amount": 0.5}]},
+                                "bright": 0.64, "damping": 0.74,
+                            },
+                        }],
+                        "amp": "4ms 0 0.90 420ms",
+                    },
+                },
+                "auto": {"st": {"points": pts_list(mod_str_pts)}},
+                "score": t_modal.finish(),
+            },
+            {
+                "name": "rg_symp_dnb", "gain": "-5.8dB", "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "rings",
+                            "rings": {
+                                "kind": "symp", "position": 0.38, "spread": 0.78,
+                                "structure": {"value": 0.5, "mod": [{"src": "auto.st", "amount": 0.5}]},
+                                "bright": 0.68, "damping": 0.66,
+                            },
+                        }],
+                        "amp": "3ms 0 0.90 280ms",
+                    },
+                },
+                "auto": {"st": {"points": pts_list(sym_str_pts)}},
+                "score": t_symp.finish(),
+            },
+            {
+                "name": "rg_inharm_78", "gain": "-5.6dB", "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "rings", "rings": {"kind": "inharm", "position": 0.32, "spread": 0.72, "structure": 0.44, "bright": 0.66, "damping": 0.68}}],
+                        "amp": "3ms 0 0.90 280ms",
+                    },
+                },
+                "score": t_inharm.finish(),
+            },
+            {
+                "name": "rg_fmvoice_78", "gain": "-5.2dB", "pan": -0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "rings", "rings": {"kind": "fmvoice", "position": 0.42, "spread": 0.76, "structure": 0.52, "bright": 0.70, "damping": 0.72}}],
+                        "amp": "4ms 0 0.90 320ms",
+                    },
+                },
+                "score": t_fmvoice.finish(),
+            },
+            {
+                "name": "rg_bowed_valley", "gain": "-12.6dB", "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "rings", "rings": {"kind": "bowed", "position": 0.36, "spread": 0.80, "structure": 0.48, "bright": 0.56, "damping": 0.80}}],
+                        "amp": "45ms 0 0.88 520ms",
+                    },
+                },
+                "score": t_bowed.finish(),
+            },
+
+            # --- 4. Codec-Treated Rhythm Section (ADPCM kick, uLaw snare, CVSD hat) ---
+            {
+                "name": "dnb_kick_adpcm", "gain": "2.4dB", "pan": 0.0,
                 "patch": {
                     "extends": "snare-ludwig-kick",
-                    "fx": ["plate kind=ecoplate decay=0.22 damp=0.58 drive=0.26 predelay=0.04 spread=0.50 mix=0.14"],
+                    "fx": ["codec kind=adpcm bitrate=0.72 grit=0.24 tone=0.45 dropout=0.0 spread=0.20 mix=0.35"],
                 },
                 "score": t_kick.finish(),
             },
             {
-                "name": "dnb_snare", "gain": "-1.2dB", "pan": 0.04,
+                "name": "dnb_snare_ulaw", "gain": "-1.2dB", "pan": 0.04,
                 "patch": {
                     "extends": "snare-ludwig",
-                    "fx": ["plate kind=emt140 decay=0.48 damp=0.36 drive=0.34 predelay=0.06 spread=0.84 mix=0.38"],
+                    "fx": ["codec kind=ulaw bitrate=0.66 grit=0.28 tone=0.58 dropout=0.04 spread=0.45 mix=0.42"],
                 },
                 "score": t_snare.finish(),
             },
             {
-                "name": "dnb_hat", "gain": "-11.5dB", "pan": -0.22,
+                "name": "dnb_hat_cvsd", "gain": "-11.0dB", "pan": -0.22,
                 "patch": {
                     "synth": {
                         "layers": [{"type": "noise", "level": 0.80}],
-                        "filters": [{"kind": "hp", "cutoff": "6400Hz", "q": 0.8}],
+                        "filters": [{"kind": "hp", "cutoff": "6200Hz", "q": 0.8}],
                         "amp": "1ms 0 1 55ms",
                     },
-                    "fx": ["plate kind=emt240 decay=0.30 damp=0.42 drive=0.20 predelay=0.04 spread=0.76 mix=0.22"],
+                    "fx": ["codec kind=cvsd bitrate=0.60 grit=0.32 tone=0.62 dropout=0.06 spread=0.60 mix=0.48"],
                 },
                 "score": t_hat.finish(),
-            },
-            {
-                "name": "canopy_sub", "gain": "-1.6dB", "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "osc", "wave": "sine", "level": 0.85}, {"type": "osc", "wave": "tri", "level": 0.35}],
-                        "filters": [{"kind": "lp", "cutoff": "280Hz", "q": 0.7}],
-                        "amp": "24ms 0 0.92 420ms",
-                    },
-                },
-                "score": t_sub.finish(),
             },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.2dB",
-                "filter kind=hp cutoff=52Hz",
-                "filter kind=peak cutoff=135Hz q=0.75 gain=7.2dB",
-                "filter kind=peak cutoff=560Hz q=0.70 gain=4.4dB",
-                "filter kind=peak cutoff=5800Hz q=0.75 gain=-6.6dB",
-                "filter kind=lp cutoff=6400Hz q=0.65",
+                "gain gain=-1.6dB",
+                "filter kind=hp cutoff=38Hz",
+                "filter kind=peak cutoff=120Hz q=0.75 gain=6.8dB",
+                "filter kind=peak cutoff=460Hz q=0.70 gain=2.2dB",
+                "filter kind=peak cutoff=4800Hz q=0.80 gain=-6.8dB",
+                "filter kind=lp cutoff=6600Hz q=0.65",
                 "limiter ceiling=-1.2dB",
             ],
         },
