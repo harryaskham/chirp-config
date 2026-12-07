@@ -1,0 +1,31 @@
+{
+  "about": "1969 API 2520 discrete op-amp & 550A proportional-Q punch on clavinet funk stabs",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.22,
+          "hardness": 0.74,
+          "pickup": 0.68,
+          "damper": 0.8,
+          "mech": 0.28,
+          "decay": 0.8
+        }
+      }
+    ],
+    "amp": "3ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "api",
+      "drive": 0.58,
+      "low": 0.62,
+      "high": 0.68,
+      "crosstalk": 0.26,
+      "mix": 1.0
+    }
+  ]
+}

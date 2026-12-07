@@ -1,0 +1,31 @@
+{
+  "about": "1951 Pultec EQP-1A low-end trick (60 Hz boost / 190 Hz mud dip + tube silk) on upright bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "upright",
+        "upright": {
+          "kind": "upright",
+          "body": 0.72,
+          "bright": 0.48,
+          "sustain": 0.68,
+          "spread": 0.4,
+          "slap": 0.22,
+          "bend": 0.0
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "pultec",
+      "drive": 0.48,
+      "low": 0.78,
+      "high": 0.62,
+      "crosstalk": 0.22,
+      "mix": 1.0
+    }
+  ]
+}

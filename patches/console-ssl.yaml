@@ -1,0 +1,30 @@
+{
+  "about": "1980 SSL 4000E punchy 62 Hz HPF, presence snap & VCA bus bite on electronic drums",
+  "synth": {
+    "layers": [
+      {
+        "type": "edrum",
+        "edrum": {
+          "kind": "syndrum",
+          "decay": "0.38s",
+          "spread": 0.56,
+          "sweep": 0.66,
+          "snap": 0.78,
+          "tone": 0.7
+        }
+      }
+    ],
+    "amp": "2ms 0 1 130ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "ssl",
+      "drive": 0.6,
+      "low": 0.58,
+      "high": 0.7,
+      "crosstalk": 0.28,
+      "mix": 1.0
+    }
+  ]
+}

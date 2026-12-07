@@ -1,0 +1,42 @@
+{
+  "about": "1972 ARP Odyssey / 2600 dual-VCO hard-oscillator sync screaming lead",
+  "synth": {
+    "lfo": {
+      "sy": {
+        "wave": "tri",
+        "rate": 0.52
+      }
+    },
+    "layers": [
+      {
+        "type": "monosynth",
+        "monosynth": {
+          "kind": "odyssey",
+          "glide": 0.24,
+          "spread": 0.68,
+          "cutoff": 0.8,
+          "res": 0.36,
+          "sync": {
+            "value": 0.62,
+            "mod": [
+              {
+                "src": "lfo.sy",
+                "amount": 0.34
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "amp": "5ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "reflect",
+      "kind": "tiled",
+      "size": 0.44,
+      "damp": 0.36,
+      "mix": 0.24
+    }
+  ]
+}

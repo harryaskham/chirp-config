@@ -1,0 +1,32 @@
+{
+  "about": "1970 Neve 1073 Class-A Marinair iron-transformer warmth & Baxandall air on analog keys",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.32,
+          "sub": 0.3,
+          "drive": 0.22,
+          "spread": 0.72,
+          "cutoff": 0.64,
+          "res": 0.28,
+          "mod_amt": 0.18
+        }
+      }
+    ],
+    "amp": "14ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "neve",
+      "drive": 0.62,
+      "low": 0.62,
+      "high": 0.64,
+      "crosstalk": 0.3,
+      "mix": 1.0
+    }
+  ]
+}

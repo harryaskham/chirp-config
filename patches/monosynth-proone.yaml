@@ -1,0 +1,34 @@
+{
+  "about": "1981 Sequential Circuits Pro-One CEM3340 VCO with audio-rate filter-cutoff FM snarl",
+  "synth": {
+    "layers": [
+      {
+        "type": "monosynth",
+        "monosynth": {
+          "kind": "proone",
+          "glide": 0.2,
+          "spread": 0.66,
+          "cutoff": 0.68,
+          "res": 0.44,
+          "sync": 0.74
+        }
+      }
+    ],
+    "amp": "4ms 0 1 130ms"
+  },
+  "fx": [
+    {
+      "type": "gain",
+      "gain": "+3.5dB"
+    },
+    {
+      "type": "console",
+      "kind": "api",
+      "drive": 0.45,
+      "low": 0.52,
+      "high": 0.62,
+      "crosstalk": 0.24,
+      "mix": 1.0
+    }
+  ]
+}

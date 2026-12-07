@@ -1,0 +1,44 @@
+{
+  "about": "1970 Minimoog Model D 3-VCO stack + headphone-feedback overload + 24 dB ladder lead/bass",
+  "synth": {
+    "lfo": {
+      "ct": {
+        "wave": "tri",
+        "rate": 0.35
+      }
+    },
+    "layers": [
+      {
+        "type": "monosynth",
+        "monosynth": {
+          "kind": "minimoog",
+          "glide": 0.28,
+          "spread": 0.62,
+          "cutoff": {
+            "value": 0.6,
+            "mod": [
+              {
+                "src": "lfo.ct",
+                "amount": 0.24
+              }
+            ]
+          },
+          "res": 0.42,
+          "sync": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 150ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "neve",
+      "drive": 0.42,
+      "low": 0.55,
+      "high": 0.52,
+      "crosstalk": 0.25,
+      "mix": 1.0
+    }
+  ]
+}

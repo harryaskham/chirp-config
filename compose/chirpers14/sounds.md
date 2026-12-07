@@ -534,3 +534,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/varimu-fet76.yaml` | `type: subharm` + `varimu` | `subacid` + `fet76` | 1968 UREI 1176 All-Buttons-In ultra-fast FET transient smash on subharm lead | `chirpers14-t4` v2 |
 | `patches/varimu-dbx160.yaml` | `type: edrum` + `varimu` | `syndrum` + `dbx160` | 1976 dbx 160VU OverEasy feed-forward VCA punch on electronic synth-drums | `chirpers14-t4` v2 |
 | `patches/varimu-zener.yaml` | `type: fmchip` + `varimu` | `ym2151` + `zener` | 1968 EMI TG12413 Abbey Road Zener-diode crunch limiter on FM arcade keys | `chirpers14-t4` v2 |
+
+## Classic discrete analog monosynths & large-format recording consoles (`monosynth`, `console`, pin `483dc3fa`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/monosynth-minimoog.yaml` | `type: monosynth` + `console` | `minimoog` + `neve` | 1970 Minimoog Model D 3-VCO + feedback overload through Neve 1073 iron | `chirpers14-t4` v3 |
+| `patches/monosynth-odyssey.yaml` | `type: monosynth` | `odyssey` | 1972 ARP Odyssey / 2600 dual-VCO hard-oscillator sync screaming lead | `chirpers14-t4` v3 |
+| `patches/monosynth-vcs3.yaml` | `type: monosynth` | `vcs3` | 1971 EMS VCS3 / Synthi AKS 18 dB diode ladder + pin-matrix ring-mod grit | `chirpers14-t4` v3 |
+| `patches/monosynth-taurus.yaml` | `type: monosynth` + `console` | `taurus` + `pultec` | 1975 Moog Taurus I seismic beat-phased bass pedals through Pultec EQP-1A | `chirpers14-t4` v3 |
+| `patches/monosynth-proone.yaml` | `type: monosynth` + `console` | `proone` + `api` | 1981 Sequential Pro-One CEM3340 audio-rate filter-FM snarl through API 550A | `chirpers14-t4` v3 |
+| `patches/console-neve.yaml` | `type: analog` + `console` | `prophet5` + `neve` | 1970 Neve 1073 Class-A Marinair iron-transformer warmth on Prophet-5 pad | `chirpers14-t4` v3 |
+| `patches/console-pultec.yaml` | `type: upright` + `console` | `upright` + `pultec` | 1951 Pultec EQP-1A low-end trick (60 Hz boost / 190 Hz dip) on upright bass | `chirpers14-t4` v3 |
+| `patches/console-ssl.yaml` | `type: edrum` + `console` | `syndrum` + `ssl` | 1980 SSL 4000E punchy 62 Hz HPF & VCA bus bite on electronic drums | `chirpers14-t4` v3 |
+| `patches/console-api.yaml` | `type: struck` + `console` | `clavinet` + `api` | 1969 API 2520/550A proportional-Q forward-midrange punch on clavinet stabs | `chirpers14-t4` v3 |
+| `patches/console-emi.yaml` | `type: flute` + `console` | `concert` + `emi` | 1968 EMI TG12345 Abbey Road germanium console sheen on concert flute | `chirpers14-t4` v3 |

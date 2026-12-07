@@ -1,0 +1,31 @@
+{
+  "about": "1968 EMI TG12345 Abbey Road germanium console sheen on concert flute & choir air",
+  "synth": {
+    "layers": [
+      {
+        "type": "flute",
+        "flute": {
+          "kind": "concert",
+          "chiff": 0.34,
+          "bright": 0.6,
+          "spread": 0.58,
+          "breath": 0.72,
+          "flutter": 0.14,
+          "vibrato": 0.42
+        }
+      }
+    ],
+    "amp": "18ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "console",
+      "kind": "emi",
+      "drive": 0.54,
+      "low": 0.55,
+      "high": 0.68,
+      "crosstalk": 0.32,
+      "mix": 1.0
+    }
+  ]
+}
