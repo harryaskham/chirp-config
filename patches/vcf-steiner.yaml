@@ -1,0 +1,9 @@
+# 1974 Nyle Steiner Synthacon 12 dB/oct diode-feedback brass/lead (z94 vcf)
+synth:
+  layers:
+    - { type: osc, wave: saw, level: 0.74 }
+    - { type: osc, wave: triangle, detune: 1200, level: 0.36 }
+  amp: "12ms 0 0.88 300ms"
+fx:
+  - "vcf kind=steiner cutoff=0.62 res=0.52 morph=0.38 drive=0.40 spread=0.56 mix=1.0"
+  - "plate kind=emt140 decay=0.54 damp=0.48 mix=0.22"

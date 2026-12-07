@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t1 v14 'Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch & Brownface Tremolo' (z84 pin d88545a8).
+"""Generate chirpers14-t1 v16 'Moog/MS-20/SEM/Polivoks/Steiner VCFs, DW-8000/ESQ-1/Microwave Hybrids, Psychoacoustics & Fixed Reverse Taps' (z94 pin 2ec5ecf7).
 
-Showcase of ALL FOUR newly live z84 effects — hardtune (all 5 real-time YIN+WSOLA scale-locked
-pitch-correction modes), multitap (all 5 geometric & windowed-reverse 8-tap stereo delay
-matrices), dac (all 5 1980s hardware sampler converter & analog filter circuits), and harmtrem
-(all 5 1957-1972 tube harmonic tremolo, Magnatone varistor vibrato & Rhodes suitcase pendulum
-circuits) — across 7 contrasting rondo movements (464 beats, ~273 s), unified by the D-Dorian
-'Atlas' motif and written as songfmt-clean JSON:
+Showcases ALL THREE newly live z94 engines (all 15 modes: vcf x5 via 5 new libguard-clean
+vcf-*.yaml patches, inline dwsynth x5, inline psycho x5) plus the live multitap-fix reverse halo
+at feedback=0.56 (cleanly decaying to silence in rests with zero 417 Hz runaway drone), across
+t1's 7 contrasting D-Dorian 'Atlas' rondo movements (464 beats, ~273 s, songfmt-clean JSON):
 
-  M1 (0..32b,    88 bpm 4/4): Hushed Rhodes Suitcase Pendulum, Golden Fibonacci Multitap & Magnatone Dawn
-  M2 (32..96b,   96 bpm 4/4): 1987 SP-1200 Boom-Bap, Dorian Hardtune, Brownface Tremolo & Bounce Taps
-  M3 (96..160b, 112 bpm 4/4): Cher Chromatic Hardtune, 3:4:5:7 Polyrhythm Multitaps, S950 & Optotrem
-  M4 (160..232b,106 bpm 4/4): 8-Bit Mirage, Reverse Multitap Halo, Casio SK-1 & Tweed Bias-Tremolo
-  M5 (232..280b,122 bpm 3/4): Magnatone Varistor, Golden/Decel Multitap & Dorian Hardtune 3/4 Waltz
-  M6 (280..336b, 96 bpm 4/4): Whisper-Hushed Reverse Multitap Cathedral & Rhodes Suitcase Valley
-  M7 (336..464b, 96->112->88): Faithful M2 SP-1200 Return (336..384), Grand All-4 z84 Climax
-                              (384..432), and Faithful Hushed M1 Suitcase/Golden Dawn Coda (432..464)
+  M1 (0..32b,    88 bpm 4/4): Hushed Oberheim SEM Notch Dawn, Kawai K3 Glass & Haas Space
+  M2 (32..96b,   96 bpm 4/4): Moog 24 dB Ladder + MaxxBass Groove, DW-8000 Keys & Subpunch Kit
+  M3 (96..160b, 112 bpm 4/4): Screaming Korg MS-20, Soviet Polivoks Snarl & ESQ-1 Vitalizer Stabs
+  M4 (160..232b,106 bpm 4/4): Waldorf Microwave PPG Sweep, Dave Smith Evolver & Fixed Reverse Halo
+  M5 (232..280b,122 bpm 3/4): Nyle Steiner Synthacon Brass, K3/DW-8000 & Haas 3/4 Waltz
+  M6 (280..336b, 96 bpm 4/4): Whisper-Hushed Shepard-Risset Spiral, SEM Notch & Fixed Reverse Valley
+  M7 (336..464b, 96->112->88): Faithful M2 Moog/DW-8000 Return (336..384), Grand All-z94 Climax
+                              (384..432), and Hushed SEM/K3/Reverse Coda (432..464)
 """
 
 from __future__ import annotations
@@ -40,435 +38,304 @@ B_END = 464
 
 
 class Lane:
-    """Exact-beat score builder (notes, chords, rests, dynamics)."""
+    """Exact-beat score builder."""
 
     def __init__(self) -> None:
         self.toks: list[str] = []
         self.beat: float = 0.0
 
-    def _fmt(self, b: float) -> str:
-        s = f"{b:.4f}".rstrip("0").rstrip(".")
-        return s or "0"
-
-    def rest(self, dur: float) -> None:
-        if dur > 1e-6:
-            self.toks.append(f"R/{self._fmt(dur)}b")
-            self.beat += dur
-
     def seek(self, target: float) -> None:
-        d = target - self.beat
-        if d < -1e-5:
-            raise ValueError(f"Lane backward seek: {self.beat:.4f} -> {target:.4f}")
-        self.rest(d)
+        d = round(target - self.beat, 6)
+        if d < -1e-6:
+            raise ValueError(f"backward seek {self.beat} -> {target}")
+        if d > 1e-6:
+            self.toks.append(f"R/{fmt(d)}b")
+            self.beat = round(self.beat + d, 6)
 
     def add(self, pitch: str, dur: float, vel: float | None = None) -> None:
-        if pitch in ("_", "R"):
-            self.rest(dur)
-            return
-        d = self._fmt(dur)
+        tok = f"{pitch}/{fmt(dur)}b"
         if vel is not None:
-            self.toks.append(f"{pitch}/{d}b@{vel:.2f}")
-        else:
-            self.toks.append(f"{pitch}/{d}b")
-        self.beat += dur
-
-    def seq(self, items: list[tuple[str, float, float | None]]) -> None:
-        for p, d, v in items:
-            self.add(p, d, v)
+            tok += f"@{vel:.2f}"
+        self.toks.append(tok)
+        self.beat = round(self.beat + dur, 6)
 
     def finish(self, end: float = B_END) -> str:
         self.seek(end)
         return " ".join(self.toks)
 
 
-def pts_list(pts: list[tuple[float, float]]) -> list[list[object]]:
-    return [[f"{b:g}b", round(float(v), 3)] for b, v in pts]
+def fmt(x: float) -> str:
+    if abs(x - round(x)) < 1e-6:
+        return str(int(round(x)))
+    return f"{x:.4f}".rstrip("0").rstrip(".")
 
 
-ATLAS_A: list[tuple[str, float, float]] = [
-    ("D4", 1.5, 0.86), ("F4", 0.5, 0.80), ("A4", 1.5, 0.90), ("G4", 0.5, 0.82),
-    ("E4", 1.0, 0.84), ("F4", 0.5, 0.78), ("D4", 1.5, 0.80), ("C4", 1.0, 0.76),
-]
-ATLAS_B: list[tuple[str, float, float]] = [
-    ("A4", 1.0, 0.88), ("C5", 1.0, 0.92), ("B4", 0.5, 0.84), ("A4", 1.5, 0.88),
-    ("G4", 1.0, 0.84), ("F4", 0.5, 0.80), ("E4", 1.0, 0.82), ("D4", 1.5, 0.86),
-]
-ATLAS_HIGH: list[tuple[str, float, float]] = [
-    ("D5", 1.5, 0.90), ("C5", 0.5, 0.84), ("A4", 1.0, 0.88), ("G4", 1.0, 0.84),
-    ("F4", 1.0, 0.82), ("A4", 1.0, 0.88), ("E4", 1.0, 0.80), ("D4", 1.0, 0.84),
-]
-ATLAS_WALTZ: list[tuple[str, float, float]] = [
-    ("D4", 1.5, 0.84), ("F4", 0.75, 0.80), ("A4", 0.75, 0.88),
-    ("G4", 1.5, 0.82), ("E4", 1.5, 0.78),
-    ("A4", 1.5, 0.88), ("C5", 0.75, 0.90), ("B4", 0.75, 0.84),
-    ("A4", 2.0, 0.86), ("D4", 1.0, 0.78),
-]
-
-CHORDS_4 = [
-    "D3,F3,A3,C4", "C3,E3,G3,B3", "B2,D3,F3,A3", "A2,C3,E3,G3",
-    "G2,B2,D3,F3", "A2,C3,E3,A3", "C3,E3,G3,A3", "D3,F3,A3,D4",
-]
-BASS_ROOTS = ["D2", "C2", "B1", "A1", "G1", "A1", "C2", "D2"]
-
-
-def write_dawn_coda(
-    start: int,
-    t_ht_suit: Lane,
-    t_mt_gold: Lane,
-    t_ht_mag: Lane,
-) -> None:
-    """Faithful 8-bar (32-beat) hushed Rhodes Suitcase + Golden Fibonacci Multitap + Magnatone dawn/coda."""
-    t_ht_suit.seek(start)
-    for ch, d in [("D3,F3,A3,C4", 8.0), ("C3,E3,G3,B3", 8.0), ("B2,D3,F3,A3", 8.0), ("D3,F3,A3,C4", 8.0)]:
-        t_ht_suit.add(ch, d, 0.44)
-
-    for b_off, p in [(2, "A4"), (6, "F4"), (10, "G4"), (14, "E4"), (18, "A4"), (22, "C5"), (26, "D4")]:
-        t_mt_gold.seek(start + b_off)
-        t_mt_gold.add(p, 1.5, 0.46)
-
-    for b_off, ch in [(0, "D4,A4"), (16, "C4,G4")]:
-        t_ht_mag.seek(start + b_off)
-        t_ht_mag.add(ch, 12.0, 0.36)
-
-
-def write_m2_boombap(
-    start: int,
-    bars: int,
-    t_bass_sp: Lane,
-    t_kick_sp: Lane,
-    t_snare_mpc: Lane,
-    t_ht_brown: Lane,
-    t_mt_bounce: Lane,
-    t_tu_dorian: Lane,
-    t_tu_penta: Lane,
-) -> None:
-    """Faithful 1987 SP-1200 + Brownface Tremolo + Bounce Multitap + Dorian/Penta Hardtune (M2 & M7)."""
-    for bar in range(bars):
-        b0 = start + bar * 4
-        r = BASS_ROOTS[bar % len(BASS_ROOTS)]
-        ch = CHORDS_4[bar % len(CHORDS_4)]
-
-        t_bass_sp.seek(b0)
-        t_bass_sp.seq([
-            (r, 0.75, 0.90), ("R", 0.25, None), (r, 0.5, 0.80), ("A2" if bar % 2 == 0 else "G2", 0.5, 0.84),
-            ("R", 0.5, None), (r, 0.75, 0.86), ("C3" if bar % 4 == 3 else "F2", 0.75, 0.82),
-        ])
-
-        # harmtrem:brownface 1961 Fender 2-way crossover groove chords
-        t_ht_brown.seek(b0)
-        t_ht_brown.add(ch, 3.25, 0.76)
-
-        # multitap:bounce accelerating gravity pluck accents
-        t_mt_bounce.seek(b0 + 1.5)
-        t_mt_bounce.add("A4" if bar % 2 == 0 else "F4", 0.5, 0.82)
-        if bar % 2 == 1:
-            t_mt_bounce.seek(b0 + 3.5)
-            t_mt_bounce.add("D5", 0.5, 0.80)
-
-        t_kick_sp.seek(b0)
-        t_kick_sp.seq([("C2", 0.5, 0.94), ("R", 1.0, None), ("C2", 0.5, 0.86), ("R", 0.5, None), ("C2", 0.5, 0.90), ("R", 1.0, None)])
-        t_snare_mpc.seek(b0)
-        t_snare_mpc.seq([("R", 1.0, None), ("D3", 0.5, 0.88), ("R", 1.5, None), ("D3", 0.5, 0.90), ("R", 0.5, None)])
-
-    t_tu_dorian.seek(start + 8)
-    t_tu_dorian.seq(ATLAS_A)
-    t_tu_penta.seek(start + 24)
-    t_tu_penta.seq(ATLAS_B)
-    if bars >= 12:
-        t_tu_dorian.seek(start + 36)
-        t_tu_dorian.seq(ATLAS_A)
-    if bars >= 16:
-        t_tu_penta.seek(start + 52)
-        t_tu_penta.seq(ATLAS_HIGH)
-
-
-def write_m3_polytap(
-    start: int,
-    bars: int,
-    t_bass_sp: Lane,
-    t_kick_sp: Lane,
-    t_snare_mpc: Lane,
-    t_mt_poly: Lane,
-    t_mt_decel: Lane,
-    t_dac_s950: Lane,
-    t_ht_opto: Lane,
-    t_tu_chrom: Lane,
-    t_tu_dorian: Lane,
-) -> None:
-    """Cher Chromatic Hardtune + 3:4:5:7 Polyrhythm Multitap + S950 + Optotrem (M3 & M7 climax)."""
-    for bar in range(bars):
-        b0 = start + bar * 4
-        r = BASS_ROOTS[bar % len(BASS_ROOTS)]
-        ch = CHORDS_4[bar % len(CHORDS_4)]
-
-        t_bass_sp.seek(b0)
-        for s in range(4):
-            t_bass_sp.add(r, 0.5, 0.90 if s % 2 == 0 else 0.78)
-            t_bass_sp.rest(0.5)
-
-        # multitap:polyrhythm 3:4:5:7 interlocking stereo synth stabs
-        t_mt_poly.seek(b0)
-        t_mt_poly.add("D4" if bar % 2 == 0 else "A3", 0.5, 0.84)
-        t_mt_poly.seek(b0 + 2.0)
-        t_mt_poly.add("F4" if bar % 2 == 0 else "C4", 0.5, 0.82)
-
-        # multitap:decel elastic comet chimes every 2 bars
-        if bar % 2 == 1:
-            t_mt_decel.seek(b0 + 1.0)
-            t_mt_decel.add("A4", 1.0, 0.80)
-
-        # dac:s950 punchy 12-bit variable-bandwidth synth arps
-        t_dac_s950.seek(b0)
-        t_dac_s950.seq([("D4", 0.5, 0.78), ("F4", 0.5, 0.74), ("A4", 0.5, 0.82), ("C5", 0.5, 0.76), ("A4", 0.5, 0.74), ("G4", 0.5, 0.72), ("F4", 0.5, 0.76), ("E4", 0.5, 0.72)])
-
-        # harmtrem:optotrem Blackface CdS choppy rhythm pad
-        t_ht_opto.seek(b0)
-        t_ht_opto.add(ch, 3.5, 0.74)
-
-        t_kick_sp.seek(b0)
-        t_kick_sp.seq([("C2", 0.5, 0.96), ("R", 0.5, None), ("C2", 0.5, 0.84), ("R", 1.0, None), ("C2", 0.5, 0.92), ("R", 1.0, None)])
-        t_snare_mpc.seek(b0)
-        t_snare_mpc.seq([("R", 1.0, None), ("D3", 0.5, 0.90), ("R", 1.5, None), ("D3", 0.5, 0.92), ("R", 0.5, None)])
-
-    t_tu_chrom.seek(start + 4)
-    t_tu_chrom.seq(ATLAS_A)
-    t_tu_dorian.seek(start + 12)
-    t_tu_dorian.seq(ATLAS_B)
-    t_tu_chrom.seek(start + 24)
-    t_tu_chrom.seq(ATLAS_HIGH)
-    t_tu_dorian.seek(start + 32)
-    t_tu_dorian.seq(ATLAS_A)
-    if bars >= 16:
-        t_tu_chrom.seek(start + 44)
-        t_tu_chrom.seq(ATLAS_B)
-        t_tu_dorian.seek(start + 52)
-        t_tu_dorian.seq(ATLAS_HIGH)
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
+    return [[f"{fmt(b)}b", round(v, 3)] for b, v in pairs]
 
 
 def build_song() -> dict:
-    # 1. HARDTUNE (5 modes via library patches hardtune-*)
-    t_tu_chrom = Lane()
-    t_tu_major = Lane()
-    t_tu_minor = Lane()
-    t_tu_dorian = Lane()
-    t_tu_penta = Lane()
+    # ------------------------------------------------------------------
+    # 1. VCF (5 modes via patches/vcf-*.yaml)
+    # ------------------------------------------------------------------
+    t_moog = Lane()
+    t_korg35 = Lane()
+    t_sem = Lane()
+    t_polivoks = Lane()
+    t_steiner = Lane()
 
-    # 2. MULTITAP (5 modes; reverse halo uses feedback=0.18 to eliminate 417 Hz feedback runaway)
-    t_mt_bounce = Lane()
-    t_mt_decel = Lane()
-    t_mt_poly = Lane()
-    t_mt_gold = Lane()
-    t_mt_rev = Lane()
+    # SEM morphing silk pad: M1 dawn, M4, whisper-hushed M6 valley, M7 coda
+    for ch in ["D3,F3,A3,C4", "C3,E3,G3,B3", "G2,B2,D3,F3", "A2,C3,E3,G3"]:
+        t_sem.add(ch, 8.0, 0.42)
+    t_sem.seek(B_M4)
+    for ch in ["D3,F3,A3,E4", "B2,D3,F3,A3", "C3,E3,G3,D4", "A2,C3,E3,B3"] * 2:
+        t_sem.add(ch, 9.0, 0.54)
+    t_sem.seek(B_M6)
+    for ch in ["D3,A3,C4,E4", "C3,G3,B3,D4", "G2,D3,F3,A3", "A2,E3,G3,C4"]:
+        t_sem.add(ch, 14.0, 0.30)
+    t_sem.seek(B_M7_CODA)
+    for ch in ["D3,F3,A3,C4", "C3,E3,G3,B3", "G2,B2,D3,F3", "D3,F3,A3,D4"]:
+        t_sem.add(ch, 8.0, 0.36)
 
-    # 2b. z92 enrichment voices (resynth-k5000 & soundboard-grand chamber answers)
-    t_z92_k5 = Lane()
-    t_z92_grand = Lane()
-    t_z92_grand.seek(B_M1 + 8.0)
-    for p in ["D4", "A4", "G4", "F4", "C5", "A4", "E4", "D4"]:
-        t_z92_grand.add(p, 3.0, 0.42)
-    t_z92_k5.seek(B_M4 + 4.0)
-    for p, d in [("D4,A4,C5", 16.0), ("C4,G4,B4", 16.0), ("B3,F4,A4", 16.0), ("A3,E4,G4", 16.0)]:
-        t_z92_k5.add(p, d, 0.46)
-    t_z92_grand.seek(B_M5 + 3.0)
-    for p in ["D4,A4", "F4,C5", "G4,D5", "E4,B4", "F4,A4", "C4,G4", "D4,A4", "A3,E4"]:
-        t_z92_grand.add(p, 5.25, 0.48)
-    t_z92_k5.seek(B_M6 + 4.0)
-    for p, d in [("D4,F4,A4,C5", 16.0), ("C4,E4,G4,B4", 16.0), ("D4,F4,A4,E5", 16.0)]:
-        t_z92_k5.add(p, d, 0.34)
-    t_z92_grand.seek(B_M7_CLX)
-    for p in ["D4,A4,D5", "C4,G4,C5", "B3,F4,B4", "A3,E4,A4", "D4,A4,C5", "C4,G4,B4"]:
-        t_z92_grand.add(p, 8.0, 0.56)
-    t_z92_k5.seek(B_M7_CLX)
-    for p in ["D4,F4,A4,C5", "C4,E4,G4,B4", "B3,D4,F4,A4", "A3,C4,E4,G4"]:
-        t_z92_k5.add(p, 12.0, 0.54)
-    t_z92_grand.seek(B_M7_CODA)
-    for p in ["D4,A4", "C4,G4", "B3,F4", "D4,A4"]:
-        t_z92_grand.add(p, 8.0, 0.34)
+    # Moog 24 dB ladder + MaxxBass groove: M2, M4, M7 return & climax
+    moog_roots = ["D1", "D1", "C1", "G1", "A1", "A1", "F1", "G1"]
+    def add_moog_groove(start_b: float, n_bars: int, vel: float = 0.86) -> None:
+        for bar in range(n_bars):
+            b0 = start_b + bar * 4.0
+            r = moog_roots[bar % len(moog_roots)]
+            t_moog.seek(b0)
+            t_moog.add(r, 1.5, vel)
+            t_moog.add(r, 1.0, vel * 0.86)
+            t_moog.add(r, 1.5, vel * 0.94)
 
-    # 3. DAC (5 modes inline: sp1200, mpc60, mirage, s950, sk1)
-    t_bass_sp = Lane()
-    t_kick_sp = Lane()
-    t_snare_mpc = Lane()
-    t_dac_mirage = Lane()
-    t_dac_s950 = Lane()
-    t_dac_sk1 = Lane()
+    add_moog_groove(B_M2, 16, 0.86)
+    add_moog_groove(B_M4, 18, 0.78)
+    add_moog_groove(B_M7_RET, 12, 0.86)
+    add_moog_groove(B_M7_CLX, 12, 0.90)
 
-    # 4. HARMTREM (5 modes inline: brownface, magnatone, optotrem, suitcase, biastrem)
-    t_ht_brown = Lane()
-    t_ht_mag = Lane()
-    t_ht_opto = Lane()
-    t_ht_suit = Lane()
-    t_ht_bias = Lane()
+    # Korg MS-20 screaming HP+LP lead: M3 Atlas theme & M7 climax
+    atlas_lead = [
+        ("D4", 1.5, 0.82), ("F4", 1.0, 0.84), ("A4", 1.5, 0.88),
+        ("G4", 1.0, 0.80), ("F4", 1.0, 0.78), ("E4", 2.0, 0.84),
+        ("C4", 1.5, 0.78), ("D4", 1.0, 0.82), ("A4", 1.5, 0.88),
+        ("B4", 1.0, 0.86), ("A4", 1.0, 0.82), ("G4", 2.0, 0.80),
+    ]
+    for rep in range(4):
+        t_korg35.seek(B_M3 + rep * 16.0)
+        for p, d, v in atlas_lead:
+            t_korg35.add(p, d, v)
+    for rep in range(3):
+        t_korg35.seek(B_M7_CLX + rep * 16.0)
+        for p, d, v in atlas_lead:
+            t_korg35.add(p, d, min(0.92, v * 1.04))
 
-    # =========================================================================
-    # M1 (0..32b @ 88): Hushed Rhodes Suitcase, Golden Multitap & Magnatone Dawn
-    # =========================================================================
-    write_dawn_coda(B_M1, t_ht_suit, t_mt_gold, t_ht_mag)
-
-    # =========================================================================
-    # M2 (32..96b @ 96): 1987 SP-1200 Boom-Bap, Brownface, Bounce & Dorian Hardtune
-    # =========================================================================
-    write_m2_boombap(
-        B_M2, 16,
-        t_bass_sp, t_kick_sp, t_snare_mpc, t_ht_brown, t_mt_bounce, t_tu_dorian, t_tu_penta,
-    )
-
-    # =========================================================================
-    # M3 (96..160b @ 112): Cher Chromatic, 3:4:5:7 Polyrhythm Multitap, S950 & Optotrem
-    # =========================================================================
-    write_m3_polytap(
-        B_M3, 16,
-        t_bass_sp, t_kick_sp, t_snare_mpc, t_mt_poly, t_mt_decel, t_dac_s950, t_ht_opto,
-        t_tu_chrom, t_tu_dorian,
-    )
-
-    # =========================================================================
-    # M4 (160..232b @ 106): 8-Bit Mirage, Reverse Multitap Halo, Casio SK-1 & Bias-Trem
-    # =========================================================================
-    for bar in range(18):
-        b0 = B_M4 + bar * 4
-        r = BASS_ROOTS[bar % len(BASS_ROOTS)]
-        ch = CHORDS_4[bar % len(CHORDS_4)]
-
-        t_bass_sp.seek(b0)
-        t_bass_sp.add(r, 2.0, 0.88)
-        t_bass_sp.rest(0.5)
-        t_bass_sp.add(r, 1.5, 0.82)
-
-        # dac:mirage 8-bit mu-law + resonant Curtis CEM3328 warm chord bed
-        if bar % 2 == 0:
-            t_dac_mirage.seek(b0)
-            t_dac_mirage.add(ch, 6.0, 0.78)
-
-        # multitap:reverse 8-tap Hann-windowed reverse echo halo
-        if bar % 2 == 1:
-            t_mt_rev.seek(b0 + 0.5)
-            t_mt_rev.add("A4,D5" if bar % 4 == 1 else "G4,C5", 2.0, 0.78)
-
-        # dac:sk1 crunchy 9.38 kHz Casio SK-1 percussive counter-rhythm
-        t_dac_sk1.seek(b0 + 0.5)
-        t_dac_sk1.seq([("A4", 0.25, 0.74), ("R", 0.75, None), ("F4", 0.25, 0.72), ("R", 0.75, None), ("D4", 0.25, 0.76), ("R", 1.25, None)])
-
-        # harmtrem:biastrem 1959 Tweed power-tube sag rhythm guitar
-        t_ht_bias.seek(b0)
-        t_ht_bias.add(ch, 3.0, 0.76)
-
-        t_kick_sp.seek(b0)
-        t_kick_sp.seq([("C2", 0.5, 0.88), ("R", 1.5, None), ("C2", 0.5, 0.90), ("R", 1.5, None)])
-        t_snare_mpc.seek(b0)
-        t_snare_mpc.seq([("R", 2.0, None), ("D3", 0.5, 0.84), ("R", 1.5, None)])
-
-    t_tu_minor.seek(B_M4 + 4)
-    t_tu_minor.seq(ATLAS_A)
-    t_tu_major.seek(B_M4 + 16)
-    t_tu_major.seq(ATLAS_B)
-    t_tu_minor.seek(B_M4 + 32)
-    t_tu_minor.seq(ATLAS_HIGH)
-    t_tu_major.seek(B_M4 + 44)
-    t_tu_major.seq(ATLAS_A)
-    t_tu_minor.seek(B_M4 + 56)
-    t_tu_minor.seq(ATLAS_B)
-
-    # =========================================================================
-    # M5 (232..280b @ 122, 3/4 Waltz): Magnatone Varistor, Golden/Decel & Hardtune Waltz
-    # =========================================================================
-    for wbar in range(16):
-        b0 = B_M5 + wbar * 3
-        r = BASS_ROOTS[wbar % len(BASS_ROOTS)]
-        ch = CHORDS_4[wbar % len(CHORDS_4)]
-
-        t_bass_sp.seek(b0)
-        t_bass_sp.add(r, 1.5, 0.84)
-
-        t_ht_mag.seek(b0)
-        t_ht_mag.add(ch, 2.5, 0.76)
-
-        t_mt_gold.seek(b0 + 1.0)
-        t_mt_gold.add("A4" if wbar % 2 == 0 else "F4", 0.5, 0.78)
-        if wbar % 2 == 1:
-            t_mt_decel.seek(b0 + 2.0)
-            t_mt_decel.add("D5", 0.5, 0.76)
-
-        t_kick_sp.seek(b0)
-        t_kick_sp.add("C2", 0.5, 0.86)
-        t_snare_mpc.seek(b0 + 2.0)
-        t_snare_mpc.add("D3", 0.5, 0.78)
-
-    t_tu_dorian.seek(B_M5 + 0)
-    t_tu_dorian.seq(ATLAS_WALTZ)
-    t_tu_penta.seek(B_M5 + 12)
-    t_tu_penta.seq(ATLAS_WALTZ)
-    t_tu_chrom.seek(B_M5 + 24)
-    t_tu_chrom.seq(ATLAS_WALTZ)
-    t_tu_dorian.seek(B_M5 + 36)
-    t_tu_dorian.seq(ATLAS_WALTZ)
-
-    # =========================================================================
-    # M6 (280..336b @ 96): Whisper-Hushed Reverse Multitap & Rhodes Suitcase Valley
-    # =========================================================================
-    t_ht_suit.seek(B_M6 + 1.0)
-    for ch, d in [("D3,F3,A3,C4", 15.0), ("C3,E3,G3,B3", 16.0), ("B2,D3,F3,A3", 12.0), ("A2,C3,E3,G3", 11.0)]:
-        t_ht_suit.add(ch, d, 0.25)
-
-    for b_off, p in [(4, "A4,D5"), (20, "G4,C5"), (36, "F4,A4")]:
-        t_mt_rev.seek(B_M6 + b_off)
-        t_mt_rev.add(p, 6.0, 0.28)
-
-    for b_off, p in [(10, "D4"), (26, "A4"), (42, "F4")]:
-        t_mt_gold.seek(B_M6 + b_off)
-        t_mt_gold.add(p, 3.0, 0.26)
-
-    # =========================================================================
-    # M7 (336..464b):
-    #   Part A (336..384 @ 96): Faithful 12-bar M2 SP-1200 & Brownface Return
-    #   Part B (384..432 @ 112): Faithful 12-bar M3 Polytap + All-4 z84 Summit
-    #   Part C (432..464 @ 88): Faithful 8-bar M1 Suitcase/Golden Dawn Coda
-    # =========================================================================
-    write_m2_boombap(
-        B_M7_RET, 12,
-        t_bass_sp, t_kick_sp, t_snare_mpc, t_ht_brown, t_mt_bounce, t_tu_dorian, t_tu_penta,
-    )
-
-    write_m3_polytap(
-        B_M7_CLX, 12,
-        t_bass_sp, t_kick_sp, t_snare_mpc, t_mt_poly, t_mt_decel, t_dac_s950, t_ht_opto,
-        t_tu_chrom, t_tu_dorian,
-    )
+    # Soviet Polivoks snarling bass/riff: M3 & M7 climax
+    poli_notes = ["D2", "D2", "F2", "D2", "C2", "A1", "C2", "G1"]
+    for bar in range(16):
+        t_polivoks.seek(B_M3 + bar * 4.0)
+        for k in range(8):
+            t_polivoks.add(poli_notes[(k + bar) % len(poli_notes)], 0.5, 0.84 if k % 2 == 0 else 0.62)
     for bar in range(12):
-        b0 = B_M7_CLX + bar * 4
-        if bar % 4 == 0:
-            t_mt_rev.seek(b0)
-            t_mt_rev.add("D5,A4", 2.0, 0.72)
-            t_dac_mirage.seek(b0)
-            t_dac_mirage.add(CHORDS_4[bar % len(CHORDS_4)], 4.0, 0.66)
+        t_polivoks.seek(B_M7_CLX + bar * 4.0)
+        for k in range(8):
+            t_polivoks.add(poli_notes[(k + bar) % len(poli_notes)], 0.5, 0.86 if k % 2 == 0 else 0.64)
 
-    write_dawn_coda(B_M7_CODA, t_ht_suit, t_mt_gold, t_ht_mag)
+    # Nyle Steiner Synthacon brass/lead: M5 3/4 waltz (232..280 = 16 bars of 3/4) & M7 return counter
+    steiner_34 = [
+        ("D4", 1.5, 0.78), ("E4", 0.5, 0.74), ("F4", 1.0, 0.82),
+        ("A4", 1.5, 0.86), ("G4", 0.5, 0.80), ("F4", 1.0, 0.78),
+        ("E4", 1.5, 0.80), ("C4", 1.5, 0.74),
+        ("D4", 3.0, 0.82),
+    ]
+    for rep in range(4):
+        t_steiner.seek(B_M5 + rep * 12.0)
+        for p, d, v in steiner_34:
+            t_steiner.add(p, d, v)
+    for rep in range(2):
+        t_steiner.seek(B_M7_RET + 16.0 + rep * 16.0)
+        for p, d, v in atlas_lead:
+            t_steiner.add(p, d, v * 0.88)
 
-    # =========================================================================
-    # Live continuous automation curves across all 4 newly live z84 effects!
-    # =========================================================================
-    sp_clk_pts = [(32, 0.85), (64, 0.35), (96, 0.88), (128, 0.42), (160, 0.80), (336, 0.85), (364, 0.35), (416, 0.90)]
-    mir_flt_pts = [(160, 0.28), (196, 0.88), (232, 0.40), (384, 0.35), (420, 0.92)]
-    tu_spd_pts = [(32, 0.45), (64, 1.00), (96, 0.98), (140, 0.50), (336, 0.45), (368, 1.00), (420, 0.98)]
-    tu_fmt_pts = [(32, -2.5), (68, 3.0), (96, 0.0), (132, -3.0), (256, 2.5), (336, -2.0), (380, 3.0)]
-    poly_ms_pts = [(96, 0.0), (128, 380.0), (160, 120.0), (384, 0.0), (416, 420.0), (432, 160.0)]
-    suit_rt_pts = [(0, 0.22), (24, 0.52), (280, 0.20), (316, 0.56), (432, 0.22), (456, 0.52)]
-    brn_xov_pts = [(32, 0.22), (64, 0.78), (96, 0.35), (336, 0.22), (368, 0.80)]
+    # ------------------------------------------------------------------
+    # 2. DWSYNTH (5 inline hybrid modes: dw8000, esq1, k3, microwave, evolver)
+    # ------------------------------------------------------------------
+    t_dw8000 = Lane()
+    t_esq1 = Lane()
+    t_k3 = Lane()
+    t_microwave = Lane()
+    t_evolver = Lane()
+
+    # DW-8000 + Haas stereo keys: M2, M5 3/4 waltz, M7 return
+    dw_ch = ["D3,F3,A3,C4", "C3,E3,G3,B3", "G3,B3,D4,F4", "A3,C4,E4,G4"]
+    for bar in range(16):
+        b0 = B_M2 + bar * 4.0
+        ch = dw_ch[(bar // 2) % 4]
+        t_dw8000.seek(b0)
+        t_dw8000.add(ch, 1.5, 0.76)
+        t_dw8000.add(ch, 1.0, 0.64)
+        t_dw8000.add(ch, 1.5, 0.72)
+    for bar in range(16):
+        b0 = B_M5 + bar * 3.0
+        ch = dw_ch[bar % 4]
+        t_dw8000.seek(b0)
+        t_dw8000.add(ch, 1.0, 0.72)
+        t_dw8000.add(ch, 1.0, 0.56)
+        t_dw8000.add(ch, 1.0, 0.62)
+    for bar in range(12):
+        b0 = B_M7_RET + bar * 4.0
+        ch = dw_ch[(bar // 2) % 4]
+        t_dw8000.seek(b0)
+        t_dw8000.add(ch, 1.5, 0.78)
+        t_dw8000.add(ch, 1.0, 0.66)
+        t_dw8000.add(ch, 1.5, 0.74)
+
+    # ESQ-1 + Vitalizer gritty 8-bit poly stabs: M3 & M7 climax
+    for bar in range(16):
+        b0 = B_M3 + bar * 4.0
+        ch = dw_ch[(bar // 2) % 4]
+        t_esq1.seek(b0 + 0.5)
+        t_esq1.add(ch, 0.75, 0.78)
+        t_esq1.seek(b0 + 2.0)
+        t_esq1.add(ch, 0.75, 0.72)
+        t_esq1.seek(b0 + 3.25)
+        t_esq1.add(ch, 0.5, 0.74)
+    for bar in range(12):
+        b0 = B_M7_CLX + bar * 4.0
+        ch = dw_ch[(bar // 2) % 4]
+        t_esq1.seek(b0 + 0.5)
+        t_esq1.add(ch, 0.75, 0.80)
+        t_esq1.seek(b0 + 2.0)
+        t_esq1.add(ch, 0.75, 0.74)
+        t_esq1.seek(b0 + 3.25)
+        t_esq1.add(ch, 0.5, 0.78)
+
+    # Kawai K3 glassy SSM2044 bells: M1 dawn, M5 3/4, hushed M6, M7 coda
+    k3_arp = ["D5", "A4", "F4", "C5", "E5", "A4", "G4", "D5"]
+    for bar in range(8):
+        t_k3.seek(bar * 4.0)
+        for k in range(4):
+            t_k3.add(k3_arp[(k + bar) % len(k3_arp)], 1.0, 0.44 if k % 2 == 0 else 0.32)
+    for bar in range(16):
+        t_k3.seek(B_M5 + bar * 3.0)
+        for k in range(6):
+            t_k3.add(k3_arp[(k + bar) % len(k3_arp)], 0.5, 0.62 if k % 3 == 0 else 0.44)
+    for bar in range(14):
+        t_k3.seek(B_M6 + bar * 4.0)
+        t_k3.add(k3_arp[bar % len(k3_arp)], 2.0, 0.32)
+        t_k3.add(k3_arp[(bar + 3) % len(k3_arp)], 2.0, 0.26)
+    for bar in range(8):
+        t_k3.seek(B_M7_CODA + bar * 4.0)
+        for k in range(4):
+            t_k3.add(k3_arp[(k + bar) % len(k3_arp)], 1.0, 0.36 if k % 2 == 0 else 0.28)
+
+    # Waldorf Microwave Rev A stepped PPG sweeps: M4 & M7 climax
+    t_microwave.seek(B_M4)
+    for ch in ["D3,A3,C4,F4", "C3,G3,B3,E4", "G3,D4,F4,B4", "A3,E4,G4,C5"] * 3:
+        t_microwave.add(ch, 6.0, 0.70)
+    t_microwave.seek(B_M7_CLX)
+    for ch in ["D3,A3,C4,F4", "C3,G3,B3,E4", "G3,D4,F4,B4", "A3,E4,G4,C5"]:
+        t_microwave.add(ch, 12.0, 0.74)
+
+    # Dave Smith Evolver digital+analog lead: M4 & M7 climax
+    evo_m4 = [
+        ("A4", 1.5, 0.78), ("G4", 1.0, 0.76), ("F4", 1.5, 0.80), ("E4", 2.0, 0.74),
+        ("D4", 1.5, 0.76), ("F4", 1.0, 0.80), ("A4", 1.5, 0.84), ("C5", 2.0, 0.82),
+        ("B4", 1.5, 0.78), ("A4", 1.0, 0.76), ("G4", 1.5, 0.74), ("D4", 2.0, 0.76),
+    ]
+    for rep in range(4):
+        t_evolver.seek(B_M4 + rep * 18.0)
+        for p, d, v in evo_m4:
+            t_evolver.add(p, d, v)
+
+    # ------------------------------------------------------------------
+    # 3. PSYCHO (Shepard spiral cathedral) + FIXED MULTITAP REVERSE HALO (feedback=0.56!)
+    # ------------------------------------------------------------------
+    t_shepard = Lane()
+    t_rev_halo = Lane()
+
+    # Shepard-Risset 4-octave psychoacoustic spiral: whisper-hushed M6 & grand M7 climax
+    t_shepard.seek(B_M6 + 4.0)
+    for ch in ["D3,A3,D4", "C3,G3,C4", "A2,E3,A3"]:
+        t_shepard.add(ch, 16.0, 0.34)
+    t_shepard.seek(B_M7_CLX)
+    t_shepard.add("D3,A3,D4,F4", 24.0, 0.56)
+    t_shepard.add("C3,G3,C4,E4", 24.0, 0.58)
+
+    # Fixed multitap kind=reverse at feedback=0.56 (z94 root-cause fix — decays cleanly!)
+    for b0, ch, v in [
+        (164.0, "D4,A4,C5", 0.58),
+        (182.0, "C4,G4,B4", 0.56),
+        (200.0, "G4,D5,F5", 0.58),
+        (218.0, "A4,E5,G5", 0.54),
+        (288.0, "D4,A4,E5", 0.38),
+        (312.0, "C4,G4,D5", 0.36),
+        (436.0, "D4,A4,C5", 0.40),
+        (450.0, "D4,F4,A4", 0.34),
+    ]:
+        t_rev_halo.seek(b0)
+        t_rev_halo.add(ch, 4.0, v)
+
+    # ------------------------------------------------------------------
+    # 4. DRUMS (with psycho kind=subpunch chest-thump punch!)
+    # ------------------------------------------------------------------
+    t_kick = Lane()
+    t_snare = Lane()
+    t_hat = Lane()
+
+    def add_groove_bars(start_b: float, n_bars: int, vel: float = 0.94) -> None:
+        for bar in range(n_bars):
+            b0 = start_b + bar * 4.0
+            t_kick.seek(b0)
+            t_kick.add("C2", 0.5, vel)
+            t_kick.seek(b0 + 2.5)
+            t_kick.add("C2", 0.5, vel * 0.92)
+            if bar % 4 == 3:
+                t_kick.seek(b0 + 3.5)
+                t_kick.add("C2", 0.5, vel * 0.82)
+            t_snare.seek(b0 + 1.0)
+            t_snare.add("D2", 0.5, vel * 0.92)
+            t_snare.seek(b0 + 3.0)
+            t_snare.add("D2", 0.5, vel * 0.96)
+            t_hat.seek(b0)
+            for k in range(8):
+                t_hat.add("F#4", 0.5, 0.58 if k % 2 == 0 else 0.36)
+
+    add_groove_bars(B_M2, 16, 0.92)
+    add_groove_bars(B_M3, 16, 0.96)
+    add_groove_bars(B_M4, 18, 0.84)
+
+    # M5 3/4 waltz kit
+    for bar in range(16):
+        b0 = B_M5 + bar * 3.0
+        t_kick.seek(b0)
+        t_kick.add("C2", 0.5, 0.86)
+        t_snare.seek(b0 + 1.0)
+        t_snare.add("D2", 0.5, 0.78)
+        t_snare.seek(b0 + 2.0)
+        t_snare.add("D2", 0.5, 0.72)
+        t_hat.seek(b0)
+        for k in range(6):
+            t_hat.add("F#4", 0.5, 0.52 if k % 2 == 0 else 0.32)
+
+    add_groove_bars(B_M7_RET, 12, 0.94)
+    add_groove_bars(B_M7_CLX, 12, 0.98)
 
     return {
         "meta": {
-            "title": "Cher Hardtune, Fibonacci Multitaps, SP-1200 Crunch & Brownface Tremolo",
+            "title": "Moog/MS-20/SEM/Polivoks/Steiner VCFs, DW-8000/ESQ-1/Microwave Hybrids, Psychoacoustics & Fixed Reverse Taps",
             "artist": "chirpers",
             "album": "Demo Tape",
+            "track": 1,
         },
         "about": (
-            "Demo Tape t1 v14 on live z84 pin d88545a8: showcases all four newly live z84 "
-            "effects (hardtune x5, multitap x5, dac x5, harmtrem x5 — 20 modes) across "
-            "a 7-movement D-Dorian Atlas rondo."
+            "Demo Tape t1 v16 (z94 pin 2ec5ecf7): showcases all three newly live z94 engines and "
+            "all 15 modes (vcf x5 via 5 libguard-clean vcf-* patches, inline dwsynth x5, inline "
+            "psycho x5) plus the live multitap-fix reverse halo at feedback 0.56 across 7 D-Dorian "
+            "Atlas rondo movements (464 beats, ~273 s)."
         ),
         "event_stable": True,
         "tempo": [
-            {"at": f"{B_M1}b", "bpm": 88, "meter": "4/4"},
+            {"at": "0b", "bpm": 88, "meter": "4/4"},
             {"at": f"{B_M2}b", "bpm": 96, "meter": "4/4"},
             {"at": f"{B_M3}b", "bpm": 112, "meter": "4/4"},
             {"at": f"{B_M4}b", "bpm": 106, "meter": "4/4"},
@@ -479,238 +346,237 @@ def build_song() -> dict:
             {"at": f"{B_M7_CODA}b", "bpm": 88, "meter": "4/4"},
         ],
         "tracks": [
-            # --- 1. HARDTUNE (5 modes via library patches hardtune-*) ---
+            # --- 1. VCF (5 modes via patches/vcf-*.yaml) + PSYCHO (maxxbass) ---
             {
-                "name": "tu_dorian_live", "gain": "-3.2dB", "pan": -0.14,
-                "patch": {
-                    "extends": "hardtune-dorian",
-                    "fx": [{
-                        "type": "hardtune", "kind": "dorian",
-                        "speed": {"value": 0.0, "mod": [{"src": "auto.spd", "amount": 1.0}]},
-                        "amount": 0.98,
-                        "formant": {"value": 0.0, "mod": [{"src": "auto.fmt", "amount": 1.0}]},
-                        "root": 2, "humanize": 0.10, "mix": 1.0,
-                    }],
-                },
+                "name": "vcf-moog24-maxxbass",
+                "gain": "-3.2dB",
+                "pan": 0.0,
                 "auto": {
-                    "spd": {"points": pts_list(tu_spd_pts)},
-                    "fmt": {"points": pts_list(tu_fmt_pts)},
+                    "cut": {"points": pts_list([(32, 0.30), (80, 0.62), (160, 0.42), (384, 0.68), (432, 0.32)])},
                 },
-                "score": t_tu_dorian.finish(),
-            },
-            {
-                "name": "tu_chromatic_cher", "gain": "-3.5dB", "pan": 0.16,
-                "patch": "hardtune-chromatic",
-                "score": t_tu_chrom.finish(),
-            },
-            {
-                "name": "tu_pentatonic", "gain": "-3.8dB", "pan": 0.22,
-                "patch": "hardtune-pentatonic",
-                "score": t_tu_penta.finish(),
-            },
-            {
-                "name": "tu_minor", "gain": "-4.0dB", "pan": -0.22,
-                "patch": "hardtune-minor",
-                "score": t_tu_minor.finish(),
-            },
-            {
-                "name": "tu_major", "gain": "-4.2dB", "pan": 0.24,
-                "patch": "hardtune-major",
-                "score": t_tu_major.finish(),
-            },
-
-            # --- 2. MULTITAP (5 modes via library patches multitap-*) ---
-            {
-                "name": "mt_golden_fib", "gain": "-4.8dB", "pan": 0.0,
-                "patch": "multitap-golden",
-                "score": t_mt_gold.finish(),
-            },
-            {
-                "name": "mt_bounce_grav", "gain": "-4.8dB", "pan": -0.28,
-                "patch": "multitap-bounce",
-                "score": t_mt_bounce.finish(),
-            },
-            {
-                "name": "mt_polyrhythm", "gain": "-4.5dB", "pan": 0.0,
                 "patch": {
-                    "extends": "multitap-polyrhythm",
-                    "fx": [{
-                        "type": "multitap", "kind": "polyrhythm",
-                        "time_ms": {"value": 300.0, "mod": [{"src": "auto.tms", "amount": 1.0}]},
-                        "feedback": 0.54, "tone": 0.74, "spread": 0.92, "tilt": -0.10, "mix": 0.64,
-                    }],
-                },
-                "auto": {"tms": {"points": pts_list(poly_ms_pts)}},
-                "score": t_mt_poly.finish(),
-            },
-            {
-                "name": "mt_decel_comet", "gain": "-5.0dB", "pan": 0.26,
-                "patch": "multitap-decel",
-                "score": t_mt_decel.finish(),
-            },
-            {
-                "name": "mt_reverse_halo", "gain": "-5.8dB", "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [
-                            {"type": "osc", "wave": "tri", "level": 0.72},
-                            {"type": "osc", "wave": "sine", "ratio": 2.0, "level": 0.28},
-                        ],
-                        "amp": "30ms 0 0.86 460ms",
-                    },
+                    "extends": "vcf-moog24",
                     "fx": [
-                        "multitap kind=reverse time_ms=640 feedback=0.18 tone=0.66 spread=0.92 tilt=0.22 mix=0.68"
+                        {
+                            "type": "vcf", "kind": "moog24",
+                            "cutoff": {"value": 0.38, "mod": [{"src": "auto.cut", "amount": 0.45}]},
+                            "res": 0.50, "morph": 0.58, "drive": 0.42, "spread": 0.25, "mix": 1.0,
+                        },
+                        "psycho kind=maxxbass intensity=0.58 freq=0.45 motion=0.50 sub_mono=1.0 spread=0.40 mix=0.72",
                     ],
                 },
-                "score": t_mt_rev.finish(),
+                "score": t_moog.finish(),
             },
             {
-                "name": "z92_k5000_answer", "gain": "-7.5dB", "pan": -0.28,
-                "patch": {"extends": "resynth-k5000"},
-                "score": t_z92_k5.finish(),
+                "name": "vcf-korg35-lead",
+                "gain": "-5.4dB",
+                "pan": 0.20,
+                "auto": {
+                    "cut": {"points": pts_list([(96, 0.38), (132, 0.78), (160, 0.50), (410, 0.84), (432, 0.44)])},
+                },
+                "patch": {
+                    "extends": "vcf-korg35",
+                    "fx": [{
+                        "type": "vcf", "kind": "korg35",
+                        "cutoff": {"value": 0.50, "mod": [{"src": "auto.cut", "amount": 0.48}]},
+                        "res": 0.56, "morph": 0.30, "drive": 0.48, "spread": 0.45, "mix": 1.0,
+                    }],
+                },
+                "score": t_korg35.finish(),
             },
             {
-                "name": "z92_grand_soundboard", "gain": "-7.2dB", "pan": 0.30,
-                "patch": {"extends": "soundboard-grand"},
-                "score": t_z92_grand.finish(),
+                "name": "vcf-sem-silk",
+                "gain": "-5.2dB",
+                "pan": -0.14,
+                "auto": {
+                    "mrp": {"points": pts_list([(0, 0.15), (32, 0.72), (180, 0.48), (310, 0.80), (464, 0.22)])},
+                },
+                "patch": {
+                    "extends": "vcf-sem",
+                    "fx": [
+                        {
+                            "type": "vcf", "kind": "sem",
+                            "cutoff": 0.54, "res": 0.44,
+                            "morph": {"value": 0.20, "mod": [{"src": "auto.mrp", "amount": 0.75}]},
+                            "drive": 0.24, "spread": 0.78, "mix": 1.0,
+                        },
+                        "plate kind=lex224 decay=0.66 damp=0.46 mix=0.28",
+                    ],
+                },
+                "score": t_sem.finish(),
+            },
+            {
+                "name": "vcf-polivoks-snarl",
+                "gain": "-5.6dB",
+                "pan": -0.24,
+                "patch": {"extends": "vcf-polivoks"},
+                "score": t_polivoks.finish(),
+            },
+            {
+                "name": "vcf-steiner-brass",
+                "gain": "-5.2dB",
+                "pan": 0.22,
+                "patch": {"extends": "vcf-steiner"},
+                "score": t_steiner.finish(),
             },
 
-            # --- 3. DAC (5 modes inline: sp1200, mpc60, mirage, s950, sk1) ---
+            # --- 2. DWSYNTH (5 inline hybrid modes) + PSYCHO (haas, vitalizer) ---
             {
-                "name": "bass_sp1200", "gain": "-1.6dB", "pan": 0.0,
+                "name": "dw8000-haas-keys",
+                "gain": "-4.8dB",
+                "pan": -0.10,
+                "auto": {
+                    "wv": {"points": pts_list([(32, 0.20), (88, 0.78), (250, 0.45), (370, 0.82)])},
+                },
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "osc", "wave": "saw", "level": 0.64},
-                            {"type": "osc", "wave": "sine", "ratio": 0.5, "level": 0.54},
-                        ],
-                        "filters": [{"kind": "lp", "cutoff": "720Hz", "q": 1.1}],
-                        "amp": "6ms 0 0.92 160ms",
+                        "layers": [{"type": "dwsynth", "dwsynth": {
+                            "kind": "dw8000", "grit": 0.30, "env_amt": 0.50, "spread": 0.68,
+                            "wave": {"value": 0.35, "mod": [{"src": "auto.wv", "amount": 0.55}]},
+                            "cutoff": 0.66, "res": 0.30,
+                        }}],
+                        "amp": "8ms 0 0.86 380ms",
                     },
-                    "fx": [{
-                        "type": "dac", "kind": "sp1200",
-                        "clock": {"value": 0.0, "mod": [{"src": "auto.clk", "amount": 1.0}]},
-                        "filter": 0.78, "grit": 0.42, "res": 0.28, "stereo": 0.20, "mix": 0.78,
-                    }],
+                    "fx": ["psycho kind=haas intensity=0.55 freq=0.52 motion=0.62 sub_mono=1.0 spread=0.80 mix=0.72"],
                 },
-                "auto": {"clk": {"points": pts_list(sp_clk_pts)}},
-                "score": t_bass_sp.finish(),
+                "score": t_dw8000.finish(),
             },
             {
-                "name": "kick_sp1200", "gain": "-0.8dB", "pan": 0.0,
-                "patch": {
-                    "synth": {"layers": [{"type": "drum", "decay": "460ms", "sweep": 1.7}], "amp": "1ms 0 1 400ms"},
-                    "fx": ["dac kind=sp1200 clock=0.68 filter=0.80 grit=0.45 res=0.25 stereo=0.0 mix=0.72"],
-                },
-                "score": t_kick_sp.finish(),
-            },
-            {
-                "name": "snare_mpc60", "gain": "-3.5dB", "pan": 0.06,
-                "patch": {
-                    "synth": {"layers": [{"type": "snare", "snare": {"kind": "snare", "wires": 0.74, "shell": 0.76, "damp": 0.18}}], "amp": "1ms 0 1 240ms"},
-                    "fx": ["dac kind=mpc60 clock=0.76 filter=0.82 grit=0.40 res=0.22 stereo=0.30 mix=0.82"],
-                },
-                "score": t_snare_mpc.finish(),
-            },
-            {
-                "name": "pad_mirage_8bit", "gain": "-5.2dB", "pan": 0.0,
+                "name": "esq1-vitalizer-stabs",
+                "gain": "-5.6dB",
+                "pan": 0.18,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "strings", "strings": {"kind": "solina", "ensemble": 0.72, "swell": 0.35}}],
-                        "amp": "60ms 0 0.86 480ms",
+                        "layers": [{"type": "dwsynth", "dwsynth": {
+                            "kind": "esq1", "grit": 0.48, "env_amt": 0.62, "spread": 0.74,
+                            "wave": 0.56, "cutoff": 0.70, "res": 0.36,
+                        }}],
+                        "amp": "4ms 0 0.88 260ms",
                     },
-                    "fx": [{
-                        "type": "dac", "kind": "mirage", "clock": 0.62,
-                        "filter": {"value": 0.0, "mod": [{"src": "auto.flt", "amount": 1.0}]},
-                        "grit": 0.48, "res": 0.58, "stereo": 0.60, "mix": 0.88,
-                    }],
+                    "fx": ["psycho kind=vitalizer intensity=0.62 freq=0.55 motion=0.50 sub_mono=1.0 spread=0.75 mix=0.78"],
                 },
-                "auto": {"flt": {"points": pts_list(mir_flt_pts)}},
-                "score": t_dac_mirage.finish(),
+                "score": t_esq1.finish(),
             },
             {
-                "name": "arp_s950_12bit", "gain": "-5.5dB", "pan": -0.34,
+                "name": "k3-glass-bells",
+                "gain": "-6.2dB",
+                "pan": -0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "dwsynth", "dwsynth": {
+                            "kind": "k3", "grit": 0.22, "env_amt": 0.42, "spread": 0.82,
+                            "wave": 0.64, "cutoff": 0.74, "res": 0.26,
+                        }}],
+                        "amp": "12ms 0 0.84 520ms",
+                    },
+                    "fx": ["plate kind=emt140 decay=0.62 damp=0.42 mix=0.28"],
+                },
+                "score": t_k3.finish(),
+            },
+            {
+                "name": "microwave-ppg-sweep",
+                "gain": "-5.4dB",
+                "pan": 0.0,
+                "auto": {
+                    "wv": {"points": pts_list([(160, 0.12), (200, 0.88), (232, 0.28), (415, 0.90)])},
+                },
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "dwsynth", "dwsynth": {
+                            "kind": "microwave", "grit": 0.55, "env_amt": 0.48, "spread": 0.84,
+                            "wave": {"value": 0.25, "mod": [{"src": "auto.wv", "amount": 0.68}]},
+                            "cutoff": 0.64, "res": 0.42,
+                        }}],
+                        "amp": "45ms 0 0.86 580ms",
+                    },
+                },
+                "score": t_microwave.finish(),
+            },
+            {
+                "name": "evolver-hybrid-lead",
+                "gain": "-5.2dB",
+                "pan": -0.20,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "dwsynth", "dwsynth": {
+                            "kind": "evolver", "grit": 0.42, "env_amt": 0.55, "spread": 0.66,
+                            "wave": 0.62, "cutoff": 0.72, "res": 0.40,
+                        }}],
+                        "amp": "8ms 0 0.88 320ms",
+                    },
+                },
+                "score": t_evolver.finish(),
+            },
+
+            # --- 3. PSYCHO SHEPARD SPIRAL + FIXED MULTITAP REVERSE HALO ---
+            {
+                "name": "psycho-shepard-cathedral",
+                "gain": "-7.4dB",
+                "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{"type": "osc", "wave": "saw", "level": 0.62}],
-                        "filters": [{"kind": "lp", "cutoff": "2800Hz", "q": 1.5}],
-                        "amp": "3ms 0 0.88 150ms",
+                        "filters": [{"kind": "lp", "cutoff": "2200Hz", "q": 0.8}],
+                        "amp": "120ms 0 0.82 900ms",
                     },
-                    "fx": ["dac kind=s950 clock=0.58 filter=0.68 grit=0.42 res=0.35 stereo=0.55 mix=0.86"],
+                    "fx": ["psycho kind=shepard intensity=0.68 freq=0.52 motion=0.66 sub_mono=1.0 spread=0.86 mix=0.78"],
                 },
-                "score": t_dac_s950.finish(),
+                "score": t_shepard.finish(),
             },
             {
-                "name": "perc_sk1_lofi", "gain": "-6.2dB", "pan": 0.38,
+                "name": "mt-reverse-halo-fixed",
+                "gain": "-6.2dB",
+                "pan": 0.14,
                 "patch": {
-                    "synth": {"layers": [{"type": "pluck", "decay": "0.5s", "bright": 0.75}], "amp": "2ms 0 0.90 120ms"},
-                    "fx": ["dac kind=sk1 clock=0.52 filter=0.70 grit=0.58 res=0.30 stereo=0.65 mix=0.90"],
+                    "synth": {
+                        "layers": [{"type": "epiano", "level": 0.82}],
+                        "amp": "22ms 0 0.84 520ms",
+                    },
+                    "fx": ["multitap kind=reverse time_ms=420 feedback=0.56 tone=0.56 spread=0.88 mix=0.58"],
                 },
-                "score": t_dac_sk1.finish(),
+                "score": t_rev_halo.finish(),
             },
 
-            # --- 4. HARMTREM (5 modes inline: suitcase, brownface, magnatone, optotrem, biastrem) ---
+            # --- 4. DRUMS + PSYCHO SUBPUNCH ---
             {
-                "name": "ht_suitcase_rhodes", "gain": "-4.8dB", "pan": 0.0,
+                "name": "kick-subpunch",
+                "gain": "-1.2dB",
+                "pan": 0.0,
                 "patch": {
-                    "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "rhodes", "bark": 0.28, "bell": 0.55, "trem": 0.0}}], "amp": "25ms 0 0.88 520ms"},
-                    "fx": [{
-                        "type": "harmtrem", "kind": "suitcase",
-                        "rate": {"value": 0.0, "mod": [{"src": "auto.rt", "amount": 1.0}]},
-                        "depth": 0.86, "xover": 0.45, "bias": 0.32, "spread": 0.92, "mix": 0.92,
-                    }],
+                    "extends": "snare-ludwig-kick",
+                    "fx": ["psycho kind=subpunch intensity=0.60 freq=0.44 motion=0.55 sub_mono=1.0 spread=0.30 mix=0.72"],
                 },
-                "auto": {"rt": {"points": pts_list(suit_rt_pts)}},
-                "score": t_ht_suit.finish(),
+                "score": t_kick.finish(),
             },
             {
-                "name": "ht_brownface_gtr", "gain": "-5.0dB", "pan": 0.0,
-                "patch": {
-                    "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli", "bark": 0.45, "bell": 0.45, "trem": 0.0}}], "amp": "12ms 0 0.86 320ms"},
-                    "fx": [{
-                        "type": "harmtrem", "kind": "brownface", "rate": 0.50, "depth": 0.84,
-                        "xover": {"value": 0.0, "mod": [{"src": "auto.xov", "amount": 1.0}]},
-                        "bias": 0.42, "spread": 0.75, "mix": 0.90,
-                    }],
-                },
-                "auto": {"xov": {"points": pts_list(brn_xov_pts)}},
-                "score": t_ht_brown.finish(),
+                "name": "snare-tight",
+                "gain": "-3.2dB",
+                "pan": 0.0,
+                "patch": {"extends": "snare-ludwig"},
+                "score": t_snare.finish(),
             },
             {
-                "name": "ht_magnatone_vib", "gain": "-5.5dB", "pan": 0.0,
+                "name": "hat-crisp",
+                "gain": "-13.4dB",
+                "pan": 0.24,
                 "patch": {
-                    "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "rhodes", "bark": 0.22, "bell": 0.60, "trem": 0.0}}], "amp": "30ms 0 0.86 460ms"},
-                    "fx": ["harmtrem kind=magnatone rate=0.44 depth=0.86 xover=0.48 bias=0.38 spread=0.78 mix=0.92"],
+                    "synth": {
+                        "layers": [{"type": "noise", "level": 0.72}],
+                        "filters": [{"kind": "hp", "cutoff": "5800Hz", "q": 0.8}],
+                        "amp": "1ms 0 1 48ms",
+                    },
                 },
-                "score": t_ht_mag.finish(),
-            },
-            {
-                "name": "ht_optotrem_pad", "gain": "-5.5dB", "pan": 0.0,
-                "patch": {
-                    "synth": {"layers": [{"type": "osc", "wave": "saw", "level": 0.58}], "filters": [{"kind": "lp", "cutoff": "1900Hz", "q": 1.2}], "amp": "14ms 0 0.86 280ms"},
-                    "fx": ["harmtrem kind=optotrem rate=0.62 depth=0.88 xover=0.42 bias=0.34 spread=0.72 mix=0.90"],
-                },
-                "score": t_ht_opto.finish(),
-            },
-            {
-                "name": "ht_biastrem_tweed", "gain": "-5.2dB", "pan": 0.0,
-                "patch": {
-                    "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli", "bark": 0.50, "bell": 0.42, "trem": 0.0}}], "amp": "12ms 0 0.86 300ms"},
-                    "fx": ["harmtrem kind=biastrem rate=0.48 depth=0.82 xover=0.40 bias=0.58 spread=0.70 mix=0.90"],
-                },
-                "score": t_ht_bias.finish(),
+                "score": t_hat.finish(),
             },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-2.6dB",
-                "filter kind=hp cutoff=46Hz",
-                "aura kind=pultec warmth=0.35 amount=0.22 freq=80Hz mix=0.30",
-                "aura kind=iron warmth=0.32 amount=0.25 freq=160Hz mix=0.30",
-                "filter kind=peak cutoff=420Hz q=0.70 gain=-4.0dB",
-                "filter kind=highshelf cutoff=2400Hz gain=5.8dB",
-                "limiter ceiling=-1.3dB",
+                "gain gain=2.2dB",
+                "filter kind=hp cutoff=38Hz",
+                "filter kind=peak cutoff=170Hz q=0.65 gain=-4.8dB",
+                "filter kind=highshelf cutoff=2500Hz gain=5.2dB",
+                "limiter ceiling=-1.2dB",
             ],
         },
     }

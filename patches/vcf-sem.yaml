@@ -1,0 +1,10 @@
+# 1974 Tom Oberheim SEM 12 dB/oct LP->Notch->HP morphing silk pad (z94 vcf)
+synth:
+  layers:
+    - { type: osc, wave: saw, level: 0.62 }
+    - { type: osc, wave: saw, detune: -9, level: 0.54 }
+    - { type: osc, wave: saw, detune: 9, level: 0.54 }
+  amp: "85ms 0 0.86 680ms"
+fx:
+  - "vcf kind=sem cutoff=0.52 res=0.44 morph=0.46 drive=0.26 spread=0.72 mix=1.0"
+  - "plate kind=lex224 decay=0.64 damp=0.46 mix=0.28"

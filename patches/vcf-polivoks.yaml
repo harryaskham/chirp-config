@@ -1,0 +1,8 @@
+# 1982 Soviet Formanta Polivoks snarling op-amp resonant bass/riff (z94 vcf)
+synth:
+  layers:
+    - { type: osc, wave: saw, level: 0.78 }
+    - { type: osc, wave: pulse, width: 0.34, detune: 5, level: 0.48 }
+  amp: "4ms 0 0.90 200ms"
+fx:
+  - "vcf kind=polivoks cutoff=0.48 res=0.62 morph=0.28 drive=0.55 spread=0.48 mix=1.0"

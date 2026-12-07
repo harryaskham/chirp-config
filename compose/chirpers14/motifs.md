@@ -326,3 +326,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `archive` (`wire`, `microcassette`, `vhs`, `acetate`, `optifilm` via `archive-*` patches);
   - `macroosc` (`waveterrain`, `chordbank`, `windowsync`, `swarmdetune`, `twopfm`, live `harmonics` & `timbre` automation);
   - `maximizer` (`inflate`, `ultramax`, `burlclip`, `mbpeak`, `tapeceil`).
+
+### t1 v16 (2026-12-07, live z94 pin `2ec5ecf7` — `vcf`, `dwsynth`, `psycho` & live `multitap-fix`)
+- **Form:** 7-movement D-Dorian Atlas rondo (M1 88 bpm SEM Notch & K3 dawn `0..32b` -> M2 96 bpm Moog 24 dB + MaxxBass & DW-8000 Haas groove `32..96b` -> M3 112 bpm MS-20, Polivoks & ESQ-1 Vitalizer drive `96..160b` -> M4 106 bpm Microwave PPG sweep, Evolver & fixed Reverse Multitap halo `160..232b` -> M5 122 bpm 3/4 Steiner Synthacon waltz `232..280b` -> M6 96 bpm whisper-hushed Shepard-Risset spiral & SEM valley `280..336b` -> M7 return, grand climax & hushed coda `336..464b`; 464 beats, 277.6 s, 15 tracks).
+- **Showcases all three newly live z94 engines (all 15 modes) + live `multitap-fix`:**
+  - `vcf` (`moog24`, `korg35`, `sem`, `polivoks`, `steiner` via 5 new `vcf-*` patches, live `cutoff`/`morph` automation);
+  - `dwsynth` (`dw8000`, `esq1`, `k3`, `microwave`, `evolver`, live `wave` automation);
+  - `psycho` (`maxxbass`, `vitalizer`, `haas`, `shepard`, `subpunch`);
+  - `multitap kind=reverse` re-opened cleanly at `feedback=0.56` on live `z94` with zero runaway drone.

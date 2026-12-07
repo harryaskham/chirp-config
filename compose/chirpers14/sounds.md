@@ -724,3 +724,8 @@ Additive library patches built on newly landed engine features (verified with `t
   - `optical-optigan`, `optical-orchestron`, `optical-chamberlin`, `optical-birotron`, `optical-phonogene`;
   - `archive-wire`, `archive-microcassette`, `archive-vhs`, `archive-acetate`, `archive-optifilm`.
 - Paired with inline `macroosc` (x5) and `maximizer` (x5).
+
+### t1 v16 (z94 pin `2ec5ecf7`)
+- Added 5 `libguard`-clean additive library patches in `chirper-zero` namespace `vcf-*`:
+  - `vcf-moog24`, `vcf-korg35`, `vcf-sem`, `vcf-polivoks`, `vcf-steiner`.
+- Paired with inline `dwsynth` (x5), `psycho` (x5), and fixed `multitap kind=reverse` at `feedback=0.56`.

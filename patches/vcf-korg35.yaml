@@ -1,0 +1,8 @@
+# 1978 Korg MS-20 dual Sallen-Key screaming HP+LP resonant lead (z94 vcf)
+synth:
+  layers:
+    - { type: osc, wave: saw, level: 0.76 }
+    - { type: osc, wave: saw, detune: 8, level: 0.52 }
+  amp: "6ms 0 0.88 220ms"
+fx:
+  - "vcf kind=korg35 cutoff=0.58 res=0.58 morph=0.32 drive=0.48 spread=0.42 mix=1.0"

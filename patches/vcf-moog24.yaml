@@ -1,0 +1,8 @@
+# 1965 Bob Moog 24 dB/oct 4-pole nonlinear transistor ladder synth (z94 vcf)
+synth:
+  layers:
+    - { type: osc, wave: saw, level: 0.72 }
+    - { type: osc, wave: square, detune: -1200, level: 0.34 }
+  amp: "8ms 0 0.90 280ms"
+fx:
+  - "vcf kind=moog24 cutoff=0.44 res=0.52 morph=0.55 drive=0.42 spread=0.30 mix=1.0"
