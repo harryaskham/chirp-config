@@ -1,0 +1,30 @@
+{
+  "about": "Swinging cathedral bell/censer Doppler arc with twin forward/backward velocity peaks (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.76
+      },
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.48,
+        "detune": 6
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3400Hz",
+        "q": 0.75
+      }
+    ],
+    "amp": "18ms 0 0.88 420ms"
+  },
+  "fx": [
+    "doppler kind=pendulum speed=0.62 distance=0.30 air=0.46 width=0.84 rate=0.34 mix=0.86",
+    "plate kind=lex224 decay=0.70 damp=0.34 drive=0.24 predelay=0.14 spread=0.86 mix=0.44"
+  ]
+}

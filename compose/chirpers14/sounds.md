@@ -609,3 +609,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/horn-telephone.yaml` | `type: osc` + `horn` | `telephone` | 1955 Western Electric 500-series carbon-button handset bandpass synth | `chirpers14-t3` v4 |
 | `patches/horn-piano.yaml` | `type: osc` + `horn` + `phasebank` | `piano` + `biphase` | Open-lid Steinway spruce soundboard & 6 sympathetic cast-iron harp resonators | `chirpers14-t3` v4 |
 | `patches/horn-underwater.yaml` | `type: osc` + `horn` + `phasebank` | `underwater` + `compacta` | Submarine hydrophone deep-water absorption & ceramic pool-wall pressure dome | `chirpers14-t3` v4 |
+
+## 1987-1991 LA digital workstations & 3D Doppler spatial motion (`lasynth`, `doppler`, pin `6aec0618`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/lasynth-fantasia.yaml` | `type: lasynth` + `plate` | `fantasia` + `lex224` | 1987 Roland D-50 Fantasia crystal bell-chiff + warm LA saw pad through Lexicon 224X | `chirpers14-t3` v5 |
+| `patches/lasynth-staccato.yaml` | `type: lasynth` + `plate` | `staccato` + `emt240` | 1987 Roland D-50 Staccato Heaven pizzicato chime + airy fifth choir through EMT 240 | `chirpers14-t3` v5 |
+| `patches/lasynth-transwave.yaml` | `type: lasynth` + `plate` | `transwave` + `quantec` | 1989 Ensoniq VFX / SD-1 16-frame harmonic-spectrum Transwave scanner through Quantec | `chirpers14-t3` v5 |
+| `patches/lasynth-waveseq.yaml` | `type: lasynth` + `plate` | `waveseq` + `ecoplate` | 1990 Korg Wavestation 4-step crossfaded harmonic wave-sequencer through Ecoplate II | `chirpers14-t3` v5 |
+| `patches/lasynth-jdglass.yaml` | `type: lasynth` + `plate` | `jdglass` + `emt140` | 1991 Roland JD-800 4-partial crystal-glass shimmer & attack ping through EMT 140 | `chirpers14-t3` v5 |
+| `patches/doppler-flyby.yaml` | `type: osc` + `doppler` | `flyby` | 3D roadside pass-by Doppler pitch-plunge & atmospheric air-absorption lead | `chirpers14-t3` v5 |
+| `patches/doppler-orbit.yaml` | `type: osc` + `doppler` + `plate` | `orbit` + `emt240` | Elliptical planetary/carousel Doppler whirl with figure-8 depth modulation | `chirpers14-t3` v5 |
+| `patches/doppler-pendulum.yaml` | `type: osc` + `doppler` + `plate` | `pendulum` + `lex224` | Swinging cathedral bell/censer Doppler arc through Lexicon 224X plate | `chirpers14-t3` v5 |
+| `patches/doppler-spiral.yaml` | `type: osc` + `doppler` + `plate` | `spiral` + `quantec` | Accelerating logarithmic Doppler vortex diving from distant fog through Quantec | `chirpers14-t3` v5 |
+| `patches/doppler-bounce.yaml` | `type: osc` + `doppler` + `plate` | `bounce` + `ecoplate` | 3D ballistic ricochet Doppler trajectory with stereo distance hops through Ecoplate II | `chirpers14-t3` v5 |

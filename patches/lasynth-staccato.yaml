@@ -1,0 +1,23 @@
+{
+  "about": "1987 Roland D-50 Staccato Heaven snappy metallic pizzicato attack + airy fifth choir through EMT 240 gold plate (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lasynth",
+        "lasynth": {
+          "kind": "staccato",
+          "cutoff": 0.8,
+          "morph": 0.48,
+          "shimmer": 0.66,
+          "res": 0.3,
+          "attack": 0.86,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "4ms 0 0.90 360ms"
+  },
+  "fx": [
+    "plate kind=emt240 decay=0.58 damp=0.35 drive=0.28 predelay=0.10 spread=0.84 mix=0.42"
+  ]
+}

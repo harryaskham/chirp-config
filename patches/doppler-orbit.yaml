@@ -1,0 +1,30 @@
+{
+  "about": "3D elliptical planetary/carousel Doppler whirl with figure-8 depth modulation (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.7
+      },
+      {
+        "type": "osc",
+        "wave": "sine",
+        "level": 0.55,
+        "detune": -5
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3200Hz",
+        "q": 0.8
+      }
+    ],
+    "amp": "16ms 0 0.88 380ms"
+  },
+  "fx": [
+    "doppler kind=orbit speed=0.58 distance=0.32 air=0.42 width=0.88 rate=0.38 mix=0.85",
+    "plate kind=emt240 decay=0.58 damp=0.36 drive=0.24 predelay=0.10 spread=0.84 mix=0.36"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "about": "Accelerating logarithmic Doppler vortex diving from distant fog into close-mic intimacy (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.72
+      },
+      {
+        "type": "osc",
+        "wave": "square",
+        "level": 0.36,
+        "detune": -6
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3000Hz",
+        "q": 0.9
+      }
+    ],
+    "amp": "22ms 0 0.88 460ms"
+  },
+  "fx": [
+    "doppler kind=spiral speed=0.72 distance=0.35 air=0.54 width=0.90 rate=0.32 mix=0.88",
+    "plate kind=quantec decay=0.68 damp=0.38 drive=0.22 predelay=0.12 spread=0.86 mix=0.42"
+  ]
+}

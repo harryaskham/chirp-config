@@ -1,0 +1,23 @@
+{
+  "about": "1991 Roland JD-800 4-partial crystal-glass shimmer & metallic attack ping through EMT 140 steel plate (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lasynth",
+        "lasynth": {
+          "kind": "jdglass",
+          "cutoff": 0.84,
+          "morph": 0.54,
+          "shimmer": 0.76,
+          "res": 0.34,
+          "attack": 0.88,
+          "spread": 0.8
+        }
+      }
+    ],
+    "amp": "4ms 0 0.90 380ms"
+  },
+  "fx": [
+    "plate kind=emt140 decay=0.64 damp=0.30 drive=0.32 predelay=0.12 spread=0.86 mix=0.44"
+  ]
+}

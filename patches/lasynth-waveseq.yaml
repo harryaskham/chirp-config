@@ -1,0 +1,23 @@
+{
+  "about": "1990 Korg Wavestation rhythmic 4-step crossfaded harmonic wave-sequencer through Ecoplate II (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lasynth",
+        "lasynth": {
+          "kind": "waveseq",
+          "cutoff": 0.82,
+          "morph": 0.56,
+          "shimmer": 0.68,
+          "res": 0.32,
+          "attack": 0.74,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "6ms 0 0.90 320ms"
+  },
+  "fx": [
+    "plate kind=ecoplate decay=0.50 damp=0.34 drive=0.30 predelay=0.08 spread=0.82 mix=0.38"
+  ]
+}

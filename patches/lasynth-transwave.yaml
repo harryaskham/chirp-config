@@ -1,0 +1,23 @@
+{
+  "about": "1989 Ensoniq VFX / SD-1 16-frame harmonic-spectrum Transwave scanner through Quantec room-plate (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lasynth",
+        "lasynth": {
+          "kind": "transwave",
+          "cutoff": 0.76,
+          "morph": 0.5,
+          "shimmer": 0.64,
+          "res": 0.36,
+          "attack": 0.62,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "14ms 0 0.88 420ms"
+  },
+  "fx": [
+    "plate kind=quantec decay=0.62 damp=0.36 drive=0.22 predelay=0.12 spread=0.85 mix=0.40"
+  ]
+}

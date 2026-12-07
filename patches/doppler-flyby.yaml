@@ -1,0 +1,29 @@
+{
+  "about": "3D roadside pass-by Doppler pitch-plunge & atmospheric air-absorption FX on rich analog saw (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.74
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.52,
+        "detune": 7
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3600Hz",
+        "q": 0.85
+      }
+    ],
+    "amp": "14ms 0 0.90 320ms"
+  },
+  "fx": [
+    "doppler kind=flyby speed=0.68 distance=0.28 air=0.48 width=0.86 rate=0.42 mix=0.86"
+  ]
+}

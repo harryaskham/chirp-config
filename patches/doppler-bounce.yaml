@@ -1,0 +1,30 @@
+{
+  "about": "3D ballistic ricochet Doppler trajectory with crisp distance hops & stereo ping-pong (z89)",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw",
+        "level": 0.74
+      },
+      {
+        "type": "osc",
+        "wave": "tri",
+        "level": 0.5,
+        "detune": 5
+      }
+    ],
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "3800Hz",
+        "q": 0.85
+      }
+    ],
+    "amp": "6ms 0 0.90 260ms"
+  },
+  "fx": [
+    "doppler kind=bounce speed=0.70 distance=0.26 air=0.40 width=0.88 rate=0.54 mix=0.84",
+    "plate kind=ecoplate decay=0.48 damp=0.32 drive=0.28 predelay=0.08 spread=0.82 mix=0.34"
+  ]
+}
