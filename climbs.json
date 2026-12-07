@@ -10392,7 +10392,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Tubes, Vari-Mu Glass, Whistles & Wavefolds",
+      "reference": "chirpers — Analog Monosynths, Console Iron, 8-Bit SID & Timewarp",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10412,7 +10412,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Tubes, Vari-Mu Glass, Whistles & Wavefolds",
+        "title": "Analog Monosynths, Console Iron, 8-Bit SID & Timewarp",
         "track": 4,
         "year": 2026
       },
