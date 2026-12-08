@@ -1,0 +1,20 @@
+{
+  "about": "Anatolian / Turkish triple-course steel Baglama / Saz with tezene plectrum shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "ragastring",
+        "ragastring": {
+          "kind": "baglama",
+          "tarab": 0.74,
+          "body": 0.62,
+          "spread": 0.78,
+          "gamaka": 0.38,
+          "jawari": 0.76,
+          "damp": 0.16
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

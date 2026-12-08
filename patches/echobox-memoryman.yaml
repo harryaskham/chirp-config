@@ -1,0 +1,32 @@
+{
+  "about": "1976 Electro-Harmonix Deluxe Memory Man warm MN3005 BBD chorused echo on Stratocaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.38,
+          "mute": 0.0,
+          "tone": 0.78,
+          "pick": 0.62,
+          "sustain": 0.72,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "echobox",
+      "kind": "memoryman",
+      "time": 0.44,
+      "feedback": 0.56,
+      "mod_depth": 0.54,
+      "tone": 0.52,
+      "spread": 0.8,
+      "mix": 0.56
+    }
+  ]
+}

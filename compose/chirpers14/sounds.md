@@ -1023,3 +1023,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/pipeorgan-bombarde.yaml` | `type: pipeorgan` | `bombarde` | French horizontal En-Chamade 16'/8' Bombarde & Trompette cathedral brass reeds | `chirpers14-t6` v4 |
 | `patches/pipeorgan-voxhumana.yaml` | `type: pipeorgan` | `voxhumana` | 17th-century vocal-formant Vox Humana reed + Bourdon + Tremblant Doux | `chirpers14-t6` v4 |
 | `patches/pipeorgan-bourdon.yaml` | `type: pipeorgan` | `bourdon` | 16'+8'+2-2/3' Baroque stopped wooden oak flutes with hollow lip chiff | `chirpers14-t6` v4 |
+
+## South-Asian, Persian & Anatolian Sympathetic Strings and Vintage BBD/Rack Echoes (`ragastring`, `echobox`, pin `40f73d35`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/ragastring-veena.yaml` | `type: ragastring` | `veena` | South-Indian Carnatic Saraswati Veena with brass-bridge jawari shimmer & gamaka pull | `chirpers14-t2` v20 |
+| `patches/ragastring-esraj.yaml` | `type: ragastring` | `esraj` | North-Indian / Bengali bowed goatskin-belly Esraj & Dilruba with shimmering tarab | `chirpers14-t2` v20 |
+| `patches/ragastring-rubab.yaml` | `type: ragastring` | `rubab` | Afghan / Kashmiri Kabuli carved mulberry skin-belly Rubab with woody gut pluck & tarab | `chirpers14-t2` v20 |
+| `patches/ragastring-baglama.yaml` | `type: ragastring` | `baglama` | Anatolian / Turkish triple-course steel Baglama / Saz with tezene plectrum shimmer | `chirpers14-t2` v20 |
+| `patches/ragastring-setar.yaml` | `type: ragastring` | `setar` | Persian classical fingernail-plucked Setar with crisp riz double-strike & walnut chamber | `chirpers14-t2` v20 |
+| `patches/echobox-memoryman.yaml` | `type: eguitar` + `echobox` | `strat` + `memoryman` | 1976 EHX Deluxe Memory Man warm MN3005 BBD chorused echo on Stratocaster | `chirpers14-t2` v20 |
+| `patches/echobox-dm2.yaml` | `type: eguitar` + `echobox` | `tele` + `dm2` | 1981 Boss DM-2 dark syrupy MN3005 analog slapback echo on Telecaster | `chirpers14-t2` v20 |
+| `patches/echobox-sde3000.yaml` | `type: epiano` + `echobox` | `rhodes` + `sde3000` | 1983 Roland SDE-3000 12-bit modulated rack delay on Rhodes electric piano | `chirpers14-t2` v20 |
+| `patches/echobox-tc2290.yaml` | `type: eguitar` + `echobox` | `lespaul` + `tc2290` | 1985 TC Electronic 2290 dynamic ducking pan-modulated rack delay on Les Paul | `chirpers14-t2` v20 |
+| `patches/echobox-pcm42.yaml` | `type: analog` + `echobox` | `juno` + `pcm42` | 1981 Lexicon PCM-42 12-bit soft-clipping studio rack delay on Juno | `chirpers14-t2` v20 |

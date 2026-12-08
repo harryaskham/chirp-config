@@ -1,0 +1,30 @@
+{
+  "about": "1981 Lexicon PCM-42 12-bit studio rack delay with warm soft-clipping repeats on Juno",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.7,
+          "res": 0.24,
+          "drive": 0.24,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "10ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "echobox",
+      "kind": "pcm42",
+      "time": 0.5,
+      "feedback": 0.56,
+      "mod_depth": 0.42,
+      "tone": 0.64,
+      "spread": 0.74,
+      "mix": 0.54
+    }
+  ]
+}

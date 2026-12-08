@@ -1,0 +1,20 @@
+{
+  "about": "South-Indian Carnatic Saraswati Veena with brass-bridge jawari shimmer & gamaka pull",
+  "synth": {
+    "layers": [
+      {
+        "type": "ragastring",
+        "ragastring": {
+          "kind": "veena",
+          "tarab": 0.76,
+          "body": 0.68,
+          "spread": 0.76,
+          "gamaka": 0.54,
+          "jawari": 0.72,
+          "damp": 0.16
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

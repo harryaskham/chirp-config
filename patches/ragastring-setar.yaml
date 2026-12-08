@@ -1,0 +1,20 @@
+{
+  "about": "Persian classical fingernail-plucked Setar with crisp riz double-strike & walnut chamber",
+  "synth": {
+    "layers": [
+      {
+        "type": "ragastring",
+        "ragastring": {
+          "kind": "setar",
+          "tarab": 0.72,
+          "body": 0.64,
+          "spread": 0.72,
+          "gamaka": 0.44,
+          "jawari": 0.72,
+          "damp": 0.18
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

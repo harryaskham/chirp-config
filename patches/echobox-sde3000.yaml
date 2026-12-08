@@ -1,0 +1,26 @@
+{
+  "about": "1983 Roland SDE-3000 12-bit modulated rack delay on Rhodes electric piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "echobox",
+      "kind": "sde3000",
+      "time": 0.48,
+      "feedback": 0.54,
+      "mod_depth": 0.48,
+      "tone": 0.62,
+      "spread": 0.78,
+      "mix": 0.54
+    }
+  ]
+}

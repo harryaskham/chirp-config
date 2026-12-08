@@ -1,0 +1,20 @@
+{
+  "about": "Afghan / Kashmiri Kabuli carved mulberry skin-belly Rubab with woody gut pluck & tarab",
+  "synth": {
+    "layers": [
+      {
+        "type": "ragastring",
+        "ragastring": {
+          "kind": "rubab",
+          "tarab": 0.7,
+          "body": 0.66,
+          "spread": 0.7,
+          "gamaka": 0.34,
+          "jawari": 0.58,
+          "damp": 0.2
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

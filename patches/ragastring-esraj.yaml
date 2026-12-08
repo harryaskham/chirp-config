@@ -1,0 +1,20 @@
+{
+  "about": "North-Indian / Bengali bowed goatskin-belly Esraj & Dilruba with shimmering tarab",
+  "synth": {
+    "layers": [
+      {
+        "type": "ragastring",
+        "ragastring": {
+          "kind": "esraj",
+          "tarab": 0.8,
+          "body": 0.72,
+          "spread": 0.74,
+          "gamaka": 0.5,
+          "jawari": 0.62,
+          "damp": 0.14
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  }
+}

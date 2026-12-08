@@ -1,0 +1,32 @@
+{
+  "about": "1985 TC Electronic 2290 dynamic ducking pan-modulated rack delay on Les Paul",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.72,
+          "mute": 0.08,
+          "tone": 0.78,
+          "pick": 0.72,
+          "sustain": 0.76,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "echobox",
+      "kind": "tc2290",
+      "time": 0.4,
+      "feedback": 0.54,
+      "mod_depth": 0.36,
+      "tone": 0.78,
+      "spread": 0.84,
+      "mix": 0.58
+    }
+  ]
+}
