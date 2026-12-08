@@ -1,0 +1,23 @@
+{
+  "about": "Ethiopian 6-string bowl-lyre (krar) with bright tizita skin-head resonance.",
+  "synth": {
+    "layers": [
+      {
+        "type": "griot",
+        "griot": {
+          "kind": "krar",
+          "buzz": 0.34,
+          "tone": 0.74,
+          "knock": 0.38,
+          "decay": 0.62,
+          "body": 0.64,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "2ms 0 0.86 420ms"
+  },
+  "fx": [
+    "chamber kind=emt250 decay=0.44 damp=0.38 spin=0.30 predelay=0.12 spread=0.74 mix=0.20"
+  ]
+}

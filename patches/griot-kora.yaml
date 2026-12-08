@@ -1,0 +1,23 @@
+{
+  "about": "21-string West African Mande kora calabash bridge-harp with shimmering nyamoo buzz.",
+  "synth": {
+    "layers": [
+      {
+        "type": "griot",
+        "griot": {
+          "kind": "kora",
+          "buzz": 0.3,
+          "tone": 0.66,
+          "knock": 0.36,
+          "decay": 0.72,
+          "body": 0.7,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "2ms 0 0.88 520ms"
+  },
+  "fx": [
+    "chamber kind=lex480 decay=0.46 damp=0.42 spin=0.35 predelay=0.12 spread=0.76 mix=0.22"
+  ]
+}

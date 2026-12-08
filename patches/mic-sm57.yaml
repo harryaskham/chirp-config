@@ -1,0 +1,22 @@
+{
+  "about": "Punchy electric clavinet driven through a 1965 Shure SM57 Unidyne III cardioid mic.",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "hardness": 0.68,
+          "pickup": 0.72,
+          "damper": 0.25,
+          "mech": 0.35,
+          "decay": 0.48
+        }
+      }
+    ],
+    "amp": "2ms 0 0.84 260ms"
+  },
+  "fx": [
+    "mic kind=sm57 proximity=0.52 axis=0.86 tube=0.44 hpf=0.22 spread=0.50 mix=0.94"
+  ]
+}

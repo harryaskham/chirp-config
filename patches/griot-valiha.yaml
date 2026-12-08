@@ -1,0 +1,23 @@
+{
+  "about": "Malagasy giant-bamboo valiha cylindrical tube-zither with crystalline stereo strings.",
+  "synth": {
+    "layers": [
+      {
+        "type": "griot",
+        "griot": {
+          "kind": "valiha",
+          "buzz": 0.2,
+          "tone": 0.8,
+          "knock": 0.28,
+          "decay": 0.76,
+          "body": 0.66,
+          "spread": 0.82
+        }
+      }
+    ],
+    "amp": "2ms 0 0.88 580ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.52 damp=0.36 spin=0.36 predelay=0.14 spread=0.80 mix=0.24"
+  ]
+}

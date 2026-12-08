@@ -1,0 +1,23 @@
+{
+  "about": "Concert harp filigree captured through a 1953 AKG C12 brass-capsule tube condenser.",
+  "synth": {
+    "layers": [
+      {
+        "type": "harp",
+        "harp": {
+          "kind": "concert",
+          "position": 0.42,
+          "damp": 0.28,
+          "symp": 0.52,
+          "body": 0.64,
+          "flesh": 0.48,
+          "decay": 0.72
+        }
+      }
+    ],
+    "amp": "2ms 0 0.86 560ms"
+  },
+  "fx": [
+    "mic kind=c12 proximity=0.44 axis=0.90 tube=0.40 hpf=0.20 spread=0.66 mix=0.92"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "about": "Gritty blues reed/organ riff projected through a 1949 Shure 520 Green Bullet crystal mic.",
+  "synth": {
+    "layers": [
+      {
+        "type": "harmonica",
+        "harmonica": {
+          "kind": "blues",
+          "breath": 0.74,
+          "bend": 0.0,
+          "cup": 0.45,
+          "vibrato": 0.32,
+          "bullet": 0.25
+        }
+      }
+    ],
+    "amp": "12ms 0 0.84 320ms"
+  },
+  "fx": [
+    "mic kind=bullet proximity=0.68 axis=0.84 tube=0.62 hpf=0.28 spread=0.48 mix=0.94"
+  ]
+}

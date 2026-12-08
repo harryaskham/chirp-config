@@ -1,0 +1,15 @@
+{
+  "about": "Warm grand piano close-miked through a 1949 Neumann U47 VF14 pentode-tube condenser.",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "level": 0.86
+      }
+    ],
+    "amp": "6ms 0 0.86 520ms"
+  },
+  "fx": [
+    "mic kind=u47 proximity=0.58 axis=0.82 tube=0.46 hpf=0.14 spread=0.56 mix=0.92"
+  ]
+}

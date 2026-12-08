@@ -349,3 +349,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `chamber` (`capitol`, `goldstar`, `lex480`, `emt250`, `musikverein` via 5 new `chamber-*` patches);
   - `griot` (`kora`, `ngoni`, `krar`, `valiha`, `nyatiti` inline);
   - `mic` (`u47`, `ribbon44`, `c12`, `sm57`, `bullet` inline).
+
+### t3 v10 (2026-12-08, live z95 pin `eaede739` — `griot`, `mic`, `electra`, `chamber`)
+- **Form:** Keeps `t3`'s F# Lydian Canopy sonic world and 2:4:3 metric modulation (440 beats, 224.05 s, 19 tracks, 3115 voices): S1 (80 bpm 5/4 Kora / U47 / Ribbon44 / C12 / Krar / Nyatiti opening) -> S2 (160 bpm 4/4 Rhodesbass / RMI / CP-30 / SM57 / Capitol DnB with 12-bar Bullet / Gold Star / Ngoni halftime bridge) -> S3 (120 bpm 7/8 A Lydian Valiha / Claviset / Hohner T / EMT 250 / Krar showcase) -> S4 (80 bpm 5/4 hushed Valiha / Krar / Nyatiti / U47 valley) -> S5 (160 bpm 4/4 full return) -> S6 (80 bpm 5/4 transfigured Kora / Ribbon44 / Musikverein coda decaying to -110.2 dBFS).
+- **Showcases all four newly live z95 engines (all 20 modes):**
+  - `griot` (`kora`, `ngoni`, `krar`, `valiha`, `nyatiti` via 5 new `griot-*` patches, live `buzz`/`tone` automation);
+  - `mic` (`u47`, `ribbon44`, `c12`, `sm57`, `bullet` via 5 new `mic-*` patches);
+  - `electra` (`rhodesbass`, `rmi`, `claviset`, `hohnert`, `cp30` inline with live `bark`/`trem` automation);
+  - `chamber` (`capitol`, `goldstar`, `lex480`, `emt250`, `musikverein` inline).

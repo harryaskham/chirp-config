@@ -1,0 +1,20 @@
+{
+  "about": "Kenyan Luo 8-string ceremonial bass-lyre (nyatiti) with cowhide thump & metallic gara ring.",
+  "synth": {
+    "layers": [
+      {
+        "type": "griot",
+        "griot": {
+          "kind": "nyatiti",
+          "buzz": 0.26,
+          "tone": 0.5,
+          "knock": 0.54,
+          "decay": 0.74,
+          "body": 0.78,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "3ms 0 0.90 480ms"
+  }
+}

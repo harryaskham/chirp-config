@@ -1,0 +1,23 @@
+{
+  "about": "Lush orchestral string choir captured through a 1931 RCA 44-BX figure-8 aluminum ribbon.",
+  "synth": {
+    "layers": [
+      {
+        "type": "strings",
+        "strings": {
+          "kind": "chamber",
+          "ensemble": 0.68,
+          "rosin": 0.34,
+          "spread": 0.76,
+          "bow_pos": 0.45,
+          "swell": 0.65,
+          "vibrato": 0.38
+        }
+      }
+    ],
+    "amp": "55ms 0 0.84 620ms"
+  },
+  "fx": [
+    "mic kind=ribbon44 proximity=0.64 axis=0.72 tube=0.38 hpf=0.16 spread=0.62 mix=0.92"
+  ]
+}

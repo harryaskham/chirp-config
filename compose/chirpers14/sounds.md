@@ -759,3 +759,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/chamber-lex480.yaml` | `type: choir` + `chamber` | `cathedral` + `lex480` | 1986 Lexicon 480L Random Hall with spin modulation on choir pad | `chirpers14-t4` v8 |
 | `patches/chamber-emt250.yaml` | `type: guitar` + `chamber` | `nylon` + `emt250` | 1976 EMT 250 electronic digital reverb on nylon guitar | `chirpers14-t4` v8 |
 | `patches/chamber-musikverein.yaml` | `type: strings` + `chamber` | `symphony` + `musikverein` | 1870 Vienna Musikverein Golden Hall acoustics on strings | `chirpers14-t4` v8 |
+
+## African griot harps & vintage studio microphones (`griot`, `mic`, pin `eaede739`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/griot-kora.yaml` | `type: griot` + `chamber` | `kora` + `lex480` | 21-string West African Mande kora calabash bridge-harp with nyamoo buzz | `chirpers14-t3` v10 |
+| `patches/griot-ngoni.yaml` | `type: griot` + `chamber` | `ngoni` + `capitol` | Malian kamale ngoni taut goat-skin gourd harp-lute pluck | `chirpers14-t3` v10 |
+| `patches/griot-krar.yaml` | `type: griot` + `chamber` | `krar` + `emt250` | Ethiopian 6-string bowl-lyre with bright tizita skin-head resonance | `chirpers14-t3` v10 |
+| `patches/griot-valiha.yaml` | `type: griot` + `chamber` | `valiha` + `musikverein` | Malagasy giant-bamboo cylindrical tube-zither with stereo strings | `chirpers14-t3` v10 |
+| `patches/griot-nyatiti.yaml` | `type: griot` | `nyatiti` | Kenyan Luo 8-string ceremonial bass-lyre with cowhide thump & gara ring | `chirpers14-t3` v10 |
+| `patches/mic-u47.yaml` | `type: epiano` + `mic` | `u47` | Warm electric piano close-miked through 1949 Neumann U47 VF14 tube condenser | `chirpers14-t3` v10 |
+| `patches/mic-ribbon44.yaml` | `type: strings` + `mic` | `chamber` + `ribbon44` | Chamber strings captured through 1931 RCA 44-BX figure-8 aluminum ribbon | `chirpers14-t3` v10 |
+| `patches/mic-c12.yaml` | `type: harp` + `mic` | `concert` + `c12` | Concert harp captured through 1953 AKG C12 brass-capsule tube condenser | `chirpers14-t3` v10 |
+| `patches/mic-sm57.yaml` | `type: struck` + `mic` | `clavinet` + `sm57` | Clavinet chops driven through 1965 Shure SM57 Unidyne III cardioid mic | `chirpers14-t3` v10 |
+| `patches/mic-bullet.yaml` | `type: harmonica` + `mic` | `blues` + `bullet` | Blues harmonica projected through 1949 Shure 520 Green Bullet crystal mic | `chirpers14-t3` v10 |
