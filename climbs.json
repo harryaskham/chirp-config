@@ -10469,7 +10469,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B Phrygian Chamber Noir — Orchestral Woodwinds, Whammy Glide & Desert Dub",
+      "reference": "chirpers — B Phrygian Brass Noir — Symphonic Brass, Analog Drum Machines, Hex Guitar Synths & SP-404 DJFX",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10489,7 +10489,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Chamber Noir — Orchestral Woodwinds, Whammy Glide & Desert Dub",
+        "title": "B Phrygian Brass Noir — Symphonic Brass, Analog Drum Machines, Hex Guitar Synths & SP-404 DJFX",
         "track": 6,
         "year": 2026
       },
