@@ -1,0 +1,28 @@
+{
+  "about": "2004 Hermida Zendrive / Dumble ODS creamy vocal midrange fusion overdrive on guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.38,
+          "body": 0.56
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "overdrive",
+      "kind": "zendrive",
+      "gain": 0.76,
+      "tone": 0.64,
+      "voice": 0.74,
+      "headroom": 0.78,
+      "spread": 0.68,
+      "mix": 1.0
+    }
+  ]
+}

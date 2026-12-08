@@ -1,0 +1,20 @@
+{
+  "about": "1970 Yamaha YC-45D / Ace Tone TOP-5 Japanese psychedelic bright buzz-reed organ",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "yamahayc",
+          "perc": 0.46,
+          "drive": 0.44,
+          "spread": 0.74,
+          "drawbar": 0.86,
+          "vibrato": 0.54,
+          "swell": 0.9
+        }
+      }
+    ],
+    "amp": "5ms 0 1 180ms"
+  }
+}

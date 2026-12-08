@@ -1,0 +1,26 @@
+{
+  "about": "1973 Maestro Echoplex EP-3 discrete JFET warm preamp sheen on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "overdrive",
+      "kind": "ep3",
+      "gain": 0.52,
+      "tone": 0.58,
+      "voice": 0.44,
+      "headroom": 0.76,
+      "spread": 0.58,
+      "mix": 1.0
+    }
+  ]
+}

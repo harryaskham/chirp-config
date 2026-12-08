@@ -1,0 +1,28 @@
+{
+  "about": "1994 Klon Centaur dual-gang clean/germanium-clip overdrive on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.48,
+          "body": 0.52
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "overdrive",
+      "kind": "klon",
+      "gain": 0.68,
+      "tone": 0.66,
+      "voice": 0.64,
+      "headroom": 0.85,
+      "spread": 0.72,
+      "mix": 1.0
+    }
+  ]
+}

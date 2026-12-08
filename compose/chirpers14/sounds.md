@@ -951,3 +951,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/ringbank-ehxring.yaml` | `osc` + `ringbank` + `chamber` | `ehxring` + `lex480` | 1971 EHX Frequency Analyzer High-Filter glass bell chime | `chirpers14-t3` v12 |
 | `patches/ringbank-ringstinger.yaml` | `guitarsynth` + `ringbank` | `ringstinger` | 1997 Lovetone Ring Stinger full-wave octave-fuzz + VCO ring-mod solo | `chirpers14-t3` v12 |
 | `patches/ringbank-dalek.yaml` | `polysynth` + `ringbank` | `dalek` | 1963 BBC Radiophonic Workshop 24-165 Hz transformer ring mod + AM vocal bandpass | `chirpers14-t3` v12 |
+
+## Theater pipe, Dutch tube & combo organs + boutique overdrive pedals (`comboorgan`, `overdrive`, pin `d87d09b1`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/comboorgan-tibia.yaml` | `type: comboorgan` | `tibia` | 1927 Wurlitzer Hope-Jones theater pipe organ warm hollow tibia clausa + tremulant | `chirpers14-t2` v19 |
+| `patches/comboorgan-lowrey.yaml` | `type: comboorgan` | `lowrey` | 1967 Lowrey Berkshire TBO-1 psychedelic marimba-repeat arpeggio combo organ | `chirpers14-t2` v19 |
+| `patches/comboorgan-philicorda.yaml` | `type: comboorgan` | `philicorda` | 1963 Philips Philicorda GM751 glowing Dutch tube home organ with spring warmth | `chirpers14-t2` v19 |
+| `patches/comboorgan-gibson101.yaml` | `type: comboorgan` | `gibson101` | 1967 Gibson G-101 / Kalamazoo smoky biting Doors-era combo organ | `chirpers14-t2` v19 |
+| `patches/comboorgan-yamahayc.yaml` | `type: comboorgan` | `yamahayc` | 1970 Yamaha YC-45D reedy rock combo organ with sharp pulse drawbars | `chirpers14-t2` v19 |
+| `patches/overdrive-klon.yaml` | `type: guitar` + `overdrive` | `electric` + `klon` | 1994 Klon Centaur clean-blend midrange germanium overdrive on electric guitar | `chirpers14-t2` v19 |
+| `patches/overdrive-rangemaster.yaml` | `type: guitar` + `overdrive` | `electric` + `rangemaster` | 1966 Dallas Rangemaster Germanium treble-boost chime on electric guitar | `chirpers14-t2` v19 |
+| `patches/overdrive-ep3.yaml` | `type: guitar` + `overdrive` | `electric` + `ep3` | 1970 Maestro Echoplex EP-3 JFET studio preamp warmth on electric guitar | `chirpers14-t2` v19 |
+| `patches/overdrive-bluesbreaker.yaml` | `type: guitar` + `overdrive` | `electric` + `bluesbreaker` | 1991 Marshall Bluesbreaker transparent singing soft-clipping overdrive | `chirpers14-t2` v19 |
+| `patches/overdrive-zendrive.yaml` | `type: guitar` + `overdrive` | `electric` + `zendrive` | 2004 Hermida Zendrive Dumble-style asymmetric MOSFET/diode fluid sustain | `chirpers14-t2` v19 |

@@ -1,0 +1,20 @@
+{
+  "about": "1967 Gibson Kalamazoo G-101 Ray Manzarek / Doors crisp biting combo reed organ",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "gibson101",
+          "perc": 0.5,
+          "drive": 0.46,
+          "spread": 0.72,
+          "drawbar": 0.78,
+          "vibrato": 0.42,
+          "swell": 0.84
+        }
+      }
+    ],
+    "amp": "5ms 0 1 180ms"
+  }
+}

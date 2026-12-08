@@ -1,0 +1,28 @@
+{
+  "about": "1965 Dallas Rangemaster OC44 germanium treble booster on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.56,
+          "body": 0.5
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "overdrive",
+      "kind": "rangemaster",
+      "gain": 0.78,
+      "tone": 0.82,
+      "voice": 0.78,
+      "headroom": 0.52,
+      "spread": 0.6,
+      "mix": 1.0
+    }
+  ]
+}

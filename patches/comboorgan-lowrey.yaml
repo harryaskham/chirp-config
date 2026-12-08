@@ -1,0 +1,20 @@
+{
+  "about": "1966 Lowrey Berkshire Deluxe marimba-repeat pulse & silky orchestral organ tabs",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "lowrey",
+          "perc": 0.7,
+          "drive": 0.3,
+          "spread": 0.74,
+          "drawbar": 0.66,
+          "vibrato": 0.54,
+          "swell": 0.76
+        }
+      }
+    ],
+    "amp": "6ms 0 1 200ms"
+  }
+}

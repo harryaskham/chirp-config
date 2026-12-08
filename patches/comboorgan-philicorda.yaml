@@ -1,0 +1,20 @@
+{
+  "about": "1963 Philips Philicorda GM751 warm Dutch vacuum-tube combo organ & wooden cabinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "philicorda",
+          "perc": 0.38,
+          "drive": 0.42,
+          "spread": 0.76,
+          "drawbar": 0.6,
+          "vibrato": 0.48,
+          "swell": 0.72
+        }
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  }
+}

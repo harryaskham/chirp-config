@@ -1,0 +1,20 @@
+{
+  "about": "1927 Mighty Wurlitzer Theater Pipe Organ 16'/8'/4'/2' Tibia Clausa + cinema tremulant",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "tibia",
+          "perc": 0.5,
+          "drive": 0.26,
+          "spread": 0.8,
+          "drawbar": 0.58,
+          "vibrato": 0.62,
+          "swell": 0.7
+        }
+      }
+    ],
+    "amp": "10ms 0 1 240ms"
+  }
+}
