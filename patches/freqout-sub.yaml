@@ -1,0 +1,32 @@
+{
+  "about": "Santana / Gary Moore warm fundamental & sub-octave cabinet coupling on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.44,
+          "palm": 0.05,
+          "pickup": 0.32,
+          "bend": 0.0,
+          "fret": 0.22,
+          "body": 0.6
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "freqout",
+      "kind": "sub",
+      "gain": 0.78,
+      "onset": 0.4,
+      "tone": 0.58,
+      "drive": 0.38,
+      "spread": 0.66,
+      "mix": 0.82
+    }
+  ]
+}

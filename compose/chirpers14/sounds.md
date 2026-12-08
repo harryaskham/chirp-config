@@ -889,3 +889,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/oilcan-wire.yaml` | `solostrings` + `oilcan` | `viola` + `wire` | 1949 stainless steel-wire recorder echo over Venetian alto viola | `chirpers14-t5` v2 |
 | `patches/oilcan-tube.yaml` | `solostrings` + `oilcan` | `cello` + `tube` | 1956 studio coiled acoustic-pipe echo over Goffriller solo cello | `chirpers14-t5` v2 |
 | `patches/oilcan-mercury.yaml` | `polysynth` + `oilcan` | `matrix12` + `mercury` | 1951 ultrasonic piezoelectric mercury-column echo over Matrix-12 glass pad | `chirpers14-t5` v2 |
+
+## Solo concert strings, acoustic amp feedback & flagship analog polysynths (`solostrings`, `freqout`, `polysynth`, pin `ce5ea7ae`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/solostrings-strad.yaml` | `type: solostrings` | `strad` | 1715 Cremona Stradivarius solo violin with coupled wooden corpus & soloist vibrato | `chirpers14-t4` v10 |
+| `patches/solostrings-viola.yaml` | `type: solostrings` | `viola` | 1690 Venetian alto viola with darker smoky spruce/maple chest & warm bridge | `chirpers14-t4` v10 |
+| `patches/solostrings-cello.yaml` | `type: solostrings` | `cello` | 1700 Matteo Goffriller solo concert cello with deep 66/134/215 Hz chest resonance | `chirpers14-t4` v10 |
+| `patches/solostrings-spiccato.yaml` | `type: solostrings` | `spiccato` | Concert solo bouncing off-the-string spiccato bow for virtuosic classical/film ostinatos | `chirpers14-t4` v10 |
+| `patches/solostrings-collegno.yaml` | `type: solostrings` | `collegno` | Extended film-score col legno battuto wood-stick strike & icy sul ponticello harmonics | `chirpers14-t4` v10 |
+| `patches/freqout-natural.yaml` | `type: guitar` + `freqout` | `electric` + `natural` | 2017 DigiTech FreqOut Natural pitch-tracked amp feedback bloom on electric guitar | `chirpers14-t4` v10 |
+| `patches/freqout-sub.yaml` | `type: guitar` + `freqout` | `electric` + `sub` | Santana / Gary Moore warm fundamental & sub-octave cabinet coupling on electric guitar | `chirpers14-t4` v10 |
+| `patches/freqout-fifth.yaml` | `type: guitar` + `freqout` | `electric` + `fifth` | 3rd-harmonic (+19 st) Hendrix / Gilmour singing musical twelfth feedback on guitar | `chirpers14-t4` v10 |
+| `patches/freqout-second.yaml` | `type: guitar` + `freqout` | `electric` + `second` | 5th-harmonic (+28 st) shoegaze / Fripp crystalline upper-harmonic feedback halo | `chirpers14-t4` v10 |
+| `patches/freqout-bossdf2.yaml` | `type: analog` + `freqout` | `prophet5` + `bossdf2` | 1985 Boss DF-2 Super Feedbacker & Distortion sustained singing feedback lead | `chirpers14-t4` v10 |
+| `patches/polysynth-jupiter8.yaml` | `type: polysynth` | `jupiter8` | 1981 Roland Jupiter-8 dual-VCO audio-rate X-MOD + IR3109 glossy analog pad | `chirpers14-t4` v10 |
+| `patches/polysynth-memorymoog.yaml` | `type: polysynth` | `memorymoog` | 1982 Moog Memorymoog Plus massive 3-VCO stack + saturated 24 dB transistor ladder | `chirpers14-t4` v10 |
+| `patches/polysynth-polysix.yaml` | `type: polysynth` | `polysix` | 1981 Korg Polysix saw/PWM + sub into warm SSM2044 lowpass + 3-phase BBD Ensemble | `chirpers14-t4` v10 |
+| `patches/polysynth-chroma.yaml` | `type: polysynth` | `chroma` | 1982 Rhodes Chroma dual-VCO hard-sync & ring-mod brass lead/chords | `chirpers14-t4` v10 |
+| `patches/polysynth-matrix12.yaml` | `type: polysynth` | `matrix12` | 1985 Oberheim Matrix-12 / Xpander dual-VCO + continuously morphing multimode filter | `chirpers14-t4` v10 |

@@ -1,0 +1,20 @@
+{
+  "about": "Extended film-score col legno battuto wood-stick strike & icy sul ponticello harmonics",
+  "synth": {
+    "layers": [
+      {
+        "type": "solostrings",
+        "solostrings": {
+          "kind": "collegno",
+          "rosin": 0.68,
+          "room": 0.54,
+          "spread": 0.76,
+          "pressure": 0.8,
+          "position": 0.8,
+          "vibrato": 0.3
+        }
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  }
+}

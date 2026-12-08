@@ -1,0 +1,20 @@
+{
+  "about": "Concert solo bouncing off-the-string spiccato bow for virtuosic classical/film ostinatos",
+  "synth": {
+    "layers": [
+      {
+        "type": "solostrings",
+        "solostrings": {
+          "kind": "spiccato",
+          "rosin": 0.62,
+          "room": 0.45,
+          "spread": 0.68,
+          "pressure": 0.82,
+          "position": 0.58,
+          "vibrato": 0.25
+        }
+      }
+    ],
+    "amp": "6ms 0 1 160ms"
+  }
+}

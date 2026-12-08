@@ -1,0 +1,20 @@
+{
+  "about": "1715 Cremona Stradivarius solo violin with coupled wooden corpus & soloist vibrato",
+  "synth": {
+    "layers": [
+      {
+        "type": "solostrings",
+        "solostrings": {
+          "kind": "strad",
+          "rosin": 0.48,
+          "room": 0.52,
+          "spread": 0.72,
+          "pressure": 0.76,
+          "position": 0.48,
+          "vibrato": 0.46
+        }
+      }
+    ],
+    "amp": "14ms 0 1 220ms"
+  }
+}

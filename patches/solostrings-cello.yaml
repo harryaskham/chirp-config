@@ -1,0 +1,20 @@
+{
+  "about": "1700 Matteo Goffriller solo concert cello with deep 66/134/215 Hz chest resonance",
+  "synth": {
+    "layers": [
+      {
+        "type": "solostrings",
+        "solostrings": {
+          "kind": "cello",
+          "rosin": 0.5,
+          "room": 0.56,
+          "spread": 0.74,
+          "pressure": 0.78,
+          "position": 0.46,
+          "vibrato": 0.44
+        }
+      }
+    ],
+    "amp": "16ms 0 1 240ms"
+  }
+}

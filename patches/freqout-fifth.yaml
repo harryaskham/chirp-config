@@ -1,0 +1,32 @@
+{
+  "about": "3rd-harmonic (+19 st) Hendrix / Gilmour singing musical twelfth feedback on guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.34,
+          "palm": 0.05,
+          "pickup": 0.68,
+          "bend": 0.0,
+          "fret": 0.28,
+          "body": 0.5
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "freqout",
+      "kind": "fifth",
+      "gain": 0.84,
+      "onset": 0.32,
+      "tone": 0.8,
+      "drive": 0.44,
+      "spread": 0.8,
+      "mix": 0.86
+    }
+  ]
+}

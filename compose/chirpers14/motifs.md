@@ -413,3 +413,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `polysynth` (`jupiter8`, `memorymoog`, `polysix`, `chroma`, `matrix12`, live `cutoff` automation);
   - `solostrings` (`strad`, `viola`, `cello`, `spiccato`, `collegno`, live `vibrato` automation);
   - `freqout` (`natural`, `sub`, `fifth`, `second`, `bossdf2`).
+
+### t4 v10 (2026-12-08, live z100 pin `ce5ea7ae` — `solostrings`, `polysynth`, `freqout`, `oilcan`)
+- **Form:** Keeps `t4`'s Eb Mixolydian / C Dorian 6-movement 6/8 + 4/4 A-B-C-D-B'-A' rondo (360 beats, 228.4 s, 23 tracks, 2216 voices): A (84 bpm 6/8 Cremona & Jupiter-8 dawn: Goffriller Cello, Stradivarius motif, Alto Viola, Jupiter-8, Polysix, FreqOut Second) -> B (118 bpm 4/4 Memorymoog, Chroma, Matrix-12, FreqOut Natural/Sub/Fifth/BossDF2, Tel-Ray/Cooper/Wire oil-can echoes, EPROM pocket) -> C (132 bpm 6/8 virtuosic Spiccato, Col Legno, Stradivarius, Memorymoog bass, Acoustic Tube & Mercury waveguide echoes) -> D (82 bpm 4/4 hushed C-Dorian chamber nocturne: soft Cello, Viola solo, Polysix bed, FreqOut Second) -> B' (118 bpm 4/4 exact 72-beat B reprise) -> A' (84 bpm 6/8 faithful 48-beat A reprise).
+- **Showcases all 20 newly live z100 modes:** 15 new libguard-clean additive patches (`solostrings-strad/viola/cello/spiccato/collegno`, `freqout-natural/sub/fifth/second/bossdf2`, `polysynth-jupiter8/memorymoog/polysix/chroma/matrix12`) plus 5 inline `oilcan` (`telray/cooper/wire/tube/mercury`) tracks.

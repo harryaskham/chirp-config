@@ -1,0 +1,20 @@
+{
+  "about": "1690 Venetian alto viola with darker smoky spruce/maple chest & warm bridge",
+  "synth": {
+    "layers": [
+      {
+        "type": "solostrings",
+        "solostrings": {
+          "kind": "viola",
+          "rosin": 0.46,
+          "room": 0.52,
+          "spread": 0.72,
+          "pressure": 0.74,
+          "position": 0.44,
+          "vibrato": 0.42
+        }
+      }
+    ],
+    "amp": "14ms 0 1 220ms"
+  }
+}

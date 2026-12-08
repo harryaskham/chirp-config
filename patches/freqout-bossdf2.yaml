@@ -1,0 +1,33 @@
+{
+  "about": "1985 Boss DF-2 Super Feedbacker & Distortion sustained singing feedback lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.2,
+          "sub": 0.3,
+          "drive": 0.4,
+          "spread": 0.4,
+          "cutoff": 0.76,
+          "res": 0.24,
+          "mod_amt": 0.2
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "freqout",
+      "kind": "bossdf2",
+      "gain": 0.84,
+      "onset": 0.28,
+      "tone": 0.76,
+      "drive": 0.66,
+      "spread": 0.74,
+      "mix": 0.88
+    }
+  ]
+}

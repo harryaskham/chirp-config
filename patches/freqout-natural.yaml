@@ -1,0 +1,32 @@
+{
+  "about": "2017 DigiTech FreqOut Natural pitch-tracked amp feedback bloom on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.38,
+          "palm": 0.06,
+          "pickup": 0.5,
+          "bend": 0.0,
+          "fret": 0.25,
+          "body": 0.52
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "freqout",
+      "kind": "natural",
+      "gain": 0.8,
+      "onset": 0.36,
+      "tone": 0.74,
+      "drive": 0.36,
+      "spread": 0.76,
+      "mix": 0.84
+    }
+  ]
+}

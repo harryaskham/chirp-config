@@ -1,0 +1,32 @@
+{
+  "about": "5th-harmonic (+28 st) shoegaze / Fripp crystalline upper-harmonic feedback halo",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.4,
+          "palm": 0.06,
+          "pickup": 0.55,
+          "bend": 0.0,
+          "fret": 0.24,
+          "body": 0.55
+        }
+      }
+    ],
+    "amp": "5ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "freqout",
+      "kind": "second",
+      "gain": 0.82,
+      "onset": 0.38,
+      "tone": 0.86,
+      "drive": 0.32,
+      "spread": 0.84,
+      "mix": 0.84
+    }
+  ]
+}
