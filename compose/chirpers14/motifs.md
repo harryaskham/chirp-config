@@ -440,3 +440,10 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t2 v19 (2026-12-08, live z102 pin `d87d09b1` — `comboorgan`, `overdrive`, `ringbank`)
 - **Form:** Keeps `t2`'s D-minor 6-movement 324-beat (201.7 s, 19 tracks, 1910 voices) 4/4 + 126 bpm 3/4 waltz A-B-C-D-B'-A' rondo and `D4-F4-G4-A4-C5-A4-G4-F4` motif: A (76 bpm 4/4 Philicorda tube bass, Wurlitzer Tibia chords, EP-3 JFET motif, Zendrive counter, EHX Ring bell shimmer, Mini-Pops brush air) -> B (114 bpm 4/4 Gibson G-101 lead, Yamaha YC-45D bass, Klon/Rangemaster/Bluesbreaker guitars, Moog MF-102/Gonkulator/Ring Stinger ring-mod synths, TR-808/TR-909/DR-110 pocket) -> C (126 bpm 3/4 Lowrey marimba-repeat psychedelic waltz, Tibia chords, Zendrive melody, EHX Ring & BBC Dalek sidebands) -> D (92 bpm 4/4 hushed Lowrey + Moog MF-102 + Zendrive midnight valley) -> B' (114 bpm 4/4 exact 56-beat B reprise) -> A' (76 bpm 4/4 faithful 36-beat A closing reprise).
 - **Showcases all 15 newly live z102 modes:** 10 new libguard-clean additive patches (`comboorgan-tibia/lowrey/philicorda/gibson101/yamahayc`, `overdrive-klon/rangemaster/ep3/bluesbreaker/zendrive`) plus 5 inline `ringbank` (`moog102/gonkulator/ehxring/ringstinger/dalek`) tracks.
+
+### t5 v3 (2026-12-08, live z103 pin `a75d439a` — `glitchbox`, `latinperc`, `tubebox`)
+- **Form:** Keeps `t5`'s 6-movement Motorik-Carnival 380-beat form (195.43 s, 13 tracks, 3037 voices; 132 bpm 4/4 G Major -> 108 bpm 9/8 E Harmonic Minor pure-Latin percussion & MOOD/Tensor-Vulture showcase -> 148 bpm 4/4 G Mixolydian Salsa drive -> 84 bpm 3/4 hushed Ab Lydian 12-beat ambient MOOD/CT5 valley -> 132 bpm 4/4 full reprise -> 108 bpm 9/8 finale decaying to -180.0 dBFS).
+- **Showcases all three newly live z103 engines (all 15 modes):**
+  - `glitchbox` (`microcosm` with live `activity` automation, `mood`, `tensor`, `countto5`, `kaoss` via 5 new `glitchbox-*` patches);
+  - `latinperc` (`timbales` with live `stroke` automation, `agogo`, `pandeiro`, `bata`, `claves` 3-2 Son clave inline);
+  - `tubebox` (`vulture` with live `drive` automation, `distressor`, `fatso`, `overstayer`, `ampex351` inline).

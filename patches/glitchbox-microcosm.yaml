@@ -1,0 +1,15 @@
+about: "2020 Hologram Microcosm cascading +12/+7 st rhythmic stereo mosaic micro-echoes over warm Rhodes (z103 glitchbox)."
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: rhodes
+        bark: 0.30
+        bell: 0.46
+        trem: 0.14
+        trem_rate: 3.2
+        hammer: 0.44
+        decay: 0.72
+  amp: "a=5ms d=220ms s=0.80 r=280ms"
+fx:
+  - "glitchbox kind=microcosm activity=0.64 size=0.46 tone=0.76 pitch=0.78 spread=0.80 mix=0.58"

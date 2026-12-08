@@ -1,0 +1,15 @@
+about: "2006 Korg Kaoss Pad KP3 rhythmic micro-slice hold + resonant sweeping XY filter over Jupiter-8 (z103 glitchbox)."
+synth:
+  layers:
+    - type: polysynth
+      polysynth:
+        kind: jupiter8
+        detune: 0.30
+        env_amt: 0.48
+        spread: 0.60
+        cutoff: 0.70
+        res: 0.42
+        xmod: 0.16
+  amp: "a=5ms d=180ms s=0.80 r=220ms"
+fx:
+  - "glitchbox kind=kaoss activity=0.72 size=0.40 tone=0.76 pitch=0.68 spread=0.78 mix=0.58"

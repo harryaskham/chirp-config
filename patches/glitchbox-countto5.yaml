@@ -1,0 +1,12 @@
+about: "2015 Montreal Assembly Count to 5 forward-octave + reverse-fifth bird-chirp looper over crystal osc (z103 glitchbox)."
+synth:
+  layers:
+    - type: osc
+      wave: triangle
+    - type: osc
+      wave: sine
+      semi: 12
+      level: 0.38
+  amp: "a=6ms d=220ms s=0.76 r=300ms"
+fx:
+  - "glitchbox kind=countto5 activity=0.68 size=0.42 tone=0.78 pitch=0.76 spread=0.80 mix=0.60"

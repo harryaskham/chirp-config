@@ -1,0 +1,15 @@
+about: "2019 Chase Bliss MOOD Drolo half/double-speed overlapping micro-loop slip over bowed V-Guitar (z103 glitchbox)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: vg8
+        cutoff: 0.70
+        hex: 0.86
+        sweep: 0.42
+        res: 0.40
+        glide: 0.36
+        spread: 0.66
+  amp: "a=16ms d=240ms s=0.82 r=320ms"
+fx:
+  - "glitchbox kind=mood activity=0.62 size=0.54 tone=0.70 pitch=0.72 spread=0.78 mix=0.60"

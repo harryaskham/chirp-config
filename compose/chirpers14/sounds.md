@@ -966,3 +966,14 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/overdrive-ep3.yaml` | `type: guitar` + `overdrive` | `electric` + `ep3` | 1970 Maestro Echoplex EP-3 JFET studio preamp warmth on electric guitar | `chirpers14-t2` v19 |
 | `patches/overdrive-bluesbreaker.yaml` | `type: guitar` + `overdrive` | `electric` + `bluesbreaker` | 1991 Marshall Bluesbreaker transparent singing soft-clipping overdrive | `chirpers14-t2` v19 |
 | `patches/overdrive-zendrive.yaml` | `type: guitar` + `overdrive` | `electric` + `zendrive` | 2004 Hermida Zendrive Dumble-style asymmetric MOSFET/diode fluid sustain | `chirpers14-t2` v19 |
+
+### t5 v3 (z103 pin `a75d439a`)
+- Added 5 `libguard`-clean additive library patches in `chirper-zero` namespace (`glitchbox-*` x5), paired with inline `latinperc` x5 (`timbales`, `agogo`, `pandeiro`, `bata`, `claves`) and inline `tubebox` x5 (`vulture`, `distressor`, `fatso`, `overstayer`, `ampex351`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/glitchbox-microcosm.yaml` | `epiano` + `glitchbox` | `microcosm` | 2020 Hologram Microcosm +12/+7 st rhythmic stereo mosaic over Rhodes | `chirpers14-t5` v3 |
+| `patches/glitchbox-mood.yaml` | `guitarsynth` + `glitchbox` | `mood` | 2019 Chase Bliss MOOD Drolo half/double-speed micro-loop slip over VG-8 | `chirpers14-t5` v3 |
+| `patches/glitchbox-tensor.yaml` | `guitarsynth` + `glitchbox` | `tensor` | 2018 Red Panda Tensor Hann-windowed reverse tape micro-slicer over GR-300 | `chirpers14-t5` v3 |
+| `patches/glitchbox-countto5.yaml` | `osc` + `glitchbox` | `countto5` | 2015 Montreal Assembly CT5 forward-octave + reverse-fifth bird-chirp looper | `chirpers14-t5` v3 |
+| `patches/glitchbox-kaoss.yaml` | `polysynth` + `glitchbox` | `kaoss` | 2006 Korg Kaoss Pad KP3 rhythmic micro-slice + resonant XY filter over Jupiter-8 | `chirpers14-t5` v3 |

@@ -1,0 +1,15 @@
+about: "2018 Red Panda Tensor Hann-windowed real-time reverse tape micro-slicer over GR-300 lead (z103 glitchbox)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr300
+        cutoff: 0.72
+        hex: 0.88
+        sweep: 0.46
+        res: 0.44
+        glide: 0.38
+        spread: 0.64
+  amp: "a=6ms d=200ms s=0.80 r=260ms"
+fx:
+  - "glitchbox kind=tensor activity=0.66 size=0.44 tone=0.74 pitch=0.74 spread=0.78 mix=0.56"
