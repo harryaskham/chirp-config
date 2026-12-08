@@ -1,0 +1,24 @@
+{
+  "about": "1922 Ampico pneumatic tack-felt player piano with gentle roll air shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "carousel",
+        "carousel": {
+          "kind": "ampico",
+          "crank": 0.45,
+          "register": 0.54,
+          "age": 0.32,
+          "perc": 0.72,
+          "cabinet": 0.52,
+          "spread": 0.7
+        },
+        "level": 0.8
+      }
+    ],
+    "amp": "a=3ms d=260ms s=0.62 r=280ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.52 damp=0.40 spin=0.24 predelay=0.22 spread=0.74 mix=0.30"
+  ]
+}

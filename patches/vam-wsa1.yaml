@@ -1,0 +1,24 @@
+{
+  "about": "1995 Technics WSA1 acoustic-modeling coupled resonator shimmer pad/keys",
+  "synth": {
+    "layers": [
+      {
+        "type": "vam",
+        "vam": {
+          "kind": "wsa1",
+          "excite": 0.6,
+          "morph": 0.58,
+          "growl": 0.22,
+          "body": 0.72,
+          "damp": 0.34,
+          "spread": 0.76
+        },
+        "level": 0.78
+      }
+    ],
+    "amp": "a=24ms d=180ms s=0.84 r=320ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.54 damp=0.38 spin=0.28 predelay=0.22 spread=0.78 mix=0.32"
+  ]
+}

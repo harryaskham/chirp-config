@@ -1,0 +1,24 @@
+{
+  "about": "1905 Gavioli & Cie Paris 89-key fairground carousel organ (wooden bourdon/flute + glockenspiel)",
+  "synth": {
+    "layers": [
+      {
+        "type": "carousel",
+        "carousel": {
+          "kind": "gavioli",
+          "crank": 0.62,
+          "register": 0.68,
+          "age": 0.28,
+          "perc": 0.62,
+          "cabinet": 0.54,
+          "spread": 0.76
+        },
+        "level": 0.78
+      }
+    ],
+    "amp": "a=8ms d=90ms s=0.90 r=140ms"
+  },
+  "fx": [
+    "chamber kind=capitol decay=0.38 damp=0.45 spin=0.22 predelay=0.18 spread=0.68 mix=0.24"
+  ]
+}

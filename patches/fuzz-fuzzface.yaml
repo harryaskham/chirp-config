@@ -1,0 +1,31 @@
+{
+  "about": "1966 Dallas-Arbiter Germanium Fuzz Face wool bass/lead synth driven warm & thick",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "level": 0.62,
+        "wave": "saw"
+      },
+      {
+        "type": "osc",
+        "width": 0.38,
+        "level": 0.48,
+        "wave": "pulse",
+        "semi": -12
+      }
+    ],
+    "amp": "a=4ms d=140ms s=0.80 r=110ms",
+    "filters": [
+      {
+        "kind": "lp",
+        "cutoff": "1800Hz",
+        "q": 0.9
+      }
+    ]
+  },
+  "fx": [
+    "fuzz kind=fuzzface fuzz=0.76 bias=0.58 tone=0.52 sag=0.42 spread=0.48 mix=0.88",
+    "filter kind=lp cutoff=6800Hz"
+  ]
+}

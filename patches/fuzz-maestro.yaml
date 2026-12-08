@@ -1,0 +1,23 @@
+{
+  "about": "1962 Gibson Maestro FZ-1 Fuzz-Tone 60s garage-rock razor buzzsaw riff",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "level": 0.75,
+        "wave": "saw"
+      },
+      {
+        "type": "osc",
+        "level": 0.3,
+        "wave": "sine",
+        "semi": -12
+      }
+    ],
+    "amp": "a=3ms d=100ms s=0.76 r=90ms"
+  },
+  "fx": [
+    "fuzz kind=maestro fuzz=0.78 bias=0.48 tone=0.70 sag=0.32 spread=0.50 mix=0.88",
+    "filter kind=lp cutoff=7600Hz"
+  ]
+}

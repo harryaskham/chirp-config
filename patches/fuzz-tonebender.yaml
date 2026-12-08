@@ -1,0 +1,23 @@
+{
+  "about": "1966 Sola Sound Tone Bender Mk II singing 3-transistor British midrange fuzz lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "level": 0.72,
+        "wave": "saw"
+      },
+      {
+        "type": "osc",
+        "level": 0.28,
+        "wave": "triangle",
+        "semi": 12
+      }
+    ],
+    "amp": "a=5ms d=120ms s=0.84 r=130ms"
+  },
+  "fx": [
+    "fuzz kind=tonebender fuzz=0.80 bias=0.52 tone=0.64 sag=0.36 spread=0.54 mix=0.90",
+    "filter kind=lp cutoff=7500Hz"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "1968 Shin-Ei / Univox Super-Fuzz FY-6 octave-doubling mid-scoop psychedelic riff fuzz",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "width": 0.45,
+        "level": 0.68,
+        "wave": "pulse"
+      },
+      {
+        "type": "osc",
+        "detune": 6,
+        "level": 0.42,
+        "wave": "saw"
+      }
+    ],
+    "amp": "a=4ms d=110ms s=0.82 r=100ms"
+  },
+  "fx": [
+    "fuzz kind=superfuzz fuzz=0.82 bias=0.50 tone=0.66 sag=0.38 spread=0.56 mix=0.92",
+    "filter kind=lp cutoff=7800Hz"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "1995 Korg Prophecy MOSS VPM/hard-sync metallic brassy mono lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "vam",
+        "vam": {
+          "kind": "prophecy",
+          "excite": 0.76,
+          "morph": 0.64,
+          "growl": 0.42,
+          "body": 0.58,
+          "damp": 0.28,
+          "spread": 0.68
+        },
+        "level": 0.78
+      }
+    ],
+    "amp": "a=6ms d=110ms s=0.82 r=150ms"
+  },
+  "fx": [
+    "chamber kind=emt250 decay=0.38 damp=0.42 spin=0.22 predelay=0.16 spread=0.70 mix=0.24"
+  ]
+}

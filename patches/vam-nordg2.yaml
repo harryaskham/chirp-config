@@ -1,0 +1,24 @@
+{
+  "about": "2004 Clavia Nord Modular G2 phase-modulated physical-wire cybernetic pluck/lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "vam",
+        "vam": {
+          "kind": "nordg2",
+          "excite": 0.74,
+          "morph": 0.6,
+          "growl": 0.36,
+          "body": 0.6,
+          "damp": 0.28,
+          "spread": 0.7
+        },
+        "level": 0.78
+      }
+    ],
+    "amp": "a=4ms d=130ms s=0.76 r=140ms"
+  },
+  "fx": [
+    "chamber kind=goldstar decay=0.36 damp=0.44 spin=0.22 predelay=0.16 spread=0.68 mix=0.22"
+  ]
+}

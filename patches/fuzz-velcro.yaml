@@ -1,0 +1,23 @@
+{
+  "about": "1995 Z.Vex Fuzz Factory starved-bias gated velcro sputter bass/riff",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "level": 0.7,
+        "wave": "saw"
+      },
+      {
+        "type": "osc",
+        "width": 0.25,
+        "level": 0.45,
+        "wave": "pulse"
+      }
+    ],
+    "amp": "a=2ms d=90ms s=0.72 r=80ms"
+  },
+  "fx": [
+    "fuzz kind=velcro fuzz=0.84 bias=0.28 tone=0.62 sag=0.52 spread=0.58 mix=0.90",
+    "filter kind=lp cutoff=7200Hz"
+  ]
+}

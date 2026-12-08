@@ -1,0 +1,24 @@
+{
+  "about": "1994 Yamaha VL1 virtual-acoustic breath-driven conical reed/brass lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "vam",
+        "vam": {
+          "kind": "vl1",
+          "excite": 0.72,
+          "morph": 0.56,
+          "growl": 0.28,
+          "body": 0.64,
+          "damp": 0.3,
+          "spread": 0.64
+        },
+        "level": 0.8
+      }
+    ],
+    "amp": "a=14ms d=120ms s=0.86 r=180ms"
+  },
+  "fx": [
+    "chamber kind=capitol decay=0.42 damp=0.45 spin=0.24 predelay=0.18 spread=0.68 mix=0.25"
+  ]
+}

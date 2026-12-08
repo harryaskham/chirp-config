@@ -1,0 +1,24 @@
+{
+  "about": "2003 Roland V-Synth VariPhrase formant-shifted COSM crystalline texture",
+  "synth": {
+    "layers": [
+      {
+        "type": "vam",
+        "vam": {
+          "kind": "vsynth",
+          "excite": 0.64,
+          "morph": 0.62,
+          "growl": 0.3,
+          "body": 0.68,
+          "damp": 0.3,
+          "spread": 0.8
+        },
+        "level": 0.76
+      }
+    ],
+    "amp": "a=30ms d=160ms s=0.86 r=340ms"
+  },
+  "fx": [
+    "chamber kind=lex480 decay=0.58 damp=0.36 spin=0.35 predelay=0.24 spread=0.82 mix=0.34"
+  ]
+}

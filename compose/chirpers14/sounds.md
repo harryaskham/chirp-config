@@ -809,3 +809,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/mic-c12.yaml` | `type: harp` + `mic` | `concert` + `c12` | Concert harp captured through 1953 AKG C12 brass-capsule tube condenser | `chirpers14-t3` v10 |
 | `patches/mic-sm57.yaml` | `type: struck` + `mic` | `clavinet` + `sm57` | Clavinet chops driven through 1965 Shure SM57 Unidyne III cardioid mic | `chirpers14-t3` v10 |
 | `patches/mic-bullet.yaml` | `type: harmonica` + `mic` | `blues` + `bullet` | Blues harmonica projected through 1949 Shure 520 Green Bullet crystal mic | `chirpers14-t3` v10 |
+
+## Fairground automata, vintage germanium fuzz & virtual-acoustic synths (`carousel`, `fuzz`, `vam`, pins `0c39a87b` / `71d40cc7`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/carousel-gavioli.yaml` | `type: carousel` + `chamber` | `gavioli` + `capitol` | 1905 Gavioli & Cie Paris 89-key fairground carousel organ with glockenspiel | `chirpers14-t5` v1 |
+| `patches/carousel-draaiorgel.yaml` | `type: carousel` + `chamber` | `draaiorgel` + `goldstar` | 1912 Amsterdam street barrel organ with detuned violin pipes & hand-crank tremolo | `chirpers14-t5` v1 |
+| `patches/carousel-ampico.yaml` | `type: carousel` + `chamber` | `ampico` + `musikverein` | 1922 Ampico pneumatic tack-felt player piano with gentle roll-air shimmer | `chirpers14-t5` v1 |
+| `patches/carousel-orchestrion.yaml` | `type: carousel` + `chamber` | `orchestrion` + `emt250` | 1910 Hupfeld parlor mechanical orchestrion with saloon piano & mandolin rail | `chirpers14-t5` v1 |
+| `patches/carousel-bandorgan.yaml` | `type: carousel` + `chamber` | `bandorgan` + `capitol` | 1924 Wurlitzer 150 brass military fairground band organ with piccolo ranks | `chirpers14-t5` v1 |
+| `patches/fuzz-fuzzface.yaml` | `type: osc` + `fuzz` | `fuzzface` | 1966 Dallas-Arbiter Germanium Fuzz Face wool bass/lead synth | `chirpers14-t5` v1 |
+| `patches/fuzz-tonebender.yaml` | `type: osc` + `fuzz` | `tonebender` | 1966 Sola Sound Tone Bender Mk II singing 3-transistor British midrange fuzz | `chirpers14-t5` v1 |
+| `patches/fuzz-superfuzz.yaml` | `type: osc` + `fuzz` | `superfuzz` | 1968 Shin-Ei / Univox Super-Fuzz FY-6 octave-doubling mid-scoop riff fuzz | `chirpers14-t5` v1 |
+| `patches/fuzz-maestro.yaml` | `type: osc` + `fuzz` | `maestro` | 1962 Gibson Maestro FZ-1 Fuzz-Tone 60s garage-rock razor buzzsaw | `chirpers14-t5` v1 |
+| `patches/fuzz-velcro.yaml` | `type: osc` + `fuzz` | `velcro` | 1995 Z.Vex Fuzz Factory starved-bias gated velcro sputter | `chirpers14-t5` v1 |
+| `patches/vam-vl1.yaml` | `type: vam` + `chamber` | `vl1` + `capitol` | 1994 Yamaha VL1 virtual-acoustic breath-driven conical reed/brass lead | `chirpers14-t5` v1 |
+| `patches/vam-prophecy.yaml` | `type: vam` + `chamber` | `prophecy` + `emt250` | 1995 Korg Prophecy MOSS VPM/hard-sync metallic brassy mono lead | `chirpers14-t5` v1 |
+| `patches/vam-wsa1.yaml` | `type: vam` + `chamber` | `wsa1` + `musikverein` | 1995 Technics WSA1 acoustic-modeling coupled resonator shimmer pad | `chirpers14-t5` v1 |
+| `patches/vam-vsynth.yaml` | `type: vam` + `chamber` | `vsynth` + `lex480` | 2003 Roland V-Synth VariPhrase formant-shifted COSM crystalline texture | `chirpers14-t5` v1 |
+| `patches/vam-nordg2.yaml` | `type: vam` + `chamber` | `nordg2` + `goldstar` | 2004 Clavia Nord Modular G2 phase-modulated physical-wire cybernetic pluck | `chirpers14-t5` v1 |

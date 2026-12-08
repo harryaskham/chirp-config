@@ -1,0 +1,24 @@
+{
+  "about": "1924 Wurlitzer 150 brass military fairground band organ with trumpet reeds & piccolo",
+  "synth": {
+    "layers": [
+      {
+        "type": "carousel",
+        "carousel": {
+          "kind": "bandorgan",
+          "crank": 0.72,
+          "register": 0.78,
+          "age": 0.25,
+          "perc": 0.56,
+          "cabinet": 0.58,
+          "spread": 0.78
+        },
+        "level": 0.76
+      }
+    ],
+    "amp": "a=8ms d=90ms s=0.90 r=130ms"
+  },
+  "fx": [
+    "chamber kind=capitol decay=0.34 damp=0.42 spin=0.18 predelay=0.14 spread=0.66 mix=0.22"
+  ]
+}

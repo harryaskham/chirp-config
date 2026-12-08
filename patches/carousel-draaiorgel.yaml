@@ -1,0 +1,24 @@
+{
+  "about": "1912 Amsterdam street barrel organ (Draaiorgel) with detuned violin/bourdon pipes & hand-crank tremolo",
+  "synth": {
+    "layers": [
+      {
+        "type": "carousel",
+        "carousel": {
+          "kind": "draaiorgel",
+          "crank": 0.7,
+          "register": 0.64,
+          "age": 0.36,
+          "perc": 0.44,
+          "cabinet": 0.56,
+          "spread": 0.78
+        },
+        "level": 0.76
+      }
+    ],
+    "amp": "a=12ms d=100ms s=0.88 r=160ms"
+  },
+  "fx": [
+    "chamber kind=goldstar decay=0.42 damp=0.42 spin=0.28 predelay=0.20 spread=0.72 mix=0.26"
+  ]
+}
