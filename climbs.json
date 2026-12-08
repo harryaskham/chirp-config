@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling",
+      "reference": "chirpers — Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10414,7 +10414,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling",
+        "title": "Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes",
         "track": 4,
         "year": 2026
       },
