@@ -1,0 +1,15 @@
+about: "1971 UREI Cooper Time Cube dual garden-hose stereo slapback over Rhodes Chroma brass (z100 oilcan)."
+synth:
+  layers:
+    - type: polysynth
+      polysynth:
+        kind: chroma
+        detune: 0.44
+        env_amt: 0.56
+        spread: 0.68
+        cutoff: 0.72
+        res: 0.38
+        xmod: 0.54
+  amp: "a=4ms d=180ms s=0.72 r=240ms"
+fx:
+  - "oilcan kind=cooper time_ms=42 feedback=0.28 wobble=0.32 tone=0.66 spread=0.82 mix=0.46"

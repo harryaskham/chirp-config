@@ -1,0 +1,15 @@
+about: "1949 Webster-Chicago stainless steel-wire recorder echo over Venetian alto viola (z100 oilcan)."
+synth:
+  layers:
+    - type: solostrings
+      solostrings:
+        kind: viola
+        rosin: 0.54
+        room: 0.40
+        spread: 0.66
+        pressure: 0.74
+        position: 0.48
+        vibrato: 0.46
+  amp: "a=24ms d=200ms s=0.80 r=280ms"
+fx:
+  - "oilcan kind=wire time_ms=145 feedback=0.42 wobble=0.52 tone=0.58 spread=0.72 mix=0.44"

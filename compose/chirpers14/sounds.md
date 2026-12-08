@@ -878,3 +878,14 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/czsynth-czring.yaml` | `type: czsynth` + `chamber` | `czring` + `musikverein` | 1986 Casio CZ-1 dual-line ring-modulated glassy metallic PD bell | `chirpers14-t3` v11 |
 | `patches/czsynth-vz1.yaml` | `type: czsynth` + `chamber` | `vz1` + `lex480` | 1988 Casio VZ-1 2-module Interactive Phase-Distortion glass lead | `chirpers14-t3` v11 |
 | `patches/czsynth-ht700.yaml` | `type: czsynth` + `chamber` | `ht700` + `musikverein` | 1987 Casio HT-700 Spectrum-Dynamic quantized PD + 4-pole analog VCF | `chirpers14-t3` v11 |
+
+### t5 v2 (z100 pin `ce5ea7ae`)
+- Added 5 `libguard`-clean additive library patches in the `oilcan-*` namespace (`telray`, `cooper`, `wire`, `tube`, `mercury`), paired with all 5 `polysynth` models (`jupiter8`, `memorymoog`, `polysix`, `chroma`, `matrix12`), all 5 `solostrings` models (`strad`, `viola`, `cello`, `spiccato`, `collegno`), and all 5 `freqout` feedback modes (`natural`, `sub`, `fifth`, `second`, `bossdf2`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/oilcan-telray.yaml` | `polysynth` + `oilcan` | `polysix` + `telray` | 1960 Tel-Ray electrostatic oil-can echo over Korg Polysix BBD chords | `chirpers14-t5` v2 |
+| `patches/oilcan-cooper.yaml` | `polysynth` + `oilcan` | `chroma` + `cooper` | 1971 UREI Cooper Time Cube garden-hose slapback over Rhodes Chroma brass | `chirpers14-t5` v2 |
+| `patches/oilcan-wire.yaml` | `solostrings` + `oilcan` | `viola` + `wire` | 1949 stainless steel-wire recorder echo over Venetian alto viola | `chirpers14-t5` v2 |
+| `patches/oilcan-tube.yaml` | `solostrings` + `oilcan` | `cello` + `tube` | 1956 studio coiled acoustic-pipe echo over Goffriller solo cello | `chirpers14-t5` v2 |
+| `patches/oilcan-mercury.yaml` | `polysynth` + `oilcan` | `matrix12` + `mercury` | 1951 ultrasonic piezoelectric mercury-column echo over Matrix-12 glass pad | `chirpers14-t5` v2 |

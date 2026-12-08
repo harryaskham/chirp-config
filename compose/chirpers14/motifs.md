@@ -405,3 +405,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `czsynth` (`cz101`, `czres`, `czring`, `vz1`, `ht700` via 5 new `czsynth-*` patches, live `dcw` automation);
   - `ebass` (`pbass`, `stingray`, `rick4001`, `hofner`, `walbass` inline, live `growl` automation);
   - `adt` (`abbey`, `quad`, `sunslap`, `overdub`, `tight` inline).
+
+### t5 v2 (2026-12-08, live z100 pin `ce5ea7ae` — `oilcan`, `polysynth`, `solostrings`, `freqout`)
+- **Form:** Keeps `t5`'s G Major / E Harmonic Minor / Ab Lydian 6-movement Motorik-Carnival form (380 beats, 195.43 s, 15 tracks, 2707 voices): S1 (132 bpm 4/4 G Major Motorik Jupiter-8 / Natural FreqOut / Spiccato / Tel-Ray Polysix ignition) -> S2 (108 bpm 9/8 E Harmonic Minor Stradivarius / Fifth FreqOut / Steel-Wire Viola / Memorymoog aksak) -> S3 (148 bpm 4/4 G Mixolydian Rhodes Chroma / Boss DF-2 / Cooper Time Cube / Col Legno / Matrix-12 drive) -> S4 (84 bpm 3/4 hushed Ab Lydian Goffriller Cello / Sub FreqOut / Coiled-Tube / Alto Viola / Ultrasonic Mercury / Second FreqOut sanctuary) -> S5 (132 bpm 4/4 full Jupiter-8 / Stradivarius / Spiccato reprise) -> S6 (108 bpm 9/8 E-minor return pivoting home to G major and decaying to -180.0 dBFS).
+- **Showcases all four newly live z100 engines (all 20 modes):**
+  - `oilcan` (`telray`, `cooper`, `wire`, `tube`, `mercury` via 5 new `oilcan-*` patches);
+  - `polysynth` (`jupiter8`, `memorymoog`, `polysix`, `chroma`, `matrix12`, live `cutoff` automation);
+  - `solostrings` (`strad`, `viola`, `cello`, `spiccato`, `collegno`, live `vibrato` automation);
+  - `freqout` (`natural`, `sub`, `fifth`, `second`, `bossdf2`).

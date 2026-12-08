@@ -1,0 +1,15 @@
+about: "1951 ultrasonic piezoelectric mercury-column dispersive echo over Oberheim Matrix-12 glass pad (z100 oilcan)."
+synth:
+  layers:
+    - type: polysynth
+      polysynth:
+        kind: matrix12
+        detune: 0.52
+        env_amt: 0.40
+        spread: 0.78
+        cutoff: 0.64
+        res: 0.40
+        xmod: 0.58
+  amp: "a=28ms d=260ms s=0.80 r=380ms"
+fx:
+  - "oilcan kind=mercury time_ms=188 feedback=0.44 wobble=0.48 tone=0.68 spread=0.84 mix=0.46"

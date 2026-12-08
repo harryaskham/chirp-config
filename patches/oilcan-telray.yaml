@@ -1,0 +1,15 @@
+about: "1960 Tel-Ray Morley electrostatic oil-can echo over warm Korg Polysix BBD chords (z100 oilcan)."
+synth:
+  layers:
+    - type: polysynth
+      polysynth:
+        kind: polysix
+        detune: 0.48
+        env_amt: 0.36
+        spread: 0.72
+        cutoff: 0.62
+        res: 0.28
+        xmod: 0.68
+  amp: "a=12ms d=220ms s=0.76 r=320ms"
+fx:
+  - "oilcan kind=telray time_ms=165 feedback=0.46 wobble=0.58 tone=0.56 spread=0.80 mix=0.48"

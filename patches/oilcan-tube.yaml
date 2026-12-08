@@ -1,0 +1,15 @@
+about: "1956 studio coiled acoustic-pipe viscous-air echo over Goffriller solo cello (z100 oilcan)."
+synth:
+  layers:
+    - type: solostrings
+      solostrings:
+        kind: cello
+        rosin: 0.44
+        room: 0.52
+        spread: 0.68
+        pressure: 0.68
+        position: 0.40
+        vibrato: 0.48
+  amp: "a=36ms d=240ms s=0.82 r=360ms"
+fx:
+  - "oilcan kind=tube time_ms=118 feedback=0.40 wobble=0.38 tone=0.52 spread=0.78 mix=0.42"
