@@ -1,0 +1,15 @@
+about: "1977 Roland GR-500 infinite-sustain hex-fuzz + 3-octave analog bass/organ divider (z101 guitarsynth)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr500
+        cutoff: 0.68
+        hex: 0.90
+        sweep: 0.44
+        res: 0.42
+        glide: 0.36
+        spread: 0.72
+  amp: "a=6ms d=200ms s=0.82 r=260ms"
+fx:
+  - "chamber kind=goldstar decay=0.44 damp=0.44 spin=0.26 predelay=0.10 spread=0.72 mix=0.18"

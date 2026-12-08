@@ -1,0 +1,15 @@
+about: "1985 SynthAxe breath-bloom legato dual-formant fusion horn-violin guitar synth (z101 guitarsynth)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: synthaxe
+        cutoff: 0.74
+        hex: 0.92
+        sweep: 0.56
+        res: 0.50
+        glide: 0.46
+        spread: 0.76
+  amp: "a=18ms d=220ms s=0.84 r=320ms"
+fx:
+  - "chamber kind=musikverein decay=0.52 damp=0.42 spin=0.32 predelay=0.14 spread=0.78 mix=0.22"

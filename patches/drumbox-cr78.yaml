@@ -1,0 +1,13 @@
+about: "1978 Roland CompuRhythm CR-78 warm resonant kick, hollow bongo & silky metallic beat (z101 drumbox)."
+synth:
+  layers:
+    - type: drumbox
+      drumbox:
+        kind: cr78
+        snappy: 0.64
+        tone: 0.60
+        drive: 0.28
+        decay: 0.58
+        accent: 0.48
+        spread: 0.66
+  amp: "a=1ms d=190ms s=0.58 r=130ms"

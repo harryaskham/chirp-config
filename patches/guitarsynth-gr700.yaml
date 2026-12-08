@@ -1,0 +1,15 @@
+about: "1984 Roland GR-700 dual JX-3P DCOs + IR3109 24 dB VCF + stereo chorus (z101 guitarsynth)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr700
+        cutoff: 0.70
+        hex: 0.86
+        sweep: 0.46
+        res: 0.46
+        glide: 0.38
+        spread: 0.78
+  amp: "a=8ms d=220ms s=0.80 r=320ms"
+fx:
+  - "chamber kind=lex480 decay=0.48 damp=0.44 spin=0.30 predelay=0.12 spread=0.76 mix=0.20"

@@ -924,3 +924,19 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/djfx-spiral.yaml` | `type: struck` + `djfx` | `clavinet` + `spiral` | Pioneer DJM-900 / Kaoss Pad stereo pitch-bending spiral echo on clavinet | `chirpers14-t6` v3 |
 | `patches/djfx-jet.yaml` | `type: analog` + `djfx` | `juno` + `jet` | Pioneer DJM-900 / SP-404 sweeping through-zero resonant stereo jet flanger on Juno pad | `chirpers14-t6` v3 |
 | `patches/djfx-cassette404.yaml` | `type: guitar` + `djfx` | `electric` + `cassette404` | Roland SP-303 / SP-404 MkII crunchy lo-fi tape comp + 3.5 kHz head bump on electric guitar | `chirpers14-t6` v3 |
+
+### t1 v18 (z101 pin `2476b4a2`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces (`drumbox-*` x5, `guitarsynth-*` x5), paired with inline `orchbrass` x5 (`horns6`, `lowbrass`, `wagnertuba`, `harmonmute`, `flugelchoir`) and inline `djfx` x5 (`vinylsim`, `isolator`, `spiral`, `jet`, `cassette404`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/drumbox-tr808.yaml` | `type: drumbox` | `tr808` | 1980 Roland TR-808 bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat | `chirpers14-t1` v18 |
+| `patches/drumbox-tr909.yaml` | `type: drumbox` | `tr909` | 1983 Roland TR-909 pitch-swept kick, dual-osc snare/clap & metallic ride | `chirpers14-t1` v18 |
+| `patches/drumbox-cr78.yaml` | `type: drumbox` | `cr78` | 1978 Roland CompuRhythm CR-78 warm kick, hollow bongo & metallic beat | `chirpers14-t1` v18 |
+| `patches/drumbox-minipops.yaml` | `type: drumbox` | `minipops` | 1966 Univox Mini-Pops 7 analog bass drum, woodblock & soft brush | `chirpers14-t1` v18 |
+| `patches/drumbox-dr110.yaml` | `type: drumbox` | `dr110` | 1983 Boss DR-110 gritty transistor kick, 4-burst handclap & 4-osc hat | `chirpers14-t1` v18 |
+| `patches/guitarsynth-gr300.yaml` | `type: guitarsynth` + `chamber` | `gr300` + `capitol` | 1980 Roland GR-300 singing hex sawtooth + duophonic voice into 12 dB horn VCF | `chirpers14-t1` v18 |
+| `patches/guitarsynth-gr500.yaml` | `type: guitarsynth` + `chamber` | `gr500` + `goldstar` | 1977 Roland GR-500 infinite-sustain hex-fuzz + 3-octave analog divider | `chirpers14-t1` v18 |
+| `patches/guitarsynth-gr700.yaml` | `type: guitarsynth` + `chamber` | `gr700` + `lex480` | 1984 Roland GR-700 dual JX-3P DCOs + IR3109 24 dB VCF + stereo chorus | `chirpers14-t1` v18 |
+| `patches/guitarsynth-synthaxe.yaml` | `type: guitarsynth` + `chamber` | `synthaxe` + `musikverein` | 1985 SynthAxe breath-bloom legato dual-formant fusion horn-violin | `chirpers14-t1` v18 |
+| `patches/guitarsynth-vg8.yaml` | `type: guitarsynth` + `chamber` | `vg8` + `emt250` | 1995 Roland VG-8 COSM harmonic-morphing bowed/12-string V-Guitar | `chirpers14-t1` v18 |

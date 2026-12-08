@@ -1,0 +1,15 @@
+about: "1995 Roland VG-8 COSM harmonic-morphing bowed/12-string V-Guitar (z101 guitarsynth)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: vg8
+        cutoff: 0.72
+        hex: 0.86
+        sweep: 0.42
+        res: 0.40
+        glide: 0.38
+        spread: 0.80
+  amp: "a=24ms d=240ms s=0.82 r=360ms"
+fx:
+  - "chamber kind=emt250 decay=0.50 damp=0.42 spin=0.30 predelay=0.14 spread=0.80 mix=0.22"

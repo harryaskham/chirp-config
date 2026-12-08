@@ -1,0 +1,13 @@
+about: "1983 Boss DR-110 gritty transistor kick, 4-burst analog handclap & 4-osc metallic hat (z101 drumbox)."
+synth:
+  layers:
+    - type: drumbox
+      drumbox:
+        kind: dr110
+        snappy: 0.78
+        tone: 0.62
+        drive: 0.44
+        decay: 0.50
+        accent: 0.58
+        spread: 0.66
+  amp: "a=1ms d=160ms s=0.56 r=110ms"

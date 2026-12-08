@@ -1,0 +1,13 @@
+about: "1966 Univox/Korg Mini-Pops 7 warm analog bass drum, woodblock & soft brush rhythm box (z101 drumbox)."
+synth:
+  layers:
+    - type: drumbox
+      drumbox:
+        kind: minipops
+        snappy: 0.62
+        tone: 0.56
+        drive: 0.26
+        decay: 0.54
+        accent: 0.44
+        spread: 0.64
+  amp: "a=1ms d=170ms s=0.55 r=120ms"

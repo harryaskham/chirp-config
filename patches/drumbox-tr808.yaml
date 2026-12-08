@@ -1,0 +1,13 @@
+about: "1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox)."
+synth:
+  layers:
+    - type: drumbox
+      drumbox:
+        kind: tr808
+        snappy: 0.72
+        tone: 0.58
+        drive: 0.34
+        decay: 0.64
+        accent: 0.56
+        spread: 0.58
+  amp: "a=1ms d=220ms s=0.65 r=140ms"

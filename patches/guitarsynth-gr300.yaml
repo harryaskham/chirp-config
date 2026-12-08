@@ -1,0 +1,15 @@
+about: "1980 Roland GR-300 singing hex sawtooth + duophonic voice into 12 dB horn VCF (z101 guitarsynth)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr300
+        cutoff: 0.72
+        hex: 0.88
+        sweep: 0.48
+        res: 0.44
+        glide: 0.40
+        spread: 0.74
+  amp: "a=5ms d=180ms s=0.80 r=280ms"
+fx:
+  - "chamber kind=capitol decay=0.42 damp=0.46 spin=0.24 predelay=0.10 spread=0.70 mix=0.18"
