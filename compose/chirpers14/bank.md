@@ -5,11 +5,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `big-band-horn-sections-murf-step-filters-virtual-acoustic-modeling-z97_vam_nordg2_pluck` | Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_nordg2_pluck) |  |
-| `big-band-horn-sections-murf-step-filters-virtual-acoustic-modeling-z97_vam_prophecy_lead` | Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_prophecy_lead) |  |
-| `big-band-horn-sections-murf-step-filters-virtual-acoustic-modeling-z97_vam_vl1_solo` | Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_vl1_solo) |  |
-| `big-band-horn-sections-murf-step-filters-virtual-acoustic-modeling-z97_vam_vsynth_pad` | Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_vsynth_pad) |  |
-| `big-band-horn-sections-murf-step-filters-virtual-acoustic-modeling-z97_vam_wsa1_dance` | Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_wsa1_dance) |  |
 | `d-dorian-atlas-rondo-orchestral-woodwinds-whammy-pitch-glide-analog-vcfs-hybrid-synths-dw8000-haas-keys` | D-Dorian Atlas Rondo — Orchestral Woodwinds, Whammy Pitch-Glide, Analog VCFs & Hybrid Synths v17 (track dw8000-haas-keys) |  |
 | `d-dorian-atlas-rondo-orchestral-woodwinds-whammy-pitch-glide-analog-vcfs-hybrid-synths-esq1-vitalizer-stabs` | D-Dorian Atlas Rondo — Orchestral Woodwinds, Whammy Pitch-Glide, Analog VCFs & Hybrid Synths v17 (track esq1-vitalizer-stabs) |  |
 | `d-dorian-atlas-rondo-orchestral-woodwinds-whammy-pitch-glide-analog-vcfs-hybrid-synths-evolver-hybrid-lead` | D-Dorian Atlas Rondo — Orchestral Woodwinds, Whammy Pitch-Glide, Analog VCFs & Hybrid Synths v17 (track evolver-hybrid-lead) |  |
@@ -78,3 +73,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `g-major-motorik-analog-polysynths-solo-concert-strings-physical-oil-can-echoes-acoustic-amp-feedback-solostrings-collegno-perc` | G-Major Motorik — Analog Polysynths, Solo Concert Strings, Physical Oil-Can Echoes & Acoustic Amp Feedback v2 (track solostrings-collegno-perc) |  |
 | `g-major-motorik-analog-polysynths-solo-concert-strings-physical-oil-can-echoes-acoustic-amp-feedback-solostrings-spiccato-motorik` | G-Major Motorik — Analog Polysynths, Solo Concert Strings, Physical Oil-Can Echoes & Acoustic Amp Feedback v2 (track solostrings-spiccato-motorik) |  |
 | `g-major-motorik-analog-polysynths-solo-concert-strings-physical-oil-can-echoes-acoustic-amp-feedback-solostrings-strad-fifth` | G-Major Motorik — Analog Polysynths, Solo Concert Strings, Physical Oil-Can Echoes & Acoustic Amp Feedback v2 (track solostrings-strad-fifth) |  |
+| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_cooper` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_cooper) |  |
+| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_mercury` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_mercury) |  |
+| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_telray` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_telray) |  |
+| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_tube` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_tube) |  |
+| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_wire` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_wire) |  |
