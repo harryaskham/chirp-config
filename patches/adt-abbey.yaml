@@ -1,0 +1,28 @@
+{
+  "about": "1966 Abbey Road Ken Townsend varispeed tape ADT on warm electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.45,
+          "body": 0.55
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "adt",
+      "kind": "abbey",
+      "delay": 0.45,
+      "drift": 0.52,
+      "tone": 0.62,
+      "drive": 0.4,
+      "spread": 0.85,
+      "mix": 0.72
+    }
+  ]
+}

@@ -847,3 +847,18 @@ Additive library patches built on newly landed engine features (verified with `t
 
 ### t1 v17 (z98 pin `9701899b`)
 - Showcases all 10 live `z98` modes inline (`orchwinds` x5: `flutes`, `clarinets`, `doublereed`, `quintet`, `blockflute` with live `breath` automation; `whammy` x5: `digitech` with live `pedal` treadle automation, `divebomb`, `arppitch`, `glissup`, `jazzmaster`) paired with `t1`'s `vcf-*` patches, inline `dwsynth` x5, `psycho` x5, `vam` (`vl1`), `fuzz` (`tonebender`), `chamber` (`musikverein`), and fixed `multitap kind=reverse`. Zero new patch files added (no overlap with `t6` v2's `orchwinds-*`/`whammy-*` patches).
+
+## Physical electric basses & studio ADT doublers (`ebass`, `adt`, pin `10bfe694`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/ebass-pbass.yaml` | `type: ebass` | `pbass` | 1957 Fender Precision Bass split-coil flatwound & Motown foam bridge-mute thump | `chirpers14-t2` v18 |
+| `patches/ebass-stingray.yaml` | `type: ebass` | `stingray` | 1976 Music Man StingRay bridge humbucker active 2-band EQ & slap-pop clank | `chirpers14-t2` v18 |
+| `patches/ebass-rick4001.yaml` | `type: ebass` | `rick4001` | 1973 Rickenbacker 4001 stereo Rick-O-Sound dual-pickup clank & pick growl | `chirpers14-t2` v18 |
+| `patches/ebass-hofner.yaml` | `type: ebass` | `hofner` | 1961 Hofner 500/1 Violin Bass hollow carved spruce/maple 115 Hz dub thump | `chirpers14-t2` v18 |
+| `patches/ebass-walbass.yaml` | `type: ebass` | `walbass` | 1982 Wal Mk1 dual multicoil + resonant active studio filter mid-growl | `chirpers14-t2` v18 |
+| `patches/adt-abbey.yaml` | `type: guitar` + `adt` | `electric` + `abbey` | 1966 Abbey Road Ken Townsend varispeed tape ADT on warm electric guitar | `chirpers14-t2` v18 |
+| `patches/adt-quad.yaml` | `type: analog` + `adt` | `prophet5` + `quad` | 1990s studio wall-of-sound 4-take staggered stereo quad-tracking on Prophet-5 | `chirpers14-t2` v18 |
+| `patches/adt-sunslap.yaml` | `type: struck` + `adt` | `clavinet` + `sunslap` | 1954 Sun Studio Sam Phillips tape slapback double on clavinet | `chirpers14-t2` v18 |
+| `patches/adt-overdub.yaml` | `type: choir` + `adt` | `cathedral` + `overdub` | Loose human vocal/horn random-walk timing & pitch overdub double on cathedral choir | `chirpers14-t2` v18 |
+| `patches/adt-tight.yaml` | `type: analog` + `adt` | `juno` + `tight` | Modern studio phase-safe micro-double with mono bass on Juno pad | `chirpers14-t2` v18 |

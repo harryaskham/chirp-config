@@ -1,0 +1,20 @@
+{
+  "about": "1976 Music Man StingRay bridge humbucker active 2-band EQ & slap-pop clank",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "stingray",
+          "attack": 0.86,
+          "body": 0.46,
+          "spread": 0.48,
+          "tone": 0.86,
+          "growl": 0.66,
+          "mute": 0.12
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1957 Fender Precision Bass split-coil flatwound & Motown foam bridge-mute thump",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass",
+          "attack": 0.48,
+          "body": 0.65,
+          "spread": 0.25,
+          "tone": 0.42,
+          "growl": 0.28,
+          "mute": 0.45
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  }
+}

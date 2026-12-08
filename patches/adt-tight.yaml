@@ -1,0 +1,30 @@
+{
+  "about": "Modern studio phase-safe micro-double with mono bass on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.74,
+          "res": 0.22,
+          "drive": 0.25,
+          "spread": 0.45
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "adt",
+      "kind": "tight",
+      "delay": 0.4,
+      "drift": 0.36,
+      "tone": 0.82,
+      "drive": 0.25,
+      "spread": 0.88,
+      "mix": 0.7
+    }
+  ]
+}

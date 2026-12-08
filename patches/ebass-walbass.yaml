@@ -1,0 +1,20 @@
+{
+  "about": "1982 Wal Mk1 dual multicoil + resonant active studio filter mid-growl",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "walbass",
+          "attack": 0.68,
+          "body": 0.56,
+          "spread": 0.72,
+          "tone": 0.72,
+          "growl": 0.54,
+          "mute": 0.18
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}

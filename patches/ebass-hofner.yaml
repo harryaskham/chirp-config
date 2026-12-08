@@ -1,0 +1,20 @@
+{
+  "about": "1961 Hofner 500/1 Violin Bass hollow carved spruce/maple 115 Hz dub thump",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "hofner",
+          "attack": 0.38,
+          "body": 0.8,
+          "spread": 0.25,
+          "tone": 0.32,
+          "growl": 0.24,
+          "mute": 0.42
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  }
+}

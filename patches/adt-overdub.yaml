@@ -1,0 +1,26 @@
+{
+  "about": "Loose human vocal/horn random-walk timing & pitch overdub double on choir",
+  "synth": {
+    "layers": [
+      {
+        "type": "choir",
+        "choir": {
+          "kind": "cathedral"
+        }
+      }
+    ],
+    "amp": "18ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "adt",
+      "kind": "overdub",
+      "delay": 0.52,
+      "drift": 0.68,
+      "tone": 0.68,
+      "drive": 0.3,
+      "spread": 0.88,
+      "mix": 0.74
+    }
+  ]
+}

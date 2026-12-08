@@ -1,0 +1,30 @@
+{
+  "about": "1990s studio wall-of-sound 4-take staggered stereo quad-tracking on analog synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.72,
+          "res": 0.25,
+          "drive": 0.38,
+          "spread": 0.35
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "adt",
+      "kind": "quad",
+      "delay": 0.5,
+      "drift": 0.55,
+      "tone": 0.72,
+      "drive": 0.42,
+      "spread": 0.95,
+      "mix": 0.78
+    }
+  ]
+}

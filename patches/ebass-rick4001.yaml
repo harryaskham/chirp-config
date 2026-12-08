@@ -1,0 +1,20 @@
+{
+  "about": "1973 Rickenbacker 4001 stereo Rick-O-Sound dual-pickup clank & pick growl",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "rick4001",
+          "attack": 0.84,
+          "body": 0.48,
+          "spread": 0.9,
+          "tone": 0.8,
+          "growl": 0.6,
+          "mute": 0.16
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}
