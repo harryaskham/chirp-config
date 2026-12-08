@@ -1,0 +1,50 @@
+{
+ "about": "1922 Ampico pneumatic tack-felt player piano with gentle roll air shimmer BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track ampico_tapebloom): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bloom": 0.56,
+   "kind": "tapebloom",
+   "mix": 0.58,
+   "rise": 0.48,
+   "spread": 0.74,
+   "tone": 0.66,
+   "type": "swell"
+  },
+  {
+   "damp": 0.38,
+   "decay": 0.52,
+   "kind": "musikverein",
+   "mix": 0.28,
+   "predelay": 0.2,
+   "spin": 0.24,
+   "spread": 0.74,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "260ms",
+   "r": "280ms",
+   "s": 0.62
+  },
+  "layers": [
+   {
+    "carousel": {
+     "age": 0.32,
+     "cabinet": 0.52,
+     "crank": 0.45,
+     "kind": "ampico",
+     "perc": 0.72,
+     "register": 0.54,
+     "spread": 0.7
+    },
+    "level": 0.8,
+    "type": "carousel"
+   }
+  ]
+ }
+}

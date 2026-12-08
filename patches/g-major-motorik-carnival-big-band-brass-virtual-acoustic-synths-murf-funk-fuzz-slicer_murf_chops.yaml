@@ -1,0 +1,37 @@
+{
+ "fx": [
+  {
+   "kind": "slicer",
+   "mix": 0.86,
+   "pattern": 0.62,
+   "rate": 0.58,
+   "shape": 0.74,
+   "spread": 0.84,
+   "type": "murf"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "120ms",
+   "r": "140ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "wave": "pulse",
+    "width": 0.42
+   },
+   {
+    "level": 0.4,
+    "semi": 12,
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track slicer_murf_chops): every extends and override resolved, so it stands by itself."
+}

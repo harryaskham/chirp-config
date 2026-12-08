@@ -1,0 +1,50 @@
+{
+ "fx": [
+  {
+   "bloom": 0.6,
+   "kind": "duckbloom",
+   "mix": 0.56,
+   "rise": 0.5,
+   "sens": 0.66,
+   "spread": 0.78,
+   "type": "swell"
+  },
+  {
+   "damp": 0.4,
+   "decay": 0.46,
+   "kind": "goldstar",
+   "mix": 0.26,
+   "predelay": 0.18,
+   "spin": 0.24,
+   "spread": 0.74,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "140ms",
+   "r": "240ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "bigband": {
+     "bite": 0.42,
+     "kind": "saxsoli",
+     "room": 0.48,
+     "shake": 0.3,
+     "spread": 0.78,
+     "swell": 0.62,
+     "tight": 0.7
+    },
+    "level": 0.76,
+    "type": "bigband"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track saxsoli_duckbloom): every extends and override resolved, so it stands by itself."
+}

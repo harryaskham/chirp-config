@@ -1,0 +1,41 @@
+{
+ "about": "1966 Sola Sound Tone Bender Mk II singing 3-transistor British midrange fuzz lead BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track tonebender_lead): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bias": 0.52,
+   "fuzz": 0.8,
+   "kind": "tonebender",
+   "mix": 0.9,
+   "sag": 0.36,
+   "spread": 0.54,
+   "tone": 0.64,
+   "type": "fuzz"
+  },
+  {
+   "cutoff": "7500Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "120ms",
+   "r": "130ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "level": 0.72,
+    "wave": "saw"
+   },
+   {
+    "level": 0.28,
+    "semi": 12,
+    "wave": "triangle"
+   }
+  ]
+ }
+}

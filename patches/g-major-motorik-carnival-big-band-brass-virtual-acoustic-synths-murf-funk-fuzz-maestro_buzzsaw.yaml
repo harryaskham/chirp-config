@@ -1,0 +1,40 @@
+{
+ "about": "1962 Gibson Maestro FZ-1 Fuzz-Tone 60s garage-rock razor buzzsaw riff BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track maestro_buzzsaw): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bias": 0.48,
+   "fuzz": 0.78,
+   "kind": "maestro",
+   "mix": 0.88,
+   "sag": 0.32,
+   "spread": 0.5,
+   "tone": 0.7,
+   "type": "fuzz"
+  },
+  {
+   "cutoff": "7600Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "100ms",
+   "r": "90ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.75,
+    "wave": "saw"
+   },
+   {
+    "level": 0.3,
+    "semi": -12
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "damp": 0.4,
+   "decay": 0.38,
+   "mix": 0.24,
+   "predelay": 0.16,
+   "spin": 0.2,
+   "spread": 0.72,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "90ms",
+   "r": "140ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "bigband": {
+     "bite": 0.76,
+     "kind": "fanfare",
+     "shake": 0.34,
+     "spread": 0.8,
+     "swell": 0.84,
+     "tight": 0.74
+    },
+    "level": 0.78,
+    "type": "bigband"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track latin_fanfare): every extends and override resolved, so it stands by itself."
+}

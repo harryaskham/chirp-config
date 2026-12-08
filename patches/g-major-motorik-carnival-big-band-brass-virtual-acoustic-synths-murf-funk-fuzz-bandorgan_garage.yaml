@@ -1,0 +1,39 @@
+{
+ "about": "1924 Wurlitzer 150 brass military fairground band organ with trumpet reeds & piccolo BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track bandorgan_garage): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "decay": 0.34,
+   "mix": 0.22,
+   "predelay": 0.14,
+   "spin": 0.18,
+   "spread": 0.66,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "90ms",
+   "r": "130ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "carousel": {
+     "age": 0.25,
+     "cabinet": 0.58,
+     "crank": 0.72,
+     "kind": "bandorgan",
+     "perc": 0.56,
+     "register": 0.78,
+     "spread": 0.78
+    },
+    "level": 0.76,
+    "type": "carousel"
+   }
+  ]
+ }
+}

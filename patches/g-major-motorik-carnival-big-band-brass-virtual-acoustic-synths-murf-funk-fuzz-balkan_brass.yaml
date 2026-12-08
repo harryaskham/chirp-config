@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "decay": 0.4,
+   "kind": "goldstar",
+   "mix": 0.24,
+   "predelay": 0.18,
+   "spin": 0.24,
+   "spread": 0.7,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "100ms",
+   "r": "150ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "bigband": {
+     "bite": 0.72,
+     "kind": "balkan",
+     "room": 0.44,
+     "shake": 0.4,
+     "spread": 0.8,
+     "swell": 0.82
+    },
+    "level": 0.78,
+    "type": "bigband"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track balkan_brass): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,50 @@
+{
+ "about": "1995 Z.Vex Fuzz Factory starved-bias gated velcro sputter bass/riff BANKED by tools/patchbank.py (08 Dec 2026) from G Major Motorik Carnival \u2014 Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz v1 (track velcro_sergeres): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "bias": 0.28,
+   "fuzz": 0.82,
+   "kind": "velcro",
+   "mix": 0.88,
+   "sag": 0.48,
+   "spread": 0.56,
+   "type": "fuzz"
+  },
+  {
+   "damp": 0.32,
+   "kind": "sergeres",
+   "mix": 0.56,
+   "res": 0.58,
+   "ring": 0.6,
+   "spread": 0.7,
+   "strike": 0.76,
+   "type": "lpg"
+  },
+  {
+   "cutoff": "7200Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "90ms",
+   "r": "80ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7,
+    "wave": "saw"
+   },
+   {
+    "level": 0.45,
+    "wave": "pulse",
+    "width": 0.25
+   }
+  ]
+ }
+}
