@@ -447,3 +447,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `glitchbox` (`microcosm` with live `activity` automation, `mood`, `tensor`, `countto5`, `kaoss` via 5 new `glitchbox-*` patches);
   - `latinperc` (`timbales` with live `stroke` automation, `agogo`, `pandeiro`, `bata`, `claves` 3-2 Son clave inline);
   - `tubebox` (`vulture` with live `drive` automation, `distressor`, `fatso`, `overstayer`, `ampex351` inline).
+
+### t4 v11 (2026-12-08, live z103 pin `a75d439a` — `tubebox`, `latinperc`, `glitchbox`)
+- **Form:** Keeps `t4`'s Eb Mixolydian / C Dorian 6-movement 360-beat (228.4 s, 17 tracks, 2288 voices) 6/8 + 4/4 A-B-C-D-B'-A' rondo: A (84 bpm 6/8 Ampex 351 bass, Culture Vulture Rhodes motif, Microcosm halo, FATSO chords entering at beat 24) -> B (118 bpm 4/4 Timbales, Agogo, 3-2 Son Claves, Distressor clav, Overstayer guitar, Kaoss & Count-to-5 micro-loopers, TR-808 pocket) -> C (132 bpm 6/8 Rio Samba Pandeiro, Bata, Agogo, Tensor reverse-Juno & MOOD slip scherzo) -> D (82 bpm 4/4 hushed sparse C-Dorian Culture Vulture Rhodes & smooth zero-tremulant Ampex 351 sine valley) -> B' (118 bpm 4/4 exact 72-beat B reprise) -> A' (84 bpm 6/8 faithful 48-beat A closing coda).
+- **Showcases all 15 newly live z103 modes:** 10 new libguard-clean additive patches (`tubebox-vulture/distressor/fatso/overstayer/ampex351`, `latinperc-timbales/agogo/pandeiro/bata/claves`) plus 5 inline `glitchbox` (`microcosm/mood/tensor/countto5/kaoss`) tracks.

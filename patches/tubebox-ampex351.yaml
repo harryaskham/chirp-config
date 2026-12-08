@@ -1,0 +1,30 @@
+{
+  "about": "1958 Ampex 351 tube tape preamp overdrive & 80 Hz head-bump on upright/Juno",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.74,
+          "res": 0.22,
+          "drive": 0.28,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "tubebox",
+      "kind": "ampex351",
+      "drive": 0.68,
+      "bias": 0.52,
+      "tone": 0.64,
+      "lowcut": 0.14,
+      "spread": 0.56,
+      "mix": 0.9
+    }
+  ]
+}

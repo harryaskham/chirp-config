@@ -1,0 +1,28 @@
+{
+  "about": "Overstayer M-A-S discrete transistor harmonic tilt saturator on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.48,
+          "body": 0.52
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "tubebox",
+      "kind": "overstayer",
+      "drive": 0.78,
+      "bias": 0.68,
+      "tone": 0.82,
+      "lowcut": 0.24,
+      "spread": 0.66,
+      "mix": 0.92
+    }
+  ]
+}

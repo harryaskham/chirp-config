@@ -1,0 +1,30 @@
+{
+  "about": "1999 Empirical Labs FATSO Sr. tape HF warmth & transformer chest on Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.72,
+          "res": 0.24,
+          "drive": 0.32,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "tubebox",
+      "kind": "fatso",
+      "drive": 0.6,
+      "bias": 0.35,
+      "tone": 0.46,
+      "lowcut": 0.12,
+      "spread": 0.52,
+      "mix": 0.9
+    }
+  ]
+}

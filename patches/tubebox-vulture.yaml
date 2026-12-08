@@ -1,0 +1,26 @@
+{
+  "about": "1998 Thermionic Culture Vulture triode-to-pentode valve saturation on electric piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "tubebox",
+      "kind": "vulture",
+      "drive": 0.76,
+      "bias": 0.7,
+      "tone": 0.78,
+      "lowcut": 0.2,
+      "spread": 0.68,
+      "mix": 0.9
+    }
+  ]
+}

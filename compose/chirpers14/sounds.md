@@ -977,3 +977,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/glitchbox-tensor.yaml` | `guitarsynth` + `glitchbox` | `tensor` | 2018 Red Panda Tensor Hann-windowed reverse tape micro-slicer over GR-300 | `chirpers14-t5` v3 |
 | `patches/glitchbox-countto5.yaml` | `osc` + `glitchbox` | `countto5` | 2015 Montreal Assembly CT5 forward-octave + reverse-fifth bird-chirp looper | `chirpers14-t5` v3 |
 | `patches/glitchbox-kaoss.yaml` | `polysynth` + `glitchbox` | `kaoss` | 2006 Korg Kaoss Pad KP3 rhythmic micro-slice + resonant XY filter over Jupiter-8 | `chirpers14-t5` v3 |
+
+## Outboard studio tube saturators & physical Afro-Cuban / Brazilian percussion (`tubebox`, `latinperc`, pin `a75d439a`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/tubebox-vulture.yaml` | `type: epiano` + `tubebox` | `rhodes` + `vulture` | 1998 Thermionic Culture Vulture triode-to-pentode valve saturation on Rhodes | `chirpers14-t4` v11 |
+| `patches/tubebox-distressor.yaml` | `type: struck` + `tubebox` | `clavinet` + `distressor` | 1996 Empirical Labs EL8 Distressor fast-attack Dist-2/3 smash on clavinet | `chirpers14-t4` v11 |
+| `patches/tubebox-fatso.yaml` | `type: analog` + `tubebox` | `prophet5` + `fatso` | 1999 Empirical Labs FATSO Sr. tape HF warmth & transformer chest on Prophet-5 | `chirpers14-t4` v11 |
+| `patches/tubebox-overstayer.yaml` | `type: guitar` + `tubebox` | `electric` + `overstayer` | Overstayer M-A-S discrete transistor harmonic tilt saturator on electric guitar | `chirpers14-t4` v11 |
+| `patches/tubebox-ampex351.yaml` | `type: analog` + `tubebox` | `juno` + `ampex351` | 1958 Ampex 351 tube tape preamp overdrive & 80 Hz head-bump on Juno | `chirpers14-t4` v11 |
+| `patches/latinperc-timbales.yaml` | `type: latinperc` | `timbales` | Afro-Cuban shallow brass/steel shell timbales with pitch chirp & cascara click | `chirpers14-t4` v11 |
+| `patches/latinperc-agogo.yaml` | `type: latinperc` | `agogo` | Brazilian Samba / Yoruba double forged-iron conical agogo bells | `chirpers14-t4` v11 |
+| `patches/latinperc-pandeiro.yaml` | `type: latinperc` | `pandeiro` | Brazilian Choro & Samba frame drum with thumb pitch slide & brass platinela jingles | `chirpers14-t4` v11 |
+| `patches/latinperc-bata.yaml` | `type: latinperc` | `bata` | Afro-Cuban Yoruba two-headed cedar hourglass talking drum (Enu cavity + Chacha slap) | `chirpers14-t4` v11 |
+| `patches/latinperc-claves.yaml` | `type: latinperc` | `claves` | Cuban grenadilla rosewood cylindrical claves with palm-cupped hollow chamber | `chirpers14-t4` v11 |

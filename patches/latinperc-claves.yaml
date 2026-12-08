@@ -1,0 +1,20 @@
+{
+  "about": "Cuban grenadilla rosewood cylindrical claves with palm-cupped hollow chamber",
+  "synth": {
+    "layers": [
+      {
+        "type": "latinperc",
+        "latinperc": {
+          "kind": "claves",
+          "rim": 0.7,
+          "room": 0.3,
+          "spread": 0.62,
+          "stroke": 0.68,
+          "tone": 0.8,
+          "damp": 0.12
+        }
+      }
+    ],
+    "amp": "1ms 0 1 140ms"
+  }
+}

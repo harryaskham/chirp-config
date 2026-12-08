@@ -1,0 +1,20 @@
+{
+  "about": "Afro-Cuban Yoruba two-headed cedar hourglass talking drum (Enu cavity + Chacha slap)",
+  "synth": {
+    "layers": [
+      {
+        "type": "latinperc",
+        "latinperc": {
+          "kind": "bata",
+          "rim": 0.64,
+          "room": 0.38,
+          "spread": 0.68,
+          "stroke": 0.44,
+          "tone": 0.54,
+          "damp": 0.16
+        }
+      }
+    ],
+    "amp": "1ms 0 1 190ms"
+  }
+}
