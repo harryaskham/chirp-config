@@ -1,0 +1,32 @@
+{
+  "about": "1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "walbass",
+          "attack": 0.38,
+          "body": 0.76,
+          "spread": 0.4,
+          "tone": 0.72,
+          "growl": 0.58,
+          "mute": 0.02
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=140ms"
+  },
+  "fx": [
+    {
+      "type": "bassamp",
+      "kind": "acoustic360",
+      "drive": 0.52,
+      "tone": 0.72,
+      "punch": 0.82,
+      "cab": 0.88,
+      "spread": 0.58,
+      "mix": 0.94
+    }
+  ]
+}

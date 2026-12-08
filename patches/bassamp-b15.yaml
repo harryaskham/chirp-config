@@ -1,0 +1,32 @@
+{
+  "about": "1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "hofner",
+          "attack": 0.26,
+          "body": 0.8,
+          "spread": 0.22,
+          "tone": 0.46,
+          "growl": 0.18,
+          "mute": 0.14
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=140ms"
+  },
+  "fx": [
+    {
+      "type": "bassamp",
+      "kind": "b15",
+      "drive": 0.38,
+      "tone": 0.44,
+      "punch": 0.54,
+      "cab": 0.92,
+      "spread": 0.44,
+      "mix": 0.94
+    }
+  ]
+}

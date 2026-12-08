@@ -1,0 +1,23 @@
+{
+  "about": "1959 Gibson Les Paul Standard physical electric guitar (mahogany PAF humbucker sustain, Engine Climb #74).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.74,
+          "mute": 0.0,
+          "tone": 0.76,
+          "pick": 0.74,
+          "sustain": 0.84,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=2ms d=240ms s=0.92 r=200ms"
+  },
+  "fx": [
+    "overdrive kind=klon gain=0.48 tone=0.62 voice=0.58 headroom=0.72 spread=0.55 mix=0.72"
+  ]
+}

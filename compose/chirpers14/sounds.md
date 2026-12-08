@@ -992,3 +992,19 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/latinperc-pandeiro.yaml` | `type: latinperc` | `pandeiro` | Brazilian Choro & Samba frame drum with thumb pitch slide & brass platinela jingles | `chirpers14-t4` v11 |
 | `patches/latinperc-bata.yaml` | `type: latinperc` | `bata` | Afro-Cuban Yoruba two-headed cedar hourglass talking drum (Enu cavity + Chacha slap) | `chirpers14-t4` v11 |
 | `patches/latinperc-claves.yaml` | `type: latinperc` | `claves` | Cuban grenadilla rosewood cylindrical claves with palm-cupped hollow chamber | `chirpers14-t4` v11 |
+
+### t1 v19 (z104 pin `4b779233`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces (`eguitar-*` x5 and `bassamp-*` x5), paired with inline `vibepedal` x5 (`univibe`, `warped`, `vibratone`, `rotovibe`, `vb2`) and inline `pipeorgan` x5 (`cavaille`, `silbermann`, `bombarde`, `voxhumana`, `bourdon`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/eguitar-strat.yaml` | `eguitar` | `strat` | 1954 Fender Stratocaster Alnico V neck/quack shimmer | `chirpers14-t1` v19 |
+| `patches/eguitar-lespaul.yaml` | `eguitar` + `overdrive` | `lespaul` | 1959 Gibson Les Paul mahogany PAF singing lead into Klon | `chirpers14-t1` v19 |
+| `patches/eguitar-tele.yaml` | `eguitar` | `tele` | 1952 Fender Telecaster brass-saddle bridge twang | `chirpers14-t1` v19 |
+| `patches/eguitar-es335.yaml` | `eguitar` | `es335` | 1958 Gibson ES-335 PAF + dual f-hole archtop warmth | `chirpers14-t1` v19 |
+| `patches/eguitar-jaguar.yaml` | `eguitar` | `jaguar` | 1962 Fender Jaguar bright claw + behind-bridge shimmer | `chirpers14-t1` v19 |
+| `patches/bassamp-svt.yaml` | `ebass` + `bassamp` | `svt` | 1969 Ampeg SVT 6x6550 + 8x10 chest growl over P-Bass | `chirpers14-t1` v19 |
+| `patches/bassamp-b15.yaml` | `ebass` + `bassamp` | `b15` | 1961 Ampeg B-15 Portaflex 1x15 Motown velvet over Hofner | `chirpers14-t1` v19 |
+| `patches/bassamp-gk800.yaml` | `ebass` + `bassamp` | `gk800` | 1982 GK 800RB bi-amp + 4x10 tweeter slap over StingRay | `chirpers14-t1` v19 |
+| `patches/bassamp-acoustic360.yaml` | `ebass` + `bassamp` | `acoustic360` | 1968 Acoustic 360 folded-horn + Jaco Variamp over Wal | `chirpers14-t1` v19 |
+| `patches/bassamp-darkglass.yaml` | `ebass` + `bassamp` | `darkglass` | 2016 Darkglass B7K split-band sub + CMOS clank over Rick 4001 | `chirpers14-t1` v19 |

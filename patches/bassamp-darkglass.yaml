@@ -1,0 +1,32 @@
+{
+  "about": "2016 Darkglass B7K split-band clean sub (<195 Hz) + CMOS clank over Rickenbacker bass (Engine Climb #75).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "rick4001",
+          "attack": 0.82,
+          "body": 0.6,
+          "spread": 0.34,
+          "tone": 0.86,
+          "growl": 0.64,
+          "mute": 0.04
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=140ms"
+  },
+  "fx": [
+    {
+      "type": "bassamp",
+      "kind": "darkglass",
+      "drive": 0.72,
+      "tone": 0.84,
+      "punch": 0.76,
+      "cab": 0.82,
+      "spread": 0.62,
+      "mix": 0.94
+    }
+  ]
+}

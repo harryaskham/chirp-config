@@ -451,3 +451,13 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t4 v11 (2026-12-08, live z103 pin `a75d439a` — `tubebox`, `latinperc`, `glitchbox`)
 - **Form:** Keeps `t4`'s Eb Mixolydian / C Dorian 6-movement 360-beat (228.4 s, 17 tracks, 2288 voices) 6/8 + 4/4 A-B-C-D-B'-A' rondo: A (84 bpm 6/8 Ampex 351 bass, Culture Vulture Rhodes motif, Microcosm halo, FATSO chords entering at beat 24) -> B (118 bpm 4/4 Timbales, Agogo, 3-2 Son Claves, Distressor clav, Overstayer guitar, Kaoss & Count-to-5 micro-loopers, TR-808 pocket) -> C (132 bpm 6/8 Rio Samba Pandeiro, Bata, Agogo, Tensor reverse-Juno & MOOD slip scherzo) -> D (82 bpm 4/4 hushed sparse C-Dorian Culture Vulture Rhodes & smooth zero-tremulant Ampex 351 sine valley) -> B' (118 bpm 4/4 exact 72-beat B reprise) -> A' (84 bpm 6/8 faithful 48-beat A closing coda).
 - **Showcases all 15 newly live z103 modes:** 10 new libguard-clean additive patches (`tubebox-vulture/distressor/fatso/overstayer/ampex351`, `latinperc-timbales/agogo/pandeiro/bata/claves`) plus 5 inline `glitchbox` (`microcosm/mood/tensor/countto5/kaoss`) tracks.
+
+### t1 v19 (2026-12-08, live z104 pin `4b779233` — `eguitar`, `bassamp`, `vibepedal`, `pipeorgan`)
+- **Form:** Keeps `t1`'s D-Dorian Atlas Rondo identity in a crisp 6-movement `A - B - C - D - B' - A'` 364-beat form (208.42 s, 16 tracks, 2403 voices):
+  - `A (0..64b, 108 bpm 4/4, D Dorian)`: Stratocaster + Uni-Vibe (live `rate` automation), Telecaster + Vibratone, Cavaille-Coll Saint-Sulpice (live `swell` automation), Ampeg SVT, syncopated TR-909 pocket.
+  - `B (64..120b, 108 bpm 7/8, A Aeolian)`: Baroque / Jaco chamber interlude (no drums) — Silbermann Baroque fugue, ES-335 + Rotovibe, Jaguar + VB-2 arpeggio, Acoustic 360 fretless bark.
+  - `C (120..184b, 126 bpm 4/4, D Mixolydian)`: Driving scherzo — Les Paul + Warped Vinyl lead, En-Chamade Bombarde brass fanfare, Darkglass B7K CMOS clank + GK 800RB slap fills, TR-909.
+  - `D (184..232b, 76 bpm 3/4, F Lydian)`: Hushed 4x12-beat cathedral sanctuary (no drums) — Vox Humana + Bourdon oak flutes, soft ES-335 halo, Ampeg B-15 Motown velvet pedal.
+  - `B' (232..288b, 108 bpm 7/8, A Aeolian)`: Faithful Baroque / Jaco 7/8 return (`match 1.00 / 0.98`).
+  - `A' (288..364b, 108 bpm 4/4, D Dorian)`: Grand Atlas Rondo finale (`match 0.96 / 0.97`), decaying cleanly to `-102.4 / -101.5 dBFS` in the last 2 s.
+- **Showcases all four newly live z104 engines (all 20 modes):** `eguitar-*` x5 + `bassamp-*` x5 new additive patches paired with inline `vibepedal` x5 and inline `pipeorgan` x5.

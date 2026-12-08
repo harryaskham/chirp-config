@@ -1,0 +1,32 @@
+{
+  "about": "1982 Gallien-Krueger 800RB bi-amp + 4x10 tweeter horn slap bass rig over StingRay (Engine Climb #75).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "stingray",
+          "attack": 0.76,
+          "body": 0.64,
+          "spread": 0.36,
+          "tone": 0.82,
+          "growl": 0.52,
+          "mute": 0.04
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=140ms"
+  },
+  "fx": [
+    {
+      "type": "bassamp",
+      "kind": "gk800",
+      "drive": 0.48,
+      "tone": 0.82,
+      "punch": 0.72,
+      "cab": 0.84,
+      "spread": 0.62,
+      "mix": 0.92
+    }
+  ]
+}

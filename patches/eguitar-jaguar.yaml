@@ -1,0 +1,23 @@
+{
+  "about": "1962 Fender Jaguar physical electric guitar (short-scale bright claw + behind-bridge shimmer, Engine Climb #74).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "jaguar",
+          "pickup": 0.82,
+          "mute": 0.04,
+          "tone": 0.9,
+          "pick": 0.76,
+          "sustain": 0.62,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "a=1.5ms d=190ms s=0.84 r=170ms"
+  },
+  "fx": [
+    "chamber kind=goldstar decay=0.46 damp=0.38 spin=0.26 predelay=0.22 spread=0.74 mix=0.24"
+  ]
+}

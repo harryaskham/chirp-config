@@ -1,0 +1,32 @@
+{
+  "about": "1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass",
+          "attack": 0.56,
+          "body": 0.72,
+          "spread": 0.28,
+          "tone": 0.68,
+          "growl": 0.42,
+          "mute": 0.05
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=140ms"
+  },
+  "fx": [
+    {
+      "type": "bassamp",
+      "kind": "svt",
+      "drive": 0.54,
+      "tone": 0.64,
+      "punch": 0.62,
+      "cab": 0.88,
+      "spread": 0.56,
+      "mix": 0.94
+    }
+  ]
+}

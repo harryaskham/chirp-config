@@ -1,0 +1,23 @@
+{
+  "about": "1954 Fender Stratocaster physical electric guitar (neck/quack Alnico V shimmer, Engine Climb #74).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.48,
+          "mute": 0.0,
+          "tone": 0.84,
+          "pick": 0.66,
+          "sustain": 0.72,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=180ms"
+  },
+  "fx": [
+    "chamber kind=capitol decay=0.40 damp=0.45 spin=0.22 predelay=0.22 spread=0.68 mix=0.18"
+  ]
+}
