@@ -1,0 +1,20 @@
+{
+  "about": "Hollywood symphonic low-brass choir with sub-octave tuba",
+  "synth": {
+    "layers": [
+      {
+        "type": "bigband",
+        "bigband": {
+          "kind": "filmbrass",
+          "tight": 0.58,
+          "room": 0.6,
+          "spread": 0.88,
+          "swell": 0.78,
+          "shake": 0.2,
+          "bite": 0.58
+        }
+      }
+    ],
+    "amp": "22ms 0 1 320ms"
+  }
+}

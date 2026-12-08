@@ -1,0 +1,33 @@
+{
+  "about": "2008 Boss SL-20 dual-band stereo harmonic filter slicer on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.25,
+          "sub": 0.35,
+          "drive": 0.3,
+          "spread": 0.68,
+          "cutoff": 0.74,
+          "res": 0.25,
+          "mod_amt": 0.28
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "murf",
+      "kind": "slicer",
+      "rate": 0.52,
+      "res": 0.68,
+      "shape": 0.72,
+      "pattern": 0.3,
+      "spread": 0.88,
+      "mix": 0.94
+    }
+  ]
+}

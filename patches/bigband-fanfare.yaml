@@ -1,0 +1,20 @@
+{
+  "about": "Paired golden open-bell Latin/Mariachi twin-trumpet fanfare",
+  "synth": {
+    "layers": [
+      {
+        "type": "bigband",
+        "bigband": {
+          "kind": "fanfare",
+          "tight": 0.74,
+          "room": 0.48,
+          "spread": 0.82,
+          "swell": 0.8,
+          "shake": 0.52,
+          "bite": 0.7
+        }
+      }
+    ],
+    "amp": "10ms 0 1 180ms"
+  }
+}

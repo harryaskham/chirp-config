@@ -1,0 +1,20 @@
+{
+  "about": "1940s swing big-band 5-piece jazz sax soli choir",
+  "synth": {
+    "layers": [
+      {
+        "type": "bigband",
+        "bigband": {
+          "kind": "saxsoli",
+          "tight": 0.66,
+          "room": 0.46,
+          "spread": 0.8,
+          "swell": 0.68,
+          "shake": 0.42,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "14ms 0 1 220ms"
+  }
+}

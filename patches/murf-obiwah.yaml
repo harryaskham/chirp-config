@@ -1,0 +1,33 @@
+{
+  "about": "1975 Oberheim VCF rhythmic sample-and-hold filter on analog bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "drift": 0.22,
+          "sub": 0.4,
+          "drive": 0.35,
+          "spread": 0.45,
+          "cutoff": 0.78,
+          "res": 0.25,
+          "mod_amt": 0.25
+        }
+      }
+    ],
+    "amp": "5ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "murf",
+      "kind": "obiwah",
+      "rate": 0.55,
+      "res": 0.76,
+      "shape": 0.7,
+      "pattern": 0.35,
+      "spread": 0.8,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "2004 Moog MF-105M MuRF 8-band animated resonant filter array on saw pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "murf",
+      "kind": "moog105",
+      "rate": 0.52,
+      "res": 0.74,
+      "shape": 0.68,
+      "pattern": 0.25,
+      "spread": 0.85,
+      "mix": 0.95
+    }
+  ]
+}

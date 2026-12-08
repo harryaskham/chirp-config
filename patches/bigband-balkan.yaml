@@ -1,0 +1,20 @@
+{
+  "about": "Eastern European / Balkan brass & clarinet fanfare band",
+  "synth": {
+    "layers": [
+      {
+        "type": "bigband",
+        "bigband": {
+          "kind": "balkan",
+          "tight": 0.6,
+          "room": 0.46,
+          "spread": 0.76,
+          "swell": 0.76,
+          "shake": 0.58,
+          "bite": 0.68
+        }
+      }
+    ],
+    "amp": "10ms 0 1 180ms"
+  }
+}

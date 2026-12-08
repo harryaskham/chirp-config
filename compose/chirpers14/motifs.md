@@ -350,6 +350,13 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `griot` (`kora`, `ngoni`, `krar`, `valiha`, `nyatiti` inline);
   - `mic` (`u47`, `ribbon44`, `c12`, `sm57`, `bullet` inline).
 
+### t4 v9 (2026-12-08, live z97 pin `71d40cc7` — `bigband`, `murf`, `vam`)
+- **Form:** 6-movement Eb Mixolydian / C Dorian 6/8 + 4/4 A-B-C-D-B'-A' rondo (360 beats, 228.4 s, 18 tracks, 2428 voices): A (84 bpm 6/8 Filmbrass / Saxsoli / VL1 / Moog105 / V-Synth) -> B (118 bpm 4/4 Stax horns / Fanfare / Seek-Wah clav / Obi-Wah bass / AdrenaLinn guitar / Slicer Juno / Prophecy lead / Nord G2 pluck / EPROM kit) -> C (132 bpm 6/8 Balkan brass / Fanfare / WSA1 acoustic mallet / VL1 / Obi-Wah) -> D (82 bpm 4/4 C Dorian Filmbrass / Saxsoli / V-Synth / VL1 / Moog105 nocturne) -> B' (118 bpm 4/4 exact B return) -> A' (84 bpm 6/8 closing coda).
+- **Showcases all three newly live z97 engines (all 15 modes):**
+  - `bigband` (`stax`, `saxsoli`, `fanfare`, `filmbrass`, `balkan` via 5 new `bigband-*` patches);
+  - `murf` (`moog105`, `seekwah`, `obiwah`, `adrenalinn`, `slicer` via 5 new `murf-*` patches);
+  - `vam` (`vl1`, `prophecy`, `wsa1`, `vsynth`, `nordg2` inline).
+
 ### t2 v17 (2026-12-08, live z96 pin `0c39a87b` — `eprom`, `lpg`, `swell`, `carousel`, `fuzz`)
 - **Form:** 6-movement D minor A-B-C-D-B'-A' rondo (324 beats, 204.7 s, 20 tracks, 1459 voices) keeping `t2`'s D4-F4-G4-A4-C5-A4-G4-F4 motif and 4/4 + 126 bpm 3/4 waltz arc: A (76 bpm 4/4 QPAS / Slowgear Guitar / Crystallo Vibes / Duckbloom Felt / Optomix Bass) -> B (114 bpm 4/4 full 5-machine EPROM drum kit + Buchla 292e / Serge / Vactrol Comb + Ampico/Fuzzface, Orchestrion/Tonebender, Bandorgan/Superfuzz) -> C (126 bpm 3/4 Paris/Amsterdam fairground waltz: Gavioli+Velcro, Draaiorgel+Maestro, QPAS, Buchla 292e) -> D (92 bpm 4/4 Violinswell / Tapebloom / Crystallo / Duckbloom nocturne) -> B' (114 bpm 4/4 clean B return) -> A' (76 bpm 4/4 intimate A return & coda).
 - **Showcases all five newly live z96 engines (all 25 modes):**

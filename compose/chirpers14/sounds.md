@@ -780,6 +780,21 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/swell-tapebloom.yaml` | `type: analog` + `swell` | `juno` + `tapebloom` | Reverse-envelope magnetic tape swell opening warm lowpass on Juno pad | `chirpers14-t2` v17 |
 | `patches/swell-duckbloom.yaml` | `type: piano` + `swell` | `felt` + `duckbloom` | Post-rock envelope-ducked stereo halo blooming between felt piano phrases | `chirpers14-t2` v17 |
 
+## Ensemble horn sections & animated multi-band step-filters (`bigband`, `murf`, pin `71d40cc7`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/bigband-stax.yaml` | `type: bigband` | `stax` | Memphis Stax / Tower of Power 5-piece soul-funk horn section | `chirpers14-t4` v9 |
+| `patches/bigband-saxsoli.yaml` | `type: bigband` | `saxsoli` | 1940s swing big-band 5-piece jazz sax soli choir | `chirpers14-t4` v9 |
+| `patches/bigband-fanfare.yaml` | `type: bigband` | `fanfare` | Paired golden open-bell Latin/Mariachi twin-trumpet fanfare | `chirpers14-t4` v9 |
+| `patches/bigband-filmbrass.yaml` | `type: bigband` | `filmbrass` | Hollywood symphonic low-brass choir with sub-octave tuba | `chirpers14-t4` v9 |
+| `patches/bigband-balkan.yaml` | `type: bigband` | `balkan` | Eastern European / Balkan brass & clarinet fanfare band | `chirpers14-t4` v9 |
+| `patches/murf-moog105.yaml` | `type: osc` + `murf` | `saw` + `moog105` | 2004 Moog MF-105M MuRF 8-band animated resonant filter array on saw pad | `chirpers14-t4` v9 |
+| `patches/murf-seekwah.yaml` | `type: struck` + `murf` | `clavinet` + `seekwah` | 1998 Z.Vex Seek-Wah 8-step resonant inductor wah sequencer on clavinet | `chirpers14-t4` v9 |
+| `patches/murf-obiwah.yaml` | `type: analog` + `murf` | `prophet5` + `obiwah` | 1975 Oberheim VCF rhythmic sample-and-hold filter on analog bass | `chirpers14-t4` v9 |
+| `patches/murf-adrenalinn.yaml` | `type: guitar` + `murf` | `electric` + `adrenalinn` | 2002 Roger Linn AdrenaLinn beat-stepped resonant arpeggio filter on guitar | `chirpers14-t4` v9 |
+| `patches/murf-slicer.yaml` | `type: analog` + `murf` | `juno` + `slicer` | 2008 Boss SL-20 dual-band stereo harmonic filter slicer on Juno pad | `chirpers14-t4` v9 |
+
 ## African griot harps & vintage studio microphones (`griot`, `mic`, pin `eaede739`)
 
 | patch | engine | kind | character | first heard in |

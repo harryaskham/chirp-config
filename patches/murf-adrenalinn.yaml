@@ -1,0 +1,32 @@
+{
+  "about": "2002 Roger Linn AdrenaLinn beat-stepped resonant arpeggio filter on guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.4,
+          "palm": 0.08,
+          "pickup": 0.45,
+          "bend": 0.0,
+          "fret": 0.28,
+          "body": 0.55
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "murf",
+      "kind": "adrenalinn",
+      "rate": 0.54,
+      "res": 0.78,
+      "shape": 0.68,
+      "pattern": 0.15,
+      "spread": 0.82,
+      "mix": 0.92
+    }
+  ]
+}

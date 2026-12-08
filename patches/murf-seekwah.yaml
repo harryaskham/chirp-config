@@ -1,0 +1,32 @@
+{
+  "about": "1998 Z.Vex Seek-Wah 8-step resonant inductor wah sequencer on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.22,
+          "hardness": 0.72,
+          "pickup": 0.55,
+          "damper": 0.2,
+          "mech": 0.35,
+          "decay": 1.4
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "murf",
+      "kind": "seekwah",
+      "rate": 0.5,
+      "res": 0.74,
+      "shape": 0.72,
+      "pattern": 0.2,
+      "spread": 0.8,
+      "mix": 0.92
+    }
+  ]
+}
