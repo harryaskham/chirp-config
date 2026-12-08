@@ -10466,7 +10466,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B Phrygian Desert Noir — Slow-Burn Swells, Vactrol Dub & 7/4 Automata",
+      "reference": "chirpers — B Phrygian Chamber Noir — Orchestral Woodwinds, Whammy Glide & Desert Dub",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10486,7 +10486,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Desert Noir — Slow-Burn Swells, Vactrol Dub & 7/4 Automata",
+        "title": "B Phrygian Chamber Noir — Orchestral Woodwinds, Whammy Glide & Desert Dub",
         "track": 6,
         "year": 2026
       },
