@@ -1,0 +1,30 @@
+{
+ "fx": [
+  {
+   "freq": 0.54,
+   "lfo": 0.28,
+   "mix": 0.68,
+   "spread": 0.74,
+   "tone": 0.84,
+   "type": "ringbank"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.78,
+     "drive": 0.26,
+     "res": 0.24,
+     "spread": 0.48
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators v19 (track z102_ringbank_moog102): every extends and override resolved, so it stands by itself."
+}
