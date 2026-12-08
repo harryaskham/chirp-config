@@ -10353,7 +10353,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers",
+      "reference": "chirpers — African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10374,7 +10374,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers",
+        "title": "African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers",
         "track": 3,
         "year": 2026
       },
