@@ -1,0 +1,30 @@
+{
+  "about": "2014 Chase Bliss Warped Vinyl dual-harmonic warped-record pitch wobble on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.72,
+          "res": 0.24,
+          "drive": 0.24,
+          "spread": 0.45
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "vibepedal",
+      "kind": "warped",
+      "rate": 0.38,
+      "depth": 0.78,
+      "tone": 0.52,
+      "throb": 0.8,
+      "spread": 0.72,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "16' + 8' + 2-2/3' Nasard Baroque stopped wooden oak flutes with hollow lip chiff",
+  "synth": {
+    "layers": [
+      {
+        "type": "pipeorgan",
+        "pipeorgan": {
+          "kind": "bourdon",
+          "chiff": 0.42,
+          "nave": 0.44,
+          "spread": 0.7,
+          "swell": 0.62,
+          "mixture": 0.34,
+          "tremulant": 0.22
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  }
+}

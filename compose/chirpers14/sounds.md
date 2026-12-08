@@ -1008,3 +1008,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/bassamp-gk800.yaml` | `ebass` + `bassamp` | `gk800` | 1982 GK 800RB bi-amp + 4x10 tweeter slap over StingRay | `chirpers14-t1` v19 |
 | `patches/bassamp-acoustic360.yaml` | `ebass` + `bassamp` | `acoustic360` | 1968 Acoustic 360 folded-horn + Jaco Variamp over Wal | `chirpers14-t1` v19 |
 | `patches/bassamp-darkglass.yaml` | `ebass` + `bassamp` | `darkglass` | 2016 Darkglass B7K split-band sub + CMOS clank over Rick 4001 | `chirpers14-t1` v19 |
+
+## Optical Vibe / Rotary Pedals & Symphonic Cathedral Pipe Organs (`vibepedal`, `pipeorgan`, pin `4b779233`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/vibepedal-univibe.yaml` | `type: guitar` + `vibepedal` | `electric` + `univibe` | 1969 Shin-Ei Uni-Vibe staggered 4-stage CdS photocell heartbeat swirl | `chirpers14-t6` v4 |
+| `patches/vibepedal-vb2.yaml` | `type: epiano` + `vibepedal` | `rhodes` + `vb2` | 1982 Boss VB-2 pure MN3007 analog BBD pitch-vibrato on Rhodes | `chirpers14-t6` v4 |
+| `patches/vibepedal-vibratone.yaml` | `type: guitar` + `vibepedal` | `electric` + `vibratone` | 1967 Fender Vibratone / Leslie 16 spinning foam-baffle cabinet | `chirpers14-t6` v4 |
+| `patches/vibepedal-rotovibe.yaml` | `type: struck` + `vibepedal` | `clavinet` + `rotovibe` | 1988 Dunlop Rotovibe JD-4S optical chorus/vibrato swirl on clavinet | `chirpers14-t6` v4 |
+| `patches/vibepedal-warped.yaml` | `type: analog` + `vibepedal` | `juno` + `warped` | 2014 Chase Bliss Warped Vinyl dual-harmonic record wobble on Juno | `chirpers14-t6` v4 |
+| `patches/pipeorgan-cavaille.yaml` | `type: pipeorgan` | `cavaille` | 1862 Cavaille-Coll Saint-Sulpice French symphonic Montre & Flute Harmonique | `chirpers14-t6` v4 |
+| `patches/pipeorgan-silbermann.yaml` | `type: pipeorgan` | `silbermann` | 1714 Silbermann Freiberg Baroque tracker Principal 8'/4'/2' & Mixtur | `chirpers14-t6` v4 |
+| `patches/pipeorgan-bombarde.yaml` | `type: pipeorgan` | `bombarde` | French horizontal En-Chamade 16'/8' Bombarde & Trompette cathedral brass reeds | `chirpers14-t6` v4 |
+| `patches/pipeorgan-voxhumana.yaml` | `type: pipeorgan` | `voxhumana` | 17th-century vocal-formant Vox Humana reed + Bourdon + Tremblant Doux | `chirpers14-t6` v4 |
+| `patches/pipeorgan-bourdon.yaml` | `type: pipeorgan` | `bourdon` | 16'+8'+2-2/3' Baroque stopped wooden oak flutes with hollow lip chiff | `chirpers14-t6` v4 |

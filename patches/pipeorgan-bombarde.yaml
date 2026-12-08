@@ -1,0 +1,20 @@
+{
+  "about": "French horizontal En-Chamade 16'/8' Bombarde & Trompette cathedral brass reeds",
+  "synth": {
+    "layers": [
+      {
+        "type": "pipeorgan",
+        "pipeorgan": {
+          "kind": "bombarde",
+          "chiff": 0.4,
+          "nave": 0.5,
+          "spread": 0.74,
+          "swell": 0.86,
+          "mixture": 0.84,
+          "tremulant": 0.18
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

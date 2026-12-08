@@ -1,0 +1,32 @@
+{
+  "about": "1988 Dunlop Rotovibe JD-4S warm midrange optical chorus/vibrato swirl on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.25,
+          "hardness": 0.68,
+          "pickup": 0.55,
+          "damper": 0.24,
+          "mech": 0.28,
+          "decay": 1.2
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "vibepedal",
+      "kind": "rotovibe",
+      "rate": 0.5,
+      "depth": 0.76,
+      "tone": 0.68,
+      "throb": 0.66,
+      "spread": 0.76,
+      "mix": 0.88
+    }
+  ]
+}

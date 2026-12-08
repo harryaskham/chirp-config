@@ -1,0 +1,26 @@
+{
+  "about": "1982 Boss VB-2 pure MN3007 analog BBD pitch-vibrato on Rhodes electric piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "vibepedal",
+      "kind": "vb2",
+      "rate": 0.54,
+      "depth": 0.76,
+      "tone": 0.68,
+      "throb": 0.45,
+      "spread": 0.72,
+      "mix": 0.9
+    }
+  ]
+}

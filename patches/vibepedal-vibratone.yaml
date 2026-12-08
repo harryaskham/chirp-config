@@ -1,0 +1,28 @@
+{
+  "about": "1967 Fender Vibratone / Leslie 16 spinning foam-baffle cabinet on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.46,
+          "body": 0.5
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "vibepedal",
+      "kind": "vibratone",
+      "rate": 0.62,
+      "depth": 0.82,
+      "tone": 0.74,
+      "throb": 0.72,
+      "spread": 0.84,
+      "mix": 0.9
+    }
+  ]
+}

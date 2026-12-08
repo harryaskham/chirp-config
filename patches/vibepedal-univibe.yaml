@@ -1,0 +1,28 @@
+{
+  "about": "1969 Shin-Ei Uni-Vibe staggered 4-stage CdS photocell heartbeat swirl on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.35,
+          "body": 0.55
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "vibepedal",
+      "kind": "univibe",
+      "rate": 0.5,
+      "depth": 0.84,
+      "tone": 0.72,
+      "throb": 0.78,
+      "spread": 0.8,
+      "mix": 0.86
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1862 Cavaille-Coll Saint-Sulpice French symphonic Montre & Flute Harmonique swell chorus",
+  "synth": {
+    "layers": [
+      {
+        "type": "pipeorgan",
+        "pipeorgan": {
+          "kind": "cavaille",
+          "chiff": 0.38,
+          "nave": 0.48,
+          "spread": 0.76,
+          "swell": 0.78,
+          "mixture": 0.64,
+          "tremulant": 0.24
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  }
+}

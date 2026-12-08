@@ -1,0 +1,20 @@
+{
+  "about": "1714 Silbermann Freiberg German Baroque tracker Principal 8'/4'/2' & Mixtur chorus",
+  "synth": {
+    "layers": [
+      {
+        "type": "pipeorgan",
+        "pipeorgan": {
+          "kind": "silbermann",
+          "chiff": 0.44,
+          "nave": 0.42,
+          "spread": 0.78,
+          "swell": 0.82,
+          "mixture": 0.78,
+          "tremulant": 0.14
+        }
+      }
+    ],
+    "amp": "10ms 0 1 240ms"
+  }
+}

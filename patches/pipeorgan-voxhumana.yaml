@@ -1,0 +1,20 @@
+{
+  "about": "17th-century short-resonator vocal-formant Vox Humana reed + Bourdon + Tremblant Doux",
+  "synth": {
+    "layers": [
+      {
+        "type": "pipeorgan",
+        "pipeorgan": {
+          "kind": "voxhumana",
+          "chiff": 0.34,
+          "nave": 0.46,
+          "spread": 0.72,
+          "swell": 0.74,
+          "mixture": 0.58,
+          "tremulant": 0.52
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}
