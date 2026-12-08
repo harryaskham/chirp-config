@@ -1,0 +1,13 @@
+about: "1971 EHX Frequency Analyzer / Ring Thing dual-sideband + High-Filter glass bell chime (z102 ringbank)."
+synth:
+  layers:
+    - type: osc
+      wave: triangle
+    - type: osc
+      wave: sine
+      semi: 12
+      level: 0.40
+  amp: "a=6ms d=260ms s=0.76 r=360ms"
+fx:
+  - "ringbank kind=ehxring freq=0.62 lfo=0.20 tone=0.78 drive=0.32 spread=0.78 mix=0.68"
+  - "chamber kind=lex480 decay=0.50 damp=0.42 spin=0.28 predelay=0.12 spread=0.76 mix=0.22"

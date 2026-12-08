@@ -429,3 +429,10 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `guitarsynth` (`gr300`, `gr500`, `gr700`, `synthaxe`, `vg8` via 5 new `guitarsynth-*` patches, live `cutoff` automation);
   - `orchbrass` (`horns6`, `lowbrass`, `wagnertuba`, `harmonmute`, `flugelchoir` inline, live `dynamics` automation);
   - `djfx` (`vinylsim`, `isolator`, `spiral`, `jet`, `cassette404` inline, live `isolator` `depth` automation).
+
+### t3 v12 (2026-12-08, live z102 pin `d87d09b1` — `ringbank`, `comboorgan`, `overdrive`)
+- **Form:** Keeps `t3`'s F# Lydian Canopy 2:4:3 metric modulation (440 beats, 224.05 s, 13 tracks, 2214 voices; 80 bpm 5/4 -> 160 bpm 4/4 DnB & halftime bridge -> 120 bpm 7/8 A Lydian -> hushed 80 bpm 5/4 valley -> 160 bpm 4/4 full return -> transfigured 80 bpm 5/4 coda decaying to -180.0 dBFS).
+- **Showcases all three newly live z102 engines (all 15 modes):**
+  - `ringbank` (`moog102`, `gonkulator`, `ehxring`, `ringstinger`, `dalek` via 5 new `ringbank-*` patches, live MF-102 `freq` automation);
+  - `comboorgan` (`tibia`, `lowrey`, `philicorda`, `gibson101`, `yamahayc` inline, live `swell` and `drawbar` automation);
+  - `overdrive` (`klon`, `rangemaster`, `ep3`, `bluesbreaker`, `zendrive` inline across the organs, electric bass, and SynthAxe fusion lead).

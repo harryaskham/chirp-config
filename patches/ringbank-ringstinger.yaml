@@ -1,0 +1,15 @@
+about: "1997 Lovetone Ring Stinger full-wave octave-rectifier fuzz + VCO ring modulator lead (z102 ringbank)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr300
+        cutoff: 0.72
+        hex: 0.90
+        sweep: 0.46
+        res: 0.44
+        glide: 0.36
+        spread: 0.62
+  amp: "a=5ms d=200ms s=0.82 r=260ms"
+fx:
+  - "ringbank kind=ringstinger freq=0.56 lfo=0.30 tone=0.74 drive=0.54 spread=0.74 mix=0.62"

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t3 v11 'F# Lydian Canopy — Chapman Stick, Casio Phase-Distortion, Vintage Electric Basses & Abbey Road ADT' (z99 pin 10bfe694).
+"""Generate chirpers14-t3 v12 'F# Lydian Canopy — Theater & Combo Organs, Diode Ring Modulators & Boutique Overdrives' (live z102 pin d87d09b1).
 
 Keeps chirpers14-t3's F# Lydian Canopy sonic world and 2:4:3 metric modulation (80 bpm 5/4 ->
 160 bpm 4/4 DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian -> hushed 5/4 valley ->
-160 bpm 4/4 full return -> transfigured 5/4 coda; 440 beats, ~224 s) while spotlighting ALL FOUR
-newly live z99 engines (all 20 modes):
-  - tapstick (x5 via 5 new libguard-clean tapstick-*.yaml patches): chapman, rick12, bassvi, coralsitar, sustainer
-  - czsynth (x5 via 5 new libguard-clean czsynth-*.yaml patches): cz101, czres, czring, vz1, ht700
-  - ebass (x5 inline): pbass, stingray, rick4001, hofner, walbass
-  - adt (x5 inline): abbey, quad, sunslap, overdub, tight
+160 bpm 4/4 full return -> transfigured 5/4 coda; 440 beats, 224.0 s) while spotlighting ALL
+THREE newly live z102 engines (all 15 modes):
+  - ringbank (x5 via 5 new libguard-clean ringbank-*.yaml patches): moog102, gonkulator, ehxring, ringstinger, dalek
+  - comboorgan (x5 inline): tibia, lowrey, philicorda, gibson101, yamahayc
+  - overdrive (x5 inline): klon, rangemaster, ep3, bluesbreaker, zendrive
 """
 
 from __future__ import annotations
@@ -27,7 +26,7 @@ B_S3 = 220      # 40 bars of 4/4 @ 160 bpm (halftime bridge 132..180b)
 B_S4 = 332      # 32 bars of 7/8 (3.5 beats each = 112 beats @ 120 bpm)
 B_S5 = 362      # 6 bars of 5/4 @ 80 bpm
 B_S6 = 410      # 12 bars of 4/4 @ 160 bpm
-B_END = 440     # 6 bars of 5/4 @ 80 bpm (~224 s total)
+B_END = 440     # 6 bars of 5/4 @ 80 bpm (224.0 s total)
 
 
 def fmt(x: float) -> str:
@@ -69,380 +68,277 @@ class Lane:
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
-    # 1. TAPSTICK (5 new chirper-zero patches: chapman, rick12, bassvi, coralsitar, sustainer)
+    # 1. COMBOORGAN (ALL 5 1927-1970 ORGANS INLINE) + OVERDRIVE (klon, rangemaster, ep3)
     # ------------------------------------------------------------------
-    t_chapman = Lane()
-    t_rick12 = Lane()
-    t_bassvi = Lane()
-    t_coralsitar = Lane()
-    t_sustainer = Lane()
+    t_tibia = Lane()
+    t_lowrey = Lane()
+    t_philicorda = Lane()
+    t_gibson = Lane()
+    t_yamahayc = Lane()
 
-    # Chapman Stick: signature F# Lydian Canopy tapped motif in S1, S5 return & S6 coda
-    canopy_s1 = [
-        ("F#4", 1.5, 0.62), ("A#4", 1.0, 0.66), ("C#5", 1.0, 0.70), ("C5", 1.5, 0.68),
-        ("G#4", 1.5, 0.62), ("A#4", 1.5, 0.64), ("F#4", 2.0, 0.60),
-        ("D#4", 1.5, 0.58), ("F#4", 1.0, 0.64), ("C#5", 1.0, 0.68), ("C5", 1.5, 0.70),
-        ("A#4", 1.5, 0.64), ("G#4", 1.5, 0.60), ("F#4", 2.0, 0.66),
-    ]
-    for rep in range(3):
-        t_chapman.seek(rep * 20.0)
-        sc = [0.78, 0.94, 1.08][rep]
-        for p, d, v in canopy_s1:
-            t_chapman.add(p, d, min(0.92, v * sc))
-    t_chapman.seek(B_S5)
-    for rep in range(2):
-        t_chapman.seek(B_S5 + rep * 24.0)
-        for p, d, v in [
-            ("F#4", 2.0, 0.80), ("A#4", 2.0, 0.82), ("C#5", 2.0, 0.86), ("C5", 2.0, 0.84),
-            ("G#4", 2.0, 0.78), ("A#4", 2.0, 0.80), ("F#4", 4.0, 0.82),
-            ("D#4", 2.0, 0.76), ("F#4", 2.0, 0.80), ("C#5", 2.0, 0.84), ("A#4", 2.0, 0.78),
-        ]:
-            t_chapman.add(p, d, v)
-    t_chapman.seek(B_S6)
-    for p, d, v in canopy_s1:
-        t_chapman.add(p, d, v * 0.68)
-    t_chapman.add("F#4", 4.0, 0.40)
-
-    # Rickenbacker 360/12 jangle (+ Abbey Road ADT): S1 shimmer, S2 chops, S3 7/8 & S5
-    t_rick12.seek(20.0)
-    for ch in ["F#3,C#4,A#4", "G#3,D#4,C5", "D#3,A#3,F#4", "C#3,G#3,F4"]:
-        t_rick12.add(ch, 10.0, 0.56)
-    sm_ch = ["F#3,C#4,F#4", "G#3,D#4,G#4", "D#3,A#3,D#4", "C#3,G#3,C#4"]
-    for bar in range(18):
-        b0 = B_S2 + bar * 4.0
-        ch = sm_ch[(bar // 2) % 4]
-        t_rick12.seek(b0)
-        t_rick12.add(ch, 1.5, 0.70)
-        t_rick12.add(ch, 1.0, 0.56)
-        t_rick12.add(ch, 1.5, 0.66)
-    for bar in range(10):
-        b0 = 180.0 + bar * 4.0
-        ch = sm_ch[(bar // 2) % 4]
-        t_rick12.seek(b0)
-        t_rick12.add(ch, 1.5, 0.72)
-        t_rick12.add(ch, 1.0, 0.58)
-        t_rick12.add(ch, 1.5, 0.68)
-    for cyc in range(2):
-        t_rick12.seek(B_S3 + cyc * 28.0)
-        for ch in ["A3,C#4,E4,D#5", "B3,D#4,F#4,C#5", "F#3,A3,C#4,E4", "E3,G#3,B3,D#4"]:
-            t_rick12.add(ch, 7.0, 0.64)
+    # S1 (0..60b, 5/4 F# Lydian): Wurlitzer Tibia Clausa cinema canopy swells + hushed S4 valley + S6 coda
+    lyd_ch = ["F#3,A#3,C#4,E#4", "G#3,B#3,D#4,F#4", "D#3,F#3,A#3,C#4", "C#3,E#3,G#3,B#3"]
     for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        ch = sm_ch[(bar // 2) % 4]
-        t_rick12.seek(b0)
-        t_rick12.add(ch, 1.5, 0.74)
-        t_rick12.add(ch, 1.0, 0.60)
-        t_rick12.add(ch, 1.5, 0.70)
-
-    # Fender Bass VI baritone tic-tac (+ Sun Studio Slapback ADT): S2 halftime bridge & S3 7/8
-    for bar in range(12):
-        t_bassvi.seek(132.0 + bar * 4.0)
-        for k, n in enumerate(["F#2", "C#3", "A#2", "G#2"]):
-            t_bassvi.add(n, 1.0, 0.74 if k % 2 == 0 else 0.58)
-    for bar in range(16):
-        t_bassvi.seek(B_S3 + bar * 3.5)
-        for k in range(7):
-            p = ["A2", "E3", "D#3", "C#3", "A2", "B2", "E2"][(k + bar) % 7]
-            t_bassvi.add(p, 0.5, 0.70 if k in (0, 3, 5) else 0.50)
-
-    # Coral Electric Sitar jawari drone: S3 7/8 A-Lydian raga lead & hushed S4 valley
-    sitar_s3 = [
-        ("A4", 1.5, 0.76), ("C#5", 1.0, 0.80), ("E5", 1.0, 0.82),
-        ("D#5", 1.5, 0.84), ("C#5", 1.0, 0.78), ("B4", 1.0, 0.76),
-        ("A4", 1.5, 0.78), ("F#4", 1.0, 0.74), ("G#4", 1.0, 0.76),
-        ("A4", 2.0, 0.80), ("E4", 1.5, 0.72),
-    ]
-    for rep in range(4):
-        t_coralsitar.seek(B_S3 + rep * 14.0)
-        for p, d, v in sitar_s3:
-            t_coralsitar.add(p, d, v)
-    t_coralsitar.seek(B_S4 + 5.0)
-    t_coralsitar.add("F#3,C4,F#4", 10.0, 0.36)
-    t_coralsitar.add("G#3,C#4,A#4", 10.0, 0.34)
-    t_coralsitar.seek(B_S5 + 16.0)
-    for p, d, v in [
-        ("F#4", 1.5, 0.78), ("A#4", 1.5, 0.80), ("C#5", 1.0, 0.84),
-        ("C5", 2.0, 0.82), ("A#4", 1.0, 0.78), ("G#4", 1.0, 0.76),
-        ("F#4", 2.0, 0.78), ("C#5", 2.0, 0.82), ("F#5", 4.0, 0.84),
-    ]:
-        t_coralsitar.add(p, d, v)
-
-    # Fernandes Sustainer / EBow infinite bloom: S1 soaring counter, hushed S4 valley, S5 & S6 coda
-    t_sustainer.seek(20.0)
-    for p, d, v in [
-        ("C#5", 5.0, 0.56), ("C5", 5.0, 0.60), ("A#4", 5.0, 0.58), ("F#4", 5.0, 0.54),
-        ("D#5", 5.0, 0.64), ("C#5", 5.0, 0.62), ("C5", 5.0, 0.60), ("A#4", 5.0, 0.58),
-    ]:
-        t_sustainer.add(p, d, v)
-    t_sustainer.seek(B_S4)
-    for p, d, v in [("F#4", 10.0, 0.36), ("C5", 10.0, 0.34), ("A#4", 10.0, 0.32)]:
-        t_sustainer.add(p, d, v)
-    t_sustainer.seek(B_S5 + 8.0)
-    for p, d, v in [
-        ("F#5", 4.0, 0.72), ("C#5", 4.0, 0.74), ("C5", 4.0, 0.76), ("A#4", 4.0, 0.70),
-        ("G#4", 4.0, 0.68), ("A#4", 4.0, 0.72), ("C#5", 4.0, 0.76), ("F#5", 4.0, 0.74),
-    ]:
-        t_sustainer.add(p, d, v)
-    t_sustainer.seek(B_S6)
-    t_sustainer.add("C#5", 10.0, 0.40)
-    t_sustainer.add("F#4", 10.0, 0.30)
-
-    # ------------------------------------------------------------------
-    # 2. CZSYNTH (5 new chirper-zero patches: cz101, czres, czring, vz1, ht700)
-    # ------------------------------------------------------------------
-    t_cz101 = Lane()
-    t_czres = Lane()
-    t_czring = Lane()
-    t_vz1 = Lane()
-    t_ht700 = Lane()
-
-    # CZ-101 dual-line PD (+ Quad Wall-of-Sound ADT): S2 fast DnB & S5 return (silent in halftime bridge)
-    cz_ch = ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F3,G#3"]
-    for bar in range(40):
-        b0 = B_S2 + bar * 4.0
-        if 132.0 <= b0 < 180.0:
-            continue
-        r = cz_ch[(bar // 2) % 4]
-        t_cz101.seek(b0)
-        t_cz101.add(r, 0.75, 0.76)
-        t_cz101.seek(b0 + 1.5)
-        t_cz101.add(r, 0.5, 0.70)
-        t_cz101.seek(b0 + 2.75)
-        t_cz101.add(r, 0.75, 0.74)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        r = cz_ch[(bar // 2) % 4]
-        t_cz101.seek(b0)
-        t_cz101.add(r, 0.75, 0.80)
-        t_cz101.seek(b0 + 1.5)
-        t_cz101.add(r, 0.5, 0.74)
-        t_cz101.seek(b0 + 2.75)
-        t_cz101.add(r, 0.75, 0.78)
-
-    # CZ-5000 filterless resonant-window PD: sparkling 8th-note runs in S2 & S5 (live dcw)
-    res_notes = ["F#3", "C#4", "A#3", "G#3", "D#4", "C4", "F#3", "C#4"]
-    for bar in range(18):
-        b0 = B_S2 + bar * 4.0
-        t_czres.seek(b0)
-        for k in range(8):
-            t_czres.add(res_notes[(k + bar) % len(res_notes)], 0.5, 0.72 if k % 2 == 0 else 0.52)
-    for bar in range(10):
-        b0 = 180.0 + bar * 4.0
-        t_czres.seek(b0)
-        for k in range(8):
-            t_czres.add(res_notes[(k + bar) % len(res_notes)], 0.5, 0.74 if k % 2 == 0 else 0.54)
-    for bar in range(16):
-        b0 = B_S3 + 56.0 + bar * 3.5
-        t_czres.seek(b0)
-        for k in range(7):
-            p = ["B3", "F#4", "F4", "D#4", "B4", "C#4", "F#4"][(k + bar) % 7]
-            t_czres.add(p, 0.5, 0.76 if k in (0, 3, 5) else 0.54)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        t_czres.seek(b0)
-        for k in range(8):
-            t_czres.add(res_notes[(k + bar) % len(res_notes)], 0.5, 0.76 if k % 2 == 0 else 0.56)
-
-    # CZ-1 ring-modulated glassy PD bells: S1 chamber pulse -> arps, S3 7/8 chime, S4 valley, S6 coda
-    ring_notes = ["F#4", "C#5", "F#5", "A#4", "C5", "A#4", "F#4", "C#4", "G#4", "D#5"]
-    for bar in range(12):
-        t_czring.seek(bar * 5.0)
-        if bar < 4:
-            t_czring.add("F#4,C#5", 2.5, 0.42)
-            t_czring.add("C#4,C5", 2.5, 0.36)
-        else:
-            for k in range(10):
-                t_czring.add(ring_notes[(k + bar) % len(ring_notes)], 0.5, 0.52 if k % 5 == 0 else 0.38)
-    for cyc in range(4):
-        t_czring.seek(B_S3 + cyc * 28.0 + 3.5)
-        t_czring.add("A4,D#5", 7.0, 0.56)
-        t_czring.seek(B_S3 + cyc * 28.0 + 17.5)
-        t_czring.add("F#4,C#5", 7.0, 0.54)
+        t_tibia.seek(B_S1 + bar * 5)
+        t_tibia.add(lyd_ch[bar % 4], 4.6, 0.56 if bar < 6 else 0.64)
     for bar in range(6):
-        t_czring.seek(B_S4 + bar * 5.0)
-        t_czring.add("F#4,C#5" if bar % 2 == 0 else "G#4,D#5", 5.0, 0.30)
-    for bar in range(4):
-        t_czring.seek(B_S6 + bar * 5.0)
-        t_czring.add("F#4,A#4,C#5" if bar % 2 == 0 else "D#4,A#4,C5", 5.0, 0.34)
+        t_tibia.seek(B_S4 + bar * 5)
+        t_tibia.add(lyd_ch[bar % 4], 4.6, 0.28)
+    for bar in range(5):
+        t_tibia.seek(B_S6 + bar * 5)
+        t_tibia.add(lyd_ch[bar % 4] if bar < 4 else "F#3,A#3,C#4,E#4", 4.4 if bar < 4 else 4.0, 0.44 - bar * 0.06)
 
-    # Casio VZ-1 2-module iPD (+ Overdub humanizer ADT): halftime bridge solo & S3 7/8 second-half lead
-    t_vz1.seek(132.0)
-    for p, d, v in [
-        ("F#4", 3.0, 0.72), ("A#4", 1.0, 0.68), ("C#5", 2.0, 0.76), ("C5", 2.0, 0.74),
-        ("A#4", 2.0, 0.70), ("G#4", 2.0, 0.68), ("F#4", 4.0, 0.72),
-    ] * 3:
-        t_vz1.add(p, d, v)
-    for rep in range(4):
-        t_vz1.seek(B_S3 + 56.0 + rep * 14.0)
+    # Lowrey Berkshire marimba-repeat pulse: S1 5/4 canopy & S3 7/8 A Lydian dance
+    for bar in range(12):
+        b0 = B_S1 + bar * 5
+        arp = [["F#4", "A#4", "C#5", "E#5", "C#5"], ["G#4", "C5", "D#5", "F#5", "D#5"],
+               ["D#4", "F#4", "A#4", "C#5", "A#4"], ["C#4", "E#4", "G#4", "C5", "G#4"]][bar % 4]
+        for i, p in enumerate(arp):
+            t_lowrey.seek(b0 + i * 1.0)
+            t_lowrey.add(p, 0.85, 0.62)
+    a_lyd_arps = [
+        ["A4", "C#5", "E5", "G#5", "D#5", "C#5", "B4"],
+        ["B4", "D#5", "F#5", "A5", "E5", "D#5", "C#5"],
+        ["F#4", "A4", "C#5", "E5", "D#5", "C#5", "A4"],
+        ["E4", "G#4", "B4", "D#5", "C#5", "B4", "G#4"],
+    ]
+    for bar in range(32):
+        b0 = B_S3 + bar * 3.5
+        seq = a_lyd_arps[bar % 4]
+        for i, p in enumerate(seq):
+            t_lowrey.seek(b0 + i * 0.5)
+            t_lowrey.add(p, 0.42, 0.68 if i in (0, 3, 5) else 0.54)
+
+    # Philips Philicorda (+ EP-3 JFET preamp): S2 160 bpm 4/4 chords, halftime bridge & S5 return
+    for bar in range(40):
+        b0 = B_S2 + bar * 4
+        ch = lyd_ch[(bar // 2) % 4]
+        t_philicorda.seek(b0)
+        if 18 <= bar < 30:  # halftime bridge (132..180b)
+            t_philicorda.add(ch, 3.6, 0.52)
+        else:
+            t_philicorda.add(ch, 1.5, 0.68)
+            t_philicorda.seek(b0 + 2.25)
+            t_philicorda.add(ch, 1.25, 0.60)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        ch = lyd_ch[(bar // 2) % 4]
+        t_philicorda.seek(b0)
+        t_philicorda.add(ch, 1.5, 0.72)
+        t_philicorda.seek(b0 + 2.25)
+        t_philicorda.add(ch, 1.25, 0.66)
+
+    # Gibson Kalamazoo G-101 (+ Klon Centaur OD): S2 DnB canopy riff & S5 climactic return
+    gib_riff = [
+        ("F#4", 1.5, 0.84), ("A#4", 1.0, 0.78), ("C#5", 1.5, 0.88),
+        ("E#5", 1.0, 0.86), ("D#5", 1.5, 0.84), ("C#5", 1.5, 0.80),
+        ("B#4", 1.5, 0.82), ("A#4", 1.0, 0.76), ("G#4", 1.5, 0.82),
+        ("A#4", 1.0, 0.78), ("C#5", 1.5, 0.86), ("F#4", 1.5, 0.76),
+    ]
+    for start in [B_S2, B_S2 + 16, B_S2 + 32, B_S2 + 48, B_S2 + 120, B_S2 + 136, B_S5, B_S5 + 16, B_S5 + 32]:
+        t_gibson.seek(start)
+        for p, d, v in gib_riff:
+            t_gibson.add(p, d, v)
+
+    # Yamaha YC-45D (+ Dallas Rangemaster treble boost): S3 7/8 A-Lydian lead & S5 climax
+    a_lyd_mel = [
+        ("A4", 1.0, 0.80), ("C#5", 0.5, 0.76), ("D#5", 1.0, 0.84), ("E5", 1.0, 0.86),
+        ("F#5", 1.0, 0.88), ("E5", 0.5, 0.78), ("D#5", 1.0, 0.82), ("C#5", 1.0, 0.80),
+        ("B4", 1.0, 0.78), ("D#5", 0.5, 0.80), ("E5", 1.0, 0.84), ("G#5", 1.0, 0.88),
+        ("F#5", 1.5, 0.86), ("E5", 1.0, 0.80), ("C#5", 1.0, 0.78),
+    ]
+    for rep in range(7):
+        t_yamahayc.seek(B_S3 + 7 + rep * 14)
+        for p, d, v in a_lyd_mel:
+            t_yamahayc.add(p, d, v)
+    t_yamahayc.seek(B_S5 + 16)
+    for rep in range(2):
+        for p, d, v in gib_riff:
+            t_yamahayc.add(p, d, v * 0.94)
+
+    # ------------------------------------------------------------------
+    # 2. RINGBANK (5 NEW libguard-CLEAN PATCHES: moog102, gonkulator, ehxring, ringstinger, dalek)
+    # ------------------------------------------------------------------
+    t_moog102 = Lane()
+    t_gonk = Lane()
+    t_ehx = Lane()
+    t_stinger = Lane()
+    t_dalek = Lane()
+
+    # Moogerfooger MF-102: S1 canopy answer melody, S2 halftime bridge, S4 valley, S6 coda
+    for bar in range(6):
+        t_moog102.seek(B_S1 + 10 + bar * 5)
+        for p, d, v in [("C#5", 1.5, 0.70), ("E#5", 1.5, 0.74), ("D#5", 2.0, 0.68)]:
+            t_moog102.add(p, d, v)
+    for rep in range(3):
+        t_moog102.seek(B_S2 + 72 + rep * 16)  # halftime bridge 132..180b
+        for p, d, v in [("F#4", 4.0, 0.66), ("A#4", 4.0, 0.70), ("C#5", 4.0, 0.72), ("B#4", 4.0, 0.66)]:
+            t_moog102.add(p, d, v)
+    t_moog102.seek(B_S4 + 5)
+    for p, d, v in [("C#5", 5.0, 0.34), ("A#4", 5.0, 0.30), ("G#4", 5.0, 0.28), ("F#4", 5.0, 0.26)]:
+        t_moog102.add(p, d, v)
+    t_moog102.seek(B_S6 + 5)
+    for p, d, v in [("C#5", 5.0, 0.42), ("A#4", 5.0, 0.36), ("F#4", 5.0, 0.30)]:
+        t_moog102.add(p, d, v)
+
+    # DOD Gonkulator: S2 DnB metallic riff & S5 climax drive
+    for start in [B_S2 + 32, B_S2 + 48, B_S2 + 120, B_S2 + 136, B_S5, B_S5 + 16, B_S5 + 32]:
+        t_gonk.seek(start)
         for p, d, v in [
-            ("F#5", 2.0, 0.74), ("F5", 1.5, 0.78), ("D#5", 1.5, 0.76), ("C#5", 2.0, 0.72),
-            ("B4", 1.5, 0.74), ("C#5", 1.0, 0.76), ("D#5", 1.0, 0.78),
-            ("F5", 2.0, 0.80), ("D#5", 1.5, 0.74),
+            ("F#3", 1.5, 0.80), ("F#3", 0.5, 0.70), ("C#4", 1.0, 0.84), ("B#3", 1.0, 0.78),
+            ("A#3", 1.5, 0.82), ("G#3", 0.5, 0.72), ("F#3", 2.0, 0.78),
+            ("G#3", 1.5, 0.80), ("B#3", 0.5, 0.72), ("D#4", 1.0, 0.84), ("C#4", 1.0, 0.80),
+            ("A#3", 2.0, 0.78), ("F#3", 2.0, 0.74),
         ]:
-            t_vz1.add(p, d, v)
+            t_gonk.add(p, d, v)
 
-    # Casio HT-700 Spectrum-Dynamic + 4-pole analog VCF pads: S1, halftime bridge, S4 valley, S5 & S6 coda
-    for p, d, v in [("F#3,A#3,C#4", 15.0, 0.44), ("G#3,C4,D#4", 15.0, 0.52),
-                    ("D#3,F#3,A#3", 15.0, 0.58), ("C#3,F#3,A#3", 15.0, 0.64)]:
-        t_ht700.add(p, d, v)
-    t_ht700.seek(132.0)
-    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
-        t_ht700.add(p, 12.0, 0.62)
-    t_ht700.seek(B_S4)
-    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "F#3,A#3,C#4"]:
-        t_ht700.add(p, 10.0, 0.34)
-    t_ht700.seek(B_S5)
-    for p in ["F#3,A#3,C#4", "G#3,C4,D#4", "D#3,F#3,A#3", "C#3,F#3,A#3"]:
-        t_ht700.add(p, 12.0, 0.72)
-    t_ht700.seek(B_S6)
-    t_ht700.add("F#3,A#3,C#4,C5", 12.0, 0.42)
-    t_ht700.add("F#3,A#3,C#4,F#4", 10.0, 0.30)
-
-    # ------------------------------------------------------------------
-    # 3. NEW z99 EBASS (ALL 5 MODELS INLINE: pbass, stingray, rick4001, hofner, walbass)
-    # ------------------------------------------------------------------
-    t_pbass = Lane()
-    t_stingray = Lane()
-    t_rick4001 = Lane()
-    t_hofner = Lane()
-    t_walbass = Lane()
-
-    # 1957 Fender P-Bass flatwound foundation: S1 & S6 coda
-    t_pbass.seek(20.0)
-    for p in ["D#2", "C#2", "F#2", "G#2"]:
-        t_pbass.add(p, 10.0, 0.72)
-    t_pbass.seek(B_S6)
-    for p, d in [("F#2", 10.0), ("D#2", 8.0), ("F#2", 4.0)]:
-        t_pbass.add(p, d, 0.48)
-
-    # 1976 Music Man StingRay (+ Tight ADT phase-safe stereo double): S2 fast DnB & S5
-    rb_roots = ["F#1", "F#1", "G#1", "D#1", "C#1", "C#1", "F#1", "G#1"]
-    for bar in range(18):
-        b0 = B_S2 + bar * 4.0
-        r = rb_roots[bar % len(rb_roots)]
-        t_stingray.seek(b0)
-        t_stingray.add(r, 1.5, 0.88)
-        t_stingray.add(r, 1.0, 0.80)
-        t_stingray.add(r, 1.5, 0.86)
-    for bar in range(10):
-        b0 = 180.0 + bar * 4.0
-        r = rb_roots[bar % len(rb_roots)]
-        t_stingray.seek(b0)
-        t_stingray.add(r, 1.5, 0.88)
-        t_stingray.add(r, 1.0, 0.80)
-        t_stingray.add(r, 1.5, 0.86)
-
-    # 1961 Hofner 500/1 Violin Bass hollow thump: S2 halftime bridge & hushed S4 valley
+    # EHX Frequency Analyzer bell chimes: S1, S3 7/8 accents, S4 valley, S6 coda
     for bar in range(12):
-        b0 = 132.0 + bar * 4.0
-        r = rb_roots[bar % len(rb_roots)]
-        t_hofner.seek(b0)
-        t_hofner.add(r, 2.0, 0.76)
-        t_hofner.add(r, 2.0, 0.70)
-    t_hofner.seek(B_S4)
-    for p in ["F#2", "G#2", "F#2"]:
-        t_hofner.add(p, 10.0, 0.42)
+        t_ehx.seek(B_S1 + bar * 5 + 2.5)
+        t_ehx.add(["E#5", "F#5", "C#5", "B#4"][bar % 4], 2.0, 0.54)
+    for bar in range(0, 32, 2):
+        t_ehx.seek(B_S3 + bar * 3.5)
+        t_ehx.add(["A5", "D#5", "E5", "G#5"][(bar // 2) % 4], 3.0, 0.56)
+    for bar in range(5):
+        t_ehx.seek(B_S4 + bar * 5)
+        t_ehx.add(["F#5", "C#5", "A#4", "G#4", "F#4"][bar], 4.2, 0.28)
+    for bar in range(4):
+        t_ehx.seek(B_S6 + bar * 5)
+        t_ehx.add(["E#5", "C#5", "A#4", "F#4"][bar], 4.0, 0.36 - bar * 0.05)
 
-    # 1973 Rickenbacker 4001 stereo Rick-O-Sound clank: S3 7/8 A-Lydian -> B-Lydian lift
+    # Lovetone Ring Stinger octave-fuzz VCO solo: S3 7/8 second half & S5 grand return
+    for rep in range(4):
+        t_stinger.seek(B_S3 + 49 + rep * 14)
+        for p, d, v in [
+            ("D#5", 1.5, 0.82), ("E5", 1.0, 0.86), ("G#5", 1.0, 0.88),
+            ("F#5", 1.5, 0.84), ("D#5", 1.0, 0.80), ("C#5", 1.0, 0.78),
+            ("A4", 1.5, 0.80), ("B4", 1.0, 0.82), ("D#5", 1.0, 0.86),
+            ("C#5", 2.0, 0.82), ("A4", 1.5, 0.76),
+        ]:
+            t_stinger.add(p, d, v)
+    t_stinger.seek(B_S5 + 16)
+    for rep in range(2):
+        for p, d, v in [
+            ("F#5", 2.0, 0.86), ("E#5", 1.0, 0.84), ("D#5", 1.0, 0.82),
+            ("C#5", 2.0, 0.86), ("A#4", 2.0, 0.80),
+            ("B#4", 2.0, 0.84), ("C#5", 2.0, 0.86), ("F#5", 4.0, 0.88),
+        ]:
+            t_stinger.add(p, d, v)
+
+    # BBC Radiophonic Workshop Dalek: S2 halftime bridge spectral texture & S3 7/8 rhythmic stabs
+    for rep in range(3):
+        t_dalek.seek(B_S2 + 72 + rep * 16)
+        for p, d, v in [("F#3,C#4", 3.5, 0.60), ("G#3,D#4", 3.5, 0.62), ("D#3,A#3", 3.5, 0.58), ("C#3,G#3", 3.5, 0.58)]:
+            t_dalek.add(p, d, v)
     for bar in range(16):
+        b0 = B_S3 + bar * 7.0
+        t_dalek.seek(b0 + 2.0)
+        t_dalek.add(["A3,E4", "B3,F#4", "F#3,C#4", "E3,B3"][bar % 4], 1.25, 0.64)
+
+    # ------------------------------------------------------------------
+    # 3. OVERDRIVE SHOWCASE LEADS/BASS (bluesbreaker + zendrive) & DRUMBOX PULSE
+    # ------------------------------------------------------------------
+    t_bass = Lane()
+    t_zen = Lane()
+    t_drums = Lane()
+
+    # Electric Bass (+ Marshall Bluesbreaker OD): anchors all 6 sections (except hushed valley)
+    for bar in range(12):
+        b0 = B_S1 + bar * 5
+        r = ["F#1", "G#1", "D#2", "C#2"][bar % 4]
+        t_bass.seek(b0)
+        t_bass.add(r, 2.5, 0.82)
+        t_bass.add(r, 2.0, 0.72)
+    for bar in range(40):
+        b0 = B_S2 + bar * 4
+        r = ["F#1", "G#1", "D#2", "C#2"][(bar // 2) % 4]
+        t_bass.seek(b0)
+        if 18 <= bar < 30:
+            t_bass.add(r, 3.6, 0.74)
+        else:
+            t_bass.add(r, 1.25, 0.88)
+            t_bass.add(r, 1.25, 0.80)
+            t_bass.add(r, 1.5, 0.84)
+    for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        r = ["A1", "B1", "F#1", "E1"][(bar // 4) % 4]
-        t_rick4001.seek(b0)
-        t_rick4001.add(r, 1.5, 0.86)
-        t_rick4001.add(r, 2.0, 0.82)
-    for bar in range(16):
-        b0 = B_S3 + 56.0 + bar * 3.5
-        r = ["B1", "C#2", "G#1", "F#1"][(bar // 4) % 4]
-        t_rick4001.seek(b0)
-        t_rick4001.add(r, 3.5, 0.82)
-
-    # 1982 Wal Mk1 resonant active studio filter growl: S5 climax return
+        r = ["A1", "B1", "F#1", "E1"][bar % 4]
+        t_bass.seek(b0)
+        t_bass.add(r, 1.5, 0.86)
+        t_bass.add(r, 1.0, 0.78)
+        t_bass.add(r, 0.9, 0.82)
     for bar in range(12):
-        b0 = B_S5 + bar * 4.0
-        r = rb_roots[bar % len(rb_roots)]
-        t_walbass.seek(b0)
-        t_walbass.add(r, 1.5, 0.90)
-        t_walbass.add(r, 1.0, 0.82)
-        t_walbass.add(r, 1.5, 0.88)
+        b0 = B_S5 + bar * 4
+        r = ["F#1", "G#1", "D#2", "C#2"][(bar // 2) % 4]
+        t_bass.seek(b0)
+        t_bass.add(r, 1.25, 0.90)
+        t_bass.add(r, 1.25, 0.82)
+        t_bass.add(r, 1.5, 0.86)
+    for bar in range(4):
+        t_bass.seek(B_S6 + bar * 5)
+        t_bass.add(["F#1", "G#1", "D#2", "F#1"][bar], 4.2, 0.56 - bar * 0.08)
 
-    # ------------------------------------------------------------------
-    # 4. DRUMS (DnB + halftime bridge + 7/8 groove)
-    # ------------------------------------------------------------------
-    t_kick = Lane()
-    t_snare = Lane()
-    t_hat = Lane()
-    t_bridge_kit = Lane()
+    # Hermida Zendrive / Dumble ODS singing fusion lead (over SynthAxe): S2 bridge & S5 soaring climax
+    for rep in range(2):
+        t_zen.seek(B_S2 + 76 + rep * 20)
+        for p, d, v in [
+            ("A#4", 2.0, 0.76), ("C#5", 2.0, 0.80), ("E#5", 3.0, 0.84), ("D#5", 1.0, 0.78),
+            ("C#5", 2.0, 0.80), ("B#4", 2.0, 0.78), ("A#4", 4.0, 0.82),
+        ]:
+            t_zen.add(p, d, v)
+    t_zen.seek(B_S5)
+    for rep in range(3):
+        for p, d, v in [
+            ("F#4", 1.5, 0.80), ("A#4", 1.5, 0.84), ("C#5", 1.0, 0.86), ("E#5", 2.0, 0.90),
+            ("D#5", 1.5, 0.84), ("C#5", 1.5, 0.82), ("B#4", 1.0, 0.80), ("A#4", 2.0, 0.84),
+            ("C#5", 2.0, 0.86), ("F#5", 2.0, 0.88),
+        ]:
+            t_zen.add(p, d, v)
 
-    def add_dnb_bars(start_b: float, n_bars: int) -> None:
-        for bar in range(n_bars):
-            b0 = start_b + bar * 4.0
-            t_kick.seek(b0)
-            t_kick.add("C2", 0.5, 0.96)
-            t_kick.seek(b0 + 2.5)
-            t_kick.add("C2", 0.5, 0.90)
-            if bar % 4 == 3:
-                t_kick.seek(b0 + 3.5)
-                t_kick.add("C2", 0.5, 0.78)
-            t_snare.seek(b0 + 1.0)
-            t_snare.add("D2", 0.5, 0.92)
-            t_snare.seek(b0 + 3.0)
-            t_snare.add("D2", 0.5, 0.94)
-            t_hat.seek(b0)
-            for k in range(8):
-                t_hat.add("F#4", 0.5, 0.60 if k % 2 == 0 else 0.38)
-
-    add_dnb_bars(B_S2, 18)
-
-    for bar in range(12):
-        b0 = 132.0 + bar * 4.0
-        t_bridge_kit.seek(b0)
-        t_bridge_kit.add("C2", 0.5, 0.90)
-        t_bridge_kit.seek(b0 + 1.5)
-        t_bridge_kit.add("C2", 0.5, 0.76)
-        t_bridge_kit.seek(b0 + 2.0)
-        t_bridge_kit.add("D2", 0.5, 0.88)
-        t_bridge_kit.seek(b0 + 3.5)
-        t_bridge_kit.add("D2", 0.5, 0.72)
-
-    add_dnb_bars(180.0, 10)
-
-    for bar in range(16):
+    # Drumbox TR-909 + TR-808 register-mapped 2:4:3 pulse (5/4 S1 light -> 160 bpm DnB S2 -> 7/8 S3 -> silent S4 valley -> 160 bpm S5)
+    for bar in range(4, 12):
+        b0 = B_S1 + bar * 5
+        for off, p, v in [(0.0, "C2", 0.76), (1.5, "F#4", 0.46), (2.0, "D3", 0.68), (3.0, "C2", 0.72), (3.5, "F#4", 0.50), (4.0, "D3", 0.70)]:
+            t_drums.seek(b0 + off)
+            t_drums.add(p, 0.30, v)
+    for bar in range(40):
+        b0 = B_S2 + bar * 4
+        if 18 <= bar < 30:  # halftime bridge
+            for off, p, v in [(0.0, "C2", 0.86), (1.0, "F#4", 0.48), (2.0, "D3", 0.82), (3.0, "F#4", 0.52), (3.5, "C2", 0.70)]:
+                t_drums.seek(b0 + off)
+                t_drums.add(p, 0.30, v)
+        else:  # crisp 160 bpm DnB two-step with 16th ghosts
+            for off, p, v in [(0.0, "C2", 0.96), (0.5, "F#4", 0.56), (1.0, "D3", 0.92), (1.5, "F#4", 0.52),
+                              (2.0, "F#4", 0.58), (2.5, "C2", 0.90), (3.0, "D3", 0.94), (3.5, "A4", 0.64)]:
+                t_drums.seek(b0 + off)
+                t_drums.add(p, 0.25, v)
+    for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        t_kick.seek(b0)
-        t_kick.add("C2", 0.5, 0.88)
-        t_kick.seek(b0 + 2.0)
-        t_kick.add("C2", 0.5, 0.82)
-        t_snare.seek(b0 + 1.0)
-        t_snare.add("D2", 0.5, 0.84)
-        t_snare.seek(b0 + 2.5)
-        t_snare.add("D2", 0.5, 0.80)
-        t_hat.seek(b0)
-        for k in range(7):
-            t_hat.add("F#4", 0.5, 0.54 if k in (0, 2, 5) else 0.32)
-
-    # S3 second half (B Lydian lift): open sparse 7/8 pulse without hi-hat
-    for bar in range(16):
-        b0 = B_S3 + 56.0 + bar * 3.5
-        t_kick.seek(b0)
-        t_kick.add("C2", 0.5, 0.82)
-        t_snare.seek(b0 + 2.0)
-        t_snare.add("D2", 0.5, 0.78)
-
-    add_dnb_bars(B_S5, 12)
+        for off, p, v in [(0.0, "C2", 0.90), (0.5, "F#4", 0.52), (1.0, "D3", 0.84), (1.5, "C2", 0.82),
+                          (2.0, "F#4", 0.56), (2.5, "D3", 0.86), (3.0, "A4", 0.60)]:
+            t_drums.seek(b0 + off)
+            t_drums.add(p, 0.25, v)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        for off, p, v in [(0.0, "C2", 0.98), (0.5, "F#4", 0.58), (1.0, "D3", 0.94), (1.5, "F#4", 0.54),
+                          (2.0, "F#4", 0.60), (2.5, "C2", 0.92), (3.0, "D3", 0.96), (3.5, "A4", 0.66)]:
+            t_drums.seek(b0 + off)
+            t_drums.add(p, 0.25, v)
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Chapman Stick, Casio Phase-Distortion, Vintage Electric Basses & Abbey Road ADT",
+            "title": "F# Lydian Canopy — Theater & Combo Organs, Diode Ring Modulators & Boutique Overdrives",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v11 (z99 pin 10bfe694): showcases all four newly live z99 engines and "
-            "all 20 modes (10 new libguard-clean tapstick-* and czsynth-* patches plus inline "
-            "ebass x5 and adt x5) in t3's F# Lydian Canopy 2:4:3 metric modulation (80 bpm 5/4 -> "
-            "160 bpm 4/4 DnB & Hofner/Bass VI/Sunslap halftime bridge -> 120 bpm 7/8 A Lydian -> "
-            "hushed Coral Sitar/Sustainer/HT-700 valley -> 160 bpm Wal/Quad return -> 5/4 coda)."
+            "Demo Tape t3 v12 (live z102 pin d87d09b1): keeps t3's F# Lydian Canopy 2:4:3 "
+            "metric modulation (80 bpm 5/4 -> 160 bpm 4/4 DnB & halftime bridge -> 120 bpm 7/8 "
+            "A Lydian -> hushed 5/4 valley -> 160 bpm return -> 5/4 coda; 440 beats, 224.0 s) "
+            "while showcasing all 3 newly live z102 engines and all 15 modes: 5 new libguard-clean "
+            "ringbank-* patches (moog102, gonkulator, ehxring, ringstinger, dalek) plus inline "
+            "comboorgan x5 (tibia, lowrey, philicorda, gibson101, yamahayc) and inline overdrive x5 "
+            "(klon, rangemaster, ep3, bluesbreaker, zendrive)."
         ),
         "event_stable": True,
         "tempo": [
@@ -454,299 +350,191 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80, "meter": "5/4"},
         ],
         "tracks": [
-            # --- 1. TAPSTICK (5 new chirper-zero patches) + ADT (abbey, sunslap) ---
+            # --- 1. COMBOORGAN (ALL 5 INLINE) + OVERDRIVE (ep3, klon, rangemaster) ---
             {
-                "name": "tapstick-chapman-canopy",
-                "gain": "-4.6dB",
+                "name": "comboorgan-tibia-canopy",
+                "gain": "-5.2dB",
                 "pan": -0.14,
                 "auto": {
-                    "pk": {"points": pts_list([(0, 0.35), (45, 0.78), (380, 0.84), (432, 0.38)])},
+                    "sw": {"points": pts_list([(0, 0.36), (55, 0.84), (340, 0.30), (420, 0.52), (436, 0.25)])},
                 },
                 "patch": {
-                    "extends": "tapstick-chapman",
                     "synth": {
-                        "layers": [{"type": "tapstick", "tapstick": {
-                            "kind": "chapman", "tap": 0.74, "sustain": 0.16,
-                            "decay": 0.68, "bite": 0.56, "spread": 0.72,
-                            "pickup": {"value": 0.32, "mod": [{"src": "auto.pk", "amount": 0.56}]},
+                        "layers": [{"type": "comboorgan", "comboorgan": {
+                            "kind": "tibia", "perc": 0.42, "drive": 0.24, "spread": 0.78,
+                            "drawbar": 0.62, "vibrato": 0.56,
+                            "swell": {"value": 0.32, "mod": [{"src": "auto.sw", "amount": 0.56}]},
                         }}],
-                        "amp": "a=3ms d=180ms s=0.72 r=260ms",
+                        "amp": "a=24ms d=220ms s=0.86 r=320ms",
+                    },
+                    "fx": ["chamber kind=musikverein decay=0.52 damp=0.42 spin=0.28 predelay=0.12 spread=0.76 mix=0.22"],
+                },
+                "score": t_tibia.finish(),
+            },
+            {
+                "name": "comboorgan-lowrey-pulse",
+                "gain": "-5.8dB",
+                "pan": 0.20,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "comboorgan", "comboorgan": {
+                            "kind": "lowrey", "perc": 0.68, "drive": 0.28, "spread": 0.72,
+                            "drawbar": 0.68, "vibrato": 0.52, "swell": 0.76,
+                        }}],
+                        "amp": "a=6ms d=180ms s=0.78 r=220ms",
                     },
                 },
-                "score": t_chapman.finish(),
+                "score": t_lowrey.finish(),
             },
             {
-                "name": "tapstick-rick12-abbey",
-                "gain": "-5.6dB",
-                "pan": 0.18,
-                "patch": {
-                    "extends": "tapstick-rick12",
-                    "fx": [
-                        "adt kind=abbey delay=0.42 drift=0.52 tone=0.72 drive=0.34 spread=0.84 mix=0.68",
-                        "chamber kind=goldstar decay=0.40 damp=0.46 spin=0.26 predelay=0.10 spread=0.72 mix=0.18",
-                    ],
-                },
-                "score": t_rick12.finish(),
-            },
-            {
-                "name": "tapstick-bassvi-sunslap",
-                "gain": "-5.2dB",
-                "pan": -0.22,
-                "patch": {
-                    "extends": "tapstick-bassvi",
-                    "fx": [
-                        "adt kind=sunslap delay=0.48 drift=0.44 tone=0.64 drive=0.38 spread=0.76 mix=0.62",
-                    ],
-                },
-                "score": t_bassvi.finish(),
-            },
-            {
-                "name": "tapstick-coralsitar-raga",
+                "name": "comboorgan-philicorda-ep3",
                 "gain": "-5.4dB",
-                "pan": 0.24,
-                "patch": {"extends": "tapstick-coralsitar"},
-                "score": t_coralsitar.finish(),
-            },
-            {
-                "name": "tapstick-sustainer-bloom",
-                "gain": "-6.0dB",
-                "pan": -0.18,
+                "pan": -0.22,
                 "auto": {
-                    "sus": {"points": pts_list([(20, 0.52), (55, 0.88), (345, 0.42), (390, 0.90), (432, 0.35)])},
+                    "dr": {"points": pts_list([(60, 0.42), (124, 0.80), (156, 0.36), (390, 0.86)])},
                 },
                 "patch": {
-                    "extends": "tapstick-sustainer",
                     "synth": {
-                        "layers": [{"type": "tapstick", "tapstick": {
-                            "kind": "sustainer", "tap": 0.42, "pickup": 0.62,
-                            "decay": 0.78, "bite": 0.44, "spread": 0.82,
-                            "sustain": {"value": 0.35, "mod": [{"src": "auto.sus", "amount": 0.58}]},
+                        "layers": [{"type": "comboorgan", "comboorgan": {
+                            "kind": "philicorda", "perc": 0.44, "drive": 0.36, "spread": 0.74,
+                            "vibrato": 0.42, "swell": 0.74,
+                            "drawbar": {"value": 0.34, "mod": [{"src": "auto.dr", "amount": 0.54}]},
                         }}],
-                        "amp": "a=55ms d=220ms s=0.84 r=380ms",
+                        "amp": "a=10ms d=200ms s=0.82 r=240ms",
                     },
+                    "fx": ["overdrive kind=ep3 gain=0.58 tone=0.66 voice=0.54 headroom=0.72 spread=0.58 mix=0.86"],
                 },
-                "score": t_sustainer.finish(),
+                "score": t_philicorda.finish(),
+            },
+            {
+                "name": "comboorgan-gibson101-klon",
+                "gain": "-4.8dB",
+                "pan": 0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "comboorgan", "comboorgan": {
+                            "kind": "gibson101", "perc": 0.62, "drive": 0.44, "spread": 0.70,
+                            "drawbar": 0.76, "vibrato": 0.38, "swell": 0.82,
+                        }}],
+                        "amp": "a=4ms d=160ms s=0.80 r=180ms",
+                    },
+                    "fx": ["overdrive kind=klon gain=0.64 tone=0.68 voice=0.66 headroom=0.82 spread=0.52 mix=0.92"],
+                },
+                "score": t_gibson.finish(),
+            },
+            {
+                "name": "comboorgan-yamahayc-rangemaster",
+                "gain": "-5.0dB",
+                "pan": -0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "comboorgan", "comboorgan": {
+                            "kind": "yamahayc", "perc": 0.58, "drive": 0.48, "spread": 0.74,
+                            "drawbar": 0.80, "vibrato": 0.48, "swell": 0.84,
+                        }}],
+                        "amp": "a=5ms d=180ms s=0.82 r=200ms",
+                    },
+                    "fx": ["overdrive kind=rangemaster gain=0.62 tone=0.64 voice=0.60 headroom=0.60 spread=0.54 mix=0.88"],
+                },
+                "score": t_yamahayc.finish(),
             },
 
-            # --- 2. CZSYNTH (5 new chirper-zero patches) + ADT (quad, overdub) ---
+            # --- 2. RINGBANK (5 NEW libguard-CLEAN PATCHES) ---
             {
-                "name": "czsynth-cz101-quad",
-                "gain": "-5.6dB",
+                "name": "ringbank-moog102-canopy",
+                "gain": "-5.0dB",
                 "pan": 0.14,
                 "auto": {
-                    "dcw": {"points": pts_list([(60, 0.45), (120, 0.88), (156, 0.38), (395, 0.92)])},
+                    "fr": {"points": pts_list([(10, 0.34), (55, 0.72), (160, 0.54), (350, 0.30), (420, 0.46)])},
                 },
                 "patch": {
-                    "extends": "czsynth-cz101",
-                    "synth": {
-                        "layers": [{"type": "czsynth", "czsynth": {
-                            "kind": "cz101", "detune": 0.44, "env_amt": 0.52,
-                            "wave": 0.22, "ring": 0.34, "spread": 0.74,
-                            "dcw": {"value": 0.34, "mod": [{"src": "auto.dcw", "amount": 0.58}]},
-                        }}],
-                        "amp": "a=6ms d=180ms s=0.78 r=240ms",
-                    },
+                    "extends": "ringbank-moog102",
                     "fx": [
-                        "adt kind=quad delay=0.52 drift=0.54 tone=0.70 drive=0.32 spread=0.88 mix=0.66",
+                        {
+                            "type": "ringbank", "kind": "moog102",
+                            "freq": {"value": 0.28, "mod": [{"src": "auto.fr", "amount": 0.52}]},
+                            "lfo": 0.36, "tone": 0.72, "drive": 0.42, "spread": 0.76, "mix": 0.62,
+                        },
+                        "chamber kind=capitol decay=0.44 damp=0.46 spin=0.22 predelay=0.10 spread=0.72 mix=0.20",
                     ],
                 },
-                "score": t_cz101.finish(),
+                "score": t_moog102.finish(),
             },
             {
-                "name": "czsynth-czres-sweep",
-                "gain": "-5.8dB",
+                "name": "ringbank-gonkulator-riff",
+                "gain": "-6.2dB",
                 "pan": -0.24,
-                "auto": {
-                    "dcw": {"points": pts_list([(60, 0.25), (124, 0.92), (200, 0.84), (400, 0.94)])},
-                },
-                "patch": {
-                    "extends": "czsynth-czres",
-                    "synth": {
-                        "layers": [{"type": "czsynth", "czsynth": {
-                            "kind": "czres", "detune": 0.46, "env_amt": 0.56,
-                            "wave": 0.28, "ring": 0.40, "spread": 0.76,
-                            "dcw": {"value": 0.24, "mod": [{"src": "auto.dcw", "amount": 0.70}]},
-                        }}],
-                        "amp": "a=4ms d=140ms s=0.72 r=220ms",
-                    },
-                },
-                "score": t_czres.finish(),
+                "patch": {"extends": "ringbank-gonkulator"},
+                "score": t_gonk.finish(),
             },
             {
-                "name": "czsynth-czring-bells",
-                "gain": "-6.4dB",
-                "pan": 0.22,
-                "patch": {"extends": "czsynth-czring"},
-                "score": t_czring.finish(),
+                "name": "ringbank-ehxring-bells",
+                "gain": "-6.0dB",
+                "pan": 0.26,
+                "patch": {"extends": "ringbank-ehxring"},
+                "score": t_ehx.finish(),
             },
             {
-                "name": "czsynth-vz1-overdub",
-                "gain": "-5.6dB",
-                "pan": -0.16,
-                "patch": {
-                    "extends": "czsynth-vz1",
-                    "fx": [
-                        "adt kind=overdub delay=0.50 drift=0.60 tone=0.72 drive=0.30 spread=0.82 mix=0.64",
-                    ],
-                },
-                "score": t_vz1.finish(),
-            },
-            {
-                "name": "czsynth-ht700-pad",
+                "name": "ringbank-ringstinger-solo",
                 "gain": "-5.4dB",
-                "pan": 0.0,
-                "auto": {
-                    "dcw": {"points": pts_list([(0, 0.28), (55, 0.68), (156, 0.48), (345, 0.24), (392, 0.78), (432, 0.26)])},
-                },
-                "patch": {
-                    "extends": "czsynth-ht700",
-                    "synth": {
-                        "layers": [{"type": "czsynth", "czsynth": {
-                            "kind": "ht700", "detune": 0.46, "env_amt": 0.44,
-                            "wave": 0.26, "ring": 0.56, "spread": 0.78,
-                            "dcw": {"value": 0.24, "mod": [{"src": "auto.dcw", "amount": 0.56}]},
-                        }}],
-                        "amp": "a=35ms d=260ms s=0.82 r=380ms",
-                    },
-                },
-                "score": t_ht700.finish(),
+                "pan": 0.18,
+                "patch": {"extends": "ringbank-ringstinger"},
+                "score": t_stinger.finish(),
+            },
+            {
+                "name": "ringbank-dalek-texture",
+                "gain": "-6.4dB",
+                "pan": -0.26,
+                "patch": {"extends": "ringbank-dalek"},
+                "score": t_dalek.finish(),
             },
 
-            # --- 3. NEW z99 EBASS (ALL 5 MODELS INLINE) + ADT (tight) ---
+            # --- 3. OVERDRIVE (bluesbreaker, zendrive) + DRUMBOX 2:4:3 PULSE ---
             {
-                "name": "ebass-pbass-canopy",
-                "gain": "-3.8dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "ebass", "ebass": {
-                            "kind": "pbass", "attack": 0.58, "body": 0.62, "spread": 0.32,
-                            "tone": 0.58, "growl": 0.30, "mute": 0.24,
-                        }}],
-                        "amp": "a=3ms d=220ms s=0.82 r=260ms",
-                    },
-                },
-                "score": t_pbass.finish(),
-            },
-            {
-                "name": "ebass-stingray-tight",
-                "gain": "-2.8dB",
-                "pan": 0.0,
-                "auto": {
-                    "grw": {"points": pts_list([(60, 0.32), (110, 0.74), (195, 0.78)])},
-                },
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "ebass", "ebass": {
-                            "kind": "stingray", "attack": 0.78, "body": 0.56, "spread": 0.48,
-                            "tone": 0.70, "mute": 0.18,
-                            "growl": {"value": 0.28, "mod": [{"src": "auto.grw", "amount": 0.52}]},
-                        }}],
-                        "amp": "a=2ms d=180ms s=0.82 r=200ms",
-                    },
-                    "fx": ["adt kind=tight delay=0.40 drift=0.34 tone=0.72 drive=0.28 spread=0.72 mix=0.56"],
-                },
-                "score": t_stingray.finish(),
-            },
-            {
-                "name": "ebass-hofner-bridge",
-                "gain": "-3.4dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "ebass", "ebass": {
-                            "kind": "hofner", "attack": 0.48, "body": 0.72, "spread": 0.36,
-                            "tone": 0.50, "growl": 0.22, "mute": 0.30,
-                        }}],
-                        "amp": "a=4ms d=240ms s=0.80 r=240ms",
-                    },
-                },
-                "score": t_hofner.finish(),
-            },
-            {
-                "name": "ebass-rick4001-78",
-                "gain": "-3.0dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "ebass", "ebass": {
-                            "kind": "rick4001", "attack": 0.80, "body": 0.54, "spread": 0.62,
-                            "tone": 0.74, "growl": 0.48, "mute": 0.16,
-                        }}],
-                        "amp": "a=2ms d=180ms s=0.82 r=200ms",
-                    },
-                },
-                "score": t_rick4001.finish(),
-            },
-            {
-                "name": "ebass-walbass-climax",
+                "name": "ebass-bluesbreaker-foundation",
                 "gain": "-2.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{"type": "ebass", "ebass": {
-                            "kind": "walbass", "attack": 0.74, "body": 0.60, "spread": 0.56,
-                            "tone": 0.72, "growl": 0.54, "mute": 0.16,
+                            "kind": "stingray", "attack": 0.58, "body": 0.62, "spread": 0.22,
+                            "tone": 0.62, "growl": 0.42, "mute": 0.12,
                         }}],
-                        "amp": "a=2ms d=190ms s=0.84 r=220ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
+                    "fx": ["overdrive kind=bluesbreaker gain=0.52 tone=0.58 voice=0.48 headroom=0.76 spread=0.32 mix=0.78"],
                 },
-                "score": t_walbass.finish(),
-            },
-
-            # --- 4. DRUMS ---
-            {
-                "name": "kick-canopy",
-                "gain": "-0.8dB",
-                "pan": 0.0,
-                "patch": {"extends": "snare-ludwig-kick"},
-                "score": t_kick.finish(),
+                "score": t_bass.finish(),
             },
             {
-                "name": "snare-canopy",
-                "gain": "-2.8dB",
-                "pan": 0.0,
+                "name": "synthaxe-zendrive-lead",
+                "gain": "-4.6dB",
+                "pan": -0.10,
                 "patch": {
-                    "extends": "snare-ludwig",
+                    "extends": "guitarsynth-synthaxe",
                     "fx": [
-                        "mic kind=sm57 proximity=0.44 axis=0.86 tube=0.34 hpf=0.20 spread=0.28 mix=0.60",
-                        "chamber kind=capitol decay=0.32 damp=0.48 spin=0.20 predelay=0.06 spread=0.56 mix=0.16",
+                        "overdrive kind=zendrive gain=0.68 tone=0.66 voice=0.72 headroom=0.68 spread=0.62 mix=0.90",
+                        "chamber kind=goldstar decay=0.46 damp=0.44 spin=0.24 predelay=0.10 spread=0.72 mix=0.20",
                     ],
                 },
-                "score": t_snare.finish(),
+                "score": t_zen.finish(),
             },
             {
-                "name": "bridge-goldstar",
-                "gain": "-2.4dB",
+                "name": "drumbox-tr909-canopy",
+                "gain": "-1.2dB",
                 "pan": 0.0,
-                "patch": {
-                    "extends": "snare-ludwig",
-                    "fx": ["chamber kind=goldstar decay=0.44 damp=0.44 spin=0.26 predelay=0.08 spread=0.70 mix=0.24"],
-                },
-                "score": t_bridge_kit.finish(),
-            },
-            {
-                "name": "hat-air",
-                "gain": "-13.6dB",
-                "pan": 0.22,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "noise", "level": 0.72}],
-                        "filters": [{"kind": "hp", "cutoff": "5800Hz", "q": 0.8}],
-                        "amp": "1ms 0 1 48ms",
-                    },
-                },
-                "score": t_hat.finish(),
+                "patch": {"extends": "drumbox-tr909"},
+                "score": t_drums.finish(),
             },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=0.6dB",
-                "filter kind=hp cutoff=30Hz",
-                "filter kind=lowshelf cutoff=200Hz gain=6.8dB",
-                "filter kind=peak cutoff=620Hz q=0.65 gain=-2.8dB",
-                "filter kind=highshelf cutoff=7500Hz gain=-3.8dB",
+                "gain gain=-0.4dB",
+                "filter kind=hp cutoff=26Hz",
+                "filter kind=lowshelf cutoff=165Hz gain=7.2dB",
+                "filter kind=peak cutoff=850Hz q=0.55 gain=-4.4dB",
+                "filter kind=highshelf cutoff=5200Hz gain=1.6dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

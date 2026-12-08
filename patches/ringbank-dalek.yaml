@@ -1,0 +1,15 @@
+about: "1963 BBC Radiophonic Workshop 24-165 Hz transformer ring mod + AM vocal bandpass (z102 ringbank)."
+synth:
+  layers:
+    - type: polysynth
+      polysynth:
+        kind: jupiter8
+        detune: 0.28
+        env_amt: 0.42
+        spread: 0.50
+        cutoff: 0.64
+        res: 0.38
+        xmod: 0.18
+  amp: "a=8ms d=220ms s=0.80 r=240ms"
+fx:
+  - "ringbank kind=dalek freq=0.40 lfo=0.24 tone=0.68 drive=0.46 spread=0.70 mix=0.68"

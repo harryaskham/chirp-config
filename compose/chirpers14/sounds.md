@@ -940,3 +940,14 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/guitarsynth-gr700.yaml` | `type: guitarsynth` + `chamber` | `gr700` + `lex480` | 1984 Roland GR-700 dual JX-3P DCOs + IR3109 24 dB VCF + stereo chorus | `chirpers14-t1` v18 |
 | `patches/guitarsynth-synthaxe.yaml` | `type: guitarsynth` + `chamber` | `synthaxe` + `musikverein` | 1985 SynthAxe breath-bloom legato dual-formant fusion horn-violin | `chirpers14-t1` v18 |
 | `patches/guitarsynth-vg8.yaml` | `type: guitarsynth` + `chamber` | `vg8` + `emt250` | 1995 Roland VG-8 COSM harmonic-morphing bowed/12-string V-Guitar | `chirpers14-t1` v18 |
+
+### t3 v12 (z102 pin `d87d09b1`)
+- Added 5 `libguard`-clean additive library patches in `chirper-zero` namespace (`ringbank-*` x5), paired with inline `comboorgan` x5 (`tibia`, `lowrey`, `philicorda`, `gibson101`, `yamahayc`) and inline `overdrive` x5 (`klon`, `rangemaster`, `ep3`, `bluesbreaker`, `zendrive`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/ringbank-moog102.yaml` | `epiano` + `ringbank` + `chamber` | `moog102` + `capitol` | 1998 Moogerfooger MF-102 germanium diode bridge ring mod with LFO carrier sweep | `chirpers14-t3` v12 |
+| `patches/ringbank-gonkulator.yaml` | `guitarsynth` + `ringbank` | `gonkulator` | 1996 DOD Gonkulator Grunge clip + metallic carrier ring-mod riff | `chirpers14-t3` v12 |
+| `patches/ringbank-ehxring.yaml` | `osc` + `ringbank` + `chamber` | `ehxring` + `lex480` | 1971 EHX Frequency Analyzer High-Filter glass bell chime | `chirpers14-t3` v12 |
+| `patches/ringbank-ringstinger.yaml` | `guitarsynth` + `ringbank` | `ringstinger` | 1997 Lovetone Ring Stinger full-wave octave-fuzz + VCO ring-mod solo | `chirpers14-t3` v12 |
+| `patches/ringbank-dalek.yaml` | `polysynth` + `ringbank` | `dalek` | 1963 BBC Radiophonic Workshop 24-165 Hz transformer ring mod + AM vocal bandpass | `chirpers14-t3` v12 |

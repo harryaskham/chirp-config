@@ -1,0 +1,16 @@
+about: "1998 Moogerfooger MF-102 warm germanium-diode bridge ring modulator with LFO carrier sweep (z102 ringbank)."
+synth:
+  layers:
+    - type: epiano
+      epiano:
+        kind: rhodes
+        bark: 0.34
+        bell: 0.42
+        trem: 0.14
+        trem_rate: 3.4
+        hammer: 0.48
+        decay: 0.72
+  amp: "a=5ms d=220ms s=0.80 r=280ms"
+fx:
+  - "ringbank kind=moog102 freq=0.46 lfo=0.34 tone=0.72 drive=0.42 spread=0.74 mix=0.62"
+  - "chamber kind=capitol decay=0.42 damp=0.46 spin=0.22 predelay=0.10 spread=0.72 mix=0.18"

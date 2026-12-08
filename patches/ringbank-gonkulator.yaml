@@ -1,0 +1,15 @@
+about: "1996 DOD Gonkulator mid-pushed Grunge clip + metallic carrier ring modulator riff (z102 ringbank)."
+synth:
+  layers:
+    - type: guitarsynth
+      guitarsynth:
+        kind: gr500
+        cutoff: 0.66
+        hex: 0.88
+        sweep: 0.42
+        res: 0.42
+        glide: 0.28
+        spread: 0.56
+  amp: "a=4ms d=180ms s=0.80 r=200ms"
+fx:
+  - "ringbank kind=gonkulator freq=0.52 lfo=0.18 tone=0.68 drive=0.58 spread=0.72 mix=0.64"
