@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {
+    "type": "vam",
+    "vam": {
+     "body": 0.7,
+     "damp": 0.3,
+     "excite": 0.78,
+     "growl": 0.3,
+     "kind": "wsa1",
+     "morph": 0.58,
+     "spread": 0.72
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_wsa1_dance): every extends and override resolved, so it stands by itself."
+}

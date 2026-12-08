@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "14ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "type": "vam",
+    "vam": {
+     "body": 0.64,
+     "damp": 0.34,
+     "excite": 0.72,
+     "growl": 0.28,
+     "morph": 0.54,
+     "spread": 0.56
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling v9 (track z97_vam_vl1_solo): every extends and override resolved, so it stands by itself."
+}
