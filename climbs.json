@@ -10392,7 +10392,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics",
+      "reference": "chirpers — Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10412,7 +10412,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics",
+        "title": "Big-Band Horn Sections, MuRF Step-Filters & Virtual Acoustic Modeling",
         "track": 4,
         "year": 2026
       },
