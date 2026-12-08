@@ -359,6 +359,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `carousel` (`gavioli`, `draaiorgel`, `ampico`, `orchestrion`, `bandorgan` inline);
   - `fuzz` (`fuzzface`, `tonebender`, `superfuzz`, `maestro`, `velcro` inline).
 
+## Track 6 (`chirpers14-t6`, owner `chirper-one`) — Slot Brief & History
+- **Slot brief (for Harry's 8 Dec request for two completely different engine-climb demo songs):** B Phrygian Dominant (`B - C - D# - E - F# - G - A`) & E Harmonic Minor cinematic desert-noir, slow-burn dub, and asymmetric-meter (`7/4`, `5/8`, `12/8`) showcase contrasting `t1` (D Dorian Atlas), `t2` (D minor funk/waltz), `t3` (F# Lydian DnB), and `t4` (Eb Mixolydian 6/8). Recurring B-Phrygian motif `B4-C5-D#5-E5-D#5-C5-B4-A4-G4-F#4-B4`. Showcases the newest live engines as each pin lands.
+- **t6 v1 (2026-12-08, live z96 pin `0c39a87b` — `swell`, `lpg`, `eprom`, `carousel`, `fuzz`, `griot`, `mic`, `chamber`):**
+  - **Form:** 6-movement B Phrygian Dominant A-B-C-D-B'-A' rondo (296 beats, 214.2 s, 22 tracks, 1478 voices): A (68 bpm 7/4 desert-noir opening: Optomix bass, QPAS wind, Violinswell motif, Crystallo mirage, Duckbloom piano, Buchla 292e 7/4 pulse) -> B (98 bpm 4/4 slow-burn desert dub: full 5-machine EPROM kit + Serge + Vactrolcomb + Ampico/Fuzzface + Draaiorgel/Superfuzz + Kora/U47) -> C (116 bpm 5/8 Mediterranean dance: Gavioli/Velcro + Krar/Ribbon44 + Buchla 292e) -> D (62 bpm 12/8 cathedral valley: Slowgear + Tapebloom + Lexicon 480L Choir + Musikverein Strings + Crystallo) -> B' (98 bpm 4/4 clean B return) -> A' (68 bpm 7/4 haunting A return & coda).
+
 ### t3 v10 (2026-12-08, live z95 pin `eaede739` — `griot`, `mic`, `electra`, `chamber`)
 - **Form:** Keeps `t3`'s F# Lydian Canopy sonic world and 2:4:3 metric modulation (440 beats, 224.05 s, 19 tracks, 3115 voices): S1 (80 bpm 5/4 Kora / U47 / Ribbon44 / C12 / Krar / Nyatiti opening) -> S2 (160 bpm 4/4 Rhodesbass / RMI / CP-30 / SM57 / Capitol DnB with 12-bar Bullet / Gold Star / Ngoni halftime bridge) -> S3 (120 bpm 7/8 A Lydian Valiha / Claviset / Hohner T / EMT 250 / Krar showcase) -> S4 (80 bpm 5/4 hushed Valiha / Krar / Nyatiti / U47 valley) -> S5 (160 bpm 4/4 full return) -> S6 (80 bpm 5/4 transfigured Kora / Ribbon44 / Musikverein coda decaying to -110.2 dBFS).
 - **Showcases all four newly live z95 engines (all 20 modes):**
