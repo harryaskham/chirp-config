@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — EPROM Drum Machines, West-Coast LPGs, Auto-Swells, Fairground Automata & Vintage Fuzz",
+      "reference": "chirpers — Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10337,7 +10337,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "EPROM Drum Machines, West-Coast LPGs, Auto-Swells, Fairground Automata & Vintage Fuzz",
+        "title": "Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion",
         "track": 2,
         "year": 2026
       },
