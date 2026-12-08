@@ -844,3 +844,6 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/vam-wsa1.yaml` | `type: vam` + `chamber` | `wsa1` + `musikverein` | 1995 Technics WSA1 acoustic-modeling coupled resonator shimmer pad | `chirpers14-t5` v1 |
 | `patches/vam-vsynth.yaml` | `type: vam` + `chamber` | `vsynth` + `lex480` | 2003 Roland V-Synth VariPhrase formant-shifted COSM crystalline texture | `chirpers14-t5` v1 |
 | `patches/vam-nordg2.yaml` | `type: vam` + `chamber` | `nordg2` + `goldstar` | 2004 Clavia Nord Modular G2 phase-modulated physical-wire cybernetic pluck | `chirpers14-t5` v1 |
+
+### t1 v17 (z98 pin `9701899b`)
+- Showcases all 10 live `z98` modes inline (`orchwinds` x5: `flutes`, `clarinets`, `doublereed`, `quintet`, `blockflute` with live `breath` automation; `whammy` x5: `digitech` with live `pedal` treadle automation, `divebomb`, `arppitch`, `glissup`, `jazzmaster`) paired with `t1`'s `vcf-*` patches, inline `dwsynth` x5, `psycho` x5, `vam` (`vl1`), `fuzz` (`tonebender`), `chamber` (`musikverein`), and fixed `multitap kind=reverse`. Zero new patch files added (no overlap with `t6` v2's `orchwinds-*`/`whammy-*` patches).
