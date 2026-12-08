@@ -10431,7 +10431,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — G Major Motorik Carnival — Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz",
+      "reference": "chirpers — G-Major Motorik — Analog Polysynths, Solo Concert Strings, Physical Oil-Can Echoes & Acoustic Amp Feedback",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10452,7 +10452,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "G Major Motorik Carnival — Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz",
+        "title": "G-Major Motorik — Analog Polysynths, Solo Concert Strings, Physical Oil-Can Echoes & Acoustic Amp Feedback",
         "track": 5,
         "year": 2026
       },
