@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators",
+      "reference": "chirpers — Silk-Road Echoes & Vintage Acoustics — Sympathetic Raga Strings, BBD/Rack Echoes & Acoustic Guitars",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators",
+        "title": "Silk-Road Echoes & Vintage Acoustics — Sympathetic Raga Strings, BBD/Rack Echoes & Acoustic Guitars",
         "track": 2,
         "year": 2026
       },
