@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "tapstick": {
+     "bite": 0.3,
+     "decay": 0.72,
+     "kind": "rick12",
+     "pickup": 0.8,
+     "spread": 0.82,
+     "sustain": 0.74,
+     "tap": 0.66
+    },
+    "type": "tapstick"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion v18 (track z99_tapstick_rick12): every extends and override resolved, so it stands by itself."
+}

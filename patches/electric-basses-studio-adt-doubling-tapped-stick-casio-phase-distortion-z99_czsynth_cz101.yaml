@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "czsynth": {
+     "dcw": 0.76,
+     "detune": 0.42,
+     "env_amt": 0.58,
+     "ring": 0.22,
+     "spread": 0.74,
+     "wave": 0.24
+    },
+    "type": "czsynth"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion v18 (track z99_czsynth_cz101): every extends and override resolved, so it stands by itself."
+}
