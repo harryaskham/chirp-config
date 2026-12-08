@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion",
+      "reference": "chirpers — Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Electric Basses, Studio ADT Doubling, Tapped Stick & Casio Phase-Distortion",
+        "title": "Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators",
         "track": 2,
         "year": 2026
       },
