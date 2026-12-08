@@ -1,0 +1,36 @@
+{
+ "about": "Gritty blues reed/organ riff projected through a 1949 Shure 520 Green Bullet crystal mic. BANKED by tools/patchbank.py (08 Dec 2026) from African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers v10 (track mic-bullet): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "axis": 0.84,
+   "hpf": 0.28,
+   "kind": "bullet",
+   "mix": 0.94,
+   "proximity": 0.68,
+   "spread": 0.48,
+   "tube": 0.62,
+   "type": "mic"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "320ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "harmonica": {
+     "breath": 0.74,
+     "bullet": 0.25,
+     "cup": 0.45,
+     "vibrato": 0.32
+    },
+    "type": "harmonica"
+   }
+  ]
+ }
+}

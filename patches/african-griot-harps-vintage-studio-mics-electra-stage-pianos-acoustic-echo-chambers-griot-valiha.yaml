@@ -1,0 +1,39 @@
+{
+ "about": "Malagasy giant-bamboo valiha cylindrical tube-zither with crystalline stereo strings. BANKED by tools/patchbank.py (08 Dec 2026) from African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers v10 (track griot-valiha): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "damp": 0.36,
+   "decay": 0.52,
+   "kind": "musikverein",
+   "mix": 0.24,
+   "predelay": 0.14,
+   "spin": 0.36,
+   "spread": 0.8,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "580ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "griot": {
+     "body": 0.66,
+     "buzz": 0.2,
+     "decay": 0.76,
+     "kind": "valiha",
+     "knock": 0.28,
+     "spread": 0.82,
+     "tone": 0.8
+    },
+    "type": "griot"
+   }
+  ]
+ }
+}

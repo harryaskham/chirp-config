@@ -1,0 +1,45 @@
+{
+ "fx": [
+  {
+   "decay": 0.44,
+   "kind": "goldstar",
+   "mix": 0.24,
+   "predelay": 0.1,
+   "spin": 0.28,
+   "spread": 0.72,
+   "type": "chamber"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "320ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "electra": {
+     "bark": {
+      "mod": [
+       {
+        "amount": 0.44,
+        "src": "auto.bark"
+       }
+      ],
+      "value": 0.46
+     },
+     "decay": 0.56,
+     "mech": 0.42,
+     "spread": 0.74,
+     "tone": 0.72,
+     "trem": 0.24
+    },
+    "type": "electra"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers v10 (track electra-rmi): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bark`): give the track that plays it `auto: {bark: \u2026}`, as the song does."
+}

@@ -1,0 +1,36 @@
+{
+ "about": "Lush orchestral string choir captured through a 1931 RCA 44-BX figure-8 aluminum ribbon. BANKED by tools/patchbank.py (08 Dec 2026) from African Griot Harps, Vintage Studio Mics, Electra Stage Pianos & Acoustic Echo Chambers v10 (track mic-ribbon44): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "axis": 0.72,
+   "hpf": 0.16,
+   "kind": "ribbon44",
+   "mix": 0.92,
+   "proximity": 0.64,
+   "spread": 0.62,
+   "type": "mic"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "55ms",
+   "r": "620ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "strings": {
+     "ensemble": 0.68,
+     "kind": "chamber",
+     "rosin": 0.34,
+     "swell": 0.65,
+     "vibrato": 0.38
+    },
+    "type": "strings"
+   }
+  ]
+ }
+}
