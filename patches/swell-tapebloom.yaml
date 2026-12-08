@@ -1,0 +1,33 @@
+{
+  "about": "Reverse-envelope magnetic tape swell opening warm lowpass on analog pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "drift": 0.25,
+          "sub": 0.35,
+          "drive": 0.3,
+          "spread": 0.68,
+          "cutoff": 0.62,
+          "res": 0.28,
+          "mod_amt": 0.3
+        }
+      }
+    ],
+    "amp": "10ms 0 1 340ms"
+  },
+  "fx": [
+    {
+      "type": "swell",
+      "kind": "tapebloom",
+      "rise": 0.52,
+      "sens": 0.72,
+      "bloom": 0.72,
+      "tone": 0.66,
+      "spread": 0.8,
+      "mix": 0.9
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "1973 Don Buchla 292e CdS vactrol low-pass gate on harmonic saw pluck",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "lpg",
+      "kind": "buchla292",
+      "strike": 0.74,
+      "damp": 0.28,
+      "res": 0.52,
+      "ring": 0.76,
+      "spread": 0.74,
+      "mix": 1.0
+    }
+  ]
+}

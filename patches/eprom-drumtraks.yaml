@@ -1,0 +1,20 @@
+{
+  "about": "1984 Sequential Drumtraks 8-bit mu-law through CEM3328 4-pole lowpass",
+  "synth": {
+    "layers": [
+      {
+        "type": "eprom",
+        "eprom": {
+          "kind": "drumtraks",
+          "decay": "0.34s",
+          "grit": 0.62,
+          "spread": 0.56,
+          "tune": 0.48,
+          "filter": 0.68,
+          "snap": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  }
+}

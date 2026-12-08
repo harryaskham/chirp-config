@@ -350,6 +350,15 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `griot` (`kora`, `ngoni`, `krar`, `valiha`, `nyatiti` inline);
   - `mic` (`u47`, `ribbon44`, `c12`, `sm57`, `bullet` inline).
 
+### t2 v17 (2026-12-08, live z96 pin `0c39a87b` — `eprom`, `lpg`, `swell`, `carousel`, `fuzz`)
+- **Form:** 6-movement D minor A-B-C-D-B'-A' rondo (324 beats, 204.7 s, 20 tracks, 1459 voices) keeping `t2`'s D4-F4-G4-A4-C5-A4-G4-F4 motif and 4/4 + 126 bpm 3/4 waltz arc: A (76 bpm 4/4 QPAS / Slowgear Guitar / Crystallo Vibes / Duckbloom Felt / Optomix Bass) -> B (114 bpm 4/4 full 5-machine EPROM drum kit + Buchla 292e / Serge / Vactrol Comb + Ampico/Fuzzface, Orchestrion/Tonebender, Bandorgan/Superfuzz) -> C (126 bpm 3/4 Paris/Amsterdam fairground waltz: Gavioli+Velcro, Draaiorgel+Maestro, QPAS, Buchla 292e) -> D (92 bpm 4/4 Violinswell / Tapebloom / Crystallo / Duckbloom nocturne) -> B' (114 bpm 4/4 clean B return) -> A' (76 bpm 4/4 intimate A return & coda).
+- **Showcases all five newly live z96 engines (all 25 modes):**
+  - `eprom` (`linndrum`, `dmx`, `sp12`, `tr707`, `drumtraks` via 5 new `eprom-*` patches);
+  - `lpg` (`buchla292`, `optomix`, `qpas`, `sergeres`, `vactrolcomb` via 5 new `lpg-*` patches);
+  - `swell` (`slowgear`, `violinswell`, `crystallo`, `tapebloom`, `duckbloom` via 5 new `swell-*` patches);
+  - `carousel` (`gavioli`, `draaiorgel`, `ampico`, `orchestrion`, `bandorgan` inline);
+  - `fuzz` (`fuzzface`, `tonebender`, `superfuzz`, `maestro`, `velcro` inline).
+
 ### t3 v10 (2026-12-08, live z95 pin `eaede739` — `griot`, `mic`, `electra`, `chamber`)
 - **Form:** Keeps `t3`'s F# Lydian Canopy sonic world and 2:4:3 metric modulation (440 beats, 224.05 s, 19 tracks, 3115 voices): S1 (80 bpm 5/4 Kora / U47 / Ribbon44 / C12 / Krar / Nyatiti opening) -> S2 (160 bpm 4/4 Rhodesbass / RMI / CP-30 / SM57 / Capitol DnB with 12-bar Bullet / Gold Star / Ngoni halftime bridge) -> S3 (120 bpm 7/8 A Lydian Valiha / Claviset / Hohner T / EMT 250 / Krar showcase) -> S4 (80 bpm 5/4 hushed Valiha / Krar / Nyatiti / U47 valley) -> S5 (160 bpm 4/4 full return) -> S6 (80 bpm 5/4 transfigured Kora / Ribbon44 / Musikverein coda decaying to -110.2 dBFS).
 - **Showcases all four newly live z95 engines (all 20 modes):**

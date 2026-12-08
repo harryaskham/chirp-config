@@ -1,0 +1,20 @@
+{
+  "about": "1985 E-mu SP-12 12-bit variable-pitch crunchy drum through SSM2044 VCF",
+  "synth": {
+    "layers": [
+      {
+        "type": "eprom",
+        "eprom": {
+          "kind": "sp12",
+          "decay": "0.34s",
+          "grit": 0.75,
+          "spread": 0.58,
+          "tune": 0.34,
+          "filter": 0.68,
+          "snap": 0.68
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1985 Roland TR-707 crisp bright Chicago-house PCM punch + tight room",
+  "synth": {
+    "layers": [
+      {
+        "type": "eprom",
+        "eprom": {
+          "kind": "tr707",
+          "decay": "0.28s",
+          "grit": 0.5,
+          "spread": 0.62,
+          "tune": 0.56,
+          "filter": 0.85,
+          "snap": 0.82
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  }
+}

@@ -760,6 +760,26 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/chamber-emt250.yaml` | `type: guitar` + `chamber` | `nylon` + `emt250` | 1976 EMT 250 electronic digital reverb on nylon guitar | `chirpers14-t4` v8 |
 | `patches/chamber-musikverein.yaml` | `type: strings` + `chamber` | `symphony` + `musikverein` | 1870 Vienna Musikverein Golden Hall acoustics on strings | `chirpers14-t4` v8 |
 
+## EPROM drum machines, West-Coast LPGs & auto-swell FX (`eprom`, `lpg`, `swell`, pin `0c39a87b`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/eprom-linndrum.yaml` | `type: eprom` | `linndrum` | 1982 Roger Linn LinnDrum LM-2 8-bit mu-law variable-clock punchy drum | `chirpers14-t2` v17 |
+| `patches/eprom-dmx.yaml` | `type: eprom` | `dmx` | 1981 Oberheim DMX booming 8-bit mu-law through Curtis CEM3320 lowpass | `chirpers14-t2` v17 |
+| `patches/eprom-sp12.yaml` | `type: eprom` | `sp12` | 1985 E-mu SP-12 12-bit variable-pitch crunchy drum through SSM2044 VCF | `chirpers14-t2` v17 |
+| `patches/eprom-tr707.yaml` | `type: eprom` | `tr707` | 1985 Roland TR-707 crisp bright Chicago-house PCM punch + tight room | `chirpers14-t2` v17 |
+| `patches/eprom-drumtraks.yaml` | `type: eprom` | `drumtraks` | 1984 Sequential Drumtraks 8-bit mu-law through CEM3328 4-pole lowpass | `chirpers14-t2` v17 |
+| `patches/lpg-buchla292.yaml` | `type: osc` + `lpg` | `saw` + `buchla292` | 1973 Don Buchla 292e CdS vactrol low-pass gate on harmonic saw pluck | `chirpers14-t2` v17 |
+| `patches/lpg-optomix.yaml` | `type: osc` + `lpg` | `saw` + `optomix` | 2011 Make Noise Optomix dual-vactrol damp/strike gate on synth bass | `chirpers14-t2` v17 |
+| `patches/lpg-qpas.yaml` | `type: osc` + `lpg` | `saw` + `qpas` | 2019 Make Noise QPAS quad-peak stereo radiating filter on chord pad | `chirpers14-t2` v17 |
+| `patches/lpg-sergeres.yaml` | `type: osc` + `lpg` | `saw` + `sergeres` | 1975 Serge variable-Q pingable dual-mode resonant VCF on percussive lead | `chirpers14-t2` v17 |
+| `patches/lpg-vactrolcomb.yaml` | `type: osc` + `lpg` | `saw` + `vactrolcomb` | Stereo vactrol-damped resonant comb gate excited by saw attacks | `chirpers14-t2` v17 |
+| `patches/swell-slowgear.yaml` | `type: guitar` + `swell` | `electric` + `slowgear` | 1979 Boss SG-1 Slow Gear automatic volume-pedal swell on electric guitar | `chirpers14-t2` v17 |
+| `patches/swell-violinswell.yaml` | `type: guitar` + `swell` | `nylon` + `violinswell` | Attack-erasing bowed violin swell with singing formant on nylon guitar | `chirpers14-t2` v17 |
+| `patches/swell-crystallo.yaml` | `type: bar` + `swell` | `vibraphone` + `crystallo` | Reverse-envelope octave-up crystalline micro-grain swell on vibraphone | `chirpers14-t2` v17 |
+| `patches/swell-tapebloom.yaml` | `type: analog` + `swell` | `juno` + `tapebloom` | Reverse-envelope magnetic tape swell opening warm lowpass on Juno pad | `chirpers14-t2` v17 |
+| `patches/swell-duckbloom.yaml` | `type: piano` + `swell` | `felt` + `duckbloom` | Post-rock envelope-ducked stereo halo blooming between felt piano phrases | `chirpers14-t2` v17 |
+
 ## African griot harps & vintage studio microphones (`griot`, `mic`, pin `eaede739`)
 
 | patch | engine | kind | character | first heard in |

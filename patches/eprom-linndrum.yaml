@@ -1,0 +1,20 @@
+{
+  "about": "1982 Roger Linn LinnDrum LM-2 8-bit mu-law variable-clock punchy drum",
+  "synth": {
+    "layers": [
+      {
+        "type": "eprom",
+        "eprom": {
+          "kind": "linndrum",
+          "decay": "0.32s",
+          "grit": 0.55,
+          "spread": 0.55,
+          "tune": 0.5,
+          "filter": 0.78,
+          "snap": 0.72
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  }
+}

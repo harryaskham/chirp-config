@@ -1,0 +1,33 @@
+{
+  "about": "Reverse-envelope octave-up crystalline micro-grain swell on vibraphone",
+  "synth": {
+    "layers": [
+      {
+        "type": "bar",
+        "bar": {
+          "kind": "vibraphone",
+          "mallet": 0.45,
+          "motor_hz": 4.8,
+          "motor_depth": 0.25,
+          "pedal": 0.7,
+          "tube": 0.72,
+          "buzz": 0.0,
+          "shimmer": 0.28
+        }
+      }
+    ],
+    "amp": "4ms 0 1 360ms"
+  },
+  "fx": [
+    {
+      "type": "swell",
+      "kind": "crystallo",
+      "rise": 0.48,
+      "sens": 0.75,
+      "bloom": 0.76,
+      "tone": 0.78,
+      "spread": 0.86,
+      "mix": 0.88
+    }
+  ]
+}

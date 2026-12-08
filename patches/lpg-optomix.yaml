@@ -1,0 +1,24 @@
+{
+  "about": "2011 Make Noise Optomix dual-vactrol damp/strike gate on synth bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "3ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "lpg",
+      "kind": "optomix",
+      "strike": 0.78,
+      "damp": 0.42,
+      "res": 0.48,
+      "ring": 0.68,
+      "spread": 0.68,
+      "mix": 1.0
+    }
+  ]
+}

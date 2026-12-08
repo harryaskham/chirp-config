@@ -1,0 +1,24 @@
+{
+  "about": "1975 Serge variable-Q pingable dual-mode resonant VCF on percussive lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "3ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "lpg",
+      "kind": "sergeres",
+      "strike": 0.54,
+      "damp": 0.25,
+      "res": 0.78,
+      "ring": 0.72,
+      "spread": 0.76,
+      "mix": 0.95
+    }
+  ]
+}

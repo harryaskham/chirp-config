@@ -1,0 +1,32 @@
+{
+  "about": "Post-rock envelope-ducked stereo halo blooming between piano phrases",
+  "synth": {
+    "layers": [
+      {
+        "type": "piano",
+        "piano": {
+          "kind": "felt",
+          "hardness": 0.42,
+          "detune": 0.2,
+          "mech": 0.28,
+          "spread": 0.55,
+          "lid": 0.62,
+          "pedal": 0.45
+        }
+      }
+    ],
+    "amp": "5ms 0 1 300ms"
+  },
+  "fx": [
+    {
+      "type": "swell",
+      "kind": "duckbloom",
+      "rise": 0.5,
+      "sens": 0.8,
+      "bloom": 0.82,
+      "tone": 0.72,
+      "spread": 0.86,
+      "mix": 0.9
+    }
+  ]
+}

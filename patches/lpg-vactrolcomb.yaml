@@ -1,0 +1,24 @@
+{
+  "about": "Stereo vactrol-damped resonant comb gate excited by sharp saw attacks",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "3ms 0 1 150ms"
+  },
+  "fx": [
+    {
+      "type": "lpg",
+      "kind": "vactrolcomb",
+      "strike": 0.55,
+      "damp": 0.3,
+      "res": 0.74,
+      "ring": 0.7,
+      "spread": 0.8,
+      "mix": 0.95
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "about": "1979 Boss SG-1 Slow Gear automatic volume-pedal swell on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.42,
+          "palm": 0.05,
+          "pickup": 0.35,
+          "bend": 0.0,
+          "fret": 0.25,
+          "body": 0.55
+        }
+      }
+    ],
+    "amp": "3ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "swell",
+      "kind": "slowgear",
+      "rise": 0.52,
+      "sens": 0.72,
+      "bloom": 0.58,
+      "tone": 0.7,
+      "spread": 0.76,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "about": "Attack-erasing bowed violin swell with singing formant on nylon guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "nylon",
+          "pick_pos": 0.38,
+          "palm": 0.0,
+          "pickup": 0.3,
+          "bend": 0.0,
+          "fret": 0.2,
+          "body": 0.65
+        }
+      }
+    ],
+    "amp": "3ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "swell",
+      "kind": "violinswell",
+      "rise": 0.55,
+      "sens": 0.74,
+      "bloom": 0.68,
+      "tone": 0.68,
+      "spread": 0.78,
+      "mix": 0.94
+    }
+  ]
+}

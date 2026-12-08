@@ -1,0 +1,20 @@
+{
+  "about": "1981 Oberheim DMX booming 8-bit mu-law through Curtis CEM3320 lowpass",
+  "synth": {
+    "layers": [
+      {
+        "type": "eprom",
+        "eprom": {
+          "kind": "dmx",
+          "decay": "0.36s",
+          "grit": 0.6,
+          "spread": 0.4,
+          "tune": 0.45,
+          "filter": 0.65,
+          "snap": 0.52
+        }
+      }
+    ],
+    "amp": "2ms 0 1 120ms"
+  }
+}

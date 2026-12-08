@@ -1,0 +1,24 @@
+{
+  "about": "2019 Make Noise QPAS quad-peak stereo radiating filter on lush chord pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "18ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "lpg",
+      "kind": "qpas",
+      "strike": 0.56,
+      "damp": 0.8,
+      "res": 0.72,
+      "ring": 0.55,
+      "spread": 0.9,
+      "mix": 0.95
+    }
+  ]
+}
