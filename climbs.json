@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes",
+      "reference": "chirpers — Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10414,7 +10414,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes",
+        "title": "Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers",
         "track": 4,
         "year": 2026
       },
