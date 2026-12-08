@@ -10462,11 +10462,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 96.54,
+        "version": "v1",
+        "commit": "see git log songs/chirpers14-t6.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10482,6 +10486,10 @@
         "by": "harry@pocket4-nixos",
         "at": "2026-12-08T03:19:34Z",
         "note": "COMPOSE (demo, 120-900 s): DEMO 6. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      },
+      "last": {
+        "at": "2026-12-08T03:42:37Z",
+        "who": "harry@pocket4-nixos"
       }
     }
   ],
