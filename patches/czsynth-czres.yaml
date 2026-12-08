@@ -1,0 +1,15 @@
+about: "1985 Casio CZ-5000 filterless resonant-window phase-distortion synth (z99 czsynth)."
+synth:
+  layers:
+    - type: czsynth
+      czsynth:
+        kind: czres
+        dcw: 0.74
+        detune: 0.46
+        env_amt: 0.56
+        wave: 0.28
+        ring: 0.40
+        spread: 0.76
+  amp: "a=4ms d=140ms s=0.72 r=220ms"
+fx:
+  - "chamber kind=emt250 decay=0.44 damp=0.44 spin=0.26 predelay=0.10 spread=0.74 mix=0.18"

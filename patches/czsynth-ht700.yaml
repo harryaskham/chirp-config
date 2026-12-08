@@ -1,0 +1,15 @@
+about: "1987 Casio HT-700 Spectrum-Dynamic quantized PD oscillator into warm 4-pole analog VCF (z99 czsynth)."
+synth:
+  layers:
+    - type: czsynth
+      czsynth:
+        kind: ht700
+        dcw: 0.62
+        detune: 0.46
+        env_amt: 0.44
+        wave: 0.26
+        ring: 0.56
+        spread: 0.78
+  amp: "a=35ms d=260ms s=0.82 r=420ms"
+fx:
+  - "chamber kind=musikverein decay=0.58 damp=0.46 spin=0.34 predelay=0.14 spread=0.80 mix=0.24"

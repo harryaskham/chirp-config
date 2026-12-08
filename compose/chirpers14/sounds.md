@@ -862,3 +862,19 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/adt-sunslap.yaml` | `type: struck` + `adt` | `clavinet` + `sunslap` | 1954 Sun Studio Sam Phillips tape slapback double on clavinet | `chirpers14-t2` v18 |
 | `patches/adt-overdub.yaml` | `type: choir` + `adt` | `cathedral` + `overdub` | Loose human vocal/horn random-walk timing & pitch overdub double on cathedral choir | `chirpers14-t2` v18 |
 | `patches/adt-tight.yaml` | `type: analog` + `adt` | `juno` + `tight` | Modern studio phase-safe micro-double with mono bass on Juno pad | `chirpers14-t2` v18 |
+
+### t3 v11 (z99 pin `10bfe694`)
+- Added 10 `libguard`-clean additive library patches in `chirper-zero` namespaces (`tapstick-*` x5, `czsynth-*` x5), paired with inline `ebass` x5 (`pbass`, `stingray`, `rick4001`, `hofner`, `walbass`) and inline `adt` x5 (`abbey`, `quad`, `sunslap`, `overdub`, `tight`).
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/tapstick-chapman.yaml` | `type: tapstick` + `chamber` | `chapman` + `capitol` | 1974 Chapman Stick two-handed tapped counterpoint fretboard | `chirpers14-t3` v11 |
+| `patches/tapstick-rick12.yaml` | `type: tapstick` + `chamber` | `rick12` + `goldstar` | 1964 Rickenbacker 360/12 octave-paired chime jangle guitar | `chirpers14-t3` v11 |
+| `patches/tapstick-bassvi.yaml` | `type: tapstick` + `chamber` | `bassvi` + `capitol` | 1961 Fender Bass VI 30-inch baritone tic-tac guitar | `chirpers14-t3` v11 |
+| `patches/tapstick-coralsitar.yaml` | `type: tapstick` + `chamber` | `coralsitar` + `emt250` | 1967 Coral Electric Sitar buzzing jawari & sympathetic drone strings | `chirpers14-t3` v11 |
+| `patches/tapstick-sustainer.yaml` | `type: tapstick` + `chamber` | `sustainer` + `musikverein` | Fernandes Sustainer / EBow magnetic infinite harmonic bloom guitar | `chirpers14-t3` v11 |
+| `patches/czsynth-cz101.yaml` | `type: czsynth` + `chamber` | `cz101` + `lex480` | 1984 Casio CZ-101 dual-line piecewise phase-distortion poly synth | `chirpers14-t3` v11 |
+| `patches/czsynth-czres.yaml` | `type: czsynth` + `chamber` | `czres` + `emt250` | 1985 Casio CZ-5000 filterless resonant-window phase-distortion synth | `chirpers14-t3` v11 |
+| `patches/czsynth-czring.yaml` | `type: czsynth` + `chamber` | `czring` + `musikverein` | 1986 Casio CZ-1 dual-line ring-modulated glassy metallic PD bell | `chirpers14-t3` v11 |
+| `patches/czsynth-vz1.yaml` | `type: czsynth` + `chamber` | `vz1` + `lex480` | 1988 Casio VZ-1 2-module Interactive Phase-Distortion glass lead | `chirpers14-t3` v11 |
+| `patches/czsynth-ht700.yaml` | `type: czsynth` + `chamber` | `ht700` + `musikverein` | 1987 Casio HT-700 Spectrum-Dynamic quantized PD + 4-pole analog VCF | `chirpers14-t3` v11 |

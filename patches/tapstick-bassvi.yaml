@@ -1,0 +1,15 @@
+about: "1961 Fender Bass VI 30-inch baritone tic-tac electric guitar (z99 tapstick)."
+synth:
+  layers:
+    - type: tapstick
+      tapstick:
+        kind: bassvi
+        tap: 0.76
+        pickup: 0.44
+        sustain: 0.08
+        decay: 0.62
+        bite: 0.62
+        spread: 0.52
+  amp: "a=2ms d=160ms s=0.68 r=220ms"
+fx:
+  - "chamber kind=capitol decay=0.32 damp=0.52 spin=0.18 predelay=0.08 spread=0.56 mix=0.16"

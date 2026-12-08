@@ -1,0 +1,15 @@
+about: "1986 Casio CZ-1 dual-line ring-modulated glassy metallic PD bell/pluck (z99 czsynth)."
+synth:
+  layers:
+    - type: czsynth
+      czsynth:
+        kind: czring
+        dcw: 0.68
+        detune: 0.40
+        env_amt: 0.48
+        wave: 0.20
+        ring: 0.78
+        spread: 0.80
+  amp: "a=5ms d=220ms s=0.66 r=380ms"
+fx:
+  - "chamber kind=musikverein decay=0.56 damp=0.40 spin=0.34 predelay=0.16 spread=0.80 mix=0.24"

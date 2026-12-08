@@ -1,0 +1,15 @@
+about: "Fernandes Sustainer / EBow magnetic infinite harmonic bloom electric guitar (z99 tapstick)."
+synth:
+  layers:
+    - type: tapstick
+      tapstick:
+        kind: sustainer
+        tap: 0.42
+        pickup: 0.62
+        sustain: 0.78
+        decay: 0.80
+        bite: 0.44
+        spread: 0.82
+  amp: "a=55ms d=220ms s=0.84 r=440ms"
+fx:
+  - "chamber kind=musikverein decay=0.60 damp=0.42 spin=0.36 predelay=0.18 spread=0.82 mix=0.28"

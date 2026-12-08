@@ -1,0 +1,15 @@
+about: "1984 Casio CZ-101 dual-line piecewise phase-distortion poly synth (z99 czsynth)."
+synth:
+  layers:
+    - type: czsynth
+      czsynth:
+        kind: cz101
+        dcw: 0.72
+        detune: 0.42
+        env_amt: 0.50
+        wave: 0.22
+        ring: 0.34
+        spread: 0.72
+  amp: "a=6ms d=180ms s=0.78 r=260ms"
+fx:
+  - "chamber kind=lex480 decay=0.48 damp=0.46 spin=0.30 predelay=0.12 spread=0.74 mix=0.20"

@@ -1,0 +1,15 @@
+about: "1964 Rickenbacker 360/12 chime octave-paired 12-string electric jangle (z99 tapstick)."
+synth:
+  layers:
+    - type: tapstick
+      tapstick:
+        kind: rick12
+        tap: 0.64
+        pickup: 0.74
+        sustain: 0.10
+        decay: 0.66
+        bite: 0.64
+        spread: 0.78
+  amp: "a=4ms d=220ms s=0.68 r=320ms"
+fx:
+  - "chamber kind=goldstar decay=0.44 damp=0.42 spin=0.28 predelay=0.12 spread=0.74 mix=0.22"
