@@ -1,0 +1,20 @@
+{
+  "about": "Miles Davis / Gil Evans / film-noir stem-out Harmon-mute brass choir",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchbrass",
+        "orchbrass": {
+          "kind": "harmonmute",
+          "ensemble": 0.46,
+          "hall": 0.46,
+          "spread": 0.74,
+          "dynamics": 0.74,
+          "mute": 0.8,
+          "vibrato": 0.38
+        }
+      }
+    ],
+    "amp": "12ms 0 1 240ms"
+  }
+}

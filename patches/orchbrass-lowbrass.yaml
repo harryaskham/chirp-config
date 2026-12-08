@@ -1,0 +1,20 @@
+{
+  "about": "Symphonic Low Brass choir (3 Tenor Trombones + Bass Trombone + Contrabass Tuba slab)",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchbrass",
+        "orchbrass": {
+          "kind": "lowbrass",
+          "ensemble": 0.56,
+          "hall": 0.54,
+          "spread": 0.76,
+          "dynamics": 0.82,
+          "mute": 0.06,
+          "vibrato": 0.22
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}

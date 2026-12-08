@@ -1,0 +1,30 @@
+{
+  "about": "Pioneer DJM-900 / SP-404 sweeping through-zero resonant stereo jet flanger on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.78,
+          "res": 0.24,
+          "drive": 0.28,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "djfx",
+      "kind": "jet",
+      "depth": 0.76,
+      "rate": 0.48,
+      "tone": 0.78,
+      "drive": 0.38,
+      "spread": 0.86,
+      "mix": 0.88
+    }
+  ]
+}

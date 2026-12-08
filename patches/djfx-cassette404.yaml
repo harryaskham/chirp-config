@@ -1,0 +1,28 @@
+{
+  "about": "Roland SP-303 / SP-404 MkII crunchy lo-fi tape comp + 3.5 kHz head bump on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pickup": 0.44,
+          "body": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "djfx",
+      "kind": "cassette404",
+      "depth": 0.72,
+      "rate": 0.48,
+      "tone": 0.64,
+      "drive": 0.48,
+      "spread": 0.7,
+      "mix": 0.9
+    }
+  ]
+}

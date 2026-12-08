@@ -1,0 +1,20 @@
+{
+  "about": "4-player Bayreuth Wagner Tuba quartet with velvety dark oval-bore noble brass timbre",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchbrass",
+        "orchbrass": {
+          "kind": "wagnertuba",
+          "ensemble": 0.5,
+          "hall": 0.56,
+          "spread": 0.72,
+          "dynamics": 0.68,
+          "mute": 0.08,
+          "vibrato": 0.26
+        }
+      }
+    ],
+    "amp": "16ms 0 1 280ms"
+  }
+}

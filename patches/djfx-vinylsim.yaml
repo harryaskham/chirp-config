@@ -1,0 +1,26 @@
+{
+  "about": "2005 Roland SP-404 SX Vinyl Sim pumping drum-bus compressor + warm wow on electric piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "djfx",
+      "kind": "vinylsim",
+      "depth": 0.68,
+      "rate": 0.44,
+      "tone": 0.6,
+      "drive": 0.42,
+      "spread": 0.72,
+      "mix": 0.9
+    }
+  ]
+}

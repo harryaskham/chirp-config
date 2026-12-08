@@ -909,3 +909,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/polysynth-polysix.yaml` | `type: polysynth` | `polysix` | 1981 Korg Polysix saw/PWM + sub into warm SSM2044 lowpass + 3-phase BBD Ensemble | `chirpers14-t4` v10 |
 | `patches/polysynth-chroma.yaml` | `type: polysynth` | `chroma` | 1982 Rhodes Chroma dual-VCO hard-sync & ring-mod brass lead/chords | `chirpers14-t4` v10 |
 | `patches/polysynth-matrix12.yaml` | `type: polysynth` | `matrix12` | 1985 Oberheim Matrix-12 / Xpander dual-VCO + continuously morphing multimode filter | `chirpers14-t4` v10 |
+
+## Symphonic orchestral brass & SP-404 / rotary DJ multi-FX (`orchbrass`, `djfx`, pin `2476b4a2`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/orchbrass-horns6.yaml` | `type: orchbrass` | `horns6` | 6-player Viennese / Berlin Philharmonic French Horn section with conical warmth to cuivre ff | `chirpers14-t6` v3 |
+| `patches/orchbrass-lowbrass.yaml` | `type: orchbrass` | `lowbrass` | Symphonic Low Brass choir (3 Tenor Trombones + Bass Trombone + Contrabass Tuba slab) | `chirpers14-t6` v3 |
+| `patches/orchbrass-wagnertuba.yaml` | `type: orchbrass` | `wagnertuba` | 4-player Bayreuth Wagner Tuba quartet with velvety dark oval-bore noble brass timbre | `chirpers14-t6` v3 |
+| `patches/orchbrass-harmonmute.yaml` | `type: orchbrass` | `harmonmute` | Miles Davis / Gil Evans / film-noir stem-out Harmon-mute brass choir | `chirpers14-t6` v3 |
+| `patches/orchbrass-flugelchoir.yaml` | `type: orchbrass` | `flugelchoir` | British symphonic brass-band Flugelhorn, Tenor-Horn & Euphonium velvet choir | `chirpers14-t6` v3 |
+| `patches/djfx-vinylsim.yaml` | `type: epiano` + `djfx` | `rhodes` + `vinylsim` | 2005 Roland SP-404 SX Vinyl Sim pumping drum-bus compressor + warm wow on electric piano | `chirpers14-t6` v3 |
+| `patches/djfx-isolator.yaml` | `type: analog` + `djfx` | `prophet5` + `isolator` | 1970s Bozak / UREI 1620 steep 3-band rotary kill-switch isolator on Prophet-5 chords | `chirpers14-t6` v3 |
+| `patches/djfx-spiral.yaml` | `type: struck` + `djfx` | `clavinet` + `spiral` | Pioneer DJM-900 / Kaoss Pad stereo pitch-bending spiral echo on clavinet | `chirpers14-t6` v3 |
+| `patches/djfx-jet.yaml` | `type: analog` + `djfx` | `juno` + `jet` | Pioneer DJM-900 / SP-404 sweeping through-zero resonant stereo jet flanger on Juno pad | `chirpers14-t6` v3 |
+| `patches/djfx-cassette404.yaml` | `type: guitar` + `djfx` | `electric` + `cassette404` | Roland SP-303 / SP-404 MkII crunchy lo-fi tape comp + 3.5 kHz head bump on electric guitar | `chirpers14-t6` v3 |

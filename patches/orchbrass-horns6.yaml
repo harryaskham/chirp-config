@@ -1,0 +1,20 @@
+{
+  "about": "6-player Viennese / Berlin Philharmonic French Horn section with conical warmth to cuivre ff",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchbrass",
+        "orchbrass": {
+          "kind": "horns6",
+          "ensemble": 0.54,
+          "hall": 0.52,
+          "spread": 0.78,
+          "dynamics": 0.78,
+          "mute": 0.08,
+          "vibrato": 0.3
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}

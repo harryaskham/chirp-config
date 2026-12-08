@@ -1,0 +1,32 @@
+{
+  "about": "Pioneer DJM-900 / Kaoss Pad stereo pitch-bending spiral echo on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.24,
+          "hardness": 0.72,
+          "pickup": 0.58,
+          "damper": 0.24,
+          "mech": 0.32,
+          "decay": 1.2
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "djfx",
+      "kind": "spiral",
+      "depth": 0.7,
+      "rate": 0.55,
+      "tone": 0.72,
+      "drive": 0.32,
+      "spread": 0.86,
+      "mix": 0.86
+    }
+  ]
+}

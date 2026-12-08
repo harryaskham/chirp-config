@@ -1,0 +1,20 @@
+{
+  "about": "British symphonic brass-band Flugelhorn, Tenor-Horn & Euphonium velvet choir",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchbrass",
+        "orchbrass": {
+          "kind": "flugelchoir",
+          "ensemble": 0.54,
+          "hall": 0.52,
+          "spread": 0.78,
+          "dynamics": 0.72,
+          "mute": 0.06,
+          "vibrato": 0.46
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}
