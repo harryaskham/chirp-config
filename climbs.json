@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — Moog/MS-20/SEM/Polivoks/Steiner VCFs, DW-8000/ESQ-1/Microwave Hybrids, Psychoacoustics & Fixed Reverse Taps",
+      "reference": "chirpers — D-Dorian Atlas Rondo — Orchestral Woodwinds, Whammy Pitch-Glide, Analog VCFs & Hybrid Synths",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Moog/MS-20/SEM/Polivoks/Steiner VCFs, DW-8000/ESQ-1/Microwave Hybrids, Psychoacoustics & Fixed Reverse Taps",
+        "title": "D-Dorian Atlas Rondo — Orchestral Woodwinds, Whammy Pitch-Glide, Analog VCFs & Hybrid Synths",
         "track": 1,
         "year": 2026
       },
