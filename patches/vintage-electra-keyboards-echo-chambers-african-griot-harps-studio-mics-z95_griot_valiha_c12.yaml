@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "axis": 0.88,
+   "hpf": 0.2,
+   "kind": "c12",
+   "mix": 0.9,
+   "proximity": 0.35,
+   "spread": 0.56,
+   "tube": 0.34,
+   "type": "mic"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "griot": {
+     "body": 0.62,
+     "buzz": 0.18,
+     "decay": 0.74,
+     "kind": "valiha",
+     "knock": 0.25,
+     "spread": 0.78,
+     "tone": 0.72
+    },
+    "type": "griot"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_valiha_c12): every extends and override resolved, so it stands by itself."
+}

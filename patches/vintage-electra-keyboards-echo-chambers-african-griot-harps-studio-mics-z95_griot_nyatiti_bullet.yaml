@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "axis": 0.76,
+   "hpf": 0.3,
+   "kind": "bullet",
+   "mix": 0.82,
+   "proximity": 0.62,
+   "spread": 0.4,
+   "tube": 0.55,
+   "type": "mic"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "griot": {
+     "body": 0.76,
+     "buzz": 0.56,
+     "decay": 0.56,
+     "kind": "nyatiti",
+     "knock": 0.64,
+     "spread": 0.58,
+     "tone": 0.58
+    },
+    "type": "griot"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_nyatiti_bullet): every extends and override resolved, so it stands by itself."
+}

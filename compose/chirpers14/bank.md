@@ -5,11 +5,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `eurorack-macro-oscillators-mastering-maximizers-optical-film-keyboards-archival-media-z93_birotron_vhs` | Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media v7 (track z93_birotron_vhs) |  |
-| `eurorack-macro-oscillators-mastering-maximizers-optical-film-keyboards-archival-media-z93_chamberlin_optifilm` | Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media v7 (track z93_chamberlin_optifilm) |  |
-| `eurorack-macro-oscillators-mastering-maximizers-optical-film-keyboards-archival-media-z93_optigan_acetate` | Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media v7 (track z93_optigan_acetate) |  |
-| `eurorack-macro-oscillators-mastering-maximizers-optical-film-keyboards-archival-media-z93_orchestron_wire` | Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media v7 (track z93_orchestron_wire) |  |
-| `eurorack-macro-oscillators-mastering-maximizers-optical-film-keyboards-archival-media-z93_phonogene_microcassette` | Eurorack Macro-Oscillators, Mastering Maximizers, Optical Film Keyboards & Archival Media v7 (track z93_phonogene_microcassette) |  |
 | `hybrid-wavetable-polysynths-psychoacoustic-processors-discrete-analog-vcfs-z94_vcf_korg35_riff` | Hybrid Wavetable Polysynths, Psychoacoustic Processors & Discrete Analog VCFs v16 (track z94_vcf_korg35_riff) |  |
 | `hybrid-wavetable-polysynths-psychoacoustic-processors-discrete-analog-vcfs-z94_vcf_moog24_bass` | Hybrid Wavetable Polysynths, Psychoacoustic Processors & Discrete Analog VCFs v16 (track z94_vcf_moog24_bass) |  |
 | `hybrid-wavetable-polysynths-psychoacoustic-processors-discrete-analog-vcfs-z94_vcf_polivoks_waltz` | Hybrid Wavetable Polysynths, Psychoacoustic Processors & Discrete Analog VCFs v16 (track z94_vcf_polivoks_waltz) |  |
@@ -49,3 +44,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `optical-film-keyboards-archival-magnetic-media-plaits-macro-oscillators-mastering-maximizers-optical-orchestron` | Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers v9 (track optical-orchestron) | 1975 Vako Orchestron spinning optical film-disc choir & cello synthesizer. |
 | `optical-film-keyboards-archival-magnetic-media-plaits-macro-oscillators-mastering-maximizers-optical-phonogene` | Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers v9 (track optical-phonogene) | 1951 Pierre Schaeffer GRM Phonogene 12-head varispeed musique-concrete tape-loop keyboard. |
 | `optical-film-keyboards-archival-magnetic-media-plaits-macro-oscillators-mastering-maximizers-snare-ultramax` | Optical Film Keyboards, Archival Magnetic Media, Plaits Macro-Oscillators & Mastering Maximizers v9 (track snare-ultramax) |  |
+| `vintage-electra-keyboards-echo-chambers-african-griot-harps-studio-mics-z95_griot_kora_u47` | Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_kora_u47) |  |
+| `vintage-electra-keyboards-echo-chambers-african-griot-harps-studio-mics-z95_griot_krar_ribbon44` | Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_krar_ribbon44) |  |
+| `vintage-electra-keyboards-echo-chambers-african-griot-harps-studio-mics-z95_griot_ngoni_sm57` | Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_ngoni_sm57) |  |
+| `vintage-electra-keyboards-echo-chambers-african-griot-harps-studio-mics-z95_griot_nyatiti_bullet` | Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_nyatiti_bullet) |  |
+| `vintage-electra-keyboards-echo-chambers-african-griot-harps-studio-mics-z95_griot_valiha_c12` | Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics v8 (track z95_griot_valiha_c12) |  |
