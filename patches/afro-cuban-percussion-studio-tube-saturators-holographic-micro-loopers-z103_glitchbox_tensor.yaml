@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "kind": "tensor",
+   "mix": 0.66,
+   "pitch": 0.7,
+   "size": 0.6,
+   "spread": 0.8,
+   "tone": 0.78,
+   "type": "glitchbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.74,
+     "drive": 0.24,
+     "kind": "juno",
+     "res": 0.24,
+     "spread": 0.56
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_tensor): every extends and override resolved, so it stands by itself."
+}

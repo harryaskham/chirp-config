@@ -5,6 +5,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-tubebox_ampex351_valley` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track tubebox_ampex351_valley) |  |
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-z103_glitchbox_countto5` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_countto5) |  |
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-z103_glitchbox_kaoss` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_kaoss) |  |
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-z103_glitchbox_microcosm` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_microcosm) |  |
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-z103_glitchbox_mood` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_mood) |  |
+| `afro-cuban-percussion-studio-tube-saturators-holographic-micro-loopers-z103_glitchbox_tensor` | Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_tensor) |  |
 | `b-phrygian-brass-noir-symphonic-brass-analog-drum-machines-hex-guitar-synths-sp-404-djfx-z101_drumbox_cr78` | B Phrygian Brass Noir — Symphonic Brass, Analog Drum Machines, Hex Guitar Synths & SP-404 DJFX v3 (track z101_drumbox_cr78) |  |
 | `b-phrygian-brass-noir-symphonic-brass-analog-drum-machines-hex-guitar-synths-sp-404-djfx-z101_drumbox_dr110` | B Phrygian Brass Noir — Symphonic Brass, Analog Drum Machines, Hex Guitar Synths & SP-404 DJFX v3 (track z101_drumbox_dr110) |  |
 | `b-phrygian-brass-noir-symphonic-brass-analog-drum-machines-hex-guitar-synths-sp-404-djfx-z101_drumbox_minipops` | B Phrygian Brass Noir — Symphonic Brass, Analog Drum Machines, Hex Guitar Synths & SP-404 DJFX v3 (track z101_drumbox_minipops) |  |
@@ -56,11 +62,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `g-major-motorik-afro-cuban-brazilian-percussion-boutique-micro-loopers-studio-tube-saturators-latinperc-claves-son` | G-Major Motorik — Afro-Cuban & Brazilian Percussion, Boutique Micro-Loopers & Studio Tube Saturators v3 (track latinperc-claves-son) |  |
 | `g-major-motorik-afro-cuban-brazilian-percussion-boutique-micro-loopers-studio-tube-saturators-latinperc-pandeiro-samba` | G-Major Motorik — Afro-Cuban & Brazilian Percussion, Boutique Micro-Loopers & Studio Tube Saturators v3 (track latinperc-pandeiro-samba) |  |
 | `g-major-motorik-afro-cuban-brazilian-percussion-boutique-micro-loopers-studio-tube-saturators-latinperc-timbales-drive` | G-Major Motorik — Afro-Cuban & Brazilian Percussion, Boutique Micro-Loopers & Studio Tube Saturators v3 (track latinperc-timbales-drive) |  |
-| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_cooper` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_cooper) |  |
-| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_mercury` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_mercury) |  |
-| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_telray` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_telray) |  |
-| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_tube` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_tube) |  |
-| `solo-concert-strings-flagship-analog-polysynths-acoustic-amp-feedback-oil-can-echoes-z100_oilcan_wire` | Solo Concert Strings, Flagship Analog Polysynths, Acoustic Amp Feedback & Oil-Can Echoes v10 (track z100_oilcan_wire) |  |
 | `theater-organs-boutique-overdrives-vintage-diode-ring-modulators-z102_ringbank_dalek` | Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators v19 (track z102_ringbank_dalek) |  |
 | `theater-organs-boutique-overdrives-vintage-diode-ring-modulators-z102_ringbank_ehxring` | Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators v19 (track z102_ringbank_ehxring) |  |
 | `theater-organs-boutique-overdrives-vintage-diode-ring-modulators-z102_ringbank_gonkulator` | Theater Organs, Boutique Overdrives & Vintage Diode Ring Modulators v19 (track z102_ringbank_gonkulator) |  |

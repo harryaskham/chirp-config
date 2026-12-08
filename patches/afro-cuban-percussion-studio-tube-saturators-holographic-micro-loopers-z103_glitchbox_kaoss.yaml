@@ -1,0 +1,32 @@
+{
+ "fx": [
+  {
+   "activity": 0.7,
+   "kind": "kaoss",
+   "mix": 0.58,
+   "pitch": 0.68,
+   "size": 0.44,
+   "spread": 0.76,
+   "tone": 0.78,
+   "type": "glitchbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "cutoff": 0.76,
+     "drive": 0.28,
+     "res": 0.26,
+     "spread": 0.52
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (08 Dec 2026) from Afro-Cuban Percussion, Studio Tube Saturators & Holographic Micro-Loopers v11 (track z103_glitchbox_kaoss): every extends and override resolved, so it stands by itself."
+}
