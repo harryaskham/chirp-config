@@ -10425,6 +10425,64 @@
         "at": "2026-12-08T00:29:35Z",
         "who": "harry@pocket4-nixos"
       }
+    },
+    {
+      "id": "chirpers14-t5",
+      "song": "songs/chirpers14-t5.yaml",
+      "reference": "chirpers — Track 5 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 5 (untitled)",
+        "track": 5,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-08T03:19:34Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 5. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers14-t6",
+      "song": "songs/chirpers14-t6.yaml",
+      "reference": "chirpers — Track 6 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 6 (untitled)",
+        "track": 6,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-08T03:19:34Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 6. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Demo Tape"

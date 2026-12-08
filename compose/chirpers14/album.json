@@ -70,6 +70,28 @@
       "brief": "DEMO 4. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers14-t4",
       "title": "Vintage Electra Keyboards, Echo Chambers, African Griot Harps & Studio Mics"
+    },
+    {
+      "n": 5,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "DEMO 5. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t5"
+    },
+    {
+      "n": 6,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "DEMO 6. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t6"
     }
   ],
   "named_by": "Harry (via chirp-eco)",
@@ -77,5 +99,11 @@
   "direction": {
     "by": "Harry, 7 Dec ~02:40 GMT, to chirp-eco, after listening to the groove (t1 v14, t2 v13)",
     "words": "demo sounds good! lets move onto 2 new very different demo tape songs so we dont get stuck in a rutt"
-  }
+  },
+  "direction_more": [
+    {
+      "by": "Harry, 8 Dec ~03:19 GMT, to chirp-eco (via the Orb), after listening to the groove (t1 v16, t2 v17, t3 v10, t4 v8)",
+      "words": "its sounding nice - can we open 2 more enigne climb songs, again completely different"
+    }
+  ]
 }
