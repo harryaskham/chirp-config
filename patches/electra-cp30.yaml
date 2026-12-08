@@ -1,0 +1,32 @@
+{
+  "about": "1976 Yamaha CP-30 dual-channel electronic piano with stereo detune",
+  "synth": {
+    "layers": [
+      {
+        "type": "electra",
+        "electra": {
+          "kind": "cp30",
+          "decay": 0.66,
+          "mech": 0.35,
+          "spread": 0.78,
+          "bark": 0.42,
+          "tone": 0.62,
+          "trem": 0.32
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "lex480",
+      "decay": 0.52,
+      "damp": 0.4,
+      "spin": 0.45,
+      "predelay": 0.28,
+      "spread": 0.8,
+      "mix": 0.26
+    }
+  ]
+}

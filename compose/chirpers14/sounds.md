@@ -744,3 +744,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/psycho-haas.yaml` | `type: struck` + `psycho` | `clavinet` + `haas` | Frequency-selective Haas precedence spatializer on clavinet | `chirpers14-t2` v16 |
 | `patches/psycho-shepard.yaml` | `type: dwsynth` + `psycho` | `k3` + `shepard` | 4-octave Shepard-Risset pitch spiral processor on Kawai K3 wash | `chirpers14-t2` v16 |
 | `patches/psycho-subpunch.yaml` | `type: edrum` + `psycho` | `syndrum` + `subpunch` | Transient chest-thump sub-harmonic enhancer on syndrum groove | `chirpers14-t2` v16 |
+
+## Vintage electric keyboards & acoustic echo chambers (`electra`, `chamber`, pin `eaede739`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/electra-rmi.yaml` | `type: electra` + `chamber` | `rmi` + `capitol` | 1974 RMI 368x Electra-Piano & Harpsichord divide-down organ-piano | `chirpers14-t4` v8 |
+| `patches/electra-rhodesbass.yaml` | `type: electra` | `rhodesbass` | 1966 Fender Rhodes Piano Bass 32-key warm asymmetric tine bass | `chirpers14-t4` v8 |
+| `patches/electra-hohnert.yaml` | `type: electra` + `chamber` | `hohnert` + `goldstar` | 1967 Hohner Electra-Piano T warm struck reed with tremolo | `chirpers14-t4` v8 |
+| `patches/electra-claviset.yaml` | `type: electra` | `claviset` | 1969 Weltmeister Claviset reed electric piano with nasal pickup bite | `chirpers14-t4` v8 |
+| `patches/electra-cp30.yaml` | `type: electra` + `chamber` | `cp30` + `lex480` | 1976 Yamaha CP-30 dual-channel electronic piano with stereo detune | `chirpers14-t4` v8 |
+| `patches/chamber-capitol.yaml` | `type: piano` + `chamber` | `grand` + `capitol` | 1956 Capitol Studios underground concrete echo chamber on grand piano | `chirpers14-t4` v8 |
+| `patches/chamber-goldstar.yaml` | `type: bar` + `chamber` | `vibraphone` + `goldstar` | 1962 Gold Star Studios plaster echo chamber on vibraphone | `chirpers14-t4` v8 |
+| `patches/chamber-lex480.yaml` | `type: choir` + `chamber` | `cathedral` + `lex480` | 1986 Lexicon 480L Random Hall with spin modulation on choir pad | `chirpers14-t4` v8 |
+| `patches/chamber-emt250.yaml` | `type: guitar` + `chamber` | `nylon` + `emt250` | 1976 EMT 250 electronic digital reverb on nylon guitar | `chirpers14-t4` v8 |
+| `patches/chamber-musikverein.yaml` | `type: strings` + `chamber` | `symphony` + `musikverein` | 1870 Vienna Musikverein Golden Hall acoustics on strings | `chirpers14-t4` v8 |

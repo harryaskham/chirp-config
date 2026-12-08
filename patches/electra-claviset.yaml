@@ -1,0 +1,20 @@
+{
+  "about": "1969 Weltmeister Claviset reed electric piano with nasal pickup bite",
+  "synth": {
+    "layers": [
+      {
+        "type": "electra",
+        "electra": {
+          "kind": "claviset",
+          "decay": 0.56,
+          "mech": 0.52,
+          "spread": 0.66,
+          "bark": 0.68,
+          "tone": 0.66,
+          "trem": 0.25
+        }
+      }
+    ],
+    "amp": "4ms 0 1 170ms"
+  }
+}

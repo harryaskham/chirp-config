@@ -1,0 +1,20 @@
+{
+  "about": "1966 Fender Rhodes Piano Bass 32-key warm asymmetric tine bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "electra",
+        "electra": {
+          "kind": "rhodesbass",
+          "decay": 0.7,
+          "mech": 0.38,
+          "spread": 0.35,
+          "bark": 0.62,
+          "tone": 0.48,
+          "trem": 0.1
+        }
+      }
+    ],
+    "amp": "5ms 0 1 200ms"
+  }
+}

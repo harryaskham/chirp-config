@@ -1,0 +1,32 @@
+{
+  "about": "1976 EMT 250 electronic digital reverb on nylon guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "nylon",
+          "pick_pos": 0.4,
+          "palm": 0.05,
+          "pickup": 0.3,
+          "bend": 0.0,
+          "fret": 0.25,
+          "body": 0.65
+        }
+      }
+    ],
+    "amp": "4ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "emt250",
+      "decay": 0.62,
+      "damp": 0.4,
+      "spin": 0.42,
+      "predelay": 0.26,
+      "spread": 0.82,
+      "mix": 0.44
+    }
+  ]
+}

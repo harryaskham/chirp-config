@@ -1,0 +1,32 @@
+{
+  "about": "1974 RMI 368x Electra-Piano & Harpsichord divide-down organ-piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "electra",
+        "electra": {
+          "kind": "rmi",
+          "decay": 0.58,
+          "mech": 0.45,
+          "spread": 0.62,
+          "bark": 0.55,
+          "tone": 0.68,
+          "trem": 0.15
+        }
+      }
+    ],
+    "amp": "4ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "capitol",
+      "decay": 0.42,
+      "damp": 0.45,
+      "spin": 0.2,
+      "predelay": 0.2,
+      "spread": 0.72,
+      "mix": 0.24
+    }
+  ]
+}

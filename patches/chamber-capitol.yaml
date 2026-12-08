@@ -1,0 +1,32 @@
+{
+  "about": "1956 Capitol Studios underground concrete echo chamber on grand piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "piano",
+        "piano": {
+          "kind": "grand",
+          "hardness": 0.52,
+          "detune": 0.22,
+          "mech": 0.25,
+          "spread": 0.55,
+          "lid": 0.72,
+          "pedal": 0.42
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "capitol",
+      "decay": 0.64,
+      "damp": 0.38,
+      "spin": 0.22,
+      "predelay": 0.25,
+      "spread": 0.8,
+      "mix": 0.46
+    }
+  ]
+}

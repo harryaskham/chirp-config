@@ -1,0 +1,33 @@
+{
+  "about": "1962 Gold Star Studios Wall-of-Sound plaster echo chamber on vibraphone",
+  "synth": {
+    "layers": [
+      {
+        "type": "bar",
+        "bar": {
+          "kind": "vibraphone",
+          "mallet": 0.48,
+          "motor_hz": 5.2,
+          "motor_depth": 0.32,
+          "pedal": 0.68,
+          "tube": 0.72,
+          "buzz": 0.0,
+          "shimmer": 0.25
+        }
+      }
+    ],
+    "amp": "4ms 0 1 360ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "goldstar",
+      "decay": 0.6,
+      "damp": 0.44,
+      "spin": 0.28,
+      "predelay": 0.2,
+      "spread": 0.78,
+      "mix": 0.5
+    }
+  ]
+}

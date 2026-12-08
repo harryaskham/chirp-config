@@ -1,0 +1,32 @@
+{
+  "about": "1967 Hohner Electra-Piano T warm struck reed with tremolo",
+  "synth": {
+    "layers": [
+      {
+        "type": "electra",
+        "electra": {
+          "kind": "hohnert",
+          "decay": 0.72,
+          "mech": 0.4,
+          "spread": 0.68,
+          "bark": 0.5,
+          "tone": 0.58,
+          "trem": 0.48
+        }
+      }
+    ],
+    "amp": "5ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "goldstar",
+      "decay": 0.48,
+      "damp": 0.5,
+      "spin": 0.25,
+      "predelay": 0.18,
+      "spread": 0.74,
+      "mix": 0.26
+    }
+  ]
+}

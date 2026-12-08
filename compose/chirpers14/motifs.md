@@ -341,3 +341,11 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - `dwsynth` (`dw8000`, `esq1`, `k3`, `microwave`, `evolver` via 5 new `dwsynth-*` patches);
   - `psycho` (`maxxbass`, `vitalizer`, `haas`, `shepard`, `subpunch` via 5 new `psycho-*` patches);
   - `vcf` (`moog24`, `korg35`, `sem`, `polivoks`, `steiner` inline).
+
+### t4 v8 (2026-12-08, live z95 pin `eaede739` — `electra`, `chamber`, `griot`, `mic`)
+- **Form:** 6-movement Eb Mixolydian / C Dorian A-B-C-D-B'-A' rondo (360 beats, 230.6 s, 15 tracks, 1536 voices) across 6/8 and 4/4: A (84 bpm 6/8 Capitol Grand / Valiha+C12 / CP-30 / Musikverein Strings / Rhodes Bass) -> B (118 bpm 4/4 RMI 368x / Claviset / Kora+U47 / Ngoni+SM57 / Nyatiti+Bullet / Gold Star Vibes) -> C (132 bpm 6/8 Krar+Ribbon44 / Hohner T / EMT 250 Guitar / Valiha+C12) -> D (82 bpm 4/4 Lexicon 480L Choir / Musikverein Strings / Hohner T / Kora+U47) -> B' (118 bpm 4/4 clean B return) -> A' (84 bpm 6/8 clear A return & coda).
+- **Showcases all four newly live z95 engines (all 20 modes):**
+  - `electra` (`rmi`, `rhodesbass`, `hohnert`, `claviset`, `cp30` via 5 new `electra-*` patches);
+  - `chamber` (`capitol`, `goldstar`, `lex480`, `emt250`, `musikverein` via 5 new `chamber-*` patches);
+  - `griot` (`kora`, `ngoni`, `krar`, `valiha`, `nyatiti` inline);
+  - `mic` (`u47`, `ribbon44`, `c12`, `sm57`, `bullet` inline).

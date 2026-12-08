@@ -1,0 +1,32 @@
+{
+  "about": "1986 Lexicon 480L Random Hall with spin modulation on choir pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "choir",
+        "choir": {
+          "kind": "cathedral",
+          "ensemble": 0.72,
+          "ring": 0.48,
+          "spread": 0.68,
+          "vowel": 0.32,
+          "breath": 0.25,
+          "vibrato": 0.3
+        }
+      }
+    ],
+    "amp": "40ms 0 1 520ms"
+  },
+  "fx": [
+    {
+      "type": "chamber",
+      "kind": "lex480",
+      "decay": 0.74,
+      "damp": 0.34,
+      "spin": 0.58,
+      "predelay": 0.35,
+      "spread": 0.88,
+      "mix": 0.52
+    }
+  ]
+}
