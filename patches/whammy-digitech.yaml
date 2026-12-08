@@ -1,0 +1,32 @@
+{
+  "about": "1989 DigiTech WH-1 Whammy octave-up treadle glide on electric guitar lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.36,
+          "palm": 0.08,
+          "pickup": 0.62,
+          "bend": 0.0,
+          "fret": 0.28,
+          "body": 0.5
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "whammy",
+      "kind": "digitech",
+      "pedal": 0.92,
+      "rate": 0.5,
+      "tone": 0.82,
+      "range": 0.37,
+      "spread": 0.68,
+      "mix": 0.62
+    }
+  ]
+}

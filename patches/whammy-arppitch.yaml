@@ -1,0 +1,24 @@
+{
+  "about": "Eventide PitchFactor rhythmic stepped stereo pitch arpeggiator on saw synth pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "osc",
+        "wave": "saw"
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "whammy",
+      "kind": "arppitch",
+      "pedal": 0.85,
+      "rate": 0.52,
+      "tone": 0.8,
+      "range": 0.72,
+      "spread": 0.88,
+      "mix": 0.72
+    }
+  ]
+}

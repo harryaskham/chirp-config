@@ -1,0 +1,32 @@
+{
+  "about": "Transient-triggered shoegaze & pedal-steel upward pitch scoop on nylon guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "nylon",
+          "pick_pos": 0.42,
+          "palm": 0.06,
+          "pickup": 0.45,
+          "bend": 0.0,
+          "fret": 0.24,
+          "body": 0.62
+        }
+      }
+    ],
+    "amp": "5ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "whammy",
+      "kind": "glissup",
+      "pedal": 0.74,
+      "rate": 0.46,
+      "tone": 0.78,
+      "range": 0.5,
+      "spread": 0.76,
+      "mix": 0.76
+    }
+  ]
+}

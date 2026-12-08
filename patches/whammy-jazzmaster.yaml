@@ -1,0 +1,32 @@
+{
+  "about": "1958 Fender Jazzmaster floating tremolo-bar asymmetric glide shimmer on electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "guitar",
+        "guitar": {
+          "kind": "electric",
+          "pick_pos": 0.44,
+          "palm": 0.06,
+          "pickup": 0.4,
+          "bend": 0.0,
+          "fret": 0.25,
+          "body": 0.56
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "whammy",
+      "kind": "jazzmaster",
+      "pedal": 0.8,
+      "rate": 0.42,
+      "tone": 0.74,
+      "range": 0.65,
+      "spread": 0.85,
+      "mix": 0.82
+    }
+  ]
+}

@@ -795,6 +795,21 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/murf-adrenalinn.yaml` | `type: guitar` + `murf` | `electric` + `adrenalinn` | 2002 Roger Linn AdrenaLinn beat-stepped resonant arpeggio filter on guitar | `chirpers14-t4` v9 |
 | `patches/murf-slicer.yaml` | `type: analog` + `murf` | `juno` + `slicer` | 2008 Boss SL-20 dual-band stereo harmonic filter slicer on Juno pad | `chirpers14-t4` v9 |
 
+## Orchestral woodwind ensembles & expression-pedal whammy FX (`orchwinds`, `whammy`, pin `9701899b`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/orchwinds-flutes.yaml` | `type: orchwinds` | `flutes` | Orchestral concert & alto silver flute choir with impressionist breath shimmer | `chirpers14-t6` v2 |
+| `patches/orchwinds-clarinets.yaml` | `type: orchwinds` | `clarinets` | 4-voice chalumeau/clarion/bass clarinet quartet with hollow odd-harmonic velvet | `chirpers14-t6` v2 |
+| `patches/orchwinds-doublereed.yaml` | `type: orchwinds` | `doublereed` | Orchestral oboe, English horn & bassoon choir with pastoral nasal formants | `chirpers14-t6` v2 |
+| `patches/orchwinds-quintet.yaml` | `type: orchwinds` | `quintet` | Classic 5-piece chamber woodwind quintet (bassoon, clarinet, horn, oboe, flute) | `chirpers14-t6` v2 |
+| `patches/orchwinds-blockflute.yaml` | `type: orchwinds` | `blockflute` | Renaissance soprano/alto/tenor/bass wooden blockflute recorder consort | `chirpers14-t6` v2 |
+| `patches/whammy-digitech.yaml` | `type: guitar` + `whammy` | `electric` + `digitech` | 1989 DigiTech WH-1 Whammy octave-up treadle glide on electric guitar lead | `chirpers14-t6` v2 |
+| `patches/whammy-divebomb.yaml` | `type: analog` + `whammy` | `prophet5` + `divebomb` | Transient-triggered downward whammy-bar dive and elastic snap-back on analog lead | `chirpers14-t6` v2 |
+| `patches/whammy-arppitch.yaml` | `type: osc` + `whammy` | `saw` + `arppitch` | Eventide PitchFactor rhythmic stepped stereo pitch arpeggiator on saw pad | `chirpers14-t6` v2 |
+| `patches/whammy-glissup.yaml` | `type: guitar` + `whammy` | `nylon` + `glissup` | Transient-triggered shoegaze & pedal-steel upward pitch scoop on nylon guitar | `chirpers14-t6` v2 |
+| `patches/whammy-jazzmaster.yaml` | `type: guitar` + `whammy` | `electric` + `jazzmaster` | 1958 Fender Jazzmaster floating tremolo-bar asymmetric glide shimmer on guitar | `chirpers14-t6` v2 |
+
 ## African griot harps & vintage studio microphones (`griot`, `mic`, pin `eaede739`)
 
 | patch | engine | kind | character | first heard in |
