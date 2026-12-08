@@ -10429,7 +10429,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Track 5 (untitled)",
+      "reference": "chirpers — G Major Motorik Carnival — Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10449,7 +10449,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Track 5 (untitled)",
+        "title": "G Major Motorik Carnival — Big-Band Brass, Virtual-Acoustic Synths, MuRF Funk & Fuzz",
         "track": 5,
         "year": 2026
       },
