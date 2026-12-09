@@ -1,0 +1,20 @@
+{
+  "about": "Medieval Welsh 6-string flat-bridge bowed lyre with deep bass drone bed and warm alder soundbox",
+  "synth": {
+    "layers": [
+      {
+        "type": "bowedlyre",
+        "bowedlyre": {
+          "kind": "crwth",
+          "bow": 0.64,
+          "drone": 0.66,
+          "ornament": 0.3,
+          "wood": 0.76,
+          "hall": 0.46,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=18ms d=180ms s=0.90 r=180ms"
+  }
+}

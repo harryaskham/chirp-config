@@ -1,0 +1,20 @@
+{
+  "about": "Aegean Cretan pear-shaped bowed lyra with expressive lateral-nail ornament and mulberry resonance",
+  "synth": {
+    "layers": [
+      {
+        "type": "bowedlyre",
+        "bowedlyre": {
+          "kind": "cretanlyra",
+          "bow": 0.76,
+          "drone": 0.48,
+          "ornament": 0.58,
+          "wood": 0.66,
+          "hall": 0.46,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=18ms d=180ms s=0.90 r=180ms"
+  }
+}

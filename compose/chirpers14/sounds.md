@@ -1265,3 +1265,10 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/archipelago-hasapi.yaml` | `type: archipelago` | `hasapi` | Toba Batak North-Sumatra slender carved two-string boat-lute | `chirpers14-t2` v22 |
 | `patches/archipelago-trung.yaml` | `type: archipelago` | `trung` | Vietnamese Central Highlands suspended open-notched bamboo tube xylophone | `chirpers14-t2` v22 |
 | `patches/archipelago-gambang.yaml` | `type: archipelago` | `gambang` | Javanese/Balinese carved teak-wood trough xylophone with padded disc mallets | `chirpers14-t2` v22 |
+
+## Bowed Lyres (`bowedlyre`, pin `6ae9031b`)
+- `patches/bowedlyre-talharpa.yaml`: Nordic Baltic bowed horsehair lyre with singing open-fifth drone strings (`type: bowedlyre`, `kind: talharpa`)
+- `patches/bowedlyre-jouhikko.yaml`: Karelian Finnish horsehair bowed lyre with energetic rosin bite (`type: bowedlyre`, `kind: jouhikko`)
+- `patches/bowedlyre-crwth.yaml`: Medieval Welsh 6-string flat-bridge bowed lyre with deep bass drone (`type: bowedlyre`, `kind: crwth`)
+- `patches/bowedlyre-rebec.yaml`: Medieval pear-shaped treble bowed lute with nasal horsehair projection (`type: bowedlyre`, `kind: rebec`)
+- `patches/bowedlyre-cretanlyra.yaml`: Aegean Cretan pear-shaped bowed lyra with expressive lateral-nail ornament (`type: bowedlyre`, `kind: cretanlyra`)

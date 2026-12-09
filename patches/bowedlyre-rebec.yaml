@@ -1,0 +1,20 @@
+{
+  "about": "Medieval pear-shaped treble bowed lute with crisp nasal horsehair projection",
+  "synth": {
+    "layers": [
+      {
+        "type": "bowedlyre",
+        "bowedlyre": {
+          "kind": "rebec",
+          "bow": 0.74,
+          "drone": 0.38,
+          "ornament": 0.46,
+          "wood": 0.64,
+          "hall": 0.44,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "a=18ms d=180ms s=0.90 r=180ms"
+  }
+}

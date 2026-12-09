@@ -1,0 +1,20 @@
+{
+  "about": "Nordic Baltic bowed horsehair lyre with singing open-fifth drone strings and birch box resonance",
+  "synth": {
+    "layers": [
+      {
+        "type": "bowedlyre",
+        "bowedlyre": {
+          "kind": "talharpa",
+          "bow": 0.68,
+          "drone": 0.62,
+          "ornament": 0.34,
+          "wood": 0.72,
+          "hall": 0.44,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=18ms d=180ms s=0.90 r=180ms"
+  }
+}
