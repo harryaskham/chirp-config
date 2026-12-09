@@ -1,0 +1,20 @@
+{
+  "about": "Japanese Satsuma/Chikuzen carved mulberry Biwa lute with tall-fret bends & sawari buzz",
+  "synth": {
+    "layers": [
+      {
+        "type": "gagaku",
+        "gagaku": {
+          "kind": "biwa",
+          "chamber": 0.7,
+          "drone": 0.56,
+          "spread": 0.74,
+          "enbai": 0.52,
+          "edge": 0.72,
+          "breath": 0.36
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

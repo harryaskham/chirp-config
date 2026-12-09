@@ -1,0 +1,20 @@
+{
+  "about": "Korean court rosined forsythia-wood bowed thick-silk bass zither Ajaeng",
+  "synth": {
+    "layers": [
+      {
+        "type": "gagaku",
+        "gagaku": {
+          "kind": "ajaeng",
+          "chamber": 0.72,
+          "drone": 0.65,
+          "spread": 0.76,
+          "enbai": 0.46,
+          "edge": 0.68,
+          "breath": 0.44
+        }
+      }
+    ],
+    "amp": "16ms 0 1 300ms"
+  }
+}

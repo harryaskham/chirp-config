@@ -1,0 +1,32 @@
+{
+  "about": "1999 Rocktron Banshee high-gain tube-throat talkbox over Nord Lead saw",
+  "synth": {
+    "layers": [
+      {
+        "type": "vasynth",
+        "vasynth": {
+          "kind": "nordlead",
+          "detune": 0.42,
+          "drive": 0.52,
+          "spread": 0.48,
+          "cutoff": 0.8,
+          "res": 0.26,
+          "mod_amt": 0.45
+        }
+      }
+    ],
+    "amp": "4ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "talkbox",
+      "kind": "banshee",
+      "vowel": 0.58,
+      "jaw": 0.68,
+      "drive": 0.64,
+      "tube": 0.72,
+      "spread": 0.6,
+      "mix": 0.9
+    }
+  ]
+}

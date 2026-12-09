@@ -1,0 +1,32 @@
+{
+  "about": "1995 Boss AW-3 Humanizer sweeping vowel-formant pedal on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.25,
+          "hardness": 0.7,
+          "pickup": 0.58,
+          "damper": 0.22,
+          "mech": 0.24,
+          "decay": 1.2
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "talkbox",
+      "kind": "humanizer",
+      "vowel": 0.46,
+      "jaw": 0.56,
+      "drive": 0.36,
+      "tube": 0.62,
+      "spread": 0.58,
+      "mix": 0.86
+    }
+  ]
+}

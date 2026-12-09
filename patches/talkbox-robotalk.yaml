@@ -1,0 +1,26 @@
+{
+  "about": "2002 Xotic Robotalk / Roger Troutman electro-funk talkbox over StingRay bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "stingray"
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "talkbox",
+      "kind": "robotalk",
+      "vowel": 0.64,
+      "jaw": 0.72,
+      "drive": 0.52,
+      "tube": 0.68,
+      "spread": 0.56,
+      "mix": 0.88
+    }
+  ]
+}

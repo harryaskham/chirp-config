@@ -1,0 +1,32 @@
+{
+  "about": "1973 Heil HT-1 acoustic horn-driver talkbox over Les Paul electric guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.68,
+          "mute": 0.08,
+          "tone": 0.82,
+          "pick": 0.7,
+          "sustain": 0.72,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "talkbox",
+      "kind": "heil",
+      "vowel": 0.52,
+      "jaw": 0.62,
+      "drive": 0.54,
+      "tube": 0.7,
+      "spread": 0.58,
+      "mix": 0.88
+    }
+  ]
+}

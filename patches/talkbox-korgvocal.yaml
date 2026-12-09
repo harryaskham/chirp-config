@@ -1,0 +1,30 @@
+{
+  "about": "1979 Korg VC-10 / VP-330 warm analog formant vocal-synth filter on Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.76,
+          "res": 0.22,
+          "drive": 0.24,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "12ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "talkbox",
+      "kind": "korgvocal",
+      "vowel": 0.4,
+      "jaw": 0.64,
+      "drive": 0.3,
+      "tube": 0.74,
+      "spread": 0.66,
+      "mix": 0.86
+    }
+  ]
+}

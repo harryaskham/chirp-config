@@ -1088,3 +1088,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/orchperc-xylophone.yaml` | `type: orchperc` | `xylophone` | Quint-tuned Honduran rosewood concert xylophone with woody resonator tubes | `chirpers14-t1` v20 |
 | `patches/orchperc-castanets.yaml` | `type: orchperc` | `castanets` | Paired Spanish grenadilla concert castanets with micro-flam cup snap | `chirpers14-t1` v20 |
 | `patches/orchperc-templeblock.yaml` | `type: orchperc` | `templeblock` | Carved camphorwood 5-pitch dragon-mouth orchestral temple blocks | `chirpers14-t1` v20 |
+
+## Virtual-Analog Synths, Hardware Talkboxes & Imperial Gagaku Court Instruments (`vasynth`, `talkbox`, `gagaku`, pin `e6d3d12b`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/vasynth-nordlead.yaml` | `type: vasynth` | `nordlead` | 1995 Clavia Nord Lead 2 Swedish bright red virtual-analog FM + ladder lead | `chirpers14-t6` v5 |
+| `patches/vasynth-waldorfq.yaml` | `type: vasynth` | `waldorfq` | 1999 Waldorf Q German dual-comb-resonant virtual-analog synth | `chirpers14-t6` v5 |
+| `patches/vasynth-supernova.yaml` | `type: vasynth` | `supernova` | 1998 Novation Supernova II 7-osc lush British trance supersaw pad | `chirpers14-t6` v5 |
+| `patches/vasynth-an1x.yaml` | `type: vasynth` | `an1x` | 1997 Yamaha AN1x sync-edge physical-analog Japanese polyphonic synth | `chirpers14-t6` v5 |
+| `patches/vasynth-jd800.yaml` | `type: vasynth` | `jd800` | 1991 Roland JD-800 / JP-8000 detuned supersaw + glassy bright edge | `chirpers14-t6` v5 |
+| `patches/talkbox-heil.yaml` | `type: eguitar` + `talkbox` | `lespaul` + `heil` | 1973 Heil HT-1 acoustic horn-driver talkbox over Les Paul | `chirpers14-t6` v5 |
+| `patches/talkbox-banshee.yaml` | `type: vasynth` + `talkbox` | `nordlead` + `banshee` | 1999 Rocktron Banshee high-gain tube-throat talkbox over Nord Lead | `chirpers14-t6` v5 |
+| `patches/talkbox-humanizer.yaml` | `type: struck` + `talkbox` | `clavinet` + `humanizer` | 1995 Boss AW-3 Humanizer sweeping vowel-formant pedal on clavinet | `chirpers14-t6` v5 |
+| `patches/talkbox-korgvocal.yaml` | `type: analog` + `talkbox` | `prophet5` + `korgvocal` | 1979 Korg VC-10 / VP-330 warm analog formant vocal-synth filter on Prophet-5 | `chirpers14-t6` v5 |
+| `patches/talkbox-robotalk.yaml` | `type: ebass` + `talkbox` | `stingray` + `robotalk` | 2002 Xotic Robotalk / electro-funk talkbox over StingRay bass | `chirpers14-t6` v5 |
+| `patches/gagaku-biwa.yaml` | `type: gagaku` | `biwa` | Japanese Satsuma/Chikuzen carved mulberry Biwa lute with sawari buzz | `chirpers14-t6` v5 |
+| `patches/gagaku-hichiriki.yaml` | `type: gagaku` | `hichiriki` | Japanese Imperial Gagaku bamboo cylindrical double-reed with enbai scoop | `chirpers14-t6` v5 |
+| `patches/gagaku-ryuteki.yaml` | `type: gagaku` | `ryuteki` | Japanese smoked-bamboo transverse imperial court dragon flute | `chirpers14-t6` v5 |
+| `patches/gagaku-ajaeng.yaml` | `type: gagaku` | `ajaeng` | Korean court rosined forsythia-wood bowed thick-silk bass zither | `chirpers14-t6` v5 |
+| `patches/gagaku-dungchen.yaml` | `type: gagaku` | `dungchen` | Tibetan 3-meter telescoping copper ceremonial temple long horn | `chirpers14-t6` v5 |

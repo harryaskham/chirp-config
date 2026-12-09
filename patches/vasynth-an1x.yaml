@@ -1,0 +1,20 @@
+{
+  "about": "1997 Yamaha AN1x sync-edge physical-analog Japanese polyphonic synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "vasynth",
+        "vasynth": {
+          "kind": "an1x",
+          "detune": 0.52,
+          "drive": 0.48,
+          "spread": 0.72,
+          "cutoff": 0.76,
+          "res": 0.32,
+          "mod_amt": 0.64
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

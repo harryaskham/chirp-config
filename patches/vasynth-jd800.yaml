@@ -1,0 +1,20 @@
+{
+  "about": "1991 Roland JD-800 / JP-8000 lush detuned supersaw + glassy bright edge",
+  "synth": {
+    "layers": [
+      {
+        "type": "vasynth",
+        "vasynth": {
+          "kind": "jd800",
+          "detune": 0.68,
+          "drive": 0.42,
+          "spread": 0.76,
+          "cutoff": 0.8,
+          "res": 0.26,
+          "mod_amt": 0.52
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  }
+}
