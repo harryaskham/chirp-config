@@ -1,0 +1,28 @@
+{
+ "about": "2020 SOMA Pulsar-23 organismic analog drum with warped diode shaper and sub growl. BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Electronic Synth Drums, Steppe Lutes & Vintage Keyboard Amps v15 (track synthdrum-pulsar23-sub): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "260ms",
+   "r": "180ms",
+   "s": 0.22
+  },
+  "layers": [
+   {
+    "synthdrum": {
+     "decay": 0.68,
+     "drive": 0.64,
+     "fm_grit": 0.66,
+     "kind": "pulsar23",
+     "pitch_env": 0.7,
+     "snap": 0.58,
+     "spread": 0.7
+    },
+    "type": "synthdrum"
+   }
+  ]
+ }
+}

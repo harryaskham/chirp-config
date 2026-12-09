@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "cab": 0.86,
+   "drive": 0.32,
+   "kind": "polytone",
+   "motion": 0.22,
+   "spread": 0.68,
+   "tone": 0.44,
+   "type": "keyamp"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "280ms",
+   "r": "220ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "archtop": {
+     "chamber": 0.74,
+     "glide": 0.18,
+     "pick": 0.46,
+     "spread": 0.28,
+     "sustain": 0.72,
+     "tone": 0.54
+    },
+    "type": "archtop"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Electronic Synth Drums, Steppe Lutes & Vintage Keyboard Amps v15 (track jazz-keyamp-polytone): every extends and override resolved, so it stands by itself."
+}

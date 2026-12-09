@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "synthdrum": {
+     "decay": 0.48,
+     "drive": 0.62,
+     "fm_grit": 0.52,
+     "kind": "tempest",
+     "pitch_env": 0.66,
+     "snap": 0.74,
+     "spread": 0.7
+    },
+    "type": "synthdrum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from A Lydian-Dominant Acid-Jazz, 15/8 Synth-Drum Breakbeat & Steppe-Lute Fugue v2 (track z110_synthdrum_tempest): every extends and override resolved, so it stands by itself."
+}

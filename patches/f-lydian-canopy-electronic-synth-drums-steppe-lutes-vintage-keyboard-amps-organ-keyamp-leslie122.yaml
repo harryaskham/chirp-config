@@ -1,0 +1,47 @@
+{
+ "fx": [
+  {
+   "cab": 0.84,
+   "drive": 0.42,
+   "mix": 0.95,
+   "motion": {
+    "mod": [
+     {
+      "amount": 0.72,
+      "src": "auto.rot"
+     }
+    ],
+    "value": 0.2
+   },
+   "spread": 0.76,
+   "tone": 0.64,
+   "type": "keyamp"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "comboorgan": {
+     "drawbar": 0.62,
+     "drive": 0.22,
+     "kind": "philicorda",
+     "perc": 0.35,
+     "spread": 0.35,
+     "swell": 0.78,
+     "vibrato": 0.2
+    },
+    "type": "comboorgan"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Electronic Synth Drums, Steppe Lutes & Vintage Keyboard Amps v15 (track organ-keyamp-leslie122): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`rot`): give the track that plays it `auto: {rot: \u2026}`, as the song does."
+}
