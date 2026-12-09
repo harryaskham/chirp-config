@@ -10545,7 +10545,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — Track 8 (untitled)",
+      "reference": "chirpers — A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10561,7 +10561,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Track 8 (untitled)",
+        "title": "A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat",
         "track": 8,
         "year": 2026
       },
