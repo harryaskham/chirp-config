@@ -1,0 +1,23 @@
+{
+  "about": "Paired Spanish grenadilla concert castanets with micro-flam snap (type: orchperc, kind: castanets, z107).",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchperc",
+        "orchperc": {
+          "kind": "castanets",
+          "mallet": 0.78,
+          "damp": 0.12,
+          "bright": 0.82,
+          "resonator": 0.72,
+          "hall": 0.34,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=1ms d=110ms s=0.76 r=110ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.22 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}

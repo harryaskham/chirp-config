@@ -1078,3 +1078,13 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/transbox-nycomp.yaml` | `type: latinperc` + `transbox` | `timbales` + `nycomp` | New York parallel drum-buss smash on Afro-Cuban timbales | `chirpers14-t4` v12 |
 | `patches/transbox-drawmer.yaml` | `type: ebass` + `transbox` | `pbass` + `drawmer` | 1982 Drawmer DS201 frequency-keyed expander tightening P-Bass | `chirpers14-t4` v12 |
 | `patches/transbox-envelope.yaml` | `type: eguitar` + `transbox` | `tele` + `envelope` | Dual-band <400 Hz body + >400 Hz snap transient sculptor on Telecaster | `chirpers14-t4` v12 |
+
+## Concert Orchestral Pit Percussion (`orchperc`, pin `e6d3d12b`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/orchperc-chimes.yaml` | `type: orchperc` | `chimes` | Concert 18-tube brass orchestral tubular bells with rawhide strike-tone | `chirpers14-t1` v20 |
+| `patches/orchperc-glockenspiel.yaml` | `type: orchperc` | `glockenspiel` | Concert tempered-steel orchestral glockenspiel (Euler-Bernoulli bar partials) | `chirpers14-t1` v20 |
+| `patches/orchperc-xylophone.yaml` | `type: orchperc` | `xylophone` | Quint-tuned Honduran rosewood concert xylophone with woody resonator tubes | `chirpers14-t1` v20 |
+| `patches/orchperc-castanets.yaml` | `type: orchperc` | `castanets` | Paired Spanish grenadilla concert castanets with micro-flam cup snap | `chirpers14-t1` v20 |
+| `patches/orchperc-templeblock.yaml` | `type: orchperc` | `templeblock` | Carved camphorwood 5-pitch dragon-mouth orchestral temple blocks | `chirpers14-t1` v20 |

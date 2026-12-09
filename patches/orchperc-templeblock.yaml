@@ -1,0 +1,23 @@
+{
+  "about": "Carved camphorwood 5-pitch dragon-mouth orchestral temple blocks (type: orchperc, kind: templeblock, z107).",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchperc",
+        "orchperc": {
+          "kind": "templeblock",
+          "mallet": 0.72,
+          "damp": 0.14,
+          "bright": 0.76,
+          "resonator": 0.78,
+          "hall": 0.36,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=1ms d=130ms s=0.78 r=130ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.22 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}

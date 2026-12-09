@@ -1,33 +1,23 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t1 v19 — D-Dorian Atlas Rondo (z104: eguitar, bassamp, vibepedal, pipeorgan)."""
+"""Generate chirpers14-t1 v20 — D-Dorian Atlas Rondo (z107 pin e6d3d12b: orchperc, vasynth, talkbox, gagaku).
+
+Showcases all 20 newly live z107 modes:
+  - 5 new libguard-clean additive `orchperc-*` patches: chimes, glockenspiel, xylophone, castanets, templeblock
+  - All 5 inline `vasynth` synths (nordlead, waldorfq, supernova, an1x, jd800) paired with all 5 inline
+    `talkbox` vocal-tract processors (heil, banshee, korgvocal, humanizer, robotalk) with live vowel automation
+  - All 5 inline `gagaku` court instruments (biwa, hichiriki, ryuteki, ajaeng, dungchen)
+Keeps t1's 6-movement 364-beat (~208.4 s) A - B - C - D - B' - A' D-Dorian Atlas Rondo form.
+"""
+from __future__ import annotations
+
 import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs/chirpers14-t1.yaml"
 
-
-class Lane:
-    def __init__(self):
-        self.t = 0.0
-        self.toks = []
-
-    def seek(self, b: float):
-        d = round(b - self.t, 6)
-        if d < -1e-6:
-            raise ValueError(f"backward seek {self.t} -> {b}")
-        if d > 1e-6:
-            self.toks.append(f"R/{fmt(d)}b")
-            self.t = round(self.t + d, 6)
-
-    def add(self, pitch: str, dur: float, vel: float):
-        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
-        self.t = round(self.t + dur, 6)
-
-    def text(self, end_beat: float) -> str:
-        if end_beat > self.t + 1e-6:
-            self.seek(end_beat)
-        return " ".join(self.toks)
+S1, S2, S3, S4, S5, S6, END = 0, 64, 120, 184, 232, 288, 364
 
 
 def fmt(x: float) -> str:
@@ -35,131 +25,100 @@ def fmt(x: float) -> str:
     return s if s else "0"
 
 
-def pts_list(pairs):
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
     return [[f"{fmt(b)}b", round(v, 4)] for b, v in pairs]
 
 
-def build_song():
-    # Six-movement true A - B - C - D - B' - A' Atlas Rondo form (364 beats, ~209 s):
-    # S1 (0..64b, 108 bpm 4/4, D Dorian): A — Opening Atlas Rondo (Strat/Uni-Vibe, Tele/Vibratone, Cavaille-Coll, SVT, TR-909)
-    # S2 (64..120b, 108 bpm 7/8 = 3.5b/bar x16, A Aeolian): B — Baroque/Jaco Chamber Interlude — NO drums (Silbermann, ES-335/Rotovibe, Jaguar/VB-2, Acoustic 360)
-    # S3 (120..184b, 126 bpm 4/4, D Mixolydian): C — Scherzo Drive (Les Paul/Warped Vinyl, Bombarde fanfare, Darkglass + GK800R, TR-909)
-    # S4 (184..232b, 76 bpm 3/4, F Lydian): D — Hushed Cathedral Sanctuary — 4x12b ambient chords (Vox Humana, Bourdon, soft ES-335, B-15 Motown pedal, zero drums)
-    # S5 (232..288b, 108 bpm 7/8 = 3.5b/bar x16, A Aeolian): B' — Faithful Baroque/Jaco 7/8 Return (NO drums)
-    # S6 (288..364b, 108 bpm 4/4, 18 bars + 4b clean decay, D Dorian): A' — Grand Atlas Rondo Finale (Strat/Uni-Vibe, Tele/Vibratone, Les Paul counterline, Cavaille, SVT, TR-909)
-    S1, S2, S3, S4, S5, S6, END = 0, 64, 120, 184, 232, 288, 364
+class Lane:
+    def __init__(self) -> None:
+        self.t = 0.0
+        self.toks: list[str] = []
 
-    # ------------------------------------------------------------------
-    # 1. FIVE VINTAGE ELECTRIC GUITARS (eguitar-*) + ALL 5 VIBEPEDAL FX
-    # ------------------------------------------------------------------
-    t_strat = Lane()     # eguitar-strat + vibepedal univibe (live rate automation)
-    t_lespaul = Lane()   # eguitar-lespaul + vibepedal warped
-    t_tele = Lane()      # eguitar-tele + vibepedal vibratone
-    t_es335 = Lane()     # eguitar-es335 + vibepedal rotovibe
-    t_jaguar = Lane()    # eguitar-jaguar + vibepedal vb2
+    def seek(self, b: float) -> None:
+        d = round(b - self.t, 6)
+        if d < -1e-6:
+            raise ValueError(f"backward seek {self.t} -> {b}")
+        if d > 1e-6:
+            self.toks.append(f"R/{fmt(d)}b")
+            self.t = round(self.t + d, 6)
 
-    # Stratocaster + Uni-Vibe: D-Dorian Atlas main theme in S1 (A) & S6 (A' finale)
+    def add(self, pitch: str, dur: float, vel: float) -> None:
+        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
+        self.t = round(self.t + dur, 6)
+
+    def text(self, end_beat: float = END) -> str:
+        if end_beat > self.t + 1e-6:
+            self.seek(end_beat)
+        return " ".join(self.toks)
+
+
+def build_song() -> dict:
+    # ------------------------------------------------------------------
+    # 1. ALL 5 VASYNTH + ALL 5 TALKBOX VOICES (LIVE VOWEL & CUTOFF SWEEPS)
+    # ------------------------------------------------------------------
+    t_nord = Lane()     # vasynth nordlead + talkbox heil (S1 A & S6 A' Atlas theme)
+    t_waldorf = Lane()  # vasynth waldorfq + talkbox banshee (S3 C D-Mixolydian lead & S6 harmony)
+    t_super = Lane()    # vasynth supernova + talkbox korgvocal (S1, S3, S6 choral chords)
+    t_an1x = Lane()     # vasynth an1x + talkbox humanizer (S2 B & S5 B' 7/8 chamber lead)
+    t_jd800 = Lane()    # vasynth jd800 + talkbox robotalk (S2, S4 chimes & S5 crystalline arp)
+
     atlas_theme = [
         ("D4", 1.25, 0.86), ("F4", 0.75, 0.78), ("A4", 1.25, 0.88), ("G4", 0.75, 0.82),
-        ("F4", 1.5, 0.84), ("E4", 0.75, 0.76), ("D4", 0.75, 0.82), ("C4", 1.0, 0.78),
-        ("D4", 0.75, 0.84), ("A4", 1.25, 0.90), ("B4", 1.5, 0.92), ("A4", 0.5, 0.84),
-        ("G4", 1.25, 0.86), ("F4", 0.75, 0.80), ("E4", 2.0, 0.82),
+        ("F4", 1.50, 0.84), ("E4", 0.75, 0.76), ("D4", 0.75, 0.82), ("C4", 1.00, 0.78),
+        ("D4", 0.75, 0.84), ("A4", 1.25, 0.90), ("B4", 1.50, 0.92), ("A4", 0.50, 0.84),
+        ("G4", 1.25, 0.86), ("F4", 0.75, 0.80), ("E4", 2.00, 0.82),
     ]
     for rep in range(4):
-        t_strat.seek(S1 + rep * 16)
+        t_nord.seek(S1 + rep * 16)
         for p, d, v in atlas_theme:
-            t_strat.add(p, d, v)
+            t_nord.add(p, d, v)
     for rep in range(4):
-        t_strat.seek(S6 + rep * 16)
+        t_nord.seek(S6 + rep * 16)
         for p, d, v in atlas_theme:
-            t_strat.add(p, d, min(0.94, v + 0.03))
-    t_strat.seek(S6 + 64)
-    for p, d, v in [("D4", 1.5, 0.88), ("F4", 0.5, 0.82), ("A4", 2.0, 0.92), ("D4,A4,D5", 3.5, 0.74)]:
-        t_strat.add(p, d, v)
+            t_nord.add(p, d, min(0.94, v + 0.03))
+    t_nord.seek(S6 + 64)
+    for p, d, v in [("D4", 1.5, 0.88), ("F4", 0.5, 0.82), ("A4", 2.0, 0.90), ("D4,A4,D5", 3.0, 0.68)]:
+        t_nord.add(p, d, v)
 
-    # Les Paul Standard + Warped Vinyl: S3 (C) D-Mixolydian driving lead & S6 finale harmony
     mixo_lead = [
         ("D4", 0.75, 0.88), ("F#4", 1.25, 0.90), ("A4", 1.25, 0.92), ("C5", 0.75, 0.86),
-        ("B4", 1.0, 0.88), ("A4", 0.75, 0.84), ("G4", 1.5, 0.86), ("F#4", 0.75, 0.80),
-        ("E4", 0.75, 0.84), ("G4", 1.25, 0.86), ("A4", 1.0, 0.90), ("C5", 1.0, 0.92),
-        ("D5", 2.0, 0.94), ("C5", 1.25, 0.86), ("A4", 0.75, 0.84),
+        ("B4", 1.00, 0.88), ("A4", 0.75, 0.84), ("G4", 1.50, 0.86), ("F#4", 0.75, 0.80),
+        ("E4", 0.75, 0.84), ("G4", 1.25, 0.86), ("A4", 1.00, 0.90), ("C5", 1.00, 0.92),
+        ("D5", 2.00, 0.94), ("C5", 1.25, 0.86), ("A4", 0.75, 0.84),
     ]
     for rep in range(4):
-        t_lespaul.seek(S3 + rep * 16)
+        t_waldorf.seek(S3 + rep * 16)
         for p, d, v in mixo_lead:
-            t_lespaul.add(p, d, v)
+            t_waldorf.add(p, d, v)
     for rep in range(4):
-        t_lespaul.seek(S6 + rep * 16)
+        t_waldorf.seek(S6 + rep * 16)
         for p, d, v in [
-            ("A4", 2.0, 0.78), ("C5", 2.0, 0.82), ("B4", 2.0, 0.80), ("A4", 2.0, 0.76),
-            ("G4", 2.0, 0.78), ("F4", 2.0, 0.76), ("A4", 2.0, 0.80), ("D5", 2.0, 0.84),
+            ("A4", 2.0, 0.76), ("C5", 2.0, 0.80), ("B4", 2.0, 0.78), ("A4", 2.0, 0.74),
+            ("G4", 2.0, 0.76), ("F4", 2.0, 0.74), ("A4", 2.0, 0.78), ("D5", 2.0, 0.82),
         ]:
-            t_lespaul.add(p, d, v)
+            t_waldorf.add(p, d, v)
 
-    # Telecaster + Vibratone spinning baffle: crisp syncopated S1 (A), S3 (C) & S6 (A') chops
     d_ch = ["D3,F3,A3,C4", "C3,E3,G3,B3", "G3,B3,D4,F4", "A3,C4,E4,G4"]
     m_ch = ["D3,F#3,A3,C4", "C3,E3,G3,B3", "G3,B3,D4,F#4", "A3,C#4,E4,G4"]
     for bar in range(16):
         b0 = S1 + bar * 4
         ch = d_ch[bar % 4]
-        for off, dur, vel in [(0.0, 0.65, 0.74), (0.75, 0.5, 0.64), (1.75, 0.65, 0.70), (2.75, 0.75, 0.72)]:
-            t_tele.seek(b0 + off)
-            t_tele.add(ch, dur, vel)
+        for off, dur, vel in [(0.0, 0.65, 0.72), (0.75, 0.50, 0.62), (1.75, 0.65, 0.68), (2.75, 0.75, 0.70)]:
+            t_super.seek(b0 + off)
+            t_super.add(ch, dur, vel)
     for bar in range(16):
         b0 = S3 + bar * 4
         ch = m_ch[bar % 4]
-        for off, dur, vel in [(0.0, 0.5, 0.80), (0.75, 0.5, 0.72), (1.75, 0.65, 0.78), (3.25, 0.5, 0.74)]:
-            t_tele.seek(b0 + off)
-            t_tele.add(ch, dur, vel)
+        for off, dur, vel in [(0.0, 0.50, 0.78), (0.75, 0.50, 0.70), (1.75, 0.65, 0.76), (3.25, 0.50, 0.72)]:
+            t_super.seek(b0 + off)
+            t_super.add(ch, dur, vel)
     for bar in range(17):
         b0 = S6 + bar * 4
         ch = d_ch[bar % 4]
-        for off, dur, vel in [(0.0, 0.65, 0.76), (0.75, 0.5, 0.66), (1.75, 0.65, 0.72), (2.75, 0.75, 0.74)]:
-            t_tele.seek(b0 + off)
-            t_tele.add(ch, dur, vel)
+        for off, dur, vel in [(0.0, 0.65, 0.74), (0.75, 0.50, 0.64), (1.75, 0.65, 0.70), (2.75, 0.75, 0.72)]:
+            t_super.seek(b0 + off)
+            t_super.add(ch, dur, vel)
 
-    # ES-335 Semi-Hollow + Rotovibe: S2 (B) 7/8, S4 F-Lydian sanctuary shimmer & S5 (B') 7/8 return
-    aeo_ch = ["A3,C4,E4,G4", "F3,A3,C4,E4", "D3,F3,A3,C4", "E3,G3,B3,D4"]
-    for bar in range(16):
-        t_es335.seek(S2 + bar * 3.5)
-        t_es335.add(aeo_ch[bar % 4], 3.3, 0.66)
-    flyd_ch = ["F3,A3,C4,E4", "G3,B3,D4,F#4", "A3,C4,E4,G4", "C3,E3,G3,B3"]
-    for i in range(4):
-        t_es335.seek(S4 + i * 12 + 3.0)
-        t_es335.add(flyd_ch[i], 8.0, 0.24)
-    for bar in range(16):
-        t_es335.seek(S5 + bar * 3.5)
-        t_es335.add(aeo_ch[bar % 4], 3.3, 0.68)
-
-    # Jaguar + Boss VB-2: S2 (B) & S5 (B') 7/8 sparkling syncopated high arpeggio
-    for start_b in (S2, S5):
-        for bar in range(16):
-            b0 = start_b + bar * 3.5
-            arp = [("A4", 0.5), ("C5", 0.75), ("E5", 0.5), ("G5", 0.5), ("E5", 0.75), ("C5", 0.5)] if bar % 2 == 0 else [
-                ("F4", 0.5), ("A4", 0.75), ("C5", 0.5), ("E5", 0.5), ("D5", 0.75), ("A4", 0.5)
-            ]
-            t_jaguar.seek(b0)
-            for p, d in arp:
-                t_jaguar.add(p, d, 0.66)
-
-    # ------------------------------------------------------------------
-    # 2. ALL 5 PIPEORGAN DIVISIONS INLINE (cavaille, silbermann, bombarde, voxhumana, bourdon)
-    # ------------------------------------------------------------------
-    t_cavaille = Lane()    # French symphonic grand chorus (live swell automation)
-    t_silbermann = Lane()  # Baroque tracker fugue in S2 (B) & S5 (B') 7/8
-    t_bombarde = Lane()    # En-Chamade brass reed fanfare in S3 (C)
-    t_vox = Lane()         # Hushed F-Lydian Vox Humana sanctuary in S4 (D)
-    t_bourdon = Lane()     # Stopped oak flutes in S4 (D) sanctuary
-
-    # Cavaille-Coll Saint-Sulpice: S1 (A) & S6 (A') cathedral harmonic pillars
-    for bar in range(16):
-        t_cavaille.seek(S1 + bar * 4)
-        t_cavaille.add(d_ch[bar % 4], 3.8, 0.66)
-    for bar in range(18):
-        t_cavaille.seek(S6 + bar * 4)
-        t_cavaille.add(d_ch[bar % 4] if bar < 17 else "D3,A3,D4,F#4", 3.6, 0.72 if bar < 17 else 0.54)
-
-    # Silbermann Baroque Principal + Mixtur: nimble 7/8 fugue subject in S2 (B) & S5 (B')
     fugue = [
         ("A4", 0.75, 0.78), ("B4", 0.75, 0.74), ("C5", 1.0, 0.82), ("E5", 1.0, 0.84),
         ("D5", 0.75, 0.80), ("C5", 0.75, 0.76), ("B4", 1.0, 0.78), ("A4", 1.0, 0.76),
@@ -168,110 +127,236 @@ def build_song():
     ]
     for start_b in (S2, S5):
         for rep in range(4):
-            t_silbermann.seek(start_b + rep * 14)
+            t_an1x.seek(start_b + rep * 14)
             for p, d, v in fugue:
-                t_silbermann.add(p, d, v)
+                t_an1x.add(p, d, v)
 
-    # Bombarde En-Chamade 16'/8' roaring reeds: S3 (C) fanfare
-    for bar in range(0, 16, 2):
-        b0 = S3 + bar * 4
-        t_bombarde.seek(b0)
-        t_bombarde.add(["D3,A3,D4", "C3,G3,C4", "G2,D3,G3", "A2,E3,A3"][(bar // 2) % 4], 3.5, 0.78)
-        t_bombarde.seek(b0 + 4.0)
-        t_bombarde.add(["F#3,A3,D4", "E3,G3,C4", "B3,D4,G4", "C#4,E4,A4"][(bar // 2) % 4], 3.4, 0.74)
-
-    # Vox Humana + Bourdon: hushed 4x12-beat F-Lydian cathedral sanctuary (zero drums, ultra-smooth!)
-    for i in range(4):
-        t_vox.seek(S4 + i * 12)
-        t_vox.add(flyd_ch[i], 11.4, 0.28)
-        t_bourdon.seek(S4 + i * 12)
-        t_bourdon.add(["F2,C3", "G2,D3", "A2,E3", "C2,G2"][i], 11.4, 0.30)
-
-    # ------------------------------------------------------------------
-    # 3. ALL 5 BASSAMP RIGS (svt, acoustic360, darkglass, gk800, b15) + TR-909 POCKET
-    # ------------------------------------------------------------------
-    t_svt = Lane()       # S1 (A) & S6 (A') rock chest growl
-    t_ac360 = Lane()     # S2 (B) & S5 (B') 7/8 Jaco fretless Variamp bark
-    t_dark = Lane()      # S3 (C) split-band sub + CMOS clank
-    t_gk = Lane()        # S3 (C) 4x10 slap syncopated accents
-    t_b15 = Lane()       # S4 (D) hushed Motown velvet pedal bass
-    t_kit = Lane()       # TR-909 syncopated pocket (S1, S3, S6; silent in S2, S4, S5!)
-
+    flyd_ch = ["F3,A3,C4,E4", "G3,B3,D4,F#4", "A3,C4,E4,G4", "C3,E3,G3,B3"]
     for bar in range(16):
-        b0 = S1 + bar * 4
-        r = ["D1", "C2", "G1", "A1"][bar % 4]
-        t_svt.seek(b0)
-        t_svt.add(r, 1.25, 0.88)
-        t_svt.add(r, 0.75, 0.78)
-        t_svt.add(r, 1.25, 0.86)
-        t_svt.add(r, 0.65, 0.82)
-    for bar in range(18):
-        b0 = S6 + bar * 4
-        r = ["D1", "C2", "G1", "A1"][bar % 4]
-        t_svt.seek(b0)
-        if bar == 17:
-            t_svt.add("D1", 3.5, 0.72)
-        else:
-            t_svt.add(r, 1.25, 0.90)
-            t_svt.add(r, 0.75, 0.80)
-            t_svt.add(r, 1.25, 0.88)
-            t_svt.add(r, 0.65, 0.84)
+        b0 = S2 + bar * 3.5
+        arp = [("A4", 0.5), ("C5", 0.75), ("E5", 0.5), ("G5", 0.5), ("E5", 0.75), ("C5", 0.5)] if bar % 2 == 0 else [
+            ("F4", 0.5), ("A4", 0.75), ("C5", 0.5), ("E5", 0.5), ("D5", 0.75), ("A4", 0.5)
+        ]
+        t_jd800.seek(b0)
+        for p, d in arp:
+            t_jd800.add(p, d, 0.66)
+    for i in range(4):
+        t_jd800.seek(S4 + i * 12 + 3.0)
+        t_jd800.add(flyd_ch[i], 7.5, 0.24)
+    for bar in range(16):
+        b0 = S5 + bar * 3.5
+        arp = [("A4", 0.5), ("C5", 0.75), ("E5", 0.5), ("G5", 0.5), ("E5", 0.75), ("C5", 0.5)] if bar % 2 == 0 else [
+            ("F4", 0.5), ("A4", 0.75), ("C5", 0.5), ("E5", 0.5), ("D5", 0.75), ("A4", 0.5)
+        ]
+        t_jd800.seek(b0)
+        for p, d in arp:
+            t_jd800.add(p, d, 0.68)
+
+    # ------------------------------------------------------------------
+    # 2. ALL 5 GAGAKU COURT INSTRUMENTS INLINE (biwa, hichiriki, ryuteki, ajaeng, dungchen)
+    # ------------------------------------------------------------------
+    t_hichiriki = Lane()  # S1 & S6 court double-reed counter-song
+    t_biwa = Lane()       # S2 & S5 7/8 mulberry sawari lute pulse
+    t_ryuteki = Lane()    # S3 D-Mixolydian dragon flute & S4 sanctuary breath
+    t_ajaeng = Lane()     # S4 hushed F-Lydian sanctuary & S1/S6 warm pedal
+    t_dungchen = Lane()   # S1, S3, S4 (whisper) & S6 Tibetan copper temple drone
+
+    for start_b in (S1, S6):
+        for bar in range(0, 16, 4):
+            b0 = start_b + bar * 4
+            t_hichiriki.seek(b0)
+            for p, d, v in [("A4", 2.0, 0.62), ("G4", 2.0, 0.60), ("F4", 3.0, 0.62), ("E4", 3.0, 0.58), ("D4", 4.0, 0.62)]:
+                t_hichiriki.add(p, d, v)
+
+    aeo_ch = ["A3,C4,E4,G4", "F3,A3,C4,E4", "D3,F3,A3,C4", "E3,G3,B3,D4"]
+    for start_b in (S2, S5):
+        for bar in range(16):
+            b0 = start_b + bar * 3.5
+            t_biwa.seek(b0)
+            t_biwa.add(aeo_ch[bar % 4], 1.5, 0.74)
+            t_biwa.seek(b0 + 1.75)
+            t_biwa.add(["E4", "C4", "A3", "B3"][bar % 4], 0.75, 0.68)
+            t_biwa.seek(b0 + 2.75)
+            t_biwa.add(["A4", "F4", "D4", "E4"][bar % 4], 0.65, 0.70)
+
+    for rep in range(4):
+        t_ryuteki.seek(S3 + rep * 16 + 4.0)
+        for p, d, v in [("D5", 1.5, 0.74), ("E5", 1.0, 0.72), ("F#5", 1.5, 0.76), ("A5", 2.0, 0.78), ("G5", 2.0, 0.72), ("F#5", 2.0, 0.68)]:
+            t_ryuteki.add(p, d, v)
+    for i in range(4):
+        t_ryuteki.seek(S4 + i * 12 + 4.5)
+        t_ryuteki.add(["C5", "B4", "E5", "G4"][i], 6.0, 0.24)
+
+    for bar in range(0, 16, 4):
+        t_ajaeng.seek(S1 + bar * 4)
+        t_ajaeng.add(["D2,A2", "C2,G2", "G2,D3", "A2,E3"][(bar // 4) % 4], 14.5, 0.54)
+    for i in range(4):
+        t_ajaeng.seek(S4 + i * 12)
+        t_ajaeng.add(["F2,C3", "G2,D3", "A2,E3", "C2,G2"][i], 11.2, 0.28)
+    for bar in range(0, 16, 4):
+        t_ajaeng.seek(S6 + bar * 4)
+        t_ajaeng.add(["D2,A2", "C2,G2", "G2,D3", "A2,E3"][(bar // 4) % 4], 14.5, 0.56)
+
+    for bar in range(0, 16, 4):
+        t_dungchen.seek(S1 + bar * 4)
+        t_dungchen.add(["D2", "C2", "G1", "A1"][(bar // 4) % 4], 7.0, 0.52)
+    for bar in range(0, 16, 4):
+        t_dungchen.seek(S3 + bar * 4)
+        t_dungchen.add(["D2", "C2", "G1", "A1"][(bar // 4) % 4], 7.0, 0.58)
+    for i in range(4):
+        t_dungchen.seek(S4 + i * 12)
+        t_dungchen.add(["F1", "G1", "A1", "C2"][i], 10.5, 0.22)
+    for bar in range(0, 16, 4):
+        t_dungchen.seek(S6 + bar * 4)
+        t_dungchen.add(["D2", "C2", "G1", "A1"][(bar // 4) % 4], 7.0, 0.54)
+
+    # ------------------------------------------------------------------
+    # 3. ALL 5 NEW LIBGUARD-CLEAN ORCHPERC PATCHES (chimes, glockenspiel, xylophone, castanets, templeblock)
+    # ------------------------------------------------------------------
+    t_chimes = Lane()    # S1, S4 (whisper), S6 cathedral tubular bells
+    t_glock = Lane()     # S2, S5 7/8 & S6 sparkling tempered-steel glockenspiel
+    t_xylo = Lane()      # S2, S3, S5 agile rosewood concert xylophone
+    t_cast = Lane()      # S1, S3, S6 crisp Spanish concert castanets micro-flams
+    t_temple = Lane()    # S2, S3, S5 carved dragon-mouth temple blocks
+
+    for bar in range(0, 16, 2):
+        t_chimes.seek(S1 + bar * 4)
+        t_chimes.add(["D4", "C4", "G4", "A4"][(bar // 2) % 4], 6.5, 0.72)
+    for i in range(4):
+        t_chimes.seek(S4 + i * 12 + 1.5)
+        t_chimes.add(["F4", "G4", "A4", "C5"][i], 8.5, 0.26)
+    for bar in range(0, 18, 2):
+        t_chimes.seek(S6 + bar * 4)
+        t_chimes.add(["D4", "C4", "G4", "A4", "D4"][(bar // 2) % 4 if bar < 16 else 4], 6.0 if bar < 16 else 5.0, 0.74 if bar < 16 else 0.56)
 
     for start_b in (S2, S5):
         for bar in range(16):
             b0 = start_b + bar * 3.5
-            r = ["A1", "F1", "D2", "E1"][bar % 4]
-            h = ["E2", "C2", "A2", "B1"][bar % 4]
-            t_ac360.seek(b0)
-            t_ac360.add(r, 1.25, 0.86)
-            t_ac360.add(h, 1.25, 0.82)
-            t_ac360.add(r, 0.90, 0.80)
+            notes = ["A5", "E5", "C5", "G5"] if bar % 2 == 0 else ["F5", "C5", "A5", "D5"]
+            for i, off in enumerate([0.0, 1.0, 1.75, 2.75]):
+                t_glock.seek(b0 + off)
+                t_glock.add(notes[i], 0.55, 0.64)
+    for bar in range(16):
+        b0 = S6 + bar * 4
+        for off, p in [(0.5, "A5"), (2.25, "F5"), (3.5, "D5")]:
+            t_glock.seek(b0 + off)
+            t_glock.add(p, 0.45, 0.62)
 
+    for bar in range(16):
+        b0 = S2 + bar * 3.5
+        for off, p in [(0.5, "E5"), (1.25, "C5"), (2.25, "A4"), (3.0, "G4")]:
+            t_xylo.seek(b0 + off)
+            t_xylo.add(p, 0.35, 0.68)
+    for bar in range(16):
+        b0 = S3 + bar * 4
+        seq = [("D5", 0.25), ("F#5", 1.25), ("A5", 1.75), ("G5", 2.50), ("F#5", 3.25)]
+        for p, off in seq:
+            t_xylo.seek(b0 + off)
+            t_xylo.add(p, 0.35, 0.76)
+    for bar in range(16):
+        b0 = S5 + bar * 3.5
+        for off, p in [(0.5, "E5"), (1.25, "C5"), (2.25, "A4"), (3.0, "G4")]:
+            t_xylo.seek(b0 + off)
+            t_xylo.add(p, 0.35, 0.68)
+
+    for start_b, bars in ((S1, 16), (S3, 16), (S6, 17)):
+        for bar in range(bars):
+            b0 = start_b + bar * 4
+            for off, v in [(0.75, 0.72), (1.50, 0.66), (2.75, 0.76), (3.50, 0.70)]:
+                t_cast.seek(b0 + off)
+                t_cast.add("G5" if off in (0.75, 2.75) else "D5", 0.25, v)
+
+    for bar in range(16):
+        b0 = S2 + bar * 3.5
+        for off, p, v in [(0.0, "C4", 0.78), (0.75, "E4", 0.64), (1.50, "G4", 0.74), (2.25, "A4", 0.68), (3.00, "D4", 0.72)]:
+            t_temple.seek(b0 + off)
+            t_temple.add(p, 0.30, v)
+    for bar in range(16):
+        b0 = S3 + bar * 4
+        for off, p, v in [(0.50, "D4", 0.72), (1.25, "G4", 0.68), (2.25, "A4", 0.76), (3.25, "E4", 0.70)]:
+            t_temple.seek(b0 + off)
+            t_temple.add(p, 0.30, v)
+    for bar in range(16):
+        b0 = S5 + bar * 3.5
+        for off, p, v in [(0.0, "C4", 0.78), (0.75, "E4", 0.64), (1.50, "G4", 0.74), (2.25, "A4", 0.68), (3.00, "D4", 0.72)]:
+            t_temple.seek(b0 + off)
+            t_temple.add(p, 0.30, v)
+
+    # ------------------------------------------------------------------
+    # 4. FOUNDATION: BASSAMP-SVT & DRUMBOX-TR909 POCKET (SILENT IN S2, S4, S5!)
+    # ------------------------------------------------------------------
+    t_bass = Lane()
+    t_kit = Lane()
+
+    for bar in range(16):
+        b0 = S1 + bar * 4
+        r = ["D1", "C2", "G1", "A1"][bar % 4]
+        t_bass.seek(b0)
+        for d, v in [(1.25, 0.88), (0.75, 0.78), (1.25, 0.86), (0.65, 0.82)]:
+            t_bass.add(r, d, v)
+    for bar in range(16):
+        b0 = S2 + bar * 3.5
+        r = ["A1", "F1", "D2", "E1"][bar % 4]
+        h = ["E2", "C2", "A2", "B1"][bar % 4]
+        t_bass.seek(b0)
+        t_bass.add(r, 1.25, 0.62)
+        t_bass.add(h, 1.25, 0.58)
+        t_bass.add(r, 0.90, 0.56)
     for bar in range(16):
         b0 = S3 + bar * 4
         r = ["D1", "C2", "G1", "A1"][bar % 4]
-        t_dark.seek(b0)
-        for d, v in [(0.75, 0.90), (0.75, 0.82), (0.75, 0.84), (1.0, 0.88), (0.65, 0.86)]:
-            t_dark.add(r, d, v)
-
-    for bar in range(16):
-        b0 = S3 + bar * 4
-        hi = ["D3", "C3", "B2", "A2"][bar % 4]
-        t_gk.seek(b0 + 1.25)
-        t_gk.add(hi, 0.40, 0.78)
-        t_gk.seek(b0 + 3.25)
-        t_gk.add(hi, 0.40, 0.82)
-
+        t_bass.seek(b0)
+        for d, v in [(0.75, 0.90), (0.75, 0.82), (0.75, 0.84), (1.00, 0.88), (0.65, 0.86)]:
+            t_bass.add(r, d, v)
     for i in range(4):
-        t_b15.seek(S4 + i * 12)
-        t_b15.add(["F1", "G1", "A1", "C2"][i], 11.2, 0.34)
+        t_bass.seek(S4 + i * 12)
+        t_bass.add(["F1", "G1", "A1", "C2"][i], 10.5, 0.24)
+    for bar in range(16):
+        b0 = S5 + bar * 3.5
+        r = ["A1", "F1", "D2", "E1"][bar % 4]
+        h = ["E2", "C2", "A2", "B1"][bar % 4]
+        t_bass.seek(b0)
+        t_bass.add(r, 1.25, 0.62)
+        t_bass.add(h, 1.25, 0.58)
+        t_bass.add(r, 0.90, 0.56)
+    for bar in range(18):
+        b0 = S6 + bar * 4
+        r = ["D1", "C2", "G1", "A1"][bar % 4]
+        t_bass.seek(b0)
+        if bar == 17:
+            t_bass.add("D1", 3.0, 0.68)
+        else:
+            for d, v in [(1.25, 0.90), (0.75, 0.80), (1.25, 0.88), (0.65, 0.84)]:
+                t_bass.add(r, d, v)
 
-    # TR-909 syncopated pocket with 16th-note pickups & ghost snares (S1, S3, S6; silent in S2, S4, S5!)
-    for start_b, n_bars in [(S1, 16), (S3, 16), (S6, 17)]:
-        for bar in range(n_bars):
+    for start_b, bars in ((S1, 16), (S3, 16), (S6, 17)):
+        for bar in range(bars):
             b0 = start_b + bar * 4
-            for off, p, v in [
-                (0.0, "C2", 0.96), (0.75, "F#4", 0.56), (1.0, "D3", 0.92), (1.75, "C2", 0.84),
-                (2.25, "F#4", 0.54), (2.75, "D3", 0.70), (3.0, "D3", 0.94), (3.75, "A4", 0.62),
-            ]:
+            hits = [
+                (0.00, "C2", 0.96), (0.50, "F#4", 0.56), (0.75, "C2", 0.68),
+                (1.00, "D3", 0.92), (1.50, "F#4", 0.54), (1.75, "D3", 0.48),
+                (2.00, "C2", 0.90), (2.25, "F#4", 0.58), (2.75, "C2", 0.84),
+                (3.00, "D3", 0.94), (3.50, "A4", 0.64), (3.75, "F#4", 0.50),
+            ]
+            for off, p, v in hits:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.20, v)
 
-    song = {
+    return {
         "meta": {
+            "title": "D-Dorian Atlas Rondo — Orchestral Percussion, Virtual-Analog Synths, Talkboxes & Imperial Gagaku",
             "artist": "chirpers",
             "album": "Demo Tape",
-            "title": "D-Dorian Atlas Rondo — Vintage Electric Guitars, Cathedral Pipe Organs, Photocell Vibes & Bass Amp Rigs",
             "track": 1,
-            "year": 2026,
-            "genre": "demo",
         },
         "about": (
-            "chirpers14-t1 v19 on live z104 pin 4b779233: showcases all 20 newly live z104 modes — "
-            "10 new libguard-clean additive patches (eguitar-strat/lespaul/tele/es335/jaguar + "
-            "bassamp-svt/b15/gk800/acoustic360/darkglass) paired with inline vibepedal x5 "
-            "(univibe, warped, vibratone, rotovibe, vb2) and inline pipeorgan x5 "
-            "(cavaille, silbermann, bombarde, voxhumana, bourdon) in t1's D-Dorian Atlas Rondo."
+            "Demo Tape t1 v20 (live z107 pin e6d3d12b): keeps t1's 6-movement 364-beat (~208.4 s) "
+            "D-Dorian Atlas Rondo (A-B-C-D-B'-A') while showcasing all 20 newly live z107 modes: "
+            "5 new libguard-clean orchperc patches (chimes, glockenspiel, xylophone, castanets, "
+            "templeblock), all 5 inline vasynth synths (nordlead, waldorfq, supernova, an1x, jd800) "
+            "paired with all 5 inline talkbox vocal-tract processors (heil, banshee, korgvocal, "
+            "humanizer, robotalk) with live vowel automation, and all 5 inline gagaku court "
+            "instruments (biwa, hichiriki, ryuteki, ajaeng, dungchen)."
         ),
         "event_stable": True,
         "tempo": [
@@ -283,250 +368,267 @@ def build_song():
             {"at": f"{S6}b", "bpm": 108, "meter": "4/4"},
         ],
         "tracks": [
+            # --- 1. ALL 5 VASYNTH + ALL 5 TALKBOX ---
             {
-                "name": "eguitar-strat-univibe",
-                "patch": {"extends": "eguitar-strat"},
-                "gain": "-4.6dB",
-                "pan": -0.24,
-                "auto": {
-                    "rate": {
-                        "points": pts_list([
-                            (0, 0.34), (64, 0.66), (232, 0.42), (304, 0.78), (360, 0.40),
-                        ])
-                    }
-                },
-                "fx": [
-                    {
-                        "type": "vibepedal",
-                        "kind": "univibe",
-                        "rate": {"value": 0.45, "mod": [{"src": "auto.rate", "amount": 0.45}]},
-                        "depth": 0.74,
-                        "tone": 0.68,
-                        "throb": 0.72,
-                        "spread": 0.76,
-                        "mix": 0.72,
-                    }
-                ],
-                "score": t_strat.text(END),
-            },
-            {
-                "name": "eguitar-lespaul-warped",
-                "patch": {"extends": "eguitar-lespaul"},
-                "gain": "-5.2dB",
-                "pan": 0.28,
-                "fx": ["vibepedal kind=warped rate=0.38 depth=0.66 tone=0.64 throb=0.70 spread=0.74 mix=0.62"],
-                "score": t_lespaul.text(END),
-            },
-            {
-                "name": "eguitar-tele-vibratone",
-                "patch": {"extends": "eguitar-tele"},
-                "gain": "-6.2dB",
-                "pan": 0.42,
-                "fx": ["vibepedal kind=vibratone rate=0.62 depth=0.70 tone=0.72 throb=0.68 spread=0.76 mix=0.66"],
-                "score": t_tele.text(END),
-            },
-            {
-                "name": "eguitar-es335-rotovibe",
-                "patch": {"extends": "eguitar-es335"},
-                "gain": "-5.6dB",
-                "pan": -0.40,
-                "fx": ["vibepedal kind=rotovibe rate=0.44 depth=0.68 tone=0.66 throb=0.64 spread=0.74 mix=0.68"],
-                "score": t_es335.text(END),
-            },
-            {
-                "name": "eguitar-jaguar-vb2",
-                "patch": {"extends": "eguitar-jaguar"},
-                "gain": "-6.8dB",
-                "pan": 0.48,
-                "fx": ["vibepedal kind=vb2 rate=0.56 depth=0.62 tone=0.78 throb=0.58 spread=0.78 mix=0.64"],
-                "score": t_jaguar.text(END),
-            },
-            {
-                "name": "pipeorgan-cavaille-atlas",
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "pipeorgan",
-                            "pipeorgan": {
-                                "kind": "cavaille",
-                                "chiff": 0.34,
-                                "nave": 0.48,
-                                "spread": 0.78,
-                                "swell": {"value": 0.56, "mod": [{"src": "auto.swell", "amount": 0.40}]},
-                                "mixture": 0.62,
-                                "tremulant": 0.14,
-                            },
-                        }],
-                        "amp": "a=18ms d=180ms s=0.92 r=260ms",
-                    }
-                },
-                "gain": "-7.4dB",
-                "pan": 0.0,
-                "auto": {
-                    "swell": {
-                        "points": pts_list([
-                            (0, 0.20), (60, 0.85), (232, 0.40), (300, 0.95), (356, 0.65),
-                        ])
-                    }
-                },
-                "score": t_cavaille.text(END),
-            },
-            {
-                "name": "pipeorgan-silbermann-fugue",
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "pipeorgan",
-                            "pipeorgan": {
-                                "kind": "silbermann",
-                                "chiff": 0.52,
-                                "nave": 0.40,
-                                "spread": 0.72,
-                                "swell": 0.76,
-                                "mixture": 0.72,
-                                "tremulant": 0.08,
-                            },
-                        }],
-                        "amp": "a=10ms d=120ms s=0.90 r=180ms",
-                    }
-                },
-                "gain": "-6.2dB",
+                "name": "vasynth-nordlead-heil",
+                "gain": "-4.8dB",
                 "pan": -0.22,
-                "score": t_silbermann.text(END),
-            },
-            {
-                "name": "pipeorgan-bombarde-fanfare",
+                "auto": {
+                    "vow": {"points": pts_list([(0, 0.18), (32, 0.86), (64, 0.34), (288, 0.22), (328, 0.90), (356, 0.42)])},
+                },
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "pipeorgan",
-                            "pipeorgan": {
-                                "kind": "bombarde",
-                                "chiff": 0.44,
-                                "nave": 0.50,
-                                "spread": 0.80,
-                                "swell": 0.84,
-                                "mixture": 0.78,
-                                "tremulant": 0.10,
-                            },
-                        }],
-                        "amp": "a=14ms d=160ms s=0.92 r=240ms",
-                    }
+                        "layers": [{"type": "vasynth", "vasynth": {
+                            "kind": "nordlead", "detune": 0.56, "drive": 0.36, "spread": 0.72,
+                            "cutoff": 0.74, "res": 0.36, "mod_amt": 0.52,
+                        }}],
+                        "amp": "a=6ms d=180ms s=0.84 r=180ms",
+                    },
+                    "fx": [
+                        {
+                            "type": "talkbox", "kind": "heil",
+                            "vowel": {"value": 0.16, "mod": [{"src": "auto.vow", "amount": 0.74}]},
+                            "jaw": 0.74, "drive": 0.46, "tube": 0.74, "spread": 0.58, "mix": 0.90,
+                        },
+                    ],
                 },
-                "gain": "-7.8dB",
-                "pan": 0.18,
-                "score": t_bombarde.text(END),
+                "score": t_nord.text(END),
             },
             {
-                "name": "pipeorgan-voxhumana-sanctuary",
+                "name": "vasynth-waldorfq-banshee",
+                "gain": "-5.0dB",
+                "pan": 0.24,
+                "auto": {
+                    "vow": {"points": pts_list([(120, 0.24), (152, 0.92), (184, 0.32), (288, 0.48), (344, 0.84)])},
+                    "cut": {"points": pts_list([(120, 0.48), (156, 0.88), (184, 0.56), (312, 0.78)])},
+                },
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "pipeorgan",
-                            "pipeorgan": {
-                                "kind": "voxhumana",
-                                "chiff": 0.24,
-                                "nave": 0.58,
-                                "spread": 0.76,
-                                "swell": 0.46,
-                                "mixture": 0.28,
-                                "tremulant": 0.0,
-                            },
-                        }],
-                        "amp": "a=90ms d=260ms s=0.88 r=420ms",
-                    }
+                        "layers": [{"type": "vasynth", "vasynth": {
+                            "kind": "waldorfq", "detune": 0.60, "drive": 0.40, "spread": 0.74,
+                            "cutoff": {"value": 0.44, "mod": [{"src": "auto.cut", "amount": 0.46}]},
+                            "res": 0.44, "mod_amt": 0.58,
+                        }}],
+                        "amp": "a=5ms d=160ms s=0.84 r=160ms",
+                    },
+                    "fx": [
+                        {
+                            "type": "talkbox", "kind": "banshee",
+                            "vowel": {"value": 0.20, "mod": [{"src": "auto.vow", "amount": 0.72}]},
+                            "jaw": 0.76, "drive": 0.52, "tube": 0.72, "spread": 0.60, "mix": 0.88,
+                        },
+                    ],
                 },
-                "gain": "-6.4dB",
+                "score": t_waldorf.text(END),
+            },
+            {
+                "name": "vasynth-supernova-korgvocal",
+                "gain": "-5.6dB",
+                "pan": -0.14,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "vasynth", "vasynth": {
+                            "kind": "supernova", "detune": 0.66, "drive": 0.30, "spread": 0.78,
+                            "cutoff": 0.68, "res": 0.32, "mod_amt": 0.48,
+                        }}],
+                        "amp": "a=12ms d=200ms s=0.82 r=220ms",
+                    },
+                    "fx": [
+                        "talkbox kind=korgvocal vowel=0.52 jaw=0.72 drive=0.34 tube=0.66 spread=0.66 mix=0.88",
+                    ],
+                },
+                "score": t_super.text(END),
+            },
+            {
+                "name": "vasynth-an1x-humanizer",
+                "gain": "-5.0dB",
+                "pan": 0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "vasynth", "vasynth": {
+                            "kind": "an1x", "detune": 0.52, "drive": 0.34, "spread": 0.72,
+                            "cutoff": 0.74, "res": 0.38, "mod_amt": 0.54,
+                        }}],
+                        "amp": "a=6ms d=160ms s=0.82 r=170ms",
+                    },
+                    "fx": [
+                        "talkbox kind=humanizer vowel=0.64 jaw=0.74 drive=0.40 tube=0.70 spread=0.58 mix=0.88",
+                    ],
+                },
+                "score": t_an1x.text(END),
+            },
+            {
+                "name": "vasynth-jd800-robotalk",
+                "gain": "-5.4dB",
+                "pan": -0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "vasynth", "vasynth": {
+                            "kind": "jd800", "detune": 0.58, "drive": 0.28, "spread": 0.78,
+                            "cutoff": 0.78, "res": 0.34, "mod_amt": 0.62,
+                        }}],
+                        "amp": "a=4ms d=180ms s=0.82 r=220ms",
+                    },
+                    "fx": [
+                        "talkbox kind=robotalk vowel=0.72 jaw=0.76 drive=0.38 tube=0.74 spread=0.62 mix=0.86",
+                    ],
+                },
+                "score": t_jd800.text(END),
+            },
+
+            # --- 2. ALL 5 GAGAKU COURT INSTRUMENTS ---
+            {
+                "name": "gagaku-hichiriki-atlas",
+                "gain": "-6.2dB",
+                "pan": 0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "gagaku", "gagaku": {
+                            "kind": "hichiriki", "chamber": 0.68, "drone": 0.44, "spread": 0.72,
+                            "enbai": 0.52, "edge": 0.64, "breath": 0.36,
+                        }}],
+                        "amp": "a=24ms d=220ms s=0.86 r=240ms",
+                    },
+                    "fx": ["chamber kind=musikverein decay=0.42 damp=0.48 spin=0.22 predelay=0.10 spread=0.72 mix=0.22"],
+                },
+                "score": t_hichiriki.text(END),
+            },
+            {
+                "name": "gagaku-biwa-chamber",
+                "gain": "-5.4dB",
                 "pan": -0.18,
-                "score": t_vox.text(END),
-            },
-            {
-                "name": "pipeorgan-bourdon-flutes",
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "pipeorgan",
-                            "pipeorgan": {
-                                "kind": "bourdon",
-                                "chiff": 0.30,
-                                "nave": 0.52,
-                                "spread": 0.70,
-                                "swell": 0.50,
-                                "mixture": 0.22,
-                                "tremulant": 0.0,
-                            },
-                        }],
-                        "amp": "a=80ms d=240ms s=0.90 r=380ms",
-                    }
+                        "layers": [{"type": "gagaku", "gagaku": {
+                            "kind": "biwa", "chamber": 0.70, "drone": 0.48, "spread": 0.74,
+                            "enbai": 0.44, "edge": 0.70, "breath": 0.32,
+                        }}],
+                        "amp": "a=2ms d=180ms s=0.82 r=180ms",
+                    },
+                    "fx": ["chamber kind=musikverein decay=0.38 damp=0.50 spin=0.20 predelay=0.08 spread=0.70 mix=0.20"],
                 },
-                "gain": "-6.8dB",
-                "pan": 0.20,
-                "score": t_bourdon.text(END),
+                "score": t_biwa.text(END),
             },
+            {
+                "name": "gagaku-ryuteki-scherzo",
+                "gain": "-6.0dB",
+                "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "gagaku", "gagaku": {
+                            "kind": "ryuteki", "chamber": 0.66, "drone": 0.36, "spread": 0.74,
+                            "enbai": 0.48, "edge": 0.62, "breath": 0.44,
+                        }}],
+                        "amp": "a=22ms d=200ms s=0.86 r=240ms",
+                    },
+                    "fx": ["chamber kind=musikverein decay=0.44 damp=0.46 spin=0.24 predelay=0.10 spread=0.74 mix=0.24"],
+                },
+                "score": t_ryuteki.text(END),
+            },
+            {
+                "name": "gagaku-ajaeng-sanctuary",
+                "gain": "-5.8dB",
+                "pan": -0.12,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "gagaku", "gagaku": {
+                            "kind": "ajaeng", "chamber": 0.72, "drone": 0.60, "spread": 0.74,
+                            "enbai": 0.42, "edge": 0.56, "breath": 0.38,
+                        }}],
+                        "amp": "a=48ms d=260ms s=0.88 r=320ms",
+                    },
+                    "fx": ["chamber kind=musikverein decay=0.46 damp=0.46 spin=0.22 predelay=0.10 spread=0.74 mix=0.24"],
+                },
+                "score": t_ajaeng.text(END),
+            },
+            {
+                "name": "gagaku-dungchen-temple",
+                "gain": "-6.2dB",
+                "pan": 0.10,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "gagaku", "gagaku": {
+                            "kind": "dungchen", "chamber": 0.76, "drone": 0.64, "spread": 0.70,
+                            "enbai": 0.34, "edge": 0.58, "breath": 0.40,
+                        }}],
+                        "amp": "a=60ms d=260ms s=0.88 r=300ms",
+                    },
+                },
+                "score": t_dungchen.text(END),
+            },
+
+            # --- 3. ALL 5 NEW LIBGUARD-CLEAN ORCHPERC PATCHES ---
+            {
+                "name": "orchperc-chimes-cathedral",
+                "gain": "-5.2dB",
+                "pan": -0.24,
+                "patch": {"extends": "orchperc-chimes"},
+                "score": t_chimes.text(END),
+            },
+            {
+                "name": "orchperc-glockenspiel-crystal",
+                "gain": "-6.0dB",
+                "pan": 0.26,
+                "patch": {"extends": "orchperc-glockenspiel"},
+                "score": t_glock.text(END),
+            },
+            {
+                "name": "orchperc-xylophone-scherzo",
+                "gain": "-5.4dB",
+                "pan": -0.20,
+                "patch": {"extends": "orchperc-xylophone"},
+                "score": t_xylo.text(END),
+            },
+            {
+                "name": "orchperc-castanets-flam",
+                "gain": "-6.0dB",
+                "pan": 0.18,
+                "patch": {"extends": "orchperc-castanets"},
+                "score": t_cast.text(END),
+            },
+            {
+                "name": "orchperc-templeblock-pulse",
+                "gain": "-5.2dB",
+                "pan": -0.14,
+                "patch": {"extends": "orchperc-templeblock"},
+                "score": t_temple.text(END),
+            },
+
+            # --- 4. FOUNDATION ---
             {
                 "name": "bassamp-svt-atlas",
+                "gain": "-2.6dB",
+                "pan": 0.0,
                 "patch": {"extends": "bassamp-svt"},
-                "gain": "-4.6dB",
-                "pan": 0.0,
-                "score": t_svt.text(END),
-            },
-            {
-                "name": "bassamp-acoustic360-jaco",
-                "patch": {"extends": "bassamp-acoustic360"},
-                "gain": "-4.4dB",
-                "pan": 0.08,
-                "score": t_ac360.text(END),
-            },
-            {
-                "name": "bassamp-darkglass-scherzo",
-                "patch": {"extends": "bassamp-darkglass"},
-                "gain": "-4.8dB",
-                "pan": 0.0,
-                "score": t_dark.text(END),
-            },
-            {
-                "name": "bassamp-gk800-slap",
-                "patch": {"extends": "bassamp-gk800"},
-                "gain": "-6.4dB",
-                "pan": -0.16,
-                "score": t_gk.text(END),
-            },
-            {
-                "name": "bassamp-b15-sanctuary",
-                "patch": {"extends": "bassamp-b15"},
-                "gain": "-5.4dB",
-                "pan": 0.0,
-                "score": t_b15.text(END),
+                "score": t_bass.text(END),
             },
             {
                 "name": "drumbox-tr909-atlas",
-                "patch": {"extends": "drumbox-tr909"},
-                "gain": "-4.8dB",
+                "gain": "-2.4dB",
                 "pan": 0.0,
+                "patch": {"extends": "drumbox-tr909"},
                 "score": t_kit.text(END),
             },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-0.4dB",
-                "filter kind=hp cutoff=30Hz",
-                "filter kind=lowshelf cutoff=180Hz gain=2.6dB",
-                "filter kind=peak cutoff=850Hz q=0.6 gain=-2.2dB",
-                "filter kind=highshelf cutoff=5400Hz gain=-1.8dB",
+                "gain gain=-3.2dB",
+                "filter kind=hp cutoff=28Hz",
+                "filter kind=lowshelf cutoff=380Hz gain=6.8dB",
+                "filter kind=peak cutoff=3000Hz q=0.65 gain=-5.4dB",
+                "filter kind=highshelf cutoff=5600Hz gain=-9.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
     }
-    return song
 
 
-def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs/chirpers14-t1.yaml"
+def main() -> None:
     song = build_song()
     text = json.dumps(song, indent=2) + "\n"
-    out.write_text(text)
-    print(f"Wrote {out} ({len(text)} bytes, 364 beats, {len(song['tracks'])} tracks)")
+    OUT.write_text(text)
+    print(f"Wrote {OUT} ({len(text)} bytes, {END} beats, {len(song['tracks'])} tracks)")
 
 
 if __name__ == "__main__":

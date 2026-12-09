@@ -1,0 +1,23 @@
+{
+  "about": "Concert 18-tube brass orchestral tubular chimes (type: orchperc, kind: chimes, z107).",
+  "synth": {
+    "layers": [
+      {
+        "type": "orchperc",
+        "orchperc": {
+          "kind": "chimes",
+          "mallet": 0.68,
+          "damp": 0.08,
+          "bright": 0.78,
+          "resonator": 0.76,
+          "hall": 0.44,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "a=2ms d=260ms s=0.92 r=360ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.22 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}
