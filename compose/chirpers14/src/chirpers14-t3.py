@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t3 v18 — F# Lydian Canopy (live z113 pin 6ae9031b: bowedlyre, lofibox, chorusbox, boostbox, templereed).
+"""Generate chirpers14-t3 v19 — F# Lydian Canopy (live z114 pin fe006e7a: folkharp, shimmerbox, silkroad, frameperc).
 
 Keeps chirpers14-t3's 440-beat (224.0 s) F# Lydian Canopy 2:4:3 metric-modulation form
 (80 bpm 5/4 -> 160 bpm 4/4 DnB with 12-bar halftime bridge -> 120 bpm 7/8 A Lydian ->
 hushed 5/4 valley -> 160 bpm 4/4 faithful return -> unified 25-beat 5/4 coda) while showcasing
-ALL 25 newly live z113 modes:
-  - `bowedlyre-*` x5 (`talharpa`, `jouhikko`, `crwth`, `rebec`, `cretanlyra`)
-  - All 5 inline `lofibox` tape/vinyl processors (`shallowwater`, `genloss`, `warpedvinyl`, `deco`,
-    `sp303`) with live `wobble`/`age` automation
-  - All 5 inline `chorusbox` BBD stereo choruses (`ce2`, `dc2`, `smallclone`, `polychorus`, `sch1`)
-  - All 5 inline `boostbox` clean boosts & EQ pedals (`lpb1`, `microamp`, `fa1`, `ge7`, `superhardon`)
-  - All 5 inline `templereed` sacred double-reed, triple-pipe & bamboo winds (`nadaswaram`,
-    `launeddas`, `pungi`, `taepyeongso`, `suling`) with live `bite` automation
+ALL 20 newly live z114 modes:
+  - `folkharp-*` x5 (`clarsach`, `paraguayan`, `konghou`, `saung`, `baroqueharp`)
+  - All 5 inline `shimmerbox` cathedral shimmer pedals (`bigsky` live `shimmer`, `mercury7` live
+    `decay`, `polara`, `slo`, `afterneath`)
+  - All 5 inline `silkroad` strings (`santur` live `attack`, `kamancheh` live `ornament`, `rebab`,
+    `tanbur`, `cumbus`)
+  - All 5 inline `frameperc` drums (`ghatam`, `tombak`, `riq` live `jingle`, `kanjira` live `bend`,
+    `pakhawaj`)
 """
 
 from __future__ import annotations
@@ -69,13 +69,12 @@ def build_song() -> dict:
     alyd_ch = ["A3,C#4,E4,G#4", "B3,D#4,F#4,A4", "F#3,A3,C#4,E4", "E3,G#3,B3,D#4"]
 
     # ------------------------------------------------------------------
-    # 1. LOFIBOX x4 + CHORUSBOX x4 + BOOSTBOX x4 ON GUITARS
-    #    (5th lofibox sp303 on yunost; 5th chorusbox sch1 on cretanlyra; 5th boostbox lpb1 on bass)
+    # 1. SHIMMERBOX x4 ON GUITARS (5th afterneath rides on folkharp-saung!)
     # ------------------------------------------------------------------
-    t_g1 = Lane()  # S1 5/4 canopy chords, S4 hushed valley & S6 coda (Gen Loss + DC-2 + FA-1)
-    t_g2 = Lane()  # S2 halftime bridge, S3 7/8 & S4 valley (Warped Vinyl + Small Clone + Micro Amp)
-    t_g3 = Lane()  # S2 DnB lead hook & S5 return (Shallow Water live wobble + CE-2 + Super Hard On)
-    t_g4 = Lane()  # S2 DnB wall + S3 7/8 + S5 return (Deco live age + Polychorus + GE-7)
+    t_g1 = Lane()  # S1 5/4 canopy chords, S4 hushed valley & S6 coda (Mercury7 live decay)
+    t_g2 = Lane()  # S2 halftime bridge, S3 7/8 & S4 valley (Polara Halo)
+    t_g3 = Lane()  # S2 DnB lead hook & S5 return (BigSky live shimmer)
+    t_g4 = Lane()  # S2 DnB wall + S3 7/8 + S5 return (Slo Dark/Dream)
 
     for bar in range(0, 12, 2):
         b0 = B_S1 + bar * 5
@@ -148,13 +147,13 @@ def build_song() -> dict:
         t_g4.add(ch, 1.25, 0.70)
 
     # ------------------------------------------------------------------
-    # 2. ALL 5 BOWEDLYRE PATCHES (talharpa, jouhikko, crwth, rebec, cretanlyra + SCH-1)
+    # 2. ALL 5 FOLKHARP PATCHES (clarsach, paraguayan, konghou, saung+afterneath, baroqueharp)
     # ------------------------------------------------------------------
-    t_rebec = Lane()     # S1 5/4 canopy theme & S6 coda
-    t_jouhikko = Lane()  # S3 7/8 A-Lydian galloping folk-fiddle dance
-    t_crwth = Lane()     # S1, S4 valley & S6 cavernous flat-bridge bass foundation
-    t_cretan = Lane()    # S2 halftime bridge, S3 7/8 & S4 valley Aegean swell (+ SCH-1)
-    t_talharpa = Lane()  # S1 5/4 drone, S4 valley & S6 coda Nordic horsehair bloom
+    t_baroque = Lane()   # S1 5/4 canopy theme & S6 coda
+    t_paraguay = Lane()  # S3 7/8 A-Lydian galloping folk-harp dance
+    t_konghou = Lane()   # S1, S4 valley & S6 deep arched-bridge bass foundation
+    t_saung = Lane()     # S2 halftime bridge, S3 7/8 & S4 valley (+ 5th shimmerbox Afterneath)
+    t_clarsach = Lane()  # S1 5/4 drone, S4 valley & S6 coda Celtic brass-wire bloom
 
     canopy_phrase = [
         ("F#4", 2.0, 0.72), ("A#4", 1.5, 0.74), ("C#5", 1.5, 0.78),
@@ -163,12 +162,12 @@ def build_song() -> dict:
         ("D#4", 2.0, 0.70), ("F#4", 3.0, 0.74),
     ]
     for rep in range(3):
-        t_rebec.seek(B_S1 + rep * 20)
+        t_baroque.seek(B_S1 + rep * 20)
         for p, d, v in canopy_phrase:
-            t_rebec.add(p, d, v)
-    t_rebec.seek(B_S6)
+            t_baroque.add(p, d, v)
+    t_baroque.seek(B_S6)
     for p, d, v in [("F#4", 5.0, 0.54), ("A#4", 4.0, 0.50), ("C#5", 5.0, 0.48), ("A#4", 4.0, 0.44), ("F#4", 7.0, 0.40)]:
-        t_rebec.add(p, d, v)
+        t_baroque.add(p, d, v)
 
     gallop_78 = [
         ("A3", 0.75, 0.76), ("B3", 0.75, 0.72), ("C#4", 1.0, 0.80), ("D#4", 1.0, 0.82),
@@ -177,110 +176,49 @@ def build_song() -> dict:
         ("E4", 0.75, 0.78), ("C#4", 0.75, 0.74), ("A3", 2.0, 0.76),
     ]
     for rep in range(8):
-        t_jouhikko.seek(B_S3 + rep * 14)
+        t_paraguay.seek(B_S3 + rep * 14)
         for p, d, v in gallop_78:
-            t_jouhikko.add(p, d, v)
+            t_paraguay.add(p, d, v)
 
     for bar in range(0, 12, 2):
-        t_crwth.seek(B_S1 + bar * 5)
-        t_crwth.add(["F#2", "G#2", "D#2", "C#2"][(bar // 2) % 4], 9.2, 0.66)
+        t_konghou.seek(B_S1 + bar * 5)
+        t_konghou.add(["F#2,C#3", "G#2,D#3", "D#2,A#2", "C#2,G#2"][(bar // 2) % 4], 9.2, 0.66)
     for bar in range(6):
-        t_crwth.seek(B_S4 + bar * 5)
-        t_crwth.add(["F#2", "G#2", "D#2", "C#2"][bar % 4], 4.4, 0.22)
-    t_crwth.seek(B_S6)
-    t_crwth.add("F#2", 25.0, 0.42)
+        t_konghou.seek(B_S4 + bar * 5)
+        t_konghou.add(["F#2,C#3", "G#2,D#3", "D#2,A#2", "C#2,G#2"][bar % 4], 4.4, 0.22)
+    t_konghou.seek(B_S6)
+    t_konghou.add("F#2,C#3", 25.0, 0.42)
 
     for bar in range(18, 30, 2):
-        t_cretan.seek(B_S2 + bar * 4)
+        t_saung.seek(B_S2 + bar * 4)
         for p, d, v in [("F#4", 2.0, 0.64), ("A#4", 2.0, 0.66), ("C#5", 2.0, 0.68), ("G#4", 2.0, 0.62)]:
-            t_cretan.add(p, d, v)
+            t_saung.add(p, d, v)
     for bar in range(1, 32, 4):
         b0 = B_S3 + bar * 3.5
-        t_cretan.seek(b0)
+        t_saung.seek(b0)
         for p, d, v in [("E4", 1.0, 0.64), ("F#4", 0.75, 0.66), ("A4", 1.75, 0.70), ("G#4", 1.5, 0.64), ("E4", 2.0, 0.62)]:
-            t_cretan.add(p, d, v)
+            t_saung.add(p, d, v)
     for bar in range(0, 6, 2):
-        t_cretan.seek(B_S4 + bar * 5 + 1.5)
-        t_cretan.add(["C#5", "A#4", "F#4"][bar // 2], 7.5, 0.22)
+        t_saung.seek(B_S4 + bar * 5 + 1.5)
+        t_saung.add(["C#5", "A#4", "F#4"][bar // 2], 7.5, 0.24)
 
     for bar in range(0, 12, 2):
-        t_talharpa.seek(B_S1 + bar * 5)
-        t_talharpa.add(["F#3,C#4", "G#3,D#4", "D#3,A#3", "C#3,G#3"][(bar // 2) % 4], 8.8, 0.52)
+        t_clarsach.seek(B_S1 + bar * 5)
+        t_clarsach.add(["F#3,C#4,F#4", "G#3,D#4,B#4", "D#3,A#3,F#4", "C#3,G#3,E#4"][(bar // 2) % 4], 8.8, 0.54)
     for bar in range(0, 6, 3):
-        t_talharpa.seek(B_S4 + bar * 5)
-        t_talharpa.add(["F#3,C#4", "D#3,A#3"][bar // 3], 14.0, 0.22)
-    t_talharpa.seek(B_S6)
-    t_talharpa.add("F#3,C#4", 25.0, 0.38)
+        t_clarsach.seek(B_S4 + bar * 5)
+        t_clarsach.add(["F#3,C#4", "D#3,A#3"][bar // 3], 14.0, 0.22)
+    t_clarsach.seek(B_S6)
+    t_clarsach.add("F#3,C#4,F#4", 25.0, 0.38)
 
     # ------------------------------------------------------------------
-    # 3. ALL 5 INLINE TEMPLEREED WINDS (nadaswaram, launeddas, pungi, taepyeongso, suling)
+    # 3. ALL 5 INLINE SILKROAD STRINGS (santur, kamancheh, rebab, tanbur, cumbus)
     # ------------------------------------------------------------------
-    t_nadas = Lane()   # S2 DnB & S5 Carnatic double-reed drive (live bite)
-    t_laune = Lane()   # S2 halftime bridge & S5 triple-pipe drone pulse
-    t_pungi = Lane()   # S2 DnB, S3 7/8 & S5 gourd-reed accents
-    t_taepy = Lane()   # S1 5/4 & S3 7/8 conical temple reed choral bloom
-    t_suling = Lane()  # S4 hushed valley & S6 coda airy bamboo halo
-
-    for bar in range(0, 40, 2):
-        if 18 <= bar < 30:
-            continue
-        t_nadas.seek(B_S2 + bar * 4)
-        t_nadas.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.56)
-    for bar in range(0, 12, 2):
-        t_nadas.seek(B_S5 + bar * 4)
-        t_nadas.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.58)
-
-    for bar in range(18, 30):
-        b0 = B_S2 + bar * 4
-        r = ["F#3", "G#3", "D#3", "C#3"][(bar // 2) % 4]
-        t_laune.seek(b0)
-        t_laune.add(r, 1.8, 0.72)
-        t_laune.seek(b0 + 2.0)
-        t_laune.add("C#4", 1.4, 0.66)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4
-        t_laune.seek(b0 + 2.0)
-        t_laune.add("C#4", 0.5, 0.64)
-
-    for bar in range(40):
-        if 18 <= bar < 30:
-            continue
-        b0 = B_S2 + bar * 4
-        for off, p, v in [(0.5, "C#4", 0.64), (1.75, "F#4", 0.70), (2.75, "D#4", 0.60), (3.5, "G#4", 0.72)]:
-            t_pungi.seek(b0 + off)
-            t_pungi.add(p, 0.24, v)
-    for bar in range(32):
-        b0 = B_S3 + bar * 3.5
-        for off, p, v in [(0.75, "E4", 0.64), (1.75, "A4", 0.68), (2.75, "C#4", 0.60)]:
-            t_pungi.seek(b0 + off)
-            t_pungi.add(p, 0.24, v)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4
-        for off, p, v in [(0.5, "C#4", 0.66), (1.75, "F#4", 0.72), (2.75, "D#4", 0.62), (3.5, "G#4", 0.74)]:
-            t_pungi.seek(b0 + off)
-            t_pungi.add(p, 0.24, v)
-
-    for bar in range(0, 12, 4):
-        t_taepy.seek(B_S1 + bar * 5 + 1.0)
-        t_taepy.add(["A#4,C#5", "B#4,D#5", "F#4,A#4"][bar // 4], 16.0, 0.44)
-    for bar in range(0, 32, 4):
-        t_taepy.seek(B_S3 + bar * 3.5)
-        t_taepy.add(["C#5,E5", "D#5,F#5", "A4,C#5", "G#4,B4"][(bar // 4) % 4], 12.5, 0.46)
-
-    for bar in range(0, 6, 3):
-        t_suling.seek(B_S4 + bar * 5 + 1.0)
-        t_suling.add(["A#4", "G#4"][bar // 3], 13.0, 0.24)
-    t_suling.seek(B_S6)
-    t_suling.add("F#4", 25.0, 0.38)
-
-    # ------------------------------------------------------------------
-    # 4. SUPPORTING PLUCK & SYNTH TEXTURE (ARCHIPELAGO x4 + YUNOST WITH 5TH LOFIBOX SP303)
-    # ------------------------------------------------------------------
-    t_sasando = Lane()
-    t_kacapi = Lane()
-    t_hasapi = Lane()
-    t_trung = Lane()
-    t_yunost = Lane()
+    t_santur = Lane()     # S1 5/4 & S3 7/8 hammered dulcimer sparkle (live attack)
+    t_kamancheh = Lane()  # S2 DnB & S5 spike fiddle soaring line (live ornament)
+    t_rebab = Lane()      # S4 hushed valley & S6 coda bowed sigh
+    t_tanbur = Lane()     # S1 5/4 & S3 7/8 sacred drone lute chords
+    t_cumbus = Lane()     # S2 DnB, S3 7/8 & S5 aluminum-resonator crisp riff
 
     for bar in range(12):
         b0 = B_S1 + bar * 5
@@ -291,8 +229,8 @@ def build_song() -> dict:
             ["C#4", "E#4", "G#4", "B#4", "G#4"],
         ][bar % 4]
         for i, p in enumerate(arp):
-            t_sasando.seek(b0 + i)
-            t_sasando.add(p, 0.85, 0.66 if i == 0 else 0.56)
+            t_santur.seek(b0 + i)
+            t_santur.add(p, 0.85, 0.66 if i == 0 else 0.56)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         arp = [
@@ -302,26 +240,30 @@ def build_song() -> dict:
             ["E4", "G#4", "B4", "D#5"],
         ][(bar // 2) % 4]
         for i, off in enumerate([0.0, 0.75, 1.75, 2.50]):
-            t_sasando.seek(b0 + off)
-            t_sasando.add(arp[i], 0.65, 0.68 if i == 0 else 0.58)
+            t_santur.seek(b0 + off)
+            t_santur.add(arp[i], 0.65, 0.68 if i == 0 else 0.58)
 
-    for bar in range(12):
-        b0 = B_S1 + bar * 5
-        seq = [["C#4", "F#4", "A#4"], ["D#4", "G#4", "B#4"], ["A#3", "D#4", "F#4"], ["G#3", "C#4", "E#4"]][bar % 4]
-        for i, off in enumerate([0.5, 2.0, 3.75]):
-            t_kacapi.seek(b0 + off)
-            t_kacapi.add(seq[i], 0.55, 0.62)
-    for bar in range(32):
-        b0 = B_S3 + bar * 3.5
-        seq = ["A3", "C#4", "E4", "F#4"]
-        t_kacapi.seek(b0 + 0.5)
-        t_kacapi.add(seq[bar % 4], 0.45, 0.62)
-        t_kacapi.seek(b0 + 2.25)
-        t_kacapi.add(seq[(bar + 2) % 4], 0.45, 0.58)
-    for bar in range(5):
-        b0 = B_S6 + bar * 5
-        t_kacapi.seek(b0)
-        t_kacapi.add(["F#4", "A#4", "C#5", "A#4", "F#4"][bar], 4.8, 0.44)
+    for bar in range(0, 40, 2):
+        if 18 <= bar < 30:
+            continue
+        t_kamancheh.seek(B_S2 + bar * 4)
+        t_kamancheh.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.58)
+    for bar in range(0, 12, 2):
+        t_kamancheh.seek(B_S5 + bar * 4)
+        t_kamancheh.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.60)
+
+    for bar in range(0, 6, 3):
+        t_rebab.seek(B_S4 + bar * 5 + 1.0)
+        t_rebab.add(["A#4", "G#4"][bar // 3], 13.0, 0.24)
+    t_rebab.seek(B_S6)
+    t_rebab.add("F#4", 25.0, 0.38)
+
+    for bar in range(0, 12, 4):
+        t_tanbur.seek(B_S1 + bar * 5 + 1.0)
+        t_tanbur.add(["A#4,C#5", "B#4,D#5", "F#4,A#4"][bar // 4], 16.0, 0.44)
+    for bar in range(0, 32, 4):
+        t_tanbur.seek(B_S3 + bar * 3.5)
+        t_tanbur.add(["C#5,E5", "D#5,F#5", "A4,C#5", "G#4,B4"][(bar // 4) % 4], 12.5, 0.48)
 
     for bar in range(40):
         if 18 <= bar < 30:
@@ -329,38 +271,108 @@ def build_song() -> dict:
         b0 = B_S2 + bar * 4
         notes = ["F#4", "A#4", "C#5", "D#5"]
         for i, off in enumerate([0.25, 1.25, 2.0, 3.25]):
-            t_hasapi.seek(b0 + off)
-            t_hasapi.add(notes[(bar + i) % 4], 0.35, 0.68)
+            t_cumbus.seek(b0 + off)
+            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.68)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         notes = ["A4", "C#5", "D#5", "E5"]
         for i, off in enumerate([0.5, 1.25, 2.25]):
-            t_hasapi.seek(b0 + off)
-            t_hasapi.add(notes[(bar + i) % 4], 0.35, 0.66)
+            t_cumbus.seek(b0 + off)
+            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.66)
     for bar in range(12):
         b0 = B_S5 + bar * 4
         notes = ["F#4", "A#4", "C#5", "D#5"]
         for i, off in enumerate([0.25, 1.25, 2.0, 3.25]):
-            t_hasapi.seek(b0 + off)
-            t_hasapi.add(notes[(bar + i) % 4], 0.35, 0.70)
-
-    for bar in range(1, 32, 2):
-        b0 = B_S3 + bar * 3.5
-        t_trung.seek(b0 + 0.75)
-        t_trung.add(["E5", "F#5", "A5", "G#5"][(bar // 2) % 4], 0.65, 0.60)
-    for rep in range(3):
-        t_trung.seek(B_S5 + rep * 16 + 8.0)
-        for p, d, v in [("C#5", 1.0, 0.62), ("D#5", 1.0, 0.64), ("F#5", 2.0, 0.66), ("C#5", 2.0, 0.58)]:
-            t_trung.add(p, d, v)
-
-    for bar in range(0, 6, 3):
-        t_yunost.seek(B_S4 + bar * 5 + 1.0)
-        t_yunost.add(["A#4,E#5", "G#4,C#5"][bar // 3], 13.0, 0.22)
-    t_yunost.seek(B_S6)
-    t_yunost.add("F#4,A#4,C#5", 25.0, 0.36)
+            t_cumbus.seek(b0 + off)
+            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.70)
 
     # ------------------------------------------------------------------
-    # 5. FOUNDATION: CANOPY BASS (+ 5TH BOOSTBOX LPB-1) + TR-909 KIT (SILENT IN S1, S4, S6)
+    # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
+    #    (Silent in S4 hushed valley & S6 coda to preserve dynamic contrast!)
+    # ------------------------------------------------------------------
+    t_ghatam = Lane()    # S2 DnB, S3 7/8 & S5 terracotta clay pot syncopation
+    t_tombak = Lane()    # S2 halftime bridge & S3 7/8 Persian goblet zarb pulse
+    t_riq = Lane()       # S2 DnB, S3 7/8 & S5 brass zill shimmer (live jingle)
+    t_kanjira = Lane()   # S2 DnB & S5 elastic gumki pitch-dip (live bend)
+    t_pakhawaj = Lane()  # S2 halftime, S3 7/8 & S5 Dhrupad barrel drum anchor
+
+    for bar in range(40):
+        if 18 <= bar < 30:
+            continue
+        b0 = B_S2 + bar * 4
+        for off, p, v in [(0.5, "C#4", 0.64), (1.75, "F#4", 0.70), (2.75, "D#4", 0.60), (3.5, "G#4", 0.72)]:
+            t_ghatam.seek(b0 + off)
+            t_ghatam.add(p, 0.24, v)
+    for bar in range(32):
+        b0 = B_S3 + bar * 3.5
+        for off, p, v in [(0.75, "E4", 0.64), (1.75, "A4", 0.68), (2.75, "C#4", 0.60)]:
+            t_ghatam.seek(b0 + off)
+            t_ghatam.add(p, 0.24, v)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        for off, p, v in [(0.5, "C#4", 0.66), (1.75, "F#4", 0.72), (2.75, "D#4", 0.62), (3.5, "G#4", 0.74)]:
+            t_ghatam.seek(b0 + off)
+            t_ghatam.add(p, 0.24, v)
+
+    for bar in range(18, 30):
+        b0 = B_S2 + bar * 4
+        t_tombak.seek(b0)
+        t_tombak.add("F#2", 0.60, 0.74)
+        t_tombak.seek(b0 + 2.0)
+        t_tombak.add("C#3", 0.50, 0.68)
+    for bar in range(32):
+        b0 = B_S3 + bar * 3.5
+        t_tombak.seek(b0)
+        t_tombak.add("A2", 0.45, 0.70)
+        t_tombak.seek(b0 + 1.5)
+        t_tombak.add("E3", 0.40, 0.66)
+
+    for bar in range(40):
+        if 18 <= bar < 30:
+            continue
+        b0 = B_S2 + bar * 4
+        for off, p, v in [(0.25, "F#4", 0.60), (1.5, "C#5", 0.66), (2.75, "A#4", 0.62)]:
+            t_riq.seek(b0 + off)
+            t_riq.add(p, 0.20, v)
+    for bar in range(32):
+        b0 = B_S3 + bar * 3.5
+        for off, p, v in [(0.5, "A4", 0.62), (2.25, "E5", 0.66)]:
+            t_riq.seek(b0 + off)
+            t_riq.add(p, 0.22, v)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        for off, p, v in [(0.25, "F#4", 0.64), (1.5, "C#5", 0.68), (2.75, "A#4", 0.66)]:
+            t_riq.seek(b0 + off)
+            t_riq.add(p, 0.20, v)
+
+    for bar in range(0, 40, 2):
+        if 18 <= bar < 30:
+            continue
+        b0 = B_S2 + bar * 4
+        t_kanjira.seek(b0 + 1.0)
+        t_kanjira.add("F#2", 0.45, 0.72)
+        t_kanjira.seek(b0 + 3.0)
+        t_kanjira.add("C#3", 0.40, 0.68)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        t_kanjira.seek(b0 + 1.0)
+        t_kanjira.add("F#2", 0.45, 0.74)
+
+    for bar in range(18, 30):
+        b0 = B_S2 + bar * 4
+        t_pakhawaj.seek(b0)
+        t_pakhawaj.add("F#1", 0.90, 0.80)
+    for bar in range(32):
+        b0 = B_S3 + bar * 3.5
+        t_pakhawaj.seek(b0)
+        t_pakhawaj.add("A1", 0.80, 0.76)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        t_pakhawaj.seek(b0)
+        t_pakhawaj.add("F#1", 0.85, 0.80)
+
+    # ------------------------------------------------------------------
+    # 5. FOUNDATION: CANOPY BASS + TR-909 KIT (SILENT IN S1, S4, S6)
     # ------------------------------------------------------------------
     t_bass = Lane()
     t_kit = Lane()
@@ -422,18 +434,18 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Bowed Lyres, Temple Reeds, Lo-Fi Tape & BBD Choruses",
+            "title": "F# Lydian Canopy — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v18 (live z113 pin 6ae9031b): keeps t3's 440-beat (224.0 s) F# Lydian "
+            "Demo Tape t3 v19 (live z114 pin fe006e7a): keeps t3's 440-beat (224.0 s) F# Lydian "
             "Canopy 2:4:3 metric-modulation form (80 bpm 5/4 -> 160 bpm 4/4 DnB + halftime bridge -> "
             "120 bpm 7/8 A Lydian -> hushed 5/4 valley -> 160 bpm 4/4 return -> unified 25-beat 5/4 "
-            "coda) while showcasing all 25 newly live z113 modes (bowedlyre-* x5, lofibox x5 with "
-            "live wobble/age automation, chorusbox x5, boostbox x5, and templereed x5 with live "
-            "bite automation)."
+            "coda) while showcasing all 20 newly live z114 modes (folkharp-* x5, shimmerbox x5 with "
+            "live shimmer/decay automation, silkroad x5 with live attack/ornament, and frameperc x5 "
+            "with live jingle/bend)."
         ),
         "event_stable": True,
         "tempo": [
@@ -445,169 +457,209 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80,  "meter": "5/4"},
         ],
         "tracks": [
-            # --- 1. LOFIBOX x4 + CHORUSBOX x4 + BOOSTBOX x4 ---
+            # --- 1. SHIMMERBOX x4 ON GUITARS (+ 5TH AFTERNEATH ON SAUNG) ---
             {
-                "name": "canopy-genloss-dc2-fa1",
+                "name": "canopy-mercury7-cathedra",
                 "gain": "-5.4dB",
                 "pan": -0.22,
+                "auto": {"dec": {"points": pts_list([(0, 0.46), (332, 0.88), (410, 0.82)])}},
                 "patch": {
                     "extends": "eguitar-lespaul",
                     "fx": [
-                        "boostbox kind=fa1 boost=0.48 mid=0.52 treble=0.66 lowcut=0.30 spread=0.66 mix=0.84",
-                        "chorusbox kind=dc2 rate=0.38 depth=0.70 tone=0.66 color=0.44 spread=0.84 mix=0.78",
-                        "lofibox kind=genloss wobble=0.54 age=0.50 tone=0.64 noise=0.14 spread=0.74 mix=0.80",
+                        {
+                            "type": "shimmerbox", "kind": "mercury7",
+                            "shimmer": 0.68,
+                            "decay": {"value": 0.42, "mod": [{"src": "auto.dec", "amount": 0.46}]},
+                            "tone": 0.70, "mod_rate": 0.50, "spread": 0.82, "mix": 0.58,
+                        },
                     ],
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "bridge-warpedvinyl-smallclone-microamp",
+                "name": "bridge-polara-halo",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "patch": {
                     "extends": "eguitar-tele",
-                    "fx": [
-                        "boostbox kind=microamp boost=0.50 mid=0.54 treble=0.64 lowcut=0.24 spread=0.64 mix=0.84",
-                        "chorusbox kind=smallclone rate=0.46 depth=0.72 tone=0.62 color=0.48 spread=0.80 mix=0.76",
-                        "lofibox kind=warpedvinyl wobble=0.58 age=0.46 tone=0.68 noise=0.12 spread=0.72 mix=0.80",
-                    ],
+                    "fx": ["shimmerbox kind=polara shimmer=0.66 decay=0.64 tone=0.72 mod_rate=0.46 spread=0.78 mix=0.52"],
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "dnb-shallowwater-ce2-sho",
+                "name": "dnb-bigsky-shimmer",
                 "gain": "-5.0dB",
                 "pan": -0.14,
-                "auto": {"wob": {"points": pts_list([(60, 0.30), (132, 0.80), (220, 0.38), (362, 0.84)])}},
+                "auto": {"shm": {"points": pts_list([(60, 0.24), (132, 0.84), (220, 0.36), (362, 0.88)])}},
                 "patch": {
                     "extends": "eguitar-strat",
                     "fx": [
-                        "boostbox kind=superhardon boost=0.52 mid=0.56 treble=0.68 lowcut=0.26 spread=0.64 mix=0.86",
-                        "chorusbox kind=ce2 rate=0.42 depth=0.64 tone=0.64 color=0.46 spread=0.80 mix=0.76",
                         {
-                            "type": "lofibox", "kind": "shallowwater",
-                            "wobble": {"value": 0.32, "mod": [{"src": "auto.wob", "amount": 0.50}]},
-                            "age": 0.48, "tone": 0.70, "noise": 0.14, "spread": 0.72, "mix": 0.82,
+                            "type": "shimmerbox", "kind": "bigsky",
+                            "shimmer": {"value": 0.28, "mod": [{"src": "auto.shm", "amount": 0.56}]},
+                            "decay": 0.68, "tone": 0.74, "mod_rate": 0.48, "spread": 0.80, "mix": 0.56,
                         },
                     ],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "dnb-deco-polychorus-ge7",
+                "name": "dnb-slo-darkdream",
                 "gain": "-5.4dB",
                 "pan": 0.20,
-                "auto": {"age": {"points": pts_list([(60, 0.34), (180, 0.82), (362, 0.52)])}},
                 "patch": {
                     "extends": "eguitar-es335",
-                    "fx": [
-                        "boostbox kind=ge7 boost=0.54 mid=0.62 treble=0.60 lowcut=0.28 spread=0.62 mix=0.86",
-                        "chorusbox kind=polychorus rate=0.50 depth=0.68 tone=0.64 color=0.52 spread=0.82 mix=0.74",
-                        {
-                            "type": "lofibox", "kind": "deco",
-                            "wobble": 0.48,
-                            "age": {"value": 0.36, "mod": [{"src": "auto.age", "amount": 0.46}]},
-                            "tone": 0.72, "noise": 0.12, "spread": 0.74, "mix": 0.84,
-                        },
-                    ],
+                    "fx": ["shimmerbox kind=slo shimmer=0.62 decay=0.68 tone=0.58 mod_rate=0.54 spread=0.80 mix=0.50"],
                 },
                 "score": t_g4.finish(),
             },
 
-            # --- 2. BOWEDLYRE x5 (+ 5TH CHORUSBOX SCH-1) ---
-            {"name": "canopy-bowedlyre-rebec", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "bowedlyre-rebec"}, "score": t_rebec.finish()},
-            {"name": "gallop-bowedlyre-jouhikko", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "bowedlyre-jouhikko"}, "score": t_jouhikko.finish()},
-            {"name": "canopy-bowedlyre-crwth", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "bowedlyre-crwth"}, "score": t_crwth.finish()},
+            # --- 2. FOLKHARP x5 (+ 5TH SHIMMERBOX AFTERNEATH ON SAUNG) ---
+            {"name": "canopy-folkharp-baroqueharp", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "folkharp-baroqueharp"}, "score": t_baroque.finish()},
+            {"name": "gallop-folkharp-paraguayan", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "folkharp-paraguayan"}, "score": t_paraguay.finish()},
+            {"name": "canopy-folkharp-konghou", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "folkharp-konghou"}, "score": t_konghou.finish()},
             {
-                "name": "bridge-bowedlyre-cretanlyra-sch1",
-                "gain": "-5.6dB",
+                "name": "bridge-folkharp-saung-afterneath",
+                "gain": "-5.4dB",
                 "pan": -0.12,
                 "patch": {
-                    "extends": "bowedlyre-cretanlyra",
-                    "fx": ["chorusbox kind=sch1 rate=0.40 depth=0.66 tone=0.68 color=0.46 spread=0.82 mix=0.76"],
+                    "extends": "folkharp-saung",
+                    "fx": ["shimmerbox kind=afterneath shimmer=0.72 decay=0.76 tone=0.74 mod_rate=0.50 spread=0.84 mix=0.64"],
                 },
-                "score": t_cretan.finish(),
+                "score": t_saung.finish(),
             },
-            {"name": "canopy-bowedlyre-talharpa", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "bowedlyre-talharpa"}, "score": t_talharpa.finish()},
+            {"name": "canopy-folkharp-clarsach", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "folkharp-clarsach"}, "score": t_clarsach.finish()},
 
-            # --- 3. TEMPLEREED x5 (INLINE WITH LIVE BITE AUTOMATION) ---
+            # --- 3. SILKROAD x5 (LIVE ATTACK & ORNAMENT AUTOMATION) ---
             {
-                "name": "dnb-templereed-nadaswaram",
-                "gain": "-6.0dB",
-                "pan": -0.16,
-                "auto": {"bt": {"points": pts_list([(60, 0.34), (180, 0.86), (362, 0.54)])}},
+                "name": "canopy-silkroad-santur",
+                "gain": "-5.6dB",
+                "pan": 0.24,
+                "auto": {"att": {"points": pts_list([(0, 0.44), (220, 0.90), (332, 0.60)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "templereed",
-                            "templereed": {
-                                "kind": "nadaswaram", "bore": 0.72, "hall": 0.46, "spread": 0.70,
-                                "breath": 0.44,
-                                "bite": {"value": 0.38, "mod": [{"src": "auto.bt", "amount": 0.48}]},
-                                "drone": 0.48,
+                            "type": "silkroad",
+                            "silkroad": {
+                                "kind": "santur", "body": 0.72, "sustain": 0.78, "spread": 0.74,
+                                "attack": {"value": 0.40, "mod": [{"src": "auto.att", "amount": 0.50}]},
+                                "ornament": 0.54, "drone": 0.36,
                             },
                         }],
-                        "amp": "a=10ms d=160ms s=0.86 r=140ms",
+                        "amp": "a=2ms d=200ms s=0.84 r=160ms",
                     },
                 },
-                "score": t_nadas.finish(),
+                "score": t_santur.finish(),
             },
             {
-                "name": "bridge-templereed-launeddas",
-                "gain": "-5.6dB",
-                "pan": 0.08,
-                "patch": {"synth": {"layers": [{"type": "templereed", "templereed": {"kind": "launeddas", "bore": 0.70, "hall": 0.46, "spread": 0.74, "breath": 0.42, "bite": 0.58, "drone": 0.56}}], "amp": "a=10ms d=150ms s=0.86 r=130ms"}},
-                "score": t_laune.finish(),
+                "name": "dnb-silkroad-kamancheh",
+                "gain": "-5.8dB",
+                "pan": -0.16,
+                "auto": {"orn": {"points": pts_list([(60, 0.36), (180, 0.86), (362, 0.82)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "silkroad",
+                            "silkroad": {
+                                "kind": "kamancheh", "body": 0.70, "sustain": 0.82, "spread": 0.72,
+                                "attack": 0.62,
+                                "ornament": {"value": 0.34, "mod": [{"src": "auto.orn", "amount": 0.52}]},
+                                "drone": 0.44,
+                            },
+                        }],
+                        "amp": "a=12ms d=180ms s=0.88 r=160ms",
+                    },
+                },
+                "score": t_kamancheh.finish(),
             },
             {
-                "name": "dnb-templereed-pungi",
+                "name": "valley-silkroad-rebab",
+                "gain": "-5.8dB",
+                "pan": 0.12,
+                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "rebab", "body": 0.74, "sustain": 0.84, "spread": 0.72, "attack": 0.54, "ornament": 0.60, "drone": 0.46}}], "amp": "a=16ms d=220ms s=0.88 r=220ms"}},
+                "score": t_rebab.finish(),
+            },
+            {
+                "name": "canopy-silkroad-tanbur",
+                "gain": "-6.0dB",
+                "pan": -0.14,
+                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "tanbur", "body": 0.76, "sustain": 0.82, "spread": 0.72, "attack": 0.58, "ornament": 0.50, "drone": 0.68}}], "amp": "a=8ms d=200ms s=0.88 r=200ms"}},
+                "score": t_tanbur.finish(),
+            },
+            {
+                "name": "dnb-silkroad-cumbus",
+                "gain": "-5.8dB",
+                "pan": -0.24,
+                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "cumbus", "body": 0.68, "sustain": 0.72, "spread": 0.70, "attack": 0.74, "ornament": 0.52, "drone": 0.34}}], "amp": "a=2ms d=160ms s=0.82 r=140ms"}},
+                "score": t_cumbus.finish(),
+            },
+
+            # --- 4. FRAMEPERC x5 (LIVE JINGLE & BEND AUTOMATION) ---
+            {
+                "name": "dnb-frameperc-ghatam",
                 "gain": "-5.8dB",
                 "pan": 0.18,
-                "patch": {"synth": {"layers": [{"type": "templereed", "templereed": {"kind": "pungi", "bore": 0.74, "hall": 0.44, "spread": 0.68, "breath": 0.46, "bite": 0.56, "drone": 0.60}}], "amp": "a=10ms d=150ms s=0.84 r=130ms"}},
-                "score": t_pungi.finish(),
+                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "ghatam", "cavity": 0.74, "damp": 0.22, "spread": 0.70, "strike": 0.64, "jingle": 0.48, "bend": 0.42}}], "amp": "a=2ms d=160ms s=0.76 r=140ms"}},
+                "score": t_ghatam.finish(),
             },
             {
-                "name": "canopy-templereed-taepyeongso",
+                "name": "bridge-frameperc-tombak",
+                "gain": "-5.6dB",
+                "pan": 0.08,
+                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "tombak", "cavity": 0.72, "damp": 0.24, "spread": 0.68, "strike": 0.62, "jingle": 0.36, "bend": 0.48}}], "amp": "a=2ms d=160ms s=0.74 r=140ms"}},
+                "score": t_tombak.finish(),
+            },
+            {
+                "name": "dnb-frameperc-riq",
                 "gain": "-6.2dB",
-                "pan": -0.14,
-                "patch": {"synth": {"layers": [{"type": "templereed", "templereed": {"kind": "taepyeongso", "bore": 0.72, "hall": 0.48, "spread": 0.72, "breath": 0.48, "bite": 0.62, "drone": 0.40}}], "amp": "a=14ms d=180ms s=0.88 r=180ms"}},
-                "score": t_taepy.finish(),
+                "pan": 0.24,
+                "auto": {"jng": {"points": pts_list([(60, 0.36), (220, 0.88), (362, 0.90)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "frameperc",
+                            "frameperc": {
+                                "kind": "riq", "cavity": 0.68, "damp": 0.26, "spread": 0.76,
+                                "strike": 0.66,
+                                "jingle": {"value": 0.34, "mod": [{"src": "auto.jng", "amount": 0.56}]},
+                                "bend": 0.28,
+                            },
+                        }],
+                        "amp": "a=2ms d=140ms s=0.72 r=120ms",
+                    },
+                },
+                "score": t_riq.finish(),
             },
             {
-                "name": "valley-templereed-suling",
+                "name": "dnb-frameperc-kanjira",
                 "gain": "-5.8dB",
-                "pan": 0.12,
-                "patch": {"synth": {"layers": [{"type": "templereed", "templereed": {"kind": "suling", "bore": 0.68, "hall": 0.52, "spread": 0.72, "breath": 0.52, "bite": 0.44, "drone": 0.34}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}},
-                "score": t_suling.finish(),
-            },
-
-            # --- 4. PLUCK & SYNTH COLOR (ARCHIPELAGO x4 + YUNOST WITH 5TH LOFIBOX SP303) ---
-            {"name": "canopy-archipelago-sasando", "gain": "-5.6dB", "pan": 0.24, "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "sasando", "sustain": 0.80, "hall": 0.48, "spread": 0.74, "pluck": 0.68, "body": 0.74, "shimmer": 0.72}}], "amp": "a=2ms d=200ms s=0.86 r=180ms"}}, "score": t_sasando.finish()},
-            {"name": "canopy-archipelago-kacapi", "gain": "-5.6dB", "pan": -0.18, "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "kacapi", "sustain": 0.82, "hall": 0.50, "spread": 0.72, "pluck": 0.62, "body": 0.76, "shimmer": 0.68}}], "amp": "a=3ms d=220ms s=0.88 r=200ms"}}, "score": t_kacapi.finish()},
-            {"name": "dnb-archipelago-hasapi", "gain": "-5.8dB", "pan": -0.24, "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "hasapi", "sustain": 0.72, "hall": 0.44, "spread": 0.68, "pluck": 0.70, "body": 0.70, "shimmer": 0.60}}], "amp": "a=2ms d=180ms s=0.84 r=160ms"}}, "score": t_hasapi.finish()},
-            {"name": "dance-archipelago-trung", "gain": "-6.0dB", "pan": 0.24, "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "trung", "sustain": 0.66, "hall": 0.46, "spread": 0.72, "pluck": 0.74, "body": 0.72, "shimmer": 0.64}}], "amp": "a=2ms d=160ms s=0.82 r=140ms"}}, "score": t_trung.finish()},
-            {
-                "name": "valley-eastbloc-yunost-sp303",
-                "gain": "-6.0dB",
-                "pan": 0.12,
+                "pan": -0.20,
+                "auto": {"bnd": {"points": pts_list([(60, 0.30), (160, 0.88), (380, 0.84)])}},
                 "patch": {
-                    "synth": {"layers": [{"type": "eastbloc", "eastbloc": {"kind": "yunost", "detune": 0.58, "sub": 0.34, "spread": 0.78, "cutoff": 0.68, "res": 0.36, "grit": 0.36}}], "amp": "a=24ms d=240ms s=0.88 r=240ms"},
-                    "fx": ["lofibox kind=sp303 wobble=0.44 age=0.58 tone=0.68 noise=0.14 spread=0.76 mix=0.84"],
+                    "synth": {
+                        "layers": [{
+                            "type": "frameperc",
+                            "frameperc": {
+                                "kind": "kanjira", "cavity": 0.74, "damp": 0.22, "spread": 0.70,
+                                "strike": 0.60, "jingle": 0.52,
+                                "bend": {"value": 0.30, "mod": [{"src": "auto.bnd", "amount": 0.58}]},
+                            },
+                        }],
+                        "amp": "a=2ms d=160ms s=0.76 r=140ms",
+                    },
                 },
-                "score": t_yunost.finish(),
+                "score": t_kanjira.finish(),
             },
-
-            # --- 5. FOUNDATION (5TH BOOSTBOX LPB-1 ON BASS + TR-909 KIT) ---
             {
-                "name": "canopy-bass-lpb1",
-                "gain": "-2.6dB",
+                "name": "canopy-frameperc-pakhawaj",
+                "gain": "-5.2dB",
                 "pan": 0.0,
-                "patch": {
-                    "extends": "bassamp-b15",
-                    "fx": ["boostbox kind=lpb1 boost=0.52 mid=0.50 treble=0.48 lowcut=0.12 spread=0.24 mix=0.84"],
-                },
-                "score": t_bass.finish(),
+                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "pakhawaj", "cavity": 0.78, "damp": 0.18, "spread": 0.56, "strike": 0.56, "jingle": 0.34, "bend": 0.44}}], "amp": "a=2ms d=200ms s=0.80 r=180ms"}},
+                "score": t_pakhawaj.finish(),
             },
+
+            # --- 5. FOUNDATION (B15 BASS + TR-909 KIT) ---
+            {"name": "canopy-bass-b15", "gain": "-2.6dB", "pan": 0.0, "patch": {"extends": "bassamp-b15"}, "score": t_bass.finish()},
             {"name": "canopy-kit-tr909", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909"}, "score": t_kit.finish()},
         ],
         "master": {
