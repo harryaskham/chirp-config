@@ -10355,7 +10355,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — F# Lydian Canopy — Bowed Lyres, Temple Reeds, Lo-Fi Tape & BBD Choruses",
+      "reference": "chirpers — F# Lydian Canopy — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10376,7 +10376,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "F# Lydian Canopy — Bowed Lyres, Temple Reeds, Lo-Fi Tape & BBD Choruses",
+        "title": "F# Lydian Canopy — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
         "track": 3,
         "year": 2026
       },
