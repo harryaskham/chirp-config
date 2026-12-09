@@ -1,0 +1,32 @@
+{
+  "about": "1991 Boss MT-2 Metal Zone dual-gyrator contour distortion on Jaguar",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "jaguar",
+          "pickup": 0.7,
+          "mute": 0.18,
+          "tone": 0.78,
+          "pick": 0.76,
+          "sustain": 0.64,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "distbox",
+      "kind": "mt2",
+      "gain": 0.74,
+      "tone": 0.76,
+      "mid": 0.72,
+      "tight": 0.62,
+      "spread": 0.68,
+      "mix": 0.94
+    }
+  ]
+}

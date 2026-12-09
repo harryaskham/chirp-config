@@ -1,0 +1,32 @@
+{
+  "about": "1988 Marshall Guv'nor red-LED amp-in-a-box British crunch on Les Paul",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.72,
+          "mute": 0.14,
+          "tone": 0.74,
+          "pick": 0.7,
+          "sustain": 0.72,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "distbox",
+      "kind": "guvnor",
+      "gain": 0.64,
+      "tone": 0.62,
+      "mid": 0.58,
+      "tight": 0.46,
+      "spread": 0.64,
+      "mix": 0.94
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "about": "1995 Boss BD-2 Blues Driver cascaded JFET dynamic breakup on Telecaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.72,
+          "mute": 0.1,
+          "tone": 0.76,
+          "pick": 0.68,
+          "sustain": 0.68,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "distbox",
+      "kind": "bd2",
+      "gain": 0.56,
+      "tone": 0.7,
+      "mid": 0.54,
+      "tight": 0.42,
+      "spread": 0.66,
+      "mix": 0.94
+    }
+  ]
+}

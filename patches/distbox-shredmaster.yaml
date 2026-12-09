@@ -1,0 +1,32 @@
+{
+  "about": "1992 Marshall ShredMaster creamy shoegaze wall on ES-335",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.46,
+          "mute": 0.08,
+          "tone": 0.68,
+          "pick": 0.62,
+          "sustain": 0.76,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "5ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "distbox",
+      "kind": "shredmaster",
+      "gain": 0.68,
+      "tone": 0.48,
+      "mid": 0.48,
+      "tight": 0.44,
+      "spread": 0.64,
+      "mix": 0.94
+    }
+  ]
+}

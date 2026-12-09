@@ -1,0 +1,20 @@
+{
+  "about": "Andean square-bore carved-wood festival duct flute with split-tone tara buzz",
+  "synth": {
+    "layers": [
+      {
+        "type": "andean",
+        "andean": {
+          "kind": "tarka",
+          "bamboo": 0.74,
+          "hall": 0.46,
+          "spread": 0.72,
+          "breath": 0.46,
+          "tara": 0.72,
+          "vib": 0.42
+        }
+      }
+    ],
+    "amp": "12ms 0 1 240ms"
+  }
+}

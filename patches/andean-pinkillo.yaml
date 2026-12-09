@@ -1,0 +1,20 @@
+{
+  "about": "High carnival cane duct flute with bright agile Altiplano fipple chiff",
+  "synth": {
+    "layers": [
+      {
+        "type": "andean",
+        "andean": {
+          "kind": "pinkillo",
+          "bamboo": 0.72,
+          "hall": 0.48,
+          "spread": 0.72,
+          "breath": 0.44,
+          "tara": 0.78,
+          "vib": 0.48
+        }
+      }
+    ],
+    "amp": "10ms 0 1 220ms"
+  }
+}

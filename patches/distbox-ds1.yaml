@@ -1,0 +1,32 @@
+{
+  "about": "1978 Boss DS-1 silicon hard-clipper and passive seesaw scoop on Stratocaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.66,
+          "mute": 0.14,
+          "tone": 0.78,
+          "pick": 0.72,
+          "sustain": 0.66,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "distbox",
+      "kind": "ds1",
+      "gain": 0.66,
+      "tone": 0.66,
+      "mid": 0.44,
+      "tight": 0.5,
+      "spread": 0.66,
+      "mix": 0.94
+    }
+  ]
+}

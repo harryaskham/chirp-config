@@ -1223,3 +1223,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/modernfm-monomachine.yaml` | `type: modernfm` | `monomachine` | 2003 Elektron Monomachine metallic 12-bit FM+ digital grit lead and rhythm synth | `chirpers14-t5` v6 |
 | `patches/modernfm-op1.yaml` | `type: modernfm` | `op1` | 2011 Teenage Engineering OP-1 playful compact digital FM bell and chord synth | `chirpers14-t5` v6 |
 | `patches/modernfm-medusa.yaml` | `type: modernfm` | `medusa` | 2018 Polyend/Dreadbox Medusa dark hybrid digital FM and resonant analog bass/pad | `chirpers14-t5` v6 |
+
+## Hardware Distortion Stompboxes & Andean Altiplano Bamboo Winds (`distbox`, `andean`, pin `6a40a223`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/distbox-ds1.yaml` | `type: eguitar` + `distbox` | `strat` + `ds1` | 1978 Boss DS-1 silicon hard-clipper & passive seesaw scoop on Stratocaster | `chirpers14-t6` v6 |
+| `patches/distbox-guvnor.yaml` | `type: eguitar` + `distbox` | `lespaul` + `guvnor` | 1988 Marshall Guv'nor red-LED amp-in-a-box British crunch on Les Paul | `chirpers14-t6` v6 |
+| `patches/distbox-mt2.yaml` | `type: eguitar` + `distbox` | `jaguar` + `mt2` | 1991 Boss MT-2 Metal Zone dual-gyrator contour distortion on Jaguar | `chirpers14-t6` v6 |
+| `patches/distbox-shredmaster.yaml` | `type: eguitar` + `distbox` | `es335` + `shredmaster` | 1992 Marshall ShredMaster creamy shoegaze wall on ES-335 | `chirpers14-t6` v6 |
+| `patches/distbox-bd2.yaml` | `type: eguitar` + `distbox` | `tele` + `bd2` | 1995 Boss BD-2 Blues Driver cascaded JFET dynamic breakup on Telecaster | `chirpers14-t6` v6 |
+| `patches/andean-siku.yaml` | `type: andean` | `siku` | Bolivian/Peruvian interlocking double-row bamboo zampona panpipe | `chirpers14-t6` v6 |
+| `patches/andean-tarka.yaml` | `type: andean` | `tarka` | Andean square-bore carved-wood festival duct flute with split-tone tara buzz | `chirpers14-t6` v6 |
+| `patches/andean-moxeno.yaml` | `type: andean` | `moxeno` | Bolivian giant bass bamboo duct flute with cavernous low wooden warmth | `chirpers14-t6` v6 |
+| `patches/andean-pinkillo.yaml` | `type: andean` | `pinkillo` | High carnival cane duct flute with bright agile Altiplano fipple chiff | `chirpers14-t6` v6 |
+| `patches/andean-rondador.yaml` | `type: andean` | `rondador` | Ecuadorian chordal bamboo panpipe sounding parallel-third/fourth dual tubes | `chirpers14-t6` v6 |
