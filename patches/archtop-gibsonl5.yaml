@@ -1,0 +1,20 @@
+{
+  "about": "1934 Gibson L-5 carved-spruce f-hole jazz archtop with warm Wes Montgomery thumb glow",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "gibsonl5",
+          "chamber": 0.74,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "glide": 0.22,
+          "tone": 0.5,
+          "pick": 0.48
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

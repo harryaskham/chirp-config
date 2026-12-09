@@ -1163,3 +1163,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/stompcomp-cs2.yaml` | `type: eguitar` + `stompcomp` | `jaguar` + `cs2` | 1981 Boss CS-2 M5201 VCA transient snap chime on Jaguar | `chirpers14-t5` v5 |
 | `patches/stompcomp-squeezer.yaml` | `type: eguitar` + `stompcomp` | `es335` + `squeezer` | 1973 Dan Armstrong Orange Squeezer Class-A JFET clip on ES-335 | `chirpers14-t5` v5 |
 | `patches/stompcomp-cali76.yaml` | `type: eguitar` + `stompcomp` | `lespaul` + `cali76` | 2012 Origin Effects Cali76 fast studio FET punch on Les Paul | `chirpers14-t5` v5 |
+
+## Saxophone Family, Discrete Studio Preamps & Carved Archtops/Lap Steels (`saxfamily`, `preamp`, `archtop`, pin `e31c1553`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/saxfamily-soprano.yaml` | `type: saxfamily` | `soprano` | Straight brass Bb soprano saxophone with singing clarity | `chirpers14-t4` v13 |
+| `patches/saxfamily-alto.yaml` | `type: saxfamily` | `alto` | 1954 Selmer Mark VI Eb alto saxophone with velvety jazz projection | `chirpers14-t4` v13 |
+| `patches/saxfamily-tenor.yaml` | `type: saxfamily` | `tenor` | 1957 Selmer Mark VI Bb tenor saxophone with smoky subtone breath and growl | `chirpers14-t4` v13 |
+| `patches/saxfamily-baritone.yaml` | `type: saxfamily` | `baritone` | Low-A Eb baritone saxophone with honking brass bell funk bark | `chirpers14-t4` v13 |
+| `patches/saxfamily-basssax.yaml` | `type: saxfamily` | `basssax` | 1924 Conn Bb contrabass/bass saxophone with cavernous chest rumble | `chirpers14-t4` v13 |
+| `patches/preamp-redd47.yaml` | `type: epiano` + `preamp` | `rhodes` + `redd47` | 1964 EMI Abbey Road REDD.47 EF86 pentode preamp warming Rhodes chords | `chirpers14-t4` v13 |
+| `patches/preamp-ua610.yaml` | `type: ebass` + `preamp` | `pbass` + `ua610` | 1958 Universal Audio Putnam 610 all-tube console preamp fattening P-Bass | `chirpers14-t4` v13 |
+| `patches/preamp-v76.yaml` | `type: acguitar` + `preamp` | `d28` + `v76` | 1954 Telefunken V76 German 4-pentode broadcast preamp on Martin D-28 | `chirpers14-t4` v13 |
+| `patches/preamp-avalon737.yaml` | `type: analog` + `preamp` | `prophet5` + `avalon737` | 1995 Avalon VT-737sp Class-A tube preamp with 10 kHz air on Prophet-5 | `chirpers14-t4` v13 |
+| `patches/preamp-portico.yaml` | `type: drumbox` + `preamp` | `tr909` + `portico` | 2005 Rupert Neve Designs Portico 5012 Silk preamp gluing TR-909 drums | `chirpers14-t4` v13 |
+| `patches/archtop-gibsonl5.yaml` | `type: archtop` | `gibsonl5` | 1934 Gibson L-5 carved-spruce f-hole jazz archtop with warm thumb glow | `chirpers14-t4` v13 |
+| `patches/archtop-whitefalcon.yaml` | `type: archtop` | `whitefalcon` | 1955 Gretsch White Falcon 6136 hollowbody Filter'Tron chime & Bigsby shimmer | `chirpers14-t4` v13 |
+| `patches/archtop-tricone.yaml` | `type: archtop` | `tricone` | 1928 National Style 1 Tricone German-silver tri-cone metal resonator guitar | `chirpers14-t4` v13 |
+| `patches/archtop-weissenborn.yaml` | `type: archtop` | `weissenborn` | 1922 Hermann Weissenborn hollow-neck Hawaiian koa acoustic lap steel | `chirpers14-t4` v13 |
+| `patches/archtop-fryingpan.yaml` | `type: archtop` | `fryingpan` | 1932 Rickenbacker A-22 cast-aluminum horseshoe-magnet electric lap steel | `chirpers14-t4` v13 |

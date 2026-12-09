@@ -1,0 +1,26 @@
+{
+  "about": "2005 Rupert Neve Designs Portico 5012 Silk transformer preamp gluing TR-909 drums",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr909"
+        }
+      }
+    ],
+    "amp": "2ms 0 1 160ms"
+  },
+  "fx": [
+    {
+      "type": "preamp",
+      "kind": "portico",
+      "gain": 0.58,
+      "silk": 0.78,
+      "air": 0.68,
+      "hpf": 0.2,
+      "spread": 0.46,
+      "mix": 0.94
+    }
+  ]
+}

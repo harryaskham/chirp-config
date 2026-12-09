@@ -1,0 +1,26 @@
+{
+  "about": "1995 Avalon VT-737sp high-voltage Class-A tube preamp with 10 kHz air on Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5"
+        }
+      }
+    ],
+    "amp": "12ms 0 1 320ms"
+  },
+  "fx": [
+    {
+      "type": "preamp",
+      "kind": "avalon737",
+      "gain": 0.44,
+      "silk": 0.52,
+      "air": 0.86,
+      "hpf": 0.24,
+      "spread": 0.56,
+      "mix": 0.94
+    }
+  ]
+}

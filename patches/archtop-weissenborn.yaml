@@ -1,0 +1,20 @@
+{
+  "about": "1922 Hermann Weissenborn hollow-neck Hawaiian koa acoustic lap steel",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "weissenborn",
+          "chamber": 0.76,
+          "sustain": 0.84,
+          "spread": 0.72,
+          "glide": 0.68,
+          "tone": 0.64,
+          "pick": 0.56
+        }
+      }
+    ],
+    "amp": "6ms 0 1 300ms"
+  }
+}

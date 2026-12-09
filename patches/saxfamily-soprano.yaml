@@ -1,0 +1,20 @@
+{
+  "about": "Straight brass Bb soprano saxophone with singing Coltrane/Garbarek nasal clarity",
+  "synth": {
+    "layers": [
+      {
+        "type": "saxfamily",
+        "saxfamily": {
+          "kind": "soprano",
+          "bell": 0.72,
+          "reed": 0.68,
+          "spread": 0.68,
+          "air": 0.42,
+          "bite": 0.66,
+          "growl": 0.16
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}

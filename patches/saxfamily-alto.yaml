@@ -1,0 +1,20 @@
+{
+  "about": "1954 Selmer Mark VI Eb alto saxophone with velvety singing jazz projection",
+  "synth": {
+    "layers": [
+      {
+        "type": "saxfamily",
+        "saxfamily": {
+          "kind": "alto",
+          "bell": 0.74,
+          "reed": 0.7,
+          "spread": 0.7,
+          "air": 0.46,
+          "bite": 0.62,
+          "growl": 0.22
+        }
+      }
+    ],
+    "amp": "16ms 0 1 280ms"
+  }
+}

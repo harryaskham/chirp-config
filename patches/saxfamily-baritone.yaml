@@ -1,0 +1,20 @@
+{
+  "about": "Low-A Eb baritone saxophone with honking brass bell bark and soul-funk weight",
+  "synth": {
+    "layers": [
+      {
+        "type": "saxfamily",
+        "saxfamily": {
+          "kind": "baritone",
+          "bell": 0.8,
+          "reed": 0.76,
+          "spread": 0.7,
+          "air": 0.44,
+          "bite": 0.72,
+          "growl": 0.42
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}

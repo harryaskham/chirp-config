@@ -1,0 +1,26 @@
+{
+  "about": "1964 EMI Abbey Road REDD.47 EF86 pentode preamp warming Rhodes chords",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "preamp",
+      "kind": "redd47",
+      "gain": 0.56,
+      "silk": 0.62,
+      "air": 0.58,
+      "hpf": 0.22,
+      "spread": 0.54,
+      "mix": 0.94
+    }
+  ]
+}

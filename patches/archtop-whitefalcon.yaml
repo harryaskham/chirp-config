@@ -1,0 +1,20 @@
+{
+  "about": "1955 Gretsch White Falcon 6136 17-inch hollowbody Filter'Tron chime and Bigsby shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "whitefalcon",
+          "chamber": 0.74,
+          "sustain": 0.76,
+          "spread": 0.74,
+          "glide": 0.44,
+          "tone": 0.8,
+          "pick": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

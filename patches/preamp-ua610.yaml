@@ -1,0 +1,26 @@
+{
+  "about": "1958 Universal Audio Putnam 610 all-tube console preamp fattening P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "preamp",
+      "kind": "ua610",
+      "gain": 0.62,
+      "silk": 0.68,
+      "air": 0.4,
+      "hpf": 0.14,
+      "spread": 0.4,
+      "mix": 0.94
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1932 Rickenbacker A-22 cast-aluminum horseshoe-magnet electric lap steel",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "fryingpan",
+          "chamber": 0.7,
+          "sustain": 0.88,
+          "spread": 0.72,
+          "glide": 0.74,
+          "tone": 0.7,
+          "pick": 0.62
+        }
+      }
+    ],
+    "amp": "5ms 0 1 320ms"
+  }
+}

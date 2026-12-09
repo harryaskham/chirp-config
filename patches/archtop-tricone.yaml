@@ -1,0 +1,20 @@
+{
+  "about": "1928 National Style 1 Tricone German-silver tri-cone metal resonator guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "tricone",
+          "chamber": 0.78,
+          "sustain": 0.82,
+          "spread": 0.74,
+          "glide": 0.52,
+          "tone": 0.84,
+          "pick": 0.7
+        }
+      }
+    ],
+    "amp": "3ms 0 1 280ms"
+  }
+}

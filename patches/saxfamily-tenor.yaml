@@ -1,0 +1,20 @@
+{
+  "about": "1957 Selmer Mark VI Bb tenor saxophone with smoky subtone breath and reed growl",
+  "synth": {
+    "layers": [
+      {
+        "type": "saxfamily",
+        "saxfamily": {
+          "kind": "tenor",
+          "bell": 0.78,
+          "reed": 0.72,
+          "spread": 0.72,
+          "air": 0.56,
+          "bite": 0.64,
+          "growl": 0.36
+        }
+      }
+    ],
+    "amp": "18ms 0 1 300ms"
+  }
+}

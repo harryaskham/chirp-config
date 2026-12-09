@@ -1,0 +1,32 @@
+{
+  "about": "1954 Telefunken V76 German 4-pentode broadcast preamp on Martin D-28 acoustic",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "d28",
+          "pickpos": 0.52,
+          "mute": 0.0,
+          "body": 0.78,
+          "pick": 0.62,
+          "sustain": 0.76,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "preamp",
+      "kind": "v76",
+      "gain": 0.52,
+      "silk": 0.54,
+      "air": 0.64,
+      "hpf": 0.28,
+      "spread": 0.5,
+      "mix": 0.94
+    }
+  ]
+}

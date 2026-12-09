@@ -1,0 +1,20 @@
+{
+  "about": "1924 Conn Bb contrabass/bass saxophone with cavernous brass chest rumble",
+  "synth": {
+    "layers": [
+      {
+        "type": "saxfamily",
+        "saxfamily": {
+          "kind": "basssax",
+          "bell": 0.82,
+          "reed": 0.74,
+          "spread": 0.68,
+          "air": 0.48,
+          "bite": 0.58,
+          "growl": 0.34
+        }
+      }
+    ],
+    "amp": "22ms 0 1 340ms"
+  }
+}
