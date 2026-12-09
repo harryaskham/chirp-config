@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — G-Major Motorik — Afro-Cuban & Brazilian Percussion, Boutique Micro-Loopers & Studio Tube Saturators",
+      "reference": "chirpers — G-Major Motorik — Concert Cimbaloms, Classic Wah Pedals, Transient Shapers & Mastering EQs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "G-Major Motorik — Afro-Cuban & Brazilian Percussion, Boutique Micro-Loopers & Studio Tube Saturators",
+        "title": "G-Major Motorik — Concert Cimbaloms, Classic Wah Pedals, Transient Shapers & Mastering EQs",
         "track": 5,
         "year": 2026
       },
