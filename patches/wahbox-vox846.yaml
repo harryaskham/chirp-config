@@ -1,0 +1,24 @@
+{
+  "about": "1967 Vox V846 / Clyde McCoy Halo inductor wah over 1958 ES-335 semi-hollow (Engine Climb #77).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.44,
+          "mute": 0.0,
+          "tone": 0.78,
+          "pick": 0.58,
+          "sustain": 0.78,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=3ms d=220ms s=0.90 r=220ms"
+  },
+  "fx": [
+    "wahbox kind=vox846 pedal=0.48 q=0.58 drive=0.34 range=0.68 spread=0.70 mix=0.88",
+    "chamber kind=musikverein decay=0.44 damp=0.46 spin=0.22 predelay=0.14 spread=0.72 mix=0.18"
+  ]
+}

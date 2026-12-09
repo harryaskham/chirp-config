@@ -1,0 +1,24 @@
+{
+  "about": "1974 Morley Power Wah electro-optical clean boost wah over 1962 Fender Jaguar (Engine Climb #77).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "jaguar",
+          "pickup": 0.66,
+          "mute": 0.0,
+          "tone": 0.86,
+          "pick": 0.68,
+          "sustain": 0.72,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=210ms s=0.88 r=200ms"
+  },
+  "fx": [
+    "wahbox kind=morley pedal=0.54 q=0.52 drive=0.26 range=0.78 spread=0.72 mix=0.88",
+    "chamber kind=capitol decay=0.40 damp=0.46 spin=0.22 predelay=0.12 spread=0.70 mix=0.18"
+  ]
+}

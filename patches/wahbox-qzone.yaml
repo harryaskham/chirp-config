@@ -1,0 +1,24 @@
+{
+  "about": "Dual-formant cocked-wah Q-Zone vowel sculptor over 1952 Fender Telecaster (Engine Climb #77).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.74,
+          "mute": 0.08,
+          "tone": 0.88,
+          "pick": 0.80,
+          "sustain": 0.68,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=1.5ms d=180ms s=0.86 r=170ms"
+  },
+  "fx": [
+    "wahbox kind=qzone pedal=0.62 q=0.72 drive=0.48 range=0.80 spread=0.68 mix=0.94",
+    "chamber kind=goldstar decay=0.34 damp=0.50 spin=0.18 predelay=0.10 spread=0.64 mix=0.14"
+  ]
+}

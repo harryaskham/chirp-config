@@ -1,0 +1,24 @@
+{
+  "about": "1987 Ibanez WH10 wide-throw screaming op-amp wah over 1959 Les Paul Standard (Engine Climb #77).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.72,
+          "mute": 0.04,
+          "tone": 0.84,
+          "pick": 0.76,
+          "sustain": 0.78,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=2ms d=190ms s=0.88 r=190ms"
+  },
+  "fx": [
+    "wahbox kind=wh10 pedal=0.66 q=0.76 drive=0.56 range=0.86 spread=0.68 mix=0.94",
+    "chamber kind=goldstar decay=0.38 damp=0.46 spin=0.20 predelay=0.10 spread=0.66 mix=0.16"
+  ]
+}
