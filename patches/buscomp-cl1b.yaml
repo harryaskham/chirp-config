@@ -1,0 +1,32 @@
+{
+  "about": "1991 Tube-Tech CL 1B Danish all-tube optical leveler on Telecaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.8,
+          "mute": 0.1,
+          "tone": 0.82,
+          "pick": 0.7,
+          "sustain": 0.66,
+          "spread": 0.6
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "buscomp",
+      "kind": "cl1b",
+      "thresh": 0.54,
+      "ratio": 0.4,
+      "punch": 0.4,
+      "iron": 0.66,
+      "spread": 0.42,
+      "mix": 0.92
+    }
+  ]
+}

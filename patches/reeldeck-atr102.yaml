@@ -1,0 +1,30 @@
+{
+  "about": "1976 Ampex ATR-102 1/2-inch 30 IPS mastering reel punch over Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.74,
+          "res": 0.22,
+          "drive": 0.22,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "10ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "reeldeck",
+      "kind": "atr102",
+      "flux": 0.44,
+      "speed": 0.88,
+      "flutter": 0.18,
+      "bump": 0.56,
+      "spread": 0.52,
+      "mix": 0.92
+    }
+  ]
+}

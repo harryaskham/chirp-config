@@ -1,0 +1,20 @@
+{
+  "about": "Ethiopian 10-string ceremonial bass lyre Begena with leather enzira bridge buzz",
+  "synth": {
+    "layers": [
+      {
+        "type": "nomad",
+        "nomad": {
+          "kind": "begena",
+          "body": 0.74,
+          "air": 0.38,
+          "spread": 0.76,
+          "trill": 0.34,
+          "grit": 0.74,
+          "drone": 0.58
+        }
+      }
+    ],
+    "amp": "6ms 0 1 320ms"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": "2008 Shadow Hills Optical->Discrete VCA mastering compressor on TR-808",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr808"
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "buscomp",
+      "kind": "shadowhills",
+      "thresh": 0.62,
+      "ratio": 0.54,
+      "punch": 0.58,
+      "iron": 0.8,
+      "spread": 0.48,
+      "mix": 0.92
+    }
+  ]
+}

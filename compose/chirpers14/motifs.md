@@ -286,6 +286,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
   - **S3 126 BPM 3/4 Waltz — Spectral Resynth (FS1R, Synclavier, Acxel, Neuron) + Violin/Dreadnought/Calabash/Cello Soundboards (116..176b, 3/4).**
   - **S4 92 BPM Studio Monitor Nocturne — NS-10M, Auratone, Cello Soundboard, Clavioline & Photo-ANS (176..232b, 4/4).**
   - **S5 Full z92 Finale (M1 Piano, Clavioline, Club PA, Orch Hit, Carstereo) & Novachord/ANS/Grand Coda (232..324b, 114 -> 76 bpm, 4/4).**
+- **v21 — "Balkan-Celtic Tape Odyssey — Nomad Folk, Reel-to-Reel Decks, Bus Compressors, Combo Amps & Celtic Pipes" (pin `fbe27cef`, `z108`, 202.2 s, 324 beats, 26 tracks, 3562 voices):** Keeps `t2`'s D minor world and 6-movement A-B-C-D-B'-A' rondo (`76/114/126 (3/4)/92/114/76`) while showcasing all 5 newly live `z108` engines (25 modes) via 15 `libguard`-clean additive library patches (`reeldeck-*` x5, `nomad-*` x5, `buscomp-*` x5) plus inline `comboamp` (`twin`, `ac30`, `tweed`, `jc120`, `supro`) and `celticpipes` (`uilleann`, `smallpipes`, `gaita`, `zampogna`, `biniou`).
 
 ### t3 v6 (2026-12-07, live z90 pin `d2d16587` — `stringmachine`, `zplane`, `rings`, `codec`)
 - **Form:** 2:4:3 F# Lydian Canopy (80 bpm 5/4 `0..60b` -> 160 bpm 4/4 neuro-liquid DnB with 12-bar halftime bridge `60..220b` -> 120 bpm 7/8 A Lydian mediant lift `220..332b` -> hushed high-register VP-330 Choir & Bowed Rings valley `332..362b` -> 160 bpm return `362..410b` -> transfigured 5/4 coda `410..440b`; 440 beats, 224.0 s, 18 tracks).

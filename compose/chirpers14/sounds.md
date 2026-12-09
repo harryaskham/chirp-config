@@ -1123,3 +1123,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/celticpipes-gaita.yaml` | `type: celticpipes` | `gaita` | Galician & Asturian Iberian conical wood chanter Gaita bagpipe | `chirpers14-t3` v14 |
 | `patches/celticpipes-zampogna.yaml` | `type: celticpipes` | `zampogna` | Southern Italian pastoral twin-chanter parallel-duet Zampogna | `chirpers14-t3` v14 |
 | `patches/celticpipes-biniou.yaml` | `type: celticpipes` | `biniou` | Breton Fest-Noz high-octave Biniou Kozh festival double-reed bagpipe | `chirpers14-t3` v14 |
+
+## Analog Reel-to-Reel Tape Decks, Eurasian/Ethiopian Nomad Folk & Studio Bus Compressors (`reeldeck`, `nomad`, `buscomp`, pin `fbe27cef`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/reeldeck-studer.yaml` | `type: epiano` + `reeldeck` | `rhodes` + `studer` | 1979 Studer A800 2-inch 15 IPS multitrack tape warmth on Rhodes | `chirpers14-t2` v21 |
+| `patches/reeldeck-atr102.yaml` | `type: analog` + `reeldeck` | `prophet5` + `atr102` | 1976 Ampex ATR-102 1/2-inch 30 IPS mastering deck sheen on Prophet-5 | `chirpers14-t2` v21 |
+| `patches/reeldeck-portastudio.yaml` | `type: analog` + `reeldeck` | `juno` + `portastudio` | 1979 Tascam Portastudio 144 4-track cassette flutter halo on Juno | `chirpers14-t2` v21 |
+| `patches/reeldeck-nagra.yaml` | `type: acguitar` + `reeldeck` | `d28` + `nagra` | 1971 Nagra IV-S Swiss cinema portable reel deck on Martin D-28 | `chirpers14-t2` v21 |
+| `patches/reeldeck-revox.yaml` | `type: eguitar` + `reeldeck` | `strat` + `revox` | 1977 Revox B77 1/4-inch open-reel warmth on Stratocaster | `chirpers14-t2` v21 |
+| `patches/nomad-kaval.yaml` | `type: nomad` | `kaval` | Bulgarian/Thracian rim-blown shepherd's wood flute with airy overblow | `chirpers14-t2` v21 |
+| `patches/nomad-gadulka.yaml` | `type: nomad` | `gadulka` | Bulgarian pear-shaped 3+11 sympathetic bowed fiddle with rosin grit | `chirpers14-t2` v21 |
+| `patches/nomad-gaida.yaml` | `type: nomad` | `gaida` | Bulgarian Rhodope/Thracian goat-skin folk bagpipe with tonic drone | `chirpers14-t2` v21 |
+| `patches/nomad-tar.yaml` | `type: nomad` | `tar` | Persian/Azerbaijani lambskin-belly figure-8 long-neck plucked lute | `chirpers14-t2` v21 |
+| `patches/nomad-begena.yaml` | `type: nomad` | `begena` | Ethiopian 10-string buzzing leather-bridge meditative bass lyre | `chirpers14-t2` v21 |
+| `patches/buscomp-sslbus.yaml` | `type: drumbox` + `buscomp` | `tr909` + `sslbus` | 1980 SSL 4000 G-Series VCA bus compressor gluing TR-909 drums | `chirpers14-t2` v21 |
+| `patches/buscomp-neve33609.yaml` | `type: ebass` + `buscomp` | `pbass` + `neve33609` | 1984 Neve 33609 diode-bridge Marinair iron glue on P-Bass | `chirpers14-t2` v21 |
+| `patches/buscomp-api2500.yaml` | `type: struck` + `buscomp` | `clavinet` + `api2500` | 2002 API 2500 Thrust sidechain VCA snap on Clavinet | `chirpers14-t2` v21 |
+| `patches/buscomp-cl1b.yaml` | `type: eguitar` + `buscomp` | `tele` + `cl1b` | 1991 Tube-Tech CL 1B Danish opto leveling on Telecaster | `chirpers14-t2` v21 |
+| `patches/buscomp-shadowhills.yaml` | `type: drumbox` + `buscomp` | `tr808` + `shadowhills` | 2008 Shadow Hills Mastering Compressor dual-stage glue on TR-808 | `chirpers14-t2` v21 |

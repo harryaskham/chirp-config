@@ -1,0 +1,26 @@
+{
+  "about": "1973 Neve 2254/33609 Marinair diode-bridge bus compressor on P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "buscomp",
+      "kind": "neve33609",
+      "thresh": 0.56,
+      "ratio": 0.44,
+      "punch": 0.48,
+      "iron": 0.76,
+      "spread": 0.44,
+      "mix": 0.92
+    }
+  ]
+}

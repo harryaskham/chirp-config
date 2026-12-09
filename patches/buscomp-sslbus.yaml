@@ -1,0 +1,26 @@
+{
+  "about": "1979 SSL 4000 G-Series VCA stereo bus glue compressor on TR-909 drums",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr909"
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "buscomp",
+      "kind": "sslbus",
+      "thresh": 0.58,
+      "ratio": 0.48,
+      "punch": 0.62,
+      "iron": 0.46,
+      "spread": 0.46,
+      "mix": 0.92
+    }
+  ]
+}

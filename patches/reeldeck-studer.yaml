@@ -1,0 +1,26 @@
+{
+  "about": "1978 Studer A800 2-inch 24-track multitrack magnetic tape warmth over Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "reeldeck",
+      "kind": "studer",
+      "flux": 0.6,
+      "speed": 0.7,
+      "flutter": 0.3,
+      "bump": 0.68,
+      "spread": 0.56,
+      "mix": 0.92
+    }
+  ]
+}

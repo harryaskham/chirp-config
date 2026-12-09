@@ -1,0 +1,32 @@
+{
+  "about": "1977 Revox B77 1/4-inch open-reel oxide glow over Stratocaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.58,
+          "mute": 0.1,
+          "tone": 0.78,
+          "pick": 0.68,
+          "sustain": 0.66,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "reeldeck",
+      "kind": "revox",
+      "flux": 0.64,
+      "speed": 0.62,
+      "flutter": 0.44,
+      "bump": 0.7,
+      "spread": 0.58,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Bulgarian pear-shaped 3+11 sympathetic-string bowed folk fiddle Gadulka",
+  "synth": {
+    "layers": [
+      {
+        "type": "nomad",
+        "nomad": {
+          "kind": "gadulka",
+          "body": 0.72,
+          "air": 0.42,
+          "spread": 0.76,
+          "trill": 0.48,
+          "grit": 0.7,
+          "drone": 0.56
+        }
+      }
+    ],
+    "amp": "12ms 0 1 260ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Persian/Azerbaijani figure-8 mulberry double-bowl lute Tar with lambskin belly & mezrab",
+  "synth": {
+    "layers": [
+      {
+        "type": "nomad",
+        "nomad": {
+          "kind": "tar",
+          "body": 0.7,
+          "air": 0.46,
+          "spread": 0.74,
+          "trill": 0.4,
+          "grit": 0.72,
+          "drone": 0.44
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

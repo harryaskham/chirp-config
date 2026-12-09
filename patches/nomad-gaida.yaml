@@ -1,0 +1,20 @@
+{
+  "about": "Bulgarian/Macedonian goat-skin cylindrical single-reed bagpipe Gaida with ruchilo drone",
+  "synth": {
+    "layers": [
+      {
+        "type": "nomad",
+        "nomad": {
+          "kind": "gaida",
+          "body": 0.72,
+          "air": 0.34,
+          "spread": 0.72,
+          "trill": 0.52,
+          "grit": 0.78,
+          "drone": 0.62
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

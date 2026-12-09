@@ -1,0 +1,30 @@
+{
+  "about": "1979 Tascam Portastudio 4-track ferric cassette warmth & wobble over Juno synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.72,
+          "res": 0.22,
+          "drive": 0.22,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "12ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "reeldeck",
+      "kind": "portastudio",
+      "flux": 0.72,
+      "speed": 0.44,
+      "flutter": 0.68,
+      "bump": 0.76,
+      "spread": 0.6,
+      "mix": 0.92
+    }
+  ]
+}
