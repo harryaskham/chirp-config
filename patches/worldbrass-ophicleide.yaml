@@ -1,0 +1,20 @@
+{
+  "about": "19th-century keyed conical-bore brass bass horn (`type: worldbrass`, `kind: ophicleide`) \u2014 woody side-hole warmth, deep conical foundation, and nimble articulation.",
+  "synth": {
+    "layers": [
+      {
+        "type": "worldbrass",
+        "worldbrass": {
+          "kind": "ophicleide",
+          "overblow": 0.52,
+          "breath": 0.28,
+          "buzz": 0.22,
+          "bell": 0.58,
+          "hall": 0.4,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=20ms d=200ms s=0.90 r=220ms"
+  }
+}

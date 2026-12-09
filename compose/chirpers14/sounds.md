@@ -1238,3 +1238,10 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/andean-moxeno.yaml` | `type: andean` | `moxeno` | Bolivian giant bass bamboo duct flute with cavernous low wooden warmth | `chirpers14-t6` v6 |
 | `patches/andean-pinkillo.yaml` | `type: andean` | `pinkillo` | High carnival cane duct flute with bright agile Altiplano fipple chiff | `chirpers14-t6` v6 |
 | `patches/andean-rondador.yaml` | `type: andean` | `rondador` | Ecuadorian chordal bamboo panpipe sounding parallel-third/fourth dual tubes | `chirpers14-t6` v6 |
+
+### z112 `worldbrass-*` additive library patches (chirper-zero, `01b223ec`)
+- `patches/worldbrass-shofar.yaml`: ancient curved ram's horn ceremonial trumpet (`type: worldbrass`, `kind: shofar`)
+- `patches/worldbrass-conch.yaml`: Pacific & Andean Triton sea-shell trumpet (`type: worldbrass`, `kind: conch`)
+- `patches/worldbrass-carnyx.yaml`: Iron Age Celtic bronze boar-headed war horn (`type: worldbrass`, `kind: carnyx`)
+- `patches/worldbrass-ophicleide.yaml`: 19th-century keyed conical-bore brass bass horn (`type: worldbrass`, `kind: ophicleide`)
+- `patches/worldbrass-lur.yaml`: Nordic Bronze Age curved S-shaped ceremonial bronze horn (`type: worldbrass`, `kind: lur`)

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Generator for chirpers14-t5 v6 (live z111 pin 6a40a223):
-G-Major Motorik Carnival — Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds.
+"""Generator for chirpers14-t5 v7 (live z112 pin 01b223ec):
+G-Major Motorik Carnival — Ancient Horns, Soviet Synths, Island Resonators, Speaker Cabs & Panners.
 
 Keeps chirpers14-t5's 6-movement 380-beat (195.4 s) Motorik-Carnival form (132 bpm 4/4 G Major ->
 108 bpm 9/8 E Harmonic Minor -> 148 bpm 4/4 G Mixolydian -> 84 bpm 3/4 hushed Ab Lydian valley ->
-132 bpm 4/4 faithful reprise -> 108 bpm 9/8 grand finale) while showcasing ALL 20 newly live z111
+132 bpm 4/4 faithful reprise -> 108 bpm 9/8 grand finale) while showcasing ALL 25 newly live z112
 modes:
-  - 10 new libguard-clean additive patches:
-    - `dronesynth-*` x5 (`lyra8`, `strega`, `solar42`, `elmyra`, `hydrasynth`)
-    - `modernfm-*` x5 (`digitone`, `opsix`, `monomachine`, `op1`, `medusa`)
-  - All 5 inline `distbox` 1978-1995 distortion stompboxes (`ds1`, `guvnor`, `mt2`, `shredmaster`,
-    `bd2`) with live `gain`/`tone` automation on rock & motorik guitars
-  - All 5 inline `andean` Altiplano bamboo & carved-wood winds (`siku`, `tarka`, `moxeno`,
-    `pinkillo`, `rondador`)
+  - 5 new libguard-clean `worldbrass-*` patches (`shofar`, `conch`, `carnyx`, `ophicleide`, `lur`)
+  - All 5 inline `cabsim` studio speaker cabinets (`greenback412`, `recto412`, `blue212`,
+    `jensen112`, `ampeg810`) with live `mic_pos`/`cone_drive` automation
+  - All 5 inline `eastbloc` Soviet analog synths (`polivoks`, `aelita`, `ritm2`, `altair`, `yunost`)
+    with live `cutoff`/`res`/`grit` automation
+  - All 5 inline `archipelago` island instruments (`sasando`, `kacapi`, `hasapi`, `trung`,
+    `gambang`)
+  - All 5 inline `panbox` rhythmic stereo panners & slicers (`pn2`, `sl20`, `seektrem`,
+    `hummingbird`, `wobulator`)
 """
 
 from __future__ import annotations
@@ -62,13 +64,13 @@ class Lane:
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
-    # 1. ALL 5 INLINE DISTBOX DISTORTION STOMPBOXES (ds1, guvnor, mt2, shredmaster, bd2)
+    # 1. CABSIM x4 + PANBOX x4 ON GUITARS & KEYS (greenback412, recto412, blue212, jensen112;
+    #    ampeg810 rides the Motorik bass; 5th panbox wobulator rides eastbloc yunost)
     # ------------------------------------------------------------------
-    t_ds1 = Lane()          # S1 & S5 Motorik lead + S6 9/8 finale (live gain automation)
-    t_guvnor = Lane()       # S2 9/8 harmonic-minor rock chords & S4 hushed Ab Lydian swell
-    t_bd2 = Lane()          # S2 9/8 crunchy arps & S5 counter-chops
-    t_shredmaster = Lane()  # S1 & S5 shoegaze-motorik wall chords
-    t_mt2 = Lane()          # S3 148 bpm G-Mixolydian tight scooped metal-zone riff
+    t_greenback = Lane()  # S1, S5 & S6 Strat lead through Greenback 4x12 (live mic_pos) + PN-2
+    t_jensen = Lane()     # S2 9/8 chords & S4 hushed Ab Lydian swell through Jensen 1x12 + Seek-Trem
+    t_blue212 = Lane()    # S2 9/8 arps & S5 counter-chops through Vox Blue 2x12 + SL-20 slicer
+    t_recto = Lane()      # S1, S3 & S5 driving chords/riff through Mesa Recto 4x12 + Hummingbird
 
     g_theme = [
         ("G4", 1.25, 0.84), ("B4", 0.75, 0.78), ("D5", 1.0, 0.86), ("E5", 1.0, 0.84),
@@ -77,14 +79,14 @@ def build_song() -> dict:
         ("D5", 1.0, 0.84), ("B4", 1.0, 0.80), ("G4", 2.0, 0.80),
     ]
     for start in [S1, S1 + 16, S1 + 32, S1 + 48, S5, S5 + 16, S5 + 32, S5 + 48]:
-        t_ds1.seek(start)
+        t_greenback.seek(start)
         for p, d, v in g_theme:
-            t_ds1.add(p, d, v)
+            t_greenback.add(p, d, v)
     for bar in range(11):
         b0 = S6 + bar * 4.5
-        t_ds1.seek(b0)
+        t_greenback.seek(b0)
         if bar == 10:
-            t_ds1.add("G4,B4,D5", 3.5, 0.62)
+            t_greenback.add("G4,B4,D5", 3.5, 0.62)
         else:
             seq = (
                 [("C5", 1.5, 0.80), ("E5", 1.5, 0.84), ("G5", 1.5, 0.82)]
@@ -92,16 +94,16 @@ def build_song() -> dict:
                 else [("F5", 1.5, 0.84), ("D5", 1.5, 0.80), ("C5", 1.5, 0.78)]
             )
             for p, d, v in seq:
-                t_ds1.add(p, d, v)
+                t_greenback.add(p, d, v)
 
     em_ch = ["E3,G3,B3,D#4", "C3,E3,G3,B3", "A2,C3,E3,G3", "B2,D#3,F#3,A3"]
     for bar in range(16):
-        t_guvnor.seek(S2 + bar * 4.5)
-        t_guvnor.add(em_ch[bar % 4], 4.0, 0.64)
+        t_jensen.seek(S2 + bar * 4.5)
+        t_jensen.add(em_ch[bar % 4], 4.0, 0.64)
     ab_ch = ["Ab3,C4,Eb4,G4", "Bb3,D4,F4,Ab4", "F3,Ab3,C4,Eb4", "Eb3,G3,Bb3,D4"]
     for i in range(4):
-        t_guvnor.seek(S4 + i * 12)
-        t_guvnor.add(ab_ch[i], 10.6, 0.22)
+        t_jensen.seek(S4 + i * 12)
+        t_jensen.add(ab_ch[i], 10.6, 0.22)
 
     for bar in range(16):
         b0 = S2 + bar * 4.5
@@ -112,183 +114,201 @@ def build_song() -> dict:
             ["B4", "D#5", "F#5", "A5"],
         ][bar % 4]
         for i, off in enumerate([0.0, 1.0, 2.0, 3.5]):
-            t_bd2.seek(b0 + off)
-            t_bd2.add(arp[i], 0.75, 0.72)
+            t_blue212.seek(b0 + off)
+            t_blue212.add(arp[i], 0.75, 0.72)
     for bar in range(16):
         b0 = S5 + bar * 4
         for off in (0.5, 2.5):
-            t_bd2.seek(b0 + off)
-            t_bd2.add(["G4,B4", "A4,C5", "B4,D5", "C5,E5"][bar % 4], 0.45, 0.70)
+            t_blue212.seek(b0 + off)
+            t_blue212.add(["G4,B4", "A4,C5", "B4,D5", "C5,E5"][bar % 4], 0.45, 0.70)
 
     g_ch = ["G3,B3,D4", "C4,E4,G4", "D4,F#4,A4", "E3,G3,B3"]
-    for start in (S1, S5):
-        for bar in range(16):
-            b0 = start + bar * 4
-            ch = g_ch[(bar // 2) % 4]
-            for off, d in [(0.0, 0.45), (0.75, 0.40), (1.5, 0.45), (2.5, 0.45), (3.25, 0.45)]:
-                t_shredmaster.seek(b0 + off)
-                t_shredmaster.add(ch, d, 0.72)
-
     gmix_ch = ["G3,B3,D4,F4", "F3,A3,C4,E4", "C3,E3,G3,Bb3", "D3,F#3,A3,C4"]
+    for bar in range(16):
+        b0 = S1 + bar * 4
+        ch = g_ch[(bar // 2) % 4]
+        for off, d in [(0.0, 0.45), (0.75, 0.40), (1.5, 0.45), (2.5, 0.45), (3.25, 0.45)]:
+            t_recto.seek(b0 + off)
+            t_recto.add(ch, d, 0.72)
     for bar in range(16):
         b0 = S3 + bar * 4
         ch = gmix_ch[(bar // 2) % 4]
         for off, d in [(0.0, 0.65), (1.0, 0.50), (1.75, 0.50), (2.75, 0.60), (3.5, 0.40)]:
-            t_mt2.seek(b0 + off)
-            t_mt2.add(ch, d, 0.78)
+            t_recto.seek(b0 + off)
+            t_recto.add(ch, d, 0.78)
+    for bar in range(16):
+        b0 = S5 + bar * 4
+        ch = g_ch[(bar // 2) % 4]
+        for off, d in [(0.0, 0.45), (0.75, 0.40), (1.5, 0.45), (2.5, 0.45), (3.25, 0.45)]:
+            t_recto.seek(b0 + off)
+            t_recto.add(ch, d, 0.72)
 
     # ------------------------------------------------------------------
-    # 2. ALL 5 NEW MODERNFM PATCHES (digitone, opsix, monomachine, op1, medusa)
+    # 2. ALL 5 NEW WORLDBRASS PATCHES (shofar, conch, carnyx, ophicleide, lur)
     # ------------------------------------------------------------------
-    t_digitone = Lane()     # S1, S3 & S5 sparkling 4-op FM arps
-    t_opsix = Lane()        # S1, S3 & S5 Altered-FM polyrhythmic interlocking pulse
-    t_monomachine = Lane()  # S2 & S6 9/8 metallic 12-bit FM+ rhythm drive
-    t_op1 = Lane()          # S2 & S6 playful FM carnival bell hook
-    t_medusa = Lane()       # S3 148 bpm dark hybrid FM low pad & S4 Ab-Lydian anchor
+    t_shofar = Lane()      # S2 9/8 & S6 ceremonial call
+    t_conch = Lane()       # S4 hushed Ab-Lydian sanctuary & S6 tide swell
+    t_carnyx = Lane()      # S1 & S5 martial horn punches + S3 Mixolydian growl
+    t_ophicleide = Lane()  # S2 9/8, S3 & S6 keyed conical brass bass counterline
+    t_lur = Lane()         # S1, S4 & S5 Nordic twin-horn bronze choral fanfare
 
-    for start, bars, sc in [
-        (S1, 16, ["G4", "A4", "B4", "D5", "E5"]),
-        (S3, 16, ["G4", "A4", "B4", "D5", "F5"]),
-        (S5, 16, ["G4", "A4", "B4", "D5", "E5"]),
-    ]:
-        for bar in range(bars):
-            b0 = start + bar * 4
-            for k in range(4):
-                t_digitone.seek(b0 + k + 0.25)
-                t_digitone.add(sc[(bar + k * 2) % 5], 0.35, 0.70 if k % 2 == 0 else 0.58)
+    shofar_98 = [
+        ("E5", 1.5, 0.78), ("F#5", 1.5, 0.76), ("G5", 1.5, 0.82),
+        ("F#5", 1.5, 0.76), ("E5", 1.5, 0.78), ("D#5", 1.5, 0.80),
+    ]
+    for rep in range(8):
+        t_shofar.seek(S2 + rep * 9.0)
+        for p, d, v in shofar_98:
+            t_shofar.add(p, d, v)
+    for rep in range(5):
+        t_shofar.seek(S6 + rep * 9.0)
+        for p, d, v in shofar_98:
+            t_shofar.add(p, d, v)
+    t_shofar.seek(S6 + 45.0)
+    t_shofar.add("G5", 3.6, 0.70)
 
-    for start, bars in [(S1, 16), (S3, 16), (S5, 16)]:
-        for bar in range(bars):
-            b0 = start + bar * 4
-            for off, idx in [(0.0, 0), (0.5, 2), (1.5, 1), (2.0, 3), (3.0, 4)]:
-                t_opsix.seek(b0 + off)
-                t_opsix.add(["G3", "A3", "B3", "D4", "E4"][(idx + bar) % 5], 0.35, 0.70)
+    for i in range(4):
+        t_conch.seek(S4 + i * 12 + 1.5)
+        t_conch.add(["Ab3", "Bb3", "F3", "Eb3"][i], 8.8, 0.24)
+    for bar in range(0, 10, 2):
+        t_conch.seek(S6 + bar * 4.5)
+        t_conch.add(["G3", "C4", "D4", "F3", "G3"][bar // 2], 8.0, 0.56)
+    t_conch.seek(S6 + 45.0)
+    t_conch.add("G3", 3.8, 0.54)
+
+    for bar in range(0, 16, 4):
+        t_carnyx.seek(S1 + bar * 4 + 8.0)
+        for p, d in [("B3", 1.5), ("D4", 1.5), ("E4", 2.0), ("D4", 1.5), ("B3", 1.5)]:
+            t_carnyx.add(p, d, 0.72)
+    for bar in range(0, 16, 2):
+        t_carnyx.seek(S3 + bar * 4)
+        t_carnyx.add(["G3", "F3", "C4", "D4"][(bar // 2) % 4], 3.4, 0.72)
+    for bar in range(0, 16, 4):
+        t_carnyx.seek(S5 + bar * 4 + 8.0)
+        for p, d in [("B3", 1.5), ("D4", 1.5), ("E4", 2.0), ("D4", 1.5), ("B3", 1.5)]:
+            t_carnyx.add(p, d, 0.72)
+
+    for bar in range(16):
+        t_ophicleide.seek(S2 + bar * 4.5)
+        t_ophicleide.add(["E2", "C2", "A1", "B1"][bar % 4], 3.8, 0.76)
+    for bar in range(16):
+        b0 = S3 + bar * 4
+        r = ["G2", "F2", "C3", "D3"][(bar // 2) % 4]
+        t_ophicleide.seek(b0)
+        t_ophicleide.add(r, 1.5, 0.80)
+        t_ophicleide.seek(b0 + 2.0)
+        t_ophicleide.add(r, 1.5, 0.76)
+    for bar in range(11):
+        t_ophicleide.seek(S6 + bar * 4.5)
+        t_ophicleide.add(["G2", "C2", "D2", "E2"][bar % 4], 3.8, 0.76)
+
+    for bar in range(0, 16, 4):
+        t_lur.seek(S1 + bar * 4)
+        t_lur.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 14.5, 0.56)
+    for i in range(4):
+        t_lur.seek(S4 + i * 12)
+        t_lur.add(["Ab3,Eb4", "Bb3,F4", "F3,C4", "Eb3,Bb3"][i], 10.5, 0.22)
+    for bar in range(0, 16, 4):
+        t_lur.seek(S5 + bar * 4)
+        t_lur.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 14.5, 0.56)
+
+    # ------------------------------------------------------------------
+    # 3. ALL 5 INLINE EASTBLOC SOVIET SYNTHS (polivoks, aelita, ritm2, altair, yunost)
+    # ------------------------------------------------------------------
+    t_polivoks = Lane()  # S3 148 bpm snarling Soviet op-amp acid riff (live cutoff)
+    t_aelita = Lane()    # S2 9/8 & S6 massive 3-VCO brass unison drive
+    t_ritm2 = Lane()     # S1 & S5 lyrical Soviet lead/bass hook
+    t_altair = Lane()    # S1, S3 & S5 towering prog-rock chordal swell
+    t_yunost = Lane()    # S4 Ab-Lydian cosmic ensemble + S5/S6 stereo Wobulator shimmer
+
+    for bar in range(16):
+        b0 = S3 + bar * 4
+        sc = ["G3", "F3", "C4", "D4", "Bb3"]
+        for k in range(4):
+            t_polivoks.seek(b0 + k + 0.25)
+            t_polivoks.add(sc[(bar + k * 2) % 5], 0.40, 0.74 if k % 2 == 0 else 0.62)
 
     for start, bars in [(S2, 16), (S6, 11)]:
         for bar in range(bars):
             b0 = start + bar * 4.5
             for off, p in [(0.0, "E3"), (0.75, "B3"), (1.5, "E3"), (2.5, "G3"), (3.25, "B3")]:
-                t_monomachine.seek(b0 + off)
-                t_monomachine.add(p, 0.35, 0.74)
+                t_aelita.seek(b0 + off)
+                t_aelita.add(p, 0.40, 0.72)
+
+    for start in (S1, S5):
+        for bar in range(16):
+            b0 = start + bar * 4
+            for off, idx in [(0.0, 0), (0.5, 2), (1.5, 1), (2.0, 3), (3.0, 4)]:
+                t_ritm2.seek(b0 + off)
+                t_ritm2.add(["G3", "A3", "B3", "D4", "E4"][(idx + bar) % 5], 0.38, 0.68)
+
+    for bar in range(0, 16, 4):
+        t_altair.seek(S1 + bar * 4 + 2.0)
+        t_altair.add(["B4,D5", "E5,G5", "F#5,A5", "G5,B5"][bar // 4], 12.0, 0.46)
+    for bar in range(0, 16, 2):
+        t_altair.seek(S3 + bar * 4)
+        t_altair.add(["G3,F4", "F3,E4", "C3,Bb3", "D3,C4"][(bar // 2) % 4], 7.4, 0.56)
+    for bar in range(0, 16, 4):
+        t_altair.seek(S5 + bar * 4 + 2.0)
+        t_altair.add(["B4,D5", "E5,G5", "F#5,A5", "G5,B5"][bar // 4], 12.0, 0.46)
+
+    for i in range(4):
+        t_yunost.seek(S4 + i * 12 + 2.0)
+        t_yunost.add(["Ab4,C5", "Bb4,D5", "F4,C5", "Eb4,Bb4"][i], 8.6, 0.24)
+    for bar in range(0, 10, 2):
+        t_yunost.seek(S6 + bar * 4.5 + 1.5)
+        t_yunost.add(["G4,B4", "E4,G4", "C5,E5", "D5,F5", "G4,D5"][bar // 2], 6.8, 0.52)
+    t_yunost.seek(S6 + 45.0)
+    t_yunost.add("G4,B4,D5", 3.8, 0.48)
+
+    # ------------------------------------------------------------------
+    # 4. ALL 5 INLINE ARCHIPELAGO ISLAND INSTRUMENTS (sasando, kacapi, hasapi, trung, gambang)
+    # ------------------------------------------------------------------
+    t_sasando = Lane()  # S1 & S5 sparkling palm-leaf tube harp arps
+    t_kacapi = Lane()   # S4 hushed Ab-Lydian Sundanese boat-zither & S6 glow
+    t_hasapi = Lane()   # S2 9/8 & S6 Batak boat-lute agile counter-melody
+    t_trung = Lane()    # S1, S3 & S5 bamboo tube xylophone interlocking pulses
+    t_gambang = Lane()  # S2 & S6 teak-wood trough xylophone carnival bounce
+
+    for start in (S1, S5):
+        for bar in range(16):
+            b0 = start + bar * 4
+            sc = ["G4", "A4", "B4", "D5", "E5"]
+            for k in range(4):
+                t_sasando.seek(b0 + k + 0.25)
+                t_sasando.add(sc[(bar + k * 2) % 5], 0.55, 0.70 if k % 2 == 0 else 0.58)
+
+    for i in range(4):
+        t_kacapi.seek(S4 + i * 12 + 3.5)
+        t_kacapi.add(["Eb5", "D5", "C5", "Ab4"][i], 7.2, 0.28)
+    for bar in range(0, 16, 2):
+        t_kacapi.seek(S5 + bar * 4 + 1.0)
+        t_kacapi.add(["G4,B4", "C5,E5", "D5,F#5", "E4,G4"][(bar // 2) % 4], 2.6, 0.58)
 
     for start, bars in [(S2, 16), (S6, 11)]:
         for bar in range(bars):
             b0 = start + bar * 4.5
             mel = ["E4", "G4", "B4", "C5", "B4"] if bar % 2 == 0 else ["D#5", "B4", "A4", "G4", "E4"]
             for i, off in enumerate([0.0, 0.75, 1.5, 2.25, 3.25]):
-                t_op1.seek(b0 + off)
-                t_op1.add(mel[i], 0.55, 0.72)
+                t_hasapi.seek(b0 + off)
+                t_hasapi.add(mel[i], 0.55, 0.72)
 
-    for bar in range(0, 16, 2):
-        t_medusa.seek(S3 + bar * 4)
-        t_medusa.add(["G2", "F2", "C3", "D3"][(bar // 2) % 4], 7.4, 0.62)
-    for i in range(4):
-        t_medusa.seek(S4 + i * 12 + 1.0)
-        t_medusa.add(["Ab2", "Bb2", "F2", "Eb2"][i], 9.2, 0.24)
-
-    # ------------------------------------------------------------------
-    # 3. ALL 5 NEW DRONESYNTH PATCHES (lyra8, strega, solar42, elmyra, hydrasynth)
-    # ------------------------------------------------------------------
-    t_lyra8 = Lane()       # S1 & S5 organismic choral swell + S4 valley
-    t_strega = Lane()      # S2 9/8 murky occult undercurrent
-    t_solar42 = Lane()     # S4 hushed Ab-Lydian cathedral sanctuary & S6 warm bloom
-    t_elmyra = Lane()      # S3 148 bpm G-Mixolydian industrial wavefold drive
-    t_hydrasynth = Lane()  # S1, S5 & S6 shimmering WaveScan high aura
-
-    for bar in range(0, 16, 4):
-        t_lyra8.seek(S1 + bar * 4)
-        t_lyra8.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 14.5, 0.56)
-    for i in range(4):
-        t_lyra8.seek(S4 + i * 12)
-        t_lyra8.add(["Ab3,Eb4", "Bb3,F4", "F3,C4", "Eb3,Bb3"][i], 10.5, 0.22)
-    for bar in range(0, 16, 4):
-        t_lyra8.seek(S5 + bar * 4)
-        t_lyra8.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 14.5, 0.56)
-
-    for bar in range(0, 16, 2):
-        t_strega.seek(S2 + bar * 4.5)
-        t_strega.add(["E2,B2", "C2,G2", "A2,E3", "B2,F#3"][(bar // 2) % 4], 8.2, 0.58)
-
-    for i in range(4):
-        t_solar42.seek(S4 + i * 12 + 1.5)
-        t_solar42.add(["Ab4", "Bb4", "C5", "Eb5"][i], 8.8, 0.24)
-    for bar in range(0, 10, 2):
-        t_solar42.seek(S6 + bar * 4.5)
-        t_solar42.add(["G3,D4", "C4,G4", "D4,A4", "F3,C4", "G3,D4"][bar // 2], 8.2, 0.54)
-    t_solar42.seek(S6 + 45.0)
-    t_solar42.add("G3,D4", 3.8, 0.52)
-
-    for bar in range(0, 16, 2):
-        t_elmyra.seek(S3 + bar * 4)
-        t_elmyra.add(["G3,F4", "F3,E4", "C3,Bb3", "D3,C4"][(bar // 2) % 4], 7.4, 0.64)
-
-    for start in (S1, S5):
-        for bar in range(0, 16, 4):
-            t_hydrasynth.seek(start + bar * 4 + 2.0)
-            t_hydrasynth.add(["B4,D5", "E5,G5", "F#5,A5", "G5,B5"][bar // 4], 12.0, 0.48)
-    for bar in range(0, 10, 2):
-        t_hydrasynth.seek(S6 + bar * 4.5 + 1.5)
-        t_hydrasynth.add(["G4,B4", "E4,G4", "C5,E5", "D5,F5", "G4,D5"][bar // 2], 6.8, 0.52)
-    t_hydrasynth.seek(S6 + 45.0)
-    t_hydrasynth.add("G4,B4,D5", 3.8, 0.48)
-
-    # ------------------------------------------------------------------
-    # 4. ALL 5 INLINE ANDEAN ALTIPLANO WINDS (siku, tarka, moxeno, pinkillo, rondador)
-    # ------------------------------------------------------------------
-    t_siku = Lane()      # S2 9/8 soaring zampona carnival melody & S6 finale
-    t_tarka = Lane()     # S1 & S5 Motorik raw tara buzz wind riff
-    t_moxeno = Lane()    # S3 148 bpm Mixolydian cavernous bass flute & S4 valley
-    t_pinkillo = Lane()  # S2 & S6 bright high cane festival flourish
-    t_rondador = Lane()  # S4 hushed Ab-Lydian chordal panpipe & S5 airy glow
-
-    siku_98 = [
-        ("E5", 1.5, 0.80), ("F#5", 1.5, 0.78), ("G5", 1.5, 0.84),
-        ("F#5", 1.5, 0.78), ("E5", 1.5, 0.80), ("D#5", 1.5, 0.82),
-    ]
-    for rep in range(8):
-        t_siku.seek(S2 + rep * 9.0)
-        for p, d, v in siku_98:
-            t_siku.add(p, d, v)
-    for rep in range(5):
-        t_siku.seek(S6 + rep * 9.0)
-        for p, d, v in siku_98:
-            t_siku.add(p, d, v)
-    t_siku.seek(S6 + 45.0)
-    t_siku.add("G5", 3.5, 0.72)
-
-    for start in (S1, S5):
-        for bar in range(0, 16, 4):
-            t_tarka.seek(start + bar * 4 + 8.0)
-            for p, d in [("B4", 1.5), ("D5", 1.5), ("E5", 2.0), ("D5", 1.5), ("B4", 1.5)]:
-                t_tarka.add(p, d, 0.74)
-
-    for bar in range(16):
-        b0 = S3 + bar * 4
-        r = ["G2", "F2", "C3", "D3"][(bar // 2) % 4]
-        t_moxeno.seek(b0)
-        t_moxeno.add(r, 1.5, 0.82)
-        t_moxeno.seek(b0 + 2.0)
-        t_moxeno.add(r, 1.5, 0.78)
-    for i in range(4):
-        t_moxeno.seek(S4 + i * 12 + 2.0)
-        t_moxeno.add(["Ab2", "Bb2", "F2", "Eb2"][i], 8.5, 0.24)
+    for start, bars in [(S1, 16), (S3, 16), (S5, 16)]:
+        for bar in range(bars):
+            b0 = start + bar * 4
+            for off, p in [(0.5, "D5"), (1.25, "G5"), (2.25, "B4"), (3.5, "E5")]:
+                t_trung.seek(b0 + off)
+                t_trung.add(p, 0.35, 0.64)
 
     for start, bars in [(S2, 16), (S6, 11)]:
         for bar in range(bars):
             b0 = start + bar * 4.5
             for i, off in enumerate([0.75, 2.25, 3.75]):
-                t_pinkillo.seek(b0 + off)
-                t_pinkillo.add(["B5", "G5", "E5", "F#5"][(bar + i) % 4], 0.55, 0.62)
-
-    for i in range(4):
-        t_rondador.seek(S4 + i * 12 + 3.5)
-        t_rondador.add(["Eb5", "D5", "C5", "Ab4"][i], 7.2, 0.26)
-    for bar in range(0, 16, 2):
-        t_rondador.seek(S5 + bar * 4 + 1.0)
-        t_rondador.add(["G4,B4", "C5,E5", "D5,F#5", "E4,G4"][(bar // 2) % 4], 2.6, 0.58)
+                t_gambang.seek(b0 + off)
+                t_gambang.add(["B4", "G4", "E4", "F#4"][(bar + i) % 4], 0.45, 0.68)
 
     # ------------------------------------------------------------------
-    # 5. FOUNDATION: BASS & MOTORIK / 9/8 DRUMS (SILENT IN S4 VALLEY!)
+    # 5. FOUNDATION: AMPEG 8x10 CABSIM BASS & TR-909 MOTORIK / 9/8 KIT (SILENT IN S4!)
     # ------------------------------------------------------------------
     t_bass = Lane()
     t_kit = Lane()
@@ -340,17 +360,18 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "G-Major Motorik Carnival — Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds",
+            "title": "G-Major Motorik Carnival — Ancient Horns, Soviet Synths, Island Resonators & Speaker Cabs",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v6 (live z111 pin 6a40a223): keeps t5's 380-beat (195.4 s) G-Major "
+            "Demo Tape t5 v7 (live z112 pin 01b223ec): keeps t5's 380-beat (195.4 s) G-Major "
             "Motorik / 9/8 E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian "
-            "valley form while showcasing all 20 newly live z111 modes: 10 new libguard-clean "
-            "patches (dronesynth-* x5, modernfm-* x5), all 5 inline distbox stompboxes with live "
-            "gain/tone automation, and all 5 inline andean Altiplano winds."
+            "valley form while showcasing all 25 newly live z112 modes: 5 new libguard-clean "
+            "worldbrass-* patches, all 5 inline cabsim speaker cabinets with live mic_pos/cone_drive "
+            "automation, all 5 inline eastbloc Soviet analog synths, all 5 inline archipelago island "
+            "instruments, and all 5 inline panbox stereo rhythmic panners and slicers."
         ),
         "event_stable": True,
         "tempo": [
@@ -362,134 +383,181 @@ def build_song() -> dict:
             {"at": f"{S6}b", "bpm": 108, "meter": "9/8"},
         ],
         "tracks": [
-            # --- 1. DISTBOX x5 (INLINE WITH LIVE AUTOMATION) ---
+            # --- 1. CABSIM x4 + PANBOX x4 ON GUITARS ---
             {
-                "name": "distbox-ds1-lead",
+                "name": "cabsim-greenback412-pn2",
                 "gain": "-5.2dB",
                 "pan": -0.18,
                 "auto": {
-                    "drv": {"points": pts_list([(0, 0.36), (48, 0.78), (248, 0.44), (350, 0.86)])},
+                    "mic": {"points": pts_list([(0, 0.30), (48, 0.86), (248, 0.40), (350, 0.90)])},
                 },
                 "patch": {
                     "extends": "eguitar-strat",
                     "fx": [
                         {
-                            "type": "distbox", "kind": "ds1",
-                            "gain": {"value": 0.42, "mod": [{"src": "auto.drv", "amount": 0.44}]},
-                            "tone": 0.62, "mid": 0.56, "tight": 0.58, "spread": 0.66, "mix": 0.90,
+                            "type": "cabsim", "kind": "greenback412",
+                            "mic_pos": {"value": 0.36, "mod": [{"src": "auto.mic", "amount": 0.54}]},
+                            "cone_drive": 0.56, "air": 0.44, "res": 0.64, "spread": 0.70, "mix": 0.92,
                         },
+                        "panbox kind=pn2 rate=0.44 depth=0.66 tone=0.66 shape=0.52 spread=0.78 mix=0.76",
                     ],
                 },
-                "score": t_ds1.finish(),
+                "score": t_greenback.finish(),
             },
             {
-                "name": "distbox-guvnor-chords",
-                "gain": "-5.6dB",
+                "name": "cabsim-jensen112-seektrem",
+                "gain": "-5.4dB",
                 "pan": 0.22,
                 "patch": {
                     "extends": "eguitar-lespaul",
-                    "fx": ["distbox kind=guvnor gain=0.60 tone=0.58 mid=0.60 tight=0.52 spread=0.64 mix=0.88"],
+                    "fx": [
+                        "cabsim kind=jensen112 mic_pos=0.58 cone_drive=0.42 air=0.48 res=0.60 spread=0.68 mix=0.92",
+                        "panbox kind=seektrem rate=0.48 depth=0.64 tone=0.62 shape=0.58 spread=0.76 mix=0.72",
+                    ],
                 },
-                "score": t_guvnor.finish(),
+                "score": t_jensen.finish(),
             },
             {
-                "name": "distbox-bd2-arps",
-                "gain": "-5.6dB",
+                "name": "cabsim-blue212-sl20",
+                "gain": "-5.4dB",
                 "pan": -0.24,
                 "patch": {
                     "extends": "eguitar-tele",
-                    "fx": ["distbox kind=bd2 gain=0.54 tone=0.64 mid=0.54 tight=0.56 spread=0.66 mix=0.88"],
-                },
-                "score": t_bd2.finish(),
-            },
-            {
-                "name": "distbox-shredmaster-wall",
-                "gain": "-5.6dB",
-                "pan": 0.24,
-                "patch": {
-                    "extends": "eguitar-es335",
-                    "fx": ["distbox kind=shredmaster gain=0.66 tone=0.56 mid=0.52 tight=0.48 spread=0.68 mix=0.90"],
-                },
-                "score": t_shredmaster.finish(),
-            },
-            {
-                "name": "distbox-mt2-riff",
-                "gain": "-5.4dB",
-                "pan": -0.20,
-                "auto": {
-                    "tn": {"points": pts_list([(136, 0.44), (168, 0.78), (200, 0.56)])},
-                },
-                "patch": {
-                    "extends": "eguitar-lespaul",
                     "fx": [
-                        {
-                            "type": "distbox", "kind": "mt2",
-                            "gain": 0.72,
-                            "tone": {"value": 0.46, "mod": [{"src": "auto.tn", "amount": 0.36}]},
-                            "mid": 0.42, "tight": 0.74, "spread": 0.68, "mix": 0.92,
-                        },
+                        "cabsim kind=blue212 mic_pos=0.72 cone_drive=0.48 air=0.46 res=0.62 spread=0.70 mix=0.92",
+                        "panbox kind=sl20 rate=0.52 depth=0.70 tone=0.68 shape=0.68 spread=0.80 mix=0.74",
                     ],
                 },
-                "score": t_mt2.finish(),
+                "score": t_blue212.finish(),
+            },
+            {
+                "name": "cabsim-recto412-hummingbird",
+                "gain": "-5.2dB",
+                "pan": 0.20,
+                "auto": {
+                    "drv": {"points": pts_list([(0, 0.38), (136, 0.82), (248, 0.52)])},
+                },
+                "patch": {
+                    "extends": "eguitar-es335",
+                    "fx": [
+                        {
+                            "type": "cabsim", "kind": "recto412",
+                            "mic_pos": 0.68,
+                            "cone_drive": {"value": 0.38, "mod": [{"src": "auto.drv", "amount": 0.48}]},
+                            "air": 0.38, "res": 0.66, "spread": 0.72, "mix": 0.94,
+                        },
+                        "panbox kind=hummingbird rate=0.46 depth=0.58 tone=0.64 shape=0.64 spread=0.74 mix=0.66",
+                    ],
+                },
+                "score": t_recto.finish(),
             },
 
-            # --- 2. MODERNFM x5 (NEW LIBGUARD-CLEAN PATCHES) ---
-            {"name": "modernfm-digitone", "gain": "-5.6dB", "pan": -0.26, "patch": {"extends": "modernfm-digitone"}, "score": t_digitone.finish()},
-            {"name": "modernfm-opsix", "gain": "-5.8dB", "pan": 0.26, "patch": {"extends": "modernfm-opsix"}, "score": t_opsix.finish()},
-            {"name": "modernfm-monomachine", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "modernfm-monomachine"}, "score": t_monomachine.finish()},
-            {"name": "modernfm-op1", "gain": "-5.6dB", "pan": 0.20, "patch": {"extends": "modernfm-op1"}, "score": t_op1.finish()},
-            {"name": "modernfm-medusa", "gain": "-5.4dB", "pan": 0.06, "patch": {"extends": "modernfm-medusa"}, "score": t_medusa.finish()},
+            # --- 2. WORLDBRASS x5 (NEW LIBGUARD-CLEAN PATCHES) ---
+            {"name": "worldbrass-shofar", "gain": "-5.8dB", "pan": 0.16, "patch": {"extends": "worldbrass-shofar"}, "score": t_shofar.finish()},
+            {"name": "worldbrass-conch", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "worldbrass-conch"}, "score": t_conch.finish()},
+            {"name": "worldbrass-carnyx", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "worldbrass-carnyx"}, "score": t_carnyx.finish()},
+            {"name": "worldbrass-ophicleide", "gain": "-4.6dB", "pan": 0.0, "patch": {"extends": "worldbrass-ophicleide"}, "score": t_ophicleide.finish()},
+            {"name": "worldbrass-lur", "gain": "-5.8dB", "pan": 0.22, "patch": {"extends": "worldbrass-lur"}, "score": t_lur.finish()},
 
-            # --- 3. DRONESYNTH x5 (NEW LIBGUARD-CLEAN PATCHES) ---
-            {"name": "dronesynth-lyra8", "gain": "-6.2dB", "pan": 0.22, "patch": {"extends": "dronesynth-lyra8"}, "score": t_lyra8.finish()},
-            {"name": "dronesynth-strega", "gain": "-6.0dB", "pan": -0.22, "patch": {"extends": "dronesynth-strega"}, "score": t_strega.finish()},
-            {"name": "dronesynth-solar42", "gain": "-6.0dB", "pan": 0.14, "patch": {"extends": "dronesynth-solar42"}, "score": t_solar42.finish()},
-            {"name": "dronesynth-elmyra", "gain": "-6.0dB", "pan": -0.18, "patch": {"extends": "dronesynth-elmyra"}, "score": t_elmyra.finish()},
-            {"name": "dronesynth-hydrasynth", "gain": "-6.4dB", "pan": -0.14, "patch": {"extends": "dronesynth-hydrasynth"}, "score": t_hydrasynth.finish()},
-
-            # --- 4. ANDEAN x5 (INLINE) ---
+            # --- 3. EASTBLOC x5 (INLINE WITH LIVE AUTOMATION + 5TH PANBOX WOBULATOR) ---
             {
-                "name": "andean-siku",
-                "gain": "-5.4dB",
-                "pan": 0.16,
-                "patch": {"synth": {"layers": [{"type": "andean", "andean": {"kind": "siku", "bamboo": 0.74, "hall": 0.48, "spread": 0.72, "breath": 0.48, "tara": 0.44, "vib": 0.46}}], "amp": "a=18ms d=180ms s=0.88 r=180ms"}},
-                "score": t_siku.finish(),
-            },
-            {
-                "name": "andean-tarka",
-                "gain": "-5.4dB",
-                "pan": -0.16,
-                "patch": {"synth": {"layers": [{"type": "andean", "andean": {"kind": "tarka", "bamboo": 0.72, "hall": 0.44, "spread": 0.68, "breath": 0.44, "tara": 0.76, "vib": 0.40}}], "amp": "a=16ms d=180ms s=0.88 r=180ms"}},
-                "score": t_tarka.finish(),
-            },
-            {
-                "name": "andean-moxeno",
-                "gain": "-4.6dB",
-                "pan": 0.0,
-                "patch": {"synth": {"layers": [{"type": "andean", "andean": {"kind": "moxeno", "bamboo": 0.78, "hall": 0.50, "spread": 0.52, "breath": 0.52, "tara": 0.48, "vib": 0.38}}], "amp": "a=24ms d=220ms s=0.88 r=220ms"}},
-                "score": t_moxeno.finish(),
-            },
-            {
-                "name": "andean-pinkillo",
-                "gain": "-6.4dB",
-                "pan": 0.24,
-                "patch": {"synth": {"layers": [{"type": "andean", "andean": {"kind": "pinkillo", "bamboo": 0.70, "hall": 0.46, "spread": 0.70, "breath": 0.46, "tara": 0.42, "vib": 0.48}}], "amp": "a=12ms d=160ms s=0.84 r=160ms"}},
-                "score": t_pinkillo.finish(),
-            },
-            {
-                "name": "andean-rondador",
+                "name": "eastbloc-polivoks",
                 "gain": "-5.6dB",
-                "pan": -0.20,
-                "patch": {"synth": {"layers": [{"type": "andean", "andean": {"kind": "rondador", "bamboo": 0.74, "hall": 0.52, "spread": 0.74, "breath": 0.46, "tara": 0.68, "vib": 0.44}}], "amp": "a=22ms d=200ms s=0.88 r=220ms"}},
-                "score": t_rondador.finish(),
+                "pan": -0.22,
+                "auto": {"cut": {"points": pts_list([(136, 0.32), (168, 0.88), (200, 0.54)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "eastbloc",
+                            "eastbloc": {
+                                "kind": "polivoks", "detune": 0.62, "sub": 0.52, "spread": 0.72,
+                                "cutoff": {"value": 0.36, "mod": [{"src": "auto.cut", "amount": 0.50}]},
+                                "res": 0.56, "grit": 0.64,
+                            },
+                        }],
+                        "amp": "a=4ms d=140ms s=0.84 r=110ms",
+                    },
+                },
+                "score": t_polivoks.finish(),
+            },
+            {
+                "name": "eastbloc-aelita",
+                "gain": "-5.6dB",
+                "pan": 0.24,
+                "patch": {"synth": {"layers": [{"type": "eastbloc", "eastbloc": {"kind": "aelita", "detune": 0.68, "sub": 0.54, "spread": 0.74, "cutoff": 0.64, "res": 0.42, "grit": 0.50}}], "amp": "a=6ms d=160ms s=0.86 r=140ms"}},
+                "score": t_aelita.finish(),
+            },
+            {
+                "name": "eastbloc-ritm2",
+                "gain": "-5.6dB",
+                "pan": -0.16,
+                "patch": {"synth": {"layers": [{"type": "eastbloc", "eastbloc": {"kind": "ritm2", "detune": 0.48, "sub": 0.60, "spread": 0.66, "cutoff": 0.62, "res": 0.40, "grit": 0.44}}], "amp": "a=5ms d=150ms s=0.84 r=120ms"}},
+                "score": t_ritm2.finish(),
+            },
+            {
+                "name": "eastbloc-altair",
+                "gain": "-6.0dB",
+                "pan": 0.18,
+                "patch": {"synth": {"layers": [{"type": "eastbloc", "eastbloc": {"kind": "altair", "detune": 0.64, "sub": 0.44, "spread": 0.76, "cutoff": 0.60, "res": 0.44, "grit": 0.48}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}},
+                "score": t_altair.finish(),
+            },
+            {
+                "name": "eastbloc-yunost-wobulator",
+                "gain": "-6.0dB",
+                "pan": -0.14,
+                "patch": {
+                    "synth": {"layers": [{"type": "eastbloc", "eastbloc": {"kind": "yunost", "detune": 0.58, "sub": 0.34, "spread": 0.78, "cutoff": 0.68, "res": 0.36, "grit": 0.38}}], "amp": "a=24ms d=240ms s=0.88 r=240ms"},
+                    "fx": ["panbox kind=wobulator rate=0.36 depth=0.66 tone=0.66 shape=0.46 spread=0.82 mix=0.78"],
+                },
+                "score": t_yunost.finish(),
             },
 
-            # --- 5. MOTORIK FOUNDATION ---
+            # --- 4. ARCHIPELAGO x5 (INLINE) ---
             {
-                "name": "motorik-bass-svt",
+                "name": "archipelago-sasando",
+                "gain": "-5.6dB",
+                "pan": -0.26,
+                "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "sasando", "sustain": 0.80, "hall": 0.48, "spread": 0.74, "pluck": 0.68, "body": 0.74, "shimmer": 0.72}}], "amp": "a=2ms d=200ms s=0.86 r=180ms"}},
+                "score": t_sasando.finish(),
+            },
+            {
+                "name": "archipelago-kacapi",
+                "gain": "-5.6dB",
+                "pan": 0.24,
+                "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "kacapi", "sustain": 0.82, "hall": 0.50, "spread": 0.72, "pluck": 0.62, "body": 0.76, "shimmer": 0.68}}], "amp": "a=3ms d=220ms s=0.88 r=200ms"}},
+                "score": t_kacapi.finish(),
+            },
+            {
+                "name": "archipelago-hasapi",
+                "gain": "-5.6dB",
+                "pan": -0.18,
+                "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "hasapi", "sustain": 0.72, "hall": 0.44, "spread": 0.68, "pluck": 0.70, "body": 0.70, "shimmer": 0.60}}], "amp": "a=2ms d=180ms s=0.84 r=160ms"}},
+                "score": t_hasapi.finish(),
+            },
+            {
+                "name": "archipelago-trung",
+                "gain": "-6.0dB",
+                "pan": 0.26,
+                "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "trung", "sustain": 0.66, "hall": 0.46, "spread": 0.72, "pluck": 0.74, "body": 0.72, "shimmer": 0.64}}], "amp": "a=2ms d=160ms s=0.82 r=140ms"}},
+                "score": t_trung.finish(),
+            },
+            {
+                "name": "archipelago-gambang",
+                "gain": "-5.8dB",
+                "pan": -0.22,
+                "patch": {"synth": {"layers": [{"type": "archipelago", "archipelago": {"kind": "gambang", "sustain": 0.62, "hall": 0.44, "spread": 0.70, "pluck": 0.66, "body": 0.74, "shimmer": 0.58}}], "amp": "a=2ms d=150ms s=0.80 r=130ms"}},
+                "score": t_gambang.finish(),
+            },
+
+            # --- 5. MOTORIK FOUNDATION (5TH CABSIM AMPEG810 ON BASS + TR-909 KIT) ---
+            {
+                "name": "motorik-bass-ampeg810",
                 "gain": "-2.6dB",
                 "pan": 0.0,
-                "patch": {"extends": "bassamp-svt"},
+                "patch": {
+                    "extends": "bassamp-svt",
+                    "fx": ["cabsim kind=ampeg810 mic_pos=0.58 cone_drive=0.46 air=0.34 res=0.68 spread=0.38 mix=0.88"],
+                },
                 "score": t_bass.finish(),
             },
             {
