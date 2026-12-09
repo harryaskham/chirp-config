@@ -1,0 +1,20 @@
+{
+  "about": "2020 Korg opsix Altered-FM synthesizer with ring-modulation and deep harmonic wavefolder.",
+  "synth": {
+    "layers": [
+      {
+        "type": "modernfm",
+        "modernfm": {
+          "kind": "opsix",
+          "algo": 0.72,
+          "cutoff": 0.76,
+          "detune": 0.44,
+          "fold": 0.68,
+          "drive": 0.5,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=3ms d=190ms s=0.76 r=180ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "2023 Elta Music Solar 42F microtonal polyphonic ambient drone synthesizer with Polivoks warmth.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dronesynth",
+        "dronesynth": {
+          "kind": "solar42",
+          "warp": 0.56,
+          "cutoff": 0.62,
+          "drift": 0.44,
+          "sub": 0.66,
+          "drive": 0.48,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "a=50ms d=280ms s=0.90 r=280ms"
+  }
+}

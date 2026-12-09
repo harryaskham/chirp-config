@@ -1,0 +1,20 @@
+{
+  "about": "2023 Neutral Labs Elmyra 2 experimental wavefolder drone synth with gritty industrial harmonic fold.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dronesynth",
+        "dronesynth": {
+          "kind": "elmyra",
+          "warp": 0.72,
+          "cutoff": 0.68,
+          "drift": 0.42,
+          "sub": 0.52,
+          "drive": 0.62,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=24ms d=220ms s=0.86 r=220ms"
+  }
+}

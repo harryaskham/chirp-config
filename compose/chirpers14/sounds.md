@@ -1208,3 +1208,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/steppe-sape.yaml` | `type: steppe` | `sape` | Borneo Dayak carved meranti-wood river boat-lute with sustained fifth drone | `chirpers14-t8` v2 |
 | `patches/steppe-yueqin.yaml` | `type: steppe` | `yueqin` | Chinese round moon-guitar 4-string crisp opera yueqin lute | `chirpers14-t8` v2 |
 | `patches/steppe-sanshin.yaml` | `type: steppe` | `sanshin` | Okinawan Ryukyu python-skin 3-string tropical island sanshin lute | `chirpers14-t8` v2 |
+
+## Drone Synthesizers & Modern Altered-FM Synths (`dronesynth`, `modernfm`, pin `6a40a223`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/dronesynth-lyra8.yaml` | `type: dronesynth` | `lyra8` | 2016 SOMA Lyra-8 organismic cross-FM analog drone synthesizer with hyper-LFO drift | `chirpers14-t5` v6 |
+| `patches/dronesynth-strega.yaml` | `type: dronesynth` | `strega` | 2021 Make Noise Strega occult murky wavetable/filter drone synthesizer | `chirpers14-t5` v6 |
+| `patches/dronesynth-solar42.yaml` | `type: dronesynth` | `solar42` | 2023 Elta Music Solar 42F microtonal polyphonic ambient drone with Polivoks warmth | `chirpers14-t5` v6 |
+| `patches/dronesynth-elmyra.yaml` | `type: dronesynth` | `elmyra` | 2023 Neutral Labs Elmyra 2 gritty industrial wavefolder experimental drone synth | `chirpers14-t5` v6 |
+| `patches/dronesynth-hydrasynth.yaml` | `type: dronesynth` | `hydrasynth` | 2019 ASM Hydrasynth WaveScan + Mutant FM shimmering morphing digital pad | `chirpers14-t5` v6 |
+| `patches/modernfm-digitone.yaml` | `type: modernfm` | `digitone` | 2018 Elektron Digitone 4-op harmonic FM with 3-pole lowpass filter and warm overdrive | `chirpers14-t5` v6 |
+| `patches/modernfm-opsix.yaml` | `type: modernfm` | `opsix` | 2020 Korg opsix Altered-FM synthesizer with ring-mod and harmonic wavefolder | `chirpers14-t5` v6 |
+| `patches/modernfm-monomachine.yaml` | `type: modernfm` | `monomachine` | 2003 Elektron Monomachine metallic 12-bit FM+ digital grit lead and rhythm synth | `chirpers14-t5` v6 |
+| `patches/modernfm-op1.yaml` | `type: modernfm` | `op1` | 2011 Teenage Engineering OP-1 playful compact digital FM bell and chord synth | `chirpers14-t5` v6 |
+| `patches/modernfm-medusa.yaml` | `type: modernfm` | `medusa` | 2018 Polyend/Dreadbox Medusa dark hybrid digital FM and resonant analog bass/pad | `chirpers14-t5` v6 |

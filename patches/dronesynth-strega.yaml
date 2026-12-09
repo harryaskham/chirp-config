@@ -1,0 +1,20 @@
+{
+  "about": "2021 Make Noise Strega occult tactile wavetable/filter drone synth with dark murky edge.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dronesynth",
+        "dronesynth": {
+          "kind": "strega",
+          "warp": 0.68,
+          "cutoff": 0.54,
+          "drift": 0.52,
+          "sub": 0.54,
+          "drive": 0.6,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=45ms d=260ms s=0.86 r=260ms"
+  }
+}

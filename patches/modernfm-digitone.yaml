@@ -1,0 +1,20 @@
+{
+  "about": "2018 Elektron Digitone 4-op harmonic FM synthesizer with 3-pole lowpass filter and warm overdrive.",
+  "synth": {
+    "layers": [
+      {
+        "type": "modernfm",
+        "modernfm": {
+          "kind": "digitone",
+          "algo": 0.64,
+          "cutoff": 0.7,
+          "detune": 0.42,
+          "fold": 0.56,
+          "drive": 0.52,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=4ms d=200ms s=0.78 r=180ms"
+  }
+}

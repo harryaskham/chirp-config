@@ -1,0 +1,20 @@
+{
+  "about": "2016 SOMA Lyra-8 organismic cross-FM analog drone synthesizer with hyper-LFO choral drift.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dronesynth",
+        "dronesynth": {
+          "kind": "lyra8",
+          "warp": 0.64,
+          "cutoff": 0.66,
+          "drift": 0.48,
+          "sub": 0.6,
+          "drive": 0.56,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "a=40ms d=260ms s=0.88 r=260ms"
+  }
+}

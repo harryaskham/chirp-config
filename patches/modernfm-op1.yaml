@@ -1,0 +1,20 @@
+{
+  "about": "2011 Teenage Engineering OP-1 quirky playful compact digital FM bell and chord synthesizer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "modernfm",
+        "modernfm": {
+          "kind": "op1",
+          "algo": 0.58,
+          "cutoff": 0.68,
+          "detune": 0.48,
+          "fold": 0.46,
+          "drive": 0.42,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=4ms d=210ms s=0.78 r=180ms"
+  }
+}

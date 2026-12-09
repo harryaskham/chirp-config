@@ -1,0 +1,20 @@
+{
+  "about": "2003 Elektron Monomachine metallic 12-bit FM+ digital grit lead and rhythmic percussive synth.",
+  "synth": {
+    "layers": [
+      {
+        "type": "modernfm",
+        "modernfm": {
+          "kind": "monomachine",
+          "algo": 0.66,
+          "cutoff": 0.72,
+          "detune": 0.38,
+          "fold": 0.6,
+          "drive": 0.56,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=2ms d=170ms s=0.72 r=150ms"
+  }
+}
