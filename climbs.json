@@ -10508,7 +10508,7 @@
     {
       "id": "chirpers14-t7",
       "song": "songs/chirpers14-t7.yaml",
-      "reference": "chirpers — C-Minor Dub Sound-System & Minimalist Glass-Phase — Tape Dub, UK 2-Step & Bellows-Pipe Phase Lattices",
+      "reference": "chirpers — C-Minor Dub Sound-System & Minimalist Glass-Phase — Synth Drums, Steppe Lute Phase Lattices & Rotary Dub Keys",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
@@ -10529,7 +10529,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Tape Dub, UK 2-Step & Bellows-Pipe Phase Lattices",
+        "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Synth Drums, Steppe Lute Phase Lattices & Rotary Dub Keys",
         "track": 7,
         "year": 2026
       },
