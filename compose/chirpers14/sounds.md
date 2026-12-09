@@ -1038,3 +1038,13 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/echobox-sde3000.yaml` | `type: epiano` + `echobox` | `rhodes` + `sde3000` | 1983 Roland SDE-3000 12-bit modulated rack delay on Rhodes electric piano | `chirpers14-t2` v20 |
 | `patches/echobox-tc2290.yaml` | `type: eguitar` + `echobox` | `lespaul` + `tc2290` | 1985 TC Electronic 2290 dynamic ducking pan-modulated rack delay on Les Paul | `chirpers14-t2` v20 |
 | `patches/echobox-pcm42.yaml` | `type: analog` + `echobox` | `juno` + `pcm42` | 1981 Lexicon PCM-42 12-bit soft-clipping studio rack delay on Juno | `chirpers14-t2` v20 |
+
+## 1930-1955 Iconic Physical Acoustic Guitars (`acguitar`, pin `40f73d35`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/acguitar-d28.yaml` | `type: acguitar` | `d28` | 1937 Martin D-28 Herringbone Dreadnought Sitka spruce + rosewood booming A0/T1 body | `chirpers14-t3` v13 |
+| `patches/acguitar-j45.yaml` | `type: acguitar` | `j45` | 1942 Gibson J-45 Slope-Shoulder Workhorse warm dry mahogany midrange punch | `chirpers14-t3` v13 |
+| `patches/acguitar-om28.yaml` | `type: acguitar` | `om28` | 1930 Martin OM-28 Fingerstyle Orchestra Model balanced spruce/rosewood projection | `chirpers14-t3` v13 |
+| `patches/acguitar-gypsy.yaml` | `type: acguitar` | `gypsy` | 1936 Selmer Maccaferri Petite-Bouche Gypsy Jazz Django horn midrange & la pompe snap | `chirpers14-t3` v13 |
+| `patches/acguitar-blanca.yaml` | `type: acguitar` | `blanca` | 1955 Santos Hernandez Blanca Cypress Flamenco fast nylon snap & fret sizzle | `chirpers14-t3` v13 |

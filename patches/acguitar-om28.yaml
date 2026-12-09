@@ -1,0 +1,23 @@
+{
+  "about": "1930 Martin OM-28 Fingerstyle Orchestra Model acoustic guitar (balanced spruce/rosewood projection, Engine Climb #76).",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "om28",
+          "pickpos": 0.58,
+          "mute": 0.0,
+          "body": 0.70,
+          "pick": 0.56,
+          "sustain": 0.74,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.90 r=240ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.44 damp=0.44 spin=0.24 predelay=0.14 spread=0.72 mix=0.18"
+  ]
+}

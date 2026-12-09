@@ -1,0 +1,23 @@
+{
+  "about": "1955 Santos Hernandez Blanca Cypress Flamenco guitar (fast nylon snap, fret sizzle & golpe body, Engine Climb #76).",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "blanca",
+          "pickpos": 0.64,
+          "mute": 0.08,
+          "body": 0.72,
+          "pick": 0.74,
+          "sustain": 0.64,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=1.5ms d=160ms s=0.84 r=170ms"
+  },
+  "fx": [
+    "chamber kind=goldstar decay=0.36 damp=0.46 spin=0.20 predelay=0.10 spread=0.66 mix=0.16"
+  ]
+}

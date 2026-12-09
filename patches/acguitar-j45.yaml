@@ -1,0 +1,23 @@
+{
+  "about": "1942 Gibson J-45 Slope-Shoulder Workhorse acoustic guitar (warm dry mahogany midrange punch, Engine Climb #76).",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "j45",
+          "pickpos": 0.54,
+          "mute": 0.06,
+          "body": 0.74,
+          "pick": 0.68,
+          "sustain": 0.68,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=2ms d=200ms s=0.88 r=190ms"
+  },
+  "fx": [
+    "chamber kind=goldstar decay=0.38 damp=0.48 spin=0.20 predelay=0.12 spread=0.66 mix=0.16"
+  ]
+}
