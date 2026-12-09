@@ -1,0 +1,26 @@
+{
+  "about": "2007 Maag Audio EQ4 silky phase-coherent Air Band shelf on Rhodes electric piano",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "mastereq",
+      "kind": "maag",
+      "low": 0.58,
+      "mid": 0.5,
+      "air": 0.86,
+      "drive": 0.34,
+      "spread": 0.6,
+      "mix": 0.92
+    }
+  ]
+}

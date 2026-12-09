@@ -1,0 +1,26 @@
+{
+  "about": "1998 SPL Transient Designer 4 differential Attack & Sustain punch on TR-909",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr909"
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "transbox",
+      "kind": "spl",
+      "attack": 0.84,
+      "sustain": 0.56,
+      "tone": 0.74,
+      "drive": 0.36,
+      "spread": 0.58,
+      "mix": 0.9
+    }
+  ]
+}

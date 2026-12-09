@@ -1,0 +1,30 @@
+{
+  "about": "1999 Manley Massive Passive parallel all-tube LC inductor EQ on Prophet-5 pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5",
+          "cutoff": 0.68,
+          "res": 0.22,
+          "drive": 0.24,
+          "spread": 0.55
+        }
+      }
+    ],
+    "amp": "12ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "mastereq",
+      "kind": "massive",
+      "low": 0.72,
+      "mid": 0.56,
+      "air": 0.7,
+      "drive": 0.6,
+      "spread": 0.58,
+      "mix": 0.92
+    }
+  ]
+}

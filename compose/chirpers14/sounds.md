@@ -1048,3 +1048,33 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/acguitar-om28.yaml` | `type: acguitar` | `om28` | 1930 Martin OM-28 Fingerstyle Orchestra Model balanced spruce/rosewood projection | `chirpers14-t3` v13 |
 | `patches/acguitar-gypsy.yaml` | `type: acguitar` | `gypsy` | 1936 Selmer Maccaferri Petite-Bouche Gypsy Jazz Django horn midrange & la pompe snap | `chirpers14-t3` v13 |
 | `patches/acguitar-blanca.yaml` | `type: acguitar` | `blanca` | 1955 Santos Hernandez Blanca Cypress Flamenco fast nylon snap & fret sizzle | `chirpers14-t3` v13 |
+
+## 1967-1995 Iconic Hardware Inductor, Optical & Dual-Formant Wah Pedals (`wahbox`, pin `ef7deec9`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/wahbox-crybaby.yaml` | `type: eguitar` + `wahbox` | `strat` + `crybaby` | 1967 Red Fasel iron-core inductor wah sweep over 1954 Stratocaster | `chirpers14-t5` v4 |
+| `patches/wahbox-vox846.yaml` | `type: eguitar` + `wahbox` | `es335` + `vox846` | 1967 Vox V846 / Clyde McCoy Halo warm vocal inductor wah over ES-335 | `chirpers14-t5` v4 |
+| `patches/wahbox-wh10.yaml` | `type: eguitar` + `wahbox` | `lespaul` + `wh10` | 1987 Ibanez WH10 wide-throw screaming op-amp wah over Les Paul | `chirpers14-t5` v4 |
+| `patches/wahbox-morley.yaml` | `type: eguitar` + `wahbox` | `jaguar` + `morley` | 1974 Morley Power Wah electro-optical clean boost wah over Jaguar | `chirpers14-t5` v4 |
+| `patches/wahbox-qzone.yaml` | `type: eguitar` + `wahbox` | `tele` + `qzone` | Dual-formant cocked-wah vowel sculptor over 1952 Telecaster | `chirpers14-t5` v4 |
+
+## Concert Cimbaloms & Zithers, Mastering EQs & Transient Shapers (`cimbalom`, `mastereq`, `transbox`, pin `ef7deec9`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/cimbalom-cimbalom.yaml` | `type: cimbalom` | `cimbalom` | 1874 Schunda Hungarian 125-string pedal-damped steel concert cimbalom | `chirpers14-t4` v12 |
+| `patches/cimbalom-yangqin.yaml` | `type: cimbalom` | `yangqin` | Chinese classical curved bamboo-beater multi-course yangqin | `chirpers14-t4` v12 |
+| `patches/cimbalom-bandura.yaml` | `type: cimbalom` | `bandura` | 65-string Ukrainian concert bandura harp-lute | `chirpers14-t4` v12 |
+| `patches/cimbalom-kantele.yaml` | `type: cimbalom` | `kantele` | 38-string Finnish birch concert kantele with metallic varras-pin shimmer | `chirpers14-t4` v12 |
+| `patches/cimbalom-psaltery.yaml` | `type: cimbalom` | `psaltery` | Medieval trapezoidal spruce box psaltery with quill-plucked wire courses | `chirpers14-t4` v12 |
+| `patches/mastereq-maag.yaml` | `type: epiano` + `mastereq` | `rhodes` + `maag` | 2007 Maag Audio EQ4 40 kHz Air Band shelf on Rhodes | `chirpers14-t4` v12 |
+| `patches/mastereq-massive.yaml` | `type: analog` + `mastereq` | `prophet5` + `massive` | 1999 Manley Massive Passive parallel all-tube LC EQ on Prophet-5 | `chirpers14-t4` v12 |
+| `patches/mastereq-baxandall.yaml` | `type: analog` + `mastereq` | `juno` + `baxandall` | 1952 Baxandall / Dangerous BAX audiophile shelving tilt on Juno | `chirpers14-t4` v12 |
+| `patches/mastereq-sonicmax.yaml` | `type: struck` + `mastereq` | `clavinet` + `sonicmax` | 1985 BBE Sonic Maximizer 482i 3-band phase alignment on clavinet | `chirpers14-t4` v12 |
+| `patches/mastereq-gml8200.yaml` | `type: acguitar` + `mastereq` | `d28` + `gml8200` | 1982 George Massenburg GML 8200 Class-A parallel EQ on Martin D-28 | `chirpers14-t4` v12 |
+| `patches/transbox-spl.yaml` | `type: drumbox` + `transbox` | `tr909` + `spl` | 1998 SPL Transient Designer 4 differential Attack/Sustain punch on TR-909 | `chirpers14-t4` v12 |
+| `patches/transbox-listenmic.yaml` | `type: drumbox` + `transbox` | `tr808` + `listenmic` | 1979 SSL 4000E Listen-Mic drum room-exploder on TR-808 | `chirpers14-t4` v12 |
+| `patches/transbox-nycomp.yaml` | `type: latinperc` + `transbox` | `timbales` + `nycomp` | New York parallel drum-buss smash on Afro-Cuban timbales | `chirpers14-t4` v12 |
+| `patches/transbox-drawmer.yaml` | `type: ebass` + `transbox` | `pbass` + `drawmer` | 1982 Drawmer DS201 frequency-keyed expander tightening P-Bass | `chirpers14-t4` v12 |
+| `patches/transbox-envelope.yaml` | `type: eguitar` + `transbox` | `tele` + `envelope` | Dual-band <400 Hz body + >400 Hz snap transient sculptor on Telecaster | `chirpers14-t4` v12 |

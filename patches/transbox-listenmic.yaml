@@ -1,0 +1,26 @@
+{
+  "about": "1979 SSL 4000E Talkback / Listen-Mic ultra-fast drum room-exploder on TR-808",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr808"
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "transbox",
+      "kind": "listenmic",
+      "attack": 0.76,
+      "sustain": 0.78,
+      "tone": 0.68,
+      "drive": 0.56,
+      "spread": 0.56,
+      "mix": 0.88
+    }
+  ]
+}

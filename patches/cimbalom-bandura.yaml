@@ -1,0 +1,20 @@
+{
+  "about": "65-string Ukrainian concert bandura harp-lute with resonant bass & treble courses",
+  "synth": {
+    "layers": [
+      {
+        "type": "cimbalom",
+        "cimbalom": {
+          "kind": "bandura",
+          "courses": 0.64,
+          "body": 0.7,
+          "spread": 0.72,
+          "hammer": 0.56,
+          "damp": 0.14,
+          "shimmer": 0.66
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

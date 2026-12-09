@@ -1,0 +1,20 @@
+{
+  "about": "38-string Finnish birch concert kantele with metallic varras-pin shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "cimbalom",
+        "cimbalom": {
+          "kind": "kantele",
+          "courses": 0.6,
+          "body": 0.68,
+          "spread": 0.74,
+          "hammer": 0.52,
+          "damp": 0.12,
+          "shimmer": 0.74
+        }
+      }
+    ],
+    "amp": "4ms 0 1 280ms"
+  }
+}

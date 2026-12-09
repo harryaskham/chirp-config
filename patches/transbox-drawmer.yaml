@@ -1,0 +1,26 @@
+{
+  "about": "1982 Drawmer DS201 frequency-keyed studio expander tightening P-Bass pluck",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "transbox",
+      "kind": "drawmer",
+      "attack": 0.74,
+      "sustain": 0.42,
+      "tone": 0.7,
+      "drive": 0.3,
+      "spread": 0.48,
+      "mix": 0.88
+    }
+  ]
+}

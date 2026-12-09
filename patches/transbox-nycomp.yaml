@@ -1,0 +1,32 @@
+{
+  "about": "New York parallel smiling-EQ drum-buss smash on Afro-Cuban timbales",
+  "synth": {
+    "layers": [
+      {
+        "type": "latinperc",
+        "latinperc": {
+          "kind": "timbales",
+          "rim": 0.56,
+          "room": 0.44,
+          "spread": 0.68,
+          "stroke": 0.54,
+          "tone": 0.7,
+          "damp": 0.16
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "transbox",
+      "kind": "nycomp",
+      "attack": 0.78,
+      "sustain": 0.72,
+      "tone": 0.74,
+      "drive": 0.5,
+      "spread": 0.58,
+      "mix": 0.9
+    }
+  ]
+}

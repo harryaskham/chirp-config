@@ -1,0 +1,32 @@
+{
+  "about": "Dual-band <400 Hz chest body + >400 Hz snap-crack transient sculptor on Telecaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.84,
+          "mute": 0.12,
+          "tone": 0.84,
+          "pick": 0.74,
+          "sustain": 0.64,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "transbox",
+      "kind": "envelope",
+      "attack": 0.84,
+      "sustain": 0.6,
+      "tone": 0.76,
+      "drive": 0.4,
+      "spread": 0.6,
+      "mix": 0.9
+    }
+  ]
+}

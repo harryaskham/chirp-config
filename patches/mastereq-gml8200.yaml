@@ -1,0 +1,32 @@
+{
+  "about": "1982 George Massenburg GML 8200 Class-A discrete parallel mastering EQ on Martin D-28",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "d28",
+          "pickpos": 0.54,
+          "mute": 0.0,
+          "body": 0.76,
+          "pick": 0.64,
+          "sustain": 0.72,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "mastereq",
+      "kind": "gml8200",
+      "low": 0.6,
+      "mid": 0.3,
+      "air": 0.78,
+      "drive": 0.24,
+      "spread": 0.5,
+      "mix": 0.92
+    }
+  ]
+}

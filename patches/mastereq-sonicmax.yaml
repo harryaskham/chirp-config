@@ -1,0 +1,32 @@
+{
+  "about": "1985 BBE Sonic Maximizer 482i 3-band phase-aligned Lo-Contour + Process on clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet",
+          "strike_pos": 0.25,
+          "hardness": 0.68,
+          "pickup": 0.56,
+          "damper": 0.24,
+          "mech": 0.26,
+          "decay": 1.2
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "mastereq",
+      "kind": "sonicmax",
+      "low": 0.72,
+      "mid": 0.52,
+      "air": 0.82,
+      "drive": 0.4,
+      "spread": 0.56,
+      "mix": 0.92
+    }
+  ]
+}

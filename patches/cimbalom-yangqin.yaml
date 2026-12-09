@@ -1,0 +1,20 @@
+{
+  "about": "Chinese classical curved bamboo-beater multi-course bronze/steel yangqin",
+  "synth": {
+    "layers": [
+      {
+        "type": "cimbalom",
+        "cimbalom": {
+          "kind": "yangqin",
+          "courses": 0.76,
+          "body": 0.64,
+          "spread": 0.78,
+          "hammer": 0.8,
+          "damp": 0.16,
+          "shimmer": 0.82
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

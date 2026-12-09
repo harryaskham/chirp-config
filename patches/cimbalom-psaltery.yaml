@@ -1,0 +1,20 @@
+{
+  "about": "Medieval/Renaissance trapezoidal spruce box psaltery with quill-plucked wire courses",
+  "synth": {
+    "layers": [
+      {
+        "type": "cimbalom",
+        "cimbalom": {
+          "kind": "psaltery",
+          "courses": 0.78,
+          "body": 0.62,
+          "spread": 0.76,
+          "hammer": 0.82,
+          "damp": 0.18,
+          "shimmer": 0.78
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "about": "1952 Baxandall / Dangerous BAX audiophile shelving tilt on Juno synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno",
+          "cutoff": 0.72,
+          "res": 0.22,
+          "drive": 0.22,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "10ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "mastereq",
+      "kind": "baxandall",
+      "low": 0.42,
+      "mid": 0.5,
+      "air": 0.82,
+      "drive": 0.28,
+      "spread": 0.52,
+      "mix": 0.9
+    }
+  ]
+}
