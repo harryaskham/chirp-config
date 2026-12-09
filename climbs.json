@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — G-Major Motorik — Concert Cimbaloms, Classic Wah Pedals, Transient Shapers & Mastering EQs",
+      "reference": "chirpers — G-Major Motorik Carnival — World Mallets, Latin Strings, Stompbox Compressors, Saxophones, Archtops & Tube Preamps",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "G-Major Motorik — Concert Cimbaloms, Classic Wah Pedals, Transient Shapers & Mastering EQs",
+        "title": "G-Major Motorik Carnival — World Mallets, Latin Strings, Stompbox Compressors, Saxophones, Archtops & Tube Preamps",
         "track": 5,
         "year": 2026
       },
