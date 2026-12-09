@@ -1,0 +1,27 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "16ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "andean": {
+     "breath": 0.44,
+     "hall": 0.44,
+     "kind": "tarka",
+     "spread": 0.68,
+     "tara": 0.76,
+     "vib": 0.4
+    },
+    "type": "andean"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from G-Major Motorik Carnival \u2014 Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds v6 (track andean-tarka): every extends and override resolved, so it stands by itself."
+}
