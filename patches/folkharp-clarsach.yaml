@@ -1,0 +1,20 @@
+{
+  "about": "Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "folkharp",
+        "folkharp": {
+          "kind": "clarsach",
+          "pluck": 0.72,
+          "shimmer": 0.62,
+          "damp": 0.16,
+          "body": 0.68,
+          "hall": 0.44,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.88 r=240ms"
+  }
+}

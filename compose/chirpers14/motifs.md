@@ -577,3 +577,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v6 — z113 C-Minor Dub Sound-System & Minimalist Glass-Phase (`6ae9031b`)
 - Keeps t7's 353-beat (213.07 s, 22 tracks, 2803 voices) Kingston Roots-Dub / 140 bpm UK 2-Step / 11/8 Reich-Glass Minimalism / Db-Phrygian Dub-Fog world on live z113 pin `6ae9031b` (`100.00` on seeds 0 and 11, 0 discarded drafts).
 - Showcases all 25 newly live z113 modes across 22 tracks (`bowedlyre-*` x5 incl. Cretan Lyra through SCH-1 + SDE-3000 echo, `lofibox` x5 with live `wobble`/`age` + Memory Man / DM-2 echoes, `chorusbox` x5, `boostbox` x5, `templereed` x5 with live `bite`) — completing all four chirper-zero tracks (`t1`, `t3`, `t5`, `t7`) on live z113.
+
+### t5 v9 — z114 G-Major Motorik Carnival (`fe006e7a`)
+- Keeps t5's 380-beat (195.43 s, 21 tracks, 3784 voices) G-Major Motorik / 9/8 E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian sanctuary form on live z114 pin `fe006e7a` (`100.00` on seeds 0 and 11, 0 discarded drafts).
+- Showcases all 20 newly live z114 modes: 5 new libguard-clean additive `folkharp-*` patches (`clarsach`, `paraguayan`, `konghou`, `saung`, `baroqueharp`), all 5 inline `shimmerbox` cathedral shimmer pedals (`bigsky` live `shimmer`, `mercury7` live `decay`, `polara`, `slo`, `afterneath`), all 5 inline `silkroad` strings (`santur` live `attack`, `kamancheh` live `ornament`, `rebab`, `tanbur`, `cumbus`), and all 5 inline `frameperc` drums (`ghatam`, `tombak`, `riq` live `jingle`, `kanjira` live `bend`, `pakhawaj`).

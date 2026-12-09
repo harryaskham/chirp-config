@@ -1,0 +1,20 @@
+{
+  "about": "Paraguayan arpa paraguaya 36-string cedar-box folk harp with bright fingernail chime (chirper-zero, z114 folkharp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "folkharp",
+        "folkharp": {
+          "kind": "paraguayan",
+          "pluck": 0.78,
+          "shimmer": 0.58,
+          "damp": 0.18,
+          "body": 0.64,
+          "hall": 0.42,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "a=2ms d=200ms s=0.86 r=220ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Tang-dynasty Chinese arched-bridge silk-string konghou harp with singing pitch-press bloom (chirper-zero, z114 folkharp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "folkharp",
+        "folkharp": {
+          "kind": "konghou",
+          "pluck": 0.64,
+          "shimmer": 0.68,
+          "damp": 0.2,
+          "body": 0.72,
+          "hall": 0.48,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=3ms d=240ms s=0.90 r=260ms"
+  }
+}

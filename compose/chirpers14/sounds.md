@@ -1292,3 +1292,8 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/boostbox-fa1.yaml` | `type: eguitar` + `boostbox` | `tele` + `fa1` | 1984 Boss FA-1 discrete JFET belt-clip preamp lifting sparkling Telecaster | `chirpers14-t4` v14 |
 | `patches/boostbox-ge7.yaml` | `type: eguitar` + `boostbox` | `lespaul` + `ge7` | 1981 Boss GE-7 7-band stompbox graphic EQ mid-contouring Les Paul lead | `chirpers14-t4` v14 |
 | `patches/boostbox-superhardon.yaml` | `type: analog` + `boostbox` | `prophet5` + `superhardon` | 1998 Z.Vex Super Hard On 5-MOhm MOSFET bright glass booster on Prophet-5 | `chirpers14-t4` v14 |
+| `patches/folkharp-clarsach.yaml` | `type: folkharp` | `clarsach` | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp | `chirpers14-t5` v9 |
+| `patches/folkharp-paraguayan.yaml` | `type: folkharp` | `paraguayan` | Paraguayan arpa paraguaya 36-string cedar-box harp with bright fingernail chime | `chirpers14-t5` v9 |
+| `patches/folkharp-konghou.yaml` | `type: folkharp` | `konghou` | Tang-dynasty Chinese arched-bridge silk-string konghou harp | `chirpers14-t5` v9 |
+| `patches/folkharp-saung.yaml` | `type: folkharp` | `saung` | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard | `chirpers14-t5` v9 |
+| `patches/folkharp-baroqueharp.yaml` | `type: folkharp` | `baroqueharp` | 17th-century Italian arpa doppia / Welsh triple-strung gut baroque harp | `chirpers14-t5` v9 |

@@ -1,0 +1,20 @@
+{
+  "about": "Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard (chirper-zero, z114 folkharp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "folkharp",
+        "folkharp": {
+          "kind": "saung",
+          "pluck": 0.56,
+          "shimmer": 0.52,
+          "damp": 0.22,
+          "body": 0.76,
+          "hall": 0.46,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "a=4ms d=240ms s=0.88 r=240ms"
+  }
+}

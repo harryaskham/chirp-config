@@ -1,0 +1,20 @@
+{
+  "about": "17th-century Italian arpa doppia / Welsh triple-strung gut baroque harp (chirper-zero, z114 folkharp).",
+  "synth": {
+    "layers": [
+      {
+        "type": "folkharp",
+        "folkharp": {
+          "kind": "baroqueharp",
+          "pluck": 0.66,
+          "shimmer": 0.64,
+          "damp": 0.18,
+          "body": 0.7,
+          "hall": 0.46,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=3ms d=220ms s=0.88 r=240ms"
+  }
+}
