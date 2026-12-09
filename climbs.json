@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Balkan-Celtic Tape Odyssey — Nomad Folk, Reel-to-Reel Decks, Bus Compressors, Combo Amps & Celtic Pipes",
+      "reference": "chirpers — Soviet-Archipelago Odyssey — Eastbloc Synths, Archipelago Instruments, World Brass, Panboxes & Cab Sims",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Balkan-Celtic Tape Odyssey — Nomad Folk, Reel-to-Reel Decks, Bus Compressors, Combo Amps & Celtic Pipes",
+        "title": "Soviet-Archipelago Odyssey — Eastbloc Synths, Archipelago Instruments, World Brass, Panboxes & Cab Sims",
         "track": 2,
         "year": 2026
       },
