@@ -1,0 +1,24 @@
+{
+ "fx": [
+  {
+   "air": 0.28,
+   "drive": 0.16,
+   "kind": "baxandall",
+   "low": 0.62,
+   "mid": 0.44,
+   "mix": 0.86,
+   "spread": 0.54,
+   "type": "mastereq"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "60ms",
+   "r": "500ms"
+  },
+  "layers": [
+   {}
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from Budapest Dulcimers, Studio Mastering EQs, Transient Shapers & Wah Pedals v12 (track mastereq_baxandall_valley): every extends and override resolved, so it stands by itself."
+}
