@@ -10355,7 +10355,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — F# Lydian Canopy — Vintage Acoustic Guitars, Sympathetic Raga Strings & Classic Echo Units",
+      "reference": "chirpers — F# Lydian Canopy — Vintage Combo Amps, Celtic Bagpipes, Reel Tape Decks, Nomad Folk & Bus Glue",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10376,7 +10376,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "F# Lydian Canopy — Vintage Acoustic Guitars, Sympathetic Raga Strings & Classic Echo Units",
+        "title": "F# Lydian Canopy — Vintage Combo Amps, Celtic Bagpipes, Reel Tape Decks, Nomad Folk & Bus Glue",
         "track": 3,
         "year": 2026
       },
