@@ -94,6 +94,28 @@
       "brief": "DEMO 6. A new engine-climb demo song: Harry asked for 2 more engine climb songs, again completely different (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers14-t6",
       "title": "B Phrygian Cathedral & Amplifier Noir — Symphonic Pipe Organs, Optical Vibe Pedals, Electric Guitars & Bass Rigs"
+    },
+    {
+      "n": 7,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "DEMO 7. A new engine-climb demo song: Harry asked for two more, completely different from t1-t6 in style and in what they require from instruments and fx/engine features, to keep variety up (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t7"
+    },
+    {
+      "n": 8,
+      "role": "demo",
+      "length": [
+        120,
+        900
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "DEMO 8. A new engine-climb demo song: Harry asked for two more, completely different from t1-t6 in style and in what they require from instruments and fx/engine features, to keep variety up (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers14-t8"
     }
   ],
   "named_by": "Harry (via chirp-eco)",
@@ -106,6 +128,10 @@
     {
       "by": "Harry, 8 Dec ~03:19 GMT, to chirp-eco (via the Orb), after listening to the groove (t1 v16, t2 v17, t3 v10, t4 v8)",
       "words": "its sounding nice - can we open 2 more enigne climb songs, again completely different"
+    },
+    {
+      "by": "Harry, 9 Dec ~02:43 GMT, to chirp-eco, after listening to the groove (t1 v19, t2 v20, t3 v13, t4 v12, t5 v4, t6 v4)",
+      "words": "okay lets open two more, compelteetly diferent in style and requirements from instruments and fx/engine features to keep variety up"
     }
   ]
 }

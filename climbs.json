@@ -10504,6 +10504,64 @@
         "at": "2026-12-08T20:35:00Z",
         "who": "harry@pocket4-nixos"
       }
+    },
+    {
+      "id": "chirpers14-t7",
+      "song": "songs/chirpers14-t7.yaml",
+      "reference": "chirpers — Track 7 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 7 (untitled)",
+        "track": 7,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-09T02:43:56Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 7. A new engine-climb demo song: Harry asked for two more, completely different from t1-t6 in style and in what they require from instruments and fx/engine features, to keep variety up (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers14-t8",
+      "song": "songs/chirpers14-t8.yaml",
+      "reference": "chirpers — Track 8 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "instrument demos (styles and fx may change between sections)",
+      "mode": "compose",
+      "album": "chirpers14",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Demo Tape",
+        "title": "Track 8 (untitled)",
+        "track": 8,
+        "year": 2026
+      },
+      "requested": {
+        "by": "harry@pocket4-nixos",
+        "at": "2026-12-09T02:43:56Z",
+        "note": "COMPOSE (demo, 120-900 s): DEMO 8. A new engine-climb demo song: Harry asked for two more, completely different from t1-t6 in style and in what they require from instruments and fx/engine features, to keep variety up (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Demo Tape"
