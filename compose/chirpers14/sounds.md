@@ -1193,3 +1193,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/synthdrum-norddrum.yaml` | `type: synthdrum` | `norddrum` | 2012 Clavia Nord Drum physical click and virtual-analog harmonic tuned percussion | `chirpers14-t3` v15 |
 | `patches/synthdrum-tempest.yaml` | `type: synthdrum` | `tempest` | 2011 Dave Smith / Roger Linn Tempest dual-oscillator Curtis LP analog drum synthesizer | `chirpers14-t3` v15 |
 | `patches/synthdrum-pulsar23.yaml` | `type: synthdrum` | `pulsar23` | 2020 SOMA Pulsar-23 organismic analog drum with warped diode shaper and sub growl | `chirpers14-t3` v15 |
+
+## Keyboard/Organ/Jazz-Box Amplifier Cabinets & Central-Asian/Borneo/Pacific Steppe Lutes (`keyamp`, `steppe`, pin `cfeff1e9`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/keyamp-leslie122.yaml` | `type: epiano` + `keyamp` | `rhodes` + `leslie122` | 1961 Leslie 122 40W 6550 walnut tube organ cabinet swirling Rhodes chords | `chirpers14-t8` v2 |
+| `patches/keyamp-leslie147.yaml` | `type: analog` + `keyamp` | `prophet5` + `leslie147` | 1963 Leslie 147 brighter rock/gospel organ cabinet driving Prophet-5 lead | `chirpers14-t8` v2 |
+| `patches/keyamp-wurli200.yaml` | `type: struck` + `keyamp` | `clavinet` + `wurli200` | 1968 Wurlitzer 200A twin 4x8 oval-speaker bark & 6 Hz optical vibrato on Clavinet | `chirpers14-t8` v2 |
+| `patches/keyamp-polytone.yaml` | `type: archtop` + `keyamp` | `gibsonl5` + `polytone` | 1972 Polytone Mini-Brute IV dark velvet 15-inch jazz amp warming Gibson L-5 | `chirpers14-t8` v2 |
+| `patches/keyamp-rolandkc.yaml` | `type: analog` + `keyamp` | `juno` + `rolandkc` | 1996 Roland KC-550 high-headroom full-range 15-inch + horn monitor on Juno | `chirpers14-t8` v2 |
+| `patches/steppe-dombra.yaml` | `type: steppe` | `dombra` | Kazakh 2-string long-necked steppe horse-gallop kui dombra lute | `chirpers14-t8` v2 |
+| `patches/steppe-komuz.yaml` | `type: steppe` | `komuz` | Kyrgyz 3-string fretless apricot-wood nomad komuz lute | `chirpers14-t8` v2 |
+| `patches/steppe-sape.yaml` | `type: steppe` | `sape` | Borneo Dayak carved meranti-wood river boat-lute with sustained fifth drone | `chirpers14-t8` v2 |
+| `patches/steppe-yueqin.yaml` | `type: steppe` | `yueqin` | Chinese round moon-guitar 4-string crisp opera yueqin lute | `chirpers14-t8` v2 |
+| `patches/steppe-sanshin.yaml` | `type: steppe` | `sanshin` | Okinawan Ryukyu python-skin 3-string tropical island sanshin lute | `chirpers14-t8` v2 |

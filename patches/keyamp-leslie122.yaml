@@ -1,0 +1,26 @@
+{
+  "about": "1961 Leslie 122 40W 6550 walnut tube organ cabinet swirling Rhodes chords",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "8ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "keyamp",
+      "kind": "leslie122",
+      "drive": 0.52,
+      "motion": 0.68,
+      "tone": 0.62,
+      "cab": 0.82,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

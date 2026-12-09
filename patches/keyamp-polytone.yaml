@@ -1,0 +1,32 @@
+{
+  "about": "1972 Polytone Mini-Brute IV dark velvet 15-inch jazz amp warming Gibson L-5 archtop",
+  "synth": {
+    "layers": [
+      {
+        "type": "archtop",
+        "archtop": {
+          "kind": "gibsonl5",
+          "chamber": 0.74,
+          "sustain": 0.74,
+          "spread": 0.54,
+          "glide": 0.2,
+          "tone": 0.54,
+          "pick": 0.48
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "keyamp",
+      "kind": "polytone",
+      "drive": 0.34,
+      "motion": 0.18,
+      "tone": 0.46,
+      "cab": 0.84,
+      "spread": 0.64,
+      "mix": 0.94
+    }
+  ]
+}

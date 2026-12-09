@@ -1,0 +1,20 @@
+{
+  "about": "Kazakh 2-string long-necked steppe horse-gallop kui dombra lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "steppe",
+        "steppe": {
+          "kind": "dombra",
+          "body": 0.72,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "strum": 0.62,
+          "bright": 0.64,
+          "drone": 0.5
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Chinese round moon-guitar 4-string crisp opera yueqin lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "steppe",
+        "steppe": {
+          "kind": "yueqin",
+          "body": 0.74,
+          "sustain": 0.66,
+          "spread": 0.72,
+          "strum": 0.74,
+          "bright": 0.84,
+          "drone": 0.36
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": "1963 Leslie 147 brighter rock/gospel organ cabinet driving Prophet-5 lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "keyamp",
+      "kind": "leslie147",
+      "drive": 0.6,
+      "motion": 0.74,
+      "tone": 0.76,
+      "cab": 0.84,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

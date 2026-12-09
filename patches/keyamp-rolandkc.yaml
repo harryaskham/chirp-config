@@ -1,0 +1,26 @@
+{
+  "about": "1996 Roland KC-550 high-headroom full-range 15-inch + horn keyboard monitor on Juno",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno"
+        }
+      }
+    ],
+    "amp": "10ms 0 1 300ms"
+  },
+  "fx": [
+    {
+      "type": "keyamp",
+      "kind": "rolandkc",
+      "drive": 0.3,
+      "motion": 0.36,
+      "tone": 0.82,
+      "cab": 0.8,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

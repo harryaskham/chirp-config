@@ -1,0 +1,20 @@
+{
+  "about": "Okinawan Ryukyu python-skin 3-string tropical island sanshin lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "steppe",
+        "steppe": {
+          "kind": "sanshin",
+          "body": 0.74,
+          "sustain": 0.74,
+          "spread": 0.7,
+          "strum": 0.54,
+          "bright": 0.6,
+          "drone": 0.42
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

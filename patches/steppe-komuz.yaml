@@ -1,0 +1,20 @@
+{
+  "about": "Kyrgyz 3-string fretless apricot-wood nomad komuz lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "steppe",
+        "steppe": {
+          "kind": "komuz",
+          "body": 0.72,
+          "sustain": 0.74,
+          "spread": 0.72,
+          "strum": 0.6,
+          "bright": 0.72,
+          "drone": 0.44
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

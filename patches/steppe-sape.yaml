@@ -1,0 +1,20 @@
+{
+  "about": "Borneo Dayak carved meranti-wood river boat-lute with sustained fifth drone",
+  "synth": {
+    "layers": [
+      {
+        "type": "steppe",
+        "steppe": {
+          "kind": "sape",
+          "body": 0.78,
+          "sustain": 0.88,
+          "spread": 0.74,
+          "strum": 0.36,
+          "bright": 0.48,
+          "drone": 0.64
+        }
+      }
+    ],
+    "amp": "6ms 0 1 300ms"
+  }
+}

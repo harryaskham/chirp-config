@@ -1,0 +1,26 @@
+{
+  "about": "1968 Wurlitzer 200A twin 4x8 oval-speaker bark and 6 Hz optical vibrato on Clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet"
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "keyamp",
+      "kind": "wurli200",
+      "drive": 0.56,
+      "motion": 0.66,
+      "tone": 0.66,
+      "cab": 0.84,
+      "spread": 0.68,
+      "mix": 0.94
+    }
+  ]
+}
