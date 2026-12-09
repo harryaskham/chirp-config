@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — G-Major Motorik Carnival — Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds",
+      "reference": "chirpers — G-Major Motorik Carnival — Ancient Horns, Soviet Synths, Island Resonators & Speaker Cabs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "G-Major Motorik Carnival — Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds",
+        "title": "G-Major Motorik Carnival — Ancient Horns, Soviet Synths, Island Resonators & Speaker Cabs",
         "track": 5,
         "year": 2026
       },
