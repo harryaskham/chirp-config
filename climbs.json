@@ -10508,7 +10508,7 @@
     {
       "id": "chirpers14-t7",
       "song": "songs/chirpers14-t7.yaml",
-      "reference": "chirpers — Track 7 (untitled)",
+      "reference": "chirpers — C-Minor Dub Sound-System & Minimalist Glass-Phase — Sub-Weight, Syncopated 2-Step & Polyrhythmic Echo Chambers",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
@@ -10528,7 +10528,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Track 7 (untitled)",
+        "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Sub-Weight, Syncopated 2-Step & Polyrhythmic Echo Chambers",
         "track": 7,
         "year": 2026
       },
