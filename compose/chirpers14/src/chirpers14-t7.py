@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Generator for chirpers14-t7 v1 (live z106 pin ef7deec9):
-C-Minor Dub Sound-System & Minimalist Glass-Phase — Sub-Weight, Syncopated 2-Step & Polyrhythmic Echo Chambers.
+"""Generator for chirpers14-t7 v2 (live z108 pin fbe27cef):
+C-Minor Dub Sound-System & Minimalist Glass-Phase — Tape-Saturated Dub, UK 2-Step & Bellows-Pipe Phase Lattices.
 
-Brand-new Demo Tape slot (Harry's 9 Dec ~02:43 request for two more songs completely different
-from t1-t6 in style and instrument/FX demands):
-  - M1 (0..48b, 70 bpm 4/4, C Minor): Kingston Roots-Dub Sound-System (offbeat skanks, cavernous
-    echobox BBD/rack throws, deep Acoustic-360/Baxandall sub-bass, sparse rimshots & Esraj lament).
-  - M2 (48..120b, 132 bpm 4/4, F Dorian): South-London UK 2-Step / Broken-Beat (swung skipped-kick
-    shuffle through SPL & SSL Listen-Mic transient shapers, Q-Zone/WH10 wah stabs, Gypsy/Rubab chops).
-  - M3 (120..197b, 116 bpm 11/8, Ab Lydian): Drumless Reich/Glass Polyrhythmic Phase-Shifting
-    Minimalism (14 bars of 11/8 = 77b; interlocking 3+3+3+2 vs 4+4+3 Yangqin, Kantele, Bandura,
-    OM-28 & Setar phase lattices through SDE-3000/TC2290 & Maag Air Band).
-  - M4 (197..233b, 74 bpm 3/4, Db Phrygian): Whispered subterranean dub-fog valley (sparse Esraj,
-    hushed Kantele drops, soft low sub-pedal).
-  - M5 (233..305b, 132 bpm 4/4, F Dorian): Faithful UK 2-Step broken-beat return with soaring WH10.
+Keeps t7's unique 353-beat (216.76 s) Kingston Roots-Dub / South-London UK 2-Step / 11/8
+Reich-Glass Minimalism / Db-Phrygian Dub-Fog world while re-voicing it with ALL 25 live z108
+modes (comboamp x5, celticpipes x5, reeldeck x5, nomad x5, buscomp x5) alongside echobox/wahbox/drumbox:
+  - M1 (0..48b, 70 bpm 4/4, C Minor): Kingston Roots-Dub (Twin/Portastudio skanks, Supro/Nagra stabs,
+    Kaval/Revox dub echoes, Begena/Shadow Hills buzz-lyre, Acoustic-360/API-2500 sub, TR-808 one-drop).
+  - M2 (48..120b, 132 bpm 4/4, F Dorian): South-London UK 2-Step / Broken-Beat (AC30/Studer chops,
+    Tweed/WH10 lead, Persian Tar plucks, Gaita/33609 horn hook, TR-909/SSL-Bus skipped-kick pocket).
+  - M3 (120..197b, 116 bpm 11/8, Ab Lydian): Drumless Reich/Glass Phase-Shifting Minimalism
+    (interlocking 3+3+3+2 vs 4+4+3 JC-120/ATR-102, Uilleann/CL-1B, Smallpipes, Zampogna, Biniou,
+    Gadulka & Gaida wind/string phase cells).
+  - M4 (197..233b, 74 bpm 3/4, Db Phrygian): Whispered subterranean dub-fog valley.
+  - M5 (233..305b, 132 bpm 4/4, F Dorian): Faithful UK 2-Step broken-beat return.
   - M6 (305..353b, 70 bpm 4/4, C Minor): Faithful Roots-Dub mixer drop-out coda decaying cleanly.
-Total: 353 beats (~216.9 s), 13 tracks.
 """
 
 from __future__ import annotations
@@ -27,14 +26,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers14-t7.yaml"
 
-# Exact arithmetic form (beats)
-M1 = 0          # 12 bars of 4/4 @ 70 bpm (48b = 41.14s)
-M2 = 48         # 18 bars of 4/4 @ 132 bpm (72b = 32.73s)
-M3 = 120        # 14 bars of 11/8 (5.5b each = 77b @ 116 bpm = 39.83s)
-M4 = 197        # 12 bars of 3/4 (36b @ 74 bpm = 29.19s)
-M5 = 233        # 18 bars of 4/4 @ 132 bpm (72b = 32.73s)
-M6 = 305        # 12 bars of 4/4 @ 70 bpm (48b = 41.14s; last note <= 345b)
-END = 353       # 216.76 s total
+M1 = 0          # 12 bars of 4/4 @ 70 bpm (48b)
+M2 = 48         # 18 bars of 4/4 @ 132 bpm (72b)
+M3 = 120        # 14 bars of 11/8 (5.5b each = 77b @ 116 bpm)
+M4 = 197        # 12 bars of 3/4 (36b @ 74 bpm)
+M5 = 233        # 18 bars of 4/4 @ 132 bpm (72b)
+M6 = 305        # 12 bars of 4/4 @ 70 bpm (48b; last note <= 344b)
+END = 353
 
 
 def fmt(x: float) -> str:
@@ -48,8 +46,6 @@ def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
 
 
 class Lane:
-    """Exact-beat chronological score builder."""
-
     def __init__(self) -> None:
         self.toks: list[str] = []
         self.beat: float = 0.0
@@ -62,11 +58,8 @@ class Lane:
             self.toks.append(f"R/{fmt(d)}b")
             self.beat = round(self.beat + d, 6)
 
-    def add(self, pitch: str, dur: float, vel: float | None = None) -> None:
-        tok = f"{pitch}/{fmt(dur)}b"
-        if vel is not None:
-            tok += f"@{vel:.2f}"
-        self.toks.append(tok)
+    def add(self, pitch: str, dur: float, vel: float) -> None:
+        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
         self.beat = round(self.beat + dur, 6)
 
     def finish(self, end: float = END) -> str:
@@ -75,513 +68,533 @@ class Lane:
 
 
 def build_song() -> dict:
-    # ------------------------------------------------------------------
-    # 1. DUB SKANK & UK 2-STEP CHORD / LEAD VOICES (WAHBOX + ECHOBOX)
-    # ------------------------------------------------------------------
-    t_skank = Lane()     # wahbox-crybaby + echobox memoryman (Kingston offbeat skanks M1 & M6)
-    t_qzone = Lane()     # wahbox-qzone + transbox drawmer (UK 2-Step syncopated F-Dorian stabs M2 & M5)
-    t_wh10 = Lane()      # wahbox-wh10 + echobox dm2 (F-Dorian 2-Step lead hook M2 & M5)
-    t_gypsy = Lane()     # acguitar-gypsy + echobox tc2290 (swung 2-Step broken chops M2 & M5)
-
     cm_dub = ["C4,Eb4,G4", "Ab3,C4,Eb4", "F3,Ab3,C4", "G3,B3,D4"]
-    # M1 & M6: classic Kingston roots-dub offbeat double-chop skanks (beats 1.5, 1.75, 3.5)
+    fd_ch = ["F3,Ab3,C4,Eb4", "G3,Bb3,D4,F4", "Eb3,G3,Bb3,D4", "C3,Eb3,G3,Bb3"]
+
+    # ------------------------------------------------------------------
+    # 1. ALL 5 COMBOAMP PATCHES + ALL 5 INLINE REELDECK TAPE MACHINES
+    # ------------------------------------------------------------------
+    t_twin = Lane()    # comboamp-twin + reeldeck portastudio + echobox memoryman (M1 & M6 dub skanks)
+    t_supro = Lane()   # comboamp-supro + reeldeck nagra (M1 & M6 dub echo stabs)
+    t_ac30 = Lane()    # comboamp-ac30 + reeldeck studer (M2 & M5 UK 2-step chops)
+    t_tweed = Lane()   # comboamp-tweed + wahbox wh10 + echobox dm2 (M2 & M5 2-step lead)
+    t_jc120 = Lane()   # comboamp-jc120 + reeldeck atr102 (M3 11/8 Glass phase 3+3+3+2 & M4 valley)
+
     for bar in range(12):
         b0 = M1 + bar * 4
         ch = cm_dub[(bar // 2) % 4]
-        for off, dur, vel in [(0.5, 0.20, 0.78), (1.5, 0.20, 0.84), (1.75, 0.15, 0.60), (2.5, 0.20, 0.76), (3.5, 0.22, 0.86)]:
-            t_skank.seek(b0 + off)
-            t_skank.add(ch, dur, vel)
-    for bar in range(10):  # M6 dub mixer dropout coda (ends by 345b)
+        for off, dur, vel in [(0.5, 0.22, 0.78), (1.5, 0.22, 0.86), (1.75, 0.16, 0.62), (2.5, 0.22, 0.76), (3.5, 0.24, 0.88)]:
+            t_twin.seek(b0 + off)
+            t_twin.add(ch, dur, vel)
+    for bar in range(10):
         b0 = M6 + bar * 4
         ch = cm_dub[(bar // 2) % 4]
         fade = 1.0 - max(0, bar - 5) * 0.14
-        hits = [(0.5, 0.20, 0.78), (1.5, 0.20, 0.84), (2.5, 0.20, 0.74), (3.5, 0.22, 0.84)] if bar < 8 else [(1.5, 0.22, 0.62), (3.5, 0.20, 0.50)]
+        hits = [(0.5, 0.22, 0.78), (1.5, 0.22, 0.84), (2.5, 0.22, 0.74), (3.5, 0.24, 0.84)] if bar < 8 else [(1.5, 0.22, 0.60), (3.5, 0.22, 0.48)]
         for off, dur, vel in hits:
-            t_skank.seek(b0 + off)
-            t_skank.add(ch, dur, vel * fade)
+            t_twin.seek(b0 + off)
+            t_twin.add(ch, dur, round(vel * fade, 2))
 
-    # M2 & M5: UK 2-Step F-Dorian swung chords (0, 0.75, 2.25, 3.5)
-    fdor_ch = ["F3,Ab3,C4,Eb4", "G3,Bb3,D4,F4", "Eb3,G3,Bb3,D4", "C3,Eb3,G3,Bb3"]
-    for start_m in (M2, M5):
-        for bar in range(18):
-            b0 = start_m + bar * 4
-            ch = fdor_ch[(bar // 2) % 4]
-            for off, dur, vel in [(0.0, 0.45, 0.84), (0.75, 0.35, 0.72), (2.25, 0.50, 0.86), (3.5, 0.35, 0.76)]:
-                t_qzone.seek(b0 + off)
-                t_qzone.add(ch, dur, vel)
-
-    # M2 & M5: UK 2-Step wah-lead vocal call
-    step_hook = [
-        ("C5", 0.75, 0.82), ("Eb5", 0.75, 0.86), ("D5", 0.50, 0.78), ("C5", 1.0, 0.84), ("Bb4", 1.0, 0.76),
-        ("Ab4", 0.75, 0.80), ("G4", 0.75, 0.76), ("F4", 1.5, 0.82), ("G4", 1.0, 0.78),
-        ("Bb4", 0.75, 0.84), ("C5", 0.75, 0.86), ("F5", 1.5, 0.90), ("Eb5", 1.0, 0.82),
-        ("D5", 0.75, 0.80), ("C5", 0.75, 0.78), ("Bb4", 1.0, 0.76), ("F4", 1.5, 0.80),
-    ]
-    for start_m in (M2, M5):
-        for rep in range(4):
-            t_wh10.seek(start_m + 4 + rep * 16)
-            for p, d, v in step_hook:
-                t_wh10.add(p, d, v)
-
-    # M2 & M5: Selmer Gypsy rhythmic broken-beat ghost guitar chops
-    for start_m in (M2, M5):
-        for bar in range(18):
-            b0 = start_m + bar * 4
-            notes = [["F4", "Ab4", "C5", "D5"], ["G4", "Bb4", "D5", "F5"],
-                     ["Eb4", "G4", "Bb4", "C5"], ["C4", "Eb4", "G4", "Bb4"]][(bar // 2) % 4]
-            for i, off in enumerate([0.25, 1.25, 1.75, 2.75, 3.25]):
-                t_gypsy.seek(b0 + off)
-                t_gypsy.add(notes[i % 4], 0.30, 0.74 if i in (0, 3) else 0.62)
-
-    # ------------------------------------------------------------------
-    # 2. REICH/GLASS 11/8 PHASE-SHIFTING MINIMALIST CHAMBER & DUB-FOG VALLEY
-    # ------------------------------------------------------------------
-    t_yangqin = Lane()   # cimbalom yangqin + mastereq maag (3+3+3+2 11/8 phase voice A)
-    t_kantele = Lane()   # cimbalom kantele + echobox sde3000 (4+4+3 11/8 phase voice B + M4 valley)
-    t_bandura = Lane()   # cimbalom bandura + mastereq gml8200 (11/8 harmonic pulse + M1/M6 dub chime)
-    t_om28 = Lane()      # acguitar-om28 + echobox pcm42 (interlocking 5-note shifting cell in M3 11/8)
-    t_esraj = Lane()     # ragastring esraj + mastereq massive (M1/M6 dub lament & M4 Db-Phrygian fog)
-    t_setar = Lane()     # ragastring setar + echobox tc2290 (M3 11/8 sparkling accents & M4 droplets)
-
-    # M3 (120..197b, 14 bars of 11/8 = 5.5b each, Ab Lydian): Reich/Glass phase-shifting cells
-    ab_lyd_cell = ["Ab4", "C5", "D5", "Eb5", "G5", "Eb5", "D5", "C5", "Bb4", "D5", "G4"]  # 11 eighth notes
-    for bar in range(14):
-        b0 = M3 + bar * 5.5
-        shift = (bar // 2) % 11  # deterministic Reich phase rotation every 2 bars
-        for i in range(11):
-            t_yangqin.seek(b0 + i * 0.5)
-            p = ab_lyd_cell[(i + shift) % 11]
-            vel = 0.80 if i in (0, 3, 6, 9) else 0.62  # 3+3+3+2 accent lattice
-            t_yangqin.add(p, 0.44, vel)
-
-    kantele_cell = ["Eb5", "G5", "Ab5", "D5", "C5", "G4", "Bb4", "Eb5", "F5", "D5", "C5"]
-    for bar in range(14):
-        b0 = M3 + bar * 5.5
-        shift = (bar * 2) % 11
-        for i in range(11):
-            t_kantele.seek(b0 + i * 0.5)
-            p = kantele_cell[(i + shift) % 11]
-            vel = 0.78 if i in (0, 4, 8) else 0.56  # counter-phased 4+4+3 accent lattice!
-            t_kantele.add(p, 0.45, vel)
-    # M4 (197..233b, 3/4 Db Phrygian hushed valley): whisper-quiet kantele rain drops
-    db_phr_drops = ["Db5", "Ebb5", "Ab4", "Gb4", "F4", "Db5", "Bb4", "Ab4", "Gb4", "F4", "Eb4", "Db4"]
-    for bar in range(12):
-        t_kantele.seek(M4 + bar * 3.0 + (0.5 if bar % 2 else 0.0))
-        t_kantele.add(db_phr_drops[bar], 2.2, 0.24)
-
-    # Bandura: M1 sparse dub harp chords, M3 11/8 pedal chords (AbMaj7#11 -> Bb/Ab -> Fm9 -> EbMaj7), M6 coda
     for bar in range(0, 12, 2):
-        t_bandura.seek(M1 + bar * 4)
-        t_bandura.add(cm_dub[(bar // 2) % 4], 6.5, 0.58)
-    m3_ch = ["Ab3,C4,D4,G4", "Bb3,D4,F4,Ab4", "F3,Ab3,C4,G4", "Eb3,G3,Bb3,D4"]
+        t_supro.seek(M1 + bar * 4 + 2.5)
+        t_supro.add(cm_dub[(bar // 2) % 4], 0.45, 0.80)
+    for bar in range(0, 8, 2):
+        t_supro.seek(M6 + bar * 4 + 2.5)
+        t_supro.add(cm_dub[(bar // 2) % 4], 0.45, 0.74 - bar * 0.05)
+
+    for start in (M2, M5):
+        for bar in range(18):
+            b0 = start + bar * 4
+            ch = fd_ch[(bar // 2) % 4]
+            for off, dur, vel in [(0.0, 0.35, 0.80), (0.75, 0.30, 0.68), (1.5, 0.40, 0.84), (2.75, 0.35, 0.76), (3.5, 0.30, 0.72)]:
+                t_ac30.seek(b0 + off)
+                t_ac30.add(ch, dur, vel)
+
+    lead_2step = [
+        ("F4", 0.75, 0.86), ("Ab4", 0.75, 0.82), ("C5", 1.0, 0.88), ("D5", 0.5, 0.82), ("C5", 1.0, 0.84),
+        ("Bb4", 0.75, 0.82), ("Ab4", 0.75, 0.78), ("G4", 1.5, 0.84), ("F4", 1.0, 0.80),
+        ("C5", 0.75, 0.86), ("Eb5", 0.75, 0.88), ("D5", 1.0, 0.84), ("C5", 0.75, 0.80), ("Ab4", 0.75, 0.78),
+        ("G4", 1.0, 0.82), ("Ab4", 1.0, 0.84), ("F4", 2.0, 0.86),
+    ]
+    for start in (M2, M5):
+        for rep in range(4):
+            t_tweed.seek(start + rep * 16 + 4.0)
+            for p, d, v in lead_2step:
+                if t_tweed.beat + d <= start + 71.5:
+                    t_tweed.add(p, d, v)
+
+    # M3 11/8 Glass phase 3+3+3+2 (5.5b = 11 eighth-notes)
+    cell_a = ["Ab4", "C5", "Eb5", "G5", "Bb5", "G5", "Eb5", "C5", "D5", "Eb5", "C5"]
     for bar in range(14):
         b0 = M3 + bar * 5.5
-        ch = m3_ch[(bar // 2) % 4]
-        t_bandura.seek(b0)
-        t_bandura.add(ch, 2.5, 0.74)
-        t_bandura.seek(b0 + 3.0)
-        t_bandura.add(ch, 2.2, 0.66)
-    for bar in range(0, 10, 2):
-        t_bandura.seek(M6 + bar * 4)
-        t_bandura.add(cm_dub[(bar // 2) % 4], 6.0 if bar < 8 else 4.2, 0.54 - bar * 0.04)
+        rot = bar % 11
+        for k in range(11):
+            p = cell_a[(k + rot) % 11]
+            acc = 0.76 if k in (0, 3, 6, 9) else 0.58
+            t_jc120.seek(b0 + k * 0.5)
+            t_jc120.add(p, 0.42, acc)
+    for bar in range(0, 12, 2):  # M4 3/4 Db-Phrygian sparse shimmer
+        t_jc120.seek(M4 + bar * 3)
+        t_jc120.add(["Db4,F4,Ab4", "Ebb4,Gb4,Bb4", "Cb4,Eb4,Gb4"][(bar // 2) % 3], 4.8, 0.26)
 
-    # OM-28 fingerstyle: 5-eighth-note polymetric cycle against 11/8 in M3!
-    om_5 = ["Ab3", "Eb4", "G4", "C5", "D5"]
-    idx = 0
+    # ------------------------------------------------------------------
+    # 2. ALL 5 CELTICPIPES PATCHES + ALL 5 INLINE BUSCOMP GLUE UNITS
+    # ------------------------------------------------------------------
+    t_uil = Lane()     # celticpipes-uilleann + buscomp cl1b (M3 11/8 4+4+3 counter-phase)
+    t_small = Lane()   # celticpipes-smallpipes + buscomp neve33609 (M3 & M4 hushed valley)
+    t_gaita = Lane()   # celticpipes-gaita + buscomp api2500 (M2 & M5 2-step horn hook)
+    t_zamp = Lane()    # celticpipes-zampogna + buscomp shadowhills (M3 11/8 sustained Ab Lydian drone)
+    t_biniou = Lane()  # celticpipes-biniou + buscomp sslbus (M3 11/8 upper rhythmic accent)
+
+    cell_b = ["Eb4", "G4", "Ab4", "C5", "D5", "C5", "Ab4", "G4", "F4", "G4", "Ab4"]
     for bar in range(14):
         b0 = M3 + bar * 5.5
-        for i in range(11):
-            t_om28.seek(b0 + i * 0.5)
-            t_om28.add(om_5[idx % 5], 0.45, 0.74 if idx % 5 == 0 else 0.58)
-            idx += 1
+        for idx, k in enumerate([0, 2, 4, 6, 8, 10]):
+            t_uil.seek(b0 + k * 0.5)
+            t_uil.add(cell_b[(idx + bar) % 11], 0.85 if k < 10 else 0.42, 0.66 if k in (0, 4, 8) else 0.54)
 
-    # Bowed Esraj: haunted dub lament in M1, hushed Db-Phrygian fog in M4, receding M6 coda
-    esraj_m1 = [("G4", 3.5, 0.66), ("Eb4", 2.5, 0.62), ("D4", 2.0, 0.58), ("C4", 4.0, 0.64),
-                ("Ab4", 3.5, 0.68), ("G4", 2.5, 0.62), ("F4", 2.0, 0.60), ("G4", 4.0, 0.64)]
-    for rep in range(2):
-        t_esraj.seek(M1 + rep * 24)
-        for p, d, v in esraj_m1:
-            t_esraj.add(p, d, v)
-    t_esraj.seek(M4 + 3)
-    for p, d, v in [("Ab4", 6.0, 0.28), ("Gb4", 6.0, 0.26), ("F4", 6.0, 0.24), ("Eb4", 6.0, 0.22), ("Db4", 6.0, 0.20)]:
-        t_esraj.add(p, d, v)
-    t_esraj.seek(M6 + 4)
-    for p, d, v in [("G4", 6.0, 0.54), ("Eb4", 6.0, 0.48), ("D4", 6.0, 0.42), ("C4", 8.0, 0.34)]:
-        t_esraj.add(p, d, v)
+    for bar in range(0, 14, 2):
+        t_small.seek(M3 + bar * 5.5)
+        t_small.add(["Ab3", "Bb3", "C4", "D4", "Eb4", "C4", "Ab3"][bar // 2], 9.5, 0.46)
+    for bar in range(0, 12, 2):
+        t_small.seek(M4 + bar * 3 + 0.5)
+        t_small.add(["Db4", "Eb4", "F4", "Gb4", "F4", "Db4"][bar // 2], 4.6, 0.24)
 
-    # Setar: M1 sparse dub echoes, M3 11/8 top filigree, M4 fog droplets
+    for start in (M2, M5):
+        for bar in range(0, 18, 4):
+            b0 = start + bar * 4
+            if b0 + 7.5 <= start + 71.5:
+                t_gaita.seek(b0 + 2.0)
+                for p, d, v in [("F4", 0.75, 0.72), ("Ab4", 0.75, 0.74), ("C5", 1.5, 0.78), ("Bb4", 1.0, 0.72), ("G4", 1.5, 0.70)]:
+                    t_gaita.add(p, d, v)
+
+    for bar in range(0, 14, 4):
+        t_zamp.seek(M3 + bar * 5.5)
+        dur = min(20.0, M4 - (M3 + bar * 5.5) - 0.5)
+        t_zamp.add(["Ab3", "Bb3", "Eb3", "Ab3"][bar // 4], dur, 0.50)
+
+    for bar in range(2, 14, 2):
+        b0 = M3 + bar * 5.5
+        for off in (0.0, 1.5, 3.0, 4.5):
+            t_biniou.seek(b0 + off)
+            t_biniou.add(["Ab4", "C5", "D5", "Eb5"][(bar + int(off)) % 4], 0.42, 0.58)
+
+    # ------------------------------------------------------------------
+    # 3. ALL 5 INLINE NOMAD VOICES (kaval, gadulka, gaida, tar, begena)
+    # ------------------------------------------------------------------
+    t_kaval = Lane()    # nomad kaval + reeldeck revox (M1 & M6 dub echoes + M4 valley sigh)
+    t_gadulka = Lane()  # nomad gadulka (M3 11/8 phase bowed counter + M4 valley)
+    t_gaida = Lane()    # nomad gaida (M3 11/8 lower phase pulse)
+    t_tar = Lane()      # nomad tar (M2 & M5 2-step broken syncopations)
+    t_begena = Lane()   # nomad begena (M1, M4 & M6 Ethiopian dub bass-lyre)
+
     for bar in range(1, 12, 2):
-        t_setar.seek(M1 + bar * 4 + 2.0)
-        t_setar.add(["C5", "Eb5", "G5", "D5"][(bar // 2) % 4], 1.8, 0.56)
-    for bar in range(14):
-        b0 = M3 + bar * 5.5
-        t_setar.seek(b0 + 1.5)
-        t_setar.add(["G5", "D5", "Eb5", "Ab5"][bar % 4], 1.2, 0.64)
-        t_setar.seek(b0 + 4.0)
-        t_setar.add(["C5", "Bb4", "Ab4", "G4"][bar % 4], 1.2, 0.58)
-    for bar in range(0, 12, 3):
-        t_setar.seek(M4 + bar * 3 + 1.5)
-        t_setar.add(["Ab5", "Gb5", "F5", "Db5"][bar // 3], 2.0, 0.22)
+        t_kaval.seek(M1 + bar * 4 + 1.0)
+        t_kaval.add(["G4", "Eb4", "F4", "D4", "C4", "G4"][(bar // 2) % 6], 2.8, 0.64)
+    for bar in range(1, 12, 3):
+        t_kaval.seek(M4 + bar * 3)
+        t_kaval.add(["Ab4", "Gb4", "F4", "Db4"][bar // 3], 6.5, 0.24)
+    for bar in range(1, 9, 2):
+        t_kaval.seek(M6 + bar * 4 + 1.0)
+        t_kaval.add(["G4", "Eb4", "F4", "C4"][(bar // 2) % 4], 2.6, 0.56 - bar * 0.04)
 
-    # ------------------------------------------------------------------
-    # 3. SOUND-SYSTEM SUB-BASS & DUB / 2-STEP PERCUSSION RIGS
-    # ------------------------------------------------------------------
-    t_sub = Lane()       # ebass pbass + bassamp acoustic360 + mastereq baxandall (massive dub/2-step sub)
-    t_dubkit = Lane()    # drumbox-tr808 + transbox spl (Kingston one-drop M1/M6 & UK 2-Step M2/M5)
-    t_rims = Lane()      # drumbox-tr909 + transbox listenmic (swung 2-Step rim/hat ghosts M2/M5 & dub fills)
-
-    # Sub-bass: deep heavy C1/Ab1/F1/G1 dub stepper (M1/M6), bouncy F1/G1/Eb1/C1 2-Step (M2/M5), soft Ab1 pedal (M3), whisper Db1 (M4)
-    dub_roots = ["C1", "Ab1", "F1", "G1"]
-    for bar in range(12):
-        b0 = M1 + bar * 4
-        r = dub_roots[(bar // 2) % 4]
-        t_sub.seek(b0)
-        t_sub.add(r, 1.5, 0.94)
-        t_sub.seek(b0 + 2.0)
-        t_sub.add(r, 0.75, 0.84)
-        t_sub.seek(b0 + 3.0)
-        t_sub.add(r, 0.85, 0.90)
-    step_roots = ["F1", "G1", "Eb1", "C1"]
-    for bar in range(18):
-        b0 = M2 + bar * 4
-        r = step_roots[(bar // 2) % 4]
-        t_sub.seek(b0)
-        t_sub.add(r, 0.75, 0.96)
-        t_sub.seek(b0 + 1.25)
-        t_sub.add(r, 0.50, 0.82)
-        t_sub.seek(b0 + 2.75)
-        t_sub.add(r, 0.75, 0.92)
-    m3_roots = ["Ab1", "Bb1", "F1", "Eb1"]
-    for bar in range(14):
+    for bar in range(1, 14, 2):
         b0 = M3 + bar * 5.5
-        r = m3_roots[(bar // 2) % 4]
-        t_sub.seek(b0)
-        t_sub.add(r, 2.75, 0.74)
-        t_sub.seek(b0 + 3.0)
-        t_sub.add(r, 2.25, 0.68)
+        t_gadulka.seek(b0 + 1.5)
+        t_gadulka.add(["C5", "D5", "Eb5", "G5", "F5", "Eb5", "C5"][bar // 2], 3.5, 0.60)
     for bar in range(0, 12, 4):
-        t_sub.seek(M4 + bar * 3)
-        t_sub.add(["Db1", "Ab1", "Db1"][bar // 4], 9.0, 0.30)
-    for bar in range(18):
-        b0 = M5 + bar * 4
-        r = step_roots[(bar // 2) % 4]
-        t_sub.seek(b0)
-        t_sub.add(r, 0.75, 0.96)
-        t_sub.seek(b0 + 1.25)
-        t_sub.add(r, 0.50, 0.82)
-        t_sub.seek(b0 + 2.75)
-        t_sub.add(r, 0.75, 0.92)
-    for bar in range(10):
-        b0 = M6 + bar * 4
-        r = dub_roots[(bar // 2) % 4]
-        fade = 1.0 - max(0, bar - 6) * 0.16
-        t_sub.seek(b0)
-        t_sub.add(r, 1.5, 0.92 * fade)
-        if bar < 9:
-            t_sub.seek(b0 + 2.0)
-            t_sub.add(r, 0.75, 0.80 * fade)
-            t_sub.seek(b0 + 3.0)
-            t_sub.add(r, 0.85, 0.86 * fade)
+        t_gadulka.seek(M4 + bar * 3 + 1.0)
+        t_gadulka.add(["F4", "Eb4", "Db4"][bar // 4], 7.5, 0.24)
 
-    # TR-808 (+ SPL): M1/M6 authentic Kingston One-Drop (kick+snare on beat 3, crisp 16th hats); M2/M5 authentic UK 2-Step (kick on 0 & 2.75, snare on 1 & 3!)
+    for bar in range(0, 14, 2):
+        b0 = M3 + bar * 5.5
+        t_gaida.seek(b0 + 2.0)
+        t_gaida.add(["Eb4", "F4", "G4", "Ab4", "G4", "F4", "Eb4"][bar // 2], 2.8, 0.56)
+
+    for start in (M2, M5):
+        for bar in range(18):
+            b0 = start + bar * 4
+            notes = ["F4", "Ab4", "C5", "D5"]
+            for i, off in enumerate([0.25, 1.25, 2.25, 3.0]):
+                t_tar.seek(b0 + off)
+                t_tar.add(notes[(bar + i) % 4], 0.30, 0.72)
+
+    for bar in range(12):
+        t_begena.seek(M1 + bar * 4)
+        t_begena.add(["C2", "Ab1", "F1", "G1"][(bar // 2) % 4], 3.4, 0.70)
+    for bar in range(0, 12, 2):
+        t_begena.seek(M4 + bar * 3)
+        t_begena.add(["Db2", "Cb2", "Bb1"][(bar // 2) % 3], 5.0, 0.26)
+    for bar in range(9):
+        t_begena.seek(M6 + bar * 4)
+        t_begena.add(["C2", "Ab1", "F1", "G1"][(bar // 2) % 4], 3.2, 0.62 - max(0, bar - 4) * 0.08)
+
+    # ------------------------------------------------------------------
+    # 4. SUB-BASS & DUB / 2-STEP DRUMS (SILENT IN M3 11/8 & M4 VALLEY!)
+    # ------------------------------------------------------------------
+    t_sub = Lane()
+    t_dubkit = Lane()
+    t_2stepkit = Lane()
+
     for bar in range(12):
         b0 = M1 + bar * 4
-        for off, p, v in [(0.0, "F#4", 0.54), (0.5, "F#4", 0.48), (1.0, "F#4", 0.56), (1.5, "F#4", 0.50),
-                          (2.0, "C2,D3", 0.96), (2.5, "F#4", 0.52), (3.0, "F#4", 0.56), (3.5, "A4", 0.62), (3.75, "C2", 0.72)]:
-            t_dubkit.seek(b0 + off)
-            t_dubkit.add(p, 0.22, v)
-    for start_m in (M2, M5):
+        r = ["C1", "Ab1", "F1", "G1"][(bar // 2) % 4]
+        t_sub.seek(b0)
+        t_sub.add(r, 1.5, 0.92)
+        t_sub.seek(b0 + 2.25)
+        t_sub.add(r, 1.25, 0.86)
+    for start in (M2, M5):
         for bar in range(18):
-            b0 = start_m + bar * 4
-            # Signature UK 2-Step Garage skipped-kick rhythm (0, 2.75 kick; 1, 3 crisp snare; swung 16ths)
-            for off, p, v in [(0.0, "C2", 0.98), (0.5, "F#4", 0.56), (0.75, "F#4", 0.46),
-                              (1.0, "D3", 0.94), (1.5, "F#4", 0.54), (1.75, "D3", 0.50),
-                              (2.25, "F#4", 0.58), (2.75, "C2", 0.94), (3.0, "D3", 0.96),
-                              (3.5, "A4", 0.66), (3.75, "F#4", 0.48)]:
-                t_dubkit.seek(b0 + off)
-                t_dubkit.add(p, 0.20, v)
-    for bar in range(9):  # M6 dub one-drop fades out before beat 341
+            b0 = start + bar * 4
+            r = ["F1", "G1", "Eb1", "C1"][(bar // 2) % 4]
+            t_sub.seek(b0)
+            t_sub.add(r, 0.75, 0.92)
+            t_sub.seek(b0 + 1.5)
+            t_sub.add(r, 1.0, 0.88)
+            t_sub.seek(b0 + 3.0)
+            t_sub.add(r, 0.75, 0.84)
+    for bar in range(9):
         b0 = M6 + bar * 4
-        fade = 1.0 - max(0, bar - 5) * 0.15
-        for off, p, v in [(0.0, "F#4", 0.52), (1.0, "F#4", 0.54), (2.0, "C2", 0.94), (2.5, "F#4", 0.50), (3.5, "A4", 0.58)]:
-            t_dubkit.seek(b0 + off)
-            t_dubkit.add(p, 0.22, v * fade)
+        r = ["C1", "Ab1", "F1", "G1"][(bar // 2) % 4]
+        fade = 1.0 - max(0, bar - 4) * 0.14
+        t_sub.seek(b0)
+        t_sub.add(r, 1.5, round(0.90 * fade, 2))
+        t_sub.seek(b0 + 2.25)
+        t_sub.add(r, 1.25, round(0.82 * fade, 2))
 
-    # TR-909 ghost rimshots (+ SSL Listen-Mic + echobox): M1 dub echo hits, M2/M5 2-Step ghost shuffle, M6 echo tail
-    for bar in range(1, 12, 2):
-        t_rims.seek(M1 + bar * 4 + 3.0)
-        t_rims.add("D3", 0.20, 0.80)
-    for start_m in (M2, M5):
+    # Kingston One-Drop TR-808 (kick + snare together on beat 2, deep space!)
+    for bar in range(12):
+        b0 = M1 + bar * 4
+        for off, p, v in [(0.0, "F#4", 0.56), (0.5, "F#4", 0.44), (1.0, "F#4", 0.52), (2.0, "C2,D3", 0.96), (2.5, "F#4", 0.48), (3.0, "F#4", 0.54), (3.5, "C2", 0.72), (3.75, "A4", 0.50)]:
+            t_dubkit.seek(b0 + off)
+            t_dubkit.add(p, 0.20, v)
+    for bar in range(9):
+        b0 = M6 + bar * 4
+        fade = 1.0 - max(0, bar - 4) * 0.14
+        for off, p, v in [(0.0, "F#4", 0.54), (2.0, "C2,D3", 0.94), (3.0, "F#4", 0.50), (3.5, "C2", 0.68)]:
+            t_dubkit.seek(b0 + off)
+            t_dubkit.add(p, 0.20, round(v * fade, 2))
+
+    # South-London UK 2-Step TR-909 (swung skipped-kick garage shuffle!)
+    for start in (M2, M5):
         for bar in range(18):
-            b0 = start_m + bar * 4
-            for off, p, v in [(0.25, "F#4", 0.54), (1.25, "D3", 0.62), (2.0, "F#4", 0.56), (2.5, "D3", 0.68), (3.25, "F#4", 0.52)]:
-                t_rims.seek(b0 + off)
-                t_rims.add(p, 0.18, v)
-    for bar in range(1, 8, 2):
-        t_rims.seek(M6 + bar * 4 + 3.0)
-        t_rims.add("D3", 0.20, 0.70)
+            b0 = start + bar * 4
+            for off, p, v in [
+                (0.00, "C2", 0.98), (0.375, "F#4", 0.52), (0.75, "A4", 0.62),
+                (1.00, "D3", 0.96), (1.375, "F#4", 0.50), (1.75, "C2", 0.78),
+                (2.25, "F#4", 0.56), (2.50, "C2", 0.90), (3.00, "D3", 0.96),
+                (3.375, "F#4", 0.52), (3.625, "D3", 0.48), (3.75, "A4", 0.64),
+            ]:
+                t_2stepkit.seek(b0 + off)
+                t_2stepkit.add(p, 0.10, v)
 
     return {
         "meta": {
-            "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Sub-Weight, Syncopated 2-Step & Polyrhythmic Echo Chambers",
+            "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Tape Dub, UK 2-Step & Bellows-Pipe Phase Lattices",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v1 (live z106 pin ef7deec9): brand-new slot in C Minor / F Dorian / "
-            "Ab Lydian / Db Phrygian contrasting sharply with t1-t6 by fusing 70 bpm Kingston "
-            "roots-dub sound-system negative space (one-drop sub-weight, offbeat Crybaby skanks, "
-            "automated BBD echo throws), 132 bpm swung South-London UK 2-Step broken-beat "
-            "(skipped-kick SPL/Listen-Mic shuffle, Q-Zone/WH10/Gypsy chops), and 116 bpm 11/8 "
-            "drumless Reich/Glass phase-shifting chamber minimalism (Yangqin, Kantele, Bandura, "
-            "OM-28 & Setar 3+3+3+2 vs 4+4+3 vs 5-note phase lattices); 353 beats (~216.8 s)."
+            "Demo Tape t7 v2 (live z108 pin fbe27cef): keeps t7's unique 353-beat (216.76 s) "
+            "Kingston Roots-Dub / South-London UK 2-Step / 11/8 Reich-Glass Minimalism / "
+            "Db-Phrygian Dub-Fog world while re-voicing it with all 25 newly live z108 modes: "
+            "comboamp-* x5, celticpipes-* x5, reeldeck x5 (live Portastudio flutter & Studer flux), "
+            "nomad x5, and buscomp x5."
         ),
         "event_stable": True,
         "tempo": [
-            {"at": f"{M1}b", "bpm": 70, "meter": "4/4"},
+            {"at": f"{M1}b", "bpm": 70,  "meter": "4/4"},
             {"at": f"{M2}b", "bpm": 132, "meter": "4/4"},
             {"at": f"{M3}b", "bpm": 116, "meter": "11/8"},
-            {"at": f"{M4}b", "bpm": 74, "meter": "3/4"},
+            {"at": f"{M4}b", "bpm": 74,  "meter": "3/4"},
             {"at": f"{M5}b", "bpm": 132, "meter": "4/4"},
-            {"at": f"{M6}b", "bpm": 70, "meter": "4/4"},
+            {"at": f"{M6}b", "bpm": 70,  "meter": "4/4"},
         ],
         "tracks": [
-            # --- 1. DUB SKANK & UK 2-STEP CHORD / LEAD VOICES ---
+            # --- 1. COMBOAMP x5 + REELDECK x5 ---
             {
-                "name": "dub-crybaby-memoryman",
+                "name": "dub-skank-twin-portastudio",
+                "gain": "-4.4dB",
+                "pan": -0.24,
+                "auto": {
+                    "flt": {"points": pts_list([(0, 0.30), (36, 0.78), (305, 0.36), (344, 0.84)])},
+                },
+                "patch": {
+                    "extends": "comboamp-twin",
+                    "fx": [
+                        "comboamp kind=twin drive=0.40 tone=0.72 presence=0.60 cab=0.82 spread=0.70 mix=0.94",
+                        {
+                            "type": "reeldeck", "kind": "portastudio",
+                            "flux": 0.66, "speed": 0.46,
+                            "flutter": {"value": 0.24, "mod": [{"src": "auto.flt", "amount": 0.56}]},
+                            "bump": 0.72, "spread": 0.60, "mix": 0.90,
+                        },
+                        "echobox kind=memoryman time=0.46 feedback=0.44 mod_depth=0.48 tone=0.58 spread=0.74 mix=0.38",
+                    ],
+                },
+                "score": t_twin.finish(),
+            },
+            {
+                "name": "dub-stab-supro-nagra",
+                "gain": "-4.8dB",
+                "pan": 0.24,
+                "patch": {
+                    "extends": "comboamp-supro",
+                    "fx": [
+                        "comboamp kind=supro drive=0.68 tone=0.66 presence=0.52 cab=0.84 spread=0.70 mix=0.94",
+                        "reeldeck kind=nagra flux=0.62 speed=0.64 flutter=0.34 bump=0.64 spread=0.54 mix=0.88",
+                        "echobox kind=dm2 time=0.52 feedback=0.46 mod_depth=0.22 tone=0.50 spread=0.72 mix=0.40",
+                    ],
+                },
+                "score": t_supro.finish(),
+            },
+            {
+                "name": "twostep-ac30-studer",
                 "gain": "-4.6dB",
                 "pan": -0.20,
                 "auto": {
-                    "ped": {"points": pts_list([(0, 0.34), (24, 0.82), (46, 0.40), (315, 0.78), (344, 0.30)])},
-                    "fb":  {"points": pts_list([(0, 0.56), (40, 0.68), (320, 0.54), (342, 0.20)])},
+                    "flx": {"points": pts_list([(48, 0.38), (112, 0.80), (233, 0.44), (298, 0.82)])},
                 },
                 "patch": {
-                    "extends": "wahbox-crybaby",
+                    "extends": "comboamp-ac30",
                     "fx": [
+                        "comboamp kind=ac30 drive=0.52 tone=0.74 presence=0.66 cab=0.82 spread=0.72 mix=0.94",
                         {
-                            "type": "wahbox", "kind": "crybaby",
-                            "pedal": {"value": 0.22, "mod": [{"src": "auto.ped", "amount": 0.64}]},
-                            "q": 0.68, "drive": 0.42, "range": 0.78, "spread": 0.68, "mix": 0.90,
-                        },
-                        {
-                            "type": "echobox", "kind": "memoryman",
-                            "time": 0.68,
-                            "feedback": {"value": 0.16, "mod": [{"src": "auto.fb", "amount": 0.56}]},
-                            "mod_depth": 0.48, "tone": 0.56, "spread": 0.82, "mix": 0.48,
+                            "type": "reeldeck", "kind": "studer",
+                            "flux": {"value": 0.34, "mod": [{"src": "auto.flx", "amount": 0.48}]},
+                            "speed": 0.70, "flutter": 0.26, "bump": 0.68, "spread": 0.54, "mix": 0.90,
                         },
                     ],
                 },
-                "score": t_skank.finish(),
+                "score": t_ac30.finish(),
             },
             {
-                "name": "twostep-qzone-drawmer",
-                "gain": "-4.6dB",
-                "pan": 0.22,
-                "patch": {
-                    "extends": "wahbox-qzone",
-                    "fx": [
-                        "wahbox kind=qzone pedal=0.58 q=0.70 drive=0.46 range=0.78 spread=0.68 mix=0.92",
-                        "transbox kind=drawmer attack=0.78 sustain=0.32 tone=0.72 drive=0.38 spread=0.52 mix=0.88",
-                    ],
-                },
-                "score": t_qzone.finish(),
-            },
-            {
-                "name": "twostep-wh10-dm2",
+                "name": "twostep-lead-tweed-wh10",
                 "gain": "-4.4dB",
-                "pan": -0.14,
+                "pan": 0.16,
                 "auto": {
-                    "ped": {"points": pts_list([(52, 0.26), (88, 0.90), (118, 0.36), (240, 0.30), (284, 0.92)])},
+                    "wah": {"points": pts_list([(48, 0.24), (84, 0.82), (118, 0.40), (233, 0.32), (272, 0.86)])},
                 },
                 "patch": {
-                    "extends": "wahbox-wh10",
+                    "extends": "comboamp-tweed",
                     "fx": [
+                        "comboamp kind=tweed drive=0.66 tone=0.68 presence=0.54 cab=0.84 spread=0.70 mix=0.94",
                         {
                             "type": "wahbox", "kind": "wh10",
-                            "pedal": {"value": 0.20, "mod": [{"src": "auto.ped", "amount": 0.72}]},
-                            "q": 0.74, "drive": 0.54, "range": 0.86, "spread": 0.66, "mix": 0.94,
+                            "pedal": {"value": 0.24, "mod": [{"src": "auto.wah", "amount": 0.62}]},
+                            "q": 0.56, "drive": 0.42, "range": 0.76, "spread": 0.62, "mix": 0.68,
                         },
-                        "echobox kind=dm2 time=0.44 feedback=0.40 mod_depth=0.32 tone=0.52 spread=0.70 mix=0.34",
+                        "echobox kind=dm2 time=0.38 feedback=0.30 mod_depth=0.20 tone=0.62 spread=0.66 mix=0.24",
                     ],
                 },
-                "score": t_wh10.finish(),
+                "score": t_tweed.finish(),
             },
             {
-                "name": "twostep-gypsy-tc2290",
+                "name": "glass-phase-jc120-atr102",
+                "gain": "-4.6dB",
+                "pan": -0.26,
+                "patch": {
+                    "extends": "comboamp-jc120",
+                    "fx": [
+                        "comboamp kind=jc120 drive=0.28 tone=0.74 presence=0.62 cab=0.78 spread=0.80 mix=0.94",
+                        "reeldeck kind=atr102 flux=0.48 speed=0.80 flutter=0.24 bump=0.62 spread=0.56 mix=0.88",
+                    ],
+                },
+                "score": t_jc120.finish(),
+            },
+
+            # --- 2. CELTICPIPES x5 + BUSCOMP x5 ---
+            {
+                "name": "phase-uilleann-cl1b",
                 "gain": "-5.2dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "acguitar-gypsy",
+                    "extends": "celticpipes-uilleann",
                     "fx": [
-                        "echobox kind=tc2290 time=0.46 feedback=0.36 mod_depth=0.54 tone=0.82 spread=0.78 mix=0.34",
+                        "buscomp kind=cl1b thresh=0.54 ratio=0.46 punch=0.52 iron=0.56 spread=0.44 mix=0.88",
                     ],
                 },
-                "score": t_gypsy.finish(),
+                "score": t_uil.finish(),
+            },
+            {
+                "name": "phase-smallpipes-33609",
+                "gain": "-5.6dB",
+                "pan": -0.16,
+                "patch": {
+                    "extends": "celticpipes-smallpipes",
+                    "fx": [
+                        "buscomp kind=neve33609 thresh=0.52 ratio=0.44 punch=0.50 iron=0.64 spread=0.42 mix=0.88",
+                    ],
+                },
+                "score": t_small.finish(),
+            },
+            {
+                "name": "twostep-gaita-api2500",
+                "gain": "-5.2dB",
+                "pan": -0.22,
+                "patch": {
+                    "extends": "celticpipes-gaita",
+                    "fx": [
+                        "buscomp kind=api2500 thresh=0.56 ratio=0.52 punch=0.68 iron=0.58 spread=0.46 mix=0.88",
+                    ],
+                },
+                "score": t_gaita.finish(),
+            },
+            {
+                "name": "phase-zampogna-shadowhills",
+                "gain": "-5.8dB",
+                "pan": 0.10,
+                "patch": {
+                    "extends": "celticpipes-zampogna",
+                    "fx": [
+                        "buscomp kind=shadowhills thresh=0.58 ratio=0.48 punch=0.54 iron=0.66 spread=0.48 mix=0.88",
+                    ],
+                },
+                "score": t_zamp.finish(),
+            },
+            {
+                "name": "phase-biniou-sslbus",
+                "gain": "-6.2dB",
+                "pan": 0.22,
+                "patch": {
+                    "extends": "celticpipes-biniou",
+                    "fx": [
+                        "buscomp kind=sslbus thresh=0.56 ratio=0.54 punch=0.68 iron=0.52 spread=0.46 mix=0.88",
+                    ],
+                },
+                "score": t_biniou.finish(),
             },
 
-            # --- 2. REICH/GLASS 11/8 MINIMALIST PHASE LATTICE & DUB-FOG VALLEY ---
+            # --- 3. NOMAD x5 ---
             {
-                "name": "phase-yangqin-maag",
-                "gain": "-4.4dB",
-                "pan": -0.28,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "cimbalom", "cimbalom": {
-                            "kind": "yangqin", "courses": 0.74, "body": 0.64, "spread": 0.78,
-                            "hammer": 0.78, "damp": 0.16, "shimmer": 0.78,
-                        }}],
-                        "amp": "a=1.5ms d=190ms s=0.84 r=200ms",
-                    },
-                    "fx": [
-                        "mastereq kind=maag low=0.50 mid=0.52 air=0.82 drive=0.28 spread=0.50 mix=0.90",
-                        "transbox kind=envelope attack=0.76 sustain=0.46 tone=0.76 drive=0.28 spread=0.52 mix=0.84",
-                    ],
-                },
-                "score": t_yangqin.finish(),
-            },
-            {
-                "name": "phase-kantele-sde3000",
-                "gain": "-4.6dB",
-                "pan": 0.28,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "cimbalom", "cimbalom": {
-                            "kind": "kantele", "courses": 0.70, "body": 0.68, "spread": 0.80,
-                            "hammer": 0.62, "damp": 0.12, "shimmer": 0.82,
-                        }}],
-                        "amp": "a=2ms d=220ms s=0.86 r=240ms",
-                    },
-                    "fx": [
-                        "echobox kind=sde3000 time=0.58 feedback=0.40 mod_depth=0.36 tone=0.76 spread=0.82 mix=0.34",
-                    ],
-                },
-                "score": t_kantele.finish(),
-            },
-            {
-                "name": "phase-bandura-gml8200",
-                "gain": "-4.6dB",
-                "pan": -0.10,
-                "patch": {
-                    "synth": {
-                        "layers": [{"type": "cimbalom", "cimbalom": {
-                            "kind": "bandura", "courses": 0.68, "body": 0.74, "spread": 0.76,
-                            "hammer": 0.56, "damp": 0.14, "shimmer": 0.66,
-                        }}],
-                        "amp": "a=3ms d=220ms s=0.88 r=240ms",
-                    },
-                    "fx": [
-                        "mastereq kind=gml8200 low=0.58 mid=0.48 air=0.70 drive=0.26 spread=0.48 mix=0.88",
-                    ],
-                },
-                "score": t_bandura.finish(),
-            },
-            {
-                "name": "phase-om28-pcm42",
-                "gain": "-4.8dB",
+                "name": "dub-kaval-revox",
+                "gain": "-5.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "acguitar-om28",
-                    "fx": [
-                        "echobox kind=pcm42 time=0.52 feedback=0.36 mod_depth=0.44 tone=0.68 spread=0.76 mix=0.30",
-                    ],
-                },
-                "score": t_om28.finish(),
-            },
-            {
-                "name": "dub-esraj-massive",
-                "gain": "-4.8dB",
-                "pan": 0.12,
-                "patch": {
                     "synth": {
-                        "layers": [{"type": "ragastring", "ragastring": {
-                            "kind": "esraj", "tarab": 0.80, "body": 0.74, "spread": 0.78,
-                            "gamaka": 0.52, "jawari": 0.56, "damp": 0.10,
+                        "layers": [{"type": "nomad", "nomad": {
+                            "kind": "kaval", "body": 0.72, "air": 0.48, "spread": 0.72,
+                            "trill": 0.42, "grit": 0.62, "drone": 0.40,
                         }}],
-                        "amp": "a=26ms d=240ms s=0.88 r=280ms",
+                        "amp": "a=22ms d=220ms s=0.86 r=240ms",
                     },
                     "fx": [
-                        "mastereq kind=massive low=0.60 mid=0.52 air=0.68 drive=0.42 spread=0.54 mix=0.88",
-                        "chamber kind=musikverein decay=0.48 damp=0.46 spin=0.24 predelay=0.12 spread=0.76 mix=0.24",
+                        "reeldeck kind=revox flux=0.54 speed=0.66 flutter=0.42 bump=0.66 spread=0.60 mix=0.88",
+                        "echobox kind=sde3000 time=0.48 feedback=0.42 mod_depth=0.34 tone=0.56 spread=0.76 mix=0.34",
                     ],
                 },
-                "score": t_esraj.finish(),
+                "score": t_kaval.finish(),
             },
             {
-                "name": "phase-setar-tc2290",
+                "name": "phase-gadulka",
                 "gain": "-5.6dB",
-                "pan": -0.24,
+                "pan": -0.20,
                 "patch": {
                     "synth": {
-                        "layers": [{"type": "ragastring", "ragastring": {
-                            "kind": "setar", "tarab": 0.74, "body": 0.64, "spread": 0.74,
-                            "gamaka": 0.40, "jawari": 0.74, "damp": 0.14,
+                        "layers": [{"type": "nomad", "nomad": {
+                            "kind": "gadulka", "body": 0.68, "air": 0.44, "spread": 0.74,
+                            "trill": 0.46, "grit": 0.64, "drone": 0.56,
                         }}],
-                        "amp": "a=2ms d=190ms s=0.82 r=200ms",
+                        "amp": "a=22ms d=220ms s=0.86 r=240ms",
                     },
-                    "fx": [
-                        "echobox kind=tc2290 time=0.54 feedback=0.38 mod_depth=0.52 tone=0.82 spread=0.78 mix=0.34",
-                    ],
                 },
-                "score": t_setar.finish(),
+                "score": t_gadulka.finish(),
+            },
+            {
+                "name": "phase-gaida",
+                "gain": "-6.0dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "nomad", "nomad": {
+                            "kind": "gaida", "body": 0.70, "air": 0.42, "spread": 0.74,
+                            "trill": 0.44, "grit": 0.64, "drone": 0.54,
+                        }}],
+                        "amp": "a=14ms d=200ms s=0.86 r=200ms",
+                    },
+                },
+                "score": t_gaida.finish(),
+            },
+            {
+                "name": "twostep-tar",
+                "gain": "-5.0dB",
+                "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "nomad", "nomad": {
+                            "kind": "tar", "body": 0.68, "air": 0.44, "spread": 0.72,
+                            "trill": 0.40, "grit": 0.70, "drone": 0.44,
+                        }}],
+                        "amp": "a=2ms d=170ms s=0.82 r=160ms",
+                    },
+                },
+                "score": t_tar.finish(),
+            },
+            {
+                "name": "dub-begena-lyre",
+                "gain": "-4.4dB",
+                "pan": -0.08,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "nomad", "nomad": {
+                            "kind": "begena", "body": 0.76, "air": 0.48, "spread": 0.66,
+                            "trill": 0.28, "grit": 0.66, "drone": 0.64,
+                        }}],
+                        "amp": "a=8ms d=240ms s=0.88 r=260ms",
+                    },
+                    "fx": ["buscomp kind=shadowhills thresh=0.56 ratio=0.46 punch=0.54 iron=0.68 spread=0.32 mix=0.88"],
+                },
+                "score": t_begena.finish(),
             },
 
-            # --- 3. SOUND-SYSTEM SUB-BASS & DUB / 2-STEP PERCUSSION RIGS ---
+            # --- 4. SUB-BASS & DUB/2-STEP DRUMS ---
             {
-                "name": "sub-acoustic360-baxandall",
-                "gain": "-0.8dB",
+                "name": "sub-ac360-api2500",
+                "gain": "-1.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "bassamp-b15",
+                    "extends": "bassamp-acoustic360",
                     "fx": [
-                        "bassamp kind=acoustic360 drive=0.36 tone=0.42 punch=0.58 cab=0.88 spread=0.20 mix=0.92",
-                        "mastereq kind=baxandall low=0.72 mid=0.44 air=0.36 drive=0.32 spread=0.18 mix=0.88",
-                        "transbox kind=nycomp attack=0.62 sustain=0.60 tone=0.48 drive=0.38 spread=0.20 mix=0.82",
+                        "bassamp kind=acoustic360 drive=0.38 tone=0.44 punch=0.64 cab=0.86 spread=0.14 mix=0.94",
+                        "buscomp kind=api2500 thresh=0.52 ratio=0.48 punch=0.64 iron=0.60 spread=0.14 mix=0.88",
                     ],
                 },
                 "score": t_sub.finish(),
             },
             {
-                "name": "kit-tr808-spl",
-                "gain": "-0.6dB",
+                "name": "dub-onedrop-tr808",
+                "gain": "-1.8dB",
                 "pan": 0.0,
-                "auto": {
-                    "atk": {"points": pts_list([(0, 0.70), (64, 0.88), (250, 0.90), (320, 0.68)])},
-                },
                 "patch": {
                     "extends": "drumbox-tr808",
                     "fx": [
-                        {
-                            "type": "transbox", "kind": "spl",
-                            "attack": {"value": 0.56, "mod": [{"src": "auto.atk", "amount": 0.36}]},
-                            "sustain": 0.50, "tone": 0.72, "drive": 0.38, "spread": 0.42, "mix": 0.88,
-                        },
+                        "buscomp kind=sslbus thresh=0.56 ratio=0.54 punch=0.72 iron=0.56 spread=0.34 mix=0.90",
                     ],
                 },
                 "score": t_dubkit.finish(),
             },
             {
-                "name": "rims-tr909-listenmic",
-                "gain": "-3.8dB",
-                "pan": 0.10,
+                "name": "twostep-garage-tr909",
+                "gain": "-2.0dB",
+                "pan": 0.0,
                 "patch": {
                     "extends": "drumbox-tr909",
                     "fx": [
-                        "transbox kind=listenmic attack=0.76 sustain=0.66 tone=0.70 drive=0.50 spread=0.64 mix=0.86",
-                        "echobox kind=dm2 time=0.62 feedback=0.46 mod_depth=0.34 tone=0.54 spread=0.78 mix=0.36",
+                        "buscomp kind=sslbus thresh=0.58 ratio=0.56 punch=0.74 iron=0.54 spread=0.36 mix=0.90",
                     ],
                 },
-                "score": t_rims.finish(),
+                "score": t_2stepkit.finish(),
             },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.8dB",
-                "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=145Hz gain=7.2dB",
-                "filter kind=peak cutoff=840Hz q=0.55 gain=-4.2dB",
-                "filter kind=highshelf cutoff=5400Hz gain=1.8dB",
+                "gain gain=-2.6dB",
+                "filter kind=hp cutoff=28Hz",
+                "filter kind=lowshelf cutoff=280Hz gain=5.4dB",
+                "filter kind=peak cutoff=2600Hz q=0.65 gain=-3.2dB",
+                "filter kind=highshelf cutoff=5400Hz gain=-5.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
@@ -590,9 +603,9 @@ def build_song() -> dict:
 
 def main() -> None:
     song = build_song()
-    out = json.dumps(song, indent=2) + "\n"
-    OUT.write_text(out)
-    print(f"Wrote {OUT} ({len(out)} bytes, {END} beats, {len(song['tracks'])} tracks)")
+    text = json.dumps(song, indent=2) + "\n"
+    OUT.write_text(text)
+    print(f"Wrote {OUT} ({len(text)} bytes, {END} beats, {len(song['tracks'])} tracks)")
 
 
 if __name__ == "__main__":
