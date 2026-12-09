@@ -1,0 +1,33 @@
+{
+  "about": "2012 Origin Effects Cali76 fast studio FET punch on Les Paul (type: stompcomp, kind: cali76, z109).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.58,
+          "mute": 0.08,
+          "tone": 0.72,
+          "pick": 0.62,
+          "sustain": 0.68,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    {
+      "type": "stompcomp",
+      "kind": "cali76",
+      "sustain": 0.66,
+      "attack": 0.48,
+      "tone": 0.74,
+      "grit": 0.42,
+      "spread": 0.7,
+      "mix": 0.92
+    },
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.20 predelay=0.08 spread=0.70 mix=0.18"
+  ]
+}

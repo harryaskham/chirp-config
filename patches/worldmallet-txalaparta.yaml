@@ -1,0 +1,23 @@
+{
+  "about": "Basque dual-plank alder wood-beam vertical baton percussion (type: worldmallet, kind: txalaparta, z109).",
+  "synth": {
+    "layers": [
+      {
+        "type": "worldmallet",
+        "worldmallet": {
+          "kind": "txalaparta",
+          "mallet": 0.74,
+          "damp": 0.24,
+          "shimmer": 0.48,
+          "resonator": 0.6,
+          "hall": 0.34,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=240ms s=0.84 r=240ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.40 damp=0.48 spin=0.20 predelay=0.08 spread=0.72 mix=0.20"
+  ]
+}

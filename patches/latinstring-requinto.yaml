@@ -1,0 +1,23 @@
+{
+  "about": "Mexican Bolero high-fourth solo nylon requinto guitar (type: latinstring, kind: requinto, z109).",
+  "synth": {
+    "layers": [
+      {
+        "type": "latinstring",
+        "latinstring": {
+          "kind": "requinto",
+          "pickpos": 0.54,
+          "mute": 0.08,
+          "course": 0.54,
+          "body": 0.64,
+          "hall": 0.34,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.20 predelay=0.08 spread=0.70 mix=0.20"
+  ]
+}

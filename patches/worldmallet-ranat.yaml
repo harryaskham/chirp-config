@@ -1,0 +1,23 @@
+{
+  "about": "Thai Ranat Ek curved boat-resonator hardwood xylophone (type: worldmallet, kind: ranat, z109).",
+  "synth": {
+    "layers": [
+      {
+        "type": "worldmallet",
+        "worldmallet": {
+          "kind": "ranat",
+          "mallet": 0.72,
+          "damp": 0.18,
+          "shimmer": 0.56,
+          "resonator": 0.62,
+          "hall": 0.34,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=240ms s=0.84 r=240ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.40 damp=0.48 spin=0.20 predelay=0.08 spread=0.72 mix=0.20"
+  ]
+}

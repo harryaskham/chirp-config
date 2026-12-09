@@ -1143,3 +1143,23 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/buscomp-api2500.yaml` | `type: struck` + `buscomp` | `clavinet` + `api2500` | 2002 API 2500 Thrust sidechain VCA snap on Clavinet | `chirpers14-t2` v21 |
 | `patches/buscomp-cl1b.yaml` | `type: eguitar` + `buscomp` | `tele` + `cl1b` | 1991 Tube-Tech CL 1B Danish opto leveling on Telecaster | `chirpers14-t2` v21 |
 | `patches/buscomp-shadowhills.yaml` | `type: drumbox` + `buscomp` | `tr808` + `shadowhills` | 2008 Shadow Hills Mastering Compressor dual-stage glue on TR-808 | `chirpers14-t2` v21 |
+
+## World Mallets, Latin Plucked Strings & Stompbox Compressors (`worldmallet`, `latinstring`, `stompcomp`, pin `e31c1553`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/worldmallet-ranat.yaml` | `type: worldmallet` | `ranat` | Thai Ranat Ek curved boat-resonator hardwood xylophone | `chirpers14-t5` v5 |
+| `patches/worldmallet-amadinda.yaml` | `type: worldmallet` | `amadinda` | Ugandan Buganda royal banana-stem log xylophone | `chirpers14-t5` v5 |
+| `patches/worldmallet-txalaparta.yaml` | `type: worldmallet` | `txalaparta` | Basque dual-plank alder wood-beam vertical baton percussion | `chirpers14-t5` v5 |
+| `patches/worldmallet-kulintang.yaml` | `type: worldmallet` | `kulintang` | Mindanao horizontal bossed bronze kettle-gongs with strike pitch bloom | `chirpers14-t5` v5 |
+| `patches/worldmallet-bianzhong.yaml` | `type: worldmallet` | `bianzhong` | Warring States Chinese dual-tone almond-section bronze imperial bell | `chirpers14-t5` v5 |
+| `patches/latinstring-cuatro.yaml` | `type: latinstring` | `cuatro` | Venezuelan Llanero 4-string re-entrant nylon joropo cuatro | `chirpers14-t5` v5 |
+| `patches/latinstring-cavaquinho.yaml` | `type: latinstring` | `cavaquinho` | Brazilian Samba & Choro bright 4-steel-string cavaquinho | `chirpers14-t5` v5 |
+| `patches/latinstring-bandurria.yaml` | `type: latinstring` | `bandurria` | Spanish Rondalla 12-string 6-double-course unison steel bandurria | `chirpers14-t5` v5 |
+| `patches/latinstring-caipira.yaml` | `type: latinstring` | `caipira` | Brazilian 10-string 5-octave-course Viola Caipira | `chirpers14-t5` v5 |
+| `patches/latinstring-requinto.yaml` | `type: latinstring` | `requinto` | Mexican Bolero high-fourth solo nylon requinto guitar | `chirpers14-t5` v5 |
+| `patches/stompcomp-dynacomp.yaml` | `type: eguitar` + `stompcomp` | `strat` + `dynacomp` | 1972 MXR Dyna Comp Script CA3080 OTA squash on Stratocaster | `chirpers14-t5` v5 |
+| `patches/stompcomp-ross.yaml` | `type: eguitar` + `stompcomp` | `tele` + `ross` | 1978 Ross Compressor Grey Box smooth singing sustain on Telecaster | `chirpers14-t5` v5 |
+| `patches/stompcomp-cs2.yaml` | `type: eguitar` + `stompcomp` | `jaguar` + `cs2` | 1981 Boss CS-2 M5201 VCA transient snap chime on Jaguar | `chirpers14-t5` v5 |
+| `patches/stompcomp-squeezer.yaml` | `type: eguitar` + `stompcomp` | `es335` + `squeezer` | 1973 Dan Armstrong Orange Squeezer Class-A JFET clip on ES-335 | `chirpers14-t5` v5 |
+| `patches/stompcomp-cali76.yaml` | `type: eguitar` + `stompcomp` | `lespaul` + `cali76` | 2012 Origin Effects Cali76 fast studio FET punch on Les Paul | `chirpers14-t5` v5 |

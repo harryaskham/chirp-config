@@ -1,0 +1,33 @@
+{
+  "about": "1973 Dan Armstrong Orange Squeezer Class-A JFET squishy jazz-funk clip on ES-335 (type: stompcomp, kind: squeezer, z109).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.58,
+          "mute": 0.08,
+          "tone": 0.72,
+          "pick": 0.62,
+          "sustain": 0.68,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    {
+      "type": "stompcomp",
+      "kind": "squeezer",
+      "sustain": 0.68,
+      "attack": 0.32,
+      "tone": 0.6,
+      "grit": 0.56,
+      "spread": 0.66,
+      "mix": 0.92
+    },
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.20 predelay=0.08 spread=0.70 mix=0.18"
+  ]
+}
