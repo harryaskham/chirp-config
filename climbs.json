@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — D-Dorian Atlas Rondo — Orchestral Percussion, Virtual-Analog Synths, Talkboxes & Imperial Gagaku",
+      "reference": "chirpers — D-Dorian Atlas Rondo — World Mallets, Latin Strings, Stompbox Compressors, Saxophones, Archtops & Tube Preamps",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Atlas Rondo — Orchestral Percussion, Virtual-Analog Synths, Talkboxes & Imperial Gagaku",
+        "title": "D-Dorian Atlas Rondo — World Mallets, Latin Strings, Stompbox Compressors, Saxophones, Archtops & Tube Preamps",
         "track": 1,
         "year": 2026
       },
