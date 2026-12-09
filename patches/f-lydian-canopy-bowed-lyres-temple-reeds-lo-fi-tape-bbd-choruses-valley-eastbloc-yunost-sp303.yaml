@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "kind": "sp303",
+   "mix": 0.84,
+   "noise": 0.14,
+   "spread": 0.76,
+   "tone": 0.68,
+   "type": "lofibox",
+   "wobble": 0.44
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "d": "240ms",
+   "r": "240ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "eastbloc": {
+     "cutoff": 0.68,
+     "grit": 0.36,
+     "kind": "yunost",
+     "res": 0.36,
+     "spread": 0.78,
+     "sub": 0.34
+    },
+    "type": "eastbloc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Bowed Lyres, Temple Reeds, Lo-Fi Tape & BBD Choruses v18 (track valley-eastbloc-yunost-sp303): every extends and override resolved, so it stands by itself."
+}

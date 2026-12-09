@@ -1,0 +1,28 @@
+{
+ "fx": [
+  {
+   "age": 0.62,
+   "kind": "genloss",
+   "mix": 0.9,
+   "noise": 0.03,
+   "tone": 0.5,
+   "type": "lofibox",
+   "wobble": 0.56
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "analog": {
+     "kind": "juno"
+    },
+    "type": "analog"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from Temple Reeds, Bowed Lyres, Analog Choruses, Clean Boosts & Lo-Fi Warble v14 (track z113_lofibox_genloss): every extends and override resolved, so it stands by itself."
+}

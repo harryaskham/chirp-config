@@ -1,0 +1,28 @@
+{
+ "about": "Karelian Finnish horsehair bowed lyre with energetic rosin bite and rustic birch body BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Bowed Lyres, Temple Reeds, Lo-Fi Tape & BBD Choruses v18 (track gallop-bowedlyre-jouhikko): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "bowedlyre": {
+     "bow": 0.72,
+     "drone": 0.56,
+     "hall": 0.44,
+     "kind": "jouhikko",
+     "ornament": 0.42,
+     "spread": 0.74,
+     "wood": 0.68
+    },
+    "type": "bowedlyre"
+   }
+  ]
+ }
+}

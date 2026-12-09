@@ -1,0 +1,17 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "drumbox": {
+     "kind": "minipops"
+    },
+    "type": "drumbox"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from Temple Reeds, Bowed Lyres, Analog Choruses, Clean Boosts & Lo-Fi Warble v14 (track drumbox_minipops_6_8): every extends and override resolved, so it stands by itself."
+}

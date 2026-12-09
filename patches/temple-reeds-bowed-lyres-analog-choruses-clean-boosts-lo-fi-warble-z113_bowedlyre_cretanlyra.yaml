@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "bowedlyre": {
+     "bow": 0.62,
+     "drone": 0.42,
+     "hall": 0.46,
+     "kind": "cretanlyra",
+     "ornament": 0.44,
+     "spread": 0.74
+    },
+    "type": "bowedlyre"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from Temple Reeds, Bowed Lyres, Analog Choruses, Clean Boosts & Lo-Fi Warble v14 (track z113_bowedlyre_cretanlyra): every extends and override resolved, so it stands by itself."
+}
