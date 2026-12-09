@@ -1,0 +1,40 @@
+{
+ "about": "1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Ancient Horns, Soviet Synths, Island Resonators & Speaker Cabs v17 (track canopy-bass-ampeg810): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "air": 0.34,
+   "cone_drive": 0.46,
+   "kind": "ampeg810",
+   "mic_pos": 0.58,
+   "mix": 0.88,
+   "res": 0.68,
+   "spread": 0.38,
+   "type": "cabsim"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "220ms",
+   "r": "140ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "ebass": {
+     "attack": 0.26,
+     "body": 0.8,
+     "growl": 0.18,
+     "kind": "hofner",
+     "mute": 0.14,
+     "spread": 0.22,
+     "tone": 0.46
+    },
+    "type": "ebass"
+   }
+  ]
+ }
+}
