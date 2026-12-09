@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B Phrygian Imperial Court — Virtual-Analog Synths, Talkboxes, Gagaku & Orchestral Pit",
+      "reference": "chirpers — B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Imperial Court — Virtual-Analog Synths, Talkboxes, Gagaku & Orchestral Pit",
+        "title": "B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM",
         "track": 6,
         "year": 2026
       },
