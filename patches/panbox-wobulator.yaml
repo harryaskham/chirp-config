@@ -1,0 +1,32 @@
+{
+  "about": "1998 Lovetone Wobulator dual-LFO warm cross-fading harmonic tremolo-panner on ES-335",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.36,
+          "mute": 0.06,
+          "tone": 0.62,
+          "pick": 0.54,
+          "sustain": 0.76,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "panbox",
+      "kind": "wobulator",
+      "rate": 0.46,
+      "depth": 0.76,
+      "tone": 0.48,
+      "shape": 0.46,
+      "spread": 0.86,
+      "mix": 0.94
+    }
+  ]
+}

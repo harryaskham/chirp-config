@@ -1,0 +1,20 @@
+{
+  "about": "Toba Batak North-Sumatra slender carved two-string boat-lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "archipelago",
+        "archipelago": {
+          "kind": "hasapi",
+          "sustain": 0.68,
+          "hall": 0.42,
+          "spread": 0.7,
+          "pluck": 0.7,
+          "body": 0.74,
+          "shimmer": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

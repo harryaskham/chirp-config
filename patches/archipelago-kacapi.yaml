@@ -1,0 +1,20 @@
+{
+  "about": "Sundanese West-Java 18-string carved wooden boat-shaped box zither",
+  "synth": {
+    "layers": [
+      {
+        "type": "archipelago",
+        "archipelago": {
+          "kind": "kacapi",
+          "sustain": 0.8,
+          "hall": 0.48,
+          "spread": 0.72,
+          "pluck": 0.56,
+          "body": 0.76,
+          "shimmer": 0.56
+        }
+      }
+    ],
+    "amp": "5ms 0 1 280ms"
+  }
+}

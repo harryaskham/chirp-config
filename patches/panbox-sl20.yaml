@@ -1,0 +1,26 @@
+{
+  "about": "2008 Boss SL-20 Slicer split-band rhythmic harmonic pattern chopper on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno"
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "panbox",
+      "kind": "sl20",
+      "rate": 0.52,
+      "depth": 0.84,
+      "tone": 0.74,
+      "shape": 0.74,
+      "spread": 0.88,
+      "mix": 0.94
+    }
+  ]
+}

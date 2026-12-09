@@ -1,0 +1,20 @@
+{
+  "about": "1986 Estradin Altair-231 towering 3-oscillator Russian prog-rock analog synth",
+  "synth": {
+    "layers": [
+      {
+        "type": "eastbloc",
+        "eastbloc": {
+          "kind": "altair",
+          "detune": 0.62,
+          "sub": 0.4,
+          "spread": 0.74,
+          "cutoff": 0.74,
+          "res": 0.42,
+          "grit": 0.48
+        }
+      }
+    ],
+    "amp": "5ms 0 1 220ms"
+  }
+}

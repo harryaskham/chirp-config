@@ -1,0 +1,26 @@
+{
+  "about": "1990 Boss PN-2 Stereo Tremolo/Pan hard triangle-to-square ping-pong panner on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "panbox",
+      "kind": "pn2",
+      "rate": 0.54,
+      "depth": 0.84,
+      "tone": 0.66,
+      "shape": 0.72,
+      "spread": 0.9,
+      "mix": 0.94
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Javanese/Balinese carved teak-wood trough xylophone with padded disc mallets",
+  "synth": {
+    "layers": [
+      {
+        "type": "archipelago",
+        "archipelago": {
+          "kind": "gambang",
+          "sustain": 0.54,
+          "hall": 0.42,
+          "spread": 0.7,
+          "pluck": 0.48,
+          "body": 0.74,
+          "shimmer": 0.38
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  }
+}

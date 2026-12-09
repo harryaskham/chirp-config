@@ -1,0 +1,20 @@
+{
+  "about": "1986 Murom Aelita 3-VCO massive Soviet unison brass and lead synthesizer",
+  "synth": {
+    "layers": [
+      {
+        "type": "eastbloc",
+        "eastbloc": {
+          "kind": "aelita",
+          "detune": 0.74,
+          "sub": 0.46,
+          "spread": 0.78,
+          "cutoff": 0.66,
+          "res": 0.44,
+          "grit": 0.54
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

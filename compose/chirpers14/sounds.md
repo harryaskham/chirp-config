@@ -1245,3 +1245,23 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/worldbrass-carnyx.yaml`: Iron Age Celtic bronze boar-headed war horn (`type: worldbrass`, `kind: carnyx`)
 - `patches/worldbrass-ophicleide.yaml`: 19th-century keyed conical-bore brass bass horn (`type: worldbrass`, `kind: ophicleide`)
 - `patches/worldbrass-lur.yaml`: Nordic Bronze Age curved S-shaped ceremonial bronze horn (`type: worldbrass`, `kind: lur`)
+
+## Stereo Panners, Soviet Analog Synths & Southeast-Asian Archipelago Instruments (`panbox`, `eastbloc`, `archipelago`, pin `01b223ec`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/panbox-pn2.yaml` | `type: epiano` + `panbox` | `rhodes` + `pn2` | 1990 Boss PN-2 Stereo Tremolo/Pan ping-pong panner on Rhodes | `chirpers14-t2` v22 |
+| `patches/panbox-sl20.yaml` | `type: analog` + `panbox` | `juno` + `sl20` | 2008 Boss SL-20 Slicer split-band harmonic pattern chopper on Juno | `chirpers14-t2` v22 |
+| `patches/panbox-seektrem.yaml` | `type: eguitar` + `panbox` | `tele` + `seektrem` | 2001 Z.Vex Seek-Trem 8-step analog sequencer tremolo on Telecaster | `chirpers14-t2` v22 |
+| `patches/panbox-hummingbird.yaml` | `type: eguitar` + `panbox` | `jaguar` + `hummingbird` | 1968 Vox Repeat Percussion / Hummingbird sawtooth chopper on Jaguar | `chirpers14-t2` v22 |
+| `patches/panbox-wobulator.yaml` | `type: eguitar` + `panbox` | `es335` + `wobulator` | 1998 Lovetone Wobulator dual-LFO warm harmonic tremolo-panner on ES-335 | `chirpers14-t2` v22 |
+| `patches/eastbloc-polivoks.yaml` | `type: eastbloc` | `polivoks` | 1982 Formanta Polivoks dual-VCO brute + snarling K140UD12A op-amp filter | `chirpers14-t2` v22 |
+| `patches/eastbloc-aelita.yaml` | `type: eastbloc` | `aelita` | 1986 Murom Aelita 3-VCO massive Soviet unison brass and lead synth | `chirpers14-t2` v22 |
+| `patches/eastbloc-ritm2.yaml` | `type: eastbloc` | `ritm2` | 1982 Kirov Ritm-2 warm lyrical expressive Soviet lead and sub-octave bass | `chirpers14-t2` v22 |
+| `patches/eastbloc-altair.yaml` | `type: eastbloc` | `altair` | 1986 Estradin Altair-231 towering 3-oscillator Russian prog-rock synth | `chirpers14-t2` v22 |
+| `patches/eastbloc-yunost.yaml` | `type: eastbloc` | `yunost` | 1981 Murom Yunost-21 cosmic Soviet polyphonic vibrato ensemble keytar | `chirpers14-t2` v22 |
+| `patches/archipelago-sasando.yaml` | `type: archipelago` | `sasando` | Rote Island 36-string bamboo tube harp-zither inside folded lontar-palm leaf | `chirpers14-t2` v22 |
+| `patches/archipelago-kacapi.yaml` | `type: archipelago` | `kacapi` | Sundanese West-Java 18-string carved wooden boat-shaped box zither | `chirpers14-t2` v22 |
+| `patches/archipelago-hasapi.yaml` | `type: archipelago` | `hasapi` | Toba Batak North-Sumatra slender carved two-string boat-lute | `chirpers14-t2` v22 |
+| `patches/archipelago-trung.yaml` | `type: archipelago` | `trung` | Vietnamese Central Highlands suspended open-notched bamboo tube xylophone | `chirpers14-t2` v22 |
+| `patches/archipelago-gambang.yaml` | `type: archipelago` | `gambang` | Javanese/Balinese carved teak-wood trough xylophone with padded disc mallets | `chirpers14-t2` v22 |

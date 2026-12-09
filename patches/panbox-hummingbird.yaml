@@ -1,0 +1,32 @@
+{
+  "about": "1968 Vox Repeat Percussion / Hummingbird razor sawtooth chopper on Jaguar",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "jaguar",
+          "pickup": 0.7,
+          "mute": 0.12,
+          "tone": 0.78,
+          "pick": 0.72,
+          "sustain": 0.66,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "panbox",
+      "kind": "hummingbird",
+      "rate": 0.58,
+      "depth": 0.86,
+      "tone": 0.82,
+      "shape": 0.76,
+      "spread": 0.86,
+      "mix": 0.94
+    }
+  ]
+}

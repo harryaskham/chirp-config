@@ -1,0 +1,20 @@
+{
+  "about": "Rote Island 36-string bamboo tube harp-zither inside folded golden lontar-palm leaf",
+  "synth": {
+    "layers": [
+      {
+        "type": "archipelago",
+        "archipelago": {
+          "kind": "sasando",
+          "sustain": 0.84,
+          "hall": 0.5,
+          "spread": 0.78,
+          "pluck": 0.7,
+          "body": 0.74,
+          "shimmer": 0.8
+        }
+      }
+    ],
+    "amp": "4ms 0 1 300ms"
+  }
+}

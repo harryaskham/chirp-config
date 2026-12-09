@@ -1,0 +1,20 @@
+{
+  "about": "1981 Murom Yunost-21 sparkling cosmic Soviet polyphonic vibrato ensemble keytar",
+  "synth": {
+    "layers": [
+      {
+        "type": "eastbloc",
+        "eastbloc": {
+          "kind": "yunost",
+          "detune": 0.68,
+          "sub": 0.24,
+          "spread": 0.8,
+          "cutoff": 0.82,
+          "res": 0.36,
+          "grit": 0.34
+        }
+      }
+    ],
+    "amp": "12ms 0 1 280ms"
+  }
+}

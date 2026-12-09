@@ -1,0 +1,20 @@
+{
+  "about": "Vietnamese Central Highlands suspended open-notched bamboo tube xylophone",
+  "synth": {
+    "layers": [
+      {
+        "type": "archipelago",
+        "archipelago": {
+          "kind": "trung",
+          "sustain": 0.64,
+          "hall": 0.48,
+          "spread": 0.76,
+          "pluck": 0.8,
+          "body": 0.72,
+          "shimmer": 0.84
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

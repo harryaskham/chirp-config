@@ -1,0 +1,32 @@
+{
+  "about": "2001 Z.Vex Seek-Trem 8-step analog light-bulb sequencer tremolo on Telecaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.68,
+          "mute": 0.1,
+          "tone": 0.74,
+          "pick": 0.68,
+          "sustain": 0.7,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "panbox",
+      "kind": "seektrem",
+      "rate": 0.5,
+      "depth": 0.82,
+      "tone": 0.64,
+      "shape": 0.76,
+      "spread": 0.84,
+      "mix": 0.94
+    }
+  ]
+}
