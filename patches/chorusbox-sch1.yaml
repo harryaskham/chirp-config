@@ -1,0 +1,32 @@
+{
+  "about": "1984 Arion SCH-1 sparkling studio stereo chorus on ES-335 hollowbody",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.34,
+          "mute": 0.04,
+          "tone": 0.74,
+          "pick": 0.54,
+          "sustain": 0.78,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "chorusbox",
+      "kind": "sch1",
+      "rate": 0.48,
+      "depth": 0.76,
+      "tone": 0.84,
+      "color": 0.46,
+      "spread": 0.88,
+      "mix": 0.88
+    }
+  ]
+}

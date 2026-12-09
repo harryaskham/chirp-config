@@ -1,0 +1,32 @@
+{
+  "about": "1979 Boss CE-2 warm mid-focused MN3007 compact analog chorus on Jazz Stratocaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.4,
+          "mute": 0.06,
+          "tone": 0.72,
+          "pick": 0.56,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "chorusbox",
+      "kind": "ce2",
+      "rate": 0.46,
+      "depth": 0.74,
+      "tone": 0.64,
+      "color": 0.48,
+      "spread": 0.86,
+      "mix": 0.88
+    }
+  ]
+}

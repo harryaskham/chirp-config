@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v13: 'Saxophone Choir, Discrete Preamps, Carved Archtops, World Mallets, Latin Strings & Stomp Compressors' (z109 pin e31c1553).
+"""Generate chirpers14-t4 v14: 'Temple Reeds, Bowed Lyres, Analog Choruses, Clean Boosts & Lo-Fi Warble' (live z113 pin 6ae9031b).
 
-Keeps chirpers14-t4's Eb Mixolydian / C Dorian 6-movement 360-beat 6/8 + 4/4 A-B-C-D-B'-A' rondo arc
-while showcasing all 6 newly live z109 engines (all 30 modes):
-- 15 new libguard-clean additive patches:
-  - saxfamily-* (x5: soprano, alto, tenor, baritone, basssax)
-  - preamp-* (x5: redd47, ua610, v76, avalon737, portico)
-  - archtop-* (x5: gibsonl5, whitefalcon, tricone, weissenborn, fryingpan)
-- 15 inline z109 modes:
-  - worldmallet (x5: ranat, amadinda, txalaparta, kulintang, bianzhong)
-  - latinstring (x5: cuatro, cavaquinho, bandurria, caipira, requinto)
-  - stompcomp (x5: dynacomp, ross, cs2, squeezer, cali76)
-- Plus a hushed zero-tremulant C-Dorian sine valley in D for dramatic contrast.
+Keeps chirpers14-t4's Eb Mixolydian / C Dorian 6-movement 360-beat 6/8 + 4/4 A-B-C-D-B'-A' rondo
+while showcasing all 5 newly live z113 engines (all 25 modes):
+- 15 new libguard-clean additive library patches:
+  - chorusbox-* (x5: ce2, dc2, smallclone, polychorus, sch1)
+  - templereed-* (x5: nadaswaram, launeddas, pungi, taepyeongso, suling)
+  - boostbox-* (x5: lpb1, microamp, fa1, ge7, superhardon)
+- 5 inline bowedlyre modes (talharpa, jouhikko, crwth, rebec, cretanlyra)
+- 5 inline lofibox processors (shallowwater, genloss, warpedvinyl, deco, sp303)
+- Plus TR-909 in B/B', MiniPops-7 6/8 in C, and a hushed C-Dorian sine sanctuary valley in D.
 """
 import json, pathlib, sys
 
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t4v13-probe/chirpers14-t4.yaml")
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t4v14-probe/chirpers14-t4.yaml")
 
 
 def rest(beats):
@@ -29,11 +27,11 @@ def rest(beats):
     return " ".join(out) + (" " if out else "")
 
 
-# 360 beats (~226 s) in Eb Mixolydian / C Dorian across clear A - B - C - D - B' - A' rondo:
-# A  (  0.. 60b,  84 bpm 6/8): Noir Jazz & Imperial Bronze Dawn
-# B  ( 60..132b, 118 bpm 4/4): Horn Section, Stomp-Squash Funk & Latin Carnival (EXACT 72b reprise in B')
-# C  (132..192b, 132 bpm 6/8): Pacific Lap-Steel, World Mallet & Rondalla 6/8 Scherzo
-# D  (192..240b,  82 bpm 4/4): Hushed C-Dorian Midnight Valley
+# 360 beats (~224 s) in Eb Mixolydian / C Dorian across clear A - B - C - D - B' - A' rondo:
+# A  (  0.. 60b,  84 bpm 6/8): Aegean & Balinese Dawn (Suling, Cretan Lyra, Dimension C, Shallow Water)
+# B  ( 60..132b, 118 bpm 4/4): Temple Fanfare & Nordic Bowed Drive (Nadaswaram, Taepyeongso, Talharpa, GE-7, SP-303; EXACT repeat in B')
+# C  (132..192b, 132 bpm 6/8): Sardinian & Medieval 6/8 Scherzo (Launeddas, Pungi, Rebec, Crwth, Warped Vinyl, FA-1)
+# D  (192..240b,  82 bpm 4/4): Hushed C-Dorian Midnight Sanctuary (Suling, Deco Rhodes, Sine Valley)
 # B' (240..312b, 118 bpm 4/4): Exact 72-beat reprise of B
 # A' (312..360b,  84 bpm 6/8): Faithful 48-beat prefix-reprise of A
 
@@ -62,7 +60,7 @@ A_CHORD_48 = (
 )
 A_CHORD_60 = A_CHORD_48 + "Db4,Ab4/6b@0.66 Bb3,F4/6b@0.66 "
 
-# B section: 72 beats = B1 (36b, tight brass/stomp pocket) + B2 (36b, full soaring horn/carnival lift) — EXACT repeat in B'
+# B section: 72 beats = B1 (36b) + B2 (36b) — EXACT repeat in B'
 B_BASS_72 = (
     (
         "Eb1/1b@0.88 r/0.5b Eb1/0.5b@0.84 G1/1b@0.86 Ab1/1b@0.86 "
@@ -94,321 +92,290 @@ B_RIFF_72 = (
 )
 B_COMP_72 = "Eb3,Bb3/2b@0.80 r/2b Db3,Ab3/2b@0.78 r/2b " * 4 + "Eb3,Bb3/4b@0.82 " + "C3,G3/2b@0.80 r/2b Ab2,Eb3/2b@0.80 r/2b " * 4 + "Bb2,F3/4b@0.82 "
 B_PERC_72 = (
-    "Eb3/0.5b@0.86 Bb3/0.5b@0.80 Eb4/0.5b@0.84 r/0.5b Bb3/0.5b@0.82 Eb4/0.5b@0.84 G3/1b@0.82 "
-    * 9
+    "Eb3/0.5b@0.86 Bb3/0.5b@0.80 Eb4/0.5b@0.84 r/0.5b Bb3/0.5b@0.82 Eb4/0.5b@0.84 G3/1b@0.82 " * 9
     + rest(36)
 )
 B_SYNC_72 = (
     rest(36)
-    + "r/0.5b Bb4/0.5b@0.82 r/0.5b Eb4/0.5b@0.78 Bb4/0.5b@0.84 r/0.5b Eb4/0.5b@0.80 r/0.5b "
-    * 9
+    + "r/0.5b Bb4/0.5b@0.82 r/0.5b Eb4/0.5b@0.78 Bb4/0.5b@0.84 r/0.5b Eb4/0.5b@0.80 r/0.5b " * 9
 )
 B_909_72 = "C2/0.5b@0.88 F#5/0.5b@0.82 D2/0.5b@0.84 F#5/0.5b@0.80 C2/0.5b@0.86 F#5/0.5b@0.82 D2/0.5b@0.86 A#5/0.5b@0.82 " * 18
 B_OFF_72 = rest(36) + ("r/1b Eb3,G3,Bb3/1b@0.82 r/2b r/1b Db3,F3,Ab3/1b@0.80 r/2b " * 4 + "r/1b Bb2,D3,F3/1b@0.82 r/2b ")
 B_HIGH_72 = ("r/0.5b Eb4/0.5b@0.80 Bb4/0.5b@0.82 G4/0.5b@0.78 r/2b " * 9) + rest(36)
 
+# C section: 60 beats @ 132 bpm 6/8
+C_MEL_60 = (
+    "Eb4/1.5b@0.82 G4/1.5b@0.80 Bb4/1.5b@0.84 C5/1.5b@0.82 "
+    "Db5/1.5b@0.84 C5/1.5b@0.80 Bb4/1.5b@0.82 Ab4/1.5b@0.78 "
+    "G4/1.5b@0.80 F4/1.5b@0.78 Eb4/1.5b@0.80 G4/1.5b@0.82 "
+    "Bb4/1.5b@0.84 Ab4/1.5b@0.80 G4/1.5b@0.78 F4/1.5b@0.78 "
+    "Eb4/3b@0.82 Bb4/3b@0.84 "
+) * 2
+C_CHORD_60 = ("Eb3,G3,Bb3/3b@0.74 Db3,F3,Ab3/3b@0.72 C3,Eb3,G3/3b@0.74 Bb2,D3,F3/3b@0.72 ") * 5
+C_ARP_60 = ("Eb4/1b@0.80 G4/0.5b@0.74 Bb4/1b@0.82 C5/0.5b@0.76 Db5/1b@0.82 Bb4/0.5b@0.76 G4/1b@0.78 F4/0.5b@0.74 ") * 10
+C_MP_60 = ("C2,F#2/1.5b@0.80 F#2/1.5b@0.72 D2/1.5b@0.76 F#2/1.5b@0.74 ") * 10
+
 tracks = [
-    # 1. Preamp UA 610 — Putnam 610 tube-fattened P-Bass in A, B, B', A'
+    # 1. Boostbox LPB-1 — 1968 EHX dark vintage booster thickening P-Bass in A2 (beat 30..60), B, B', A2' (312..336)
     {
-        "name": "preamp_ua610_bass",
-        "patch": "preamp-ua610",
+        "name": "boostbox_lpb1_bass",
+        "patch": "boostbox-lpb1",
         "gain": "-6.0dB",
-        "score": A_BASS_60 + B_BASS_72 + rest(108) + B_BASS_72 + A_BASS_48,
-    },
-    # 2. Saxfamily Basssax — 1924 Conn Bb bass saxophone chest pedal in A & A'
-    {
-        "name": "saxfamily_basssax_pedal",
-        "patch": "saxfamily-basssax",
-        "gain": "-11.0dB",
-        "score": A_BASS_60 + rest(252) + A_BASS_48,
-    },
-    # 3. Preamp Avalon 737 — 10 kHz air Prophet-5 pad entering mid-A (beat 24), C 6/8 & A'
-    {
-        "name": "preamp_avalon737_pad",
-        "patch": "preamp-avalon737",
-        "gain": "-11.0dB",
         "score": (
-            rest(24)
-            + "Eb3,G3,Bb3/6b@0.74 Ab2,C3,Eb3/6b@0.72 Bb2,D3,F3/6b@0.72 Eb3,G3,Bb3/6b@0.74 "
-            + "Db3,F3,Ab3/6b@0.72 Bb2,D3,F3/6b@0.72 "
-            + rest(72)
-            + ("Eb3,G3,Bb3/3b@0.68 Db3,F3,Ab3/3b@0.66 C3,Eb3,G3/3b@0.68 Bb2,D3,F3/3b@0.66 " * 5)
-            + rest(120)
-            + A_PAD_48
+            rest(30)
+            + "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 Bb1/6b@0.82 "
+            + B_BASS_72
+            + rest(108)
+            + B_BASS_72
+            + "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Bb1/6b@0.80 "
+            + rest(24)
         ),
     },
-    # 4. Saxfamily Tenor — 1957 Selmer Mark VI tenor sax singing motif in A, sparse hushed D solo, A'
+    # 2. Inline Bowedlyre Talharpa — Nordic Viking horsehair-string drone pedal in A1, C 6/8 & serene Coda
     {
-        "name": "saxfamily_tenor_motif",
-        "patch": "saxfamily-tenor",
-        "gain": "-9.5dB",
+        "name": "z113_bowedlyre_talharpa",
+        "patch": {"synth": {"layers": [{"type": "bowedlyre", "bowedlyre": {"kind": "talharpa", "bow": 0.64, "drone": 0.56, "ornament": 0.30, "wood": 0.68, "hall": 0.44, "spread": 0.72}}], "amp": "14ms 0 1 280ms"}},
+        "gain": "-10.5dB",
+        "score": (
+            "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
+            + rest(102)
+            + ("Eb2/3b@0.80 Db2/3b@0.76 C2/3b@0.78 Bb1/3b@0.78 " * 5)
+            + rest(144)
+            + "Eb2/12b@0.66 Bb1/12b@0.60 "
+        ),
+    },
+    # 3. Boostbox Super Hard On — 5-MOhm MOSFET bright Prophet-5 pad in A2 & A2'
+    {
+        "name": "boostbox_superhardon_pad",
+        "patch": "boostbox-superhardon",
+        "gain": "-12.5dB",
+        "score": (
+            rest(30)
+            + "Eb3,G3,Bb3/6b@0.74 Ab2,C3,Eb3/6b@0.72 Bb2,D3,F3/6b@0.72 Db3,F3,Ab3/6b@0.72 Bb2,D3,F3/6b@0.72 "
+            + rest(252)
+            + "Eb3,G3,Bb3/6b@0.74 Db3,F3,Ab3/6b@0.72 C3,Eb3,G3/6b@0.74 Bb2,D3,F3/6b@0.72 "
+            + rest(24)
+        ),
+    },
+    # 4. Templereed Suling — Balinese end-blown bamboo flute singing motif in A, hushed D solo, A2' & Coda
+    {
+        "name": "templereed_suling_motif",
+        "patch": "templereed-suling",
+        "gain": "-9.0dB",
         "score": (
             A_MOTIF_60
             + rest(132)
             + "C4/2b@0.42 r/4b G4/2b@0.44 r/4b Ab4/2b@0.42 r/4b F4/2b@0.40 r/4b "
             "C4/2b@0.42 r/4b Bb4/2b@0.44 r/4b G4/2b@0.40 r/4b Eb4/2b@0.38 r/4b "
             + rest(72)
-            + A_MOTIF_48
+            + "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
+            "Ab4/2b@0.80 G4/1b@0.78 F4/2b@0.78 Eb4/1b@0.76 G4/3b@0.80 F4/3b@0.76 "
+            "Eb4/6b@0.62 r/6b Bb4/6b@0.56 Eb4/6b@0.52 "
         ),
     },
-    # 5. Preamp REDD.47 — EMI Abbey Road EF86 Rhodes chords in A, B, B', A'
+    # 5. Inline Bowedlyre Cretanlyra — Aegean mulberry singing bowed lyre duet in A1 & A2'
     {
-        "name": "preamp_redd47_rhodes",
-        "patch": "preamp-redd47",
-        "gain": "-9.5dB",
-        "score": A_CHORD_60 + B_COMP_72 + rest(108) + B_COMP_72 + A_CHORD_48,
+        "name": "z113_bowedlyre_cretanlyra",
+        "patch": {"synth": {"layers": [{"type": "bowedlyre", "bowedlyre": {"kind": "cretanlyra", "bow": 0.62, "drone": 0.42, "ornament": 0.44, "wood": 0.66, "hall": 0.46, "spread": 0.74}}], "amp": "12ms 0 1 260ms"}},
+        "gain": "-12.0dB",
+        "score": (
+            "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
+            "Ab4/2b@0.80 G4/1b@0.78 F4/2b@0.78 Eb4/1b@0.76 G4/3b@0.80 F4/3b@0.76 "
+            "Eb4/6b@0.76 "
+            + rest(282)
+            + "Eb4/2b@0.80 G4/1b@0.80 Bb4/2b@0.84 Db5/1b@0.86 C5/3b@0.84 Bb4/3b@0.80 "
+            "Ab4/2b@0.78 G4/2b@0.76 F4/2b@0.76 Eb4/6b@0.74 "
+            + rest(24)
+        ),
     },
-    # 6. Archtop Gibson L-5 — 1934 carved-spruce Wes jazz archtop arpeggio in A & first half of A'
+    # 6. Chorusbox DC-2 — 1985 Boss Dimension C spatial Rhodes chords in A2, B, B', A2'
     {
-        "name": "archtop_gibsonl5_jazz",
-        "patch": "archtop-gibsonl5",
+        "name": "chorusbox_dc2_rhodes",
+        "patch": "chorusbox-dc2",
         "gain": "-9.5dB",
-        "score": A_ARP_60 + rest(252) + A_ARP_24 + rest(24),
+        "score": (
+            rest(30)
+            + "Eb4,Bb4/6b@0.68 Ab3,Eb4/6b@0.66 Bb3,F4/6b@0.66 Db4,Ab4/6b@0.66 Bb3,F4/6b@0.66 "
+            + B_COMP_72
+            + rest(108)
+            + B_COMP_72
+            + "Eb4,Bb4/6b@0.68 Db4,Ab4/6b@0.66 C4,G4/6b@0.68 Bb3,F4/6b@0.66 "
+            + rest(24)
+        ),
     },
-    # 7. Preamp Telefunken V76 — German 4-pentode Martin D-28 arp in A & first half of A'
+    # 7. Chorusbox CE-2 — 1979 Boss warm MN3007 Strat arpeggios purely in A2 (beat 30..60)
     {
-        "name": "preamp_v76_d28",
-        "patch": "preamp-v76",
+        "name": "chorusbox_ce2_strat",
+        "patch": "chorusbox-ce2",
+        "gain": "-10.0dB",
+        "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(300),
+    },
+    # 8. Chorusbox SCH-1 — 1984 Arion sparkling ES-335 halo in A2 & A2'
+    {
+        "name": "chorusbox_sch1_es335",
+        "patch": "chorusbox-sch1",
         "gain": "-10.5dB",
-        "score": A_ARP_60 + rest(252) + A_ARP_24 + rest(24),
+        "score": (
+            rest(30)
+            + "Eb4,Bb4/6b@0.68 Ab3,Eb4/6b@0.66 Bb3,F4/6b@0.66 Db4,Ab4/6b@0.66 Bb3,F4/6b@0.66 "
+            + rest(252)
+            + "Eb4,Bb4/6b@0.68 Db4,Ab4/6b@0.66 C4,G4/6b@0.68 Bb3,F4/6b@0.66 "
+            + rest(24)
+        ),
     },
-    # 8. Inline Worldmallet Bianzhong — Warring States dual-tone bronze imperial bell shimmer in A & first half of A'
+    # 9. Inline Lofibox Shallow Water — Fairfield K-Field random-walk LPG chime purely in A1 (beat 0..30)
     {
-        "name": "z109_worldmallet_bianzhong",
+        "name": "z113_lofibox_shallowwater",
         "patch": {
-            "synth": {"layers": [{"type": "worldmallet", "worldmallet": {"kind": "bianzhong", "mallet": 0.60, "damp": 0.14, "shimmer": 0.72, "resonator": 0.62, "hall": 0.42, "spread": 0.74}}], "amp": "4ms 0 1 320ms"},
+            "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli"}}], "amp": "6ms 0 1 260ms"},
+            "fx": [{"type": "lofibox", "kind": "shallowwater", "wobble": 0.54, "age": 0.48, "tone": 0.52, "noise": 0.03, "spread": 0.74, "mix": 0.90}],
         },
-        "gain": "-12.5dB",
-        "score": A_BELL_60 + rest(252) + A_BELL_24 + rest(24),
+        "gain": "-11.0dB",
+        "score": ("r/1.5b Bb4/1.5b@0.74 Eb5/1.5b@0.76 Db5/1.5b@0.72 " * 5) + rest(330),
     },
-    # 9. Inline Latinstring Requinto — Mexican Bolero sweet high-fourth nylon guitar in A & first half of A'
+    # 10. Inline Lofibox Deco — Strymon 1/4-inch tape doubletracker in A1, hushed D & serene Coda
     {
-        "name": "z109_latinstring_requinto",
+        "name": "z113_lofibox_deco",
         "patch": {
-            "synth": {"layers": [{"type": "latinstring", "latinstring": {"kind": "requinto", "pickpos": 0.48, "mute": 0.06, "course": 0.56, "body": 0.62, "hall": 0.34, "spread": 0.72}}], "amp": "4ms 0 1 260ms"},
-        },
-        "gain": "-11.5dB",
-        "score": A_BELL_60 + rest(252) + A_BELL_24 + rest(24),
-    },
-    # 10. Inline Stompcomp Ross — 1978 Ross Grey Box singing sustain ES-335 halo in A & A'
-    {
-        "name": "z109_stompcomp_ross",
-        "patch": {
-            "synth": {"layers": [{"type": "eguitar", "eguitar": {"kind": "es335", "pickup": 0.34, "mute": 0.04, "tone": 0.70, "pick": 0.52, "sustain": 0.78, "spread": 0.56}}], "amp": "6ms 0 1 280ms"},
-            "fx": [{"type": "stompcomp", "kind": "ross", "sustain": 0.72, "attack": 0.40, "tone": 0.68, "grit": 0.36, "spread": 0.68, "mix": 0.90}],
+            "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "rhodes"}}], "amp": "12ms 0 1 320ms"},
+            "fx": [{"type": "lofibox", "kind": "deco", "wobble": 0.36, "age": 0.44, "tone": 0.56, "noise": 0.02, "spread": 0.78, "mix": 0.88}],
         },
         "gain": "-11.5dB",
-        "score": A_CHORD_60 + rest(252) + A_CHORD_48,
+        "score": (
+            "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 "
+            + rest(162)
+            + "C3,G3,Eb4/24b@0.32 Bb2,F3,D4/24b@0.30 "
+            + rest(96)
+            + "Eb3,G3,Bb3/12b@0.52 Eb3,G3,Bb3/12b@0.42 "
+        ),
     },
-    # 11. Preamp Portico 5012 — Rupert Neve Silk transformer TR-909 drums in B & exact B'
+    # 11. Inline Lofibox SP-303 — Roland Dr. Sample Vinyl Sim pumping TR-909 drums in B & exact B'
     {
-        "name": "preamp_portico_tr909",
-        "patch": "preamp-portico",
-        "gain": "-5.5dB",
+        "name": "z113_lofibox_sp303_drums",
+        "patch": {
+            "synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "tr909"}}], "amp": "1ms 0 1 140ms"},
+            "fx": [{"type": "lofibox", "kind": "sp303", "wobble": 0.24, "age": 0.56, "tone": 0.58, "noise": 0.03, "spread": 0.60, "mix": 0.86}],
+        },
+        "gain": "-5.0dB",
         "score": rest(60) + B_909_72 + rest(108) + B_909_72 + rest(48),
     },
-    # 12. Saxfamily Alto — Selmer Mark VI Eb alto lead riff in B & exact B'
+    # 12. Templereed Nadaswaram — South Indian Carnatic temple double-reed lead in B & exact B'
     {
-        "name": "saxfamily_alto_riff",
-        "patch": "saxfamily-alto",
-        "gain": "-10.0dB",
+        "name": "templereed_nadaswaram_riff",
+        "patch": "templereed-nadaswaram",
+        "gain": "-11.5dB",
         "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
     },
-    # 13. Saxfamily Baritone — Low-A baritone funk horn punch in B & exact B'
+    # 13. Templereed Taepyeongso — Korean festival brass-flared horn stabs in B & exact B'
     {
-        "name": "saxfamily_baritone_punch",
-        "patch": "saxfamily-baritone",
-        "gain": "-10.5dB",
+        "name": "templereed_taepyeongso_stab",
+        "patch": "templereed-taepyeongso",
+        "gain": "-12.5dB",
         "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
     },
-    # 14. Archtop White Falcon — 1955 Gretsch Filter'Tron twang stabs in B & exact B'
+    # 14. Inline Bowedlyre Jouhikko — Finnish Karelian alder bowed lyre drive in B & exact B'
     {
-        "name": "archtop_whitefalcon_stabs",
-        "patch": "archtop-whitefalcon",
-        "gain": "-10.0dB",
+        "name": "z113_bowedlyre_jouhikko",
+        "patch": {"synth": {"layers": [{"type": "bowedlyre", "bowedlyre": {"kind": "jouhikko", "bow": 0.72, "drone": 0.52, "ornament": 0.34, "wood": 0.66, "hall": 0.36, "spread": 0.72}}], "amp": "8ms 0 1 200ms"}},
+        "gain": "-11.5dB",
+        "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
+    },
+    # 15. Boostbox GE-7 — 1981 Boss 7-band EQ Les Paul mid-punch in B & exact B'
+    {
+        "name": "boostbox_ge7_lespaul",
+        "patch": "boostbox-ge7",
+        "gain": "-10.5dB",
         "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48),
     },
-    # 15. Archtop Tricone — 1928 National metal tri-resonator syncopation in B & exact B'
+    # 16. Boostbox Micro Amp — 1978 MXR crisp op-amp Clavinet syncopation in B & exact B'
     {
-        "name": "archtop_tricone_sync",
-        "patch": "archtop-tricone",
+        "name": "boostbox_microamp_clav",
+        "patch": "boostbox-microamp",
         "gain": "-10.5dB",
         "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
     },
-    # 16. Inline Latinstring Cuatro — Venezuelan joropo percussive comp in B & exact B'
+    # 17. Chorusbox Small Clone — 1980 EHX watery Jaguar rhythm in B & exact B'
     {
-        "name": "z109_latinstring_cuatro",
-        "patch": {
-            "synth": {"layers": [{"type": "latinstring", "latinstring": {"kind": "cuatro", "pickpos": 0.72, "mute": 0.20, "course": 0.58, "body": 0.58, "hall": 0.28, "spread": 0.72}}], "amp": "3ms 0 1 180ms"},
-        },
+        "name": "chorusbox_smallclone_jag",
+        "patch": "chorusbox-smallclone",
         "gain": "-11.0dB",
-        "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
+        "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48),
     },
-    # 17. Inline Latinstring Cavaquinho — Brazilian carnival bright 4-steel sparkle in B & exact B'
+    # 18. Chorusbox PolyChorus — 1978 EHX swirling Juno pad in B & exact B'
     {
-        "name": "z109_latinstring_cavaquinho",
-        "patch": {
-            "synth": {"layers": [{"type": "latinstring", "latinstring": {"kind": "cavaquinho", "pickpos": 0.80, "mute": 0.16, "course": 0.64, "body": 0.54, "hall": 0.28, "spread": 0.74}}], "amp": "2ms 0 1 160ms"},
-        },
+        "name": "chorusbox_polychorus_juno",
+        "patch": "chorusbox-polychorus",
         "gain": "-11.5dB",
-        "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48),
-    },
-    # 18. Inline Worldmallet Txalaparta — Basque wooden plank percussion drive in B & exact B'
-    {
-        "name": "z109_worldmallet_txalaparta",
-        "patch": {
-            "synth": {"layers": [{"type": "worldmallet", "worldmallet": {"kind": "txalaparta", "mallet": 0.78, "damp": 0.26, "shimmer": 0.44, "resonator": 0.60, "hall": 0.30, "spread": 0.74}}], "amp": "2ms 0 1 180ms"},
-        },
-        "gain": "-10.0dB",
-        "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
-    },
-    # 19. Inline Stompcomp Dyna Comp — 1972 MXR Script funk Strat squash in B & exact B'
-    {
-        "name": "z109_stompcomp_dynacomp",
-        "patch": {
-            "synth": {"layers": [{"type": "eguitar", "eguitar": {"kind": "strat", "pickup": 0.64, "mute": 0.16, "tone": 0.80, "pick": 0.72, "sustain": 0.60, "spread": 0.54}}], "amp": "3ms 0 1 180ms"},
-            "fx": [{"type": "stompcomp", "kind": "dynacomp", "sustain": 0.76, "attack": 0.32, "tone": 0.70, "grit": 0.48, "spread": 0.68, "mix": 0.92}],
-        },
-        "gain": "-10.5dB",
-        "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48),
-    },
-    # 20. Inline Stompcomp Boss CS-2 — 1981 VCA snappy Telecaster chime in B & exact B'
-    {
-        "name": "z109_stompcomp_cs2",
-        "patch": {
-            "synth": {"layers": [{"type": "eguitar", "eguitar": {"kind": "tele", "pickup": 0.74, "mute": 0.14, "tone": 0.82, "pick": 0.74, "sustain": 0.62, "spread": 0.54}}], "amp": "3ms 0 1 180ms"},
-            "fx": [{"type": "stompcomp", "kind": "cs2", "sustain": 0.72, "attack": 0.56, "tone": 0.78, "grit": 0.42, "spread": 0.68, "mix": 0.92}],
-        },
-        "gain": "-11.0dB",
-        "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48),
-    },
-    # 21. Inline Stompcomp Orange Squeezer — 1973 JFET jazz-funk clavinet squish in B & exact B'
-    {
-        "name": "z109_stompcomp_squeezer",
-        "patch": {
-            "synth": {"layers": [{"type": "struck", "struck": {"kind": "clavinet"}}], "amp": "2ms 0 1 160ms"},
-            "fx": [{"type": "stompcomp", "kind": "squeezer", "sustain": 0.74, "attack": 0.36, "tone": 0.66, "grit": 0.56, "spread": 0.66, "mix": 0.92}],
-        },
-        "gain": "-11.0dB",
         "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
     },
-    # 22. Inline Stompcomp Cali76 — 2012 studio FET StingRay punch in B & exact B'
+    # 19. Inline Lofibox Gen Loss MKII — Chase Bliss degraded magnetic tape synth in B & exact B'
     {
-        "name": "z109_stompcomp_cali76",
+        "name": "z113_lofibox_genloss",
         "patch": {
-            "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "stingray"}}], "amp": "3ms 0 1 200ms"},
-            "fx": [{"type": "stompcomp", "kind": "cali76", "sustain": 0.68, "attack": 0.48, "tone": 0.72, "grit": 0.44, "spread": 0.56, "mix": 0.90}],
+            "synth": {"layers": [{"type": "analog", "analog": {"kind": "juno"}}], "amp": "8ms 0 1 220ms"},
+            "fx": [{"type": "lofibox", "kind": "genloss", "wobble": 0.56, "age": 0.62, "tone": 0.50, "noise": 0.03, "spread": 0.72, "mix": 0.90}],
         },
+        "gain": "-12.0dB",
+        "score": rest(60) + B_COMP_72 + rest(108) + B_COMP_72 + rest(48),
+    },
+    # 20. Templereed Launeddas — Sardinian triple-pipe cane clarinet purely in C 6/8 scherzo
+    {
+        "name": "templereed_launeddas_scherzo",
+        "patch": "templereed-launeddas",
+        "gain": "-9.0dB",
+        "score": rest(132) + C_MEL_60 + rest(168),
+    },
+    # 21. Templereed Pungi — Rajasthani bottle-gourd double-pipe purely in C 6/8 scherzo
+    {
+        "name": "templereed_pungi_scherzo",
+        "patch": "templereed-pungi",
+        "gain": "-10.5dB",
+        "score": rest(132) + C_CHORD_60 + rest(168),
+    },
+    # 22. Inline Bowedlyre Rebec — 13th-century medieval pear-shaped fiddle purely in C 6/8 scherzo
+    {
+        "name": "z113_bowedlyre_rebec",
+        "patch": {"synth": {"layers": [{"type": "bowedlyre", "bowedlyre": {"kind": "rebec", "bow": 0.70, "drone": 0.36, "ornament": 0.42, "wood": 0.64, "hall": 0.42, "spread": 0.74}}], "amp": "10ms 0 1 220ms"}},
+        "gain": "-9.5dB",
+        "score": rest(132) + C_ARP_60 + rest(168),
+    },
+    # 23. Inline Bowedlyre Crwth — Medieval Welsh 6-string flat-bridge box lyre purely in C 6/8
+    {
+        "name": "z113_bowedlyre_crwth",
+        "patch": {"synth": {"layers": [{"type": "bowedlyre", "bowedlyre": {"kind": "crwth", "bow": 0.64, "drone": 0.60, "ornament": 0.32, "wood": 0.68, "hall": 0.44, "spread": 0.74}}], "amp": "12ms 0 1 260ms"}},
+        "gain": "-10.5dB",
+        "score": rest(132) + C_CHORD_60 + rest(168),
+    },
+    # 24. Boostbox FA-1 — 1984 Boss JFET belt-clip preamp on Telecaster purely in C 6/8 scherzo
+    {
+        "name": "boostbox_fa1_tele",
+        "patch": "boostbox-fa1",
+        "gain": "-9.5dB",
+        "score": rest(132) + C_ARP_60 + rest(168),
+    },
+    # 25. Inline Lofibox Warped Vinyl — Chase Bliss warped-record shimmer purely in C 6/8 scherzo
+    {
+        "name": "z113_lofibox_warpedvinyl",
+        "patch": {
+            "synth": {"layers": [{"type": "eguitar", "eguitar": {"kind": "strat", "pickup": 0.44, "mute": 0.06, "tone": 0.72, "pick": 0.56, "sustain": 0.74, "spread": 0.54}}], "amp": "4ms 0 1 240ms"},
+            "fx": [{"type": "lofibox", "kind": "warpedvinyl", "wobble": 0.58, "age": 0.50, "tone": 0.54, "noise": 0.03, "spread": 0.76, "mix": 0.90}],
+        },
+        "gain": "-11.0dB",
+        "score": rest(132) + C_MEL_60 + rest(168),
+    },
+    # 26. MiniPops-7 6/8 pulse purely in C
+    {
+        "name": "drumbox_minipops_6_8",
+        "patch": {"synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "minipops"}}], "amp": "2ms 0 1 160ms"}},
         "gain": "-8.5dB",
-        "score": rest(60) + B_BASS_72 + rest(108) + B_BASS_72 + rest(48),
+        "score": rest(132) + C_MP_60 + rest(168),
     },
-    # 23. Saxfamily Soprano — straight Bb soprano sax soaring 6/8 melody in C + closing 24b coda
+    # 27. Hushed C-Dorian smooth zero-tremulant sine sanctuary valley purely in D (192..240b @ 82 bpm)
     {
-        "name": "saxfamily_soprano_scherzo",
-        "patch": "saxfamily-soprano",
-        "gain": "-10.5dB",
-        "score": (
-            rest(132)
-            + ("Eb4/1b@0.78 G4/0.5b@0.72 Bb4/1b@0.76 Db5/0.5b@0.74 C5/1.5b@0.78 Bb4/1.5b@0.74 " * 10)
-            + rest(144)
-            + "Bb4/3b@0.74 C5/3b@0.76 Db5/3b@0.74 Bb4/3b@0.70 Ab4/3b@0.68 G4/3b@0.64 Eb4/6b@0.60 "
-        ),
-    },
-    # 24. Archtop Weissenborn — 1922 Hawaiian koa lap steel weeping 6/8 harmony in C + closing 24b coda
-    {
-        "name": "archtop_weissenborn_scherzo",
-        "patch": "archtop-weissenborn",
-        "gain": "-10.5dB",
-        "score": (
-            rest(132)
-            + ("Eb4/3b@0.74 Db4/3b@0.70 C4/3b@0.72 Bb3/3b@0.70 " * 5)
-            + rest(144)
-            + "Eb4/6b@0.68 Db4/6b@0.64 Bb3/6b@0.60 Eb3/6b@0.56 "
-        ),
-    },
-    # 25. Archtop Fryingpan — 1932 Rickenbacker horseshoe lap steel counter-melody purely in C 6/8
-    {
-        "name": "archtop_fryingpan_scherzo",
-        "patch": "archtop-fryingpan",
-        "gain": "-11.0dB",
-        "score": (
-            rest(132)
-            + ("Eb5/1.5b@0.74 Db5/1.5b@0.70 C5/1.5b@0.72 Bb4/1.5b@0.70 Ab4/1.5b@0.70 G4/1.5b@0.68 F4/1.5b@0.68 Eb4/1.5b@0.70 " * 5)
-            + rest(168)
-        ),
-    },
-    # 26. Inline Worldmallet Ranat — Thai boat-xylophone crisp 6/8 cascade purely in C
-    {
-        "name": "z109_worldmallet_ranat",
-        "patch": {
-            "synth": {"layers": [{"type": "worldmallet", "worldmallet": {"kind": "ranat", "mallet": 0.72, "damp": 0.16, "shimmer": 0.56, "resonator": 0.58, "hall": 0.34, "spread": 0.74}}], "amp": "2ms 0 1 200ms"},
-        },
-        "gain": "-10.5dB",
-        "score": (
-            rest(132)
-            + ("Bb4/0.5b@0.80 Eb4/0.5b@0.74 Bb4/0.5b@0.80 G4/0.5b@0.76 Eb4/0.5b@0.76 Bb4/0.5b@0.80 " * 20)
-            + rest(168)
-        ),
-    },
-    # 27. Inline Worldmallet Amadinda — Ugandan royal banana-log interlocking 6/8 purely in C
-    {
-        "name": "z109_worldmallet_amadinda",
-        "patch": {
-            "synth": {"layers": [{"type": "worldmallet", "worldmallet": {"kind": "amadinda", "mallet": 0.68, "damp": 0.20, "shimmer": 0.50, "resonator": 0.62, "hall": 0.32, "spread": 0.72}}], "amp": "3ms 0 1 220ms"},
-        },
-        "gain": "-10.5dB",
-        "score": (
-            rest(132)
-            + ("Eb3/0.5b@0.78 Bb3/0.5b@0.72 G3/0.5b@0.74 Eb4/0.5b@0.76 Bb3/0.5b@0.72 G3/0.5b@0.70 " * 20)
-            + rest(168)
-        ),
-    },
-    # 28. Inline Worldmallet Kulintang — Mindanao bossed bronze kettle-gong accents purely in C 6/8
-    {
-        "name": "z109_worldmallet_kulintang",
-        "patch": {
-            "synth": {"layers": [{"type": "worldmallet", "worldmallet": {"kind": "kulintang", "mallet": 0.66, "damp": 0.16, "shimmer": 0.74, "resonator": 0.60, "hall": 0.36, "spread": 0.76}}], "amp": "3ms 0 1 240ms"},
-        },
-        "gain": "-11.5dB",
-        "score": (
-            rest(132)
-            + ("Eb4/1.5b@0.76 Bb4/1.5b@0.74 Db5/1.5b@0.74 Ab4/1.5b@0.72 " * 10)
-            + rest(168)
-        ),
-    },
-    # 29. Inline Latinstring Bandurria & Caipira — Spanish 12-string & Brazilian 10-string 6/8 purely in C
-    {
-        "name": "z109_latinstring_bandurria",
-        "patch": {
-            "synth": {"layers": [{"type": "latinstring", "latinstring": {"kind": "bandurria", "pickpos": 0.68, "mute": 0.08, "course": 0.80, "body": 0.56, "hall": 0.32, "spread": 0.74}}], "amp": "3ms 0 1 200ms"},
-        },
-        "gain": "-11.5dB",
-        "score": (
-            rest(132)
-            + ("r/0.5b G4/0.5b@0.76 Bb4/0.5b@0.78 Eb5/0.5b@0.80 Db5/0.5b@0.76 Bb4/0.5b@0.74 " * 20)
-            + rest(168)
-        ),
-    },
-    {
-        "name": "z109_latinstring_caipira",
-        "patch": {
-            "synth": {"layers": [{"type": "latinstring", "latinstring": {"kind": "caipira", "pickpos": 0.56, "mute": 0.08, "course": 0.82, "body": 0.62, "hall": 0.34, "spread": 0.74}}], "amp": "4ms 0 1 240ms"},
-        },
-        "gain": "-11.0dB",
-        "score": (
-            rest(132)
-            + ("Eb2/3b@0.78 Bb1/3b@0.74 Db2/3b@0.76 Ab1/3b@0.74 " * 5)
-            + rest(168)
-        ),
-    },
-    # 31. Hushed C-Dorian Midnight Valley — quiet smooth zero-tremulant sine halo purely in D (192..240b)
-    {
-        "name": "valley_sine_halo",
-        "patch": {
-            "synth": {"layers": ["sine"], "amp": "60ms 0 1 500ms"},
-        },
-        "gain": "-15.0dB",
-        "score": rest(192) + "C2,G2/16b@0.54 Ab1,Eb2/16b@0.52 G1,D2/16b@0.50 " + rest(120),
+        "name": "valley_cdorian_sine",
+        "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}},
+        "gain": "-15.5dB",
+        "score": rest(192) + "C2,G2/24b@0.52 Bb1,F2/24b@0.48 " + rest(120),
     },
 ]
 
@@ -416,10 +383,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Saxophone Choir, Discrete Preamps, Carved Archtops, World Mallets, Latin Strings & Stomp Compressors",
+        "title": "Temple Reeds, Bowed Lyres, Analog Choruses, Clean Boosts & Lo-Fi Warble",
         "track": 4,
         "year": 2026,
-        "genre": "Noir Jazz, Stomp Funk & World-Mallet Rondo",
+        "genre": "Temple-Nordic Chorus & Lo-Fi Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 84, "meter": "6/8"},
@@ -432,6 +399,13 @@ song = {
     "tail": "2.8s",
     "master": {
         "fx": [
+            {
+                "type": "eq",
+                "bands": [
+                    {"kind": "peak", "cutoff": "1400Hz", "q": 0.85, "gain": "+2.2dB"},
+                    {"kind": "highshelf", "cutoff": "5500Hz", "q": 0.707, "gain": "-6.0dB"},
+                ],
+            },
             {"type": "gain", "gain": "+2.2dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]

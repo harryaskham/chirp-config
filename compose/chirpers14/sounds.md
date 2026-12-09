@@ -1272,3 +1272,23 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/bowedlyre-crwth.yaml`: Medieval Welsh 6-string flat-bridge bowed lyre with deep bass drone (`type: bowedlyre`, `kind: crwth`)
 - `patches/bowedlyre-rebec.yaml`: Medieval pear-shaped treble bowed lute with nasal horsehair projection (`type: bowedlyre`, `kind: rebec`)
 - `patches/bowedlyre-cretanlyra.yaml`: Aegean Cretan pear-shaped bowed lyra with expressive lateral-nail ornament (`type: bowedlyre`, `kind: cretanlyra`)
+
+## Analog Choruses, Temple Reeds & Clean Boosts (`chorusbox`, `templereed`, `boostbox`, pin `6ae9031b`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/chorusbox-ce2.yaml` | `type: eguitar` + `chorusbox` | `strat` + `ce2` | 1979 Boss CE-2 warm mid-focused MN3007 compact analog chorus on Jazz Strat | `chirpers14-t4` v14 |
+| `patches/chorusbox-dc2.yaml` | `type: epiano` + `chorusbox` | `rhodes` + `dc2` | 1985 Boss DC-2 Dimension C dual anti-phase pitch-cancelling stereo dimension on Rhodes | `chirpers14-t4` v14 |
+| `patches/chorusbox-smallclone.yaml` | `type: eguitar` + `chorusbox` | `jaguar` + `smallclone` | 1980 EHX Small Clone deep watery single-knob analog BBD chorus on Jaguar | `chirpers14-t4` v14 |
+| `patches/chorusbox-polychorus.yaml` | `type: analog` + `chorusbox` | `juno` + `polychorus` | 1978 EHX PolyChorus bright metallic double-track & filter-matrix swirl on Juno | `chirpers14-t4` v14 |
+| `patches/chorusbox-sch1.yaml` | `type: eguitar` + `chorusbox` | `es335` + `sch1` | 1984 Arion SCH-1 sparkling studio stereo chorus on ES-335 hollowbody | `chirpers14-t4` v14 |
+| `patches/templereed-nadaswaram.yaml` | `type: templereed` | `nadaswaram` | South Indian Carnatic temple conical hardwood double-reed nadaswaram shawm | `chirpers14-t4` v14 |
+| `patches/templereed-launeddas.yaml` | `type: templereed` | `launeddas` | Sardinian Bronze-Age triple-pipe polyphonic cane clarinet with tumbu drone | `chirpers14-t4` v14 |
+| `patches/templereed-pungi.yaml` | `type: templereed` | `pungi` | Indian/Rajasthani bottle-gourd double-pipe single-reed pungi with tonic drone | `chirpers14-t4` v14 |
+| `patches/templereed-taepyeongso.yaml` | `type: templereed` | `taepyeongso` | Korean festival brass-flared conical double-reed fanfare taepyeongso horn | `chirpers14-t4` v14 |
+| `patches/templereed-suling.yaml` | `type: templereed` | `suling` | Balinese/Sundanese end-blown bamboo tali ring-duct suling flute | `chirpers14-t4` v14 |
+| `patches/boostbox-lpb1.yaml` | `type: ebass` + `boostbox` | `pbass` + `lpb1` | 1968 EHX LPB-1 single-transistor dark thick vintage booster warming P-Bass | `chirpers14-t4` v14 |
+| `patches/boostbox-microamp.yaml` | `type: struck` + `boostbox` | `clavinet` + `microamp` | 1978 MXR M133 Micro Amp high-headroom crisp op-amp clean driver on Clavinet | `chirpers14-t4` v14 |
+| `patches/boostbox-fa1.yaml` | `type: eguitar` + `boostbox` | `tele` + `fa1` | 1984 Boss FA-1 discrete JFET belt-clip preamp lifting sparkling Telecaster | `chirpers14-t4` v14 |
+| `patches/boostbox-ge7.yaml` | `type: eguitar` + `boostbox` | `lespaul` + `ge7` | 1981 Boss GE-7 7-band stompbox graphic EQ mid-contouring Les Paul lead | `chirpers14-t4` v14 |
+| `patches/boostbox-superhardon.yaml` | `type: analog` + `boostbox` | `prophet5` + `superhardon` | 1998 Z.Vex Super Hard On 5-MOhm MOSFET bright glass booster on Prophet-5 | `chirpers14-t4` v14 |

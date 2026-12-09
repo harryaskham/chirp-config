@@ -1,0 +1,32 @@
+{
+  "about": "1984 Boss FA-1 discrete JFET belt-clip preamp lifting sparkling Telecaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.68,
+          "mute": 0.08,
+          "tone": 0.78,
+          "pick": 0.66,
+          "sustain": 0.7,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "boostbox",
+      "kind": "fa1",
+      "boost": 0.6,
+      "mid": 0.6,
+      "treble": 0.76,
+      "lowcut": 0.26,
+      "spread": 0.76,
+      "mix": 0.94
+    }
+  ]
+}

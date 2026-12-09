@@ -1,0 +1,26 @@
+{
+  "about": "1968 EHX LPB-1 single-transistor dark thick vintage booster warming P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "boostbox",
+      "kind": "lpb1",
+      "boost": 0.62,
+      "mid": 0.56,
+      "treble": 0.36,
+      "lowcut": 0.14,
+      "spread": 0.68,
+      "mix": 0.94
+    }
+  ]
+}

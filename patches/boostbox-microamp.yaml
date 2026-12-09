@@ -1,0 +1,26 @@
+{
+  "about": "1978 MXR M133 Micro Amp high-headroom crisp op-amp clean driver on Clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet"
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "boostbox",
+      "kind": "microamp",
+      "boost": 0.56,
+      "mid": 0.54,
+      "treble": 0.66,
+      "lowcut": 0.24,
+      "spread": 0.68,
+      "mix": 0.94
+    }
+  ]
+}

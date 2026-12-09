@@ -1,0 +1,26 @@
+{
+  "about": "1978 EHX PolyChorus bright metallic double-track & filter-matrix swirl on Juno",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno"
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "chorusbox",
+      "kind": "polychorus",
+      "rate": 0.54,
+      "depth": 0.78,
+      "tone": 0.78,
+      "color": 0.56,
+      "spread": 0.88,
+      "mix": 0.88
+    }
+  ]
+}

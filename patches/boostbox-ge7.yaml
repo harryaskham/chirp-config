@@ -1,0 +1,32 @@
+{
+  "about": "1981 Boss GE-7 7-band stompbox graphic EQ mid-contouring Les Paul lead",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.7,
+          "mute": 0.12,
+          "tone": 0.74,
+          "pick": 0.68,
+          "sustain": 0.72,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "boostbox",
+      "kind": "ge7",
+      "boost": 0.58,
+      "mid": 0.78,
+      "treble": 0.68,
+      "lowcut": 0.28,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

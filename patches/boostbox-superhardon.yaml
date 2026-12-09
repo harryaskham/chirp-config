@@ -1,0 +1,26 @@
+{
+  "about": "1998 Z.Vex Super Hard On 5-MOhm MOSFET bright glass booster on Prophet-5",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "prophet5"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "boostbox",
+      "kind": "superhardon",
+      "boost": 0.64,
+      "mid": 0.58,
+      "treble": 0.86,
+      "lowcut": 0.28,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

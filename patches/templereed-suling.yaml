@@ -1,0 +1,20 @@
+{
+  "about": "Balinese/Sundanese end-blown bamboo tali ring-duct suling flute",
+  "synth": {
+    "layers": [
+      {
+        "type": "templereed",
+        "templereed": {
+          "kind": "suling",
+          "bore": 0.72,
+          "hall": 0.5,
+          "spread": 0.74,
+          "breath": 0.42,
+          "bite": 0.3,
+          "drone": 0.24
+        }
+      }
+    ],
+    "amp": "16ms 0 1 280ms"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": "1985 Boss DC-2 Dimension C dual anti-phase pitch-cancelling stereo dimension on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "8ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "chorusbox",
+      "kind": "dc2",
+      "rate": 0.44,
+      "depth": 0.8,
+      "tone": 0.72,
+      "color": 0.44,
+      "spread": 0.92,
+      "mix": 0.88
+    }
+  ]
+}

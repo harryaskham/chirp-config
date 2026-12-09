@@ -1,0 +1,20 @@
+{
+  "about": "Sardinian Bronze-Age triple-pipe polyphonic cane clarinet with tumbu drone",
+  "synth": {
+    "layers": [
+      {
+        "type": "templereed",
+        "templereed": {
+          "kind": "launeddas",
+          "bore": 0.74,
+          "hall": 0.48,
+          "spread": 0.76,
+          "breath": 0.44,
+          "bite": 0.68,
+          "drone": 0.68
+        }
+      }
+    ],
+    "amp": "14ms 0 1 240ms"
+  }
+}
