@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Budapest Dulcimers, Studio Mastering EQs, Transient Shapers & Wah Pedals",
+      "reference": "chirpers — Saxophone Choir, Discrete Preamps, Carved Archtops, World Mallets, Latin Strings & Stomp Compressors",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Budapest Dulcimers, Studio Mastering EQs, Transient Shapers & Wah Pedals",
+        "title": "Saxophone Choir, Discrete Preamps, Carved Archtops, World Mallets, Latin Strings & Stomp Compressors",
         "track": 4,
         "year": 2026
       },
