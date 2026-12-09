@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "160ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "andean": {
+     "bamboo": 0.7,
+     "kind": "pinkillo",
+     "tara": 0.42,
+     "vib": 0.48
+    },
+    "type": "andean"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds v16 (track dance-andean-pinkillo): every extends and override resolved, so it stands by itself."
+}

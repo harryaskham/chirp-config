@@ -1,0 +1,28 @@
+{
+ "about": "2018 Polyend / Dreadbox Medusa dark hybrid digital FM and warm analog resonant bass/pad synth. BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds v16 (track bridge-modernfm-medusa): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "220ms",
+   "r": "200ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "modernfm": {
+     "algo": 0.6,
+     "cutoff": 0.58,
+     "detune": 0.4,
+     "drive": 0.58,
+     "fold": 0.54,
+     "kind": "medusa",
+     "spread": 0.72
+    },
+    "type": "modernfm"
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "about": "2011 Teenage Engineering OP-1 quirky playful compact digital FM bell and chord synthesizer. BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds v16 (track canopy-modernfm-op1): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "210ms",
+   "r": "180ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "modernfm": {
+     "algo": 0.58,
+     "cutoff": 0.68,
+     "detune": 0.48,
+     "drive": 0.42,
+     "fold": 0.46,
+     "kind": "op1"
+    },
+    "type": "modernfm"
+   }
+  ]
+ }
+}

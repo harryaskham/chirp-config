@@ -1,0 +1,27 @@
+{
+ "about": "2020 Korg opsix Altered-FM synthesizer with ring-modulation and deep harmonic wavefolder. BANKED by tools/patchbank.py (09 Dec 2026) from F# Lydian Canopy \u2014 Drone Synths, Modern FM, Distortion Stompboxes & Andean Winds v16 (track dnb-modernfm-opsix): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "190ms",
+   "r": "180ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "modernfm": {
+     "algo": 0.72,
+     "cutoff": 0.76,
+     "detune": 0.44,
+     "drive": 0.5,
+     "fold": 0.68,
+     "kind": "opsix"
+    },
+    "type": "modernfm"
+   }
+  ]
+ }
+}
