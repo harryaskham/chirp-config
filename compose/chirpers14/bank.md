@@ -5,6 +5,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-mastereq_baxandall_nocturne` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track mastereq_baxandall_nocturne) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z104_bassamp_darkglass_15_8` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z104_bassamp_darkglass_15_8) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z104_vibepedal_es335_jazz` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z104_vibepedal_es335_jazz) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z106_wahbox_crybaby_15_8` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z106_wahbox_crybaby_15_8) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z106_wahbox_morley_fugue` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z106_wahbox_morley_fugue) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z106_wahbox_qzone_fugue` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z106_wahbox_qzone_fugue) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z106_wahbox_vox846_jazz` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z106_wahbox_vox846_jazz) |  |
+| `a-lydian-dominant-tokyo-acid-jazz-5-4-chamber-nocturne-15-8-anatolian-breakbeat-z106_wahbox_wh10_15_8` | A Lydian-Dominant Tokyo Acid-Jazz, 5/4 Chamber Nocturne & 15/8 Anatolian Breakbeat v1 (track z106_wahbox_wh10_15_8) |  |
 | `b-phrygian-cathedral-amplifier-noir-symphonic-pipe-organs-optical-vibe-pedals-electric-guitars-bass-rigs-z104_bassamp_acoustic360` | B Phrygian Cathedral & Amplifier Noir — Symphonic Pipe Organs, Optical Vibe Pedals, Electric Guitars & Bass Rigs v4 (track z104_bassamp_acoustic360) |  |
 | `b-phrygian-cathedral-amplifier-noir-symphonic-pipe-organs-optical-vibe-pedals-electric-guitars-bass-rigs-z104_bassamp_b15` | B Phrygian Cathedral & Amplifier Noir — Symphonic Pipe Organs, Optical Vibe Pedals, Electric Guitars & Bass Rigs v4 (track z104_bassamp_b15) |  |
 | `b-phrygian-cathedral-amplifier-noir-symphonic-pipe-organs-optical-vibe-pedals-electric-guitars-bass-rigs-z104_bassamp_darkglass` | B Phrygian Cathedral & Amplifier Noir — Symphonic Pipe Organs, Optical Vibe Pedals, Electric Guitars & Bass Rigs v4 (track z104_bassamp_darkglass) |  |
