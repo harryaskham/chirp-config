@@ -1108,3 +1108,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/gagaku-ryuteki.yaml` | `type: gagaku` | `ryuteki` | Japanese smoked-bamboo transverse imperial court dragon flute | `chirpers14-t6` v5 |
 | `patches/gagaku-ajaeng.yaml` | `type: gagaku` | `ajaeng` | Korean court rosined forsythia-wood bowed thick-silk bass zither | `chirpers14-t6` v5 |
 | `patches/gagaku-dungchen.yaml` | `type: gagaku` | `dungchen` | Tibetan 3-meter telescoping copper ceremonial temple long horn | `chirpers14-t6` v5 |
+
+## Vintage Combo Amplifiers & European Folk Bagpipes (`comboamp`, `celticpipes`, pin `fbe27cef`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/comboamp-twin.yaml` | `type: eguitar` + `comboamp` | `strat` + `twin` | 1965 Fender Blackface Twin Reverb AB763 clean glass combo on Stratocaster | `chirpers14-t3` v14 |
+| `patches/comboamp-ac30.yaml` | `type: eguitar` + `comboamp` | `tele` + `ac30` | 1963 Vox AC30 Top Boost EL84 Alnico Blue chime combo on Telecaster | `chirpers14-t3` v14 |
+| `patches/comboamp-tweed.yaml` | `type: eguitar` + `comboamp` | `lespaul` + `tweed` | 1957 Fender 5E3 Tweed Deluxe cathode-bias 6V6 sag combo on Les Paul | `chirpers14-t3` v14 |
+| `patches/comboamp-jc120.yaml` | `type: eguitar` + `comboamp` | `es335` + `jc120` | 1975 Roland JC-120 Jazz Chorus stereo BBD clean combo on ES-335 | `chirpers14-t3` v14 |
+| `patches/comboamp-supro.yaml` | `type: eguitar` + `comboamp` | `jaguar` + `supro` | 1964 Supro Thunderbolt 1624T Valco 6973 raw blues 15-inch combo on Jaguar | `chirpers14-t3` v14 |
+| `patches/celticpipes-uilleann.yaml` | `type: celticpipes` | `uilleann` | Irish bellows-blown Uilleann Pipes with keyed regulator drones | `chirpers14-t3` v14 |
+| `patches/celticpipes-smallpipes.yaml` | `type: celticpipes` | `smallpipes` | Northumbrian & Lowland closed cylindrical bellows velvet Smallpipes | `chirpers14-t3` v14 |
+| `patches/celticpipes-gaita.yaml` | `type: celticpipes` | `gaita` | Galician & Asturian Iberian conical wood chanter Gaita bagpipe | `chirpers14-t3` v14 |
+| `patches/celticpipes-zampogna.yaml` | `type: celticpipes` | `zampogna` | Southern Italian pastoral twin-chanter parallel-duet Zampogna | `chirpers14-t3` v14 |
+| `patches/celticpipes-biniou.yaml` | `type: celticpipes` | `biniou` | Breton Fest-Noz high-octave Biniou Kozh festival double-reed bagpipe | `chirpers14-t3` v14 |

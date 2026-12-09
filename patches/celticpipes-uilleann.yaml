@@ -1,0 +1,23 @@
+{
+  "about": "Irish bellows-blown Uilleann Pipes with keyed regulator drones (type: celticpipes, kind: uilleann, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "celticpipes",
+        "celticpipes": {
+          "kind": "uilleann",
+          "ornament": 0.44,
+          "pressure": 0.66,
+          "drone": 0.48,
+          "reed": 0.58,
+          "hall": 0.36,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=12ms d=200ms s=0.88 r=220ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.20 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}

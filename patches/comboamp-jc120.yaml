@@ -1,0 +1,33 @@
+{
+  "about": "1975 Roland JC-120 Jazz Chorus stereo BBD clean combo on ES-335 (type: comboamp, kind: jc120, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "es335",
+          "pickup": 0.58,
+          "mute": 0.08,
+          "tone": 0.74,
+          "pick": 0.62,
+          "sustain": 0.68,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    {
+      "type": "comboamp",
+      "kind": "jc120",
+      "drive": 0.28,
+      "tone": 0.74,
+      "presence": 0.6,
+      "cab": 0.78,
+      "spread": 0.8,
+      "mix": 0.94
+    },
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.22 predelay=0.08 spread=0.70 mix=0.20"
+  ]
+}

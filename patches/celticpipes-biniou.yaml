@@ -1,0 +1,23 @@
+{
+  "about": "Breton Fest-Noz high-octave Biniou Kozh festival double-reed bagpipe (type: celticpipes, kind: biniou, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "celticpipes",
+        "celticpipes": {
+          "kind": "biniou",
+          "ornament": 0.46,
+          "pressure": 0.7,
+          "drone": 0.4,
+          "reed": 0.64,
+          "hall": 0.34,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=12ms d=200ms s=0.88 r=220ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.20 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}

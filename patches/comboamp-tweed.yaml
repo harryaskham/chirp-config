@@ -1,0 +1,33 @@
+{
+  "about": "1957 Fender 5E3 Tweed Deluxe cathode-bias 6V6 sag combo on Les Paul (type: comboamp, kind: tweed, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "lespaul",
+          "pickup": 0.58,
+          "mute": 0.08,
+          "tone": 0.74,
+          "pick": 0.62,
+          "sustain": 0.68,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    {
+      "type": "comboamp",
+      "kind": "tweed",
+      "drive": 0.64,
+      "tone": 0.64,
+      "presence": 0.48,
+      "cab": 0.84,
+      "spread": 0.7,
+      "mix": 0.94
+    },
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.22 predelay=0.08 spread=0.70 mix=0.20"
+  ]
+}

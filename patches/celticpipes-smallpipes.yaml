@@ -1,0 +1,23 @@
+{
+  "about": "Northumbrian and Scottish Lowland closed cylindrical bellows Smallpipes (type: celticpipes, kind: smallpipes, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "celticpipes",
+        "celticpipes": {
+          "kind": "smallpipes",
+          "ornament": 0.38,
+          "pressure": 0.62,
+          "drone": 0.5,
+          "reed": 0.52,
+          "hall": 0.38,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=12ms d=200ms s=0.88 r=220ms"
+  },
+  "fx": [
+    "chamber kind=musikverein decay=0.42 damp=0.48 spin=0.20 predelay=0.10 spread=0.72 mix=0.22"
+  ]
+}

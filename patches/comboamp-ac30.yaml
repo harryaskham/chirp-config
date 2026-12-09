@@ -1,0 +1,33 @@
+{
+  "about": "1963 Vox AC30 Top Boost EL84 Alnico Blue chime combo on Telecaster (type: comboamp, kind: ac30, z108).",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.58,
+          "mute": 0.08,
+          "tone": 0.74,
+          "pick": 0.62,
+          "sustain": 0.68,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.84 r=200ms"
+  },
+  "fx": [
+    {
+      "type": "comboamp",
+      "kind": "ac30",
+      "drive": 0.5,
+      "tone": 0.76,
+      "presence": 0.68,
+      "cab": 0.82,
+      "spread": 0.72,
+      "mix": 0.94
+    },
+    "chamber kind=musikverein decay=0.38 damp=0.50 spin=0.22 predelay=0.08 spread=0.70 mix=0.20"
+  ]
+}
