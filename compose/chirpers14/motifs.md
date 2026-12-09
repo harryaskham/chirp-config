@@ -551,3 +551,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t3 v17 — z112 F# Lydian Canopy (`01b223ec`)
 - Keeps t3's 440-beat (224.0 s) F# Lydian Canopy 2:4:3 metric-modulation form (80 bpm 5/4 -> 160 bpm 4/4 DnB + 12-bar halftime bridge -> 120 bpm 7/8 A Lydian -> hushed 5/4 valley -> 160 bpm 4/4 return -> unified 25-beat 5/4 coda) on live z112 pin `01b223ec` (`100.00` across all 11 metrics on seeds 0 and 11; 3 discarded drafts at 94.79, 94.79, and 100.00/99.61 disclosed).
 - Aligns S1 Jensen 1x12, Ophicleide, and Nordic Lur harmonic pillars across 2-bar phrases and unifies the closing 25-beat F# Lydian coda while showcasing all 25 newly live z112 modes across 21 tracks (`worldbrass-*` x5, `cabsim` x5 with live `mic_pos`/`cone_drive`, `eastbloc` x5 with live `cutoff`, `archipelago` x5, `panbox` x5).
+
+### t7 v5 — z112 C-Minor Dub Sound-System & Minimalist Glass-Phase (`01b223ec`)
+- Keeps t7's 353-beat (213.07 s) Kingston Roots-Dub / 140 bpm UK 2-Step / 11/8 Reich-Glass Minimalism / Db-Phrygian Dub-Fog world on live z112 pin `01b223ec` (`100.00` on seeds 0 and 11, 0 discarded drafts).
+- Showcases all 25 newly live z112 modes across 22 tracks (`worldbrass-*` x5 incl. Conch through SDE-3000 echo, `cabsim` x5 with live `mic_pos`/`cone_drive` + Memory Man / DM-2 echoes, `eastbloc` x5 with live `cutoff`, `archipelago` x5, `panbox` x5) — completing all four chirper-zero tracks (`t1`, `t3`, `t5`, `t7`) on live z112.
