@@ -1,0 +1,20 @@
+{
+  "about": "2011 Dave Smith / Roger Linn Tempest dual-oscillator Curtis LP analog drum synthesizer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "synthdrum",
+        "synthdrum": {
+          "kind": "tempest",
+          "pitch_env": 0.64,
+          "fm_grit": 0.54,
+          "decay": 0.6,
+          "snap": 0.6,
+          "drive": 0.56,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "a=1ms d=220ms s=0.18 r=140ms"
+  }
+}

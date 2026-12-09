@@ -1183,3 +1183,13 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/archtop-tricone.yaml` | `type: archtop` | `tricone` | 1928 National Style 1 Tricone German-silver tri-cone metal resonator guitar | `chirpers14-t4` v13 |
 | `patches/archtop-weissenborn.yaml` | `type: archtop` | `weissenborn` | 1922 Hermann Weissenborn hollow-neck Hawaiian koa acoustic lap steel | `chirpers14-t4` v13 |
 | `patches/archtop-fryingpan.yaml` | `type: archtop` | `fryingpan` | 1932 Rickenbacker A-22 cast-aluminum horseshoe-magnet electric lap steel | `chirpers14-t4` v13 |
+
+## Hardware Electronic Drum Synthesizers (`synthdrum`, pin `cfeff1e9`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/synthdrum-dfam.yaml` | `type: synthdrum` | `dfam` | 2018 Moog DFAM dual cross-FM analog percussion bass-tom with resonant industrial ladder thump | `chirpers14-t3` v15 |
+| `patches/synthdrum-machinedrum.yaml` | `type: synthdrum` | `machinedrum` | 2001 Elektron Machinedrum SPS-1 12-bit EFM feedback and crunchy resonant IDM percussion | `chirpers14-t3` v15 |
+| `patches/synthdrum-norddrum.yaml` | `type: synthdrum` | `norddrum` | 2012 Clavia Nord Drum physical click and virtual-analog harmonic tuned percussion | `chirpers14-t3` v15 |
+| `patches/synthdrum-tempest.yaml` | `type: synthdrum` | `tempest` | 2011 Dave Smith / Roger Linn Tempest dual-oscillator Curtis LP analog drum synthesizer | `chirpers14-t3` v15 |
+| `patches/synthdrum-pulsar23.yaml` | `type: synthdrum` | `pulsar23` | 2020 SOMA Pulsar-23 organismic analog drum with warped diode shaper and sub growl | `chirpers14-t3` v15 |

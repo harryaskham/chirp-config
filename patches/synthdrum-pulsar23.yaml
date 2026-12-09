@@ -1,0 +1,20 @@
+{
+  "about": "2020 SOMA Pulsar-23 organismic analog drum with warped diode shaper and sub growl.",
+  "synth": {
+    "layers": [
+      {
+        "type": "synthdrum",
+        "synthdrum": {
+          "kind": "pulsar23",
+          "pitch_env": 0.7,
+          "fm_grit": 0.66,
+          "decay": 0.68,
+          "snap": 0.58,
+          "drive": 0.64,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "a=2ms d=260ms s=0.22 r=180ms"
+  }
+}

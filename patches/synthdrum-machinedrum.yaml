@@ -1,0 +1,20 @@
+{
+  "about": "2001 Elektron Machinedrum SPS-1 12-bit EFM feedback and crunchy resonant IDM percussion.",
+  "synth": {
+    "layers": [
+      {
+        "type": "synthdrum",
+        "synthdrum": {
+          "kind": "machinedrum",
+          "pitch_env": 0.56,
+          "fm_grit": 0.72,
+          "decay": 0.44,
+          "snap": 0.74,
+          "drive": 0.6,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=1ms d=160ms s=0.12 r=110ms"
+  }
+}
