@@ -1,0 +1,27 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "200ms",
+   "r": "200ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "silkroad": {
+     "attack": 0.58,
+     "body": 0.76,
+     "drone": 0.68,
+     "kind": "tanbur",
+     "ornament": 0.5,
+     "sustain": 0.82
+    },
+    "type": "silkroad"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (09 Dec 2026) from G-Major Motorik Carnival \u2014 Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums v9 (track silkroad-tanbur): every extends and override resolved, so it stands by itself."
+}
