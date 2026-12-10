@@ -1,0 +1,20 @@
+{
+  "about": "Kingston / Brighton cellar staccato minor-triad analog dub stab",
+  "synth": {
+    "layers": [
+      {
+        "type": "soundsys",
+        "soundsys": {
+          "kind": "dubchord",
+          "tank": 0.58,
+          "sustain": 0.62,
+          "spread": 0.72,
+          "sweep": 0.66,
+          "rate": 0.52,
+          "grit": 0.58
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

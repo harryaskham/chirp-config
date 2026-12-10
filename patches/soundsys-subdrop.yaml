@@ -1,0 +1,20 @@
+{
+  "about": "UK sound-system 18-inch scoop-bin exponential sub-bass drop",
+  "synth": {
+    "layers": [
+      {
+        "type": "soundsys",
+        "soundsys": {
+          "kind": "subdrop",
+          "tank": 0.68,
+          "sustain": 0.78,
+          "spread": 0.36,
+          "sweep": 0.52,
+          "rate": 0.44,
+          "grit": 0.48
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1980s NJD / Lickshot CMOS LFO-swept dub siren through horn bandpass",
+  "synth": {
+    "layers": [
+      {
+        "type": "soundsys",
+        "soundsys": {
+          "kind": "dubsiren",
+          "tank": 0.6,
+          "sustain": 0.7,
+          "spread": 0.72,
+          "sweep": 0.64,
+          "rate": 0.56,
+          "grit": 0.56
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

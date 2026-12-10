@@ -1,0 +1,20 @@
+{
+  "about": "1843 Robert Clarke conical metal British penny-whistle with chiff",
+  "synth": {
+    "layers": [
+      {
+        "type": "britishfolk",
+        "britishfolk": {
+          "kind": "tinwhistle",
+          "room": 0.58,
+          "sustain": 0.72,
+          "spread": 0.72,
+          "artic": 0.74,
+          "ornament": 0.52,
+          "wood": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

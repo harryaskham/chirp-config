@@ -1,0 +1,20 @@
+{
+  "about": "Exposed mechanical reverb-tank percussive thunder slap & coiled-spring crash",
+  "synth": {
+    "layers": [
+      {
+        "type": "soundsys",
+        "soundsys": {
+          "kind": "springslap",
+          "tank": 0.66,
+          "sustain": 0.68,
+          "spread": 0.76,
+          "sweep": 0.7,
+          "rate": 0.6,
+          "grit": 0.64
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  }
+}

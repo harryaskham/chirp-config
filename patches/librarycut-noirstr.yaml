@@ -1,0 +1,20 @@
+{
+  "about": "1969 KPM spy-thriller muted-tremolo chamber strings with vinyl dust",
+  "synth": {
+    "layers": [
+      {
+        "type": "librarycut",
+        "librarycut": {
+          "kind": "noirstr",
+          "room": 0.54,
+          "chop": 0.28,
+          "spread": 0.72,
+          "dust": 0.62,
+          "warp": 0.46,
+          "bite": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

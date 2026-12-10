@@ -1,0 +1,20 @@
+{
+  "about": "1880s Hohner two-row diatonic button melodeon twin-reed squeezebox",
+  "synth": {
+    "layers": [
+      {
+        "type": "britishfolk",
+        "britishfolk": {
+          "kind": "melodeon",
+          "room": 0.56,
+          "sustain": 0.7,
+          "spread": 0.72,
+          "artic": 0.7,
+          "ornament": 0.44,
+          "wood": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

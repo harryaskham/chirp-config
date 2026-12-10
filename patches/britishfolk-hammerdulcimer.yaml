@@ -1,0 +1,20 @@
+{
+  "about": "English / Appalachian trapezoidal hammered dulcimer bare-wood courses",
+  "synth": {
+    "layers": [
+      {
+        "type": "britishfolk",
+        "britishfolk": {
+          "kind": "hammerdulcimer",
+          "room": 0.56,
+          "sustain": 0.74,
+          "spread": 0.74,
+          "artic": 0.76,
+          "ornament": 0.44,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

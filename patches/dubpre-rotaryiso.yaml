@@ -1,0 +1,27 @@
+{
+  "about": "Sound-system 3-band rotary dub crossover preamp with horn-mid focus on Philicorda organ",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "philicorda"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "dubpre",
+      "kind": "rotaryiso",
+      "sub": 0.66,
+      "mid": 0.72,
+      "high": 0.66,
+      "drive": 0.58,
+      "sweep": 0.62,
+      "spread": 0.72,
+      "mix": 0.92
+    }
+  ]
+}

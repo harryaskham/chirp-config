@@ -1,0 +1,20 @@
+{
+  "about": "1973 Hammer-horror gothic harmonium and nasal combo organ reed stack",
+  "synth": {
+    "layers": [
+      {
+        "type": "librarycut",
+        "librarycut": {
+          "kind": "occultorgan",
+          "room": 0.54,
+          "chop": 0.28,
+          "spread": 0.74,
+          "dust": 0.64,
+          "warp": 0.48,
+          "bite": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

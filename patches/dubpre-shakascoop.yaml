@@ -1,0 +1,27 @@
+{
+  "about": "1982 Jah Shaka JTS 18-inch scoop-bin heavy sub-bass dub preamp on P-bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "dubpre",
+      "kind": "shakascoop",
+      "sub": 0.88,
+      "mid": 0.5,
+      "high": 0.48,
+      "drive": 0.68,
+      "sweep": 0.58,
+      "spread": 0.36,
+      "mix": 0.92
+    }
+  ]
+}

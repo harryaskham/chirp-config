@@ -1,0 +1,27 @@
+{
+  "about": "1978 Black Ark / Tubby 12AX7 warm tube dub console preamp on Wurli",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "wurli"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "dubpre",
+      "kind": "tubepre",
+      "sub": 0.72,
+      "mid": 0.64,
+      "high": 0.62,
+      "drive": 0.72,
+      "sweep": 0.56,
+      "spread": 0.64,
+      "mix": 0.92
+    }
+  ]
+}

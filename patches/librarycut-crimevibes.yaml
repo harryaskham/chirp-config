@@ -1,0 +1,20 @@
+{
+  "about": "1972 BBC crime-drama aluminum vibraphone with 5.8 Hz fan tremolo",
+  "synth": {
+    "layers": [
+      {
+        "type": "librarycut",
+        "librarycut": {
+          "kind": "crimevibes",
+          "room": 0.54,
+          "chop": 0.28,
+          "spread": 0.72,
+          "dust": 0.58,
+          "warp": 0.48,
+          "bite": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

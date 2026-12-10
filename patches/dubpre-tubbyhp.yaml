@@ -1,0 +1,27 @@
+{
+  "about": "1974 King Tubby Altec 9069B 11-step passive dub high-pass filter on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "dubpre",
+      "kind": "tubbyhp",
+      "sub": 0.56,
+      "mid": 0.62,
+      "high": 0.74,
+      "drive": 0.64,
+      "sweep": 0.72,
+      "spread": 0.72,
+      "mix": 0.92
+    }
+  ]
+}

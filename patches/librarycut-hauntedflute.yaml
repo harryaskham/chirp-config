@@ -1,0 +1,20 @@
+{
+  "about": "1971 De Wolfe folk-horror hollow alto flute with dusty chiff and tape air",
+  "synth": {
+    "layers": [
+      {
+        "type": "librarycut",
+        "librarycut": {
+          "kind": "hauntedflute",
+          "room": 0.54,
+          "chop": 0.28,
+          "spread": 0.72,
+          "dust": 0.62,
+          "warp": 0.46,
+          "bite": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

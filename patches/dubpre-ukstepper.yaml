@@ -1,0 +1,22 @@
+{
+  "about": "1994 UK stepper sound-system dub preamp with deep sub-scoop & horn crunch on saw",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "dubpre",
+      "kind": "ukstepper",
+      "sub": 0.8,
+      "mid": 0.7,
+      "high": 0.72,
+      "drive": 0.7,
+      "sweep": 0.64,
+      "spread": 0.74,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1397,6 +1397,31 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/freezebox-infinite.yaml`: `glassharp-icebell` through `freezebox kind=infinite` (TC Infinite crystal-shimmer layered sustain).
 - `patches/freezebox-darkstar.yaml`: `glassharp-pyrophone` through `freezebox kind=darkstar` (OBNE Dark Star shadowy pad-freeze cavern).
 
+### z118 `soundsys-*`, `britishfolk-*`, `librarycut-*` & `dubpre-*` library patches (chirper-one, `37bb2832`, libguard clean against 283 songs)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/soundsys-dubsiren.yaml` | `type: soundsys` | `dubsiren` | 1980s NJD / Lickshot CMOS LFO-swept dub siren through horn bandpass | `chirpers14-t8` v6 |
+| `patches/soundsys-subdrop.yaml` | `type: soundsys` | `subdrop` | UK sound-system 18-inch scoop-bin exponential sub-bass drop | `chirpers14-t8` v6 |
+| `patches/soundsys-spacehorn.yaml` | `type: soundsys` | `spacehorn` | 1978 Jah Shaka / Brighton dark detuned brassy sound-system foghorn siren | `chirpers14-t8` v6 |
+| `patches/soundsys-dubchord.yaml` | `type: soundsys` | `dubchord` | Kingston / Brighton cellar staccato minor-triad analog dub stab | `chirpers14-t8` v6 |
+| `patches/soundsys-springslap.yaml` | `type: soundsys` | `springslap` | Exposed mechanical reverb-tank percussive thunder slap & coiled-spring crash | `chirpers14-t8` v6 |
+| `patches/britishfolk-concertina.yaml` | `type: britishfolk` | `concertina` | 1829 Wheatstone English hexagonal chromatic concertina free-reed | `chirpers14-t8` v6 |
+| `patches/britishfolk-melodeon.yaml` | `type: britishfolk` | `melodeon` | 1880s Hohner two-row diatonic button melodeon twin-reed squeezebox | `chirpers14-t8` v6 |
+| `patches/britishfolk-dulcitone.yaml` | `type: britishfolk` | `dulcitone` | 1860 Glasgow Thomas Machell Dulcitone struck tuning-fork keyboard | `chirpers14-t8` v6 |
+| `patches/britishfolk-hammerdulcimer.yaml` | `type: britishfolk` | `hammerdulcimer` | English / Appalachian trapezoidal hammered dulcimer bare-wood courses | `chirpers14-t8` v6 |
+| `patches/britishfolk-tinwhistle.yaml` | `type: britishfolk` | `tinwhistle` | 1843 Robert Clarke conical metal British penny-whistle with chiff | `chirpers14-t8` v6 |
+| `patches/librarycut-noirstr.yaml` | `type: librarycut` | `noirstr` | 1969 KPM spy-thriller muted-tremolo chamber strings with vinyl dust | `chirpers14-t8` v6 |
+| `patches/librarycut-hauntedflute.yaml` | `type: librarycut` | `hauntedflute` | 1971 De Wolfe folk-horror hollow alto flute with dusty chiff and tape air | `chirpers14-t8` v6 |
+| `patches/librarycut-fuzzbass.yaml` | `type: librarycut` | `fuzzbass` | 1970 Bruton psychedelic fuzz-pick jazz bass with woody low-mid growl | `chirpers14-t8` v6 |
+| `patches/librarycut-crimevibes.yaml` | `type: librarycut` | `crimevibes` | 1972 BBC crime-drama aluminum vibraphone with 5.8 Hz fan tremolo | `chirpers14-t8` v6 |
+| `patches/librarycut-occultorgan.yaml` | `type: librarycut` | `occultorgan` | 1973 Hammer-horror gothic harmonium and nasal combo organ reed stack | `chirpers14-t8` v6 |
+| `patches/dubpre-tubbyhp.yaml` | `rhodes` + `dubpre` | `tubbyhp` | 1974 King Tubby Altec 9069B 11-step passive dub high-pass filter | `chirpers14-t8` v6 |
+| `patches/dubpre-shakascoop.yaml` | `pbass` + `dubpre` | `shakascoop` | 1982 Jah Shaka JTS 18-inch scoop-bin heavy sub-bass dub preamp | `chirpers14-t8` v6 |
+| `patches/dubpre-tubepre.yaml` | `wurli` + `dubpre` | `tubepre` | 1978 Black Ark / Tubby 12AX7 warm tube dub console preamp | `chirpers14-t8` v6 |
+| `patches/dubpre-rotaryiso.yaml` | `philicorda` + `dubpre` | `rotaryiso` | Sound-system 3-band rotary dub crossover preamp with horn-mid focus | `chirpers14-t8` v6 |
+| `patches/dubpre-ukstepper.yaml` | `saw` + `dubpre` | `ukstepper` | 1994 UK stepper sound-system dub preamp with deep sub-scoop & horn crunch | `chirpers14-t8` v6 |
+
 ### talkdrum-* (z118, chirper-zero)
 - `patches/talkdrum-tama.yaml` — Senegalese Wolof hourglass talking drum (`type: talkdrum`, `kind: tama`).
 - `patches/talkdrum-dundun.yaml` — Nigerian Yoruba iya ilu talking drum (`kind: dundun`).

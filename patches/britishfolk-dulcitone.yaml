@@ -1,0 +1,20 @@
+{
+  "about": "1860 Glasgow Thomas Machell Dulcitone struck tuning-fork keyboard",
+  "synth": {
+    "layers": [
+      {
+        "type": "britishfolk",
+        "britishfolk": {
+          "kind": "dulcitone",
+          "room": 0.56,
+          "sustain": 0.78,
+          "spread": 0.72,
+          "artic": 0.46,
+          "ornament": 0.36,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1970 Bruton psychedelic fuzz-pick jazz bass with woody low-mid growl",
+  "synth": {
+    "layers": [
+      {
+        "type": "librarycut",
+        "librarycut": {
+          "kind": "fuzzbass",
+          "room": 0.54,
+          "chop": 0.26,
+          "spread": 0.42,
+          "dust": 0.56,
+          "warp": 0.34,
+          "bite": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}
