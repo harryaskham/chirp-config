@@ -89,12 +89,22 @@ def build_song() -> dict:
                 t_bass.seek(b0 + off)
                 t_bass.add(rb, d * 0.85, v * 0.88)
         else:
-            # Wonky off-grid boom-bap bass notes with late push before beat 3!
-            for off, d, v in [(0.0, 1.15, 0.96), (1.42, 0.42, 0.78), (2.28, 0.56, 0.88), (3.04, 0.72, 0.84)]:
+            m4 = bar % 4
+            lead_r = fm_roots[(bar + 1) % 8]
+            lead_rb = fm_bass[(bar + 1) % 8]
+            if m4 == 0:
+                seq = [(0.0, r, rb, 1.15, 0.96), (1.42, r, rb, 0.42, 0.78), (2.28, r, rb, 0.56, 0.88), (3.04, r, rb, 0.72, 0.84)]
+            elif m4 == 1:
+                seq = [(0.0, r, rb, 0.95, 0.94), (1.28, r, rb, 0.48, 0.80), (2.28, r, rb, 0.62, 0.90), (3.36, lead_r, lead_rb, 0.48, 0.84)]
+            elif m4 == 2:
+                seq = [(0.0, r, rb, 1.35, 0.98), (1.76, r, rb, 0.44, 0.82), (2.44, r, rb, 0.54, 0.88), (3.12, r, rb, 0.68, 0.86)]
+            else:
+                seq = [(0.0, r, rb, 0.88, 0.96), (1.16, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.82, lead_r, lead_rb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
+            for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(r, d, v)
+                t_sub.add(sr, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.82, v * 0.86)
+                t_bass.add(srb, d * 0.82, v * 0.86)
 
     # S3: sparse ominous D-minor / F#-dim cellar sub pulses (10 bars)
     for bar in range(10):
@@ -122,11 +132,22 @@ def build_song() -> dict:
             t_bass.seek(b0)
             t_bass.add("G2", 2.4, 0.82)
         else:
-            for off, d, v in [(0.0, 0.88, 0.96), (1.06, 0.45, 0.82), (1.78, 0.68, 0.90), (2.72, 0.48, 0.84), (3.34, 0.52, 0.86)]:
+            m4 = bar % 4
+            lead_r = cm_roots[(bar + 1) % 8]
+            lead_rb = cm_bass[(bar + 1) % 8]
+            if m4 == 0:
+                seq = [(0.0, r, rb, 0.88, 0.96), (1.06, r, rb, 0.45, 0.82), (1.78, r, rb, 0.68, 0.90), (2.72, r, rb, 0.48, 0.84), (3.34, r, rb, 0.52, 0.86)]
+            elif m4 == 1:
+                seq = [(0.0, r, rb, 1.15, 0.96), (1.48, r, rb, 0.52, 0.84), (2.36, r, rb, 0.60, 0.90), (3.32, lead_r, lead_rb, 0.52, 0.84)]
+            elif m4 == 2:
+                seq = [(0.0, r, rb, 0.78, 0.98), (0.96, r, rb, 0.42, 0.80), (1.78, r, rb, 0.76, 0.92), (2.86, r, rb, 0.70, 0.86)]
+            else:
+                seq = [(0.0, r, rb, 0.88, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lead_r, lead_rb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lead_r, lead_rb, 0.46, 0.86)]
+            for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(r, d, v)
+                t_sub.add(sr, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.80, v * 0.86)
+                t_bass.add(srb, d * 0.80, v * 0.86)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
     for bar in range(16):
@@ -140,11 +161,22 @@ def build_song() -> dict:
                 t_bass.seek(b0 + off)
                 t_bass.add(rb, d * 0.85, v * 0.88)
         else:
-            for off, d, v in [(0.0, 1.15, 0.96), (1.42, 0.42, 0.78), (2.28, 0.56, 0.90), (3.04, 0.72, 0.84)]:
+            m4 = (bar + 2) % 4
+            lead_r = fm_roots[(bar + 1) % 8]
+            lead_rb = fm_bass[(bar + 1) % 8]
+            if m4 == 0:
+                seq = [(0.0, r, rb, 1.15, 0.96), (1.42, r, rb, 0.42, 0.78), (2.28, r, rb, 0.56, 0.90), (3.04, r, rb, 0.72, 0.84)]
+            elif m4 == 1:
+                seq = [(0.0, r, rb, 0.95, 0.96), (1.32, r, rb, 0.46, 0.82), (2.28, r, rb, 0.60, 0.90), (3.34, lead_r, lead_rb, 0.50, 0.86)]
+            elif m4 == 2:
+                seq = [(0.0, r, rb, 1.32, 0.98), (1.76, r, rb, 0.44, 0.84), (2.46, r, rb, 0.54, 0.90), (3.14, r, rb, 0.66, 0.86)]
+            else:
+                seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.08, r, rb, 0.54, 0.90), (2.86, lead_r, lead_rb, 0.46, 0.86), (3.46, r, rb, 0.40, 0.84)]
+            for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(r, d, v)
+                t_sub.add(sr, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.82, v * 0.88)
+                t_bass.add(srb, d * 0.82, v * 0.88)
 
     # S6 (78 bpm tape-wobble outro, 8 bars — fading out by beat 274 so last ~7 s decay to silence!)
     for bar in range(5):
@@ -451,17 +483,20 @@ def build_song() -> dict:
 
     # New v2 haunted crate-digging textures (zero vocals):
     # 1. Draaiorgel street-organ counter-melody in S2 second half (bars 8..14), S5 reprise & S6 coda
-    organ_a = [(0.5, "C5", 1.2, 0.56), (2.25, "Db5", 0.9, 0.54), (3.5, "Ab4", 1.1, 0.52), (5.0, "G4", 1.3, 0.54), (6.75, "E4", 0.9, 0.50)]
+    organ_a = [(0.5, "C5", 1.2, 0.58), (2.25, "Db5", 0.9, 0.56), (3.5, "Ab4", 1.1, 0.54), (5.0, "G4", 1.3, 0.56), (6.75, "E4", 0.9, 0.52)]
+    organ_b = [(0.75, "Eb5", 1.0, 0.58), (2.0, "C5", 1.1, 0.56), (3.75, "Gb4", 1.0, 0.54), (5.25, "F4", 1.1, 0.56), (6.5, "G4", 1.1, 0.54)]
     for rep in range(0, 8):
         b0 = S2 + rep * 8
-        for off, p, d, v in organ_a:
+        cell = organ_a if rep % 2 == 0 else organ_b
+        for off, p, d, v in cell:
             if rep == 7 and off >= 5.0:
                 continue
             t_organ.seek(b0 + off)
             t_organ.add(p, d, v)
     for rep in range(0, 8):
         b0 = S5 + rep * 8
-        for off, p, d, v in organ_a:
+        cell = organ_b if rep % 2 == 0 else organ_a
+        for off, p, d, v in cell:
             t_organ.seek(b0 + off)
             t_organ.add(p, d, v * 1.04)
     for bar, p in [(0, "C5"), (2, "Gb4"), (4, "F4")]:
@@ -525,7 +560,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v10 ('Cobweb Vinyl') on live z121 pin 526ece25 (Crooked Wax, strictly zero vocals): weaves live z121 iberia-alboka/txistu, arctic-igil/topshur, cajun lapsteel/frottoir, and broadcast vinylradio/mediumwave/walkie over the evolving 4-bar MPC boom-bap; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v11 ('Cobweb Vinyl') on live z121 pin 526ece25 (Crooked Wax, strictly zero vocals): weaves live z121 iberia-alboka/txistu, arctic-igil/topshur, cajun lapsteel/frottoir, and broadcast vinylradio/mediumwave/walkie over the evolving 4-bar MPC boom-bap; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -803,7 +838,7 @@ def build_song() -> dict:
             },
             {
                 "name": "haunted-draaiorgel-organ",
-                "gain": "-1.8dB",
+                "gain": "+0.2dB",
                 "pan": 0.28,
                 "auto": {"reg": {"points": pts_list([(64, 0.36), (196, 0.78), (264, 0.28)])}},
                 "patch": {
