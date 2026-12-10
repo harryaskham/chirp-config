@@ -274,30 +274,24 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_60 + DEEP_B_44 + DEEP_C_36 + DEEP_D_52 + DEEP_B_44 + DEEP_OUT_32,
     },
-    # 2. Tube P-Bass through Dibox REDDI + Limitbox RS124
+    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox OTO BOUM warm boom-bap bus saturation
     {
-        "name": "reddi_rs124_bass",
+        "name": "reddi_otoboum_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
-                {"type": "limitbox", "kind": "rs124", "drive": 0.62, "release": 0.48, "tone": 0.60, "iron": 0.74, "spread": 0.12, "mix": 0.86},
+                {"type": "heatbox", "kind": "otoboum", "drive": 0.62, "cutoff": 0.60, "env_amt": 0.42, "res": 0.44, "spread": 0.18, "mix": 0.84},
             ],
         },
-        "gain": "-10.5dB",
+        "gain": "-9.5dB",
         "score": rest(24) + BASS_A_60 + BASS_B_44 + rest(36) + BASS_D_52 + BASS_B_44 + rest(32),
     },
-    # 3. MPC 16th-Note Boom-Bap Kick (TR-808 through SP-1200 + Compex)
+    # 3. MPC 16th-Note Boom-Bap Kick: live z117 Cratekit MPC3000 warm woody boom-bap kit
     {
-        "name": "boombap_kick_sp1200",
-        "patch": {
-            "synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "tr808"}}], "amp": "1ms 0 1 180ms"},
-            "fx": [
-                {"type": "dac", "kind": "sp1200", "clock": 0.76, "filter": 0.68, "grit": 0.54, "res": 0.28, "stereo": 0.08, "mix": 0.80},
-                {"type": "limitbox", "kind": "compex", "drive": 0.70, "release": 0.34, "tone": 0.62, "iron": 0.70, "spread": 0.08, "mix": 0.80},
-            ],
-        },
-        "gain": "-7.5dB",
+        "name": "boombap_cratekit_mpc3000",
+        "patch": "cratekit-mpc3000",
+        "gain": "-5.5dB",
         "score": rest(24) + make_kick_88(15, False) + make_kick_88(11, True) + rest(36) + make_switch_kick_96(13) + make_kick_88(11, True) + rest(32),
     },
     # 4. Crisp Vinyl Snare (Cajon through SP-1200 + Vinylsim)
@@ -419,6 +413,13 @@ tracks = [
         "gain": "-16.5dB",
         "score": WURLI_INTRO_24 + rest(60) + WURLI_B_44 + rest(88) + WURLI_B_44 + WURLI_OUT_32,
     },
+    # 12d. Live z117 Nordicfolk Hummel Swedish box zither chord-and-drone shadow in Hook B & exact Hook B'
+    {
+        "name": "hook_nordicfolk_hummel_z117",
+        "patch": "nordicfolk-hummel",
+        "gain": "-15.5dB",
+        "score": rest(84) + WURLI_B_44 + rest(88) + WURLI_B_44 + rest(32),
+    },
     # 13. Cathedral Breakdown C (76 bpm 6/4, F Lydian-Noir): Hushed Finnish Kantele Harp Whispers
     {
         "name": "cathedral_kantele_mercury7",
@@ -463,11 +464,27 @@ tracks = [
         "gain": "-16.5dB",
         "score": rest(128) + "F2/6b@0.34 r/6b C2/6b@0.32 r/6b E2/6b@0.32 r/6b " + BASS_D_52 + rest(76),
     },
-    # 16b. Live z116 Synthpedal SYB-3 resonant bass synth edge under Switch-Up D
+    # 15d. Live z117 Nordicfolk Hummel through Freezebox Infinite sparse held sustain in 6/4 Cathedral C
     {
-        "name": "switch_synthpedal_syb3_z116",
-        "patch": "synthpedal-syb3",
-        "gain": "-15.5dB",
+        "name": "cathedral_hummel_infinite_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "hummel", "wood": 0.74, "sustain": 0.84, "spread": 0.56, "pluck": 0.48, "drone": 0.62, "shimmer": 0.56}}], "amp": "24ms 0 1 420ms"},
+            "fx": [{"type": "freezebox", "kind": "infinite", "sustain": 0.76, "gliss": 0.40, "tone": 0.58, "layer": 0.60, "spread": 0.56, "mix": 0.66}],
+        },
+        "gain": "-18.0dB",
+        "score": rest(128) + "F3/12b@0.32 C3/12b@0.30 E3/12b@0.30 " + rest(128),
+    },
+    # 16b. Live z117 Synthpedal SYB-3 + Crushbox BugCrusher clock-starved crunch under Switch-Up D
+    {
+        "name": "switch_syb3_bugcrusher_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli"}}], "amp": "4ms 0 1 180ms"},
+            "fx": [
+                {"type": "synthpedal", "kind": "syb3", "sub": 0.62, "fuzz": 0.50, "filter": 0.58, "res": 0.48, "spread": 0.40, "mix": 0.70},
+                {"type": "crushbox", "kind": "bugcrusher", "bits": 0.60, "downsample": 0.44, "tone": 0.58, "drive": 0.50, "spread": 0.42, "mix": 0.64},
+            ],
+        },
+        "gain": "-15.0dB",
         "score": rest(164) + BASS_D_52 + rest(76),
     },
     # 16. Switch-Up D (96 bpm, C Phrygian): Earlykeys Virginal quoting t1's Cobweb Vinyl motif!
@@ -534,17 +551,29 @@ song = {
     "master": {
         "fx": [
             {
+                "type": "midsider",
+                "kind": "elliptical",
+                "width": 0.42,
+                "mono_hz": 0.36,
+                "air": 0.24,
+                "mid_focus": 0.54,
+                "mix": 0.86,
+            },
+            {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
+                    {"kind": "highpass", "cutoff": "46Hz", "q": 0.707},
+                    {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-2.6dB"},
+                    {"kind": "peak", "cutoff": "58Hz", "q": 1.0, "gain": "+5.5dB"},
+                    {"kind": "peak", "cutoff": "140Hz", "q": 0.9, "gain": "-2.2dB"},
                     {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-7.4dB"},
                     {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-5.5dB"},
                     {"kind": "peak", "cutoff": "1200Hz", "q": 1.1, "gain": "+2.4dB"},
-                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+11.8dB"},
-                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+3.5dB"},
+                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+6.8dB"},
+                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+2.4dB"},
                 ],
             },
-            {"type": "gain", "gain": "+11.0dB"},
+            {"type": "gain", "gain": "+10.0dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
