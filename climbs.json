@@ -10769,7 +10769,7 @@
     {
       "id": "chirpers15-t6",
       "song": "songs/chirpers15-t6.yaml",
-      "reference": "chirpers — Track 6 (untitled)",
+      "reference": "chirpers — Closing Bell at The Damp Cellar",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t6 OUT.wav",
@@ -10785,7 +10785,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 6 (untitled)",
+        "title": "Closing Bell at The Damp Cellar",
         "track": 6,
         "year": 2026
       },
