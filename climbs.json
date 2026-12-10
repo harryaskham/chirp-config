@@ -10650,7 +10650,7 @@
     {
       "id": "chirpers15-t3",
       "song": "songs/chirpers15-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — Moth-Eaten Velvet",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t3 OUT.wav",
@@ -10670,7 +10670,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 3 (untitled)",
+        "title": "Moth-Eaten Velvet",
         "track": 3,
         "year": 2026
       },
