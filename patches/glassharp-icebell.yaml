@@ -1,0 +1,20 @@
+{
+  "about": "High-register spun-crystal ice bell with sparkling upper harmonics and long gallery chime.",
+  "synth": {
+    "layers": [
+      {
+        "type": "glassharp",
+        "glassharp": {
+          "kind": "icebell",
+          "touch": 0.8,
+          "shimmer": 0.84,
+          "damp": 0.14,
+          "vessel": 0.64,
+          "hall": 0.5,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "a=2ms d=200ms s=0.84 r=240ms"
+  }
+}

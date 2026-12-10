@@ -1,0 +1,20 @@
+{
+  "about": "1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "glassharp",
+        "glassharp": {
+          "kind": "pyrophone",
+          "touch": 0.74,
+          "shimmer": 0.68,
+          "damp": 0.16,
+          "vessel": 0.74,
+          "hall": 0.46,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "a=18ms d=220ms s=0.88 r=220ms"
+  }
+}

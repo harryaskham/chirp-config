@@ -1,0 +1,20 @@
+{
+  "about": "Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "glassharp",
+        "glassharp": {
+          "kind": "glassharp",
+          "touch": 0.68,
+          "shimmer": 0.66,
+          "damp": 0.16,
+          "vessel": 0.72,
+          "hall": 0.46,
+          "spread": 0.76
+        }
+      }
+    ],
+    "amp": "a=24ms d=220ms s=0.88 r=240ms"
+  }
+}

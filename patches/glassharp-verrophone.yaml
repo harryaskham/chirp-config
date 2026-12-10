@@ -1,0 +1,20 @@
+{
+  "about": "Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance.",
+  "synth": {
+    "layers": [
+      {
+        "type": "glassharp",
+        "glassharp": {
+          "kind": "verrophone",
+          "touch": 0.62,
+          "shimmer": 0.56,
+          "damp": 0.18,
+          "vessel": 0.8,
+          "hall": 0.44,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=28ms d=240ms s=0.90 r=260ms"
+  }
+}

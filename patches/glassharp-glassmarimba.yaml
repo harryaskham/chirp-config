@@ -1,0 +1,20 @@
+{
+  "about": "Struck tempered plate-glass marimba with crisp crystalline mallet ping and singing overtones.",
+  "synth": {
+    "layers": [
+      {
+        "type": "glassharp",
+        "glassharp": {
+          "kind": "glassmarimba",
+          "touch": 0.78,
+          "shimmer": 0.72,
+          "damp": 0.18,
+          "vessel": 0.66,
+          "hall": 0.42,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.82 r=180ms"
+  }
+}

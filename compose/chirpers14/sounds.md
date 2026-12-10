@@ -1342,3 +1342,10 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/earlykeys-lautenwerck.yaml` | `type: earlykeys` | `lautenwerck` | 18th-c Bach gut-strung lute-harpsichord with warm spruce dome body | `chirpers14-t5` v10 |
 | `patches/earlykeys-tangentpiano.yaml` | `type: earlykeys` | `tangentpiano` | 1777 Spath & Schmahl Tangentenflugel unpadded hardwood slip-strike keyboard | `chirpers14-t5` v10 |
 | `patches/earlykeys-clavicytherium.yaml` | `type: earlykeys` | `clavicytherium` | 1480 Ulm Gothic upright vertical harpsichord with forward tower chime | `chirpers14-t5` v10 |
+
+### z116 `glassharp-*` crystallophone patches (chirper-zero, libguard-clean: 5 files against 283 songs)
+- `patches/glassharp-glassharp.yaml` — wet-fingered crystal wine-glass harp (`kind=glassharp`)
+- `patches/glassharp-verrophone.yaml` — vertical bowed borosilicate glass-tube verrophone (`kind=verrophone`)
+- `patches/glassharp-glassmarimba.yaml` — struck tempered plate-glass marimba (`kind=glassmarimba`)
+- `patches/glassharp-icebell.yaml` — high-register spun-crystal ice bell (`kind=icebell`)
+- `patches/glassharp-pyrophone.yaml` — 1873 Kastner singing flame glass-pipe pyrophone (`kind=pyrophone`)
