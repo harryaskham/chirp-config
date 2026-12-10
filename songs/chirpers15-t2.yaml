@@ -571,6 +571,12 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3b G#2/1b@0.78 C#3/2b@0.82 r/2b r/2.5b D3/0.5b@0.76 C#3/1b@0.80 B#2/1.5b@0.76 r/2.5b r/3b G#2/1b@0.78 C#3/2b@0.82 r/2b r/2.5b D3/0.5b@0.76 C#3/1b@0.80 B#2/1.5b@0.76 r/2.5b r/3b G#2/1b@0.78 C#3/2b@0.82 r/2b r/2.5b D3/0.5b@0.76 C#3/1b@0.80 B#2/1.5b@0.76 r/2.5b r/3b G#2/1b@0.78 C#3/2b@0.82 r/2b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "hook_polynesia_toere_z116",
+      "patch": "polynesia-toere",
+      "gain": "-15.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/0.5800b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/0.1700b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/0.5800b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/2.7600b G#4/0.26b@0.66 r/2.7500b C#5/0.26b@0.66 r/2.7200b G#4/0.26b@0.66 r/2.7300b C#5/0.26b@0.66 r/0.1700b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
       "name": "swamp_cimbalom_cobweb_quote",
       "patch": {
         "synth": {
@@ -646,6 +652,18 @@
       },
       "gain": "-17.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3,B3/12b@0.42 C3,G3/12b@0.40 B2,F#3/12b@0.38 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_glassharp_pyrophone_z116",
+      "patch": "glassharp-pyrophone",
+      "gain": "-17.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1.5b@0.68 G4/1.5b@0.64 B4/1.5b@0.70 F4/1.5b@0.68 D#4/1.5b@0.64 E4/1.5b@0.66 r/3b E4/1.5b@0.68 C5/1.5b@0.70 B4/1.5b@0.66 G4/1.5b@0.62 F#4/1.5b@0.62 D#4/1.5b@0.60 r/3b B4/2b@0.66 A4/2b@0.62 F4/2b@0.62 E4/3b@0.58 r/3b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_synthpedal_bluebox_z116",
+      "patch": "synthpedal-bluebox",
+      "gain": "-15.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 F#1/1.5b@0.90 C#2/0.5b@0.82 G1/1b@0.88 F#1/1b@0.86 D2/1.5b@0.88 B1/0.5b@0.82 C#2/1.5b@0.88 E#2/0.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "switch_wurli_sp1200",

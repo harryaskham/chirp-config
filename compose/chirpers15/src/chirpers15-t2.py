@@ -410,6 +410,13 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + SAX_A_56 + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
     },
+    # 12d. Live z116 Polynesia Toere hardwood slit-log syncopations in Hook B & exact Hook B'
+    {
+        "name": "hook_polynesia_toere_z116",
+        "patch": "polynesia-toere",
+        "gain": "-15.0dB",
+        "score": rest(80) + make_riq_sizzle(10) + rest(84) + make_riq_sizzle(10) + rest(32),
+    },
     # 13. Swamp Breakdown C (74 bpm, E Minor): Haunted Cimbalom carrying transposed Cobweb b2-turn callback (hushed for wide dynamic arc)
     {
         "name": "swamp_cimbalom_cobweb_quote",
@@ -436,6 +443,20 @@ tracks = [
         },
         "gain": "-17.0dB",
         "score": rest(120) + "E3,B3/12b@0.42 C3,G3/12b@0.40 B2,F#3/12b@0.38 " + rest(120),
+    },
+    # 15b. Live z116 Glassharp Pyrophone singing-flame glass pipes in Swamp C
+    {
+        "name": "swamp_glassharp_pyrophone_z116",
+        "patch": "glassharp-pyrophone",
+        "gain": "-17.5dB",
+        "score": rest(120) + SWAMP_MEL_36 + rest(120),
+    },
+    # 16b. Live z116 Synthpedal Blue Box CMOS glitch-fuzz bass edge in Switch-Up D
+    {
+        "name": "switch_synthpedal_bluebox_z116",
+        "patch": "synthpedal-bluebox",
+        "gain": "-15.5dB",
+        "score": rest(156) + BASS_D_48 + rest(72),
     },
     # 16. Switch-Up D (94 bpm, F# Minor): Crunchy SP-1200 Wurlitzer Chops + Noble Tube DI
     {
