@@ -284,6 +284,8 @@ def build_song() -> dict:
     t_organ = Lane()    # Haunted 1912 Draaiorgel barrel-organ counter-melody (S2b, S5, S6)
     t_phono = Lane()    # 1951 GRM Phonogene varispeed concrete tape-loop bed (S1, S3, S6)
     t_flex = Lane()     # Spooky thumb-bent Flexatone ghost-gliss drop accents
+    t_verro = Lane()    # Live z116 glassharp-verrophone eerie bowed tubes (S3 breakdown, S6 coda)
+    t_nflute = Lane()   # Live z116 polynesia-noseflute shadowy breathy drifts (S1, S3, S6)
 
     # S1: Dusty Crate Intro (warped lautenwerck chords + eerie lavta & kamancheh)
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
@@ -333,10 +335,10 @@ def build_song() -> dict:
         b0 = S3 + rep * 8
         for k, (p, d) in enumerate(dim_seq):
             t_virg.seek(b0 + k * 1.333)
-            t_virg.add(p, d * 0.82, 0.66)
+            t_virg.add(p, d * 0.82, 0.48)
     for bar in range(0, 10, 2):
         t_kaman.seek(S3 + bar * 4 + 0.5)
-        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.58)
+        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.44)
         t_saung.seek(S3 + bar * 4)
         t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 6.8, 0.44)
 
@@ -384,7 +386,7 @@ def build_song() -> dict:
     for bar in range(5):
         b0 = S6 + bar * 4
         t_lauten.seek(b0)
-        t_lauten.add(intro_ch[bar % 4], 3.4, 0.56 - bar * 0.09)
+        t_lauten.add(intro_ch[bar % 4], 3.4, 0.42 - bar * 0.07)
     for bar in range(4):
         b0 = S6 + bar * 4
         t_lavta.seek(b0 + 0.75)
@@ -419,12 +421,30 @@ def build_song() -> dict:
         t_phono.seek(S3 + bar * 4)
         t_phono.add(ch, 7.0, 0.48)
     t_phono.seek(S6 + 2.0)
-    t_phono.add("F3,Ab3,C4", 9.0, 0.36)
+    t_phono.add("F3,Ab3,C4", 7.5, 0.22)
 
     # 3. Spooky Flexatone thumb-bent steel gliss accents into section drops
     for beat, note in [(S4 - 2.0, "G4"), (S5 - 2.0, "C5")]:
         t_flex.seek(beat)
         t_flex.add(note, 1.8, 0.62)
+
+    # Live z116 layers (strictly zero vocals):
+    # 1. Bowed glassharp-verrophone ghost chords in S3 cellar breakdown & S6 dying coda
+    for bar, ch in [(0, "D4,Ab4"), (2, "F4,B4"), (4, "G4,Db5"), (6, "D4,A4"), (8, "F4,B4")]:
+        t_verro.seek(S3 + bar * 4)
+        t_verro.add(ch, 7.2, 0.46)
+    t_verro.seek(S6)
+    t_verro.add("F4,C5", 8.0, 0.24)
+
+    # 2. Shadowy polynesia-noseflute breath drifts in S1 intro, S3 breakdown, S6 coda
+    for bar, p in [(0, "C5"), (4, "Gb4")]:
+        t_nflute.seek(S1 + bar * 4 + 0.5)
+        t_nflute.add(p, 6.2, 0.44)
+    for bar, p in [(0, "Ab4"), (4, "E5"), (8, "D5")]:
+        t_nflute.seek(S3 + bar * 4 + 0.5)
+        t_nflute.add(p, 5.8, 0.42)
+    t_nflute.seek(S6)
+    t_nflute.add("Ab4", 7.0, 0.22)
 
     return {
         "meta": {
@@ -436,11 +456,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v2 on live z115 pin efd14ad5 (Crooked Wax): rich v2 upgrade of instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v3 on live z116 pin 68a98dc2 (Crooked Wax): weaves all three live z116 engines into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
-            "muted dark jazz brass, haunted 1912 Draaiorgel street-organ counter-lines, 1951 Phonogene concrete tape-loop swells, and thumb-bent Flexatone transition glisses."
+            "muted dark jazz brass, haunted 1912 Draaiorgel street-organ, 1951 Phonogene tape-loop swells, Flexatone glisses, bowed glassharp verrophone ghosts, smoky polynesia noseflute shadows, and datacorrupter synthpedal grit."
         ),
         "event_stable": True,
         "tempo": [
@@ -624,7 +644,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=2ms d=140ms s=0.78 r=120ms",
                     },
-                    "fx": ["dibox kind=countryman drive=0.56 body=0.62 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["synthpedal kind=datacorrupter sub=0.48 fuzz=0.54 filter=0.58 res=0.46 spread=0.52 mix=0.34", "dibox kind=countryman drive=0.56 body=0.62 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
                 },
                 "score": t_tzouras.finish(),
             },
@@ -743,6 +763,31 @@ def build_song() -> dict:
                     "fx": ["echobox kind=dm2 time=0.38 feedback=0.36 mod_depth=0.28 tone=0.66 spread=0.68 mix=0.40"],
                 },
                 "score": t_flex.finish(),
+            },
+            {
+                "name": "cellar-glassharp-verrophone",
+                "gain": "-9.2dB",
+                "pan": -0.24,
+                "patch": {
+                    "extends": "glassharp-verrophone",
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.42 age=0.44 tone=0.68 noise=0.0 spread=0.60 mix=0.48",
+                        "shimmerbox kind=slo shimmer=0.44 decay=0.62 tone=0.64 mod_rate=0.48 spread=0.72 mix=0.44",
+                    ],
+                },
+                "score": t_verro.finish(),
+            },
+            {
+                "name": "shadow-polynesia-noseflute",
+                "gain": "-8.2dB",
+                "pan": 0.24,
+                "patch": {
+                    "extends": "polynesia-noseflute",
+                    "fx": [
+                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.42 tone=0.66 spread=0.68 mix=0.36",
+                    ],
+                },
+                "score": t_nflute.finish(),
             },
         ],
         "master": {

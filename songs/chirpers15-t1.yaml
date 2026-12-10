@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t1 v2 on live z115 pin efd14ad5 (Crooked Wax): rich v2 upgrade of instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, muted dark jazz brass, haunted 1912 Draaiorgel street-organ counter-lines, 1951 Phonogene concrete tape-loop swells, and thumb-bent Flexatone transition glisses.",
+  "about": "chirpers15-t1 v3 on live z116 pin 68a98dc2 (Crooked Wax): weaves all three live z116 engines into instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, muted dark jazz brass, haunted 1912 Draaiorgel street-organ, 1951 Phonogene tape-loop swells, Flexatone glisses, bowed glassharp verrophone ghosts, smoky polynesia noseflute shadows, and datacorrupter synthpedal grit.",
   "event_stable": true,
   "tempo": [
     {
@@ -195,7 +195,7 @@
           "echobox kind=memoryman time=0.42 feedback=0.32 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.30"
         ]
       },
-      "score": "R/32b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/2.14b D5/0.902b@0.66 R/0.431b F5/0.902b@0.66 R/0.431b Ab5/0.902b@0.66 R/0.431b B4/0.902b@0.66 R/0.431b G5/0.902b@0.66 R/0.431b E5/0.902b@0.66 R/0.433b D5/0.902b@0.66 R/0.431b F5/0.902b@0.66 R/0.431b Ab5/0.902b@0.66 R/0.431b B4/0.902b@0.66 R/0.431b G5/0.902b@0.66 R/0.431b E5/0.902b@0.66 R/0.433b D5/0.902b@0.66 R/0.431b F5/0.902b@0.66 R/0.431b Ab5/0.902b@0.66 R/0.431b B4/0.902b@0.66 R/0.431b G5/0.902b@0.66 R/0.431b E5/0.902b@0.66 R/0.433b D5/0.902b@0.66 R/0.431b F5/0.902b@0.66 R/0.431b Ab5/0.902b@0.66 R/0.431b B4/0.902b@0.66 R/0.431b G5/0.902b@0.66 R/0.431b E5/0.902b@0.66 R/0.433b D5/0.902b@0.66 R/0.431b F5/0.902b@0.66 R/0.431b Ab5/0.902b@0.66 R/0.431b B4/0.902b@0.66 R/0.431b G5/0.902b@0.66 R/0.431b E5/0.902b@0.66 R/60.433b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/34.14b"
+      "score": "R/32b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/2.14b D5/0.902b@0.48 R/0.431b F5/0.902b@0.48 R/0.431b Ab5/0.902b@0.48 R/0.431b B4/0.902b@0.48 R/0.431b G5/0.902b@0.48 R/0.431b E5/0.902b@0.48 R/0.433b D5/0.902b@0.48 R/0.431b F5/0.902b@0.48 R/0.431b Ab5/0.902b@0.48 R/0.431b B4/0.902b@0.48 R/0.431b G5/0.902b@0.48 R/0.431b E5/0.902b@0.48 R/0.433b D5/0.902b@0.48 R/0.431b F5/0.902b@0.48 R/0.431b Ab5/0.902b@0.48 R/0.431b B4/0.902b@0.48 R/0.431b G5/0.902b@0.48 R/0.431b E5/0.902b@0.48 R/0.433b D5/0.902b@0.48 R/0.431b F5/0.902b@0.48 R/0.431b Ab5/0.902b@0.48 R/0.431b B4/0.902b@0.48 R/0.431b G5/0.902b@0.48 R/0.431b E5/0.902b@0.48 R/0.433b D5/0.902b@0.48 R/0.431b F5/0.902b@0.48 R/0.431b Ab5/0.902b@0.48 R/0.431b B4/0.902b@0.48 R/0.431b G5/0.902b@0.48 R/0.431b E5/0.902b@0.48 R/60.433b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/0.22b Ab4/0.48b@0.74 R/0.16b G4/0.42b@0.72 R/0.14b E4/0.52b@0.76 R/0.2b F4/0.48b@0.82 R/0.08b Ab4/0.42b@0.74 R/0.08b C5/0.64b@0.84 R/0.12b Gb4/0.56b@0.78 R/0.18b E4/0.44b@0.74 R/0.12b F4/0.72b@0.80 R/0.16b F4/0.44b@0.78 R/0.1b Db5/0.62b@0.86 R/0.18b C5/0.52b@0.80 R/34.14b"
     },
     {
       "name": "dusty-lautenwerck-pad",
@@ -224,7 +224,7 @@
           "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.64 iron=0.74 spread=0.50 mix=0.70"
         ]
       },
-      "score": "F3,Ab3,C4,Eb4/3.5b@0.62 R/0.5b Db3,F3,Ab3,C4/3.5b@0.62 R/0.5b Eb3,Gb3,Bb3,Db4/3.5b@0.62 R/0.5b C3,E3,G3,Bb3/3.5b@0.62 R/0.5b F3,Ab3,C4,Eb4/3.5b@0.62 R/0.5b Db3,F3,Ab3,C4/3.5b@0.62 R/0.5b Eb3,Gb3,Bb3,Db4/3.5b@0.62 R/0.5b C3,E3,G3,Bb3/3.5b@0.62 R/0.5b F3,Ab3,C4,Eb4/6.4b@0.56 R/1.6b Db3,F3,Ab3,C4/6.4b@0.56 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.56 R/1.6b C3,E3,G3,Bb3/6.4b@0.56 R/1.6b F3,Ab3,C4,Eb4/6.4b@0.56 R/1.6b Db3,F3,Ab3,C4/6.4b@0.56 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.56 R/1.6b C3,E3,G3,Bb3/6.4b@0.56 R/101.6b F3,Ab3,C4,Eb4/6.4b@0.58 R/1.6b Db3,F3,Ab3,C4/6.4b@0.58 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.58 R/1.6b C3,E3,G3,Bb3/6.4b@0.58 R/1.6b F3,Ab3,C4,Eb4/6.4b@0.58 R/1.6b Db3,F3,Ab3,C4/6.4b@0.58 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.58 R/1.6b F3,Ab3,C4,Eb4/3.4b@0.56 R/0.6b Db3,F3,Ab3,C4/3.4b@0.47 R/0.6b Eb3,Gb3,Bb3,Db4/3.4b@0.38 R/0.6b C3,E3,G3,Bb3/3.4b@0.29 R/0.6b F3,Ab3,C4,Eb4/3.4b@0.20 R/12.6b"
+      "score": "F3,Ab3,C4,Eb4/3.5b@0.62 R/0.5b Db3,F3,Ab3,C4/3.5b@0.62 R/0.5b Eb3,Gb3,Bb3,Db4/3.5b@0.62 R/0.5b C3,E3,G3,Bb3/3.5b@0.62 R/0.5b F3,Ab3,C4,Eb4/3.5b@0.62 R/0.5b Db3,F3,Ab3,C4/3.5b@0.62 R/0.5b Eb3,Gb3,Bb3,Db4/3.5b@0.62 R/0.5b C3,E3,G3,Bb3/3.5b@0.62 R/0.5b F3,Ab3,C4,Eb4/6.4b@0.56 R/1.6b Db3,F3,Ab3,C4/6.4b@0.56 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.56 R/1.6b C3,E3,G3,Bb3/6.4b@0.56 R/1.6b F3,Ab3,C4,Eb4/6.4b@0.56 R/1.6b Db3,F3,Ab3,C4/6.4b@0.56 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.56 R/1.6b C3,E3,G3,Bb3/6.4b@0.56 R/101.6b F3,Ab3,C4,Eb4/6.4b@0.58 R/1.6b Db3,F3,Ab3,C4/6.4b@0.58 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.58 R/1.6b C3,E3,G3,Bb3/6.4b@0.58 R/1.6b F3,Ab3,C4,Eb4/6.4b@0.58 R/1.6b Db3,F3,Ab3,C4/6.4b@0.58 R/1.6b Eb3,Gb3,Bb3,Db4/6.4b@0.58 R/1.6b F3,Ab3,C4,Eb4/3.4b@0.42 R/0.6b Db3,F3,Ab3,C4/3.4b@0.35 R/0.6b Eb3,Gb3,Bb3,Db4/3.4b@0.28 R/0.6b C3,E3,G3,Bb3/3.4b@0.21 R/0.6b F3,Ab3,C4,Eb4/3.4b@0.14 R/12.6b"
     },
     {
       "name": "beatswitch-tangentpiano",
@@ -305,6 +305,7 @@
           "amp": "a=2ms d=140ms s=0.78 r=120ms"
         },
         "fx": [
+          "synthpedal kind=datacorrupter sub=0.48 fuzz=0.54 filter=0.58 res=0.46 spread=0.52 mix=0.34",
           "dibox kind=countryman drive=0.56 body=0.62 air=0.76 pad=0.10 spread=0.48 mix=0.86"
         ]
       },
@@ -336,7 +337,7 @@
           "shimmerbox kind=slo shimmer=0.52 decay=0.68 tone=0.68 mod_rate=0.56 spread=0.72 mix=0.52"
         ]
       },
-      "score": "R/1b Ab4/6.2b@0.44 R/9.8b G4/6.2b@0.44 R/73.3b D4/6.4b@0.58 R/1.6b Ab4/6.4b@0.58 R/1.6b F4/6.4b@0.58 R/1.6b G4/6.4b@0.58 R/1.6b E4/6.4b@0.58 R/63.1b Ab4/5.8b@0.46 R/18.2b C5/5.8b@0.46 R/56.2b"
+      "score": "R/1b Ab4/6.2b@0.44 R/9.8b G4/6.2b@0.44 R/73.3b D4/6.4b@0.44 R/1.6b Ab4/6.4b@0.44 R/1.6b F4/6.4b@0.44 R/1.6b G4/6.4b@0.44 R/1.6b E4/6.4b@0.44 R/63.1b Ab4/5.8b@0.46 R/18.2b C5/5.8b@0.46 R/56.2b"
     },
     {
       "name": "alley-jazz-brass",
@@ -485,7 +486,7 @@
           "shimmerbox kind=afterneath shimmer=0.46 decay=0.64 tone=0.62 mod_rate=0.48 spread=0.72 mix=0.48"
         ]
       },
-      "score": "F3,C4/7.2b@0.44 R/8.8b Db3,Ab3/7.2b@0.44 R/72.8b D3,Ab3/7b@0.48 R/9b F3,B3/7b@0.48 R/9b G3,Db4/7b@0.48 R/119b F3,Ab3,C4/9b@0.36 R/21b"
+      "score": "F3,C4/7.2b@0.44 R/8.8b Db3,Ab3/7.2b@0.44 R/72.8b D3,Ab3/7b@0.48 R/9b F3,B3/7b@0.48 R/9b G3,Db4/7b@0.48 R/119b F3,Ab3,C4/7.5b@0.22 R/22.5b"
     },
     {
       "name": "cellar-flexatone-gliss",
@@ -560,6 +561,31 @@
         ]
       },
       "score": "R/134b G4/1.8b@0.62 R/58.2b C5/1.8b@0.62 R/88.2b"
+    },
+    {
+      "name": "cellar-glassharp-verrophone",
+      "gain": "-9.2dB",
+      "pan": -0.24,
+      "patch": {
+        "extends": "glassharp-verrophone",
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.42 age=0.44 tone=0.68 noise=0.0 spread=0.60 mix=0.48",
+          "shimmerbox kind=slo shimmer=0.44 decay=0.62 tone=0.64 mod_rate=0.48 spread=0.72 mix=0.44"
+        ]
+      },
+      "score": "R/96b D4,Ab4/7.2b@0.46 R/0.8b F4,B4/7.2b@0.46 R/0.8b G4,Db5/7.2b@0.46 R/0.8b D4,A4/7.2b@0.46 R/0.8b F4,B4/7.2b@0.46 R/116.8b F4,C5/8b@0.24 R/24b"
+    },
+    {
+      "name": "shadow-polynesia-noseflute",
+      "gain": "-8.2dB",
+      "pan": 0.24,
+      "patch": {
+        "extends": "polynesia-noseflute",
+        "fx": [
+          "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.42 tone=0.66 spread=0.68 mix=0.36"
+        ]
+      },
+      "score": "R/0.5b C5/6.2b@0.44 R/9.8b Gb4/6.2b@0.44 R/73.8b Ab4/5.8b@0.42 R/10.2b E5/5.8b@0.42 R/10.2b D5/5.8b@0.42 R/117.7b Ab4/7b@0.22 R/25b"
     }
   ],
   "master": {
