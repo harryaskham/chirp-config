@@ -596,19 +596,21 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "soho-noirstr-tubbyhp",
-                "gain": "-4.8dB",
+                "name": "velvet-alpen-schwyzer-cellar",
+                "gain": "-5.6dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "alpen-schwyzer",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "noirstr", "room": 0.56, "chop": 0.28, "spread": 0.66, "dust": 0.22, "warp": 0.42, "bite": 0.60},
+                            "type": "alpen",
+                            "alpen": {"kind": "schwyzer", "bellows": 0.72, "tremolo": 0.52, "bite": 0.44, "wood": 0.74, "sustain": 0.82, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=200ms s=0.84 r=180ms",
+                        "amp": "a=12ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
-                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.56 mix=0.42",
+                        "splitbox kind=cellar low=0.62 mid=0.62 high=0.50 xover=0.46 spread=0.58 mix=0.66",
+                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.54 drive=0.42 sweep=0.50 spread=0.56 mix=0.40",
                         "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.48",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
                     ],
@@ -632,32 +634,33 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-british-tinwhistle",
-                "gain": "-5.2dB",
+                "name": "velvet-siam-khlui-bigsky",
+                "gain": "-5.6dB",
                 "pan": 0.26,
                 "patch": {
+                    "extends": "siam-khlui",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "tinwhistle", "room": 0.56, "sustain": 0.78, "spread": 0.66, "artic": 0.62, "ornament": 0.50, "wood": 0.66},
+                            "type": "siam",
+                            "siam": {"kind": "khlui", "pluck": 0.66, "bend": 0.54, "twang": 0.46, "body": 0.68, "sustain": 0.82, "spread": 0.66},
                         }],
-                        "amp": "a=16ms d=200ms s=0.84 r=200ms",
+                        "amp": "a=16ms d=200ms s=0.86 r=200ms",
                     },
                     "fx": ["shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "victorian-dulcitone-genloss",
-                "gain": "-5.0dB",
+                "name": "velvet-radiolab-tapemelt-genloss",
+                "gain": "-5.4dB",
                 "pan": -0.16,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "dulcitone", "room": 0.56, "sustain": 0.78, "spread": 0.66, "artic": 0.64, "ornament": 0.40, "wood": 0.70},
+                            "type": "radiolab",
+                            "radiolab": {"kind": "tapemelt", "studio": 0.58, "sustain": 0.80, "spread": 0.66, "varispeed": 0.56, "oxide": 0.64, "clang": 0.52},
                         }],
-                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
+                        "amp": "a=8ms d=190ms s=0.84 r=160ms",
                     },
                     "fx": ["lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.48"],
                 },
@@ -680,14 +683,14 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "soho-fuzzbass-ukstepper",
-                "gain": "-4.8dB",
+                "name": "velvet-maghreb-guembri-ukstepper",
+                "gain": "-5.2dB",
                 "pan": 0.22,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "fuzzbass", "room": 0.50, "chop": 0.30, "spread": 0.60, "dust": 0.20, "warp": 0.36, "bite": 0.64},
+                            "type": "maghreb",
+                            "maghreb": {"kind": "guembri", "courtyard": 0.50, "sustain": 0.76, "spread": 0.62, "trance": 0.56, "bite": 0.64, "skin": 0.78},
                         }],
                         "amp": "a=4ms d=170ms s=0.82 r=140ms",
                     },
@@ -757,16 +760,17 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-nordic-seljefloyte-freeze",
-                "gain": "-7.2dB",
+                "name": "velvet-siam-sawduang-freeze",
+                "gain": "-6.8dB",
                 "pan": 0.24,
                 "patch": {
+                    "extends": "siam-sawduang",
                     "synth": {
                         "layers": [{
-                            "type": "nordicfolk",
-                            "nordicfolk": {"kind": "seljefloyte", "wood": 0.72, "sustain": 0.86, "spread": 0.62, "pluck": 0.42, "drone": 0.44, "shimmer": 0.60},
+                            "type": "siam",
+                            "siam": {"kind": "sawduang", "pluck": 0.66, "bend": 0.62, "twang": 0.48, "body": 0.70, "sustain": 0.84, "spread": 0.64},
                         }],
-                        "amp": "a=24ms d=200ms s=0.86 r=220ms",
+                        "amp": "a=18ms d=200ms s=0.86 r=220ms",
                     },
                     "fx": [
                         "freezebox kind=ehxfreeze sustain=0.54 gliss=0.38 tone=0.64 layer=0.52 spread=0.64 mix=0.44",

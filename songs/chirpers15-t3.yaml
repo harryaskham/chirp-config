@@ -261,29 +261,31 @@
       "score": "B3,D4,F#4,A4/4.4b@0.60 R/0.6b A3,C#4,E4,G#4/4.4b@0.60 R/0.6b G3,B3,D4,F#4/4.4b@0.60 R/0.6b F#3,A3,C#4,E4/4.4b@0.60 R/0.6b B3,D4,F#4,A4/4.4b@0.60 R/0.6b E3,G#3,B3,D4/4.4b@0.60 R/3.1b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/10.9b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/158.4b B3,D4,F#4,A4/4b@0.54 R/1b A3,C#4,E4,G#4/4b@0.40 R/1b G3,B3,D4,F#4/4b@0.26 R/14b"
     },
     {
-      "name": "soho-noirstr-tubbyhp",
-      "gain": "-4.8dB",
+      "name": "velvet-alpen-schwyzer-cellar",
+      "gain": "-5.6dB",
       "pan": 0.18,
       "patch": {
+        "extends": "alpen-schwyzer",
         "synth": {
           "layers": [
             {
-              "type": "librarycut",
-              "librarycut": {
-                "kind": "noirstr",
-                "room": 0.56,
-                "chop": 0.28,
-                "spread": 0.66,
-                "dust": 0.22,
-                "warp": 0.42,
-                "bite": 0.6
+              "type": "alpen",
+              "alpen": {
+                "kind": "schwyzer",
+                "bellows": 0.72,
+                "tremolo": 0.52,
+                "bite": 0.44,
+                "wood": 0.74,
+                "sustain": 0.82,
+                "spread": 0.66
               }
             }
           ],
-          "amp": "a=12ms d=200ms s=0.84 r=180ms"
+          "amp": "a=12ms d=200ms s=0.86 r=180ms"
         },
         "fx": [
-          "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.56 mix=0.42",
+          "splitbox kind=cellar low=0.62 mid=0.62 high=0.50 xover=0.46 spread=0.58 mix=0.66",
+          "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.54 drive=0.42 sweep=0.50 spread=0.56 mix=0.40",
           "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.48",
           "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70"
         ]
@@ -319,26 +321,27 @@
       "score": "R/35.56b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/6.65b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/108.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/6.65b D4/1.35b@0.62 R/6.65b C#4/1.35b@0.62 R/6.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/29.09b"
     },
     {
-      "name": "velvet-british-tinwhistle",
-      "gain": "-5.2dB",
+      "name": "velvet-siam-khlui-bigsky",
+      "gain": "-5.6dB",
       "pan": 0.26,
       "patch": {
+        "extends": "siam-khlui",
         "synth": {
           "layers": [
             {
-              "type": "britishfolk",
-              "britishfolk": {
-                "kind": "tinwhistle",
-                "room": 0.56,
-                "sustain": 0.78,
-                "spread": 0.66,
-                "artic": 0.62,
-                "ornament": 0.5,
-                "wood": 0.66
+              "type": "siam",
+              "siam": {
+                "kind": "khlui",
+                "pluck": 0.66,
+                "bend": 0.54,
+                "twang": 0.46,
+                "body": 0.68,
+                "sustain": 0.82,
+                "spread": 0.66
               }
             }
           ],
-          "amp": "a=16ms d=200ms s=0.84 r=200ms"
+          "amp": "a=16ms d=200ms s=0.86 r=200ms"
         },
         "fx": [
           "shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"
@@ -347,26 +350,26 @@
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/109.824b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "victorian-dulcitone-genloss",
-      "gain": "-5.0dB",
+      "name": "velvet-radiolab-tapemelt-genloss",
+      "gain": "-5.4dB",
       "pan": -0.16,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "britishfolk",
-              "britishfolk": {
-                "kind": "dulcitone",
-                "room": 0.56,
-                "sustain": 0.78,
+              "type": "radiolab",
+              "radiolab": {
+                "kind": "tapemelt",
+                "studio": 0.58,
+                "sustain": 0.8,
                 "spread": 0.66,
-                "artic": 0.64,
-                "ornament": 0.4,
-                "wood": 0.7
+                "varispeed": 0.56,
+                "oxide": 0.64,
+                "clang": 0.52
               }
             }
           ],
-          "amp": "a=4ms d=180ms s=0.82 r=160ms"
+          "amp": "a=8ms d=190ms s=0.84 r=160ms"
         },
         "fx": [
           "lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.48"
@@ -403,22 +406,22 @@
       "score": "R/136b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/80.24b"
     },
     {
-      "name": "soho-fuzzbass-ukstepper",
-      "gain": "-4.8dB",
+      "name": "velvet-maghreb-guembri-ukstepper",
+      "gain": "-5.2dB",
       "pan": 0.22,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "librarycut",
-              "librarycut": {
-                "kind": "fuzzbass",
-                "room": 0.5,
-                "chop": 0.3,
-                "spread": 0.6,
-                "dust": 0.2,
-                "warp": 0.36,
-                "bite": 0.64
+              "type": "maghreb",
+              "maghreb": {
+                "kind": "guembri",
+                "courtyard": 0.5,
+                "sustain": 0.76,
+                "spread": 0.62,
+                "trance": 0.56,
+                "bite": 0.64,
+                "skin": 0.78
               }
             }
           ],
@@ -571,26 +574,27 @@
       "score": "R/94b B4,F#5/10.5b@0.38 R/1.5b C#5,G#5/10.5b@0.38 R/1.5b A4,E5/10.5b@0.38 R/1.5b B4,D5/5.5b@0.38 R/108.5b B4,F#5/7.5b@0.22 R/20.5b"
     },
     {
-      "name": "velvet-nordic-seljefloyte-freeze",
-      "gain": "-7.2dB",
+      "name": "velvet-siam-sawduang-freeze",
+      "gain": "-6.8dB",
       "pan": 0.24,
       "patch": {
+        "extends": "siam-sawduang",
         "synth": {
           "layers": [
             {
-              "type": "nordicfolk",
-              "nordicfolk": {
-                "kind": "seljefloyte",
-                "wood": 0.72,
-                "sustain": 0.86,
-                "spread": 0.62,
-                "pluck": 0.42,
-                "drone": 0.44,
-                "shimmer": 0.6
+              "type": "siam",
+              "siam": {
+                "kind": "sawduang",
+                "pluck": 0.66,
+                "bend": 0.62,
+                "twang": 0.48,
+                "body": 0.7,
+                "sustain": 0.84,
+                "spread": 0.64
               }
             }
           ],
-          "amp": "a=24ms d=200ms s=0.86 r=220ms"
+          "amp": "a=18ms d=200ms s=0.86 r=220ms"
         },
         "fx": [
           "freezebox kind=ehxfreeze sustain=0.54 gliss=0.38 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
