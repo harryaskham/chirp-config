@@ -32,7 +32,7 @@
   "layers": [
    {
     "cratekit": {
-     "grit": 0.26,
+     "grit": 0.14,
      "kind": "asr10",
      "room": 0.48,
      "snap": 0.72,
@@ -44,5 +44,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v5 (track swamp-crate-asr10-otoboum): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v6 (track swamp-crate-asr10-otoboum): every extends and override resolved, so it stands by itself."
 }

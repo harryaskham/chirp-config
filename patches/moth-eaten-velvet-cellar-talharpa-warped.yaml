@@ -1,10 +1,21 @@
 {
  "fx": [
   {
+   "drive": 0.42,
+   "high": 0.56,
+   "kind": "rotaryiso",
+   "mid": 0.6,
+   "mix": 0.4,
+   "spread": 0.54,
+   "sub": 0.58,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
    "depth": 0.42,
    "drive": 0.3,
    "kind": "cassette404",
-   "mix": 0.38,
+   "mix": 0.36,
    "rate": 0.36,
    "spread": 0.44,
    "tone": 0.56,
@@ -62,5 +73,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v4 (track cellar-talharpa-warped): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bw`): give the track that plays it `auto: {bw: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v6 (track cellar-talharpa-warped): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bw`): give the track that plays it `auto: {bw: \u2026}`, as the song does."
 }

@@ -1,6 +1,16 @@
 {
  "fx": [
   {
+   "drive": 0.44,
+   "high": 0.56,
+   "kind": "tubepre",
+   "mix": 0.42,
+   "spread": 0.54,
+   "sub": 0.6,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
    "feedback": 0.34,
    "heads": 10,
    "kind": "echorec",
@@ -34,8 +44,21 @@
      "spread": 0.48,
      "vibrato": 0.34
     }
+   },
+   {
+    "level": 0.36,
+    "soundsys": {
+     "grit": 0.42,
+     "kind": "springslap",
+     "rate": 0.44,
+     "spread": 0.62,
+     "sustain": 0.52,
+     "sweep": 0.46,
+     "tank": 0.54
+    },
+    "type": "soundsys"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v4 (track swamp-bassclarinet-echorec): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v6 (track swamp-bassclarinet-echorec): every extends and override resolved, so it stands by itself."
 }

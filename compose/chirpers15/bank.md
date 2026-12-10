@@ -58,7 +58,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-closingbell_cimbalom_bigsky` | Closing Bell at The Damp Cellar v1 (track closingbell_cimbalom_bigsky) |  |
 | `closing-bell-at-the-damp-cellar-hook_birotron_8track` | Closing Bell at The Damp Cellar v2 (track hook_birotron_8track) |  |
 | `closing-bell-at-the-damp-cellar-hook_tzouras_mercury7` | Closing Bell at The Damp Cellar v1 (track hook_tzouras_mercury7) |  |
-| `closing-bell-at-the-damp-cellar-reddi_otoboum_bass` | Closing Bell at The Damp Cellar v4 (track reddi_otoboum_bass) |  |
+| `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v6 (track reddi_otoboum_ukstepper_bass) |  |
 | `closing-bell-at-the-damp-cellar-switch_launeddas_bed` | Closing Bell at The Damp Cellar v1 (track switch_launeddas_bed) |  |
 | `closing-bell-at-the-damp-cellar-switch_syb3_bugcrusher_z117` | Closing Bell at The Damp Cellar v4 (track switch_syb3_bugcrusher_z117) |  |
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v1 (track switch_tangent_sp1200) |  |
@@ -83,23 +83,23 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-shadow-nordic-bukkehorn-freeze` | Cobweb Vinyl v5 (track shadow-nordic-bukkehorn-freeze) |  |
 | `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
 | `cobweb-vinyl-twilight-saung-mercury7` | Cobweb Vinyl v1 (track twilight-saung-mercury7) | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard (chirper-zero, z114 folkharp). |
-| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v4 (track cellar-talharpa-warped) |  |
-| `moth-eaten-velvet-dusty-muselar-chords` | Moth-Eaten Velvet v5 (track dusty-muselar-chords) | 17th-century Flemish Antwerp Ruckers muselar virginal — round midpoint pluck with flute-like warmth |
+| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v6 (track cellar-talharpa-warped) |  |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v2 (track french-ondioline-lead) |  |
-| `moth-eaten-velvet-gothic-clavicytherium` | Moth-Eaten Velvet v1 (track gothic-clavicytherium) | 1480 Ulm Gothic upright vertical harpsichord — bright forward tower chime and cathedral salon air |
 | `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v5 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
 | `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v1 (track hypnotic-pungi-reed) |  |
-| `moth-eaten-velvet-spanish-laud-chops` | Moth-Eaten Velvet v5 (track spanish-laud-chops) |  |
-| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v4 (track swamp-bassclarinet-echorec) |  |
-| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v5 (track swamp-crate-asr10-otoboum) |  |
-| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v5 (track swamp-crate-jazzbrush-mutator) |  |
+| `moth-eaten-velvet-soho-fuzzbass-ukstepper` | Moth-Eaten Velvet v6 (track soho-fuzzbass-ukstepper) |  |
+| `moth-eaten-velvet-soho-noirstr-tubbyhp` | Moth-Eaten Velvet v6 (track soho-noirstr-tubbyhp) |  |
+| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v6 (track swamp-bassclarinet-echorec) |  |
+| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v6 (track swamp-crate-asr10-otoboum) |  |
+| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v6 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v2 (track swamp-dobro-slide) |  |
-| `moth-eaten-velvet-swamp-riq-ghosts` | Moth-Eaten Velvet v1 (track swamp-riq-ghosts) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v5 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v6 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
+| `moth-eaten-velvet-velvet-british-tinwhistle` | Moth-Eaten Velvet v6 (track velvet-british-tinwhistle) |  |
 | `moth-eaten-velvet-velvet-nordic-seljefloyte-freeze` | Moth-Eaten Velvet v5 (track velvet-nordic-seljefloyte-freeze) |  |
-| `moth-eaten-velvet-velvet-suling-flute` | Moth-Eaten Velvet v1 (track velvet-suling-flute) |  |
+| `moth-eaten-velvet-victorian-dulcitone-genloss` | Moth-Eaten Velvet v6 (track victorian-dulcitone-genloss) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
@@ -109,7 +109,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tin-roof-seance-hook_tricone_polara` | Tin-Roof Seance v1 (track hook_tricone_polara) |  |
 | `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v1 (track library_cp70_mirage) |  |
 | `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v1 (track noir_gibsonl5_deco) |  |
-| `tin-roof-seance-reddi_analogheat_bass` | Tin-Roof Seance v4 (track reddi_analogheat_bass) |  |
+| `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v5 (track reddi_analogheat_tubepre_bass) |  |
 | `tin-roof-seance-seance_clavioline_pioneer` | Tin-Roof Seance v2 (track seance_clavioline_pioneer) |  |
 | `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v1 (track seance_esraj_shallowwater) |  |
 | `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v1 (track seance_gambang_drops) |  |

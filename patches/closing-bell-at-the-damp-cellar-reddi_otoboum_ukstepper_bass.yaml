@@ -1,0 +1,48 @@
+{
+ "fx": [
+  {
+   "air": 0.48,
+   "body": 0.72,
+   "drive": 0.68,
+   "kind": "reddi",
+   "mix": 0.9,
+   "pad": 0.1,
+   "spread": 0.14,
+   "type": "dibox"
+  },
+  {
+   "cutoff": 0.6,
+   "drive": 0.62,
+   "env_amt": 0.42,
+   "kind": "otoboum",
+   "mix": 0.84,
+   "res": 0.44,
+   "spread": 0.18,
+   "type": "heatbox"
+  },
+  {
+   "drive": 0.56,
+   "high": 0.5,
+   "kind": "ukstepper",
+   "mid": 0.56,
+   "mix": 0.56,
+   "spread": 0.22,
+   "sub": 0.76,
+   "sweep": 0.58,
+   "type": "dubpre"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "190ms"
+  },
+  "layers": [
+   {
+    "ebass": {},
+    "type": "ebass"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v6 (track reddi_otoboum_ukstepper_bass): every extends and override resolved, so it stands by itself."
+}

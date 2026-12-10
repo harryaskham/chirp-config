@@ -1,0 +1,59 @@
+{
+ "fx": [
+  {
+   "drive": 0.44,
+   "high": 0.58,
+   "kind": "ukstepper",
+   "mix": 0.44,
+   "spread": 0.5,
+   "sub": 0.62,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
+   "cutoff": 0.66,
+   "drive": 0.42,
+   "env_amt": 0.4,
+   "kind": "frostwave",
+   "mix": 0.32,
+   "res": 0.38,
+   "spread": 0.46,
+   "type": "heatbox"
+  },
+  {
+   "air": 0.72,
+   "body": 0.66,
+   "drive": 0.56,
+   "mix": 0.84,
+   "pad": 0.1,
+   "spread": 0.46,
+   "type": "dibox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "140ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "librarycut": {
+     "bite": 0.64,
+     "chop": 0.3,
+     "dust": 0.2,
+     "kind": "fuzzbass",
+     "room": 0.5,
+     "spread": 0.6,
+     "warp": 0.36
+    },
+    "type": "librarycut"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v6 (track soho-fuzzbass-ukstepper): every extends and override resolved, so it stands by itself."
+}
