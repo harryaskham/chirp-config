@@ -671,7 +671,7 @@
           }
         ]
       },
-      "gain": "-17.5dB",
+      "gain": "-14.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/2b@0.66 Bb4/1.5b@0.62 E4/1.5b@0.64 D4/2b@0.62 F4/1.5b@0.60 Eb4/1.5b@0.62 C4/2b@0.60 D4/1.5b@0.58 Bb3/1.5b@0.58 G4/2b@0.64 A4/1.5b@0.62 F#4/1.5b@0.60 G4/2.5b@0.62 E4/2.5b@0.58 Eb4/2.5b@0.60 D4/2.5b@0.58 C4/2b@0.54 Bb3/3b@0.50 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
@@ -713,8 +713,32 @@
           }
         ]
       },
-      "gain": "-18.0dB",
+      "gain": "-15.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+    },
+    {
+      "name": "hook_radiolab_wireharp_z120",
+      "patch": "radiolab-wireharp",
+      "gain": "-11.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+    },
+    {
+      "name": "seance_radiolab_lampshade_z120",
+      "patch": "radiolab-lampshade",
+      "gain": "-14.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/5b@0.54 r/5b D5/5b@0.52 r/5b C5/5b@0.50 Bb4/10b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+    },
+    {
+      "name": "seance_maghreb_imzad_z120",
+      "patch": "maghreb-imzad",
+      "gain": "-14.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G3/10b@0.50 E3/10b@0.48 D3/15b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+    },
+    {
+      "name": "switch_splitbox_lathecut_z120",
+      "patch": "splitbox-lathecut",
+      "gain": "-10.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
       "name": "hook_gugak_haegeum_z119",
@@ -725,7 +749,7 @@
     {
       "name": "seance_chordorgan_bontempi_z119",
       "patch": "chordorgan-bontempi",
-      "gain": "-11.0dB",
+      "gain": "-13.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G3,Bb3,D4/10b@0.52 E3,G3,B3/10b@0.50 D3,F#3,A3/15b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {

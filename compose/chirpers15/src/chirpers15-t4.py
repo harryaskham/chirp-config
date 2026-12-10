@@ -453,7 +453,7 @@ tracks = [
             "synth": {"layers": [{"type": "pioneer", "pioneer": {"kind": "clavioline", "age": 0.40, "spread": 0.50, "resonator": 0.62, "vibrato": 0.42, "tube": 0.56}}], "amp": "20ms 0 1 320ms"},
             "fx": [{"type": "shimmerbox", "kind": "afterneath", "shimmer": 0.48, "decay": 0.60, "tone": 0.62, "mod_rate": 0.38, "spread": 0.52, "mix": 0.50}],
         },
-        "gain": "-17.5dB",
+        "gain": "-14.5dB",
         "score": rest(120) + SEANCE_ESRAJ_35 + rest(117),
     },
     # 15c. Live z116 Polynesia Koauau breathy wooden flute ghost-echo in 5/4 Seance Breakdown C
@@ -470,8 +470,33 @@ tracks = [
             "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "seljefloyte", "wood": 0.68, "sustain": 0.84, "spread": 0.56, "pluck": 0.52, "drone": 0.44, "shimmer": 0.64}}], "amp": "24ms 0 1 420ms"},
             "fx": [{"type": "freezebox", "kind": "pluspedal", "sustain": 0.74, "gliss": 0.40, "tone": 0.62, "layer": 0.58, "spread": 0.56, "mix": 0.64}],
         },
-        "gain": "-18.0dB",
+        "gain": "-15.0dB",
         "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
+    },
+    # 15g. Live z120 Radiolab Wireharp & Lampshade, Maghreb Imzad & Splitbox Lathecut (strictly zero vocals)
+    {
+        "name": "hook_radiolab_wireharp_z120",
+        "patch": "radiolab-wireharp",
+        "gain": "-11.5dB",
+        "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
+    },
+    {
+        "name": "seance_radiolab_lampshade_z120",
+        "patch": "radiolab-lampshade",
+        "gain": "-14.0dB",
+        "score": rest(120) + "G4/5b@0.54 r/5b D5/5b@0.52 r/5b C5/5b@0.50 Bb4/10b@0.48 " + rest(117),
+    },
+    {
+        "name": "seance_maghreb_imzad_z120",
+        "patch": "maghreb-imzad",
+        "gain": "-14.5dB",
+        "score": rest(120) + "G3/10b@0.50 E3/10b@0.48 D3/15b@0.46 " + rest(117),
+    },
+    {
+        "name": "switch_splitbox_lathecut_z120",
+        "patch": "splitbox-lathecut",
+        "gain": "-10.5dB",
+        "score": rest(155) + ("Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 " * 6) + rest(69),
     },
     # 15f. Live z119 Gugak Haegeum, Chordorgan Bontempi & Caucasus Dhol (strictly zero vocals)
     {
@@ -483,7 +508,7 @@ tracks = [
     {
         "name": "seance_chordorgan_bontempi_z119",
         "patch": "chordorgan-bontempi",
-        "gain": "-11.0dB",
+        "gain": "-13.5dB",
         "score": rest(120) + "G3,Bb3,D4/10b@0.52 E3,G3,B3/10b@0.50 D3,F#3,A3/15b@0.48 " + rest(117),
     },
     {
