@@ -1,13 +1,13 @@
 {
   "meta": {
     "artist": "The Chirpers",
-    "album": "Mixtape (working title)",
+    "album": "Crooked Wax",
     "title": "Cobweb Vinyl",
     "track": 1,
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t1 v1 on live z115 pin efd14ad5: instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, and muted dark jazz brass.",
+  "about": "chirpers15-t1 v2 on live z115 pin efd14ad5 (Crooked Wax): rich v2 upgrade of instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, muted dark jazz brass, haunted 1912 Draaiorgel street-organ counter-lines, 1951 Phonogene concrete tape-loop swells, and thumb-bent Flexatone transition glisses.",
   "event_stable": true,
   "tempo": [
     {
@@ -377,15 +377,199 @@
         ]
       },
       "score": "R/96b D3,Ab3/6.8b@0.44 R/1.2b F3,B3/6.8b@0.44 R/1.2b Ab3,D4/6.8b@0.44 R/1.2b G3,Db4/6.8b@0.44 R/1.2b D3,A3/6.8b@0.44 R/1.7b G4/5.6b@0.46 R/2.4b Ab4/5.6b@0.46 R/2.4b Eb4/5.6b@0.46 R/2.4b F4/5.6b@0.46 R/2.4b G4/5.6b@0.46 R/2.4b Ab4/5.6b@0.46 R/2.4b Eb4/5.6b@0.46 R/2.4b F4/5.6b@0.46 R/65.9b F3,C4/5b@0.34 R/15b"
+    },
+    {
+      "name": "haunted-draaiorgel-organ",
+      "gain": "-7.4dB",
+      "pan": 0.28,
+      "auto": {
+        "reg": {
+          "points": [
+            [
+              "64b",
+              0.36
+            ],
+            [
+              "196b",
+              0.78
+            ],
+            [
+              "264b",
+              0.28
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "carousel",
+              "carousel": {
+                "kind": "draaiorgel",
+                "perc": 0.28,
+                "cabinet": 0.66,
+                "spread": 0.68,
+                "crank": 0.62,
+                "age": 0.64,
+                "register": {
+                  "value": 0.32,
+                  "mod": [
+                    {
+                      "src": "auto.reg",
+                      "amount": 0.48
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "amp": "a=24ms d=220ms s=0.84 r=200ms"
+        },
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.52 age=0.50 tone=0.66 noise=0.0 spread=0.62 mix=0.58",
+          "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.46 tone=0.62 spread=0.66 mix=0.32"
+        ]
+      },
+      "score": "R/40.5b C5/1.2b@0.56 R/0.55b Db5/0.9b@0.54 R/0.35b Ab4/1.1b@0.52 R/0.4b G4/1.3b@0.54 R/0.45b E4/0.9b@0.50 R/8.85b C5/1.2b@0.56 R/0.55b Db5/0.9b@0.54 R/0.35b Ab4/1.1b@0.52 R/0.4b G4/1.3b@0.54 R/0.45b E4/0.9b@0.50 R/8.85b C5/1.2b@0.56 R/0.55b Db5/0.9b@0.54 R/0.35b Ab4/1.1b@0.52 R/0.4b G4/1.3b@0.54 R/0.45b E4/0.9b@0.50 R/8.85b C5/1.2b@0.56 R/0.55b Db5/0.9b@0.54 R/0.35b Ab4/1.1b@0.52 R/103.9b C5/1.2b@0.58 R/0.55b Db5/0.9b@0.56 R/0.35b Ab4/1.1b@0.54 R/0.4b G4/1.3b@0.56 R/0.45b E4/0.9b@0.52 R/8.85b C5/1.2b@0.58 R/0.55b Db5/0.9b@0.56 R/0.35b Ab4/1.1b@0.54 R/0.4b G4/1.3b@0.56 R/0.45b E4/0.9b@0.52 R/8.85b C5/1.2b@0.58 R/0.55b Db5/0.9b@0.56 R/0.35b Ab4/1.1b@0.54 R/0.4b G4/1.3b@0.56 R/0.45b E4/0.9b@0.52 R/8.85b C5/1.2b@0.58 R/0.55b Db5/0.9b@0.56 R/0.35b Ab4/1.1b@0.54 R/0.4b G4/1.3b@0.56 R/0.45b E4/0.9b@0.52 R/0.85b C5/2.8b@0.44 R/5.2b Gb4/2.8b@0.32 R/5.2b F4/2.8b@0.20 R/12.7b"
+    },
+    {
+      "name": "concrete-phonogene-drone",
+      "gain": "-7.8dB",
+      "pan": -0.26,
+      "auto": {
+        "mot": {
+          "points": [
+            [
+              "0b",
+              0.42
+            ],
+            [
+              "108b",
+              0.84
+            ],
+            [
+              "264b",
+              0.68
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "optical",
+              "optical": {
+                "kind": "phonogene",
+                "grain": 0.42,
+                "warmth": 0.68,
+                "spread": 0.72,
+                "motor": {
+                  "value": 0.38,
+                  "mod": [
+                    {
+                      "src": "auto.mot",
+                      "amount": 0.46
+                    }
+                  ]
+                },
+                "tone": 0.52,
+                "splice": 0.54
+              }
+            }
+          ],
+          "amp": "a=80ms d=260ms s=0.88 r=320ms"
+        },
+        "fx": [
+          "shimmerbox kind=afterneath shimmer=0.46 decay=0.64 tone=0.62 mod_rate=0.48 spread=0.72 mix=0.48"
+        ]
+      },
+      "score": "F3,C4/7.2b@0.44 R/8.8b Db3,Ab3/7.2b@0.44 R/72.8b D3,Ab3/7b@0.48 R/9b F3,B3/7b@0.48 R/9b G3,Db4/7b@0.48 R/119b F3,Ab3,C4/9b@0.36 R/21b"
+    },
+    {
+      "name": "cellar-flexatone-gliss",
+      "gain": "-8.2dB",
+      "pan": 0.3,
+      "auto": {
+        "bnd": {
+          "points": [
+            [
+              "29b",
+              -4.0
+            ],
+            [
+              "31.5b",
+              5.0
+            ],
+            [
+              "93b",
+              4.0
+            ],
+            [
+              "95.5b",
+              -5.0
+            ],
+            [
+              "133b",
+              -3.5
+            ],
+            [
+              "135.5b",
+              5.5
+            ],
+            [
+              "193b",
+              3.5
+            ],
+            [
+              "195.5b",
+              -4.5
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "curio",
+              "curio": {
+                "kind": "flexatone",
+                "body": 0.72,
+                "decay": "1.1s",
+                "spread": 0.68,
+                "motion": 0.74,
+                "grit": 0.42,
+                "bend": {
+                  "value": 0.0,
+                  "mod": [
+                    {
+                      "src": "auto.bnd",
+                      "amount": 1.0
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "amp": "a=18ms d=180ms s=0.82 r=220ms"
+        },
+        "fx": [
+          "echobox kind=dm2 time=0.38 feedback=0.36 mod_depth=0.28 tone=0.66 spread=0.68 mix=0.40"
+        ]
+      },
+      "score": "R/134b G4/1.8b@0.62 R/58.2b C5/1.8b@0.62 R/88.2b"
     }
   ],
   "master": {
     "gain": "0.0dB",
     "fx": [
       "gain gain=+6.2dB",
-      "filter kind=hp cutoff=46Hz",
-      "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-      "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
+      "filter kind=hp cutoff=40Hz",
+      "filter kind=peak cutoff=74Hz q=0.80 gain=4.6dB",
+      "filter kind=peak cutoff=340Hz q=1.20 gain=-8.4dB",
+      "filter kind=peak cutoff=470Hz q=1.40 gain=2.2dB",
       "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
       "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
       "limiter ceiling=-1.0dB"

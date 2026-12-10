@@ -281,6 +281,9 @@ def build_song() -> dict:
     t_kaman = Lane()    # Creepy bowed spike-fiddle horror sighs (silkroad kamancheh + slo shimmer)
     t_brass = Lane()    # Muted dark jazz-alley horn stabs (worldbrass basshorn/cornetto)
     t_saung = Lane()    # Twilight arched-harp ambient shimmer (folkharp saung + mercury7)
+    t_organ = Lane()    # Haunted 1912 Draaiorgel barrel-organ counter-melody (S2b, S5, S6)
+    t_phono = Lane()    # 1951 GRM Phonogene varispeed concrete tape-loop bed (S1, S3, S6)
+    t_flex = Lane()     # Spooky thumb-bent Flexatone ghost-gliss drop accents
 
     # S1: Dusty Crate Intro (warped lautenwerck chords + eerie lavta & kamancheh)
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
@@ -389,21 +392,55 @@ def build_song() -> dict:
     t_saung.seek(S6 + 12)
     t_saung.add("F3,C4", 5.0, 0.34)
 
+    # New v2 haunted crate-digging textures (zero vocals):
+    # 1. Draaiorgel street-organ counter-melody in S2 second half (bars 8..14), S5 reprise & S6 coda
+    organ_a = [(0.5, "C5", 1.2, 0.56), (2.25, "Db5", 0.9, 0.54), (3.5, "Ab4", 1.1, 0.52), (5.0, "G4", 1.3, 0.54), (6.75, "E4", 0.9, 0.50)]
+    for rep in range(1, 8, 2):
+        b0 = S2 + rep * 8
+        for off, p, d, v in organ_a:
+            if rep == 7 and off >= 5.0:
+                continue
+            t_organ.seek(b0 + off)
+            t_organ.add(p, d, v)
+    for rep in range(0, 7, 2):
+        b0 = S5 + rep * 8
+        for off, p, d, v in organ_a:
+            t_organ.seek(b0 + off)
+            t_organ.add(p, d, v * 1.04)
+    for bar, p in [(0, "C5"), (2, "Gb4"), (4, "F4")]:
+        t_organ.seek(S6 + bar * 4 + 0.5)
+        t_organ.add(p, 2.8, 0.44 - bar * 0.06)
+
+    # 2. 1951 Phonogene concrete tape-loop bed (S1 intro, S3 breakdown, S6 dying tape)
+    for bar, ch in [(0, "F3,C4"), (4, "Db3,Ab3")]:
+        t_phono.seek(S1 + bar * 4)
+        t_phono.add(ch, 7.2, 0.44)
+    for bar, ch in [(0, "D3,Ab3"), (4, "F3,B3"), (8, "G3,Db4")]:
+        t_phono.seek(S3 + bar * 4)
+        t_phono.add(ch, 7.0, 0.48)
+    t_phono.seek(S6 + 2.0)
+    t_phono.add("F3,Ab3,C4", 9.0, 0.36)
+
+    # 3. Spooky Flexatone thumb-bent steel gliss accents into section drops
+    for beat, note in [(S4 - 2.0, "G4"), (S5 - 2.0, "C5")]:
+        t_flex.seek(beat)
+        t_flex.add(note, 1.8, 0.62)
+
     return {
         "meta": {
             "artist": "The Chirpers",
-            "album": "Mixtape (working title)",
+            "album": "Crooked Wax",
             "title": "Cobweb Vinyl",
             "track": 1,
             "year": 2026,
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v1 on live z115 pin efd14ad5: instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v2 on live z115 pin efd14ad5 (Crooked Wax): rich v2 upgrade of instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
-            "and muted dark jazz brass."
+            "muted dark jazz brass, haunted 1912 Draaiorgel street-organ counter-lines, 1951 Phonogene concrete tape-loop swells, and thumb-bent Flexatone transition glisses."
         ),
         "event_stable": True,
         "tempo": [
@@ -639,14 +676,83 @@ def build_song() -> dict:
                 },
                 "score": t_saung.finish(),
             },
+            {
+                "name": "haunted-draaiorgel-organ",
+                "gain": "-7.4dB",
+                "pan": 0.28,
+                "auto": {"reg": {"points": pts_list([(64, 0.36), (196, 0.78), (264, 0.28)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "carousel",
+                            "carousel": {
+                                "kind": "draaiorgel", "perc": 0.28, "cabinet": 0.66, "spread": 0.68,
+                                "crank": 0.62, "age": 0.64,
+                                "register": {"value": 0.32, "mod": [{"src": "auto.reg", "amount": 0.48}]},
+                            },
+                        }],
+                        "amp": "a=24ms d=220ms s=0.84 r=200ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.50 tone=0.66 noise=0.0 spread=0.62 mix=0.58",
+                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.46 tone=0.62 spread=0.66 mix=0.32",
+                    ],
+                },
+                "score": t_organ.finish(),
+            },
+            {
+                "name": "concrete-phonogene-drone",
+                "gain": "-7.8dB",
+                "pan": -0.26,
+                "auto": {"mot": {"points": pts_list([(0, 0.42), (108, 0.84), (264, 0.68)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "optical",
+                            "optical": {
+                                "kind": "phonogene", "grain": 0.42, "warmth": 0.68, "spread": 0.72,
+                                "motor": {"value": 0.38, "mod": [{"src": "auto.mot", "amount": 0.46}]},
+                                "tone": 0.52, "splice": 0.54,
+                            },
+                        }],
+                        "amp": "a=80ms d=260ms s=0.88 r=320ms",
+                    },
+                    "fx": [
+                        "shimmerbox kind=afterneath shimmer=0.46 decay=0.64 tone=0.62 mod_rate=0.48 spread=0.72 mix=0.48",
+                    ],
+                },
+                "score": t_phono.finish(),
+            },
+            {
+                "name": "cellar-flexatone-gliss",
+                "gain": "-8.2dB",
+                "pan": 0.30,
+                "auto": {"bnd": {"points": pts_list([(29, -4.0), (31.5, 5.0), (93, 4.0), (95.5, -5.0), (133, -3.5), (135.5, 5.5), (193, 3.5), (195.5, -4.5)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "curio",
+                            "curio": {
+                                "kind": "flexatone", "body": 0.72, "decay": "1.1s", "spread": 0.68,
+                                "motion": 0.74, "grit": 0.42,
+                                "bend": {"value": 0.0, "mod": [{"src": "auto.bnd", "amount": 1.0}]},
+                            },
+                        }],
+                        "amp": "a=18ms d=180ms s=0.82 r=220ms",
+                    },
+                    "fx": ["echobox kind=dm2 time=0.38 feedback=0.36 mod_depth=0.28 tone=0.66 spread=0.68 mix=0.40"],
+                },
+                "score": t_flex.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
                 "gain gain=+6.2dB",
-                "filter kind=hp cutoff=46Hz",
-                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
+                "filter kind=hp cutoff=40Hz",
+                "filter kind=peak cutoff=74Hz q=0.80 gain=4.6dB",
+                "filter kind=peak cutoff=340Hz q=1.20 gain=-8.4dB",
+                "filter kind=peak cutoff=470Hz q=1.40 gain=2.2dB",
                 "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
                 "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
                 "limiter ceiling=-1.0dB",
