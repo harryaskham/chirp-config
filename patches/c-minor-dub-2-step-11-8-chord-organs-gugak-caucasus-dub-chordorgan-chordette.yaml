@@ -1,0 +1,28 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "150ms",
+   "r": "110ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "chordorgan": {
+     "bellows": 0.74,
+     "blower": 0.4,
+     "coupler": 0.46,
+     "kind": "chordette",
+     "spread": 0.66,
+     "swell": 0.74,
+     "tremulant": 0.38
+    },
+    "type": "chordorgan"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from C-Minor Dub, 2-Step & 11/8 \u2014 Chord Organs, Gugak & Caucasus v12 (track dub-chordorgan-chordette): every extends and override resolved, so it stands by itself."
+}

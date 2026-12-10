@@ -1,0 +1,22 @@
+{
+ "about": "4-string mulberry-and-sturgeon-skin Caucasus bowed spike fiddle with weeping mugham glides BANKED by tools/patchbank.py (10 Dec 2026) from C-Minor Dub, 2-Step & 11/8 \u2014 Chord Organs, Gugak & Caucasus v12 (track twostep-caucasus-kamancha): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "caucasus": {
+     "gorge": 0.56,
+     "mugham": 0.64,
+     "sustain": 0.78
+    },
+    "type": "caucasus"
+   }
+  ]
+ }
+}
