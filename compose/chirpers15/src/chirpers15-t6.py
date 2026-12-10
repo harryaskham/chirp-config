@@ -474,7 +474,7 @@ tracks = [
             "synth": {"layers": [{"type": "litho", "litho": {"kind": "cristal", "mallet": 0.52, "cavity": 0.72, "decay": "2.4s", "spread": 0.58, "bow": 0.68, "shake": 0.14, "damp": 0.08}}], "amp": "30ms 0 1 420ms"},
             "fx": [{"type": "shimmerbox", "kind": "mercury7", "shimmer": 0.52, "decay": 0.62, "tone": 0.66, "mod_rate": 0.40, "spread": 0.54, "mix": 0.52}],
         },
-        "gain": "-11.0dB",
+        "gain": "-9.5dB",
         "score": rest(128) + CATH_SULING_36 + rest(128),
     },
     # 15c. Live z116 Polynesia Pate deep hollow log accents in 6/4 Cathedral C & Switch-Up D
@@ -493,6 +493,31 @@ tracks = [
         },
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
+    },
+    # 15h. Live z121 Broadcast Dubcast, Cajun Frottoir, Arctic Shoor & Iberia Rabel (strictly zero vocals)
+    {
+        "name": "hook_cajun_frottoir_z121",
+        "patch": "cajun-frottoir",
+        "gain": "-20.0dB",
+        "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
+    },
+    {
+        "name": "cathedral_arctic_shoor_z121",
+        "patch": "arctic-shoor",
+        "gain": "-15.5dB",
+        "score": rest(128) + "F4/6b@0.52 r/6b E4/6b@0.50 r/6b C4/6b@0.48 F4/6b@0.48 " + rest(128),
+    },
+    {
+        "name": "cathedral_iberia_rabel_z121",
+        "patch": "iberia-rabel",
+        "gain": "-15.5dB",
+        "score": rest(128) + "F3/12b@0.50 G3/12b@0.48 E3/12b@0.46 " + rest(128),
+    },
+    {
+        "name": "switch_broadcast_dubcast_z121",
+        "patch": "broadcast-dubcast",
+        "gain": "-10.0dB",
+        "score": rest(164) + ("C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b " * 6) + rest(80),
     },
     # 15g. Live z120 Maghreb Mandole, Radiolab Testbank, Alpen Buechel & Splitbox UKgarage (strictly zero vocals)
     {

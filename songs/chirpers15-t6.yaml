@@ -715,7 +715,7 @@
           }
         ]
       },
-      "gain": "-11.0dB",
+      "gain": "-9.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b B4/2b@0.54 A4/2.5b@0.50 r/1.5b G4/2b@0.52 E4/2.5b@0.48 r/1.5b C5/2b@0.54 B4/2.5b@0.50 r/1.5b A4/2b@0.50 G4/2.5b@0.46 r/1.5b F4/2b@0.48 E4/2.5b@0.44 r/2b E4/4b@0.40 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
@@ -759,6 +759,30 @@
       },
       "gain": "-8.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "hook_cajun_frottoir_z121",
+      "patch": "cajun-frottoir",
+      "gain": "-20.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_arctic_shoor_z121",
+      "patch": "arctic-shoor",
+      "gain": "-15.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F4/6b@0.52 r/6b E4/6b@0.50 r/6b C4/6b@0.48 F4/6b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_iberia_rabel_z121",
+      "patch": "iberia-rabel",
+      "gain": "-15.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.50 G3/12b@0.48 E3/12b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_broadcast_dubcast_z121",
+      "patch": "broadcast-dubcast",
+      "gain": "-10.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b C2/2b@0.76 r/2b Bb1/2b@0.74 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "hook_maghreb_mandole_z120",
