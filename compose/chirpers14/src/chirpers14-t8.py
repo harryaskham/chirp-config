@@ -109,11 +109,11 @@ C_PAD_56 = ("F#3,A3,C#4,E4,G#4/4b@0.72 D3,F#3,A3,C#4,E4/4b@0.70 " * 7)
 C_BASS_56 = ("F#1/2b@0.82 C#2/2b@0.78 D2/2b@0.80 C#2/2b@0.78 " * 7)
 
 tracks = [
-    # 1. Splitbox Cellar P-Bass + Maghreb Guembri camel-skin bass across A, B, C, B' & A'
+    # 1. Cajun Washtub + Iberia Zambomba bass foundation across A, B, C, B' & A'
     {
-        "name": "splitbox_cellar_bass",
-        "patch": "splitbox-cellar",
-        "gain": "-6.0dB",
+        "name": "cajun_washtub_bass",
+        "patch": "cajun-washtub",
+        "gain": "-5.5dB",
         "score": (
             rest(20)
             + (
@@ -126,12 +126,12 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "maghreb_guembri_bass", "patch": "maghreb-guembri", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    # 2. Maghreb Imzad + Siam Sawduang carrying A, C & A'
-    {"name": "maghreb_imzad_theme", "patch": "maghreb-imzad", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    {"name": "iberia_zambomba_bass", "patch": "iberia-zambomba", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    # 2. Arctic Igil + Cajun Fiddle carrying A, C & A'
+    {"name": "arctic_igil_theme", "patch": "arctic-igil", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
-        "name": "siam_khlui_duet",
-        "patch": "siam-khlui",
+        "name": "arctic_shoor_duet",
+        "patch": "arctic-shoor",
         "gain": "-9.5dB",
         "score": (
             A_MOTIF_60
@@ -140,11 +140,11 @@ tracks = [
             + rest(75) + A_MOTIF_45
         ),
     },
-    # 3. Splitbox Lathecut + Alpen Schwyzer chords in A (after 20b), C & A'
+    # 3. Broadcast Vinylradio + Cajun Lapsteel chords in A (after 20b), C & A'
     {
-        "name": "splitbox_lathecut_chords",
-        "patch": "splitbox-lathecut",
-        "gain": "-9.5dB",
+        "name": "broadcast_vinylradio_chords",
+        "patch": "broadcast-vinylradio",
+        "gain": "-9.0dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -153,9 +153,9 @@ tracks = [
         ),
     },
     {
-        "name": "alpen_schwyzer_bed",
-        "patch": "alpen-schwyzer",
-        "gain": "-10.5dB",
+        "name": "cajun_lapsteel_bed",
+        "patch": "cajun-lapsteel",
+        "gain": "-9.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -163,10 +163,10 @@ tracks = [
             + rest(242) + A_CHORD_45
         ),
     },
-    # 4. Maghreb Mandole + Siam Phin comping in A (after 20b), C & A'
+    # 4. Arctic Topshur comping in A (after 20b), C & A'
     {
-        "name": "maghreb_mandole_comp",
-        "patch": "maghreb-mandole",
+        "name": "arctic_topshur_comp",
+        "patch": "arctic-topshur",
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -175,31 +175,26 @@ tracks = [
             + rest(75) + C_ARP_56 + rest(111) + A_COMP_45
         ),
     },
-    # 5. Maghreb Qraqeb + Alpen Trychle + Radiolab Lampshade percussion across A (after 20b), 15/8 B & B', and A'
-    {"name": "maghreb_qraqeb_ab", "patch": "maghreb-qraqeb", "gain": "-8.0dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
-    {"name": "alpen_trychle_ab", "patch": "alpen-trychle", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
-    # 6. 15/8 B & exact B' powerhouse showcasing ALL remaining z120 patches
-    {"name": "maghreb_ghaita_b", "patch": "maghreb-ghaita", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "alpen_schalmei_b", "patch": "alpen-schalmei", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "alpen_buechel_b", "patch": "alpen-buechel", "gain": "-10.5dB", "score": rest(60) + ("C#2/7.5b@0.78 " * 10) + rest(92) + ("C#2/7.5b@0.78 " * 10) + rest(45)},
-    {"name": "alpen_raffele_b", "patch": "alpen-raffele", "gain": "-10.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "splitbox_ukgarage_b", "patch": "splitbox-ukgarage", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "splitbox_dubsplit_b", "patch": "splitbox-dubsplit", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "splitbox_optimod_b", "patch": "splitbox-optimod", "gain": "-10.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "radiolab_wobbulator_b", "patch": "radiolab-wobbulator", "gain": "-11.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "radiolab_lampshade_b", "patch": "radiolab-lampshade", "gain": "-10.5dB", "score": rest(60) + ("r/5.5b C#4/1b@0.78 r/1b " * 10) + rest(92) + ("r/5.5b C#4/1b@0.78 r/1b " * 10) + rest(45)},
-    {"name": "radiolab_wireharp_b", "patch": "radiolab-wireharp", "gain": "-10.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "siam_phin_b", "patch": "siam-phin", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "siam_chapei_b", "patch": "siam-chapei", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    # 7. C & hushed D whispers: Radiolab Testbank + Tapemelt + Siam Dannguyet + Sawduang
-    {"name": "radiolab_tapemelt_c", "patch": "radiolab-tapemelt", "gain": "-9.5dB", "score": rest(135) + C_DRONE_56 + rest(156)},
-    {"name": "siam_dannguyet_c", "patch": "siam-dannguyet", "gain": "-9.5dB", "score": rest(135) + C_ARP_56 + rest(156)},
-    {"name": "siam_sawduang_c", "patch": "siam-sawduang", "gain": "-9.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
+    # 5. Cajun Frottoir + Arctic Qilaut percussion across A (after 20b), 15/8 B & B', and A'
+    {"name": "cajun_frottoir_ab", "patch": "cajun-frottoir", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "arctic_qilaut_ab", "patch": "arctic-qilaut", "gain": "-8.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    # 6. 15/8 B & exact B' powerhouse showcasing ALL remaining z121 patches
+    {"name": "cajun_cajunfiddle_b", "patch": "cajun-cajunfiddle", "gain": "-9.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "cajun_titfer_b", "patch": "cajun-titfer", "gain": "-11.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
+    {"name": "iberia_dulzaina_b", "patch": "iberia-dulzaina", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "iberia_alboka_b", "patch": "iberia-alboka", "gain": "-10.5dB", "score": rest(60) + ("C#3/7.5b@0.76 " * 10) + rest(92) + ("C#3/7.5b@0.76 " * 10) + rest(45)},
+    {"name": "broadcast_piratefm_b", "patch": "broadcast-piratefm", "gain": "-9.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "broadcast_mediumwave_b", "patch": "broadcast-mediumwave", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "broadcast_walkie_b", "patch": "broadcast-walkie", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "broadcast_dubcast_b", "patch": "broadcast-dubcast", "gain": "-10.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    # 7. C & hushed D whispers: Arctic Chatkhan + Iberia Rabel + Iberia Txistu
+    {"name": "arctic_chatkhan_c", "patch": "arctic-chatkhan", "gain": "-9.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "iberia_rabel_c", "patch": "iberia-rabel", "gain": "-9.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     {
-        "name": "radiolab_testbank_cd",
-        "patch": "radiolab-testbank",
+        "name": "iberia_txistu_cd",
+        "patch": "iberia-txistu",
         "gain": "-10.5dB",
-        "score": rest(135) + C_MEL_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
+        "score": rest(135) + C_ARP_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
     # 8. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
     {"name": "valley_wholetone_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(191) + "E2,B2/18b@0.48 D2,A#2/18b@0.44 " + rest(120)},
@@ -209,10 +204,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Radiolab, Maghreb, Siam & Alpen Fugue — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+        "title": "A Lydian-Dominant Cajun, Arctic, Iberia & Broadcast Fugue — Broadcast, Cajun, Arctic & Iberia",
         "track": 8,
         "year": 2026,
-        "genre": "BBC Radiolab, Maghreb Gnawa, Siam, Alpen & Splitbox 15/8 Rondo",
+        "genre": "Cajun Bayou, Arctic Throat-Lute, Iberia & Broadcast 15/8 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 102, "meter": "5/4"},
@@ -228,11 +223,12 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+5.0dB"},
-                    {"kind": "highshelf", "cutoff": "5800Hz", "q": 0.707, "gain": "-5.5dB"},
+                    {"kind": "peak", "cutoff": "95Hz", "q": 1.0, "gain": "-5.5dB"},
+                    {"kind": "peak", "cutoff": "360Hz", "q": 0.65, "gain": "+5.5dB"},
+                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "-5.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+2.0dB"},
+            {"type": "gain", "gain": "+2.2dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
