@@ -441,7 +441,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v8 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v9 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -595,7 +595,8 @@ def build_song() -> dict:
                         "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
-                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.42",
+                        "splitbox kind=cellar low=0.62 mid=0.62 high=0.52 xover=0.46 spread=0.56 mix=0.66",
+                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.40",
                         "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
                     ],
@@ -603,14 +604,14 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "soho-crimevibes-chops",
-                "gain": "-4.6dB",
+                "name": "bramble-radiolab-lampshade-chops",
+                "gain": "-5.2dB",
                 "pan": -0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "crimevibes", "room": 0.54, "chop": 0.30, "spread": 0.64, "dust": 0.22, "warp": 0.40, "bite": 0.64},
+                            "type": "radiolab",
+                            "radiolab": {"kind": "lampshade", "studio": 0.56, "sustain": 0.76, "spread": 0.64, "varispeed": 0.48, "oxide": 0.62, "clang": 0.64},
                         }],
                         "amp": "a=4ms d=180ms s=0.82 r=160ms",
                     },
@@ -619,31 +620,32 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "brighton-hammerdulcimer-breakdown",
-                "gain": "-4.8dB",
+                "name": "bramble-siam-phin-breakdown",
+                "gain": "-5.2dB",
                 "pan": 0.24,
                 "patch": {
+                    "extends": "siam-phin",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "hammerdulcimer", "room": 0.56, "sustain": 0.76, "spread": 0.66, "artic": 0.66, "ornament": 0.42, "wood": 0.70},
+                            "type": "siam",
+                            "siam": {"kind": "phin", "pluck": 0.72, "bend": 0.52, "twang": 0.58, "body": 0.66, "sustain": 0.78, "spread": 0.66},
                         }],
-                        "amp": "a=3ms d=180ms s=0.80 r=150ms",
+                        "amp": "a=3ms d=180ms s=0.82 r=150ms",
                     },
                     "fx": ["echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"],
                 },
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-caucasus-balaban-slo",
-                "gain": "-9.2dB",
+                "name": "bramble-alpen-buechel-slo",
+                "gain": "-8.4dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "caucasus-balaban",
+                    "extends": "alpen-buechel",
                     "synth": {
                         "layers": [{
-                            "type": "caucasus",
-                            "caucasus": {"kind": "balaban", "gorge": 0.58, "sustain": 0.80, "spread": 0.66, "mugham": 0.62, "bite": 0.56, "wood": 0.78},
+                            "type": "alpen",
+                            "alpen": {"kind": "buechel", "bellows": 0.72, "tremolo": 0.44, "bite": 0.50, "wood": 0.74, "sustain": 0.84, "spread": 0.66},
                         }],
                         "amp": "a=16ms d=200ms s=0.86 r=180ms",
                     },
@@ -754,15 +756,14 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-gugak-geomungo-freeze",
-                "gain": "-3.4dB",
+                "name": "bramble-maghreb-mandole-freeze",
+                "gain": "-2.8dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "gugak-geomungo",
                     "synth": {
                         "layers": [{
-                            "type": "gugak",
-                            "gugak": {"kind": "geomungo", "hall": 0.58, "sustain": 0.82, "spread": 0.64, "nonghyeon": 0.54, "strike": 0.70, "wood": 0.74},
+                            "type": "maghreb",
+                            "maghreb": {"kind": "mandole", "courtyard": 0.56, "sustain": 0.80, "spread": 0.64, "trance": 0.56, "bite": 0.66, "skin": 0.72},
                         }],
                         "amp": "a=4ms d=190ms s=0.84 r=200ms",
                     },

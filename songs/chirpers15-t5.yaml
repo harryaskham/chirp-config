@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t5 v8 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
+  "about": "chirpers15-t5 v9 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
   "event_stable": true,
   "tempo": [
     {
@@ -284,7 +284,8 @@
           "amp": "a=14ms d=200ms s=0.86 r=180ms"
         },
         "fx": [
-          "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.42",
+          "splitbox kind=cellar low=0.62 mid=0.62 high=0.52 xover=0.46 spread=0.56 mix=0.66",
+          "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.40",
           "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.50",
           "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70"
         ]
@@ -292,22 +293,22 @@
       "score": "D3,F3,A3,C#4/3.4b@0.36 R/0.6b Bb2,D3,F3,A3/3.4b@0.36 R/0.6b G#2,B2,D3,F3/3.4b@0.36 R/0.6b A2,C#3,E3,G3/3.4b@0.36 R/0.6b D3,F3,A3,C#4/3.4b@0.36 R/0.6b Bb2,D3,F3,A3/3.4b@0.36 R/0.6b G#2,B2,D3,F3/3.4b@0.36 R/0.6b A2,C#3,E3,G3/3.4b@0.36 R/0.6b D3,F3,A3,C#4/6.4b@0.58 R/1.6b Bb2,D3,F3,A3/6.4b@0.58 R/1.6b G#2,B2,D3,F3/6.4b@0.58 R/1.6b A2,C#3,E3,G3/6.4b@0.58 R/1.6b D3,F3,A3,C#4/6.4b@0.58 R/1.6b Bb2,D3,F3,A3/6.4b@0.58 R/1.6b G#2,B2,D3,F3/6.4b@0.58 R/1.6b A2,C#3,E3,G3/6.4b@0.58 R/107.6b D3,F3,A3,C#4/6.4b@0.60 R/1.6b Bb2,D3,F3,A3/6.4b@0.60 R/1.6b G#2,B2,D3,F3/6.4b@0.60 R/1.6b A2,C#3,E3,G3/6.4b@0.60 R/1.6b D3,F3,A3,C#4/6.4b@0.60 R/1.6b Bb2,D3,F3,A3/6.4b@0.60 R/1.6b G#2,B2,D3,F3/6.4b@0.60 R/1.6b A2,C#3,E3,G3/6.4b@0.60 R/1.6b D3,F3,A3,C#4/3.4b@0.56 R/0.6b Bb2,D3,F3,A3/3.4b@0.45 R/0.6b G#2,B2,D3,F3/3.4b@0.34 R/0.6b A2,C#3,E3,G3/3.4b@0.23 R/16.6b"
     },
     {
-      "name": "soho-crimevibes-chops",
-      "gain": "-4.6dB",
+      "name": "bramble-radiolab-lampshade-chops",
+      "gain": "-5.2dB",
       "pan": -0.24,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "librarycut",
-              "librarycut": {
-                "kind": "crimevibes",
-                "room": 0.54,
-                "chop": 0.3,
+              "type": "radiolab",
+              "radiolab": {
+                "kind": "lampshade",
+                "studio": 0.56,
+                "sustain": 0.76,
                 "spread": 0.64,
-                "dust": 0.22,
-                "warp": 0.4,
-                "bite": 0.64
+                "varispeed": 0.48,
+                "oxide": 0.62,
+                "clang": 0.64
               }
             }
           ],
@@ -320,26 +321,27 @@
       "score": "R/36.5b Bb4/0.52b@0.68 R/0.54b D5/0.52b@0.68 R/0.66b G#4/0.52b@0.68 R/5.24b G#4/0.52b@0.68 R/0.54b A4/0.52b@0.68 R/0.66b Bb4/0.52b@0.68 R/5.24b Bb4/0.52b@0.68 R/0.54b D5/0.52b@0.68 R/0.66b G#4/0.52b@0.68 R/5.24b G#4/0.52b@0.68 R/0.54b A4/0.52b@0.68 R/0.66b Bb4/0.52b@0.68 R/5.24b Bb4/0.52b@0.68 R/0.54b D5/0.52b@0.68 R/0.66b G#4/0.52b@0.68 R/5.24b G#4/0.52b@0.68 R/0.54b A4/0.52b@0.68 R/0.66b Bb4/0.52b@0.68 R/5.24b Bb4/0.52b@0.68 R/0.54b D5/0.52b@0.68 R/0.66b G#4/0.52b@0.68 R/5.24b G#4/0.52b@0.68 R/0.54b A4/0.52b@0.68 R/0.66b Bb4/0.52b@0.68 R/0.74b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/0.94b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/0.94b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/0.94b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/0.94b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/0.94b Bb4/1.4b@0.38 R/0.93b E5/1.4b@0.38 R/0.93b F#5/1.4b@0.38 R/71.68b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/32.66b"
     },
     {
-      "name": "brighton-hammerdulcimer-breakdown",
-      "gain": "-4.8dB",
+      "name": "bramble-siam-phin-breakdown",
+      "gain": "-5.2dB",
       "pan": 0.24,
       "patch": {
+        "extends": "siam-phin",
         "synth": {
           "layers": [
             {
-              "type": "britishfolk",
-              "britishfolk": {
-                "kind": "hammerdulcimer",
-                "room": 0.56,
-                "sustain": 0.76,
-                "spread": 0.66,
-                "artic": 0.66,
-                "ornament": 0.42,
-                "wood": 0.7
+              "type": "siam",
+              "siam": {
+                "kind": "phin",
+                "pluck": 0.72,
+                "bend": 0.52,
+                "twang": 0.58,
+                "body": 0.66,
+                "sustain": 0.78,
+                "spread": 0.66
               }
             }
           ],
-          "amp": "a=3ms d=180ms s=0.80 r=150ms"
+          "amp": "a=3ms d=180ms s=0.82 r=150ms"
         },
         "fx": [
           "echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"
@@ -348,23 +350,23 @@
       "score": "R/96b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/0.556b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/0.556b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/0.556b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/0.556b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/0.556b Bb4/0.684b@0.44 R/0.276b D5/0.684b@0.34 R/0.276b F#5/0.684b@0.44 R/0.276b E5/0.684b@0.34 R/0.276b C5/0.684b@0.44 R/0.276b A4/0.684b@0.34 R/0.276b F#4/0.684b@0.44 R/6.056b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/105.9b"
     },
     {
-      "name": "bramble-caucasus-balaban-slo",
-      "gain": "-9.2dB",
+      "name": "bramble-alpen-buechel-slo",
+      "gain": "-8.4dB",
       "pan": -0.16,
       "patch": {
-        "extends": "caucasus-balaban",
+        "extends": "alpen-buechel",
         "synth": {
           "layers": [
             {
-              "type": "caucasus",
-              "caucasus": {
-                "kind": "balaban",
-                "gorge": 0.58,
-                "sustain": 0.8,
-                "spread": 0.66,
-                "mugham": 0.62,
-                "bite": 0.56,
-                "wood": 0.78
+              "type": "alpen",
+              "alpen": {
+                "kind": "buechel",
+                "bellows": 0.72,
+                "tremolo": 0.44,
+                "bite": 0.5,
+                "wood": 0.74,
+                "sustain": 0.84,
+                "spread": 0.66
               }
             }
           ],
@@ -546,23 +548,22 @@
       "score": "R/96b Bb4,F#5/11.5b@0.36 R/2.5b D5,A5/11.5b@0.36 R/2.5b C5,G#5/11.5b@0.36 R/130.5b D4,A4/7.5b@0.22 R/24.5b"
     },
     {
-      "name": "bramble-gugak-geomungo-freeze",
-      "gain": "-3.4dB",
+      "name": "bramble-maghreb-mandole-freeze",
+      "gain": "-2.8dB",
       "pan": 0.24,
       "patch": {
-        "extends": "gugak-geomungo",
         "synth": {
           "layers": [
             {
-              "type": "gugak",
-              "gugak": {
-                "kind": "geomungo",
-                "hall": 0.58,
-                "sustain": 0.82,
+              "type": "maghreb",
+              "maghreb": {
+                "kind": "mandole",
+                "courtyard": 0.56,
+                "sustain": 0.8,
                 "spread": 0.64,
-                "nonghyeon": 0.54,
-                "strike": 0.7,
-                "wood": 0.74
+                "trance": 0.56,
+                "bite": 0.66,
+                "skin": 0.72
               }
             }
           ],
