@@ -1,0 +1,13 @@
+# Thai vertical bamboo duct flute khlui piang aw (type: siam, live z120)
+synth:
+  layers:
+    - type: siam
+      siam:
+        kind: khlui
+        pluck: 0.66
+        bend: 0.48
+        twang: 0.54
+        body: 0.64
+        sustain: 0.82
+        spread: 0.68
+  amp: "a=10ms d=190ms s=0.86 r=160ms"

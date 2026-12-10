@@ -1,0 +1,13 @@
+# Tyrolean conical wooden folk Schalmei double-reed shawm (type: alpen, live z120)
+synth:
+  layers:
+    - type: alpen
+      alpen:
+        kind: schalmei
+        bellows: 0.72
+        tremolo: 0.46
+        bite: 0.66
+        wood: 0.64
+        sustain: 0.78
+        spread: 0.66
+  amp: "a=8ms d=180ms s=0.84 r=150ms"

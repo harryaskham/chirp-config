@@ -1,0 +1,13 @@
+# Cambodian long-necked jackfruit-body chapei dang veng lute (type: siam, live z120)
+synth:
+  layers:
+    - type: siam
+      siam:
+        kind: chapei
+        pluck: 0.7
+        bend: 0.46
+        twang: 0.54
+        body: 0.72
+        sustain: 0.78
+        spread: 0.66
+  amp: "a=3ms d=180ms s=0.82 r=150ms"

@@ -1,0 +1,13 @@
+# Isan Thailand 3-string electric-folk molam phin lute (type: siam, live z120)
+synth:
+  layers:
+    - type: siam
+      siam:
+        kind: phin
+        pluck: 0.74
+        bend: 0.44
+        twang: 0.66
+        body: 0.64
+        sustain: 0.76
+        spread: 0.66
+  amp: "a=2ms d=170ms s=0.80 r=130ms"

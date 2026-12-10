@@ -1,0 +1,13 @@
+# South Tyrolean quill-plucked Alpine Raffele box zither (type: alpen, live z120)
+synth:
+  layers:
+    - type: alpen
+      alpen:
+        kind: raffele
+        bellows: 0.7
+        tremolo: 0.4
+        bite: 0.62
+        wood: 0.68
+        sustain: 0.78
+        spread: 0.66
+  amp: "a=2ms d=175ms s=0.80 r=140ms"

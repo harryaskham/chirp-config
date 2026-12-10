@@ -1446,3 +1446,6 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/caucasus-chonguri.yaml` | `type: caucasus` | `chonguri` | Western Georgian four-string fretless silk-stringed plucked lute with fifth-drone sparkle | `chirpers14-t8` v7 |
 | `patches/caucasus-balaban.yaml` | `type: caucasus` | `balaban` | Armenian/Azerbaijani apricot-wood cylindrical double-reed duduk/balaban | `chirpers14-t8` v7 |
 | `patches/caucasus-dhol.yaml` | `type: caucasus` | `dhol` | Caucasian double-headed walnut barrel drum balancing deep bass head and crisp *kopal* slap | `chirpers14-t8` v7 |
+
+- **`siam-{phin,sawduang,chapei,dannguyet,khlui}`** (z120 pin `9c0a9d7b`, chirper-zero, 5 libguard-clean patches): Mainland Southeast Asian acoustic & molam ensemble (`type: siam` — Isan phin lute, Thai python-skin saw duang fiddle, Cambodian chapei dang veng lute, Vietnamese scalloped-fret dan nguyet moon lute, Thai bamboo khlui flute).
+- **`alpen-{schwyzer,trychle,buechel,schalmei,raffele}`** (z120 pin `9c0a9d7b`, chirper-zero, 5 libguard-clean patches): Swiss & Tyrolean Alpine acoustic ensemble (`type: alpen` — 3-chorus Schwyzerorgeli accordion, ceremonial hammered-iron Trychle bell, folded spruce Buechel horn, Tyrolean wooden Schalmei shawm, South Tyrolean Raffele zither).

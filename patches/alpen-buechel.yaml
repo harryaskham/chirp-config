@@ -1,0 +1,13 @@
+# Central Swiss folded spruce mountain Buechel natural horn (type: alpen, live z120)
+synth:
+  layers:
+    - type: alpen
+      alpen:
+        kind: buechel
+        bellows: 0.7
+        tremolo: 0.42
+        bite: 0.56
+        wood: 0.7
+        sustain: 0.82
+        spread: 0.68
+  amp: "a=16ms d=200ms s=0.86 r=180ms"

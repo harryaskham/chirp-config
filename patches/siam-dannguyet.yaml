@@ -1,0 +1,13 @@
+# Vietnamese scalloped-fret circular moon lute dan nguyet (type: siam, live z120)
+synth:
+  layers:
+    - type: siam
+      siam:
+        kind: dannguyet
+        pluck: 0.72
+        bend: 0.58
+        twang: 0.62
+        body: 0.66
+        sustain: 0.78
+        spread: 0.66
+  amp: "a=2ms d=175ms s=0.82 r=140ms"

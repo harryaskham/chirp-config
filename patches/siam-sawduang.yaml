@@ -1,0 +1,13 @@
+# Thai python-skin hardwood bowed saw duang fiddle (type: siam, live z120)
+synth:
+  layers:
+    - type: siam
+      siam:
+        kind: sawduang
+        pluck: 0.68
+        bend: 0.56
+        twang: 0.58
+        body: 0.68
+        sustain: 0.8
+        spread: 0.68
+  amp: "a=12ms d=190ms s=0.86 r=160ms"
