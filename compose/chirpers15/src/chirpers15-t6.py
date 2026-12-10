@@ -271,7 +271,7 @@ tracks = [
             "synth": {"layers": ["sine"], "amp": "10ms 0 1 200ms"},
             "fx": [{"type": "archive", "kind": "acetate", "wear": 0.14, "flutter": 0.06, "noise": 0.02, "drive": 0.34, "spread": 0.0, "mix": 0.65}],
         },
-        "gain": "-13.5dB",
+        "gain": "-11.5dB",
         "score": rest(24) + DEEP_A_60 + DEEP_B_44 + DEEP_C_36 + DEEP_D_52 + DEEP_B_44 + DEEP_OUT_32,
     },
     # 2. Tube P-Bass through Dibox REDDI + Heatbox OTO BOUM + live z118 Dubpre UKstepper
@@ -474,7 +474,7 @@ tracks = [
             "synth": {"layers": [{"type": "litho", "litho": {"kind": "cristal", "mallet": 0.52, "cavity": 0.72, "decay": "2.4s", "spread": 0.58, "bow": 0.68, "shake": 0.14, "damp": 0.08}}], "amp": "30ms 0 1 420ms"},
             "fx": [{"type": "shimmerbox", "kind": "mercury7", "shimmer": 0.52, "decay": 0.62, "tone": 0.66, "mod_rate": 0.40, "spread": 0.54, "mix": 0.52}],
         },
-        "gain": "-16.5dB",
+        "gain": "-12.5dB",
         "score": rest(128) + CATH_SULING_36 + rest(128),
     },
     # 15c. Live z116 Polynesia Pate deep hollow log accents in 6/4 Cathedral C & Switch-Up D
@@ -493,6 +493,25 @@ tracks = [
         },
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
+    },
+    # 15f. Live z119 Caucasus Kamancha, Chordorgan Estey & Gugak Daegeum (strictly zero vocals)
+    {
+        "name": "hook_caucasus_kamancha_z119",
+        "patch": "caucasus-kamancha",
+        "gain": "-12.0dB",
+        "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
+    },
+    {
+        "name": "cathedral_chordorgan_estey_z119",
+        "patch": "chordorgan-estey",
+        "gain": "-15.0dB",
+        "score": rest(128) + "F3,A3,C4/12b@0.52 G3,B3,D4/12b@0.50 E3,G3,B3/12b@0.48 " + rest(128),
+    },
+    {
+        "name": "cathedral_gugak_daegeum_z119",
+        "patch": "gugak-daegeum",
+        "gain": "-15.5dB",
+        "score": rest(128) + "C5/6b@0.54 r/6b B4/6b@0.52 r/6b A4/6b@0.50 G4/6b@0.48 " + rest(128),
     },
     # 15e. Live z118 Librarycut Crimevibes + Britishfolk Hammerdulcimer in 6/4 Cathedral C
     {
