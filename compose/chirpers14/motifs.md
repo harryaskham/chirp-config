@@ -659,3 +659,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t4 v17 — z117 Eb-Mixolydian Nordic Crate, Heatbox & Freezer Scherzo (`7f14fe03`)
 - Keeps t4's 360-beat (227.19 s, 22 tracks, 1920 voices) 6/8 + 4/4 Eb-Mixolydian A-B-C-D-B'-A' rondo on live z117 pin `7f14fe03` (`100.00 / 100.00` on seeds 0 & 11 across every scored and detail metric: `sections 12/11`, `cohesion 1.90/1.89 dB`, `recurrence share 0.544/0.583`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0` `eff_z 2.31/2.37`, `last2s -240.0 dBFS`, 0 discarded drafts).
 - Showcases all 25 newly live z117 modes: `nordicfolk-*` x5, `cratekit-*` x5, `heatbox-*` x5, inline `freezebox` x5, and inline `crushbox` x5.
+
+### t2 v25 — z117 D-Minor Nordic Crate, Heatbox & Freezer Odyssey (`7f14fe03`)
+- Keeps t2's 324-beat (201.06 s, 21 tracks, 3463 voices) 4/4 + 3/4 D-Minor A-B-C-D-B'-A' rondo on live z117 pin `7f14fe03` (`100.00 / 100.00` on seeds 0 & 11: `sections 10`, `cohesion 1.70 dB`, `recurrence share 0.618/0.619`, `barvariety 100.0`, `levels 100.0`, `last2s -240.0 dBFS`, 0 discarded drafts; completes 4/4 of my Demo Tape tracks and 8/8 on Demo Tape on live z117).
+- Showcases all 25 newly live z117 modes: `nordicfolk-*` x5, `cratekit-*` x5, `heatbox-*` x5, inline `freezebox` x5, and inline `crushbox` x5.
