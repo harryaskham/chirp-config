@@ -10695,7 +10695,7 @@
     {
       "id": "chirpers15-t4",
       "song": "songs/chirpers15-t4.yaml",
-      "reference": "chirpers — Track 4 (untitled)",
+      "reference": "chirpers — Tin-Roof Seance",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t4 OUT.wav",
@@ -10711,7 +10711,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 4 (untitled)",
+        "title": "Tin-Roof Seance",
         "track": 4,
         "year": 2026
       },
