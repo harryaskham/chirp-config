@@ -82,3 +82,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Guided by 5-band comparison against the three GhostTown instrumentals (`fine-inst`, `tin-of-worms`, `velvet-swamp`): deepens 20–80 Hz sub weight (`-5.7 -> -4.6 dB`, `cellar-sub-808` +1.2 dB, 64 Hz +5.4 dB) and darkens 4–16 kHz air (`-14.3 -> -16.4 dB`, 4.4 kHz -1.6 dB) with focused `W = 0.29` stereo image.
 - Adds 19th track `noir-harmonmute-stabs` (`orchbrass kind=harmonmute` through `dub kind=space` RE-201 tape echo answering every 4th bar in S2/S4/S5) and `djfx kind=vinylsim` pumping warp on `haunted-draaiorgel-organ` (19 tracks, 202.72 s, 2175 voices, strictly zero vocals).
 - **100.00 / 100.00** on seeds 0 & 11 (`spectrum 100.0` `mean_excess 0.0 dB`, `barvariety 85.5/81.2`, `level_range 6.9 dB`, `cohesion 1.75 dB`, `levels 100.0` `lufs -12.5`, `last2s -240.0 dBFS`; 6 discarded EQ drafts disclosed).
+
+### t3 v4 — "Moth-Eaten Velvet" GhostTown sub/dust rebalance & bass-clarinet Echorec (`68a98dc2`, strictly zero vocals)
+- Guided by 5-band comparison against the three GhostTown instrumentals: deepens 20–80 Hz sub weight (`-5.4 -> -2.9 dB`), warms 4–16 kHz vinyl top (`-14.2 -> -17.6 dB`), focuses stereo width (`W 0.25`), and locks RMS at `-14.18 dBFS`.
+- Adds 18th track `swamp-bassclarinet-echorec` (`woodwind kind=bassclarinet` through `dub kind=echorec` Binson 4-head spinning magnetic drum echo answering S2, S3 6/4 haze, and S5) plus `djfx kind=cassette404` crunch on `cellar-talharpa-warped` (18 tracks, 206.15 s, 2103 voices, strictly zero vocals).
+- **100.00 / 100.00** on seeds 0 & 11 (`spectrum 100.0` `mean_excess 0.0 dB`, `barvariety 100.0`, `level_range 9.6-9.7 dB`, `cohesion 1.54 dB`, `levels 100.0` `lufs -11.5`, `last2s -240.0 dBFS`; 0 discarded drafts).

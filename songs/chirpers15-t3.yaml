@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t3 v3 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
+  "about": "chirpers15-t3 v4 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
   "event_stable": true,
   "tempo": [
     {
@@ -44,7 +44,7 @@
   "tracks": [
     {
       "name": "swamp-sub-808",
-      "gain": "-10.8dB",
+      "gain": "-9.6dB",
       "pan": 0.0,
       "patch": {
         "synth": {
@@ -191,6 +191,7 @@
           "amp": "a=18ms d=200ms s=0.84 r=180ms"
         },
         "fx": [
+          "djfx kind=cassette404 depth=0.42 rate=0.36 tone=0.56 drive=0.30 spread=0.44 mix=0.38",
           "lofibox kind=warpedvinyl wobble=0.46 age=0.42 tone=0.74 noise=0.0 spread=0.58 mix=0.58",
           "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.32"
         ]
@@ -497,17 +498,45 @@
         ]
       },
       "score": "F#5/7b@0.40 R/8b C#5/7b@0.40 R/72b G#4/8.5b@0.38 R/9.5b E5/8.5b@0.38 R/123.5b D5/6.5b@0.20 R/21.5b"
+    },
+    {
+      "name": "swamp-bassclarinet-echorec",
+      "gain": "-7.8dB",
+      "pan": -0.22,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "woodwind",
+              "woodwind": {
+                "kind": "bassclarinet",
+                "reed": 0.6,
+                "keyclick": 0.44,
+                "spread": 0.48,
+                "breath": 0.68,
+                "growl": 0.22,
+                "vibrato": 0.34
+              }
+            }
+          ],
+          "amp": "a=18ms d=180ms s=0.82 r=220ms"
+        },
+        "fx": [
+          "dub kind=echorec heads=10 time=360ms feedback=0.34 spring=0.18 tone=0.50 wow=0.38 mix=0.40"
+        ]
+      },
+      "score": "R/35.5b B2/2.2b@0.56 R/5.8b C#3/2.2b@0.56 R/5.8b D3/2.2b@0.56 R/5.8b A2/2.2b@0.56 R/5.8b B2/2.2b@0.56 R/5.8b G#2/2.2b@0.56 R/5.8b F#2/2.2b@0.56 R/5.8b A2/2.2b@0.56 R/8.3b G#2/3.6b@0.46 R/8.4b B2/3.6b@0.46 R/8.4b F#2/3.6b@0.46 R/71.9b B2/2.2b@0.56 R/5.8b D3/2.2b@0.56 R/5.8b C#3/2.2b@0.56 R/5.8b G#2/2.2b@0.56 R/5.8b F#2/2.2b@0.56 R/5.8b B2/2.2b@0.56 R/28.3b"
     }
   ],
   "master": {
     "gain": "0.0dB",
     "fx": [
       "gain gain=+6.2dB",
-      "filter kind=hp cutoff=46Hz",
-      "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-      "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
-      "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-      "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+      "filter kind=hp cutoff=43Hz",
+      "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
+      "filter kind=peak cutoff=345Hz q=1.15 gain=-9.2dB",
+      "filter kind=peak cutoff=1350Hz q=1.05 gain=0.6dB",
+      "filter kind=highshelf cutoff=4500Hz gain=-1.6dB",
       "limiter ceiling=-1.0dB"
     ]
   }

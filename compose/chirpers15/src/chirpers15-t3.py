@@ -262,6 +262,7 @@ def build_song() -> dict:
     t_ondio = Lane()     # 1941 French Ondioline vacuum-tube counter-melody (S2, S5 odd bars)
     t_gharp = Lane()     # Live z116 glassharp-glassharp eerie wineglass halo (S3 6/4 haze, S6 coda)
     t_putor = Lane()     # Live z116 polynesia-putorino ghostly wooden flute (S1 5/4, S3 6/4, S6 coda)
+    t_bclar = Lane()     # Cavernous grenadilla bass clarinet through Binson Echorec (S2, S3, S5)
 
     # S1 (5/4 Prelude, 6 bars)
     s1_ch = ["B3,D4,F#4,A4", "A3,C#4,E4,G#4", "G3,B3,D4,F#4", "F#3,A3,C#4,E4", "B3,D4,F#4,A4", "E3,G#3,B3,D4"]
@@ -415,6 +416,17 @@ def build_song() -> dict:
     t_putor.seek(S6)
     t_putor.add("D5", 6.5, 0.20)
 
+    # Cavernous wooden bass-clarinet cellar responses (S2, S3 6/4 haze, S5) through Binson Echorec
+    for bar, p in [(1, "B2"), (3, "C#3"), (5, "D3"), (7, "A2"), (9, "B2"), (11, "G#2"), (13, "F#2"), (15, "A2")]:
+        t_bclar.seek(S2 + bar * 4 + 1.5)
+        t_bclar.add(p, 2.2, 0.56)
+    for bar, p in [(1, "G#2"), (3, "B2"), (5, "F#2")]:
+        t_bclar.seek(S3 + bar * 6 + 2.0)
+        t_bclar.add(p, 3.6, 0.46)
+    for bar, p in [(1, "B2"), (3, "D3"), (5, "C#3"), (7, "G#2"), (9, "F#2"), (11, "B2")]:
+        t_bclar.seek(S5 + bar * 4 + 1.5)
+        t_bclar.add(p, 2.2, 0.56)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -425,7 +437,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v3 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v4 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -444,7 +456,7 @@ def build_song() -> dict:
             # --- 1. SWAMP SUB & B-15 FLIPTOP TUBE BASS ---
             {
                 "name": "swamp-sub-808",
-                "gain": "-10.8dB",
+                "gain": "-9.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -540,6 +552,7 @@ def build_song() -> dict:
                         "amp": "a=18ms d=200ms s=0.84 r=180ms",
                     },
                     "fx": [
+                        "djfx kind=cassette404 depth=0.42 rate=0.36 tone=0.56 drive=0.30 spread=0.44 mix=0.38",
                         "lofibox kind=warpedvinyl wobble=0.46 age=0.42 tone=0.74 noise=0.0 spread=0.58 mix=0.58",
                         "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.32",
                     ],
@@ -719,16 +732,37 @@ def build_song() -> dict:
                 },
                 "score": t_putor.finish(),
             },
+            {
+                "name": "swamp-bassclarinet-echorec",
+                "gain": "-7.8dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "woodwind",
+                            "woodwind": {
+                                "kind": "bassclarinet", "reed": 0.60, "keyclick": 0.44,
+                                "spread": 0.48, "breath": 0.68, "growl": 0.22, "vibrato": 0.34,
+                            },
+                        }],
+                        "amp": "a=18ms d=180ms s=0.82 r=220ms",
+                    },
+                    "fx": [
+                        "dub kind=echorec heads=10 time=360ms feedback=0.34 spring=0.18 tone=0.50 wow=0.38 mix=0.40",
+                    ],
+                },
+                "score": t_bclar.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
                 "gain gain=+6.2dB",
-                "filter kind=hp cutoff=46Hz",
-                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
-                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-                "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+                "filter kind=hp cutoff=43Hz",
+                "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
+                "filter kind=peak cutoff=345Hz q=1.15 gain=-9.2dB",
+                "filter kind=peak cutoff=1350Hz q=1.05 gain=0.6dB",
+                "filter kind=highshelf cutoff=4500Hz gain=-1.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
