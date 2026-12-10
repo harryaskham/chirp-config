@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t3 v1 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, and Compex/SP-303/REDDI punch.",
+  "about": "chirpers15-t3 v2 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: rich v2 upgrade of instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline tube counter-lines, and Compex/SP-303/REDDI punch.",
   "event_stable": true,
   "tempo": [
     {
@@ -346,6 +346,131 @@
         ]
       },
       "score": "R/136b E3,G#3,B3,D4/0.58b@0.76 R/0.76b E3,G#3,B3,D4/0.44b@0.68 R/0.8b E3,G#3,B3,D4/0.58b@0.74 R/0.84b F#3,A#3,C#4,E4/0.58b@0.76 R/0.76b F#3,A#3,C#4,E4/0.44b@0.68 R/0.8b F#3,A#3,C#4,E4/0.58b@0.74 R/0.84b C3,E3,G3,B3/0.58b@0.76 R/0.76b C3,E3,G3,B3/0.44b@0.68 R/0.8b C3,E3,G3,B3/0.58b@0.74 R/0.84b B2,D3,F#3,A3/0.58b@0.76 R/0.76b B2,D3,F#3,A3/0.44b@0.68 R/0.8b B2,D3,F#3,A3/0.58b@0.74 R/0.84b E3,G#3,B3,D4/0.58b@0.76 R/0.76b E3,G#3,B3,D4/0.44b@0.68 R/0.8b E3,G#3,B3,D4/0.58b@0.74 R/0.84b F#3,A#3,C#4,E4/0.58b@0.76 R/0.76b F#3,A#3,C#4,E4/0.44b@0.68 R/0.8b F#3,A#3,C#4,E4/0.58b@0.74 R/0.84b C3,E3,G3,B3/0.58b@0.76 R/0.76b C3,E3,G3,B3/0.44b@0.68 R/0.8b C3,E3,G3,B3/0.58b@0.74 R/0.84b B2,D3,F#3,A3/0.58b@0.76 R/0.76b B2,D3,F#3,A3/0.44b@0.68 R/0.8b B2,D3,F#3,A3/0.58b@0.74 R/0.84b E3,G#3,B3,D4/0.58b@0.76 R/0.76b E3,G#3,B3,D4/0.44b@0.68 R/0.8b E3,G#3,B3,D4/0.58b@0.74 R/0.84b F#3,A#3,C#4,E4/0.58b@0.76 R/0.76b F#3,A#3,C#4,E4/0.44b@0.68 R/0.8b F#3,A#3,C#4,E4/0.58b@0.74 R/0.84b C3,E3,G3,B3/0.58b@0.76 R/0.76b C3,E3,G3,B3/0.44b@0.68 R/0.8b C3,E3,G3,B3/0.58b@0.74 R/0.84b B2,D3,F#3,A3/0.58b@0.76 R/0.76b B2,D3,F#3,A3/0.44b@0.68 R/0.8b B2,D3,F#3,A3/0.58b@0.74 R/0.84b E3,G#3,B3,D4/0.58b@0.76 R/0.76b E3,G#3,B3,D4/0.44b@0.68 R/0.8b E3,G#3,B3,D4/0.58b@0.74 R/0.84b F#3,A#3,C#4,E4/0.58b@0.76 R/0.76b F#3,A#3,C#4,E4/0.44b@0.68 R/0.8b F#3,A#3,C#4,E4/0.58b@0.74 R/9.34b B4/1.25b@0.64 R/6.75b E5/1.25b@0.64 R/6.75b D5/1.25b@0.64 R/6.75b F#4/1.25b@0.64 R/6.75b B4/1.25b@0.64 R/6.75b E5/1.25b@0.64 R/30.25b"
+    },
+    {
+      "name": "swamp-dobro-slide",
+      "gain": "-7.4dB",
+      "pan": -0.28,
+      "auto": {
+        "sld": {
+          "points": [
+            [
+              "0b",
+              -1.5
+            ],
+            [
+              "12b",
+              1.5
+            ],
+            [
+              "94b",
+              -1.8
+            ],
+            [
+              "118b",
+              2.0
+            ],
+            [
+              "244b",
+              -1.2
+            ],
+            [
+              "256b",
+              0.5
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "zither",
+              "zither": {
+                "kind": "dobro",
+                "pick": 0.42,
+                "body": 0.84,
+                "bright": 0.56,
+                "decay": 1.6,
+                "bend": {
+                  "value": 0.0,
+                  "mod": [
+                    {
+                      "src": "auto.sld",
+                      "amount": 1.0
+                    }
+                  ]
+                },
+                "swell": 0.88,
+                "trem": 0.0
+              }
+            }
+          ],
+          "amp": "a=45ms d=260ms s=0.86 r=300ms"
+        },
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.40 age=0.42 tone=0.70 noise=0.0 spread=0.60 mix=0.50",
+          "shimmerbox kind=afterneath shimmer=0.46 decay=0.66 tone=0.68 mod_rate=0.48 spread=0.72 mix=0.48"
+        ]
+      },
+      "score": "R/1.5b F#4/6.2b@0.50 R/3.8b D4/6.2b@0.50 R/3.8b A4/6.2b@0.50 R/67.1b D#4/4.8b@0.52 R/7.2b G#4/4.8b@0.52 R/7.2b B4/4.8b@0.52 R/7.2b F#4/4.8b@0.52 R/110.4b F#4/9b@0.44 R/17b"
+    },
+    {
+      "name": "french-ondioline-lead",
+      "gain": "-7.8dB",
+      "pan": 0.28,
+      "auto": {
+        "vib": {
+          "points": [
+            [
+              "30b",
+              0.38
+            ],
+            [
+              "90b",
+              0.82
+            ],
+            [
+              "196b",
+              0.48
+            ],
+            [
+              "236b",
+              0.86
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "pioneer",
+              "pioneer": {
+                "kind": "ondioline",
+                "age": 0.46,
+                "spread": 0.68,
+                "resonator": 0.64,
+                "vibrato": {
+                  "value": 0.34,
+                  "mod": [
+                    {
+                      "src": "auto.vib",
+                      "amount": 0.48
+                    }
+                  ]
+                },
+                "tube": 0.58
+              }
+            }
+          ],
+          "amp": "a=24ms d=200ms s=0.84 r=200ms"
+        },
+        "fx": [
+          "echobox kind=memoryman time=0.42 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.34"
+        ]
+      },
+      "score": "R/38.75b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/114.05b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/0.55b C#5/1.1b@0.58 R/10.4b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/0.55b C#5/1.1b@0.58 R/10.4b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/31.3b"
     }
   ],
   "master": {

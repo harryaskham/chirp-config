@@ -258,6 +258,8 @@ def build_song() -> dict:
     t_clav = Lane()      # Upright Gothic clavicytherium tower chime (S3, S4)
     t_port = Lane()      # 12-string Portuguese Fado melody — quotes t1 Cobweb cell in S4!
     t_laud = Lane()      # Spanish/Cuban 12-string wooden laud chops (S4, S5)
+    t_dobro = Lane()     # Weeping spun-aluminum Dobro slide sighs (S1, S3 6/4 haze, S6 coda)
+    t_ondio = Lane()     # 1941 French Ondioline vacuum-tube counter-melody (S2, S5 odd bars)
 
     # S1 (5/4 Prelude, 6 bars)
     s1_ch = ["B3,D4,F#4,A4", "A3,C#4,E4,G#4", "G3,B3,D4,F#4", "F#3,A3,C#4,E4", "B3,D4,F#4,A4", "E3,G#3,B3,D4"]
@@ -365,6 +367,34 @@ def build_song() -> dict:
     t_talharpa.seek(S6 + 5)
     t_talharpa.add("B3", 8.0, 0.44)
 
+    # New v2 swamp-noir crate-digging textures (zero vocals):
+    # 1. Weeping Dobro steel-bar slide sighs (S1 5/4 prelude, S3 6/4 haze, S6 5/4 coda)
+    for bar, p in [(0, "F#4"), (2, "D4"), (4, "A4")]:
+        t_dobro.seek(S1 + bar * 5 + 1.5)
+        t_dobro.add(p, 6.2, 0.50)
+    for bar, p in [(0, "D#4"), (2, "G#4"), (4, "B4"), (6, "F#4")]:
+        t_dobro.seek(S3 + bar * 6 + 0.8)
+        t_dobro.add(p, 4.8, 0.52)
+    t_dobro.seek(S6 + 2.0)
+    t_dobro.add("F#4", 9.0, 0.44)
+
+    # 2. 1941 French Ondioline vacuum-tube counter-melody answering odd 2-bar phrases in S2 & S5
+    ond_cell = [(0.75, "F#5", 1.1, 0.58), (2.25, "G#5", 0.9, 0.56), (3.5, "D5", 1.2, 0.54), (5.25, "C#5", 1.1, 0.56)]
+    for rep in range(1, 8, 2):
+        b0 = S2 + rep * 8
+        for off, p, d, v in ond_cell:
+            if rep == 7 and off >= 5.0:
+                continue
+            t_ondio.seek(b0 + off)
+            t_ondio.add(p, d, v)
+    for rep in range(1, 6, 2):
+        b0 = S5 + rep * 8
+        for off, p, d, v in ond_cell:
+            if rep == 5 and off >= 5.0:
+                continue
+            t_ondio.seek(b0 + off)
+            t_ondio.add(p, d, v * 1.04)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -375,11 +405,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v1 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: instrumental "
+            "chirpers15-t3 v2 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: rich v2 upgrade of instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
-            "medstring portuguesa quoting t1's Cobweb motif in S4, and Compex/SP-303/REDDI punch."
+            "medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline tube counter-lines, and Compex/SP-303/REDDI punch."
         ),
         "event_stable": True,
         "tempo": [
@@ -595,6 +625,54 @@ def build_song() -> dict:
                     "fx": ["dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"],
                 },
                 "score": t_laud.finish(),
+            },
+            {
+                "name": "swamp-dobro-slide",
+                "gain": "-7.4dB",
+                "pan": -0.28,
+                "auto": {"sld": {"points": pts_list([(0, -1.5), (12, 1.5), (94, -1.8), (118, 2.0), (244, -1.2), (256, 0.5)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "zither",
+                            "zither": {
+                                "kind": "dobro", "pick": 0.42, "body": 0.84, "bright": 0.56, "decay": 1.6,
+                                "bend": {"value": 0.0, "mod": [{"src": "auto.sld", "amount": 1.0}]},
+                                "swell": 0.88, "trem": 0.0,
+                            },
+                        }],
+                        "amp": "a=45ms d=260ms s=0.86 r=300ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.40 age=0.42 tone=0.70 noise=0.0 spread=0.60 mix=0.50",
+                        "shimmerbox kind=afterneath shimmer=0.46 decay=0.66 tone=0.68 mod_rate=0.48 spread=0.72 mix=0.48",
+                    ],
+                },
+                "score": t_dobro.finish(),
+            },
+            {
+                "name": "french-ondioline-lead",
+                "gain": "-7.8dB",
+                "pan": 0.28,
+                "auto": {"vib": {"points": pts_list([(30, 0.38), (90, 0.82), (196, 0.48), (236, 0.86)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "pioneer",
+                            "pioneer": {
+                                "kind": "ondioline", "age": 0.46, "spread": 0.68,
+                                "resonator": 0.64,
+                                "vibrato": {"value": 0.34, "mod": [{"src": "auto.vib", "amount": 0.48}]},
+                                "tube": 0.58,
+                            },
+                        }],
+                        "amp": "a=24ms d=200ms s=0.84 r=200ms",
+                    },
+                    "fx": [
+                        "echobox kind=memoryman time=0.42 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.34",
+                    ],
+                },
+                "score": t_ondio.finish(),
             },
         ],
         "master": {
