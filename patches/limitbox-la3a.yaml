@@ -1,0 +1,32 @@
+{
+  "about": "1969 UREI LA-3A solid-state T4B optical leveler pushing Telecaster presence",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "tele",
+          "pickup": 0.64,
+          "mute": 0.08,
+          "tone": 0.76,
+          "pick": 0.64,
+          "sustain": 0.7,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "limitbox",
+      "kind": "la3a",
+      "drive": 0.7,
+      "release": 0.44,
+      "tone": 0.78,
+      "iron": 0.74,
+      "spread": 0.74,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "about": "1957 Altec 436B broadcast tube compressor-limiter blooming Rhodes chords",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "8ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "limitbox",
+      "kind": "altec436",
+      "drive": 0.66,
+      "release": 0.68,
+      "tone": 0.36,
+      "iron": 0.76,
+      "spread": 0.76,
+      "mix": 0.92
+    }
+  ]
+}

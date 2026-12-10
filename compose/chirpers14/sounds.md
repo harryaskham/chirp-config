@@ -1313,6 +1313,26 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/frameperc-kanjira.yaml` | `type: frameperc` | `kanjira` | South Indian jackfruit-frame hand drum with elastic gumki palm pitch dip | `chirpers14-t8` v3 |
 | `patches/frameperc-pakhawaj.yaml` | `type: frameperc` | `pakhawaj` | North Indian Dhrupad ancient wet-dough barrel drum with booming bass ring | `chirpers14-t8` v3 |
 
+## Studio Limiters, Active DIs & Mediterranean Strings (`limitbox`, `dibox`, `medstring`, pin `efd14ad5`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/limitbox-rs124.yaml` | `type: ebass` + `limitbox` | `pbass` + `rs124` | 1960 EMI RS124 Abbey Road modified vari-mu tube limiter warming P-Bass | `chirpers14-t6` v7 |
+| `patches/limitbox-altec436.yaml` | `type: epiano` + `limitbox` | `rhodes` + `altec436` | 1957 Altec 436B broadcast tube compressor-limiter blooming Rhodes chords | `chirpers14-t6` v7 |
+| `patches/limitbox-stalevel.yaml` | `type: analog` + `limitbox` | `juno` + `stalevel` | 1956 Gates Sta-Level broadcast 6386 vari-mu tube glow on Juno pad | `chirpers14-t6` v7 |
+| `patches/limitbox-compex.yaml` | `type: drumbox` + `limitbox` | `tr909` + `compex` | 1968 ADR Compex F760X-RS British FET smash limiter driving TR-909 punch | `chirpers14-t6` v7 |
+| `patches/limitbox-la3a.yaml` | `type: eguitar` + `limitbox` | `tele` + `la3a` | 1969 UREI LA-3A solid-state T4B optical leveler pushing Telecaster lead | `chirpers14-t6` v7 |
+| `patches/dibox-countryman.yaml` | `type: struck` + `dibox` | `clavinet` + `countryman` | 1978 Countryman Type 85 discrete Class-A FET studio DI snapping Clavinet | `chirpers14-t6` v7 |
+| `patches/dibox-radialj48.yaml` | `type: eguitar` + `dibox` | `strat` + `radialj48` | 2004 Radial J48 48V active Class-A studio DI polishing Stratocaster | `chirpers14-t6` v7 |
+| `patches/dibox-reddi.yaml` | `type: ebass` + `dibox` | `pbass` + `reddi` | 2005 A-Designs REDDI 6N1P tube + Cinemag transformer Motown DI on P-Bass | `chirpers14-t6` v7 |
+| `patches/dibox-noble.yaml` | `type: epiano` + `dibox` | `wurli` + `noble` | 2012 Noble Preamp all-tube bass DI with Lundahl transformer on Wurlitzer | `chirpers14-t6` v7 |
+| `patches/dibox-fishman.yaml` | `type: acguitar` + `dibox` | `d28` + `fishman` | 2008 Fishman Aura acoustic piezo-to-mic body-imaging DI on Martin D-28 | `chirpers14-t6` v7 |
+| `patches/medstring-portuguesa.yaml` | `type: medstring` | `portuguesa` | Portuguese 12-string pear-shaped Fado guitarra portuguesa with steel shimmer | `chirpers14-t6` v7 |
+| `patches/medstring-laud.yaml` | `type: medstring` | `laud` | Spanish/Cuban 12-string flat-back laud espanol with deep warm body | `chirpers14-t6` v7 |
+| `patches/medstring-battente.yaml` | `type: medstring` | `battente` | Italian Calabrian/Apulian vaulted chitarra battente 5-course folk guitar | `chirpers14-t6` v7 |
+| `patches/medstring-lavta.yaml` | `type: medstring` | `lavta` | Ottoman/Greek Istanbul gut-fretted politiko laouto / lavta classical lute | `chirpers14-t6` v7 |
+| `patches/medstring-tzouras.yaml` | `type: medstring` | `tzouras` | Greek Rebetiko carved mulberry-bowl 3-course long-neck tzouras | `chirpers14-t6` v7 |
+
 ## Early Historical Keyboards (`earlykeys`, pin `efd14ad5`)
 
 | patch | engine | kind | character | first heard in |

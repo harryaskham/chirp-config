@@ -1,0 +1,26 @@
+{
+  "about": "1968 ADR Compex F760X-RS British FET smash limiter driving TR-909 room punch",
+  "synth": {
+    "layers": [
+      {
+        "type": "drumbox",
+        "drumbox": {
+          "kind": "tr909"
+        }
+      }
+    ],
+    "amp": "1ms 0 1 140ms"
+  },
+  "fx": [
+    {
+      "type": "limitbox",
+      "kind": "compex",
+      "drive": 0.76,
+      "release": 0.34,
+      "tone": 0.84,
+      "iron": 0.72,
+      "spread": 0.74,
+      "mix": 0.9
+    }
+  ]
+}

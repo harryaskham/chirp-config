@@ -1,0 +1,26 @@
+{
+  "about": "2005 A-Designs REDDI 6N1P tube + Cinemag transformer Motown DI on P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "dibox",
+      "kind": "reddi",
+      "drive": 0.7,
+      "body": 0.8,
+      "air": 0.26,
+      "pad": 0.1,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

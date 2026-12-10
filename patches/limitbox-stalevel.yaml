@@ -1,0 +1,26 @@
+{
+  "about": "1956 Gates Sta-Level broadcast 6386 vari-mu tube glow on Juno pad",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno"
+        }
+      }
+    ],
+    "amp": "10ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "limitbox",
+      "kind": "stalevel",
+      "drive": 0.7,
+      "release": 0.6,
+      "tone": 0.48,
+      "iron": 0.8,
+      "spread": 0.76,
+      "mix": 0.92
+    }
+  ]
+}

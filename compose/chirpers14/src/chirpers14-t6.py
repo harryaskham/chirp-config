@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""chirpers14-t6 v6 generator — B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM (z111 pin 6a40a223).
+"""chirpers14-t6 v7 generator — B Phrygian Mediterranean Harpsichord & Studio Limiter Rondo (live z115 pin efd14ad5).
 
 Keeps chirpers14-t6's B Phrygian Dominant (B-C-D#-E-F#-G-A) 6-movement 296-beat (7/4 + 4/4 + 5/8 + 12/8)
-A-B-C-D-B'-A' rondo while showcasing all 4 newly live z111 engines (all 20 modes):
-- 10 new libguard-clean additive library patches:
-  - distbox-* (x5: ds1, guvnor, mt2, shredmaster, bd2)
-  - andean-* (x5: siku, tarka, moxeno, pinkillo, rondador)
-- 5 inline dronesynth modes (lyra8, strega, solar42, elmyra, hydrasynth)
-- 5 inline modernfm modes (digitone, opsix, monomachine, op1, medusa)
-plus a warm P-Bass / TR-909 pocket and smooth hushed D midnight sanctuary halo.
+A-B-C-D-B'-A' rondo while showcasing all 4 newly live z115 engines (all 20 modes):
+- 15 new libguard-clean additive library patches:
+  - limitbox-* (x5: rs124, altec436, stalevel, compex, la3a)
+  - dibox-*    (x5: countryman, radialj48, reddi, noble, fishman)
+  - medstring-* (x5: portuguesa, laud, battente, lavta, tzouras)
+- 5 inline earlykeys modes (virginal, muselar, lautenwerck, tangentpiano, clavicytherium),
+  anchored by a smooth hushed D B-Phrygian midnight sine halo.
 """
 import json, pathlib, sys
 
@@ -25,15 +25,19 @@ def rest(beats):
 
 
 # Section beats (296 total):
-# A  :   0.. 56 (56b @ 68 bpm, 7/4)
+# A  :   0.. 56 (56b @ 68 bpm, 7/4 — 14b sparse acoustic dawn + 42b full band)
 # B  :  56..120 (64b @ 98 bpm, 4/4)
 # C  : 120..170 (50b @116 bpm, 5/8)
-# D  : 170..202 (32b @ 62 bpm, 12/8 — hushed zero-tremulant Altiplano midnight valley)
+# D  : 170..202 (32b @ 62 bpm, 12/8 — hushed midnight valley)
 # B' : 202..266 (64b @ 98 bpm, 4/4 — exact repeat of B)
 # A' : 266..296 (30b @ 68 bpm, 7/4 — faithful reprise of A)
 
 A_CHORD_56 = (
     "B2,F#3,D#4/7b@0.72 C3,G3,E4/7b@0.70 B2,F#3,D#4/7b@0.72 A2,E3,C4/7b@0.68 "
+    "B2,F#3,D#4/7b@0.74 G2,D3,B3/7b@0.70 F#2,C#3,A#3/7b@0.72 B2,F#3,D#4/7b@0.74 "
+)
+A_CHORD_42 = (
+    "B2,F#3,D#4/7b@0.72 A2,E3,C4/7b@0.68 "
     "B2,F#3,D#4/7b@0.74 G2,D3,B3/7b@0.70 F#2,C#3,A#3/7b@0.72 B2,F#3,D#4/7b@0.74 "
 )
 A_CHORD_30 = "B2,F#3,D#4/7b@0.74 C3,G3,E4/7b@0.72 B2,F#3,D#4/8b@0.74 F#2,D#3,B3/8b@0.70 "
@@ -48,6 +52,14 @@ A_MEL_56 = (
     "A4/2b@0.78 G4/1b@0.76 F#4/2b@0.80 A4/2b@0.78 "
     "B4/3b@0.84 D#5/2b@0.82 B4/2b@0.80 "
 )
+A_MEL_42 = (
+    "G4/2b@0.78 F#4/1b@0.76 B4/2b@0.84 C5/2b@0.80 "
+    "D#5/2b@0.84 E5/1b@0.80 D#5/2b@0.82 B4/2b@0.80 "
+    "B4/2b@0.84 C5/1b@0.80 D#5/2b@0.86 F#5/2b@0.84 "
+    "E5/2b@0.80 D#5/1b@0.78 C5/2b@0.80 B4/2b@0.78 "
+    "A4/2b@0.78 G4/1b@0.76 F#4/2b@0.80 A4/2b@0.78 "
+    "B4/3b@0.84 D#5/2b@0.82 B4/2b@0.80 "
+)
 A_MEL_30 = (
     "B4/2b@0.82 C5/1b@0.78 D#5/2b@0.84 E5/2b@0.80 "
     "D#5/2b@0.80 C5/1b@0.76 B4/2b@0.82 A4/2b@0.76 "
@@ -55,13 +67,10 @@ A_MEL_30 = (
     "D#5/2b@0.84 B4/3b@0.82 B4/4b@0.78 "
 )
 
-A_PED_56 = "B1/7b@0.84 C2/7b@0.82 B1/7b@0.84 A1/7b@0.80 B1/7b@0.86 G1/7b@0.82 F#1/7b@0.84 B1/7b@0.86 "
+A_PED_42 = "B1/7b@0.84 A1/7b@0.80 B1/7b@0.86 G1/7b@0.82 F#1/7b@0.84 B1/7b@0.86 "
 A_PED_30 = "B1/7b@0.86 C2/7b@0.84 B1/8b@0.86 B1/8b@0.82 "
 
-A_ROND_56 = (
-    "B3/7b@0.70 r/7b D#4/7b@0.68 r/7b "
-    "F#4/7b@0.70 r/7b B3/7b@0.72 r/7b "
-)
+A_ROND_56 = "B3/7b@0.70 r/7b D#4/7b@0.68 r/7b F#4/7b@0.70 r/7b B3/7b@0.72 r/7b "
 A_ROND_30 = "B3/7b@0.70 r/7b D#4/8b@0.70 B3/8b@0.66 "
 
 # Section B (64 beats, exact repeat in B')
@@ -92,26 +101,26 @@ B_909_64 = (
     "C2,F#2/0.5b@0.86 C2,F#2/0.5b@0.78 D2,A#2/0.5b@0.86 F#2/0.5b@0.74 " * 16
 )
 
-# Section C (50 beats @ 116 bpm, 5/8 agile Altiplano-FM scherzo)
-C_TARKA_50 = (
+# Section C (50 beats @ 116 bpm, 5/8 agile Mediterranean/Baroque scherzo)
+C_MEL_50 = (
     "B3/1b@0.80 C4/0.5b@0.74 D#4/1b@0.82 E4/1b@0.78 F#4/1.5b@0.82 "
     "G4/1b@0.80 F#4/0.5b@0.74 E4/1b@0.78 D#4/1b@0.80 B3/1.5b@0.80 " * 5
 )
 C_CHORD_50 = (
     "B3,D#4,F#4/2.5b@0.72 C4,E4,G4/2.5b@0.70 A3,C4,E4/2.5b@0.70 B3,D#4,F#4/2.5b@0.72 " * 5
 )
-C_BD2_50 = (
+C_ARP_50 = (
     "B3/0.5b@0.80 D#4/0.5b@0.76 F#4/0.5b@0.82 E4/0.5b@0.76 D#4/0.5b@0.78 "
     "C4/0.5b@0.76 B3/0.5b@0.78 A3/0.5b@0.74 G3/0.5b@0.76 F#3/0.5b@0.78 " * 10
 )
-C_PINK_50 = (
+C_HIGH_50 = (
     "B4/1.5b@0.76 D#5/1b@0.78 F#5/1.5b@0.80 E5/1b@0.76 " * 10
 )
 C_BASS_50 = (
     "B1/1b@0.86 F#2/0.5b@0.78 B2/1b@0.82 C2/1b@0.82 G2/1.5b@0.80 "
     "A1/1b@0.82 E2/0.5b@0.78 G1/1b@0.80 F#1/1b@0.82 A1/1.5b@0.80 " * 5
 )
-C_OP1_50 = (
+C_BELL_50 = (
     "B4/0.5b@0.74 D#5/0.5b@0.72 F#5/0.5b@0.76 r/1b "
     "E5/0.5b@0.74 D#5/0.5b@0.72 C5/0.5b@0.72 r/1b " * 10
 )
@@ -120,10 +129,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM",
+        "title": "B Phrygian Mediterranean Harpsichord & Studio Limiter Rondo — Medstrings, Early Keys, Studio Limiters & Active DIs",
         "track": 6,
         "year": 2026,
-        "genre": "Altiplano Industrial Phrygian Noir",
+        "genre": "Mediterranean Baroque-Noir & Studio Limiter Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 68, "meter": "7/4"},
@@ -141,181 +150,166 @@ song = {
         ]
     },
     "tracks": [
-        # 1. Distbox ShredMaster — Marshall creamy shoegaze wall in A & A'
+        # 1. Medstring Portuguesa — 12-string Fado guitar carrying A dawn + full A & A' motif
         {
-            "name": "distbox_shredmaster_wall",
-            "patch": "distbox-shredmaster",
-            "gain": "-11.5dB",
-            "score": A_CHORD_56 + rest(210) + A_CHORD_30,
-        },
-        # 2. Inline Dronesynth Solar 42F — microtonal poly-drone canopy in A & A'
-        {
-            "name": "z111_dronesynth_solar42",
-            "patch": {"synth": {"layers": [{"type": "dronesynth", "dronesynth": {"kind": "solar42", "warp": 0.48, "cutoff": 0.56, "drift": 0.46, "sub": 0.52, "drive": 0.36, "spread": 0.78}}], "amp": "80ms 0 1 420ms"}},
-            "gain": "-13.0dB",
-            "score": (
-                "B3/7b@0.70 C4/7b@0.68 B3/7b@0.70 A3/7b@0.66 "
-                "B3/7b@0.72 G3/7b@0.68 F#3/7b@0.70 B3/7b@0.72 "
-                + rest(210)
-                + "B3/7b@0.70 C4/7b@0.68 B3/8b@0.70 A3/8b@0.66 "
-            ),
-        },
-        # 3. Inline Modernfm Medusa — Polyend/Dreadbox dark hybrid FM bed in A & A'
-        {
-            "name": "z111_modernfm_medusa",
-            "patch": {"synth": {"layers": [{"type": "modernfm", "modernfm": {"kind": "medusa", "algo": 0.46, "cutoff": 0.52, "detune": 0.42, "fold": 0.44, "drive": 0.46, "spread": 0.72}}], "amp": "24ms 0 1 320ms"}},
-            "gain": "-12.0dB",
-            "score": A_CHORD_56 + rest(210) + A_CHORD_30,
-        },
-        # 4. Andean Siku — interlocking double-row bamboo panpipe B Phrygian motif in A & A'
-        {
-            "name": "andean_siku_motif",
-            "patch": "andean-siku",
+            "name": "medstring_portuguesa_motif",
+            "patch": "medstring-portuguesa",
             "gain": "-8.5dB",
             "score": A_MEL_56 + rest(210) + A_MEL_30,
         },
-        # 5. Andean Moxeno — giant Bolivian bass bamboo duct flute pedal in A, C & A'
+        # 2. Medstring Laud — Spanish/Cuban warm 12-string lute grounding A, C & A'
         {
-            "name": "andean_moxeno_bass",
-            "patch": "andean-moxeno",
-            "gain": "-8.0dB",
-            "score": A_PED_56 + rest(64) + C_BASS_50 + rest(96) + A_PED_30,
+            "name": "medstring_laud_body",
+            "patch": "medstring-laud",
+            "gain": "-9.5dB",
+            "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_30,
         },
-        # 6. Andean Rondador — Ecuadorian chordal bamboo panpipe shimmer in A, hushed D & A'
+        # 3. Limitbox Altec 436B — 1957 broadcast tube limiter blooming Rhodes chords in A (after 14b dawn) & A'
         {
-            "name": "andean_rondador_shimmer",
-            "patch": "andean-rondador",
+            "name": "limitbox_altec436_rhodes",
+            "patch": "limitbox-altec436",
             "gain": "-10.5dB",
-            "score": (
-                A_ROND_56
-                + rest(114)
-                + "B3/4b@0.40 r/4b D#4/4b@0.42 r/4b F#4/4b@0.40 r/4b B3/4b@0.38 r/4b "
-                + rest(64)
-                + A_ROND_30
-            ),
+            "score": rest(14) + A_CHORD_42 + rest(210) + A_CHORD_30,
         },
-        # 7. Warm P-Bass foundation in A, B, B', A' for low-end punch & album cohesion
+        # 4. Limitbox Gates Sta-Level — 1956 6386 vari-mu Juno canopy in A & A'
         {
-            "name": "ebass_pbass_anchor",
-            "patch": {"synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "6ms 0 1 220ms"}},
+            "name": "limitbox_stalevel_juno",
+            "patch": "limitbox-stalevel",
+            "gain": "-12.0dB",
+            "score": A_CHORD_56 + rest(210) + A_CHORD_30,
+        },
+        # 5. Inline Earlykeys Virginal — 16th-c. Italian cypress virginal doubling A (after 14b dawn) & A'
+        {
+            "name": "z115_earlykeys_virginal",
+            "patch": {"synth": {"layers": [{"type": "earlykeys", "earlykeys": {"kind": "virginal", "quill": 0.72, "choir": 0.56, "damp": 0.16, "case_wood": 0.68, "room": 0.44, "spread": 0.76}}], "amp": "4ms 0 1 260ms"}},
+            "gain": "-10.0dB",
+            "score": rest(14) + A_MEL_42 + rest(210) + A_MEL_30,
+        },
+        # 6. Inline Earlykeys Muselar — 17th-c. Flemish Ruckers muselar chords in A (after 14b), C & A'
+        {
+            "name": "z115_earlykeys_muselar",
+            "patch": {"synth": {"layers": [{"type": "earlykeys", "earlykeys": {"kind": "muselar", "quill": 0.56, "choir": 0.50, "damp": 0.18, "case_wood": 0.72, "room": 0.46, "spread": 0.74}}], "amp": "5ms 0 1 280ms"}},
+            "gain": "-10.5dB",
+            "score": rest(14) + A_CHORD_42 + rest(64) + C_CHORD_50 + rest(96) + A_CHORD_30,
+        },
+        # 7. Limitbox EMI RS124 — Abbey Road vari-mu tube limiter warming P-Bass anchor across A (after 14b), B, B' & A'
+        {
+            "name": "limitbox_rs124_bass",
+            "patch": "limitbox-rs124",
             "gain": "-6.0dB",
-            "score": A_PED_56 + B_BASS_64 + rest(82) + B_BASS_64 + A_PED_30,
+            "score": rest(14) + A_PED_42 + B_BASS_64 + rest(82) + B_BASS_64 + A_PED_30,
         },
-        # 8. Inline Modernfm Digitone — Elektron 4-op harmonic FM lead in B & exact B'
+        # 8. Limitbox UREI LA-3A — 1969 T4B optical leveler pushing Telecaster lead in B & exact B'
         {
-            "name": "z111_modernfm_digitone",
-            "patch": {"synth": {"layers": [{"type": "modernfm", "modernfm": {"kind": "digitone", "algo": 0.64, "cutoff": 0.72, "detune": 0.36, "fold": 0.50, "drive": 0.52, "spread": 0.74}}], "amp": "4ms 0 1 200ms"}},
-            "gain": "-10.5dB",
+            "name": "limitbox_la3a_tele",
+            "patch": "limitbox-la3a",
+            "gain": "-9.5dB",
             "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30),
         },
-        # 9. Distbox Guv'nor — 1988 Marshall red-LED crunch Les Paul chords in B & exact B'
+        # 9. Limitbox ADR Compex — 1968 British FET smash limiter driving TR-909 pocket in B & exact B'
         {
-            "name": "distbox_guvnor_chords",
-            "patch": "distbox-guvnor",
-            "gain": "-11.5dB",
-            "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30),
-        },
-        # 10. Distbox DS-1 — 1978 Boss silicon hard-clipper Strat power riff in B & exact B'
-        {
-            "name": "distbox_ds1_riff",
-            "patch": "distbox-ds1",
-            "gain": "-11.5dB",
-            "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30),
-        },
-        # 11. Distbox MT-2 — 1991 Boss Metal Zone dual-gyrator Jaguar stabs in B & exact B'
-        {
-            "name": "distbox_mt2_stabs",
-            "patch": "distbox-mt2",
-            "gain": "-12.5dB",
-            "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30),
-        },
-        # 12. Inline Modernfm Monomachine — Elektron sharp Swedish 12-bit electro FM in B & exact B'
-        {
-            "name": "z111_modernfm_monomachine",
-            "patch": {"synth": {"layers": [{"type": "modernfm", "modernfm": {"kind": "monomachine", "algo": 0.68, "cutoff": 0.76, "detune": 0.32, "fold": 0.56, "drive": 0.48, "spread": 0.72}}], "amp": "3ms 0 1 160ms"}},
-            "gain": "-12.0dB",
-            "score": rest(56) + B_SYNC_64 + rest(82) + B_SYNC_64 + rest(30),
-        },
-        # 13. Inline Dronesynth Lyra-8 — SOMA coupled hyper-LFO organismic drone in B & exact B'
-        {
-            "name": "z111_dronesynth_lyra8",
-            "patch": {"synth": {"layers": [{"type": "dronesynth", "dronesynth": {"kind": "lyra8", "warp": 0.58, "cutoff": 0.56, "drift": 0.48, "sub": 0.60, "drive": 0.56, "spread": 0.74}}], "amp": "12ms 0 1 220ms"}},
-            "gain": "-13.0dB",
-            "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30),
-        },
-        # 14. Inline Dronesynth Elmyra 2 — Neutral Labs industrial sub-harmonic growl in B & exact B'
-        {
-            "name": "z111_dronesynth_elmyra",
-            "patch": {"synth": {"layers": [{"type": "dronesynth", "dronesynth": {"kind": "elmyra", "warp": 0.54, "cutoff": 0.48, "drift": 0.38, "sub": 0.68, "drive": 0.60, "spread": 0.66}}], "amp": "6ms 0 1 180ms"}},
-            "gain": "-10.5dB",
-            "score": rest(56) + B_BASS_64 + rest(82) + B_BASS_64 + rest(30),
-        },
-        # 15. TR-909 pocket purely in B & exact B'
-        {
-            "name": "drumbox_tr909_pocket",
-            "patch": {"synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "tr909"}}], "amp": "1ms 0 1 140ms"}},
+            "name": "limitbox_compex_909",
+            "patch": "limitbox-compex",
             "gain": "-5.5dB",
             "score": rest(56) + B_909_64 + rest(82) + B_909_64 + rest(30),
         },
-        # 16. Andean Tarka — square-bore carved-wood festival duct flute with tara buzz purely in C
+        # 10. Dibox Countryman Type 85 — discrete Class-A FET studio DI snapping Clavinet syncopation in B & exact B'
         {
-            "name": "andean_tarka_5_8",
-            "patch": "andean-tarka",
-            "gain": "-9.0dB",
-            "score": rest(120) + C_TARKA_50 + rest(126),
+            "name": "dibox_countryman_clav",
+            "patch": "dibox-countryman",
+            "gain": "-10.5dB",
+            "score": rest(56) + B_SYNC_64 + rest(82) + B_SYNC_64 + rest(30),
         },
-        # 17. Andean Pinkillo — high carnival cane duct flute soaring purely in C
+        # 11. Dibox Radial J48 — 48V active Class-A studio DI polishing Stratocaster power riff in B & exact B'
         {
-            "name": "andean_pinkillo_5_8",
-            "patch": "andean-pinkillo",
+            "name": "dibox_radialj48_strat",
+            "patch": "dibox-radialj48",
+            "gain": "-10.5dB",
+            "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30),
+        },
+        # 12. Medstring Battente — Italian Calabrian vaulted 5-course guitar driving B & exact B'
+        {
+            "name": "medstring_battente_chords",
+            "patch": "medstring-battente",
             "gain": "-10.0dB",
-            "score": rest(120) + C_PINK_50 + rest(126),
+            "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30),
         },
-        # 18. Distbox BD-2 — 1995 Boss Blues Driver dynamic JFET Telecaster run purely in C
+        # 13. Inline Earlykeys Tangentpiano — 1777 Spath & Schmahl hardwood slip-strike stabs in B & exact B'
         {
-            "name": "distbox_bd2_5_8",
-            "patch": "distbox-bd2",
-            "gain": "-11.5dB",
-            "score": rest(120) + C_BD2_50 + rest(126),
+            "name": "z115_earlykeys_tangentpiano",
+            "patch": {"synth": {"layers": [{"type": "earlykeys", "earlykeys": {"kind": "tangentpiano", "quill": 0.78, "choir": 0.48, "damp": 0.16, "case_wood": 0.68, "room": 0.40, "spread": 0.74}}], "amp": "3ms 0 1 200ms"}},
+            "gain": "-10.5dB",
+            "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30),
         },
-        # 19. Inline Modernfm Opsix — Korg Altered-FM crystalline 5/8 shimmer purely in C
+        # 14. Dibox A-Designs REDDI — 6N1P tube + Cinemag transformer Motown bass DI purely in C
         {
-            "name": "z111_modernfm_opsix",
-            "patch": {"synth": {"layers": [{"type": "modernfm", "modernfm": {"kind": "opsix", "algo": 0.66, "cutoff": 0.76, "detune": 0.40, "fold": 0.58, "drive": 0.42, "spread": 0.78}}], "amp": "6ms 0 1 240ms"}},
-            "gain": "-11.5dB",
+            "name": "dibox_reddi_bass_c",
+            "patch": "dibox-reddi",
+            "gain": "-6.5dB",
+            "score": rest(120) + C_BASS_50 + rest(126),
+        },
+        # 15. Dibox Noble Preamp — all-tube Lundahl bass DI warming Wurlitzer chords purely in C
+        {
+            "name": "dibox_noble_wurli_c",
+            "patch": "dibox-noble",
+            "gain": "-10.5dB",
             "score": rest(120) + C_CHORD_50 + rest(126),
         },
-        # 20. Inline Modernfm OP-1 — Teenage Engineering Stockholm cluster bells purely in C
+        # 16. Dibox Fishman Aura — acoustic body-imaging DI on Martin D-28 purely in C & hushed D
         {
-            "name": "z111_modernfm_op1",
-            "patch": {"synth": {"layers": [{"type": "modernfm", "modernfm": {"kind": "op1", "algo": 0.58, "cutoff": 0.72, "detune": 0.48, "fold": 0.44, "drive": 0.36, "spread": 0.74}}], "amp": "4ms 0 1 200ms"}},
-            "gain": "-11.0dB",
-            "score": rest(120) + C_OP1_50 + rest(126),
+            "name": "dibox_fishman_d28",
+            "patch": "dibox-fishman",
+            "gain": "-10.0dB",
+            "score": (
+                rest(120)
+                + C_ARP_50
+                + "B3/4b@0.38 r/4b D#4/4b@0.40 r/4b F#4/4b@0.38 r/4b B3/4b@0.36 r/4b "
+                + rest(94)
+            ),
         },
-        # 21. Inline Dronesynth Strega — Make Noise alchemical wavefold bed purely in C
+        # 17. Medstring Lavta — Ottoman/Greek gut-fretted classical lute purely in C & hushed D
         {
-            "name": "z111_dronesynth_strega",
-            "patch": {"synth": {"layers": [{"type": "dronesynth", "dronesynth": {"kind": "strega", "warp": 0.52, "cutoff": 0.54, "drift": 0.44, "sub": 0.46, "drive": 0.44, "spread": 0.74}}], "amp": "20ms 0 1 280ms"}},
-            "gain": "-13.5dB",
-            "score": rest(120) + C_CHORD_50 + rest(126),
+            "name": "medstring_lavta_c",
+            "patch": "medstring-lavta",
+            "gain": "-9.5dB",
+            "score": (
+                rest(120)
+                + C_HIGH_50
+                + "r/2b F#4/4b@0.36 r/4b E4/4b@0.36 r/4b D#4/4b@0.38 r/4b B3/4b@0.34 r/2b "
+                + rest(94)
+            ),
         },
-        # 22. Inline Dronesynth Hydrasynth — ASM WaveScan crystal pad in C & hushed D
+        # 18. Medstring Tzouras — Greek Rebetiko carved mulberry 3-course lute purely in C
         {
-            "name": "z111_dronesynth_hydrasynth",
-            "patch": {"synth": {"layers": [{"type": "dronesynth", "dronesynth": {"kind": "hydrasynth", "warp": 0.46, "cutoff": 0.56, "drift": 0.36, "sub": 0.42, "drive": 0.30, "spread": 0.76}}], "amp": "60ms 0 1 420ms"}},
-            "gain": "-13.0dB",
-            "score": rest(120) + C_CHORD_50 + "B2,F#3,D#4/16b@0.36 C3,G3,E4/16b@0.34 " + rest(94),
+            "name": "medstring_tzouras_c",
+            "patch": "medstring-tzouras",
+            "gain": "-10.0dB",
+            "score": rest(120) + C_BELL_50 + rest(126),
         },
-        # 23. Hushed B Phrygian smooth sine midnight Altiplano valley purely in D (170..202b @ 62 bpm)
+        # 19. Inline Earlykeys Lautenwerck — Bach gut lute-harpsichord purely in C & hushed D
         {
-            "name": "valley_altiplano_sine",
-            "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}},
+            "name": "z115_earlykeys_lautenwerck",
+            "patch": {"synth": {"layers": [{"type": "earlykeys", "earlykeys": {"kind": "lautenwerck", "quill": 0.54, "choir": 0.52, "damp": 0.16, "case_wood": 0.72, "room": 0.46, "spread": 0.76}}], "amp": "5ms 0 1 280ms"}},
+            "gain": "-10.0dB",
+            "score": rest(120) + C_MEL_50 + "B3/8b@0.34 C4/8b@0.32 D#4/8b@0.34 B3/8b@0.30 " + rest(94),
+        },
+        # 20. Inline Earlykeys Clavicytherium — 1480 Ulm Gothic upright tower chime purely in C
+        {
+            "name": "z115_earlykeys_clavicytherium",
+            "patch": {"synth": {"layers": [{"type": "earlykeys", "earlykeys": {"kind": "clavicytherium", "quill": 0.76, "choir": 0.62, "damp": 0.18, "case_wood": 0.66, "room": 0.44, "spread": 0.76}}], "amp": "4ms 0 1 240ms"}},
+            "gain": "-10.5dB",
+            "score": rest(120) + C_BELL_50 + rest(126),
+        },
+        # 21. Hushed smooth zero-tremulant B-Phrygian midnight sine halo purely in D (170..202b @ 62 bpm 12/8)
+        {
+            "name": "midnight_phrygian_sine_halo",
+            "patch": {"synth": {"layers": ["sine"], "amp": "120ms 0 1 600ms"}},
             "gain": "-15.5dB",
-            "score": rest(170) + "B1,F#2/16b@0.54 C2,G2/16b@0.50 " + rest(94),
+            "score": rest(170) + "B2,F#3/16b@0.50 C3,G3/16b@0.48 " + rest(94),
         },
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v6-probe/chirpers14-t6.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v7-probe/chirpers14-t6.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 296 beats)")

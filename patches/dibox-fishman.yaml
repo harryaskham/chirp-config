@@ -1,0 +1,32 @@
+{
+  "about": "2008 Fishman Aura acoustic piezo-to-mic body-imaging DI on Martin D-28",
+  "synth": {
+    "layers": [
+      {
+        "type": "acguitar",
+        "acguitar": {
+          "kind": "d28",
+          "pickpos": 0.52,
+          "mute": 0.06,
+          "body": 0.72,
+          "pick": 0.6,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "4ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "dibox",
+      "kind": "fishman",
+      "drive": 0.58,
+      "body": 0.74,
+      "air": 0.74,
+      "pad": 0.1,
+      "spread": 0.76,
+      "mix": 0.94
+    }
+  ]
+}

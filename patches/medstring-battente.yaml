@@ -1,0 +1,20 @@
+{
+  "about": "Italian Calabrian/Apulian vaulted chitarra battente 5-course rhythmic folk guitar",
+  "synth": {
+    "layers": [
+      {
+        "type": "medstring",
+        "medstring": {
+          "kind": "battente",
+          "wood": 0.74,
+          "sustain": 0.72,
+          "spread": 0.74,
+          "pick": 0.68,
+          "course": 0.68,
+          "tremolo": 0.38
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

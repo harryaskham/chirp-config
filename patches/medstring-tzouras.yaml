@@ -1,0 +1,20 @@
+{
+  "about": "Greek Rebetiko carved mulberry-bowl 3-course long-neck tzouras",
+  "synth": {
+    "layers": [
+      {
+        "type": "medstring",
+        "medstring": {
+          "kind": "tzouras",
+          "wood": 0.72,
+          "sustain": 0.68,
+          "spread": 0.76,
+          "pick": 0.86,
+          "course": 0.78,
+          "tremolo": 0.44
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

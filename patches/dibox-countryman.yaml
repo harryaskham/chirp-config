@@ -1,0 +1,26 @@
+{
+  "about": "1978 Countryman Type 85 discrete Class-A FET studio DI snapping Clavinet",
+  "synth": {
+    "layers": [
+      {
+        "type": "struck",
+        "struck": {
+          "kind": "clavinet"
+        }
+      }
+    ],
+    "amp": "3ms 0 1 180ms"
+  },
+  "fx": [
+    {
+      "type": "dibox",
+      "kind": "countryman",
+      "drive": 0.56,
+      "body": 0.5,
+      "air": 0.86,
+      "pad": 0.1,
+      "spread": 0.76,
+      "mix": 0.94
+    }
+  ]
+}

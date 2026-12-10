@@ -1,0 +1,20 @@
+{
+  "about": "Ottoman/Greek Istanbul gut-fretted politiko laouto / lavta classical lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "medstring",
+        "medstring": {
+          "kind": "lavta",
+          "wood": 0.74,
+          "sustain": 0.78,
+          "spread": 0.72,
+          "pick": 0.58,
+          "course": 0.64,
+          "tremolo": 0.3
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  }
+}

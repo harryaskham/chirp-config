@@ -1,0 +1,32 @@
+{
+  "about": "2004 Radial J48 48V active Class-A studio DI polishing Stratocaster",
+  "synth": {
+    "layers": [
+      {
+        "type": "eguitar",
+        "eguitar": {
+          "kind": "strat",
+          "pickup": 0.42,
+          "mute": 0.06,
+          "tone": 0.72,
+          "pick": 0.58,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "dibox",
+      "kind": "radialj48",
+      "drive": 0.54,
+      "body": 0.58,
+      "air": 0.72,
+      "pad": 0.1,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}

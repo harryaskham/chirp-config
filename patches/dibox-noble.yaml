@@ -1,0 +1,26 @@
+{
+  "about": "2012 Noble Preamp all-tube bass DI with Lundahl transformer warming Wurlitzer",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "wurli"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "dibox",
+      "kind": "noble",
+      "drive": 0.64,
+      "body": 0.74,
+      "air": 0.48,
+      "pad": 0.1,
+      "spread": 0.76,
+      "mix": 0.94
+    }
+  ]
+}

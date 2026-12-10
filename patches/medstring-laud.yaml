@@ -1,0 +1,20 @@
+{
+  "about": "Spanish/Cuban 12-string flat-back laud espanol with deep warm double-course body",
+  "synth": {
+    "layers": [
+      {
+        "type": "medstring",
+        "medstring": {
+          "kind": "laud",
+          "wood": 0.76,
+          "sustain": 0.8,
+          "spread": 0.72,
+          "pick": 0.48,
+          "course": 0.64,
+          "tremolo": 0.28
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  }
+}

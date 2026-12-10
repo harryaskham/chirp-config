@@ -1,0 +1,20 @@
+{
+  "about": "Portuguese 12-string pear-shaped Fado guitarra portuguesa with luminous steel shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "medstring",
+        "medstring": {
+          "kind": "portuguesa",
+          "wood": 0.74,
+          "sustain": 0.8,
+          "spread": 0.78,
+          "pick": 0.78,
+          "course": 0.8,
+          "tremolo": 0.36
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": "1960 EMI RS124 Abbey Road modified vari-mu tube limiter warming P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "limitbox",
+      "kind": "rs124",
+      "drive": 0.68,
+      "release": 0.56,
+      "tone": 0.46,
+      "iron": 0.78,
+      "spread": 0.74,
+      "mix": 0.94
+    }
+  ]
+}
