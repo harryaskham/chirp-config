@@ -133,7 +133,7 @@ def engine_planner(pin):
 
 
 def registry(root):
-    """[(id, song relpath, owner, album)] of every registered climb, and the album in progress."""
+    """[(id, song relpath, owner, album)] of every registered climb, and the albums in progress (casefolded names)."""
     try:
         with open(os.path.join(root, "climbs.json")) as f:
             reg = json.load(f)
@@ -141,7 +141,24 @@ def registry(root):
         return [], None
     rows = [(c["id"], c.get("song") or f"songs/{c['id']}.yaml", c.get("owner"),
              str((c.get("meta") or {}).get("album") or "")) for c in reg.get("climbs", [])]
-    return rows, reg.get("focus")
+    return rows, progress_albums(reg)
+
+
+def progress_albums(reg):
+    """The albums in progress, casefolded: the focus album, and (10 Dec, chirp-eco) each album named in the registry's
+    `focus_also` list, by album id (a climb's `album`, e.g. chirpers15) or by name. Harry opened chirpers15 while Demo
+    Tape stayed the focus: both albums' songs may change, so neither counts as released."""
+    names = set()
+    if reg.get("focus"):
+        names.add(str(reg["focus"]).casefold())
+    for a in reg.get("focus_also") or []:
+        a = str(a).casefold()
+        names.add(a)
+        for c in reg.get("climbs", []):
+            album = str((c.get("meta") or {}).get("album") or "")
+            if album and str(c.get("album") or "").casefold() == a:
+                names.add(album.casefold())
+    return frozenset(names)
 
 
 def check(paths=None, root=None, pin=None, planner=None, overlay=None, me=None, only=None, mine=(), jobs=4):
@@ -173,7 +190,7 @@ def check(paths=None, root=None, pin=None, planner=None, overlay=None, me=None, 
             import chirpbin
             pin = chirpbin.resolve("chirp")
         planner = engine_planner(pin)
-    rows, focus = registry(root)
+    rows, progress = registry(root)
     if only:
         rows = [r for r in rows if r[0] in set(only)]
     # an asset: a non-text library file that existed at HEAD and now differs or is gone (the plan only names it)
@@ -211,7 +228,7 @@ def check(paths=None, root=None, pin=None, planner=None, overlay=None, me=None, 
             res["assets"].append(cid)
         if not hit:
             continue
-        in_progress = bool(focus) and album.casefold() == str(focus).casefold()
+        in_progress = album.casefold() in progress
         if not in_progress:
             res["frozen"].append(cid)
         elif cid in mine or (me and owner == me):

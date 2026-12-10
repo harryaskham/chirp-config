@@ -10756,5 +10756,8 @@
       }
     }
   ],
-  "focus": "Demo Tape"
+  "focus": "Demo Tape",
+  "focus_also": [
+    "chirpers15"
+  ]
 }

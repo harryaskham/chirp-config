@@ -85,6 +85,21 @@ class LibGuard(unittest.TestCase):
         self.assertEqual(r["checked"], 5)                      # `gone` has no song file
         self.assertEqual(G.verdict(r)[0], 1)
 
+    def test_focus_also_puts_a_second_album_in_progress(self):
+        # 10 Dec (chirp-eco): a second album opened while the focus stayed put; named by id (a climb's `album`)
+        reg = json.load(open(os.path.join(self.d, "climbs.json")))
+        for c in reg["climbs"]:
+            if c["id"] == "old-1":
+                c["album"] = "then-id"
+        reg["focus_also"] = ["then-id"]
+        self.w("climbs.json", json.dumps(reg))
+        subprocess.run(["git", "-C", self.d, "commit", "-q", "-am", "focus_also"], check=True, capture_output=True)
+        self.w("patches/bass.yaml", "bass v2\n")
+        r = self.check(["patches/bass.yaml"])
+        self.assertEqual(r["frozen"], [])                     # old-1's album "Then" is in progress through its id
+        self.assertEqual(sorted(p["id"] for p in r["progress"]), ["new-1", "old-1"])
+        self.assertEqual(G.progress_albums({"focus": "Now"}), frozenset({"now"}))
+
     def test_only_the_named_paths_count_not_other_dirty_files(self):
         self.w("patches/bass.yaml", "bass v2\n")               # someone else's uncommitted edit in the shared tree
         self.w("patches/pad.yaml", "pad v2\n")
