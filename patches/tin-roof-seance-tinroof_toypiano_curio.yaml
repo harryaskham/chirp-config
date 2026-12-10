@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "age": 0.44,
+   "kind": "warpedvinyl",
+   "mix": 0.68,
+   "noise": 0.08,
+   "spread": 0.46,
+   "tone": 0.76,
+   "type": "lofibox",
+   "wobble": 0.48
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "curio": {
+     "body": 0.76,
+     "decay": "1.1s",
+     "grit": 0.42,
+     "motion": 0.36,
+     "spread": 0.56
+    },
+    "type": "curio"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v2 (track tinroof_toypiano_curio): every extends and override resolved, so it stands by itself."
+}
