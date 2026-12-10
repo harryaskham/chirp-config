@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t5 v1 ('Bramble & Brass') on live z115 pin efd14ad5: swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
+  "about": "chirpers15-t5 v2 ('Bramble & Brass') on live z115 pin efd14ad5: rich v2 upgrade of swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS spectral glass-plate swells, 1922 Ampico tack-felt player piano chops, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
   "event_stable": true,
   "tempo": [
     {
@@ -329,6 +329,88 @@
         ]
       },
       "score": "R/138b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.76b Eb3,G3,Bb3,D4/0.44b@0.70 R/0.8b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b D3,F#3,A3,C4/0.56b@0.76 R/0.76b D3,F#3,A3,C4/0.44b@0.70 R/0.8b D3,F#3,A3,C4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.76b Eb3,G3,Bb3,D4/0.44b@0.70 R/0.8b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b D3,F#3,A3,C4/0.56b@0.76 R/0.76b D3,F#3,A3,C4/0.44b@0.70 R/0.8b D3,F#3,A3,C4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.76b Eb3,G3,Bb3,D4/0.44b@0.70 R/0.8b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b D3,F#3,A3,C4/0.56b@0.76 R/0.76b D3,F#3,A3,C4/0.44b@0.70 R/0.8b D3,F#3,A3,C4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/0.2b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.76b Eb3,G3,Bb3,D4/0.44b@0.70 R/0.8b Eb3,G3,Bb3,D4/0.56b@0.76 R/0.88b D5/0.48b@0.80 R/0.1b F5/0.42b@0.74 R/0.1b A5/0.62b@0.82 R/0.18b B4/0.54b@0.78 R/0.16b C5/0.44b@0.74 R/0.14b A4/0.62b@0.78 R/100.2b"
+    },
+    {
+      "name": "soviet-photoans-glass",
+      "gain": "-8.0dB",
+      "pan": -0.28,
+      "auto": {
+        "res": {
+          "points": [
+            [
+              "0b",
+              0.42
+            ],
+            [
+              "112b",
+              0.86
+            ],
+            [
+              "274b",
+              0.5
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "pioneer",
+              "pioneer": {
+                "kind": "photoans",
+                "age": 0.48,
+                "spread": 0.76,
+                "resonator": {
+                  "value": 0.4,
+                  "mod": [
+                    {
+                      "src": "auto.res",
+                      "amount": 0.48
+                    }
+                  ]
+                },
+                "vibrato": 0.46,
+                "tube": 0.56
+              }
+            }
+          ],
+          "amp": "a=90ms d=280ms s=0.88 r=340ms"
+        },
+        "fx": [
+          "shimmerbox kind=polara shimmer=0.46 decay=0.66 tone=0.68 mod_rate=0.48 spread=0.74 mix=0.48"
+        ]
+      },
+      "score": "D3,A3/7b@0.42 R/9b G#2,D3/7b@0.42 R/73b Bb2,F#3/12b@0.44 R/2b E2,B2/12b@0.44 R/2b Bb2,E3/12b@0.44 R/132b D3,F3,A3/9b@0.36 R/21b"
+    },
+    {
+      "name": "tack-ampico-chops",
+      "gain": "-7.0dB",
+      "pan": 0.28,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "carousel",
+              "carousel": {
+                "kind": "ampico",
+                "perc": 0.66,
+                "cabinet": 0.6,
+                "spread": 0.66,
+                "crank": 0.54,
+                "register": 0.62,
+                "age": 0.68
+              }
+            }
+          ],
+          "amp": "a=2ms d=170ms s=0.78 r=140ms"
+        },
+        "fx": [
+          "lofibox kind=genloss wobble=0.46 age=0.46 tone=0.78 noise=0.0 spread=0.58 mix=0.54",
+          "echobox kind=dm2 time=0.38 feedback=0.32 mod_depth=0.28 tone=0.72 spread=0.64 mix=0.32"
+        ]
+      },
+      "score": "R/36.56b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/4.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/110.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/4.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/32.36b"
     }
   ],
   "master": {
@@ -337,9 +419,10 @@
       "gain gain=+6.2dB",
       "filter kind=hp cutoff=46Hz",
       "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-      "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
-      "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-      "filter kind=highshelf cutoff=4600Hz gain=6.8dB",
+      "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
+      "filter kind=peak cutoff=1350Hz q=1.10 gain=3.8dB",
+      "filter kind=highshelf cutoff=4600Hz gain=7.2dB",
+      "filter kind=highshelf cutoff=10500Hz gain=2.2dB",
       "limiter ceiling=-1.0dB"
     ]
   }

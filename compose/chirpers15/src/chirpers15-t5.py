@@ -249,6 +249,8 @@ def build_song() -> dict:
     t_poli = Lane()     # 1982 Formanta Polivoks snarling analog beat-switch lead (S4, S5)
     t_cumbus = Lane()   # Turkish aluminum banjo-oud choppy break (S4, S5)
     t_tang = Lane()     # Tangentpiano quoting t3's Velvet Swamp motif in D Dorian (S4)
+    t_ans = Lane()      # 1958 Photo-ANS Russian optical glass-plate spectral swell (S1, S3, S6)
+    t_ampico = Lane()   # 1922 Ampico tack-felt honky-tonk offbeat chops (S2, S5)
 
     # S1 (4/4 Intro, 8 bars)
     s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
@@ -356,6 +358,26 @@ def build_song() -> dict:
     t_lur.seek(S6 + 8)
     t_lur.add("D2,A2", 6.0, 0.44)
 
+    # New v2 cellar library-record layers (zero vocals):
+    # 1. 1958 Photo-ANS spectral glass-plate swells (S1, S3 7/4 breakdown, S6 coda)
+    for bar, ch in [(0, "D3,A3"), (4, "G#2,D3")]:
+        t_ans.seek(S1 + bar * 4)
+        t_ans.add(ch, 7.0, 0.42)
+    for bar, ch in [(0, "Bb2,F#3"), (2, "E2,B2"), (4, "Bb2,E3")]:
+        t_ans.seek(S3 + bar * 7)
+        t_ans.add(ch, 12.0, 0.44)
+    t_ans.seek(S6 + 2.0)
+    t_ans.add("D3,F3,A3", 9.0, 0.36)
+
+    # 2. 1922 Ampico pneumatic tack-felt player piano answering odd bars in S2 & S5
+    for start in (S2, S5):
+        for bar in range(1, 16, 2):
+            b0 = start + bar * 4
+            ch = s1_ch[(bar // 2) % 4]
+            for off, d, v in [(0.56, 0.42, 0.62), (1.82, 0.48, 0.58), (3.12, 0.52, 0.64)]:
+                t_ampico.seek(b0 + off)
+                t_ampico.add(ch, d, v)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -366,12 +388,12 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v1 ('Bramble & Brass') on live z115 pin efd14ad5: swaggering "
+            "chirpers15-t5 v2 ('Bramble & Brass') on live z115 pin efd14ad5: rich v2 upgrade of swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
             "Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif "
-            "in S4, and Acoustic-360 / REDDI / Compex / SP-303 crunch."
+            "in S4, 1958 Photo-ANS spectral glass-plate swells, 1922 Ampico tack-felt player piano chops, and Acoustic-360 / REDDI / Compex / SP-303 crunch."
         ),
         "event_stable": True,
         "tempo": [
@@ -579,6 +601,51 @@ def build_song() -> dict:
                 },
                 "score": t_tang.finish(),
             },
+            {
+                "name": "soviet-photoans-glass",
+                "gain": "-8.0dB",
+                "pan": -0.28,
+                "auto": {"res": {"points": pts_list([(0, 0.42), (112, 0.86), (274, 0.50)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "pioneer",
+                            "pioneer": {
+                                "kind": "photoans", "age": 0.48, "spread": 0.76,
+                                "resonator": {"value": 0.40, "mod": [{"src": "auto.res", "amount": 0.48}]},
+                                "vibrato": 0.46, "tube": 0.56,
+                            },
+                        }],
+                        "amp": "a=90ms d=280ms s=0.88 r=340ms",
+                    },
+                    "fx": [
+                        "shimmerbox kind=polara shimmer=0.46 decay=0.66 tone=0.68 mod_rate=0.48 spread=0.74 mix=0.48",
+                    ],
+                },
+                "score": t_ans.finish(),
+            },
+            {
+                "name": "tack-ampico-chops",
+                "gain": "-7.0dB",
+                "pan": 0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "carousel",
+                            "carousel": {
+                                "kind": "ampico", "perc": 0.66, "cabinet": 0.60, "spread": 0.66,
+                                "crank": 0.54, "register": 0.62, "age": 0.68,
+                            },
+                        }],
+                        "amp": "a=2ms d=170ms s=0.78 r=140ms",
+                    },
+                    "fx": [
+                        "lofibox kind=genloss wobble=0.46 age=0.46 tone=0.78 noise=0.0 spread=0.58 mix=0.54",
+                        "echobox kind=dm2 time=0.38 feedback=0.32 mod_depth=0.28 tone=0.72 spread=0.64 mix=0.32",
+                    ],
+                },
+                "score": t_ampico.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
@@ -586,9 +653,10 @@ def build_song() -> dict:
                 "gain gain=+6.2dB",
                 "filter kind=hp cutoff=46Hz",
                 "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
-                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
-                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-                "filter kind=highshelf cutoff=4600Hz gain=6.8dB",
+                "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
+                "filter kind=peak cutoff=1350Hz q=1.10 gain=3.8dB",
+                "filter kind=highshelf cutoff=4600Hz gain=7.2dB",
+                "filter kind=highshelf cutoff=10500Hz gain=2.2dB",
                 "limiter ceiling=-1.0dB",
             ],
         },

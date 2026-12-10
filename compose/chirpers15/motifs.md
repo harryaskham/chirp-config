@@ -57,3 +57,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v2 — "Cobweb Vinyl" haunted crate-digging expansion (`efd14ad5`, zero vocals)
 - Expands t1 to 16 tracks (202.72 s, 2124 voices, `"album": "Crooked Wax"`) on live z115 pin `efd14ad5` (`99.91` seed 0 / `100.00` seed 11 against all 8 refs, `spectrum 100.0/100.0` with `mean_excess_db 0.0`, `lufs -12.1`, `last2s -240.0 dBFS`; 1 discarded draft `97.50/99.93` disclosed).
 - Adds three strictly instrumental vintage crate-digging layers: `carousel` (`draaiorgel` 1912 street barrel-organ answering odd 2-bar phrases through `warpedvinyl` + `memoryman` with live `register` sweep), `optical` (`phonogene` 1951 concrete tape-loop bed through `afterneath` with live `motor` wow), and `curio` (`flexatone` thumb-bent spring-steel drop glisses into S4/S5 through `dm2`).
+
+### t5 v2 — "Bramble & Brass" Photo-ANS & Ampico expansion (`efd14ad5`, zero vocals)
+- Expands t5 to 15 tracks (205.46 s, 2366 voices) on live z115 pin `efd14ad5` (`100.00 / 100.00` on seeds 0 and 11 against all 8 refs, `spectrum 100.0/100.0` with `mean_excess_db 0.0`, `barvariety 100.0/100.0`, `levels 100.0/100.0` `lufs -12.3`, `last2s -240.0 dBFS`; 0 discarded v2 drafts).
+- Adds two strictly instrumental cellar library-record layers: `pioneer` (`photoans` 1958 Russian photo-optical glass-plate swells with live `resonator` sweep + `polara` in S1/S3/S6) and `carousel` (`ampico` 1922 pneumatic tack-felt player piano answering odd bars through `genloss` + `dm2` in S2/S5), plus 342 Hz / 10.5 kHz 8-ref EQ balance.
