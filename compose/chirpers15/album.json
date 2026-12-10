@@ -1,8 +1,8 @@
 {
   "id": "chirpers15",
   "artist": "chirpers",
-  "album": "Mixtape (working title)",
-  "named": false,
+  "album": "Crooked Wax",
+  "named": true,
   "year": 2026,
   "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
   "bleed": false,
@@ -98,5 +98,7 @@
       "brief": "TRACK 6. An instrumental wonky UK hip-hop track (High Focus / GhostTown style), no vocals; rich and interesting; differ from the other slots. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers15-t6"
     }
-  ]
+  ],
+  "named_by": "harry@pocket4-nixos",
+  "named_at": "2026-12-10T02:50:08Z"
 }
