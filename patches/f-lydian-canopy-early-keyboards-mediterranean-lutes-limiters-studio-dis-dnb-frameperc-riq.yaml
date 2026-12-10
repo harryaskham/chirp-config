@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "140ms",
+   "r": "120ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "frameperc": {
+     "bend": 0.28,
+     "cavity": 0.68,
+     "damp": 0.26,
+     "jingle": {
+      "mod": [
+       {
+        "amount": 0.56,
+        "src": "auto.jng"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "riq",
+     "spread": 0.76,
+     "strike": 0.66
+    },
+    "type": "frameperc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs v20 (track dnb-frameperc-riq): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`jng`): give the track that plays it `auto: {jng: \u2026}`, as the song does."
+}
