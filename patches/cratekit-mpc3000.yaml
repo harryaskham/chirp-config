@@ -1,0 +1,20 @@
+{
+  "about": "1994 Akai MPC3000 warm woody boom-bap kick, crack snare & crisp hats",
+  "synth": {
+    "layers": [
+      {
+        "type": "cratekit",
+        "cratekit": {
+          "kind": "mpc3000",
+          "room": 0.54,
+          "sub": 0.78,
+          "spread": 0.48,
+          "grit": 0.56,
+          "tune": 0.5,
+          "snap": 0.74
+        }
+      }
+    ],
+    "amp": "1ms 0 1 220ms"
+  }
+}

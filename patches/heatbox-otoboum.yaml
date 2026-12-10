@@ -1,0 +1,26 @@
+{
+  "about": "2018 OTO Machines BOUM desktop boom-bap bus warming unit on P-Bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "4ms 0 1 200ms"
+  },
+  "fx": [
+    {
+      "type": "heatbox",
+      "kind": "otoboum",
+      "drive": 0.64,
+      "cutoff": 0.58,
+      "env_amt": 0.42,
+      "res": 0.48,
+      "spread": 0.56,
+      "mix": 0.92
+    }
+  ]
+}

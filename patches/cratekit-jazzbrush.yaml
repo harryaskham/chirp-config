@@ -1,0 +1,20 @@
+{
+  "about": "Smoky midnight jazz-hop brush kit with feather kick, wire-brush snare & dark ride",
+  "synth": {
+    "layers": [
+      {
+        "type": "cratekit",
+        "cratekit": {
+          "kind": "jazzbrush",
+          "room": 0.64,
+          "sub": 0.62,
+          "spread": 0.58,
+          "grit": 0.48,
+          "tune": 0.56,
+          "snap": 0.62
+        }
+      }
+    ],
+    "amp": "1ms 0 1 220ms"
+  }
+}

@@ -262,30 +262,24 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_56 + DEEP_B_40 + DEEP_C_36 + DEEP_D_48 + DEEP_B_40 + DEEP_OUT_32,
     },
-    # 2. Tube P-Bass through Dibox REDDI + Limitbox RS124
+    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox OTO BOUM warm boom-bap bus saturation
     {
-        "name": "reddi_rs124_bass",
+        "name": "reddi_otoboum_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
-                {"type": "limitbox", "kind": "rs124", "drive": 0.62, "release": 0.48, "tone": 0.60, "iron": 0.74, "spread": 0.12, "mix": 0.86},
+                {"type": "heatbox", "kind": "otoboum", "drive": 0.62, "cutoff": 0.60, "env_amt": 0.42, "res": 0.44, "spread": 0.18, "mix": 0.84},
             ],
         },
-        "gain": "-10.5dB",
+        "gain": "-9.5dB",
         "score": rest(24) + BASS_A_56 + BASS_B_40 + rest(36) + BASS_D_48 + BASS_B_40 + rest(32),
     },
-    # 3. Drunk UK Boom-Bap Kick (TR-808 through SP-1200 DAC + Compex)
+    # 3. Drunk UK Boom-Bap Kick: live z117 Cratekit Swampkit (monolithic 50 Hz Brighton cellar thump)
     {
-        "name": "boombap_kick_sp1200",
-        "patch": {
-            "synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "tr808"}}], "amp": "1ms 0 1 180ms"},
-            "fx": [
-                {"type": "dac", "kind": "sp1200", "clock": 0.76, "filter": 0.68, "grit": 0.54, "res": 0.28, "stereo": 0.08, "mix": 0.80},
-                {"type": "limitbox", "kind": "compex", "drive": 0.70, "release": 0.34, "tone": 0.62, "iron": 0.70, "spread": 0.08, "mix": 0.80},
-            ],
-        },
-        "gain": "-7.5dB",
+        "name": "boombap_cratekit_swampkit",
+        "patch": "cratekit-swampkit",
+        "gain": "-5.5dB",
         "score": rest(24) + make_boombap_kick_86(14, 0) + make_boombap_kick_86(10, 1) + rest(36) + make_switch_kick_94(12) + make_boombap_kick_86(10, 1) + rest(32),
     },
     # 4. Dragged (+0.05b) Cracked Vinyl Boom-Bap Snare (Cajon through SP-1200 + Vinylsim)
@@ -341,17 +335,17 @@ tracks = [
         "gain": "-7.5dB",
         "score": CLOCK_INTRO_24 + rest(56) + CLOCK_B_40 + rest(84) + CLOCK_B_40 + CLOCK_OUT_32,
     },
-    # 9. Dusty Horror-Jazz Rhodes Chords purely in Intro, Hook B, Hook B' & Outro
+    # 9. Dusty Horror-Jazz Rhodes Chords through live z117 Heatbox Mutator stereo VCF + SP-303
     {
-        "name": "horrorjazz_rhodes_sp303",
+        "name": "horrorjazz_rhodes_mutator",
         "patch": {
             "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "rhodes"}}], "amp": "12ms 0 1 320ms"},
             "fx": [
-                {"type": "reeldeck", "kind": "portastudio", "flux": 0.58, "speed": 0.50, "flutter": 0.46, "bump": 0.50, "spread": 0.44, "mix": 0.74},
-                {"type": "lofibox", "kind": "sp303", "wobble": 0.40, "age": 0.48, "tone": 0.74, "noise": 0.10, "spread": 0.38, "mix": 0.70},
+                {"type": "heatbox", "kind": "mutator", "drive": 0.52, "cutoff": 0.64, "env_amt": 0.58, "res": 0.54, "spread": 0.50, "mix": 0.78},
+                {"type": "lofibox", "kind": "sp303", "wobble": 0.40, "age": 0.48, "tone": 0.70, "noise": 0.10, "spread": 0.34, "mix": 0.68},
             ],
         },
-        "gain": "-8.0dB",
+        "gain": "-8.5dB",
         "score": RHODES_INTRO_24 + rest(56) + RHODES_B_40 + rest(84) + RHODES_B_40 + RHODES_OUT_32,
     },
     # 10. Weeping Fado-Noir Chops (Medstring Portuguesa through S950 + DM-2 slap) in Verse A & Hook B/B'
@@ -417,6 +411,13 @@ tracks = [
         "gain": "-15.0dB",
         "score": rest(80) + make_riq_sizzle(10) + rest(84) + make_riq_sizzle(10) + rest(32),
     },
+    # 12e. Live z117 Nordicfolk Bukkehorn dark curved ram-horn noir swells in Hook B & exact Hook B'
+    {
+        "name": "hook_nordicfolk_bukkehorn_z117",
+        "patch": "nordicfolk-bukkehorn",
+        "gain": "-14.0dB",
+        "score": rest(80) + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
+    },
     # 13. Swamp Breakdown C (74 bpm, E Minor): Haunted Cimbalom carrying transposed Cobweb b2-turn callback (hushed for wide dynamic arc)
     {
         "name": "swamp_cimbalom_cobweb_quote",
@@ -451,11 +452,27 @@ tracks = [
         "gain": "-17.5dB",
         "score": rest(120) + SWAMP_MEL_36 + rest(120),
     },
-    # 16b. Live z116 Synthpedal Blue Box CMOS glitch-fuzz bass edge in Switch-Up D
+    # 15c. Live z117 Nordicfolk Langeleik through Freezebox Darkstar sparse held drone in Swamp C
     {
-        "name": "switch_synthpedal_bluebox_z116",
-        "patch": "synthpedal-bluebox",
-        "gain": "-15.5dB",
+        "name": "swamp_langeleik_darkstar_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "langeleik", "wood": 0.72, "sustain": 0.88, "spread": 0.56, "pluck": 0.44, "drone": 0.68, "shimmer": 0.52}}], "amp": "24ms 0 1 420ms"},
+            "fx": [{"type": "freezebox", "kind": "darkstar", "sustain": 0.78, "gliss": 0.44, "tone": 0.54, "layer": 0.62, "spread": 0.58, "mix": 0.68}],
+        },
+        "gain": "-17.5dB",
+        "score": rest(120) + "E3/12b@0.38 C3/12b@0.36 B2/12b@0.34 " + rest(120),
+    },
+    # 16b. Live z117 Synthpedal Blue Box + Crushbox Biscuit 8-bit OTO step-filter crunch in Switch-Up D
+    {
+        "name": "switch_bluebox_biscuit_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli"}}], "amp": "4ms 0 1 180ms"},
+            "fx": [
+                {"type": "synthpedal", "kind": "bluebox", "sub": 0.64, "fuzz": 0.56, "filter": 0.58, "res": 0.48, "spread": 0.42, "mix": 0.74},
+                {"type": "crushbox", "kind": "biscuit", "bits": 0.60, "downsample": 0.46, "tone": 0.60, "drive": 0.52, "spread": 0.44, "mix": 0.68},
+            ],
+        },
+        "gain": "-14.5dB",
         "score": rest(156) + BASS_D_48 + rest(72),
     },
     # 16. Switch-Up D (94 bpm, F# Minor): Crunchy SP-1200 Wurlitzer Chops + Noble Tube DI
@@ -512,15 +529,25 @@ song = {
     "master": {
         "fx": [
             {
+                "type": "midsider",
+                "kind": "elliptical",
+                "width": 0.44,
+                "mono_hz": 0.36,
+                "air": 0.28,
+                "mid_focus": 0.54,
+                "mix": 0.86,
+            },
+            {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "280Hz", "q": 0.707, "gain": "-3.5dB"},
-                    {"kind": "peak", "cutoff": "350Hz", "q": 0.9, "gain": "-5.2dB"},
-                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+8.5dB"},
-                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+2.5dB"},
+                    {"kind": "highpass", "cutoff": "42Hz", "q": 0.707},
+                    {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+1.0dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 0.9, "gain": "-6.2dB"},
+                    {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-4.2dB"},
+                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "+5.6dB"},
                 ],
             },
-            {"type": "gain", "gain": "+9.8dB"},
+            {"type": "gain", "gain": "+9.2dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },

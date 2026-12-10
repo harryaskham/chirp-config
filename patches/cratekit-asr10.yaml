@@ -1,0 +1,20 @@
+{
+  "about": "1992 Ensoniq ASR-10 dark cavernous UK basement sub-kick, thick snare & foggy hats",
+  "synth": {
+    "layers": [
+      {
+        "type": "cratekit",
+        "cratekit": {
+          "kind": "asr10",
+          "room": 0.62,
+          "sub": 0.84,
+          "spread": 0.52,
+          "grit": 0.64,
+          "tune": 0.44,
+          "snap": 0.68
+        }
+      }
+    ],
+    "amp": "1ms 0 1 220ms"
+  }
+}

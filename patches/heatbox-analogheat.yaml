@@ -1,0 +1,26 @@
+{
+  "about": "2016 Elektron Analog Heat multi-circuit analog saturation + multimode filter on Juno",
+  "synth": {
+    "layers": [
+      {
+        "type": "analog",
+        "analog": {
+          "kind": "juno"
+        }
+      }
+    ],
+    "amp": "12ms 0 1 280ms"
+  },
+  "fx": [
+    {
+      "type": "heatbox",
+      "kind": "analogheat",
+      "drive": 0.66,
+      "cutoff": 0.64,
+      "env_amt": 0.48,
+      "res": 0.54,
+      "spread": 0.7,
+      "mix": 0.9
+    }
+  ]
+}

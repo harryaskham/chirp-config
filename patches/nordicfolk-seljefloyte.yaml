@@ -1,0 +1,20 @@
+{
+  "about": "Norwegian willow-bark natural harmonic-series overtone flute with airy fjord breath",
+  "synth": {
+    "layers": [
+      {
+        "type": "nordicfolk",
+        "nordicfolk": {
+          "kind": "seljefloyte",
+          "wood": 0.66,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "pluck": 0.62,
+          "drone": 0.36,
+          "shimmer": 0.74
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}

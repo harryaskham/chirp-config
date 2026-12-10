@@ -1365,6 +1365,26 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/synthpedal-syb3.yaml` | `saw` + `synthpedal` | `syb3` | 1994 Boss SYB-3 resonant saw-and-filter bass synth pedal | `chirpers14-t8` v4 |
 | `patches/synthpedal-datacorrupter.yaml` | `saw` + `synthpedal` | `datacorrupter` | 2017 EQD Data Corrupter PLL master/sub/oscillator synth pedal | `chirpers14-t8` v4 |
 
+## Nordic Folk, Dusty Crate Drum Kits & Analog Sample-Manglers (`nordicfolk`, `cratekit`, `heatbox`, pin `7f14fe03`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/nordicfolk-langeleik.yaml` | `type: nordicfolk` | `langeleik` | Norwegian 8-string spruce box drone zither with plectrum melody & drones | `chirpers15-t2` v4 |
+| `patches/nordicfolk-kokle.yaml` | `type: nordicfolk` | `kokle` | Latvian carved wing-shaped Baltic spruce psaltery with bell-clear strum | `chirpers15-t4` v4 |
+| `patches/nordicfolk-hummel.yaml` | `type: nordicfolk` | `hummel` | Swedish curved fretted box zither with warm chord-and-drone resonance | `chirpers15-t6` v4 |
+| `patches/nordicfolk-seljefloyte.yaml` | `type: nordicfolk` | `seljefloyte` | Norwegian willow-bark natural harmonic-series overtone flute | `chirpers15-t4` v4 |
+| `patches/nordicfolk-bukkehorn.yaml` | `type: nordicfolk` | `bukkehorn` | Norwegian curved ram/goat-horn pastoral lip-reed horn | `chirpers15-t2` v4 |
+| `patches/cratekit-mpc3000.yaml` | `type: cratekit` | `mpc3000` | 1994 Akai MPC3000 warm woody boom-bap kick, crack snare & crisp hats | `chirpers15-t6` v4 |
+| `patches/cratekit-asr10.yaml` | `type: cratekit` | `asr10` | 1992 Ensoniq ASR-10 dark cavernous UK basement sub-kick & foggy hats | `chirpers15-t4` v4 |
+| `patches/cratekit-dustbreak.yaml` | `type: cratekit` | `dustbreak` | 1971 45-RPM vinyl soul breakbeat kit with dry room-mic chest kick | `chirpers15-t4` v4 |
+| `patches/cratekit-swampkit.yaml` | `type: cratekit` | `swampkit` | High Focus / Brighton wonky swamp kit with monolithic 50 Hz cellar thump | `chirpers15-t2` v4 |
+| `patches/cratekit-jazzbrush.yaml` | `type: cratekit` | `jazzbrush` | Smoky midnight jazz-hop brush kit with feather kick & dark ride | `chirpers15-t6` v4 |
+| `patches/heatbox-sherman.yaml` | `saw` + `heatbox` | `sherman` | 1997 Sherman Filterbank 2 dual-VCF + audio-rate FM sample-mangler | `chirpers14-t8` v5 |
+| `patches/heatbox-mutator.yaml` | `rhodes` + `heatbox` | `mutator` | 1995 Mutronics Mutator British stereo dual-VCF envelope filter | `chirpers15-t2` v4 |
+| `patches/heatbox-analogheat.yaml` | `juno` + `heatbox` | `analogheat` | 2016 Elektron Analog Heat multi-circuit saturation + multimode filter | `chirpers15-t4` v4 |
+| `patches/heatbox-otoboum.yaml` | `pbass` + `heatbox` | `otoboum` | 2018 OTO Machines BOUM desktop boom-bap bus warming unit | `chirpers15-t2` v4 |
+| `patches/heatbox-frostwave.yaml` | `saw` + `heatbox` | `frostwave` | 2000 Frostwave Resonator dual resonant HP+LP screaming desktop filter | `chirpers14-t8` v5 |
+
 ### z117 `crushbox-*` & `freezebox-*` library patches (chirper-zero, `7f14fe03`, libguard clean against 283 songs)
 - `patches/crushbox-biscuit.yaml`: `eguitar-strat` through `crushbox kind=biscuit` (8-bit OTO Biscuit DAC decimation & analog post-filter).
 - `patches/crushbox-geiger.yaml`: `eguitar-lespaul` through `crushbox kind=geiger` (WMD Geiger Counter wavetable bit-fold crunch).

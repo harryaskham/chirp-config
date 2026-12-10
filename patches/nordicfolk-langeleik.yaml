@@ -1,0 +1,20 @@
+{
+  "about": "Norwegian 8-string spruce box drone zither with plectrum melody & open drones",
+  "synth": {
+    "layers": [
+      {
+        "type": "nordicfolk",
+        "nordicfolk": {
+          "kind": "langeleik",
+          "wood": 0.72,
+          "sustain": 0.8,
+          "spread": 0.74,
+          "pluck": 0.68,
+          "drone": 0.52,
+          "shimmer": 0.64
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Latvian carved wing-shaped Baltic spruce psaltery with bell-clear strum",
+  "synth": {
+    "layers": [
+      {
+        "type": "nordicfolk",
+        "nordicfolk": {
+          "kind": "kokle",
+          "wood": 0.7,
+          "sustain": 0.82,
+          "spread": 0.76,
+          "pluck": 0.7,
+          "drone": 0.44,
+          "shimmer": 0.72
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}

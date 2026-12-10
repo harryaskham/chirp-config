@@ -1,0 +1,20 @@
+{
+  "about": "1971 45-RPM vinyl soul breakbeat kit with dry room-mic chest kick & snare-wire rattle",
+  "synth": {
+    "layers": [
+      {
+        "type": "cratekit",
+        "cratekit": {
+          "kind": "dustbreak",
+          "room": 0.58,
+          "sub": 0.72,
+          "spread": 0.54,
+          "grit": 0.6,
+          "tune": 0.54,
+          "snap": 0.76
+        }
+      }
+    ],
+    "amp": "1ms 0 1 220ms"
+  }
+}

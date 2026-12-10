@@ -1,0 +1,20 @@
+{
+  "about": "High Focus / Brighton wonky swamp kit with monolithic 50 Hz cellar thump & crunch snare",
+  "synth": {
+    "layers": [
+      {
+        "type": "cratekit",
+        "cratekit": {
+          "kind": "swampkit",
+          "room": 0.6,
+          "sub": 0.9,
+          "spread": 0.46,
+          "grit": 0.68,
+          "tune": 0.42,
+          "snap": 0.72
+        }
+      }
+    ],
+    "amp": "1ms 0 1 220ms"
+  }
+}

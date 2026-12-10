@@ -1,0 +1,26 @@
+{
+  "about": "1995 Mutronics Mutator British stereo dual-VCF envelope-following sample filter on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  },
+  "fx": [
+    {
+      "type": "heatbox",
+      "kind": "mutator",
+      "drive": 0.56,
+      "cutoff": 0.66,
+      "env_amt": 0.62,
+      "res": 0.58,
+      "spread": 0.76,
+      "mix": 0.9
+    }
+  ]
+}

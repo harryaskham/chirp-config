@@ -1,0 +1,21 @@
+{
+  "about": "1997 Sherman Filterbank 2 dual-VCF + audio-rate FM & overdrive sample-mangler on saw",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "heatbox",
+      "kind": "sherman",
+      "drive": 0.7,
+      "cutoff": 0.62,
+      "env_amt": 0.54,
+      "res": 0.64,
+      "spread": 0.72,
+      "mix": 0.92
+    }
+  ]
+}

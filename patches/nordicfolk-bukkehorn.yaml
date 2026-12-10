@@ -1,0 +1,20 @@
+{
+  "about": "Norwegian curved ram/goat-horn pastoral lip-reed horn",
+  "synth": {
+    "layers": [
+      {
+        "type": "nordicfolk",
+        "nordicfolk": {
+          "kind": "bukkehorn",
+          "wood": 0.76,
+          "sustain": 0.78,
+          "spread": 0.68,
+          "pluck": 0.72,
+          "drone": 0.4,
+          "shimmer": 0.58
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}
