@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "210ms",
+   "r": "170ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "chordorgan": {
+     "bellows": 0.76,
+     "blower": 0.34,
+     "coupler": 0.54,
+     "kind": "estey",
+     "spread": 0.68,
+     "swell": {
+      "mod": [
+       {
+        "amount": 0.44,
+        "src": "auto.swp"
+       }
+      ],
+      "value": 0.46
+     },
+     "tremulant": 0.44
+    },
+    "type": "chordorgan"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Motorik 9/8 Carnival \u2014 Chord Organs, Gugak & Caucasus v15 (track chordorgan-estey): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`swp`): give the track that plays it `auto: {swp: \u2026}`, as the song does."
+}

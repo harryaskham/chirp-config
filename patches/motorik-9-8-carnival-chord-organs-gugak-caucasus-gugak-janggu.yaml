@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "160ms",
+   "r": "130ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "gugak": {
+     "hall": 0.52,
+     "kind": "janggu",
+     "nonghyeon": 0.5,
+     "spread": 0.68,
+     "strike": {
+      "mod": [
+       {
+        "amount": 0.34,
+        "src": "auto.swp"
+       }
+      ],
+      "value": 0.56
+     },
+     "sustain": 0.7,
+     "wood": 0.72
+    },
+    "type": "gugak"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Motorik 9/8 Carnival \u2014 Chord Organs, Gugak & Caucasus v15 (track gugak-janggu): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`swp`): give the track that plays it `auto: {swp: \u2026}`, as the song does."
+}
