@@ -260,6 +260,8 @@ def build_song() -> dict:
     t_laud = Lane()      # Spanish/Cuban 12-string wooden laud chops (S4, S5)
     t_dobro = Lane()     # Weeping spun-aluminum Dobro slide sighs (S1, S3 6/4 haze, S6 coda)
     t_ondio = Lane()     # 1941 French Ondioline vacuum-tube counter-melody (S2, S5 odd bars)
+    t_gharp = Lane()     # Live z116 glassharp-glassharp eerie wineglass halo (S3 6/4 haze, S6 coda)
+    t_putor = Lane()     # Live z116 polynesia-putorino ghostly wooden flute (S1 5/4, S3 6/4, S6 coda)
 
     # S1 (5/4 Prelude, 6 bars)
     s1_ch = ["B3,D4,F#4,A4", "A3,C#4,E4,G#4", "G3,B3,D4,F#4", "F#3,A3,C#4,E4", "B3,D4,F#4,A4", "E3,G#3,B3,D4"]
@@ -395,6 +397,24 @@ def build_song() -> dict:
             t_ondio.seek(b0 + off)
             t_ondio.add(p, d, v * 1.04)
 
+    # Live z116 layers (strictly zero vocals, B-Dorian / G#-Melodic-Minor):
+    # 1. glassharp-glassharp haunted wineglass halos across S3 6/4 haze (7 bars of 6) & S6 5/4 coda
+    for bar, ch in [(0, "B4,F#5"), (2, "C#5,G#5"), (4, "A4,E5"), (6, "B4,D5")]:
+        t_gharp.seek(S3 + bar * 6)
+        t_gharp.add(ch, 10.5 if bar < 6 else 5.5, 0.38)
+    t_gharp.seek(S6)
+    t_gharp.add("B4,F#5", 7.5, 0.22)
+
+    # 2. polynesia-putorino breathy Maori flute drifts in S1 5/4, S3 6/4 haze & S6 5/4 coda
+    for bar, p in [(0, "F#5"), (3, "C#5")]:
+        t_putor.seek(S1 + bar * 5)
+        t_putor.add(p, 7.0, 0.40)
+    for bar, p in [(0, "G#4"), (3, "E5")]:
+        t_putor.seek(S3 + bar * 6)
+        t_putor.add(p, 8.5, 0.38)
+    t_putor.seek(S6)
+    t_putor.add("D5", 6.5, 0.20)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -405,11 +425,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v2 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: rich v2 upgrade of instrumental "
+            "chirpers15-t3 v3 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
-            "medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline tube counter-lines, and Compex/SP-303/REDDI punch."
+            "medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch."
         ),
         "event_stable": True,
         "tempo": [
@@ -622,7 +642,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=4ms d=160ms s=0.78 r=130ms",
                     },
-                    "fx": ["dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["synthpedal kind=bitcommander sub=0.44 fuzz=0.48 filter=0.56 res=0.44 spread=0.48 mix=0.30", "dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"],
                 },
                 "score": t_laud.finish(),
             },
@@ -673,6 +693,31 @@ def build_song() -> dict:
                     ],
                 },
                 "score": t_ondio.finish(),
+            },
+            {
+                "name": "haze-glassharp-wineglass",
+                "gain": "-9.4dB",
+                "pan": -0.26,
+                "patch": {
+                    "extends": "glassharp-glassharp",
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
+                        "shimmerbox kind=mercury7 shimmer=0.42 decay=0.60 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42",
+                    ],
+                },
+                "score": t_gharp.finish(),
+            },
+            {
+                "name": "velvet-polynesia-putorino",
+                "gain": "-8.8dB",
+                "pan": 0.24,
+                "patch": {
+                    "extends": "polynesia-putorino",
+                    "fx": [
+                        "echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.34 tone=0.64 spread=0.66 mix=0.34",
+                    ],
+                },
+                "score": t_putor.finish(),
             },
         ],
         "master": {

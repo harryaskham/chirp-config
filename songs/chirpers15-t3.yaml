@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t3 v2 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: rich v2 upgrade of instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline tube counter-lines, and Compex/SP-303/REDDI punch.",
+  "about": "chirpers15-t3 v3 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
   "event_stable": true,
   "tempo": [
     {
@@ -342,6 +342,7 @@
           "amp": "a=4ms d=160ms s=0.78 r=130ms"
         },
         "fx": [
+          "synthpedal kind=bitcommander sub=0.44 fuzz=0.48 filter=0.56 res=0.44 spread=0.48 mix=0.30",
           "dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"
         ]
       },
@@ -471,6 +472,31 @@
         ]
       },
       "score": "R/38.75b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/0.55b C#5/1.1b@0.56 R/10.4b F#5/1.1b@0.58 R/0.4b G#5/0.9b@0.56 R/0.35b D5/1.2b@0.54 R/114.05b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/0.55b C#5/1.1b@0.58 R/10.4b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/0.55b C#5/1.1b@0.58 R/10.4b F#5/1.1b@0.60 R/0.4b G#5/0.9b@0.58 R/0.35b D5/1.2b@0.56 R/31.3b"
+    },
+    {
+      "name": "haze-glassharp-wineglass",
+      "gain": "-9.4dB",
+      "pan": -0.26,
+      "patch": {
+        "extends": "glassharp-glassharp",
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
+          "shimmerbox kind=mercury7 shimmer=0.42 decay=0.60 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42"
+        ]
+      },
+      "score": "R/94b B4,F#5/10.5b@0.38 R/1.5b C#5,G#5/10.5b@0.38 R/1.5b A4,E5/10.5b@0.38 R/1.5b B4,D5/5.5b@0.38 R/108.5b B4,F#5/7.5b@0.22 R/20.5b"
+    },
+    {
+      "name": "velvet-polynesia-putorino",
+      "gain": "-8.8dB",
+      "pan": 0.24,
+      "patch": {
+        "extends": "polynesia-putorino",
+        "fx": [
+          "echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.34 tone=0.64 spread=0.66 mix=0.34"
+        ]
+      },
+      "score": "F#5/7b@0.40 R/8b C#5/7b@0.40 R/72b G#4/8.5b@0.38 R/9.5b E5/8.5b@0.38 R/123.5b D5/6.5b@0.20 R/21.5b"
     }
   ],
   "master": {
