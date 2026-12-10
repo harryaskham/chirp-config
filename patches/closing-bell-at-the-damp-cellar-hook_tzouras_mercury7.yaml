@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "decay": 0.58,
+   "kind": "mercury7",
+   "mix": 0.5,
+   "mod_rate": 0.4,
+   "shimmer": 0.5,
+   "spread": 0.52,
+   "tone": 0.7,
+   "type": "shimmerbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "medstring": {
+     "kind": "tzouras",
+     "pick": 0.74,
+     "spread": 0.54,
+     "sustain": 0.74,
+     "tremolo": 0.44,
+     "wood": 0.72
+    },
+    "type": "medstring"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track hook_tzouras_mercury7): every extends and override resolved, so it stands by itself."
+}

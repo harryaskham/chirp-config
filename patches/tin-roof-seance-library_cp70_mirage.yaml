@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "clock": 0.7,
+   "filter": 0.76,
+   "grit": 0.48,
+   "kind": "mirage",
+   "mix": 0.78,
+   "res": 0.3,
+   "stereo": 0.38,
+   "type": "dac"
+  },
+  {
+   "feedback": 0.32,
+   "kind": "sde3000",
+   "mix": 0.34,
+   "mod_depth": 0.3,
+   "spread": 0.42,
+   "time": 0.44,
+   "tone": 0.72,
+   "type": "echobox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "r": "300ms"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "kind": "cp70"
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track library_cp70_mirage): every extends and override resolved, so it stands by itself."
+}

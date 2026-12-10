@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "decay": 0.58,
+   "kind": "afterneath",
+   "mix": 0.48,
+   "mod_rate": 0.46,
+   "shimmer": 0.56,
+   "spread": 0.54,
+   "type": "shimmerbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "archipelago": {
+     "body": 0.7,
+     "hall": 0.44,
+     "pluck": 0.74,
+     "shimmer": 0.68,
+     "spread": 0.56,
+     "sustain": 0.78
+    },
+    "type": "archipelago"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track tinroof_sasando_afterneath): every extends and override resolved, so it stands by itself."
+}

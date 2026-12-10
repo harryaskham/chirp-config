@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "age": 0.46,
+   "mix": 0.74,
+   "noise": 0.08,
+   "spread": 0.46,
+   "tone": 0.66,
+   "type": "lofibox",
+   "wobble": 0.56
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "22ms",
+   "r": "340ms"
+  },
+  "layers": [
+   {
+    "templereed": {
+     "bite": 0.46,
+     "bore": 0.7,
+     "breath": 0.52,
+     "drone": 0.34,
+     "hall": 0.52,
+     "kind": "suling",
+     "spread": 0.5
+    },
+    "type": "templereed"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track cathedral_suling_shallowwater): every extends and override resolved, so it stands by itself."
+}

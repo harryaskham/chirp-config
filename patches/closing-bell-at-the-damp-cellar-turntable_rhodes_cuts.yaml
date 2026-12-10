@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "filter": 0.76,
+   "grit": 0.46,
+   "kind": "mpc60",
+   "mix": 0.78,
+   "res": 0.28,
+   "stereo": 0.24,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "scratch": {
+     "cartridge": 0.68,
+     "crackle": 0.3,
+     "fader": 0.84,
+     "kind": "rhodes",
+     "pattern": 0.74,
+     "platter": 0.94,
+     "torque": 0.74
+    },
+    "type": "scratch"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track turntable_rhodes_cuts): every extends and override resolved, so it stands by itself."
+}

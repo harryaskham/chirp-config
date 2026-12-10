@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "age": 0.48,
+   "mix": 0.76,
+   "noise": 0.1,
+   "spread": 0.46,
+   "type": "lofibox",
+   "wobble": 0.6
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "r": "360ms"
+  },
+  "layers": [
+   {
+    "ragastring": {
+     "body": 0.76,
+     "damp": 0.22,
+     "gamaka": 0.6,
+     "jawari": 0.52,
+     "kind": "esraj",
+     "spread": 0.52,
+     "tarab": 0.66
+    },
+    "type": "ragastring"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track seance_esraj_shallowwater): every extends and override resolved, so it stands by itself."
+}

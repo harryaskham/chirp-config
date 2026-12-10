@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "air": 0.48,
+   "body": 0.72,
+   "drive": 0.68,
+   "kind": "reddi",
+   "mix": 0.9,
+   "pad": 0.1,
+   "spread": 0.14,
+   "type": "dibox"
+  },
+  {
+   "drive": 0.62,
+   "iron": 0.74,
+   "mix": 0.86,
+   "spread": 0.12,
+   "tone": 0.6,
+   "type": "limitbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "190ms"
+  },
+  "layers": [
+   {
+    "ebass": {},
+    "type": "ebass"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track reddi_rs124_bass): every extends and override resolved, so it stands by itself."
+}

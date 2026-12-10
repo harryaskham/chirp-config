@@ -1,0 +1,24 @@
+{
+ "fx": [
+  {
+   "drive": 0.34,
+   "flutter": 0.06,
+   "kind": "acetate",
+   "mix": 0.65,
+   "noise": 0.02,
+   "spread": 0.0,
+   "type": "archive",
+   "wear": 0.14
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "r": "200ms"
+  },
+  "layers": [
+   {}
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track cellar_sub_acetate): every extends and override resolved, so it stands by itself."
+}
