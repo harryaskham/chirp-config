@@ -377,76 +377,113 @@ def build_song() -> dict:
     t_bass = Lane()
     t_kit = Lane()
 
+    hi_b = {"F#1": "F#2", "G#1": "G#2", "D#1": "D#2", "C#1": "C#2", "A1": "A2", "B1": "B2", "E1": "E2"}
+    fifth_b = {"F#1": "C#2", "G#1": "D#2", "D#1": "A#1", "C#1": "G#1", "A1": "E2", "B1": "F#2", "E1": "B1"}
     for bar in range(40):
         b0 = B_S2 + bar * 4
         r = ["F#1", "G#1", "D#1", "C#1"][(bar // 2) % 4]
+        rh, r5 = hi_b[r], fifth_b[r]
         t_bass.seek(b0)
         if 18 <= bar < 30:
-            t_bass.add(r, 3.6, 0.86)
+            if bar % 2 == 0:
+                t_bass.add(r, 3.6, 0.86)
+            else:
+                t_bass.add(r, 2.4, 0.86)
+                t_bass.add(r5, 1.2, 0.80)
         else:
-            t_bass.add(r, 1.25, 0.90)
-            t_bass.add(r, 0.75, 0.80)
-            t_bass.add(r, 1.25, 0.88)
-            t_bass.add(r, 0.65, 0.82)
+            m4 = bar % 4
+            if m4 == 0:
+                seq = [(r, 1.25, 0.90), (r, 0.75, 0.80), (r, 1.25, 0.88), (r, 0.65, 0.82)]
+            elif m4 == 1:
+                seq = [(r, 1.25, 0.90), (r5, 0.75, 0.82), (r, 1.00, 0.88), (rh, 0.90, 0.84)]
+            elif m4 == 2:
+                seq = [(r, 1.50, 0.92), (r, 0.50, 0.80), (r5, 1.25, 0.86), (r, 0.65, 0.84)]
+            else:
+                seq = [(r, 1.00, 0.90), (r5, 0.75, 0.84), (rh, 0.75, 0.86), (r5, 0.75, 0.82), (r, 0.65, 0.86)]
+            for p, d, v in seq:
+                t_bass.add(p, d, v)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         r = ["A1", "B1", "F#1", "E1"][(bar // 2) % 4]
+        rh, r5 = hi_b[r], fifth_b[r]
         t_bass.seek(b0)
-        t_bass.add(r, 1.25, 0.82)
-        t_bass.add(r, 1.25, 0.76)
-        t_bass.add(r, 0.90, 0.74)
+        m4 = bar % 4
+        if m4 == 0:
+            seq = [(r, 1.25, 0.82), (r, 1.25, 0.76), (r, 0.90, 0.74)]
+        elif m4 == 1:
+            seq = [(r, 1.25, 0.82), (r5, 1.25, 0.78), (rh, 0.90, 0.76)]
+        elif m4 == 2:
+            seq = [(r, 1.50, 0.84), (r5, 1.00, 0.76), (r, 0.90, 0.76)]
+        else:
+            seq = [(r, 1.00, 0.82), (r5, 0.75, 0.78), (rh, 0.75, 0.78), (r5, 0.90, 0.76)]
+        for p, d, v in seq:
+            t_bass.add(p, d, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
         r = ["F#1", "G#1", "D#1", "C#1"][(bar // 2) % 4]
+        rh, r5 = hi_b[r], fifth_b[r]
         t_bass.seek(b0)
-        t_bass.add(r, 1.25, 0.92)
-        t_bass.add(r, 0.75, 0.82)
-        t_bass.add(r, 1.25, 0.90)
-        t_bass.add(r, 0.65, 0.84)
+        m4 = (bar + 1) % 4
+        if m4 == 0:
+            seq = [(r, 1.25, 0.92), (r, 0.75, 0.82), (r, 1.25, 0.90), (r, 0.65, 0.84)]
+        elif m4 == 1:
+            seq = [(r, 1.25, 0.92), (r5, 0.75, 0.84), (r, 1.00, 0.90), (rh, 0.90, 0.86)]
+        elif m4 == 2:
+            seq = [(r, 1.50, 0.94), (r, 0.50, 0.82), (r5, 1.25, 0.88), (r, 0.65, 0.86)]
+        else:
+            seq = [(r, 1.00, 0.92), (r5, 0.75, 0.86), (rh, 0.75, 0.88), (r5, 0.75, 0.84), (r, 0.65, 0.88)]
+        for p, d, v in seq:
+            t_bass.add(p, d, v)
 
+    dnb_kits = [
+        [(0.00, "C2", 0.98), (0.50, "F#4", 0.56), (1.00, "D3", 0.94), (1.50, "F#4", 0.52), (1.75, "D3", 0.52), (2.25, "F#4", 0.56), (2.50, "C2", 0.92), (3.00, "D3", 0.96), (3.50, "A4", 0.64), (3.75, "F#4", 0.48)],
+        [(0.00, "C2", 0.96), (0.50, "F#4", 0.54), (1.00, "D3", 0.94), (1.50, "C2", 0.74), (1.75, "D3", 0.56), (2.25, "F#4", 0.56), (2.50, "C2", 0.92), (2.75, "C2", 0.70), (3.00, "D3", 0.96), (3.50, "F#4", 0.56), (3.75, "D3", 0.54)],
+        [(0.00, "C2", 0.98), (0.25, "F#4", 0.46), (0.75, "F#4", 0.54), (1.00, "D3", 0.96), (1.50, "F#4", 0.52), (2.00, "C2", 0.84), (2.25, "D3", 0.54), (2.50, "C2", 0.90), (3.00, "D3", 0.96), (3.50, "A4", 0.66)],
+        [(0.00, "C2", 0.98), (0.50, "F#4", 0.58), (1.00, "D3", 0.96), (1.50, "D3", 0.56), (1.75, "C2", 0.78), (2.25, "D3", 0.60), (2.50, "C2", 0.94), (3.00, "D3", 0.98), (3.25, "D3", 0.64), (3.50, "D3,A4", 0.80), (3.75, "C2", 0.76)],
+    ]
+    half_kits = [
+        [(0.0, "C2", 0.94), (1.0, "F#4", 0.52), (2.0, "D3", 0.92), (3.0, "F#4", 0.56), (3.5, "C2", 0.74)],
+        [(0.0, "C2", 0.94), (0.75, "F#4", 0.48), (1.5, "C2", 0.70), (2.0, "D3", 0.94), (3.0, "A4", 0.60), (3.5, "D3", 0.56)],
+    ]
+    kit_78 = [
+        [(0.0, "C2", 0.86), (0.75, "F#4", 0.54), (1.50, "D3", 0.82), (2.25, "F#4", 0.52), (2.75, "C2", 0.74), (3.00, "A4", 0.58)],
+        [(0.0, "C2", 0.88), (0.50, "F#4", 0.50), (1.00, "C2", 0.72), (1.50, "D3", 0.84), (2.00, "F#4", 0.54), (2.50, "D3", 0.76), (3.00, "F#4", 0.58)],
+        [(0.0, "C2", 0.86), (0.75, "A4", 0.58), (1.50, "D3", 0.86), (2.25, "C2", 0.76), (2.75, "D3", 0.64), (3.25, "F#4", 0.52)],
+        [(0.0, "C2", 0.90), (0.75, "F#4", 0.56), (1.50, "D3", 0.86), (2.00, "D3", 0.62), (2.50, "C2", 0.80), (3.00, "D3,A4", 0.78)],
+    ]
     for bar in range(40):
         b0 = B_S2 + bar * 4
-        if 18 <= bar < 30:
-            hits = [(0.0, "C2", 0.94), (1.0, "F#4", 0.52), (2.0, "D3", 0.92), (3.0, "F#4", 0.56), (3.5, "C2", 0.74)]
-        else:
-            hits = [
-                (0.00, "C2", 0.98), (0.50, "F#4", 0.56), (1.00, "D3", 0.94), (1.50, "F#4", 0.52),
-                (1.75, "D3", 0.52), (2.25, "F#4", 0.56), (2.50, "C2", 0.92), (3.00, "D3", 0.96),
-                (3.50, "A4", 0.64), (3.75, "F#4", 0.48),
-            ]
+        hits = half_kits[bar % 2] if (18 <= bar < 30) else dnb_kits[bar % 4]
         for off, p, v in hits:
             t_kit.seek(b0 + off)
             t_kit.add(p, 0.20, v)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        for off, p, v in [(0.0, "C2", 0.86), (0.75, "F#4", 0.54), (1.50, "D3", 0.82), (2.25, "F#4", 0.52), (2.75, "C2", 0.74), (3.00, "A4", 0.58)]:
+        for off, p, v in kit_78[bar % 4]:
             t_kit.seek(b0 + off)
             t_kit.add(p, 0.20, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
-        for off, p, v in [
-            (0.00, "C2", 0.98), (0.50, "F#4", 0.56), (1.00, "D3", 0.94), (1.50, "F#4", 0.52),
-            (1.75, "D3", 0.52), (2.25, "F#4", 0.56), (2.50, "C2", 0.92), (3.00, "D3", 0.96),
-            (3.50, "A4", 0.64), (3.75, "F#4", 0.48),
-        ]:
+        for off, p, v in dnb_kits[(bar + 1) % 4]:
             t_kit.seek(b0 + off)
             t_kit.add(p, 0.20, v)
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
+            "title": "F# Lydian Canopy — Arctic, Iberia, Cajun & Broadcast",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v25 (live z120 pin 9c0a9d7b): keeps t3's 440-beat (224.0 s) F# Lydian "
-            "Canopy form showcasing all 25/25 verified z118 modes: talkdrum-* x5 patches (tama, "
-            "dundun, sabar, shekere, caxixi), inline dubpre x5 (tubbyhp, rotaryiso, tubepre, "
-            "ukstepper, shakascoop), inline soundsys x5 (dubchord, spacehorn, dubsiren, springslap, "
-            "subdrop), inline librarycut x5 (noirstr, hauntedflute, crimevibes, occultorgan, "
-            "fuzzbass), and inline britishfolk x5 (concertina, melodeon, dulcitone, hammerdulcimer, "
-            "tinwhistle)."
+            "Demo Tape t3 v27 (live z121 pin 526ece25): 440-beat (224.0 s) F# Lydian Canopy "
+            "(5/4 acoustic canopy -> 4/4 Liquid DnB with halftime bridge -> 7/8 A-Major gallop -> "
+            "hushed 5/4 valley -> DnB return & coda) upgraded with evolving 4-bar DnB & 7/8 kit "
+            "breaks and evolving 4-bar octave/fifth walking basslines, showcasing all 20/20 "
+            "verified newly live z121 modes: arctic-* x5 patches (topshur, igil, shoor, qilaut, "
+            "chatkhan), iberia-* x5 patches (alboka, dulzaina, txistu, rabel, zambomba), inline "
+            "cajun x5 (washtub, lapsteel, cajunfiddle, frottoir, titfer), and all 5 broadcast FX "
+            "modes (piratefm, mediumwave, vinylradio, walkie, dubcast)."
         ),
         "event_stable": True,
         "tempo": [
