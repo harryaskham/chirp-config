@@ -106,10 +106,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Pacific, Glass & Synth-Pedal Rondo — Polynesian Aerophones, Singing Glass Harps & Analog Synth Pedals",
+        "title": "B Phrygian Nordic Crate, Heatbox & Freezer Rondo — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers",
         "track": 6,
         "year": 2026,
-        "genre": "Pacific Aerophone, Crystallophone & Synth-Pedal Rondo",
+        "genre": "Nordic Folk, Crate-Kit, Heatbox & Sound-Freezer Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 68, "meter": "7/4"},
@@ -125,8 +125,8 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+5.5dB"},
-                    {"kind": "highshelf", "cutoff": "6200Hz", "q": 0.707, "gain": "-6.5dB"},
+                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "+7.5dB"},
+                    {"kind": "highshelf", "cutoff": "4800Hz", "q": 0.707, "gain": "-8.5dB"},
                 ],
             },
             {"type": "gain", "gain": "+2.2dB"},
@@ -134,55 +134,94 @@ song = {
         ]
     },
     "tracks": [
-        # 1. Polynesia Putorino — Maori wooden bugle-flute carrying A dawn + full A & A' motif
-        {"name": "polynesia_putorino_motif", "patch": "polynesia-putorino", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_30},
-        # 2. Polynesia Koauau — Maori intimate wooden flute grounding A, C & A'
-        {"name": "polynesia_koauau_body", "patch": "polynesia-koauau", "gain": "-9.5dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_30},
-        # 3. Glassharp (Glassharp) — wet-finger singing crystal rims in A & A'
-        {"name": "glassharp_crystal_a", "patch": "glassharp-glassharp", "gain": "-10.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_30},
-        # 4. Glassharp Pyrophone — singing-flame glass pipes entering after 14b dawn & A'
-        {"name": "glassharp_pyrophone_a", "patch": "glassharp-pyrophone", "gain": "-11.0dB", "score": rest(14) + A_CHORD_42 + rest(210) + A_CHORD_30},
-        # 5. Glassharp Glassmarimba — percussive tempered glass bars doubling A (after 14b) & A'
-        {"name": "glassharp_glassmarimba_a", "patch": "glassharp-glassmarimba", "gain": "-9.5dB", "score": rest(14) + A_MEL_42 + rest(210) + A_MEL_30},
-        # 6. Limitbox RS124 P-Bass anchor across A (after 14b), B, B' & A'
-        {"name": "limitbox_rs124_bass", "patch": "limitbox-rs124", "gain": "-6.0dB", "score": rest(14) + A_PED_42 + B_BASS_64 + rest(82) + B_BASS_64 + A_PED_30},
-        # 7. Synthpedal SYB-3 — Boss resonant bass synth pedal across B, C & exact B'
-        {"name": "synthpedal_syb3_bass", "patch": "synthpedal-syb3", "gain": "-10.5dB", "score": rest(56) + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + rest(30)},
-        # 8. Synthpedal Microsynth — 1980 EHX sub-octave & resonant sweep lead in B & exact B'
-        {"name": "synthpedal_microsynth_lead", "patch": "synthpedal-microsynth", "gain": "-10.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30)},
-        # 9. Limitbox Compex TR-909 pocket in B & exact B'
-        {"name": "limitbox_compex_909", "patch": "limitbox-compex", "gain": "-5.5dB", "score": rest(56) + B_909_64 + rest(82) + B_909_64 + rest(30)},
-        # 10. Polynesia Toere — Tahitian carved hardwood slit drum syncopation in B & exact B'
-        {"name": "polynesia_toere_sync", "patch": "polynesia-toere", "gain": "-9.0dB", "score": rest(56) + B_SYNC_64 + rest(82) + B_SYNC_64 + rest(30)},
-        # 11. Polynesia Pate — Samoan deep hollow log slit percussion riff in B & exact B'
-        {"name": "polynesia_pate_riff", "patch": "polynesia-pate", "gain": "-9.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
-        # 12. Synthpedal Blue Box — 1974 MXR two-octave-down CMOS glitch fuzz chords in B & exact B'
-        {"name": "synthpedal_bluebox_chords", "patch": "synthpedal-bluebox", "gain": "-11.5dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30)},
-        # 13. Synthpedal Bit Commander — EQD four-voice square-wave synth stabs in B & exact B'
-        {"name": "synthpedal_bitcommander_stab", "patch": "synthpedal-bitcommander", "gain": "-11.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30)},
-        # 14. Synthpedal Data Corrupter — EQD PLL master/sub accents in B & exact B'
-        {"name": "synthpedal_datacorrupter_b", "patch": "synthpedal-datacorrupter", "gain": "-12.0dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30)},
-        # 15. Dibox REDDI P-Bass purely in C
-        {"name": "dibox_reddi_bass_c", "patch": "dibox-reddi", "gain": "-6.5dB", "score": rest(120) + C_BASS_50 + rest(126)},
-        # 16. Polynesia Noseflute — Polynesian bamboo nose flute purely in C & hushed D whispers
+        # 1. Nordicfolk Langeleik — Norwegian spruce drone zither carrying A dawn + full A & A' motif
+        {"name": "nordicfolk_langeleik_motif", "patch": "nordicfolk-langeleik", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_30},
+        # 2. Nordicfolk Bukkehorn — Norwegian mountain horn grounding A, C & A'
+        {"name": "nordicfolk_bukkehorn_body", "patch": "nordicfolk-bukkehorn", "gain": "-9.5dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_30},
+        # 3. Heatbox Mutator — British dual stereo VCF on Rhodes in A & A'
+        {"name": "heatbox_mutator_a", "patch": "heatbox-mutator", "gain": "-10.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_30},
+        # 4. Heatbox Analog Heat — multimode analog warmth on Juno entering after 14b dawn & A'
+        {"name": "heatbox_analogheat_a", "patch": "heatbox-analogheat", "gain": "-11.0dB", "score": rest(14) + A_CHORD_42 + rest(210) + A_CHORD_30},
+        # 5. Nordicfolk Kokle — Latvian carved psaltery doubling A (after 14b) & A'
+        {"name": "nordicfolk_kokle_a", "patch": "nordicfolk-kokle", "gain": "-9.5dB", "score": rest(14) + A_MEL_42 + rest(210) + A_MEL_30},
+        # 6. Heatbox OTO BOUM P-Bass anchor across A (after 14b), B, B' & A'
+        {"name": "heatbox_otoboum_bass", "patch": "heatbox-otoboum", "gain": "-6.0dB", "score": rest(14) + A_PED_42 + B_BASS_64 + rest(82) + B_BASS_64 + A_PED_30},
+        # 7. Cratekit Jazzbrush — smoky midnight brush pulse in A (after 14b) & A'
+        {"name": "cratekit_jazzbrush_a", "patch": "cratekit-jazzbrush", "gain": "-9.5dB", "score": rest(14) + ("C2,F#2/1.5b@0.76 D2/2b@0.72 C2/1.5b@0.76 D2,A#2/2b@0.72 " * 6) + rest(210) + ("C2,F#2/1.5b@0.76 D2/2b@0.72 C2/1.5b@0.76 D2,A#2/2b@0.72 " * 4) + rest(2)},
+        # 8. Heatbox Sherman — 1997 dual-VCF + FM sample-mangler lead in B & exact B'
+        {"name": "heatbox_sherman_lead", "patch": "heatbox-sherman", "gain": "-10.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30)},
+        # 9. Cratekit MPC3000 + ASR-10 + Dustbreak + Swampkit pocket in B & exact B'
+        {"name": "cratekit_mpc3000_b", "patch": "cratekit-mpc3000", "gain": "-5.5dB", "score": rest(56) + B_909_64 + rest(82) + B_909_64 + rest(30)},
+        {"name": "cratekit_asr10_b", "patch": "cratekit-asr10", "gain": "-9.0dB", "score": rest(56) + B_909_64 + rest(82) + B_909_64 + rest(30)},
+        {"name": "cratekit_dustbreak_b", "patch": "cratekit-dustbreak", "gain": "-9.0dB", "score": rest(56) + B_SYNC_64 + rest(82) + B_SYNC_64 + rest(30)},
+        {"name": "cratekit_swampkit_b", "patch": "cratekit-swampkit", "gain": "-8.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
+        # 10. Heatbox Frostwave — Australian screaming resonant filter riff in B & exact B'
+        {"name": "heatbox_frostwave_b", "patch": "heatbox-frostwave", "gain": "-11.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
+        # 11. Inline Crushbox x5 (biscuit, geiger, bitmap, ottobit, bugcrusher) in B & exact B'
         {
-            "name": "polynesia_noseflute_cd",
-            "patch": "polynesia-noseflute",
+            "name": "z117_crushbox_biscuit_geiger_b",
+            "patch": {
+                "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "wurli"}}], "amp": "4ms 0 1 190ms"},
+                "fx": [
+                    {"type": "crushbox", "kind": "biscuit", "bits": 0.64, "downsample": 0.48, "tone": 0.66, "drive": 0.52, "spread": 0.66, "mix": 0.80},
+                    {"type": "crushbox", "kind": "geiger", "bits": 0.62, "downsample": 0.46, "tone": 0.64, "drive": 0.50, "spread": 0.66, "mix": 0.62},
+                ],
+            },
+            "gain": "-11.0dB",
+            "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30),
+        },
+        {
+            "name": "z117_crushbox_bitmap_ottobit_bug_b",
+            "patch": {
+                "synth": {"layers": ["saw"], "amp": "4ms 0 1 180ms"},
+                "fx": [
+                    {"type": "crushbox", "kind": "bitmap", "bits": 0.62, "downsample": 0.46, "tone": 0.68, "drive": 0.50, "spread": 0.66, "mix": 0.72},
+                    {"type": "crushbox", "kind": "ottobit", "bits": 0.60, "downsample": 0.44, "tone": 0.66, "drive": 0.48, "spread": 0.66, "mix": 0.62},
+                    {"type": "crushbox", "kind": "bugcrusher", "bits": 0.58, "downsample": 0.42, "tone": 0.66, "drive": 0.48, "spread": 0.66, "mix": 0.54},
+                ],
+            },
+            "gain": "-11.5dB",
+            "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30),
+        },
+        # 12. Heatbox OTO BOUM bass continuation purely in C
+        {"name": "heatbox_otoboum_bass_c", "patch": "heatbox-otoboum", "gain": "-6.5dB", "score": rest(120) + C_BASS_50 + rest(126)},
+        # 13. Nordicfolk Seljefloyte — Norwegian willow overtone flute purely in C & hushed D whispers
+        {
+            "name": "nordicfolk_seljefloyte_cd",
+            "patch": "nordicfolk-seljefloyte",
             "gain": "-9.5dB",
             "score": rest(120) + C_ARP_50 + "B3/4b@0.26 r/4b D#4/4b@0.28 r/4b F#4/4b@0.26 r/4b B3/4b@0.24 r/4b " + rest(94),
         },
-        # 17. Glassharp Verrophone — vertical borosilicate tube organ purely in C & hushed D
+        # 14. Nordicfolk Hummel through inline Freezebox (ehxfreeze + superego + pluspedal) purely in C & hushed D
         {
-            "name": "glassharp_verrophone_cd",
-            "patch": "glassharp-verrophone",
+            "name": "z117_hummel_freezebox_trio_cd",
+            "patch": {
+                "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "hummel", "wood": 0.74, "sustain": 0.84, "spread": 0.72, "pluck": 0.52, "drone": 0.58, "shimmer": 0.60}}], "amp": "14ms 0 1 360ms"},
+                "fx": [
+                    {"type": "freezebox", "kind": "ehxfreeze", "sustain": 0.70, "gliss": 0.44, "tone": 0.66, "layer": 0.60, "spread": 0.72, "mix": 0.60},
+                    {"type": "freezebox", "kind": "superego", "sustain": 0.68, "gliss": 0.50, "tone": 0.66, "layer": 0.58, "spread": 0.72, "mix": 0.54},
+                    {"type": "freezebox", "kind": "pluspedal", "sustain": 0.70, "gliss": 0.42, "tone": 0.64, "layer": 0.58, "spread": 0.72, "mix": 0.50},
+                ],
+            },
             "gain": "-10.0dB",
             "score": rest(120) + C_CHORD_50 + "B3/8b@0.24 C4/8b@0.22 D#4/8b@0.24 B3/8b@0.20 " + rest(94),
         },
-        # 18. Glassharp Icebell — spun-crystal high bells purely in C
-        {"name": "glassharp_icebell_c", "patch": "glassharp-icebell", "gain": "-10.0dB", "score": rest(120) + C_BELL_50 + rest(126)},
-        # 19. Glassharp Glassmarimba agile counter-line purely in C
-        {"name": "glassharp_glassmarimba_c", "patch": "glassharp-glassmarimba", "gain": "-9.5dB", "score": rest(120) + C_HIGH_50 + rest(126)},
-        # 20. Hushed smooth zero-tremulant B-Phrygian midnight sine halo purely in D (170..202b @ 62 bpm 12/8)
+        # 15. Inline Freezebox Infinite + Darkstar on Nordicfolk Kokle purely in C
+        {
+            "name": "z117_kokle_infinite_darkstar_c",
+            "patch": {
+                "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "kokle", "wood": 0.70, "sustain": 0.82, "spread": 0.74, "pluck": 0.64, "drone": 0.44, "shimmer": 0.72}}], "amp": "8ms 0 1 320ms"},
+                "fx": [
+                    {"type": "freezebox", "kind": "infinite", "sustain": 0.72, "gliss": 0.42, "tone": 0.66, "layer": 0.60, "spread": 0.74, "mix": 0.58},
+                    {"type": "freezebox", "kind": "darkstar", "sustain": 0.74, "gliss": 0.44, "tone": 0.58, "layer": 0.60, "spread": 0.74, "mix": 0.52},
+                ],
+            },
+            "gain": "-10.0dB",
+            "score": rest(120) + C_BELL_50 + rest(126),
+        },
+        # 16. Nordicfolk Hummel agile counter-line purely in C
+        {"name": "nordicfolk_hummel_c", "patch": "nordicfolk-hummel", "gain": "-9.5dB", "score": rest(120) + C_HIGH_50 + rest(126)},
+        # 17. Hushed smooth zero-tremulant B-Phrygian midnight sine halo purely in D (170..202b @ 62 bpm 12/8)
         {
             "name": "midnight_phrygian_sine_halo",
             "patch": {"synth": {"layers": ["sine"], "amp": "120ms 0 1 600ms"}},
