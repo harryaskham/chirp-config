@@ -434,18 +434,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
+            "title": "F# Lydian Canopy — Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v19 (live z114 pin fe006e7a): keeps t3's 440-beat (224.0 s) F# Lydian "
-            "Canopy 2:4:3 metric-modulation form (80 bpm 5/4 -> 160 bpm 4/4 DnB + halftime bridge -> "
-            "120 bpm 7/8 A Lydian -> hushed 5/4 valley -> 160 bpm 4/4 return -> unified 25-beat 5/4 "
-            "coda) while showcasing all 20 newly live z114 modes (folkharp-* x5, shimmerbox x5 with "
-            "live shimmer/decay automation, silkroad x5 with live attack/ornament, and frameperc x5 "
-            "with live jingle/bend)."
+            "Demo Tape t3 v20 (live z115 pin efd14ad5): keeps t3's 440-beat (224.0 s) F# Lydian "
+            "Canopy 2:4:3 metric-modulation form while showcasing all 20 newly live z115 modes "
+            "(earlykeys-* x5 patches, inline medstring x5 with live pick/course/tremolo, inline "
+            "limitbox x5 with live drive/release, and inline dibox x5 studio DIs)."
         ),
         "event_stable": True,
         "tempo": [
@@ -457,93 +455,98 @@ def build_song() -> dict:
             {"at": f"{B_S6}b", "bpm": 80,  "meter": "5/4"},
         ],
         "tracks": [
-            # --- 1. SHIMMERBOX x4 ON GUITARS (+ 5TH AFTERNEATH ON SAUNG) ---
+            # --- 1. DIBOX x3 + LIMITBOX x4 ON GUITARS (5TH COMPEX ON KIT, REDDI ON BASS, NOBLE ON LAUD) ---
             {
-                "name": "canopy-mercury7-cathedra",
+                "name": "canopy-radialj48-altec436",
                 "gain": "-5.4dB",
                 "pan": -0.22,
-                "auto": {"dec": {"points": pts_list([(0, 0.46), (332, 0.88), (410, 0.82)])}},
+                "auto": {"rel": {"points": pts_list([(0, 0.40), (332, 0.88), (410, 0.80)])}},
                 "patch": {
                     "extends": "eguitar-lespaul",
                     "fx": [
+                        "dibox kind=radialj48 drive=0.54 body=0.66 air=0.68 pad=0.12 spread=0.74 mix=0.90",
                         {
-                            "type": "shimmerbox", "kind": "mercury7",
-                            "shimmer": 0.68,
-                            "decay": {"value": 0.42, "mod": [{"src": "auto.dec", "amount": 0.46}]},
-                            "tone": 0.70, "mod_rate": 0.50, "spread": 0.82, "mix": 0.58,
+                            "type": "limitbox", "kind": "altec436",
+                            "drive": 0.64,
+                            "release": {"value": 0.38, "mod": [{"src": "auto.rel", "amount": 0.48}]},
+                            "tone": 0.58, "iron": 0.74, "spread": 0.76, "mix": 0.86,
                         },
                     ],
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "bridge-polara-halo",
+                "name": "bridge-fishman-stalevel",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "patch": {
                     "extends": "eguitar-tele",
-                    "fx": ["shimmerbox kind=polara shimmer=0.66 decay=0.64 tone=0.72 mod_rate=0.46 spread=0.78 mix=0.52"],
+                    "fx": [
+                        "dibox kind=fishman drive=0.54 body=0.72 air=0.66 pad=0.10 spread=0.74 mix=0.92",
+                        "limitbox kind=stalevel drive=0.66 release=0.56 tone=0.60 iron=0.78 spread=0.74 mix=0.86",
+                    ],
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "dnb-bigsky-shimmer",
+                "name": "dnb-countryman-rs124",
                 "gain": "-5.0dB",
                 "pan": -0.14,
-                "auto": {"shm": {"points": pts_list([(60, 0.24), (132, 0.84), (220, 0.36), (362, 0.88)])}},
+                "auto": {"drv": {"points": pts_list([(60, 0.28), (132, 0.84), (220, 0.40), (362, 0.88)])}},
                 "patch": {
                     "extends": "eguitar-strat",
                     "fx": [
+                        "dibox kind=countryman drive=0.58 body=0.62 air=0.72 pad=0.10 spread=0.72 mix=0.92",
                         {
-                            "type": "shimmerbox", "kind": "bigsky",
-                            "shimmer": {"value": 0.28, "mod": [{"src": "auto.shm", "amount": 0.56}]},
-                            "decay": 0.68, "tone": 0.74, "mod_rate": 0.48, "spread": 0.80, "mix": 0.56,
+                            "type": "limitbox", "kind": "rs124",
+                            "drive": {"value": 0.40, "mod": [{"src": "auto.drv", "amount": 0.48}]},
+                            "release": 0.54, "tone": 0.62, "iron": 0.76, "spread": 0.74, "mix": 0.88,
                         },
                     ],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "dnb-slo-darkdream",
+                "name": "dnb-la3a-motorik",
                 "gain": "-5.4dB",
                 "pan": 0.20,
                 "patch": {
                     "extends": "eguitar-es335",
-                    "fx": ["shimmerbox kind=slo shimmer=0.62 decay=0.68 tone=0.58 mod_rate=0.54 spread=0.80 mix=0.50"],
+                    "fx": ["limitbox kind=la3a drive=0.68 release=0.46 tone=0.66 iron=0.68 spread=0.72 mix=0.88"],
                 },
                 "score": t_g4.finish(),
             },
 
-            # --- 2. FOLKHARP x5 (+ 5TH SHIMMERBOX AFTERNEATH ON SAUNG) ---
-            {"name": "canopy-folkharp-baroqueharp", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "folkharp-baroqueharp"}, "score": t_baroque.finish()},
-            {"name": "gallop-folkharp-paraguayan", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "folkharp-paraguayan"}, "score": t_paraguay.finish()},
-            {"name": "canopy-folkharp-konghou", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "folkharp-konghou"}, "score": t_konghou.finish()},
+            # --- 2. EARLYKEYS x5 (REUSING LIBGUARD-CLEAN PATCHES) ---
+            {"name": "canopy-earlykeys-tangentpiano", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "earlykeys-tangentpiano"}, "score": t_baroque.finish()},
+            {"name": "gallop-earlykeys-virginal", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "earlykeys-virginal"}, "score": t_paraguay.finish()},
+            {"name": "canopy-earlykeys-lautenwerck", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "earlykeys-lautenwerck"}, "score": t_konghou.finish()},
             {
-                "name": "bridge-folkharp-saung-afterneath",
+                "name": "bridge-earlykeys-clavicytherium",
                 "gain": "-5.4dB",
                 "pan": -0.12,
                 "patch": {
-                    "extends": "folkharp-saung",
-                    "fx": ["shimmerbox kind=afterneath shimmer=0.72 decay=0.76 tone=0.74 mod_rate=0.50 spread=0.84 mix=0.64"],
+                    "extends": "earlykeys-clavicytherium",
+                    "fx": ["shimmerbox kind=afterneath shimmer=0.66 decay=0.72 tone=0.72 mod_rate=0.50 spread=0.82 mix=0.56"],
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "canopy-folkharp-clarsach", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "folkharp-clarsach"}, "score": t_clarsach.finish()},
+            {"name": "canopy-earlykeys-muselar", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "earlykeys-muselar"}, "score": t_clarsach.finish()},
 
-            # --- 3. SILKROAD x5 (LIVE ATTACK & ORNAMENT AUTOMATION) ---
+            # --- 3. MEDSTRING x5 (INLINE WITH LIVE PICK, COURSE & TREMOLO AUTOMATION + NOBLE DI) ---
             {
-                "name": "canopy-silkroad-santur",
+                "name": "canopy-medstring-portuguesa",
                 "gain": "-5.6dB",
                 "pan": 0.24,
-                "auto": {"att": {"points": pts_list([(0, 0.44), (220, 0.90), (332, 0.60)])}},
+                "auto": {"trm": {"points": pts_list([(0, 0.30), (220, 0.88), (332, 0.56)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "silkroad",
-                            "silkroad": {
-                                "kind": "santur", "body": 0.72, "sustain": 0.78, "spread": 0.74,
-                                "attack": {"value": 0.40, "mod": [{"src": "auto.att", "amount": 0.50}]},
-                                "ornament": 0.54, "drone": 0.36,
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "portuguesa", "wood": 0.74, "sustain": 0.78, "spread": 0.74,
+                                "pick": 0.68, "course": 0.72,
+                                "tremolo": {"value": 0.28, "mod": [{"src": "auto.trm", "amount": 0.54}]},
                             },
                         }],
                         "amp": "a=2ms d=200ms s=0.84 r=160ms",
@@ -552,45 +555,59 @@ def build_song() -> dict:
                 "score": t_santur.finish(),
             },
             {
-                "name": "dnb-silkroad-kamancheh",
-                "gain": "-5.8dB",
-                "pan": -0.16,
-                "auto": {"orn": {"points": pts_list([(60, 0.36), (180, 0.86), (362, 0.82)])}},
+                "name": "dnb-medstring-laud-noble",
+                "gain": "-5.6dB",
+                "pan": -0.22,
+                "auto": {"crs": {"points": pts_list([(60, 0.42), (160, 0.88), (380, 0.86)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "silkroad",
-                            "silkroad": {
-                                "kind": "kamancheh", "body": 0.70, "sustain": 0.82, "spread": 0.72,
-                                "attack": 0.62,
-                                "ornament": {"value": 0.34, "mod": [{"src": "auto.orn", "amount": 0.52}]},
-                                "drone": 0.44,
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "laud", "wood": 0.78, "sustain": 0.82, "spread": 0.72,
+                                "pick": 0.62,
+                                "course": {"value": 0.40, "mod": [{"src": "auto.crs", "amount": 0.48}]},
+                                "tremolo": 0.36,
                             },
                         }],
-                        "amp": "a=12ms d=180ms s=0.88 r=160ms",
+                        "amp": "a=6ms d=200ms s=0.86 r=180ms",
                     },
+                    "fx": ["dibox kind=noble drive=0.62 body=0.76 air=0.58 pad=0.10 spread=0.72 mix=0.92"],
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "valley-silkroad-rebab",
+                "name": "valley-medstring-lavta",
                 "gain": "-5.8dB",
-                "pan": 0.12,
-                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "rebab", "body": 0.74, "sustain": 0.84, "spread": 0.72, "attack": 0.54, "ornament": 0.60, "drone": 0.46}}], "amp": "a=16ms d=220ms s=0.88 r=220ms"}},
+                "pan": 0.16,
+                "patch": {"synth": {"layers": [{"type": "medstring", "medstring": {"kind": "lavta", "wood": 0.76, "sustain": 0.84, "spread": 0.72, "pick": 0.56, "course": 0.68, "tremolo": 0.40}}], "amp": "a=12ms d=220ms s=0.88 r=220ms"}},
                 "score": t_rebab.finish(),
             },
             {
-                "name": "canopy-silkroad-tanbur",
+                "name": "canopy-medstring-battente",
                 "gain": "-6.0dB",
-                "pan": -0.14,
-                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "tanbur", "body": 0.76, "sustain": 0.82, "spread": 0.72, "attack": 0.58, "ornament": 0.50, "drone": 0.68}}], "amp": "a=8ms d=200ms s=0.88 r=200ms"}},
+                "pan": -0.18,
+                "patch": {"synth": {"layers": [{"type": "medstring", "medstring": {"kind": "battente", "wood": 0.74, "sustain": 0.80, "spread": 0.72, "pick": 0.64, "course": 0.74, "tremolo": 0.34}}], "amp": "a=6ms d=200ms s=0.86 r=200ms"}},
                 "score": t_tanbur.finish(),
             },
             {
-                "name": "dnb-silkroad-cumbus",
-                "gain": "-5.8dB",
-                "pan": -0.24,
-                "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "cumbus", "body": 0.68, "sustain": 0.72, "spread": 0.70, "attack": 0.74, "ornament": 0.52, "drone": 0.34}}], "amp": "a=2ms d=160ms s=0.82 r=140ms"}},
+                "name": "gallop-medstring-tzouras",
+                "gain": "-5.6dB",
+                "pan": 0.22,
+                "auto": {"pck": {"points": pts_list([(60, 0.44), (220, 0.90), (380, 0.74)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "tzouras", "wood": 0.70, "sustain": 0.72, "spread": 0.70,
+                                "pick": {"value": 0.42, "mod": [{"src": "auto.pck", "amount": 0.48}]},
+                                "course": 0.70, "tremolo": 0.40,
+                            },
+                        }],
+                        "amp": "a=2ms d=160ms s=0.82 r=140ms",
+                    },
+                },
                 "score": t_cumbus.finish(),
             },
 
@@ -659,8 +676,8 @@ def build_song() -> dict:
             },
 
             # --- 5. FOUNDATION (B15 BASS + TR-909 KIT) ---
-            {"name": "canopy-bass-b15", "gain": "-2.6dB", "pan": 0.0, "patch": {"extends": "bassamp-b15"}, "score": t_bass.finish()},
-            {"name": "canopy-kit-tr909", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909"}, "score": t_kit.finish()},
+            {"name": "canopy-bass-reddi", "gain": "-2.6dB", "pan": 0.0, "patch": {"extends": "bassamp-b15", "fx": ["dibox kind=reddi drive=0.64 body=0.74 air=0.52 pad=0.08 spread=0.40 mix=0.92"]}, "score": t_bass.finish()},
+            {"name": "canopy-kit-compex", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84"]}, "score": t_kit.finish()},
         ],
         "master": {
             "gain": "0.0dB",
