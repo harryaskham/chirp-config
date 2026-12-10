@@ -306,103 +306,128 @@ def build_song() -> dict:
     t_kanjira = Lane()   # S3 148 bpm & S5 jackfruit frame drum elastic gumki pitch-dip (live bend)
     t_pakhawaj = Lane()  # S1, S2, S3, S5 & S6 Dhrupad booming barrel-drum anchors
 
-    for start, bars in [(S1, 16), (S3, 16), (S5, 16)]:
+    ghatam_pats = [
+        [(0.5, "G3", 0.66), (1.25, "D4", 0.70), (2.25, "B3", 0.64), (3.5, "E4", 0.68)],
+        [(0.25, "G3", 0.64), (1.5, "E4", 0.70), (2.75, "D4", 0.66), (3.5, "B3", 0.68)],
+        [(0.5, "D4", 0.68), (1.25, "B3", 0.64), (2.0, "G3", 0.72), (3.25, "E4", 0.68)],
+        [(0.5, "G3", 0.68), (1.0, "B3", 0.62), (1.75, "D4", 0.72), (2.75, "E4", 0.68), (3.5, "D4", 0.70)],
+    ]
+    for si, (start, bars) in enumerate([(S1, 16), (S3, 16), (S5, 16)]):
         for bar in range(bars):
             b0 = start + bar * 4
-            for off, p, v in [(0.5, "G3", 0.66), (1.25, "D4", 0.70), (2.25, "B3", 0.64), (3.5, "E4", 0.68)]:
+            for off, p, v in ghatam_pats[(bar + si) % 4]:
                 t_ghatam.seek(b0 + off)
                 t_ghatam.add(p, 0.30, v)
 
-    for start, bars in [(S2, 16), (S6, 11)]:
+    tombak_pats = [
+        [(0.0, "E2", 0.80), (1.0, "B2", 0.68), (2.0, "E3", 0.74), (3.25, "B2", 0.72), (4.0, "E2", 0.66)],
+        [(0.0, "E2", 0.82), (1.5, "E3", 0.72), (2.5, "B2", 0.68), (3.5, "E3", 0.76), (4.0, "B2", 0.66)],
+        [(0.0, "B1", 0.78), (1.0, "E2", 0.74), (2.0, "B2", 0.70), (3.0, "E3", 0.76), (3.75, "B2", 0.70)],
+        [(0.0, "E2", 0.84), (0.75, "B2", 0.66), (1.5, "E3", 0.74), (2.5, "B2", 0.70), (3.25, "E3", 0.78), (4.0, "E2", 0.72)],
+    ]
+    for si, (start, bars) in enumerate([(S2, 16), (S6, 11)]):
         for bar in range(bars):
             b0 = start + bar * 4.5
-            for off, p, v in [(0.0, "E2", 0.80), (1.0, "B2", 0.68), (2.0, "E3", 0.74), (3.25, "B2", 0.72), (4.0, "E2", 0.66)]:
+            for off, p, v in tombak_pats[(bar + si) % 4]:
                 t_tombak.seek(b0 + off)
                 t_tombak.add(p, 0.34, v)
 
+    riq_4 = [
+        [(0.25, "D4", 0.62), (1.5, "G4", 0.68), (2.75, "D4", 0.64), (3.75, "A4", 0.66)],
+        [(0.5, "G4", 0.66), (1.75, "A4", 0.68), (2.5, "D4", 0.62), (3.5, "G4", 0.68)],
+        [(0.25, "A4", 0.64), (1.25, "D4", 0.66), (2.25, "G4", 0.70), (3.5, "D4", 0.64)],
+        [(0.25, "D4", 0.66), (1.0, "G4", 0.64), (2.0, "A4", 0.70), (3.0, "G4", 0.66), (3.75, "A4", 0.70)],
+    ]
+    riq_9 = [
+        [(0.75, "E4", 0.64), (2.25, "B4", 0.66), (3.75, "G4", 0.68)],
+        [(0.5, "G4", 0.64), (1.75, "E4", 0.68), (3.25, "B4", 0.68)],
+        [(0.75, "B4", 0.66), (2.0, "G4", 0.64), (3.5, "E4", 0.70)],
+    ]
     for bar in range(16):
         b0 = S1 + bar * 4
-        for off, p, v in [(0.25, "D4", 0.62), (1.5, "G4", 0.68), (2.75, "D4", 0.64), (3.75, "A4", 0.66)]:
+        for off, p, v in riq_4[bar % 4]:
             t_riq.seek(b0 + off)
             t_riq.add(p, 0.22, v)
     for bar in range(16):
         b0 = S2 + bar * 4.5
-        for off, p, v in [(0.75, "E4", 0.64), (2.25, "B4", 0.66), (3.75, "G4", 0.68)]:
+        for off, p, v in riq_9[bar % 3]:
             t_riq.seek(b0 + off)
             t_riq.add(p, 0.24, v)
     for bar in range(16):
         b0 = S5 + bar * 4
-        for off, p, v in [(0.25, "D4", 0.62), (1.5, "G4", 0.68), (2.75, "D4", 0.64), (3.75, "A4", 0.66)]:
+        for off, p, v in riq_4[(bar + 2) % 4]:
             t_riq.seek(b0 + off)
             t_riq.add(p, 0.22, v)
     for bar in range(11):
         b0 = S6 + bar * 4.5
-        for off, p, v in [(0.75, "E4", 0.64), (2.25, "B4", 0.66), (3.75, "G4", 0.68)]:
+        for off, p, v in riq_9[(bar + 1) % 3]:
             t_riq.seek(b0 + off)
             t_riq.add(p, 0.24, v)
 
-    for start in (S3, S5):
+    for si, start in enumerate((S3, S5)):
         for bar in range(16):
             b0 = start + bar * 4
-            for off, p, v in [(0.75, "G2", 0.74), (1.75, "D3", 0.68), (3.0, "G2", 0.76)]:
+            pat = [(0.75, "G2", 0.74), (1.75, "D3", 0.68), (3.0, "G2", 0.76)] if (bar + si) % 2 == 0 else [(0.5, "D3", 0.70), (2.0, "G2", 0.76), (3.25, "D3", 0.72)]
+            for off, p, v in pat:
                 t_kanjira.seek(b0 + off)
                 t_kanjira.add(p, 0.36, v)
 
-    for bar in range(16):
-        b0 = S1 + bar * 4
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("G1", 0.85, 0.82)
-        t_pakhawaj.seek(b0 + 2.0)
-        t_pakhawaj.add("D2", 0.75, 0.76)
-    for bar in range(16):
-        b0 = S2 + bar * 4.5
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("E1", 0.90, 0.80)
-        t_pakhawaj.seek(b0 + 2.5)
-        t_pakhawaj.add("B1", 0.80, 0.74)
-    for bar in range(16):
-        b0 = S3 + bar * 4
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("G1", 0.85, 0.82)
-        t_pakhawaj.seek(b0 + 2.0)
-        t_pakhawaj.add("D2", 0.75, 0.76)
-    for bar in range(16):
-        b0 = S5 + bar * 4
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("G1", 0.85, 0.82)
-        t_pakhawaj.seek(b0 + 2.0)
-        t_pakhawaj.add("D2", 0.75, 0.76)
-    for bar in range(11):
-        b0 = S6 + bar * 4.5
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("G1", 0.90, 0.80)
-        t_pakhawaj.seek(b0 + 2.5)
-        t_pakhawaj.add("D2", 0.80, 0.74)
+    for kind, start, bars, r0, r1 in [
+        ("4", S1, 16, "G1", "D2"),
+        ("9", S2, 16, "E1", "B1"),
+        ("4", S3, 16, "G1", "D2"),
+        ("4", S5, 16, "G1", "D2"),
+        ("9", S6, 11, "G1", "D2"),
+    ]:
+        for bar in range(bars):
+            if kind == "4":
+                b0 = start + bar * 4
+                if bar % 2 == 0:
+                    t_pakhawaj.seek(b0); t_pakhawaj.add(r0, 0.85, 0.82)
+                    t_pakhawaj.seek(b0 + 2.0); t_pakhawaj.add(r1, 0.75, 0.76)
+                else:
+                    t_pakhawaj.seek(b0); t_pakhawaj.add(r0, 0.75, 0.80)
+                    t_pakhawaj.seek(b0 + 1.5); t_pakhawaj.add("C2", 0.65, 0.72)
+                    t_pakhawaj.seek(b0 + 2.75); t_pakhawaj.add(r1, 0.70, 0.76)
+            else:
+                b0 = start + bar * 4.5
+                t_pakhawaj.seek(b0); t_pakhawaj.add(r0, 0.90, 0.80)
+                t_pakhawaj.seek(b0 + (2.5 if bar % 2 == 0 else 2.25)); t_pakhawaj.add(r1, 0.80, 0.74)
 
     # ------------------------------------------------------------------
-    # 5. FOUNDATION: MOTORIK BASS & TR-909 KIT (SILENT IN S4)
+    # 5. FOUNDATION: EVOLVING 4-BAR MOTORIK BASS & TR-909 KIT (SILENT IN S4)
     # ------------------------------------------------------------------
     t_bass = Lane()
     t_kit = Lane()
 
+    hi_b = {"G1": "G2", "C2": "C3", "D2": "D3", "E1": "E2", "F1": "F2"}
+    fifth_b = {"G1": "D2", "C2": "G2", "D2": "A2", "E1": "B1", "F1": "C2"}
     for bar in range(16):
         b0 = S1 + bar * 4
         r = ["G1", "C2", "D2", "E1"][(bar // 2) % 4]
+        rh, r5 = hi_b[r], fifth_b[r]
+        m = bar % 4
         for k in range(8):
+            p = rh if (m == 1 and k in (3, 7)) else (r5 if (m == 2 and k in (4, 6)) else ((rh if k != 5 else r5) if (m == 3 and k in (2, 5, 7)) else r))
             t_bass.seek(b0 + k * 0.5)
-            t_bass.add(r, 0.42, 0.88 if k % 2 == 0 else 0.74)
+            t_bass.add(p, 0.42, 0.88 if k % 2 == 0 else 0.74)
     for bar in range(16):
         b0 = S3 + bar * 4
         r = ["G1", "F1", "C2", "D2"][(bar // 2) % 4]
-        for k in range(4):
+        rh, r5 = hi_b[r], fifth_b[r]
+        seq = [r, r, r, r] if bar % 4 == 0 else ([r, r5, r, rh] if bar % 4 == 1 else ([r, r, rh, r5] if bar % 4 == 2 else [r, r5, rh, r5]))
+        for k, p in enumerate(seq):
             t_bass.seek(b0 + k)
-            t_bass.add(r, 0.82, 0.86)
+            t_bass.add(p, 0.82, 0.86)
     for bar in range(16):
         b0 = S5 + bar * 4
         r = ["G1", "C2", "D2", "E1"][(bar // 2) % 4]
+        rh, r5 = hi_b[r], fifth_b[r]
+        m = (bar + 1) % 4
         for k in range(8):
+            p = rh if (m == 1 and k in (3, 7)) else (r5 if (m == 2 and k in (4, 6)) else ((rh if k != 5 else r5) if (m == 3 and k in (2, 5, 7)) else r))
             t_bass.seek(b0 + k * 0.5)
-            t_bass.add(r, 0.42, 0.88 if k % 2 == 0 else 0.74)
+            t_bass.add(p, 0.42, 0.88 if k % 2 == 0 else 0.74)
 
     def add_motorik(start: float) -> None:
         pats = [
@@ -444,13 +469,14 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v18 (live z121 pin 526ece25): keeps t5's 380-beat (195.4 s) G-Major "
-            "Motorik / 9/8 E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian "
-            "valley form while showcasing all 15 newly live z116 modes: 5 new libguard-clean "
-            "glassharp-* patches (glassharp, verrophone, glassmarimba, icebell, pyrophone), all 5 "
-            "inline polynesia Pacific flutes & slit-drums (putorino, koauau, noseflute, toere, pate) "
-            "with live breath/wood/vibrato automation, and all 5 inline synthpedal stompboxes "
-            "(microsynth, bluebox, bitcommander, syb3, datacorrupter) with live sub/fuzz/filter."
+            "Demo Tape t5 v19 (live z121 pin 526ece25): 380-beat (195.4 s) G-Major Motorik / 9/8 "
+            "E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian valley upgraded "
+            "with evolving 4-bar Neu!-style octave/fifth motorik basslines and evolving 4-bar "
+            "percussion interplay, showcasing all 20/20 verified newly live z121 modes: "
+            "arctic-* x5 patches (topshur, igil, shoor, qilaut, chatkhan), iberia-* x5 patches "
+            "(alboka, dulzaina, txistu, rabel, zambomba), inline cajun x5 (washtub in motorik bass, "
+            "lapsteel, cajunfiddle, frottoir, titfer), and all 5 broadcast FX modes (piratefm, "
+            "mediumwave, vinylradio, walkie, dubcast)."
         ),
         "event_stable": True,
         "tempo": [
