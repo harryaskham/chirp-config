@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+      "reference": "chirpers — Eb-Mixolydian Cajun, Arctic, Iberia & Broadcast Scherzo — Broadcast, Cajun, Arctic & Iberia",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+        "title": "Eb-Mixolydian Cajun, Arctic, Iberia & Broadcast Scherzo — Broadcast, Cajun, Arctic & Iberia",
         "track": 4,
         "year": 2026
       },
