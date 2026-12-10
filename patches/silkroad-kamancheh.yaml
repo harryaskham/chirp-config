@@ -1,0 +1,20 @@
+{
+  "about": "Persian/Azerbaijani spherical mulberry fish-skin bowed spike fiddle with soulful tahrir vibrato",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkroad",
+        "silkroad": {
+          "kind": "kamancheh",
+          "body": 0.74,
+          "sustain": 0.8,
+          "spread": 0.72,
+          "attack": 0.62,
+          "ornament": 0.68,
+          "drone": 0.34
+        }
+      }
+    ],
+    "amp": "14ms 0 1 260ms"
+  }
+}

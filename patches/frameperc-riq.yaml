@@ -1,0 +1,20 @@
+{
+  "about": "Arabic/Egyptian inlaid rosewood tambourine with taut dum/tak skin and hammered brass zills",
+  "synth": {
+    "layers": [
+      {
+        "type": "frameperc",
+        "frameperc": {
+          "kind": "riq",
+          "cavity": 0.72,
+          "damp": 0.2,
+          "spread": 0.8,
+          "strike": 0.78,
+          "jingle": 0.88,
+          "bend": 0.32
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  }
+}

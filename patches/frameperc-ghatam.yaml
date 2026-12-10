@@ -1,0 +1,20 @@
+{
+  "about": "South Indian Carnatic terracotta clay pot with sharp fingertip rim ping and belly gumki",
+  "synth": {
+    "layers": [
+      {
+        "type": "frameperc",
+        "frameperc": {
+          "kind": "ghatam",
+          "cavity": 0.74,
+          "damp": 0.22,
+          "spread": 0.72,
+          "strike": 0.68,
+          "jingle": 0.6,
+          "bend": 0.42
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}

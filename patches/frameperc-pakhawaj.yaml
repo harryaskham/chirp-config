@@ -1,0 +1,20 @@
+{
+  "about": "North Indian Dhrupad ancient wet-dough barrel drum with booming bass and harmonic ring",
+  "synth": {
+    "layers": [
+      {
+        "type": "frameperc",
+        "frameperc": {
+          "kind": "pakhawaj",
+          "cavity": 0.78,
+          "damp": 0.18,
+          "spread": 0.7,
+          "strike": 0.34,
+          "jingle": 0.22,
+          "bend": 0.52
+        }
+      }
+    ],
+    "amp": "2ms 0 1 240ms"
+  }
+}

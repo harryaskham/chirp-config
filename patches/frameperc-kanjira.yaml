@@ -1,0 +1,20 @@
+{
+  "about": "South Indian jackfruit-frame hand drum with elastic gumki palm pitch dip and jingle pair",
+  "synth": {
+    "layers": [
+      {
+        "type": "frameperc",
+        "frameperc": {
+          "kind": "kanjira",
+          "cavity": 0.74,
+          "damp": 0.22,
+          "spread": 0.72,
+          "strike": 0.52,
+          "jingle": 0.52,
+          "bend": 0.68
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}

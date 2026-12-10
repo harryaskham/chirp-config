@@ -1297,3 +1297,18 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/folkharp-konghou.yaml` | `type: folkharp` | `konghou` | Tang-dynasty Chinese arched-bridge silk-string konghou harp | `chirpers14-t5` v9 |
 | `patches/folkharp-saung.yaml` | `type: folkharp` | `saung` | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard | `chirpers14-t5` v9 |
 | `patches/folkharp-baroqueharp.yaml` | `type: folkharp` | `baroqueharp` | 17th-century Italian arpa doppia / Welsh triple-strung gut baroque harp | `chirpers14-t5` v9 |
+
+## Silk Road Strings & Classical Hand Percussion (`silkroad`, `frameperc`, pin `fe006e7a`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/silkroad-santur.yaml` | `type: silkroad` | `santur` | Persian 72-string hammered trapezoidal walnut dulcimer with mezrab shimmer | `chirpers14-t8` v3 |
+| `patches/silkroad-kamancheh.yaml` | `type: silkroad` | `kamancheh` | Persian/Azerbaijani spherical mulberry fish-skin bowed spike fiddle | `chirpers14-t8` v3 |
+| `patches/silkroad-rebab.yaml` | `type: silkroad` | `rebab` | Arab/Malay 2-string coconut-shell parchment bowed spike fiddle | `chirpers14-t8` v3 |
+| `patches/silkroad-tanbur.yaml` | `type: silkroad` | `tanbur` | Kurdish/Persian sacred pear-body 3-string long-neck mystical drone lute | `chirpers14-t8` v3 |
+| `patches/silkroad-cumbus.yaml` | `type: silkroad` | `cumbus` | 1930 Turkish Zeynel Abidin spinning aluminum-resonator banjo-oud | `chirpers14-t8` v3 |
+| `patches/frameperc-ghatam.yaml` | `type: frameperc` | `ghatam` | South Indian Carnatic terracotta clay pot with sharp rim ping & belly gumki | `chirpers14-t8` v3 |
+| `patches/frameperc-tombak.yaml` | `type: frameperc` | `tombak` | Persian carved mulberry/walnut goblet zarb drum with deep tom & bak snap | `chirpers14-t8` v3 |
+| `patches/frameperc-riq.yaml` | `type: frameperc` | `riq` | Arabic/Egyptian inlaid rosewood tambourine with taut skin & brass zills | `chirpers14-t8` v3 |
+| `patches/frameperc-kanjira.yaml` | `type: frameperc` | `kanjira` | South Indian jackfruit-frame hand drum with elastic gumki palm pitch dip | `chirpers14-t8` v3 |
+| `patches/frameperc-pakhawaj.yaml` | `type: frameperc` | `pakhawaj` | North Indian Dhrupad ancient wet-dough barrel drum with booming bass ring | `chirpers14-t8` v3 |

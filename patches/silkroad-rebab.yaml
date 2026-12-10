@@ -1,0 +1,20 @@
+{
+  "about": "Arab/Malay 2-string coconut-shell parchment bowed spike fiddle with dark hollow resonance",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkroad",
+        "silkroad": {
+          "kind": "rebab",
+          "body": 0.76,
+          "sustain": 0.8,
+          "spread": 0.7,
+          "attack": 0.42,
+          "ornament": 0.48,
+          "drone": 0.38
+        }
+      }
+    ],
+    "amp": "14ms 0 1 280ms"
+  }
+}

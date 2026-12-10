@@ -1,0 +1,20 @@
+{
+  "about": "Persian 72-string hammered trapezoidal walnut dulcimer with crisp wooden mezrab shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkroad",
+        "silkroad": {
+          "kind": "santur",
+          "body": 0.74,
+          "sustain": 0.82,
+          "spread": 0.78,
+          "attack": 0.74,
+          "ornament": 0.68,
+          "drone": 0.44
+        }
+      }
+    ],
+    "amp": "6ms 0 1 280ms"
+  }
+}

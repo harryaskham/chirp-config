@@ -1,0 +1,20 @@
+{
+  "about": "1930 Turkish Zeynel Abidin spinning aluminum-resonator banjo-oud",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkroad",
+        "silkroad": {
+          "kind": "cumbus",
+          "body": 0.72,
+          "sustain": 0.68,
+          "spread": 0.76,
+          "attack": 0.84,
+          "ornament": 0.7,
+          "drone": 0.32
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

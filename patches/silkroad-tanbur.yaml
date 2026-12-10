@@ -1,0 +1,20 @@
+{
+  "about": "Kurdish/Persian sacred pear-body 3-string long-neck mystical drone lute",
+  "synth": {
+    "layers": [
+      {
+        "type": "silkroad",
+        "silkroad": {
+          "kind": "tanbur",
+          "body": 0.74,
+          "sustain": 0.78,
+          "spread": 0.74,
+          "attack": 0.64,
+          "ornament": 0.56,
+          "drone": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 260ms"
+  }
+}

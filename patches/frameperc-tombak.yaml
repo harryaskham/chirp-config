@@ -1,0 +1,20 @@
+{
+  "about": "Persian carved mulberry/walnut goblet zarb drum with deep tom and crisp bak snap",
+  "synth": {
+    "layers": [
+      {
+        "type": "frameperc",
+        "frameperc": {
+          "kind": "tombak",
+          "cavity": 0.74,
+          "damp": 0.24,
+          "spread": 0.7,
+          "strike": 0.56,
+          "jingle": 0.34,
+          "bend": 0.48
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}
