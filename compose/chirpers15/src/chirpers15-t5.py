@@ -421,6 +421,9 @@ def build_song() -> dict:
             t_melo.seek(S5 + bar * 4 + off)
             t_melo.add(p, d, 0.56)
 
+    def to_crate(s: str) -> str:
+        return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -431,7 +434,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v4 ('Bramble & Brass') on live z116 pin 68a98dc2: deeper GhostTown sub/dust/width balance + Augustus-Pablo dub melodica through King Tubby echo + vinylsim warp; weaves all three live z116 engines into swaggering "
+            "chirpers15-t5 v5 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -477,6 +480,7 @@ def build_song() -> dict:
                     "extends": "bassamp-acoustic360",
                     "fx": [
                         "filter kind=lp cutoff=700Hz",
+                        "heatbox kind=sherman drive=0.46 cutoff=0.60 env_amt=0.40 res=0.38 spread=0.16 mix=0.40",
                         "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
                         "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
                     ],
@@ -486,34 +490,47 @@ def build_song() -> dict:
 
             # --- 2. 92 BPM BRIGHTON BOOM-BAP DRUMS ---
             {
-                "name": "bramble-kit-808-compex",
-                "gain": "-2.6dB",
+                "name": "bramble-crate-mpc3000-otoboum",
+                "gain": "-1.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "drumbox-tr808",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "mpc3000", "room": 0.46, "sub": 0.86, "spread": 0.24, "grit": 0.24, "tune": 0.46, "snap": 0.74},
+                        }],
+                        "amp": "a=1ms d=180ms s=0.68 r=120ms",
+                    },
                     "fx": [
-                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.80",
-                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.74 noise=0.0 spread=0.14 mix=0.42",
+                        "heatbox kind=otoboum drive=0.50 cutoff=0.66 env_amt=0.44 res=0.36 spread=0.22 mix=0.46",
+                        "limitbox kind=compex drive=0.68 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.76",
                     ],
                 },
-                "score": t_808.finish(),
+                "score": to_crate(t_808.finish()),
             },
             {
-                "name": "bramble-kit-909-sp303",
-                "gain": "+0.6dB",
+                "name": "bramble-crate-dustbreak-heat",
+                "gain": "+0.9dB",
                 "pan": 0.04,
                 "patch": {
-                    "extends": "drumbox-tr909",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.66, "spread": 0.34, "grit": 0.26, "tune": 0.52, "snap": 0.78},
+                        }],
+                        "amp": "a=1ms d=170ms s=0.65 r=110ms",
+                    },
                     "fx": [
-                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
-                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                        "heatbox kind=analogheat drive=0.48 cutoff=0.70 env_amt=0.42 res=0.36 spread=0.28 mix=0.44",
+                        "lofibox kind=sp303 wobble=0.16 age=0.44 tone=0.78 noise=0.0 spread=0.30 mix=0.46",
+                        "limitbox kind=la3a drive=0.64 release=0.40 tone=0.74 iron=0.66 spread=0.26 mix=0.74",
                     ],
                 },
-                "score": t_909.finish(),
+                "score": to_crate(t_909.finish()),
             },
             {
                 "name": "bramble-ghatam-riq",
-                "gain": "-4.4dB",
+                "gain": "-2.6dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
@@ -594,7 +611,7 @@ def build_song() -> dict:
             },
             {
                 "name": "nordic-lur-swell",
-                "gain": "-6.2dB",
+                "gain": "-7.4dB",
                 "pan": -0.16,
                 "patch": {
                     "extends": "worldbrass-lur",
@@ -614,7 +631,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=4ms d=170ms s=0.80 r=140ms",
                     },
-                    "fx": ["limitbox kind=altec436 drive=0.64 release=0.50 tone=0.68 iron=0.72 spread=0.48 mix=0.76"],
+                    "fx": ["crushbox kind=bugcrusher bits=0.46 downsample=0.24 tone=0.68 drive=0.44 spread=0.46 mix=0.36", "heatbox kind=frostwave drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "limitbox kind=altec436 drive=0.64 release=0.50 tone=0.68 iron=0.72 spread=0.48 mix=0.74"],
                 },
                 "score": t_poli.finish(),
             },
@@ -630,7 +647,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=2ms d=140ms s=0.78 r=120ms",
                     },
-                    "fx": ["synthpedal kind=microsynth sub=0.46 fuzz=0.44 filter=0.58 res=0.44 spread=0.48 mix=0.28", "dibox kind=countryman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["crushbox kind=biscuit bits=0.46 downsample=0.24 tone=0.68 drive=0.44 spread=0.48 mix=0.36", "heatbox kind=mutator drive=0.44 cutoff=0.68 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84"],
                 },
                 "score": t_cumbus.finish(),
             },
@@ -646,7 +663,7 @@ def build_song() -> dict:
             },
             {
                 "name": "soviet-photoans-glass",
-                "gain": "-8.0dB",
+                "gain": "-9.4dB",
                 "pan": -0.28,
                 "auto": {"res": {"points": pts_list([(0, 0.42), (112, 0.86), (274, 0.50)])}},
                 "patch": {
@@ -669,7 +686,7 @@ def build_song() -> dict:
             },
             {
                 "name": "tack-ampico-chops",
-                "gain": "-7.0dB",
+                "gain": "-0.5dB",
                 "pan": 0.28,
                 "patch": {
                     "synth": {
@@ -683,7 +700,7 @@ def build_song() -> dict:
                         "amp": "a=2ms d=170ms s=0.78 r=140ms",
                     },
                     "fx": [
-                        "djfx kind=vinylsim depth=0.42 rate=0.36 tone=0.58 drive=0.28 spread=0.44 mix=0.40",
+                        "djfx kind=vinylsim depth=0.40 rate=0.36 tone=0.68 drive=0.32 spread=0.44 mix=0.38",
                         "lofibox kind=genloss wobble=0.46 age=0.46 tone=0.78 noise=0.0 spread=0.58 mix=0.54",
                         "echobox kind=dm2 time=0.38 feedback=0.32 mod_depth=0.28 tone=0.72 spread=0.64 mix=0.32",
                     ],
@@ -698,19 +715,26 @@ def build_song() -> dict:
                     "extends": "glassharp-pyrophone",
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
-                        "shimmerbox kind=afterneath shimmer=0.42 decay=0.58 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42",
+                        "freezebox kind=infinite sustain=0.58 gliss=0.42 tone=0.64 layer=0.56 spread=0.68 mix=0.48",
                     ],
                 },
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-polynesia-koauau",
-                "gain": "-8.8dB",
+                "name": "bramble-nordic-hummel-freeze",
+                "gain": "-7.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "polynesia-koauau",
+                    "synth": {
+                        "layers": [{
+                            "type": "nordicfolk",
+                            "nordicfolk": {"kind": "hummel", "wood": 0.72, "sustain": 0.84, "spread": 0.62, "pluck": 0.46, "drone": 0.50, "shimmer": 0.60},
+                        }],
+                        "amp": "a=8ms d=190ms s=0.84 r=200ms",
+                    },
                     "fx": [
-                        "echobox kind=sde3000 time=0.42 feedback=0.34 mod_depth=0.28 tone=0.64 spread=0.68 mix=0.34",
+                        "freezebox kind=superego sustain=0.54 gliss=0.42 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
+                        "echobox kind=sde3000 time=0.42 feedback=0.34 mod_depth=0.28 tone=0.62 spread=0.64 mix=0.34",
                     ],
                 },
                 "score": t_koau.finish(),
