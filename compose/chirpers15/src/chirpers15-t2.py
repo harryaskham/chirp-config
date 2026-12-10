@@ -459,8 +459,8 @@ tracks = [
             "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "langeleik", "wood": 0.72, "sustain": 0.88, "spread": 0.56, "pluck": 0.44, "drone": 0.68, "shimmer": 0.52}}], "amp": "24ms 0 1 420ms"},
             "fx": [{"type": "freezebox", "kind": "darkstar", "sustain": 0.78, "gliss": 0.44, "tone": 0.54, "layer": 0.62, "spread": 0.58, "mix": 0.68}],
         },
-        "gain": "-17.5dB",
-        "score": rest(120) + "E3/12b@0.38 C3/12b@0.36 B2/12b@0.34 " + rest(120),
+        "gain": "-8.0dB",
+        "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
     # 16b. Live z117 Synthpedal Blue Box + Crushbox Biscuit 8-bit OTO step-filter crunch in Switch-Up D
     {
