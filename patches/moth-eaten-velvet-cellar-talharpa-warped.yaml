@@ -1,6 +1,16 @@
 {
  "fx": [
   {
+   "depth": 0.42,
+   "drive": 0.3,
+   "kind": "cassette404",
+   "mix": 0.38,
+   "rate": 0.36,
+   "spread": 0.44,
+   "tone": 0.56,
+   "type": "djfx"
+  },
+  {
    "age": 0.42,
    "kind": "warpedvinyl",
    "mix": 0.58,
@@ -52,5 +62,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v1 (track cellar-talharpa-warped): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bw`): give the track that plays it `auto: {bw: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v4 (track cellar-talharpa-warped): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bw`): give the track that plays it `auto: {bw: \u2026}`, as the song does."
 }
