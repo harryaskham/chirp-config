@@ -1,0 +1,21 @@
+{
+  "about": "1974 MXR Blue Box two-octave-down CMOS glitch fuzz synth pedal FX (Engine Climb #116)",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "synthpedal",
+      "kind": "bluebox",
+      "sub": 0.78,
+      "fuzz": 0.74,
+      "filter": 0.44,
+      "res": 0.48,
+      "spread": 0.7,
+      "mix": 0.92
+    }
+  ]
+}

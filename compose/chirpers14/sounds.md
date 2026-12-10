@@ -1349,3 +1349,18 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/glassharp-glassmarimba.yaml` — struck tempered plate-glass marimba (`kind=glassmarimba`)
 - `patches/glassharp-icebell.yaml` — high-register spun-crystal ice bell (`kind=icebell`)
 - `patches/glassharp-pyrophone.yaml` — 1873 Kastner singing flame glass-pipe pyrophone (`kind=pyrophone`)
+
+## Polynesian Aerophones, Slit Drums & Analog Synth Pedals (`polynesia` & `synthpedal`, pin `68a98dc2`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/polynesia-putorino.yaml` | `type: polynesia` | `putorino` | Maori carved wooden bugle-flute with woody breath resonance | `chirpers14-t8` v4 |
+| `patches/polynesia-koauau.yaml` | `type: polynesia` | `koauau` | Maori intimate open-end breathy wooden flute | `chirpers14-t8` v4 |
+| `patches/polynesia-noseflute.yaml` | `type: polynesia` | `noseflute` | Polynesian vivo / fangufangu soft bamboo nose flute | `chirpers14-t8` v4 |
+| `patches/polynesia-toere.yaml` | `type: polynesia` | `toere` | Tahitian & Cook Islands carved hardwood slit drum | `chirpers14-t8` v4 |
+| `patches/polynesia-pate.yaml` | `type: polynesia` | `pate` | Samoan deep hollow log slit percussion | `chirpers14-t8` v4 |
+| `patches/synthpedal-microsynth.yaml` | `saw` + `synthpedal` | `microsynth` | 1980 EHX Micro Synthesizer sub-octave & resonant sweep pedal | `chirpers14-t8` v4 |
+| `patches/synthpedal-bluebox.yaml` | `saw` + `synthpedal` | `bluebox` | 1974 MXR Blue Box two-octave-down CMOS glitch fuzz pedal | `chirpers14-t8` v4 |
+| `patches/synthpedal-bitcommander.yaml` | `saw` + `synthpedal` | `bitcommander` | 2012 EQD Bit Commander four-voice square-wave synth pedal | `chirpers14-t8` v4 |
+| `patches/synthpedal-syb3.yaml` | `saw` + `synthpedal` | `syb3` | 1994 Boss SYB-3 resonant saw-and-filter bass synth pedal | `chirpers14-t8` v4 |
+| `patches/synthpedal-datacorrupter.yaml` | `saw` + `synthpedal` | `datacorrupter` | 2017 EQD Data Corrupter PLL master/sub/oscillator synth pedal | `chirpers14-t8` v4 |

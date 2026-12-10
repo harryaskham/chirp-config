@@ -1,0 +1,21 @@
+{
+  "about": "2012 EarthQuaker Bit Commander four-voice square-wave synth pedal FX (Engine Climb #116)",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "synthpedal",
+      "kind": "bitcommander",
+      "sub": 0.68,
+      "fuzz": 0.7,
+      "filter": 0.64,
+      "res": 0.54,
+      "spread": 0.74,
+      "mix": 0.92
+    }
+  ]
+}

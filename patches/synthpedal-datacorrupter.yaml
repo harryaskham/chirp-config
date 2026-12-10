@@ -1,0 +1,21 @@
+{
+  "about": "2017 EarthQuaker Data Corrupter PLL master/sub/oscillator synth pedal FX (Engine Climb #116)",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "synthpedal",
+      "kind": "datacorrupter",
+      "sub": 0.72,
+      "fuzz": 0.76,
+      "filter": 0.8,
+      "res": 0.64,
+      "spread": 0.78,
+      "mix": 0.92
+    }
+  ]
+}

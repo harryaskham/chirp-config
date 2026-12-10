@@ -1,0 +1,20 @@
+{
+  "about": "Maori putorino wooden bugle-flute (Engine Climb #115, live breath/wood/vibrato)",
+  "synth": {
+    "layers": [
+      {
+        "type": "polynesia",
+        "polynesia": {
+          "kind": "putorino",
+          "hall": 0.56,
+          "sustain": 0.78,
+          "spread": 0.74,
+          "breath": 0.62,
+          "wood": 0.7,
+          "vibrato": 0.54
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  }
+}

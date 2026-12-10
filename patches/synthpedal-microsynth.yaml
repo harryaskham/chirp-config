@@ -1,0 +1,21 @@
+{
+  "about": "1980 EHX Micro Synthesizer analog sub-octave & resonant sweep synth pedal FX (Engine Climb #116)",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "synthpedal",
+      "kind": "microsynth",
+      "sub": 0.64,
+      "fuzz": 0.66,
+      "filter": 0.72,
+      "res": 0.58,
+      "spread": 0.74,
+      "mix": 0.92
+    }
+  ]
+}

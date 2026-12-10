@@ -1,0 +1,20 @@
+{
+  "about": "Tahitian & Cook Islands toere carved hardwood slit drum (Engine Climb #115)",
+  "synth": {
+    "layers": [
+      {
+        "type": "polynesia",
+        "polynesia": {
+          "kind": "toere",
+          "hall": 0.44,
+          "sustain": 0.7,
+          "spread": 0.72,
+          "breath": 0.74,
+          "wood": 0.76,
+          "vibrato": 0.34
+        }
+      }
+    ],
+    "amp": "8ms 0 1 260ms"
+  }
+}

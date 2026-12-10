@@ -1,0 +1,21 @@
+{
+  "about": "1994 Boss SYB-3 resonant saw-and-filter bass synth pedal FX (Engine Climb #116)",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 220ms"
+  },
+  "fx": [
+    {
+      "type": "synthpedal",
+      "kind": "syb3",
+      "sub": 0.58,
+      "fuzz": 0.62,
+      "filter": 0.76,
+      "res": 0.66,
+      "spread": 0.76,
+      "mix": 0.92
+    }
+  ]
+}
