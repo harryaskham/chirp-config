@@ -1,0 +1,20 @@
+{
+  "about": "Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato",
+  "synth": {
+    "layers": [
+      {
+        "type": "gugak",
+        "gugak": {
+          "kind": "haegeum",
+          "hall": 0.56,
+          "sustain": 0.78,
+          "spread": 0.72,
+          "nonghyeon": 0.66,
+          "strike": 0.64,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

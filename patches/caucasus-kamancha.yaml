@@ -1,0 +1,20 @@
+{
+  "about": "4-string mulberry-and-sturgeon-skin Caucasus bowed spike fiddle with weeping mugham glides",
+  "synth": {
+    "layers": [
+      {
+        "type": "caucasus",
+        "caucasus": {
+          "kind": "kamancha",
+          "gorge": 0.56,
+          "sustain": 0.78,
+          "spread": 0.72,
+          "mugham": 0.64,
+          "bite": 0.68,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

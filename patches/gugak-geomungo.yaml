@@ -1,0 +1,20 @@
+{
+  "about": "Korean 6-string paulownia-and-chestnut bass zither struck with a bamboo suldae rod",
+  "synth": {
+    "layers": [
+      {
+        "type": "gugak",
+        "gugak": {
+          "kind": "geomungo",
+          "hall": 0.54,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "nonghyeon": 0.58,
+          "strike": 0.68,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

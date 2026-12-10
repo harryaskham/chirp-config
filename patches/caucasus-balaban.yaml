@@ -1,0 +1,20 @@
+{
+  "about": "Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics",
+  "synth": {
+    "layers": [
+      {
+        "type": "caucasus",
+        "caucasus": {
+          "kind": "balaban",
+          "gorge": 0.56,
+          "sustain": 0.78,
+          "spread": 0.7,
+          "mugham": 0.6,
+          "bite": 0.64,
+          "wood": 0.72
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

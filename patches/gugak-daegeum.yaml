@@ -1,0 +1,20 @@
+{
+  "about": "Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz",
+  "synth": {
+    "layers": [
+      {
+        "type": "gugak",
+        "gugak": {
+          "kind": "daegeum",
+          "hall": 0.56,
+          "sustain": 0.78,
+          "spread": 0.74,
+          "nonghyeon": 0.6,
+          "strike": 0.68,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

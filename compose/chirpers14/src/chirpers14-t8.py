@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t8 v5: 'A Lydian-Dominant Nordic Crate, Heatbox & Freezer Fugue — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers' (live z117 pin 7f14fe03).
+"""Generate chirpers14-t8 v7 (live z119 pin 0a63a1e4) — A Lydian-Dominant Gugak, Caucasus & Chord-Organ Fugue.
+
+Old doc: 'A Lydian-Dominant Nordic Crate, Heatbox & Freezer Fugue — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers' (live z117 pin 7f14fe03).
 
 Upgrades chirpers14-t8 from z116 to live z117 while keeping its signature 347-beat (~188 s)
 5/4 + 15/8 + 4/4 + 6/4 A-B-C-D-B'-A' rondo in A Lydian Dominant / C# Dorian / F#m9 / E Whole-Tone
@@ -107,11 +109,11 @@ C_PAD_56 = ("F#3,A3,C#4,E4,G#4/4b@0.72 D3,F#3,A3,C#4,E4/4b@0.70 " * 7)
 C_BASS_56 = ("F#1/2b@0.82 C#2/2b@0.78 D2/2b@0.80 C#2/2b@0.78 " * 7)
 
 tracks = [
-    # 1. Dubpre Shaka Scoop + Librarycut Fuzzbass anchoring A, B, C, B' & A'
+    # 1. Pure P-Bass sub-anchor + Gugak Geomungo silk rod-plucked bass across A, B, C, B' & A'
     {
-        "name": "dubpre_shakascoop_bass",
-        "patch": "dubpre-shakascoop",
-        "gain": "-6.5dB",
+        "name": "z119_pbass_sub_anchor",
+        "patch": {"synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "6ms 0 1 220ms"}},
+        "gain": "-6.0dB",
         "score": (
             rest(20)
             + (
@@ -124,13 +126,14 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    # 2. Britishfolk Concertina — Wheatstone English chromatic concertina carrying A, C & A'
-    {"name": "britishfolk_concertina_theme", "patch": "britishfolk-concertina", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
-    # 3. Librarycut Hauntedflute — 1971 De Wolfe folk-horror alto flute in A, hushed D & A'
+    {"name": "gugak_geomungo_bass", "patch": "gugak-geomungo", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    # 2. Gugak Haegeum — Korean two-string horsehair fiddle carrying A, C & A'
+    {"name": "gugak_haegeum_theme", "patch": "gugak-haegeum", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    # 3. Caucasus Balaban — Armenian/Azerbaijani apricot-wood duduk reed duet in A, hushed D & A'
     {
-        "name": "librarycut_hauntedflute_duet",
-        "patch": "librarycut-hauntedflute",
-        "gain": "-10.5dB",
+        "name": "caucasus_balaban_duet",
+        "patch": "caucasus-balaban",
+        "gain": "-9.5dB",
         "score": (
             A_MOTIF_60
             + rest(131)
@@ -138,11 +141,11 @@ tracks = [
             + rest(75) + A_MOTIF_45
         ),
     },
-    # 4. Dubpre Tubepre — 1978 Black Ark tube dub console on Wurli entering after 20b prelude, C & A'
+    # 4. Chordorgan Estey — 1898 Victorian parlor reed organ chords in A (after 20b), C & A'
     {
-        "name": "dubpre_tubepre_chords",
-        "patch": "dubpre-tubepre",
-        "gain": "-10.0dB",
+        "name": "chordorgan_estey_chords",
+        "patch": "chordorgan-estey",
+        "gain": "-9.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -150,11 +153,11 @@ tracks = [
             + rest(75) + C_PAD_56 + rest(111) + A_CHORD_45
         ),
     },
-    # 5. Librarycut Noirstr — 1969 KPM spy-thriller muted strings entering after 20b prelude & A'
+    # 5. Caucasus Kamancha — Azerbaijani silk-bowed spike fiddle harmonic bed in A (after 20b) & A'
     {
-        "name": "librarycut_noirstr_bed",
-        "patch": "librarycut-noirstr",
-        "gain": "-11.0dB",
+        "name": "caucasus_kamancha_bed",
+        "patch": "caucasus-kamancha",
+        "gain": "-10.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -162,10 +165,10 @@ tracks = [
             + rest(242) + A_CHORD_45
         ),
     },
-    # 6. Britishfolk Hammerdulcimer — English trapezoidal hammered dulcimer entering after 20b prelude, C & A'
+    # 6. Caucasus Panduri — Georgian 3-string fretted strum lute comping in A (after 20b), C & A'
     {
-        "name": "britishfolk_hammerdulcimer_comp",
-        "patch": "britishfolk-hammerdulcimer",
+        "name": "caucasus_panduri_comp",
+        "patch": "caucasus-panduri",
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -174,66 +177,36 @@ tracks = [
             + rest(75) + C_ARP_56 + rest(111) + A_COMP_45
         ),
     },
-    # 7. Inline Talkdrum Tama + Caxixi West African talking drum & woven shaker in A (after 20b) & A'
+    # 7. Gugak Janggu + Caucasus Dhol driving 5/4 in A (after 20b), 15/8 in B & exact B', and A'
     {
-        "name": "z118_talkdrum_tama_a",
-        "patch": {"synth": {"layers": [{"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.56, "strike": 0.68, "rattle": 0.54, "cavity": 0.68, "damp": 0.22, "spread": 0.68}}], "amp": "3ms 0 1 200ms"}},
-        "gain": "-8.0dB",
-        "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + rest(242) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9),
+        "name": "gugak_janggu_a",
+        "patch": "gugak-janggu",
+        "gain": "-7.0dB",
+        "score": rest(20) + ("A2/0.5b@0.80 E3/1b@0.74 D3/0.5b@0.78 A2/0.5b@0.72 C#3/1b@0.80 E3/0.5b@0.72 B2/1b@0.76 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.80 E3/1b@0.74 D3/0.5b@0.78 A2/0.5b@0.72 C#3/1b@0.80 E3/0.5b@0.72 B2/1b@0.76 " * 9),
     },
     {
-        "name": "z118_talkdrum_caxixi_a",
-        "patch": {"synth": {"layers": [{"type": "talkdrum", "talkdrum": {"kind": "caxixi", "squeeze": 0.42, "strike": 0.66, "rattle": 0.70, "cavity": 0.62, "damp": 0.20, "spread": 0.72}}], "amp": "2ms 0 1 160ms"}},
-        "gain": "-10.5dB",
-        "score": rest(20) + ("A4/0.5b@0.72 E4/1b@0.66 A4/0.5b@0.70 E4/0.5b@0.66 A4/1b@0.72 E4/0.5b@0.66 B4/1b@0.70 " * 8) + rest(242) + ("A4/0.5b@0.72 E4/1b@0.66 A4/0.5b@0.70 E4/0.5b@0.66 A4/1b@0.72 E4/0.5b@0.66 B4/1b@0.70 " * 9),
+        "name": "caucasus_dhol_b",
+        "patch": "caucasus-dhol",
+        "gain": "-6.5dB",
+        "score": rest(20) + ("A1/1.5b@0.78 E2/1b@0.74 A1/1.5b@0.78 G2/1b@0.74 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.78 E2/1b@0.74 A1/1.5b@0.78 G2/1b@0.74 " * 9),
     },
-    # 8. Soundsys Subdrop — UK 18-inch scoop-bin sub drop accents in A, B, B' & A'
+    # 8. Gugak Piri — Korean double-reed bamboo oboe blazing the 15/8 B & exact B' riff
+    {"name": "gugak_piri_b", "patch": "gugak-piri", "gain": "-9.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    # 9. Chordorgan Magnus + Bontempi + Chordette + Clavietta driving the 15/8 B & exact B' harmonic wall
+    {"name": "chordorgan_magnus_b", "patch": "chordorgan-magnus", "gain": "-9.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "chordorgan_bontempi_b", "patch": "chordorgan-bontempi", "gain": "-10.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "chordorgan_chordette_b", "patch": "chordorgan-chordette", "gain": "-10.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "chordorgan_clavietta_b", "patch": "chordorgan-clavietta", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    # 10. Caucasus Chonguri — Georgian 4-string fretless silk lute arpeggios in B, C & B'
+    {"name": "caucasus_chonguri_bc", "patch": "caucasus-chonguri", "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + C_DRONE_56 + rest(36) + B_SHIM_75 + rest(45)},
+    # 11. Gugak Daegeum — Korean large bamboo transverse flute with cheong membrane buzz in C & hushed D whispers
     {
-        "name": "soundsys_subdrop_weight",
-        "patch": "soundsys-subdrop",
-        "gain": "-10.0dB",
-        "score": rest(20) + ("A1/5b@0.76 " * 8) + ("C#1/7.5b@0.82 " * 10) + rest(92) + ("C#1/7.5b@0.82 " * 10) + ("A1/5b@0.76 " * 9),
-    },
-    # 9. Cratekit MPC3000 + Inline Talkdrum Dundun & Sabar & Shekere driving 15/8 in B & exact B'
-    {"name": "cratekit_mpc3000_b", "patch": "cratekit-mpc3000", "gain": "-6.0dB", "score": rest(60) + B_KIT_75 + rest(92) + B_KIT_75 + rest(45)},
-    {
-        "name": "z118_talkdrum_dundun_b",
-        "patch": {"synth": {"layers": [{"type": "talkdrum", "talkdrum": {"kind": "dundun", "squeeze": 0.58, "strike": 0.72, "rattle": 0.64, "cavity": 0.72, "damp": 0.20, "spread": 0.68}}], "amp": "3ms 0 1 200ms"}},
-        "gain": "-8.5dB",
-        "score": rest(60) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + rest(45),
-    },
-    {
-        "name": "z118_talkdrum_sabar_shekere_b",
-        "patch": {"synth": {"layers": [
-            {"type": "talkdrum", "talkdrum": {"kind": "sabar", "squeeze": 0.48, "strike": 0.76, "rattle": 0.58, "cavity": 0.66, "damp": 0.18, "spread": 0.70}},
-            {"type": "talkdrum", "talkdrum": {"kind": "shekere", "squeeze": 0.44, "strike": 0.66, "rattle": 0.72, "cavity": 0.64, "damp": 0.22, "spread": 0.74}},
-        ], "amp": "2ms 0 1 170ms"}},
+        "name": "gugak_daegeum_cd",
+        "patch": "gugak-daegeum",
         "gain": "-9.5dB",
-        "score": rest(60) + B_KIT_75 + rest(92) + B_KIT_75 + rest(45),
-    },
-    # 10. Librarycut Fuzzbass + Dubpre UKstepper driving B & exact B'
-    {"name": "librarycut_fuzzbass_b", "patch": "librarycut-fuzzbass", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
-    {"name": "dubpre_ukstepper_lead", "patch": "dubpre-ukstepper", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    # 11. Soundsys Dubchord + Dubsiren + Spacehorn + Springslap in B & exact B'
-    {"name": "soundsys_dubchord_b", "patch": "soundsys-dubchord", "gain": "-10.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "soundsys_dubsiren_b", "patch": "soundsys-dubsiren", "gain": "-13.0dB", "score": rest(60) + ("C#5/1.5b@0.72 r/6b " * 10) + rest(92) + ("C#5/1.5b@0.72 r/6b " * 10) + rest(45)},
-    {"name": "soundsys_spacehorn_b", "patch": "soundsys-spacehorn", "gain": "-12.0dB", "score": rest(60) + ("r/3.5b G#3/2b@0.74 r/2b " * 10) + rest(92) + ("r/3.5b G#3/2b@0.74 r/2b " * 10) + rest(45)},
-    {"name": "soundsys_springslap_b", "patch": "soundsys-springslap", "gain": "-11.5dB", "score": rest(60) + ("r/5.5b C#3/1b@0.78 r/1b " * 10) + rest(92) + ("r/5.5b C#3/1b@0.78 r/1b " * 10) + rest(45)},
-    # 12. Dubpre Tubbyhp + Rotaryiso + Librarycut Occultorgan + Britishfolk Melodeon in B & exact B'
-    {"name": "dubpre_tubbyhp_b", "patch": "dubpre-tubbyhp", "gain": "-11.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "dubpre_rotaryiso_b", "patch": "dubpre-rotaryiso", "gain": "-11.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "librarycut_occultorgan_b", "patch": "librarycut-occultorgan", "gain": "-11.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "britishfolk_melodeon_b", "patch": "britishfolk-melodeon", "gain": "-11.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    # 13. Britishfolk Dulcitone + Tinwhistle + Librarycut Crimevibes purely in C & hushed D whispers
-    {"name": "britishfolk_dulcitone_c", "patch": "britishfolk-dulcitone", "gain": "-9.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
-    {"name": "librarycut_crimevibes_c", "patch": "librarycut-crimevibes", "gain": "-10.0dB", "score": rest(135) + C_ARP_56 + rest(156)},
-    {
-        "name": "britishfolk_tinwhistle_cd",
-        "patch": "britishfolk-tinwhistle",
-        "gain": "-11.0dB",
         "score": rest(135) + C_MEL_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
-    # 14. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
+    # 12. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
     {"name": "valley_wholetone_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(191) + "E2,B2/18b@0.48 D2,A#2/18b@0.44 " + rest(120)},
 ]
 
@@ -241,10 +214,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Sound-System, British Folk & Library-Cut Fugue — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
+        "title": "A Lydian-Dominant Gugak, Caucasus & Chord-Organ Fugue — Gugak, Caucasus & Chord Organs",
         "track": 8,
         "year": 2026,
-        "genre": "Sound-System Dub, British Folk, Library-Cut & Talking-Drum 15/8 Rondo",
+        "genre": "Korean Gugak, Caucasus Mountain Folk & Free-Reed Chord-Organ 15/8 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 102, "meter": "5/4"},
@@ -260,11 +233,11 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+4.5dB"},
+                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+5.0dB"},
                     {"kind": "highshelf", "cutoff": "5800Hz", "q": 0.707, "gain": "-5.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+2.6dB"},
+            {"type": "gain", "gain": "+2.4dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },

@@ -1,0 +1,20 @@
+{
+  "about": "Korean double-headed hourglass shamanic drum (deep bukpyeon head and bamboo chae whip)",
+  "synth": {
+    "layers": [
+      {
+        "type": "gugak",
+        "gugak": {
+          "kind": "janggu",
+          "hall": 0.52,
+          "sustain": 0.74,
+          "spread": 0.7,
+          "nonghyeon": 0.44,
+          "strike": 0.74,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

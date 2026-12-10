@@ -1,0 +1,20 @@
+{
+  "about": "Western Georgian 4-string Gurian lute with short high-octave zili thumb string chimes",
+  "synth": {
+    "layers": [
+      {
+        "type": "caucasus",
+        "caucasus": {
+          "kind": "chonguri",
+          "gorge": 0.54,
+          "sustain": 0.78,
+          "spread": 0.74,
+          "mugham": 0.54,
+          "bite": 0.7,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

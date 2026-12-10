@@ -1,0 +1,20 @@
+{
+  "about": "Korean cylindrical bamboo double-reed oboe with bold shamanic bark",
+  "synth": {
+    "layers": [
+      {
+        "type": "gugak",
+        "gugak": {
+          "kind": "piri",
+          "hall": 0.54,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "nonghyeon": 0.62,
+          "strike": 0.72,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

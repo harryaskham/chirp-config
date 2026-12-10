@@ -1,0 +1,20 @@
+{
+  "about": "Georgian 3-string carved walnut mountain lute with crisp triple-strummed open fifths",
+  "synth": {
+    "layers": [
+      {
+        "type": "caucasus",
+        "caucasus": {
+          "kind": "panduri",
+          "gorge": 0.54,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "mugham": 0.52,
+          "bite": 0.7,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

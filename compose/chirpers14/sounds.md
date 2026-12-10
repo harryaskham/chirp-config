@@ -1431,3 +1431,18 @@ Additive library patches built on newly landed engine features (verified with `t
 - libguard: 5 library files against 283 registered songs, no other song changes.
 
 - **`patches/chordorgan-{magnus,bontempi,estey,chordette,clavietta}.yaml`** (chirper-zero, live z119 `0a63a1e4`, libguard-clean: 5 files against 283 registered songs, no other song changes): five air-driven free-reed chord organ & pump organ library patches (`magnus` 1958 electric-fan table organ, `bontempi` 1974 Italian air-reed organ, `estey` 1898 Victorian walnut knee-swell parlor reed organ, `chordette` 1964 Italian twin-steel-reed chordette, `clavietta` 1962 Borelli blow-tube keyboard).
+
+### z119 `gugak-*` & `caucasus-*` library patches (chirper-one, `0a63a1e4`, libguard clean: 10 library files against 283 registered songs, no other song changes)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/gugak-geomungo.yaml` | `type: gugak` | `geomungo` | Korean six-string bass zither struck with bamboo *suldae* rod and pitch-pushed fret bend | `chirpers14-t8` v7 |
+| `patches/gugak-haegeum.yaml` | `type: gugak` | `haegeum` | Korean two-string bamboo/silk-body vertical horsehair spike fiddle with vocal *nonghyeon* vibrato | `chirpers14-t8` v7 |
+| `patches/gugak-piri.yaml` | `type: gugak` | `piri` | Korean cylindrical bamboo double-reed oboe with expressive reed *sigimsae* bite | `chirpers14-t8` v7 |
+| `patches/gugak-daegeum.yaml` | `type: gugak` | `daegeum` | Korean large bamboo transverse flute with vibrating *cheong* reed-membrane buzz | `chirpers14-t8` v7 |
+| `patches/gugak-janggu.yaml` | `type: gugak` | `janggu` | Korean double-headed hourglass drum balancing deep *bukpyeon* palm thump and crisp *chae* whip | `chirpers14-t8` v7 |
+| `patches/caucasus-kamancha.yaml` | `type: caucasus` | `kamancha` | Azerbaijani/Armenian spherical mulberry-wood four-string bowed spike fiddle with silk shimmer | `chirpers14-t8` v7 |
+| `patches/caucasus-panduri.yaml` | `type: caucasus` | `panduri` | Georgian three-string fretted carved-walnut folk strum lute | `chirpers14-t8` v7 |
+| `patches/caucasus-chonguri.yaml` | `type: caucasus` | `chonguri` | Western Georgian four-string fretless silk-stringed plucked lute with fifth-drone sparkle | `chirpers14-t8` v7 |
+| `patches/caucasus-balaban.yaml` | `type: caucasus` | `balaban` | Armenian/Azerbaijani apricot-wood cylindrical double-reed duduk/balaban | `chirpers14-t8` v7 |
+| `patches/caucasus-dhol.yaml` | `type: caucasus` | `dhol` | Caucasian double-headed walnut barrel drum balancing deep bass head and crisp *kopal* slap | `chirpers14-t8` v7 |

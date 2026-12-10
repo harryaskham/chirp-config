@@ -1,0 +1,20 @@
+{
+  "about": "Double-headed Caucasus walnut barrel drum struck with curved kopal mallet and hazel tchipoti whip",
+  "synth": {
+    "layers": [
+      {
+        "type": "caucasus",
+        "caucasus": {
+          "kind": "dhol",
+          "gorge": 0.52,
+          "sustain": 0.74,
+          "spread": 0.7,
+          "mugham": 0.4,
+          "bite": 0.74,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}
