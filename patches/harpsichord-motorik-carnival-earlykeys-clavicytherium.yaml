@@ -1,0 +1,38 @@
+{
+ "about": "1480 Ulm Gothic upright vertical harpsichord \u2014 bright forward tower chime and cathedral salon air BANKED by tools/patchbank.py (10 Dec 2026) from Harpsichord Motorik Carnival v10 (track earlykeys-clavicytherium): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "kind": "afterneath",
+   "mix": 0.56,
+   "shimmer": 0.66,
+   "spread": 0.82,
+   "tone": 0.72,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "210ms",
+   "r": "220ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "earlykeys": {
+     "case_wood": 0.64,
+     "choir": 0.64,
+     "damp": 0.12,
+     "kind": "clavicytherium",
+     "quill": 0.8,
+     "room": 0.54,
+     "spread": 0.78
+    },
+    "type": "earlykeys"
+   }
+  ]
+ }
+}

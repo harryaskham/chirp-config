@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "160ms",
+   "r": "140ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "frameperc": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 0.58,
+        "src": "auto.bnd"
+       }
+      ],
+      "value": 0.3
+     },
+     "cavity": 0.74,
+     "damp": 0.22,
+     "jingle": 0.52,
+     "kind": "kanjira",
+     "spread": 0.7,
+     "strike": 0.6
+    },
+    "type": "frameperc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Harpsichord Motorik Carnival v10 (track frameperc-kanjira): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bnd`): give the track that plays it `auto: {bnd: \u2026}`, as the song does."
+}

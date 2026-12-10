@@ -1,0 +1,32 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "200ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "medstring": {
+     "course": 0.72,
+     "pick": 0.68,
+     "tremolo": {
+      "mod": [
+       {
+        "amount": 0.54,
+        "src": "auto.trm"
+       }
+      ],
+      "value": 0.28
+     }
+    },
+    "type": "medstring"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Harpsichord Motorik Carnival v10 (track medstring-portuguesa): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`trm`): give the track that plays it `auto: {trm: \u2026}`, as the song does."
+}
