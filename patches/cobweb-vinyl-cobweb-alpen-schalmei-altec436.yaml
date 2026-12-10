@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "drive": 0.64,
+   "kind": "altec436",
+   "mix": 0.78,
+   "release": 0.54,
+   "spread": 0.44,
+   "tone": 0.62,
+   "type": "limitbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "180ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "alpen": {
+     "bite": 0.42,
+     "kind": "schalmei",
+     "spread": 0.62,
+     "sustain": 0.8,
+     "tremolo": 0.46,
+     "wood": 0.74
+    },
+    "type": "alpen"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v8 (track cobweb-alpen-schalmei-altec436): every extends and override resolved, so it stands by itself."
+}

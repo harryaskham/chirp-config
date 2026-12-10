@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "decay": 0.66,
+   "kind": "slo",
+   "mix": 0.46,
+   "mod_rate": 0.48,
+   "shimmer": 0.44,
+   "spread": 0.72,
+   "tone": 0.66,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "16ms",
+   "d": "200ms",
+   "r": "180ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "alpen": {
+     "bellows": 0.72,
+     "bite": 0.5,
+     "kind": "buechel",
+     "sustain": 0.84,
+     "tremolo": 0.44,
+     "wood": 0.74
+    },
+    "type": "alpen"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v9 (track bramble-alpen-buechel-slo): every extends and override resolved, so it stands by itself."
+}

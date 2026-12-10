@@ -1,9 +1,17 @@
 {
  "fx": [
   {
+   "high": 0.52,
+   "low": 0.62,
+   "mix": 0.66,
+   "spread": 0.56,
+   "type": "splitbox",
+   "xover": 0.46
+  },
+  {
    "drive": 0.44,
    "high": 0.58,
-   "mix": 0.42,
+   "mix": 0.4,
    "spread": 0.56,
    "sub": 0.58,
    "sweep": 0.5,
@@ -54,5 +62,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v8 (track bramble-chordorgan-estey-tubbyhp): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v9 (track bramble-chordorgan-estey-tubbyhp): every extends and override resolved, so it stands by itself."
 }
