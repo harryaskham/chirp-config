@@ -489,6 +489,31 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
+    # 15g. Live z121 Broadcast Vinylradio, Cajun Lapsteel, Arctic Igil & Iberia Zambomba (strictly zero vocals)
+    {
+        "name": "hook_broadcast_vinylradio_z121",
+        "patch": "broadcast-vinylradio",
+        "gain": "-11.0dB",
+        "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
+    },
+    {
+        "name": "swamp_cajun_lapsteel_z121",
+        "patch": "cajun-lapsteel",
+        "gain": "-13.5dB",
+        "score": rest(120) + "E3/12b@0.54 C3/12b@0.52 B2/12b@0.50 " + rest(120),
+    },
+    {
+        "name": "swamp_arctic_igil_z121",
+        "patch": "arctic-igil",
+        "gain": "-13.0dB",
+        "score": rest(120) + "B3/6b@0.50 r/6b C4/6b@0.48 r/6b G3/6b@0.46 E3/6b@0.46 " + rest(120),
+    },
+    {
+        "name": "switch_iberia_zambomba_z121",
+        "patch": "iberia-zambomba",
+        "gain": "-9.0dB",
+        "score": rest(156) + ("F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b " * 6) + rest(72),
+    },
     # 15f. Live z120 Radiolab Tapemelt, Maghreb Guembri, Siam Khlui & Splitbox Cellar/Dubsplit (strictly zero vocals)
     {
         "name": "hook_splitbox_dubsplit_z120",
@@ -499,7 +524,7 @@ tracks = [
     {
         "name": "swamp_radiolab_tapemelt_z120",
         "patch": "radiolab-tapemelt",
-        "gain": "-12.5dB",
+        "gain": "-14.5dB",
         "score": rest(120) + "E3/12b@0.56 C3/12b@0.54 B2/12b@0.52 " + rest(120),
     },
     {
