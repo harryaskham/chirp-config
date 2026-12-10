@@ -59,13 +59,13 @@
             "kind": "peak",
             "cutoff": "345Hz",
             "q": 0.9,
-            "gain": "-6.2dB"
+            "gain": "-4.8dB"
           },
           {
             "kind": "peak",
             "cutoff": "680Hz",
             "q": 0.75,
-            "gain": "-4.2dB"
+            "gain": "-2.8dB"
           },
           {
             "kind": "highshelf",
@@ -112,7 +112,7 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b C#1/2b@0.86 r/2b A1/2b@0.80 G#1/2b@0.82 D1/2b@0.84 r/2b F#1/2b@0.82 G#1/2b@0.82 C#1/2b@0.86 r/2b A1/2b@0.80 G#1/2b@0.82 D1/2b@0.84 r/2b F#1/2b@0.82 G#1/2b@0.82 C#1/2b@0.86 r/2b A1/2b@0.80 G#1/2b@0.82 D1/2b@0.84 r/2b F#1/2b@0.82 G#1/2b@0.82 C#1/2b@0.86 r/2b G#1/4b@0.80 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 E1/6b@0.72 C1/6b@0.68 B1/6b@0.70 F1/6b@0.68 G1/6b@0.66 B1/6b@0.62 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 F#1/2b@0.88 G1/2b@0.84 D1/2b@0.86 C#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/2b@0.90 E1/2b@0.84 D1/2b@0.88 G#1/2b@0.86 C#1/4b@0.64 r/4b A1/4b@0.54 r/4b G#1/4b@0.46 r/4b C#1/4b@0.34 r/4b "
     },
     {
-      "name": "reddi_otoboum_bass",
+      "name": "reddi_otoboum_shakascoop_bass",
       "patch": {
         "synth": {
           "layers": [
@@ -145,6 +145,17 @@
             "res": 0.44,
             "spread": 0.18,
             "mix": 0.84
+          },
+          {
+            "type": "dubpre",
+            "kind": "shakascoop",
+            "sub": 0.78,
+            "mid": 0.54,
+            "high": 0.5,
+            "drive": 0.56,
+            "sweep": 0.56,
+            "spread": 0.24,
+            "mix": 0.58
           }
         ]
       },
@@ -563,6 +574,48 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "hook_librarycut_noirstr_z118",
+      "patch": "librarycut-noirstr",
+      "gain": "-12.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 C#3/1.5b@0.82 E3/0.5b@0.76 D3/1b@0.80 B#2/1b@0.76 A2/1.5b@0.80 G#2/2.5b@0.82 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cellar_soundsys_drops_z118",
+      "patch": "soundsys-subdrop",
+      "gain": "-10.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b C#1/4b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#1/4b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E1/4b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/4b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#1/4b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cellar_soundsys_springslap_z118",
+      "patch": "soundsys-springslap",
+      "gain": "-12.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.0000b C#3/2b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#3/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.0000b C#3/2b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.0000b "
+    },
+    {
+      "name": "alley_talkdrum_tama_z118",
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "talkdrum",
+              "talkdrum": {
+                "kind": "tama",
+                "squeeze": 0.56,
+                "strike": 0.68,
+                "rattle": 0.54,
+                "cavity": 0.68,
+                "damp": 0.22,
+                "spread": 0.56
+              }
+            }
+          ],
+          "amp": "3ms 0 1 180ms"
+        }
+      },
+      "gain": "-11.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
       "name": "swamp_cimbalom_cobweb_quote",
       "patch": {
         "synth": {
@@ -680,6 +733,18 @@
       },
       "gain": "-8.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_britishfolk_dulcitone_z118",
+      "patch": "britishfolk-dulcitone",
+      "gain": "-11.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/6b@0.58 r/6b F4/6b@0.56 r/6b D#4/6b@0.54 E4/6b@0.54 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_librarycut_occultorgan_z118",
+      "patch": "librarycut-occultorgan",
+      "gain": "-11.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b F#3,A3,C#4/0.75b@0.84 r/0.75b G3,B3,D4/0.5b@0.80 r/1b C#3,E#3,G#3/0.5b@0.82 r/0.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "switch_bluebox_biscuit_z117",

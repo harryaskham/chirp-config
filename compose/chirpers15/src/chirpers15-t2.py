@@ -262,14 +262,15 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_56 + DEEP_B_40 + DEEP_C_36 + DEEP_D_48 + DEEP_B_40 + DEEP_OUT_32,
     },
-    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox OTO BOUM warm boom-bap bus saturation
+    # 2. Tube P-Bass through Dibox REDDI + Heatbox OTO BOUM + live z118 Dubpre Shaka Scoop
     {
-        "name": "reddi_otoboum_bass",
+        "name": "reddi_otoboum_shakascoop_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
                 {"type": "heatbox", "kind": "otoboum", "drive": 0.62, "cutoff": 0.60, "env_amt": 0.42, "res": 0.44, "spread": 0.18, "mix": 0.84},
+                {"type": "dubpre", "kind": "shakascoop", "sub": 0.78, "mid": 0.54, "high": 0.50, "drive": 0.56, "sweep": 0.56, "spread": 0.24, "mix": 0.58},
             ],
         },
         "gain": "-9.5dB",
@@ -418,6 +419,32 @@ tracks = [
         "gain": "-14.0dB",
         "score": rest(80) + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
     },
+    # 12f. Live z118 Librarycut Noirstr 1969 KPM spy-thriller muted strings in Hook B & exact Hook B'
+    {
+        "name": "hook_librarycut_noirstr_z118",
+        "patch": "librarycut-noirstr",
+        "gain": "-12.0dB",
+        "score": rest(80) + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
+    },
+    # 12g. Live z118 Soundsys Subdrop & Springslap section drop accents + Talkdrum Tama ghost accents
+    {
+        "name": "cellar_soundsys_drops_z118",
+        "patch": "soundsys-subdrop",
+        "gain": "-10.5dB",
+        "score": rest(24) + "C#1/4b@0.76 " + rest(52) + "C#1/4b@0.80 " + rest(36) + "E1/4b@0.72 " + rest(32) + "F#1/4b@0.80 " + rest(44) + "C#1/4b@0.80 " + rest(68),
+    },
+    {
+        "name": "cellar_soundsys_springslap_z118",
+        "patch": "soundsys-springslap",
+        "gain": "-12.0dB",
+        "score": rest(78) + "C#3/2b@0.76 " + rest(76) + "F#3/2b@0.78 " + rest(46) + "C#3/2b@0.76 " + rest(70),
+    },
+    {
+        "name": "alley_talkdrum_tama_z118",
+        "patch": {"synth": {"layers": [{"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.56, "strike": 0.68, "rattle": 0.54, "cavity": 0.68, "damp": 0.22, "spread": 0.56}}], "amp": "3ms 0 1 180ms"}},
+        "gain": "-11.0dB",
+        "score": rest(24) + ("r/3b G#2/0.5b@0.68 C#3/0.5b@0.72 " * 14) + rest(76) + ("r/3b C#3/0.5b@0.72 F#3/0.5b@0.74 " * 12) + rest(72),
+    },
     # 13. Swamp Breakdown C (74 bpm, E Minor): Haunted Cimbalom carrying transposed Cobweb b2-turn callback (hushed for wide dynamic arc)
     {
         "name": "swamp_cimbalom_cobweb_quote",
@@ -462,7 +489,20 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
-    # 16b. Live z117 Synthpedal Blue Box + Crushbox Biscuit 8-bit OTO step-filter crunch in Switch-Up D
+    # 15d. Live z118 Britishfolk Dulcitone struck tuning-fork chimes in Swamp C
+    {
+        "name": "swamp_britishfolk_dulcitone_z118",
+        "patch": "britishfolk-dulcitone",
+        "gain": "-11.0dB",
+        "score": rest(120) + "E4/6b@0.58 r/6b F4/6b@0.56 r/6b D#4/6b@0.54 E4/6b@0.54 " + rest(120),
+    },
+    # 16b. Live z117/z118 Synthpedal Blue Box + Crushbox Biscuit + Librarycut Occultorgan in Switch-Up D
+    {
+        "name": "switch_librarycut_occultorgan_z118",
+        "patch": "librarycut-occultorgan",
+        "gain": "-11.5dB",
+        "score": rest(156) + WURLI_D_48 + rest(72),
+    },
     {
         "name": "switch_bluebox_biscuit_z117",
         "patch": {
@@ -542,8 +582,8 @@ song = {
                 "bands": [
                     {"kind": "highpass", "cutoff": "42Hz", "q": 0.707},
                     {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+1.0dB"},
-                    {"kind": "peak", "cutoff": "345Hz", "q": 0.9, "gain": "-6.2dB"},
-                    {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-4.2dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 0.9, "gain": "-4.8dB"},
+                    {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-2.8dB"},
                     {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "+5.6dB"},
                 ],
             },
