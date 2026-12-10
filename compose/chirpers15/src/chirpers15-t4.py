@@ -473,6 +473,31 @@ tracks = [
         "gain": "-15.0dB",
         "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
     },
+    # 15h. Live z121 Broadcast Mediumwave, Cajun Fiddle & Washtub & Arctic Chatkhan (strictly zero vocals)
+    {
+        "name": "hook_broadcast_mediumwave_z121",
+        "patch": "broadcast-mediumwave",
+        "gain": "-11.5dB",
+        "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
+    },
+    {
+        "name": "seance_cajun_cajunfiddle_z121",
+        "patch": "cajun-cajunfiddle",
+        "gain": "-14.5dB",
+        "score": rest(120) + "G4/5b@0.52 r/5b D5/5b@0.50 r/5b C5/5b@0.48 Bb4/10b@0.46 " + rest(117),
+    },
+    {
+        "name": "seance_arctic_chatkhan_z121",
+        "patch": "arctic-chatkhan",
+        "gain": "-14.5dB",
+        "score": rest(120) + "G3/10b@0.52 E3/10b@0.50 D3/15b@0.48 " + rest(117),
+    },
+    {
+        "name": "switch_cajun_washtub_z121",
+        "patch": "cajun-washtub",
+        "gain": "-8.5dB",
+        "score": rest(155) + ("Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 " * 6) + rest(69),
+    },
     # 15g. Live z120 Radiolab Wireharp & Lampshade, Maghreb Imzad & Splitbox Lathecut (strictly zero vocals)
     {
         "name": "hook_radiolab_wireharp_z120",
@@ -495,7 +520,7 @@ tracks = [
     {
         "name": "switch_splitbox_lathecut_z120",
         "patch": "splitbox-lathecut",
-        "gain": "-10.5dB",
+        "gain": "-8.0dB",
         "score": rest(155) + ("Ab3,C4,Eb4/4b@0.68 G3,Bb3,D4/4b@0.66 " * 6) + rest(69),
     },
     # 15f. Live z119 Gugak Haegeum, Chordorgan Bontempi & Caucasus Dhol (strictly zero vocals)
