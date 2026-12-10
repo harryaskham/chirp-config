@@ -1,0 +1,20 @@
+{
+  "about": "Basque twin-horn single-reed cane circular-breathing drone pipe (type: iberia, kind: alboka).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iberia",
+        "iberia": {
+          "kind": "alboka",
+          "pressure": 0.68,
+          "drone": 0.64,
+          "bite": 0.56,
+          "plaza": 0.64,
+          "sustain": 0.84,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=14ms d=190ms s=0.88 r=180ms"
+  }
+}

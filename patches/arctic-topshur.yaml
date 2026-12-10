@@ -1,0 +1,20 @@
+{
+  "about": "Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost.",
+  "synth": {
+    "layers": [
+      {
+        "type": "arctic",
+        "arctic": {
+          "kind": "topshur",
+          "stroke": 0.7,
+          "drone": 0.56,
+          "frost": 0.58,
+          "cedar": 0.68,
+          "sustain": 0.78,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.84 r=160ms"
+  }
+}

@@ -438,13 +438,13 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox",
+            "title": "Motorik 9/8 Carnival — Arctic, Iberia, Cajun & Broadcast",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v17 (live z120 pin 9c0a9d7b): keeps t5's 380-beat (195.4 s) G-Major "
+            "Demo Tape t5 v18 (live z121 pin 526ece25): keeps t5's 380-beat (195.4 s) G-Major "
             "Motorik / 9/8 E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian "
             "valley form while showcasing all 15 newly live z116 modes: 5 new libguard-clean "
             "glassharp-* patches (glassharp, verrophone, glassmarimba, icebell, pyrophone), all 5 "
@@ -462,300 +462,189 @@ def build_song() -> dict:
             {"at": f"{S6}b", "bpm": 108, "meter": "9/8"},
         ],
         "tracks": [
-            # --- 1. ALL 5 SOUNDSYS + ALL 5 INLINE DUBPRE HARDWARE PREAMPS (LAYERED ON GUITARS & SVT BASS) ---
-            # --- 1. RADIOLAB x4 (lampshade, wobbulator, testbank, wireharp) + SPLITBOX dubsplit & optimod (live z120) ---
             {
-                "name": "radiolab-lampshade",
-                "gain": "-6.2dB",
-                "pan": -0.20,
-                "auto": {"cl": {"points": pts_list([(0, 0.56), (96, 0.56), (170, 0.42), (290, 0.84), (380, 0.54)])}},
+                "name": "cajun-lapsteel-mediumwave",
+                "gain": "-5.6dB",
+                "pan": -0.22,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {
-                                "kind": "lampshade", "studio": 0.56, "sustain": 0.76, "spread": 0.70,
-                                "varispeed": 0.48, "oxide": 0.60,
-                                "clang": {"value": 0.62, "mod": [{"src": "auto.cl", "amount": 0.24}]},
-                            },
+                            "type": "cajun",
+                            "cajun": {"kind": "lapsteel", "porch": 0.60, "sustain": 0.80, "spread": 0.66, "swamp": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.62, "twang": 0.62},
                         }],
-                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
+                        "amp": "a=8ms d=190ms s=0.86 r=180ms",
                     },
-                    "fx": ["splitbox kind=dubsplit low=0.58 mid=0.66 high=0.62 xover=0.52 spread=0.68 mix=0.72"],
+                    "fx": ["broadcast kind=mediumwave band=0.60 spread=0.66 drive=0.62 tune=0.64 squelch=0.38 mix=0.72"],
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.9), (136, 0.5), (200, 0.85), (248, 0.3), (320, 0.9), (380, 0.4)])}},
                 "score": t_g1.finish(),
             },
             {
-                "name": "radiolab-wobbulator",
-                "gain": "-6.2dB",
-                "pan": 0.20,
-                "auto": {"vs": {"points": pts_list([(0, 0.46), (104, 0.52), (186, 0.36), (290, 0.82), (380, 0.50)])}},
+                "name": "cajun-cajunfiddle",
+                "gain": "-5.8dB",
+                "pan": 0.22,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {
-                                "kind": "wobbulator", "studio": 0.58, "sustain": 0.78, "spread": 0.72,
-                                "varispeed": {"value": 0.50, "mod": [{"src": "auto.vs", "amount": 0.26}]},
-                                "oxide": 0.64, "clang": 0.62,
-                            },
+                            "type": "cajun",
+                            "cajun": {"kind": "cajunfiddle", "porch": 0.62, "sustain": 0.82, "spread": 0.68, "swamp": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.28}]}, "bite": 0.60, "twang": 0.62},
                         }],
-                        "amp": "a=8ms d=180ms s=0.84 r=150ms",
+                        "amp": "a=14ms d=190ms s=0.86 r=190ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.85), (248, 0.4), (320, 0.9), (380, 0.5)])}},
                 "score": t_g2.finish(),
             },
             {
-                "name": "radiolab-testbank-optimod",
-                "gain": "-6.2dB",
-                "pan": -0.14,
+                "name": "cajun-frottoir-walkie",
+                "gain": "-6.4dB",
+                "pan": -0.18,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {
-                                "kind": "testbank", "studio": 0.54, "sustain": 0.76, "spread": 0.70,
-                                "varispeed": 0.44, "oxide": 0.64, "clang": 0.64,
-                            },
+                            "type": "cajun",
+                            "cajun": {"kind": "frottoir", "porch": 0.56, "sustain": 0.72, "spread": 0.66, "swamp": 0.62, "bite": 0.62, "twang": 0.58},
                         }],
-                        "amp": "a=8ms d=180ms s=0.84 r=150ms",
+                        "amp": "a=4ms d=170ms s=0.82 r=150ms",
                     },
-                    "fx": ["splitbox kind=optimod low=0.60 mid=0.66 high=0.64 xover=0.54 spread=0.66 mix=0.70"],
+                    "fx": ["broadcast kind=walkie band=0.58 spread=0.64 drive=0.58 tune=0.60 squelch=0.36 mix=0.68"],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "radiolab-wireharp",
-                "gain": "-6.4dB",
-                "pan": 0.14,
+                "name": "cajun-titfer",
+                "gain": "-6.2dB",
+                "pan": 0.18,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {
-                                "kind": "wireharp", "studio": 0.56, "sustain": 0.76, "spread": 0.70,
-                                "varispeed": 0.46, "oxide": 0.60, "clang": 0.66,
-                            },
+                            "type": "cajun",
+                            "cajun": {"kind": "titfer", "porch": 0.58, "sustain": 0.78, "spread": 0.68, "swamp": 0.60, "bite": 0.56, "twang": 0.60},
                         }],
-                        "amp": "a=4ms d=170ms s=0.82 r=140ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
-            # --- 2. SIAM x5 LIBRARY PATCHES (phin, sawduang, chapei, dannguyet, khlui; live z120) + SPLITBOX cellar ---
             {
-                "name": "siam-phin-cellar",
-                "gain": "-6.2dB",
-                "pan": 0.18,
-                "auto": {"tw": {"points": pts_list([(0, 0.54), (96, 0.54), (170, 0.38), (288, 0.84), (380, 0.48)])}},
+                "name": "arctic-topshur-piratefm",
+                "gain": "-5.8dB",
+                "pan": 0.20,
                 "patch": {
-                    "extends": "siam-phin",
+                    "extends": "arctic-topshur",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {
-                                "kind": "phin", "pluck": 0.74, "bend": 0.46,
-                                "twang": {"value": 0.60, "mod": [{"src": "auto.tw", "amount": 0.24}]},
-                                "body": 0.64, "sustain": 0.76, "spread": 0.68,
-                            },
+                            "type": "arctic",
+                            "arctic": {"kind": "topshur", "stroke": 0.70, "drone": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.26}]}, "frost": 0.58, "cedar": 0.68, "sustain": 0.80, "spread": 0.66},
                         }],
-                        "amp": "a=2ms d=170ms s=0.80 r=130ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=170ms",
                     },
-                    "fx": ["splitbox kind=cellar low=0.64 mid=0.64 high=0.58 xover=0.48 spread=0.66 mix=0.68"],
+                    "fx": ["broadcast kind=piratefm band=0.62 spread=0.68 drive=0.62 tune=0.64 squelch=0.36 mix=0.70"],
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.85), (248, 0.4), (380, 0.8)])}},
                 "score": t_clarsach.finish(),
             },
-            {"name": "siam-sawduang", "gain": "-6.2dB", "pan": -0.20, "patch": {"extends": "siam-sawduang"}, "score": t_paraguay.finish()},
+            {"name": "arctic-igil", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "arctic-igil"}, "score": t_paraguay.finish()},
             {
-                "name": "siam-chapei",
-                "gain": "-6.2dB",
-                "pan": 0.0,
-                "auto": {"bn": {"points": pts_list([(0, 0.44), (120, 0.44), (200, 0.72), (310, 0.52), (380, 0.40)])}},
+                "name": "arctic-shoor",
+                "gain": "-6.0dB",
+                "pan": 0.16,
                 "patch": {
-                    "extends": "siam-chapei",
+                    "extends": "arctic-shoor",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {
-                                "kind": "chapei", "pluck": 0.72,
-                                "bend": {"value": 0.46, "mod": [{"src": "auto.bn", "amount": 0.24}]},
-                                "twang": 0.58, "body": 0.70, "sustain": 0.78, "spread": 0.66,
-                            },
+                            "type": "arctic",
+                            "arctic": {"kind": "shoor", "stroke": 0.68, "drone": 0.44, "frost": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.28}]}, "cedar": 0.66, "sustain": 0.82, "spread": 0.68},
                         }],
-                        "amp": "a=3ms d=180ms s=0.82 r=150ms",
+                        "amp": "a=14ms d=190ms s=0.86 r=190ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.9), (320, 0.85), (380, 0.4)])}},
                 "score": t_konghou.finish(),
             },
-            {"name": "siam-dannguyet", "gain": "-6.2dB", "pan": 0.16, "patch": {"extends": "siam-dannguyet"}, "score": t_baroque.finish()},
-            {"name": "siam-khlui", "gain": "-6.0dB", "pan": -0.14, "patch": {"extends": "siam-khlui"}, "score": t_saung.finish()},
-            # --- 3. ALPEN x5 LIBRARY PATCHES (schwyzer, trychle, buechel, schalmei, raffele; live z120) + SPLITBOX lathecut ---
+            {"name": "arctic-qilaut", "gain": "-6.0dB", "pan": 0.16, "patch": {"extends": "arctic-qilaut"}, "score": t_baroque.finish()},
+            {"name": "arctic-chatkhan", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "arctic-chatkhan"}, "score": t_saung.finish()},
             {
-                "name": "alpen-schwyzer-lathecut",
-                "gain": "-6.0dB",
-                "pan": 0.22,
-                "auto": {"bt": {"points": pts_list([(0, 0.56), (96, 0.56), (170, 0.40), (280, 0.84)])}},
+                "name": "iberia-alboka-vinylradio",
+                "gain": "-5.8dB",
+                "pan": -0.18,
                 "patch": {
-                    "extends": "alpen-schwyzer",
+                    "extends": "iberia-alboka",
                     "synth": {
                         "layers": [{
-                            "type": "alpen",
-                            "alpen": {
-                                "kind": "schwyzer", "bellows": 0.72, "tremolo": 0.48,
-                                "bite": {"value": 0.58, "mod": [{"src": "auto.bt", "amount": 0.24}]},
-                                "wood": 0.68, "sustain": 0.80, "spread": 0.68,
-                            },
+                            "type": "iberia",
+                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.54, "plaza": 0.64, "sustain": 0.84, "spread": 0.66},
                         }],
-                        "amp": "a=10ms d=190ms s=0.86 r=160ms",
+                        "amp": "a=14ms d=190ms s=0.88 r=180ms",
                     },
-                    "fx": ["splitbox kind=lathecut low=0.62 mid=0.62 high=0.62 xover=0.50 spread=0.66 mix=0.66"],
+                    "fx": ["broadcast kind=vinylradio band=0.64 spread=0.66 drive=0.58 tune=0.64 squelch=0.34 mix=0.72"],
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.25), (136, 0.85), (248, 0.35), (380, 0.85)])}},
                 "score": t_santur.finish(),
             },
             {
-                "name": "alpen-trychle",
+                "name": "iberia-dulzaina",
                 "gain": "-6.2dB",
-                "pan": -0.22,
-                "auto": {"tr": {"points": pts_list([(32, 0.48), (140, 0.48), (220, 0.78), (320, 0.46)])}},
+                "pan": 0.20,
                 "patch": {
-                    "extends": "alpen-trychle",
+                    "extends": "iberia-dulzaina",
                     "synth": {
                         "layers": [{
-                            "type": "alpen",
-                            "alpen": {
-                                "kind": "trychle", "bellows": 0.74,
-                                "tremolo": {"value": 0.46, "mod": [{"src": "auto.tr", "amount": 0.24}]},
-                                "bite": 0.60, "wood": 0.70, "sustain": 0.80, "spread": 0.70,
-                            },
+                            "type": "iberia",
+                            "iberia": {"kind": "dulzaina", "pressure": {"value": 0.58, "mod": [{"src": "auto.x", "amount": 0.26}]}, "drone": 0.44, "bite": 0.56, "plaza": 0.66, "sustain": 0.82, "spread": 0.66},
                         }],
-                        "amp": "a=2ms d=190ms s=0.82 r=180ms",
+                        "amp": "a=12ms d=180ms s=0.86 r=170ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.2), (136, 0.9), (320, 0.8), (380, 0.4)])}},
                 "score": t_kamancheh.finish(),
             },
-            {"name": "alpen-buechel", "gain": "-6.0dB", "pan": -0.14, "patch": {"extends": "alpen-buechel"}, "score": t_rebab.finish()},
-            {"name": "alpen-schalmei", "gain": "-6.0dB", "pan": 0.18, "patch": {"extends": "alpen-schalmei"}, "score": t_tanbur.finish()},
-            {"name": "alpen-raffele", "gain": "-6.0dB", "pan": -0.18, "patch": {"extends": "alpen-raffele"}, "score": t_cumbus.finish()},
-            # --- 4. RADIOLAB tapemelt + MAGHREB x4 (mandole, imzad, ghaita, qraqeb; live z120) ---
+            {"name": "iberia-txistu", "gain": "-6.0dB", "pan": -0.14, "patch": {"extends": "iberia-txistu"}, "score": t_rebab.finish()},
+            {"name": "iberia-rabel", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "iberia-rabel"}, "score": t_tanbur.finish()},
+            {"name": "iberia-zambomba", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "iberia-zambomba"}, "score": t_cumbus.finish()},
+            {"name": "arctic-qilaut-claypulse", "gain": "-6.6dB", "pan": -0.22, "patch": {"extends": "arctic-qilaut"}, "score": t_ghatam.finish()},
+            {"name": "iberia-zambomba-carnival", "gain": "-6.2dB", "pan": 0.22, "patch": {"extends": "iberia-zambomba"}, "score": t_tombak.finish()},
             {
-                "name": "radiolab-tapemelt",
-                "gain": "-6.0dB",
-                "pan": -0.18,
-                "auto": {"ox": {"points": pts_list([(0, 0.54), (110, 0.54), (190, 0.80), (290, 0.48)])}},
+                "name": "cajun-frottoir-pulse",
+                "gain": "-7.0dB",
+                "pan": -0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {
-                                "kind": "tapemelt", "studio": 0.58, "sustain": 0.76, "spread": 0.70,
-                                "varispeed": 0.54,
-                                "oxide": {"value": 0.60, "mod": [{"src": "auto.ox", "amount": 0.26}]},
-                                "clang": 0.62,
-                            },
+                            "type": "cajun",
+                            "cajun": {"kind": "frottoir", "porch": 0.54, "sustain": 0.70, "spread": 0.68, "swamp": 0.64, "bite": 0.60, "twang": 0.58},
                         }],
-                        "amp": "a=6ms d=170ms s=0.82 r=140ms",
-                    },
-                },
-                "score": t_ghatam.finish(),
-            },
-            {
-                "name": "maghreb-mandole",
-                "gain": "-6.2dB",
-                "pan": 0.18,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {
-                                "kind": "mandole", "courtyard": 0.52, "sustain": 0.74, "spread": 0.70,
-                                "trance": 0.54, "bite": 0.68, "skin": 0.66,
-                            },
-                        }],
-                        "amp": "a=3ms d=170ms s=0.80 r=140ms",
-                    },
-                },
-                "score": t_tombak.finish(),
-            },
-            {
-                "name": "maghreb-imzad",
-                "gain": "-6.4dB",
-                "pan": -0.22,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {
-                                "kind": "imzad", "courtyard": 0.54, "sustain": 0.76, "spread": 0.70,
-                                "trance": 0.58, "bite": 0.64, "skin": 0.68,
-                            },
-                        }],
-                        "amp": "a=12ms d=180ms s=0.84 r=150ms",
+                        "amp": "a=2ms d=160ms s=0.80 r=140ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
+            {"name": "arctic-chatkhan-flick", "gain": "-6.8dB", "pan": 0.24, "patch": {"extends": "arctic-chatkhan"}, "score": t_kanjira.finish()},
+            {"name": "iberia-rabel-anchor", "gain": "-6.4dB", "pan": 0.0, "patch": {"extends": "iberia-rabel"}, "score": t_pakhawaj.finish()},
             {
-                "name": "maghreb-ghaita",
-                "gain": "-6.4dB",
-                "pan": 0.22,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {
-                                "kind": "ghaita", "courtyard": 0.52, "sustain": 0.74, "spread": 0.70,
-                                "trance": 0.56, "bite": 0.68, "skin": 0.64,
-                            },
-                        }],
-                        "amp": "a=6ms d=170ms s=0.82 r=140ms",
-                    },
-                },
-                "score": t_kanjira.finish(),
-            },
-            {
-                "name": "maghreb-qraqeb",
-                "gain": "-6.4dB",
-                "pan": 0.0,
-                "patch": {
-                    "synth": {
-                        "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {
-                                "kind": "qraqeb", "courtyard": 0.52, "sustain": 0.68, "spread": 0.70,
-                                "trance": 0.52, "bite": 0.72, "skin": 0.62,
-                            },
-                        }],
-                        "amp": "a=2ms d=150ms s=0.76 r=120ms",
-                    },
-                },
-                "score": t_pakhawaj.finish(),
-            },
-            # --- 5. MAGHREB GUEMBRI + MOTORIK BASS (live z120) ---
-            {
-                "name": "motorik-bass-maghreb-guembri",
-                "gain": "-1.4dB",
+                "name": "motorik-bass-cajun-washtub",
+                "gain": "-1.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [
+                            {"type": "osc", "wave": "sine", "level": 0.85},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.74, "spread": 0.0, "tone": 0.56, "growl": 0.44, "mute": 0.16}},
-                            {"type": "maghreb", "level": 0.62, "maghreb": {"kind": "guembri", "courtyard": 0.46, "sustain": 0.74, "spread": 0.48, "trance": 0.52, "bite": 0.68, "skin": 0.76}},
+                            {"type": "cajun", "level": 0.68, "cajun": {"kind": "washtub", "porch": 0.52, "sustain": 0.78, "spread": 0.48, "swamp": 0.60, "bite": 0.62, "twang": 0.56}},
                         ],
-                        "amp": "a=3ms d=180ms s=0.84 r=110ms",
+                        "amp": "a=4ms d=180ms s=0.86 r=140ms",
                     },
-                    "fx": ["splitbox kind=ukgarage low=0.72 mid=0.64 high=0.56 xover=0.46 spread=0.52 mix=0.74"],
+                    "fx": ["broadcast kind=dubcast band=0.62 spread=0.52 drive=0.58 tune=0.60 squelch=0.30 mix=0.74"],
                 },
                 "score": t_bass.finish(),
             },
             {
                 "name": "motorik-kit-compex",
-                "gain": "-2.4dB",
+                "gain": "-3.2dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "drumbox-tr909",
-                    "fx": [
-                        "limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84",
-                    ],
+                    "fx": ["limitbox kind=compex drive=0.62 release=0.52 tone=0.66 iron=0.64 spread=0.46 mix=0.74"],
                 },
                 "score": t_kit.finish(),
             },
@@ -763,12 +652,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-0.8dB",
-                "filter kind=hp cutoff=28Hz",
-                "filter kind=peak cutoff=62Hz q=0.90 gain=4.8dB",
-                "filter kind=lowshelf cutoff=150Hz gain=5.4dB",
-                "filter kind=peak cutoff=780Hz q=0.75 gain=-5.8dB",
-                "filter kind=highshelf cutoff=4600Hz gain=-6.4dB",
+                "gain gain=-2.0dB",
+                "filter kind=hp cutoff=26Hz",
+                "filter kind=peak cutoff=66Hz q=0.95 gain=2.2dB",
+                "filter kind=lowshelf cutoff=160Hz gain=2.8dB",
+                "filter kind=peak cutoff=820Hz q=0.80 gain=-0.4dB",
+                "filter kind=peak cutoff=2600Hz q=1.00 gain=-4.6dB",
+                "filter kind=highshelf cutoff=4200Hz gain=-9.4dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

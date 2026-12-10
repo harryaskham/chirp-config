@@ -1,0 +1,20 @@
+{
+  "about": "Basque 3-hole one-handed ebony fipple flute (type: iberia, kind: txistu) with crisp overblow brilliance.",
+  "synth": {
+    "layers": [
+      {
+        "type": "iberia",
+        "iberia": {
+          "kind": "txistu",
+          "pressure": 0.66,
+          "drone": 0.38,
+          "bite": 0.58,
+          "plaza": 0.64,
+          "sustain": 0.8,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.84 r=180ms"
+  }
+}

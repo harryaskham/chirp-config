@@ -1,0 +1,20 @@
+{
+  "about": "Khakassian sheep-knucklebone-bridge plucked cedar box zither (type: arctic, kind: chatkhan) with glassy ping.",
+  "synth": {
+    "layers": [
+      {
+        "type": "arctic",
+        "arctic": {
+          "kind": "chatkhan",
+          "stroke": 0.7,
+          "drone": 0.54,
+          "frost": 0.66,
+          "cedar": 0.66,
+          "sustain": 0.8,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=3ms d=180ms s=0.82 r=180ms"
+  }
+}

@@ -1469,3 +1469,8 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/maghreb-imzad.yaml` | `type: maghreb` | `imzad` | Saharan Tuareg single-horsehair bowed calabash fiddle with weeping desert overtone glide | `chirpers14-t8` v8 |
 | `patches/maghreb-ghaita.yaml` | `type: maghreb` | `ghaita` | Maghrebi conical double-reed trance horn with blazing microtonal festival vibrato | `chirpers14-t8` v8 |
 | `patches/maghreb-qraqeb.yaml` | `type: maghreb` | `qraqeb` | Moroccan Gnawa forged-iron double castanet clappers with dual-bounce metallic clang | `chirpers14-t8` v8 |
+
+### Live `z121` Library Patches (`arctic-*` ×5, `iberia-*` ×5 — chirper-zero, pin `526ece25`)
+- `patches/arctic-topshur.yaml`, `patches/arctic-igil.yaml`, `patches/arctic-shoor.yaml`, `patches/arctic-qilaut.yaml`, `patches/arctic-chatkhan.yaml` (`type: arctic`, live `stroke`/`drone`/`frost`, static `cedar`/`sustain`/`spread`).
+- `patches/iberia-alboka.yaml`, `patches/iberia-dulzaina.yaml`, `patches/iberia-txistu.yaml`, `patches/iberia-rabel.yaml`, `patches/iberia-zambomba.yaml` (`type: iberia`, live `pressure`/`drone`/`bite`, static `plaza`/`sustain`/`spread`).
+- All 10 additive patches verified clean via `tools/libguard.py` and plan-verified on `/tmp/lt/pins/chirp-526ece25`.

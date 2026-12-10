@@ -1,0 +1,20 @@
+{
+  "about": "Inuit caribou-skin rim-struck frame drum (type: arctic, kind: qilaut) with descending pitch bend and hide shimmer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "arctic",
+        "arctic": {
+          "kind": "qilaut",
+          "stroke": 0.76,
+          "drone": 0.52,
+          "frost": 0.52,
+          "cedar": 0.7,
+          "sustain": 0.74,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=2ms d=170ms s=0.80 r=150ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Spanish terracotta clay friction bass drum (type: iberia, kind: zambomba) with cane-stick rub groan.",
+  "synth": {
+    "layers": [
+      {
+        "type": "iberia",
+        "iberia": {
+          "kind": "zambomba",
+          "pressure": 0.74,
+          "drone": 0.6,
+          "bite": 0.46,
+          "plaza": 0.68,
+          "sustain": 0.78,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=6ms d=190ms s=0.82 r=170ms"
+  }
+}

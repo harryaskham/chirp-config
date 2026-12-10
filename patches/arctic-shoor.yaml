@@ -1,0 +1,20 @@
+{
+  "about": "Altai end-blown open wooden overtone pipe (type: arctic, kind: shoor) with airy overblow bloom.",
+  "synth": {
+    "layers": [
+      {
+        "type": "arctic",
+        "arctic": {
+          "kind": "shoor",
+          "stroke": 0.66,
+          "drone": 0.44,
+          "frost": 0.62,
+          "cedar": 0.66,
+          "sustain": 0.82,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=16ms d=190ms s=0.86 r=200ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Tuvan 2-string horsehair bowed lute (type: arctic, kind: igil) with weeping rosin formants and throat drone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "arctic",
+        "arctic": {
+          "kind": "igil",
+          "stroke": 0.68,
+          "drone": 0.6,
+          "frost": 0.56,
+          "cedar": 0.68,
+          "sustain": 0.84,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=18ms d=200ms s=0.88 r=200ms"
+  }
+}

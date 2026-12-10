@@ -1,0 +1,20 @@
+{
+  "about": "Castilian & Valencian conical double-reed fiesta shawm (type: iberia, kind: dulzaina).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iberia",
+        "iberia": {
+          "kind": "dulzaina",
+          "pressure": 0.7,
+          "drone": 0.44,
+          "bite": 0.6,
+          "plaza": 0.66,
+          "sustain": 0.82,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=14ms d=180ms s=0.86 r=170ms"
+  }
+}
