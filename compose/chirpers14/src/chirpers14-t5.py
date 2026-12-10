@@ -87,19 +87,11 @@ def build_song() -> dict:
         t_g1.seek(start)
         for p, d, v in g_theme:
             t_g1.add(p, d, v)
-    for bar in range(11):
-        b0 = S6 + bar * 4.5
-        t_g1.seek(b0)
-        if bar == 10:
-            t_g1.add("G4,B4,D5", 3.5, 0.62)
-        else:
-            seq = (
-                [("C5", 1.5, 0.80), ("E5", 1.5, 0.84), ("G5", 1.5, 0.82)]
-                if bar % 2 == 0
-                else [("F5", 1.5, 0.84), ("D5", 1.5, 0.80), ("C5", 1.5, 0.78)]
-            )
-            for p, d, v in seq:
-                t_g1.add(p, d, v)
+    t_g1.seek(S6 + 9 * 4.5)
+    t_g1.add("E5", 1.5, 0.74)
+    t_g1.add("B4", 1.5, 0.72)
+    t_g1.add("G4", 1.5, 0.70)
+    t_g1.add("G4,B4,D5", 3.5, 0.62)
 
     em_ch = ["E3,G3,B3,D#4", "C3,E3,G3,B3", "A2,C3,E3,G3", "B2,D#3,F#3,A3"]
     for bar in range(16):
@@ -109,6 +101,11 @@ def build_song() -> dict:
     for i in range(4):
         t_g2.seek(S4 + i * 12)
         t_g2.add(ab_ch[i], 10.6, 0.22)
+    for bar in range(10):
+        t_g2.seek(S6 + bar * 4.5)
+        t_g2.add(em_ch[bar % 4], 4.0, 0.66)
+    t_g2.seek(S6 + 45.0)
+    t_g2.add("G3,B3,D4", 3.8, 0.56)
 
     for bar in range(16):
         b0 = S2 + bar * 4.5
@@ -126,6 +123,17 @@ def build_song() -> dict:
         for off in (0.5, 2.5):
             t_g3.seek(b0 + off)
             t_g3.add(["G4,B4", "A4,C5", "B4,D5", "C5,E5"][bar % 4], 0.45, 0.70)
+    for bar in range(10):
+        b0 = S6 + bar * 4.5
+        arp = [
+            ["E4", "G4", "B4", "D#5"],
+            ["C4", "E4", "G4", "B4"],
+            ["A4", "C5", "E5", "G5"],
+            ["B4", "D#5", "F#5", "A5"],
+        ][bar % 4]
+        for i, off in enumerate([0.0, 1.0, 2.0, 3.5]):
+            t_g3.seek(b0 + off)
+            t_g3.add(arp[i], 0.75, 0.72)
 
     g_ch = ["G3,B3,D4", "C4,E4,G4", "D4,F#4,A4", "E3,G3,B3"]
     gmix_ch = ["G3,B3,D4,F4", "F3,A3,C4,E4", "C3,E3,G3,Bb3", "D3,F#3,A3,C4"]
@@ -255,18 +263,17 @@ def build_song() -> dict:
     for i in range(4):
         t_rebab.seek(S4 + i * 12 + 2.0)
         t_rebab.add(["Ab4", "Bb4", "F4", "Eb4"][i], 8.6, 0.24)
-    for bar in range(0, 10, 2):
-        t_rebab.seek(S6 + bar * 4.5 + 1.5)
-        t_rebab.add(["G4", "E4", "C5", "D5", "G4"][bar // 2], 6.8, 0.52)
+    t_rebab.seek(S6 + 40.5)
+    t_rebab.add("F#4", 4.2, 0.46)
     t_rebab.seek(S6 + 45.0)
     t_rebab.add("G4", 3.8, 0.48)
 
     for bar in range(0, 16, 4):
         t_tanbur.seek(S1 + bar * 4 + 2.0)
         t_tanbur.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 12.0, 0.48)
-    for i in range(4):
+    for i in (1, 3):
         t_tanbur.seek(S4 + i * 12 + 3.0)
-        t_tanbur.add(["Ab3,Eb4", "Bb3,F4", "F3,C4", "Eb3,Bb3"][i], 7.8, 0.22)
+        t_tanbur.add(["Bb3,F4", "Eb3,Bb3"][i // 2], 8.0, 0.20)
     for bar in range(0, 16, 4):
         t_tanbur.seek(S5 + bar * 4 + 2.0)
         t_tanbur.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 12.0, 0.48)
@@ -282,6 +289,12 @@ def build_song() -> dict:
         for off, idx in [(0.0, 0), (0.5, 2), (1.5, 1), (2.0, 3), (3.0, 4)]:
             t_cumbus.seek(b0 + off)
             t_cumbus.add(["G3", "F3", "C4", "D4", "Bb3"][(idx + bar) % 5], 0.38, 0.68)
+    for bar in range(10):
+        b0 = S6 + bar * 4.5
+        mel = ["E4", "G4", "B4", "C5", "B4"] if bar % 2 == 0 else ["D#5", "B4", "A4", "G4", "E4"]
+        for i, off in enumerate([0.0, 0.75, 1.5, 2.25, 3.25]):
+            t_cumbus.seek(b0 + off)
+            t_cumbus.add(mel[i], 0.50, 0.70)
 
     # ------------------------------------------------------------------
     # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
@@ -392,22 +405,28 @@ def build_song() -> dict:
             t_bass.add(r, 0.42, 0.88 if k % 2 == 0 else 0.74)
 
     def add_motorik(start: float) -> None:
+        pats = [
+            [(0.0, "C2", 0.96), (0.5, "C2,F#4", 0.76), (1.0, "D3", 0.94), (1.5, "C2,F#4", 0.80), (2.0, "C2", 0.94), (2.75, "C2", 0.74), (3.0, "D3", 0.96), (3.5, "A4", 0.66)],
+            [(0.0, "C2", 0.94), (0.5, "F#4", 0.64), (1.0, "D3,F#4", 0.92), (1.5, "C2", 0.80), (2.0, "C2,F#4", 0.94), (2.5, "F#4", 0.60), (3.0, "D3", 0.96), (3.5, "C2,F#4", 0.72)],
+            [(0.0, "C2,A4", 0.98), (0.75, "C2", 0.70), (1.0, "D3", 0.94), (1.5, "C2,F#4", 0.84), (2.0, "C2", 0.92), (2.5, "A4", 0.66), (2.75, "C2", 0.78), (3.0, "D3", 0.96)],
+            [(0.0, "C2", 0.96), (0.5, "C2,F#4", 0.78), (1.0, "D3", 0.96), (1.5, "C2,F#4", 0.82), (2.0, "C2", 0.94), (2.5, "D3", 0.74), (3.0, "D3,A4", 0.98), (3.5, "D3", 0.80), (3.75, "C2", 0.70)],
+        ]
         for bar in range(16):
             b0 = start + bar * 4
-            for off, p, v in [
-                (0.0, "C2", 0.96), (0.5, "C2,F#4", 0.78), (1.0, "D3", 0.94), (1.5, "C2,F#4", 0.82),
-                (2.0, "C2", 0.94), (2.5, "F#4", 0.62), (2.75, "C2", 0.76), (3.0, "D3", 0.96), (3.5, "A4", 0.68),
-            ]:
+            for off, p, v in pats[bar % 4]:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.16, v)
 
     def add_carnival(start: float, bars: int) -> None:
+        cpats = [
+            [(0.0, "C2", 0.94), (0.75, "F#4", 0.54), (1.5, "D3", 0.90), (2.25, "F#4", 0.52), (3.0, "C2", 0.88), (3.5, "D3", 0.84), (4.0, "A4", 0.60)],
+            [(0.0, "C2,A4", 0.96), (1.0, "F#4", 0.58), (1.5, "D3", 0.92), (2.5, "C2", 0.76), (3.0, "C2,F#4", 0.88), (3.5, "D3", 0.86)],
+            [(0.0, "C2", 0.94), (0.5, "F#4", 0.54), (1.5, "D3,F#4", 0.90), (2.25, "A4", 0.60), (3.0, "C2", 0.90), (3.5, "D3", 0.82), (4.0, "C2", 0.70)],
+            [(0.0, "C2", 0.96), (0.75, "F#4", 0.56), (1.5, "D3", 0.92), (2.25, "D3", 0.68), (3.0, "C2", 0.90), (3.5, "D3,A4", 0.90), (4.0, "D3", 0.74)],
+        ]
         for bar in range(bars):
             b0 = start + bar * 4.5
-            for off, p, v in [
-                (0.0, "C2", 0.94), (0.75, "F#4", 0.54), (1.5, "D3", 0.90),
-                (2.25, "F#4", 0.52), (3.0, "C2", 0.88), (3.5, "D3", 0.84), (4.0, "A4", 0.60),
-            ]:
+            for off, p, v in cpats[bar % 4]:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.16, v)
 
@@ -419,13 +438,13 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
+            "title": "Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v11 (live z116 pin 68a98dc2): keeps t5's 380-beat (195.4 s) G-Major "
+            "Demo Tape t5 v17 (live z120 pin 9c0a9d7b): keeps t5's 380-beat (195.4 s) G-Major "
             "Motorik / 9/8 E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian "
             "valley form while showcasing all 15 newly live z116 modes: 5 new libguard-clean "
             "glassharp-* patches (glassharp, verrophone, glassmarimba, icebell, pyrophone), all 5 "
@@ -744,7 +763,7 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.8dB",
+                "gain gain=-0.8dB",
                 "filter kind=hp cutoff=28Hz",
                 "filter kind=peak cutoff=62Hz q=0.90 gain=4.8dB",
                 "filter kind=lowshelf cutoff=150Hz gain=5.4dB",
