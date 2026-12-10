@@ -480,7 +480,8 @@ def build_song() -> dict:
                     "extends": "bassamp-acoustic360",
                     "fx": [
                         "filter kind=lp cutoff=700Hz",
-                        "heatbox kind=sherman drive=0.46 cutoff=0.60 env_amt=0.40 res=0.38 spread=0.16 mix=0.40",
+                        "dubpre kind=shakascoop sub=0.72 mid=0.50 high=0.48 drive=0.46 sweep=0.48 spread=0.18 mix=0.42",
+                        "heatbox kind=sherman drive=0.46 cutoff=0.60 env_amt=0.40 res=0.38 spread=0.16 mix=0.38",
                         "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
                         "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
                     ],
@@ -497,7 +498,7 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [{
                             "type": "cratekit",
-                            "cratekit": {"kind": "mpc3000", "room": 0.46, "sub": 0.86, "spread": 0.24, "grit": 0.24, "tune": 0.46, "snap": 0.74},
+                            "cratekit": {"kind": "mpc3000", "room": 0.46, "sub": 0.86, "spread": 0.24, "grit": 0.14, "tune": 0.46, "snap": 0.74},
                         }],
                         "amp": "a=1ms d=180ms s=0.68 r=120ms",
                     },
@@ -516,7 +517,7 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [{
                             "type": "cratekit",
-                            "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.66, "spread": 0.34, "grit": 0.26, "tune": 0.52, "snap": 0.78},
+                            "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.66, "spread": 0.34, "grit": 0.14, "tune": 0.52, "snap": 0.88},
                         }],
                         "amp": "a=1ms d=170ms s=0.65 r=110ms",
                     },
@@ -529,16 +530,17 @@ def build_song() -> dict:
                 "score": to_crate(t_909.finish()),
             },
             {
-                "name": "bramble-ghatam-riq",
-                "gain": "-2.6dB",
+                "name": "bramble-talkdrum-tama",
+                "gain": "+0.2dB",
                 "pan": -0.22,
                 "patch": {
+                    "extends": "talkdrum-tama",
                     "synth": {
-                        "layers": [{
-                            "type": "frameperc",
-                            "frameperc": {"kind": "riq", "cavity": 0.72, "damp": 0.28, "spread": 0.62, "strike": 0.72, "jingle": 0.84, "bend": 0.36},
-                        }],
-                        "amp": "a=2ms d=140ms s=0.72 r=110ms",
+                        "layers": [
+                            {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
+                            {"type": "talkdrum", "level": 0.54, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
+                        ],
+                        "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
                     "fx": ["echobox kind=dm2 time=0.38 feedback=0.34 mod_depth=0.30 tone=0.66 spread=0.64 mix=0.36"],
                 },
@@ -564,58 +566,78 @@ def build_song() -> dict:
                         "amp": "a=14ms d=180ms s=0.84 r=160ms",
                     },
                     "fx": [
-                        "lofibox kind=genloss wobble=0.42 age=0.42 tone=0.74 noise=0.0 spread=0.56 mix=0.56",
+                        "dubpre kind=rotaryiso sub=0.58 mid=0.62 high=0.56 drive=0.42 sweep=0.52 spread=0.56 mix=0.40",
+                        "lofibox kind=genloss wobble=0.42 age=0.42 tone=0.74 noise=0.0 spread=0.56 mix=0.54",
                         "echobox kind=memoryman time=0.40 feedback=0.34 mod_depth=0.42 tone=0.68 spread=0.64 mix=0.32",
                     ],
                 },
                 "score": t_brass.finish(),
             },
             {
-                "name": "soviet-yunost-chords",
-                "gain": "-5.4dB",
+                "name": "soho-occultorgan-tubbyhp",
+                "gain": "-4.8dB",
                 "pan": 0.20,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "eastbloc",
-                            "eastbloc": {"kind": "yunost", "detune": 0.64, "sub": 0.36, "spread": 0.68, "cutoff": 0.68, "res": 0.44, "grit": 0.48},
+                            "type": "librarycut",
+                            "librarycut": {"kind": "occultorgan", "room": 0.56, "chop": 0.28, "spread": 0.66, "dust": 0.24, "warp": 0.44, "bite": 0.62},
                         }],
-                        "amp": "a=14ms d=210ms s=0.84 r=190ms",
+                        "amp": "a=12ms d=200ms s=0.84 r=180ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.54",
+                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.42",
+                        "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
                     ],
                 },
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bronze-kulintang-chops",
-                "gain": "-5.0dB",
+                "name": "soho-crimevibes-chops",
+                "gain": "-4.6dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "worldmallet-kulintang",
-                    "fx": ["lofibox kind=shallowwater wobble=0.34 age=0.42 tone=0.76 noise=0.0 spread=0.56 mix=0.52"],
+                    "synth": {
+                        "layers": [{
+                            "type": "librarycut",
+                            "librarycut": {"kind": "crimevibes", "room": 0.54, "chop": 0.30, "spread": 0.64, "dust": 0.22, "warp": 0.40, "bite": 0.64},
+                        }],
+                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
+                    },
+                    "fx": ["lofibox kind=shallowwater wobble=0.34 age=0.42 tone=0.76 noise=0.0 spread=0.56 mix=0.50"],
                 },
                 "score": t_kulin.finish(),
             },
             {
-                "name": "thai-ranat-breakdown",
-                "gain": "-5.2dB",
+                "name": "brighton-hammerdulcimer-breakdown",
+                "gain": "-4.8dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "worldmallet-ranat",
+                    "synth": {
+                        "layers": [{
+                            "type": "britishfolk",
+                            "britishfolk": {"kind": "hammerdulcimer", "room": 0.56, "sustain": 0.76, "spread": 0.66, "artic": 0.66, "ornament": 0.42, "wood": 0.70},
+                        }],
+                        "amp": "a=3ms d=180ms s=0.80 r=150ms",
+                    },
                     "fx": ["echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"],
                 },
                 "score": t_ranat.finish(),
             },
             {
-                "name": "nordic-lur-swell",
-                "gain": "-7.4dB",
+                "name": "maidavale-hauntedflute-swell",
+                "gain": "-5.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "worldbrass-lur",
-                    "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.48"],
+                    "synth": {
+                        "layers": [{
+                            "type": "librarycut",
+                            "librarycut": {"kind": "hauntedflute", "room": 0.58, "chop": 0.24, "spread": 0.68, "dust": 0.22, "warp": 0.44, "bite": 0.60},
+                        }],
+                        "amp": "a=16ms d=200ms s=0.84 r=180ms",
+                    },
+                    "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.46"],
                 },
                 "score": t_lur.finish(),
             },
@@ -636,18 +658,18 @@ def build_song() -> dict:
                 "score": t_poli.finish(),
             },
             {
-                "name": "turkish-cumbus-break",
-                "gain": "-5.0dB",
+                "name": "brighton-concertina-ukstepper",
+                "gain": "-4.6dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "silkroad",
-                            "silkroad": {"kind": "cumbus", "body": 0.70, "sustain": 0.72, "spread": 0.62, "attack": 0.80, "ornament": 0.50, "drone": 0.34},
+                            "type": "britishfolk",
+                            "britishfolk": {"kind": "concertina", "room": 0.54, "sustain": 0.74, "spread": 0.66, "artic": 0.66, "ornament": 0.48, "wood": 0.68},
                         }],
-                        "amp": "a=2ms d=140ms s=0.78 r=120ms",
+                        "amp": "a=10ms d=180ms s=0.82 r=150ms",
                     },
-                    "fx": ["crushbox kind=biscuit bits=0.46 downsample=0.24 tone=0.68 drive=0.44 spread=0.48 mix=0.36", "heatbox kind=mutator drive=0.44 cutoff=0.68 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84"],
+                    "fx": ["dubpre kind=ukstepper sub=0.60 mid=0.60 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=mutator drive=0.42 cutoff=0.68 env_amt=0.40 res=0.38 spread=0.46 mix=0.32", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84"],
                 },
                 "score": t_cumbus.finish(),
             },
@@ -709,7 +731,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-glassharp-pyrophone",
-                "gain": "-9.4dB",
+                "gain": "-3.0dB",
                 "pan": -0.26,
                 "patch": {
                     "extends": "glassharp-pyrophone",
@@ -722,7 +744,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-nordic-hummel-freeze",
-                "gain": "-7.0dB",
+                "gain": "+0.5dB",
                 "pan": 0.24,
                 "patch": {
                     "synth": {
@@ -746,17 +768,25 @@ def build_song() -> dict:
                 "auto": {"cup": {"points": pts_list([(32, 0.35), (96, 0.78), (202, 0.42), (254, 0.84)])}},
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "harmonica",
-                            "harmonica": {
-                                "kind": "melodica", "breath": 0.72, "bend": 0.0,
-                                "cup": {"value": 0.35, "mod": [{"src": "auto.cup", "amount": 0.50}]},
-                                "vibrato": 0.36, "bullet": 0.22,
+                        "layers": [
+                            {
+                                "type": "harmonica",
+                                "harmonica": {
+                                    "kind": "melodica", "breath": 0.72, "bend": 0.0,
+                                    "cup": {"value": 0.35, "mod": [{"src": "auto.cup", "amount": 0.50}]},
+                                    "vibrato": 0.36, "bullet": 0.22,
+                                },
                             },
-                        }],
+                            {
+                                "type": "soundsys",
+                                "level": 0.42,
+                                "soundsys": {"kind": "dubchord", "tank": 0.54, "sustain": 0.54, "spread": 0.64, "sweep": 0.48, "rate": 0.44, "grit": 0.44},
+                            },
+                        ],
                         "amp": "a=14ms d=180ms s=0.80 r=200ms",
                     },
                     "fx": [
+                        "dubpre kind=tubepre sub=0.60 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.56 mix=0.42",
                         "dub kind=tubby heads=5 time=320ms feedback=0.36 spring=0.24 tone=0.54 wow=0.38 mix=0.42",
                     ],
                 },
@@ -769,11 +799,11 @@ def build_song() -> dict:
                 "gain gain=+6.4dB",
                 "width width=0.74 mono_below=140Hz",
                 "filter kind=hp cutoff=42Hz",
-                "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
+                "filter kind=peak cutoff=78Hz q=0.80 gain=5.8dB",
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
                 "filter kind=peak cutoff=1350Hz q=1.05 gain=1.6dB",
-                "filter kind=highshelf cutoff=4600Hz gain=2.2dB",
-                "filter kind=highshelf cutoff=10500Hz gain=2.2dB",
+                "filter kind=highshelf cutoff=4600Hz gain=-1.4dB",
+                "filter kind=highshelf cutoff=10500Hz gain=-3.2dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
