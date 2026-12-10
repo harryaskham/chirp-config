@@ -10584,7 +10584,7 @@
     {
       "id": "chirpers15-t1",
       "song": "songs/chirpers15-t1.yaml",
-      "reference": "chirpers — Track 1 (untitled)",
+      "reference": "chirpers — Cobweb Vinyl",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t1 OUT.wav",
@@ -10604,7 +10604,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Mixtape (working title)",
-        "title": "Track 1 (untitled)",
+        "title": "Cobweb Vinyl",
         "track": 1,
         "year": 2026
       },
