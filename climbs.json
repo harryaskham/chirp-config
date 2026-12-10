@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B Phrygian Nordic Crate, Heatbox & Freezer Rondo — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers",
+      "reference": "chirpers — B Phrygian Sound-System, British Folk & Library-Cut Rondo — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Nordic Crate, Heatbox & Freezer Rondo — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers",
+        "title": "B Phrygian Sound-System, British Folk & Library-Cut Rondo — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
         "track": 6,
         "year": 2026
       },
