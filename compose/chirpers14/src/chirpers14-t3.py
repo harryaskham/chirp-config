@@ -440,7 +440,7 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v24 (live z119 pin 0a63a1e4): keeps t3's 440-beat (224.0 s) F# Lydian "
+            "Demo Tape t3 v25 (live z120 pin 9c0a9d7b): keeps t3's 440-beat (224.0 s) F# Lydian "
             "Canopy form showcasing all 25/25 verified z118 modes: talkdrum-* x5 patches (tama, "
             "dundun, sabar, shekere, caxixi), inline dubpre x5 (tubbyhp, rotaryiso, tubepre, "
             "ukstepper, shakascoop), inline soundsys x5 (dubchord, spacehorn, dubsiren, springslap, "
@@ -459,218 +459,200 @@ def build_song() -> dict:
         ],
         "tracks": [
             # --- 1. ALL 5 SOUNDSYS + ALL 5 INLINE DUBPRE HARDWARE PREAMPS (LAYERED ON GUITARS & PBASS) ---
+            # --- 1. RADIOLAB x4 (lampshade, wobbulator, testbank, wireharp) + SPLITBOX dubsplit & optimod (live z120) ---
             {
-                "name": "canopy-dubchord-tubbyhp",
-                "gain": "-5.2dB",
+                "name": "canopy-radiolab-lampshade",
+                "gain": "-6.2dB",
                 "pan": -0.20,
-                "auto": {"swp": {"points": pts_list([(0, 0.36), (112, 0.84), (220, 0.44), (344, 0.86), (416, 0.54)])}},
+                "auto": {"cl": {"points": pts_list([(0, 0.56), (120, 0.56), (220, 0.42), (340, 0.84), (440, 0.54)])}},
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "eguitar", "eguitar": {"kind": "strat", "pick": 0.66, "tone": 0.68, "sustain": 0.60, "spread": 0.60}},
-                            {"type": "soundsys", "level": 0.34, "soundsys": {"kind": "dubchord", "tank": 0.56, "sustain": 0.54, "spread": 0.68, "sweep": {"value": 0.36, "mod": [{"src": "auto.swp", "amount": 0.46}]}, "rate": 0.48, "grit": 0.48}},
-                        ],
-                        "amp": "a=4ms d=180ms s=0.82 r=150ms",
+                        "layers": [{
+                            "type": "radiolab",
+                            "radiolab": {
+                                "kind": "lampshade", "studio": 0.56, "sustain": 0.76, "spread": 0.70,
+                                "varispeed": 0.48, "oxide": 0.60,
+                                "clang": {"value": 0.62, "mod": [{"src": "auto.cl", "amount": 0.24}]},
+                            },
+                        }],
+                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
                     },
-                    "fx": [{
-                        "type": "dubpre", "kind": "tubbyhp",
-                        "sub": 0.64, "mid": 0.56, "high": 0.58, "drive": 0.46,
-                        "sweep": 0.50, "spread": 0.64, "mix": 0.48,
-                    }],
+                    "fx": ["splitbox kind=dubsplit low=0.58 mid=0.66 high=0.62 xover=0.52 spread=0.68 mix=0.72"],
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "bridge-spacehorn-rotaryiso",
-                "gain": "-5.4dB",
+                "name": "bridge-radiolab-wobbulator",
+                "gain": "-6.2dB",
                 "pan": 0.20,
-                "auto": {"dr": {"points": pts_list([(48, 0.36), (168, 0.80), (288, 0.44), (384, 0.82)])}},
+                "auto": {"vs": {"points": pts_list([(0, 0.46), (130, 0.52), (240, 0.36), (350, 0.82), (440, 0.50)])}},
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "eguitar", "eguitar": {"kind": "lespaul", "pick": 0.64, "tone": 0.64, "sustain": 0.66, "spread": 0.60}},
-                            {"type": "soundsys", "level": 0.32, "soundsys": {"kind": "spacehorn", "tank": 0.54, "sustain": 0.54, "spread": 0.66, "sweep": 0.52, "rate": 0.46, "grit": 0.46}},
-                        ],
-                        "amp": "a=4ms d=180ms s=0.82 r=150ms",
+                        "layers": [{
+                            "type": "radiolab",
+                            "radiolab": {
+                                "kind": "wobbulator", "studio": 0.58, "sustain": 0.78, "spread": 0.72,
+                                "varispeed": {"value": 0.50, "mod": [{"src": "auto.vs", "amount": 0.26}]},
+                                "oxide": 0.64, "clang": 0.62,
+                            },
+                        }],
+                        "amp": "a=8ms d=180ms s=0.84 r=150ms",
                     },
-                    "fx": [{
-                        "type": "dubpre", "kind": "rotaryiso",
-                        "sub": 0.60, "mid": 0.58, "high": 0.56,
-                        "drive": {"value": 0.32, "mod": [{"src": "auto.dr", "amount": 0.40}]},
-                        "sweep": 0.52, "spread": 0.64, "mix": 0.48,
-                    }],
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "dnb-dubsiren-tubepre",
-                "gain": "-5.6dB",
-                "pan": -0.22,
+                "name": "dnb-radiolab-testbank-optimod",
+                "gain": "-6.2dB",
+                "pan": -0.14,
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "eguitar", "eguitar": {"kind": "tele", "pick": 0.68, "tone": 0.66, "sustain": 0.58, "spread": 0.60}},
-                            {"type": "soundsys", "level": 0.26, "soundsys": {"kind": "dubsiren", "tank": 0.52, "sustain": 0.50, "spread": 0.64, "sweep": 0.42, "rate": 0.42, "grit": 0.42}},
-                        ],
-                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
+                        "layers": [{
+                            "type": "radiolab",
+                            "radiolab": {
+                                "kind": "testbank", "studio": 0.54, "sustain": 0.76, "spread": 0.70,
+                                "varispeed": 0.44, "oxide": 0.64, "clang": 0.64,
+                            },
+                        }],
+                        "amp": "a=8ms d=180ms s=0.84 r=150ms",
                     },
-                    "fx": ["dubpre kind=tubepre sub=0.62 mid=0.56 high=0.56 drive=0.46 sweep=0.52 spread=0.64 mix=0.48"],
+                    "fx": ["splitbox kind=optimod low=0.60 mid=0.66 high=0.64 xover=0.54 spread=0.66 mix=0.70"],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "dnb-springslap-ukstepper",
-                "gain": "-5.4dB",
-                "pan": 0.22,
+                "name": "dnb-radiolab-wireharp",
+                "gain": "-6.4dB",
+                "pan": 0.14,
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "eguitar", "eguitar": {"kind": "es335", "pick": 0.64, "tone": 0.64, "sustain": 0.66, "spread": 0.60}},
-                            {"type": "soundsys", "level": 0.30, "soundsys": {"kind": "springslap", "tank": 0.54, "sustain": 0.52, "spread": 0.66, "sweep": 0.48, "rate": 0.46, "grit": 0.44}},
-                        ],
-                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
+                        "layers": [{
+                            "type": "radiolab",
+                            "radiolab": {
+                                "kind": "wireharp", "studio": 0.56, "sustain": 0.76, "spread": 0.70,
+                                "varispeed": 0.46, "oxide": 0.60, "clang": 0.66,
+                            },
+                        }],
+                        "amp": "a=4ms d=170ms s=0.82 r=140ms",
                     },
-                    "fx": ["dubpre kind=ukstepper sub=0.64 mid=0.56 high=0.58 drive=0.46 sweep=0.52 spread=0.64 mix=0.48"],
                 },
                 "score": t_g4.finish(),
             },
-
-            # --- 2. ALL 5 INLINE LIBRARYCUT SOHO LIBRARY-RECORD MODELS ---
-            # --- 2. CHORDORGAN x5 LIBRARY PATCHES (magnus, bontempi, estey, chordette, clavietta; live z119) ---
+            # --- 2. SIAM x5 LIBRARY PATCHES (phin, sawduang, chapei, dannguyet, khlui; live z120) + SPLITBOX cellar ---
             {
-                "name": "canopy-chordorgan-estey",
+                "name": "canopy-siam-phin-cellar",
                 "gain": "-6.2dB",
                 "pan": 0.16,
-                "auto": {"swp": {"points": pts_list([(0, 0.54), (140, 0.54), (240, 0.36), (360, 0.84), (440, 0.44)])}},
+                "auto": {"tw": {"points": pts_list([(0, 0.54), (120, 0.54), (240, 0.38), (360, 0.84), (440, 0.48)])}},
                 "patch": {
-                    "extends": "chordorgan-estey",
+                    "extends": "siam-phin",
                     "synth": {
                         "layers": [{
-                            "type": "chordorgan",
-                            "chordorgan": {
-                                "kind": "estey", "bellows": 0.74,
-                                "swell": {"value": 0.54, "mod": [{"src": "auto.swp", "amount": 0.24}]},
-                                "tremulant": 0.42, "blower": 0.34, "coupler": 0.52, "spread": 0.68,
+                            "type": "siam",
+                            "siam": {
+                                "kind": "phin", "pluck": 0.74, "bend": 0.46,
+                                "twang": {"value": 0.60, "mod": [{"src": "auto.tw", "amount": 0.24}]},
+                                "body": 0.64, "sustain": 0.76, "spread": 0.68,
                             },
                         }],
-                        "amp": "a=14ms d=190ms s=0.88 r=150ms",
+                        "amp": "a=2ms d=170ms s=0.80 r=130ms",
                     },
+                    "fx": ["splitbox kind=cellar low=0.64 mid=0.64 high=0.58 xover=0.48 spread=0.66 mix=0.68"],
                 },
                 "score": t_baroque.finish(),
             },
-            {"name": "gallop-chordorgan-clavietta", "gain": "-6.2dB", "pan": -0.18, "patch": {"extends": "chordorgan-clavietta"}, "score": t_paraguay.finish()},
-            {"name": "canopy-chordorgan-chordette", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "chordorgan-chordette"}, "score": t_konghou.finish()},
-            {"name": "bridge-chordorgan-bontempi", "gain": "-6.2dB", "pan": 0.14, "patch": {"extends": "chordorgan-bontempi"}, "score": t_saung.finish()},
-            {"name": "canopy-chordorgan-magnus", "gain": "-7.2dB", "pan": -0.20, "patch": {"extends": "chordorgan-magnus"}, "score": t_clarsach.finish()},
-            # --- 3. KOREAN GUGAK & CAUCASUS MELODIC / PLUCKED LIBRARY PATCHES (live z119) ---
+            {"name": "gallop-siam-sawduang", "gain": "-6.2dB", "pan": -0.18, "patch": {"extends": "siam-sawduang"}, "score": t_paraguay.finish()},
+            {"name": "canopy-siam-chapei", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "siam-chapei"}, "score": t_konghou.finish()},
+            {"name": "bridge-siam-khlui", "gain": "-6.2dB", "pan": 0.14, "patch": {"extends": "siam-khlui"}, "score": t_saung.finish()},
+            {"name": "canopy-siam-dannguyet", "gain": "-7.2dB", "pan": -0.20, "patch": {"extends": "siam-dannguyet"}, "score": t_clarsach.finish()},
+            # --- 3. ALPEN x5 LIBRARY PATCHES (schwyzer, trychle, buechel, schalmei, raffele; live z120) + SPLITBOX lathecut ---
             {
-                "name": "canopy-caucasus-chonguri",
-                "gain": "-5.6dB",
+                "name": "canopy-alpen-schwyzer-lathecut",
+                "gain": "-5.8dB",
                 "pan": 0.22,
-                "auto": {"mg": {"points": pts_list([(0, 0.54), (140, 0.54), (260, 0.38), (380, 0.84)])}},
+                "auto": {"bt": {"points": pts_list([(0, 0.56), (120, 0.56), (240, 0.40), (360, 0.84)])}},
                 "patch": {
-                    "extends": "caucasus-chonguri",
+                    "extends": "alpen-schwyzer",
                     "synth": {
                         "layers": [{
-                            "type": "caucasus",
-                            "caucasus": {
-                                "kind": "chonguri", "gorge": 0.54, "sustain": 0.74, "spread": 0.70,
-                                "mugham": {"value": 0.52, "mod": [{"src": "auto.mg", "amount": 0.24}]},
-                                "bite": 0.68, "wood": 0.70,
+                            "type": "alpen",
+                            "alpen": {
+                                "kind": "schwyzer", "bellows": 0.72, "tremolo": 0.48,
+                                "bite": {"value": 0.58, "mod": [{"src": "auto.bt", "amount": 0.24}]},
+                                "wood": 0.68, "sustain": 0.80, "spread": 0.68,
                             },
                         }],
-                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
+                        "amp": "a=10ms d=190ms s=0.86 r=160ms",
                     },
+                    "fx": ["splitbox kind=lathecut low=0.62 mid=0.62 high=0.62 xover=0.50 spread=0.66 mix=0.66"],
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "dnb-gugak-haegeum",
-                "gain": "-5.6dB",
+                "name": "dnb-alpen-trychle",
+                "gain": "-6.0dB",
                 "pan": -0.22,
-                "auto": {"ng": {"points": pts_list([(32, 0.54), (160, 0.54), (280, 0.38), (400, 0.84)])}},
+                "auto": {"tr": {"points": pts_list([(32, 0.48), (160, 0.48), (280, 0.78), (380, 0.46)])}},
                 "patch": {
-                    "extends": "gugak-haegeum",
+                    "extends": "alpen-trychle",
                     "synth": {
                         "layers": [{
-                            "type": "gugak",
-                            "gugak": {
-                                "kind": "haegeum", "hall": 0.56, "sustain": 0.78, "spread": 0.70,
-                                "nonghyeon": {"value": 0.54, "mod": [{"src": "auto.ng", "amount": 0.24}]},
-                                "strike": 0.68, "wood": 0.70,
+                            "type": "alpen",
+                            "alpen": {
+                                "kind": "trychle", "bellows": 0.74,
+                                "tremolo": {"value": 0.46, "mod": [{"src": "auto.tr", "amount": 0.24}]},
+                                "bite": 0.60, "wood": 0.70, "sustain": 0.80, "spread": 0.70,
                             },
                         }],
-                        "amp": "a=12ms d=190ms s=0.86 r=160ms",
+                        "amp": "a=2ms d=190ms s=0.82 r=180ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "valley-gugak-geomungo", "gain": "-5.6dB", "pan": -0.16, "patch": {"extends": "gugak-geomungo"}, "score": t_rebab.finish()},
+            {"name": "valley-alpen-buechel", "gain": "-5.6dB", "pan": -0.16, "patch": {"extends": "alpen-buechel"}, "score": t_rebab.finish()},
+            {"name": "canopy-alpen-schalmei", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "alpen-schalmei"}, "score": t_tanbur.finish()},
+            {"name": "gallop-alpen-raffele", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "alpen-raffele"}, "score": t_cumbus.finish()},
+            # --- 4. RADIOLAB tapemelt + MAGHREB x4 (mandole, imzad, ghaita, qraqeb; live z120) ---
             {
-                "name": "canopy-caucasus-panduri",
-                "gain": "-5.6dB",
-                "pan": 0.18,
-                "auto": {"bt": {"points": pts_list([(80, 0.52), (200, 0.82), (300, 0.44), (400, 0.82)])}},
+                "name": "dnb-radiolab-tapemelt",
+                "gain": "-6.0dB",
+                "pan": -0.18,
+                "auto": {"ox": {"points": pts_list([(0, 0.54), (130, 0.54), (250, 0.80), (360, 0.48)])}},
                 "patch": {
-                    "extends": "caucasus-panduri",
                     "synth": {
                         "layers": [{
-                            "type": "caucasus",
-                            "caucasus": {
-                                "kind": "panduri", "gorge": 0.54, "sustain": 0.74, "spread": 0.70,
-                                "mugham": 0.52,
-                                "bite": {"value": 0.58, "mod": [{"src": "auto.bt", "amount": 0.26}]},
-                                "wood": 0.70,
+                            "type": "radiolab",
+                            "radiolab": {
+                                "kind": "tapemelt", "studio": 0.58, "sustain": 0.76, "spread": 0.70,
+                                "varispeed": 0.54,
+                                "oxide": {"value": 0.60, "mod": [{"src": "auto.ox", "amount": 0.26}]},
+                                "clang": 0.62,
                             },
                         }],
-                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
-                    },
-                },
-                "score": t_tanbur.finish(),
-            },
-            {"name": "gallop-caucasus-kamancha", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "caucasus-kamancha"}, "score": t_cumbus.finish()},
-            # --- 4. GUGAK JANGGU/PIRI/DAEGEUM + CAUCASUS DHOL/BALABAN (live z119 library patches) ---
-            {
-                "name": "dnb-gugak-janggu",
-                "gain": "-5.8dB",
-                "pan": -0.16,
-                "auto": {"st": {"points": pts_list([(0, 0.46), (140, 0.46), (240, 0.82), (360, 0.48)])}},
-                "patch": {
-                    "extends": "gugak-janggu",
-                    "synth": {
-                        "layers": [{
-                            "type": "gugak",
-                            "gugak": {
-                                "kind": "janggu", "hall": 0.52, "sustain": 0.68, "spread": 0.68,
-                                "nonghyeon": 0.50,
-                                "strike": {"value": 0.56, "mod": [{"src": "auto.st", "amount": 0.28}]},
-                                "wood": 0.72,
-                            },
-                        }],
-                        "amp": "a=2ms d=150ms s=0.78 r=120ms",
+                        "amp": "a=6ms d=170ms s=0.82 r=140ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
-            {"name": "bridge-caucasus-dhol", "gain": "-6.0dB", "pan": 0.16, "patch": {"extends": "caucasus-dhol"}, "score": t_tombak.finish()},
-            {"name": "dnb-gugak-piri", "gain": "-7.6dB", "pan": -0.22, "patch": {"extends": "gugak-piri"}, "score": t_riq.finish()},
-            {"name": "dnb-gugak-daegeum", "gain": "-7.6dB", "pan": 0.20, "patch": {"extends": "gugak-daegeum"}, "score": t_kanjira.finish()},
-            {"name": "canopy-caucasus-balaban", "gain": "-7.6dB", "pan": 0.0, "patch": {"extends": "caucasus-balaban"}, "score": t_pakhawaj.finish()},
-
-            # --- 5. FOUNDATION: PBASS + SOUNDSYS SUBDROP + DUBPRE SHAKASCOOP + TR909 COMPEX ---
+            {"name": "bridge-maghreb-mandole", "gain": "-6.0dB", "pan": 0.16, "patch": {"synth": {"layers": [{"type": "maghreb", "maghreb": {"kind": "mandole", "courtyard": 0.52, "sustain": 0.74, "spread": 0.70, "trance": 0.54, "bite": 0.68, "skin": 0.66}}], "amp": "a=3ms d=170ms s=0.80 r=140ms"}}, "score": t_tombak.finish()},
+            {"name": "dnb-maghreb-imzad", "gain": "-7.6dB", "pan": -0.22, "patch": {"synth": {"layers": [{"type": "maghreb", "maghreb": {"kind": "imzad", "courtyard": 0.54, "sustain": 0.76, "spread": 0.70, "trance": 0.58, "bite": 0.64, "skin": 0.68}}], "amp": "a=12ms d=180ms s=0.84 r=150ms"}}, "score": t_riq.finish()},
+            {"name": "dnb-maghreb-ghaita", "gain": "-7.6dB", "pan": 0.20, "patch": {"synth": {"layers": [{"type": "maghreb", "maghreb": {"kind": "ghaita", "courtyard": 0.52, "sustain": 0.74, "spread": 0.70, "trance": 0.56, "bite": 0.68, "skin": 0.64}}], "amp": "a=6ms d=170ms s=0.82 r=140ms"}}, "score": t_kanjira.finish()},
+            {"name": "canopy-maghreb-qraqeb", "gain": "-7.6dB", "pan": 0.0, "patch": {"synth": {"layers": [{"type": "maghreb", "maghreb": {"kind": "qraqeb", "courtyard": 0.52, "sustain": 0.68, "spread": 0.70, "trance": 0.52, "bite": 0.72, "skin": 0.62}}], "amp": "a=2ms d=150ms s=0.76 r=120ms"}}, "score": t_pakhawaj.finish()},
+            # --- 5. MAGHREB GUEMBRI + CANOPY BASS + SPLITBOX ukgarage (live z120) ---
             {
-                "name": "canopy-bass-subdrop-shakascoop",
-                "gain": "-2.6dB",
+                "name": "canopy-bass-maghreb-guembri",
+                "gain": "+0.4dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [
-                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.58, "body": 0.62, "spread": 0.28, "tone": 0.56, "growl": 0.42, "mute": 0.18}},
-                            {"type": "soundsys", "level": 0.34, "soundsys": {"kind": "subdrop", "tank": 0.54, "sustain": 0.54, "spread": 0.20, "sweep": 0.42, "rate": 0.36, "grit": 0.42}},
+                            {"type": "osc", "wave": "sine", "level": 0.72},
+                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
+                            {"type": "maghreb", "level": 0.66, "maghreb": {"kind": "guembri", "courtyard": 0.46, "sustain": 0.76, "spread": 0.48, "trance": 0.52, "bite": 0.66, "skin": 0.78}},
                         ],
-                        "amp": "a=4ms d=180ms s=0.86 r=140ms",
+                        "amp": "a=3ms d=180ms s=0.84 r=110ms",
                     },
-                    "fx": ["dubpre kind=shakascoop sub=0.72 mid=0.52 high=0.54 drive=0.48 sweep=0.50 spread=0.30 mix=0.52", "dibox kind=reddi drive=0.64 body=0.74 air=0.52 pad=0.08 spread=0.40 mix=0.92"],
+                    "fx": ["splitbox kind=ukgarage low=0.72 mid=0.64 high=0.56 xover=0.46 spread=0.52 mix=0.74"],
                 },
                 "score": t_bass.finish(),
             },
@@ -679,12 +661,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.8dB",
+                "gain gain=+0.6dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=180Hz gain=1.0dB",
-                "filter kind=peak cutoff=560Hz q=0.85 gain=-1.2dB",
-                "filter kind=peak cutoff=2800Hz q=0.70 gain=-0.4dB",
-                "filter kind=highshelf cutoff=5500Hz gain=-3.4dB",
+                "filter kind=peak cutoff=64Hz q=0.85 gain=7.2dB",
+                "filter kind=lowshelf cutoff=195Hz gain=6.4dB",
+                "filter kind=peak cutoff=820Hz q=0.60 gain=-6.4dB",
+                "filter kind=peak cutoff=3200Hz q=0.70 gain=-2.8dB",
+                "filter kind=highshelf cutoff=5800Hz gain=-2.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
