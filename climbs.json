@@ -10546,7 +10546,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — A Lydian-Dominant Silk-Road Fugue — Silkroad Strings, Classical Hand Drums, Folk Harps & Shimmer Reverbs",
+      "reference": "chirpers — A Lydian-Dominant Pacific & Crystallophone Fugue — Polynesian Aerophones, Synth Pedals & Singing Glass Harps",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10567,7 +10567,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Silk-Road Fugue — Silkroad Strings, Classical Hand Drums, Folk Harps & Shimmer Reverbs",
+        "title": "A Lydian-Dominant Pacific & Crystallophone Fugue — Polynesian Aerophones, Synth Pedals & Singing Glass Harps",
         "track": 8,
         "year": 2026
       },
