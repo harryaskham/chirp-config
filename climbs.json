@@ -10621,7 +10621,7 @@
     {
       "id": "chirpers15-t2",
       "song": "songs/chirpers15-t2.yaml",
-      "reference": "chirpers — Track 2 (untitled)",
+      "reference": "chirpers — Cellar Ink & Bent Clockwork",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t2 OUT.wav",
@@ -10637,7 +10637,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 2 (untitled)",
+        "title": "Cellar Ink & Bent Clockwork",
         "track": 2,
         "year": 2026
       },
