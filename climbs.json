@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Crystallophone Motorik Carnival — Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals",
+      "reference": "chirpers — Motorik 9/8 Carnival — Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Crystallophone Motorik Carnival — Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals",
+        "title": "Motorik 9/8 Carnival — Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk",
         "track": 5,
         "year": 2026
       },
