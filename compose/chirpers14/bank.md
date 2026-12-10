@@ -5,8 +5,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `a-lydian-dominant-radiolab-maghreb-siam-alpen-fugue-splitbox-radiolab-maghreb-siam-alpen-valley_wholetone_sine` | A Lydian-Dominant Radiolab, Maghreb, Siam & Alpen Fugue — Splitbox, Radiolab, Maghreb, Siam & Alpen v8 (track valley_wholetone_sine) |  |
-| `b-phrygian-radiolab-maghreb-siam-alpen-rondo-splitbox-radiolab-maghreb-siam-alpen-midnight_phrygian_sine_halo` | B Phrygian Radiolab, Maghreb, Siam & Alpen Rondo — Splitbox, Radiolab, Maghreb, Siam & Alpen v12 (track midnight_phrygian_sine_halo) |  |
+| `a-lydian-dominant-cajun-arctic-iberia-broadcast-fugue-broadcast-cajun-arctic-iberia-valley_wholetone_sine` | A Lydian-Dominant Cajun, Arctic, Iberia & Broadcast Fugue — Broadcast, Cajun, Arctic & Iberia v9 (track valley_wholetone_sine) |  |
+| `b-phrygian-cajun-arctic-iberia-broadcast-rondo-broadcast-cajun-arctic-iberia-midnight_phrygian_sine_halo` | B Phrygian Cajun, Arctic, Iberia & Broadcast Rondo — Broadcast, Cajun, Arctic & Iberia v13 (track midnight_phrygian_sine_halo) |  |
 | `c-minor-dub-2-step-arctic-iberia-cajun-broadcast-dub-arctic-chatkhan` | C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast v14 (track dub-arctic-chatkhan) | Khakassian sheep-knucklebone-bridge plucked cedar box zither (type: arctic, kind: chatkhan) with glassy ping. |
 | `c-minor-dub-2-step-arctic-iberia-cajun-broadcast-dub-arctic-qilaut` | C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast v14 (track dub-arctic-qilaut) | Inuit caribou-skin rim-struck frame drum (type: arctic, kind: qilaut) with descending pitch bend and hide shimmer. |
 | `c-minor-dub-2-step-arctic-iberia-cajun-broadcast-dub-arctic-qilaut-pulse` | C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast v14 (track dub-arctic-qilaut-pulse) | Inuit caribou-skin rim-struck frame drum (type: arctic, kind: qilaut) with descending pitch bend and hide shimmer. |
@@ -50,8 +50,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `d-dorian-atlas-rondo-arctic-iberia-cajun-broadcast-scherzo-cajun-frottoir-walkie` | D-Dorian Atlas Rondo — Arctic, Iberia, Cajun & Broadcast v32 (track scherzo-cajun-frottoir-walkie) |  |
 | `d-dorian-atlas-rondo-arctic-iberia-cajun-broadcast-scherzo-cajun-titfer` | D-Dorian Atlas Rondo — Arctic, Iberia, Cajun & Broadcast v32 (track scherzo-cajun-titfer) |  |
 | `d-dorian-atlas-rondo-arctic-iberia-cajun-broadcast-scherzo-iberia-dulzaina` | D-Dorian Atlas Rondo — Arctic, Iberia, Cajun & Broadcast v32 (track scherzo-iberia-dulzaina) | Castilian & Valencian conical double-reed fiesta shawm (type: iberia, kind: dulzaina). |
-| `d-dorian-radiolab-maghreb-siam-alpen-suite-splitbox-radiolab-maghreb-siam-alpen-valley_sanctuary_sine` | D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen v28 (track valley_sanctuary_sine) |  |
-| `eb-mixolydian-radiolab-maghreb-siam-alpen-scherzo-splitbox-radiolab-maghreb-siam-alpen-valley_cdorian_sine` | Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen v20 (track valley_cdorian_sine) |  |
+| `d-dorian-cajun-arctic-iberia-broadcast-suite-broadcast-cajun-arctic-iberia-valley_sanctuary_sine` | D-Dorian Cajun, Arctic, Iberia & Broadcast Suite — Broadcast, Cajun, Arctic & Iberia v29 (track valley_sanctuary_sine) |  |
+| `eb-mixolydian-cajun-arctic-iberia-broadcast-scherzo-broadcast-cajun-arctic-iberia-valley_cdorian_sine` | Eb-Mixolydian Cajun, Arctic, Iberia & Broadcast Scherzo — Broadcast, Cajun, Arctic & Iberia v21 (track valley_cdorian_sine) |  |
 | `f-lydian-canopy-arctic-iberia-cajun-broadcast-bridge-arctic-shoor` | F# Lydian Canopy — Arctic, Iberia, Cajun & Broadcast v26 (track bridge-arctic-shoor) | Altai end-blown open wooden overtone pipe (type: arctic, kind: shoor) with airy overblow bloom. |
 | `f-lydian-canopy-arctic-iberia-cajun-broadcast-bridge-cajun-cajunfiddle` | F# Lydian Canopy — Arctic, Iberia, Cajun & Broadcast v26 (track bridge-cajun-cajunfiddle) |  |
 | `f-lydian-canopy-arctic-iberia-cajun-broadcast-bridge-iberia-zambomba-pulse` | F# Lydian Canopy — Arctic, Iberia, Cajun & Broadcast v26 (track bridge-iberia-zambomba-pulse) | Spanish terracotta clay friction bass drum (type: iberia, kind: zambomba) with cane-stick rub groan. |
