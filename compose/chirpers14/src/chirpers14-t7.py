@@ -335,16 +335,30 @@ def build_song() -> dict:
         t_sub.add(r, 1.5, 0.92)
         t_sub.seek(b0 + 2.25)
         t_sub.add(r, 1.25, 0.86)
-    for start in (M2, M5):
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
             r = ["F1", "G1", "Eb1", "C1"][(bar // 2) % 4]
+            r_hi = ["F2", "G2", "Eb2", "C2"][(bar // 2) % 4]
             t_sub.seek(b0)
             t_sub.add(r, 0.75, 0.92)
-            t_sub.seek(b0 + 1.5)
-            t_sub.add(r, 1.0, 0.88)
-            t_sub.seek(b0 + 3.0)
-            t_sub.add(r, 0.75, 0.84)
+            if bar % 4 == 3:
+                t_sub.seek(b0 + 1.25)
+                t_sub.add(r_hi, 0.65, 0.84)
+                t_sub.seek(b0 + 2.25)
+                t_sub.add(r, 0.75, 0.88)
+                t_sub.seek(b0 + 3.25)
+                t_sub.add("G1" if si == 0 else "Bb1", 0.55, 0.82)
+            elif bar % 2 == 1:
+                t_sub.seek(b0 + 1.75)
+                t_sub.add(r, 0.90, 0.88)
+                t_sub.seek(b0 + 3.0)
+                t_sub.add(r_hi, 0.65, 0.80)
+            else:
+                t_sub.seek(b0 + 1.5)
+                t_sub.add(r, 1.0, 0.88)
+                t_sub.seek(b0 + 3.0)
+                t_sub.add(r, 0.75, 0.84)
     for bar in range(9):
         b0 = M6 + bar * 4
         r = ["C1", "Ab1", "F1", "G1"][(bar // 2) % 4]
@@ -354,45 +368,58 @@ def build_song() -> dict:
         t_sub.seek(b0 + 2.25)
         t_sub.add(r, 1.25, round(0.82 * fade, 2))
 
+    dub_bars = [
+        [(0.0, "F#4", 0.56), (0.5, "F#4", 0.42), (1.0, "F#4", 0.52), (2.0, "C2,D3", 0.96), (2.5, "F#4", 0.48), (3.0, "F#4", 0.54), (3.5, "C2", 0.72), (3.75, "A4", 0.50)],
+        [(0.0, "F#4", 0.52), (0.75, "C2", 0.64), (1.25, "F#4", 0.46), (2.0, "C2,D3", 0.94), (2.75, "D3", 0.52), (3.25, "F#4", 0.56), (3.75, "A4", 0.54)],
+        [(0.0, "C2,F#4", 0.82), (0.5, "F#4", 0.44), (1.5, "A4", 0.52), (2.0, "C2,D3", 0.98), (2.5, "F#4", 0.48), (3.0, "D3", 0.60), (3.5, "C2", 0.74)],
+        [(0.0, "F#4", 0.54), (0.5, "D3", 0.48), (1.0, "F#4", 0.52), (1.75, "C2", 0.76), (2.0, "C2,D3", 0.96), (2.75, "F#4", 0.52), (3.25, "D3", 0.68), (3.5, "D3", 0.78), (3.75, "A4", 0.66)],
+    ]
     for bar in range(12):
         b0 = M1 + bar * 4
-        for off, p, v in [(0.0, "F#4", 0.56), (0.5, "F#4", 0.44), (1.0, "F#4", 0.52), (2.0, "C2,D3", 0.96), (2.5, "F#4", 0.48), (3.0, "F#4", 0.54), (3.5, "C2", 0.72), (3.75, "A4", 0.50)]:
+        for off, p, v in dub_bars[bar % 4]:
             t_dubkit.seek(b0 + off)
             t_dubkit.add(p, 0.20, v)
+    dub_coda = [
+        [(0.0, "F#4", 0.54), (2.0, "C2,D3", 0.94), (3.0, "F#4", 0.50), (3.5, "C2", 0.68)],
+        [(0.0, "C2", 0.78), (1.5, "F#4", 0.48), (2.0, "D3", 0.90), (3.25, "A4", 0.52)],
+        [(0.0, "F#4", 0.52), (1.0, "C2", 0.66), (2.0, "C2,D3", 0.92), (3.5, "D3", 0.56)],
+    ]
     for bar in range(9):
         b0 = M6 + bar * 4
         fade = 1.0 - max(0, bar - 4) * 0.14
-        for off, p, v in [(0.0, "F#4", 0.54), (2.0, "C2,D3", 0.94), (3.0, "F#4", 0.50), (3.5, "C2", 0.68)]:
+        for off, p, v in dub_coda[bar % 3]:
             t_dubkit.seek(b0 + off)
             t_dubkit.add(p, 0.20, round(v * fade, 2))
 
-    for start in (M2, M5):
+    twostep_bars = [
+        [(0.00, "C2", 0.98), (0.375, "F#4", 0.52), (0.75, "A4", 0.62), (1.00, "D3", 0.96), (1.375, "F#4", 0.50), (1.75, "C2", 0.78), (2.25, "F#4", 0.56), (2.50, "C2", 0.90), (3.00, "D3", 0.96), (3.375, "F#4", 0.52), (3.625, "D3", 0.48), (3.75, "A4", 0.64)],
+        [(0.00, "C2", 0.96), (0.50, "F#4", 0.54), (1.00, "D3", 0.94), (1.25, "D3", 0.44), (1.625, "C2", 0.84), (2.00, "F#4", 0.50), (2.375, "A4", 0.60), (2.75, "C2", 0.86), (3.00, "D3", 0.96), (3.50, "F#4", 0.54), (3.75, "C2", 0.74)],
+        [(0.00, "C2,F#4", 0.98), (0.375, "F#4", 0.48), (0.75, "C2", 0.80), (1.00, "D3", 0.96), (1.50, "A4", 0.64), (1.875, "D3", 0.46), (2.25, "C2", 0.88), (2.625, "F#4", 0.54), (3.00, "D3", 0.96), (3.375, "A4", 0.62), (3.75, "F#4", 0.50)],
+        [(0.00, "C2", 0.98), (0.375, "D3", 0.48), (0.75, "A4", 0.64), (1.00, "D3", 0.96), (1.375, "C2", 0.80), (1.75, "F#4", 0.56), (2.25, "D3", 0.64), (2.50, "C2", 0.92), (2.875, "D3", 0.70), (3.00, "D3", 0.98), (3.375, "D3", 0.76), (3.625, "C2", 0.82), (3.75, "A4", 0.72)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
-            for off, p, v in [
-                (0.00, "C2", 0.98), (0.375, "F#4", 0.52), (0.75, "A4", 0.62),
-                (1.00, "D3", 0.96), (1.375, "F#4", 0.50), (1.75, "C2", 0.78),
-                (2.25, "F#4", 0.56), (2.50, "C2", 0.90), (3.00, "D3", 0.96),
-                (3.375, "F#4", 0.52), (3.625, "D3", 0.48), (3.75, "A4", 0.64),
-            ]:
+            pat = twostep_bars[(bar + si * 2) % 4]
+            for off, p, v in pat:
                 t_2stepkit.seek(b0 + off)
                 t_2stepkit.add(p, 0.10, v)
 
     return {
         "meta": {
-            "title": "C-Minor Dub Sound-System & Minimalist Phase — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
+            "title": "C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v13 (live z120 pin 9c0a9d7b): keeps t7's 353-beat (212.9 s) C-Minor Dub / "
-            "2-Step / 11-8 Minimalist Phase form showcasing all 25/25 verified z118 modes: "
-            "talkdrum-* x5 patches (tama, dundun, sabar, shekere, caxixi), inline dubpre x5 "
-            "(tubbyhp, rotaryiso, tubepre, ukstepper, shakascoop), inline soundsys x5 (dubchord, "
-            "spacehorn, dubsiren, springslap, subdrop), inline librarycut x5 (noirstr, "
-            "hauntedflute, crimevibes, occultorgan, fuzzbass), and inline britishfolk x5 "
-            "(concertina, melodeon, dulcitone, hammerdulcimer, tinwhistle)."
+            "Demo Tape t7 v15 (live z121 pin 526ece25): C-Minor Dub, 2-Step & 11/8 Minimalist Phase "
+            "with evolving 4-bar King Tubby dub & South-London 2-step drum cycles and octave-drop "
+            "sub-bass turnarounds, showcasing all 20/20 verified newly live z121 modes: "
+            "arctic-* x5 patches (topshur, igil, shoor with SDE-3000 dub delay, qilaut, chatkhan), "
+            "iberia-* x5 patches (alboka, dulzaina, txistu, rabel, zambomba), inline cajun x5 "
+            "(washtub in sub-bass, lapsteel, cajunfiddle, frottoir, titfer), and all 5 broadcast FX "
+            "modes (piratefm, mediumwave, vinylradio, walkie, dubcast)."
         ),
         "event_stable": True,
         "tempo": [
