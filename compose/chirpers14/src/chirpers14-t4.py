@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v15: 'Eb-Mixolydian Harpsichord & Mediterranean Lute Scherzo — Early Keys, Medstrings, Studio Limiters & Active DIs' (live z115 pin efd14ad5).
+"""Generate chirpers14-t4 v16: 'Eb-Mixolydian Pacific, Glass & Synth-Pedal Scherzo — Polynesian Aerophones, Singing Glass Harps & Analog Synth Pedals' (live z116 pin 68a98dc2).
 
-Upgrades chirpers14-t4 from z113 to live z115 while preserving its signature Eb Mixolydian / C Dorian
-6-movement 360-beat 6/8 + 4/4 (84/118/132/82/118/84 bpm) A-B-C-D-B'-A' rondo and showcasing all 20 z115 modes:
-- earlykeys-* x5 (virginal, muselar, lautenwerck, tangentpiano, clavicytherium)
-- medstring-* x5 (portuguesa, laud, battente, lavta, tzouras)
-- limitbox-* x5 (rs124, altec436, stalevel, compex, la3a)
-- dibox-* x5 (countryman, radialj48, reddi, noble, fishman)
-plus TR-909 through Compex in B/B', MiniPops-7 6/8 in C, and hushed C-Dorian sine sanctuary valley in D.
+Upgrades chirpers14-t4 from z115 to live z116 while preserving its signature Eb Mixolydian / C Dorian
+6-movement 360-beat 6/8 + 4/4 (84/118/132/82/118/84 bpm) A-B-C-D-B'-A' rondo and showcasing all 15 z116 modes:
+- polynesia-* x5 (putorino, koauau, noseflute, toere, pate)
+- synthpedal-* x5 (microsynth, bluebox, bitcommander, syb3, datacorrupter)
+- glassharp-* x5 (glassharp, verrophone, glassmarimba, icebell, pyrophone)
+plus REDDI/Noble bass, Compex TR-909 pocket in B/B', MiniPops-7 6/8 in C, and hushed C-Dorian sine valley in D.
 """
 import json, pathlib, sys
 
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t4v15-probe/chirpers14-t4.yaml")
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t4v16-probe/chirpers14-t4.yaml")
 
 
 def rest(beats):
@@ -81,11 +80,11 @@ C_ARP_60 = ("Eb4/1b@0.80 G4/0.5b@0.74 Bb4/1b@0.82 C5/0.5b@0.76 Db5/1b@0.82 Bb4/0
 C_MP_60 = ("C2,F#2/1.5b@0.80 F#2/1.5b@0.72 D2/1.5b@0.76 F#2/1.5b@0.74 ") * 10
 
 tracks = [
-    # 1. Dibox REDDI — 6N1P tube P-Bass foundation in A2, B, B' & A2'
+    # 1. Dibox REDDI P-Bass foundation in A2, B, B' & A2'
     {
         "name": "dibox_reddi_bass",
         "patch": "dibox-reddi",
-        "gain": "-7.0dB",
+        "gain": "-6.5dB",
         "score": (
             rest(30)
             + "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 Bb1/6b@0.82 "
@@ -96,11 +95,11 @@ tracks = [
             + rest(24)
         ),
     },
-    # 2. Dibox Noble — dual-tube bass & drone DI in A1, C 6/8 & serene Coda
+    # 2. Synthpedal SYB-3 — Boss resonant bass synth in A1, C 6/8 & serene Coda
     {
-        "name": "dibox_noble_drone",
-        "patch": "dibox-noble",
-        "gain": "-10.0dB",
+        "name": "synthpedal_syb3_drone",
+        "patch": "synthpedal-syb3",
+        "gain": "-10.5dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
             + rest(102)
@@ -109,11 +108,11 @@ tracks = [
             + "Eb2/12b@0.62 Bb1/12b@0.54 "
         ),
     },
-    # 3. Limitbox RS124 — Abbey Road vari-mu warm pad in A2 & A2'
+    # 3. Glassharp Pyrophone — singing-flame glass pipes in A2 & A2'
     {
-        "name": "limitbox_rs124_pad",
-        "patch": "limitbox-rs124",
-        "gain": "-11.5dB",
+        "name": "glassharp_pyrophone_pad",
+        "patch": "glassharp-pyrophone",
+        "gain": "-11.0dB",
         "score": (
             rest(30)
             + "Eb3,G3,Bb3/6b@0.74 Ab2,C3,Eb3/6b@0.72 Bb2,D3,F3/6b@0.72 Db3,F3,Ab3/6b@0.72 Bb2,D3,F3/6b@0.72 "
@@ -122,10 +121,10 @@ tracks = [
             + rest(24)
         ),
     },
-    # 4. Medstring Portuguesa — Lisbon fado 12-string singing motif in A, hushed D solo, A2' & Coda
+    # 4. Polynesia Putorino — Maori carved wooden bugle-flute motif in A, hushed D solo, A2' & Coda
     {
-        "name": "medstring_portuguesa_motif",
-        "patch": "medstring-portuguesa",
+        "name": "polynesia_putorino_motif",
+        "patch": "polynesia-putorino",
         "gain": "-8.5dB",
         "score": (
             A_MOTIF_60
@@ -138,11 +137,11 @@ tracks = [
             "Eb4/6b@0.58 r/6b Bb4/6b@0.52 Eb4/6b@0.44 "
         ),
     },
-    # 5. Earlykeys Clavicytherium — upright baroque harpsichord duet in A1 & A2'
+    # 5. Glassharp Glassmarimba — percussive tempered glass bars duet in A1 & A2'
     {
-        "name": "earlykeys_clavicytherium_a",
-        "patch": "earlykeys-clavicytherium",
-        "gain": "-11.0dB",
+        "name": "glassharp_glassmarimba_a",
+        "patch": "glassharp-glassmarimba",
+        "gain": "-9.5dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
             "Ab4/2b@0.80 G4/1b@0.78 F4/2b@0.78 Eb4/1b@0.76 G4/3b@0.80 F4/3b@0.76 "
@@ -153,11 +152,11 @@ tracks = [
             + rest(24)
         ),
     },
-    # 6. Limitbox Sta-Level — velvet vari-mu leveling chords in A2, B, B' & A2'
+    # 6. Glassharp (Glassharp) — singing crystal chords in A2, B, B' & A2'
     {
-        "name": "limitbox_stalevel_chords",
-        "patch": "limitbox-stalevel",
-        "gain": "-10.0dB",
+        "name": "glassharp_crystal_chords",
+        "patch": "glassharp-glassharp",
+        "gain": "-10.5dB",
         "score": (
             rest(30)
             + "Eb4,Bb4/6b@0.68 Ab3,Eb4/6b@0.66 Bb3,F4/6b@0.66 Db4,Ab4/6b@0.66 Bb3,F4/6b@0.66 "
@@ -168,25 +167,16 @@ tracks = [
             + rest(24)
         ),
     },
-    # 7. Dibox Fishman — acoustic body-imaging DI arps purely in A2 (beat 30..60)
+    # 7. Polynesia Koauau — breathy Maori flute arps purely in A2 (beat 30..60)
+    {"name": "polynesia_koauau_arp", "patch": "polynesia-koauau", "gain": "-9.5dB", "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(300)},
+    # 8. Glassharp Verrophone — glass tube halo in A1 & serene Coda
     {
-        "name": "dibox_fishman_arp",
-        "patch": "dibox-fishman",
-        "gain": "-9.5dB",
-        "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(300),
-    },
-    # 8. Earlykeys Lautenwerck — gut-strung lute-harpsichord halo in A1 & serene Coda
-    {
-        "name": "earlykeys_lautenwerck_acoda",
-        "patch": "earlykeys-lautenwerck",
+        "name": "glassharp_verrophone_acoda",
+        "patch": "glassharp-verrophone",
         "gain": "-11.0dB",
-        "score": (
-            "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 "
-            + rest(306)
-            + "Eb3,G3,Bb3/12b@0.48 Eb3,G3,Bb3/12b@0.38 "
-        ),
+        "score": "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 " + rest(306) + "Eb3,G3,Bb3/12b@0.48 Eb3,G3,Bb3/12b@0.38 ",
     },
-    # 9. Limitbox Compex — 1974 FET drum-bus punch on TR-909 pocket in B & exact B'
+    # 9. Limitbox Compex TR-909 pocket in B & exact B'
     {
         "name": "limitbox_compex_tr909",
         "patch": {
@@ -196,107 +186,42 @@ tracks = [
         "gain": "-5.0dB",
         "score": rest(60) + B_909_72 + rest(108) + B_909_72 + rest(48),
     },
-    # 10. Medstring Tzouras — bright Greek bouzouki lead in B & exact B'
-    {
-        "name": "medstring_tzouras_riff",
-        "patch": "medstring-tzouras",
-        "gain": "-9.5dB",
-        "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
-    },
-    # 11. Earlykeys Virginal — crisp Flemish plucked stabs in B & exact B'
-    {
-        "name": "earlykeys_virginal_stab",
-        "patch": "earlykeys-virginal",
-        "gain": "-10.5dB",
-        "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
-    },
-    # 12. Medstring Battente — Calabrian driving acoustic riff in B & exact B'
-    {
-        "name": "medstring_battente_perc",
-        "patch": "medstring-battente",
-        "gain": "-10.0dB",
-        "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
-    },
-    # 13. Dibox Countryman — tight JFET active DI offbeat comp in B & exact B'
-    {
-        "name": "dibox_countryman_off",
-        "patch": "dibox-countryman",
-        "gain": "-10.5dB",
-        "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48),
-    },
-    # 14. Earlykeys Tangentpiano — sparkling hammered syncopation in B & exact B'
-    {
-        "name": "earlykeys_tangentpiano_sync",
-        "patch": "earlykeys-tangentpiano",
-        "gain": "-10.0dB",
-        "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
-    },
-    # 15. Dibox Radial J48 — clean 48V phantom DI highs in B & exact B'
-    {
-        "name": "dibox_radialj48_high",
-        "patch": "dibox-radialj48",
-        "gain": "-10.5dB",
-        "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48),
-    },
-    # 16. Limitbox Altec 436B — British Beatle-era pumping crunch in B & exact B'
-    {
-        "name": "limitbox_altec436_stab",
-        "patch": "limitbox-altec436",
-        "gain": "-11.0dB",
-        "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
-    },
-    # 17. Medstring Laud — Iberian 12-string 6/8 scherzo melody purely in C
-    {
-        "name": "medstring_laud_scherzo",
-        "patch": "medstring-laud",
-        "gain": "-8.5dB",
-        "score": rest(132) + C_MEL_60 + rest(168),
-    },
-    # 18. Earlykeys Muselar — hollow Flemish harpsichord chords purely in C 6/8
-    {
-        "name": "earlykeys_muselar_scherzo",
-        "patch": "earlykeys-muselar",
-        "gain": "-10.0dB",
-        "score": rest(132) + C_CHORD_60 + rest(168),
-    },
-    # 19. Medstring Lavta — Aegean Ottoman lute counter-arps purely in C 6/8
-    {
-        "name": "medstring_lavta_scherzo",
-        "patch": "medstring-lavta",
-        "gain": "-9.0dB",
-        "score": rest(132) + C_ARP_60 + rest(168),
-    },
-    # 20. Limitbox LA-3A — creamy electro-luminescent leveling pad purely in C 6/8
-    {
-        "name": "limitbox_la3a_scherzo",
-        "patch": "limitbox-la3a",
-        "gain": "-10.5dB",
-        "score": rest(132) + C_CHORD_60 + rest(168),
-    },
+    # 10. Synthpedal Microsynth — 1980 EHX sub-octave & filter sweep lead in B & exact B'
+    {"name": "synthpedal_microsynth_riff", "patch": "synthpedal-microsynth", "gain": "-10.5dB", "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48)},
+    # 11. Synthpedal Bit Commander — EQD four-voice square synth stabs in B & exact B'
+    {"name": "synthpedal_bitcommander_stab", "patch": "synthpedal-bitcommander", "gain": "-11.5dB", "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48)},
+    # 12. Polynesia Toere — Tahitian carved hardwood slit drum driving B & exact B'
+    {"name": "polynesia_toere_perc", "patch": "polynesia-toere", "gain": "-9.0dB", "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48)},
+    # 13. Synthpedal Blue Box — 1974 MXR two-octave-down CMOS glitch offbeat comp in B & exact B'
+    {"name": "synthpedal_bluebox_off", "patch": "synthpedal-bluebox", "gain": "-11.5dB", "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48)},
+    # 14. Polynesia Pate — Samoan deep hollow log slit percussion syncopation in B & exact B'
+    {"name": "polynesia_pate_sync", "patch": "polynesia-pate", "gain": "-9.0dB", "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48)},
+    # 15. Glassharp Icebell — shimmering crystal highs in B & exact B'
+    {"name": "glassharp_icebell_high", "patch": "glassharp-icebell", "gain": "-10.5dB", "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48)},
+    # 16. Synthpedal Data Corrupter — EQD PLL master/sub accents in B & exact B'
+    {"name": "synthpedal_datacorrupter_stab", "patch": "synthpedal-datacorrupter", "gain": "-12.0dB", "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48)},
+    # 17. Polynesia Noseflute — Hawaiian/Polynesian bamboo nose flute 6/8 scherzo melody purely in C
+    {"name": "polynesia_noseflute_scherzo", "patch": "polynesia-noseflute", "gain": "-8.5dB", "score": rest(132) + C_MEL_60 + rest(168)},
+    # 18. Glassharp Verrophone — borosilicate glass tube chords purely in C 6/8
+    {"name": "glassharp_verrophone_scherzo", "patch": "glassharp-verrophone", "gain": "-10.0dB", "score": rest(132) + C_CHORD_60 + rest(168)},
+    # 19. Glassharp Glassmarimba — bright crystal counter-arps purely in C 6/8
+    {"name": "glassharp_glassmarimba_scherzo", "patch": "glassharp-glassmarimba", "gain": "-9.0dB", "score": rest(132) + C_ARP_60 + rest(168)},
+    # 20. Polynesia Koauau — warm flute bed purely in C 6/8
+    {"name": "polynesia_koauau_scherzo", "patch": "polynesia-koauau", "gain": "-10.5dB", "score": rest(132) + C_CHORD_60 + rest(168)},
     # 21. MiniPops-7 6/8 pulse purely in C
-    {
-        "name": "drumbox_minipops_6_8",
-        "patch": {"synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "minipops"}}], "amp": "2ms 0 1 160ms"}},
-        "gain": "-8.5dB",
-        "score": rest(132) + C_MP_60 + rest(168),
-    },
+    {"name": "drumbox_minipops_6_8", "patch": {"synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "minipops"}}], "amp": "2ms 0 1 160ms"}}, "gain": "-8.5dB", "score": rest(132) + C_MP_60 + rest(168)},
     # 22. Hushed C-Dorian smooth zero-tremulant sine sanctuary valley purely in D (192..240b @ 82 bpm)
-    {
-        "name": "valley_cdorian_sine",
-        "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}},
-        "gain": "-18.0dB",
-        "score": rest(192) + "C2,G2/24b@0.48 Bb1,F2/24b@0.44 " + rest(120),
-    },
+    {"name": "valley_cdorian_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(192) + "C2,G2/24b@0.48 Bb1,F2/24b@0.44 " + rest(120)},
 ]
 
 song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Harpsichord & Mediterranean Lute Scherzo — Early Keys, Medstrings, Studio Limiters & Active DIs",
+        "title": "Eb-Mixolydian Pacific, Glass & Synth-Pedal Scherzo — Polynesian Aerophones, Singing Glass Harps & Analog Synth Pedals",
         "track": 4,
         "year": 2026,
-        "genre": "Eb-Mixolydian Mediterranean, Harpsichord & Studio Hardware Rondo",
+        "genre": "Eb-Mixolydian Pacific Aerophone, Crystallophone & Synth-Pedal Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 84, "meter": "6/8"},
@@ -309,6 +234,13 @@ song = {
     "tail": "3.0s",
     "master": {
         "fx": [
+            {
+                "type": "eq",
+                "bands": [
+                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+3.5dB"},
+                    {"kind": "highshelf", "cutoff": "6500Hz", "q": 0.707, "gain": "-4.5dB"},
+                ],
+            },
             {"type": "gain", "gain": "+2.2dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
