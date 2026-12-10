@@ -10508,7 +10508,7 @@
     {
       "id": "chirpers14-t7",
       "song": "songs/chirpers14-t7.yaml",
-      "reference": "chirpers — C-Minor Dub Sound-System & Minimalist Glass-Phase — Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs",
+      "reference": "chirpers — C-Minor Dub Sound-System & Minimalist Glass-Phase — Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
@@ -10529,7 +10529,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs",
+        "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals",
         "track": 7,
         "year": 2026
       },
