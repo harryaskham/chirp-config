@@ -259,14 +259,15 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_56 + DEEP_B_40 + DEEP_C_35 + DEEP_D_48 + DEEP_B_40 + DEEP_OUT_29,
     },
-    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox Analog Heat saturation
+    # 2. Tube P-Bass through Dibox REDDI + Heatbox Analog Heat + live z118 Dubpre Tubepre
     {
-        "name": "reddi_analogheat_bass",
+        "name": "reddi_analogheat_tubepre_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
                 {"type": "heatbox", "kind": "analogheat", "drive": 0.60, "cutoff": 0.62, "env_amt": 0.44, "res": 0.46, "spread": 0.18, "mix": 0.84},
+                {"type": "dubpre", "kind": "tubepre", "sub": 0.74, "mid": 0.56, "high": 0.52, "drive": 0.58, "sweep": 0.54, "spread": 0.22, "mix": 0.56},
             ],
         },
         "gain": "-9.5dB",
@@ -402,6 +403,25 @@ tracks = [
         "gain": "-10.5dB",
         "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
     },
+    # 12b. Live z118 Soundsys Spacehorn & Dubchord + Talkdrum Sabar accents in Hook B, Switch D & exact Hook B'
+    {
+        "name": "hook_soundsys_spacehorn_z118",
+        "patch": "soundsys-spacehorn",
+        "gain": "-12.0dB",
+        "score": rest(80) + ("D3/4b@0.70 r/16b " * 2) + rest(83) + ("D3/4b@0.70 r/16b " * 2) + rest(29),
+    },
+    {
+        "name": "switch_soundsys_dubchord_z118",
+        "patch": "soundsys-dubchord",
+        "gain": "-11.5dB",
+        "score": rest(155) + ("r/2b Ab3/1.5b@0.74 r/4.5b " * 6) + rest(69),
+    },
+    {
+        "name": "alley_talkdrum_sabar_z118",
+        "patch": "talkdrum-sabar",
+        "gain": "-11.0dB",
+        "score": rest(24) + ("r/3b A2/0.5b@0.70 D3/0.5b@0.74 " * 14) + rest(75) + ("r/3b Eb3/0.5b@0.72 Ab3/0.5b@0.74 " * 12) + rest(69),
+    },
     # 13. Seance Breakdown C (70 bpm 5/4, G Minor-6th): Weeping Esraj sighs through Shallow Water
     {
         "name": "seance_esraj_shallowwater",
@@ -453,7 +473,26 @@ tracks = [
         "gain": "-18.0dB",
         "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
     },
-    # 16b. Live z117 Synthpedal Microsynth + Crushbox Ottobit Jr. filtered arcade crunch in Switch-Up D
+    # 15e. Live z118 Librarycut Hauntedflute + Britishfolk Concertina in 5/4 Seance C
+    {
+        "name": "seance_librarycut_hauntedflute_z118",
+        "patch": "librarycut-hauntedflute",
+        "gain": "-11.0dB",
+        "score": rest(120) + "G4/5b@0.58 r/5b E4/5b@0.56 r/5b F#4/5b@0.56 D4/10b@0.54 " + rest(117),
+    },
+    {
+        "name": "seance_britishfolk_concertina_z118",
+        "patch": "britishfolk-concertina",
+        "gain": "-11.5dB",
+        "score": rest(120) + "G3,Bb3,D4/10b@0.54 E3,G3,B3/10b@0.52 D3,F#3,A3/15b@0.50 " + rest(117),
+    },
+    # 16b. Live z117/z118 Synthpedal Microsynth + Crushbox Ottobit Jr. + Librarycut Fuzzbass in Switch-Up D
+    {
+        "name": "switch_librarycut_fuzzbass_z118",
+        "patch": "librarycut-fuzzbass",
+        "gain": "-11.0dB",
+        "score": rest(155) + BASS_D_48 + rest(69),
+    },
     {
         "name": "switch_microsynth_ottobit_z117",
         "patch": {
