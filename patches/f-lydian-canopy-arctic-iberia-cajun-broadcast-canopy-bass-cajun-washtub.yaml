@@ -1,0 +1,52 @@
+{
+ "fx": [
+  {
+   "band": 0.62,
+   "drive": 0.58,
+   "kind": "dubcast",
+   "mix": 0.74,
+   "spread": 0.52,
+   "squelch": 0.3,
+   "tune": 0.6,
+   "type": "broadcast"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "140ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "level": 0.82
+   },
+   {
+    "ebass": {
+     "body": 0.78,
+     "growl": 0.4,
+     "mute": 0.14,
+     "spread": 0.0,
+     "tone": 0.52
+    },
+    "type": "ebass"
+   },
+   {
+    "cajun": {
+     "porch": 0.52,
+     "spread": 0.48,
+     "sustain": 0.78,
+     "swamp": 0.6,
+     "twang": 0.56
+    },
+    "level": 0.68,
+    "type": "cajun"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Arctic, Iberia, Cajun & Broadcast v26 (track canopy-bass-cajun-washtub): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,26 @@
+{
+ "about": "Cantabrian & Asturian carved-walnut horsehair bowed folk rebec (type: iberia, kind: rabel). BANKED by tools/patchbank.py (10 Dec 2026) from C-Minor Dub & 2-Step \u2014 Arctic, Iberia, Cajun & Broadcast v14 (track valley-iberia-rabel): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "200ms",
+   "r": "190ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "iberia": {
+     "bite": 0.54,
+     "drone": 0.56,
+     "kind": "rabel",
+     "plaza": 0.68,
+     "sustain": 0.84
+    },
+    "type": "iberia"
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "about": "Altai end-blown open wooden overtone pipe (type: arctic, kind: shoor) with airy overblow bloom. BANKED by tools/patchbank.py (10 Dec 2026) from C-Minor Dub & 2-Step \u2014 Arctic, Iberia, Cajun & Broadcast v14 (track dub-arctic-shoor-sde3000): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "feedback": 0.42,
+   "kind": "sde3000",
+   "mix": 0.4,
+   "mod_depth": 0.28,
+   "time": 0.38,
+   "tone": 0.66,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "16ms",
+   "d": "190ms",
+   "r": "200ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "arctic": {
+     "drone": 0.44,
+     "frost": 0.62,
+     "kind": "shoor",
+     "spread": 0.68,
+     "stroke": 0.66,
+     "sustain": 0.82
+    },
+    "type": "arctic"
+   }
+  ]
+ }
+}
