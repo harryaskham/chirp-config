@@ -10716,7 +10716,7 @@
     {
       "id": "chirpers15-t5",
       "song": "songs/chirpers15-t5.yaml",
-      "reference": "chirpers — Track 5 (untitled)",
+      "reference": "chirpers — Bramble & Brass",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t5 OUT.wav",
@@ -10736,7 +10736,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 5 (untitled)",
+        "title": "Bramble & Brass",
         "track": 5,
         "year": 2026
       },
