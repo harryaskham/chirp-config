@@ -441,7 +441,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v9 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v10 ('Bramble & Brass') on live z121 pin 526ece25: strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -547,6 +547,7 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
+                            {"type": "arctic", "level": 0.46, "arctic": {"kind": "qilaut", "stroke": 0.72, "drone": 0.46, "frost": 0.50, "cedar": 0.74, "sustain": 0.68, "spread": 0.64}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -582,20 +583,20 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-chordorgan-estey-tubbyhp",
-                "gain": "-7.2dB",
+                "name": "bramble-iberia-dulzaina-piratefm",
+                "gain": "-6.4dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "chordorgan-estey",
+                    "extends": "iberia-dulzaina",
                     "synth": {
                         "layers": [{
-                            "type": "chordorgan",
-                            "chordorgan": {"kind": "estey", "bellows": 0.74, "swell": 0.56, "tremulant": 0.46, "blower": 0.42, "coupler": 0.50, "spread": 0.66},
+                            "type": "iberia",
+                            "iberia": {"kind": "dulzaina", "pressure": 0.68, "drone": 0.46, "bite": 0.48, "plaza": 0.64, "sustain": 0.84, "spread": 0.66},
                         }],
                         "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
-                        "splitbox kind=cellar low=0.62 mid=0.62 high=0.52 xover=0.46 spread=0.56 mix=0.66",
+                        "broadcast kind=piratefm band=0.60 spread=0.62 drive=0.56 tune=0.62 squelch=0.30 mix=0.66",
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.40",
                         "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
@@ -604,50 +605,54 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-radiolab-lampshade-chops",
-                "gain": "-5.2dB",
+                "name": "bramble-arctic-topshur-walkie",
+                "gain": "-5.0dB",
                 "pan": -0.24,
                 "patch": {
+                    "extends": "arctic-topshur",
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {"kind": "lampshade", "studio": 0.56, "sustain": 0.76, "spread": 0.64, "varispeed": 0.48, "oxide": 0.62, "clang": 0.64},
+                            "type": "arctic",
+                            "arctic": {"kind": "topshur", "stroke": 0.72, "drone": 0.50, "frost": 0.54, "cedar": 0.70, "sustain": 0.78, "spread": 0.66},
                         }],
-                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
-                    "fx": ["lofibox kind=shallowwater wobble=0.34 age=0.42 tone=0.76 noise=0.0 spread=0.56 mix=0.50"],
+                    "fx": [
+                        "broadcast kind=walkie band=0.58 spread=0.60 drive=0.54 tune=0.60 squelch=0.30 mix=0.64",
+                        "lofibox kind=shallowwater wobble=0.34 age=0.42 tone=0.76 noise=0.0 spread=0.56 mix=0.50",
+                    ],
                 },
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-siam-phin-breakdown",
-                "gain": "-5.2dB",
+                "name": "bramble-iberia-rabel-dm2",
+                "gain": "-5.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "siam-phin",
+                    "extends": "iberia-rabel",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {"kind": "phin", "pluck": 0.72, "bend": 0.52, "twang": 0.58, "body": 0.66, "sustain": 0.78, "spread": 0.66},
+                            "type": "iberia",
+                            "iberia": {"kind": "rabel", "pressure": 0.70, "drone": 0.50, "bite": 0.52, "plaza": 0.64, "sustain": 0.80, "spread": 0.66},
                         }],
-                        "amp": "a=3ms d=180ms s=0.82 r=150ms",
+                        "amp": "a=6ms d=180ms s=0.84 r=160ms",
                     },
                     "fx": ["echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"],
                 },
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-alpen-buechel-slo",
-                "gain": "-8.4dB",
+                "name": "bramble-arctic-chatkhan-slo",
+                "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "alpen-buechel",
+                    "extends": "arctic-chatkhan",
                     "synth": {
                         "layers": [{
-                            "type": "alpen",
-                            "alpen": {"kind": "buechel", "bellows": 0.72, "tremolo": 0.44, "bite": 0.50, "wood": 0.74, "sustain": 0.84, "spread": 0.66},
+                            "type": "arctic",
+                            "arctic": {"kind": "chatkhan", "stroke": 0.70, "drone": 0.54, "frost": 0.48, "cedar": 0.72, "sustain": 0.84, "spread": 0.68},
                         }],
-                        "amp": "a=16ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=10ms d=200ms s=0.86 r=190ms",
                     },
                     "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.46"],
                 },
@@ -756,18 +761,19 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-maghreb-mandole-freeze",
+                "name": "bramble-cajun-cajunfiddle-freeze",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {"kind": "mandole", "courtyard": 0.56, "sustain": 0.80, "spread": 0.64, "trance": 0.56, "bite": 0.66, "skin": 0.72},
+                            "type": "cajun",
+                            "cajun": {"kind": "cajunfiddle", "porch": 0.60, "sustain": 0.82, "spread": 0.66, "swamp": 0.62, "bite": 0.56, "twang": 0.60},
                         }],
-                        "amp": "a=4ms d=190ms s=0.84 r=200ms",
+                        "amp": "a=12ms d=190ms s=0.86 r=200ms",
                     },
                     "fx": [
+                        "broadcast kind=dubcast band=0.60 spread=0.60 drive=0.52 tune=0.58 squelch=0.28 mix=0.62",
                         "freezebox kind=superego sustain=0.54 gliss=0.42 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
                         "echobox kind=sde3000 time=0.42 feedback=0.34 mod_depth=0.28 tone=0.62 spread=0.64 mix=0.34",
                     ],
