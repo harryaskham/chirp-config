@@ -162,7 +162,7 @@ def build_song() -> dict:
     # S1: filtered rim/hat countdown on bars 6-7
     for bar in range(6, 8):
         b0 = S1 + bar * 4
-        for off, note, v in [(0.0, "C2", 0.62), (1.04, "D3", 0.54), (2.56, "C2", 0.56), (3.04, "D3", 0.64)]:
+        for off, note, v in [(0.0, "C2", 0.62), (1.09, "D3", 0.54), (2.56, "C2", 0.56), (3.09, "D3", 0.64)]:
             t_808.seek(b0 + off)
             t_808.add(note, 0.25, v)
 
@@ -171,15 +171,15 @@ def build_song() -> dict:
         b0 = S2 + bar * 4
         if bar % 8 == 7:
             # Bar 8 turnaround: kick-snare drop + crooked stutter fill!
-            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.34, "C2", 0.78), (3.42, "D3", 0.82), (3.72, "D3", 0.68)]:
+            for off, note, v in [(0.0, "C2", 0.94), (1.09, "D3", 0.90), (2.34, "C2", 0.78), (3.42, "D3", 0.82), (3.72, "D3", 0.68)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.25, v)
-            for off, note, v in [(0.0, "F#4", 0.62), (1.04, "D3,F#4", 0.88), (3.42, "D3", 0.80)]:
+            for off, note, v in [(0.0, "F#4", 0.62), (1.09, "D3,F#4", 0.88), (3.42, "D3", 0.80)]:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.22, v)
         else:
             # Drunk kick pattern: 0.0, 1.42 (ghost), 2.28 (late!), 2.74 (stumble double on odd bars!)
-            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.76), (1.44, "C2", 0.74), (2.28, "C2", 0.92), (3.04, "D3", 0.80)]
+            k_hits = [(0.0, "C2", 0.96), (1.09, "D3", 0.76), (1.44, "C2", 0.74), (2.28, "C2", 0.92), (3.09, "D3", 0.80)]
             if bar % 2 == 1:
                 k_hits.append((2.76, "C2", 0.68))
                 k_hits.sort(key=lambda z: z[0])
@@ -188,8 +188,8 @@ def build_song() -> dict:
                 t_808.add(note, 0.24, v)
             # Dusty snare dragged +0.04b on 2 & 4 + wonky swung off-grid 16th hats
             h_hits = [
-                (0.0, "F#4", 0.68), (0.56, "F#4", 0.44), (1.04, "D3,F#4", 0.92), (1.58, "F#4", 0.48),
-                (2.02, "F#4", 0.66), (2.54, "F#4", 0.42), (3.04, "D3,F#4", 0.94), (3.60, "A4", 0.56 if bar % 2 == 0 else 0.44),
+                (0.0, "F#4", 0.68), (0.62, "F#4", 0.44), (1.09, "D3,F#4", 0.92), (1.64, "F#4", 0.48),
+                (2.02, "F#4", 0.66), (2.62, "F#4", 0.42), (3.09, "D3,F#4", 0.94), (3.64, "A4", 0.56 if bar % 2 == 0 else 0.44),
             ]
             if bar % 4 == 3:
                 h_hits.insert(6, (2.82, "F#4", 0.50))
@@ -216,17 +216,17 @@ def build_song() -> dict:
     for bar in range(15):
         b0 = S4 + bar * 4
         if bar == 14:
-            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.0, "C2", 0.84)]:
+            for off, note, v in [(0.0, "C2", 0.94), (1.09, "D3", 0.90), (2.0, "C2", 0.84)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.24, v)
         else:
-            k_hits = [(0.0, "C2", 0.96), (0.78, "C2", 0.70), (1.04, "D3", 0.80), (1.78, "C2", 0.92), (2.74, "C2", 0.82), (3.04, "D3", 0.84)]
+            k_hits = [(0.0, "C2", 0.96), (0.78, "C2", 0.70), (1.09, "D3", 0.80), (1.78, "C2", 0.92), (2.74, "C2", 0.82), (3.09, "D3", 0.84)]
             for off, note, v in k_hits:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.22, v)
             h_hits = [
-                (0.0, "F#4", 0.72), (0.36, "F#4", 0.44), (0.78, "F#4", 0.52), (1.04, "D3,F#4", 0.94),
-                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.56, "F#4", 0.46), (3.04, "D3,F#4", 0.96), (3.58, "A4", 0.56),
+                (0.0, "F#4", 0.72), (0.36, "F#4", 0.44), (0.78, "F#4", 0.52), (1.09, "D3,F#4", 0.94),
+                (1.63, "F#4", 0.48), (2.02, "F#4", 0.68), (2.63, "F#4", 0.46), (3.09, "D3,F#4", 0.96), (3.64, "A4", 0.56),
             ]
             for off, note, v in h_hits:
                 t_909.seek(b0 + off)
@@ -239,20 +239,20 @@ def build_song() -> dict:
     for bar in range(14):
         b0 = S5 + bar * 4
         if bar == 13:
-            for off, note, v in [(0.0, "C2", 0.96), (1.04, "D3", 0.92), (2.32, "C2", 0.82), (3.06, "D3", 0.86)]:
+            for off, note, v in [(0.0, "C2", 0.96), (1.09, "D3", 0.92), (2.32, "C2", 0.82), (3.06, "D3", 0.86)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.24, v)
-            for off, note, v in [(0.0, "F#4", 0.68), (1.04, "D3,F#4", 0.92), (3.06, "D3,A4", 0.88)]:
+            for off, note, v in [(0.0, "F#4", 0.68), (1.09, "D3,F#4", 0.92), (3.06, "D3,A4", 0.88)]:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.22, v)
         else:
-            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.78), (1.44, "C2", 0.76), (2.28, "C2", 0.94), (2.76, "C2", 0.70), (3.04, "D3", 0.82)]
+            k_hits = [(0.0, "C2", 0.96), (1.09, "D3", 0.78), (1.44, "C2", 0.76), (2.28, "C2", 0.94), (2.76, "C2", 0.70), (3.09, "D3", 0.82)]
             for off, note, v in k_hits:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.24, v)
             h_hits = [
-                (0.0, "F#4", 0.70), (0.56, "F#4", 0.46), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.50),
-                (2.02, "F#4", 0.68), (2.54, "F#4", 0.44), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.58),
+                (0.0, "F#4", 0.70), (0.62, "F#4", 0.46), (1.09, "D3,F#4", 0.94), (1.64, "F#4", 0.50),
+                (2.02, "F#4", 0.68), (2.62, "F#4", 0.44), (3.09, "D3,F#4", 0.96), (3.64, "A4", 0.58),
             ]
             for off, note, v in h_hits:
                 t_909.seek(b0 + off)
@@ -458,6 +458,9 @@ def build_song() -> dict:
         t_hstab.seek(S5 + bar * 4 + 2.5)
         t_hstab.add(ch, 1.1, 0.56)
 
+    def to_crate(s: str) -> str:
+        return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -468,7 +471,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v4 on live z116 pin 68a98dc2 (Crooked Wax): deeper GhostTown sub/dust balance + noir harmon-mute space-echo stabs + vinylsim warp; weaves all three live z116 engines into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v5 on live z117 pin 7f14fe03 (Crooked Wax): weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -513,6 +516,7 @@ def build_song() -> dict:
                     "extends": "bassamp-svt",
                     "fx": [
                         "filter kind=lp cutoff=680Hz",
+                        "heatbox kind=mutator drive=0.44 cutoff=0.60 env_amt=0.42 res=0.38 spread=0.18 mix=0.42",
                         "dibox kind=noble drive=0.64 body=0.72 air=0.42 pad=0.08 spread=0.14 mix=0.90",
                         "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.54 iron=0.78 spread=0.12 mix=0.84",
                     ],
@@ -522,34 +526,47 @@ def build_song() -> dict:
 
             # --- 2. DRUNK BRIGHTON BOOM-BAP DRUMS ---
             {
-                "name": "boom-kit-808-compex",
-                "gain": "-2.8dB",
+                "name": "boom-crate-swampkit-otoboum",
+                "gain": "-2.4dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "drumbox-tr808",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "swampkit", "room": 0.44, "sub": 0.88, "spread": 0.24, "grit": 0.28, "tune": 0.40, "snap": 0.74},
+                        }],
+                        "amp": "a=1ms d=180ms s=0.68 r=120ms",
+                    },
                     "fx": [
-                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.66 iron=0.72 spread=0.18 mix=0.80",
-                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.72 noise=0.0 spread=0.14 mix=0.42",
+                        "heatbox kind=otoboum drive=0.52 cutoff=0.66 env_amt=0.44 res=0.34 spread=0.22 mix=0.48",
+                        "limitbox kind=compex drive=0.68 release=0.38 tone=0.66 iron=0.72 spread=0.18 mix=0.76",
                     ],
                 },
-                "score": t_808.finish(),
+                "score": to_crate(t_808.finish()),
             },
             {
-                "name": "dusty-kit-909-sp303",
-                "gain": "+0.6dB",
+                "name": "dusty-crate-dustbreak-heat",
+                "gain": "+0.4dB",
                 "pan": 0.04,
                 "patch": {
-                    "extends": "drumbox-tr909",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.64, "spread": 0.34, "grit": 0.30, "tune": 0.52, "snap": 0.78},
+                        }],
+                        "amp": "a=1ms d=170ms s=0.65 r=110ms",
+                    },
                     "fx": [
-                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
-                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                        "heatbox kind=analogheat drive=0.50 cutoff=0.70 env_amt=0.42 res=0.36 spread=0.28 mix=0.46",
+                        "lofibox kind=sp303 wobble=0.16 age=0.44 tone=0.76 noise=0.0 spread=0.30 mix=0.46",
+                        "limitbox kind=la3a drive=0.64 release=0.40 tone=0.74 iron=0.66 spread=0.26 mix=0.74",
                     ],
                 },
-                "score": t_909.finish(),
+                "score": to_crate(t_909.finish()),
             },
             {
                 "name": "cellar-frameperc",
-                "gain": "-4.6dB",
+                "gain": "-1.4dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
@@ -583,7 +600,8 @@ def build_song() -> dict:
                         "amp": "a=2ms d=170ms s=0.80 r=140ms",
                     },
                     "fx": [
-                        "lofibox kind=genloss wobble=0.48 age=0.44 tone=0.76 noise=0.0 spread=0.58 mix=0.60",
+                        "crushbox kind=biscuit bits=0.46 downsample=0.26 tone=0.68 drive=0.44 spread=0.56 mix=0.38",
+                        "lofibox kind=genloss wobble=0.48 age=0.44 tone=0.72 noise=0.0 spread=0.56 mix=0.54",
                         "echobox kind=memoryman time=0.42 feedback=0.32 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.30",
                     ],
                 },
@@ -656,7 +674,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=2ms d=140ms s=0.78 r=120ms",
                     },
-                    "fx": ["synthpedal kind=datacorrupter sub=0.48 fuzz=0.54 filter=0.58 res=0.46 spread=0.52 mix=0.34", "dibox kind=countryman drive=0.56 body=0.62 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["crushbox kind=geiger bits=0.48 downsample=0.26 tone=0.66 drive=0.46 spread=0.52 mix=0.40", "heatbox kind=sherman drive=0.46 cutoff=0.66 env_amt=0.44 res=0.42 spread=0.50 mix=0.38", "dibox kind=countryman drive=0.56 body=0.62 air=0.72 pad=0.10 spread=0.44 mix=0.84"],
                 },
                 "score": t_tzouras.finish(),
             },
@@ -710,7 +728,7 @@ def build_song() -> dict:
             },
             {
                 "name": "haunted-draaiorgel-organ",
-                "gain": "-7.4dB",
+                "gain": "-1.8dB",
                 "pan": 0.28,
                 "auto": {"reg": {"points": pts_list([(64, 0.36), (196, 0.78), (264, 0.28)])}},
                 "patch": {
@@ -784,19 +802,26 @@ def build_song() -> dict:
                     "extends": "glassharp-verrophone",
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.42 age=0.44 tone=0.68 noise=0.0 spread=0.60 mix=0.48",
-                        "shimmerbox kind=slo shimmer=0.44 decay=0.62 tone=0.64 mod_rate=0.48 spread=0.72 mix=0.44",
+                        "freezebox kind=darkstar sustain=0.62 gliss=0.48 tone=0.60 layer=0.60 spread=0.68 mix=0.52",
                     ],
                 },
                 "score": t_verro.finish(),
             },
             {
-                "name": "shadow-polynesia-noseflute",
-                "gain": "-8.2dB",
-                "pan": 0.24,
+                "name": "shadow-nordic-bukkehorn-freeze",
+                "gain": "-6.8dB",
+                "pan": 0.22,
                 "patch": {
-                    "extends": "polynesia-noseflute",
+                    "synth": {
+                        "layers": [{
+                            "type": "nordicfolk",
+                            "nordicfolk": {"kind": "bukkehorn", "wood": 0.78, "sustain": 0.86, "spread": 0.62, "pluck": 0.56, "drone": 0.42, "shimmer": 0.54},
+                        }],
+                        "amp": "a=24ms d=220ms s=0.86 r=240ms",
+                    },
                     "fx": [
-                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.42 tone=0.66 spread=0.68 mix=0.36",
+                        "freezebox kind=superego sustain=0.56 gliss=0.44 tone=0.62 layer=0.54 spread=0.64 mix=0.46",
+                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.42 tone=0.60 spread=0.62 mix=0.34",
                     ],
                 },
                 "score": t_nflute.finish(),
@@ -826,13 +851,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+6.2dB",
-                "filter kind=hp cutoff=43Hz",
-                "filter kind=peak cutoff=64Hz q=1.05 gain=5.4dB",
-                "filter kind=peak cutoff=340Hz q=1.20 gain=-9.8dB",
-                "filter kind=peak cutoff=470Hz q=1.40 gain=1.6dB",
-                "filter kind=peak cutoff=1350Hz q=1.00 gain=0.6dB",
-                "filter kind=highshelf cutoff=4400Hz gain=-1.6dB",
+                "gain gain=+6.9dB",
+                "filter kind=hp cutoff=47Hz",
+                "filter kind=peak cutoff=64Hz q=1.05 gain=5.6dB",
+                "filter kind=peak cutoff=185Hz q=1.30 gain=-2.2dB",
+                "filter kind=peak cutoff=340Hz q=1.20 gain=-9.4dB",
+                "filter kind=peak cutoff=470Hz q=1.40 gain=2.6dB",
+                "filter kind=peak cutoff=1280Hz q=1.00 gain=0.8dB",
+                "filter kind=highshelf cutoff=4200Hz gain=-2.0dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
