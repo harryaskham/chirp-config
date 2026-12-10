@@ -46,8 +46,21 @@
      "strike": 0.84
     },
     "type": "talkdrum"
+   },
+   {
+    "gugak": {
+     "hall": 0.48,
+     "kind": "janggu",
+     "nonghyeon": 0.46,
+     "spread": 0.62,
+     "strike": 0.72,
+     "sustain": 0.64,
+     "wood": 0.74
+    },
+    "level": 0.32,
+    "type": "gugak"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v6 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v7 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
 }

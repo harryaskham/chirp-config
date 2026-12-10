@@ -1,0 +1,49 @@
+{
+ "about": "Korean 6-string paulownia-and-chestnut bass zither struck with a bamboo suldae rod BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v8 (track bramble-gugak-geomungo-freeze): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gliss": 0.42,
+   "kind": "superego",
+   "layer": 0.52,
+   "mix": 0.44,
+   "spread": 0.64,
+   "sustain": 0.54,
+   "tone": 0.64,
+   "type": "freezebox"
+  },
+  {
+   "feedback": 0.34,
+   "kind": "sde3000",
+   "mix": 0.34,
+   "mod_depth": 0.28,
+   "spread": 0.64,
+   "time": 0.42,
+   "tone": 0.62,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "190ms",
+   "r": "200ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "gugak": {
+     "hall": 0.58,
+     "nonghyeon": 0.54,
+     "spread": 0.64,
+     "strike": 0.7,
+     "sustain": 0.82,
+     "wood": 0.74
+    },
+    "type": "gugak"
+   }
+  ]
+ }
+}

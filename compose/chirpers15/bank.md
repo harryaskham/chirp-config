@@ -7,18 +7,18 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v6 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-caucasus-balaban-slo` | Bramble & Brass v8 (track bramble-caucasus-balaban-slo) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
+| `bramble-brass-bramble-chordorgan-estey-tubbyhp` | Bramble & Brass v8 (track bramble-chordorgan-estey-tubbyhp) |  |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v6 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v6 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v6 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-nordic-hummel-freeze` | Bramble & Brass v5 (track bramble-nordic-hummel-freeze) |  |
+| `bramble-brass-bramble-gugak-geomungo-freeze` | Bramble & Brass v8 (track bramble-gugak-geomungo-freeze) | Korean 6-string paulownia-and-chestnut bass zither struck with a bamboo suldae rod |
+| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v8 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v6 (track bramble-talkdrum-tama) |  |
-| `bramble-brass-brighton-concertina-ukstepper` | Bramble & Brass v6 (track brighton-concertina-ukstepper) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v8 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-brighton-hammerdulcimer-breakdown` | Bramble & Brass v6 (track brighton-hammerdulcimer-breakdown) |  |
-| `bramble-brass-maidavale-hauntedflute-swell` | Bramble & Brass v6 (track maidavale-hauntedflute-swell) |  |
 | `bramble-brass-soho-crimevibes-chops` | Bramble & Brass v6 (track soho-crimevibes-chops) |  |
-| `bramble-brass-soho-occultorgan-tubbyhp` | Bramble & Brass v6 (track soho-occultorgan-tubbyhp) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
@@ -71,16 +71,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v6 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v5 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v6 (track cellar-talkdrum-sabar-shekere) |  |
-| `cobweb-vinyl-cobweb-occultorgan-tubbyhp` | Cobweb Vinyl v6 (track cobweb-occultorgan-tubbyhp) |  |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v7 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cobweb-chordorgan-bontempi-tubbyhp` | Cobweb Vinyl v7 (track cobweb-chordorgan-bontempi-tubbyhp) |  |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v6 (track dusty-crate-dustbreak-heat) |  |
-| `cobweb-vinyl-ghost-soho-noirstr-slo` | Cobweb Vinyl v6 (track ghost-soho-noirstr-slo) |  |
+| `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v7 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
 | `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v6 (track haunted-draaiorgel-organ) |  |
 | `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v5 (track haunted-virginal-chop) |  |
-| `cobweb-vinyl-noir-british-melodeon-dm2` | Cobweb Vinyl v6 (track noir-british-melodeon-dm2) |  |
+| `cobweb-vinyl-noir-caucasus-kamancha-dm2` | Cobweb Vinyl v7 (track noir-caucasus-kamancha-dm2) | 4-string mulberry-and-sturgeon-skin Caucasus bowed spike fiddle with weeping mugham glides |
 | `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v6 (track noir-harmonmute-stabs) |  |
-| `cobweb-vinyl-shadow-nordic-bukkehorn-freeze` | Cobweb Vinyl v5 (track shadow-nordic-bukkehorn-freeze) |  |
+| `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v7 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
 | `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
 | `cobweb-vinyl-twilight-hammerdulcimer-mercury7` | Cobweb Vinyl v6 (track twilight-hammerdulcimer-mercury7) |  |
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v6 (track cellar-talharpa-warped) |  |

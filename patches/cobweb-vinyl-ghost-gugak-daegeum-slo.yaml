@@ -1,0 +1,40 @@
+{
+ "about": "Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v7 (track ghost-gugak-daegeum-slo): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "decay": 0.68,
+   "kind": "slo",
+   "mix": 0.52,
+   "mod_rate": 0.56,
+   "shimmer": 0.52,
+   "spread": 0.72,
+   "tone": 0.68,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "20ms",
+   "d": "220ms",
+   "r": "220ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "gugak": {
+     "hall": 0.58,
+     "kind": "daegeum",
+     "nonghyeon": 0.52,
+     "spread": 0.68,
+     "strike": 0.38,
+     "sustain": 0.8,
+     "wood": 0.74
+    },
+    "type": "gugak"
+   }
+  ]
+ }
+}
