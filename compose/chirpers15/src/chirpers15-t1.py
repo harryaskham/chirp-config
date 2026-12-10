@@ -525,7 +525,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v5 on live z117 pin 7f14fe03 (Crooked Wax): weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v10 ('Cobweb Vinyl') on live z121 pin 526ece25 (Crooked Wax, strictly zero vocals): weaves live z121 iberia-alboka/txistu, arctic-igil/topshur, cajun lapsteel/frottoir, and broadcast vinylradio/mediumwave/walkie over the evolving 4-bar MPC boom-bap; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -629,6 +629,7 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "sabar", "squeeze": 0.48, "strike": 0.82, "rattle": 0.44, "cavity": 0.64, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.24, "talkdrum": {"kind": "shekere", "squeeze": 0.52, "strike": 0.84, "rattle": 0.88, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "gugak", "level": 0.32, "gugak": {"kind": "janggu", "hall": 0.48, "sustain": 0.64, "spread": 0.62, "nonghyeon": 0.46, "strike": 0.72, "wood": 0.74}},
+                            {"type": "cajun", "level": 0.38, "cajun": {"kind": "frottoir", "porch": 0.56, "sustain": 0.66, "spread": 0.64, "swamp": 0.58, "bite": 0.56, "twang": 0.56}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -664,20 +665,20 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-chordorgan-bontempi-tubbyhp",
-                "gain": "-8.0dB",
+                "name": "cobweb-iberia-alboka-vinylradio",
+                "gain": "-7.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "chordorgan-bontempi",
+                    "extends": "iberia-alboka",
                     "synth": {
                         "layers": [{
-                            "type": "chordorgan",
-                            "chordorgan": {"kind": "bontempi", "bellows": 0.74, "swell": 0.42, "tremulant": 0.40, "blower": 0.42, "coupler": 0.50, "spread": 0.66},
+                            "type": "iberia",
+                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": 0.54, "bite": 0.44, "plaza": 0.62, "sustain": 0.84, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
-                        "splitbox kind=dubsplit low=0.62 mid=0.60 high=0.52 xover=0.46 spread=0.58 mix=0.64",
+                        "broadcast kind=vinylradio band=0.60 spread=0.60 drive=0.54 tune=0.62 squelch=0.28 mix=0.66",
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.54 mix=0.28",
                         "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.70 noise=0.0 spread=0.54 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.64 iron=0.74 spread=0.50 mix=0.70",
@@ -704,17 +705,17 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-maghreb-imzad-dm2",
-                "gain": "-6.0dB",
+                "name": "cobweb-arctic-igil-dm2",
+                "gain": "-5.6dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "maghreb-imzad",
+                    "extends": "arctic-igil",
                     "synth": {
                         "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {"kind": "imzad", "courtyard": 0.54, "sustain": 0.80, "spread": 0.66, "trance": 0.58, "bite": 0.52, "skin": 0.72},
+                            "type": "arctic",
+                            "arctic": {"kind": "igil", "stroke": 0.68, "drone": 0.54, "frost": 0.46, "cedar": 0.72, "sustain": 0.84, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=190ms s=0.86 r=170ms",
+                        "amp": "a=14ms d=190ms s=0.86 r=180ms",
                     },
                     "fx": [
                         "echobox kind=dm2 time=0.46 feedback=0.40 mod_depth=0.36 tone=0.66 spread=0.70 mix=0.40",
@@ -723,19 +724,22 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-radiolab-wireharp-ukstepper",
-                "gain": "-5.6dB",
+                "name": "cobweb-cajun-lapsteel-mediumwave",
+                "gain": "-5.2dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "radiolab-wireharp",
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {"kind": "wireharp", "studio": 0.56, "sustain": 0.78, "spread": 0.64, "varispeed": 0.52, "oxide": 0.60, "clang": 0.58},
+                            "type": "cajun",
+                            "cajun": {"kind": "lapsteel", "porch": 0.58, "sustain": 0.80, "spread": 0.66, "swamp": 0.64, "bite": 0.54, "twang": 0.56},
                         }],
-                        "amp": "a=4ms d=170ms s=0.82 r=140ms",
+                        "amp": "a=8ms d=180ms s=0.84 r=160ms",
                     },
-                    "fx": ["dubpre kind=ukstepper sub=0.60 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=sherman drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.50 mix=0.34", "dibox kind=countryman drive=0.56 body=0.62 air=0.72 pad=0.10 spread=0.44 mix=0.84"],
+                    "fx": [
+                        "broadcast kind=mediumwave band=0.58 spread=0.60 drive=0.54 tune=0.60 squelch=0.30 mix=0.66",
+                        "dubpre kind=ukstepper sub=0.60 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44",
+                        "dibox kind=countryman drive=0.56 body=0.62 air=0.72 pad=0.10 spread=0.44 mix=0.84",
+                    ],
                 },
                 "score": t_tzouras.finish(),
             },
@@ -759,36 +763,37 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-alpen-schalmei-altec436",
-                "gain": "-6.4dB",
+                "name": "cobweb-iberia-txistu-walkie",
+                "gain": "-6.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "alpen-schalmei",
+                    "extends": "iberia-txistu",
                     "synth": {
                         "layers": [{
-                            "type": "alpen",
-                            "alpen": {"kind": "schalmei", "bellows": 0.68, "tremolo": 0.46, "bite": 0.42, "wood": 0.74, "sustain": 0.80, "spread": 0.62},
+                            "type": "iberia",
+                            "iberia": {"kind": "txistu", "pressure": 0.68, "drone": 0.44, "bite": 0.46, "plaza": 0.64, "sustain": 0.82, "spread": 0.64},
                         }],
-                        "amp": "a=18ms d=180ms s=0.84 r=160ms",
+                        "amp": "a=16ms d=180ms s=0.84 r=160ms",
                     },
                     "fx": [
+                        "broadcast kind=walkie band=0.58 spread=0.58 drive=0.52 tune=0.58 squelch=0.28 mix=0.64",
                         "limitbox kind=altec436 drive=0.64 release=0.54 tone=0.62 iron=0.72 spread=0.44 mix=0.78",
                     ],
                 },
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-siam-chapei-mercury7",
-                "gain": "-1.2dB",
+                "name": "cobweb-arctic-topshur-mercury7",
+                "gain": "-1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "siam-chapei",
+                    "extends": "arctic-topshur",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {"kind": "chapei", "pluck": 0.70, "bend": 0.54, "twang": 0.54, "body": 0.68, "sustain": 0.80, "spread": 0.66},
+                            "type": "arctic",
+                            "arctic": {"kind": "topshur", "stroke": 0.72, "drone": 0.52, "frost": 0.50, "cedar": 0.70, "sustain": 0.82, "spread": 0.66},
                         }],
-                        "amp": "a=3ms d=180ms s=0.82 r=160ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
                     "fx": [
                         "shimmerbox kind=mercury7 shimmer=0.58 decay=0.70 tone=0.72 mod_rate=0.50 spread=0.74 mix=0.52",
