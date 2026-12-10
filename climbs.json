@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+      "reference": "chirpers — D-Dorian Cajun, Arctic, Iberia & Broadcast Suite — Broadcast, Cajun, Arctic & Iberia",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+        "title": "D-Dorian Cajun, Arctic, Iberia & Broadcast Suite — Broadcast, Cajun, Arctic & Iberia",
         "track": 2,
         "year": 2026
       },
