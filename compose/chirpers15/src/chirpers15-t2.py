@@ -489,6 +489,25 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
+    # 15e. Live z119 Caucasus Balaban, Chordorgan Magnus & Gugak Geomungo (strictly zero vocals)
+    {
+        "name": "hook_caucasus_balaban_z119",
+        "patch": "caucasus-balaban",
+        "gain": "-10.0dB",
+        "score": rest(80) + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
+    },
+    {
+        "name": "swamp_chordorgan_magnus_z119",
+        "patch": "chordorgan-magnus",
+        "gain": "-11.0dB",
+        "score": rest(120) + "E3,G3,B3/12b@0.52 C3,E3,G3/12b@0.50 B2,D#3,F#3/12b@0.48 " + rest(120),
+    },
+    {
+        "name": "switch_gugak_geomungo_z119",
+        "patch": "gugak-geomungo",
+        "gain": "-9.5dB",
+        "score": rest(156) + ("F#2/2b@0.76 r/1b C#2/1b@0.74 A2/2b@0.72 r/2b " * 6) + rest(72),
+    },
     # 15d. Live z118 Britishfolk Dulcitone struck tuning-fork chimes in Swamp C
     {
         "name": "swamp_britishfolk_dulcitone_z118",
