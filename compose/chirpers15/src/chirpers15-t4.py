@@ -345,6 +345,13 @@ tracks = [
         "gain": "-13.5dB",
         "score": RAIN_INTRO_24 + rest(56) + RAIN_B_40 + rest(83) + RAIN_B_40 + RAIN_OUT_29,
     },
+    # 8c. Live z116 Glassharp wet-finger singing crystal shimmer in Intro, Hook B/B' & Outro
+    {
+        "name": "tinroof_glassharp_z116",
+        "patch": "glassharp-glassharp",
+        "gain": "-16.5dB",
+        "score": CP70_INTRO_24 + rest(56) + CP70_B_40 + rest(83) + CP70_B_40 + CP70_OUT_29,
+    },
     # 9. Library-Record CP-70 Electric Grand Chords (Mirage 8-bit + SDE-3000) — Intro, Hook B/B' & Outro
     {
         "name": "library_cp70_mirage",
@@ -428,6 +435,20 @@ tracks = [
         "gain": "-17.5dB",
         "score": rest(120) + SEANCE_ESRAJ_35 + rest(117),
     },
+    # 15c. Live z116 Polynesia Koauau breathy wooden flute ghost-echo in 5/4 Seance Breakdown C
+    {
+        "name": "seance_polynesia_koauau_z116",
+        "patch": "polynesia-koauau",
+        "gain": "-17.5dB",
+        "score": rest(120) + SEANCE_GAMBANG_35 + rest(117),
+    },
+    # 16b. Live z116 Synthpedal Microsynth sub-octave sweep under Switch-Up D bass
+    {
+        "name": "switch_synthpedal_microsynth_z116",
+        "patch": "synthpedal-microsynth",
+        "gain": "-15.5dB",
+        "score": rest(155) + BASS_D_48 + rest(69),
+    },
     # 16. Switch-Up D (90 bpm, Ab Hungarian Minor): Earlykeys Lautenwerck quoting t5's Bramble Brass Hook!
     {
         "name": "switch_lautenwerck_t5quote",
@@ -487,7 +508,7 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
-                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-3.5dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-5.0dB"},
                     {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-7.2dB"},
                     {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+12.0dB"},
                     {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+4.0dB"},
