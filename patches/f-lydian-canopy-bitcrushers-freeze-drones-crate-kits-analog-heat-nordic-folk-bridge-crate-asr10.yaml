@@ -1,0 +1,28 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "180ms",
+   "r": "120ms",
+   "s": 0.65
+  },
+  "layers": [
+   {
+    "cratekit": {
+     "grit": 0.08,
+     "kind": "asr10",
+     "room": 0.54,
+     "snap": 0.68,
+     "spread": 0.52,
+     "sub": 0.7,
+     "tune": 0.46
+    },
+    "type": "cratekit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk v22 (track bridge-crate-asr10): every extends and override resolved, so it stands by itself."
+}
