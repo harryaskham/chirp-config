@@ -72,7 +72,7 @@ def build_song() -> dict:
         b0 = S1 + bar * 4
         r = ["F1", "Db1", "Eb1", "C1"][bar // 2]
         t_sub.seek(b0)
-        t_sub.add(r, 7.2, 0.54)
+        t_sub.add(r, 7.2, 0.34)
 
     # S2 (A): heavy wonky F-minor / Phrygian boom-bap bass pocket (16 bars)
     fm_roots = ["F1", "F1", "Db1", "C1", "F1", "Gb1", "Eb1", "C1"]
@@ -102,12 +102,12 @@ def build_song() -> dict:
         r = ["D1", "F1", "Ab1", "G1", "D1"][bar % 5]
         rb = ["D2", "F2", "Ab2", "G2", "D2"][bar % 5]
         t_sub.seek(b0)
-        t_sub.add(r, 2.6, 0.74)
+        t_sub.add(r, 2.6, 0.38)
         t_bass.seek(b0 + 0.05)
-        t_bass.add(rb, 1.6, 0.58)
+        t_bass.add(rb, 1.6, 0.28)
         if bar % 2 == 1:
             t_sub.seek(b0 + 2.82)
-            t_sub.add(r, 0.9, 0.68)
+            t_sub.add(r, 0.9, 0.34)
 
     # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
     cm_roots = ["C1", "C1", "Db1", "G1", "Ab1", "F1", "Db1", "G1"]
@@ -204,13 +204,13 @@ def build_song() -> dict:
     for bar in range(10):
         b0 = S3 + bar * 4
         t_808.seek(b0)
-        t_808.add("C2", 0.30, 0.78)
+        t_808.add("C2", 0.30, 0.48)
         if bar >= 2:
-            for off, p, v in [(0.0, "G2", 0.64), (1.333, "D3", 0.58), (2.667, "A3", 0.62)]:
+            for off, p, v in [(0.0, "G2", 0.42), (1.333, "D3", 0.38), (2.667, "A3", 0.40)]:
                 t_fperc.seek(b0 + off)
                 t_fperc.add(p, 0.30, v)
             t_909.seek(b0 + 2.06)
-            t_909.add("D3", 0.22, 0.62)
+            t_909.add("D3", 0.22, 0.40)
 
     # S4 (B beat-switch, 88 bpm, 15 bars): punchier halftime-swung UK hip-hop break!
     for bar in range(15):
@@ -292,15 +292,15 @@ def build_song() -> dict:
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
     for bar in range(0, 8, 2):
         t_lauten.seek(S1 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.54)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.36)
     for bar in range(0, 8, 2):
         b0 = S1 + bar * 4
         for off, p, d in [(0.5, "C5", 0.9), (1.75, "Gb4", 0.8), (3.0, "F4", 1.2), (5.25, "Eb4", 1.1)]:
             t_lavta.seek(b0 + off)
-            t_lavta.add(p, d, 0.58)
+            t_lavta.add(p, d, 0.38)
     for bar in (0, 2, 4, 6):
         t_kaman.seek(S1 + bar * 4 + 0.5)
-        t_kaman.add(["Ab4", "G4", "Ab4", "G4"][bar // 2], 7.2, 0.42)
+        t_kaman.add(["Ab4", "G4", "Ab4", "G4"][bar // 2], 7.2, 0.28)
 
     # S2 (A): Haunted crooked harpsichord hook (2-bar signature cell!) + moody chords + jazz brass stabs
     hook_a = [
@@ -339,9 +339,9 @@ def build_song() -> dict:
             t_virg.add(p, d * 0.82, 0.48)
     for bar in range(0, 10, 2):
         t_kaman.seek(S3 + bar * 4 + 0.5)
-        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.44)
+        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.32)
         t_saung.seek(S3 + bar * 4)
-        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 6.8, 0.44)
+        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 6.8, 0.32)
 
     # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
     b_ch = ["C3,Eb3,G3,Bb3", "Db3,F3,Ab3,C4", "Ab2,C3,Eb3,G3", "G2,B2,D3,F3"]
@@ -623,6 +623,7 @@ def build_song() -> dict:
                         "amp": "a=12ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
+                        "splitbox kind=dubsplit low=0.62 mid=0.60 high=0.52 xover=0.46 spread=0.58 mix=0.64",
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.54 mix=0.28",
                         "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.70 noise=0.0 spread=0.54 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.64 iron=0.74 spread=0.50 mix=0.70",
@@ -649,15 +650,15 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "noir-caucasus-kamancha-dm2",
-                "gain": "-7.0dB",
+                "name": "cobweb-maghreb-imzad-dm2",
+                "gain": "-6.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "caucasus-kamancha",
+                    "extends": "maghreb-imzad",
                     "synth": {
                         "layers": [{
-                            "type": "caucasus",
-                            "caucasus": {"kind": "kamancha", "gorge": 0.56, "sustain": 0.78, "spread": 0.66, "mugham": 0.50, "bite": 0.36, "wood": 0.74},
+                            "type": "maghreb",
+                            "maghreb": {"kind": "imzad", "courtyard": 0.54, "sustain": 0.80, "spread": 0.66, "trance": 0.58, "bite": 0.52, "skin": 0.72},
                         }],
                         "amp": "a=12ms d=190ms s=0.86 r=170ms",
                     },
@@ -668,14 +669,15 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "beatswitch-crimevibes-ukstepper",
-                "gain": "-6.0dB",
+                "name": "cobweb-radiolab-wireharp-ukstepper",
+                "gain": "-5.6dB",
                 "pan": -0.24,
                 "patch": {
+                    "extends": "radiolab-wireharp",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "crimevibes", "room": 0.54, "chop": 0.30, "spread": 0.64, "dust": 0.22, "warp": 0.40, "bite": 0.64},
+                            "type": "radiolab",
+                            "radiolab": {"kind": "wireharp", "studio": 0.56, "sustain": 0.78, "spread": 0.64, "varispeed": 0.52, "oxide": 0.60, "clang": 0.58},
                         }],
                         "amp": "a=4ms d=170ms s=0.82 r=140ms",
                     },
@@ -703,14 +705,15 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "alley-jazz-brass",
-                "gain": "-5.6dB",
+                "name": "cobweb-alpen-schalmei-altec436",
+                "gain": "-6.4dB",
                 "pan": 0.24,
                 "patch": {
+                    "extends": "alpen-schalmei",
                     "synth": {
                         "layers": [{
-                            "type": "worldbrass",
-                            "worldbrass": {"kind": "ophicleide", "overblow": 0.56, "breath": 0.44, "buzz": 0.40, "bell": 0.62, "hall": 0.46, "spread": 0.56},
+                            "type": "alpen",
+                            "alpen": {"kind": "schalmei", "bellows": 0.68, "tremolo": 0.46, "bite": 0.42, "wood": 0.74, "sustain": 0.80, "spread": 0.62},
                         }],
                         "amp": "a=18ms d=180ms s=0.84 r=160ms",
                     },
@@ -721,14 +724,15 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "twilight-hammerdulcimer-mercury7",
-                "gain": "-7.6dB",
+                "name": "cobweb-siam-chapei-mercury7",
+                "gain": "-1.2dB",
                 "pan": -0.16,
                 "patch": {
+                    "extends": "siam-chapei",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "hammerdulcimer", "room": 0.56, "sustain": 0.78, "spread": 0.66, "artic": 0.66, "ornament": 0.42, "wood": 0.70},
+                            "type": "siam",
+                            "siam": {"kind": "chapei", "pluck": 0.70, "bend": 0.54, "twang": 0.54, "body": 0.68, "sustain": 0.80, "spread": 0.66},
                         }],
                         "amp": "a=3ms d=180ms s=0.82 r=160ms",
                     },
@@ -871,7 +875,7 @@ def build_song() -> dict:
             },
         ],
         "master": {
-            "gain": "0.0dB",
+            "gain": "+0.5dB",
             "fx": [
                 "gain gain=+6.9dB",
                 "filter kind=hp cutoff=52Hz",
