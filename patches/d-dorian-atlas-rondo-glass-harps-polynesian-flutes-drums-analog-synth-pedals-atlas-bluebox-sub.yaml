@@ -1,0 +1,46 @@
+{
+ "about": "1959 Gibson Les Paul Standard physical electric guitar (mahogany PAF humbucker sustain, Engine Climb #74). BANKED by tools/patchbank.py (10 Dec 2026) from D-Dorian Atlas Rondo \u2014 Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals v27 (track atlas-bluebox-sub): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sub`): give the track that plays it `auto: {sub: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "filter": 0.54,
+   "fuzz": 0.5,
+   "kind": "bluebox",
+   "mix": 0.48,
+   "res": 0.42,
+   "spread": 0.78,
+   "sub": {
+    "mod": [
+     {
+      "amount": 0.5,
+      "src": "auto.sub"
+     }
+    ],
+    "value": 0.34
+   },
+   "type": "synthpedal"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "240ms",
+   "r": "200ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "eguitar": {
+     "kind": "lespaul",
+     "pick": 0.74,
+     "pickup": 0.74,
+     "sustain": 0.84,
+     "tone": 0.76
+    },
+    "type": "eguitar"
+   }
+  ]
+ }
+}

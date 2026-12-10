@@ -1,0 +1,28 @@
+{
+ "about": "High-register spun-crystal ice bell with sparkling upper harmonics and long gallery chime. BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals v21 (track gallop-glassharp-icebell): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "200ms",
+   "r": "240ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "glassharp": {
+     "damp": 0.14,
+     "hall": 0.5,
+     "kind": "icebell",
+     "shimmer": 0.84,
+     "spread": 0.78,
+     "touch": 0.8,
+     "vessel": 0.64
+    },
+    "type": "glassharp"
+   }
+  ]
+ }
+}

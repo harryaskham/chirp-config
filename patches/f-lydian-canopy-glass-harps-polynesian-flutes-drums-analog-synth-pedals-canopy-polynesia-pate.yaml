@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "160ms",
+   "r": "140ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "polynesia": {
+     "breath": 0.68,
+     "hall": 0.52,
+     "kind": "pate",
+     "spread": 0.72,
+     "sustain": 0.72,
+     "vibrato": 0.32,
+     "wood": {
+      "mod": [
+       {
+        "amount": 0.48,
+        "src": "auto.wd"
+       }
+      ],
+      "value": 0.42
+     }
+    },
+    "type": "polynesia"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals v21 (track canopy-polynesia-pate): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`wd`): give the track that plays it `auto: {wd: \u2026}`, as the song does."
+}
