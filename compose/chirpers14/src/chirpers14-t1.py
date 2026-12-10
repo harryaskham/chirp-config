@@ -316,72 +316,83 @@ def build_song() -> dict:
                 t_kanjira.seek(b0 + off)
                 t_kanjira.add(p, 0.34, v)
 
-    for start, bars in [(S1 + 32, 8), (S3, 16), (S6, 12)]:
+    anchor_pats = [
+        [(0.0, "D1", 0.85, 0.80), (2.0, "A1", 0.75, 0.74)],
+        [(0.0, "D1", 0.75, 0.78), (1.5, "G1", 0.60, 0.68), (2.5, "A1", 0.75, 0.74)],
+        [(0.0, "D1", 0.85, 0.82), (2.0, "C2", 0.70, 0.72), (3.25, "A1", 0.55, 0.70)],
+        [(0.0, "G1", 0.75, 0.78), (1.75, "A1", 0.65, 0.74), (2.75, "C2", 0.55, 0.72), (3.5, "D1", 0.40, 0.78)],
+    ]
+    for si, (start, bars) in enumerate([(S1 + 32, 8), (S3, 16), (S6, 12)]):
         for bar in range(bars):
             b0 = start + bar * 4
-            t_pakhawaj.seek(b0)
-            t_pakhawaj.add("D1", 0.85, 0.80)
-            t_pakhawaj.seek(b0 + 2.0)
-            t_pakhawaj.add("A1", 0.75, 0.74)
+            for off, p, d, v in anchor_pats[(bar + si) % 4]:
+                t_pakhawaj.seek(b0 + off)
+                t_pakhawaj.add(p, d, v)
 
     # ------------------------------------------------------------------
-    # 5. FOUNDATION: ATLAS BASS & TR-909 DRUMS (SILENT IN S1 PRELUDE, S2, S4, S5 & CODA)
+    # 5. FOUNDATION: EVOLVING 4-BAR ATLAS BASS & TR-909 DRUMS
     # ------------------------------------------------------------------
     t_bass = Lane()
     t_kit = Lane()
 
-    for start, bars, roots in [
+    hi_map = {"D1": "D2", "G1": "G2", "A1": "A2", "C2": "C3"}
+    pass_map = {"D1": "F1", "G1": "A1", "A1": "C2", "C2": "A1"}
+    for si, (start, bars, roots) in enumerate([
         (S1 + 32, 8, ["D1", "G1", "A1", "C2"]),
         (S3, 16, ["D1", "C2", "G1", "A1"]),
         (S6, 12, ["D1", "G1", "A1", "C2"]),
-    ]:
+    ]):
         for bar in range(bars):
             b0 = start + bar * 4
             r = roots[(bar // 2) % 4]
-            t_bass.seek(b0)
-            t_bass.add(r, 1.5, 0.88)
-            t_bass.seek(b0 + 2.0)
-            t_bass.add(r, 1.25, 0.82)
-            t_bass.seek(b0 + 3.5)
-            t_bass.add(r, 0.40, 0.76)
+            rh = hi_map[r]
+            rp = pass_map[r]
+            m = (bar + si) % 4
+            if m == 0:
+                notes = [(0.0, r, 1.5, 0.88), (2.0, r, 1.25, 0.82), (3.5, rp, 0.40, 0.76)]
+            elif m == 1:
+                notes = [(0.0, r, 1.0, 0.88), (1.5, rp, 0.85, 0.80), (2.5, r, 0.90, 0.84), (3.5, rh, 0.40, 0.78)]
+            elif m == 2:
+                notes = [(0.0, r, 1.25, 0.90), (1.75, rh, 0.75, 0.80), (2.75, r, 0.80, 0.84)]
+            else:
+                notes = [(0.0, r, 0.90, 0.90), (1.25, rp, 0.65, 0.82), (2.25, rh, 0.65, 0.84), (3.25, rp, 0.60, 0.80)]
+            for off, p, d, v in notes:
+                t_bass.seek(b0 + off)
+                t_bass.add(p, d, v)
 
-    for start, bars in [(S1 + 32, 8), (S3, 16), (S6, 12)]:
+    atlas_kit = [
+        [(0.0, "C2", 0.94), (0.25, "F#4", 0.54), (0.625, "C2", 0.72), (1.0, "D3", 0.92), (1.375, "F#4", 0.56), (1.75, "C2", 0.80), (2.125, "F#4", 0.58), (2.5, "C2", 0.88), (3.0, "D3", 0.94), (3.375, "A4", 0.64), (3.75, "D3", 0.54)],
+        [(0.0, "C2", 0.94), (0.50, "F#4", 0.52), (1.0, "D3", 0.92), (1.25, "D3", 0.44), (1.625, "C2", 0.82), (2.0, "F#4", 0.54), (2.5, "C2", 0.88), (2.875, "A4", 0.62), (3.0, "D3", 0.94), (3.5, "F#4", 0.56), (3.75, "C2", 0.76)],
+        [(0.0, "C2,F#4", 0.96), (0.375, "F#4", 0.50), (0.75, "C2", 0.78), (1.0, "D3", 0.92), (1.5, "A4", 0.60), (2.0, "C2", 0.90), (2.375, "F#4", 0.54), (2.75, "D3", 0.50), (3.0, "D3", 0.94), (3.375, "F#4", 0.52), (3.75, "A4", 0.66)],
+        [(0.0, "C2", 0.96), (0.25, "F#4", 0.52), (0.75, "D3", 0.48), (1.0, "D3", 0.94), (1.5, "C2", 0.82), (2.0, "C2,A4", 0.90), (2.5, "D3", 0.64), (2.875, "C2", 0.80), (3.0, "D3", 0.96), (3.375, "D3", 0.76), (3.625, "D3", 0.80), (3.875, "A4", 0.70)],
+    ]
+    scherzo_kit = [
+        [(0.0, "C2", 0.96), (0.375, "F#4", 0.50), (0.5, "F#4", 0.56), (0.75, "C2", 0.74), (1.0, "D3", 0.94), (1.5, "F#4", 0.56), (1.75, "D3", 0.48), (2.0, "C2", 0.92), (2.5, "F#4", 0.54), (3.0, "D3", 0.96), (3.5, "A4", 0.64), (3.75, "D3", 0.52)],
+        [(0.0, "C2", 0.96), (0.5, "A4", 0.58), (0.875, "C2", 0.76), (1.0, "D3", 0.94), (1.375, "F#4", 0.54), (1.75, "C2", 0.82), (2.25, "D3", 0.52), (2.5, "C2", 0.90), (3.0, "D3", 0.96), (3.375, "F#4", 0.54), (3.75, "C2", 0.78)],
+        [(0.0, "C2,F#4", 0.98), (0.375, "C2", 0.72), (0.75, "F#4", 0.52), (1.0, "D3", 0.94), (1.5, "D3", 0.50), (1.875, "C2", 0.80), (2.25, "A4", 0.62), (2.625, "C2", 0.88), (3.0, "D3", 0.96), (3.5, "F#4", 0.56), (3.75, "A4", 0.66)],
+        [(0.0, "C2", 0.96), (0.375, "D3", 0.48), (0.75, "C2", 0.80), (1.0, "D3", 0.96), (1.375, "F#4", 0.54), (1.75, "C2", 0.84), (2.0, "C2", 0.92), (2.5, "D3", 0.68), (2.875, "D3", 0.72), (3.0, "D3", 0.98), (3.375, "D3", 0.78), (3.75, "A4", 0.72)],
+    ]
+    for si, (start, bars) in enumerate([(S1 + 32, 8), (S3, 16), (S6, 12)]):
+        bank = scherzo_kit if start == S3 else atlas_kit
         for bar in range(bars):
             b0 = start + bar * 4
-            hits = (
-                [
-                    (0.0, "C2", 0.94), (0.25, "F#4", 0.54), (0.625, "C2", 0.72),
-                    (1.0, "D3", 0.92), (1.375, "F#4", 0.56), (1.75, "C2", 0.80),
-                    (2.125, "F#4", 0.58), (2.5, "C2", 0.88), (3.0, "D3", 0.94),
-                    (3.375, "A4", 0.64), (3.75, "D3", 0.54),
-                ]
-                if start != S3
-                else [
-                    (0.0, "C2", 0.96), (0.375, "F#4", 0.50), (0.5, "F#4", 0.56),
-                    (0.75, "C2", 0.74), (1.0, "D3", 0.94), (1.5, "F#4", 0.56),
-                    (1.75, "D3", 0.48), (2.0, "C2", 0.92), (2.5, "F#4", 0.54),
-                    (3.0, "D3", 0.96), (3.5, "A4", 0.64), (3.75, "D3", 0.52),
-                ]
-            )
-            for off, p, v in hits:
+            for off, p, v in bank[(bar + si) % 4]:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.10, v)
 
     return {
         "meta": {
-            "title": "D-Dorian Atlas Rondo — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
+            "title": "D-Dorian Atlas Rondo — Arctic, Iberia, Cajun & Broadcast",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v31 (live z120 pin 9c0a9d7b): keeps t1's 6-movement 364-beat (208.4 s) "
-            "D-Dorian Atlas Rondo (A-B-C-D-B'-A') showcasing all 25 newly live z118 modes: "
-            "talkdrum-* x5 patches (tama, dundun, sabar, shekere, caxixi), inline dubpre x5 "
-            "(tubbyhp, rotaryiso, tubepre, ukstepper, shakascoop), inline soundsys x5 (dubchord, "
-            "spacehorn, dubsiren, springslap, subdrop), inline librarycut x5 (noirstr, "
-            "hauntedflute, crimevibes, occultorgan, fuzzbass), and inline britishfolk x5 "
-            "(concertina, melodeon, dulcitone, hammerdulcimer, tinwhistle)."
+            "Demo Tape t1 v33 (live z121 pin 526ece25): 6-movement 364-beat (216.4 s) D-Dorian "
+            "Atlas Rondo (A-B-C-D-B'-A') upgraded with evolving 4-bar TR-909 kit cycles, walking "
+            "Dorian washtub/pbass basslines, and alternating rabel anchor accents, showcasing all "
+            "20/20 verified newly live z121 modes (arctic-* x5, iberia-* x5 library patches, inline "
+            "cajun x5, and all 5 broadcast FX modes)."
         ),
         "event_stable": True,
         "tempo": [
