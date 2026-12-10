@@ -1,22 +1,32 @@
 {
  "fx": [
   {
-   "filter": 0.56,
-   "fuzz": 0.48,
-   "kind": "bitcommander",
-   "mix": 0.3,
-   "res": 0.44,
+   "bits": 0.46,
+   "downsample": 0.26,
+   "drive": 0.46,
+   "kind": "ottobit",
+   "mix": 0.38,
    "spread": 0.48,
-   "sub": 0.44,
-   "type": "synthpedal"
+   "tone": 0.66,
+   "type": "crushbox"
   },
   {
-   "air": 0.74,
+   "cutoff": 0.66,
+   "drive": 0.44,
+   "env_amt": 0.42,
+   "kind": "frostwave",
+   "mix": 0.36,
+   "res": 0.4,
+   "spread": 0.46,
+   "type": "heatbox"
+  },
+  {
+   "air": 0.72,
    "body": 0.66,
    "drive": 0.56,
-   "mix": 0.86,
+   "mix": 0.84,
    "pad": 0.1,
-   "spread": 0.48,
+   "spread": 0.46,
    "type": "dibox"
   }
  ],
@@ -45,5 +55,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v4 (track spanish-laud-chops): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v5 (track spanish-laud-chops): every extends and override resolved, so it stands by itself."
 }

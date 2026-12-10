@@ -6,23 +6,23 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v1 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-bass-a360` | Bramble & Brass v1 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-bass-a360` | Bramble & Brass v5 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v5 (track bramble-crate-dustbreak-heat) |  |
+| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v5 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v4 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-ghatam-riq` | Bramble & Brass v1 (track bramble-ghatam-riq) |  |
-| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v3 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-kit-808-compex` | Bramble & Brass v1 (track bramble-kit-808-compex) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
-| `bramble-brass-bramble-kit-909-sp303` | Bramble & Brass v1 (track bramble-kit-909-sp303) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `bramble-brass-bramble-polynesia-koauau` | Bramble & Brass v3 (track bramble-polynesia-koauau) | Maori koauau intimate open-end breathy wooden flute (Engine Climb #115) |
+| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
+| `bramble-brass-bramble-nordic-hummel-freeze` | Bramble & Brass v5 (track bramble-nordic-hummel-freeze) |  |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
 | `bramble-brass-bronze-kulintang-chops` | Bramble & Brass v1 (track bronze-kulintang-chops) | Mindanao horizontal bossed bronze kettle-gongs with strike pitch bloom (type: worldmallet, kind: kulintang, z109). |
 | `bramble-brass-nordic-lur-swell` | Bramble & Brass v1 (track nordic-lur-swell) | Nordic Bronze Age curved S-shaped ceremonial bronze horn (`type: worldbrass`, `kind: lur`) — glacial twin-horn bloom, noble bronze resonance, and wide canyon stage. |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
-| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v1 (track soviet-polivoks-snarl) |  |
+| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-soviet-yunost-chords` | Bramble & Brass v1 (track soviet-yunost-chords) |  |
-| `bramble-brass-tack-ampico-chops` | Bramble & Brass v4 (track tack-ampico-chops) |  |
+| `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
 | `bramble-brass-thai-ranat-breakdown` | Bramble & Brass v1 (track thai-ranat-breakdown) | Thai Ranat Ek curved boat-resonator hardwood xylophone (type: worldmallet, kind: ranat, z109). |
-| `bramble-brass-turkish-cumbus-break` | Bramble & Brass v3 (track turkish-cumbus-break) |  |
+| `bramble-brass-turkish-cumbus-break` | Bramble & Brass v5 (track turkish-cumbus-break) |  |
 | `cellar-ink-bent-clockwork-alley_chamberlin_tape` | Cellar Ink & Bent Clockwork v2 (track alley_chamberlin_tape) |  |
 | `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v1 (track bent_clockwork_clavicytherium) |  |
 | `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v1 (track boombap_hats_compex909) |  |
@@ -83,21 +83,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
 | `cobweb-vinyl-twilight-saung-mercury7` | Cobweb Vinyl v1 (track twilight-saung-mercury7) | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard (chirper-zero, z114 folkharp). |
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v4 (track cellar-talharpa-warped) |  |
-| `moth-eaten-velvet-dusty-muselar-chords` | Moth-Eaten Velvet v1 (track dusty-muselar-chords) | 17th-century Flemish Antwerp Ruckers muselar virginal — round midpoint pluck with flute-like warmth |
+| `moth-eaten-velvet-dusty-muselar-chords` | Moth-Eaten Velvet v5 (track dusty-muselar-chords) | 17th-century Flemish Antwerp Ruckers muselar virginal — round midpoint pluck with flute-like warmth |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v2 (track french-ondioline-lead) |  |
 | `moth-eaten-velvet-gothic-clavicytherium` | Moth-Eaten Velvet v1 (track gothic-clavicytherium) | 1480 Ulm Gothic upright vertical harpsichord — bright forward tower chime and cathedral salon air |
-| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v4 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
+| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v5 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
 | `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v1 (track hypnotic-pungi-reed) |  |
-| `moth-eaten-velvet-spanish-laud-chops` | Moth-Eaten Velvet v4 (track spanish-laud-chops) |  |
+| `moth-eaten-velvet-spanish-laud-chops` | Moth-Eaten Velvet v5 (track spanish-laud-chops) |  |
 | `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v4 (track swamp-bassclarinet-echorec) |  |
+| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v5 (track swamp-crate-asr10-otoboum) |  |
+| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v5 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v2 (track swamp-dobro-slide) |  |
-| `moth-eaten-velvet-swamp-kit-808-compex` | Moth-Eaten Velvet v1 (track swamp-kit-808-compex) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
-| `moth-eaten-velvet-swamp-kit-909-sp303` | Moth-Eaten Velvet v1 (track swamp-kit-909-sp303) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `moth-eaten-velvet-swamp-riq-ghosts` | Moth-Eaten Velvet v1 (track swamp-riq-ghosts) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v1 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-polynesia-putorino` | Moth-Eaten Velvet v4 (track velvet-polynesia-putorino) | Maori putorino wooden bugle-flute (Engine Climb #115, live breath/wood/vibrato) |
+| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v5 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
+| `moth-eaten-velvet-velvet-nordic-seljefloyte-freeze` | Moth-Eaten Velvet v5 (track velvet-nordic-seljefloyte-freeze) |  |
 | `moth-eaten-velvet-velvet-suling-flute` | Moth-Eaten Velvet v1 (track velvet-suling-flute) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |

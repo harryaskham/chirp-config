@@ -1,10 +1,20 @@
 {
- "about": "17th-century Flemish Antwerp Ruckers muselar virginal \u2014 round midpoint pluck with flute-like warmth BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v1 (track dusty-muselar-chords): every extends and override resolved, so it stands by itself.",
+ "about": "17th-century Flemish Antwerp Ruckers muselar virginal \u2014 round midpoint pluck with flute-like warmth BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v5 (track dusty-muselar-chords): every extends and override resolved, so it stands by itself.",
  "fx": [
+  {
+   "bits": 0.44,
+   "downsample": 0.24,
+   "drive": 0.44,
+   "kind": "bitmap",
+   "mix": 0.36,
+   "spread": 0.5,
+   "tone": 0.68,
+   "type": "crushbox"
+  },
   {
    "age": 0.44,
    "kind": "deco",
-   "mix": 0.54,
+   "mix": 0.5,
    "noise": 0.0,
    "spread": 0.52,
    "tone": 0.72,
