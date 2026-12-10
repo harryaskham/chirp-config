@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — D-Dorian Gugak, Caucasus & Chord-Organ Suite — Gugak, Caucasus & Chord Organs",
+      "reference": "chirpers — D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Gugak, Caucasus & Chord-Organ Suite — Gugak, Caucasus & Chord Organs",
+        "title": "D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen",
         "track": 2,
         "year": 2026
       },
