@@ -5,25 +5,26 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v1 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-bass-a360` | Bramble & Brass v5 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v5 (track bramble-crate-dustbreak-heat) |  |
-| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v5 (track bramble-crate-mpc3000-otoboum) |  |
-| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v4 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-ghatam-riq` | Bramble & Brass v1 (track bramble-ghatam-riq) |  |
+| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v6 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v6 (track bramble-crate-dustbreak-heat) |  |
+| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v6 (track bramble-crate-mpc3000-otoboum) |  |
+| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v6 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-nordic-hummel-freeze` | Bramble & Brass v5 (track bramble-nordic-hummel-freeze) |  |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
-| `bramble-brass-bronze-kulintang-chops` | Bramble & Brass v1 (track bronze-kulintang-chops) | Mindanao horizontal bossed bronze kettle-gongs with strike pitch bloom (type: worldmallet, kind: kulintang, z109). |
-| `bramble-brass-nordic-lur-swell` | Bramble & Brass v1 (track nordic-lur-swell) | Nordic Bronze Age curved S-shaped ceremonial bronze horn (`type: worldbrass`, `kind: lur`) — glacial twin-horn bloom, noble bronze resonance, and wide canyon stage. |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v6 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-brighton-concertina-ukstepper` | Bramble & Brass v6 (track brighton-concertina-ukstepper) |  |
+| `bramble-brass-brighton-hammerdulcimer-breakdown` | Bramble & Brass v6 (track brighton-hammerdulcimer-breakdown) |  |
+| `bramble-brass-maidavale-hauntedflute-swell` | Bramble & Brass v6 (track maidavale-hauntedflute-swell) |  |
+| `bramble-brass-soho-crimevibes-chops` | Bramble & Brass v6 (track soho-crimevibes-chops) |  |
+| `bramble-brass-soho-occultorgan-tubbyhp` | Bramble & Brass v6 (track soho-occultorgan-tubbyhp) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
-| `bramble-brass-soviet-yunost-chords` | Bramble & Brass v1 (track soviet-yunost-chords) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
-| `bramble-brass-thai-ranat-breakdown` | Bramble & Brass v1 (track thai-ranat-breakdown) | Thai Ranat Ek curved boat-resonator hardwood xylophone (type: worldmallet, kind: ranat, z109). |
-| `bramble-brass-turkish-cumbus-break` | Bramble & Brass v5 (track turkish-cumbus-break) |  |
 | `cellar-ink-bent-clockwork-alley_chamberlin_tape` | Cellar Ink & Bent Clockwork v2 (track alley_chamberlin_tape) |  |
+| `cellar-ink-bent-clockwork-alley_talkdrum_tama_z118` | Cellar Ink & Bent Clockwork v6 (track alley_talkdrum_tama_z118) |  |
 | `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v1 (track bent_clockwork_clavicytherium) |  |
 | `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v1 (track boombap_hats_compex909) |  |
 | `cellar-ink-bent-clockwork-boombap_snare_crack909` | Cellar Ink & Bent Clockwork v1 (track boombap_snare_crack909) |  |
@@ -34,7 +35,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cellar-ink-bent-clockwork-hook_talharpa_slo` | Cellar Ink & Bent Clockwork v1 (track hook_talharpa_slo) |  |
 | `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v4 (track horrorjazz_rhodes_mutator) |  |
 | `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v1 (track midnight_barisax_cassette) |  |
-| `cellar-ink-bent-clockwork-reddi_otoboum_bass` | Cellar Ink & Bent Clockwork v4 (track reddi_otoboum_bass) |  |
+| `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v6 (track reddi_otoboum_shakascoop_bass) |  |
 | `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v1 (track swamp_cimbalom_cobweb_quote) |  |
 | `cellar-ink-bent-clockwork-swamp_langeleik_darkstar_z117` | Cellar Ink & Bent Clockwork v4 (track swamp_langeleik_darkstar_z117) |  |
 | `cellar-ink-bent-clockwork-swamp_novachord_slo_fog` | Cellar Ink & Bent Clockwork v2 (track swamp_novachord_slo_fog) |  |

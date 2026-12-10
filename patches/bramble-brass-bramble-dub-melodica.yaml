@@ -1,6 +1,16 @@
 {
  "fx": [
   {
+   "drive": 0.44,
+   "high": 0.58,
+   "kind": "tubepre",
+   "mix": 0.42,
+   "spread": 0.56,
+   "sub": 0.6,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
    "feedback": 0.36,
    "kind": "tubby",
    "spring": 0.24,
@@ -37,8 +47,21 @@
      "vibrato": 0.36
     },
     "type": "harmonica"
+   },
+   {
+    "level": 0.42,
+    "soundsys": {
+     "grit": 0.44,
+     "kind": "dubchord",
+     "rate": 0.44,
+     "spread": 0.64,
+     "sustain": 0.54,
+     "sweep": 0.48,
+     "tank": 0.54
+    },
+    "type": "soundsys"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v4 (track bramble-dub-melodica): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cup`): give the track that plays it `auto: {cup: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v6 (track bramble-dub-melodica): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cup`): give the track that plays it `auto: {cup: \u2026}`, as the song does."
 }

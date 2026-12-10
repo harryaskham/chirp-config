@@ -1,0 +1,56 @@
+{
+ "fx": [
+  {
+   "drive": 0.44,
+   "high": 0.58,
+   "kind": "ukstepper",
+   "mid": 0.6,
+   "mix": 0.44,
+   "spread": 0.5,
+   "sub": 0.6,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
+   "cutoff": 0.68,
+   "drive": 0.42,
+   "env_amt": 0.4,
+   "kind": "mutator",
+   "mix": 0.32,
+   "res": 0.38,
+   "spread": 0.46,
+   "type": "heatbox"
+  },
+  {
+   "air": 0.74,
+   "drive": 0.56,
+   "mix": 0.84,
+   "pad": 0.1,
+   "spread": 0.46,
+   "type": "dibox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "britishfolk": {
+     "artic": 0.66,
+     "ornament": 0.48,
+     "room": 0.54,
+     "spread": 0.66
+    },
+    "type": "britishfolk"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v6 (track brighton-concertina-ukstepper): every extends and override resolved, so it stands by itself."
+}
