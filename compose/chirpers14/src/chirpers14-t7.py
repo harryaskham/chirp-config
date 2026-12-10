@@ -380,17 +380,17 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
+            "title": "C-Minor Dub Sound-System & Minimalist Glass-Phase — Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v7 (live z114 pin fe006e7a): keeps t7's unique 353-beat (213.07 s) "
+            "Demo Tape t7 v8 (live z115 pin efd14ad5): keeps t7's unique 353-beat (213.07 s) "
             "Kingston Roots-Dub / South-London 140 bpm UK 2-Step / 11/8 Reich-Glass Minimalism / "
-            "Db-Phrygian Dub-Fog world while showcasing all 20 newly live z114 modes: folkharp-* x5, "
-            "shimmerbox x5 with live shimmer/decay automation & Memory Man / DM-2 / SDE-3000 dub "
-            "echoes, silkroad x5 with live attack/ornament, and frameperc x5 with live jingle/bend."
+            "Db-Phrygian Dub-Fog world while showcasing all 20 newly live z115 modes: earlykeys-* x5 "
+            "patches, inline medstring x5 with live pick/course/tremolo, inline limitbox x5 with "
+            "live drive/release, and inline dibox x5 studio DIs alongside Memory Man / DM-2 / SDE-3000 dub echoes."
         ),
         "event_stable": True,
         "tempo": [
@@ -402,20 +402,21 @@ def build_song() -> dict:
             {"at": f"{M6}b", "bpm": 70,  "meter": "4/4"},
         ],
         "tracks": [
-            # --- 1. SHIMMERBOX x4 + DUB ECHOES (+ 5TH AFTERNEATH ON SAUNG) ---
+            # --- 1. DIBOX x3 + LIMITBOX x4 + DUB ECHOES (5TH COMPEX ON 909, REDDI ON 360 SUB, NOBLE ON LAUD) ---
             {
-                "name": "dub-skank-mercury7-memman",
+                "name": "dub-skank-radialj48-altec436",
                 "gain": "-5.0dB",
                 "pan": -0.24,
-                "auto": {"dec": {"points": pts_list([(0, 0.46), (32, 0.84), (305, 0.88)])}},
+                "auto": {"rel": {"points": pts_list([(0, 0.40), (32, 0.84), (305, 0.88)])}},
                 "patch": {
                     "extends": "eguitar-lespaul",
                     "fx": [
+                        "dibox kind=radialj48 drive=0.54 body=0.66 air=0.68 pad=0.12 spread=0.74 mix=0.90",
                         {
-                            "type": "shimmerbox", "kind": "mercury7",
-                            "shimmer": 0.66,
-                            "decay": {"value": 0.42, "mod": [{"src": "auto.dec", "amount": 0.46}]},
-                            "tone": 0.70, "mod_rate": 0.50, "spread": 0.82, "mix": 0.54,
+                            "type": "limitbox", "kind": "altec436",
+                            "drive": 0.64,
+                            "release": {"value": 0.38, "mod": [{"src": "auto.rel", "amount": 0.48}]},
+                            "tone": 0.58, "iron": 0.74, "spread": 0.76, "mix": 0.86,
                         },
                         "echobox kind=memoryman time=0.46 feedback=0.44 mod_depth=0.48 tone=0.58 spread=0.74 mix=0.38",
                     ],
@@ -423,17 +424,18 @@ def build_song() -> dict:
                 "score": t_g1.finish(),
             },
             {
-                "name": "lead-bigsky-dm2",
+                "name": "lead-countryman-rs124-dm2",
                 "gain": "-4.8dB",
                 "pan": 0.16,
-                "auto": {"shm": {"points": pts_list([(48, 0.24), (84, 0.84), (233, 0.36), (272, 0.90)])}},
+                "auto": {"drv": {"points": pts_list([(48, 0.28), (84, 0.84), (233, 0.38), (272, 0.90)])}},
                 "patch": {
                     "extends": "eguitar-strat",
                     "fx": [
+                        "dibox kind=countryman drive=0.58 body=0.62 air=0.72 pad=0.10 spread=0.72 mix=0.92",
                         {
-                            "type": "shimmerbox", "kind": "bigsky",
-                            "shimmer": {"value": 0.28, "mod": [{"src": "auto.shm", "amount": 0.56}]},
-                            "decay": 0.68, "tone": 0.74, "mod_rate": 0.48, "spread": 0.80, "mix": 0.54,
+                            "type": "limitbox", "kind": "rs124",
+                            "drive": {"value": 0.40, "mod": [{"src": "auto.drv", "amount": 0.48}]},
+                            "release": 0.54, "tone": 0.62, "iron": 0.76, "spread": 0.74, "mix": 0.88,
                         },
                         "echobox kind=dm2 time=0.34 feedback=0.36 mod_depth=0.18 tone=0.54 spread=0.62 mix=0.26",
                     ],
@@ -441,59 +443,62 @@ def build_song() -> dict:
                 "score": t_g2.finish(),
             },
             {
-                "name": "twostep-slo-darkdream",
+                "name": "twostep-la3a-dub",
                 "gain": "-5.4dB",
                 "pan": 0.22,
                 "patch": {
                     "extends": "eguitar-es335",
-                    "fx": ["shimmerbox kind=slo shimmer=0.62 decay=0.68 tone=0.58 mod_rate=0.54 spread=0.80 mix=0.50"],
+                    "fx": ["limitbox kind=la3a drive=0.68 release=0.46 tone=0.66 iron=0.68 spread=0.72 mix=0.88"],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "phase-polara-halo",
+                "name": "phase-fishman-stalevel",
                 "gain": "-5.6dB",
                 "pan": -0.22,
                 "patch": {
                     "extends": "eguitar-tele",
-                    "fx": ["shimmerbox kind=polara shimmer=0.66 decay=0.64 tone=0.72 mod_rate=0.46 spread=0.78 mix=0.52"],
+                    "fx": [
+                        "dibox kind=fishman drive=0.54 body=0.72 air=0.66 pad=0.10 spread=0.74 mix=0.92",
+                        "limitbox kind=stalevel drive=0.66 release=0.56 tone=0.60 iron=0.78 spread=0.74 mix=0.86",
+                    ],
                 },
                 "score": t_g4.finish(),
             },
 
-            # --- 2. FOLKHARP x5 (+ 5TH SHIMMERBOX AFTERNEATH + SDE-3000 DUB ECHO ON SAUNG) ---
-            {"name": "twostep-folkharp-baroqueharp", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "folkharp-baroqueharp"}, "score": t_baroque.finish()},
-            {"name": "phase-folkharp-paraguayan", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "folkharp-paraguayan"}, "score": t_paraguay.finish()},
-            {"name": "dub-folkharp-konghou", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "folkharp-konghou"}, "score": t_konghou.finish()},
+            # --- 2. EARLYKEYS x5 (REUSING LIBGUARD-CLEAN PATCHES + SDE-3000 DUB ECHO ON CLAVICYTHERIUM) ---
+            {"name": "twostep-earlykeys-tangentpiano", "gain": "-5.2dB", "pan": 0.16, "patch": {"extends": "earlykeys-tangentpiano"}, "score": t_baroque.finish()},
+            {"name": "phase-earlykeys-virginal", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "earlykeys-virginal"}, "score": t_paraguay.finish()},
+            {"name": "dub-earlykeys-lautenwerck", "gain": "-4.8dB", "pan": 0.0, "patch": {"extends": "earlykeys-lautenwerck"}, "score": t_konghou.finish()},
             {
-                "name": "dub-folkharp-saung-afterneath",
+                "name": "dub-earlykeys-clavicytherium-sde3000",
                 "gain": "-5.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "folkharp-saung",
+                    "extends": "earlykeys-clavicytherium",
                     "fx": [
-                        "shimmerbox kind=afterneath shimmer=0.72 decay=0.76 tone=0.74 mod_rate=0.50 spread=0.84 mix=0.60",
+                        "shimmerbox kind=afterneath shimmer=0.66 decay=0.72 tone=0.72 mod_rate=0.50 spread=0.82 mix=0.54",
                         "echobox kind=sde3000 time=0.40 feedback=0.40 mod_depth=0.20 tone=0.62 spread=0.72 mix=0.34",
                     ],
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "dub-folkharp-clarsach", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "folkharp-clarsach"}, "score": t_clarsach.finish()},
+            {"name": "dub-earlykeys-muselar", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "earlykeys-muselar"}, "score": t_clarsach.finish()},
 
-            # --- 3. SILKROAD x5 (LIVE ATTACK & ORNAMENT AUTOMATION) ---
+            # --- 3. MEDSTRING x5 (INLINE WITH LIVE PICK, COURSE & TREMOLO AUTOMATION + NOBLE DI) ---
             {
-                "name": "phase-silkroad-santur",
+                "name": "phase-medstring-portuguesa",
                 "gain": "-5.4dB",
                 "pan": 0.24,
-                "auto": {"att": {"points": pts_list([(120, 0.44), (164, 0.90), (197, 0.54)])}},
+                "auto": {"trm": {"points": pts_list([(120, 0.30), (164, 0.88), (197, 0.50)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "silkroad",
-                            "silkroad": {
-                                "kind": "santur", "body": 0.72, "sustain": 0.78, "spread": 0.74,
-                                "attack": {"value": 0.40, "mod": [{"src": "auto.att", "amount": 0.50}]},
-                                "ornament": 0.54, "drone": 0.36,
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "portuguesa", "wood": 0.74, "sustain": 0.78, "spread": 0.74,
+                                "pick": 0.68, "course": 0.72,
+                                "tremolo": {"value": 0.28, "mod": [{"src": "auto.trm", "amount": 0.54}]},
                             },
                         }],
                         "amp": "a=2ms d=200ms s=0.84 r=160ms",
@@ -502,29 +507,49 @@ def build_song() -> dict:
                 "score": t_santur.finish(),
             },
             {
-                "name": "twostep-silkroad-kamancheh",
+                "name": "twostep-medstring-laud-noble",
                 "gain": "-5.8dB",
                 "pan": -0.16,
-                "auto": {"orn": {"points": pts_list([(48, 0.36), (96, 0.86), (233, 0.40), (288, 0.88)])}},
+                "auto": {"crs": {"points": pts_list([(48, 0.42), (96, 0.86), (233, 0.44), (288, 0.88)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "silkroad",
-                            "silkroad": {
-                                "kind": "kamancheh", "body": 0.70, "sustain": 0.82, "spread": 0.72,
-                                "attack": 0.62,
-                                "ornament": {"value": 0.34, "mod": [{"src": "auto.orn", "amount": 0.52}]},
-                                "drone": 0.44,
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "laud", "wood": 0.78, "sustain": 0.82, "spread": 0.72,
+                                "pick": 0.62,
+                                "course": {"value": 0.40, "mod": [{"src": "auto.crs", "amount": 0.48}]},
+                                "tremolo": 0.36,
                             },
                         }],
-                        "amp": "a=12ms d=180ms s=0.88 r=160ms",
+                        "amp": "a=6ms d=200ms s=0.86 r=180ms",
                     },
+                    "fx": ["dibox kind=noble drive=0.62 body=0.76 air=0.58 pad=0.10 spread=0.72 mix=0.92"],
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "phase-silkroad-rebab", "gain": "-5.8dB", "pan": -0.12, "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "rebab", "body": 0.74, "sustain": 0.84, "spread": 0.72, "attack": 0.54, "ornament": 0.60, "drone": 0.46}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}}, "score": t_rebab.finish()},
-            {"name": "valley-silkroad-tanbur", "gain": "-6.0dB", "pan": 0.12, "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "tanbur", "body": 0.76, "sustain": 0.82, "spread": 0.72, "attack": 0.58, "ornament": 0.50, "drone": 0.68}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}}, "score": t_tanbur.finish()},
-            {"name": "twostep-silkroad-cumbus", "gain": "-5.6dB", "pan": -0.24, "patch": {"synth": {"layers": [{"type": "silkroad", "silkroad": {"kind": "cumbus", "body": 0.68, "sustain": 0.72, "spread": 0.70, "attack": 0.74, "ornament": 0.52, "drone": 0.34}}], "amp": "a=2ms d=160ms s=0.82 r=140ms"}}, "score": t_cumbus.finish()},
+            {"name": "phase-medstring-lavta", "gain": "-5.8dB", "pan": -0.12, "patch": {"synth": {"layers": [{"type": "medstring", "medstring": {"kind": "lavta", "wood": 0.76, "sustain": 0.84, "spread": 0.72, "pick": 0.56, "course": 0.68, "tremolo": 0.40}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}}, "score": t_rebab.finish()},
+            {"name": "valley-medstring-battente", "gain": "-6.0dB", "pan": 0.12, "patch": {"synth": {"layers": [{"type": "medstring", "medstring": {"kind": "battente", "wood": 0.74, "sustain": 0.80, "spread": 0.72, "pick": 0.64, "course": 0.74, "tremolo": 0.34}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}}, "score": t_tanbur.finish()},
+            {
+                "name": "twostep-medstring-tzouras",
+                "gain": "-5.6dB",
+                "pan": -0.24,
+                "auto": {"pck": {"points": pts_list([(48, 0.44), (96, 0.90), (268, 0.84)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {
+                                "kind": "tzouras", "wood": 0.70, "sustain": 0.72, "spread": 0.70,
+                                "pick": {"value": 0.42, "mod": [{"src": "auto.pck", "amount": 0.48}]},
+                                "course": 0.70, "tremolo": 0.40,
+                            },
+                        }],
+                        "amp": "a=2ms d=160ms s=0.82 r=140ms",
+                    },
+                },
+                "score": t_cumbus.finish(),
+            },
 
             # --- 4. FRAMEPERC x5 (LIVE JINGLE & BEND AUTOMATION) ---
             {"name": "dub-frameperc-ghatam", "gain": "-5.4dB", "pan": -0.18, "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "ghatam", "cavity": 0.74, "damp": 0.22, "spread": 0.70, "strike": 0.64, "jingle": 0.48, "bend": 0.42}}], "amp": "a=2ms d=160ms s=0.76 r=140ms"}}, "score": t_ghatam.finish()},
@@ -573,9 +598,9 @@ def build_song() -> dict:
             {"name": "dub-frameperc-pakhawaj", "gain": "-5.2dB", "pan": 0.0, "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "pakhawaj", "cavity": 0.78, "damp": 0.18, "spread": 0.56, "strike": 0.56, "jingle": 0.34, "bend": 0.44}}], "amp": "a=2ms d=200ms s=0.80 r=180ms"}}, "score": t_pakhawaj.finish()},
 
             # --- 5. FOUNDATION (ACOUSTIC 360 SUB + TR-808 & TR-909 KITS) ---
-            {"name": "sub-bass-360", "gain": "-2.2dB", "pan": 0.0, "patch": {"extends": "bassamp-acoustic360"}, "score": t_sub.finish()},
+            {"name": "sub-bass-360-reddi", "gain": "-2.2dB", "pan": 0.0, "patch": {"extends": "bassamp-acoustic360", "fx": ["dibox kind=reddi drive=0.64 body=0.74 air=0.52 pad=0.08 spread=0.40 mix=0.92"]}, "score": t_sub.finish()},
             {"name": "dub-kit-tr808", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr808"}, "score": t_dubkit.finish()},
-            {"name": "twostep-kit-tr909", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909"}, "score": t_2stepkit.finish()},
+            {"name": "twostep-kit-compex", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84"]}, "score": t_2stepkit.finish()},
         ],
         "master": {
             "gain": "0.0dB",
