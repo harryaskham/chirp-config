@@ -1,6 +1,16 @@
 {
  "fx": [
   {
+   "drive": 0.44,
+   "high": 0.56,
+   "kind": "tubepre",
+   "mix": 0.42,
+   "spread": 0.54,
+   "sub": 0.6,
+   "sweep": 0.52,
+   "type": "dubpre"
+  },
+  {
    "feedback": 0.36,
    "mix": 0.44,
    "spring": 0.22,
@@ -32,8 +42,21 @@
      "vibrato": 0.34
     },
     "type": "orchbrass"
+   },
+   {
+    "level": 0.24,
+    "soundsys": {
+     "grit": 0.44,
+     "kind": "spacehorn",
+     "rate": 0.44,
+     "spread": 0.64,
+     "sustain": 0.54,
+     "sweep": 0.48,
+     "tank": 0.54
+    },
+    "type": "soundsys"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v4 (track noir-harmonmute-stabs): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v6 (track noir-harmonmute-stabs): every extends and override resolved, so it stands by itself."
 }

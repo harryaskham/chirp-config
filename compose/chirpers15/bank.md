@@ -64,25 +64,25 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v1 (track switch_tangent_sp1200) |  |
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v1 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v1 (track turntable_rhodes_cuts) |  |
-| `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v5 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
+| `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v6 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
 | `cobweb-vinyl-alley-jazz-brass` | Cobweb Vinyl v1 (track alley-jazz-brass) |  |
+| `cobweb-vinyl-beatswitch-crimevibes-ukstepper` | Cobweb Vinyl v6 (track beatswitch-crimevibes-ukstepper) |  |
 | `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v1 (track beatswitch-tangentpiano) |  |
-| `cobweb-vinyl-beatswitch-tzouras` | Cobweb Vinyl v5 (track beatswitch-tzouras) |  |
-| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v5 (track boom-crate-swampkit-otoboum) |  |
+| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v6 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
-| `cobweb-vinyl-cellar-frameperc` | Cobweb Vinyl v1 (track cellar-frameperc) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v5 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v6 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cobweb-occultorgan-tubbyhp` | Cobweb Vinyl v6 (track cobweb-occultorgan-tubbyhp) |  |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
-| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v5 (track dusty-crate-dustbreak-heat) |  |
-| `cobweb-vinyl-dusty-lautenwerck-pad` | Cobweb Vinyl v1 (track dusty-lautenwerck-pad) |  |
-| `cobweb-vinyl-ghost-kamancheh-slo` | Cobweb Vinyl v1 (track ghost-kamancheh-slo) |  |
-| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v2 (track haunted-draaiorgel-organ) |  |
+| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v6 (track dusty-crate-dustbreak-heat) |  |
+| `cobweb-vinyl-ghost-soho-noirstr-slo` | Cobweb Vinyl v6 (track ghost-soho-noirstr-slo) |  |
+| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v6 (track haunted-draaiorgel-organ) |  |
 | `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v5 (track haunted-virginal-chop) |  |
-| `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v4 (track noir-harmonmute-stabs) |  |
-| `cobweb-vinyl-noir-lavta-echo` | Cobweb Vinyl v1 (track noir-lavta-echo) |  |
+| `cobweb-vinyl-noir-british-melodeon-dm2` | Cobweb Vinyl v6 (track noir-british-melodeon-dm2) |  |
+| `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v6 (track noir-harmonmute-stabs) |  |
 | `cobweb-vinyl-shadow-nordic-bukkehorn-freeze` | Cobweb Vinyl v5 (track shadow-nordic-bukkehorn-freeze) |  |
 | `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
-| `cobweb-vinyl-twilight-saung-mercury7` | Cobweb Vinyl v1 (track twilight-saung-mercury7) | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard (chirper-zero, z114 folkharp). |
+| `cobweb-vinyl-twilight-hammerdulcimer-mercury7` | Cobweb Vinyl v6 (track twilight-hammerdulcimer-mercury7) |  |
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v6 (track cellar-talharpa-warped) |  |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v2 (track french-ondioline-lead) |  |
