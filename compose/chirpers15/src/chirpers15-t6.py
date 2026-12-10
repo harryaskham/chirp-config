@@ -471,8 +471,8 @@ tracks = [
             "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "hummel", "wood": 0.74, "sustain": 0.84, "spread": 0.56, "pluck": 0.48, "drone": 0.62, "shimmer": 0.56}}], "amp": "24ms 0 1 420ms"},
             "fx": [{"type": "freezebox", "kind": "infinite", "sustain": 0.76, "gliss": 0.40, "tone": 0.58, "layer": 0.60, "spread": 0.56, "mix": 0.66}],
         },
-        "gain": "-18.0dB",
-        "score": rest(128) + "F3/12b@0.32 C3/12b@0.30 E3/12b@0.30 " + rest(128),
+        "gain": "-8.0dB",
+        "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
     },
     # 16b. Live z117 Synthpedal SYB-3 + Crushbox BugCrusher clock-starved crunch under Switch-Up D
     {
@@ -566,6 +566,7 @@ song = {
                     {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-2.6dB"},
                     {"kind": "peak", "cutoff": "58Hz", "q": 1.0, "gain": "+5.5dB"},
                     {"kind": "peak", "cutoff": "140Hz", "q": 0.9, "gain": "-2.2dB"},
+                    {"kind": "peak", "cutoff": "250Hz", "q": 1.2, "gain": "-1.2dB"},
                     {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-7.4dB"},
                     {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-5.5dB"},
                     {"kind": "peak", "cutoff": "1200Hz", "q": 1.1, "gain": "+2.4dB"},
