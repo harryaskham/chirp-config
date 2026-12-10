@@ -10400,14 +10400,14 @@
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v14",
+        "version": "v15",
         "commit": "see git log songs/chirpers14-t4.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 14,
+      "rounds": 15,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10425,7 +10425,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 4. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-09T20:38:38Z",
+        "at": "2026-12-10T04:17:36Z",
         "who": "harry@pocket4-nixos"
       }
     },
