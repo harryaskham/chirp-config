@@ -440,7 +440,7 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v23 (live z118 pin 37bb2832): keeps t3's 440-beat (224.0 s) F# Lydian "
+            "Demo Tape t3 v24 (live z119 pin 0a63a1e4): keeps t3's 440-beat (224.0 s) F# Lydian "
             "Canopy form showcasing all 25/25 verified z118 modes: talkdrum-* x5 patches (tama, "
             "dundun, sabar, shekere, caxixi), inline dubpre x5 (tubbyhp, rotaryiso, tubepre, "
             "ukstepper, shakascoop), inline soundsys x5 (dubchord, spacehorn, dubsiren, springslap, "
@@ -536,124 +536,126 @@ def build_song() -> dict:
             },
 
             # --- 2. ALL 5 INLINE LIBRARYCUT SOHO LIBRARY-RECORD MODELS ---
-            {"name": "canopy-librarycut-occultorgan", "gain": "-5.4dB", "pan": 0.16, "patch": {"synth": {"layers": [{"type": "librarycut", "librarycut": {"kind": "occultorgan", "room": 0.54, "chop": 0.28, "spread": 0.70, "dust": 0.24, "warp": 0.42, "bite": 0.60}}], "amp": "a=8ms d=180ms s=0.84 r=150ms"}}, "score": t_baroque.finish()},
-            {"name": "gallop-librarycut-hauntedflute", "gain": "-5.6dB", "pan": -0.18, "patch": {"synth": {"layers": [{"type": "librarycut", "librarycut": {"kind": "hauntedflute", "room": 0.56, "chop": 0.28, "spread": 0.70, "dust": 0.22, "warp": 0.42, "bite": 0.58}}], "amp": "a=14ms d=190ms s=0.84 r=160ms"}}, "score": t_paraguay.finish()},
-            {"name": "canopy-librarycut-crimevibes", "gain": "-5.2dB", "pan": 0.0, "patch": {"synth": {"layers": [{"type": "librarycut", "librarycut": {"kind": "crimevibes", "room": 0.52, "chop": 0.30, "spread": 0.68, "dust": 0.22, "warp": 0.38, "bite": 0.62}}], "amp": "a=4ms d=180ms s=0.82 r=150ms"}}, "score": t_konghou.finish()},
-            {"name": "bridge-librarycut-fuzzbass", "gain": "-5.4dB", "pan": 0.14, "patch": {"synth": {"layers": [{"type": "librarycut", "librarycut": {"kind": "fuzzbass", "room": 0.48, "chop": 0.30, "spread": 0.60, "dust": 0.20, "warp": 0.34, "bite": 0.62}}], "amp": "a=4ms d=180ms s=0.82 r=150ms"}}, "score": t_saung.finish()},
-            {"name": "canopy-librarycut-noirstr", "gain": "-5.8dB", "pan": -0.20, "patch": {"synth": {"layers": [{"type": "librarycut", "librarycut": {"kind": "noirstr", "room": 0.54, "chop": 0.28, "spread": 0.70, "dust": 0.24, "warp": 0.40, "bite": 0.60}}], "amp": "a=12ms d=190ms s=0.84 r=160ms"}}, "score": t_clarsach.finish()},
-
-            # --- 3. ALL 5 INLINE BRITISHFOLK INSTRUMENTS (LIVE ARTIC, ORNAMENT & WOOD) ---
+            # --- 2. CHORDORGAN x5 LIBRARY PATCHES (magnus, bontempi, estey, chordette, clavietta; live z119) ---
             {
-                "name": "canopy-british-concertina",
-                "gain": "-5.2dB",
-                "pan": -0.18,
-                "auto": {"art": {"points": pts_list([(0, 0.38), (120, 0.84), (264, 0.50), (392, 0.86)])}},
+                "name": "canopy-chordorgan-estey",
+                "gain": "-6.2dB",
+                "pan": 0.16,
+                "auto": {"swp": {"points": pts_list([(0, 0.54), (140, 0.54), (240, 0.36), (360, 0.84), (440, 0.44)])}},
                 "patch": {
+                    "extends": "chordorgan-estey",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {
-                                "kind": "concertina", "room": 0.54, "sustain": 0.74, "spread": 0.70,
-                                "artic": {"value": 0.36, "mod": [{"src": "auto.art", "amount": 0.48}]},
-                                "ornament": 0.44, "wood": 0.68,
+                            "type": "chordorgan",
+                            "chordorgan": {
+                                "kind": "estey", "bellows": 0.74,
+                                "swell": {"value": 0.54, "mod": [{"src": "auto.swp", "amount": 0.24}]},
+                                "tremulant": 0.42, "blower": 0.34, "coupler": 0.52, "spread": 0.68,
                             },
                         }],
-                        "amp": "a=10ms d=190ms s=0.84 r=160ms",
+                        "amp": "a=14ms d=190ms s=0.88 r=150ms",
+                    },
+                },
+                "score": t_baroque.finish(),
+            },
+            {"name": "gallop-chordorgan-clavietta", "gain": "-6.2dB", "pan": -0.18, "patch": {"extends": "chordorgan-clavietta"}, "score": t_paraguay.finish()},
+            {"name": "canopy-chordorgan-chordette", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "chordorgan-chordette"}, "score": t_konghou.finish()},
+            {"name": "bridge-chordorgan-bontempi", "gain": "-6.2dB", "pan": 0.14, "patch": {"extends": "chordorgan-bontempi"}, "score": t_saung.finish()},
+            {"name": "canopy-chordorgan-magnus", "gain": "-7.2dB", "pan": -0.20, "patch": {"extends": "chordorgan-magnus"}, "score": t_clarsach.finish()},
+            # --- 3. KOREAN GUGAK & CAUCASUS MELODIC / PLUCKED LIBRARY PATCHES (live z119) ---
+            {
+                "name": "canopy-caucasus-chonguri",
+                "gain": "-5.6dB",
+                "pan": 0.22,
+                "auto": {"mg": {"points": pts_list([(0, 0.54), (140, 0.54), (260, 0.38), (380, 0.84)])}},
+                "patch": {
+                    "extends": "caucasus-chonguri",
+                    "synth": {
+                        "layers": [{
+                            "type": "caucasus",
+                            "caucasus": {
+                                "kind": "chonguri", "gorge": 0.54, "sustain": 0.74, "spread": 0.70,
+                                "mugham": {"value": 0.52, "mod": [{"src": "auto.mg", "amount": 0.24}]},
+                                "bite": 0.68, "wood": 0.70,
+                            },
+                        }],
+                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "dnb-british-melodeon",
-                "gain": "-5.4dB",
-                "pan": 0.18,
-                "auto": {"orn": {"points": pts_list([(48, 0.34), (192, 0.84), (312, 0.46), (408, 0.84)])}},
+                "name": "dnb-gugak-haegeum",
+                "gain": "-5.6dB",
+                "pan": -0.22,
+                "auto": {"ng": {"points": pts_list([(32, 0.54), (160, 0.54), (280, 0.38), (400, 0.84)])}},
                 "patch": {
+                    "extends": "gugak-haegeum",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {
-                                "kind": "melodeon", "room": 0.54, "sustain": 0.74, "spread": 0.70,
-                                "artic": 0.64,
-                                "ornament": {"value": 0.30, "mod": [{"src": "auto.orn", "amount": 0.50}]},
-                                "wood": 0.68,
+                            "type": "gugak",
+                            "gugak": {
+                                "kind": "haegeum", "hall": 0.56, "sustain": 0.78, "spread": 0.70,
+                                "nonghyeon": {"value": 0.54, "mod": [{"src": "auto.ng", "amount": 0.24}]},
+                                "strike": 0.68, "wood": 0.70,
                             },
                         }],
-                        "amp": "a=10ms d=190ms s=0.84 r=160ms",
+                        "amp": "a=12ms d=190ms s=0.86 r=160ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "valley-british-dulcitone", "gain": "-5.4dB", "pan": -0.16, "patch": {"synth": {"layers": [{"type": "britishfolk", "britishfolk": {"kind": "dulcitone", "room": 0.56, "sustain": 0.76, "spread": 0.70, "artic": 0.64, "ornament": 0.40, "wood": 0.70}}], "amp": "a=4ms d=180ms s=0.82 r=150ms"}}, "score": t_rebab.finish()},
+            {"name": "valley-gugak-geomungo", "gain": "-5.6dB", "pan": -0.16, "patch": {"extends": "gugak-geomungo"}, "score": t_rebab.finish()},
             {
-                "name": "canopy-british-hammerdulcimer",
-                "gain": "-5.2dB",
-                "pan": 0.20,
-                "auto": {"wd": {"points": pts_list([(112, 0.36), (220, 0.84), (320, 0.46), (400, 0.82)])}},
+                "name": "canopy-caucasus-panduri",
+                "gain": "-5.6dB",
+                "pan": 0.18,
+                "auto": {"bt": {"points": pts_list([(80, 0.52), (200, 0.82), (300, 0.44), (400, 0.82)])}},
                 "patch": {
+                    "extends": "caucasus-panduri",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {
-                                "kind": "hammerdulcimer", "room": 0.56, "sustain": 0.76, "spread": 0.70,
-                                "artic": 0.66, "ornament": 0.42,
-                                "wood": {"value": 0.36, "mod": [{"src": "auto.wd", "amount": 0.48}]},
+                            "type": "caucasus",
+                            "caucasus": {
+                                "kind": "panduri", "gorge": 0.54, "sustain": 0.74, "spread": 0.70,
+                                "mugham": 0.52,
+                                "bite": {"value": 0.58, "mod": [{"src": "auto.bt", "amount": 0.26}]},
+                                "wood": 0.70,
                             },
                         }],
-                        "amp": "a=3ms d=180ms s=0.80 r=150ms",
+                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
                     },
                 },
                 "score": t_tanbur.finish(),
             },
-            {"name": "gallop-british-tinwhistle", "gain": "-5.6dB", "pan": -0.14, "patch": {"synth": {"layers": [{"type": "britishfolk", "britishfolk": {"kind": "tinwhistle", "room": 0.54, "sustain": 0.76, "spread": 0.68, "artic": 0.62, "ornament": 0.50, "wood": 0.64}}], "amp": "a=12ms d=180ms s=0.84 r=160ms"}}, "score": t_cumbus.finish()},
-
-            # --- 4. ALL 5 TALKDRUM PATCHES (LIVE SQUEEZE/STRIKE AUTOMATION) ---
+            {"name": "gallop-caucasus-kamancha", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "caucasus-kamancha"}, "score": t_cumbus.finish()},
+            # --- 4. GUGAK JANGGU/PIRI/DAEGEUM + CAUCASUS DHOL/BALABAN (live z119 library patches) ---
             {
-                "name": "dnb-talkdrum-tama",
+                "name": "dnb-gugak-janggu",
                 "gain": "-5.8dB",
-                "pan": -0.14,
-                "auto": {"sq": {"points": pts_list([(0, 0.25), (120, 0.86), (240, 0.35), (360, 0.88)])}},
+                "pan": -0.16,
+                "auto": {"st": {"points": pts_list([(0, 0.46), (140, 0.46), (240, 0.82), (360, 0.48)])}},
                 "patch": {
-                    "extends": "talkdrum-tama",
+                    "extends": "gugak-janggu",
                     "synth": {
                         "layers": [{
-                            "type": "talkdrum",
-                            "talkdrum": {
-                                "kind": "tama", "cavity": 0.68, "damp": 0.22, "spread": 0.68,
-                                "squeeze": {"value": 0.24, "mod": [{"src": "auto.sq", "amount": 0.60}]},
-                                "strike": 0.70, "rattle": 0.42,
+                            "type": "gugak",
+                            "gugak": {
+                                "kind": "janggu", "hall": 0.52, "sustain": 0.68, "spread": 0.68,
+                                "nonghyeon": 0.50,
+                                "strike": {"value": 0.56, "mod": [{"src": "auto.st", "amount": 0.28}]},
+                                "wood": 0.72,
                             },
                         }],
-                        "amp": "a=2ms d=180ms s=0.74 r=140ms",
+                        "amp": "a=2ms d=150ms s=0.78 r=120ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
-            {"name": "bridge-talkdrum-dundun", "gain": "-5.8dB", "pan": 0.16, "patch": {"extends": "talkdrum-dundun"}, "score": t_tombak.finish()},
-            {
-                "name": "dnb-talkdrum-sabar",
-                "gain": "-6.0dB",
-                "pan": -0.20,
-                "auto": {"str": {"points": pts_list([(48, 0.34), (180, 0.86), (296, 0.42), (396, 0.86)])}},
-                "patch": {
-                    "extends": "talkdrum-sabar",
-                    "synth": {
-                        "layers": [{
-                            "type": "talkdrum",
-                            "talkdrum": {
-                                "kind": "sabar", "cavity": 0.62, "damp": 0.20, "spread": 0.66,
-                                "squeeze": 0.44,
-                                "strike": {"value": 0.34, "mod": [{"src": "auto.str", "amount": 0.52}]},
-                                "rattle": 0.36,
-                            },
-                        }],
-                        "amp": "a=2ms d=180ms s=0.74 r=140ms",
-                    },
-                },
-                "score": t_riq.finish(),
-            },
-            {"name": "dnb-talkdrum-shekere", "gain": "-7.8dB", "pan": 0.20, "patch": {"extends": "talkdrum-shekere"}, "score": t_kanjira.finish()},
-            {"name": "canopy-talkdrum-caxixi", "gain": "-7.8dB", "pan": 0.0, "patch": {"extends": "talkdrum-caxixi"}, "score": t_pakhawaj.finish()},
+            {"name": "bridge-caucasus-dhol", "gain": "-6.0dB", "pan": 0.16, "patch": {"extends": "caucasus-dhol"}, "score": t_tombak.finish()},
+            {"name": "dnb-gugak-piri", "gain": "-7.6dB", "pan": -0.22, "patch": {"extends": "gugak-piri"}, "score": t_riq.finish()},
+            {"name": "dnb-gugak-daegeum", "gain": "-7.6dB", "pan": 0.20, "patch": {"extends": "gugak-daegeum"}, "score": t_kanjira.finish()},
+            {"name": "canopy-caucasus-balaban", "gain": "-7.6dB", "pan": 0.0, "patch": {"extends": "caucasus-balaban"}, "score": t_pakhawaj.finish()},
 
             # --- 5. FOUNDATION: PBASS + SOUNDSYS SUBDROP + DUBPRE SHAKASCOOP + TR909 COMPEX ---
             {
@@ -677,12 +679,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-3.0dB",
-                "filter kind=hp cutoff=28Hz",
-                "filter kind=lowshelf cutoff=180Hz gain=5.6dB",
-                "filter kind=peak cutoff=560Hz q=0.85 gain=-3.6dB",
-                "filter kind=peak cutoff=2800Hz q=0.70 gain=1.0dB",
-                "filter kind=highshelf cutoff=4500Hz gain=-7.2dB",
+                "gain gain=-1.8dB",
+                "filter kind=hp cutoff=26Hz",
+                "filter kind=lowshelf cutoff=180Hz gain=1.0dB",
+                "filter kind=peak cutoff=560Hz q=0.85 gain=-1.2dB",
+                "filter kind=peak cutoff=2800Hz q=0.70 gain=-0.4dB",
+                "filter kind=highshelf cutoff=5500Hz gain=-3.4dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
