@@ -427,6 +427,9 @@ def build_song() -> dict:
         t_bclar.seek(S5 + bar * 4 + 1.5)
         t_bclar.add(p, 2.2, 0.56)
 
+    def to_crate(s: str) -> str:
+        return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -482,6 +485,7 @@ def build_song() -> dict:
                     "extends": "bassamp-b15",
                     "fx": [
                         "filter kind=lp cutoff=700Hz",
+                        "heatbox kind=analogheat drive=0.46 cutoff=0.60 env_amt=0.40 res=0.36 spread=0.16 mix=0.42",
                         "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
                         "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
                     ],
@@ -491,34 +495,47 @@ def build_song() -> dict:
 
             # --- 2. WONKY SWAMP-HOP DRUMS ---
             {
-                "name": "swamp-kit-808-compex",
-                "gain": "-2.6dB",
+                "name": "swamp-crate-asr10-otoboum",
+                "gain": "-2.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "drumbox-tr808",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "asr10", "room": 0.48, "sub": 0.86, "spread": 0.24, "grit": 0.26, "tune": 0.42, "snap": 0.72},
+                        }],
+                        "amp": "a=1ms d=180ms s=0.68 r=120ms",
+                    },
                     "fx": [
-                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.80",
-                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.74 noise=0.0 spread=0.14 mix=0.42",
+                        "heatbox kind=otoboum drive=0.50 cutoff=0.64 env_amt=0.44 res=0.36 spread=0.22 mix=0.46",
+                        "limitbox kind=compex drive=0.68 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.76",
                     ],
                 },
-                "score": t_808.finish(),
+                "score": to_crate(t_808.finish()),
             },
             {
-                "name": "swamp-kit-909-sp303",
-                "gain": "+0.6dB",
+                "name": "swamp-crate-jazzbrush-mutator",
+                "gain": "+0.4dB",
                 "pan": 0.04,
                 "patch": {
-                    "extends": "drumbox-tr909",
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "jazzbrush", "room": 0.54, "sub": 0.66, "spread": 0.34, "grit": 0.26, "tune": 0.50, "snap": 0.76},
+                        }],
+                        "amp": "a=1ms d=170ms s=0.65 r=110ms",
+                    },
                     "fx": [
-                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
-                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                        "heatbox kind=mutator drive=0.46 cutoff=0.70 env_amt=0.44 res=0.38 spread=0.28 mix=0.44",
+                        "lofibox kind=sp303 wobble=0.16 age=0.44 tone=0.76 noise=0.0 spread=0.30 mix=0.46",
+                        "limitbox kind=la3a drive=0.64 release=0.40 tone=0.74 iron=0.66 spread=0.26 mix=0.74",
                     ],
                 },
-                "score": t_909.finish(),
+                "score": to_crate(t_909.finish()),
             },
             {
                 "name": "swamp-riq-ghosts",
-                "gain": "-4.4dB",
+                "gain": "-2.6dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
@@ -579,7 +596,8 @@ def build_song() -> dict:
                 "patch": {
                     "extends": "earlykeys-muselar",
                     "fx": [
-                        "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.54",
+                        "crushbox kind=bitmap bits=0.44 downsample=0.24 tone=0.68 drive=0.44 spread=0.50 mix=0.36",
+                        "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.50",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
                     ],
                 },
@@ -655,7 +673,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=4ms d=160ms s=0.78 r=130ms",
                     },
-                    "fx": ["synthpedal kind=bitcommander sub=0.44 fuzz=0.48 filter=0.56 res=0.44 spread=0.48 mix=0.30", "dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["crushbox kind=ottobit bits=0.46 downsample=0.26 tone=0.66 drive=0.46 spread=0.48 mix=0.38", "heatbox kind=frostwave drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "dibox kind=countryman drive=0.56 body=0.66 air=0.72 pad=0.10 spread=0.46 mix=0.84"],
                 },
                 "score": t_laud.finish(),
             },
@@ -715,19 +733,26 @@ def build_song() -> dict:
                     "extends": "glassharp-glassharp",
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
-                        "shimmerbox kind=mercury7 shimmer=0.42 decay=0.60 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42",
+                        "freezebox kind=pluspedal sustain=0.58 gliss=0.40 tone=0.62 layer=0.56 spread=0.68 mix=0.48",
                     ],
                 },
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-polynesia-putorino",
-                "gain": "-8.8dB",
+                "name": "velvet-nordic-seljefloyte-freeze",
+                "gain": "-7.2dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "polynesia-putorino",
+                    "synth": {
+                        "layers": [{
+                            "type": "nordicfolk",
+                            "nordicfolk": {"kind": "seljefloyte", "wood": 0.72, "sustain": 0.86, "spread": 0.62, "pluck": 0.42, "drone": 0.44, "shimmer": 0.60},
+                        }],
+                        "amp": "a=24ms d=200ms s=0.86 r=220ms",
+                    },
                     "fx": [
-                        "echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.34 tone=0.64 spread=0.66 mix=0.34",
+                        "freezebox kind=ehxfreeze sustain=0.54 gliss=0.38 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
+                        "echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.34 tone=0.62 spread=0.64 mix=0.34",
                     ],
                 },
                 "score": t_putor.finish(),
@@ -761,7 +786,7 @@ def build_song() -> dict:
                 "filter kind=hp cutoff=43Hz",
                 "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
                 "filter kind=peak cutoff=345Hz q=1.15 gain=-9.2dB",
-                "filter kind=peak cutoff=1350Hz q=1.05 gain=0.6dB",
+                "filter kind=peak cutoff=1620Hz q=1.10 gain=3.2dB",
                 "filter kind=highshelf cutoff=4500Hz gain=-1.6dB",
                 "limiter ceiling=-1.0dB",
             ],
