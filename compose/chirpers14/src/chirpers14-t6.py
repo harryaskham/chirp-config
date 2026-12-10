@@ -106,10 +106,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Gugak, Caucasus & Chord-Organ Rondo — Gugak, Caucasus & Chord Organs",
+        "title": "B Phrygian Radiolab, Maghreb, Siam & Alpen Rondo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
         "track": 6,
         "year": 2026,
-        "genre": "Korean Gugak, Caucasus Folk & Free-Reed Chord-Organ 7/4 Rondo",
+        "genre": "BBC Radiolab, Maghreb Gnawa, Siam, Alpen & Splitbox 7/4 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 68, "meter": "7/4"},
@@ -125,53 +125,56 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "+4.5dB"},
-                    {"kind": "highshelf", "cutoff": "4800Hz", "q": 0.707, "gain": "-5.2dB"},
+                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "+2.5dB"},
+                    {"kind": "highshelf", "cutoff": "4800Hz", "q": 0.707, "gain": "-3.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+1.0dB"},
+            {"type": "gain", "gain": "+1.6dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": [
-        # 1. Gugak Haegeum carrying A dawn + full A & A' motif
-        {"name": "gugak_haegeum_motif", "patch": "gugak-haegeum", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_30},
-        # 2. Caucasus Kamancha grounding A, C & A'
-        {"name": "caucasus_kamancha_body", "patch": "caucasus-kamancha", "gain": "-9.0dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_30},
-        # 3. Chordorgan Estey Victorian reed-organ chords in A & A'
-        {"name": "chordorgan_estey_a", "patch": "chordorgan-estey", "gain": "-8.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_30},
-        # 4. Chordorgan Magnus entering after 14b dawn & A'
-        {"name": "chordorgan_magnus_a", "patch": "chordorgan-magnus", "gain": "-10.5dB", "score": rest(14) + A_CHORD_42 + rest(210) + A_CHORD_30},
-        # 5. Caucasus Panduri doubling A (after 14b) & A'
-        {"name": "caucasus_panduri_a", "patch": "caucasus-panduri", "gain": "-9.0dB", "score": rest(14) + A_MEL_42 + rest(210) + A_MEL_30},
-        # 6. Pure P-Bass sub-anchor + Gugak Geomungo across A (after 14b), B, C, B' & A'
-        {"name": "z119_pbass_anchor", "patch": {"synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "6ms 0 1 220ms"}}, "gain": "-5.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_30},
-        {"name": "gugak_geomungo_bass", "patch": "gugak-geomungo", "gain": "-5.2dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_30},
-        # 7. Gugak Janggu + Caucasus Dhol driving 7/4 in A (after 14b), 4/4 in B & exact B', and A'
-        {"name": "gugak_janggu_ab", "patch": "gugak-janggu", "gain": "-7.0dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 4) + "B2/1b@0.76 F#3/1b@0.72 "},
-        {"name": "caucasus_dhol_ab", "patch": "caucasus-dhol", "gain": "-6.5dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 4) + "B1/2b@0.76 "},
-        # 8. Gugak Piri double-reed lead in B & exact B'
-        {"name": "gugak_piri_b", "patch": "gugak-piri", "gain": "-9.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30)},
-        # 9. Chordorgan Bontempi + Chordette + Clavietta driving B & exact B'
-        {"name": "chordorgan_bontempi_b", "patch": "chordorgan-bontempi", "gain": "-10.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30)},
-        {"name": "chordorgan_chordette_b", "patch": "chordorgan-chordette", "gain": "-10.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30)},
-        {"name": "chordorgan_clavietta_b", "patch": "chordorgan-clavietta", "gain": "-10.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
-        # 10. Caucasus Chonguri silk lute in B, C & B'
-        {"name": "caucasus_chonguri_bc", "patch": "caucasus-chonguri", "gain": "-9.5dB", "score": rest(56) + B_RIFF_64 + C_CHORD_50 + rest(32) + B_RIFF_64 + rest(30)},
-        # 11. Caucasus Balaban + Gugak Daegeum purely in C & hushed D whispers
+        # 1. A & A' motif & chords (aligned A_MEL_30/A_CHORD_30/A_PED_30 for crisp recurrence!)
+        {"name": "maghreb_imzad_motif", "patch": "maghreb-imzad", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_30},
+        {"name": "siam_sawduang_body", "patch": "siam-sawduang", "gain": "-9.0dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_30},
+        {"name": "splitbox_lathecut_a", "patch": "splitbox-lathecut", "gain": "-8.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_30},
+        {"name": "alpen_schwyzer_a", "patch": "alpen-schwyzer", "gain": "-10.5dB", "score": rest(14) + A_CHORD_42 + rest(210) + A_CHORD_30},
+        {"name": "maghreb_mandole_a", "patch": "maghreb-mandole", "gain": "-9.0dB", "score": rest(14) + A_MEL_42 + rest(210) + A_MEL_30},
+        # 2. Splitbox Cellar P-Bass + Maghreb Guembri bass across A, B, C, B' & A'
+        {"name": "splitbox_cellar_bass", "patch": "splitbox-cellar", "gain": "-3.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_30},
+        {"name": "maghreb_guembri_bass", "patch": "maghreb-guembri", "gain": "-5.0dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_30},
+        # 3. Maghreb Qraqeb + Alpen Trychle percussion driving A, B & B', A'
+        {"name": "maghreb_qraqeb_ab", "patch": "maghreb-qraqeb", "gain": "-13.5dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 4) + "B2/1b@0.76 F#3/1b@0.72 "},
+        {"name": "alpen_trychle_ab", "patch": "alpen-trychle", "gain": "-13.5dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 4) + "B1/2b@0.76 "},
+        # 4. 4/4 B & exact B' showcasing ALL remaining z120 modes
+        {"name": "maghreb_ghaita_b", "patch": "maghreb-ghaita", "gain": "-10.0dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30)},
+        {"name": "alpen_schalmei_b", "patch": "alpen-schalmei", "gain": "-10.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
+        {"name": "alpen_buechel_b", "patch": "alpen-buechel", "gain": "-10.5dB", "score": rest(56) + ("B1/8b@0.80 " * 8) + rest(82) + ("B1/8b@0.80 " * 8) + rest(30)},
+        {"name": "alpen_raffele_b", "patch": "alpen-raffele", "gain": "-10.0dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30)},
+        {"name": "splitbox_ukgarage_b", "patch": "splitbox-ukgarage", "gain": "-10.0dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(30)},
+        {"name": "splitbox_dubsplit_b", "patch": "splitbox-dubsplit", "gain": "-10.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30)},
+        {"name": "splitbox_optimod_b", "patch": "splitbox-optimod", "gain": "-10.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(30)},
+        {"name": "radiolab_wobbulator_b", "patch": "radiolab-wobbulator", "gain": "-11.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
+        {"name": "radiolab_lampshade_b", "patch": "radiolab-lampshade", "gain": "-10.5dB", "score": rest(56) + ("B3/1b@0.76 r/1b F#3/1b@0.72 r/1b B3/1b@0.76 r/1b D#4/1b@0.74 r/1b " * 8) + rest(82) + ("B3/1b@0.76 r/1b F#3/1b@0.72 r/1b B3/1b@0.76 r/1b D#4/1b@0.74 r/1b " * 8) + rest(30)},
+        {"name": "radiolab_wireharp_b", "patch": "radiolab-wireharp", "gain": "-10.5dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30)},
+        {"name": "siam_phin_b", "patch": "siam-phin", "gain": "-10.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(30)},
+        {"name": "siam_chapei_b", "patch": "siam-chapei", "gain": "-10.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(30)},
+        # 5. C & hushed D whispers: Radiolab Tapemelt + Testbank + Siam Khlui + Dannguyet
+        {"name": "radiolab_tapemelt_c", "patch": "radiolab-tapemelt", "gain": "-9.5dB", "score": rest(120) + C_CHORD_50 + rest(126)},
+        {"name": "siam_dannguyet_c", "patch": "siam-dannguyet", "gain": "-9.5dB", "score": rest(120) + C_BELL_50 + rest(126)},
         {
-            "name": "caucasus_balaban_cd",
-            "patch": "caucasus-balaban",
+            "name": "siam_khlui_cd",
+            "patch": "siam-khlui",
             "gain": "-9.0dB",
             "score": rest(120) + C_ARP_50 + "B3/4b@0.26 r/4b D#4/4b@0.28 r/4b F#4/4b@0.26 r/4b B3/4b@0.24 r/4b " + rest(94),
         },
         {
-            "name": "gugak_daegeum_cd",
-            "patch": "gugak-daegeum",
+            "name": "radiolab_testbank_cd",
+            "patch": "radiolab-testbank",
             "gain": "-9.5dB",
             "score": rest(120) + C_HIGH_50 + "B3/8b@0.24 C4/8b@0.22 D#4/8b@0.24 B3/8b@0.20 " + rest(94),
         },
-        # 12. Hushed smooth zero-tremulant B-Phrygian midnight sine halo purely in D (170..202b @ 62 bpm 12/8)
+        # 6. Hushed smooth zero-tremulant B-Phrygian midnight sine halo purely in D (170..202b @ 62 bpm 12/8)
         {
             "name": "midnight_phrygian_sine_halo",
             "patch": {"synth": {"layers": ["sine"], "amp": "120ms 0 1 600ms"}},
@@ -181,6 +184,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v11-probe/chirpers14-t6.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v12-probe/chirpers14-t6.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 296 beats)")
