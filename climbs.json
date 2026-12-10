@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Nordic Crate, Heatbox & Freezer Scherzo — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers",
+      "reference": "chirpers — Eb-Mixolydian Sound-System, British Folk & Library-Cut Scherzo — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Nordic Crate, Heatbox & Freezer Scherzo — Nordic Folk, Crate Kits, Heatboxes, Freezers & Bitcrushers",
+        "title": "Eb-Mixolydian Sound-System, British Folk & Library-Cut Scherzo — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
         "track": 4,
         "year": 2026
       },
