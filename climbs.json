@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM",
+      "reference": "chirpers — B Phrygian Mediterranean Harpsichord & Studio Limiter Rondo — Medstrings, Early Keys, Studio Limiters & Active DIs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Altiplano Industrial — Andean Winds, Distortion Pedals, Drone Synths & Modern FM",
+        "title": "B Phrygian Mediterranean Harpsichord & Studio Limiter Rondo — Medstrings, Early Keys, Studio Limiters & Active DIs",
         "track": 6,
         "year": 2026
       },
