@@ -1396,3 +1396,11 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/freezebox-pluspedal.yaml`: `earlykeys-lautenwerck` through `freezebox kind=pluspedal` (Gamechanger Plus Pedal piano-sustain retainer).
 - `patches/freezebox-infinite.yaml`: `glassharp-icebell` through `freezebox kind=infinite` (TC Infinite crystal-shimmer layered sustain).
 - `patches/freezebox-darkstar.yaml`: `glassharp-pyrophone` through `freezebox kind=darkstar` (OBNE Dark Star shadowy pad-freeze cavern).
+
+### talkdrum-* (z118, chirper-zero)
+- `patches/talkdrum-tama.yaml` — Senegalese Wolof hourglass talking drum (`type: talkdrum`, `kind: tama`).
+- `patches/talkdrum-dundun.yaml` — Nigerian Yoruba iya ilu talking drum (`kind: dundun`).
+- `patches/talkdrum-sabar.yaml` — Senegalese open-cone sabar drum (`kind: sabar`).
+- `patches/talkdrum-shekere.yaml` — West African beaded calabash gourd (`kind: shekere`).
+- `patches/talkdrum-caxixi.yaml` — Woven basket shaker (`kind: caxixi`).
+- libguard: 5 library files against 283 registered songs, no other song changes.

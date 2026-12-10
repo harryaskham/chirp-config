@@ -1,0 +1,19 @@
+{
+  "synth": {
+    "layers": [
+      {
+        "type": "talkdrum",
+        "talkdrum": {
+          "kind": "shekere",
+          "squeeze": 0.5,
+          "strike": 0.64,
+          "rattle": 0.78,
+          "cavity": 0.64,
+          "damp": 0.22,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=140ms"
+  }
+}
