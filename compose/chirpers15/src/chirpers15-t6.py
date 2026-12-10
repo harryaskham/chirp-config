@@ -274,14 +274,15 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_60 + DEEP_B_44 + DEEP_C_36 + DEEP_D_52 + DEEP_B_44 + DEEP_OUT_32,
     },
-    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox OTO BOUM warm boom-bap bus saturation
+    # 2. Tube P-Bass through Dibox REDDI + Heatbox OTO BOUM + live z118 Dubpre UKstepper
     {
-        "name": "reddi_otoboum_bass",
+        "name": "reddi_otoboum_ukstepper_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
                 {"type": "heatbox", "kind": "otoboum", "drive": 0.62, "cutoff": 0.60, "env_amt": 0.42, "res": 0.44, "spread": 0.18, "mix": 0.84},
+                {"type": "dubpre", "kind": "ukstepper", "sub": 0.76, "mid": 0.56, "high": 0.50, "drive": 0.56, "sweep": 0.58, "spread": 0.22, "mix": 0.56},
             ],
         },
         "gain": "-9.5dB",
@@ -420,6 +421,25 @@ tracks = [
         "gain": "-15.5dB",
         "score": rest(84) + WURLI_B_44 + rest(88) + WURLI_B_44 + rest(32),
     },
+    # 12e. Live z118 Dubpre Rotaryiso + Soundsys Dubsiren + Talkdrum Dundun in Hook B, Switch D & exact Hook B'
+    {
+        "name": "hook_dubpre_rotaryiso_z118",
+        "patch": "dubpre-rotaryiso",
+        "gain": "-12.0dB",
+        "score": rest(84) + WURLI_B_44 + rest(88) + WURLI_B_44 + rest(32),
+    },
+    {
+        "name": "hook_soundsys_dubsiren_z118",
+        "patch": "soundsys-dubsiren",
+        "gain": "-13.0dB",
+        "score": rest(84) + ("r/2b F4/2b@0.68 r/18b " * 2) + rest(88) + ("r/2b F4/2b@0.68 r/18b " * 2) + rest(32),
+    },
+    {
+        "name": "estate_talkdrum_dundun_z118",
+        "patch": "talkdrum-dundun",
+        "gain": "-11.0dB",
+        "score": rest(24) + ("r/3b C2/0.5b@0.72 F2/0.5b@0.74 " * 15) + rest(80) + ("r/3b G2/0.5b@0.72 C3/0.5b@0.74 " * 13) + rest(76),
+    },
     # 13. Cathedral Breakdown C (76 bpm 6/4, F Lydian-Noir): Hushed Finnish Kantele Harp Whispers
     {
         "name": "cathedral_kantele_mercury7",
@@ -473,6 +493,19 @@ tracks = [
         },
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
+    },
+    # 15e. Live z118 Librarycut Crimevibes + Britishfolk Hammerdulcimer in 6/4 Cathedral C
+    {
+        "name": "cathedral_librarycut_crimevibes_z118",
+        "patch": "librarycut-crimevibes",
+        "gain": "-11.0dB",
+        "score": rest(128) + "F4/6b@0.58 r/6b B4/6b@0.56 r/6b A4/6b@0.54 E4/6b@0.52 " + rest(128),
+    },
+    {
+        "name": "cathedral_britishfolk_hammerdulcimer_z118",
+        "patch": "britishfolk-hammerdulcimer",
+        "gain": "-11.5dB",
+        "score": rest(128) + "F3,A3,C4/6b@0.56 r/6b G3,B3,D4/6b@0.54 r/6b E3,G3,B3/12b@0.52 " + rest(128),
     },
     # 16b. Live z117 Synthpedal SYB-3 + Crushbox BugCrusher clock-starved crunch under Switch-Up D
     {
