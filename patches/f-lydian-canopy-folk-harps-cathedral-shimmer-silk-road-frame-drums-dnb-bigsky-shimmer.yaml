@@ -1,0 +1,44 @@
+{
+ "about": "1954 Fender Stratocaster physical electric guitar (neck/quack Alnico V shimmer, Engine Climb #74). BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums v19 (track dnb-bigsky-shimmer): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`shm`): give the track that plays it `auto: {shm: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "decay": 0.68,
+   "mix": 0.56,
+   "mod_rate": 0.48,
+   "shimmer": {
+    "mod": [
+     {
+      "amount": 0.56,
+      "src": "auto.shm"
+     }
+    ],
+    "value": 0.28
+   },
+   "spread": 0.8,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "220ms",
+   "r": "180ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "eguitar": {
+     "pick": 0.66,
+     "pickup": 0.48,
+     "spread": 0.74,
+     "sustain": 0.72,
+     "tone": 0.84
+    },
+    "type": "eguitar"
+   }
+  ]
+ }
+}

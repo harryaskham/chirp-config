@@ -1,0 +1,33 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "200ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "silkroad": {
+     "attack": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.att"
+       }
+      ],
+      "value": 0.4
+     },
+     "drone": 0.36,
+     "ornament": 0.54,
+     "spread": 0.74
+    },
+    "type": "silkroad"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from F# Lydian Canopy \u2014 Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums v19 (track canopy-silkroad-santur): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`att`): give the track that plays it `auto: {att: \u2026}`, as the song does."
+}

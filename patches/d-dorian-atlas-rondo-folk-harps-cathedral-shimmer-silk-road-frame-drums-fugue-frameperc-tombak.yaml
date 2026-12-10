@@ -1,0 +1,26 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "160ms",
+   "r": "140ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "frameperc": {
+     "bend": 0.48,
+     "jingle": 0.36,
+     "kind": "tombak",
+     "spread": 0.68,
+     "strike": 0.6
+    },
+    "type": "frameperc"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from D-Dorian Atlas Rondo \u2014 Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums v25 (track fugue-frameperc-tombak): every extends and override resolved, so it stands by itself."
+}
