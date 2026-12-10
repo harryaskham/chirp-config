@@ -80,11 +80,11 @@ C_ARP_60 = ("Eb4/1b@0.80 G4/0.5b@0.74 Bb4/1b@0.82 C5/0.5b@0.76 Db5/1b@0.82 Bb4/0
 C_MP_60 = ("C2,F#2/1.5b@0.80 F#2/1.5b@0.72 D2/1.5b@0.76 F#2/1.5b@0.74 ") * 10
 
 tracks = [
-    # 1. Pure P-Bass sub-anchor in A2, B, B' & A2'
+    # 1. Splitbox Cellar P-Bass + Maghreb Guembri across A, B, C, B', A2' & Coda
     {
-        "name": "z119_pbass_anchor",
-        "patch": {"synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "6ms 0 1 220ms"}},
-        "gain": "-6.0dB",
+        "name": "splitbox_cellar_bass",
+        "patch": "splitbox-cellar",
+        "gain": "-5.5dB",
         "score": (
             rest(30)
             + "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 Bb1/6b@0.82 "
@@ -95,11 +95,10 @@ tracks = [
             + rest(24)
         ),
     },
-    # 2. Gugak Geomungo bass drone in A1, C 6/8 & serene Coda
     {
-        "name": "gugak_geomungo_drone",
-        "patch": "gugak-geomungo",
-        "gain": "-8.0dB",
+        "name": "maghreb_guembri_drone",
+        "patch": "maghreb-guembri",
+        "gain": "-7.5dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
             + rest(102)
@@ -108,10 +107,10 @@ tracks = [
             + "Eb2/12b@0.62 Bb1/12b@0.54 "
         ),
     },
-    # 3. Caucasus Kamancha pad in A2 & A2'
+    # 2. Siam Sawduang pad in A2 & A2'
     {
-        "name": "caucasus_kamancha_pad",
-        "patch": "caucasus-kamancha",
+        "name": "siam_sawduang_pad",
+        "patch": "siam-sawduang",
         "gain": "-10.0dB",
         "score": (
             rest(30)
@@ -121,10 +120,10 @@ tracks = [
             + rest(24)
         ),
     },
-    # 4. Caucasus Balaban motif in A, hushed D solo, A2' & Coda (exact A1 duet return)
+    # 3. Siam Khlui + Maghreb Imzad duet in A, hushed D, A2' & Coda return
     {
-        "name": "caucasus_balaban_motif",
-        "patch": "caucasus-balaban",
+        "name": "siam_khlui_motif",
+        "patch": "siam-khlui",
         "gain": "-8.5dB",
         "score": (
             A_MOTIF_60
@@ -138,10 +137,9 @@ tracks = [
             "Ab4/2b@0.74 G4/1b@0.72 F4/2b@0.70 Eb4/1b@0.68 Eb4/6b@0.56 "
         ),
     },
-    # 5. Gugak Haegeum duet in A1, A2' & Coda return
     {
-        "name": "gugak_haegeum_a",
-        "patch": "gugak-haegeum",
+        "name": "maghreb_imzad_a",
+        "patch": "maghreb-imzad",
         "gain": "-9.0dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
@@ -154,10 +152,10 @@ tracks = [
             "Ab4/2b@0.74 G4/1b@0.72 F4/2b@0.70 Eb4/1b@0.68 Eb4/6b@0.56 "
         ),
     },
-    # 6. Chordorgan Estey chords in A2, B, B' & A2'
+    # 4. Splitbox Lathecut + Maghreb Mandole + Alpen Schwyzer in A1/A2/B/B'/A2'/Coda
     {
-        "name": "chordorgan_estey_chords",
-        "patch": "chordorgan-estey",
+        "name": "splitbox_lathecut_chords",
+        "patch": "splitbox-lathecut",
         "gain": "-9.5dB",
         "score": (
             rest(30)
@@ -169,29 +167,29 @@ tracks = [
             + rest(24)
         ),
     },
-    # 7. Caucasus Panduri arps in A2 & A2'
-    {
-        "name": "caucasus_panduri_arp",
-        "patch": "caucasus-panduri",
-        "gain": "-9.0dB",
-        "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(252) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 4) + rest(24),
-    },
-    # 8. Chordorgan Magnus in A1 & serene Coda
-    {"name": "chordorgan_magnus_acoda", "patch": "chordorgan-magnus", "gain": "-10.0dB", "score": "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 " + rest(306) + "Eb3,G3,Bb3/12b@0.48 Eb3,G3,Bb3/12b@0.38 "},
-    # 9. Gugak Janggu + Caucasus Dhol driving A2, B, C 6/8, exact B' & A2'
-    {"name": "gugak_janggu_bc", "patch": "gugak-janggu", "gain": "-6.5dB", "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24)},
-    {"name": "caucasus_dhol_b", "patch": "caucasus-dhol", "gain": "-6.5dB", "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48)},
-    # 10. Gugak Piri double-reed riff in B & exact B'
-    {"name": "gugak_piri_riff", "patch": "gugak-piri", "gain": "-9.5dB", "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48)},
-    # 11. Chordorgan Bontempi + Chordette + Clavietta driving B & exact B'
-    {"name": "chordorgan_bontempi_b", "patch": "chordorgan-bontempi", "gain": "-10.0dB", "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48)},
-    {"name": "chordorgan_chordette_b", "patch": "chordorgan-chordette", "gain": "-10.0dB", "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48)},
-    {"name": "chordorgan_clavietta_b", "patch": "chordorgan-clavietta", "gain": "-10.0dB", "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48)},
-    # 12. Caucasus Chonguri + Gugak Daegeum 6/8 scherzo purely in C (plus Chonguri sync in B/B')
-    {"name": "caucasus_chonguri_bc", "patch": "caucasus-chonguri", "gain": "-9.0dB", "score": rest(60) + B_SYNC_72 + C_ARP_60 + rest(48) + B_SYNC_72 + rest(48)},
-    {"name": "gugak_daegeum_scherzo", "patch": "gugak-daegeum", "gain": "-8.5dB", "score": rest(132) + C_MEL_60 + rest(168)},
-    {"name": "caucasus_panduri_c_chords", "patch": "caucasus-panduri", "gain": "-10.0dB", "score": rest(132) + C_CHORD_60 + rest(168)},
-    # 13. Hushed C-Dorian smooth zero-tremulant sine sanctuary valley purely in D (192..240b @ 82 bpm)
+    {"name": "maghreb_mandole_arp", "patch": "maghreb-mandole", "gain": "-9.0dB", "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(252) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 4) + rest(24)},
+    {"name": "alpen_schwyzer_acoda", "patch": "alpen-schwyzer", "gain": "-10.0dB", "score": "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 " + rest(306) + "Eb3,G3,Bb3/12b@0.48 Eb3,G3,Bb3/12b@0.38 "},
+    # 5. Maghreb Qraqeb + Alpen Trychle percussion in A2, B, C, B' & A2'
+    {"name": "maghreb_qraqeb_bc", "patch": "maghreb-qraqeb", "gain": "-10.0dB", "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24)},
+    {"name": "alpen_trychle_b", "patch": "alpen-trychle", "gain": "-10.5dB", "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48)},
+    # 6. B & exact B' showcasing ALL remaining z120 modes
+    {"name": "maghreb_ghaita_b", "patch": "maghreb-ghaita", "gain": "-10.0dB", "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48)},
+    {"name": "alpen_schalmei_b", "patch": "alpen-schalmei", "gain": "-10.5dB", "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48)},
+    {"name": "alpen_buechel_b", "patch": "alpen-buechel", "gain": "-10.5dB", "score": rest(60) + ("Eb1/9b@0.80 " * 8) + rest(108) + ("Eb1/9b@0.80 " * 8) + rest(48)},
+    {"name": "alpen_raffele_b", "patch": "alpen-raffele", "gain": "-10.0dB", "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48)},
+    {"name": "splitbox_ukgarage_b", "patch": "splitbox-ukgarage", "gain": "-10.0dB", "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48)},
+    {"name": "splitbox_dubsplit_b", "patch": "splitbox-dubsplit", "gain": "-10.5dB", "score": rest(60) + B_OFF_72 + rest(108) + B_OFF_72 + rest(48)},
+    {"name": "splitbox_optimod_b", "patch": "splitbox-optimod", "gain": "-10.5dB", "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48)},
+    {"name": "radiolab_wobbulator_b", "patch": "radiolab-wobbulator", "gain": "-11.0dB", "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48)},
+    {"name": "radiolab_lampshade_b", "patch": "radiolab-lampshade", "gain": "-10.5dB", "score": rest(60) + ("r/8b Eb4/1b@0.76 " * 8) + rest(108) + ("r/8b Eb4/1b@0.76 " * 8) + rest(48)},
+    {"name": "radiolab_wireharp_b", "patch": "radiolab-wireharp", "gain": "-10.5dB", "score": rest(60) + B_HIGH_72 + rest(108) + B_HIGH_72 + rest(48)},
+    {"name": "siam_phin_b", "patch": "siam-phin", "gain": "-10.0dB", "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48)},
+    {"name": "siam_chapei_b", "patch": "siam-chapei", "gain": "-10.0dB", "score": rest(60) + B_COMP_72 + rest(108) + B_COMP_72 + rest(48)},
+    # 7. C 6/8 scherzo: Radiolab Tapemelt + Testbank + Siam Dannguyet
+    {"name": "radiolab_tapemelt_c", "patch": "radiolab-tapemelt", "gain": "-9.5dB", "score": rest(132) + C_CHORD_60 + rest(168)},
+    {"name": "siam_dannguyet_c", "patch": "siam-dannguyet", "gain": "-9.0dB", "score": rest(132) + C_ARP_60 + rest(168)},
+    {"name": "radiolab_testbank_c", "patch": "radiolab-testbank", "gain": "-9.0dB", "score": rest(132) + C_MEL_60 + rest(168)},
+    # 8. Hushed C-Dorian smooth zero-tremulant sine sanctuary valley purely in D (192..240b @ 82 bpm)
     {"name": "valley_cdorian_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(192) + "C2,G2/24b@0.48 Bb1,F2/24b@0.44 " + rest(120)},
 ]
 
@@ -199,10 +197,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Gugak, Caucasus & Chord-Organ Scherzo — Gugak, Caucasus & Chord Organs",
+        "title": "Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
         "track": 4,
         "year": 2026,
-        "genre": "Eb-Mixolydian Korean Gugak, Caucasus Folk & Free-Reed Chord-Organ Rondo",
+        "genre": "Eb-Mixolydian BBC Radiolab, Maghreb Gnawa, Siam, Alpen & Splitbox Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 84, "meter": "6/8"},
@@ -218,8 +216,8 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "105Hz", "q": 0.707, "gain": "+5.0dB"},
-                    {"kind": "highshelf", "cutoff": "5200Hz", "q": 0.707, "gain": "-5.5dB"},
+                    {"kind": "lowshelf", "cutoff": "105Hz", "q": 0.707, "gain": "+4.5dB"},
+                    {"kind": "highshelf", "cutoff": "5200Hz", "q": 0.707, "gain": "-5.0dB"},
                 ],
             },
             {"type": "gain", "gain": "+1.0dB"},
