@@ -1,0 +1,606 @@
+#!/usr/bin/env python3
+"""Generator for chirpers15-t5 v1 (live z115 pin efd14ad5):
+"Bramble & Brass" — Instrumental Wonky UK Hip-Hop (High Focus / GhostTown style, NO VOCALS).
+
+6-movement 298-beat (~205 s) swaggering Brighton jazz-brass & Soviet-synth UK boom-bap for "Crooked Wax":
+  S1 (0..32,   92 bpm 4/4, D Hungarian Minor): Dusty Brass & Polivoks Crate Intro
+  S2 (32..96,  92 bpm 4/4, D Hungarian Minor): Head-Snap Boom-Bap (A) — Acoustic360/REDDI bass,
+                                               Compex/SP-303 808+909 pocket, snarling ophicleide &
+                                               carnyx horn stabs, Soviet Yunost vibrato chords &
+                                               kulintang bronze kettle-gong chops
+  S3 (96..138, 80 bpm 7/4, Bb Lydian-Aug):     Crooked 7/4 Kettle-Gong Breakdown — amadinda/ranat
+                                               hardwood interlocks, lur bronze drone & santur mist
+  S4 (138..202,92 bpm 4/4, G Minor-9th):       High Focus Beat-Switch (B) — snarling Polivoks synth
+                                               riff, cumbus aluminum banjo-oud chops, tangentpiano
+                                               quoting t3's Velvet Swamp motif transposed to D Dorian
+  S5 (202..266,92 bpm 4/4, D Hungarian Minor): Full Brass & Synth Reprise (A')
+  S6 (266..298,69 bpm 4/4, D Hungarian Minor): Half-Speed Tape-Drag Coda — clean digital silence tail
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers15-t5.yaml"
+
+S1, S2, S3, S4, S5, S6, END = 0, 32, 96, 138, 202, 266, 298
+
+
+def fmt(x: float) -> str:
+    if abs(x - round(x)) < 1e-6:
+        return str(int(round(x)))
+    return f"{x:.4f}".rstrip("0").rstrip(".")
+
+
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
+    return [[f"{fmt(b)}b", round(v, 3)] for b, v in pairs]
+
+
+class Lane:
+    def __init__(self) -> None:
+        self.toks: list[str] = []
+        self.beat: float = 0.0
+
+    def seek(self, target: float) -> None:
+        d = round(target - self.beat, 6)
+        if d < -1e-6:
+            raise ValueError(f"backward seek {self.beat} -> {target}")
+        if d > 1e-6:
+            self.toks.append(f"R/{fmt(d)}b")
+            self.beat = round(self.beat + d, 6)
+
+    def add(self, pitch: str, dur: float, vel: float) -> None:
+        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
+        self.beat = round(self.beat + dur, 6)
+
+    def finish(self, end: float = END) -> str:
+        self.seek(end)
+        return " ".join(self.toks)
+
+
+def build_song() -> dict:
+    # ------------------------------------------------------------------
+    # 1. SUB & ACOUSTIC-360 FUNKY SOLID-STATE BASS
+    # ------------------------------------------------------------------
+    t_sub = Lane()
+    t_bass = Lane()
+
+    # S1 (4/4, 8 bars = 32 beats)
+    for bar in range(4, 8):
+        b0 = S1 + bar * 4
+        r = ["D1", "Bb1", "G#1", "A1"][bar - 4]
+        t_sub.seek(b0)
+        t_sub.add(r, 3.4, 0.72)
+
+    # S2 (A, 92 bpm 4/4, 16 bars, D Hungarian Minor: D - F - G# - A - Bb - C#)
+    a_sub = ["D1", "D1", "Bb1", "A1", "D1", "G#1", "Bb1", "A1"]
+    a_bs = ["D2", "D2", "Bb2", "A2", "D2", "G#2", "Bb2", "A2"]
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        r = a_sub[bar % 8]
+        rb = a_bs[bar % 8]
+        if bar == 15:
+            for off, d, v in [(0.0, 1.3, 0.94), (1.66, 0.9, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.85, v * 0.88)
+        else:
+            for off, d, v in [(0.0, 1.05, 0.96), (1.36, 0.42, 0.80), (2.26, 0.58, 0.90), (3.12, 0.64, 0.84)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.82, v * 0.86)
+
+    # S3 (7/4 Crooked Kettle-Gong Breakdown, 80 bpm, 6 bars = 42 beats, hushed spooky contrast!)
+    for bar in range(6):
+        b0 = S3 + bar * 7
+        r = ["Bb1", "C1", "E1", "F#1", "Bb1", "A1"][bar]
+        rb = ["Bb2", "C2", "E2", "F#2", "Bb2", "A2"][bar]
+        t_sub.seek(b0)
+        t_sub.add(r, 3.2, 0.34)
+        t_bass.seek(b0 + 0.05)
+        t_bass.add(rb, 2.0, 0.28)
+
+    # S4 (B beat-switch, 92 bpm 4/4, 16 bars, G Minor-9th)
+    b_sub = ["G1", "G1", "Eb1", "D1", "C1", "F1", "Eb1", "D1"]
+    b_bs = ["G2", "G2", "Eb2", "D2", "C2", "F2", "Eb2", "D2"]
+    for bar in range(16):
+        b0 = S4 + bar * 4
+        r = b_sub[bar % 8]
+        rb = b_bs[bar % 8]
+        if bar == 15:
+            t_sub.seek(b0)
+            t_sub.add("A1", 2.8, 0.88)
+            t_bass.seek(b0)
+            t_bass.add("A2", 2.4, 0.82)
+        else:
+            for off, d, v in [(0.0, 0.84, 0.96), (1.06, 0.42, 0.82), (1.76, 0.64, 0.90), (2.72, 0.46, 0.84), (3.36, 0.48, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.80, v * 0.86)
+
+    # S5 (A' full brass & synth reprise, 92 bpm 4/4, 16 bars)
+    for bar in range(16):
+        b0 = S5 + bar * 4
+        r = a_sub[bar % 8]
+        rb = a_bs[bar % 8]
+        for off, d, v in [(0.0, 1.05, 0.96), (1.36, 0.42, 0.80), (2.26, 0.58, 0.92), (3.12, 0.64, 0.84)]:
+            t_sub.seek(b0 + off)
+            t_sub.add(r, d, v)
+            t_bass.seek(b0 + off)
+            t_bass.add(rb, d * 0.82, v * 0.88)
+
+    # S6 (69 bpm half-speed drag coda, 8 bars = 32 beats — ends by beat 286 for silent tail!)
+    for bar in range(4):
+        b0 = S6 + bar * 4
+        t_sub.seek(b0)
+        t_sub.add(["D1", "Bb1", "A1", "D1"][bar], 3.2, 0.72 - bar * 0.14)
+
+    # ------------------------------------------------------------------
+    # 2. SWAGGERING 92 BPM BRIGHTON BOOM-BAP DRUMS + CLAY-POT GHOSTS
+    # ------------------------------------------------------------------
+    t_808 = Lane()
+    t_909 = Lane()
+    t_perc = Lane()
+
+    for bar in range(6, 8):
+        b0 = S1 + bar * 4
+        for off, note, v in [(0.0, "C2", 0.64), (1.05, "D3", 0.56), (2.54, "C2", 0.58), (3.05, "D3", 0.66)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.22, v)
+
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        if bar == 15:
+            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.34, "C2", 0.80), (3.40, "D3", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+            for off, note, v in [(0.0, "F#4", 0.68), (1.04, "D3,F#4", 0.90), (3.40, "D3,A4", 0.84)]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.20, v)
+        else:
+            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.92), (3.04, "D3", 0.82)]
+            if bar % 2 == 1:
+                k_hits.append((2.76, "C2", 0.70))
+                k_hits.sort(key=lambda z: z[0])
+            for off, note, v in k_hits:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+            for off, note, v in [
+                (0.0, "F#4", 0.70), (0.56, "F#4", 0.46), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.50),
+                (2.02, "F#4", 0.68), (2.54, "F#4", 0.44), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.58),
+            ]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.18, v)
+            for off, p, v in [(0.34, "D4", 0.56), (0.78, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.56), (3.36, "G3", 0.60), (3.72, "D4", 0.54)]:
+                t_perc.seek(b0 + off)
+                t_perc.add(p, 0.18, v)
+
+    # S3 (7/4 Hushed Breakdown, 6 bars: sparse whisper rims & ghost clicks!)
+    for bar in range(6):
+        b0 = S3 + bar * 7
+        t_808.seek(b0)
+        t_808.add("C2", 0.22, 0.36)
+        t_909.seek(b0 + 2.06)
+        t_909.add("D3", 0.18, 0.32)
+        for off, p, v in [(0.68, "G3", 0.34), (3.44, "D4", 0.38), (5.42, "G3", 0.34)]:
+            t_perc.seek(b0 + off)
+            t_perc.add(p, 0.20, v)
+
+    # S4 (B beat-switch, 92 bpm 4/4, 16 bars)
+    for bar in range(16):
+        b0 = S4 + bar * 4
+        if bar == 15:
+            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.02, "C2", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+        else:
+            for off, note, v in [(0.0, "C2", 0.96), (0.76, "C2", 0.72), (1.04, "D3", 0.80), (1.76, "C2", 0.92), (2.72, "C2", 0.80), (3.04, "D3", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+            for off, note, v in [
+                (0.0, "F#4", 0.72), (0.36, "F#4", 0.46), (0.76, "F#4", 0.52), (1.04, "D3,F#4", 0.94),
+                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.54, "F#4", 0.48), (3.04, "D3,F#4", 0.96), (3.58, "A4", 0.58),
+            ]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.18, v)
+            for off, p, v in [(0.33, "G3", 0.56), (0.64, "D4", 0.60), (1.68, "D4", 0.58), (2.34, "G3", 0.62), (3.38, "G3", 0.58), (3.74, "D4", 0.56)]:
+                t_perc.seek(b0 + off)
+                t_perc.add(p, 0.18, v)
+
+    # S5 (A' full reprise, 92 bpm 4/4, 16 bars)
+    for bar in range(16):
+        b0 = S5 + bar * 4
+        for off, note, v in [(0.0, "C2", 0.96), (1.04, "D3", 0.80), (1.36, "C2", 0.76), (2.26, "C2", 0.94), (2.76, "C2", 0.72), (3.04, "D3", 0.84)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.20, v)
+        for off, note, v in [
+            (0.0, "F#4", 0.72), (0.56, "F#4", 0.48), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.52),
+            (2.02, "F#4", 0.70), (2.54, "F#4", 0.46), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.60),
+        ]:
+            t_909.seek(b0 + off)
+            t_909.add(note, 0.18, v)
+        for off, p, v in [(0.34, "D4", 0.58), (0.78, "G3", 0.60), (1.72, "D4", 0.62), (2.37, "G3", 0.58), (3.36, "G3", 0.62), (3.72, "D4", 0.56)]:
+            t_perc.seek(b0 + off)
+            t_perc.add(p, 0.18, v)
+
+    # S6 (69 bpm half-speed coda, bars 0..3 only!)
+    for bar in range(4):
+        b0 = S6 + bar * 4
+        t_808.seek(b0)
+        t_808.add("C2", 0.24, 0.72 - bar * 0.14)
+        if bar < 3:
+            t_909.seek(b0 + 1.06)
+            t_909.add("D3", 0.20, 0.58 - bar * 0.14)
+
+    # ------------------------------------------------------------------
+    # 3. BRASS, SOVIET SYNTH & BRONZE KETTLE-GONG PALETTE
+    # ------------------------------------------------------------------
+    t_brass = Lane()    # Signature dark ophicleide + carnyx horn riff (S1, S2, S5, S6)
+    t_yunost = Lane()   # 1981 Soviet Yunost vibrato poly chords (S1, S2, S5, S6)
+    t_kulin = Lane()    # Mindanao bossed bronze kulintang gong chops (S2, S3, S5)
+    t_ranat = Lane()    # Thai hardwood ranat interlocking 7/4 breakdown (S3, S4)
+    t_lur = Lane()      # Nordic bronze lur low-brass drone swells (S3, S6)
+    t_poli = Lane()     # 1982 Formanta Polivoks snarling analog beat-switch lead (S4, S5)
+    t_cumbus = Lane()   # Turkish aluminum banjo-oud choppy break (S4, S5)
+    t_tang = Lane()     # Tangentpiano quoting t3's Velvet Swamp motif in D Dorian (S4)
+
+    # S1 (4/4 Intro, 8 bars)
+    s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
+    for bar in range(8):
+        t_yunost.seek(S1 + bar * 4)
+        t_yunost.add(s1_ch[bar % 4], 3.4, 0.60)
+    for bar in (0, 2, 4, 6):
+        t_brass.seek(S1 + bar * 4 + 0.5)
+        t_brass.add(["D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.64)
+
+    # S2 (A, 92 bpm 4/4, 16 bars): crooked Hungarian-minor brass hook + Yunost chords + kulintang chops!
+    brass_hook = [
+        (0.0, "D4", 0.52, 0.84), (0.56, "F4", 0.44, 0.76), (1.10, "G#4", 0.66, 0.86),
+        (1.88, "A4", 0.56, 0.80), (2.60, "Bb4", 0.44, 0.76), (3.18, "A4", 0.64, 0.80),
+        (4.0, "D4", 0.46, 0.80), (4.58, "C#5", 0.62, 0.86), (5.36, "Bb4", 0.48, 0.80),
+        (6.06, "A4", 0.46, 0.76), (6.72, "G#4", 0.44, 0.74), (7.28, "F4", 0.52, 0.78),
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        for off, p, d, v in brass_hook:
+            if rep == 7 and off >= 6.0:
+                continue
+            t_brass.seek(b0 + off)
+            t_brass.add(p, d, v)
+    for bar in range(0, 16, 2):
+        t_yunost.seek(S2 + bar * 4)
+        t_yunost.add(s1_ch[(bar // 2) % 4], 6.4, 0.58)
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        if bar % 2 == 1:
+            for k, off in enumerate([0.5, 1.56, 2.74]):
+                t_kulin.seek(b0 + off)
+                t_kulin.add(["A4", "Bb4", "D5", "G#4"][(k + bar) % 4], 0.52, 0.68)
+
+    # S3 (7/4 Hushed Kettle-Gong Breakdown, 80 bpm, 6 bars, Bb Lydian-Aug)
+    for bar in range(6):
+        b0 = S3 + bar * 7
+        t_lur.seek(b0)
+        t_lur.add(["Bb2,F3", "C3,G3", "E2,B2", "F#2,C#3", "Bb2,F3", "A2,E3"][bar], 5.6, 0.36)
+        seq = [("Bb4", 0.9), ("D5", 0.9), ("F#5", 0.9), ("E5", 0.9), ("C5", 0.9), ("A4", 0.9), ("F#4", 0.9)]
+        for k, (p, d) in enumerate(seq):
+            t_ranat.seek(b0 + k * 0.96)
+            t_ranat.add(p, d * 0.76, 0.44 if k % 2 == 0 else 0.34)
+        for off, p in [(0.0, "Bb4"), (2.33, "E5"), (4.66, "F#5")]:
+            t_kulin.seek(b0 + off)
+            t_kulin.add(p, 1.4, 0.38)
+
+    # S4 (B beat-switch, 92 bpm 4/4, 16 bars, G Minor-9th): Polivoks + cumbus + tangentpiano quoting t3's Swamp Hook in D Dorian!
+    swamp_quote = [
+        (0.0, "D5", 0.48, 0.80), (0.58, "F5", 0.42, 0.74), (1.10, "A5", 0.62, 0.82),
+        (1.90, "B4", 0.54, 0.78), (2.60, "C5", 0.44, 0.74), (3.18, "A4", 0.62, 0.78),
+    ]
+    g_ch = ["G3,Bb3,D4,F4", "Eb3,G3,Bb3,D4", "C3,Eb3,G3,Bb3", "D3,F#3,A3,C4"]
+    for bar in range(16):
+        b0 = S4 + bar * 4
+        if bar < 15:
+            if bar % 2 == 0:
+                for off, p, d, v in swamp_quote:
+                    t_tang.seek(b0 + off)
+                    t_tang.add(p, d, v)
+            else:
+                for off, d, v in [(0.0, 0.56, 0.76), (1.32, 0.44, 0.70), (2.56, 0.56, 0.76)]:
+                    t_tang.seek(b0 + off)
+                    t_tang.add(g_ch[bar % 4], d, v)
+            for k, off in enumerate([0.28, 1.06, 1.80, 2.74, 3.36]):
+                t_cumbus.seek(b0 + off)
+                t_cumbus.add(["G4", "Bb4", "D5", "F5", "C5"][(k + bar) % 5], 0.36, 0.70)
+            if bar % 2 == 0:
+                t_poli.seek(b0)
+                t_poli.add(["G3", "Eb3", "C3", "D3"][(bar // 2) % 4], 1.4, 0.74)
+                t_poli.seek(b0 + 2.2)
+                t_poli.add(["Bb3", "G3", "F3", "A3"][(bar // 2) % 4], 1.3, 0.72)
+            else:
+                t_ranat.seek(b0 + 1.5)
+                t_ranat.add("G5", 0.6, 0.62)
+
+    # S5 (A' full reprise, 92 bpm 4/4, 16 bars)
+    for rep in range(8):
+        b0 = S5 + rep * 8
+        for off, p, d, v in brass_hook:
+            if rep == 7 and off >= 6.0:
+                continue
+            t_brass.seek(b0 + off)
+            t_brass.add(p, d, v)
+    for bar in range(0, 16, 2):
+        t_yunost.seek(S5 + bar * 4)
+        t_yunost.add(s1_ch[(bar // 2) % 4], 6.4, 0.60)
+    for bar in range(1, 16, 2):
+        b0 = S5 + bar * 4
+        t_poli.seek(b0 + 1.56)
+        t_poli.add(["D4", "Bb3", "G#3", "A3"][(bar // 2) % 4], 1.3, 0.68)
+        t_cumbus.seek(b0 + 0.5)
+        t_cumbus.add(["A4", "Bb4", "D5", "F4"][(bar // 2) % 4], 1.1, 0.64)
+        t_kulin.seek(b0 + 2.74)
+        t_kulin.add("D5", 0.6, 0.66)
+
+    # S6 (69 bpm half-speed coda — silent after beat 286!)
+    for bar in range(4):
+        b0 = S6 + bar * 4
+        t_yunost.seek(b0)
+        t_yunost.add(s1_ch[bar], 3.4, 0.56 - bar * 0.11)
+        if bar < 3:
+            t_brass.seek(b0 + 0.75)
+            t_brass.add(["D4", "Bb3", "A3"][bar], 2.2, 0.54 - bar * 0.14)
+    t_lur.seek(S6 + 8)
+    t_lur.add("D2,A2", 6.0, 0.44)
+
+    return {
+        "meta": {
+            "artist": "The Chirpers",
+            "album": "Crooked Wax",
+            "title": "Bramble & Brass",
+            "track": 5,
+            "year": 2026,
+            "genre": "Instrumental Wonky UK Hip-Hop",
+        },
+        "about": (
+            "chirpers15-t5 v1 ('Bramble & Brass') on live z115 pin efd14ad5: swaggering "
+            "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
+            "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
+            "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
+            "Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif "
+            "in S4, and Acoustic-360 / REDDI / Compex / SP-303 crunch."
+        ),
+        "event_stable": True,
+        "tempo": [
+            {"at": f"{S1}b", "bpm": 92, "meter": "4/4"},
+            {"at": f"{S2}b", "bpm": 92, "meter": "4/4"},
+            {"at": f"{S3}b", "bpm": 80, "meter": "7/4"},
+            {"at": f"{S4}b", "bpm": 92, "meter": "4/4"},
+            {"at": f"{S5}b", "bpm": 92, "meter": "4/4"},
+            {"at": f"{S6}b", "bpm": 69, "meter": "4/4"},
+        ],
+        "tracks": [
+            # --- 1. SUB & ACOUSTIC-360 BASS ---
+            {
+                "name": "bramble-sub-808",
+                "gain": "-10.8dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "sine", "level": 0.90},
+                            {"type": "osc", "wave": "triangle", "level": 0.28},
+                        ],
+                        "amp": "a=8ms d=180ms s=0.90 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=38Hz",
+                        "filter kind=lp cutoff=130Hz",
+                        "dibox kind=reddi drive=0.60 body=0.72 air=0.18 pad=0.08 spread=0.0 mix=0.86",
+                    ],
+                },
+                "score": t_sub.finish(),
+            },
+            {
+                "name": "bramble-bass-a360",
+                "gain": "-6.4dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "bassamp-acoustic360",
+                    "fx": [
+                        "filter kind=lp cutoff=700Hz",
+                        "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
+                        "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
+                    ],
+                },
+                "score": t_bass.finish(),
+            },
+
+            # --- 2. 92 BPM BRIGHTON BOOM-BAP DRUMS ---
+            {
+                "name": "bramble-kit-808-compex",
+                "gain": "-2.6dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "drumbox-tr808",
+                    "fx": [
+                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.80",
+                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.74 noise=0.0 spread=0.14 mix=0.42",
+                    ],
+                },
+                "score": t_808.finish(),
+            },
+            {
+                "name": "bramble-kit-909-sp303",
+                "gain": "+0.6dB",
+                "pan": 0.04,
+                "patch": {
+                    "extends": "drumbox-tr909",
+                    "fx": [
+                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
+                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                    ],
+                },
+                "score": t_909.finish(),
+            },
+            {
+                "name": "bramble-ghatam-riq",
+                "gain": "-4.4dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "frameperc",
+                            "frameperc": {"kind": "riq", "cavity": 0.72, "damp": 0.28, "spread": 0.62, "strike": 0.72, "jingle": 0.84, "bend": 0.36},
+                        }],
+                        "amp": "a=2ms d=140ms s=0.72 r=110ms",
+                    },
+                    "fx": ["echobox kind=dm2 time=0.38 feedback=0.34 mod_depth=0.30 tone=0.66 spread=0.64 mix=0.36"],
+                },
+                "score": t_perc.finish(),
+            },
+
+            # --- 3. DARK BRASS, SOVIET SYNTH & BRONZE MALLETS ---
+            {
+                "name": "alley-ophicleide-rs124",
+                "gain": "-4.8dB",
+                "pan": -0.20,
+                "auto": {"ob": {"points": pts_list([(32, 0.44), (96, 0.86), (202, 0.54), (258, 0.90)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "worldbrass",
+                            "worldbrass": {
+                                "kind": "ophicleide", "bell": 0.64, "hall": 0.46, "spread": 0.62,
+                                "overblow": {"value": 0.42, "mod": [{"src": "auto.ob", "amount": 0.44}]},
+                                "breath": 0.46, "buzz": 0.44,
+                            },
+                        }],
+                        "amp": "a=14ms d=180ms s=0.84 r=160ms",
+                    },
+                    "fx": [
+                        "lofibox kind=genloss wobble=0.42 age=0.42 tone=0.74 noise=0.0 spread=0.56 mix=0.56",
+                        "echobox kind=memoryman time=0.40 feedback=0.34 mod_depth=0.42 tone=0.68 spread=0.64 mix=0.32",
+                    ],
+                },
+                "score": t_brass.finish(),
+            },
+            {
+                "name": "soviet-yunost-chords",
+                "gain": "-5.4dB",
+                "pan": 0.20,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "eastbloc",
+                            "eastbloc": {"kind": "yunost", "detune": 0.64, "sub": 0.36, "spread": 0.68, "cutoff": 0.68, "res": 0.44, "grit": 0.48},
+                        }],
+                        "amp": "a=14ms d=210ms s=0.84 r=190ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.72 noise=0.0 spread=0.54 mix=0.54",
+                        "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
+                    ],
+                },
+                "score": t_yunost.finish(),
+            },
+            {
+                "name": "bronze-kulintang-chops",
+                "gain": "-5.0dB",
+                "pan": -0.24,
+                "patch": {
+                    "extends": "worldmallet-kulintang",
+                    "fx": ["lofibox kind=shallowwater wobble=0.34 age=0.42 tone=0.76 noise=0.0 spread=0.56 mix=0.52"],
+                },
+                "score": t_kulin.finish(),
+            },
+            {
+                "name": "thai-ranat-breakdown",
+                "gain": "-5.2dB",
+                "pan": 0.24,
+                "patch": {
+                    "extends": "worldmallet-ranat",
+                    "fx": ["echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"],
+                },
+                "score": t_ranat.finish(),
+            },
+            {
+                "name": "nordic-lur-swell",
+                "gain": "-6.2dB",
+                "pan": -0.16,
+                "patch": {
+                    "extends": "worldbrass-lur",
+                    "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.48"],
+                },
+                "score": t_lur.finish(),
+            },
+            {
+                "name": "soviet-polivoks-snarl",
+                "gain": "-5.2dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "eastbloc",
+                            "eastbloc": {"kind": "polivoks", "detune": 0.56, "sub": 0.44, "spread": 0.60, "cutoff": 0.72, "res": 0.62, "grit": 0.64},
+                        }],
+                        "amp": "a=4ms d=170ms s=0.80 r=140ms",
+                    },
+                    "fx": ["limitbox kind=altec436 drive=0.64 release=0.50 tone=0.68 iron=0.72 spread=0.48 mix=0.76"],
+                },
+                "score": t_poli.finish(),
+            },
+            {
+                "name": "turkish-cumbus-break",
+                "gain": "-5.0dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "silkroad",
+                            "silkroad": {"kind": "cumbus", "body": 0.70, "sustain": 0.72, "spread": 0.62, "attack": 0.80, "ornament": 0.50, "drone": 0.34},
+                        }],
+                        "amp": "a=2ms d=140ms s=0.78 r=120ms",
+                    },
+                    "fx": ["dibox kind=countryman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                },
+                "score": t_cumbus.finish(),
+            },
+            {
+                "name": "tangentpiano-swamp-quote",
+                "gain": "-4.8dB",
+                "pan": 0.22,
+                "patch": {
+                    "extends": "earlykeys-tangentpiano",
+                    "fx": ["dibox kind=fishman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.50 mix=0.86"],
+                },
+                "score": t_tang.finish(),
+            },
+        ],
+        "master": {
+            "gain": "0.0dB",
+            "fx": [
+                "gain gain=+6.2dB",
+                "filter kind=hp cutoff=46Hz",
+                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
+                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
+                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
+                "filter kind=highshelf cutoff=4600Hz gain=6.8dB",
+                "limiter ceiling=-1.0dB",
+            ],
+        },
+    }
+
+
+def main() -> None:
+    song = build_song()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(song, indent=2) + "\n")
+    print(f"Wrote {OUT} ({len(song['tracks'])} tracks)")
+
+
+if __name__ == "__main__":
+    main()
