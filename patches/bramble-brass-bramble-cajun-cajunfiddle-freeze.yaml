@@ -1,0 +1,59 @@
+{
+ "fx": [
+  {
+   "band": 0.6,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.62,
+   "spread": 0.6,
+   "squelch": 0.28,
+   "tune": 0.58,
+   "type": "broadcast"
+  },
+  {
+   "gliss": 0.42,
+   "kind": "superego",
+   "layer": 0.52,
+   "mix": 0.44,
+   "spread": 0.64,
+   "sustain": 0.54,
+   "tone": 0.64,
+   "type": "freezebox"
+  },
+  {
+   "feedback": 0.34,
+   "kind": "sde3000",
+   "mix": 0.34,
+   "mod_depth": 0.28,
+   "spread": 0.64,
+   "time": 0.42,
+   "tone": 0.62,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "190ms",
+   "r": "200ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "cajun": {
+     "bite": 0.56,
+     "kind": "cajunfiddle",
+     "porch": 0.6,
+     "spread": 0.66,
+     "sustain": 0.82,
+     "swamp": 0.62
+    },
+    "type": "cajun"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v10 (track bramble-cajun-cajunfiddle-freeze): every extends and override resolved, so it stands by itself."
+}

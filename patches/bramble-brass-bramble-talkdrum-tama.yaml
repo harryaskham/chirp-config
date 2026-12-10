@@ -58,8 +58,21 @@
     },
     "level": 0.34,
     "type": "caucasus"
+   },
+   {
+    "arctic": {
+     "cedar": 0.74,
+     "drone": 0.46,
+     "frost": 0.5,
+     "kind": "qilaut",
+     "spread": 0.64,
+     "stroke": 0.72,
+     "sustain": 0.68
+    },
+    "level": 0.46,
+    "type": "arctic"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v8 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v10 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
 }

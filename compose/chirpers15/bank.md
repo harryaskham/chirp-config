@@ -6,19 +6,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v6 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-alpen-buechel-slo` | Bramble & Brass v9 (track bramble-alpen-buechel-slo) |  |
+| `bramble-brass-bramble-arctic-chatkhan-slo` | Bramble & Brass v10 (track bramble-arctic-chatkhan-slo) | Khakassian sheep-knucklebone-bridge plucked cedar box zither (type: arctic, kind: chatkhan) with glassy ping. |
+| `bramble-brass-bramble-arctic-topshur-walkie` | Bramble & Brass v10 (track bramble-arctic-topshur-walkie) | Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-chordorgan-estey-tubbyhp` | Bramble & Brass v9 (track bramble-chordorgan-estey-tubbyhp) |  |
+| `bramble-brass-bramble-cajun-cajunfiddle-freeze` | Bramble & Brass v10 (track bramble-cajun-cajunfiddle-freeze) |  |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v6 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v6 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v6 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v8 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-maghreb-mandole-freeze` | Bramble & Brass v9 (track bramble-maghreb-mandole-freeze) |  |
-| `bramble-brass-bramble-radiolab-lampshade-chops` | Bramble & Brass v9 (track bramble-radiolab-lampshade-chops) |  |
-| `bramble-brass-bramble-siam-phin-breakdown` | Bramble & Brass v9 (track bramble-siam-phin-breakdown) |  |
+| `bramble-brass-bramble-iberia-dulzaina-piratefm` | Bramble & Brass v10 (track bramble-iberia-dulzaina-piratefm) | Castilian & Valencian conical double-reed fiesta shawm (type: iberia, kind: dulzaina). |
+| `bramble-brass-bramble-iberia-rabel-dm2` | Bramble & Brass v10 (track bramble-iberia-rabel-dm2) | Cantabrian & Asturian carved-walnut horsehair bowed folk rebec (type: iberia, kind: rabel). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v8 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v10 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
@@ -93,13 +93,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v6 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v2 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v6 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-alpen-schwyzer-cellar` | Moth-Eaten Velvet v8 (track velvet-alpen-schwyzer-cellar) |  |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v9 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-arctic-igil-freeze` | Moth-Eaten Velvet v9 (track velvet-arctic-igil-freeze) | Tuvan 2-string horsehair bowed lute (type: arctic, kind: igil) with weeping rosin formants and throat drone. |
+| `moth-eaten-velvet-velvet-arctic-shoor-bigsky` | Moth-Eaten Velvet v9 (track velvet-arctic-shoor-bigsky) | Altai end-blown open wooden overtone pipe (type: arctic, kind: shoor) with airy overblow bloom. |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-maghreb-guembri-ukstepper` | Moth-Eaten Velvet v8 (track velvet-maghreb-guembri-ukstepper) |  |
-| `moth-eaten-velvet-velvet-radiolab-tapemelt-genloss` | Moth-Eaten Velvet v8 (track velvet-radiolab-tapemelt-genloss) |  |
-| `moth-eaten-velvet-velvet-siam-khlui-bigsky` | Moth-Eaten Velvet v8 (track velvet-siam-khlui-bigsky) |  |
-| `moth-eaten-velvet-velvet-siam-sawduang-freeze` | Moth-Eaten Velvet v8 (track velvet-siam-sawduang-freeze) |  |
+| `moth-eaten-velvet-velvet-cajun-lapsteel-mediumwave` | Moth-Eaten Velvet v9 (track velvet-cajun-lapsteel-mediumwave) |  |
+| `moth-eaten-velvet-velvet-cajun-washtub-dubcast` | Moth-Eaten Velvet v9 (track velvet-cajun-washtub-dubcast) |  |
+| `moth-eaten-velvet-velvet-iberia-alboka-vinylradio` | Moth-Eaten Velvet v9 (track velvet-iberia-alboka-vinylradio) | Basque twin-horn single-reed cane circular-breathing drone pipe (type: iberia, kind: alboka). |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
