@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "filter": 0.74,
+   "grit": 0.48,
+   "kind": "mpc60",
+   "mix": 0.8,
+   "res": 0.28,
+   "stereo": 0.24,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "160ms"
+  },
+  "layers": [
+   {
+    "scratch": {
+     "cartridge": 0.68,
+     "crackle": 0.34,
+     "fader": 0.84,
+     "kind": "break",
+     "pattern": 0.76,
+     "platter": 0.95,
+     "torque": 0.74
+    },
+    "type": "scratch"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cellar Ink & Bent Clockwork v1 (track turntable_break_cuts): every extends and override resolved, so it stands by itself."
+}

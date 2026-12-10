@@ -18,6 +18,22 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
 | `bramble-brass-thai-ranat-breakdown` | Bramble & Brass v1 (track thai-ranat-breakdown) | Thai Ranat Ek curved boat-resonator hardwood xylophone (type: worldmallet, kind: ranat, z109). |
 | `bramble-brass-turkish-cumbus-break` | Bramble & Brass v1 (track turkish-cumbus-break) |  |
+| `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v1 (track bent_clockwork_clavicytherium) |  |
+| `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v1 (track boombap_hats_compex909) |  |
+| `cellar-ink-bent-clockwork-boombap_kick_sp1200` | Cellar Ink & Bent Clockwork v1 (track boombap_kick_sp1200) |  |
+| `cellar-ink-bent-clockwork-boombap_snare_crack909` | Cellar Ink & Bent Clockwork v1 (track boombap_snare_crack909) |  |
+| `cellar-ink-bent-clockwork-boombap_snare_vinylsim` | Cellar Ink & Bent Clockwork v1 (track boombap_snare_vinylsim) |  |
+| `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v1 (track cellar_sub_acetate) |  |
+| `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v1 (track fado_portuguesa_s950) |  |
+| `cellar-ink-bent-clockwork-hook_talharpa_slo` | Cellar Ink & Bent Clockwork v1 (track hook_talharpa_slo) |  |
+| `cellar-ink-bent-clockwork-horrorjazz_rhodes_sp303` | Cellar Ink & Bent Clockwork v1 (track horrorjazz_rhodes_sp303) |  |
+| `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v1 (track midnight_barisax_cassette) |  |
+| `cellar-ink-bent-clockwork-reddi_rs124_bass` | Cellar Ink & Bent Clockwork v1 (track reddi_rs124_bass) |  |
+| `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v1 (track swamp_cimbalom_cobweb_quote) |  |
+| `cellar-ink-bent-clockwork-swamp_juno_slo_fog` | Cellar Ink & Bent Clockwork v1 (track swamp_juno_slo_fog) |  |
+| `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v1 (track switch_muselar_chops) |  |
+| `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v1 (track switch_wurli_sp1200) |  |
+| `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v1 (track turntable_break_cuts) |  |
 | `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v1 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
 | `cobweb-vinyl-alley-jazz-brass` | Cobweb Vinyl v1 (track alley-jazz-brass) |  |
 | `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v1 (track beatswitch-tangentpiano) |  |
