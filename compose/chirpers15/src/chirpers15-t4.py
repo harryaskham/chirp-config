@@ -473,6 +473,25 @@ tracks = [
         "gain": "-18.0dB",
         "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
     },
+    # 15f. Live z119 Gugak Haegeum, Chordorgan Bontempi & Caucasus Dhol (strictly zero vocals)
+    {
+        "name": "hook_gugak_haegeum_z119",
+        "patch": "gugak-haegeum",
+        "gain": "-10.0dB",
+        "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
+    },
+    {
+        "name": "seance_chordorgan_bontempi_z119",
+        "patch": "chordorgan-bontempi",
+        "gain": "-11.0dB",
+        "score": rest(120) + "G3,Bb3,D4/10b@0.52 E3,G3,B3/10b@0.50 D3,F#3,A3/15b@0.48 " + rest(117),
+    },
+    {
+        "name": "switch_caucasus_dhol_z119",
+        "patch": "caucasus-dhol",
+        "gain": "-9.5dB",
+        "score": rest(155) + ("Ab2/1.5b@0.76 r/1.5b Eb3/1b@0.74 Ab2/2b@0.72 r/2b " * 6) + rest(69),
+    },
     # 15e. Live z118 Librarycut Hauntedflute + Britishfolk Concertina in 5/4 Seance C
     {
         "name": "seance_librarycut_hauntedflute_z118",
