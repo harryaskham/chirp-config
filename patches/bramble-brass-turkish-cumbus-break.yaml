@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "air": 0.76,
+   "drive": 0.56,
+   "mix": 0.86,
+   "pad": 0.1,
+   "spread": 0.48,
+   "type": "dibox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "140ms",
+   "r": "120ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "silkroad": {
+     "attack": 0.8,
+     "body": 0.7,
+     "drone": 0.34,
+     "kind": "cumbus",
+     "ornament": 0.5,
+     "spread": 0.62,
+     "sustain": 0.72
+    },
+    "type": "silkroad"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v1 (track turkish-cumbus-break): every extends and override resolved, so it stands by itself."
+}

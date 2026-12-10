@@ -1,0 +1,46 @@
+# chirpers15: the instruments banked in the library
+
+Written by `tools/patchbank.py promote chirpers15 --md`; do not edit by hand. Each name is a file in `patches/`,
+resolved and self-contained: `patch: NAME` on a track gives the instrument as the song plays it.
+
+| name | from | what |
+|---|---|---|
+| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v1 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-bramble-bass-a360` | Bramble & Brass v1 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-ghatam-riq` | Bramble & Brass v1 (track bramble-ghatam-riq) |  |
+| `bramble-brass-bramble-kit-808-compex` | Bramble & Brass v1 (track bramble-kit-808-compex) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
+| `bramble-brass-bramble-kit-909-sp303` | Bramble & Brass v1 (track bramble-kit-909-sp303) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
+| `bramble-brass-bronze-kulintang-chops` | Bramble & Brass v1 (track bronze-kulintang-chops) | Mindanao horizontal bossed bronze kettle-gongs with strike pitch bloom (type: worldmallet, kind: kulintang, z109). |
+| `bramble-brass-nordic-lur-swell` | Bramble & Brass v1 (track nordic-lur-swell) | Nordic Bronze Age curved S-shaped ceremonial bronze horn (`type: worldbrass`, `kind: lur`) — glacial twin-horn bloom, noble bronze resonance, and wide canyon stage. |
+| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v1 (track soviet-polivoks-snarl) |  |
+| `bramble-brass-soviet-yunost-chords` | Bramble & Brass v1 (track soviet-yunost-chords) |  |
+| `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
+| `bramble-brass-thai-ranat-breakdown` | Bramble & Brass v1 (track thai-ranat-breakdown) | Thai Ranat Ek curved boat-resonator hardwood xylophone (type: worldmallet, kind: ranat, z109). |
+| `bramble-brass-turkish-cumbus-break` | Bramble & Brass v1 (track turkish-cumbus-break) |  |
+| `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v1 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
+| `cobweb-vinyl-alley-jazz-brass` | Cobweb Vinyl v1 (track alley-jazz-brass) |  |
+| `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v1 (track beatswitch-tangentpiano) |  |
+| `cobweb-vinyl-beatswitch-tzouras` | Cobweb Vinyl v1 (track beatswitch-tzouras) |  |
+| `cobweb-vinyl-boom-kit-808-compex` | Cobweb Vinyl v1 (track boom-kit-808-compex) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
+| `cobweb-vinyl-cellar-frameperc` | Cobweb Vinyl v1 (track cellar-frameperc) |  |
+| `cobweb-vinyl-dusty-kit-909-sp303` | Cobweb Vinyl v1 (track dusty-kit-909-sp303) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `cobweb-vinyl-dusty-lautenwerck-pad` | Cobweb Vinyl v1 (track dusty-lautenwerck-pad) |  |
+| `cobweb-vinyl-ghost-kamancheh-slo` | Cobweb Vinyl v1 (track ghost-kamancheh-slo) |  |
+| `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v1 (track haunted-virginal-chop) |  |
+| `cobweb-vinyl-noir-lavta-echo` | Cobweb Vinyl v1 (track noir-lavta-echo) |  |
+| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
+| `cobweb-vinyl-twilight-saung-mercury7` | Cobweb Vinyl v1 (track twilight-saung-mercury7) | Burmese classical saung-gauk boat-shaped arched silk harp with deerskin soundboard (chirper-zero, z114 folkharp). |
+| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v1 (track cellar-talharpa-warped) |  |
+| `moth-eaten-velvet-dusty-muselar-chords` | Moth-Eaten Velvet v1 (track dusty-muselar-chords) | 17th-century Flemish Antwerp Ruckers muselar virginal — round midpoint pluck with flute-like warmth |
+| `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
+| `moth-eaten-velvet-gothic-clavicytherium` | Moth-Eaten Velvet v1 (track gothic-clavicytherium) | 1480 Ulm Gothic upright vertical harpsichord — bright forward tower chime and cathedral salon air |
+| `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v1 (track hypnotic-pungi-reed) |  |
+| `moth-eaten-velvet-spanish-laud-chops` | Moth-Eaten Velvet v1 (track spanish-laud-chops) |  |
+| `moth-eaten-velvet-swamp-kit-808-compex` | Moth-Eaten Velvet v1 (track swamp-kit-808-compex) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
+| `moth-eaten-velvet-swamp-kit-909-sp303` | Moth-Eaten Velvet v1 (track swamp-kit-909-sp303) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `moth-eaten-velvet-swamp-riq-ghosts` | Moth-Eaten Velvet v1 (track swamp-riq-ghosts) |  |
+| `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
+| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v1 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
+| `moth-eaten-velvet-velvet-suling-flute` | Moth-Eaten Velvet v1 (track velvet-suling-flute) |  |
+| `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |

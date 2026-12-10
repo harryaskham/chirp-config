@@ -1,0 +1,49 @@
+{
+ "about": "1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v1 (track dusty-kit-909-sp303): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.46,
+   "kind": "sp303",
+   "mix": 0.52,
+   "noise": 0.0,
+   "spread": 0.34,
+   "tone": 0.82,
+   "type": "lofibox",
+   "wobble": 0.18
+  },
+  {
+   "iron": 0.66,
+   "kind": "la3a",
+   "mix": 0.76,
+   "release": 0.4,
+   "spread": 0.28,
+   "tone": 0.76,
+   "type": "limitbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "180ms",
+   "r": "120ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "drumbox": {
+     "accent": 0.62,
+     "decay": 0.52,
+     "drive": 0.4,
+     "kind": "tr909",
+     "snappy": 0.76,
+     "spread": 0.62,
+     "tone": 0.64
+    },
+    "type": "drumbox"
+   }
+  ]
+ }
+}
