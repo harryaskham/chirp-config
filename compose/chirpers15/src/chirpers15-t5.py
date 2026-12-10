@@ -251,6 +251,8 @@ def build_song() -> dict:
     t_tang = Lane()     # Tangentpiano quoting t3's Velvet Swamp motif in D Dorian (S4)
     t_ans = Lane()      # 1958 Photo-ANS Russian optical glass-plate spectral swell (S1, S3, S6)
     t_ampico = Lane()   # 1922 Ampico tack-felt honky-tonk offbeat chops (S2, S5)
+    t_pyro = Lane()     # Live z116 glassharp-pyrophone singing-flame organ pipes (S3 7/4, S6 coda)
+    t_koau = Lane()     # Live z116 polynesia-koauau breathy wooden flute (S1, S3 7/4, S6 coda)
 
     # S1 (4/4 Intro, 8 bars)
     s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
@@ -378,6 +380,24 @@ def build_song() -> dict:
                 t_ampico.seek(b0 + off)
                 t_ampico.add(ch, d, v)
 
+    # Live z116 layers (strictly zero vocals, D Hungarian Minor / Bb Lydian-Aug 7/4):
+    # 1. glassharp-pyrophone singing-flame chords across S3 7/4 breakdown (6 bars of 7) & S6 coda
+    for bar, ch in [(0, "Bb4,F#5"), (2, "D5,A5"), (4, "C5,G#5")]:
+        t_pyro.seek(S3 + bar * 7)
+        t_pyro.add(ch, 11.5, 0.36)
+    t_pyro.seek(S6)
+    t_pyro.add("D4,A4", 7.5, 0.22)
+
+    # 2. polynesia-koauau breathy Maori flute drifts in S1, S3 7/4 & S6 coda
+    for bar, p in [(0, "A4"), (4, "G#4")]:
+        t_koau.seek(S1 + bar * 4)
+        t_koau.add(p, 6.0, 0.38)
+    for bar, p in [(0, "F#5"), (3, "C#5")]:
+        t_koau.seek(S3 + bar * 7)
+        t_koau.add(p, 9.5, 0.36)
+    t_koau.seek(S6)
+    t_koau.add("F4", 6.5, 0.20)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -388,12 +408,12 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v2 ('Bramble & Brass') on live z115 pin efd14ad5: rich v2 upgrade of swaggering "
+            "chirpers15-t5 v3 ('Bramble & Brass') on live z116 pin 68a98dc2: weaves all three live z116 engines into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
             "Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif "
-            "in S4, 1958 Photo-ANS spectral glass-plate swells, 1922 Ampico tack-felt player piano chops, and Acoustic-360 / REDDI / Compex / SP-303 crunch."
+            "in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch."
         ),
         "event_stable": True,
         "tempo": [
@@ -587,7 +607,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=2ms d=140ms s=0.78 r=120ms",
                     },
-                    "fx": ["dibox kind=countryman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                    "fx": ["synthpedal kind=microsynth sub=0.46 fuzz=0.44 filter=0.58 res=0.44 spread=0.48 mix=0.28", "dibox kind=countryman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
                 },
                 "score": t_cumbus.finish(),
             },
@@ -646,12 +666,37 @@ def build_song() -> dict:
                 },
                 "score": t_ampico.finish(),
             },
+            {
+                "name": "bramble-glassharp-pyrophone",
+                "gain": "-9.4dB",
+                "pan": -0.26,
+                "patch": {
+                    "extends": "glassharp-pyrophone",
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
+                        "shimmerbox kind=afterneath shimmer=0.42 decay=0.58 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42",
+                    ],
+                },
+                "score": t_pyro.finish(),
+            },
+            {
+                "name": "bramble-polynesia-koauau",
+                "gain": "-8.8dB",
+                "pan": 0.24,
+                "patch": {
+                    "extends": "polynesia-koauau",
+                    "fx": [
+                        "echobox kind=sde3000 time=0.42 feedback=0.34 mod_depth=0.28 tone=0.64 spread=0.68 mix=0.34",
+                    ],
+                },
+                "score": t_koau.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
                 "gain gain=+6.2dB",
-                "filter kind=hp cutoff=46Hz",
+                "filter kind=hp cutoff=42Hz",
                 "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
                 "filter kind=peak cutoff=1350Hz q=1.10 gain=3.8dB",

@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t5 v2 ('Bramble & Brass') on live z115 pin efd14ad5: rich v2 upgrade of swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS spectral glass-plate swells, 1922 Ampico tack-felt player piano chops, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
+  "about": "chirpers15-t5 v3 ('Bramble & Brass') on live z116 pin 68a98dc2: weaves all three live z116 engines into swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
   "event_stable": true,
   "tempo": [
     {
@@ -313,6 +313,7 @@
           "amp": "a=2ms d=140ms s=0.78 r=120ms"
         },
         "fx": [
+          "synthpedal kind=microsynth sub=0.46 fuzz=0.44 filter=0.58 res=0.44 spread=0.48 mix=0.28",
           "dibox kind=countryman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.48 mix=0.86"
         ]
       },
@@ -411,13 +412,38 @@
         ]
       },
       "score": "R/36.56b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/4.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/110.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/4.92b D3,F3,A3,C#4/0.42b@0.62 R/0.84b D3,F3,A3,C#4/0.48b@0.58 R/0.82b D3,F3,A3,C#4/0.52b@0.64 R/4.92b Bb2,D3,F3,A3/0.42b@0.62 R/0.84b Bb2,D3,F3,A3/0.48b@0.58 R/0.82b Bb2,D3,F3,A3/0.52b@0.64 R/4.92b G#2,B2,D3,F3/0.42b@0.62 R/0.84b G#2,B2,D3,F3/0.48b@0.58 R/0.82b G#2,B2,D3,F3/0.52b@0.64 R/4.92b A2,C#3,E3,G3/0.42b@0.62 R/0.84b A2,C#3,E3,G3/0.48b@0.58 R/0.82b A2,C#3,E3,G3/0.52b@0.64 R/32.36b"
+    },
+    {
+      "name": "bramble-glassharp-pyrophone",
+      "gain": "-9.4dB",
+      "pan": -0.26,
+      "patch": {
+        "extends": "glassharp-pyrophone",
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
+          "shimmerbox kind=afterneath shimmer=0.42 decay=0.58 tone=0.62 mod_rate=0.44 spread=0.72 mix=0.42"
+        ]
+      },
+      "score": "R/96b Bb4,F#5/11.5b@0.36 R/2.5b D5,A5/11.5b@0.36 R/2.5b C5,G#5/11.5b@0.36 R/130.5b D4,A4/7.5b@0.22 R/24.5b"
+    },
+    {
+      "name": "bramble-polynesia-koauau",
+      "gain": "-8.8dB",
+      "pan": 0.24,
+      "patch": {
+        "extends": "polynesia-koauau",
+        "fx": [
+          "echobox kind=sde3000 time=0.42 feedback=0.34 mod_depth=0.28 tone=0.64 spread=0.68 mix=0.34"
+        ]
+      },
+      "score": "A4/6b@0.38 R/10b G#4/6b@0.38 R/74b F#5/9.5b@0.36 R/11.5b C#5/9.5b@0.36 R/139.5b F4/6.5b@0.20 R/25.5b"
     }
   ],
   "master": {
     "gain": "0.0dB",
     "fx": [
       "gain gain=+6.2dB",
-      "filter kind=hp cutoff=46Hz",
+      "filter kind=hp cutoff=42Hz",
       "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
       "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
       "filter kind=peak cutoff=1350Hz q=1.10 gain=3.8dB",
