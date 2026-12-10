@@ -1,0 +1,15 @@
+{
+  "extends": "eguitar-strat",
+  "fx": [
+    {
+      "type": "crushbox",
+      "kind": "biscuit",
+      "bits": 0.56,
+      "downsample": 0.44,
+      "tone": 0.72,
+      "drive": 0.48,
+      "spread": 0.72,
+      "mix": 0.46
+    }
+  ]
+}

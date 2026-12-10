@@ -419,7 +419,7 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Crystallophone Motorik Carnival — Glass Harps, Polynesian Flutes & Drums & Analog Synth Pedals",
+            "title": "Motorik 9/8 Carnival — Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
@@ -443,213 +443,225 @@ def build_song() -> dict:
             {"at": f"{S6}b", "bpm": 108, "meter": "9/8"},
         ],
         "tracks": [
-            # --- 1. SYNTHPEDAL x4 ON GUITARS (5TH SYB3 ON SVT BASS) ---
+            # --- 1. ALL 5 CRUSHBOX PATCHES + ALL 5 INLINE HEATBOX FILTERS (5TH ON SVT BASS) ---
             {
-                "name": "guitar-microsynth-lead",
-                "gain": "-5.4dB",
-                "pan": -0.18,
-                "auto": {"flt": {"points": pts_list([(0, 0.34), (64, 0.88), (248, 0.42), (355, 0.92)])}},
+                "name": "guitar-biscuit-sherman",
+                "gain": "-5.2dB",
+                "pan": -0.20,
+                "auto": {"cut": {"points": pts_list([(0, 0.42), (96, 0.86), (174, 0.48), (282, 0.88), (346, 0.56)])}},
                 "patch": {
-                    "extends": "eguitar-strat",
-                    "fx": [{
-                        "type": "synthpedal", "kind": "microsynth",
-                        "sub": 0.56, "fuzz": 0.64,
-                        "filter": {"value": 0.34, "mod": [{"src": "auto.flt", "amount": 0.54}]},
-                        "res": 0.54, "spread": 0.78, "mix": 0.86,
-                    }],
+                    "extends": "crushbox-biscuit",
+                    "fx": [
+                        {
+                            "type": "crushbox", "kind": "biscuit",
+                            "bits": 0.56, "downsample": 0.44, "tone": 0.72,
+                            "drive": 0.48, "spread": 0.72, "mix": 0.46,
+                        },
+                        {
+                            "type": "heatbox", "kind": "sherman",
+                            "drive": 0.48,
+                            "cutoff": {"value": 0.40, "mod": [{"src": "auto.cut", "amount": 0.46}]},
+                            "env_amt": 0.46, "res": 0.44, "spread": 0.72, "mix": 0.44,
+                        },
+                    ],
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "guitar-bluebox-sub",
-                "gain": "-5.6dB",
+                "name": "guitar-geiger-mutator",
+                "gain": "-5.4dB",
                 "pan": 0.22,
-                "auto": {"sub": {"points": pts_list([(64, 0.36), (200, 0.84), (248, 0.52)])}},
+                "auto": {"cut": {"points": pts_list([(32, 0.40), (144, 0.84), (240, 0.50), (320, 0.86)])}},
                 "patch": {
-                    "extends": "eguitar-lespaul",
-                    "fx": [{
-                        "type": "synthpedal", "kind": "bluebox",
-                        "sub": {"value": 0.34, "mod": [{"src": "auto.sub", "amount": 0.50}]},
-                        "fuzz": 0.68, "filter": 0.62,
-                        "res": 0.50, "spread": 0.78, "mix": 0.82,
-                    }],
+                    "extends": "crushbox-geiger",
+                    "fx": [
+                        {
+                            "type": "crushbox", "kind": "geiger",
+                            "bits": 0.54, "downsample": 0.40, "tone": 0.68,
+                            "drive": 0.52, "spread": 0.74, "mix": 0.44,
+                        },
+                        {
+                            "type": "heatbox", "kind": "mutator",
+                            "drive": 0.44,
+                            "cutoff": {"value": 0.38, "mod": [{"src": "auto.cut", "amount": 0.46}]},
+                            "env_amt": 0.48, "res": 0.46, "spread": 0.72, "mix": 0.44,
+                        },
+                    ],
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "guitar-bitcommander-arp",
-                "gain": "-5.6dB",
+                "name": "guitar-bitmap-analogheat",
+                "gain": "-5.4dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "eguitar-tele",
-                    "fx": ["synthpedal kind=bitcommander sub=0.58 fuzz=0.72 filter=0.68 res=0.52 spread=0.76 mix=0.84"],
+                    "extends": "crushbox-bitmap",
+                    "fx": [
+                        "crushbox kind=bitmap bits=0.58 downsample=0.46 tone=0.74 drive=0.46 spread=0.72 mix=0.46",
+                        "heatbox kind=analogheat drive=0.50 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.70 mix=0.42",
+                    ],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "guitar-datacorrupter-pll",
+                "name": "guitar-ottobit-frostwave",
                 "gain": "-5.4dB",
-                "pan": 0.20,
+                "pan": 0.24,
                 "patch": {
-                    "extends": "eguitar-es335",
-                    "fx": ["synthpedal kind=datacorrupter sub=0.52 fuzz=0.70 filter=0.66 res=0.56 spread=0.78 mix=0.80"],
+                    "extends": "crushbox-ottobit",
+                    "fx": [
+                        "crushbox kind=ottobit bits=0.54 downsample=0.42 tone=0.70 drive=0.48 spread=0.74 mix=0.46",
+                        "heatbox kind=frostwave drive=0.46 cutoff=0.68 env_amt=0.44 res=0.44 spread=0.72 mix=0.42",
+                    ],
                 },
                 "score": t_g4.finish(),
             },
 
-            # --- 2. ALL 5 NEW GLASSHARP PATCHES (LIBGUARD-CLEAN) ---
-            {"name": "glassharp-wineglass", "gain": "-5.6dB", "pan": 0.22, "patch": glassharp_patch("glassharp"), "score": t_clarsach.finish()},
-            {"name": "glassharp-verrophone", "gain": "-5.6dB", "pan": -0.20, "patch": glassharp_patch("verrophone"), "score": t_paraguay.finish()},
-            {"name": "glassharp-marimba", "gain": "-4.8dB", "pan": 0.0, "patch": glassharp_patch("glassmarimba"), "score": t_konghou.finish()},
-            {"name": "glassharp-icebell", "gain": "-5.8dB", "pan": 0.16, "patch": glassharp_patch("icebell"), "score": t_baroque.finish()},
-            {
-                "name": "glassharp-pyrophone",
-                "gain": "-5.6dB",
-                "pan": -0.14,
-                "patch": glassharp_patch("pyrophone", [
-                    "shimmerbox kind=afterneath shimmer=0.62 decay=0.68 tone=0.70 mod_rate=0.48 spread=0.80 mix=0.50",
-                ]),
-                "score": t_saung.finish(),
-            },
+            # --- 2. ALL 5 NEW FREEZEBOX PATCHES (LIBGUARD-CLEAN) ---
+            {"name": "freeze-ehxfreeze", "gain": "-5.6dB", "pan": 0.22, "patch": {"extends": "freezebox-ehxfreeze"}, "score": t_clarsach.finish()},
+            {"name": "freeze-superego", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "freezebox-superego"}, "score": t_paraguay.finish()},
+            {"name": "freeze-pluspedal", "gain": "-5.0dB", "pan": 0.0, "patch": {"extends": "freezebox-pluspedal"}, "score": t_konghou.finish()},
+            {"name": "freeze-infinite", "gain": "-5.8dB", "pan": 0.16, "patch": {"extends": "freezebox-infinite"}, "score": t_baroque.finish()},
+            {"name": "freeze-darkstar", "gain": "-5.4dB", "pan": -0.14, "patch": {"extends": "freezebox-darkstar"}, "score": t_saung.finish()},
 
-            # --- 3. ALL 5 INLINE POLYNESIA INSTRUMENTS (LIVE BREATH, WOOD & VIBRATO AUTOMATION) ---
+            # --- 3. ALL 5 INLINE NORDICFOLK INSTRUMENTS (LIVE PLUCK, DRONE & SHIMMER) ---
             {
-                "name": "polynesia-putorino",
-                "gain": "-5.8dB",
-                "pan": -0.24,
-                "auto": {"brt": {"points": pts_list([(0, 0.42), (168, 0.90), (248, 0.56)])}},
+                "name": "nordic-langeleik",
+                "gain": "-5.4dB",
+                "pan": -0.22,
+                "auto": {"plk": {"points": pts_list([(0, 0.42), (96, 0.86), (240, 0.56), (336, 0.86)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "polynesia",
-                            "polynesia": {
-                                "kind": "putorino", "hall": 0.56, "sustain": 0.80, "spread": 0.74,
-                                "breath": {"value": 0.40, "mod": [{"src": "auto.brt", "amount": 0.48}]},
-                                "wood": 0.74, "vibrato": 0.48,
+                            "type": "nordicfolk",
+                            "nordicfolk": {
+                                "kind": "langeleik", "wood": 0.72, "sustain": 0.80, "spread": 0.72,
+                                "pluck": {"value": 0.40, "mod": [{"src": "auto.plk", "amount": 0.46}]},
+                                "drone": 0.52, "shimmer": 0.64,
                             },
                         }],
-                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "polynesia-koauau",
-                "gain": "-5.8dB",
-                "pan": 0.24,
-                "auto": {"vib": {"points": pts_list([(64, 0.36), (112, 0.86), (350, 0.88)])}},
+                "name": "nordic-kokle",
+                "gain": "-5.6dB",
+                "pan": 0.20,
+                "auto": {"shm": {"points": pts_list([(32, 0.38), (174, 0.88), (282, 0.52), (346, 0.88)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "polynesia",
-                            "polynesia": {
-                                "kind": "koauau", "hall": 0.58, "sustain": 0.82, "spread": 0.74,
-                                "breath": 0.66, "wood": 0.76,
-                                "vibrato": {"value": 0.34, "mod": [{"src": "auto.vib", "amount": 0.52}]},
+                            "type": "nordicfolk",
+                            "nordicfolk": {
+                                "kind": "kokle", "wood": 0.74, "sustain": 0.84, "spread": 0.74,
+                                "pluck": 0.66, "drone": 0.48,
+                                "shimmer": {"value": 0.36, "mod": [{"src": "auto.shm", "amount": 0.50}]},
                             },
                         }],
-                        "amp": "a=16ms d=220ms s=0.88 r=200ms",
+                        "amp": "a=6ms d=200ms s=0.86 r=180ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "polynesia-noseflute",
-                "gain": "-5.8dB",
+                "name": "nordic-hummel",
+                "gain": "-5.6dB",
                 "pan": -0.18,
-                "patch": {"synth": {"layers": [{"type": "polynesia", "polynesia": {"kind": "noseflute", "hall": 0.60, "sustain": 0.84, "spread": 0.74, "breath": 0.64, "wood": 0.72, "vibrato": 0.52}}], "amp": "a=18ms d=220ms s=0.88 r=220ms"}},
+                "patch": {"synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "hummel", "wood": 0.70, "sustain": 0.80, "spread": 0.72, "pluck": 0.68, "drone": 0.58, "shimmer": 0.62}}], "amp": "a=4ms d=180ms s=0.84 r=160ms"}},
                 "score": t_rebab.finish(),
             },
             {
-                "name": "polynesia-toere",
-                "gain": "-5.8dB",
-                "pan": 0.18,
-                "auto": {"wd": {"points": pts_list([(64, 0.44), (168, 0.90), (200, 0.56)])}},
+                "name": "nordic-seljefloyte",
+                "gain": "-5.4dB",
+                "pan": 0.22,
+                "auto": {"drn": {"points": pts_list([(96, 0.34), (174, 0.86), (240, 0.44), (320, 0.82)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "polynesia",
-                            "polynesia": {
-                                "kind": "toere", "hall": 0.50, "sustain": 0.70, "spread": 0.72,
-                                "breath": 0.72,
-                                "wood": {"value": 0.42, "mod": [{"src": "auto.wd", "amount": 0.48}]},
-                                "vibrato": 0.30,
+                            "type": "nordicfolk",
+                            "nordicfolk": {
+                                "kind": "seljefloyte", "wood": 0.68, "sustain": 0.84, "spread": 0.72,
+                                "pluck": 0.64,
+                                "drone": {"value": 0.32, "mod": [{"src": "auto.drn", "amount": 0.50}]},
+                                "shimmer": 0.68,
                             },
                         }],
-                        "amp": "a=2ms d=160ms s=0.80 r=140ms",
+                        "amp": "a=14ms d=200ms s=0.88 r=180ms",
                     },
                 },
                 "score": t_tanbur.finish(),
             },
             {
-                "name": "polynesia-pate",
-                "gain": "-5.8dB",
+                "name": "nordic-bukkehorn",
+                "gain": "-5.6dB",
                 "pan": -0.16,
-                "patch": {"synth": {"layers": [{"type": "polynesia", "polynesia": {"kind": "pate", "hall": 0.52, "sustain": 0.72, "spread": 0.72, "breath": 0.70, "wood": 0.76, "vibrato": 0.32}}], "amp": "a=2ms d=160ms s=0.80 r=140ms"}},
+                "patch": {"synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "bukkehorn", "wood": 0.74, "sustain": 0.82, "spread": 0.72, "pluck": 0.70, "drone": 0.46, "shimmer": 0.60}}], "amp": "a=14ms d=200ms s=0.88 r=180ms"}},
                 "score": t_cumbus.finish(),
             },
 
-            # --- 4. ALL 5 INLINE FRAMEPERC DRUMS (LIVE JINGLE & BEND AUTOMATION) ---
+            # --- 4. ALL 5 INLINE CRATEKIT DRUMS (LIVE GRIT, TUNE & SNAP AUTOMATION) ---
             {
-                "name": "frameperc-ghatam",
-                "gain": "-6.0dB",
-                "pan": 0.26,
-                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "ghatam", "cavity": 0.74, "damp": 0.22, "spread": 0.70, "strike": 0.64, "jingle": 0.48, "bend": 0.42}}], "amp": "a=2ms d=160ms s=0.76 r=140ms"}},
+                "name": "crate-mpc3000",
+                "gain": "-6.2dB",
+                "pan": -0.14,
+                "patch": {"synth": {"layers": [{"type": "cratekit", "cratekit": {"kind": "mpc3000", "room": 0.54, "sub": 0.72, "spread": 0.52, "grit": 0.56, "tune": 0.50, "snap": 0.72}}], "amp": "a=1ms d=180ms s=0.65 r=120ms"}},
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "frameperc-tombak",
-                "gain": "-5.6dB",
-                "pan": -0.22,
-                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "tombak", "cavity": 0.72, "damp": 0.24, "spread": 0.68, "strike": 0.62, "jingle": 0.36, "bend": 0.48}}], "amp": "a=2ms d=160ms s=0.74 r=140ms"}},
+                "name": "crate-asr10",
+                "gain": "-6.4dB",
+                "pan": 0.16,
+                "patch": {"synth": {"layers": [{"type": "cratekit", "cratekit": {"kind": "asr10", "room": 0.58, "sub": 0.74, "spread": 0.52, "grit": 0.62, "tune": 0.46, "snap": 0.68}}], "amp": "a=1ms d=180ms s=0.65 r=120ms"}},
                 "score": t_tombak.finish(),
             },
             {
-                "name": "frameperc-riq",
-                "gain": "-6.2dB",
-                "pan": 0.24,
-                "auto": {"jng": {"points": pts_list([(0, 0.36), (112, 0.88), (248, 0.48), (355, 0.90)])}},
+                "name": "crate-dustbreak",
+                "gain": "-6.4dB",
+                "pan": -0.22,
+                "auto": {"grt": {"points": pts_list([(0, 0.34), (96, 0.84), (174, 0.44), (282, 0.86)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "frameperc",
-                            "frameperc": {
-                                "kind": "riq", "cavity": 0.68, "damp": 0.26, "spread": 0.76,
-                                "strike": 0.66,
-                                "jingle": {"value": 0.34, "mod": [{"src": "auto.jng", "amount": 0.56}]},
-                                "bend": 0.28,
+                            "type": "cratekit",
+                            "cratekit": {
+                                "kind": "dustbreak", "room": 0.56, "sub": 0.70, "spread": 0.58,
+                                "grit": {"value": 0.34, "mod": [{"src": "auto.grt", "amount": 0.50}]},
+                                "tune": 0.52, "snap": 0.74,
                             },
                         }],
-                        "amp": "a=2ms d=140ms s=0.72 r=120ms",
+                        "amp": "a=1ms d=180ms s=0.65 r=120ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "frameperc-kanjira",
-                "gain": "-5.8dB",
-                "pan": -0.20,
-                "auto": {"bnd": {"points": pts_list([(136, 0.30), (184, 0.88), (288, 0.78)])}},
+                "name": "crate-swampkit",
+                "gain": "-6.4dB",
+                "pan": 0.22,
+                "auto": {"tn": {"points": pts_list([(32, 0.38), (144, 0.76), (240, 0.42), (336, 0.78)])}},
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "frameperc",
-                            "frameperc": {
-                                "kind": "kanjira", "cavity": 0.74, "damp": 0.22, "spread": 0.70,
-                                "strike": 0.60, "jingle": 0.52,
-                                "bend": {"value": 0.30, "mod": [{"src": "auto.bnd", "amount": 0.58}]},
+                            "type": "cratekit",
+                            "cratekit": {
+                                "kind": "swampkit", "room": 0.58, "sub": 0.76, "spread": 0.54,
+                                "grit": 0.60,
+                                "tune": {"value": 0.36, "mod": [{"src": "auto.tn", "amount": 0.40}]},
+                                "snap": 0.70,
                             },
                         }],
-                        "amp": "a=2ms d=160ms s=0.76 r=140ms",
+                        "amp": "a=1ms d=180ms s=0.65 r=120ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "frameperc-pakhawaj",
-                "gain": "-5.2dB",
+                "name": "crate-jazzbrush",
+                "gain": "-6.4dB",
                 "pan": 0.0,
-                "patch": {"synth": {"layers": [{"type": "frameperc", "frameperc": {"kind": "pakhawaj", "cavity": 0.78, "damp": 0.18, "spread": 0.56, "strike": 0.56, "jingle": 0.34, "bend": 0.44}}], "amp": "a=2ms d=200ms s=0.80 r=180ms"}},
+                "patch": {"synth": {"layers": [{"type": "cratekit", "cratekit": {"kind": "jazzbrush", "room": 0.60, "sub": 0.64, "spread": 0.60, "grit": 0.44, "tune": 0.54, "snap": 0.66}}], "amp": "a=1ms d=180ms s=0.65 r=120ms"}},
                 "score": t_pakhawaj.finish(),
             },
 

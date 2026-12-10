@@ -1,0 +1,15 @@
+{
+  "extends": "glassharp-verrophone",
+  "fx": [
+    {
+      "type": "freezebox",
+      "kind": "superego",
+      "sustain": 0.74,
+      "gliss": 0.56,
+      "tone": 0.72,
+      "layer": 0.64,
+      "spread": 0.76,
+      "mix": 0.7
+    }
+  ]
+}

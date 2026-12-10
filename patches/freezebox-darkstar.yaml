@@ -1,0 +1,15 @@
+{
+  "extends": "glassharp-pyrophone",
+  "fx": [
+    {
+      "type": "freezebox",
+      "kind": "darkstar",
+      "sustain": 0.78,
+      "gliss": 0.58,
+      "tone": 0.66,
+      "layer": 0.68,
+      "spread": 0.78,
+      "mix": 0.72
+    }
+  ]
+}

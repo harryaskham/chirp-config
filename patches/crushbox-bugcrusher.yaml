@@ -1,0 +1,15 @@
+{
+  "extends": "bassamp-svt",
+  "fx": [
+    {
+      "type": "crushbox",
+      "kind": "bugcrusher",
+      "bits": 0.44,
+      "downsample": 0.34,
+      "tone": 0.64,
+      "drive": 0.42,
+      "spread": 0.36,
+      "mix": 0.36
+    }
+  ]
+}

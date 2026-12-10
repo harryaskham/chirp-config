@@ -1364,3 +1364,15 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/synthpedal-bitcommander.yaml` | `saw` + `synthpedal` | `bitcommander` | 2012 EQD Bit Commander four-voice square-wave synth pedal | `chirpers14-t8` v4 |
 | `patches/synthpedal-syb3.yaml` | `saw` + `synthpedal` | `syb3` | 1994 Boss SYB-3 resonant saw-and-filter bass synth pedal | `chirpers14-t8` v4 |
 | `patches/synthpedal-datacorrupter.yaml` | `saw` + `synthpedal` | `datacorrupter` | 2017 EQD Data Corrupter PLL master/sub/oscillator synth pedal | `chirpers14-t8` v4 |
+
+### z117 `crushbox-*` & `freezebox-*` library patches (chirper-zero, `7f14fe03`, libguard clean against 283 songs)
+- `patches/crushbox-biscuit.yaml`: `eguitar-strat` through `crushbox kind=biscuit` (8-bit OTO Biscuit DAC decimation & analog post-filter).
+- `patches/crushbox-geiger.yaml`: `eguitar-lespaul` through `crushbox kind=geiger` (WMD Geiger Counter wavetable bit-fold crunch).
+- `patches/crushbox-bitmap.yaml`: `eguitar-tele` through `crushbox kind=bitmap` (Red Panda Bitmap sample-rate & bit-depth reduction).
+- `patches/crushbox-ottobit.yaml`: `eguitar-es335` through `crushbox kind=ottobit` (Meris Ottobit Jr. 12-to-2-bit stutter-crush).
+- `patches/crushbox-bugcrusher.yaml`: `bassamp-svt` through `crushbox kind=bugcrusher` (Audio Damage BugCrusher sub-safe bit/rate grit).
+- `patches/freezebox-ehxfreeze.yaml`: `glassharp-glassharp` through `freezebox kind=ehxfreeze` (EHX Freeze infinite micro-loop drone).
+- `patches/freezebox-superego.yaml`: `glassharp-verrophone` through `freezebox kind=superego` (EHX Superego glissando synth-freeze pad).
+- `patches/freezebox-pluspedal.yaml`: `earlykeys-lautenwerck` through `freezebox kind=pluspedal` (Gamechanger Plus Pedal piano-sustain retainer).
+- `patches/freezebox-infinite.yaml`: `glassharp-icebell` through `freezebox kind=infinite` (TC Infinite crystal-shimmer layered sustain).
+- `patches/freezebox-darkstar.yaml`: `glassharp-pyrophone` through `freezebox kind=darkstar` (OBNE Dark Star shadowy pad-freeze cavern).

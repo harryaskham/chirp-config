@@ -1,0 +1,15 @@
+{
+  "extends": "eguitar-es335",
+  "fx": [
+    {
+      "type": "crushbox",
+      "kind": "ottobit",
+      "bits": 0.54,
+      "downsample": 0.42,
+      "tone": 0.7,
+      "drive": 0.48,
+      "spread": 0.74,
+      "mix": 0.46
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "glassharp-glassharp",
+  "fx": [
+    {
+      "type": "freezebox",
+      "kind": "ehxfreeze",
+      "sustain": 0.72,
+      "gliss": 0.42,
+      "tone": 0.74,
+      "layer": 0.6,
+      "spread": 0.74,
+      "mix": 0.68
+    }
+  ]
+}

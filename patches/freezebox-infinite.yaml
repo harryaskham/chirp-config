@@ -1,0 +1,15 @@
+{
+  "extends": "glassharp-icebell",
+  "fx": [
+    {
+      "type": "freezebox",
+      "kind": "infinite",
+      "sustain": 0.72,
+      "gliss": 0.48,
+      "tone": 0.76,
+      "layer": 0.66,
+      "spread": 0.78,
+      "mix": 0.68
+    }
+  ]
+}

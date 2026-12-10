@@ -1,0 +1,15 @@
+{
+  "extends": "eguitar-tele",
+  "fx": [
+    {
+      "type": "crushbox",
+      "kind": "bitmap",
+      "bits": 0.58,
+      "downsample": 0.46,
+      "tone": 0.74,
+      "drive": 0.46,
+      "spread": 0.72,
+      "mix": 0.46
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "eguitar-lespaul",
+  "fx": [
+    {
+      "type": "crushbox",
+      "kind": "geiger",
+      "bits": 0.54,
+      "downsample": 0.4,
+      "tone": 0.68,
+      "drive": 0.52,
+      "spread": 0.74,
+      "mix": 0.44
+    }
+  ]
+}
