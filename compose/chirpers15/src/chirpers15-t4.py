@@ -259,30 +259,24 @@ tracks = [
         "gain": "-13.5dB",
         "score": rest(24) + DEEP_A_56 + DEEP_B_40 + DEEP_C_35 + DEEP_D_48 + DEEP_B_40 + DEEP_OUT_29,
     },
-    # 2. Tube P-Bass through Dibox REDDI + Limitbox RS124
+    # 2. Tube P-Bass through Dibox REDDI + live z117 Heatbox Analog Heat saturation
     {
-        "name": "reddi_rs124_bass",
+        "name": "reddi_analogheat_bass",
         "patch": {
             "synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "4ms 0 1 190ms"},
             "fx": [
                 {"type": "dibox", "kind": "reddi", "drive": 0.68, "body": 0.72, "air": 0.48, "pad": 0.10, "spread": 0.14, "mix": 0.90},
-                {"type": "limitbox", "kind": "rs124", "drive": 0.62, "release": 0.48, "tone": 0.60, "iron": 0.74, "spread": 0.12, "mix": 0.86},
+                {"type": "heatbox", "kind": "analogheat", "drive": 0.60, "cutoff": 0.62, "env_amt": 0.44, "res": 0.46, "spread": 0.18, "mix": 0.84},
             ],
         },
-        "gain": "-10.5dB",
+        "gain": "-9.5dB",
         "score": rest(24) + BASS_A_56 + BASS_B_40 + rest(35) + BASS_D_48 + BASS_B_40 + rest(29),
     },
-    # 3. Drunk UK Boom-Bap Kick (TR-808 through SP-1200 + Compex)
+    # 3. Drunk UK Boom-Bap Kick: live z117 Cratekit ASR-10 dark cavernous UK basement sub-kick
     {
-        "name": "boombap_kick_sp1200",
-        "patch": {
-            "synth": {"layers": [{"type": "drumbox", "drumbox": {"kind": "tr808"}}], "amp": "1ms 0 1 180ms"},
-            "fx": [
-                {"type": "dac", "kind": "sp1200", "clock": 0.76, "filter": 0.68, "grit": 0.54, "res": 0.28, "stereo": 0.08, "mix": 0.80},
-                {"type": "limitbox", "kind": "compex", "drive": 0.70, "release": 0.34, "tone": 0.62, "iron": 0.70, "spread": 0.08, "mix": 0.80},
-            ],
-        },
-        "gain": "-7.5dB",
+        "name": "boombap_cratekit_asr10",
+        "patch": "cratekit-asr10",
+        "gain": "-5.5dB",
         "score": rest(24) + make_kick_80(14, False) + make_kick_80(10, True) + rest(35) + make_switch_kick_90(12) + make_kick_80(10, True) + rest(29),
     },
     # 4. Dragged (+0.055b) Vinyl Snare (Cajon through SP-1200 + Vinylsim)
@@ -351,6 +345,13 @@ tracks = [
         "patch": "glassharp-glassharp",
         "gain": "-16.5dB",
         "score": CP70_INTRO_24 + rest(56) + CP70_B_40 + rest(83) + CP70_B_40 + CP70_OUT_29,
+    },
+    # 8d. Live z117 Nordicfolk Kokle carved Baltic psaltery raindrops in Hook B & exact Hook B'
+    {
+        "name": "hook_nordicfolk_kokle_z117",
+        "patch": "nordicfolk-kokle",
+        "gain": "-15.0dB",
+        "score": rest(80) + RAIN_B_40 + rest(83) + RAIN_B_40 + rest(29),
     },
     # 9. Library-Record CP-70 Electric Grand Chords (Mirage 8-bit + SDE-3000) — Intro, Hook B/B' & Outro
     {
@@ -442,11 +443,27 @@ tracks = [
         "gain": "-17.5dB",
         "score": rest(120) + SEANCE_GAMBANG_35 + rest(117),
     },
-    # 16b. Live z116 Synthpedal Microsynth sub-octave sweep under Switch-Up D bass
+    # 15d. Live z117 Nordicfolk Seljefloyte through Freezebox Pluspedal sparse held sustain in 5/4 Seance C
     {
-        "name": "switch_synthpedal_microsynth_z116",
-        "patch": "synthpedal-microsynth",
-        "gain": "-15.5dB",
+        "name": "seance_seljefloyte_pluspedal_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "nordicfolk", "nordicfolk": {"kind": "seljefloyte", "wood": 0.68, "sustain": 0.84, "spread": 0.56, "pluck": 0.52, "drone": 0.44, "shimmer": 0.64}}], "amp": "24ms 0 1 420ms"},
+            "fx": [{"type": "freezebox", "kind": "pluspedal", "sustain": 0.74, "gliss": 0.40, "tone": 0.62, "layer": 0.58, "spread": 0.56, "mix": 0.64}],
+        },
+        "gain": "-18.0dB",
+        "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
+    },
+    # 16b. Live z117 Synthpedal Microsynth + Crushbox Ottobit Jr. filtered arcade crunch in Switch-Up D
+    {
+        "name": "switch_microsynth_ottobit_z117",
+        "patch": {
+            "synth": {"layers": [{"type": "epiano", "epiano": {"kind": "pianet"}}], "amp": "4ms 0 1 180ms"},
+            "fx": [
+                {"type": "synthpedal", "kind": "microsynth", "sub": 0.60, "fuzz": 0.52, "filter": 0.60, "res": 0.50, "spread": 0.40, "mix": 0.70},
+                {"type": "crushbox", "kind": "ottobit", "bits": 0.62, "downsample": 0.44, "tone": 0.58, "drive": 0.50, "spread": 0.42, "mix": 0.64},
+            ],
+        },
+        "gain": "-15.0dB",
         "score": rest(155) + BASS_D_48 + rest(69),
     },
     # 16. Switch-Up D (90 bpm, Ab Hungarian Minor): Earlykeys Lautenwerck quoting t5's Bramble Brass Hook!
@@ -505,16 +522,28 @@ song = {
     "master": {
         "fx": [
             {
+                "type": "midsider",
+                "kind": "elliptical",
+                "width": 0.42,
+                "mono_hz": 0.36,
+                "air": 0.24,
+                "mid_focus": 0.54,
+                "mix": 0.86,
+            },
+            {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
-                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-5.0dB"},
-                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-7.2dB"},
-                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+12.0dB"},
-                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+4.0dB"},
+                    {"kind": "highpass", "cutoff": "46Hz", "q": 0.707},
+                    {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-2.6dB"},
+                    {"kind": "peak", "cutoff": "58Hz", "q": 1.0, "gain": "+5.5dB"},
+                    {"kind": "peak", "cutoff": "140Hz", "q": 0.9, "gain": "-2.2dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-5.5dB"},
+                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-6.2dB"},
+                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+6.8dB"},
+                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+2.4dB"},
                 ],
             },
-            {"type": "gain", "gain": "+11.2dB"},
+            {"type": "gain", "gain": "+9.8dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
