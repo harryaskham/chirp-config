@@ -689,7 +689,7 @@
           }
         ]
       },
-      "gain": "-17.0dB",
+      "gain": "-14.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3,B3/12b@0.42 C3,G3/12b@0.40 B2,F#3/12b@0.38 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
@@ -735,6 +735,30 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "hook_splitbox_dubsplit_z120",
+      "patch": "splitbox-dubsplit",
+      "gain": "-11.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_radiolab_tapemelt_z120",
+      "patch": "radiolab-tapemelt",
+      "gain": "-12.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3/12b@0.56 C3/12b@0.54 B2/12b@0.52 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_siam_khlui_z120",
+      "patch": "siam-khlui",
+      "gain": "-12.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b B4/6b@0.52 r/6b C5/6b@0.50 r/6b G4/6b@0.48 E4/6b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_maghreb_guembri_z120",
+      "patch": "maghreb-guembri",
+      "gain": "-9.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
       "name": "hook_caucasus_balaban_z119",
       "patch": "caucasus-balaban",
       "gain": "-10.0dB",
@@ -743,7 +767,7 @@
     {
       "name": "swamp_chordorgan_magnus_z119",
       "patch": "chordorgan-magnus",
-      "gain": "-11.0dB",
+      "gain": "-13.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3,G3,B3/12b@0.52 C3,E3,G3/12b@0.50 B2,D#3,F#3/12b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {

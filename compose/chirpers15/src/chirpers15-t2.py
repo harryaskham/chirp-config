@@ -469,7 +469,7 @@ tracks = [
             "synth": {"layers": [{"type": "pioneer", "pioneer": {"kind": "novachord", "age": 0.38, "spread": 0.56, "resonator": 0.58, "vibrato": 0.36, "tube": 0.54}}], "amp": "120ms 0 1 500ms"},
             "fx": [{"type": "shimmerbox", "kind": "slo", "shimmer": 0.56, "decay": 0.74, "tone": 0.52, "mod_rate": 0.36, "spread": 0.58, "mix": 0.78}],
         },
-        "gain": "-17.0dB",
+        "gain": "-14.5dB",
         "score": rest(120) + "E3,B3/12b@0.42 C3,G3/12b@0.40 B2,F#3/12b@0.38 " + rest(120),
     },
     # 15b. Live z116 Glassharp Pyrophone singing-flame glass pipes in Swamp C
@@ -489,6 +489,31 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
+    # 15f. Live z120 Radiolab Tapemelt, Maghreb Guembri, Siam Khlui & Splitbox Cellar/Dubsplit (strictly zero vocals)
+    {
+        "name": "hook_splitbox_dubsplit_z120",
+        "patch": "splitbox-dubsplit",
+        "gain": "-11.0dB",
+        "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
+    },
+    {
+        "name": "swamp_radiolab_tapemelt_z120",
+        "patch": "radiolab-tapemelt",
+        "gain": "-12.5dB",
+        "score": rest(120) + "E3/12b@0.56 C3/12b@0.54 B2/12b@0.52 " + rest(120),
+    },
+    {
+        "name": "swamp_siam_khlui_z120",
+        "patch": "siam-khlui",
+        "gain": "-12.0dB",
+        "score": rest(120) + "B4/6b@0.52 r/6b C5/6b@0.50 r/6b G4/6b@0.48 E4/6b@0.48 " + rest(120),
+    },
+    {
+        "name": "switch_maghreb_guembri_z120",
+        "patch": "maghreb-guembri",
+        "gain": "-9.5dB",
+        "score": rest(156) + ("F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.74 r/2b " * 6) + rest(72),
+    },
     # 15e. Live z119 Caucasus Balaban, Chordorgan Magnus & Gugak Geomungo (strictly zero vocals)
     {
         "name": "hook_caucasus_balaban_z119",
@@ -499,7 +524,7 @@ tracks = [
     {
         "name": "swamp_chordorgan_magnus_z119",
         "patch": "chordorgan-magnus",
-        "gain": "-11.0dB",
+        "gain": "-13.5dB",
         "score": rest(120) + "E3,G3,B3/12b@0.52 C3,E3,G3/12b@0.50 B2,D#3,F#3/12b@0.48 " + rest(120),
     },
     {
