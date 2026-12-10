@@ -1,0 +1,666 @@
+#!/usr/bin/env python3
+"""Generator for chirpers15-t1 v1 (live z115 pin efd14ad5):
+"Cobweb Vinyl" — Instrumental Wonky UK Hip-Hop (High Focus / GhostTown style, NO VOCALS).
+
+6-movement 284-beat (~204 s) drunk-pocket Brighton boom-bap mixtape opener:
+  S1 (0..32,   84 bpm 4/4, F Minor):  Dusty Crate Intro — warped lautenwerck, lavta & bowedlyre
+  S2 (32..96,  84 bpm 4/4, F Minor):  Wonky Boom-Bap Head-Nod (A) — earth-shaking sub + off-grid
+                                      drunk TR-808/909 + Compex/SP-303 drums + haunted virginal/
+                                      muselar chops + muted jazz brass
+  S3 (96..136, 84 bpm 4/4, D Minor):  Creepy Cellar Breakdown — 3-against-4 diminished carnival
+                                      feel with kamancheh, clavicytherium, ghatam & DM-2 dub echoes
+  S4 (136..196,88 bpm 4/4, C Minor):  High Focus Beat-Switch (B) — rolling Neapolitan sub + RS124
+                                      chopped tangentpiano, tzouras & Mercury7 saung harp
+  S5 (196..252,84 bpm 4/4, F Minor):  Full Haunted Reprise (A') — original hook stacked with
+                                      medstring laud & muted jazz brass over drunk pocket
+  S6 (252..284,78 bpm 4/4, F Minor):  Tape-Wobble Outro — drums evaporate, clean silent fade
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers15-t1.yaml"
+
+S1, S2, S3, S4, S5, S6, END = 0, 32, 96, 136, 196, 252, 284
+
+
+def fmt(x: float) -> str:
+    if abs(x - round(x)) < 1e-6:
+        return str(int(round(x)))
+    return f"{x:.4f}".rstrip("0").rstrip(".")
+
+
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
+    return [[f"{fmt(b)}b", round(v, 3)] for b, v in pairs]
+
+
+class Lane:
+    def __init__(self) -> None:
+        self.toks: list[str] = []
+        self.beat: float = 0.0
+
+    def seek(self, target: float) -> None:
+        d = round(target - self.beat, 6)
+        if d < -1e-6:
+            raise ValueError(f"backward seek {self.beat} -> {target}")
+        if d > 1e-6:
+            self.toks.append(f"R/{fmt(d)}b")
+            self.beat = round(self.beat + d, 6)
+
+    def add(self, pitch: str, dur: float, vel: float) -> None:
+        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
+        self.beat = round(self.beat + dur, 6)
+
+    def finish(self, end: float = END) -> str:
+        self.seek(end)
+        return " ".join(self.toks)
+
+
+def build_song() -> dict:
+    # ------------------------------------------------------------------
+    # 1. MONSTER GHOSTTOWN SUB-BASS (pure deep sub + REDDI/Noble tube bass)
+    # ------------------------------------------------------------------
+    t_sub = Lane()      # Heavy pure sub-sine foundation (35-75 Hz)
+    t_bass = Lane()     # Warm saturated SVT + REDDI tube bassline
+
+    # S1: sparse deep sub swells entering on bar 5 (beat 16)
+    for bar in range(4, 8):
+        b0 = S1 + bar * 4
+        r = ["F1", "Db1", "Eb1", "C1"][bar - 4]
+        t_sub.seek(b0)
+        t_sub.add(r, 3.4, 0.72)
+
+    # S2 (A): heavy wonky F-minor / Phrygian boom-bap bass pocket (16 bars)
+    fm_roots = ["F1", "F1", "Db1", "C1", "F1", "Gb1", "Eb1", "C1"]
+    fm_bass = ["F2", "F2", "Db2", "C2", "F2", "Gb2", "Eb2", "C2"]
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        r = fm_roots[bar % 8]
+        rb = fm_bass[bar % 8]
+        if bar % 8 == 7:
+            # Classic GhostTown tape-drop pause on bar 8 beat 3..4!
+            for off, d, v in [(0.0, 1.3, 0.94), (1.56, 0.9, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.85, v * 0.88)
+        else:
+            # Wonky off-grid boom-bap bass notes with late push before beat 3!
+            for off, d, v in [(0.0, 1.15, 0.96), (1.42, 0.42, 0.78), (2.28, 0.56, 0.88), (3.04, 0.72, 0.84)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.82, v * 0.86)
+
+    # S3: sparse ominous D-minor / F#-dim cellar sub pulses (10 bars)
+    for bar in range(10):
+        b0 = S3 + bar * 4
+        r = ["D1", "F1", "Ab1", "G1", "D1"][bar % 5]
+        rb = ["D2", "F2", "Ab2", "G2", "D2"][bar % 5]
+        t_sub.seek(b0)
+        t_sub.add(r, 2.6, 0.74)
+        t_bass.seek(b0 + 0.05)
+        t_bass.add(rb, 1.6, 0.58)
+        if bar % 2 == 1:
+            t_sub.seek(b0 + 2.82)
+            t_sub.add(r, 0.9, 0.68)
+
+    # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
+    cm_roots = ["C1", "C1", "Db1", "G1", "Ab1", "F1", "Db1", "G1"]
+    cm_bass = ["C2", "C2", "Db2", "G2", "Ab2", "F2", "Db2", "G2"]
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        r = cm_roots[bar % 8]
+        rb = cm_bass[bar % 8]
+        if bar == 14:
+            t_sub.seek(b0)
+            t_sub.add("G1", 2.8, 0.88)
+            t_bass.seek(b0)
+            t_bass.add("G2", 2.4, 0.82)
+        else:
+            for off, d, v in [(0.0, 0.88, 0.96), (1.06, 0.45, 0.82), (1.78, 0.68, 0.90), (2.72, 0.48, 0.84), (3.34, 0.52, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.80, v * 0.86)
+
+    # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
+    for bar in range(14):
+        b0 = S5 + bar * 4
+        r = fm_roots[bar % 8]
+        rb = fm_bass[bar % 8]
+        if bar == 13:
+            for off, d, v in [(0.0, 1.4, 0.94), (1.6, 1.2, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.85, v * 0.88)
+        else:
+            for off, d, v in [(0.0, 1.15, 0.96), (1.42, 0.42, 0.78), (2.28, 0.56, 0.90), (3.04, 0.72, 0.84)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.82, v * 0.88)
+
+    # S6 (78 bpm tape-wobble outro, 8 bars — fading out by beat 274 so last ~7 s decay to silence!)
+    for bar in range(5):
+        b0 = S6 + bar * 4
+        t_sub.seek(b0)
+        t_sub.add(["F1", "Db1", "Eb1", "C1", "F1"][bar], 3.2, 0.72 - bar * 0.10)
+
+    # ------------------------------------------------------------------
+    # 2. DRUNK BRIGHTON BOOM-BAP DRUMS (TR-808 sub-kick + TR-909 dusty snare/hat + frameperc ticks)
+    # ------------------------------------------------------------------
+    t_808 = Lane()    # Heavy sub-booming TR-808 kick + lazy rim/clap
+    t_909 = Lane()    # Dusty SP-303/Compex crisp snare + wonky swung hats
+    t_fperc = Lane()  # Wonky hand-percussion micro-ghosts (tombak/riq/ghatam)
+
+    # S1: filtered rim/hat countdown on bars 6-7
+    for bar in range(6, 8):
+        b0 = S1 + bar * 4
+        for off, note, v in [(0.0, "C2", 0.62), (1.04, "D3", 0.54), (2.56, "C2", 0.56), (3.04, "D3", 0.64)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.25, v)
+
+    # S2 (A): 16 bars of signature wonky GhostTown head-nod (dragged +0.035b snares, stumbling kicks!)
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        if bar % 8 == 7:
+            # Bar 8 turnaround: kick-snare drop + crooked stutter fill!
+            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.34, "C2", 0.78), (3.42, "D3", 0.82), (3.72, "D3", 0.68)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.25, v)
+            for off, note, v in [(0.0, "F#4", 0.62), (1.04, "D3,F#4", 0.88), (3.42, "D3", 0.80)]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.22, v)
+        else:
+            # Drunk kick pattern: 0.0, 1.42 (ghost), 2.28 (late!), 2.74 (stumble double on odd bars!)
+            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.76), (1.44, "C2", 0.74), (2.28, "C2", 0.92), (3.04, "D3", 0.80)]
+            if bar % 2 == 1:
+                k_hits.append((2.76, "C2", 0.68))
+                k_hits.sort(key=lambda z: z[0])
+            for off, note, v in k_hits:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.24, v)
+            # Dusty snare dragged +0.04b on 2 & 4 + wonky swung off-grid 16th hats
+            h_hits = [
+                (0.0, "F#4", 0.68), (0.56, "F#4", 0.44), (1.04, "D3,F#4", 0.92), (1.58, "F#4", 0.48),
+                (2.02, "F#4", 0.66), (2.54, "F#4", 0.42), (3.04, "D3,F#4", 0.94), (3.60, "A4", 0.56 if bar % 2 == 0 else 0.44),
+            ]
+            if bar % 4 == 3:
+                h_hits.insert(6, (2.82, "F#4", 0.50))
+            for off, note, v in h_hits:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.20, v)
+            for off, p, v in [(0.34, "D4", 0.56), (0.78, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.56), (3.36, "G3", 0.60), (3.71, "D4", 0.54)]:
+                t_fperc.seek(b0 + off)
+                t_fperc.add(p, 0.20, v)
+
+    # S3: creepy sparse 3-against-4 cellar percussion (10 bars)
+    for bar in range(10):
+        b0 = S3 + bar * 4
+        t_808.seek(b0)
+        t_808.add("C2", 0.30, 0.78)
+        if bar >= 2:
+            for off, p, v in [(0.0, "G2", 0.64), (1.333, "D3", 0.58), (2.667, "A3", 0.62)]:
+                t_fperc.seek(b0 + off)
+                t_fperc.add(p, 0.30, v)
+            t_909.seek(b0 + 2.06)
+            t_909.add("D3", 0.22, 0.62)
+
+    # S4 (B beat-switch, 88 bpm, 15 bars): punchier halftime-swung UK hip-hop break!
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        if bar == 14:
+            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.0, "C2", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.24, v)
+        else:
+            k_hits = [(0.0, "C2", 0.96), (0.78, "C2", 0.70), (1.04, "D3", 0.80), (1.78, "C2", 0.92), (2.74, "C2", 0.82), (3.04, "D3", 0.84)]
+            for off, note, v in k_hits:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.22, v)
+            h_hits = [
+                (0.0, "F#4", 0.72), (0.36, "F#4", 0.44), (0.78, "F#4", 0.52), (1.04, "D3,F#4", 0.94),
+                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.56, "F#4", 0.46), (3.04, "D3,F#4", 0.96), (3.58, "A4", 0.56),
+            ]
+            for off, note, v in h_hits:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.18, v)
+            for off, p, v in [(0.33, "G3", 0.56), (0.64, "D4", 0.60), (1.68, "D4", 0.58), (2.34, "G3", 0.62), (3.38, "G3", 0.58), (3.74, "D4", 0.56)]:
+                t_fperc.seek(b0 + off)
+                t_fperc.add(p, 0.18, v)
+
+    # S5 (A' full reprise, 84 bpm, 14 bars)
+    for bar in range(14):
+        b0 = S5 + bar * 4
+        if bar == 13:
+            for off, note, v in [(0.0, "C2", 0.96), (1.04, "D3", 0.92), (2.32, "C2", 0.82), (3.06, "D3", 0.86)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.24, v)
+            for off, note, v in [(0.0, "F#4", 0.68), (1.04, "D3,F#4", 0.92), (3.06, "D3,A4", 0.88)]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.22, v)
+        else:
+            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.78), (1.44, "C2", 0.76), (2.28, "C2", 0.94), (2.76, "C2", 0.70), (3.04, "D3", 0.82)]
+            for off, note, v in k_hits:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.24, v)
+            h_hits = [
+                (0.0, "F#4", 0.70), (0.56, "F#4", 0.46), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.50),
+                (2.02, "F#4", 0.68), (2.54, "F#4", 0.44), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.58),
+            ]
+            for off, note, v in h_hits:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.20, v)
+            for off, p, v in [(0.34, "D4", 0.58), (0.78, "G3", 0.60), (1.72, "D4", 0.62), (2.37, "G3", 0.58), (3.36, "G3", 0.62), (3.71, "D4", 0.56)]:
+                t_fperc.seek(b0 + off)
+                t_fperc.add(p, 0.20, v)
+
+    # S6: sparse dying heartbeat drums for bars 0..3 only
+    for bar in range(4):
+        b0 = S6 + bar * 4
+        t_808.seek(b0)
+        t_808.add("C2", 0.26, 0.72 - bar * 0.14)
+        if bar < 3:
+            t_909.seek(b0 + 1.05)
+            t_909.add("D3", 0.20, 0.56 - bar * 0.14)
+
+    # ------------------------------------------------------------------
+    # 3. HAUNTED BAROQUE-WONKY SAMPLE-FLIP CHOPS (earlykeys + medstring + silkroad + folkharp + worldbrass)
+    # ------------------------------------------------------------------
+    t_virg = Lane()     # Main creepy-catchy F-minor/b2 harpsichord hook (earlykeys virginal + cassette)
+    t_lauten = Lane()   # Dusty vinyl moody dark chords (earlykeys lautenwerck + sp303)
+    t_tangent = Lane()  # Beat-switch B chopped tangentpiano stabs (S4)
+    t_lavta = Lane()    # Crooked noir alley lute (medstring lavta + memoryman)
+    t_tzouras = Lane()  # Beat-switch B razor plectrum chops (medstring tzouras)
+    t_kaman = Lane()    # Creepy bowed spike-fiddle horror sighs (silkroad kamancheh + slo shimmer)
+    t_brass = Lane()    # Muted dark jazz-alley horn stabs (worldbrass basshorn/cornetto)
+    t_saung = Lane()    # Twilight arched-harp ambient shimmer (folkharp saung + mercury7)
+
+    # S1: Dusty Crate Intro (warped lautenwerck chords + eerie lavta & kamancheh)
+    intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
+    for bar in range(8):
+        t_lauten.seek(S1 + bar * 4)
+        t_lauten.add(intro_ch[bar % 4], 3.5, 0.62)
+    for bar in range(0, 8, 2):
+        b0 = S1 + bar * 4
+        for off, p, d in [(0.5, "C5", 0.9), (1.75, "Gb4", 0.8), (3.0, "F4", 1.2), (5.25, "Eb4", 1.1)]:
+            t_lavta.seek(b0 + off)
+            t_lavta.add(p, d, 0.58)
+    for bar in (0, 4):
+        t_kaman.seek(S1 + bar * 4 + 1.0)
+        t_kaman.add("Ab4" if bar == 0 else "G4", 6.2, 0.44)
+
+    # S2 (A): Haunted crooked harpsichord hook (2-bar signature cell!) + moody chords + jazz brass stabs
+    hook_a = [
+        (0.0, "F4", 0.48, 0.82), (0.56, "Ab4", 0.42, 0.74), (1.06, "C5", 0.64, 0.84),
+        (1.82, "Gb4", 0.56, 0.78), (2.56, "E4", 0.44, 0.74), (3.12, "F4", 0.72, 0.80),
+        (4.0, "F4", 0.44, 0.78), (4.54, "Db5", 0.62, 0.86), (5.34, "C5", 0.52, 0.80),
+        (6.08, "Ab4", 0.48, 0.74), (6.72, "G4", 0.42, 0.72), (7.28, "E4", 0.52, 0.76),
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        for off, p, d, v in hook_a:
+            if rep == 7 and off >= 6.0:
+                continue
+            t_virg.seek(b0 + off)
+            t_virg.add(p, d, v)
+    for bar in range(0, 16, 2):
+        t_lauten.seek(S2 + bar * 4)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 6.4, 0.56)
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4
+        t_brass.seek(b0 + 1.54)
+        t_brass.add(["F3,Ab3", "Db3,F3", "Gb3,Bb3", "E3,G3"][(bar // 2) % 4], 1.15, 0.62)
+    for bar in range(0, 16, 4):
+        b0 = S2 + bar * 4
+        t_lavta.seek(b0 + 2.5)
+        t_lavta.add("C5" if (bar // 4) % 2 == 0 else "Bb4", 1.2, 0.60)
+        t_lavta.seek(b0 + 6.5)
+        t_lavta.add("Gb4" if (bar // 4) % 2 == 0 else "E4", 1.1, 0.56)
+
+    # S3: Creepy Cellar Breakdown (D minor / F# diminished 3-against-4 spooky carnival!)
+    dim_seq = [("D5", 1.1), ("F5", 1.1), ("Ab5", 1.1), ("B4", 1.1), ("G5", 1.1), ("E5", 1.1)]
+    for rep in range(5):
+        b0 = S3 + rep * 8
+        for k, (p, d) in enumerate(dim_seq):
+            t_virg.seek(b0 + k * 1.333)
+            t_virg.add(p, d * 0.82, 0.66)
+    for bar in range(0, 10, 2):
+        t_kaman.seek(S3 + bar * 4 + 0.5)
+        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.58)
+        t_saung.seek(S3 + bar * 4)
+        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 6.8, 0.44)
+
+    # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
+    b_ch = ["C3,Eb3,G3,Bb3", "Db3,F3,Ab3,C4", "Ab2,C3,Eb3,G3", "G2,B2,D3,F3"]
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        if bar < 14:
+            for off, d, v in [(0.0, 0.56, 0.78), (1.32, 0.44, 0.70), (2.56, 0.58, 0.76)]:
+                t_tangent.seek(b0 + off)
+                t_tangent.add(b_ch[bar % 4], d, v)
+            notes = ["C5", "Eb5", "Db5", "G4", "Ab4"] if bar % 2 == 0 else ["G5", "F5", "Eb5", "Db5", "C5"]
+            for k, off in enumerate([0.28, 1.06, 1.82, 2.76, 3.36]):
+                t_tzouras.seek(b0 + off)
+                t_tzouras.add(notes[k], 0.36, 0.68)
+        if bar % 2 == 0:
+            t_saung.seek(b0 + 0.5)
+            t_saung.add(["G4", "Ab4", "Eb4", "F4"][(bar // 2) % 4], 5.6, 0.46)
+        if bar % 4 == 2:
+            t_brass.seek(b0 + 2.0)
+            t_brass.add("C3,Eb3,G3", 1.4, 0.64)
+
+    # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
+    for rep in range(7):
+        b0 = S5 + rep * 8
+        for off, p, d, v in hook_a:
+            if rep == 6 and off >= 6.0:
+                continue
+            t_virg.seek(b0 + off)
+            t_virg.add(p, d, v)
+    for bar in range(0, 14, 2):
+        t_lauten.seek(S5 + bar * 4)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 6.4, 0.58)
+    for bar in range(1, 14, 2):
+        b0 = S5 + bar * 4
+        t_brass.seek(b0 + 1.54)
+        t_brass.add(["F3,Ab3,C4", "Db3,F3,Ab3", "Gb3,Bb3,Db4", "C3,E3,G3"][(bar // 2) % 4], 1.25, 0.66)
+        t_lavta.seek(b0 + 0.5)
+        t_lavta.add(["C5", "Db5", "Bb4", "G4"][(bar // 2) % 4], 1.3, 0.62)
+    for bar in (0, 6):
+        t_kaman.seek(S5 + bar * 4 + 2.0)
+        t_kaman.add("Ab4" if bar == 0 else "C5", 5.8, 0.46)
+
+    # S6 (78 bpm tape-wobble outro, 8 bars — fading cleanly by beat 274!)
+    for bar in range(5):
+        b0 = S6 + bar * 4
+        t_lauten.seek(b0)
+        t_lauten.add(intro_ch[bar % 4], 3.4, 0.56 - bar * 0.09)
+    for bar in range(4):
+        b0 = S6 + bar * 4
+        t_lavta.seek(b0 + 0.75)
+        t_lavta.add(["C5", "Gb4", "F4", "Eb4"][bar], 2.2, 0.54 - bar * 0.10)
+    t_saung.seek(S6 + 12)
+    t_saung.add("F3,C4", 5.0, 0.34)
+
+    return {
+        "meta": {
+            "artist": "The Chirpers",
+            "album": "Mixtape (working title)",
+            "title": "Cobweb Vinyl",
+            "track": 1,
+            "year": 2026,
+            "genre": "Instrumental Wonky UK Hip-Hop",
+        },
+        "about": (
+            "chirpers15-t1 v1 on live z115 pin efd14ad5: instrumental wonky UK hip-hop in the "
+            "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
+            "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
+            "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
+            "and muted dark jazz brass."
+        ),
+        "event_stable": True,
+        "tempo": [
+            {"at": f"{S1}b", "bpm": 84, "meter": "4/4"},
+            {"at": f"{S2}b", "bpm": 84, "meter": "4/4"},
+            {"at": f"{S3}b", "bpm": 84, "meter": "4/4"},
+            {"at": f"{S4}b", "bpm": 88, "meter": "4/4"},
+            {"at": f"{S5}b", "bpm": 84, "meter": "4/4"},
+            {"at": f"{S6}b", "bpm": 78, "meter": "4/4"},
+        ],
+        "tracks": [
+            # --- 1. MONSTER GHOSTTOWN SUB & TUBE BASS ---
+            {
+                "name": "sub-weight-808",
+                "gain": "-11.0dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "sine", "level": 0.90},
+                            {"type": "osc", "wave": "triangle", "level": 0.28},
+                        ],
+                        "amp": "a=8ms d=180ms s=0.90 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=36Hz",
+                        "filter kind=lp cutoff=130Hz",
+                        "dibox kind=reddi drive=0.58 body=0.72 air=0.18 pad=0.08 spread=0.0 mix=0.86",
+                    ],
+                },
+                "score": t_sub.finish(),
+            },
+            {
+                "name": "alley-bass-noble",
+                "gain": "-6.8dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "bassamp-svt",
+                    "fx": [
+                        "filter kind=lp cutoff=680Hz",
+                        "dibox kind=noble drive=0.64 body=0.72 air=0.42 pad=0.08 spread=0.14 mix=0.90",
+                        "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.54 iron=0.78 spread=0.12 mix=0.84",
+                    ],
+                },
+                "score": t_bass.finish(),
+            },
+
+            # --- 2. DRUNK BRIGHTON BOOM-BAP DRUMS ---
+            {
+                "name": "boom-kit-808-compex",
+                "gain": "-2.8dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "drumbox-tr808",
+                    "fx": [
+                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.66 iron=0.72 spread=0.18 mix=0.80",
+                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.72 noise=0.0 spread=0.14 mix=0.42",
+                    ],
+                },
+                "score": t_808.finish(),
+            },
+            {
+                "name": "dusty-kit-909-sp303",
+                "gain": "+0.6dB",
+                "pan": 0.04,
+                "patch": {
+                    "extends": "drumbox-tr909",
+                    "fx": [
+                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
+                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                    ],
+                },
+                "score": t_909.finish(),
+            },
+            {
+                "name": "cellar-frameperc",
+                "gain": "-4.6dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "frameperc",
+                            "frameperc": {"kind": "riq", "cavity": 0.72, "damp": 0.28, "spread": 0.62, "strike": 0.72, "jingle": 0.82, "bend": 0.36},
+                        }],
+                        "amp": "a=2ms d=140ms s=0.72 r=110ms",
+                    },
+                    "fx": ["echobox kind=dm2 time=0.38 feedback=0.34 mod_depth=0.28 tone=0.64 spread=0.64 mix=0.36"],
+                },
+                "score": t_fperc.finish(),
+            },
+
+            # --- 3. HAUNTED BAROQUE-WONKY SAMPLE-FLIP CHOPS ---
+            {
+                "name": "haunted-virginal-chop",
+                "gain": "-4.8dB",
+                "pan": -0.20,
+                "auto": {"ql": {"points": pts_list([(32, 0.48), (96, 0.90), (196, 0.60), (244, 0.92)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "earlykeys",
+                            "earlykeys": {
+                                "kind": "virginal", "case_wood": 0.72, "room": 0.44, "spread": 0.62,
+                                "quill": {"value": 0.46, "mod": [{"src": "auto.ql", "amount": 0.46}]},
+                                "choir": 0.62, "damp": 0.20,
+                            },
+                        }],
+                        "amp": "a=2ms d=170ms s=0.80 r=140ms",
+                    },
+                    "fx": [
+                        "lofibox kind=genloss wobble=0.48 age=0.44 tone=0.76 noise=0.0 spread=0.58 mix=0.60",
+                        "echobox kind=memoryman time=0.42 feedback=0.32 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.30",
+                    ],
+                },
+                "score": t_virg.finish(),
+            },
+            {
+                "name": "dusty-lautenwerck-pad",
+                "gain": "-5.4dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "earlykeys",
+                            "earlykeys": {"kind": "lautenwerck", "case_wood": 0.78, "room": 0.48, "spread": 0.66, "quill": 0.56, "choir": 0.52, "damp": 0.26},
+                        }],
+                        "amp": "a=12ms d=220ms s=0.84 r=200ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.70 noise=0.0 spread=0.54 mix=0.56",
+                        "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.64 iron=0.74 spread=0.50 mix=0.70",
+                    ],
+                },
+                "score": t_lauten.finish(),
+            },
+            {
+                "name": "beatswitch-tangentpiano",
+                "gain": "-4.8dB",
+                "pan": 0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "earlykeys",
+                            "earlykeys": {"kind": "tangentpiano", "case_wood": 0.72, "room": 0.44, "spread": 0.64, "quill": 0.76, "choir": 0.64, "damp": 0.18},
+                        }],
+                        "amp": "a=2ms d=160ms s=0.80 r=140ms",
+                    },
+                    "fx": [
+                        "lofibox kind=shallowwater wobble=0.32 age=0.44 tone=0.76 noise=0.0 spread=0.52 mix=0.54",
+                    ],
+                },
+                "score": t_tangent.finish(),
+            },
+            {
+                "name": "noir-lavta-echo",
+                "gain": "-5.2dB",
+                "pan": 0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {"kind": "lavta", "wood": 0.76, "sustain": 0.84, "spread": 0.64, "pick": 0.68, "course": 0.76, "tremolo": 0.48},
+                        }],
+                        "amp": "a=6ms d=200ms s=0.82 r=180ms",
+                    },
+                    "fx": [
+                        "echobox kind=dm2 time=0.46 feedback=0.40 mod_depth=0.36 tone=0.66 spread=0.70 mix=0.42",
+                    ],
+                },
+                "score": t_lavta.finish(),
+            },
+            {
+                "name": "beatswitch-tzouras",
+                "gain": "-5.2dB",
+                "pan": -0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {"kind": "tzouras", "wood": 0.72, "sustain": 0.72, "spread": 0.60, "pick": 0.82, "course": 0.74, "tremolo": 0.36},
+                        }],
+                        "amp": "a=2ms d=140ms s=0.78 r=120ms",
+                    },
+                    "fx": ["dibox kind=countryman drive=0.56 body=0.62 air=0.76 pad=0.10 spread=0.48 mix=0.86"],
+                },
+                "score": t_tzouras.finish(),
+            },
+            {
+                "name": "ghost-kamancheh-slo",
+                "gain": "-6.2dB",
+                "pan": -0.28,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "silkroad",
+                            "silkroad": {"kind": "kamancheh", "body": 0.76, "sustain": 0.86, "spread": 0.68, "attack": 0.54, "ornament": 0.74, "drone": 0.40},
+                        }],
+                        "amp": "a=40ms d=240ms s=0.88 r=260ms",
+                    },
+                    "fx": [
+                        "shimmerbox kind=slo shimmer=0.52 decay=0.68 tone=0.68 mod_rate=0.56 spread=0.72 mix=0.52",
+                    ],
+                },
+                "score": t_kaman.finish(),
+            },
+            {
+                "name": "alley-jazz-brass",
+                "gain": "-5.6dB",
+                "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "worldbrass",
+                            "worldbrass": {"kind": "ophicleide", "overblow": 0.56, "breath": 0.44, "buzz": 0.40, "bell": 0.62, "hall": 0.46, "spread": 0.56},
+                        }],
+                        "amp": "a=18ms d=180ms s=0.84 r=160ms",
+                    },
+                    "fx": [
+                        "limitbox kind=altec436 drive=0.64 release=0.54 tone=0.62 iron=0.72 spread=0.44 mix=0.78",
+                    ],
+                },
+                "score": t_brass.finish(),
+            },
+            {
+                "name": "twilight-saung-mercury7",
+                "gain": "-6.4dB",
+                "pan": -0.16,
+                "patch": {
+                    "extends": "folkharp-saung",
+                    "fx": [
+                        "shimmerbox kind=mercury7 shimmer=0.58 decay=0.70 tone=0.72 mod_rate=0.50 spread=0.74 mix=0.52",
+                    ],
+                },
+                "score": t_saung.finish(),
+            },
+        ],
+        "master": {
+            "gain": "0.0dB",
+            "fx": [
+                "gain gain=+6.2dB",
+                "filter kind=hp cutoff=46Hz",
+                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
+                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
+                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
+                "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+                "limiter ceiling=-1.0dB",
+            ],
+        },
+    }
+
+
+def main() -> None:
+    song = build_song()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(song, indent=2) + "\n")
+    print(f"Wrote {OUT} ({len(song['tracks'])} tracks)")
+
+
+if __name__ == "__main__":
+    main()
