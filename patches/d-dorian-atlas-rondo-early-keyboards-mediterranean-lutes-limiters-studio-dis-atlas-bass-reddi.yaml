@@ -1,0 +1,39 @@
+{
+ "about": "1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). BANKED by tools/patchbank.py (10 Dec 2026) from D-Dorian Atlas Rondo \u2014 Early Keyboards, Mediterranean Lutes, Limiters & Studio DIs v26 (track atlas-bass-reddi): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "air": 0.52,
+   "body": 0.74,
+   "drive": 0.64,
+   "kind": "reddi",
+   "mix": 0.92,
+   "pad": 0.08,
+   "spread": 0.4,
+   "type": "dibox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "220ms",
+   "r": "140ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "ebass": {
+     "attack": 0.56,
+     "body": 0.72,
+     "growl": 0.42,
+     "mute": 0.05,
+     "spread": 0.28,
+     "tone": 0.68
+    },
+    "type": "ebass"
+   }
+  ]
+ }
+}
