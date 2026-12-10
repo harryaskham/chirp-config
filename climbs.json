@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — D-Minor Sound-System, British Folk & Library-Cut Odyssey — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
+      "reference": "chirpers — D-Dorian Gugak, Caucasus & Chord-Organ Suite — Gugak, Caucasus & Chord Organs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Minor Sound-System, British Folk & Library-Cut Odyssey — Sound Systems, British Folk, Library Cuts, Dub Preamps & Talking Drums",
+        "title": "D-Dorian Gugak, Caucasus & Chord-Organ Suite — Gugak, Caucasus & Chord Organs",
         "track": 2,
         "year": 2026
       },
