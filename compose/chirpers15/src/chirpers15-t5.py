@@ -101,7 +101,7 @@ def build_song() -> dict:
         r = ["Bb1", "C1", "E1", "F#1", "Bb1", "A1"][bar]
         rb = ["Bb2", "C2", "E2", "F#2", "Bb2", "A2"][bar]
         t_sub.seek(b0)
-        t_sub.add(r, 3.2, 0.34)
+        t_sub.add(r, 3.2, 0.20)
         t_bass.seek(b0 + 0.05)
         t_bass.add(rb, 2.0, 0.28)
 
@@ -185,9 +185,9 @@ def build_song() -> dict:
     for bar in range(6):
         b0 = S3 + bar * 7
         t_808.seek(b0)
-        t_808.add("C2", 0.22, 0.36)
+        t_808.add("C2", 0.22, 0.24)
         t_909.seek(b0 + 2.06)
-        t_909.add("D3", 0.18, 0.32)
+        t_909.add("D3", 0.18, 0.22)
         for off, p, v in [(0.68, "G3", 0.34), (3.44, "D4", 0.38), (5.42, "G3", 0.34)]:
             t_perc.seek(b0 + off)
             t_perc.add(p, 0.20, v)
@@ -259,10 +259,10 @@ def build_song() -> dict:
     s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
     for bar in range(8):
         t_yunost.seek(S1 + bar * 4)
-        t_yunost.add(s1_ch[bar % 4], 3.4, 0.60)
+        t_yunost.add(s1_ch[bar % 4], 3.4, 0.36)
     for bar in (0, 2, 4, 6):
         t_brass.seek(S1 + bar * 4 + 0.5)
-        t_brass.add(["D2,D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.64)
+        t_brass.add(["D2,D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.42)
 
     # S2 (A, 92 bpm 4/4, 16 bars): crooked Hungarian-minor brass hook + Yunost chords + kulintang chops!
     brass_hook = [
@@ -299,7 +299,7 @@ def build_song() -> dict:
     for bar in range(6):
         b0 = S3 + bar * 7
         t_lur.seek(b0)
-        t_lur.add(["Bb2,F3", "C3,G3", "E2,B2", "F#2,C#3", "Bb2,F3", "A2,E3"][bar], 5.6, 0.36)
+        t_lur.add(["Bb2,F3", "C3,G3", "E2,B2", "F#2,C#3", "Bb2,F3", "A2,E3"][bar], 5.4, 0.20)
         seq = [("Bb4", 0.9), ("D5", 0.9), ("F#5", 0.9), ("E5", 0.9), ("C5", 0.9), ("A4", 0.9), ("F#4", 0.9)]
         for k, (p, d) in enumerate(seq):
             t_ranat.seek(b0 + k * 0.96)
@@ -375,7 +375,7 @@ def build_song() -> dict:
         t_ans.add(ch, 7.0, 0.42)
     for bar, ch in [(0, "Bb2,F#3"), (2, "E2,B2"), (4, "Bb2,E3")]:
         t_ans.seek(S3 + bar * 7)
-        t_ans.add(ch, 12.0, 0.44)
+        t_ans.add(ch, 12.0, 0.28)
     t_ans.seek(S6 + 2.0)
     t_ans.add("D3,F3,A3", 9.0, 0.36)
 
@@ -441,7 +441,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v7 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v8 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -545,7 +545,8 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
-                            {"type": "talkdrum", "level": 0.54, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
+                            {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
+                            {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -581,16 +582,17 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "soho-occultorgan-tubbyhp",
-                "gain": "-4.8dB",
+                "name": "bramble-chordorgan-estey-tubbyhp",
+                "gain": "-7.2dB",
                 "pan": 0.20,
                 "patch": {
+                    "extends": "chordorgan-estey",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "occultorgan", "room": 0.56, "chop": 0.28, "spread": 0.66, "dust": 0.24, "warp": 0.44, "bite": 0.62},
+                            "type": "chordorgan",
+                            "chordorgan": {"kind": "estey", "bellows": 0.74, "swell": 0.56, "tremulant": 0.46, "blower": 0.42, "coupler": 0.50, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=200ms s=0.84 r=180ms",
+                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.58 drive=0.44 sweep=0.50 spread=0.56 mix=0.42",
@@ -633,16 +635,17 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "maidavale-hauntedflute-swell",
-                "gain": "-5.2dB",
+                "name": "bramble-caucasus-balaban-slo",
+                "gain": "-9.2dB",
                 "pan": -0.16,
                 "patch": {
+                    "extends": "caucasus-balaban",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "hauntedflute", "room": 0.58, "chop": 0.24, "spread": 0.68, "dust": 0.22, "warp": 0.44, "bite": 0.60},
+                            "type": "caucasus",
+                            "caucasus": {"kind": "balaban", "gorge": 0.58, "sustain": 0.80, "spread": 0.66, "mugham": 0.62, "bite": 0.56, "wood": 0.78},
                         }],
-                        "amp": "a=16ms d=200ms s=0.84 r=180ms",
+                        "amp": "a=16ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.46"],
                 },
@@ -665,16 +668,17 @@ def build_song() -> dict:
                 "score": t_poli.finish(),
             },
             {
-                "name": "brighton-concertina-ukstepper",
-                "gain": "-4.6dB",
+                "name": "bramble-gugak-haegeum-ukstepper",
+                "gain": "-8.2dB",
                 "pan": -0.22,
                 "patch": {
+                    "extends": "gugak-haegeum",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "concertina", "room": 0.54, "sustain": 0.74, "spread": 0.66, "artic": 0.66, "ornament": 0.48, "wood": 0.68},
+                            "type": "gugak",
+                            "gugak": {"kind": "haegeum", "hall": 0.56, "sustain": 0.78, "spread": 0.66, "nonghyeon": 0.62, "strike": 0.64, "wood": 0.72},
                         }],
-                        "amp": "a=10ms d=180ms s=0.82 r=150ms",
+                        "amp": "a=12ms d=190ms s=0.84 r=160ms",
                     },
                     "fx": ["dubpre kind=ukstepper sub=0.60 mid=0.60 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=mutator drive=0.42 cutoff=0.68 env_amt=0.40 res=0.38 spread=0.46 mix=0.32", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84"],
                 },
@@ -750,16 +754,17 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-nordic-hummel-freeze",
-                "gain": "+0.5dB",
+                "name": "bramble-gugak-geomungo-freeze",
+                "gain": "-3.4dB",
                 "pan": 0.24,
                 "patch": {
+                    "extends": "gugak-geomungo",
                     "synth": {
                         "layers": [{
-                            "type": "nordicfolk",
-                            "nordicfolk": {"kind": "hummel", "wood": 0.72, "sustain": 0.84, "spread": 0.62, "pluck": 0.46, "drone": 0.50, "shimmer": 0.60},
+                            "type": "gugak",
+                            "gugak": {"kind": "geomungo", "hall": 0.58, "sustain": 0.82, "spread": 0.64, "nonghyeon": 0.54, "strike": 0.70, "wood": 0.74},
                         }],
-                        "amp": "a=8ms d=190ms s=0.84 r=200ms",
+                        "amp": "a=4ms d=190ms s=0.84 r=200ms",
                     },
                     "fx": [
                         "freezebox kind=superego sustain=0.54 gliss=0.42 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
