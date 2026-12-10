@@ -417,15 +417,19 @@ def build_song() -> dict:
     t_putor.add("D5", 6.5, 0.20)
 
     # Cavernous wooden bass-clarinet cellar responses (S2, S3 6/4 haze, S5) through Binson Echorec
-    for bar, p in [(1, "B2"), (3, "C#3"), (5, "D3"), (7, "A2"), (9, "B2"), (11, "G#2"), (13, "F#2"), (15, "A2")]:
-        t_bclar.seek(S2 + bar * 4 + 1.5)
-        t_bclar.add(p, 2.2, 0.56)
+    for bar, p1, p2 in [(1, "B2", "Bb2"), (3, "C#3", "C3"), (5, "D3", "C#3"), (7, "A2", "G#2"), (9, "B2", "Bb2"), (11, "G#2", "G2"), (13, "F#2", "F2"), (15, "A2", "G#2")]:
+        t_bclar.seek(S2 + bar * 4 + 1.25)
+        t_bclar.add(p1, 1.35, 0.56)
+        t_bclar.seek(S2 + bar * 4 + 2.75)
+        t_bclar.add(p2, 1.15, 0.46)
     for bar, p in [(1, "G#2"), (3, "B2"), (5, "F#2")]:
         t_bclar.seek(S3 + bar * 6 + 2.0)
         t_bclar.add(p, 3.6, 0.46)
-    for bar, p in [(1, "B2"), (3, "D3"), (5, "C#3"), (7, "G#2"), (9, "F#2"), (11, "B2")]:
-        t_bclar.seek(S5 + bar * 4 + 1.5)
-        t_bclar.add(p, 2.2, 0.56)
+    for bar, p1, p2 in [(1, "B2", "Bb2"), (3, "D3", "C#3"), (5, "C#3", "C3"), (7, "G#2", "G2"), (9, "F#2", "F2"), (11, "B2", "A2")]:
+        t_bclar.seek(S5 + bar * 4 + 1.25)
+        t_bclar.add(p1, 1.35, 0.56)
+        t_bclar.seek(S5 + bar * 4 + 2.75)
+        t_bclar.add(p2, 1.15, 0.46)
 
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
@@ -459,7 +463,7 @@ def build_song() -> dict:
             # --- 1. SWAMP SUB & B-15 FLIPTOP TUBE BASS ---
             {
                 "name": "swamp-sub-808",
-                "gain": "-9.6dB",
+                "gain": "-8.8dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -479,7 +483,7 @@ def build_song() -> dict:
             },
             {
                 "name": "velvet-bass-b15",
-                "gain": "-6.4dB",
+                "gain": "-6.0dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "bassamp-b15",
@@ -804,12 +808,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+6.2dB",
-                "filter kind=hp cutoff=43Hz",
-                "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
-                "filter kind=peak cutoff=345Hz q=1.15 gain=-9.2dB",
-                "filter kind=peak cutoff=1620Hz q=1.10 gain=3.2dB",
-                "filter kind=highshelf cutoff=3000Hz gain=-2.8dB",
+                "gain gain=+6.0dB",
+                "filter kind=hp cutoff=40Hz",
+                "filter kind=peak cutoff=60Hz q=0.95 gain=6.0dB",
+                "filter kind=peak cutoff=345Hz q=1.15 gain=-9.0dB",
+                "filter kind=peak cutoff=1620Hz q=1.10 gain=2.8dB",
+                "filter kind=highshelf cutoff=2900Hz gain=-4.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
