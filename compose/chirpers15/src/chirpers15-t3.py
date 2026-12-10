@@ -444,7 +444,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v4 ('Moth-Eaten Velvet') on live z116 pin 68a98dc2: deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v9 ('Moth-Eaten Velvet') on live z121 pin 526ece25: strictly instrumental wonky UK swamp-hop weaving live z121 arctic-shoor/igil, iberia-alboka/zambomba, cajun lapsteel/washtub, and broadcast vinylradio/mediumwave/dubcast into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -547,6 +547,7 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "dundun", "squeeze": 0.56, "strike": 0.80, "rattle": 0.72, "cavity": 0.70, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.56, "talkdrum": {"kind": "caxixi", "squeeze": 0.50, "strike": 0.84, "rattle": 0.88, "cavity": 0.58, "damp": 0.18, "spread": 0.68}},
+                            {"type": "iberia", "level": 0.58, "iberia": {"kind": "zambomba", "pressure": 0.66, "drone": 0.56, "bite": 0.44, "plaza": 0.58, "sustain": 0.72, "spread": 0.62}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -596,20 +597,20 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-alpen-schwyzer-cellar",
+                "name": "velvet-iberia-alboka-vinylradio",
                 "gain": "-5.6dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "alpen-schwyzer",
+                    "extends": "iberia-alboka",
                     "synth": {
                         "layers": [{
-                            "type": "alpen",
-                            "alpen": {"kind": "schwyzer", "bellows": 0.72, "tremolo": 0.52, "bite": 0.44, "wood": 0.74, "sustain": 0.82, "spread": 0.66},
+                            "type": "iberia",
+                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": 0.56, "bite": 0.46, "plaza": 0.62, "sustain": 0.84, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
-                        "splitbox kind=cellar low=0.62 mid=0.62 high=0.50 xover=0.46 spread=0.58 mix=0.66",
+                        "broadcast kind=vinylradio band=0.60 spread=0.60 drive=0.56 tune=0.62 squelch=0.30 mix=0.68",
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.54 drive=0.42 sweep=0.50 spread=0.56 mix=0.40",
                         "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.48",
                         "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
@@ -634,35 +635,38 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-siam-khlui-bigsky",
+                "name": "velvet-arctic-shoor-bigsky",
                 "gain": "-5.6dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "siam-khlui",
+                    "extends": "arctic-shoor",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {"kind": "khlui", "pluck": 0.66, "bend": 0.54, "twang": 0.46, "body": 0.68, "sustain": 0.82, "spread": 0.66},
+                            "type": "arctic",
+                            "arctic": {"kind": "shoor", "stroke": 0.68, "drone": 0.54, "frost": 0.46, "cedar": 0.72, "sustain": 0.84, "spread": 0.66},
                         }],
-                        "amp": "a=16ms d=200ms s=0.86 r=200ms",
+                        "amp": "a=18ms d=200ms s=0.86 r=200ms",
                     },
                     "fx": ["shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-radiolab-tapemelt-genloss",
-                "gain": "-5.4dB",
+                "name": "velvet-cajun-lapsteel-mediumwave",
+                "gain": "-5.2dB",
                 "pan": -0.16,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "radiolab",
-                            "radiolab": {"kind": "tapemelt", "studio": 0.58, "sustain": 0.80, "spread": 0.66, "varispeed": 0.56, "oxide": 0.64, "clang": 0.52},
+                            "type": "cajun",
+                            "cajun": {"kind": "lapsteel", "porch": 0.60, "sustain": 0.82, "spread": 0.66, "swamp": 0.66, "bite": 0.52, "twang": 0.56},
                         }],
-                        "amp": "a=8ms d=190ms s=0.84 r=160ms",
+                        "amp": "a=10ms d=190ms s=0.86 r=180ms",
                     },
-                    "fx": ["lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.48"],
+                    "fx": [
+                        "broadcast kind=mediumwave band=0.58 spread=0.62 drive=0.54 tune=0.60 squelch=0.30 mix=0.66",
+                        "lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.48",
+                    ],
                 },
                 "score": t_clav.finish(),
             },
@@ -683,18 +687,22 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-maghreb-guembri-ukstepper",
+                "name": "velvet-cajun-washtub-dubcast",
                 "gain": "-5.2dB",
                 "pan": 0.22,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "maghreb",
-                            "maghreb": {"kind": "guembri", "courtyard": 0.50, "sustain": 0.76, "spread": 0.62, "trance": 0.56, "bite": 0.64, "skin": 0.78},
+                            "type": "cajun",
+                            "cajun": {"kind": "washtub", "porch": 0.54, "sustain": 0.78, "spread": 0.60, "swamp": 0.64, "bite": 0.56, "twang": 0.54},
                         }],
-                        "amp": "a=4ms d=170ms s=0.82 r=140ms",
+                        "amp": "a=4ms d=170ms s=0.84 r=150ms",
                     },
-                    "fx": ["dubpre kind=ukstepper sub=0.62 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=frostwave drive=0.42 cutoff=0.66 env_amt=0.40 res=0.38 spread=0.46 mix=0.32", "dibox kind=countryman drive=0.56 body=0.66 air=0.72 pad=0.10 spread=0.46 mix=0.84"],
+                    "fx": [
+                        "broadcast kind=dubcast band=0.60 spread=0.56 drive=0.54 tune=0.58 squelch=0.28 mix=0.68",
+                        "dubpre kind=ukstepper sub=0.62 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44",
+                        "dibox kind=countryman drive=0.56 body=0.66 air=0.72 pad=0.10 spread=0.46 mix=0.84",
+                    ],
                 },
                 "score": t_laud.finish(),
             },
@@ -760,15 +768,15 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-siam-sawduang-freeze",
-                "gain": "-6.8dB",
+                "name": "velvet-arctic-igil-freeze",
+                "gain": "-6.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "siam-sawduang",
+                    "extends": "arctic-igil",
                     "synth": {
                         "layers": [{
-                            "type": "siam",
-                            "siam": {"kind": "sawduang", "pluck": 0.66, "bend": 0.62, "twang": 0.48, "body": 0.70, "sustain": 0.84, "spread": 0.64},
+                            "type": "arctic",
+                            "arctic": {"kind": "igil", "stroke": 0.68, "drone": 0.56, "frost": 0.44, "cedar": 0.72, "sustain": 0.86, "spread": 0.64},
                         }],
                         "amp": "a=18ms d=200ms s=0.86 r=220ms",
                     },
