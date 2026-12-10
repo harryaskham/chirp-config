@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Gugak, Caucasus & Chord-Organ Scherzo — Gugak, Caucasus & Chord Organs",
+      "reference": "chirpers — Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Gugak, Caucasus & Chord-Organ Scherzo — Gugak, Caucasus & Chord Organs",
+        "title": "Eb-Mixolydian Radiolab, Maghreb, Siam & Alpen Scherzo — Splitbox, Radiolab, Maghreb, Siam & Alpen",
         "track": 4,
         "year": 2026
       },
