@@ -1,0 +1,37 @@
+{
+ "about": "Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost. BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v10 (track cobweb-arctic-topshur-mercury7): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "decay": 0.7,
+   "kind": "mercury7",
+   "mix": 0.52,
+   "shimmer": 0.58,
+   "spread": 0.74,
+   "tone": 0.72,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "arctic": {
+     "cedar": 0.7,
+     "drone": 0.52,
+     "frost": 0.5,
+     "stroke": 0.72,
+     "sustain": 0.82
+    },
+    "type": "arctic"
+   }
+  ]
+ }
+}

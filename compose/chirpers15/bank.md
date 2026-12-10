@@ -69,12 +69,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v6 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v5 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v7 (track cellar-talkdrum-sabar-shekere) |  |
-| `cobweb-vinyl-cobweb-alpen-schalmei-altec436` | Cobweb Vinyl v8 (track cobweb-alpen-schalmei-altec436) |  |
-| `cobweb-vinyl-cobweb-chordorgan-bontempi-tubbyhp` | Cobweb Vinyl v8 (track cobweb-chordorgan-bontempi-tubbyhp) |  |
-| `cobweb-vinyl-cobweb-maghreb-imzad-dm2` | Cobweb Vinyl v8 (track cobweb-maghreb-imzad-dm2) | Saharan Tuareg single-horsehair bowed calabash fiddle with weeping desert overtone glide |
-| `cobweb-vinyl-cobweb-radiolab-wireharp-ukstepper` | Cobweb Vinyl v8 (track cobweb-radiolab-wireharp-ukstepper) | Contact-mic'd taut piano wire and metal ruler plucked and scraped into a dark Maida Vale spring cavity |
-| `cobweb-vinyl-cobweb-siam-chapei-mercury7` | Cobweb Vinyl v8 (track cobweb-siam-chapei-mercury7) |  |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v10 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cobweb-arctic-igil-dm2` | Cobweb Vinyl v10 (track cobweb-arctic-igil-dm2) | Tuvan 2-string horsehair bowed lute (type: arctic, kind: igil) with weeping rosin formants and throat drone. |
+| `cobweb-vinyl-cobweb-arctic-topshur-mercury7` | Cobweb Vinyl v10 (track cobweb-arctic-topshur-mercury7) | Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost. |
+| `cobweb-vinyl-cobweb-cajun-lapsteel-mediumwave` | Cobweb Vinyl v10 (track cobweb-cajun-lapsteel-mediumwave) |  |
+| `cobweb-vinyl-cobweb-iberia-alboka-vinylradio` | Cobweb Vinyl v10 (track cobweb-iberia-alboka-vinylradio) | Basque twin-horn single-reed cane circular-breathing drone pipe (type: iberia, kind: alboka). |
+| `cobweb-vinyl-cobweb-iberia-txistu-walkie` | Cobweb Vinyl v10 (track cobweb-iberia-txistu-walkie) | Basque 3-hole one-handed ebony fipple flute (type: iberia, kind: txistu) with crisp overblow brilliance. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v6 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v7 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
