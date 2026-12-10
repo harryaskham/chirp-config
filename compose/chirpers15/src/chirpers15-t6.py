@@ -412,6 +412,13 @@ tracks = [
         "gain": "-13.0dB",
         "score": rest(84) + WURLI_B_44 + rest(88) + WURLI_B_44 + rest(32),
     },
+    # 12c. Live z116 Glassharp Verrophone tuned glass tubes in Intro, Hook B/B' & Outro
+    {
+        "name": "cellar_glassharp_verrophone_z116",
+        "patch": "glassharp-verrophone",
+        "gain": "-16.5dB",
+        "score": WURLI_INTRO_24 + rest(60) + WURLI_B_44 + rest(88) + WURLI_B_44 + WURLI_OUT_32,
+    },
     # 13. Cathedral Breakdown C (76 bpm 6/4, F Lydian-Noir): Hushed Finnish Kantele Harp Whispers
     {
         "name": "cathedral_kantele_mercury7",
@@ -448,6 +455,20 @@ tracks = [
         },
         "gain": "-16.5dB",
         "score": rest(128) + CATH_SULING_36 + rest(128),
+    },
+    # 15c. Live z116 Polynesia Pate deep hollow log accents in 6/4 Cathedral C & Switch-Up D
+    {
+        "name": "cellar_polynesia_pate_z116",
+        "patch": "polynesia-pate",
+        "gain": "-16.5dB",
+        "score": rest(128) + "F2/6b@0.34 r/6b C2/6b@0.32 r/6b E2/6b@0.32 r/6b " + BASS_D_52 + rest(76),
+    },
+    # 16b. Live z116 Synthpedal SYB-3 resonant bass synth edge under Switch-Up D
+    {
+        "name": "switch_synthpedal_syb3_z116",
+        "patch": "synthpedal-syb3",
+        "gain": "-15.5dB",
+        "score": rest(164) + BASS_D_52 + rest(76),
     },
     # 16. Switch-Up D (96 bpm, C Phrygian): Earlykeys Virginal quoting t1's Cobweb Vinyl motif!
     {
@@ -516,8 +537,9 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
-                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-4.0dB"},
-                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-6.8dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-7.4dB"},
+                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-5.5dB"},
+                    {"kind": "peak", "cutoff": "1200Hz", "q": 1.1, "gain": "+2.4dB"},
                     {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+11.8dB"},
                     {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+3.5dB"},
                 ],

@@ -45,13 +45,19 @@
             "kind": "peak",
             "cutoff": "345Hz",
             "q": 1.1,
-            "gain": "-4.0dB"
+            "gain": "-7.4dB"
           },
           {
             "kind": "peak",
             "cutoff": "650Hz",
             "q": 0.72,
-            "gain": "-6.8dB"
+            "gain": "-5.5dB"
+          },
+          {
+            "kind": "peak",
+            "cutoff": "1200Hz",
+            "q": 1.1,
+            "gain": "+2.4dB"
           },
           {
             "kind": "highshelf",
@@ -541,6 +547,12 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "cellar_glassharp_verrophone_z116",
+      "patch": "glassharp-verrophone",
+      "gain": "-16.5dB",
+      "score": "A3,C4,E4,G4/4b@0.68 Bb3,D4,F4,A4/4b@0.66 G3,Bb3,D4,F4/4b@0.64 F3,A3,C4,E4/4b@0.64 E3,G#3,B3,D4/4b@0.66 A3,C4,E4/4b@0.62 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 A3,C4,E4,G4/4b@0.64 Bb3,D4,F4,A4/4b@0.58 G3,Bb3,D4,F4/4b@0.54 F3,A3,C4,E4/4b@0.50 E3,G#3,B3,D4/4b@0.46 A3,C4,E4/4b@0.40 A3,C4,E4/2b@0.34 r/6b "
+    },
+    {
       "name": "cathedral_kantele_mercury7",
       "patch": {
         "synth": {
@@ -672,6 +684,18 @@
       },
       "gain": "-16.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b B4/2b@0.54 A4/2.5b@0.50 r/1.5b G4/2b@0.52 E4/2.5b@0.48 r/1.5b C5/2b@0.54 B4/2.5b@0.50 r/1.5b A4/2b@0.50 G4/2.5b@0.46 r/1.5b F4/2b@0.48 E4/2.5b@0.44 r/2b E4/4b@0.40 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cellar_polynesia_pate_z116",
+      "patch": "polynesia-pate",
+      "gain": "-16.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F2/6b@0.34 r/6b C2/6b@0.32 r/6b E2/6b@0.32 r/6b C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.88 r/0.5b G1/2b@0.84 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_synthpedal_syb3_z116",
+      "patch": "synthpedal-syb3",
+      "gain": "-15.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.90 G2/0.5b@0.82 Db2/1b@0.88 C2/1b@0.86 Bb1/1.5b@0.88 Ab1/0.5b@0.82 G1/1.5b@0.88 B1/0.5b@0.82 C2/1.5b@0.88 r/0.5b G1/2b@0.84 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "switch_virginal_t1quote",
