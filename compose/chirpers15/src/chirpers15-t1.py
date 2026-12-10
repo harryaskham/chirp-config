@@ -286,6 +286,7 @@ def build_song() -> dict:
     t_flex = Lane()     # Spooky thumb-bent Flexatone ghost-gliss drop accents
     t_verro = Lane()    # Live z116 glassharp-verrophone eerie bowed tubes (S3 breakdown, S6 coda)
     t_nflute = Lane()   # Live z116 polynesia-noseflute shadowy breathy drifts (S1, S3, S6)
+    t_hstab = Lane()    # Film-noir Harmon-mute brass stabs through RE-201 Space Echo (S2, S4, S5)
 
     # S1: Dusty Crate Intro (warped lautenwerck chords + eerie lavta & kamancheh)
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
@@ -446,6 +447,17 @@ def build_song() -> dict:
     t_nflute.seek(S6)
     t_nflute.add("Ab4", 7.0, 0.22)
 
+    # Film-noir Harmon-mute brass stabs answering every 4th bar (S2, S4, S5) through RE-201 Space Echo
+    for bar, ch in [(3, "F4,Ab4,C5"), (7, "Gb4,Bb4,Db5"), (11, "F4,B4,D5"), (15, "E4,Ab4,C5")]:
+        t_hstab.seek(S2 + bar * 4 + 2.5)
+        t_hstab.add(ch, 1.1, 0.56)
+    for bar, ch in [(3, "C4,Eb4,Gb4"), (7, "Db4,F4,Ab4"), (11, "C4,Eb4,Bb4"), (15, "B3,D4,Ab4")]:
+        t_hstab.seek(S4 + bar * 4 + 2.5)
+        t_hstab.add(ch, 1.1, 0.58)
+    for bar, ch in [(3, "F4,Ab4,C5"), (7, "Gb4,Bb4,Db5"), (11, "E4,G4,C5")]:
+        t_hstab.seek(S5 + bar * 4 + 2.5)
+        t_hstab.add(ch, 1.1, 0.56)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -456,7 +468,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v3 on live z116 pin 68a98dc2 (Crooked Wax): weaves all three live z116 engines into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v4 on live z116 pin 68a98dc2 (Crooked Wax): deeper GhostTown sub/dust balance + noir harmon-mute space-echo stabs + vinylsim warp; weaves all three live z116 engines into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -789,17 +801,38 @@ def build_song() -> dict:
                 },
                 "score": t_nflute.finish(),
             },
+            {
+                "name": "noir-harmonmute-stabs",
+                "gain": "-8.2dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "orchbrass",
+                            "orchbrass": {
+                                "kind": "harmonmute", "mute": 0.82, "dynamics": 0.68,
+                                "vibrato": 0.34, "ensemble": 0.62, "hall": 0.42, "spread": 0.56,
+                            },
+                        }],
+                        "amp": "a=12ms d=180ms s=0.72 r=220ms",
+                    },
+                    "fx": [
+                        "dub kind=space heads=5 time=340ms feedback=0.36 spring=0.22 tone=0.52 wow=0.42 mix=0.44",
+                    ],
+                },
+                "score": t_hstab.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
                 "gain gain=+6.2dB",
-                "filter kind=hp cutoff=40Hz",
-                "filter kind=peak cutoff=74Hz q=0.80 gain=4.6dB",
-                "filter kind=peak cutoff=340Hz q=1.20 gain=-8.4dB",
-                "filter kind=peak cutoff=470Hz q=1.40 gain=2.2dB",
-                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-                "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+                "filter kind=hp cutoff=43Hz",
+                "filter kind=peak cutoff=64Hz q=1.05 gain=5.4dB",
+                "filter kind=peak cutoff=340Hz q=1.20 gain=-9.8dB",
+                "filter kind=peak cutoff=470Hz q=1.40 gain=1.6dB",
+                "filter kind=peak cutoff=1350Hz q=1.00 gain=0.6dB",
+                "filter kind=highshelf cutoff=4400Hz gain=-1.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },

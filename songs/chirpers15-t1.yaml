@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t1 v3 on live z116 pin 68a98dc2 (Crooked Wax): weaves all three live z116 engines into instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, muted dark jazz brass, haunted 1912 Draaiorgel street-organ, 1951 Phonogene tape-loop swells, Flexatone glisses, bowed glassharp verrophone ghosts, smoky polynesia noseflute shadows, and datacorrupter synthpedal grit.",
+  "about": "chirpers15-t1 v4 on live z116 pin 68a98dc2 (Crooked Wax): deeper GhostTown sub/dust balance + noir harmon-mute space-echo stabs + vinylsim warp; weaves all three live z116 engines into instrumental wonky UK hip-hop in the High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, muted dark jazz brass, haunted 1912 Draaiorgel street-organ, 1951 Phonogene tape-loop swells, Flexatone glisses, bowed glassharp verrophone ghosts, smoky polynesia noseflute shadows, and datacorrupter synthpedal grit.",
   "event_stable": true,
   "tempo": [
     {
@@ -586,18 +586,46 @@
         ]
       },
       "score": "R/0.5b C5/6.2b@0.44 R/9.8b Gb4/6.2b@0.44 R/73.8b Ab4/5.8b@0.42 R/10.2b E5/5.8b@0.42 R/10.2b D5/5.8b@0.42 R/117.7b Ab4/7b@0.22 R/25b"
+    },
+    {
+      "name": "noir-harmonmute-stabs",
+      "gain": "-8.2dB",
+      "pan": -0.22,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "orchbrass",
+              "orchbrass": {
+                "kind": "harmonmute",
+                "mute": 0.82,
+                "dynamics": 0.68,
+                "vibrato": 0.34,
+                "ensemble": 0.62,
+                "hall": 0.42,
+                "spread": 0.56
+              }
+            }
+          ],
+          "amp": "a=12ms d=180ms s=0.72 r=220ms"
+        },
+        "fx": [
+          "dub kind=space heads=5 time=340ms feedback=0.36 spring=0.22 tone=0.52 wow=0.42 mix=0.44"
+        ]
+      },
+      "score": "R/46.5b F4,Ab4,C5/1.1b@0.56 R/14.9b Gb4,Bb4,Db5/1.1b@0.56 R/14.9b F4,B4,D5/1.1b@0.56 R/14.9b E4,Ab4,C5/1.1b@0.56 R/54.9b C4,Eb4,Gb4/1.1b@0.58 R/14.9b Db4,F4,Ab4/1.1b@0.58 R/14.9b C4,Eb4,Bb4/1.1b@0.58 R/14.9b B3,D4,Ab4/1.1b@0.58 R/10.9b F4,Ab4,C5/1.1b@0.56 R/14.9b Gb4,Bb4,Db5/1.1b@0.56 R/14.9b E4,G4,C5/1.1b@0.56 R/40.4b"
     }
   ],
   "master": {
     "gain": "0.0dB",
     "fx": [
       "gain gain=+6.2dB",
-      "filter kind=hp cutoff=40Hz",
-      "filter kind=peak cutoff=74Hz q=0.80 gain=4.6dB",
-      "filter kind=peak cutoff=340Hz q=1.20 gain=-8.4dB",
-      "filter kind=peak cutoff=470Hz q=1.40 gain=2.2dB",
-      "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
-      "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+      "filter kind=hp cutoff=43Hz",
+      "filter kind=peak cutoff=64Hz q=1.05 gain=5.4dB",
+      "filter kind=peak cutoff=340Hz q=1.20 gain=-9.8dB",
+      "filter kind=peak cutoff=470Hz q=1.40 gain=1.6dB",
+      "filter kind=peak cutoff=1350Hz q=1.00 gain=0.6dB",
+      "filter kind=highshelf cutoff=4400Hz gain=-1.6dB",
       "limiter ceiling=-1.0dB"
     ]
   }
