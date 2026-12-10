@@ -1,0 +1,20 @@
+{
+  "about": "Saharan Tuareg single-horsehair bowed calabash fiddle with weeping desert overtone glide",
+  "synth": {
+    "layers": [
+      {
+        "type": "maghreb",
+        "maghreb": {
+          "kind": "imzad",
+          "courtyard": 0.52,
+          "sustain": 0.74,
+          "spread": 0.72,
+          "trance": 0.56,
+          "bite": 0.68,
+          "skin": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

@@ -109,10 +109,10 @@ C_PAD_56 = ("F#3,A3,C#4,E4,G#4/4b@0.72 D3,F#3,A3,C#4,E4/4b@0.70 " * 7)
 C_BASS_56 = ("F#1/2b@0.82 C#2/2b@0.78 D2/2b@0.80 C#2/2b@0.78 " * 7)
 
 tracks = [
-    # 1. Pure P-Bass sub-anchor + Gugak Geomungo silk rod-plucked bass across A, B, C, B' & A'
+    # 1. Splitbox Cellar P-Bass + Maghreb Guembri camel-skin bass across A, B, C, B' & A'
     {
-        "name": "z119_pbass_sub_anchor",
-        "patch": {"synth": {"layers": [{"type": "ebass", "ebass": {"kind": "pbass"}}], "amp": "6ms 0 1 220ms"}},
+        "name": "splitbox_cellar_bass",
+        "patch": "splitbox-cellar",
         "gain": "-6.0dB",
         "score": (
             rest(20)
@@ -126,13 +126,12 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "gugak_geomungo_bass", "patch": "gugak-geomungo", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    # 2. Gugak Haegeum — Korean two-string horsehair fiddle carrying A, C & A'
-    {"name": "gugak_haegeum_theme", "patch": "gugak-haegeum", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
-    # 3. Caucasus Balaban — Armenian/Azerbaijani apricot-wood duduk reed duet in A, hushed D & A'
+    {"name": "maghreb_guembri_bass", "patch": "maghreb-guembri", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    # 2. Maghreb Imzad + Siam Sawduang carrying A, C & A'
+    {"name": "maghreb_imzad_theme", "patch": "maghreb-imzad", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
-        "name": "caucasus_balaban_duet",
-        "patch": "caucasus-balaban",
+        "name": "siam_khlui_duet",
+        "patch": "siam-khlui",
         "gain": "-9.5dB",
         "score": (
             A_MOTIF_60
@@ -141,10 +140,10 @@ tracks = [
             + rest(75) + A_MOTIF_45
         ),
     },
-    # 4. Chordorgan Estey — 1898 Victorian parlor reed organ chords in A (after 20b), C & A'
+    # 3. Splitbox Lathecut + Alpen Schwyzer chords in A (after 20b), C & A'
     {
-        "name": "chordorgan_estey_chords",
-        "patch": "chordorgan-estey",
+        "name": "splitbox_lathecut_chords",
+        "patch": "splitbox-lathecut",
         "gain": "-9.5dB",
         "score": (
             rest(20)
@@ -153,10 +152,9 @@ tracks = [
             + rest(75) + C_PAD_56 + rest(111) + A_CHORD_45
         ),
     },
-    # 5. Caucasus Kamancha — Azerbaijani silk-bowed spike fiddle harmonic bed in A (after 20b) & A'
     {
-        "name": "caucasus_kamancha_bed",
-        "patch": "caucasus-kamancha",
+        "name": "alpen_schwyzer_bed",
+        "patch": "alpen-schwyzer",
         "gain": "-10.5dB",
         "score": (
             rest(20)
@@ -165,10 +163,10 @@ tracks = [
             + rest(242) + A_CHORD_45
         ),
     },
-    # 6. Caucasus Panduri — Georgian 3-string fretted strum lute comping in A (after 20b), C & A'
+    # 4. Maghreb Mandole + Siam Phin comping in A (after 20b), C & A'
     {
-        "name": "caucasus_panduri_comp",
-        "patch": "caucasus-panduri",
+        "name": "maghreb_mandole_comp",
+        "patch": "maghreb-mandole",
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -177,36 +175,33 @@ tracks = [
             + rest(75) + C_ARP_56 + rest(111) + A_COMP_45
         ),
     },
-    # 7. Gugak Janggu + Caucasus Dhol driving 5/4 in A (after 20b), 15/8 in B & exact B', and A'
+    # 5. Maghreb Qraqeb + Alpen Trychle + Radiolab Lampshade percussion across A (after 20b), 15/8 B & B', and A'
+    {"name": "maghreb_qraqeb_ab", "patch": "maghreb-qraqeb", "gain": "-8.0dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "alpen_trychle_ab", "patch": "alpen-trychle", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    # 6. 15/8 B & exact B' powerhouse showcasing ALL remaining z120 patches
+    {"name": "maghreb_ghaita_b", "patch": "maghreb-ghaita", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "alpen_schalmei_b", "patch": "alpen-schalmei", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "alpen_buechel_b", "patch": "alpen-buechel", "gain": "-10.5dB", "score": rest(60) + ("C#2/7.5b@0.78 " * 10) + rest(92) + ("C#2/7.5b@0.78 " * 10) + rest(45)},
+    {"name": "alpen_raffele_b", "patch": "alpen-raffele", "gain": "-10.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "splitbox_ukgarage_b", "patch": "splitbox-ukgarage", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "splitbox_dubsplit_b", "patch": "splitbox-dubsplit", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "splitbox_optimod_b", "patch": "splitbox-optimod", "gain": "-10.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "radiolab_wobbulator_b", "patch": "radiolab-wobbulator", "gain": "-11.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "radiolab_lampshade_b", "patch": "radiolab-lampshade", "gain": "-10.5dB", "score": rest(60) + ("r/5.5b C#4/1b@0.78 r/1b " * 10) + rest(92) + ("r/5.5b C#4/1b@0.78 r/1b " * 10) + rest(45)},
+    {"name": "radiolab_wireharp_b", "patch": "radiolab-wireharp", "gain": "-10.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "siam_phin_b", "patch": "siam-phin", "gain": "-10.0dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "siam_chapei_b", "patch": "siam-chapei", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    # 7. C & hushed D whispers: Radiolab Testbank + Tapemelt + Siam Dannguyet + Sawduang
+    {"name": "radiolab_tapemelt_c", "patch": "radiolab-tapemelt", "gain": "-9.5dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "siam_dannguyet_c", "patch": "siam-dannguyet", "gain": "-9.5dB", "score": rest(135) + C_ARP_56 + rest(156)},
+    {"name": "siam_sawduang_c", "patch": "siam-sawduang", "gain": "-9.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     {
-        "name": "gugak_janggu_a",
-        "patch": "gugak-janggu",
-        "gain": "-7.0dB",
-        "score": rest(20) + ("A2/0.5b@0.80 E3/1b@0.74 D3/0.5b@0.78 A2/0.5b@0.72 C#3/1b@0.80 E3/0.5b@0.72 B2/1b@0.76 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.80 E3/1b@0.74 D3/0.5b@0.78 A2/0.5b@0.72 C#3/1b@0.80 E3/0.5b@0.72 B2/1b@0.76 " * 9),
-    },
-    {
-        "name": "caucasus_dhol_b",
-        "patch": "caucasus-dhol",
-        "gain": "-6.5dB",
-        "score": rest(20) + ("A1/1.5b@0.78 E2/1b@0.74 A1/1.5b@0.78 G2/1b@0.74 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.78 E2/1b@0.74 A1/1.5b@0.78 G2/1b@0.74 " * 9),
-    },
-    # 8. Gugak Piri — Korean double-reed bamboo oboe blazing the 15/8 B & exact B' riff
-    {"name": "gugak_piri_b", "patch": "gugak-piri", "gain": "-9.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    # 9. Chordorgan Magnus + Bontempi + Chordette + Clavietta driving the 15/8 B & exact B' harmonic wall
-    {"name": "chordorgan_magnus_b", "patch": "chordorgan-magnus", "gain": "-9.5dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "chordorgan_bontempi_b", "patch": "chordorgan-bontempi", "gain": "-10.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "chordorgan_chordette_b", "patch": "chordorgan-chordette", "gain": "-10.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "chordorgan_clavietta_b", "patch": "chordorgan-clavietta", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    # 10. Caucasus Chonguri — Georgian 4-string fretless silk lute arpeggios in B, C & B'
-    {"name": "caucasus_chonguri_bc", "patch": "caucasus-chonguri", "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + C_DRONE_56 + rest(36) + B_SHIM_75 + rest(45)},
-    # 11. Gugak Daegeum — Korean large bamboo transverse flute with cheong membrane buzz in C & hushed D whispers
-    {
-        "name": "gugak_daegeum_cd",
-        "patch": "gugak-daegeum",
-        "gain": "-9.5dB",
+        "name": "radiolab_testbank_cd",
+        "patch": "radiolab-testbank",
+        "gain": "-10.5dB",
         "score": rest(135) + C_MEL_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
-    # 12. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
+    # 8. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
     {"name": "valley_wholetone_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(191) + "E2,B2/18b@0.48 D2,A#2/18b@0.44 " + rest(120)},
 ]
 
@@ -214,10 +209,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Gugak, Caucasus & Chord-Organ Fugue — Gugak, Caucasus & Chord Organs",
+        "title": "A Lydian-Dominant Radiolab, Maghreb, Siam & Alpen Fugue — Splitbox, Radiolab, Maghreb, Siam & Alpen",
         "track": 8,
         "year": 2026,
-        "genre": "Korean Gugak, Caucasus Mountain Folk & Free-Reed Chord-Organ 15/8 Rondo",
+        "genre": "BBC Radiolab, Maghreb Gnawa, Siam, Alpen & Splitbox 15/8 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 102, "meter": "5/4"},
@@ -237,7 +232,7 @@ song = {
                     {"kind": "highshelf", "cutoff": "5800Hz", "q": 0.707, "gain": "-5.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+2.4dB"},
+            {"type": "gain", "gain": "+2.0dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },

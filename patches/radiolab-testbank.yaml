@@ -1,0 +1,20 @@
+{
+  "about": "1963 Bruel & Kjaer valve sine-oscillator bank spliced with crisp razor-blade quarter-inch tape clicks",
+  "synth": {
+    "layers": [
+      {
+        "type": "radiolab",
+        "radiolab": {
+          "kind": "testbank",
+          "studio": 0.56,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "varispeed": 0.52,
+          "oxide": 0.62,
+          "clang": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Delia Derbyshire struck green-metal BBC lampshade pitch-shifted on quarter-inch tape with metallic shimmer",
+  "synth": {
+    "layers": [
+      {
+        "type": "radiolab",
+        "radiolab": {
+          "kind": "lampshade",
+          "studio": 0.56,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "varispeed": 0.52,
+          "oxide": 0.62,
+          "clang": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

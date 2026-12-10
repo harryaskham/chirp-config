@@ -1,0 +1,26 @@
+{
+  "about": "1985 Orban Optimod 8100A FM broadcast 3-band leveled presence and 10 kHz sparkle on Philicorda organ",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "philicorda"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "splitbox",
+      "kind": "optimod",
+      "low": 0.58,
+      "mid": 0.7,
+      "high": 0.76,
+      "xover": 0.52,
+      "spread": 0.72,
+      "mix": 0.9
+    }
+  ]
+}

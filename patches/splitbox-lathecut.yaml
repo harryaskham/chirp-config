@@ -1,0 +1,26 @@
+{
+  "about": "Mastering vinyl cutting-lathe 3-band split: elliptical mono low, smooth mid glue, crisp air on Wurli",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "wurli"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "splitbox",
+      "kind": "lathecut",
+      "low": 0.66,
+      "mid": 0.62,
+      "high": 0.64,
+      "xover": 0.5,
+      "spread": 0.68,
+      "mix": 0.9
+    }
+  ]
+}

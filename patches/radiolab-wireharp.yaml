@@ -1,0 +1,20 @@
+{
+  "about": "Contact-mic'd taut piano wire and metal ruler plucked and scraped into a dark Maida Vale spring cavity",
+  "synth": {
+    "layers": [
+      {
+        "type": "radiolab",
+        "radiolab": {
+          "kind": "wireharp",
+          "studio": 0.56,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "varispeed": 0.52,
+          "oxide": 0.62,
+          "clang": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

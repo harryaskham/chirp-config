@@ -1,0 +1,26 @@
+{
+  "about": "3-way sound-system dub crossover: mono sub-scoop, resonant mid-horn drive & stereo shimmer on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "splitbox",
+      "kind": "dubsplit",
+      "low": 0.72,
+      "mid": 0.68,
+      "high": 0.64,
+      "xover": 0.52,
+      "spread": 0.72,
+      "mix": 0.9
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "about": "1964 BBC Maida Vale swept valve test-oscillator with FM wobble buzz and spring-cavity bite",
+  "synth": {
+    "layers": [
+      {
+        "type": "radiolab",
+        "radiolab": {
+          "kind": "wobbulator",
+          "studio": 0.56,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "varispeed": 0.52,
+          "oxide": 0.62,
+          "clang": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

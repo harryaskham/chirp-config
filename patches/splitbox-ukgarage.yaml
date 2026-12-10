@@ -1,0 +1,21 @@
+{
+  "about": "South London 2-step 3-band split: tight chest-punch low, 2.45 kHz crack mid, sparkling wide hats on saw",
+  "synth": {
+    "layers": [
+      "saw"
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "splitbox",
+      "kind": "ukgarage",
+      "low": 0.62,
+      "mid": 0.68,
+      "high": 0.74,
+      "xover": 0.54,
+      "spread": 0.74,
+      "mix": 0.9
+    }
+  ]
+}

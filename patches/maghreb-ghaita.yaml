@@ -1,0 +1,20 @@
+{
+  "about": "Maghrebi conical double-reed trance horn with blazing microtonal festival vibrato",
+  "synth": {
+    "layers": [
+      {
+        "type": "maghreb",
+        "maghreb": {
+          "kind": "ghaita",
+          "courtyard": 0.52,
+          "sustain": 0.74,
+          "spread": 0.72,
+          "trance": 0.56,
+          "bite": 0.68,
+          "skin": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

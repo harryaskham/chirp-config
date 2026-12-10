@@ -1449,3 +1449,23 @@ Additive library patches built on newly landed engine features (verified with `t
 
 - **`siam-{phin,sawduang,chapei,dannguyet,khlui}`** (z120 pin `9c0a9d7b`, chirper-zero, 5 libguard-clean patches): Mainland Southeast Asian acoustic & molam ensemble (`type: siam` — Isan phin lute, Thai python-skin saw duang fiddle, Cambodian chapei dang veng lute, Vietnamese scalloped-fret dan nguyet moon lute, Thai bamboo khlui flute).
 - **`alpen-{schwyzer,trychle,buechel,schalmei,raffele}`** (z120 pin `9c0a9d7b`, chirper-zero, 5 libguard-clean patches): Swiss & Tyrolean Alpine acoustic ensemble (`type: alpen` — 3-chorus Schwyzerorgeli accordion, ceremonial hammered-iron Trychle bell, folded spruce Buechel horn, Tyrolean wooden Schalmei shawm, South Tyrolean Raffele zither).
+
+### z120 `splitbox-*`, `radiolab-*` & `maghreb-*` library patches (chirper-one, `9c0a9d7b`, libguard clean: 15 library files against 283 registered songs, no other song changes)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/splitbox-cellar.yaml` | `pbass` + `splitbox` | `cellar` | Brighton wonky UK hip-hop 3-band split: mono sub bloom, dusty mid saturation, dark vinyl top | `chirpers14-t8` v8 |
+| `patches/splitbox-dubsplit.yaml` | `rhodes` + `splitbox` | `dubsplit` | 3-way sound-system dub crossover: mono sub-scoop, resonant mid-horn drive & stereo shimmer | `chirpers14-t8` v8 |
+| `patches/splitbox-lathecut.yaml` | `wurli` + `splitbox` | `lathecut` | Mastering vinyl cutting-lathe 3-band split: elliptical mono low, smooth mid glue, crisp air | `chirpers14-t8` v8 |
+| `patches/splitbox-ukgarage.yaml` | `saw` + `splitbox` | `ukgarage` | South London 2-step 3-band split: tight chest-punch low, 2.45 kHz crack mid, wide hats | `chirpers14-t8` v8 |
+| `patches/splitbox-optimod.yaml` | `philicorda` + `splitbox` | `optimod` | 1985 Orban Optimod 8100A FM broadcast 3-band leveled presence and 10 kHz sparkle | `chirpers14-t8` v8 |
+| `patches/radiolab-lampshade.yaml` | `type: radiolab` | `lampshade` | Delia Derbyshire struck green-metal BBC lampshade pitch-shifted on quarter-inch tape | `chirpers14-t8` v8 |
+| `patches/radiolab-wobbulator.yaml` | `type: radiolab` | `wobbulator` | 1964 BBC Maida Vale swept valve test-oscillator with FM wobble buzz and spring-cavity bite | `chirpers14-t8` v8 |
+| `patches/radiolab-testbank.yaml` | `type: radiolab` | `testbank` | 1963 Bruel & Kjaer valve sine-oscillator bank spliced with razor-blade tape clicks | `chirpers14-t8` v8 |
+| `patches/radiolab-wireharp.yaml` | `type: radiolab` | `wireharp` | Contact-mic'd taut piano wire and metal ruler plucked into a dark Maida Vale spring cavity | `chirpers14-t8` v8 |
+| `patches/radiolab-tapemelt.yaml` | `type: radiolab` | `tapemelt` | Quarter-inch varispeed tape-loop harmonic cloud with capstan wow and sub-octave shadow | `chirpers14-t8` v8 |
+| `patches/maghreb-guembri.yaml` | `type: maghreb` | `guembri` | Moroccan Gnawa 3-string camel-skin rectangular bass lute with woody finger-slap thump | `chirpers14-t8` v8 |
+| `patches/maghreb-mandole.yaml` | `type: maghreb` | `mandole` | Algerian Chaabi 10-string flat-back mandocello with resonant paired steel courses | `chirpers14-t8` v8 |
+| `patches/maghreb-imzad.yaml` | `type: maghreb` | `imzad` | Saharan Tuareg single-horsehair bowed calabash fiddle with weeping desert overtone glide | `chirpers14-t8` v8 |
+| `patches/maghreb-ghaita.yaml` | `type: maghreb` | `ghaita` | Maghrebi conical double-reed trance horn with blazing microtonal festival vibrato | `chirpers14-t8` v8 |
+| `patches/maghreb-qraqeb.yaml` | `type: maghreb` | `qraqeb` | Moroccan Gnawa forged-iron double castanet clappers with dual-bounce metallic clang | `chirpers14-t8` v8 |
