@@ -1,0 +1,13 @@
+# 1962 Italian Borelli Clavietta brass-reed blow-tube keyboard (live z119 chordorgan)
+synth:
+  layers:
+    - type: chordorgan
+      chordorgan:
+        kind: clavietta
+        bellows: 0.78
+        swell: 0.72
+        tremulant: 0.48
+        blower: 0.44
+        coupler: 0.26
+        spread: 0.60
+  amp: "a=10ms d=160ms s=0.88 r=120ms"

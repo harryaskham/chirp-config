@@ -1,0 +1,13 @@
+# 1974 Italian Bontempi B3 portable air-reed organ (live z119 chordorgan)
+synth:
+  layers:
+    - type: chordorgan
+      chordorgan:
+        kind: bontempi
+        bellows: 0.68
+        swell: 0.62
+        tremulant: 0.36
+        blower: 0.52
+        coupler: 0.38
+        spread: 0.62
+  amp: "a=12ms d=170ms s=0.88 r=130ms"

@@ -1,0 +1,13 @@
+# 1898 Estey foot-pumped Victorian walnut parlor reed organ (live z119 chordorgan)
+synth:
+  layers:
+    - type: chordorgan
+      chordorgan:
+        kind: estey
+        bellows: 0.76
+        swell: 0.60
+        tremulant: 0.44
+        blower: 0.34
+        coupler: 0.54
+        spread: 0.68
+  amp: "a=18ms d=210ms s=0.92 r=170ms"

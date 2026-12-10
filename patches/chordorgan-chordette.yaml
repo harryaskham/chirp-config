@@ -1,0 +1,13 @@
+# 1964 Italian Farfisa/Microrgan twin-steel-reed electric chordette (live z119 chordorgan)
+synth:
+  layers:
+    - type: chordorgan
+      chordorgan:
+        kind: chordette
+        bellows: 0.74
+        swell: 0.74
+        tremulant: 0.38
+        blower: 0.40
+        coupler: 0.46
+        spread: 0.66
+  amp: "a=8ms d=150ms s=0.90 r=110ms"

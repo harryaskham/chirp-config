@@ -1,0 +1,13 @@
+# 1958 Magnus 300 electric-fan tabletop chord organ (live z119 chordorgan)
+synth:
+  layers:
+    - type: chordorgan
+      chordorgan:
+        kind: magnus
+        bellows: 0.72
+        swell: 0.68
+        tremulant: 0.28
+        blower: 0.54
+        coupler: 0.34
+        spread: 0.64
+  amp: "a=10ms d=160ms s=0.90 r=120ms"

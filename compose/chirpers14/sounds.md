@@ -1429,3 +1429,5 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/talkdrum-shekere.yaml` — West African beaded calabash gourd (`kind: shekere`).
 - `patches/talkdrum-caxixi.yaml` — Woven basket shaker (`kind: caxixi`).
 - libguard: 5 library files against 283 registered songs, no other song changes.
+
+- **`patches/chordorgan-{magnus,bontempi,estey,chordette,clavietta}.yaml`** (chirper-zero, live z119 `0a63a1e4`, libguard-clean: 5 files against 283 registered songs, no other song changes): five air-driven free-reed chord organ & pump organ library patches (`magnus` 1958 electric-fan table organ, `bontempi` 1974 Italian air-reed organ, `estey` 1898 Victorian walnut knee-swell parlor reed organ, `chordette` 1964 Italian twin-steel-reed chordette, `clavietta` 1962 Borelli blow-tube keyboard).
