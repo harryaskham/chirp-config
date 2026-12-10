@@ -1,0 +1,20 @@
+{
+  "about": "Suez & Red Sea pentatonic plucked folk lyre (type: nile, kind: simsimiyya) with live breath, drone & maqam.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nile",
+        "nile": {
+          "kind": "simsimiyya",
+          "breath": 0.68,
+          "drone": 0.52,
+          "maqam": 0.56,
+          "desert": 0.62,
+          "sustain": 0.76,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.84 r=170ms"
+  }
+}

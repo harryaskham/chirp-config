@@ -1,0 +1,20 @@
+{
+  "about": "Veracruz jawbone rattling-teeth & hollow-thump percussion (type: jarocho, kind: quijada) with live rasgueo, chorus & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "jarocho",
+        "jarocho": {
+          "kind": "quijada",
+          "rasgueo": 0.72,
+          "chorus": 0.54,
+          "bite": 0.66,
+          "cedar": 0.58,
+          "sustain": 0.66,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=2ms d=130ms s=0.70 r=140ms"
+  }
+}

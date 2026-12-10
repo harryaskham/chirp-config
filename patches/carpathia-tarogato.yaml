@@ -1,0 +1,20 @@
+{
+  "about": "Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "carpathia",
+        "carpathia": {
+          "kind": "tarogato",
+          "breath": 0.72,
+          "overblow": 0.6,
+          "drone": 0.36,
+          "valley": 0.58,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=10ms d=160ms s=0.84 r=180ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Veracruz deep 4-string carved cedar acoustic bass guitar (type: jarocho, kind: leona) with live rasgueo, chorus & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "jarocho",
+        "jarocho": {
+          "kind": "leona",
+          "rasgueo": 0.72,
+          "chorus": 0.46,
+          "bite": 0.48,
+          "cedar": 0.72,
+          "sustain": 0.78,
+          "spread": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.86 r=180ms"
+  }
+}

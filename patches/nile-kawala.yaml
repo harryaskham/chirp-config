@@ -1,0 +1,20 @@
+{
+  "about": "Egyptian oblique 6-hole smoky cane end-blown flute (type: nile, kind: kawala) with live breath, drone & maqam.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nile",
+        "nile": {
+          "kind": "kawala",
+          "breath": 0.66,
+          "drone": 0.42,
+          "maqam": 0.6,
+          "desert": 0.68,
+          "sustain": 0.78,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=16ms d=180ms s=0.86 r=210ms"
+  }
+}

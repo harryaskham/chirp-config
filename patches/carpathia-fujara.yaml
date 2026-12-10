@@ -1,0 +1,20 @@
+{
+  "about": "Slovak 1.7 m pastoral bass overtone fipple flute (type: carpathia, kind: fujara) with live breath, overblow & drone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "carpathia",
+        "carpathia": {
+          "kind": "fujara",
+          "breath": 0.68,
+          "overblow": 0.56,
+          "drone": 0.44,
+          "valley": 0.64,
+          "sustain": 0.76,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=18ms d=180ms s=0.86 r=220ms"
+  }
+}

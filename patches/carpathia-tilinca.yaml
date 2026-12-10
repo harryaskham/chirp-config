@@ -1,0 +1,20 @@
+{
+  "about": "Carpathian holeless harmonic overtone elder-bark flute (type: carpathia, kind: tilinca) with live breath, overblow & drone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "carpathia",
+        "carpathia": {
+          "kind": "tilinca",
+          "breath": 0.66,
+          "overblow": 0.64,
+          "drone": 0.42,
+          "valley": 0.68,
+          "sustain": 0.78,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=14ms d=180ms s=0.86 r=200ms"
+  }
+}

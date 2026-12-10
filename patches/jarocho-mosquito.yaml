@@ -1,0 +1,20 @@
+{
+  "about": "Veracruz bright soprano requinto cedar jarana (type: jarocho, kind: mosquito) with live rasgueo, chorus & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "jarocho",
+        "jarocho": {
+          "kind": "mosquito",
+          "rasgueo": 0.68,
+          "chorus": 0.64,
+          "bite": 0.64,
+          "cedar": 0.6,
+          "sustain": 0.72,
+          "spread": 0.68
+        }
+      }
+    ],
+    "amp": "a=3ms d=150ms s=0.80 r=150ms"
+  }
+}

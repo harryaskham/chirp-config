@@ -1,0 +1,20 @@
+{
+  "about": "Nubian skin-belly 5-string bowl lyre with buzzing resonance (type: nile, kind: kissar) with live breath, drone & maqam.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nile",
+        "nile": {
+          "kind": "kissar",
+          "breath": 0.7,
+          "drone": 0.58,
+          "maqam": 0.52,
+          "desert": 0.64,
+          "sustain": 0.76,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.84 r=170ms"
+  }
+}

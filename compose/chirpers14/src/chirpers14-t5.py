@@ -463,20 +463,20 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Arctic, Iberia, Cajun & Broadcast",
+            "title": "Motorik 9/8 Carnival — Carpathia, Jarocho, Nile, Jugband & Klezmer",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v19 (live z121 pin 526ece25): 380-beat (195.4 s) G-Major Motorik / 9/8 "
-            "E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian valley upgraded "
-            "with evolving 4-bar Neu!-style octave/fifth motorik basslines and evolving 4-bar "
-            "percussion interplay, showcasing all 20/20 verified newly live z121 modes: "
-            "arctic-* x5 patches (topshur, igil, shoor, qilaut, chatkhan), iberia-* x5 patches "
-            "(alboka, dulzaina, txistu, rabel, zambomba), inline cajun x5 (washtub in motorik bass, "
-            "lapsteel, cajunfiddle, frottoir, titfer), and all 5 broadcast FX modes (piratefm, "
-            "mediumwave, vinylradio, walkie, dubcast)."
+            "Demo Tape t5 v20 (live z122 pin f4dd0658): 380-beat (195.4 s) G-Major Motorik / 9/8 "
+            "E-Harmonic-Minor Carnival / 4/4 G-Mixolydian / 3/4 hushed Ab-Lydian valley with "
+            "evolving 4-bar motorik basslines and percussion interplay, deploying 15 new "
+            "libguard-clean library patches (carpathia-* x5, jarocho-* x5, nile-* x5) and "
+            "showcasing all 25/25 verified newly live z122 modes: carpathia (fujara, tarogato, "
+            "kobza, gardon, tilinca), jarocho (jarana, leona, mosquito, marimbol, quijada), "
+            "nile (simsimiyya, arghul, kawala, mizmar, kissar), jugband (stonejug, stovepipe, "
+            "cigarbox, banjolele, spoons), and klezmer (poyk, bariton, krekhts, fidl, tsimbl)."
         ),
         "event_stable": True,
         "tempo": [
@@ -489,166 +489,163 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "cajun-lapsteel-mediumwave",
-                "gain": "-5.6dB",
+                "name": "klezmer-krekhts-jugband-cigarbox",
+                "gain": "-6.0dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "lapsteel", "porch": 0.60, "sustain": 0.80, "spread": 0.66, "swamp": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.62, "twang": 0.62},
-                        }],
-                        "amp": "a=8ms d=190ms s=0.86 r=180ms",
+                        "layers": [
+                            {"type": "klezmer", "level": 0.72, "klezmer": {"kind": "krekhts", "cry": {"value": 0.54, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.58, "wood": 0.62, "shtetl": 0.58, "sustain": 0.78, "spread": 0.64}},
+                            {"type": "jugband", "level": 0.54, "jugband": {"kind": "cigarbox", "puff": 0.64, "wood": 0.60, "grit": 0.58, "alley": 0.56, "sustain": 0.74, "spread": 0.62}},
+                        ],
+                        "amp": "a=8ms d=180ms s=0.84 r=180ms",
                     },
-                    "fx": ["broadcast kind=mediumwave band=0.60 spread=0.66 drive=0.62 tune=0.64 squelch=0.38 mix=0.72"],
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.9), (136, 0.5), (200, 0.85), (248, 0.3), (320, 0.9), (380, 0.4)])}},
                 "score": t_g1.finish(),
             },
             {
-                "name": "cajun-cajunfiddle",
-                "gain": "-5.8dB",
+                "name": "klezmer-fidl-jugband-banjolele",
+                "gain": "-6.0dB",
                 "pan": 0.22,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "cajunfiddle", "porch": 0.62, "sustain": 0.82, "spread": 0.68, "swamp": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.28}]}, "bite": 0.60, "twang": 0.62},
-                        }],
-                        "amp": "a=14ms d=190ms s=0.86 r=190ms",
+                        "layers": [
+                            {"type": "klezmer", "level": 0.72, "klezmer": {"kind": "fidl", "cry": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.56, "wood": 0.64, "shtetl": 0.60, "sustain": 0.80, "spread": 0.66}},
+                            {"type": "jugband", "level": 0.52, "jugband": {"kind": "banjolele", "puff": 0.66, "wood": 0.64, "grit": 0.52, "alley": 0.58, "sustain": 0.72, "spread": 0.66}},
+                        ],
+                        "amp": "a=10ms d=180ms s=0.84 r=180ms",
                     },
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.85), (248, 0.4), (320, 0.9), (380, 0.5)])}},
                 "score": t_g2.finish(),
             },
             {
-                "name": "cajun-frottoir-walkie",
+                "name": "nile-kissar-klezmer-tsimbl",
                 "gain": "-6.4dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "nile-kissar",
                     "synth": {
-                        "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "frottoir", "porch": 0.56, "sustain": 0.72, "spread": 0.66, "swamp": 0.62, "bite": 0.62, "twang": 0.58},
-                        }],
-                        "amp": "a=4ms d=170ms s=0.82 r=150ms",
+                        "layers": [
+                            {"type": "nile", "level": 0.72, "nile": {"kind": "kissar", "breath": 0.68, "drone": 0.54, "maqam": 0.52, "desert": 0.62, "sustain": 0.76, "spread": 0.62}},
+                            {"type": "klezmer", "level": 0.54, "klezmer": {"kind": "tsimbl", "cry": 0.50, "bite": 0.62, "wood": 0.64, "shtetl": 0.56, "sustain": 0.74, "spread": 0.66}},
+                        ],
+                        "amp": "a=4ms d=170ms s=0.82 r=160ms",
                     },
-                    "fx": ["broadcast kind=walkie band=0.58 spread=0.64 drive=0.58 tune=0.60 squelch=0.36 mix=0.68"],
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "cajun-titfer",
+                "name": "klezmer-bariton-jugband-stovepipe",
                 "gain": "-6.2dB",
                 "pan": 0.18,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "titfer", "porch": 0.58, "sustain": 0.78, "spread": 0.68, "swamp": 0.60, "bite": 0.56, "twang": 0.60},
-                        }],
-                        "amp": "a=4ms d=180ms s=0.84 r=170ms",
+                        "layers": [
+                            {"type": "klezmer", "level": 0.70, "klezmer": {"kind": "bariton", "cry": 0.52, "bite": 0.56, "wood": 0.62, "shtetl": 0.60, "sustain": 0.78, "spread": 0.62}},
+                            {"type": "jugband", "level": 0.56, "jugband": {"kind": "stovepipe", "puff": 0.68, "wood": 0.56, "grit": 0.54, "alley": 0.60, "sustain": 0.76, "spread": 0.58}},
+                        ],
+                        "amp": "a=8ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "arctic-topshur-piratefm",
+                "name": "carpathia-kobza",
                 "gain": "-5.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "arctic-topshur",
+                    "extends": "carpathia-kobza",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "topshur", "stroke": 0.70, "drone": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.26}]}, "frost": 0.58, "cedar": 0.68, "sustain": 0.80, "spread": 0.66},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "kobza", "breath": 0.68, "overblow": 0.54, "drone": {"value": 0.46, "mod": [{"src": "auto.x", "amount": 0.24}]}, "valley": 0.58, "sustain": 0.74, "spread": 0.64},
                         }],
-                        "amp": "a=4ms d=180ms s=0.84 r=170ms",
+                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
                     },
-                    "fx": ["broadcast kind=piratefm band=0.62 spread=0.68 drive=0.62 tune=0.64 squelch=0.36 mix=0.70"],
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.85), (248, 0.4), (380, 0.8)])}},
                 "score": t_clarsach.finish(),
             },
-            {"name": "arctic-igil", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "arctic-igil"}, "score": t_paraguay.finish()},
+            {"name": "nile-arghul", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "nile-arghul"}, "score": t_paraguay.finish()},
             {
-                "name": "arctic-shoor",
-                "gain": "-6.0dB",
+                "name": "carpathia-fujara",
+                "gain": "-5.8dB",
                 "pan": 0.16,
                 "patch": {
-                    "extends": "arctic-shoor",
+                    "extends": "carpathia-fujara",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "shoor", "stroke": 0.68, "drone": 0.44, "frost": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.28}]}, "cedar": 0.66, "sustain": 0.82, "spread": 0.68},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "fujara", "breath": 0.66, "overblow": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.26}]}, "drone": 0.44, "valley": 0.64, "sustain": 0.76, "spread": 0.62},
                         }],
-                        "amp": "a=14ms d=190ms s=0.86 r=190ms",
+                        "amp": "a=14ms d=180ms s=0.86 r=200ms",
                     },
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.9), (320, 0.85), (380, 0.4)])}},
                 "score": t_konghou.finish(),
             },
-            {"name": "arctic-qilaut", "gain": "-6.0dB", "pan": 0.16, "patch": {"extends": "arctic-qilaut"}, "score": t_baroque.finish()},
-            {"name": "arctic-chatkhan", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "arctic-chatkhan"}, "score": t_saung.finish()},
+            {"name": "carpathia-tilinca", "gain": "-6.0dB", "pan": 0.16, "patch": {"extends": "carpathia-tilinca"}, "score": t_baroque.finish()},
+            {"name": "jarocho-jarana", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "jarocho-jarana"}, "score": t_saung.finish()},
             {
-                "name": "iberia-alboka-vinylradio",
-                "gain": "-5.8dB",
+                "name": "jarocho-mosquito",
+                "gain": "-6.0dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "iberia-alboka",
+                    "extends": "jarocho-mosquito",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.26}]}, "bite": 0.54, "plaza": 0.64, "sustain": 0.84, "spread": 0.66},
+                            "type": "jarocho",
+                            "jarocho": {"kind": "mosquito", "rasgueo": 0.68, "chorus": {"value": 0.52, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.60, "cedar": 0.60, "sustain": 0.72, "spread": 0.68},
                         }],
-                        "amp": "a=14ms d=190ms s=0.88 r=180ms",
+                        "amp": "a=3ms d=150ms s=0.80 r=150ms",
                     },
-                    "fx": ["broadcast kind=vinylradio band=0.64 spread=0.66 drive=0.58 tune=0.64 squelch=0.34 mix=0.72"],
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.25), (136, 0.85), (248, 0.35), (380, 0.85)])}},
                 "score": t_santur.finish(),
             },
             {
-                "name": "iberia-dulzaina",
-                "gain": "-6.2dB",
+                "name": "carpathia-tarogato",
+                "gain": "-6.0dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "iberia-dulzaina",
+                    "extends": "carpathia-tarogato",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "dulzaina", "pressure": {"value": 0.58, "mod": [{"src": "auto.x", "amount": 0.26}]}, "drone": 0.44, "bite": 0.56, "plaza": 0.66, "sustain": 0.82, "spread": 0.66},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "tarogato", "breath": {"value": 0.58, "mod": [{"src": "auto.x", "amount": 0.24}]}, "overblow": 0.56, "drone": 0.36, "valley": 0.58, "sustain": 0.74, "spread": 0.58},
                         }],
-                        "amp": "a=12ms d=180ms s=0.86 r=170ms",
+                        "amp": "a=10ms d=160ms s=0.84 r=180ms",
                     },
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.2), (136, 0.9), (320, 0.8), (380, 0.4)])}},
                 "score": t_kamancheh.finish(),
             },
-            {"name": "iberia-txistu", "gain": "-6.0dB", "pan": -0.14, "patch": {"extends": "iberia-txistu"}, "score": t_rebab.finish()},
-            {"name": "iberia-rabel", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "iberia-rabel"}, "score": t_tanbur.finish()},
-            {"name": "iberia-zambomba", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "iberia-zambomba"}, "score": t_cumbus.finish()},
-            {"name": "arctic-qilaut-claypulse", "gain": "-6.6dB", "pan": -0.22, "patch": {"extends": "arctic-qilaut"}, "score": t_ghatam.finish()},
-            {"name": "iberia-zambomba-carnival", "gain": "-6.2dB", "pan": 0.22, "patch": {"extends": "iberia-zambomba"}, "score": t_tombak.finish()},
+            {"name": "nile-kawala", "gain": "-6.0dB", "pan": -0.14, "patch": {"extends": "nile-kawala"}, "score": t_rebab.finish()},
+            {"name": "nile-simsimiyya", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "nile-simsimiyya"}, "score": t_tanbur.finish()},
+            {"name": "nile-mizmar", "gain": "-5.6dB", "pan": -0.18, "patch": {"extends": "nile-mizmar"}, "score": t_cumbus.finish()},
+            {"name": "carpathia-gardon-pulse", "gain": "-6.6dB", "pan": -0.22, "patch": {"extends": "carpathia-gardon"}, "score": t_ghatam.finish()},
+            {"name": "jarocho-quijada-carnival", "gain": "-6.2dB", "pan": 0.22, "patch": {"extends": "jarocho-quijada"}, "score": t_tombak.finish()},
             {
-                "name": "cajun-frottoir-pulse",
-                "gain": "-7.0dB",
+                "name": "jugband-spoons-klezmer-poyk",
+                "gain": "-6.8dB",
                 "pan": -0.24,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "frottoir", "porch": 0.54, "sustain": 0.70, "spread": 0.68, "swamp": 0.64, "bite": 0.60, "twang": 0.58},
-                        }],
-                        "amp": "a=2ms d=160ms s=0.80 r=140ms",
+                        "layers": [
+                            {"type": "jugband", "level": 0.68, "jugband": {"kind": "spoons", "puff": 0.64, "wood": 0.58, "grit": 0.60, "alley": 0.56, "sustain": 0.64, "spread": 0.64}},
+                            {"type": "klezmer", "level": 0.62, "klezmer": {"kind": "poyk", "cry": 0.44, "bite": 0.56, "wood": 0.66, "shtetl": 0.58, "sustain": 0.68, "spread": 0.52}},
+                        ],
+                        "amp": "a=2ms d=150ms s=0.76 r=140ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
-            {"name": "arctic-chatkhan-flick", "gain": "-6.8dB", "pan": 0.24, "patch": {"extends": "arctic-chatkhan"}, "score": t_kanjira.finish()},
-            {"name": "iberia-rabel-anchor", "gain": "-6.4dB", "pan": 0.0, "patch": {"extends": "iberia-rabel"}, "score": t_pakhawaj.finish()},
+            {"name": "jarocho-marimbol-pulse", "gain": "-6.4dB", "pan": 0.24, "patch": {"extends": "jarocho-marimbol"}, "score": t_kanjira.finish()},
+            {"name": "jarocho-leona-anchor", "gain": "-6.2dB", "pan": 0.0, "patch": {"extends": "jarocho-leona"}, "score": t_pakhawaj.finish()},
             {
-                "name": "motorik-bass-cajun-washtub",
+                "name": "motorik-bass-jugband-stonejug",
                 "gain": "-1.0dB",
                 "pan": 0.0,
                 "patch": {
@@ -656,11 +653,10 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.85},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.74, "spread": 0.0, "tone": 0.56, "growl": 0.44, "mute": 0.16}},
-                            {"type": "cajun", "level": 0.68, "cajun": {"kind": "washtub", "porch": 0.52, "sustain": 0.78, "spread": 0.48, "swamp": 0.60, "bite": 0.62, "twang": 0.56}},
+                            {"type": "jugband", "level": 0.66, "jugband": {"kind": "stonejug", "puff": 0.68, "wood": 0.64, "grit": 0.48, "alley": 0.60, "sustain": 0.76, "spread": 0.44}},
                         ],
                         "amp": "a=4ms d=180ms s=0.86 r=140ms",
                     },
-                    "fx": ["broadcast kind=dubcast band=0.62 spread=0.52 drive=0.58 tune=0.60 squelch=0.30 mix=0.74"],
                 },
                 "score": t_bass.finish(),
             },

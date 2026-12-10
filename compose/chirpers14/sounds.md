@@ -1489,3 +1489,8 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/cajun-cajunfiddle.yaml` | `type: cajun` | `cajunfiddle` | Acadiana rosin-heavy double-stop swamp fiddle with nasal spruce bite | `chirpers14-t2` v29 |
 | `patches/cajun-frottoir.yaml` | `type: cajun` | `frottoir` | Corrugated stainless-steel Zydeco vest rubboard scraped with rapid bottle-opener cadence | `chirpers14-t2` v29 |
 | `patches/cajun-titfer.yaml` | `type: cajun` | `titfer` | Hand-forged Acadia iron *t-fer* triangle ringing with crisp porch-dance overtones | `chirpers14-t2` v29 |
+
+- **z122 library patches (chirper-zero, additive, libguard-clean, pin `f4dd0658`):**
+  - `carpathia-fujara`, `carpathia-tarogato`, `carpathia-kobza`, `carpathia-gardon`, `carpathia-tilinca` (`type: carpathia`, live `breath`/`overblow`/`drone`).
+  - `jarocho-jarana`, `jarocho-leona`, `jarocho-mosquito`, `jarocho-marimbol`, `jarocho-quijada` (`type: jarocho`, live `rasgueo`/`chorus`/`bite`).
+  - `nile-simsimiyya`, `nile-arghul`, `nile-kawala`, `nile-mizmar`, `nile-kissar` (`type: nile`, live `breath`/`drone`/`maqam`).

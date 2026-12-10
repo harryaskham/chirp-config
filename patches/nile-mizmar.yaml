@@ -1,0 +1,20 @@
+{
+  "about": "Upper Egyptian piercing wooden conical double-reed shawm (type: nile, kind: mizmar) with live breath, drone & maqam.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nile",
+        "nile": {
+          "kind": "mizmar",
+          "breath": 0.72,
+          "drone": 0.48,
+          "maqam": 0.62,
+          "desert": 0.6,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=8ms d=160ms s=0.84 r=170ms"
+  }
+}

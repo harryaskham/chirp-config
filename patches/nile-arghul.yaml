@@ -1,0 +1,20 @@
+{
+  "about": "Egyptian double-pipe cane single-reed horn with bass drone (type: nile, kind: arghul) with live breath, drone & maqam.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nile",
+        "nile": {
+          "kind": "arghul",
+          "breath": 0.7,
+          "drone": 0.64,
+          "maqam": 0.58,
+          "desert": 0.64,
+          "sustain": 0.78,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.86 r=190ms"
+  }
+}

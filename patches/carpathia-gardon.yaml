@@ -1,0 +1,20 @@
+{
+  "about": "Transylvanian struck cello-percussion wooden bass drum (type: carpathia, kind: gardon) with live breath, overblow & drone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "carpathia",
+        "carpathia": {
+          "kind": "gardon",
+          "breath": 0.74,
+          "overblow": 0.58,
+          "drone": 0.48,
+          "valley": 0.62,
+          "sustain": 0.68,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=2ms d=140ms s=0.72 r=140ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Veracruz large wooden box-lamellophone bass thumb piano (type: jarocho, kind: marimbol) with live rasgueo, chorus & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "jarocho",
+        "jarocho": {
+          "kind": "marimbol",
+          "rasgueo": 0.74,
+          "chorus": 0.44,
+          "bite": 0.52,
+          "cedar": 0.74,
+          "sustain": 0.76,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "a=3ms d=180ms s=0.84 r=180ms"
+  }
+}
