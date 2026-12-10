@@ -43,15 +43,21 @@
           },
           {
             "kind": "peak",
+            "cutoff": "345Hz",
+            "q": 1.1,
+            "gain": "-4.0dB"
+          },
+          {
+            "kind": "peak",
             "cutoff": "650Hz",
             "q": 0.72,
-            "gain": "-7.0dB"
+            "gain": "-6.8dB"
           },
           {
             "kind": "highshelf",
             "cutoff": "3200Hz",
             "q": 0.707,
-            "gain": "+11.5dB"
+            "gain": "+11.8dB"
           },
           {
             "kind": "highshelf",
@@ -63,7 +69,7 @@
       },
       {
         "type": "gain",
-        "gain": "+10.4dB"
+        "gain": "+11.0dB"
       },
       {
         "type": "limiter",
@@ -499,6 +505,42 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "hook_birotron_8track",
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "optical",
+              "optical": {
+                "kind": "birotron",
+                "motor": 0.42,
+                "tone": 0.66,
+                "splice": 0.36,
+                "grain": 0.3,
+                "warmth": 0.6,
+                "spread": 0.56
+              }
+            }
+          ],
+          "amp": "20ms 0 1 320ms"
+        },
+        "fx": [
+          {
+            "type": "echobox",
+            "kind": "pcm42",
+            "time": 0.44,
+            "feedback": 0.28,
+            "mod_depth": 0.28,
+            "tone": 0.68,
+            "spread": 0.46,
+            "mix": 0.32
+          }
+        ]
+      },
+      "gain": "-13.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.82 Bb3,D4,F4,A4/2b@0.80 G3,Bb3,D4,F4/2b@0.80 E3,G#3,B3,D4/2b@0.82 A3,C4,E4,G4/2b@0.80 E3,G#3,B3,D4/2b@0.78 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
       "name": "cathedral_kantele_mercury7",
       "patch": {
         "synth": {
@@ -593,6 +635,43 @@
       },
       "gain": "-16.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/6b@0.50 B3/6b@0.48 A3/6b@0.50 G3/6b@0.48 F3/6b@0.46 E3/6b@0.42 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_cristal_litho",
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "litho",
+              "litho": {
+                "kind": "cristal",
+                "mallet": 0.52,
+                "cavity": 0.72,
+                "decay": "2.4s",
+                "spread": 0.58,
+                "bow": 0.68,
+                "shake": 0.14,
+                "damp": 0.08
+              }
+            }
+          ],
+          "amp": "30ms 0 1 420ms"
+        },
+        "fx": [
+          {
+            "type": "shimmerbox",
+            "kind": "mercury7",
+            "shimmer": 0.52,
+            "decay": 0.62,
+            "tone": 0.66,
+            "mod_rate": 0.4,
+            "spread": 0.54,
+            "mix": 0.52
+          }
+        ]
+      },
+      "gain": "-16.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b B4/2b@0.54 A4/2.5b@0.50 r/1.5b G4/2b@0.52 E4/2.5b@0.48 r/1.5b C5/2b@0.54 B4/2.5b@0.50 r/1.5b A4/2b@0.50 G4/2.5b@0.46 r/1.5b F4/2b@0.48 E4/2.5b@0.44 r/2b E4/4b@0.40 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "switch_virginal_t1quote",

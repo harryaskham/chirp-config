@@ -402,6 +402,16 @@ tracks = [
         "gain": "-10.5dB",
         "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
     },
+    # 12b. 1977 Birotron B90 (`optical`) 8-track tape-loop melancholic string-flute purely in Hook B & exact Hook B'
+    {
+        "name": "hook_birotron_8track",
+        "patch": {
+            "synth": {"layers": [{"type": "optical", "optical": {"kind": "birotron", "motor": 0.42, "tone": 0.66, "splice": 0.36, "grain": 0.30, "warmth": 0.60, "spread": 0.56}}], "amp": "20ms 0 1 320ms"},
+            "fx": [{"type": "echobox", "kind": "pcm42", "time": 0.44, "feedback": 0.28, "mod_depth": 0.28, "tone": 0.68, "spread": 0.46, "mix": 0.32}],
+        },
+        "gain": "-13.0dB",
+        "score": rest(84) + WURLI_B_44 + rest(88) + WURLI_B_44 + rest(32),
+    },
     # 13. Cathedral Breakdown C (76 bpm 6/4, F Lydian-Noir): Hushed Finnish Kantele Harp Whispers
     {
         "name": "cathedral_kantele_mercury7",
@@ -428,6 +438,16 @@ tracks = [
         "patch": {"synth": {"layers": [{"type": "steppe", "steppe": {"kind": "sape", "body": 0.78, "sustain": 0.84, "spread": 0.48, "strum": 0.48, "bright": 0.52, "drone": 0.66}}], "amp": "16ms 0 1 360ms"}},
         "gain": "-16.5dB",
         "score": rest(128) + CATH_SAPE_36 + rest(128),
+    },
+    # 15b. Cathedral Breakdown C: 1952 Baschet Cristal (`litho`) Wet-Finger Bowed Glass Rods
+    {
+        "name": "cathedral_cristal_litho",
+        "patch": {
+            "synth": {"layers": [{"type": "litho", "litho": {"kind": "cristal", "mallet": 0.52, "cavity": 0.72, "decay": "2.4s", "spread": 0.58, "bow": 0.68, "shake": 0.14, "damp": 0.08}}], "amp": "30ms 0 1 420ms"},
+            "fx": [{"type": "shimmerbox", "kind": "mercury7", "shimmer": 0.52, "decay": 0.62, "tone": 0.66, "mod_rate": 0.40, "spread": 0.54, "mix": 0.52}],
+        },
+        "gain": "-16.5dB",
+        "score": rest(128) + CATH_SULING_36 + rest(128),
     },
     # 16. Switch-Up D (96 bpm, C Phrygian): Earlykeys Virginal quoting t1's Cobweb Vinyl motif!
     {
@@ -496,12 +516,13 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
-                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-7.0dB"},
-                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+11.5dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-4.0dB"},
+                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-6.8dB"},
+                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+11.8dB"},
                     {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+3.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+10.4dB"},
+            {"type": "gain", "gain": "+11.0dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
