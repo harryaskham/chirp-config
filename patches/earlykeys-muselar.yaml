@@ -1,0 +1,20 @@
+{
+  "about": "17th-century Flemish Antwerp Ruckers muselar virginal \u2014 round midpoint pluck with flute-like warmth",
+  "synth": {
+    "layers": [
+      {
+        "type": "earlykeys",
+        "earlykeys": {
+          "kind": "muselar",
+          "quill": 0.58,
+          "choir": 0.52,
+          "damp": 0.18,
+          "case_wood": 0.76,
+          "room": 0.44,
+          "spread": 0.72
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.86 r=180ms"
+  }
+}

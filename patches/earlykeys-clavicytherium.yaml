@@ -1,0 +1,20 @@
+{
+  "about": "1480 Ulm Gothic upright vertical harpsichord \u2014 bright forward tower chime and cathedral salon air",
+  "synth": {
+    "layers": [
+      {
+        "type": "earlykeys",
+        "earlykeys": {
+          "kind": "clavicytherium",
+          "quill": 0.8,
+          "choir": 0.64,
+          "damp": 0.12,
+          "case_wood": 0.64,
+          "room": 0.54,
+          "spread": 0.78
+        }
+      }
+    ],
+    "amp": "a=2ms d=210ms s=0.86 r=220ms"
+  }
+}

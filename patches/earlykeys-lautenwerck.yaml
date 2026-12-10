@@ -1,0 +1,20 @@
+{
+  "about": "18th-century Bach gut-strung lute-harpsichord \u2014 warm spruce dome body and mellow gut fundamentals",
+  "synth": {
+    "layers": [
+      {
+        "type": "earlykeys",
+        "earlykeys": {
+          "kind": "lautenwerck",
+          "quill": 0.52,
+          "choir": 0.44,
+          "damp": 0.22,
+          "case_wood": 0.78,
+          "room": 0.42,
+          "spread": 0.7
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.86 r=190ms"
+  }
+}

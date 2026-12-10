@@ -1312,3 +1312,13 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/frameperc-riq.yaml` | `type: frameperc` | `riq` | Arabic/Egyptian inlaid rosewood tambourine with taut skin & brass zills | `chirpers14-t8` v3 |
 | `patches/frameperc-kanjira.yaml` | `type: frameperc` | `kanjira` | South Indian jackfruit-frame hand drum with elastic gumki palm pitch dip | `chirpers14-t8` v3 |
 | `patches/frameperc-pakhawaj.yaml` | `type: frameperc` | `pakhawaj` | North Indian Dhrupad ancient wet-dough barrel drum with booming bass ring | `chirpers14-t8` v3 |
+
+## Early Historical Keyboards (`earlykeys`, pin `efd14ad5`)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/earlykeys-virginal.yaml` | `type: earlykeys` | `virginal` | 16th-c Italian cypress virginal with crisp crow-quill pluck & open box ring | `chirpers14-t5` v10 |
+| `patches/earlykeys-muselar.yaml` | `type: earlykeys` | `muselar` | 17th-c Flemish Antwerp Ruckers muselar plucked near string midpoint | `chirpers14-t5` v10 |
+| `patches/earlykeys-lautenwerck.yaml` | `type: earlykeys` | `lautenwerck` | 18th-c Bach gut-strung lute-harpsichord with warm spruce dome body | `chirpers14-t5` v10 |
+| `patches/earlykeys-tangentpiano.yaml` | `type: earlykeys` | `tangentpiano` | 1777 Spath & Schmahl Tangentenflugel unpadded hardwood slip-strike keyboard | `chirpers14-t5` v10 |
+| `patches/earlykeys-clavicytherium.yaml` | `type: earlykeys` | `clavicytherium` | 1480 Ulm Gothic upright vertical harpsichord with forward tower chime | `chirpers14-t5` v10 |

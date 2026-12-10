@@ -1,0 +1,20 @@
+{
+  "about": "1777 Spath and Schmahl Tangentenflugel \u2014 unpadded hardwood slip-strike expressive classical keyboard",
+  "synth": {
+    "layers": [
+      {
+        "type": "earlykeys",
+        "earlykeys": {
+          "kind": "tangentpiano",
+          "quill": 0.72,
+          "choir": 0.56,
+          "damp": 0.16,
+          "case_wood": 0.7,
+          "room": 0.44,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=190ms s=0.84 r=170ms"
+  }
+}

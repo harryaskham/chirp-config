@@ -1,0 +1,20 @@
+{
+  "about": "16th-century Italian cypress virginal \u2014 crystalline crow-quill treble pluck and open box ring",
+  "synth": {
+    "layers": [
+      {
+        "type": "earlykeys",
+        "earlykeys": {
+          "kind": "virginal",
+          "quill": 0.76,
+          "choir": 0.48,
+          "damp": 0.14,
+          "case_wood": 0.68,
+          "room": 0.4,
+          "spread": 0.74
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.84 r=160ms"
+  }
+}
