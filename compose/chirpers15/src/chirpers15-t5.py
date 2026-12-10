@@ -262,7 +262,7 @@ def build_song() -> dict:
         t_yunost.add(s1_ch[bar % 4], 3.4, 0.60)
     for bar in (0, 2, 4, 6):
         t_brass.seek(S1 + bar * 4 + 0.5)
-        t_brass.add(["D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.64)
+        t_brass.add(["D2,D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.64)
 
     # S2 (A, 92 bpm 4/4, 16 bars): crooked Hungarian-minor brass hook + Yunost chords + kulintang chops!
     brass_hook = [
@@ -271,9 +271,16 @@ def build_song() -> dict:
         (4.0, "D4", 0.46, 0.80), (4.58, "C#5", 0.62, 0.86), (5.36, "Bb4", 0.48, 0.80),
         (6.06, "A4", 0.46, 0.76), (6.72, "G#4", 0.44, 0.74), (7.28, "F4", 0.52, 0.78),
     ]
+    brass_answer = [
+        (0.0, "D4", 0.52, 0.84), (0.60, "E4", 0.42, 0.74), (1.10, "F4", 0.50, 0.80),
+        (1.72, "G#4", 0.68, 0.86), (2.56, "A4", 0.54, 0.82), (3.22, "G#4", 0.58, 0.78),
+        (4.0, "F4", 0.48, 0.80), (4.60, "A4", 0.56, 0.84), (5.32, "C#5", 0.52, 0.86),
+        (6.02, "Bb4", 0.46, 0.78), (6.68, "G#4", 0.46, 0.76), (7.28, "E4", 0.50, 0.76),
+    ]
     for rep in range(8):
         b0 = S2 + rep * 8
-        for off, p, d, v in brass_hook:
+        phrase = brass_answer if rep in (3, 7) else brass_hook
+        for off, p, d, v in phrase:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
@@ -434,7 +441,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v5 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v7 ('Bramble & Brass') on live z117 pin 7f14fe03: weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -454,7 +461,7 @@ def build_song() -> dict:
             # --- 1. SUB & ACOUSTIC-360 BASS ---
             {
                 "name": "bramble-sub-808",
-                "gain": "-9.2dB",
+                "gain": "-8.2dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -474,7 +481,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-bass-a360",
-                "gain": "-6.4dB",
+                "gain": "-5.8dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "bassamp-acoustic360",
@@ -796,14 +803,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+6.4dB",
+                "gain gain=+6.2dB",
                 "width width=0.74 mono_below=140Hz",
-                "filter kind=hp cutoff=42Hz",
-                "filter kind=peak cutoff=78Hz q=0.80 gain=5.8dB",
-                "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
-                "filter kind=peak cutoff=1350Hz q=1.05 gain=1.6dB",
-                "filter kind=highshelf cutoff=4600Hz gain=-1.4dB",
-                "filter kind=highshelf cutoff=10500Hz gain=-3.2dB",
+                "filter kind=hp cutoff=38Hz",
+                "filter kind=peak cutoff=70Hz q=0.82 gain=6.6dB",
+                "filter kind=peak cutoff=342Hz q=1.20 gain=-9.6dB",
+                "filter kind=peak cutoff=1350Hz q=1.05 gain=1.0dB",
+                "filter kind=highshelf cutoff=4000Hz gain=-3.2dB",
+                "filter kind=highshelf cutoff=9500Hz gain=-4.8dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
