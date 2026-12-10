@@ -89,11 +89,22 @@ def build_song() -> dict:
                 t_bass.seek(b0 + off)
                 t_bass.add(rb, d * 0.85, v * 0.88)
         else:
-            for off, d, v in [(0.0, 1.05, 0.96), (1.36, 0.42, 0.80), (2.26, 0.58, 0.90), (3.12, 0.64, 0.84)]:
+            m4 = bar % 4
+            lr = a_sub[(bar + 1) % 8]
+            lrb = a_bs[(bar + 1) % 8]
+            if m4 == 0:
+                seq = [(0.0, r, rb, 1.05, 0.96), (1.36, r, rb, 0.42, 0.80), (2.26, r, rb, 0.58, 0.90), (3.12, r, rb, 0.64, 0.84)]
+            elif m4 == 1:
+                seq = [(0.0, r, rb, 0.94, 0.94), (1.28, r, rb, 0.48, 0.82), (2.26, r, rb, 0.62, 0.90), (3.36, lr, lrb, 0.48, 0.84)]
+            elif m4 == 2:
+                seq = [(0.0, r, rb, 1.28, 0.98), (1.72, r, rb, 0.44, 0.82), (2.44, r, rb, 0.54, 0.88), (3.16, r, rb, 0.62, 0.86)]
+            else:
+                seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.84, lr, lrb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
+            for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(r, d, v)
+                t_sub.add(sr, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.82, v * 0.86)
+                t_bass.add(srb, d * 0.82, v * 0.86)
 
     # S3 (7/4 Crooked Kettle-Gong Breakdown, 80 bpm, 6 bars = 42 beats, hushed spooky contrast!)
     for bar in range(6):
@@ -118,22 +129,44 @@ def build_song() -> dict:
             t_bass.seek(b0)
             t_bass.add("A2", 2.4, 0.82)
         else:
-            for off, d, v in [(0.0, 0.84, 0.96), (1.06, 0.42, 0.82), (1.76, 0.64, 0.90), (2.72, 0.46, 0.84), (3.36, 0.48, 0.86)]:
+            m4 = bar % 4
+            lr = b_sub[(bar + 1) % 8]
+            lrb = b_bs[(bar + 1) % 8]
+            if m4 == 0:
+                seq = [(0.0, r, rb, 0.84, 0.96), (1.06, r, rb, 0.42, 0.82), (1.76, r, rb, 0.64, 0.90), (2.72, r, rb, 0.46, 0.84), (3.36, r, rb, 0.48, 0.86)]
+            elif m4 == 1:
+                seq = [(0.0, r, rb, 1.10, 0.96), (1.46, r, rb, 0.50, 0.84), (2.34, r, rb, 0.62, 0.90), (3.34, lr, lrb, 0.48, 0.84)]
+            elif m4 == 2:
+                seq = [(0.0, r, rb, 0.78, 0.98), (0.98, r, rb, 0.42, 0.80), (1.78, r, rb, 0.74, 0.92), (2.86, r, rb, 0.68, 0.86)]
+            else:
+                seq = [(0.0, r, rb, 0.86, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lr, lrb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lr, lrb, 0.44, 0.86)]
+            for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(r, d, v)
+                t_sub.add(sr, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.80, v * 0.86)
+                t_bass.add(srb, d * 0.80, v * 0.86)
 
     # S5 (A' full brass & synth reprise, 92 bpm 4/4, 16 bars)
     for bar in range(16):
         b0 = S5 + bar * 4
         r = a_sub[bar % 8]
         rb = a_bs[bar % 8]
-        for off, d, v in [(0.0, 1.05, 0.96), (1.36, 0.42, 0.80), (2.26, 0.58, 0.92), (3.12, 0.64, 0.84)]:
+        m4 = (bar + 2) % 4
+        lr = a_sub[(bar + 1) % 8]
+        lrb = a_bs[(bar + 1) % 8]
+        if m4 == 0:
+            seq = [(0.0, r, rb, 1.05, 0.96), (1.36, r, rb, 0.42, 0.80), (2.26, r, rb, 0.58, 0.92), (3.12, r, rb, 0.64, 0.84)]
+        elif m4 == 1:
+            seq = [(0.0, r, rb, 0.94, 0.96), (1.28, r, rb, 0.48, 0.82), (2.26, r, rb, 0.62, 0.92), (3.36, lr, lrb, 0.48, 0.86)]
+        elif m4 == 2:
+            seq = [(0.0, r, rb, 1.28, 0.98), (1.72, r, rb, 0.44, 0.84), (2.44, r, rb, 0.54, 0.90), (3.16, r, rb, 0.62, 0.86)]
+        else:
+            seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.06, r, rb, 0.56, 0.92), (2.84, lr, lrb, 0.46, 0.86), (3.44, r, rb, 0.42, 0.84)]
+        for off, sr, srb, d, v in seq:
             t_sub.seek(b0 + off)
-            t_sub.add(r, d, v)
+            t_sub.add(sr, d, v)
             t_bass.seek(b0 + off)
-            t_bass.add(rb, d * 0.82, v * 0.88)
+            t_bass.add(srb, d * 0.82, v * 0.88)
 
     # S6 (69 bpm half-speed drag coda, 8 bars = 32 beats — ends by beat 286 for silent tail!)
     for bar in range(4):
@@ -164,20 +197,30 @@ def build_song() -> dict:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.20, v)
         else:
-            k_hits = [(0.0, "C2", 0.96), (1.08, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.92), (3.08, "D3", 0.82)]
-            if bar % 2 == 1:
-                k_hits.append((2.76, "C2", 0.70))
-                k_hits.sort(key=lambda z: z[0])
+            m4 = bar % 4
+            if m4 == 0:
+                k_hits = [(0.0, "C2", 0.96), (1.08, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.92), (3.08, "D3", 0.82)]
+                h_hits = [(0.0, "F#4", 0.70), (0.60, "F#4", 0.46), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.50), (2.02, "F#4", 0.68), (2.60, "F#4", 0.44), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.58)]
+                p_hits = [(0.34, "D4", 0.56), (0.78, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.56), (3.36, "G3", 0.60), (3.72, "D4", 0.54)]
+            elif m4 == 1:
+                k_hits = [(0.0, "C2", 0.94), (0.76, "C2", 0.68), (1.08, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.90), (2.76, "C2", 0.72), (3.08, "D3", 0.84)]
+                h_hits = [(0.0, "F#4", 0.68), (1.08, "D3,F#4", 0.94), (1.42, "D3", 0.44), (2.02, "F#4", 0.66), (2.62, "A4", 0.54), (3.08, "D3,F#4", 0.96), (3.64, "F#4", 0.48)]
+                p_hits = [(0.52, "G3", 0.58), (1.72, "D4", 0.64), (2.78, "G3", 0.58), (3.36, "D4", 0.60)]
+            elif m4 == 2:
+                k_hits = [(0.0, "C2", 0.98), (1.08, "D3", 0.80), (1.82, "C2", 0.74), (2.26, "C2", 0.92), (3.08, "D3", 0.84), (3.72, "C2", 0.68)]
+                h_hits = [(0.0, "F#4", 0.72), (0.36, "F#4", 0.42), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.52), (2.02, "A4", 0.58), (3.08, "D3,F#4", 0.96), (3.62, "F#4", 0.50)]
+                p_hits = [(0.34, "D4", 0.60), (0.78, "G3", 0.56), (2.37, "G3", 0.62), (3.36, "G3", 0.58), (3.72, "D4", 0.56)]
+            else:
+                k_hits = [(0.0, "C2", 0.96), (1.08, "D3", 0.82), (1.36, "C2", 0.76), (2.26, "C2", 0.90), (2.76, "C2", 0.72), (3.08, "D3", 0.88), (3.54, "D3", 0.68)]
+                h_hits = [(0.0, "F#4", 0.70), (0.60, "F#4", 0.48), (1.08, "D3,F#4", 0.96), (1.62, "F#4", 0.52), (2.02, "F#4", 0.70), (2.78, "F#4", 0.52), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.64)]
+                p_hits = [(0.34, "D4", 0.58), (1.36, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.60), (3.36, "G3", 0.64), (3.72, "D4", 0.58)]
             for off, note, v in k_hits:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
-            for off, note, v in [
-                (0.0, "F#4", 0.70), (0.60, "F#4", 0.46), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.50),
-                (2.02, "F#4", 0.68), (2.60, "F#4", 0.44), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.58),
-            ]:
+            for off, note, v in h_hits:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.18, v)
-            for off, p, v in [(0.34, "D4", 0.56), (0.78, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.56), (3.36, "G3", 0.60), (3.72, "D4", 0.54)]:
+            for off, p, v in p_hits:
                 t_perc.seek(b0 + off)
                 t_perc.add(p, 0.18, v)
 
@@ -441,7 +484,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v10 ('Bramble & Brass') on live z121 pin 526ece25: strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v11 ('Bramble & Brass') on live z121 pin 526ece25: strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -726,7 +769,7 @@ def build_song() -> dict:
             },
             {
                 "name": "tack-ampico-chops",
-                "gain": "-0.5dB",
+                "gain": "+1.7dB",
                 "pan": 0.28,
                 "patch": {
                     "synth": {
