@@ -1,0 +1,26 @@
+{
+  "about": "1973 BBC Radio 1 session broadcast desk with rumble cut, smooth AGC & presence on Philicorda organ",
+  "synth": {
+    "layers": [
+      {
+        "type": "comboorgan",
+        "comboorgan": {
+          "kind": "philicorda"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "broadcast",
+      "kind": "vinylradio",
+      "band": 0.58,
+      "spread": 0.72,
+      "drive": 0.66,
+      "tune": 0.62,
+      "squelch": 0.5,
+      "mix": 0.92
+    }
+  ]
+}

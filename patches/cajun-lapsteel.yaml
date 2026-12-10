@@ -1,0 +1,20 @@
+{
+  "about": "1936 bar-slide bayou lap steel guitar with smooth tone-bar pitch glide and warm magnetic pickup sustain",
+  "synth": {
+    "layers": [
+      {
+        "type": "cajun",
+        "cajun": {
+          "kind": "lapsteel",
+          "porch": 0.62,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "swamp": 0.64,
+          "bite": 0.62,
+          "twang": 0.6
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

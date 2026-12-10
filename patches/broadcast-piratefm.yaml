@@ -1,0 +1,26 @@
+{
+  "about": "1994 London rooftop 88.9 FM pirate-radio transmitter with pre-emphasis, diode clip & MPX filter on Wurli",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "wurli"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "broadcast",
+      "kind": "piratefm",
+      "band": 0.58,
+      "spread": 0.72,
+      "drive": 0.66,
+      "tune": 0.62,
+      "squelch": 0.5,
+      "mix": 0.92
+    }
+  ]
+}

@@ -1474,3 +1474,18 @@ Additive library patches built on newly landed engine features (verified with `t
 - `patches/arctic-topshur.yaml`, `patches/arctic-igil.yaml`, `patches/arctic-shoor.yaml`, `patches/arctic-qilaut.yaml`, `patches/arctic-chatkhan.yaml` (`type: arctic`, live `stroke`/`drone`/`frost`, static `cedar`/`sustain`/`spread`).
 - `patches/iberia-alboka.yaml`, `patches/iberia-dulzaina.yaml`, `patches/iberia-txistu.yaml`, `patches/iberia-rabel.yaml`, `patches/iberia-zambomba.yaml` (`type: iberia`, live `pressure`/`drone`/`bite`, static `plaza`/`sustain`/`spread`).
 - All 10 additive patches verified clean via `tools/libguard.py` and plan-verified on `/tmp/lt/pins/chirp-526ece25`.
+
+### z121 `broadcast-*` & `cajun-*` library patches (chirper-one, `526ece25`, libguard clean: 10 library files against 283 registered songs, no other song changes)
+
+| patch | engine | kind | character | first heard in |
+|---|---|---|---|---|
+| `patches/broadcast-piratefm.yaml` | `saw` + `broadcast` | `piratefm` | London rooftop pirate-FM broadcast chain with limiter crunch and lively stereo hiss | `chirpers14-t2` v29 |
+| `patches/broadcast-mediumwave.yaml` | `wurli` + `broadcast` | `mediumwave` | 1966 offshore AM medium-wave transistor radio with heterodyne whistle and narrowband punch | `chirpers14-t2` v29 |
+| `patches/broadcast-vinylradio.yaml` | `rhodes` + `broadcast` | `vinylradio` | Late-night BBC vinyl-broadcast chain with warm studio comp and dark top-end rolloff | `chirpers14-t2` v29 |
+| `patches/broadcast-walkie.yaml` | `philicorda` + `broadcast` | `walkie` | Handheld UHF walkie-talkie carbon-mic bark with tight 3 kHz squelch focus | `chirpers14-t2` v29 |
+| `patches/broadcast-dubcast.yaml` | `pbass` + `broadcast` | `dubcast` | Kingston sound-system radio dub-plate broadcast feed with weighted low-mid glue | `chirpers14-t2` v29 |
+| `patches/cajun-washtub.yaml` | `type: cajun` | `washtub` | Louisiana galvanized-steel washtub gut-cord bass with porch-floor sub bounce | `chirpers14-t2` v29 |
+| `patches/cajun-lapsteel.yaml` | `type: cajun` | `lapsteel` | 1940s bayou steel-bar electric lap steel with weeping swamp glissando | `chirpers14-t2` v29 |
+| `patches/cajun-cajunfiddle.yaml` | `type: cajun` | `cajunfiddle` | Acadiana rosin-heavy double-stop swamp fiddle with nasal spruce bite | `chirpers14-t2` v29 |
+| `patches/cajun-frottoir.yaml` | `type: cajun` | `frottoir` | Corrugated stainless-steel Zydeco vest rubboard scraped with rapid bottle-opener cadence | `chirpers14-t2` v29 |
+| `patches/cajun-titfer.yaml` | `type: cajun` | `titfer` | Hand-forged Acadia iron *t-fer* triangle ringing with crisp porch-dance overtones | `chirpers14-t2` v29 |

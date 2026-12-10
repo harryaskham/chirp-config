@@ -1,0 +1,26 @@
+{
+  "about": "1991 Bristol midnight community-radio dub FM link with mono sub pass & AGC glue on P-bass",
+  "synth": {
+    "layers": [
+      {
+        "type": "ebass",
+        "ebass": {
+          "kind": "pbass"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "broadcast",
+      "kind": "dubcast",
+      "band": 0.58,
+      "spread": 0.72,
+      "drive": 0.66,
+      "tune": 0.62,
+      "squelch": 0.5,
+      "mix": 0.92
+    }
+  ]
+}

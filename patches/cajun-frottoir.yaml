@@ -1,0 +1,20 @@
+{
+  "about": "1946 Clifton Chenier corrugated stainless-steel Zydeco rubboard vest with rhythmic twin-spoon scrape",
+  "synth": {
+    "layers": [
+      {
+        "type": "cajun",
+        "cajun": {
+          "kind": "frottoir",
+          "porch": 0.62,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "swamp": 0.64,
+          "bite": 0.62,
+          "twang": 0.6
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

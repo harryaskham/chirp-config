@@ -1,0 +1,26 @@
+{
+  "about": "1964 offshore Radio Caroline 4.5 kHz AM superheterodyne warm midrange broadcast on Rhodes",
+  "synth": {
+    "layers": [
+      {
+        "type": "epiano",
+        "epiano": {
+          "kind": "rhodes"
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  },
+  "fx": [
+    {
+      "type": "broadcast",
+      "kind": "mediumwave",
+      "band": 0.58,
+      "spread": 0.72,
+      "drive": 0.66,
+      "tune": 0.62,
+      "squelch": 0.5,
+      "mix": 0.92
+    }
+  ]
+}

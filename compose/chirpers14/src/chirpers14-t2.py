@@ -88,10 +88,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Radiolab, Maghreb, Siam & Alpen Suite — Splitbox, Radiolab, Maghreb, Siam & Alpen",
+        "title": "D-Dorian Cajun, Arctic, Iberia & Broadcast Suite — Broadcast, Cajun, Arctic & Iberia",
         "track": 2,
         "year": 2026,
-        "genre": "D-Dorian BBC Radiolab, Maghreb Gnawa, Siam, Alpen & Splitbox Rondo",
+        "genre": "D-Dorian Cajun, Arctic, Iberia & Broadcast Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 88, "meter": "4/4"},
@@ -116,37 +116,32 @@ song = {
         ]
     },
     "tracks": [
-        # 1. A & A' motif, chords & arps
-        {"name": "maghreb_imzad_motif", "patch": "maghreb-imzad", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "siam_khlui_a", "patch": "siam-khlui", "gain": "-9.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "maghreb_mandole_arp", "patch": "maghreb-mandole", "gain": "-9.0dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
-        {"name": "splitbox_lathecut_chords", "patch": "splitbox-lathecut", "gain": "-9.5dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
-        {"name": "splitbox_cellar_bass", "patch": "splitbox-cellar", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "maghreb_guembri_bass", "patch": "maghreb-guembri", "gain": "-7.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "siam_sawduang_pad", "patch": "siam-sawduang", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
-        {"name": "alpen_schwyzer_a", "patch": "alpen-schwyzer", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
-        # 2. Percussion in A, B, C 3/4, exact B' & A'
-        {"name": "maghreb_qraqeb_abc", "patch": "maghreb-qraqeb", "gain": "-10.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
-        {"name": "alpen_trychle_ab", "patch": "alpen-trychle", "gain": "-10.5dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
-        # 3. B & exact B' showcasing ALL remaining z120 modes
-        {"name": "maghreb_ghaita_b", "patch": "maghreb-ghaita", "gain": "-10.0dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "alpen_schalmei_b", "patch": "alpen-schalmei", "gain": "-10.5dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "alpen_buechel_b", "patch": "alpen-buechel", "gain": "-10.5dB", "score": rest(52) + ("D1/8b@0.80 " * 8) + rest(100) + ("D1/8b@0.80 " * 8) + rest(44)},
-        {"name": "alpen_raffele_b", "patch": "alpen-raffele", "gain": "-10.0dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "splitbox_ukgarage_b", "patch": "splitbox-ukgarage", "gain": "-10.0dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "splitbox_dubsplit_b", "patch": "splitbox-dubsplit", "gain": "-10.5dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        {"name": "splitbox_optimod_b", "patch": "splitbox-optimod", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "radiolab_wobbulator_b", "patch": "radiolab-wobbulator", "gain": "-11.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "radiolab_lampshade_b", "patch": "radiolab-lampshade", "gain": "-10.5dB", "score": rest(52) + ("r/7b D4/1b@0.76 " * 8) + rest(100) + ("r/7b D4/1b@0.76 " * 8) + rest(44)},
-        {"name": "radiolab_wireharp_b", "patch": "radiolab-wireharp", "gain": "-10.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
-        {"name": "siam_phin_b", "patch": "siam-phin", "gain": "-10.0dB", "score": rest(52) + B_RIFF_64 + rest(100) + B_RIFF_64 + rest(44)},
-        {"name": "siam_chapei_b", "patch": "siam-chapei", "gain": "-10.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        # 4. C 3/4 pastoral waltz & hushed D whispers: Radiolab Tapemelt + Testbank + Siam Dannguyet
-        {"name": "radiolab_tapemelt_c", "patch": "radiolab-tapemelt", "gain": "-9.5dB", "score": rest(116) + C_PAD_60 + rest(148)},
-        {"name": "siam_dannguyet_c", "patch": "siam-dannguyet", "gain": "-9.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
+        # 1. A & A' motif, chords & arps (staggered A1/A2 entrance -> clean recurrence ~0.55)
+        {"name": "arctic_igil_motif", "patch": "arctic-igil", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "arctic_shoor_a", "patch": "arctic-shoor", "gain": "-9.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "arctic_topshur_arp", "patch": "arctic-topshur", "gain": "-9.0dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
+        {"name": "broadcast_vinylradio_chords", "patch": "broadcast-vinylradio", "gain": "-9.5dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
+        {"name": "cajun_washtub_bass", "patch": "cajun-washtub", "gain": "-5.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "iberia_zambomba_bass", "patch": "iberia-zambomba", "gain": "-7.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "cajun_lapsteel_pad", "patch": "cajun-lapsteel", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        {"name": "iberia_rabel_a", "patch": "iberia-rabel", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        # 2. Percussion in A2, B, C 3/4, exact B' & A'
+        {"name": "cajun_frottoir_abc", "patch": "cajun-frottoir", "gain": "-10.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
+        {"name": "arctic_qilaut_ab", "patch": "arctic-qilaut", "gain": "-10.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
+        # 3. B & exact B' showcasing ALL remaining z121 modes
+        {"name": "cajun_cajunfiddle_b", "patch": "cajun-cajunfiddle", "gain": "-9.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "cajun_titfer_b", "patch": "cajun-titfer", "gain": "-11.0dB", "score": rest(52) + ("r/7b D5/1b@0.76 " * 8) + rest(100) + ("r/7b D5/1b@0.76 " * 8) + rest(44)},
+        {"name": "iberia_dulzaina_b", "patch": "iberia-dulzaina", "gain": "-10.5dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
+        {"name": "iberia_alboka_b", "patch": "iberia-alboka", "gain": "-10.5dB", "score": rest(52) + ("D2/8b@0.78 " * 8) + rest(100) + ("D2/8b@0.78 " * 8) + rest(44)},
+        {"name": "broadcast_piratefm_b", "patch": "broadcast-piratefm", "gain": "-9.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "broadcast_mediumwave_b", "patch": "broadcast-mediumwave", "gain": "-10.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
+        {"name": "broadcast_walkie_b", "patch": "broadcast-walkie", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
+        {"name": "broadcast_dubcast_b", "patch": "broadcast-dubcast", "gain": "-10.0dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
+        # 4. C 3/4 pastoral waltz & hushed D whispers: Arctic Chatkhan + Iberia Txistu
+        {"name": "arctic_chatkhan_c", "patch": "arctic-chatkhan", "gain": "-9.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
         {
-            "name": "radiolab_testbank_cd",
-            "patch": "radiolab-testbank",
+            "name": "iberia_txistu_cd",
+            "patch": "iberia-txistu",
             "gain": "-8.5dB",
             "score": rest(116) + C_MEL_60 + "D4/4b@0.22 r/4b F4/4b@0.24 r/4b A4/4b@0.22 r/4b G4/4b@0.20 r/4b D4/4b@0.20 r/4b " + rest(108),
         },
@@ -155,6 +150,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t2v28-probe/chirpers14-t2.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t2v29-probe/chirpers14-t2.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 324 beats)")

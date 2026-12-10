@@ -1,0 +1,20 @@
+{
+  "about": "1950s Dewey Balfa raspy double-stop Louisiana fiddle with rosin bow-bite and open fifth drone",
+  "synth": {
+    "layers": [
+      {
+        "type": "cajun",
+        "cajun": {
+          "kind": "cajunfiddle",
+          "porch": 0.62,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "swamp": 0.64,
+          "bite": 0.62,
+          "twang": 0.6
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

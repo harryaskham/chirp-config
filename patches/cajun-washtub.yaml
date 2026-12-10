@@ -1,0 +1,20 @@
+{
+  "about": "1930s galvanized-steel gutbucket washtub bass with broomstick pitch scoop and booming metal-tub cavity",
+  "synth": {
+    "layers": [
+      {
+        "type": "cajun",
+        "cajun": {
+          "kind": "washtub",
+          "porch": 0.62,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "swamp": 0.64,
+          "bite": 0.62,
+          "twang": 0.6
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}
