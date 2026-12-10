@@ -10355,7 +10355,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — F# Lydian Canopy — Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk",
+      "reference": "chirpers — F# Lydian Canopy — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10376,7 +10376,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "F# Lydian Canopy — Bitcrushers, Freeze Drones, Crate Kits, Analog Heat & Nordic Folk",
+        "title": "F# Lydian Canopy — Talking Drums, Dub Preamps, Sound-System FX, British Folk & Library Cuts",
         "track": 3,
         "year": 2026
       },
