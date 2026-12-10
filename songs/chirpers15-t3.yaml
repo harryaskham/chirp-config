@@ -78,7 +78,8 @@
         "extends": "bassamp-b15",
         "fx": [
           "filter kind=lp cutoff=700Hz",
-          "heatbox kind=analogheat drive=0.46 cutoff=0.60 env_amt=0.40 res=0.36 spread=0.16 mix=0.42",
+          "dubpre kind=shakascoop sub=0.72 mid=0.50 high=0.48 drive=0.46 sweep=0.48 spread=0.18 mix=0.42",
+          "heatbox kind=analogheat drive=0.46 cutoff=0.60 env_amt=0.40 res=0.36 spread=0.16 mix=0.38",
           "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
           "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84"
         ]
@@ -99,7 +100,7 @@
                 "room": 0.48,
                 "sub": 0.86,
                 "spread": 0.24,
-                "grit": 0.26,
+                "grit": 0.14,
                 "tune": 0.42,
                 "snap": 0.72
               }
@@ -128,7 +129,7 @@
                 "room": 0.54,
                 "sub": 0.66,
                 "spread": 0.34,
-                "grit": 0.26,
+                "grit": 0.14,
                 "tune": 0.5,
                 "snap": 0.76
               }
@@ -145,26 +146,39 @@
       "score": "R/30b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.70 R/0.38b F#2/0.2b@0.46 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.50 R/0.23b F#2/0.2b@0.68 R/0.33b F#2/0.2b@0.44 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.58 R/0.18b F#2/0.2b@0.66 R/0.85b D2,F#2/0.2b@0.90 R/2.19b D2,A#2/0.2b@0.84 R/0.36b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.2b@0.62 R/1.13b F#2/0.2b@0.48 R/0.53b D2,F#2/0.2b@0.82 R/1.07b F#2/0.2b@0.50 R/1.53b D2,A#2/0.2b@0.78 R/0.74b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/0.24b F#2/0.18b@0.72 R/0.19b F#2/0.18b@0.46 R/0.27b F#2/0.18b@0.52 R/0.05b D2,F#2/0.18b@0.94 R/0.35b F#2/0.18b@0.48 R/0.27b F#2/0.18b@0.68 R/0.35b F#2/0.18b@0.48 R/0.31b D2,F#2/0.18b@0.96 R/0.35b A#2/0.18b@0.58 R/4.24b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/0.18b F#2/0.2b@0.72 R/0.38b F#2/0.2b@0.48 R/0.27b D2,F#2/0.2b@0.94 R/0.35b F#2/0.2b@0.52 R/0.23b F#2/0.2b@0.70 R/0.33b F#2/0.2b@0.46 R/0.29b D2,F#2/0.2b@0.96 R/0.37b A#2/0.2b@0.60 R/2.24b D2/0.2b@0.58 R/4.8b D2/0.2b@0.40 R/20.74b"
     },
     {
-      "name": "swamp-riq-ghosts",
-      "gain": "-2.6dB",
+      "name": "swamp-talkdrum-dundun-caxixi",
+      "gain": "-1.2dB",
       "pan": -0.22,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "frameperc",
-              "frameperc": {
-                "kind": "riq",
-                "cavity": 0.72,
-                "damp": 0.28,
-                "spread": 0.62,
-                "strike": 0.72,
-                "jingle": 0.84,
-                "bend": 0.36
+              "type": "talkdrum",
+              "talkdrum": {
+                "kind": "dundun",
+                "squeeze": 0.56,
+                "strike": 0.8,
+                "rattle": 0.72,
+                "cavity": 0.7,
+                "damp": 0.2,
+                "spread": 0.66
+              }
+            },
+            {
+              "type": "talkdrum",
+              "level": 0.56,
+              "talkdrum": {
+                "kind": "caxixi",
+                "squeeze": 0.5,
+                "strike": 0.84,
+                "rattle": 0.88,
+                "cavity": 0.58,
+                "damp": 0.18,
+                "spread": 0.68
               }
             }
           ],
-          "amp": "a=2ms d=140ms s=0.72 r=110ms"
+          "amp": "a=1ms d=140ms s=0.72 r=110ms"
         },
         "fx": [
           "echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.30 tone=0.66 spread=0.64 mix=0.36"
@@ -225,7 +239,8 @@
           "amp": "a=18ms d=200ms s=0.84 r=180ms"
         },
         "fx": [
-          "djfx kind=cassette404 depth=0.42 rate=0.36 tone=0.56 drive=0.30 spread=0.44 mix=0.38",
+          "dubpre kind=rotaryiso sub=0.58 mid=0.60 high=0.56 drive=0.42 sweep=0.52 spread=0.54 mix=0.40",
+          "djfx kind=cassette404 depth=0.42 rate=0.36 tone=0.56 drive=0.30 spread=0.44 mix=0.36",
           "lofibox kind=warpedvinyl wobble=0.46 age=0.42 tone=0.74 noise=0.0 spread=0.58 mix=0.58",
           "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.32"
         ]
@@ -246,14 +261,30 @@
       "score": "B3,D4,F#4,A4/4.4b@0.60 R/0.6b A3,C#4,E4,G#4/4.4b@0.60 R/0.6b G3,B3,D4,F#4/4.4b@0.60 R/0.6b F#3,A3,C#4,E4/4.4b@0.60 R/0.6b B3,D4,F#4,A4/4.4b@0.60 R/0.6b E3,G#3,B3,D4/4.4b@0.60 R/3.1b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/10.9b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/158.4b B3,D4,F#4,A4/4b@0.54 R/1b A3,C#4,E4,G#4/4b@0.40 R/1b G3,B3,D4,F#4/4b@0.26 R/14b"
     },
     {
-      "name": "dusty-muselar-chords",
-      "gain": "-5.4dB",
+      "name": "soho-noirstr-tubbyhp",
+      "gain": "-4.8dB",
       "pan": 0.18,
       "patch": {
-        "extends": "earlykeys-muselar",
+        "synth": {
+          "layers": [
+            {
+              "type": "librarycut",
+              "librarycut": {
+                "kind": "noirstr",
+                "room": 0.56,
+                "chop": 0.28,
+                "spread": 0.66,
+                "dust": 0.22,
+                "warp": 0.42,
+                "bite": 0.6
+              }
+            }
+          ],
+          "amp": "a=12ms d=200ms s=0.84 r=180ms"
+        },
         "fx": [
-          "crushbox kind=bitmap bits=0.44 downsample=0.24 tone=0.68 drive=0.44 spread=0.50 mix=0.36",
-          "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.50",
+          "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.56 mix=0.42",
+          "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.48",
           "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70"
         ]
       },
@@ -288,41 +319,57 @@
       "score": "R/35.56b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/6.65b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/108.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/6.65b D4/1.35b@0.62 R/6.65b C#4/1.35b@0.62 R/6.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/29.09b"
     },
     {
-      "name": "velvet-suling-flute",
-      "gain": "-5.6dB",
+      "name": "velvet-british-tinwhistle",
+      "gain": "-5.2dB",
       "pan": 0.26,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "templereed",
-              "templereed": {
-                "kind": "suling",
-                "bore": 0.72,
-                "hall": 0.54,
+              "type": "britishfolk",
+              "britishfolk": {
+                "kind": "tinwhistle",
+                "room": 0.56,
+                "sustain": 0.78,
                 "spread": 0.66,
-                "breath": 0.58,
-                "bite": 0.44,
-                "drone": 0.24
+                "artic": 0.62,
+                "ornament": 0.5,
+                "wood": 0.66
               }
             }
           ],
-          "amp": "a=28ms d=200ms s=0.86 r=220ms"
+          "amp": "a=16ms d=200ms s=0.84 r=200ms"
         },
         "fx": [
-          "shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.72 mod_rate=0.46 spread=0.74 mix=0.50"
+          "shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"
         ]
       },
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/109.824b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "gothic-clavicytherium",
-      "gain": "-5.8dB",
+      "name": "victorian-dulcitone-genloss",
+      "gain": "-5.0dB",
       "pan": -0.16,
       "patch": {
-        "extends": "earlykeys-clavicytherium",
+        "synth": {
+          "layers": [
+            {
+              "type": "britishfolk",
+              "britishfolk": {
+                "kind": "dulcitone",
+                "room": 0.56,
+                "sustain": 0.78,
+                "spread": 0.66,
+                "artic": 0.64,
+                "ornament": 0.4,
+                "wood": 0.7
+              }
+            }
+          ],
+          "amp": "a=4ms d=180ms s=0.82 r=160ms"
+        },
         "fx": [
-          "lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.50"
+          "lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.48"
         ]
       },
       "score": "R/94b G#3,B3,D#4,F#4/5.2b@0.62 R/0.8b C#3,E#3,G#3,B3/5.2b@0.62 R/0.8b E3,G#3,B3,D#4/5.2b@0.62 R/0.8b D#3,F##3,A#3,C#4/5.2b@0.62 R/0.8b G#3,B3,D#4,F#4/5.2b@0.62 R/0.8b C#3,E#3,G#3,B3/5.2b@0.62 R/0.8b E3,G#3,B3,D#4/5.2b@0.62 R/1.3b E4,B4/5.4b@0.50 R/2.6b F#4,C#5/5.4b@0.50 R/2.6b C4,G4/5.4b@0.50 R/2.6b B3,F#4/5.4b@0.50 R/2.6b E4,B4/5.4b@0.50 R/2.6b F#4,C#5/5.4b@0.50 R/2.6b C4,G4/5.4b@0.50 R/2.6b B3,F#4/5.4b@0.50 R/74.1b"
@@ -356,30 +403,30 @@
       "score": "R/136b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/80.24b"
     },
     {
-      "name": "spanish-laud-chops",
-      "gain": "-5.2dB",
+      "name": "soho-fuzzbass-ukstepper",
+      "gain": "-4.8dB",
       "pan": 0.22,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "medstring",
-              "medstring": {
-                "kind": "laud",
-                "wood": 0.78,
-                "sustain": 0.76,
-                "spread": 0.62,
-                "pick": 0.74,
-                "course": 0.78,
-                "tremolo": 0.34
+              "type": "librarycut",
+              "librarycut": {
+                "kind": "fuzzbass",
+                "room": 0.5,
+                "chop": 0.3,
+                "spread": 0.6,
+                "dust": 0.2,
+                "warp": 0.36,
+                "bite": 0.64
               }
             }
           ],
-          "amp": "a=4ms d=160ms s=0.78 r=130ms"
+          "amp": "a=4ms d=170ms s=0.82 r=140ms"
         },
         "fx": [
-          "crushbox kind=ottobit bits=0.46 downsample=0.26 tone=0.66 drive=0.46 spread=0.48 mix=0.38",
-          "heatbox kind=frostwave drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.46 mix=0.36",
+          "dubpre kind=ukstepper sub=0.62 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44",
+          "heatbox kind=frostwave drive=0.42 cutoff=0.66 env_amt=0.40 res=0.38 spread=0.46 mix=0.32",
           "dibox kind=countryman drive=0.56 body=0.66 air=0.72 pad=0.10 spread=0.46 mix=0.84"
         ]
       },
@@ -512,7 +559,7 @@
     },
     {
       "name": "haze-glassharp-wineglass",
-      "gain": "-9.4dB",
+      "gain": "-2.4dB",
       "pan": -0.26,
       "patch": {
         "extends": "glassharp-glassharp",
@@ -570,11 +617,25 @@
                 "growl": 0.22,
                 "vibrato": 0.34
               }
+            },
+            {
+              "type": "soundsys",
+              "level": 0.36,
+              "soundsys": {
+                "kind": "springslap",
+                "tank": 0.54,
+                "sustain": 0.52,
+                "spread": 0.62,
+                "sweep": 0.46,
+                "rate": 0.44,
+                "grit": 0.42
+              }
             }
           ],
           "amp": "a=18ms d=180ms s=0.82 r=220ms"
         },
         "fx": [
+          "dubpre kind=tubepre sub=0.60 mid=0.58 high=0.56 drive=0.44 sweep=0.52 spread=0.54 mix=0.42",
           "dub kind=echorec heads=10 time=360ms feedback=0.34 spring=0.18 tone=0.50 wow=0.38 mix=0.40"
         ]
       },
@@ -589,7 +650,7 @@
       "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
       "filter kind=peak cutoff=345Hz q=1.15 gain=-9.2dB",
       "filter kind=peak cutoff=1620Hz q=1.10 gain=3.2dB",
-      "filter kind=highshelf cutoff=4500Hz gain=-1.6dB",
+      "filter kind=highshelf cutoff=3000Hz gain=-2.8dB",
       "limiter ceiling=-1.0dB"
     ]
   }
