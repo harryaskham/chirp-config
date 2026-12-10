@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""Generator for chirpers15-t3 v1 (live z115 pin efd14ad5):
+"Moth-Eaten Velvet" — Instrumental Wonky UK Hip-Hop (High Focus / GhostTown style, NO VOCALS).
+
+6-movement 272-beat (~205 s) syrupy cellar-swamp UK boom-bap centerpiece for "Crooked Wax":
+  S1 (0..30,   78 bpm 5/4, B Dorian):         Dusty Swamp Prelude — warped clarsach harp, creaky
+                                              talharpa drone & bamboo suling mist
+  S2 (30..94,  78 bpm 4/4, B Dorian):         Swamp-Hop Pocket (A) — syrupy 78 bpm off-grid TR-808/909
+                                              + Compex/SP-303 drums, B15/REDDI tube bass, haunted
+                                              talharpa & muselar chops, hypnotic pungi reed stabs
+  S3 (94..136, 78 bpm 6/4, G# Melodic Minor): Velvet Haze Interlude — lopsided 6/4 hypnotic drift
+                                              with suling bamboo flute, clavicytherium & kanjira
+  S4 (136..196,86 bpm 4/4, E Lydian-Dom):     Alleyway Beat-Switch (B) — crunchy 86 bpm halftime
+                                              pocket, medstring portuguesa quoting t1's b2 Cobweb cell
+                                              in B Phrygian, laud + Fishman DI & paraguayan harp chops
+  S5 (196..244,78 bpm 4/4, B Dorian):         Full Swamp Reprise (A') — talharpa, muselar, pungi &
+                                              portuguesa stacked over heavy drunk boom-bap
+  S6 (244..272,74 bpm 5/4, B Dorian):         Slow-Down Tape Coda — drums fade out by beat 262 for
+                                              clean digital silence tail
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers15-t3.yaml"
+
+S1, S2, S3, S4, S5, S6, END = 0, 30, 94, 136, 196, 244, 272
+
+
+def fmt(x: float) -> str:
+    if abs(x - round(x)) < 1e-6:
+        return str(int(round(x)))
+    return f"{x:.4f}".rstrip("0").rstrip(".")
+
+
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
+    return [[f"{fmt(b)}b", round(v, 3)] for b, v in pairs]
+
+
+class Lane:
+    def __init__(self) -> None:
+        self.toks: list[str] = []
+        self.beat: float = 0.0
+
+    def seek(self, target: float) -> None:
+        d = round(target - self.beat, 6)
+        if d < -1e-6:
+            raise ValueError(f"backward seek {self.beat} -> {target}")
+        if d > 1e-6:
+            self.toks.append(f"R/{fmt(d)}b")
+            self.beat = round(self.beat + d, 6)
+
+    def add(self, pitch: str, dur: float, vel: float) -> None:
+        self.toks.append(f"{pitch}/{fmt(dur)}b@{vel:.2f}")
+        self.beat = round(self.beat + dur, 6)
+
+    def finish(self, end: float = END) -> str:
+        self.seek(end)
+        return " ".join(self.toks)
+
+
+def build_song() -> dict:
+    # ------------------------------------------------------------------
+    # 1. SWAMP SUB & AMPEG B-15 FLIPTOP TUBE BASS
+    # ------------------------------------------------------------------
+    t_sub = Lane()
+    t_bass = Lane()
+
+    # S1: 6 bars of 5/4 (30 beats), sub enters bars 3..5
+    for bar in range(3, 6):
+        b0 = S1 + bar * 5
+        r = ["B1", "A1", "G1"][bar - 3]
+        t_sub.seek(b0)
+        t_sub.add(r, 4.2, 0.72)
+
+    # S2 (A, 78 bpm 4/4, 16 bars, B Dorian: Bm9 - E13 - Gmaj7 - F#7#9)
+    a_sub = ["B1", "B1", "E1", "E1", "G1", "A1", "F#1", "F#1"]
+    a_bs = ["B2", "B2", "E2", "E2", "G2", "A2", "F#2", "F#2"]
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        r = a_sub[bar % 8]
+        rb = a_bs[bar % 8]
+        if bar == 15:
+            for off, d, v in [(0.0, 1.4, 0.92), (1.72, 1.0, 0.84)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.85, v * 0.88)
+        else:
+            for off, d, v in [(0.0, 1.25, 0.96), (1.56, 0.50, 0.78), (2.34, 0.62, 0.90), (3.18, 0.64, 0.82)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.82, v * 0.86)
+
+    # S3 (6/4 Velvet Haze, 7 bars = 42 beats, G# Melodic Minor)
+    for bar in range(7):
+        b0 = S3 + bar * 6
+        r = ["G#1", "C#1", "E1", "D#1", "G#1", "F#1", "D#1"][bar]
+        rb = ["G#2", "C#2", "E2", "D#2", "G#2", "F#2", "D#2"][bar]
+        t_sub.seek(b0)
+        t_sub.add(r, 3.4, 0.78)
+        t_bass.seek(b0 + 0.06)
+        t_bass.add(rb, 2.2, 0.66)
+        t_sub.seek(b0 + 3.84)
+        t_sub.add(r, 1.7, 0.72)
+
+    # S4 (B beat-switch, 86 bpm 4/4, 15 bars, E Lydian-Dominant / B Phrygian)
+    b_sub = ["E1", "E1", "F#1", "D1", "C1", "B1", "A1", "B1"]
+    b_bs = ["E2", "E2", "F#2", "D2", "C2", "B2", "A2", "B2"]
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        r = b_sub[bar % 8]
+        rb = b_bs[bar % 8]
+        if bar == 14:
+            t_sub.seek(b0)
+            t_sub.add("F#1", 2.8, 0.88)
+            t_bass.seek(b0)
+            t_bass.add("F#2", 2.4, 0.82)
+        else:
+            for off, d, v in [(0.0, 0.86, 0.96), (1.08, 0.44, 0.82), (1.84, 0.66, 0.90), (2.78, 0.44, 0.82), (3.38, 0.48, 0.86)]:
+                t_sub.seek(b0 + off)
+                t_sub.add(r, d, v)
+                t_bass.seek(b0 + off)
+                t_bass.add(rb, d * 0.80, v * 0.86)
+
+    # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars, B Dorian)
+    for bar in range(12):
+        b0 = S5 + bar * 4
+        r = a_sub[bar % 8]
+        rb = a_bs[bar % 8]
+        for off, d, v in [(0.0, 1.25, 0.96), (1.56, 0.50, 0.80), (2.34, 0.62, 0.92), (3.18, 0.64, 0.84)]:
+            t_sub.seek(b0 + off)
+            t_sub.add(r, d, v)
+            t_bass.seek(b0 + off)
+            t_bass.add(rb, d * 0.82, v * 0.88)
+
+    # S6 (74 bpm 5/4 fade-out coda, 28 beats; silent after beat 262!)
+    for bar in range(3):
+        b0 = S6 + bar * 5
+        t_sub.seek(b0)
+        t_sub.add(["B1", "A1", "B1"][bar], 4.0, 0.72 - bar * 0.16)
+
+    # ------------------------------------------------------------------
+    # 2. WONKY SWAMP-HOP DRUMS (808 + 909 + KANJIRA/RIQ GHOST PERCUSSION)
+    # ------------------------------------------------------------------
+    t_808 = Lane()
+    t_909 = Lane()
+    t_perc = Lane()
+
+    # S1: sparse 5/4 rim/kick heartbeat in bars 4..5
+    for bar in range(4, 6):
+        b0 = S1 + bar * 5
+        for off, note, v in [(0.0, "C2", 0.64), (2.06, "D3", 0.56), (3.44, "C2", 0.58), (4.06, "D3", 0.64)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.25, v)
+
+    # S2 (A): heavy lazy 78 bpm swamp boom-bap (dragged +0.045b snare, off-grid double kicks & riq ticks)
+    for bar in range(16):
+        b0 = S2 + bar * 4
+        if bar == 15:
+            for off, note, v in [(0.0, "C2", 0.94), (1.05, "D3", 0.90), (2.38, "C2", 0.80), (3.44, "D3", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.24, v)
+            for off, note, v in [(0.0, "F#4", 0.66), (1.05, "D3,F#4", 0.90), (3.44, "D3,A4", 0.84)]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.20, v)
+        else:
+            k_hits = [(0.0, "C2", 0.96), (1.05, "D3", 0.78), (1.56, "C2", 0.74), (2.34, "C2", 0.92), (3.05, "D3", 0.82)]
+            if bar % 2 == 1:
+                k_hits.append((2.82, "C2", 0.68))
+                k_hits.sort(key=lambda z: z[0])
+            for off, note, v in k_hits:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+            h_hits = [
+                (0.0, "F#4", 0.70), (0.58, "F#4", 0.46), (1.05, "D3,F#4", 0.94), (1.60, "F#4", 0.50),
+                (2.03, "F#4", 0.68), (2.56, "F#4", 0.44), (3.05, "D3,F#4", 0.96), (3.62, "A4", 0.58),
+            ]
+            for off, note, v in h_hits:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.20, v)
+            for off, p, v in [(0.34, "D4", 0.56), (0.79, "G3", 0.58), (1.74, "D4", 0.62), (2.38, "G3", 0.56), (3.37, "G3", 0.60), (3.73, "D4", 0.54)]:
+                t_perc.seek(b0 + off)
+                t_perc.add(p, 0.20, v)
+
+    # S3 (6/4 Velvet Haze, 7 bars): hypnotic lopsided 6/4 sway
+    for bar in range(7):
+        b0 = S3 + bar * 6
+        for off, note, v in [(0.0, "C2", 0.82), (2.06, "D3", 0.72), (3.84, "C2", 0.78), (5.06, "D3", 0.74)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.26, v)
+        for off, note, v in [(0.0, "F#4", 0.62), (1.33, "F#4", 0.48), (2.06, "D3,F#4", 0.82), (3.33, "F#4", 0.50), (5.06, "D3,A4", 0.78)]:
+            t_909.seek(b0 + off)
+            t_909.add(note, 0.20, v)
+        for off, p, v in [(0.68, "G3", 0.56), (2.68, "D4", 0.60), (4.42, "G3", 0.58)]:
+            t_perc.seek(b0 + off)
+            t_perc.add(p, 0.22, v)
+
+    # S4 (B beat-switch, 86 bpm 4/4, 15 bars): snappy swung break
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        if bar == 14:
+            for off, note, v in [(0.0, "C2", 0.94), (1.05, "D3", 0.90), (2.04, "C2", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.22, v)
+        else:
+            for off, note, v in [(0.0, "C2", 0.96), (0.82, "C2", 0.72), (1.05, "D3", 0.80), (1.84, "C2", 0.92), (2.78, "C2", 0.80), (3.05, "D3", 0.84)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.20, v)
+            for off, note, v in [
+                (0.0, "F#4", 0.72), (0.37, "F#4", 0.46), (0.82, "F#4", 0.52), (1.05, "D3,F#4", 0.94),
+                (1.58, "F#4", 0.48), (2.03, "F#4", 0.68), (2.56, "F#4", 0.48), (3.05, "D3,F#4", 0.96), (3.58, "A4", 0.58),
+            ]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.18, v)
+            for off, p, v in [(0.33, "G3", 0.56), (0.64, "D4", 0.60), (1.68, "D4", 0.58), (2.34, "G3", 0.62), (3.38, "G3", 0.58), (3.74, "D4", 0.56)]:
+                t_perc.seek(b0 + off)
+                t_perc.add(p, 0.18, v)
+
+    # S5 (A' full reprise, 78 bpm 4/4, 12 bars)
+    for bar in range(12):
+        b0 = S5 + bar * 4
+        for off, note, v in [(0.0, "C2", 0.96), (1.05, "D3", 0.80), (1.56, "C2", 0.76), (2.34, "C2", 0.94), (2.82, "C2", 0.72), (3.05, "D3", 0.84)]:
+            t_808.seek(b0 + off)
+            t_808.add(note, 0.20, v)
+        for off, note, v in [
+            (0.0, "F#4", 0.72), (0.58, "F#4", 0.48), (1.05, "D3,F#4", 0.94), (1.60, "F#4", 0.52),
+            (2.03, "F#4", 0.70), (2.56, "F#4", 0.46), (3.05, "D3,F#4", 0.96), (3.62, "A4", 0.60),
+        ]:
+            t_909.seek(b0 + off)
+            t_909.add(note, 0.20, v)
+        for off, p, v in [(0.34, "D4", 0.58), (0.79, "G3", 0.60), (1.74, "D4", 0.62), (2.38, "G3", 0.58), (3.37, "G3", 0.62), (3.73, "D4", 0.56)]:
+            t_perc.seek(b0 + off)
+            t_perc.add(p, 0.20, v)
+
+    # S6 (74 bpm 5/4 slow-down coda — bars 0..2 only!)
+    for bar in range(3):
+        b0 = S6 + bar * 5
+        t_808.seek(b0)
+        t_808.add("C2", 0.26, 0.72 - bar * 0.18)
+        if bar < 2:
+            t_909.seek(b0 + 2.06)
+            t_909.add("D3", 0.20, 0.58 - bar * 0.18)
+
+    # ------------------------------------------------------------------
+    # 3. SWAMP-PSYCHEDELIC MELODIC PALETTE (talharpa, clarsach, muselar, pungi, suling, portuguesa, laud, clavicytherium)
+    # ------------------------------------------------------------------
+    t_talharpa = Lane()  # Signature creaky bowed cellar-fiddle riff (S1, S2, S5, S6)
+    t_clarsach = Lane()  # Warped fairy-tale Celtic brass-wire harp chops (S1, S2, S5, S6)
+    t_muselar = Lane()   # Hollow Flemish Ruckers muselar chords (S2, S5)
+    t_pungi = Lane()     # Hypnotic snake-charmer bottle-gourd double-pipe accent (S2, S5)
+    t_suling = Lane()    # Smoky Balinese bamboo flute drift (S1, S3, S6)
+    t_clav = Lane()      # Upright Gothic clavicytherium tower chime (S3, S4)
+    t_port = Lane()      # 12-string Portuguese Fado melody — quotes t1 Cobweb cell in S4!
+    t_laud = Lane()      # Spanish/Cuban 12-string wooden laud chops (S4, S5)
+
+    # S1 (5/4 Prelude, 6 bars)
+    s1_ch = ["B3,D4,F#4,A4", "A3,C#4,E4,G#4", "G3,B3,D4,F#4", "F#3,A3,C#4,E4", "B3,D4,F#4,A4", "E3,G#3,B3,D4"]
+    for bar in range(6):
+        t_clarsach.seek(S1 + bar * 5)
+        t_clarsach.add(s1_ch[bar], 4.4, 0.60)
+    for bar in range(0, 6, 2):
+        t_talharpa.seek(S1 + bar * 5 + 0.5)
+        t_talharpa.add(["B3", "G3", "F#3"][bar // 2], 7.8, 0.58)
+    for bar in (1, 3, 5):
+        t_suling.seek(S1 + bar * 5 + 1.0)
+        t_suling.add(["F#5", "G#5", "E5"][(bar - 1) // 2], 3.2, 0.54)
+
+    # S2 (A, 78 bpm 4/4, 16 bars, B Dorian): crooked creaky talharpa hook + muselar chords + pungi stabs!
+    swamp_hook = [
+        (0.0, "B4", 0.52, 0.80), (0.58, "D5", 0.44, 0.74), (1.12, "F#5", 0.68, 0.84),
+        (1.94, "G#4", 0.56, 0.78), (2.64, "A4", 0.46, 0.74), (3.24, "F#4", 0.62, 0.78),
+        (4.0, "B4", 0.48, 0.78), (4.62, "E5", 0.64, 0.84), (5.42, "D5", 0.48, 0.78),
+        (6.08, "C#5", 0.46, 0.74), (6.74, "A4", 0.44, 0.72), (7.30, "F#4", 0.52, 0.76),
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        for off, p, d, v in swamp_hook:
+            if rep == 7 and off >= 6.0:
+                continue
+            t_talharpa.seek(b0 + off)
+            t_talharpa.add(p, d, v)
+    mus_ch = ["B3,D4,F#4,A4", "E3,G#3,B3,D4", "G3,B3,D4,F#4", "F#3,A#3,C#4,E4"]
+    for bar in range(0, 16, 2):
+        t_muselar.seek(S2 + bar * 4)
+        t_muselar.add(mus_ch[(bar // 2) % 4], 6.4, 0.62)
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4
+        t_pungi.seek(b0 + 1.56)
+        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 1.35, 0.60)
+    for bar in range(0, 16, 4):
+        b0 = S2 + bar * 4
+        t_clarsach.seek(b0 + 2.5)
+        t_clarsach.add("F#4,B4" if (bar // 4) % 2 == 0 else "E4,A4", 1.3, 0.62)
+        t_clarsach.seek(b0 + 6.5)
+        t_clarsach.add("D4,G#4" if (bar // 4) % 2 == 0 else "C#4,F#4", 1.1, 0.58)
+
+    # S3 (6/4 Velvet Haze, 7 bars, G# Melodic Minor): suling bamboo melody + Gothic clavicytherium + clarsach!
+    s3_ch = ["G#3,B3,D#4,F#4", "C#3,E#3,G#3,B3", "E3,G#3,B3,D#4", "D#3,F##3,A#3,C#4"]
+    for bar in range(7):
+        b0 = S3 + bar * 6
+        t_clav.seek(b0)
+        t_clav.add(s3_ch[bar % 4], 5.2, 0.62)
+        notes = [("G#5", 1.3), ("B5", 1.1), ("A#5", 1.2), ("F#5", 1.4)] if bar % 2 == 0 else [("D#5", 1.2), ("E#5", 1.2), ("G#5", 1.3), ("B4", 1.3)]
+        pos = b0 + 0.4
+        for p, d in notes:
+            t_suling.seek(pos)
+            t_suling.add(p, d * 0.84, 0.66)
+            pos += d
+
+    # S4 (B beat-switch, 86 bpm 4/4, 15 bars): portuguesa quotes t1's b2 Cobweb hook transposed to B Phrygian + laud + clav!
+    cobweb_b = [
+        (0.0, "B4", 0.48, 0.80), (0.56, "D5", 0.42, 0.74), (1.06, "F#5", 0.64, 0.82),
+        (1.82, "C5", 0.56, 0.78), (2.56, "A#4", 0.44, 0.74), (3.12, "B4", 0.68, 0.78),
+    ]
+    b_ch = ["E3,G#3,B3,D4", "F#3,A#3,C#4,E4", "C3,E3,G3,B3", "B2,D3,F#3,A3"]
+    for bar in range(15):
+        b0 = S4 + bar * 4
+        if bar < 14:
+            if bar % 2 == 0:
+                for off, p, d, v in cobweb_b:
+                    t_port.seek(b0 + off)
+                    t_port.add(p, d, v)
+            else:
+                for k, off in enumerate([0.28, 1.08, 1.84, 2.78, 3.38]):
+                    t_port.seek(b0 + off)
+                    t_port.add(["F#5", "E5", "D5", "C5", "B4"][k], 0.38, 0.72)
+            for off, d, v in [(0.0, 0.58, 0.76), (1.34, 0.44, 0.68), (2.58, 0.58, 0.74)]:
+                t_laud.seek(b0 + off)
+                t_laud.add(b_ch[bar % 4], d, v)
+        if bar % 2 == 0:
+            t_clav.seek(b0 + 0.5)
+            t_clav.add(["E4,B4", "F#4,C#5", "C4,G4", "B3,F#4"][(bar // 2) % 4], 5.4, 0.50)
+
+    # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars): stacked talharpa, muselar, pungi & laud!
+    for rep in range(6):
+        b0 = S5 + rep * 8
+        for off, p, d, v in swamp_hook:
+            if rep == 5 and off >= 6.0:
+                continue
+            t_talharpa.seek(b0 + off)
+            t_talharpa.add(p, d, v)
+    for bar in range(0, 12, 2):
+        t_muselar.seek(S5 + bar * 4)
+        t_muselar.add(mus_ch[(bar // 2) % 4], 6.4, 0.64)
+    for bar in range(1, 12, 2):
+        b0 = S5 + bar * 4
+        t_pungi.seek(b0 + 1.56)
+        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 1.35, 0.62)
+        t_laud.seek(b0 + 0.5)
+        t_laud.add(["B4", "E5", "D5", "F#4"][(bar // 2) % 4], 1.25, 0.64)
+
+    # S6 (74 bpm 5/4 slow-down coda, 28 beats — ends by beat 262 for silent tail!)
+    for bar in range(3):
+        b0 = S6 + bar * 5
+        t_clarsach.seek(b0)
+        t_clarsach.add(s1_ch[bar], 4.0, 0.54 - bar * 0.14)
+        t_suling.seek(b0 + 1.0)
+        t_suling.add(["F#5", "D5", "B4"][bar], 3.0, 0.50 - bar * 0.14)
+    t_talharpa.seek(S6 + 5)
+    t_talharpa.add("B3", 8.0, 0.44)
+
+    return {
+        "meta": {
+            "artist": "The Chirpers",
+            "album": "Crooked Wax",
+            "title": "Moth-Eaten Velvet",
+            "track": 3,
+            "year": 2026,
+            "genre": "Instrumental Wonky UK Hip-Hop",
+        },
+        "about": (
+            "chirpers15-t3 v1 ('Moth-Eaten Velvet') on live z115 pin efd14ad5: instrumental "
+            "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
+            "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
+            "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
+            "medstring portuguesa quoting t1's Cobweb motif in S4, and Compex/SP-303/REDDI punch."
+        ),
+        "event_stable": True,
+        "tempo": [
+            {"at": f"{S1}b", "bpm": 78, "meter": "5/4"},
+            {"at": f"{S2}b", "bpm": 78, "meter": "4/4"},
+            {"at": f"{S3}b", "bpm": 78, "meter": "6/4"},
+            {"at": f"{S4}b", "bpm": 86, "meter": "4/4"},
+            {"at": f"{S5}b", "bpm": 78, "meter": "4/4"},
+            {"at": f"{S6}b", "bpm": 74, "meter": "5/4"},
+        ],
+        "tracks": [
+            # --- 1. SWAMP SUB & B-15 FLIPTOP TUBE BASS ---
+            {
+                "name": "swamp-sub-808",
+                "gain": "-10.8dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "sine", "level": 0.90},
+                            {"type": "osc", "wave": "triangle", "level": 0.28},
+                        ],
+                        "amp": "a=8ms d=180ms s=0.90 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=38Hz",
+                        "filter kind=lp cutoff=130Hz",
+                        "dibox kind=reddi drive=0.60 body=0.72 air=0.18 pad=0.08 spread=0.0 mix=0.86",
+                    ],
+                },
+                "score": t_sub.finish(),
+            },
+            {
+                "name": "velvet-bass-b15",
+                "gain": "-6.4dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "bassamp-b15",
+                    "fx": [
+                        "filter kind=lp cutoff=700Hz",
+                        "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
+                        "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
+                    ],
+                },
+                "score": t_bass.finish(),
+            },
+
+            # --- 2. WONKY SWAMP-HOP DRUMS ---
+            {
+                "name": "swamp-kit-808-compex",
+                "gain": "-2.6dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "drumbox-tr808",
+                    "fx": [
+                        "limitbox kind=compex drive=0.72 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.80",
+                        "lofibox kind=sp303 wobble=0.12 age=0.38 tone=0.74 noise=0.0 spread=0.14 mix=0.42",
+                    ],
+                },
+                "score": t_808.finish(),
+            },
+            {
+                "name": "swamp-kit-909-sp303",
+                "gain": "+0.6dB",
+                "pan": 0.04,
+                "patch": {
+                    "extends": "drumbox-tr909",
+                    "fx": [
+                        "lofibox kind=sp303 wobble=0.18 age=0.46 tone=0.82 noise=0.0 spread=0.34 mix=0.52",
+                        "limitbox kind=la3a drive=0.66 release=0.40 tone=0.76 iron=0.66 spread=0.28 mix=0.76",
+                    ],
+                },
+                "score": t_909.finish(),
+            },
+            {
+                "name": "swamp-riq-ghosts",
+                "gain": "-4.4dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "frameperc",
+                            "frameperc": {"kind": "riq", "cavity": 0.72, "damp": 0.28, "spread": 0.62, "strike": 0.72, "jingle": 0.84, "bend": 0.36},
+                        }],
+                        "amp": "a=2ms d=140ms s=0.72 r=110ms",
+                    },
+                    "fx": ["echobox kind=dm2 time=0.40 feedback=0.34 mod_depth=0.30 tone=0.66 spread=0.64 mix=0.36"],
+                },
+                "score": t_perc.finish(),
+            },
+
+            # --- 3. SWAMP-PSYCHEDELIC MELODIC PALETTE ---
+            {
+                "name": "cellar-talharpa-warped",
+                "gain": "-4.8dB",
+                "pan": -0.20,
+                "auto": {"bw": {"points": pts_list([(30, 0.46), (94, 0.84), (196, 0.56), (236, 0.88)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "bowedlyre",
+                            "bowedlyre": {
+                                "kind": "talharpa", "wood": 0.74, "hall": 0.44, "spread": 0.64,
+                                "bow": {"value": 0.44, "mod": [{"src": "auto.bw", "amount": 0.44}]},
+                                "drone": 0.46, "ornament": 0.42,
+                            },
+                        }],
+                        "amp": "a=18ms d=200ms s=0.84 r=180ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.46 age=0.42 tone=0.74 noise=0.0 spread=0.58 mix=0.58",
+                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.32",
+                    ],
+                },
+                "score": t_talharpa.finish(),
+            },
+            {
+                "name": "warped-clarsach-harp",
+                "gain": "-5.2dB",
+                "pan": 0.20,
+                "patch": {
+                    "extends": "folkharp-clarsach",
+                    "fx": [
+                        "lofibox kind=shallowwater wobble=0.40 age=0.42 tone=0.74 noise=0.0 spread=0.56 mix=0.56",
+                        "shimmerbox kind=polara shimmer=0.48 decay=0.64 tone=0.70 mod_rate=0.48 spread=0.70 mix=0.44",
+                    ],
+                },
+                "score": t_clarsach.finish(),
+            },
+            {
+                "name": "dusty-muselar-chords",
+                "gain": "-5.4dB",
+                "pan": 0.18,
+                "patch": {
+                    "extends": "earlykeys-muselar",
+                    "fx": [
+                        "lofibox kind=deco wobble=0.34 age=0.44 tone=0.72 noise=0.0 spread=0.52 mix=0.54",
+                        "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.66 iron=0.74 spread=0.50 mix=0.70",
+                    ],
+                },
+                "score": t_muselar.finish(),
+            },
+            {
+                "name": "hypnotic-pungi-reed",
+                "gain": "-6.2dB",
+                "pan": -0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "templereed",
+                            "templereed": {"kind": "pungi", "bore": 0.74, "hall": 0.48, "spread": 0.62, "breath": 0.50, "bite": 0.64, "drone": 0.52},
+                        }],
+                        "amp": "a=22ms d=180ms s=0.84 r=160ms",
+                    },
+                    "fx": ["limitbox kind=altec436 drive=0.62 release=0.54 tone=0.64 iron=0.72 spread=0.46 mix=0.76"],
+                },
+                "score": t_pungi.finish(),
+            },
+            {
+                "name": "velvet-suling-flute",
+                "gain": "-5.6dB",
+                "pan": 0.26,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "templereed",
+                            "templereed": {"kind": "suling", "bore": 0.72, "hall": 0.54, "spread": 0.66, "breath": 0.58, "bite": 0.44, "drone": 0.24},
+                        }],
+                        "amp": "a=28ms d=200ms s=0.86 r=220ms",
+                    },
+                    "fx": ["shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.72 mod_rate=0.46 spread=0.74 mix=0.50"],
+                },
+                "score": t_suling.finish(),
+            },
+            {
+                "name": "gothic-clavicytherium",
+                "gain": "-5.8dB",
+                "pan": -0.16,
+                "patch": {
+                    "extends": "earlykeys-clavicytherium",
+                    "fx": ["lofibox kind=genloss wobble=0.38 age=0.40 tone=0.76 noise=0.0 spread=0.56 mix=0.50"],
+                },
+                "score": t_clav.finish(),
+            },
+            {
+                "name": "fado-portuguesa-quote",
+                "gain": "-4.8dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {"kind": "portuguesa", "wood": 0.74, "sustain": 0.78, "spread": 0.64, "pick": 0.78, "course": 0.76, "tremolo": 0.46},
+                        }],
+                        "amp": "a=2ms d=170ms s=0.80 r=140ms",
+                    },
+                    "fx": ["dibox kind=fishman drive=0.56 body=0.64 air=0.76 pad=0.10 spread=0.50 mix=0.86"],
+                },
+                "score": t_port.finish(),
+            },
+            {
+                "name": "spanish-laud-chops",
+                "gain": "-5.2dB",
+                "pan": 0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "medstring",
+                            "medstring": {"kind": "laud", "wood": 0.78, "sustain": 0.76, "spread": 0.62, "pick": 0.74, "course": 0.78, "tremolo": 0.34},
+                        }],
+                        "amp": "a=4ms d=160ms s=0.78 r=130ms",
+                    },
+                    "fx": ["dibox kind=countryman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.48 mix=0.86"],
+                },
+                "score": t_laud.finish(),
+            },
+        ],
+        "master": {
+            "gain": "0.0dB",
+            "fx": [
+                "gain gain=+6.2dB",
+                "filter kind=hp cutoff=46Hz",
+                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
+                "filter kind=peak cutoff=345Hz q=1.10 gain=-8.2dB",
+                "filter kind=peak cutoff=1350Hz q=1.10 gain=4.0dB",
+                "filter kind=highshelf cutoff=4600Hz gain=4.2dB",
+                "limiter ceiling=-1.0dB",
+            ],
+        },
+    }
+
+
+def main() -> None:
+    song = build_song()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(song, indent=2) + "\n")
+    print(f"Wrote {OUT} ({len(song['tracks'])} tracks)")
+
+
+if __name__ == "__main__":
+    main()
