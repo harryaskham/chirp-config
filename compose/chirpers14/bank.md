@@ -73,24 +73,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-siam-alpen-radiolab-maghreb-splitbox-gallop-alpen-raffele` | F#-Lydian Canopy — Siam, Alpen, Radiolab, Maghreb & Splitbox v25 (track gallop-alpen-raffele) |  |
 | `f-lydian-canopy-siam-alpen-radiolab-maghreb-splitbox-gallop-siam-sawduang` | F#-Lydian Canopy — Siam, Alpen, Radiolab, Maghreb & Splitbox v25 (track gallop-siam-sawduang) |  |
 | `f-lydian-canopy-siam-alpen-radiolab-maghreb-splitbox-valley-alpen-buechel` | F#-Lydian Canopy — Siam, Alpen, Radiolab, Maghreb & Splitbox v25 (track valley-alpen-buechel) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-alpen-buechel` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track alpen-buechel) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-alpen-raffele` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track alpen-raffele) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-alpen-schalmei` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track alpen-schalmei) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-alpen-schwyzer-lathecut` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track alpen-schwyzer-lathecut) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-alpen-trychle` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track alpen-trychle) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-maghreb-ghaita` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track maghreb-ghaita) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-maghreb-imzad` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track maghreb-imzad) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-maghreb-mandole` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track maghreb-mandole) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-maghreb-qraqeb` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track maghreb-qraqeb) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-motorik-bass-maghreb-guembri` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track motorik-bass-maghreb-guembri) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-motorik-kit-compex` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track motorik-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-radiolab-lampshade` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track radiolab-lampshade) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-radiolab-tapemelt` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track radiolab-tapemelt) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-radiolab-testbank-optimod` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track radiolab-testbank-optimod) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-radiolab-wireharp` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track radiolab-wireharp) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-radiolab-wobbulator` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track radiolab-wobbulator) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-siam-chapei` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track siam-chapei) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-siam-dannguyet` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track siam-dannguyet) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-siam-khlui` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track siam-khlui) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-siam-phin-cellar` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track siam-phin-cellar) |  |
-| `g-major-motorik-9-8-siam-alpen-radiolab-maghreb-splitbox-siam-sawduang` | G-Major Motorik & 9/8 — Siam, Alpen, Radiolab, Maghreb & Splitbox v16 (track siam-sawduang) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-alpen-buechel` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track alpen-buechel) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-alpen-raffele` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track alpen-raffele) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-alpen-schalmei` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track alpen-schalmei) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-alpen-schwyzer-lathecut` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track alpen-schwyzer-lathecut) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-alpen-trychle` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track alpen-trychle) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-maghreb-ghaita` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track maghreb-ghaita) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-maghreb-imzad` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track maghreb-imzad) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-maghreb-mandole` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track maghreb-mandole) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-maghreb-qraqeb` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track maghreb-qraqeb) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-motorik-bass-maghreb-guembri` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track motorik-bass-maghreb-guembri) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-motorik-kit-compex` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track motorik-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-radiolab-lampshade` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track radiolab-lampshade) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-radiolab-tapemelt` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track radiolab-tapemelt) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-radiolab-testbank-optimod` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track radiolab-testbank-optimod) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-radiolab-wireharp` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track radiolab-wireharp) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-radiolab-wobbulator` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track radiolab-wobbulator) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-siam-chapei` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track siam-chapei) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-siam-dannguyet` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track siam-dannguyet) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-siam-khlui` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track siam-khlui) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-siam-phin-cellar` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track siam-phin-cellar) |  |
+| `motorik-9-8-carnival-siam-alpen-radiolab-maghreb-splitbox-siam-sawduang` | Motorik 9/8 Carnival — Siam, Alpen, Radiolab, Maghreb & Splitbox v17 (track siam-sawduang) |  |
