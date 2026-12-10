@@ -1,0 +1,20 @@
+{
+  "about": "1920s Memphis 2-gallon stoneware whiskey jug lip-buzzed hollow bass resonator (`type: jugband`, `kind: stonejug`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "jugband",
+        "jugband": {
+          "kind": "stonejug",
+          "alley": 0.56,
+          "sustain": 0.76,
+          "spread": 0.62,
+          "puff": 0.64,
+          "grit": 0.58,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

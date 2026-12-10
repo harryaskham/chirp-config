@@ -1,0 +1,20 @@
+{
+  "about": "3-string cedar cigar-box slide guitar with nasal box-cavity twang and steel bottleneck whine (`type: jugband`, `kind: cigarbox`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "jugband",
+        "jugband": {
+          "kind": "cigarbox",
+          "alley": 0.58,
+          "sustain": 0.72,
+          "spread": 0.7,
+          "puff": 0.6,
+          "grit": 0.68,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

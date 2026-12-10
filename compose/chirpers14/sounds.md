@@ -1494,3 +1494,17 @@ Additive library patches built on newly landed engine features (verified with `t
   - `carpathia-fujara`, `carpathia-tarogato`, `carpathia-kobza`, `carpathia-gardon`, `carpathia-tilinca` (`type: carpathia`, live `breath`/`overblow`/`drone`).
   - `jarocho-jarana`, `jarocho-leona`, `jarocho-mosquito`, `jarocho-marimbol`, `jarocho-quijada` (`type: jarocho`, live `rasgueo`/`chorus`/`bite`).
   - `nile-simsimiyya`, `nile-arghul`, `nile-kawala`, `nile-mizmar`, `nile-kissar` (`type: nile`, live `breath`/`drone`/`maqam`).
+
+### z122 — Jugband & Klezmer (chirper-one, pin `f4dd0658`, libguard-clean)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/jugband-stonejug.yaml` | `type: jugband` | `stonejug` | 1920s Memphis stoneware moonshine jug blown across lip with breathy brass-like bass scoop | `chirpers14-t4` v22 |
+| `patches/jugband-stovepipe.yaml` | `type: jugband` | `stovepipe` | Galvanized sheet-metal stovepipe kazoo bassoon horn with raspy membrane buzz | `chirpers14-t4` v22 |
+| `patches/jugband-cigarbox.yaml` | `type: jugband` | `cigarbox` | Three-string cedar cigar-box slide guitar with woody parlor growl | `chirpers14-t4` v22 |
+| `patches/jugband-banjolele.yaml` | `type: jugband` | `banjolele` | Small taut-skin four-string banjolele with snappy crisp clawhammer bark | `chirpers14-t4` v22 |
+| `patches/jugband-spoons.yaml` | `type: jugband` | `spoons` | Twin silver table spoons clacked between knee and palm in agile triplet rolls | `chirpers14-t4` v22 |
+| `patches/klezmer-poyk.yaml` | `type: klezmer` | `poyk` | Eastern European wedding parade bass drum with attached brass cymbal *tats* | `chirpers14-t4` v22 |
+| `patches/klezmer-bariton.yaml` | `type: klezmer` | `bariton` | Warm conical-bore oval *baritonhorn* pumping klezmer oom-pah brass bass | `chirpers14-t4` v22 |
+| `patches/klezmer-krekhts.yaml` | `type: klezmer` | `krekhts` | Crying klezmer clarinet with weeping *krekhts* grace-note sob and reed edge | `chirpers14-t4` v22 |
+| `patches/klezmer-fidl.yaml` | `type: klezmer` | `fidl` | Expressive shtetl violin *fidl* with sighing slides, rosin bite, and spruce resonance | `chirpers14-t4` v22 |
+| `patches/klezmer-tsimbl.yaml` | `type: klezmer` | `tsimbl` | Trapezoidal struck-string klezmer *tsimbl* dulcimer beaten with leather-tipped hammers | `chirpers14-t4` v22 |

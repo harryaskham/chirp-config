@@ -1,0 +1,20 @@
+{
+  "about": "Eastern European Ashkenazi marching wooden wedding bass drum with bolted top brass *tats* cymbal (`type: klezmer`, `kind: poyk`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "klezmer",
+        "klezmer": {
+          "kind": "poyk",
+          "shtetl": 0.58,
+          "sustain": 0.74,
+          "spread": 0.64,
+          "cry": 0.64,
+          "bite": 0.62,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

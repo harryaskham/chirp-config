@@ -1,0 +1,20 @@
+{
+  "about": "1915 Albert-system crying klezmer clarinet with weeping *krekhts* pitch-sob grace ornament (`type: klezmer`, `kind: krekhts`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "klezmer",
+        "klezmer": {
+          "kind": "krekhts",
+          "shtetl": 0.62,
+          "sustain": 0.76,
+          "spread": 0.7,
+          "cry": 0.72,
+          "bite": 0.64,
+          "wood": 0.68
+        }
+      }
+    ],
+    "amp": "6ms 0 1 240ms"
+  }
+}

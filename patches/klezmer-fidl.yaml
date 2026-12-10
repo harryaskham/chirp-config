@@ -1,0 +1,20 @@
+{
+  "about": "Ashkenazi weeping *klezmer fidl* with minor-second glide onset and *dreydl* trill vibrato (`type: klezmer`, `kind: fidl`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "klezmer",
+        "klezmer": {
+          "kind": "fidl",
+          "shtetl": 0.62,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "cry": 0.72,
+          "bite": 0.66,
+          "wood": 0.7
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

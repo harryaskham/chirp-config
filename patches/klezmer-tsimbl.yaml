@@ -1,0 +1,20 @@
+{
+  "about": "Portable waist-strap leather-stick hammered klezmer *tsimbl* zither with rapid multi-course shimmer (`type: klezmer`, `kind: tsimbl`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "klezmer",
+        "klezmer": {
+          "kind": "tsimbl",
+          "shtetl": 0.6,
+          "sustain": 0.74,
+          "spread": 0.76,
+          "cry": 0.68,
+          "bite": 0.68,
+          "wood": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

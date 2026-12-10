@@ -1,0 +1,20 @@
+{
+  "about": "Galvanized sheet-metal stovepipe bassoon with raspy low-brass buzz and metallic tube resonance (`type: jugband`, `kind: stovepipe`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "jugband",
+        "jugband": {
+          "kind": "stovepipe",
+          "alley": 0.54,
+          "sustain": 0.74,
+          "spread": 0.68,
+          "puff": 0.68,
+          "grit": 0.64,
+          "wood": 0.66
+        }
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  }
+}

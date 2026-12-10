@@ -1,0 +1,20 @@
+{
+  "about": "Paired stainless-steel rhythm spoons clicked against knee and palm with rapid triplet clatter (`type: jugband`, `kind: spoons`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "jugband",
+        "jugband": {
+          "kind": "spoons",
+          "alley": 0.58,
+          "sustain": 0.62,
+          "spread": 0.78,
+          "puff": 0.66,
+          "grit": 0.72,
+          "wood": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  }
+}

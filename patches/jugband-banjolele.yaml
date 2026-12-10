@@ -1,0 +1,20 @@
+{
+  "about": "1926 George Formby calfskin-head 4-string banjolele with bright syncopated snappy strum (`type: jugband`, `kind: banjolele`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "jugband",
+        "jugband": {
+          "kind": "banjolele",
+          "alley": 0.54,
+          "sustain": 0.68,
+          "spread": 0.74,
+          "puff": 0.58,
+          "grit": 0.7,
+          "wood": 0.64
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  }
+}

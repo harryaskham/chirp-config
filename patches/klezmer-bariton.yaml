@@ -1,0 +1,20 @@
+{
+  "about": "Curved brass Yiddish wedding *baritonhorn* oompah bass horn (`type: klezmer`, `kind: bariton`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "klezmer",
+        "klezmer": {
+          "kind": "bariton",
+          "shtetl": 0.56,
+          "sustain": 0.74,
+          "spread": 0.66,
+          "cry": 0.58,
+          "bite": 0.64,
+          "wood": 0.66
+        }
+      }
+    ],
+    "amp": "8ms 0 1 220ms"
+  }
+}
