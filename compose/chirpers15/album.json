@@ -11,9 +11,14 @@
   "genre_refs": [
     "ghosttown-fine-instrumental",
     "ghosttown-tin-of-worms-instrumental",
-    "ghosttown-velvet-swamp"
+    "ghosttown-velvet-swamp",
+    "jb-saliva-novox",
+    "jb-pipe-smoke-novox",
+    "jb-gypsy-tart-novox",
+    "jb-cake-gang-novox",
+    "jb-fine-novox"
   ],
-  "genre_refs_note": "chirp-eco, 10 Dec: the three instrumental GhostTown records for now (no vocals, as the album); the vocal-free Demucs copies of the five Jam Baxter vocal records join when they exist. The fan-upload Fine instrumental is boosted (5785 clipped samples).",
+  "genre_refs_note": "chirp-eco, 10 Dec 02:05 / 03:2x: the three instrumental GhostTown records, and (since 03:2x) vocal-free Demucs (htdemucs two-stem, no_vocals, float32, 44.1 kHz) copies of the five Jam Baxter vocal records, all prod. GhostTown: rms -9.3 (pipe-smoke) to -14.8 dBFS. Separation leaves some vocal residue. The fan-upload Fine instrumental is boosted (5785 clipped samples).",
   "master": {
     "rms": [
       -16.0,
