@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""Generate chirpers15-t2 v1 (Draft 4): 'Cellar Ink & Bent Clockwork' (Crooked Wax, live z115 pin efd14ad5, ZERO vocals).
+"""Generate chirpers15-t2 v2: 'Cellar Ink & Bent Clockwork' (Crooked Wax, live z115 pin efd14ad5, ZERO vocals).
 
-Instrumental wonky UK hip-hop in the High Focus / GhostTown tradition:
-- Distinct 7-section form (276 beats, ~195 s, 86 -> 74 -> 94 -> 86 bpm):
-  - Intro       (  0.. 24b @ 86 bpm, C#m): hushed warped-vinyl clavicytherium + portastudio Rhodes + break cut
-  - Verse A     ( 24.. 80b @ 86 bpm, C#m): tight gritty drunk boom-bap pocket (staggered kicks, +0.05b dragged snares, REDDI/RS124 bass, weeping portuguesa chops, baritone sax stabs — NO Rhodes/clavicytherium)
-  - Hook B      ( 80..120b @ 86 bpm, C#m): wide-screen GhostTown chorus (clavicytherium + SP-303 Rhodes + bowed talharpa + double-snare break + Riq zill sizzle — EXACT repeat in Hook B')
-  - Swamp C     (120..156b @ 74 bpm, Em / F Phrygian): hushed half-time cellar breakdown (pakhawaj ghost thuds, lone haunted cimbalom carrying transposed Cobweb b2-turn callback + SLO sub-fog)
-  - Switch-Up D (156..204b @ 94 bpm, F#m / G Phrygian): crooked Brighton crate-flip (rolling 94 bpm beat, SP-1200 Wurli + Flemish muselar spider-chops + turntable break cuts)
-  - Hook B'     (204..244b @ 86 bpm, C#m): exact return of Hook B slamming back into C#m 86 bpm groove
-  - Outro A'    (244..276b @ 86 bpm, C#m): hushed drumless reprise of Intro clockwork + fading cellar sub
-- Strictly ZERO vocals (no voice/choir/talkbox/fresh-scratch layers).
+Upgrades t2 v1 with richer haunted-cellar optical & vacuum-tube instruments (zero vocals):
+- Adds 1939 Hammond Novachord (`pioneer`) 163-tube noir fog in Swamp C (replacing generic Juno pad)
+  while hushing Swamp C for wider section contrast (`variety 100`),
+- Adds 1971 Mattel Optigan (`optical`) 35mm celluloid-disc shadow in Hook B / exact Hook B',
+- Adds 1951 Harry Chamberlin (`optical`) open-reel tape noir horns in Verse A & Hook B/B',
+- Keeps t2's exact 7-section form (276 beats, 86/74/94/86 bpm, C# harmonic minor / Em / F#m) and Cobweb b2-turn callback.
 """
 import json, pathlib, sys
 
@@ -394,32 +390,52 @@ tracks = [
         "gain": "-10.0dB",
         "score": rest(80) + FADO_B_40 + rest(84) + FADO_B_40 + rest(32),
     },
-    # 13. Swamp Breakdown C (74 bpm, E Minor): Haunted Cimbalom carrying transposed Cobweb b2-turn callback
+    # 12b. 1971 Mattel Optigan 35mm optical celluloid-disc chord-organ shadow purely in Hook B & exact Hook B'
+    {
+        "name": "hook_optigan_celluloid",
+        "patch": {
+            "synth": {"layers": [{"type": "optical", "optical": {"kind": "optigan", "motor": 0.46, "tone": 0.68, "splice": 0.42, "grain": 0.34, "warmth": 0.58, "spread": 0.54}}], "amp": "18ms 0 1 300ms"},
+            "fx": [{"type": "echobox", "kind": "dm2", "time": 0.44, "feedback": 0.28, "mod_depth": 0.26, "tone": 0.66, "spread": 0.44, "mix": 0.32}],
+        },
+        "gain": "-13.0dB",
+        "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
+    },
+    # 12c. 1951 Harry Chamberlin open-reel tape noir counter-horns in Verse A & Hook B/B'
+    {
+        "name": "alley_chamberlin_tape",
+        "patch": {
+            "synth": {"layers": [{"type": "optical", "optical": {"kind": "chamberlin", "motor": 0.38, "tone": 0.64, "splice": 0.34, "grain": 0.28, "warmth": 0.64, "spread": 0.48}}], "amp": "20ms 0 1 280ms"},
+            "fx": [{"type": "limitbox", "kind": "rs124", "drive": 0.54, "release": 0.52, "tone": 0.62, "iron": 0.70, "spread": 0.36, "mix": 0.78}],
+        },
+        "gain": "-13.5dB",
+        "score": rest(24) + SAX_A_56 + SAX_B_40 + rest(84) + SAX_B_40 + rest(32),
+    },
+    # 13. Swamp Breakdown C (74 bpm, E Minor): Haunted Cimbalom carrying transposed Cobweb b2-turn callback (hushed for wide dynamic arc)
     {
         "name": "swamp_cimbalom_cobweb_quote",
         "patch": {
             "synth": {"layers": [{"type": "cimbalom", "cimbalom": {"kind": "cimbalom", "courses": 0.74, "body": 0.74, "spread": 0.54, "hammer": 0.64, "damp": 0.28, "shimmer": 0.62}}], "amp": "4ms 0 1 320ms"},
             "fx": [{"type": "lofibox", "kind": "shallowwater", "wobble": 0.62, "age": 0.48, "tone": 0.64, "noise": 0.10, "spread": 0.46, "mix": 0.78}],
         },
-        "gain": "-11.0dB",
+        "gain": "-14.0dB",
         "score": rest(120) + SWAMP_MEL_36 + rest(120),
     },
     # 14. Swamp Breakdown C (74 bpm, E Minor): Subterranean Pakhawaj Ghost-Thuds
     {
         "name": "swamp_pakhawaj_cellar",
         "patch": "frameperc-pakhawaj",
-        "gain": "-12.5dB",
+        "gain": "-15.5dB",
         "score": rest(120) + SWAMP_DRUM_36 + rest(120),
     },
-    # 15. Swamp Breakdown C (74 bpm, E Minor): Dark SLO Sub-Octave Pad Fog
+    # 15. Swamp Breakdown C (74 bpm, E Minor): 1939 Hammond Novachord 163-Tube Noir Fog through SLO
     {
-        "name": "swamp_juno_slo_fog",
+        "name": "swamp_novachord_slo_fog",
         "patch": {
-            "synth": {"layers": [{"type": "analog", "analog": {"kind": "juno"}}], "amp": "120ms 0 1 500ms"},
+            "synth": {"layers": [{"type": "pioneer", "pioneer": {"kind": "novachord", "age": 0.38, "spread": 0.56, "resonator": 0.58, "vibrato": 0.36, "tube": 0.54}}], "amp": "120ms 0 1 500ms"},
             "fx": [{"type": "shimmerbox", "kind": "slo", "shimmer": 0.56, "decay": 0.74, "tone": 0.52, "mod_rate": 0.36, "spread": 0.58, "mix": 0.78}],
         },
-        "gain": "-14.0dB",
-        "score": rest(120) + "E3,B3/12b@0.48 C3,G3/12b@0.46 B2,F#3/12b@0.44 " + rest(120),
+        "gain": "-17.0dB",
+        "score": rest(120) + "E3,B3/12b@0.42 C3,G3/12b@0.40 B2,F#3/12b@0.38 " + rest(120),
     },
     # 16. Switch-Up D (94 bpm, F# Minor): Crunchy SP-1200 Wurlitzer Chops + Noble Tube DI
     {
@@ -478,11 +494,12 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "lowshelf", "cutoff": "280Hz", "q": 0.707, "gain": "-3.5dB"},
-                    {"kind": "peak", "cutoff": "340Hz", "q": 1.0, "gain": "-4.5dB"},
-                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+7.5dB"},
+                    {"kind": "peak", "cutoff": "350Hz", "q": 0.9, "gain": "-5.2dB"},
+                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+8.5dB"},
+                    {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+2.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+9.2dB"},
+            {"type": "gain", "gain": "+9.8dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
