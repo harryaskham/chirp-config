@@ -1,0 +1,35 @@
+{
+ "fx": [
+  {
+   "gliss": 0.4,
+   "kind": "pluspedal",
+   "layer": 0.58,
+   "mix": 0.64,
+   "spread": 0.56,
+   "sustain": 0.74,
+   "tone": 0.62,
+   "type": "freezebox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "24ms",
+   "r": "420ms"
+  },
+  "layers": [
+   {
+    "nordicfolk": {
+     "drone": 0.44,
+     "kind": "seljefloyte",
+     "pluck": 0.52,
+     "shimmer": 0.64,
+     "spread": 0.56,
+     "sustain": 0.84,
+     "wood": 0.68
+    },
+    "type": "nordicfolk"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v4 (track seance_seljefloyte_pluspedal_z117): every extends and override resolved, so it stands by itself."
+}

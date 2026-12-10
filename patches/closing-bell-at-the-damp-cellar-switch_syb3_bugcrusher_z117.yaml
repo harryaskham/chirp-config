@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "filter": 0.58,
+   "fuzz": 0.5,
+   "kind": "syb3",
+   "mix": 0.7,
+   "res": 0.48,
+   "spread": 0.4,
+   "type": "synthpedal"
+  },
+  {
+   "bits": 0.6,
+   "downsample": 0.44,
+   "drive": 0.5,
+   "kind": "bugcrusher",
+   "mix": 0.64,
+   "spread": 0.42,
+   "tone": 0.58,
+   "type": "crushbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "kind": "wurli"
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v4 (track switch_syb3_bugcrusher_z117): every extends and override resolved, so it stands by itself."
+}

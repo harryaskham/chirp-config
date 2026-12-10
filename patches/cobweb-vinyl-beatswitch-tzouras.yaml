@@ -1,22 +1,31 @@
 {
  "fx": [
   {
-   "filter": 0.58,
-   "fuzz": 0.54,
-   "kind": "datacorrupter",
-   "mix": 0.34,
-   "res": 0.46,
+   "bits": 0.48,
+   "downsample": 0.26,
+   "drive": 0.46,
+   "kind": "geiger",
+   "mix": 0.4,
    "spread": 0.52,
-   "sub": 0.48,
-   "type": "synthpedal"
+   "tone": 0.66,
+   "type": "crushbox"
   },
   {
-   "air": 0.76,
+   "cutoff": 0.66,
+   "drive": 0.46,
+   "env_amt": 0.44,
+   "mix": 0.38,
+   "res": 0.42,
+   "spread": 0.5,
+   "type": "heatbox"
+  },
+  {
+   "air": 0.72,
    "body": 0.62,
    "drive": 0.56,
-   "mix": 0.86,
+   "mix": 0.84,
    "pad": 0.1,
-   "spread": 0.48,
+   "spread": 0.44,
    "type": "dibox"
   }
  ],
@@ -44,5 +53,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v4 (track beatswitch-tzouras): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v5 (track beatswitch-tzouras): every extends and override resolved, so it stands by itself."
 }

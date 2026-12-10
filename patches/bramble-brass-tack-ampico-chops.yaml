@@ -1,6 +1,15 @@
 {
  "fx": [
   {
+   "depth": 0.42,
+   "drive": 0.28,
+   "mix": 0.4,
+   "rate": 0.36,
+   "spread": 0.44,
+   "tone": 0.58,
+   "type": "djfx"
+  },
+  {
    "age": 0.46,
    "kind": "genloss",
    "mix": 0.54,
@@ -46,5 +55,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v2 (track tack-ampico-chops): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v4 (track tack-ampico-chops): every extends and override resolved, so it stands by itself."
 }

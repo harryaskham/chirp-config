@@ -1,9 +1,19 @@
 {
- "about": "1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v1 (track alley-bass-noble): every extends and override resolved, so it stands by itself.",
+ "about": "1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v5 (track alley-bass-noble): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "cutoff": "680Hz",
    "type": "filter"
+  },
+  {
+   "cutoff": 0.6,
+   "drive": 0.44,
+   "env_amt": 0.42,
+   "kind": "mutator",
+   "mix": 0.42,
+   "res": 0.38,
+   "spread": 0.18,
+   "type": "heatbox"
   },
   {
    "air": 0.42,

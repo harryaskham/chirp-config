@@ -1,5 +1,5 @@
 {
- "about": "Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v4 (track cellar-glassharp-verrophone): every extends and override resolved, so it stands by itself.",
+ "about": "Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v5 (track cellar-glassharp-verrophone): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "age": 0.44,
@@ -12,14 +12,14 @@
    "wobble": 0.42
   },
   {
-   "decay": 0.62,
-   "kind": "slo",
-   "mix": 0.44,
-   "mod_rate": 0.48,
-   "shimmer": 0.44,
-   "spread": 0.72,
-   "tone": 0.64,
-   "type": "shimmerbox"
+   "gliss": 0.48,
+   "kind": "darkstar",
+   "layer": 0.6,
+   "mix": 0.52,
+   "spread": 0.68,
+   "sustain": 0.62,
+   "tone": 0.6,
+   "type": "freezebox"
   }
  ],
  "play": {

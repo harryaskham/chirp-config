@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "filter": 0.6,
+   "fuzz": 0.52,
+   "mix": 0.7,
+   "res": 0.5,
+   "spread": 0.4,
+   "sub": 0.6,
+   "type": "synthpedal"
+  },
+  {
+   "bits": 0.62,
+   "downsample": 0.44,
+   "drive": 0.5,
+   "kind": "ottobit",
+   "mix": 0.64,
+   "spread": 0.42,
+   "tone": 0.58,
+   "type": "crushbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "kind": "pianet"
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v4 (track switch_microsynth_ottobit_z117): every extends and override resolved, so it stands by itself."
+}

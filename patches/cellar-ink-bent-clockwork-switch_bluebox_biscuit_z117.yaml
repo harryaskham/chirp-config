@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "filter": 0.58,
+   "fuzz": 0.56,
+   "kind": "bluebox",
+   "mix": 0.74,
+   "res": 0.48,
+   "spread": 0.42,
+   "sub": 0.64,
+   "type": "synthpedal"
+  },
+  {
+   "bits": 0.6,
+   "downsample": 0.46,
+   "drive": 0.52,
+   "mix": 0.68,
+   "spread": 0.44,
+   "tone": 0.6,
+   "type": "crushbox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "180ms"
+  },
+  "layers": [
+   {
+    "epiano": {
+     "kind": "wurli"
+    },
+    "type": "epiano"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cellar Ink & Bent Clockwork v4 (track switch_bluebox_biscuit_z117): every extends and override resolved, so it stands by itself."
+}
