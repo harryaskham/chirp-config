@@ -150,21 +150,21 @@ def build_song() -> dict:
 
     for bar in range(6, 8):
         b0 = S1 + bar * 4
-        for off, note, v in [(0.0, "C2", 0.64), (1.05, "D3", 0.56), (2.54, "C2", 0.58), (3.05, "D3", 0.66)]:
+        for off, note, v in [(0.0, "C2", 0.64), (1.05, "D3", 0.56), (2.60, "C2", 0.58), (3.05, "D3", 0.66)]:
             t_808.seek(b0 + off)
             t_808.add(note, 0.22, v)
 
     for bar in range(16):
         b0 = S2 + bar * 4
         if bar == 15:
-            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.34, "C2", 0.80), (3.40, "D3", 0.84)]:
+            for off, note, v in [(0.0, "C2", 0.94), (1.08, "D3", 0.90), (2.34, "C2", 0.80), (3.40, "D3", 0.84)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
-            for off, note, v in [(0.0, "F#4", 0.68), (1.04, "D3,F#4", 0.90), (3.40, "D3,A4", 0.84)]:
+            for off, note, v in [(0.0, "F#4", 0.68), (1.08, "D3,F#4", 0.90), (3.40, "D3,A4", 0.84)]:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.20, v)
         else:
-            k_hits = [(0.0, "C2", 0.96), (1.04, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.92), (3.04, "D3", 0.82)]
+            k_hits = [(0.0, "C2", 0.96), (1.08, "D3", 0.78), (1.36, "C2", 0.76), (2.26, "C2", 0.92), (3.08, "D3", 0.82)]
             if bar % 2 == 1:
                 k_hits.append((2.76, "C2", 0.70))
                 k_hits.sort(key=lambda z: z[0])
@@ -172,8 +172,8 @@ def build_song() -> dict:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
             for off, note, v in [
-                (0.0, "F#4", 0.70), (0.56, "F#4", 0.46), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.50),
-                (2.02, "F#4", 0.68), (2.54, "F#4", 0.44), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.58),
+                (0.0, "F#4", 0.70), (0.60, "F#4", 0.46), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.50),
+                (2.02, "F#4", 0.68), (2.60, "F#4", 0.44), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.58),
             ]:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.18, v)
@@ -196,16 +196,16 @@ def build_song() -> dict:
     for bar in range(16):
         b0 = S4 + bar * 4
         if bar == 15:
-            for off, note, v in [(0.0, "C2", 0.94), (1.04, "D3", 0.90), (2.02, "C2", 0.84)]:
+            for off, note, v in [(0.0, "C2", 0.94), (1.08, "D3", 0.90), (2.02, "C2", 0.84)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
         else:
-            for off, note, v in [(0.0, "C2", 0.96), (0.76, "C2", 0.72), (1.04, "D3", 0.80), (1.76, "C2", 0.92), (2.72, "C2", 0.80), (3.04, "D3", 0.84)]:
+            for off, note, v in [(0.0, "C2", 0.96), (0.76, "C2", 0.72), (1.08, "D3", 0.80), (1.76, "C2", 0.92), (2.72, "C2", 0.80), (3.08, "D3", 0.84)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
             for off, note, v in [
-                (0.0, "F#4", 0.72), (0.36, "F#4", 0.46), (0.76, "F#4", 0.52), (1.04, "D3,F#4", 0.94),
-                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.54, "F#4", 0.48), (3.04, "D3,F#4", 0.96), (3.58, "A4", 0.58),
+                (0.0, "F#4", 0.72), (0.36, "F#4", 0.46), (0.76, "F#4", 0.52), (1.08, "D3,F#4", 0.94),
+                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.60, "F#4", 0.48), (3.08, "D3,F#4", 0.96), (3.58, "A4", 0.58),
             ]:
                 t_909.seek(b0 + off)
                 t_909.add(note, 0.18, v)
@@ -216,12 +216,12 @@ def build_song() -> dict:
     # S5 (A' full reprise, 92 bpm 4/4, 16 bars)
     for bar in range(16):
         b0 = S5 + bar * 4
-        for off, note, v in [(0.0, "C2", 0.96), (1.04, "D3", 0.80), (1.36, "C2", 0.76), (2.26, "C2", 0.94), (2.76, "C2", 0.72), (3.04, "D3", 0.84)]:
+        for off, note, v in [(0.0, "C2", 0.96), (1.08, "D3", 0.80), (1.36, "C2", 0.76), (2.26, "C2", 0.94), (2.76, "C2", 0.72), (3.08, "D3", 0.84)]:
             t_808.seek(b0 + off)
             t_808.add(note, 0.20, v)
         for off, note, v in [
-            (0.0, "F#4", 0.72), (0.56, "F#4", 0.48), (1.04, "D3,F#4", 0.94), (1.58, "F#4", 0.52),
-            (2.02, "F#4", 0.70), (2.54, "F#4", 0.46), (3.04, "D3,F#4", 0.96), (3.60, "A4", 0.60),
+            (0.0, "F#4", 0.72), (0.60, "F#4", 0.48), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.52),
+            (2.02, "F#4", 0.70), (2.60, "F#4", 0.46), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.60),
         ]:
             t_909.seek(b0 + off)
             t_909.add(note, 0.18, v)
@@ -253,6 +253,7 @@ def build_song() -> dict:
     t_ampico = Lane()   # 1922 Ampico tack-felt honky-tonk offbeat chops (S2, S5)
     t_pyro = Lane()     # Live z116 glassharp-pyrophone singing-flame organ pipes (S3 7/4, S6 coda)
     t_koau = Lane()     # Live z116 polynesia-koauau breathy wooden flute (S1, S3 7/4, S6 coda)
+    t_melo = Lane()     # Haunting dub melodica through King Tubby spring-dub echo (S2, S3 7/4, S5)
 
     # S1 (4/4 Intro, 8 bars)
     s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
@@ -265,7 +266,7 @@ def build_song() -> dict:
 
     # S2 (A, 92 bpm 4/4, 16 bars): crooked Hungarian-minor brass hook + Yunost chords + kulintang chops!
     brass_hook = [
-        (0.0, "D4", 0.52, 0.84), (0.56, "F4", 0.44, 0.76), (1.10, "G#4", 0.66, 0.86),
+        (0.0, "D4", 0.52, 0.84), (0.60, "F4", 0.44, 0.76), (1.10, "G#4", 0.66, 0.86),
         (1.88, "A4", 0.56, 0.80), (2.60, "Bb4", 0.44, 0.76), (3.18, "A4", 0.64, 0.80),
         (4.0, "D4", 0.46, 0.80), (4.58, "C#5", 0.62, 0.86), (5.36, "Bb4", 0.48, 0.80),
         (6.06, "A4", 0.46, 0.76), (6.72, "G#4", 0.44, 0.74), (7.28, "F4", 0.52, 0.78),
@@ -376,7 +377,7 @@ def build_song() -> dict:
         for bar in range(1, 16, 2):
             b0 = start + bar * 4
             ch = s1_ch[(bar // 2) % 4]
-            for off, d, v in [(0.56, 0.42, 0.62), (1.82, 0.48, 0.58), (3.12, 0.52, 0.64)]:
+            for off, d, v in [(0.60, 0.42, 0.62), (1.82, 0.48, 0.58), (3.12, 0.52, 0.64)]:
                 t_ampico.seek(b0 + off)
                 t_ampico.add(ch, d, v)
 
@@ -398,6 +399,28 @@ def build_song() -> dict:
     t_koau.seek(S6)
     t_koau.add("F4", 6.5, 0.20)
 
+    # Haunting dub melodica phrases answering every 4th bar (S2, S5) and S3 7/4 breakdown
+    for bar, seq in [
+        (3, [(1.62, "A4", 0.9), (2.66, "G#4", 0.6), (3.32, "F4", 0.8)]),
+        (7, [(1.62, "C#5", 0.9), (2.66, "Bb4", 0.6), (3.32, "A4", 0.8)]),
+        (11, [(1.62, "G#4", 0.9), (2.66, "F4", 0.6), (3.32, "D4", 0.8)]),
+        (15, [(1.62, "Bb4", 0.9), (2.66, "A4", 0.6), (3.32, "G#4", 0.8)]),
+    ]:
+        for off, p, d in seq:
+            t_melo.seek(S2 + bar * 4 + off)
+            t_melo.add(p, d, 0.56)
+    for bar, p in [(1, "F#4"), (3, "Bb4"), (5, "C5")]:
+        t_melo.seek(S3 + bar * 7 + 3.35)
+        t_melo.add(p, 2.8, 0.48)
+    for bar, seq in [
+        (3, [(1.62, "A4", 0.9), (2.66, "G#4", 0.6), (3.32, "F4", 0.8)]),
+        (7, [(1.62, "D5", 0.9), (2.66, "C#5", 0.6), (3.32, "A4", 0.8)]),
+        (11, [(1.62, "Bb4", 0.9), (2.66, "G#4", 0.6), (3.32, "F4", 0.8)]),
+    ]:
+        for off, p, d in seq:
+            t_melo.seek(S5 + bar * 4 + off)
+            t_melo.add(p, d, 0.56)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -408,7 +431,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v3 ('Bramble & Brass') on live z116 pin 68a98dc2: weaves all three live z116 engines into swaggering "
+            "chirpers15-t5 v4 ('Bramble & Brass') on live z116 pin 68a98dc2: deeper GhostTown sub/dust/width balance + Augustus-Pablo dub melodica through King Tubby echo + vinylsim warp; weaves all three live z116 engines into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -428,7 +451,7 @@ def build_song() -> dict:
             # --- 1. SUB & ACOUSTIC-360 BASS ---
             {
                 "name": "bramble-sub-808",
-                "gain": "-10.8dB",
+                "gain": "-9.2dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -660,6 +683,7 @@ def build_song() -> dict:
                         "amp": "a=2ms d=170ms s=0.78 r=140ms",
                     },
                     "fx": [
+                        "djfx kind=vinylsim depth=0.42 rate=0.36 tone=0.58 drive=0.28 spread=0.44 mix=0.40",
                         "lofibox kind=genloss wobble=0.46 age=0.46 tone=0.78 noise=0.0 spread=0.58 mix=0.54",
                         "echobox kind=dm2 time=0.38 feedback=0.32 mod_depth=0.28 tone=0.72 spread=0.64 mix=0.32",
                     ],
@@ -691,16 +715,40 @@ def build_song() -> dict:
                 },
                 "score": t_koau.finish(),
             },
+            {
+                "name": "bramble-dub-melodica",
+                "gain": "-8.4dB",
+                "pan": 0.22,
+                "auto": {"cup": {"points": pts_list([(32, 0.35), (96, 0.78), (202, 0.42), (254, 0.84)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "harmonica",
+                            "harmonica": {
+                                "kind": "melodica", "breath": 0.72, "bend": 0.0,
+                                "cup": {"value": 0.35, "mod": [{"src": "auto.cup", "amount": 0.50}]},
+                                "vibrato": 0.36, "bullet": 0.22,
+                            },
+                        }],
+                        "amp": "a=14ms d=180ms s=0.80 r=200ms",
+                    },
+                    "fx": [
+                        "dub kind=tubby heads=5 time=320ms feedback=0.36 spring=0.24 tone=0.54 wow=0.38 mix=0.42",
+                    ],
+                },
+                "score": t_melo.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+6.2dB",
+                "gain gain=+6.4dB",
+                "width width=0.74 mono_below=140Hz",
                 "filter kind=hp cutoff=42Hz",
-                "filter kind=peak cutoff=95Hz q=0.90 gain=4.5dB",
+                "filter kind=peak cutoff=66Hz q=1.05 gain=5.2dB",
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-9.8dB",
-                "filter kind=peak cutoff=1350Hz q=1.10 gain=3.8dB",
-                "filter kind=highshelf cutoff=4600Hz gain=7.2dB",
+                "filter kind=peak cutoff=1350Hz q=1.05 gain=1.6dB",
+                "filter kind=highshelf cutoff=4600Hz gain=2.2dB",
                 "filter kind=highshelf cutoff=10500Hz gain=2.2dB",
                 "limiter ceiling=-1.0dB",
             ],
