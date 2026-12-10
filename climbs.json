@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Soviet-Archipelago Odyssey — Eastbloc Synths, Archipelago Instruments, World Brass, Panboxes & Cab Sims",
+      "reference": "chirpers — D-Minor Mediterranean Harpsichord & Studio Limiter Odyssey — Medstrings, Early Keys, Studio Limiters & Active DIs",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Soviet-Archipelago Odyssey — Eastbloc Synths, Archipelago Instruments, World Brass, Panboxes & Cab Sims",
+        "title": "D-Minor Mediterranean Harpsichord & Studio Limiter Odyssey — Medstrings, Early Keys, Studio Limiters & Active DIs",
         "track": 2,
         "year": 2026
       },
