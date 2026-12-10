@@ -335,6 +335,16 @@ tracks = [
         "gain": "-7.5dB",
         "score": RAIN_INTRO_24 + rest(56) + RAIN_B_40 + rest(83) + RAIN_B_40 + RAIN_OUT_29,
     },
+    # 8b. 1872 Schoenhut Toy Piano (`curio`) metallic tin-roof raindrop overtones in Intro, Hook B/B' & Outro
+    {
+        "name": "tinroof_toypiano_curio",
+        "patch": {
+            "synth": {"layers": [{"type": "curio", "curio": {"kind": "toypiano", "body": 0.76, "decay": "1.1s", "spread": 0.56, "motion": 0.36, "bend": 0.0, "grit": 0.42}}], "amp": "3ms 0 1 240ms"},
+            "fx": [{"type": "lofibox", "kind": "warpedvinyl", "wobble": 0.48, "age": 0.44, "tone": 0.76, "noise": 0.08, "spread": 0.46, "mix": 0.68}],
+        },
+        "gain": "-13.5dB",
+        "score": RAIN_INTRO_24 + rest(56) + RAIN_B_40 + rest(83) + RAIN_B_40 + RAIN_OUT_29,
+    },
     # 9. Library-Record CP-70 Electric Grand Chords (Mirage 8-bit + SDE-3000) — Intro, Hook B/B' & Outro
     {
         "name": "library_cp70_mirage",
@@ -408,6 +418,16 @@ tracks = [
         "gain": "-17.0dB",
         "score": rest(120) + SEANCE_MOXENO_35 + rest(117),
     },
+    # 15b. Seance Breakdown C: 1947 French Clavioline (`pioneer`) Vacuum-Tube Noir Counter-Sighs
+    {
+        "name": "seance_clavioline_pioneer",
+        "patch": {
+            "synth": {"layers": [{"type": "pioneer", "pioneer": {"kind": "clavioline", "age": 0.40, "spread": 0.50, "resonator": 0.62, "vibrato": 0.42, "tube": 0.56}}], "amp": "20ms 0 1 320ms"},
+            "fx": [{"type": "shimmerbox", "kind": "afterneath", "shimmer": 0.48, "decay": 0.60, "tone": 0.62, "mod_rate": 0.38, "spread": 0.52, "mix": 0.50}],
+        },
+        "gain": "-17.5dB",
+        "score": rest(120) + SEANCE_ESRAJ_35 + rest(117),
+    },
     # 16. Switch-Up D (90 bpm, Ab Hungarian Minor): Earlykeys Lautenwerck quoting t5's Bramble Brass Hook!
     {
         "name": "switch_lautenwerck_t5quote",
@@ -467,12 +487,13 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-2.5dB"},
-                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-7.5dB"},
+                    {"kind": "peak", "cutoff": "345Hz", "q": 1.1, "gain": "-3.5dB"},
+                    {"kind": "peak", "cutoff": "650Hz", "q": 0.72, "gain": "-7.2dB"},
                     {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "+12.0dB"},
                     {"kind": "highshelf", "cutoff": "9500Hz", "q": 0.707, "gain": "+4.0dB"},
                 ],
             },
-            {"type": "gain", "gain": "+10.6dB"},
+            {"type": "gain", "gain": "+11.2dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
