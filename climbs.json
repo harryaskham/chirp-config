@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — G-Major Motorik Carnival — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
+      "reference": "chirpers — Harpsichord Motorik Carnival",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "G-Major Motorik Carnival — Folk Harps, Cathedral Shimmer, Silk Road & Frame Drums",
+        "title": "Harpsichord Motorik Carnival",
         "track": 5,
         "year": 2026
       },
