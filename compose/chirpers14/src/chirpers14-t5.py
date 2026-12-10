@@ -595,7 +595,7 @@ def build_song() -> dict:
             # --- 4. ALL 5 NEW TALKDRUM PATCHES (LIBGUARD-CLEAN, WITH LIVE SQUEEZE/STRIKE AUTOMATION) ---
             {
                 "name": "talkdrum-tama",
-                "gain": "-5.8dB",
+                "gain": "-4.4dB",
                 "pan": -0.14,
                 "auto": {"sq": {"points": pts_list([(0, 0.25), (96, 0.86), (174, 0.35), (282, 0.88)])}},
                 "patch": {
@@ -614,7 +614,7 @@ def build_song() -> dict:
                 },
                 "score": t_ghatam.finish(),
             },
-            {"name": "talkdrum-dundun", "gain": "-5.8dB", "pan": 0.16, "patch": {"extends": "talkdrum-dundun"}, "score": t_tombak.finish()},
+            {"name": "talkdrum-dundun", "gain": "-4.6dB", "pan": 0.16, "patch": {"extends": "talkdrum-dundun"}, "score": t_tombak.finish()},
             {
                 "name": "talkdrum-sabar",
                 "gain": "-6.0dB",
@@ -640,15 +640,21 @@ def build_song() -> dict:
             {"name": "talkdrum-shekere", "gain": "-7.8dB", "pan": 0.22, "patch": {"extends": "talkdrum-shekere"}, "score": t_kanjira.finish()},
             {"name": "talkdrum-caxixi", "gain": "-7.8dB", "pan": 0.0, "patch": {"extends": "talkdrum-caxixi"}, "score": t_pakhawaj.finish()},
 
-            # --- 5. MOTORIK FOUNDATION (SVT BASS + TR-909 KIT) ---
+            # --- 5. MOTORIK FOUNDATION: PBASS + SOUNDSYS SUBDROP + DUBPRE SHAKASCOOP + TR909 COMPEX ---
             {
-                "name": "motorik-bass-reddi",
-                "gain": "-2.6dB",
+                "name": "motorik-bass-subdrop-shakascoop",
+                "gain": "-4.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "bassamp-svt",
+                    "synth": {
+                        "layers": [
+                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.58, "body": 0.62, "spread": 0.28, "tone": 0.56, "growl": 0.42, "mute": 0.18}},
+                            {"type": "soundsys", "level": 0.34, "soundsys": {"kind": "subdrop", "tank": 0.54, "sustain": 0.54, "spread": 0.20, "sweep": 0.42, "rate": 0.36, "grit": 0.42}},
+                        ],
+                        "amp": "a=4ms d=180ms s=0.86 r=140ms",
+                    },
                     "fx": [
-                        "synthpedal kind=syb3 sub=0.66 fuzz=0.52 filter=0.56 res=0.52 spread=0.38 mix=0.68",
+                        "dubpre kind=shakascoop sub=0.72 mid=0.52 high=0.54 drive=0.48 sweep=0.50 spread=0.30 mix=0.52",
                         "dibox kind=reddi drive=0.64 body=0.74 air=0.52 pad=0.08 spread=0.40 mix=0.92",
                     ],
                 },
