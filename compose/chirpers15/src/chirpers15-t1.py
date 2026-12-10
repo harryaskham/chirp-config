@@ -25,7 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers15-t1.yaml"
 
-S1, S2, S3, S4, S5, S6, END = 0, 32, 96, 136, 196, 252, 284
+S1, S2, S3, S4, S5, S6, END = 0, 32, 96, 136, 196, 260, 296
 
 
 def fmt(x: float) -> str:
@@ -67,12 +67,12 @@ def build_song() -> dict:
     t_sub = Lane()      # Heavy pure sub-sine foundation (35-75 Hz)
     t_bass = Lane()     # Warm saturated SVT + REDDI tube bassline
 
-    # S1: sparse deep sub swells entering on bar 5 (beat 16)
-    for bar in range(4, 8):
+    # S1: deep cellar sub swells across all 8 bars (smooth cohesive intro, no mid-intro split)
+    for bar in range(0, 8, 2):
         b0 = S1 + bar * 4
-        r = ["F1", "Db1", "Eb1", "C1"][bar - 4]
+        r = ["F1", "Db1", "Eb1", "C1"][bar // 2]
         t_sub.seek(b0)
-        t_sub.add(r, 3.4, 0.72)
+        t_sub.add(r, 7.2, 0.54)
 
     # S2 (A): heavy wonky F-minor / Phrygian boom-bap bass pocket (16 bars)
     fm_roots = ["F1", "F1", "Db1", "C1", "F1", "Gb1", "Eb1", "C1"]
@@ -81,7 +81,7 @@ def build_song() -> dict:
         b0 = S2 + bar * 4
         r = fm_roots[bar % 8]
         rb = fm_bass[bar % 8]
-        if bar % 8 == 7:
+        if bar == 15:
             # Classic GhostTown tape-drop pause on bar 8 beat 3..4!
             for off, d, v in [(0.0, 1.3, 0.94), (1.56, 0.9, 0.86)]:
                 t_sub.seek(b0 + off)
@@ -129,11 +129,11 @@ def build_song() -> dict:
                 t_bass.add(rb, d * 0.80, v * 0.86)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
-    for bar in range(14):
+    for bar in range(16):
         b0 = S5 + bar * 4
         r = fm_roots[bar % 8]
         rb = fm_bass[bar % 8]
-        if bar == 13:
+        if bar == 15:
             for off, d, v in [(0.0, 1.4, 0.94), (1.6, 1.2, 0.86)]:
                 t_sub.seek(b0 + off)
                 t_sub.add(r, d, v)
@@ -160,7 +160,7 @@ def build_song() -> dict:
     t_fperc = Lane()  # Wonky hand-percussion micro-ghosts (tombak/riq/ghatam)
 
     # S1: filtered rim/hat countdown on bars 6-7
-    for bar in range(6, 8):
+    for bar in range(7, 8):
         b0 = S1 + bar * 4
         for off, note, v in [(0.0, "C2", 0.62), (1.09, "D3", 0.54), (2.56, "C2", 0.56), (3.09, "D3", 0.64)]:
             t_808.seek(b0 + off)
@@ -169,7 +169,7 @@ def build_song() -> dict:
     # S2 (A): 16 bars of signature wonky GhostTown head-nod (dragged +0.035b snares, stumbling kicks!)
     for bar in range(16):
         b0 = S2 + bar * 4
-        if bar % 8 == 7:
+        if bar == 15:
             # Bar 8 turnaround: kick-snare drop + crooked stutter fill!
             for off, note, v in [(0.0, "C2", 0.94), (1.09, "D3", 0.90), (2.34, "C2", 0.78), (3.42, "D3", 0.82), (3.72, "D3", 0.68)]:
                 t_808.seek(b0 + off)
@@ -236,9 +236,9 @@ def build_song() -> dict:
                 t_fperc.add(p, 0.18, v)
 
     # S5 (A' full reprise, 84 bpm, 14 bars)
-    for bar in range(14):
+    for bar in range(16):
         b0 = S5 + bar * 4
-        if bar == 13:
+        if bar == 15:
             for off, note, v in [(0.0, "C2", 0.96), (1.09, "D3", 0.92), (2.32, "C2", 0.82), (3.06, "D3", 0.86)]:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.24, v)
@@ -290,17 +290,17 @@ def build_song() -> dict:
 
     # S1: Dusty Crate Intro (warped lautenwerck chords + eerie lavta & kamancheh)
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
-    for bar in range(8):
+    for bar in range(0, 8, 2):
         t_lauten.seek(S1 + bar * 4)
-        t_lauten.add(intro_ch[bar % 4], 3.5, 0.62)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.54)
     for bar in range(0, 8, 2):
         b0 = S1 + bar * 4
         for off, p, d in [(0.5, "C5", 0.9), (1.75, "Gb4", 0.8), (3.0, "F4", 1.2), (5.25, "Eb4", 1.1)]:
             t_lavta.seek(b0 + off)
             t_lavta.add(p, d, 0.58)
-    for bar in (0, 4):
-        t_kaman.seek(S1 + bar * 4 + 1.0)
-        t_kaman.add("Ab4" if bar == 0 else "G4", 6.2, 0.44)
+    for bar in (0, 2, 4, 6):
+        t_kaman.seek(S1 + bar * 4 + 0.5)
+        t_kaman.add(["Ab4", "G4", "Ab4", "G4"][bar // 2], 7.2, 0.42)
 
     # S2 (A): Haunted crooked harpsichord hook (2-bar signature cell!) + moody chords + jazz brass stabs
     hook_a = [
@@ -318,7 +318,7 @@ def build_song() -> dict:
             t_virg.add(p, d, v)
     for bar in range(0, 16, 2):
         t_lauten.seek(S2 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 6.4, 0.56)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.58)
     for bar in range(1, 16, 2):
         b0 = S2 + bar * 4
         t_brass.seek(b0 + 1.54)
@@ -363,23 +363,23 @@ def build_song() -> dict:
             t_brass.add("C3,Eb3,G3", 1.4, 0.64)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
-    for rep in range(7):
+    for rep in range(8):
         b0 = S5 + rep * 8
         for off, p, d, v in hook_a:
-            if rep == 6 and off >= 6.0:
+            if rep == 7 and off >= 6.0:
                 continue
             t_virg.seek(b0 + off)
             t_virg.add(p, d, v)
-    for bar in range(0, 14, 2):
+    for bar in range(0, 16, 2):
         t_lauten.seek(S5 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 6.4, 0.58)
-    for bar in range(1, 14, 2):
+        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.58)
+    for bar in range(1, 16, 2):
         b0 = S5 + bar * 4
         t_brass.seek(b0 + 1.54)
         t_brass.add(["F3,Ab3,C4", "Db3,F3,Ab3", "Gb3,Bb3,Db4", "C3,E3,G3"][(bar // 2) % 4], 1.25, 0.66)
         t_lavta.seek(b0 + 0.5)
         t_lavta.add(["C5", "Db5", "Bb4", "G4"][(bar // 2) % 4], 1.3, 0.62)
-    for bar, note in [(0, "Ab4"), (4, "C5"), (8, "Db5"), (12, "G4")]:
+    for bar, note in [(0, "Ab4"), (4, "G4"), (8, "Ab4"), (12, "G4")]:
         t_kaman.seek(S5 + bar * 4 + 2.0)
         t_kaman.add(note, 5.2, 0.44)
 
@@ -398,14 +398,14 @@ def build_song() -> dict:
     # New v2 haunted crate-digging textures (zero vocals):
     # 1. Draaiorgel street-organ counter-melody in S2 second half (bars 8..14), S5 reprise & S6 coda
     organ_a = [(0.5, "C5", 1.2, 0.56), (2.25, "Db5", 0.9, 0.54), (3.5, "Ab4", 1.1, 0.52), (5.0, "G4", 1.3, 0.54), (6.75, "E4", 0.9, 0.50)]
-    for rep in range(1, 8, 2):
+    for rep in range(0, 8):
         b0 = S2 + rep * 8
         for off, p, d, v in organ_a:
             if rep == 7 and off >= 5.0:
                 continue
             t_organ.seek(b0 + off)
             t_organ.add(p, d, v)
-    for rep in range(0, 7, 2):
+    for rep in range(0, 8):
         b0 = S5 + rep * 8
         for off, p, d, v in organ_a:
             t_organ.seek(b0 + off)
@@ -574,6 +574,7 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "sabar", "squeeze": 0.48, "strike": 0.82, "rattle": 0.44, "cavity": 0.64, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.24, "talkdrum": {"kind": "shekere", "squeeze": 0.52, "strike": 0.84, "rattle": 0.88, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
+                            {"type": "gugak", "level": 0.32, "gugak": {"kind": "janggu", "hall": 0.48, "sustain": 0.64, "spread": 0.62, "nonghyeon": 0.46, "strike": 0.72, "wood": 0.74}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -609,16 +610,17 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-occultorgan-tubbyhp",
-                "gain": "-7.0dB",
+                "name": "cobweb-chordorgan-bontempi-tubbyhp",
+                "gain": "-8.0dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "chordorgan-bontempi",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "occultorgan", "room": 0.56, "chop": 0.28, "spread": 0.66, "dust": 0.22, "warp": 0.42, "bite": 0.60},
+                            "type": "chordorgan",
+                            "chordorgan": {"kind": "bontempi", "bellows": 0.74, "swell": 0.42, "tremulant": 0.40, "blower": 0.42, "coupler": 0.50, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=200ms s=0.84 r=180ms",
+                        "amp": "a=12ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
                         "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.54 mix=0.28",
@@ -647,16 +649,17 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "noir-british-melodeon-dm2",
-                "gain": "-6.2dB",
+                "name": "noir-caucasus-kamancha-dm2",
+                "gain": "-7.0dB",
                 "pan": 0.26,
                 "patch": {
+                    "extends": "caucasus-kamancha",
                     "synth": {
                         "layers": [{
-                            "type": "britishfolk",
-                            "britishfolk": {"kind": "melodeon", "room": 0.56, "sustain": 0.78, "spread": 0.66, "artic": 0.64, "ornament": 0.46, "wood": 0.70},
+                            "type": "caucasus",
+                            "caucasus": {"kind": "kamancha", "gorge": 0.56, "sustain": 0.78, "spread": 0.66, "mugham": 0.50, "bite": 0.36, "wood": 0.74},
                         }],
-                        "amp": "a=10ms d=190ms s=0.84 r=170ms",
+                        "amp": "a=12ms d=190ms s=0.86 r=170ms",
                     },
                     "fx": [
                         "echobox kind=dm2 time=0.46 feedback=0.40 mod_depth=0.36 tone=0.66 spread=0.70 mix=0.40",
@@ -681,16 +684,17 @@ def build_song() -> dict:
                 "score": t_tzouras.finish(),
             },
             {
-                "name": "ghost-soho-noirstr-slo",
-                "gain": "-7.2dB",
+                "name": "ghost-gugak-daegeum-slo",
+                "gain": "-7.4dB",
                 "pan": -0.28,
                 "patch": {
+                    "extends": "gugak-daegeum",
                     "synth": {
                         "layers": [{
-                            "type": "librarycut",
-                            "librarycut": {"kind": "noirstr", "room": 0.58, "chop": 0.26, "spread": 0.68, "dust": 0.22, "warp": 0.44, "bite": 0.58},
+                            "type": "gugak",
+                            "gugak": {"kind": "daegeum", "hall": 0.58, "sustain": 0.80, "spread": 0.68, "nonghyeon": 0.52, "strike": 0.38, "wood": 0.74},
                         }],
-                        "amp": "a=24ms d=220ms s=0.86 r=220ms",
+                        "amp": "a=20ms d=220ms s=0.86 r=220ms",
                     },
                     "fx": [
                         "shimmerbox kind=slo shimmer=0.52 decay=0.68 tone=0.68 mod_rate=0.56 spread=0.72 mix=0.52",
@@ -817,16 +821,17 @@ def build_song() -> dict:
                 "score": t_verro.finish(),
             },
             {
-                "name": "shadow-nordic-bukkehorn-freeze",
-                "gain": "-5.8dB",
+                "name": "shadow-caucasus-balaban-freeze",
+                "gain": "-6.4dB",
                 "pan": 0.22,
                 "patch": {
+                    "extends": "caucasus-balaban",
                     "synth": {
                         "layers": [{
-                            "type": "nordicfolk",
-                            "nordicfolk": {"kind": "bukkehorn", "wood": 0.78, "sustain": 0.86, "spread": 0.62, "pluck": 0.56, "drone": 0.42, "shimmer": 0.54},
+                            "type": "caucasus",
+                            "caucasus": {"kind": "balaban", "gorge": 0.58, "sustain": 0.84, "spread": 0.64, "mugham": 0.50, "bite": 0.36, "wood": 0.78},
                         }],
-                        "amp": "a=24ms d=220ms s=0.86 r=240ms",
+                        "amp": "a=20ms d=220ms s=0.86 r=240ms",
                     },
                     "fx": [
                         "freezebox kind=superego sustain=0.56 gliss=0.44 tone=0.62 layer=0.54 spread=0.64 mix=0.46",
@@ -837,7 +842,7 @@ def build_song() -> dict:
             },
             {
                 "name": "noir-harmonmute-stabs",
-                "gain": "-8.8dB",
+                "gain": "-10.8dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
@@ -869,14 +874,14 @@ def build_song() -> dict:
             "gain": "0.0dB",
             "fx": [
                 "gain gain=+6.9dB",
-                "filter kind=hp cutoff=47Hz",
-                "filter kind=peak cutoff=64Hz q=1.05 gain=5.6dB",
+                "filter kind=hp cutoff=52Hz",
+                "filter kind=peak cutoff=64Hz q=1.05 gain=6.2dB",
                 "filter kind=peak cutoff=185Hz q=1.30 gain=-2.2dB",
                 "filter kind=peak cutoff=340Hz q=1.20 gain=-9.4dB",
                 "filter kind=peak cutoff=470Hz q=1.40 gain=2.6dB",
                 "filter kind=peak cutoff=750Hz q=1.20 gain=-1.8dB",
                 "filter kind=peak cutoff=1280Hz q=1.00 gain=0.8dB",
-                "filter kind=highshelf cutoff=4200Hz gain=-2.0dB",
+                "filter kind=highshelf cutoff=3800Hz gain=-3.4dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
