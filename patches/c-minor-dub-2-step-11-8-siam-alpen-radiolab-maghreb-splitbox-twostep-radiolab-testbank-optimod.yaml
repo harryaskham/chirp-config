@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "kind": "optimod",
+   "low": 0.6,
+   "mid": 0.66,
+   "mix": 0.7,
+   "spread": 0.66,
+   "type": "splitbox",
+   "xover": 0.54
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "radiolab": {
+     "clang": 0.64,
+     "kind": "testbank",
+     "oxide": 0.64,
+     "spread": 0.7,
+     "studio": 0.54,
+     "varispeed": 0.44
+    },
+    "type": "radiolab"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (10 Dec 2026) from C-Minor Dub, 2-Step & 11/8 \u2014 Siam, Alpen, Radiolab, Maghreb & Splitbox v13 (track twostep-radiolab-testbank-optimod): every extends and override resolved, so it stands by itself."
+}
