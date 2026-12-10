@@ -474,7 +474,7 @@ tracks = [
             "synth": {"layers": [{"type": "litho", "litho": {"kind": "cristal", "mallet": 0.52, "cavity": 0.72, "decay": "2.4s", "spread": 0.58, "bow": 0.68, "shake": 0.14, "damp": 0.08}}], "amp": "30ms 0 1 420ms"},
             "fx": [{"type": "shimmerbox", "kind": "mercury7", "shimmer": 0.52, "decay": 0.62, "tone": 0.66, "mod_rate": 0.40, "spread": 0.54, "mix": 0.52}],
         },
-        "gain": "-12.5dB",
+        "gain": "-11.0dB",
         "score": rest(128) + CATH_SULING_36 + rest(128),
     },
     # 15c. Live z116 Polynesia Pate deep hollow log accents in 6/4 Cathedral C & Switch-Up D
@@ -493,6 +493,31 @@ tracks = [
         },
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
+    },
+    # 15g. Live z120 Maghreb Mandole, Radiolab Testbank, Alpen Buechel & Splitbox UKgarage (strictly zero vocals)
+    {
+        "name": "hook_maghreb_mandole_z120",
+        "patch": "maghreb-mandole",
+        "gain": "-11.5dB",
+        "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
+    },
+    {
+        "name": "cathedral_radiolab_testbank_z120",
+        "patch": "radiolab-testbank",
+        "gain": "-15.5dB",
+        "score": rest(128) + "F4/6b@0.52 r/6b E4/6b@0.50 r/6b C4/6b@0.48 F4/6b@0.48 " + rest(128),
+    },
+    {
+        "name": "cathedral_alpen_buechel_z120",
+        "patch": "alpen-buechel",
+        "gain": "-15.5dB",
+        "score": rest(128) + "F2/12b@0.52 G2/12b@0.50 E2/12b@0.48 " + rest(128),
+    },
+    {
+        "name": "switch_splitbox_ukgarage_z120",
+        "patch": "splitbox-ukgarage",
+        "gain": "-11.0dB",
+        "score": rest(164) + ("C3,G3/2b@0.68 r/2b Bb2,F3/2b@0.66 r/2b " * 6) + rest(80),
     },
     # 15f. Live z119 Caucasus Kamancha, Chordorgan Estey & Gugak Daegeum (strictly zero vocals)
     {
