@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Motorik 9/8 Carnival — Taranta, Great Lakes & Maloya",
+      "reference": "chirpers — G-Major Motorik & 9/8 Carnival — Mapuche, Cumbia, Palmwine & Forro",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Motorik 9/8 Carnival — Taranta, Great Lakes & Maloya",
+        "title": "G-Major Motorik & 9/8 Carnival — Mapuche, Cumbia, Palmwine & Forro",
         "track": 5,
         "year": 2026
       },
