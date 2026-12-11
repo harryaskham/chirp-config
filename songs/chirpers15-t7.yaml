@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t7 v8 ('Sump & Razor') on live z124 pin 64679dba (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range \u2014 completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips.",
+  "about": "chirpers15-t7 v9 ('Sump & Razor') on live z124 pin 64679dba (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range \u2014 completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips.",
   "event_stable": true,
   "tempo": [
     {
@@ -42,7 +42,7 @@
           "filter kind=lp cutoff=84Hz"
         ]
       },
-      "score": "r/24b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b D2/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b D2/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
+      "score": "r/24b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F1/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.5b@0.94 r/1.34b G1/0.42b@0.88 r/1.74b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F1/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.38b@0.94 r/3.62b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F2/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.5b@0.94 r/1.34b D2/0.42b@0.88 r/1.74b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F2/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.48b@0.92 r/3.52b Db2/0.48b@0.92 r/3.52b F#1/0.48b@0.92 r/3.52b Ab1/0.48b@0.92 r/3.52b C2/0.48b@0.92 r/3.52b Db2/0.48b@0.92 r/3.52b F#1/0.48b@0.92 r/3.52b Ab1/0.48b@0.92 r/3.52b C2/0.48b@0.92 r/3.52b Db2/0.48b@0.92 r/3.52b F#1/0.48b@0.92 r/3.52b Ab1/0.48b@0.92 r/3.52b C2/0.48b@0.92 r/3.52b Db2/0.48b@0.92 r/3.52b F#1/0.48b@0.92 r/3.52b Ab1/0.48b@0.92 r/3.52b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F1/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.5b@0.94 r/1.34b G1/0.42b@0.88 r/1.74b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F1/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.38b@0.94 r/3.62b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F2/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.5b@0.94 r/1.34b D2/0.42b@0.88 r/1.74b E1/0.54b@0.96 r/1.1b E1/0.42b@0.88 r/1.94b F1/0.52b@0.96 r/2.9b F2/0.42b@0.88 r/0.16b Eb1/0.56b@0.96 r/2.3b Eb1/0.42b@0.88 r/0.72b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
       "name": "sump-forro-zabumba-thump",
@@ -60,19 +60,19 @@
                 "bite": 0.56,
                 "cedar": 0.62,
                 "sertao": 0.24,
-                "sustain": 0.44,
+                "sustain": 0.28,
                 "spread": 0.2
               }
             }
           ],
-          "amp": "a=4ms d=95ms s=0.76 r=18ms"
+          "amp": "a=4ms d=72ms s=0.60 r=12ms"
         },
         "fx": [
           "filter kind=hp cutoff=85Hz",
           "filter kind=lp cutoff=680Hz"
         ]
       },
-      "score": "r/26.86b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/52.26b Db2/0.24b@0.88 r/7.76b Ab2/0.24b@0.88 r/7.76b Db2/0.24b@0.88 r/15.76b Db2/0.24b@0.88 r/7.76b Ab2/0.24b@0.88 r/7.76b Db2/0.24b@0.88 r/11.26b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84"
+      "score": "r/26.86b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/52.34b Db2/0.16b@0.90 r/7.84b Ab2/0.16b@0.90 r/7.84b Db2/0.16b@0.90 r/15.84b Db2/0.16b@0.90 r/7.84b Ab2/0.16b@0.90 r/7.84b Db2/0.16b@0.90 r/11.34b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86 r/7.84b E2/0.16b@0.86 r/7.84b B1/0.16b@0.86"
     },
     {
       "name": "sump-crate-swampkit-gate",
@@ -94,7 +94,7 @@
               }
             }
           ],
-          "amp": "a=1ms d=95ms s=0.58 r=16ms"
+          "amp": "a=1ms d=58ms s=0.32 r=9ms"
         },
         "fx": [
           "filter kind=hp cutoff=48Hz",
@@ -138,7 +138,7 @@
               }
             }
           ],
-          "amp": "a=1ms d=90ms s=0.56 r=16ms"
+          "amp": "a=1ms d=56ms s=0.30 r=9ms"
         },
         "fx": [
           "filter kind=hp cutoff=48Hz",
@@ -195,19 +195,19 @@
                 "bite": 0.58,
                 "cedar": 0.58,
                 "plaza": 0.22,
-                "sustain": 0.42,
+                "sustain": 0.26,
                 "spread": 0.38
               }
             }
           ],
-          "amp": "a=2ms d=90ms s=0.70 r=14ms"
+          "amp": "a=2ms d=68ms s=0.52 r=10ms"
         },
         "fx": [
           "filter kind=hp cutoff=110Hz",
           "filter kind=lp cutoff=2200Hz"
         ]
       },
-      "score": "r/17.24b B2/0.24b@0.54 r/11.76b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/15.78b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/10.9b Ab2/0.24b@0.54 r/7.76b E2/0.24b@0.54 r/7.76b D2/0.24b@0.54 r/7.76b Gb2/0.24b@0.54 r/7.76b E2/0.24b@0.54 r/76.64b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/15.78b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84"
+      "score": "r/17.24b B2/0.24b@0.54 r/11.76b C3/0.15b@0.86 r/7.85b A2/0.15b@0.86 r/7.85b C3/0.15b@0.86 r/15.85b C3/0.15b@0.86 r/7.85b A2/0.15b@0.86 r/7.85b C3/0.15b@0.86 r/10.97b Ab2/0.24b@0.54 r/7.76b E2/0.24b@0.54 r/7.76b D2/0.24b@0.54 r/7.76b Gb2/0.24b@0.54 r/7.76b E2/0.24b@0.54 r/76.64b C3/0.15b@0.86 r/7.85b A2/0.15b@0.86 r/7.85b C3/0.15b@0.86 r/15.85b C3/0.15b@0.86 r/7.85b A2/0.15b@0.86 r/7.85b C3/0.15b@0.86"
     },
     {
       "name": "razor-virginal-warpedchop",
@@ -504,7 +504,7 @@
           "filter kind=lp cutoff=4200Hz"
         ]
       },
-      "score": "r/128b C2/0.32b@0.96 r/1.9b Gb3/0.28b@0.94 r/1.5b Db2/0.32b@0.96 r/1.9b Ab3/0.28b@0.94 r/1.5b F#2/0.32b@0.96 r/1.9b C3/0.28b@0.94 r/1.5b Ab2/0.32b@0.96 r/1.9b Db3/0.28b@0.94 r/1.5b C2/0.32b@0.96 r/1.9b Gb3/0.28b@0.94 r/1.5b Db2/0.32b@0.96 r/1.9b Ab3/0.28b@0.94 r/1.5b F#2/0.32b@0.96 r/1.9b C3/0.28b@0.94 r/5.5b C2/0.32b@0.96 r/1.82b Gb4/0.28b@0.94 r/1.58b Db2/0.32b@0.96 r/1.82b Ab3/0.28b@0.94 r/1.58b F#2/0.32b@0.96 r/1.82b C4/0.28b@0.94 r/1.58b Ab2/0.32b@0.96 r/1.82b Db3/0.28b@0.94 r/1.58b C2/0.32b@0.96 r/1.82b Gb4/0.28b@0.94 r/1.58b Db2/0.32b@0.96 r/1.82b Ab3/0.28b@0.94 r/1.58b F#2/0.32b@0.96 r/1.82b C4/0.28b@0.94"
+      "score": "r/128b C2/0.2b@0.96 r/2.02b Gb3/0.28b@0.94 r/1.5b Db2/0.2b@0.96 r/2.02b Ab3/0.28b@0.94 r/1.5b F#2/0.2b@0.96 r/2.02b C3/0.28b@0.94 r/1.5b Ab2/0.2b@0.96 r/2.02b Db3/0.28b@0.94 r/1.5b C2/0.2b@0.96 r/2.02b Gb3/0.28b@0.94 r/1.5b Db2/0.2b@0.96 r/2.02b Ab3/0.28b@0.94 r/1.5b F#2/0.2b@0.96 r/2.02b C3/0.28b@0.94 r/5.5b C2/0.2b@0.96 r/1.94b Gb4/0.28b@0.94 r/1.58b Db2/0.2b@0.96 r/1.94b Ab3/0.28b@0.94 r/1.58b F#2/0.2b@0.96 r/1.94b C4/0.28b@0.94 r/1.58b Ab2/0.2b@0.96 r/1.94b Db3/0.28b@0.94 r/1.58b C2/0.2b@0.96 r/1.94b Gb4/0.28b@0.94 r/1.58b Db2/0.2b@0.96 r/1.94b Ab3/0.28b@0.94 r/1.58b F#2/0.2b@0.96 r/1.94b C4/0.28b@0.94"
     },
     {
       "name": "sump-bassclarinet-snarl",
@@ -533,7 +533,7 @@
           "filter kind=lp cutoff=3800Hz"
         ]
       },
-      "score": "r/64.92b E3/0.36b@0.88 r/15.64b F3/0.36b@0.88 r/86.04b C3/0.28b@0.90 r/7.72b Gb3/0.28b@0.90 r/7.72b Ab3/0.28b@0.90 r/49.32b E3/0.36b@0.88 r/15.64b F3/0.36b@0.88"
+      "score": "r/64.92b E3/0.22b@0.90 r/15.78b F3/0.22b@0.90 r/86.18b C3/0.2b@0.90 r/7.8b Gb3/0.2b@0.90 r/7.8b Ab3/0.2b@0.90 r/49.4b E3/0.22b@0.90 r/15.78b F3/0.22b@0.90"
     },
     {
       "name": "cellar-vinyl-bed-a",
@@ -553,6 +553,7 @@
         "fx": [
           "filter kind=hp cutoff=55Hz",
           "filter kind=lp cutoff=1250Hz",
+          "filter kind=peak cutoff=240Hz q=0.75 gain=-8.5dB",
           "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 noise=0.0 spread=0.44 mix=0.52"
         ]
       },

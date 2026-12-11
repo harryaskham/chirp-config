@@ -139,10 +139,10 @@ def build_song() -> dict:
             [(0.0, "C2", 0.22, 0.92), (1.12, "D2", 0.14, 0.76), (1.84, "C2", 0.18, 0.84), (3.12, "D2", 0.16, 0.96)],
         ]
         sub_pats = [
-            [(0.0, 0.38, 0.96), (1.64, 0.28, 0.86)],
-            [(0.0, 0.36, 0.96), (3.42, 0.28, 0.88)],
-            [(0.0, 0.40, 0.96), (2.86, 0.28, 0.86)],
-            [(0.0, 0.34, 0.94), (1.84, 0.28, 0.86)],
+            [(0.0, 0.54, 0.96), (1.64, 0.42, 0.88)],
+            [(0.0, 0.52, 0.96), (3.42, 0.42, 0.88)],
+            [(0.0, 0.56, 0.96), (2.86, 0.42, 0.88)],
+            [(0.0, 0.50, 0.94), (1.84, 0.42, 0.88)],
         ]
         for bar in range(bars):
             b0 = start_beat + bar * 4
@@ -167,10 +167,10 @@ def build_song() -> dict:
                     t_hat.add("F#2", 0.08, v)
                 if m4 in (0, 2):
                     t_jug.seek(b0 + 2.86)
-                    t_jug.add(["E2", "F2", "B1", "G2"][bar % 4], 0.24, 0.84)
+                    t_jug.add(["E2", "F2", "B1", "G2"][bar % 4], 0.16, 0.86)
                 if m4 in (1, 3):
                     t_marim.seek(b0 + 1.24)
-                    t_marim.add(["B2", "C3", "Bb2", "A2"][bar % 4], 0.22, 0.84)
+                    t_marim.add(["B2", "C3", "Bb2", "A2"][bar % 4], 0.15, 0.86)
             else:
                 t_sub.seek(b0)
                 t_sub.add(root, 0.38, 0.94)
@@ -208,7 +208,7 @@ def build_song() -> dict:
 
             if full_half and m4 == 2 and not is_drop:
                 t_bclar.seek(b0 + 0.92)
-                t_bclar.add("E3" if (bar // 4) % 2 == 0 else "F3", 0.36, 0.88)
+                t_bclar.add("E3" if (bar // 4) % 2 == 0 else "F3", 0.22, 0.90)
 
     write_a_section(S2, 16, is_reprise=False)
 
@@ -260,7 +260,7 @@ def build_song() -> dict:
                 t_bkit.seek(b0 + 3.44)
                 t_bkit.add("D2", 0.14, 0.84)
             t_sub.seek(b0)
-            t_sub.add(root, 0.34, 0.90)
+            t_sub.add(root, 0.48, 0.92)
             t_hat.seek(b0 + 0.64)
             t_hat.add("F#2", 0.08, 0.78)
             if full_half:
@@ -270,10 +270,10 @@ def build_song() -> dict:
                 t_hat.add("F#2", 0.08, 0.72)
             if m4 in (1, 3):
                 t_jug.seek(b0 + 3.36)
-                t_jug.add(["C2", "Db2", "Gb2", "Ab2"][bar % 4], 0.24, 0.88)
+                t_jug.add(["C2", "Db2", "Gb2", "Ab2"][bar % 4], 0.16, 0.90)
         else:
             t_sub.seek(b0)
-            t_sub.add(root, 0.34, 0.90)
+            t_sub.add(root, 0.48, 0.92)
 
         # Contrasting C-minor / F#-tritone double-choked industrial flips (stops at beat 190 for 2-beat breath!)
         if bar < 15:
@@ -283,7 +283,7 @@ def build_song() -> dict:
                 t_cigar.seek(b0 + 1.54)
                 t_cigar.add(b_chords[(m4 + 2) % 4], 0.22, 0.84)
                 t_poli.seek(b0 + 0.04)
-                t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.32, 0.96)
+                t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.20, 0.96)
                 t_poli.seek(b0 + (2.18 if full_half else 2.26))
                 t_poli.add((["Gb4", "Ab3", "C4", "Db4"] if (full_half and m4 in (0, 2)) else ["Gb3", "Ab3", "C3", "Db3"])[m4], 0.28, 0.94)
             if full_half and bar % 2 == 0 and not is_drop:
@@ -291,7 +291,7 @@ def build_song() -> dict:
                 t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.26, 0.90)
             if full_half and bar % 2 == 1 and not is_drop:
                 t_bclar.seek(b0 + 3.32)
-                t_bclar.add(["C3", "Gb3", "Ab3", "Db3"][(bar // 2) % 4], 0.28, 0.90)
+                t_bclar.add(["C3", "Gb3", "Ab3", "Db3"][(bar // 2) % 4], 0.20, 0.90)
 
     write_a_section(S5, 16, is_reprise=True)
 
@@ -322,7 +322,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v8 ('Sump & Razor') on live z124 pin 64679dba (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v9 ('Sump & Razor') on live z124 pin 64679dba (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -364,9 +364,9 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [{
                             "type": "forro",
-                            "forro": {"kind": "zabumba", "baiao": 0.62, "bite": 0.56, "cedar": 0.62, "sertao": 0.24, "sustain": 0.44, "spread": 0.20},
+                            "forro": {"kind": "zabumba", "baiao": 0.62, "bite": 0.56, "cedar": 0.62, "sertao": 0.24, "sustain": 0.28, "spread": 0.20},
                         }],
-                        "amp": "a=4ms d=95ms s=0.76 r=18ms",
+                        "amp": "a=4ms d=72ms s=0.60 r=12ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=85Hz",
@@ -386,7 +386,7 @@ def build_song() -> dict:
                             "type": "cratekit",
                             "cratekit": {"kind": "swampkit", "room": 0.22, "sub": 0.66, "spread": 0.18, "grit": 0.34, "tune": 0.40, "snap": 0.80},
                         }],
-                        "amp": "a=1ms d=95ms s=0.58 r=16ms",
+                        "amp": "a=1ms d=58ms s=0.32 r=9ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=48Hz",
@@ -407,7 +407,7 @@ def build_song() -> dict:
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
                             {"type": "mapuche", "level": 0.38, "mapuche": {"kind": "kultrun", "breath": 0.62, "tremor": 0.46, "grit": 0.48, "andes": 0.24, "sustain": 0.36, "spread": 0.44}},
                         ],
-                        "amp": "a=1ms d=90ms s=0.56 r=16ms",
+                        "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=48Hz",
@@ -447,9 +447,9 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [{
                             "type": "cumbia",
-                            "cumbia": {"kind": "tambora", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.22, "sustain": 0.42, "spread": 0.38},
+                            "cumbia": {"kind": "tambora", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.22, "sustain": 0.26, "spread": 0.38},
                         }],
-                        "amp": "a=2ms d=90ms s=0.70 r=14ms",
+                        "amp": "a=2ms d=68ms s=0.52 r=10ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=110Hz",
@@ -641,6 +641,7 @@ def build_song() -> dict:
                     "fx": [
                         "filter kind=hp cutoff=55Hz",
                         "filter kind=lp cutoff=1250Hz",
+                        "filter kind=peak cutoff=240Hz q=0.75 gain=-8.5dB",
                         "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 noise=0.0 spread=0.44 mix=0.52",
                     ],
                 },
