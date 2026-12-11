@@ -1,0 +1,42 @@
+{
+ "about": "Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite (`type: forro`, `kind: rabeca`). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Mapuche, Cumbia, Palmwine & Forro v32 (track dnb-forro-rabeca-cumbia-gaita): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "forro": {
+     "baiao": 0.6,
+     "bite": 0.56,
+     "cedar": 0.58,
+     "kind": "rabeca",
+     "sertao": 0.54,
+     "spread": 0.6,
+     "sustain": 0.7
+    },
+    "level": 0.7,
+    "type": "forro"
+   },
+   {
+    "cumbia": {
+     "bite": 0.54,
+     "cadence": 0.6,
+     "cedar": 0.58,
+     "kind": "gaitahembra",
+     "plaza": 0.56,
+     "spread": 0.6,
+     "sustain": 0.72
+    },
+    "level": 0.54,
+    "type": "cumbia"
+   }
+  ]
+ }
+}

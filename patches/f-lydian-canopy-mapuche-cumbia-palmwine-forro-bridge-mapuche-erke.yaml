@@ -1,0 +1,27 @@
+{
+ "about": "Andean/Patagonian erke long cane natural horn with deep warm open-air fundamental & dark overtone growl (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Mapuche, Cumbia, Palmwine & Forro v32 (track bridge-mapuche-erke): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "18ms",
+   "d": "200ms",
+   "r": "170ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "mapuche": {
+     "andes": 0.6,
+     "breath": 0.62,
+     "grit": 0.42,
+     "kind": "erke",
+     "spread": 0.54,
+     "tremor": 0.46
+    },
+    "type": "mapuche"
+   }
+  ]
+ }
+}

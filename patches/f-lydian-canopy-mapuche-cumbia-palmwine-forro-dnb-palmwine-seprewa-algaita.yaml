@@ -1,0 +1,42 @@
+{
+ "about": "Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Mapuche, Cumbia, Palmwine & Forro v32 (track dnb-palmwine-seprewa-algaita): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "180ms",
+   "r": "160ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "level": 0.7,
+    "palmwine": {
+     "bite": 0.56,
+     "kind": "seprewa",
+     "lilt": 0.62,
+     "mahogany": 0.6,
+     "spread": 0.62,
+     "sustain": 0.72,
+     "verandah": 0.56
+    },
+    "type": "palmwine"
+   },
+   {
+    "level": 0.5,
+    "palmwine": {
+     "bite": 0.54,
+     "kind": "algaita",
+     "lilt": 0.58,
+     "mahogany": 0.56,
+     "spread": 0.6,
+     "sustain": 0.72,
+     "verandah": 0.56
+    },
+    "type": "palmwine"
+   }
+  ]
+ }
+}
