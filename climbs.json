@@ -10508,7 +10508,7 @@
     {
       "id": "chirpers14-t7",
       "song": "songs/chirpers14-t7.yaml",
-      "reference": "chirpers — C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast",
+      "reference": "chirpers — C-Minor Dub & 2-Step — Carpathia, Jarocho, Nile, Jugband & Klezmer",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
@@ -10529,7 +10529,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "C-Minor Dub & 2-Step — Arctic, Iberia, Cajun & Broadcast",
+        "title": "C-Minor Dub & 2-Step — Carpathia, Jarocho, Nile, Jugband & Klezmer",
         "track": 7,
         "year": 2026
       },
