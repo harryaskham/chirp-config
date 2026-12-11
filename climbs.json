@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — D-Dorian Cumbia, Mapuche, Palmwine & Forro Suite",
+      "reference": "chirpers — D-Dorian Himalaya, Kandy, Sahara & Candombe Suite",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Cumbia, Mapuche, Palmwine & Forro Suite",
+        "title": "D-Dorian Himalaya, Kandy, Sahara & Candombe Suite",
         "track": 2,
         "year": 2026
       },
