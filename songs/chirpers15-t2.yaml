@@ -735,34 +735,34 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_taranta_organetto_z123",
-      "patch": "taranta-organetto",
-      "gain": "-11.5dB",
+      "name": "hook_forro_sanfona_z124",
+      "patch": "forro-sanfona",
+      "gain": "-11.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_greatlakes_endingidi_z123",
-      "patch": "greatlakes-endingidi",
-      "gain": "-13.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/6b@0.52 r/6b G4/6b@0.50 r/6b F#4/6b@0.48 E4/6b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "name": "swamp_cumbia_gaitahembra_z124",
+      "patch": "cumbia-gaitahembra",
+      "gain": "-11.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/2b@0.58 r/4b G4/2b@0.56 r/4b F#4/2b@0.54 r/4b E4/2b@0.52 r/4b B3/2b@0.52 r/10b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_maloya_bobre_z123",
-      "patch": "maloya-bobre",
-      "gain": "-12.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b B2/12b@0.52 A2/12b@0.50 E2/12b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "switch_maloya_rouler_z123",
-      "patch": "maloya-rouler",
-      "gain": "-8.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "switch_taranta_calascione_z123",
-      "patch": "taranta-calascione",
+      "name": "swamp_mapuche_trutruka_z124",
+      "patch": "mapuche-trutruka",
       "gain": "-12.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3b B2/2.5b@0.58 r/6.5b A2/2.5b@0.56 r/9.5b E2/2.5b@0.54 r/9.5b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_palmwine_gome_z124",
+      "patch": "palmwine-gome",
+      "gain": "-8.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_forro_rabeca_z124",
+      "patch": "forro-rabeca",
+      "gain": "-11.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "hook_broadcast_vinylradio_z121",

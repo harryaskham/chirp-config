@@ -489,36 +489,36 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
-    # 15i. Live z123 Maloya, Taranta & Great Lakes voices (strictly zero vocals)
+    # 15i. Live z124 Cumbia, Mapuche, Palmwine & Forro voices (gated cellar phrasing, strictly zero vocals)
     {
-        "name": "hook_taranta_organetto_z123",
-        "patch": "taranta-organetto",
-        "gain": "-11.5dB",
+        "name": "hook_forro_sanfona_z124",
+        "patch": "forro-sanfona",
+        "gain": "-11.0dB",
         "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
     },
     {
-        "name": "swamp_greatlakes_endingidi_z123",
-        "patch": "greatlakes-endingidi",
-        "gain": "-13.0dB",
-        "score": rest(120) + "E4/6b@0.52 r/6b G4/6b@0.50 r/6b F#4/6b@0.48 E4/6b@0.46 " + rest(120),
+        "name": "swamp_cumbia_gaitahembra_z124",
+        "patch": "cumbia-gaitahembra",
+        "gain": "-11.5dB",
+        "score": rest(120) + "E4/2b@0.58 r/4b G4/2b@0.56 r/4b F#4/2b@0.54 r/4b E4/2b@0.52 r/4b B3/2b@0.52 r/10b " + rest(120),
     },
     {
-        "name": "swamp_maloya_bobre_z123",
-        "patch": "maloya-bobre",
-        "gain": "-12.5dB",
-        "score": rest(120) + "B2/12b@0.52 A2/12b@0.50 E2/12b@0.48 " + rest(120),
-    },
-    {
-        "name": "switch_maloya_rouler_z123",
-        "patch": "maloya-rouler",
-        "gain": "-8.5dB",
-        "score": rest(156) + ("F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b " * 6) + rest(72),
-    },
-    {
-        "name": "switch_taranta_calascione_z123",
-        "patch": "taranta-calascione",
+        "name": "swamp_mapuche_trutruka_z124",
+        "patch": "mapuche-trutruka",
         "gain": "-12.0dB",
-        "score": rest(156) + ("F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 " * 6) + rest(72),
+        "score": rest(120) + "r/3b B2/2.5b@0.58 r/6.5b A2/2.5b@0.56 r/9.5b E2/2.5b@0.54 r/9.5b " + rest(120),
+    },
+    {
+        "name": "switch_palmwine_gome_z124",
+        "patch": "palmwine-gome",
+        "gain": "-8.0dB",
+        "score": rest(156) + ("F#1/1.2b@0.82 r/0.8b A1/0.8b@0.78 r/0.2b C#2/0.8b@0.80 r/0.2b F#1/1.4b@0.76 r/2.6b " * 6) + rest(72),
+    },
+    {
+        "name": "switch_forro_rabeca_z124",
+        "patch": "forro-rabeca",
+        "gain": "-11.5dB",
+        "score": rest(156) + ("F#3/1.2b@0.72 r/2.8b A3/1.2b@0.70 r/0.8b G#3/1.2b@0.68 r/0.8b " * 6) + rest(72),
     },
     # 15g. Live z121 Broadcast Vinylradio, Cajun Lapsteel, Arctic Igil & Iberia Zambomba (strictly zero vocals)
     {
