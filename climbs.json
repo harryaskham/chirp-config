@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo",
+      "reference": "chirpers — Nyabinghi Cedar & Punta Shore",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo",
+        "title": "Nyabinghi Cedar & Punta Shore",
         "track": 4,
         "year": 2026
       },
