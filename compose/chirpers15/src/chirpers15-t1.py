@@ -102,9 +102,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.16, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.82, lead_r, lead_rb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.72, 3), v)
+                t_sub.add(sr, round(d * 0.48, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.82, v * 0.86)
+                t_bass.add(srb, round(d * 0.46, 3), v * 0.86)
 
     # S3: sparse ominous D-minor / F#-dim cellar sub pulses (10 bars)
     for bar in range(10):
@@ -145,9 +145,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lead_r, lead_rb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lead_r, lead_rb, 0.46, 0.86)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.72, 3), v)
+                t_sub.add(sr, round(d * 0.48, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.60, 3), v * 0.86)
+                t_bass.add(srb, round(d * 0.44, 3), v * 0.86)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
     for bar in range(16):
@@ -174,9 +174,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.08, r, rb, 0.54, 0.90), (2.86, lead_r, lead_rb, 0.46, 0.86), (3.46, r, rb, 0.40, 0.84)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.72, 3), v)
+                t_sub.add(sr, round(d * 0.48, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.62, 3), v * 0.88)
+                t_bass.add(srb, round(d * 0.44, 3), v * 0.88)
 
     # S6 (78 bpm tape-wobble outro, 8 bars — fading out by beat 274 so last ~7 s decay to silence!)
     for bar in range(5):
@@ -384,15 +384,17 @@ def build_song() -> dict:
         for off, p, d, v in cell:
             if rep == 7 and off >= 6.0:
                 continue
+            if rep % 2 == 1 and off >= 4.0 and off < 7.2:
+                continue
             if rep in (2, 6) and off in (2.56, 6.72):
                 continue
             t_virg.seek(b0 + off)
-            t_virg.add(p, round(d * 0.64, 3), v)
+            t_virg.add(p, round(d * 0.36, 3), v)
     lauten_chop = [
-        [(0.0, 0.76, 0.62), (4.0, 0.68, 0.58), (7.12, 0.48, 0.50)],
-        [(0.0, 0.70, 0.60), (3.12, 0.52, 0.52), (4.0, 0.80, 0.62)],
-        [(0.0, 0.78, 0.62), (4.28, 0.64, 0.56), (6.92, 0.56, 0.54)],
-        [(0.0, 0.64, 0.60), (2.56, 0.52, 0.54), (4.0, 0.76, 0.64)],
+        [(0.0, 0.42, 0.66), (4.0, 0.38, 0.60)],
+        [(0.0, 0.40, 0.64), (3.12, 0.32, 0.54), (4.0, 0.44, 0.64)],
+        [(0.0, 0.42, 0.66), (4.28, 0.36, 0.58)],
+        [(0.0, 0.38, 0.64), (2.56, 0.32, 0.56), (4.0, 0.42, 0.66)],
     ]
     for rep in range(8):
         b0 = S2 + rep * 8
@@ -406,14 +408,14 @@ def build_song() -> dict:
         ch = brass_ch[idx % 4]
         if idx % 2 == 0:
             t_brass.seek(b0 + 1.54)
-            t_brass.add(ch, 1.05, 0.62)
+            t_brass.add(ch, 0.44, 0.66)
             t_brass.seek(b0 + 3.06)
-            t_brass.add(ch, 0.62, 0.54)
+            t_brass.add(ch, 0.34, 0.58)
         else:
             t_brass.seek(b0 + 0.78)
-            t_brass.add(ch, 0.64, 0.56)
+            t_brass.add(ch, 0.36, 0.60)
             t_brass.seek(b0 + 2.28)
-            t_brass.add(ch, 1.15, 0.64)
+            t_brass.add(ch, 0.48, 0.68)
     lav_s2 = [
         [(2.5, "C5", 1.1, 0.60), (6.5, "Gb4", 1.1, 0.56), (10.25, "Ab4", 1.0, 0.58), (13.5, "F4", 1.2, 0.56)],
         [(2.25, "Bb4", 1.1, 0.60), (5.75, "Gb4", 0.9, 0.56), (9.5, "C5", 1.2, 0.62), (14.0, "E4", 1.2, 0.58)],
@@ -422,7 +424,7 @@ def build_song() -> dict:
         b0 = S2 + grp * 16
         for off, p, d, v in lav_s2[grp % 2]:
             t_lavta.seek(b0 + off)
-            t_lavta.add(p, d, v)
+            t_lavta.add(p, round(d * 0.46, 3), v)
 
     # S3: Creepy Cellar Breakdown (D minor / F# diminished 3-against-4 spooky carnival!)
     dim_seq = [("D5", 1.1), ("F5", 1.1), ("Ab5", 1.1), ("B4", 1.1), ("G5", 1.1), ("E5", 1.1)]
@@ -444,10 +446,10 @@ def build_song() -> dict:
         if bar < 14:
             m4 = bar % 4
             tan_pats = [
-                [(0.0, 0.58, 0.80), (2.56, 0.56, 0.74)],
-                [(0.0, 0.54, 0.76), (1.32, 0.44, 0.70), (2.56, 0.58, 0.78)],
-                [(0.28, 0.50, 0.74), (1.64, 0.48, 0.72), (3.06, 0.54, 0.78)],
-                [(0.0, 0.56, 0.78), (1.32, 0.42, 0.68), (2.28, 0.44, 0.74), (3.32, 0.46, 0.76)],
+                [(0.0, 0.32, 0.82), (2.56, 0.30, 0.76)],
+                [(0.0, 0.30, 0.78), (2.56, 0.32, 0.80)],
+                [(0.28, 0.28, 0.76), (3.06, 0.30, 0.80)],
+                [(0.0, 0.30, 0.80), (2.28, 0.26, 0.76), (3.32, 0.26, 0.78)],
             ]
             for off, d, v in tan_pats[m4]:
                 t_tangent.seek(b0 + off)
@@ -460,7 +462,7 @@ def build_song() -> dict:
             ]
             for p, off in notes_tbl[m4]:
                 t_tzouras.seek(b0 + off)
-                t_tzouras.add(p, 0.36, 0.68)
+                t_tzouras.add(p, 0.20, 0.70)
         if bar % 2 == 0:
             t_saung.seek(b0 + 0.5)
             t_saung.add(["G4", "Ab4", "Eb4", "F4"][(bar // 2) % 4], 1.4, 0.52)
@@ -478,7 +480,7 @@ def build_song() -> dict:
             if rep in (1, 5) and off in (1.86, 6.72):
                 continue
             t_virg.seek(b0 + off)
-            t_virg.add(p, round(d * 0.64, 3), v)
+            t_virg.add(p, round(d * 0.36, 3), v)
     for rep in range(8):
         b0 = S5 + rep * 8
         ch = intro_ch[rep % 4]
@@ -600,7 +602,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v16 ('Cobweb Vinyl') on live z124 pin 64679dba (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v17 ('Cobweb Vinyl') on live z124 pin 64679dba (deep GhostTown MPC-gate & dark-cellar overhaul: 0.50x/0.46x sub/bass pockets, 0.36x virginal chops with open-bar breathing pockets, staccato mapuche/forro/cumbia/palmwine answers, stripped harmonmute space-echo wash, and dark master high-shelf rolloff) (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -1002,11 +1004,11 @@ def build_song() -> dict:
                                 "soundsys": {"kind": "spacehorn", "tank": 0.54, "sustain": 0.54, "spread": 0.64, "sweep": 0.48, "rate": 0.44, "grit": 0.44},
                             },
                         ],
-                        "amp": "a=12ms d=180ms s=0.72 r=220ms",
+                        "amp": "a=6ms d=110ms s=0.76 r=22ms",
                     },
                     "fx": [
                         "dubpre kind=tubepre sub=0.60 mid=0.58 high=0.56 drive=0.44 sweep=0.52 spread=0.54 mix=0.42",
-                        "dub kind=space heads=5 time=340ms feedback=0.36 spring=0.22 tone=0.52 wow=0.42 mix=0.44",
+                        "filter kind=lp cutoff=3800Hz",
                     ],
                 },
                 "score": t_hstab.finish(),
@@ -1017,16 +1019,16 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=+6.9dB",
                 "filter kind=hp cutoff=56Hz",
-                "filter kind=peak cutoff=66Hz q=1.05 gain=7.6dB",
+                "filter kind=peak cutoff=66Hz q=1.05 gain=8.2dB",
                 "filter kind=peak cutoff=185Hz q=1.30 gain=-2.2dB",
                 "filter kind=peak cutoff=340Hz q=1.20 gain=-9.4dB",
-                "filter kind=peak cutoff=470Hz q=1.40 gain=2.6dB",
-                "filter kind=peak cutoff=750Hz q=1.20 gain=-1.8dB",
-                "filter kind=peak cutoff=1280Hz q=1.00 gain=0.8dB",
+                "filter kind=peak cutoff=470Hz q=1.40 gain=2.2dB",
+                "filter kind=peak cutoff=750Hz q=1.20 gain=-2.2dB",
+                "filter kind=peak cutoff=1280Hz q=1.00 gain=0.4dB",
                 "filter kind=peak cutoff=750Hz q=1.10 gain=-2.6dB",
-                "filter kind=peak cutoff=3400Hz q=0.90 gain=-5.4dB",
-                "filter kind=highshelf cutoff=3100Hz gain=-3.8dB",
-                "filter kind=highshelf cutoff=8200Hz gain=+2.6dB",
+                "filter kind=peak cutoff=3400Hz q=0.90 gain=-6.2dB",
+                "filter kind=highshelf cutoff=3100Hz gain=-6.8dB",
+                "filter kind=highshelf cutoff=8200Hz gain=-1.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
