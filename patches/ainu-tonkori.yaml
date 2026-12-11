@@ -1,0 +1,20 @@
+{
+  "about": "Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ainu",
+        "ainu": {
+          "kind": "tonkori",
+          "spirit": 0.56,
+          "reed": 0.42,
+          "bite": 0.48,
+          "cedar": 0.58,
+          "sustain": 0.52,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=4ms d=160ms s=0.62 r=220ms"
+  }
+}

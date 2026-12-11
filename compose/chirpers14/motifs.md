@@ -795,3 +795,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v23 — C-Minor Dub & 2-Step — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
 - Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5 incl. `abeng` on SDE-3000 dub delay, `garifuna-*` x5; non-max defaults), completing 4/4 chirper-zero Demo Tape slots live on z126.
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, 9 sections, cohesion 1.59/1.61 dB, distinct 0.475/0.467, polymeter 100.0), last2s -240.0 dBFS, modlint 0 flags.
+
+### t1 v42 — D-Dorian Atlas — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
+- Deployed `ainu-*` x5 library patches and rolled all 20 acoustic tracks onto all 20/20 live z127 modes (`ainu` via `extends`, `punjab`, `bomba`, `taarab`) with non-max defaults and live expressive automation.
+- Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 9 sections, cohesion 2.54 dB, distinct 0.602/0.603, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -19.3 dB), last2s -240.0 dBFS, modlint 0 flags.

@@ -1,0 +1,20 @@
+{
+  "about": "Hokkaido Ainu hollow Angelica-stalk end-blown reed pipe (pehkutu) with woody overblown edge.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ainu",
+        "ainu": {
+          "kind": "pehkutu",
+          "spirit": 0.58,
+          "reed": 0.56,
+          "bite": 0.5,
+          "cedar": 0.5,
+          "sustain": 0.54,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "a=12ms d=160ms s=0.68 r=180ms"
+  }
+}

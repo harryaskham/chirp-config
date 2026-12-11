@@ -1,0 +1,20 @@
+{
+  "about": "Hokkaido Ainu single-headed oval deer-hide frame drum (kaco) struck with a willow beater.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ainu",
+        "ainu": {
+          "kind": "kaco",
+          "spirit": 0.52,
+          "reed": 0.44,
+          "bite": 0.54,
+          "cedar": 0.56,
+          "sustain": 0.44,
+          "spread": 0.36
+        }
+      }
+    ],
+    "amp": "a=2ms d=130ms s=0.28 r=180ms"
+  }
+}

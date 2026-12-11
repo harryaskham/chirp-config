@@ -1,0 +1,20 @@
+{
+  "about": "Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ainu",
+        "ainu": {
+          "kind": "mukkuri",
+          "spirit": 0.54,
+          "reed": 0.62,
+          "bite": 0.52,
+          "cedar": 0.46,
+          "sustain": 0.48,
+          "spread": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=140ms s=0.58 r=160ms"
+  }
+}

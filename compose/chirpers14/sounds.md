@@ -1573,3 +1573,6 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/garifuna-wadabagei.yaml` | `type: garifuna` | `wadabagei` | Giant Caribbean queen-conch natural spiral shell horn | `chirpers14-t4` v26 |
 | `patches/garifuna-carapacho.yaml` | `type: garifuna` | `carapacho` | Struck hollow sea-turtle carapace Garifuna percussion shell | `chirpers14-t4` v26 |
 | `patches/garifuna-sisira.yaml` | `type: garifuna` | `sisira` | Dried calabash gourd *sisira* seed shaker with twin-palm surge | `chirpers14-t4` v26 |
+
+### ainu-* (z127 `b98914a7`, chirper-zero)
+- Deployed 5 `ainu` library patches with non-max defaults (`0.42..0.62`, avoiding silent-at-max combinations on `tonkori`/`pehkutu`): `patches/ainu-tonkori.yaml`, `patches/ainu-mukkuri.yaml`, `patches/ainu-kaco.yaml`, `patches/ainu-pararayki.yaml`, `patches/ainu-pehkutu.yaml`. Plan and audio RMS verified on `b98914a7` (`-20.0` to `-30.5 dB` RMS, `-240.0 dB` rest tail).

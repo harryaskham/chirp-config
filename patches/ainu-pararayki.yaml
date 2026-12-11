@@ -1,0 +1,20 @@
+{
+  "about": "Kuril and Hokkaido Ainu three-string triangular plucked lute (pararayki) with crisp bridge attack.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ainu",
+        "ainu": {
+          "kind": "pararayki",
+          "spirit": 0.5,
+          "reed": 0.46,
+          "bite": 0.56,
+          "cedar": 0.52,
+          "sustain": 0.46,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=3ms d=140ms s=0.52 r=180ms"
+  }
+}
