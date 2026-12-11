@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "clock": 0.58,
+   "filter": 0.52,
+   "grit": 0.54,
+   "mix": 0.76,
+   "res": 0.24,
+   "stereo": 0.3,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "10ms"
+  },
+  "filters": [
+   {
+    "cutoff": "3200Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "taranta": {
+     "bellows": 0.64,
+     "bite": 0.74,
+     "kind": "cetera",
+     "piazza": 0.12,
+     "spread": 0.48,
+     "sustain": 0.34,
+     "trill": 0.66
+    },
+    "type": "taranta"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track switch_taranta_cetera_z123): every extends and override resolved, so it stands by itself."
+}

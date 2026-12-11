@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "clock": 0.6,
+   "filter": 0.54,
+   "grit": 0.58,
+   "mix": 0.78,
+   "res": 0.24,
+   "stereo": 0.2,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "95ms",
+   "r": "12ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "4200Hz",
+    "q": 0.75
+   }
+  ],
+  "layers": [
+   {
+    "cratekit": {
+     "grit": 0.74,
+     "kind": "asr10",
+     "room": 0.08,
+     "snap": 0.86,
+     "spread": 0.22,
+     "sub": 0.36
+    },
+    "type": "cratekit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track trapdoor_crate_snare): every extends and override resolved, so it stands by itself."
+}

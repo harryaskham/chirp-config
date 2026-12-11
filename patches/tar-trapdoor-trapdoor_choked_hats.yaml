@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "clock": 0.62,
+   "filter": 0.58,
+   "grit": 0.55,
+   "mix": 0.74,
+   "res": 0.22,
+   "stereo": 0.26,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "32ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "17500Hz",
+    "q": 0.75
+   }
+  ],
+  "layers": [
+   {
+    "cratekit": {
+     "grit": 0.66,
+     "room": 0.04,
+     "snap": 0.78,
+     "spread": 0.32,
+     "sub": 0.14,
+     "tune": 0.52
+    },
+    "type": "cratekit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track trapdoor_choked_hats): every extends and override resolved, so it stands by itself."
+}

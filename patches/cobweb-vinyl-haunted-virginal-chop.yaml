@@ -10,23 +10,18 @@
    "type": "crushbox"
   },
   {
-   "age": 0.44,
-   "kind": "genloss",
-   "mix": 0.54,
-   "noise": 0.0,
-   "spread": 0.56,
-   "tone": 0.72,
-   "type": "lofibox",
-   "wobble": 0.48
+   "cutoff": "5400Hz",
+   "type": "filter"
   },
   {
-   "feedback": 0.32,
-   "mix": 0.3,
-   "mod_depth": 0.44,
-   "spread": 0.66,
-   "time": 0.42,
-   "tone": 0.68,
-   "type": "echobox"
+   "age": 0.56,
+   "kind": "genloss",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.54,
+   "type": "lofibox",
+   "wobble": 0.74
   }
  ],
  "play": {
@@ -35,9 +30,9 @@
  "synth": {
   "amp": {
    "a": "2ms",
-   "d": "170ms",
-   "r": "140ms",
-   "s": 0.8
+   "d": "110ms",
+   "r": "12ms",
+   "s": 0.88
   },
   "layers": [
    {
@@ -61,5 +56,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v5 (track haunted-virginal-chop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ql`): give the track that plays it `auto: {ql: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track haunted-virginal-chop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ql`): give the track that plays it `auto: {ql: \u2026}`, as the song does."
 }

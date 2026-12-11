@@ -1,0 +1,61 @@
+{
+ "about": "Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v2 (track razor-taranta-cetera-marovany): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "240Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4600Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.54,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "105ms",
+   "r": "9ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "level": 0.74,
+    "taranta": {
+     "kind": "cetera",
+     "piazza": 0.26,
+     "spread": 0.48,
+     "sustain": 0.5,
+     "trill": 0.56
+    },
+    "type": "taranta"
+   },
+   {
+    "greatlakes": {
+     "bow": 0.66,
+     "buzz": 0.54,
+     "gourd": 0.56,
+     "kind": "marovany",
+     "savanna": 0.24,
+     "spread": 0.52,
+     "sustain": 0.5
+    },
+    "level": 0.46,
+    "type": "greatlakes"
+   }
+  ]
+ }
+}

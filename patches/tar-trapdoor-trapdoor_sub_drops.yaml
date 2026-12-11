@@ -1,0 +1,36 @@
+{
+ "fx": [
+  {
+   "air": 0.08,
+   "body": 0.84,
+   "drive": 0.5,
+   "kind": "reddi",
+   "mix": 0.82,
+   "pad": 0.0,
+   "spread": 0.0,
+   "type": "dibox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "310ms",
+   "r": "34ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "115Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": 0.24,
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track trapdoor_sub_drops): every extends and override resolved, so it stands by itself."
+}

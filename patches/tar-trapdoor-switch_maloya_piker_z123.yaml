@@ -1,0 +1,31 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "75ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "3200Hz",
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "maloya": {
+     "gourd": 0.72,
+     "kind": "piker",
+     "spread": 0.42,
+     "strike": 0.68,
+     "sustain": 0.24,
+     "sway": 0.62,
+     "veranda": 0.12
+    },
+    "type": "maloya"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track switch_maloya_piker_z123): every extends and override resolved, so it stands by itself."
+}

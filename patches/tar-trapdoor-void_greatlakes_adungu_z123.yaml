@@ -1,0 +1,28 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "2000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "greatlakes": {
+     "bow": 0.62,
+     "buzz": 0.54,
+     "gourd": 0.78,
+     "savanna": 0.16,
+     "spread": 0.48,
+     "sustain": 0.42
+    },
+    "type": "greatlakes"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track void_greatlakes_adungu_z123): every extends and override resolved, so it stands by itself."
+}

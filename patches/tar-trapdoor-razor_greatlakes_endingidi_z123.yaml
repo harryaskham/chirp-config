@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "band": 0.48,
+   "drive": 0.46,
+   "kind": "vinylradio",
+   "mix": 0.68,
+   "spread": 0.4,
+   "squelch": 0.15,
+   "tune": 0.35,
+   "type": "broadcast"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "10ms"
+  },
+  "filters": [
+   {
+    "cutoff": "2800Hz",
+    "q": 0.95
+   }
+  ],
+  "layers": [
+   {
+    "greatlakes": {
+     "bow": 0.74,
+     "buzz": 0.66,
+     "gourd": 0.72,
+     "kind": "endingidi",
+     "savanna": 0.12,
+     "spread": 0.52,
+     "sustain": 0.4
+    },
+    "type": "greatlakes"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v1 (track razor_greatlakes_endingidi_z123): every extends and override resolved, so it stands by itself."
+}

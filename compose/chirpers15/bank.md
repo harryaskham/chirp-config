@@ -65,24 +65,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v1 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v1 (track turntable_rhodes_cuts) |  |
 | `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v6 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
-| `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v1 (track beatswitch-tangentpiano) |  |
-| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v6 (track boom-crate-swampkit-otoboum) |  |
+| `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v14 (track beatswitch-tangentpiano) |  |
+| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v14 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
-| `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v5 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v12 (track cellar-talkdrum-sabar-shekere) |  |
-| `cobweb-vinyl-cobweb-carpathia-tarogato-vinylradio` | Cobweb Vinyl v12 (track cobweb-carpathia-tarogato-vinylradio) | Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone. |
-| `cobweb-vinyl-cobweb-jarocho-jarana-walkie` | Cobweb Vinyl v12 (track cobweb-jarocho-jarana-walkie) | Veracruz 8-string carved cedar rhythm guitar (type: jarocho, kind: jarana) with live rasgueo, chorus & bite. |
-| `cobweb-vinyl-cobweb-jugband-cigarbox-mercury7` | Cobweb Vinyl v12 (track cobweb-jugband-cigarbox-mercury7) |  |
-| `cobweb-vinyl-cobweb-klezmer-krekhts-mediumwave` | Cobweb Vinyl v12 (track cobweb-klezmer-krekhts-mediumwave) |  |
-| `cobweb-vinyl-cobweb-nile-arghul-dm2` | Cobweb Vinyl v12 (track cobweb-nile-arghul-dm2) | Egyptian double-pipe cane single-reed horn with bass drone (type: nile, kind: arghul) with live breath, drone & maqam. |
+| `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v14 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v14 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cobweb-greatlakes-endingidi-mediumwave` | Cobweb Vinyl v14 (track cobweb-greatlakes-endingidi-mediumwave) | Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz. |
+| `cobweb-vinyl-cobweb-greatlakes-zeze-chop` | Cobweb Vinyl v14 (track cobweb-greatlakes-zeze-chop) | East African bar-zither with calabash gourd resonator (type: greatlakes, kind: zeze) with live bow, gourd & buzz. |
+| `cobweb-vinyl-cobweb-maloya-bobre-chop` | Cobweb Vinyl v14 (track cobweb-maloya-bobre-chop) |  |
+| `cobweb-vinyl-cobweb-taranta-cetera-walkie` | Cobweb Vinyl v14 (track cobweb-taranta-cetera-walkie) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
+| `cobweb-vinyl-cobweb-taranta-organetto-vinylradio` | Cobweb Vinyl v14 (track cobweb-taranta-organetto-vinylradio) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
-| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v6 (track dusty-crate-dustbreak-heat) |  |
-| `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v7 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
-| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v6 (track haunted-draaiorgel-organ) |  |
-| `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v5 (track haunted-virginal-chop) |  |
+| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v14 (track dusty-crate-dustbreak-heat) |  |
+| `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v14 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
+| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v14 (track haunted-draaiorgel-organ) |  |
+| `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v14 (track haunted-virginal-chop) |  |
 | `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v6 (track noir-harmonmute-stabs) |  |
-| `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v7 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
-| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v1 (track sub-weight-808) |  |
+| `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v14 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
+| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v14 (track sub-weight-808) |  |
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v6 (track cellar-talharpa-warped) |  |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v2 (track french-ondioline-lead) |  |
@@ -105,20 +105,40 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v1 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-carpathia-fujara-ghost` | Sump & Razor v1 (track razor-carpathia-fujara-ghost) | Slovak 1.7 m pastoral bass overtone fipple flute (type: carpathia, kind: fujara) with live breath, overblow & drone. |
-| `sump-razor-razor-carpathia-tarogato-choke` | Sump & Razor v1 (track razor-carpathia-tarogato-choke) | Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone. |
-| `sump-razor-razor-jugband-cigarbox-kawala` | Sump & Razor v1 (track razor-jugband-cigarbox-kawala) |  |
-| `sump-razor-razor-klezmer-krekhts-sob` | Sump & Razor v1 (track razor-klezmer-krekhts-sob) |  |
-| `sump-razor-razor-nile-arghul-bark` | Sump & Razor v1 (track razor-nile-arghul-bark) | Egyptian double-pipe cane single-reed horn with bass drone (type: nile, kind: arghul) with live breath, drone & maqam. |
+| `sump-razor-razor-greatlakes-endingidi-sob` | Sump & Razor v2 (track razor-greatlakes-endingidi-sob) | Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz. |
+| `sump-razor-razor-greatlakes-zeze-bark` | Sump & Razor v2 (track razor-greatlakes-zeze-bark) | East African bar-zither with calabash gourd resonator (type: greatlakes, kind: zeze) with live bow, gourd & buzz. |
+| `sump-razor-razor-taranta-cetera-marovany` | Sump & Razor v2 (track razor-taranta-cetera-marovany) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
+| `sump-razor-razor-taranta-friscalettu-ghost` | Sump & Razor v2 (track razor-taranta-friscalettu-ghost) | Sicilian pastoral cane whistle-flute (type: taranta, kind: friscalettu) with live bellows, trill & bite. |
+| `sump-razor-razor-taranta-organetto-choke` | Sump & Razor v2 (track razor-taranta-organetto-choke) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v1 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v1 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-quijada` | Sump & Razor v1 (track sump-bkit-dustbreak-quijada) |  |
+| `sump-razor-sump-bkit-dustbreak-tammorra` | Sump & Razor v2 (track sump-bkit-dustbreak-tammorra) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v1 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-jarocho-marimbol-knock` | Sump & Razor v1 (track sump-jarocho-marimbol-knock) | Veracruz large wooden box-lamellophone bass thumb piano (type: jarocho, kind: marimbol) with live rasgueo, chorus & bite. |
-| `sump-razor-sump-jugband-stonejug` | Sump & Razor v1 (track sump-jugband-stonejug) |  |
+| `sump-razor-sump-maloya-piker-knock` | Sump & Razor v2 (track sump-maloya-piker-knock) |  |
+| `sump-razor-sump-maloya-rouler-thump` | Sump & Razor v2 (track sump-maloya-rouler-thump) |  |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v1 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
+| `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
+| `tar-trapdoor-cellar_maloya_rouler_z123` | Tar & Trapdoor v1 (track cellar_maloya_rouler_z123) |  |
+| `tar-trapdoor-cellar_taranta_tammorra_z123` | Tar & Trapdoor v1 (track cellar_taranta_tammorra_z123) |  |
+| `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v1 (track cellar_vinyl_air_bed) |  |
+| `tar-trapdoor-razor_greatlakes_endingidi_z123` | Tar & Trapdoor v1 (track razor_greatlakes_endingidi_z123) |  |
+| `tar-trapdoor-razor_taranta_calascione_z123` | Tar & Trapdoor v1 (track razor_taranta_calascione_z123) |  |
+| `tar-trapdoor-razor_taranta_organetto_z123` | Tar & Trapdoor v1 (track razor_taranta_organetto_z123) |  |
+| `tar-trapdoor-razor_wonky_wurli_chops` | Tar & Trapdoor v1 (track razor_wonky_wurli_chops) |  |
+| `tar-trapdoor-switch_greatlakes_marovany_z123` | Tar & Trapdoor v1 (track switch_greatlakes_marovany_z123) |  |
+| `tar-trapdoor-switch_maloya_piker_z123` | Tar & Trapdoor v1 (track switch_maloya_piker_z123) |  |
+| `tar-trapdoor-switch_maloya_sati_z123` | Tar & Trapdoor v1 (track switch_maloya_sati_z123) |  |
+| `tar-trapdoor-switch_taranta_cetera_z123` | Tar & Trapdoor v1 (track switch_taranta_cetera_z123) |  |
+| `tar-trapdoor-trapdoor_choked_hats` | Tar & Trapdoor v1 (track trapdoor_choked_hats) |  |
+| `tar-trapdoor-trapdoor_crate_kick` | Tar & Trapdoor v1 (track trapdoor_crate_kick) |  |
+| `tar-trapdoor-trapdoor_crate_snare` | Tar & Trapdoor v1 (track trapdoor_crate_snare) |  |
+| `tar-trapdoor-trapdoor_sub_drops` | Tar & Trapdoor v1 (track trapdoor_sub_drops) |  |
+| `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
+| `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
+| `tar-trapdoor-void_greatlakes_adungu_z123` | Tar & Trapdoor v1 (track void_greatlakes_adungu_z123) |  |
+| `tar-trapdoor-void_greatlakes_uhadi_z123` | Tar & Trapdoor v1 (track void_greatlakes_uhadi_z123) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v1 (track boombap_snare_crack909) |  |
