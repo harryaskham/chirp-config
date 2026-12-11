@@ -4,7 +4,7 @@
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t4:
 - Preserves t4's exact 7-section 272-beat form (80bpm 3/4 intro/outro -> 80bpm 4/4 Verse A & Hook B/B'
   -> 70bpm 5/4 Seance C -> 90bpm 4/4 Switch-Up D), Eb Dorian / G Minor-6th / Ab Hungarian Minor keys,
-  Tin-Roof Sasando & CP-70 signature, Switch-Up D t5-quote, and all 4 live z128 engines (smyrna/dabke/baloch/mordvin).
+  Tin-Roof Sasando & CP-70 signature, Switch-Up D t5-quote, and all 4 live z129 engines (nubia/burma/tsonga).
 - Strips stacked legacy walls & long shimmer/freeze tails down to 24 razor-sharp MPC-gated tracks
   (20-38ms release gates, real dead-black rests inside every bar, dark cellar master curve).
 """
@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Palmwine Seprewa harp-lute chops in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_taarab_zumari_z128",
+        "name": "hook_nubia_kisir_z129",
         "patch": {
-            "synth": {"layers": [{"type": "baloch", "baloch": {"kind": "dambura", "makran": 0.18, "sustain": 0.44, "spread": 0.48, "zahirok": 0.56, "bite": 0.56, "mulberry": 0.58}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "nubia", "nubia": {"kind": "kisir", "aswan": 0.18, "sustain": 0.44, "spread": 0.48, "nuba": 0.56, "bite": 0.56, "gourd": 0.58}}], "amp": "3ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
@@ -450,36 +450,36 @@ tracks = [
     },
     # 17. Seance Breakdown C: live z124 Cumbia Canademillo dark reed cries (24ms gate)
     {
-        "name": "seance_punjab_algoza_z128",
+        "name": "seance_burma_hne_z129",
         "patch": {
-            "synth": {"layers": [{"type": "dabke", "dabke": {"kind": "shabbaba", "levant": 0.16, "sustain": 0.42, "spread": 0.50, "maqam": 0.54, "bite": 0.56, "cane": 0.54}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "burma", "burma": {"kind": "hne", "mandalay": 0.16, "sustain": 0.42, "spread": 0.50, "hsaing": 0.54, "bite": 0.56, "teak": 0.54}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b " + rest(117),
     },
     # 18. Seance Breakdown C: live z124 Mapuche Erke subterranean low horn blasts (28ms gate)
     {
-        "name": "seance_bomba_subidor_z128",
+        "name": "seance_nubia_daluka_z129",
         "patch": {
-            "synth": {"layers": [{"type": "smyrna", "smyrna": {"kind": "politiki", "cafe": 0.16, "sustain": 0.44, "spread": 0.48, "taxim": 0.56, "bite": 0.58, "cedar": 0.56}}], "amp": "3ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "nubia", "nubia": {"kind": "daluka", "aswan": 0.16, "sustain": 0.44, "spread": 0.48, "nuba": 0.56, "bite": 0.58, "gourd": 0.56}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b " + rest(117),
     },
     # 19. Seance Breakdown C: live z124 Forro Pifano cane-flute stabs (24ms gate)
     {
-        "name": "seance_ainu_tonkori_z128",
+        "name": "seance_tsonga_xipendana_z129",
         "patch": {
-            "synth": {"layers": [{"type": "mordvin", "mordvin": {"kind": "garzi", "volga": 0.56, "reed": 0.46, "bite": 0.50, "birch": 0.58, "sustain": 0.48, "spread": 0.50}}], "amp": "3ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "tsonga", "tsonga": {"kind": "xipendana", "limpopo": 0.56, "buzz": 0.46, "bite": 0.50, "calabash": 0.56, "sustain": 0.48, "spread": 0.50}}], "amp": "3ms 0 1 24ms"},
         },
         "gain": "-4.5dB",
         "score": rest(120) + "D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b " + rest(117),
     },
     # 20. Switch-Up D (90 bpm, Ab Hungarian Minor): live z124 Cumbia Tambora bass-drum thuds (24ms gate)
     {
-        "name": "switch_punjab_bugchu_z128",
+        "name": "switch_burma_patwaing_z129",
         "patch": {
-            "synth": {"layers": [{"type": "dabke", "dabke": {"kind": "tablbaladi", "levant": 0.16, "sustain": 0.44, "spread": 0.44, "maqam": 0.56, "bite": 0.56, "cane": 0.56}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "burma", "burma": {"kind": "patwaing", "mandalay": 0.16, "sustain": 0.44, "spread": 0.44, "hsaing": 0.56, "bite": 0.56, "teak": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(155) + ("Ab1/0.55b@0.88 r/1.45b Eb2/0.45b@0.82 r/0.55b G1/0.45b@0.84 r/0.55b D2/0.55b@0.80 r/3.45b " * 6) + rest(69),
