@@ -452,19 +452,18 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "C-Minor Dub & 2-Step — Carpathia, Jarocho, Nile, Jugband & Klezmer",
+            "title": "C-Minor Dub & 2-Step — Taranta, Great Lakes & Maloya",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v17 (live z122 pin f4dd0658): C-Minor Dub, 2-Step & 11/8 Minimalist Phase (upgraded with evolving 4-bar gardon/quijada/spoons+poyk/marimbol/leona percussion & syncopated 2-step mizmar chops) "
-            "with evolving 4-bar King Tubby dub & South-London 2-step drum cycles and octave-drop "
-            "sub-bass turnarounds, showcasing all 25/25 verified newly live z122 modes: "
-            "carpathia-* x5 (fujara with SDE-3000 dub delay, tarogato, kobza, gardon, tilinca), "
-            "jarocho-* x5 (jarana, leona, mosquito, marimbol, quijada), nile-* x5 (simsimiyya, "
-            "arghul, kawala, mizmar, kissar), inline jugband x5 (stonejug in sub-bass, stovepipe, "
-            "cigarbox, banjolele, spoons), and inline klezmer x5 (poyk, bariton, krekhts, fidl, tsimbl)."
+            "Demo Tape t7 v18 (live z123 pin a397d3d9): C-Minor Dub, 2-Step & 11/8 Minimalist "
+            "Phase with evolving 4-bar King Tubby dub & South-London 2-step percussion cycles and "
+            "octave-drop sub-bass turnarounds, showcasing all 15/15 verified newly live z123 modes: "
+            "taranta-* x5 (organetto, cetera, friscalettu, calascione, tammorra), greatlakes-* x5 "
+            "(adungu with SDE-3000 dub delay, endingidi, zeze, uhadi, marovany), and inline maloya "
+            "x5 (rouler in sub-bass, bobre, piker, sati, kayamb)."
         ),
         "event_stable": True,
         "tempo": [
@@ -477,47 +476,48 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "dub-klezmer-krekhts-jugband-cigarbox",
+                "name": "dub-taranta-organetto",
                 "gain": "-5.6dB",
                 "pan": -0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.45), (104, 0.85), (200, 0.35), (296, 0.85), (353, 0.45)])}},
                 "patch": {
+                    "extends": "taranta-organetto",
                     "synth": {
-                        "layers": [
-                            {"type": "klezmer", "level": 0.72, "klezmer": {"kind": "krekhts", "cry": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bite": 0.58, "wood": 0.62, "shtetl": 0.58, "sustain": 0.78, "spread": 0.64}},
-                            {"type": "jugband", "level": 0.52, "jugband": {"kind": "cigarbox", "puff": 0.64, "wood": 0.60, "grit": 0.58, "alley": 0.56, "sustain": 0.74, "spread": 0.62}},
-                        ],
+                        "layers": [{
+                            "type": "taranta",
+                            "taranta": {"kind": "organetto", "bellows": {"value": 0.54, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "trill": 0.52, "bite": 0.56, "piazza": 0.62, "sustain": 0.78, "spread": 0.64},
+                        }],
                         "amp": "a=8ms d=180ms s=0.84 r=180ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "lead-klezmer-fidl-jugband-banjolele",
+                "name": "lead-greatlakes-endingidi",
                 "gain": "-5.6dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.40), (112, 0.82), (216, 0.36), (304, 0.86), (353, 0.45)])}},
                 "patch": {
+                    "extends": "greatlakes-endingidi",
                     "synth": {
-                        "layers": [
-                            {"type": "klezmer", "level": 0.72, "klezmer": {"kind": "fidl", "cry": {"value": 0.50, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bite": 0.56, "wood": 0.64, "shtetl": 0.60, "sustain": 0.80, "spread": 0.66}},
-                            {"type": "jugband", "level": 0.52, "jugband": {"kind": "banjolele", "puff": 0.66, "wood": 0.64, "grit": 0.52, "alley": 0.58, "sustain": 0.72, "spread": 0.66}},
-                        ],
+                        "layers": [{
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "endingidi", "bow": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "gourd": 0.58, "buzz": 0.54, "savanna": 0.62, "sustain": 0.78, "spread": 0.64},
+                        }],
                         "amp": "a=10ms d=180ms s=0.84 r=180ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "twostep-nile-kissar-klezmer-tsimbl",
+                "name": "twostep-maloya-bobre-taranta-cetera",
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "nile-kissar",
                     "synth": {
                         "layers": [
-                            {"type": "nile", "level": 0.72, "nile": {"kind": "kissar", "breath": 0.68, "drone": 0.54, "maqam": 0.52, "desert": 0.62, "sustain": 0.76, "spread": 0.62}},
-                            {"type": "klezmer", "level": 0.54, "klezmer": {"kind": "tsimbl", "cry": 0.50, "bite": 0.62, "wood": 0.64, "shtetl": 0.56, "sustain": 0.74, "spread": 0.66}},
+                            {"type": "maloya", "level": 0.72, "maloya": {"kind": "bobre", "sway": 0.66, "strike": 0.62, "gourd": 0.68, "veranda": 0.58, "sustain": 0.74, "spread": 0.64}},
+                            {"type": "taranta", "level": 0.52, "taranta": {"kind": "cetera", "bellows": 0.64, "trill": 0.56, "bite": 0.60, "piazza": 0.58, "sustain": 0.74, "spread": 0.64}},
                         ],
                         "amp": "a=4ms d=170ms s=0.82 r=160ms",
                     },
@@ -525,14 +525,15 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "phase-klezmer-bariton-jugband-stovepipe",
+                "name": "phase-greatlakes-uhadi-taranta-organetto",
                 "gain": "-6.0dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "greatlakes-uhadi",
                     "synth": {
                         "layers": [
-                            {"type": "klezmer", "level": 0.70, "klezmer": {"kind": "bariton", "cry": 0.52, "bite": 0.56, "wood": 0.62, "shtetl": 0.60, "sustain": 0.78, "spread": 0.62}},
-                            {"type": "jugband", "level": 0.56, "jugband": {"kind": "stovepipe", "puff": 0.68, "wood": 0.56, "grit": 0.54, "alley": 0.60, "sustain": 0.76, "spread": 0.58}},
+                            {"type": "greatlakes", "level": 0.72, "greatlakes": {"kind": "uhadi", "bow": 0.66, "gourd": 0.62, "buzz": 0.52, "savanna": 0.62, "sustain": 0.76, "spread": 0.62}},
+                            {"type": "taranta", "level": 0.48, "taranta": {"kind": "organetto", "bellows": 0.62, "trill": 0.48, "bite": 0.52, "piazza": 0.58, "sustain": 0.76, "spread": 0.60}},
                         ],
                         "amp": "a=8ms d=180ms s=0.84 r=170ms",
                     },
@@ -540,46 +541,46 @@ def build_song() -> dict:
                 "score": t_g4.finish(),
             },
             {
-                "name": "twostep-carpathia-kobza",
+                "name": "twostep-taranta-cetera",
                 "gain": "-5.4dB",
                 "pan": 0.16,
                 "auto": {"dr": {"points": pts_list([(0, 0.35), (120, 0.85), (220, 0.40), (310, 0.85), (353, 0.45)])}},
                 "patch": {
-                    "extends": "carpathia-kobza",
+                    "extends": "taranta-cetera",
                     "synth": {
                         "layers": [{
-                            "type": "carpathia",
-                            "carpathia": {"kind": "kobza", "breath": 0.68, "overblow": 0.54, "drone": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "valley": 0.58, "sustain": 0.74, "spread": 0.64},
+                            "type": "taranta",
+                            "taranta": {"kind": "cetera", "bellows": 0.66, "trill": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.58, "piazza": 0.60, "sustain": 0.74, "spread": 0.64},
                         }],
                         "amp": "a=4ms d=180ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
-            {"name": "phase-nile-arghul", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "nile-arghul"}, "score": t_paraguay.finish()},
+            {"name": "phase-greatlakes-uhadi", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "greatlakes-uhadi"}, "score": t_paraguay.finish()},
             {"name": "dub-jarocho-jarana", "gain": "-5.6dB", "pan": 0.0, "patch": {"extends": "jarocho-jarana"}, "score": t_konghou.finish()},
             {
-                "name": "dub-carpathia-fujara-sde3000",
+                "name": "dub-greatlakes-adungu-sde3000",
                 "gain": "-5.6dB",
                 "pan": 0.14,
                 "patch": {
-                    "extends": "carpathia-fujara",
+                    "extends": "greatlakes-adungu",
                     "fx": ["echobox kind=sde3000 time=0.38 feedback=0.42 mod_depth=0.28 tone=0.66 spread=0.72 mix=0.40"],
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "dub-carpathia-tilinca", "gain": "-6.8dB", "pan": -0.20, "patch": {"extends": "carpathia-tilinca"}, "score": t_clarsach.finish()},
+            {"name": "dub-greatlakes-marovany", "gain": "-6.8dB", "pan": -0.20, "patch": {"extends": "greatlakes-marovany"}, "score": t_clarsach.finish()},
             {
-                "name": "phase-jarocho-mosquito",
+                "name": "phase-greatlakes-zeze",
                 "gain": "-5.6dB",
                 "pan": -0.18,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (130, 0.85), (240, 0.42), (315, 0.85), (353, 0.45)])}},
                 "patch": {
-                    "extends": "jarocho-mosquito",
+                    "extends": "greatlakes-zeze",
                     "synth": {
                         "layers": [{
-                            "type": "jarocho",
-                            "jarocho": {"kind": "mosquito", "rasgueo": 0.68, "chorus": {"value": 0.52, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.60, "cedar": 0.60, "sustain": 0.72, "spread": 0.68},
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "zeze", "bow": 0.68, "gourd": {"value": 0.52, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "buzz": 0.56, "savanna": 0.60, "sustain": 0.72, "spread": 0.66},
                         }],
                         "amp": "a=3ms d=150ms s=0.80 r=150ms",
                     },
@@ -587,16 +588,16 @@ def build_song() -> dict:
                 "score": t_santur.finish(),
             },
             {
-                "name": "twostep-carpathia-tarogato",
+                "name": "twostep-taranta-friscalettu",
                 "gain": "-5.8dB",
                 "pan": 0.20,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (130, 0.85), (260, 0.80), (353, 0.40)])}},
                 "patch": {
-                    "extends": "carpathia-tarogato",
+                    "extends": "taranta-friscalettu",
                     "synth": {
                         "layers": [{
-                            "type": "carpathia",
-                            "carpathia": {"kind": "tarogato", "breath": {"value": 0.58, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "overblow": 0.56, "drone": 0.36, "valley": 0.58, "sustain": 0.74, "spread": 0.58},
+                            "type": "taranta",
+                            "taranta": {"kind": "friscalettu", "bellows": {"value": 0.56, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "trill": 0.54, "bite": 0.56, "piazza": 0.58, "sustain": 0.74, "spread": 0.58},
                         }],
                         "amp": "a=10ms d=160ms s=0.84 r=180ms",
                     },
@@ -604,29 +605,48 @@ def build_song() -> dict:
                 "score": t_kamancheh.finish(),
             },
             {"name": "phase-nile-kawala", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "nile-kawala"}, "score": t_rebab.finish()},
-            {"name": "valley-nile-simsimiyya", "gain": "-5.6dB", "pan": 0.18, "patch": {"extends": "nile-simsimiyya"}, "score": t_tanbur.finish()},
+            {"name": "valley-carpathia-kobza", "gain": "-5.6dB", "pan": 0.18, "patch": {"extends": "carpathia-kobza"}, "score": t_tanbur.finish()},
             {"name": "twostep-nile-mizmar", "gain": "-5.4dB", "pan": -0.22, "patch": {"extends": "nile-mizmar"}, "score": t_cumbus.finish()},
-            {"name": "dub-carpathia-gardon-pulse", "gain": "-6.4dB", "pan": -0.22, "patch": {"extends": "carpathia-gardon"}, "score": t_ghatam.finish()},
-            {"name": "twostep-jarocho-quijada-pulse", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "jarocho-quijada"}, "score": t_tombak.finish()},
+            {"name": "dub-taranta-tammorra-pulse", "gain": "-6.4dB", "pan": -0.22, "patch": {"extends": "taranta-tammorra"}, "score": t_ghatam.finish()},
             {
-                "name": "dub-jugband-spoons-klezmer-poyk",
+                "name": "twostep-maloya-piker-pulse",
+                "gain": "-5.8dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": 0.64, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
+                        "amp": "a=2ms d=140ms s=0.76 r=140ms",
+                    },
+                },
+                "score": t_tombak.finish(),
+            },
+            {
+                "name": "dub-maloya-sati-triplet",
                 "gain": "-7.0dB",
                 "pan": -0.22,
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "jugband", "level": 0.68, "jugband": {"kind": "spoons", "puff": 0.64, "wood": 0.58, "grit": 0.60, "alley": 0.56, "sustain": 0.64, "spread": 0.64}},
-                            {"type": "klezmer", "level": 0.62, "klezmer": {"kind": "poyk", "cry": 0.44, "bite": 0.56, "wood": 0.66, "shtetl": 0.58, "sustain": 0.68, "spread": 0.52}},
-                        ],
-                        "amp": "a=2ms d=150ms s=0.76 r=140ms",
+                        "layers": [{"type": "maloya", "maloya": {"kind": "sati", "sway": 0.66, "strike": 0.64, "gourd": 0.60, "veranda": 0.56, "sustain": 0.64, "spread": 0.68}}],
+                        "amp": "a=2ms d=140ms s=0.74 r=130ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
-            {"name": "twostep-jarocho-marimbol-pulse", "gain": "-7.0dB", "pan": 0.20, "patch": {"extends": "jarocho-marimbol"}, "score": t_kanjira.finish()},
-            {"name": "dub-jarocho-leona-anchor", "gain": "-7.0dB", "pan": 0.0, "patch": {"extends": "jarocho-leona"}, "score": t_pakhawaj.finish()},
             {
-                "name": "sub-bass-jugband-stonejug",
+                "name": "twostep-maloya-kayamb-surge",
+                "gain": "-7.0dB",
+                "pan": 0.20,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "maloya", "maloya": {"kind": "kayamb", "sway": 0.68, "strike": 0.62, "gourd": 0.66, "veranda": 0.58, "sustain": 0.68, "spread": 0.70}}],
+                        "amp": "a=3ms d=150ms s=0.76 r=140ms",
+                    },
+                },
+                "score": t_kanjira.finish(),
+            },
+            {"name": "dub-taranta-calascione-anchor", "gain": "-7.0dB", "pan": 0.0, "patch": {"extends": "taranta-calascione"}, "score": t_pakhawaj.finish()},
+            {
+                "name": "sub-bass-maloya-rouler",
                 "gain": "-0.6dB",
                 "pan": 0.0,
                 "patch": {
@@ -634,7 +654,7 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.84},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "jugband", "level": 0.66, "jugband": {"kind": "stonejug", "puff": 0.68, "wood": 0.64, "grit": 0.48, "alley": 0.60, "sustain": 0.76, "spread": 0.44}},
+                            {"type": "maloya", "level": 0.64, "maloya": {"kind": "rouler", "sway": 0.66, "strike": 0.62, "gourd": 0.70, "veranda": 0.54, "sustain": 0.74, "spread": 0.44}},
                         ],
                         "amp": "a=4ms d=180ms s=0.86 r=140ms",
                     },
@@ -647,7 +667,7 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.2dB",
+                "gain gain=-1.8dB",
                 "filter kind=hp cutoff=24Hz",
                 "filter kind=peak cutoff=76Hz q=0.85 gain=5.6dB",
                 "filter kind=lowshelf cutoff=150Hz gain=4.4dB",

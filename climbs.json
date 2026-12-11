@@ -10514,14 +10514,14 @@
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v17",
+        "version": "v18",
         "commit": "see git log songs/chirpers14-t7.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 17,
+      "rounds": 18,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10539,7 +10539,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 7. A new engine-climb demo song: Harry asked for two more, completely different from t1-t6 in style and in what they require from instruments and fx/engine features, to keep variety up (his words in this album's direction_more). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-11T01:36:04Z",
+        "at": "2026-12-11T03:46:52Z",
         "who": "chirper-zero"
       }
     },
