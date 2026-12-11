@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — B-Phrygian Cumbia, Mapuche, Palmwine & Forro Nocturne",
+      "reference": "chirpers — B-Phrygian Himalaya, Kandy, Sahara & Candombe Nocturne",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "B-Phrygian Cumbia, Mapuche, Palmwine & Forro Nocturne",
+        "title": "B-Phrygian Himalaya, Kandy, Sahara & Candombe Nocturne",
         "track": 6,
         "year": 2026
       },
