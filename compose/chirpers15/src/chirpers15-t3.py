@@ -524,7 +524,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v19 ('Moth-Eaten Velvet') on live z126 pin 9e3ca3e7 (rolled onto all 3 live z126 engines via extends: occitania boha/bodega/galoubet/graile/tamborn, nyabinghi rumbabox/abeng/funde/repeater, garifuna wadabagei/primera/sisira; GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v20 ('Moth-Eaten Velvet') on live z127 pin b98914a7 (rolled onto all 4 live z127 engines via extends: ainu tonkori/pararayki/mukkuri/pehkutu/kaco, punjab tumbi/algoza/dhadd, bomba buleador/pandereta, taarab zumari/upatu/vumi; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -630,11 +630,11 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "dundun", "squeeze": 0.56, "strike": 0.80, "rattle": 0.72, "cavity": 0.70, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.56, "talkdrum": {"kind": "caxixi", "squeeze": 0.50, "strike": 0.84, "rattle": 0.88, "cavity": 0.58, "damp": 0.18, "spread": 0.68}},
-                            {"type": "occitania", "level": 0.42, "occitania": {"kind": "tamborn", "breath": 0.58, "drone": 0.44, "bite": 0.52, "mistral": 0.24, "sustain": 0.38, "spread": 0.54}},
-                            {"type": "nyabinghi", "level": 0.38, "nyabinghi": {"kind": "funde", "yard": 0.22, "sustain": 0.38, "spread": 0.54, "chant": 0.52, "bite": 0.52, "cedar": 0.54}},
-                            {"type": "nyabinghi", "level": 0.34, "nyabinghi": {"kind": "repeater", "yard": 0.22, "sustain": 0.38, "spread": 0.56, "chant": 0.52, "bite": 0.54, "cedar": 0.54}},
-                            {"type": "garifuna", "level": 0.36, "garifuna": {"kind": "primera", "beach": 0.22, "sustain": 0.38, "spread": 0.54, "punta": 0.54, "bite": 0.54, "mahogany": 0.56}},
-                            {"type": "garifuna", "level": 0.32, "garifuna": {"kind": "sisira", "beach": 0.22, "sustain": 0.36, "spread": 0.56, "punta": 0.54, "bite": 0.50, "mahogany": 0.54}},
+                            {"type": "ainu", "level": 0.40, "ainu": {"kind": "kaco", "spirit": 0.52, "reed": 0.44, "bite": 0.52, "cedar": 0.54, "sustain": 0.34, "spread": 0.52}},
+                            {"type": "punjab", "level": 0.38, "punjab": {"kind": "dhadd", "courtyard": 0.22, "sustain": 0.34, "spread": 0.52, "bhangra": 0.52, "bite": 0.52, "sheesham": 0.54}},
+                            {"type": "bomba", "level": 0.36, "bomba": {"kind": "buleador", "batey": 0.22, "sustain": 0.34, "spread": 0.52, "sica": 0.52, "bite": 0.52, "roble": 0.54}},
+                            {"type": "bomba", "level": 0.34, "bomba": {"kind": "pandereta", "batey": 0.22, "sustain": 0.34, "spread": 0.54, "sica": 0.52, "bite": 0.52, "roble": 0.54}},
+                            {"type": "taarab", "level": 0.34, "taarab": {"kind": "vumi", "zanzibar": 0.22, "sustain": 0.34, "spread": 0.54, "ngoma": 0.52, "bite": 0.50, "brass": 0.54}},
                         ],
                         "amp": "a=1ms d=48ms s=0.20 r=14ms",
                     },
@@ -687,23 +687,23 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-occitania-boha-vinylradio",
-                "gain": "-9.2dB",
+                "name": "velvet-ainu-tonkori-vinylradio",
+                "gain": "-9.6dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "occitania-boha",
+                    "extends": "ainu-tonkori",
                     "synth": {
                         "layers": [
-                            {"type": "occitania", "level": 0.72, "occitania": {"kind": "boha", "breath": 0.56, "drone": 0.46, "bite": 0.50, "mistral": 0.24, "sustain": 0.42, "spread": 0.56}},
-                            {"type": "occitania", "level": 0.40, "occitania": {"kind": "bodega", "breath": 0.54, "drone": 0.48, "bite": 0.44, "mistral": 0.24, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "ainu", "level": 0.72, "ainu": {"kind": "tonkori", "spirit": 0.54, "reed": 0.46, "bite": 0.50, "cedar": 0.56, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "ainu", "level": 0.44, "ainu": {"kind": "pararayki", "spirit": 0.52, "reed": 0.48, "bite": 0.50, "cedar": 0.52, "sustain": 0.42, "spread": 0.54}},
                         ],
-                        "amp": "a=4ms d=80ms s=0.60 r=66ms",
+                        "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
                         "broadcast kind=vinylradio band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
-                        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.56 noise=0.0 spread=0.52 mix=0.62",
+                        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.50 noise=0.0 spread=0.52 mix=0.62",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=lp cutoff=4200Hz",
+                        "filter kind=lp cutoff=3000Hz",
                     ],
                 },
                 "score": t_muselar.finish(),
@@ -725,46 +725,45 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-nyabinghi-rumbabox-chop",
-                "gain": "-8.0dB",
+                "name": "velvet-punjab-tumbi-chop",
+                "gain": "-8.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "nyabinghi-rumbabox",
+                    "extends": "punjab-tumbi",
                     "synth": {
                         "layers": [{
-                            "type": "nyabinghi",
-                            "nyabinghi": {"kind": "rumbabox", "yard": 0.24, "sustain": 0.44, "spread": 0.56, "chant": 0.54, "bite": 0.52, "cedar": 0.56},
+                            "type": "punjab",
+                            "punjab": {"kind": "tumbi", "courtyard": 0.24, "sustain": 0.44, "spread": 0.54, "bhangra": 0.54, "bite": 0.52, "sheesham": 0.56},
                         }],
-                        "amp": "a=4ms d=80ms s=0.60 r=66ms",
+                        "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.56 noise=0.0 spread=0.56 mix=0.62",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=lp cutoff=4200Hz",
+                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.48 noise=0.0 spread=0.56 mix=0.62",
+                        "filter kind=hp cutoff=420Hz",
+                        "filter kind=lp cutoff=3000Hz",
                     ],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-occitania-galoubet-mediumwave",
-                "gain": "-10.4dB",
+                "name": "velvet-punjab-algoza-mediumwave",
+                "gain": "-10.8dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "occitania-galoubet",
+                    "extends": "punjab-algoza",
                     "synth": {
                         "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "galoubet", "breath": 0.56, "drone": 0.40, "bite": 0.48, "mistral": 0.24, "sustain": 0.42, "spread": 0.56},
+                            "type": "punjab",
+                            "punjab": {"kind": "algoza", "courtyard": 0.24, "sustain": 0.42, "spread": 0.54, "bhangra": 0.52, "bite": 0.48, "sheesham": 0.56},
                         }],
-                        "amp": "a=4ms d=80ms s=0.60 r=66ms",
+                        "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
                     "fx": [
                         "broadcast kind=mediumwave band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.30 mix=0.62",
-                        "lofibox kind=genloss wobble=0.68 age=0.52 tone=0.58 noise=0.0 spread=0.54 mix=0.58",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=peak cutoff=1520Hz q=1.10 gain=-10.0dB",
-                        "filter kind=lp cutoff=3600Hz",
+                        "lofibox kind=genloss wobble=0.68 age=0.52 tone=0.50 noise=0.0 spread=0.54 mix=0.58",
+                        "filter kind=hp cutoff=440Hz",
+                        "filter kind=peak cutoff=1520Hz q=1.10 gain=-9.5dB",
+                        "filter kind=lp cutoff=2800Hz",
                     ],
                 },
                 "score": t_clav.finish(),
@@ -786,22 +785,22 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-garifuna-wadabagei-dubcast",
-                "gain": "-9.2dB",
+                "name": "velvet-taarab-zumari-dubcast",
+                "gain": "-9.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "garifuna-wadabagei",
+                    "extends": "taarab-zumari",
                     "synth": {
                         "layers": [
-                            {"type": "garifuna", "level": 0.72, "garifuna": {"kind": "wadabagei", "beach": 0.22, "sustain": 0.42, "spread": 0.54, "punta": 0.54, "bite": 0.48, "mahogany": 0.54}},
-                            {"type": "nyabinghi", "level": 0.44, "nyabinghi": {"kind": "abeng", "yard": 0.22, "sustain": 0.42, "spread": 0.54, "chant": 0.50, "bite": 0.48, "cedar": 0.52}},
+                            {"type": "taarab", "level": 0.70, "taarab": {"kind": "zumari", "zanzibar": 0.22, "sustain": 0.42, "spread": 0.54, "ngoma": 0.52, "bite": 0.48, "brass": 0.54}},
+                            {"type": "taarab", "level": 0.44, "taarab": {"kind": "upatu", "zanzibar": 0.22, "sustain": 0.40, "spread": 0.54, "ngoma": 0.50, "bite": 0.48, "brass": 0.54}},
                         ],
-                        "amp": "a=4ms d=80ms s=0.60 r=64ms",
+                        "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
                         "broadcast kind=dubcast band=0.56 spread=0.54 drive=0.54 tune=0.56 squelch=0.28 mix=0.64",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=lp cutoff=4200Hz",
+                        "filter kind=lp cutoff=3000Hz",
                     ],
                 },
                 "score": t_laud.finish(),
@@ -874,24 +873,23 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-occitania-graile-chop",
-                "gain": "-4.6dB",
+                "name": "velvet-ainu-mukkuri-chop",
+                "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "occitania-graile",
+                    "extends": "ainu-mukkuri",
                     "synth": {
-                        "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "graile", "breath": 0.56, "drone": 0.42, "bite": 0.48, "mistral": 0.22, "sustain": 0.44, "spread": 0.54},
-                        }],
-                        "amp": "a=6ms d=80ms s=0.60 r=42ms",
+                        "layers": [
+                            {"type": "ainu", "level": 0.68, "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": 0.56, "bite": 0.50, "cedar": 0.48, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "ainu", "level": 0.48, "ainu": {"kind": "pehkutu", "spirit": 0.54, "reed": 0.52, "bite": 0.48, "cedar": 0.50, "sustain": 0.42, "spread": 0.52}},
+                        ],
+                        "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.56 noise=0.0 spread=0.54 mix=0.60",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-2.0dB",
-                        "filter kind=lp cutoff=3400Hz",
+                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.48 noise=0.0 spread=0.54 mix=0.60",
+                        "filter kind=hp cutoff=420Hz",
+                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-4.0dB",
+                        "filter kind=lp cutoff=2800Hz",
                     ],
                 },
                 "score": t_putor.finish(),
