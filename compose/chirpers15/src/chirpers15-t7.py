@@ -211,11 +211,17 @@ def build_song() -> dict:
     # ------------------------------------------------------------------
     # S3: QUIET 10-BAR DRUMLESS HAUNTED CELLAR BREAKDOWN (TRUE DYNAMIC VALLEY!)
     # ------------------------------------------------------------------
+    s3_subs = ["Ab1", "E1", "D1", "Gb1", "E1"]
     for bar in range(10):
         b0 = S3 + bar * 4
-        if bar in (0, 3, 6):
+        if bar % 2 == 0:
+            t_sub.seek(b0)
+            t_sub.add(s3_subs[bar // 2], 0.38, 0.38)
             t_marim.seek(b0 + 0.36)
-            t_marim.add(["Ab2", "D2", "Gb2"][bar // 3], 0.24, 0.62)
+            t_marim.add(["Ab2", "E2", "D2", "Gb2", "E2"][bar // 2], 0.24, 0.54)
+        if bar % 2 == 1 and bar < 9:
+            t_targo.seek(b0 + 0.88)
+            t_targo.add(["Eb4", "Bb4", "Ab4", "F4"][bar // 2], 0.30, 0.48)
         if bar in (1, 4, 7):
             t_fuj.seek(b0 + 1.62)
             t_fuj.add(["Ab5", "D5", "C6"][bar // 3], 0.46, 0.68)
@@ -309,7 +315,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v3 ('Sump & Razor') on live z123 pin a397d3d9 (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v4 ('Sump & Razor') on live z123 pin a397d3d9 (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -347,6 +353,7 @@ def build_song() -> dict:
                 "gain": "-4.6dB",
                 "pan": -0.06,
                 "patch": {
+                    "extends": "maloya-rouler",
                     "synth": {
                         "layers": [{
                             "type": "maloya",
@@ -429,6 +436,7 @@ def build_song() -> dict:
                 "gain": "-4.2dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "maloya-piker",
                     "synth": {
                         "layers": [{
                             "type": "maloya",
@@ -474,12 +482,13 @@ def build_song() -> dict:
                 "name": "razor-taranta-organetto-choke",
                 "gain": "-4.2dB",
                 "pan": 0.22,
+                "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.85), (128, 0.30), (224, 0.88), (272, 0.40)])}},
                 "patch": {
                     "extends": "taranta-organetto",
                     "synth": {
                         "layers": [{
                             "type": "taranta",
-                            "taranta": {"kind": "organetto", "bellows": 0.72, "trill": 0.56, "bite": 0.54, "piazza": 0.24, "sustain": 0.54, "spread": 0.46},
+                            "taranta": {"kind": "organetto", "bellows": {"value": 0.56, "mod": [{"src": "auto.bl", "amount": 0.28}]}, "trill": 0.56, "bite": 0.54, "piazza": 0.24, "sustain": 0.54, "spread": 0.46},
                         }],
                         "amp": "a=3ms d=110ms s=0.92 r=9ms",
                     },
