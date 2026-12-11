@@ -1,0 +1,20 @@
+{
+  "about": "Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taranta",
+        "taranta": {
+          "kind": "cetera",
+          "bellows": 0.7,
+          "trill": 0.54,
+          "bite": 0.6,
+          "piazza": 0.6,
+          "sustain": 0.74,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.82 r=150ms"
+  }
+}

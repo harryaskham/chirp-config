@@ -1,0 +1,20 @@
+{
+  "about": "Southern Italian long-necked bass lute (type: taranta, kind: calascione) with live bellows, trill & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taranta",
+        "taranta": {
+          "kind": "calascione",
+          "bellows": 0.68,
+          "trill": 0.46,
+          "bite": 0.52,
+          "piazza": 0.62,
+          "sustain": 0.72,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.80 r=150ms"
+  }
+}

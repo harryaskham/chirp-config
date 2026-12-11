@@ -1,0 +1,20 @@
+{
+  "about": "Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz.",
+  "synth": {
+    "layers": [
+      {
+        "type": "greatlakes",
+        "greatlakes": {
+          "kind": "endingidi",
+          "bow": 0.68,
+          "gourd": 0.58,
+          "buzz": 0.52,
+          "savanna": 0.64,
+          "sustain": 0.78,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=14ms d=180ms s=0.84 r=180ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Ugandan Alur arched harp (type: greatlakes, kind: adungu) with live bow, gourd & buzz.",
+  "synth": {
+    "layers": [
+      {
+        "type": "greatlakes",
+        "greatlakes": {
+          "kind": "adungu",
+          "bow": 0.68,
+          "gourd": 0.6,
+          "buzz": 0.46,
+          "savanna": 0.62,
+          "sustain": 0.74,
+          "spread": 0.64
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.82 r=160ms"
+  }
+}

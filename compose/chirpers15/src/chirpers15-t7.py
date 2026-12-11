@@ -1,0 +1,701 @@
+#!/usr/bin/env python3
+"""Generate songs/chirpers15-t7.yaml — 'Sump & Razor' (Crooked Wax, Track 7, v1).
+
+DARKER CUT for Crooked Wax (Harry, 11 Dec ~02:1x GMT; refdyn.py study-dynamics.md):
+- Strictly instrumental wonky UK hip-hop (High Focus / GhostTown style), ZERO VOCALS.
+- Engineered directly beside GhostTown's Fine, Velvet Swamp & Tin Of Worms via tools/refdyn.py:
+  * HUGE BLACK CELLAR SPACE (space >=12dB ~54-66%, p95-p10 ~21-32 dB via gated vinyl cellar air,
+    silent last 12 beats -> -240 dBFS)
+  * ABRUPT MPC CHOKE / RAZOR-GATE MID CUT-OFFS (~48-70/min; r=9..11ms dry choked chops)
+  * DEEP INTRA-BEAT BREATHING (mid hold ~14-30%, low hold ~9-19%, mid beat-depth 12-22 dB,
+    low beat-depth 16-26 dB — short punchy sub thumps & gated drums with hollow void between)
+  * DARK MURKY CELLAR SPECTRUM (centroid ~200-320 Hz, >3 kHz 0.9-2.3%, <120 Hz 64-82%)
+  * CLEAR MULTI-SECTION FORM AT UNIFIED 84 BPM:
+    S1 Intro -> S2a/S2b Sump Pocket A -> S3 Drumless Haunted Cellar -> S4a/S4b Half-Time Eb-Minor
+    Beat-Switch B -> S5a/S5b Sump Pocket A' Reprise -> S6 Power-Cut Coda.
+- Showcases all 5 live z122 engines (carpathia-tarogato & fujara, nile-arghul & kawala,
+  klezmer krekhts, jarocho-marimbol & quijada, jugband stonejug & cigarbox).
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers15-t7.yaml"
+
+
+class Lane:
+    def __init__(self) -> None:
+        self.t: float = 0.0
+        self.toks: list[str] = []
+
+    def seek(self, b: float) -> None:
+        if b < self.t - 1e-6:
+            raise ValueError(f"backward seek {self.t} -> {b}")
+        if b > self.t + 1e-6:
+            self.toks.append(f"r/{b - self.t:.4g}b")
+            self.t = b
+
+    def add(self, pitch: str, dur: float, vel: float = 0.78) -> None:
+        self.toks.append(f"{pitch}/{dur:.4g}b@{vel:.2f}")
+        self.t += dur
+
+    def finish(self) -> str:
+        return " ".join(self.toks) if self.toks else "r/4b"
+
+
+def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
+    return [[f"{b:g}b", round(v, 3)] for b, v in pairs]
+
+
+def build_song() -> dict:
+    # Unified 84 BPM crooked drunk pocket (total 288 beats = ~205.7 s):
+    # S1:  0..24    (6 bars)   — Creeping Dead-Air Intro (quiet warped stabs + void)
+    # S2a: 24..56   (8 bars)   — Sump Pocket A1 (stripped sub + swampkit + tarogato chops)
+    # S2b: 56..88   (8 bars)   — Sump Pocket A2 (full razor flips: virginal + krekhts + arghul + bclar)
+    # S3:  88..128  (10 bars)  — Quiet Drumless Cellar Void (sparse eerie fujara/marimbol/cigarbox drips)
+    # S4a: 128..160 (8 bars)   — Beat-Switch B1 (Eb-minor half-time dustbreak/quijada + Polivoks)
+    # S4b: 160..192 (8 bars)   — Beat-Switch B2 (adds cigarbox/kawala + arghul + bclar + stonejug)
+    # S5a: 192..224 (8 bars)   — Sump Pocket A1' Reprise (stripped heavy slam + dropout)
+    # S5b: 224..256 (8 bars)   — Sump Pocket A2' Full Climax (all razor chops locked in)
+    # S6:  256..288 (8 bars)   — Power-Cut Coda (fading stabs beats 256..276, silent last 12 beats)
+    S1 = 0
+    S2 = S1 + 24
+    S3 = S2 + 64
+    S4 = S3 + 40
+    S5 = S4 + 64
+    S6 = S5 + 64
+    END = S6 + 32  # 288 beats
+
+    t_sub = Lane()      # Deep 39-58 Hz GhostTown short-decay sub thumps
+    t_jug = Lane()      # Live z122 jugband stonejug hollow cellar low-thumps
+    t_kick = Lane()     # Dark gated swampkit kick + crisp-dark dry snare (A/A')
+    t_bkit = Lane()     # Half-time heavy dustbreak + quijada beat-switch kit (S4)
+    t_hat = Lane()      # Ultra-sparse dark muted ghost rim/hat ticks (zero constant chatter!)
+    t_marim = Lane()    # Live z122 jarocho-marimbol low hollow wood knocks
+    t_targo = Lane()    # Live z122 carpathia-tarogato dark warped choked reed stabs
+    t_argh = Lane()     # Live z122 nile-arghul bent murky tritone barks
+    t_krek = Lane()     # Live z122 klezmer krekhts weeping crooked minor stabs
+    t_virg = Lane()     # Detuned cellar virginal short haunted chops (S1, S2b, S5b, S6)
+    t_poli = Lane()     # S4 beat-switch dark Polivoks snarl stabs (choked dry!)
+    t_cigar = Lane()    # S4b / S3 jugband cigarbox + nile-kawala warped chops (choked!)
+    t_bclar = Lane()    # Deep subterranean wood-reed bass-clarinet snarl accents
+    t_fuj = Lane()      # S3 / S4b eerie choked high carpathia-fujara cellar ghosts
+    t_void_a = Lane()   # S2/S5 warm dark low-mid vinyl floor (lp 1100Hz)
+    t_void_b = Lane()   # S4 gritty mid-band cassette floor (hp 460Hz, lp 3800Hz)
+    t_void_s = Lane()   # S1/S6 quiet airy cellar mist (hp 1450Hz, lp 5600Hz)
+    t_void_c = Lane()   # S3 dark subterranean low-mid cellar rumble (hp 140Hz, lp 720Hz)
+
+    # Broadband dusty vinyl room-floor ONLY under S2, S4, S5 (turns off in S1/S3/S6 for true section contrast
+    # & clean -240 dBFS coda tail, while keeping beat-level noise floor ~-26 dB during active grooves!)
+    for start, bars in [(S2, 16), (S5, 16)]:
+        for off in range(0, bars * 4, 8):
+            t_void_a.seek(start + off)
+            t_void_a.add("C4", 7.8, 0.58)
+    for off in range(0, 64, 8):
+        t_void_b.seek(S4 + off)
+        t_void_b.add("C4", 7.8, 0.52)
+    for start, bars, v in [(S1, 6, 0.34), (S6, 4, 0.32)]:
+        for off in range(0, bars * 4, 8):
+            d = min(7.8, bars * 4 - off - 0.2)
+            if d > 0.5:
+                t_void_s.seek(start + off)
+                t_void_s.add("C4", d, v)
+    for off in range(0, 40, 8):
+        t_void_c.seek(S3 + off)
+        t_void_c.add("C4", 7.8, 0.38)
+
+    # ------------------------------------------------------------------
+    # S1: CREEPING DEAD-AIR INTRO (6 bars, quiet dark warped stabs + void)
+    # ------------------------------------------------------------------
+    s1_chords = ["E3,F3,B3", "Bb2,E3,G3", "F3,A3,B3", "E3,G3,Bb3", "C3,F3,B3", "E3,F3,Bb3"]
+    for bar in range(6):
+        b0 = S1 + bar * 4
+        t_virg.seek(b0 + 0.14)
+        t_virg.add(s1_chords[bar], 0.36, 0.56 if bar % 2 == 0 else 0.48)
+        if bar in (1, 3, 5):
+            t_targo.seek(b0 + 2.38)
+            t_targo.add(["F4,B4", "E4,Bb4", "F4,G4"][bar // 2], 0.32, 0.52)
+        if bar == 4:
+            t_marim.seek(b0 + 1.24)
+            t_marim.add("B2", 0.24, 0.54)
+        if bar == 5:
+            t_kick.seek(b0 + 3.12)
+            t_kick.add("D2", 0.16, 0.88)
+
+    # ------------------------------------------------------------------
+    # SECTION A / A': SUMP POCKET (16 bars split into 8-bar stripped A1 + 8-bar full A2!)
+    # ------------------------------------------------------------------
+    def write_a_section(start_beat: int, bars: int, is_reprise: bool = False) -> None:
+        sub_roots = ["E1", "F1", "E1", "G1"]
+        a_chords = ["E3,F3,B3", "F3,Ab3,C4", "E3,G3,Bb3", "D#3,F#3,A3"]
+        drum_pats = [
+            [(0.0, "C2", 0.22, 0.96), (1.64, "C2", 0.18, 0.78), (2.10, "D2", 0.16, 0.96)],
+            [(0.0, "C2", 0.22, 0.94), (0.72, "C2", 0.18, 0.74), (2.12, "D2", 0.16, 0.96), (3.42, "C2", 0.18, 0.82)],
+            [(0.0, "C2", 0.22, 0.96), (2.14, "D2", 0.16, 0.96), (2.86, "C2", 0.18, 0.80)],
+            [(0.0, "C2", 0.22, 0.92), (1.12, "D2", 0.14, 0.76), (1.84, "C2", 0.18, 0.84), (3.12, "D2", 0.16, 0.96)],
+        ]
+        sub_pats = [
+            [(0.0, 0.38, 0.96), (1.64, 0.28, 0.86)],
+            [(0.0, 0.36, 0.96), (3.42, 0.28, 0.88)],
+            [(0.0, 0.40, 0.96), (2.86, 0.28, 0.86)],
+            [(0.0, 0.34, 0.94), (1.84, 0.28, 0.86)],
+        ]
+        for bar in range(bars):
+            b0 = start_beat + bar * 4
+            m4 = bar % 4
+            root = sub_roots[m4]
+            full_half = (bar >= 8)
+            is_drop = (bar == 7) or (bar == bars - 1)
+            if not is_drop:
+                for off, p, d, v in drum_pats[m4]:
+                    t_kick.seek(b0 + off)
+                    t_kick.add(p, d, v)
+                for off, d, v in sub_pats[m4]:
+                    t_sub.seek(b0 + off)
+                    t_sub.add(root, d, v)
+                if full_half:
+                    hat_offs = [(0.56, 0.74), (2.68, 0.78)] if m4 % 2 == 0 else [(1.28, 0.74), (3.62, 0.68)]
+                else:
+                    hat_offs = [(2.68, 0.66)] if m4 % 2 == 0 else [(1.28, 0.64)]
+                for off, v in hat_offs:
+                    t_hat.seek(b0 + off)
+                    t_hat.add("F#2", 0.08, v)
+                if m4 in (0, 2):
+                    t_jug.seek(b0 + 2.86)
+                    t_jug.add(["E2", "F2", "B1", "G2"][bar % 4], 0.24, 0.84)
+                if m4 in (1, 3):
+                    t_marim.seek(b0 + 1.24)
+                    t_marim.add(["B2", "C3", "Bb2", "A2"][bar % 4], 0.22, 0.84)
+            else:
+                t_sub.seek(b0)
+                t_sub.add(root, 0.38, 0.94)
+
+            # A1 (bars 0..7): stark tarogato + sparse virginal single-chops;
+            # A2 (bars 8..15): full stacked razor flips (double virginal + krekhts + arghul + bclar)!
+            ch = a_chords[m4]
+            chop_off = 0.06 if m4 % 2 == 0 else 0.38
+            if full_half or (bar % 2 == 0):
+                t_virg.seek(b0 + chop_off)
+                t_virg.add(ch, 0.32, 0.90 if full_half else 0.76)
+            if full_half and not is_drop and m4 in (0, 2):
+                t_virg.seek(b0 + 1.48)
+                t_virg.add(a_chords[(m4 + 1) % 4], 0.26, 0.80)
+
+            if not is_drop:
+                t_targo.seek(b0 + (2.52 if m4 % 2 == 0 else 2.24))
+                t_targo.add(["B4", "C5", "Bb4", "A4"][m4], 0.30, 0.88 if full_half else 0.78)
+            else:
+                t_targo.seek(b0 + 2.20)
+                t_targo.add("Bb4", 0.36, 0.82)
+
+            if full_half and bar % 2 == 1 and not is_drop:
+                t_krek.seek(b0 + 3.44)
+                t_krek.add(["F5", "E5", "Bb4", "G5"][(bar // 2) % 4], 0.26, 0.90 if is_reprise else 0.84)
+
+            if full_half and bar % 2 == 0 and not is_drop:
+                t_argh.seek(b0 + 3.22)
+                t_argh.add(["Bb4", "F4", "G4", "E4"][(bar // 2) % 4], 0.28, 0.88 if is_reprise else 0.82)
+
+            if full_half and m4 == 2 and not is_drop:
+                t_bclar.seek(b0 + 0.92)
+                t_bclar.add("E3" if (bar // 4) % 2 == 0 else "F3", 0.36, 0.88)
+
+    write_a_section(S2, 16, is_reprise=False)
+
+    # ------------------------------------------------------------------
+    # S3: QUIET 10-BAR DRUMLESS HAUNTED CELLAR BREAKDOWN (TRUE DYNAMIC VALLEY!)
+    # ------------------------------------------------------------------
+    for bar in range(10):
+        b0 = S3 + bar * 4
+        if bar in (0, 3, 6):
+            t_marim.seek(b0 + 0.36)
+            t_marim.add(["Ab2", "D2", "Gb2"][bar // 3], 0.24, 0.62)
+        if bar in (1, 4, 7):
+            t_fuj.seek(b0 + 1.62)
+            t_fuj.add(["Ab5", "D5", "C6"][bar // 3], 0.48, 0.68)
+        if bar == 9:
+            t_bkit.seek(b0 + 3.16)
+            t_bkit.add("D2", 0.16, 0.90)
+
+    # ------------------------------------------------------------------
+    # S4: SECTION B HALF-TIME SKULL-CRUSHER BEAT-SWITCH (16 bars = B1 stripped + B2 full!)
+    # ------------------------------------------------------------------
+    b_roots = ["C2", "Db2", "F#1", "Ab1"]
+    b_chords = ["C4,Eb4,Gb4", "Db4,F4,Ab4", "C4,Gb4,Ab4", "Eb4,Gb4,C5"]
+    for bar in range(16):
+        b0 = S4 + bar * 4
+        m4 = bar % 4
+        root = b_roots[m4]
+        full_half = (bar >= 8)
+        is_drop = (bar == 7) or (bar == 15)
+        if not is_drop:
+            t_bkit.seek(b0)
+            t_bkit.add("C2", 0.22, 0.96)
+            t_bkit.seek(b0 + 1.24)
+            t_bkit.add("D2", 0.14, 0.78)
+            t_bkit.seek(b0 + 1.84)
+            t_bkit.add("C2", 0.18, 0.86)
+            t_bkit.seek(b0 + 2.88)
+            t_bkit.add("D2", 0.18, 0.96)
+            t_sub.seek(b0)
+            t_sub.add(root, 0.34, 0.90)
+            t_hat.seek(b0 + 0.64)
+            t_hat.add("F#2", 0.08, 0.78)
+            if full_half:
+                t_hat.seek(b0 + 2.32)
+                t_hat.add("F#2", 0.08, 0.76)
+                t_hat.seek(b0 + 3.48)
+                t_hat.add("F#2", 0.08, 0.72)
+            if m4 in (1, 3):
+                t_jug.seek(b0 + 3.36)
+                t_jug.add(["C2", "Db2", "Gb2", "Ab2"][bar % 4], 0.24, 0.88)
+        else:
+            t_sub.seek(b0)
+            t_sub.add(root, 0.34, 0.90)
+
+        # Contrasting C-minor / F#-tritone double-choked industrial flips (stops at beat 190 for 2-beat breath!)
+        if bar < 15:
+            t_cigar.seek(b0 + 0.12)
+            t_cigar.add(b_chords[m4], 0.28, 0.94)
+            if not is_drop:
+                t_cigar.seek(b0 + 1.54)
+                t_cigar.add(b_chords[(m4 + 2) % 4], 0.22, 0.84)
+                t_poli.seek(b0 + 0.04)
+                t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.32, 0.96)
+                t_poli.seek(b0 + 2.26)
+                t_poli.add(["Gb3", "Ab3", "C3", "Db3"][m4], 0.26, 0.94)
+            if full_half and bar % 2 == 0 and not is_drop:
+                t_fuj.seek(b0 + 3.36)
+                t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.26, 0.90)
+            if full_half and bar % 2 == 1 and not is_drop:
+                t_bclar.seek(b0 + 3.32)
+                t_bclar.add(["C3", "Gb3", "Ab3", "Db3"][(bar // 2) % 4], 0.28, 0.90)
+
+    write_a_section(S5, 16, is_reprise=True)
+
+    # ------------------------------------------------------------------
+    # S6: POWER-CUT CODA (8 bars — quiet dying stabs beats 256..274, silent last 14 beats!)
+    # ------------------------------------------------------------------
+    for bar in range(5):
+        b0 = S6 + bar * 4
+        fade = max(0.32, 0.68 - bar * 0.09)
+        if bar < 3:
+            t_sub.seek(b0)
+            t_sub.add("E1", 0.34, round(fade, 2))
+        t_virg.seek(b0 + 0.18)
+        t_virg.add(s1_chords[bar], 0.30, round(fade * 0.88, 2))
+        if bar < 4:
+            t_targo.seek(b0 + 2.32)
+            t_targo.add(["Bb4", "F4", "E4", "B3"][bar], 0.26, round(fade * 0.80, 2))
+
+    t_sub.seek(END)
+
+    return {
+        "meta": {
+            "artist": "The Chirpers",
+            "album": "Crooked Wax",
+            "title": "Sump & Razor",
+            "track": 7,
+            "year": 2026,
+            "genre": "Instrumental Wonky UK Hip-Hop",
+        },
+        "about": (
+            "chirpers15-t7 v1 ('Sump & Razor') on live z122 pin f4dd0658: dark, cavernous, heavily "
+            "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
+            "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
+            "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
+            "reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live "
+            "z122 engines (carpathia-tarogato & fujara, nile-arghul & kawala, klezmer krekhts, "
+            "jarocho-marimbol & quijada, jugband stonejug & cigarbox)."
+        ),
+        "event_stable": True,
+        "tempo": [
+            {"at": "0b", "bpm": 84, "meter": "4/4"},
+        ],
+        "tracks": [
+            # --- 1. DEEP 39-58 Hz SHORT-DECAY GHOSTTOWN SUB & HOLLOW STONEJUG ---
+            {
+                "name": "sump-sub-808",
+                "gain": "+6.2dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "osc", "wave": "sine", "level": 0.98},
+                            {"type": "osc", "wave": "triangle", "level": 0.14},
+                        ],
+                        "amp": "a=4ms d=115ms s=0.86 r=22ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=32Hz",
+                        "filter kind=lp cutoff=84Hz",
+                    ],
+                },
+                "score": t_sub.finish(),
+            },
+            {
+                "name": "sump-jugband-stonejug",
+                "gain": "-4.6dB",
+                "pan": -0.06,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "jugband",
+                            "jugband": {"kind": "stonejug", "puff": 0.72, "wood": 0.68, "grit": 0.44, "alley": 0.34, "sustain": 0.44, "spread": 0.18},
+                        }],
+                        "amp": "a=4ms d=95ms s=0.76 r=18ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=85Hz",
+                        "filter kind=lp cutoff=680Hz",
+                    ],
+                },
+                "score": t_jug.finish(),
+            },
+            # --- 2. DARK GATED CROOKED BOOM-BAP DRUMS (S2/S5) & S4 HALF-TIME BEAT-SWITCH KIT ---
+            {
+                "name": "sump-crate-swampkit-gate",
+                "gain": "+2.4dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "swampkit", "room": 0.22, "sub": 0.66, "spread": 0.18, "grit": 0.34, "tune": 0.40, "snap": 0.80},
+                        }],
+                        "amp": "a=1ms d=95ms s=0.58 r=16ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=48Hz",
+                        "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
+                        "filter kind=lp cutoff=8500Hz",
+                        "heatbox kind=otoboum drive=0.52 cutoff=0.68 env_amt=0.38 res=0.26 spread=0.14 mix=0.46",
+                    ],
+                },
+                "score": t_kick.finish(),
+            },
+            {
+                "name": "sump-bkit-dustbreak-quijada",
+                "gain": "+2.4dB",
+                "pan": 0.02,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
+                            {"type": "jarocho", "level": 0.38, "jarocho": {"kind": "quijada", "rasgueo": 0.72, "chorus": 0.44, "bite": 0.56, "cedar": 0.56, "sustain": 0.34, "spread": 0.44}},
+                        ],
+                        "amp": "a=1ms d=90ms s=0.56 r=16ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=48Hz",
+                        "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
+                        "filter kind=lp cutoff=8500Hz",
+                        "heatbox kind=analogheat drive=0.50 cutoff=0.66 env_amt=0.36 res=0.28 spread=0.18 mix=0.44",
+                    ],
+                },
+                "score": t_bkit.finish(),
+            },
+            {
+                "name": "sump-dustbreak-rimghost",
+                "gain": "-2.6dB",
+                "pan": 0.14,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "cratekit",
+                            "cratekit": {"kind": "dustbreak", "room": 0.18, "sub": 0.16, "spread": 0.28, "grit": 0.36, "tune": 0.60, "snap": 0.86},
+                        }],
+                        "amp": "a=1ms d=55ms s=0.35 r=12ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=520Hz",
+                        "filter kind=lp cutoff=12500Hz",
+                        "lofibox kind=sp303 wobble=0.22 age=0.46 tone=0.72 noise=0.0 spread=0.24 mix=0.46",
+                    ],
+                },
+                "score": t_hat.finish(),
+            },
+            {
+                "name": "sump-jarocho-marimbol-knock",
+                "gain": "-4.2dB",
+                "pan": -0.18,
+                "patch": {
+                    "extends": "jarocho-marimbol",
+                    "synth": {
+                        "layers": [{
+                            "type": "jarocho",
+                            "jarocho": {"kind": "marimbol", "rasgueo": 0.74, "chorus": 0.36, "bite": 0.52, "cedar": 0.68, "sustain": 0.42, "spread": 0.36},
+                        }],
+                        "amp": "a=2ms d=90ms s=0.70 r=14ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=110Hz",
+                        "filter kind=lp cutoff=2400Hz",
+                    ],
+                },
+                "score": t_marim.finish(),
+            },
+            # --- 3. RAZOR-CHOKED WONKY DARK SAMPLE FLIPS (r=9..11ms, ZERO REVERB WASH!) ---
+            {
+                "name": "razor-virginal-warpedchop",
+                "gain": "-3.8dB",
+                "pan": -0.22,
+                "auto": {"ql": {"points": pts_list([(0, 0.42), (64, 0.76), (128, 0.34), (192, 0.72), (272, 0.36)])}},
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "earlykeys",
+                            "earlykeys": {
+                                "kind": "virginal", "case_wood": 0.74, "room": 0.16, "spread": 0.52,
+                                "quill": {"value": 0.38, "mod": [{"src": "auto.ql", "amount": 0.40}]},
+                                "choir": 0.58, "damp": 0.32,
+                            },
+                        }],
+                        "amp": "a=2ms d=110ms s=0.90 r=9ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=240Hz",
+                        "filter kind=lp cutoff=5200Hz",
+                        "crushbox kind=biscuit bits=0.46 downsample=0.28 tone=0.60 drive=0.44 spread=0.42 mix=0.42",
+                        "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.60 noise=0.0 spread=0.48 mix=0.68",
+                    ],
+                },
+                "score": t_virg.finish(),
+            },
+            {
+                "name": "razor-carpathia-tarogato-choke",
+                "gain": "-4.2dB",
+                "pan": 0.22,
+                "patch": {
+                    "extends": "carpathia-tarogato",
+                    "synth": {
+                        "layers": [{
+                            "type": "carpathia",
+                            "carpathia": {"kind": "tarogato", "breath": 0.72, "overblow": 0.52, "drone": 0.34, "valley": 0.24, "sustain": 0.54, "spread": 0.46},
+                        }],
+                        "amp": "a=3ms d=110ms s=0.92 r=9ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=260Hz",
+                        "filter kind=lp cutoff=4800Hz",
+                        "lofibox kind=genloss wobble=0.78 age=0.52 tone=0.58 noise=0.0 spread=0.46 mix=0.66",
+                    ],
+                },
+                "score": t_targo.finish(),
+            },
+            {
+                "name": "razor-carpathia-fujara-ghost",
+                "gain": "-2.6dB",
+                "pan": -0.24,
+                "patch": {
+                    "extends": "carpathia-fujara",
+                    "synth": {
+                        "layers": [{
+                            "type": "carpathia",
+                            "carpathia": {"kind": "fujara", "breath": 0.68, "overblow": 0.46, "drone": 0.32, "valley": 0.28, "sustain": 0.56, "spread": 0.52},
+                        }],
+                        "amp": "a=4ms d=115ms s=0.88 r=10ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=380Hz",
+                        "filter kind=lp cutoff=5200Hz",
+                        "lofibox kind=warpedvinyl wobble=0.80 age=0.54 tone=0.58 noise=0.0 spread=0.50 mix=0.64",
+                    ],
+                },
+                "score": t_fuj.finish(),
+            },
+            {
+                "name": "razor-nile-arghul-bark",
+                "gain": "-4.2dB",
+                "pan": -0.20,
+                "patch": {
+                    "extends": "nile-arghul",
+                    "synth": {
+                        "layers": [{
+                            "type": "nile",
+                            "nile": {"kind": "arghul", "breath": 0.72, "drone": 0.48, "maqam": 0.54, "desert": 0.22, "sustain": 0.54, "spread": 0.48},
+                        }],
+                        "amp": "a=3ms d=110ms s=0.92 r=9ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=260Hz",
+                        "filter kind=lp cutoff=4800Hz",
+                        "lofibox kind=warpedvinyl wobble=0.82 age=0.50 tone=0.58 noise=0.0 spread=0.48 mix=0.64",
+                    ],
+                },
+                "score": t_argh.finish(),
+            },
+            {
+                "name": "razor-klezmer-krekhts-sob",
+                "gain": "-4.4dB",
+                "pan": 0.24,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "klezmer",
+                            "klezmer": {"kind": "krekhts", "cry": 0.76, "bite": 0.54, "wood": 0.66, "shtetl": 0.24, "sustain": 0.52, "spread": 0.48},
+                        }],
+                        "amp": "a=3ms d=105ms s=0.90 r=9ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=280Hz",
+                        "filter kind=lp cutoff=5400Hz",
+                        "djfx kind=cassette404 depth=0.58 rate=0.44 tone=0.58 drive=0.38 spread=0.44 mix=0.56",
+                    ],
+                },
+                "score": t_krek.finish(),
+            },
+            {
+                "name": "razor-jugband-cigarbox-kawala",
+                "gain": "-3.2dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [
+                            {"type": "jugband", "level": 0.74, "jugband": {"kind": "cigarbox", "puff": 0.68, "wood": 0.64, "grit": 0.60, "alley": 0.28, "sustain": 0.50, "spread": 0.48}},
+                            {"type": "nile", "level": 0.46, "nile": {"kind": "kawala", "breath": 0.68, "drone": 0.36, "maqam": 0.56, "desert": 0.24, "sustain": 0.52, "spread": 0.52}},
+                        ],
+                        "amp": "a=3ms d=105ms s=0.90 r=9ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=240Hz",
+                        "filter kind=lp cutoff=5400Hz",
+                        "lofibox kind=warpedvinyl wobble=0.80 age=0.52 tone=0.58 noise=0.0 spread=0.48 mix=0.64",
+                    ],
+                },
+                "score": t_cigar.finish(),
+            },
+            {
+                "name": "sump-polivoks-snarl-choke",
+                "gain": "-3.2dB",
+                "pan": -0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "eastbloc",
+                            "eastbloc": {"kind": "polivoks", "detune": 0.58, "sub": 0.34, "spread": 0.44, "cutoff": 0.60, "res": 0.66, "grit": 0.64},
+                        }],
+                        "amp": "a=3ms d=105ms s=0.88 r=10ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=200Hz",
+                        "filter kind=lp cutoff=4200Hz",
+                    ],
+                },
+                "score": t_poli.finish(),
+            },
+            {
+                "name": "sump-bassclarinet-snarl",
+                "gain": "-4.8dB",
+                "pan": -0.14,
+                "patch": {
+                    "synth": {
+                        "layers": [{
+                            "type": "woodwind",
+                            "woodwind": {"kind": "clarinet", "breath": 0.76, "reed": 0.60, "growl": 0.48, "vibrato": 0.34, "keyclick": 0.28, "spread": 0.36},
+                        }],
+                        "amp": "a=4ms d=110ms s=0.90 r=10ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=200Hz",
+                        "filter kind=lp cutoff=3800Hz",
+                    ],
+                },
+                "score": t_bclar.finish(),
+            },
+            {
+                "name": "cellar-vinyl-bed-a",
+                "gain": "-16.6dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noise", "color": "pink", "level": 0.90}],
+                        "amp": "a=120ms d=180ms s=0.85 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=55Hz",
+                        "filter kind=lp cutoff=1250Hz",
+                        "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 noise=0.0 spread=0.44 mix=0.52",
+                    ],
+                },
+                "score": t_void_a.finish(),
+            },
+            {
+                "name": "cellar-cassette-bed-b",
+                "gain": "-19.5dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noise", "color": "pink", "level": 0.90}],
+                        "amp": "a=120ms d=180ms s=0.85 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=480Hz",
+                        "filter kind=lp cutoff=4200Hz",
+                        "lofibox kind=genloss wobble=0.56 age=0.62 tone=0.58 noise=0.0 spread=0.48 mix=0.54",
+                    ],
+                },
+                "score": t_void_b.finish(),
+            },
+            {
+                "name": "cellar-air-mist-void",
+                "gain": "-19.5dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noise", "color": "pink", "level": 0.90}],
+                        "amp": "a=120ms d=180ms s=0.85 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=1450Hz",
+                        "filter kind=lp cutoff=6200Hz",
+                    ],
+                },
+                "score": t_void_s.finish(),
+            },
+            {
+                "name": "cellar-subvoid-bed-c",
+                "gain": "-18.8dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noise", "color": "pink", "level": 0.90}],
+                        "amp": "a=120ms d=180ms s=0.85 r=140ms",
+                    },
+                    "fx": [
+                        "filter kind=hp cutoff=140Hz",
+                        "filter kind=lp cutoff=720Hz",
+                    ],
+                },
+                "score": t_void_c.finish(),
+            },
+        ],
+        "master": {
+            "fx": [
+                "filter kind=hp cutoff=34Hz",
+                "filter kind=peak cutoff=58Hz q=1.05 gain=4.8dB",
+                "filter kind=peak cutoff=106Hz q=1.10 gain=+3.4dB",
+                "filter kind=peak cutoff=342Hz q=1.45 gain=-8.0dB",
+                "filter kind=peak cutoff=660Hz q=1.20 gain=-2.6dB",
+                "filter kind=peak cutoff=1026Hz q=1.40 gain=-2.4dB",
+                "filter kind=peak cutoff=3900Hz q=0.95 gain=-6.2dB",
+                "filter kind=highshelf cutoff=10200Hz gain=+7.4dB",
+                "gain gain=+17.6dB",
+                "limiter ceiling=-1.0dB",
+            ],
+        },
+    }
+
+
+def main() -> None:
+    song = build_song()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(song, indent=2) + "\n")
+    print(f"Wrote {OUT} ({len(song['tracks'])} tracks)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+{
+  "about": "Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taranta",
+        "taranta": {
+          "kind": "organetto",
+          "bellows": 0.68,
+          "trill": 0.56,
+          "bite": 0.58,
+          "piazza": 0.62,
+          "sustain": 0.76,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=8ms d=160ms s=0.84 r=160ms"
+  }
+}

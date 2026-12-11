@@ -1,0 +1,20 @@
+{
+  "about": "East African bar-zither with calabash gourd resonator (type: greatlakes, kind: zeze) with live bow, gourd & buzz.",
+  "synth": {
+    "layers": [
+      {
+        "type": "greatlakes",
+        "greatlakes": {
+          "kind": "zeze",
+          "bow": 0.66,
+          "gourd": 0.64,
+          "buzz": 0.54,
+          "savanna": 0.6,
+          "sustain": 0.74,
+          "spread": 0.62
+        }
+      }
+    ],
+    "amp": "a=6ms d=170ms s=0.82 r=160ms"
+  }
+}

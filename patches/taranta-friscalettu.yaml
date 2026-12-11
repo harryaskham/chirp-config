@@ -1,0 +1,20 @@
+{
+  "about": "Sicilian pastoral cane whistle-flute (type: taranta, kind: friscalettu) with live bellows, trill & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taranta",
+        "taranta": {
+          "kind": "friscalettu",
+          "bellows": 0.66,
+          "trill": 0.58,
+          "bite": 0.54,
+          "piazza": 0.64,
+          "sustain": 0.76,
+          "spread": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=170ms s=0.84 r=170ms"
+  }
+}

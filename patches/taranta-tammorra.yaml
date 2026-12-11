@@ -1,0 +1,20 @@
+{
+  "about": "Campanian large ritual frame drum with tin jingles (type: taranta, kind: tammorra) with live bellows, trill & bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taranta",
+        "taranta": {
+          "kind": "tammorra",
+          "bellows": 0.72,
+          "trill": 0.54,
+          "bite": 0.6,
+          "piazza": 0.58,
+          "sustain": 0.66,
+          "spread": 0.6
+        }
+      }
+    ],
+    "amp": "a=2ms d=150ms s=0.76 r=140ms"
+  }
+}

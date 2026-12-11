@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "artist": "The Chirpers",
+    "album": "Crooked Wax",
+    "title": "Sump & Razor",
+    "track": 7,
+    "year": 2026,
+    "genre": "Instrumental Wonky UK Hip-Hop"
+  },
+  "about": "chirpers15-t7 v1 ('Sump & Razor') on live z122 pin f4dd0658: dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z122 engines (carpathia-tarogato & fujara, nile-arghul & kawala, klezmer krekhts, jarocho-marimbol & quijada, jugband stonejug & cigarbox).",
+  "event_stable": true,
+  "tempo": [
+    {
+      "at": "0b",
+      "bpm": 84,
+      "meter": "4/4"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "sump-sub-808",
+      "gain": "+6.2dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "osc",
+              "wave": "sine",
+              "level": 0.98
+            },
+            {
+              "type": "osc",
+              "wave": "triangle",
+              "level": 0.14
+            }
+          ],
+          "amp": "a=4ms d=115ms s=0.86 r=22ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=32Hz",
+          "filter kind=lp cutoff=84Hz"
+        ]
+      },
+      "score": "r/24b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/43.62b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b E1/0.4b@0.96 r/2.46b E1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
+    },
+    {
+      "name": "sump-jugband-stonejug",
+      "gain": "-4.6dB",
+      "pan": -0.06,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "jugband",
+              "jugband": {
+                "kind": "stonejug",
+                "puff": 0.72,
+                "wood": 0.68,
+                "grit": 0.44,
+                "alley": 0.34,
+                "sustain": 0.44,
+                "spread": 0.18
+              }
+            }
+          ],
+          "amp": "a=4ms d=95ms s=0.76 r=18ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=85Hz",
+          "filter kind=lp cutoff=680Hz"
+        ]
+      },
+      "score": "r/26.86b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/52.26b Db2/0.24b@0.88 r/7.76b Ab2/0.24b@0.88 r/7.76b Db2/0.24b@0.88 r/15.76b Db2/0.24b@0.88 r/7.76b Ab2/0.24b@0.88 r/7.76b Db2/0.24b@0.88 r/11.26b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84 r/7.76b E2/0.24b@0.84 r/7.76b B1/0.24b@0.84"
+    },
+    {
+      "name": "sump-crate-swampkit-gate",
+      "gain": "+2.4dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "cratekit",
+              "cratekit": {
+                "kind": "swampkit",
+                "room": 0.22,
+                "sub": 0.66,
+                "spread": 0.18,
+                "grit": 0.34,
+                "tune": 0.4,
+                "snap": 0.8
+              }
+            }
+          ],
+          "amp": "a=1ms d=95ms s=0.58 r=16ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=48Hz",
+          "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
+          "filter kind=lp cutoff=8500Hz",
+          "heatbox kind=otoboum drive=0.52 cutoff=0.68 env_amt=0.38 res=0.26 spread=0.14 mix=0.46"
+        ]
+      },
+      "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/109b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
+    },
+    {
+      "name": "sump-bkit-dustbreak-quijada",
+      "gain": "+2.4dB",
+      "pan": 0.02,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "cratekit",
+              "cratekit": {
+                "kind": "dustbreak",
+                "room": 0.24,
+                "sub": 0.64,
+                "spread": 0.22,
+                "grit": 0.34,
+                "tune": 0.38,
+                "snap": 0.78
+              }
+            },
+            {
+              "type": "jarocho",
+              "level": 0.38,
+              "jarocho": {
+                "kind": "quijada",
+                "rasgueo": 0.72,
+                "chorus": 0.44,
+                "bite": 0.56,
+                "cedar": 0.56,
+                "sustain": 0.34,
+                "spread": 0.44
+              }
+            }
+          ],
+          "amp": "a=1ms d=90ms s=0.56 r=16ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=48Hz",
+          "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
+          "filter kind=lp cutoff=8500Hz",
+          "heatbox kind=analogheat drive=0.50 cutoff=0.66 env_amt=0.36 res=0.28 spread=0.18 mix=0.44"
+        ]
+      },
+      "score": "r/127.2b D2/0.16b@0.90 r/0.68b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/4.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96 r/0.94b C2/0.22b@0.96 r/1.02b D2/0.14b@0.78 r/0.46b C2/0.18b@0.86 r/0.86b D2/0.18b@0.96"
+    },
+    {
+      "name": "sump-dustbreak-rimghost",
+      "gain": "-2.6dB",
+      "pan": 0.14,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "cratekit",
+              "cratekit": {
+                "kind": "dustbreak",
+                "room": 0.18,
+                "sub": 0.16,
+                "spread": 0.28,
+                "grit": 0.36,
+                "tune": 0.6,
+                "snap": 0.86
+              }
+            }
+          ],
+          "amp": "a=1ms d=55ms s=0.35 r=12ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=520Hz",
+          "filter kind=lp cutoff=12500Hz",
+          "lofibox kind=sp303 wobble=0.22 age=0.46 tone=0.72 noise=0.0 spread=0.24 mix=0.46"
+        ]
+      },
+      "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
+    },
+    {
+      "name": "sump-jarocho-marimbol-knock",
+      "gain": "-4.2dB",
+      "pan": -0.18,
+      "patch": {
+        "extends": "jarocho-marimbol",
+        "synth": {
+          "layers": [
+            {
+              "type": "jarocho",
+              "jarocho": {
+                "kind": "marimbol",
+                "rasgueo": 0.74,
+                "chorus": 0.36,
+                "bite": 0.52,
+                "cedar": 0.68,
+                "sustain": 0.42,
+                "spread": 0.36
+              }
+            }
+          ],
+          "amp": "a=2ms d=90ms s=0.70 r=14ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=110Hz",
+          "filter kind=lp cutoff=2400Hz"
+        ]
+      },
+      "score": "r/17.24b B2/0.24b@0.54 r/11.76b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/15.78b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/10.9b Ab2/0.24b@0.62 r/11.76b D2/0.24b@0.62 r/11.76b Gb2/0.24b@0.62 r/84.64b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84 r/15.78b C3/0.22b@0.84 r/7.78b A2/0.22b@0.84 r/7.78b C3/0.22b@0.84"
+    },
+    {
+      "name": "razor-virginal-warpedchop",
+      "gain": "-3.8dB",
+      "pan": -0.22,
+      "auto": {
+        "ql": {
+          "points": [
+            [
+              "0b",
+              0.42
+            ],
+            [
+              "64b",
+              0.76
+            ],
+            [
+              "128b",
+              0.34
+            ],
+            [
+              "192b",
+              0.72
+            ],
+            [
+              "272b",
+              0.36
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "earlykeys",
+              "earlykeys": {
+                "kind": "virginal",
+                "case_wood": 0.74,
+                "room": 0.16,
+                "spread": 0.52,
+                "quill": {
+                  "value": 0.38,
+                  "mod": [
+                    {
+                      "src": "auto.ql",
+                      "amount": 0.4
+                    }
+                  ]
+                },
+                "choir": 0.58,
+                "damp": 0.32
+              }
+            }
+          ],
+          "amp": "a=2ms d=110ms s=0.90 r=9ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=240Hz",
+          "filter kind=lp cutoff=5200Hz",
+          "crushbox kind=biscuit bits=0.46 downsample=0.28 tone=0.60 drive=0.44 spread=0.42 mix=0.42",
+          "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.60 noise=0.0 spread=0.48 mix=0.68"
+        ]
+      },
+      "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
+    },
+    {
+      "name": "razor-carpathia-tarogato-choke",
+      "gain": "-4.2dB",
+      "pan": 0.22,
+      "patch": {
+        "extends": "carpathia-tarogato",
+        "synth": {
+          "layers": [
+            {
+              "type": "carpathia",
+              "carpathia": {
+                "kind": "tarogato",
+                "breath": 0.72,
+                "overblow": 0.52,
+                "drone": 0.34,
+                "valley": 0.24,
+                "sustain": 0.54,
+                "spread": 0.46
+              }
+            }
+          ],
+          "amp": "a=3ms d=110ms s=0.92 r=9ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=260Hz",
+          "filter kind=lp cutoff=4800Hz",
+          "lofibox kind=genloss wobble=0.78 age=0.52 tone=0.58 noise=0.0 spread=0.46 mix=0.66"
+        ]
+      },
+      "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.78 r/3.42b C5/0.3b@0.78 r/3.98b Bb4/0.3b@0.78 r/3.42b A4/0.3b@0.78 r/3.98b B4/0.3b@0.78 r/3.42b C5/0.3b@0.78 r/3.98b Bb4/0.3b@0.78 r/3.38b Bb4/0.36b@0.82 r/3.96b B4/0.3b@0.88 r/3.42b C5/0.3b@0.88 r/3.98b Bb4/0.3b@0.88 r/3.42b A4/0.3b@0.88 r/3.98b B4/0.3b@0.88 r/3.42b C5/0.3b@0.88 r/3.98b Bb4/0.3b@0.88 r/3.38b Bb4/0.36b@0.82 r/108b B4/0.3b@0.78 r/3.42b C5/0.3b@0.78 r/3.98b Bb4/0.3b@0.78 r/3.42b A4/0.3b@0.78 r/3.98b B4/0.3b@0.78 r/3.42b C5/0.3b@0.78 r/3.98b Bb4/0.3b@0.78 r/3.38b Bb4/0.36b@0.82 r/3.96b B4/0.3b@0.88 r/3.42b C5/0.3b@0.88 r/3.98b Bb4/0.3b@0.88 r/3.42b A4/0.3b@0.88 r/3.98b B4/0.3b@0.88 r/3.42b C5/0.3b@0.88 r/3.98b Bb4/0.3b@0.88 r/3.38b Bb4/0.36b@0.82 r/3.76b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
+    },
+    {
+      "name": "razor-carpathia-fujara-ghost",
+      "gain": "-2.6dB",
+      "pan": -0.24,
+      "patch": {
+        "extends": "carpathia-fujara",
+        "synth": {
+          "layers": [
+            {
+              "type": "carpathia",
+              "carpathia": {
+                "kind": "fujara",
+                "breath": 0.68,
+                "overblow": 0.46,
+                "drone": 0.32,
+                "valley": 0.28,
+                "sustain": 0.56,
+                "spread": 0.52
+              }
+            }
+          ],
+          "amp": "a=4ms d=115ms s=0.88 r=10ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=380Hz",
+          "filter kind=lp cutoff=5200Hz",
+          "lofibox kind=warpedvinyl wobble=0.80 age=0.54 tone=0.58 noise=0.0 spread=0.50 mix=0.64"
+        ]
+      },
+      "score": "r/93.62b Ab5/0.48b@0.68 r/11.52b D5/0.48b@0.68 r/11.52b C6/0.48b@0.68 r/45.26b Gb5/0.26b@0.90 r/7.74b Ab5/0.26b@0.90 r/7.74b C5/0.26b@0.90 r/7.74b Eb5/0.26b@0.90"
+    },
+    {
+      "name": "razor-nile-arghul-bark",
+      "gain": "-4.2dB",
+      "pan": -0.2,
+      "patch": {
+        "extends": "nile-arghul",
+        "synth": {
+          "layers": [
+            {
+              "type": "nile",
+              "nile": {
+                "kind": "arghul",
+                "breath": 0.72,
+                "drone": 0.48,
+                "maqam": 0.54,
+                "desert": 0.22,
+                "sustain": 0.54,
+                "spread": 0.48
+              }
+            }
+          ],
+          "amp": "a=3ms d=110ms s=0.92 r=9ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=260Hz",
+          "filter kind=lp cutoff=4800Hz",
+          "lofibox kind=warpedvinyl wobble=0.82 age=0.50 tone=0.58 noise=0.0 spread=0.48 mix=0.64"
+        ]
+      },
+      "score": "r/59.22b Bb4/0.28b@0.82 r/7.72b F4/0.28b@0.82 r/7.72b G4/0.28b@0.82 r/7.72b E4/0.28b@0.82 r/143.7b Bb4/0.28b@0.88 r/7.72b F4/0.28b@0.88 r/7.72b G4/0.28b@0.88 r/7.72b E4/0.28b@0.88"
+    },
+    {
+      "name": "razor-klezmer-krekhts-sob",
+      "gain": "-4.4dB",
+      "pan": 0.24,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "klezmer",
+              "klezmer": {
+                "kind": "krekhts",
+                "cry": 0.76,
+                "bite": 0.54,
+                "wood": 0.66,
+                "shtetl": 0.24,
+                "sustain": 0.52,
+                "spread": 0.48
+              }
+            }
+          ],
+          "amp": "a=3ms d=105ms s=0.90 r=9ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=280Hz",
+          "filter kind=lp cutoff=5400Hz",
+          "djfx kind=cassette404 depth=0.58 rate=0.44 tone=0.58 drive=0.38 spread=0.44 mix=0.56"
+        ]
+      },
+      "score": "r/63.44b F5/0.26b@0.84 r/7.74b E5/0.26b@0.84 r/7.74b Bb4/0.26b@0.84 r/151.7b F5/0.26b@0.90 r/7.74b E5/0.26b@0.90 r/7.74b Bb4/0.26b@0.90"
+    },
+    {
+      "name": "razor-jugband-cigarbox-kawala",
+      "gain": "-3.2dB",
+      "pan": 0.18,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "jugband",
+              "level": 0.74,
+              "jugband": {
+                "kind": "cigarbox",
+                "puff": 0.68,
+                "wood": 0.64,
+                "grit": 0.6,
+                "alley": 0.28,
+                "sustain": 0.5,
+                "spread": 0.48
+              }
+            },
+            {
+              "type": "nile",
+              "level": 0.46,
+              "nile": {
+                "kind": "kawala",
+                "breath": 0.68,
+                "drone": 0.36,
+                "maqam": 0.56,
+                "desert": 0.24,
+                "sustain": 0.52,
+                "spread": 0.52
+              }
+            }
+          ],
+          "amp": "a=3ms d=105ms s=0.90 r=9ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=240Hz",
+          "filter kind=lp cutoff=5400Hz",
+          "lofibox kind=warpedvinyl wobble=0.80 age=0.52 tone=0.58 noise=0.0 spread=0.48 mix=0.64"
+        ]
+      },
+      "score": "r/128.1b C4,Eb4,Gb4/0.28b@0.94 r/1.14b C4,Gb4,Ab4/0.22b@0.84 r/2.36b Db4,F4,Ab4/0.28b@0.94 r/1.14b Eb4,Gb4,C5/0.22b@0.84 r/2.36b C4,Gb4,Ab4/0.28b@0.94 r/1.14b C4,Eb4,Gb4/0.22b@0.84 r/2.36b Eb4,Gb4,C5/0.28b@0.94 r/1.14b Db4,F4,Ab4/0.22b@0.84 r/2.36b C4,Eb4,Gb4/0.28b@0.94 r/1.14b C4,Gb4,Ab4/0.22b@0.84 r/2.36b Db4,F4,Ab4/0.28b@0.94 r/1.14b Eb4,Gb4,C5/0.22b@0.84 r/2.36b C4,Gb4,Ab4/0.28b@0.94 r/1.14b C4,Eb4,Gb4/0.22b@0.84 r/2.36b Eb4,Gb4,C5/0.28b@0.94 r/3.72b C4,Eb4,Gb4/0.28b@0.94 r/1.14b C4,Gb4,Ab4/0.22b@0.84 r/2.36b Db4,F4,Ab4/0.28b@0.94 r/1.14b Eb4,Gb4,C5/0.22b@0.84 r/2.36b C4,Gb4,Ab4/0.28b@0.94 r/1.14b C4,Eb4,Gb4/0.22b@0.84 r/2.36b Eb4,Gb4,C5/0.28b@0.94 r/1.14b Db4,F4,Ab4/0.22b@0.84 r/2.36b C4,Eb4,Gb4/0.28b@0.94 r/1.14b C4,Gb4,Ab4/0.22b@0.84 r/2.36b Db4,F4,Ab4/0.28b@0.94 r/1.14b Eb4,Gb4,C5/0.22b@0.84 r/2.36b C4,Gb4,Ab4/0.28b@0.94 r/1.14b C4,Eb4,Gb4/0.22b@0.84"
+    },
+    {
+      "name": "sump-polivoks-snarl-choke",
+      "gain": "-3.2dB",
+      "pan": -0.16,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "eastbloc",
+              "eastbloc": {
+                "kind": "polivoks",
+                "detune": 0.58,
+                "sub": 0.34,
+                "spread": 0.44,
+                "cutoff": 0.6,
+                "res": 0.66,
+                "grit": 0.64
+              }
+            }
+          ],
+          "amp": "a=3ms d=105ms s=0.88 r=10ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=200Hz",
+          "filter kind=lp cutoff=4200Hz"
+        ]
+      },
+      "score": "r/128b C2/0.32b@0.96 r/1.9b Gb3/0.26b@0.94 r/1.52b Db2/0.32b@0.96 r/1.9b Ab3/0.26b@0.94 r/1.52b F#2/0.32b@0.96 r/1.9b C3/0.26b@0.94 r/1.52b Ab2/0.32b@0.96 r/1.9b Db3/0.26b@0.94 r/1.52b C2/0.32b@0.96 r/1.9b Gb3/0.26b@0.94 r/1.52b Db2/0.32b@0.96 r/1.9b Ab3/0.26b@0.94 r/1.52b F#2/0.32b@0.96 r/1.9b C3/0.26b@0.94 r/5.52b C2/0.32b@0.96 r/1.9b Gb3/0.26b@0.94 r/1.52b Db2/0.32b@0.96 r/1.9b Ab3/0.26b@0.94 r/1.52b F#2/0.32b@0.96 r/1.9b C3/0.26b@0.94 r/1.52b Ab2/0.32b@0.96 r/1.9b Db3/0.26b@0.94 r/1.52b C2/0.32b@0.96 r/1.9b Gb3/0.26b@0.94 r/1.52b Db2/0.32b@0.96 r/1.9b Ab3/0.26b@0.94 r/1.52b F#2/0.32b@0.96 r/1.9b C3/0.26b@0.94"
+    },
+    {
+      "name": "sump-bassclarinet-snarl",
+      "gain": "-4.8dB",
+      "pan": -0.14,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "woodwind",
+              "woodwind": {
+                "kind": "clarinet",
+                "breath": 0.76,
+                "reed": 0.6,
+                "growl": 0.48,
+                "vibrato": 0.34,
+                "keyclick": 0.28,
+                "spread": 0.36
+              }
+            }
+          ],
+          "amp": "a=4ms d=110ms s=0.90 r=10ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=200Hz",
+          "filter kind=lp cutoff=3800Hz"
+        ]
+      },
+      "score": "r/64.92b E3/0.36b@0.88 r/15.64b F3/0.36b@0.88 r/86.04b C3/0.28b@0.90 r/7.72b Gb3/0.28b@0.90 r/7.72b Ab3/0.28b@0.90 r/49.32b E3/0.36b@0.88 r/15.64b F3/0.36b@0.88"
+    },
+    {
+      "name": "cellar-vinyl-bed-a",
+      "gain": "-16.6dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "noise",
+              "color": "pink",
+              "level": 0.9
+            }
+          ],
+          "amp": "a=120ms d=180ms s=0.85 r=140ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=55Hz",
+          "filter kind=lp cutoff=1250Hz",
+          "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 noise=0.0 spread=0.44 mix=0.52"
+        ]
+      },
+      "score": "r/24b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/104.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58 r/0.2b C4/7.8b@0.58"
+    },
+    {
+      "name": "cellar-cassette-bed-b",
+      "gain": "-19.5dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "noise",
+              "color": "pink",
+              "level": 0.9
+            }
+          ],
+          "amp": "a=120ms d=180ms s=0.85 r=140ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=480Hz",
+          "filter kind=lp cutoff=4200Hz",
+          "lofibox kind=genloss wobble=0.56 age=0.62 tone=0.58 noise=0.0 spread=0.48 mix=0.54"
+        ]
+      },
+      "score": "r/128b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52 r/0.2b C4/7.8b@0.52"
+    },
+    {
+      "name": "cellar-air-mist-void",
+      "gain": "-19.5dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "noise",
+              "color": "pink",
+              "level": 0.9
+            }
+          ],
+          "amp": "a=120ms d=180ms s=0.85 r=140ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=1450Hz",
+          "filter kind=lp cutoff=6200Hz"
+        ]
+      },
+      "score": "C4/7.8b@0.34 r/0.2b C4/7.8b@0.34 r/0.2b C4/7.8b@0.34 r/232.2b C4/7.8b@0.32 r/0.2b C4/7.8b@0.32"
+    },
+    {
+      "name": "cellar-subvoid-bed-c",
+      "gain": "-18.8dB",
+      "pan": 0.0,
+      "patch": {
+        "synth": {
+          "layers": [
+            {
+              "type": "noise",
+              "color": "pink",
+              "level": 0.9
+            }
+          ],
+          "amp": "a=120ms d=180ms s=0.85 r=140ms"
+        },
+        "fx": [
+          "filter kind=hp cutoff=140Hz",
+          "filter kind=lp cutoff=720Hz"
+        ]
+      },
+      "score": "r/88b C4/7.8b@0.38 r/0.2b C4/7.8b@0.38 r/0.2b C4/7.8b@0.38 r/0.2b C4/7.8b@0.38 r/0.2b C4/7.8b@0.38"
+    }
+  ],
+  "master": {
+    "fx": [
+      "filter kind=hp cutoff=34Hz",
+      "filter kind=peak cutoff=58Hz q=1.05 gain=4.8dB",
+      "filter kind=peak cutoff=106Hz q=1.10 gain=+3.4dB",
+      "filter kind=peak cutoff=342Hz q=1.45 gain=-8.0dB",
+      "filter kind=peak cutoff=660Hz q=1.20 gain=-2.6dB",
+      "filter kind=peak cutoff=1026Hz q=1.40 gain=-2.4dB",
+      "filter kind=peak cutoff=3900Hz q=0.95 gain=-6.2dB",
+      "filter kind=highshelf cutoff=10200Hz gain=+7.4dB",
+      "gain gain=+17.6dB",
+      "limiter ceiling=-1.0dB"
+    ]
+  }
+}
