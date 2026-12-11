@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "dabke": {
+     "bite": 0.56,
+     "cane": 0.56,
+     "levant": 0.16,
+     "spread": 0.46,
+     "sustain": 0.44
+    },
+    "type": "dabke"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v17 (track cathedral_bomba_buleador_z128): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "mordvin": {
+     "birch": 0.58,
+     "bite": 0.5,
+     "kind": "garzi",
+     "reed": 0.46,
+     "spread": 0.5,
+     "sustain": 0.48,
+     "volga": 0.56
+    },
+    "type": "mordvin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v16 (track seance_ainu_tonkori_z128): every extends and override resolved, so it stands by itself."
+}

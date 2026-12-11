@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "genloss",
+   "mix": 0.74,
+   "noise": 0.03,
+   "spread": 0.42,
+   "tone": 0.46,
+   "type": "lofibox",
+   "wobble": 0.66
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "10000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "mordvin": {
+     "birch": 0.52,
+     "bite": 0.52,
+     "kind": "nyudi",
+     "reed": 0.56,
+     "spread": 0.48,
+     "sustain": 0.48,
+     "volga": 0.58
+    },
+    "type": "mordvin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v7 (track void_ainu_pehkutu_z128): every extends and override resolved, so it stands by itself."
+}

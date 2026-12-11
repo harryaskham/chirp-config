@@ -1,0 +1,20 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "baloch": {
+     "bite": 0.56,
+     "makran": 0.16,
+     "spread": 0.44,
+     "sustain": 0.44
+    },
+    "type": "baloch"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v17 (track switch_taarab_vumi_z128): every extends and override resolved, so it stands by itself."
+}
