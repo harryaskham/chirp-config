@@ -1,8 +1,15 @@
 {
- "about": "1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). BANKED by tools/patchbank.py (10 Dec 2026) from Bramble & Brass v6 (track bramble-bass-a360): every extends and override resolved, so it stands by itself.",
+ "about": "1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v19 (track bramble-bass-a360): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
-   "cutoff": "700Hz",
+   "cutoff": "680Hz",
+   "type": "filter"
+  },
+  {
+   "cutoff": "235Hz",
+   "gain": "-14.5dB",
+   "kind": "peak",
+   "q": 0.58,
    "type": "filter"
   },
   {
@@ -10,36 +17,36 @@
    "high": 0.48,
    "kind": "shakascoop",
    "mid": 0.5,
-   "mix": 0.42,
+   "mix": 0.38,
    "spread": 0.18,
    "sweep": 0.48,
    "type": "dubpre"
   },
   {
-   "cutoff": 0.6,
-   "drive": 0.46,
-   "env_amt": 0.4,
-   "mix": 0.38,
-   "res": 0.38,
+   "cutoff": 0.58,
+   "drive": 0.44,
+   "env_amt": 0.38,
+   "mix": 0.34,
+   "res": 0.34,
    "spread": 0.16,
    "type": "heatbox"
   },
   {
-   "air": 0.44,
-   "body": 0.74,
-   "drive": 0.64,
+   "air": 0.4,
+   "body": 0.72,
+   "drive": 0.62,
    "kind": "noble",
-   "mix": 0.9,
+   "mix": 0.86,
    "pad": 0.08,
    "spread": 0.14,
    "type": "dibox"
   },
   {
-   "drive": 0.62,
-   "iron": 0.78,
-   "mix": 0.84,
-   "release": 0.54,
+   "drive": 0.56,
+   "mix": 0.46,
+   "release": 0.14,
    "spread": 0.12,
+   "tone": 0.54,
    "type": "limitbox"
   }
  ],

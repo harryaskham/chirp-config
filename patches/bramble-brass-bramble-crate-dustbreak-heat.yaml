@@ -1,34 +1,41 @@
 {
  "fx": [
   {
-   "cutoff": 0.7,
-   "drive": 0.48,
-   "env_amt": 0.42,
+   "cutoff": 0.68,
+   "drive": 0.44,
+   "env_amt": 0.4,
    "kind": "analogheat",
-   "mix": 0.44,
-   "res": 0.36,
+   "mix": 0.4,
+   "res": 0.34,
    "spread": 0.28,
    "type": "heatbox"
   },
   {
    "age": 0.44,
    "kind": "sp303",
-   "mix": 0.46,
+   "mix": 0.44,
    "noise": 0.0,
    "spread": 0.3,
-   "tone": 0.78,
+   "tone": 0.76,
    "type": "lofibox",
    "wobble": 0.16
   },
   {
-   "drive": 0.64,
-   "iron": 0.66,
+   "drive": 0.6,
+   "iron": 0.64,
    "kind": "la3a",
-   "mix": 0.74,
-   "release": 0.4,
+   "mix": 0.5,
+   "release": 0.14,
    "spread": 0.26,
    "tone": 0.74,
    "type": "limitbox"
+  },
+  {
+   "cutoff": "185Hz",
+   "gain": "-7.5dB",
+   "kind": "peak",
+   "q": 0.65,
+   "type": "filter"
   }
  ],
  "play": {
@@ -37,24 +44,24 @@
  "synth": {
   "amp": {
    "a": "1ms",
-   "d": "95ms",
-   "r": "20ms",
-   "s": 0.54
+   "d": "32ms",
+   "r": "10ms",
+   "s": 0.1
   },
   "layers": [
    {
     "cratekit": {
      "grit": 0.14,
      "kind": "dustbreak",
-     "room": 0.5,
-     "snap": 0.88,
+     "room": 0.16,
+     "snap": 0.84,
      "spread": 0.34,
-     "sub": 0.66,
+     "sub": 0.62,
      "tune": 0.52
     },
     "type": "cratekit"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-crate-dustbreak-heat): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v19 (track bramble-crate-dustbreak-heat): every extends and override resolved, so it stands by itself."
 }

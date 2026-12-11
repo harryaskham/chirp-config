@@ -1,5 +1,5 @@
 {
- "about": "Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-gugak-haegeum-ukstepper): every extends and override resolved, so it stands by itself.",
+ "about": "Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "drive": 0.44,
@@ -29,6 +29,11 @@
    "pad": 0.1,
    "spread": 0.46,
    "type": "dibox"
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
   }
  ],
  "play": {

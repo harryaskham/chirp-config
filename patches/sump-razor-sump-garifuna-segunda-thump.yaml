@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "680Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "72ms",
+   "r": "12ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "garifuna": {
+     "beach": 0.24,
+     "bite": 0.56,
+     "mahogany": 0.6,
+     "punta": 0.6,
+     "spread": 0.2,
+     "sustain": 0.28
+    },
+    "type": "garifuna"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track sump-garifuna-segunda-thump): every extends and override resolved, so it stands by itself."
+}

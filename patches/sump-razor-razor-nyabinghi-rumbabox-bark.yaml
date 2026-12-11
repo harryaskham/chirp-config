@@ -1,0 +1,49 @@
+{
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.54,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "110ms",
+   "r": "9ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "nyabinghi": {
+     "bite": 0.56,
+     "cedar": 0.58,
+     "chant": 0.58,
+     "kind": "rumbabox",
+     "spread": 0.48,
+     "sustain": 0.52,
+     "yard": 0.22
+    },
+    "type": "nyabinghi"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track razor-nyabinghi-rumbabox-bark): every extends and override resolved, so it stands by itself."
+}

@@ -55,56 +55,64 @@
     "type": "gugak"
    },
    {
-    "himalaya": {
+    "level": 0.36,
+    "occitania": {
      "bite": 0.52,
-     "breath": 0.6,
-     "kind": "madal",
-     "ornament": 0.44,
-     "ridge": 0.22,
+     "breath": 0.56,
+     "drone": 0.42,
+     "kind": "tamborn",
+     "mistral": 0.22,
      "spread": 0.54,
      "sustain": 0.3
     },
-    "level": 0.36,
-    "type": "himalaya"
+    "type": "occitania"
    },
    {
     "level": 0.34,
-    "sahara": {
-     "bite": 0.5,
-     "dunes": 0.22,
-     "kind": "tinde",
-     "sand": 0.58,
-     "slide": 0.44,
+    "nyabinghi": {
+     "bite": 0.52,
      "spread": 0.52,
-     "sustain": 0.3
+     "sustain": 0.3,
+     "yard": 0.22
     },
-    "type": "sahara"
+    "type": "nyabinghi"
    },
    {
-    "kandy": {
+    "level": 0.3,
+    "nyabinghi": {
      "bite": 0.54,
-     "kohomba": 0.56,
-     "perahera": 0.22,
+     "kind": "repeater",
      "spread": 0.54,
      "sustain": 0.3,
-     "tala": 0.6
+     "yard": 0.22
     },
-    "level": 0.32,
-    "type": "kandy"
+    "type": "nyabinghi"
    },
    {
-    "candombe": {
-     "barrio": 0.22,
-     "bite": 0.54,
-     "ceibo": 0.56,
-     "llamada": 0.6,
+    "garifuna": {
+     "beach": 0.22,
+     "bite": 0.52,
+     "punta": 0.54,
      "spread": 0.54,
      "sustain": 0.3
     },
     "level": 0.34,
-    "type": "candombe"
+    "type": "garifuna"
+   },
+   {
+    "garifuna": {
+     "beach": 0.22,
+     "bite": 0.52,
+     "kind": "carapacho",
+     "mahogany": 0.54,
+     "punta": 0.54,
+     "spread": 0.54,
+     "sustain": 0.28
+    },
+    "level": 0.3,
+    "type": "garifuna"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v20 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v21 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
 }

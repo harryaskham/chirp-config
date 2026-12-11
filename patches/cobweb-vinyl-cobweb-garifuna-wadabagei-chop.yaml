@@ -1,0 +1,72 @@
+{
+ "about": "Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry. BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v21 (track cobweb-garifuna-wadabagei-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "340Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.54,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "460Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "460Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "85ms",
+   "r": "64ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "garifuna": {
+     "beach": 0.24,
+     "bite": 0.48,
+     "kind": "wadabagei",
+     "mahogany": 0.54,
+     "punta": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.72,
+    "type": "garifuna"
+   },
+   {
+    "level": 0.46,
+    "nyabinghi": {
+     "bite": 0.48,
+     "cedar": 0.52,
+     "chant": 0.5,
+     "kind": "abeng",
+     "spread": 0.54,
+     "sustain": 0.42,
+     "yard": 0.24
+    },
+    "type": "nyabinghi"
+   }
+  ]
+ }
+}

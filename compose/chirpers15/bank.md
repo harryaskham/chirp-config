@@ -5,24 +5,25 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v14 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v14 (track bramble-crate-dustbreak-heat) |  |
-| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v14 (track bramble-crate-mpc3000-otoboum) |  |
-| `bramble-brass-bramble-cumbia-gaitahembra-dubcast` | Bramble & Brass v17 (track bramble-cumbia-gaitahembra-dubcast) | Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful vertical duct flute (`type: cumbia`, `kind: gaitahembra`). |
-| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v14 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-forro-sanfona-chop` | Bramble & Brass v17 (track bramble-forro-sanfona-chop) | Eight-bass Northeastern *pe-de-bode* diatonic button accordion with dry bellows push (`type: forro`, `kind: sanfona`). |
-| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v15 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v14 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-mapuche-erke-chop` | Bramble & Brass v17 (track bramble-mapuche-erke-chop) | Andean/Patagonian erke long cane natural horn with deep warm open-air fundamental & dark overtone growl (non-max defaults). |
-| `bramble-brass-bramble-mapuche-trutruka-piratefm` | Bramble & Brass v17 (track bramble-mapuche-trutruka-piratefm) | Mapuche trutruka coiled colihue-bamboo & cow-horn natural trumpet (warm breathy brass overtones, non-max defaults). |
-| `bramble-brass-bramble-palmwine-gome-walkie` | Bramble & Brass v17 (track bramble-palmwine-gome-walkie) | Ghanaian Ga square wooden box-frame bass drum with seated heel pitch-drop and mahogany chest boom (`type: palmwine`, `kind: gome`). |
-| `bramble-brass-bramble-sub-808` | Bramble & Brass v14 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v17 (track bramble-talkdrum-tama) |  |
-| `bramble-brass-soviet-photoans-glass` | Bramble & Brass v15 (track soviet-photoans-glass) |  |
-| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v14 (track soviet-polivoks-snarl) |  |
-| `bramble-brass-tack-ampico-chops` | Bramble & Brass v14 (track tack-ampico-chops) |  |
-| `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
+| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
+| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
+| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
+| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
+| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
+| `bramble-brass-bramble-himalaya-dramyin-chop` | Bramble & Brass v19 (track bramble-himalaya-dramyin-chop) | Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults). |
+| `bramble-brass-bramble-himalaya-piwang-piratefm` | Bramble & Brass v19 (track bramble-himalaya-piwang-piratefm) | Tibetan/Bhutanese piwang two-string horsehair spike fiddle with lyrical mountain vibrato (non-max defaults). |
+| `bramble-brass-bramble-kandy-horanawa-dubcast` | Bramble & Brass v19 (track bramble-kandy-horanawa-dubcast) | Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`). |
+| `bramble-brass-bramble-sahara-ardin-walkie` | Bramble & Brass v19 (track bramble-sahara-ardin-walkie) | Mauritanian women's 12-string calabash-resonator arched harp with shimmering gourd overtones (non-max defaults). |
+| `bramble-brass-bramble-sahara-tidinit-chop` | Bramble & Brass v19 (track bramble-sahara-tidinit-chop) | Mauritanian griot four-string carved-wood lute with warm percussive skin belly (non-max defaults). |
+| `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v19 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
+| `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
+| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
+| `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
+| `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v19 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
 | `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v13 (track bent_clockwork_clavicytherium) |  |
 | `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v13 (track boombap_hats_compex909) |  |
 | `cellar-ink-bent-clockwork-boombap_snare_crack909` | Cellar Ink & Bent Clockwork v13 (track boombap_snare_crack909) |  |
@@ -67,13 +68,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v20 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v20 (track cellar-flexatone-gliss) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v20 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v21 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-himalaya-dramyin-vinylradio` | Cobweb Vinyl v20 (track cobweb-himalaya-dramyin-vinylradio) | Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults). |
-| `cobweb-vinyl-cobweb-himalaya-piwang-chop` | Cobweb Vinyl v20 (track cobweb-himalaya-piwang-chop) | Tibetan/Bhutanese piwang two-string horsehair spike fiddle with lyrical mountain vibrato (non-max defaults). |
-| `cobweb-vinyl-cobweb-kandy-horanawa-walkie` | Cobweb Vinyl v20 (track cobweb-kandy-horanawa-walkie) | Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`). |
-| `cobweb-vinyl-cobweb-sahara-ardin-chop` | Cobweb Vinyl v20 (track cobweb-sahara-ardin-chop) | Mauritanian women's 12-string calabash-resonator arched harp with shimmering gourd overtones (non-max defaults). |
-| `cobweb-vinyl-cobweb-sahara-tehardent-mediumwave` | Cobweb Vinyl v20 (track cobweb-sahara-tehardent-mediumwave) | Tuareg three-string desert blues lute with biting open-desert drone twang & micro-slides (non-max defaults). |
+| `cobweb-vinyl-cobweb-garifuna-wadabagei-chop` | Cobweb Vinyl v21 (track cobweb-garifuna-wadabagei-chop) | Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry. |
+| `cobweb-vinyl-cobweb-nyabinghi-rumbabox-mediumwave` | Cobweb Vinyl v21 (track cobweb-nyabinghi-rumbabox-mediumwave) | Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). |
+| `cobweb-vinyl-cobweb-occitania-boha-vinylradio` | Cobweb Vinyl v21 (track cobweb-occitania-boha-vinylradio) | Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults). |
+| `cobweb-vinyl-cobweb-occitania-galoubet-chop` | Cobweb Vinyl v21 (track cobweb-occitania-galoubet-chop) | Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults). |
+| `cobweb-vinyl-cobweb-occitania-graile-walkie` | Cobweb Vinyl v21 (track cobweb-occitania-graile-walkie) | Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -81,7 +82,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v20 (track haunted-virginal-chop) |  |
 | `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v20 (track noir-harmonmute-stabs) |  |
 | `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v20 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
-| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v20 (track sub-weight-808) |  |
+| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v21 (track sub-weight-808) |  |
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v18 (track cellar-talharpa-warped) |  |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v18 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v18 (track french-ondioline-lead) |  |
@@ -104,19 +105,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
-| `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v9 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-cumbia-gaitahembra-ghost` | Sump & Razor v6 (track razor-cumbia-gaitahembra-ghost) | Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful vertical duct flute (`type: cumbia`, `kind: gaitahembra`). |
-| `sump-razor-razor-forro-rabeca-sob` | Sump & Razor v6 (track razor-forro-rabeca-sob) | Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite (`type: forro`, `kind: rabeca`). |
-| `sump-razor-razor-forro-sanfona-mapuche-erke` | Sump & Razor v6 (track razor-forro-sanfona-mapuche-erke) | Eight-bass Northeastern *pe-de-bode* diatonic button accordion with dry bellows push (`type: forro`, `kind: sanfona`). |
-| `sump-razor-razor-mapuche-trutruka-choke` | Sump & Razor v6 (track razor-mapuche-trutruka-choke) | Mapuche trutruka coiled colihue-bamboo & cow-horn natural trumpet (warm breathy brass overtones, non-max defaults). |
-| `sump-razor-razor-palmwine-seprewa-bark` | Sump & Razor v6 (track razor-palmwine-seprewa-bark) | Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`). |
+| `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
+| `sump-razor-razor-nyabinghi-rumbabox-bark` | Sump & Razor v10 (track razor-nyabinghi-rumbabox-bark) |  |
+| `sump-razor-razor-occitania-bodega-wadabagei` | Sump & Razor v10 (track razor-occitania-bodega-wadabagei) | Montagne Noire goatskin giant bagpipe with warm deep bass drone (opt-in LayerKind::Occitania, non-max defaults). |
+| `sump-razor-razor-occitania-boha-choke` | Sump & Razor v10 (track razor-occitania-boha-choke) | Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults). |
+| `sump-razor-razor-occitania-galoubet-ghost` | Sump & Razor v10 (track razor-occitania-galoubet-ghost) | Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults). |
+| `sump-razor-razor-occitania-graile-sob` | Sump & Razor v10 (track razor-occitania-graile-sob) | Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v1 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v1 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-kultrun` | Sump & Razor v9 (track sump-bkit-dustbreak-kultrun) |  |
+| `sump-razor-sump-bkit-dustbreak-akete` | Sump & Razor v10 (track sump-bkit-dustbreak-akete) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
-| `sump-razor-sump-cumbia-tambora-knock` | Sump & Razor v9 (track sump-cumbia-tambora-knock) | Double-headed Colombian Caribbean wooden *tambora* bass drum with skin thump and hardwood shell-rim *paloteo* (`type: cumbia`, `kind: tambora`). |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-forro-zabumba-thump` | Sump & Razor v9 (track sump-forro-zabumba-thump) | Double-headed flat Sertao *zabumba* bass drum with padded *baqueta* thump and rattan *bacalhau* switch snap (`type: forro`, `kind: zabumba`). |
+| `sump-razor-sump-garifuna-segunda-thump` | Sump & Razor v10 (track sump-garifuna-segunda-thump) |  |
+| `sump-razor-sump-occitania-tamborn-knock` | Sump & Razor v10 (track sump-occitania-tamborn-knock) | Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v1 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_candombe_tamborpiano_z125` | Tar & Trapdoor v4 (track cellar_candombe_tamborpiano_z125) |  |

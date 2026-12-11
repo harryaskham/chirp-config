@@ -11,6 +11,11 @@
    "type": "dubpre"
   },
   {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
    "cutoff": "4600Hz",
    "type": "filter"
   }
@@ -59,5 +64,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-dub-melodica): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cup`): give the track that plays it `auto: {cup: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v19 (track bramble-dub-melodica): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`cup`): give the track that plays it `auto: {cup: \u2026}`, as the song does."
 }

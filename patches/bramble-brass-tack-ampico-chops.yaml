@@ -20,6 +20,11 @@
    "wobble": 0.46
   },
   {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
    "cutoff": "5200Hz",
    "type": "filter"
   }
@@ -49,5 +54,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track tack-ampico-chops): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v19 (track tack-ampico-chops): every extends and override resolved, so it stands by itself."
 }
