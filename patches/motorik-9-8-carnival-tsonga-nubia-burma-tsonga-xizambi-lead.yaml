@@ -1,0 +1,41 @@
+{
+ "about": "Tsonga xizambi notched friction mouth-bow \u2014 raspy bamboo stick over mouth-cavity formants with Limpopo gourd warmth (non-max defaults) BANKED by tools/patchbank.py (11 Dec 2026) from Motorik 9/8 Carnival \u2014 Tsonga, Nubia & Burma v31 (track tsonga-xizambi-lead): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`x`): give the track that plays it `auto: {x: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "tsonga": {
+     "bite": 0.54,
+     "buzz": 0.56,
+     "calabash": 0.46,
+     "limpopo": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.x"
+       }
+      ],
+      "value": 0.48
+     },
+     "spread": 0.54,
+     "sustain": 0.58
+    },
+    "type": "tsonga"
+   }
+  ]
+ }
+}

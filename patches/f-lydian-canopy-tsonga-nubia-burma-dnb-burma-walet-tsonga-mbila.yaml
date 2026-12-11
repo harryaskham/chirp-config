@@ -1,0 +1,45 @@
+{
+ "about": "Tsonga/Chopi mbila hardwood xylophone \u2014 bright mwenje rosewood bars over mirliton-buzzing calabash resonators (non-max defaults) BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v39 (track dnb-burma-walet-tsonga-mbila): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+4dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "140ms",
+   "r": "130ms",
+   "s": 0.66
+  },
+  "layers": [
+   {
+    "burma": {
+     "bite": 0.52,
+     "hsaing": 0.52,
+     "kind": "walet",
+     "sustain": 0.52,
+     "teak": 0.54
+    },
+    "level": 0.64,
+    "type": "burma"
+   },
+   {
+    "level": 0.5,
+    "tsonga": {
+     "buzz": 0.54,
+     "calabash": 0.5,
+     "kind": "mbila",
+     "limpopo": 0.54,
+     "spread": 0.54,
+     "sustain": 0.52
+    },
+    "type": "tsonga"
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "nubia": {
+     "bite": 0.48,
+     "gourd": 0.56,
+     "nuba": 0.52,
+     "spread": 0.54,
+     "sustain": 0.6
+    },
+    "type": "nubia"
+   },
+   {
+    "burma": {
+     "bite": 0.48,
+     "hsaing": 0.5,
+     "kind": "kyiwaing",
+     "spread": 0.52,
+     "sustain": 0.6,
+     "teak": 0.56
+    },
+    "level": 0.44,
+    "type": "burma"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v39 (track canopy-nubia-waza-burma-kyiwaing): every extends and override resolved, so it stands by itself."
+}

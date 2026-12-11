@@ -1,0 +1,52 @@
+{
+ "about": "Tuned circular 21-drum carved wooden frame low Burmese drum (pat-waing). BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Tsonga, Nubia & Burma v27 (track dub-burma-patwaing-tsonga-xigubu-nubia): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "burma": {
+     "bite": 0.52,
+     "hsaing": 0.52,
+     "spread": 0.5,
+     "sustain": 0.56,
+     "teak": 0.56
+    },
+    "level": 0.6,
+    "type": "burma"
+   },
+   {
+    "level": 0.52,
+    "tsonga": {
+     "bite": 0.54,
+     "buzz": 0.38,
+     "calabash": 0.48,
+     "kind": "xigubu",
+     "limpopo": 0.52,
+     "spread": 0.5,
+     "sustain": 0.56
+    },
+    "type": "tsonga"
+   },
+   {
+    "level": 0.48,
+    "nubia": {
+     "bite": 0.5,
+     "gourd": 0.56,
+     "kind": "daluka",
+     "nuba": 0.52,
+     "spread": 0.5,
+     "sustain": 0.54
+    },
+    "type": "nubia"
+   }
+  ]
+ }
+}

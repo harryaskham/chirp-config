@@ -1,0 +1,55 @@
+{
+ "about": "Tsonga xigubu double-headed cylindrical bass drum \u2014 taut cowhide thump with dry rim snap and open courtyard decay (non-max defaults) BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v39 (track bridge-tsonga-xigubu-nubia-daluka): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+4dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "tsonga": {
+     "bite": 0.54,
+     "buzz": 0.4,
+     "calabash": 0.48,
+     "kind": "xigubu",
+     "limpopo": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "spread": 0.54,
+     "sustain": 0.54
+    },
+    "type": "tsonga"
+   },
+   {
+    "level": 0.52,
+    "nubia": {
+     "bite": 0.52,
+     "gourd": 0.56,
+     "kind": "daluka",
+     "nuba": 0.52,
+     "spread": 0.54,
+     "sustain": 0.54
+    },
+    "type": "nubia"
+   }
+  ]
+ }
+}
