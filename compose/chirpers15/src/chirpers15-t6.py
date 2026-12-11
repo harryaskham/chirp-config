@@ -494,6 +494,37 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
     },
+    # 15i. Live z122 Jugband Banjolele, Klezmer Tsimbl, Carpathia Kobza, Nile Arghul & Jarocho Leona (strictly zero vocals)
+    {
+        "name": "hook_jugband_banjolele_z122",
+        "patch": "jugband-banjolele",
+        "gain": "-13.0dB",
+        "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
+    },
+    {
+        "name": "cathedral_klezmer_tsimbl_z122",
+        "patch": "klezmer-tsimbl",
+        "gain": "-14.0dB",
+        "score": rest(128) + "F4/6b@0.50 r/6b Ab4/6b@0.48 r/6b G4/6b@0.46 F4/6b@0.44 " + rest(128),
+    },
+    {
+        "name": "cathedral_carpathia_kobza_z122",
+        "patch": "carpathia-kobza",
+        "gain": "-14.0dB",
+        "score": rest(128) + "F3/12b@0.48 Eb3/12b@0.46 C3/12b@0.44 " + rest(128),
+    },
+    {
+        "name": "cathedral_nile_arghul_z122",
+        "patch": "nile-arghul",
+        "gain": "-14.0dB",
+        "score": rest(128) + "F2/18b@0.48 C2/18b@0.46 " + rest(128),
+    },
+    {
+        "name": "switch_jarocho_leona_z122",
+        "patch": "jarocho-leona",
+        "gain": "-9.5dB",
+        "score": rest(164) + ("C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b " * 6) + rest(80),
+    },
     # 15h. Live z121 Broadcast Dubcast, Cajun Frottoir, Arctic Shoor & Iberia Rabel (strictly zero vocals)
     {
         "name": "hook_cajun_frottoir_z121",
@@ -665,7 +696,7 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "highpass", "cutoff": "46Hz", "q": 0.707},
-                    {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-2.6dB"},
+                    {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-1.8dB"},
                     {"kind": "peak", "cutoff": "58Hz", "q": 1.0, "gain": "+5.5dB"},
                     {"kind": "peak", "cutoff": "140Hz", "q": 0.9, "gain": "-2.2dB"},
                     {"kind": "peak", "cutoff": "250Hz", "q": 1.2, "gain": "-1.2dB"},

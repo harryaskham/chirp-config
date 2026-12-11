@@ -53,7 +53,7 @@
             "kind": "peak",
             "cutoff": "38Hz",
             "q": 1.4,
-            "gain": "-2.6dB"
+            "gain": "-1.8dB"
           },
           {
             "kind": "peak",
@@ -759,6 +759,36 @@
       },
       "gain": "-8.0dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "hook_jugband_banjolele_z122",
+      "patch": "jugband-banjolele",
+      "gain": "-13.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_klezmer_tsimbl_z122",
+      "patch": "klezmer-tsimbl",
+      "gain": "-14.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F4/6b@0.50 r/6b Ab4/6b@0.48 r/6b G4/6b@0.46 F4/6b@0.44 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_carpathia_kobza_z122",
+      "patch": "carpathia-kobza",
+      "gain": "-14.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.48 Eb3/12b@0.46 C3/12b@0.44 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_nile_arghul_z122",
+      "patch": "nile-arghul",
+      "gain": "-14.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F2/18b@0.48 C2/18b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_jarocho_leona_z122",
+      "patch": "jarocho-leona",
+      "gain": "-9.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b C2/2b@0.78 r/2b Bb1/2b@0.74 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "hook_cajun_frottoir_z121",
