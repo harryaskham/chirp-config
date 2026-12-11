@@ -104,9 +104,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.92, 0.96), (1.22, r, rb, 0.44, 0.80), (2.08, r, rb, 0.58, 0.90), (2.86, lr, lrb, 0.46, 0.84), (3.46, r, rb, 0.40, 0.82)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.72, 3), v)
+                t_sub.add(sr, round(d * 0.46, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.60, 3), v * 0.86)
+                t_bass.add(srb, round(d * 0.42, 3), v * 0.86)
 
     # S3 (6/4 Velvet Haze, 7 bars = 42 beats, G# Melodic Minor)
     for bar in range(7):
@@ -114,11 +114,12 @@ def build_song() -> dict:
         r = ["G#1", "C#1", "E1", "D#1", "G#1", "F#1", "D#1"][bar]
         rb = ["G#2", "C#2", "E2", "D#2", "G#2", "F#2", "D#2"][bar]
         t_sub.seek(b0)
-        t_sub.add(r, 3.4, 0.78)
-        t_bass.seek(b0 + 0.06)
-        t_bass.add(rb, 2.2, 0.66)
-        t_sub.seek(b0 + 3.84)
-        t_sub.add(r, 1.7, 0.72)
+        t_sub.add(r, 1.6, 0.52)
+        if bar % 2 == 1:
+            t_bass.seek(b0 + 0.06)
+            t_bass.add(rb, 1.1, 0.44)
+            t_sub.seek(b0 + 3.84)
+            t_sub.add(r, 0.9, 0.48)
 
     # S4 (B beat-switch, 86 bpm 4/4, 15 bars, E Lydian-Dominant / B Phrygian)
     b_sub = ["E1", "E1", "F#1", "D1", "C1", "B1", "A1", "B1"]
@@ -146,9 +147,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.86, 0.96), (1.14, r, rb, 0.46, 0.84), (1.94, lr, lrb, 0.56, 0.88), (2.76, r, rb, 0.48, 0.86), (3.42, lr, lrb, 0.44, 0.86)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.72, 3), v)
+                t_sub.add(sr, round(d * 0.46, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.58, 3), v * 0.86)
+                t_bass.add(srb, round(d * 0.40, 3), v * 0.86)
 
     # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars, B Dorian)
     for bar in range(12):
@@ -168,9 +169,9 @@ def build_song() -> dict:
             seq = [(0.0, r, rb, 0.92, 0.96), (1.22, r, rb, 0.44, 0.82), (2.10, r, rb, 0.56, 0.92), (2.88, lr, lrb, 0.44, 0.86), (3.48, r, rb, 0.40, 0.84)]
         for off, sr, srb, d, v in seq:
             t_sub.seek(b0 + off)
-            t_sub.add(sr, round(d * 0.72, 3), v)
+            t_sub.add(sr, round(d * 0.46, 3), v)
             t_bass.seek(b0 + off)
-            t_bass.add(srb, round(d * 0.60, 3), v * 0.88)
+            t_bass.add(srb, round(d * 0.42, 3), v * 0.88)
 
     # S6 (74 bpm 5/4 fade-out coda, 28 beats; silent after beat 262!)
     for bar in range(3):
@@ -233,15 +234,19 @@ def build_song() -> dict:
     # S3 (6/4 Velvet Haze, 7 bars): hypnotic lopsided 6/4 sway
     for bar in range(7):
         b0 = S3 + bar * 6
-        for off, note, v in [(0.0, "C2", 0.82), (2.06, "D3", 0.72), (3.84, "C2", 0.78), (5.06, "D3", 0.74)]:
-            t_808.seek(b0 + off)
-            t_808.add(note, 0.26, v)
-        for off, note, v in [(0.0, "F#4", 0.62), (1.33, "F#4", 0.48), (2.06, "D3,F#4", 0.82), (3.33, "F#4", 0.50), (5.06, "D3,A4", 0.78)]:
-            t_909.seek(b0 + off)
-            t_909.add(note, 0.20, v)
-        for off, p, v in [(0.68, "G3", 0.56), (2.68, "D4", 0.60), (4.42, "G3", 0.58)]:
-            t_perc.seek(b0 + off)
-            t_perc.add(p, 0.22, v)
+        if bar % 2 == 0:
+            t_808.seek(b0)
+            t_808.add("C2", 0.22, 0.52)
+        else:
+            for off, note, v in [(0.0, "C2", 0.58), (2.06, "D3", 0.50), (3.84, "C2", 0.54)]:
+                t_808.seek(b0 + off)
+                t_808.add(note, 0.22, v)
+            for off, note, v in [(2.06, "D3,F#4", 0.56), (5.06, "D3,A4", 0.52)]:
+                t_909.seek(b0 + off)
+                t_909.add(note, 0.16, v)
+            for off, p, v in [(0.68, "G3", 0.44), (4.42, "G3", 0.46)]:
+                t_perc.seek(b0 + off)
+                t_perc.add(p, 0.18, v)
 
     # S4 (B beat-switch, 86 bpm 4/4, 15 bars): snappy swung break
     for bar in range(15):
@@ -310,7 +315,7 @@ def build_song() -> dict:
     s1_ch = ["B3,D4,F#4,A4", "A3,C#4,E4,G#4", "G3,B3,D4,F#4", "F#3,A3,C#4,E4", "B3,D4,F#4,A4", "E3,G#3,B3,D4"]
     for bar in range(6):
         t_clarsach.seek(S1 + bar * 5)
-        t_clarsach.add(s1_ch[bar], 4.4, 0.60)
+        t_clarsach.add(s1_ch[bar], 2.2, 0.56)
     for bar in range(0, 6, 2):
         t_talharpa.seek(S1 + bar * 5 + 0.5)
         t_talharpa.add(["B3", "G3", "F#3"][bar // 2], 7.8, 0.58)
@@ -335,16 +340,18 @@ def build_song() -> dict:
         b0 = S2 + rep * 8
         cell = swamp_hook if rep % 2 == 0 else swamp_hook_alt
         for off, p, d, v in cell:
+            if rep % 2 == 1 and off >= 4.0 and off < 7.2:
+                continue
             if rep == 7 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
-            t_talharpa.add(p, round(d * 0.66, 3), v)
+            t_talharpa.add(p, round(d * 0.38, 3), v)
     mus_ch = ["B3,D4,F#4,A4", "E3,G#3,B3,D4", "G3,B3,D4,F#4", "F#3,A#3,C#4,E4"]
     mus_chop = [
-        [(0.0, 0.74, 0.64), (4.0, 0.68, 0.60), (7.08, 0.48, 0.54)],
-        [(0.0, 0.66, 0.62), (2.82, 0.56, 0.56), (4.0, 0.78, 0.64)],
-        [(0.0, 0.78, 0.64), (4.24, 0.62, 0.58), (6.84, 0.54, 0.56)],
-        [(0.0, 0.64, 0.62), (2.58, 0.52, 0.56), (4.0, 0.76, 0.66)],
+        [(0.0, 0.40, 0.66), (4.0, 0.36, 0.62)],
+        [(0.0, 0.38, 0.64), (2.82, 0.30, 0.58), (4.0, 0.42, 0.66)],
+        [(0.0, 0.42, 0.66), (4.24, 0.36, 0.60)],
+        [(0.0, 0.36, 0.64), (2.58, 0.30, 0.58), (4.0, 0.42, 0.68)],
     ]
     for rep in range(8):
         b0 = S2 + rep * 8
@@ -355,7 +362,7 @@ def build_song() -> dict:
     for bar in range(1, 16, 2):
         b0 = S2 + bar * 4
         t_pungi.seek(b0 + 1.56)
-        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 1.35, 0.60)
+        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 0.52, 0.64)
     for bar in range(0, 16, 4):
         b0 = S2 + bar * 4
         t_clarsach.seek(b0 + 2.5)
@@ -388,16 +395,16 @@ def build_song() -> dict:
             if bar % 2 == 0:
                 for off, p, d, v in cobweb_b:
                     t_port.seek(b0 + off)
-                    t_port.add(p, d, v)
+                    t_port.add(p, round(d * 0.42, 3), v)
             else:
                 for k, off in enumerate([0.28, 1.08, 1.84, 2.78, 3.38]):
                     t_port.seek(b0 + off)
-                    t_port.add(["F#5", "E5", "D5", "C5", "B4"][k], 0.38, 0.72)
+                    t_port.add(["F#5", "E5", "D5", "C5", "B4"][k], 0.22, 0.74)
             laud_pats = [
-                [(0.0, 0.58, 0.76), (1.34, 0.44, 0.68), (2.58, 0.58, 0.74)],
-                [(0.0, 0.54, 0.74), (1.06, 0.42, 0.70), (2.28, 0.52, 0.76), (3.32, 0.46, 0.72)],
-                [(0.28, 0.52, 0.74), (1.62, 0.48, 0.72), (2.84, 0.62, 0.76)],
-                [(0.0, 0.56, 0.78), (1.34, 0.40, 0.68), (2.12, 0.44, 0.72), (3.08, 0.58, 0.78)],
+                [(0.0, 0.32, 0.78), (2.58, 0.32, 0.76)],
+                [(0.0, 0.30, 0.76), (2.28, 0.30, 0.78)],
+                [(0.28, 0.28, 0.76), (2.84, 0.34, 0.78)],
+                [(0.0, 0.30, 0.80), (2.12, 0.26, 0.74), (3.08, 0.32, 0.80)],
             ]
             for off, d, v in laud_pats[bar % 4]:
                 t_laud.seek(b0 + off)
@@ -414,7 +421,7 @@ def build_song() -> dict:
             if rep == 5 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
-            t_talharpa.add(p, round(d * 0.66, 3), v)
+            t_talharpa.add(p, round(d * 0.38, 3), v)
     for rep in range(6):
         b0 = S5 + rep * 8
         ch = mus_ch[rep % 4]
@@ -424,7 +431,7 @@ def build_song() -> dict:
     for bar in range(1, 12, 2):
         b0 = S5 + bar * 4
         t_pungi.seek(b0 + 1.56)
-        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 1.35, 0.62)
+        t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 0.52, 0.66)
         t_laud.seek(b0 + 0.5)
         t_laud.add(["B4", "E5", "D5", "F#4"][(bar // 2) % 4], 1.25, 0.64)
 
@@ -457,14 +464,14 @@ def build_song() -> dict:
             if rep == 7 and off >= 5.0:
                 continue
             t_ondio.seek(b0 + off)
-            t_ondio.add(p, d, v)
+            t_ondio.add(p, round(d * 0.46, 3), v)
     for rep in range(1, 6, 2):
         b0 = S5 + rep * 8
         for off, p, d, v in ond_cell:
             if rep == 5 and off >= 5.0:
                 continue
             t_ondio.seek(b0 + off)
-            t_ondio.add(p, d, v * 1.04)
+            t_ondio.add(p, round(d * 0.46, 3), v * 1.04)
 
     # Live z116 layers (strictly zero vocals, B-Dorian / G#-Melodic-Minor):
     # 1. glassharp-glassharp haunted wineglass halos across S3 6/4 haze (7 bars of 6) & S6 5/4 coda
@@ -512,7 +519,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v15 ('Moth-Eaten Velvet') on live z124 pin 64679dba (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v16 ('Moth-Eaten Velvet') on live z124 pin 64679dba (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -897,12 +904,12 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=+6.0dB",
                 "filter kind=hp cutoff=40Hz",
-                "filter kind=peak cutoff=60Hz q=0.95 gain=6.8dB",
+                "filter kind=peak cutoff=60Hz q=0.95 gain=7.6dB",
                 "filter kind=peak cutoff=345Hz q=1.15 gain=-9.0dB",
-                "filter kind=peak cutoff=750Hz q=1.10 gain=-2.8dB",
-                "filter kind=peak cutoff=1620Hz q=1.10 gain=1.2dB",
-                "filter kind=highshelf cutoff=2900Hz gain=-5.0dB",
-                "filter kind=highshelf cutoff=8000Hz gain=+2.0dB",
+                "filter kind=peak cutoff=750Hz q=1.10 gain=-3.0dB",
+                "filter kind=peak cutoff=1620Hz q=1.10 gain=0.8dB",
+                "filter kind=highshelf cutoff=2900Hz gain=-7.4dB",
+                "filter kind=highshelf cutoff=8000Hz gain=-1.4dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
