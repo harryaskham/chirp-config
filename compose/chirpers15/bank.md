@@ -10,16 +10,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v14 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v14 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v14 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v14 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
+| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v15 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-greatlakes-marovany-walkie` | Bramble & Brass v14 (track bramble-greatlakes-marovany-walkie) | Malagasy double-sided rectangular box zither (type: greatlakes, kind: marovany) with live bow, gourd & buzz. |
 | `bramble-brass-bramble-greatlakes-uhadi-chop` | Bramble & Brass v14 (track bramble-greatlakes-uhadi-chop) | Southern/East African gourd-resonated musical bow (type: greatlakes, kind: uhadi) with live bow, gourd & buzz. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v14 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-maloya-bobre-dubcast` | Bramble & Brass v14 (track bramble-maloya-bobre-dubcast) |  |
+| `bramble-brass-bramble-maloya-bobre-dubcast` | Bramble & Brass v14 (track bramble-maloya-bobre-dubcast) | Mascarene braced single-string gourd musical bow struck with bamboo wand and talking calabash resonance (`type: maloya`, `kind: bobre`). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v14 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v14 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-taranta-cetera-chop` | Bramble & Brass v14 (track bramble-taranta-cetera-chop) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
 | `bramble-brass-bramble-taranta-organetto-piratefm` | Bramble & Brass v14 (track bramble-taranta-organetto-piratefm) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
-| `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
+| `bramble-brass-soviet-photoans-glass` | Bramble & Brass v15 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v14 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v14 (track tack-ampico-chops) |  |
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
@@ -86,7 +86,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v13 (track cellar-talharpa-warped) |  |
 | `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v13 (track fado-portuguesa-quote) |  |
 | `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v13 (track french-ondioline-lead) |  |
-| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v13 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
+| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v14 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
 | `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v13 (track hypnotic-pungi-reed) |  |
 | `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v13 (track swamp-bassclarinet-echorec) |  |
 | `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v13 (track swamp-crate-asr10-otoboum) |  |
@@ -97,8 +97,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
 | `moth-eaten-velvet-velvet-greatlakes-adungu-chop` | Moth-Eaten Velvet v13 (track velvet-greatlakes-adungu-chop) | Ugandan Alur arched harp (type: greatlakes, kind: adungu) with live bow, gourd & buzz. |
 | `moth-eaten-velvet-velvet-greatlakes-endingidi-mediumwave` | Moth-Eaten Velvet v13 (track velvet-greatlakes-endingidi-mediumwave) | Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz. |
-| `moth-eaten-velvet-velvet-maloya-piker-dubcast` | Moth-Eaten Velvet v13 (track velvet-maloya-piker-dubcast) |  |
-| `moth-eaten-velvet-velvet-taranta-calascione-chop` | Moth-Eaten Velvet v13 (track velvet-taranta-calascione-chop) | Southern Italian long-necked bass lute (type: taranta, kind: calascione) with live bellows, trill & bite. |
+| `moth-eaten-velvet-velvet-maloya-piker-dubcast` | Moth-Eaten Velvet v13 (track velvet-maloya-piker-dubcast) | Giant hollow bamboo tube idiophone beaten with twin tamarind sticks in syncopated double-tap articulation (`type: maloya`, `kind: piker`). |
+| `moth-eaten-velvet-velvet-taranta-calascione-chop` | Moth-Eaten Velvet v14 (track velvet-taranta-calascione-chop) | Southern Italian long-necked bass lute (type: taranta, kind: calascione) with live bellows, trill & bite. |
 | `moth-eaten-velvet-velvet-taranta-friscalettu-vinylradio` | Moth-Eaten Velvet v13 (track velvet-taranta-friscalettu-vinylradio) | Sicilian pastoral cane whistle-flute (type: taranta, kind: friscalettu) with live bellows, trill & bite. |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v13 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
@@ -109,14 +109,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-razor-greatlakes-zeze-bark` | Sump & Razor v2 (track razor-greatlakes-zeze-bark) | East African bar-zither with calabash gourd resonator (type: greatlakes, kind: zeze) with live bow, gourd & buzz. |
 | `sump-razor-razor-taranta-cetera-marovany` | Sump & Razor v2 (track razor-taranta-cetera-marovany) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
 | `sump-razor-razor-taranta-friscalettu-ghost` | Sump & Razor v2 (track razor-taranta-friscalettu-ghost) | Sicilian pastoral cane whistle-flute (type: taranta, kind: friscalettu) with live bellows, trill & bite. |
-| `sump-razor-razor-taranta-organetto-choke` | Sump & Razor v2 (track razor-taranta-organetto-choke) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
+| `sump-razor-razor-taranta-organetto-choke` | Sump & Razor v5 (track razor-taranta-organetto-choke) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v1 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v1 (track sump-bassclarinet-snarl) |  |
 | `sump-razor-sump-bkit-dustbreak-tammorra` | Sump & Razor v2 (track sump-bkit-dustbreak-tammorra) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v1 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-maloya-piker-knock` | Sump & Razor v2 (track sump-maloya-piker-knock) |  |
-| `sump-razor-sump-maloya-rouler-thump` | Sump & Razor v2 (track sump-maloya-rouler-thump) |  |
+| `sump-razor-sump-maloya-piker-knock` | Sump & Razor v2 (track sump-maloya-piker-knock) | Giant hollow bamboo tube idiophone beaten with twin tamarind sticks in syncopated double-tap articulation (`type: maloya`, `kind: piker`). |
+| `sump-razor-sump-maloya-rouler-thump` | Sump & Razor v2 (track sump-maloya-rouler-thump) | Reunion Island astride-ridden hollowed oak-barrel ox-hide bass drum with heel pitch-damp (`type: maloya`, `kind: rouler`). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v1 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |

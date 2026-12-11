@@ -1,5 +1,5 @@
 {
- "about": "1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-glassharp-pyrophone): every extends and override resolved, so it stands by itself.",
+ "about": "1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v15 (track bramble-glassharp-pyrophone): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "age": 0.44,
@@ -14,16 +14,6 @@
   {
    "cutoff": "5000Hz",
    "type": "filter"
-  },
-  {
-   "gliss": 0.36,
-   "kind": "infinite",
-   "layer": 0.42,
-   "mix": 0.28,
-   "spread": 0.62,
-   "sustain": 0.44,
-   "tone": 0.58,
-   "type": "freezebox"
   }
  ],
  "play": {

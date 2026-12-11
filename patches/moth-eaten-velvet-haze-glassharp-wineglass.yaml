@@ -1,5 +1,5 @@
 {
- "about": "Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v13 (track haze-glassharp-wineglass): every extends and override resolved, so it stands by itself.",
+ "about": "Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v14 (track haze-glassharp-wineglass): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "age": 0.44,
@@ -14,16 +14,6 @@
   {
    "cutoff": "5000Hz",
    "type": "filter"
-  },
-  {
-   "gliss": 0.36,
-   "kind": "pluspedal",
-   "layer": 0.44,
-   "mix": 0.3,
-   "spread": 0.64,
-   "sustain": 0.46,
-   "tone": 0.58,
-   "type": "freezebox"
   }
  ],
  "play": {
