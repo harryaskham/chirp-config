@@ -70,11 +70,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-baloch-suroz-chop` | Cobweb Vinyl v24 (track cobweb-baloch-suroz-chop) | Bowed Balochi four-string vertical fiddle with sympathetic wire strings. |
-| `cobweb-vinyl-cobweb-dabke-shabbaba-chop` | Cobweb Vinyl v24 (track cobweb-dabke-shabbaba-chop) | End-blown Levantine mountain cane flute with breathy overblown harmonic. |
-| `cobweb-vinyl-cobweb-mordvin-nyudi-walkie` | Cobweb Vinyl v24 (track cobweb-mordvin-nyudi-walkie) | Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). |
-| `cobweb-vinyl-cobweb-mordvin-torama-vinylradio` | Cobweb Vinyl v24 (track cobweb-mordvin-torama-vinylradio) | Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama). |
-| `cobweb-vinyl-cobweb-smyrna-baglamas-mediumwave` | Cobweb Vinyl v24 (track cobweb-smyrna-baglamas-mediumwave) | Miniature long-necked rebetiko treble lute with double-course tremolos. |
+| `cobweb-vinyl-cobweb-burma-hne-chop` | Cobweb Vinyl v25 (track cobweb-burma-hne-chop) | Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato. |
+| `cobweb-vinyl-cobweb-nubia-kisir-mediumwave` | Cobweb Vinyl v25 (track cobweb-nubia-kisir-mediumwave) | Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords. |
+| `cobweb-vinyl-cobweb-nubia-waza-chop` | Cobweb Vinyl v25 (track cobweb-nubia-waza-chop) | Long telescoping banded calabash-tube Blue Nile bass trumpet. |
+| `cobweb-vinyl-cobweb-tsonga-xipendana-walkie` | Cobweb Vinyl v25 (track cobweb-tsonga-xipendana-walkie) | Tsonga xipendana braced calabash musical bow — dual-segment plucked wire with calabash chest resonance and subtle buzz (non-max defaults) |
+| `cobweb-vinyl-cobweb-tsonga-xizambi-vinylradio` | Cobweb Vinyl v25 (track cobweb-tsonga-xizambi-vinylradio) | Tsonga xizambi notched friction mouth-bow — raspy bamboo stick over mouth-cavity formants with Limpopo gourd warmth (non-max defaults) |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
