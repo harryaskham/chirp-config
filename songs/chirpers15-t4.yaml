@@ -81,7 +81,7 @@
             "kind": "peak",
             "cutoff": "290Hz",
             "q": 0.85,
-            "gain": "-8.8dB"
+            "gain": "-9.8dB"
           },
           {
             "kind": "peak",
@@ -498,20 +498,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "hook_palmwine_seprewa_z124",
+      "name": "hook_sahara_ardin_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "palmwine",
-              "palmwine": {
-                "kind": "seprewa",
-                "verandah": 0.18,
+              "type": "sahara",
+              "sahara": {
+                "kind": "ardin",
+                "sand": 0.52,
+                "slide": 0.48,
+                "bite": 0.54,
+                "dunes": 0.18,
                 "sustain": 0.46,
-                "spread": 0.54,
-                "lilt": 0.56,
-                "bite": 0.58,
-                "mahogany": 0.7
+                "spread": 0.54
               }
             }
           ],
@@ -594,20 +594,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b D4/0.45b@0.68 r/3.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_cumbia_canademillo_z124",
+      "name": "seance_himalaya_gyaling_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "cumbia",
-              "cumbia": {
-                "kind": "canademillo",
-                "plaza": 0.16,
+              "type": "himalaya",
+              "himalaya": {
+                "kind": "gyaling",
+                "breath": 0.58,
+                "ornament": 0.48,
+                "bite": 0.52,
+                "ridge": 0.16,
                 "sustain": 0.42,
-                "spread": 0.5,
-                "cadence": 0.52,
-                "bite": 0.48,
-                "cedar": 0.7
+                "spread": 0.5
               }
             }
           ],
@@ -618,44 +618,44 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_mapuche_erke_z124",
+      "name": "seance_kandy_yakbera_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "mapuche",
-              "mapuche": {
-                "kind": "erke",
-                "breath": 0.54,
-                "tremor": 0.42,
-                "grit": 0.54,
-                "andes": 0.18,
-                "sustain": 0.48,
-                "spread": 0.48
+              "type": "kandy",
+              "kandy": {
+                "kind": "yakbera",
+                "perahera": 0.18,
+                "sustain": 0.46,
+                "spread": 0.48,
+                "tala": 0.54,
+                "bite": 0.54,
+                "kohomba": 0.7
               }
             }
           ],
-          "amp": "6ms 0 1 28ms"
+          "amp": "3ms 0 1 26ms"
         }
       },
       "gain": "-9.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_forro_pifano_z124",
+      "name": "seance_sahara_tidinit_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "forro",
-              "forro": {
-                "kind": "pifano",
-                "sertao": 0.16,
+              "type": "sahara",
+              "sahara": {
+                "kind": "tidinit",
+                "sand": 0.54,
+                "slide": 0.48,
+                "bite": 0.56,
+                "dunes": 0.16,
                 "sustain": 0.42,
-                "spread": 0.52,
-                "baiao": 0.52,
-                "bite": 0.5,
-                "cedar": 0.7
+                "spread": 0.52
               }
             }
           ],
@@ -666,20 +666,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "switch_cumbia_tambora_z124",
+      "name": "switch_candombe_bomboleguero_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "cumbia",
-              "cumbia": {
-                "kind": "tambora",
-                "plaza": 0.18,
+              "type": "candombe",
+              "candombe": {
+                "kind": "bomboleguero",
+                "barrio": 0.18,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "cadence": 0.58,
+                "llamada": 0.58,
                 "bite": 0.6,
-                "cedar": 0.72
+                "ceibo": 0.72
               }
             }
           ],

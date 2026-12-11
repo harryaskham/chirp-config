@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate chirpers15-t4 v12: 'Tin-Roof Seance' (Crooked Wax, live z124 64679dba, ZERO vocals).
+"""Generate chirpers15-t4 v13: 'Tin-Roof Seance' (Crooked Wax, live z125 93f57882, ZERO vocals).
 
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t4:
 - Preserves t4's exact 7-section 272-beat form (80bpm 3/4 intro/outro -> 80bpm 4/4 Verse A & Hook B/B'
   -> 70bpm 5/4 Seance C -> 90bpm 4/4 Switch-Up D), Eb Dorian / G Minor-6th / Ab Hungarian Minor keys,
-  Tin-Roof Sasando & CP-70 signature, Switch-Up D t5-quote, and all 4 live z124 engines.
+  Tin-Roof Sasando & CP-70 signature, Switch-Up D t5-quote, and all 4 live z125 engines.
 - Strips stacked legacy walls & long shimmer/freeze tails down to 24 razor-sharp MPC-gated tracks
   (20-38ms release gates, real dead-black rests inside every bar, dark cellar master curve).
 """
@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Palmwine Seprewa harp-lute chops in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_palmwine_seprewa_z124",
+        "name": "hook_sahara_ardin_z125",
         "patch": {
-            "synth": {"layers": [{"type": "palmwine", "palmwine": {"kind": "seprewa", "verandah": 0.18, "sustain": 0.46, "spread": 0.54, "lilt": 0.56, "bite": 0.58, "mahogany": 0.70}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.52, "slide": 0.48, "bite": 0.54, "dunes": 0.18, "sustain": 0.46, "spread": 0.54}}], "amp": "3ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
@@ -450,36 +450,36 @@ tracks = [
     },
     # 17. Seance Breakdown C: live z124 Cumbia Canademillo dark reed cries (24ms gate)
     {
-        "name": "seance_cumbia_canademillo_z124",
+        "name": "seance_himalaya_gyaling_z125",
         "patch": {
-            "synth": {"layers": [{"type": "cumbia", "cumbia": {"kind": "canademillo", "plaza": 0.16, "sustain": 0.42, "spread": 0.50, "cadence": 0.52, "bite": 0.48, "cedar": 0.70}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "gyaling", "breath": 0.58, "ornament": 0.48, "bite": 0.52, "ridge": 0.16, "sustain": 0.42, "spread": 0.50}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b " + rest(117),
     },
     # 18. Seance Breakdown C: live z124 Mapuche Erke subterranean low horn blasts (28ms gate)
     {
-        "name": "seance_mapuche_erke_z124",
+        "name": "seance_kandy_yakbera_z125",
         "patch": {
-            "synth": {"layers": [{"type": "mapuche", "mapuche": {"kind": "erke", "breath": 0.54, "tremor": 0.42, "grit": 0.54, "andes": 0.18, "sustain": 0.48, "spread": 0.48}}], "amp": "6ms 0 1 28ms"},
+            "synth": {"layers": [{"type": "kandy", "kandy": {"kind": "yakbera", "perahera": 0.18, "sustain": 0.46, "spread": 0.48, "tala": 0.54, "bite": 0.54, "kohomba": 0.70}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b " + rest(117),
     },
     # 19. Seance Breakdown C: live z124 Forro Pifano cane-flute stabs (24ms gate)
     {
-        "name": "seance_forro_pifano_z124",
+        "name": "seance_sahara_tidinit_z125",
         "patch": {
-            "synth": {"layers": [{"type": "forro", "forro": {"kind": "pifano", "sertao": 0.16, "sustain": 0.42, "spread": 0.52, "baiao": 0.52, "bite": 0.50, "cedar": 0.70}}], "amp": "3ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.54, "slide": 0.48, "bite": 0.56, "dunes": 0.16, "sustain": 0.42, "spread": 0.52}}], "amp": "3ms 0 1 24ms"},
         },
         "gain": "-11.0dB",
         "score": rest(120) + "D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b " + rest(117),
     },
     # 20. Switch-Up D (90 bpm, Ab Hungarian Minor): live z124 Cumbia Tambora bass-drum thuds (24ms gate)
     {
-        "name": "switch_cumbia_tambora_z124",
+        "name": "switch_candombe_bomboleguero_z125",
         "patch": {
-            "synth": {"layers": [{"type": "cumbia", "cumbia": {"kind": "tambora", "plaza": 0.18, "sustain": 0.44, "spread": 0.44, "cadence": 0.58, "bite": 0.60, "cedar": 0.72}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "candombe", "candombe": {"kind": "bomboleguero", "barrio": 0.18, "sustain": 0.44, "spread": 0.44, "llamada": 0.58, "bite": 0.60, "ceibo": 0.72}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(155) + ("Ab1/0.55b@0.88 r/1.45b Eb2/0.45b@0.82 r/0.55b G1/0.45b@0.84 r/0.55b D2/0.55b@0.80 r/3.45b " * 6) + rest(69),
@@ -555,7 +555,7 @@ song = {
                     {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+4.2dB"},
                     {"kind": "peak", "cutoff": "142Hz", "q": 1.1, "gain": "-7.6dB"},
                     {"kind": "peak", "cutoff": "215Hz", "q": 1.2, "gain": "-5.4dB"},
-                    {"kind": "peak", "cutoff": "290Hz", "q": 0.85, "gain": "-8.8dB"},
+                    {"kind": "peak", "cutoff": "290Hz", "q": 0.85, "gain": "-9.8dB"},
                     {"kind": "peak", "cutoff": "540Hz", "q": 0.68, "gain": "-6.8dB"},
                     {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "+1.2dB"},
                 ],
