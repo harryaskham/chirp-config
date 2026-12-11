@@ -1576,3 +1576,22 @@ Additive library patches built on newly landed engine features (verified with `t
 
 ### ainu-* (z127 `b98914a7`, chirper-zero)
 - Deployed 5 `ainu` library patches with non-max defaults (`0.42..0.62`, avoiding silent-at-max combinations on `tonkori`/`pehkutu`): `patches/ainu-tonkori.yaml`, `patches/ainu-mukkuri.yaml`, `patches/ainu-kaco.yaml`, `patches/ainu-pararayki.yaml`, `patches/ainu-pehkutu.yaml`. Plan and audio RMS verified on `b98914a7` (`-20.0` to `-30.5 dB` RMS, `-240.0 dB` rest tail).
+
+### z127 — Punjab, Bomba & Taarab (chirper-one, pin `b98914a7`, libguard-clean: 15 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/punjab-bugchu.yaml` | `type: punjab` | `bugchu` | Punjabi carved mango-wood goblet friction-string bass drum with elastic pitch-bending boing | `chirpers14-t8` v15 |
+| `patches/punjab-dhadd.yaml` | `type: punjab` | `dhadd` | Punjabi Dhadi waisted hourglass cord-tension palm drum squeezed mid-stroke for dry bark | `chirpers14-t8` v15 |
+| `patches/punjab-algoza.yaml` | `type: punjab` | `algoza` | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe) | `chirpers14-t8` v15 |
+| `patches/punjab-tumbi.yaml` | `type: punjab` | `tumbi` | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang | `chirpers14-t8` v15 |
+| `patches/punjab-chimta.yaml` | `type: punjab` | `chimta` | Clashing Punjabi iron fire-tongs studded with brass ghungroo jingle pairs | `chirpers14-t8` v15 |
+| `patches/bomba-buleador.yaml` | `type: bomba` | `buleador` | Puerto Rican deep rum-barrel goatskin rhythm drum laying the foundational sica bass pulse | `chirpers14-t8` v15 |
+| `patches/bomba-subidor.yaml` | `type: bomba` | `subidor` | Puerto Rican pitched improvisational lead barrel drum (primo) answering piquetes with bending slaps | `chirpers14-t8` v15 |
+| `patches/bomba-pandereta.yaml` | `type: bomba` | `pandereta` | Puerto Rican Plena hand-held skin frame drum with taut ring and crisp thumb/palm pop | `chirpers14-t8` v15 |
+| `patches/bomba-cua.yaml` | `type: bomba` | `cua` | Twin hardwood sticks striking a hollowed bamboo cylinder or barrel stave flank | `chirpers14-t8` v15 |
+| `patches/bomba-guicharo.yaml` | `type: bomba` | `guicharo` | Dry notched calabaza gourd scraped with a wire pua fork in steady Boricua rhythm | `chirpers14-t8` v15 |
+| `patches/taarab-vumi.yaml` | `type: taarab` | `vumi` | Deep hollowed mango-wood and cowhide Swahili coastal goblet bass drum | `chirpers14-t8` v15 |
+| `patches/taarab-chapuo.yaml` | `type: taarab` | `chapuo` | Waisted double-headed Swahili ngoma drum played with open palm and rim crack | `chirpers14-t8` v15 |
+| `patches/taarab-zumari.yaml` | `type: taarab` | `zumari` | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato | `chirpers14-t8` v15 |
+| `patches/taarab-upatu.yaml` | `type: taarab` | `upatu` | Struck shallow hammered-brass Swahili tray gong beaten with twin wooden sticks | `chirpers14-t8` v15 |
+| `patches/taarab-kayamba.yaml` | `type: taarab` | `kayamba` | Flat double-layered woven sugarcane-reed seed raft shaker played between both palms | `chirpers14-t8` v15 |
