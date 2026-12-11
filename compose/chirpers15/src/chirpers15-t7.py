@@ -199,12 +199,22 @@ def build_song() -> dict:
                 t_targo.add("Bb4,E5" if is_reprise else "Bb4", 0.34, 0.82)
 
             if full_half and bar % 2 == 1 and not is_drop:
-                t_krek.seek(b0 + (3.28 if is_reprise else 3.44))
-                t_krek.add((["G5", "F5", "C5", "Bb5"] if is_reprise else ["F5", "E5", "Bb4", "G5"])[(bar // 2) % 4], 0.28, 0.92 if is_reprise else 0.84)
+                idx_k = (bar // 2) % 4
+                k_pairs = [("G5", "F#5"), ("F5", "E5"), ("C5", "B4"), ("Bb5", "A5")] if is_reprise else [("F5", "E5"), ("E5", "Eb5"), ("Bb4", "A4"), ("G5", "F5")]
+                p1, p2 = k_pairs[idx_k]
+                t_krek.seek(b0 + (3.06 if is_reprise else 3.16))
+                t_krek.add(p1, 0.18, 0.86 if is_reprise else 0.80)
+                t_krek.seek(b0 + (3.44 if is_reprise else 3.54))
+                t_krek.add(p2, 0.22, 0.94 if is_reprise else 0.88)
 
             if full_half and bar % 2 == 0 and not is_drop:
-                t_argh.seek(b0 + (3.08 if is_reprise else 3.22))
-                t_argh.add((["C5", "G4", "Bb4", "F4"] if is_reprise else ["Bb4", "F4", "G4", "E4"])[(bar // 2) % 4], 0.30, 0.90 if is_reprise else 0.82)
+                idx_a = (bar // 2) % 4
+                a_pairs = [("C5", "B4"), ("G4", "F#4"), ("Bb4", "A4"), ("F4", "E4")] if is_reprise else [("Bb4", "A4"), ("F4", "E4"), ("G4", "F#4"), ("E4", "Eb4")]
+                p1, p2 = a_pairs[idx_a]
+                t_argh.seek(b0 + (2.94 if is_reprise else 3.04))
+                t_argh.add(p1, 0.18, 0.86 if is_reprise else 0.80)
+                t_argh.seek(b0 + (3.32 if is_reprise else 3.42))
+                t_argh.add(p2, 0.22, 0.92 if is_reprise else 0.86)
 
             if full_half and m4 == 2 and not is_drop:
                 t_bclar.seek(b0 + 0.92)
@@ -229,6 +239,9 @@ def build_song() -> dict:
         if bar in (1, 2, 4, 6, 7):
             t_fuj.seek(b0 + (1.62 if bar in (1, 4, 7) else 2.48))
             t_fuj.add({1: "Ab5", 2: "Gb5", 4: "D5", 6: "Eb5", 7: "C6"}[bar], 0.34, 0.66)
+        if bar in (3, 7):
+            t_cigar.seek(b0 + 2.12)
+            t_cigar.add("Eb4,A4" if bar == 3 else "F4,B4", 0.34, 0.56)
         if bar == 8:
             t_fuj.seek(b0 + 2.40)
             t_fuj.add("Gb5", 0.34, 0.64)
@@ -273,22 +286,31 @@ def build_song() -> dict:
                 t_jug.add(["C2", "Db2", "Gb2", "Ab2"][bar % 4], 0.16, 0.90)
         else:
             t_sub.seek(b0)
-            t_sub.add(root, 0.68, 0.92)
+            t_sub.add(root, 0.52, 0.92)
+            t_marim.seek(b0 + 2.48)
+            t_marim.add("Gb2" if bar == 7 else "B2", 0.14, 0.88)
+            t_marim.seek(b0 + 3.12)
+            t_marim.add("Ab2" if bar == 7 else "E3", 0.14, 0.92)
+            t_jug.seek(b0 + 3.44)
+            t_jug.add("C2" if bar == 7 else "E2", 0.16, 0.92)
 
         # Contrasting C-minor / F#-tritone double-choked industrial flips (stops at beat 190 for 2-beat breath!)
         if bar < 15:
             t_cigar.seek(b0 + 0.12)
-            t_cigar.add(b_chords[m4], 0.28, 0.94)
+            t_cigar.add(b_chords[m4], 0.26, 0.94)
             if not is_drop:
                 t_cigar.seek(b0 + 1.54)
-                t_cigar.add(b_chords[(m4 + 2) % 4], 0.22, 0.84)
+                t_cigar.add(b_chords[(m4 + 2) % 4], 0.20, 0.84)
                 t_poli.seek(b0 + 0.04)
                 t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.20, 0.96)
                 t_poli.seek(b0 + (2.18 if full_half else 2.26))
-                t_poli.add((["Gb4", "Ab3", "C4", "Db4"] if (full_half and m4 in (0, 2)) else ["Gb3", "Ab3", "C3", "Db3"])[m4], 0.28, 0.94)
+                t_poli.add((["Gb4", "Ab3", "C4", "Db4"] if (full_half and m4 in (0, 2)) else ["Gb3", "Ab3", "C3", "Db3"])[m4], 0.26, 0.94)
             if full_half and bar % 2 == 0 and not is_drop:
                 t_fuj.seek(b0 + 3.36)
-                t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.26, 0.90)
+                t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.24, 0.90)
+            if full_half and bar in (10, 12, 14):
+                t_krek.seek(b0 + 1.08)
+                t_krek.add({10: "Gb5", 12: "C5", 14: "Eb5"}[bar], 0.22, 0.86)
             if full_half and bar % 2 == 1 and not is_drop:
                 t_bclar.seek(b0 + 3.32)
                 t_bclar.add(["C3", "Gb3", "Ab3", "Db3"][(bar // 2) % 4], 0.20, 0.90)
@@ -322,7 +344,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v10 ('Sump & Razor') on live z126 pin 9e3ca3e7 (rolled onto all 3 live z126 engines: occitania boha/bodega/graile/galoubet/tamborn via library patches, nyabinghi akete/rumbabox, garifuna segunda/wadabagei; keeps all 7/7 GhostTown refdyn measures in range) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v11 ('Sump & Razor') on live z126 pin 9e3ca3e7 (evolving double-chop S2b/S5b Phrygian call-and-response on graile & rumbabox with live chant automation, S3 haunted bodega/wadabagei tritone moans, S4b graile/abeng void answers & bar-7/15 primera/tamborn turnaround fills; full extends wiring across occitania/nyabinghi/garifuna + sharper low/mid GhostTown gating) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -360,12 +382,13 @@ def build_song() -> dict:
                 "gain": "-4.6dB",
                 "pan": -0.06,
                 "patch": {
+                    "extends": "garifuna-segunda",
                     "synth": {
-                        "layers": [{
-                            "type": "garifuna",
-                            "garifuna": {"kind": "segunda", "beach": 0.24, "sustain": 0.28, "spread": 0.20, "punta": 0.60, "bite": 0.56, "mahogany": 0.60},
-                        }],
-                        "amp": "a=4ms d=72ms s=0.60 r=12ms",
+                        "layers": [
+                            {"type": "garifuna", "level": 0.78, "garifuna": {"kind": "segunda", "beach": 0.24, "sustain": 0.26, "spread": 0.20, "punta": 0.60, "bite": 0.56, "mahogany": 0.60}},
+                            {"type": "garifuna", "level": 0.34, "garifuna": {"kind": "primera", "beach": 0.22, "sustain": 0.24, "spread": 0.30, "punta": 0.58, "bite": 0.58, "mahogany": 0.56}},
+                        ],
+                        "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=85Hz",
@@ -444,15 +467,16 @@ def build_song() -> dict:
                 "patch": {
                     "extends": "occitania-tamborn",
                     "synth": {
-                        "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "tamborn", "breath": 0.60, "drone": 0.46, "bite": 0.54, "mistral": 0.24, "sustain": 0.28, "spread": 0.38},
-                        }],
-                        "amp": "a=2ms d=68ms s=0.52 r=10ms",
+                        "layers": [
+                            {"type": "occitania", "level": 0.76, "occitania": {"kind": "tamborn", "breath": 0.60, "drone": 0.46, "bite": 0.54, "mistral": 0.24, "sustain": 0.26, "spread": 0.38}},
+                            {"type": "nyabinghi", "level": 0.34, "nyabinghi": {"kind": "repeater", "yard": 0.22, "sustain": 0.24, "spread": 0.42, "chant": 0.54, "bite": 0.56, "cedar": 0.56}},
+                            {"type": "garifuna", "level": 0.28, "garifuna": {"kind": "carapacho", "beach": 0.22, "sustain": 0.24, "spread": 0.44, "punta": 0.54, "bite": 0.54, "mahogany": 0.54}},
+                        ],
+                        "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=110Hz",
-                        "filter kind=lp cutoff=2200Hz",
+                        "filter kind=hp cutoff=340Hz",
+                        "filter kind=lp cutoff=2400Hz",
                     ],
                 },
                 "score": t_marim.finish(),
@@ -476,10 +500,11 @@ def build_song() -> dict:
                         "amp": "a=2ms d=110ms s=0.90 r=9ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=240Hz",
+                        "filter kind=hp cutoff=360Hz",
                         "filter kind=lp cutoff=5200Hz",
                         "crushbox kind=biscuit bits=0.46 downsample=0.28 tone=0.60 drive=0.44 spread=0.42 mix=0.42",
                         "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.60 noise=0.0 spread=0.48 mix=0.68",
+                        "filter kind=hp cutoff=380Hz",
                     ],
                 },
                 "score": t_virg.finish(),
@@ -531,13 +556,15 @@ def build_song() -> dict:
                 "name": "razor-nyabinghi-rumbabox-bark",
                 "gain": "-4.2dB",
                 "pan": -0.20,
+                "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
+                    "extends": "nyabinghi-rumbabox",
                     "synth": {
                         "layers": [{
                             "type": "nyabinghi",
-                            "nyabinghi": {"kind": "rumbabox", "yard": 0.22, "sustain": 0.52, "spread": 0.48, "chant": 0.58, "bite": 0.56, "cedar": 0.58},
+                            "nyabinghi": {"kind": "rumbabox", "yard": 0.22, "sustain": 0.46, "spread": 0.48, "chant": {"value": 0.48, "mod": [{"src": "auto.ch", "amount": 0.26}]}, "bite": 0.56, "cedar": 0.58},
                         }],
-                        "amp": "a=3ms d=110ms s=0.92 r=9ms",
+                        "amp": "a=3ms d=95ms s=0.88 r=9ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
@@ -576,15 +603,17 @@ def build_song() -> dict:
                     "extends": "occitania-bodega",
                     "synth": {
                         "layers": [
-                            {"type": "occitania", "level": 0.72, "occitania": {"kind": "bodega", "breath": 0.58, "drone": 0.56, "bite": 0.50, "mistral": 0.24, "sustain": 0.50, "spread": 0.48}},
-                            {"type": "garifuna", "level": 0.48, "garifuna": {"kind": "wadabagei", "beach": 0.24, "sustain": 0.48, "spread": 0.50, "punta": 0.56, "bite": 0.54, "mahogany": 0.56}},
+                            {"type": "occitania", "level": 0.68, "occitania": {"kind": "bodega", "breath": 0.58, "drone": 0.56, "bite": 0.50, "mistral": 0.24, "sustain": 0.46, "spread": 0.48}},
+                            {"type": "garifuna", "level": 0.46, "garifuna": {"kind": "wadabagei", "beach": 0.24, "sustain": 0.44, "spread": 0.50, "punta": 0.56, "bite": 0.54, "mahogany": 0.56}},
+                            {"type": "nyabinghi", "level": 0.34, "nyabinghi": {"kind": "abeng", "yard": 0.24, "sustain": 0.44, "spread": 0.48, "chant": 0.52, "bite": 0.50, "cedar": 0.54}},
                         ],
-                        "amp": "a=3ms d=105ms s=0.90 r=9ms",
+                        "amp": "a=3ms d=95ms s=0.88 r=9ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=240Hz",
+                        "filter kind=hp cutoff=320Hz",
                         "filter kind=lp cutoff=4600Hz",
                         "lofibox kind=warpedvinyl wobble=0.82 age=0.54 tone=0.54 noise=0.0 spread=0.48 mix=0.66",
+                        "filter kind=hp cutoff=380Hz",
                     ],
                 },
                 "score": t_cigar.finish(),
@@ -602,7 +631,7 @@ def build_song() -> dict:
                         "amp": "a=3ms d=105ms s=0.88 r=10ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=200Hz",
+                        "filter kind=hp cutoff=340Hz",
                         "filter kind=lp cutoff=4200Hz",
                     ],
                 },
@@ -618,10 +647,10 @@ def build_song() -> dict:
                             "type": "woodwind",
                             "woodwind": {"kind": "clarinet", "breath": 0.76, "reed": 0.60, "growl": 0.48, "vibrato": 0.34, "keyclick": 0.28, "spread": 0.36},
                         }],
-                        "amp": "a=4ms d=110ms s=0.90 r=10ms",
+                        "amp": "a=4ms d=95ms s=0.86 r=10ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=200Hz",
+                        "filter kind=hp cutoff=340Hz",
                         "filter kind=lp cutoff=3800Hz",
                     ],
                 },
@@ -680,7 +709,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-subvoid-bed-c",
-                "gain": "-11.4dB",
+                "gain": "-10.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -688,8 +717,8 @@ def build_song() -> dict:
                         "amp": "a=120ms d=180ms s=0.85 r=140ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=140Hz",
-                        "filter kind=lp cutoff=720Hz",
+                        "filter kind=hp cutoff=48Hz",
+                        "filter kind=lp cutoff=115Hz",
                     ],
                 },
                 "score": t_void_c.finish(),
