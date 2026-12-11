@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""chirpers14-t2 v35 generator — Buleador & Tonkori Yard on live z127 (b98914a7): all 20 punjab/bomba/taarab/ainu modes."""
+"""chirpers14-t2 v36 generator — Santouri & Shabbaba Yard on live z128 (9ab26083): all 20 smyrna/dabke/baloch/mordvin modes."""
 import json, pathlib, sys
 
 
@@ -80,10 +80,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Buleador & Tonkori Yard",
+        "title": "Santouri & Shabbaba Yard",
         "track": 2,
         "year": 2026,
-        "genre": "D-Dorian Punjab, Bomba, Taarab & Ainu Rondo",
+        "genre": "D-Dorian Smyrna, Dabke, Baloch & Mordvin Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 88, "meter": "4/4"},
@@ -99,10 +99,10 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "lowshelf", "cutoff": "125Hz", "q": 0.707, "gain": "-4.5dB"},
-                    {"kind": "peak", "cutoff": "360Hz", "q": 0.60, "gain": "+3.8dB"},
-                    {"kind": "peak", "cutoff": "1400Hz", "q": 0.70, "gain": "+2.4dB"},
-                    {"kind": "highshelf", "cutoff": "5200Hz", "q": 0.707, "gain": "-5.8dB"},
+                    {"kind": "lowshelf", "cutoff": "115Hz", "q": 0.707, "gain": "-2.2dB"},
+                    {"kind": "peak", "cutoff": "520Hz", "q": 0.60, "gain": "-2.5dB"},
+                    {"kind": "peak", "cutoff": "1250Hz", "q": 0.70, "gain": "-1.8dB"},
+                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "+2.2dB"},
                 ],
             },
             {"type": "gain", "gain": "+2.8dB"},
@@ -111,34 +111,34 @@ song = {
     },
     "tracks": [
         # 1. A & A' motif, chords & arps (15/15 live z126 modes: nyabinghi/occitania/garifuna)
-        {"name": "nyabinghi_funde_motif", "patch": "punjab-bugchu", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "occitania_boha_a", "patch": "punjab-algoza", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "garifuna_primera_arp", "patch": "punjab-dhadd", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
-        {"name": "occitania_tamborn_a", "patch": "bomba-subidor", "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
-        {"name": "nyabinghi_rumbabox_bass", "patch": "bomba-buleador", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "garifuna_segunda_bass", "patch": "taarab-vumi", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "occitania_bodega_bass", "patch": "ainu-kaco", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
-        {"name": "nyabinghi_akete_pad", "patch": "taarab-chapuo", "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
-        {"name": "nyabinghi_abeng_a", "patch": "taarab-zumari", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        {"name": "nyabinghi_funde_motif", "patch": "smyrna-toumbeleki", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "occitania_boha_a", "patch": "dabke-shabbaba", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "garifuna_primera_arp", "patch": "smyrna-politiki", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
+        {"name": "occitania_tamborn_a", "patch": "dabke-yarghul", "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
+        {"name": "nyabinghi_rumbabox_bass", "patch": "dabke-tablbaladi", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "garifuna_segunda_bass", "patch": "baloch-dohel", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "occitania_bodega_bass", "patch": "mordvin-torama", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
+        {"name": "nyabinghi_akete_pad", "patch": "baloch-suroz", "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
+        {"name": "nyabinghi_abeng_a", "patch": "baloch-dambura", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
         # 2. Percussion in A2, B, C 3/4, exact B' & A'
-        {"name": "garifuna_wadabagei_abc", "patch": "ainu-pehkutu", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
-        {"name": "occitania_graile_ab", "patch": "bomba-pandereta", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
-        {"name": "nyabinghi_repeater_b", "patch": "punjab-chimta", "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
-        {"name": "garifuna_carapacho_b", "patch": "punjab-tumbi", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
-        {"name": "nyabinghi_repeater_hi_b", "patch": "bomba-guicharo", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
-        {"name": "garifuna_sisira_c", "patch": "taarab-kayamba", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
-        {"name": "garifuna_carapacho_b_b", "patch": "taarab-upatu", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
+        {"name": "garifuna_wadabagei_abc", "patch": "mordvin-nyudi", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
+        {"name": "occitania_graile_ab", "patch": "smyrna-baglamas", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
+        {"name": "nyabinghi_repeater_b", "patch": "smyrna-zilia", "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
+        {"name": "garifuna_carapacho_b", "patch": "smyrna-santouri", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
+        {"name": "nyabinghi_repeater_hi_b", "patch": "dabke-mijwiz", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
+        {"name": "garifuna_sisira_c", "patch": "baloch-benju", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
+        {"name": "garifuna_carapacho_b_b", "patch": "dabke-buzuq", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
         # 3. B & exact B' showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-        {"name": "occitania_galoubet_b", "patch": "ainu-mukkuri", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "garifuna_primera_b", "patch": "ainu-tonkori", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        {"name": "nyabinghi_funde_b", "patch": "punjab-bugchu", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "garifuna_wadabagei_b_b", "patch": "punjab-algoza", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "occitania_galoubet_c_c", "patch": "bomba-cua", "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
+        {"name": "occitania_galoubet_b", "patch": "mordvin-shuvyr", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "garifuna_primera_b", "patch": "mordvin-garzi", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
+        {"name": "nyabinghi_funde_b", "patch": "smyrna-toumbeleki", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
+        {"name": "garifuna_wadabagei_b_b", "patch": "dabke-shabbaba", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
+        {"name": "occitania_galoubet_c_c", "patch": "baloch-doneli", "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
         # 4. C 3/4 pastoral waltz & hushed D whispers
-        {"name": "garifuna_sisira_c_c", "patch": "ainu-pararayki", "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
+        {"name": "garifuna_sisira_c_c", "patch": "mordvin-kalyuka", "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
         {
             "name": "occitania_tamborn_cd",
-            "patch": "punjab-dhadd",
+            "patch": "smyrna-politiki",
             "gain": "-8.5dB",
             "score": rest(116) + C_MEL_60 + "D4/4b@0.22 r/4b F4/4b@0.24 r/4b A4/4b@0.22 r/4b G4/4b@0.20 r/4b D4/4b@0.20 r/4b " + rest(108),
         },
