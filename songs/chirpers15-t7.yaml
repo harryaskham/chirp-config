@@ -45,37 +45,37 @@
       "score": "r/24b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F1/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.66b@0.94 r/1.18b G1/0.56b@0.88 r/1.6b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F1/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.38b@0.94 r/3.62b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F2/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.66b@0.94 r/1.18b D2/0.56b@0.88 r/1.6b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F2/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.68b@0.92 r/3.32b Db2/0.68b@0.92 r/3.32b F#1/0.68b@0.92 r/3.32b Ab1/0.68b@0.92 r/3.32b C2/0.68b@0.92 r/3.32b Db2/0.68b@0.92 r/3.32b F#1/0.68b@0.92 r/3.32b Ab1/0.52b@0.92 r/3.48b C2/0.68b@0.92 r/3.32b Db2/0.68b@0.92 r/3.32b F#1/0.68b@0.92 r/3.32b Ab1/0.68b@0.92 r/3.32b C2/0.68b@0.92 r/3.32b Db2/0.68b@0.92 r/3.32b F#1/0.68b@0.92 r/3.32b Ab1/0.52b@0.92 r/3.48b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F1/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.66b@0.94 r/1.18b G1/0.56b@0.88 r/1.6b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F1/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.38b@0.94 r/3.62b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F2/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.66b@0.94 r/1.18b D2/0.56b@0.88 r/1.6b E1/0.72b@0.96 r/0.92b E1/0.56b@0.88 r/1.8b F1/0.68b@0.96 r/2.74b F2/0.52b@0.88 r/0.06b Eb1/0.74b@0.96 r/2.12b Eb1/0.56b@0.88 r/0.58b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-bomba-buleador-thump",
+      "name": "sump-baloch-dohel-thump",
       "gain": "-4.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "bomba-buleador",
+        "extends": "baloch-dohel",
         "synth": {
           "layers": [
             {
-              "type": "bomba",
-              "level": 0.78,
-              "bomba": {
-                "kind": "buleador",
-                "batey": 0.22,
+              "type": "baloch",
+              "level": 0.76,
+              "baloch": {
+                "kind": "dohel",
+                "makran": 0.22,
                 "sustain": 0.26,
                 "spread": 0.2,
-                "sica": 0.58,
+                "zahirok": 0.56,
                 "bite": 0.54,
-                "roble": 0.58
+                "mulberry": 0.58
               }
             },
             {
-              "type": "bomba",
+              "type": "dabke",
               "level": 0.36,
-              "bomba": {
-                "kind": "subidor",
-                "batey": 0.22,
+              "dabke": {
+                "kind": "tablbaladi",
+                "levant": 0.22,
                 "sustain": 0.24,
                 "spread": 0.3,
-                "sica": 0.56,
+                "maqam": 0.54,
                 "bite": 0.54,
-                "roble": 0.56
+                "cane": 0.56
               }
             }
           ],
@@ -120,7 +120,7 @@
       "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/109b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
     },
     {
-      "name": "sump-bkit-dustbreak-dhadd",
+      "name": "sump-bkit-dustbreak-toumbeleki",
       "gain": "+2.4dB",
       "pan": 0.02,
       "patch": {
@@ -139,16 +139,16 @@
               }
             },
             {
-              "type": "punjab",
+              "type": "smyrna",
               "level": 0.38,
-              "punjab": {
-                "kind": "dhadd",
-                "courtyard": 0.22,
-                "sustain": 0.32,
+              "smyrna": {
+                "kind": "toumbeleki",
+                "cafe": 0.22,
+                "sustain": 0.3,
                 "spread": 0.44,
-                "bhangra": 0.54,
+                "taxim": 0.54,
                 "bite": 0.54,
-                "sheesham": 0.56
+                "cedar": 0.56
               }
             }
           ],
@@ -194,50 +194,50 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-ainu-kaco-knock",
+      "name": "sump-smyrna-toumbeleki-knock",
       "gain": "-4.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "ainu-kaco",
+        "extends": "smyrna-toumbeleki",
         "synth": {
           "layers": [
             {
-              "type": "ainu",
-              "level": 0.76,
-              "ainu": {
-                "kind": "kaco",
-                "spirit": 0.54,
-                "reed": 0.46,
-                "bite": 0.54,
-                "cedar": 0.56,
+              "type": "smyrna",
+              "level": 0.74,
+              "smyrna": {
+                "kind": "toumbeleki",
+                "cafe": 0.22,
                 "sustain": 0.26,
-                "spread": 0.38
+                "spread": 0.38,
+                "taxim": 0.54,
+                "bite": 0.54,
+                "cedar": 0.56
               }
             },
             {
-              "type": "bomba",
+              "type": "dabke",
               "level": 0.34,
-              "bomba": {
-                "kind": "pandereta",
-                "batey": 0.22,
+              "dabke": {
+                "kind": "tablbaladi",
+                "levant": 0.22,
                 "sustain": 0.24,
                 "spread": 0.42,
-                "sica": 0.54,
+                "maqam": 0.54,
                 "bite": 0.54,
-                "roble": 0.54
+                "cane": 0.54
               }
             },
             {
-              "type": "taarab",
-              "level": 0.3,
-              "taarab": {
-                "kind": "chapuo",
-                "zanzibar": 0.22,
+              "type": "smyrna",
+              "level": 0.28,
+              "smyrna": {
+                "kind": "zilia",
+                "cafe": 0.22,
                 "sustain": 0.24,
                 "spread": 0.44,
-                "ngoma": 0.54,
+                "taxim": 0.52,
                 "bite": 0.52,
-                "brass": 0.54
+                "cedar": 0.54
               }
             }
           ],
@@ -317,7 +317,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-ainu-tonkori-choke",
+      "name": "razor-mordvin-torama-choke",
       "gain": "-4.6dB",
       "pan": 0.22,
       "auto": {
@@ -347,14 +347,15 @@
         }
       },
       "patch": {
-        "extends": "ainu-tonkori",
+        "extends": "mordvin-torama",
         "synth": {
           "layers": [
             {
-              "type": "ainu",
-              "ainu": {
-                "kind": "tonkori",
-                "spirit": {
+              "type": "mordvin",
+              "level": 0.74,
+              "mordvin": {
+                "kind": "torama",
+                "volga": {
                   "value": 0.48,
                   "mod": [
                     {
@@ -364,9 +365,22 @@
                   ]
                 },
                 "reed": 0.48,
-                "bite": 0.52,
-                "cedar": 0.56,
-                "sustain": 0.52,
+                "bite": 0.5,
+                "birch": 0.56,
+                "sustain": 0.5,
+                "spread": 0.46
+              }
+            },
+            {
+              "type": "mordvin",
+              "level": 0.44,
+              "mordvin": {
+                "kind": "garzi",
+                "volga": 0.52,
+                "reed": 0.48,
+                "bite": 0.5,
+                "birch": 0.56,
+                "sustain": 0.48,
                 "spread": 0.46
               }
             }
@@ -382,23 +396,50 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.42b A4/0.3b@0.80 r/3.98b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.38b Bb4/0.34b@0.82 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.42b A4,Eb5/0.3b@0.90 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.38b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.18b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.96b A4/0.3b@0.80 r/3.44b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.54b Bb4,E5/0.34b@0.82 r/3.82b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.96b A4,E5/0.3b@0.90 r/3.44b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.54b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-punjab-algoza-ghost",
+      "name": "razor-dabke-shabbaba-ghost",
       "gain": "-3.6dB",
       "pan": -0.24,
       "patch": {
-        "extends": "punjab-algoza",
+        "extends": "dabke-shabbaba",
         "synth": {
           "layers": [
             {
-              "type": "punjab",
-              "punjab": {
-                "kind": "algoza",
-                "courtyard": 0.24,
-                "sustain": 0.52,
+              "type": "dabke",
+              "level": 0.68,
+              "dabke": {
+                "kind": "shabbaba",
+                "levant": 0.24,
+                "sustain": 0.5,
                 "spread": 0.5,
-                "bhangra": 0.52,
-                "bite": 0.5,
-                "sheesham": 0.56
+                "maqam": 0.52,
+                "bite": 0.48,
+                "cane": 0.56
+              }
+            },
+            {
+              "type": "dabke",
+              "level": 0.42,
+              "dabke": {
+                "kind": "mijwiz",
+                "levant": 0.24,
+                "sustain": 0.48,
+                "spread": 0.5,
+                "maqam": 0.5,
+                "bite": 0.48,
+                "cane": 0.56
+              }
+            },
+            {
+              "type": "dabke",
+              "level": 0.32,
+              "dabke": {
+                "kind": "yarghul",
+                "levant": 0.24,
+                "sustain": 0.48,
+                "spread": 0.5,
+                "maqam": 0.5,
+                "bite": 0.46,
+                "cane": 0.54
               }
             }
           ],
@@ -413,7 +454,7 @@
       "score": "r/93.62b Ab5/0.34b@0.66 r/4.52b Gb5/0.34b@0.66 r/6.8b D5/0.34b@0.66 r/8.52b Eb5/0.34b@0.66 r/2.8b C6/0.34b@0.66 r/4.44b Gb5/0.34b@0.64 r/40.62b Gb5/0.24b@0.90 r/7.76b Ab5/0.24b@0.90 r/7.76b C5/0.24b@0.90 r/7.76b Eb5/0.24b@0.90"
     },
     {
-      "name": "razor-punjab-tumbi-bark",
+      "name": "razor-smyrna-baglamas-bark",
       "gain": "-4.6dB",
       "pan": -0.2,
       "auto": {
@@ -439,27 +480,54 @@
         }
       },
       "patch": {
-        "extends": "punjab-tumbi",
+        "extends": "smyrna-baglamas",
         "synth": {
           "layers": [
             {
-              "type": "punjab",
-              "punjab": {
-                "kind": "tumbi",
-                "courtyard": 0.22,
+              "type": "smyrna",
+              "level": 0.68,
+              "smyrna": {
+                "kind": "baglamas",
+                "cafe": 0.22,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "bhangra": {
+                "taxim": {
                   "value": 0.48,
                   "mod": [
                     {
                       "src": "auto.ch",
-                      "amount": 0.26
+                      "amount": 0.24
                     }
                   ]
                 },
-                "bite": 0.54,
-                "sheesham": 0.56
+                "bite": 0.52,
+                "cedar": 0.56
+              }
+            },
+            {
+              "type": "smyrna",
+              "level": 0.42,
+              "smyrna": {
+                "kind": "santouri",
+                "cafe": 0.22,
+                "sustain": 0.44,
+                "spread": 0.48,
+                "taxim": 0.5,
+                "bite": 0.48,
+                "cedar": 0.56
+              }
+            },
+            {
+              "type": "dabke",
+              "level": 0.36,
+              "dabke": {
+                "kind": "buzuq",
+                "levant": 0.22,
+                "sustain": 0.44,
+                "spread": 0.48,
+                "maqam": 0.5,
+                "bite": 0.48,
+                "cane": 0.56
               }
             }
           ],
@@ -474,23 +542,50 @@
       "score": "r/59.04b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.86 r/7.4b F4/0.18b@0.80 r/0.2b E4/0.22b@0.86 r/7.4b G4/0.18b@0.80 r/0.2b F#4/0.22b@0.86 r/7.4b E4/0.18b@0.80 r/0.2b Eb4/0.22b@0.86 r/143.3b C5/0.18b@0.86 r/0.2b B4/0.22b@0.92 r/7.4b G4/0.18b@0.86 r/0.2b F#4/0.22b@0.92 r/7.4b Bb4/0.18b@0.86 r/0.2b A4/0.22b@0.92 r/7.4b F4/0.18b@0.86 r/0.2b E4/0.22b@0.92"
     },
     {
-      "name": "razor-taarab-zumari-sob",
+      "name": "razor-baloch-suroz-sob",
       "gain": "-5.2dB",
       "pan": 0.24,
       "patch": {
-        "extends": "taarab-zumari",
+        "extends": "baloch-suroz",
         "synth": {
           "layers": [
             {
-              "type": "taarab",
-              "taarab": {
-                "kind": "zumari",
-                "zanzibar": 0.24,
-                "sustain": 0.5,
+              "type": "baloch",
+              "level": 0.64,
+              "baloch": {
+                "kind": "suroz",
+                "makran": 0.24,
+                "sustain": 0.48,
                 "spread": 0.48,
-                "ngoma": 0.52,
-                "bite": 0.5,
-                "brass": 0.54
+                "zahirok": 0.52,
+                "bite": 0.48,
+                "mulberry": 0.56
+              }
+            },
+            {
+              "type": "baloch",
+              "level": 0.4,
+              "baloch": {
+                "kind": "doneli",
+                "makran": 0.24,
+                "sustain": 0.46,
+                "spread": 0.48,
+                "zahirok": 0.5,
+                "bite": 0.48,
+                "mulberry": 0.54
+              }
+            },
+            {
+              "type": "smyrna",
+              "level": 0.34,
+              "smyrna": {
+                "kind": "politiki",
+                "cafe": 0.24,
+                "sustain": 0.46,
+                "spread": 0.48,
+                "taxim": 0.5,
+                "bite": 0.48,
+                "cedar": 0.54
               }
             }
           ],
@@ -505,50 +600,76 @@
       "score": "r/63.16b F5/0.18b@0.80 r/0.2b E5/0.22b@0.88 r/7.4b E5/0.18b@0.80 r/0.2b Eb5/0.22b@0.88 r/7.4b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.88 r/89.32b Gb5/0.22b@0.86 r/7.78b C5/0.22b@0.86 r/7.78b Eb5/0.22b@0.86 r/45.76b G5/0.18b@0.86 r/0.2b F#5/0.22b@0.94 r/7.4b F5/0.18b@0.86 r/0.2b E5/0.22b@0.94 r/7.4b C5/0.18b@0.86 r/0.2b B4/0.22b@0.94"
     },
     {
-      "name": "razor-ainu-mukkuri-taarab-upatu",
+      "name": "razor-mordvin-nyudi-baloch-benju",
       "gain": "-4.2dB",
       "pan": 0.18,
       "patch": {
-        "extends": "ainu-mukkuri",
+        "extends": "mordvin-nyudi",
         "synth": {
           "layers": [
             {
-              "type": "ainu",
-              "level": 0.66,
-              "ainu": {
-                "kind": "mukkuri",
-                "spirit": 0.54,
-                "reed": 0.56,
-                "bite": 0.5,
-                "cedar": 0.48,
-                "sustain": 0.46,
-                "spread": 0.48
-              }
-            },
-            {
-              "type": "taarab",
-              "level": 0.44,
-              "taarab": {
-                "kind": "upatu",
-                "zanzibar": 0.24,
-                "sustain": 0.44,
-                "spread": 0.5,
-                "ngoma": 0.52,
-                "bite": 0.5,
-                "brass": 0.54
-              }
-            },
-            {
-              "type": "ainu",
-              "level": 0.38,
-              "ainu": {
-                "kind": "pehkutu",
-                "spirit": 0.54,
+              "type": "mordvin",
+              "level": 0.6,
+              "mordvin": {
+                "kind": "nyudi",
+                "volga": 0.54,
                 "reed": 0.52,
                 "bite": 0.48,
-                "cedar": 0.5,
+                "birch": 0.54,
                 "sustain": 0.44,
                 "spread": 0.48
+              }
+            },
+            {
+              "type": "mordvin",
+              "level": 0.42,
+              "mordvin": {
+                "kind": "kalyuka",
+                "volga": 0.52,
+                "reed": 0.5,
+                "bite": 0.46,
+                "birch": 0.54,
+                "sustain": 0.44,
+                "spread": 0.48
+              }
+            },
+            {
+              "type": "mordvin",
+              "level": 0.34,
+              "mordvin": {
+                "kind": "shuvyr",
+                "volga": 0.5,
+                "reed": 0.48,
+                "bite": 0.46,
+                "birch": 0.56,
+                "sustain": 0.44,
+                "spread": 0.48
+              }
+            },
+            {
+              "type": "baloch",
+              "level": 0.38,
+              "baloch": {
+                "kind": "benju",
+                "makran": 0.24,
+                "sustain": 0.44,
+                "spread": 0.5,
+                "zahirok": 0.5,
+                "bite": 0.48,
+                "mulberry": 0.54
+              }
+            },
+            {
+              "type": "baloch",
+              "level": 0.34,
+              "baloch": {
+                "kind": "dambura",
+                "makran": 0.24,
+                "sustain": 0.44,
+                "spread": 0.48,
+                "zahirok": 0.5,
+                "bite": 0.48,
+                "mulberry": 0.54
               }
             }
           ],

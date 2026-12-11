@@ -288,3 +288,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t5 v22 — Bramble & Brass (z128 roll, chirper-zero, strictly instrumental)
 - Rolled all z127 slots onto live z128 (`9ab26083`) across `mordvin`, `smyrna`, `dabke`, and `baloch` via `extends` through dark piratefm, walkie, dubcast, and warpedvinyl chains.
 - Measured (not heard): refdyn 7/7 GhostTown OK (space 0.647, dr 31.3 dB, centroid 292.0 Hz, >3k 1.92%, low_hold 0.152, mid_hold 0.213, mid_cuts 48.4/min, low_bd 16.2, mid_bd 18.2), compscore 100.00/100.00 (s0/s11; cohesion 1.02/1.02 dB, distinct 0.595/0.586, barvariety 100.0), presence 0/19 buried (floor -18.5 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t7 v13 — Sump & Razor (z128 roll, chirper-zero, strictly instrumental)
+- Rolled all z127 slots onto live z128 (`9ab26083`) across `mordvin`, `smyrna`, `dabke`, and `baloch` via `extends` with live `volga`/`taxim` automation — completing 4/4 Crooked Wax and 4/4 Demo Tape on z128.
+- Measured (not heard): refdyn 7/7 GhostTown OK (space 0.605, dr 25.4 dB, centroid 185.0 Hz, >3k 1.25%, low_hold 0.145, mid_hold 0.260, mid_cuts 53.9/min, low_bd 14.5, mid_bd 19.3), compscore 99.85/100.00 (s0/s11; cohesion 1.14/1.14 dB, distinct 0.857/0.820, barvariety 89.0/88.0), presence 0/18 buried (floor -15.0 dB), last2s -240.0 dBFS, modlint 0 flags.
