@@ -835,3 +835,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v25 — C-Minor Dub & 2-Step — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
 - Wired all 20/20 live z128 library patches via `extends` (`mordvin-*` x5, `smyrna-*` x5 with `echobox kind=sde3000` dub delay on `smyrna-politiki`, `dabke-*` x5, `baloch-*` x5) with non-max expressive defaults and live automation on live z128 (`9ab26083`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 9 sections, 4 returns, cohesion 2.29/2.26 dB, distinct 0.700/0.703, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/22 buried (floor -20.3 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t5 v30 — Motorik 9/8 Carnival (compositional upgrade on z128, chirper-zero)
+- Added 22nd track `mordvin-garzi-dabke-buzuq-duel` (S2b 9/8 call-and-response, S3b dotted-quarter 3-against-4 hemiola fanfare over 4/4, S4 sanctuary glints, S6 canon finale with live `maqam`/`volga` automation), expanded S6 `mordvin-torama-lead` recapitulation fanfare (bars 5–10), and tightened final cadence `380b -> 374b`.
+- Measured (not heard) on `9ab26083`: compscore `100.00 / 100.00` (s0/s11; structure `100.0 / 100.0`, 9 sections both seeds; cohesion `1.64 / 1.62 dB`, distinct `0.518 / 0.535`, barvariety `100.0 / 100.0`, levels `100.0`), presence (`--stereo 0..120`, 59 lines read untruncated) `0/22` buried (new duel track `-7.9 dB`, floor `-19.1 dB`), `last2s -240.0 dBFS`, modlint 0 flags.

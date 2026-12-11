@@ -16,7 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "songs" / "chirpers14-t5.yaml"
 
-S1, S2, S3, S4, S5, S6, END = 0, 64, 136, 200, 248, 320, 380
+S1, S2, S3, S4, S5, S6, END = 0, 64, 136, 200, 248, 320, 374
 
 
 def fmt(x: float) -> str:
@@ -78,11 +78,21 @@ def build_song() -> dict:
         t_g1.seek(start)
         for p, d, v in g_theme:
             t_g1.add(p, d, v)
+    s6_fanfare = [
+        [("G4", 1.0, 0.80), ("B4", 1.0, 0.82), ("D5", 1.0, 0.84), ("E5", 1.5, 0.86)],
+        [("F#5", 1.0, 0.86), ("E5", 1.0, 0.82), ("D5", 1.0, 0.80), ("B4", 1.5, 0.78)],
+        [("C5", 1.0, 0.82), ("E5", 1.0, 0.84), ("G5", 1.0, 0.88), ("F#5", 1.5, 0.84)],
+        [("E5", 1.0, 0.84), ("D5", 1.0, 0.80), ("B4", 1.0, 0.78), ("A4", 1.5, 0.76)],
+    ]
+    for bar in range(5, 9):
+        t_g1.seek(S6 + bar * 4.5)
+        for p_n, d_n, v_n in s6_fanfare[(bar - 5) % 4]:
+            t_g1.add(p_n, d_n, v_n)
     t_g1.seek(S6 + 9 * 4.5)
-    t_g1.add("E5", 1.5, 0.74)
-    t_g1.add("B4", 1.5, 0.72)
-    t_g1.add("G4", 1.5, 0.70)
-    t_g1.add("G4,B4,D5", 3.5, 0.62)
+    t_g1.add("E5", 1.5, 0.78)
+    t_g1.add("B4", 1.5, 0.76)
+    t_g1.add("G4", 1.5, 0.74)
+    t_g1.add("G4,B4,D5", 3.8, 0.66)
 
     em_ch = ["E3,G3,B3,D#4", "C3,E3,G3,B3", "A2,C3,E3,G3", "B2,D#3,F#3,A3"]
     for bar in range(16):
@@ -508,6 +518,50 @@ def build_song() -> dict:
     add_motorik(S5)
     add_carnival(S6, 11)
 
+    # ------------------------------------------------------------------
+    # 6. COMPOSITIONAL FEATURE: MORDVIN GARZI + DABKE BUZUQ DUEL & HEMIOLA
+    #    S2b: 9/8 (2+2+2+3) call-and-response ornaments
+    #    S3b: 3-against-4 dotted-quarter (1.5b) cross-rhythm fanfare over 4/4
+    #    S4:  hushed Ab-Lydian sanctuary upper-register answers
+    #    S6:  canon finale converging into the final G-major cadence
+    # ------------------------------------------------------------------
+    t_duel = Lane()
+    duel_98 = [
+        [(0.0, "B4", 0.50, 0.76), (0.5, "D#5", 0.50, 0.78), (1.0, "E5", 1.0, 0.82), (2.25, "G5", 0.75, 0.80), (3.0, "F#5", 0.75, 0.76), (3.75, "E5", 0.65, 0.78)],
+        [(0.0, "C5", 0.50, 0.76), (0.5, "E5", 0.50, 0.78), (1.0, "G5", 1.0, 0.84), (2.25, "F#5", 0.75, 0.78), (3.0, "E5", 0.75, 0.76), (3.75, "D#5", 0.65, 0.80)],
+        [(0.0, "A4", 0.50, 0.74), (0.5, "C5", 0.50, 0.76), (1.0, "E5", 1.0, 0.82), (2.0, "G5", 1.0, 0.84), (3.0, "F#5", 1.25, 0.80)],
+        [(0.0, "B4", 0.50, 0.78), (0.5, "D#5", 0.50, 0.80), (1.0, "F#5", 1.0, 0.84), (2.25, "A5", 0.75, 0.86), (3.0, "G5", 0.75, 0.82), (3.75, "F#5", 0.65, 0.78)],
+    ]
+    for bar in range(8, 16):
+        b0 = S2 + bar * 4.5
+        for off, p_n, d_n, v_n in duel_98[(bar - 8) % 4]:
+            t_duel.seek(b0 + off)
+            t_duel.add(p_n, d_n, v_n)
+
+    # S3b (beats 232..264 = S3+32..S3+64): dotted-quarter (1.5b) cross-rhythm hemiola!
+    hemiola_notes = ["G5", "F5", "D5", "C5", "Bb4", "C5", "D5", "F5"]
+    pos = S3 + 32.0
+    idx = 0
+    while pos + 1.25 <= S3 + 63.5:
+        t_duel.seek(pos)
+        t_duel.add(hemiola_notes[idx % len(hemiola_notes)], 1.10, 0.80 if idx % 2 == 0 else 0.74)
+        pos += 1.5
+        idx += 1
+
+    # S4 hushed Ab-Lydian sanctuary answers (quiet upper-register glints)
+    for i, p_n in enumerate(["C5", "D5", "Ab4", "G4"]):
+        t_duel.seek(S4 + i * 12 + 6.0)
+        t_duel.add(p_n, 4.2, 0.24)
+
+    # S6 bars 4..10 canon finale + G-major unison close
+    for bar in range(4, 10):
+        b0 = S6 + bar * 4.5
+        for off, p_n, d_n, v_n in duel_98[(bar - 4 + 2) % 4]:
+            t_duel.seek(b0 + off)
+            t_duel.add(p_n, d_n, min(0.86, v_n + 0.02))
+    t_duel.seek(S6 + 45.0)
+    t_duel.add("B4,D5,G5", 3.8, 0.68)
+
     return {
         "meta": {
             "title": "Motorik 9/8 Carnival — Mordvin, Smyrna, Dabke & Baloch",
@@ -516,7 +570,7 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v29 (live z128 pin 9ab26083): wires all 20/20 live z128 library patches via "
+            "Demo Tape t5 v30 (live z128 pin 9ab26083): adds mordvin-garzi + dabke-buzuq 9/8 duel, S3b dotted-quarter 3-against-4 hemiola fanfare, S4 sanctuary glints, S6 torama recapitulation canon, and tightened 374b final cadence; wires all 20/20 live z128 library patches via "
             "extends across mordvin-* x5 (torama, nyudi, garzi, shuvyr, kalyuka), smyrna-* x5 "
             "(toumbeleki, politiki, baglamas, santouri, zilia), dabke-* x5 (tablbaladi, yarghul, "
             "shabbaba, buzuq, mijwiz), and baloch-* x5 (dohel, suroz, dambura, doneli, benju) with "
@@ -546,7 +600,7 @@ def build_song() -> dict:
                         "amp": "a=8ms d=170ms s=0.78 r=180ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.80), (136, 0.5), (200, 0.78), (248, 0.3), (320, 0.80), (380, 0.4)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.80), (136, 0.5), (200, 0.78), (248, 0.3), (320, 0.80), (374, 0.4)])}},
                 "score": t_g1.finish(),
             },
             {
@@ -563,7 +617,7 @@ def build_song() -> dict:
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.78), (248, 0.4), (320, 0.80), (380, 0.5)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.78), (248, 0.4), (320, 0.80), (374, 0.5)])}},
                 "score": t_g2.finish(),
             },
             {
@@ -644,7 +698,7 @@ def build_song() -> dict:
                         "amp": "a=4ms d=165ms s=0.76 r=165ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (120, 0.78), (240, 0.4), (340, 0.78), (380, 0.45)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.3), (120, 0.78), (240, 0.4), (340, 0.78), (374, 0.45)])}},
                 "score": t_santur.finish(),
             },
             {
@@ -661,7 +715,7 @@ def build_song() -> dict:
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.25), (140, 0.78), (260, 0.74), (380, 0.40)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.25), (140, 0.78), (260, 0.74), (374, 0.40)])}},
                 "score": t_kamancheh.finish(),
             },
             {"name": "dabke-yarghul-drone", "gain": "-6.4dB", "pan": -0.14, "patch": {"extends": "dabke-yarghul"}, "score": t_rebab.finish()},
@@ -766,6 +820,23 @@ def build_song() -> dict:
                     },
                 },
                 "score": t_bass.finish(),
+            },
+            {
+                "name": "mordvin-garzi-dabke-buzuq-duel",
+                "gain": "-4.4dB",
+                "pan": 0.26,
+                "patch": {
+                    "extends": "dabke-buzuq",
+                    "synth": {
+                        "layers": [
+                            {"type": "dabke", "level": 0.64, "dabke": {"kind": "buzuq", "levant": 0.42, "sustain": 0.56, "spread": 0.54, "maqam": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.52, "cane": 0.56}},
+                            {"type": "mordvin", "level": 0.54, "mordvin": {"kind": "garzi", "volga": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.50, "bite": 0.48, "birch": 0.56, "sustain": 0.56, "spread": 0.54}},
+                        ],
+                        "amp": "a=4ms d=160ms s=0.76 r=155ms",
+                    },
+                },
+                "auto": {"x": {"points": pts_list([(0, 0.25), (100, 0.78), (184, 0.84), (220, 0.28), (344, 0.84), (374, 0.42)])}},
+                "score": t_duel.finish(),
             },
             {
                 "name": "motorik-kit-compex",
