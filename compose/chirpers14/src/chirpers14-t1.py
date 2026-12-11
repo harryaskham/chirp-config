@@ -214,12 +214,17 @@ def build_song() -> dict:
         for off, p, d, v in zeze_4bar[bar % 4]:
             t_santur.seek(b0 + off)
             t_santur.add(p, d, v)
+    seprewa_78 = [
+        [(0.0, "A4", 0.45, 0.70), (0.5, "C5", 0.35, 0.56), (1.0, "E5", 0.45, 0.68), (1.5, "G5", 0.40, 0.60), (2.0, "E5", 0.45, 0.68), (2.75, "D5", 0.24, 0.58), (3.0, "C5", 0.40, 0.62)],
+        [(0.0, "G4", 0.45, 0.68), (0.75, "B4", 0.24, 0.58), (1.0, "D5", 0.45, 0.68), (1.75, "F5", 0.40, 0.62), (2.25, "E5", 0.40, 0.64), (2.75, "C5", 0.24, 0.56), (3.0, "A4", 0.42, 0.64)],
+        [(0.0, "A4", 0.42, 0.70), (0.5, "D5", 0.40, 0.62), (1.0, "F5", 0.45, 0.70), (1.5, "E5", 0.35, 0.58), (2.0, "C5", 0.45, 0.66), (2.5, "D5", 0.40, 0.62), (3.0, "E5", 0.42, 0.66)],
+        [(0.0, "G5", 0.45, 0.72), (0.5, "E5", 0.38, 0.60), (1.0, "D5", 0.42, 0.68), (1.5, "C5", 0.38, 0.60), (2.0, "A4", 0.45, 0.66), (2.5, "B4", 0.35, 0.58), (3.0, "C5", 0.42, 0.64)],
+    ]
     for bar in range(16):
         b0 = S2 + bar * 3.5
-        notes = ["A4", "C5", "E5", "G5", "E5", "D5", "C5"]
-        for k in range(7):
-            t_santur.seek(b0 + k * 0.5)
-            t_santur.add(notes[(k + bar) % 7], 0.40, 0.66 if k in (0, 2, 4) else 0.54)
+        for off, p, d, v in seprewa_78[bar % 4]:
+            t_santur.seek(b0 + off)
+            t_santur.add(p, d, v)
     for bar in range(12):
         b0 = S6 + bar * 4
         for off, p, d, v in zeze_4bar[bar % 4]:
@@ -275,18 +280,26 @@ def build_song() -> dict:
     t_tanbur.seek(S6 + 48)
     t_tanbur.add("D4,F4,A4", 22.0, 0.42)
 
+    cana_s3 = [
+        [(0.0, 0, 0.38, 0.68), (0.5, 2, 0.34, 0.62), (1.25, 3, 0.38, 0.66), (2.0, 4, 0.40, 0.70), (2.75, 2, 0.34, 0.62), (3.25, 1, 0.36, 0.64)],
+        [(0.25, 1, 0.36, 0.64), (1.0, 3, 0.40, 0.68), (1.5, 4, 0.34, 0.64), (2.25, 2, 0.38, 0.66), (3.0, 0, 0.40, 0.68), (3.5, 3, 0.34, 0.62)],
+        [(0.0, 2, 0.40, 0.68), (0.75, 4, 0.36, 0.66), (1.5, 3, 0.38, 0.68), (2.0, 1, 0.34, 0.62), (2.5, 2, 0.38, 0.66), (3.25, 4, 0.36, 0.66)],
+        [(0.0, 3, 0.36, 0.66), (0.5, 4, 0.38, 0.70), (1.25, 2, 0.36, 0.64), (1.75, 1, 0.34, 0.62), (2.5, 0, 0.40, 0.68), (3.25, 2, 0.38, 0.64)],
+    ]
+    cana_44 = [
+        [(0.0, 0, 0.42, 0.66), (0.75, 2, 0.38, 0.64), (1.5, 1, 0.36, 0.62), (2.25, 3, 0.42, 0.68), (3.25, 4, 0.38, 0.64)],
+        [(0.25, 2, 0.38, 0.64), (1.0, 3, 0.42, 0.68), (1.75, 4, 0.38, 0.66), (2.5, 2, 0.40, 0.64), (3.25, 1, 0.38, 0.62)],
+        [(0.0, 1, 0.40, 0.66), (0.75, 3, 0.40, 0.68), (1.5, 4, 0.38, 0.66), (2.25, 2, 0.38, 0.64), (3.0, 0, 0.42, 0.66)],
+        [(0.0, 3, 0.40, 0.68), (0.75, 4, 0.38, 0.66), (1.75, 2, 0.40, 0.64), (2.5, 1, 0.38, 0.64), (3.25, 3, 0.40, 0.68)],
+    ]
     for start, bars in [(S1 + 32, 8), (S3, 16), (S6, 12)]:
         for bar in range(bars):
             b0 = start + bar * 4
             sc = ["D3", "F3", "G3", "A3", "C4"] if start != S3 else ["D3", "F#3", "G3", "A3", "C4"]
-            pat = (
-                [(0.0, 0), (0.5, 1), (1.0, 2), (1.5, 3), (2.0, 4), (2.5, 2), (3.0, 3), (3.5, 1)]
-                if start == S3
-                else [(0.0, 0), (0.75, 2), (1.5, 1), (2.25, 3), (3.0, 4)]
-            )
-            for off, idx in pat:
+            pat = cana_s3[bar % 4] if start == S3 else cana_44[bar % 4]
+            for off, idx, d, v in pat:
                 t_cumbus.seek(b0 + off)
-                t_cumbus.add(sc[(idx + bar) % 5], 0.35, 0.66)
+                t_cumbus.add(sc[(idx + (bar // 2)) % 5], d, v)
 
     # ------------------------------------------------------------------
     # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
@@ -436,13 +449,13 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "D-Dorian Atlas Rondo — Taranta, Great Lakes & Maloya",
+            "title": "D-Dorian Atlas — Mapuche, Cumbia, Palmwine & Forro",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v38 (live z124 pin 64679dba): showcases all 20/20 newly live z124 modes across all four "
+            "Demo Tape t1 v39 (live z124 pin 64679dba): wires all 20/20 live z124 library patches (mapuche-* x5, cumbia-* x5, palmwine-* x5, forro-* x5 via extends) + upgrades S2 7/8 palmwine-seprewa and S1/S3/S6 cumbia-canademillo to evolving 4-bar call-and-response phrasing; showcases all 20/20 newly live z124 modes across all four "
             "freshly landed engines — deploying all 5 mapuche-* library patches (trutruka, kultrun, pifilka, erke, kaskawilla) "
             "plus cumbia (tambora, alegre, gaitahembra, canademillo, guache), palmwine (gome, atumpan, seprewa, algaita, axatse), "
             "and forro (zabumba, sanfona, rabeca, pifano, triangulo) with musical non-max defaults and live expressive automation; "
@@ -481,6 +494,7 @@ def build_song() -> dict:
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.46), (104, 0.52), (186, 0.36), (272, 0.82), (364, 0.50)])}},
                 "patch": {
+                    "extends": "forro-sanfona",
                     "synth": {
                         "layers": [{
                             "type": "forro",
@@ -496,6 +510,7 @@ def build_song() -> dict:
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "forro-rabeca",
                     "synth": {
                         "layers": [
                             {"type": "forro", "level": 0.70, "forro": {"kind": "rabeca", "baiao": 0.60, "bite": 0.56, "cedar": 0.58, "sertao": 0.54, "sustain": 0.70, "spread": 0.60}},
@@ -511,6 +526,7 @@ def build_song() -> dict:
                 "gain": "-6.0dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [
                             {"type": "palmwine", "level": 0.70, "palmwine": {"kind": "seprewa", "lilt": 0.62, "bite": 0.56, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.72, "spread": 0.62}},
@@ -527,6 +543,7 @@ def build_song() -> dict:
                 "pan": 0.16,
                 "auto": {"dr": {"points": pts_list([(0, 0.54), (96, 0.54), (170, 0.38), (272, 0.84), (364, 0.48)])}},
                 "patch": {
+                    "extends": "forro-pifano",
                     "synth": {
                         "layers": [{
                             "type": "forro",
@@ -559,6 +576,7 @@ def build_song() -> dict:
                 "gain": "-5.8dB",
                 "pan": -0.16,
                 "patch": {
+                    "extends": "palmwine-gome",
                     "synth": {
                         "layers": [{"type": "palmwine", "palmwine": {"kind": "gome", "lilt": 0.60, "bite": 0.56, "mahogany": 0.60, "verandah": 0.54, "sustain": 0.66, "spread": 0.58}}],
                         "amp": "a=3ms d=150ms s=0.76 r=140ms",
@@ -571,6 +589,7 @@ def build_song() -> dict:
                 "gain": "-6.0dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "cumbia-gaitahembra",
                     "synth": {
                         "layers": [{"type": "cumbia", "cumbia": {"kind": "gaitahembra", "cadence": 0.56, "bite": 0.48, "cedar": 0.60, "plaza": 0.56, "sustain": 0.74, "spread": 0.60}}],
                         "amp": "a=8ms d=170ms s=0.82 r=160ms",
@@ -583,6 +602,7 @@ def build_song() -> dict:
                 "gain": "-7.6dB",
                 "pan": 0.20,
                 "patch": {
+                    "extends": "forro-sanfona",
                     "synth": {
                         "layers": [{"type": "forro", "forro": {"kind": "sanfona", "baiao": 0.54, "bite": 0.46, "cedar": 0.62, "sertao": 0.56, "sustain": 0.74, "spread": 0.60}}],
                         "amp": "a=10ms d=180ms s=0.84 r=170ms",
@@ -596,6 +616,7 @@ def build_song() -> dict:
                 "pan": -0.18,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.85), (272, 0.85), (364, 0.45)])}},
                 "patch": {
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [{
                             "type": "palmwine",
@@ -628,6 +649,7 @@ def build_song() -> dict:
                 "gain": "-5.8dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "palmwine-algaita",
                     "synth": {
                         "layers": [{"type": "palmwine", "palmwine": {"kind": "algaita", "lilt": 0.58, "bite": 0.54, "mahogany": 0.58, "verandah": 0.56, "sustain": 0.72, "spread": 0.60}}],
                         "amp": "a=10ms d=170ms s=0.84 r=160ms",
@@ -640,6 +662,7 @@ def build_song() -> dict:
                 "gain": "-5.8dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "palmwine-atumpan",
                     "synth": {
                         "layers": [{"type": "palmwine", "palmwine": {"kind": "atumpan", "lilt": 0.60, "bite": 0.58, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.68, "spread": 0.62}}],
                         "amp": "a=2ms d=145ms s=0.74 r=140ms",
@@ -652,6 +675,7 @@ def build_song() -> dict:
                 "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
+                    "extends": "cumbia-canademillo",
                     "synth": {
                         "layers": [{"type": "cumbia", "cumbia": {"kind": "canademillo", "cadence": 0.62, "bite": 0.56, "cedar": 0.56, "plaza": 0.56, "sustain": 0.70, "spread": 0.62}}],
                         "amp": "a=8ms d=160ms s=0.82 r=150ms",
@@ -664,6 +688,7 @@ def build_song() -> dict:
                 "gain": "-6.2dB",
                 "pan": -0.22,
                 "patch": {
+                    "extends": "cumbia-tambora",
                     "synth": {
                         "layers": [{"type": "cumbia", "cumbia": {"kind": "tambora", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.54, "sustain": 0.66, "spread": 0.60}}],
                         "amp": "a=2ms d=145ms s=0.74 r=135ms",
@@ -677,6 +702,7 @@ def build_song() -> dict:
                 "pan": 0.16,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.82), (210, 0.45), (272, 0.86), (364, 0.42)])}},
                 "patch": {
+                    "extends": "cumbia-alegre",
                     "synth": {
                         "layers": [{"type": "cumbia", "cumbia": {"kind": "alegre", "cadence": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.60, "cedar": 0.58, "plaza": 0.54, "sustain": 0.66, "spread": 0.62}}],
                         "amp": "a=2ms d=140ms s=0.74 r=135ms",
@@ -706,6 +732,7 @@ def build_song() -> dict:
                 "gain": "-10.8dB",
                 "pan": 0.20,
                 "patch": {
+                    "extends": "forro-triangulo",
                     "synth": {
                         "layers": [
                             {"type": "forro", "level": 0.64, "forro": {"kind": "triangulo", "baiao": 0.58, "bite": 0.46, "cedar": 0.52, "sertao": 0.54, "sustain": 0.58, "spread": 0.66}},
@@ -723,6 +750,7 @@ def build_song() -> dict:
                 "gain": "-0.8dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "forro-zabumba",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.82},
