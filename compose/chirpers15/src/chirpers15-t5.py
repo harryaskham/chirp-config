@@ -73,7 +73,7 @@ def build_song() -> dict:
         b0 = S1 + bar * 4
         r = ["D1", "Bb1", "G#1", "A1"][bar - 4]
         t_sub.seek(b0)
-        t_sub.add(r, 3.4, 0.72)
+        t_sub.add(r, 0.58, 0.56)
 
     # S2 (A, 92 bpm 4/4, 16 bars, D Hungarian Minor: D - F - G# - A - Bb - C#)
     a_sub = ["D1", "D1", "Bb1", "A1", "D1", "G#1", "Bb1", "A1"]
@@ -83,11 +83,11 @@ def build_song() -> dict:
         r = a_sub[bar % 8]
         rb = a_bs[bar % 8]
         if bar == 15:
-            for off, d, v in [(0.0, 1.3, 0.94), (1.66, 0.9, 0.86)]:
+            for off, d, v in [(0.0, 0.38, 0.94), (1.66, 0.30, 0.86)]:
                 t_sub.seek(b0 + off)
                 t_sub.add(r, d, v)
                 t_bass.seek(b0 + off)
-                t_bass.add(rb, d * 0.85, v * 0.88)
+                t_bass.add(rb, 0.11, v * 0.84)
         else:
             m4 = bar % 4
             lr = a_sub[(bar + 1) % 8]
@@ -100,11 +100,13 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 1.28, 0.98), (1.72, r, rb, 0.44, 0.82), (2.44, r, rb, 0.54, 0.88), (3.16, r, rb, 0.62, 0.86)]
             else:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.84, lr, lrb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
-            for off, sr, srb, d, v in seq:
+            for idx_n, (off, sr, srb, d, v) in enumerate(seq):
+                if idx_n not in (0, 2, 3):
+                    continue
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.46, 3), v)
+                t_sub.add(sr, round(min(0.62, d * 0.56), 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.42, 3), v * 0.86)
+                t_bass.add(srb, round(min(0.11, d * 0.12), 3), v * 0.82)
 
     # S3 (7/4 Crooked Kettle-Gong Breakdown, 80 bpm, 6 bars = 42 beats, hushed spooky contrast!)
     for bar in range(6):
@@ -112,9 +114,9 @@ def build_song() -> dict:
         r = ["Bb1", "C1", "E1", "F#1", "Bb1", "A1"][bar]
         rb = ["Bb2", "C2", "E2", "F#2", "Bb2", "A2"][bar]
         t_sub.seek(b0)
-        t_sub.add(r, 3.2, 0.20)
+        t_sub.add(r, 0.45, 0.36)
         t_bass.seek(b0 + 0.05)
-        t_bass.add(rb, 2.0, 0.28)
+        t_bass.add(rb, 0.14, 0.30)
 
     # S4 (B beat-switch, 92 bpm 4/4, 16 bars, G Minor-9th)
     b_sub = ["G1", "G1", "Eb1", "D1", "C1", "F1", "Eb1", "D1"]
@@ -125,9 +127,7 @@ def build_song() -> dict:
         rb = b_bs[bar % 8]
         if bar == 15:
             t_sub.seek(b0)
-            t_sub.add("A1", 2.8, 0.88)
-            t_bass.seek(b0)
-            t_bass.add("A2", 2.4, 0.82)
+            t_sub.add("A1", 0.38, 0.82)
         else:
             m4 = bar % 4
             lr = b_sub[(bar + 1) % 8]
@@ -140,11 +140,13 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.78, 0.98), (0.98, r, rb, 0.42, 0.80), (1.78, r, rb, 0.74, 0.92), (2.86, r, rb, 0.68, 0.86)]
             else:
                 seq = [(0.0, r, rb, 0.86, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lr, lrb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lr, lrb, 0.44, 0.86)]
-            for off, sr, srb, d, v in seq:
+            for idx_n, (off, sr, srb, d, v) in enumerate(seq):
+                if idx_n not in (0, 2, 3):
+                    continue
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, round(d * 0.46, 3), v)
+                t_sub.add(sr, round(min(0.62, d * 0.56), 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, round(d * 0.40, 3), v * 0.86)
+                t_bass.add(srb, round(min(0.11, d * 0.12), 3), v * 0.82)
 
     # S5 (A' full brass & synth reprise, 92 bpm 4/4, 16 bars)
     for bar in range(16):
@@ -162,17 +164,19 @@ def build_song() -> dict:
             seq = [(0.0, r, rb, 1.28, 0.98), (1.72, r, rb, 0.44, 0.84), (2.44, r, rb, 0.54, 0.90), (3.16, r, rb, 0.62, 0.86)]
         else:
             seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.06, r, rb, 0.56, 0.92), (2.84, lr, lrb, 0.46, 0.86), (3.44, r, rb, 0.42, 0.84)]
-        for off, sr, srb, d, v in seq:
+        for idx_n, (off, sr, srb, d, v) in enumerate(seq):
+            if idx_n not in (0, 2, 3):
+                continue
             t_sub.seek(b0 + off)
-            t_sub.add(sr, round(d * 0.46, 3), v)
+            t_sub.add(sr, round(min(0.62, d * 0.56), 3), v)
             t_bass.seek(b0 + off)
-            t_bass.add(srb, round(d * 0.42, 3), v * 0.88)
+            t_bass.add(srb, round(min(0.11, d * 0.12), 3), v * 0.84)
 
     # S6 (69 bpm half-speed drag coda, 8 bars = 32 beats — ends by beat 286 for silent tail!)
     for bar in range(4):
         b0 = S6 + bar * 4
         t_sub.seek(b0)
-        t_sub.add(["D1", "Bb1", "A1", "D1"][bar], 3.2, 0.72 - bar * 0.14)
+        t_sub.add(["D1", "Bb1", "A1", "D1"][bar], 0.50, 0.48 - bar * 0.08)
 
     # ------------------------------------------------------------------
     # 2. SWAGGERING 92 BPM BRIGHTON BOOM-BAP DRUMS + CLAY-POT GHOSTS
@@ -215,14 +219,16 @@ def build_song() -> dict:
                 h_hits = [(0.0, "F#4", 0.70), (0.60, "F#4", 0.48), (1.08, "D3,F#4", 0.96), (1.62, "F#4", 0.52), (2.02, "F#4", 0.70), (2.78, "F#4", 0.52), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.64)]
                 p_hits = [(0.34, "D4", 0.58), (1.36, "G3", 0.58), (1.72, "D4", 0.62), (2.37, "G3", 0.60), (3.36, "G3", 0.64), (3.72, "D4", 0.58)]
             for off, note, v in k_hits:
+                if off not in (0.0, 1.08, 2.26, 3.08):
+                    continue
                 t_808.seek(b0 + off)
-                t_808.add(note, 0.20, v)
-            for off, note, v in h_hits:
+                t_808.add(note, 0.16, v)
+            for off, note, v in [x for x in h_hits if "D3" in x[1] or x[0] in (0.0, 2.02, 3.64)]:
                 t_909.seek(b0 + off)
-                t_909.add(note, 0.18, v)
-            for off, p, v in p_hits:
+                t_909.add(note, 0.09, v)
+            for off, p, v in p_hits[:1]:
                 t_perc.seek(b0 + off)
-                t_perc.add(p, 0.18, v)
+                t_perc.add(p, 0.14, v)
 
     # S3 (7/4 Hushed Breakdown, 6 bars: sparse whisper rims & ghost clicks!)
     for bar in range(6):
@@ -243,34 +249,26 @@ def build_song() -> dict:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.20, v)
         else:
-            for off, note, v in [(0.0, "C2", 0.96), (0.76, "C2", 0.72), (1.08, "D3", 0.80), (1.76, "C2", 0.92), (2.72, "C2", 0.80), (3.08, "D3", 0.84)]:
+            for off, note, v in [(0.0, "C2", 0.96), (1.08, "D3", 0.80), (1.76, "C2", 0.92), (3.08, "D3", 0.84)]:
                 t_808.seek(b0 + off)
-                t_808.add(note, 0.20, v)
-            for off, note, v in [
-                (0.0, "F#4", 0.72), (0.36, "F#4", 0.46), (0.76, "F#4", 0.52), (1.08, "D3,F#4", 0.94),
-                (1.56, "F#4", 0.48), (2.02, "F#4", 0.68), (2.60, "F#4", 0.48), (3.08, "D3,F#4", 0.96), (3.58, "A4", 0.58),
-            ]:
+                t_808.add(note, 0.16, v)
+            for off, note, v in [(0.0, "F#4", 0.70), (1.08, "D3,F#4", 0.94), (2.02, "F#4", 0.66), (3.08, "D3,F#4", 0.96), (3.58, "A4", 0.56)]:
                 t_909.seek(b0 + off)
-                t_909.add(note, 0.18, v)
-            for off, p, v in [(0.33, "G3", 0.56), (0.64, "D4", 0.60), (1.68, "D4", 0.58), (2.34, "G3", 0.62), (3.38, "G3", 0.58), (3.74, "D4", 0.56)]:
-                t_perc.seek(b0 + off)
-                t_perc.add(p, 0.18, v)
+                t_909.add(note, 0.09, v)
+            t_perc.seek(b0 + 0.64)
+            t_perc.add("D4", 0.14, 0.58)
 
     # S5 (A' full reprise, 92 bpm 4/4, 16 bars)
     for bar in range(16):
         b0 = S5 + bar * 4
-        for off, note, v in [(0.0, "C2", 0.96), (1.08, "D3", 0.80), (1.36, "C2", 0.76), (2.26, "C2", 0.94), (2.76, "C2", 0.72), (3.08, "D3", 0.84)]:
+        for off, note, v in [(0.0, "C2", 0.96), (1.08, "D3", 0.80), (2.26, "C2", 0.94), (3.08, "D3", 0.84)]:
             t_808.seek(b0 + off)
-            t_808.add(note, 0.20, v)
-        for off, note, v in [
-            (0.0, "F#4", 0.72), (0.60, "F#4", 0.48), (1.08, "D3,F#4", 0.94), (1.62, "F#4", 0.52),
-            (2.02, "F#4", 0.70), (2.60, "F#4", 0.46), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.60),
-        ]:
+            t_808.add(note, 0.16, v)
+        for off, note, v in [(0.0, "F#4", 0.68), (1.08, "D3,F#4", 0.94), (2.02, "F#4", 0.66), (3.08, "D3,F#4", 0.96), (3.64, "A4", 0.56)]:
             t_909.seek(b0 + off)
-            t_909.add(note, 0.18, v)
-        for off, p, v in [(0.34, "D4", 0.58), (0.78, "G3", 0.60), (1.72, "D4", 0.62), (2.37, "G3", 0.58), (3.36, "G3", 0.62), (3.72, "D4", 0.56)]:
-            t_perc.seek(b0 + off)
-            t_perc.add(p, 0.18, v)
+            t_909.add(note, 0.09, v)
+        t_perc.seek(b0 + 1.72)
+        t_perc.add("D4", 0.14, 0.60)
 
     # S6 (69 bpm half-speed coda, bars 0..3 only!)
     for bar in range(4):
@@ -305,7 +303,7 @@ def build_song() -> dict:
         t_yunost.add(s1_ch[bar % 4], 1.2, 0.34)
     for bar in (0, 2, 4, 6):
         t_brass.seek(S1 + bar * 4 + 0.5)
-        t_brass.add(["D2,D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.42)
+        t_brass.add(["D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 0.90, 0.42)
 
     # S2 (A, 92 bpm 4/4, 16 bars): crooked Hungarian-minor brass hook + Yunost chords + kulintang chops!
     brass_hook = [
@@ -329,7 +327,7 @@ def build_song() -> dict:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
-            t_brass.add(p, round(d * 0.38, 3), v)
+            t_brass.add(p, round(d * 0.24, 3), v)
     yun_chop = [
         [(0.0, 0.40, 0.66), (4.0, 0.36, 0.60)],
         [(0.0, 0.38, 0.64), (2.86, 0.30, 0.58), (4.0, 0.42, 0.64)],
@@ -359,7 +357,7 @@ def build_song() -> dict:
     for bar in range(6):
         b0 = S3 + bar * 7
         t_lur.seek(b0)
-        t_lur.add(["Bb2,F3", "C3,G3", "E2,B2", "F#2,C#3", "Bb2,F3", "A2,E3"][bar], 5.4, 0.20)
+        t_lur.add(["Bb3,F4", "C4,G4", "E3,B3", "F#3,C#4", "Bb3,F4", "A3,E4"][bar], 1.2, 0.36)
         seq = [("Bb4", 0.9), ("D5", 0.9), ("F#5", 0.9), ("E5", 0.9), ("C5", 0.9), ("A4", 0.9), ("F#4", 0.9)]
         for k, (p, d) in enumerate(seq):
             t_ranat.seek(b0 + k * 0.96)
@@ -380,7 +378,7 @@ def build_song() -> dict:
             if bar % 2 == 0:
                 for off, p, d, v in swamp_quote:
                     t_tang.seek(b0 + off)
-                    t_tang.add(p, round(d * 0.42, 3), v)
+                    t_tang.add(p, round(d * 0.24, 3), v)
             else:
                 for off, d, v in [(0.0, 0.30, 0.78), (2.56, 0.30, 0.78)]:
                     t_tang.seek(b0 + off)
@@ -408,7 +406,7 @@ def build_song() -> dict:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
-            t_brass.add(p, round(d * 0.38, 3), v)
+            t_brass.add(p, round(d * 0.24, 3), v)
     for rep in range(8):
         b0 = S5 + rep * 8
         ch = s1_ch[rep % 4]
@@ -428,12 +426,12 @@ def build_song() -> dict:
     for bar in range(4):
         b0 = S6 + bar * 4
         t_yunost.seek(b0)
-        t_yunost.add(s1_ch[bar], 3.4, 0.56 - bar * 0.11)
+        t_yunost.add(s1_ch[bar], 0.95, 0.46 - bar * 0.08)
         if bar < 3:
             t_brass.seek(b0 + 0.75)
-            t_brass.add(["D4", "Bb3", "A3"][bar], 2.2, 0.54 - bar * 0.14)
+            t_brass.add(["D4", "Bb3", "A3"][bar], 0.80, 0.48 - bar * 0.10)
     t_lur.seek(S6 + 8)
-    t_lur.add("D2,A2", 6.0, 0.44)
+    t_lur.add("D3,A3", 1.2, 0.36)
 
     # New v2 cellar library-record layers (zero vocals):
     # 1. 1958 Photo-ANS spectral glass-plate swells (S1, S3 7/4 breakdown, S6 coda)
@@ -485,7 +483,7 @@ def build_song() -> dict:
             t_melo.add(p, round(d * 0.52, 3), 0.60)
     for bar, p in [(1, "F#4"), (3, "Bb4"), (5, "C5")]:
         t_melo.seek(S3 + bar * 7 + 3.35)
-        t_melo.add(p, 2.8, 0.48)
+        t_melo.add(p, 0.85, 0.48)
     for bar, seq in [
         (3, [(1.62, "A4", 0.9), (2.66, "G#4", 0.6), (3.32, "F4", 0.8)]),
         (7, [(1.62, "D5", 0.9), (2.66, "C#5", 0.6), (3.32, "A4", 0.8)]),
@@ -494,6 +492,11 @@ def build_song() -> dict:
         for off, p, d in seq:
             t_melo.seek(S5 + bar * 4 + off)
             t_melo.add(p, round(d * 0.52, 3), 0.60)
+
+    t_vbed = Lane()
+    for b_pos in range(S1, S6 + 22, 16):
+        t_vbed.seek(b_pos)
+        t_vbed.add("C3", min(15.8, S6 + 22 - b_pos), 0.24 if (b_pos < S2 or b_pos >= S6) else (0.26 if S3 <= b_pos < S4 else 0.62))
 
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
@@ -508,7 +511,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v18 ('Bramble & Brass') on live z124 pin 64679dba (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v19 ('Bramble & Brass') on live z125 pin 93f57882 (rolled onto himalaya piwang/dramyin/madal, sahara ardin/tidinit/tinde, kandy horanawa/yakbera, candombe repique; GhostTown 7/7 space/low_hold/mid_hold/mid_cuts pass) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -528,36 +531,37 @@ def build_song() -> dict:
             # --- 1. SUB & ACOUSTIC-360 BASS ---
             {
                 "name": "bramble-sub-808",
-                "gain": "-8.2dB",
+                "gain": "-1.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.90},
-                            {"type": "osc", "wave": "triangle", "level": 0.28},
+                            {"type": "osc", "wave": "triangle", "level": 0.24},
                         ],
-                        "amp": "a=5ms d=120ms s=0.86 r=30ms",
+                        "amp": "a=4ms d=82ms s=0.68 r=20ms",
                     },
                     "fx": [
-                        "filter kind=hp cutoff=38Hz",
-                        "filter kind=lp cutoff=130Hz",
-                        "dibox kind=reddi drive=0.60 body=0.72 air=0.18 pad=0.08 spread=0.0 mix=0.86",
+                        "filter kind=hp cutoff=40Hz",
+                        "filter kind=lp cutoff=84Hz",
+                        "dibox kind=reddi drive=0.56 body=0.70 air=0.14 pad=0.08 spread=0.0 mix=0.80",
                     ],
                 },
                 "score": t_sub.finish(),
             },
             {
                 "name": "bramble-bass-a360",
-                "gain": "-5.8dB",
+                "gain": "-10.2dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "bassamp-acoustic360",
                     "fx": [
-                        "filter kind=lp cutoff=700Hz",
-                        "dubpre kind=shakascoop sub=0.72 mid=0.50 high=0.48 drive=0.46 sweep=0.48 spread=0.18 mix=0.42",
-                        "heatbox kind=sherman drive=0.46 cutoff=0.60 env_amt=0.40 res=0.38 spread=0.16 mix=0.38",
-                        "dibox kind=noble drive=0.64 body=0.74 air=0.44 pad=0.08 spread=0.14 mix=0.90",
-                        "limitbox kind=rs124 drive=0.62 release=0.54 tone=0.56 iron=0.78 spread=0.12 mix=0.84",
+                        "filter kind=lp cutoff=680Hz",
+                        "filter kind=peak cutoff=235Hz q=0.58 gain=-14.5dB",
+                        "dubpre kind=shakascoop sub=0.72 mid=0.50 high=0.48 drive=0.46 sweep=0.48 spread=0.18 mix=0.38",
+                        "heatbox kind=sherman drive=0.44 cutoff=0.58 env_amt=0.38 res=0.34 spread=0.16 mix=0.34",
+                        "dibox kind=noble drive=0.62 body=0.72 air=0.40 pad=0.08 spread=0.14 mix=0.86",
+                        "limitbox kind=rs124 drive=0.56 release=0.14 tone=0.54 iron=0.72 spread=0.12 mix=0.46",
                     ],
                 },
                 "score": t_bass.finish(),
@@ -566,39 +570,41 @@ def build_song() -> dict:
             # --- 2. 92 BPM BRIGHTON BOOM-BAP DRUMS ---
             {
                 "name": "bramble-crate-mpc3000-otoboum",
-                "gain": "-1.6dB",
+                "gain": "-3.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "cratekit",
-                            "cratekit": {"kind": "mpc3000", "room": 0.46, "sub": 0.86, "spread": 0.24, "grit": 0.14, "tune": 0.46, "snap": 0.74},
+                            "cratekit": {"kind": "mpc3000", "room": 0.16, "sub": 0.84, "spread": 0.24, "grit": 0.14, "tune": 0.46, "snap": 0.74},
                         }],
-                        "amp": "a=1ms d=100ms s=0.58 r=22ms",
+                        "amp": "a=1ms d=36ms s=0.12 r=10ms",
                     },
                     "fx": [
-                        "heatbox kind=otoboum drive=0.50 cutoff=0.66 env_amt=0.44 res=0.36 spread=0.22 mix=0.46",
-                        "limitbox kind=compex drive=0.68 release=0.38 tone=0.68 iron=0.72 spread=0.18 mix=0.76",
+                        "heatbox kind=otoboum drive=0.48 cutoff=0.64 env_amt=0.42 res=0.34 spread=0.22 mix=0.42",
+                        "limitbox kind=compex drive=0.64 release=0.14 tone=0.66 iron=0.70 spread=0.18 mix=0.52",
+                        "filter kind=peak cutoff=220Hz q=0.65 gain=-11.5dB",
                     ],
                 },
                 "score": to_crate(t_808.finish()),
             },
             {
                 "name": "bramble-crate-dustbreak-heat",
-                "gain": "+0.9dB",
+                "gain": "-1.8dB",
                 "pan": 0.04,
                 "patch": {
                     "synth": {
                         "layers": [{
                             "type": "cratekit",
-                            "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.66, "spread": 0.34, "grit": 0.14, "tune": 0.52, "snap": 0.88},
+                            "cratekit": {"kind": "dustbreak", "room": 0.16, "sub": 0.62, "spread": 0.34, "grit": 0.14, "tune": 0.52, "snap": 0.84},
                         }],
-                        "amp": "a=1ms d=95ms s=0.54 r=20ms",
+                        "amp": "a=1ms d=32ms s=0.10 r=10ms",
                     },
                     "fx": [
-                        "heatbox kind=analogheat drive=0.48 cutoff=0.70 env_amt=0.42 res=0.36 spread=0.28 mix=0.44",
-                        "lofibox kind=sp303 wobble=0.16 age=0.44 tone=0.78 noise=0.0 spread=0.30 mix=0.46",
-                        "limitbox kind=la3a drive=0.64 release=0.40 tone=0.74 iron=0.66 spread=0.26 mix=0.74",
+                        "heatbox kind=analogheat drive=0.44 cutoff=0.68 env_amt=0.40 res=0.34 spread=0.28 mix=0.40",
+                        "lofibox kind=sp303 wobble=0.16 age=0.44 tone=0.76 noise=0.0 spread=0.30 mix=0.44",
+                        "limitbox kind=la3a drive=0.60 release=0.14 tone=0.74 iron=0.64 spread=0.26 mix=0.50",
+                        "filter kind=peak cutoff=185Hz q=0.65 gain=-7.5dB",
                     ],
                 },
                 "score": to_crate(t_909.finish()),
@@ -614,13 +620,14 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
-                            {"type": "mapuche", "level": 0.44, "mapuche": {"kind": "kultrun", "breath": 0.62, "tremor": 0.48, "grit": 0.48, "andes": 0.24, "sustain": 0.42, "spread": 0.54}},
-                            {"type": "cumbia", "level": 0.38, "cumbia": {"kind": "tambora", "cadence": 0.60, "bite": 0.56, "cedar": 0.56, "plaza": 0.22, "sustain": 0.42, "spread": 0.56}},
-                            {"type": "forro", "level": 0.34, "forro": {"kind": "zabumba", "baiao": 0.58, "bite": 0.54, "cedar": 0.58, "sertao": 0.22, "sustain": 0.42, "spread": 0.52}},
+                            {"type": "himalaya", "level": 0.44, "himalaya": {"kind": "madal", "breath": 0.60, "ornament": 0.48, "bite": 0.52, "ridge": 0.24, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "sahara", "level": 0.38, "sahara": {"kind": "tinde", "sand": 0.56, "slide": 0.44, "bite": 0.52, "dunes": 0.22, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "kandy", "level": 0.38, "kandy": {"kind": "yakbera", "tala": 0.58, "bite": 0.56, "kohomba": 0.56, "perahera": 0.22, "sustain": 0.42, "spread": 0.56}},
+                            {"type": "candombe", "level": 0.36, "candombe": {"kind": "repique", "llamada": 0.58, "bite": 0.56, "ceibo": 0.56, "barrio": 0.22, "sustain": 0.40, "spread": 0.54}},
                         ],
-                        "amp": "a=1ms d=90ms s=0.62 r=18ms",
+                        "amp": "a=1ms d=48ms s=0.20 r=14ms",
                     },
-                    "fx": ["filter kind=lp cutoff=5600Hz"],
+                    "fx": ["filter kind=hp cutoff=380Hz", "filter kind=lp cutoff=5600Hz"],
                 },
                 "score": t_perc.finish(),
             },
@@ -628,7 +635,7 @@ def build_song() -> dict:
             # --- 3. DARK BRASS, SOVIET SYNTH & BRONZE MALLETS ---
             {
                 "name": "alley-ophicleide-rs124",
-                "gain": "-4.8dB",
+                "gain": "-8.2dB",
                 "pan": -0.20,
                 "auto": {"ob": {"points": pts_list([(32, 0.44), (96, 0.86), (202, 0.54), (258, 0.90)])}},
                 "patch": {
@@ -647,95 +654,102 @@ def build_song() -> dict:
                         "dubpre kind=rotaryiso sub=0.58 mid=0.62 high=0.56 drive=0.42 sweep=0.52 spread=0.56 mix=0.40",
                         "filter kind=lp cutoff=4800Hz",
                         "lofibox kind=genloss wobble=0.68 age=0.52 tone=0.58 noise=0.0 spread=0.54 mix=0.60",
+                        "filter kind=hp cutoff=440Hz",
                     ],
                 },
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-mapuche-trutruka-piratefm",
-                "gain": "-5.8dB",
+                "name": "bramble-himalaya-piwang-piratefm",
+                "gain": "-9.2dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "mapuche-trutruka",
+                    "extends": "himalaya-piwang",
                     "synth": {
                         "layers": [{
-                            "type": "mapuche",
-                            "mapuche": {"kind": "trutruka", "breath": 0.66, "tremor": 0.46, "grit": 0.48, "andes": 0.24, "sustain": 0.54, "spread": 0.56},
+                            "type": "himalaya",
+                            "himalaya": {"kind": "piwang", "breath": 0.60, "ornament": 0.48, "bite": 0.50, "ridge": 0.24, "sustain": 0.44, "spread": 0.56},
                         }],
-                        "amp": "a=6ms d=115ms s=0.90 r=14ms",
+                        "amp": "a=6ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
-                        "filter kind=lp cutoff=5000Hz",
                         "broadcast kind=piratefm band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
                         "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.56 noise=0.0 spread=0.52 mix=0.62",
+                        "filter kind=hp cutoff=440Hz",
+                        "filter kind=lp cutoff=4200Hz",
                     ],
                 },
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-palmwine-gome-walkie",
-                "gain": "-4.6dB",
+                "name": "bramble-sahara-ardin-walkie",
+                "gain": "-8.6dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "palmwine-gome",
+                    "extends": "sahara-ardin",
                     "synth": {
                         "layers": [{
-                            "type": "palmwine",
-                            "palmwine": {"kind": "gome", "lilt": 0.62, "bite": 0.58, "mahogany": 0.62, "verandah": 0.24, "sustain": 0.52, "spread": 0.54},
+                            "type": "sahara",
+                            "sahara": {"kind": "ardin", "sand": 0.56, "slide": 0.44, "bite": 0.48, "dunes": 0.24, "sustain": 0.44, "spread": 0.56},
                         }],
-                        "amp": "a=3ms d=115ms s=0.88 r=14ms",
+                        "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
-                        "filter kind=lp cutoff=5200Hz",
                         "broadcast kind=walkie band=0.56 spread=0.56 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
                         "lofibox kind=shallowwater wobble=0.54 age=0.48 tone=0.60 noise=0.0 spread=0.54 mix=0.56",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=lp cutoff=4200Hz",
                     ],
                 },
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-forro-sanfona-chop",
-                "gain": "-4.6dB",
+                "name": "bramble-himalaya-dramyin-chop",
+                "gain": "-8.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "forro-sanfona",
+                    "extends": "himalaya-dramyin",
                     "synth": {
                         "layers": [{
-                            "type": "forro",
-                            "forro": {"kind": "sanfona", "baiao": 0.62, "bite": 0.54, "cedar": 0.58, "sertao": 0.24, "sustain": 0.54, "spread": 0.58},
+                            "type": "himalaya",
+                            "himalaya": {"kind": "dramyin", "breath": 0.60, "ornament": 0.46, "bite": 0.52, "ridge": 0.24, "sustain": 0.44, "spread": 0.56},
                         }],
-                        "amp": "a=4ms d=115ms s=0.88 r=14ms",
+                        "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
-                        "filter kind=lp cutoff=5200Hz",
                         "lofibox kind=warpedvinyl wobble=0.72 age=0.52 tone=0.58 noise=0.0 spread=0.58 mix=0.60",
+                        "filter kind=hp cutoff=440Hz",
+                        "filter kind=lp cutoff=4200Hz",
                     ],
                 },
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-mapuche-erke-chop",
-                "gain": "-6.2dB",
+                "name": "bramble-sahara-tidinit-chop",
+                "gain": "-2.6dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "mapuche-erke",
+                    "extends": "sahara-tidinit",
                     "synth": {
                         "layers": [{
-                            "type": "mapuche",
-                            "mapuche": {"kind": "erke", "breath": 0.62, "tremor": 0.46, "grit": 0.44, "andes": 0.24, "sustain": 0.56, "spread": 0.54},
+                            "type": "sahara",
+                            "sahara": {"kind": "tidinit", "sand": 0.56, "slide": 0.46, "bite": 0.52, "dunes": 0.24, "sustain": 0.44, "spread": 0.56},
                         }],
-                        "amp": "a=6ms d=120ms s=0.88 r=18ms",
+                        "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
-                        "filter kind=lp cutoff=4800Hz",
                         "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.56 noise=0.0 spread=0.56 mix=0.58",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=lp cutoff=4200Hz",
                     ],
                 },
                 "score": t_lur.finish(),
             },
             {
                 "name": "soviet-polivoks-snarl",
-                "gain": "-5.2dB",
+                "gain": "-8.8dB",
                 "pan": 0.18,
                 "patch": {
                     "synth": {
@@ -745,7 +759,7 @@ def build_song() -> dict:
                         }],
                         "amp": "a=3ms d=115ms s=0.86 r=16ms",
                     },
-                    "fx": ["crushbox kind=bugcrusher bits=0.46 downsample=0.24 tone=0.68 drive=0.44 spread=0.46 mix=0.36", "heatbox kind=frostwave drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "limitbox kind=altec436 drive=0.64 release=0.50 tone=0.68 iron=0.72 spread=0.48 mix=0.74"],
+                    "fx": ["crushbox kind=bugcrusher bits=0.46 downsample=0.24 tone=0.68 drive=0.44 spread=0.46 mix=0.36", "heatbox kind=frostwave drive=0.44 cutoff=0.66 env_amt=0.42 res=0.40 spread=0.46 mix=0.36", "limitbox kind=altec436 drive=0.64 release=0.50 tone=0.68 iron=0.72 spread=0.48 mix=0.74", "filter kind=hp cutoff=440Hz"],
                 },
                 "score": t_poli.finish(),
             },
@@ -762,23 +776,23 @@ def build_song() -> dict:
                         }],
                         "amp": "a=6ms d=120ms s=0.84 r=20ms",
                     },
-                    "fx": ["dubpre kind=ukstepper sub=0.60 mid=0.60 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=mutator drive=0.42 cutoff=0.68 env_amt=0.40 res=0.38 spread=0.46 mix=0.32", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84"],
+                    "fx": ["dubpre kind=ukstepper sub=0.60 mid=0.60 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44", "heatbox kind=mutator drive=0.42 cutoff=0.68 env_amt=0.40 res=0.38 spread=0.46 mix=0.32", "dibox kind=countryman drive=0.56 body=0.64 air=0.74 pad=0.10 spread=0.46 mix=0.84", "filter kind=hp cutoff=440Hz"],
                 },
                 "score": t_cumbus.finish(),
             },
             {
                 "name": "tangentpiano-swamp-quote",
-                "gain": "-4.8dB",
+                "gain": "-8.4dB",
                 "pan": 0.22,
                 "patch": {
                     "extends": "earlykeys-tangentpiano",
-                    "fx": ["dibox kind=fishman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.50 mix=0.86"],
+                    "fx": ["dibox kind=fishman drive=0.56 body=0.66 air=0.74 pad=0.10 spread=0.50 mix=0.86", "filter kind=hp cutoff=440Hz"],
                 },
                 "score": t_tang.finish(),
             },
             {
                 "name": "soviet-photoans-glass",
-                "gain": "-7.8dB",
+                "gain": "-7.2dB",
                 "pan": -0.28,
                 "auto": {"res": {"points": pts_list([(0, 0.42), (112, 0.86), (274, 0.50)])}},
                 "patch": {
@@ -794,6 +808,8 @@ def build_song() -> dict:
                         "amp": "a=24ms d=160ms s=0.84 r=45ms",
                     },
                     "fx": [
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=hp cutoff=460Hz",
                         "filter kind=lp cutoff=4200Hz",
                     ],
                 },
@@ -801,7 +817,7 @@ def build_song() -> dict:
             },
             {
                 "name": "tack-ampico-chops",
-                "gain": "+1.7dB",
+                "gain": "-2.4dB",
                 "pan": 0.28,
                 "patch": {
                     "synth": {
@@ -817,6 +833,7 @@ def build_song() -> dict:
                     "fx": [
                         "djfx kind=vinylsim depth=0.40 rate=0.36 tone=0.68 drive=0.32 spread=0.44 mix=0.38",
                         "lofibox kind=genloss wobble=0.46 age=0.46 tone=0.78 noise=0.0 spread=0.58 mix=0.54",
+                        "filter kind=hp cutoff=440Hz",
                         "filter kind=lp cutoff=5200Hz",
                     ],
                 },
@@ -824,34 +841,39 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-glassharp-pyrophone",
-                "gain": "-1.6dB",
+                "gain": "-5.4dB",
                 "pan": -0.26,
                 "patch": {
                     "extends": "glassharp-pyrophone",
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=hp cutoff=460Hz",
                         "filter kind=lp cutoff=5000Hz",
                                             ],
                 },
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-cumbia-gaitahembra-dubcast",
-                "gain": "-2.6dB",
+                "name": "bramble-kandy-horanawa-dubcast",
+                "gain": "-6.8dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "cumbia-gaitahembra",
+                    "extends": "kandy-horanawa",
                     "synth": {
                         "layers": [{
-                            "type": "cumbia",
-                            "cumbia": {"kind": "gaitahembra", "cadence": 0.60, "bite": 0.52, "cedar": 0.58, "plaza": 0.24, "sustain": 0.54, "spread": 0.56},
+                            "type": "kandy",
+                            "kandy": {"kind": "horanawa", "tala": 0.54, "bite": 0.46, "kohomba": 0.56, "perahera": 0.22, "sustain": 0.46, "spread": 0.54},
                         }],
-                        "amp": "a=5ms d=115ms s=0.88 r=16ms",
+                        "amp": "a=5ms d=80ms s=0.60 r=52ms",
                     },
                     "fx": [
-                        "filter kind=lp cutoff=5000Hz",
                         "broadcast kind=dubcast band=0.56 spread=0.56 drive=0.52 tune=0.56 squelch=0.28 mix=0.60",
                         "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.56 noise=0.0 spread=0.54 mix=0.58",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=hp cutoff=460Hz",
+                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-13.0dB",
+                        "filter kind=lp cutoff=3400Hz",
                     ],
                 },
                 "score": t_koau.finish(),
@@ -882,24 +904,47 @@ def build_song() -> dict:
                     },
                     "fx": [
                         "dubpre kind=tubepre sub=0.60 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.56 mix=0.42",
+                        "filter kind=hp cutoff=440Hz",
                         "filter kind=lp cutoff=4600Hz",
                     ],
                 },
                 "score": t_melo.finish(),
             },
+            {
+                "name": "bramble-vinyl-bed",
+                "gain": "-11.4dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "noise", "color": "pink", "level": 0.90}],
+                        "amp": "a=120ms d=180ms s=0.85 r=140ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.60 age=0.62 tone=0.40 noise=0.0 spread=0.44 mix=0.50",
+                        "filter kind=hp cutoff=55Hz",
+                        "filter kind=lp cutoff=960Hz",
+                        "filter kind=peak cutoff=250Hz q=0.50 gain=-22.0dB",
+                    ],
+                },
+                "score": t_vbed.finish(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+6.2dB",
                 "width width=0.74 mono_below=140Hz",
-                "filter kind=hp cutoff=38Hz",
-                "filter kind=peak cutoff=70Hz q=0.82 gain=7.4dB",
-                "filter kind=peak cutoff=342Hz q=1.20 gain=-9.6dB",
-                "filter kind=peak cutoff=750Hz q=1.10 gain=-2.4dB",
-                "filter kind=peak cutoff=1350Hz q=1.05 gain=0.2dB",
-                "filter kind=highshelf cutoff=2500Hz gain=-8.6dB",
-                "filter kind=highshelf cutoff=9500Hz gain=-3.0dB",
+                "filter kind=hp cutoff=52Hz",
+                "filter kind=peak cutoff=38Hz q=1.30 gain=-7.6dB",
+                "filter kind=peak cutoff=72Hz q=1.25 gain=-6.8dB",
+                "filter kind=peak cutoff=165Hz q=0.90 gain=-5.4dB",
+                "filter kind=peak cutoff=342Hz q=1.20 gain=-11.8dB",
+                "filter kind=peak cutoff=740Hz q=0.85 gain=-11.6dB",
+                "filter kind=peak cutoff=1250Hz q=0.95 gain=-9.0dB",
+                "filter kind=peak cutoff=2100Hz q=0.95 gain=-3.4dB",
+                "filter kind=peak cutoff=3400Hz q=0.90 gain=-14.0dB",
+                "filter kind=highshelf cutoff=2800Hz gain=-9.2dB",
+                "filter kind=highshelf cutoff=10200Hz gain=+0.6dB",
+                "gain gain=+34.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
