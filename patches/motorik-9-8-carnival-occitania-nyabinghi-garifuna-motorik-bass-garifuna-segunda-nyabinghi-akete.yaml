@@ -1,0 +1,52 @@
+{
+ "about": "Belize/Honduras Garifuna solid-mahogany bass heartbeat drum with warm low snare-cord hum. BANKED by tools/patchbank.py (11 Dec 2026) from Motorik 9/8 Carnival \u2014 Occitania, Nyabinghi & Garifuna v27 (track motorik-bass-garifuna-segunda-nyabinghi-akete): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "155ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "level": 0.85
+   },
+   {
+    "ebass": {
+     "body": 0.74,
+     "growl": 0.44,
+     "mute": 0.16,
+     "spread": 0.0,
+     "tone": 0.56
+    },
+    "type": "ebass"
+   },
+   {
+    "garifuna": {
+     "beach": 0.4,
+     "bite": 0.54,
+     "mahogany": 0.58,
+     "spread": 0.44,
+     "sustain": 0.6
+    },
+    "level": 0.52,
+    "type": "garifuna"
+   },
+   {
+    "level": 0.42,
+    "nyabinghi": {
+     "bite": 0.52,
+     "cedar": 0.56,
+     "chant": 0.54,
+     "spread": 0.44,
+     "sustain": 0.58,
+     "yard": 0.4
+    },
+    "type": "nyabinghi"
+   }
+  ]
+ }
+}

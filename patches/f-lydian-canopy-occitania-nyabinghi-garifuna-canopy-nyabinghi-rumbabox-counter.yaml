@@ -1,0 +1,28 @@
+{
+ "about": "Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Occitania, Nyabinghi & Garifuna v35 (track canopy-nyabinghi-rumbabox-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "90ms",
+   "r": "180ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "nyabinghi": {
+     "bite": 0.58,
+     "cedar": 0.64,
+     "chant": 0.54,
+     "kind": "rumbabox",
+     "spread": 0.52,
+     "sustain": 0.64,
+     "yard": 0.38
+    },
+    "type": "nyabinghi"
+   }
+  ]
+ }
+}

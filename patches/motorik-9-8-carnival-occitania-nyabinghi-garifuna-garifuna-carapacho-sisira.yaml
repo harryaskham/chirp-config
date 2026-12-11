@@ -1,0 +1,39 @@
+{
+ "about": "Hollow sea-turtle carapace idiophone struck with twin hardwood sticks in dual knocks. BANKED by tools/patchbank.py (11 Dec 2026) from Motorik 9/8 Carnival \u2014 Occitania, Nyabinghi & Garifuna v27 (track garifuna-carapacho-sisira): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "130ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "garifuna": {
+     "bite": 0.54,
+     "kind": "carapacho",
+     "mahogany": 0.54,
+     "spread": 0.64,
+     "sustain": 0.56
+    },
+    "level": 0.64,
+    "type": "garifuna"
+   },
+   {
+    "garifuna": {
+     "beach": 0.44,
+     "bite": 0.5,
+     "kind": "sisira",
+     "mahogany": 0.54,
+     "spread": 0.64,
+     "sustain": 0.58
+    },
+    "level": 0.56,
+    "type": "garifuna"
+   }
+  ]
+ }
+}

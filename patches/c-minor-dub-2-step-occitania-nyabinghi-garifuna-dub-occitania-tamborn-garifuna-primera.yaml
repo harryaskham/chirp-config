@@ -1,0 +1,39 @@
+{
+ "about": "Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Occitania, Nyabinghi & Garifuna v23 (track dub-occitania-tamborn-garifuna-primera): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "135ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.68,
+    "occitania": {
+     "bite": 0.54,
+     "breath": 0.6,
+     "drone": 0.46,
+     "kind": "tamborn",
+     "mistral": 0.5,
+     "spread": 0.56,
+     "sustain": 0.58
+    },
+    "type": "occitania"
+   },
+   {
+    "garifuna": {
+     "kind": "primera",
+     "punta": 0.58,
+     "spread": 0.58,
+     "sustain": 0.6
+    },
+    "level": 0.54,
+    "type": "garifuna"
+   }
+  ]
+ }
+}
