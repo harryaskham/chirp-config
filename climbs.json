@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — D-Dorian Atlas Rondo — Carpathia, Jarocho, Nile, Jugband & Klezmer",
+      "reference": "chirpers — D-Dorian Atlas Rondo — Taranta, Great Lakes & Maloya",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Atlas Rondo — Carpathia, Jarocho, Nile, Jugband & Klezmer",
+        "title": "D-Dorian Atlas Rondo — Taranta, Great Lakes & Maloya",
         "track": 1,
         "year": 2026
       },
