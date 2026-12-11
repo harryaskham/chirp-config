@@ -1,0 +1,20 @@
+{
+  "about": "Long telescoping banded calabash-tube Blue Nile bass trumpet.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nubia",
+        "nubia": {
+          "kind": "waza",
+          "aswan": 0.42,
+          "sustain": 0.7,
+          "spread": 0.5,
+          "nuba": 0.58,
+          "bite": 0.54,
+          "gourd": 0.64
+        }
+      }
+    ],
+    "amp": "6ms 100ms 0.74 190ms"
+  }
+}

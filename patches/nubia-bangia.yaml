@@ -1,0 +1,20 @@
+{
+  "about": "Bright upper-register Sudanese five-string plucked gourd lyre.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nubia",
+        "nubia": {
+          "kind": "bangia",
+          "aswan": 0.42,
+          "sustain": 0.62,
+          "spread": 0.62,
+          "nuba": 0.6,
+          "bite": 0.6,
+          "gourd": 0.58
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.64 150ms"
+  }
+}

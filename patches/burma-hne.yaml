@@ -1,0 +1,20 @@
+{
+  "about": "Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato.",
+  "synth": {
+    "layers": [
+      {
+        "type": "burma",
+        "burma": {
+          "kind": "hne",
+          "mandalay": 0.46,
+          "sustain": 0.74,
+          "spread": 0.6,
+          "hsaing": 0.58,
+          "bite": 0.56,
+          "teak": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 110ms 0.78 220ms"
+  }
+}

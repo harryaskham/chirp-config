@@ -1,0 +1,20 @@
+{
+  "about": "Woven Nubian doum-palm leaf pebble and dry-seed rattle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nubia",
+        "nubia": {
+          "kind": "kashkush",
+          "aswan": 0.38,
+          "sustain": 0.56,
+          "spread": 0.64,
+          "nuba": 0.6,
+          "bite": 0.62,
+          "gourd": 0.54
+        }
+      }
+    ],
+    "amp": "2ms 55ms 0.58 120ms"
+  }
+}

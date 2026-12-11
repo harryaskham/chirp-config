@@ -1,0 +1,20 @@
+{
+  "about": "Curved Burmese 24-bar bamboo xylophone over a teak resonator boat.",
+  "synth": {
+    "layers": [
+      {
+        "type": "burma",
+        "burma": {
+          "kind": "pattala",
+          "mandalay": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "hsaing": 0.6,
+          "bite": 0.58,
+          "teak": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.66 150ms"
+  }
+}

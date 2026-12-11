@@ -1,0 +1,20 @@
+{
+  "about": "Large hinged split-bamboo Burmese clapper (wa-let-khok).",
+  "synth": {
+    "layers": [
+      {
+        "type": "burma",
+        "burma": {
+          "kind": "walet",
+          "mandalay": 0.38,
+          "sustain": 0.54,
+          "spread": 0.64,
+          "hsaing": 0.6,
+          "bite": 0.62,
+          "teak": 0.54
+        }
+      }
+    ],
+    "amp": "2ms 50ms 0.56 110ms"
+  }
+}

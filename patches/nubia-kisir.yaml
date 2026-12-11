@@ -1,0 +1,20 @@
+{
+  "about": "Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nubia",
+        "nubia": {
+          "kind": "kisir",
+          "aswan": 0.44,
+          "sustain": 0.66,
+          "spread": 0.6,
+          "nuba": 0.58,
+          "bite": 0.58,
+          "gourd": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 85ms 0.70 170ms"
+  }
+}

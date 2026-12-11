@@ -1,0 +1,20 @@
+{
+  "about": "Circular bronze bossed gong chime set in a carved gilded teak frame.",
+  "synth": {
+    "layers": [
+      {
+        "type": "burma",
+        "burma": {
+          "kind": "kyiwaing",
+          "mandalay": 0.42,
+          "sustain": 0.64,
+          "spread": 0.62,
+          "hsaing": 0.58,
+          "bite": 0.6,
+          "teak": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 70ms 0.64 160ms"
+  }
+}
