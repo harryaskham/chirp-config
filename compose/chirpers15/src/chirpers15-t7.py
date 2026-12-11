@@ -315,7 +315,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v4 ('Sump & Razor') on live z123 pin a397d3d9 (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v5 ('Sump & Razor') on live z123 pin a397d3d9 (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -624,7 +624,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-vinyl-bed-a",
-                "gain": "-16.6dB",
+                "gain": "-12.2dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -641,7 +641,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-cassette-bed-b",
-                "gain": "-18.0dB",
+                "gain": "-13.4dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -674,7 +674,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-subvoid-bed-c",
-                "gain": "-17.2dB",
+                "gain": "-12.8dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
