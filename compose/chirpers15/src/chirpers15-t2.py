@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate chirpers15-t2 v13: 'Cellar Ink & Bent Clockwork' (Crooked Wax, live z124 64679dba, ZERO vocals).
+"""Generate chirpers15-t2 v14: 'Cellar Ink & Bent Clockwork' (Crooked Wax, live z125 93f57882, ZERO vocals).
 
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t2:
 - Preserves t2's exact 7-section 276-beat form (86/74/94/86 bpm, C# harmonic minor / Em / F#m),
   its Bent Clockwork clavicytherium signature, exact Hook B == Hook B' recurrence, Swamp C Cobweb
-  b2-turn callback, Switch-Up D beat-switch, and all 4 live z124 engines (cumbia/mapuche/palmwine/forro).
+  b2-turn callback, Switch-Up D beat-switch, and all 4 live z125 engines (himalaya/kandy/sahara/candombe).
 - Strips stacked legacy reverb/freeze walls down to 22 razor-sharp MPC-choked voices with 18-38 ms
   release gates, real dead-air rests inside every bar, and a dark cellar master curve (<320 Hz centroid,
   <2.2% power above 3 kHz, wide GhostTown frame range and space >= 12 dB).
@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Forro Sanfona dark MPC bellows stabs in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_forro_sanfona_z124",
+        "name": "hook_himalaya_dramyin_z125",
         "patch": {
-            "synth": {"layers": [{"type": "forro", "forro": {"kind": "sanfona", "sertao": 0.18, "sustain": 0.48, "spread": 0.54, "baiao": 0.56, "bite": 0.52, "cedar": 0.70}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "dramyin", "breath": 0.62, "ornament": 0.48, "bite": 0.54, "ridge": 0.18, "sustain": 0.46, "spread": 0.54}}], "amp": "3ms 0 1 22ms"},
             "fx": [{"type": "lofibox", "kind": "sp303", "wobble": 0.38, "age": 0.50, "tone": 0.46, "noise": 0.0, "spread": 0.34, "mix": 0.64}],
         },
         "gain": "-8.5dB",
@@ -451,36 +451,36 @@ tracks = [
     },
     # 17. Swamp Breakdown C: live z124 Cumbia Gaitahembra sparse dark reed cries (26ms gate)
     {
-        "name": "swamp_cumbia_gaitahembra_z124",
+        "name": "swamp_kandy_horanawa_z125",
         "patch": {
-            "synth": {"layers": [{"type": "cumbia", "cumbia": {"kind": "gaitahembra", "plaza": 0.16, "sustain": 0.44, "spread": 0.50, "cadence": 0.52, "bite": 0.48, "cedar": 0.72}}], "amp": "4ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "kandy", "kandy": {"kind": "horanawa", "perahera": 0.16, "sustain": 0.44, "spread": 0.50, "tala": 0.52, "bite": 0.48, "kohomba": 0.70}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b " + rest(120),
     },
     # 18. Swamp Breakdown C: live z124 Mapuche Trutruka subterranean horn blasts (28ms gate)
     {
-        "name": "swamp_mapuche_trutruka_z124",
+        "name": "swamp_sahara_tehardent_z125",
         "patch": {
-            "synth": {"layers": [{"type": "mapuche", "mapuche": {"kind": "trutruka", "breath": 0.54, "tremor": 0.44, "grit": 0.56, "andes": 0.18, "sustain": 0.48, "spread": 0.48}}], "amp": "6ms 0 1 28ms"},
+            "synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tehardent", "sand": 0.56, "slide": 0.48, "bite": 0.56, "dunes": 0.18, "sustain": 0.46, "spread": 0.48}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b " + rest(120),
     },
     # 19. Switch-Up D (94 bpm, F# Minor): live z124 Palmwine Gome punchy bass box slaps (24ms gate)
     {
-        "name": "switch_palmwine_gome_z124",
+        "name": "switch_candombe_tamborpiano_z125",
         "patch": {
-            "synth": {"layers": [{"type": "palmwine", "palmwine": {"kind": "gome", "verandah": 0.18, "sustain": 0.44, "spread": 0.44, "lilt": 0.58, "bite": 0.60, "mahogany": 0.72}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "candombe", "candombe": {"kind": "tamborpiano", "barrio": 0.18, "sustain": 0.44, "spread": 0.44, "llamada": 0.58, "bite": 0.60, "ceibo": 0.72}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-8.5dB",
         "score": rest(156) + ("F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b " * 6) + rest(72),
     },
     # 20. Switch-Up D: live z124 Forro Rabeca gritty bowed stabs (22ms gate)
     {
-        "name": "switch_forro_rabeca_z124",
+        "name": "switch_himalaya_piwang_z125",
         "patch": {
-            "synth": {"layers": [{"type": "forro", "forro": {"kind": "rabeca", "sertao": 0.18, "sustain": 0.42, "spread": 0.52, "baiao": 0.58, "bite": 0.62, "cedar": 0.68}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "piwang", "breath": 0.60, "ornament": 0.48, "bite": 0.58, "ridge": 0.18, "sustain": 0.42, "spread": 0.52}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.0dB",
         "score": rest(156) + ("F#3/0.45b@0.78 r/3.55b A3/0.45b@0.76 r/1.55b G#3/0.45b@0.74 r/1.55b " * 6) + rest(72),
@@ -552,10 +552,10 @@ song = {
                 "bands": [
                     {"kind": "highpass", "cutoff": "34Hz", "q": 0.707},
                     {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+4.2dB"},
-                    {"kind": "peak", "cutoff": "142Hz", "q": 1.1, "gain": "-7.0dB"},
+                    {"kind": "peak", "cutoff": "142Hz", "q": 1.1, "gain": "-8.0dB"},
                     {"kind": "peak", "cutoff": "245Hz", "q": 0.78, "gain": "-6.9dB"},
                     {"kind": "peak", "cutoff": "500Hz", "q": 0.65, "gain": "-6.0dB"},
-                    {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "+1.2dB"},
+                    {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "-0.6dB"},
                 ],
             },
             {"type": "gain", "gain": "+10.2dB"},

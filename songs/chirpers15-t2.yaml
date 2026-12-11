@@ -59,7 +59,7 @@
             "kind": "peak",
             "cutoff": "142Hz",
             "q": 1.1,
-            "gain": "-7.0dB"
+            "gain": "-8.0dB"
           },
           {
             "kind": "peak",
@@ -77,7 +77,7 @@
             "kind": "highshelf",
             "cutoff": "3800Hz",
             "q": 0.707,
-            "gain": "+1.2dB"
+            "gain": "-0.6dB"
           }
         ]
       },
@@ -482,20 +482,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_forro_sanfona_z124",
+      "name": "hook_himalaya_dramyin_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "forro",
-              "forro": {
-                "kind": "sanfona",
-                "sertao": 0.18,
-                "sustain": 0.48,
-                "spread": 0.54,
-                "baiao": 0.56,
-                "bite": 0.52,
-                "cedar": 0.7
+              "type": "himalaya",
+              "himalaya": {
+                "kind": "dramyin",
+                "breath": 0.62,
+                "ornament": 0.48,
+                "bite": 0.54,
+                "ridge": 0.18,
+                "sustain": 0.46,
+                "spread": 0.54
               }
             }
           ],
@@ -572,20 +572,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_cumbia_gaitahembra_z124",
+      "name": "swamp_kandy_horanawa_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "cumbia",
-              "cumbia": {
-                "kind": "gaitahembra",
-                "plaza": 0.16,
+              "type": "kandy",
+              "kandy": {
+                "kind": "horanawa",
+                "perahera": 0.16,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "cadence": 0.52,
+                "tala": 0.52,
                 "bite": 0.48,
-                "cedar": 0.72
+                "kohomba": 0.7
               }
             }
           ],
@@ -596,44 +596,44 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_mapuche_trutruka_z124",
+      "name": "swamp_sahara_tehardent_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "mapuche",
-              "mapuche": {
-                "kind": "trutruka",
-                "breath": 0.54,
-                "tremor": 0.44,
-                "grit": 0.56,
-                "andes": 0.18,
-                "sustain": 0.48,
+              "type": "sahara",
+              "sahara": {
+                "kind": "tehardent",
+                "sand": 0.56,
+                "slide": 0.48,
+                "bite": 0.56,
+                "dunes": 0.18,
+                "sustain": 0.46,
                 "spread": 0.48
               }
             }
           ],
-          "amp": "6ms 0 1 28ms"
+          "amp": "4ms 0 1 26ms"
         }
       },
       "gain": "-9.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_palmwine_gome_z124",
+      "name": "switch_candombe_tamborpiano_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "palmwine",
-              "palmwine": {
-                "kind": "gome",
-                "verandah": 0.18,
+              "type": "candombe",
+              "candombe": {
+                "kind": "tamborpiano",
+                "barrio": 0.18,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "lilt": 0.58,
+                "llamada": 0.58,
                 "bite": 0.6,
-                "mahogany": 0.72
+                "ceibo": 0.72
               }
             }
           ],
@@ -644,24 +644,24 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_forro_rabeca_z124",
+      "name": "switch_himalaya_piwang_z125",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "forro",
-              "forro": {
-                "kind": "rabeca",
-                "sertao": 0.18,
+              "type": "himalaya",
+              "himalaya": {
+                "kind": "piwang",
+                "breath": 0.6,
+                "ornament": 0.48,
+                "bite": 0.58,
+                "ridge": 0.18,
                 "sustain": 0.42,
-                "spread": 0.52,
-                "baiao": 0.58,
-                "bite": 0.62,
-                "cedar": 0.68
+                "spread": 0.52
               }
             }
           ],
-          "amp": "3ms 0 1 22ms"
+          "amp": "4ms 0 1 24ms"
         }
       },
       "gain": "-10.0dB",
