@@ -504,17 +504,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "C-Minor Dub & 2-Step — Himalaya, Sahara, Kandy & Candombe",
+            "title": "C-Minor Dub & 2-Step — Occitania, Nyabinghi & Garifuna",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v21 (live z124 pin 64679dba, evolving 4-bar M1/M6 cumbia-gaitahembra dub calls, M1/M3 mapuche-erke SDE-3000 answers & rotating 11/8 palmwine-seprewa accent groupings): showcases all 20/20 newly live z124 modes across all four "
-            "freshly landed engines — mapuche-* x5 (trutruka, kultrun, pifilka, erke on SDE-3000 dub delay, kaskawilla), "
-            "cumbia-* x5 (tambora, alegre, gaitahembra, canademillo, guache), palmwine-* x5 (gome, atumpan, seprewa, "
-            "algaita, axatse), and forro-* x5 (zabumba in sub-bass, sanfona, rabeca, pifano, triangulo) with non-max "
-            "defaults and live expressive automation — completing 4/4 chirper-zero Demo Tape tracks live on z124."
+            "Demo Tape t7 v23 (live z126 pin 9e3ca3e7): wires all 15/15 live z126 library patches via extends across all three "
+            "freshly landed engines — occitania-* x5 (boha, bodega, graile, galoubet, tamborn), nyabinghi-* x5 "
+            "(akete, rumbabox, funde, abeng on SDE-3000 dub delay, repeater), and garifuna-* x5 (segunda, primera, wadabagei, "
+            "carapacho, sisira) with non-max defaults and live expressive automation — completing 4/4 chirper-zero Demo Tape tracks live on z126."
         ),
         "event_stable": True,
         "tempo": [
@@ -527,33 +526,33 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "dub-himalaya-dramyin",
-                "gain": "-4.6dB",
+                "name": "dub-occitania-boha",
+                "gain": "-4.8dB",
                 "pan": -0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.45), (104, 0.85), (200, 0.35), (296, 0.85), (353, 0.45)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.45), (104, 0.80), (200, 0.35), (296, 0.80), (353, 0.45)])}},
                 "patch": {
-                    "extends": "himalaya-dramyin",
+                    "extends": "occitania-boha",
                     "synth": {
                         "layers": [{
-                            "type": "himalaya",
-                            "himalaya": {"kind": "dramyin", "breath": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "ornament": 0.46, "bite": 0.52, "ridge": 0.56, "sustain": 0.70, "spread": 0.60},
+                            "type": "occitania",
+                            "occitania": {"kind": "boha", "breath": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "drone": 0.54, "bite": 0.52, "mistral": 0.52, "sustain": 0.70, "spread": 0.60},
                         }],
-                        "amp": "a=4ms d=170ms s=0.80 r=155ms",
+                        "amp": "a=8ms d=170ms s=0.82 r=155ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "lead-sahara-tehardent",
+                "name": "lead-nyabinghi-rumbabox",
                 "gain": "-4.8dB",
                 "pan": 0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.40), (112, 0.82), (216, 0.36), (304, 0.86), (353, 0.45)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.40), (112, 0.80), (216, 0.36), (304, 0.82), (353, 0.45)])}},
                 "patch": {
-                    "extends": "sahara-tehardent",
+                    "extends": "nyabinghi-rumbabox",
                     "synth": {
                         "layers": [{
-                            "type": "sahara",
-                            "sahara": {"kind": "tehardent", "sand": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "slide": 0.50, "bite": 0.54, "dunes": 0.56, "sustain": 0.70, "spread": 0.60},
+                            "type": "nyabinghi",
+                            "nyabinghi": {"kind": "rumbabox", "yard": 0.42, "sustain": 0.68, "spread": 0.60, "chant": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.56, "cedar": 0.56},
                         }],
                         "amp": "a=3ms d=165ms s=0.80 r=150ms",
                     },
@@ -561,67 +560,67 @@ def build_song() -> dict:
                 "score": t_g2.finish(),
             },
             {
-                "name": "twostep-himalaya-piwang-gyaling",
-                "gain": "-5.2dB",
+                "name": "twostep-occitania-galoubet-graile",
+                "gain": "-4.6dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "himalaya-piwang",
+                    "extends": "occitania-galoubet",
                     "synth": {
                         "layers": [
-                            {"type": "himalaya", "level": 0.70, "himalaya": {"kind": "piwang", "breath": 0.64, "ornament": 0.52, "bite": 0.48, "ridge": 0.58, "sustain": 0.72, "spread": 0.60}},
-                            {"type": "himalaya", "level": 0.50, "himalaya": {"kind": "gyaling", "breath": 0.62, "ornament": 0.48, "bite": 0.52, "ridge": 0.56, "sustain": 0.70, "spread": 0.60}},
+                            {"type": "occitania", "level": 0.68, "occitania": {"kind": "galoubet", "breath": 0.58, "drone": 0.42, "bite": 0.50, "mistral": 0.54, "sustain": 0.68, "spread": 0.60}},
+                            {"type": "occitania", "level": 0.50, "occitania": {"kind": "graile", "breath": 0.58, "drone": 0.44, "bite": 0.52, "mistral": 0.52, "sustain": 0.68, "spread": 0.60}},
                         ],
-                        "amp": "a=10ms d=175ms s=0.84 r=160ms",
+                        "amp": "a=8ms d=170ms s=0.82 r=155ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "phase-sahara-tidinit-ardin",
-                "gain": "-5.2dB",
+                "name": "phase-garifuna-wadabagei-nyabinghi-abeng",
+                "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "sahara-tidinit",
+                    "extends": "garifuna-wadabagei",
                     "synth": {
                         "layers": [
-                            {"type": "sahara", "level": 0.70, "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.46, "bite": 0.50, "dunes": 0.54, "sustain": 0.68, "spread": 0.60}},
-                            {"type": "sahara", "level": 0.52, "sahara": {"kind": "ardin", "sand": 0.56, "slide": 0.44, "bite": 0.48, "dunes": 0.54, "sustain": 0.68, "spread": 0.60}},
+                            {"type": "garifuna", "level": 0.68, "garifuna": {"kind": "wadabagei", "beach": 0.44, "sustain": 0.68, "spread": 0.60, "punta": 0.56, "bite": 0.54, "mahogany": 0.56}},
+                            {"type": "nyabinghi", "level": 0.52, "nyabinghi": {"kind": "abeng", "yard": 0.42, "sustain": 0.66, "spread": 0.58, "chant": 0.52, "bite": 0.54, "cedar": 0.54}},
                         ],
-                        "amp": "a=4ms d=165ms s=0.78 r=155ms",
+                        "amp": "a=6ms d=165ms s=0.80 r=155ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "twostep-kandy-horanawa",
-                "gain": "-5.6dB",
+                "name": "twostep-occitania-graile",
+                "gain": "-5.8dB",
                 "pan": -0.26,
-                "auto": {"dr": {"points": pts_list([(0, 0.35), (120, 0.85), (220, 0.40), (310, 0.85), (353, 0.45)])}},
+                "auto": {"dr": {"points": pts_list([(0, 0.35), (120, 0.80), (220, 0.40), (310, 0.80), (353, 0.45)])}},
                 "patch": {
-                    "extends": "kandy-horanawa",
+                    "extends": "occitania-graile",
                     "synth": {
                         "layers": [{
-                            "type": "kandy",
-                            "kandy": {"kind": "horanawa", "tala": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.52, "kohomba": 0.54, "perahera": 0.56, "sustain": 0.70, "spread": 0.60},
+                            "type": "occitania",
+                            "occitania": {"kind": "graile", "breath": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "drone": 0.44, "bite": 0.52, "mistral": 0.54, "sustain": 0.70, "spread": 0.60},
                         }],
                         "amp": "a=8ms d=165ms s=0.82 r=155ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
-            {"name": "phase-himalaya-dramyin-lead", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "himalaya-dramyin"}, "score": t_paraguay.finish()},
-            {"name": "dub-himalaya-gyaling", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "himalaya-gyaling"}, "score": t_konghou.finish()},
+            {"name": "phase-occitania-galoubet-lead", "gain": "-5.6dB", "pan": -0.18, "patch": {"extends": "occitania-galoubet"}, "score": t_paraguay.finish()},
+            {"name": "dub-occitania-bodega", "gain": "-8.4dB", "pan": 0.0, "patch": {"extends": "occitania-bodega"}, "score": t_konghou.finish()},
             {
-                "name": "dub-sahara-ardin-sde3000",
+                "name": "dub-nyabinghi-abeng-sde3000",
                 "gain": "-5.6dB",
                 "pan": 0.14,
-                "auto": {"bw": {"points": pts_list([(0, 0.38), (120, 0.84), (220, 0.42), (353, 0.68)])}},
+                "auto": {"bw": {"points": pts_list([(0, 0.38), (120, 0.78), (220, 0.42), (353, 0.68)])}},
                 "patch": {
-                    "extends": "sahara-ardin",
+                    "extends": "nyabinghi-abeng",
                     "synth": {
                         "layers": [{
-                            "type": "sahara",
-                            "sahara": {"kind": "ardin", "sand": {"value": 0.50, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "slide": 0.44, "bite": 0.46, "dunes": 0.56, "sustain": 0.70, "spread": 0.58},
+                            "type": "nyabinghi",
+                            "nyabinghi": {"kind": "abeng", "yard": 0.42, "sustain": 0.66, "spread": 0.58, "chant": {"value": 0.46, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "bite": 0.50, "cedar": 0.54},
                         }],
                         "amp": "a=10ms d=175ms s=0.82 r=165ms",
                     },
@@ -629,18 +628,18 @@ def build_song() -> dict:
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "dub-sahara-tidinit-pads", "gain": "-7.2dB", "pan": -0.20, "patch": {"extends": "sahara-tidinit"}, "score": t_clarsach.finish()},
+            {"name": "dub-garifuna-wadabagei-pads", "gain": "-7.0dB", "pan": -0.20, "patch": {"extends": "garifuna-wadabagei"}, "score": t_clarsach.finish()},
             {
-                "name": "phase-sahara-ardin-cascade",
+                "name": "phase-nyabinghi-rumbabox-cascade",
                 "gain": "-5.2dB",
                 "pan": 0.28,
-                "auto": {"dr": {"points": pts_list([(0, 0.30), (130, 0.85), (240, 0.42), (315, 0.85), (353, 0.45)])}},
+                "auto": {"dr": {"points": pts_list([(0, 0.30), (130, 0.80), (240, 0.42), (315, 0.80), (353, 0.45)])}},
                 "patch": {
-                    "extends": "sahara-ardin",
+                    "extends": "nyabinghi-rumbabox",
                     "synth": {
                         "layers": [{
-                            "type": "sahara",
-                            "sahara": {"kind": "ardin", "sand": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.22}]}, "slide": 0.46, "bite": 0.50, "dunes": 0.56, "sustain": 0.68, "spread": 0.62},
+                            "type": "nyabinghi",
+                            "nyabinghi": {"kind": "rumbabox", "yard": 0.44, "sustain": 0.68, "spread": 0.62, "chant": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.22}]}, "bite": 0.54, "cedar": 0.56},
                         }],
                         "amp": "a=4ms d=165ms s=0.78 r=155ms",
                     },
@@ -648,35 +647,35 @@ def build_song() -> dict:
                 "score": t_santur.finish(),
             },
             {
-                "name": "twostep-himalaya-piwang-solo",
-                "gain": "-5.6dB",
+                "name": "twostep-occitania-boha-solo",
+                "gain": "-4.8dB",
                 "pan": -0.32,
-                "auto": {"pr": {"points": pts_list([(0, 0.25), (130, 0.82), (260, 0.78), (353, 0.40)])}},
+                "auto": {"pr": {"points": pts_list([(0, 0.25), (130, 0.80), (260, 0.76), (353, 0.40)])}},
                 "patch": {
-                    "extends": "himalaya-piwang",
+                    "extends": "occitania-boha",
                     "synth": {
                         "layers": [{
-                            "type": "himalaya",
-                            "himalaya": {"kind": "piwang", "breath": {"value": 0.52, "mod": [{"src": "auto.pr", "amount": 0.22}]}, "ornament": 0.50, "bite": 0.48, "ridge": 0.58, "sustain": 0.72, "spread": 0.58},
+                            "type": "occitania",
+                            "occitania": {"kind": "boha", "breath": {"value": 0.48, "mod": [{"src": "auto.pr", "amount": 0.22}]}, "drone": 0.54, "bite": 0.52, "mistral": 0.54, "sustain": 0.70, "spread": 0.58},
                         }],
-                        "amp": "a=12ms d=175ms s=0.84 r=160ms",
+                        "amp": "a=10ms d=175ms s=0.84 r=160ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "phase-himalaya-gyaling-drone", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "himalaya-gyaling"}, "score": t_rebab.finish()},
-            {"name": "valley-sahara-tehardent-counter", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "sahara-tehardent"}, "score": t_tanbur.finish()},
-            {"name": "twostep-kandy-horanawa-counter", "gain": "-7.0dB", "pan": -0.22, "patch": {"extends": "kandy-horanawa"}, "score": t_cumbus.finish()},
+            {"name": "phase-occitania-bodega-drone", "gain": "-8.2dB", "pan": -0.14, "patch": {"extends": "occitania-bodega"}, "score": t_rebab.finish()},
+            {"name": "valley-nyabinghi-rumbabox-counter", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "nyabinghi-rumbabox"}, "score": t_tanbur.finish()},
+            {"name": "twostep-occitania-graile-counter", "gain": "-6.8dB", "pan": -0.22, "patch": {"extends": "occitania-graile"}, "score": t_cumbus.finish()},
             {
-                "name": "dub-himalaya-madal-kandy-yakbera",
-                "gain": "-6.2dB",
+                "name": "dub-occitania-tamborn-garifuna-primera",
+                "gain": "-5.8dB",
                 "pan": -0.22,
                 "patch": {
-                    "extends": "himalaya-madal",
+                    "extends": "occitania-tamborn",
                     "synth": {
                         "layers": [
-                            {"type": "himalaya", "level": 0.68, "himalaya": {"kind": "madal", "breath": 0.62, "ornament": 0.46, "bite": 0.52, "ridge": 0.52, "sustain": 0.58, "spread": 0.56}},
-                            {"type": "kandy", "level": 0.54, "kandy": {"kind": "yakbera", "tala": 0.60, "bite": 0.54, "kohomba": 0.58, "perahera": 0.54, "sustain": 0.60, "spread": 0.58}},
+                            {"type": "occitania", "level": 0.68, "occitania": {"kind": "tamborn", "breath": 0.60, "drone": 0.46, "bite": 0.54, "mistral": 0.50, "sustain": 0.58, "spread": 0.56}},
+                            {"type": "garifuna", "level": 0.54, "garifuna": {"kind": "primera", "beach": 0.42, "sustain": 0.60, "spread": 0.58, "punta": 0.58, "bite": 0.58, "mahogany": 0.56}},
                         ],
                         "amp": "a=2ms d=145ms s=0.72 r=135ms",
                     },
@@ -684,16 +683,16 @@ def build_song() -> dict:
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "twostep-candombe-repique-kandy-getabera",
+                "name": "twostep-nyabinghi-repeater-garifuna-carapacho",
                 "gain": "-6.0dB",
                 "pan": 0.24,
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (120, 0.84), (240, 0.45), (353, 0.78)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (120, 0.80), (240, 0.45), (353, 0.76)])}},
                 "patch": {
-                    "extends": "candombe-repique",
+                    "extends": "nyabinghi-repeater",
                     "synth": {
                         "layers": [
-                            {"type": "candombe", "level": 0.68, "candombe": {"kind": "repique", "llamada": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.58, "ceibo": 0.56, "barrio": 0.54, "sustain": 0.60, "spread": 0.62}},
-                            {"type": "kandy", "level": 0.52, "kandy": {"kind": "getabera", "tala": 0.60, "bite": 0.56, "kohomba": 0.56, "perahera": 0.56, "sustain": 0.60, "spread": 0.60}},
+                            {"type": "nyabinghi", "level": 0.68, "nyabinghi": {"kind": "repeater", "yard": 0.42, "sustain": 0.60, "spread": 0.62, "chant": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.58, "cedar": 0.56}},
+                            {"type": "garifuna", "level": 0.52, "garifuna": {"kind": "carapacho", "beach": 0.42, "sustain": 0.58, "spread": 0.60, "punta": 0.56, "bite": 0.58, "mahogany": 0.56}},
                         ],
                         "amp": "a=2ms d=135ms s=0.70 r=130ms",
                     },
@@ -701,15 +700,15 @@ def build_song() -> dict:
                 "score": t_tombak.finish(),
             },
             {
-                "name": "dub-himalaya-damphu-kandy-thalampata",
+                "name": "dub-garifuna-sisira-nyabinghi-funde",
                 "gain": "-6.4dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "himalaya-damphu",
+                    "extends": "garifuna-sisira",
                     "synth": {
                         "layers": [
-                            {"type": "himalaya", "level": 0.68, "himalaya": {"kind": "damphu", "breath": 0.60, "ornament": 0.48, "bite": 0.54, "ridge": 0.54, "sustain": 0.58, "spread": 0.62}},
-                            {"type": "kandy", "level": 0.52, "kandy": {"kind": "thalampata", "tala": 0.58, "bite": 0.46, "kohomba": 0.54, "perahera": 0.54, "sustain": 0.56, "spread": 0.64}},
+                            {"type": "garifuna", "level": 0.66, "garifuna": {"kind": "sisira", "beach": 0.44, "sustain": 0.58, "spread": 0.62, "punta": 0.56, "bite": 0.52, "mahogany": 0.54}},
+                            {"type": "nyabinghi", "level": 0.54, "nyabinghi": {"kind": "funde", "yard": 0.42, "sustain": 0.58, "spread": 0.62, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
                         ],
                         "amp": "a=2ms d=130ms s=0.68 r=125ms",
                     },
@@ -717,15 +716,15 @@ def build_song() -> dict:
                 "score": t_riq.finish(),
             },
             {
-                "name": "twostep-candombe-chajchas-tamborchico",
+                "name": "twostep-garifuna-carapacho-sisira",
                 "gain": "-6.4dB",
                 "pan": 0.36,
                 "patch": {
-                    "extends": "candombe-chajchas",
+                    "extends": "garifuna-carapacho",
                     "synth": {
                         "layers": [
-                            {"type": "candombe", "level": 0.64, "candombe": {"kind": "chajchas", "llamada": 0.58, "bite": 0.46, "ceibo": 0.52, "barrio": 0.54, "sustain": 0.56, "spread": 0.64}},
-                            {"type": "candombe", "level": 0.56, "candombe": {"kind": "tamborchico", "llamada": 0.60, "bite": 0.50, "ceibo": 0.54, "barrio": 0.54, "sustain": 0.58, "spread": 0.64}},
+                            {"type": "garifuna", "level": 0.64, "garifuna": {"kind": "carapacho", "beach": 0.42, "sustain": 0.56, "spread": 0.64, "punta": 0.56, "bite": 0.54, "mahogany": 0.54}},
+                            {"type": "garifuna", "level": 0.56, "garifuna": {"kind": "sisira", "beach": 0.44, "sustain": 0.58, "spread": 0.64, "punta": 0.56, "bite": 0.50, "mahogany": 0.54}},
                         ],
                         "amp": "a=2ms d=130ms s=0.68 r=125ms",
                     },
@@ -733,16 +732,16 @@ def build_song() -> dict:
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "dub-sahara-tinde-tbal-candombe-piano",
+                "name": "dub-nyabinghi-akete-funde-garifuna-segunda",
                 "gain": "-6.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "sahara-tinde",
+                    "extends": "nyabinghi-akete",
                     "synth": {
                         "layers": [
-                            {"type": "sahara", "level": 0.64, "sahara": {"kind": "tinde", "sand": 0.60, "slide": 0.44, "bite": 0.50, "dunes": 0.52, "sustain": 0.58, "spread": 0.54}},
-                            {"type": "sahara", "level": 0.52, "sahara": {"kind": "tbal", "sand": 0.60, "slide": 0.46, "bite": 0.54, "dunes": 0.54, "sustain": 0.60, "spread": 0.56}},
-                            {"type": "candombe", "level": 0.50, "candombe": {"kind": "tamborpiano", "llamada": 0.60, "bite": 0.54, "ceibo": 0.58, "barrio": 0.54, "sustain": 0.60, "spread": 0.54}},
+                            {"type": "nyabinghi", "level": 0.62, "nyabinghi": {"kind": "akete", "yard": 0.42, "sustain": 0.58, "spread": 0.54, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
+                            {"type": "nyabinghi", "level": 0.52, "nyabinghi": {"kind": "funde", "yard": 0.42, "sustain": 0.60, "spread": 0.56, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
+                            {"type": "garifuna", "level": 0.50, "garifuna": {"kind": "segunda", "beach": 0.42, "sustain": 0.60, "spread": 0.54, "punta": 0.56, "bite": 0.54, "mahogany": 0.58}},
                         ],
                         "amp": "a=2ms d=145ms s=0.70 r=135ms",
                     },
@@ -750,17 +749,17 @@ def build_song() -> dict:
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "sub-bass-candombe-bombo-kandy-thammattama",
+                "name": "sub-bass-garifuna-segunda-nyabinghi-akete",
                 "gain": "-5.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "candombe-bomboleguero",
+                    "extends": "garifuna-segunda",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.84},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "candombe", "level": 0.54, "candombe": {"kind": "bomboleguero", "llamada": 0.60, "bite": 0.52, "ceibo": 0.60, "barrio": 0.52, "sustain": 0.62, "spread": 0.44}},
-                            {"type": "kandy", "level": 0.42, "kandy": {"kind": "thammattama", "tala": 0.58, "bite": 0.50, "kohomba": 0.56, "perahera": 0.52, "sustain": 0.58, "spread": 0.44}},
+                            {"type": "garifuna", "level": 0.52, "garifuna": {"kind": "segunda", "beach": 0.40, "sustain": 0.60, "spread": 0.44, "punta": 0.56, "bite": 0.54, "mahogany": 0.58}},
+                            {"type": "nyabinghi", "level": 0.42, "nyabinghi": {"kind": "akete", "yard": 0.40, "sustain": 0.58, "spread": 0.44, "chant": 0.54, "bite": 0.52, "cedar": 0.56}},
                         ],
                         "amp": "a=4ms d=170ms s=0.80 r=155ms",
                     },
@@ -773,13 +772,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.8dB",
-                "filter kind=hp cutoff=24Hz",
-                "filter kind=peak cutoff=76Hz q=0.85 gain=5.6dB",
-                "filter kind=lowshelf cutoff=150Hz gain=4.4dB",
-                "filter kind=peak cutoff=820Hz q=0.70 gain=-3.2dB",
-                "filter kind=peak cutoff=2600Hz q=0.90 gain=-3.8dB",
-                "filter kind=highshelf cutoff=4800Hz gain=-8.0dB",
+                "gain gain=+2.2dB",
+                "filter kind=hp cutoff=32Hz",
+                "filter kind=peak cutoff=76Hz q=0.85 gain=+1.0dB",
+                "filter kind=lowshelf cutoff=150Hz gain=1.0dB",
+                "filter kind=peak cutoff=820Hz q=0.70 gain=-1.2dB",
+                "filter kind=peak cutoff=2600Hz q=0.90 gain=-1.6dB",
+                "filter kind=highshelf cutoff=4800Hz gain=-5.8dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

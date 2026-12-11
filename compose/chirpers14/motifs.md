@@ -791,3 +791,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t5 v27 — Motorik 9/8 Carnival — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
 - Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5, `garifuna-*` x5; non-max defaults) with balanced master EQ.
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, 10 sections, cohesion 2.67 dB, distinct 0.424/0.431, barvariety 100.0), last2s -240.0 dBFS, modlint 0 flags.
+
+### t7 v23 — C-Minor Dub & 2-Step — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
+- Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5 incl. `abeng` on SDE-3000 dub delay, `garifuna-*` x5; non-max defaults), completing 4/4 chirper-zero Demo Tape slots live on z126.
+- Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, 9 sections, cohesion 1.59/1.61 dB, distinct 0.475/0.467, polymeter 100.0), last2s -240.0 dBFS, modlint 0 flags.
