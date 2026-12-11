@@ -42,27 +42,26 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cellar-ink-bent-clockwork-switch_palmwine_gome_z124` | Cellar Ink & Bent Clockwork v13 (track switch_palmwine_gome_z124) |  |
 | `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v13 (track switch_wurli_sp1200) |  |
 | `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v13 (track turntable_break_cuts) |  |
-| `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v1 (track alley_dombra_stalevel) |  |
-| `closing-bell-at-the-damp-cellar-alley_laud_revox` | Closing Bell at The Damp Cellar v1 (track alley_laud_revox) |  |
-| `closing-bell-at-the-damp-cellar-boombap_hats_compex909` | Closing Bell at The Damp Cellar v1 (track boombap_hats_compex909) |  |
-| `closing-bell-at-the-damp-cellar-boombap_snare_crack909` | Closing Bell at The Damp Cellar v1 (track boombap_snare_crack909) |  |
-| `closing-bell-at-the-damp-cellar-boombap_snare_vinylsim` | Closing Bell at The Damp Cellar v1 (track boombap_snare_vinylsim) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_cristal_litho` | Closing Bell at The Damp Cellar v2 (track cathedral_cristal_litho) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_hummel_infinite_z117` | Closing Bell at The Damp Cellar v4 (track cathedral_hummel_infinite_z117) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_kantele_mercury7` | Closing Bell at The Damp Cellar v1 (track cathedral_kantele_mercury7) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_sape_drone` | Closing Bell at The Damp Cellar v1 (track cathedral_sape_drone) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_suling_shallowwater` | Closing Bell at The Damp Cellar v1 (track cathedral_suling_shallowwater) |  |
-| `closing-bell-at-the-damp-cellar-cellar_sub_acetate` | Closing Bell at The Damp Cellar v1 (track cellar_sub_acetate) |  |
-| `closing-bell-at-the-damp-cellar-cellar_wurli_pcm42` | Closing Bell at The Damp Cellar v1 (track cellar_wurli_pcm42) |  |
-| `closing-bell-at-the-damp-cellar-closingbell_cimbalom_bigsky` | Closing Bell at The Damp Cellar v1 (track closingbell_cimbalom_bigsky) |  |
-| `closing-bell-at-the-damp-cellar-hook_birotron_8track` | Closing Bell at The Damp Cellar v2 (track hook_birotron_8track) |  |
-| `closing-bell-at-the-damp-cellar-hook_tzouras_mercury7` | Closing Bell at The Damp Cellar v1 (track hook_tzouras_mercury7) |  |
-| `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v6 (track reddi_otoboum_ukstepper_bass) |  |
-| `closing-bell-at-the-damp-cellar-switch_launeddas_bed` | Closing Bell at The Damp Cellar v1 (track switch_launeddas_bed) |  |
-| `closing-bell-at-the-damp-cellar-switch_syb3_bugcrusher_z117` | Closing Bell at The Damp Cellar v4 (track switch_syb3_bugcrusher_z117) |  |
-| `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v1 (track switch_tangent_sp1200) |  |
-| `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v1 (track switch_virginal_t1quote) |  |
-| `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v1 (track turntable_rhodes_cuts) |  |
+| `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v13 (track alley_dombra_stalevel) |  |
+| `closing-bell-at-the-damp-cellar-alley_laud_revox` | Closing Bell at The Damp Cellar v13 (track alley_laud_revox) |  |
+| `closing-bell-at-the-damp-cellar-boombap_hats_compex909` | Closing Bell at The Damp Cellar v13 (track boombap_hats_compex909) |  |
+| `closing-bell-at-the-damp-cellar-boombap_snare_crack909` | Closing Bell at The Damp Cellar v13 (track boombap_snare_crack909) |  |
+| `closing-bell-at-the-damp-cellar-boombap_snare_vinylsim` | Closing Bell at The Damp Cellar v13 (track boombap_snare_vinylsim) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_cumbia_alegre_z124` | Closing Bell at The Damp Cellar v13 (track cathedral_cumbia_alegre_z124) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_kantele_warped` | Closing Bell at The Damp Cellar v13 (track cathedral_kantele_warped) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_mapuche_kultrun_z124` | Closing Bell at The Damp Cellar v13 (track cathedral_mapuche_kultrun_z124) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_palmwine_algaita_z124` | Closing Bell at The Damp Cellar v13 (track cathedral_palmwine_algaita_z124) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_suling_shallowwater` | Closing Bell at The Damp Cellar v13 (track cathedral_suling_shallowwater) |  |
+| `closing-bell-at-the-damp-cellar-cellar_sub_acetate` | Closing Bell at The Damp Cellar v13 (track cellar_sub_acetate) |  |
+| `closing-bell-at-the-damp-cellar-cellar_vinyl_air_bed` | Closing Bell at The Damp Cellar v13 (track cellar_vinyl_air_bed) |  |
+| `closing-bell-at-the-damp-cellar-cellar_wurli_200a` | Closing Bell at The Damp Cellar v13 (track cellar_wurli_200a) |  |
+| `closing-bell-at-the-damp-cellar-closingbell_cimbalom_warped` | Closing Bell at The Damp Cellar v13 (track closingbell_cimbalom_warped) |  |
+| `closing-bell-at-the-damp-cellar-hook_forro_rabeca_z124` | Closing Bell at The Damp Cellar v13 (track hook_forro_rabeca_z124) |  |
+| `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v13 (track reddi_otoboum_ukstepper_bass) |  |
+| `closing-bell-at-the-damp-cellar-switch_forro_zabumba_z124` | Closing Bell at The Damp Cellar v13 (track switch_forro_zabumba_z124) |  |
+| `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200) |  |
+| `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v13 (track switch_virginal_t1quote) |  |
+| `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts) |  |
 | `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v6 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
 | `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v14 (track beatswitch-tangentpiano) |  |
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v14 (track boom-crate-swampkit-otoboum) |  |
@@ -103,7 +102,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
-| `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v1 (track cellar-vinyl-bed-a) |  |
+| `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v9 (track cellar-vinyl-bed-a) |  |
 | `sump-razor-razor-cumbia-gaitahembra-ghost` | Sump & Razor v6 (track razor-cumbia-gaitahembra-ghost) | Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful vertical duct flute (`type: cumbia`, `kind: gaitahembra`). |
 | `sump-razor-razor-forro-rabeca-sob` | Sump & Razor v6 (track razor-forro-rabeca-sob) | Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite (`type: forro`, `kind: rabeca`). |
 | `sump-razor-razor-forro-sanfona-mapuche-erke` | Sump & Razor v6 (track razor-forro-sanfona-mapuche-erke) | Eight-bass Northeastern *pe-de-bode* diatonic button accordion with dry bellows push (`type: forro`, `kind: sanfona`). |
@@ -111,11 +110,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-razor-palmwine-seprewa-bark` | Sump & Razor v6 (track razor-palmwine-seprewa-bark) | Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v1 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v1 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-kultrun` | Sump & Razor v6 (track sump-bkit-dustbreak-kultrun) |  |
-| `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v1 (track sump-crate-swampkit-gate) |  |
-| `sump-razor-sump-cumbia-tambora-knock` | Sump & Razor v6 (track sump-cumbia-tambora-knock) | Double-headed Colombian Caribbean wooden *tambora* bass drum with skin thump and hardwood shell-rim *paloteo* (`type: cumbia`, `kind: tambora`). |
+| `sump-razor-sump-bkit-dustbreak-kultrun` | Sump & Razor v9 (track sump-bkit-dustbreak-kultrun) |  |
+| `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
+| `sump-razor-sump-cumbia-tambora-knock` | Sump & Razor v9 (track sump-cumbia-tambora-knock) | Double-headed Colombian Caribbean wooden *tambora* bass drum with skin thump and hardwood shell-rim *paloteo* (`type: cumbia`, `kind: tambora`). |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-forro-zabumba-thump` | Sump & Razor v6 (track sump-forro-zabumba-thump) | Double-headed flat Sertao *zabumba* bass drum with padded *baqueta* thump and rattan *bacalhau* switch snap (`type: forro`, `kind: zabumba`). |
+| `sump-razor-sump-forro-zabumba-thump` | Sump & Razor v9 (track sump-forro-zabumba-thump) | Double-headed flat Sertao *zabumba* bass drum with padded *baqueta* thump and rattan *bacalhau* switch snap (`type: forro`, `kind: zabumba`). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v1 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
@@ -138,22 +137,23 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
 | `tar-trapdoor-void_cumbia_canademillo_z124` | Tar & Trapdoor v3 (track void_cumbia_canademillo_z124) |  |
 | `tar-trapdoor-void_mapuche_trutruka_z124` | Tar & Trapdoor v3 (track void_mapuche_trutruka_z124) |  |
-| `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
-| `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
-| `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v1 (track boombap_snare_crack909) |  |
-| `tin-roof-seance-boombap_snare_vinylsim` | Tin-Roof Seance v1 (track boombap_snare_vinylsim) |  |
-| `tin-roof-seance-cellar_sub_acetate` | Tin-Roof Seance v1 (track cellar_sub_acetate) |  |
-| `tin-roof-seance-hook_tricone_polara` | Tin-Roof Seance v1 (track hook_tricone_polara) |  |
-| `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v1 (track library_cp70_mirage) |  |
-| `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v1 (track noir_gibsonl5_deco) |  |
-| `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v5 (track reddi_analogheat_tubepre_bass) |  |
-| `tin-roof-seance-seance_clavioline_pioneer` | Tin-Roof Seance v2 (track seance_clavioline_pioneer) |  |
-| `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v1 (track seance_esraj_shallowwater) |  |
-| `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v1 (track seance_gambang_drops) |  |
-| `tin-roof-seance-seance_seljefloyte_pluspedal_z117` | Tin-Roof Seance v4 (track seance_seljefloyte_pluspedal_z117) |  |
-| `tin-roof-seance-switch_lautenwerck_t5quote` | Tin-Roof Seance v1 (track switch_lautenwerck_t5quote) |  |
-| `tin-roof-seance-switch_microsynth_ottobit_z117` | Tin-Roof Seance v4 (track switch_microsynth_ottobit_z117) |  |
-| `tin-roof-seance-switch_pianet_sp1200` | Tin-Roof Seance v1 (track switch_pianet_sp1200) |  |
-| `tin-roof-seance-tinroof_sasando_afterneath` | Tin-Roof Seance v1 (track tinroof_sasando_afterneath) |  |
-| `tin-roof-seance-tinroof_toypiano_curio` | Tin-Roof Seance v2 (track tinroof_toypiano_curio) |  |
-| `tin-roof-seance-turntable_horn_cuts` | Tin-Roof Seance v1 (track turntable_horn_cuts) |  |
+| `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v12 (track alley_rubab_nagra) |  |
+| `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v12 (track boombap_hats_compex909) |  |
+| `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v12 (track boombap_snare_crack909) |  |
+| `tin-roof-seance-boombap_snare_vinylsim` | Tin-Roof Seance v12 (track boombap_snare_vinylsim) |  |
+| `tin-roof-seance-cellar_sub_acetate` | Tin-Roof Seance v12 (track cellar_sub_acetate) |  |
+| `tin-roof-seance-cellar_vinyl_air_bed` | Tin-Roof Seance v12 (track cellar_vinyl_air_bed) |  |
+| `tin-roof-seance-hook_palmwine_seprewa_z124` | Tin-Roof Seance v12 (track hook_palmwine_seprewa_z124) |  |
+| `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v12 (track library_cp70_mirage) |  |
+| `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v12 (track noir_gibsonl5_deco) |  |
+| `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v12 (track reddi_analogheat_tubepre_bass) |  |
+| `tin-roof-seance-seance_cumbia_canademillo_z124` | Tin-Roof Seance v12 (track seance_cumbia_canademillo_z124) |  |
+| `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v12 (track seance_esraj_shallowwater) |  |
+| `tin-roof-seance-seance_forro_pifano_z124` | Tin-Roof Seance v12 (track seance_forro_pifano_z124) |  |
+| `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v12 (track seance_gambang_drops) |  |
+| `tin-roof-seance-seance_mapuche_erke_z124` | Tin-Roof Seance v12 (track seance_mapuche_erke_z124) |  |
+| `tin-roof-seance-switch_cumbia_tambora_z124` | Tin-Roof Seance v12 (track switch_cumbia_tambora_z124) |  |
+| `tin-roof-seance-switch_lautenwerck_t5quote` | Tin-Roof Seance v12 (track switch_lautenwerck_t5quote) |  |
+| `tin-roof-seance-switch_pianet_sp1200` | Tin-Roof Seance v12 (track switch_pianet_sp1200) |  |
+| `tin-roof-seance-tinroof_sasando_warped` | Tin-Roof Seance v12 (track tinroof_sasando_warped) |  |
+| `tin-roof-seance-turntable_horn_cuts` | Tin-Roof Seance v12 (track turntable_horn_cuts) |  |

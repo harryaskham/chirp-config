@@ -1,8 +1,8 @@
 {
  "fx": [
   {
-   "air": 0.62,
-   "body": 0.74,
+   "air": 0.44,
+   "body": 0.76,
    "drive": 0.62,
    "kind": "noble",
    "mix": 0.86,
@@ -11,8 +11,8 @@
    "type": "dibox"
   },
   {
-   "clock": 0.74,
-   "filter": 0.8,
+   "clock": 0.68,
+   "filter": 0.62,
    "grit": 0.52,
    "mix": 0.8,
    "res": 0.3,
@@ -22,22 +22,23 @@
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "200ms"
+   "a": "2ms",
+   "r": "24ms"
   },
   "layers": [
    {
     "earlykeys": {
      "case_wood": 0.74,
-     "choir": 0.6,
+     "choir": 0.56,
+     "damp": 0.34,
      "kind": "tangentpiano",
      "quill": 0.7,
-     "room": 0.42,
+     "room": 0.18,
      "spread": 0.48
     },
     "type": "earlykeys"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track switch_tangent_sp1200): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200): every extends and override resolved, so it stands by itself."
 }

@@ -1,0 +1,34 @@
+{
+ "fx": [
+  {
+   "age": 0.5,
+   "kind": "warpedvinyl",
+   "mix": 0.72,
+   "noise": 0.0,
+   "spread": 0.42,
+   "tone": 0.54,
+   "type": "lofibox",
+   "wobble": 0.52
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "cimbalom": {
+     "body": 0.72,
+     "courses": 0.72,
+     "damp": 0.38,
+     "hammer": 0.68,
+     "shimmer": 0.48,
+     "spread": 0.52
+    },
+    "type": "cimbalom"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track closingbell_cimbalom_warped): every extends and override resolved, so it stands by itself."
+}

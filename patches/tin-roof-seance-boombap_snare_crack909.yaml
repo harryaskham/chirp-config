@@ -1,20 +1,20 @@
 {
  "fx": [
   {
-   "drive": 0.68,
+   "drive": 0.64,
    "iron": 0.68,
    "kind": "compex",
-   "mix": 0.82,
-   "release": 0.28,
-   "spread": 0.28,
-   "tone": 0.92,
+   "mix": 0.8,
+   "release": 0.24,
+   "spread": 0.26,
+   "tone": 0.7,
    "type": "limitbox"
   }
  ],
  "synth": {
   "amp": {
    "a": "1ms",
-   "r": "130ms"
+   "r": "38ms"
   },
   "layers": [
    {
@@ -25,5 +25,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track boombap_snare_crack909): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track boombap_snare_crack909): every extends and override resolved, so it stands by itself."
 }

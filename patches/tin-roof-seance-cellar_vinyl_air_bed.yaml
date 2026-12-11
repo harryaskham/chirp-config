@@ -1,0 +1,38 @@
+{
+ "fx": [
+  {
+   "age": 0.5,
+   "kind": "warpedvinyl",
+   "mix": 0.72,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.3,
+   "type": "lofibox",
+   "wobble": 0.44
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "80ms",
+   "r": "180ms"
+  },
+  "filters": [
+   {
+    "cutoff": "220Hz",
+    "q": 0.7
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.28,
+    "wave": "saw"
+   },
+   {
+    "detune": "-12st",
+    "level": 0.24,
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track cellar_vinyl_air_bed): every extends and override resolved, so it stands by itself."
+}

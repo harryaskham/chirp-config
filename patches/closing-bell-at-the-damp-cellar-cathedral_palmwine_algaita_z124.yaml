@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "palmwine": {
+     "bite": 0.5,
+     "kind": "algaita",
+     "lilt": 0.52,
+     "mahogany": 0.7,
+     "spread": 0.5,
+     "sustain": 0.42,
+     "verandah": 0.16
+    },
+    "type": "palmwine"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track cathedral_palmwine_algaita_z124): every extends and override resolved, so it stands by itself."
+}

@@ -1,22 +1,23 @@
 {
  "synth": {
   "amp": {
-   "a": "3ms",
-   "r": "240ms"
+   "a": "2ms",
+   "r": "26ms"
   },
   "layers": [
    {
     "archipelago": {
-     "hall": 0.54,
+     "body": 0.74,
+     "hall": 0.22,
      "kind": "gambang",
      "pluck": 0.68,
-     "shimmer": 0.62,
-     "spread": 0.56,
-     "sustain": 0.72
+     "shimmer": 0.48,
+     "spread": 0.54,
+     "sustain": 0.48
     },
     "type": "archipelago"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track seance_gambang_drops): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track seance_gambang_drops): every extends and override resolved, so it stands by itself."
 }

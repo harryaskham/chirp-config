@@ -1,8 +1,9 @@
 {
  "fx": [
   {
-   "filter": 0.76,
-   "grit": 0.46,
+   "clock": 0.68,
+   "filter": 0.6,
+   "grit": 0.48,
    "kind": "mpc60",
    "mix": 0.78,
    "res": 0.28,
@@ -12,14 +13,14 @@
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "160ms"
+   "a": "2ms",
+   "r": "35ms"
   },
   "layers": [
    {
     "scratch": {
-     "cartridge": 0.68,
-     "crackle": 0.3,
+     "cartridge": 0.66,
+     "crackle": 0.28,
      "fader": 0.84,
      "kind": "rhodes",
      "pattern": 0.74,
@@ -30,5 +31,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v1 (track turntable_rhodes_cuts): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts): every extends and override resolved, so it stands by itself."
 }

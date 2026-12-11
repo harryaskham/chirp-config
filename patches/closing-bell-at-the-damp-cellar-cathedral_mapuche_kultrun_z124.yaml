@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "mapuche": {
+     "andes": 0.18,
+     "breath": 0.5,
+     "grit": 0.52,
+     "kind": "kultrun",
+     "spread": 0.48,
+     "sustain": 0.46,
+     "tremor": 0.42
+    },
+    "type": "mapuche"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track cathedral_mapuche_kultrun_z124): every extends and override resolved, so it stands by itself."
+}

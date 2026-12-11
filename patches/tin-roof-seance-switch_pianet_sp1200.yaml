@@ -1,8 +1,8 @@
 {
  "fx": [
   {
-   "air": 0.62,
-   "body": 0.74,
+   "air": 0.44,
+   "body": 0.76,
    "drive": 0.64,
    "kind": "noble",
    "mix": 0.86,
@@ -11,9 +11,9 @@
    "type": "dibox"
   },
   {
-   "clock": 0.74,
-   "filter": 0.8,
-   "grit": 0.52,
+   "clock": 0.68,
+   "filter": 0.62,
+   "grit": 0.54,
    "mix": 0.8,
    "res": 0.3,
    "stereo": 0.32,
@@ -22,8 +22,8 @@
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "190ms"
+   "a": "2ms",
+   "r": "24ms"
   },
   "layers": [
    {
@@ -34,5 +34,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track switch_pianet_sp1200): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track switch_pianet_sp1200): every extends and override resolved, so it stands by itself."
 }

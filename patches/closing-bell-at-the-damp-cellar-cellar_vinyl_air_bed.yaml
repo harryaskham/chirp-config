@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "age": 0.5,
+   "kind": "warpedvinyl",
+   "mix": 0.72,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.44
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "80ms",
+   "r": "180ms"
+  },
+  "filters": [
+   {
+    "cutoff": "115Hz",
+    "kind": "hp"
+   },
+   {
+    "cutoff": "240Hz"
+   }
+  ],
+  "layers": [
+   {
+    "level": 0.28,
+    "wave": "saw"
+   },
+   {
+    "detune": "-12st",
+    "level": 0.24,
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track cellar_vinyl_air_bed): every extends and override resolved, so it stands by itself."
+}

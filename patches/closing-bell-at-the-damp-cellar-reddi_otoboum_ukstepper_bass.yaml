@@ -1,41 +1,41 @@
 {
  "fx": [
   {
-   "air": 0.48,
-   "body": 0.72,
-   "drive": 0.68,
+   "air": 0.36,
+   "body": 0.74,
+   "drive": 0.66,
    "kind": "reddi",
-   "mix": 0.9,
+   "mix": 0.88,
    "pad": 0.1,
    "spread": 0.14,
    "type": "dibox"
   },
   {
-   "cutoff": 0.6,
+   "cutoff": 0.48,
    "drive": 0.62,
-   "env_amt": 0.42,
+   "env_amt": 0.4,
    "kind": "otoboum",
-   "mix": 0.84,
-   "res": 0.44,
+   "mix": 0.82,
+   "res": 0.42,
    "spread": 0.18,
    "type": "heatbox"
   },
   {
    "drive": 0.56,
-   "high": 0.5,
+   "high": 0.34,
    "kind": "ukstepper",
-   "mid": 0.56,
+   "mid": 0.46,
    "mix": 0.56,
    "spread": 0.22,
-   "sub": 0.76,
-   "sweep": 0.58,
+   "sub": 0.8,
+   "sweep": 0.48,
    "type": "dubpre"
   }
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "190ms"
+   "a": "2ms",
+   "r": "28ms"
   },
   "layers": [
    {
@@ -44,5 +44,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Closing Bell at The Damp Cellar v6 (track reddi_otoboum_ukstepper_bass): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track reddi_otoboum_ukstepper_bass): every extends and override resolved, so it stands by itself."
 }

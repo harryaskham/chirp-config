@@ -1,44 +1,44 @@
 {
  "fx": [
   {
-   "cab": 0.66,
-   "drive": 0.42,
+   "cab": 0.68,
+   "drive": 0.44,
    "kind": "polytone",
    "mix": 0.8,
-   "motion": 0.3,
+   "motion": 0.28,
    "spread": 0.4,
-   "tone": 0.68,
+   "tone": 0.56,
    "type": "keyamp"
   },
   {
-   "age": 0.44,
+   "age": 0.48,
    "kind": "deco",
    "mix": 0.74,
-   "noise": 0.1,
+   "noise": 0.0,
    "spread": 0.42,
-   "tone": 0.76,
+   "tone": 0.58,
    "type": "lofibox",
-   "wobble": 0.46
+   "wobble": 0.48
   }
  ],
  "synth": {
   "amp": {
-   "a": "6ms",
-   "r": "260ms"
+   "a": "3ms",
+   "r": "24ms"
   },
   "layers": [
    {
     "archtop": {
      "chamber": 0.76,
      "glide": 0.24,
-     "pick": 0.64,
+     "pick": 0.68,
      "spread": 0.48,
-     "sustain": 0.78,
-     "tone": 0.68
+     "sustain": 0.54,
+     "tone": 0.58
     },
     "type": "archtop"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track noir_gibsonl5_deco): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track noir_gibsonl5_deco): every extends and override resolved, so it stands by itself."
 }

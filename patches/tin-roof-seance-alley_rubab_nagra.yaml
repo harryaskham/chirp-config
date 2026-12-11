@@ -1,43 +1,44 @@
 {
  "fx": [
   {
-   "bump": 0.56,
+   "bump": 0.58,
    "flutter": 0.38,
    "flux": 0.58,
    "kind": "nagra",
    "mix": 0.78,
-   "speed": 0.52,
+   "speed": 0.5,
    "spread": 0.36,
    "type": "reeldeck"
   },
   {
    "drive": 0.6,
+   "iron": 0.74,
    "kind": "altec436",
    "mix": 0.8,
-   "release": 0.56,
    "spread": 0.3,
-   "tone": 0.62,
+   "tone": 0.48,
    "type": "limitbox"
   }
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "240ms"
+   "a": "3ms",
+   "r": "28ms"
   },
   "layers": [
    {
     "ragastring": {
-     "body": 0.76,
-     "damp": 0.26,
+     "body": 0.78,
+     "damp": 0.36,
+     "gamaka": 0.4,
      "jawari": 0.56,
      "kind": "rubab",
      "spread": 0.44,
-     "tarab": 0.62
+     "tarab": 0.6
     },
     "type": "ragastring"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v1 (track alley_rubab_nagra): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track alley_rubab_nagra): every extends and override resolved, so it stands by itself."
 }

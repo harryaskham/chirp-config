@@ -1,41 +1,41 @@
 {
  "fx": [
   {
-   "air": 0.48,
-   "body": 0.72,
-   "drive": 0.68,
+   "air": 0.36,
+   "body": 0.74,
+   "drive": 0.66,
    "kind": "reddi",
-   "mix": 0.9,
+   "mix": 0.88,
    "pad": 0.1,
    "spread": 0.14,
    "type": "dibox"
   },
   {
-   "cutoff": 0.62,
+   "cutoff": 0.5,
    "drive": 0.6,
-   "env_amt": 0.44,
+   "env_amt": 0.42,
    "kind": "analogheat",
-   "mix": 0.84,
-   "res": 0.46,
+   "mix": 0.82,
+   "res": 0.44,
    "spread": 0.18,
    "type": "heatbox"
   },
   {
-   "drive": 0.58,
-   "high": 0.52,
+   "drive": 0.56,
+   "high": 0.34,
    "kind": "tubepre",
-   "mid": 0.56,
+   "mid": 0.46,
    "mix": 0.56,
    "spread": 0.22,
-   "sub": 0.74,
-   "sweep": 0.54,
+   "sub": 0.8,
+   "sweep": 0.48,
    "type": "dubpre"
   }
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "190ms"
+   "a": "2ms",
+   "r": "28ms"
   },
   "layers": [
    {
@@ -44,5 +44,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Tin-Roof Seance v5 (track reddi_analogheat_tubepre_bass): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v12 (track reddi_analogheat_tubepre_bass): every extends and override resolved, so it stands by itself."
 }

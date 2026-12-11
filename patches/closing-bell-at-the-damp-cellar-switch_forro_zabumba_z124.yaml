@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "forro": {
+     "baiao": 0.58,
+     "bite": 0.6,
+     "cedar": 0.72,
+     "sertao": 0.18,
+     "spread": 0.44,
+     "sustain": 0.44
+    },
+    "type": "forro"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Closing Bell at The Damp Cellar v13 (track switch_forro_zabumba_z124): every extends and override resolved, so it stands by itself."
+}
