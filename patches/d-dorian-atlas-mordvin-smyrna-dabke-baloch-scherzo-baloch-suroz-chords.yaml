@@ -1,0 +1,26 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "170ms",
+   "r": "165ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "baloch": {
+     "bite": 0.5,
+     "kind": "suroz",
+     "mulberry": 0.56,
+     "sustain": 0.6,
+     "zahirok": 0.52
+    },
+    "type": "baloch"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas \u2014 Mordvin, Smyrna, Dabke & Baloch v44 (track scherzo-baloch-suroz-chords): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,41 @@
+{
+ "about": "Volga-Mordvin bladder bagpipe with chanter and drone (mordvin/shuvyr). BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Mordvin, Smyrna, Dabke & Baloch v25 (track dub-mordvin-shuvyr-torama-chords): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "mordvin": {
+     "birch": 0.58,
+     "bite": 0.48,
+     "kind": "shuvyr",
+     "reed": 0.5,
+     "spread": 0.54,
+     "sustain": 0.6,
+     "volga": 0.52
+    },
+    "type": "mordvin"
+   },
+   {
+    "level": 0.44,
+    "mordvin": {
+     "birch": 0.58,
+     "bite": 0.46,
+     "reed": 0.48,
+     "spread": 0.52,
+     "sustain": 0.58,
+     "volga": 0.5
+    },
+    "type": "mordvin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "about": "Mordvin three-string bowed linden-wood folk fiddle (mordvin/garzi). BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas \u2014 Mordvin, Smyrna, Dabke & Baloch v44 (track fugue-mordvin-garzi): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dr`): give the track that plays it `auto: {dr: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "165ms",
+   "r": "165ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "mordvin": {
+     "bite": 0.52,
+     "kind": "garzi",
+     "reed": 0.5,
+     "spread": 0.54,
+     "sustain": 0.56,
+     "volga": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.dr"
+       }
+      ],
+      "value": 0.48
+     }
+    },
+    "type": "mordvin"
+   }
+  ]
+ }
+}
