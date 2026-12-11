@@ -82,8 +82,8 @@ C_MP_60 = ("C2,F#2/1.5b@0.80 F#2/1.5b@0.72 D2/1.5b@0.76 F#2/1.5b@0.74 ") * 10
 tracks = [
     # 1. Bass & low ritual percussion: cumbia-tambora, palmwine-gome, forro-zabumba, mapuche-erke
     {
-        "name": "candombe_tamborpiano_bass",
-        "patch": "candombe-tamborpiano",
+        "name": "nyabinghi_rumbabox_bass",
+        "patch": "nyabinghi-rumbabox",
         "gain": "-5.5dB",
         "score": (
             rest(30)
@@ -96,8 +96,8 @@ tracks = [
         ),
     },
     {
-        "name": "kandy_yakbera_bass",
-        "patch": "kandy-yakbera",
+        "name": "garifuna_segunda_bass",
+        "patch": "garifuna-segunda",
         "gain": "-7.0dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
@@ -108,14 +108,14 @@ tracks = [
         ),
     },
     {
-        "name": "candombe_bomboleguero_pulse",
-        "patch": "candombe-bomboleguero",
+        "name": "occitania_bodega_pulse",
+        "patch": "occitania-bodega",
         "gain": "-8.0dB",
         "score": rest(60) + B_BASS_72 + rest(108) + B_BASS_72 + rest(48),
     },
     {
-        "name": "sahara_tinde_pedal",
-        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tinde", "sand": 0.58, "slide": 0.62, "bite": 0.60, "dunes": 0.52, "sustain": 0.72, "spread": 0.54}}], "amp": "2ms 0 1 260ms"}},
+        "name": "nyabinghi_akete_pedal",
+        "patch": "nyabinghi-akete",
         "gain": "-9.5dB",
         "score": (
             rest(30)
@@ -127,8 +127,8 @@ tracks = [
     },
     # 2. Primary motif duet in A, hushed D, A2' & Coda: forro-sanfona + forro-rabeca + cumbia-gaitahembra
     {
-        "name": "himalaya_dramyin_motif",
-        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "dramyin", "breath": 0.68, "ornament": 0.56, "bite": 0.58, "ridge": 0.54, "sustain": 0.74, "spread": 0.64}}], "amp": "3ms 0 1 260ms"}},
+        "name": "nyabinghi_funde_motif",
+        "patch": "nyabinghi-funde",
         "gain": "-8.0dB",
         "score": (
             A_MOTIF_60
@@ -143,8 +143,8 @@ tracks = [
         ),
     },
     {
-        "name": "himalaya_piwang_a",
-        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "piwang", "breath": 0.70, "ornament": 0.58, "bite": 0.56, "ridge": 0.58, "sustain": 0.78, "spread": 0.66}}], "amp": "8ms 0 1 300ms"}},
+        "name": "occitania_boha_a",
+        "patch": "occitania-boha",
         "gain": "-8.5dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
@@ -158,15 +158,15 @@ tracks = [
         ),
     },
     {
-        "name": "sahara_tidinit_ac",
-        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.54, "bite": 0.62, "dunes": 0.56, "sustain": 0.74, "spread": 0.62}}], "amp": "3ms 0 1 250ms"}},
+        "name": "occitania_tamborn_ac",
+        "patch": "occitania-tamborn",
         "gain": "-9.0dB",
         "score": "Eb4/10b@0.56 Db4/10b@0.54 C4/10b@0.56 " + rest(102) + C_MEL_60 + rest(144) + "Eb4/12b@0.48 Eb4/12b@0.38 ",
     },
     # 3. Harmonic harp-lute & horns across A2, B, C, B', A2': palmwine-seprewa, mapuche-trutruka, palmwine-algaita
     {
-        "name": "sahara_ardin_chords",
-        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.54, "slide": 0.50, "bite": 0.58, "dunes": 0.60, "sustain": 0.78, "spread": 0.68}}], "amp": "4ms 0 1 280ms"}},
+        "name": "garifuna_primera_chords",
+        "patch": "garifuna-primera",
         "gain": "-8.0dB",
         "score": (
             rest(30)
@@ -180,77 +180,77 @@ tracks = [
         ),
     },
     {
-        "name": "sahara_tehardent_b",
-        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tehardent", "sand": 0.64, "slide": 0.58, "bite": 0.64, "dunes": 0.56, "sustain": 0.72, "spread": 0.64}}], "amp": "3ms 0 1 240ms"}},
+        "name": "nyabinghi_abeng_b",
+        "patch": "nyabinghi-abeng",
         "gain": "-9.5dB",
         "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
     },
     {
-        "name": "kandy_horanawa_b",
-        "patch": "kandy-horanawa",
+        "name": "occitania_galoubet_b",
+        "patch": "occitania-galoubet",
         "gain": "-10.5dB",
         "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
     },
     # 4. Reed/flute winds in B/C/B': cumbia-canademillo, forro-pifano, mapuche-pifilka
     {
-        "name": "himalaya_gyaling_bc",
-        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "gyaling", "breath": 0.72, "ornament": 0.60, "bite": 0.60, "ridge": 0.56, "sustain": 0.76, "spread": 0.68}}], "amp": "8ms 0 1 260ms"}},
+        "name": "garifuna_wadabagei_b_bc",
+        "patch": "garifuna-wadabagei",
         "gain": "-10.5dB",
         "score": rest(60) + B_HIGH_72 + C_CHORD_60 + rest(48) + B_HIGH_72 + rest(48),
     },
     {
-        "name": "himalaya_damphu_c",
-        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "damphu", "breath": 0.68, "ornament": 0.58, "bite": 0.62, "ridge": 0.52, "sustain": 0.66, "spread": 0.64}}], "amp": "2ms 0 1 200ms"}},
+        "name": "garifuna_sisira_c_c",
+        "patch": "garifuna-sisira",
         "gain": "-10.5dB",
         "score": rest(132) + C_MEL_60 + rest(168),
     },
     {
-        "name": "sahara_tbal_b",
-        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tbal", "sand": 0.62, "slide": 0.54, "bite": 0.64, "dunes": 0.58, "sustain": 0.70, "spread": 0.62}}], "amp": "2ms 0 1 240ms"}},
+        "name": "occitania_galoubet_c_b",
+        "patch": "occitania-galoubet",
         "gain": "-11.5dB",
         "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
     },
     # 5. Talking drums & kettle drums: cumbia-alegre, palmwine-atumpan, mapuche-kultrun
     {
-        "name": "kandy_getabera_bc",
-        "patch": "kandy-getabera",
+        "name": "garifuna_wadabagei_bc",
+        "patch": "garifuna-wadabagei",
         "gain": "-8.5dB",
         "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24),
     },
     {
-        "name": "candombe_repique_b",
-        "patch": "candombe-repique",
+        "name": "occitania_graile_b",
+        "patch": "occitania-graile",
         "gain": "-9.0dB",
         "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
     },
     {
-        "name": "himalaya_madal_ac",
-        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "madal", "breath": 0.70, "ornament": 0.52, "bite": 0.62, "ridge": 0.48, "sustain": 0.68, "spread": 0.60}}], "amp": "2ms 0 1 220ms"}},
+        "name": "nyabinghi_repeater_ac",
+        "patch": "nyabinghi-repeater",
         "gain": "-9.0dB",
         "score": rest(30) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 5) + rest(252) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 4) + rest(24),
     },
     # 6. Top percussion & shimmer: cumbia-guache, palmwine-axatse, forro-triangulo, mapuche-kaskawilla
     {
-        "name": "kandy_thammattama_b",
-        "patch": "kandy-thammattama",
+        "name": "garifuna_carapacho_b",
+        "patch": "garifuna-carapacho",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(108) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(48),
     },
     {
-        "name": "candombe_tamborchico_b",
-        "patch": "candombe-tamborchico",
+        "name": "nyabinghi_repeater_hi_b",
+        "patch": "nyabinghi-repeater",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/8b Eb5/1b@0.74 " * 8) + rest(108) + ("r/8b Eb5/1b@0.74 " * 8) + rest(48),
     },
     {
-        "name": "kandy_thalampata_c",
-        "patch": "kandy-thalampata",
+        "name": "garifuna_sisira_c",
+        "patch": "garifuna-sisira",
         "gain": "-12.0dB",
         "score": rest(132) + ("r/3b Eb5/0.5b@0.72 r/2.5b " * 10) + rest(168),
     },
     {
-        "name": "candombe_chajchas_b",
-        "patch": "candombe-chajchas",
+        "name": "garifuna_carapacho_b_b",
+        "patch": "garifuna-carapacho",
         "gain": "-12.0dB",
         "score": rest(60) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(108) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(48),
     },
