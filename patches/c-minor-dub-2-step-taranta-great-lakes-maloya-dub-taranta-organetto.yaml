@@ -1,0 +1,34 @@
+{
+ "about": "Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Taranta, Great Lakes & Maloya v18 (track dub-taranta-organetto): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "180ms",
+   "r": "180ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "taranta": {
+     "bellows": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.54
+     },
+     "bite": 0.56,
+     "piazza": 0.62,
+     "spread": 0.64,
+     "sustain": 0.78
+    },
+    "type": "taranta"
+   }
+  ]
+ }
+}
