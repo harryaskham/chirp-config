@@ -387,19 +387,41 @@ def build_song() -> dict:
                 continue
             t_virg.seek(b0 + off)
             t_virg.add(p, d, v)
-    for bar in range(0, 16, 2):
-        t_lauten.seek(S2 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.58)
-    for bar in range(1, 16, 2):
+    lauten_chop = [
+        [(0.0, 3.4, 0.58), (4.0, 2.8, 0.54), (7.12, 0.65, 0.48)],
+        [(0.0, 2.6, 0.56), (3.12, 0.72, 0.50), (4.0, 3.6, 0.58)],
+        [(0.0, 3.6, 0.58), (4.28, 2.4, 0.54), (6.92, 0.85, 0.52)],
+        [(0.0, 2.2, 0.56), (2.56, 1.2, 0.52), (4.0, 3.5, 0.60)],
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        ch = intro_ch[rep % 4]
+        for off, d, v in lauten_chop[rep % 4]:
+            t_lauten.seek(b0 + off)
+            t_lauten.add(ch, d, v)
+    brass_ch = ["F3,Ab3", "Db3,F3", "Gb3,Bb3", "E3,G3"]
+    for idx, bar in enumerate(range(1, 16, 2)):
         b0 = S2 + bar * 4
-        t_brass.seek(b0 + 1.54)
-        t_brass.add(["F3,Ab3", "Db3,F3", "Gb3,Bb3", "E3,G3"][(bar // 2) % 4], 1.15, 0.62)
-    for bar in range(0, 16, 4):
-        b0 = S2 + bar * 4
-        t_lavta.seek(b0 + 2.5)
-        t_lavta.add("C5" if (bar // 4) % 2 == 0 else "Bb4", 1.2, 0.60)
-        t_lavta.seek(b0 + 6.5)
-        t_lavta.add("Gb4" if (bar // 4) % 2 == 0 else "E4", 1.1, 0.56)
+        ch = brass_ch[idx % 4]
+        if idx % 2 == 0:
+            t_brass.seek(b0 + 1.54)
+            t_brass.add(ch, 1.05, 0.62)
+            t_brass.seek(b0 + 3.06)
+            t_brass.add(ch, 0.62, 0.54)
+        else:
+            t_brass.seek(b0 + 0.78)
+            t_brass.add(ch, 0.64, 0.56)
+            t_brass.seek(b0 + 2.28)
+            t_brass.add(ch, 1.15, 0.64)
+    lav_s2 = [
+        [(2.5, "C5", 1.1, 0.60), (6.5, "Gb4", 1.1, 0.56), (10.25, "Ab4", 1.0, 0.58), (13.5, "F4", 1.2, 0.56)],
+        [(2.25, "Bb4", 1.1, 0.60), (5.75, "Gb4", 0.9, 0.56), (9.5, "C5", 1.2, 0.62), (14.0, "E4", 1.2, 0.58)],
+    ]
+    for grp in range(4):
+        b0 = S2 + grp * 16
+        for off, p, d, v in lav_s2[grp % 2]:
+            t_lavta.seek(b0 + off)
+            t_lavta.add(p, d, v)
 
     # S3: Creepy Cellar Breakdown (D minor / F# diminished 3-against-4 spooky carnival!)
     dim_seq = [("D5", 1.1), ("F5", 1.1), ("Ab5", 1.1), ("B4", 1.1), ("G5", 1.1), ("E5", 1.1)]
@@ -456,15 +478,32 @@ def build_song() -> dict:
                 continue
             t_virg.seek(b0 + off)
             t_virg.add(p, d, v)
-    for bar in range(0, 16, 2):
-        t_lauten.seek(S5 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.58)
-    for bar in range(1, 16, 2):
+    for rep in range(8):
+        b0 = S5 + rep * 8
+        ch = intro_ch[rep % 4]
+        for off, d, v in lauten_chop[(rep + 1) % 4]:
+            t_lauten.seek(b0 + off)
+            t_lauten.add(ch, d, v + 0.02)
+    s5_triads = ["F3,Ab3,C4", "Db3,F3,Ab3", "Gb3,Bb3,Db4", "C3,E3,G3"]
+    s5_lav = [("C5", "Ab4"), ("Db5", "Gb4"), ("Bb4", "F4"), ("G4", "E4")]
+    for idx, bar in enumerate(range(1, 16, 2)):
         b0 = S5 + bar * 4
-        t_brass.seek(b0 + 1.54)
-        t_brass.add(["F3,Ab3,C4", "Db3,F3,Ab3", "Gb3,Bb3,Db4", "C3,E3,G3"][(bar // 2) % 4], 1.25, 0.66)
+        ch = s5_triads[idx % 4]
+        if idx % 2 == 1:
+            t_brass.seek(b0 + 1.54)
+            t_brass.add(ch, 1.05, 0.66)
+            t_brass.seek(b0 + 3.06)
+            t_brass.add(ch, 0.62, 0.58)
+        else:
+            t_brass.seek(b0 + 0.78)
+            t_brass.add(ch, 0.64, 0.60)
+            t_brass.seek(b0 + 2.28)
+            t_brass.add(ch, 1.15, 0.68)
+        p1, p2 = s5_lav[idx % 4]
         t_lavta.seek(b0 + 0.5)
-        t_lavta.add(["C5", "Db5", "Bb4", "G4"][(bar // 2) % 4], 1.3, 0.62)
+        t_lavta.add(p1, 1.15, 0.62)
+        t_lavta.seek(b0 + 2.5)
+        t_lavta.add(p2, 1.05, 0.56)
     for bar, note in [(0, "Ab4"), (4, "G4"), (8, "Ab4"), (12, "G4")]:
         t_kaman.seek(S5 + bar * 4 + 2.0)
         t_kaman.add(note, 5.2, 0.44)
@@ -560,7 +599,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v12 ('Cobweb Vinyl') on live z122 pin f4dd0658 (Crooked Wax, strictly zero vocals): weaves all five live z122 engines (carpathia-tarogato/vinylradio, nile-arghul/dm2, klezmer krekhts/mediumwave, jarocho-jarana/walkie, jarocho quijada in cellar percussion, jugband cigarbox/mercury7) over the evolving 4-bar MPC boom-bap & bass pockets; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v13 ('Cobweb Vinyl') on live z122 pin f4dd0658 (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -780,7 +819,7 @@ def build_song() -> dict:
             },
             {
                 "name": "ghost-gugak-daegeum-slo",
-                "gain": "-7.4dB",
+                "gain": "-6.2dB",
                 "pan": -0.28,
                 "patch": {
                     "extends": "gugak-daegeum",
