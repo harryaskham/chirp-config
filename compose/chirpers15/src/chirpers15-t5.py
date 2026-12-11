@@ -328,15 +328,30 @@ def build_song() -> dict:
                 continue
             t_brass.seek(b0 + off)
             t_brass.add(p, d, v)
-    for bar in range(0, 16, 2):
-        t_yunost.seek(S2 + bar * 4)
-        t_yunost.add(s1_ch[(bar // 2) % 4], 6.4, 0.58)
+    yun_chop = [
+        [(0.0, 3.2, 0.58), (4.0, 2.6, 0.54), (7.06, 0.68, 0.50)],
+        [(0.0, 2.4, 0.56), (2.86, 0.92, 0.52), (4.0, 3.4, 0.58)],
+        [(0.0, 3.5, 0.58), (4.24, 2.2, 0.54), (6.84, 0.84, 0.52)],
+        [(0.0, 2.2, 0.56), (2.56, 1.15, 0.54), (4.0, 3.3, 0.60)],
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        ch = s1_ch[rep % 4]
+        for off, d, v in yun_chop[rep % 4]:
+            t_yunost.seek(b0 + off)
+            t_yunost.add(ch, d, v)
+    kul_pats = [
+        [(0.5, 0), (1.56, 1), (2.74, 2)],
+        [(0.28, 1), (1.32, 2), (2.28, 3), (3.34, 0)],
+        [(0.62, 2), (1.84, 0), (3.06, 3)],
+        [(0.28, 0), (1.08, 3), (2.06, 2), (3.12, 1)],
+    ]
     for bar in range(16):
         b0 = S2 + bar * 4
         if bar % 2 == 1:
-            for k, off in enumerate([0.5, 1.56, 2.74]):
+            for off, idx in kul_pats[(bar // 2) % 4]:
                 t_kulin.seek(b0 + off)
-                t_kulin.add(["A4", "Bb4", "D5", "G#4"][(k + bar) % 4], 0.52, 0.68)
+                t_kulin.add(["A4", "Bb4", "D5", "G#4"][(idx + bar) % 4], 0.48, 0.68)
 
     # S3 (7/4 Hushed Kettle-Gong Breakdown, 80 bpm, 6 bars, Bb Lydian-Aug)
     for bar in range(6):
@@ -383,14 +398,18 @@ def build_song() -> dict:
     # S5 (A' full reprise, 92 bpm 4/4, 16 bars)
     for rep in range(8):
         b0 = S5 + rep * 8
-        for off, p, d, v in brass_hook:
+        phrase = brass_answer if rep % 2 == 1 else brass_hook
+        for off, p, d, v in phrase:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
             t_brass.add(p, d, v)
-    for bar in range(0, 16, 2):
-        t_yunost.seek(S5 + bar * 4)
-        t_yunost.add(s1_ch[(bar // 2) % 4], 6.4, 0.60)
+    for rep in range(8):
+        b0 = S5 + rep * 8
+        ch = s1_ch[rep % 4]
+        for off, d, v in yun_chop[(rep + 1) % 4]:
+            t_yunost.seek(b0 + off)
+            t_yunost.add(ch, d, v + 0.02)
     for bar in range(1, 16, 2):
         b0 = S5 + bar * 4
         t_poli.seek(b0 + 1.56)
@@ -745,7 +764,7 @@ def build_song() -> dict:
             },
             {
                 "name": "soviet-photoans-glass",
-                "gain": "-9.4dB",
+                "gain": "-7.8dB",
                 "pan": -0.28,
                 "auto": {"res": {"points": pts_list([(0, 0.42), (112, 0.86), (274, 0.50)])}},
                 "patch": {
@@ -791,7 +810,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-glassharp-pyrophone",
-                "gain": "-3.0dB",
+                "gain": "-1.6dB",
                 "pan": -0.26,
                 "patch": {
                     "extends": "glassharp-pyrophone",
