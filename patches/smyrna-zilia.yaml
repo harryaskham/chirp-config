@@ -1,0 +1,20 @@
+{
+  "about": "Clashed hammered-bronze Smyrna finger cymbals.",
+  "synth": {
+    "layers": [
+      {
+        "type": "smyrna",
+        "smyrna": {
+          "kind": "zilia",
+          "cafe": 0.38,
+          "sustain": 0.56,
+          "spread": 0.64,
+          "taxim": 0.58,
+          "bite": 0.62,
+          "cedar": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 60ms 0.56 130ms"
+  }
+}

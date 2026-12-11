@@ -1,0 +1,20 @@
+{
+  "about": "Cotton-wrapped hammer-struck Aegean trapezoidal dulcimer with triple courses.",
+  "synth": {
+    "layers": [
+      {
+        "type": "smyrna",
+        "smyrna": {
+          "kind": "santouri",
+          "cafe": 0.44,
+          "sustain": 0.7,
+          "spread": 0.62,
+          "taxim": 0.58,
+          "bite": 0.6,
+          "cedar": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

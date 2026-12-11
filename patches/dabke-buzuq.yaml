@@ -1,0 +1,20 @@
+{
+  "about": "Long-necked metallic Levantine double-course lute with rapid risha tremolos.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dabke",
+        "dabke": {
+          "kind": "buzuq",
+          "levant": 0.42,
+          "sustain": 0.62,
+          "spread": 0.62,
+          "maqam": 0.6,
+          "bite": 0.6,
+          "cane": 0.58
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.64 150ms"
+  }
+}

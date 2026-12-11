@@ -1,0 +1,20 @@
+{
+  "about": "Bowed Constantinopolitan three-string pear-shaped lyra.",
+  "synth": {
+    "layers": [
+      {
+        "type": "smyrna",
+        "smyrna": {
+          "kind": "politiki",
+          "cafe": 0.46,
+          "sustain": 0.74,
+          "spread": 0.58,
+          "taxim": 0.58,
+          "bite": 0.56,
+          "cedar": 0.62
+        }
+      }
+    ],
+    "amp": "10ms 120ms 0.80 220ms"
+  }
+}

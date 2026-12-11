@@ -1,0 +1,20 @@
+{
+  "about": "Twin-pipe Balochi double-fipple flute pairing drone and melody pipes.",
+  "synth": {
+    "layers": [
+      {
+        "type": "baloch",
+        "baloch": {
+          "kind": "doneli",
+          "makran": 0.46,
+          "sustain": 0.72,
+          "spread": 0.62,
+          "zahirok": 0.58,
+          "bite": 0.58,
+          "mulberry": 0.58
+        }
+      }
+    ],
+    "amp": "8ms 105ms 0.78 200ms"
+  }
+}

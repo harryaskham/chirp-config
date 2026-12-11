@@ -1,0 +1,20 @@
+{
+  "about": "Heavy double-headed Levantine bass drum struck with hooked mallet and switch.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dabke",
+        "dabke": {
+          "kind": "tablbaladi",
+          "levant": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "maqam": 0.58,
+          "bite": 0.54,
+          "cane": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Bowed Balochi four-string vertical fiddle with sympathetic wire strings.",
+  "synth": {
+    "layers": [
+      {
+        "type": "baloch",
+        "baloch": {
+          "kind": "suroz",
+          "makran": 0.46,
+          "sustain": 0.76,
+          "spread": 0.58,
+          "zahirok": 0.58,
+          "bite": 0.56,
+          "mulberry": 0.62
+        }
+      }
+    ],
+    "amp": "10ms 120ms 0.80 220ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Twin-pipe circular-breathing Levantine double-reed clarinet.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dabke",
+        "dabke": {
+          "kind": "mijwiz",
+          "levant": 0.42,
+          "sustain": 0.7,
+          "spread": 0.64,
+          "maqam": 0.58,
+          "bite": 0.6,
+          "cane": 0.58
+        }
+      }
+    ],
+    "amp": "6ms 100ms 0.76 190ms"
+  }
+}

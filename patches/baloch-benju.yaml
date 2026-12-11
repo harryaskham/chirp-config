@@ -1,0 +1,20 @@
+{
+  "about": "Keyed hammered-steel Balochi board zither with key clack and steel tremolo.",
+  "synth": {
+    "layers": [
+      {
+        "type": "baloch",
+        "baloch": {
+          "kind": "benju",
+          "makran": 0.42,
+          "sustain": 0.62,
+          "spread": 0.64,
+          "zahirok": 0.6,
+          "bite": 0.6,
+          "mulberry": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 150ms"
+  }
+}

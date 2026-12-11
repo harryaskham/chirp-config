@@ -1,0 +1,20 @@
+{
+  "about": "Asymmetric Levantine double-pipe single-reed drone clarinet.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dabke",
+        "dabke": {
+          "kind": "yarghul",
+          "levant": 0.46,
+          "sustain": 0.76,
+          "spread": 0.58,
+          "maqam": 0.58,
+          "bite": 0.56,
+          "cane": 0.62
+        }
+      }
+    ],
+    "amp": "10ms 120ms 0.80 220ms"
+  }
+}

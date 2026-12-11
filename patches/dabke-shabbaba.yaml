@@ -1,0 +1,20 @@
+{
+  "about": "End-blown Levantine mountain cane flute with breathy overblown harmonic.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dabke",
+        "dabke": {
+          "kind": "shabbaba",
+          "levant": 0.46,
+          "sustain": 0.72,
+          "spread": 0.6,
+          "maqam": 0.58,
+          "bite": 0.56,
+          "cane": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 110ms 0.78 200ms"
+  }
+}
