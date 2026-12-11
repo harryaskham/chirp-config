@@ -280,3 +280,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v24 — Cobweb Vinyl (z128 roll, chirper-zero, strictly instrumental)
 - Rolled all z127 slots onto live z128 (`9ab26083`) across `mordvin`, `smyrna`, `dabke`, and `baloch` via `extends` through dark vinylradio, mediumwave, walkie, and warpedvinyl chains.
 - Measured (not heard): refdyn 7/7 GhostTown OK (space 0.636, dr 26.5 dB, centroid 303.0 Hz, >3k 1.79%, low_hold 0.165, mid_hold 0.252, mid_cuts 51.6/min, low_bd 14.2, mid_bd 18.1), compscore 100.00/99.97 (s0/s11; cohesion 0.97/0.99 dB, distinct 0.842/0.851, barvariety 100.0), presence 0/20 buried (floor -15.3 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t3 v21 — Moth-Eaten Velvet (z128 roll, chirper-zero, strictly instrumental)
+- Rolled all z127 slots onto live z128 (`9ab26083`) across `mordvin`, `smyrna`, `dabke`, and `baloch` via `extends` through dark vinylradio, mediumwave, dubcast, and warpedvinyl chains.
+- Measured (not heard): refdyn 7/7 GhostTown OK (space 0.639, dr 29.9 dB, centroid 317.0 Hz, >3k 2.07%, low_hold 0.139, mid_hold 0.259, mid_cuts 47.0/min, low_bd 15.0, mid_bd 16.9), compscore 100.00/100.00 (s0/s11; cohesion 0.96/0.95 dB, distinct 0.526/0.567, barvariety 100.0), presence 0/19 buried (floor -15.7 dB), last2s -240.0 dBFS, modlint 0 flags.
