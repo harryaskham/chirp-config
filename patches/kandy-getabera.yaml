@@ -1,0 +1,20 @@
+{
+  "about": "Tapered double-headed Kandyan *gata bera* temple drum pairing ox-skin bass and crisp monkey-skin treble slap (`type: kandy`, `kind: getabera`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kandy",
+        "kandy": {
+          "kind": "getabera",
+          "perahera": 0.58,
+          "sustain": 0.74,
+          "spread": 0.68,
+          "tala": 0.68,
+          "bite": 0.66,
+          "kohomba": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

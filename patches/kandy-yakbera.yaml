@@ -1,0 +1,20 @@
+{
+  "about": "Sri Lankan low-country cylindrical wooden *yak bera* ritual bass drum beaten on thick cowhide (`type: kandy`, `kind: yakbera`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kandy",
+        "kandy": {
+          "kind": "yakbera",
+          "perahera": 0.58,
+          "sustain": 0.76,
+          "spread": 0.64,
+          "tala": 0.66,
+          "bite": 0.64,
+          "kohomba": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

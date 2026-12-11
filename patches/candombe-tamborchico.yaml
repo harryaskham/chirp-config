@@ -1,0 +1,20 @@
+{
+  "about": "High-pitched taut-head Uruguayan tambor chico (type: candombe, kind: tamborchico) driving the 3-2 street-parade madera ostinato.",
+  "synth": {
+    "layers": [
+      {
+        "type": "candombe",
+        "candombe": {
+          "kind": "tamborchico",
+          "barrio": 0.54,
+          "sustain": 0.56,
+          "spread": 0.7,
+          "llamada": 0.7,
+          "bite": 0.68,
+          "ceibo": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 0 1 180ms"
+  }
+}

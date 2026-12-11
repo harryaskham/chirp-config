@@ -1,0 +1,20 @@
+{
+  "about": "Uruguayan deep coopered oak-stave cowhide bass tambor piano (type: candombe, kind: tamborpiano) with bending head drop.",
+  "synth": {
+    "layers": [
+      {
+        "type": "candombe",
+        "candombe": {
+          "kind": "tamborpiano",
+          "barrio": 0.52,
+          "sustain": 0.72,
+          "spread": 0.56,
+          "llamada": 0.64,
+          "bite": 0.58,
+          "ceibo": 0.74
+        }
+      }
+    ],
+    "amp": "2ms 0 1 280ms"
+  }
+}

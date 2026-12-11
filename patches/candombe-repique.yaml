@@ -1,0 +1,20 @@
+{
+  "about": "Syncopated Uruguayan call-and-response tambor repique (type: candombe, kind: repique) with lively madera stick breaks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "candombe",
+        "candombe": {
+          "kind": "repique",
+          "barrio": 0.58,
+          "sustain": 0.62,
+          "spread": 0.68,
+          "llamada": 0.68,
+          "bite": 0.66,
+          "ceibo": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 210ms"
+  }
+}

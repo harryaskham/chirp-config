@@ -1,0 +1,20 @@
+{
+  "about": "Paired twin Kandyan kettle drums struck with coiled *kadippu* cane sticks in rapid syncopated rolls (`type: kandy`, `kind: thammattama`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kandy",
+        "kandy": {
+          "kind": "thammattama",
+          "perahera": 0.58,
+          "sustain": 0.74,
+          "spread": 0.72,
+          "tala": 0.68,
+          "bite": 0.66,
+          "kohomba": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Small thick cast-bronze Sri Lankan temple hand cymbals (*thalampata*) clashed in crisp rhythmic pulse (`type: kandy`, `kind: thalampata`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kandy",
+        "kandy": {
+          "kind": "thalampata",
+          "perahera": 0.6,
+          "sustain": 0.72,
+          "spread": 0.78,
+          "tala": 0.68,
+          "bite": 0.66,
+          "kohomba": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

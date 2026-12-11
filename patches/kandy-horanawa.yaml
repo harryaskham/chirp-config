@@ -1,0 +1,20 @@
+{
+  "about": "Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kandy",
+        "kandy": {
+          "kind": "horanawa",
+          "perahera": 0.6,
+          "sustain": 0.74,
+          "spread": 0.74,
+          "tala": 0.68,
+          "bite": 0.66,
+          "kohomba": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

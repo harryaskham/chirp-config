@@ -1,0 +1,20 @@
+{
+  "about": "Strung goat-hoof and dried-seed Rioplatense chajchas wrist rattle (type: candombe, kind: chajchas) for stereo parade shimmer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "candombe",
+        "candombe": {
+          "kind": "chajchas",
+          "barrio": 0.6,
+          "sustain": 0.64,
+          "spread": 0.76,
+          "llamada": 0.66,
+          "bite": 0.64,
+          "ceibo": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 0 1 190ms"
+  }
+}
