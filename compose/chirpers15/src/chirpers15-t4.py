@@ -473,6 +473,37 @@ tracks = [
         "gain": "-15.0dB",
         "score": rest(120) + "G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 " + rest(117),
     },
+    # 15i. Live z122 Jarocho Jarana, Klezmer Fidl, Carpathia Fujara, Nile Simsimiyya & Jugband Stonejug (strictly zero vocals)
+    {
+        "name": "hook_jarocho_jarana_z122",
+        "patch": "jarocho-jarana",
+        "gain": "-12.5dB",
+        "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
+    },
+    {
+        "name": "seance_klezmer_fidl_z122",
+        "patch": "klezmer-fidl",
+        "gain": "-14.0dB",
+        "score": rest(120) + "G4/5b@0.50 r/5b Bb4/5b@0.48 r/5b A4/5b@0.46 G4/10b@0.44 " + rest(117),
+    },
+    {
+        "name": "seance_carpathia_fujara_z122",
+        "patch": "carpathia-fujara",
+        "gain": "-13.5dB",
+        "score": rest(120) + "G3/10b@0.50 F3/10b@0.48 D3/15b@0.46 " + rest(117),
+    },
+    {
+        "name": "seance_nile_simsimiyya_z122",
+        "patch": "nile-simsimiyya",
+        "gain": "-13.5dB",
+        "score": rest(120) + "D4/5b@0.48 r/5b G4/5b@0.46 r/5b F4/5b@0.46 D4/10b@0.44 " + rest(117),
+    },
+    {
+        "name": "switch_jugband_stonejug_z122",
+        "patch": "jugband-stonejug",
+        "gain": "-9.0dB",
+        "score": rest(155) + ("Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 " * 6) + rest(69),
+    },
     # 15h. Live z121 Broadcast Mediumwave, Cajun Fiddle & Washtub & Arctic Chatkhan (strictly zero vocals)
     {
         "name": "hook_broadcast_mediumwave_z121",
