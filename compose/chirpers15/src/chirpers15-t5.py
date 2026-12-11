@@ -590,7 +590,7 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
-                            {"type": "arctic", "level": 0.46, "arctic": {"kind": "qilaut", "stroke": 0.72, "drone": 0.46, "frost": 0.50, "cedar": 0.74, "sustain": 0.68, "spread": 0.64}},
+                            {"type": "klezmer", "level": 0.48, "klezmer": {"kind": "poyk", "cry": 0.44, "bite": 0.58, "wood": 0.68, "shtetl": 0.58, "sustain": 0.66, "spread": 0.54}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -626,17 +626,17 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-iberia-dulzaina-piratefm",
+                "name": "bramble-nile-mizmar-piratefm",
                 "gain": "-6.4dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "iberia-dulzaina",
+                    "extends": "nile-mizmar",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "dulzaina", "pressure": 0.68, "drone": 0.46, "bite": 0.48, "plaza": 0.64, "sustain": 0.84, "spread": 0.66},
+                            "type": "nile",
+                            "nile": {"kind": "mizmar", "breath": 0.68, "drone": 0.46, "maqam": 0.54, "desert": 0.60, "sustain": 0.76, "spread": 0.58},
                         }],
-                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=12ms d=200ms s=0.86 r=180ms",
                     },
                     "fx": [
                         "broadcast kind=piratefm band=0.60 spread=0.62 drive=0.56 tune=0.62 squelch=0.30 mix=0.66",
@@ -648,15 +648,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-arctic-topshur-walkie",
+                "name": "bramble-carpathia-kobza-walkie",
                 "gain": "-5.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "arctic-topshur",
+                    "extends": "carpathia-kobza",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "topshur", "stroke": 0.72, "drone": 0.50, "frost": 0.54, "cedar": 0.70, "sustain": 0.78, "spread": 0.66},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "kobza", "breath": 0.70, "overblow": 0.54, "drone": 0.50, "valley": 0.60, "sustain": 0.74, "spread": 0.64},
                         }],
                         "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
@@ -668,34 +668,33 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-iberia-rabel-dm2",
+                "name": "bramble-jarocho-mosquito-dm2",
                 "gain": "-5.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "iberia-rabel",
+                    "extends": "jarocho-mosquito",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "rabel", "pressure": 0.70, "drone": 0.50, "bite": 0.52, "plaza": 0.64, "sustain": 0.80, "spread": 0.66},
+                            "type": "jarocho",
+                            "jarocho": {"kind": "mosquito", "rasgueo": 0.70, "chorus": 0.58, "bite": 0.58, "cedar": 0.62, "sustain": 0.74, "spread": 0.66},
                         }],
-                        "amp": "a=6ms d=180ms s=0.84 r=160ms",
+                        "amp": "a=4ms d=170ms s=0.82 r=160ms",
                     },
                     "fx": ["echobox kind=dm2 time=0.42 feedback=0.36 mod_depth=0.34 tone=0.70 spread=0.68 mix=0.40"],
                 },
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-arctic-chatkhan-slo",
-                "gain": "-7.2dB",
+                "name": "bramble-klezmer-bariton-slo",
+                "gain": "-7.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "arctic-chatkhan",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "chatkhan", "stroke": 0.70, "drone": 0.54, "frost": 0.48, "cedar": 0.72, "sustain": 0.84, "spread": 0.68},
+                            "type": "klezmer",
+                            "klezmer": {"kind": "bariton", "cry": 0.52, "bite": 0.58, "wood": 0.64, "shtetl": 0.60, "sustain": 0.78, "spread": 0.62},
                         }],
-                        "amp": "a=10ms d=200ms s=0.86 r=190ms",
+                        "amp": "a=12ms d=200ms s=0.86 r=190ms",
                     },
                     "fx": ["shimmerbox kind=slo shimmer=0.44 decay=0.66 tone=0.66 mod_rate=0.48 spread=0.72 mix=0.46"],
                 },
@@ -804,16 +803,16 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-cajun-cajunfiddle-freeze",
+                "name": "bramble-jugband-banjolele-freeze",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "cajunfiddle", "porch": 0.60, "sustain": 0.82, "spread": 0.66, "swamp": 0.62, "bite": 0.56, "twang": 0.60},
+                            "type": "jugband",
+                            "jugband": {"kind": "banjolele", "puff": 0.66, "wood": 0.64, "grit": 0.54, "alley": 0.60, "sustain": 0.74, "spread": 0.66},
                         }],
-                        "amp": "a=12ms d=190ms s=0.86 r=200ms",
+                        "amp": "a=6ms d=180ms s=0.84 r=190ms",
                     },
                     "fx": [
                         "broadcast kind=dubcast band=0.60 spread=0.60 drive=0.52 tune=0.58 squelch=0.28 mix=0.62",
