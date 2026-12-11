@@ -315,7 +315,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v5 ('Sump & Razor') on live z123 pin a397d3d9 (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v6 ('Sump & Razor') on live z124 pin 64679dba (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -349,15 +349,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-maloya-rouler-thump",
+                "name": "sump-forro-zabumba-thump",
                 "gain": "-4.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "maloya-rouler",
+                    "extends": "forro-zabumba",
                     "synth": {
                         "layers": [{
-                            "type": "maloya",
-                            "maloya": {"kind": "rouler", "sway": 0.70, "strike": 0.64, "gourd": 0.72, "veranda": 0.24, "sustain": 0.44, "spread": 0.20},
+                            "type": "forro",
+                            "forro": {"kind": "zabumba", "baiao": 0.62, "bite": 0.56, "cedar": 0.62, "sertao": 0.24, "sustain": 0.44, "spread": 0.20},
                         }],
                         "amp": "a=4ms d=95ms s=0.76 r=18ms",
                     },
@@ -391,14 +391,14 @@ def build_song() -> dict:
                 "score": t_kick.finish(),
             },
             {
-                "name": "sump-bkit-dustbreak-tammorra",
+                "name": "sump-bkit-dustbreak-kultrun",
                 "gain": "+2.4dB",
                 "pan": 0.02,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "taranta", "level": 0.38, "taranta": {"kind": "tammorra", "bellows": 0.68, "trill": 0.48, "bite": 0.56, "piazza": 0.24, "sustain": 0.34, "spread": 0.44}},
+                            {"type": "mapuche", "level": 0.38, "mapuche": {"kind": "kultrun", "breath": 0.62, "tremor": 0.46, "grit": 0.48, "andes": 0.24, "sustain": 0.36, "spread": 0.44}},
                         ],
                         "amp": "a=1ms d=90ms s=0.56 r=16ms",
                     },
@@ -432,15 +432,15 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-maloya-piker-knock",
+                "name": "sump-cumbia-tambora-knock",
                 "gain": "-4.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "maloya-piker",
+                    "extends": "cumbia-tambora",
                     "synth": {
                         "layers": [{
-                            "type": "maloya",
-                            "maloya": {"kind": "piker", "sway": 0.66, "strike": 0.68, "gourd": 0.68, "veranda": 0.22, "sustain": 0.42, "spread": 0.38},
+                            "type": "cumbia",
+                            "cumbia": {"kind": "tambora", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.22, "sustain": 0.42, "spread": 0.38},
                         }],
                         "amp": "a=2ms d=90ms s=0.70 r=14ms",
                     },
@@ -479,16 +479,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-taranta-organetto-choke",
+                "name": "razor-mapuche-trutruka-choke",
                 "gain": "-4.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.85), (128, 0.30), (224, 0.88), (272, 0.40)])}},
                 "patch": {
-                    "extends": "taranta-organetto",
+                    "extends": "mapuche-trutruka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "organetto", "bellows": {"value": 0.56, "mod": [{"src": "auto.bl", "amount": 0.28}]}, "trill": 0.56, "bite": 0.54, "piazza": 0.24, "sustain": 0.54, "spread": 0.46},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "trutruka", "breath": {"value": 0.52, "mod": [{"src": "auto.bl", "amount": 0.26}]}, "tremor": 0.46, "grit": 0.48, "andes": 0.24, "sustain": 0.54, "spread": 0.46},
                         }],
                         "amp": "a=3ms d=110ms s=0.92 r=9ms",
                     },
@@ -501,15 +501,15 @@ def build_song() -> dict:
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-taranta-friscalettu-ghost",
+                "name": "razor-cumbia-gaitahembra-ghost",
                 "gain": "-2.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "taranta-friscalettu",
+                    "extends": "cumbia-gaitahembra",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "friscalettu", "bellows": 0.68, "trill": 0.54, "bite": 0.50, "piazza": 0.26, "sustain": 0.56, "spread": 0.52},
+                            "type": "cumbia",
+                            "cumbia": {"kind": "gaitahembra", "cadence": 0.60, "bite": 0.52, "cedar": 0.58, "plaza": 0.26, "sustain": 0.54, "spread": 0.50},
                         }],
                         "amp": "a=4ms d=115ms s=0.88 r=10ms",
                     },
@@ -522,15 +522,15 @@ def build_song() -> dict:
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-greatlakes-zeze-bark",
+                "name": "razor-palmwine-seprewa-bark",
                 "gain": "-4.2dB",
                 "pan": -0.20,
                 "patch": {
-                    "extends": "greatlakes-zeze",
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "zeze", "bow": 0.70, "gourd": 0.64, "buzz": 0.56, "savanna": 0.22, "sustain": 0.54, "spread": 0.48},
+                            "type": "palmwine",
+                            "palmwine": {"kind": "seprewa", "lilt": 0.62, "bite": 0.56, "mahogany": 0.60, "verandah": 0.22, "sustain": 0.54, "spread": 0.48},
                         }],
                         "amp": "a=3ms d=110ms s=0.92 r=9ms",
                     },
@@ -543,15 +543,15 @@ def build_song() -> dict:
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-greatlakes-endingidi-sob",
+                "name": "razor-forro-rabeca-sob",
                 "gain": "-4.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "greatlakes-endingidi",
+                    "extends": "forro-rabeca",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "endingidi", "bow": 0.72, "gourd": 0.66, "buzz": 0.54, "savanna": 0.24, "sustain": 0.52, "spread": 0.48},
+                            "type": "forro",
+                            "forro": {"kind": "rabeca", "baiao": 0.60, "bite": 0.54, "cedar": 0.58, "sertao": 0.24, "sustain": 0.52, "spread": 0.48},
                         }],
                         "amp": "a=3ms d=105ms s=0.90 r=9ms",
                     },
@@ -564,15 +564,15 @@ def build_song() -> dict:
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-taranta-cetera-marovany",
+                "name": "razor-forro-sanfona-mapuche-erke",
                 "gain": "-3.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "taranta-cetera",
+                    "extends": "forro-sanfona",
                     "synth": {
                         "layers": [
-                            {"type": "taranta", "level": 0.74, "taranta": {"kind": "cetera", "bellows": 0.68, "trill": 0.56, "bite": 0.58, "piazza": 0.26, "sustain": 0.50, "spread": 0.48}},
-                            {"type": "greatlakes", "level": 0.46, "greatlakes": {"kind": "marovany", "bow": 0.66, "gourd": 0.56, "buzz": 0.54, "savanna": 0.24, "sustain": 0.50, "spread": 0.52}},
+                            {"type": "forro", "level": 0.72, "forro": {"kind": "sanfona", "baiao": 0.60, "bite": 0.54, "cedar": 0.58, "sertao": 0.24, "sustain": 0.50, "spread": 0.48}},
+                            {"type": "mapuche", "level": 0.48, "mapuche": {"kind": "erke", "breath": 0.60, "tremor": 0.46, "grit": 0.44, "andes": 0.24, "sustain": 0.50, "spread": 0.50}},
                         ],
                         "amp": "a=3ms d=105ms s=0.90 r=9ms",
                     },
@@ -624,7 +624,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-vinyl-bed-a",
-                "gain": "-12.2dB",
+                "gain": "-8.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -641,7 +641,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-cassette-bed-b",
-                "gain": "-13.4dB",
+                "gain": "-10.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {

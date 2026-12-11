@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t7 v5 ('Sump & Razor') on live z123 pin a397d3d9 (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips.",
+  "about": "chirpers15-t7 v6 ('Sump & Razor') on live z124 pin 64679dba (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range \u2014 completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips.",
   "event_stable": true,
   "tempo": [
     {
@@ -45,21 +45,21 @@
       "score": "r/24b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b D2/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b C2/0.34b@0.90 r/3.66b Db2/0.34b@0.90 r/3.66b F#1/0.34b@0.90 r/3.66b Ab1/0.34b@0.90 r/3.66b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b G1/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F1/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.34b@0.94 r/1.5b D2/0.28b@0.86 r/1.88b E1/0.38b@0.96 r/1.26b E1/0.28b@0.86 r/2.08b F1/0.36b@0.96 r/3.06b F2/0.28b@0.88 r/0.3b Eb1/0.4b@0.96 r/2.46b Eb1/0.28b@0.86 r/0.86b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-maloya-rouler-thump",
+      "name": "sump-forro-zabumba-thump",
       "gain": "-4.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "maloya-rouler",
+        "extends": "forro-zabumba",
         "synth": {
           "layers": [
             {
-              "type": "maloya",
-              "maloya": {
-                "kind": "rouler",
-                "sway": 0.7,
-                "strike": 0.64,
-                "gourd": 0.72,
-                "veranda": 0.24,
+              "type": "forro",
+              "forro": {
+                "kind": "zabumba",
+                "baiao": 0.62,
+                "bite": 0.56,
+                "cedar": 0.62,
+                "sertao": 0.24,
                 "sustain": 0.44,
                 "spread": 0.2
               }
@@ -106,7 +106,7 @@
       "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/109b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/4.96b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
     },
     {
-      "name": "sump-bkit-dustbreak-tammorra",
+      "name": "sump-bkit-dustbreak-kultrun",
       "gain": "+2.4dB",
       "pan": 0.02,
       "patch": {
@@ -125,15 +125,15 @@
               }
             },
             {
-              "type": "taranta",
+              "type": "mapuche",
               "level": 0.38,
-              "taranta": {
-                "kind": "tammorra",
-                "bellows": 0.68,
-                "trill": 0.48,
-                "bite": 0.56,
-                "piazza": 0.24,
-                "sustain": 0.34,
+              "mapuche": {
+                "kind": "kultrun",
+                "breath": 0.62,
+                "tremor": 0.46,
+                "grit": 0.48,
+                "andes": 0.24,
+                "sustain": 0.36,
                 "spread": 0.44
               }
             }
@@ -180,21 +180,21 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-maloya-piker-knock",
+      "name": "sump-cumbia-tambora-knock",
       "gain": "-4.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "maloya-piker",
+        "extends": "cumbia-tambora",
         "synth": {
           "layers": [
             {
-              "type": "maloya",
-              "maloya": {
-                "kind": "piker",
-                "sway": 0.66,
-                "strike": 0.68,
-                "gourd": 0.68,
-                "veranda": 0.22,
+              "type": "cumbia",
+              "cumbia": {
+                "kind": "tambora",
+                "cadence": 0.62,
+                "bite": 0.58,
+                "cedar": 0.58,
+                "plaza": 0.22,
                 "sustain": 0.42,
                 "spread": 0.38
               }
@@ -275,7 +275,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-taranta-organetto-choke",
+      "name": "razor-mapuche-trutruka-choke",
       "gain": "-4.2dB",
       "pan": 0.22,
       "auto": {
@@ -305,25 +305,25 @@
         }
       },
       "patch": {
-        "extends": "taranta-organetto",
+        "extends": "mapuche-trutruka",
         "synth": {
           "layers": [
             {
-              "type": "taranta",
-              "taranta": {
-                "kind": "organetto",
-                "bellows": {
-                  "value": 0.56,
+              "type": "mapuche",
+              "mapuche": {
+                "kind": "trutruka",
+                "breath": {
+                  "value": 0.52,
                   "mod": [
                     {
                       "src": "auto.bl",
-                      "amount": 0.28
+                      "amount": 0.26
                     }
                   ]
                 },
-                "trill": 0.56,
-                "bite": 0.54,
-                "piazza": 0.24,
+                "tremor": 0.46,
+                "grit": 0.48,
+                "andes": 0.24,
                 "sustain": 0.54,
                 "spread": 0.46
               }
@@ -340,23 +340,23 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.28b@0.78 r/3.44b C5/0.28b@0.78 r/4b Bb4/0.28b@0.78 r/3.44b A4/0.28b@0.78 r/4b B4/0.28b@0.78 r/3.44b C5/0.28b@0.78 r/4b Bb4/0.28b@0.78 r/3.4b Bb4/0.34b@0.82 r/3.98b B4,E5/0.28b@0.88 r/3.44b C5,F5/0.28b@0.88 r/4b Bb4,E5/0.28b@0.88 r/3.44b A4,Eb5/0.28b@0.88 r/4b B4,E5/0.28b@0.88 r/3.44b C5,F5/0.28b@0.88 r/4b Bb4,E5/0.28b@0.88 r/3.4b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.34b B4/0.28b@0.78 r/3.44b C5/0.28b@0.78 r/4b Bb4/0.28b@0.78 r/3.44b A4/0.28b@0.78 r/4b B4/0.28b@0.78 r/3.44b C5/0.28b@0.78 r/4b Bb4/0.28b@0.78 r/3.4b Bb4,E5/0.34b@0.82 r/3.98b B4,E5/0.28b@0.88 r/3.44b C5,F5/0.28b@0.88 r/4b Bb4,E5/0.28b@0.88 r/3.44b A4,Eb5/0.28b@0.88 r/4b B4,E5/0.28b@0.88 r/3.44b C5,F5/0.28b@0.88 r/4b Bb4,E5/0.28b@0.88 r/3.4b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-taranta-friscalettu-ghost",
+      "name": "razor-cumbia-gaitahembra-ghost",
       "gain": "-2.8dB",
       "pan": -0.24,
       "patch": {
-        "extends": "taranta-friscalettu",
+        "extends": "cumbia-gaitahembra",
         "synth": {
           "layers": [
             {
-              "type": "taranta",
-              "taranta": {
-                "kind": "friscalettu",
-                "bellows": 0.68,
-                "trill": 0.54,
-                "bite": 0.5,
-                "piazza": 0.26,
-                "sustain": 0.56,
-                "spread": 0.52
+              "type": "cumbia",
+              "cumbia": {
+                "kind": "gaitahembra",
+                "cadence": 0.6,
+                "bite": 0.52,
+                "cedar": 0.58,
+                "plaza": 0.26,
+                "sustain": 0.54,
+                "spread": 0.5
               }
             }
           ],
@@ -371,21 +371,21 @@
       "score": "r/93.62b Ab5/0.46b@0.68 r/11.54b D5/0.46b@0.68 r/11.54b C6/0.46b@0.68 r/4.32b Gb5/0.34b@0.64 r/40.62b Gb5/0.26b@0.90 r/7.74b Ab5/0.26b@0.90 r/7.74b C5/0.26b@0.90 r/7.74b Eb5/0.26b@0.90"
     },
     {
-      "name": "razor-greatlakes-zeze-bark",
+      "name": "razor-palmwine-seprewa-bark",
       "gain": "-4.2dB",
       "pan": -0.2,
       "patch": {
-        "extends": "greatlakes-zeze",
+        "extends": "palmwine-seprewa",
         "synth": {
           "layers": [
             {
-              "type": "greatlakes",
-              "greatlakes": {
-                "kind": "zeze",
-                "bow": 0.7,
-                "gourd": 0.64,
-                "buzz": 0.56,
-                "savanna": 0.22,
+              "type": "palmwine",
+              "palmwine": {
+                "kind": "seprewa",
+                "lilt": 0.62,
+                "bite": 0.56,
+                "mahogany": 0.6,
+                "verandah": 0.22,
                 "sustain": 0.54,
                 "spread": 0.48
               }
@@ -402,21 +402,21 @@
       "score": "r/59.22b Bb4/0.28b@0.82 r/7.72b F4/0.28b@0.82 r/7.72b G4/0.28b@0.82 r/7.72b E4/0.28b@0.82 r/143.7b Bb4/0.28b@0.88 r/7.72b F4/0.28b@0.88 r/7.72b G4/0.28b@0.88 r/7.72b E4/0.28b@0.88"
     },
     {
-      "name": "razor-greatlakes-endingidi-sob",
+      "name": "razor-forro-rabeca-sob",
       "gain": "-4.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "greatlakes-endingidi",
+        "extends": "forro-rabeca",
         "synth": {
           "layers": [
             {
-              "type": "greatlakes",
-              "greatlakes": {
-                "kind": "endingidi",
-                "bow": 0.72,
-                "gourd": 0.66,
-                "buzz": 0.54,
-                "savanna": 0.24,
+              "type": "forro",
+              "forro": {
+                "kind": "rabeca",
+                "baiao": 0.6,
+                "bite": 0.54,
+                "cedar": 0.58,
+                "sertao": 0.24,
                 "sustain": 0.52,
                 "spread": 0.48
               }
@@ -433,37 +433,37 @@
       "score": "r/63.44b F5/0.26b@0.84 r/7.74b E5/0.26b@0.84 r/7.74b Bb4/0.26b@0.84 r/151.7b F5/0.26b@0.90 r/7.74b E5/0.26b@0.90 r/7.74b Bb4/0.26b@0.90"
     },
     {
-      "name": "razor-taranta-cetera-marovany",
+      "name": "razor-forro-sanfona-mapuche-erke",
       "gain": "-3.4dB",
       "pan": 0.18,
       "patch": {
-        "extends": "taranta-cetera",
+        "extends": "forro-sanfona",
         "synth": {
           "layers": [
             {
-              "type": "taranta",
-              "level": 0.74,
-              "taranta": {
-                "kind": "cetera",
-                "bellows": 0.68,
-                "trill": 0.56,
-                "bite": 0.58,
-                "piazza": 0.26,
+              "type": "forro",
+              "level": 0.72,
+              "forro": {
+                "kind": "sanfona",
+                "baiao": 0.6,
+                "bite": 0.54,
+                "cedar": 0.58,
+                "sertao": 0.24,
                 "sustain": 0.5,
                 "spread": 0.48
               }
             },
             {
-              "type": "greatlakes",
-              "level": 0.46,
-              "greatlakes": {
-                "kind": "marovany",
-                "bow": 0.66,
-                "gourd": 0.56,
-                "buzz": 0.54,
-                "savanna": 0.24,
+              "type": "mapuche",
+              "level": 0.48,
+              "mapuche": {
+                "kind": "erke",
+                "breath": 0.6,
+                "tremor": 0.46,
+                "grit": 0.44,
+                "andes": 0.24,
                 "sustain": 0.5,
-                "spread": 0.52
+                "spread": 0.5
               }
             }
           ],
@@ -537,7 +537,7 @@
     },
     {
       "name": "cellar-vinyl-bed-a",
-      "gain": "-12.2dB",
+      "gain": "-8.6dB",
       "pan": 0.0,
       "patch": {
         "synth": {
@@ -560,7 +560,7 @@
     },
     {
       "name": "cellar-cassette-bed-b",
-      "gain": "-13.4dB",
+      "gain": "-10.6dB",
       "pan": 0.0,
       "patch": {
         "synth": {
