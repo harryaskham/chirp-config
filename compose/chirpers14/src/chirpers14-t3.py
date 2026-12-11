@@ -189,14 +189,23 @@ def build_song() -> dict:
     t_konghou.seek(B_S6)
     t_konghou.add("F#2,C#3", 25.0, 0.42)
 
-    for bar in range(18, 30, 2):
+    saung_ht = [
+        [("F#4", 2.0, 0.64), ("A#4", 2.0, 0.66), ("C#5", 2.0, 0.68), ("G#4", 2.0, 0.62)],
+        [("B#4", 1.5, 0.68), ("C#5", 2.0, 0.70), ("D#5", 2.5, 0.68), ("A#4", 2.0, 0.64)],
+        [("G#4", 2.0, 0.64), ("A#4", 1.5, 0.66), ("B#4", 2.5, 0.70), ("F#4", 2.0, 0.62)],
+    ]
+    for idx, bar in enumerate(range(18, 30, 2)):
         t_saung.seek(B_S2 + bar * 4)
-        for p, d, v in [("F#4", 2.0, 0.64), ("A#4", 2.0, 0.66), ("C#5", 2.0, 0.68), ("G#4", 2.0, 0.62)]:
+        for p, d, v in saung_ht[idx % 3]:
             t_saung.add(p, d, v)
-    for bar in range(1, 32, 4):
+    saung_78 = [
+        [("E4", 1.0, 0.64), ("F#4", 0.75, 0.66), ("A4", 1.75, 0.70), ("G#4", 1.5, 0.64), ("E4", 2.0, 0.62)],
+        [("A4", 1.0, 0.66), ("B4", 0.75, 0.68), ("C#5", 1.75, 0.72), ("B4", 1.5, 0.66), ("F#4", 2.0, 0.64)],
+    ]
+    for idx, bar in enumerate(range(1, 32, 4)):
         b0 = B_S3 + bar * 3.5
         t_saung.seek(b0)
-        for p, d, v in [("E4", 1.0, 0.64), ("F#4", 0.75, 0.66), ("A4", 1.75, 0.70), ("G#4", 1.5, 0.64), ("E4", 2.0, 0.62)]:
+        for p, d, v in saung_78[idx % 2]:
             t_saung.add(p, d, v)
     for bar in range(0, 6, 2):
         t_saung.seek(B_S4 + bar * 5 + 1.5)
@@ -296,80 +305,135 @@ def build_song() -> dict:
     t_kanjira = Lane()   # S2 DnB & S5 elastic gumki pitch-dip (live bend)
     t_pakhawaj = Lane()  # S2 halftime, S3 7/8 & S5 Dhrupad barrel drum anchor
 
+    ghat_4 = [
+        [(0.5, "C#4", 0.64), (1.75, "F#4", 0.70), (2.75, "D#4", 0.60), (3.5, "G#4", 0.72)],
+        [(0.25, "F#4", 0.66), (1.25, "C#4", 0.64), (2.25, "G#4", 0.68), (3.25, "D#4", 0.66)],
+        [(0.5, "D#4", 0.66), (1.5, "G#4", 0.70), (2.5, "C#4", 0.64), (3.5, "F#4", 0.72)],
+        [(0.25, "C#4", 0.66), (1.0, "F#4", 0.68), (1.75, "G#4", 0.70), (2.75, "D#4", 0.66), (3.5, "F#4", 0.74)],
+    ]
     for bar in range(40):
         if 18 <= bar < 30:
             continue
         b0 = B_S2 + bar * 4
-        for off, p, v in [(0.5, "C#4", 0.64), (1.75, "F#4", 0.70), (2.75, "D#4", 0.60), (3.5, "G#4", 0.72)]:
+        for off, p, v in ghat_4[bar % 4]:
             t_ghatam.seek(b0 + off)
-            t_ghatam.add(p, 0.24, v)
+            t_ghatam.add(p, 0.22, v)
+    ghat_78 = [
+        [(0.75, "E4", 0.64), (1.75, "A4", 0.68), (2.75, "C#4", 0.60)],
+        [(0.25, "A4", 0.66), (1.25, "E4", 0.64), (2.25, "F#4", 0.68), (3.0, "C#4", 0.64)],
+        [(0.5, "C#4", 0.64), (1.5, "A4", 0.70), (2.5, "E4", 0.66)],
+        [(0.25, "E4", 0.66), (1.0, "F#4", 0.66), (2.0, "A4", 0.70), (2.75, "E4", 0.68)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        for off, p, v in [(0.75, "E4", 0.64), (1.75, "A4", 0.68), (2.75, "C#4", 0.60)]:
+        for off, p, v in ghat_78[bar % 4]:
             t_ghatam.seek(b0 + off)
-            t_ghatam.add(p, 0.24, v)
+            t_ghatam.add(p, 0.22, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
-        for off, p, v in [(0.5, "C#4", 0.66), (1.75, "F#4", 0.72), (2.75, "D#4", 0.62), (3.5, "G#4", 0.74)]:
+        for off, p, v in ghat_4[(bar + 1) % 4]:
             t_ghatam.seek(b0 + off)
-            t_ghatam.add(p, 0.24, v)
+            t_ghatam.add(p, 0.22, min(0.76, v + 0.02))
 
+    tomb_ht = [
+        [(0.0, "F#2", 0.60, 0.74), (2.0, "C#3", 0.50, 0.68)],
+        [(0.0, "F#2", 0.55, 0.74), (1.5, "A#2", 0.45, 0.66), (2.75, "C#3", 0.50, 0.70)],
+        [(0.0, "G#2", 0.55, 0.72), (2.0, "C#3", 0.45, 0.68), (3.25, "F#2", 0.40, 0.70)],
+        [(0.0, "F#2", 0.55, 0.76), (1.25, "C#3", 0.40, 0.68), (2.25, "D#3", 0.45, 0.70), (3.25, "C#3", 0.45, 0.72)],
+    ]
     for bar in range(18, 30):
         b0 = B_S2 + bar * 4
-        t_tombak.seek(b0)
-        t_tombak.add("F#2", 0.60, 0.74)
-        t_tombak.seek(b0 + 2.0)
-        t_tombak.add("C#3", 0.50, 0.68)
+        for off, p, d, v in tomb_ht[(bar - 18) % 4]:
+            t_tombak.seek(b0 + off)
+            t_tombak.add(p, d, v)
+    tomb_78 = [
+        [(0.0, "A2", 0.45, 0.70), (1.5, "E3", 0.40, 0.66)],
+        [(0.0, "A2", 0.42, 0.70), (1.0, "B2", 0.35, 0.64), (2.25, "E3", 0.42, 0.68)],
+        [(0.0, "F#2", 0.45, 0.72), (1.75, "C#3", 0.40, 0.68), (2.75, "E3", 0.38, 0.66)],
+        [(0.0, "A2", 0.45, 0.72), (1.25, "E3", 0.38, 0.68), (2.0, "C#3", 0.38, 0.66), (2.75, "A2", 0.40, 0.72)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        t_tombak.seek(b0)
-        t_tombak.add("A2", 0.45, 0.70)
-        t_tombak.seek(b0 + 1.5)
-        t_tombak.add("E3", 0.40, 0.66)
+        for off, p, d, v in tomb_78[bar % 4]:
+            t_tombak.seek(b0 + off)
+            t_tombak.add(p, d, v)
 
+    riq_4 = [
+        [(0.25, "F#4", 0.60), (1.5, "C#5", 0.66), (2.75, "A#4", 0.62)],
+        [(0.5, "A#4", 0.62), (1.75, "F#4", 0.64), (3.0, "C#5", 0.68)],
+        [(0.25, "C#5", 0.64), (1.25, "A#4", 0.62), (2.25, "F#4", 0.66), (3.5, "C#5", 0.66)],
+        [(0.25, "F#4", 0.64), (1.0, "A#4", 0.62), (2.0, "C#5", 0.68), (3.25, "A#4", 0.66)],
+    ]
     for bar in range(40):
         if 18 <= bar < 30:
             continue
         b0 = B_S2 + bar * 4
-        for off, p, v in [(0.25, "F#4", 0.60), (1.5, "C#5", 0.66), (2.75, "A#4", 0.62)]:
+        for off, p, v in riq_4[bar % 4]:
             t_riq.seek(b0 + off)
-            t_riq.add(p, 0.20, v)
+            t_riq.add(p, 0.18, v)
+    riq_78 = [
+        [(0.5, "A4", 0.62), (2.25, "E5", 0.66)],
+        [(0.25, "E5", 0.64), (1.5, "A4", 0.64), (2.75, "C#5", 0.66)],
+        [(0.75, "C#5", 0.62), (2.0, "E5", 0.68)],
+        [(0.25, "A4", 0.64), (1.25, "C#5", 0.64), (2.5, "E5", 0.68)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        for off, p, v in [(0.5, "A4", 0.62), (2.25, "E5", 0.66)]:
-            t_riq.seek(b0 + off)
-            t_riq.add(p, 0.22, v)
-    for bar in range(12):
-        b0 = B_S5 + bar * 4
-        for off, p, v in [(0.25, "F#4", 0.64), (1.5, "C#5", 0.68), (2.75, "A#4", 0.66)]:
+        for off, p, v in riq_78[bar % 4]:
             t_riq.seek(b0 + off)
             t_riq.add(p, 0.20, v)
+    for bar in range(12):
+        b0 = B_S5 + bar * 4
+        for off, p, v in riq_4[(bar + 2) % 4]:
+            t_riq.seek(b0 + off)
+            t_riq.add(p, 0.18, min(0.72, v + 0.03))
 
+    kanj_4 = [
+        [(1.0, "F#2", 0.45, 0.72), (3.0, "C#3", 0.40, 0.68)],
+        [(0.75, "G#2", 0.42, 0.70), (2.5, "C#3", 0.45, 0.72)],
+        [(1.0, "F#2", 0.45, 0.74), (2.25, "D#2", 0.40, 0.68), (3.25, "C#3", 0.40, 0.70)],
+        [(0.5, "C#3", 0.40, 0.70), (1.75, "F#2", 0.45, 0.74), (3.0, "G#2", 0.42, 0.72)],
+    ]
     for bar in range(0, 40, 2):
         if 18 <= bar < 30:
             continue
         b0 = B_S2 + bar * 4
-        t_kanjira.seek(b0 + 1.0)
-        t_kanjira.add("F#2", 0.45, 0.72)
-        t_kanjira.seek(b0 + 3.0)
-        t_kanjira.add("C#3", 0.40, 0.68)
+        for off, p, d, v in kanj_4[(bar // 2) % 4]:
+            t_kanjira.seek(b0 + off)
+            t_kanjira.add(p, d, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
-        t_kanjira.seek(b0 + 1.0)
-        t_kanjira.add("F#2", 0.45, 0.74)
+        for off, p, d, v in kanj_4[bar % 4]:
+            t_kanjira.seek(b0 + off)
+            t_kanjira.add(p, d, min(0.76, v + 0.02))
 
+    pakh_ht = [
+        [(0.0, "F#1", 0.90, 0.80)],
+        [(0.0, "F#1", 0.80, 0.80), (2.5, "C#2", 0.65, 0.72)],
+        [(0.0, "G#1", 0.85, 0.78), (3.0, "C#2", 0.55, 0.74)],
+        [(0.0, "F#1", 0.80, 0.82), (1.75, "D#2", 0.55, 0.72), (3.0, "C#2", 0.60, 0.76)],
+    ]
     for bar in range(18, 30):
         b0 = B_S2 + bar * 4
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("F#1", 0.90, 0.80)
+        for off, p, d, v in pakh_ht[(bar - 18) % 4]:
+            t_pakhawaj.seek(b0 + off)
+            t_pakhawaj.add(p, d, v)
+    pakh_78 = [
+        [(0.0, "A1", 0.80, 0.76)],
+        [(0.0, "A1", 0.70, 0.76), (2.0, "E2", 0.55, 0.70)],
+        [(0.0, "F#1", 0.75, 0.78), (2.25, "C#2", 0.55, 0.72)],
+        [(0.0, "A1", 0.70, 0.78), (1.75, "E2", 0.50, 0.72), (2.75, "A1", 0.50, 0.74)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("A1", 0.80, 0.76)
+        for off, p, d, v in pakh_78[bar % 4]:
+            t_pakhawaj.seek(b0 + off)
+            t_pakhawaj.add(p, d, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
-        t_pakhawaj.seek(b0)
-        t_pakhawaj.add("F#1", 0.85, 0.80)
+        for off, p, d, v in pakh_ht[bar % 4]:
+            t_pakhawaj.seek(b0 + off)
+            t_pakhawaj.add(p, d, v)
 
     # ------------------------------------------------------------------
     # 5. FOUNDATION: CANOPY BASS + TR-909 KIT (SILENT IN S1, S4, S6)
