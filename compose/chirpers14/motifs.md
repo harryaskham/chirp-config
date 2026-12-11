@@ -799,3 +799,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v42 — D-Dorian Atlas — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
 - Deployed `ainu-*` x5 library patches and rolled all 20 acoustic tracks onto all 20/20 live z127 modes (`ainu` via `extends`, `punjab`, `bomba`, `taarab`) with non-max defaults and live expressive automation.
 - Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 9 sections, cohesion 2.54 dB, distinct 0.602/0.603, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -19.3 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t3 v36 — F# Lydian Canopy — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
+- Rolled all 20 acoustic tracks onto all 20/20 live z127 modes (`ainu` via deployed `ainu-*` patches, `punjab`, `bomba`, `taarab`) with non-max defaults and live expressive automation.
+- Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 10 sections, 6 returns, cohesion 2.65/2.66 dB, distinct 0.647/0.631, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -19.5 dB), last2s -240.0 dBFS, modlint 0 flags.
