@@ -187,20 +187,24 @@ def build_song() -> dict:
                 t_virg.add(a_chords[(m4 + 1) % 4], 0.26, 0.80)
 
             if not is_drop:
-                t_targo.seek(b0 + (2.52 if m4 % 2 == 0 else 2.24))
-                org_p = (["B4,E5", "C5,F5", "Bb4,E5", "A4,Eb5"] if full_half else ["B4", "C5", "Bb4", "A4"])[m4]
-                t_targo.add(org_p, 0.28, 0.88 if full_half else 0.78)
+                t_off = (2.36 if m4 % 2 == 0 else 2.62) if is_reprise else (2.52 if m4 % 2 == 0 else 2.24)
+                t_targo.seek(b0 + t_off)
+                if is_reprise and full_half:
+                    org_p = ["B4,F5", "C5,Gb5", "Bb4,F5", "A4,E5"][m4]
+                else:
+                    org_p = (["B4,E5", "C5,F5", "Bb4,E5", "A4,Eb5"] if full_half else ["B4", "C5", "Bb4", "A4"])[m4]
+                t_targo.add(org_p, 0.30, 0.90 if full_half else 0.80)
             else:
                 t_targo.seek(b0 + 2.20)
                 t_targo.add("Bb4,E5" if is_reprise else "Bb4", 0.34, 0.82)
 
             if full_half and bar % 2 == 1 and not is_drop:
-                t_krek.seek(b0 + 3.44)
-                t_krek.add(["F5", "E5", "Bb4", "G5"][(bar // 2) % 4], 0.26, 0.90 if is_reprise else 0.84)
+                t_krek.seek(b0 + (3.28 if is_reprise else 3.44))
+                t_krek.add((["G5", "F5", "C5", "Bb5"] if is_reprise else ["F5", "E5", "Bb4", "G5"])[(bar // 2) % 4], 0.28, 0.92 if is_reprise else 0.84)
 
             if full_half and bar % 2 == 0 and not is_drop:
-                t_argh.seek(b0 + 3.22)
-                t_argh.add(["Bb4", "F4", "G4", "E4"][(bar // 2) % 4], 0.28, 0.88 if is_reprise else 0.82)
+                t_argh.seek(b0 + (3.08 if is_reprise else 3.22))
+                t_argh.add((["C5", "G4", "Bb4", "F4"] if is_reprise else ["Bb4", "F4", "G4", "E4"])[(bar // 2) % 4], 0.30, 0.90 if is_reprise else 0.82)
 
             if full_half and m4 == 2 and not is_drop:
                 t_bclar.seek(b0 + 0.92)
@@ -250,8 +254,11 @@ def build_song() -> dict:
             t_bkit.add("D2", 0.14, 0.78)
             t_bkit.seek(b0 + 1.84)
             t_bkit.add("C2", 0.18, 0.86)
-            t_bkit.seek(b0 + 2.88)
+            t_bkit.seek(b0 + (2.68 if (full_half and m4 == 3) else 2.88))
             t_bkit.add("D2", 0.18, 0.96)
+            if full_half and m4 == 3:
+                t_bkit.seek(b0 + 3.44)
+                t_bkit.add("D2", 0.14, 0.84)
             t_sub.seek(b0)
             t_sub.add(root, 0.34, 0.90)
             t_hat.seek(b0 + 0.64)
@@ -277,8 +284,8 @@ def build_song() -> dict:
                 t_cigar.add(b_chords[(m4 + 2) % 4], 0.22, 0.84)
                 t_poli.seek(b0 + 0.04)
                 t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.32, 0.96)
-                t_poli.seek(b0 + 2.26)
-                t_poli.add(["Gb3", "Ab3", "C3", "Db3"][m4], 0.26, 0.94)
+                t_poli.seek(b0 + (2.18 if full_half else 2.26))
+                t_poli.add((["Gb4", "Ab3", "C4", "Db4"] if (full_half and m4 in (0, 2)) else ["Gb3", "Ab3", "C3", "Db3"])[m4], 0.28, 0.94)
             if full_half and bar % 2 == 0 and not is_drop:
                 t_fuj.seek(b0 + 3.36)
                 t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.26, 0.90)
@@ -315,7 +322,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v7 ('Sump & Razor') on live z124 pin 64679dba (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v8 ('Sump & Razor') on live z124 pin 64679dba (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
