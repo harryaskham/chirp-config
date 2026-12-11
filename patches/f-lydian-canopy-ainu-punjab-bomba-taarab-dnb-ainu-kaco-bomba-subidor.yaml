@@ -1,0 +1,39 @@
+{
+ "about": "Hokkaido Ainu single-headed oval deer-hide frame drum (kaco) struck with a willow beater. BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Ainu, Punjab, Bomba & Taarab v36 (track dnb-ainu-kaco-bomba-subidor): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "ainu": {
+     "bite": 0.54,
+     "cedar": 0.56,
+     "kind": "kaco",
+     "reed": 0.46,
+     "spirit": 0.54,
+     "spread": 0.52,
+     "sustain": 0.48
+    },
+    "level": 0.66,
+    "type": "ainu"
+   },
+   {
+    "bomba": {
+     "bite": 0.56,
+     "kind": "subidor",
+     "roble": 0.56,
+     "sustain": 0.58
+    },
+    "level": 0.54,
+    "type": "bomba"
+   }
+  ]
+ }
+}

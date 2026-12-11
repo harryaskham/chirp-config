@@ -1,0 +1,27 @@
+{
+ "about": "Kuril and Hokkaido Ainu three-string triangular plucked lute (pararayki) with crisp bridge attack. BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Ainu, Punjab, Bomba & Taarab v36 (track canopy-ainu-pararayki-pads): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "140ms",
+   "r": "180ms",
+   "s": 0.52
+  },
+  "layers": [
+   {
+    "ainu": {
+     "cedar": 0.52,
+     "kind": "pararayki",
+     "reed": 0.46,
+     "spirit": 0.5,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "ainu"
+   }
+  ]
+ }
+}

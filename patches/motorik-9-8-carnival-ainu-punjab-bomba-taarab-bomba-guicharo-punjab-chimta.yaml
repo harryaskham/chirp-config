@@ -1,0 +1,40 @@
+{
+ "about": "Dry notched calabaza gourd scraped with a wire pua fork in steady Boricua rhythm. BANKED by tools/patchbank.py (11 Dec 2026) from Motorik 9/8 Carnival \u2014 Ainu, Punjab, Bomba & Taarab v28 (track bomba-guicharo-punjab-chimta): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "130ms",
+   "r": "125ms",
+   "s": 0.66
+  },
+  "layers": [
+   {
+    "bomba": {
+     "bite": 0.52,
+     "kind": "guicharo",
+     "roble": 0.54,
+     "sica": 0.54,
+     "spread": 0.58,
+     "sustain": 0.54
+    },
+    "level": 0.64,
+    "type": "bomba"
+   },
+   {
+    "level": 0.54,
+    "punjab": {
+     "bhangra": 0.54,
+     "bite": 0.5,
+     "kind": "chimta",
+     "sheesham": 0.54,
+     "spread": 0.58,
+     "sustain": 0.54
+    },
+    "type": "punjab"
+   }
+  ]
+ }
+}
