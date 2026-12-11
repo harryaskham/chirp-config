@@ -1,19 +1,10 @@
 #!/usr/bin/env python3
-"""Generator for chirpers14-t5 v10 (live z115 pin efd14ad5):
-G-Major Motorik Carnival — Early Keyboards, Mediterranean Lutes, Vintage Limiters & Studio DI Boxes.
+"""Generator for chirpers14-t5 v28 (live z127 pin b98914a7):
+Motorik 9/8 Carnival — Ainu, Punjab, Bomba & Taarab.
 
-Keeps chirpers14-t5's 6-movement 380-beat (195.4 s) Motorik-Carnival form (132 bpm 4/4 G Major ->
-108 bpm 9/8 E Harmonic Minor -> 148 bpm 4/4 G Mixolydian -> 84 bpm 3/4 hushed Ab Lydian valley ->
-132 bpm 4/4 faithful reprise -> 108 bpm 9/8 grand finale) while showcasing ALL 20 newly live z114
-modes:
-  - All 5 `folkharp` world harps (`clarsach`, `paraguayan`, `konghou`, `saung`, `baroqueharp`;
-    backed by 5 new libguard-clean `folkharp-*` patches)
-  - All 5 inline `shimmerbox` cathedral shimmer reverbs (`bigsky`, `mercury7`, `polara`, `slo`,
-    `afterneath`) with live `shimmer`/`decay`/`tone` automation
-  - All 5 inline `silkroad` Persian/Turkish/Arab strings (`santur`, `kamancheh`, `rebab`, `tanbur`,
-    `cumbus`) with live `attack`/`ornament` automation
-  - All 5 inline `frameperc` Carnatic/Persian/Arabic drums (`ghatam`, `tombak`, `riq`, `kanjira`,
-    `pakhawaj`) with live `jingle`/`bend` automation
+Keeps chirpers14-t5's 6-movement 380-beat Motorik-Carnival form while showcasing all 20/20 live
+z127 library patches via extends: ainu-* x5, punjab-* x5, bomba-* x5, and taarab-* x5 with non-max
+defaults and live expressive automation.
 """
 
 from __future__ import annotations
@@ -272,11 +263,12 @@ def build_song() -> dict:
         for off, p, d, v in zeze_maj[bar % 4]:
             t_santur.seek(b0 + off)
             t_santur.add(p, d, v)
+    oct_up = {"F4": "F5", "G4": "G5", "Bb4": "Bb5", "C5": "C6", "D5": "D6", "F5": "F6"}
     for bar in range(16):
         b0 = S3 + bar * 4
         for off, p, d, v in zeze_mix[bar % 4]:
             t_santur.seek(b0 + off)
-            t_santur.add(p, d, v)
+            t_santur.add(oct_up[p] if bar >= 8 else p, d, v + (0.06 if bar >= 8 else 0.0))
     for bar in range(16):
         b0 = S5 + bar * 4
         for off, p, d, v in zeze_maj[bar % 4]:
@@ -289,12 +281,25 @@ def build_song() -> dict:
         [(0.0, "A4", 0.48, 0.68), (0.75, "G4", 0.44, 0.66), (1.5, "F#4", 0.48, 0.68), (2.25, "G4", 0.46, 0.70), (3.0, "B4", 0.55, 0.72)],
         [(0.0, "B4", 0.46, 0.72), (0.75, "A4", 0.44, 0.68), (1.5, "G4", 0.46, 0.68), (2.5, "F#4", 0.50, 0.70), (3.25, "D#4", 0.55, 0.72)],
     ]
-    for si, (start, bars) in enumerate([(S2, 16), (S6, 11)]):
-        for bar in range(bars):
-            b0 = start + bar * 4.5
-            for off, p, d, v in kam_98_pats[(bar + si) % 4]:
-                t_kamancheh.seek(b0 + off)
-                t_kamancheh.add(p, d, v)
+    s3_muk = [
+        [(0.0, "G4", 0.55, 0.80), (1.0, "F4", 0.45, 0.74), (2.0, "C5", 0.60, 0.82), (3.0, "Bb4", 0.50, 0.78)],
+        [(0.5, "D5", 0.55, 0.82), (1.5, "C5", 0.45, 0.76), (2.5, "G4", 0.55, 0.78), (3.25, "F4", 0.50, 0.76)],
+    ]
+    for bar in range(16):
+        b0 = S2 + bar * 4.5
+        for off, p, d, v in kam_98_pats[bar % 4]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, v)
+    for bar in range(8, 16):
+        b0 = S3 + bar * 4
+        for off, p, d, v in s3_muk[bar % 2]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, v)
+    for bar in range(11):
+        b0 = S6 + bar * 4.5
+        for off, p, d, v in kam_98_pats[(bar + 1) % 4]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, v)
 
     for i in range(4):
         t_rebab.seek(S4 + i * 12 + 2.0)
@@ -505,16 +510,17 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Occitania, Nyabinghi & Garifuna",
+            "title": "Motorik 9/8 Carnival — Ainu, Punjab, Bomba & Taarab",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v27 (live z126 pin 9e3ca3e7): wires all 15/15 live z126 library patches via extends across all three "
-            "freshly landed engines — occitania-* x5 (boha, bodega, graile, galoubet, tamborn), nyabinghi-* x5 "
-            "(akete, rumbabox, funde, abeng, repeater), and garifuna-* x5 (segunda, primera, wadabagei, carapacho, sisira) "
-            "with non-max defaults and live expressive automation over the 380-beat G-Major Motorik & 9/8 Carnival."
+            "Demo Tape t5 v28 (live z127 pin b98914a7): wires all 20/20 live z127 library patches via extends across all four "
+            "freshly landed engines — ainu-* x5 (tonkori, mukkuri, kaco, pararayki, pehkutu), punjab-* x5 "
+            "(bugchu, dhadd, algoza, tumbi, chimta), bomba-* x5 (buleador, subidor, pandereta, cua, guicharo), "
+            "and taarab-* x5 (vumi, chapuo, zumari, upatu, kayamba) with non-max defaults and live expressive automation "
+            "over the 380-beat G-Major Motorik & 9/8 Carnival."
         ),
         "event_stable": True,
         "tempo": [
@@ -527,241 +533,241 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "occitania-boha-lead",
+                "name": "ainu-tonkori-lead",
                 "gain": "-4.8dB",
                 "pan": -0.22,
                 "patch": {
-                    "extends": "occitania-boha",
+                    "extends": "ainu-tonkori",
                     "synth": {
                         "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "boha", "breath": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.24}]}, "drone": 0.54, "bite": 0.52, "mistral": 0.52, "sustain": 0.70, "spread": 0.60},
+                            "type": "ainu",
+                            "ainu": {"kind": "tonkori", "spirit": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.44, "bite": 0.50, "cedar": 0.58, "sustain": 0.56, "spread": 0.54},
                         }],
-                        "amp": "a=8ms d=170ms s=0.82 r=155ms",
+                        "amp": "a=4ms d=170ms s=0.76 r=185ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.85), (136, 0.5), (200, 0.82), (248, 0.3), (320, 0.85), (380, 0.4)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.80), (136, 0.5), (200, 0.78), (248, 0.3), (320, 0.80), (380, 0.4)])}},
                 "score": t_g1.finish(),
             },
             {
-                "name": "nyabinghi-rumbabox-lead",
+                "name": "punjab-tumbi-lead",
                 "gain": "-4.8dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "nyabinghi-rumbabox",
+                    "extends": "punjab-tumbi",
                     "synth": {
                         "layers": [{
-                            "type": "nyabinghi",
-                            "nyabinghi": {"kind": "rumbabox", "yard": 0.42, "sustain": 0.68, "spread": 0.60, "chant": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.56, "cedar": 0.56},
+                            "type": "punjab",
+                            "punjab": {"kind": "tumbi", "courtyard": 0.42, "sustain": 0.60, "spread": 0.56, "bhangra": {"value": 0.46, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.56, "sheesham": 0.56},
                         }],
-                        "amp": "a=3ms d=165ms s=0.80 r=150ms",
+                        "amp": "a=3ms d=165ms s=0.74 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.82), (248, 0.4), (320, 0.85), (380, 0.5)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.78), (248, 0.4), (320, 0.80), (380, 0.5)])}},
                 "score": t_g2.finish(),
             },
             {
-                "name": "occitania-galoubet-graile",
+                "name": "ainu-pehkutu-punjab-algoza",
                 "gain": "-4.6dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "occitania-galoubet",
+                    "extends": "ainu-pehkutu",
                     "synth": {
                         "layers": [
-                            {"type": "occitania", "level": 0.68, "occitania": {"kind": "galoubet", "breath": 0.58, "drone": 0.42, "bite": 0.50, "mistral": 0.54, "sustain": 0.68, "spread": 0.60}},
-                            {"type": "occitania", "level": 0.50, "occitania": {"kind": "graile", "breath": 0.58, "drone": 0.44, "bite": 0.52, "mistral": 0.52, "sustain": 0.68, "spread": 0.60}},
+                            {"type": "ainu", "level": 0.64, "ainu": {"kind": "pehkutu", "spirit": 0.56, "reed": 0.54, "bite": 0.50, "cedar": 0.50, "sustain": 0.56, "spread": 0.54}},
+                            {"type": "punjab", "level": 0.54, "punjab": {"kind": "algoza", "courtyard": 0.44, "sustain": 0.62, "spread": 0.56, "bhangra": 0.54, "bite": 0.52, "sheesham": 0.56}},
                         ],
-                        "amp": "a=8ms d=170ms s=0.82 r=155ms",
+                        "amp": "a=8ms d=170ms s=0.78 r=160ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "garifuna-wadabagei-nyabinghi-abeng",
+                "name": "taarab-zumari-ainu-mukkuri",
                 "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "garifuna-wadabagei",
+                    "extends": "taarab-zumari",
                     "synth": {
                         "layers": [
-                            {"type": "garifuna", "level": 0.68, "garifuna": {"kind": "wadabagei", "beach": 0.44, "sustain": 0.68, "spread": 0.60, "punta": 0.56, "bite": 0.54, "mahogany": 0.56}},
-                            {"type": "nyabinghi", "level": 0.52, "nyabinghi": {"kind": "abeng", "yard": 0.42, "sustain": 0.66, "spread": 0.58, "chant": 0.52, "bite": 0.54, "cedar": 0.54}},
+                            {"type": "taarab", "level": 0.64, "taarab": {"kind": "zumari", "zanzibar": 0.44, "sustain": 0.60, "spread": 0.56, "ngoma": 0.54, "bite": 0.52, "brass": 0.54}},
+                            {"type": "ainu", "level": 0.54, "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": 0.60, "bite": 0.52, "cedar": 0.48, "sustain": 0.52, "spread": 0.54}},
                         ],
-                        "amp": "a=6ms d=165ms s=0.80 r=155ms",
+                        "amp": "a=6ms d=165ms s=0.76 r=155ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "garifuna-wadabagei-pads",
-                "gain": "-6.4dB",
+                "name": "ainu-pararayki-pads",
+                "gain": "-5.6dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "garifuna-wadabagei",
+                    "extends": "ainu-pararayki",
                     "synth": {
                         "layers": [{
-                            "type": "garifuna",
-                            "garifuna": {"kind": "wadabagei", "beach": 0.44, "sustain": 0.68, "spread": 0.60, "punta": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.50, "mahogany": 0.56},
+                            "type": "ainu",
+                            "ainu": {"kind": "pararayki", "spirit": {"value": 0.46, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.48, "bite": 0.52, "cedar": 0.54, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=6ms d=175ms s=0.80 r=160ms",
+                        "amp": "a=6ms d=175ms s=0.74 r=165ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.80), (248, 0.4), (380, 0.78)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.76), (248, 0.4), (380, 0.74)])}},
                 "score": t_clarsach.finish(),
             },
-            {"name": "occitania-galoubet-carnival", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "occitania-galoubet"}, "score": t_paraguay.finish()},
+            {"name": "punjab-algoza-carnival", "gain": "-5.4dB", "pan": -0.20, "patch": {"extends": "punjab-algoza"}, "score": t_paraguay.finish()},
             {
-                "name": "occitania-bodega-chords",
-                "gain": "-8.6dB",
+                "name": "ainu-tonkori-chords",
+                "gain": "-6.8dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "occitania-bodega",
+                    "extends": "ainu-tonkori",
                     "synth": {
                         "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "bodega", "breath": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.22}]}, "drone": 0.58, "bite": 0.46, "mistral": 0.56, "sustain": 0.72, "spread": 0.60},
+                            "type": "ainu",
+                            "ainu": {"kind": "tonkori", "spirit": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.44, "bite": 0.48, "cedar": 0.58, "sustain": 0.56, "spread": 0.56},
                         }],
-                        "amp": "a=12ms d=175ms s=0.84 r=160ms",
+                        "amp": "a=10ms d=175ms s=0.76 r=175ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.84), (320, 0.80), (380, 0.4)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.78), (320, 0.76), (380, 0.4)])}},
                 "score": t_konghou.finish(),
             },
-            {"name": "occitania-graile-lead", "gain": "-6.4dB", "pan": 0.16, "patch": {"extends": "occitania-graile"}, "score": t_baroque.finish()},
-            {"name": "nyabinghi-abeng-bridge", "gain": "-6.2dB", "pan": -0.14, "patch": {"extends": "nyabinghi-abeng"}, "score": t_saung.finish()},
+            {"name": "ainu-pararayki-lead", "gain": "-5.4dB", "pan": 0.16, "patch": {"extends": "ainu-pararayki"}, "score": t_baroque.finish()},
+            {"name": "taarab-zumari-bridge", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "taarab-zumari"}, "score": t_saung.finish()},
             {
-                "name": "nyabinghi-rumbabox-cascade",
+                "name": "taarab-upatu-cascade",
                 "gain": "-5.2dB",
                 "pan": 0.28,
                 "patch": {
-                    "extends": "nyabinghi-rumbabox",
+                    "extends": "taarab-upatu",
                     "synth": {
                         "layers": [{
-                            "type": "nyabinghi",
-                            "nyabinghi": {"kind": "rumbabox", "yard": 0.44, "sustain": 0.68, "spread": 0.62, "chant": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.54, "cedar": 0.56},
+                            "type": "taarab",
+                            "taarab": {"kind": "upatu", "zanzibar": 0.44, "sustain": 0.62, "spread": 0.58, "ngoma": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "brass": 0.56},
                         }],
-                        "amp": "a=4ms d=165ms s=0.78 r=155ms",
+                        "amp": "a=4ms d=165ms s=0.76 r=165ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.25), (136, 0.82), (248, 0.35), (380, 0.80)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.25), (136, 0.78), (248, 0.35), (380, 0.76)])}},
                 "score": t_santur.finish(),
             },
             {
-                "name": "occitania-boha-solo",
-                "gain": "-4.8dB",
+                "name": "ainu-mukkuri-solo",
+                "gain": "-4.4dB",
                 "pan": -0.32,
                 "patch": {
-                    "extends": "occitania-boha",
+                    "extends": "ainu-mukkuri",
                     "synth": {
                         "layers": [{
-                            "type": "occitania",
-                            "occitania": {"kind": "boha", "breath": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "drone": 0.54, "bite": 0.52, "mistral": 0.54, "sustain": 0.70, "spread": 0.58},
+                            "type": "ainu",
+                            "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.54, "cedar": 0.48, "sustain": 0.52, "spread": 0.54},
                         }],
-                        "amp": "a=10ms d=175ms s=0.84 r=160ms",
+                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.2), (136, 0.84), (320, 0.78), (380, 0.4)])}},
+                "auto": {"x": {"points": pts_list([(0, 0.2), (136, 0.78), (320, 0.74), (380, 0.4)])}},
                 "score": t_kamancheh.finish(),
             },
-            {"name": "occitania-bodega-drone", "gain": "-8.2dB", "pan": -0.14, "patch": {"extends": "occitania-bodega"}, "score": t_rebab.finish()},
-            {"name": "nyabinghi-rumbabox-counter", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "nyabinghi-rumbabox"}, "score": t_tanbur.finish()},
-            {"name": "occitania-graile-counter", "gain": "-6.8dB", "pan": -0.18, "patch": {"extends": "occitania-graile"}, "score": t_cumbus.finish()},
+            {"name": "punjab-bugchu-drone", "gain": "-6.4dB", "pan": -0.14, "patch": {"extends": "punjab-bugchu"}, "score": t_rebab.finish()},
+            {"name": "punjab-tumbi-counter", "gain": "-5.2dB", "pan": 0.18, "patch": {"extends": "punjab-tumbi"}, "score": t_tanbur.finish()},
+            {"name": "ainu-pehkutu-counter", "gain": "-5.6dB", "pan": -0.18, "patch": {"extends": "ainu-pehkutu"}, "score": t_cumbus.finish()},
             {
-                "name": "occitania-tamborn-garifuna-primera",
-                "gain": "-5.8dB",
+                "name": "ainu-kaco-bomba-subidor",
+                "gain": "-4.6dB",
                 "pan": -0.22,
                 "patch": {
-                    "extends": "occitania-tamborn",
+                    "extends": "ainu-kaco",
                     "synth": {
                         "layers": [
-                            {"type": "occitania", "level": 0.68, "occitania": {"kind": "tamborn", "breath": 0.60, "drone": 0.46, "bite": 0.54, "mistral": 0.50, "sustain": 0.58, "spread": 0.56}},
-                            {"type": "garifuna", "level": 0.54, "garifuna": {"kind": "primera", "beach": 0.42, "sustain": 0.60, "spread": 0.58, "punta": 0.58, "bite": 0.58, "mahogany": 0.56}},
+                            {"type": "ainu", "level": 0.66, "ainu": {"kind": "kaco", "spirit": 0.54, "reed": 0.46, "bite": 0.54, "cedar": 0.56, "sustain": 0.48, "spread": 0.52}},
+                            {"type": "bomba", "level": 0.54, "bomba": {"kind": "subidor", "batey": 0.42, "sustain": 0.58, "spread": 0.56, "sica": 0.56, "bite": 0.56, "roble": 0.56}},
                         ],
-                        "amp": "a=2ms d=145ms s=0.72 r=135ms",
+                        "amp": "a=2ms d=145ms s=0.68 r=135ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "nyabinghi-repeater-garifuna-carapacho",
-                "gain": "-6.0dB",
+                "name": "punjab-dhadd-bomba-pandereta",
+                "gain": "-4.8dB",
                 "pan": 0.24,
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (136, 0.80), (248, 0.45), (360, 0.80)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (136, 0.76), (248, 0.45), (360, 0.76)])}},
                 "patch": {
-                    "extends": "nyabinghi-repeater",
+                    "extends": "punjab-dhadd",
                     "synth": {
                         "layers": [
-                            {"type": "nyabinghi", "level": 0.68, "nyabinghi": {"kind": "repeater", "yard": 0.42, "sustain": 0.60, "spread": 0.62, "chant": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.58, "cedar": 0.56}},
-                            {"type": "garifuna", "level": 0.52, "garifuna": {"kind": "carapacho", "beach": 0.42, "sustain": 0.58, "spread": 0.60, "punta": 0.56, "bite": 0.58, "mahogany": 0.56}},
+                            {"type": "punjab", "level": 0.66, "punjab": {"kind": "dhadd", "courtyard": 0.42, "sustain": 0.58, "spread": 0.58, "bhangra": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.56, "sheesham": 0.56}},
+                            {"type": "bomba", "level": 0.54, "bomba": {"kind": "pandereta", "batey": 0.42, "sustain": 0.56, "spread": 0.58, "sica": 0.54, "bite": 0.56, "roble": 0.56}},
                         ],
-                        "amp": "a=2ms d=135ms s=0.70 r=130ms",
+                        "amp": "a=2ms d=135ms s=0.68 r=130ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "garifuna-sisira-nyabinghi-funde",
-                "gain": "-6.4dB",
+                "name": "bomba-cua-taarab-kayamba",
+                "gain": "-2.5dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "garifuna-sisira",
+                    "extends": "bomba-cua",
                     "synth": {
                         "layers": [
-                            {"type": "garifuna", "level": 0.66, "garifuna": {"kind": "sisira", "beach": 0.44, "sustain": 0.58, "spread": 0.62, "punta": 0.56, "bite": 0.52, "mahogany": 0.54}},
-                            {"type": "nyabinghi", "level": 0.54, "nyabinghi": {"kind": "funde", "yard": 0.42, "sustain": 0.58, "spread": 0.62, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
+                            {"type": "bomba", "level": 0.64, "bomba": {"kind": "cua", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.54, "roble": 0.54}},
+                            {"type": "taarab", "level": 0.54, "taarab": {"kind": "kayamba", "zanzibar": 0.42, "sustain": 0.54, "spread": 0.58, "ngoma": 0.54, "bite": 0.52, "brass": 0.54}},
                         ],
-                        "amp": "a=2ms d=130ms s=0.68 r=125ms",
+                        "amp": "a=2ms d=130ms s=0.66 r=125ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "garifuna-carapacho-sisira",
-                "gain": "-6.4dB",
+                "name": "bomba-guicharo-punjab-chimta",
+                "gain": "0.0dB",
                 "pan": 0.36,
                 "patch": {
-                    "extends": "garifuna-carapacho",
+                    "extends": "bomba-guicharo",
                     "synth": {
                         "layers": [
-                            {"type": "garifuna", "level": 0.64, "garifuna": {"kind": "carapacho", "beach": 0.42, "sustain": 0.56, "spread": 0.64, "punta": 0.56, "bite": 0.54, "mahogany": 0.54}},
-                            {"type": "garifuna", "level": 0.56, "garifuna": {"kind": "sisira", "beach": 0.44, "sustain": 0.58, "spread": 0.64, "punta": 0.56, "bite": 0.50, "mahogany": 0.54}},
+                            {"type": "bomba", "level": 0.64, "bomba": {"kind": "guicharo", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.52, "roble": 0.54}},
+                            {"type": "punjab", "level": 0.54, "punjab": {"kind": "chimta", "courtyard": 0.42, "sustain": 0.54, "spread": 0.58, "bhangra": 0.54, "bite": 0.50, "sheesham": 0.54}},
                         ],
-                        "amp": "a=2ms d=130ms s=0.68 r=125ms",
+                        "amp": "a=2ms d=130ms s=0.66 r=125ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "nyabinghi-akete-funde-garifuna-segunda",
-                "gain": "-6.4dB",
+                "name": "bomba-buleador-taarab-chapuo-vumi",
+                "gain": "-5.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "nyabinghi-akete",
+                    "extends": "bomba-buleador",
                     "synth": {
                         "layers": [
-                            {"type": "nyabinghi", "level": 0.62, "nyabinghi": {"kind": "akete", "yard": 0.42, "sustain": 0.58, "spread": 0.54, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
-                            {"type": "nyabinghi", "level": 0.52, "nyabinghi": {"kind": "funde", "yard": 0.42, "sustain": 0.60, "spread": 0.56, "chant": 0.54, "bite": 0.54, "cedar": 0.56}},
-                            {"type": "garifuna", "level": 0.50, "garifuna": {"kind": "segunda", "beach": 0.42, "sustain": 0.60, "spread": 0.54, "punta": 0.56, "bite": 0.54, "mahogany": 0.58}},
+                            {"type": "bomba", "level": 0.60, "bomba": {"kind": "buleador", "batey": 0.42, "sustain": 0.58, "spread": 0.52, "sica": 0.54, "bite": 0.54, "roble": 0.56}},
+                            {"type": "taarab", "level": 0.52, "taarab": {"kind": "chapuo", "zanzibar": 0.42, "sustain": 0.58, "spread": 0.54, "ngoma": 0.54, "bite": 0.54, "brass": 0.56}},
+                            {"type": "taarab", "level": 0.50, "taarab": {"kind": "vumi", "zanzibar": 0.42, "sustain": 0.58, "spread": 0.52, "ngoma": 0.54, "bite": 0.52, "brass": 0.56}},
                         ],
-                        "amp": "a=2ms d=145ms s=0.70 r=135ms",
+                        "amp": "a=2ms d=145ms s=0.68 r=135ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "motorik-bass-garifuna-segunda-nyabinghi-akete",
+                "name": "motorik-bass-taarab-vumi-punjab-bugchu",
                 "gain": "-5.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "garifuna-segunda",
+                    "extends": "taarab-vumi",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.85},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.74, "spread": 0.0, "tone": 0.56, "growl": 0.44, "mute": 0.16}},
-                            {"type": "garifuna", "level": 0.52, "garifuna": {"kind": "segunda", "beach": 0.40, "sustain": 0.60, "spread": 0.44, "punta": 0.56, "bite": 0.54, "mahogany": 0.58}},
-                            {"type": "nyabinghi", "level": 0.42, "nyabinghi": {"kind": "akete", "yard": 0.40, "sustain": 0.58, "spread": 0.44, "chant": 0.54, "bite": 0.52, "cedar": 0.56}},
+                            {"type": "taarab", "level": 0.50, "taarab": {"kind": "vumi", "zanzibar": 0.40, "sustain": 0.58, "spread": 0.44, "ngoma": 0.54, "bite": 0.52, "brass": 0.56}},
+                            {"type": "punjab", "level": 0.44, "punjab": {"kind": "bugchu", "courtyard": 0.40, "sustain": 0.58, "spread": 0.44, "bhangra": 0.54, "bite": 0.52, "sheesham": 0.56}},
                         ],
-                        "amp": "a=4ms d=170ms s=0.80 r=155ms",
+                        "amp": "a=4ms d=170ms s=0.78 r=155ms",
                     },
                 },
                 "score": t_bass.finish(),
@@ -780,13 +786,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+1.4dB",
-                "filter kind=hp cutoff=32Hz",
-                "filter kind=peak cutoff=54Hz q=0.80 gain=+1.0dB",
-                "filter kind=lowshelf cutoff=140Hz gain=1.2dB",
-                "filter kind=peak cutoff=820Hz q=0.80 gain=-0.6dB",
-                "filter kind=peak cutoff=2600Hz q=1.00 gain=-1.8dB",
-                "filter kind=highshelf cutoff=3400Hz gain=-7.2dB",
+                "gain gain=+2.4dB",
+                "filter kind=hp cutoff=26Hz",
+                "filter kind=lowshelf cutoff=240Hz gain=+7.2dB",
+                "filter kind=peak cutoff=560Hz q=0.95 gain=-3.0dB",
+                "filter kind=highshelf cutoff=2300Hz gain=-9.4dB",
+                "filter kind=highshelf cutoff=5200Hz gain=-5.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

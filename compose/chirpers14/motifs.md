@@ -803,3 +803,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t3 v36 — F# Lydian Canopy — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
 - Rolled all 20 acoustic tracks onto all 20/20 live z127 modes (`ainu` via deployed `ainu-*` patches, `punjab`, `bomba`, `taarab`) with non-max defaults and live expressive automation.
 - Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 10 sections, 6 returns, cohesion 2.65/2.66 dB, distinct 0.647/0.631, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -19.5 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t5 v28 — Motorik 9/8 Carnival — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
+- Wired all 20/20 live z127 library patches (`ainu-*`, `punjab-*`, `bomba-*`, `taarab-*`) via `extends` with non-max defaults and live expressive automation; added a second-half S3 octave `taarab-upatu-cascade` lift and S3 `ainu-mukkuri-solo` G-Mixolydian call-and-response.
+- Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 9 sections, 5 returns, cohesion 2.14/2.15 dB, distinct 0.396/0.401, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -19.8 dB), last2s -240.0 dBFS, modlint 0 flags.
