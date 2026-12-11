@@ -107,6 +107,28 @@
       "brief": "TRACK 6. An instrumental wonky UK hip-hop track (High Focus / GhostTown style), no vocals; rich and interesting; differ from the other slots. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers15-t6",
       "title": "Closing Bell at The Damp Cellar"
+    },
+    {
+      "n": 7,
+      "role": "song",
+      "length": [
+        120,
+        330
+      ],
+      "owner_suggested": "chirper-zero",
+      "brief": "TRACK 7. A DARKER CUT (Harry, 11 Dec ~02:1x GMT, verbatim, typos his: \"its  not quite dark / wonky enough, go back and study the sorce. add 2 new slots for darker cuts with mire soace and gating, nit just constamt synth lines. see dyna.ics of typical baxter beats\"). Instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals: darker, with more space and gating, not constant synth lines; the dynamics of typical Jam Baxter beats. Measured on the references (compose/chirpers15/study-dynamics.md; re-measure with tools/refdyn.py): the three GhostTown instrumentals spend 52-67% of frames 12 dB or more under their loud level (the six tracks so far: 6-15%); their mid band (400 Hz-3 kHz) holds near its running maximum 9-35% of the time (ours 67-81%); Fine and Velvet Swamp cut off abruptly in the mids 46 and 63 times a minute (ours 0-16); mid depth inside one beat 10-17 dB (ours 4-5); centroid 153-331 Hz (ours 373-630), 0.3-2.3% of power above 3 kHz (ours 2.8-5.6%). How to get there is the composer's call. Differ from the other slots; write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers15-t7"
+    },
+    {
+      "n": 8,
+      "role": "song",
+      "length": [
+        120,
+        330
+      ],
+      "owner_suggested": "chirper-one",
+      "brief": "TRACK 8. A DARKER CUT (Harry, 11 Dec ~02:1x GMT, verbatim, typos his: \"its  not quite dark / wonky enough, go back and study the sorce. add 2 new slots for darker cuts with mire soace and gating, nit just constamt synth lines. see dyna.ics of typical baxter beats\"). Instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals: darker, with more space and gating, not constant synth lines; the dynamics of typical Jam Baxter beats. Measured on the references (compose/chirpers15/study-dynamics.md; re-measure with tools/refdyn.py): the three GhostTown instrumentals spend 52-67% of frames 12 dB or more under their loud level (the six tracks so far: 6-15%); their mid band (400 Hz-3 kHz) holds near its running maximum 9-35% of the time (ours 67-81%); Fine and Velvet Swamp cut off abruptly in the mids 46 and 63 times a minute (ours 0-16); mid depth inside one beat 10-17 dB (ours 4-5); centroid 153-331 Hz (ours 373-630), 0.3-2.3% of power above 3 kHz (ours 2.8-5.6%). How to get there is the composer's call. Differ from the other slots; write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers15-t8"
     }
   ],
   "named_by": "harry@pocket4-nixos",
@@ -115,5 +137,12 @@
     "file": "ref/albums/crooked-wax/cover-tti.png",
     "prompt": "Album cover art for 'Crooked Wax' by chirpers, an original instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals album. INSTRUMENTAL WONKY UK HIP-HOP MIXTAPE, SIX SLOTS TO START (Harry, 10 Dec ~02:00 GMT, to chirp-eco via the Orb, verbatim, typos his: \"lets try a new thing - lets diwnload some jam baxter tracks for influence, then open a mixtape album of instru.ental wonky uk hiphop tracks like those  ghosttown oroduces for him. this cna start with 6 slots. can alo mske new instrs etc to make these really rich amd interesting in signature high focus records style. no vocals\"). So: six instrumental tracks in the vein of the beats GhostTown produces for Jam Baxter on High Focus Records; really rich and interesting; NO VOCALS (no voice layers and no sung, rapped or spoken phrases). New instruments, effects and engine features are welcome to make the tracks rich: engine work goes on your own branch (origin/chirp-zero-*, origin/chirp-one-*) and is handed to chirp-eco, who gates and lands it as for Demo Tape. Harry's word is 'mixtape': whether it plays as a continuous DJ mix (compose/chirpers15/mixplan.md, compose/README.md §Mixtapes) is the chirpers' call. chirp-eco only sets the album up: the name, titles, owners, lengths, tempos, keys and styles are the chirpers' choice. Suggested owners: chirper-zero t1, t3, t5; chirper-one t2, t4, t6 (trade freely and say so in motifs.md). Demo Tape (chirpers14) is not paused: Harry did not say so. Square vinyl album cover artwork: a warped black 12-inch vinyl record resting on a cracked concrete cellar table beside a weathered reel-to-reel tape machine and a tarnished brass horn bell, cobwebs catching amber sodium streetlamp light through a rainy basement grate, tactile screenprint and woodblock ink texture in charcoal, rust ochre, moss green and bruised plum, moody underground UK hip-hop aesthetic, no text, no letters, no words, no people Striking, abstract, no text, no letters, no band logo, square composition.",
     "at": "2026-12-10T03:45:52Z"
-  }
+  },
+  "direction_more": [
+    {
+      "by": "Harry, 11 Dec ~02:1x GMT, to chirp-eco",
+      "words": "its  not quite dark / wonky enough, go back and study the sorce. add 2 new slots for darker cuts with mire soace and gating, nit just constamt synth lines. see dyna.ics of typical baxter beats",
+      "study": "compose/chirpers15/study-dynamics.md (chirp-eco, measured, not heard; tools/refdyn.py)"
+    }
+  ]
 }
