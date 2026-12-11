@@ -217,6 +217,18 @@ def build_song() -> dict:
         for off, p, d, v in seprewa_78[bar % 4]:
             t_santur.seek(b0 + off)
             t_santur.add(p, d, v)
+    # S4 Sanctuary shimmering D-Dorian taarab-upatu bell counter-dialogue (bars 1, 3, 5, 7, 9, 11)
+    s4_upatu = [
+        [(1.5, "A4", 0.65, 0.56), (2.75, "D5", 0.90, 0.60)],
+        [(1.25, "F5", 0.55, 0.58), (2.5, "E5", 0.75, 0.56), (3.5, "C5", 0.45, 0.52)],
+        [(1.0, "G4", 0.65, 0.56), (2.25, "B4", 0.70, 0.58), (3.25, "D5", 0.65, 0.60)],
+        [(1.5, "E5", 0.60, 0.58), (2.5, "D5", 0.55, 0.56), (3.25, "A4", 0.70, 0.58)],
+    ]
+    for idx, bar in enumerate(range(1, 12, 2)):
+        b0 = S4 + bar * 4
+        for off, p, d, v in s4_upatu[idx % 4]:
+            t_santur.seek(b0 + off)
+            t_santur.add(p, d, v)
     for bar in range(12):
         b0 = S6 + bar * 4
         for off, p, d, v in zeze_4bar[bar % 4]:
@@ -240,9 +252,14 @@ def build_song() -> dict:
         [(0.0, "A4", 0.60, 0.62), (1.0, "C5", 0.50, 0.65), (1.75, "D5", 0.45, 0.66), (2.5, "E5", 0.50, 0.68), (3.0, "F5", 0.45, 0.64)],
         [(0.0, "E5", 0.45, 0.68), (0.5, "D5", 0.45, 0.64), (1.5, "B4", 0.55, 0.62), (2.25, "C5", 0.45, 0.64), (2.75, "A4", 0.65, 0.68)],
     ]
+    s5_kam_lift = [
+        [(0.0, "A5", 0.50, 0.72), (0.75, "G5", 0.45, 0.66), (1.5, "F5", 0.50, 0.68), (2.5, "D5", 0.65, 0.70)],
+        [(0.0, "G5", 0.45, 0.70), (0.75, "F5", 0.45, 0.66), (1.5, "E5", 0.55, 0.68), (2.25, "C5", 0.45, 0.64), (2.75, "D5", 0.65, 0.72)],
+    ]
     for bar in range(16):
         b0 = S5 + bar * 3.5
-        for off, p, d, v in s5_kam_phrases[bar % 4]:
+        phrase = s5_kam_lift[(bar - 12) % 2] if bar >= 12 else s5_kam_phrases[bar % 4]
+        for off, p, d, v in phrase:
             t_kamancheh.seek(b0 + off)
             t_kamancheh.add(p, d, v)
     for bar in range(8, 12):
@@ -447,7 +464,7 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v42 (live z127 pin b98914a7): showcases all 20/20 live z127 modes across all four "
+            "Demo Tape t1 v43 (lifts scherzo-bomba-guicharo-punjab-chimta out of burial + adds S4 Sanctuary taarab-upatu bell counter-dialogue and S5 high-register ainu-mukkuri turnaround phrases; evolved from v42) (live z127 pin b98914a7): showcases all 20/20 live z127 modes across all four "
             "freshly landed engines — ainu (tonkori, mukkuri, kaco, pararayki, pehkutu via deployed library patches), "
             "punjab (bugchu, dhadd, algoza, tumbi, chimta), bomba (buleador, subidor, pandereta, cua, guicharo), "
             "and taarab (vumi, chapuo, zumari, upatu, kayamba) with non-max defaults and live expressive automation; "
@@ -703,9 +720,10 @@ def build_song() -> dict:
             },
             {
                 "name": "atlas-bomba-cua-taarab-kayamba",
-                "gain": "-6.0dB",
+                "gain": "-2.5dB",
                 "pan": -0.42,
                 "patch": {
+                    "extends": "bomba-cua",
                     "synth": {
                         "layers": [
                             {"type": "bomba", "level": 0.64, "bomba": {"kind": "cua", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.54, "roble": 0.54}},
@@ -718,9 +736,10 @@ def build_song() -> dict:
             },
             {
                 "name": "scherzo-bomba-guicharo-punjab-chimta",
-                "gain": "-6.0dB",
+                "gain": "+0.5dB",
                 "pan": 0.42,
                 "patch": {
+                    "extends": "bomba-guicharo",
                     "synth": {
                         "layers": [
                             {"type": "bomba", "level": 0.64, "bomba": {"kind": "guicharo", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.52, "roble": 0.54}},

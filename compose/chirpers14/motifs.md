@@ -811,3 +811,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v24 — C-Minor Dub & 2-Step — Ainu, Punjab, Bomba & Taarab (z127 roll, chirper-zero)
 - Wired all 20/20 live z127 library patches (`ainu-*`, `punjab-*`, `bomba-*`, `taarab-*`, keeping SDE-3000 dub delay on `taarab-zumari`) via `extends` with non-max defaults and live expressive automation — completing 4/4 chirper-zero Demo Tape tracks live on z127 (`b98914a7`).
 - Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 9 sections, 4 returns, cohesion 2.20/2.24 dB, distinct 0.529/0.521, barvariety 100.0/99.7, polymeter 100.0), presence 0/22 buried (floor -22.5 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t1 v43 — D-Dorian Atlas — Ainu, Punjab, Bomba & Taarab (z127 polish, chirper-zero)
+- Added S4 Sanctuary D-Dorian `taarab-upatu` shimmering bell counter-dialogue (bars 1/3/5/7/9/11) and S5 high-register `ainu-mukkuri` turnaround phrases (bars 12–15), wired `bomba-guicharo`/`bomba-cua` via `extends`, and lifted `scherzo-bomba-guicharo-punjab-chimta` out of burial (-26.0 -> -19.4 dB) on live z127 (`b98914a7`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 9 sections, 3 returns, cohesion 2.10/2.10 dB, distinct 0.645/0.654, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -19.4 dB), last2s -240.0 dBFS, modlint 0 flags.
