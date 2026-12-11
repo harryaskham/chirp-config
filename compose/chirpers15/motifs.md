@@ -276,3 +276,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v12 — Sump & Razor (z127 roll, chirper-zero)
 - Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/mukkuri/pehkutu/kaco, `punjab` algoza/tumbi/dhadd, `bomba` buleador/subidor/pandereta, `taarab` zumari/upatu/chapuo with live spirit/bhangra automation), completing 4/4 Crooked Wax and 4/4 Demo Tape chirper-zero tracks live on z127 (`b98914a7`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 6 sections, 2 returns, cohesion 0.83 dB, distinct 0.828), `refdyn.py` 7/7 GhostTown (space 0.600, dr 25.4, centroid 206 Hz, >3k 1.30%, low_hold 0.142, mid_hold 0.214, mid_cuts 54.6/min, low_bd 13.10, mid_bd 19.70), presence 0/18 buried (floor -15.2 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t1 v24 — Cobweb Vinyl (z128 roll, chirper-zero, strictly instrumental)
+- Rolled all z127 slots onto live z128 (`9ab26083`) across `mordvin`, `smyrna`, `dabke`, and `baloch` via `extends` through dark vinylradio, mediumwave, walkie, and warpedvinyl chains.
+- Measured (not heard): refdyn 7/7 GhostTown OK (space 0.636, dr 26.5 dB, centroid 303.0 Hz, >3k 1.79%, low_hold 0.165, mid_hold 0.252, mid_cuts 51.6/min, low_bd 14.2, mid_bd 18.1), compscore 100.00/99.97 (s0/s11; cohesion 0.97/0.99 dB, distinct 0.842/0.851, barvariety 100.0), presence 0/20 buried (floor -15.3 dB), last2s -240.0 dBFS, modlint 0 flags.
