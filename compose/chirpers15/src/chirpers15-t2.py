@@ -489,6 +489,37 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
+    # 15h. Live z122 Jugband Cigarbox, Klezmer Krekhts, Nile Kawala, Jarocho Marimbol & Carpathia Tarogato (strictly zero vocals)
+    {
+        "name": "hook_jugband_cigarbox_z122",
+        "patch": "jugband-cigarbox",
+        "gain": "-12.5dB",
+        "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
+    },
+    {
+        "name": "swamp_klezmer_krekhts_z122",
+        "patch": "klezmer-krekhts",
+        "gain": "-14.0dB",
+        "score": rest(120) + "E4/6b@0.50 r/6b G4/6b@0.48 r/6b F#4/6b@0.46 E4/6b@0.44 " + rest(120),
+    },
+    {
+        "name": "swamp_nile_kawala_z122",
+        "patch": "nile-kawala",
+        "gain": "-13.5dB",
+        "score": rest(120) + "B3/12b@0.50 A3/12b@0.48 E3/12b@0.46 " + rest(120),
+    },
+    {
+        "name": "switch_jarocho_marimbol_z122",
+        "patch": "jarocho-marimbol",
+        "gain": "-9.5dB",
+        "score": rest(156) + ("F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b " * 6) + rest(72),
+    },
+    {
+        "name": "switch_carpathia_tarogato_z122",
+        "patch": "carpathia-tarogato",
+        "gain": "-13.0dB",
+        "score": rest(156) + ("F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 " * 6) + rest(72),
+    },
     # 15g. Live z121 Broadcast Vinylradio, Cajun Lapsteel, Arctic Igil & Iberia Zambomba (strictly zero vocals)
     {
         "name": "hook_broadcast_vinylradio_z121",

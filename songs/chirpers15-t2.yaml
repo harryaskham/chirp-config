@@ -735,6 +735,36 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
+      "name": "hook_jugband_cigarbox_z122",
+      "patch": "jugband-cigarbox",
+      "gain": "-12.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 C#3,E3,G#3,B#3/2b@0.80 D3,F#3,A3,C#4/2b@0.78 A2,C#3,E3,G#3/2b@0.78 G#2,B#2,D#3,F#3/2b@0.80 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_klezmer_krekhts_z122",
+      "patch": "klezmer-krekhts",
+      "gain": "-14.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/6b@0.50 r/6b G4/6b@0.48 r/6b F#4/6b@0.46 E4/6b@0.44 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "swamp_nile_kawala_z122",
+      "patch": "nile-kawala",
+      "gain": "-13.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b B3/12b@0.50 A3/12b@0.48 E3/12b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_jarocho_marimbol_z122",
+      "patch": "jarocho-marimbol",
+      "gain": "-9.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_carpathia_tarogato_z122",
+      "patch": "carpathia-tarogato",
+      "gain": "-13.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
       "name": "hook_broadcast_vinylradio_z121",
       "patch": "broadcast-vinylradio",
       "gain": "-11.0dB",
