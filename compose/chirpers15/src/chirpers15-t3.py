@@ -569,7 +569,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v20 ('Moth-Eaten Velvet') on live z127 pin b98914a7 (rolled onto all 4 live z127 engines via extends: ainu tonkori/pararayki/mukkuri/pehkutu/kaco, punjab tumbi/algoza/dhadd, bomba buleador/pandereta, taarab zumari/upatu/vumi; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v23 ('Moth-Eaten Velvet') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -731,15 +731,15 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-mordvin-torama-vinylradio",
-                "gain": "-9.6dB",
+                "name": "velvet-tsonga-xizambi-vinylradio",
+                "gain": "-9.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "mordvin-torama",
+                    "extends": "tsonga-xizambi",
                     "synth": {
                         "layers": [
-                            {"type": "mordvin", "level": 0.70, "mordvin": {"kind": "torama", "volga": 0.52, "reed": 0.48, "bite": 0.48, "birch": 0.56, "sustain": 0.40, "spread": 0.54}},
-                            {"type": "mordvin", "level": 0.46, "mordvin": {"kind": "garzi", "volga": 0.52, "reed": 0.48, "bite": 0.50, "birch": 0.56, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "tsonga", "level": 0.70, "tsonga": {"kind": "xizambi", "limpopo": 0.52, "buzz": 0.52, "bite": 0.50, "calabash": 0.48, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "tsonga", "level": 0.46, "tsonga": {"kind": "mbila", "limpopo": 0.52, "buzz": 0.50, "bite": 0.52, "calabash": 0.50, "sustain": 0.40, "spread": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -769,16 +769,16 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-smyrna-baglamas-chop",
+                "name": "velvet-nubia-kisir-chop",
                 "gain": "-8.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "smyrna-baglamas",
+                    "extends": "nubia-kisir",
                     "synth": {
                         "layers": [
-                            {"type": "smyrna", "level": 0.66, "smyrna": {"kind": "baglamas", "cafe": 0.24, "sustain": 0.42, "spread": 0.54, "taxim": 0.52, "bite": 0.50, "cedar": 0.56}},
-                            {"type": "smyrna", "level": 0.44, "smyrna": {"kind": "santouri", "cafe": 0.24, "sustain": 0.40, "spread": 0.54, "taxim": 0.50, "bite": 0.48, "cedar": 0.56}},
-                            {"type": "dabke", "level": 0.36, "dabke": {"kind": "buzuq", "levant": 0.24, "sustain": 0.40, "spread": 0.54, "maqam": 0.50, "bite": 0.48, "cane": 0.56}},
+                            {"type": "nubia", "level": 0.66, "nubia": {"kind": "kisir", "aswan": 0.24, "sustain": 0.42, "spread": 0.54, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}},
+                            {"type": "nubia", "level": 0.44, "nubia": {"kind": "bangia", "aswan": 0.24, "sustain": 0.40, "spread": 0.54, "nuba": 0.50, "bite": 0.48, "gourd": 0.56}},
+                            {"type": "burma", "level": 0.36, "burma": {"kind": "kyiwaing", "mandalay": 0.24, "sustain": 0.40, "spread": 0.54, "hsaing": 0.50, "bite": 0.48, "teak": 0.56}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -791,16 +791,16 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-dabke-shabbaba-mediumwave",
+                "name": "velvet-burma-hne-mediumwave",
                 "gain": "-10.8dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "dabke-shabbaba",
+                    "extends": "burma-hne",
                     "synth": {
                         "layers": [
-                            {"type": "dabke", "level": 0.66, "dabke": {"kind": "shabbaba", "levant": 0.24, "sustain": 0.40, "spread": 0.54, "maqam": 0.52, "bite": 0.48, "cane": 0.56}},
-                            {"type": "dabke", "level": 0.42, "dabke": {"kind": "mijwiz", "levant": 0.24, "sustain": 0.38, "spread": 0.54, "maqam": 0.50, "bite": 0.48, "cane": 0.56}},
-                            {"type": "dabke", "level": 0.32, "dabke": {"kind": "yarghul", "levant": 0.24, "sustain": 0.38, "spread": 0.54, "maqam": 0.50, "bite": 0.46, "cane": 0.54}},
+                            {"type": "burma", "level": 0.66, "burma": {"kind": "hne", "mandalay": 0.24, "sustain": 0.40, "spread": 0.54, "hsaing": 0.52, "bite": 0.48, "teak": 0.56}},
+                            {"type": "burma", "level": 0.42, "burma": {"kind": "pattala", "mandalay": 0.24, "sustain": 0.38, "spread": 0.54, "hsaing": 0.50, "bite": 0.48, "teak": 0.56}},
+                            {"type": "burma", "level": 0.32, "burma": {"kind": "walet", "mandalay": 0.24, "sustain": 0.38, "spread": 0.54, "hsaing": 0.50, "bite": 0.46, "teak": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -831,18 +831,17 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-baloch-suroz-dubcast",
+                "name": "velvet-nubia-waza-dubcast",
                 "gain": "-9.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "baloch-suroz",
+                    "extends": "nubia-waza",
                     "synth": {
                         "layers": [
-                            {"type": "baloch", "level": 0.62, "baloch": {"kind": "suroz", "makran": 0.22, "sustain": 0.40, "spread": 0.54, "zahirok": 0.52, "bite": 0.48, "mulberry": 0.56}},
-                            {"type": "baloch", "level": 0.40, "baloch": {"kind": "doneli", "makran": 0.22, "sustain": 0.38, "spread": 0.54, "zahirok": 0.50, "bite": 0.48, "mulberry": 0.54}},
-                            {"type": "baloch", "level": 0.36, "baloch": {"kind": "dambura", "makran": 0.22, "sustain": 0.38, "spread": 0.54, "zahirok": 0.50, "bite": 0.48, "mulberry": 0.54}},
-                            {"type": "baloch", "level": 0.34, "baloch": {"kind": "benju", "makran": 0.22, "sustain": 0.38, "spread": 0.54, "zahirok": 0.50, "bite": 0.48, "mulberry": 0.54}},
-                            {"type": "smyrna", "level": 0.32, "smyrna": {"kind": "politiki", "cafe": 0.22, "sustain": 0.38, "spread": 0.54, "taxim": 0.50, "bite": 0.48, "cedar": 0.54}},
+                            {"type": "nubia", "level": 0.62, "nubia": {"kind": "waza", "aswan": 0.22, "sustain": 0.40, "spread": 0.54, "nuba": 0.52, "bite": 0.48, "gourd": 0.56}},
+                            {"type": "nubia", "level": 0.40, "nubia": {"kind": "daluka", "aswan": 0.22, "sustain": 0.38, "spread": 0.54, "nuba": 0.50, "bite": 0.48, "gourd": 0.54}},
+                            {"type": "nubia", "level": 0.36, "nubia": {"kind": "kashkush", "aswan": 0.22, "sustain": 0.38, "spread": 0.54, "nuba": 0.50, "bite": 0.48, "gourd": 0.54}},
+                            {"type": "burma", "level": 0.36, "burma": {"kind": "patwaing", "mandalay": 0.22, "sustain": 0.38, "spread": 0.54, "hsaing": 0.50, "bite": 0.48, "teak": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -922,16 +921,16 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-mordvin-nyudi-chop",
-                "gain": "-5.4dB",
+                "name": "velvet-tsonga-xipendana-chop",
+                "gain": "-5.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "mordvin-nyudi",
+                    "extends": "tsonga-xipendana",
                     "synth": {
                         "layers": [
-                            {"type": "mordvin", "level": 0.62, "mordvin": {"kind": "nyudi", "volga": 0.54, "reed": 0.52, "bite": 0.48, "birch": 0.54, "sustain": 0.40, "spread": 0.54}},
-                            {"type": "mordvin", "level": 0.44, "mordvin": {"kind": "kalyuka", "volga": 0.52, "reed": 0.50, "bite": 0.46, "birch": 0.54, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "mordvin", "level": 0.34, "mordvin": {"kind": "shuvyr", "volga": 0.50, "reed": 0.48, "bite": 0.46, "birch": 0.56, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "tsonga", "level": 0.62, "tsonga": {"kind": "xipendana", "limpopo": 0.54, "buzz": 0.46, "bite": 0.50, "calabash": 0.54, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "tsonga", "level": 0.44, "tsonga": {"kind": "ntsomane", "limpopo": 0.52, "buzz": 0.48, "bite": 0.50, "calabash": 0.46, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "tsonga", "level": 0.34, "tsonga": {"kind": "xigubu", "limpopo": 0.50, "buzz": 0.38, "bite": 0.48, "calabash": 0.48, "sustain": 0.40, "spread": 0.52}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
