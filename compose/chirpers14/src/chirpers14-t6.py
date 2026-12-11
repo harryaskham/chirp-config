@@ -107,10 +107,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "B Phrygian Cajun, Arctic, Iberia & Broadcast Rondo — Broadcast, Cajun, Arctic & Iberia",
+        "title": "B Phrygian Jugband, Klezmer, Carpathia, Jarocho & Nile Rondo — Jugband, Klezmer, Carpathia, Jarocho & Nile",
         "track": 6,
         "year": 2026,
-        "genre": "Cajun Bayou, Arctic Throat-Lute, Iberia & Broadcast 7/4 Rondo",
+        "genre": "B Phrygian Jugband, Klezmer, Carpathia, Jarocho & Nile 7/4 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 68, "meter": "7/4"},
@@ -127,47 +127,52 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "peak", "cutoff": "95Hz", "q": 1.0, "gain": "-3.5dB"},
-                    {"kind": "peak", "cutoff": "380Hz", "q": 0.65, "gain": "+4.0dB"},
-                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "-5.5dB"},
+                    {"kind": "peak", "cutoff": "380Hz", "q": 0.65, "gain": "+3.5dB"},
+                    {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "-4.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+2.0dB"},
+            {"type": "gain", "gain": "+1.8dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": [
-        # 1. A & A' motif & chords (aligned A_MEL_30/A_CHORD_30/A_PED_30 for crisp recurrence)
-        {"name": "arctic_igil_motif", "patch": "arctic-igil", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
-        {"name": "cajun_lapsteel_body", "patch": "cajun-lapsteel", "gain": "-9.0dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_42},
-        {"name": "broadcast_vinylradio_a", "patch": "broadcast-vinylradio", "gain": "-8.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
-        {"name": "iberia_rabel_a", "patch": "iberia-rabel", "gain": "-9.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
-        {"name": "arctic_topshur_a", "patch": "arctic-topshur", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
-        # 2. Cajun Washtub + Iberia Zambomba bass across A, B, C, B' & A'
-        {"name": "cajun_washtub_bass", "patch": "cajun-washtub", "gain": "-1.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
-        {"name": "iberia_zambomba_bass", "patch": "iberia-zambomba", "gain": "-5.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
-        # 3. Cajun Frottoir + Arctic Qilaut percussion (kept crisp on-grid)
-        {"name": "cajun_frottoir_ab", "patch": "cajun-frottoir", "gain": "-12.0dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6)},
-        {"name": "arctic_qilaut_ab", "patch": "arctic-qilaut", "gain": "-11.0dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6)},
-        # 4. 4/4 B & exact B' showcasing ALL remaining z121 modes
-        {"name": "cajun_cajunfiddle_b", "patch": "cajun-cajunfiddle", "gain": "-9.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
-        {"name": "cajun_titfer_b", "patch": "cajun-titfer", "gain": "-10.5dB", "score": rest(56) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(82) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(42)},
-        {"name": "iberia_dulzaina_b", "patch": "iberia-dulzaina", "gain": "-10.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(42)},
-        {"name": "iberia_alboka_b", "patch": "iberia-alboka", "gain": "-10.5dB", "score": rest(56) + ("B2/8b@0.78 " * 8) + rest(82) + ("B2/8b@0.78 " * 8) + rest(42)},
-        {"name": "broadcast_piratefm_b", "patch": "broadcast-piratefm", "gain": "-9.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
-        {"name": "broadcast_mediumwave_b", "patch": "broadcast-mediumwave", "gain": "-10.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(42)},
-        {"name": "broadcast_walkie_b", "patch": "broadcast-walkie", "gain": "-10.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(42)},
-        {"name": "broadcast_dubcast_b", "patch": "broadcast-dubcast", "gain": "-10.0dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(42)},
-        # 5. C & hushed D whispers: Arctic Chatkhan + Arctic Shoor + Iberia Txistu
-        {"name": "arctic_chatkhan_c", "patch": "arctic-chatkhan", "gain": "-9.0dB", "score": rest(120) + C_CHORD_50 + rest(138)},
+        # 1. A & A' motif & chords (full 42b A' reprise for clean recurrence)
+        {"name": "klezmer_krekhts_motif", "patch": "klezmer-krekhts", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
+        {"name": "jarocho_jarana_body", "patch": "jarocho-jarana", "gain": "-9.0dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_42},
+        {"name": "klezmer_tsimbl_a", "patch": "klezmer-tsimbl", "gain": "-9.0dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
+        {"name": "klezmer_fidl_a", "patch": "klezmer-fidl", "gain": "-9.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
+        {"name": "nile_kawala_a", "patch": "nile-kawala", "gain": "-8.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
+        {"name": "carpathia_kobza_a", "patch": "carpathia-kobza", "gain": "-9.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
+        # 2. Jugband Stonejug + Jarocho Leona bass across A, B, C, B' & A'
+        {"name": "jugband_stonejug_bass", "patch": "jugband-stonejug", "gain": "-5.0dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
+        {"name": "jarocho_leona_bass", "patch": "jarocho-leona", "gain": "-7.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
+        # 3. Klezmer Poyk + Carpathia Gardon percussion
+        {"name": "klezmer_poyk_ab", "patch": "klezmer-poyk", "gain": "-10.5dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6)},
+        {"name": "carpathia_gardon_ab", "patch": "carpathia-gardon", "gain": "-10.5dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6)},
+        # 4. 4/4 B & exact B' showcasing ALL remaining z122 modes
+        {"name": "jugband_stovepipe_b", "patch": "jugband-stovepipe", "gain": "-9.5dB", "score": rest(56) + B_BASS_64 + rest(82) + B_BASS_64 + rest(42)},
+        {"name": "jugband_cigarbox_b", "patch": "jugband-cigarbox", "gain": "-9.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
+        {"name": "jugband_banjolele_b", "patch": "jugband-banjolele", "gain": "-10.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(42)},
+        {"name": "jugband_spoons_b", "patch": "jugband-spoons", "gain": "-12.0dB", "score": rest(56) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(82) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(42)},
+        {"name": "klezmer_bariton_b", "patch": "klezmer-bariton", "gain": "-9.5dB", "score": rest(56) + ("B2/8b@0.78 " * 8) + rest(82) + ("B2/8b@0.78 " * 8) + rest(42)},
+        {"name": "carpathia_tarogato_b", "patch": "carpathia-tarogato", "gain": "-10.0dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(42)},
+        {"name": "jarocho_mosquito_b", "patch": "jarocho-mosquito", "gain": "-10.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(42)},
+        {"name": "jarocho_marimbol_b", "patch": "jarocho-marimbol", "gain": "-10.0dB", "score": rest(56) + B_SYNC_64 + rest(82) + B_SYNC_64 + rest(42)},
+        {"name": "jarocho_quijada_b", "patch": "jarocho-quijada", "gain": "-11.5dB", "score": rest(56) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(82) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(42)},
+        {"name": "nile_mizmar_b", "patch": "nile-mizmar", "gain": "-10.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
+        {"name": "nile_arghul_b", "patch": "nile-arghul", "gain": "-10.5dB", "score": rest(56) + ("B2/8b@0.74 " * 8) + rest(82) + ("B2/8b@0.74 " * 8) + rest(42)},
+        # 5. C & hushed D whispers: Carpathia Fujara + Tilinca + Nile Simsimiyya + Kissar
+        {"name": "carpathia_fujara_c", "patch": "carpathia-fujara", "gain": "-9.0dB", "score": rest(120) + C_CHORD_50 + rest(138)},
+        {"name": "nile_kissar_c", "patch": "nile-kissar", "gain": "-9.5dB", "score": rest(120) + C_CHORD_50 + rest(138)},
         {
-            "name": "arctic_shoor_cd",
-            "patch": "arctic-shoor",
+            "name": "nile_simsimiyya_cd",
+            "patch": "nile-simsimiyya",
             "gain": "-9.0dB",
             "score": rest(120) + C_ARP_50 + "B3/4b@0.26 r/4b D#4/4b@0.28 r/4b F#4/4b@0.26 r/4b B3/4b@0.24 r/4b " + rest(106),
         },
         {
-            "name": "iberia_txistu_cd",
-            "patch": "iberia-txistu",
+            "name": "carpathia_tilinca_cd",
+            "patch": "carpathia-tilinca",
             "gain": "-9.5dB",
             "score": rest(120) + C_HIGH_50 + "B3/8b@0.24 C4/8b@0.22 D#4/8b@0.24 B3/8b@0.20 " + rest(106),
         },
@@ -181,6 +186,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v13-probe/chirpers14-t6.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v14-probe/chirpers14-t6.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
-print(f"Wrote {out} ({len(song['tracks'])} tracks, 296 beats)")
+print(f"Wrote {out} ({len(song['tracks'])} tracks, 308 beats)")
