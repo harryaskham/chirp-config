@@ -761,34 +761,34 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_greatlakes_marovany_z123",
-      "patch": "greatlakes-marovany",
-      "gain": "-12.0dB",
+      "name": "hook_forro_rabeca_z124",
+      "patch": "forro-rabeca",
+      "gain": "-11.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.82 F4/0.5b@0.76 E4/0.5b@0.74 C4/1b@0.78 Bb3/1b@0.76 G3/1b@0.80 A3/0.5b@0.76 Bb3/0.5b@0.74 E3/2b@0.80 E4/1b@0.80 C4/1b@0.76 Bb3/1b@0.74 A3/1b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_greatlakes_zeze_z123",
-      "patch": "greatlakes-zeze",
-      "gain": "-13.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F4/6b@0.52 r/6b Ab4/6b@0.50 r/6b G4/6b@0.48 F4/6b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "cathedral_maloya_piker_z123",
-      "patch": "maloya-piker",
-      "gain": "-13.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/12b@0.50 Eb3/12b@0.48 C3/12b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
-    },
-    {
-      "name": "cathedral_taranta_tammorra_z123",
-      "patch": "taranta-tammorra",
+      "name": "cathedral_palmwine_algaita_z124",
+      "patch": "palmwine-algaita",
       "gain": "-12.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F2/18b@0.50 C2/18b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F4/2b@0.56 r/4b Ab4/2b@0.54 r/4b G4/2b@0.52 r/10b F4/2b@0.50 r/10b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_maloya_bobre_z123",
-      "patch": "maloya-bobre",
-      "gain": "-9.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+      "name": "cathedral_mapuche_kultrun_z124",
+      "patch": "mapuche-kultrun",
+      "gain": "-12.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/1.8b@0.56 r/10.2b Eb3/1.8b@0.54 r/10.2b C3/1.8b@0.52 r/10.2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "cathedral_cumbia_alegre_z124",
+      "patch": "cumbia-alegre",
+      "gain": "-12.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3b F2/1.8b@0.56 r/13.2b C2/1.8b@0.54 r/16.2b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
+    },
+    {
+      "name": "switch_forro_zabumba_z124",
+      "patch": "forro-zabumba",
+      "gain": "-8.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
       "name": "hook_cajun_frottoir_z121",

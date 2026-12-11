@@ -494,36 +494,36 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(128) + "F3/12b@0.56 C3/12b@0.54 E3/12b@0.54 " + rest(128),
     },
-    # 15j. Live z123 Maloya, Taranta & Great Lakes voices (strictly zero vocals)
+    # 15j. Live z124 Cumbia, Mapuche, Palmwine & Forro voices (gated Cathedral C phrasing, strictly zero vocals)
     {
-        "name": "hook_greatlakes_marovany_z123",
-        "patch": "greatlakes-marovany",
-        "gain": "-12.0dB",
+        "name": "hook_forro_rabeca_z124",
+        "patch": "forro-rabeca",
+        "gain": "-11.5dB",
         "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
     },
     {
-        "name": "cathedral_greatlakes_zeze_z123",
-        "patch": "greatlakes-zeze",
-        "gain": "-13.0dB",
-        "score": rest(128) + "F4/6b@0.52 r/6b Ab4/6b@0.50 r/6b G4/6b@0.48 F4/6b@0.46 " + rest(128),
-    },
-    {
-        "name": "cathedral_maloya_piker_z123",
-        "patch": "maloya-piker",
-        "gain": "-13.0dB",
-        "score": rest(128) + "F3/12b@0.50 Eb3/12b@0.48 C3/12b@0.46 " + rest(128),
-    },
-    {
-        "name": "cathedral_taranta_tammorra_z123",
-        "patch": "taranta-tammorra",
+        "name": "cathedral_palmwine_algaita_z124",
+        "patch": "palmwine-algaita",
         "gain": "-12.5dB",
-        "score": rest(128) + "F2/18b@0.50 C2/18b@0.48 " + rest(128),
+        "score": rest(128) + "F4/2b@0.56 r/4b Ab4/2b@0.54 r/4b G4/2b@0.52 r/10b F4/2b@0.50 r/10b " + rest(128),
     },
     {
-        "name": "switch_maloya_bobre_z123",
-        "patch": "maloya-bobre",
-        "gain": "-9.0dB",
-        "score": rest(164) + ("C2/2b@0.80 r/2b Bb1/2b@0.76 r/2b " * 6) + rest(80),
+        "name": "cathedral_mapuche_kultrun_z124",
+        "patch": "mapuche-kultrun",
+        "gain": "-12.0dB",
+        "score": rest(128) + "F3/1.8b@0.56 r/10.2b Eb3/1.8b@0.54 r/10.2b C3/1.8b@0.52 r/10.2b " + rest(128),
+    },
+    {
+        "name": "cathedral_cumbia_alegre_z124",
+        "patch": "cumbia-alegre",
+        "gain": "-12.0dB",
+        "score": rest(128) + "r/3b F2/1.8b@0.56 r/13.2b C2/1.8b@0.54 r/16.2b " + rest(128),
+    },
+    {
+        "name": "switch_forro_zabumba_z124",
+        "patch": "forro-zabumba",
+        "gain": "-8.5dB",
+        "score": rest(164) + ("C2/1.2b@0.82 r/2.8b Bb1/1.2b@0.78 r/2.8b " * 6) + rest(80),
     },
     # 15h. Live z121 Broadcast Dubcast, Cajun Frottoir, Arctic Shoor & Iberia Rabel (strictly zero vocals)
     {
