@@ -104,9 +104,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.92, 0.96), (1.22, r, rb, 0.44, 0.80), (2.08, r, rb, 0.58, 0.90), (2.86, lr, lrb, 0.46, 0.84), (3.46, r, rb, 0.40, 0.82)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.82, v * 0.86)
+                t_bass.add(srb, round(d * 0.60, 3), v * 0.86)
 
     # S3 (6/4 Velvet Haze, 7 bars = 42 beats, G# Melodic Minor)
     for bar in range(7):
@@ -146,9 +146,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.86, 0.96), (1.14, r, rb, 0.46, 0.84), (1.94, lr, lrb, 0.56, 0.88), (2.76, r, rb, 0.48, 0.86), (3.42, lr, lrb, 0.44, 0.86)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.80, v * 0.86)
+                t_bass.add(srb, round(d * 0.58, 3), v * 0.86)
 
     # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars, B Dorian)
     for bar in range(12):
@@ -168,9 +168,9 @@ def build_song() -> dict:
             seq = [(0.0, r, rb, 0.92, 0.96), (1.22, r, rb, 0.44, 0.82), (2.10, r, rb, 0.56, 0.92), (2.88, lr, lrb, 0.44, 0.86), (3.48, r, rb, 0.40, 0.84)]
         for off, sr, srb, d, v in seq:
             t_sub.seek(b0 + off)
-            t_sub.add(sr, d, v)
+            t_sub.add(sr, round(d * 0.72, 3), v)
             t_bass.seek(b0 + off)
-            t_bass.add(srb, d * 0.82, v * 0.88)
+            t_bass.add(srb, round(d * 0.60, 3), v * 0.88)
 
     # S6 (74 bpm 5/4 fade-out coda, 28 beats; silent after beat 262!)
     for bar in range(3):
@@ -338,13 +338,13 @@ def build_song() -> dict:
             if rep == 7 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
-            t_talharpa.add(p, d, v)
+            t_talharpa.add(p, round(d * 0.66, 3), v)
     mus_ch = ["B3,D4,F#4,A4", "E3,G#3,B3,D4", "G3,B3,D4,F#4", "F#3,A#3,C#4,E4"]
     mus_chop = [
-        [(0.0, 3.2, 0.62), (4.0, 2.8, 0.58), (7.08, 0.65, 0.52)],
-        [(0.0, 2.4, 0.60), (2.82, 0.90, 0.54), (4.0, 3.4, 0.62)],
-        [(0.0, 3.5, 0.62), (4.24, 2.2, 0.56), (6.84, 0.82, 0.56)],
-        [(0.0, 2.2, 0.60), (2.58, 1.15, 0.56), (4.0, 3.3, 0.64)],
+        [(0.0, 0.74, 0.64), (4.0, 0.68, 0.60), (7.08, 0.48, 0.54)],
+        [(0.0, 0.66, 0.62), (2.82, 0.56, 0.56), (4.0, 0.78, 0.64)],
+        [(0.0, 0.78, 0.64), (4.24, 0.62, 0.58), (6.84, 0.54, 0.56)],
+        [(0.0, 0.64, 0.62), (2.58, 0.52, 0.56), (4.0, 0.76, 0.66)],
     ]
     for rep in range(8):
         b0 = S2 + rep * 8
@@ -368,7 +368,7 @@ def build_song() -> dict:
     for bar in range(7):
         b0 = S3 + bar * 6
         t_clav.seek(b0)
-        t_clav.add(s3_ch[bar % 4], 5.2, 0.62)
+        t_clav.add(s3_ch[bar % 4], 1.8, 0.64)
         notes = [("G#5", 1.3), ("B5", 1.1), ("A#5", 1.2), ("F#5", 1.4)] if bar % 2 == 0 else [("D#5", 1.2), ("E#5", 1.2), ("G#5", 1.3), ("B4", 1.3)]
         pos = b0 + 0.4
         for p, d in notes:
@@ -404,7 +404,7 @@ def build_song() -> dict:
                 t_laud.add(b_ch[bar % 4], d, v)
         if bar % 2 == 0:
             t_clav.seek(b0 + 0.5)
-            t_clav.add(["E4,B4", "F#4,C#5", "C4,G4", "B3,F#4"][(bar // 2) % 4], 5.4, 0.50)
+            t_clav.add(["E4,B4", "F#4,C#5", "C4,G4", "B3,F#4"][(bar // 2) % 4], 1.4, 0.54)
 
     # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars): stacked talharpa, muselar, pungi & laud!
     for rep in range(6):
@@ -414,7 +414,7 @@ def build_song() -> dict:
             if rep == 5 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
-            t_talharpa.add(p, d, v)
+            t_talharpa.add(p, round(d * 0.66, 3), v)
     for rep in range(6):
         b0 = S5 + rep * 8
         ch = mus_ch[rep % 4]
@@ -442,10 +442,10 @@ def build_song() -> dict:
     # 1. Weeping Dobro steel-bar slide sighs (S1 5/4 prelude, S3 6/4 haze, S6 5/4 coda)
     for bar, p in [(0, "F#4"), (2, "D4"), (4, "A4")]:
         t_dobro.seek(S1 + bar * 5 + 1.5)
-        t_dobro.add(p, 6.2, 0.50)
+        t_dobro.add(p, 2.4, 0.54)
     for bar, p in [(0, "D#4"), (2, "G#4"), (4, "B4"), (6, "F#4")]:
         t_dobro.seek(S3 + bar * 6 + 0.8)
-        t_dobro.add(p, 4.8, 0.52)
+        t_dobro.add(p, 2.2, 0.56)
     t_dobro.seek(S6 + 2.0)
     t_dobro.add("F#4", 9.0, 0.44)
 
@@ -470,17 +470,17 @@ def build_song() -> dict:
     # 1. glassharp-glassharp haunted wineglass halos across S3 6/4 haze (7 bars of 6) & S6 5/4 coda
     for bar, ch in [(0, "B4,F#5"), (2, "C#5,G#5"), (4, "A4,E5"), (6, "B4,D5")]:
         t_gharp.seek(S3 + bar * 6)
-        t_gharp.add(ch, 10.5 if bar < 6 else 5.5, 0.38)
+        t_gharp.add(ch, 3.4 if bar < 6 else 2.8, 0.44)
     t_gharp.seek(S6)
     t_gharp.add("B4,F#5", 7.5, 0.22)
 
     # 2. polynesia-putorino breathy Maori flute drifts in S1 5/4, S3 6/4 haze & S6 5/4 coda
     for bar, p in [(0, "F#5"), (3, "C#5")]:
         t_putor.seek(S1 + bar * 5)
-        t_putor.add(p, 7.0, 0.40)
+        t_putor.add(p, 2.2, 0.46)
     for bar, p in [(0, "G#4"), (3, "E5")]:
         t_putor.seek(S3 + bar * 6)
-        t_putor.add(p, 8.5, 0.38)
+        t_putor.add(p, 2.4, 0.46)
     t_putor.seek(S6)
     t_putor.add("D5", 6.5, 0.20)
 
@@ -512,7 +512,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v13 ('Moth-Eaten Velvet') on live z123 pin a397d3d9 (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v14 ('Moth-Eaten Velvet') on live z123 pin a397d3d9 (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -764,6 +764,7 @@ def build_song() -> dict:
                 "gain": "-4.6dB",
                 "pan": 0.22,
                 "patch": {
+                    "extends": "maloya-piker",
                     "synth": {
                         "layers": [{
                             "type": "maloya",
@@ -804,7 +805,7 @@ def build_song() -> dict:
             },
             {
                 "name": "french-ondioline-lead",
-                "gain": "-7.8dB",
+                "gain": "-5.0dB",
                 "pan": 0.28,
                 "auto": {"vib": {"points": pts_list([(30, 0.38), (90, 0.82), (196, 0.48), (236, 0.86)])}},
                 "patch": {
@@ -836,14 +837,13 @@ def build_song() -> dict:
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
                         "filter kind=lp cutoff=5000Hz",
-                        "freezebox kind=pluspedal sustain=0.46 gliss=0.36 tone=0.58 layer=0.44 spread=0.64 mix=0.30",
-                    ],
+                                            ],
                 },
                 "score": t_gharp.finish(),
             },
             {
                 "name": "velvet-taranta-calascione-chop",
-                "gain": "-4.0dB",
+                "gain": "-0.6dB",
                 "pan": 0.24,
                 "patch": {
                     "extends": "taranta-calascione",
@@ -852,7 +852,7 @@ def build_song() -> dict:
                             "type": "taranta",
                             "taranta": {"kind": "calascione", "bellows": 0.68, "trill": 0.52, "bite": 0.54, "piazza": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=6ms d=140ms s=0.86 r=58ms",
+                        "amp": "a=4ms d=110ms s=0.84 r=18ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=4800Hz",
