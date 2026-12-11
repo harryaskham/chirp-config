@@ -201,17 +201,21 @@ def build_song() -> dict:
         t_konghou.seek(S6 + bar * 4.5)
         t_konghou.add(["G2,D3", "C2,G2", "D2,A2", "E2,B2"][bar % 4], 3.8, 0.74)
 
-    baroque_98 = [
+    baroque_98_a = [
         ("E5", 1.5, 0.76), ("F#5", 1.5, 0.74), ("G5", 1.5, 0.80),
         ("F#5", 1.5, 0.74), ("E5", 1.5, 0.76), ("D#5", 1.5, 0.78),
     ]
+    baroque_98_b = [
+        ("G5", 1.5, 0.78), ("A5", 1.5, 0.76), ("B5", 1.5, 0.82),
+        ("A5", 1.0, 0.74), ("G5", 1.5, 0.76), ("F#5", 2.0, 0.78),
+    ]
     for rep in range(8):
         t_baroque.seek(S2 + rep * 9.0)
-        for p, d, v in baroque_98:
+        for p, d, v in (baroque_98_a if rep % 2 == 0 else baroque_98_b):
             t_baroque.add(p, d, v)
     for rep in range(5):
         t_baroque.seek(S6 + rep * 9.0)
-        for p, d, v in baroque_98:
+        for p, d, v in (baroque_98_a if rep % 2 == 0 else baroque_98_b):
             t_baroque.add(p, d, v)
     t_baroque.seek(S6 + 45.0)
     t_baroque.add("G5", 3.6, 0.68)
@@ -253,12 +257,18 @@ def build_song() -> dict:
             t_santur.seek(b0 + k + 0.25)
             t_santur.add(sc[(bar + k * 2) % 5], 0.52, 0.68 if k % 2 == 0 else 0.56)
 
-    for start, bars in [(S2, 16), (S6, 11)]:
+    kam_98_pats = [
+        [(0.0, "E4", 0.48, 0.70), (0.75, "B4", 0.44, 0.66), (1.5, "E4", 0.46, 0.68), (2.5, "G4", 0.48, 0.68), (3.25, "B4", 0.50, 0.70)],
+        [(0.0, "G4", 0.48, 0.70), (1.0, "F#4", 0.44, 0.66), (1.75, "E4", 0.48, 0.68), (2.75, "D#5", 0.50, 0.72), (3.5, "B4", 0.52, 0.68)],
+        [(0.0, "A4", 0.48, 0.68), (0.75, "G4", 0.44, 0.66), (1.5, "F#4", 0.48, 0.68), (2.25, "G4", 0.46, 0.70), (3.0, "B4", 0.55, 0.72)],
+        [(0.0, "B4", 0.46, 0.72), (0.75, "A4", 0.44, 0.68), (1.5, "G4", 0.46, 0.68), (2.5, "F#4", 0.50, 0.70), (3.25, "D#4", 0.55, 0.72)],
+    ]
+    for si, (start, bars) in enumerate([(S2, 16), (S6, 11)]):
         for bar in range(bars):
             b0 = start + bar * 4.5
-            for off, p in [(0.0, "E4"), (0.75, "B4"), (1.5, "E4"), (2.5, "G4"), (3.25, "B4")]:
+            for off, p, d, v in kam_98_pats[(bar + si) % 4]:
                 t_kamancheh.seek(b0 + off)
-                t_kamancheh.add(p, 0.42, 0.68)
+                t_kamancheh.add(p, d, v)
 
     for i in range(4):
         t_rebab.seek(S4 + i * 12 + 2.0)
@@ -278,12 +288,18 @@ def build_song() -> dict:
         t_tanbur.seek(S5 + bar * 4 + 2.0)
         t_tanbur.add(["G3,D4", "C3,G3", "D3,A3", "E3,B3"][bar // 4], 12.0, 0.48)
 
+    cum_98_mels = [
+        (["E4", "G4", "B4", "C5", "B4"],   [0.0, 0.75, 1.5, 2.25, 3.25]),
+        (["D#5", "B4", "A4", "G4", "E4"],  [0.0, 0.75, 1.5, 2.50, 3.25]),
+        (["G4", "B4", "D5", "C5", "A4"],   [0.0, 1.00, 1.75, 2.50, 3.25]),
+        (["F#4", "A4", "B4", "D#5", "E5"], [0.0, 0.75, 1.5, 2.25, 3.00]),
+    ]
     for bar in range(16):
         b0 = S2 + bar * 4.5
-        mel = ["E4", "G4", "B4", "C5", "B4"] if bar % 2 == 0 else ["D#5", "B4", "A4", "G4", "E4"]
-        for i, off in enumerate([0.0, 0.75, 1.5, 2.25, 3.25]):
+        mel, offs = cum_98_mels[bar % 4]
+        for i, off in enumerate(offs):
             t_cumbus.seek(b0 + off)
-            t_cumbus.add(mel[i], 0.50, 0.70)
+            t_cumbus.add(mel[i], 0.48, 0.70)
     for bar in range(16):
         b0 = S3 + bar * 4
         for off, idx in [(0.0, 0), (0.5, 2), (1.5, 1), (2.0, 3), (3.0, 4)]:
@@ -291,10 +307,10 @@ def build_song() -> dict:
             t_cumbus.add(["G3", "F3", "C4", "D4", "Bb3"][(idx + bar) % 5], 0.38, 0.68)
     for bar in range(10):
         b0 = S6 + bar * 4.5
-        mel = ["E4", "G4", "B4", "C5", "B4"] if bar % 2 == 0 else ["D#5", "B4", "A4", "G4", "E4"]
-        for i, off in enumerate([0.0, 0.75, 1.5, 2.25, 3.25]):
+        mel, offs = cum_98_mels[(bar + 1) % 4]
+        for i, off in enumerate(offs):
             t_cumbus.seek(b0 + off)
-            t_cumbus.add(mel[i], 0.50, 0.70)
+            t_cumbus.add(mel[i], 0.48, 0.70)
 
     # ------------------------------------------------------------------
     # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
