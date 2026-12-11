@@ -815,3 +815,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v43 — D-Dorian Atlas — Ainu, Punjab, Bomba & Taarab (z127 polish, chirper-zero)
 - Added S4 Sanctuary D-Dorian `taarab-upatu` shimmering bell counter-dialogue (bars 1/3/5/7/9/11) and S5 high-register `ainu-mukkuri` turnaround phrases (bars 12–15), wired `bomba-guicharo`/`bomba-cua` via `extends`, and lifted `scherzo-bomba-guicharo-punjab-chimta` out of burial (-26.0 -> -19.4 dB) on live z127 (`b98914a7`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 9 sections, 3 returns, cohesion 2.10/2.10 dB, distinct 0.645/0.654, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -19.4 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t3 v37 — F# Lydian Canopy — Ainu, Punjab, Bomba & Taarab (z127 polish, chirper-zero)
+- Added S4 hushed 5/4 F# Lydian `taarab-upatu` canopy bell counter-dialogue (bars 0–5) and S5 upper-register F# Lydian `ainu-mukkuri` turnaround phrases (bars 8–11), plus master EQ rebalance taming the 95 Hz peak and opening the mid/high scoop against the updated all-z127 Demo Tape album (cohesion 3.09 -> 1.76 dB).
+- Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 8/9 sections, 4/5 returns, cohesion 1.76/1.76 dB, distinct 0.516/0.526, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -17.6 dB), last2s -240.0 dBFS, modlint 0 flags.

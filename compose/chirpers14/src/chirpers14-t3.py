@@ -270,6 +270,17 @@ def build_song() -> dict:
         for off, idx, d, v in sep_offs[bar % 4]:
             t_santur.seek(b0 + off)
             t_santur.add(arp[idx], d, v)
+    # S4 hushed 5/4 F# Lydian canopy bell counter-dialogue on taarab-upatu (bars 0..5)
+    s4_bells = [
+        [(1.5, "C#5", 0.70, 0.42), (3.5, "B#4", 0.90, 0.44)],
+        [(2.0, "A#4", 0.75, 0.40), (4.0, "F#5", 0.85, 0.44)],
+        [(1.5, "G#4", 0.70, 0.42), (3.0, "D#5", 0.95, 0.44)],
+    ]
+    for bar in range(6):
+        b0 = B_S4 + bar * 5
+        for off, p, d, v in s4_bells[bar % 3]:
+            t_santur.seek(b0 + off)
+            t_santur.add(p, d, v)
 
     frisc_dnb = [
         [(0.0, "F#5", 1.5, 0.66), (1.75, "G#5", 0.50, 0.62), (2.5, "A#5", 1.25, 0.70), (4.0, "B#5", 1.50, 0.72), (5.75, "C#6", 1.50, 0.68)],
@@ -284,9 +295,14 @@ def build_song() -> dict:
         for off, p, d, v in frisc_dnb[(bar // 2) % 4]:
             t_kamancheh.seek(b0 + off)
             t_kamancheh.add(p, d, v)
+    s5_lift = [
+        [(0.0, "A#5", 1.25, 0.72), (1.5, "B#5", 0.75, 0.70), (2.5, "C#6", 1.50, 0.74), (4.25, "D#6", 1.25, 0.72), (5.75, "C#6", 1.50, 0.70)],
+        [(0.0, "B#5", 1.25, 0.70), (1.5, "A#5", 0.75, 0.68), (2.5, "G#5", 1.50, 0.72), (4.25, "F#5", 1.50, 0.70), (6.0, "A#5", 1.25, 0.68)],
+    ]
     for bar in range(0, 12, 2):
         b0 = B_S5 + bar * 4
-        for off, p, d, v in frisc_dnb[(bar // 2) % 4]:
+        phrase = s5_lift[(bar - 8) // 2] if bar >= 8 else frisc_dnb[(bar // 2) % 4]
+        for off, p, d, v in phrase:
             t_kamancheh.seek(b0 + off)
             t_kamancheh.add(p, d, min(0.76, v + 0.03))
 
@@ -579,7 +595,7 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v36 (live z127 pin b98914a7): showcases all 20/20 live z127 modes across all four "
+            "Demo Tape t3 v37 (adds S4 hushed 5/4 F# Lydian taarab-upatu bell dialogue, S5 upper-register ainu-mukkuri turnaround, and re-balanced master EQ against the all-z127 Demo Tape album; evolved from v36) (live z127 pin b98914a7): showcases all 20/20 live z127 modes across all four "
             "freshly landed engines — ainu-* x5 (tonkori, mukkuri, kaco, pararayki, pehkutu via extends), "
             "punjab (bugchu, dhadd, algoza, tumbi, chimta), bomba (buleador, subidor, pandereta, cua, guicharo), "
             "and taarab (vumi, chapuo, zumari, upatu, kayamba) with non-max defaults and live expressive automation "
@@ -889,12 +905,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+2.4dB",
+                "gain gain=+2.6dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=240Hz gain=+7.6dB",
-                "filter kind=peak cutoff=560Hz q=0.95 gain=-3.2dB",
-                "filter kind=highshelf cutoff=2300Hz gain=-9.6dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-5.2dB",
+                "filter kind=lowshelf cutoff=220Hz gain=+2.4dB",
+                "filter kind=peak cutoff=95Hz q=1.15 gain=-5.2dB",
+                "filter kind=peak cutoff=720Hz q=0.85 gain=+1.6dB",
+                "filter kind=highshelf cutoff=2400Hz gain=-6.2dB",
+                "filter kind=highshelf cutoff=5600Hz gain=-2.8dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
