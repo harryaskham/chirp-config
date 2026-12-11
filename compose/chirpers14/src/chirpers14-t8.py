@@ -109,10 +109,10 @@ C_PAD_56 = ("F#3,A3,C#4,E4,G#4/4b@0.72 D3,F#3,A3,C#4,E4/4b@0.70 " * 7)
 C_BASS_56 = ("F#1/2b@0.82 C#2/2b@0.78 D2/2b@0.80 C#2/2b@0.78 " * 7)
 
 tracks = [
-    # 1. Cumbia Tambora + Palmwine Gome + Forro Zabumba + Mapuche Erke bass foundation (all 20 z124 modes!)
+    # 1. Cumbia Tambora + Palmwine Gome + Forro Zabumba + Mapuche Erke bass foundation (all 20 z125 modes!)
     {
-        "name": "cumbia_tambora_bass",
-        "patch": "cumbia-tambora",
+        "name": "candombe_tamborpiano_bass",
+        "patch": "candombe-tamborpiano",
         "gain": "-4.8dB",
         "score": (
             rest(20)
@@ -126,14 +126,14 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "palmwine_gome_bass", "patch": "palmwine-gome", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    {"name": "forro_zabumba_b", "patch": "forro-zabumba", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
-    {"name": "mapuche_erke_a", "patch": "mapuche-erke", "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
+    {"name": "kandy_yakbera_bass", "patch": "kandy-yakbera", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    {"name": "candombe_bomboleguero_b", "patch": "candombe-bomboleguero", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
+    {"name": "sahara_tinde_a", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tinde", "sand": 0.58, "slide": 0.62, "bite": 0.60, "dunes": 0.52, "sustain": 0.72, "spread": 0.54}}], "amp": "2ms 0 1 260ms"}}, "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
     # 2. Forro Sanfona + Forro Rabeca carrying A, C & A'
-    {"name": "forro_sanfona_theme", "patch": "forro-sanfona", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    {"name": "himalaya_dramyin_theme", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "dramyin", "breath": 0.68, "ornament": 0.56, "bite": 0.58, "ridge": 0.54, "sustain": 0.74, "spread": 0.64}}], "amp": "3ms 0 1 260ms"}}, "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
-        "name": "forro_rabeca_duet",
-        "patch": "forro-rabeca",
+        "name": "himalaya_piwang_duet",
+        "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "piwang", "breath": 0.70, "ornament": 0.58, "bite": 0.56, "ridge": 0.58, "sustain": 0.78, "spread": 0.66}}], "amp": "8ms 0 1 300ms"}},
         "gain": "-8.5dB",
         "score": (
             A_MOTIF_60
@@ -144,8 +144,8 @@ tracks = [
     },
     # 3. Palmwine Seprewa + Mapuche Trutruka + Cumbia Gaitahembra chords/comping in A, C & A'
     {
-        "name": "palmwine_seprewa_chords",
-        "patch": "palmwine-seprewa",
+        "name": "sahara_ardin_chords",
+        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.54, "slide": 0.50, "bite": 0.58, "dunes": 0.60, "sustain": 0.78, "spread": 0.68}}], "amp": "4ms 0 1 280ms"}},
         "gain": "-8.5dB",
         "score": (
             rest(20)
@@ -155,8 +155,8 @@ tracks = [
         ),
     },
     {
-        "name": "mapuche_trutruka_bed",
-        "patch": "mapuche-trutruka",
+        "name": "sahara_tehardent_bed",
+        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tehardent", "sand": 0.64, "slide": 0.58, "bite": 0.64, "dunes": 0.56, "sustain": 0.72, "spread": 0.64}}], "amp": "3ms 0 1 240ms"}},
         "gain": "-9.5dB",
         "score": (
             rest(20)
@@ -166,8 +166,8 @@ tracks = [
         ),
     },
     {
-        "name": "cumbia_gaitahembra_comp",
-        "patch": "cumbia-gaitahembra",
+        "name": "sahara_tidinit_comp",
+        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.54, "bite": 0.62, "dunes": 0.56, "sustain": 0.74, "spread": 0.62}}], "amp": "3ms 0 1 250ms"}},
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -177,44 +177,44 @@ tracks = [
         ),
     },
     # 4. Cumbia Alegre + Palmwine Atumpan + Mapuche Kultrun + top shakers/bells
-    {"name": "cumbia_alegre_ab", "patch": "cumbia-alegre", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
-    {"name": "palmwine_atumpan_ab", "patch": "palmwine-atumpan", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
-    {"name": "mapuche_kultrun_b", "patch": "mapuche-kultrun", "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "cumbia_guache_b", "patch": "cumbia-guache", "gain": "-12.0dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
-    {"name": "palmwine_axatse_b", "patch": "palmwine-axatse", "gain": "-12.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
-    {"name": "forro_triangulo_c", "patch": "forro-triangulo", "gain": "-12.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
-    {"name": "mapuche_kaskawilla_b", "patch": "mapuche-kaskawilla", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
+    {"name": "kandy_getabera_ab", "patch": "kandy-getabera", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "candombe_repique_ab", "patch": "candombe-repique", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    {"name": "himalaya_madal_b", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "madal", "breath": 0.70, "ornament": 0.52, "bite": 0.62, "ridge": 0.48, "sustain": 0.68, "spread": 0.60}}], "amp": "2ms 0 1 220ms"}}, "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "kandy_thammattama_b", "patch": "kandy-thammattama", "gain": "-12.0dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
+    {"name": "candombe_tamborchico_b", "patch": "candombe-tamborchico", "gain": "-12.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
+    {"name": "kandy_thalampata_c", "patch": "kandy-thalampata", "gain": "-9.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
+    {"name": "candombe_chajchas_b", "patch": "candombe-chajchas", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
     # 5. 15/8 B & exact B' powerhouse showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-    {"name": "palmwine_algaita_b", "patch": "palmwine-algaita", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "palmwine_seprewa_b", "patch": "palmwine-seprewa", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "cumbia_canademillo_b", "patch": "cumbia-canademillo", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "mapuche_pifilka_c", "patch": "mapuche-pifilka", "gain": "-11.0dB", "score": rest(135) + C_MEL_56 + rest(156)},
+    {"name": "kandy_horanawa_b", "patch": "kandy-horanawa", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "sahara_ardin_b", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.54, "slide": 0.50, "bite": 0.58, "dunes": 0.60, "sustain": 0.78, "spread": 0.68}}], "amp": "4ms 0 1 280ms"}}, "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "himalaya_gyaling_b", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "gyaling", "breath": 0.72, "ornament": 0.60, "bite": 0.60, "ridge": 0.56, "sustain": 0.76, "spread": 0.68}}], "amp": "8ms 0 1 260ms"}}, "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "sahara_tbal_c", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tbal", "sand": 0.62, "slide": 0.54, "bite": 0.64, "dunes": 0.58, "sustain": 0.70, "spread": 0.62}}], "amp": "2ms 0 1 240ms"}}, "gain": "-7.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     # 6. C & hushed D whispers
-    {"name": "forro_pifano_c", "patch": "forro-pifano", "gain": "-10.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "himalaya_damphu_c", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "damphu", "breath": 0.68, "ornament": 0.58, "bite": 0.62, "ridge": 0.52, "sustain": 0.66, "spread": 0.64}}], "amp": "2ms 0 1 200ms"}}, "gain": "-7.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
     {
-        "name": "cumbia_gaitahembra_cd",
-        "patch": "cumbia-gaitahembra",
+        "name": "sahara_tidinit_cd",
+        "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.54, "bite": 0.62, "dunes": 0.56, "sustain": 0.74, "spread": 0.62}}], "amp": "3ms 0 1 250ms"}},
         "gain": "-9.5dB",
         "score": rest(135) + C_ARP_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
     # 7. Hushed E Whole-Tone smooth sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
-    {"name": "valley_wholetone_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(191) + "E2,B2/18b@0.48 D2,A#2/18b@0.44 " + rest(120)},
+    {"name": "valley_wholetone_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-20.5dB", "score": rest(191) + "E2,B2/18b@0.48 D2,A#2/18b@0.44 " + rest(120)},
 ]
 
 song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Cumbia, Mapuche, Palmwine & Forro Fugue",
+        "title": "A Lydian-Dominant Himalaya, Kandy, Sahara & Candombe Fugue",
         "track": 8,
         "year": 2026,
-        "genre": "A Lydian-Dominant Cumbia, Mapuche, Palmwine & Forro 15/8 Rondo",
+        "genre": "A Lydian-Dominant Himalaya, Kandy, Sahara & Candombe 15/8 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 102, "meter": "5/4"},
         {"at": "60b", "bpm": 144, "meter": "15/8"},
-        {"at": "135b", "bpm": 124, "meter": "4/4"},
-        {"at": "191b", "bpm": 66, "meter": "6/4"},
+        {"at": "135b", "bpm": 96, "meter": "4/4"},
+        {"at": "191b", "bpm": 128, "meter": "6/4"},
         {"at": "227b", "bpm": 144, "meter": "15/8"},
         {"at": "302b", "bpm": 102, "meter": "5/4"},
     ],
