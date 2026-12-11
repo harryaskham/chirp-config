@@ -1,0 +1,20 @@
+{
+  "about": "Ghanaian Ga square wooden box-frame bass drum with seated heel pitch-drop and mahogany chest boom (`type: palmwine`, `kind: gome`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "palmwine",
+        "palmwine": {
+          "kind": "gome",
+          "verandah": 0.58,
+          "sustain": 0.76,
+          "spread": 0.64,
+          "lilt": 0.68,
+          "bite": 0.64,
+          "mahogany": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

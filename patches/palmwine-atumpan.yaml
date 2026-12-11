@@ -1,0 +1,20 @@
+{
+  "about": "Asante twin-goblet royal wooden talking kettle drums beaten with hooked *konta* sticks (`type: palmwine`, `kind: atumpan`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "palmwine",
+        "palmwine": {
+          "kind": "atumpan",
+          "verandah": 0.58,
+          "sustain": 0.74,
+          "spread": 0.68,
+          "lilt": 0.68,
+          "bite": 0.66,
+          "mahogany": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

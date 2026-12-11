@@ -1,0 +1,20 @@
+{
+  "about": "Hausa/Sahelian leather-wrapped brass-bell double-reed trumpet-oboe (`type: palmwine`, `kind: algaita`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "palmwine",
+        "palmwine": {
+          "kind": "algaita",
+          "verandah": 0.6,
+          "sustain": 0.74,
+          "spread": 0.74,
+          "lilt": 0.68,
+          "bite": 0.68,
+          "mahogany": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

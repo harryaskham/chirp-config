@@ -1,0 +1,20 @@
+{
+  "about": "Hand-carved hollowed-palm *tambor alegre* solo talking hand drum with pitch-bent open tone and palm slap (`type: cumbia`, `kind: alegre`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cumbia",
+        "cumbia": {
+          "kind": "alegre",
+          "plaza": 0.56,
+          "sustain": 0.74,
+          "spread": 0.68,
+          "cadence": 0.68,
+          "bite": 0.66,
+          "cedar": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

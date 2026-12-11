@@ -1,0 +1,20 @@
+{
+  "about": "Double-headed Colombian Caribbean wooden *tambora* bass drum with skin thump and hardwood shell-rim *paloteo* (`type: cumbia`, `kind: tambora`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cumbia",
+        "cumbia": {
+          "kind": "tambora",
+          "plaza": 0.58,
+          "sustain": 0.76,
+          "spread": 0.64,
+          "cadence": 0.66,
+          "bite": 0.64,
+          "cedar": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

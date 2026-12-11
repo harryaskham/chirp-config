@@ -1,0 +1,20 @@
+{
+  "about": "Double-headed flat Sertao *zabumba* bass drum with padded *baqueta* thump and rattan *bacalhau* switch snap (`type: forro`, `kind: zabumba`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "forro",
+        "forro": {
+          "kind": "zabumba",
+          "sertao": 0.58,
+          "sustain": 0.76,
+          "spread": 0.64,
+          "baiao": 0.68,
+          "bite": 0.64,
+          "cedar": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

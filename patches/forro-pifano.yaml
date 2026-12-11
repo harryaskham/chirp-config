@@ -1,0 +1,20 @@
+{
+  "about": "Caruaru bamboo side-blown *pifano* band fife with piercing breathy overblow (`type: forro`, `kind: pifano`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "forro",
+        "forro": {
+          "kind": "pifano",
+          "sertao": 0.6,
+          "sustain": 0.74,
+          "spread": 0.74,
+          "baiao": 0.68,
+          "bite": 0.66,
+          "cedar": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

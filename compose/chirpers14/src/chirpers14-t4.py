@@ -80,11 +80,11 @@ C_ARP_60 = ("Eb4/1b@0.80 G4/0.5b@0.74 Bb4/1b@0.82 C5/0.5b@0.76 Db5/1b@0.82 Bb4/0
 C_MP_60 = ("C2,F#2/1.5b@0.80 F#2/1.5b@0.72 D2/1.5b@0.76 F#2/1.5b@0.74 ") * 10
 
 tracks = [
-    # 1. Maloya Rouler + Maloya Bobre bass foundation across A, B, C, B', A2' & Coda
+    # 1. Bass & low ritual percussion: cumbia-tambora, palmwine-gome, forro-zabumba, mapuche-erke
     {
-        "name": "maloya_rouler_bass",
-        "patch": "maloya-rouler",
-        "gain": "-4.5dB",
+        "name": "cumbia_tambora_bass",
+        "patch": "cumbia-tambora",
+        "gain": "-5.5dB",
         "score": (
             rest(30)
             + "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 Bb1/6b@0.82 "
@@ -96,8 +96,8 @@ tracks = [
         ),
     },
     {
-        "name": "maloya_bobre_drone",
-        "patch": "maloya-bobre",
+        "name": "palmwine_gome_bass",
+        "patch": "palmwine-gome",
         "gain": "-7.0dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
@@ -107,26 +107,29 @@ tracks = [
             + "Eb2/12b@0.62 Bb1/12b@0.54 "
         ),
     },
-    # 2. Greatlakes Adungu warm bass-harp pad in A2, B, B' & A2'
     {
-        "name": "greatlakes_adungu_pad",
-        "patch": "greatlakes-adungu",
-        "gain": "-7.5dB",
+        "name": "forro_zabumba_pulse",
+        "patch": "forro-zabumba",
+        "gain": "-8.0dB",
+        "score": rest(60) + B_BASS_72 + rest(108) + B_BASS_72 + rest(48),
+    },
+    {
+        "name": "mapuche_erke_pedal",
+        "patch": "mapuche-erke",
+        "gain": "-9.5dB",
         "score": (
             rest(30)
-            + "Eb3,G3,Bb3/6b@0.74 Ab2,C3,Eb3/6b@0.72 Bb2,D3,F3/6b@0.72 Db3,F3,Ab3/6b@0.72 Bb2,D3,F3/6b@0.72 "
-            + B_BASS_72
-            + rest(108)
-            + B_BASS_72
-            + "Eb3,G3,Bb3/6b@0.74 Db3,F3,Ab3/6b@0.72 C3,Eb3,G3/6b@0.74 Bb2,D3,F3/6b@0.72 "
+            + "Eb2/6b@0.74 Ab1/6b@0.72 Bb1/6b@0.72 Db2/6b@0.72 Bb1/6b@0.72 "
+            + rest(252)
+            + "Eb2/6b@0.74 Db2/6b@0.72 C2/6b@0.74 Bb1/6b@0.72 "
             + rest(24)
         ),
     },
-    # 3. Taranta Organetto + Greatlakes Endingidi duet in A, hushed D, A2' & Coda return
+    # 2. Primary motif duet in A, hushed D, A2' & Coda: forro-sanfona + forro-rabeca + cumbia-gaitahembra
     {
-        "name": "taranta_organetto_motif",
-        "patch": "taranta-organetto",
-        "gain": "-7.5dB",
+        "name": "forro_sanfona_motif",
+        "patch": "forro-sanfona",
+        "gain": "-8.0dB",
         "score": (
             A_MOTIF_60
             + rest(132)
@@ -140,9 +143,9 @@ tracks = [
         ),
     },
     {
-        "name": "greatlakes_endingidi_a",
-        "patch": "greatlakes-endingidi",
-        "gain": "-8.0dB",
+        "name": "forro_rabeca_a",
+        "patch": "forro-rabeca",
+        "gain": "-8.5dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
             "Ab4/2b@0.80 G4/1b@0.78 F4/2b@0.78 Eb4/1b@0.76 G4/3b@0.80 F4/3b@0.76 "
@@ -154,36 +157,104 @@ tracks = [
             "Ab4/2b@0.74 G4/1b@0.72 F4/2b@0.70 Eb4/1b@0.68 Eb4/6b@0.56 "
         ),
     },
-    # 4. Taranta Cetera + Taranta Calascione + Greatlakes Zeze chords & arps in A/B/B'/A2'/Coda
     {
-        "name": "taranta_cetera_chords",
-        "patch": "taranta-cetera",
-        "gain": "-8.5dB",
+        "name": "cumbia_gaitahembra_ac",
+        "patch": "cumbia-gaitahembra",
+        "gain": "-9.0dB",
+        "score": "Eb4/10b@0.56 Db4/10b@0.54 C4/10b@0.56 " + rest(102) + C_MEL_60 + rest(144) + "Eb4/12b@0.48 Eb4/12b@0.38 ",
+    },
+    # 3. Harmonic harp-lute & horns across A2, B, C, B', A2': palmwine-seprewa, mapuche-trutruka, palmwine-algaita
+    {
+        "name": "palmwine_seprewa_chords",
+        "patch": "palmwine-seprewa",
+        "gain": "-8.0dB",
         "score": (
             rest(30)
             + "Eb4,Bb4/6b@0.68 Ab3,Eb4/6b@0.66 Bb3,F4/6b@0.66 Db4,Ab4/6b@0.66 Bb3,F4/6b@0.66 "
             + B_COMP_72
-            + rest(108)
+            + C_ARP_60
+            + rest(48)
             + B_COMP_72
             + "Eb4,Bb4/6b@0.68 Db4,Ab4/6b@0.66 C4,G4/6b@0.68 Bb3,F4/6b@0.66 "
             + rest(24)
         ),
     },
-    {"name": "taranta_calascione_arp", "patch": "taranta-calascione", "gain": "-8.0dB", "score": rest(30) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 5) + rest(252) + ("Eb3/1.5b@0.78 Bb3/1.5b@0.72 G3/1.5b@0.74 Bb3/1.5b@0.76 " * 4) + rest(24)},
-    {"name": "greatlakes_zeze_acoda", "patch": "greatlakes-zeze", "gain": "-8.5dB", "score": "Eb3,Bb3,G4/10b@0.56 Db3,Ab3,F4/10b@0.54 C3,G3,Eb4/10b@0.56 " + rest(306) + "Eb3,G3,Bb3/12b@0.48 Eb3,G3,Bb3/12b@0.38 "},
-    # 5. Taranta Tammorra + Maloya Piker + Maloya Sati + Maloya Kayamb percussion across A2, B, C, B' & A2'
-    {"name": "taranta_tammorra_bc", "patch": "taranta-tammorra", "gain": "-8.5dB", "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24)},
-    {"name": "maloya_piker_b", "patch": "maloya-piker", "gain": "-9.0dB", "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48)},
-    {"name": "maloya_sati_b", "patch": "maloya-sati", "gain": "-10.5dB", "score": rest(60) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(108) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(48)},
-    {"name": "maloya_kayamb_b", "patch": "maloya-kayamb", "gain": "-11.0dB", "score": rest(60) + ("r/8b Eb5/1b@0.74 " * 8) + rest(108) + ("r/8b Eb5/1b@0.74 " * 8) + rest(48)},
-    # 6. B & exact B' showcasing Greatlakes Marovany + Taranta Friscalettu + Greatlakes Uhadi
-    {"name": "greatlakes_marovany_b", "patch": "greatlakes-marovany", "gain": "-8.5dB", "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48)},
-    {"name": "taranta_friscalettu_bc", "patch": "taranta-friscalettu", "gain": "-9.0dB", "score": rest(60) + B_HIGH_72 + C_MEL_60 + rest(48) + B_HIGH_72 + rest(48)},
-    {"name": "greatlakes_uhadi_bc", "patch": "greatlakes-uhadi", "gain": "-8.5dB", "score": rest(60) + B_STAB_72 + C_CHORD_60 + rest(48) + B_STAB_72 + rest(48)},
-    # 7. C 6/8 scherzo arps & harmony
-    {"name": "taranta_cetera_c", "patch": "taranta-cetera", "gain": "-9.0dB", "score": rest(132) + C_ARP_60 + rest(168)},
-    {"name": "greatlakes_marovany_c", "patch": "greatlakes-marovany", "gain": "-9.0dB", "score": rest(132) + C_CHORD_60 + rest(168)},
-    # 8. Hushed C-Dorian smooth zero-tremulant sine sanctuary valley purely in D (192..240b @ 82 bpm)
+    {
+        "name": "mapuche_trutruka_b",
+        "patch": "mapuche-trutruka",
+        "gain": "-9.5dB",
+        "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
+    },
+    {
+        "name": "palmwine_algaita_b",
+        "patch": "palmwine-algaita",
+        "gain": "-10.5dB",
+        "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
+    },
+    # 4. Reed/flute winds in B/C/B': cumbia-canademillo, forro-pifano, mapuche-pifilka
+    {
+        "name": "cumbia_canademillo_bc",
+        "patch": "cumbia-canademillo",
+        "gain": "-10.5dB",
+        "score": rest(60) + B_HIGH_72 + C_CHORD_60 + rest(48) + B_HIGH_72 + rest(48),
+    },
+    {
+        "name": "forro_pifano_c",
+        "patch": "forro-pifano",
+        "gain": "-10.5dB",
+        "score": rest(132) + C_MEL_60 + rest(168),
+    },
+    {
+        "name": "mapuche_pifilka_b",
+        "patch": "mapuche-pifilka",
+        "gain": "-11.5dB",
+        "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
+    },
+    # 5. Talking drums & kettle drums: cumbia-alegre, palmwine-atumpan, mapuche-kultrun
+    {
+        "name": "cumbia_alegre_bc",
+        "patch": "cumbia-alegre",
+        "gain": "-8.5dB",
+        "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24),
+    },
+    {
+        "name": "palmwine_atumpan_b",
+        "patch": "palmwine-atumpan",
+        "gain": "-9.0dB",
+        "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
+    },
+    {
+        "name": "mapuche_kultrun_ac",
+        "patch": "mapuche-kultrun",
+        "gain": "-9.0dB",
+        "score": rest(30) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 5) + rest(252) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 4) + rest(24),
+    },
+    # 6. Top percussion & shimmer: cumbia-guache, palmwine-axatse, forro-triangulo, mapuche-kaskawilla
+    {
+        "name": "cumbia_guache_b",
+        "patch": "cumbia-guache",
+        "gain": "-11.5dB",
+        "score": rest(60) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(108) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(48),
+    },
+    {
+        "name": "palmwine_axatse_b",
+        "patch": "palmwine-axatse",
+        "gain": "-11.5dB",
+        "score": rest(60) + ("r/8b Eb5/1b@0.74 " * 8) + rest(108) + ("r/8b Eb5/1b@0.74 " * 8) + rest(48),
+    },
+    {
+        "name": "forro_triangulo_c",
+        "patch": "forro-triangulo",
+        "gain": "-12.0dB",
+        "score": rest(132) + ("r/3b Eb5/0.5b@0.72 r/2.5b " * 10) + rest(168),
+    },
+    {
+        "name": "mapuche_kaskawilla_b",
+        "patch": "mapuche-kaskawilla",
+        "gain": "-12.0dB",
+        "score": rest(60) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(108) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(48),
+    },
+    # 7. Hushed C-Dorian smooth sine sanctuary valley purely in D (192..240b @ 82 bpm)
     {"name": "valley_cdorian_sine", "patch": {"synth": {"layers": ["sine"], "amp": "90ms 0 1 600ms"}}, "gain": "-18.0dB", "score": rest(192) + "C2,G2/24b@0.48 Bb1,F2/24b@0.44 " + rest(120)},
 ]
 
@@ -191,10 +262,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Maloya, Taranta & Great Lakes Scherzo — Maloya, Taranta & Great Lakes",
+        "title": "Eb-Mixolydian Cumbia, Mapuche, Palmwine & Forro Scherzo",
         "track": 4,
         "year": 2026,
-        "genre": "Eb-Mixolydian Maloya, Taranta & Great Lakes Rondo",
+        "genre": "Eb-Mixolydian Cumbia, Mapuche, Palmwine & Forro Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 84, "meter": "6/8"},
@@ -210,9 +281,9 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "peak", "cutoff": "90Hz", "q": 1.0, "gain": "-3.5dB"},
-                    {"kind": "peak", "cutoff": "380Hz", "q": 0.65, "gain": "+4.0dB"},
-                    {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "-5.0dB"},
+                    {"kind": "peak", "cutoff": "165Hz", "q": 0.65, "gain": "+6.5dB"},
+                    {"kind": "peak", "cutoff": "420Hz", "q": 0.7, "gain": "+2.0dB"},
+                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "-9.5dB"},
                 ],
             },
             {"type": "gain", "gain": "+1.8dB"},

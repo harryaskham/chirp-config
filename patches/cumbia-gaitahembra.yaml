@@ -1,0 +1,20 @@
+{
+  "about": "Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful vertical duct flute (`type: cumbia`, `kind: gaitahembra`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cumbia",
+        "cumbia": {
+          "kind": "gaitahembra",
+          "plaza": 0.62,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "cadence": 0.68,
+          "bite": 0.64,
+          "cedar": 0.68
+        }
+      }
+    ],
+    "amp": "8ms 0 1 240ms"
+  }
+}

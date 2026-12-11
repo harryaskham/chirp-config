@@ -1,0 +1,20 @@
+{
+  "about": "Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "palmwine",
+        "palmwine": {
+          "kind": "seprewa",
+          "verandah": 0.6,
+          "sustain": 0.76,
+          "spread": 0.72,
+          "lilt": 0.68,
+          "bite": 0.64,
+          "mahogany": 0.68
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

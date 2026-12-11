@@ -1,0 +1,20 @@
+{
+  "about": "Perforated tubular Caribbean *guache* shaker filled with wild *capacho* seeds for driving cumbia sway (`type: cumbia`, `kind: guache`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cumbia",
+        "cumbia": {
+          "kind": "guache",
+          "plaza": 0.6,
+          "sustain": 0.72,
+          "spread": 0.78,
+          "cadence": 0.68,
+          "bite": 0.66,
+          "cedar": 0.66
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

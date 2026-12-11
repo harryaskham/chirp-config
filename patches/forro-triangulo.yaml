@@ -1,0 +1,20 @@
+{
+  "about": "Heavy forged-steel *triangulo de forro* damped open and closed in crisp syncopated baiao triplets (`type: forro`, `kind: triangulo`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "forro",
+        "forro": {
+          "kind": "triangulo",
+          "sertao": 0.6,
+          "sustain": 0.72,
+          "spread": 0.78,
+          "baiao": 0.68,
+          "bite": 0.66,
+          "cedar": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 220ms"
+  }
+}

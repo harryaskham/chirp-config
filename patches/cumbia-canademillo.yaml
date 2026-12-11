@@ -1,0 +1,20 @@
+{
+  "about": "Colombian millet-cane transverse idioglot reed flute (*cana de millo*) with piercing buzz-reed trill (`type: cumbia`, `kind: canademillo`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "cumbia",
+        "cumbia": {
+          "kind": "canademillo",
+          "plaza": 0.6,
+          "sustain": 0.74,
+          "spread": 0.74,
+          "cadence": 0.7,
+          "bite": 0.68,
+          "cedar": 0.66
+        }
+      }
+    ],
+    "amp": "6ms 0 1 220ms"
+  }
+}

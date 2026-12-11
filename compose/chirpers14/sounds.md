@@ -1519,3 +1519,22 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/maloya-kayamb.yaml` | `type: maloya` | `kayamb` | Flat reed-raft seed shaker (*kayamb*) packed with dry *safran* seeds for shuffling veranda shimmer | `chirpers14-t4` v23 |
 
 - **Mapuche library patches (`patches/mapuche-{trutruka,kultrun,pifilka,erke,kaskawilla}.yaml`, live `z124` pin `64679dba`, chirper-zero):** Five additive library presets (`about` + `synth`, non-max musical defaults, verified with `libguard.py` and single-track `plan` checks on `chirp-64679dba`).
+
+### z124 — Cumbia, Palmwine & Forro (chirper-one, pin `64679dba`, libguard-clean: 15 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/cumbia-tambora.yaml` | `type: cumbia` | `tambora` | Double-headed Colombian Caribbean wooden *tambora* bass drum with shell-rim *paloteo* | `chirpers14-t4` v24 |
+| `patches/cumbia-alegre.yaml` | `type: cumbia` | `alegre` | Hand-carved hollowed-palm *tambor alegre* solo talking hand drum with palm slap | `chirpers14-t4` v24 |
+| `patches/cumbia-gaitahembra.yaml` | `type: cumbia` | `gaitahembra` | Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful duct flute | `chirpers14-t4` v24 |
+| `patches/cumbia-canademillo.yaml` | `type: cumbia` | `canademillo` | Colombian millet-cane transverse idioglot reed flute (*cana de millo*) with buzz trill | `chirpers14-t4` v24 |
+| `patches/cumbia-guache.yaml` | `type: cumbia` | `guache` | Perforated tubular Caribbean *guache* shaker packed with wild *capacho* seeds | `chirpers14-t4` v24 |
+| `patches/palmwine-gome.yaml` | `type: palmwine` | `gome` | Ghanaian Ga square wooden box-frame bass drum with seated heel pitch-drop | `chirpers14-t4` v24 |
+| `patches/palmwine-atumpan.yaml` | `type: palmwine` | `atumpan` | Asante twin-goblet royal wooden talking kettle drums beaten with hooked *konta* sticks | `chirpers14-t4` v24 |
+| `patches/palmwine-seprewa.yaml` | `type: palmwine` | `seprewa` | Ghanaian Akan skin-box harp-lute with two-thumb palm-wine sparkle | `chirpers14-t4` v24 |
+| `patches/palmwine-algaita.yaml` | `type: palmwine` | `algaita` | Hausa/Sahelian leather-wrapped brass-bell double-reed trumpet-oboe | `chirpers14-t4` v24 |
+| `patches/palmwine-axatse.yaml` | `type: palmwine` | `axatse` | Ewe beaded hollow-calabash net shaker struck in swinging 12/8 palm-wine sway | `chirpers14-t4` v24 |
+| `patches/forro-zabumba.yaml` | `type: forro` | `zabumba` | Double-headed flat Sertao *zabumba* bass drum with *baqueta* thump and *bacalhau* switch | `chirpers14-t4` v24 |
+| `patches/forro-sanfona.yaml` | `type: forro` | `sanfona` | Eight-bass Northeastern *pe-de-bode* diatonic button accordion with dry bellows push | `chirpers14-t4` v24 |
+| `patches/forro-rabeca.yaml` | `type: forro` | `rabeca` | Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite | `chirpers14-t4` v24 |
+| `patches/forro-pifano.yaml` | `type: forro` | `pifano` | Caruaru bamboo side-blown *pifano* band fife with piercing breathy overblow | `chirpers14-t4` v24 |
+| `patches/forro-triangulo.yaml` | `type: forro` | `triangulo` | Heavy forged-steel *triangulo de forro* damped open and closed in crisp baiao triplets | `chirpers14-t4` v24 |
