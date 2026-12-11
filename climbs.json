@@ -10546,7 +10546,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — A Lydian-Dominant Himalaya, Kandy, Sahara & Candombe Fugue",
+      "reference": "chirpers — Abeng & Montagne Noire",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10567,7 +10567,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Himalaya, Kandy, Sahara & Candombe Fugue",
+        "title": "Abeng & Montagne Noire",
         "track": 8,
         "year": 2026
       },
