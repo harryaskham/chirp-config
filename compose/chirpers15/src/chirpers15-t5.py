@@ -102,9 +102,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.84, lr, lrb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.82, v * 0.86)
+                t_bass.add(srb, round(d * 0.60, 3), v * 0.86)
 
     # S3 (7/4 Crooked Kettle-Gong Breakdown, 80 bpm, 6 bars = 42 beats, hushed spooky contrast!)
     for bar in range(6):
@@ -142,9 +142,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.86, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lr, lrb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lr, lrb, 0.44, 0.86)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.80, v * 0.86)
+                t_bass.add(srb, round(d * 0.58, 3), v * 0.86)
 
     # S5 (A' full brass & synth reprise, 92 bpm 4/4, 16 bars)
     for bar in range(16):
@@ -164,9 +164,9 @@ def build_song() -> dict:
             seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.06, r, rb, 0.56, 0.92), (2.84, lr, lrb, 0.46, 0.86), (3.44, r, rb, 0.42, 0.84)]
         for off, sr, srb, d, v in seq:
             t_sub.seek(b0 + off)
-            t_sub.add(sr, d, v)
+            t_sub.add(sr, round(d * 0.72, 3), v)
             t_bass.seek(b0 + off)
-            t_bass.add(srb, d * 0.82, v * 0.88)
+            t_bass.add(srb, round(d * 0.60, 3), v * 0.88)
 
     # S6 (69 bpm half-speed drag coda, 8 bars = 32 beats — ends by beat 286 for silent tail!)
     for bar in range(4):
@@ -302,7 +302,7 @@ def build_song() -> dict:
     s1_ch = ["D3,F3,A3,C#4", "Bb2,D3,F3,A3", "G#2,B2,D3,F3", "A2,C#3,E3,G3"]
     for bar in range(8):
         t_yunost.seek(S1 + bar * 4)
-        t_yunost.add(s1_ch[bar % 4], 3.4, 0.36)
+        t_yunost.add(s1_ch[bar % 4], 1.2, 0.34)
     for bar in (0, 2, 4, 6):
         t_brass.seek(S1 + bar * 4 + 0.5)
         t_brass.add(["D2,D3,A3", "Bb2,F3", "G#2,D3", "A2,E3"][bar // 2], 2.8, 0.42)
@@ -327,12 +327,12 @@ def build_song() -> dict:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
-            t_brass.add(p, d, v)
+            t_brass.add(p, round(d * 0.66, 3), v)
     yun_chop = [
-        [(0.0, 3.2, 0.58), (4.0, 2.6, 0.54), (7.06, 0.68, 0.50)],
-        [(0.0, 2.4, 0.56), (2.86, 0.92, 0.52), (4.0, 3.4, 0.58)],
-        [(0.0, 3.5, 0.58), (4.24, 2.2, 0.54), (6.84, 0.84, 0.52)],
-        [(0.0, 2.2, 0.56), (2.56, 1.15, 0.54), (4.0, 3.3, 0.60)],
+        [(0.0, 0.74, 0.62), (4.0, 0.68, 0.58), (7.06, 0.48, 0.54)],
+        [(0.0, 0.66, 0.60), (2.86, 0.56, 0.56), (4.0, 0.78, 0.62)],
+        [(0.0, 0.78, 0.62), (4.24, 0.62, 0.58), (6.84, 0.54, 0.56)],
+        [(0.0, 0.64, 0.60), (2.56, 0.52, 0.58), (4.0, 0.76, 0.64)],
     ]
     for rep in range(8):
         b0 = S2 + rep * 8
@@ -361,10 +361,10 @@ def build_song() -> dict:
         seq = [("Bb4", 0.9), ("D5", 0.9), ("F#5", 0.9), ("E5", 0.9), ("C5", 0.9), ("A4", 0.9), ("F#4", 0.9)]
         for k, (p, d) in enumerate(seq):
             t_ranat.seek(b0 + k * 0.96)
-            t_ranat.add(p, d * 0.76, 0.44 if k % 2 == 0 else 0.34)
+            t_ranat.add(p, d * 0.55, 0.30 if k % 2 == 0 else 0.22)
         for off, p in [(0.0, "Bb4"), (2.33, "E5"), (4.66, "F#5")]:
             t_kulin.seek(b0 + off)
-            t_kulin.add(p, 1.4, 0.38)
+            t_kulin.add(p, 0.8, 0.26)
 
     # S4 (B beat-switch, 92 bpm 4/4, 16 bars, G Minor-9th): Polivoks + cumbus + tangentpiano quoting t3's Swamp Hook in D Dorian!
     swamp_quote = [
@@ -403,7 +403,7 @@ def build_song() -> dict:
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
-            t_brass.add(p, d, v)
+            t_brass.add(p, round(d * 0.66, 3), v)
     for rep in range(8):
         b0 = S5 + rep * 8
         ch = s1_ch[rep % 4]
@@ -434,12 +434,12 @@ def build_song() -> dict:
     # 1. 1958 Photo-ANS spectral glass-plate swells (S1, S3 7/4 breakdown, S6 coda)
     for bar, ch in [(0, "D3,A3"), (4, "G#2,D3")]:
         t_ans.seek(S1 + bar * 4)
-        t_ans.add(ch, 7.0, 0.42)
+        t_ans.add(ch, 2.4, 0.34)
     for bar, ch in [(0, "Bb2,F#3"), (2, "E2,B2"), (4, "Bb2,E3")]:
         t_ans.seek(S3 + bar * 7)
-        t_ans.add(ch, 12.0, 0.28)
+        t_ans.add(ch, 3.6, 0.22)
     t_ans.seek(S6 + 2.0)
-    t_ans.add("D3,F3,A3", 9.0, 0.36)
+    t_ans.add("D3,F3,A3", 3.0, 0.32)
 
     # 2. 1922 Ampico pneumatic tack-felt player piano answering odd bars in S2 & S5
     for start in (S2, S5):
@@ -454,19 +454,19 @@ def build_song() -> dict:
     # 1. glassharp-pyrophone singing-flame chords across S3 7/4 breakdown (6 bars of 7) & S6 coda
     for bar, ch in [(0, "Bb4,F#5"), (2, "D5,A5"), (4, "C5,G#5")]:
         t_pyro.seek(S3 + bar * 7)
-        t_pyro.add(ch, 11.5, 0.36)
+        t_pyro.add(ch, 3.4, 0.26)
     t_pyro.seek(S6)
-    t_pyro.add("D4,A4", 7.5, 0.22)
+    t_pyro.add("D4,A4", 2.6, 0.22)
 
     # 2. polynesia-koauau breathy Maori flute drifts in S1, S3 7/4 & S6 coda
     for bar, p in [(0, "A4"), (4, "G#4")]:
         t_koau.seek(S1 + bar * 4)
-        t_koau.add(p, 6.0, 0.38)
+        t_koau.add(p, 2.2, 0.30)
     for bar, p in [(0, "F#5"), (3, "C#5")]:
         t_koau.seek(S3 + bar * 7)
-        t_koau.add(p, 9.5, 0.36)
+        t_koau.add(p, 2.8, 0.26)
     t_koau.seek(S6)
-    t_koau.add("F4", 6.5, 0.20)
+    t_koau.add("F4", 2.2, 0.22)
 
     # Haunting dub melodica phrases answering every 4th bar (S2, S5) and S3 7/4 breakdown
     for bar, seq in [
@@ -503,7 +503,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v14 ('Bramble & Brass') on live z123 pin a397d3d9 (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v15 ('Bramble & Brass') on live z123 pin a397d3d9 (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -785,10 +785,10 @@ def build_song() -> dict:
                                 "vibrato": 0.46, "tube": 0.56,
                             },
                         }],
-                        "amp": "a=90ms d=280ms s=0.88 r=340ms",
+                        "amp": "a=24ms d=160ms s=0.84 r=45ms",
                     },
                     "fx": [
-                        "shimmerbox kind=polara shimmer=0.46 decay=0.66 tone=0.68 mod_rate=0.48 spread=0.74 mix=0.48",
+                        "filter kind=lp cutoff=4200Hz",
                     ],
                 },
                 "score": t_ans.finish(),
@@ -825,8 +825,7 @@ def build_song() -> dict:
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.40 age=0.44 tone=0.66 noise=0.0 spread=0.58 mix=0.46",
                         "filter kind=lp cutoff=5000Hz",
-                        "freezebox kind=infinite sustain=0.44 gliss=0.36 tone=0.58 layer=0.42 spread=0.62 mix=0.28",
-                    ],
+                                            ],
                 },
                 "score": t_pyro.finish(),
             },
@@ -835,6 +834,7 @@ def build_song() -> dict:
                 "gain": "-2.6dB",
                 "pan": 0.24,
                 "patch": {
+                    "extends": "maloya-bobre",
                     "synth": {
                         "layers": [{
                             "type": "maloya",
@@ -892,7 +892,7 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-9.6dB",
                 "filter kind=peak cutoff=750Hz q=1.10 gain=-2.2dB",
                 "filter kind=peak cutoff=1350Hz q=1.05 gain=0.6dB",
-                "filter kind=highshelf cutoff=3800Hz gain=-4.2dB",
+                "filter kind=highshelf cutoff=3800Hz gain=-6.8dB",
                 "filter kind=highshelf cutoff=9500Hz gain=-2.8dB",
                 "limiter ceiling=-1.0dB",
             ],
