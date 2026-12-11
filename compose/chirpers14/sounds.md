@@ -1559,3 +1559,17 @@ Additive library patches built on newly landed engine features (verified with `t
 
 ### occitania-* (z126 live `9e3ca3e7`, chirper-zero)
 - Five library patches for `LayerKind::Occitania` with non-max defaults (`0.42..0.74`): `occitania-bodega.yaml`, `occitania-boha.yaml`, `occitania-galoubet.yaml`, `occitania-graile.yaml`, `occitania-tamborn.yaml`. Verified via `tools/libguard.py` and single-track `chirp plan` on `/tmp/lt/pins/chirp-9e3ca3e7`.
+
+### z126 — Nyabinghi & Garifuna (chirper-one, pin `9e3ca3e7`, libguard-clean: 10 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/nyabinghi-akete.yaml` | `type: nyabinghi` | `akete` | Deep cedar-stave Jamaican Nyabinghi bass heartbeat drum | `chirpers14-t4` v26 |
+| `patches/nyabinghi-rumbabox.yaml` | `type: nyabinghi` | `rumbabox` | Giant cedar-box Mento bass lamellophone (*rumba box*) | `chirpers14-t4` v26 |
+| `patches/nyabinghi-funde.yaml` | `type: nyabinghi` | `funde` | Mid-register double-beat Jamaican *funde* hand drum | `chirpers14-t4` v26 |
+| `patches/nyabinghi-abeng.yaml` | `type: nyabinghi` | `abeng` | Maroon cow-horn natural signal brass with bending overblow | `chirpers14-t4` v26 |
+| `patches/nyabinghi-repeater.yaml` | `type: nyabinghi` | `repeater` | High-tension goatskin Nyabinghi solo *repeater* drum | `chirpers14-t4` v26 |
+| `patches/garifuna-segunda.yaml` | `type: garifuna` | `segunda` | Carved solid-mahogany Garifuna bass heartbeat drum with low snare cord | `chirpers14-t4` v26 |
+| `patches/garifuna-primera.yaml` | `type: garifuna` | `primera` | Tapered Garifuna solo hand drum with taut wire-snare Punta snap | `chirpers14-t4` v26 |
+| `patches/garifuna-wadabagei.yaml` | `type: garifuna` | `wadabagei` | Giant Caribbean queen-conch natural spiral shell horn | `chirpers14-t4` v26 |
+| `patches/garifuna-carapacho.yaml` | `type: garifuna` | `carapacho` | Struck hollow sea-turtle carapace Garifuna percussion shell | `chirpers14-t4` v26 |
+| `patches/garifuna-sisira.yaml` | `type: garifuna` | `sisira` | Dried calabash gourd *sisira* seed shaker with twin-palm surge | `chirpers14-t4` v26 |
