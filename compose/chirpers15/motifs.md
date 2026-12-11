@@ -260,3 +260,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v22 — Cobweb Vinyl (z126 S3/S4 compositional pass, chirper-zero)
 - Added evolving S4 Neapolitan double-chops on `cobweb-occitania-graile-walkie`, odd-bar `cobweb-occitania-galoubet-chop` cellar answers, gated S4 `cobweb-garifuna-wadabagei-chop` double-notes, and S3 `cobweb-occitania-boha-vinylradio` diminished chord ghosts; darkened tilt (`centroid` `324 -> 315 Hz`, `low_hold` `0.181 -> 0.179`).
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, cohesion 1.09 dB, distinct 0.830), refdyn 7/7 GhostTown (`space_lt12=0.641`, `dr=27.6`, `centroid=315 Hz`, `>3k=1.88%`, `low_hold=0.179`, `mid_hold=0.258`, `mid_cuts=58.5/min`, `low_bd=15.7`, `mid_bd=17.8`), presence 0/20 buried (floor -16.0 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t1 v23 — Cobweb Vinyl (z127 roll, chirper-zero)
+- Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/pararayki/mukkuri/pehkutu/kaco, `punjab` algoza/tumbi/dhadd, `bomba` buleador/subidor, `taarab` zumari/upatu/chapuo), keeping strictly instrumental wonky UK hip-hop on live z127 (`b98914a7`).
+- Measured (not heard): compscore 99.96/100.00 (s0/s11, 6 sections, 2 returns, cohesion 0.94/0.95 dB, distinct 0.852/0.844), `refdyn.py` 7/7 GhostTown (space 0.626, dr 26.7, centroid 317 Hz, >3k 1.86%, low_hold 0.181, mid_hold 0.275, mid_cuts 57.6/min, low_bd 14.4, mid_bd 19.0), presence 0/20 buried (floor -15.3 dB), last2s -240.0 dBFS, modlint 0 flags.
