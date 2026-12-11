@@ -1,0 +1,80 @@
+{
+ "about": "Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v21 (track bramble-ainu-mukkuri-dubcast): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.58,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-4.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2800Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "ainu": {
+     "bite": 0.5,
+     "cedar": 0.48,
+     "kind": "mukkuri",
+     "reed": 0.56,
+     "spirit": 0.54,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.68,
+    "type": "ainu"
+   },
+   {
+    "ainu": {
+     "bite": 0.48,
+     "cedar": 0.5,
+     "kind": "pehkutu",
+     "reed": 0.52,
+     "spirit": 0.54,
+     "spread": 0.52,
+     "sustain": 0.42
+    },
+    "level": 0.48,
+    "type": "ainu"
+   }
+  ]
+ }
+}

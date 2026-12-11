@@ -1,0 +1,72 @@
+{
+ "about": "Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v20 (track velvet-ainu-tonkori-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.5,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "3000Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "ainu": {
+     "bite": 0.5,
+     "cedar": 0.56,
+     "reed": 0.46,
+     "spirit": 0.54,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.72,
+    "type": "ainu"
+   },
+   {
+    "ainu": {
+     "bite": 0.5,
+     "cedar": 0.52,
+     "kind": "pararayki",
+     "reed": 0.48,
+     "spirit": 0.52,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.44,
+    "type": "ainu"
+   }
+  ]
+ }
+}

@@ -6,19 +6,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-bramble-ainu-mukkuri-dubcast` | Bramble & Brass v21 (track bramble-ainu-mukkuri-dubcast) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
+| `bramble-brass-bramble-ainu-tonkori-piratefm` | Bramble & Brass v21 (track bramble-ainu-tonkori-piratefm) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-garifuna-wadabagei-walkie` | Bramble & Brass v20 (track bramble-garifuna-wadabagei-walkie) | Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry. |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-nyabinghi-rumbabox-chop` | Bramble & Brass v20 (track bramble-nyabinghi-rumbabox-chop) | Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). |
-| `bramble-brass-bramble-occitania-boha-piratefm` | Bramble & Brass v20 (track bramble-occitania-boha-piratefm) | Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults). |
-| `bramble-brass-bramble-occitania-galoubet-chop` | Bramble & Brass v20 (track bramble-occitania-galoubet-chop) | Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults). |
-| `bramble-brass-bramble-occitania-graile-dubcast` | Bramble & Brass v20 (track bramble-occitania-graile-dubcast) | Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults). |
+| `bramble-brass-bramble-punjab-algoza-chop` | Bramble & Brass v21 (track bramble-punjab-algoza-chop) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
+| `bramble-brass-bramble-punjab-tumbi-chop` | Bramble & Brass v21 (track bramble-punjab-tumbi-chop) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v20 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-taarab-zumari-walkie` | Bramble & Brass v21 (track bramble-taarab-zumari-walkie) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v21 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -93,31 +93,31 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v18 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v19 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v20 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-ainu-mukkuri-chop` | Moth-Eaten Velvet v20 (track velvet-ainu-mukkuri-chop) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
+| `moth-eaten-velvet-velvet-ainu-tonkori-vinylradio` | Moth-Eaten Velvet v20 (track velvet-ainu-tonkori-vinylradio) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-garifuna-wadabagei-dubcast` | Moth-Eaten Velvet v19 (track velvet-garifuna-wadabagei-dubcast) | Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry. |
-| `moth-eaten-velvet-velvet-nyabinghi-rumbabox-chop` | Moth-Eaten Velvet v19 (track velvet-nyabinghi-rumbabox-chop) | Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). |
-| `moth-eaten-velvet-velvet-occitania-boha-vinylradio` | Moth-Eaten Velvet v19 (track velvet-occitania-boha-vinylradio) | Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults). |
-| `moth-eaten-velvet-velvet-occitania-galoubet-mediumwave` | Moth-Eaten Velvet v19 (track velvet-occitania-galoubet-mediumwave) | Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults). |
-| `moth-eaten-velvet-velvet-occitania-graile-chop` | Moth-Eaten Velvet v19 (track velvet-occitania-graile-chop) | Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults). |
+| `moth-eaten-velvet-velvet-punjab-algoza-mediumwave` | Moth-Eaten Velvet v20 (track velvet-punjab-algoza-mediumwave) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
+| `moth-eaten-velvet-velvet-punjab-tumbi-chop` | Moth-Eaten Velvet v20 (track velvet-punjab-tumbi-chop) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
+| `moth-eaten-velvet-velvet-taarab-zumari-dubcast` | Moth-Eaten Velvet v20 (track velvet-taarab-zumari-dubcast) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-nyabinghi-rumbabox-bark` | Sump & Razor v11 (track razor-nyabinghi-rumbabox-bark) | Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). |
-| `sump-razor-razor-occitania-bodega-wadabagei` | Sump & Razor v11 (track razor-occitania-bodega-wadabagei) | Montagne Noire goatskin giant bagpipe with warm deep bass drone (opt-in LayerKind::Occitania, non-max defaults). |
-| `sump-razor-razor-occitania-boha-choke` | Sump & Razor v10 (track razor-occitania-boha-choke) | Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults). |
-| `sump-razor-razor-occitania-galoubet-ghost` | Sump & Razor v10 (track razor-occitania-galoubet-ghost) | Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults). |
-| `sump-razor-razor-occitania-graile-sob` | Sump & Razor v10 (track razor-occitania-graile-sob) | Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults). |
+| `sump-razor-razor-ainu-mukkuri-taarab-upatu` | Sump & Razor v12 (track razor-ainu-mukkuri-taarab-upatu) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
+| `sump-razor-razor-ainu-tonkori-choke` | Sump & Razor v12 (track razor-ainu-tonkori-choke) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
+| `sump-razor-razor-punjab-algoza-ghost` | Sump & Razor v12 (track razor-punjab-algoza-ghost) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
+| `sump-razor-razor-punjab-tumbi-bark` | Sump & Razor v12 (track razor-punjab-tumbi-bark) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
+| `sump-razor-razor-taarab-zumari-sob` | Sump & Razor v12 (track razor-taarab-zumari-sob) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
+| `sump-razor-sump-ainu-kaco-knock` | Sump & Razor v12 (track sump-ainu-kaco-knock) | Hokkaido Ainu single-headed oval deer-hide frame drum (kaco) struck with a willow beater. |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-akete` | Sump & Razor v10 (track sump-bkit-dustbreak-akete) |  |
+| `sump-razor-sump-bkit-dustbreak-dhadd` | Sump & Razor v12 (track sump-bkit-dustbreak-dhadd) |  |
+| `sump-razor-sump-bomba-buleador-thump` | Sump & Razor v12 (track sump-bomba-buleador-thump) | Puerto Rican deep rum-barrel goatskin rhythm drum laying the foundational sica bass pulse. |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-garifuna-segunda-thump` | Sump & Razor v11 (track sump-garifuna-segunda-thump) | Belize/Honduras Garifuna solid-mahogany bass heartbeat drum with warm low snare-cord hum. |
-| `sump-razor-sump-occitania-tamborn-knock` | Sump & Razor v11 (track sump-occitania-tamborn-knock) | Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_bomba_buleador_z127` | Tar & Trapdoor v6 (track cellar_bomba_buleador_z127) |  |
