@@ -1,0 +1,21 @@
+{
+  "about": "Tsonga xipendana braced calabash musical bow — dual-segment plucked wire with calabash chest resonance and subtle buzz (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tsonga",
+        "tsonga": {
+          "kind": "xipendana",
+          "limpopo": 0.54,
+          "buzz": 0.44,
+          "bite": 0.52,
+          "calabash": 0.56,
+          "sustain": 0.62,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "a=4ms d=240ms s=0.66 r=180ms"
+  },
+  "fx": ["gain gain=+3dB"]
+}

@@ -1617,3 +1617,6 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 | `patches/baloch-dambura.yaml` | `type: baloch` | `dambura` | Two-string fretless carved mulberry-wood Balochi lute strummed in hypnotic ostinato | `chirpers14-t4` v28 |
 | `patches/baloch-doneli.yaml` | `type: baloch` | `doneli` | Paired Balochi double end-blown cane fipple flute (continuous drone pipe + melody pipe) | `chirpers14-t4` v28 |
 | `patches/baloch-benju.yaml` | `type: baloch` | `benju` | Keyed Balochi strummed zither with metallic typewriter-key articulation and tremolando shimmer | `chirpers14-t4` v28 |
+
+### Tsonga library patches (z129 `d5797ca8`, chirper-zero)
+- `patches/tsonga-xizambi.yaml`, `patches/tsonga-xipendana.yaml`, `patches/tsonga-mbila.yaml`, `patches/tsonga-xigubu.yaml`, `patches/tsonga-ntsomane.yaml`: five Southern African Tsonga acoustic patches (non-max defaults, re-levelled to `-18.6..-22.5 dB` RMS / `-3.2..-6.8 dB` pk on `d5797ca8`; `libguard` verified clean across 285 registered songs).

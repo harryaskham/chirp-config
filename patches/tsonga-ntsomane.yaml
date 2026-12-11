@@ -1,0 +1,21 @@
+{
+  "about": "Tsonga ntsomane ritual hand-held frame drum — crisp goatskin slap, jingle-bead buzz, and shallow cedar ring (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tsonga",
+        "tsonga": {
+          "kind": "ntsomane",
+          "limpopo": 0.56,
+          "buzz": 0.50,
+          "bite": 0.58,
+          "calabash": 0.42,
+          "sustain": 0.54,
+          "spread": 0.40
+        }
+      }
+    ],
+    "amp": "a=2ms d=240ms s=0.44 r=150ms"
+  },
+  "fx": ["gain gain=+5dB"]
+}

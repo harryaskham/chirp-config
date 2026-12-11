@@ -1,0 +1,21 @@
+{
+  "about": "Tsonga xigubu double-headed cylindrical bass drum — taut cowhide thump with dry rim snap and open courtyard decay (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tsonga",
+        "tsonga": {
+          "kind": "xigubu",
+          "limpopo": 0.52,
+          "buzz": 0.36,
+          "bite": 0.54,
+          "calabash": 0.48,
+          "sustain": 0.56,
+          "spread": 0.34
+        }
+      }
+    ],
+    "amp": "a=2ms d=260ms s=0.44 r=160ms"
+  },
+  "fx": ["gain gain=+4dB"]
+}

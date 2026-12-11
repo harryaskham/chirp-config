@@ -1,0 +1,21 @@
+{
+  "about": "Tsonga xizambi notched friction mouth-bow — raspy bamboo stick over mouth-cavity formants with Limpopo gourd warmth (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tsonga",
+        "tsonga": {
+          "kind": "xizambi",
+          "limpopo": 0.56,
+          "buzz": 0.58,
+          "bite": 0.54,
+          "calabash": 0.44,
+          "sustain": 0.58,
+          "spread": 0.44
+        }
+      }
+    ],
+    "amp": "a=8ms d=220ms s=0.72 r=150ms"
+  },
+  "fx": ["gain gain=+3dB"]
+}

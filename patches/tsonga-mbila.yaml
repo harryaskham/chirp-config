@@ -1,0 +1,21 @@
+{
+  "about": "Tsonga/Chopi mbila hardwood xylophone — bright mwenje rosewood bars over mirliton-buzzing calabash resonators (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tsonga",
+        "tsonga": {
+          "kind": "mbila",
+          "limpopo": 0.58,
+          "buzz": 0.56,
+          "bite": 0.60,
+          "calabash": 0.52,
+          "sustain": 0.56,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=280ms s=0.52 r=220ms"
+  },
+  "fx": ["gain gain=+4dB"]
+}

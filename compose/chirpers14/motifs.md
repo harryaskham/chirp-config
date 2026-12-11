@@ -843,3 +843,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v26 — C-Minor Dub & 2-Step (compositional upgrade on z128, chirper-zero)
 - Added 23rd track `dub-sde3000-baloch-suroz-dabke-shabbaba-echo` (`baloch-suroz` + `dabke-shabbaba` through SDE-3000 stereo dub delay with live `zahirok`/`maqam` automation): M1/M6 Kingston dub calls, M2b/M5b dotted-eighth UK 2-step counterpoint, M3 5-against-11 phasing melody over 11/8 cells, and M4 Db-Phrygian sighs.
 - Measured (not heard) on `9ab26083`: compscore `100.00 / 100.00` (s0/s11; polymeter `100.0`, barvariety `100.0`, cohesion `2.37/2.37 dB`, distinct `0.697/0.693`), presence (`--stereo 0..120`, 62 lines read untruncated) `0/23` buried (echo track `-10.0 dB` / `-6.9 dB` strokes, floor `-20.3 dB`), `last2s -240.0 dBFS`, modlint 0 flags.
+
+### t1 v45 — D-Dorian Atlas (z129 roll + 5 tsonga-* library patches, chirper-zero)
+- Deployed `tsonga-xizambi`, `tsonga-xipendana`, `tsonga-mbila`, `tsonga-xigubu`, and `tsonga-ntsomane` (`libguard` clean across 285 songs) and rolled all 15/15 live z129 modes (`tsonga` via `extends`, `nubia`, `burma`) with live `limpopo`/`nuba`/`hsaing` automation and a warm z129 master EQ.
+- Measured (not heard) on `d5797ca8`: compscore `100.00 / 100.00` (s0/s11; 9 sections, share `0.491/0.492`, cohesion `2.62/2.65 dB`, distinct `0.620/0.613`, barvariety `100.0`), presence (`--stereo 0..120`, 58 lines read untruncated) `0/21` buried (floor `-16.5 dB`), `last2s -240.0 dBFS`, modlint 0 flags.
