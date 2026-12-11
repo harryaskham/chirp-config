@@ -1,0 +1,20 @@
+{
+  "about": "Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "himalaya",
+        "himalaya": {
+          "kind": "dramyin",
+          "breath": 0.64,
+          "ornament": 0.46,
+          "bite": 0.52,
+          "ridge": 0.54,
+          "sustain": 0.68,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=3ms d=160ms s=0.78 r=150ms"
+  }
+}

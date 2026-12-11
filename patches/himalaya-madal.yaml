@@ -1,0 +1,20 @@
+{
+  "about": "Nepalese madal double-headed folk hand drum with black khari tuning paste thump & rim slap (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "himalaya",
+        "himalaya": {
+          "kind": "madal",
+          "breath": 0.62,
+          "ornament": 0.46,
+          "bite": 0.52,
+          "ridge": 0.52,
+          "sustain": 0.58,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=140ms s=0.70 r=130ms"
+  }
+}

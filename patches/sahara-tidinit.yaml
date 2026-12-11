@@ -1,0 +1,20 @@
+{
+  "about": "Mauritanian griot four-string carved-wood lute with warm percussive skin belly (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sahara",
+        "sahara": {
+          "kind": "tidinit",
+          "sand": 0.6,
+          "slide": 0.46,
+          "bite": 0.5,
+          "dunes": 0.54,
+          "sustain": 0.68,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=3ms d=155ms s=0.78 r=150ms"
+  }
+}

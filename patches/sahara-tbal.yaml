@@ -1,0 +1,20 @@
+{
+  "about": "Saharan ceremonial copper/wood kettledrum with crisp rim crack & warm resonant kettle (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sahara",
+        "sahara": {
+          "kind": "tbal",
+          "sand": 0.62,
+          "slide": 0.46,
+          "bite": 0.54,
+          "dunes": 0.54,
+          "sustain": 0.6,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=2ms d=145ms s=0.72 r=135ms"
+  }
+}

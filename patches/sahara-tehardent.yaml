@@ -1,0 +1,20 @@
+{
+  "about": "Tuareg three-string desert blues lute with biting open-desert drone twang & micro-slides (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sahara",
+        "sahara": {
+          "kind": "tehardent",
+          "sand": 0.64,
+          "slide": 0.5,
+          "bite": 0.56,
+          "dunes": 0.56,
+          "sustain": 0.7,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=3ms d=160ms s=0.80 r=150ms"
+  }
+}

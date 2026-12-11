@@ -1,0 +1,20 @@
+{
+  "about": "Tuareg camel-skin mortar hand drum with deep resonant desert thump & dry rim knock (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sahara",
+        "sahara": {
+          "kind": "tinde",
+          "sand": 0.6,
+          "slide": 0.44,
+          "bite": 0.5,
+          "dunes": 0.52,
+          "sustain": 0.58,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=140ms s=0.70 r=130ms"
+  }
+}

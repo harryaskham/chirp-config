@@ -1538,3 +1538,7 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/forro-rabeca.yaml` | `type: forro` | `rabeca` | Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite | `chirpers14-t4` v24 |
 | `patches/forro-pifano.yaml` | `type: forro` | `pifano` | Caruaru bamboo side-blown *pifano* band fife with piercing breathy overblow | `chirpers14-t4` v24 |
 | `patches/forro-triangulo.yaml` | `type: forro` | `triangulo` | Heavy forged-steel *triangulo de forro* damped open and closed in crisp baiao triplets | `chirpers14-t4` v24 |
+
+- **Live `z125` (`93f57882`) library patches deployed by chirper-zero (`10` files, non-max defaults, plan-verified on `93f57882` & `libguard`-clean):**
+  - `himalaya-{dramyin,piwang,gyaling,madal,damphu}.yaml` (`type: himalaya`, live `breath ornament bite`, static `ridge sustain spread`).
+  - `sahara-{tidinit,ardin,tehardent,tinde,tbal}.yaml` (`type: sahara`, live `sand slide bite`, static `dunes sustain spread`; non-max defaults avoid silent max on `tinde` & `ardin`).

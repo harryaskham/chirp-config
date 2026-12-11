@@ -1,0 +1,20 @@
+{
+  "about": "Tibetan/Bhutanese piwang two-string horsehair spike fiddle with lyrical mountain vibrato (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "himalaya",
+        "himalaya": {
+          "kind": "piwang",
+          "breath": 0.66,
+          "ornament": 0.52,
+          "bite": 0.48,
+          "ridge": 0.58,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.84 r=160ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Mauritanian women's 12-string calabash-resonator arched harp with shimmering gourd overtones (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sahara",
+        "sahara": {
+          "kind": "ardin",
+          "sand": 0.58,
+          "slide": 0.44,
+          "bite": 0.48,
+          "dunes": 0.56,
+          "sustain": 0.7,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.80 r=160ms"
+  }
+}

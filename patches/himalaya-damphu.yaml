@@ -1,0 +1,20 @@
+{
+  "about": "Tamang damphu bamboo-pegged shallow frame drum with crisp woody skin snap (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "himalaya",
+        "himalaya": {
+          "kind": "damphu",
+          "breath": 0.62,
+          "ornament": 0.48,
+          "bite": 0.56,
+          "ridge": 0.54,
+          "sustain": 0.58,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=2ms d=135ms s=0.70 r=130ms"
+  }
+}
