@@ -238,17 +238,18 @@ def build_song() -> dict:
                 t_fperc.seek(b0 + off)
                 t_fperc.add(p, 0.20, v)
 
-    # S3: creepy sparse 3-against-4 cellar percussion (10 bars)
+    # S3: creepy sparse 3-against-4 cellar percussion (10 bars — extra empty air on even bars!)
     for bar in range(10):
         b0 = S3 + bar * 4
-        t_808.seek(b0)
-        t_808.add("C2", 0.30, 0.48)
-        if bar >= 2:
-            for off, p, v in [(0.0, "G2", 0.42), (1.333, "D3", 0.38), (2.667, "A3", 0.40)]:
+        if bar % 2 == 0:
+            t_808.seek(b0)
+            t_808.add("C2", 0.24, 0.46)
+        if bar >= 3 and bar % 2 == 1:
+            for off, p, v in [(0.0, "G2", 0.40), (1.333, "D3", 0.36), (2.667, "A3", 0.38)]:
                 t_fperc.seek(b0 + off)
-                t_fperc.add(p, 0.30, v)
+                t_fperc.add(p, 0.24, v)
             t_909.seek(b0 + 2.06)
-            t_909.add("D3", 0.22, 0.40)
+            t_909.add("D3", 0.20, 0.38)
 
     # S4 (B beat-switch, 88 bpm, 15 bars): punchier halftime-swung UK hip-hop break!
     for bar in range(15):
@@ -278,9 +279,9 @@ def build_song() -> dict:
             for off, note, v in k_hits:
                 t_808.seek(b0 + off)
                 t_808.add(note, 0.22, v)
-            for off, note, v in h_hits:
+            for off, note, v in sorted(h_hits + [(0.52, "F#4", 0.36), (1.36, "F#4", 0.34), (2.34, "F#4", 0.38), (3.36, "F#4", 0.36)]):
                 t_909.seek(b0 + off)
-                t_909.add(note, 0.18, v)
+                t_909.add(note, 0.14, v)
             for off, p, v in fp_hits:
                 t_fperc.seek(b0 + off)
                 t_fperc.add(p, 0.18, v)
@@ -599,7 +600,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v13 ('Cobweb Vinyl') on live z122 pin f4dd0658 (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v14 ('Cobweb Vinyl') on live z123 pin a397d3d9 (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -626,7 +627,7 @@ def build_song() -> dict:
                             {"type": "osc", "wave": "sine", "level": 0.90},
                             {"type": "osc", "wave": "triangle", "level": 0.28},
                         ],
-                        "amp": "a=8ms d=180ms s=0.90 r=140ms",
+                        "amp": "a=5ms d=120ms s=0.86 r=32ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=36Hz",
@@ -664,7 +665,7 @@ def build_song() -> dict:
                             "type": "cratekit",
                             "cratekit": {"kind": "swampkit", "room": 0.44, "sub": 0.88, "spread": 0.24, "grit": 0.24, "tune": 0.40, "snap": 0.74},
                         }],
-                        "amp": "a=1ms d=180ms s=0.68 r=120ms",
+                        "amp": "a=1ms d=100ms s=0.58 r=22ms",
                     },
                     "fx": [
                         "heatbox kind=otoboum drive=0.52 cutoff=0.66 env_amt=0.44 res=0.34 spread=0.22 mix=0.48",
@@ -683,7 +684,7 @@ def build_song() -> dict:
                             "type": "cratekit",
                             "cratekit": {"kind": "dustbreak", "room": 0.50, "sub": 0.64, "spread": 0.34, "grit": 0.24, "tune": 0.52, "snap": 0.78},
                         }],
-                        "amp": "a=1ms d=170ms s=0.65 r=110ms",
+                        "amp": "a=1ms d=95ms s=0.54 r=20ms",
                     },
                     "fx": [
                         "heatbox kind=analogheat drive=0.50 cutoff=0.70 env_amt=0.42 res=0.36 spread=0.28 mix=0.46",
@@ -703,11 +704,12 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "sabar", "squeeze": 0.48, "strike": 0.82, "rattle": 0.44, "cavity": 0.64, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.24, "talkdrum": {"kind": "shekere", "squeeze": 0.52, "strike": 0.84, "rattle": 0.88, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "gugak", "level": 0.32, "gugak": {"kind": "janggu", "hall": 0.48, "sustain": 0.64, "spread": 0.62, "nonghyeon": 0.46, "strike": 0.72, "wood": 0.74}},
-                            {"type": "jarocho", "level": 0.40, "jarocho": {"kind": "quijada", "rasgueo": 0.68, "chorus": 0.52, "bite": 0.62, "cedar": 0.58, "sustain": 0.64, "spread": 0.64}},
+                            {"type": "taranta", "level": 0.40, "taranta": {"kind": "tammorra", "bellows": 0.68, "trill": 0.50, "bite": 0.56, "piazza": 0.24, "sustain": 0.44, "spread": 0.60}},
+                            {"type": "maloya", "level": 0.36, "maloya": {"kind": "piker", "sway": 0.64, "strike": 0.66, "gourd": 0.66, "veranda": 0.22, "sustain": 0.44, "spread": 0.58}},
                         ],
-                        "amp": "a=1ms d=140ms s=0.72 r=110ms",
+                        "amp": "a=1ms d=90ms s=0.62 r=18ms",
                     },
-                    "fx": ["echobox kind=dm2 time=0.38 feedback=0.34 mod_depth=0.28 tone=0.64 spread=0.64 mix=0.36"],
+                    "fx": ["filter kind=lp cutoff=6200Hz"],
                 },
                 "score": t_fperc.finish(),
             },
@@ -728,34 +730,33 @@ def build_song() -> dict:
                                 "choir": 0.62, "damp": 0.20,
                             },
                         }],
-                        "amp": "a=2ms d=170ms s=0.80 r=140ms",
+                        "amp": "a=2ms d=110ms s=0.88 r=12ms",
                     },
                     "fx": [
                         "crushbox kind=biscuit bits=0.46 downsample=0.26 tone=0.68 drive=0.44 spread=0.56 mix=0.38",
-                        "lofibox kind=genloss wobble=0.48 age=0.44 tone=0.72 noise=0.0 spread=0.56 mix=0.54",
-                        "echobox kind=memoryman time=0.42 feedback=0.32 mod_depth=0.44 tone=0.68 spread=0.66 mix=0.30",
+                        "filter kind=lp cutoff=5400Hz",
+                        "lofibox kind=genloss wobble=0.74 age=0.56 tone=0.54 noise=0.0 spread=0.54 mix=0.64",
                     ],
                 },
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-carpathia-tarogato-vinylradio",
-                "gain": "-7.0dB",
+                "name": "cobweb-taranta-organetto-vinylradio",
+                "gain": "-6.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "carpathia-tarogato",
+                    "extends": "taranta-organetto",
                     "synth": {
                         "layers": [{
-                            "type": "carpathia",
-                            "carpathia": {"kind": "tarogato", "breath": 0.68, "overblow": 0.52, "drone": 0.36, "valley": 0.58, "sustain": 0.76, "spread": 0.60},
+                            "type": "taranta",
+                            "taranta": {"kind": "organetto", "bellows": 0.70, "trill": 0.54, "bite": 0.52, "piazza": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=14ms d=200ms s=0.86 r=180ms",
+                        "amp": "a=4ms d=115ms s=0.90 r=14ms",
                     },
                     "fx": [
-                        "broadcast kind=vinylradio band=0.60 spread=0.60 drive=0.54 tune=0.62 squelch=0.28 mix=0.66",
-                        "dubpre kind=tubbyhp sub=0.58 mid=0.58 high=0.56 drive=0.42 sweep=0.50 spread=0.54 mix=0.28",
-                        "lofibox kind=warpedvinyl wobble=0.44 age=0.40 tone=0.70 noise=0.0 spread=0.54 mix=0.50",
-                        "limitbox kind=stalevel drive=0.60 release=0.58 tone=0.64 iron=0.74 spread=0.50 mix=0.70",
+                        "filter kind=lp cutoff=5200Hz",
+                        "broadcast kind=vinylradio band=0.54 spread=0.56 drive=0.54 tune=0.54 squelch=0.28 mix=0.60",
+                        "lofibox kind=warpedvinyl wobble=0.74 age=0.56 tone=0.54 noise=0.0 spread=0.52 mix=0.64",
                     ],
                 },
                 "score": t_lauten.finish(),
@@ -770,7 +771,7 @@ def build_song() -> dict:
                             "type": "earlykeys",
                             "earlykeys": {"kind": "tangentpiano", "case_wood": 0.72, "room": 0.44, "spread": 0.64, "quill": 0.76, "choir": 0.64, "damp": 0.18},
                         }],
-                        "amp": "a=2ms d=160ms s=0.80 r=140ms",
+                        "amp": "a=2ms d=110ms s=0.86 r=14ms",
                     },
                     "fx": [
                         "lofibox kind=shallowwater wobble=0.32 age=0.44 tone=0.76 noise=0.0 spread=0.52 mix=0.54",
@@ -779,40 +780,41 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-nile-arghul-dm2",
-                "gain": "-5.6dB",
+                "name": "cobweb-greatlakes-zeze-chop",
+                "gain": "-5.2dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "nile-arghul",
+                    "extends": "greatlakes-zeze",
                     "synth": {
                         "layers": [{
-                            "type": "nile",
-                            "nile": {"kind": "arghul", "breath": 0.68, "drone": 0.58, "maqam": 0.54, "desert": 0.62, "sustain": 0.78, "spread": 0.62},
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "zeze", "bow": 0.70, "gourd": 0.62, "buzz": 0.54, "savanna": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=14ms d=190ms s=0.86 r=180ms",
+                        "amp": "a=4ms d=115ms s=0.90 r=14ms",
                     },
                     "fx": [
-                        "echobox kind=dm2 time=0.46 feedback=0.40 mod_depth=0.36 tone=0.66 spread=0.70 mix=0.40",
+                        "filter kind=lp cutoff=5000Hz",
+                        "lofibox kind=warpedvinyl wobble=0.76 age=0.54 tone=0.52 noise=0.0 spread=0.54 mix=0.64",
                     ],
                 },
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-klezmer-krekhts-mediumwave",
-                "gain": "-5.2dB",
+                "name": "cobweb-greatlakes-endingidi-mediumwave",
+                "gain": "-5.0dB",
                 "pan": -0.24,
                 "patch": {
+                    "extends": "greatlakes-endingidi",
                     "synth": {
                         "layers": [{
-                            "type": "klezmer",
-                            "klezmer": {"kind": "krekhts", "cry": 0.60, "bite": 0.56, "wood": 0.62, "shtetl": 0.58, "sustain": 0.78, "spread": 0.64},
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "endingidi", "bow": 0.70, "gourd": 0.64, "buzz": 0.54, "savanna": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=8ms d=180ms s=0.84 r=160ms",
+                        "amp": "a=4ms d=110ms s=0.90 r=14ms",
                     },
                     "fx": [
-                        "broadcast kind=mediumwave band=0.58 spread=0.60 drive=0.54 tune=0.60 squelch=0.30 mix=0.66",
-                        "dubpre kind=ukstepper sub=0.60 mid=0.58 high=0.58 drive=0.44 sweep=0.52 spread=0.50 mix=0.44",
-                        "dibox kind=countryman drive=0.56 body=0.62 air=0.72 pad=0.10 spread=0.44 mix=0.84",
+                        "filter kind=lp cutoff=5200Hz",
+                        "broadcast kind=mediumwave band=0.54 spread=0.56 drive=0.54 tune=0.54 squelch=0.30 mix=0.62",
                     ],
                 },
                 "score": t_tzouras.finish(),
@@ -828,48 +830,50 @@ def build_song() -> dict:
                             "type": "gugak",
                             "gugak": {"kind": "daegeum", "hall": 0.58, "sustain": 0.80, "spread": 0.68, "nonghyeon": 0.52, "strike": 0.38, "wood": 0.74},
                         }],
-                        "amp": "a=20ms d=220ms s=0.86 r=220ms",
+                        "amp": "a=8ms d=140ms s=0.84 r=24ms",
                     },
                     "fx": [
-                        "shimmerbox kind=slo shimmer=0.52 decay=0.68 tone=0.68 mod_rate=0.56 spread=0.72 mix=0.52",
+                        "filter kind=lp cutoff=4800Hz",
+                        "lofibox kind=warpedvinyl wobble=0.68 age=0.52 tone=0.54 noise=0.0 spread=0.60 mix=0.54",
                     ],
                 },
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-jarocho-jarana-walkie",
-                "gain": "-6.0dB",
+                "name": "cobweb-taranta-cetera-walkie",
+                "gain": "-5.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "jarocho-jarana",
+                    "extends": "taranta-cetera",
                     "synth": {
                         "layers": [{
-                            "type": "jarocho",
-                            "jarocho": {"kind": "jarana", "rasgueo": 0.68, "chorus": 0.58, "bite": 0.54, "cedar": 0.66, "sustain": 0.76, "spread": 0.64},
+                            "type": "taranta",
+                            "taranta": {"kind": "cetera", "bellows": 0.68, "trill": 0.54, "bite": 0.56, "piazza": 0.24, "sustain": 0.54, "spread": 0.58},
                         }],
-                        "amp": "a=6ms d=170ms s=0.82 r=160ms",
+                        "amp": "a=3ms d=110ms s=0.88 r=14ms",
                     },
                     "fx": [
-                        "broadcast kind=walkie band=0.58 spread=0.58 drive=0.52 tune=0.58 squelch=0.28 mix=0.64",
-                        "limitbox kind=altec436 drive=0.64 release=0.54 tone=0.62 iron=0.72 spread=0.44 mix=0.78",
+                        "filter kind=lp cutoff=5400Hz",
+                        "broadcast kind=walkie band=0.54 spread=0.56 drive=0.52 tune=0.52 squelch=0.28 mix=0.60",
                     ],
                 },
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-jugband-cigarbox-mercury7",
-                "gain": "-1.0dB",
+                "name": "cobweb-maloya-bobre-chop",
+                "gain": "-1.2dB",
                 "pan": -0.16,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "jugband",
-                            "jugband": {"kind": "cigarbox", "puff": 0.66, "wood": 0.62, "grit": 0.56, "alley": 0.60, "sustain": 0.76, "spread": 0.64},
+                            "type": "maloya",
+                            "maloya": {"kind": "bobre", "sway": 0.68, "strike": 0.64, "gourd": 0.70, "veranda": 0.24, "sustain": 0.56, "spread": 0.58},
                         }],
-                        "amp": "a=4ms d=180ms s=0.84 r=160ms",
+                        "amp": "a=3ms d=115ms s=0.88 r=16ms",
                     },
                     "fx": [
-                        "shimmerbox kind=mercury7 shimmer=0.58 decay=0.70 tone=0.72 mod_rate=0.50 spread=0.74 mix=0.52",
+                        "filter kind=lp cutoff=4800Hz",
+                        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.54 noise=0.0 spread=0.56 mix=0.62",
                     ],
                 },
                 "score": t_saung.finish(),
@@ -889,12 +893,12 @@ def build_song() -> dict:
                                 "register": {"value": 0.32, "mod": [{"src": "auto.reg", "amount": 0.48}]},
                             },
                         }],
-                        "amp": "a=24ms d=220ms s=0.84 r=200ms",
+                        "amp": "a=8ms d=140ms s=0.82 r=22ms",
                     },
                     "fx": [
                         "dubpre kind=rotaryiso sub=0.58 mid=0.60 high=0.56 drive=0.42 sweep=0.52 spread=0.56 mix=0.26",
                         "lofibox kind=warpedvinyl wobble=0.52 age=0.50 tone=0.66 noise=0.0 spread=0.62 mix=0.54",
-                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.46 tone=0.62 spread=0.66 mix=0.32",
+                        "filter kind=lp cutoff=4800Hz",
                     ],
                 },
                 "score": t_organ.finish(),
@@ -951,7 +955,7 @@ def build_song() -> dict:
                     "extends": "glassharp-verrophone",
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.42 age=0.44 tone=0.68 noise=0.0 spread=0.60 mix=0.48",
-                        "freezebox kind=darkstar sustain=0.62 gliss=0.48 tone=0.60 layer=0.60 spread=0.68 mix=0.52",
+                        "filter kind=lp cutoff=5200Hz",
                     ],
                 },
                 "score": t_verro.finish(),
@@ -967,11 +971,11 @@ def build_song() -> dict:
                             "type": "caucasus",
                             "caucasus": {"kind": "balaban", "gorge": 0.58, "sustain": 0.84, "spread": 0.64, "mugham": 0.50, "bite": 0.36, "wood": 0.78},
                         }],
-                        "amp": "a=20ms d=220ms s=0.86 r=240ms",
+                        "amp": "a=8ms d=140ms s=0.82 r=24ms",
                     },
                     "fx": [
-                        "freezebox kind=superego sustain=0.56 gliss=0.44 tone=0.62 layer=0.54 spread=0.64 mix=0.46",
-                        "echobox kind=memoryman time=0.44 feedback=0.34 mod_depth=0.42 tone=0.60 spread=0.62 mix=0.34",
+                        "filter kind=lp cutoff=4800Hz",
+                        "lofibox kind=genloss wobble=0.64 age=0.50 tone=0.54 noise=0.0 spread=0.58 mix=0.52",
                     ],
                 },
                 "score": t_nflute.finish(),
@@ -1011,13 +1015,16 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=+6.9dB",
                 "filter kind=hp cutoff=56Hz",
-                "filter kind=peak cutoff=66Hz q=1.05 gain=6.8dB",
+                "filter kind=peak cutoff=66Hz q=1.05 gain=7.6dB",
                 "filter kind=peak cutoff=185Hz q=1.30 gain=-2.2dB",
                 "filter kind=peak cutoff=340Hz q=1.20 gain=-9.4dB",
                 "filter kind=peak cutoff=470Hz q=1.40 gain=2.6dB",
                 "filter kind=peak cutoff=750Hz q=1.20 gain=-1.8dB",
                 "filter kind=peak cutoff=1280Hz q=1.00 gain=0.8dB",
-                "filter kind=highshelf cutoff=3100Hz gain=-5.4dB",
+                "filter kind=peak cutoff=750Hz q=1.10 gain=-2.6dB",
+                "filter kind=peak cutoff=3600Hz q=0.95 gain=-3.4dB",
+                "filter kind=highshelf cutoff=3100Hz gain=-3.8dB",
+                "filter kind=highshelf cutoff=8200Hz gain=+2.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
