@@ -823,3 +823,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v44 — D-Dorian Atlas — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
 - Deployed all 5 `mordvin-*` library patches (`torama`, `nyudi`, `garzi`, `shuvyr`, `kalyuka`) and rolled onto all 20/20 newly live z128 modes across `mordvin` (via `extends`), `smyrna`, `dabke`, and `baloch` with non-max expressive defaults and live automation on live z128 (`9ab26083`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 7 sections, cohesion 2.18/2.23 dB, distinct 0.636/0.710, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -17.4 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t3 v38 — F# Lydian Canopy — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
+- Wired all 20/20 live z128 library patches via `extends` (`mordvin-*` x5, `smyrna-*` x5, `dabke-*` x5, `baloch-*` x5) with non-max expressive defaults and live automation on live z128 (`9ab26083`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 10 sections, 5 returns, cohesion 1.87/1.82 dB, distinct 0.542/0.533, barvariety 99.7/100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -16.3 dB), last2s -240.0 dBFS, modlint 0 flags.
