@@ -93,13 +93,13 @@
             "kind": "highshelf",
             "cutoff": "3200Hz",
             "q": 0.707,
-            "gain": "+6.8dB"
+            "gain": "+4.4dB"
           },
           {
             "kind": "highshelf",
             "cutoff": "9500Hz",
             "q": 0.707,
-            "gain": "+2.4dB"
+            "gain": "+1.0dB"
           }
         ]
       },
@@ -717,34 +717,34 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/10b@0.34 E4/10b@0.32 D4/15b@0.30 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "hook_jarocho_jarana_z122",
-      "patch": "jarocho-jarana",
-      "gain": "-12.5dB",
+      "name": "hook_taranta_cetera_z123",
+      "patch": "taranta-cetera",
+      "gain": "-11.5dB",
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 Gb5/1b@0.84 F5/0.60b@0.78 Eb5/0.40b@0.76 Db5/1b@0.80 Bb4/1b@0.78 C5/1b@0.82 Bb4/0.60b@0.76 Ab4/0.40b@0.74 Gb4/1b@0.78 F4/1b@0.76 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_klezmer_fidl_z122",
-      "patch": "klezmer-fidl",
-      "gain": "-14.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/5b@0.50 r/5b Bb4/5b@0.48 r/5b A4/5b@0.46 G4/10b@0.44 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+      "name": "seance_taranta_friscalettu_z123",
+      "patch": "taranta-friscalettu",
+      "gain": "-13.0dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G4/5b@0.52 r/5b Bb4/5b@0.50 r/5b A4/5b@0.48 G4/10b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_carpathia_fujara_z122",
-      "patch": "carpathia-fujara",
-      "gain": "-13.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G3/10b@0.50 F3/10b@0.48 D3/15b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+      "name": "seance_greatlakes_adungu_z123",
+      "patch": "greatlakes-adungu",
+      "gain": "-12.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b G3/10b@0.52 F3/10b@0.50 D3/15b@0.48 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_nile_simsimiyya_z122",
-      "patch": "nile-simsimiyya",
-      "gain": "-13.5dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b D4/5b@0.48 r/5b G4/5b@0.46 r/5b F4/5b@0.46 D4/10b@0.44 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+      "name": "seance_greatlakes_uhadi_z123",
+      "patch": "greatlakes-uhadi",
+      "gain": "-12.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b D4/5b@0.50 r/5b G4/5b@0.48 r/5b F4/5b@0.48 D4/10b@0.46 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "switch_jugband_stonejug_z122",
-      "patch": "jugband-stonejug",
-      "gain": "-9.0dB",
-      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 Ab1/2b@0.78 Eb2/2b@0.74 G1/2b@0.76 D2/2b@0.72 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
+      "name": "switch_maloya_rouler_z123",
+      "patch": "maloya-rouler",
+      "gain": "-8.5dB",
+      "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 Ab1/2b@0.80 Eb2/2b@0.76 G1/2b@0.78 D2/2b@0.74 r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
       "name": "hook_broadcast_mediumwave_z121",
