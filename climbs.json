@@ -10850,7 +10850,7 @@
     {
       "id": "chirpers15-t8",
       "song": "songs/chirpers15-t8.yaml",
-      "reference": "chirpers — Track 8 (untitled)",
+      "reference": "chirpers — Tar & Trapdoor",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t8 OUT.wav",
@@ -10866,7 +10866,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 8 (untitled)",
+        "title": "Tar & Trapdoor",
         "track": 8,
         "year": 2026
       },
