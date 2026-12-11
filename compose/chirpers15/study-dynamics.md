@@ -54,3 +54,20 @@ t6 Closing Bell at The D .LM. SLMH SLMH SLMH SLMH SLMH SLMH SLMH SLMH SLMH SLMH 
 ```
 
 Re-measure a render: `env -u LD_LIBRARY_PATH python3 tools/refdyn.py /tmp/out.json OUT.wav ref/ghosttown-velvet-swamp.wav` (1–2 s a file; it sets OMP_NUM_THREADS=1 itself).
+
+## Re-measured 11 Dec ~08:40 GMT (config 5e58ed8f7, groove pin 64679dba, default seed): 02:17 → now
+
+Same method and tool. The three instrumentals: space 0.52–0.67, frame range 19–32 dB, mid hold 0.09–0.35, low hold 0.07–0.19, mid cut-offs 1–63/min, mid depth 10–17 dB, low depth 15–25 dB, centroid 153–331 Hz, above 3 kHz 0.3–2.3%.
+
+| track | space ≥12 dB under | frame range dB | mid hold | low hold | mid cut-offs/min | mid depth in a beat dB | low depth dB | centroid Hz | above 3 kHz |
+|---|---|---|---|---|---|---|---|---|---|
+| t1 Cobweb Vinyl | 0.133 → 0.374 | 12.7 → 26.4 | 0.785 → 0.452 | 0.397 → 0.285 | 0.0 → 59.2 | 4.5 → 18.8 | 8.9 → 20.8 | 605 → 319 | 5.6% → 1.8% |
+| t2 Cellar Ink & Bent Clockwork | 0.064 → 0.398 | 10.5 → 32.5 | 0.805 → 0.322 | 0.627 → 0.324 | 1.9 → 83.7 | 3.8 → 34.8 | 5.7 → 15.4 | 373 → 303 | 2.8% → 2.5% |
+| t3 Moth-Eaten Velvet | 0.076 → 0.321 | 9.8 → 31.3 | 0.785 → 0.379 | 0.365 → 0.266 | 0.0 → 51.8 | 4.1 → 19.3 | 8.2 → 22.1 | 525 → 293 | 3.6% → 2.1% |
+| t4 Tin-Roof Seance | 0.067 → 0.071 | 10.8 → 11.1 | 0.739 → 0.717 | 0.517 → 0.523 | 5.0 → 5.0 | 5.2 → 5.1 | 6.8 → 6.8 | 630 → 571 | 5.4% → 4.2% |
+| t5 Bramble & Brass | 0.149 → 0.351 | 14.1 → 31.9 | 0.756 → 0.352 | 0.436 → 0.341 | 0.0 → 69.5 | 4.8 → 17.4 | 8.2 → 18.8 | 495 → 262 | 4.7% → 2.2% |
+| t6 Closing Bell at The Damp Cellar | 0.122 → 0.128 | 13.1 → 13.4 | 0.669 → 0.653 | 0.536 → 0.537 | 16.0 → 17.5 | 5.3 → 6.3 | 7.0 → 6.5 | 532 → 453 | 5.2% → 3.9% |
+| t7 Sump & Razor | 0.654 | 25.9 | 0.301 | 0.212 | 56.1 | 19.3 | 16.9 | 302 | 1.9% |
+| t8 Tar & Trapdoor | 0.57 | 30.9 | 0.199 | 0.128 | 54.2 | 22.0 | 24.8 | 287 | 1.1% |
+
+In short: t1, t2, t3 and t5 moved into or near the instrumentals' ranges on every measure except space (0.32–0.40 against 0.52–0.67); t4 and t6 measure much as they did at 02:17; t7 and t8 (the darker slots) are inside the ranges. Measured, not heard.
