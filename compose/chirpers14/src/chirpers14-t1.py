@@ -456,6 +456,56 @@ def build_song() -> dict:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.10, v)
 
+    # 22nd track: 5:7 & 5:4 polymetric burma-hne + nubia-kisir call-and-response + S4 sanctuary glints
+    t_poly = Lane()
+    s2_motif = [("A4", 0.50, 0.80), ("C5", 0.50, 0.76), ("E5", 0.75, 0.84), ("D5", 0.50, 0.74)]
+    for k in range(20):  # 20 * 2.5b = 50b inside S2 (64..120) -> 5:7 polymeter
+        b0 = S2 + 2.0 + k * 2.5
+        if b0 + 2.25 > S3 - 1.0:
+            break
+        t_poly.seek(b0)
+        if k % 2 == 0:
+            for pt, d, v in s2_motif:
+                t_poly.add(pt, d, v)
+        else:
+            t_poly.add("G4", 0.75, 0.72)
+            t_poly.add("A4", 0.75, 0.76)
+            t_poly.add("B4", 0.50, 0.78)
+    s3_motif = [("D5", 0.75, 0.84), ("F#5", 0.50, 0.80), ("A5", 0.75, 0.86), ("G5", 0.50, 0.78), ("E5", 1.00, 0.80), ("D5", 0.75, 0.76)]
+    for k in range(12):  # 12 * 5.0b = 60b inside S3 (120..184) -> 5:4 polymeter
+        b0 = S3 + 2.0 + k * 5.0
+        if b0 + 4.25 > S4 - 1.0:
+            break
+        t_poly.seek(b0)
+        for pt, d, v in s3_motif:
+            t_poly.add(pt, d, v if k % 2 == 0 else v * 0.88)
+    # S4 hushed F-Lydian sanctuary glints
+    for b_off, pt in [(6.0, "C5"), (15.0, "B4"), (24.0, "A4"), (33.0, "G4"), (40.5, "E5")]:
+        t_poly.seek(S4 + b_off)
+        t_poly.add(pt, 1.50, 0.52)
+    # S5 5:7 canon reprise transposed up a fourth
+    s5_motif = [("D5", 0.50, 0.82), ("F5", 0.50, 0.78), ("A5", 0.75, 0.86), ("G5", 0.50, 0.76)]
+    for k in range(20):
+        b0 = S5 + 2.0 + k * 2.5
+        if b0 + 2.25 > S6 - 1.0:
+            break
+        t_poly.seek(b0)
+        if k % 2 == 0:
+            for pt, d, v in s5_motif:
+                t_poly.add(pt, d, v)
+        else:
+            t_poly.add("C5", 0.75, 0.74)
+            t_poly.add("D5", 0.75, 0.78)
+            t_poly.add("E5", 0.50, 0.80)
+    # S6 Atlas coda call-and-response (beats 288..336)
+    s6_call = [("A4", 0.75, 0.82), ("C5", 0.75, 0.84), ("D5", 1.00, 0.86), ("B4", 0.75, 0.78)]
+    for bar in range(0, 12, 2):
+        t_poly.seek(S6 + bar * 4 + 0.5)
+        for pt, d, v in s6_call:
+            t_poly.add(pt, d, v)
+    t_poly.seek(S6 + 48)
+    t_poly.add("A4,D5", 8.0, 0.60)
+
     return {
         "meta": {
             "title": "D-Dorian Atlas — Tsonga, Nubia & Burma",
@@ -464,10 +514,10 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v45 (live z129 pin d5797ca8): deploys the 5 tsonga-* library patches "
-            "(xizambi, xipendana, mbila, xigubu, ntsomane) and rolls D-Dorian Atlas onto all 15/15 newly "
-            "live z129 modes across tsonga (via extends), nubia (waza, daluka, kisir, bangia, kashkush), "
-            "and burma (patwaing, pattala, hne, kyiwaing, walet) with non-max expressive defaults and live automation."
+            "Demo Tape t1 v46 (live z129 pin d5797ca8): compositional upgrade adding a 22nd SDE-3000 "
+            "burma-hne + nubia-kisir polymetric voice (5:7 S2/S5 hockets, 5:4 S3 D-Mixolydian fanfare, "
+            "S4 hushed F-Lydian sanctuary glints, S6 coda dialogue) and wiring all 15/15 live z129 "
+            "library patches via extends (tsonga-* x5, nubia-* x5, burma-* x5)."
         ),
         "event_stable": True,
         "tempo": [
@@ -502,6 +552,7 @@ def build_song() -> dict:
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (364, 0.45)])}},
                 "patch": {
+                    "extends": "nubia-kisir",
                     "synth": {
                         "layers": [{
                             "type": "nubia",
@@ -533,6 +584,7 @@ def build_song() -> dict:
                 "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
+                    "extends": "nubia-bangia",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.60, "nubia": {"kind": "bangia", "aswan": 0.42, "sustain": 0.56, "spread": 0.54, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}},
@@ -565,6 +617,7 @@ def build_song() -> dict:
                 "gain": "-5.4dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "burma-hne",
                     "synth": {
                         "layers": [{"type": "burma", "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": 0.52, "bite": 0.50, "teak": 0.56}}],
                         "amp": "a=8ms d=165ms s=0.76 r=160ms",
@@ -577,6 +630,7 @@ def build_song() -> dict:
                 "gain": "-9.4dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "nubia-waza",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.64, "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.54, "nuba": 0.52, "bite": 0.48, "gourd": 0.56}},
@@ -593,6 +647,7 @@ def build_song() -> dict:
                 "pan": 0.14,
                 "auto": {"bw": {"points": pts_list([(0, 0.35), (120, 0.74), (220, 0.40), (364, 0.64)])}},
                 "patch": {
+                    "extends": "burma-kyiwaing",
                     "synth": {
                         "layers": [{
                             "type": "burma",
@@ -608,6 +663,7 @@ def build_song() -> dict:
                 "gain": "-5.6dB",
                 "pan": -0.20,
                 "patch": {
+                    "extends": "nubia-waza",
                     "synth": {
                         "layers": [{"type": "nubia", "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.56, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}}],
                         "amp": "a=8ms d=170ms s=0.78 r=165ms",
@@ -621,6 +677,7 @@ def build_song() -> dict:
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (130, 0.76), (240, 0.42), (315, 0.76), (364, 0.45)])}},
                 "patch": {
+                    "extends": "burma-pattala",
                     "synth": {
                         "layers": [{
                             "type": "burma",
@@ -637,6 +694,7 @@ def build_song() -> dict:
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (130, 0.76), (260, 0.74), (364, 0.40)])}},
                 "patch": {
+                    "extends": "nubia-bangia",
                     "synth": {
                         "layers": [{
                             "type": "nubia",
@@ -665,6 +723,7 @@ def build_song() -> dict:
                 "gain": "-5.2dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "nubia-kisir",
                     "synth": {
                         "layers": [{"type": "nubia", "nubia": {"kind": "kisir", "aswan": 0.42, "sustain": 0.58, "spread": 0.54, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}}],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
@@ -690,6 +749,7 @@ def build_song() -> dict:
                 "gain": "-4.0dB",
                 "pan": -0.36,
                 "patch": {
+                    "extends": "nubia-daluka",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.64, "nubia": {"kind": "daluka", "aswan": 0.42, "sustain": 0.54, "spread": 0.52, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}},
@@ -722,7 +782,7 @@ def build_song() -> dict:
                 "gain": "-1.6dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "tsonga-ntsomane",
+                    "extends": "nubia-kashkush",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.64, "nubia": {"kind": "kashkush", "aswan": 0.42, "sustain": 0.52, "spread": 0.56, "nuba": 0.52, "bite": 0.52, "gourd": 0.54}},
@@ -738,7 +798,7 @@ def build_song() -> dict:
                 "gain": "+0.5dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "tsonga-mbila",
+                    "extends": "burma-walet",
                     "synth": {
                         "layers": [
                             {"type": "burma", "level": 0.64, "burma": {"kind": "walet", "mandalay": 0.42, "sustain": 0.52, "spread": 0.56, "hsaing": 0.52, "bite": 0.52, "teak": 0.54}},
@@ -754,7 +814,7 @@ def build_song() -> dict:
                 "gain": "-5.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "tsonga-xigubu",
+                    "extends": "burma-patwaing",
                     "synth": {
                         "layers": [
                             {"type": "burma", "level": 0.60, "burma": {"kind": "patwaing", "mandalay": 0.42, "sustain": 0.56, "spread": 0.50, "hsaing": 0.52, "bite": 0.52, "teak": 0.56}},
@@ -783,6 +843,24 @@ def build_song() -> dict:
                     },
                 },
                 "score": t_bass.text(),
+            },
+            {
+                "name": "atlas-burma-hne-nubia-kisir-polyrhythm",
+                "gain": "-4.4dB",
+                "pan": 0.24,
+                "auto": {"sw": {"points": pts_list([(64, 0.30), (120, 0.80), (184, 0.28), (232, 0.78), (336, 0.44)])}},
+                "patch": {
+                    "extends": "tsonga-ntsomane",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.62, "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.56, "spread": 0.54, "hsaing": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "teak": 0.56}},
+                            {"type": "nubia", "level": 0.54, "nubia": {"kind": "kisir", "aswan": 0.42, "sustain": 0.56, "spread": 0.54, "nuba": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.52, "gourd": 0.56}},
+                        ],
+                        "amp": "a=4ms d=160ms s=0.76 r=155ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.36 feedback=0.38 mod_depth=0.26 tone=0.64 spread=0.70 mix=0.36"],
+                },
+                "score": t_poly.text(),
             },
             {
                 "name": "atlas-kit-compex",
