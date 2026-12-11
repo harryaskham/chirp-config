@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate chirpers15-t6 v13: 'Closing Bell at The Damp Cellar' (Crooked Wax, live z124 64679dba, ZERO vocals).
+"""Generate chirpers15-t6 v14: 'Closing Bell at The Damp Cellar' (Crooked Wax, live z125 93f57882, ZERO vocals).
 
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t6:
 - Preserves t6's exact 7-section 292-beat form (88bpm 4/4 -> 76bpm 6/4 Cathedral C -> 96bpm 4/4 Switch-Up D
   -> exact Hook B' -> hushed Outro), A Phrygian-Noir / F Lydian-Noir / C Phrygian keys, Closing Bell
-  Cimbalom & Wurlitzer signature, Switch-Up D t1-Cobweb quote, and all 4 live z124 engines.
+  Cimbalom & Wurlitzer signature, Switch-Up D t1-Cobweb quote, and all 4 live z125 engines.
 - Strips stacked legacy walls & long shimmer/freeze tails down to 24 razor-sharp MPC-gated tracks
   (20-38ms release gates, real dead-black rests inside every bar, dark cellar master curve).
 """
@@ -426,9 +426,9 @@ tracks = [
     },
     # 12. Live z124 Forro Rabeca gritty bowed stabs in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_forro_rabeca_z124",
+        "name": "hook_himalaya_piwang_z125",
         "patch": {
-            "synth": {"layers": [{"type": "forro", "forro": {"kind": "rabeca", "sertao": 0.18, "sustain": 0.44, "spread": 0.52, "baiao": 0.58, "bite": 0.60, "cedar": 0.68}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "piwang", "breath": 0.60, "ornament": 0.48, "bite": 0.58, "ridge": 0.18, "sustain": 0.44, "spread": 0.52}}], "amp": "4ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
@@ -468,36 +468,36 @@ tracks = [
     },
     # 17. Cathedral Breakdown C: live z124 Palmwine Algaita shawm cries (24ms gate)
     {
-        "name": "cathedral_palmwine_algaita_z124",
+        "name": "cathedral_kandy_horanawa_z125",
         "patch": {
-            "synth": {"layers": [{"type": "palmwine", "palmwine": {"kind": "algaita", "verandah": 0.16, "sustain": 0.42, "spread": 0.50, "lilt": 0.52, "bite": 0.50, "mahogany": 0.70}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "kandy", "kandy": {"kind": "horanawa", "perahera": 0.16, "sustain": 0.42, "spread": 0.50, "tala": 0.52, "bite": 0.50, "kohomba": 0.70}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-11.0dB",
         "score": rest(128) + "r/1.5b F4/0.60b@0.68 r/4.90b Ab4/0.60b@0.66 r/6.40b G4/0.60b@0.64 r/6.40b F4/0.65b@0.64 r/14.35b " + rest(128),
     },
     # 18. Cathedral Breakdown C: live z124 Mapuche Kultrun ceremonial frame drum hits (26ms gate)
     {
-        "name": "cathedral_mapuche_kultrun_z124",
+        "name": "cathedral_himalaya_madal_z125",
         "patch": {
-            "synth": {"layers": [{"type": "mapuche", "mapuche": {"kind": "kultrun", "breath": 0.50, "tremor": 0.42, "grit": 0.52, "andes": 0.18, "sustain": 0.46, "spread": 0.48}}], "amp": "3ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "madal", "breath": 0.58, "ornament": 0.44, "bite": 0.56, "ridge": 0.18, "sustain": 0.46, "spread": 0.48}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.0dB",
         "score": rest(128) + "F3/0.60b@0.78 r/11.40b Eb3/0.60b@0.76 r/11.40b C3/0.65b@0.74 r/11.35b " + rest(128),
     },
     # 19. Cathedral Breakdown C: live z124 Cumbia Alegre low hand-drum hits (24ms gate)
     {
-        "name": "cathedral_cumbia_alegre_z124",
+        "name": "cathedral_sahara_tinde_z125",
         "patch": {
-            "synth": {"layers": [{"type": "cumbia", "cumbia": {"kind": "alegre", "plaza": 0.16, "sustain": 0.44, "spread": 0.48, "cadence": 0.54, "bite": 0.54, "cedar": 0.70}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tinde", "sand": 0.54, "slide": 0.54, "bite": 0.56, "dunes": 0.16, "sustain": 0.44, "spread": 0.48}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-9.0dB",
         "score": rest(128) + "r/3.0b F2/0.60b@0.78 r/14.40b C2/0.60b@0.76 r/17.40b " + rest(128),
     },
     # 20. Switch-Up D (96 bpm, C Phrygian): live z124 Forro Zabumba bass drum thuds (24ms gate)
     {
-        "name": "switch_forro_zabumba_z124",
+        "name": "switch_candombe_tamborpiano_z125",
         "patch": {
-            "synth": {"layers": [{"type": "forro", "forro": {"kind": "zabumba", "sertao": 0.18, "sustain": 0.44, "spread": 0.44, "baiao": 0.58, "bite": 0.60, "cedar": 0.72}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "candombe", "candombe": {"kind": "tamborpiano", "barrio": 0.18, "sustain": 0.44, "spread": 0.44, "llamada": 0.58, "bite": 0.60, "ceibo": 0.72}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(164) + ("C2/0.55b@0.88 r/1.45b G1/0.45b@0.82 r/0.55b Bb1/0.45b@0.84 r/0.55b C2/0.55b@0.80 r/3.45b " * 6) + "C2/0.55b@0.86 r/3.45b " + rest(76),
