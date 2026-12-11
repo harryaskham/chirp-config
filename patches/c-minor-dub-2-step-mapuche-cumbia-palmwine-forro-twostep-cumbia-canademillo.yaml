@@ -1,0 +1,24 @@
+{
+ "about": "Colombian millet-cane transverse idioglot reed flute (*cana de millo*) with piercing buzz-reed trill (`type: cumbia`, `kind: canademillo`). BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Mapuche, Cumbia, Palmwine & Forro v20 (track twostep-cumbia-canademillo): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "220ms"
+  },
+  "layers": [
+   {
+    "cumbia": {
+     "bite": 0.68,
+     "cadence": 0.7,
+     "kind": "canademillo",
+     "plaza": 0.6,
+     "spread": 0.74
+    },
+    "type": "cumbia"
+   }
+  ]
+ }
+}
