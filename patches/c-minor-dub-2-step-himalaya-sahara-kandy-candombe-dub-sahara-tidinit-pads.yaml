@@ -1,0 +1,26 @@
+{
+ "about": "Mauritanian griot four-string carved-wood lute with warm percussive skin belly (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Himalaya, Sahara, Kandy & Candombe v22 (track dub-sahara-tidinit-pads): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "155ms",
+   "r": "150ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.5,
+     "dunes": 0.54,
+     "slide": 0.46,
+     "spread": 0.56,
+     "sustain": 0.68
+    },
+    "type": "sahara"
+   }
+  ]
+ }
+}

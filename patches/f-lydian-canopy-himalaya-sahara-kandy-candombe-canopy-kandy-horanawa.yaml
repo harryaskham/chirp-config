@@ -1,0 +1,36 @@
+{
+ "about": "Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Himalaya, Sahara, Kandy & Candombe v34 (track canopy-kandy-horanawa): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dr`): give the track that plays it `auto: {dr: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "kandy": {
+     "bite": 0.52,
+     "kind": "horanawa",
+     "kohomba": 0.54,
+     "perahera": 0.56,
+     "spread": 0.6,
+     "sustain": 0.7,
+     "tala": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.dr"
+       }
+      ],
+      "value": 0.5
+     }
+    },
+    "type": "kandy"
+   }
+  ]
+ }
+}

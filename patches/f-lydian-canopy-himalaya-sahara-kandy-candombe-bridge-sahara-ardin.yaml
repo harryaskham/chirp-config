@@ -1,0 +1,28 @@
+{
+ "about": "Mauritanian women's 12-string calabash-resonator arched harp with shimmering gourd overtones (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Himalaya, Sahara, Kandy & Candombe v34 (track bridge-sahara-ardin): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.48,
+     "dunes": 0.56,
+     "kind": "ardin",
+     "sand": 0.58,
+     "slide": 0.44,
+     "spread": 0.58,
+     "sustain": 0.7
+    },
+    "type": "sahara"
+   }
+  ]
+ }
+}

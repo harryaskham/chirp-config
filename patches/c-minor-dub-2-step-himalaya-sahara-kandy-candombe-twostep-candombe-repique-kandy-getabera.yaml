@@ -1,0 +1,50 @@
+{
+ "about": "Syncopated Uruguayan call-and-response tambor repique (type: candombe, kind: repique) with lively madera stick breaks. BANKED by tools/patchbank.py (11 Dec 2026) from C-Minor Dub & 2-Step \u2014 Himalaya, Sahara, Kandy & Candombe v22 (track twostep-candombe-repique-kandy-getabera): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "135ms",
+   "r": "130ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "candombe": {
+     "barrio": 0.54,
+     "bite": 0.58,
+     "ceibo": 0.56,
+     "kind": "repique",
+     "llamada": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.52
+     },
+     "spread": 0.62,
+     "sustain": 0.6
+    },
+    "level": 0.68,
+    "type": "candombe"
+   },
+   {
+    "kandy": {
+     "bite": 0.56,
+     "kind": "getabera",
+     "kohomba": 0.56,
+     "perahera": 0.56,
+     "spread": 0.6,
+     "sustain": 0.6,
+     "tala": 0.6
+    },
+    "level": 0.52,
+    "type": "kandy"
+   }
+  ]
+ }
+}

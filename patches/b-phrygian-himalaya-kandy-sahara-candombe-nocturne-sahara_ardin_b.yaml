@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "280ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.58,
+     "dunes": 0.6,
+     "kind": "ardin",
+     "sand": 0.54,
+     "slide": 0.5,
+     "spread": 0.68,
+     "sustain": 0.78
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from B-Phrygian Himalaya, Kandy, Sahara & Candombe Nocturne v17 (track sahara_ardin_b): every extends and override resolved, so it stands by itself."
+}
