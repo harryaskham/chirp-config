@@ -10508,7 +10508,7 @@
     {
       "id": "chirpers14-t7",
       "song": "songs/chirpers14-t7.yaml",
-      "reference": "chirpers — C-Minor Dub & 2-Step — Himalaya, Sahara, Kandy & Candombe",
+      "reference": "chirpers — C-Minor Dub & 2-Step — Occitania, Nyabinghi & Garifuna",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t7 OUT.wav",
@@ -10529,7 +10529,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "C-Minor Dub & 2-Step — Himalaya, Sahara, Kandy & Candombe",
+        "title": "C-Minor Dub & 2-Step — Occitania, Nyabinghi & Garifuna",
         "track": 7,
         "year": 2026
       },
