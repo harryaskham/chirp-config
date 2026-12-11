@@ -109,11 +109,11 @@ C_PAD_56 = ("F#3,A3,C#4,E4,G#4/4b@0.72 D3,F#3,A3,C#4,E4/4b@0.70 " * 7)
 C_BASS_56 = ("F#1/2b@0.82 C#2/2b@0.78 D2/2b@0.80 C#2/2b@0.78 " * 7)
 
 tracks = [
-    # 1. Jugband Stonejug + Jarocho Leona bass foundation across A, B, C, B' & A'
+    # 1. Maloya Rouler + Maloya Bobre bass foundation across A, B, C, B' & A' (15/15 live z123 modes)
     {
-        "name": "jugband_stonejug_bass",
-        "patch": "jugband-stonejug",
-        "gain": "-5.5dB",
+        "name": "maloya_rouler_bass",
+        "patch": "maloya-rouler",
+        "gain": "-4.5dB",
         "score": (
             rest(20)
             + (
@@ -126,13 +126,13 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "jarocho_leona_bass", "patch": "jarocho-leona", "gain": "-8.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    # 2. Klezmer Krekhts + Nile Kawala carrying A, C & A'
-    {"name": "klezmer_krekhts_theme", "patch": "klezmer-krekhts", "gain": "-8.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    {"name": "maloya_bobre_bass", "patch": "maloya-bobre", "gain": "-7.0dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    # 2. Taranta Organetto + Greatlakes Endingidi carrying A, C & A'
+    {"name": "taranta_organetto_theme", "patch": "taranta-organetto", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
-        "name": "nile_kawala_duet",
-        "patch": "nile-kawala",
-        "gain": "-9.5dB",
+        "name": "greatlakes_endingidi_duet",
+        "patch": "greatlakes-endingidi",
+        "gain": "-8.5dB",
         "score": (
             A_MOTIF_60
             + rest(131)
@@ -140,11 +140,11 @@ tracks = [
             + rest(75) + A_MOTIF_45
         ),
     },
-    # 3. Klezmer Tsimbl + Klezmer Fidl + Carpathia Kobza + Jarocho Jarana chords/comping in A (after 20b), C & A'
+    # 3. Taranta Cetera + Greatlakes Adungu + Zeze + Taranta Calascione chords/comping in A (after 20b), C & A'
     {
-        "name": "klezmer_tsimbl_chords",
-        "patch": "klezmer-tsimbl",
-        "gain": "-9.0dB",
+        "name": "taranta_cetera_chords",
+        "patch": "taranta-cetera",
+        "gain": "-8.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -153,9 +153,9 @@ tracks = [
         ),
     },
     {
-        "name": "klezmer_fidl_bed",
-        "patch": "klezmer-fidl",
-        "gain": "-9.5dB",
+        "name": "greatlakes_adungu_bed",
+        "patch": "greatlakes-adungu",
+        "gain": "-8.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -164,9 +164,9 @@ tracks = [
         ),
     },
     {
-        "name": "carpathia_kobza_bed",
-        "patch": "carpathia-kobza",
-        "gain": "-9.5dB",
+        "name": "greatlakes_zeze_bed",
+        "patch": "greatlakes-zeze",
+        "gain": "-8.5dB",
         "score": (
             rest(20)
             + "F#3,A3,C#4,E4/5b@0.70 G3,B3,D#4,F#4/5b@0.72 A3,C#4,E4,G4/5b@0.72 F#3,A3,C#4,E4/5b@0.70 "
@@ -175,9 +175,9 @@ tracks = [
         ),
     },
     {
-        "name": "jarocho_jarana_comp",
-        "patch": "jarocho-jarana",
-        "gain": "-9.0dB",
+        "name": "taranta_calascione_comp",
+        "patch": "taranta-calascione",
+        "gain": "-8.5dB",
         "score": (
             rest(20)
             + ("r/1b A3,E4,B4/2b@0.74 r/2b r/1.5b B3,F#4,D#5/1.5b@0.76 r/2b r/1.5b C#4,G4,D#5/1.5b@0.76 r/2b " * 2)
@@ -185,29 +185,24 @@ tracks = [
             + rest(75) + C_ARP_56 + rest(111) + A_COMP_45
         ),
     },
-    # 4. Klezmer Poyk + Carpathia Gardon percussion across A (after 20b), 15/8 B & B', and A'
-    {"name": "klezmer_poyk_ab", "patch": "klezmer-poyk", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
-    {"name": "carpathia_gardon_ab", "patch": "carpathia-gardon", "gain": "-8.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
-    # 5. 15/8 B & exact B' powerhouse showcasing ALL remaining z122 patches
-    {"name": "jugband_stovepipe_b", "patch": "jugband-stovepipe", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
-    {"name": "jugband_cigarbox_b", "patch": "jugband-cigarbox", "gain": "-9.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "jugband_banjolele_b", "patch": "jugband-banjolele", "gain": "-10.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "jugband_spoons_b", "patch": "jugband-spoons", "gain": "-12.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
-    {"name": "klezmer_bariton_b", "patch": "klezmer-bariton", "gain": "-9.5dB", "score": rest(60) + ("C#2/7.5b@0.78 " * 10) + rest(92) + ("C#2/7.5b@0.78 " * 10) + rest(45)},
-    {"name": "carpathia_tarogato_b", "patch": "carpathia-tarogato", "gain": "-10.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "jarocho_mosquito_b", "patch": "jarocho-mosquito", "gain": "-10.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "jarocho_marimbol_b", "patch": "jarocho-marimbol", "gain": "-10.0dB", "score": rest(60) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + rest(45)},
-    {"name": "jarocho_quijada_b", "patch": "jarocho-quijada", "gain": "-11.5dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
-    {"name": "nile_mizmar_b", "patch": "nile-mizmar", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "nile_arghul_b", "patch": "nile-arghul", "gain": "-10.5dB", "score": rest(60) + ("C#3/7.5b@0.76 " * 10) + rest(92) + ("C#3/7.5b@0.76 " * 10) + rest(45)},
-    # 6. C & hushed D whispers: Carpathia Fujara + Tilinca + Nile Simsimiyya + Kissar
-    {"name": "carpathia_fujara_c", "patch": "carpathia-fujara", "gain": "-9.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
-    {"name": "nile_kissar_c", "patch": "nile-kissar", "gain": "-9.5dB", "score": rest(135) + C_DRONE_56 + rest(156)},
-    {"name": "nile_simsimiyya_c", "patch": "nile-simsimiyya", "gain": "-9.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
+    # 4. Taranta Tammorra + Maloya Piker + Sati + Kayamb percussion
+    {"name": "taranta_tammorra_ab", "patch": "taranta-tammorra", "gain": "-9.0dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "maloya_piker_ab", "patch": "maloya-piker", "gain": "-8.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    {"name": "maloya_sati_b", "patch": "maloya-sati", "gain": "-10.5dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
+    {"name": "maloya_kayamb_b", "patch": "maloya-kayamb", "gain": "-11.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
+    # 5. 15/8 B & exact B' powerhouse showcasing Greatlakes Marovany, Uhadi, Taranta Organetto, Cetera, Adungu
+    {"name": "greatlakes_marovany_b", "patch": "greatlakes-marovany", "gain": "-8.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "taranta_cetera_b", "patch": "taranta-cetera", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "taranta_organetto_b", "patch": "taranta-organetto", "gain": "-9.0dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "greatlakes_uhadi_b", "patch": "greatlakes-uhadi", "gain": "-9.0dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "greatlakes_adungu_b", "patch": "greatlakes-adungu", "gain": "-9.0dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
+    # 6. C & hushed D whispers
+    {"name": "greatlakes_uhadi_c", "patch": "greatlakes-uhadi", "gain": "-8.5dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "greatlakes_marovany_c", "patch": "greatlakes-marovany", "gain": "-8.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     {
-        "name": "carpathia_tilinca_cd",
-        "patch": "carpathia-tilinca",
-        "gain": "-10.5dB",
+        "name": "taranta_friscalettu_cd",
+        "patch": "taranta-friscalettu",
+        "gain": "-9.5dB",
         "score": rest(135) + C_ARP_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
     # 7. Hushed E Whole-Tone smooth zero-tremulant sine sanctuary valley purely in D (191..227b @ 66 bpm 6/4)
@@ -218,10 +213,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "A Lydian-Dominant Jugband, Klezmer, Carpathia, Jarocho & Nile Fugue — Jugband, Klezmer, Carpathia, Jarocho & Nile",
+        "title": "A Lydian-Dominant Maloya, Taranta & Great Lakes Fugue — Maloya, Taranta & Great Lakes",
         "track": 8,
         "year": 2026,
-        "genre": "A Lydian-Dominant Jugband, Klezmer, Carpathia, Jarocho & Nile 15/8 Rondo",
+        "genre": "A Lydian-Dominant Maloya, Taranta & Great Lakes 15/8 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 102, "meter": "5/4"},
@@ -237,9 +232,9 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "peak", "cutoff": "95Hz", "q": 1.0, "gain": "-4.5dB"},
-                    {"kind": "peak", "cutoff": "370Hz", "q": 0.65, "gain": "+4.5dB"},
-                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "-4.5dB"},
+                    {"kind": "lowshelf", "cutoff": "85Hz", "q": 0.707, "gain": "+1.5dB"},
+                    {"kind": "peak", "cutoff": "370Hz", "q": 0.65, "gain": "+3.5dB"},
+                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "-5.5dB"},
                 ],
             },
             {"type": "gain", "gain": "+2.0dB"},
