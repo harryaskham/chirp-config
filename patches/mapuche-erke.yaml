@@ -1,0 +1,20 @@
+{
+  "about": "Andean/Patagonian erke long cane natural horn with deep warm open-air fundamental & dark overtone growl (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mapuche",
+        "mapuche": {
+          "kind": "erke",
+          "breath": 0.62,
+          "tremor": 0.46,
+          "grit": 0.42,
+          "andes": 0.6,
+          "sustain": 0.72,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=18ms d=200ms s=0.84 r=170ms"
+  }
+}

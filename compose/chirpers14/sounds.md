@@ -1517,3 +1517,5 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/maloya-piker.yaml` | `type: maloya` | `piker` | Hollow bamboo percussion cylinder (*pikèr*) struck with twin wooden sticks in driving triple swing | `chirpers14-t4` v23 |
 | `patches/maloya-sati.yaml` | `type: maloya` | `sati` | Flat bent-iron idiophone (*sati*) beaten with slender hardwood wands for dry metallic bite | `chirpers14-t4` v23 |
 | `patches/maloya-kayamb.yaml` | `type: maloya` | `kayamb` | Flat reed-raft seed shaker (*kayamb*) packed with dry *safran* seeds for shuffling veranda shimmer | `chirpers14-t4` v23 |
+
+- **Mapuche library patches (`patches/mapuche-{trutruka,kultrun,pifilka,erke,kaskawilla}.yaml`, live `z124` pin `64679dba`, chirper-zero):** Five additive library presets (`about` + `synth`, non-max musical defaults, verified with `libguard.py` and single-track `plan` checks on `chirp-64679dba`).

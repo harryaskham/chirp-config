@@ -1,0 +1,20 @@
+{
+  "about": "Mapuche pifilka vertical stopped-bore wooden whistle flute with pure breathy overblow & ceremonial chiff (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mapuche",
+        "mapuche": {
+          "kind": "pifilka",
+          "breath": 0.64,
+          "tremor": 0.42,
+          "grit": 0.44,
+          "andes": 0.58,
+          "sustain": 0.7,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=10ms d=160ms s=0.82 r=150ms"
+  }
+}

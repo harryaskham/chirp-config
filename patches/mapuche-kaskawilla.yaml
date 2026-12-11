@@ -1,0 +1,20 @@
+{
+  "about": "Mapuche kaskawilla ceremonial bronze belt-bells & rhythmic metal jingle cluster (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mapuche",
+        "mapuche": {
+          "kind": "kaskawilla",
+          "breath": 0.6,
+          "tremor": 0.52,
+          "grit": 0.54,
+          "andes": 0.56,
+          "sustain": 0.64,
+          "spread": 0.66
+        }
+      }
+    ],
+    "amp": "a=2ms d=140ms s=0.72 r=140ms"
+  }
+}

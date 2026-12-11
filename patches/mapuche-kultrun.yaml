@@ -1,0 +1,20 @@
+{
+  "about": "Mapuche kultrun ceremonial cinnamon-wood kettledrum with warm hide resonance & internal seeds (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mapuche",
+        "mapuche": {
+          "kind": "kultrun",
+          "breath": 0.62,
+          "tremor": 0.5,
+          "grit": 0.48,
+          "andes": 0.54,
+          "sustain": 0.62,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=150ms s=0.72 r=140ms"
+  }
+}

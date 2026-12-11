@@ -442,12 +442,11 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v37 (live z123 pin a397d3d9, all 15/15 z123 library patches taranta-* x5, greatlakes-* x5, maloya-* x5): upgraded zeze S1/S6 ostinato into evolving 4-bar Dorian call-and-response, upgraded S3 friscalettu into ornamented pastoral trills, and added live sway/strike & bow automation arcs across the 7/8 & sanctuary episodes; 6-movement 364-beat (216.4 s) D-Dorian "
-            "Atlas Rondo (A-B-C-D-B'-A') with evolving 4-bar TR-909/percussion cycles, 7/8 "
-            "taranta-friscalettu phrasing, and walking Dorian basslines, showcasing all 15/15 "
-            "verified newly live z123 modes: taranta-* x5 (organetto, cetera, friscalettu, "
-            "calascione, tammorra), greatlakes-* x5 (adungu, endingidi, zeze, uhadi, marovany), "
-            "and inline maloya x5 (rouler in Dorian bass, bobre, piker, sati, kayamb)."
+            "Demo Tape t1 v38 (live z124 pin 64679dba): showcases all 20/20 newly live z124 modes across all four "
+            "freshly landed engines — deploying all 5 mapuche-* library patches (trutruka, kultrun, pifilka, erke, kaskawilla) "
+            "plus cumbia (tambora, alegre, gaitahembra, canademillo, guache), palmwine (gome, atumpan, seprewa, algaita, axatse), "
+            "and forro (zabumba, sanfona, rabeca, pifano, triangulo) with musical non-max defaults and live expressive automation; "
+            "six-section D-Dorian rondo-atlas (104/126/71 bpm, 4/4, 7/8 & 3/4)."
         ),
         "event_stable": True,
         "tempo": [
@@ -460,205 +459,291 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "atlas-taranta-organetto",
+                "name": "atlas-mapuche-trutruka",
                 "gain": "-5.6dB",
                 "pan": -0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.56), (96, 0.56), (170, 0.42), (272, 0.84), (364, 0.54)])}},
                 "patch": {
-                    "extends": "taranta-organetto",
+                    "extends": "mapuche-trutruka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "organetto", "bellows": {"value": 0.54, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "trill": 0.52, "bite": 0.56, "piazza": 0.62, "sustain": 0.78, "spread": 0.64},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "trutruka", "breath": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "tremor": 0.46, "grit": 0.48, "andes": 0.58, "sustain": 0.74, "spread": 0.62},
                         }],
-                        "amp": "a=8ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=12ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g1.text(),
             },
             {
-                "name": "atlas-greatlakes-endingidi",
+                "name": "atlas-forro-sanfona",
                 "gain": "-5.6dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.46), (104, 0.52), (186, 0.36), (272, 0.82), (364, 0.50)])}},
                 "patch": {
-                    "extends": "greatlakes-endingidi",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "endingidi", "bow": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "gourd": 0.58, "buzz": 0.54, "savanna": 0.62, "sustain": 0.78, "spread": 0.64},
+                            "type": "forro",
+                            "forro": {"kind": "sanfona", "baiao": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.56, "cedar": 0.58, "sertao": 0.56, "sustain": 0.72, "spread": 0.62},
                         }],
-                        "amp": "a=10ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=10ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g2.text(),
             },
             {
-                "name": "scherzo-maloya-bobre-taranta-cetera",
+                "name": "scherzo-forro-rabeca-cumbia-gaita",
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "maloya-bobre",
                     "synth": {
                         "layers": [
-                            {"type": "maloya", "level": 0.72, "maloya": {"kind": "bobre", "sway": 0.66, "strike": 0.62, "gourd": 0.68, "veranda": 0.58, "sustain": 0.74, "spread": 0.64}},
-                            {"type": "taranta", "level": 0.52, "taranta": {"kind": "cetera", "bellows": 0.64, "trill": 0.56, "bite": 0.60, "piazza": 0.58, "sustain": 0.74, "spread": 0.64}},
+                            {"type": "forro", "level": 0.70, "forro": {"kind": "rabeca", "baiao": 0.60, "bite": 0.56, "cedar": 0.58, "sertao": 0.54, "sustain": 0.70, "spread": 0.60}},
+                            {"type": "cumbia", "level": 0.54, "cumbia": {"kind": "gaitahembra", "cadence": 0.60, "bite": 0.54, "cedar": 0.58, "plaza": 0.56, "sustain": 0.72, "spread": 0.60}},
                         ],
-                        "amp": "a=4ms d=170ms s=0.82 r=160ms",
+                        "amp": "a=6ms d=170ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_g3.text(),
             },
             {
-                "name": "scherzo-greatlakes-uhadi-taranta-organetto",
+                "name": "scherzo-palmwine-seprewa-algaita",
                 "gain": "-6.0dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "greatlakes-uhadi",
                     "synth": {
                         "layers": [
-                            {"type": "greatlakes", "level": 0.72, "greatlakes": {"kind": "uhadi", "bow": 0.66, "gourd": 0.62, "buzz": 0.52, "savanna": 0.62, "sustain": 0.76, "spread": 0.62}},
-                            {"type": "taranta", "level": 0.48, "taranta": {"kind": "organetto", "bellows": 0.62, "trill": 0.48, "bite": 0.52, "piazza": 0.58, "sustain": 0.76, "spread": 0.60}},
+                            {"type": "palmwine", "level": 0.70, "palmwine": {"kind": "seprewa", "lilt": 0.62, "bite": 0.56, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.72, "spread": 0.62}},
+                            {"type": "palmwine", "level": 0.50, "palmwine": {"kind": "algaita", "lilt": 0.58, "bite": 0.54, "mahogany": 0.56, "verandah": 0.56, "sustain": 0.72, "spread": 0.60}},
                         ],
-                        "amp": "a=8ms d=180ms s=0.84 r=170ms",
+                        "amp": "a=8ms d=180ms s=0.84 r=160ms",
                     },
                 },
                 "score": t_g4.text(),
             },
             {
-                "name": "fugue-taranta-cetera",
-                "gain": "-5.4dB",
+                "name": "fugue-forro-pifano",
+                "gain": "-7.2dB",
                 "pan": 0.16,
                 "auto": {"dr": {"points": pts_list([(0, 0.54), (96, 0.54), (170, 0.38), (272, 0.84), (364, 0.48)])}},
                 "patch": {
-                    "extends": "taranta-cetera",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "cetera", "bellows": 0.66, "trill": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.58, "piazza": 0.60, "sustain": 0.74, "spread": 0.64},
+                            "type": "forro",
+                            "forro": {"kind": "pifano", "baiao": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.54, "cedar": 0.56, "sertao": 0.56, "sustain": 0.70, "spread": 0.60},
                         }],
-                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
+                        "amp": "a=8ms d=170ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_baroque.text(),
             },
             {
-                "name": "sanctuary-greatlakes-adungu",
-                "gain": "-5.8dB",
+                "name": "sanctuary-mapuche-erke",
+                "gain": "-5.6dB",
                 "pan": -0.14,
-                "auto": {"bw": {"points": pts_list([(0, 0.35), (170, 0.88), (272, 0.62), (364, 0.45)])}},
+                "auto": {"bw": {"points": pts_list([(0, 0.35), (170, 0.84), (272, 0.60), (364, 0.44)])}},
                 "patch": {
-                    "extends": "greatlakes-adungu",
+                    "extends": "mapuche-erke",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "adungu", "bow": {"value": 0.56, "mod": [{"src": "auto.bw", "amount": 0.24}]}, "gourd": 0.62, "buzz": 0.52, "savanna": 0.64, "sustain": 0.78, "spread": 0.66},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "erke", "breath": {"value": 0.52, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "tremor": 0.46, "grit": 0.44, "andes": 0.58, "sustain": 0.70, "spread": 0.56},
                         }],
-                        "amp": "a=4ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=14ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_saung.text(),
             },
-            {"name": "atlas-greatlakes-uhadi", "gain": "-5.8dB", "pan": -0.16, "patch": {"extends": "greatlakes-uhadi"}, "score": t_paraguay.text()},
-            {"name": "scherzo-taranta-cetera-chords", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "taranta-cetera"}, "score": t_konghou.text()},
-            {"name": "atlas-greatlakes-marovany", "gain": "-7.8dB", "pan": 0.20, "patch": {"extends": "greatlakes-marovany"}, "score": t_clarsach.text()},
             {
-                "name": "atlas-greatlakes-zeze",
+                "name": "atlas-palmwine-gome",
+                "gain": "-5.8dB",
+                "pan": -0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "palmwine", "palmwine": {"kind": "gome", "lilt": 0.60, "bite": 0.56, "mahogany": 0.60, "verandah": 0.54, "sustain": 0.66, "spread": 0.58}}],
+                        "amp": "a=3ms d=150ms s=0.76 r=140ms",
+                    },
+                },
+                "score": t_paraguay.text(),
+            },
+            {
+                "name": "scherzo-cumbia-gaitahembra-chords",
+                "gain": "-6.0dB",
+                "pan": 0.0,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "cumbia", "cumbia": {"kind": "gaitahembra", "cadence": 0.56, "bite": 0.48, "cedar": 0.60, "plaza": 0.56, "sustain": 0.74, "spread": 0.60}}],
+                        "amp": "a=8ms d=170ms s=0.82 r=160ms",
+                    },
+                },
+                "score": t_konghou.text(),
+            },
+            {
+                "name": "atlas-forro-sanfona-pads",
+                "gain": "-7.6dB",
+                "pan": 0.20,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "forro", "forro": {"kind": "sanfona", "baiao": 0.54, "bite": 0.46, "cedar": 0.62, "sertao": 0.56, "sustain": 0.74, "spread": 0.60}}],
+                        "amp": "a=10ms d=180ms s=0.84 r=170ms",
+                    },
+                },
+                "score": t_clarsach.text(),
+            },
+            {
+                "name": "atlas-palmwine-seprewa",
                 "gain": "-5.6dB",
                 "pan": -0.18,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.85), (272, 0.85), (364, 0.45)])}},
                 "patch": {
-                    "extends": "greatlakes-zeze",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "zeze", "bow": 0.68, "gourd": {"value": 0.52, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "buzz": 0.56, "savanna": 0.60, "sustain": 0.72, "spread": 0.66},
+                            "type": "palmwine",
+                            "palmwine": {"kind": "seprewa", "lilt": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.58, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.72, "spread": 0.64},
                         }],
-                        "amp": "a=3ms d=150ms s=0.80 r=150ms",
+                        "amp": "a=3ms d=155ms s=0.80 r=150ms",
                     },
                 },
                 "score": t_santur.text(),
             },
             {
-                "name": "scherzo-taranta-friscalettu",
+                "name": "scherzo-mapuche-pifilka",
                 "gain": "-5.8dB",
                 "pan": 0.20,
-                "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.85), (272, 0.80), (364, 0.40)])}},
+                "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.82), (272, 0.78), (364, 0.40)])}},
                 "patch": {
-                    "extends": "taranta-friscalettu",
+                    "extends": "mapuche-pifilka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "friscalettu", "bellows": {"value": 0.56, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "trill": 0.54, "bite": 0.56, "piazza": 0.58, "sustain": 0.74, "spread": 0.58},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "pifilka", "breath": {"value": 0.52, "mod": [{"src": "auto.pr", "amount": 0.22}]}, "tremor": 0.44, "grit": 0.46, "andes": 0.58, "sustain": 0.70, "spread": 0.58},
                         }],
-                        "amp": "a=10ms d=160ms s=0.84 r=180ms",
+                        "amp": "a=10ms d=160ms s=0.82 r=150ms",
                     },
                 },
                 "score": t_kamancheh.text(),
             },
-            {"name": "sanctuary-nile-kawala", "gain": "-5.6dB", "pan": -0.18, "patch": {"extends": "nile-kawala"}, "score": t_rebab.text()},
-            {"name": "fugue-carpathia-kobza", "gain": "-5.6dB", "pan": 0.18, "patch": {"extends": "carpathia-kobza"}, "score": t_tanbur.text()},
-            {"name": "atlas-jarocho-jarana", "gain": "-5.4dB", "pan": -0.16, "patch": {"extends": "jarocho-jarana"}, "score": t_cumbus.text()},
-            {"name": "scherzo-taranta-tammorra-pulse", "gain": "-6.4dB", "pan": -0.22, "patch": {"extends": "taranta-tammorra"}, "score": t_ghatam.text()},
             {
-                "name": "fugue-maloya-piker-pulse",
+                "name": "sanctuary-palmwine-algaita",
+                "gain": "-5.8dB",
+                "pan": -0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "palmwine", "palmwine": {"kind": "algaita", "lilt": 0.58, "bite": 0.54, "mahogany": 0.58, "verandah": 0.56, "sustain": 0.72, "spread": 0.60}}],
+                        "amp": "a=10ms d=170ms s=0.84 r=160ms",
+                    },
+                },
+                "score": t_rebab.text(),
+            },
+            {
+                "name": "fugue-palmwine-atumpan",
+                "gain": "-5.8dB",
+                "pan": 0.18,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "palmwine", "palmwine": {"kind": "atumpan", "lilt": 0.60, "bite": 0.58, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.68, "spread": 0.62}}],
+                        "amp": "a=2ms d=145ms s=0.74 r=140ms",
+                    },
+                },
+                "score": t_tanbur.text(),
+            },
+            {
+                "name": "atlas-cumbia-canademillo",
+                "gain": "-7.2dB",
+                "pan": -0.16,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "cumbia", "cumbia": {"kind": "canademillo", "cadence": 0.62, "bite": 0.56, "cedar": 0.56, "plaza": 0.56, "sustain": 0.70, "spread": 0.62}}],
+                        "amp": "a=8ms d=160ms s=0.82 r=150ms",
+                    },
+                },
+                "score": t_cumbus.text(),
+            },
+            {
+                "name": "scherzo-cumbia-tambora",
+                "gain": "-6.2dB",
+                "pan": -0.22,
+                "patch": {
+                    "synth": {
+                        "layers": [{"type": "cumbia", "cumbia": {"kind": "tambora", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.54, "sustain": 0.66, "spread": 0.60}}],
+                        "amp": "a=2ms d=145ms s=0.74 r=135ms",
+                    },
+                },
+                "score": t_ghatam.text(),
+            },
+            {
+                "name": "fugue-cumbia-alegre",
                 "gain": "-6.0dB",
                 "pan": 0.16,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.82), (210, 0.45), (272, 0.86), (364, 0.42)])}},
                 "patch": {
-                    "extends": "maloya-piker",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": {"value": 0.56, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
-                        "amp": "a=2ms d=140ms s=0.76 r=140ms",
+                        "layers": [{"type": "cumbia", "cumbia": {"kind": "alegre", "cadence": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.60, "cedar": 0.58, "plaza": 0.54, "sustain": 0.66, "spread": 0.62}}],
+                        "amp": "a=2ms d=140ms s=0.74 r=135ms",
                     },
                 },
                 "score": t_tombak.text(),
             },
             {
-                "name": "atlas-maloya-sati-triplet",
-                "gain": "-7.2dB",
+                "name": "atlas-mapuche-kaskawilla-guache",
+                "gain": "-10.8dB",
                 "pan": -0.22,
                 "patch": {
-                    "extends": "maloya-sati",
+                    "extends": "mapuche-kaskawilla",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "sati", "sway": 0.66, "strike": 0.64, "gourd": 0.60, "veranda": 0.56, "sustain": 0.64, "spread": 0.68}}],
-                        "amp": "a=2ms d=140ms s=0.74 r=130ms",
+                        "layers": [
+                            {"type": "mapuche", "level": 0.68, "mapuche": {"kind": "kaskawilla", "breath": 0.56, "tremor": 0.50, "grit": 0.48, "andes": 0.56, "sustain": 0.62, "spread": 0.64}},
+                            {"type": "cumbia", "level": 0.54, "cumbia": {"kind": "guache", "cadence": 0.58, "bite": 0.46, "cedar": 0.54, "plaza": 0.54, "sustain": 0.60, "spread": 0.64}},
+                        ],
+                        "amp": "a=2ms d=135ms s=0.70 r=130ms",
                     },
+                    "fx": ["filter kind=lp cutoff=6200Hz"],
                 },
                 "score": t_riq.text(),
             },
             {
-                "name": "scherzo-maloya-kayamb-surge",
-                "gain": "-7.0dB",
+                "name": "scherzo-forro-triangulo-axatse",
+                "gain": "-10.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "maloya-kayamb",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "kayamb", "sway": 0.68, "strike": 0.62, "gourd": 0.66, "veranda": 0.58, "sustain": 0.68, "spread": 0.70}}],
-                        "amp": "a=3ms d=150ms s=0.76 r=140ms",
+                        "layers": [
+                            {"type": "forro", "level": 0.64, "forro": {"kind": "triangulo", "baiao": 0.58, "bite": 0.46, "cedar": 0.52, "sertao": 0.54, "sustain": 0.58, "spread": 0.66}},
+                            {"type": "palmwine", "level": 0.56, "palmwine": {"kind": "axatse", "lilt": 0.58, "bite": 0.46, "mahogany": 0.54, "verandah": 0.54, "sustain": 0.60, "spread": 0.64}},
+                        ],
+                        "amp": "a=2ms d=135ms s=0.70 r=130ms",
                     },
+                    "fx": ["filter kind=lp cutoff=6200Hz"],
                 },
                 "score": t_kanjira.text(),
             },
-            {"name": "atlas-taranta-calascione-anchor", "gain": "-7.0dB", "pan": 0.0, "patch": {"extends": "taranta-calascione"}, "score": t_pakhawaj.text()},
+            {"name": "atlas-mapuche-kultrun-anchor", "gain": "-6.8dB", "pan": 0.0, "patch": {"extends": "mapuche-kultrun"}, "score": t_pakhawaj.text()},
             {
-                "name": "atlas-bass-maloya-rouler",
+                "name": "atlas-bass-forro-zabumba",
                 "gain": "-0.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "maloya-rouler",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.82},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "maloya", "level": 0.64, "maloya": {"kind": "rouler", "sway": 0.66, "strike": 0.62, "gourd": 0.70, "veranda": 0.54, "sustain": 0.74, "spread": 0.44}},
+                            {"type": "forro", "level": 0.60, "forro": {"kind": "zabumba", "baiao": 0.60, "bite": 0.56, "cedar": 0.62, "sertao": 0.52, "sustain": 0.66, "spread": 0.44}},
                         ],
                         "amp": "a=4ms d=180ms s=0.86 r=140ms",
                     },
                 },
                 "score": t_bass.text(),
             },
-            {"name": "atlas-kit-compex", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84"]}, "score": t_kit.text()},
+            {
+                "name": "atlas-kit-compex",
+                "gain": "-3.2dB",
+                "pan": 0.0,
+                "patch": {
+                    "extends": "drumbox-tr909",
+                    "fx": ["limitbox kind=compex drive=0.64 release=0.46 tone=0.66 iron=0.68 spread=0.46 mix=0.78"],
+                },
+                "score": t_kit.text(),
+            },
         ],
         "master": {
             "gain": "0.0dB",
