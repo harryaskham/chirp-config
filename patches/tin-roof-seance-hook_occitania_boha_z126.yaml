@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "occitania": {
+     "bite": 0.52,
+     "breath": 0.58,
+     "mistral": 0.18,
+     "spread": 0.54,
+     "sustain": 0.44
+    },
+    "type": "occitania"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v14 (track hook_occitania_boha_z126): every extends and override resolved, so it stands by itself."
+}

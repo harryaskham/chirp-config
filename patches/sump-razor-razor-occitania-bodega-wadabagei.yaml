@@ -1,8 +1,8 @@
 {
- "about": "Montagne Noire goatskin giant bagpipe with warm deep bass drone (opt-in LayerKind::Occitania, non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track razor-occitania-bodega-wadabagei): every extends and override resolved, so it stands by itself.",
+ "about": "Montagne Noire goatskin giant bagpipe with warm deep bass drone (opt-in LayerKind::Occitania, non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v11 (track razor-occitania-bodega-wadabagei): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
-   "cutoff": "240Hz",
+   "cutoff": "320Hz",
    "kind": "hp",
    "type": "filter"
   },
@@ -19,6 +19,11 @@
    "tone": 0.54,
    "type": "lofibox",
    "wobble": 0.82
+  },
+  {
+   "cutoff": "380Hz",
+   "kind": "hp",
+   "type": "filter"
   }
  ],
  "play": {
@@ -27,13 +32,13 @@
  "synth": {
   "amp": {
    "a": "3ms",
-   "d": "105ms",
+   "d": "95ms",
    "r": "9ms",
-   "s": 0.9
+   "s": 0.88
   },
   "layers": [
    {
-    "level": 0.72,
+    "level": 0.68,
     "occitania": {
      "bite": 0.5,
      "breath": 0.58,
@@ -41,7 +46,7 @@
      "kind": "bodega",
      "mistral": 0.24,
      "spread": 0.48,
-     "sustain": 0.5
+     "sustain": 0.46
     },
     "type": "occitania"
    },
@@ -51,10 +56,21 @@
      "bite": 0.54,
      "kind": "wadabagei",
      "spread": 0.5,
-     "sustain": 0.48
+     "sustain": 0.44
     },
-    "level": 0.48,
+    "level": 0.46,
     "type": "garifuna"
+   },
+   {
+    "level": 0.34,
+    "nyabinghi": {
+     "bite": 0.5,
+     "kind": "abeng",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "yard": 0.24
+    },
+    "type": "nyabinghi"
    }
   ]
  }

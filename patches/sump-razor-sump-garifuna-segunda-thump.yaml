@@ -1,4 +1,5 @@
 {
+ "about": "Belize/Honduras Garifuna solid-mahogany bass heartbeat drum with warm low snare-cord hum. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v11 (track sump-garifuna-segunda-thump): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
    "cutoff": "85Hz",
@@ -16,9 +17,9 @@
  "synth": {
   "amp": {
    "a": "4ms",
-   "d": "72ms",
-   "r": "12ms",
-   "s": 0.6
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
   },
   "layers": [
    {
@@ -28,11 +29,22 @@
      "mahogany": 0.6,
      "punta": 0.6,
      "spread": 0.2,
-     "sustain": 0.28
+     "sustain": 0.26
     },
+    "level": 0.78,
+    "type": "garifuna"
+   },
+   {
+    "garifuna": {
+     "beach": 0.22,
+     "kind": "primera",
+     "punta": 0.58,
+     "spread": 0.3,
+     "sustain": 0.24
+    },
+    "level": 0.34,
     "type": "garifuna"
    }
   ]
- },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track sump-garifuna-segunda-thump): every extends and override resolved, so it stands by itself."
+ }
 }

@@ -1,0 +1,76 @@
+{
+ "about": "Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v20 (track bramble-garifuna-wadabagei-walkie): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "walkie",
+   "mix": 0.62,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.48,
+   "mix": 0.56,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.6,
+   "type": "lofibox",
+   "wobble": 0.54
+  },
+  {
+   "cutoff": "460Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "460Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4200Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "80ms",
+   "r": "64ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "garifuna": {
+     "beach": 0.24,
+     "bite": 0.48,
+     "kind": "wadabagei",
+     "mahogany": 0.54,
+     "punta": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.72,
+    "type": "garifuna"
+   },
+   {
+    "level": 0.44,
+    "nyabinghi": {
+     "bite": 0.48,
+     "cedar": 0.52,
+     "chant": 0.5,
+     "kind": "abeng",
+     "spread": 0.54,
+     "sustain": 0.42,
+     "yard": 0.24
+    },
+    "type": "nyabinghi"
+   }
+  ]
+ }
+}

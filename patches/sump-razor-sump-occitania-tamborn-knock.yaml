@@ -1,13 +1,13 @@
 {
- "about": "Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track sump-occitania-tamborn-knock): every extends and override resolved, so it stands by itself.",
+ "about": "Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v11 (track sump-occitania-tamborn-knock): every extends and override resolved, so it stands by itself.",
  "fx": [
   {
-   "cutoff": "110Hz",
+   "cutoff": "340Hz",
    "kind": "hp",
    "type": "filter"
   },
   {
-   "cutoff": "2200Hz",
+   "cutoff": "2400Hz",
    "type": "filter"
   }
  ],
@@ -17,12 +17,13 @@
  "synth": {
   "amp": {
    "a": "2ms",
-   "d": "68ms",
+   "d": "60ms",
    "r": "10ms",
-   "s": 0.52
+   "s": 0.46
   },
   "layers": [
    {
+    "level": 0.76,
     "occitania": {
      "bite": 0.54,
      "breath": 0.6,
@@ -30,9 +31,35 @@
      "kind": "tamborn",
      "mistral": 0.24,
      "spread": 0.38,
-     "sustain": 0.28
+     "sustain": 0.26
     },
     "type": "occitania"
+   },
+   {
+    "level": 0.34,
+    "nyabinghi": {
+     "bite": 0.56,
+     "cedar": 0.56,
+     "chant": 0.54,
+     "kind": "repeater",
+     "spread": 0.42,
+     "sustain": 0.24,
+     "yard": 0.22
+    },
+    "type": "nyabinghi"
+   },
+   {
+    "garifuna": {
+     "beach": 0.22,
+     "bite": 0.54,
+     "kind": "carapacho",
+     "mahogany": 0.54,
+     "punta": 0.54,
+     "spread": 0.44,
+     "sustain": 0.24
+    },
+    "level": 0.28,
+    "type": "garifuna"
    }
   ]
  }

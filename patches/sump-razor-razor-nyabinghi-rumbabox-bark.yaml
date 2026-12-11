@@ -1,4 +1,5 @@
 {
+ "about": "Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v11 (track razor-nyabinghi-rumbabox-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
  "fx": [
   {
    "cutoff": "360Hz",
@@ -26,24 +27,31 @@
  "synth": {
   "amp": {
    "a": "3ms",
-   "d": "110ms",
+   "d": "95ms",
    "r": "9ms",
-   "s": 0.92
+   "s": 0.88
   },
   "layers": [
    {
     "nyabinghi": {
      "bite": 0.56,
      "cedar": 0.58,
-     "chant": 0.58,
+     "chant": {
+      "mod": [
+       {
+        "amount": 0.26,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.48
+     },
      "kind": "rumbabox",
      "spread": 0.48,
-     "sustain": 0.52,
+     "sustain": 0.46,
      "yard": 0.22
     },
     "type": "nyabinghi"
    }
   ]
- },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v10 (track razor-nyabinghi-rumbabox-bark): every extends and override resolved, so it stands by itself."
+ }
 }
