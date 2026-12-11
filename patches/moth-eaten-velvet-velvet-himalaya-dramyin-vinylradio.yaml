@@ -1,0 +1,58 @@
+{
+ "about": "Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v18 (track velvet-himalaya-dramyin-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.56,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4200Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "80ms",
+   "r": "66ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "himalaya": {
+     "bite": 0.52,
+     "breath": 0.6,
+     "ornament": 0.46,
+     "ridge": 0.24,
+     "spread": 0.56,
+     "sustain": 0.44
+    },
+    "type": "himalaya"
+   }
+  ]
+ }
+}

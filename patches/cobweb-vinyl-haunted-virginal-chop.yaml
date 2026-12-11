@@ -22,6 +22,11 @@
    "tone": 0.54,
    "type": "lofibox",
    "wobble": 0.74
+  },
+  {
+   "cutoff": "380Hz",
+   "kind": "hp",
+   "type": "filter"
   }
  ],
  "play": {
@@ -31,7 +36,7 @@
   "amp": {
    "a": "2ms",
    "d": "110ms",
-   "r": "12ms",
+   "r": "38ms",
    "s": 0.88
   },
   "layers": [
@@ -56,5 +61,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track haunted-virginal-chop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ql`): give the track that plays it `auto: {ql: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v20 (track haunted-virginal-chop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ql`): give the track that plays it `auto: {ql: \u2026}`, as the song does."
 }

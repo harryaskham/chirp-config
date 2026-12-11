@@ -1,22 +1,31 @@
 {
  "fx": [
   {
-   "drive": 0.5,
-   "env_amt": 0.44,
+   "cutoff": 0.62,
+   "drive": 0.48,
+   "env_amt": 0.42,
    "kind": "otoboum",
-   "mix": 0.46,
-   "res": 0.36,
+   "mix": 0.42,
+   "res": 0.34,
    "spread": 0.22,
    "type": "heatbox"
   },
   {
-   "drive": 0.68,
+   "drive": 0.64,
+   "iron": 0.7,
    "kind": "compex",
-   "mix": 0.76,
-   "release": 0.38,
+   "mix": 0.52,
+   "release": 0.14,
    "spread": 0.18,
-   "tone": 0.68,
+   "tone": 0.66,
    "type": "limitbox"
+  },
+  {
+   "cutoff": "220Hz",
+   "gain": "-11.5dB",
+   "kind": "peak",
+   "q": 0.65,
+   "type": "filter"
   }
  ],
  "play": {
@@ -25,24 +34,24 @@
  "synth": {
   "amp": {
    "a": "1ms",
-   "d": "100ms",
-   "r": "22ms",
-   "s": 0.58
+   "d": "36ms",
+   "r": "10ms",
+   "s": 0.12
   },
   "layers": [
    {
     "cratekit": {
      "grit": 0.14,
      "kind": "asr10",
-     "room": 0.48,
+     "room": 0.16,
      "snap": 0.72,
      "spread": 0.24,
-     "sub": 0.86,
+     "sub": 0.84,
      "tune": 0.42
     },
     "type": "cratekit"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v13 (track swamp-crate-asr10-otoboum): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v18 (track swamp-crate-asr10-otoboum): every extends and override resolved, so it stands by itself."
 }

@@ -11,13 +11,21 @@
    "type": "heatbox"
   },
   {
-   "drive": 0.68,
+   "drive": 0.64,
+   "iron": 0.7,
    "kind": "compex",
-   "mix": 0.76,
-   "release": 0.38,
+   "mix": 0.54,
+   "release": 0.14,
    "spread": 0.18,
    "tone": 0.66,
    "type": "limitbox"
+  },
+  {
+   "cutoff": "220Hz",
+   "gain": "-11.5dB",
+   "kind": "peak",
+   "q": 0.65,
+   "type": "filter"
   }
  ],
  "play": {
@@ -26,24 +34,24 @@
  "synth": {
   "amp": {
    "a": "1ms",
-   "d": "100ms",
-   "r": "22ms",
-   "s": 0.58
+   "d": "36ms",
+   "r": "10ms",
+   "s": 0.12
   },
   "layers": [
    {
     "cratekit": {
      "grit": 0.24,
      "kind": "swampkit",
-     "room": 0.44,
-     "snap": 0.74,
+     "room": 0.16,
+     "snap": 0.76,
      "spread": 0.24,
-     "sub": 0.88,
+     "sub": 0.86,
      "tune": 0.4
     },
     "type": "cratekit"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track boom-crate-swampkit-otoboum): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v20 (track boom-crate-swampkit-otoboum): every extends and override resolved, so it stands by itself."
 }

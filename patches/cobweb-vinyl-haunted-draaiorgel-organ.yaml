@@ -1,6 +1,11 @@
 {
  "fx": [
   {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
    "drive": 0.42,
    "high": 0.56,
    "kind": "rotaryiso",
@@ -59,5 +64,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track haunted-draaiorgel-organ): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`reg`): give the track that plays it `auto: {reg: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v20 (track haunted-draaiorgel-organ): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`reg`): give the track that plays it `auto: {reg: \u2026}`, as the song does."
 }

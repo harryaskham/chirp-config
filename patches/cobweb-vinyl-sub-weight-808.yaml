@@ -1,15 +1,6 @@
 {
  "fx": [
   {
-   "cutoff": "36Hz",
-   "kind": "hp",
-   "type": "filter"
-  },
-  {
-   "cutoff": "130Hz",
-   "type": "filter"
-  },
-  {
    "air": 0.18,
    "body": 0.72,
    "drive": 0.58,
@@ -18,6 +9,15 @@
    "pad": 0.08,
    "spread": 0.0,
    "type": "dibox"
+  },
+  {
+   "cutoff": "42Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "84Hz",
+   "type": "filter"
   }
  ],
  "play": {
@@ -25,20 +25,20 @@
  },
  "synth": {
   "amp": {
-   "a": "5ms",
-   "d": "120ms",
-   "r": "32ms",
-   "s": 0.86
+   "a": "4ms",
+   "d": "82ms",
+   "r": "20ms",
+   "s": 0.68
   },
   "layers": [
    {
-    "level": 0.9
+    "level": 0.94
    },
    {
-    "level": 0.28,
+    "level": 0.16,
     "wave": "triangle"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track sub-weight-808): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v20 (track sub-weight-808): every extends and override resolved, so it stands by itself."
 }

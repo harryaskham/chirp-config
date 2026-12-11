@@ -62,43 +62,45 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200) |  |
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v13 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts) |  |
-| `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v6 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
-| `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v14 (track beatswitch-tangentpiano) |  |
-| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v14 (track boom-crate-swampkit-otoboum) |  |
-| `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
-| `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v14 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v17 (track cellar-talkdrum-sabar-shekere) |  |
-| `cobweb-vinyl-cobweb-cumbia-gaitahembra-walkie` | Cobweb Vinyl v17 (track cobweb-cumbia-gaitahembra-walkie) | Colombian *cardon* cactus-stalk and beeswax-head *gaita hembra* mournful vertical duct flute (`type: cumbia`, `kind: gaitahembra`). |
-| `cobweb-vinyl-cobweb-forro-sanfona-chop` | Cobweb Vinyl v17 (track cobweb-forro-sanfona-chop) | Eight-bass Northeastern *pe-de-bode* diatonic button accordion with dry bellows push (`type: forro`, `kind: sanfona`). |
-| `cobweb-vinyl-cobweb-mapuche-erke-chop` | Cobweb Vinyl v17 (track cobweb-mapuche-erke-chop) | Andean/Patagonian erke long cane natural horn with deep warm open-air fundamental & dark overtone growl (non-max defaults). |
-| `cobweb-vinyl-cobweb-mapuche-trutruka-vinylradio` | Cobweb Vinyl v17 (track cobweb-mapuche-trutruka-vinylradio) | Mapuche trutruka coiled colihue-bamboo & cow-horn natural trumpet (warm breathy brass overtones, non-max defaults). |
-| `cobweb-vinyl-cobweb-palmwine-seprewa-mediumwave` | Cobweb Vinyl v17 (track cobweb-palmwine-seprewa-mediumwave) | Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`). |
-| `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v17 (track concrete-phonogene-drone) |  |
-| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v14 (track dusty-crate-dustbreak-heat) |  |
-| `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v14 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
-| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v14 (track haunted-draaiorgel-organ) |  |
-| `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v14 (track haunted-virginal-chop) |  |
-| `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v17 (track noir-harmonmute-stabs) |  |
-| `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v14 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
-| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v14 (track sub-weight-808) |  |
-| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v13 (track cellar-talharpa-warped) |  |
-| `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v13 (track fado-portuguesa-quote) |  |
-| `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v13 (track french-ondioline-lead) |  |
-| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v14 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
-| `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v13 (track hypnotic-pungi-reed) |  |
-| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v13 (track swamp-bassclarinet-echorec) |  |
-| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v13 (track swamp-crate-asr10-otoboum) |  |
-| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v13 (track swamp-crate-jazzbrush-mutator) |  |
-| `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v13 (track swamp-dobro-slide) |  |
-| `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v13 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v16 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-cumbia-alegre-dubcast` | Moth-Eaten Velvet v16 (track velvet-cumbia-alegre-dubcast) | Hand-carved hollowed-palm *tambor alegre* solo talking hand drum with pitch-bent open tone and palm slap (`type: cumbia`, `kind: alegre`). |
-| `moth-eaten-velvet-velvet-forro-rabeca-mediumwave` | Moth-Eaten Velvet v16 (track velvet-forro-rabeca-mediumwave) | Rustic hand-carved Northeastern *rabeca* folk fiddle with raw horsehair drone bite (`type: forro`, `kind: rabeca`). |
-| `moth-eaten-velvet-velvet-mapuche-erke-chop` | Moth-Eaten Velvet v16 (track velvet-mapuche-erke-chop) | Andean/Patagonian erke long cane natural horn with deep warm open-air fundamental & dark overtone growl (non-max defaults). |
-| `moth-eaten-velvet-velvet-mapuche-pifilka-vinylradio` | Moth-Eaten Velvet v16 (track velvet-mapuche-pifilka-vinylradio) | Mapuche pifilka vertical stopped-bore wooden whistle flute with pure breathy overblow & ceremonial chiff (non-max defaults). |
-| `moth-eaten-velvet-velvet-palmwine-seprewa-chop` | Moth-Eaten Velvet v16 (track velvet-palmwine-seprewa-chop) | Ghanaian Akan 10-to-14 string skin-box harp-lute with two-thumb palm-wine sparkle (`type: palmwine`, `kind: seprewa`). |
-| `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v13 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
+| `cobweb-vinyl-alley-bass-noble` | Cobweb Vinyl v20 (track alley-bass-noble) | 1969 Ampeg SVT 6x6550 tube head + 8x10 cabinet rock bass rig over P-Bass (Engine Climb #75). |
+| `cobweb-vinyl-beatswitch-tangentpiano` | Cobweb Vinyl v20 (track beatswitch-tangentpiano) |  |
+| `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v20 (track boom-crate-swampkit-otoboum) |  |
+| `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v20 (track cellar-flexatone-gliss) |  |
+| `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v20 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
+| `cobweb-vinyl-cobweb-himalaya-dramyin-vinylradio` | Cobweb Vinyl v20 (track cobweb-himalaya-dramyin-vinylradio) | Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults). |
+| `cobweb-vinyl-cobweb-himalaya-piwang-chop` | Cobweb Vinyl v20 (track cobweb-himalaya-piwang-chop) | Tibetan/Bhutanese piwang two-string horsehair spike fiddle with lyrical mountain vibrato (non-max defaults). |
+| `cobweb-vinyl-cobweb-kandy-horanawa-walkie` | Cobweb Vinyl v20 (track cobweb-kandy-horanawa-walkie) | Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`). |
+| `cobweb-vinyl-cobweb-sahara-ardin-chop` | Cobweb Vinyl v20 (track cobweb-sahara-ardin-chop) | Mauritanian women's 12-string calabash-resonator arched harp with shimmering gourd overtones (non-max defaults). |
+| `cobweb-vinyl-cobweb-sahara-tehardent-mediumwave` | Cobweb Vinyl v20 (track cobweb-sahara-tehardent-mediumwave) | Tuareg three-string desert blues lute with biting open-desert drone twang & micro-slides (non-max defaults). |
+| `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
+| `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
+| `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
+| `cobweb-vinyl-haunted-draaiorgel-organ` | Cobweb Vinyl v20 (track haunted-draaiorgel-organ) |  |
+| `cobweb-vinyl-haunted-virginal-chop` | Cobweb Vinyl v20 (track haunted-virginal-chop) |  |
+| `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v20 (track noir-harmonmute-stabs) |  |
+| `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v20 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
+| `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v20 (track sub-weight-808) |  |
+| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v18 (track cellar-talharpa-warped) |  |
+| `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v18 (track fado-portuguesa-quote) |  |
+| `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v18 (track french-ondioline-lead) |  |
+| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v18 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
+| `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v18 (track hypnotic-pungi-reed) |  |
+| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v18 (track swamp-bassclarinet-echorec) |  |
+| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v18 (track swamp-crate-asr10-otoboum) |  |
+| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v18 (track swamp-crate-jazzbrush-mutator) |  |
+| `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
+| `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v18 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
+| `moth-eaten-velvet-velvet-himalaya-dramyin-vinylradio` | Moth-Eaten Velvet v18 (track velvet-himalaya-dramyin-vinylradio) | Tibetan/Bhutanese dramyin seven-string fretless folk lute with hollow skin belly & open fifth snap (non-max defaults). |
+| `moth-eaten-velvet-velvet-himalaya-gyaling-mediumwave` | Moth-Eaten Velvet v18 (track velvet-himalaya-gyaling-mediumwave) | Tibetan monastic gyaling conical double-reed shawm with cutting ridge projection (non-max defaults). |
+| `moth-eaten-velvet-velvet-kandy-horanawa-chop` | Moth-Eaten Velvet v18 (track velvet-kandy-horanawa-chop) | Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) with ceremonial pitch glide (`type: kandy`, `kind: horanawa`). |
+| `moth-eaten-velvet-velvet-sahara-tehardent-dubcast` | Moth-Eaten Velvet v18 (track velvet-sahara-tehardent-dubcast) | Tuareg three-string desert blues lute with biting open-desert drone twang & micro-slides (non-max defaults). |
+| `moth-eaten-velvet-velvet-sahara-tidinit-chop` | Moth-Eaten Velvet v18 (track velvet-sahara-tidinit-chop) | Mauritanian griot four-string carved-wood lute with warm percussive skin belly (non-max defaults). |
+| `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
+| `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
