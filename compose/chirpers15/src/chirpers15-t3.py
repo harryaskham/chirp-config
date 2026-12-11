@@ -276,11 +276,13 @@ def build_song() -> dict:
             t_808.seek(b0 + off)
             t_808.add(note, 0.20, v)
         for off, note, v in [
-            (0.0, "F#4", 0.72), (0.58, "F#4", 0.48), (1.05, "D3,F#4", 0.94), (1.60, "F#4", 0.52),
-            (2.03, "F#4", 0.70), (2.56, "F#4", 0.46), (3.05, "D3,F#4", 0.96), (3.62, "A4", 0.60),
+            (0.0, "F#4", 0.66), (0.58, "F#4", 0.42), (1.05, "D3,F#4", 0.94), (1.60, "F#4", 0.46),
+            (2.03, "F#4", 0.64), (2.56, "F#4", 0.40), (3.05, "D3,F#4", 0.96), (3.62, "A4", 0.54),
         ]:
+            if bar % 2 == 1 and off in (0.58, 1.60, 2.56):
+                continue
             t_909.seek(b0 + off)
-            t_909.add(note, 0.20, v)
+            t_909.add(note, 0.16, v)
         for off, p, v in [(0.34, "D4", 0.58), (0.79, "G3", 0.60), (1.74, "D4", 0.62), (2.38, "G3", 0.58), (3.37, "G3", 0.62), (3.73, "D4", 0.56)]:
             t_perc.seek(b0 + off)
             t_perc.add(p, 0.20, v)
@@ -318,7 +320,7 @@ def build_song() -> dict:
         t_clarsach.add(s1_ch[bar], 2.2, 0.56)
     for bar in range(0, 6, 2):
         t_talharpa.seek(S1 + bar * 5 + 0.5)
-        t_talharpa.add(["B3", "G3", "F#3"][bar // 2], 7.8, 0.58)
+        t_talharpa.add(["B3", "G3", "F#3"][bar // 2], 5.4, 0.58)
     for bar in (1, 3, 5):
         t_suling.seek(S1 + bar * 5 + 1.0)
         t_suling.add(["F#5", "G#5", "E5"][(bar - 1) // 2], 3.2, 0.54)
@@ -366,9 +368,9 @@ def build_song() -> dict:
     for bar in range(0, 16, 4):
         b0 = S2 + bar * 4
         t_clarsach.seek(b0 + 2.5)
-        t_clarsach.add("F#4,B4" if (bar // 4) % 2 == 0 else "E4,A4", 1.3, 0.62)
+        t_clarsach.add("F#4,B4" if (bar // 4) % 2 == 0 else "E4,A4", 0.42, 0.66)
         t_clarsach.seek(b0 + 6.5)
-        t_clarsach.add("D4,G#4" if (bar // 4) % 2 == 0 else "C#4,F#4", 1.1, 0.58)
+        t_clarsach.add("D4,G#4" if (bar // 4) % 2 == 0 else "C#4,F#4", 0.36, 0.62)
 
     # S3 (6/4 Velvet Haze, 7 bars, G# Melodic Minor): suling bamboo melody + Gothic clavicytherium + clarsach!
     s3_ch = ["G#3,B3,D#4,F#4", "C#3,E#3,G#3,B3", "E3,G#3,B3,D#4", "D#3,F##3,A#3,C#4"]
@@ -380,7 +382,7 @@ def build_song() -> dict:
         pos = b0 + 0.4
         for p, d in notes:
             t_suling.seek(pos)
-            t_suling.add(p, d * 0.84, 0.66)
+            t_suling.add(p, round(d * 0.64, 3), 0.68)
             pos += d
 
     # S4 (B beat-switch, 86 bpm 4/4, 15 bars): portuguesa quotes t1's b2 Cobweb hook transposed to B Phrygian + laud + clav!
@@ -411,13 +413,15 @@ def build_song() -> dict:
                 t_laud.add(b_ch[bar % 4], d, v)
         if bar % 2 == 0:
             t_clav.seek(b0 + 0.5)
-            t_clav.add(["E4,B4", "F#4,C#5", "C4,G4", "B3,F#4"][(bar // 2) % 4], 1.4, 0.54)
+            t_clav.add(["E4,B4", "F#4,C#5", "C4,G4", "B3,F#4"][(bar // 2) % 4], 0.44, 0.60)
 
     # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars): stacked talharpa, muselar, pungi & laud!
     for rep in range(6):
         b0 = S5 + rep * 8
         cell = swamp_hook if rep % 2 == 0 else swamp_hook_alt
         for off, p, d, v in cell:
+            if rep % 2 == 1 and off >= 4.0 and off < 7.2:
+                continue
             if rep == 5 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
@@ -433,7 +437,7 @@ def build_song() -> dict:
         t_pungi.seek(b0 + 1.56)
         t_pungi.add(["F#4", "G#4", "D4", "C#4"][(bar // 2) % 4], 0.52, 0.66)
         t_laud.seek(b0 + 0.5)
-        t_laud.add(["B4", "E5", "D5", "F#4"][(bar // 2) % 4], 1.25, 0.64)
+        t_laud.add(["B4", "E5", "D5", "F#4"][(bar // 2) % 4], 0.42, 0.68)
 
     # S6 (74 bpm 5/4 slow-down coda, 28 beats — ends by beat 262 for silent tail!)
     for bar in range(3):
@@ -477,7 +481,7 @@ def build_song() -> dict:
     # 1. glassharp-glassharp haunted wineglass halos across S3 6/4 haze (7 bars of 6) & S6 5/4 coda
     for bar, ch in [(0, "B4,F#5"), (2, "C#5,G#5"), (4, "A4,E5"), (6, "B4,D5")]:
         t_gharp.seek(S3 + bar * 6)
-        t_gharp.add(ch, 3.4 if bar < 6 else 2.8, 0.44)
+        t_gharp.add(ch, 3.0 if bar < 6 else 2.6, 0.46)
     t_gharp.seek(S6)
     t_gharp.add("B4,F#5", 7.5, 0.22)
 
@@ -494,17 +498,17 @@ def build_song() -> dict:
     # Cavernous wooden bass-clarinet cellar responses (S2, S3 6/4 haze, S5) through Binson Echorec
     for bar, p1, p2 in [(1, "B2", "Bb2"), (3, "C#3", "C3"), (5, "D3", "C#3"), (7, "A2", "G#2"), (9, "B2", "Bb2"), (11, "G#2", "G2"), (13, "F#2", "F2"), (15, "A2", "G#2")]:
         t_bclar.seek(S2 + bar * 4 + 1.25)
-        t_bclar.add(p1, 1.35, 0.56)
+        t_bclar.add(p1, 0.46, 0.62)
         t_bclar.seek(S2 + bar * 4 + 2.75)
-        t_bclar.add(p2, 1.15, 0.46)
+        t_bclar.add(p2, 0.38, 0.52)
     for bar, p in [(1, "G#2"), (3, "B2"), (5, "F#2")]:
         t_bclar.seek(S3 + bar * 6 + 2.0)
-        t_bclar.add(p, 3.6, 0.46)
+        t_bclar.add(p, 2.8, 0.48)
     for bar, p1, p2 in [(1, "B2", "Bb2"), (3, "D3", "C#3"), (5, "C#3", "C3"), (7, "G#2", "G2"), (9, "F#2", "F2"), (11, "B2", "A2")]:
         t_bclar.seek(S5 + bar * 4 + 1.25)
-        t_bclar.add(p1, 1.35, 0.56)
+        t_bclar.add(p1, 0.46, 0.62)
         t_bclar.seek(S5 + bar * 4 + 2.75)
-        t_bclar.add(p2, 1.15, 0.46)
+        t_bclar.add(p2, 0.38, 0.52)
 
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
@@ -519,7 +523,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v16 ('Moth-Eaten Velvet') on live z124 pin 64679dba (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v17 ('Moth-Eaten Velvet') on live z124 pin 64679dba (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -908,7 +912,7 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=345Hz q=1.15 gain=-9.0dB",
                 "filter kind=peak cutoff=750Hz q=1.10 gain=-3.0dB",
                 "filter kind=peak cutoff=1620Hz q=1.10 gain=0.8dB",
-                "filter kind=highshelf cutoff=2900Hz gain=-7.4dB",
+                "filter kind=highshelf cutoff=2500Hz gain=-8.2dB",
                 "filter kind=highshelf cutoff=8000Hz gain=-1.4dB",
                 "limiter ceiling=-1.0dB",
             ],
