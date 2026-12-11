@@ -10545,7 +10545,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — Dohel & Kalyuka Drift",
+      "reference": "chirpers — Waza & Pattala Drift",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10566,7 +10566,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Dohel & Kalyuka Drift",
+        "title": "Waza & Pattala Drift",
         "track": 8,
         "year": 2026
       },
