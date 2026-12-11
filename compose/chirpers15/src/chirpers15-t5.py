@@ -503,7 +503,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v15 ('Bramble & Brass') on live z123 pin a397d3d9 (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v16 ('Bramble & Brass') on live z124 pin 64679dba (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -609,8 +609,9 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
-                            {"type": "maloya", "level": 0.44, "maloya": {"kind": "rouler", "sway": 0.68, "strike": 0.64, "gourd": 0.70, "veranda": 0.22, "sustain": 0.44, "spread": 0.52}},
-                            {"type": "taranta", "level": 0.44, "taranta": {"kind": "tammorra", "bellows": 0.68, "trill": 0.50, "bite": 0.56, "piazza": 0.24, "sustain": 0.42, "spread": 0.58}},
+                            {"type": "mapuche", "level": 0.44, "mapuche": {"kind": "kultrun", "breath": 0.62, "tremor": 0.48, "grit": 0.48, "andes": 0.24, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "cumbia", "level": 0.38, "cumbia": {"kind": "tambora", "cadence": 0.60, "bite": 0.56, "cedar": 0.56, "plaza": 0.22, "sustain": 0.42, "spread": 0.56}},
+                            {"type": "forro", "level": 0.34, "forro": {"kind": "zabumba", "baiao": 0.58, "bite": 0.54, "cedar": 0.58, "sertao": 0.22, "sustain": 0.42, "spread": 0.52}},
                         ],
                         "amp": "a=1ms d=90ms s=0.62 r=18ms",
                     },
@@ -646,17 +647,17 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-taranta-organetto-piratefm",
+                "name": "bramble-mapuche-trutruka-piratefm",
                 "gain": "-5.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "taranta-organetto",
+                    "extends": "mapuche-trutruka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "organetto", "bellows": 0.70, "trill": 0.54, "bite": 0.52, "piazza": 0.24, "sustain": 0.54, "spread": 0.56},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "trutruka", "breath": 0.66, "tremor": 0.46, "grit": 0.48, "andes": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=4ms d=115ms s=0.90 r=14ms",
+                        "amp": "a=6ms d=115ms s=0.90 r=14ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=5000Hz",
@@ -667,15 +668,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-greatlakes-marovany-walkie",
+                "name": "bramble-palmwine-gome-walkie",
                 "gain": "-4.6dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "greatlakes-marovany",
+                    "extends": "palmwine-gome",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "marovany", "bow": 0.68, "gourd": 0.62, "buzz": 0.54, "savanna": 0.24, "sustain": 0.54, "spread": 0.58},
+                            "type": "palmwine",
+                            "palmwine": {"kind": "gome", "lilt": 0.62, "bite": 0.58, "mahogany": 0.62, "verandah": 0.24, "sustain": 0.52, "spread": 0.54},
                         }],
                         "amp": "a=3ms d=115ms s=0.88 r=14ms",
                     },
@@ -688,17 +689,17 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-taranta-cetera-chop",
+                "name": "bramble-forro-sanfona-chop",
                 "gain": "-4.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "taranta-cetera",
+                    "extends": "forro-sanfona",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "cetera", "bellows": 0.68, "trill": 0.56, "bite": 0.56, "piazza": 0.24, "sustain": 0.54, "spread": 0.60},
+                            "type": "forro",
+                            "forro": {"kind": "sanfona", "baiao": 0.62, "bite": 0.54, "cedar": 0.58, "sertao": 0.24, "sustain": 0.54, "spread": 0.58},
                         }],
-                        "amp": "a=3ms d=115ms s=0.88 r=14ms",
+                        "amp": "a=4ms d=115ms s=0.88 r=14ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=5200Hz",
@@ -708,17 +709,17 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-greatlakes-uhadi-chop",
+                "name": "bramble-mapuche-erke-chop",
                 "gain": "-6.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "greatlakes-uhadi",
+                    "extends": "mapuche-erke",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "uhadi", "bow": 0.68, "gourd": 0.64, "buzz": 0.52, "savanna": 0.24, "sustain": 0.56, "spread": 0.58},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "erke", "breath": 0.62, "tremor": 0.46, "grit": 0.44, "andes": 0.24, "sustain": 0.56, "spread": 0.54},
                         }],
-                        "amp": "a=4ms d=120ms s=0.88 r=18ms",
+                        "amp": "a=6ms d=120ms s=0.88 r=18ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=4800Hz",
@@ -830,17 +831,17 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-maloya-bobre-dubcast",
+                "name": "bramble-cumbia-gaitahembra-dubcast",
                 "gain": "-2.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "maloya-bobre",
+                    "extends": "cumbia-gaitahembra",
                     "synth": {
                         "layers": [{
-                            "type": "maloya",
-                            "maloya": {"kind": "bobre", "sway": 0.68, "strike": 0.64, "gourd": 0.70, "veranda": 0.22, "sustain": 0.54, "spread": 0.58},
+                            "type": "cumbia",
+                            "cumbia": {"kind": "gaitahembra", "cadence": 0.60, "bite": 0.52, "cedar": 0.58, "plaza": 0.24, "sustain": 0.54, "spread": 0.56},
                         }],
-                        "amp": "a=3ms d=115ms s=0.88 r=16ms",
+                        "amp": "a=5ms d=115ms s=0.88 r=16ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=5000Hz",
