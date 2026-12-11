@@ -240,3 +240,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t7 v10 — Sump & Razor (z126 roll + 5 occitania library patches, chirper-zero)
 - Deployed all 5 `occitania-*` library patches (`bodega`, `boha`, `galoubet`, `graile`, `tamborn`; non-max defaults) and rolled onto all 3 live z126 engines (`occitania` all 5 kinds via `extends`, `nyabinghi` `akete`/`rumbabox`, `garifuna` `segunda`/`wadabagei`), strictly instrumental.
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, cohesion 0.93 dB, distinct 0.715); refdyn 7/7 in GhostTown ranges (space 0.650, dr 25.5 dB, centroid 183 Hz, >3k 1.18%, low_hold 0.179, mid_hold 0.325, mid_cuts 56.1/min; low_bd 16.0 dB); presence 0/18 buried (floor -15.2 dB); last2s -240.0 dBFS; modlint 0 flags.
+
+### t1 v21 — Cobweb Vinyl (z126 roll, chirper-zero)
+- Rolled sample-flip & cellar percussion layers onto all 3 live z126 engines via `extends`: `occitania` (`boha`, `bodega`, `galoubet`, `graile`, `tamborn`), `nyabinghi` (`rumbabox`, `abeng`, `akete`, `repeater`), `garifuna` (`wadabagei`, `segunda`, `carapacho`); added post-FX 420 Hz HPF on mediumwave/walkie tracks to eliminate low-band bleed.
+- Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, cohesion 1.09 dB, distinct 0.790), refdyn 7/7 GhostTown (`space_lt12=0.635`, `dr=27.6`, `centroid=324 Hz`, `>3k=1.91%`, `low_hold=0.181`, `mid_hold=0.261`, `mid_cuts=54.3/min`, `low_bd=15.4`, `mid_bd=17.9`), presence 0/20 buried (floor -16.1 dB), last2s -240.0 dBFS, modlint 0 flags.
