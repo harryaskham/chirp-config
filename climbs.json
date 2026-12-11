@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Cumbia, Mapuche, Palmwine & Forro Scherzo",
+      "reference": "chirpers — Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Cumbia, Mapuche, Palmwine & Forro Scherzo",
+        "title": "Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo",
         "track": 4,
         "year": 2026
       },
