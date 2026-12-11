@@ -5,7 +5,7 @@
     "album": "Demo Tape",
     "track": 7
   },
-  "about": "Demo Tape t7 v25 (live z128 pin 9ab26083): wires all 20/20 live z128 library patches via extends across mordvin-* x5 (torama, nyudi, garzi, shuvyr, kalyuka), smyrna-* x5 (toumbeleki, politiki, baglamas, santouri, zilia; SDE-3000 dub delay on politiki), dabke-* x5 (tablbaladi, yarghul, shabbaba, buzuq, mijwiz), and baloch-* x5 (dohel, suroz, dambura, doneli, benju) with non-max expressive defaults and live automation.",
+  "about": "Demo Tape t7 v26 (live z128 pin 9ab26083): adds 23rd SDE-3000 dub-echo suroz/shabbaba counter-voice (M1/M6 Kingston dub calls, M2b/M5b dotted-eighth UK 2-step counterpoint, M3 5-against-11 phasing melody, M4 Db-Phrygian sighs); wires all 20/20 live z128 library patches via extends across mordvin-* x5 (torama, nyudi, garzi, shuvyr, kalyuka), smyrna-* x5 (toumbeleki, politiki, baglamas, santouri, zilia; SDE-3000 dub delay on politiki), dabke-* x5 (tablbaladi, yarghul, shabbaba, buzuq, mijwiz), and baloch-* x5 (dohel, suroz, dambura, doneli, benju) with non-max expressive defaults and live automation.",
   "event_stable": true,
   "tempo": [
     {
@@ -820,6 +820,95 @@
         }
       },
       "score": "C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b F1/1.5b@0.92 R/0.75b F1/1.25b@0.86 R/0.5b F1/1.5b@0.92 R/0.75b F1/1.25b@0.86 R/0.5b G1/1.5b@0.92 R/0.75b G1/1.25b@0.86 R/0.5b G1/1.5b@0.92 R/0.75b G1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/113.35b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b C1/1.5b@0.90 R/0.75b C1/1.25b@0.82 R/0.5b C1/1.5b@0.90 R/0.75b C1/1.25b@0.82 R/0.5b Ab1/1.5b@0.90 R/0.75b Ab1/1.25b@0.82 R/0.5b Ab1/1.5b@0.90 R/0.75b Ab1/1.25b@0.82 R/0.5b F1/1.5b@0.90 R/0.75b F1/1.25b@0.82 R/0.5b F1/1.5b@0.77 R/0.75b F1/1.25b@0.71 R/0.5b G1/1.5b@0.65 R/0.75b G1/1.25b@0.59 R/0.5b G1/1.5b@0.52 R/0.75b G1/1.25b@0.48 R/0.5b C1/1.5b@0.40 R/0.75b C1/1.25b@0.36 R/12.5b"
+    },
+    {
+      "name": "dub-sde3000-baloch-suroz-dabke-shabbaba-echo",
+      "gain": "-4.6dB",
+      "pan": -0.28,
+      "patch": {
+        "extends": "baloch-suroz",
+        "synth": {
+          "layers": [
+            {
+              "type": "baloch",
+              "level": 0.62,
+              "baloch": {
+                "kind": "suroz",
+                "makran": 0.42,
+                "sustain": 0.58,
+                "spread": 0.56,
+                "zahirok": {
+                  "value": 0.48,
+                  "mod": [
+                    {
+                      "src": "auto.x",
+                      "amount": 0.24
+                    }
+                  ]
+                },
+                "bite": 0.5,
+                "mulberry": 0.56
+              }
+            },
+            {
+              "type": "dabke",
+              "level": 0.52,
+              "dabke": {
+                "kind": "shabbaba",
+                "levant": 0.42,
+                "sustain": 0.58,
+                "spread": 0.54,
+                "maqam": {
+                  "value": 0.48,
+                  "mod": [
+                    {
+                      "src": "auto.x",
+                      "amount": 0.22
+                    }
+                  ]
+                },
+                "bite": 0.48,
+                "cane": 0.56
+              }
+            }
+          ],
+          "amp": "a=8ms d=165ms s=0.76 r=165ms"
+        },
+        "fx": [
+          "echobox kind=sde3000 time=0.42 feedback=0.44 mod_depth=0.32 tone=0.62 spread=0.76 mix=0.44"
+        ]
+      },
+      "auto": {
+        "x": {
+          "points": [
+            [
+              "0b",
+              0.3
+            ],
+            [
+              "80b",
+              0.8
+            ],
+            [
+              "155b",
+              0.84
+            ],
+            [
+              "210b",
+              0.26
+            ],
+            [
+              "270b",
+              0.82
+            ],
+            [
+              "353b",
+              0.36
+            ]
+          ]
+        }
+      },
+      "score": "R/1.5b G4/0.65b@0.72 R/0.35b Eb4/0.55b@0.68 R/0.45b C4/0.45b@0.70 R/6.05b Ab4/0.75b@0.74 R/0.5b G4/0.6b@0.70 R/5.65b F4/0.6b@0.72 R/0.65b D4/0.55b@0.68 R/0.2b G4/0.45b@0.74 R/5.55b G4/0.65b@0.72 R/0.35b Eb4/0.55b@0.68 R/0.45b C4/0.45b@0.70 R/6.05b Ab4/0.75b@0.74 R/0.5b G4/0.6b@0.70 R/5.65b F4/0.6b@0.72 R/0.65b D4/0.55b@0.68 R/0.2b G4/0.45b@0.74 R/36.05b C5/0.52b@0.78 R/0.23b Bb4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.78 R/0.73b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.23b Bb4/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.73b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.73b Ab4/0.52b@0.78 R/0.23b G4/0.52b@0.70 R/0.23b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.78 R/0.73b Bb4/0.52b@0.70 R/0.23b C5/0.52b@0.70 R/0.23b Eb5/0.52b@0.78 R/0.23b D5/0.52b@0.70 R/0.73b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.78 R/0.23b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.70 R/0.73b F4/0.52b@0.78 R/0.23b Ab4/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.23b C5/0.52b@0.78 R/0.73b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.70 R/0.23b C5/0.52b@0.78 R/0.23b Bb4/0.52b@0.70 R/0.73b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.78 R/0.23b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.73b Bb4/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.23b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.78 R/0.73b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.23b Ab4/0.52b@0.78 R/0.23b G4/0.52b@0.70 R/24.23b Eb5/1.35b@0.74 R/1.15b C5/1.35b@0.66 R/1.15b Ab4/1.35b@0.74 R/1.15b Bb4/1.35b@0.66 R/1.15b G4/1.35b@0.74 R/1.15b F4/1.35b@0.66 R/1.15b Ab4/1.35b@0.74 R/1.15b C5/1.35b@0.66 R/1.15b D5/1.35b@0.74 R/1.15b Eb5/1.35b@0.66 R/1.15b Eb5/1.35b@0.74 R/1.15b C5/1.35b@0.66 R/1.15b Ab4/1.35b@0.74 R/1.15b Bb4/1.35b@0.66 R/1.15b G4/1.35b@0.74 R/1.15b F4/1.35b@0.66 R/1.15b Ab4/1.35b@0.74 R/1.15b C5/1.35b@0.66 R/1.15b D5/1.35b@0.74 R/1.15b Eb5/1.35b@0.66 R/1.15b Eb5/1.35b@0.74 R/1.15b C5/1.35b@0.66 R/3.15b Ab4/3.2b@0.24 R/5.8b Gb4/3.2b@0.24 R/5.8b F4/3.2b@0.24 R/5.8b Db4/3.2b@0.24 R/35.8b G4/0.52b@0.80 R/0.73b F4/0.52b@0.72 R/0.23b Ab4/0.52b@0.72 R/0.23b Bb4/0.52b@0.80 R/0.23b C5/0.52b@0.72 R/0.73b Eb5/0.52b@0.72 R/0.23b D5/0.52b@0.80 R/0.23b C5/0.52b@0.72 R/0.23b Bb4/0.52b@0.72 R/0.73b Ab4/0.52b@0.80 R/0.23b G4/0.52b@0.72 R/0.23b F4/0.52b@0.72 R/0.23b Ab4/0.52b@0.80 R/0.73b Bb4/0.52b@0.72 R/0.23b C5/0.52b@0.72 R/0.23b Eb5/0.52b@0.80 R/0.23b D5/0.52b@0.72 R/0.73b C5/0.52b@0.72 R/0.23b Bb4/0.52b@0.80 R/0.23b Ab4/0.52b@0.72 R/0.23b G4/0.52b@0.72 R/0.73b F4/0.52b@0.80 R/0.23b Ab4/0.52b@0.72 R/0.23b Bb4/0.52b@0.72 R/0.23b C5/0.52b@0.80 R/0.73b Eb5/0.52b@0.72 R/0.23b D5/0.52b@0.72 R/0.23b C5/0.52b@0.80 R/0.23b Bb4/0.52b@0.72 R/0.73b Ab4/0.52b@0.72 R/0.23b G4/0.52b@0.80 R/0.23b F4/0.52b@0.72 R/0.23b Ab4/0.52b@0.72 R/0.73b Bb4/0.52b@0.80 R/0.23b C5/0.52b@0.72 R/0.23b Eb5/0.52b@0.72 R/0.23b D5/0.52b@0.80 R/0.73b C5/0.52b@0.72 R/0.23b Bb4/0.52b@0.72 R/0.23b Ab4/0.52b@0.80 R/0.23b G4/0.52b@0.72 R/0.73b F4/0.52b@0.72 R/0.23b Ab4/0.52b@0.80 R/0.23b Bb4/0.52b@0.72 R/3.23b G4/0.65b@0.52 R/0.35b Eb4/0.55b@0.49 R/0.45b C4/0.45b@0.50 R/6.05b Ab4/0.75b@0.44 R/0.5b G4/0.6b@0.42 R/5.65b F4/0.6b@0.35 R/0.65b D4/0.55b@0.33 R/0.2b G4/0.45b@0.36 R/5.55b G4/0.65b@0.26 R/0.35b Eb4/0.55b@0.24 R/0.45b C4/0.45b@0.25 R/20.05b"
     },
     {
       "name": "dub-kit-tr808",

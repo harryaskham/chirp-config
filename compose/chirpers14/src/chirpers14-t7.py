@@ -495,6 +495,68 @@ def build_song() -> dict:
                 t_2stepkit.seek(b0 + off)
                 t_2stepkit.add(p, 0.10, v)
 
+    # ------------------------------------------------------------------
+    # 6. COMPOSITIONAL FEATURE: SDE-3000 DUB ECHO SUROZ + SHABBABA COUNTER-VOICE
+    #    M1/M6: spacious Kingston dub horn/bowed calls on off-beat echo pockets
+    #    M2b/M5b: dotted-eighth (0.75b) UK 2-step syncopated counterpoint riff
+    #    M3: 5-against-11 (2.5b) polyrhythmic phasing melody over 11/8 cells
+    #    M4: hushed Db-Phrygian dub-fog reed sighs
+    # ------------------------------------------------------------------
+    t_dubecho = Lane()
+    m1_calls = [
+        [(1.5, "G4", 0.65, 0.72), (2.5, "Eb4", 0.55, 0.68), (3.5, "C4", 0.45, 0.70)],
+        [(2.0, "Ab4", 0.75, 0.74), (3.25, "G4", 0.60, 0.70)],
+        [(1.5, "F4", 0.60, 0.72), (2.75, "D4", 0.55, 0.68), (3.5, "G4", 0.45, 0.74)],
+    ]
+    for bar in range(0, 12, 2):
+        b0 = M1 + bar * 4
+        for off, p_n, d_n, v_n in m1_calls[(bar // 2) % 3]:
+            t_dubecho.seek(b0 + off)
+            t_dubecho.add(p_n, d_n, v_n)
+
+    # M2b: UK 2-step dotted-eighth (0.75b) syncopated counterpoint
+    twostep_notes = ["C5", "Bb4", "Ab4", "G4", "F4", "Ab4", "Bb4", "C5", "Eb5", "D5"]
+    pos = M2 + 32.0
+    idx = 0
+    while pos + 0.55 <= M2 + 71.0:
+        t_dubecho.seek(pos)
+        t_dubecho.add(twostep_notes[idx % len(twostep_notes)], 0.52, 0.78 if idx % 3 == 0 else 0.70)
+        pos += 0.75 if (idx % 4 != 3) else 1.25
+        idx += 1
+
+    # M3 (11/8): 5-against-11 (2.5b) phasing melody across bars 4..13
+    m3_notes = ["Eb5", "C5", "Ab4", "Bb4", "G4", "F4", "Ab4", "C5", "D5", "Eb5"]
+    pos = M3 + 4 * 5.5
+    idx = 0
+    while pos + 1.4 <= M4 - 1.0:
+        t_dubecho.seek(pos)
+        t_dubecho.add(m3_notes[idx % len(m3_notes)], 1.35, 0.74 if idx % 2 == 0 else 0.66)
+        pos += 2.5
+        idx += 1
+
+    # M4: hushed Db-Phrygian dub-fog sighs
+    for i, p_n in enumerate(["Ab4", "Gb4", "F4", "Db4"]):
+        t_dubecho.seek(M4 + i * 9 + 2.0)
+        t_dubecho.add(p_n, 3.2, 0.24)
+
+    # M5b: UK 2-step counterpoint reprise (shifted phase)
+    pos = M5 + 32.0
+    idx = 3
+    while pos + 0.55 <= M5 + 71.0:
+        t_dubecho.seek(pos)
+        t_dubecho.add(twostep_notes[idx % len(twostep_notes)], 0.52, 0.80 if idx % 3 == 0 else 0.72)
+        pos += 0.75 if (idx % 4 != 3) else 1.25
+        idx += 1
+
+    # M6: fading dub echo calls stopping cleanly by beat 339
+    for bar in range(0, 8, 2):
+        b0 = M6 + bar * 4
+        fade = max(0.36, 0.72 - bar * 0.06)
+        for off, p_n, d_n, v_n in m1_calls[(bar // 2) % 3]:
+            if b0 + off + d_n <= M6 + 34.0:
+                t_dubecho.seek(b0 + off)
+                t_dubecho.add(p_n, d_n, round(v_n * fade, 2))
+
     return {
         "meta": {
             "title": "C-Minor Dub & 2-Step — Mordvin, Smyrna, Dabke & Baloch",
@@ -503,7 +565,7 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v25 (live z128 pin 9ab26083): wires all 20/20 live z128 library patches via "
+            "Demo Tape t7 v26 (live z128 pin 9ab26083): adds 23rd SDE-3000 dub-echo suroz/shabbaba counter-voice (M1/M6 Kingston dub calls, M2b/M5b dotted-eighth UK 2-step counterpoint, M3 5-against-11 phasing melody, M4 Db-Phrygian sighs); wires all 20/20 live z128 library patches via "
             "extends across mordvin-* x5 (torama, nyudi, garzi, shuvyr, kalyuka), smyrna-* x5 "
             "(toumbeleki, politiki, baglamas, santouri, zilia; SDE-3000 dub delay on politiki), "
             "dabke-* x5 (tablbaladi, yarghul, shabbaba, buzuq, mijwiz), and baloch-* x5 (dohel, suroz, "
@@ -766,6 +828,24 @@ def build_song() -> dict:
                     },
                 },
                 "score": t_sub.finish(),
+            },
+            {
+                "name": "dub-sde3000-baloch-suroz-dabke-shabbaba-echo",
+                "gain": "-4.6dB",
+                "pan": -0.28,
+                "patch": {
+                    "extends": "baloch-suroz",
+                    "synth": {
+                        "layers": [
+                            {"type": "baloch", "level": 0.62, "baloch": {"kind": "suroz", "makran": 0.42, "sustain": 0.58, "spread": 0.56, "zahirok": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.50, "mulberry": 0.56}},
+                            {"type": "dabke", "level": 0.52, "dabke": {"kind": "shabbaba", "levant": 0.42, "sustain": 0.58, "spread": 0.54, "maqam": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.48, "cane": 0.56}},
+                        ],
+                        "amp": "a=8ms d=165ms s=0.76 r=165ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.42 feedback=0.44 mod_depth=0.32 tone=0.62 spread=0.76 mix=0.44"],
+                },
+                "auto": {"x": {"points": pts_list([(0, 0.30), (80, 0.80), (155, 0.84), (210, 0.26), (270, 0.82), (353, 0.36)])}},
+                "score": t_dubecho.finish(),
             },
             {"name": "dub-kit-tr808", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr808"}, "score": t_dubkit.finish()},
             {"name": "twostep-kit-compex", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84"]}, "score": t_2stepkit.finish()},
