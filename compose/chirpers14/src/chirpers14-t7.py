@@ -162,22 +162,51 @@ def build_song() -> dict:
             t_paraguay.seek(b0 + k * 0.5)
             t_paraguay.add(cell_b[(idx + bar) % 11], 0.85 if k < 10 else 0.42, 0.66 if k in (0, 4, 8) else 0.54)
 
+    gaita_dub = [
+        [(0.0, 1.5, 0.68), (2.25, 1.1, 0.62)],
+        [(0.0, 1.25, 0.66), (1.75, 0.75, 0.60), (2.75, 0.9, 0.64)],
+        [(0.5, 1.25, 0.64), (2.0, 1.4, 0.68)],
+        [(0.0, 1.0, 0.68), (1.5, 1.0, 0.62), (2.75, 1.0, 0.66)],
+    ]
     for bar in range(12):
-        t_konghou.seek(M1 + bar * 4)
-        t_konghou.add(["C2,G2", "Ab2,Eb3", "F2,C3", "G2,D3"][(bar // 2) % 4], 3.4, 0.66)
+        b0 = M1 + bar * 4
+        r = ["C2,G2", "Ab2,Eb3", "F2,C3", "G2,D3"][(bar // 2) % 4]
+        for off, d, v in gaita_dub[bar % 4]:
+            t_konghou.seek(b0 + off)
+            t_konghou.add(r, d, v)
     for bar in range(0, 12, 2):
         t_konghou.seek(M4 + bar * 3)
         t_konghou.add(["Db2,Ab2", "Cb2,Gb2", "Bb2,F3"][(bar // 2) % 3], 4.8, 0.22)
     for bar in range(9):
-        t_konghou.seek(M6 + bar * 4)
-        t_konghou.add(["C2,G2", "Ab2,Eb3", "F2,C3", "G2,D3"][(bar // 2) % 4], 3.0, 0.56 - max(0, bar - 4) * 0.08)
+        b0 = M6 + bar * 4
+        r = ["C2,G2", "Ab2,Eb3", "F2,C3", "G2,D3"][(bar // 2) % 4]
+        fade = 1.0 - max(0, bar - 4) * 0.14
+        for off, d, v in gaita_dub[(bar + 1) % 4]:
+            t_konghou.seek(b0 + off)
+            t_konghou.add(r, d, round(v * 0.85 * fade, 2))
 
-    for bar in range(1, 12, 2):
-        t_saung.seek(M1 + bar * 4 + 3.0)
-        t_saung.add(["G4", "Eb4", "C4", "D4", "F4", "G4"][(bar // 2) % 6], 0.90, 0.58)
-    for bar in range(0, 14, 2):
-        t_saung.seek(M3 + bar * 5.5 + 2.0)
-        t_saung.add(["Eb4", "F4", "G4", "Ab4", "G4", "F4", "Eb4"][bar // 2], 2.8, 0.58)
+    erke_m1 = [
+        [(2.5, "G4", 0.75, 0.60), (3.5, "Eb4", 0.45, 0.54)],
+        [(1.75, "Eb4", 0.90, 0.58), (3.0, "C4", 0.85, 0.62)],
+        [(2.25, "F4", 0.75, 0.60), (3.25, "D4", 0.65, 0.58)],
+        [(1.5, "G4", 0.80, 0.60), (2.75, "Bb4", 0.95, 0.64)],
+    ]
+    for idx, bar in enumerate(range(1, 12, 2)):
+        b0 = M1 + bar * 4
+        for off, p, d, v in erke_m1[idx % 4]:
+            t_saung.seek(b0 + off)
+            t_saung.add(p, d, v)
+    erke_m3 = [
+        [(1.5, "Eb4", 1.5, 0.60), (3.5, "G4", 1.6, 0.58)],
+        [(2.0, "F4", 1.5, 0.58), (4.0, "Ab4", 1.2, 0.62)],
+        [(1.0, "G4", 1.75, 0.60), (3.25, "Bb4", 1.75, 0.62)],
+        [(2.0, "Ab4", 1.25, 0.60), (3.75, "Eb4", 1.4, 0.56)],
+    ]
+    for idx, bar in enumerate(range(0, 14, 2)):
+        b0 = M3 + bar * 5.5
+        for off, p, d, v in erke_m3[idx % 4]:
+            t_saung.seek(b0 + off)
+            t_saung.add(p, d, v)
     for bar in range(1, 12, 3):
         t_saung.seek(M4 + bar * 3)
         t_saung.add(["Ab4", "Gb4", "F4", "Db4"][bar // 3], 6.5, 0.22)
@@ -209,14 +238,19 @@ def build_song() -> dict:
     t_cumbus = Lane()     # M2 & M5 2-step crisp aluminum-resonator chops
 
     cell_a = ["Ab4", "C5", "Eb5", "G5", "Bb5", "G5", "Eb5", "C5", "D5", "Eb5", "C5"]
+    acc_11 = [(0, 3, 6, 9), (0, 2, 5, 8), (0, 3, 5, 8), (0, 2, 4, 7, 9)]
     for bar in range(14):
         b0 = M3 + bar * 5.5
         rot = bar % 11
+        grp = acc_11[bar % 4]
         for k in range(11):
+            if bar % 4 == 3 and k in (3, 8):
+                continue
             p = cell_a[(k + rot) % 11]
-            acc = 0.76 if k in (0, 3, 6, 9) else 0.58
+            acc = 0.78 if k in grp else 0.56
+            dur = 0.46 if k in grp else 0.36
             t_santur.seek(b0 + k * 0.5)
-            t_santur.add(p, 0.42, acc)
+            t_santur.add(p, dur, acc)
     for bar in range(0, 12, 2):
         t_santur.seek(M4 + bar * 3)
         t_santur.add(["Db4,F4,Ab4", "Ebb4,Gb4,Bb4", "Cb4,Eb4,Gb4"][(bar // 2) % 3], 4.8, 0.22)
@@ -476,7 +510,7 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v20 (live z124 pin 64679dba): showcases all 20/20 newly live z124 modes across all four "
+            "Demo Tape t7 v21 (live z124 pin 64679dba, evolving 4-bar M1/M6 cumbia-gaitahembra dub calls, M1/M3 mapuche-erke SDE-3000 answers & rotating 11/8 palmwine-seprewa accent groupings): showcases all 20/20 newly live z124 modes across all four "
             "freshly landed engines — mapuche-* x5 (trutruka, kultrun, pifilka, erke on SDE-3000 dub delay, kaskawilla), "
             "cumbia-* x5 (tambora, alegre, gaitahembra, canademillo, guache), palmwine-* x5 (gome, atumpan, seprewa, "
             "algaita, axatse), and forro-* x5 (zabumba in sub-bass, sanfona, rabeca, pifano, triangulo) with non-max "
