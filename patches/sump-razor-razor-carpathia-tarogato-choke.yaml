@@ -1,0 +1,49 @@
+{
+ "about": "Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v1 (track razor-carpathia-tarogato-choke): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "260Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.52,
+   "kind": "genloss",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.58,
+   "type": "lofibox",
+   "wobble": 0.78
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "110ms",
+   "r": "9ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "carpathia": {
+     "breath": 0.72,
+     "drone": 0.34,
+     "kind": "tarogato",
+     "overblow": 0.52,
+     "spread": 0.46,
+     "sustain": 0.54,
+     "valley": 0.24
+    },
+    "type": "carpathia"
+   }
+  ]
+ }
+}

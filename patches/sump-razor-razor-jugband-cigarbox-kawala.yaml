@@ -1,0 +1,61 @@
+{
+ "fx": [
+  {
+   "cutoff": "240Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "5400Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.58,
+   "type": "lofibox",
+   "wobble": 0.8
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "105ms",
+   "r": "9ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "jugband": {
+     "alley": 0.28,
+     "grit": 0.6,
+     "kind": "cigarbox",
+     "puff": 0.68,
+     "spread": 0.48,
+     "sustain": 0.5
+    },
+    "level": 0.74,
+    "type": "jugband"
+   },
+   {
+    "level": 0.46,
+    "nile": {
+     "desert": 0.24,
+     "drone": 0.36,
+     "kind": "kawala",
+     "maqam": 0.56,
+     "spread": 0.52,
+     "sustain": 0.52
+    },
+    "type": "nile"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v1 (track razor-jugband-cigarbox-kawala): every extends and override resolved, so it stands by itself."
+}

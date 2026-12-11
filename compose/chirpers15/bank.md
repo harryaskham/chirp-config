@@ -101,6 +101,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-velvet-klezmer-fidl-mediumwave` | Moth-Eaten Velvet v11 (track velvet-klezmer-fidl-mediumwave) |  |
 | `moth-eaten-velvet-velvet-nile-kawala-bigsky` | Moth-Eaten Velvet v11 (track velvet-nile-kawala-bigsky) | Egyptian oblique 6-hole smoky cane end-blown flute (type: nile, kind: kawala) with live breath, drone & maqam. |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
+| `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
+| `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
+| `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
+| `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v1 (track cellar-vinyl-bed-a) |  |
+| `sump-razor-razor-carpathia-fujara-ghost` | Sump & Razor v1 (track razor-carpathia-fujara-ghost) | Slovak 1.7 m pastoral bass overtone fipple flute (type: carpathia, kind: fujara) with live breath, overblow & drone. |
+| `sump-razor-razor-carpathia-tarogato-choke` | Sump & Razor v1 (track razor-carpathia-tarogato-choke) | Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone. |
+| `sump-razor-razor-jugband-cigarbox-kawala` | Sump & Razor v1 (track razor-jugband-cigarbox-kawala) |  |
+| `sump-razor-razor-klezmer-krekhts-sob` | Sump & Razor v1 (track razor-klezmer-krekhts-sob) |  |
+| `sump-razor-razor-nile-arghul-bark` | Sump & Razor v1 (track razor-nile-arghul-bark) | Egyptian double-pipe cane single-reed horn with bass drone (type: nile, kind: arghul) with live breath, drone & maqam. |
+| `sump-razor-razor-virginal-warpedchop` | Sump & Razor v1 (track razor-virginal-warpedchop) |  |
+| `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v1 (track sump-bassclarinet-snarl) |  |
+| `sump-razor-sump-bkit-dustbreak-quijada` | Sump & Razor v1 (track sump-bkit-dustbreak-quijada) |  |
+| `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v1 (track sump-crate-swampkit-gate) |  |
+| `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
+| `sump-razor-sump-jarocho-marimbol-knock` | Sump & Razor v1 (track sump-jarocho-marimbol-knock) | Veracruz large wooden box-lamellophone bass thumb piano (type: jarocho, kind: marimbol) with live rasgueo, chorus & bite. |
+| `sump-razor-sump-jugband-stonejug` | Sump & Razor v1 (track sump-jugband-stonejug) |  |
+| `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v1 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v1 (track boombap_snare_crack909) |  |
