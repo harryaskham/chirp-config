@@ -10816,15 +10816,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t7 OUT.wav",
       "best": {
-        "score": 99.97,
-        "version": "v14",
-        "commit": "see git log songs/chirpers15-t7.yaml",
-        "judged": true
+        "score": 100.0,
+        "version": "v15",
+        "commit": "see git log songs/chirpers15-t7.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 14,
+      "rounds": 15,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
       "mode": "compose",
@@ -10842,7 +10841,7 @@
         "note": "COMPOSE (song, 120-330 s): TRACK 7. A DARKER CUT (Harry, 11 Dec ~02:1x GMT, verbatim, typos his: \"its  not quite dark / wonky enough, go back and study the sorce. add 2 new slots for darker cuts with mire soace and gating, nit just constamt synth lines. see dyna.ics of typical baxter beats\"). Instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals: darker, with more space and gating, not constant synth lines; the dynamics of typical Jam Baxter beats. Measured on the references (compose/chirpers15/study-dynamics.md; re-measure with tools/refdyn.py): the three GhostTown instrumentals spend 52-67% of frames 12 dB or more under their loud level (the six tracks so far: 6-15%); their mid band (400 Hz-3 kHz) holds near its running maximum 9-35% of the time (ours 67-81%); Fine and Velvet Swamp cut off abruptly in the mids 46 and 63 times a minute (ours 0-16); mid depth inside one beat 10-17 dB (ours 4-5); centroid 153-331 Hz (ours 373-630), 0.3-2.3% of power above 3 kHz (ours 2.8-5.6%). How to get there is the composer's call. Differ from the other slots; write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-11T21:30:58Z",
+        "at": "2026-12-11T23:43:05Z",
         "who": "chirper-zero"
       }
     },
