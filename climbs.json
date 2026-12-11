@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — Wadabagei & Graile Rondo",
+      "reference": "chirpers — Algoza & Mukkuri Rondo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Wadabagei & Graile Rondo",
+        "title": "Algoza & Mukkuri Rondo",
         "track": 6,
         "year": 2026
       },
