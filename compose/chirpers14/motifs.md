@@ -831,3 +831,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t5 v29 — Motorik 9/8 Carnival — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
 - Wired all 20/20 live z128 library patches via `extends` (`mordvin-*` x5, `smyrna-*` x5, `dabke-*` x5, `baloch-*` x5) with non-max expressive defaults, live automation, and re-tilted master EQ on live z128 (`9ab26083`).
 - Measured (not heard): compscore 100.00/98.75 (s0/s11, 8/9 sections, cohesion 1.43/1.41 dB, distinct 0.556/0.540, barvariety 100.0, levels 100.0), presence 0/21 buried (floor -18.9 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t7 v25 — C-Minor Dub & 2-Step — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
+- Wired all 20/20 live z128 library patches via `extends` (`mordvin-*` x5, `smyrna-*` x5 with `echobox kind=sde3000` dub delay on `smyrna-politiki`, `dabke-*` x5, `baloch-*` x5) with non-max expressive defaults and live automation on live z128 (`9ab26083`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 9 sections, 4 returns, cohesion 2.29/2.26 dB, distinct 0.700/0.703, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/22 buried (floor -20.3 dB), last2s -240.0 dBFS, modlint 0 flags.

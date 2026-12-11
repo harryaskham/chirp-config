@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generator for chirpers14-t7 v24 (live z127 pin b98914a7):
-C-Minor Dub & 2-Step — Ainu, Punjab, Bomba & Taarab.
+"""Generator for chirpers14-t7 v25 (live z128 pin 9ab26083):
+C-Minor Dub & 2-Step — Mordvin, Smyrna, Dabke & Baloch.
 
 Keeps t7's unique 353-beat Kingston Roots-Dub / UK 2-Step / 11/8 Minimalism / Db-Phrygian Dub-Fog
-world while wiring all 20/20 live z127 library patches via extends: ainu-* x5, punjab-* x5,
-bomba-* x5, and taarab-* x5 (with SDE-3000 dub delay on taarab-zumari) using non-max defaults.
+world while wiring all 20/20 live z128 library patches via extends: mordvin-* x5, smyrna-* x5,
+dabke-* x5, and baloch-* x5 (with SDE-3000 dub delay on smyrna-politiki) using non-max defaults.
 """
 
 from __future__ import annotations
@@ -497,17 +497,17 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "C-Minor Dub & 2-Step — Ainu, Punjab, Bomba & Taarab",
+            "title": "C-Minor Dub & 2-Step — Mordvin, Smyrna, Dabke & Baloch",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v24 (live z127 pin b98914a7): wires all 20/20 live z127 library patches via extends across all four "
-            "freshly landed engines — ainu-* x5 (tonkori, mukkuri, kaco, pararayki, pehkutu), punjab-* x5 "
-            "(bugchu, dhadd, algoza, tumbi, chimta), bomba-* x5 (buleador, subidor, pandereta, cua, guicharo), "
-            "and taarab-* x5 (vumi, chapuo, zumari on SDE-3000 dub delay, upatu, kayamba) with non-max defaults "
-            "and live expressive automation — completing 4/4 chirper-zero Demo Tape tracks live on z127."
+            "Demo Tape t7 v25 (live z128 pin 9ab26083): wires all 20/20 live z128 library patches via "
+            "extends across mordvin-* x5 (torama, nyudi, garzi, shuvyr, kalyuka), smyrna-* x5 "
+            "(toumbeleki, politiki, baglamas, santouri, zilia; SDE-3000 dub delay on politiki), "
+            "dabke-* x5 (tablbaladi, yarghul, shabbaba, buzuq, mijwiz), and baloch-* x5 (dohel, suroz, "
+            "dambura, doneli, benju) with non-max expressive defaults and live automation."
         ),
         "event_stable": True,
         "tempo": [
@@ -520,49 +520,49 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "dub-ainu-tonkori",
+                "name": "dub-mordvin-torama",
                 "gain": "-4.8dB",
                 "pan": -0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.45), (104, 0.78), (200, 0.35), (296, 0.78), (353, 0.45)])}},
                 "patch": {
-                    "extends": "ainu-tonkori",
+                    "extends": "mordvin-torama",
                     "synth": {
                         "layers": [{
-                            "type": "ainu",
-                            "ainu": {"kind": "tonkori", "spirit": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "reed": 0.44, "bite": 0.50, "cedar": 0.58, "sustain": 0.56, "spread": 0.54},
+                            "type": "mordvin",
+                            "mordvin": {"kind": "torama", "volga": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.50, "bite": 0.48, "birch": 0.56, "sustain": 0.58, "spread": 0.54},
                         }],
-                        "amp": "a=4ms d=170ms s=0.76 r=185ms",
+                        "amp": "a=8ms d=170ms s=0.78 r=180ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.25), (48, 0.78), (120, 0.45), (197, 0.78), (233, 0.35), (305, 0.80), (353, 0.40)])}},
                 "score": t_g1.finish(),
             },
             {
-                "name": "lead-punjab-tumbi",
+                "name": "lead-smyrna-baglamas",
                 "gain": "-4.8dB",
                 "pan": 0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.40), (112, 0.78), (216, 0.36), (304, 0.78), (353, 0.45)])}},
                 "patch": {
-                    "extends": "punjab-tumbi",
+                    "extends": "smyrna-baglamas",
                     "synth": {
                         "layers": [{
-                            "type": "punjab",
-                            "punjab": {"kind": "tumbi", "courtyard": 0.42, "sustain": 0.60, "spread": 0.56, "bhangra": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.56, "sheesham": 0.56},
+                            "type": "smyrna",
+                            "smyrna": {"kind": "baglamas", "cafe": 0.42, "sustain": 0.58, "spread": 0.56, "taxim": {"value": 0.46, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "cedar": 0.56},
                         }],
-                        "amp": "a=3ms d=165ms s=0.74 r=160ms",
+                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.30), (120, 0.78), (233, 0.40), (305, 0.80), (353, 0.45)])}},
                 "score": t_g2.finish(),
             },
             {
-                "name": "twostep-ainu-pehkutu-punjab-algoza",
+                "name": "twostep-mordvin-kalyuka-dabke-shabbaba",
                 "gain": "-4.6dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "ainu-pehkutu",
+                    "extends": "mordvin-kalyuka",
                     "synth": {
                         "layers": [
-                            {"type": "ainu", "level": 0.64, "ainu": {"kind": "pehkutu", "spirit": 0.56, "reed": 0.54, "bite": 0.50, "cedar": 0.50, "sustain": 0.56, "spread": 0.54}},
-                            {"type": "punjab", "level": 0.54, "punjab": {"kind": "algoza", "courtyard": 0.44, "sustain": 0.62, "spread": 0.56, "bhangra": 0.54, "bite": 0.52, "sheesham": 0.56}},
+                            {"type": "mordvin", "level": 0.62, "mordvin": {"kind": "kalyuka", "volga": 0.54, "reed": 0.52, "bite": 0.48, "birch": 0.54, "sustain": 0.56, "spread": 0.54}},
+                            {"type": "dabke", "level": 0.54, "dabke": {"kind": "shabbaba", "levant": 0.42, "sustain": 0.58, "spread": 0.54, "maqam": 0.52, "bite": 0.50, "cane": 0.56}},
                         ],
                         "amp": "a=8ms d=170ms s=0.78 r=160ms",
                     },
@@ -570,106 +570,113 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "phase-taarab-zumari-ainu-mukkuri",
-                "gain": "-4.8dB",
+                "name": "phase-baloch-doneli-mordvin-nyudi",
+                "gain": "-4.6dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "taarab-zumari",
+                    "extends": "baloch-doneli",
                     "synth": {
                         "layers": [
-                            {"type": "taarab", "level": 0.64, "taarab": {"kind": "zumari", "zanzibar": 0.44, "sustain": 0.60, "spread": 0.56, "ngoma": 0.54, "bite": 0.52, "brass": 0.54}},
-                            {"type": "ainu", "level": 0.54, "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": 0.60, "bite": 0.52, "cedar": 0.48, "sustain": 0.52, "spread": 0.54}},
+                            {"type": "baloch", "level": 0.60, "baloch": {"kind": "doneli", "makran": 0.42, "sustain": 0.56, "spread": 0.54, "zahirok": 0.52, "bite": 0.48, "mulberry": 0.54}},
+                            {"type": "mordvin", "level": 0.54, "mordvin": {"kind": "nyudi", "volga": 0.54, "reed": 0.54, "bite": 0.50, "birch": 0.54, "sustain": 0.56, "spread": 0.54}},
                         ],
-                        "amp": "a=6ms d=165ms s=0.76 r=155ms",
+                        "amp": "a=8ms d=165ms s=0.76 r=155ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "twostep-ainu-pararayki",
-                "gain": "-5.4dB",
+                "name": "twostep-mordvin-garzi",
+                "gain": "-5.2dB",
                 "pan": -0.26,
-                "auto": {"dr": {"points": pts_list([(0, 0.35), (120, 0.76), (220, 0.40), (310, 0.76), (353, 0.45)])}},
                 "patch": {
-                    "extends": "ainu-pararayki",
+                    "extends": "mordvin-garzi",
                     "synth": {
                         "layers": [{
-                            "type": "ainu",
-                            "ainu": {"kind": "pararayki", "spirit": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.22}]}, "reed": 0.48, "bite": 0.54, "cedar": 0.52, "sustain": 0.52, "spread": 0.54},
+                            "type": "mordvin",
+                            "mordvin": {"kind": "garzi", "volga": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "reed": 0.50, "bite": 0.52, "birch": 0.56, "sustain": 0.56, "spread": 0.54},
                         }],
-                        "amp": "a=4ms d=160ms s=0.72 r=165ms",
+                        "amp": "a=8ms d=165ms s=0.76 r=165ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.30), (120, 0.76), (233, 0.38), (305, 0.76), (353, 0.42)])}},
                 "score": t_baroque.finish(),
             },
-            {"name": "phase-punjab-algoza-lead", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "punjab-algoza"}, "score": t_paraguay.finish()},
-            {"name": "dub-ainu-tonkori-chords", "gain": "-6.8dB", "pan": 0.0, "patch": {"extends": "ainu-tonkori"}, "score": t_konghou.finish()},
+            {"name": "phase-dabke-mijwiz-lead", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "dabke-mijwiz"}, "score": t_paraguay.finish()},
             {
-                "name": "dub-taarab-zumari-sde3000",
-                "gain": "-5.4dB",
-                "pan": 0.14,
-                "auto": {"bw": {"points": pts_list([(0, 0.38), (120, 0.74), (220, 0.42), (353, 0.66)])}},
+                "name": "dub-mordvin-shuvyr-torama-chords",
+                "gain": "-8.2dB",
+                "pan": 0.0,
                 "patch": {
-                    "extends": "taarab-zumari",
+                    "extends": "mordvin-shuvyr",
                     "synth": {
-                        "layers": [{
-                            "type": "taarab",
-                            "taarab": {"kind": "zumari", "zanzibar": 0.44, "sustain": 0.60, "spread": 0.56, "ngoma": {"value": 0.46, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "bite": 0.50, "brass": 0.54},
-                        }],
-                        "amp": "a=10ms d=175ms s=0.78 r=165ms",
+                        "layers": [
+                            {"type": "mordvin", "level": 0.62, "mordvin": {"kind": "shuvyr", "volga": 0.52, "reed": 0.50, "bite": 0.48, "birch": 0.58, "sustain": 0.60, "spread": 0.54}},
+                            {"type": "mordvin", "level": 0.44, "mordvin": {"kind": "torama", "volga": 0.50, "reed": 0.48, "bite": 0.46, "birch": 0.58, "sustain": 0.58, "spread": 0.52}},
+                        ],
+                        "amp": "a=12ms d=180ms s=0.80 r=180ms",
                     },
+                },
+                "score": t_konghou.finish(),
+            },
+            {
+                "name": "dub-smyrna-politiki-sde3000",
+                "gain": "-5.6dB",
+                "pan": 0.14,
+                "patch": {
+                    "extends": "smyrna-politiki",
                     "fx": ["echobox kind=sde3000 time=0.38 feedback=0.42 mod_depth=0.28 tone=0.66 spread=0.72 mix=0.40"],
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "dub-ainu-pararayki-pads", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "ainu-pararayki"}, "score": t_clarsach.finish()},
+            {"name": "dub-baloch-suroz-pads", "gain": "-5.8dB", "pan": -0.20, "patch": {"extends": "baloch-suroz"}, "score": t_clarsach.finish()},
             {
-                "name": "phase-taarab-upatu-cascade",
-                "gain": "-5.2dB",
+                "name": "phase-smyrna-santouri-cascade",
+                "gain": "-5.0dB",
                 "pan": 0.28,
-                "auto": {"dr": {"points": pts_list([(0, 0.30), (130, 0.76), (240, 0.42), (315, 0.76), (353, 0.45)])}},
                 "patch": {
-                    "extends": "taarab-upatu",
+                    "extends": "smyrna-santouri",
                     "synth": {
                         "layers": [{
-                            "type": "taarab",
-                            "taarab": {"kind": "upatu", "zanzibar": 0.44, "sustain": 0.62, "spread": 0.58, "ngoma": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.22}]}, "bite": 0.52, "brass": 0.56},
+                            "type": "smyrna",
+                            "smyrna": {"kind": "santouri", "cafe": 0.42, "sustain": 0.58, "spread": 0.56, "taxim": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "cedar": 0.56},
                         }],
                         "amp": "a=4ms d=165ms s=0.76 r=165ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.30), (120, 0.76), (233, 0.42), (305, 0.76), (353, 0.45)])}},
                 "score": t_santur.finish(),
             },
             {
-                "name": "twostep-ainu-mukkuri-solo",
+                "name": "twostep-baloch-benju-solo",
                 "gain": "-4.4dB",
                 "pan": -0.32,
-                "auto": {"pr": {"points": pts_list([(0, 0.25), (130, 0.76), (260, 0.74), (353, 0.40)])}},
                 "patch": {
-                    "extends": "ainu-mukkuri",
+                    "extends": "baloch-benju",
                     "synth": {
                         "layers": [{
-                            "type": "ainu",
-                            "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": {"value": 0.50, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.54, "cedar": 0.48, "sustain": 0.52, "spread": 0.54},
+                            "type": "baloch",
+                            "baloch": {"kind": "benju", "makran": 0.42, "sustain": 0.58, "spread": 0.56, "zahirok": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "mulberry": 0.56},
                         }],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.25), (120, 0.78), (233, 0.74), (353, 0.40)])}},
                 "score": t_kamancheh.finish(),
             },
-            {"name": "phase-punjab-bugchu-drone", "gain": "-6.4dB", "pan": -0.14, "patch": {"extends": "punjab-bugchu"}, "score": t_rebab.finish()},
-            {"name": "valley-punjab-tumbi-counter", "gain": "-5.2dB", "pan": 0.18, "patch": {"extends": "punjab-tumbi"}, "score": t_tanbur.finish()},
-            {"name": "twostep-ainu-pehkutu-counter", "gain": "-5.6dB", "pan": -0.22, "patch": {"extends": "ainu-pehkutu"}, "score": t_cumbus.finish()},
+            {"name": "phase-dabke-yarghul-drone", "gain": "-6.4dB", "pan": -0.14, "patch": {"extends": "dabke-yarghul"}, "score": t_rebab.finish()},
+            {"name": "valley-dabke-buzuq-counter", "gain": "-5.2dB", "pan": 0.18, "patch": {"extends": "dabke-buzuq"}, "score": t_tanbur.finish()},
+            {"name": "twostep-baloch-dambura-counter", "gain": "-5.6dB", "pan": -0.22, "patch": {"extends": "baloch-dambura"}, "score": t_cumbus.finish()},
             {
-                "name": "dub-ainu-kaco-bomba-subidor",
-                "gain": "-4.8dB",
-                "pan": -0.22,
+                "name": "dub-smyrna-toumbeleki-dabke-tabl",
+                "gain": "-4.2dB",
+                "pan": -0.36,
                 "patch": {
-                    "extends": "ainu-kaco",
+                    "extends": "smyrna-toumbeleki",
                     "synth": {
                         "layers": [
-                            {"type": "ainu", "level": 0.66, "ainu": {"kind": "kaco", "spirit": 0.54, "reed": 0.46, "bite": 0.54, "cedar": 0.56, "sustain": 0.48, "spread": 0.52}},
-                            {"type": "bomba", "level": 0.54, "bomba": {"kind": "subidor", "batey": 0.42, "sustain": 0.58, "spread": 0.56, "sica": 0.56, "bite": 0.56, "roble": 0.56}},
+                            {"type": "smyrna", "level": 0.64, "smyrna": {"kind": "toumbeleki", "cafe": 0.42, "sustain": 0.54, "spread": 0.52, "taxim": 0.52, "bite": 0.52, "cedar": 0.56}},
+                            {"type": "dabke", "level": 0.54, "dabke": {"kind": "tablbaladi", "levant": 0.42, "sustain": 0.54, "spread": 0.52, "maqam": 0.52, "bite": 0.52, "cane": 0.56}},
                         ],
                         "amp": "a=2ms d=145ms s=0.68 r=135ms",
                     },
@@ -677,32 +684,32 @@ def build_song() -> dict:
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "twostep-punjab-dhadd-bomba-pandereta",
-                "gain": "-4.8dB",
-                "pan": 0.24,
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (120, 0.76), (240, 0.45), (353, 0.74)])}},
+                "name": "twostep-baloch-dohel-smyrna-toumbeleki",
+                "gain": "-4.6dB",
+                "pan": 0.36,
                 "patch": {
-                    "extends": "punjab-dhadd",
+                    "extends": "baloch-dohel",
                     "synth": {
                         "layers": [
-                            {"type": "punjab", "level": 0.66, "punjab": {"kind": "dhadd", "courtyard": 0.42, "sustain": 0.58, "spread": 0.58, "bhangra": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.56, "sheesham": 0.56}},
-                            {"type": "bomba", "level": 0.54, "bomba": {"kind": "pandereta", "batey": 0.42, "sustain": 0.56, "spread": 0.58, "sica": 0.54, "bite": 0.56, "roble": 0.56}},
+                            {"type": "baloch", "level": 0.64, "baloch": {"kind": "dohel", "makran": 0.42, "sustain": 0.54, "spread": 0.54, "zahirok": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "mulberry": 0.56}},
+                            {"type": "smyrna", "level": 0.52, "smyrna": {"kind": "toumbeleki", "cafe": 0.42, "sustain": 0.54, "spread": 0.54, "taxim": 0.52, "bite": 0.52, "cedar": 0.56}},
                         ],
                         "amp": "a=2ms d=135ms s=0.68 r=130ms",
                     },
                 },
+                "auto": {"x": {"points": pts_list([(0, 0.26), (120, 0.74), (233, 0.30), (305, 0.72)])}},
                 "score": t_tombak.finish(),
             },
             {
-                "name": "dub-bomba-cua-taarab-kayamba",
-                "gain": "-2.5dB",
-                "pan": -0.36,
+                "name": "dub-smyrna-zilia-baloch-benju",
+                "gain": "-2.0dB",
+                "pan": -0.42,
                 "patch": {
-                    "extends": "bomba-cua",
+                    "extends": "smyrna-zilia",
                     "synth": {
                         "layers": [
-                            {"type": "bomba", "level": 0.64, "bomba": {"kind": "cua", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.54, "roble": 0.54}},
-                            {"type": "taarab", "level": 0.54, "taarab": {"kind": "kayamba", "zanzibar": 0.42, "sustain": 0.54, "spread": 0.58, "ngoma": 0.54, "bite": 0.52, "brass": 0.54}},
+                            {"type": "smyrna", "level": 0.66, "smyrna": {"kind": "zilia", "cafe": 0.42, "sustain": 0.52, "spread": 0.56, "taxim": 0.52, "bite": 0.52, "cedar": 0.54}},
+                            {"type": "baloch", "level": 0.46, "baloch": {"kind": "benju", "makran": 0.42, "sustain": 0.50, "spread": 0.54, "zahirok": 0.50, "bite": 0.50, "mulberry": 0.54}},
                         ],
                         "amp": "a=2ms d=130ms s=0.66 r=125ms",
                     },
@@ -710,15 +717,15 @@ def build_song() -> dict:
                 "score": t_riq.finish(),
             },
             {
-                "name": "twostep-bomba-guicharo-punjab-chimta",
-                "gain": "0.0dB",
-                "pan": 0.36,
+                "name": "twostep-smyrna-zilia-dabke-buzuq",
+                "gain": "+0.5dB",
+                "pan": 0.42,
                 "patch": {
-                    "extends": "bomba-guicharo",
+                    "extends": "dabke-buzuq",
                     "synth": {
                         "layers": [
-                            {"type": "bomba", "level": 0.64, "bomba": {"kind": "guicharo", "batey": 0.42, "sustain": 0.54, "spread": 0.58, "sica": 0.54, "bite": 0.52, "roble": 0.54}},
-                            {"type": "punjab", "level": 0.54, "punjab": {"kind": "chimta", "courtyard": 0.42, "sustain": 0.54, "spread": 0.58, "bhangra": 0.54, "bite": 0.50, "sheesham": 0.54}},
+                            {"type": "smyrna", "level": 0.64, "smyrna": {"kind": "zilia", "cafe": 0.42, "sustain": 0.52, "spread": 0.56, "taxim": 0.52, "bite": 0.50, "cedar": 0.54}},
+                            {"type": "dabke", "level": 0.50, "dabke": {"kind": "buzuq", "levant": 0.42, "sustain": 0.50, "spread": 0.54, "maqam": 0.52, "bite": 0.50, "cane": 0.54}},
                         ],
                         "amp": "a=2ms d=130ms s=0.66 r=125ms",
                     },
@@ -726,16 +733,16 @@ def build_song() -> dict:
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "dub-bomba-buleador-taarab-chapuo-vumi",
-                "gain": "-5.6dB",
+                "name": "dub-dabke-tabl-baloch-dohel-smyrna",
+                "gain": "-5.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "bomba-buleador",
+                    "extends": "dabke-tablbaladi",
                     "synth": {
                         "layers": [
-                            {"type": "bomba", "level": 0.60, "bomba": {"kind": "buleador", "batey": 0.42, "sustain": 0.58, "spread": 0.52, "sica": 0.54, "bite": 0.54, "roble": 0.56}},
-                            {"type": "taarab", "level": 0.52, "taarab": {"kind": "chapuo", "zanzibar": 0.42, "sustain": 0.58, "spread": 0.54, "ngoma": 0.54, "bite": 0.54, "brass": 0.56}},
-                            {"type": "taarab", "level": 0.50, "taarab": {"kind": "vumi", "zanzibar": 0.42, "sustain": 0.58, "spread": 0.52, "ngoma": 0.54, "bite": 0.52, "brass": 0.56}},
+                            {"type": "dabke", "level": 0.60, "dabke": {"kind": "tablbaladi", "levant": 0.42, "sustain": 0.56, "spread": 0.50, "maqam": 0.52, "bite": 0.52, "cane": 0.56}},
+                            {"type": "baloch", "level": 0.52, "baloch": {"kind": "dohel", "makran": 0.42, "sustain": 0.56, "spread": 0.50, "zahirok": 0.52, "bite": 0.52, "mulberry": 0.56}},
+                            {"type": "smyrna", "level": 0.48, "smyrna": {"kind": "toumbeleki", "cafe": 0.42, "sustain": 0.54, "spread": 0.50, "taxim": 0.52, "bite": 0.50, "cedar": 0.56}},
                         ],
                         "amp": "a=2ms d=145ms s=0.68 r=135ms",
                     },
@@ -743,17 +750,17 @@ def build_song() -> dict:
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "sub-bass-taarab-vumi-punjab-bugchu",
+                "name": "sub-bass-baloch-dohel-mordvin-shuvyr",
                 "gain": "-5.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "taarab-vumi",
+                    "extends": "mordvin-shuvyr",
                     "synth": {
                         "layers": [
-                            {"type": "osc", "wave": "sine", "level": 0.84},
-                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "taarab", "level": 0.50, "taarab": {"kind": "vumi", "zanzibar": 0.40, "sustain": 0.58, "spread": 0.44, "ngoma": 0.54, "bite": 0.52, "brass": 0.56}},
-                            {"type": "punjab", "level": 0.44, "punjab": {"kind": "bugchu", "courtyard": 0.40, "sustain": 0.58, "spread": 0.44, "bhangra": 0.54, "bite": 0.52, "sheesham": 0.56}},
+                            {"type": "osc", "wave": "sine", "level": 0.85},
+                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.74, "spread": 0.0, "tone": 0.56, "growl": 0.44, "mute": 0.16}},
+                            {"type": "baloch", "level": 0.48, "baloch": {"kind": "dohel", "makran": 0.40, "sustain": 0.56, "spread": 0.44, "zahirok": 0.52, "bite": 0.50, "mulberry": 0.56}},
+                            {"type": "mordvin", "level": 0.44, "mordvin": {"kind": "shuvyr", "volga": 0.50, "reed": 0.48, "bite": 0.46, "birch": 0.58, "sustain": 0.58, "spread": 0.44}},
                         ],
                         "amp": "a=4ms d=170ms s=0.78 r=155ms",
                     },
@@ -766,12 +773,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+2.4dB",
+                "gain gain=+3.2dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=240Hz gain=+7.2dB",
-                "filter kind=peak cutoff=560Hz q=0.95 gain=-3.0dB",
-                "filter kind=highshelf cutoff=2300Hz gain=-9.4dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-5.0dB",
+                "filter kind=lowshelf cutoff=420Hz gain=+7.2dB",
+                "filter kind=peak cutoff=72Hz q=1.20 gain=-4.4dB",
+                "filter kind=highshelf cutoff=2300Hz gain=-7.2dB",
+                "filter kind=highshelf cutoff=5600Hz gain=-7.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
