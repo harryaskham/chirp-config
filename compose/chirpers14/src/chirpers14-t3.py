@@ -549,19 +549,17 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Taranta, Great Lakes & Maloya",
+            "title": "F# Lydian Canopy — Mapuche, Cumbia, Palmwine & Forro",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v31 (live z123 pin a397d3d9, all 15/15 z123 library patches taranta-* x5, greatlakes-* x5, maloya-* x5): upgraded S2/S5 friscalettu pads into soaring F# Lydian breakbeat counter-melodies, upgraded S2/S3/S5 jarana into evolving 4-bar syncopated hooks, and added live bow/sway automation on adungu & piker; 440-beat (224.0 s) F# Lydian Canopy "
-            "(5/4 acoustic canopy -> 4/4 Liquid DnB with halftime bridge -> 7/8 A-Major gallop -> "
-            "hushed 5/4 valley -> DnB return & coda) with evolving 4-bar DnB/7/8 breaks and "
-            "percussion dialogue, showcasing all 15/15 verified newly live z123 modes: "
-            "taranta-* x5 (organetto, cetera, friscalettu, calascione, tammorra), greatlakes-* x5 "
-            "(adungu, endingidi, zeze, uhadi, marovany), and inline maloya x5 (rouler in canopy "
-            "bass, bobre, piker, sati, kayamb)."
+            "Demo Tape t3 v32 (live z124 pin 64679dba): showcases all 20/20 newly live z124 library patches across all four "
+            "freshly landed engines — mapuche-* x5 (trutruka, kultrun, pifilka, erke, kaskawilla), cumbia-* x5 "
+            "(tambora, alegre, gaitahembra, canademillo, guache), palmwine-* x5 (gome, atumpan, seprewa, algaita, axatse), "
+            "and forro-* x5 (zabumba, sanfona, rabeca, pifano, triangulo) with musical non-max defaults and live expressive "
+            "automation over the 440-beat F# Lydian Canopy (5/4 canopy -> 4/4 Liquid DnB -> 7/8 A-Major gallop -> valley -> return)."
         ),
         "event_stable": True,
         "tempo": [
@@ -574,198 +572,206 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "canopy-taranta-organetto",
+                "name": "canopy-mapuche-trutruka",
                 "gain": "-5.6dB",
                 "pan": -0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.45), (120, 0.85), (240, 0.35), (360, 0.85), (440, 0.45)])}},
                 "patch": {
-                    "extends": "taranta-organetto",
+                    "extends": "mapuche-trutruka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "organetto", "bellows": {"value": 0.54, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "trill": 0.52, "bite": 0.56, "piazza": 0.62, "sustain": 0.78, "spread": 0.64},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "trutruka", "breath": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "tremor": 0.46, "grit": 0.48, "andes": 0.58, "sustain": 0.74, "spread": 0.62},
                         }],
-                        "amp": "a=8ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=12ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "bridge-greatlakes-endingidi",
+                "name": "bridge-forro-sanfona",
                 "gain": "-7.2dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.40), (140, 0.80), (260, 0.35), (380, 0.85), (440, 0.45)])}},
                 "patch": {
-                    "extends": "greatlakes-endingidi",
+                    "extends": "forro-sanfona",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "endingidi", "bow": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "gourd": 0.58, "buzz": 0.54, "savanna": 0.62, "sustain": 0.78, "spread": 0.64},
+                            "type": "forro",
+                            "forro": {"kind": "sanfona", "baiao": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.54, "cedar": 0.58, "sertao": 0.56, "sustain": 0.72, "spread": 0.62},
                         }],
-                        "amp": "a=10ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=10ms d=180ms s=0.84 r=170ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "dnb-maloya-bobre-taranta-cetera",
+                "name": "dnb-forro-rabeca-cumbia-gaita",
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "maloya-bobre",
+                    "extends": "forro-rabeca",
                     "synth": {
                         "layers": [
-                            {"type": "maloya", "level": 0.72, "maloya": {"kind": "bobre", "sway": 0.66, "strike": 0.62, "gourd": 0.68, "veranda": 0.58, "sustain": 0.74, "spread": 0.64}},
-                            {"type": "taranta", "level": 0.52, "taranta": {"kind": "cetera", "bellows": 0.64, "trill": 0.56, "bite": 0.60, "piazza": 0.58, "sustain": 0.74, "spread": 0.64}},
+                            {"type": "forro", "level": 0.70, "forro": {"kind": "rabeca", "baiao": 0.60, "bite": 0.56, "cedar": 0.58, "sertao": 0.54, "sustain": 0.70, "spread": 0.60}},
+                            {"type": "cumbia", "level": 0.54, "cumbia": {"kind": "gaitahembra", "cadence": 0.60, "bite": 0.54, "cedar": 0.58, "plaza": 0.56, "sustain": 0.72, "spread": 0.60}},
                         ],
-                        "amp": "a=4ms d=170ms s=0.82 r=160ms",
+                        "amp": "a=6ms d=170ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "dnb-greatlakes-uhadi-taranta-organetto",
+                "name": "dnb-palmwine-seprewa-algaita",
                 "gain": "-6.0dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "greatlakes-uhadi",
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [
-                            {"type": "greatlakes", "level": 0.72, "greatlakes": {"kind": "uhadi", "bow": 0.66, "gourd": 0.62, "buzz": 0.52, "savanna": 0.62, "sustain": 0.76, "spread": 0.62}},
-                            {"type": "taranta", "level": 0.48, "taranta": {"kind": "organetto", "bellows": 0.62, "trill": 0.48, "bite": 0.52, "piazza": 0.58, "sustain": 0.76, "spread": 0.60}},
+                            {"type": "palmwine", "level": 0.70, "palmwine": {"kind": "seprewa", "lilt": 0.62, "bite": 0.56, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.72, "spread": 0.62}},
+                            {"type": "palmwine", "level": 0.50, "palmwine": {"kind": "algaita", "lilt": 0.58, "bite": 0.54, "mahogany": 0.56, "verandah": 0.56, "sustain": 0.72, "spread": 0.60}},
                         ],
-                        "amp": "a=8ms d=180ms s=0.84 r=170ms",
+                        "amp": "a=8ms d=180ms s=0.84 r=160ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "canopy-taranta-cetera",
-                "gain": "-5.4dB",
+                "name": "canopy-forro-pifano",
+                "gain": "-7.2dB",
                 "pan": 0.16,
                 "auto": {"dr": {"points": pts_list([(0, 0.40), (140, 0.82), (260, 0.40), (380, 0.85), (440, 0.45)])}},
                 "patch": {
-                    "extends": "taranta-cetera",
+                    "extends": "forro-pifano",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "cetera", "bellows": 0.66, "trill": {"value": 0.48, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.58, "piazza": 0.60, "sustain": 0.74, "spread": 0.64},
+                            "type": "forro",
+                            "forro": {"kind": "pifano", "baiao": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.54, "cedar": 0.56, "sertao": 0.56, "sustain": 0.70, "spread": 0.60},
                         }],
-                        "amp": "a=4ms d=180ms s=0.82 r=160ms",
+                        "amp": "a=8ms d=170ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
-            {"name": "gallop-greatlakes-uhadi", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "greatlakes-uhadi"}, "score": t_paraguay.finish()},
+            {"name": "gallop-palmwine-gome", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "palmwine-gome"}, "score": t_paraguay.finish()},
             {
-                "name": "canopy-greatlakes-adungu",
-                "gain": "-5.8dB",
+                "name": "canopy-cumbia-gaitahembra",
+                "gain": "-6.0dB",
                 "pan": 0.0,
-                "auto": {"bw": {"points": pts_list([(0, 0.38), (150, 0.86), (310, 0.42), (440, 0.60)])}},
+                "auto": {"bw": {"points": pts_list([(0, 0.38), (150, 0.84), (310, 0.42), (440, 0.60)])}},
                 "patch": {
-                    "extends": "greatlakes-adungu",
+                    "extends": "cumbia-gaitahembra",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "adungu", "bow": {"value": 0.56, "mod": [{"src": "auto.bw", "amount": 0.24}]}, "gourd": 0.62, "buzz": 0.52, "savanna": 0.64, "sustain": 0.78, "spread": 0.64},
+                            "type": "cumbia",
+                            "cumbia": {"kind": "gaitahembra", "cadence": {"value": 0.52, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "bite": 0.48, "cedar": 0.60, "plaza": 0.56, "sustain": 0.74, "spread": 0.60},
                         }],
-                        "amp": "a=4ms d=180ms s=0.84 r=180ms",
+                        "amp": "a=8ms d=170ms s=0.82 r=160ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
-            {"name": "bridge-carpathia-fujara", "gain": "-8.4dB", "pan": 0.14, "patch": {"extends": "carpathia-fujara"}, "score": t_saung.finish()},
-            {"name": "canopy-greatlakes-marovany", "gain": "-7.0dB", "pan": -0.20, "patch": {"extends": "greatlakes-marovany"}, "score": t_clarsach.finish()},
+            {"name": "bridge-mapuche-erke", "gain": "-8.0dB", "pan": 0.14, "patch": {"extends": "mapuche-erke"}, "score": t_saung.finish()},
+            {"name": "canopy-forro-sanfona-pads", "gain": "-7.4dB", "pan": -0.20, "patch": {"extends": "forro-sanfona"}, "score": t_clarsach.finish()},
             {
-                "name": "canopy-greatlakes-zeze",
+                "name": "canopy-palmwine-seprewa",
                 "gain": "-5.6dB",
                 "pan": -0.18,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (150, 0.85), (280, 0.45), (390, 0.85), (440, 0.45)])}},
                 "patch": {
-                    "extends": "greatlakes-zeze",
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "zeze", "bow": 0.68, "gourd": {"value": 0.52, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "buzz": 0.56, "savanna": 0.60, "sustain": 0.72, "spread": 0.66},
+                            "type": "palmwine",
+                            "palmwine": {"kind": "seprewa", "lilt": {"value": 0.50, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.58, "mahogany": 0.60, "verandah": 0.56, "sustain": 0.72, "spread": 0.64},
                         }],
-                        "amp": "a=3ms d=150ms s=0.80 r=150ms",
+                        "amp": "a=3ms d=155ms s=0.80 r=150ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "dnb-taranta-friscalettu",
+                "name": "dnb-mapuche-pifilka",
                 "gain": "-5.8dB",
                 "pan": 0.20,
-                "auto": {"pr": {"points": pts_list([(0, 0.25), (150, 0.85), (300, 0.80), (440, 0.40)])}},
+                "auto": {"pr": {"points": pts_list([(0, 0.25), (150, 0.82), (300, 0.78), (440, 0.40)])}},
                 "patch": {
-                    "extends": "taranta-friscalettu",
+                    "extends": "mapuche-pifilka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "friscalettu", "bellows": {"value": 0.56, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "trill": 0.54, "bite": 0.56, "piazza": 0.58, "sustain": 0.74, "spread": 0.58},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "pifilka", "breath": {"value": 0.52, "mod": [{"src": "auto.pr", "amount": 0.22}]}, "tremor": 0.44, "grit": 0.46, "andes": 0.58, "sustain": 0.70, "spread": 0.58},
                         }],
-                        "amp": "a=10ms d=160ms s=0.84 r=180ms",
+                        "amp": "a=10ms d=160ms s=0.82 r=150ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "valley-nile-kawala", "gain": "-9.2dB", "pan": -0.16, "patch": {"extends": "nile-kawala"}, "score": t_rebab.finish()},
-            {"name": "canopy-nile-simsimiyya", "gain": "-5.6dB", "pan": 0.18, "patch": {"extends": "nile-simsimiyya"}, "score": t_tanbur.finish()},
-            {"name": "gallop-jarocho-jarana", "gain": "-5.4dB", "pan": -0.14, "patch": {"extends": "jarocho-jarana"}, "score": t_cumbus.finish()},
-            {"name": "dnb-taranta-tammorra-pulse", "gain": "-6.4dB", "pan": -0.22, "patch": {"extends": "taranta-tammorra"}, "score": t_ghatam.finish()},
+            {"name": "valley-palmwine-algaita", "gain": "-9.2dB", "pan": -0.16, "patch": {"extends": "palmwine-algaita"}, "score": t_rebab.finish()},
+            {"name": "canopy-palmwine-atumpan", "gain": "-5.8dB", "pan": 0.18, "patch": {"extends": "palmwine-atumpan"}, "score": t_tanbur.finish()},
+            {"name": "gallop-cumbia-canademillo", "gain": "-7.0dB", "pan": -0.14, "patch": {"extends": "cumbia-canademillo"}, "score": t_cumbus.finish()},
+            {"name": "dnb-cumbia-tambora-pulse", "gain": "-6.4dB", "pan": -0.22, "patch": {"extends": "cumbia-tambora"}, "score": t_ghatam.finish()},
             {
-                "name": "bridge-maloya-piker-pulse",
+                "name": "bridge-cumbia-alegre-pulse",
                 "gain": "-6.0dB",
                 "pan": 0.16,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (160, 0.84), (300, 0.48), (440, 0.70)])}},
                 "patch": {
-                    "extends": "maloya-piker",
+                    "extends": "cumbia-alegre",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": {"value": 0.56, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
-                        "amp": "a=2ms d=140ms s=0.76 r=140ms",
+                        "layers": [{"type": "cumbia", "cumbia": {"kind": "alegre", "cadence": {"value": 0.52, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.60, "cedar": 0.58, "plaza": 0.54, "sustain": 0.66, "spread": 0.62}}],
+                        "amp": "a=2ms d=140ms s=0.74 r=135ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "dnb-maloya-sati-triplet",
-                "gain": "-7.0dB",
+                "name": "dnb-mapuche-kaskawilla-guache",
+                "gain": "-10.8dB",
                 "pan": -0.22,
                 "patch": {
-                    "extends": "maloya-sati",
+                    "extends": "mapuche-kaskawilla",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "sati", "sway": 0.66, "strike": 0.64, "gourd": 0.60, "veranda": 0.56, "sustain": 0.64, "spread": 0.68}}],
-                        "amp": "a=2ms d=140ms s=0.74 r=130ms",
+                        "layers": [
+                            {"type": "mapuche", "level": 0.68, "mapuche": {"kind": "kaskawilla", "breath": 0.56, "tremor": 0.50, "grit": 0.48, "andes": 0.56, "sustain": 0.62, "spread": 0.64}},
+                            {"type": "cumbia", "level": 0.54, "cumbia": {"kind": "guache", "cadence": 0.58, "bite": 0.46, "cedar": 0.54, "plaza": 0.54, "sustain": 0.60, "spread": 0.64}},
+                        ],
+                        "amp": "a=2ms d=135ms s=0.70 r=130ms",
                     },
+                    "fx": ["filter kind=lp cutoff=6200Hz"],
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "dnb-maloya-kayamb-surge",
-                "gain": "-7.0dB",
+                "name": "dnb-forro-triangulo-axatse",
+                "gain": "-10.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "maloya-kayamb",
+                    "extends": "forro-triangulo",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "kayamb", "sway": 0.68, "strike": 0.62, "gourd": 0.66, "veranda": 0.58, "sustain": 0.68, "spread": 0.70}}],
-                        "amp": "a=3ms d=150ms s=0.76 r=140ms",
+                        "layers": [
+                            {"type": "forro", "level": 0.64, "forro": {"kind": "triangulo", "baiao": 0.58, "bite": 0.46, "cedar": 0.52, "sertao": 0.54, "sustain": 0.58, "spread": 0.66}},
+                            {"type": "palmwine", "level": 0.56, "palmwine": {"kind": "axatse", "lilt": 0.58, "bite": 0.46, "mahogany": 0.54, "verandah": 0.54, "sustain": 0.60, "spread": 0.64}},
+                        ],
+                        "amp": "a=2ms d=135ms s=0.70 r=130ms",
                     },
+                    "fx": ["filter kind=lp cutoff=6200Hz"],
                 },
                 "score": t_kanjira.finish(),
             },
-            {"name": "canopy-taranta-calascione-anchor", "gain": "-7.0dB", "pan": 0.0, "patch": {"extends": "taranta-calascione"}, "score": t_pakhawaj.finish()},
+            {"name": "canopy-mapuche-kultrun-anchor", "gain": "-6.8dB", "pan": 0.0, "patch": {"extends": "mapuche-kultrun"}, "score": t_pakhawaj.finish()},
             {
-                "name": "canopy-bass-maloya-rouler",
+                "name": "canopy-bass-forro-zabumba",
                 "gain": "-0.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "maloya-rouler",
+                    "extends": "forro-zabumba",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.85},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "maloya", "level": 0.64, "maloya": {"kind": "rouler", "sway": 0.66, "strike": 0.62, "gourd": 0.70, "veranda": 0.54, "sustain": 0.74, "spread": 0.44}},
+                            {"type": "forro", "level": 0.60, "forro": {"kind": "zabumba", "baiao": 0.60, "bite": 0.56, "cedar": 0.62, "sertao": 0.52, "sustain": 0.66, "spread": 0.44}},
                         ],
                         "amp": "a=4ms d=180ms s=0.86 r=140ms",
                     },
@@ -777,7 +783,7 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-5.4dB",
+                "gain gain=-7.4dB",
                 "filter kind=hp cutoff=24Hz",
                 "filter kind=peak cutoff=62Hz q=0.85 gain=5.6dB",
                 "filter kind=lowshelf cutoff=150Hz gain=4.4dB",
