@@ -1,20 +1,20 @@
 {
  "fx": [
   {
-   "drive": 0.6,
-   "iron": 0.64,
+   "drive": 0.54,
+   "iron": 0.6,
    "kind": "compex",
-   "mix": 0.74,
-   "release": 0.26,
-   "spread": 0.36,
-   "tone": 0.94,
+   "mix": 0.7,
+   "release": 0.22,
+   "spread": 0.34,
+   "tone": 0.68,
    "type": "limitbox"
   }
  ],
  "synth": {
   "amp": {
    "a": "1ms",
-   "r": "110ms"
+   "r": "32ms"
   },
   "layers": [
    {
@@ -25,5 +25,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cellar Ink & Bent Clockwork v1 (track boombap_hats_compex909): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cellar Ink & Bent Clockwork v13 (track boombap_hats_compex909): every extends and override resolved, so it stands by itself."
 }

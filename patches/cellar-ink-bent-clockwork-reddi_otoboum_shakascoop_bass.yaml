@@ -1,41 +1,41 @@
 {
  "fx": [
   {
-   "air": 0.48,
-   "body": 0.72,
-   "drive": 0.68,
+   "air": 0.36,
+   "body": 0.74,
+   "drive": 0.66,
    "kind": "reddi",
-   "mix": 0.9,
+   "mix": 0.88,
    "pad": 0.1,
    "spread": 0.14,
    "type": "dibox"
   },
   {
-   "cutoff": 0.6,
+   "cutoff": 0.48,
    "drive": 0.62,
-   "env_amt": 0.42,
+   "env_amt": 0.4,
    "kind": "otoboum",
-   "mix": 0.84,
-   "res": 0.44,
+   "mix": 0.82,
+   "res": 0.42,
    "spread": 0.18,
    "type": "heatbox"
   },
   {
    "drive": 0.56,
-   "high": 0.5,
+   "high": 0.34,
    "kind": "shakascoop",
-   "mid": 0.54,
-   "mix": 0.58,
-   "spread": 0.24,
-   "sub": 0.78,
-   "sweep": 0.56,
+   "mid": 0.46,
+   "mix": 0.56,
+   "spread": 0.22,
+   "sub": 0.82,
+   "sweep": 0.48,
    "type": "dubpre"
   }
  ],
  "synth": {
   "amp": {
-   "a": "4ms",
-   "r": "190ms"
+   "a": "2ms",
+   "r": "28ms"
   },
   "layers": [
    {
@@ -44,5 +44,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cellar Ink & Bent Clockwork v6 (track reddi_otoboum_shakascoop_bass): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cellar Ink & Bent Clockwork v13 (track reddi_otoboum_shakascoop_bass): every extends and override resolved, so it stands by itself."
 }

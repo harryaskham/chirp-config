@@ -23,26 +23,25 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v14 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v14 (track tack-ampico-chops) |  |
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
-| `cellar-ink-bent-clockwork-alley_chamberlin_tape` | Cellar Ink & Bent Clockwork v2 (track alley_chamberlin_tape) |  |
-| `cellar-ink-bent-clockwork-alley_talkdrum_tama_z118` | Cellar Ink & Bent Clockwork v6 (track alley_talkdrum_tama_z118) |  |
-| `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v1 (track bent_clockwork_clavicytherium) |  |
-| `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v1 (track boombap_hats_compex909) |  |
-| `cellar-ink-bent-clockwork-boombap_snare_crack909` | Cellar Ink & Bent Clockwork v1 (track boombap_snare_crack909) |  |
-| `cellar-ink-bent-clockwork-boombap_snare_vinylsim` | Cellar Ink & Bent Clockwork v1 (track boombap_snare_vinylsim) |  |
-| `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v1 (track cellar_sub_acetate) |  |
-| `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v1 (track fado_portuguesa_s950) |  |
-| `cellar-ink-bent-clockwork-hook_optigan_celluloid` | Cellar Ink & Bent Clockwork v2 (track hook_optigan_celluloid) |  |
-| `cellar-ink-bent-clockwork-hook_talharpa_slo` | Cellar Ink & Bent Clockwork v1 (track hook_talharpa_slo) |  |
-| `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v4 (track horrorjazz_rhodes_mutator) |  |
-| `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v1 (track midnight_barisax_cassette) |  |
-| `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v6 (track reddi_otoboum_shakascoop_bass) |  |
-| `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v1 (track swamp_cimbalom_cobweb_quote) |  |
-| `cellar-ink-bent-clockwork-swamp_langeleik_darkstar_z117` | Cellar Ink & Bent Clockwork v4 (track swamp_langeleik_darkstar_z117) |  |
-| `cellar-ink-bent-clockwork-swamp_novachord_slo_fog` | Cellar Ink & Bent Clockwork v2 (track swamp_novachord_slo_fog) |  |
-| `cellar-ink-bent-clockwork-switch_bluebox_biscuit_z117` | Cellar Ink & Bent Clockwork v4 (track switch_bluebox_biscuit_z117) |  |
-| `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v1 (track switch_muselar_chops) |  |
-| `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v1 (track switch_wurli_sp1200) |  |
-| `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v1 (track turntable_break_cuts) |  |
+| `cellar-ink-bent-clockwork-bent_clockwork_clavicytherium` | Cellar Ink & Bent Clockwork v13 (track bent_clockwork_clavicytherium) |  |
+| `cellar-ink-bent-clockwork-boombap_hats_compex909` | Cellar Ink & Bent Clockwork v13 (track boombap_hats_compex909) |  |
+| `cellar-ink-bent-clockwork-boombap_snare_crack909` | Cellar Ink & Bent Clockwork v13 (track boombap_snare_crack909) |  |
+| `cellar-ink-bent-clockwork-boombap_snare_vinylsim` | Cellar Ink & Bent Clockwork v13 (track boombap_snare_vinylsim) |  |
+| `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v13 (track cellar_sub_acetate) |  |
+| `cellar-ink-bent-clockwork-cellar_vinyl_air_bed` | Cellar Ink & Bent Clockwork v13 (track cellar_vinyl_air_bed) |  |
+| `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v13 (track fado_portuguesa_s950) |  |
+| `cellar-ink-bent-clockwork-hook_forro_sanfona_z124` | Cellar Ink & Bent Clockwork v13 (track hook_forro_sanfona_z124) |  |
+| `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v13 (track horrorjazz_rhodes_mutator) |  |
+| `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v13 (track midnight_barisax_cassette) |  |
+| `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v13 (track reddi_otoboum_shakascoop_bass) |  |
+| `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v13 (track swamp_cimbalom_cobweb_quote) |  |
+| `cellar-ink-bent-clockwork-swamp_cumbia_gaitahembra_z124` | Cellar Ink & Bent Clockwork v13 (track swamp_cumbia_gaitahembra_z124) |  |
+| `cellar-ink-bent-clockwork-swamp_mapuche_trutruka_z124` | Cellar Ink & Bent Clockwork v13 (track swamp_mapuche_trutruka_z124) |  |
+| `cellar-ink-bent-clockwork-switch_forro_rabeca_z124` | Cellar Ink & Bent Clockwork v13 (track switch_forro_rabeca_z124) |  |
+| `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v13 (track switch_muselar_chops) |  |
+| `cellar-ink-bent-clockwork-switch_palmwine_gome_z124` | Cellar Ink & Bent Clockwork v13 (track switch_palmwine_gome_z124) |  |
+| `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v13 (track switch_wurli_sp1200) |  |
+| `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v13 (track turntable_break_cuts) |  |
 | `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v1 (track alley_dombra_stalevel) |  |
 | `closing-bell-at-the-damp-cellar-alley_laud_revox` | Closing Bell at The Damp Cellar v1 (track alley_laud_revox) |  |
 | `closing-bell-at-the-damp-cellar-boombap_hats_compex909` | Closing Bell at The Damp Cellar v1 (track boombap_hats_compex909) |  |

@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "r": "28ms"
+  },
+  "layers": [
+   {
+    "mapuche": {
+     "andes": 0.18,
+     "breath": 0.54,
+     "grit": 0.56,
+     "spread": 0.48,
+     "sustain": 0.48,
+     "tremor": 0.44
+    },
+    "type": "mapuche"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cellar Ink & Bent Clockwork v13 (track swamp_mapuche_trutruka_z124): every extends and override resolved, so it stands by itself."
+}
