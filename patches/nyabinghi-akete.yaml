@@ -1,0 +1,20 @@
+{
+  "about": "Jamaican Nyabinghi ceremonial double-headed cedar bass drum (padded beater boom, offbeat palm damp, Kingston yard reflections).",
+  "synth": {
+    "layers": [
+      {
+        "type": "nyabinghi",
+        "nyabinghi": {
+          "kind": "akete",
+          "yard": 0.42,
+          "sustain": 0.68,
+          "spread": 0.45,
+          "chant": 0.55,
+          "bite": 0.52,
+          "cedar": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 80ms 0.72 220ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Jamaican Mento and Roots mahogany-crate bass lamellophone (spring-steel hacksaw tines, deep Helmholtz box thump, thumb buzz).",
+  "synth": {
+    "layers": [
+      {
+        "type": "nyabinghi",
+        "nyabinghi": {
+          "kind": "rumbabox",
+          "yard": 0.38,
+          "sustain": 0.64,
+          "spread": 0.52,
+          "chant": 0.54,
+          "bite": 0.58,
+          "cedar": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 90ms 0.70 180ms"
+  }
+}

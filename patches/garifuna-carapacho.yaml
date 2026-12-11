@@ -1,0 +1,20 @@
+{
+  "about": "Hollow sea-turtle carapace idiophone struck with twin hardwood sticks in dual knocks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "garifuna",
+        "garifuna": {
+          "kind": "carapacho",
+          "beach": 0.36,
+          "sustain": 0.58,
+          "spread": 0.58,
+          "punta": 0.6,
+          "bite": 0.62,
+          "mahogany": 0.54
+        }
+      }
+    ],
+    "amp": "1ms 55ms 0.56 120ms"
+  }
+}

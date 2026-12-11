@@ -1,0 +1,20 @@
+{
+  "about": "Jamaican Maroon carved cow-horn aerophone (dark lip-buzz conical bore formants and thumb-hole pitch cry).",
+  "synth": {
+    "layers": [
+      {
+        "type": "nyabinghi",
+        "nyabinghi": {
+          "kind": "abeng",
+          "yard": 0.48,
+          "sustain": 0.7,
+          "spread": 0.6,
+          "chant": 0.6,
+          "bite": 0.55,
+          "cedar": 0.56
+        }
+      }
+    ],
+    "amp": "8ms 100ms 0.78 210ms"
+  }
+}

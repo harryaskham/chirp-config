@@ -1,0 +1,20 @@
+{
+  "about": "Giant Caribbean queen-conch shell natural horn with spiral-bore formants and smoky cry.",
+  "synth": {
+    "layers": [
+      {
+        "type": "garifuna",
+        "garifuna": {
+          "kind": "wadabagei",
+          "beach": 0.48,
+          "sustain": 0.74,
+          "spread": 0.62,
+          "punta": 0.58,
+          "bite": 0.56,
+          "mahogany": 0.62
+        }
+      }
+    ],
+    "amp": "10ms 120ms 0.80 240ms"
+  }
+}

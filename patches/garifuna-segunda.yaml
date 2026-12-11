@@ -1,0 +1,20 @@
+{
+  "about": "Belize/Honduras Garifuna solid-mahogany bass heartbeat drum with warm low snare-cord hum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "garifuna",
+        "garifuna": {
+          "kind": "segunda",
+          "beach": 0.4,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "punta": 0.56,
+          "bite": 0.54,
+          "mahogany": 0.66
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

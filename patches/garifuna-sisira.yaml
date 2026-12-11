@@ -1,0 +1,20 @@
+{
+  "about": "Paired carved calabash gourd maraca rattles filled with dried chichira seeds.",
+  "synth": {
+    "layers": [
+      {
+        "type": "garifuna",
+        "garifuna": {
+          "kind": "sisira",
+          "beach": 0.36,
+          "sustain": 0.54,
+          "spread": 0.64,
+          "punta": 0.62,
+          "bite": 0.64,
+          "mahogany": 0.52
+        }
+      }
+    ],
+    "amp": "2ms 50ms 0.58 110ms"
+  }
+}

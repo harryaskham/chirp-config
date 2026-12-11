@@ -1,0 +1,20 @@
+{
+  "about": "Jamaican Nyabinghi high-tension goatskin kete improvisation drum (dry fingertip slap cracks and rapid triple-bounce chatter).",
+  "synth": {
+    "layers": [
+      {
+        "type": "nyabinghi",
+        "nyabinghi": {
+          "kind": "repeater",
+          "yard": 0.4,
+          "sustain": 0.54,
+          "spread": 0.62,
+          "chant": 0.62,
+          "bite": 0.64,
+          "cedar": 0.54
+        }
+      }
+    ],
+    "amp": "1ms 50ms 0.60 110ms"
+  }
+}

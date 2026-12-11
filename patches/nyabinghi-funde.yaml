@@ -1,0 +1,20 @@
+{
+  "about": "Jamaican Nyabinghi tapered goatskin two-drop heartbeat drum (alternating open-palm and heel-press double pulse).",
+  "synth": {
+    "layers": [
+      {
+        "type": "nyabinghi",
+        "nyabinghi": {
+          "kind": "funde",
+          "yard": 0.44,
+          "sustain": 0.6,
+          "spread": 0.56,
+          "chant": 0.58,
+          "bite": 0.56,
+          "cedar": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 75ms 0.68 150ms"
+  }
+}
