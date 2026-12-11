@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "260ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.6,
+     "dunes": 0.52,
+     "kind": "tinde",
+     "sand": 0.58,
+     "slide": 0.62,
+     "spread": 0.54,
+     "sustain": 0.72
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Himalaya, Kandy, Sahara & Candombe Suite v33 (track sahara_tinde_pad): every extends and override resolved, so it stands by itself."
+}

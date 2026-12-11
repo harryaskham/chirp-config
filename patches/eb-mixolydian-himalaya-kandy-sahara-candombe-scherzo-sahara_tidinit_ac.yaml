@@ -1,0 +1,19 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "250ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "dunes": 0.56,
+     "slide": 0.54,
+     "spread": 0.62
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo v25 (track sahara_tidinit_ac): every extends and override resolved, so it stands by itself."
+}

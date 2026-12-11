@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "240ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.64,
+     "dunes": 0.56,
+     "kind": "tehardent",
+     "sand": 0.64,
+     "slide": 0.58,
+     "spread": 0.64,
+     "sustain": 0.72
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Himalaya, Kandy, Sahara & Candombe Suite v33 (track sahara_tehardent_a): every extends and override resolved, so it stands by itself."
+}

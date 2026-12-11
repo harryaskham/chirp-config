@@ -1,0 +1,28 @@
+{
+ "about": "Tuareg three-string desert blues lute with biting open-desert drone twang & micro-slides (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas \u2014 Himalaya, Sahara, Kandy & Candombe v40 (track fugue-sahara-tehardent-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "160ms",
+   "r": "150ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.56,
+     "dunes": 0.56,
+     "kind": "tehardent",
+     "sand": 0.62,
+     "slide": 0.5,
+     "spread": 0.6,
+     "sustain": 0.68
+    },
+    "type": "sahara"
+   }
+  ]
+ }
+}
