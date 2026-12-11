@@ -102,7 +102,7 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.16, r, rb, 0.44, 0.80), (2.06, r, rb, 0.56, 0.90), (2.82, lead_r, lead_rb, 0.46, 0.84), (3.44, r, rb, 0.42, 0.82)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
                 t_bass.add(srb, d * 0.82, v * 0.86)
 
@@ -145,9 +145,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.12, r, rb, 0.46, 0.84), (1.92, lead_r, lead_rb, 0.56, 0.88), (2.74, r, rb, 0.48, 0.86), (3.40, lead_r, lead_rb, 0.46, 0.86)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.80, v * 0.86)
+                t_bass.add(srb, round(d * 0.60, 3), v * 0.86)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 14 bars)
     for bar in range(16):
@@ -174,9 +174,9 @@ def build_song() -> dict:
                 seq = [(0.0, r, rb, 0.88, 0.96), (1.18, r, rb, 0.44, 0.82), (2.08, r, rb, 0.54, 0.90), (2.86, lead_r, lead_rb, 0.46, 0.86), (3.46, r, rb, 0.40, 0.84)]
             for off, sr, srb, d, v in seq:
                 t_sub.seek(b0 + off)
-                t_sub.add(sr, d, v)
+                t_sub.add(sr, round(d * 0.72, 3), v)
                 t_bass.seek(b0 + off)
-                t_bass.add(srb, d * 0.82, v * 0.88)
+                t_bass.add(srb, round(d * 0.62, 3), v * 0.88)
 
     # S6 (78 bpm tape-wobble outro, 8 bars — fading out by beat 274 so last ~7 s decay to silence!)
     for bar in range(5):
@@ -355,7 +355,7 @@ def build_song() -> dict:
     intro_ch = ["F3,Ab3,C4,Eb4", "Db3,F3,Ab3,C4", "Eb3,Gb3,Bb3,Db4", "C3,E3,G3,Bb3"]
     for bar in range(0, 8, 2):
         t_lauten.seek(S1 + bar * 4)
-        t_lauten.add(intro_ch[(bar // 2) % 4], 7.8, 0.36)
+        t_lauten.add(intro_ch[(bar // 2) % 4], 2.8, 0.40)
     for bar in range(0, 8, 2):
         b0 = S1 + bar * 4
         for off, p, d in [(0.5, "C5", 0.9), (1.75, "Gb4", 0.8), (3.0, "F4", 1.2), (5.25, "Eb4", 1.1)]:
@@ -363,7 +363,7 @@ def build_song() -> dict:
             t_lavta.add(p, d, 0.38)
     for bar in (0, 2, 4, 6):
         t_kaman.seek(S1 + bar * 4 + 0.5)
-        t_kaman.add(["Ab4", "G4", "Ab4", "G4"][bar // 2], 7.2, 0.28)
+        t_kaman.add(["Ab4", "G4", "Ab4", "G4"][bar // 2], 2.2, 0.34)
 
     # S2 (A): Haunted crooked harpsichord hook (2-bar signature cell!) + moody chords + jazz brass stabs
     hook_a = [
@@ -387,12 +387,12 @@ def build_song() -> dict:
             if rep in (2, 6) and off in (2.56, 6.72):
                 continue
             t_virg.seek(b0 + off)
-            t_virg.add(p, d, v)
+            t_virg.add(p, round(d * 0.64, 3), v)
     lauten_chop = [
-        [(0.0, 3.4, 0.58), (4.0, 2.8, 0.54), (7.12, 0.65, 0.48)],
-        [(0.0, 2.6, 0.56), (3.12, 0.72, 0.50), (4.0, 3.6, 0.58)],
-        [(0.0, 3.6, 0.58), (4.28, 2.4, 0.54), (6.92, 0.85, 0.52)],
-        [(0.0, 2.2, 0.56), (2.56, 1.2, 0.52), (4.0, 3.5, 0.60)],
+        [(0.0, 0.76, 0.62), (4.0, 0.68, 0.58), (7.12, 0.48, 0.50)],
+        [(0.0, 0.70, 0.60), (3.12, 0.52, 0.52), (4.0, 0.80, 0.62)],
+        [(0.0, 0.78, 0.62), (4.28, 0.64, 0.56), (6.92, 0.56, 0.54)],
+        [(0.0, 0.64, 0.60), (2.56, 0.52, 0.54), (4.0, 0.76, 0.64)],
     ]
     for rep in range(8):
         b0 = S2 + rep * 8
@@ -433,9 +433,9 @@ def build_song() -> dict:
             t_virg.add(p, d * 0.82, 0.48)
     for bar in range(0, 10, 2):
         t_kaman.seek(S3 + bar * 4 + 0.5)
-        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 6.4, 0.32)
+        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 2.2, 0.38)
         t_saung.seek(S3 + bar * 4)
-        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 6.8, 0.32)
+        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 1.6, 0.38)
 
     # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
     b_ch = ["C3,Eb3,G3,Bb3", "Db3,F3,Ab3,C4", "Ab2,C3,Eb3,G3", "G2,B2,D3,F3"]
@@ -463,7 +463,7 @@ def build_song() -> dict:
                 t_tzouras.add(p, 0.36, 0.68)
         if bar % 2 == 0:
             t_saung.seek(b0 + 0.5)
-            t_saung.add(["G4", "Ab4", "Eb4", "F4"][(bar // 2) % 4], 5.6, 0.46)
+            t_saung.add(["G4", "Ab4", "Eb4", "F4"][(bar // 2) % 4], 1.4, 0.52)
         if bar % 4 == 2:
             t_brass.seek(b0 + 2.0)
             t_brass.add("C3,Eb3,G3", 1.4, 0.64)
@@ -478,7 +478,7 @@ def build_song() -> dict:
             if rep in (1, 5) and off in (1.86, 6.72):
                 continue
             t_virg.seek(b0 + off)
-            t_virg.add(p, d, v)
+            t_virg.add(p, round(d * 0.64, 3), v)
     for rep in range(8):
         b0 = S5 + rep * 8
         ch = intro_ch[rep % 4]
@@ -600,7 +600,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v14 ('Cobweb Vinyl') on live z123 pin a397d3d9 (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v15 ('Cobweb Vinyl') on live z123 pin a397d3d9 (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -864,6 +864,7 @@ def build_song() -> dict:
                 "gain": "-1.2dB",
                 "pan": -0.16,
                 "patch": {
+                    "extends": "maloya-bobre",
                     "synth": {
                         "layers": [{
                             "type": "maloya",
@@ -1022,7 +1023,7 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=750Hz q=1.20 gain=-1.8dB",
                 "filter kind=peak cutoff=1280Hz q=1.00 gain=0.8dB",
                 "filter kind=peak cutoff=750Hz q=1.10 gain=-2.6dB",
-                "filter kind=peak cutoff=3600Hz q=0.95 gain=-3.4dB",
+                "filter kind=peak cutoff=3400Hz q=0.90 gain=-5.4dB",
                 "filter kind=highshelf cutoff=3100Hz gain=-3.8dB",
                 "filter kind=highshelf cutoff=8200Hz gain=+2.6dB",
                 "limiter ceiling=-1.0dB",
