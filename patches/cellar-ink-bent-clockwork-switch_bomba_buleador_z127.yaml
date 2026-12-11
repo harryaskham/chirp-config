@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "bomba": {
+     "batey": 0.16,
+     "bite": 0.54,
+     "roble": 0.6,
+     "spread": 0.44,
+     "sustain": 0.44
+    },
+    "type": "bomba"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cellar Ink & Bent Clockwork v16 (track switch_bomba_buleador_z127): every extends and override resolved, so it stands by itself."
+}

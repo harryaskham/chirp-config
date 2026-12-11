@@ -1,0 +1,31 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "75ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "14000Hz",
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "taarab": {
+     "bite": 0.66,
+     "brass": 0.62,
+     "kind": "upatu",
+     "ngoma": 0.58,
+     "spread": 0.46,
+     "sustain": 0.3,
+     "zanzibar": 0.14
+    },
+    "type": "taarab"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v6 (track switch_taarab_upatu_z127): every extends and override resolved, so it stands by itself."
+}

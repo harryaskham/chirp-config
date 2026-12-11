@@ -1,0 +1,63 @@
+{
+ "about": "East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v23 (track cobweb-taarab-zumari-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "3000Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.7,
+    "taarab": {
+     "bite": 0.5,
+     "brass": 0.54,
+     "kind": "zumari",
+     "ngoma": 0.52,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "zanzibar": 0.24
+    },
+    "type": "taarab"
+   },
+   {
+    "level": 0.44,
+    "taarab": {
+     "bite": 0.48,
+     "brass": 0.54,
+     "kind": "upatu",
+     "ngoma": 0.5,
+     "spread": 0.54,
+     "sustain": 0.38,
+     "zanzibar": 0.24
+    },
+    "type": "taarab"
+   }
+  ]
+ }
+}
