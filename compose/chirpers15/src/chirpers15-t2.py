@@ -489,36 +489,36 @@ tracks = [
         "gain": "-8.0dB",
         "score": rest(120) + "E3/12b@0.60 C3/12b@0.58 B2/12b@0.56 " + rest(120),
     },
-    # 15h. Live z122 Jugband Cigarbox, Klezmer Krekhts, Nile Kawala, Jarocho Marimbol & Carpathia Tarogato (strictly zero vocals)
+    # 15i. Live z123 Maloya, Taranta & Great Lakes voices (strictly zero vocals)
     {
-        "name": "hook_jugband_cigarbox_z122",
-        "patch": "jugband-cigarbox",
-        "gain": "-12.5dB",
+        "name": "hook_taranta_organetto_z123",
+        "patch": "taranta-organetto",
+        "gain": "-11.5dB",
         "score": rest(80) + RHODES_B_40 + rest(84) + RHODES_B_40 + rest(32),
     },
     {
-        "name": "swamp_klezmer_krekhts_z122",
-        "patch": "klezmer-krekhts",
-        "gain": "-14.0dB",
-        "score": rest(120) + "E4/6b@0.50 r/6b G4/6b@0.48 r/6b F#4/6b@0.46 E4/6b@0.44 " + rest(120),
-    },
-    {
-        "name": "swamp_nile_kawala_z122",
-        "patch": "nile-kawala",
-        "gain": "-13.5dB",
-        "score": rest(120) + "B3/12b@0.50 A3/12b@0.48 E3/12b@0.46 " + rest(120),
-    },
-    {
-        "name": "switch_jarocho_marimbol_z122",
-        "patch": "jarocho-marimbol",
-        "gain": "-9.5dB",
-        "score": rest(156) + ("F#1/1.5b@0.78 r/0.5b A1/1b@0.74 C#2/1b@0.76 F#1/2b@0.72 r/2b " * 6) + rest(72),
-    },
-    {
-        "name": "switch_carpathia_tarogato_z122",
-        "patch": "carpathia-tarogato",
+        "name": "swamp_greatlakes_endingidi_z123",
+        "patch": "greatlakes-endingidi",
         "gain": "-13.0dB",
-        "score": rest(156) + ("F#3/2b@0.66 r/2b A3/2b@0.64 G#3/2b@0.62 " * 6) + rest(72),
+        "score": rest(120) + "E4/6b@0.52 r/6b G4/6b@0.50 r/6b F#4/6b@0.48 E4/6b@0.46 " + rest(120),
+    },
+    {
+        "name": "swamp_maloya_bobre_z123",
+        "patch": "maloya-bobre",
+        "gain": "-12.5dB",
+        "score": rest(120) + "B2/12b@0.52 A2/12b@0.50 E2/12b@0.48 " + rest(120),
+    },
+    {
+        "name": "switch_maloya_rouler_z123",
+        "patch": "maloya-rouler",
+        "gain": "-8.5dB",
+        "score": rest(156) + ("F#1/1.5b@0.80 r/0.5b A1/1b@0.76 C#2/1b@0.78 F#1/2b@0.74 r/2b " * 6) + rest(72),
+    },
+    {
+        "name": "switch_taranta_calascione_z123",
+        "patch": "taranta-calascione",
+        "gain": "-12.0dB",
+        "score": rest(156) + ("F#3/2b@0.68 r/2b A3/2b@0.66 G#3/2b@0.64 " * 6) + rest(72),
     },
     # 15g. Live z121 Broadcast Vinylradio, Cajun Lapsteel, Arctic Igil & Iberia Zambomba (strictly zero vocals)
     {
@@ -681,10 +681,10 @@ song = {
                 "type": "eq",
                 "bands": [
                     {"kind": "highpass", "cutoff": "42Hz", "q": 0.707},
-                    {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+1.0dB"},
+                    {"kind": "lowshelf", "cutoff": "88Hz", "q": 0.707, "gain": "+2.6dB"},
                     {"kind": "peak", "cutoff": "345Hz", "q": 0.9, "gain": "-4.8dB"},
                     {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-2.8dB"},
-                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "+5.6dB"},
+                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "+3.2dB"},
                 ],
             },
             {"type": "gain", "gain": "+9.2dB"},
