@@ -10355,7 +10355,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — F# Lydian Canopy — Himalaya, Sahara, Kandy & Candombe",
+      "reference": "chirpers — F# Lydian Canopy — Occitania, Nyabinghi & Garifuna",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10376,7 +10376,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "F# Lydian Canopy — Himalaya, Sahara, Kandy & Candombe",
+        "title": "F# Lydian Canopy — Occitania, Nyabinghi & Garifuna",
         "track": 3,
         "year": 2026
       },
