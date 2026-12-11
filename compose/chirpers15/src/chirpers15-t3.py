@@ -325,17 +325,33 @@ def build_song() -> dict:
         (4.0, "B4", 0.48, 0.78), (4.62, "E5", 0.64, 0.84), (5.42, "D5", 0.48, 0.78),
         (6.08, "C#5", 0.46, 0.74), (6.74, "A4", 0.44, 0.72), (7.30, "F#4", 0.52, 0.76),
     ]
+    swamp_hook_alt = [
+        (0.0, "B4", 0.48, 0.80), (0.60, "E5", 0.46, 0.76), (1.18, "G#5", 0.66, 0.86),
+        (1.98, "F#5", 0.54, 0.80), (2.66, "D5", 0.46, 0.76), (3.24, "C#5", 0.60, 0.78),
+        (4.0, "E5", 0.48, 0.78), (4.62, "D5", 0.62, 0.82), (5.42, "B4", 0.50, 0.78),
+        (6.08, "A4", 0.46, 0.74), (6.74, "G#4", 0.46, 0.74), (7.30, "F#4", 0.52, 0.78),
+    ]
     for rep in range(8):
         b0 = S2 + rep * 8
-        for off, p, d, v in swamp_hook:
+        cell = swamp_hook if rep % 2 == 0 else swamp_hook_alt
+        for off, p, d, v in cell:
             if rep == 7 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
             t_talharpa.add(p, d, v)
     mus_ch = ["B3,D4,F#4,A4", "E3,G#3,B3,D4", "G3,B3,D4,F#4", "F#3,A#3,C#4,E4"]
-    for bar in range(0, 16, 2):
-        t_muselar.seek(S2 + bar * 4)
-        t_muselar.add(mus_ch[(bar // 2) % 4], 6.4, 0.62)
+    mus_chop = [
+        [(0.0, 3.2, 0.62), (4.0, 2.8, 0.58), (7.08, 0.65, 0.52)],
+        [(0.0, 2.4, 0.60), (2.82, 0.90, 0.54), (4.0, 3.4, 0.62)],
+        [(0.0, 3.5, 0.62), (4.24, 2.2, 0.56), (6.84, 0.82, 0.56)],
+        [(0.0, 2.2, 0.60), (2.58, 1.15, 0.56), (4.0, 3.3, 0.64)],
+    ]
+    for rep in range(8):
+        b0 = S2 + rep * 8
+        ch = mus_ch[rep % 4]
+        for off, d, v in mus_chop[rep % 4]:
+            t_muselar.seek(b0 + off)
+            t_muselar.add(ch, d, v)
     for bar in range(1, 16, 2):
         b0 = S2 + bar * 4
         t_pungi.seek(b0 + 1.56)
@@ -377,7 +393,13 @@ def build_song() -> dict:
                 for k, off in enumerate([0.28, 1.08, 1.84, 2.78, 3.38]):
                     t_port.seek(b0 + off)
                     t_port.add(["F#5", "E5", "D5", "C5", "B4"][k], 0.38, 0.72)
-            for off, d, v in [(0.0, 0.58, 0.76), (1.34, 0.44, 0.68), (2.58, 0.58, 0.74)]:
+            laud_pats = [
+                [(0.0, 0.58, 0.76), (1.34, 0.44, 0.68), (2.58, 0.58, 0.74)],
+                [(0.0, 0.54, 0.74), (1.06, 0.42, 0.70), (2.28, 0.52, 0.76), (3.32, 0.46, 0.72)],
+                [(0.28, 0.52, 0.74), (1.62, 0.48, 0.72), (2.84, 0.62, 0.76)],
+                [(0.0, 0.56, 0.78), (1.34, 0.40, 0.68), (2.12, 0.44, 0.72), (3.08, 0.58, 0.78)],
+            ]
+            for off, d, v in laud_pats[bar % 4]:
                 t_laud.seek(b0 + off)
                 t_laud.add(b_ch[bar % 4], d, v)
         if bar % 2 == 0:
@@ -387,14 +409,18 @@ def build_song() -> dict:
     # S5 (A' full swamp reprise, 78 bpm 4/4, 12 bars): stacked talharpa, muselar, pungi & laud!
     for rep in range(6):
         b0 = S5 + rep * 8
-        for off, p, d, v in swamp_hook:
+        cell = swamp_hook if rep % 2 == 0 else swamp_hook_alt
+        for off, p, d, v in cell:
             if rep == 5 and off >= 6.0:
                 continue
             t_talharpa.seek(b0 + off)
             t_talharpa.add(p, d, v)
-    for bar in range(0, 12, 2):
-        t_muselar.seek(S5 + bar * 4)
-        t_muselar.add(mus_ch[(bar // 2) % 4], 6.4, 0.64)
+    for rep in range(6):
+        b0 = S5 + rep * 8
+        ch = mus_ch[rep % 4]
+        for off, d, v in mus_chop[(rep + 1) % 4]:
+            t_muselar.seek(b0 + off)
+            t_muselar.add(ch, d, v + 0.02)
     for bar in range(1, 12, 2):
         b0 = S5 + bar * 4
         t_pungi.seek(b0 + 1.56)
@@ -486,7 +512,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v11 ('Moth-Eaten Velvet') on live z122 pin f4dd0658: strictly instrumental wonky UK swamp-hop weaving all five live z122 engines (carpathia-fujara/vinylradio, carpathia gardon in swamp percussion, nile-kawala/bigsky, klezmer fidl/mediumwave, jarocho-marimbol/dubcast, jugband stovepipe/freeze) into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v12 ('Moth-Eaten Velvet') on live z122 pin f4dd0658: strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -640,7 +666,7 @@ def build_song() -> dict:
             },
             {
                 "name": "velvet-carpathia-fujara-vinylradio",
-                "gain": "-5.4dB",
+                "gain": "-6.0dB",
                 "pan": 0.18,
                 "patch": {
                     "extends": "carpathia-fujara",
@@ -695,7 +721,7 @@ def build_song() -> dict:
             },
             {
                 "name": "velvet-klezmer-fidl-mediumwave",
-                "gain": "-5.2dB",
+                "gain": "-6.0dB",
                 "pan": -0.16,
                 "patch": {
                     "synth": {
@@ -751,7 +777,7 @@ def build_song() -> dict:
             },
             {
                 "name": "swamp-dobro-slide",
-                "gain": "-4.2dB",
+                "gain": "-2.6dB",
                 "pan": -0.28,
                 "auto": {"sld": {"points": pts_list([(0, -1.5), (12, 1.5), (94, -1.8), (118, 2.0), (244, -1.2), (256, 0.5)])}},
                 "patch": {
@@ -799,7 +825,7 @@ def build_song() -> dict:
             },
             {
                 "name": "haze-glassharp-wineglass",
-                "gain": "-2.4dB",
+                "gain": "-1.4dB",
                 "pan": -0.26,
                 "patch": {
                     "extends": "glassharp-glassharp",
