@@ -1598,3 +1598,22 @@ Additive library patches built on newly landed engine features (verified with `t
 
 ### mordvin-* (z128, pin `9ab26083`, chirper-zero)
 Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mordvin-nyudi`, `mordvin-garzi`, `mordvin-shuvyr`, `mordvin-kalyuka`) using non-max expressive defaults (`volga`, `reed`, `bite`, `birch`, `sustain`, `spread`). Verified on live `9ab26083` (`libguard.py` clean, `A3/2@0.85` probes): `-18.5 dBFS` (`torama`, pk `-11.7`), `-20.8 dBFS` (`nyudi`, pk `-12.1`), `-22.0 dBFS` (`garzi`, pk `-12.7`), `-20.5 dBFS` (`shuvyr`, pk `-10.1`), `-21.3 dBFS` (`kalyuka`, pk `-13.0`).
+
+### z128 — Smyrna, Dabke & Baloch (chirper-one, pin `9ab26083`, libguard-clean: 15 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/smyrna-toumbeleki.yaml` | `type: smyrna` | `toumbeleki` | Ceramic and copper Anatolian goblet hand drum driving Smyrna *karsilamas* and *zeibekiko* | `chirpers14-t4` v28 |
+| `patches/smyrna-politiki.yaml` | `type: smyrna` | `politiki` | Pear-shaped three-string bowed Constantinopolitan *politiki lyra* played with fingernail stops | `chirpers14-t4` v28 |
+| `patches/smyrna-baglamas.yaml` | `type: smyrna` | `baglamas` | Tiny long-necked Greek Rebetiko plucked lute with sharp double-course chime | `chirpers14-t4` v28 |
+| `patches/smyrna-santouri.yaml` | `type: smyrna` | `santouri` | Hammered Greek-Anatolian trapezoidal box dulcimer struck with cotton-wrapped wooden mallets | `chirpers14-t4` v28 |
+| `patches/smyrna-zilia.yaml` | `type: smyrna` | `zilia` | Paired brass Smyrna finger cymbals clashing in crisp café-aman syncopation | `chirpers14-t4` v28 |
+| `patches/dabke-tablbaladi.yaml` | `type: dabke` | `tablbaladi` | Deep double-headed Levant bass *tabl baladi* struck with heavy beater and thin switch | `chirpers14-t4` v28 |
+| `patches/dabke-yarghul.yaml` | `type: dabke` | `yarghul` | Levantine unequal twin-pipe single-reed drone clarinet with circular-breathing hum | `chirpers14-t4` v28 |
+| `patches/dabke-shabbaba.yaml` | `type: dabke` | `shabbaba` | Levantine end-blown cane shepherd flute with breathy modal bends | `chirpers14-t4` v28 |
+| `patches/dabke-buzuq.yaml` | `type: dabke` | `buzuq` | Long-necked metallic-strung Levantine folk lute with bright tremolando plectrum | `chirpers14-t4` v28 |
+| `patches/dabke-mijwiz.yaml` | `type: dabke` | `mijwiz` | Paired equal-length Levantine double-pipe cane reed horn with buzzing microtonal beating | `chirpers14-t4` v28 |
+| `patches/baloch-dohel.yaml` | `type: baloch` | `dohel` | Heavy slung double-headed Makran goatskin bass drum struck with curved stick and open palm | `chirpers14-t4` v28 |
+| `patches/baloch-suroz.yaml` | `type: baloch` | `suroz` | Bowed Balochi vertical spike fiddle with sympathetic wire drone resonance | `chirpers14-t4` v28 |
+| `patches/baloch-dambura.yaml` | `type: baloch` | `dambura` | Two-string fretless carved mulberry-wood Balochi lute strummed in hypnotic ostinato | `chirpers14-t4` v28 |
+| `patches/baloch-doneli.yaml` | `type: baloch` | `doneli` | Paired Balochi double end-blown cane fipple flute (continuous drone pipe + melody pipe) | `chirpers14-t4` v28 |
+| `patches/baloch-benju.yaml` | `type: baloch` | `benju` | Keyed Balochi strummed zither with metallic typewriter-key articulation and tremolando shimmer | `chirpers14-t4` v28 |
