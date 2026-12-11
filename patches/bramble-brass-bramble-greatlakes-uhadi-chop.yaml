@@ -1,0 +1,43 @@
+{
+ "about": "Southern/East African gourd-resonated musical bow (type: greatlakes, kind: uhadi) with live bow, gourd & buzz. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-greatlakes-uhadi-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.58,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.56,
+   "type": "lofibox",
+   "wobble": 0.7
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "120ms",
+   "r": "18ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "greatlakes": {
+     "buzz": 0.52,
+     "gourd": 0.64,
+     "kind": "uhadi",
+     "savanna": 0.24,
+     "spread": 0.58,
+     "sustain": 0.56
+    },
+    "type": "greatlakes"
+   }
+  ]
+ }
+}

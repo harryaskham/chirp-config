@@ -1,0 +1,43 @@
+{
+ "about": "Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-taranta-cetera-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "5200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.6,
+   "noise": 0.0,
+   "spread": 0.58,
+   "tone": 0.58,
+   "type": "lofibox",
+   "wobble": 0.72
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "115ms",
+   "r": "14ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "taranta": {
+     "bite": 0.56,
+     "kind": "cetera",
+     "piazza": 0.24,
+     "spread": 0.6,
+     "sustain": 0.54,
+     "trill": 0.56
+    },
+    "type": "taranta"
+   }
+  ]
+ }
+}

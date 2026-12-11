@@ -1,14 +1,8 @@
 {
  "fx": [
   {
-   "feedback": 0.34,
-   "kind": "dm2",
-   "mix": 0.36,
-   "mod_depth": 0.3,
-   "spread": 0.64,
-   "time": 0.4,
-   "tone": 0.66,
-   "type": "echobox"
+   "cutoff": "5600Hz",
+   "type": "filter"
   }
  ],
  "play": {
@@ -17,9 +11,9 @@
  "synth": {
   "amp": {
    "a": "1ms",
-   "d": "140ms",
-   "r": "110ms",
-   "s": 0.72
+   "d": "90ms",
+   "r": "18ms",
+   "s": 0.62
   },
   "layers": [
    {
@@ -48,19 +42,29 @@
     "type": "talkdrum"
    },
    {
-    "carpathia": {
-     "breath": 0.72,
-     "drone": 0.46,
-     "kind": "gardon",
-     "overblow": 0.54,
+    "level": 0.48,
+    "taranta": {
+     "bite": 0.56,
+     "kind": "tammorra",
+     "piazza": 0.24,
      "spread": 0.58,
-     "sustain": 0.68,
-     "valley": 0.6
+     "sustain": 0.42,
+     "trill": 0.5
     },
-    "level": 0.6,
-    "type": "carpathia"
+    "type": "taranta"
+   },
+   {
+    "level": 0.44,
+    "maloya": {
+     "gourd": 0.7,
+     "spread": 0.52,
+     "sustain": 0.44,
+     "sway": 0.68,
+     "veranda": 0.22
+    },
+    "type": "maloya"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v11 (track swamp-talkdrum-dundun-caxixi): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v13 (track swamp-talkdrum-dundun-caxixi): every extends and override resolved, so it stands by itself."
 }

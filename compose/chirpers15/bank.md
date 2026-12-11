@@ -5,23 +5,23 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v6 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v14 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-carpathia-kobza-walkie` | Bramble & Brass v12 (track bramble-carpathia-kobza-walkie) | Moldavian & Romanian short-necked pear-bodied folk lute (type: carpathia, kind: kobza) with live breath, overblow & drone. |
-| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v6 (track bramble-crate-dustbreak-heat) |  |
-| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v6 (track bramble-crate-mpc3000-otoboum) |  |
-| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v6 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v8 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-jarocho-mosquito-dm2` | Bramble & Brass v12 (track bramble-jarocho-mosquito-dm2) | Veracruz bright soprano requinto cedar jarana (type: jarocho, kind: mosquito) with live rasgueo, chorus & bite. |
-| `bramble-brass-bramble-jugband-banjolele-freeze` | Bramble & Brass v12 (track bramble-jugband-banjolele-freeze) |  |
-| `bramble-brass-bramble-klezmer-bariton-slo` | Bramble & Brass v12 (track bramble-klezmer-bariton-slo) |  |
-| `bramble-brass-bramble-nile-mizmar-piratefm` | Bramble & Brass v12 (track bramble-nile-mizmar-piratefm) | Upper Egyptian piercing wooden conical double-reed shawm (type: nile, kind: mizmar) with live breath, drone & maqam. |
-| `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v12 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v14 (track bramble-crate-dustbreak-heat) |  |
+| `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v14 (track bramble-crate-mpc3000-otoboum) |  |
+| `bramble-brass-bramble-dub-melodica` | Bramble & Brass v14 (track bramble-dub-melodica) |  |
+| `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v14 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
+| `bramble-brass-bramble-greatlakes-marovany-walkie` | Bramble & Brass v14 (track bramble-greatlakes-marovany-walkie) | Malagasy double-sided rectangular box zither (type: greatlakes, kind: marovany) with live bow, gourd & buzz. |
+| `bramble-brass-bramble-greatlakes-uhadi-chop` | Bramble & Brass v14 (track bramble-greatlakes-uhadi-chop) | Southern/East African gourd-resonated musical bow (type: greatlakes, kind: uhadi) with live bow, gourd & buzz. |
+| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v14 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
+| `bramble-brass-bramble-maloya-bobre-dubcast` | Bramble & Brass v14 (track bramble-maloya-bobre-dubcast) |  |
+| `bramble-brass-bramble-sub-808` | Bramble & Brass v14 (track bramble-sub-808) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v14 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-taranta-cetera-chop` | Bramble & Brass v14 (track bramble-taranta-cetera-chop) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
+| `bramble-brass-bramble-taranta-organetto-piratefm` | Bramble & Brass v14 (track bramble-taranta-organetto-piratefm) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
-| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
-| `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
+| `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v14 (track soviet-polivoks-snarl) |  |
+| `bramble-brass-tack-ampico-chops` | Bramble & Brass v14 (track tack-ampico-chops) |  |
 | `bramble-brass-tangentpiano-swamp-quote` | Bramble & Brass v1 (track tangentpiano-swamp-quote) | 1777 Spath and Schmahl Tangentenflugel — unpadded hardwood slip-strike expressive classical keyboard |
 | `cellar-ink-bent-clockwork-alley_chamberlin_tape` | Cellar Ink & Bent Clockwork v2 (track alley_chamberlin_tape) |  |
 | `cellar-ink-bent-clockwork-alley_talkdrum_tama_z118` | Cellar Ink & Bent Clockwork v6 (track alley_talkdrum_tama_z118) |  |
@@ -72,7 +72,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v14 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cobweb-greatlakes-endingidi-mediumwave` | Cobweb Vinyl v14 (track cobweb-greatlakes-endingidi-mediumwave) | Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz. |
 | `cobweb-vinyl-cobweb-greatlakes-zeze-chop` | Cobweb Vinyl v14 (track cobweb-greatlakes-zeze-chop) | East African bar-zither with calabash gourd resonator (type: greatlakes, kind: zeze) with live bow, gourd & buzz. |
-| `cobweb-vinyl-cobweb-maloya-bobre-chop` | Cobweb Vinyl v14 (track cobweb-maloya-bobre-chop) |  |
+| `cobweb-vinyl-cobweb-maloya-bobre-chop` | Cobweb Vinyl v14 (track cobweb-maloya-bobre-chop) | Mascarene braced single-string gourd musical bow struck with bamboo wand and talking calabash resonance (`type: maloya`, `kind: bobre`). |
 | `cobweb-vinyl-cobweb-taranta-cetera-walkie` | Cobweb Vinyl v14 (track cobweb-taranta-cetera-walkie) | Corsican/Calabrian double-course pear cittern (type: taranta, kind: cetera) with live bellows, trill & bite. |
 | `cobweb-vinyl-cobweb-taranta-organetto-vinylradio` | Cobweb Vinyl v14 (track cobweb-taranta-organetto-vinylradio) | Southern Italian 2-row diatonic button accordion (type: taranta, kind: organetto) with live bellows, trill & bite. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
@@ -83,24 +83,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-noir-harmonmute-stabs` | Cobweb Vinyl v6 (track noir-harmonmute-stabs) |  |
 | `cobweb-vinyl-shadow-caucasus-balaban-freeze` | Cobweb Vinyl v14 (track shadow-caucasus-balaban-freeze) | Wide mulberry cylindrical double-reed Caucasus aerophone with dark hollow odd harmonics |
 | `cobweb-vinyl-sub-weight-808` | Cobweb Vinyl v14 (track sub-weight-808) |  |
-| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v6 (track cellar-talharpa-warped) |  |
-| `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v1 (track fado-portuguesa-quote) |  |
-| `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v2 (track french-ondioline-lead) |  |
-| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v5 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
-| `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v1 (track hypnotic-pungi-reed) |  |
-| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v6 (track swamp-bassclarinet-echorec) |  |
-| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v6 (track swamp-crate-asr10-otoboum) |  |
-| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v6 (track swamp-crate-jazzbrush-mutator) |  |
-| `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v2 (track swamp-dobro-slide) |  |
-| `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v11 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-cellar-talharpa-warped` | Moth-Eaten Velvet v13 (track cellar-talharpa-warped) |  |
+| `moth-eaten-velvet-fado-portuguesa-quote` | Moth-Eaten Velvet v13 (track fado-portuguesa-quote) |  |
+| `moth-eaten-velvet-french-ondioline-lead` | Moth-Eaten Velvet v13 (track french-ondioline-lead) |  |
+| `moth-eaten-velvet-haze-glassharp-wineglass` | Moth-Eaten Velvet v13 (track haze-glassharp-wineglass) | Wet-fingered crystal wine-glass harp (glassharp) with singing rim bloom and gallery shimmer. |
+| `moth-eaten-velvet-hypnotic-pungi-reed` | Moth-Eaten Velvet v13 (track hypnotic-pungi-reed) |  |
+| `moth-eaten-velvet-swamp-bassclarinet-echorec` | Moth-Eaten Velvet v13 (track swamp-bassclarinet-echorec) |  |
+| `moth-eaten-velvet-swamp-crate-asr10-otoboum` | Moth-Eaten Velvet v13 (track swamp-crate-asr10-otoboum) |  |
+| `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v13 (track swamp-crate-jazzbrush-mutator) |  |
+| `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v13 (track swamp-dobro-slide) |  |
+| `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v13 (track swamp-sub-808) |  |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v13 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-carpathia-fujara-vinylradio` | Moth-Eaten Velvet v11 (track velvet-carpathia-fujara-vinylradio) | Slovak 1.7 m pastoral bass overtone fipple flute (type: carpathia, kind: fujara) with live breath, overblow & drone. |
-| `moth-eaten-velvet-velvet-jarocho-marimbol-dubcast` | Moth-Eaten Velvet v11 (track velvet-jarocho-marimbol-dubcast) | Veracruz large wooden box-lamellophone bass thumb piano (type: jarocho, kind: marimbol) with live rasgueo, chorus & bite. |
-| `moth-eaten-velvet-velvet-jugband-stovepipe-freeze` | Moth-Eaten Velvet v11 (track velvet-jugband-stovepipe-freeze) |  |
-| `moth-eaten-velvet-velvet-klezmer-fidl-mediumwave` | Moth-Eaten Velvet v11 (track velvet-klezmer-fidl-mediumwave) |  |
-| `moth-eaten-velvet-velvet-nile-kawala-bigsky` | Moth-Eaten Velvet v11 (track velvet-nile-kawala-bigsky) | Egyptian oblique 6-hole smoky cane end-blown flute (type: nile, kind: kawala) with live breath, drone & maqam. |
-| `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
+| `moth-eaten-velvet-velvet-greatlakes-adungu-chop` | Moth-Eaten Velvet v13 (track velvet-greatlakes-adungu-chop) | Ugandan Alur arched harp (type: greatlakes, kind: adungu) with live bow, gourd & buzz. |
+| `moth-eaten-velvet-velvet-greatlakes-endingidi-mediumwave` | Moth-Eaten Velvet v13 (track velvet-greatlakes-endingidi-mediumwave) | Ugandan single-string wooden tube fiddle (type: greatlakes, kind: endingidi) with live bow, gourd & buzz. |
+| `moth-eaten-velvet-velvet-maloya-piker-dubcast` | Moth-Eaten Velvet v13 (track velvet-maloya-piker-dubcast) |  |
+| `moth-eaten-velvet-velvet-taranta-calascione-chop` | Moth-Eaten Velvet v13 (track velvet-taranta-calascione-chop) | Southern Italian long-necked bass lute (type: taranta, kind: calascione) with live bellows, trill & bite. |
+| `moth-eaten-velvet-velvet-taranta-friscalettu-vinylradio` | Moth-Eaten Velvet v13 (track velvet-taranta-friscalettu-vinylradio) | Sicilian pastoral cane whistle-flute (type: taranta, kind: friscalettu) with live bellows, trill & bite. |
+| `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v13 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v1 (track cellar-subvoid-bed-c) |  |
@@ -122,7 +122,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
 | `tar-trapdoor-cellar_maloya_rouler_z123` | Tar & Trapdoor v1 (track cellar_maloya_rouler_z123) |  |
 | `tar-trapdoor-cellar_taranta_tammorra_z123` | Tar & Trapdoor v1 (track cellar_taranta_tammorra_z123) |  |
-| `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v1 (track cellar_vinyl_air_bed) |  |
+| `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v2 (track cellar_vinyl_air_bed) |  |
 | `tar-trapdoor-razor_greatlakes_endingidi_z123` | Tar & Trapdoor v1 (track razor_greatlakes_endingidi_z123) |  |
 | `tar-trapdoor-razor_taranta_calascione_z123` | Tar & Trapdoor v1 (track razor_taranta_calascione_z123) |  |
 | `tar-trapdoor-razor_taranta_organetto_z123` | Tar & Trapdoor v1 (track razor_taranta_organetto_z123) |  |
@@ -138,7 +138,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
 | `tar-trapdoor-void_greatlakes_adungu_z123` | Tar & Trapdoor v1 (track void_greatlakes_adungu_z123) |  |
-| `tar-trapdoor-void_greatlakes_uhadi_z123` | Tar & Trapdoor v1 (track void_greatlakes_uhadi_z123) |  |
+| `tar-trapdoor-void_greatlakes_uhadi_z123` | Tar & Trapdoor v2 (track void_greatlakes_uhadi_z123) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v1 (track boombap_snare_crack909) |  |
