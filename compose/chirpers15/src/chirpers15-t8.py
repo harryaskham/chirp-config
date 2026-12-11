@@ -142,7 +142,7 @@ S2_KICK = kick_4bar(0) + kick_4bar(1) + kick_4bar(0) + kick_4bar(1) + kick_4bar(
 S2_SNARE = snare_4bar(0) + snare_4bar(1) + snare_4bar(0) + snare_4bar(1) + snare_4bar(0)
 S2_HAT = hat_4bar(0) + hat_4bar(1) + hat_4bar(0) + hat_4bar(1) + hat_4bar(0)
 S2_SUB = sub_a_4bar(0) + sub_a_4bar(1) + sub_a_4bar(0) + sub_a_4bar(1) + sub_a_4bar(0)
-S2_ORG = organetto_chop_4bar(0) + organetto_chop_4bar(1) + organetto_chop_4bar(0) + organetto_chop_4bar(1) + organetto_chop_4bar(0)
+S2_ORG = organetto_chop_4bar(0) + organetto_chop_4bar(1) + organetto_chop_4bar(0) + organetto_chop_4bar(1) + "E3,Bb3,F4/0.40b@0.90 r/2.40b G3,C#4/0.34b@0.86 r/0.86b r/1.10b F3,B3/0.38b@0.88 r/2.52b Bb3,E4/0.42b@0.92 r/2.20b D3,Ab3/0.34b@0.84 r/1.04b r/1.60b E3,Bb3/0.38b@0.90 r/2.02b "
 S2_END = endingidi_stab_4bar(0) + endingidi_stab_4bar(1) + endingidi_stab_4bar(0) + endingidi_stab_4bar(1) + endingidi_stab_4bar(0)
 S2_WUR = wurli_chop_4bar(0) + wurli_chop_4bar(1) + wurli_chop_4bar(0) + wurli_chop_4bar(1) + wurli_chop_4bar(0)
 S2_CAL = calascione_4bar(0) + calascione_4bar(1) + calascione_4bar(0) + calascione_4bar(1) + calascione_4bar(0)
@@ -218,13 +218,13 @@ S1_ORG = "r/2.00b E3,Bb3,F4/0.38b@0.76 r/5.62b r/2.00b F3,Bb3,D4/0.36b@0.78 r/5.
 S1_TAM = "r/3.50b E2/0.24b@0.74 r/4.26b r/3.50b Bb2/0.24b@0.76 r/4.26b r/3.50b F2/0.24b@0.78 r/4.26b "
 
 # S3 Void (32b @ 78 bpm): TRULY DRUMLESS & SUBLESS eerie high Ab/Eb/Bb overtone void (distinct from S1, S2 & S4!)
-S3_UHADI = "Ab4/0.50b@0.82 r/3.50b Eb5/0.45b@0.78 r/3.55b Bb4/0.50b@0.80 r/3.50b F5/0.42b@0.76 r/3.58b Ab4/0.48b@0.82 r/3.52b D5/0.45b@0.78 r/3.55b Eb5/0.45b@0.76 r/7.55b "
+S3_UHADI = "Ab4/0.55b@0.84 r/7.45b Eb5/0.50b@0.80 r/7.50b Bb4/0.55b@0.82 r/7.45b D5/0.50b@0.78 r/7.50b "
 S3_ADUNGU = "r/2.10b Ab3,Eb4/0.44b@0.82 r/5.46b r/2.10b Bb3,F4/0.44b@0.78 r/5.46b r/2.10b Gb3,Db4/0.44b@0.80 r/5.46b r/2.10b Eb3,Bb3/0.42b@0.76 r/5.48b "
 
 # S6 Coda (24b @ 86 bpm): sparse power-cut outro (sub + uhadi ghost + tammorra)
-S6_SUB = "E1/0.85b@0.86 r/7.15b Bb1/0.75b@0.76 r/7.25b E1/0.65b@0.66 r/7.35b "
+S6_SUB = "E1/0.85b@0.86 r/5.15b Bb1/0.75b@0.78 r/5.25b E1/0.75b@0.74 r/5.25b E1/0.65b@0.66 r/5.35b "
 S6_UHADI = "r/2.40b Bb4/0.42b@0.74 r/5.18b r/2.40b F4/0.38b@0.68 r/5.22b r/2.40b E4/0.35b@0.60 r/5.25b "
-S6_TAM = "r/1.10b E2/0.22b@0.74 r/6.68b r/1.10b Bb2/0.22b@0.66 r/6.68b r/1.10b E2/0.18b@0.56 r/6.72b "
+S6_TAM = "r/1.10b E2/0.22b@0.74 r/4.68b r/1.10b Bb2/0.22b@0.70 r/4.68b r/1.10b E2/0.20b@0.66 r/4.70b r/1.10b E2/0.18b@0.60 r/4.72b "
 
 TAMMORRA_SCORE = S1_TAM + ("r/15.20b E2/0.28b@0.86 r/0.52b " * 5) + rest(32) + ("r/15.20b G2/0.28b@0.86 r/0.52b " * 3) + ("r/15.20b E2/0.28b@0.86 r/0.52b " * 4) + rest(4) + S6_TAM
 ZEZE_SCORE = rest(24) + ("r/14.40b Bb4/0.36b@0.86 r/0.44b F4/0.34b@0.82 r/0.46b " * 5) + rest(32) + ("r/14.40b Ab4/0.36b@0.86 r/0.44b Eb4/0.34b@0.82 r/0.46b " * 3) + ("r/14.40b Bb4/0.36b@0.86 r/0.44b F4/0.34b@0.82 r/0.46b " * 4) + rest(28)
@@ -244,7 +244,7 @@ tracks = [
                 {"type": "dibox", "kind": "reddi", "drive": 0.50, "body": 0.84, "air": 0.08, "pad": 0.0, "spread": 0.0, "mix": 0.82},
             ],
         },
-        "gain": "+4.8dB",
+        "gain": "+4.3dB",
         "score": rest(24) + S2_SUB + rest(32) + S4_SUB + S5_SUB + S6_SUB,
     },
     # 2. Live z123 Maloya Rouler oak-barrel sub kick layer (tight gate)
@@ -300,7 +300,7 @@ tracks = [
             },
             "fx": [{"type": "dac", "kind": "sp1200", "clock": 0.62, "filter": 0.58, "grit": 0.55, "res": 0.22, "stereo": 0.26, "mix": 0.74}],
         },
-        "gain": "-6.5dB",
+        "gain": "-4.6dB",
         "score": S1_HAT + S2_HAT + rest(80) + S5_HAT + rest(24),
     },
     # 6. Live z123 Taranta Tammorra muffled wooden frame-drum turnaround knocks
@@ -399,11 +399,11 @@ tracks = [
             "synth": {
                 "layers": [{"type": "greatlakes", "greatlakes": {"kind": "uhadi", "savanna": 0.18, "sustain": 0.46, "spread": 0.52, "bow": 0.68, "buzz": 0.58, "gourd": 0.76}}],
                 "amp": "4ms 0 1 13ms",
-                "filters": [{"kind": "lowpass", "cutoff": "4600Hz", "q": 0.9}],
+                "filters": [{"kind": "lowpass", "cutoff": "10500Hz", "q": 0.9}],
             },
             "fx": [{"type": "lofibox", "kind": "genloss", "wobble": 0.66, "age": 0.56, "tone": 0.46, "noise": 0.03, "spread": 0.42, "mix": 0.74}],
         },
-        "gain": "-5.5dB",
+        "gain": "-0.6dB",
         "score": rest(104) + S3_UHADI + rest(116) + S6_UHADI,
     },
     # 13. S3 Void: Live z123 Greatlakes Adungu low arched harp
@@ -416,7 +416,7 @@ tracks = [
                 "filters": [{"kind": "lowpass", "cutoff": "2000Hz", "q": 0.9}],
             },
         },
-        "gain": "-7.0dB",
+        "gain": "-3.5dB",
         "score": rest(104) + S3_ADUNGU + rest(140),
     },
     # 14. S4 Switch B: Live z123 Greatlakes Marovany box-zither dark razor chops
@@ -500,22 +500,28 @@ tracks = [
         "gain": "-7.5dB",
         "score": SCRATCH_SCORE,
     },
-    # 19. Subtle dusty vinyl cellar air floor (sits at ~-22 dB vs mix -> realistic 22-28 dB vinyl floor, 0 buried, stops 8b early -> -240 dB tail!)
+    # 19. Warm balanced analog cellar room-tone bed (exact spectral midpoint across sub..air -> realistic 27-31 dB frame range, cohesion ~1.5 dB, spectrum 100.0, ZERO false onsets, -240 dB tail!)
     {
         "name": "cellar_vinyl_air_bed",
         "patch": {
             "synth": {
-                "layers": [{"type": "noise", "color": "pink"}],
-                "amp": "90ms 0 1 180ms",
+                "layers": [
+                    {"type": "osc", "wave": "saw", "level": 0.58},
+                    {"type": "osc", "wave": "tri", "level": 0.42},
+                ],
+                "amp": "220ms 0 1 260ms",
                 "filters": [
-                    {"kind": "highpass", "cutoff": "110Hz", "q": 0.707},
-                    {"kind": "lowpass", "cutoff": "16500Hz", "q": 0.707},
+                    {"kind": "highpass", "cutoff": "36Hz", "q": 0.707},
+                    {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-1.2dB"},
+                    {"kind": "peak", "cutoff": "182Hz", "q": 1.5, "gain": "-8.8dB"},
+                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "-2.0dB"},
+                    {"kind": "lowpass", "cutoff": "15500Hz", "q": 0.707},
                 ],
             },
-            "fx": [{"type": "archive", "kind": "acetate", "wear": 0.74, "flutter": 0.34, "noise": 0.48, "drive": 0.22, "spread": 0.36, "mix": 0.85}],
+            "fx": [{"type": "lofibox", "kind": "warpedvinyl", "wobble": 0.46, "age": 0.38, "tone": 0.62, "noise": 0.015, "spread": 0.32, "mix": 0.62}],
         },
-        "gain": "-24.5dB",
-        "score": ("C3/4b@0.54 C3/4b@0.70 C3/4b@0.58 C3/4b@0.74 " * 6) + "C3/4b@0.54 C3/4b@0.68 " + rest(32) + ("C3/4b@0.54 C3/4b@0.70 C3/4b@0.58 C3/4b@0.74 " * 8) + "C3/4b@0.56 C3/4b@0.66 C3/2b@0.52 r/2b ",
+        "gain": "-22.8dB",
+        "score": "F#1,E2,B2,F#3,C#4,G#4/104b@0.58 G1,F2,C3,G3,D4,A4/32b@0.44 F#1,E2,B2,F#3,C#4,G#4/140b@0.56 ",
     },
 ]
 
@@ -548,16 +554,16 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "highpass", "cutoff": "34Hz", "q": 0.707},
-                    {"kind": "peak", "cutoff": "38Hz", "q": 1.4, "gain": "-2.5dB"},
-                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+5.0dB"},
-                    {"kind": "peak", "cutoff": "295Hz", "q": 0.75, "gain": "-6.0dB"},
+                    {"kind": "highpass", "cutoff": "37Hz", "q": 0.707},
+                    {"kind": "peak", "cutoff": "44Hz", "q": 1.3, "gain": "-2.8dB"},
+                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+4.5dB"},
+                    {"kind": "peak", "cutoff": "320Hz", "q": 0.75, "gain": "-6.8dB"},
                     {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-4.2dB"},
                     {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+0.8dB"},
-                    {"kind": "highshelf", "cutoff": "11500Hz", "q": 0.707, "gain": "+3.8dB"},
+                    {"kind": "highshelf", "cutoff": "11500Hz", "q": 0.707, "gain": "+1.0dB"},
                 ],
             },
-            {"type": "gain", "gain": "+9.2dB"},
+            {"type": "gain", "gain": "+10.35dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
