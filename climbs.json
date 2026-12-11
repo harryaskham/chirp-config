@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Buleador & Tonkori Yard",
+      "reference": "chirpers — Santouri & Shabbaba Yard",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Buleador & Tonkori Yard",
+        "title": "Santouri & Shabbaba Yard",
         "track": 2,
         "year": 2026
       },
