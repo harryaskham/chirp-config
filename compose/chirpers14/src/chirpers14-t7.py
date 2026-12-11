@@ -240,13 +240,19 @@ def build_song() -> dict:
     t_tanbur.seek(M4)
     t_tanbur.add("Db4,F4,Ab4", 33.0, 0.20)
 
-    for start in (M2, M5):
+    cum_2s = [
+        [(0.0, 0, 0.70), (1.0, 1, 0.66), (2.25, 2, 0.72), (3.25, 3, 0.68)],
+        [(0.5, 1, 0.68), (1.5, 2, 0.72), (2.5, 0, 0.66), (3.5, 3, 0.70)],
+        [(0.0, 2, 0.72), (0.75, 1, 0.64), (1.75, 3, 0.70), (2.75, 0, 0.68)],
+        [(0.25, 0, 0.68), (1.25, 2, 0.70), (2.0, 3, 0.72), (3.0, 1, 0.68), (3.5, 2, 0.72)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
             notes = ["F4", "Ab4", "C5", "D5"]
-            for i, off in enumerate([0.0, 1.0, 2.0, 3.0]):
+            for off, idx, v in cum_2s[(bar + si) % 4]:
                 t_cumbus.seek(b0 + off)
-                t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.70)
+                t_cumbus.add(notes[(bar + idx) % 4], 0.32, v)
 
     # ------------------------------------------------------------------
     # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
@@ -277,45 +283,84 @@ def build_song() -> dict:
         t_ghatam.seek(b0)
         t_ghatam.add(["C4", "Ab3", "F3", "G3"][(bar // 2) % 4], 0.55, round(0.64 * fade, 2))
 
-    for start in (M2, M5):
+    tomb_2s = [
+        [(1.0, "C3", 0.68), (2.0, "F3", 0.70), (3.0, "Ab3", 0.68)],
+        [(0.75, "C3", 0.66), (1.75, "Ab3", 0.70), (2.75, "F3", 0.68), (3.5, "C3", 0.66)],
+        [(1.0, "F3", 0.70), (2.25, "Ab3", 0.72), (3.25, "C3", 0.68)],
+        [(0.5, "C3", 0.66), (1.25, "F3", 0.70), (2.25, "Ab3", 0.72), (3.0, "F3", 0.70), (3.5, "G3", 0.72)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
-            for off, p, v in [(1.0, "C3", 0.68), (2.0, "F3", 0.70), (3.0, "Ab3", 0.68)]:
+            for off, p, v in tomb_2s[(bar + si) % 4]:
                 t_tombak.seek(b0 + off)
-                t_tombak.add(p, 0.28, v)
+                t_tombak.add(p, 0.24, v)
 
+    riq_dub = [
+        [(0.75, "G4", 0.60), (2.25, "C5", 0.64), (3.5, "Eb5", 0.62)],
+        [(0.5, "C5", 0.62), (1.75, "Eb5", 0.64), (3.25, "G4", 0.62)],
+        [(0.75, "Eb5", 0.62), (2.0, "G4", 0.60), (2.75, "C5", 0.66), (3.5, "Eb5", 0.64)],
+        [(0.25, "G4", 0.60), (1.5, "C5", 0.64), (2.5, "Eb5", 0.66), (3.5, "G4", 0.64)],
+    ]
     for bar in range(12):
         b0 = M1 + bar * 4
-        for off, p, v in [(0.75, "G4", 0.60), (2.25, "C5", 0.64), (3.5, "Eb5", 0.62)]:
+        for off, p, v in riq_dub[bar % 4]:
             t_riq.seek(b0 + off)
-            t_riq.add(p, 0.20, v)
-    for start in (M2, M5):
+            t_riq.add(p, 0.18, v)
+    riq_2s = [
+        [(0.5, "F4", 0.62), (1.75, "C5", 0.66), (3.25, "Ab4", 0.64)],
+        [(0.25, "C5", 0.64), (1.5, "Ab4", 0.64), (2.75, "F4", 0.66), (3.5, "C5", 0.66)],
+        [(0.75, "Ab4", 0.64), (2.0, "C5", 0.68), (3.0, "F4", 0.64)],
+        [(0.5, "F4", 0.64), (1.25, "Ab4", 0.62), (2.25, "C5", 0.68), (3.25, "Eb5", 0.68)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
-            for off, p, v in [(0.5, "F4", 0.62), (1.75, "C5", 0.66), (3.25, "Ab4", 0.64)]:
+            for off, p, v in riq_2s[(bar + si) % 4]:
                 t_riq.seek(b0 + off)
-                t_riq.add(p, 0.20, v)
+                t_riq.add(p, 0.18, v)
     for bar in range(8):
         b0 = M6 + bar * 4
         fade = 1.0 - max(0, bar - 4) * 0.16
-        t_riq.seek(b0 + 2.25)
-        t_riq.add("C5", 0.20, round(0.60 * fade, 2))
+        t_riq.seek(b0 + (2.25 if bar % 2 == 0 else 1.75))
+        t_riq.add("C5" if bar % 2 == 0 else "Eb5", 0.18, round(0.60 * fade, 2))
 
-    for start in (M2, M5):
+    kanj_2s = [
+        [(0.75, "F2", 0.42, 0.72), (2.75, "C3", 0.38, 0.68)],
+        [(0.5, "Ab2", 0.40, 0.70), (2.25, "F2", 0.42, 0.72), (3.25, "C3", 0.35, 0.68)],
+        [(0.75, "F2", 0.42, 0.74), (1.75, "C3", 0.36, 0.68), (3.0, "G2", 0.38, 0.70)],
+        [(0.25, "C3", 0.36, 0.68), (1.5, "F2", 0.42, 0.74), (2.75, "Ab2", 0.38, 0.72)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
             b0 = start + bar * 4
-            t_kanjira.seek(b0 + 0.75)
-            t_kanjira.add("F2", 0.42, 0.72)
-            t_kanjira.seek(b0 + 2.75)
-            t_kanjira.add("C3", 0.38, 0.68)
+            for off, p, d, v in kanj_2s[(bar + si) % 4]:
+                t_kanjira.seek(b0 + off)
+                t_kanjira.add(p, d, v)
 
+    pakh_dub = [
+        [(0.0, "C1", 0.90, 0.78)],
+        [(0.0, "C1", 0.80, 0.78), (2.5, "G1", 0.65, 0.72)],
+        [(0.0, "Ab1", 0.85, 0.76), (3.0, "G1", 0.55, 0.72)],
+        [(0.0, "C1", 0.80, 0.80), (1.75, "F1", 0.55, 0.70), (3.0, "G1", 0.55, 0.74)],
+    ]
     for bar in range(12):
-        t_pakhawaj.seek(M1 + bar * 4)
-        t_pakhawaj.add("C1", 0.90, 0.78)
-    for start in (M2, M5):
+        b0 = M1 + bar * 4
+        for off, p, d, v in pakh_dub[bar % 4]:
+            t_pakhawaj.seek(b0 + off)
+            t_pakhawaj.add(p, d, v)
+    pakh_2s = [
+        [(0.0, "F1", 0.80, 0.78)],
+        [(0.0, "F1", 0.75, 0.78), (2.25, "C2", 0.55, 0.72)],
+        [(0.0, "Eb1", 0.80, 0.76), (2.75, "C2", 0.50, 0.72)],
+        [(0.0, "F1", 0.75, 0.80), (1.5, "Ab1", 0.50, 0.72), (3.0, "C2", 0.55, 0.76)],
+    ]
+    for si, start in enumerate((M2, M5)):
         for bar in range(18):
-            t_pakhawaj.seek(start + bar * 4)
-            t_pakhawaj.add("F1", 0.80, 0.78)
+            b0 = start + bar * 4
+            for off, p, d, v in pakh_2s[(bar + si) % 4]:
+                t_pakhawaj.seek(b0 + off)
+                t_pakhawaj.add(p, d, v)
     for bar in range(8):
         fade = 1.0 - max(0, bar - 4) * 0.16
         t_pakhawaj.seek(M6 + bar * 4)
@@ -413,7 +458,7 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v16 (live z122 pin f4dd0658): C-Minor Dub, 2-Step & 11/8 Minimalist Phase "
+            "Demo Tape t7 v17 (live z122 pin f4dd0658): C-Minor Dub, 2-Step & 11/8 Minimalist Phase (upgraded with evolving 4-bar gardon/quijada/spoons+poyk/marimbol/leona percussion & syncopated 2-step mizmar chops) "
             "with evolving 4-bar King Tubby dub & South-London 2-step drum cycles and octave-drop "
             "sub-bass turnarounds, showcasing all 25/25 verified newly live z122 modes: "
             "carpathia-* x5 (fujara with SDE-3000 dub delay, tarogato, kobza, gardon, tilinca), "
