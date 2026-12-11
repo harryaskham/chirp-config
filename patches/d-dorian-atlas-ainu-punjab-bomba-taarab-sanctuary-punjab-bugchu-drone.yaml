@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "punjab": {
+     "bhangra": 0.52,
+     "bite": 0.5,
+     "courtyard": 0.44,
+     "sustain": 0.64
+    },
+    "type": "punjab"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas \u2014 Ainu, Punjab, Bomba & Taarab v42 (track sanctuary-punjab-bugchu-drone): every extends and override resolved, so it stands by itself."
+}

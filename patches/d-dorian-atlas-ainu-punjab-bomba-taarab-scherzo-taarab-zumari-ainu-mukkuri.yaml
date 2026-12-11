@@ -1,0 +1,41 @@
+{
+ "about": "Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas \u2014 Ainu, Punjab, Bomba & Taarab v42 (track scherzo-taarab-zumari-ainu-mukkuri): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "taarab": {
+     "bite": 0.52,
+     "brass": 0.54,
+     "kind": "zumari",
+     "ngoma": 0.54,
+     "sustain": 0.6,
+     "zanzibar": 0.44
+    },
+    "type": "taarab"
+   },
+   {
+    "ainu": {
+     "bite": 0.52,
+     "cedar": 0.48,
+     "kind": "mukkuri",
+     "reed": 0.6,
+     "spirit": 0.54,
+     "spread": 0.54,
+     "sustain": 0.52
+    },
+    "level": 0.54,
+    "type": "ainu"
+   }
+  ]
+ }
+}
