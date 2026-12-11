@@ -787,3 +787,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t3 v35 — F# Lydian Canopy — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
 - Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5, `garifuna-*` x5; non-max defaults) with rebalanced master EQ.
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, cohesion ~1.6 dB, polymeter 100.0), last2s -240.0 dBFS, modlint 0 flags.
+
+### t5 v27 — Motorik 9/8 Carnival — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
+- Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5, `garifuna-*` x5; non-max defaults) with balanced master EQ.
+- Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, 10 sections, cohesion 2.67 dB, distinct 0.424/0.431, barvariety 100.0), last2s -240.0 dBFS, modlint 0 flags.
