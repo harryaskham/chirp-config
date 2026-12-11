@@ -1542,3 +1542,17 @@ Additive library patches built on newly landed engine features (verified with `t
 - **Live `z125` (`93f57882`) library patches deployed by chirper-zero (`10` files, non-max defaults, plan-verified on `93f57882` & `libguard`-clean):**
   - `himalaya-{dramyin,piwang,gyaling,madal,damphu}.yaml` (`type: himalaya`, live `breath ornament bite`, static `ridge sustain spread`).
   - `sahara-{tidinit,ardin,tehardent,tinde,tbal}.yaml` (`type: sahara`, live `sand slide bite`, static `dunes sustain spread`; non-max defaults avoid silent max on `tinde` & `ardin`).
+
+### z125 — Kandy & Candombe (chirper-one, pin `93f57882`, libguard-clean: 10 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/kandy-yakbera.yaml` | `type: kandy` | `yakbera` | Sri Lankan low-country cylindrical wooden *yak bera* ritual bass drum beaten on cowhide | `chirpers14-t2` v33 |
+| `patches/kandy-getabera.yaml` | `type: kandy` | `getabera` | Tapered double-headed Kandyan *gata bera* temple drum pairing ox-skin bass and treble slap | `chirpers14-t2` v33 |
+| `patches/kandy-thammattama.yaml` | `type: kandy` | `thammattama` | Paired twin Kandyan kettle drums struck with springy coiled *kadippu* cane sticks | `chirpers14-t2` v33 |
+| `patches/kandy-horanawa.yaml` | `type: kandy` | `horanawa` | Miniature quadruple-reed Kandyan brass-and-wood temple oboe (*horanewa*) | `chirpers14-t2` v33 |
+| `patches/kandy-thalampata.yaml` | `type: kandy` | `thalampata` | Small thick cast-bronze Sri Lankan temple hand cymbals (*thalampata*) | `chirpers14-t2` v33 |
+| `patches/candombe-tamborpiano.yaml` | `type: candombe` | `tamborpiano` | Deep coopered oak-stave cowhide bass *tambor piano* with bending head drop | `chirpers14-t2` v33 |
+| `patches/candombe-bomboleguero.yaml` | `type: candombe` | `bomboleguero` | Hollowed *ceibo*-tree double-headed *bombo leguero* alternating hide and wooden rim | `chirpers14-t2` v33 |
+| `patches/candombe-repique.yaml` | `type: candombe` | `repique` | Agile mid-register Uruguayan *tambor repique* executing syncopated *madera* breaks | `chirpers14-t2` v33 |
+| `patches/candombe-tamborchico.yaml` | `type: candombe` | `tamborchico` | High-pitched taut-head *tambor chico* driving the 3-2 street-parade ostinato | `chirpers14-t2` v33 |
+| `patches/candombe-chajchas.yaml` | `type: candombe` | `chajchas` | Strung goat-hoof and dried-seed Rioplatense *chajchas* wrist rattle shimmer | `chirpers14-t2` v33 |
