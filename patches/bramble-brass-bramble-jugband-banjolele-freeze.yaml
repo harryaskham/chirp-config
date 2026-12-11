@@ -1,0 +1,59 @@
+{
+ "fx": [
+  {
+   "band": 0.6,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.62,
+   "spread": 0.6,
+   "squelch": 0.28,
+   "tune": 0.58,
+   "type": "broadcast"
+  },
+  {
+   "gliss": 0.42,
+   "kind": "superego",
+   "layer": 0.52,
+   "mix": 0.44,
+   "spread": 0.64,
+   "sustain": 0.54,
+   "tone": 0.64,
+   "type": "freezebox"
+  },
+  {
+   "feedback": 0.34,
+   "kind": "sde3000",
+   "mix": 0.34,
+   "mod_depth": 0.28,
+   "spread": 0.64,
+   "time": 0.42,
+   "tone": 0.62,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "180ms",
+   "r": "190ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "jugband": {
+     "alley": 0.6,
+     "grit": 0.54,
+     "kind": "banjolele",
+     "puff": 0.66,
+     "spread": 0.66,
+     "sustain": 0.74
+    },
+    "type": "jugband"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v12 (track bramble-jugband-banjolele-freeze): every extends and override resolved, so it stands by itself."
+}

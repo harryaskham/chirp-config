@@ -61,19 +61,17 @@
     "type": "gugak"
    },
    {
-    "cajun": {
-     "bite": 0.56,
-     "kind": "frottoir",
-     "porch": 0.56,
+    "jarocho": {
+     "bite": 0.62,
+     "cedar": 0.58,
+     "kind": "quijada",
      "spread": 0.64,
-     "sustain": 0.66,
-     "swamp": 0.58,
-     "twang": 0.56
+     "sustain": 0.64
     },
-    "level": 0.38,
-    "type": "cajun"
+    "level": 0.4,
+    "type": "jarocho"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v10 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v12 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
 }

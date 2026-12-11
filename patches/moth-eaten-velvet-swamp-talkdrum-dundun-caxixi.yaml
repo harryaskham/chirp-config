@@ -48,19 +48,19 @@
     "type": "talkdrum"
    },
    {
-    "iberia": {
-     "bite": 0.44,
-     "drone": 0.56,
-     "kind": "zambomba",
-     "plaza": 0.58,
-     "pressure": 0.66,
-     "spread": 0.62,
-     "sustain": 0.72
+    "carpathia": {
+     "breath": 0.72,
+     "drone": 0.46,
+     "kind": "gardon",
+     "overblow": 0.54,
+     "spread": 0.58,
+     "sustain": 0.68,
+     "valley": 0.6
     },
-    "level": 0.58,
-    "type": "iberia"
+    "level": 0.6,
+    "type": "carpathia"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Moth-Eaten Velvet v9 (track swamp-talkdrum-dundun-caxixi): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v11 (track swamp-talkdrum-dundun-caxixi): every extends and override resolved, so it stands by itself."
 }

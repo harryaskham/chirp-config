@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "decay": 0.66,
+   "kind": "slo",
+   "mix": 0.46,
+   "mod_rate": 0.48,
+   "shimmer": 0.44,
+   "spread": 0.72,
+   "tone": 0.66,
+   "type": "shimmerbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "200ms",
+   "r": "190ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "klezmer": {
+     "bite": 0.58,
+     "cry": 0.52,
+     "kind": "bariton",
+     "spread": 0.62,
+     "sustain": 0.78,
+     "wood": 0.64
+    },
+    "type": "klezmer"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v12 (track bramble-klezmer-bariton-slo): every extends and override resolved, so it stands by itself."
+}

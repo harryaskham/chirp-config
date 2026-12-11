@@ -6,19 +6,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v6 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-arctic-chatkhan-slo` | Bramble & Brass v10 (track bramble-arctic-chatkhan-slo) | Khakassian sheep-knucklebone-bridge plucked cedar box zither (type: arctic, kind: chatkhan) with glassy ping. |
-| `bramble-brass-bramble-arctic-topshur-walkie` | Bramble & Brass v10 (track bramble-arctic-topshur-walkie) | Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v6 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-cajun-cajunfiddle-freeze` | Bramble & Brass v10 (track bramble-cajun-cajunfiddle-freeze) |  |
+| `bramble-brass-bramble-carpathia-kobza-walkie` | Bramble & Brass v12 (track bramble-carpathia-kobza-walkie) | Moldavian & Romanian short-necked pear-bodied folk lute (type: carpathia, kind: kobza) with live breath, overblow & drone. |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v6 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v6 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v6 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v5 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v8 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-iberia-dulzaina-piratefm` | Bramble & Brass v10 (track bramble-iberia-dulzaina-piratefm) | Castilian & Valencian conical double-reed fiesta shawm (type: iberia, kind: dulzaina). |
-| `bramble-brass-bramble-iberia-rabel-dm2` | Bramble & Brass v10 (track bramble-iberia-rabel-dm2) | Cantabrian & Asturian carved-walnut horsehair bowed folk rebec (type: iberia, kind: rabel). |
+| `bramble-brass-bramble-jarocho-mosquito-dm2` | Bramble & Brass v12 (track bramble-jarocho-mosquito-dm2) | Veracruz bright soprano requinto cedar jarana (type: jarocho, kind: mosquito) with live rasgueo, chorus & bite. |
+| `bramble-brass-bramble-jugband-banjolele-freeze` | Bramble & Brass v12 (track bramble-jugband-banjolele-freeze) |  |
+| `bramble-brass-bramble-klezmer-bariton-slo` | Bramble & Brass v12 (track bramble-klezmer-bariton-slo) |  |
+| `bramble-brass-bramble-nile-mizmar-piratefm` | Bramble & Brass v12 (track bramble-nile-mizmar-piratefm) | Upper Egyptian piercing wooden conical double-reed shawm (type: nile, kind: mizmar) with live breath, drone & maqam. |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v1 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v10 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v12 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v2 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v5 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v5 (track tack-ampico-chops) |  |
@@ -69,12 +69,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v6 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v2 (track cellar-flexatone-gliss) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v5 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v10 (track cellar-talkdrum-sabar-shekere) |  |
-| `cobweb-vinyl-cobweb-arctic-igil-dm2` | Cobweb Vinyl v10 (track cobweb-arctic-igil-dm2) | Tuvan 2-string horsehair bowed lute (type: arctic, kind: igil) with weeping rosin formants and throat drone. |
-| `cobweb-vinyl-cobweb-arctic-topshur-mercury7` | Cobweb Vinyl v10 (track cobweb-arctic-topshur-mercury7) | Altai 2-string fretless cedar/goat-skin plucked lute (type: arctic, kind: topshur) with live stroke, drone & frost. |
-| `cobweb-vinyl-cobweb-cajun-lapsteel-mediumwave` | Cobweb Vinyl v10 (track cobweb-cajun-lapsteel-mediumwave) |  |
-| `cobweb-vinyl-cobweb-iberia-alboka-vinylradio` | Cobweb Vinyl v10 (track cobweb-iberia-alboka-vinylradio) | Basque twin-horn single-reed cane circular-breathing drone pipe (type: iberia, kind: alboka). |
-| `cobweb-vinyl-cobweb-iberia-txistu-walkie` | Cobweb Vinyl v10 (track cobweb-iberia-txistu-walkie) | Basque 3-hole one-handed ebony fipple flute (type: iberia, kind: txistu) with crisp overblow brilliance. |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v12 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cobweb-carpathia-tarogato-vinylradio` | Cobweb Vinyl v12 (track cobweb-carpathia-tarogato-vinylradio) | Hungarian wooden conical single-reed folk horn (type: carpathia, kind: tarogato) with live breath, overblow & drone. |
+| `cobweb-vinyl-cobweb-jarocho-jarana-walkie` | Cobweb Vinyl v12 (track cobweb-jarocho-jarana-walkie) | Veracruz 8-string carved cedar rhythm guitar (type: jarocho, kind: jarana) with live rasgueo, chorus & bite. |
+| `cobweb-vinyl-cobweb-jugband-cigarbox-mercury7` | Cobweb Vinyl v12 (track cobweb-jugband-cigarbox-mercury7) |  |
+| `cobweb-vinyl-cobweb-klezmer-krekhts-mediumwave` | Cobweb Vinyl v12 (track cobweb-klezmer-krekhts-mediumwave) |  |
+| `cobweb-vinyl-cobweb-nile-arghul-dm2` | Cobweb Vinyl v12 (track cobweb-nile-arghul-dm2) | Egyptian double-pipe cane single-reed horn with bass drone (type: nile, kind: arghul) with live breath, drone & maqam. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v2 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v6 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v7 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -93,13 +93,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v6 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v2 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v1 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v9 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-arctic-igil-freeze` | Moth-Eaten Velvet v9 (track velvet-arctic-igil-freeze) | Tuvan 2-string horsehair bowed lute (type: arctic, kind: igil) with weeping rosin formants and throat drone. |
-| `moth-eaten-velvet-velvet-arctic-shoor-bigsky` | Moth-Eaten Velvet v9 (track velvet-arctic-shoor-bigsky) | Altai end-blown open wooden overtone pipe (type: arctic, kind: shoor) with airy overblow bloom. |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v11 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v6 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-cajun-lapsteel-mediumwave` | Moth-Eaten Velvet v9 (track velvet-cajun-lapsteel-mediumwave) |  |
-| `moth-eaten-velvet-velvet-cajun-washtub-dubcast` | Moth-Eaten Velvet v9 (track velvet-cajun-washtub-dubcast) |  |
-| `moth-eaten-velvet-velvet-iberia-alboka-vinylradio` | Moth-Eaten Velvet v9 (track velvet-iberia-alboka-vinylradio) | Basque twin-horn single-reed cane circular-breathing drone pipe (type: iberia, kind: alboka). |
+| `moth-eaten-velvet-velvet-carpathia-fujara-vinylradio` | Moth-Eaten Velvet v11 (track velvet-carpathia-fujara-vinylradio) | Slovak 1.7 m pastoral bass overtone fipple flute (type: carpathia, kind: fujara) with live breath, overblow & drone. |
+| `moth-eaten-velvet-velvet-jarocho-marimbol-dubcast` | Moth-Eaten Velvet v11 (track velvet-jarocho-marimbol-dubcast) | Veracruz large wooden box-lamellophone bass thumb piano (type: jarocho, kind: marimbol) with live rasgueo, chorus & bite. |
+| `moth-eaten-velvet-velvet-jugband-stovepipe-freeze` | Moth-Eaten Velvet v11 (track velvet-jugband-stovepipe-freeze) |  |
+| `moth-eaten-velvet-velvet-klezmer-fidl-mediumwave` | Moth-Eaten Velvet v11 (track velvet-klezmer-fidl-mediumwave) |  |
+| `moth-eaten-velvet-velvet-nile-kawala-bigsky` | Moth-Eaten Velvet v11 (track velvet-nile-kawala-bigsky) | Egyptian oblique 6-hole smoky cane end-blown flute (type: nile, kind: kawala) with live breath, drone & maqam. |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v1 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v1 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v1 (track boombap_hats_compex909) |  |
