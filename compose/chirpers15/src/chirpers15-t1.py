@@ -560,7 +560,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v11 ('Cobweb Vinyl') on live z121 pin 526ece25 (Crooked Wax, strictly zero vocals): weaves live z121 iberia-alboka/txistu, arctic-igil/topshur, cajun lapsteel/frottoir, and broadcast vinylradio/mediumwave/walkie over the evolving 4-bar MPC boom-bap; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v12 ('Cobweb Vinyl') on live z122 pin f4dd0658 (Crooked Wax, strictly zero vocals): weaves all five live z122 engines (carpathia-tarogato/vinylradio, nile-arghul/dm2, klezmer krekhts/mediumwave, jarocho-jarana/walkie, jarocho quijada in cellar percussion, jugband cigarbox/mercury7) over the evolving 4-bar MPC boom-bap & bass pockets; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -664,7 +664,7 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "sabar", "squeeze": 0.48, "strike": 0.82, "rattle": 0.44, "cavity": 0.64, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.24, "talkdrum": {"kind": "shekere", "squeeze": 0.52, "strike": 0.84, "rattle": 0.88, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "gugak", "level": 0.32, "gugak": {"kind": "janggu", "hall": 0.48, "sustain": 0.64, "spread": 0.62, "nonghyeon": 0.46, "strike": 0.72, "wood": 0.74}},
-                            {"type": "cajun", "level": 0.38, "cajun": {"kind": "frottoir", "porch": 0.56, "sustain": 0.66, "spread": 0.64, "swamp": 0.58, "bite": 0.56, "twang": 0.56}},
+                            {"type": "jarocho", "level": 0.40, "jarocho": {"kind": "quijada", "rasgueo": 0.68, "chorus": 0.52, "bite": 0.62, "cedar": 0.58, "sustain": 0.64, "spread": 0.64}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -700,15 +700,15 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-iberia-alboka-vinylradio",
-                "gain": "-7.2dB",
+                "name": "cobweb-carpathia-tarogato-vinylradio",
+                "gain": "-7.0dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "iberia-alboka",
+                    "extends": "carpathia-tarogato",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": 0.54, "bite": 0.44, "plaza": 0.62, "sustain": 0.84, "spread": 0.66},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "tarogato", "breath": 0.68, "overblow": 0.52, "drone": 0.36, "valley": 0.58, "sustain": 0.76, "spread": 0.60},
                         }],
                         "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
@@ -740,15 +740,15 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-arctic-igil-dm2",
+                "name": "cobweb-nile-arghul-dm2",
                 "gain": "-5.6dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "arctic-igil",
+                    "extends": "nile-arghul",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "igil", "stroke": 0.68, "drone": 0.54, "frost": 0.46, "cedar": 0.72, "sustain": 0.84, "spread": 0.66},
+                            "type": "nile",
+                            "nile": {"kind": "arghul", "breath": 0.68, "drone": 0.58, "maqam": 0.54, "desert": 0.62, "sustain": 0.78, "spread": 0.62},
                         }],
                         "amp": "a=14ms d=190ms s=0.86 r=180ms",
                     },
@@ -759,14 +759,14 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-cajun-lapsteel-mediumwave",
+                "name": "cobweb-klezmer-krekhts-mediumwave",
                 "gain": "-5.2dB",
                 "pan": -0.24,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "lapsteel", "porch": 0.58, "sustain": 0.80, "spread": 0.66, "swamp": 0.64, "bite": 0.54, "twang": 0.56},
+                            "type": "klezmer",
+                            "klezmer": {"kind": "krekhts", "cry": 0.60, "bite": 0.56, "wood": 0.62, "shtetl": 0.58, "sustain": 0.78, "spread": 0.64},
                         }],
                         "amp": "a=8ms d=180ms s=0.84 r=160ms",
                     },
@@ -798,17 +798,17 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-iberia-txistu-walkie",
+                "name": "cobweb-jarocho-jarana-walkie",
                 "gain": "-6.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "iberia-txistu",
+                    "extends": "jarocho-jarana",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "txistu", "pressure": 0.68, "drone": 0.44, "bite": 0.46, "plaza": 0.64, "sustain": 0.82, "spread": 0.64},
+                            "type": "jarocho",
+                            "jarocho": {"kind": "jarana", "rasgueo": 0.68, "chorus": 0.58, "bite": 0.54, "cedar": 0.66, "sustain": 0.76, "spread": 0.64},
                         }],
-                        "amp": "a=16ms d=180ms s=0.84 r=160ms",
+                        "amp": "a=6ms d=170ms s=0.82 r=160ms",
                     },
                     "fx": [
                         "broadcast kind=walkie band=0.58 spread=0.58 drive=0.52 tune=0.58 squelch=0.28 mix=0.64",
@@ -818,15 +818,14 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-arctic-topshur-mercury7",
+                "name": "cobweb-jugband-cigarbox-mercury7",
                 "gain": "-1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "arctic-topshur",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "topshur", "stroke": 0.72, "drone": 0.52, "frost": 0.50, "cedar": 0.70, "sustain": 0.82, "spread": 0.66},
+                            "type": "jugband",
+                            "jugband": {"kind": "cigarbox", "puff": 0.66, "wood": 0.62, "grit": 0.56, "alley": 0.60, "sustain": 0.76, "spread": 0.64},
                         }],
                         "amp": "a=4ms d=180ms s=0.84 r=160ms",
                     },
