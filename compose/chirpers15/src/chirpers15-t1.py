@@ -449,9 +449,12 @@ def build_song() -> dict:
             t_virg.add(p, d * 0.36, 0.48)
     for bar in range(0, 10, 2):
         t_kaman.seek(S3 + bar * 4 + 0.5)
-        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 2.2, 0.38)
+        t_kaman.add(["D4", "Ab4", "F4", "G4", "E4"][bar // 2], 1.6, 0.38)
         t_saung.seek(S3 + bar * 4)
-        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 1.6, 0.38)
+        t_saung.add(["D3,Ab3", "F3,B3", "Ab3,D4", "G3,Db4", "D3,A3"][bar // 2], 0.92, 0.40)
+    for bar, ch in [(1, "D3,F3,Ab3"), (5, "F3,Ab3,B3"), (9, "G3,Bb3,Db4")]:
+        t_lauten.seek(S3 + bar * 4 + 1.25)
+        t_lauten.add(ch, 0.52, 0.44)
 
     # S4 (B beat-switch, 88 bpm, C Minor / Db Neapolitan, 15 bars)
     b_ch = ["C3,Eb3,G3,Bb3", "Db3,F3,Ab3,C4", "Ab2,C3,Eb3,G3", "G2,B2,D3,F3"]
@@ -477,12 +480,22 @@ def build_song() -> dict:
             for p, off in notes_tbl[m4]:
                 t_tzouras.seek(b0 + off)
                 t_tzouras.add(p, 0.14, 0.72)
-        if bar % 2 == 0:
-            t_saung.seek(b0 + 0.5)
-            t_saung.add(["G4", "Ab4", "Eb4", "F4"][(bar // 2) % 4], 1.4, 0.52)
+        if bar % 2 == 0 and bar < 14:
+            s4_sa = [("G4", "Gb4"), ("Ab4", "G4"), ("Eb4", "D4"), ("F4", "E4")][(bar // 2) % 4]
+            t_saung.seek(b0 + 0.54)
+            t_saung.add(s4_sa[0], 0.48, 0.56)
+            if (bar // 2) % 2 == 1:
+                t_saung.seek(b0 + 1.88)
+                t_saung.add(s4_sa[1], 0.36, 0.50)
+        if bar in (1, 5, 9, 13):
+            t_lavta.seek(b0 + 3.04)
+            t_lavta.add({1: "Db5", 5: "C5", 9: "Gb4", 13: "Eb5"}[bar], 0.34, 0.62)
         if bar % 4 == 2:
-            t_brass.seek(b0 + 2.0)
-            t_brass.add("C3,Eb3,G3", 1.4, 0.64)
+            s4_br = ["C3,Eb3,G3", "Db3,F3,Ab3", "C3,Gb3,Bb3", "B2,D3,G3"][(bar // 4) % 4]
+            t_brass.seek(b0 + 1.72)
+            t_brass.add(s4_br, 0.38, 0.68)
+            t_brass.seek(b0 + 2.68)
+            t_brass.add(s4_br, 0.30, 0.60)
 
     # S5 (A' full haunted reprise, 84 bpm, F Minor, 16 bars with evolving A/A' counter-hook)
     for rep in range(8):
@@ -626,7 +639,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v21 ('Cobweb Vinyl') on live z126 pin 9e3ca3e7 (7/7 GhostTown dynamics + all 3 live z126 engines via extends: occitania boha/bodega/galoubet/graile/tamborn, nyabinghi rumbabox/abeng/akete/repeater, garifuna wadabagei/segunda/carapacho) (GhostTown black-space pocket overhaul: sparse 2-3-thump sub/bass pockets leaving snare cracks in dark air, razor 0.24x virginal chops, sparse sabar/shekere micro-ghosts & thinned off-beat S2 hats) (call-and-response GhostTown mid-band unlock: staccato odd-rep draaiorgel answers in virginal gaps, gated S5 brass/sanfona/daegeum chops, broken-air S1/S3 phonogene/verrophone/balaban stabs & 2.6 kHz cellar shelf pulling centroid inside 153-331 Hz) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.50x/0.46x sub/bass pockets, 0.36x virginal chops with open-bar breathing pockets, staccato mapuche/forro/cumbia/palmwine answers, stripped harmonmute space-echo wash, and dark master high-shelf rolloff) (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v22 ('Cobweb Vinyl') on live z126 pin 9e3ca3e7 (S4 Neapolitan graile-walkie double-chops, odd-bar galoubet cellar answers & gated wadabagei responses, S3 boha diminished ghosts, tighter S3/S4 gating & darker cellar tilt keeping all 7/7 GhostTown dynamics in range) (GhostTown black-space pocket overhaul: sparse 2-3-thump sub/bass pockets leaving snare cracks in dark air, razor 0.24x virginal chops, sparse sabar/shekere micro-ghosts & thinned off-beat S2 hats) (call-and-response GhostTown mid-band unlock: staccato odd-rep draaiorgel answers in virginal gaps, gated S5 brass/sanfona/daegeum chops, broken-air S1/S3 phonogene/verrophone/balaban stabs & 2.6 kHz cellar shelf pulling centroid inside 153-331 Hz) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.50x/0.46x sub/bass pockets, 0.36x virginal chops with open-bar breathing pockets, staccato mapuche/forro/cumbia/palmwine answers, stripped harmonmute space-echo wash, and dark master high-shelf rolloff) (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -1098,9 +1111,9 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=165Hz q=0.90 gain=-5.6dB",
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-11.6dB",
                 "filter kind=peak cutoff=740Hz q=0.85 gain=-12.2dB",
-                "filter kind=peak cutoff=1250Hz q=1.00 gain=-8.6dB",
+                "filter kind=peak cutoff=1250Hz q=1.00 gain=-9.0dB",
                 "filter kind=peak cutoff=3400Hz q=0.90 gain=-14.0dB",
-                "filter kind=highshelf cutoff=2800Hz gain=-8.6dB",
+                "filter kind=highshelf cutoff=2800Hz gain=-8.8dB",
                 "filter kind=highshelf cutoff=10200Hz gain=+3.6dB",
                 "gain gain=+34.1dB",
                 "limiter ceiling=-1.0dB",
