@@ -511,7 +511,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v19 ('Bramble & Brass') on live z125 pin 93f57882 (rolled onto himalaya piwang/dramyin/madal, sahara ardin/tidinit/tinde, kandy horanawa/yakbera, candombe repique; GhostTown 7/7 space/low_hold/mid_hold/mid_cuts pass) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v20 ('Bramble & Brass') on live z126 pin 9e3ca3e7 (rolled onto all 3 live z126 engines via extends: occitania boha/bodega/galoubet/graile/tamborn, nyabinghi rumbabox/abeng/akete/repeater, garifuna wadabagei/segunda/carapacho; GhostTown 7/7 dynamics) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -620,10 +620,11 @@ def build_song() -> dict:
                             {"type": "talkdrum", "talkdrum": {"kind": "tama", "squeeze": 0.62, "strike": 0.86, "rattle": 0.56, "cavity": 0.68, "damp": 0.18, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.48, "talkdrum": {"kind": "shekere", "squeeze": 0.56, "strike": 0.88, "rattle": 0.90, "cavity": 0.60, "damp": 0.18, "spread": 0.68}},
                             {"type": "caucasus", "level": 0.34, "caucasus": {"kind": "dhol", "gorge": 0.48, "sustain": 0.62, "spread": 0.60, "mugham": 0.42, "bite": 0.72, "wood": 0.76}},
-                            {"type": "himalaya", "level": 0.44, "himalaya": {"kind": "madal", "breath": 0.60, "ornament": 0.48, "bite": 0.52, "ridge": 0.24, "sustain": 0.42, "spread": 0.54}},
-                            {"type": "sahara", "level": 0.38, "sahara": {"kind": "tinde", "sand": 0.56, "slide": 0.44, "bite": 0.52, "dunes": 0.22, "sustain": 0.40, "spread": 0.54}},
-                            {"type": "kandy", "level": 0.38, "kandy": {"kind": "yakbera", "tala": 0.58, "bite": 0.56, "kohomba": 0.56, "perahera": 0.22, "sustain": 0.42, "spread": 0.56}},
-                            {"type": "candombe", "level": 0.36, "candombe": {"kind": "repique", "llamada": 0.58, "bite": 0.56, "ceibo": 0.56, "barrio": 0.22, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "occitania", "level": 0.42, "occitania": {"kind": "tamborn", "breath": 0.58, "drone": 0.44, "bite": 0.52, "mistral": 0.24, "sustain": 0.38, "spread": 0.54}},
+                            {"type": "nyabinghi", "level": 0.38, "nyabinghi": {"kind": "akete", "yard": 0.22, "sustain": 0.38, "spread": 0.54, "chant": 0.52, "bite": 0.52, "cedar": 0.54}},
+                            {"type": "nyabinghi", "level": 0.34, "nyabinghi": {"kind": "repeater", "yard": 0.22, "sustain": 0.38, "spread": 0.56, "chant": 0.52, "bite": 0.54, "cedar": 0.54}},
+                            {"type": "garifuna", "level": 0.36, "garifuna": {"kind": "segunda", "beach": 0.22, "sustain": 0.38, "spread": 0.54, "punta": 0.54, "bite": 0.52, "mahogany": 0.56}},
+                            {"type": "garifuna", "level": 0.32, "garifuna": {"kind": "carapacho", "beach": 0.22, "sustain": 0.36, "spread": 0.56, "punta": 0.54, "bite": 0.52, "mahogany": 0.54}},
                         ],
                         "amp": "a=1ms d=48ms s=0.20 r=14ms",
                     },
@@ -660,16 +661,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-himalaya-piwang-piratefm",
+                "name": "bramble-occitania-boha-piratefm",
                 "gain": "-9.2dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "himalaya-piwang",
+                    "extends": "occitania-boha",
                     "synth": {
-                        "layers": [{
-                            "type": "himalaya",
-                            "himalaya": {"kind": "piwang", "breath": 0.60, "ornament": 0.48, "bite": 0.50, "ridge": 0.24, "sustain": 0.44, "spread": 0.56},
-                        }],
+                        "layers": [
+                            {"type": "occitania", "level": 0.72, "occitania": {"kind": "boha", "breath": 0.56, "drone": 0.46, "bite": 0.50, "mistral": 0.24, "sustain": 0.42, "spread": 0.56}},
+                            {"type": "occitania", "level": 0.40, "occitania": {"kind": "bodega", "breath": 0.54, "drone": 0.48, "bite": 0.44, "mistral": 0.24, "sustain": 0.42, "spread": 0.54}},
+                        ],
                         "amp": "a=6ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
@@ -682,16 +683,16 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-sahara-ardin-walkie",
+                "name": "bramble-garifuna-wadabagei-walkie",
                 "gain": "-8.6dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "sahara-ardin",
+                    "extends": "garifuna-wadabagei",
                     "synth": {
-                        "layers": [{
-                            "type": "sahara",
-                            "sahara": {"kind": "ardin", "sand": 0.56, "slide": 0.44, "bite": 0.48, "dunes": 0.24, "sustain": 0.44, "spread": 0.56},
-                        }],
+                        "layers": [
+                            {"type": "garifuna", "level": 0.72, "garifuna": {"kind": "wadabagei", "beach": 0.24, "sustain": 0.42, "spread": 0.56, "punta": 0.54, "bite": 0.48, "mahogany": 0.54}},
+                            {"type": "nyabinghi", "level": 0.44, "nyabinghi": {"kind": "abeng", "yard": 0.24, "sustain": 0.42, "spread": 0.54, "chant": 0.50, "bite": 0.48, "cedar": 0.52}},
+                        ],
                         "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
@@ -705,15 +706,15 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-himalaya-dramyin-chop",
+                "name": "bramble-occitania-galoubet-chop",
                 "gain": "-8.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "himalaya-dramyin",
+                    "extends": "occitania-galoubet",
                     "synth": {
                         "layers": [{
-                            "type": "himalaya",
-                            "himalaya": {"kind": "dramyin", "breath": 0.60, "ornament": 0.46, "bite": 0.52, "ridge": 0.24, "sustain": 0.44, "spread": 0.56},
+                            "type": "occitania",
+                            "occitania": {"kind": "galoubet", "breath": 0.58, "drone": 0.40, "bite": 0.48, "mistral": 0.24, "sustain": 0.42, "spread": 0.56},
                         }],
                         "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
@@ -726,22 +727,21 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-sahara-tidinit-chop",
-                "gain": "-2.6dB",
+                "name": "bramble-nyabinghi-rumbabox-chop",
+                "gain": "+4.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "sahara-tidinit",
+                    "extends": "nyabinghi-rumbabox",
                     "synth": {
                         "layers": [{
-                            "type": "sahara",
-                            "sahara": {"kind": "tidinit", "sand": 0.56, "slide": 0.46, "bite": 0.52, "dunes": 0.24, "sustain": 0.44, "spread": 0.56},
+                            "type": "nyabinghi",
+                            "nyabinghi": {"kind": "rumbabox", "yard": 0.24, "sustain": 0.44, "spread": 0.56, "chant": 0.54, "bite": 0.58, "cedar": 0.56},
                         }],
                         "amp": "a=4ms d=80ms s=0.60 r=64ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.56 noise=0.0 spread=0.56 mix=0.58",
-                        "filter kind=hp cutoff=460Hz",
-                        "filter kind=hp cutoff=460Hz",
+                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.58 noise=0.0 spread=0.56 mix=0.56",
+                        "filter kind=hp cutoff=240Hz",
                         "filter kind=lp cutoff=4200Hz",
                     ],
                 },
@@ -855,15 +855,15 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-kandy-horanawa-dubcast",
-                "gain": "-6.8dB",
+                "name": "bramble-occitania-graile-dubcast",
+                "gain": "-2.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "kandy-horanawa",
+                    "extends": "occitania-graile",
                     "synth": {
                         "layers": [{
-                            "type": "kandy",
-                            "kandy": {"kind": "horanawa", "tala": 0.54, "bite": 0.46, "kohomba": 0.56, "perahera": 0.22, "sustain": 0.46, "spread": 0.54},
+                            "type": "occitania",
+                            "occitania": {"kind": "graile", "breath": 0.56, "drone": 0.42, "bite": 0.48, "mistral": 0.22, "sustain": 0.44, "spread": 0.54},
                         }],
                         "amp": "a=5ms d=80ms s=0.60 r=52ms",
                     },
@@ -872,7 +872,7 @@ def build_song() -> dict:
                         "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.56 noise=0.0 spread=0.54 mix=0.58",
                         "filter kind=hp cutoff=460Hz",
                         "filter kind=hp cutoff=460Hz",
-                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-13.0dB",
+                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-2.0dB",
                         "filter kind=lp cutoff=3400Hz",
                     ],
                 },
@@ -912,7 +912,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bramble-vinyl-bed",
-                "gain": "-11.4dB",
+                "gain": "-10.6dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -934,8 +934,8 @@ def build_song() -> dict:
             "fx": [
                 "width width=0.74 mono_below=140Hz",
                 "filter kind=hp cutoff=52Hz",
-                "filter kind=peak cutoff=38Hz q=1.30 gain=-7.6dB",
-                "filter kind=peak cutoff=72Hz q=1.25 gain=-6.8dB",
+                "filter kind=peak cutoff=38Hz q=1.30 gain=-8.6dB",
+                "filter kind=peak cutoff=72Hz q=1.25 gain=-7.3dB",
                 "filter kind=peak cutoff=165Hz q=0.90 gain=-5.4dB",
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-11.8dB",
                 "filter kind=peak cutoff=740Hz q=0.85 gain=-11.6dB",
