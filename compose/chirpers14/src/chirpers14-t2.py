@@ -88,10 +88,10 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Jugband, Klezmer, Carpathia, Jarocho & Nile Suite — Jugband, Klezmer, Carpathia, Jarocho & Nile",
+        "title": "D-Dorian Maloya, Taranta & Great Lakes Suite — Maloya, Taranta & Great Lakes",
         "track": 2,
         "year": 2026,
-        "genre": "D-Dorian Jugband, Klezmer, Carpathia, Jarocho & Nile Rondo",
+        "genre": "D-Dorian Maloya, Taranta & Great Lakes Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 88, "meter": "4/4"},
@@ -112,43 +112,38 @@ song = {
                     {"kind": "highshelf", "cutoff": "3800Hz", "q": 0.707, "gain": "-4.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+1.6dB"},
+            {"type": "gain", "gain": "+1.8dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": [
-        # 1. A & A' motif, chords & arps (staggered A1/A2 entrance -> clean recurrence ~0.52)
-        {"name": "klezmer_krekhts_motif", "patch": "klezmer-krekhts", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "nile_kawala_a", "patch": "nile-kawala", "gain": "-9.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "jarocho_jarana_arp", "patch": "jarocho-jarana", "gain": "-9.0dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
-        {"name": "klezmer_tsimbl_chords", "patch": "klezmer-tsimbl", "gain": "-9.5dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
-        {"name": "jugband_stonejug_bass", "patch": "jugband-stonejug", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "jarocho_leona_bass", "patch": "jarocho-leona", "gain": "-7.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "klezmer_fidl_pad", "patch": "klezmer-fidl", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
-        {"name": "carpathia_kobza_a", "patch": "carpathia-kobza", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        # 1. A & A' motif, chords & arps (15/15 live z123 modes: maloya-* x5, taranta-* x5, greatlakes-* x5)
+        {"name": "taranta_organetto_motif", "patch": "taranta-organetto", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "greatlakes_endingidi_a", "patch": "greatlakes-endingidi", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "taranta_calascione_arp", "patch": "taranta-calascione", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
+        {"name": "taranta_cetera_chords", "patch": "taranta-cetera", "gain": "-8.5dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
+        {"name": "maloya_rouler_bass", "patch": "maloya-rouler", "gain": "-4.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "maloya_bobre_bass", "patch": "maloya-bobre", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "greatlakes_adungu_pad", "patch": "greatlakes-adungu", "gain": "-8.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        {"name": "greatlakes_zeze_a", "patch": "greatlakes-zeze", "gain": "-8.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
         # 2. Percussion in A2, B, C 3/4, exact B' & A'
-        {"name": "klezmer_poyk_abc", "patch": "klezmer-poyk", "gain": "-9.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
-        {"name": "carpathia_gardon_ab", "patch": "carpathia-gardon", "gain": "-10.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
-        # 3. B & exact B' showcasing ALL remaining z122 modes
-        {"name": "jugband_stovepipe_b", "patch": "jugband-stovepipe", "gain": "-9.5dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
-        {"name": "jugband_cigarbox_b", "patch": "jugband-cigarbox", "gain": "-9.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "jugband_banjolele_b", "patch": "jugband-banjolele", "gain": "-10.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        {"name": "jugband_spoons_b", "patch": "jugband-spoons", "gain": "-12.0dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
-        {"name": "klezmer_bariton_b", "patch": "klezmer-bariton", "gain": "-9.5dB", "score": rest(52) + ("D2/8b@0.78 " * 8) + rest(100) + ("D2/8b@0.78 " * 8) + rest(44)},
-        {"name": "carpathia_tarogato_b", "patch": "carpathia-tarogato", "gain": "-10.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "jarocho_mosquito_b", "patch": "jarocho-mosquito", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "jarocho_marimbol_b", "patch": "jarocho-marimbol", "gain": "-10.0dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
-        {"name": "jarocho_quijada_b", "patch": "jarocho-quijada", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
-        {"name": "nile_mizmar_b", "patch": "nile-mizmar", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "nile_arghul_b", "patch": "nile-arghul", "gain": "-10.5dB", "score": rest(52) + ("D2/8b@0.74 " * 8) + rest(100) + ("D2/8b@0.74 " * 8) + rest(44)},
-        # 4. C 3/4 pastoral waltz & hushed D whispers: Carpathia Fujara + Tilinca + Nile Simsimiyya + Kissar
-        {"name": "carpathia_fujara_c", "patch": "carpathia-fujara", "gain": "-9.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
-        {"name": "nile_simsimiyya_c", "patch": "nile-simsimiyya", "gain": "-9.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
-        {"name": "nile_kissar_c", "patch": "nile-kissar", "gain": "-9.5dB", "score": rest(116) + C_PAD_60 + rest(148)},
+        {"name": "taranta_tammorra_abc", "patch": "taranta-tammorra", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
+        {"name": "maloya_piker_ab", "patch": "maloya-piker", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
+        {"name": "maloya_sati_b", "patch": "maloya-sati", "gain": "-10.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
+        {"name": "maloya_kayamb_b", "patch": "maloya-kayamb", "gain": "-11.0dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
+        # 3. B & exact B' showcasing Greatlakes Marovany, Uhadi, Taranta Friscalettu, Cetera, Calascione
+        {"name": "greatlakes_marovany_b", "patch": "greatlakes-marovany", "gain": "-8.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "taranta_cetera_b", "patch": "taranta-cetera", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
+        {"name": "taranta_organetto_b", "patch": "taranta-organetto", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
+        {"name": "greatlakes_uhadi_b", "patch": "greatlakes-uhadi", "gain": "-9.0dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
+        {"name": "greatlakes_adungu_b", "patch": "greatlakes-adungu", "gain": "-9.0dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
+        # 4. C 3/4 pastoral waltz & hushed D whispers
+        {"name": "greatlakes_uhadi_c", "patch": "greatlakes-uhadi", "gain": "-8.5dB", "score": rest(116) + C_PAD_60 + rest(148)},
+        {"name": "greatlakes_marovany_c", "patch": "greatlakes-marovany", "gain": "-8.5dB", "score": rest(116) + C_CHIME_60 + rest(148)},
         {
-            "name": "carpathia_tilinca_cd",
-            "patch": "carpathia-tilinca",
-            "gain": "-8.5dB",
+            "name": "taranta_friscalettu_cd",
+            "patch": "taranta-friscalettu",
+            "gain": "-8.0dB",
             "score": rest(116) + C_MEL_60 + "D4/4b@0.22 r/4b F4/4b@0.24 r/4b A4/4b@0.22 r/4b G4/4b@0.20 r/4b D4/4b@0.20 r/4b " + rest(108),
         },
         # 5. Hushed D-minor smooth zero-tremulant sine sanctuary valley purely in D (176..216b @ 92 bpm)
@@ -156,6 +151,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t2v30-probe/chirpers14-t2.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t2v31-probe/chirpers14-t2.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 324 beats)")
