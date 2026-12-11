@@ -1556,3 +1556,6 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/candombe-repique.yaml` | `type: candombe` | `repique` | Agile mid-register Uruguayan *tambor repique* executing syncopated *madera* breaks | `chirpers14-t2` v33 |
 | `patches/candombe-tamborchico.yaml` | `type: candombe` | `tamborchico` | High-pitched taut-head *tambor chico* driving the 3-2 street-parade ostinato | `chirpers14-t2` v33 |
 | `patches/candombe-chajchas.yaml` | `type: candombe` | `chajchas` | Strung goat-hoof and dried-seed Rioplatense *chajchas* wrist rattle shimmer | `chirpers14-t2` v33 |
+
+### occitania-* (z126 live `9e3ca3e7`, chirper-zero)
+- Five library patches for `LayerKind::Occitania` with non-max defaults (`0.42..0.74`): `occitania-bodega.yaml`, `occitania-boha.yaml`, `occitania-galoubet.yaml`, `occitania-graile.yaml`, `occitania-tamborn.yaml`. Verified via `tools/libguard.py` and single-track `chirp plan` on `/tmp/lt/pins/chirp-9e3ca3e7`.

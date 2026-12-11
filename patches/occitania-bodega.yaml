@@ -1,0 +1,20 @@
+{
+  "about": "Montagne Noire goatskin giant bagpipe with warm deep bass drone (opt-in LayerKind::Occitania, non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "occitania",
+        "occitania": {
+          "kind": "bodega",
+          "breath": 0.62,
+          "drone": 0.62,
+          "bite": 0.48,
+          "mistral": 0.56,
+          "sustain": 0.74,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.86 r=170ms"
+  }
+}

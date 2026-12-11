@@ -1,0 +1,20 @@
+{
+  "about": "Languedoc Montagne Noire conical double-reed hautbois (opt-in LayerKind::Occitania, non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "occitania",
+        "occitania": {
+          "kind": "graile",
+          "breath": 0.6,
+          "drone": 0.44,
+          "bite": 0.56,
+          "mistral": 0.54,
+          "sustain": 0.7,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=8ms d=170ms s=0.84 r=155ms"
+  }
+}

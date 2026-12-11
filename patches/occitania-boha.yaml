@@ -1,0 +1,20 @@
+{
+  "about": "Gascon Landes single-reed rectangular-bore bagpipe with twin bordons (opt-in LayerKind::Occitania, non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "occitania",
+        "occitania": {
+          "kind": "boha",
+          "breath": 0.62,
+          "drone": 0.56,
+          "bite": 0.54,
+          "mistral": 0.54,
+          "sustain": 0.72,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=10ms d=180ms s=0.84 r=160ms"
+  }
+}

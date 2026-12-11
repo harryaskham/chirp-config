@@ -1,0 +1,20 @@
+{
+  "about": "Provencal walnut cylindrical rope-tensioned drum with gut snare cord (opt-in LayerKind::Occitania, non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "occitania",
+        "occitania": {
+          "kind": "tamborn",
+          "breath": 0.62,
+          "drone": 0.48,
+          "bite": 0.54,
+          "mistral": 0.52,
+          "sustain": 0.62,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=145ms s=0.72 r=135ms"
+  }
+}

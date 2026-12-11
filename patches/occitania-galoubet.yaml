@@ -1,0 +1,20 @@
+{
+  "about": "Provencal three-hole one-handed fipple pipe (opt-in LayerKind::Occitania, non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "occitania",
+        "occitania": {
+          "kind": "galoubet",
+          "breath": 0.58,
+          "drone": 0.42,
+          "bite": 0.52,
+          "mistral": 0.56,
+          "sustain": 0.68,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=8ms d=160ms s=0.82 r=150ms"
+  }
+}
