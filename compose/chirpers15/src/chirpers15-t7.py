@@ -129,7 +129,8 @@ def build_song() -> dict:
     # SECTION A / A': SUMP POCKET (16 bars split into 8-bar stripped A1 + 8-bar full A2!)
     # ------------------------------------------------------------------
     def write_a_section(start_beat: int, bars: int, is_reprise: bool = False) -> None:
-        sub_roots = ["E1", "F1", "E1", "G1"]
+        sub_roots = ["E1", "F1", "Eb1", "G1"]
+        sub_hi = ["E2", "F2", "Bb1", "D2"]
         a_chords = ["E3,F3,B3", "F3,Ab3,C4", "E3,G3,Bb3", "D#3,F#3,A3"]
         drum_pats = [
             [(0.0, "C2", 0.22, 0.96), (1.64, "C2", 0.18, 0.78), (2.10, "D2", 0.16, 0.96)],
@@ -153,9 +154,10 @@ def build_song() -> dict:
                 for off, p, d, v in drum_pats[m4]:
                     t_kick.seek(b0 + off)
                     t_kick.add(p, d, v)
-                for off, d, v in sub_pats[m4]:
+                for idx_s, (off, d, v) in enumerate(sub_pats[m4]):
                     t_sub.seek(b0 + off)
-                    t_sub.add(root, d, v)
+                    p_sub = sub_hi[m4] if (full_half and idx_s == 1 and m4 in (1, 3)) else root
+                    t_sub.add(p_sub, d, v)
                 if full_half:
                     hat_offs = [(0.56, 0.74), (2.68, 0.78)] if m4 % 2 == 0 else [(1.28, 0.74), (3.62, 0.68)]
                 else:
@@ -186,10 +188,11 @@ def build_song() -> dict:
 
             if not is_drop:
                 t_targo.seek(b0 + (2.52 if m4 % 2 == 0 else 2.24))
-                t_targo.add(["B4", "C5", "Bb4", "A4"][m4], 0.30, 0.88 if full_half else 0.78)
+                org_p = (["B4,E5", "C5,F5", "Bb4,E5", "A4,Eb5"] if full_half else ["B4", "C5", "Bb4", "A4"])[m4]
+                t_targo.add(org_p, 0.28, 0.88 if full_half else 0.78)
             else:
                 t_targo.seek(b0 + 2.20)
-                t_targo.add("Bb4", 0.36, 0.82)
+                t_targo.add("Bb4,E5" if is_reprise else "Bb4", 0.34, 0.82)
 
             if full_half and bar % 2 == 1 and not is_drop:
                 t_krek.seek(b0 + 3.44)
@@ -215,7 +218,10 @@ def build_song() -> dict:
             t_marim.add(["Ab2", "D2", "Gb2"][bar // 3], 0.24, 0.62)
         if bar in (1, 4, 7):
             t_fuj.seek(b0 + 1.62)
-            t_fuj.add(["Ab5", "D5", "C6"][bar // 3], 0.48, 0.68)
+            t_fuj.add(["Ab5", "D5", "C6"][bar // 3], 0.46, 0.68)
+        if bar == 8:
+            t_fuj.seek(b0 + 2.40)
+            t_fuj.add("Gb5", 0.34, 0.64)
         if bar == 9:
             t_bkit.seek(b0 + 3.16)
             t_bkit.add("D2", 0.16, 0.90)
@@ -303,7 +309,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v2 ('Sump & Razor') on live z123 pin a397d3d9: dark, cavernous, heavily "
+            "chirpers15-t7 v3 ('Sump & Razor') on live z123 pin a397d3d9 (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -626,7 +632,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-cassette-bed-b",
-                "gain": "-19.5dB",
+                "gain": "-18.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -643,7 +649,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-air-mist-void",
-                "gain": "-19.5dB",
+                "gain": "-18.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -659,7 +665,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-subvoid-bed-c",
-                "gain": "-18.8dB",
+                "gain": "-17.2dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -677,13 +683,14 @@ def build_song() -> dict:
         "master": {
             "fx": [
                 "filter kind=hp cutoff=34Hz",
-                "filter kind=peak cutoff=58Hz q=1.05 gain=4.8dB",
+                "filter kind=peak cutoff=58Hz q=1.05 gain=5.6dB",
                 "filter kind=peak cutoff=106Hz q=1.10 gain=+3.4dB",
-                "filter kind=peak cutoff=342Hz q=1.45 gain=-8.0dB",
+                "filter kind=peak cutoff=342Hz q=1.45 gain=-9.2dB",
                 "filter kind=peak cutoff=660Hz q=1.20 gain=-2.6dB",
                 "filter kind=peak cutoff=1026Hz q=1.40 gain=-2.4dB",
-                "filter kind=peak cutoff=3600Hz q=0.95 gain=-7.2dB",
-                "filter kind=highshelf cutoff=10200Hz gain=+7.4dB",
+                "filter kind=peak cutoff=2350Hz q=1.00 gain=-2.6dB",
+                "filter kind=peak cutoff=3600Hz q=0.95 gain=-7.8dB",
+                "filter kind=highshelf cutoff=10200Hz gain=+5.4dB",
                 "gain gain=+17.6dB",
                 "limiter ceiling=-1.0dB",
             ],
