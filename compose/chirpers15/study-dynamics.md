@@ -70,4 +70,4 @@ Same method and tool. The three instrumentals: space 0.52–0.67, frame range 19
 | t7 Sump & Razor | 0.654 | 25.9 | 0.301 | 0.212 | 56.1 | 19.3 | 16.9 | 302 | 1.9% |
 | t8 Tar & Trapdoor | 0.57 | 30.9 | 0.199 | 0.128 | 54.2 | 22.0 | 24.8 | 287 | 1.1% |
 
-In short: t1, t2, t3 and t5 moved into or near the instrumentals' ranges on every measure except space (0.32–0.40 against 0.52–0.67); t4 and t6 measure much as they did at 02:17; t7 and t8 (the darker slots) are inside the ranges. Measured, not heard.
+In short: t1, t2, t3 and t5 moved toward the instrumentals on every measure. Centroid (262–319 Hz), mid cut-offs (52–84/min) and mid depth (17–35 dB) are now in or past the instrumentals' ranges; mid hold is 0.32–0.45 (theirs 0.09–0.35). Still outside: space 0.32–0.40 (theirs 0.52–0.67) and low hold 0.27–0.34 (theirs 0.07–0.19). t4 and t6 measure much as they did at 02:17. t7 and t8 (the darker slots) are inside the ranges except low hold for t7 (0.21). Measured, not heard.
