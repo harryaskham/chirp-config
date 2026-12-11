@@ -268,3 +268,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t3 v20 — Moth-Eaten Velvet (z127 roll, chirper-zero)
 - Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/pararayki/mukkuri/pehkutu/kaco, `punjab` tumbi/algoza/dhadd, `bomba` buleador/pandereta, `taarab` zumari/upatu/vumi), keeping strictly instrumental wonky UK hip-hop on live z127 (`b98914a7`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 8 sections, 2 returns, cohesion 0.99 dB, distinct 0.548), `refdyn.py` 7/7 GhostTown (space 0.656, dr 30.3, centroid 309 Hz, >3k 2.12%, low_hold 0.129, mid_hold 0.254, mid_cuts 50.3/min, low_bd 15.00, mid_bd 15.90), presence 0/19 buried (floor -17.4 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t5 v21 — Bramble & Brass (z127 roll, chirper-zero)
+- Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/pararayki/mukkuri/pehkutu/kaco, `punjab` algoza/tumbi/bugchu/dhadd, `bomba` buleador/subidor, `taarab` zumari/upatu/chapuo), keeping strictly instrumental wonky UK hip-hop on live z127 (`b98914a7`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 5 sections, 1 return, cohesion 1.01 dB, distinct 0.608), `refdyn.py` 7/7 GhostTown (space 0.634, dr 31.4, centroid 305 Hz, >3k 1.85%, low_hold 0.157, mid_hold 0.200, mid_cuts 50.2/min, low_bd 16.60, mid_bd 18.60), presence 0/19 buried (floor -18.5 dB), last2s -240.0 dBFS, modlint 0 flags.
