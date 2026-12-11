@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "clock": 0.58,
+   "filter": 0.44,
+   "grit": 0.52,
+   "mix": 0.72,
+   "res": 0.25,
+   "stereo": 0.16,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "18ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "200Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "palmwine": {
+     "bite": 0.66,
+     "lilt": 0.56,
+     "mahogany": 0.82,
+     "spread": 0.16,
+     "sustain": 0.32,
+     "verandah": 0.1
+    },
+    "type": "palmwine"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v3 (track cellar_palmwine_gome_z124): every extends and override resolved, so it stands by itself."
+}

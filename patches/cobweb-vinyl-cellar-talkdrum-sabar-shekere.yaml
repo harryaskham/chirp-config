@@ -55,30 +55,42 @@
     "type": "gugak"
    },
    {
-    "level": 0.4,
-    "taranta": {
-     "bite": 0.56,
-     "kind": "tammorra",
-     "piazza": 0.24,
-     "spread": 0.6,
-     "sustain": 0.44,
-     "trill": 0.5
+    "level": 0.38,
+    "mapuche": {
+     "andes": 0.24,
+     "breath": 0.62,
+     "kind": "kultrun",
+     "spread": 0.54,
+     "sustain": 0.42,
+     "tremor": 0.48
     },
-    "type": "taranta"
+    "type": "mapuche"
    },
    {
-    "level": 0.36,
-    "maloya": {
-     "kind": "piker",
-     "spread": 0.58,
-     "strike": 0.66,
-     "sustain": 0.44,
-     "sway": 0.64,
-     "veranda": 0.22
+    "cumbia": {
+     "bite": 0.56,
+     "cadence": 0.6,
+     "cedar": 0.56,
+     "plaza": 0.22,
+     "spread": 0.56,
+     "sustain": 0.42
     },
-    "type": "maloya"
+    "level": 0.34,
+    "type": "cumbia"
+   },
+   {
+    "forro": {
+     "baiao": 0.58,
+     "bite": 0.54,
+     "cedar": 0.58,
+     "sertao": 0.22,
+     "spread": 0.52,
+     "sustain": 0.42
+    },
+    "level": 0.3,
+    "type": "forro"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v14 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v17 (track cellar-talkdrum-sabar-shekere): every extends and override resolved, so it stands by itself."
 }

@@ -1,0 +1,30 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "75ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "3200Hz",
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {
+    "cumbia": {
+     "bite": 0.68,
+     "cadence": 0.64,
+     "cedar": 0.72,
+     "plaza": 0.12,
+     "spread": 0.42,
+     "sustain": 0.24
+    },
+    "type": "cumbia"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v3 (track switch_cumbia_tambora_z124): every extends and override resolved, so it stands by itself."
+}

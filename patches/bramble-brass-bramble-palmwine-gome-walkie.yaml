@@ -1,0 +1,52 @@
+{
+ "about": "Ghanaian Ga square wooden box-frame bass drum with seated heel pitch-drop and mahogany chest boom (`type: palmwine`, `kind: gome`). BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v17 (track bramble-palmwine-gome-walkie): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "5200Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "walkie",
+   "mix": 0.62,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.48,
+   "mix": 0.56,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.6,
+   "type": "lofibox",
+   "wobble": 0.54
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "115ms",
+   "r": "14ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "palmwine": {
+     "bite": 0.58,
+     "lilt": 0.62,
+     "mahogany": 0.62,
+     "spread": 0.54,
+     "sustain": 0.52,
+     "verandah": 0.24
+    },
+    "type": "palmwine"
+   }
+  ]
+ }
+}

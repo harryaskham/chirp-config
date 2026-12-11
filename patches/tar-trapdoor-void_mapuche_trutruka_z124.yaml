@@ -1,0 +1,27 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "2000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "mapuche": {
+     "andes": 0.16,
+     "grit": 0.54,
+     "spread": 0.48,
+     "sustain": 0.42,
+     "tremor": 0.34
+    },
+    "type": "mapuche"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v3 (track void_mapuche_trutruka_z124): every extends and override resolved, so it stands by itself."
+}

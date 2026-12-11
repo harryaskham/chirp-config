@@ -1,0 +1,53 @@
+{
+ "about": "Mapuche pifilka vertical stopped-bore wooden whistle flute with pure breathy overblow & ceremonial chiff (non-max defaults). BANKED by tools/patchbank.py (11 Dec 2026) from Moth-Eaten Velvet v16 (track velvet-mapuche-pifilka-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "5000Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.56,
+   "type": "lofibox",
+   "wobble": 0.72
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "115ms",
+   "r": "14ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "mapuche": {
+     "andes": 0.24,
+     "grit": 0.46,
+     "kind": "pifilka",
+     "spread": 0.58,
+     "sustain": 0.54,
+     "tremor": 0.44
+    },
+    "type": "mapuche"
+   }
+  ]
+ }
+}

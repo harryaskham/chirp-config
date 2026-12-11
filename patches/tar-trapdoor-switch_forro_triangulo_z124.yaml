@@ -1,0 +1,31 @@
+{
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "45ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "17500Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "forro": {
+     "baiao": 0.64,
+     "bite": 0.68,
+     "cedar": 0.64,
+     "kind": "triangulo",
+     "sertao": 0.1,
+     "spread": 0.46,
+     "sustain": 0.2
+    },
+    "type": "forro"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v3 (track switch_forro_triangulo_z124): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "sp303",
+   "mix": 0.72,
+   "noise": 0.03,
+   "spread": 0.36,
+   "tone": 0.48,
+   "type": "lofibox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "10ms"
+  },
+  "filters": [
+   {
+    "cutoff": "2400Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "cumbia": {
+     "bite": 0.74,
+     "cedar": 0.7,
+     "kind": "alegre",
+     "plaza": 0.14,
+     "spread": 0.46,
+     "sustain": 0.34
+    },
+    "type": "cumbia"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v3 (track razor_cumbia_alegre_z124): every extends and override resolved, so it stands by itself."
+}

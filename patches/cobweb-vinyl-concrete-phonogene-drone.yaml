@@ -1,14 +1,8 @@
 {
  "fx": [
   {
-   "decay": 0.64,
-   "kind": "afterneath",
-   "mix": 0.48,
-   "mod_rate": 0.48,
-   "shimmer": 0.46,
-   "spread": 0.72,
-   "tone": 0.62,
-   "type": "shimmerbox"
+   "cutoff": "4000Hz",
+   "type": "filter"
   }
  ],
  "play": {
@@ -16,10 +10,10 @@
  },
  "synth": {
   "amp": {
-   "a": "80ms",
-   "d": "260ms",
-   "r": "320ms",
-   "s": 0.88
+   "a": "24ms",
+   "d": "160ms",
+   "r": "42ms",
+   "s": 0.84
   },
   "layers": [
    {
@@ -44,5 +38,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (10 Dec 2026) from Cobweb Vinyl v2 (track concrete-phonogene-drone): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`mot`): give the track that plays it `auto: {mot: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cobweb Vinyl v17 (track concrete-phonogene-drone): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`mot`): give the track that plays it `auto: {mot: \u2026}`, as the song does."
 }

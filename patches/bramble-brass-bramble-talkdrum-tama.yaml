@@ -55,28 +55,41 @@
    },
    {
     "level": 0.44,
-    "maloya": {
-     "gourd": 0.7,
-     "spread": 0.52,
-     "sustain": 0.44,
-     "sway": 0.68,
-     "veranda": 0.22
+    "mapuche": {
+     "andes": 0.24,
+     "breath": 0.62,
+     "kind": "kultrun",
+     "spread": 0.54,
+     "sustain": 0.42,
+     "tremor": 0.48
     },
-    "type": "maloya"
+    "type": "mapuche"
    },
    {
-    "level": 0.44,
-    "taranta": {
+    "cumbia": {
      "bite": 0.56,
-     "kind": "tammorra",
-     "piazza": 0.24,
-     "spread": 0.58,
-     "sustain": 0.42,
-     "trill": 0.5
+     "cadence": 0.6,
+     "cedar": 0.56,
+     "plaza": 0.22,
+     "spread": 0.56,
+     "sustain": 0.42
     },
-    "type": "taranta"
+    "level": 0.38,
+    "type": "cumbia"
+   },
+   {
+    "forro": {
+     "baiao": 0.58,
+     "bite": 0.54,
+     "cedar": 0.58,
+     "sertao": 0.22,
+     "spread": 0.52,
+     "sustain": 0.42
+    },
+    "level": 0.34,
+    "type": "forro"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v14 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v17 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
 }
