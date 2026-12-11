@@ -272,3 +272,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t5 v21 — Bramble & Brass (z127 roll, chirper-zero)
 - Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/pararayki/mukkuri/pehkutu/kaco, `punjab` algoza/tumbi/bugchu/dhadd, `bomba` buleador/subidor, `taarab` zumari/upatu/chapuo), keeping strictly instrumental wonky UK hip-hop on live z127 (`b98914a7`).
 - Measured (not heard): compscore 100.00/100.00 (s0/s11, 5 sections, 1 return, cohesion 1.01 dB, distinct 0.608), `refdyn.py` 7/7 GhostTown (space 0.634, dr 31.4, centroid 305 Hz, >3k 1.85%, low_hold 0.157, mid_hold 0.200, mid_cuts 50.2/min, low_bd 16.60, mid_bd 18.60), presence 0/19 buried (floor -18.5 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t7 v12 — Sump & Razor (z127 roll, chirper-zero)
+- Rolled onto all 4 live z127 engines via `extends` (`ainu` tonkori/mukkuri/pehkutu/kaco, `punjab` algoza/tumbi/dhadd, `bomba` buleador/subidor/pandereta, `taarab` zumari/upatu/chapuo with live spirit/bhangra automation), completing 4/4 Crooked Wax and 4/4 Demo Tape chirper-zero tracks live on z127 (`b98914a7`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 6 sections, 2 returns, cohesion 0.83 dB, distinct 0.828), `refdyn.py` 7/7 GhostTown (space 0.600, dr 25.4, centroid 206 Hz, >3k 1.30%, low_hold 0.142, mid_hold 0.214, mid_cuts 54.6/min, low_bd 13.10, mid_bd 19.70), presence 0/18 buried (floor -15.2 dB), last2s -240.0 dBFS, modlint 0 flags.
