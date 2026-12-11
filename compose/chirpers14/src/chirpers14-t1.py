@@ -203,12 +203,17 @@ def build_song() -> dict:
     t_tanbur = Lane()     # S2, S5 & S6 Kurdish/Persian sacred drone lute chords
     t_cumbus = Lane()     # S1 (from beat 32), S3 & S6 Turkish aluminum-resonator rhythmic hook
 
+    zeze_4bar = [
+        [(0.25, "D4", 0.45, 0.66), (1.0, "F4", 0.40, 0.62), (1.75, "A4", 0.50, 0.70), (2.75, "C5", 0.45, 0.68), (3.5, "B4", 0.35, 0.60)],
+        [(0.0, "A4", 0.50, 0.68), (0.75, "G4", 0.40, 0.62), (1.5, "F4", 0.45, 0.64), (2.25, "A4", 0.50, 0.70), (3.25, "D5", 0.55, 0.72)],
+        [(0.25, "C5", 0.45, 0.68), (1.25, "B4", 0.45, 0.64), (2.0, "A4", 0.40, 0.66), (2.5, "F4", 0.45, 0.62), (3.25, "G4", 0.50, 0.68)],
+        [(0.0, "D5", 0.50, 0.72), (0.75, "C5", 0.40, 0.66), (1.5, "B4", 0.40, 0.64), (2.25, "A4", 0.55, 0.70), (3.0, "F4", 0.50, 0.66), (3.5, "E4", 0.40, 0.60)],
+    ]
     for bar in range(8, 16):
         b0 = S1 + bar * 4
-        sc = ["D4", "F4", "A4", "B4", "C5"]
-        for k in range(4):
-            t_santur.seek(b0 + k + 0.25)
-            t_santur.add(sc[(bar + k * 2) % 5], 0.45, 0.66)
+        for off, p, d, v in zeze_4bar[bar % 4]:
+            t_santur.seek(b0 + off)
+            t_santur.add(p, d, v)
     for bar in range(16):
         b0 = S2 + bar * 3.5
         notes = ["A4", "C5", "E5", "G5", "E5", "D5", "C5"]
@@ -217,14 +222,21 @@ def build_song() -> dict:
             t_santur.add(notes[(k + bar) % 7], 0.40, 0.66 if k in (0, 2, 4) else 0.54)
     for bar in range(12):
         b0 = S6 + bar * 4
-        sc = ["D4", "F4", "A4", "B4", "C5"]
-        for k in range(4):
-            t_santur.seek(b0 + k + 0.25)
-            t_santur.add(sc[(bar + k * 2) % 5], 0.45, 0.66)
+        for off, p, d, v in zeze_4bar[bar % 4]:
+            t_santur.seek(b0 + off)
+            t_santur.add(p, d, v)
 
+    frisc_s3 = [
+        [(0.0, "D5", 1.25, 0.68), (1.5, "E5", 0.45, 0.64), (2.0, "F#5", 1.50, 0.72), (3.75, "E5", 0.45, 0.62), (4.5, "D5", 2.5, 0.66)],
+        [(0.0, "C5", 1.50, 0.66), (1.75, "D5", 0.45, 0.64), (2.5, "E5", 1.25, 0.70), (4.0, "D5", 0.75, 0.64), (5.0, "C5", 2.2, 0.66)],
+        [(0.0, "G4", 1.25, 0.66), (1.5, "A4", 0.50, 0.64), (2.25, "B4", 1.25, 0.70), (3.75, "D5", 1.50, 0.72), (5.5, "B4", 1.8, 0.64)],
+        [(0.0, "A4", 1.00, 0.68), (1.25, "C5", 0.50, 0.66), (2.0, "D5", 1.50, 0.72), (3.75, "E5", 0.75, 0.70), (4.75, "A4", 2.4, 0.66)],
+    ]
     for bar in range(0, 16, 2):
-        t_kamancheh.seek(S3 + bar * 4)
-        t_kamancheh.add(["D4", "C4", "G4", "A4"][(bar // 2) % 4], 7.4, 0.62)
+        b0 = S3 + bar * 4
+        for off, p, d, v in frisc_s3[(bar // 2) % 4]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, v)
     s5_kam_phrases = [
         [(0.0, "E5", 0.55, 0.66), (1.0, "D5", 0.50, 0.62), (2.0, "C5", 0.55, 0.64), (3.0, "A4", 0.45, 0.60)],
         [(0.0, "G5", 0.50, 0.68), (0.75, "E5", 0.45, 0.62), (1.5, "D5", 0.55, 0.64), (2.5, "C5", 0.60, 0.66)],
@@ -430,7 +442,7 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v36 (live z123 pin a397d3d9): 6-movement 364-beat (216.4 s) D-Dorian "
+            "Demo Tape t1 v37 (live z123 pin a397d3d9, all 15/15 z123 library patches taranta-* x5, greatlakes-* x5, maloya-* x5): upgraded zeze S1/S6 ostinato into evolving 4-bar Dorian call-and-response, upgraded S3 friscalettu into ornamented pastoral trills, and added live sway/strike & bow automation arcs across the 7/8 & sanctuary episodes; 6-movement 364-beat (216.4 s) D-Dorian "
             "Atlas Rondo (A-B-C-D-B'-A') with evolving 4-bar TR-909/percussion cycles, 7/8 "
             "taranta-friscalettu phrasing, and walking Dorian basslines, showcasing all 15/15 "
             "verified newly live z123 modes: taranta-* x5 (organetto, cetera, friscalettu, "
@@ -486,6 +498,7 @@ def build_song() -> dict:
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "maloya-bobre",
                     "synth": {
                         "layers": [
                             {"type": "maloya", "level": 0.72, "maloya": {"kind": "bobre", "sway": 0.66, "strike": 0.62, "gourd": 0.68, "veranda": 0.58, "sustain": 0.74, "spread": 0.64}},
@@ -529,7 +542,23 @@ def build_song() -> dict:
                 },
                 "score": t_baroque.text(),
             },
-            {"name": "sanctuary-greatlakes-adungu", "gain": "-5.8dB", "pan": -0.14, "patch": {"extends": "greatlakes-adungu"}, "score": t_saung.text()},
+            {
+                "name": "sanctuary-greatlakes-adungu",
+                "gain": "-5.8dB",
+                "pan": -0.14,
+                "auto": {"bw": {"points": pts_list([(0, 0.35), (170, 0.88), (272, 0.62), (364, 0.45)])}},
+                "patch": {
+                    "extends": "greatlakes-adungu",
+                    "synth": {
+                        "layers": [{
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "adungu", "bow": {"value": 0.56, "mod": [{"src": "auto.bw", "amount": 0.24}]}, "gourd": 0.62, "buzz": 0.52, "savanna": 0.64, "sustain": 0.78, "spread": 0.66},
+                        }],
+                        "amp": "a=4ms d=180ms s=0.84 r=180ms",
+                    },
+                },
+                "score": t_saung.text(),
+            },
             {"name": "atlas-greatlakes-uhadi", "gain": "-5.8dB", "pan": -0.16, "patch": {"extends": "greatlakes-uhadi"}, "score": t_paraguay.text()},
             {"name": "scherzo-taranta-cetera-chords", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "taranta-cetera"}, "score": t_konghou.text()},
             {"name": "atlas-greatlakes-marovany", "gain": "-7.8dB", "pan": 0.20, "patch": {"extends": "greatlakes-marovany"}, "score": t_clarsach.text()},
@@ -575,9 +604,11 @@ def build_song() -> dict:
                 "name": "fugue-maloya-piker-pulse",
                 "gain": "-6.0dB",
                 "pan": 0.16,
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.82), (210, 0.45), (272, 0.86), (364, 0.42)])}},
                 "patch": {
+                    "extends": "maloya-piker",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": 0.64, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
+                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": {"value": 0.56, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
                         "amp": "a=2ms d=140ms s=0.76 r=140ms",
                     },
                 },
@@ -588,6 +619,7 @@ def build_song() -> dict:
                 "gain": "-7.2dB",
                 "pan": -0.22,
                 "patch": {
+                    "extends": "maloya-sati",
                     "synth": {
                         "layers": [{"type": "maloya", "maloya": {"kind": "sati", "sway": 0.66, "strike": 0.64, "gourd": 0.60, "veranda": 0.56, "sustain": 0.64, "spread": 0.68}}],
                         "amp": "a=2ms d=140ms s=0.74 r=130ms",
@@ -600,6 +632,7 @@ def build_song() -> dict:
                 "gain": "-7.0dB",
                 "pan": 0.20,
                 "patch": {
+                    "extends": "maloya-kayamb",
                     "synth": {
                         "layers": [{"type": "maloya", "maloya": {"kind": "kayamb", "sway": 0.68, "strike": 0.62, "gourd": 0.66, "veranda": 0.58, "sustain": 0.68, "spread": 0.70}}],
                         "amp": "a=3ms d=150ms s=0.76 r=140ms",
@@ -613,6 +646,7 @@ def build_song() -> dict:
                 "gain": "-0.8dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "maloya-rouler",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.82},
