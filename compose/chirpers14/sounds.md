@@ -1620,3 +1620,17 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 
 ### Tsonga library patches (z129 `d5797ca8`, chirper-zero)
 - `patches/tsonga-xizambi.yaml`, `patches/tsonga-xipendana.yaml`, `patches/tsonga-mbila.yaml`, `patches/tsonga-xigubu.yaml`, `patches/tsonga-ntsomane.yaml`: five Southern African Tsonga acoustic patches (non-max defaults, re-levelled to `-18.6..-22.5 dB` RMS / `-3.2..-6.8 dB` pk on `d5797ca8`; `libguard` verified clean across 285 registered songs).
+
+### z129 — Nubia & Burma (chirper-one, pin `d5797ca8`, libguard-clean: 10 library files against 285 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/nubia-waza.yaml` | `type: nubia` | `waza` | Deep interlocking Sudanese-Nubian gourd trumpet-bass (*waza*) | `chirpers14-t2` v37 |
+| `patches/nubia-daluka.yaml` | `type: nubia` | `daluka` | Clay Nubian goblet hand drum with tight goatskin rim slap (*daluka*) | `chirpers14-t2` v37 |
+| `patches/nubia-kisir.yaml` | `type: nubia` | `kisir` | Five-string Nubian bowl lyre with resonant gourd soundbox (*kisir*) | `chirpers14-t2` v37 |
+| `patches/nubia-bangia.yaml` | `type: nubia` | `bangia` | Bright high-register Nubian strummed wooden lyre (*bangia*) | `chirpers14-t2` v37 |
+| `patches/nubia-kashkush.yaml` | `type: nubia` | `kashkush` | Woven Nubian palm-frond and seed rattle shaker (*kashkush*) | `chirpers14-t2` v37 |
+| `patches/burma-patwaing.yaml` | `type: burma` | `patwaing` | Tuned circular 21-drum carved wooden frame low drum (*pat-waing*) | `chirpers14-t2` v37 |
+| `patches/burma-pattala.yaml` | `type: burma` | `pattala` | Burmese bamboo-slat boat-box xylophone (*pattala*) | `chirpers14-t2` v37 |
+| `patches/burma-hne.yaml` | `type: burma` | `hne` | Burmese quadruple-reed brass-bell conical shawm (*hne*) | `chirpers14-t2` v37 |
+| `patches/burma-kyiwaing.yaml` | `type: burma` | `kyiwaing` | Burmese circular 21-bossed-brass-gong frame (*kyi-waing*) | `chirpers14-t2` v37 |
+| `patches/burma-walet.yaml` | `type: burma` | `walet` | Burmese split-bamboo percussion clapper (*walet-khok*) | `chirpers14-t2` v37 |
