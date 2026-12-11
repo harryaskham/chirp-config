@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.56,
+     "dunes": 0.16,
+     "sand": 0.54,
+     "slide": 0.48,
+     "spread": 0.52,
+     "sustain": 0.42
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v13 (track seance_sahara_tidinit_z125): every extends and override resolved, so it stands by itself."
+}

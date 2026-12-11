@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "clock": 0.58,
+   "filter": 0.44,
+   "grit": 0.52,
+   "mix": 0.72,
+   "res": 0.25,
+   "stereo": 0.16,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "18ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "200Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "candombe": {
+     "barrio": 0.1,
+     "bite": 0.66,
+     "ceibo": 0.82,
+     "llamada": 0.56,
+     "spread": 0.16,
+     "sustain": 0.32
+    },
+    "type": "candombe"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v4 (track cellar_candombe_tamborpiano_z125): every extends and override resolved, so it stands by itself."
+}

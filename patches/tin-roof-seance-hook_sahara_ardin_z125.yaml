@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.54,
+     "dunes": 0.18,
+     "kind": "ardin",
+     "sand": 0.52,
+     "slide": 0.48,
+     "spread": 0.54,
+     "sustain": 0.46
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v13 (track hook_sahara_ardin_z125): every extends and override resolved, so it stands by itself."
+}

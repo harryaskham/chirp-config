@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "himalaya": {
+     "bite": 0.52,
+     "breath": 0.58,
+     "kind": "gyaling",
+     "ornament": 0.48,
+     "ridge": 0.16,
+     "spread": 0.5,
+     "sustain": 0.42
+    },
+    "type": "himalaya"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tin-Roof Seance v13 (track seance_himalaya_gyaling_z125): every extends and override resolved, so it stands by itself."
+}

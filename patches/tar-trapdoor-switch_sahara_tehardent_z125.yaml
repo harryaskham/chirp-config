@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.76,
+   "noise": 0.03,
+   "spread": 0.44,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.74
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "9ms"
+  },
+  "filters": [
+   {
+    "cutoff": "3200Hz",
+    "q": 0.95
+   }
+  ],
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.66,
+     "dunes": 0.12,
+     "kind": "tehardent",
+     "sand": 0.62,
+     "slide": 0.54,
+     "spread": 0.5,
+     "sustain": 0.36
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v4 (track switch_sahara_tehardent_z125): every extends and override resolved, so it stands by itself."
+}

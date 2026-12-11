@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "sp303",
+   "mix": 0.72,
+   "noise": 0.03,
+   "spread": 0.36,
+   "tone": 0.48,
+   "type": "lofibox"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "10ms"
+  },
+  "filters": [
+   {
+    "cutoff": "2400Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "kandy": {
+     "bite": 0.7,
+     "kind": "getabera",
+     "kohomba": 0.7,
+     "perahera": 0.14,
+     "spread": 0.46,
+     "sustain": 0.34,
+     "tala": 0.64
+    },
+    "type": "kandy"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v4 (track razor_kandy_getabera_z125): every extends and override resolved, so it stands by itself."
+}

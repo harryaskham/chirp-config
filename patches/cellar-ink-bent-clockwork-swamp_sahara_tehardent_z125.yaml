@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "sahara": {
+     "bite": 0.56,
+     "dunes": 0.18,
+     "kind": "tehardent",
+     "sand": 0.56,
+     "slide": 0.48,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "sahara"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Cellar Ink & Bent Clockwork v14 (track swamp_sahara_tehardent_z125): every extends and override resolved, so it stands by itself."
+}
