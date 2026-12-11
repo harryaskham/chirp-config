@@ -10628,14 +10628,14 @@
       "metric": "python3 tools/compscore.py chirpers15-t2 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v9",
+        "version": "v10",
         "commit": "see git log songs/chirpers15-t2.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 9,
+      "rounds": 10,
       "priority": 1.0,
       "genre": "instrumental wonky UK hip-hop (High Focus / GhostTown style), no vocals",
       "mode": "compose",
@@ -10653,7 +10653,7 @@
         "note": "COMPOSE (song, 120-330 s): TRACK 2. An instrumental wonky UK hip-hop track (High Focus / GhostTown style), no vocals; rich and interesting; differ from the other slots. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-10T21:49:27Z",
+        "at": "2026-12-11T00:29:22Z",
         "who": "harry@pocket4-nixos"
       }
     },
