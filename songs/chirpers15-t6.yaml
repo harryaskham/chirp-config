@@ -511,20 +511,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b Bb3/0.55b@0.84 r/3.95b r/2.0b A3/0.50b@0.82 r/1.50b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.84 r/1.45b A3/0.55b@0.80 r/1.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.84 r/1.45b A3/0.55b@0.80 r/1.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_ainu_pehkutu_z127",
+      "name": "hook_ainu_pehkutu_z128",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "ainu",
-              "ainu": {
-                "kind": "pehkutu",
-                "spirit": 0.56,
+              "type": "mordvin",
+              "mordvin": {
+                "kind": "nyudi",
+                "volga": 0.56,
                 "reed": 0.54,
                 "bite": 0.5,
-                "cedar": 0.52,
+                "birch": 0.52,
                 "sustain": 0.46,
-                "spread": 0.44
+                "spread": 0.48
               }
             }
           ],
@@ -607,20 +607,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b B4/0.65b@0.76 r/3.85b r/1.5b G4/0.65b@0.74 r/3.85b r/1.5b C5/0.65b@0.76 r/3.85b r/1.5b A4/0.65b@0.72 r/3.85b r/1.5b F4/0.65b@0.70 r/3.85b r/2.0b E4/0.75b@0.66 r/3.25b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_taarab_zumari_z127",
+      "name": "cathedral_taarab_zumari_z128",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "taarab",
-              "taarab": {
-                "kind": "zumari",
-                "zanzibar": 0.16,
+              "type": "baloch",
+              "baloch": {
+                "kind": "dambura",
+                "makran": 0.16,
                 "sustain": 0.42,
                 "spread": 0.5,
-                "ngoma": 0.54,
-                "bite": 0.52,
-                "brass": 0.58
+                "zahirok": 0.54,
+                "bite": 0.56,
+                "mulberry": 0.58
               }
             }
           ],
@@ -631,20 +631,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b F4/0.60b@0.68 r/4.90b Ab4/0.60b@0.66 r/6.40b G4/0.60b@0.64 r/6.40b F4/0.65b@0.64 r/14.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_punjab_dhadd_z127",
+      "name": "cathedral_punjab_dhadd_z128",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "punjab",
-              "punjab": {
-                "kind": "dhadd",
-                "courtyard": 0.16,
+              "type": "smyrna",
+              "smyrna": {
+                "kind": "politiki",
+                "cafe": 0.16,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "bhangra": 0.56,
+                "taxim": 0.56,
                 "bite": 0.56,
-                "sheesham": 0.58
+                "cedar": 0.56
               }
             }
           ],
@@ -655,20 +655,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/0.60b@0.78 r/11.40b Eb3/0.60b@0.76 r/11.40b C3/0.65b@0.74 r/11.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_bomba_buleador_z127",
+      "name": "cathedral_bomba_buleador_z128",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "bomba",
-              "bomba": {
-                "kind": "buleador",
-                "batey": 0.16,
+              "type": "dabke",
+              "dabke": {
+                "kind": "tablbaladi",
+                "levant": 0.16,
                 "sustain": 0.44,
                 "spread": 0.46,
-                "sica": 0.56,
-                "bite": 0.54,
-                "roble": 0.6
+                "maqam": 0.56,
+                "bite": 0.56,
+                "cane": 0.56
               }
             }
           ],
@@ -679,20 +679,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b F2/0.60b@0.78 r/14.40b C2/0.60b@0.76 r/17.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_taarab_vumi_z127",
+      "name": "switch_taarab_vumi_z128",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "taarab",
-              "taarab": {
-                "kind": "vumi",
-                "zanzibar": 0.16,
+              "type": "baloch",
+              "baloch": {
+                "kind": "dohel",
+                "makran": 0.16,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "ngoma": 0.56,
-                "bite": 0.54,
-                "brass": 0.6
+                "zahirok": 0.56,
+                "bite": 0.56,
+                "mulberry": 0.58
               }
             }
           ],
