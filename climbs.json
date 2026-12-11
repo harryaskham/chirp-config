@@ -10812,7 +10812,7 @@
     {
       "id": "chirpers15-t7",
       "song": "songs/chirpers15-t7.yaml",
-      "reference": "chirpers — Track 7 (untitled)",
+      "reference": "chirpers — Sump & Razor",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers15-t7 OUT.wav",
@@ -10832,7 +10832,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Crooked Wax",
-        "title": "Track 7 (untitled)",
+        "title": "Sump & Razor",
         "track": 7,
         "year": 2026
       },
