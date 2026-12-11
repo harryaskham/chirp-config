@@ -4,7 +4,7 @@
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t2:
 - Preserves t2's exact 7-section 276-beat form (86/74/94/86 bpm, C# harmonic minor / Em / F#m),
   its Bent Clockwork clavicytherium signature, exact Hook B == Hook B' recurrence, Swamp C Cobweb
-  b2-turn callback, Switch-Up D beat-switch, and all 4 live z127 engines (punjab/bomba/taarab/ainu).
+  b2-turn callback, Switch-Up D beat-switch, and all 4 live z128 engines (smyrna/dabke/baloch/mordvin).
 - Strips stacked legacy reverb/freeze walls down to 22 razor-sharp MPC-choked voices with 18-38 ms
   release gates, real dead-air rests inside every bar, and a dark cellar master curve (<320 Hz centroid,
   <2.2% power above 3 kHz, wide GhostTown frame range and space >= 12 dB).
@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Forro Sanfona dark MPC bellows stabs in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_punjab_algoza_z127",
+        "name": "hook_punjab_algoza_z128",
         "patch": {
-            "synth": {"layers": [{"type": "punjab", "punjab": {"kind": "algoza", "courtyard": 0.18, "sustain": 0.44, "spread": 0.48, "bhangra": 0.56, "bite": 0.54, "sheesham": 0.58}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "dabke", "dabke": {"kind": "shabbaba", "levant": 0.18, "sustain": 0.44, "spread": 0.48, "maqam": 0.56, "bite": 0.58, "cane": 0.54}}], "amp": "3ms 0 1 22ms"},
             "fx": [{"type": "lofibox", "kind": "sp303", "wobble": 0.38, "age": 0.50, "tone": 0.46, "noise": 0.0, "spread": 0.34, "mix": 0.64}],
         },
         "gain": "-8.5dB",
@@ -451,36 +451,36 @@ tracks = [
     },
     # 17. Swamp Breakdown C: live z124 Cumbia Gaitahembra sparse dark reed cries (26ms gate)
     {
-        "name": "swamp_taarab_zumari_z127",
+        "name": "swamp_taarab_zumari_z128",
         "patch": {
-            "synth": {"layers": [{"type": "taarab", "taarab": {"kind": "zumari", "zanzibar": 0.16, "sustain": 0.44, "spread": 0.50, "ngoma": 0.56, "bite": 0.54, "brass": 0.58}}], "amp": "4ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "baloch", "baloch": {"kind": "dambura", "makran": 0.16, "sustain": 0.44, "spread": 0.50, "zahirok": 0.56, "bite": 0.56, "mulberry": 0.58}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b " + rest(120),
     },
     # 18. Swamp Breakdown C: live z124 Mapuche Trutruka subterranean horn blasts (28ms gate)
     {
-        "name": "swamp_ainu_pehkutu_z127",
+        "name": "swamp_ainu_pehkutu_z128",
         "patch": {
-            "synth": {"layers": [{"type": "ainu", "ainu": {"kind": "pehkutu", "spirit": 0.56, "reed": 0.54, "bite": 0.50, "cedar": 0.52, "sustain": 0.46, "spread": 0.44}}], "amp": "4ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "mordvin", "mordvin": {"kind": "nyudi", "volga": 0.56, "reed": 0.54, "bite": 0.50, "birch": 0.52, "sustain": 0.46, "spread": 0.48}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b " + rest(120),
     },
     # 19. Switch-Up D (94 bpm, F# Minor): live z124 Palmwine Gome punchy bass box slaps (24ms gate)
     {
-        "name": "switch_bomba_buleador_z127",
+        "name": "switch_bomba_buleador_z128",
         "patch": {
-            "synth": {"layers": [{"type": "bomba", "bomba": {"kind": "buleador", "batey": 0.16, "sustain": 0.44, "spread": 0.44, "sica": 0.56, "bite": 0.54, "roble": 0.60}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "smyrna", "smyrna": {"kind": "toumbeleki", "cafe": 0.16, "sustain": 0.44, "spread": 0.44, "taxim": 0.56, "bite": 0.58, "cedar": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-8.5dB",
         "score": rest(156) + ("F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b " * 6) + rest(72),
     },
     # 20. Switch-Up D: live z124 Forro Rabeca gritty bowed stabs (22ms gate)
     {
-        "name": "switch_ainu_mukkuri_z127",
+        "name": "switch_ainu_mukkuri_z128",
         "patch": {
-            "synth": {"layers": [{"type": "ainu", "ainu": {"kind": "mukkuri", "spirit": 0.54, "reed": 0.60, "bite": 0.52, "cedar": 0.48, "sustain": 0.44, "spread": 0.46}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "mordvin", "mordvin": {"kind": "shuvyr", "volga": 0.54, "reed": 0.58, "bite": 0.52, "birch": 0.48, "sustain": 0.44, "spread": 0.50}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.0dB",
         "score": rest(156) + ("F#3/0.45b@0.78 r/3.55b A3/0.45b@0.76 r/1.55b G#3/0.45b@0.74 r/1.55b " * 6) + rest(72),
