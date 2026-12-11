@@ -175,10 +175,16 @@ def build_song() -> dict:
         t_clarsach.seek(S5 + bar * 4)
         t_clarsach.add(["G3,D4,G4", "C3,G3,E4", "D3,A3,F#4", "E3,B3,G4"][bar // 4], 14.5, 0.58)
 
+    gome_s1 = [
+        [("B4", 1.5, 0.74), ("D5", 1.5, 0.72), ("E5", 2.0, 0.78), ("D5", 1.5, 0.74), ("B4", 1.5, 0.72)],
+        [("C5", 1.25, 0.74), ("E5", 1.25, 0.76), ("G5", 2.0, 0.80), ("E5", 1.5, 0.74), ("C5", 2.0, 0.72)],
+        [("A4", 1.5, 0.74), ("D5", 1.0, 0.72), ("F#5", 2.0, 0.78), ("E5", 1.5, 0.74), ("D5", 2.0, 0.72)],
+        [("B4", 1.0, 0.74), ("E5", 1.5, 0.78), ("G5", 1.5, 0.80), ("F#5", 1.5, 0.76), ("D5", 2.5, 0.74)],
+    ]
     for bar in range(0, 16, 4):
         t_paraguay.seek(S1 + bar * 4 + 8.0)
-        for p, d in [("B4", 1.5), ("D5", 1.5), ("E5", 2.0), ("D5", 1.5), ("B4", 1.5)]:
-            t_paraguay.add(p, d, 0.74)
+        for p, d, v in gome_s1[bar // 4]:
+            t_paraguay.add(p, d, v)
     uh_s3 = [
         [(0.0, "G4", 1.25, 0.74), (1.5, "A4", 0.50, 0.70), (2.25, "B4", 1.25, 0.76), (4.0, "D5", 2.0, 0.74)],
         [(0.0, "F4", 1.25, 0.72), (1.5, "G4", 0.50, 0.70), (2.25, "A4", 1.25, 0.74), (4.0, "C5", 2.0, 0.76)],
@@ -192,38 +198,41 @@ def build_song() -> dict:
             t_paraguay.add(p, d, v)
     for bar in range(0, 16, 4):
         t_paraguay.seek(S5 + bar * 4 + 8.0)
-        for p, d in [("B4", 1.5), ("D5", 1.5), ("E5", 2.0), ("D5", 1.5), ("B4", 1.5)]:
-            t_paraguay.add(p, d, 0.74)
+        for p, d, v in gome_s1[(bar // 4 + 2) % 4]:
+            t_paraguay.add(p, d, min(0.82, v + 0.02))
 
     for bar in range(16):
         t_konghou.seek(S2 + bar * 4.5)
         t_konghou.add(["E2,B2", "C2,G2", "A1,E2", "B1,F#2"][bar % 4], 3.8, 0.74)
+    gaita_s3 = [
+        [(0.0, 1.25, 0.78), (1.75, 1.0, 0.72), (3.0, 0.75, 0.70)],
+        [(0.0, 1.50, 0.76), (2.25, 1.25, 0.74)],
+        [(0.25, 1.0, 0.74), (1.50, 1.0, 0.76), (2.75, 1.0, 0.72)],
+        [(0.0, 1.25, 0.78), (1.50, 0.75, 0.72), (2.50, 1.25, 0.76)],
+    ]
     for bar in range(16):
         b0 = S3 + bar * 4
         r = ["G2,D3", "F2,C3", "C3,G3", "D3,A3"][(bar // 2) % 4]
-        t_konghou.seek(b0)
-        t_konghou.add(r, 1.5, 0.76)
-        t_konghou.seek(b0 + 2.0)
-        t_konghou.add(r, 1.5, 0.72)
+        for off, d, v in gaita_s3[bar % 4]:
+            t_konghou.seek(b0 + off)
+            t_konghou.add(r, d, v)
     for bar in range(11):
         t_konghou.seek(S6 + bar * 4.5)
         t_konghou.add(["G2,D3", "C2,G2", "D2,A2", "E2,B2"][bar % 4], 3.8, 0.74)
 
-    baroque_98_a = [
-        ("E5", 1.5, 0.76), ("F#5", 1.5, 0.74), ("G5", 1.5, 0.80),
-        ("F#5", 1.5, 0.74), ("E5", 1.5, 0.76), ("D#5", 1.5, 0.78),
-    ]
-    baroque_98_b = [
-        ("G5", 1.5, 0.78), ("A5", 1.5, 0.76), ("B5", 1.5, 0.82),
-        ("A5", 1.0, 0.74), ("G5", 1.5, 0.76), ("F#5", 2.0, 0.78),
+    pifano_98 = [
+        [("E5", 1.5, 0.76), ("F#5", 1.0, 0.72), ("G5", 2.0, 0.80), ("F#5", 1.5, 0.74), ("E5", 1.5, 0.76), ("D#5", 1.5, 0.78)],
+        [("G5", 1.0, 0.78), ("A5", 1.5, 0.76), ("B5", 2.0, 0.82), ("A5", 1.0, 0.74), ("G5", 1.5, 0.76), ("F#5", 2.0, 0.78)],
+        [("B5", 1.5, 0.80), ("A5", 1.0, 0.74), ("G5", 1.0, 0.76), ("F#5", 1.0, 0.74), ("E5", 1.5, 0.78), ("G5", 1.5, 0.80), ("F#5", 1.5, 0.76)],
+        [("E5", 1.0, 0.76), ("G5", 1.0, 0.78), ("B5", 1.5, 0.82), ("C6", 1.0, 0.84), ("B5", 1.5, 0.80), ("A5", 1.5, 0.76), ("F#5", 1.5, 0.78)],
     ]
     for rep in range(8):
         t_baroque.seek(S2 + rep * 9.0)
-        for p, d, v in (baroque_98_a if rep % 2 == 0 else baroque_98_b):
+        for p, d, v in pifano_98[rep % 4]:
             t_baroque.add(p, d, v)
     for rep in range(5):
         t_baroque.seek(S6 + rep * 9.0)
-        for p, d, v in (baroque_98_a if rep % 2 == 0 else baroque_98_b):
+        for p, d, v in pifano_98[(rep + 1) % 4]:
             t_baroque.add(p, d, v)
     t_baroque.seek(S6 + 45.0)
     t_baroque.add("G5", 3.6, 0.68)
@@ -502,7 +511,7 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v24 (live z124 pin 64679dba): showcases all 20/20 newly live z124 modes across all four "
+            "Demo Tape t5 v25 (live z124 pin 64679dba, evolving 4-phrase S2/S6 9/8 forro-pifano, S1/S5 palmwine-gome & S3 cumbia-gaitahembra call-and-response): showcases all 20/20 newly live z124 modes across all four "
             "freshly landed engines — mapuche-* x5 (trutruka, kultrun, pifilka, erke, kaskawilla), cumbia-* x5 "
             "(tambora, alegre, gaitahembra, canademillo, guache), palmwine-* x5 (gome, atumpan, seprewa, algaita, axatse), "
             "and forro-* x5 (zabumba, sanfona, rabeca, pifano, triangulo) with musical non-max defaults and live expressive "
