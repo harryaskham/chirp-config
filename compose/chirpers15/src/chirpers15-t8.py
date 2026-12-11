@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""chirpers15-t8 v6 — 'Tar & Trapdoor' (Crooked Wax darker/wonkier/gated cut, live z126 pin 9e3ca3e7, strictly zero vocals)."""
+"""chirpers15-t8 v8 — 'Tar & Trapdoor' (Crooked Wax darker/wonkier/gated cut, live z128 pin 9ab26083, smyrna/dabke/baloch/mordvin, strictly zero vocals)."""
 import json, pathlib, sys
 
 def rest(b):
@@ -245,11 +245,11 @@ tracks = [
             ],
         },
         "gain": "+4.9dB",
-        "score": rest(24) + S2_SUB + rest(32) + S4_SUB + S5_SUB + S6_SUB,
+        "score": rest(24) + S2_SUB + rest(32) + S4_SUB + S5_SUB + rest(24),
     },
     # 2. Live z123 Maloya Rouler oak-barrel sub kick layer (tight gate)
     {
-        "name": "cellar_punjab_bugchu_z128",
+        "name": "cellar_smyrna_toumbeleki_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "smyrna", "smyrna": {"kind": "toumbeleki", "cafe": 0.12, "sustain": 0.34, "spread": 0.18, "taxim": 0.54, "bite": 0.56, "cedar": 0.58}}],
@@ -301,11 +301,11 @@ tracks = [
             "fx": [{"type": "dac", "kind": "sp1200", "clock": 0.62, "filter": 0.58, "grit": 0.55, "res": 0.22, "stereo": 0.26, "mix": 0.74}],
         },
         "gain": "-4.6dB",
-        "score": S1_HAT + S2_HAT + rest(80) + S5_HAT + rest(24),
+        "score": S1_HAT + S2_HAT + rest(80) + S5_HAT + S1_HAT,
     },
     # 6. Live z123 Taranta Tammorra muffled wooden frame-drum turnaround knocks
     {
-        "name": "cellar_bomba_buleador_z128",
+        "name": "cellar_dabke_tablbaladi_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "dabke", "dabke": {"kind": "tablbaladi", "levant": 0.12, "sustain": 0.30, "spread": 0.36, "maqam": 0.56, "bite": 0.54, "cane": 0.56}}],
@@ -328,11 +328,11 @@ tracks = [
             "fx": [{"type": "lofibox", "kind": "warpedvinyl", "wobble": 0.68, "age": 0.54, "tone": 0.42, "noise": 0.04, "spread": 0.34, "mix": 0.72}],
         },
         "gain": "-7.5dB",
-        "score": S1_BOBRE + S2_BOB + rest(80) + S5_BOB + rest(24),
+        "score": S1_BOBRE + S2_BOB + rest(80) + S5_BOB + S1_BOBRE,
     },
     # 8. Live z123 Taranta Organetto RAZOR-GATED horror squeezebox sample flips
     {
-        "name": "razor_taarab_zumari_z128",
+        "name": "razor_baloch_dambura_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "baloch", "baloch": {"kind": "dambura", "makran": 0.14, "sustain": 0.40, "spread": 0.48, "zahirok": 0.56, "bite": 0.58, "mulberry": 0.58}}],
@@ -345,11 +345,11 @@ tracks = [
             ],
         },
         "gain": "-0.5dB",
-        "score": S1_ORG + S2_ORG + rest(80) + S5_ORG + rest(24),
+        "score": S1_ORG + S2_ORG + rest(80) + S5_ORG + S1_ORG,
     },
     # 9. Live z123 Greatlakes Endingidi mournful spike-fiddle razor answer stabs
     {
-        "name": "razor_punjab_algoza_z128",
+        "name": "razor_dabke_shabbaba_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "dabke", "dabke": {"kind": "shabbaba", "levant": 0.14, "sustain": 0.38, "spread": 0.52, "maqam": 0.56, "bite": 0.58, "cane": 0.56}}],
@@ -380,7 +380,7 @@ tracks = [
     },
     # 11. Live z123 Taranta Calascione off-kilter dark lute stabs
     {
-        "name": "razor_bomba_subidor_z128",
+        "name": "razor_smyrna_politiki_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "smyrna", "smyrna": {"kind": "politiki", "cafe": 0.12, "sustain": 0.34, "spread": 0.46, "taxim": 0.58, "bite": 0.60, "cedar": 0.56}}],
@@ -394,7 +394,7 @@ tracks = [
     },
     # 12. S3 Void & S6 Coda: Live z123 Greatlakes Uhadi calabash overtone bow
     {
-        "name": "void_ainu_pehkutu_z128",
+        "name": "void_mordvin_nyudi_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "mordvin", "mordvin": {"kind": "nyudi", "volga": 0.58, "reed": 0.56, "bite": 0.52, "birch": 0.52, "sustain": 0.48, "spread": 0.48}}],
@@ -404,11 +404,11 @@ tracks = [
             "fx": [{"type": "lofibox", "kind": "genloss", "wobble": 0.66, "age": 0.56, "tone": 0.46, "noise": 0.03, "spread": 0.42, "mix": 0.74}],
         },
         "gain": "+9.5dB",
-        "score": rest(104) + S3_UHADI + rest(116) + S6_UHADI,
+        "score": rest(104) + S3_UHADI + rest(140),
     },
     # 13. S3 Void: Live z123 Greatlakes Adungu low arched harp
     {
-        "name": "void_ainu_mukkuri_z128",
+        "name": "void_mordvin_shuvyr_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "mordvin", "mordvin": {"kind": "shuvyr", "volga": 0.56, "reed": 0.58, "bite": 0.54, "birch": 0.48, "sustain": 0.44, "spread": 0.50}}],
@@ -421,7 +421,7 @@ tracks = [
     },
     # 14. S4 Switch B: Live z123 Greatlakes Marovany box-zither dark razor chops
     {
-        "name": "switch_ainu_tonkori_z128",
+        "name": "switch_mordvin_garzi_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "mordvin", "mordvin": {"kind": "garzi", "volga": 0.56, "reed": 0.46, "bite": 0.52, "birch": 0.58, "sustain": 0.44, "spread": 0.46}}],
@@ -449,7 +449,7 @@ tracks = [
     },
     # 16. S4 Switch B: Live z123 Maloya Piker bamboo double-taps + Sati iron ticks
     {
-        "name": "switch_taarab_upatu_z128",
+        "name": "switch_dabke_buzuq_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "dabke", "dabke": {"kind": "buzuq", "levant": 0.14, "sustain": 0.30, "spread": 0.46, "maqam": 0.58, "bite": 0.62, "cane": 0.54}}],
@@ -461,7 +461,7 @@ tracks = [
         "score": rest(136) + S4_PIKER + rest(92),
     },
     {
-        "name": "switch_bomba_guicharo_z128",
+        "name": "switch_smyrna_zilia_z128",
         "patch": {
             "synth": {
                 "layers": [{"type": "smyrna", "smyrna": {"kind": "zilia", "cafe": 0.14, "sustain": 0.30, "spread": 0.50, "taxim": 0.60, "bite": 0.62, "cedar": 0.52}}],
@@ -521,7 +521,7 @@ tracks = [
             "fx": [{"type": "lofibox", "kind": "warpedvinyl", "wobble": 0.46, "age": 0.38, "tone": 0.62, "noise": 0.015, "spread": 0.32, "mix": 0.62}],
         },
         "gain": "-22.8dB",
-        "score": "C#3,G#3,C#4,G#4/24b@0.54 F#1,E2,B2,F#3,C#4/80b@0.58 G3,D4,A4,D5/32b@0.48 C#2,G#2,D#3,A#3/48b@0.56 F#1,E2,B2,F#3,C#4/68b@0.58 F#1,C#2,F#2/24b@0.56 ",
+        "score": "C#3,G#3,C#4,G#4/24b@0.54 F#1,E2,B2,F#3,C#4/80b@0.58 G3,D4,A4,D5/32b@0.48 C#2,G#2,D#3,A#3/48b@0.56 F#1,E2,B2,F#3,C#4/68b@0.58 C#3,G#3,C#4,G#4/24b@0.54 ",
     },
 ]
 
@@ -557,14 +557,14 @@ song = {
                     {"kind": "highpass", "cutoff": "37Hz", "q": 0.707},
                     {"kind": "peak", "cutoff": "114Hz", "q": 0.9, "gain": "+2.6dB"},
                     {"kind": "peak", "cutoff": "44Hz", "q": 1.3, "gain": "-3.8dB"},
-                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+4.5dB"},
+                    {"kind": "lowshelf", "cutoff": "95Hz", "q": 0.707, "gain": "+6.4dB"},
                     {"kind": "peak", "cutoff": "320Hz", "q": 0.75, "gain": "-6.8dB"},
                     {"kind": "peak", "cutoff": "680Hz", "q": 0.75, "gain": "-4.2dB"},
-                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+1.8dB"},
+                    {"kind": "highshelf", "cutoff": "3600Hz", "q": 0.707, "gain": "+0.4dB"},
                     {"kind": "highshelf", "cutoff": "11500Hz", "q": 0.707, "gain": "+1.0dB"},
                 ],
             },
-            {"type": "gain", "gain": "+11.15dB"},
+            {"type": "gain", "gain": "+9.8dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
