@@ -169,15 +169,35 @@ def build_song() -> dict:
     for p, d, v in [("F#4", 5.0, 0.54), ("A#4", 4.0, 0.50), ("C#5", 5.0, 0.48), ("A#4", 4.0, 0.44), ("F#4", 7.0, 0.40)]:
         t_baroque.add(p, d, v)
 
-    gallop_78 = [
-        ("A3", 0.75, 0.76), ("B3", 0.75, 0.72), ("C#4", 1.0, 0.80), ("D#4", 1.0, 0.82),
-        ("E4", 0.75, 0.80), ("D#4", 0.75, 0.74), ("C#4", 1.0, 0.76), ("A3", 1.0, 0.72),
-        ("B3", 0.75, 0.74), ("C#4", 0.75, 0.76), ("E4", 1.0, 0.82), ("F#4", 1.0, 0.84),
-        ("E4", 0.75, 0.78), ("C#4", 0.75, 0.74), ("A3", 2.0, 0.76),
+    gallop_78_bank = [
+        [
+            ("A3", 0.75, 0.76), ("B3", 0.75, 0.72), ("C#4", 1.0, 0.80), ("D#4", 1.0, 0.82),
+            ("E4", 0.75, 0.80), ("D#4", 0.75, 0.74), ("C#4", 1.0, 0.76), ("A3", 1.0, 0.72),
+            ("B3", 0.75, 0.74), ("C#4", 0.75, 0.76), ("E4", 1.0, 0.82), ("F#4", 1.0, 0.84),
+            ("E4", 0.75, 0.78), ("C#4", 0.75, 0.74), ("A3", 2.0, 0.76),
+        ],
+        [
+            ("A3", 1.0, 0.78), ("C#4", 0.50, 0.72), ("E4", 1.0, 0.82), ("F#4", 1.0, 0.84),
+            ("E4", 0.50, 0.76), ("D#4", 1.0, 0.78), ("B3", 1.0, 0.74), ("C#4", 1.0, 0.76),
+            ("E4", 0.75, 0.80), ("F#4", 0.75, 0.82), ("G#4", 1.0, 0.84), ("E4", 1.0, 0.80),
+            ("D#4", 0.75, 0.76), ("B3", 0.75, 0.74), ("A3", 2.0, 0.78),
+        ],
+        [
+            ("F#3", 0.75, 0.76), ("A3", 0.75, 0.74), ("B3", 1.0, 0.78), ("C#4", 1.0, 0.80),
+            ("E4", 1.0, 0.82), ("C#4", 0.50, 0.74), ("B3", 1.0, 0.76), ("A3", 1.0, 0.74),
+            ("C#4", 0.75, 0.78), ("D#4", 0.75, 0.80), ("F#4", 1.0, 0.84), ("E4", 1.0, 0.80),
+            ("C#4", 1.0, 0.76), ("B3", 0.50, 0.74), ("A3", 2.0, 0.78),
+        ],
+        [
+            ("A3", 0.50, 0.76), ("B3", 1.0, 0.78), ("C#4", 1.0, 0.80), ("E4", 1.0, 0.84),
+            ("F#4", 0.75, 0.84), ("G#4", 0.75, 0.86), ("E4", 1.0, 0.80), ("D#4", 1.0, 0.78),
+            ("C#4", 0.75, 0.76), ("E4", 0.75, 0.82), ("F#4", 1.0, 0.84), ("D#4", 1.0, 0.80),
+            ("C#4", 0.75, 0.76), ("B3", 0.75, 0.74), ("A3", 2.0, 0.80),
+        ],
     ]
     for rep in range(8):
         t_paraguay.seek(B_S3 + rep * 14)
-        for p, d, v in gallop_78:
+        for p, d, v in gallop_78_bank[rep % 4]:
             t_paraguay.add(p, d, v)
 
     for bar in range(0, 12, 2):
@@ -240,6 +260,12 @@ def build_song() -> dict:
         for i, p in enumerate(arp):
             t_santur.seek(b0 + i)
             t_santur.add(p, 0.85, 0.66 if i == 0 else 0.56)
+    sep_offs = [
+        [(0.0, 0, 0.62, 0.70), (0.75, 1, 0.58, 0.58), (1.75, 2, 0.62, 0.64), (2.50, 3, 0.68, 0.62)],
+        [(0.0, 0, 0.46, 0.68), (0.50, 2, 0.50, 0.60), (1.25, 1, 0.55, 0.60), (2.00, 3, 0.60, 0.66), (2.75, 2, 0.55, 0.60)],
+        [(0.25, 1, 0.55, 0.64), (1.00, 2, 0.60, 0.66), (1.75, 3, 0.60, 0.68), (2.50, 0, 0.68, 0.64)],
+        [(0.0, 3, 0.55, 0.70), (0.75, 2, 0.55, 0.62), (1.50, 1, 0.55, 0.62), (2.25, 2, 0.50, 0.64), (2.75, 3, 0.60, 0.68)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         arp = [
@@ -248,9 +274,9 @@ def build_song() -> dict:
             ["F#4", "A4", "C#5", "E5"],
             ["E4", "G#4", "B4", "D#5"],
         ][(bar // 2) % 4]
-        for i, off in enumerate([0.0, 0.75, 1.75, 2.50]):
+        for off, idx, d, v in sep_offs[bar % 4]:
             t_santur.seek(b0 + off)
-            t_santur.add(arp[i], 0.65, 0.68 if i == 0 else 0.58)
+            t_santur.add(arp[idx], d, v)
 
     frisc_dnb = [
         [(0.0, "F#5", 1.5, 0.66), (1.75, "G#5", 0.50, 0.62), (2.5, "A#5", 1.25, 0.70), (4.0, "B#5", 1.50, 0.72), (5.75, "C#6", 1.50, 0.68)],
@@ -297,18 +323,23 @@ def build_song() -> dict:
         for off, p, d, v in jarana_4[bar % 4]:
             t_cumbus.seek(b0 + off)
             t_cumbus.add(p, d, v)
+    cana_78 = [
+        [(0.50, 0, 0.36, 0.66), (1.25, 1, 0.34, 0.64), (2.25, 2, 0.38, 0.68)],
+        [(0.25, 1, 0.36, 0.66), (1.00, 3, 0.38, 0.68), (2.00, 2, 0.36, 0.64), (2.75, 0, 0.34, 0.66)],
+        [(0.50, 2, 0.38, 0.68), (1.50, 3, 0.36, 0.66), (2.50, 1, 0.38, 0.68)],
+        [(0.25, 3, 0.36, 0.68), (1.00, 2, 0.34, 0.64), (1.75, 1, 0.36, 0.66), (2.75, 3, 0.40, 0.70)],
+    ]
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         notes = ["A4", "C#5", "D#5", "E5"]
-        for i, off in enumerate([0.5, 1.25, 2.25]):
+        for off, idx, d, v in cana_78[bar % 4]:
             t_cumbus.seek(b0 + off)
-            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.66)
+            t_cumbus.add(notes[(bar // 2 + idx) % 4], d, v)
     for bar in range(12):
         b0 = B_S5 + bar * 4
-        notes = ["F#4", "A#4", "C#5", "D#5"]
-        for i, off in enumerate([0.25, 1.25, 2.0, 3.25]):
+        for off, p, d, v in jarana_4[(bar + 2) % 4]:
             t_cumbus.seek(b0 + off)
-            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.70)
+            t_cumbus.add(p, d, min(0.76, v + 0.03))
 
     # ------------------------------------------------------------------
     # 4. ALL 5 INLINE FRAMEPERC DRUMS (ghatam, tombak, riq, kanjira, pakhawaj)
@@ -555,7 +586,7 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v32 (live z124 pin 64679dba): showcases all 20/20 newly live z124 library patches across all four "
+            "Demo Tape t3 v33 (live z124 pin 64679dba, evolving 4-phrase S3 7/8 palmwine-gome, palmwine-seprewa & S3/S5 cumbia-canademillo call-and-response): showcases all 20/20 newly live z124 library patches across all four "
             "freshly landed engines — mapuche-* x5 (trutruka, kultrun, pifilka, erke, kaskawilla), cumbia-* x5 "
             "(tambora, alegre, gaitahembra, canademillo, guache), palmwine-* x5 (gome, atumpan, seprewa, algaita, axatse), "
             "and forro-* x5 (zabumba, sanfona, rabeca, pifano, triangulo) with musical non-max defaults and live expressive "
