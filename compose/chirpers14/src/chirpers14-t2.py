@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""chirpers14-t2 v24 generator — D-Minor Pacific, Glass & Synth-Pedal Odyssey (live z116 pin 68a98dc2).
-
-Upgrades chirpers14-t2 from z115 to live z116 while preserving its signature D-minor 6-movement
-324-beat (76/114/126/92/114/76 bpm) A-B-C-D-B'-A' rondo and showcasing all 15 z116 modes:
-- polynesia-* x5 (putorino, koauau, noseflute, toere, pate)
-- synthpedal-* x5 (microsynth, bluebox, bitcommander, syb3, datacorrupter)
-- glassharp-* x5 (glassharp, verrophone, glassmarimba, icebell, pyrophone)
-plus REDDI bass, Compex TR-909 pocket in B/B', MiniPops-7 3/4 pulse in C, and hushed smooth D valley sine.
-"""
+"""chirpers14-t2 v34 generator — Live z126 (9e3ca3e7) showcase of all 15 nyabinghi/occitania/garifuna modes."""
 import json, pathlib, sys
 
 
@@ -107,9 +99,9 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "peak", "cutoff": "165Hz", "q": 0.65, "gain": "+6.5dB"},
-                    {"kind": "peak", "cutoff": "420Hz", "q": 0.7, "gain": "+2.0dB"},
-                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "-9.5dB"},
+                    {"kind": "peak", "cutoff": "165Hz", "q": 0.65, "gain": "+2.5dB"},
+                    {"kind": "peak", "cutoff": "580Hz", "q": 0.65, "gain": "-2.5dB"},
+                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "-2.2dB"},
                 ],
             },
             {"type": "gain", "gain": "+1.8dB"},
@@ -117,35 +109,35 @@ song = {
         ]
     },
     "tracks": [
-        # 1. A & A' motif, chords & arps (20/20 live z125 modes: himalaya/kandy/sahara/candombe)
-        {"name": "himalaya_dramyin_motif", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "dramyin", "breath": 0.68, "ornament": 0.56, "bite": 0.58, "ridge": 0.54, "sustain": 0.74, "spread": 0.64}}], "amp": "3ms 0 1 260ms"}}, "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "himalaya_piwang_a", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "piwang", "breath": 0.70, "ornament": 0.58, "bite": 0.56, "ridge": 0.58, "sustain": 0.78, "spread": 0.66}}], "amp": "8ms 0 1 300ms"}}, "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "sahara_ardin_arp", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.54, "slide": 0.50, "bite": 0.58, "dunes": 0.60, "sustain": 0.78, "spread": 0.68}}], "amp": "4ms 0 1 280ms"}}, "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
-        {"name": "sahara_tidinit_a", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.54, "bite": 0.62, "dunes": 0.56, "sustain": 0.74, "spread": 0.62}}], "amp": "3ms 0 1 250ms"}}, "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
-        {"name": "candombe_tamborpiano_bass", "patch": "candombe-tamborpiano", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "kandy_yakbera_bass", "patch": "kandy-yakbera", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "candombe_bomboleguero_bass", "patch": "candombe-bomboleguero", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
-        {"name": "sahara_tinde_pad", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tinde", "sand": 0.58, "slide": 0.62, "bite": 0.60, "dunes": 0.52, "sustain": 0.72, "spread": 0.54}}], "amp": "2ms 0 1 260ms"}}, "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
-        {"name": "sahara_tehardent_a", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tehardent", "sand": 0.64, "slide": 0.58, "bite": 0.64, "dunes": 0.56, "sustain": 0.72, "spread": 0.64}}], "amp": "3ms 0 1 240ms"}}, "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        # 1. A & A' motif, chords & arps (15/15 live z126 modes: nyabinghi/occitania/garifuna)
+        {"name": "nyabinghi_funde_motif", "patch": "nyabinghi-funde", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "occitania_boha_a", "patch": "occitania-boha", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "garifuna_primera_arp", "patch": "garifuna-primera", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
+        {"name": "occitania_tamborn_a", "patch": "occitania-tamborn", "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
+        {"name": "nyabinghi_rumbabox_bass", "patch": "nyabinghi-rumbabox", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "garifuna_segunda_bass", "patch": "garifuna-segunda", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "occitania_bodega_bass", "patch": "occitania-bodega", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
+        {"name": "nyabinghi_akete_pad", "patch": "nyabinghi-akete", "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
+        {"name": "nyabinghi_abeng_a", "patch": "nyabinghi-abeng", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
         # 2. Percussion in A2, B, C 3/4, exact B' & A'
-        {"name": "kandy_getabera_abc", "patch": "kandy-getabera", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
-        {"name": "candombe_repique_ab", "patch": "candombe-repique", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
-        {"name": "himalaya_madal_b", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "madal", "breath": 0.70, "ornament": 0.52, "bite": 0.62, "ridge": 0.48, "sustain": 0.68, "spread": 0.60}}], "amp": "2ms 0 1 220ms"}}, "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
-        {"name": "kandy_thammattama_b", "patch": "kandy-thammattama", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
-        {"name": "candombe_tamborchico_b", "patch": "candombe-tamborchico", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
-        {"name": "kandy_thalampata_c", "patch": "kandy-thalampata", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
-        {"name": "candombe_chajchas_b", "patch": "candombe-chajchas", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
+        {"name": "garifuna_wadabagei_abc", "patch": "garifuna-wadabagei", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
+        {"name": "occitania_graile_ab", "patch": "occitania-graile", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
+        {"name": "nyabinghi_repeater_b", "patch": "nyabinghi-repeater", "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
+        {"name": "garifuna_carapacho_b", "patch": "garifuna-carapacho", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
+        {"name": "nyabinghi_repeater_hi_b", "patch": "nyabinghi-repeater", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
+        {"name": "garifuna_sisira_c", "patch": "garifuna-sisira", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
+        {"name": "garifuna_carapacho_b_b", "patch": "garifuna-carapacho", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
         # 3. B & exact B' showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-        {"name": "kandy_horanawa_b", "patch": "kandy-horanawa", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "sahara_ardin_b", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "ardin", "sand": 0.54, "slide": 0.50, "bite": 0.58, "dunes": 0.60, "sustain": 0.78, "spread": 0.68}}], "amp": "4ms 0 1 280ms"}}, "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        {"name": "himalaya_dramyin_b", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "dramyin", "breath": 0.68, "ornament": 0.56, "bite": 0.58, "ridge": 0.54, "sustain": 0.74, "spread": 0.64}}], "amp": "3ms 0 1 260ms"}}, "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "himalaya_gyaling_b", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "gyaling", "breath": 0.72, "ornament": 0.60, "bite": 0.60, "ridge": 0.56, "sustain": 0.76, "spread": 0.68}}], "amp": "8ms 0 1 260ms"}}, "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "sahara_tbal_c", "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tbal", "sand": 0.62, "slide": 0.54, "bite": 0.64, "dunes": 0.58, "sustain": 0.70, "spread": 0.62}}], "amp": "2ms 0 1 240ms"}}, "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
+        {"name": "occitania_galoubet_b", "patch": "occitania-galoubet", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "garifuna_primera_b", "patch": "garifuna-primera", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
+        {"name": "nyabinghi_funde_b", "patch": "nyabinghi-funde", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
+        {"name": "garifuna_wadabagei_b_b", "patch": "garifuna-wadabagei", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
+        {"name": "occitania_galoubet_c_c", "patch": "occitania-galoubet", "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
         # 4. C 3/4 pastoral waltz & hushed D whispers
-        {"name": "himalaya_damphu_c", "patch": {"synth": {"layers": [{"type": "himalaya", "himalaya": {"kind": "damphu", "breath": 0.68, "ornament": 0.58, "bite": 0.62, "ridge": 0.52, "sustain": 0.66, "spread": 0.64}}], "amp": "2ms 0 1 200ms"}}, "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
+        {"name": "garifuna_sisira_c_c", "patch": "garifuna-sisira", "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
         {
-            "name": "sahara_tidinit_cd",
-            "patch": {"synth": {"layers": [{"type": "sahara", "sahara": {"kind": "tidinit", "sand": 0.60, "slide": 0.54, "bite": 0.62, "dunes": 0.56, "sustain": 0.74, "spread": 0.62}}], "amp": "3ms 0 1 250ms"}},
+            "name": "occitania_tamborn_cd",
+            "patch": "occitania-tamborn",
             "gain": "-8.5dB",
             "score": rest(116) + C_MEL_60 + "D4/4b@0.22 r/4b F4/4b@0.24 r/4b A4/4b@0.22 r/4b G4/4b@0.20 r/4b D4/4b@0.20 r/4b " + rest(108),
         },
