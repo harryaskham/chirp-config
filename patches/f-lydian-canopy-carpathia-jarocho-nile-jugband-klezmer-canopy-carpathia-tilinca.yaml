@@ -1,0 +1,27 @@
+{
+ "about": "Carpathian holeless harmonic overtone elder-bark flute (type: carpathia, kind: tilinca) with live breath, overblow & drone. BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Carpathia, Jarocho, Nile, Jugband & Klezmer v28 (track canopy-carpathia-tilinca): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "14ms",
+   "d": "180ms",
+   "r": "200ms",
+   "s": 0.86
+  },
+  "layers": [
+   {
+    "carpathia": {
+     "breath": 0.66,
+     "drone": 0.42,
+     "kind": "tilinca",
+     "overblow": 0.64,
+     "sustain": 0.78,
+     "valley": 0.68
+    },
+    "type": "carpathia"
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "about": "Nubian skin-belly 5-string bowl lyre with buzzing resonance (type: nile, kind: kissar) with live breath, drone & maqam. BANKED by tools/patchbank.py (11 Dec 2026) from D-Dorian Atlas Rondo \u2014 Carpathia, Jarocho, Nile, Jugband & Klezmer v34 (track scherzo-nile-kissar-klezmer-tsimbl): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "level": 0.72,
+    "nile": {
+     "desert": 0.62,
+     "drone": 0.54,
+     "kind": "kissar",
+     "maqam": 0.52,
+     "spread": 0.62
+    },
+    "type": "nile"
+   },
+   {
+    "klezmer": {
+     "bite": 0.62,
+     "cry": 0.5,
+     "kind": "tsimbl",
+     "shtetl": 0.56,
+     "spread": 0.66,
+     "wood": 0.64
+    },
+    "level": 0.54,
+    "type": "klezmer"
+   }
+  ]
+ }
+}
