@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — Baglamas & Nyudi Rondo",
+      "reference": "chirpers — Kyiwaing & Xipendana Rondo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Baglamas & Nyudi Rondo",
+        "title": "Kyiwaing & Xipendana Rondo",
         "track": 6,
         "year": 2026
       },
