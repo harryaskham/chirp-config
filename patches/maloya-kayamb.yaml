@@ -1,0 +1,20 @@
+{
+  "about": "Flat sewn sugarcane-flower reed raft shaker filled with wild *safran* seeds for swinging 6/8 pulse (`type: maloya`, `kind: kayamb`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "maloya",
+        "maloya": {
+          "kind": "kayamb",
+          "veranda": 0.6,
+          "sustain": 0.72,
+          "spread": 0.78,
+          "sway": 0.68,
+          "strike": 0.66,
+          "gourd": 0.66
+        }
+      }
+    ],
+    "amp": "4ms 0 1 220ms"
+  }
+}

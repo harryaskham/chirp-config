@@ -1,0 +1,20 @@
+{
+  "about": "Mascarene braced single-string gourd musical bow struck with bamboo wand and talking calabash resonance (`type: maloya`, `kind: bobre`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "maloya",
+        "maloya": {
+          "kind": "bobre",
+          "veranda": 0.58,
+          "sustain": 0.76,
+          "spread": 0.68,
+          "sway": 0.7,
+          "strike": 0.64,
+          "gourd": 0.7
+        }
+      }
+    ],
+    "amp": "4ms 0 1 240ms"
+  }
+}

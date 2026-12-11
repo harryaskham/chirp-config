@@ -1,0 +1,20 @@
+{
+  "about": "Reunion Island astride-ridden hollowed oak-barrel ox-hide bass drum with heel pitch-damp (`type: maloya`, `kind: rouler`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "maloya",
+        "maloya": {
+          "kind": "rouler",
+          "veranda": 0.58,
+          "sustain": 0.76,
+          "spread": 0.64,
+          "sway": 0.66,
+          "strike": 0.64,
+          "gourd": 0.68
+        }
+      }
+    ],
+    "amp": "3ms 0 1 240ms"
+  }
+}

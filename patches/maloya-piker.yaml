@@ -1,0 +1,20 @@
+{
+  "about": "Giant hollow bamboo tube idiophone beaten with twin tamarind sticks in syncopated double-tap articulation (`type: maloya`, `kind: piker`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "maloya",
+        "maloya": {
+          "kind": "piker",
+          "veranda": 0.56,
+          "sustain": 0.7,
+          "spread": 0.72,
+          "sway": 0.66,
+          "strike": 0.68,
+          "gourd": 0.66
+        }
+      }
+    ],
+    "amp": "3ms 0 1 200ms"
+  }
+}

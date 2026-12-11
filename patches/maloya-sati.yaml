@@ -1,0 +1,20 @@
+{
+  "about": "Repurposed folded-iron sheet percussion struck with twin metal rods in rapid Creole 6/8 triplets (`type: maloya`, `kind: sati`).",
+  "synth": {
+    "layers": [
+      {
+        "type": "maloya",
+        "maloya": {
+          "kind": "sati",
+          "veranda": 0.58,
+          "sustain": 0.68,
+          "spread": 0.74,
+          "sway": 0.68,
+          "strike": 0.7,
+          "gourd": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 0 1 200ms"
+  }
+}

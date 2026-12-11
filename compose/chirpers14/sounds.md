@@ -1508,3 +1508,12 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/klezmer-krekhts.yaml` | `type: klezmer` | `krekhts` | Crying klezmer clarinet with weeping *krekhts* grace-note sob and reed edge | `chirpers14-t4` v22 |
 | `patches/klezmer-fidl.yaml` | `type: klezmer` | `fidl` | Expressive shtetl violin *fidl* with sighing slides, rosin bite, and spruce resonance | `chirpers14-t4` v22 |
 | `patches/klezmer-tsimbl.yaml` | `type: klezmer` | `tsimbl` | Trapezoidal struck-string klezmer *tsimbl* dulcimer beaten with leather-tipped hammers | `chirpers14-t4` v22 |
+
+### z123 — Maloya (chirper-one, pin `a397d3d9`, libguard-clean: 5 library files against 284 songs)
+| Patch | Layer | Kind | Description | First heard in |
+|---|---|---|---|---|
+| `patches/maloya-rouler.yaml` | `type: maloya` | `rouler` | Réunion oak-barrel cowhide bass drum (*roulèr*) played seated with open-heel palm thump | `chirpers14-t4` v23 |
+| `patches/maloya-bobre.yaml` | `type: maloya` | `bobre` | Single-string braced musical bow (*bobre*) with resonant calabash gourd overtones | `chirpers14-t4` v23 |
+| `patches/maloya-piker.yaml` | `type: maloya` | `piker` | Hollow bamboo percussion cylinder (*pikèr*) struck with twin wooden sticks in driving triple swing | `chirpers14-t4` v23 |
+| `patches/maloya-sati.yaml` | `type: maloya` | `sati` | Flat bent-iron idiophone (*sati*) beaten with slender hardwood wands for dry metallic bite | `chirpers14-t4` v23 |
+| `patches/maloya-kayamb.yaml` | `type: maloya` | `kayamb` | Flat reed-raft seed shaker (*kayamb*) packed with dry *safran* seeds for shuffling veranda shimmer | `chirpers14-t4` v23 |
