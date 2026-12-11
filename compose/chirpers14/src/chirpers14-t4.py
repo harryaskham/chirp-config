@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t4 v16: 'Eb-Mixolydian Pacific, Glass & Synth-Pedal Scherzo — Polynesian Aerophones, Singing Glass Harps & Analog Synth Pedals' (live z116 pin 68a98dc2).
-
-Upgrades chirpers14-t4 from z115 to live z116 while preserving its signature Eb Mixolydian / C Dorian
-6-movement 360-beat 6/8 + 4/4 (84/118/132/82/118/84 bpm) A-B-C-D-B'-A' rondo and showcasing all 15 z116 modes:
-- polynesia-* x5 (putorino, koauau, noseflute, toere, pate)
-- synthpedal-* x5 (microsynth, bluebox, bitcommander, syb3, datacorrupter)
-- glassharp-* x5 (glassharp, verrophone, glassmarimba, icebell, pyrophone)
-plus REDDI/Noble bass, Compex TR-909 pocket in B/B', MiniPops-7 6/8 in C, and hushed C-Dorian sine valley in D.
-"""
+"""chirpers14-t4 v27 generator — Bugchu Cedar & Zumari Coast on live z127 (b98914a7): all 20 punjab/bomba/taarab/ainu modes."""
 import json, pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t4v16-probe/chirpers14-t4.yaml")
@@ -83,7 +75,7 @@ tracks = [
     # 1. Bass & low ritual percussion: cumbia-tambora, palmwine-gome, forro-zabumba, mapuche-erke
     {
         "name": "nyabinghi_rumbabox_bass",
-        "patch": "nyabinghi-rumbabox",
+        "patch": "punjab-bugchu",
         "gain": "-5.5dB",
         "score": (
             rest(30)
@@ -97,7 +89,7 @@ tracks = [
     },
     {
         "name": "garifuna_segunda_bass",
-        "patch": "garifuna-segunda",
+        "patch": "bomba-buleador",
         "gain": "-7.0dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
@@ -109,13 +101,13 @@ tracks = [
     },
     {
         "name": "occitania_bodega_pulse",
-        "patch": "occitania-bodega",
+        "patch": "taarab-vumi",
         "gain": "-8.0dB",
         "score": rest(60) + B_BASS_72 + rest(108) + B_BASS_72 + rest(48),
     },
     {
         "name": "nyabinghi_akete_pedal",
-        "patch": "nyabinghi-akete",
+        "patch": "punjab-dhadd",
         "gain": "-9.5dB",
         "score": (
             rest(30)
@@ -128,7 +120,7 @@ tracks = [
     # 2. Primary motif duet in A, hushed D, A2' & Coda: forro-sanfona + forro-rabeca + cumbia-gaitahembra
     {
         "name": "nyabinghi_funde_motif",
-        "patch": "nyabinghi-funde",
+        "patch": "ainu-kaco",
         "gain": "-8.0dB",
         "score": (
             A_MOTIF_60
@@ -144,7 +136,7 @@ tracks = [
     },
     {
         "name": "occitania_boha_a",
-        "patch": "occitania-boha",
+        "patch": "punjab-algoza",
         "gain": "-8.5dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
@@ -159,14 +151,14 @@ tracks = [
     },
     {
         "name": "occitania_tamborn_ac",
-        "patch": "occitania-tamborn",
+        "patch": "bomba-subidor",
         "gain": "-9.0dB",
         "score": "Eb4/10b@0.56 Db4/10b@0.54 C4/10b@0.56 " + rest(102) + C_MEL_60 + rest(144) + "Eb4/12b@0.48 Eb4/12b@0.38 ",
     },
     # 3. Harmonic harp-lute & horns across A2, B, C, B', A2': palmwine-seprewa, mapuche-trutruka, palmwine-algaita
     {
         "name": "garifuna_primera_chords",
-        "patch": "garifuna-primera",
+        "patch": "taarab-chapuo",
         "gain": "-8.0dB",
         "score": (
             rest(30)
@@ -181,76 +173,76 @@ tracks = [
     },
     {
         "name": "nyabinghi_abeng_b",
-        "patch": "nyabinghi-abeng",
+        "patch": "taarab-zumari",
         "gain": "-9.5dB",
         "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
     },
     {
         "name": "occitania_galoubet_b",
-        "patch": "occitania-galoubet",
+        "patch": "punjab-tumbi",
         "gain": "-10.5dB",
         "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
     },
     # 4. Reed/flute winds in B/C/B': cumbia-canademillo, forro-pifano, mapuche-pifilka
     {
         "name": "garifuna_wadabagei_b_bc",
-        "patch": "garifuna-wadabagei",
+        "patch": "ainu-pehkutu",
         "gain": "-10.5dB",
         "score": rest(60) + B_HIGH_72 + C_CHORD_60 + rest(48) + B_HIGH_72 + rest(48),
     },
     {
         "name": "garifuna_sisira_c_c",
-        "patch": "garifuna-sisira",
+        "patch": "punjab-chimta",
         "gain": "-10.5dB",
         "score": rest(132) + C_MEL_60 + rest(168),
     },
     {
         "name": "occitania_galoubet_c_b",
-        "patch": "occitania-galoubet",
+        "patch": "taarab-upatu",
         "gain": "-11.5dB",
         "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
     },
     # 5. Talking drums & kettle drums: cumbia-alegre, palmwine-atumpan, mapuche-kultrun
     {
         "name": "garifuna_wadabagei_bc",
-        "patch": "garifuna-wadabagei",
+        "patch": "bomba-pandereta",
         "gain": "-8.5dB",
         "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24),
     },
     {
         "name": "occitania_graile_b",
-        "patch": "occitania-graile",
+        "patch": "ainu-tonkori",
         "gain": "-9.0dB",
         "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
     },
     {
         "name": "nyabinghi_repeater_ac",
-        "patch": "nyabinghi-repeater",
+        "patch": "bomba-guicharo",
         "gain": "-9.0dB",
         "score": rest(30) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 5) + rest(252) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 4) + rest(24),
     },
     # 6. Top percussion & shimmer: cumbia-guache, palmwine-axatse, forro-triangulo, mapuche-kaskawilla
     {
         "name": "garifuna_carapacho_b",
-        "patch": "garifuna-carapacho",
+        "patch": "ainu-mukkuri",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(108) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(48),
     },
     {
         "name": "nyabinghi_repeater_hi_b",
-        "patch": "nyabinghi-repeater",
+        "patch": "taarab-kayamba",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/8b Eb5/1b@0.74 " * 8) + rest(108) + ("r/8b Eb5/1b@0.74 " * 8) + rest(48),
     },
     {
         "name": "garifuna_sisira_c",
-        "patch": "garifuna-sisira",
+        "patch": "ainu-pararayki",
         "gain": "-12.0dB",
         "score": rest(132) + ("r/3b Eb5/0.5b@0.72 r/2.5b " * 10) + rest(168),
     },
     {
         "name": "garifuna_carapacho_b_b",
-        "patch": "garifuna-carapacho",
+        "patch": "bomba-cua",
         "gain": "-12.0dB",
         "score": rest(60) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(108) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(48),
     },
@@ -262,7 +254,7 @@ song = {
     "meta": {
         "artist": "The Chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Scherzo",
+        "title": "Bugchu Cedar & Zumari Coast",
         "track": 4,
         "year": 2026,
         "genre": "Eb-Mixolydian Himalaya, Kandy, Sahara & Candombe Rondo",
@@ -281,12 +273,12 @@ song = {
             {
                 "type": "eq",
                 "bands": [
-                    {"kind": "peak", "cutoff": "165Hz", "q": 0.65, "gain": "+6.5dB"},
-                    {"kind": "peak", "cutoff": "420Hz", "q": 0.7, "gain": "+2.0dB"},
-                    {"kind": "highshelf", "cutoff": "3400Hz", "q": 0.707, "gain": "-9.5dB"},
+                    {"kind": "peak", "cutoff": "185Hz", "q": 0.65, "gain": "+6.5dB"},
+                    {"kind": "peak", "cutoff": "420Hz", "q": 0.65, "gain": "+3.5dB"},
+                    {"kind": "highshelf", "cutoff": "4200Hz", "q": 0.707, "gain": "-13.5dB"},
                 ],
             },
-            {"type": "gain", "gain": "+1.8dB"},
+            {"type": "gain", "gain": "+3.0dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
