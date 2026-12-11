@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Bugchu Cedar & Zumari Coast",
+      "reference": "chirpers — Suroz Cedar & Torama Coast",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Bugchu Cedar & Zumari Coast",
+        "title": "Suroz Cedar & Torama Coast",
         "track": 4,
         "year": 2026
       },
