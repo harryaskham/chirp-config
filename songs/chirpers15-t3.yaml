@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t3 v10 ('Moth-Eaten Velvet') on live z121 pin 526ece25: strictly instrumental wonky UK swamp-hop weaving live z121 arctic-shoor/igil, iberia-alboka/zambomba, cajun lapsteel/washtub, and broadcast vinylradio/mediumwave/dubcast into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
+  "about": "chirpers15-t3 v11 ('Moth-Eaten Velvet') on live z122 pin f4dd0658: strictly instrumental wonky UK swamp-hop weaving all five live z122 engines (carpathia-fujara/vinylradio, carpathia gardon in swamp percussion, nile-kawala/bigsky, klezmer fidl/mediumwave, jarocho-marimbol/dubcast, jugband stovepipe/freeze) into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
   "event_stable": true,
   "tempo": [
     {
@@ -178,16 +178,16 @@
               }
             },
             {
-              "type": "iberia",
-              "level": 0.58,
-              "iberia": {
-                "kind": "zambomba",
-                "pressure": 0.66,
-                "drone": 0.56,
-                "bite": 0.44,
-                "plaza": 0.58,
-                "sustain": 0.72,
-                "spread": 0.62
+              "type": "carpathia",
+              "level": 0.6,
+              "carpathia": {
+                "kind": "gardon",
+                "breath": 0.72,
+                "overblow": 0.54,
+                "drone": 0.46,
+                "valley": 0.6,
+                "sustain": 0.68,
+                "spread": 0.58
               }
             }
           ],
@@ -274,23 +274,23 @@
       "score": "B3,D4,F#4,A4/4.4b@0.60 R/0.6b A3,C#4,E4,G#4/4.4b@0.60 R/0.6b G3,B3,D4,F#4/4.4b@0.60 R/0.6b F#3,A3,C#4,E4/4.4b@0.60 R/0.6b B3,D4,F#4,A4/4.4b@0.60 R/0.6b E3,G#3,B3,D4/4.4b@0.60 R/3.1b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/10.9b F#4,B4/1.3b@0.62 R/2.7b D4,G#4/1.1b@0.58 R/10.9b E4,A4/1.3b@0.62 R/2.7b C#4,F#4/1.1b@0.58 R/158.4b B3,D4,F#4,A4/4b@0.54 R/1b A3,C#4,E4,G#4/4b@0.40 R/1b G3,B3,D4,F#4/4b@0.26 R/14b"
     },
     {
-      "name": "velvet-iberia-alboka-vinylradio",
-      "gain": "-5.6dB",
+      "name": "velvet-carpathia-fujara-vinylradio",
+      "gain": "-5.4dB",
       "pan": 0.18,
       "patch": {
-        "extends": "iberia-alboka",
+        "extends": "carpathia-fujara",
         "synth": {
           "layers": [
             {
-              "type": "iberia",
-              "iberia": {
-                "kind": "alboka",
-                "pressure": 0.68,
-                "drone": 0.56,
-                "bite": 0.46,
-                "plaza": 0.62,
-                "sustain": 0.84,
-                "spread": 0.66
+              "type": "carpathia",
+              "carpathia": {
+                "kind": "fujara",
+                "breath": 0.68,
+                "overblow": 0.56,
+                "drone": 0.44,
+                "valley": 0.64,
+                "sustain": 0.78,
+                "spread": 0.62
               }
             }
           ],
@@ -334,27 +334,27 @@
       "score": "R/35.56b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/6.65b F#4/1.35b@0.60 R/6.65b G#4/1.35b@0.60 R/6.65b D4/1.35b@0.60 R/6.65b C#4/1.35b@0.60 R/108.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/6.65b D4/1.35b@0.62 R/6.65b C#4/1.35b@0.62 R/6.65b F#4/1.35b@0.62 R/6.65b G#4/1.35b@0.62 R/29.09b"
     },
     {
-      "name": "velvet-arctic-shoor-bigsky",
-      "gain": "-5.6dB",
+      "name": "velvet-nile-kawala-bigsky",
+      "gain": "-5.4dB",
       "pan": 0.26,
       "patch": {
-        "extends": "arctic-shoor",
+        "extends": "nile-kawala",
         "synth": {
           "layers": [
             {
-              "type": "arctic",
-              "arctic": {
-                "kind": "shoor",
-                "stroke": 0.68,
-                "drone": 0.54,
-                "frost": 0.46,
-                "cedar": 0.72,
-                "sustain": 0.84,
-                "spread": 0.66
+              "type": "nile",
+              "nile": {
+                "kind": "kawala",
+                "breath": 0.68,
+                "drone": 0.44,
+                "maqam": 0.58,
+                "desert": 0.66,
+                "sustain": 0.78,
+                "spread": 0.64
               }
             }
           ],
-          "amp": "a=18ms d=200ms s=0.86 r=200ms"
+          "amp": "a=16ms d=200ms s=0.86 r=200ms"
         },
         "fx": [
           "shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"
@@ -363,22 +363,22 @@
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/1.224b D#5/1.008b@0.66 R/0.192b E#5/1.008b@0.66 R/0.192b G#5/1.092b@0.66 R/0.208b B4/1.092b@0.66 R/1.208b G#5/1.092b@0.66 R/0.208b B5/0.924b@0.66 R/0.176b A#5/1.008b@0.66 R/0.192b F#5/1.176b@0.66 R/109.824b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "velvet-cajun-lapsteel-mediumwave",
+      "name": "velvet-klezmer-fidl-mediumwave",
       "gain": "-5.2dB",
       "pan": -0.16,
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "cajun",
-              "cajun": {
-                "kind": "lapsteel",
-                "porch": 0.6,
-                "sustain": 0.82,
-                "spread": 0.66,
-                "swamp": 0.66,
-                "bite": 0.52,
-                "twang": 0.56
+              "type": "klezmer",
+              "klezmer": {
+                "kind": "fidl",
+                "cry": 0.62,
+                "bite": 0.54,
+                "wood": 0.64,
+                "shtetl": 0.6,
+                "sustain": 0.8,
+                "spread": 0.64
               }
             }
           ],
@@ -420,22 +420,23 @@
       "score": "R/136b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/0.24b B4/0.48b@0.80 R/0.08b D5/0.42b@0.74 R/0.08b F#5/0.64b@0.82 R/0.12b C5/0.56b@0.78 R/0.18b A#4/0.44b@0.74 R/0.12b B4/0.68b@0.78 R/0.48b F#5/0.38b@0.72 R/0.42b E5/0.38b@0.72 R/0.38b D5/0.38b@0.72 R/0.56b C5/0.38b@0.72 R/0.22b B4/0.38b@0.72 R/80.24b"
     },
     {
-      "name": "velvet-cajun-washtub-dubcast",
-      "gain": "-5.2dB",
+      "name": "velvet-jarocho-marimbol-dubcast",
+      "gain": "-5.0dB",
       "pan": 0.22,
       "patch": {
+        "extends": "jarocho-marimbol",
         "synth": {
           "layers": [
             {
-              "type": "cajun",
-              "cajun": {
-                "kind": "washtub",
-                "porch": 0.54,
+              "type": "jarocho",
+              "jarocho": {
+                "kind": "marimbol",
+                "rasgueo": 0.72,
+                "chorus": 0.46,
+                "bite": 0.52,
+                "cedar": 0.74,
                 "sustain": 0.78,
-                "spread": 0.6,
-                "swamp": 0.64,
-                "bite": 0.56,
-                "twang": 0.54
+                "spread": 0.54
               }
             }
           ],
@@ -588,27 +589,26 @@
       "score": "R/94b B4,F#5/10.5b@0.38 R/1.5b C#5,G#5/10.5b@0.38 R/1.5b A4,E5/10.5b@0.38 R/1.5b B4,D5/5.5b@0.38 R/108.5b B4,F#5/7.5b@0.22 R/20.5b"
     },
     {
-      "name": "velvet-arctic-igil-freeze",
-      "gain": "-4.6dB",
+      "name": "velvet-jugband-stovepipe-freeze",
+      "gain": "-4.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "arctic-igil",
         "synth": {
           "layers": [
             {
-              "type": "arctic",
-              "arctic": {
-                "kind": "igil",
-                "stroke": 0.68,
-                "drone": 0.56,
-                "frost": 0.44,
-                "cedar": 0.72,
-                "sustain": 0.86,
-                "spread": 0.64
+              "type": "jugband",
+              "jugband": {
+                "kind": "stovepipe",
+                "puff": 0.68,
+                "wood": 0.58,
+                "grit": 0.52,
+                "alley": 0.62,
+                "sustain": 0.78,
+                "spread": 0.6
               }
             }
           ],
-          "amp": "a=18ms d=200ms s=0.86 r=220ms"
+          "amp": "a=14ms d=200ms s=0.86 r=220ms"
         },
         "fx": [
           "freezebox kind=ehxfreeze sustain=0.54 gliss=0.38 tone=0.64 layer=0.52 spread=0.64 mix=0.44",

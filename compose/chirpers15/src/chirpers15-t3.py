@@ -486,7 +486,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v10 ('Moth-Eaten Velvet') on live z121 pin 526ece25: strictly instrumental wonky UK swamp-hop weaving live z121 arctic-shoor/igil, iberia-alboka/zambomba, cajun lapsteel/washtub, and broadcast vinylradio/mediumwave/dubcast into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v11 ('Moth-Eaten Velvet') on live z122 pin f4dd0658: strictly instrumental wonky UK swamp-hop weaving all five live z122 engines (carpathia-fujara/vinylradio, carpathia gardon in swamp percussion, nile-kawala/bigsky, klezmer fidl/mediumwave, jarocho-marimbol/dubcast, jugband stovepipe/freeze) into the GhostTown dust pocket; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -589,7 +589,7 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "dundun", "squeeze": 0.56, "strike": 0.80, "rattle": 0.72, "cavity": 0.70, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.56, "talkdrum": {"kind": "caxixi", "squeeze": 0.50, "strike": 0.84, "rattle": 0.88, "cavity": 0.58, "damp": 0.18, "spread": 0.68}},
-                            {"type": "iberia", "level": 0.58, "iberia": {"kind": "zambomba", "pressure": 0.66, "drone": 0.56, "bite": 0.44, "plaza": 0.58, "sustain": 0.72, "spread": 0.62}},
+                            {"type": "carpathia", "level": 0.60, "carpathia": {"kind": "gardon", "breath": 0.72, "overblow": 0.54, "drone": 0.46, "valley": 0.60, "sustain": 0.68, "spread": 0.58}},
                         ],
                         "amp": "a=1ms d=140ms s=0.72 r=110ms",
                     },
@@ -639,15 +639,15 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-iberia-alboka-vinylradio",
-                "gain": "-5.6dB",
+                "name": "velvet-carpathia-fujara-vinylradio",
+                "gain": "-5.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "iberia-alboka",
+                    "extends": "carpathia-fujara",
                     "synth": {
                         "layers": [{
-                            "type": "iberia",
-                            "iberia": {"kind": "alboka", "pressure": 0.68, "drone": 0.56, "bite": 0.46, "plaza": 0.62, "sustain": 0.84, "spread": 0.66},
+                            "type": "carpathia",
+                            "carpathia": {"kind": "fujara", "breath": 0.68, "overblow": 0.56, "drone": 0.44, "valley": 0.64, "sustain": 0.78, "spread": 0.62},
                         }],
                         "amp": "a=14ms d=200ms s=0.86 r=180ms",
                     },
@@ -677,31 +677,31 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-arctic-shoor-bigsky",
-                "gain": "-5.6dB",
+                "name": "velvet-nile-kawala-bigsky",
+                "gain": "-5.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "arctic-shoor",
+                    "extends": "nile-kawala",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "shoor", "stroke": 0.68, "drone": 0.54, "frost": 0.46, "cedar": 0.72, "sustain": 0.84, "spread": 0.66},
+                            "type": "nile",
+                            "nile": {"kind": "kawala", "breath": 0.68, "drone": 0.44, "maqam": 0.58, "desert": 0.66, "sustain": 0.78, "spread": 0.64},
                         }],
-                        "amp": "a=18ms d=200ms s=0.86 r=200ms",
+                        "amp": "a=16ms d=200ms s=0.86 r=200ms",
                     },
                     "fx": ["shimmerbox kind=bigsky shimmer=0.46 decay=0.68 tone=0.70 mod_rate=0.46 spread=0.74 mix=0.48"],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-cajun-lapsteel-mediumwave",
+                "name": "velvet-klezmer-fidl-mediumwave",
                 "gain": "-5.2dB",
                 "pan": -0.16,
                 "patch": {
                     "synth": {
                         "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "lapsteel", "porch": 0.60, "sustain": 0.82, "spread": 0.66, "swamp": 0.66, "bite": 0.52, "twang": 0.56},
+                            "type": "klezmer",
+                            "klezmer": {"kind": "fidl", "cry": 0.62, "bite": 0.54, "wood": 0.64, "shtetl": 0.60, "sustain": 0.80, "spread": 0.64},
                         }],
                         "amp": "a=10ms d=190ms s=0.86 r=180ms",
                     },
@@ -729,14 +729,15 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-cajun-washtub-dubcast",
-                "gain": "-5.2dB",
+                "name": "velvet-jarocho-marimbol-dubcast",
+                "gain": "-5.0dB",
                 "pan": 0.22,
                 "patch": {
+                    "extends": "jarocho-marimbol",
                     "synth": {
                         "layers": [{
-                            "type": "cajun",
-                            "cajun": {"kind": "washtub", "porch": 0.54, "sustain": 0.78, "spread": 0.60, "swamp": 0.64, "bite": 0.56, "twang": 0.54},
+                            "type": "jarocho",
+                            "jarocho": {"kind": "marimbol", "rasgueo": 0.72, "chorus": 0.46, "bite": 0.52, "cedar": 0.74, "sustain": 0.78, "spread": 0.54},
                         }],
                         "amp": "a=4ms d=170ms s=0.84 r=150ms",
                     },
@@ -810,17 +811,16 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-arctic-igil-freeze",
-                "gain": "-4.6dB",
+                "name": "velvet-jugband-stovepipe-freeze",
+                "gain": "-4.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "arctic-igil",
                     "synth": {
                         "layers": [{
-                            "type": "arctic",
-                            "arctic": {"kind": "igil", "stroke": 0.68, "drone": 0.56, "frost": 0.44, "cedar": 0.72, "sustain": 0.86, "spread": 0.64},
+                            "type": "jugband",
+                            "jugband": {"kind": "stovepipe", "puff": 0.68, "wood": 0.58, "grit": 0.52, "alley": 0.62, "sustain": 0.78, "spread": 0.60},
                         }],
-                        "amp": "a=18ms d=200ms s=0.86 r=220ms",
+                        "amp": "a=14ms d=200ms s=0.86 r=220ms",
                     },
                     "fx": [
                         "freezebox kind=ehxfreeze sustain=0.54 gliss=0.38 tone=0.64 layer=0.52 spread=0.64 mix=0.44",
