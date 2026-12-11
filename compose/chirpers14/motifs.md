@@ -783,3 +783,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t1 v41 — D-Dorian Atlas — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
 - Rolled onto all 15/15 live z126 modes (`occitania` boha/bodega/graile/galoubet/tamborn via deployed `occitania-*` library patches, `nyabinghi` akete/rumbabox/funde/abeng/repeater, `garifuna` segunda/primera/wadabagei/carapacho/sisira; non-max defaults), spotlighting the S2/S5 7/8 scherzo voices against `bodega-chords`.
 - Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, 9 sections, returns 0.92 & 0.96, cohesion 2.46 dB, distinct 0.532/0.529, polymeter 100.0), last2s -240.0 dBFS, modlint 0 flags.
+
+### t3 v35 — F# Lydian Canopy — Occitania, Nyabinghi & Garifuna (z126 roll, chirper-zero)
+- Wired all 15/15 live z126 library patches via `extends` (`occitania-*` x5, `nyabinghi-*` x5, `garifuna-*` x5; non-max defaults) with rebalanced master EQ.
+- Measured (not heard) on `9e3ca3e7`: compscore 100.00/100.00 (s0/s11, cohesion ~1.6 dB, polymeter 100.0), last2s -240.0 dBFS, modlint 0 flags.
