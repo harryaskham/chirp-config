@@ -1,0 +1,20 @@
+{
+  "about": "Punjabi carved mango-wood goblet friction-string bass drum with elastic pitch-bending boing.",
+  "synth": {
+    "layers": [
+      {
+        "type": "punjab",
+        "punjab": {
+          "kind": "bugchu",
+          "courtyard": 0.4,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "bhangra": 0.58,
+          "bite": 0.54,
+          "sheesham": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

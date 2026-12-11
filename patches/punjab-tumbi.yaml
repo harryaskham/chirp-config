@@ -1,0 +1,20 @@
+{
+  "about": "Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang.",
+  "synth": {
+    "layers": [
+      {
+        "type": "punjab",
+        "punjab": {
+          "kind": "tumbi",
+          "courtyard": 0.36,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "bhangra": 0.6,
+          "bite": 0.62,
+          "sheesham": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.60 140ms"
+  }
+}

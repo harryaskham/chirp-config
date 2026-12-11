@@ -1,0 +1,20 @@
+{
+  "about": "East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taarab",
+        "taarab": {
+          "kind": "zumari",
+          "zanzibar": 0.46,
+          "sustain": 0.74,
+          "spread": 0.6,
+          "ngoma": 0.58,
+          "bite": 0.58,
+          "brass": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 110ms 0.80 220ms"
+  }
+}

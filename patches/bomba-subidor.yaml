@@ -1,0 +1,20 @@
+{
+  "about": "Puerto Rican pitched improvisational lead barrel drum (primo) answering piquetes with bending slaps.",
+  "synth": {
+    "layers": [
+      {
+        "type": "bomba",
+        "bomba": {
+          "kind": "subidor",
+          "batey": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "sica": 0.62,
+          "bite": 0.6,
+          "roble": 0.58
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.68 150ms"
+  }
+}

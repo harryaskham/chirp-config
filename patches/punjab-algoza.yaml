@@ -1,0 +1,20 @@
+{
+  "about": "Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe).",
+  "synth": {
+    "layers": [
+      {
+        "type": "punjab",
+        "punjab": {
+          "kind": "algoza",
+          "courtyard": 0.46,
+          "sustain": 0.74,
+          "spread": 0.62,
+          "bhangra": 0.58,
+          "bite": 0.56,
+          "sheesham": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 110ms 0.80 220ms"
+  }
+}

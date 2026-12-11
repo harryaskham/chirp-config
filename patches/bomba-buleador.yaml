@@ -1,0 +1,20 @@
+{
+  "about": "Puerto Rican deep rum-barrel goatskin rhythm drum laying the foundational sica bass pulse.",
+  "synth": {
+    "layers": [
+      {
+        "type": "bomba",
+        "bomba": {
+          "kind": "buleador",
+          "batey": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "sica": 0.58,
+          "bite": 0.54,
+          "roble": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

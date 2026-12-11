@@ -1,0 +1,20 @@
+{
+  "about": "Dry notched calabaza gourd scraped with a wire pua fork in steady Boricua rhythm.",
+  "synth": {
+    "layers": [
+      {
+        "type": "bomba",
+        "bomba": {
+          "kind": "guicharo",
+          "batey": 0.38,
+          "sustain": 0.58,
+          "spread": 0.64,
+          "sica": 0.6,
+          "bite": 0.62,
+          "roble": 0.54
+        }
+      }
+    ],
+    "amp": "2ms 60ms 0.60 130ms"
+  }
+}

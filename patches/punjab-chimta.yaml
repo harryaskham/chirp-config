@@ -1,0 +1,20 @@
+{
+  "about": "Clashing Punjabi iron fire-tongs studded with brass ghungroo jingle pairs.",
+  "synth": {
+    "layers": [
+      {
+        "type": "punjab",
+        "punjab": {
+          "kind": "chimta",
+          "courtyard": 0.36,
+          "sustain": 0.54,
+          "spread": 0.64,
+          "bhangra": 0.62,
+          "bite": 0.64,
+          "sheesham": 0.52
+        }
+      }
+    ],
+    "amp": "2ms 50ms 0.58 110ms"
+  }
+}

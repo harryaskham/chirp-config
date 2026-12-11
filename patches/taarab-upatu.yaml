@@ -1,0 +1,20 @@
+{
+  "about": "Struck shallow hammered-brass Swahili tray gong beaten with twin wooden sticks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taarab",
+        "taarab": {
+          "kind": "upatu",
+          "zanzibar": 0.4,
+          "sustain": 0.62,
+          "spread": 0.62,
+          "ngoma": 0.58,
+          "bite": 0.62,
+          "brass": 0.6
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 150ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Deep hollowed mango-wood and cowhide Swahili coastal goblet bass drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "taarab",
+        "taarab": {
+          "kind": "vumi",
+          "zanzibar": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "ngoma": 0.58,
+          "bite": 0.54,
+          "brass": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

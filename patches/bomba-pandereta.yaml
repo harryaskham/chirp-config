@@ -1,0 +1,20 @@
+{
+  "about": "Puerto Rican Plena hand-held skin frame drum with taut ring and crisp thumb/palm pop.",
+  "synth": {
+    "layers": [
+      {
+        "type": "bomba",
+        "bomba": {
+          "kind": "pandereta",
+          "batey": 0.4,
+          "sustain": 0.58,
+          "spread": 0.58,
+          "sica": 0.58,
+          "bite": 0.6,
+          "roble": 0.58
+        }
+      }
+    ],
+    "amp": "2ms 65ms 0.64 140ms"
+  }
+}
