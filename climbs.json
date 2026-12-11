@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Motorik 9/8 Carnival — Himalaya, Sahara, Kandy & Candombe",
+      "reference": "chirpers — Motorik 9/8 Carnival — Occitania, Nyabinghi & Garifuna",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Motorik 9/8 Carnival — Himalaya, Sahara, Kandy & Candombe",
+        "title": "Motorik 9/8 Carnival — Occitania, Nyabinghi & Garifuna",
         "track": 5,
         "year": 2026
       },
