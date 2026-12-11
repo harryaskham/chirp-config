@@ -6,19 +6,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-ainu-mukkuri-dubcast` | Bramble & Brass v21 (track bramble-ainu-mukkuri-dubcast) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
-| `bramble-brass-bramble-ainu-tonkori-piratefm` | Bramble & Brass v21 (track bramble-ainu-tonkori-piratefm) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
+| `bramble-brass-bramble-baloch-suroz-walkie` | Bramble & Brass v22 (track bramble-baloch-suroz-walkie) | Bowed Balochi four-string vertical fiddle with sympathetic wire strings. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
+| `bramble-brass-bramble-dabke-shabbaba-chop` | Bramble & Brass v22 (track bramble-dabke-shabbaba-chop) | End-blown Levantine mountain cane flute with breathy overblown harmonic. |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-punjab-algoza-chop` | Bramble & Brass v21 (track bramble-punjab-algoza-chop) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
-| `bramble-brass-bramble-punjab-tumbi-chop` | Bramble & Brass v21 (track bramble-punjab-tumbi-chop) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
+| `bramble-brass-bramble-mordvin-nyudi-dubcast` | Bramble & Brass v22 (track bramble-mordvin-nyudi-dubcast) | Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). |
+| `bramble-brass-bramble-mordvin-torama-piratefm` | Bramble & Brass v22 (track bramble-mordvin-torama-piratefm) | Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama). |
+| `bramble-brass-bramble-smyrna-baglamas-chop` | Bramble & Brass v22 (track bramble-smyrna-baglamas-chop) | Miniature long-necked rebetiko treble lute with double-course tremolos. |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-taarab-zumari-walkie` | Bramble & Brass v21 (track bramble-taarab-zumari-walkie) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v21 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -68,13 +68,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-boom-crate-swampkit-otoboum` | Cobweb Vinyl v20 (track boom-crate-swampkit-otoboum) |  |
 | `cobweb-vinyl-cellar-flexatone-gliss` | Cobweb Vinyl v20 (track cellar-flexatone-gliss) |  |
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
-| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v23 (track cellar-talkdrum-sabar-shekere) |  |
+| `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-ainu-mukkuri-walkie` | Cobweb Vinyl v23 (track cobweb-ainu-mukkuri-walkie) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
-| `cobweb-vinyl-cobweb-ainu-tonkori-vinylradio` | Cobweb Vinyl v23 (track cobweb-ainu-tonkori-vinylradio) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
-| `cobweb-vinyl-cobweb-punjab-algoza-chop` | Cobweb Vinyl v23 (track cobweb-punjab-algoza-chop) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
-| `cobweb-vinyl-cobweb-punjab-tumbi-mediumwave` | Cobweb Vinyl v23 (track cobweb-punjab-tumbi-mediumwave) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
-| `cobweb-vinyl-cobweb-taarab-zumari-chop` | Cobweb Vinyl v23 (track cobweb-taarab-zumari-chop) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
+| `cobweb-vinyl-cobweb-baloch-suroz-chop` | Cobweb Vinyl v24 (track cobweb-baloch-suroz-chop) | Bowed Balochi four-string vertical fiddle with sympathetic wire strings. |
+| `cobweb-vinyl-cobweb-dabke-shabbaba-chop` | Cobweb Vinyl v24 (track cobweb-dabke-shabbaba-chop) | End-blown Levantine mountain cane flute with breathy overblown harmonic. |
+| `cobweb-vinyl-cobweb-mordvin-nyudi-walkie` | Cobweb Vinyl v24 (track cobweb-mordvin-nyudi-walkie) | Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). |
+| `cobweb-vinyl-cobweb-mordvin-torama-vinylradio` | Cobweb Vinyl v24 (track cobweb-mordvin-torama-vinylradio) | Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama). |
+| `cobweb-vinyl-cobweb-smyrna-baglamas-mediumwave` | Cobweb Vinyl v24 (track cobweb-smyrna-baglamas-mediumwave) | Miniature long-necked rebetiko treble lute with double-course tremolos. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -93,44 +93,44 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-crate-jazzbrush-mutator` | Moth-Eaten Velvet v18 (track swamp-crate-jazzbrush-mutator) |  |
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
-| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v20 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-ainu-mukkuri-chop` | Moth-Eaten Velvet v20 (track velvet-ainu-mukkuri-chop) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
-| `moth-eaten-velvet-velvet-ainu-tonkori-vinylradio` | Moth-Eaten Velvet v20 (track velvet-ainu-tonkori-vinylradio) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
+| `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-baloch-suroz-dubcast` | Moth-Eaten Velvet v21 (track velvet-baloch-suroz-dubcast) | Bowed Balochi four-string vertical fiddle with sympathetic wire strings. |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-punjab-algoza-mediumwave` | Moth-Eaten Velvet v20 (track velvet-punjab-algoza-mediumwave) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
-| `moth-eaten-velvet-velvet-punjab-tumbi-chop` | Moth-Eaten Velvet v20 (track velvet-punjab-tumbi-chop) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
-| `moth-eaten-velvet-velvet-taarab-zumari-dubcast` | Moth-Eaten Velvet v20 (track velvet-taarab-zumari-dubcast) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
+| `moth-eaten-velvet-velvet-dabke-shabbaba-mediumwave` | Moth-Eaten Velvet v21 (track velvet-dabke-shabbaba-mediumwave) | End-blown Levantine mountain cane flute with breathy overblown harmonic. |
+| `moth-eaten-velvet-velvet-mordvin-nyudi-chop` | Moth-Eaten Velvet v21 (track velvet-mordvin-nyudi-chop) | Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). |
+| `moth-eaten-velvet-velvet-mordvin-torama-vinylradio` | Moth-Eaten Velvet v21 (track velvet-mordvin-torama-vinylradio) | Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama). |
+| `moth-eaten-velvet-velvet-smyrna-baglamas-chop` | Moth-Eaten Velvet v21 (track velvet-smyrna-baglamas-chop) | Miniature long-necked rebetiko treble lute with double-course tremolos. |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-ainu-mukkuri-taarab-upatu` | Sump & Razor v12 (track razor-ainu-mukkuri-taarab-upatu) | Hokkaido Ainu bamboo string-pulled mouth harp (mukkuri) with vocal-cavity reed formant sweep. |
-| `sump-razor-razor-ainu-tonkori-choke` | Sump & Razor v12 (track razor-ainu-tonkori-choke) | Hokkaido Ainu five-string plucked spruce-and-cedar trough zither (tonkori) with open resonant body. |
-| `sump-razor-razor-punjab-algoza-ghost` | Sump & Razor v12 (track razor-punjab-algoza-ghost) | Paired twin Punjabi bamboo beak-flutes (fifth-below drone pipe + ornamenting melody pipe). |
-| `sump-razor-razor-punjab-tumbi-bark` | Sump & Razor v12 (track razor-punjab-tumbi-bark) | Single-steel-string Punjabi folk lute with gourd resonator and high-mid plucked twang. |
-| `sump-razor-razor-taarab-zumari-sob` | Sump & Razor v12 (track razor-taarab-zumari-sob) | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato. |
+| `sump-razor-razor-baloch-suroz-sob` | Sump & Razor v13 (track razor-baloch-suroz-sob) | Bowed Balochi four-string vertical fiddle with sympathetic wire strings. |
+| `sump-razor-razor-dabke-shabbaba-ghost` | Sump & Razor v13 (track razor-dabke-shabbaba-ghost) | End-blown Levantine mountain cane flute with breathy overblown harmonic. |
+| `sump-razor-razor-mordvin-nyudi-baloch-benju` | Sump & Razor v13 (track razor-mordvin-nyudi-baloch-benju) | Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). |
+| `sump-razor-razor-mordvin-torama-choke` | Sump & Razor v13 (track razor-mordvin-torama-choke) | Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama). |
+| `sump-razor-razor-smyrna-baglamas-bark` | Sump & Razor v13 (track razor-smyrna-baglamas-bark) | Miniature long-necked rebetiko treble lute with double-course tremolos. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
-| `sump-razor-sump-ainu-kaco-knock` | Sump & Razor v12 (track sump-ainu-kaco-knock) | Hokkaido Ainu single-headed oval deer-hide frame drum (kaco) struck with a willow beater. |
+| `sump-razor-sump-baloch-dohel-thump` | Sump & Razor v13 (track sump-baloch-dohel-thump) | Heavy slung double-headed Makran goatskin bass drum. |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-dhadd` | Sump & Razor v12 (track sump-bkit-dustbreak-dhadd) |  |
-| `sump-razor-sump-bomba-buleador-thump` | Sump & Razor v12 (track sump-bomba-buleador-thump) | Puerto Rican deep rum-barrel goatskin rhythm drum laying the foundational sica bass pulse. |
+| `sump-razor-sump-bkit-dustbreak-toumbeleki` | Sump & Razor v13 (track sump-bkit-dustbreak-toumbeleki) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-smyrna-toumbeleki-knock` | Sump & Razor v13 (track sump-smyrna-toumbeleki-knock) | Glazed terracotta Smyrna clay goblet bass drum. |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `tar-trapdoor-cellar_bomba_buleador_z128` | Tar & Trapdoor v7 (track cellar_bomba_buleador_z128) |  |
+| `tar-trapdoor-cellar_dabke_tablbaladi_z128` | Tar & Trapdoor v8 (track cellar_dabke_tablbaladi_z128) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
-| `tar-trapdoor-cellar_punjab_bugchu_z128` | Tar & Trapdoor v7 (track cellar_punjab_bugchu_z128) |  |
+| `tar-trapdoor-cellar_smyrna_toumbeleki_z128` | Tar & Trapdoor v8 (track cellar_smyrna_toumbeleki_z128) |  |
 | `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v2 (track cellar_vinyl_air_bed) |  |
-| `tar-trapdoor-razor_bomba_subidor_z128` | Tar & Trapdoor v7 (track razor_bomba_subidor_z128) |  |
-| `tar-trapdoor-razor_punjab_algoza_z128` | Tar & Trapdoor v7 (track razor_punjab_algoza_z128) |  |
-| `tar-trapdoor-razor_taarab_zumari_z128` | Tar & Trapdoor v7 (track razor_taarab_zumari_z128) |  |
+| `tar-trapdoor-razor_baloch_dambura_z128` | Tar & Trapdoor v8 (track razor_baloch_dambura_z128) |  |
+| `tar-trapdoor-razor_dabke_shabbaba_z128` | Tar & Trapdoor v8 (track razor_dabke_shabbaba_z128) |  |
+| `tar-trapdoor-razor_smyrna_politiki_z128` | Tar & Trapdoor v8 (track razor_smyrna_politiki_z128) |  |
 | `tar-trapdoor-razor_wonky_wurli_chops` | Tar & Trapdoor v1 (track razor_wonky_wurli_chops) |  |
-| `tar-trapdoor-switch_ainu_tonkori_z128` | Tar & Trapdoor v7 (track switch_ainu_tonkori_z128) |  |
-| `tar-trapdoor-switch_bomba_guicharo_z128` | Tar & Trapdoor v7 (track switch_bomba_guicharo_z128) |  |
-| `tar-trapdoor-switch_taarab_upatu_z128` | Tar & Trapdoor v7 (track switch_taarab_upatu_z128) |  |
+| `tar-trapdoor-switch_dabke_buzuq_z128` | Tar & Trapdoor v8 (track switch_dabke_buzuq_z128) |  |
+| `tar-trapdoor-switch_mordvin_garzi_z128` | Tar & Trapdoor v8 (track switch_mordvin_garzi_z128) |  |
+| `tar-trapdoor-switch_smyrna_zilia_z128` | Tar & Trapdoor v8 (track switch_smyrna_zilia_z128) |  |
 | `tar-trapdoor-switch_taranta_cetera_z123` | Tar & Trapdoor v1 (track switch_taranta_cetera_z123) |  |
 | `tar-trapdoor-trapdoor_choked_hats` | Tar & Trapdoor v1 (track trapdoor_choked_hats) |  |
 | `tar-trapdoor-trapdoor_crate_kick` | Tar & Trapdoor v1 (track trapdoor_crate_kick) |  |
@@ -138,8 +138,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-trapdoor_sub_drops` | Tar & Trapdoor v1 (track trapdoor_sub_drops) |  |
 | `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
-| `tar-trapdoor-void_ainu_mukkuri_z128` | Tar & Trapdoor v7 (track void_ainu_mukkuri_z128) |  |
-| `tar-trapdoor-void_ainu_pehkutu_z128` | Tar & Trapdoor v7 (track void_ainu_pehkutu_z128) |  |
+| `tar-trapdoor-void_mordvin_nyudi_z128` | Tar & Trapdoor v8 (track void_mordvin_nyudi_z128) |  |
+| `tar-trapdoor-void_mordvin_shuvyr_z128` | Tar & Trapdoor v8 (track void_mordvin_shuvyr_z128) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v12 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v12 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v12 (track boombap_snare_crack909) |  |

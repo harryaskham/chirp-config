@@ -1,0 +1,49 @@
+{
+ "about": "Heavy slung double-headed Makran goatskin bass drum. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v13 (track sump-baloch-dohel-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "680Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "baloch": {
+     "bite": 0.54,
+     "makran": 0.22,
+     "spread": 0.2,
+     "sustain": 0.26
+    },
+    "level": 0.76,
+    "type": "baloch"
+   },
+   {
+    "dabke": {
+     "bite": 0.54,
+     "cane": 0.56,
+     "levant": 0.22,
+     "maqam": 0.54,
+     "spread": 0.3,
+     "sustain": 0.24
+    },
+    "level": 0.36,
+    "type": "dabke"
+   }
+  ]
+ }
+}

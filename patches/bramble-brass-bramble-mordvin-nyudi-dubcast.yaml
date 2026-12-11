@@ -1,0 +1,92 @@
+{
+ "about": "Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v22 (track bramble-mordvin-nyudi-dubcast): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.58,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-4.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2800Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "mordvin": {
+     "birch": 0.54,
+     "bite": 0.48,
+     "kind": "nyudi",
+     "reed": 0.52,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "volga": 0.54
+    },
+    "type": "mordvin"
+   },
+   {
+    "level": 0.44,
+    "mordvin": {
+     "birch": 0.54,
+     "bite": 0.46,
+     "kind": "kalyuka",
+     "reed": 0.5,
+     "spread": 0.52,
+     "sustain": 0.4,
+     "volga": 0.52
+    },
+    "type": "mordvin"
+   },
+   {
+    "level": 0.34,
+    "mordvin": {
+     "bite": 0.46,
+     "kind": "shuvyr",
+     "reed": 0.48,
+     "spread": 0.52,
+     "sustain": 0.4,
+     "volga": 0.5
+    },
+    "type": "mordvin"
+   }
+  ]
+ }
+}

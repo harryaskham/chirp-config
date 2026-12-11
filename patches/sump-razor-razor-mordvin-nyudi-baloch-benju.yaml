@@ -1,0 +1,101 @@
+{
+ "about": "Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi). BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v13 (track razor-mordvin-nyudi-baloch-benju): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "3000Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "100ms",
+   "r": "12ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "mordvin": {
+     "birch": 0.54,
+     "bite": 0.48,
+     "kind": "nyudi",
+     "reed": 0.52,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "volga": 0.54
+    },
+    "type": "mordvin"
+   },
+   {
+    "level": 0.42,
+    "mordvin": {
+     "birch": 0.54,
+     "bite": 0.46,
+     "kind": "kalyuka",
+     "reed": 0.5,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "volga": 0.52
+    },
+    "type": "mordvin"
+   },
+   {
+    "level": 0.34,
+    "mordvin": {
+     "bite": 0.46,
+     "kind": "shuvyr",
+     "reed": 0.48,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "volga": 0.5
+    },
+    "type": "mordvin"
+   },
+   {
+    "baloch": {
+     "bite": 0.48,
+     "kind": "benju",
+     "makran": 0.24,
+     "mulberry": 0.54,
+     "spread": 0.5,
+     "sustain": 0.44,
+     "zahirok": 0.5
+    },
+    "level": 0.38,
+    "type": "baloch"
+   },
+   {
+    "baloch": {
+     "bite": 0.48,
+     "kind": "dambura",
+     "makran": 0.24,
+     "mulberry": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "zahirok": 0.5
+    },
+    "level": 0.34,
+    "type": "baloch"
+   }
+  ]
+ }
+}

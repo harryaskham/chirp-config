@@ -1,0 +1,41 @@
+{
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.76,
+   "noise": 0.03,
+   "spread": 0.44,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.74
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "9ms"
+  },
+  "filters": [
+   {
+    "cutoff": "8000Hz",
+    "q": 0.95
+   }
+  ],
+  "layers": [
+   {
+    "mordvin": {
+     "birch": 0.58,
+     "bite": 0.52,
+     "kind": "garzi",
+     "reed": 0.46,
+     "spread": 0.46,
+     "sustain": 0.44,
+     "volga": 0.56
+    },
+    "type": "mordvin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Tar & Trapdoor v8 (track switch_mordvin_garzi_z128): every extends and override resolved, so it stands by itself."
+}

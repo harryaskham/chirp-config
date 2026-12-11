@@ -1,0 +1,64 @@
+{
+ "about": "Glazed terracotta Smyrna clay goblet bass drum. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v13 (track sump-smyrna-toumbeleki-knock): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "340Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2400Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.46
+  },
+  "layers": [
+   {
+    "level": 0.74,
+    "smyrna": {
+     "bite": 0.54,
+     "cafe": 0.22,
+     "cedar": 0.56,
+     "spread": 0.38,
+     "sustain": 0.26,
+     "taxim": 0.54
+    },
+    "type": "smyrna"
+   },
+   {
+    "dabke": {
+     "bite": 0.54,
+     "cane": 0.54,
+     "levant": 0.22,
+     "maqam": 0.54,
+     "spread": 0.42,
+     "sustain": 0.24
+    },
+    "level": 0.34,
+    "type": "dabke"
+   },
+   {
+    "level": 0.28,
+    "smyrna": {
+     "bite": 0.52,
+     "cafe": 0.22,
+     "cedar": 0.54,
+     "kind": "zilia",
+     "spread": 0.44,
+     "sustain": 0.24,
+     "taxim": 0.52
+    },
+    "type": "smyrna"
+   }
+  ]
+ }
+}

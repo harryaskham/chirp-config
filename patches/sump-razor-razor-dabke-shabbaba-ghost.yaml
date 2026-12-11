@@ -1,0 +1,76 @@
+{
+ "about": "End-blown Levantine mountain cane flute with breathy overblown harmonic. BANKED by tools/patchbank.py (11 Dec 2026) from Sump & Razor v13 (track razor-dabke-shabbaba-ghost): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "380Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "3000Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.5,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "12ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "dabke": {
+     "bite": 0.48,
+     "cane": 0.56,
+     "kind": "shabbaba",
+     "levant": 0.24,
+     "maqam": 0.52,
+     "spread": 0.5,
+     "sustain": 0.5
+    },
+    "level": 0.68,
+    "type": "dabke"
+   },
+   {
+    "dabke": {
+     "bite": 0.48,
+     "cane": 0.56,
+     "kind": "mijwiz",
+     "levant": 0.24,
+     "maqam": 0.5,
+     "spread": 0.5,
+     "sustain": 0.48
+    },
+    "level": 0.42,
+    "type": "dabke"
+   },
+   {
+    "dabke": {
+     "bite": 0.46,
+     "cane": 0.54,
+     "kind": "yarghul",
+     "levant": 0.24,
+     "maqam": 0.5,
+     "spread": 0.5,
+     "sustain": 0.48
+    },
+    "level": 0.32,
+    "type": "dabke"
+   }
+  ]
+ }
+}
