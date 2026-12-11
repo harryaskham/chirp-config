@@ -512,7 +512,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v14 ('Moth-Eaten Velvet') on live z123 pin a397d3d9 (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v15 ('Moth-Eaten Velvet') on live z124 pin 64679dba (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -615,8 +615,9 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "talkdrum", "talkdrum": {"kind": "dundun", "squeeze": 0.56, "strike": 0.80, "rattle": 0.72, "cavity": 0.70, "damp": 0.20, "spread": 0.66}},
                             {"type": "talkdrum", "level": 0.56, "talkdrum": {"kind": "caxixi", "squeeze": 0.50, "strike": 0.84, "rattle": 0.88, "cavity": 0.58, "damp": 0.18, "spread": 0.68}},
-                            {"type": "taranta", "level": 0.48, "taranta": {"kind": "tammorra", "bellows": 0.68, "trill": 0.50, "bite": 0.56, "piazza": 0.24, "sustain": 0.42, "spread": 0.58}},
-                            {"type": "maloya", "level": 0.44, "maloya": {"kind": "rouler", "sway": 0.68, "strike": 0.64, "gourd": 0.70, "veranda": 0.22, "sustain": 0.44, "spread": 0.52}},
+                            {"type": "mapuche", "level": 0.44, "mapuche": {"kind": "kultrun", "breath": 0.62, "tremor": 0.48, "grit": 0.48, "andes": 0.24, "sustain": 0.42, "spread": 0.54}},
+                            {"type": "cumbia", "level": 0.38, "cumbia": {"kind": "tambora", "cadence": 0.60, "bite": 0.56, "cedar": 0.56, "plaza": 0.22, "sustain": 0.42, "spread": 0.56}},
+                            {"type": "forro", "level": 0.34, "forro": {"kind": "zabumba", "baiao": 0.58, "bite": 0.54, "cedar": 0.58, "sertao": 0.22, "sustain": 0.42, "spread": 0.52}},
                         ],
                         "amp": "a=1ms d=90ms s=0.62 r=18ms",
                     },
@@ -666,17 +667,17 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-taranta-friscalettu-vinylradio",
+                "name": "velvet-mapuche-pifilka-vinylradio",
                 "gain": "-5.6dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "taranta-friscalettu",
+                    "extends": "mapuche-pifilka",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "friscalettu", "bellows": 0.70, "trill": 0.54, "bite": 0.52, "piazza": 0.24, "sustain": 0.54, "spread": 0.58},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "pifilka", "breath": 0.64, "tremor": 0.44, "grit": 0.46, "andes": 0.24, "sustain": 0.54, "spread": 0.58},
                         }],
-                        "amp": "a=4ms d=115ms s=0.90 r=14ms",
+                        "amp": "a=5ms d=115ms s=0.90 r=14ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=5000Hz",
@@ -703,15 +704,15 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-greatlakes-adungu-chop",
+                "name": "velvet-palmwine-seprewa-chop",
                 "gain": "-4.8dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "greatlakes-adungu",
+                    "extends": "palmwine-seprewa",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "adungu", "bow": 0.66, "gourd": 0.64, "buzz": 0.52, "savanna": 0.24, "sustain": 0.56, "spread": 0.58},
+                            "type": "palmwine",
+                            "palmwine": {"kind": "seprewa", "lilt": 0.62, "bite": 0.56, "mahogany": 0.60, "verandah": 0.24, "sustain": 0.56, "spread": 0.58},
                         }],
                         "amp": "a=4ms d=120ms s=0.88 r=16ms",
                     },
@@ -723,15 +724,15 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-greatlakes-endingidi-mediumwave",
+                "name": "velvet-forro-rabeca-mediumwave",
                 "gain": "-5.4dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "greatlakes-endingidi",
+                    "extends": "forro-rabeca",
                     "synth": {
                         "layers": [{
-                            "type": "greatlakes",
-                            "greatlakes": {"kind": "endingidi", "bow": 0.70, "gourd": 0.64, "buzz": 0.54, "savanna": 0.24, "sustain": 0.54, "spread": 0.58},
+                            "type": "forro",
+                            "forro": {"kind": "rabeca", "baiao": 0.60, "bite": 0.54, "cedar": 0.58, "sertao": 0.24, "sustain": 0.54, "spread": 0.58},
                         }],
                         "amp": "a=4ms d=115ms s=0.90 r=14ms",
                     },
@@ -760,15 +761,15 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-maloya-piker-dubcast",
+                "name": "velvet-cumbia-alegre-dubcast",
                 "gain": "-4.6dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "maloya-piker",
+                    "extends": "cumbia-alegre",
                     "synth": {
                         "layers": [{
-                            "type": "maloya",
-                            "maloya": {"kind": "piker", "sway": 0.66, "strike": 0.68, "gourd": 0.68, "veranda": 0.22, "sustain": 0.52, "spread": 0.52},
+                            "type": "cumbia",
+                            "cumbia": {"kind": "alegre", "cadence": 0.62, "bite": 0.58, "cedar": 0.58, "plaza": 0.22, "sustain": 0.52, "spread": 0.52},
                         }],
                         "amp": "a=3ms d=110ms s=0.88 r=14ms",
                     },
@@ -842,17 +843,17 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-taranta-calascione-chop",
+                "name": "velvet-mapuche-erke-chop",
                 "gain": "-0.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "taranta-calascione",
+                    "extends": "mapuche-erke",
                     "synth": {
                         "layers": [{
-                            "type": "taranta",
-                            "taranta": {"kind": "calascione", "bellows": 0.68, "trill": 0.52, "bite": 0.54, "piazza": 0.24, "sustain": 0.54, "spread": 0.56},
+                            "type": "mapuche",
+                            "mapuche": {"kind": "erke", "breath": 0.62, "tremor": 0.46, "grit": 0.44, "andes": 0.24, "sustain": 0.54, "spread": 0.54},
                         }],
-                        "amp": "a=4ms d=110ms s=0.84 r=18ms",
+                        "amp": "a=6ms d=110ms s=0.84 r=18ms",
                     },
                     "fx": [
                         "filter kind=lp cutoff=4800Hz",
