@@ -385,9 +385,10 @@ def build_song() -> dict:
                 for off, d, v in [(0.0, 0.30, 0.78), (2.56, 0.30, 0.78)]:
                     t_tang.seek(b0 + off)
                     t_tang.add(g_ch[bar % 4], d, v)
-            for k, off in enumerate([0.28, 1.06, 1.80, 2.74, 3.36]):
-                t_cumbus.seek(b0 + off)
-                t_cumbus.add(["G4", "Bb4", "D5", "F5", "C5"][(k + bar) % 5], 0.22, 0.72)
+            if bar % 2 == 1:
+                for k, off in enumerate([0.56, 1.84, 3.10]):
+                    t_cumbus.seek(b0 + off)
+                    t_cumbus.add(["G4", "Bb4", "D5", "F5", "C5"][(k + bar) % 5], 0.34, 0.76)
             if bar % 2 == 0:
                 t_poli.seek(b0)
                 t_poli.add(["G3", "Eb3", "C3", "D3"][(bar // 2) % 4], 0.56, 0.76)
@@ -402,6 +403,8 @@ def build_song() -> dict:
         b0 = S5 + rep * 8
         phrase = brass_answer if rep % 2 == 1 else brass_hook
         for off, p, d, v in phrase:
+            if rep % 2 == 1 and off >= 4.0 and off < 7.2:
+                continue
             if rep == 7 and off >= 6.0:
                 continue
             t_brass.seek(b0 + off)
@@ -479,7 +482,7 @@ def build_song() -> dict:
     ]:
         for off, p, d in seq:
             t_melo.seek(S2 + bar * 4 + off)
-            t_melo.add(p, d, 0.56)
+            t_melo.add(p, round(d * 0.52, 3), 0.60)
     for bar, p in [(1, "F#4"), (3, "Bb4"), (5, "C5")]:
         t_melo.seek(S3 + bar * 7 + 3.35)
         t_melo.add(p, 2.8, 0.48)
@@ -490,7 +493,7 @@ def build_song() -> dict:
     ]:
         for off, p, d in seq:
             t_melo.seek(S5 + bar * 4 + off)
-            t_melo.add(p, d, 0.56)
+            t_melo.add(p, round(d * 0.52, 3), 0.60)
 
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
@@ -505,7 +508,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v17 ('Bramble & Brass') on live z124 pin 64679dba (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v18 ('Bramble & Brass') on live z124 pin 64679dba (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -895,7 +898,7 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=342Hz q=1.20 gain=-9.6dB",
                 "filter kind=peak cutoff=750Hz q=1.10 gain=-2.4dB",
                 "filter kind=peak cutoff=1350Hz q=1.05 gain=0.2dB",
-                "filter kind=highshelf cutoff=3200Hz gain=-8.0dB",
+                "filter kind=highshelf cutoff=2500Hz gain=-8.6dB",
                 "filter kind=highshelf cutoff=9500Hz gain=-3.0dB",
                 "limiter ceiling=-1.0dB",
             ],
