@@ -93,19 +93,19 @@ def build_song() -> dict:
     for start, bars in [(S2, 16), (S5, 16)]:
         for off in range(0, bars * 4, 8):
             t_void_a.seek(start + off)
-            t_void_a.add("C4", 7.8, 0.58)
+            t_void_a.add("C4", 8.0, 0.54)
     for off in range(0, 64, 8):
         t_void_b.seek(S4 + off)
-        t_void_b.add("C4", 7.8, 0.52)
-    for start, bars, v in [(S1, 6, 0.34), (S6, 4, 0.32)]:
+        t_void_b.add("C4", 8.0, 0.56)
+    for start, bars, v in [(S1, 6, 0.58), (S6, 4, 0.52)]:
         for off in range(0, bars * 4, 8):
-            d = min(7.8, bars * 4 - off - 0.2)
+            d = min(8.0, bars * 4 - off)
             if d > 0.5:
                 t_void_s.seek(start + off)
                 t_void_s.add("C4", d, v)
     for off in range(0, 40, 8):
         t_void_c.seek(S3 + off)
-        t_void_c.add("C4", 7.8, 0.38)
+        t_void_c.add("C4", 8.0, 0.62)
 
     # ------------------------------------------------------------------
     # S1: CREEPING DEAD-AIR INTRO (6 bars, quiet dark warped stabs + void)
@@ -222,9 +222,9 @@ def build_song() -> dict:
         if bar % 2 == 1 and bar < 9:
             t_targo.seek(b0 + 0.88)
             t_targo.add(["Eb4", "Bb4", "Ab4", "F4"][bar // 2], 0.30, 0.48)
-        if bar in (1, 4, 7):
-            t_fuj.seek(b0 + 1.62)
-            t_fuj.add(["Ab5", "D5", "C6"][bar // 3], 0.46, 0.68)
+        if bar in (1, 2, 4, 6, 7):
+            t_fuj.seek(b0 + (1.62 if bar in (1, 4, 7) else 2.48))
+            t_fuj.add({1: "Ab5", 2: "Gb5", 4: "D5", 6: "Eb5", 7: "C6"}[bar], 0.34, 0.66)
         if bar == 8:
             t_fuj.seek(b0 + 2.40)
             t_fuj.add("Gb5", 0.34, 0.64)
@@ -315,7 +315,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v6 ('Sump & Razor') on live z124 pin 64679dba (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v7 ('Sump & Razor') on live z124 pin 64679dba (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -624,7 +624,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-vinyl-bed-a",
-                "gain": "-8.6dB",
+                "gain": "-11.4dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -641,7 +641,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-cassette-bed-b",
-                "gain": "-10.6dB",
+                "gain": "-11.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -658,7 +658,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-air-mist-void",
-                "gain": "-18.0dB",
+                "gain": "-13.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -674,7 +674,7 @@ def build_song() -> dict:
             },
             {
                 "name": "cellar-subvoid-bed-c",
-                "gain": "-12.8dB",
+                "gain": "-11.4dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -701,6 +701,7 @@ def build_song() -> dict:
                 "filter kind=peak cutoff=3600Hz q=0.95 gain=-7.8dB",
                 "filter kind=highshelf cutoff=10200Hz gain=+5.4dB",
                 "gain gain=+17.6dB",
+                "filter kind=peak cutoff=641Hz q=1.40 gain=-1.6dB",
                 "limiter ceiling=-1.0dB",
             ],
         },
