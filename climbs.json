@@ -10394,7 +10394,7 @@
     {
       "id": "chirpers14-t4",
       "song": "songs/chirpers14-t4.yaml",
-      "reference": "chirpers — Eb-Mixolydian Jugband, Klezmer, Carpathia, Jarocho & Nile Scherzo — Jugband, Klezmer, Carpathia, Jarocho & Nile",
+      "reference": "chirpers — Eb-Mixolydian Maloya, Taranta & Great Lakes Scherzo — Maloya, Taranta & Great Lakes",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t4 OUT.wav",
@@ -10415,7 +10415,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Eb-Mixolydian Jugband, Klezmer, Carpathia, Jarocho & Nile Scherzo — Jugband, Klezmer, Carpathia, Jarocho & Nile",
+        "title": "Eb-Mixolydian Maloya, Taranta & Great Lakes Scherzo — Maloya, Taranta & Great Lakes",
         "track": 4,
         "year": 2026
       },
