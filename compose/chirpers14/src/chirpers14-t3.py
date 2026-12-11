@@ -252,14 +252,24 @@ def build_song() -> dict:
             t_santur.seek(b0 + off)
             t_santur.add(arp[i], 0.65, 0.68 if i == 0 else 0.58)
 
+    frisc_dnb = [
+        [(0.0, "F#5", 1.5, 0.66), (1.75, "G#5", 0.50, 0.62), (2.5, "A#5", 1.25, 0.70), (4.0, "B#5", 1.50, 0.72), (5.75, "C#6", 1.50, 0.68)],
+        [(0.0, "G#5", 1.25, 0.66), (1.5, "A#5", 0.75, 0.64), (2.5, "B#5", 1.50, 0.70), (4.25, "A#5", 1.00, 0.66), (5.5, "F#5", 1.75, 0.64)],
+        [(0.0, "D#5", 1.50, 0.64), (1.75, "F#5", 0.75, 0.68), (2.75, "A#5", 1.25, 0.70), (4.25, "G#5", 1.25, 0.66), (5.75, "D#5", 1.50, 0.62)],
+        [(0.0, "C#5", 1.25, 0.66), (1.5, "E#5", 0.75, 0.68), (2.5, "G#5", 1.50, 0.72), (4.25, "F#5", 1.25, 0.68), (5.75, "C#5", 1.50, 0.64)],
+    ]
     for bar in range(0, 40, 2):
         if 18 <= bar < 30:
             continue
-        t_kamancheh.seek(B_S2 + bar * 4)
-        t_kamancheh.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.58)
+        b0 = B_S2 + bar * 4
+        for off, p, d, v in frisc_dnb[(bar // 2) % 4]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, v)
     for bar in range(0, 12, 2):
-        t_kamancheh.seek(B_S5 + bar * 4)
-        t_kamancheh.add(["F#4", "G#4", "D#4", "C#4"][(bar // 2) % 4], 7.2, 0.60)
+        b0 = B_S5 + bar * 4
+        for off, p, d, v in frisc_dnb[(bar // 2) % 4]:
+            t_kamancheh.seek(b0 + off)
+            t_kamancheh.add(p, d, min(0.76, v + 0.03))
 
     for bar in range(0, 6, 3):
         t_rebab.seek(B_S4 + bar * 5 + 1.0)
@@ -274,14 +284,19 @@ def build_song() -> dict:
         t_tanbur.seek(B_S3 + bar * 3.5)
         t_tanbur.add(["C#5,E5", "D#5,F#5", "A4,C#5", "G#4,B4"][(bar // 4) % 4], 12.5, 0.48)
 
+    jarana_4 = [
+        [(0.25, "F#4", 0.35, 0.68), (1.25, "A#4", 0.35, 0.66), (2.0, "C#5", 0.40, 0.72), (3.25, "B#4", 0.35, 0.66)],
+        [(0.0, "G#4", 0.35, 0.68), (0.75, "B#4", 0.35, 0.66), (1.75, "D#5", 0.40, 0.72), (2.75, "C#5", 0.35, 0.68), (3.5, "A#4", 0.30, 0.64)],
+        [(0.25, "D#4", 0.35, 0.68), (1.0, "F#4", 0.35, 0.66), (2.25, "A#4", 0.40, 0.70), (3.0, "C#5", 0.40, 0.72)],
+        [(0.0, "C#4", 0.35, 0.68), (0.75, "E#4", 0.35, 0.66), (1.5, "G#4", 0.35, 0.68), (2.5, "B#4", 0.35, 0.70), (3.25, "C#5", 0.40, 0.74)],
+    ]
     for bar in range(40):
         if 18 <= bar < 30:
             continue
         b0 = B_S2 + bar * 4
-        notes = ["F#4", "A#4", "C#5", "D#5"]
-        for i, off in enumerate([0.25, 1.25, 2.0, 3.25]):
+        for off, p, d, v in jarana_4[bar % 4]:
             t_cumbus.seek(b0 + off)
-            t_cumbus.add(notes[(bar + i) % 4], 0.35, 0.68)
+            t_cumbus.add(p, d, v)
     for bar in range(32):
         b0 = B_S3 + bar * 3.5
         notes = ["A4", "C#5", "D#5", "E5"]
@@ -540,7 +555,7 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v30 (live z123 pin a397d3d9): 440-beat (224.0 s) F# Lydian Canopy "
+            "Demo Tape t3 v31 (live z123 pin a397d3d9, all 15/15 z123 library patches taranta-* x5, greatlakes-* x5, maloya-* x5): upgraded S2/S5 friscalettu pads into soaring F# Lydian breakbeat counter-melodies, upgraded S2/S3/S5 jarana into evolving 4-bar syncopated hooks, and added live bow/sway automation on adungu & piker; 440-beat (224.0 s) F# Lydian Canopy "
             "(5/4 acoustic canopy -> 4/4 Liquid DnB with halftime bridge -> 7/8 A-Major gallop -> "
             "hushed 5/4 valley -> DnB return & coda) with evolving 4-bar DnB/7/8 breaks and "
             "percussion dialogue, showcasing all 15/15 verified newly live z123 modes: "
@@ -597,6 +612,7 @@ def build_song() -> dict:
                 "gain": "-6.2dB",
                 "pan": -0.18,
                 "patch": {
+                    "extends": "maloya-bobre",
                     "synth": {
                         "layers": [
                             {"type": "maloya", "level": 0.72, "maloya": {"kind": "bobre", "sway": 0.66, "strike": 0.62, "gourd": 0.68, "veranda": 0.58, "sustain": 0.74, "spread": 0.64}},
@@ -641,7 +657,23 @@ def build_song() -> dict:
                 "score": t_baroque.finish(),
             },
             {"name": "gallop-greatlakes-uhadi", "gain": "-5.8dB", "pan": -0.18, "patch": {"extends": "greatlakes-uhadi"}, "score": t_paraguay.finish()},
-            {"name": "canopy-greatlakes-adungu", "gain": "-5.8dB", "pan": 0.0, "patch": {"extends": "greatlakes-adungu"}, "score": t_konghou.finish()},
+            {
+                "name": "canopy-greatlakes-adungu",
+                "gain": "-5.8dB",
+                "pan": 0.0,
+                "auto": {"bw": {"points": pts_list([(0, 0.38), (150, 0.86), (310, 0.42), (440, 0.60)])}},
+                "patch": {
+                    "extends": "greatlakes-adungu",
+                    "synth": {
+                        "layers": [{
+                            "type": "greatlakes",
+                            "greatlakes": {"kind": "adungu", "bow": {"value": 0.56, "mod": [{"src": "auto.bw", "amount": 0.24}]}, "gourd": 0.62, "buzz": 0.52, "savanna": 0.64, "sustain": 0.78, "spread": 0.64},
+                        }],
+                        "amp": "a=4ms d=180ms s=0.84 r=180ms",
+                    },
+                },
+                "score": t_konghou.finish(),
+            },
             {"name": "bridge-carpathia-fujara", "gain": "-8.4dB", "pan": 0.14, "patch": {"extends": "carpathia-fujara"}, "score": t_saung.finish()},
             {"name": "canopy-greatlakes-marovany", "gain": "-7.0dB", "pan": -0.20, "patch": {"extends": "greatlakes-marovany"}, "score": t_clarsach.finish()},
             {
@@ -686,9 +718,11 @@ def build_song() -> dict:
                 "name": "bridge-maloya-piker-pulse",
                 "gain": "-6.0dB",
                 "pan": 0.16,
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (160, 0.84), (300, 0.48), (440, 0.70)])}},
                 "patch": {
+                    "extends": "maloya-piker",
                     "synth": {
-                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": 0.64, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
+                        "layers": [{"type": "maloya", "maloya": {"kind": "piker", "sway": {"value": 0.56, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "strike": 0.66, "gourd": 0.64, "veranda": 0.56, "sustain": 0.68, "spread": 0.66}}],
                         "amp": "a=2ms d=140ms s=0.76 r=140ms",
                     },
                 },
@@ -699,6 +733,7 @@ def build_song() -> dict:
                 "gain": "-7.0dB",
                 "pan": -0.22,
                 "patch": {
+                    "extends": "maloya-sati",
                     "synth": {
                         "layers": [{"type": "maloya", "maloya": {"kind": "sati", "sway": 0.66, "strike": 0.64, "gourd": 0.60, "veranda": 0.56, "sustain": 0.64, "spread": 0.68}}],
                         "amp": "a=2ms d=140ms s=0.74 r=130ms",
@@ -711,6 +746,7 @@ def build_song() -> dict:
                 "gain": "-7.0dB",
                 "pan": 0.20,
                 "patch": {
+                    "extends": "maloya-kayamb",
                     "synth": {
                         "layers": [{"type": "maloya", "maloya": {"kind": "kayamb", "sway": 0.68, "strike": 0.62, "gourd": 0.66, "veranda": 0.58, "sustain": 0.68, "spread": 0.70}}],
                         "amp": "a=3ms d=150ms s=0.76 r=140ms",
@@ -724,6 +760,7 @@ def build_song() -> dict:
                 "gain": "-0.8dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "maloya-rouler",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.85},
