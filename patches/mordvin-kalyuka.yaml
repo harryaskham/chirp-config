@@ -1,0 +1,20 @@
+{
+  "about": "Mordvin hollow stalk open overtone whistle (mordvin/kalyuka).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mordvin",
+        "mordvin": {
+          "kind": "kalyuka",
+          "volga": 0.6,
+          "reed": 0.64,
+          "bite": 0.56,
+          "birch": 0.54,
+          "sustain": 0.7,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=8ms d=160ms s=0.80 r=155ms"
+  }
+}

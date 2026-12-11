@@ -819,3 +819,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### t3 v37 — F# Lydian Canopy — Ainu, Punjab, Bomba & Taarab (z127 polish, chirper-zero)
 - Added S4 hushed 5/4 F# Lydian `taarab-upatu` canopy bell counter-dialogue (bars 0–5) and S5 upper-register F# Lydian `ainu-mukkuri` turnaround phrases (bars 8–11), plus master EQ rebalance taming the 95 Hz peak and opening the mid/high scoop against the updated all-z127 Demo Tape album (cohesion 3.09 -> 1.76 dB).
 - Measured (not heard) on `b98914a7`: compscore 100.00/100.00 (s0/s11, 8/9 sections, 4/5 returns, cohesion 1.76/1.76 dB, distinct 0.516/0.526, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -17.6 dB), last2s -240.0 dBFS, modlint 0 flags.
+
+### t1 v44 — D-Dorian Atlas — Mordvin, Smyrna, Dabke & Baloch (z128 roll, chirper-zero)
+- Deployed all 5 `mordvin-*` library patches (`torama`, `nyudi`, `garzi`, `shuvyr`, `kalyuka`) and rolled onto all 20/20 newly live z128 modes across `mordvin` (via `extends`), `smyrna`, `dabke`, and `baloch` with non-max expressive defaults and live automation on live z128 (`9ab26083`).
+- Measured (not heard): compscore 100.00/100.00 (s0/s11, 7 sections, cohesion 2.18/2.23 dB, distinct 0.636/0.710, barvariety 100.0, levels 100.0, polymeter 100.0), presence 0/21 buried (floor -17.4 dB), last2s -240.0 dBFS, modlint 0 flags.

@@ -1595,3 +1595,6 @@ Additive library patches built on newly landed engine features (verified with `t
 | `patches/taarab-zumari.yaml` | `type: taarab` | `zumari` | East African coastal coconut-leaf double-reed shawm with circular-breathing vibrato | `chirpers14-t8` v15 |
 | `patches/taarab-upatu.yaml` | `type: taarab` | `upatu` | Struck shallow hammered-brass Swahili tray gong beaten with twin wooden sticks | `chirpers14-t8` v15 |
 | `patches/taarab-kayamba.yaml` | `type: taarab` | `kayamba` | Flat double-layered woven sugarcane-reed seed raft shaker played between both palms | `chirpers14-t8` v15 |
+
+### mordvin-* (z128, pin `9ab26083`, chirper-zero)
+Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mordvin-nyudi`, `mordvin-garzi`, `mordvin-shuvyr`, `mordvin-kalyuka`) using non-max expressive defaults (`volga`, `reed`, `bite`, `birch`, `sustain`, `spread`). Verified on live `9ab26083` (`libguard.py` clean, `A3/2@0.85` probes): `-18.5 dBFS` (`torama`, pk `-11.7`), `-20.8 dBFS` (`nyudi`, pk `-12.1`), `-22.0 dBFS` (`garzi`, pk `-12.7`), `-20.5 dBFS` (`shuvyr`, pk `-10.1`), `-21.3 dBFS` (`kalyuka`, pk `-13.0`).

@@ -1,0 +1,20 @@
+{
+  "about": "Volga-Mordvin bladder bagpipe with chanter and drone (mordvin/shuvyr).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mordvin",
+        "mordvin": {
+          "kind": "shuvyr",
+          "volga": 0.62,
+          "reed": 0.66,
+          "bite": 0.58,
+          "birch": 0.56,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=10ms d=175ms s=0.84 r=165ms"
+  }
+}

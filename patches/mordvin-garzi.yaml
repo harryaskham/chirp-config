@@ -1,0 +1,20 @@
+{
+  "about": "Mordvin three-string bowed linden-wood folk fiddle (mordvin/garzi).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mordvin",
+        "mordvin": {
+          "kind": "garzi",
+          "volga": 0.62,
+          "reed": 0.56,
+          "bite": 0.54,
+          "birch": 0.58,
+          "sustain": 0.74,
+          "spread": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=185ms s=0.84 r=175ms"
+  }
+}

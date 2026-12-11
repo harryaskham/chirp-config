@@ -1,0 +1,20 @@
+{
+  "about": "Erzya Mordvin conical birch-bark hunting and ritual horn (mordvin/torama).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mordvin",
+        "mordvin": {
+          "kind": "torama",
+          "volga": 0.62,
+          "reed": 0.48,
+          "bite": 0.48,
+          "birch": 0.58,
+          "sustain": 0.72,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.84 r=170ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Mordvin twin-pipe single-reed drone clarinet (mordvin/nyudi).",
+  "synth": {
+    "layers": [
+      {
+        "type": "mordvin",
+        "mordvin": {
+          "kind": "nyudi",
+          "volga": 0.62,
+          "reed": 0.6,
+          "bite": 0.56,
+          "birch": 0.54,
+          "sustain": 0.72,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=8ms d=165ms s=0.82 r=155ms"
+  }
+}
