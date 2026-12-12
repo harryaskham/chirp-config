@@ -1,0 +1,51 @@
+{
+ "about": "Snared cylindrical Dagomba bass drum struck with curved wooden beater. BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Udmurt, Ituri & Dagomba v46 (track canopy-udmurt-dumbyr-dagomba-gungon): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "160ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.52,
+     "kama": 0.54,
+     "kind": "dumbyr",
+     "spread": 0.42,
+     "spruce": 0.52,
+     "sustain": 0.58
+    }
+   },
+   {
+    "dagomba": {
+     "bite": 0.52,
+     "calabash": 0.54,
+     "spread": 0.5,
+     "sustain": 0.56,
+     "tamale": 0.52
+    },
+    "level": 0.52,
+    "type": "dagomba"
+   },
+   {
+    "ituri": {
+     "bite": 0.5,
+     "canopy": 0.54,
+     "congo": 0.4,
+     "hocket": 0.5,
+     "spread": 0.46,
+     "sustain": 0.56
+    },
+    "level": 0.46,
+    "type": "ituri"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "about": "Volga-Kama Udmurt tangyra suspended hollow-spruce struck signal log bar (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Udmurt, Ituri & Dagomba v46 (track bridge-udmurt-tangyra-dagomba-brekete): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+3.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "155ms",
+   "r": "145ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.52,
+     "kama": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "kind": "tangyra",
+     "spread": 0.48,
+     "spruce": 0.52,
+     "sustain": 0.58
+    }
+   },
+   {
+    "dagomba": {
+     "bite": 0.52,
+     "calabash": 0.56,
+     "kind": "brekete",
+     "spread": 0.52,
+     "sustain": 0.54,
+     "tamale": 0.52
+    },
+    "level": 0.52,
+    "type": "dagomba"
+   }
+  ]
+ }
+}
