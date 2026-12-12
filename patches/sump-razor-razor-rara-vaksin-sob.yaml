@@ -1,0 +1,76 @@
+{
+ "about": "Single-pitch hollowed-bamboo Rara street horn struck while blown. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v17 (track razor-rara-vaksin-sob): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2500Hz",
+   "type": "filter"
+  },
+  {
+   "depth": 0.6,
+   "drive": 0.38,
+   "kind": "cassette404",
+   "mix": 0.58,
+   "rate": 0.44,
+   "spread": 0.44,
+   "tone": 0.48,
+   "type": "djfx"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "105ms",
+   "r": "28ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "rara": {
+     "bite": 0.46,
+     "iron": 0.54,
+     "kind": "vaksin",
+     "lakou": 0.24,
+     "rada": 0.48,
+     "spread": 0.48,
+     "sustain": 0.48
+    },
+    "type": "rara"
+   },
+   {
+    "level": 0.38,
+    "rara": {
+     "bite": 0.46,
+     "iron": 0.54,
+     "kind": "boula",
+     "lakou": 0.24,
+     "rada": 0.46,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "rara"
+   },
+   {
+    "level": 0.32,
+    "rara": {
+     "bite": 0.44,
+     "iron": 0.54,
+     "kind": "ogan",
+     "lakou": 0.24,
+     "rada": 0.46,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "rara"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "about": "Three-string crocodile-shaped Khmer hardwood floor zither. BANKED by tools/patchbank.py (12 Dec 2026) from Moth-Eaten Velvet v25 (track velvet-khmer-krapeu-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2750Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.46,
+     "kind": "krapeu",
+     "pinpeat": 0.48,
+     "rosewood": 0.54,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.64,
+    "type": "khmer"
+   },
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.44,
+     "kind": "sralai",
+     "pinpeat": 0.46,
+     "rosewood": 0.54,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.42,
+    "type": "khmer"
+   },
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.44,
+     "kind": "roneat",
+     "pinpeat": 0.46,
+     "rosewood": 0.54,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.36,
+    "type": "khmer"
+   }
+  ]
+ }
+}

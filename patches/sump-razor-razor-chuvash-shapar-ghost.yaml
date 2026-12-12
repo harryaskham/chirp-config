@@ -1,0 +1,75 @@
+{
+ "about": "Chuvash twin-pipe bladder bagpipe (shapar) with warm drone balance and expressive reed bite. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v17 (track razor-chuvash-shapar-ghost): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "380Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.5,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "28ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "chuvash": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "reed": 0.46,
+     "spread": 0.5,
+     "sustain": 0.5,
+     "volga": 0.46
+    },
+    "level": 0.62,
+    "type": "chuvash"
+   },
+   {
+    "chuvash": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "kind": "kesle",
+     "reed": 0.46,
+     "spread": 0.5,
+     "sustain": 0.48,
+     "volga": 0.46
+    },
+    "level": 0.4,
+    "type": "chuvash"
+   },
+   {
+    "chuvash": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "kind": "sarnai",
+     "reed": 0.44,
+     "spread": 0.5,
+     "sustain": 0.48,
+     "volga": 0.46
+    },
+    "level": 0.32,
+    "type": "chuvash"
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "about": "Three-string crocodile-shaped Khmer hardwood floor zither. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v17 (track razor-khmer-krapeu-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "105ms",
+   "r": "28ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.48,
+     "kind": "krapeu",
+     "pinpeat": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     },
+     "rosewood": 0.56,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "level": 0.64,
+    "type": "khmer"
+   },
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.46,
+     "kind": "sralai",
+     "pinpeat": 0.46,
+     "rosewood": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "level": 0.42,
+    "type": "khmer"
+   },
+   {
+    "khmer": {
+     "angkor": 0.24,
+     "bite": 0.46,
+     "kind": "roneat",
+     "pinpeat": 0.46,
+     "rosewood": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "level": 0.36,
+    "type": "khmer"
+   }
+  ]
+ }
+}
