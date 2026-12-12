@@ -1,0 +1,33 @@
+{
+ "about": "Double welded-iron Barotse royal herald clapperless bell (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Lanna, Lozi, Toraja, Sami & Assam v44 (track lozi-ngongi-bhortaal-counter): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.1dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "220ms",
+   "r": "185ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "lozi": {
+     "bite": 0.52,
+     "calabash": 0.54,
+     "kind": "ngongi",
+     "spread": 0.54,
+     "sustain": 0.74,
+     "zambezi": 0.5
+    },
+    "type": "lozi"
+   }
+  ]
+ }
+}

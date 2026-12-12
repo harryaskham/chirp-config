@@ -1,0 +1,44 @@
+{
+ "about": "Conical single-headed Barotse court friction and hand drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Lanna, Lozi, Toraja, Sami & Assam Dub \u2014 SDE-3000 Polyrhythm v37 (track dub-lozi-namalwa-toraja-gandang): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+3.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "lozi": {
+     "bite": 0.5,
+     "calabash": 0.58,
+     "kind": "namalwa",
+     "spread": 0.5,
+     "sustain": 0.64
+    },
+    "type": "lozi"
+   },
+   {
+    "level": 0.5,
+    "toraja": {
+     "bite": 0.5,
+     "rambu": 0.52,
+     "spread": 0.5,
+     "sustain": 0.62,
+     "tongkonan": 0.44
+    },
+    "type": "toraja"
+   }
+  ]
+ }
+}

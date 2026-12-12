@@ -1,0 +1,53 @@
+{
+ "about": "Northern Thai Lanna chest-resonated gourd stick-zither (type: lanna, kind: pinpia). BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Lanna, Lozi, Toraja, Sami & Assam v51 (track canopy-lanna-pinpia-sami-guovssahas): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-3.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "165ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "lanna": {
+     "bite": 0.5,
+     "kind": "pinpia",
+     "lanna": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "spread": 0.54,
+     "sustain": 0.68,
+     "teak": 0.58
+    },
+    "level": 0.58,
+    "type": "lanna"
+   },
+   {
+    "level": 0.46,
+    "sami": {
+     "bite": 0.46,
+     "joik": 0.5,
+     "kind": "guovssahas",
+     "sustain": 0.66,
+     "vidda": 0.44
+    },
+    "type": "sami"
+   }
+  ]
+ }
+}

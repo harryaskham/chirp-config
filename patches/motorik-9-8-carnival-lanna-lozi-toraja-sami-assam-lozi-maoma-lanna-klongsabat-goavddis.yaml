@@ -1,0 +1,58 @@
+{
+ "about": "Monumental carved-wood Barotse royal kettledrums (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Lanna, Lozi, Toraja, Sami & Assam v44 (track lozi-maoma-lanna-klongsabat-goavddis): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.5dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "180ms",
+   "r": "160ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "lozi": {
+     "bite": 0.52,
+     "calabash": 0.6,
+     "kind": "maoma",
+     "lozi": 0.54,
+     "spread": 0.46,
+     "sustain": 0.62,
+     "zambezi": 0.46
+    },
+    "type": "lozi"
+   },
+   {
+    "lanna": {
+     "bite": 0.52,
+     "kind": "klongsabat",
+     "lanna": 0.52,
+     "spread": 0.46,
+     "sustain": 0.64,
+     "teak": 0.6
+    },
+    "level": 0.52,
+    "type": "lanna"
+   },
+   {
+    "level": 0.38,
+    "sami": {
+     "birch": 0.56,
+     "bite": 0.48,
+     "joik": 0.5,
+     "spread": 0.48,
+     "sustain": 0.6
+    },
+    "type": "sami"
+   }
+  ]
+ }
+}
