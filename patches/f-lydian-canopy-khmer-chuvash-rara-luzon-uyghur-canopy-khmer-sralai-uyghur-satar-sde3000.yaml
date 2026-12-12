@@ -1,0 +1,66 @@
+{
+ "about": "Uyghur long-necked bowed lute with horsehair sustain and luminous multi-string sympathetic halo (non-max defaults). BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur v41 (track canopy-khmer-sralai-uyghur-satar-sde3000): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.4,
+   "kind": "sde3000",
+   "mix": 0.38,
+   "mod_depth": 0.28,
+   "time": 0.38,
+   "tone": 0.64,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "165ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "khmer": {
+     "bite": 0.52,
+     "kind": "sralai",
+     "pinpeat": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "rosewood": 0.56,
+     "sustain": 0.58
+    },
+    "level": 0.62,
+    "type": "khmer"
+   },
+   {
+    "level": 0.52,
+    "type": "uyghur",
+    "uyghur": {
+     "bite": 0.5,
+     "kind": "satar",
+     "muqam": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "silk": 0.54,
+     "spread": 0.54,
+     "sustain": 0.58
+    }
+   }
+  ]
+ }
+}

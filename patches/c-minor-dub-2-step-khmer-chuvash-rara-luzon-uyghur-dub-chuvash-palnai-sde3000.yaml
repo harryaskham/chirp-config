@@ -1,0 +1,39 @@
+{
+ "about": "Chuvash notched birchbark pastoral flute (palnai) with warm bore resonance and gentle chiff. BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur v29 (track dub-chuvash-palnai-sde3000): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "feedback": 0.44,
+   "kind": "sde3000",
+   "mix": 0.4,
+   "mod_depth": 0.3,
+   "spread": 0.74,
+   "time": 0.38,
+   "tone": 0.62,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "d": "175ms",
+   "r": "170ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "chuvash": {
+     "birch": 0.58,
+     "bite": 0.48,
+     "kind": "palnai",
+     "reed": 0.52,
+     "sustain": 0.64,
+     "volga": 0.56
+    },
+    "type": "chuvash"
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "about": "Chuvash double-headed wooden field drum (parappan) with deep skin drop and birch shell modes. BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur v41 (track bridge-chuvash-parappan-rara-segon): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "155ms",
+   "r": "145ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "chuvash": {
+     "birch": 0.54,
+     "bite": 0.52,
+     "kind": "parappan",
+     "reed": 0.44,
+     "spread": 0.52,
+     "sustain": 0.54,
+     "volga": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     }
+    },
+    "level": 0.64,
+    "type": "chuvash"
+   },
+   {
+    "level": 0.52,
+    "rara": {
+     "bite": 0.52,
+     "iron": 0.56,
+     "kind": "segon",
+     "rada": 0.52,
+     "spread": 0.52,
+     "sustain": 0.54
+    },
+    "type": "rara"
+   }
+  ]
+ }
+}
