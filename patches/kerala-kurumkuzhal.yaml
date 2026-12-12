@@ -1,0 +1,23 @@
+{
+  "about": "Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kerala",
+        "kerala": {
+          "kind": "kurumkuzhal",
+          "melam": 0.56,
+          "bite": 0.52,
+          "jackwood": 0.56,
+          "malabar": 0.54,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=8ms d=175ms s=0.78 r=170ms"
+  },
+  "fx": [
+    "gain gain=-1.8dB"
+  ]
+}

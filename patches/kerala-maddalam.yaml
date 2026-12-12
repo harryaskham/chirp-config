@@ -1,0 +1,23 @@
+{
+  "about": "Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kerala",
+        "kerala": {
+          "kind": "maddalam",
+          "melam": 0.54,
+          "bite": 0.5,
+          "jackwood": 0.58,
+          "malabar": 0.52,
+          "sustain": 0.72,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=4ms d=175ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-0.6dB"
+  ]
+}

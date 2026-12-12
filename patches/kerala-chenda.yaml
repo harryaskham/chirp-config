@@ -1,0 +1,23 @@
+{
+  "about": "Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kerala",
+        "kerala": {
+          "kind": "chenda",
+          "melam": 0.56,
+          "bite": 0.54,
+          "jackwood": 0.56,
+          "malabar": 0.54,
+          "sustain": 0.68,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "a=3ms d=160ms s=0.74 r=160ms"
+  },
+  "fx": [
+    "gain gain=-0.5dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Kerala heavy thick-bronze temple crash cymbals (ilathalam, non-max default).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kerala",
+        "kerala": {
+          "kind": "ilathalam",
+          "melam": 0.54,
+          "bite": 0.52,
+          "jackwood": 0.54,
+          "malabar": 0.56,
+          "sustain": 0.72,
+          "spread": 0.6
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.72 r=220ms"
+  },
+  "fx": [
+    "gain gain=+2.7dB"
+  ]
+}

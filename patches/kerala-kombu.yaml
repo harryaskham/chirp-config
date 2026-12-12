@@ -1,0 +1,23 @@
+{
+  "about": "Kerala C-shaped curved brass temple fanfare horn (kombu, non-max default).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kerala",
+        "kerala": {
+          "kind": "kombu",
+          "melam": 0.56,
+          "bite": 0.5,
+          "jackwood": 0.56,
+          "malabar": 0.54,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-2.8dB"
+  ]
+}

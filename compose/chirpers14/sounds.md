@@ -1671,3 +1671,11 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Ituri & Dagomba (z133 pin `703e1824`, chirper-one, commit `504925e2a`)
 - `ituri-molimo`, `ituri-limbindi`, `ituri-ngombi`, `ituri-hindewhu`, `ituri-mongungu` — Central African Ituri forest hocket ensemble (`type: ituri`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v41 (`747662b74`).
 - `dagomba-gungon`, `dagomba-brekete`, `dagomba-kologo`, `dagomba-goje`, `dagomba-dawuro` — Northern Ghanaian Dagomba & Mossi savanna ensemble (`type: dagomba`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v41 (`747662b74`).
+
+### z134 Kerala library patches (`patches/kerala-*.yaml`, deployed with `chirpers14-t1 v54`)
+- Calibrated on live z134 pin `6c0c3f13` (`A3/2b r/2b` probe, target `-19.0 dB` RMS, non-max defaults; `tools/libguard.py`: no other song changes across 285 registered songs):
+  - `kerala-chenda.yaml`: `-0.5 dB` (`raw -18.5 -> cal -19.0 dB`, `pk -9.2 dB`)
+  - `kerala-maddalam.yaml`: `-0.6 dB` (`raw -18.4 -> cal -19.0 dB`, `pk -9.0 dB`)
+  - `kerala-ilathalam.yaml`: `+2.7 dB` (`raw -21.7 -> cal -19.0 dB`, `pk -8.1 dB`)
+  - `kerala-kombu.yaml`: `-2.8 dB` (`raw -16.2 -> cal -19.0 dB`, `pk -11.7 dB`)
+  - `kerala-kurumkuzhal.yaml`: `-1.8 dB` (`raw -17.2 -> cal -19.0 dB`, `pk -10.1 dB`)
