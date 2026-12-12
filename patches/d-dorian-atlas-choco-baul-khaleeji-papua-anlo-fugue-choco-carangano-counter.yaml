@@ -1,0 +1,27 @@
+{
+ "about": "Struck Colombian bamboo tube zither beaten with twin sticks. BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Choco, Baul, Khaleeji, Papua & Anlo v48 (track fugue-choco-carangano-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "165ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "choco": {
+     "bite": 0.52,
+     "currulao": 0.52,
+     "kind": "carangano",
+     "palm": 0.56,
+     "spread": 0.54,
+     "sustain": 0.58
+    },
+    "type": "choco"
+   }
+  ]
+ }
+}

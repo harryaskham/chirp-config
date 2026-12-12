@@ -1,0 +1,53 @@
+{
+ "about": "Bahraini/Omani pitched terracotta water-jar bass struck at mouth with open palm. BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Choco, Baul, Khaleeji, Papua & Anlo v48 (track atlas-bass-choco-marimbula-khaleeji-jahla): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "160ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "level": 0.82
+   },
+   {
+    "ebass": {
+     "body": 0.78,
+     "growl": 0.4,
+     "mute": 0.14,
+     "spread": 0.0,
+     "tone": 0.52
+    },
+    "type": "ebass"
+   },
+   {
+    "choco": {
+     "bite": 0.5,
+     "currulao": 0.52,
+     "pacifico": 0.4,
+     "palm": 0.56,
+     "spread": 0.42,
+     "sustain": 0.56
+    },
+    "level": 0.48,
+    "type": "choco"
+   },
+   {
+    "khaleeji": {
+     "bite": 0.5,
+     "dhow": 0.4,
+     "fijri": 0.5,
+     "pearl": 0.54,
+     "spread": 0.42,
+     "sustain": 0.56
+    },
+    "level": 0.44,
+    "type": "khaleeji"
+   }
+  ]
+ }
+}

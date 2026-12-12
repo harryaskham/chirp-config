@@ -1,0 +1,42 @@
+{
+ "about": "Papua New Guinea susap carved bamboo tongue-harp lamellophone with buccal mouth-cavity formant (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Choco, Baul, Khaleeji, Papua & Anlo v42 (track bridge-papua-susap): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+3.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "papua": {
+     "bite": 0.52,
+     "formant": 0.54,
+     "kind": "susap",
+     "kwila": 0.54,
+     "sepik": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "spread": 0.54,
+     "sustain": 0.6
+    },
+    "type": "papua"
+   }
+  ]
+ }
+}

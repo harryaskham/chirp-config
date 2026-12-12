@@ -1,0 +1,39 @@
+{
+ "about": "Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Choco, Baul, Khaleeji, Papua & Anlo v35 (track baul-dotara-lead): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+2.5dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "baul": {
+     "baul": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "bite": 0.52,
+     "spread": 0.54,
+     "sustain": 0.6
+    },
+    "type": "baul"
+   }
+  ]
+ }
+}

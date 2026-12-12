@@ -1,0 +1,45 @@
+{
+ "about": "Bengal Baul ektara split-bamboo single-string gourd monochord with expressive squeeze bend (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Choco, Baul, Khaleeji, Papua & Anlo v48 (track scherzo-baul-ektara-choco-carangano): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+1.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "baul": {
+     "baul": 0.54,
+     "bite": 0.5,
+     "kind": "ektara",
+     "spread": 0.54,
+     "sustain": 0.58
+    },
+    "level": 0.6,
+    "type": "baul"
+   },
+   {
+    "choco": {
+     "bite": 0.5,
+     "currulao": 0.52,
+     "kind": "carangano",
+     "palm": 0.56,
+     "spread": 0.54,
+     "sustain": 0.56
+    },
+    "level": 0.54,
+    "type": "choco"
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "about": "Forged-iron Anlo-Ewe double conical timeline bell. BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Choco, Baul, Khaleeji, Papua & Anlo v35 (track anlo-gankogui-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "60ms",
+   "r": "130ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "anlo": {
+     "agbadza": 0.6,
+     "bite": 0.62,
+     "kind": "gankogui",
+     "spread": 0.64,
+     "stave": 0.56,
+     "sustain": 0.58,
+     "volta": 0.38
+    },
+    "type": "anlo"
+   }
+  ]
+ }
+}

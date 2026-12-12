@@ -1,0 +1,46 @@
+{
+ "about": "Papua New Guinea garamut monumental carved kwila hardwood slit-log gong struck with cane (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Choco, Baul, Khaleeji, Papua & Anlo v35 (track anlo-kidi-papua-garamut): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+1.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "155ms",
+   "r": "145ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "anlo": {
+     "agbadza": 0.52,
+     "bite": 0.52,
+     "kind": "kidi",
+     "spread": 0.52,
+     "stave": 0.56,
+     "sustain": 0.54
+    },
+    "level": 0.64,
+    "type": "anlo"
+   },
+   {
+    "level": 0.54,
+    "papua": {
+     "bite": 0.52,
+     "formant": 0.52,
+     "kind": "garamut",
+     "sepik": 0.54,
+     "spread": 0.52,
+     "sustain": 0.54
+    },
+    "type": "papua"
+   }
+  ]
+ }
+}
