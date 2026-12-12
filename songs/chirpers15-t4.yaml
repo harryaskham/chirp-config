@@ -56,20 +56,20 @@
         "bands": [
           {
             "kind": "highpass",
-            "cutoff": "36Hz",
+            "cutoff": "37Hz",
             "q": 0.707
           },
           {
             "kind": "lowshelf",
             "cutoff": "88Hz",
             "q": 0.707,
-            "gain": "+4.2dB"
+            "gain": "+2.5dB"
           },
           {
             "kind": "peak",
             "cutoff": "142Hz",
             "q": 1.1,
-            "gain": "-7.6dB"
+            "gain": "-9.7dB"
           },
           {
             "kind": "peak",
@@ -81,25 +81,31 @@
             "kind": "peak",
             "cutoff": "290Hz",
             "q": 0.85,
-            "gain": "-9.8dB"
+            "gain": "-10.9dB"
           },
           {
             "kind": "peak",
             "cutoff": "540Hz",
             "q": 0.68,
-            "gain": "-6.8dB"
+            "gain": "-7.6dB"
+          },
+          {
+            "kind": "peak",
+            "cutoff": "1800Hz",
+            "q": 0.65,
+            "gain": "-4.2dB"
           },
           {
             "kind": "highshelf",
-            "cutoff": "3800Hz",
+            "cutoff": "4200Hz",
             "q": 0.707,
-            "gain": "+2.1dB"
+            "gain": "-3.3dB"
           }
         ]
       },
       {
         "type": "gain",
-        "gain": "+10.2dB"
+        "gain": "+10.8dB"
       },
       {
         "type": "limiter",
@@ -498,20 +504,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "hook_khmer_krapeu_z130",
+      "name": "hook_khmer_krapeu_z131",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "khmer",
-              "khmer": {
-                "kind": "krapeu",
-                "angkor": 0.18,
+              "type": "choco",
+              "choco": {
+                "kind": "chonta",
+                "pacifico": 0.18,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "pinpeat": 0.56,
+                "currulao": 0.56,
                 "bite": 0.56,
-                "rosewood": 0.58
+                "palm": 0.58
               }
             }
           ],
@@ -594,20 +600,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b D4/0.45b@0.68 r/3.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_luzon_tongali_z130",
+      "name": "seance_luzon_tongali_z131",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "luzon",
-              "luzon": {
-                "kind": "tongali",
-                "cordillera": 0.16,
+              "type": "anlo",
+              "anlo": {
+                "kind": "kagan",
+                "volta": 0.16,
                 "sustain": 0.42,
                 "spread": 0.5,
-                "kalinga": 0.54,
+                "agbadza": 0.54,
                 "bite": 0.56,
-                "bamboo": 0.54
+                "stave": 0.54
               }
             }
           ],
@@ -618,20 +624,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_rara_segon_z130",
+      "name": "seance_rara_segon_z131",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "rara",
-              "rara": {
-                "kind": "segon",
-                "lakou": 0.16,
+              "type": "khaleeji",
+              "khaleeji": {
+                "kind": "mirwas",
+                "dhow": 0.16,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "rada": 0.56,
+                "fijri": 0.56,
                 "bite": 0.58,
-                "iron": 0.56
+                "pearl": 0.56
               }
             }
           ],
@@ -642,18 +648,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_uyghur_dutar_z130",
+      "name": "seance_uyghur_dutar_z131",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "uyghur",
-              "uyghur": {
-                "kind": "dutar",
-                "muqam": 0.56,
-                "silk": 0.52,
+              "type": "papua",
+              "papua": {
+                "kind": "garamut",
+                "sepik": 0.54,
+                "formant": 0.5,
                 "bite": 0.48,
-                "mulberry": 0.56,
+                "kwila": 0.56,
                 "sustain": 0.48,
                 "spread": 0.5
               }
@@ -666,18 +672,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "switch_chuvash_parappan_z130",
+      "name": "switch_chuvash_parappan_z131",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "chuvash",
-              "chuvash": {
-                "kind": "parappan",
-                "volga": 0.54,
-                "reed": 0.48,
+              "type": "baul",
+              "baul": {
+                "kind": "duggi",
+                "baul": 0.54,
+                "gourd": 0.48,
                 "bite": 0.52,
-                "birch": 0.54,
+                "jackfruit": 0.54,
                 "sustain": 0.44,
                 "spread": 0.44
               }
