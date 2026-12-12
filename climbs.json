@@ -10361,14 +10361,14 @@
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
       "best": {
         "score": 100.0,
-        "version": "v41",
+        "version": "v42",
         "commit": "see git log songs/chirpers14-t3.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 41,
+      "rounds": 42,
       "priority": 1.0,
       "genre": "instrument demos (styles and fx may change between sections)",
       "mode": "compose",
@@ -10386,7 +10386,7 @@
         "note": "COMPOSE (demo, 120-900 s): DEMO 3. A new demo song: Harry asked for 2 new very different demo tape songs so we don't get stuck in a rut (his words in this album's direction). Showcase the newest instruments; add or change sections as new ones land. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-12T02:46:56Z",
+        "at": "2026-12-12T05:00:42Z",
         "who": "chirper-zero"
       },
       "title": "Canopy Microsound, Liquid Jungle Bronze & Through-Zero Arcade"
