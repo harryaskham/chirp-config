@@ -1,0 +1,20 @@
+{
+  "about": "Boat-shaped forged-iron savanna timeline bell struck with iron rod.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dagomba",
+        "dagomba": {
+          "kind": "dawuro",
+          "savanna": 0.38,
+          "sustain": 0.6,
+          "spread": 0.64,
+          "tamale": 0.6,
+          "bite": 0.6,
+          "calabash": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 140ms"
+  }
+}

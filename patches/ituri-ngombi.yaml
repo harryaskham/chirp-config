@@ -1,0 +1,20 @@
+{
+  "about": "Eight-string arched wooden Central African forest harp.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ituri",
+        "ituri": {
+          "kind": "ngombi",
+          "congo": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "hocket": 0.58,
+          "bite": 0.56,
+          "canopy": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Hollow-wood Mbuti forest ceremonial bass resonance horn.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ituri",
+        "ituri": {
+          "kind": "molimo",
+          "congo": 0.42,
+          "sustain": 0.7,
+          "spread": 0.5,
+          "hocket": 0.58,
+          "bite": 0.54,
+          "canopy": 0.64
+        }
+      }
+    ],
+    "amp": "12ms 105ms 0.76 210ms"
+  }
+}

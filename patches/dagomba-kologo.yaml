@@ -1,0 +1,20 @@
+{
+  "about": "Two-string calabash-resonator Frafra / Dagomba savanna plucked lute.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dagomba",
+        "dagomba": {
+          "kind": "kologo",
+          "savanna": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "tamale": 0.58,
+          "bite": 0.56,
+          "calabash": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

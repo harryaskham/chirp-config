@@ -1,0 +1,20 @@
+{
+  "about": "Mid-low double-headed snare-gut savanna barrel drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dagomba",
+        "dagomba": {
+          "kind": "brekete",
+          "savanna": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "tamale": 0.6,
+          "bite": 0.58,
+          "calabash": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 75ms 0.68 160ms"
+  }
+}

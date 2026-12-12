@@ -1,0 +1,20 @@
+{
+  "about": "One-string West African horsehair gourd fiddle with bright rosin bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dagomba",
+        "dagomba": {
+          "kind": "goje",
+          "savanna": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "tamale": 0.6,
+          "bite": 0.58,
+          "calabash": 0.6
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.74 210ms"
+  }
+}

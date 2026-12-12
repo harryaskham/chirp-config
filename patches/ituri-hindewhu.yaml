@@ -1,0 +1,20 @@
+{
+  "about": "Single-pitch papaya-stem / bamboo forest hocket whistle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ituri",
+        "ituri": {
+          "kind": "hindewhu",
+          "congo": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "hocket": 0.6,
+          "bite": 0.58,
+          "canopy": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 95ms 0.74 200ms"
+  }
+}

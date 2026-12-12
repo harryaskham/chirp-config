@@ -1,0 +1,20 @@
+{
+  "about": "Hollow-log water-drumming and split hardwood forest clapper.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ituri",
+        "ituri": {
+          "kind": "mongungu",
+          "congo": 0.38,
+          "sustain": 0.6,
+          "spread": 0.64,
+          "hocket": 0.6,
+          "bite": 0.6,
+          "canopy": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 140ms"
+  }
+}

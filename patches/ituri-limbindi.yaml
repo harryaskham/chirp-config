@@ -1,0 +1,20 @@
+{
+  "about": "Single-string Baka musical forest bow tapped with flexible twig.",
+  "synth": {
+    "layers": [
+      {
+        "type": "ituri",
+        "ituri": {
+          "kind": "limbindi",
+          "congo": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "hocket": 0.6,
+          "bite": 0.58,
+          "canopy": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 75ms 0.68 160ms"
+  }
+}

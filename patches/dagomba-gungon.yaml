@@ -1,0 +1,20 @@
+{
+  "about": "Snared cylindrical Dagomba bass drum struck with curved wooden beater.",
+  "synth": {
+    "layers": [
+      {
+        "type": "dagomba",
+        "dagomba": {
+          "kind": "gungon",
+          "savanna": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "tamale": 0.58,
+          "bite": 0.54,
+          "calabash": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 90ms 0.72 180ms"
+  }
+}
