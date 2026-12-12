@@ -1667,3 +1667,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
   - `udmurt-dumbyr.yaml`: `+2.7 dB` (`raw -21.7 -> cal -19.0 dB`, `pk -9.4 dB`)
   - `udmurt-chipchirgan.yaml`: `+1.3 dB` (`raw -20.3 -> cal -19.0 dB`, `pk -10.1 dB`)
   - `udmurt-tangyra.yaml`: `+3.7 dB` (`raw -22.7 -> cal -19.0 dB`, `pk -9.4 dB`)
+
+### Ituri & Dagomba (z133 pin `703e1824`, chirper-one, commit `504925e2a`)
+- `ituri-molimo`, `ituri-limbindi`, `ituri-ngombi`, `ituri-hindewhu`, `ituri-mongungu` — Central African Ituri forest hocket ensemble (`type: ituri`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v41 (`747662b74`).
+- `dagomba-gungon`, `dagomba-brekete`, `dagomba-kologo`, `dagomba-goje`, `dagomba-dawuro` — Northern Ghanaian Dagomba & Mossi savanna ensemble (`type: dagomba`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v41 (`747662b74`).
