@@ -1056,3 +1056,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v52 (live z136 pin `4c385b65` roll, Draft 1 `b4c928e436de406e`, 0 discarded drafts)
 - Rolled all 20 acoustic tracks + bass onto all 15/15 live z136 modes across `guarani`, `sindh`, and `odisha` via live library patch `extends` and paired layers (0 legacy layers), pairing Guarani `gualambau` and Odisha `bansi` flute in the SDE-3000 canopy echo voice.
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.67 dB`, distinct `0.498/0.491`, barvariety `100.0` (`0.955/0.958`), levels `100.0` (crest `9.97 dB`, lufs `-13.2`, `pinned_run 1`), polymeter `100.0` (`eff_z 4.65/4.81`), last2s `-240.0 dBFS`, modlint `0`, 0/22 buried (floor `-18.0`, next `-16.0`).
+
+### chirpers14-t5 v45 (live z136 pin `4c385b65` roll, Draft 1 `acc31ed45675bf86`, 0 discarded drafts)
+- Rolled all 21 acoustic tracks + bass onto all 15/15 live z136 modes across `guarani`, `sindh`, and `odisha` via live library patch `extends` and paired layers (0 legacy layers), pairing Guarani `mimby` + Odisha `mahuri` in the 5:4/7:9 polymetric duel and Guarani `gualambau` + Sindh `surando` in the SDE-3000 hemiola.
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.51 dB`, distinct `0.470/0.460`, barvariety `100.0` (`0.991/0.984`), levels `100.0` (crest `11.25/11.26 dB`, lufs `-13.4/-13.3`, `pinned_run 1`), polymeter `69.5/76.2` (`eff_z 1.99/2.06`), last2s `-240.0 dBFS`, modlint `0`, 0/23 buried (floor `-16.2`, next `-15.4`).
