@@ -1,0 +1,43 @@
+{
+ "about": "Ceremonial takuara bamboo earth-stamping tube (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Guarani, Sindh & Odisha v52 (track gallop-guarani-takuapu-sindh-gharo): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.9dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "guarani": {
+     "kind": "takuapu",
+     "sustain": 0.68
+    },
+    "level": 0.6,
+    "type": "guarani"
+   },
+   {
+    "level": 0.44,
+    "sindh": {
+     "bhit": 0.44,
+     "bite": 0.5,
+     "indus": 0.52,
+     "kind": "gharo",
+     "latif": 0.56,
+     "spread": 0.54,
+     "sustain": 0.62
+    },
+    "type": "sindh"
+   }
+  ]
+ }
+}

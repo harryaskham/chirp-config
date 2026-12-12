@@ -1,0 +1,51 @@
+{
+ "about": "Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Guarani, Sindh & Odisha v45 (track guarani-gualambau-takuapu-cascade): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dr`): give the track that plays it `auto: {dr: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+1.1dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "guarani": {
+     "bite": 0.5,
+     "guarani": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.dr"
+       }
+      ],
+      "value": 0.46
+     },
+     "spread": 0.56,
+     "sustain": 0.68,
+     "takuara": 0.58
+    },
+    "level": 0.58,
+    "type": "guarani"
+   },
+   {
+    "guarani": {
+     "bite": 0.5,
+     "guarani": 0.54,
+     "kind": "takuapu",
+     "sustain": 0.68
+    },
+    "level": 0.48,
+    "type": "guarani"
+   }
+  ]
+ }
+}

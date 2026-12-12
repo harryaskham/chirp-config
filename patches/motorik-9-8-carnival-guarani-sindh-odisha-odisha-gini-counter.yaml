@@ -1,0 +1,27 @@
+{
+ "about": "Eastern Indian Odia thick hammered Odissi bell-metal hand cymbals (odisha/gini) BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Guarani, Sindh & Odisha v45 (track odisha-gini-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "200ms",
+   "r": "150ms",
+   "s": 0.66
+  },
+  "layers": [
+   {
+    "odisha": {
+     "bite": 0.62,
+     "kind": "gini",
+     "odissi": 0.6,
+     "puri": 0.54,
+     "spread": 0.58,
+     "sustain": 0.6
+    },
+    "type": "odisha"
+   }
+  ]
+ }
+}

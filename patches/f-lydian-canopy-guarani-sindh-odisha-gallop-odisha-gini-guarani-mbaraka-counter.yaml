@@ -1,0 +1,40 @@
+{
+ "about": "Eastern Indian Odia thick hammered Odissi bell-metal hand cymbals (odisha/gini) BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Guarani, Sindh & Odisha v52 (track gallop-odisha-gini-guarani-mbaraka-counter): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "165ms",
+   "r": "160ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "odisha": {
+     "bite": 0.5,
+     "kind": "gini",
+     "konark": 0.44,
+     "odissi": 0.52,
+     "puri": 0.56,
+     "sustain": 0.64
+    },
+    "type": "odisha"
+   },
+   {
+    "guarani": {
+     "bite": 0.5,
+     "guarani": 0.54,
+     "kind": "mbaraka",
+     "spread": 0.56,
+     "sustain": 0.66,
+     "takuara": 0.54
+    },
+    "level": 0.48,
+    "type": "guarani"
+   }
+  ]
+ }
+}

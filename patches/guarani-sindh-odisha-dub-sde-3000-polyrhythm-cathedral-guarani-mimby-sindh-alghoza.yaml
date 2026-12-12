@@ -1,0 +1,47 @@
+{
+ "about": "Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Guarani, Sindh & Odisha Dub \u2014 SDE-3000 Polyrhythm v38 (track cathedral-guarani-mimby-sindh-alghoza): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "210ms",
+   "r": "190ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "guarani": {
+     "bite": 0.44,
+     "guarani": 0.5,
+     "kind": "mimby",
+     "parana": 0.5,
+     "spread": 0.52,
+     "sustain": 0.7,
+     "takuara": 0.58
+    },
+    "level": 0.58,
+    "type": "guarani"
+   },
+   {
+    "level": 0.48,
+    "sindh": {
+     "bhit": 0.46,
+     "bite": 0.44,
+     "indus": 0.5,
+     "kind": "alghoza",
+     "spread": 0.54,
+     "sustain": 0.68
+    },
+    "type": "sindh"
+   }
+  ]
+ }
+}
