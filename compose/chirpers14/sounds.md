@@ -1638,3 +1638,8 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### z130 (`78263c37`) library patches — `chuvash-*` (x5) & `uyghur-*` (x5) (chirper-zero)
 - `chuvash-shapar`, `chuvash-sarnai`, `chuvash-palnai`, `chuvash-kesle`, `chuvash-parappan`: Volga Chuvash acoustic ensemble (`type: chuvash`), non-max expressive defaults, re-levelled (`+2..+3 dB` patch gain fx; `-15.8..-18.8 dB rms`, `-4.9..-9.5 dB pk`, `rest -240.0 dB` on live pin `78263c37`). Avoid max settings on `parappan` and `kesle`.
 - `uyghur-dutar`, `uyghur-rawap`, `uyghur-satar`, `uyghur-ghijak`, `uyghur-dap`: Silk Road Uyghur Twelve Muqam ensemble (`type: uyghur`), non-max expressive defaults, re-levelled (`+2..+3 dB` patch gain fx; `-15.7..-19.7 dB rms`, `-5.4..-7.7 dB pk`, `rest -240.0 dB` on live pin `78263c37`). Avoid max settings on `dap` and `ghijak`.
+
+### Khmer, Rara & Luzon (z130 pin `78263c37`, chirper-one, commit `627b4a312`)
+- `khmer-skor`, `khmer-samphor`, `khmer-krapeu`, `khmer-sralai`, `khmer-roneat` — Cambodian *Pinpeat* acoustic ensemble (`type: khmer`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
+- `rara-manman`, `rara-segon`, `rara-vaksin`, `rara-boula`, `rara-ogan` — Haitian *Rara & Rada* processional ensemble (`type: rara`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
+- `luzon-dabakan`, `luzon-tongatong`, `luzon-kudyapi`, `luzon-tongali`, `luzon-balingbing` — Philippine Cordillera & Mindanao ensemble (`type: luzon`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
