@@ -5,7 +5,7 @@
     "album": "Demo Tape",
     "track": 7
   },
-  "about": "Demo Tape t7 v27 (live z129 pin d5797ca8): rolls C-Minor Dub & 2-Step (including the 23rd SDE-3000 dub-echo counter-voice across M1/M2b/M3/M4/M5b/M6) onto all 15/15 live z129 library patches via extends across tsonga-* x5 (xizambi, xipendana, mbila, xigubu, ntsomane), nubia-* x5 (waza, daluka, kisir, bangia, kashkush), and burma-* x5 (patwaing, pattala, hne, kyiwaing, walet; SDE-3000 dub delay on kyiwaing and waza/hne echo) with non-max defaults, live automation, and warm z129 master EQ.",
+  "about": "Demo Tape t7 v28 (live z129 pin d5797ca8): compositional upgrade adding 24th SDE-3000 tsonga-mbila + burma-pattala through-composed evolving dub/2-step/11-8 counterpoint voice (lifting barvariety while preserving M4 hushed dub-fog) and raising kyiwaing-sde3000 & waza-kyiwaing-chords floor across all 15/15 live z129 patches.",
   "event_stable": true,
   "tempo": [
     {
@@ -319,7 +319,7 @@
     },
     {
       "name": "dub-nubia-waza-burma-kyiwaing-chords",
-      "gain": "-8.2dB",
+      "gain": "-6.2dB",
       "pan": 0.0,
       "patch": {
         "extends": "burma-kyiwaing",
@@ -359,7 +359,7 @@
     },
     {
       "name": "dub-burma-kyiwaing-sde3000",
-      "gain": "-5.6dB",
+      "gain": "-3.2dB",
       "pan": 0.14,
       "patch": {
         "extends": "burma-kyiwaing",
@@ -918,6 +918,99 @@
         "extends": "drumbox-tr808"
       },
       "score": "F#4/0.2b@0.56 R/0.3b F#4/0.2b@0.42 R/0.3b F#4/0.2b@0.52 R/0.8b C2,D3/0.2b@0.96 R/0.3b F#4/0.2b@0.48 R/0.3b F#4/0.2b@0.54 R/0.3b C2/0.2b@0.72 R/0.05b A4/0.2b@0.50 R/0.05b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.64 R/0.3b F#4/0.2b@0.46 R/0.55b C2,D3/0.2b@0.94 R/0.55b D3/0.2b@0.52 R/0.3b F#4/0.2b@0.56 R/0.3b A4/0.2b@0.54 R/0.05b C2,F#4/0.2b@0.82 R/0.3b F#4/0.2b@0.44 R/0.8b A4/0.2b@0.52 R/0.3b C2,D3/0.2b@0.98 R/0.3b F#4/0.2b@0.48 R/0.3b D3/0.2b@0.60 R/0.3b C2/0.2b@0.74 R/0.3b F#4/0.2b@0.54 R/0.3b D3/0.2b@0.48 R/0.3b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.76 R/0.05b C2,D3/0.2b@0.96 R/0.55b F#4/0.2b@0.52 R/0.3b D3/0.2b@0.68 R/0.05b D3/0.2b@0.78 R/0.05b A4/0.2b@0.66 R/0.05b F#4/0.2b@0.56 R/0.3b F#4/0.2b@0.42 R/0.3b F#4/0.2b@0.52 R/0.8b C2,D3/0.2b@0.96 R/0.3b F#4/0.2b@0.48 R/0.3b F#4/0.2b@0.54 R/0.3b C2/0.2b@0.72 R/0.05b A4/0.2b@0.50 R/0.05b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.64 R/0.3b F#4/0.2b@0.46 R/0.55b C2,D3/0.2b@0.94 R/0.55b D3/0.2b@0.52 R/0.3b F#4/0.2b@0.56 R/0.3b A4/0.2b@0.54 R/0.05b C2,F#4/0.2b@0.82 R/0.3b F#4/0.2b@0.44 R/0.8b A4/0.2b@0.52 R/0.3b C2,D3/0.2b@0.98 R/0.3b F#4/0.2b@0.48 R/0.3b D3/0.2b@0.60 R/0.3b C2/0.2b@0.74 R/0.3b F#4/0.2b@0.54 R/0.3b D3/0.2b@0.48 R/0.3b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.76 R/0.05b C2,D3/0.2b@0.96 R/0.55b F#4/0.2b@0.52 R/0.3b D3/0.2b@0.68 R/0.05b D3/0.2b@0.78 R/0.05b A4/0.2b@0.66 R/0.05b F#4/0.2b@0.56 R/0.3b F#4/0.2b@0.42 R/0.3b F#4/0.2b@0.52 R/0.8b C2,D3/0.2b@0.96 R/0.3b F#4/0.2b@0.48 R/0.3b F#4/0.2b@0.54 R/0.3b C2/0.2b@0.72 R/0.05b A4/0.2b@0.50 R/0.05b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.64 R/0.3b F#4/0.2b@0.46 R/0.55b C2,D3/0.2b@0.94 R/0.55b D3/0.2b@0.52 R/0.3b F#4/0.2b@0.56 R/0.3b A4/0.2b@0.54 R/0.05b C2,F#4/0.2b@0.82 R/0.3b F#4/0.2b@0.44 R/0.8b A4/0.2b@0.52 R/0.3b C2,D3/0.2b@0.98 R/0.3b F#4/0.2b@0.48 R/0.3b D3/0.2b@0.60 R/0.3b C2/0.2b@0.74 R/0.3b F#4/0.2b@0.54 R/0.3b D3/0.2b@0.48 R/0.3b F#4/0.2b@0.52 R/0.55b C2/0.2b@0.76 R/0.05b C2,D3/0.2b@0.96 R/0.55b F#4/0.2b@0.52 R/0.3b D3/0.2b@0.68 R/0.05b D3/0.2b@0.78 R/0.05b A4/0.2b@0.66 R/257.05b F#4/0.2b@0.54 R/1.8b C2,D3/0.2b@0.94 R/0.8b F#4/0.2b@0.50 R/0.3b C2/0.2b@0.68 R/0.3b C2/0.2b@0.78 R/1.3b F#4/0.2b@0.48 R/0.3b D3/0.2b@0.90 R/1.05b A4/0.2b@0.52 R/0.55b F#4/0.2b@0.52 R/0.8b C2/0.2b@0.66 R/0.8b C2,D3/0.2b@0.92 R/1.3b D3/0.2b@0.56 R/0.3b F#4/0.2b@0.54 R/1.8b C2,D3/0.2b@0.94 R/0.8b F#4/0.2b@0.50 R/0.3b C2/0.2b@0.68 R/0.3b C2/0.2b@0.78 R/1.3b F#4/0.2b@0.48 R/0.3b D3/0.2b@0.90 R/1.05b A4/0.2b@0.52 R/0.55b F#4/0.2b@0.45 R/0.8b C2/0.2b@0.57 R/0.8b C2,D3/0.2b@0.79 R/1.3b D3/0.2b@0.48 R/0.3b F#4/0.2b@0.39 R/1.8b C2,D3/0.2b@0.68 R/0.8b F#4/0.2b@0.36 R/0.3b C2/0.2b@0.49 R/0.3b C2/0.2b@0.45 R/1.3b F#4/0.2b@0.28 R/0.3b D3/0.2b@0.52 R/1.05b A4/0.2b@0.30 R/0.55b F#4/0.2b@0.23 R/0.8b C2/0.2b@0.29 R/0.8b C2,D3/0.2b@0.40 R/1.3b D3/0.2b@0.25 R/12.3b"
+    },
+    {
+      "name": "dub-tsonga-mbila-burma-pattala-barvar",
+      "gain": "-4.4dB",
+      "pan": -0.26,
+      "auto": {
+        "sw": {
+          "points": [
+            [
+              "0b",
+              0.34
+            ],
+            [
+              "48b",
+              0.78
+            ],
+            [
+              "120b",
+              0.84
+            ],
+            [
+              "197b",
+              0.24
+            ],
+            [
+              "233b",
+              0.86
+            ],
+            [
+              "305b",
+              0.6
+            ],
+            [
+              "353b",
+              0.3
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "extends": "tsonga-mbila",
+        "synth": {
+          "layers": [
+            {
+              "type": "tsonga",
+              "level": 0.62,
+              "tsonga": {
+                "kind": "mbila",
+                "limpopo": {
+                  "value": 0.48,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.24
+                    }
+                  ]
+                },
+                "buzz": 0.46,
+                "bite": 0.52,
+                "calabash": 0.56,
+                "sustain": 0.58,
+                "spread": 0.54
+              }
+            },
+            {
+              "type": "burma",
+              "level": 0.54,
+              "burma": {
+                "kind": "pattala",
+                "mandalay": 0.42,
+                "sustain": 0.58,
+                "spread": 0.54,
+                "hsaing": {
+                  "value": 0.48,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.22
+                    }
+                  ]
+                },
+                "bite": 0.52,
+                "teak": 0.56
+              }
+            }
+          ],
+          "amp": "a=3ms d=165ms s=0.72 r=155ms"
+        },
+        "fx": [
+          "echobox kind=sde3000 time=0.32 feedback=0.38 mod_depth=0.26 tone=0.64 spread=0.72 mix=0.36"
+        ]
+      },
+      "score": "R/0.75b G4/0.5b@0.78 R/1.25b Eb5/0.75b@0.82 R/1b C5/0.5b@0.70 R/1b Bb4/0.5b@0.68 R/1b G4/0.5b@0.74 R/1.5b Ab4/0.75b@0.80 R/0.75b F5/0.75b@0.84 R/1b D5/0.5b@0.72 R/1b B4/0.5b@0.68 R/1b G5/0.4b@0.77 R/1.6b C5/0.5b@0.82 R/0.25b Eb5/0.5b@0.78 R/0.25b G5/0.75b@0.86 R/0.25b F4/0.75b@0.70 R/1b Ab4/0.5b@0.72 R/0.5b C5/0.75b@0.75 R/1.5b G4/0.5b@0.78 R/1.25b Eb5/0.75b@0.82 R/1b C5/0.5b@0.70 R/1b Bb4/0.5b@0.68 R/1b G4/0.5b@0.74 R/1.5b Ab4/0.75b@0.80 R/0.75b F5/0.75b@0.84 R/1b D5/0.5b@0.72 R/1b B4/0.5b@0.68 R/0.75b G5/0.4b@0.77 R/1.85b C5/0.5b@0.82 R/0.25b Eb5/0.5b@0.78 R/0.25b G5/0.75b@0.86 R/0.25b F4/0.75b@0.70 R/1b Ab4/0.5b@0.72 R/0.5b C5/0.75b@0.75 R/0.75b C5/0.4b@0.76 R/0.85b Eb5/0.4b@0.80 R/1.1b G5/0.4b@0.84 R/0.35b F5/0.4b@0.80 R/0.85b Ab5/0.4b@0.84 R/0.85b C6/0.4b@0.76 R/0.6b D5/0.4b@0.80 R/0.85b Bb5/0.4b@0.84 R/1.1b C5/0.4b@0.76 R/0.35b Eb5/0.4b@0.80 R/0.85b D5/0.4b@0.76 R/0.85b F5/0.4b@0.80 R/0.85b Ab5/0.4b@0.84 R/1.85b G5/0.4b@0.80 R/0.6b Bb5/0.4b@0.84 R/0.85b C5/0.4b@0.76 R/0.85b C6/0.4b@0.84 R/0.35b D5/0.4b@0.76 R/1.1b F5/0.4b@0.80 R/0.35b Ab5/0.4b@0.84 R/0.6b Eb5/0.4b@0.76 R/0.85b G5/0.4b@0.80 R/1.1b Bb5/0.4b@0.84 R/0.35b Ab5/0.4b@0.80 R/0.85b C6/0.4b@0.84 R/0.85b D5/0.4b@0.76 R/0.6b F5/0.4b@0.80 R/0.85b C5/0.4b@0.84 R/1.1b Eb5/0.4b@0.76 R/0.35b G5/0.4b@0.80 R/0.85b F5/0.4b@0.76 R/0.85b Ab5/0.4b@0.80 R/0.85b C6/0.4b@0.84 R/1.85b Bb5/0.4b@0.80 R/0.6b C5/0.4b@0.84 R/0.85b Eb5/0.4b@0.76 R/0.85b D5/0.4b@0.84 R/0.35b F5/0.4b@0.76 R/1.1b Ab5/0.4b@0.80 R/0.35b C6/0.4b@0.84 R/0.6b G5/0.4b@0.76 R/0.85b Bb5/0.4b@0.80 R/1.1b C5/0.4b@0.84 R/0.35b C6/0.4b@0.80 R/0.85b D5/0.4b@0.84 R/0.85b F5/0.4b@0.76 R/0.6b Ab5/0.4b@0.80 R/0.85b Eb5/0.4b@0.84 R/1.1b G5/0.4b@0.76 R/0.35b Bb5/0.4b@0.80 R/0.85b Ab5/0.4b@0.76 R/0.85b C6/0.4b@0.80 R/0.85b D5/0.4b@0.84 R/1.85b C5/0.4b@0.80 R/0.6b Eb5/0.4b@0.84 R/0.85b G5/0.4b@0.76 R/0.85b F5/0.4b@0.84 R/0.35b Ab5/0.4b@0.76 R/1.1b C6/0.4b@0.80 R/0.35b D5/0.4b@0.84 R/0.1b F4/0.5b@0.74 R/1b Bb4/0.5b@0.78 R/1b Eb5/0.5b@0.82 R/1b G4/0.5b@0.74 R/1b Ab4/0.5b@0.74 R/1b D5/0.5b@0.78 R/1b F4/0.5b@0.82 R/0.75b Bb4/0.5b@0.74 R/1.25b C5/0.5b@0.74 R/0.75b F5/0.5b@0.78 R/1b Ab4/0.5b@0.82 R/0.25b D5/0.5b@0.74 R/0.5b Eb5/0.5b@0.74 R/1b G4/0.5b@0.78 R/1b C5/0.5b@0.82 R/1b F5/0.5b@0.74 R/1b F4/0.5b@0.74 R/1b Bb4/0.5b@0.78 R/1b Eb5/0.5b@0.82 R/0.75b G4/0.5b@0.74 R/1.25b Ab4/0.5b@0.74 R/0.75b D5/0.5b@0.78 R/1b F4/0.5b@0.82 R/0.25b Bb4/0.5b@0.74 R/0.5b C5/0.5b@0.74 R/1b F5/0.5b@0.78 R/1b Ab4/0.5b@0.82 R/1b D5/0.5b@0.74 R/1b Eb5/0.5b@0.74 R/1b G4/0.5b@0.78 R/1b C5/0.5b@0.82 R/0.75b F5/0.5b@0.74 R/1.25b F4/0.5b@0.74 R/0.75b Bb4/0.5b@0.78 R/1b Eb5/0.5b@0.82 R/0.25b G4/0.5b@0.74 R/0.5b Ab4/0.5b@0.74 R/1b D5/0.5b@0.78 R/1b F4/0.5b@0.82 R/1b Bb4/0.5b@0.74 R/1b C5/0.5b@0.74 R/1b F5/0.5b@0.78 R/1b Ab4/0.5b@0.82 R/0.75b D5/0.5b@0.74 R/1.25b Eb5/0.5b@0.74 R/0.75b G4/0.5b@0.78 R/1b C5/0.5b@0.82 R/0.25b F5/0.5b@0.74 R/0.5b F4/0.5b@0.74 R/1b Bb4/0.5b@0.78 R/1b Eb5/0.5b@0.82 R/1b G4/0.5b@0.74 R/1b Ab4/0.5b@0.74 R/1b D5/0.5b@0.78 R/1b F4/0.5b@0.82 R/0.75b Bb4/0.5b@0.74 R/36.5b C6/0.45b@0.78 R/0.8b Bb5/0.45b@0.81 R/0.8b Ab5/0.45b@0.84 R/1.8b Ab5/0.45b@0.81 R/0.55b G5/0.45b@0.84 R/0.8b F5/0.45b@0.78 R/0.8b F5/0.45b@0.84 R/0.3b Eb5/0.45b@0.78 R/1.05b D5/0.45b@0.81 R/0.3b C5/0.45b@0.84 R/0.55b D5/0.45b@0.78 R/0.8b C5/0.45b@0.81 R/1.05b C6/0.45b@0.84 R/0.3b C6/0.45b@0.81 R/0.8b Bb5/0.45b@0.84 R/0.8b Ab5/0.45b@0.78 R/0.55b G5/0.45b@0.81 R/0.8b Ab5/0.45b@0.84 R/1.05b G5/0.45b@0.78 R/0.3b F5/0.45b@0.81 R/0.8b F5/0.45b@0.78 R/0.8b Eb5/0.45b@0.81 R/0.8b D5/0.45b@0.84 R/1.8b D5/0.45b@0.81 R/0.55b C5/0.45b@0.84 R/0.8b C6/0.45b@0.78 R/0.8b C6/0.45b@0.84 R/0.3b Bb5/0.45b@0.78 R/1.05b Ab5/0.45b@0.81 R/0.3b G5/0.45b@0.84 R/0.55b Ab5/0.45b@0.78 R/0.8b G5/0.45b@0.81 R/1.05b F5/0.45b@0.84 R/0.3b F5/0.45b@0.81 R/0.8b Eb5/0.45b@0.84 R/0.8b D5/0.45b@0.78 R/0.55b C5/0.45b@0.81 R/0.8b D5/0.45b@0.84 R/1.05b C5/0.45b@0.78 R/0.3b C6/0.45b@0.81 R/0.8b C6/0.45b@0.78 R/0.8b Bb5/0.45b@0.81 R/0.8b Ab5/0.45b@0.84 R/1.8b Ab5/0.45b@0.81 R/0.55b G5/0.45b@0.84 R/0.8b F5/0.45b@0.78 R/0.8b F5/0.45b@0.84 R/0.3b Eb5/0.45b@0.78 R/1.05b D5/0.45b@0.81 R/0.3b C5/0.45b@0.84 R/0.55b D5/0.45b@0.78 R/0.8b C5/0.45b@0.81 R/1.05b C6/0.45b@0.84 R/0.3b C6/0.45b@0.81 R/0.8b Bb5/0.45b@0.84 R/0.8b Ab5/0.45b@0.78 R/0.55b G5/0.45b@0.81 R/0.8b Ab5/0.45b@0.84 R/1.05b G5/0.45b@0.78 R/0.3b F5/0.45b@0.81 R/1.8b Ab4/0.75b@0.80 R/0.75b F5/0.75b@0.80 R/1b D5/0.5b@0.76 R/1b B4/0.5b@0.76 R/1b G5/0.4b@0.76 R/1.6b C5/0.5b@0.72 R/0.25b Eb5/0.5b@0.72 R/0.25b G5/0.75b@0.72 R/0.25b F4/0.75b@0.68 R/1b Ab4/0.5b@0.68 R/0.5b C5/0.75b@0.68 R/1.25b G4/0.5b@0.64 R/1.25b Eb5/0.75b@0.64 R/1b C5/0.5b@0.60 R/1b Bb4/0.5b@0.60 R/1b G4/0.5b@0.60 R/1.5b Ab4/0.75b@0.56 R/0.75b F5/0.75b@0.56 R/1b D5/0.5b@0.52 R/1b B4/0.5b@0.52 R/1b G5/0.4b@0.52 R/1.6b C5/0.5b@0.48 R/0.25b Eb5/0.5b@0.48 R/0.25b G5/0.75b@0.48 R/12.25b"
     },
     {
       "name": "twostep-kit-compex",

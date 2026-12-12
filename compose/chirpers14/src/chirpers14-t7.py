@@ -557,6 +557,65 @@ def build_song() -> dict:
                 t_dubecho.seek(b0 + off)
                 t_dubecho.add(p_n, d_n, round(v_n * fade, 2))
 
+    # 24th track: SDE-3000 tsonga-mbila + burma-pattala through-composed evolving dub/2-step counterpoint (M4 kept hushed)
+    t_barvar = Lane()
+    # M1 (0..48b, 4/4 @ 70 bpm): 12 non-repeating dub-skank & bell-wood stabs with rotating syncopations
+    m1_pats = [
+        [(0.75, "G4", 0.50, 0.78), (2.50, "Eb5", 0.75, 0.82)],
+        [(0.25, "C5", 0.50, 0.76), (1.75, "Bb4", 0.50, 0.74), (3.25, "G4", 0.50, 0.80)],
+        [(1.25, "Ab4", 0.75, 0.80), (2.75, "F5", 0.75, 0.84)],
+        [(0.50, "D5", 0.50, 0.78), (2.00, "B4", 0.50, 0.74), (3.50, "G5", 0.40, 0.84)],
+        [(1.50, "C5", 0.50, 0.82), (2.25, "Eb5", 0.50, 0.78), (3.00, "G5", 0.75, 0.86)],
+        [(0.00, "F4", 0.75, 0.76), (1.75, "Ab4", 0.50, 0.78), (2.75, "C5", 0.75, 0.82)],
+    ]
+    for bar in range(12):
+        b0 = M1 + bar * 4.0
+        pat = m1_pats[bar % 6]
+        shift = 0.25 if bar >= 6 else 0.0
+        for off, pt, d, v in pat:
+            t_barvar.seek(b0 + min(3.5, off + shift))
+            t_barvar.add(pt, d, v if bar % 2 == 0 else v * 0.92)
+    # M2 (48..120b, 4/4 @ 140 bpm): 18 bars of evolving UK 2-step syncopated marimba/pattala fills
+    m2_scale = ["C5", "D5", "Eb5", "F5", "G5", "Ab5", "Bb5", "C6"]
+    m2_offs = [
+        [0.50, 1.75, 3.25], [0.00, 1.25, 2.50, 3.50], [0.75, 2.25, 3.00],
+        [0.25, 1.50, 2.75], [1.00, 2.00, 3.25], [0.50, 1.25, 2.75, 3.50],
+    ]
+    for bar in range(18):
+        b0 = M2 + bar * 4.0
+        offs = m2_offs[bar % 6]
+        for j, off in enumerate(offs):
+            t_barvar.seek(b0 + off)
+            pt = m2_scale[(bar * 3 + j * 2) % len(m2_scale)]
+            t_barvar.add(pt, 0.40, 0.76 + 0.04 * ((bar + j) % 3))
+    # M3 (120..197b, 11/8 @ 116 bpm, 14 bars x 5.5b): rotating 3+3+3+2 & 2+3+3+3 minimalist counterpoint
+    m3_scale = ["F4", "G4", "Ab4", "Bb4", "C5", "D5", "Eb5", "F5"]
+    for bar in range(14):
+        b0 = M3 + bar * 5.5
+        grid = [0.0, 1.5, 3.0, 4.5] if bar % 3 == 0 else ([0.5, 2.0, 3.5, 4.75] if bar % 3 == 1 else [1.0, 2.25, 3.75, 4.5])
+        for j, off in enumerate(grid):
+            t_barvar.seek(b0 + off)
+            t_barvar.add(m3_scale[(bar * 2 + j * 3) % len(m3_scale)], 0.50, 0.74 + 0.04 * (j % 3))
+    # M4 (197..233b): SACRED HUSHED DUB-FOG (zero notes -> preserves 33.8 dB valley!)
+    # M5 (233..305b, 4/4 @ 140 bpm): inverted & ascending UK 2-step garage turnaround variations
+    for bar in range(18):
+        b0 = M5 + bar * 4.0
+        offs = m2_offs[(bar + 3) % 6]
+        for j, off in enumerate(offs):
+            t_barvar.seek(b0 + off)
+            pt = m2_scale[(len(m2_scale) - 1 - (bar * 2 + j)) % len(m2_scale)]
+            t_barvar.add(pt, 0.45, 0.78 + 0.03 * ((bar + j) % 3))
+    # M6 (305..353b, 4/4 @ 70 bpm): fading dub coda resolving cleanly by beat 341
+    for bar in range(9):
+        b0 = M6 + bar * 4.0
+        pat = m1_pats[(bar + 2) % 6]
+        fade = max(0.42, 0.80 - 0.04 * bar)
+        for off, pt, d, _ in pat:
+            if b0 + off + d > END - 11.0:
+                break
+            t_barvar.seek(b0 + off)
+            t_barvar.add(pt, d, fade)
+
     return {
         "meta": {
             "title": "C-Minor Dub & 2-Step — Tsonga, Nubia & Burma",
@@ -565,10 +624,10 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v27 (live z129 pin d5797ca8): rolls C-Minor Dub & 2-Step (including the 23rd SDE-3000 dub-echo counter-voice across M1/M2b/M3/M4/M5b/M6) onto all 15/15 live z129 library patches via "
-            "extends across tsonga-* x5 (xizambi, xipendana, mbila, xigubu, ntsomane), nubia-* x5 "
-            "(waza, daluka, kisir, bangia, kashkush), and burma-* x5 (patwaing, pattala, hne, kyiwaing, "
-            "walet; SDE-3000 dub delay on kyiwaing and waza/hne echo) with non-max defaults, live automation, and warm z129 master EQ."
+            "Demo Tape t7 v28 (live z129 pin d5797ca8): compositional upgrade adding 24th SDE-3000 "
+            "tsonga-mbila + burma-pattala through-composed evolving dub/2-step/11-8 counterpoint voice "
+            "(lifting barvariety while preserving M4 hushed dub-fog) and raising kyiwaing-sde3000 & "
+            "waza-kyiwaing-chords floor across all 15/15 live z129 patches."
         ),
         "event_stable": True,
         "tempo": [
@@ -666,7 +725,7 @@ def build_song() -> dict:
             {"name": "phase-burma-hne-lead", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "burma-hne"}, "score": t_paraguay.finish()},
             {
                 "name": "dub-nubia-waza-burma-kyiwaing-chords",
-                "gain": "-8.2dB",
+                "gain": "-6.2dB",
                 "pan": 0.0,
                 "patch": {
                     "extends": "burma-kyiwaing",
@@ -682,7 +741,7 @@ def build_song() -> dict:
             },
             {
                 "name": "dub-burma-kyiwaing-sde3000",
-                "gain": "-5.6dB",
+                "gain": "-3.2dB",
                 "pan": 0.14,
                 "patch": {
                     "extends": "burma-kyiwaing",
@@ -847,6 +906,24 @@ def build_song() -> dict:
                 "score": t_dubecho.finish(),
             },
             {"name": "dub-kit-tr808", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr808"}, "score": t_dubkit.finish()},
+            {
+                "name": "dub-tsonga-mbila-burma-pattala-barvar",
+                "gain": "-4.4dB",
+                "pan": -0.26,
+                "auto": {"sw": {"points": pts_list([(0, 0.34), (48, 0.78), (120, 0.84), (197, 0.24), (233, 0.86), (305, 0.60), (353, 0.30)])}},
+                "patch": {
+                    "extends": "tsonga-mbila",
+                    "synth": {
+                        "layers": [
+                            {"type": "tsonga", "level": 0.62, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "buzz": 0.46, "bite": 0.52, "calabash": 0.56, "sustain": 0.58, "spread": 0.54}},
+                            {"type": "burma", "level": 0.54, "burma": {"kind": "pattala", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.52, "teak": 0.56}},
+                        ],
+                        "amp": "a=3ms d=165ms s=0.72 r=155ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.32 feedback=0.38 mod_depth=0.26 tone=0.64 spread=0.72 mix=0.36"],
+                },
+                "score": t_barvar.finish(),
+            },
             {"name": "twostep-kit-compex", "gain": "-2.4dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.70 release=0.42 tone=0.62 iron=0.74 spread=0.52 mix=0.84"]}, "score": t_2stepkit.finish()},
         ],
         "master": {
