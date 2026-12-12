@@ -1000,3 +1000,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v41 (live z134 pin `6c0c3f13`, Draft 1 `c5b61fa245d33cce`, 0 discarded drafts)
 - Rolled all 22 acoustic tracks onto all 15/15 live z134 library patches via `extends` (`kerala-*` x5, `minho-*` x5, `axum-*` x5; 0 legacy layers), preserving the 5:4 fifth-dyad polymeter cycle, S2 9/8 hemiola, and S5b SDE-3000 echo pulse.
 - First-shot s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 2.27 dB, distinct 0.567/0.562, barvariety 98.7/97.1, levels 100.0/100.0 (crest 11.57/11.56 dB, lufs -13.7, pinned_run 1), polymeter 60.5/61.7 (eff_z 1.91/1.92), last2s -240.0 dBFS, modlint 0, 0/23 buried (floor -19.1, next -18.4).
+
+### chirpers14-t7 v35 (live z134 pin `6c0c3f13`, Draft 1 `3f169475de4474f4`, 0 discarded drafts)
+- Rolled all 22 acoustic tracks onto all 15/15 live z134 library patches via `extends` (`kerala-*` x5, `minho-*` x5, `axum-*` x5; 0 legacy layers), preserving SDE-3000 dub delay on tracks 8, 21 and 23 and TR-808/TR-909 Compex kits on tracks 22 and 24.
+- First-shot s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.37 dB, distinct 0.582/0.584, barvariety 100.0/100.0, levels 100.0/100.0 (crest 11.94/11.92 dB, lufs -15.1), polymeter 100.0/100.0 (eff_z 3.35/3.04), last2s -240.0 dBFS, modlint 0, 0/24 buried (floor -16.0, next -15.5). Completes 4/4 chirper-zero Demo Tape tracks on live z134.
