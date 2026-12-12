@@ -1,0 +1,23 @@
+{
+  "about": "Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "guarani",
+        "guarani": {
+          "kind": "mimby",
+          "guarani": 0.54,
+          "takuara": 0.58,
+          "bite": 0.48,
+          "parana": 0.5,
+          "sustain": 0.7,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=14ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.8dB"
+  ]
+}

@@ -1692,3 +1692,11 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `toraja-gandang`, `toraja-pompang`, `toraja-gesok`, `toraja-lembang`, `toraja-karombi` — South Sulawesi Tana Toraja highland ceremonial ensemble (`type: toraja`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
 - `sami-goavddis`, `sami-fadno`, `sami-boska`, `sami-guovssahas`, `sami-riemna` — Fennoscandian Sapmi Joik & Goavddis ensemble (`type: sami`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
 - `assam-bihudhol`, `assam-tokari`, `assam-pepa`, `assam-xutuli`, `assam-bhortaal` — Northeast Indian Assamese Bihu & Majuli Satra ensemble (`type: assam`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
+
+### z136 calibrated library patches — `guarani` (5 patches, calibrated on live pin `4c385b65`)
+- `patches/guarani-anggua.yaml`: `-0.8dB` (cal rms `-19.00 dB`, pk `-9.16 dB`)
+- `patches/guarani-gualambau.yaml`: `+1.1dB` (cal rms `-18.99 dB`, pk `-9.80 dB`)
+- `patches/guarani-mbaraka.yaml`: `+0.2dB` (cal rms `-19.03 dB`, pk `-10.02 dB`)
+- `patches/guarani-mimby.yaml`: `-0.8dB` (cal rms `-18.97 dB`, pk `-15.23 dB`)
+- `patches/guarani-takuapu.yaml`: `-0.9dB` (cal rms `-19.02 dB`, pk `-9.66 dB`)
+- `libguard.py` against 285 registered songs: no other song changes.

@@ -1,0 +1,23 @@
+{
+  "about": "Ceremonial takuara bamboo earth-stamping tube (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "guarani",
+        "guarani": {
+          "kind": "takuapu",
+          "guarani": 0.54,
+          "takuara": 0.6,
+          "bite": 0.54,
+          "parana": 0.46,
+          "sustain": 0.64,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=210ms s=0.66 r=170ms"
+  },
+  "fx": [
+    "gain gain=-0.9dB"
+  ]
+}

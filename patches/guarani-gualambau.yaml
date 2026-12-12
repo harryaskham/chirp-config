@@ -1,0 +1,23 @@
+{
+  "about": "Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "guarani",
+        "guarani": {
+          "kind": "gualambau",
+          "guarani": 0.56,
+          "takuara": 0.58,
+          "bite": 0.52,
+          "parana": 0.48,
+          "sustain": 0.72,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=210ms s=0.74 r=180ms"
+  },
+  "fx": [
+    "gain gain=+1.1dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Carved ceremonial porongo gourd rattle with pitched chamber (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "guarani",
+        "guarani": {
+          "kind": "mbaraka",
+          "guarani": 0.56,
+          "takuara": 0.56,
+          "bite": 0.54,
+          "parana": 0.5,
+          "sustain": 0.7,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=4ms d=210ms s=0.74 r=180ms"
+  },
+  "fx": [
+    "gain gain=+0.2dB"
+  ]
+}
