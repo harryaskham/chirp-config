@@ -75,7 +75,7 @@ tracks = [
     # 1. Bass & low ritual percussion: cumbia-tambora, palmwine-gome, forro-zabumba, mapuche-erke
     {
         "name": "nyabinghi_rumbabox_bass",
-        "patch": "newar-dhime",
+        "patch": "ituri-molimo",
         "gain": "-5.5dB",
         "score": (
             rest(30)
@@ -89,7 +89,7 @@ tracks = [
     },
     {
         "name": "garifuna_segunda_bass",
-        "patch": "santal-tumdak",
+        "patch": "ituri-limbindi",
         "gain": "-7.0dB",
         "score": (
             "Eb1/6b@0.82 Bb1/6b@0.80 Db1/6b@0.80 Ab1/6b@0.80 C2/6b@0.80 "
@@ -101,13 +101,13 @@ tracks = [
     },
     {
         "name": "occitania_bodega_pulse",
-        "patch": "zapin-rebana",
+        "patch": "dagomba-gungon",
         "gain": "-8.0dB",
         "score": rest(60) + B_BASS_72 + rest(108) + B_BASS_72 + rest(48),
     },
     {
         "name": "nyabinghi_akete_pedal",
-        "patch": "newar-khin",
+        "patch": "udmurt-dumbyr",
         "gain": "-9.5dB",
         "score": (
             rest(30)
@@ -120,7 +120,7 @@ tracks = [
     # 2. Primary motif duet in A, hushed D, A2' & Coda: forro-sanfona + forro-rabeca + cumbia-gaitahembra
     {
         "name": "nyabinghi_funde_motif",
-        "patch": "zapin-rebana",
+        "patch": "dagomba-gungon",
         "gain": "-8.0dB",
         "score": (
             A_MOTIF_60
@@ -136,7 +136,7 @@ tracks = [
     },
     {
         "name": "occitania_boha_a",
-        "patch": "newar-dapha",
+        "patch": "dagomba-goje",
         "gain": "-8.5dB",
         "score": (
             "Eb4/2b@0.82 F4/1b@0.78 G4/2b@0.84 Bb4/1b@0.86 C5/3b@0.86 Bb4/3b@0.82 "
@@ -151,14 +151,14 @@ tracks = [
     },
     {
         "name": "occitania_tamborn_ac",
-        "patch": "zapin-marwas",
+        "patch": "dagomba-brekete",
         "gain": "-9.0dB",
         "score": "Eb4/10b@0.56 Db4/10b@0.54 C4/10b@0.56 " + rest(102) + C_MEL_60 + rest(144) + "Eb4/12b@0.48 Eb4/12b@0.38 ",
     },
     # 3. Harmonic harp-lute & horns across A2, B, C, B', A2': palmwine-seprewa, mapuche-trutruka, palmwine-algaita
     {
         "name": "garifuna_primera_chords",
-        "patch": "santal-tamak",
+        "patch": "udmurt-kubyz",
         "gain": "-8.0dB",
         "score": (
             rest(30)
@@ -173,76 +173,76 @@ tracks = [
     },
     {
         "name": "nyabinghi_abeng_b",
-        "patch": "santal-tirio",
+        "patch": "udmurt-krez",
         "gain": "-9.5dB",
         "score": rest(60) + B_STAB_72 + rest(108) + B_STAB_72 + rest(48),
     },
     {
         "name": "occitania_galoubet_b",
-        "patch": "newar-bhusya",
+        "patch": "udmurt-tangyra",
         "gain": "-10.5dB",
         "score": rest(60) + B_RIFF_72 + rest(108) + B_RIFF_72 + rest(48),
     },
     # 4. Reed/flute winds in B/C/B': cumbia-canademillo, forro-pifano, mapuche-pifilka
     {
         "name": "garifuna_wadabagei_b_bc",
-        "patch": "santal-banam",
+        "patch": "ituri-ngombi",
         "gain": "-10.5dB",
         "score": rest(60) + B_HIGH_72 + C_CHORD_60 + rest(48) + B_HIGH_72 + rest(48),
     },
     {
         "name": "garifuna_sisira_c_c",
-        "patch": "newar-mwali",
+        "patch": "udmurt-chipchirgan",
         "gain": "-10.5dB",
         "score": rest(132) + C_MEL_60 + rest(168),
     },
     {
         "name": "occitania_galoubet_c_b",
-        "patch": "zapin-serunai",
+        "patch": "ituri-hindewhu",
         "gain": "-11.5dB",
         "score": rest(60) + B_SYNC_72 + rest(108) + B_SYNC_72 + rest(48),
     },
     # 5. Talking drums & kettle drums: cumbia-alegre, palmwine-atumpan, mapuche-kultrun
     {
         "name": "garifuna_wadabagei_bc",
-        "patch": "zapin-gambus",
+        "patch": "dagomba-kologo",
         "gain": "-8.5dB",
         "score": rest(30) + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 5) + B_909_72 + C_MP_60 + rest(48) + B_909_72 + ("Eb2/1.5b@0.74 Bb2/1.5b@0.70 G2/1.5b@0.72 Bb2/1.5b@0.70 " * 4) + rest(24),
     },
     {
         "name": "occitania_graile_b",
-        "patch": "zapin-marwas",
+        "patch": "dagomba-brekete",
         "gain": "-9.0dB",
         "score": rest(60) + B_PERC_72 + rest(108) + B_PERC_72 + rest(48),
     },
     {
         "name": "nyabinghi_repeater_ac",
-        "patch": "zapin-canang",
+        "patch": "dagomba-dawuro",
         "gain": "-9.0dB",
         "score": rest(30) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 5) + rest(252) + ("Eb3/1.5b@0.76 Bb3/1.5b@0.70 G3/1.5b@0.72 Bb3/1.5b@0.74 " * 4) + rest(24),
     },
     # 6. Top percussion & shimmer: cumbia-guache, palmwine-axatse, forro-triangulo, mapuche-kaskawilla
     {
         "name": "garifuna_carapacho_b",
-        "patch": "newar-dapha",
+        "patch": "dagomba-goje",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(108) + ("r/4b Eb4/0.5b@0.72 r/4.5b " * 8) + rest(48),
     },
     {
         "name": "nyabinghi_repeater_hi_b",
-        "patch": "santal-jhalka",
+        "patch": "ituri-mongungu",
         "gain": "-11.5dB",
         "score": rest(60) + ("r/8b Eb5/1b@0.74 " * 8) + rest(108) + ("r/8b Eb5/1b@0.74 " * 8) + rest(48),
     },
     {
         "name": "garifuna_sisira_c",
-        "patch": "santal-jhalka",
+        "patch": "ituri-mongungu",
         "gain": "-12.0dB",
         "score": rest(132) + ("r/3b Eb5/0.5b@0.72 r/2.5b " * 10) + rest(168),
     },
     {
         "name": "garifuna_carapacho_b_b",
-        "patch": "zapin-serunai",
+        "patch": "ituri-hindewhu",
         "gain": "-12.0dB",
         "score": rest(60) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(108) + ("r/2b Bb4/0.5b@0.70 r/6.5b " * 8) + rest(48),
     },
