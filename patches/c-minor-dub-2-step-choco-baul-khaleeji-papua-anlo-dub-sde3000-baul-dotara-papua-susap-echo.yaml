@@ -1,0 +1,65 @@
+{
+ "about": "Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Choco, Baul, Khaleeji, Papua & Anlo v30 (track dub-sde3000-baul-dotara-papua-susap-echo): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`x`): give the track that plays it `auto: {x: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.42,
+   "kind": "sde3000",
+   "mix": 0.4,
+   "mod_depth": 0.28,
+   "time": 0.36,
+   "tone": 0.64,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "baul": {
+     "baul": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.x"
+       }
+      ],
+      "value": 0.46
+     },
+     "bite": 0.5,
+     "spread": 0.54,
+     "sustain": 0.58
+    },
+    "level": 0.6,
+    "type": "baul"
+   },
+   {
+    "level": 0.54,
+    "papua": {
+     "bite": 0.5,
+     "formant": 0.54,
+     "kind": "susap",
+     "sepik": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.x"
+       }
+      ],
+      "value": 0.46
+     },
+     "spread": 0.54,
+     "sustain": 0.58
+    },
+    "type": "papua"
+   }
+  ]
+ }
+}
