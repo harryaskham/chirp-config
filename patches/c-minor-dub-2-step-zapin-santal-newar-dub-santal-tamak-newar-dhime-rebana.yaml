@@ -1,0 +1,51 @@
+{
+ "about": "Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Zapin, Santal & Newar v32 (track dub-santal-tamak-newar-dhime-rebana): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "160ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "santal": {
+     "bite": 0.52,
+     "kind": "tamak",
+     "skin": 0.48,
+     "sohrae": 0.54,
+     "spread": 0.42,
+     "sustain": 0.58
+    },
+    "type": "santal"
+   },
+   {
+    "level": 0.52,
+    "newar": {
+     "bite": 0.52,
+     "brass": 0.54,
+     "jatra": 0.52,
+     "spread": 0.5,
+     "sustain": 0.56
+    },
+    "type": "newar"
+   },
+   {
+    "level": 0.46,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.5,
+     "joget": 0.5,
+     "johor": 0.4,
+     "merbau": 0.54,
+     "spread": 0.46,
+     "sustain": 0.56
+    }
+   }
+  ]
+ }
+}

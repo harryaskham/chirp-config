@@ -1,0 +1,66 @@
+{
+ "about": "Small double-headed Malay hand percussion drum snapped in interlocking zapin rhythms. BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Zapin, Santal & Newar v32 (track dub-zapin-canang-santal-tumdak-barvar): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.38,
+   "kind": "sde3000",
+   "mix": 0.36,
+   "mod_depth": 0.26,
+   "time": 0.32,
+   "tone": 0.64,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.52,
+     "joget": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "kind": "canang",
+     "merbau": 0.56,
+     "spread": 0.54,
+     "sustain": 0.58
+    }
+   },
+   {
+    "level": 0.54,
+    "santal": {
+     "bite": 0.52,
+     "skin": 0.54,
+     "sohrae": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.48
+     },
+     "spread": 0.52,
+     "sustain": 0.58
+    },
+    "type": "santal"
+   }
+  ]
+ }
+}
