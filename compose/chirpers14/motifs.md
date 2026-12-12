@@ -960,3 +960,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Rolled all 21 acoustic tracks onto 15/15 live z133 modes: `udmurt-*` x5 via `extends` (`krez`, `kubyz`, `dumbyr`, `chipchirgan`, `tangyra`), `ituri` x5 (`molimo`, `limbindi`, `ngombi`, `hindewhu`, `mongungu`), and `dagomba` x5 (`gungon`, `brekete`, `kologo`, `goje`, `dawuro`); 0 legacy layers.
 - Deployed all 5 calibrated `patches/udmurt-*.yaml` (`libguard.py`: `no other song changes` across 285 registered songs).
 - Discarded Draft 1 (`3b3050ade4fe5bd6`, 99.53/99.53 on cohesion 3.28 dB) and Draft 2 (`7d3e780f2c1a3076`, 99.55/99.55 on cohesion 3.27 dB); Draft 3 retilted master EQ with narrow notches at 342/749 Hz plus brekete/dawuro trims for 100.00/100.00, cohesion 2.18/2.19 dB, distinct 0.605/0.601, barvariety 100.0/100.0, polymeter 100.0/100.0 (2.58/2.54), crest 9.66/9.67 dB, 0/22 buried (floor -22.4, next -19.5), modlint 0.
+
+### chirpers14-t3 v46 (live z133 pin `703e1824`, Draft 2 `1c22d41dcf490bc8`)
+- Rolled all 21 acoustic tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy layers).
+- Discarded Draft 1 (`06ce96bd1136b463`, 99.70/99.83 on distinct 0.863/0.857); Draft 2 retilted master EQ (taming 130-400 Hz z132 boosts, narrow notches at 749/1200 Hz, easing highshelf cuts) for 100.00/100.00, 0 ON THE EDGE, cohesion 2.68/2.69 dB, distinct 0.819/0.817, barvariety 100.0/100.0, polymeter 100.0/100.0 (3.84/3.70), crest 10.48/10.47 dB, last2s -240.0 dBFS, 0/22 buried (floor -19.8, next -18.3), modlint 0.
