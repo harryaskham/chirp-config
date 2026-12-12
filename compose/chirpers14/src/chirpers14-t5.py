@@ -468,7 +468,7 @@ def build_song() -> dict:
             p = rh if (m == 1 and k in (3, 7)) else (r5 if (m == 2 and k in (4, 6)) else ((rh if k != 5 else r5) if (m == 3 and k in (2, 5, 7)) else r))
             t_bass.seek(b0 + k * 0.5)
             t_bass.add(p, 0.42, 0.88 if k % 2 == 0 else 0.74)
-    for bar in range(16):
+    for bar in range(8):
         b0 = S3 + bar * 4
         r = ["G1", "F1", "C2", "D2"][(bar // 2) % 4]
         rh, r5 = hi_b[r], fifth_b[r]
@@ -486,14 +486,14 @@ def build_song() -> dict:
             t_bass.seek(b0 + k * 0.5)
             t_bass.add(p, 0.42, 0.88 if k % 2 == 0 else 0.74)
 
-    def add_motorik(start: float) -> None:
+    def add_motorik(start: float, bars: int = 16) -> None:
         pats = [
             [(0.0, "C2", 0.96), (0.5, "C2,F#4", 0.76), (1.0, "D3", 0.94), (1.5, "C2,F#4", 0.80), (2.0, "C2", 0.94), (2.75, "C2", 0.74), (3.0, "D3", 0.96), (3.5, "A4", 0.66)],
             [(0.0, "C2", 0.94), (0.5, "F#4", 0.64), (1.0, "D3,F#4", 0.92), (1.5, "C2", 0.80), (2.0, "C2,F#4", 0.94), (2.5, "F#4", 0.60), (3.0, "D3", 0.96), (3.5, "C2,F#4", 0.72)],
             [(0.0, "C2,A4", 0.98), (0.75, "C2", 0.70), (1.0, "D3", 0.94), (1.5, "C2,F#4", 0.84), (2.0, "C2", 0.92), (2.5, "A4", 0.66), (2.75, "C2", 0.78), (3.0, "D3", 0.96)],
             [(0.0, "C2", 0.96), (0.5, "C2,F#4", 0.78), (1.0, "D3", 0.96), (1.5, "C2,F#4", 0.82), (2.0, "C2", 0.94), (2.5, "D3", 0.74), (3.0, "D3,A4", 0.98), (3.5, "D3", 0.80), (3.75, "C2", 0.70)],
         ]
-        for bar in range(16):
+        for bar in range(bars):
             b0 = start + bar * 4
             for off, p, v in pats[bar % 4]:
                 t_kit.seek(b0 + off)
@@ -514,7 +514,7 @@ def build_song() -> dict:
 
     add_motorik(S1)
     add_carnival(S2, 16)
-    add_motorik(S3)
+    add_motorik(S3, 8)
     add_motorik(S5)
     add_carnival(S6, 11)
 
@@ -587,13 +587,13 @@ def build_song() -> dict:
         t_sde.add(hi, 0.75, 0.84 if bar % 2 == 0 else 0.76)
         t_sde.seek(b0 + 2.25)
         t_sde.add(lo, 0.75, 0.78 if bar % 2 == 0 else 0.70)
-    # S3b (168..200b, 4/4): distinct E-Dorian chromatic reed fanfare differentiating S3b
-    s3_fan = [("E5", 0.75, 0.86), ("G5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("B5", 1.00, 0.86),
-              ("A5", 0.50, 0.80), ("G5", 0.75, 0.82), ("F#5", 1.00, 0.78)]
-    for bar in range(8, 16, 2):
-        t_sde.seek(S3 + bar * 4 + 0.5)
-        for pt, d, v in s3_fan:
-            t_sde.add(pt, d, v)
+    # S3b (168..200b, 4/4): bold E-Dorian / Bb-tritone chromatic reed fanfare differentiating S3b
+    s3_fan = [("E5,B5", 0.75, 0.90), ("G5,D6", 0.50, 0.86), ("A#5,E6", 0.75, 0.92), ("B5,F#6", 1.00, 0.90),
+              ("A5,D6", 0.50, 0.84), ("G5,C#6", 0.75, 0.86), ("F#5,B5", 1.00, 0.82)]
+    for bar in range(8, 16):
+        t_sde.seek(S3 + bar * 4 + (0.25 if bar % 2 == 0 else 0.75))
+        for pt, d, v in s3_fan[:5 if bar % 2 == 1 else 7]:
+            t_sde.add(pt, d * 0.75, v)
     # S6 (320..374b, 9/8 coda): closing 2:3 hemiola echo cadence resolving by 361b
     for bar in range(2, 9):
         b0 = S6 + bar * 4.5
@@ -612,10 +612,10 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v37 (live z132 pin 437cee43): rolls all 22 acoustic tracks onto all 15/15 "
-            "newly live z132 modes across santal-* x5 (tumdak, tamak, banam, tirio, jhalka via extends), "
-            "zapin x5 (rebana, marwas, gambus, serunai, canang), and newar x5 (dhime, khin, dapha, "
-            "mwali, bhusya) with 0 legacy layers, keeping the 5-against-4 (2.5-beat) polymeter cycle."
+            "Demo Tape t5 v38 (live z132 pin 437cee43): polish round retilting the z132 master EQ from "
+            "the 40-band album profile diff and deepening the S3b E-Dorian chromatic reed fanfare to pull "
+            "recurrence share cleanly off the 0.70 ceiling while keeping all 15/15 live z132 modes "
+            "(santal-* x5, zapin-* x5, newar-* x5; 0 legacy layers) and the 5-against-4 polymeter cycle."
         ),
         "event_stable": True,
         "tempo": [
@@ -895,15 +895,16 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-6.4dB",
+                "gain gain=-6.2dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+14.8dB",
-                "filter kind=peak cutoff=74Hz q=1.55 gain=-5.8dB",
-                "filter kind=peak cutoff=130Hz q=0.90 gain=+2.8dB",
-                "filter kind=peak cutoff=600Hz q=0.65 gain=+4.8dB",
-                "filter kind=peak cutoff=1350Hz q=0.90 gain=+3.0dB",
+                "filter kind=lowshelf cutoff=155Hz gain=+15.0dB",
+                "filter kind=peak cutoff=71Hz q=1.75 gain=-7.6dB",
+                "filter kind=peak cutoff=125Hz q=0.95 gain=+4.4dB",
+                "filter kind=peak cutoff=235Hz q=1.05 gain=+3.2dB",
+                "filter kind=peak cutoff=590Hz q=0.70 gain=+3.6dB",
+                "filter kind=peak cutoff=1450Hz q=0.90 gain=+0.6dB",
                 "filter kind=highshelf cutoff=2800Hz gain=-9.2dB",
-                "filter kind=highshelf cutoff=6800Hz gain=-11.5dB",
+                "filter kind=highshelf cutoff=6800Hz gain=-13.6dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
