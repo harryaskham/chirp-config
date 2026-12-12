@@ -98,7 +98,7 @@ tracks = [
     # 1. Cumbia Tambora + Palmwine Gome + Forro Zabumba + Mapuche Erke bass foundation (all 15 live z126 modes (nyabinghi/occitania/garifuna))
     {
         "name": "nyabinghi_rumbabox_bass",
-        "patch": "dagomba-gungon",
+        "patch": "minho-adufe",
         "gain": "-4.8dB",
         "score": (
             rest(20)
@@ -112,14 +112,14 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "garifuna_segunda_bass", "patch": "ituri-molimo", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    {"name": "occitania_bodega_b", "patch": "ituri-limbindi", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
-    {"name": "nyabinghi_akete_a", "patch": "dagomba-brekete", "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
+    {"name": "garifuna_segunda_bass", "patch": "axum-kebero", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    {"name": "occitania_bodega_b", "patch": "axum-embilta", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
+    {"name": "nyabinghi_akete_a", "patch": "minho-beiroa", "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
     # 2. Forro Sanfona + Forro Rabeca carrying A, C & A'
-    {"name": "nyabinghi_funde_theme", "patch": "dagomba-gungon", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    {"name": "nyabinghi_funde_theme", "patch": "minho-adufe", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
         "name": "occitania_boha_duet",
-        "patch": "dagomba-kologo",
+        "patch": "minho-braguesa",
         "gain": "-5.5dB",
         "score": (
             A_MOTIF_60
@@ -131,7 +131,7 @@ tracks = [
     # 3. Palmwine Seprewa + Mapuche Trutruka + Cumbia Gaitahembra chords/comping in A, C & A'
     {
         "name": "garifuna_primera_chords",
-        "patch": "udmurt-dumbyr",
+        "patch": "kerala-maddalam",
         "gain": "-6.5dB",
         "score": (
             rest(20)
@@ -142,7 +142,7 @@ tracks = [
     },
     {
         "name": "nyabinghi_abeng_bed",
-        "patch": "ituri-hindewhu",
+        "patch": "axum-washint",
         "gain": "-5.5dB",
         "score": (
             rest(20)
@@ -153,7 +153,7 @@ tracks = [
     },
     {
         "name": "occitania_tamborn_comp",
-        "patch": "udmurt-kubyz",
+        "patch": "kerala-chenda",
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -163,23 +163,23 @@ tracks = [
         ),
     },
     # 4. Cumbia Alegre + Palmwine Atumpan + Mapuche Kultrun + top shakers/bells
-    {"name": "garifuna_wadabagei_ab", "patch": "dagomba-goje", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
-    {"name": "occitania_graile_ab", "patch": "ituri-ngombi", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
-    {"name": "nyabinghi_repeater_b", "patch": "udmurt-krez", "gain": "-7.2dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "garifuna_carapacho_b", "patch": "dagomba-dawuro", "gain": "-9.5dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
-    {"name": "nyabinghi_repeater_hi_b", "patch": "ituri-mongungu", "gain": "-9.5dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
-    {"name": "garifuna_sisira_c", "patch": "udmurt-tangyra", "gain": "-9.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
-    {"name": "garifuna_carapacho_b_b", "patch": "udmurt-chipchirgan", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
+    {"name": "garifuna_wadabagei_ab", "patch": "axum-masenqo", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "occitania_graile_ab", "patch": "minho-requinta", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    {"name": "nyabinghi_repeater_b", "patch": "kerala-kombu", "gain": "-7.2dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "garifuna_carapacho_b", "patch": "minho-ferrinhos", "gain": "-9.5dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
+    {"name": "nyabinghi_repeater_hi_b", "patch": "axum-tsenatsil", "gain": "-9.5dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
+    {"name": "garifuna_sisira_c", "patch": "kerala-ilathalam", "gain": "-9.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
+    {"name": "garifuna_carapacho_b_b", "patch": "kerala-kurumkuzhal", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
     # 5. 15/8 B & exact B' powerhouse showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-    {"name": "occitania_galoubet_b", "patch": "ituri-ngombi", "gain": "-8.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "garifuna_primera_b", "patch": "udmurt-dumbyr", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "garifuna_wadabagei_b_b", "patch": "dagomba-kologo", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "occitania_galoubet_c_c", "patch": "ituri-mongungu", "gain": "-7.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
+    {"name": "occitania_galoubet_b", "patch": "minho-requinta", "gain": "-8.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "garifuna_primera_b", "patch": "kerala-maddalam", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "garifuna_wadabagei_b_b", "patch": "minho-braguesa", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "occitania_galoubet_c_c", "patch": "axum-tsenatsil", "gain": "-7.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     # 6. C & hushed D whispers
-    {"name": "garifuna_sisira_c_c", "patch": "udmurt-chipchirgan", "gain": "-7.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "garifuna_sisira_c_c", "patch": "kerala-kurumkuzhal", "gain": "-7.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
     {
         "name": "occitania_tamborn_cd",
-        "patch": "dagomba-brekete",
+        "patch": "minho-beiroa",
         "gain": "-9.5dB",
         "score": rest(135) + C_ARP_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
