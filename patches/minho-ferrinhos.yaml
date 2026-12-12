@@ -1,0 +1,20 @@
+{
+  "about": "Portuguese forged-iron folk dance triangle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minho",
+        "minho": {
+          "kind": "ferrinhos",
+          "romaria": 0.38,
+          "sustain": 0.6,
+          "spread": 0.64,
+          "vira": 0.6,
+          "bite": 0.6,
+          "pine": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 140ms"
+  }
+}

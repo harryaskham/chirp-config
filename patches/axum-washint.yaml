@@ -1,0 +1,20 @@
+{
+  "about": "End-blown four-hole Ethiopian highland bamboo flute.",
+  "synth": {
+    "layers": [
+      {
+        "type": "axum",
+        "axum": {
+          "kind": "washint",
+          "lalibela": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "tizita": 0.6,
+          "bite": 0.58,
+          "cedar": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 95ms 0.74 200ms"
+  }
+}

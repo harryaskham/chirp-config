@@ -1,0 +1,20 @@
+{
+  "about": "Portuguese square double-skin goatskin frame drum with interior seeds.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minho",
+        "minho": {
+          "kind": "adufe",
+          "romaria": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "vira": 0.58,
+          "bite": 0.54,
+          "pine": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 90ms 0.72 180ms"
+  }
+}

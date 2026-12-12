@@ -1,0 +1,20 @@
+{
+  "about": "Galician / Minho transverse boxwood folk piccolo flute.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minho",
+        "minho": {
+          "kind": "requinta",
+          "romaria": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "vira": 0.6,
+          "bite": 0.58,
+          "pine": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 95ms 0.74 200ms"
+  }
+}

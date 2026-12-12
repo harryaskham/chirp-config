@@ -1,0 +1,20 @@
+{
+  "about": "Single-string diamond-shaped Ethiopian horsehair spiked fiddle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "axum",
+        "axum": {
+          "kind": "masenqo",
+          "lalibela": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "tizita": 0.6,
+          "bite": 0.58,
+          "cedar": 0.6
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.74 210ms"
+  }
+}

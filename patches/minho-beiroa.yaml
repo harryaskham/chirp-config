@@ -1,0 +1,20 @@
+{
+  "about": "Beira Baixa 12-string Portuguese folk guitar with high drone courses.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minho",
+        "minho": {
+          "kind": "beiroa",
+          "romaria": 0.44,
+          "sustain": 0.68,
+          "spread": 0.56,
+          "vira": 0.58,
+          "bite": 0.56,
+          "pine": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

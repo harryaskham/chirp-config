@@ -1,0 +1,20 @@
+{
+  "about": "Ethiopian royal triad end-blown ceremonial bamboo/metal horn.",
+  "synth": {
+    "layers": [
+      {
+        "type": "axum",
+        "axum": {
+          "kind": "embilta",
+          "lalibela": 0.44,
+          "sustain": 0.68,
+          "spread": 0.56,
+          "tizita": 0.58,
+          "bite": 0.56,
+          "cedar": 0.62
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.74 210ms"
+  }
+}
