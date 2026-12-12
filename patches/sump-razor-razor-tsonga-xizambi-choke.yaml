@@ -1,0 +1,69 @@
+{
+ "about": "Tsonga xizambi notched friction mouth-bow \u2014 raspy bamboo stick over mouth-cavity formants with Limpopo gourd warmth (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v15 (track razor-tsonga-xizambi-choke): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bl`): give the track that plays it `auto: {bl: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "3000Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "genloss",
+   "mix": 0.68,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.8
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "110ms",
+   "r": "12ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "level": 0.74,
+    "tsonga": {
+     "bite": 0.5,
+     "calabash": 0.48,
+     "limpopo": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.bl"
+       }
+      ],
+      "value": 0.48
+     },
+     "spread": 0.46,
+     "sustain": 0.5
+    },
+    "type": "tsonga"
+   },
+   {
+    "level": 0.44,
+    "tsonga": {
+     "bite": 0.52,
+     "buzz": 0.5,
+     "calabash": 0.5,
+     "kind": "mbila",
+     "limpopo": 0.52,
+     "spread": 0.46,
+     "sustain": 0.48
+    },
+    "type": "tsonga"
+   }
+  ]
+ }
+}

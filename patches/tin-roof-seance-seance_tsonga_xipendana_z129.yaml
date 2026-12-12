@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "tsonga": {
+     "bite": 0.5,
+     "buzz": 0.46,
+     "kind": "xipendana",
+     "limpopo": 0.56,
+     "spread": 0.5,
+     "sustain": 0.48
+    },
+    "type": "tsonga"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v17 (track seance_tsonga_xipendana_z129): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,31 @@
+{
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "45ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "14000Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "burma": {
+     "bite": 0.62,
+     "hsaing": 0.6,
+     "kind": "walet",
+     "mandalay": 0.14,
+     "spread": 0.5,
+     "sustain": 0.3,
+     "teak": 0.52
+    },
+    "type": "burma"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v9 (track switch_burma_walet_z129): every extends and override resolved, so it stands by itself."
+}

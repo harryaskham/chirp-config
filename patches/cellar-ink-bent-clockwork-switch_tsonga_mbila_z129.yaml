@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "tsonga": {
+     "bite": 0.52,
+     "buzz": 0.56,
+     "calabash": 0.48,
+     "kind": "mbila",
+     "limpopo": 0.54,
+     "spread": 0.5,
+     "sustain": 0.44
+    },
+    "type": "tsonga"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v18 (track switch_tsonga_mbila_z129): every extends and override resolved, so it stands by itself."
+}

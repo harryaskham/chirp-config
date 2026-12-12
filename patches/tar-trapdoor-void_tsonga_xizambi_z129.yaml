@@ -1,0 +1,39 @@
+{
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "genloss",
+   "mix": 0.74,
+   "noise": 0.03,
+   "spread": 0.42,
+   "tone": 0.46,
+   "type": "lofibox",
+   "wobble": 0.66
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "10000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "tsonga": {
+     "bite": 0.52,
+     "buzz": 0.54,
+     "calabash": 0.52,
+     "spread": 0.48,
+     "sustain": 0.48
+    },
+    "type": "tsonga"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v9 (track void_tsonga_xizambi_z129): every extends and override resolved, so it stands by itself."
+}
