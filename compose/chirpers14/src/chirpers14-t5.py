@@ -571,13 +571,17 @@ def build_song() -> dict:
             t_duel.seek(b0 + off)
             t_duel.add(p_n, d_n, v_n)
 
-    # S3: 5-against-4 (2.5-beat / 10-sixteenth) roneat+dabakan polymeter cycle
-    add_poly54(S3, 64.0, ["G5", "F5", "D5", "C5", "Bb4", "C5", "D5", "F5"])
+    # S3: 5-against-4 (2.5-beat / 10-sixteenth) kurumkuzhal+requinta polymeter with fifth dyads
+    add_poly54(
+        S3, 64.0,
+        ["G5", "F5", "D5", "C5", "Bb4", "C5", "D5", "F5"],
+        dyads=["G5,D6", "F5,C6", "D5,A5", "C5,G5"],
+    )
 
-    # S4 hushed Ab-Lydian sanctuary answers (quiet upper-register glints)
-    for i, p_n in enumerate(["C5", "D5", "Ab4", "G4"]):
+    # S4 hushed Ab-Lydian sanctuary answers (quiet upper-register #4/9th bell pairs)
+    for i, p_n in enumerate(["C5,G5", "D5,A5", "Ab4,Eb5", "Bb4,F5"]):
         t_duel.seek(S4 + i * 12 + 6.0)
-        t_duel.add(p_n, 4.2, 0.24)
+        t_duel.add(p_n, 4.2, 0.26)
 
     # S5: 5-against-4 (2.5-beat) climactic reprise with fifth dyads
     add_poly54(
@@ -597,6 +601,15 @@ def build_song() -> dict:
 
     # 23rd track: SDE-3000 burma-hne + tsonga-xipendana hemiola & fanfare voice (S2 2:3 hemiola, S3b fanfare, S6 coda; S4 stays hushed)
     t_sde = Lane()
+    # S1 second half (32..62b, 4/4): 5-against-4 (2.5b) antiphonal SDE-3000 echo pulse answering t_duel
+    s1_sde = ["D5,A5", "G5", "E5,B5", "F#5", "D5", "B4,F#5", "A4", "G5,D6"]
+    pos_s1 = S1 + 32.0
+    k_s1 = 0
+    while pos_s1 + 0.75 <= S2 - 1.5:
+        t_sde.seek(pos_s1)
+        t_sde.add(s1_sde[k_s1 % len(s1_sde)], 0.65, 0.78 if k_s1 % 2 == 0 else 0.68)
+        pos_s1 += 2.5
+        k_s1 += 1
     # S2 (64..136b, 9/8, 16 bars x 4.5b): evolving 2:3 hemiola with dyads & syncopated pickup ornaments
     s2_hemi = [("G5", "D5"), ("F#5", "B4"), ("E5", "C5"), ("D5", "A4")]
     s2_dyads = [("G5,D6", "D5,A5"), ("F#5,C#6", "B4,F#5"), ("E5,B5", "C5,G5"), ("D5,A5", "A4,E5")]
@@ -648,11 +661,11 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v41 (live z134 pin 6c0c3f13): Motorik 9/8 Carnival rolling all 22 acoustic "
-            "tracks onto all 15/15 live z134 library patches via extends across kerala-* x5 (chenda, "
-            "maddalam, ilathalam, kombu, kurumkuzhal), minho-* x5 (adufe, beiroa, braguesa, requinta, "
-            "ferrinhos), and axum-* x5 (kebero, embilta, masenqo, washint, tsenatsil; 0 legacy layers), "
-            "preserving the 5:4 fifth-dyad polymeter cycle, S2 9/8 hemiola, and S5b SDE-3000 echo pulse."
+            "Demo Tape t5 v42 (live z134 pin 6c0c3f13 musical+polymeter+spectral polish): Motorik "
+            "9/8 Carnival across all 15/15 live z134 library patches via extends (kerala-* x5, "
+            "minho-* x5, axum-* x5; 0 legacy layers), expanding S3 5:4 polymeter fifth dyads, S1 "
+            "antiphonal 5:4 SDE-3000 echo accents, S4 Ab-Lydian #4/9th bell answers, and z134 "
+            "album-balanced master EQ restoring 340 Hz wood warmth and 7.2k+ air while taming 2 kHz."
         ),
         "event_stable": True,
         "tempo": [
@@ -891,7 +904,7 @@ def build_song() -> dict:
             },
             {
                 "name": "kerala-kurumkuzhal-minho-requinta-duel",
-                "gain": "+0.2dB",
+                "gain": "+2.2dB",
                 "pan": 0.26,
                 "patch": {
                     "extends": "kerala-kurumkuzhal",
@@ -937,14 +950,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-2.8dB",
+                "gain gain=-2.6dB",
                 "filter kind=hp cutoff=26Hz",
                 "filter kind=lowshelf cutoff=155Hz gain=+14.8dB",
                 "filter kind=peak cutoff=71Hz q=1.80 gain=-9.5dB",
-                "filter kind=peak cutoff=260Hz q=0.75 gain=-1.6dB",
-                "filter kind=peak cutoff=760Hz q=0.80 gain=+0.4dB",
-                "filter kind=highshelf cutoff=2600Hz gain=-6.8dB",
-                "filter kind=highshelf cutoff=7200Hz gain=-5.8dB",
+                "filter kind=peak cutoff=340Hz q=1.10 gain=+3.6dB",
+                "filter kind=peak cutoff=1950Hz q=0.90 gain=-3.8dB",
+                "filter kind=highshelf cutoff=2800Hz gain=-5.4dB",
+                "filter kind=highshelf cutoff=7200Hz gain=-3.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
