@@ -1,0 +1,23 @@
+{
+  "about": "Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "udmurt",
+        "udmurt": {
+          "kind": "krez",
+          "kama": 0.56,
+          "spruce": 0.54,
+          "bite": 0.52,
+          "izhevsk": 0.54,
+          "sustain": 0.64,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "a=4ms d=210ms s=0.72 r=170ms"
+  },
+  "fx": [
+    "gain gain=+3.3dB"
+  ]
+}

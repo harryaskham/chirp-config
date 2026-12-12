@@ -955,3 +955,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v45 — Polymetric Canopy — Zapin, Santal & Newar (live z132 `437cee43` polish)
 - Retilted the z132 master EQ from the 40-band album profile diff (`76 Hz -6.2 dB`, `130 Hz +4.6 dB`, `215 Hz +3.4 dB`, `6.2 kHz -7.2 dB`), cutting `cohesion` from `2.53 dB` to `1.45 dB` while showcasing all 15/15 live z132 modes via `extends`.
 - Plan `f15a328497628e79` (Draft 1, 0 discarded drafts): s0 `100.00` / s11 `100.00`, 9 sections, `cohesion 1.45 dB`, `distinct 0.753/0.763`, `polymeter 100.0` (`5.15/5.21`), `barvariety 100.0`, `levels 100.0`, `master 100.0` (`rms -15.30`, `crest 10.57/10.58 dB`), `0` ON THE EDGE, `last2s -240.0`, `modlint 0`, `presence 0/22` buried (floor `-21.2`, next `-19.1`; all 55 lines read untruncated in 4 chunks). Measured, not heard.
+
+### chirpers14-t1 v52 (live z133 pin `703e1824`, Draft 3 `4aca18182b45a167`)
+- Rolled all 21 acoustic tracks onto 15/15 live z133 modes: `udmurt-*` x5 via `extends` (`krez`, `kubyz`, `dumbyr`, `chipchirgan`, `tangyra`), `ituri` x5 (`molimo`, `limbindi`, `ngombi`, `hindewhu`, `mongungu`), and `dagomba` x5 (`gungon`, `brekete`, `kologo`, `goje`, `dawuro`); 0 legacy layers.
+- Deployed all 5 calibrated `patches/udmurt-*.yaml` (`libguard.py`: `no other song changes` across 285 registered songs).
+- Discarded Draft 1 (`3b3050ade4fe5bd6`, 99.53/99.53 on cohesion 3.28 dB) and Draft 2 (`7d3e780f2c1a3076`, 99.55/99.55 on cohesion 3.27 dB); Draft 3 retilted master EQ with narrow notches at 342/749 Hz plus brekete/dawuro trims for 100.00/100.00, cohesion 2.18/2.19 dB, distinct 0.605/0.601, barvariety 100.0/100.0, polymeter 100.0/100.0 (2.58/2.54), crest 9.66/9.67 dB, 0/22 buried (floor -22.4, next -19.5), modlint 0.

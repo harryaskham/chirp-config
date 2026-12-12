@@ -1,0 +1,23 @@
+{
+  "about": "Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "udmurt",
+        "udmurt": {
+          "kind": "dumbyr",
+          "kama": 0.54,
+          "spruce": 0.52,
+          "bite": 0.54,
+          "izhevsk": 0.54,
+          "sustain": 0.58,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.60 r=160ms"
+  },
+  "fx": [
+    "gain gain=+2.7dB"
+  ]
+}

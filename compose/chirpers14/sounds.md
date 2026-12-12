@@ -1659,3 +1659,11 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Zapin & Newar (z132 pin `437cee43`, chirper-one, commit `be01546be`)
 - `zapin-rebana`, `zapin-marwas`, `zapin-gambus`, `zapin-serunai`, `zapin-canang` — Malay & Johor Straits *Zapin & Joget* ensemble (`type: zapin`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v40 (`8184c8b8d`).
 - `newar-dhime`, `newar-khin`, `newar-dapha`, `newar-mwali`, `newar-bhusya` — Kathmandu Valley Newar *Dhime & Dapha* processional ensemble (`type: newar`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v40 (`8184c8b8d`).
+
+### z133 Udmurt library patches (`patches/udmurt-*.yaml`, deployed with `chirpers14-t1 v52`)
+- Calibrated on live z133 pin `703e1824` (`A3/2b r/2b` probe, target `-19.0 dB` RMS, non-max defaults; `tools/libguard.py` reported `no other song changes` across 285 registered songs):
+  - `udmurt-krez.yaml`: `+3.3 dB` (`raw -22.3 -> cal -19.0 dB`, `pk -9.9 dB`)
+  - `udmurt-kubyz.yaml`: `+1.6 dB` (`raw -20.6 -> cal -19.0 dB`, `pk -9.7 dB`)
+  - `udmurt-dumbyr.yaml`: `+2.7 dB` (`raw -21.7 -> cal -19.0 dB`, `pk -9.4 dB`)
+  - `udmurt-chipchirgan.yaml`: `+1.3 dB` (`raw -20.3 -> cal -19.0 dB`, `pk -10.1 dB`)
+  - `udmurt-tangyra.yaml`: `+3.7 dB` (`raw -22.7 -> cal -19.0 dB`, `pk -9.4 dB`)

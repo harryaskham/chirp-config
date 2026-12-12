@@ -1,0 +1,23 @@
+{
+  "about": "Volga-Kama Udmurt tangyra suspended hollow-spruce struck signal log bar (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "udmurt",
+        "udmurt": {
+          "kind": "tangyra",
+          "kama": 0.56,
+          "spruce": 0.54,
+          "bite": 0.54,
+          "izhevsk": 0.54,
+          "sustain": 0.6,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=210ms s=0.62 r=165ms"
+  },
+  "fx": [
+    "gain gain=+3.7dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Volga-Kama Udmurt kubyz three-string horsehair-bowed folk fiddle (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "udmurt",
+        "udmurt": {
+          "kind": "kubyz",
+          "kama": 0.54,
+          "spruce": 0.56,
+          "bite": 0.5,
+          "izhevsk": 0.54,
+          "sustain": 0.66,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=12ms d=200ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=+1.6dB"
+  ]
+}
