@@ -1643,3 +1643,8 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `khmer-skor`, `khmer-samphor`, `khmer-krapeu`, `khmer-sralai`, `khmer-roneat` — Cambodian *Pinpeat* acoustic ensemble (`type: khmer`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
 - `rara-manman`, `rara-segon`, `rara-vaksin`, `rara-boula`, `rara-ogan` — Haitian *Rara & Rada* processional ensemble (`type: rara`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
 - `luzon-dabakan`, `luzon-tongatong`, `luzon-kudyapi`, `luzon-tongali`, `luzon-balingbing` — Philippine Cordillera & Mindanao ensemble (`type: luzon`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
+
+### Choco, Khaleeji & Anlo (z131 pin , chirper-one, commit )
+- , , , ,  — Colombian Pacific *Currulao* acoustic ensemble (), non-max defaults in . First heard in  v39 ().
+- , , , ,  — Arabian Gulf & Omani *Sawt / Fijri* ensemble (), non-max defaults in . First heard in  v39 ().
+- , , , ,  — Anlo-Ewe Volta drum & double-bell ensemble (), non-max defaults in . First heard in  v39 ().
