@@ -1,0 +1,23 @@
+{
+  "about": "Silk Road Uyghur two-string carved-mulberry silk lute with warm drone course (non-max expressive defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "uyghur",
+        "uyghur": {
+          "kind": "dutar",
+          "muqam": 0.56,
+          "silk": 0.54,
+          "bite": 0.5,
+          "mulberry": 0.58,
+          "sustain": 0.62,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=4ms d=170ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}

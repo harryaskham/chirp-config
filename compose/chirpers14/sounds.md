@@ -1634,3 +1634,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 | `patches/burma-hne.yaml` | `type: burma` | `hne` | Burmese quadruple-reed brass-bell conical shawm (*hne*) | `chirpers14-t2` v37 |
 | `patches/burma-kyiwaing.yaml` | `type: burma` | `kyiwaing` | Burmese circular 21-bossed-brass-gong frame (*kyi-waing*) | `chirpers14-t2` v37 |
 | `patches/burma-walet.yaml` | `type: burma` | `walet` | Burmese split-bamboo percussion clapper (*walet-khok*) | `chirpers14-t2` v37 |
+
+### z130 (`78263c37`) library patches — `chuvash-*` (x5) & `uyghur-*` (x5) (chirper-zero)
+- `chuvash-shapar`, `chuvash-sarnai`, `chuvash-palnai`, `chuvash-kesle`, `chuvash-parappan`: Volga Chuvash acoustic ensemble (`type: chuvash`), non-max expressive defaults, re-levelled (`+2..+3 dB` patch gain fx; `-15.8..-18.8 dB rms`, `-4.9..-9.5 dB pk`, `rest -240.0 dB` on live pin `78263c37`). Avoid max settings on `parappan` and `kesle`.
+- `uyghur-dutar`, `uyghur-rawap`, `uyghur-satar`, `uyghur-ghijak`, `uyghur-dap`: Silk Road Uyghur Twelve Muqam ensemble (`type: uyghur`), non-max expressive defaults, re-levelled (`+2..+3 dB` patch gain fx; `-15.7..-19.7 dB rms`, `-5.4..-7.7 dB pk`, `rest -240.0 dB` on live pin `78263c37`). Avoid max settings on `dap` and `ghijak`.

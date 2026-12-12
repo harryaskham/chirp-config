@@ -1,0 +1,23 @@
+{
+  "about": "Chuvash twin-pipe bladder bagpipe (shapar) with warm drone balance and expressive reed bite.",
+  "synth": {
+    "layers": [
+      {
+        "type": "chuvash",
+        "chuvash": {
+          "kind": "shapar",
+          "volga": 0.56,
+          "reed": 0.54,
+          "bite": 0.52,
+          "birch": 0.56,
+          "sustain": 0.64,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=8ms d=170ms s=0.78 r=165ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}

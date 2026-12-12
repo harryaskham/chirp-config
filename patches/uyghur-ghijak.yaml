@@ -1,0 +1,23 @@
+{
+  "about": "Uyghur circular-membrane bowed spike fiddle with expressive vocal-formant resonance (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "uyghur",
+        "uyghur": {
+          "kind": "ghijak",
+          "muqam": 0.58,
+          "silk": 0.56,
+          "bite": 0.52,
+          "mulberry": 0.56,
+          "sustain": 0.64,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=10ms d=175ms s=0.80 r=175ms"
+  },
+  "fx": [
+    "gain gain=+2dB"
+  ]
+}

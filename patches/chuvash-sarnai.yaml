@@ -1,0 +1,23 @@
+{
+  "about": "Chuvash conical wood-and-horn double-reed shawm (sarnai) with focused nasal projection.",
+  "synth": {
+    "layers": [
+      {
+        "type": "chuvash",
+        "chuvash": {
+          "kind": "sarnai",
+          "volga": 0.58,
+          "reed": 0.56,
+          "bite": 0.54,
+          "birch": 0.56,
+          "sustain": 0.62,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=9ms d=170ms s=0.78 r=160ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}

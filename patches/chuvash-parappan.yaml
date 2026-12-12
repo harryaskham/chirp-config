@@ -1,0 +1,23 @@
+{
+  "about": "Chuvash double-headed wooden field drum (parappan) with deep skin drop and birch shell modes.",
+  "synth": {
+    "layers": [
+      {
+        "type": "chuvash",
+        "chuvash": {
+          "kind": "parappan",
+          "volga": 0.58,
+          "reed": 0.52,
+          "bite": 0.52,
+          "birch": 0.58,
+          "sustain": 0.52,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=2ms d=145ms s=0.68 r=135ms"
+  },
+  "fx": [
+    "gain gain=+2dB"
+  ]
+}

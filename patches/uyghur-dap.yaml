@@ -1,0 +1,23 @@
+{
+  "about": "Uyghur large goatskin frame drum studded with shimmering iron jingle rings (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "uyghur",
+        "uyghur": {
+          "kind": "dap",
+          "muqam": 0.58,
+          "silk": 0.52,
+          "bite": 0.54,
+          "mulberry": 0.56,
+          "sustain": 0.54,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "a=2ms d=145ms s=0.68 r=140ms"
+  },
+  "fx": [
+    "gain gain=+2dB"
+  ]
+}

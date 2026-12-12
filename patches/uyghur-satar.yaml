@@ -1,0 +1,23 @@
+{
+  "about": "Uyghur long-necked bowed lute with horsehair sustain and luminous multi-string sympathetic halo (non-max defaults).",
+  "synth": {
+    "layers": [
+      {
+        "type": "uyghur",
+        "uyghur": {
+          "kind": "satar",
+          "muqam": 0.56,
+          "silk": 0.58,
+          "bite": 0.48,
+          "mulberry": 0.58,
+          "sustain": 0.68,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.82 r=190ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}

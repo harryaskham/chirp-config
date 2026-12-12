@@ -1,0 +1,23 @@
+{
+  "about": "Chuvash multi-string trapezoidal table zither (kesle) with plucked sympathetic course shimmer.",
+  "synth": {
+    "layers": [
+      {
+        "type": "chuvash",
+        "chuvash": {
+          "kind": "kesle",
+          "volga": 0.58,
+          "reed": 0.54,
+          "bite": 0.54,
+          "birch": 0.58,
+          "sustain": 0.66,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=3ms d=165ms s=0.74 r=175ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}

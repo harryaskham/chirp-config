@@ -1,0 +1,23 @@
+{
+  "about": "Chuvash notched birchbark pastoral flute (palnai) with warm bore resonance and gentle chiff.",
+  "synth": {
+    "layers": [
+      {
+        "type": "chuvash",
+        "chuvash": {
+          "kind": "palnai",
+          "volga": 0.56,
+          "reed": 0.52,
+          "bite": 0.48,
+          "birch": 0.58,
+          "sustain": 0.64,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=10ms d=175ms s=0.78 r=170ms"
+  },
+  "fx": [
+    "gain gain=+3dB"
+  ]
+}
