@@ -101,68 +101,65 @@ song = {
         "title": "Kyiwaing & Xipendana Rondo",
         "track": 6,
         "year": 2026,
-        "genre": "B-Phrygian Nubia, Burma & Tsonga 7/4 Rondo",
+        "genre": "B-Phrygian Khmer, Rara, Luzon, Chuvash & Uyghur 7/4 Rondo",
     },
     "tempo": [
         {"at": "0b", "bpm": 88, "meter": "7/4"},
-        {"at": "56b", "bpm": 104, "meter": "4/4"},
+        {"at": "56b", "bpm": 98, "meter": "4/4"},
         {"at": "120b", "bpm": 116, "meter": "5/4"},
         {"at": "170b", "bpm": 78, "meter": "12/8"},
-        {"at": "202b", "bpm": 104, "meter": "4/4"},
-        {"at": "266b", "bpm": 88, "meter": "7/4"},
+        {"at": "202b", "bpm": 98, "meter": "4/4"},
+        {"at": "266b", "bpm": 96, "meter": "7/4"},
     ],
     "tail": "3.0s",
     "master": {
         "fx": [
-            {
-                "type": "eq",
-                "bands": [
-                    {"kind": "peak", "cutoff": "115Hz", "q": 1.10, "gain": "-7.0dB"},
-                    {"kind": "peak", "cutoff": "480Hz", "q": 0.60, "gain": "+1.8dB"},
-                    {"kind": "peak", "cutoff": "1350Hz", "q": 0.75, "gain": "+2.5dB"},
-                    {"kind": "highshelf", "cutoff": "3000Hz", "q": 0.707, "gain": "-4.4dB"},
-                ],
-            },
-            {"type": "gain", "gain": "+3.2dB"},
+            {"type": "eq", "bands": [
+                {"kind": "peak", "cutoff": "150Hz", "q": 0.75, "gain": "-4.5dB"},
+                {"kind": "peak", "cutoff": "450Hz", "q": 0.65, "gain": "-2.0dB"},
+                {"kind": "peak", "cutoff": "1100Hz", "q": 0.75, "gain": "-3.0dB"},
+                {"kind": "highshelf", "cutoff": "3500Hz", "q": 0.707, "gain": "+0.4dB"},
+            ]},
+            {"type": "gain", "gain": "+4.6dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": [
         # 1. A & A' motif & chords (15/15 live z126 modes: nyabinghi/occitania/garifuna)
-        {"name": "nyabinghi_funde_motif", "patch": "nubia-waza", "gain": "-7.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
-        {"name": "garifuna_primera_body", "patch": "nubia-daluka", "gain": "-8.5dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_42},
-        {"name": "nyabinghi_abeng_a", "patch": "nubia-kisir", "gain": "-9.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
-        {"name": "occitania_boha_a", "patch": "burma-hne", "gain": "-8.0dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
-        {"name": "occitania_tamborn_a", "patch": "burma-pattala", "gain": "-9.0dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
-        {"name": "nyabinghi_akete_a", "patch": "tsonga-xipendana", "gain": "-9.5dB", "score": rest(14) + A_PED_42 + rest(210) + A_PED_42},
+        {"name": "nyabinghi_funde_motif", "patch": "luzon-dabakan", "gain": "-7.5dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
+        {"name": "garifuna_primera_body", "patch": "luzon-tongatong", "gain": "-8.5dB", "score": A_ROND_56 + rest(64) + C_MEL_50 + rest(96) + A_ROND_42},
+        {"name": "nyabinghi_abeng_a", "patch": "luzon-kudyapi", "gain": "-9.5dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
+        {"name": "occitania_boha_a", "patch": "rara-boula", "gain": "-8.0dB", "score": A_MEL_56 + rest(210) + A_MEL_42},
+        {"name": "occitania_tamborn_a", "patch": "khmer-samphor", "gain": "-9.0dB", "score": A_CHORD_56 + rest(210) + A_CHORD_42},
+        {"name": "nyabinghi_akete_a", "patch": "chuvash-shapar", "gain": "-9.5dB", "score": rest(14) + A_PED_42 + rest(210) + A_PED_42},
         # 2. Cumbia Tambora + Palmwine Gome + Forro Zabumba bass across A, B, C, B' & A'
-        {"name": "nyabinghi_rumbabox_bass", "patch": "burma-patwaing", "gain": "-3.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
-        {"name": "garifuna_segunda_bass", "patch": "tsonga-xigubu", "gain": "-5.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
-        {"name": "occitania_bodega_b", "patch": "nubia-waza", "gain": "-12.0dB", "score": rest(56) + B_BASS_64 + rest(82) + B_BASS_64 + rest(42)},
+        {"name": "nyabinghi_rumbabox_bass", "patch": "khmer-skor", "gain": "-2.0dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
+        {"name": "garifuna_segunda_bass", "patch": "rara-manman", "gain": "-5.5dB", "score": rest(14) + A_PED_42 + B_BASS_64 + C_BASS_50 + rest(32) + B_BASS_64 + A_PED_42},
+        {"name": "occitania_bodega_b", "patch": "chuvash-parappan", "gain": "-12.0dB", "score": rest(56) + B_BASS_64 + rest(82) + B_BASS_64 + rest(42)},
         # 3. Cumbia Alegre + Palmwine Atumpan + Mapuche Kultrun + top shakers/bells
-        {"name": "garifuna_wadabagei_ab", "patch": "tsonga-xizambi", "gain": "-15.0dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6)},
-        {"name": "occitania_graile_ab", "patch": "nubia-kisir", "gain": "-15.5dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6)},
-        {"name": "nyabinghi_repeater_b", "patch": "nubia-kashkush", "gain": "-9.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(42)},
-        {"name": "garifuna_carapacho_b", "patch": "nubia-bangia", "gain": "-14.0dB", "score": rest(56) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(82) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(42)},
-        {"name": "nyabinghi_repeater_hi_b", "patch": "burma-walet", "gain": "-14.0dB", "score": rest(56) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(82) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(42)},
-        {"name": "garifuna_sisira_c", "patch": "burma-walet", "gain": "-12.0dB", "score": rest(120) + ("r/2b B4/0.5b@0.72 r/2.5b " * 10) + rest(138)},
-        {"name": "garifuna_carapacho_b_b", "patch": "burma-kyiwaing", "gain": "-14.5dB", "score": rest(56) + ("r/1.5b F#4/0.5b@0.70 r/6b " * 8) + rest(82) + ("r/1.5b F#4/0.5b@0.70 r/6b " * 8) + rest(42)},
+        {"name": "garifuna_wadabagei_ab", "patch": "rara-vaksin", "gain": "-15.0dB", "score": rest(14) + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6) + B_909_64 + rest(82) + B_909_64 + ("B2/1.5b@0.78 F#3/2b@0.74 B2/1.5b@0.78 E3/2b@0.74 " * 6)},
+        {"name": "occitania_graile_ab", "patch": "khmer-krapeu", "gain": "-15.5dB", "score": rest(14) + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6) + B_SYNC_64 + rest(82) + B_SYNC_64 + ("B1/3.5b@0.78 F#2/3.5b@0.74 " * 6)},
+        {"name": "nyabinghi_repeater_b", "patch": "khmer-sralai", "gain": "-9.5dB", "score": rest(56) + B_STAB_64 + rest(82) + B_STAB_64 + rest(42)},
+        {"name": "garifuna_carapacho_b", "patch": "luzon-balingbing", "gain": "-14.0dB", "score": rest(56) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(82) + ("r/3.5b B4/0.5b@0.72 r/4b " * 8) + rest(42)},
+        {"name": "nyabinghi_repeater_hi_b", "patch": "khmer-roneat", "gain": "-10.5dB", "score": rest(56) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(82) + ("B4/1b@0.76 r/1b F#4/1b@0.72 r/1b B4/1b@0.76 r/1b D#5/1b@0.74 r/1b " * 8) + rest(42)},
+        {"name": "garifuna_sisira_c", "patch": "rara-ogan", "gain": "-12.0dB", "score": rest(120) + ("r/2b B4/0.5b@0.72 r/2.5b " * 10) + rest(138)},
+        {"name": "garifuna_carapacho_b_b", "patch": "luzon-tongali", "gain": "-14.5dB", "score": rest(56) + ("r/1.5b F#4/0.5b@0.70 r/6b " * 8) + rest(82) + ("r/1.5b F#4/0.5b@0.70 r/6b " * 8) + rest(42)},
         # 4. 4/4 B & exact B' showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-        {"name": "occitania_galoubet_b", "patch": "tsonga-mbila", "gain": "-12.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
-        {"name": "garifuna_primera_b", "patch": "tsonga-ntsomane", "gain": "-9.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(42)},
-        {"name": "garifuna_wadabagei_b_b", "patch": "nubia-kisir", "gain": "-10.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(42)},
-        {"name": "occitania_galoubet_c_c", "patch": "burma-kyiwaing", "gain": "-13.5dB", "score": rest(120) + C_BELL_50 + rest(138)},
+        {"name": "occitania_galoubet_b", "patch": "chuvash-kesle", "gain": "-12.5dB", "score": rest(56) + B_LEAD_64 + rest(82) + B_LEAD_64 + rest(42)},
+        {"name": "garifuna_primera_b", "patch": "uyghur-satar", "gain": "-9.0dB", "score": rest(56) + B_CHORD_64 + rest(82) + B_CHORD_64 + rest(42)},
+        {"name": "garifuna_wadabagei_b_b", "patch": "uyghur-rawap", "gain": "-10.5dB", "score": rest(56) + B_RIFF_64 + rest(82) + B_RIFF_64 + rest(42)},
+        {"name": "occitania_galoubet_c_c", "patch": "uyghur-ghijak", "gain": "-13.5dB", "score": rest(120) + C_BELL_50 + rest(138)},
         # 5. C & hushed D whispers
-        {"name": "garifuna_sisira_c_c", "patch": "nubia-kashkush", "gain": "-10.0dB", "score": rest(120) + C_CHORD_50 + rest(138)},
+        {"name": "garifuna_sisira_c_c", "patch": "chuvash-palnai", "gain": "-10.0dB", "score": rest(120) + C_CHORD_50 + rest(138)},
         {
             "name": "garifuna_primera_cd",
-            "patch": "nubia-daluka",
+            "patch": "uyghur-dutar",
             "gain": "-8.5dB",
             "score": rest(120) + C_ARP_50 + "B3/4b@0.26 r/4b D#4/4b@0.28 r/4b F#4/4b@0.26 r/4b B3/4b@0.24 r/4b " + rest(106),
         },
         {
             "name": "occitania_tamborn_cd",
-            "patch": "burma-pattala",
+            "patch": "rara-segon",
             "gain": "-8.5dB",
             "score": rest(120) + C_HIGH_50 + "B3/8b@0.24 C4/8b@0.22 D#4/8b@0.24 B3/8b@0.20 " + rest(106),
         },
@@ -176,6 +173,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t6v16-probe/chirpers14-t6.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("songs/chirpers14-t6.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 308 beats)")
