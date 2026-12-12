@@ -559,6 +559,56 @@ def build_song() -> dict:
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
 
+    # 20th track: dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue (sparse MPC chops, 920 Hz cellar LP)
+    t_swampchop = Lane()
+    # S1 (0..30b, 5/4 B Dorian): 2 misty dusty gong-wood knocks answering the swamp prelude
+    t_swampchop.seek(S1 + 11.5)
+    t_swampchop.add("B3,F#4", 0.28, 0.62)
+    t_swampchop.seek(S1 + 23.5)
+    t_swampchop.add("A3,E4", 0.26, 0.58)
+    # S2 (30..94b, 4/4 B Dorian, 78 bpm): sparse odd-bar drunk-pocket swamp-hop answers
+    s2_stabs = [
+        [(1.38, "D4,F#4", 0.24, 0.78), (3.62, "C#4", 0.22, 0.72)],
+        [(1.62, "B3,G#4", 0.24, 0.80), (3.38, "A3", 0.22, 0.70)],
+        [(0.88, "E4", 0.22, 0.74), (2.62, "D4,B3", 0.26, 0.82)],
+        [(1.38, "C#4,F#4", 0.24, 0.78), (3.55, "B3", 0.22, 0.74)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2) % 4]:
+            t_swampchop.seek(b0 + off)
+            t_swampchop.add(pt, d, v)
+    # S3 (94..136b, 6/4 G# Melodic Minor, 7 bars x 6b): sparse 4-against-6 hypnotic gong-calabash knocks
+    s3_notes = ["G#3", "B3", "D#4", "F#4", "E#4", "C#4", "A#3", "B3"]
+    for k in range(10):
+        b0 = S3 + 2.0 + k * 4.0
+        if b0 + 0.35 > S4 - 1.5:
+            break
+        t_swampchop.seek(b0)
+        t_swampchop.add(s3_notes[k % len(s3_notes)], 0.26, 0.70 if k % 2 == 0 else 0.60)
+    # S4 (136..196b, 4/4 E Lydian-Dom beat-switch, 86 bpm): odd-bar chops quoting t1's b2 Cobweb cell
+    s4_chops = [
+        [(1.50, "B3,C4", 0.24, 0.82), (3.25, "G3", 0.22, 0.76)],
+        [(0.75, "E3,A#3", 0.24, 0.78), (2.75, "D4", 0.24, 0.74)],
+        [(1.25, "F#3,B3", 0.24, 0.84), (3.50, "E3", 0.22, 0.78)],
+    ]
+    for bar in range(0, 14, 2):
+        b0 = S4 + bar * 4.0
+        for off, pt, d, v in s4_chops[(bar // 2) % 3]:
+            t_swampchop.seek(b0 + off)
+            t_swampchop.add(pt, d, v)
+    # S5 (196..244b, 4/4 B Dorian reprise): sparse odd-bar swamp reprise echoes
+    for bar in range(1, 12, 2):
+        b0 = S5 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2 + 2) % 4]:
+            t_swampchop.seek(b0 + off)
+            t_swampchop.add(pt, d, v * 0.94)
+    # S6 (244..272b, 5/4 slow-down coda): 2 fading knocks, clean silence well before END
+    t_swampchop.seek(S6 + 3.5)
+    t_swampchop.add("B3,F#4", 0.28, 0.54)
+    t_swampchop.seek(S6 + 12.0)
+    t_swampchop.add("A3,D4", 0.26, 0.40)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -569,7 +619,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v23 ('Moth-Eaten Velvet') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v24 ('Moth-Eaten Velvet') on live z129 pin d5797ca8 (compositional upgrade adding 20th dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue across S1-S6 through warpedvinyl + 920 Hz LP cellar filter; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -972,6 +1022,28 @@ def build_song() -> dict:
                     ],
                 },
                 "score": t_bclar.finish(),
+            },
+            {
+                "name": "velvet-burma-kyiwaing-tsonga-mbila-swampchop",
+                "gain": "-4.8dB",
+                "pan": 0.24,
+                "auto": {"sw": {"points": pts_list([(0, 0.24), (30, 0.62), (94, 0.68), (136, 0.78), (196, 0.66), (244, 0.30), (272, 0.20)])}},
+                "patch": {
+                    "extends": "burma-kyiwaing",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.64, "burma": {"kind": "kyiwaing", "mandalay": 0.36, "sustain": 0.40, "spread": 0.46, "hsaing": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "teak": 0.56}},
+                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "buzz": 0.44, "bite": 0.42, "calabash": 0.56, "sustain": 0.38, "spread": 0.44}},
+                        ],
+                        "amp": "a=2ms d=95ms s=0.35 r=80ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
+                        "filter kind=hp cutoff=130Hz",
+                        "filter kind=lp cutoff=920Hz",
+                    ],
+                },
+                "score": t_swampchop.finish(),
             },
             {
                 "name": "velvet-vinyl-bed",

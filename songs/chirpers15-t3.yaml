@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t3 v23 ('Moth-Eaten Velvet') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) \u2014 built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
+  "about": "chirpers15-t3 v24 ('Moth-Eaten Velvet') on live z129 pin d5797ca8 (compositional upgrade adding 20th dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue across S1-S6 through warpedvinyl + 920 Hz LP cellar filter; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) \u2014 built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm 5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch.",
   "event_stable": true,
   "tempo": [
     {
@@ -857,6 +857,101 @@
         ]
       },
       "score": "R/35.25b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/8.87b G#2/0.85b@0.48 R/11.15b B2/0.85b@0.48 R/11.15b F#2/0.85b@0.48 R/74.4b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b A2/0.38b@0.52 R/28.87b"
+    },
+    {
+      "name": "velvet-burma-kyiwaing-tsonga-mbila-swampchop",
+      "gain": "-4.8dB",
+      "pan": 0.24,
+      "auto": {
+        "sw": {
+          "points": [
+            [
+              "0b",
+              0.24
+            ],
+            [
+              "30b",
+              0.62
+            ],
+            [
+              "94b",
+              0.68
+            ],
+            [
+              "136b",
+              0.78
+            ],
+            [
+              "196b",
+              0.66
+            ],
+            [
+              "244b",
+              0.3
+            ],
+            [
+              "272b",
+              0.2
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "extends": "burma-kyiwaing",
+        "synth": {
+          "layers": [
+            {
+              "type": "burma",
+              "level": 0.64,
+              "burma": {
+                "kind": "kyiwaing",
+                "mandalay": 0.36,
+                "sustain": 0.4,
+                "spread": 0.46,
+                "hsaing": {
+                  "value": 0.36,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.2
+                    }
+                  ]
+                },
+                "bite": 0.42,
+                "teak": 0.56
+              }
+            },
+            {
+              "type": "tsonga",
+              "level": 0.52,
+              "tsonga": {
+                "kind": "mbila",
+                "limpopo": {
+                  "value": 0.36,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.18
+                    }
+                  ]
+                },
+                "buzz": 0.44,
+                "bite": 0.42,
+                "calabash": 0.56,
+                "sustain": 0.38,
+                "spread": 0.44
+              }
+            }
+          ],
+          "amp": "a=2ms d=95ms s=0.35 r=80ms"
+        },
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
+          "filter kind=hp cutoff=130Hz",
+          "filter kind=lp cutoff=920Hz"
+        ]
+      },
+      "score": "R/11.5b B3,F#4/0.28b@0.62 R/11.72b A3,E4/0.26b@0.58 R/11.62b D4,F#4/0.24b@0.78 R/2b C#4/0.22b@0.72 R/5.78b B3,G#4/0.24b@0.80 R/1.52b A3/0.22b@0.70 R/5.28b E4/0.22b@0.74 R/1.52b D4,B3/0.26b@0.82 R/6.5b C#4,F#4/0.24b@0.78 R/1.93b B3/0.22b@0.74 R/5.61b D4,F#4/0.24b@0.78 R/2b C#4/0.22b@0.72 R/5.78b B3,G#4/0.24b@0.80 R/1.52b A3/0.22b@0.70 R/5.28b E4/0.22b@0.74 R/1.52b D4,B3/0.26b@0.82 R/6.5b C#4,F#4/0.24b@0.78 R/1.93b B3/0.22b@0.74 R/2.23b G#3/0.26b@0.70 R/3.74b B3/0.26b@0.60 R/3.74b D#4/0.26b@0.70 R/3.74b F#4/0.26b@0.60 R/3.74b E#4/0.26b@0.70 R/3.74b C#4/0.26b@0.60 R/3.74b A#3/0.26b@0.70 R/3.74b B3/0.26b@0.60 R/3.74b G#3/0.26b@0.70 R/3.74b B3/0.26b@0.60 R/5.24b B3,C4/0.24b@0.82 R/1.51b G3/0.22b@0.76 R/5.28b E3,A#3/0.24b@0.78 R/1.76b D4/0.24b@0.74 R/6.26b F#3,B3/0.24b@0.84 R/2.01b E3/0.22b@0.78 R/5.78b B3,C4/0.24b@0.82 R/1.51b G3/0.22b@0.76 R/5.28b E3,A#3/0.24b@0.78 R/1.76b D4/0.24b@0.74 R/6.26b F#3,B3/0.24b@0.84 R/2.01b E3/0.22b@0.78 R/5.78b B3,C4/0.24b@0.82 R/1.51b G3/0.22b@0.76 R/13.41b E4/0.22b@0.70 R/1.52b D4,B3/0.26b@0.77 R/6.5b C#4,F#4/0.24b@0.73 R/1.93b B3/0.22b@0.70 R/5.61b D4,F#4/0.24b@0.73 R/2b C#4/0.22b@0.68 R/5.78b B3,G#4/0.24b@0.75 R/1.52b A3/0.22b@0.66 R/5.28b E4/0.22b@0.70 R/1.52b D4,B3/0.26b@0.77 R/6.5b C#4,F#4/0.24b@0.73 R/1.93b B3/0.22b@0.70 R/3.73b B3,F#4/0.28b@0.54 R/8.22b A3,D4/0.26b@0.40 R/15.74b"
     },
     {
       "name": "velvet-vinyl-bed",
