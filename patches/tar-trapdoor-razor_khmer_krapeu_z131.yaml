@@ -1,0 +1,46 @@
+{
+ "fx": [
+  {
+   "kind": "warpedvinyl",
+   "mix": 0.78,
+   "noise": 0.03,
+   "spread": 0.44,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "clock": 0.58,
+   "filter": 0.52,
+   "grit": 0.56,
+   "mix": 0.76,
+   "res": 0.28,
+   "stereo": 0.3,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "9ms"
+  },
+  "filters": [
+   {
+    "cutoff": "4200Hz",
+    "q": 1
+   }
+  ],
+  "layers": [
+   {
+    "choco": {
+     "kind": "chonta",
+     "pacifico": 0.14,
+     "spread": 0.48,
+     "sustain": 0.4
+    },
+    "type": "choco"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v11 (track razor_khmer_krapeu_z131): every extends and override resolved, so it stands by itself."
+}

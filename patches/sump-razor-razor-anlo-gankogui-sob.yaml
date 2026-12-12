@@ -1,0 +1,76 @@
+{
+ "about": "Forged-iron Anlo-Ewe double conical timeline bell. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v18 (track razor-anlo-gankogui-sob): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2500Hz",
+   "type": "filter"
+  },
+  {
+   "depth": 0.6,
+   "drive": 0.38,
+   "kind": "cassette404",
+   "mix": 0.58,
+   "rate": 0.44,
+   "spread": 0.44,
+   "tone": 0.48,
+   "type": "djfx"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.9
+  },
+  "layers": [
+   {
+    "anlo": {
+     "agbadza": 0.48,
+     "bite": 0.46,
+     "kind": "gankogui",
+     "spread": 0.48,
+     "stave": 0.54,
+     "sustain": 0.48,
+     "volta": 0.24
+    },
+    "level": 0.6,
+    "type": "anlo"
+   },
+   {
+    "anlo": {
+     "agbadza": 0.46,
+     "bite": 0.46,
+     "kind": "kidi",
+     "spread": 0.48,
+     "stave": 0.54,
+     "sustain": 0.46,
+     "volta": 0.24
+    },
+    "level": 0.38,
+    "type": "anlo"
+   },
+   {
+    "anlo": {
+     "agbadza": 0.46,
+     "bite": 0.44,
+     "kind": "kagan",
+     "spread": 0.48,
+     "stave": 0.54,
+     "sustain": 0.46,
+     "volta": 0.24
+    },
+    "level": 0.32,
+    "type": "anlo"
+   }
+  ]
+ }
+}

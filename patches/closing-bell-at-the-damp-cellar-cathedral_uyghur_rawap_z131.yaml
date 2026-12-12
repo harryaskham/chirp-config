@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "papua": {
+     "bite": 0.5,
+     "formant": 0.52,
+     "kind": "kombung",
+     "sepik": 0.54,
+     "spread": 0.5,
+     "sustain": 0.42
+    },
+    "type": "papua"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Closing Bell at The Damp Cellar v20 (track cathedral_uyghur_rawap_z131): every extends and override resolved, so it stands by itself."
+}

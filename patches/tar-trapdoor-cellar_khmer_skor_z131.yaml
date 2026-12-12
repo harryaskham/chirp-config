@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "clock": 0.58,
+   "filter": 0.44,
+   "grit": 0.52,
+   "mix": 0.72,
+   "res": 0.25,
+   "stereo": 0.16,
+   "type": "dac"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "145ms",
+   "r": "18ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "200Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "choco": {
+     "bite": 0.56,
+     "currulao": 0.54,
+     "pacifico": 0.12,
+     "spread": 0.18,
+     "sustain": 0.34
+    },
+    "type": "choco"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v11 (track cellar_khmer_skor_z131): every extends and override resolved, so it stands by itself."
+}

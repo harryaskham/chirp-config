@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "papua": {
+     "bite": 0.48,
+     "formant": 0.5,
+     "kind": "garamut",
+     "sepik": 0.54,
+     "spread": 0.5,
+     "sustain": 0.48
+    },
+    "type": "papua"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v19 (track seance_uyghur_dutar_z131): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "choco": {
+     "bite": 0.56,
+     "kind": "cununo",
+     "pacifico": 0.16,
+     "palm": 0.56,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "type": "choco"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Closing Bell at The Damp Cellar v20 (track cathedral_khmer_samphor_z131): every extends and override resolved, so it stands by itself."
+}

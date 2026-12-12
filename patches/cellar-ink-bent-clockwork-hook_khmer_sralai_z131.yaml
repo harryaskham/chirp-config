@@ -1,0 +1,33 @@
+{
+ "fx": [
+  {
+   "age": 0.5,
+   "kind": "sp303",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.34,
+   "tone": 0.46,
+   "type": "lofibox",
+   "wobble": 0.38
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "choco": {
+     "kind": "carangano",
+     "pacifico": 0.18,
+     "palm": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "type": "choco"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v20 (track hook_khmer_sralai_z131): every extends and override resolved, so it stands by itself."
+}

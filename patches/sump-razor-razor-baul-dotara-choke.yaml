@@ -1,0 +1,70 @@
+{
+ "about": "Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v18 (track razor-baul-dotara-choke): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bl`): give the track that plays it `auto: {bl: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "genloss",
+   "mix": 0.68,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.48,
+   "type": "lofibox",
+   "wobble": 0.8
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "135ms",
+   "r": "62ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "baul": {
+     "baul": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.bl"
+       }
+      ],
+      "value": 0.44
+     },
+     "bite": 0.46,
+     "gourd": 0.48,
+     "jackfruit": 0.54,
+     "spread": 0.46,
+     "sustain": 0.5
+    },
+    "level": 0.68,
+    "type": "baul"
+   },
+   {
+    "baul": {
+     "baul": 0.46,
+     "bite": 0.46,
+     "gourd": 0.46,
+     "jackfruit": 0.54,
+     "kind": "ektara",
+     "spread": 0.46,
+     "sustain": 0.48
+    },
+    "level": 0.42,
+    "type": "baul"
+   }
+  ]
+ }
+}
