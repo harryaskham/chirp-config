@@ -5,7 +5,7 @@
     "album": "Demo Tape",
     "track": 5
   },
-  "about": "Demo Tape t5 v33 (live z130 pin 78263c37): rolls Motorik 9/8 Carnival (including the 23rd SDE-3000 hemiola & fanfare voice) onto all 25/25 newly live z130 modes & library patches via extends across chuvash-* x5, uyghur-* x5, khmer-* x5, rara-* x5, and luzon-* x5 with non-max expressive defaults and warm z130 master EQ.",
+  "about": "Demo Tape t5 v34 (live z130 pin 78263c37): adds 5-against-4 (2.5-beat / 10-sixteenth) khmer-roneat + luzon-dabakan polymeter cycle across S1/S3/S5 motorik sections and tightens master EQ cohesion against the Demo Tape album (prior v33: rolls Motorik 9/8 Carnival (including the 23rd SDE-3000 hemiola & fanfare voice) onto all 25/25 newly live z130 modes & library patches via extends across chuvash-* x5, uyghur-* x5, khmer-* x5, rara-* x5, and luzon-* x5 with non-max expressive defaults and warm z130 master EQ.",
   "event_stable": true,
   "tempo": [
     {
@@ -761,7 +761,7 @@
     },
     {
       "name": "khmer-roneat-luzon-dabakan-duel",
-      "gain": "-4.0dB",
+      "gain": "-2.0dB",
       "pan": 0.26,
       "patch": {
         "extends": "khmer-roneat",
@@ -797,7 +797,7 @@
           "amp": "a=4ms d=165ms s=0.76 r=160ms"
         }
       },
-      "score": "R/100b B4/0.5b@0.76 D#5/0.5b@0.78 E5/1b@0.82 R/0.25b G5/0.75b@0.80 F#5/0.75b@0.76 E5/0.65b@0.78 R/0.1b C5/0.5b@0.76 E5/0.5b@0.78 G5/1b@0.84 R/0.25b F#5/0.75b@0.78 E5/0.75b@0.76 D#5/0.65b@0.80 R/0.1b A4/0.5b@0.74 C5/0.5b@0.76 E5/1b@0.82 G5/1b@0.84 F#5/1.25b@0.80 R/0.25b B4/0.5b@0.78 D#5/0.5b@0.80 F#5/1b@0.84 R/0.25b A5/0.75b@0.86 G5/0.75b@0.82 F#5/0.65b@0.78 R/0.1b B4/0.5b@0.76 D#5/0.5b@0.78 E5/1b@0.82 R/0.25b G5/0.75b@0.80 F#5/0.75b@0.76 E5/0.65b@0.78 R/0.1b C5/0.5b@0.76 E5/0.5b@0.78 G5/1b@0.84 R/0.25b F#5/0.75b@0.78 E5/0.75b@0.76 D#5/0.65b@0.80 R/0.1b A4/0.5b@0.74 C5/0.5b@0.76 E5/1b@0.82 G5/1b@0.84 F#5/1.25b@0.80 R/0.25b B4/0.5b@0.78 D#5/0.5b@0.80 F#5/1b@0.84 R/0.25b A5/0.75b@0.86 G5/0.75b@0.82 F#5/0.65b@0.78 R/32.1b G5/1.1b@0.80 R/0.4b F5/1.1b@0.74 R/0.4b D5/1.1b@0.80 R/0.4b C5/1.1b@0.74 R/0.4b Bb4/1.1b@0.80 R/0.4b C5/1.1b@0.74 R/0.4b D5/1.1b@0.80 R/0.4b F5/1.1b@0.74 R/0.4b G5/1.1b@0.80 R/0.4b F5/1.1b@0.74 R/0.4b D5/1.1b@0.80 R/0.4b C5/1.1b@0.74 R/0.4b Bb4/1.1b@0.80 R/0.4b C5/1.1b@0.74 R/0.4b D5/1.1b@0.80 R/0.4b F5/1.1b@0.74 R/0.4b G5/1.1b@0.80 R/0.4b F5/1.1b@0.74 R/0.4b D5/1.1b@0.80 R/0.4b C5/1.1b@0.74 R/0.4b Bb4/1.1b@0.80 R/6.9b C5/4.2b@0.24 R/7.8b D5/4.2b@0.24 R/7.8b Ab4/4.2b@0.24 R/7.8b G4/4.2b@0.24 R/91.8b A4/0.5b@0.76 C5/0.5b@0.78 E5/1b@0.84 G5/1b@0.86 F#5/1.25b@0.82 R/0.25b B4/0.5b@0.80 D#5/0.5b@0.82 F#5/1b@0.86 R/0.25b A5/0.75b@0.86 G5/0.75b@0.84 F#5/0.65b@0.80 R/0.1b B4/0.5b@0.78 D#5/0.5b@0.80 E5/1b@0.84 R/0.25b G5/0.75b@0.82 F#5/0.75b@0.78 E5/0.65b@0.80 R/0.1b C5/0.5b@0.78 E5/0.5b@0.80 G5/1b@0.86 R/0.25b F#5/0.75b@0.80 E5/0.75b@0.78 D#5/0.65b@0.82 R/0.1b A4/0.5b@0.76 C5/0.5b@0.78 E5/1b@0.84 G5/1b@0.86 F#5/1.25b@0.82 R/0.25b B4/0.5b@0.80 D#5/0.5b@0.82 F#5/1b@0.86 R/0.25b A5/0.75b@0.86 G5/0.75b@0.84 F#5/0.65b@0.80 R/0.1b B4,D5,G5/3.8b@0.68 R/5.2b"
+      "score": "G5/0.62b@0.94 R/0.63b B4/0.45b@0.64 R/0.8b D5/0.92b@0.80 R/0.33b F#5/0.45b@0.64 R/0.8b B4/0.92b@0.94 R/1.58b F#5/0.62b@0.80 R/0.63b B4/0.45b@0.64 R/0.8b A4/0.92b@0.82 R/0.33b D5/0.45b@0.64 R/0.8b G5/0.92b@0.80 R/0.33b B4/0.45b@0.64 R/0.8b D5/0.62b@0.94 R/0.63b F#5/0.45b@0.64 R/0.8b B4/0.92b@0.80 R/1.58b D5/0.92b@0.82 R/0.33b G5/0.45b@0.64 R/0.8b A4/0.62b@0.68 R/0.63b D5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b B4/0.45b@0.64 R/0.8b D5/0.92b@0.80 R/0.33b F#5/0.45b@0.64 R/0.8b B4/0.62b@0.94 R/1.88b D5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b A4/0.92b@0.82 R/0.33b D5/0.45b@0.64 R/0.8b G5/0.62b@0.80 R/0.63b B4/0.45b@0.64 R/0.8b E5/0.92b@0.94 R/0.33b D5/0.45b@0.64 R/0.8b B4/0.92b@0.80 R/1.58b D5/0.62b@0.82 R/0.63b G5/0.45b@0.64 R/0.8b A4/0.92b@0.68 R/0.33b D5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b B4/0.45b@0.64 R/0.8b E5/0.62b@0.80 R/0.63b D5/0.45b@0.64 R/0.8b B4/0.92b@0.94 R/1.58b D5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b B4/0.62b@0.94 R/39.38b B4/0.5b@0.76 D#5/0.5b@0.78 E5/1b@0.82 R/0.25b G5/0.75b@0.80 F#5/0.75b@0.76 E5/0.65b@0.78 R/0.1b C5/0.5b@0.76 E5/0.5b@0.78 G5/1b@0.84 R/0.25b F#5/0.75b@0.78 E5/0.75b@0.76 D#5/0.65b@0.80 R/0.1b A4/0.5b@0.74 C5/0.5b@0.76 E5/1b@0.82 G5/1b@0.84 F#5/1.25b@0.80 R/0.25b B4/0.5b@0.78 D#5/0.5b@0.80 F#5/1b@0.84 R/0.25b A5/0.75b@0.86 G5/0.75b@0.82 F#5/0.65b@0.78 R/0.1b B4/0.5b@0.76 D#5/0.5b@0.78 E5/1b@0.82 R/0.25b G5/0.75b@0.80 F#5/0.75b@0.76 E5/0.65b@0.78 R/0.1b C5/0.5b@0.76 E5/0.5b@0.78 G5/1b@0.84 R/0.25b F#5/0.75b@0.78 E5/0.75b@0.76 D#5/0.65b@0.80 R/0.1b A4/0.5b@0.74 C5/0.5b@0.76 E5/1b@0.82 G5/1b@0.84 F#5/1.25b@0.80 R/0.25b B4/0.5b@0.78 D#5/0.5b@0.80 F#5/1b@0.84 R/0.25b A5/0.75b@0.86 G5/0.75b@0.82 F#5/0.65b@0.78 R/0.1b G5/0.62b@0.94 R/0.63b C5/0.45b@0.64 R/0.8b F5/0.92b@0.80 R/0.33b Bb4/0.45b@0.64 R/0.8b C5/0.92b@0.94 R/1.58b Bb4/0.62b@0.80 R/0.63b F5/0.45b@0.64 R/0.8b D5/0.92b@0.82 R/0.33b F5/0.45b@0.64 R/0.8b G5/0.92b@0.80 R/0.33b C5/0.45b@0.64 R/0.8b F5/0.62b@0.94 R/0.63b Bb4/0.45b@0.64 R/0.8b C5/0.92b@0.80 R/1.58b C5/0.92b@0.82 R/0.33b G5/0.45b@0.64 R/0.8b D5/0.62b@0.68 R/0.63b F5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b C5/0.45b@0.64 R/0.8b F5/0.92b@0.80 R/0.33b Bb4/0.45b@0.64 R/0.8b C5/0.62b@0.94 R/1.88b C5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b D5/0.92b@0.82 R/0.33b F5/0.45b@0.64 R/0.8b G5/0.62b@0.80 R/0.63b C5/0.45b@0.64 R/0.8b D5/0.92b@0.94 R/0.33b C5/0.45b@0.64 R/0.8b C5/0.92b@0.80 R/1.58b C5/0.62b@0.82 R/0.63b G5/0.45b@0.64 R/0.8b D5/0.92b@0.68 R/0.33b F5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b C5/0.45b@0.64 R/0.8b D5/0.62b@0.80 R/0.63b C5/0.45b@0.64 R/0.8b C5/0.92b@0.94 R/1.58b C5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b F5/0.62b@0.94 R/9.38b C5/4.2b@0.24 R/7.8b D5/4.2b@0.24 R/7.8b Ab4/4.2b@0.24 R/7.8b G4/4.2b@0.24 R/1.8b G5/0.62b@0.94 R/0.63b B4/0.45b@0.64 R/0.8b E5/0.92b@0.80 R/0.33b F#5/0.45b@0.64 R/0.8b B4/0.92b@0.94 R/1.58b F#5/0.62b@0.80 R/0.63b B4/0.45b@0.64 R/0.8b C5/0.92b@0.82 R/0.33b E5/0.45b@0.64 R/0.8b G5/0.92b@0.80 R/0.33b B4/0.45b@0.64 R/0.8b E5/0.62b@0.94 R/0.63b F#5/0.45b@0.64 R/0.8b B4/0.92b@0.80 R/1.58b E5/0.92b@0.82 R/0.33b G5/0.45b@0.64 R/0.8b C5/0.62b@0.68 R/0.63b E5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b B4/0.45b@0.64 R/0.8b E5/0.92b@0.80 R/0.33b F#5/0.45b@0.64 R/0.8b B4/0.62b@0.94 R/1.88b E5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b C5/0.92b@0.82 R/0.33b E5/0.45b@0.64 R/0.8b G5/0.62b@0.80 R/0.63b B4/0.45b@0.64 R/0.8b D5/0.92b@0.94 R/0.33b E5/0.45b@0.64 R/0.8b B4/0.92b@0.80 R/1.58b E5/0.62b@0.82 R/0.63b G5/0.45b@0.64 R/0.8b C5/0.92b@0.68 R/0.33b E5/0.45b@0.64 R/0.8b G5/0.92b@0.94 R/0.33b B4/0.45b@0.64 R/0.8b D5/0.62b@0.80 R/0.63b E5/0.45b@0.64 R/0.8b B4/0.92b@0.94 R/1.58b E5/0.92b@0.68 R/0.33b G5/0.45b@0.64 R/0.8b B4/0.62b@0.94 R/29.38b A4/0.5b@0.76 C5/0.5b@0.78 E5/1b@0.84 G5/1b@0.86 F#5/1.25b@0.82 R/0.25b B4/0.5b@0.80 D#5/0.5b@0.82 F#5/1b@0.86 R/0.25b A5/0.75b@0.86 G5/0.75b@0.84 F#5/0.65b@0.80 R/0.1b B4/0.5b@0.78 D#5/0.5b@0.80 E5/1b@0.84 R/0.25b G5/0.75b@0.82 F#5/0.75b@0.78 E5/0.65b@0.80 R/0.1b C5/0.5b@0.78 E5/0.5b@0.80 G5/1b@0.86 R/0.25b F#5/0.75b@0.80 E5/0.75b@0.78 D#5/0.65b@0.82 R/0.1b A4/0.5b@0.76 C5/0.5b@0.78 E5/1b@0.84 G5/1b@0.86 F#5/1.25b@0.82 R/0.25b B4/0.5b@0.80 D#5/0.5b@0.82 F#5/1b@0.86 R/0.25b A5/0.75b@0.86 G5/0.75b@0.84 F#5/0.65b@0.80 R/0.1b B4,D5,G5/3.8b@0.68 R/5.2b"
     },
     {
       "name": "carnival-khmer-sralai-uyghur-satar-sde3000",
@@ -904,13 +904,15 @@
   "master": {
     "gain": "0.0dB",
     "fx": [
-      "gain gain=-7.2dB",
+      "gain gain=-6.5dB",
       "filter kind=hp cutoff=26Hz",
-      "filter kind=lowshelf cutoff=150Hz gain=+15.5dB",
-      "filter kind=peak cutoff=120Hz q=0.90 gain=+3.2dB",
-      "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
-      "filter kind=highshelf cutoff=2150Hz gain=-9.5dB",
-      "filter kind=highshelf cutoff=5200Hz gain=-4.5dB",
+      "filter kind=lowshelf cutoff=150Hz gain=+15.0dB",
+      "filter kind=peak cutoff=75Hz q=1.50 gain=-5.0dB",
+      "filter kind=peak cutoff=130Hz q=0.90 gain=+2.4dB",
+      "filter kind=peak cutoff=420Hz q=0.70 gain=+3.2dB",
+      "filter kind=peak cutoff=1250Hz q=0.90 gain=+3.0dB",
+      "filter kind=highshelf cutoff=2400Hz gain=-8.2dB",
+      "filter kind=highshelf cutoff=6500Hz gain=-6.0dB",
       "limiter ceiling=-1.2dB"
     ]
   }

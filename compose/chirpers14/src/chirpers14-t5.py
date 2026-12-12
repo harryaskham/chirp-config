@@ -526,6 +526,24 @@ def build_song() -> dict:
     #    S6:  canon finale converging into the final G-major cadence
     # ------------------------------------------------------------------
     t_duel = Lane()
+    def add_poly54(seg_start: float, seg_len: float, notes: list[str]) -> None:
+        pos = seg_start
+        idx = 0
+        while pos + 1.5 <= seg_start + seg_len - 0.25:
+            bar_i = int((pos - seg_start) // 4.0)
+            vel_hi = 0.94 if (bar_i % 3 != 2) else 0.82
+            dur_hi = 0.62 if (idx % 3 == 0) else 0.92
+            t_duel.seek(pos)
+            t_duel.add(notes[(idx + bar_i) % len(notes)], dur_hi, vel_hi if idx % 2 == 0 else vel_hi - 0.14)
+            if (idx + bar_i) % 4 != 3:
+                t_duel.seek(pos + 1.25)
+                t_duel.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.64)
+            pos += 2.5
+            idx += 1
+
+    # S1: 5-against-4 (2.5-beat / 10-sixteenth) roneat+dabakan polymeter cycle
+    add_poly54(S1, 64.0, ["G5", "D5", "E5", "B4", "F#5", "D5", "A4", "B4"])
+
     duel_98 = [
         [(0.0, "B4", 0.50, 0.76), (0.5, "D#5", 0.50, 0.78), (1.0, "E5", 1.0, 0.82), (2.25, "G5", 0.75, 0.80), (3.0, "F#5", 0.75, 0.76), (3.75, "E5", 0.65, 0.78)],
         [(0.0, "C5", 0.50, 0.76), (0.5, "E5", 0.50, 0.78), (1.0, "G5", 1.0, 0.84), (2.25, "F#5", 0.75, 0.78), (3.0, "E5", 0.75, 0.76), (3.75, "D#5", 0.65, 0.80)],
@@ -538,20 +556,16 @@ def build_song() -> dict:
             t_duel.seek(b0 + off)
             t_duel.add(p_n, d_n, v_n)
 
-    # S3b (beats 232..264 = S3+32..S3+64): dotted-quarter (1.5b) cross-rhythm hemiola!
-    hemiola_notes = ["G5", "F5", "D5", "C5", "Bb4", "C5", "D5", "F5"]
-    pos = S3 + 32.0
-    idx = 0
-    while pos + 1.25 <= S3 + 63.5:
-        t_duel.seek(pos)
-        t_duel.add(hemiola_notes[idx % len(hemiola_notes)], 1.10, 0.80 if idx % 2 == 0 else 0.74)
-        pos += 1.5
-        idx += 1
+    # S3: 5-against-4 (2.5-beat / 10-sixteenth) roneat+dabakan polymeter cycle
+    add_poly54(S3, 64.0, ["G5", "F5", "D5", "C5", "Bb4", "C5", "D5", "F5"])
 
     # S4 hushed Ab-Lydian sanctuary answers (quiet upper-register glints)
     for i, p_n in enumerate(["C5", "D5", "Ab4", "G4"]):
         t_duel.seek(S4 + i * 12 + 6.0)
         t_duel.add(p_n, 4.2, 0.24)
+
+    # S5: 5-against-4 (2.5-beat / 10-sixteenth) reprise
+    add_poly54(S5, 64.0, ["G5", "E5", "D5", "B4", "F#5", "E5", "C5", "B4"])
 
     # S6 bars 4..10 canon finale + G-major unison close
     for bar in range(4, 10):
@@ -598,7 +612,7 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v33 (live z130 pin 78263c37): rolls Motorik 9/8 Carnival (including the 23rd "
+            "Demo Tape t5 v34 (live z130 pin 78263c37): adds 5-against-4 (2.5-beat / 10-sixteenth) khmer-roneat + luzon-dabakan polymeter cycle across S1/S3/S5 motorik sections and tightens master EQ cohesion against the Demo Tape album (prior v33: rolls Motorik 9/8 Carnival (including the 23rd "
             "SDE-3000 hemiola & fanfare voice) onto all 25/25 newly live z130 modes & library patches via "
             "extends across chuvash-* x5, uyghur-* x5, khmer-* x5, rara-* x5, and luzon-* x5 with "
             "non-max expressive defaults and warm z130 master EQ."
@@ -838,7 +852,7 @@ def build_song() -> dict:
             },
             {
                 "name": "khmer-roneat-luzon-dabakan-duel",
-                "gain": "-4.0dB",
+                "gain": "-2.0dB",
                 "pan": 0.26,
                 "patch": {
                     "extends": "khmer-roneat",
@@ -884,13 +898,15 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-7.2dB",
+                "gain gain=-6.5dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+15.5dB",
-                "filter kind=peak cutoff=120Hz q=0.90 gain=+3.2dB",
-                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
-                "filter kind=highshelf cutoff=2150Hz gain=-9.5dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-4.5dB",
+                "filter kind=lowshelf cutoff=150Hz gain=+15.0dB",
+                "filter kind=peak cutoff=75Hz q=1.50 gain=-5.0dB",
+                "filter kind=peak cutoff=130Hz q=0.90 gain=+2.4dB",
+                "filter kind=peak cutoff=420Hz q=0.70 gain=+3.2dB",
+                "filter kind=peak cutoff=1250Hz q=0.90 gain=+3.0dB",
+                "filter kind=highshelf cutoff=2400Hz gain=-8.2dB",
+                "filter kind=highshelf cutoff=6500Hz gain=-6.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
