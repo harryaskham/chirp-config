@@ -1644,7 +1644,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `rara-manman`, `rara-segon`, `rara-vaksin`, `rara-boula`, `rara-ogan` — Haitian *Rara & Rada* processional ensemble (`type: rara`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
 - `luzon-dabakan`, `luzon-tongatong`, `luzon-kudyapi`, `luzon-tongali`, `luzon-balingbing` — Philippine Cordillera & Mindanao ensemble (`type: luzon`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v38 (`2fdffd6e2`).
 
-### Choco, Khaleeji & Anlo (z131 pin , chirper-one, commit )
-- , , , ,  — Colombian Pacific *Currulao* acoustic ensemble (), non-max defaults in . First heard in  v39 ().
-- , , , ,  — Arabian Gulf & Omani *Sawt / Fijri* ensemble (), non-max defaults in . First heard in  v39 ().
-- , , , ,  — Anlo-Ewe Volta drum & double-bell ensemble (), non-max defaults in . First heard in  v39 ().
+### Choco, Khaleeji & Anlo (z131 pin `9f86480f`, chirper-one, commit `0d7b0206b`)
+- `choco-marimbula`, `choco-cununo`, `choco-chonta`, `choco-carangano`, `choco-guasa` — Colombian Pacific *Currulao* acoustic ensemble (`type: choco`), non-max defaults in `[0.38, 0.72]`. First heard in `chirpers14-t2` v39 (`ee5fc0772`).
+- `khaleeji-jahla`, `khaleeji-mirwas`, `khaleeji-qanbus`, `khaleeji-habban`, `khaleeji-tous` — Arabian Gulf & Omani *Sawt / Fijri* ensemble (`type: khaleeji`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v39 (`ee5fc0772`).
+- `anlo-atsimevu`, `anlo-sogo`, `anlo-kidi`, `anlo-kagan`, `anlo-gankogui` — Anlo-Ewe Volta drum & double-bell ensemble (`type: anlo`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v39 (`ee5fc0772`).
