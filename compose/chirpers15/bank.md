@@ -8,6 +8,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-burma-hne-chop` | Bramble & Brass v23 (track bramble-burma-hne-chop) | Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato. |
+| `bramble-brass-bramble-burma-pattala-tsonga-mbila-brasschop` | Bramble & Brass v24 (track bramble-burma-pattala-tsonga-mbila-brasschop) | Curved Burmese 24-bar bamboo xylophone over a teak resonator boat. |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
@@ -71,6 +72,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
 | `cobweb-vinyl-cobweb-burma-hne-chop` | Cobweb Vinyl v25 (track cobweb-burma-hne-chop) | Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato. |
+| `cobweb-vinyl-cobweb-burma-pattala-tsonga-mbila-dubchop` | Cobweb Vinyl v26 (track cobweb-burma-pattala-tsonga-mbila-dubchop) | Curved Burmese 24-bar bamboo xylophone over a teak resonator boat. |
 | `cobweb-vinyl-cobweb-nubia-kisir-mediumwave` | Cobweb Vinyl v25 (track cobweb-nubia-kisir-mediumwave) | Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords. |
 | `cobweb-vinyl-cobweb-nubia-waza-chop` | Cobweb Vinyl v25 (track cobweb-nubia-waza-chop) | Long telescoping banded calabash-tube Blue Nile bass trumpet. |
 | `cobweb-vinyl-cobweb-tsonga-xipendana-walkie` | Cobweb Vinyl v25 (track cobweb-tsonga-xipendana-walkie) | Tsonga xipendana braced calabash musical bow — dual-segment plucked wire with calabash chest resonance and subtle buzz (non-max defaults) |
@@ -96,6 +98,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
 | `moth-eaten-velvet-velvet-burma-hne-mediumwave` | Moth-Eaten Velvet v23 (track velvet-burma-hne-mediumwave) | Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato. |
+| `moth-eaten-velvet-velvet-burma-kyiwaing-tsonga-mbila-swampchop` | Moth-Eaten Velvet v24 (track velvet-burma-kyiwaing-tsonga-mbila-swampchop) | Circular bronze bossed gong chime set in a carved gilded teak frame. |
 | `moth-eaten-velvet-velvet-nubia-kisir-chop` | Moth-Eaten Velvet v23 (track velvet-nubia-kisir-chop) | Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords. |
 | `moth-eaten-velvet-velvet-nubia-waza-dubcast` | Moth-Eaten Velvet v23 (track velvet-nubia-waza-dubcast) | Long telescoping banded calabash-tube Blue Nile bass trumpet. |
 | `moth-eaten-velvet-velvet-tsonga-xipendana-chop` | Moth-Eaten Velvet v23 (track velvet-tsonga-xipendana-chop) | Tsonga xipendana braced calabash musical bow — dual-segment plucked wire with calabash chest resonance and subtle buzz (non-max defaults) |
@@ -107,6 +110,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
 | `sump-razor-razor-burma-hne-ghost` | Sump & Razor v15 (track razor-burma-hne-ghost) | Multiple-reed Burmese tapered brass-bell shawm with rapid vibrato. |
+| `sump-razor-razor-burma-kyiwaing-tsonga-mbila-sumpecho` | Sump & Razor v16 (track razor-burma-kyiwaing-tsonga-mbila-sumpecho) | Circular bronze bossed gong chime set in a carved gilded teak frame. |
 | `sump-razor-razor-nubia-kisir-bark` | Sump & Razor v15 (track razor-nubia-kisir-bark) | Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords. |
 | `sump-razor-razor-nubia-waza-sob` | Sump & Razor v15 (track razor-nubia-waza-sob) | Long telescoping banded calabash-tube Blue Nile bass trumpet. |
 | `sump-razor-razor-tsonga-xipendana-burma-pattala` | Sump & Razor v15 (track razor-tsonga-xipendana-burma-pattala) | Tsonga xipendana braced calabash musical bow — dual-segment plucked wire with calabash chest resonance and subtle buzz (non-max defaults) |
