@@ -629,6 +629,51 @@ def build_song() -> dict:
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
 
+    # 21st track: dark gated burma-pattala + tsonga-mbila Brighton crate-chop answers (sparse MPC stabs)
+    t_dubchop = Lane()
+    # S2 (32..96b, F minor, 84 bpm): odd-bar drunk-pocket crate answers (only on odd bars -> wide space!)
+    s2_stabs = [
+        [(1.38, "Ab3", 0.24, 0.76), (3.62, "G3", 0.22, 0.72)],
+        [(1.62, "F3,C4", 0.24, 0.80), (3.38, "Eb3", 0.22, 0.70)],
+        [(0.88, "Db4", 0.22, 0.74), (2.62, "C4", 0.26, 0.82)],
+        [(1.38, "G3,Bb3", 0.24, 0.78), (3.55, "F3", 0.22, 0.74)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2) % 4]:
+            t_dubchop.seek(b0 + off)
+            t_dubchop.add(pt, d, v)
+    # S3 (96..136b, D minor cellar breakdown): sparse creepy 3-against-4 diminished wood-chimes
+    s3_dim = ["D3", "F3", "Ab3", "B3", "F3", "Ab3", "D4", "B3"]
+    for k in range(10):
+        b0 = S3 + 1.5 + k * 3.0
+        if b0 + 0.35 > S4 - 1.5:
+            break
+        t_dubchop.seek(b0)
+        t_dubchop.add(s3_dim[k % len(s3_dim)], 0.26, 0.74 if k % 2 == 0 else 0.64)
+    # S4 (136..196b, C minor beat-switch, 88 bpm): syncopated Neapolitan crate-chops every 2nd bar
+    s4_chops = [
+        [(1.50, "Db3,Ab3", 0.24, 0.82), (3.25, "C3", 0.22, 0.76)],
+        [(0.75, "Eb3,G3", 0.24, 0.78), (2.75, "D3", 0.24, 0.74)],
+        [(1.25, "Ab3,C4", 0.24, 0.84), (3.50, "G3", 0.22, 0.78)],
+    ]
+    for bar in range(0, 14, 2):
+        b0 = S4 + bar * 4.0
+        for off, pt, d, v in s4_chops[(bar // 2) % 3]:
+            t_dubchop.seek(b0 + off)
+            t_dubchop.add(pt, d, v)
+    # S5 (196..260b, F minor haunted reprise): sparse odd-bar call-and-response echoes
+    for bar in range(1, 15, 2):
+        b0 = S5 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2 + 2) % 4]:
+            t_dubchop.seek(b0 + off)
+            t_dubchop.add(pt, d, v * 0.94)
+    # S6 (260..296b, tape-wobble outro): 2 dying ghostly wood-chops, clean silence well before END
+    t_dubchop.seek(S6 + 3.5)
+    t_dubchop.add("F3,C4", 0.30, 0.54)
+    t_dubchop.seek(S6 + 11.5)
+    t_dubchop.add("Eb3,G3", 0.28, 0.40)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -639,7 +684,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t1 v25 ('Cobweb Vinyl') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in dark gated vinyl/mediumwave/walkie chops; strictly instrumental, 7/7 GhostTown dynamics) (GhostTown black-space pocket overhaul: sparse 2-3-thump sub/bass pockets leaving snare cracks in dark air, razor 0.24x virginal chops, sparse sabar/shekere micro-ghosts & thinned off-beat S2 hats) (call-and-response GhostTown mid-band unlock: staccato odd-rep draaiorgel answers in virginal gaps, gated S5 brass/sanfona/daegeum chops, broken-air S1/S3 phonogene/verrophone/balaban stabs & 2.6 kHz cellar shelf pulling centroid inside 153-331 Hz) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.50x/0.46x sub/bass pockets, 0.36x virginal chops with open-bar breathing pockets, staccato mapuche/forro/cumbia/palmwine answers, stripped harmonmute space-echo wash, and dark master high-shelf rolloff) (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
+            "chirpers15-t1 v26 ('Cobweb Vinyl') on live z129 pin d5797ca8 (compositional upgrade adding 21st dark gated burma-pattala + tsonga-mbila Brighton crate-chop dialogue across S2/S3/S4/S5/S6 through 960 Hz LP cellar filter & warpedvinyl wobble; strictly instrumental, 7/7 GhostTown dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in dark gated vinyl/mediumwave/walkie chops; strictly instrumental, 7/7 GhostTown dynamics) (GhostTown black-space pocket overhaul: sparse 2-3-thump sub/bass pockets leaving snare cracks in dark air, razor 0.24x virginal chops, sparse sabar/shekere micro-ghosts & thinned off-beat S2 hats) (call-and-response GhostTown mid-band unlock: staccato odd-rep draaiorgel answers in virginal gaps, gated S5 brass/sanfona/daegeum chops, broken-air S1/S3 phonogene/verrophone/balaban stabs & 2.6 kHz cellar shelf pulling centroid inside 153-331 Hz) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.50x/0.46x sub/bass pockets, 0.36x virginal chops with open-bar breathing pockets, staccato mapuche/forro/cumbia/palmwine answers, stripped harmonmute space-echo wash, and dark master high-shelf rolloff) (weaves all 4 live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine seprewa, forro sanfona/zabumba + strips phonogene shimmerbox wash for deeper GhostTown gating) (MPC note-gate phrasing overhaul: crisp 0.55-0.82b organetto/virginal/bobre chops, breathy 1.8b daegeum sighs, 0.72x punchy sub/bass pockets, maloya-bobre library patch, darker 3.4k/3.8k cellar tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes zeze/endingidi, maloya bobre/piker) (Crooked Wax, strictly zero vocals): upgrades carpathia-tarogato/vinylradio chops, jarocho-jarana/walkie alley double-stabs, and nile-arghul/dm2 Phrygian counter-lines into evolving 4-bar drunk-pocket dialogue + lifts ghost-gugak-daegeum-slo (+1.2 dB) alongside klezmer krekhts, jarocho quijada, and jugband cigarbox; weaves all five live z117 engines (cratekit swampkit/dustbreak boom-bap drums, heatbox otoboum/analogheat/mutator/sherman analog saturation & VCF, crushbox biscuit/geiger 8-bit sample-flip crunch, freezebox darkstar/superego cellar drones, and nordicfolk bukkehorn haunting horn calls) + lifts haunted-draaiorgel-organ out of burial into instrumental wonky UK hip-hop in the "
             "High Focus / GhostTown tradition (zero vocals). Heavy sub-anchored 84/88/78 bpm "
             "drunk-pocket boom-bap with dusty SP-303/Compex/RS124 drums, REDDI/Noble tube bass, "
             "warped earlykeys Baroque harpsichord chops, medstring alley lutes, kamancheh sighs, "
@@ -1084,6 +1129,28 @@ def build_song() -> dict:
                     ],
                 },
                 "score": t_hstab.finish(),
+            },
+            {
+                "name": "cobweb-burma-pattala-tsonga-mbila-dubchop",
+                "gain": "-4.8dB",
+                "pan": -0.26,
+                "auto": {"sw": {"points": pts_list([(0, 0.26), (32, 0.62), (96, 0.72), (136, 0.78), (196, 0.66), (260, 0.30), (296, 0.20)])}},
+                "patch": {
+                    "extends": "burma-pattala",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.64, "burma": {"kind": "pattala", "mandalay": 0.36, "sustain": 0.40, "spread": 0.46, "hsaing": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.44, "teak": 0.56}},
+                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "buzz": 0.44, "bite": 0.42, "calabash": 0.56, "sustain": 0.38, "spread": 0.44}},
+                        ],
+                        "amp": "a=2ms d=95ms s=0.35 r=80ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.36 noise=0.0 spread=0.40 mix=0.42",
+                        "filter kind=hp cutoff=140Hz",
+                        "filter kind=lp cutoff=960Hz",
+                    ],
+                },
+                "score": t_dubchop.finish(),
             },
             {
                 "name": "cellar-vinyl-bed",
