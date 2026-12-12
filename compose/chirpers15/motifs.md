@@ -441,3 +441,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Swapped all 6 velvet chop tracks onto all 15/15 live z136 modes (`guarani` x5, `sindh` x5, `odisha` x5 via live library patch `extends`; 0 legacy z135 layers).
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.00/0.99 dB`, spectrum `100.0`, barvariety `100.0`, levels `100.0` (crest `11.19/11.20 dB`, lufs `-13.8`), last2s `-240.0 dBFS`, modlint `0`, 0/20 buried (floor `-15.8`, next `-13.7`).
 - `refdyn 7/7`: `space_lt12 0.634`, `dr_p95_p10 28.6`, `centroid_hz 287.0`, `share_high3k 0.0184`, `mid_hold 0.302`, `mid_cuts_min 50.9`, `low_hold 0.135`.
+
+### chirpers15-t5 v31 (live z136 pin `4c385b65` roll, Draft 1 `3f1b7844b831670b`, 0 discarded drafts, strictly instrumental, 0 vocals)
+- Swapped all 6 bramble chop tracks onto all 15/15 live z136 modes (`guarani` x5, `sindh` x5, `odisha` x5 via live library patch `extends`; 0 legacy z135 layers).
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `0.97 dB`, distinct `0.501/0.490`, spectrum `100.0`, barvariety `100.0`, levels `100.0` (crest `10.86/10.85 dB`, lufs `-13.5`), last2s `-240.0 dBFS`, modlint `0`, 0/20 buried (floor `-17.9`, next `-17.5`).
+- `refdyn 7/7`: `space_lt12 0.631`, `dr_p95_p10 31.2`, `centroid_hz 250.0`, `share_high3k 0.0176`, `mid_hold 0.189`, `mid_cuts_min 49.0`, `low_hold 0.150`.
