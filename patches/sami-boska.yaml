@@ -1,0 +1,20 @@
+{
+  "about": "Fennoscandian Sapmi hollowed mountain-pine and willow bark shepherd reed horn (sami/boska)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sami",
+        "sami": {
+          "kind": "boska",
+          "vidda": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "joik": 0.58,
+          "bite": 0.56,
+          "birch": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Sulawesi Tana Toraja long sacred highland end-blown bamboo ritual flute with airy embouchure chiff (toraja/lembang)",
+  "synth": {
+    "layers": [
+      {
+        "type": "toraja",
+        "toraja": {
+          "kind": "lembang",
+          "tongkonan": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "rambu": 0.56,
+          "bite": 0.54,
+          "nangka": 0.56
+        }
+      }
+    ],
+    "amp": "a=16ms d=240ms s=0.74 r=200ms"
+  }
+}

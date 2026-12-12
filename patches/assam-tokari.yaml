@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Assamese four-string carved jackfruit-wood Tokari Geet folk drone lute (assam/tokari)",
+  "synth": {
+    "layers": [
+      {
+        "type": "assam",
+        "assam": {
+          "kind": "tokari",
+          "majuli": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "bihu": 0.56,
+          "bite": 0.54,
+          "kansa": 0.6
+        }
+      }
+    ],
+    "amp": "a=10ms d=260ms s=0.74 r=190ms"
+  }
+}

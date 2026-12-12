@@ -1,0 +1,20 @@
+{
+  "about": "Sulawesi Tana Toraja carved jackfruit-wood double-headed ritual barrel drum with tensioned buffalo hide (toraja/gandang)",
+  "synth": {
+    "layers": [
+      {
+        "type": "toraja",
+        "toraja": {
+          "kind": "gandang",
+          "tongkonan": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "rambu": 0.54,
+          "bite": 0.58,
+          "nangka": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

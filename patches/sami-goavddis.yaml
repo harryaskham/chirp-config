@@ -1,0 +1,20 @@
+{
+  "about": "Fennoscandian Sapmi oval reindeer-hide birch-frame ritual drum struck with antler hammer (sami/goavddis)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sami",
+        "sami": {
+          "kind": "goavddis",
+          "vidda": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "joik": 0.54,
+          "bite": 0.58,
+          "birch": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

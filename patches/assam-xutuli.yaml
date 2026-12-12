@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Assamese fired-clay crescent Bihu ocarina whistle (assam/xutuli)",
+  "synth": {
+    "layers": [
+      {
+        "type": "assam",
+        "assam": {
+          "kind": "xutuli",
+          "majuli": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "bihu": 0.56,
+          "bite": 0.56,
+          "kansa": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok)",
+  "synth": {
+    "layers": [
+      {
+        "type": "toraja",
+        "toraja": {
+          "kind": "gesok",
+          "tongkonan": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "rambu": 0.58,
+          "bite": 0.56,
+          "nangka": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

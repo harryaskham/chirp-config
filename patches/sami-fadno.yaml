@@ -1,0 +1,20 @@
+{
+  "about": "Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sami",
+        "sami": {
+          "kind": "fadno",
+          "vidda": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "joik": 0.56,
+          "bite": 0.54,
+          "birch": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}
