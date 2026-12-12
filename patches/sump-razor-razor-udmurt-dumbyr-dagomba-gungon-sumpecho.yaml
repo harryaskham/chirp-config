@@ -1,0 +1,90 @@
+{
+ "about": "Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v20 (track razor-udmurt-dumbyr-dagomba-gungon-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.4,
+     "izhevsk": 0.56,
+     "kama": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "dumbyr",
+     "spread": 0.46,
+     "spruce": 0.44,
+     "sustain": 0.42
+    }
+   },
+   {
+    "dagomba": {
+     "bite": 0.4,
+     "calabash": 0.56,
+     "savanna": 0.24,
+     "spread": 0.44,
+     "sustain": 0.42,
+     "tamale": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     }
+    },
+    "level": 0.48,
+    "type": "dagomba"
+   },
+   {
+    "ituri": {
+     "bite": 0.42,
+     "canopy": 0.54,
+     "congo": 0.24,
+     "hocket": 0.44,
+     "spread": 0.44,
+     "sustain": 0.4
+    },
+    "level": 0.36,
+    "type": "ituri"
+   }
+  ]
+ }
+}

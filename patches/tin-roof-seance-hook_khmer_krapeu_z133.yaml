@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "bite": 0.56,
+     "kind": "kologo",
+     "savanna": 0.18,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "type": "dagomba"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v21 (track hook_khmer_krapeu_z133): every extends and override resolved, so it stands by itself."
+}

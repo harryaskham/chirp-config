@@ -1,0 +1,84 @@
+{
+ "about": "Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v20 (track razor-dagomba-kologo-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "bite": 0.46,
+     "calabash": 0.56,
+     "kind": "kologo",
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.46,
+     "tamale": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     }
+    },
+    "level": 0.64,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "kind": "goje",
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tamale": 0.46
+    },
+    "level": 0.42,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "kind": "dawuro",
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tamale": 0.46
+    },
+    "level": 0.36,
+    "type": "dagomba"
+   }
+  ]
+ }
+}

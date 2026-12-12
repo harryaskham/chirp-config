@@ -1,0 +1,76 @@
+{
+ "about": "Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. BANKED by tools/patchbank.py (12 Dec 2026) from Moth-Eaten Velvet v28 (track velvet-dagomba-kologo-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.38,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "kind": "kologo",
+     "savanna": 0.24,
+     "spread": 0.54,
+     "sustain": 0.42,
+     "tamale": 0.46
+    },
+    "level": 0.64,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.42,
+     "calabash": 0.54,
+     "kind": "goje",
+     "savanna": 0.24,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "tamale": 0.44
+    },
+    "level": 0.42,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.42,
+     "calabash": 0.54,
+     "kind": "dawuro",
+     "savanna": 0.24,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "tamale": 0.44
+    },
+    "level": 0.36,
+    "type": "dagomba"
+   }
+  ]
+ }
+}

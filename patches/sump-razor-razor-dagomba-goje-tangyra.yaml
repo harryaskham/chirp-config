@@ -1,0 +1,88 @@
+{
+ "about": "One-string West African horsehair gourd fiddle with bright rosin bite. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v20 (track razor-dagomba-goje-tangyra): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "125ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "kind": "goje",
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tamale": 0.46
+    },
+    "level": 0.6,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "kind": "brekete",
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tamale": 0.46
+    },
+    "level": 0.42,
+    "type": "dagomba"
+   },
+   {
+    "dagomba": {
+     "bite": 0.44,
+     "calabash": 0.54,
+     "savanna": 0.24,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tamale": 0.46
+    },
+    "level": 0.34,
+    "type": "dagomba"
+   },
+   {
+    "level": 0.3,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.42,
+     "izhevsk": 0.5,
+     "kama": 0.44,
+     "kind": "tangyra",
+     "spread": 0.48,
+     "spruce": 0.44,
+     "sustain": 0.42
+    }
+   }
+  ]
+ }
+}

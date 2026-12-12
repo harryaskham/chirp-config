@@ -1,0 +1,52 @@
+{
+ "about": "Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v20 (track sump-udmurt-dumbyr-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "660Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "level": 0.74,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.5,
+     "izhevsk": 0.56,
+     "kama": 0.5,
+     "kind": "dumbyr",
+     "spread": 0.2,
+     "spruce": 0.44,
+     "sustain": 0.26
+    }
+   },
+   {
+    "dagomba": {
+     "bite": 0.5,
+     "calabash": 0.56,
+     "savanna": 0.24,
+     "spread": 0.28,
+     "sustain": 0.24,
+     "tamale": 0.5
+    },
+    "level": 0.38,
+    "type": "dagomba"
+   }
+  ]
+ }
+}

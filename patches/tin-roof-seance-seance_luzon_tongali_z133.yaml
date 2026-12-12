@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "ituri": {
+     "bite": 0.56,
+     "canopy": 0.54,
+     "congo": 0.16,
+     "hocket": 0.54,
+     "kind": "ngombi",
+     "spread": 0.5,
+     "sustain": 0.42
+    },
+    "type": "ituri"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v21 (track seance_luzon_tongali_z133): every extends and override resolved, so it stands by itself."
+}

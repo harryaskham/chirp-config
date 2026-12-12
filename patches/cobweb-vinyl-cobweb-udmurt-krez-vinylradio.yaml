@@ -1,0 +1,87 @@
+{
+ "about": "Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Cobweb Vinyl v30 (track cobweb-udmurt-krez-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.54,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.42,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "2100Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.44,
+     "kama": 0.46,
+     "spread": 0.5,
+     "spruce": 0.48,
+     "sustain": 0.38
+    }
+   },
+   {
+    "level": 0.42,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.42,
+     "kama": 0.46,
+     "kind": "kubyz",
+     "spread": 0.48,
+     "spruce": 0.48,
+     "sustain": 0.38
+    }
+   },
+   {
+    "level": 0.32,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.42,
+     "izhevsk": 0.5,
+     "kama": 0.44,
+     "kind": "tangyra",
+     "spread": 0.5,
+     "spruce": 0.46,
+     "sustain": 0.36
+    }
+   }
+  ]
+ }
+}
