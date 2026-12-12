@@ -526,23 +526,38 @@ def build_song() -> dict:
     #    S6:  canon finale converging into the final G-major cadence
     # ------------------------------------------------------------------
     t_duel = Lane()
-    def add_poly54(seg_start: float, seg_len: float, notes: list[str]) -> None:
+    def add_poly54(
+        seg_start: float,
+        seg_len: float,
+        notes: list[str],
+        dyads: list[str] | None = None,
+    ) -> None:
         pos = seg_start
         idx = 0
         while pos + 1.5 <= seg_start + seg_len - 0.25:
             bar_i = int((pos - seg_start) // 4.0)
-            vel_hi = 0.94 if (bar_i % 3 != 2) else 0.82
+            vel_hi = 0.94 if (bar_i % 3 != 2) else 0.84
             dur_hi = 0.62 if (idx % 3 == 0) else 0.92
             t_duel.seek(pos)
-            t_duel.add(notes[(idx + bar_i) % len(notes)], dur_hi, vel_hi if idx % 2 == 0 else vel_hi - 0.14)
+            if dyads and idx % 4 == 0:
+                t_duel.add(dyads[(idx // 4 + bar_i) % len(dyads)], dur_hi, min(0.96, vel_hi + 0.02))
+            else:
+                t_duel.add(notes[(idx + bar_i) % len(notes)], dur_hi, vel_hi if idx % 2 == 0 else vel_hi - 0.12)
             if (idx + bar_i) % 4 != 3:
                 t_duel.seek(pos + 1.25)
-                t_duel.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.64)
+                t_duel.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.66)
+                if idx % 5 == 2 and pos + 2.15 <= seg_start + seg_len - 0.25:
+                    t_duel.seek(pos + 1.75)
+                    t_duel.add(notes[(idx + 5 + bar_i) % len(notes)], 0.35, 0.60)
             pos += 2.5
             idx += 1
 
-    # S1: 5-against-4 (2.5-beat / 10-sixteenth) roneat+dabakan polymeter cycle
-    add_poly54(S1, 64.0, ["G5", "D5", "E5", "B4", "F#5", "D5", "A4", "B4"])
+    # S1: 5-against-4 (2.5-beat) polymeter cycle with open fifths
+    add_poly54(
+        S1, 64.0,
+        ["G5", "D5", "E5", "B4", "F#5", "D5", "A4", "B4"],
+        dyads=["G5,D6", "D5,A5", "E5,B5", "B4,F#5"],
+    )
 
     duel_98 = [
         [(0.0, "B4", 0.50, 0.76), (0.5, "D#5", 0.50, 0.78), (1.0, "E5", 1.0, 0.82), (2.25, "G5", 0.75, 0.80), (3.0, "F#5", 0.75, 0.76), (3.75, "E5", 0.65, 0.78)],
@@ -564,8 +579,12 @@ def build_song() -> dict:
         t_duel.seek(S4 + i * 12 + 6.0)
         t_duel.add(p_n, 4.2, 0.24)
 
-    # S5: 5-against-4 (2.5-beat / 10-sixteenth) reprise
-    add_poly54(S5, 64.0, ["G5", "E5", "D5", "B4", "F#5", "E5", "C5", "B4"])
+    # S5: 5-against-4 (2.5-beat) climactic reprise with fifth dyads
+    add_poly54(
+        S5, 64.0,
+        ["G5", "E5", "D5", "B4", "F#5", "E5", "C5", "B4"],
+        dyads=["G5,D6", "E5,B5", "D5,A5", "C5,G5"],
+    )
 
     # S6 bars 4..10 canon finale + G-major unison close
     for bar in range(4, 10):
@@ -578,15 +597,23 @@ def build_song() -> dict:
 
     # 23rd track: SDE-3000 burma-hne + tsonga-xipendana hemiola & fanfare voice (S2 2:3 hemiola, S3b fanfare, S6 coda; S4 stays hushed)
     t_sde = Lane()
-    # S2 (64..136b, 9/8, 16 bars x 4.5b): crisp 2:3 hemiola (2.25b dotted-quarter accents inside 4.5b 9/8 bars)
+    # S2 (64..136b, 9/8, 16 bars x 4.5b): evolving 2:3 hemiola with dyads & syncopated pickup ornaments
     s2_hemi = [("G5", "D5"), ("F#5", "B4"), ("E5", "C5"), ("D5", "A4")]
+    s2_dyads = [("G5,D6", "D5,A5"), ("F#5,C#6", "B4,F#5"), ("E5,B5", "C5,G5"), ("D5,A5", "A4,E5")]
+    s2_pick = ["B5", "A5", "G5", "F#5", "E5", "D5"]
     for bar in range(16):
         b0 = S2 + bar * 4.5
-        hi, lo = s2_hemi[bar % 4]
+        hi, lo = s2_dyads[bar % 4] if bar >= 8 else s2_hemi[bar % 4]
         t_sde.seek(b0)
         t_sde.add(hi, 0.75, 0.84 if bar % 2 == 0 else 0.76)
+        if bar % 3 == 1:
+            t_sde.seek(b0 + 1.50)
+            t_sde.add(s2_pick[bar % len(s2_pick)], 0.45, 0.68)
         t_sde.seek(b0 + 2.25)
-        t_sde.add(lo, 0.75, 0.78 if bar % 2 == 0 else 0.70)
+        t_sde.add(lo, 0.75, 0.80 if bar % 2 == 0 else 0.72)
+        if bar % 4 == 3:
+            t_sde.seek(b0 + 3.50)
+            t_sde.add(s2_pick[(bar + 2) % len(s2_pick)], 0.50, 0.72)
     # S3b (168..200b, 4/4): bold E-Dorian / Bb-tritone chromatic reed fanfare differentiating S3b
     s3_fan = [("E5,B5", 0.75, 0.90), ("G5,D6", 0.50, 0.86), ("A#5,E6", 0.75, 0.92), ("B5,F#6", 1.00, 0.90),
               ("A5,D6", 0.50, 0.84), ("G5,C#6", 0.75, 0.86), ("F#5,B5", 1.00, 0.82)]
@@ -594,6 +621,15 @@ def build_song() -> dict:
         t_sde.seek(S3 + bar * 4 + (0.25 if bar % 2 == 0 else 0.75))
         for pt, d, v in s3_fan[:5 if bar % 2 == 1 else 7]:
             t_sde.add(pt, d * 0.75, v)
+    # S5b (288..318b, 4/4): 5-against-4 (2.5b) SDE-3000 echo pulse building into S6 carnival coda
+    s5_sde = ["G5,D6", "E5", "F#5,C#6", "D5", "C5,G5", "B4", "D5,A5", "G5"]
+    pos_s5 = S5 + 32.0
+    k_s5 = 0
+    while pos_s5 + 0.75 <= S6 - 1.5:
+        t_sde.seek(pos_s5)
+        t_sde.add(s5_sde[k_s5 % len(s5_sde)], 0.70, 0.82 if k_s5 % 2 == 0 else 0.72)
+        pos_s5 += 2.5
+        k_s5 += 1
     # S6 (320..374b, 9/8 coda): closing 2:3 hemiola echo cadence resolving by 361b
     for bar in range(2, 9):
         b0 = S6 + bar * 4.5
@@ -612,9 +648,11 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v39 (live z133 pin 703e1824): rolls all 22 acoustic tracks onto all 15/15 "
-            "live z133 modes via extends (udmurt-* x5, ituri-* x5, dagomba-* x5; 0 legacy layers), "
-            "keeping the S3b breakdown and 5-against-4 polymeter cycle."
+            "Demo Tape t5 v40 (live z133 pin 703e1824): Motorik 9/8 Carnival across all 15/15 live "
+            "z133 modes via extends (udmurt-* x5, ituri-* x5, dagomba-* x5; 0 legacy layers). "
+            "Expands the 5-against-4 polymeter cycle with accented fifth dyads and 3/8 echo pickups, "
+            "evolves S2's 9/8 2:3 hemiola with dyads and ornaments, adds an S5b 5-against-4 SDE-3000 "
+            "echo pulse, and clears 210-1000 Hz buildup while opening 2.6k-15k upper air for cohesion."
         ),
         "event_stable": True,
         "tempo": [
@@ -899,14 +937,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-6.0dB",
+                "gain gain=-2.8dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=155Hz gain=+16.2dB",
+                "filter kind=lowshelf cutoff=155Hz gain=+14.8dB",
                 "filter kind=peak cutoff=71Hz q=1.80 gain=-9.5dB",
-                "filter kind=peak cutoff=310Hz q=0.70 gain=+3.6dB",
-                "filter kind=peak cutoff=640Hz q=0.90 gain=+5.2dB",
-                "filter kind=highshelf cutoff=2600Hz gain=-9.6dB",
-                "filter kind=highshelf cutoff=7200Hz gain=-9.5dB",
+                "filter kind=peak cutoff=260Hz q=0.75 gain=-1.6dB",
+                "filter kind=peak cutoff=760Hz q=0.80 gain=+0.4dB",
+                "filter kind=highshelf cutoff=2600Hz gain=-6.8dB",
+                "filter kind=highshelf cutoff=7200Hz gain=-5.8dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
