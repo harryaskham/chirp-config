@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t7 v22 (live z135 pin a1b2c24f; strictly instrumental, 0 vocals): Sump Razor rolling all 9 sump/razor tracks onto all 5 live z135 families via extends (lanna, lozi, toraja, sami, assam; 0 legacy z134), preserving the 7/7 refdyn dark boom-bap sump envelope, half-time S4 switch, and razor-choked flips.",
+  "about": "Crooked Wax t7 v23 (live z136 pin 4c385b65 roll, strictly instrumental, 0 vocals): swapped all 9 z135 drum/chop slots onto all 15/15 live z136 modes (guarani x5, sindh x5, odisha x5 via live library patch extends; 0 legacy z135 layers) while keeping the razor-choked sump UK hip-hop groove and refdyn 7/7.",
   "event_stable": true,
   "tempo": [
     {
@@ -45,37 +45,37 @@
       "score": "r/24b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b G1/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b D2/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab1/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.48b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab2/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.9b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b G1/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/4.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b D2/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-lozi-maoma-thump",
+      "name": "sump-sindh-dhamal-thump",
       "gain": "-5.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "lozi-maoma",
+        "extends": "sindh-dhamal",
         "synth": {
           "layers": [
             {
-              "type": "lozi",
+              "type": "sindh",
               "level": 0.74,
-              "lozi": {
-                "kind": "maoma",
-                "lozi": 0.5,
-                "calabash": 0.54,
-                "bite": 0.5,
-                "zambezi": 0.48,
+              "sindh": {
+                "kind": "dhamal",
+                "bhit": 0.48,
                 "sustain": 0.26,
-                "spread": 0.2
+                "spread": 0.2,
+                "indus": 0.5,
+                "bite": 0.5,
+                "latif": 0.54
               }
             },
             {
-              "type": "toraja",
+              "type": "guarani",
               "level": 0.38,
-              "toraja": {
-                "kind": "gandang",
-                "tongkonan": 0.28,
-                "sustain": 0.24,
-                "spread": 0.28,
-                "rambu": 0.5,
+              "guarani": {
+                "kind": "anggua",
+                "guarani": 0.5,
+                "takuara": 0.56,
                 "bite": 0.5,
-                "nangka": 0.56
+                "parana": 0.28,
+                "sustain": 0.24,
+                "spread": 0.28
               }
             }
           ],
@@ -120,7 +120,7 @@
       "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/4.38b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/108.8b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/5.38b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
     },
     {
-      "name": "sump-bkit-dustbreak-goavddis",
+      "name": "sump-bkit-dustbreak-mardala",
       "gain": "+2.4dB",
       "pan": 0.02,
       "patch": {
@@ -139,16 +139,16 @@
               }
             },
             {
-              "type": "sami",
+              "type": "odisha",
               "level": 0.38,
-              "sami": {
-                "kind": "goavddis",
-                "vidda": 0.28,
+              "odisha": {
+                "kind": "mardala",
+                "konark": 0.28,
                 "sustain": 0.3,
                 "spread": 0.44,
-                "joik": 0.5,
+                "odissi": 0.5,
                 "bite": 0.5,
-                "birch": 0.56
+                "puri": 0.56
               }
             }
           ],
@@ -194,50 +194,50 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-lanna-klongsabat-knock",
+      "name": "sump-guarani-takuapu-knock",
       "gain": "-5.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "lanna-klongsabat",
+        "extends": "guarani-takuapu",
         "synth": {
           "layers": [
             {
-              "type": "lanna",
+              "type": "guarani",
               "level": 0.68,
-              "lanna": {
-                "kind": "klongsabat",
-                "lanna": 0.5,
-                "teak": 0.52,
+              "guarani": {
+                "kind": "takuapu",
+                "guarani": 0.5,
+                "takuara": 0.52,
                 "bite": 0.48,
-                "temple": 0.46,
+                "parana": 0.46,
                 "sustain": 0.26,
                 "spread": 0.38
               }
             },
             {
-              "type": "lozi",
+              "type": "sindh",
               "level": 0.36,
-              "lozi": {
-                "kind": "namalwa",
-                "lozi": 0.5,
-                "calabash": 0.54,
-                "bite": 0.5,
-                "zambezi": 0.28,
+              "sindh": {
+                "kind": "gharo",
+                "bhit": 0.28,
                 "sustain": 0.24,
-                "spread": 0.42
+                "spread": 0.42,
+                "indus": 0.5,
+                "bite": 0.5,
+                "latif": 0.54
               }
             },
             {
-              "type": "assam",
+              "type": "odisha",
               "level": 0.3,
-              "assam": {
-                "kind": "bhortaal",
-                "majuli": 0.28,
+              "odisha": {
+                "kind": "gini",
+                "konark": 0.28,
                 "sustain": 0.24,
                 "spread": 0.44,
-                "bihu": 0.48,
+                "odissi": 0.48,
                 "bite": 0.48,
-                "kansa": 0.52
+                "puri": 0.52
               }
             }
           ],
@@ -317,7 +317,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-lanna-salo-choke",
+      "name": "razor-guarani-gualambau-choke",
       "gain": "-5.2dB",
       "pan": 0.22,
       "auto": {
@@ -347,15 +347,15 @@
         }
       },
       "patch": {
-        "extends": "lanna-salo",
+        "extends": "guarani-gualambau",
         "synth": {
           "layers": [
             {
-              "type": "lanna",
+              "type": "guarani",
               "level": 0.68,
-              "lanna": {
-                "kind": "salo",
-                "lanna": {
+              "guarani": {
+                "kind": "gualambau",
+                "guarani": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -364,35 +364,35 @@
                     }
                   ]
                 },
-                "teak": 0.54,
+                "takuara": 0.54,
                 "bite": 0.44,
-                "temple": 0.3,
+                "parana": 0.3,
                 "sustain": 0.5,
                 "spread": 0.46
               }
             },
             {
-              "type": "lanna",
+              "type": "guarani",
               "level": 0.42,
-              "lanna": {
-                "kind": "pijum",
-                "lanna": 0.46,
-                "teak": 0.54,
+              "guarani": {
+                "kind": "mimby",
+                "guarani": 0.46,
+                "takuara": 0.54,
                 "bite": 0.44,
-                "temple": 0.3,
+                "parana": 0.3,
                 "sustain": 0.48,
                 "spread": 0.46
               }
             },
             {
-              "type": "lanna",
+              "type": "guarani",
               "level": 0.3,
-              "lanna": {
-                "kind": "pinpia",
-                "lanna": 0.44,
-                "teak": 0.54,
+              "guarani": {
+                "kind": "takuapu",
+                "guarani": 0.44,
+                "takuara": 0.54,
                 "bite": 0.42,
-                "temple": 0.3,
+                "parana": 0.3,
                 "sustain": 0.46,
                 "spread": 0.46
               }
@@ -409,63 +409,63 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.42b A4/0.3b@0.80 r/3.98b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.38b Bb4/0.34b@0.82 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.42b A4,Eb5/0.3b@0.90 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.38b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.18b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.96b A4/0.3b@0.80 r/3.44b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.54b Bb4,E5/0.34b@0.82 r/3.82b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.96b A4,E5/0.3b@0.90 r/3.44b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.54b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-toraja-gesok-ghost",
+      "name": "razor-odisha-kendara-ghost",
       "gain": "-4.8dB",
       "pan": -0.24,
       "patch": {
-        "extends": "toraja-gesok",
+        "extends": "odisha-kendara",
         "synth": {
           "layers": [
             {
-              "type": "toraja",
+              "type": "odisha",
               "level": 0.62,
-              "toraja": {
-                "kind": "gesok",
-                "tongkonan": 0.3,
+              "odisha": {
+                "kind": "kendara",
+                "konark": 0.3,
                 "sustain": 0.5,
                 "spread": 0.5,
-                "rambu": 0.46,
+                "odissi": 0.46,
                 "bite": 0.44,
-                "nangka": 0.54
+                "puri": 0.54
               }
             },
             {
-              "type": "toraja",
+              "type": "odisha",
               "level": 0.4,
-              "toraja": {
-                "kind": "pompang",
-                "tongkonan": 0.3,
+              "odisha": {
+                "kind": "mahuri",
+                "konark": 0.3,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "rambu": 0.46,
+                "odissi": 0.46,
                 "bite": 0.44,
-                "nangka": 0.54
+                "puri": 0.54
               }
             },
             {
-              "type": "toraja",
+              "type": "odisha",
               "level": 0.32,
-              "toraja": {
-                "kind": "lembang",
-                "tongkonan": 0.3,
+              "odisha": {
+                "kind": "bansi",
+                "konark": 0.3,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "rambu": 0.44,
+                "odissi": 0.44,
                 "bite": 0.44,
-                "nangka": 0.54
+                "puri": 0.54
               }
             },
             {
-              "type": "toraja",
+              "type": "odisha",
               "level": 0.28,
-              "toraja": {
-                "kind": "karombi",
-                "tongkonan": 0.3,
+              "odisha": {
+                "kind": "gini",
+                "konark": 0.3,
                 "sustain": 0.46,
                 "spread": 0.5,
-                "rambu": 0.44,
+                "odissi": 0.44,
                 "bite": 0.44,
-                "nangka": 0.54
+                "puri": 0.54
               }
             }
           ],
@@ -480,7 +480,7 @@
       "score": "r/93.62b Ab5/0.34b@0.66 r/4.52b Gb5/0.34b@0.66 r/6.8b D5/0.34b@0.66 r/8.52b Eb5/0.34b@0.66 r/2.8b C6/0.34b@0.66 r/4.44b Gb5/0.34b@0.64 r/40.62b Gb5/0.24b@0.90 r/7.76b Ab5/0.24b@0.90 r/7.76b C5/0.24b@0.90 r/7.76b Eb5/0.24b@0.90"
     },
     {
-      "name": "razor-lozi-silimba-bark",
+      "name": "razor-sindh-danburo-bark",
       "gain": "-4.8dB",
       "pan": -0.2,
       "auto": {
@@ -506,15 +506,18 @@
         }
       },
       "patch": {
-        "extends": "lozi-silimba",
+        "extends": "sindh-danburo",
         "synth": {
           "layers": [
             {
-              "type": "lozi",
+              "type": "sindh",
               "level": 0.64,
-              "lozi": {
-                "kind": "silimba",
-                "lozi": {
+              "sindh": {
+                "kind": "danburo",
+                "bhit": 0.28,
+                "sustain": 0.46,
+                "spread": 0.48,
+                "indus": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -523,37 +526,34 @@
                     }
                   ]
                 },
-                "calabash": 0.56,
                 "bite": 0.46,
-                "zambezi": 0.28,
-                "sustain": 0.46,
-                "spread": 0.48
+                "latif": 0.56
               }
             },
             {
-              "type": "lozi",
+              "type": "sindh",
               "level": 0.42,
-              "lozi": {
-                "kind": "kangombio",
-                "lozi": 0.46,
-                "calabash": 0.54,
-                "bite": 0.44,
-                "zambezi": 0.28,
+              "sindh": {
+                "kind": "surando",
+                "bhit": 0.28,
                 "sustain": 0.44,
-                "spread": 0.48
+                "spread": 0.48,
+                "indus": 0.46,
+                "bite": 0.44,
+                "latif": 0.54
               }
             },
             {
-              "type": "lozi",
+              "type": "sindh",
               "level": 0.36,
-              "lozi": {
-                "kind": "ngongi",
-                "lozi": 0.46,
-                "calabash": 0.54,
-                "bite": 0.44,
-                "zambezi": 0.28,
+              "sindh": {
+                "kind": "alghoza",
+                "bhit": 0.28,
                 "sustain": 0.44,
-                "spread": 0.48
+                "spread": 0.48,
+                "indus": 0.46,
+                "bite": 0.44,
+                "latif": 0.54
               }
             }
           ],
@@ -568,50 +568,50 @@
       "score": "r/59.04b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.86 r/7.4b F4/0.18b@0.80 r/0.2b E4/0.22b@0.86 r/7.4b G4/0.18b@0.80 r/0.2b F#4/0.22b@0.86 r/7.4b E4/0.18b@0.80 r/0.2b Eb4/0.22b@0.86 r/143.3b C5/0.18b@0.86 r/0.2b B4/0.22b@0.92 r/7.4b G4/0.18b@0.86 r/0.2b F#4/0.22b@0.92 r/7.4b Bb4/0.18b@0.86 r/0.2b A4/0.22b@0.92 r/7.4b F4/0.18b@0.86 r/0.2b E4/0.22b@0.92"
     },
     {
-      "name": "razor-assam-pepa-sob",
+      "name": "razor-odisha-bansi-sob",
       "gain": "-5.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "assam-pepa",
+        "extends": "odisha-bansi",
         "synth": {
           "layers": [
             {
-              "type": "assam",
+              "type": "odisha",
               "level": 0.56,
-              "assam": {
-                "kind": "pepa",
-                "majuli": 0.3,
+              "odisha": {
+                "kind": "bansi",
+                "konark": 0.3,
                 "sustain": 0.48,
                 "spread": 0.48,
-                "bihu": 0.46,
+                "odissi": 0.46,
                 "bite": 0.44,
-                "kansa": 0.52
+                "puri": 0.52
               }
             },
             {
-              "type": "assam",
+              "type": "odisha",
               "level": 0.42,
-              "assam": {
-                "kind": "tokari",
-                "majuli": 0.3,
+              "odisha": {
+                "kind": "mahuri",
+                "konark": 0.3,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "bihu": 0.46,
+                "odissi": 0.46,
                 "bite": 0.44,
-                "kansa": 0.52
+                "puri": 0.52
               }
             },
             {
-              "type": "assam",
+              "type": "guarani",
               "level": 0.36,
-              "assam": {
-                "kind": "xutuli",
-                "majuli": 0.3,
-                "sustain": 0.46,
-                "spread": 0.48,
-                "bihu": 0.46,
+              "guarani": {
+                "kind": "mbaraka",
+                "guarani": 0.46,
+                "takuara": 0.5,
                 "bite": 0.44,
-                "kansa": 0.5
+                "parana": 0.3,
+                "sustain": 0.46,
+                "spread": 0.48
               }
             }
           ],
@@ -626,63 +626,63 @@
       "score": "r/63.16b F5/0.18b@0.80 r/0.2b E5/0.22b@0.88 r/7.4b E5/0.18b@0.80 r/0.2b Eb5/0.22b@0.88 r/7.4b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.88 r/29.42b F5/0.24b@0.54 r/11.76b Eb5/0.24b@0.54 r/47.66b Gb5/0.22b@0.86 r/7.78b C5/0.22b@0.86 r/7.78b Eb5/0.22b@0.86 r/45.76b G5/0.18b@0.86 r/0.2b F#5/0.22b@0.94 r/7.4b F5/0.18b@0.86 r/0.2b E5/0.22b@0.94 r/7.4b C5/0.18b@0.86 r/0.2b B4/0.22b@0.94"
     },
     {
-      "name": "razor-sami-fadno-seung",
+      "name": "razor-guarani-mimby-gharo",
       "gain": "-4.2dB",
       "pan": 0.18,
       "patch": {
-        "extends": "sami-fadno",
+        "extends": "guarani-mimby",
         "synth": {
           "layers": [
             {
-              "type": "sami",
+              "type": "guarani",
               "level": 0.6,
-              "sami": {
-                "kind": "fadno",
-                "vidda": 0.28,
-                "sustain": 0.44,
-                "spread": 0.48,
-                "joik": 0.46,
+              "guarani": {
+                "kind": "mimby",
+                "guarani": 0.46,
+                "takuara": 0.54,
                 "bite": 0.44,
-                "birch": 0.54
-              }
-            },
-            {
-              "type": "sami",
-              "level": 0.42,
-              "sami": {
-                "kind": "boska",
-                "vidda": 0.28,
+                "parana": 0.28,
                 "sustain": 0.44,
-                "spread": 0.48,
-                "joik": 0.46,
-                "bite": 0.44,
-                "birch": 0.54
-              }
-            },
-            {
-              "type": "sami",
-              "level": 0.34,
-              "sami": {
-                "kind": "guovssahas",
-                "vidda": 0.28,
-                "sustain": 0.44,
-                "spread": 0.48,
-                "joik": 0.46,
-                "bite": 0.44,
-                "birch": 0.54
-              }
-            },
-            {
-              "type": "lanna",
-              "level": 0.3,
-              "lanna": {
-                "kind": "seung",
-                "lanna": 0.44,
-                "teak": 0.5,
-                "bite": 0.42,
-                "temple": 0.44,
-                "sustain": 0.42,
                 "spread": 0.48
+              }
+            },
+            {
+              "type": "guarani",
+              "level": 0.42,
+              "guarani": {
+                "kind": "mbaraka",
+                "guarani": 0.46,
+                "takuara": 0.54,
+                "bite": 0.44,
+                "parana": 0.28,
+                "sustain": 0.44,
+                "spread": 0.48
+              }
+            },
+            {
+              "type": "sindh",
+              "level": 0.34,
+              "sindh": {
+                "kind": "gharo",
+                "bhit": 0.28,
+                "sustain": 0.44,
+                "spread": 0.48,
+                "indus": 0.46,
+                "bite": 0.44,
+                "latif": 0.54
+              }
+            },
+            {
+              "type": "sindh",
+              "level": 0.3,
+              "sindh": {
+                "kind": "surando",
+                "bhit": 0.44,
+                "sustain": 0.42,
+                "spread": 0.48,
+                "indus": 0.44,
+                "bite": 0.42,
+                "latif": 0.5
               }
             }
           ],
@@ -779,7 +779,7 @@
       "score": "r/24b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 r/104b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54"
     },
     {
-      "name": "razor-lozi-maoma-assam-bihudhol-sumpecho",
+      "name": "razor-odisha-mardala-guarani-anggua-sumpecho",
       "gain": "-2.8dB",
       "pan": 0.24,
       "auto": {
@@ -817,18 +817,18 @@
         }
       },
       "patch": {
-        "extends": "assam-bihudhol",
+        "extends": "odisha-mardala",
         "synth": {
           "layers": [
             {
-              "type": "assam",
+              "type": "odisha",
               "level": 0.58,
-              "assam": {
-                "kind": "bihudhol",
-                "majuli": 0.28,
+              "odisha": {
+                "kind": "mardala",
+                "konark": 0.28,
                 "sustain": 0.42,
                 "spread": 0.46,
-                "bihu": {
+                "odissi": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -838,15 +838,15 @@
                   ]
                 },
                 "bite": 0.4,
-                "kansa": 0.54
+                "puri": 0.54
               }
             },
             {
-              "type": "lozi",
+              "type": "guarani",
               "level": 0.48,
-              "lozi": {
-                "kind": "maoma",
-                "lozi": {
+              "guarani": {
+                "kind": "anggua",
+                "guarani": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -855,24 +855,24 @@
                     }
                   ]
                 },
-                "calabash": 0.54,
+                "takuara": 0.54,
                 "bite": 0.4,
-                "zambezi": 0.46,
+                "parana": 0.46,
                 "sustain": 0.42,
                 "spread": 0.44
               }
             },
             {
-              "type": "sami",
+              "type": "sindh",
               "level": 0.36,
-              "sami": {
-                "kind": "riemna",
-                "vidda": 0.28,
+              "sindh": {
+                "kind": "dhamal",
+                "bhit": 0.28,
                 "sustain": 0.4,
                 "spread": 0.44,
-                "joik": 0.44,
+                "indus": 0.44,
                 "bite": 0.42,
-                "birch": 0.54
+                "latif": 0.54
               }
             }
           ],
