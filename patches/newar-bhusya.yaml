@@ -1,0 +1,20 @@
+{
+  "about": "Large paired hammered brass Newar ritual clash cymbals.",
+  "synth": {
+    "layers": [
+      {
+        "type": "newar",
+        "newar": {
+          "kind": "bhusya",
+          "patan": 0.38,
+          "sustain": 0.6,
+          "spread": 0.64,
+          "jatra": 0.6,
+          "bite": 0.6,
+          "brass": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.62 140ms"
+  }
+}

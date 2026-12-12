@@ -1,0 +1,20 @@
+{
+  "about": "Large double-headed cylindrical Newar ceremonial bass drum with coiled cane taha stick.",
+  "synth": {
+    "layers": [
+      {
+        "type": "newar",
+        "newar": {
+          "kind": "dhime",
+          "patan": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "jatra": 0.58,
+          "bite": 0.54,
+          "brass": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

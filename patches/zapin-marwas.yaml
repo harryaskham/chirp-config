@@ -1,0 +1,20 @@
+{
+  "about": "Small double-headed Malay hand percussion drum snapped in interlocking zapin rhythms.",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapin",
+        "zapin": {
+          "kind": "marwas",
+          "johor": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "joget": 0.6,
+          "bite": 0.58,
+          "merbau": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.68 150ms"
+  }
+}

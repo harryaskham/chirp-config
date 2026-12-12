@@ -1,0 +1,20 @@
+{
+  "about": "Large carved-wood Malay single-headed bass frame drum (rebana ubi).",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapin",
+        "zapin": {
+          "kind": "rebana",
+          "johor": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "joget": 0.58,
+          "bite": 0.54,
+          "merbau": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

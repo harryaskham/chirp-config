@@ -1,0 +1,20 @@
+{
+  "about": "Malay pear-shaped short-necked wooden plucked lute.",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapin",
+        "zapin": {
+          "kind": "gambus",
+          "johor": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "joget": 0.58,
+          "bite": 0.56,
+          "merbau": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

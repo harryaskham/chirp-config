@@ -1,0 +1,20 @@
+{
+  "about": "Small Newar sacred octagonal hand frame drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "newar",
+        "newar": {
+          "kind": "dapha",
+          "patan": 0.44,
+          "sustain": 0.66,
+          "spread": 0.6,
+          "jatra": 0.58,
+          "bite": 0.56,
+          "brass": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 85ms 0.70 180ms"
+  }
+}

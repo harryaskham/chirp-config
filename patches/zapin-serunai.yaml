@@ -1,0 +1,20 @@
+{
+  "about": "Malay quadruple-reed conical oboe.",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapin",
+        "zapin": {
+          "kind": "serunai",
+          "johor": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "joget": 0.6,
+          "bite": 0.58,
+          "merbau": 0.6
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.76 210ms"
+  }
+}

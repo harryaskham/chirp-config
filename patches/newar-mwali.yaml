@@ -1,0 +1,20 @@
+{
+  "about": "Newar conical copper-belled double-reed ceremonial shawm.",
+  "synth": {
+    "layers": [
+      {
+        "type": "newar",
+        "newar": {
+          "kind": "mwali",
+          "patan": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "jatra": 0.6,
+          "bite": 0.58,
+          "brass": 0.6
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.76 210ms"
+  }
+}
