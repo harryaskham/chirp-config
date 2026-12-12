@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generate chirpers14-t1 v42 — D-Dorian Atlas Rondo (live z127 pin b98914a7: ainu, punjab, bomba, taarab).
+"""Generate chirpers14-t1 v55 — D-Dorian Atlas (live z134 pin 6c0c3f13: kerala, minho, axum).
 
-Keeps t1's 6-movement 364-beat A - B - C - D - B' - A' D-Dorian Atlas Rondo form while showcasing
-all 20/20 live z127 modes: ainu (tonkori, mukkuri, kaco, pararayki, pehkutu via deployed library
-patches), punjab (bugchu, dhadd, algoza, tumbi, chimta), bomba (buleador, subidor, pandereta, cua,
-guicharo), and taarab (vumi, chapuo, zumari, upatu, kayamba) with non-max defaults.
+6-movement 364-beat A - B - C - D - B' - A' D-Dorian Atlas Rondo showcasing all 15/15 live z134
+library patches via extends (kerala-* x5, minho-* x5, axum-* x5), with S1/S2/S4 fifth-dyad
+polymeter expansions, SDE-3000 echo on track 21, and z134 album-balanced master EQ.
 """
 from __future__ import annotations
 
@@ -486,20 +485,29 @@ def build_song() -> dict:
             pos += 2.5
             idx += 1
 
-    # S1 second half (beats 32..62): 5:4 D-Dorian polymeter entry
-    add_poly25(S1 + 32.0, S2 - 1.0, ["A4", "C5", "D5", "F5", "E5", "C5", "B4", "G4"], 0.90)
-    # S2 (beats 64..119): 5:7 A-Aeolian chamber canon
-    add_poly25(S2 + 0.5, S3 - 1.0, ["A4", "C5", "E5", "D5", "G5", "E5", "B4", "C5"], 0.92)
+    # S1 second half (beats 32..62): 5:4 D-Dorian polymeter entry with open-fifth dyads
+    add_poly25(
+        S1 + 32.0, S2 - 1.0,
+        ["A4", "C5", "D5", "F5", "E5", "C5", "B4", "G4"], 0.90,
+        dyads=["D5,A5", "F5,C6", "A5,E6", "G5,D6"],
+    )
+    # S2 (beats 64..119): 5:7 A-Aeolian chamber canon with fifth answers
+    add_poly25(
+        S2 + 0.5, S3 - 1.0,
+        ["A4", "C5", "E5", "D5", "G5", "E5", "B4", "C5"], 0.92,
+        dyads=["A4,E5", "C5,G5", "D5,A5", "E5,B5"],
+    )
     # S3 (beats 120..183): 5:4 D-Mixolydian scherzo polymeter with accented fifth dyads
     add_poly25(
         S3 + 0.5, S4 - 1.0,
         ["D5", "F#5", "A5", "G5", "E5", "C5", "B4", "A4"], 0.94,
         dyads=["D5,A5", "F#5,C#6", "G5,D6", "E5,B5"],
     )
-    # S4 hushed F-Lydian sanctuary glints with #4 (B4) and 9th (G5) bell answers
+    # S4 hushed F-Lydian sanctuary glints with #4 (B4) and 9th (G5) antiphonal bell pairs
     for b_off, pt, v in [
-        (5.5, "C5", 0.52), (10.5, "B4", 0.44), (15.0, "A4", 0.52),
-        (21.0, "G5", 0.46), (25.5, "E5", 0.50), (33.0, "B4,F5", 0.48), (40.5, "E5", 0.54),
+        (5.5, "C5,G5", 0.52), (10.5, "B4", 0.46), (15.0, "A4,E5", 0.52),
+        (21.0, "G5,D6", 0.48), (25.5, "E5", 0.50), (33.0, "B4,F5", 0.50),
+        (37.0, "D5,A5", 0.48), (40.5, "E5,B5", 0.54),
     ]:
         t_poly.seek(S4 + b_off)
         t_poly.add(pt, 1.50, v)
@@ -526,11 +534,12 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v54 (live z134 pin 6c0c3f13): D-Dorian Atlas rolling all 21 acoustic "
-            "tracks onto all 15/15 newly live z134 library patches via extends across kerala-* x5 "
-            "(chenda, maddalam, ilathalam, kombu, kurumkuzhal), minho-* x5 (adufe, beiroa, braguesa, "
-            "requinta, ferrinhos), and axum-* x5 (kebero, embilta, masenqo, washint, tsenatsil; "
-            "0 legacy layers), deploying all 5 calibrated kerala-* library patches."
+            "Demo Tape t1 v55 (live z134 pin 6c0c3f13 musical+spectral polish): D-Dorian Atlas "
+            "across all 15/15 live z134 library patches via extends (kerala-* x5, minho-* x5, "
+            "axum-* x5; 0 legacy layers), expanding the 5:4/5:7 kurumkuzhal+braguesa polymeter "
+            "with S1/S2 fifth dyads, S4 F-Lydian sanctuary bell pairs, SDE-3000 spatial echo, and "
+            "re-tilting master EQ to restore 38-66 Hz sub warmth and 3-16 kHz air while clearing "
+            "460-900 Hz boxiness."
         ),
         "event_stable": True,
         "tempo": [
@@ -879,6 +888,7 @@ def build_song() -> dict:
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
+                    "fx": ["echobox kind=sde3000 time=0.36 feedback=0.36 mod_depth=0.24 tone=0.66 spread=0.72 mix=0.30"],
                 },
                 "score": t_poly.text(),
             },
@@ -896,14 +906,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=+0.6dB",
+                "gain gain=-0.6dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=185Hz gain=+8.0dB",
-                "filter kind=peak cutoff=71Hz q=1.90 gain=-10.5dB",
-                "filter kind=peak cutoff=350Hz q=0.65 gain=+5.8dB",
-                "filter kind=peak cutoff=1150Hz q=1.20 gain=+1.8dB",
-                "filter kind=peak cutoff=3400Hz q=0.80 gain=-6.8dB",
-                "filter kind=highshelf cutoff=5600Hz gain=-7.2dB",
+                "filter kind=lowshelf cutoff=105Hz gain=+10.5dB",
+                "filter kind=peak cutoff=74Hz q=1.80 gain=-4.8dB",
+                "filter kind=peak cutoff=540Hz q=0.75 gain=-5.8dB",
+                "filter kind=peak cutoff=880Hz q=1.20 gain=-3.2dB",
+                "filter kind=peak cutoff=3600Hz q=0.90 gain=-3.6dB",
+                "filter kind=highshelf cutoff=5600Hz gain=-4.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
