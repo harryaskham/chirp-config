@@ -1,0 +1,32 @@
+{
+ "about": "Volga-Kama Udmurt kubyz three-string horsehair-bowed folk fiddle (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Udmurt, Ituri & Dagomba v33 (track phase-udmurt-kubyz-drone): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+1.6dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "200ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.5,
+     "kama": 0.54,
+     "kind": "kubyz",
+     "spread": 0.5,
+     "spruce": 0.56
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "about": "Eight-string arched wooden Central African forest harp. BANKED by tools/patchbank.py (12 Dec 2026) from Motorik 9/8 Carnival \u2014 Udmurt, Ituri & Dagomba v39 (track ituri-ngombi-dagomba-goje): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "ituri": {
+     "bite": 0.48,
+     "canopy": 0.56,
+     "hocket": 0.52,
+     "kind": "ngombi",
+     "spread": 0.54,
+     "sustain": 0.62
+    },
+    "level": 0.6,
+    "type": "ituri"
+   },
+   {
+    "dagomba": {
+     "bite": 0.5,
+     "calabash": 0.56,
+     "kind": "goje",
+     "spread": 0.54,
+     "sustain": 0.6,
+     "tamale": 0.52
+    },
+    "level": 0.54,
+    "type": "dagomba"
+   }
+  ]
+ }
+}

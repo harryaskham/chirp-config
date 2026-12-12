@@ -1,0 +1,35 @@
+{
+ "about": "One-string West African horsehair gourd fiddle with bright rosin bite. BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Udmurt, Ituri & Dagomba v33 (track twostep-dagomba-goje-solo): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`pr`): give the track that plays it `auto: {pr: \u2026}`, as the song does.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "10ms",
+   "d": "175ms",
+   "r": "170ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "bite": 0.5,
+     "calabash": 0.56,
+     "kind": "goje",
+     "spread": 0.54,
+     "sustain": 0.6,
+     "tamale": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.pr"
+       }
+      ],
+      "value": 0.46
+     }
+    },
+    "type": "dagomba"
+   }
+  ]
+ }
+}

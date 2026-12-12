@@ -1,0 +1,26 @@
+{
+ "about": "Mid-low double-headed snare-gut savanna barrel drum. BANKED by tools/patchbank.py (12 Dec 2026) from C-Minor Dub & 2-Step \u2014 Udmurt, Ituri & Dagomba v33 (track dub-dagomba-brekete-pads): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "75ms",
+   "r": "160ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "dagomba": {
+     "calabash": 0.6,
+     "kind": "brekete",
+     "savanna": 0.4,
+     "sustain": 0.62,
+     "tamale": 0.6
+    },
+    "type": "dagomba"
+   }
+  ]
+ }
+}
