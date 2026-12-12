@@ -586,6 +586,48 @@ def build_song() -> dict:
             t_kit.seek(b0 + off)
             t_kit.add(p, 0.20, v)
 
+    # 22nd track: SDE-3000 nubia-waza + burma-kyiwaing section-distinctive canopy echo voice
+    t_sde = Lane()
+    # S1 (0..60b, 5/4): hushed F# Lydian fifth chimes on beats 3.5 & 4.5
+    s1_notes = ["C#5", "D#5", "F#5", "G#5", "A#5", "F#5"]
+    for bar in range(0, 12, 2):
+        t_sde.seek(B_S1 + bar * 5 + 3.0)
+        t_sde.add(s1_notes[(bar // 2) % len(s1_notes)], 1.25, 0.54)
+    # S2b half-time pocket (bars 18..29 -> beats 132..180): soaring C# Lydian call-and-response
+    ht_phrase = [("C#5", 1.5, 0.80), ("D#5", 0.5, 0.74), ("F#5", 1.5, 0.84), ("E#5", 0.5, 0.76),
+                 ("G#5", 1.5, 0.86), ("F#5", 0.5, 0.78), ("D#5", 1.5, 0.76)]
+    for rep_i in range(6):
+        b0 = B_S2 + (18 + rep_i * 2) * 4
+        t_sde.seek(b0)
+        for pt, d, v in ht_phrase:
+            t_sde.add(pt, d, v if rep_i % 2 == 0 else v * 0.90)
+    # S3 (220..332b, 7/8): 5-eighth-note (2.5b) cross-rhythm kyiwaing chimes against 3.5b 7/8 bars
+    s3_chimes = ["A4", "C#5", "E5", "G#5", "F#5", "B4", "D#5"]
+    for k in range(40):
+        b0 = B_S3 + 1.0 + k * 2.5
+        if b0 + 1.5 > B_S4 - 1.0:
+            break
+        t_sde.seek(b0)
+        t_sde.add(s3_chimes[k % len(s3_chimes)], 0.75, 0.74 if k % 2 == 0 else 0.62)
+        if k % 3 == 0:
+            t_sde.add(s3_chimes[(k + 2) % len(s3_chimes)], 0.50, 0.68)
+    # S4 (332..362b, 5/4): hushed translucent Lydian bell arpeggios
+    s4_arp = [("C#5", 0.75), ("D#5", 0.75), ("F#5", 1.00), ("G#5", 1.25)]
+    for bar in range(6):
+        t_sde.seek(B_S4 + bar * 5 + 0.5)
+        for pt, d in s4_arp:
+            t_sde.add(pt, d, 0.46)
+    # S5 (362..410b, 4/4): distinct upper-octave F#5 triumphant turnaround fanfare (eases recurrence off 0.7 ceiling)
+    s5_fanfare = [("F#5", 0.75, 0.86), ("G#5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("C#6", 1.00, 0.84),
+                  ("A#5", 0.50, 0.78), ("G#5", 0.75, 0.82), ("F#5", 1.50, 0.84)]
+    for bar in range(0, 12, 2):
+        t_sde.seek(B_S5 + bar * 4 + 0.5)
+        for pt, d, v in s5_fanfare:
+            t_sde.add(pt, d, v)
+    # S6 (410..440b, 5/4): closing canopy echo cadence
+    t_sde.seek(B_S6 + 5.0)
+    t_sde.add("C#5,F#5", 6.0, 0.50)
+
     return {
         "meta": {
             "title": "F# Lydian Canopy — Tsonga, Nubia & Burma",
@@ -594,10 +636,10 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v39 (live z129 pin d5797ca8): rolls F# Lydian Canopy onto all 15/15 newly live "
-            "z129 modes across tsonga-* x5 via extends (xizambi, xipendana, mbila, xigubu, ntsomane), "
-            "nubia (waza, daluka, kisir, bangia, kashkush), and burma (patwaing, pattala, hne, kyiwaing, "
-            "walet) with non-max expressive defaults, live automation, and warm z129 master EQ."
+            "Demo Tape t3 v40 (live z129 pin d5797ca8): compositional upgrade adding 22nd SDE-3000 "
+            "nubia-waza + burma-kyiwaing section-distinctive canopy echo voice (S1 5/4 fifth chimes, "
+            "S2b half-time C# Lydian melody, S3 5:7 cross-rhythm chimes, S4 bell arpeggios, S5 upper-octave "
+            "F#5 fanfare), lifting kisir counter floor, and wiring all 15/15 live z129 patches via extends."
         ),
         "event_stable": True,
         "tempo": [
@@ -632,6 +674,7 @@ def build_song() -> dict:
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (132, 0.76), (260, 0.36), (370, 0.78), (440, 0.45)])}},
                 "patch": {
+                    "extends": "nubia-kisir",
                     "synth": {
                         "layers": [{
                             "type": "nubia",
@@ -663,6 +706,7 @@ def build_song() -> dict:
                 "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
+                    "extends": "nubia-bangia",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.60, "nubia": {"kind": "bangia", "aswan": 0.42, "sustain": 0.56, "spread": 0.54, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}},
@@ -690,12 +734,13 @@ def build_song() -> dict:
                 },
                 "score": t_baroque.finish(),
             },
-            {"name": "gallop-burma-hne-lead", "gain": "-5.4dB", "pan": -0.18, "patch": {"synth": {"layers": [{"type": "burma", "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": 0.52, "bite": 0.50, "teak": 0.56}}], "amp": "a=8ms d=165ms s=0.76 r=160ms"}}, "score": t_paraguay.finish()},
+            {"name": "gallop-burma-hne-lead", "gain": "-5.4dB", "pan": -0.18, "patch": {"extends": "burma-hne"}, "score": t_paraguay.finish()},
             {
                 "name": "canopy-nubia-waza-burma-kyiwaing",
                 "gain": "-8.6dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "nubia-waza",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.62, "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.54, "nuba": 0.52, "bite": 0.48, "gourd": 0.56}},
@@ -712,6 +757,7 @@ def build_song() -> dict:
                 "pan": 0.14,
                 "auto": {"bw": {"points": pts_list([(0, 0.35), (140, 0.74), (260, 0.40), (440, 0.64)])}},
                 "patch": {
+                    "extends": "burma-kyiwaing",
                     "synth": {
                         "layers": [{
                             "type": "burma",
@@ -722,13 +768,14 @@ def build_song() -> dict:
                 },
                 "score": t_saung.finish(),
             },
-            {"name": "canopy-nubia-waza-pads", "gain": "-5.6dB", "pan": -0.20, "patch": {"synth": {"layers": [{"type": "nubia", "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.56, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}}], "amp": "a=8ms d=170ms s=0.78 r=165ms"}}, "score": t_clarsach.finish()},
+            {"name": "canopy-nubia-waza-pads", "gain": "-5.6dB", "pan": -0.20, "patch": {"extends": "nubia-waza"}, "score": t_clarsach.finish()},
             {
                 "name": "canopy-burma-pattala-cascade",
                 "gain": "-5.0dB",
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (150, 0.76), (280, 0.42), (380, 0.76), (440, 0.45)])}},
                 "patch": {
+                    "extends": "burma-pattala",
                     "synth": {
                         "layers": [{
                             "type": "burma",
@@ -745,6 +792,7 @@ def build_song() -> dict:
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (150, 0.76), (300, 0.74), (440, 0.40)])}},
                 "patch": {
+                    "extends": "nubia-bangia",
                     "synth": {
                         "layers": [{
                             "type": "nubia",
@@ -756,13 +804,14 @@ def build_song() -> dict:
                 "score": t_kamancheh.finish(),
             },
             {"name": "valley-tsonga-xipendana-drone", "gain": "-5.4dB", "pan": -0.14, "patch": {"extends": "tsonga-xipendana"}, "score": t_rebab.finish()},
-            {"name": "canopy-nubia-kisir-counter", "gain": "-5.2dB", "pan": 0.18, "patch": {"synth": {"layers": [{"type": "nubia", "nubia": {"kind": "kisir", "aswan": 0.42, "sustain": 0.58, "spread": 0.54, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}}], "amp": "a=4ms d=165ms s=0.76 r=160ms"}}, "score": t_tanbur.finish()},
+            {"name": "canopy-nubia-kisir-counter", "gain": "-3.2dB", "pan": 0.18, "patch": {"extends": "nubia-kisir"}, "score": t_tanbur.finish()},
             {"name": "gallop-tsonga-xizambi-counter", "gain": "-5.0dB", "pan": 0.32, "patch": {"extends": "tsonga-xizambi"}, "score": t_cumbus.finish()},
             {
                 "name": "dnb-nubia-daluka-burma-patwaing",
                 "gain": "-4.2dB",
                 "pan": -0.36,
                 "patch": {
+                    "extends": "nubia-daluka",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.64, "nubia": {"kind": "daluka", "aswan": 0.42, "sustain": 0.54, "spread": 0.52, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}},
@@ -795,7 +844,7 @@ def build_song() -> dict:
                 "gain": "-1.6dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "tsonga-ntsomane",
+                    "extends": "nubia-kashkush",
                     "synth": {
                         "layers": [
                             {"type": "nubia", "level": 0.64, "nubia": {"kind": "kashkush", "aswan": 0.42, "sustain": 0.52, "spread": 0.56, "nuba": 0.52, "bite": 0.52, "gourd": 0.54}},
@@ -811,7 +860,7 @@ def build_song() -> dict:
                 "gain": "+0.5dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "tsonga-mbila",
+                    "extends": "burma-walet",
                     "synth": {
                         "layers": [
                             {"type": "burma", "level": 0.64, "burma": {"kind": "walet", "mandalay": 0.42, "sustain": 0.52, "spread": 0.56, "hsaing": 0.52, "bite": 0.52, "teak": 0.54}},
@@ -827,7 +876,7 @@ def build_song() -> dict:
                 "gain": "-5.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "tsonga-xigubu",
+                    "extends": "burma-patwaing",
                     "synth": {
                         "layers": [
                             {"type": "burma", "level": 0.60, "burma": {"kind": "patwaing", "mandalay": 0.42, "sustain": 0.56, "spread": 0.50, "hsaing": 0.52, "bite": 0.52, "teak": 0.56}},
@@ -856,6 +905,24 @@ def build_song() -> dict:
                     },
                 },
                 "score": t_bass.finish(),
+            },
+            {
+                "name": "canopy-nubia-waza-burma-kyiwaing-sde3000",
+                "gain": "-4.6dB",
+                "pan": -0.24,
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (132, 0.78), (220, 0.72), (332, 0.28), (362, 0.84), (440, 0.38)])}},
+                "patch": {
+                    "extends": "tsonga-ntsomane",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.62, "burma": {"kind": "kyiwaing", "mandalay": 0.42, "sustain": 0.58, "spread": 0.56, "hsaing": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "teak": 0.56}},
+                            {"type": "nubia", "level": 0.52, "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.58, "spread": 0.54, "nuba": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.50, "gourd": 0.56}},
+                        ],
+                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.38 feedback=0.40 mod_depth=0.28 tone=0.64 spread=0.72 mix=0.38"],
+                },
+                "score": t_sde.finish(),
             },
             {"name": "canopy-kit-compex", "gain": "-3.2dB", "pan": 0.0, "patch": {"extends": "drumbox-tr909", "fx": ["limitbox kind=compex drive=0.68 release=0.45 tone=0.64 iron=0.70 spread=0.50 mix=0.82"]}, "score": t_kit.finish()},
         ],
