@@ -684,10 +684,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t1 v32 (live z135 pin a1b2c24f; strictly instrumental, 0 vocals): "
-            "Cobweb Cellar rolling all 6 cobweb chop/radio tracks onto all 5 live z135 families "
-            "(lanna, lozi, toraja, sami, assam via live library patch extends; 0 legacy z134), "
-            "preserving the 7/7 refdyn dark dub envelope, sub-weight 808, and broadcast radio chops."
+            "Crooked Wax t1 v33 (live z136 pin 4c385b65 roll, strictly instrumental, 0 vocals): "
+            "swapped all 6 cobweb chop tracks onto all 15/15 live z136 modes (guarani x5, sindh x5, "
+            "odisha x5 via live library patch extends; 0 legacy z135 layers) while keeping the dark "
+            "sub-weighted 92 BPM wonky UK hip-hop groove and refdyn 7/7."
         ),
         "event_stable": True,
         "tempo": [
@@ -830,16 +830,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-lanna-salo-vinylradio",
+                "name": "cobweb-guarani-gualambau-vinylradio",
                 "gain": "-12.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "lanna-salo",
+                    "extends": "guarani-gualambau",
                     "synth": {
                         "layers": [
-                            {"type": "lanna", "level": 0.64, "lanna": {"kind": "salo", "lanna": 0.46, "teak": 0.54, "bite": 0.44, "temple": 0.32, "sustain": 0.38, "spread": 0.50}},
-                            {"type": "lanna", "level": 0.42, "lanna": {"kind": "pijum", "lanna": 0.46, "teak": 0.54, "bite": 0.42, "temple": 0.32, "sustain": 0.38, "spread": 0.48}},
-                            {"type": "sami", "level": 0.32, "sami": {"kind": "guovssahas", "vidda": 0.30, "sustain": 0.36, "spread": 0.50, "joik": 0.44, "bite": 0.42, "birch": 0.50}},
+                            {"type": "guarani", "level": 0.64, "guarani": {"kind": "gualambau", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.32, "sustain": 0.38, "spread": 0.50}},
+                            {"type": "guarani", "level": 0.42, "guarani": {"kind": "mimby", "guarani": 0.46, "takuara": 0.54, "bite": 0.42, "parana": 0.32, "sustain": 0.38, "spread": 0.48}},
+                            {"type": "guarani", "level": 0.34, "guarani": {"kind": "takuapu", "guarani": 0.44, "takuara": 0.52, "bite": 0.42, "parana": 0.30, "sustain": 0.36, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=135ms",
                     },
@@ -873,16 +873,16 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-lozi-silimba-chop",
+                "name": "cobweb-sindh-danburo-chop",
                 "gain": "-9.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "lozi-silimba",
+                    "extends": "sindh-danburo",
                     "synth": {
                         "layers": [
-                            {"type": "lozi", "level": 0.62, "lozi": {"kind": "silimba", "lozi": 0.46, "calabash": 0.54, "bite": 0.44, "zambezi": 0.28, "sustain": 0.38, "spread": 0.52}},
-                            {"type": "lozi", "level": 0.42, "lozi": {"kind": "kangombio", "lozi": 0.44, "calabash": 0.54, "bite": 0.42, "zambezi": 0.28, "sustain": 0.38, "spread": 0.52}},
-                            {"type": "lozi", "level": 0.34, "lozi": {"kind": "ngongi", "lozi": 0.44, "calabash": 0.54, "bite": 0.42, "zambezi": 0.28, "sustain": 0.38, "spread": 0.52}},
+                            {"type": "sindh", "level": 0.62, "sindh": {"kind": "danburo", "bhit": 0.28, "sustain": 0.38, "spread": 0.52, "indus": 0.46, "bite": 0.44, "latif": 0.54}},
+                            {"type": "sindh", "level": 0.42, "sindh": {"kind": "surando", "bhit": 0.28, "sustain": 0.38, "spread": 0.52, "indus": 0.44, "bite": 0.42, "latif": 0.54}},
+                            {"type": "sindh", "level": 0.34, "sindh": {"kind": "alghoza", "bhit": 0.28, "sustain": 0.38, "spread": 0.52, "indus": 0.44, "bite": 0.42, "latif": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=125ms",
                     },
@@ -895,16 +895,16 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-toraja-gesok-mediumwave",
+                "name": "cobweb-odisha-kendara-mediumwave",
                 "gain": "-11.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "toraja-gesok",
+                    "extends": "odisha-kendara",
                     "synth": {
                         "layers": [
-                            {"type": "toraja", "level": 0.64, "toraja": {"kind": "gesok", "tongkonan": 0.30, "sustain": 0.40, "spread": 0.54, "rambu": 0.46, "bite": 0.44, "nangka": 0.54}},
-                            {"type": "toraja", "level": 0.42, "toraja": {"kind": "pompang", "tongkonan": 0.30, "sustain": 0.38, "spread": 0.54, "rambu": 0.46, "bite": 0.44, "nangka": 0.54}},
-                            {"type": "toraja", "level": 0.36, "toraja": {"kind": "lembang", "tongkonan": 0.30, "sustain": 0.38, "spread": 0.54, "rambu": 0.46, "bite": 0.44, "nangka": 0.54}},
+                            {"type": "odisha", "level": 0.64, "odisha": {"kind": "kendara", "konark": 0.30, "sustain": 0.40, "spread": 0.54, "odissi": 0.46, "bite": 0.44, "puri": 0.54}},
+                            {"type": "odisha", "level": 0.42, "odisha": {"kind": "mahuri", "konark": 0.30, "sustain": 0.38, "spread": 0.54, "odissi": 0.46, "bite": 0.44, "puri": 0.54}},
+                            {"type": "odisha", "level": 0.36, "odisha": {"kind": "bansi", "konark": 0.30, "sustain": 0.38, "spread": 0.54, "odissi": 0.46, "bite": 0.44, "puri": 0.54}},
                         ],
                         "amp": "a=3ms d=115ms s=0.68 r=135ms",
                     },
@@ -941,16 +941,16 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-sami-fadno-walkie",
+                "name": "cobweb-guarani-mimby-walkie",
                 "gain": "-9.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "sami-fadno",
+                    "extends": "guarani-mimby",
                     "synth": {
                         "layers": [
-                            {"type": "sami", "level": 0.62, "sami": {"kind": "fadno", "vidda": 0.28, "sustain": 0.38, "spread": 0.54, "joik": 0.46, "bite": 0.44, "birch": 0.54}},
-                            {"type": "sami", "level": 0.44, "sami": {"kind": "boska", "vidda": 0.28, "sustain": 0.38, "spread": 0.52, "joik": 0.46, "bite": 0.44, "birch": 0.54}},
-                            {"type": "sami", "level": 0.34, "sami": {"kind": "riemna", "vidda": 0.28, "sustain": 0.38, "spread": 0.52, "joik": 0.46, "bite": 0.44, "birch": 0.54}},
+                            {"type": "guarani", "level": 0.62, "guarani": {"kind": "mimby", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.28, "sustain": 0.38, "spread": 0.54}},
+                            {"type": "guarani", "level": 0.44, "guarani": {"kind": "mbaraka", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.28, "sustain": 0.38, "spread": 0.52}},
+                            {"type": "sindh", "level": 0.34, "sindh": {"kind": "gharo", "bhit": 0.28, "sustain": 0.38, "spread": 0.52, "indus": 0.46, "bite": 0.44, "latif": 0.54}},
                         ],
                         "amp": "a=6ms d=80ms s=0.60 r=38ms",
                     },
@@ -965,16 +965,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-assam-pepa-chop",
+                "name": "cobweb-odisha-bansi-chop",
                 "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "assam-pepa",
+                    "extends": "odisha-bansi",
                     "synth": {
                         "layers": [
-                            {"type": "assam", "level": 0.56, "assam": {"kind": "pepa", "majuli": 0.30, "sustain": 0.40, "spread": 0.54, "bihu": 0.46, "bite": 0.44, "kansa": 0.52}},
-                            {"type": "assam", "level": 0.44, "assam": {"kind": "tokari", "majuli": 0.30, "sustain": 0.38, "spread": 0.54, "bihu": 0.46, "bite": 0.44, "kansa": 0.52}},
-                            {"type": "assam", "level": 0.38, "assam": {"kind": "xutuli", "majuli": 0.30, "sustain": 0.38, "spread": 0.50, "bihu": 0.46, "bite": 0.44, "kansa": 0.50}},
+                            {"type": "odisha", "level": 0.56, "odisha": {"kind": "bansi", "konark": 0.30, "sustain": 0.40, "spread": 0.54, "odissi": 0.46, "bite": 0.44, "puri": 0.52}},
+                            {"type": "odisha", "level": 0.44, "odisha": {"kind": "gini", "konark": 0.30, "sustain": 0.38, "spread": 0.54, "odissi": 0.46, "bite": 0.44, "puri": 0.52}},
+                            {"type": "guarani", "level": 0.38, "guarani": {"kind": "anggua", "guarani": 0.46, "takuara": 0.50, "bite": 0.44, "parana": 0.30, "sustain": 0.38, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -1130,18 +1130,18 @@ def build_song() -> dict:
                 "score": t_hstab.finish(),
             },
             {
-                "name": "cobweb-lanna-lozi-dubchop",
+                "name": "cobweb-guarani-sindh-odisha-dubchop",
                 "gain": "-6.2dB",
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.26), (32, 0.62), (96, 0.72), (136, 0.78), (196, 0.66), (260, 0.30), (296, 0.20)])}},
                 "patch": {
-                    "extends": "lanna-klongsabat",
+                    "extends": "guarani-anggua",
                     "synth": {
                         "layers": [
-                            {"type": "lanna", "level": 0.58, "lanna": {"kind": "klongsabat", "lanna": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "teak": 0.50, "bite": 0.42, "temple": 0.46, "sustain": 0.38, "spread": 0.46}},
-                            {"type": "lozi", "level": 0.48, "lozi": {"kind": "maoma", "lozi": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "calabash": 0.50, "bite": 0.42, "zambezi": 0.46, "sustain": 0.38, "spread": 0.44}},
-                            {"type": "toraja", "level": 0.36, "toraja": {"kind": "gandang", "tongkonan": 0.28, "sustain": 0.38, "spread": 0.44, "rambu": 0.44, "bite": 0.42, "nangka": 0.54}},
-                            {"type": "assam", "level": 0.34, "assam": {"kind": "bihudhol", "majuli": 0.28, "sustain": 0.38, "spread": 0.44, "bihu": 0.44, "bite": 0.42, "kansa": 0.54}},
+                            {"type": "guarani", "level": 0.58, "guarani": {"kind": "anggua", "guarani": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "takuara": 0.50, "bite": 0.42, "parana": 0.46, "sustain": 0.38, "spread": 0.46}},
+                            {"type": "sindh", "level": 0.48, "sindh": {"kind": "dhamal", "bhit": 0.46, "sustain": 0.38, "spread": 0.44, "indus": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "latif": 0.50}},
+                            {"type": "odisha", "level": 0.36, "odisha": {"kind": "mardala", "konark": 0.28, "sustain": 0.38, "spread": 0.44, "odissi": 0.44, "bite": 0.42, "puri": 0.54}},
+                            {"type": "guarani", "level": 0.34, "guarani": {"kind": "mbaraka", "guarani": 0.44, "takuara": 0.54, "bite": 0.42, "parana": 0.28, "sustain": 0.38, "spread": 0.44}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
