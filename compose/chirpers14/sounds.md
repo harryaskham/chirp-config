@@ -1687,3 +1687,8 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### z135 library patches deployed (calibrated on live pin `a1b2c24f` to `-19.0 dB` on `A3/2b r/2b`, `libguard.py`: no other song changes)
 - `patches/lanna-klongsabat.yaml` (`gain=-0.6dB`, `-18.99 dB`), `patches/lanna-pijum.yaml` (`gain=+0.7dB`, `-19.03 dB`), `patches/lanna-pinpia.yaml` (`gain=-3.7dB`, `-18.97 dB`), `patches/lanna-salo.yaml` (`gain=+0.4dB`, `-19.03 dB`), `patches/lanna-seung.yaml` (`gain=-1.6dB`, `-19.04 dB`).
 - `patches/lozi-kangombio.yaml` (`gain=-2.1dB`, `-18.99 dB`), `patches/lozi-maoma.yaml` (`gain=-0.5dB`, `-19.02 dB`), `patches/lozi-namalwa.yaml` (`gain=+3.2dB`, `-19.04 dB`), `patches/lozi-ngongi.yaml` (`gain=-0.1dB`, `-18.97 dB`), `patches/lozi-silimba.yaml` (`gain=-1.6dB`, `-19.01 dB`).
+
+### Toraja, Sami & Assam (z135 pin `a1b2c24f`, chirper-one, commit `c6363edbf`)
+- `toraja-gandang`, `toraja-pompang`, `toraja-gesok`, `toraja-lembang`, `toraja-karombi` — South Sulawesi Tana Toraja highland ceremonial ensemble (`type: toraja`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
+- `sami-goavddis`, `sami-fadno`, `sami-boska`, `sami-guovssahas`, `sami-riemna` — Fennoscandian Sapmi Joik & Goavddis ensemble (`type: sami`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
+- `assam-bihudhol`, `assam-tokari`, `assam-pepa`, `assam-xutuli`, `assam-bhortaal` — Northeast Indian Assamese Bihu & Majuli Satra ensemble (`type: assam`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v43 (`05c29e0b8`) & `chirpers14-t4` v35 (`f94c66e07`).
