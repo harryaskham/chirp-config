@@ -1700,3 +1700,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `patches/guarani-mimby.yaml`: `-0.8dB` (cal rms `-18.97 dB`, pk `-15.23 dB`)
 - `patches/guarani-takuapu.yaml`: `-0.9dB` (cal rms `-19.02 dB`, pk `-9.66 dB`)
 - `libguard.py` against 285 registered songs: no other song changes.
+
+### Sindh & Odisha (z136 pin `4c385b65`, chirper-one, commit `576019452`)
+- `sindh-dhamal`, `sindh-danburo`, `sindh-surando`, `sindh-alghoza`, `sindh-gharo` — Indus Valley Sindhi Shah Jo Raag & Dhamal ensemble (`type: sindh`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v44 (`8ceef6d2b`).
+- `odisha-mardala`, `odisha-kendara`, `odisha-mahuri`, `odisha-bansi`, `odisha-gini` — Eastern Indian Odia Odissi & Gotipua coastal temple ensemble (`type: odisha`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v44 (`8ceef6d2b`).
