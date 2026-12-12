@@ -482,20 +482,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_burma_hne_z129",
+      "name": "hook_khmer_sralai_z130",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "burma",
-              "burma": {
-                "kind": "hne",
-                "mandalay": 0.18,
+              "type": "khmer",
+              "khmer": {
+                "kind": "sralai",
+                "angkor": 0.18,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "hsaing": 0.56,
+                "pinpeat": 0.56,
                 "bite": 0.58,
-                "teak": 0.54
+                "rosewood": 0.54
               }
             }
           ],
@@ -572,20 +572,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_nubia_kisir_z129",
+      "name": "swamp_luzon_kudyapi_z130",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "nubia",
-              "nubia": {
-                "kind": "kisir",
-                "aswan": 0.16,
+              "type": "luzon",
+              "luzon": {
+                "kind": "kudyapi",
+                "cordillera": 0.16,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "nuba": 0.56,
+                "kalinga": 0.56,
                 "bite": 0.56,
-                "gourd": 0.58
+                "bamboo": 0.58
               }
             }
           ],
@@ -596,18 +596,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_tsonga_xizambi_z129",
+      "name": "swamp_uyghur_satar_z130",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "tsonga",
-              "tsonga": {
-                "kind": "xizambi",
-                "limpopo": 0.56,
-                "buzz": 0.52,
-                "bite": 0.5,
-                "calabash": 0.52,
+              "type": "uyghur",
+              "uyghur": {
+                "kind": "satar",
+                "muqam": 0.56,
+                "silk": 0.54,
+                "bite": 0.48,
+                "mulberry": 0.54,
                 "sustain": 0.46,
                 "spread": 0.48
               }
@@ -620,20 +620,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_burma_patwaing_z129",
+      "name": "switch_rara_manman_z130",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "burma",
-              "burma": {
-                "kind": "patwaing",
-                "mandalay": 0.16,
+              "type": "rara",
+              "rara": {
+                "kind": "manman",
+                "lakou": 0.16,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "hsaing": 0.56,
+                "rada": 0.56,
                 "bite": 0.58,
-                "teak": 0.56
+                "iron": 0.56
               }
             }
           ],
@@ -644,18 +644,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_tsonga_mbila_z129",
+      "name": "switch_chuvash_kesle_z130",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "tsonga",
-              "tsonga": {
-                "kind": "mbila",
-                "limpopo": 0.54,
-                "buzz": 0.56,
-                "bite": 0.52,
-                "calabash": 0.48,
+              "type": "chuvash",
+              "chuvash": {
+                "kind": "kesle",
+                "volga": 0.54,
+                "reed": 0.52,
+                "bite": 0.5,
+                "birch": 0.52,
                 "sustain": 0.44,
                 "spread": 0.5
               }

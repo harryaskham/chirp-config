@@ -4,7 +4,7 @@
 Deep GhostTown / Baxter MPC-gate & dark-cellar overhaul of t2:
 - Preserves t2's exact 7-section 276-beat form (86/74/94/86 bpm, C# harmonic minor / Em / F#m),
   its Bent Clockwork clavicytherium signature, exact Hook B == Hook B' recurrence, Swamp C Cobweb
-  b2-turn callback, Switch-Up D beat-switch, and all 4 live z129 engines (nubia/burma/tsonga).
+  b2-turn callback, Switch-Up D beat-switch, and all 5 live z130 engines (khmer/rara/luzon/chuvash/uyghur).
 - Strips stacked legacy reverb/freeze walls down to 22 razor-sharp MPC-choked voices with 18-38 ms
   release gates, real dead-air rests inside every bar, and a dark cellar master curve (<320 Hz centroid,
   <2.2% power above 3 kHz, wide GhostTown frame range and space >= 12 dB).
@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Forro Sanfona dark MPC bellows stabs in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_burma_hne_z129",
+        "name": "hook_khmer_sralai_z130",
         "patch": {
-            "synth": {"layers": [{"type": "burma", "burma": {"kind": "hne", "mandalay": 0.18, "sustain": 0.44, "spread": 0.48, "hsaing": 0.56, "bite": 0.58, "teak": 0.54}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "khmer", "khmer": {"kind": "sralai", "angkor": 0.18, "sustain": 0.44, "spread": 0.48, "pinpeat": 0.56, "bite": 0.58, "rosewood": 0.54}}], "amp": "3ms 0 1 22ms"},
             "fx": [{"type": "lofibox", "kind": "sp303", "wobble": 0.38, "age": 0.50, "tone": 0.46, "noise": 0.0, "spread": 0.34, "mix": 0.64}],
         },
         "gain": "-8.5dB",
@@ -451,36 +451,36 @@ tracks = [
     },
     # 17. Swamp Breakdown C: live z124 Cumbia Gaitahembra sparse dark reed cries (26ms gate)
     {
-        "name": "swamp_nubia_kisir_z129",
+        "name": "swamp_luzon_kudyapi_z130",
         "patch": {
-            "synth": {"layers": [{"type": "nubia", "nubia": {"kind": "kisir", "aswan": 0.16, "sustain": 0.44, "spread": 0.50, "nuba": 0.56, "bite": 0.56, "gourd": 0.58}}], "amp": "4ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "luzon", "luzon": {"kind": "kudyapi", "cordillera": 0.16, "sustain": 0.44, "spread": 0.50, "kalinga": 0.56, "bite": 0.56, "bamboo": 0.58}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b " + rest(120),
     },
     # 18. Swamp Breakdown C: live z124 Mapuche Trutruka subterranean horn blasts (28ms gate)
     {
-        "name": "swamp_tsonga_xizambi_z129",
+        "name": "swamp_uyghur_satar_z130",
         "patch": {
-            "synth": {"layers": [{"type": "tsonga", "tsonga": {"kind": "xizambi", "limpopo": 0.56, "buzz": 0.52, "bite": 0.50, "calabash": 0.52, "sustain": 0.46, "spread": 0.48}}], "amp": "4ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "uyghur", "uyghur": {"kind": "satar", "muqam": 0.56, "silk": 0.54, "bite": 0.48, "mulberry": 0.54, "sustain": 0.46, "spread": 0.48}}], "amp": "4ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b " + rest(120),
     },
     # 19. Switch-Up D (94 bpm, F# Minor): live z124 Palmwine Gome punchy bass box slaps (24ms gate)
     {
-        "name": "switch_burma_patwaing_z129",
+        "name": "switch_rara_manman_z130",
         "patch": {
-            "synth": {"layers": [{"type": "burma", "burma": {"kind": "patwaing", "mandalay": 0.16, "sustain": 0.44, "spread": 0.44, "hsaing": 0.56, "bite": 0.58, "teak": 0.56}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "rara", "rara": {"kind": "manman", "lakou": 0.16, "sustain": 0.44, "spread": 0.44, "rada": 0.56, "bite": 0.58, "iron": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-8.5dB",
         "score": rest(156) + ("F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b " * 6) + rest(72),
     },
     # 20. Switch-Up D: live z124 Forro Rabeca gritty bowed stabs (22ms gate)
     {
-        "name": "switch_tsonga_mbila_z129",
+        "name": "switch_chuvash_kesle_z130",
         "patch": {
-            "synth": {"layers": [{"type": "tsonga", "tsonga": {"kind": "mbila", "limpopo": 0.54, "buzz": 0.56, "bite": 0.52, "calabash": 0.48, "sustain": 0.44, "spread": 0.50}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "chuvash", "chuvash": {"kind": "kesle", "volga": 0.54, "reed": 0.52, "bite": 0.50, "birch": 0.52, "sustain": 0.44, "spread": 0.50}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.0dB",
         "score": rest(156) + ("F#3/0.45b@0.78 r/3.55b A3/0.45b@0.76 r/1.55b G#3/0.45b@0.74 r/1.55b " * 6) + rest(72),
@@ -565,6 +565,6 @@ song = {
     "tracks": tracks,
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/c15t2v13-probe/chirpers15-t2.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("songs/chirpers15-t2.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(tracks)} tracks, 276 beats)")
