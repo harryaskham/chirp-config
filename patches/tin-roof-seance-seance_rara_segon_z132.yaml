@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "type": "zapin",
+    "zapin": {
+     "johor": 0.16,
+     "kind": "marwas",
+     "merbau": 0.56,
+     "spread": 0.48,
+     "sustain": 0.44
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v20 (track seance_rara_segon_z132): every extends and override resolved, so it stands by itself."
+}

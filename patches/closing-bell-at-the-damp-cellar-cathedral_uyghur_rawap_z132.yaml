@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "santal": {
+     "bite": 0.5,
+     "kind": "tirio",
+     "skin": 0.52,
+     "sohrae": 0.54,
+     "spread": 0.5,
+     "sustain": 0.42
+    },
+    "type": "santal"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Closing Bell at The Damp Cellar v21 (track cathedral_uyghur_rawap_z132): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,86 @@
+{
+ "about": "Malay quadruple-reed conical oboe. BANKED by tools/patchbank.py (12 Dec 2026) from Cobweb Vinyl v29 (track cobweb-zapin-serunai-walkie): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4600Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.52,
+   "kind": "walkie",
+   "mix": 0.58,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.52,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-9.5dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1550Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "80ms",
+   "r": "38ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.44,
+     "joget": 0.46,
+     "johor": 0.26,
+     "kind": "serunai",
+     "merbau": 0.54,
+     "spread": 0.54,
+     "sustain": 0.38
+    }
+   },
+   {
+    "level": 0.44,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.44,
+     "joget": 0.46,
+     "johor": 0.26,
+     "kind": "marwas",
+     "merbau": 0.54,
+     "spread": 0.52,
+     "sustain": 0.38
+    }
+   },
+   {
+    "level": 0.34,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.44,
+     "joget": 0.46,
+     "johor": 0.26,
+     "merbau": 0.54,
+     "spread": 0.52,
+     "sustain": 0.38
+    }
+   }
+  ]
+ }
+}
