@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t7 v19 ('Sump & Razor') on live z132 pin 437cee43: rolled all 9 acoustic tracks onto all 15/15 live z132 modes via extends (santal, zapin, newar; 0 legacy z131 layers; strictly instrumental; 7/7 GhostTown dynamics; completes 8/8 chirper-zero DT+CW on z132) (prior v18 on z131: rolled all 9 acoustic tracks onto all 5 live z131 engines via extends (baul, papua, choco, khaleeji, anlo; 0 legacy z130 layers; strictly instrumental; 7/7 GhostTown dynamics; completes 8/8 DT+CW on z131) (prior v16 on z129: compositional upgrade adding 19th dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz LP cellar filter + warpedvinyl, evolving odd-bar patterns easing mid_cuts off ceiling; strictly instrumental, 7/7 GhostTown dynamics) \u2014 built on v15 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental \u2014 built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics \u2014 completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) \u2014 built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range \u2014 completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep 39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips.",
+  "about": "Crooked Wax t7 v20 ('Sump & Razor') on live z133 pin 703e1824: rolls all 9 razor/sump tracks onto all 15/15 live z133 modes via extends across udmurt-* x5 (krez, kubyz, dumbyr, chipchirgan, tangyra), ituri-* x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and dagomba-* x5 (gungon, brekete, kologo, goje, dawuro) in dark razor-gated cellar chops; strictly instrumental (zero vocals).",
   "event_stable": true,
   "tempo": [
     {
@@ -45,37 +45,37 @@
       "score": "r/24b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b G1/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b D2/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab1/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.48b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab2/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.9b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b G1/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/4.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b D2/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-santal-tamak-thump",
+      "name": "sump-udmurt-dumbyr-thump",
       "gain": "-5.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "santal-tamak",
+        "extends": "udmurt-dumbyr",
         "synth": {
           "layers": [
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.74,
-              "santal": {
-                "kind": "tamak",
-                "sohrae": 0.5,
-                "skin": 0.44,
+              "udmurt": {
+                "kind": "dumbyr",
+                "kama": 0.5,
+                "spruce": 0.44,
                 "bite": 0.5,
-                "salwood": 0.56,
+                "izhevsk": 0.56,
                 "sustain": 0.26,
                 "spread": 0.2
               }
             },
             {
-              "type": "newar",
+              "type": "dagomba",
               "level": 0.38,
-              "newar": {
-                "kind": "dhime",
-                "patan": 0.24,
+              "dagomba": {
+                "kind": "gungon",
+                "savanna": 0.24,
                 "sustain": 0.24,
                 "spread": 0.28,
-                "jatra": 0.5,
+                "tamale": 0.5,
                 "bite": 0.5,
-                "brass": 0.56
+                "calabash": 0.56
               }
             }
           ],
@@ -120,7 +120,7 @@
       "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/4.38b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/108.8b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/5.38b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
     },
     {
-      "name": "sump-bkit-dustbreak-rebana",
+      "name": "sump-bkit-dustbreak-brekete",
       "gain": "+2.4dB",
       "pan": 0.02,
       "patch": {
@@ -139,16 +139,16 @@
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.38,
-              "zapin": {
-                "kind": "rebana",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "brekete",
+                "savanna": 0.24,
                 "sustain": 0.3,
                 "spread": 0.44,
-                "joget": 0.5,
+                "tamale": 0.5,
                 "bite": 0.5,
-                "merbau": 0.56
+                "calabash": 0.56
               }
             }
           ],
@@ -194,50 +194,50 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-santal-tumdak-knock",
+      "name": "sump-udmurt-tangyra-knock",
       "gain": "-5.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "santal-tumdak",
+        "extends": "udmurt-tangyra",
         "synth": {
           "layers": [
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.68,
-              "santal": {
-                "kind": "tumdak",
-                "sohrae": 0.5,
-                "skin": 0.46,
+              "udmurt": {
+                "kind": "tangyra",
+                "kama": 0.5,
+                "spruce": 0.46,
                 "bite": 0.48,
-                "salwood": 0.54,
+                "izhevsk": 0.54,
                 "sustain": 0.26,
                 "spread": 0.38
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.36,
-              "zapin": {
-                "kind": "marwas",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "brekete",
+                "savanna": 0.24,
                 "sustain": 0.24,
                 "spread": 0.42,
-                "joget": 0.5,
+                "tamale": 0.5,
                 "bite": 0.5,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             },
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.3,
-              "newar": {
-                "kind": "dapha",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "mongungu",
+                "congo": 0.24,
                 "sustain": 0.24,
                 "spread": 0.44,
-                "jatra": 0.48,
+                "hocket": 0.48,
                 "bite": 0.48,
-                "brass": 0.52
+                "canopy": 0.52
               }
             }
           ],
@@ -317,7 +317,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-santal-banam-choke",
+      "name": "razor-udmurt-krez-choke",
       "gain": "-5.2dB",
       "pan": 0.22,
       "auto": {
@@ -347,15 +347,15 @@
         }
       },
       "patch": {
-        "extends": "santal-banam",
+        "extends": "udmurt-krez",
         "synth": {
           "layers": [
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.68,
-              "santal": {
-                "kind": "banam",
-                "sohrae": {
+              "udmurt": {
+                "kind": "krez",
+                "kama": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -364,22 +364,22 @@
                     }
                   ]
                 },
-                "skin": 0.48,
+                "spruce": 0.48,
                 "bite": 0.44,
-                "salwood": 0.54,
+                "izhevsk": 0.54,
                 "sustain": 0.5,
                 "spread": 0.46
               }
             },
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.42,
-              "santal": {
-                "kind": "tirio",
-                "sohrae": 0.46,
-                "skin": 0.46,
+              "udmurt": {
+                "kind": "kubyz",
+                "kama": 0.46,
+                "spruce": 0.46,
                 "bite": 0.44,
-                "salwood": 0.54,
+                "izhevsk": 0.54,
                 "sustain": 0.48,
                 "spread": 0.46
               }
@@ -396,50 +396,50 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.42b A4/0.3b@0.80 r/3.98b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.38b Bb4/0.34b@0.82 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.42b A4,Eb5/0.3b@0.90 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.38b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.18b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.96b A4/0.3b@0.80 r/3.44b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.54b Bb4,E5/0.34b@0.82 r/3.82b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.96b A4,E5/0.3b@0.90 r/3.44b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.54b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-newar-mwali-ghost",
+      "name": "razor-ituri-molimo-ghost",
       "gain": "-4.8dB",
       "pan": -0.24,
       "patch": {
-        "extends": "newar-mwali",
+        "extends": "ituri-molimo",
         "synth": {
           "layers": [
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.62,
-              "newar": {
-                "kind": "mwali",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "molimo",
+                "congo": 0.24,
                 "sustain": 0.5,
                 "spread": 0.5,
-                "jatra": 0.46,
+                "hocket": 0.46,
                 "bite": 0.44,
-                "brass": 0.54
+                "canopy": 0.54
               }
             },
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.4,
-              "newar": {
-                "kind": "khin",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "limbindi",
+                "congo": 0.24,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "jatra": 0.46,
+                "hocket": 0.46,
                 "bite": 0.44,
-                "brass": 0.54
+                "canopy": 0.54
               }
             },
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.32,
-              "newar": {
-                "kind": "dapha",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "ngombi",
+                "congo": 0.24,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "jatra": 0.44,
+                "hocket": 0.44,
                 "bite": 0.44,
-                "brass": 0.54
+                "canopy": 0.54
               }
             }
           ],
@@ -454,7 +454,7 @@
       "score": "r/93.62b Ab5/0.34b@0.66 r/4.52b Gb5/0.34b@0.66 r/6.8b D5/0.34b@0.66 r/8.52b Eb5/0.34b@0.66 r/2.8b C6/0.34b@0.66 r/4.44b Gb5/0.34b@0.64 r/40.62b Gb5/0.24b@0.90 r/7.76b Ab5/0.24b@0.90 r/7.76b C5/0.24b@0.90 r/7.76b Eb5/0.24b@0.90"
     },
     {
-      "name": "razor-zapin-gambus-bark",
+      "name": "razor-dagomba-kologo-bark",
       "gain": "-4.8dB",
       "pan": -0.2,
       "auto": {
@@ -480,18 +480,18 @@
         }
       },
       "patch": {
-        "extends": "zapin-gambus",
+        "extends": "dagomba-kologo",
         "synth": {
           "layers": [
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.64,
-              "zapin": {
-                "kind": "gambus",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "kologo",
+                "savanna": 0.24,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "joget": {
+                "tamale": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -501,33 +501,33 @@
                   ]
                 },
                 "bite": 0.46,
-                "merbau": 0.56
+                "calabash": 0.56
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.42,
-              "zapin": {
-                "kind": "serunai",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "goje",
+                "savanna": 0.24,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "joget": 0.46,
+                "tamale": 0.46,
                 "bite": 0.44,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.36,
-              "zapin": {
-                "kind": "canang",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "dawuro",
+                "savanna": 0.24,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "joget": 0.46,
+                "tamale": 0.46,
                 "bite": 0.44,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             }
           ],
@@ -542,50 +542,50 @@
       "score": "r/59.04b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.86 r/7.4b F4/0.18b@0.80 r/0.2b E4/0.22b@0.86 r/7.4b G4/0.18b@0.80 r/0.2b F#4/0.22b@0.86 r/7.4b E4/0.18b@0.80 r/0.2b Eb4/0.22b@0.86 r/143.3b C5/0.18b@0.86 r/0.2b B4/0.22b@0.92 r/7.4b G4/0.18b@0.86 r/0.2b F#4/0.22b@0.92 r/7.4b Bb4/0.18b@0.86 r/0.2b A4/0.22b@0.92 r/7.4b F4/0.18b@0.86 r/0.2b E4/0.22b@0.92"
     },
     {
-      "name": "razor-newar-bhusya-sob",
+      "name": "razor-ituri-hindewhu-sob",
       "gain": "-5.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "newar-bhusya",
+        "extends": "ituri-hindewhu",
         "synth": {
           "layers": [
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.56,
-              "newar": {
-                "kind": "bhusya",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "hindewhu",
+                "congo": 0.24,
                 "sustain": 0.48,
                 "spread": 0.48,
-                "jatra": 0.46,
+                "hocket": 0.46,
                 "bite": 0.44,
-                "brass": 0.54
+                "canopy": 0.54
               }
             },
             {
-              "type": "newar",
+              "type": "ituri",
               "level": 0.42,
-              "newar": {
-                "kind": "dhime",
-                "patan": 0.24,
+              "ituri": {
+                "kind": "mongungu",
+                "congo": 0.24,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "jatra": 0.46,
+                "hocket": 0.46,
                 "bite": 0.44,
-                "brass": 0.54
+                "canopy": 0.54
               }
             },
             {
-              "type": "newar",
+              "type": "udmurt",
               "level": 0.36,
-              "newar": {
-                "kind": "khin",
-                "patan": 0.24,
-                "sustain": 0.46,
-                "spread": 0.48,
-                "jatra": 0.46,
+              "udmurt": {
+                "kind": "chipchirgan",
+                "kama": 0.46,
+                "spruce": 0.46,
                 "bite": 0.44,
-                "brass": 0.54
+                "izhevsk": 0.54,
+                "sustain": 0.46,
+                "spread": 0.48
               }
             }
           ],
@@ -600,61 +600,61 @@
       "score": "r/63.16b F5/0.18b@0.80 r/0.2b E5/0.22b@0.88 r/7.4b E5/0.18b@0.80 r/0.2b Eb5/0.22b@0.88 r/7.4b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.88 r/29.42b F5/0.24b@0.54 r/11.76b Eb5/0.24b@0.54 r/47.66b Gb5/0.22b@0.86 r/7.78b C5/0.22b@0.86 r/7.78b Eb5/0.22b@0.86 r/45.76b G5/0.18b@0.86 r/0.2b F#5/0.22b@0.94 r/7.4b F5/0.18b@0.86 r/0.2b E5/0.22b@0.94 r/7.4b C5/0.18b@0.86 r/0.2b B4/0.22b@0.94"
     },
     {
-      "name": "razor-zapin-serunai-jhalka",
+      "name": "razor-dagomba-goje-tangyra",
       "gain": "-4.2dB",
       "pan": 0.18,
       "patch": {
-        "extends": "zapin-serunai",
+        "extends": "dagomba-goje",
         "synth": {
           "layers": [
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.6,
-              "zapin": {
-                "kind": "serunai",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "goje",
+                "savanna": 0.24,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "joget": 0.46,
+                "tamale": 0.46,
                 "bite": 0.44,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.42,
-              "zapin": {
-                "kind": "marwas",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "brekete",
+                "savanna": 0.24,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "joget": 0.46,
+                "tamale": 0.46,
                 "bite": 0.44,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             },
             {
-              "type": "zapin",
+              "type": "dagomba",
               "level": 0.34,
-              "zapin": {
-                "kind": "rebana",
-                "johor": 0.24,
+              "dagomba": {
+                "kind": "gungon",
+                "savanna": 0.24,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "joget": 0.46,
+                "tamale": 0.46,
                 "bite": 0.44,
-                "merbau": 0.54
+                "calabash": 0.54
               }
             },
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.3,
-              "santal": {
-                "kind": "jhalka",
-                "sohrae": 0.44,
-                "skin": 0.44,
+              "udmurt": {
+                "kind": "tangyra",
+                "kama": 0.44,
+                "spruce": 0.44,
                 "bite": 0.42,
-                "salwood": 0.5,
+                "izhevsk": 0.5,
                 "sustain": 0.42,
                 "spread": 0.48
               }
@@ -753,7 +753,7 @@
       "score": "r/24b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 r/104b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54"
     },
     {
-      "name": "razor-santal-tumdak-newar-dhime-sumpecho",
+      "name": "razor-udmurt-dumbyr-dagomba-gungon-sumpecho",
       "gain": "-2.8dB",
       "pan": 0.24,
       "auto": {
@@ -791,15 +791,15 @@
         }
       },
       "patch": {
-        "extends": "santal-tumdak",
+        "extends": "udmurt-dumbyr",
         "synth": {
           "layers": [
             {
-              "type": "santal",
+              "type": "udmurt",
               "level": 0.58,
-              "santal": {
-                "kind": "tumdak",
-                "sohrae": {
+              "udmurt": {
+                "kind": "dumbyr",
+                "kama": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -808,22 +808,22 @@
                     }
                   ]
                 },
-                "skin": 0.44,
+                "spruce": 0.44,
                 "bite": 0.4,
-                "salwood": 0.56,
+                "izhevsk": 0.56,
                 "sustain": 0.42,
                 "spread": 0.46
               }
             },
             {
-              "type": "newar",
+              "type": "dagomba",
               "level": 0.48,
-              "newar": {
-                "kind": "dhime",
-                "patan": 0.24,
+              "dagomba": {
+                "kind": "gungon",
+                "savanna": 0.24,
                 "sustain": 0.42,
                 "spread": 0.44,
-                "jatra": {
+                "tamale": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -833,20 +833,20 @@
                   ]
                 },
                 "bite": 0.4,
-                "brass": 0.56
+                "calabash": 0.56
               }
             },
             {
-              "type": "zapin",
+              "type": "ituri",
               "level": 0.36,
-              "zapin": {
-                "kind": "canang",
-                "johor": 0.24,
+              "ituri": {
+                "kind": "molimo",
+                "congo": 0.24,
                 "sustain": 0.4,
                 "spread": 0.44,
-                "joget": 0.44,
+                "hocket": 0.44,
                 "bite": 0.42,
-                "merbau": 0.54
+                "canopy": 0.54
               }
             }
           ],
@@ -932,6 +932,7 @@
     "fx": [
       "filter kind=hp cutoff=34Hz",
       "filter kind=peak cutoff=58Hz q=1.05 gain=4.4dB",
+      "filter kind=peak cutoff=71Hz q=3.20 gain=-1.2dB",
       "filter kind=peak cutoff=106Hz q=1.10 gain=+3.4dB",
       "filter kind=peak cutoff=342Hz q=1.45 gain=-9.2dB",
       "filter kind=peak cutoff=660Hz q=1.20 gain=-3.2dB",

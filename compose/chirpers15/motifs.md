@@ -395,3 +395,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Rolled all 6 brass-cellar chop tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy z132, 0 vocals).
 - First-shot refdyn 7/7: `space_lt12=0.6230`, `dr_p95_p10=31.1`, `centroid_hz=267.0`, `share_high3k=0.0180`, `mid_hold=0.1980`, `mid_cuts_min=47.8`, `low_hold=0.1580`.
 - Compscore s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 0.96/0.96 dB, distinct 0.512/0.516, barvariety 100.0/100.0, crest 10.91/10.90 dB, last2s -240.0 dBFS, 0/20 buried (56/56 lines read untruncated; floor -17.1, next -15.7), modlint 0.
+
+### chirpers15-t7 v20 ('Sump & Razor', live z133 pin `703e1824`, Draft 2 `7638f871f99b69cc`)
+- Rolled all 9 razor/sump tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy z132, 0 vocals).
+- Discarded Draft 1 (`7001f16e4fbd35bc`, refdyn 7/7 but compscore 99.99/99.99 on spectrum 99.9 at 71 Hz); Draft 2 added a -1.2 dB notch at 71 Hz (q=3.20) for refdyn 7/7 (`space_lt12=0.5710`, `dr_p95_p10=25.1`, `centroid_hz=175.0`, `share_high3k=0.0111`, `mid_hold=0.2390`, `mid_cuts_min=54.6`, `low_hold=0.1520`) and compscore s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 0.84/0.83 dB, distinct 0.835/0.813, barvariety 90.8/90.4, crest 9.53/9.54 dB, last2s -240.0 dBFS, 0/19 buried (55/55 lines read untruncated; floor -15.9, next -13.8), modlint 0. Completes 8/8 chirper-zero tracks (4/4 DT + 4/4 CW) on live z133.

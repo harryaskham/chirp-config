@@ -423,13 +423,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v19 ('Sump & Razor') on live z132 pin 437cee43: rolled all 9 acoustic tracks onto all 15/15 live z132 modes via extends (santal, zapin, newar; 0 legacy z131 layers; strictly instrumental; 7/7 GhostTown dynamics; completes 8/8 chirper-zero DT+CW on z132) (prior v18 on z131: rolled all 9 acoustic tracks onto all 5 live z131 engines via extends (baul, papua, choco, khaleeji, anlo; 0 legacy z130 layers; strictly instrumental; 7/7 GhostTown dynamics; completes 8/8 DT+CW on z131) (prior v16 on z129: compositional upgrade adding 19th dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz LP cellar filter + warpedvinyl, evolving odd-bar patterns easing mid_cuts off ceiling; strictly instrumental, 7/7 GhostTown dynamics) — built on v15 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental — built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics — completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
-            "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
-            "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
-            "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
-            "reverb wash), warpedvinyl pitch-wobble, and dark cellar balance across all five live "
-            "z123 engines (taranta organetto/cetera/friscalettu/tammorra, greatlakes endingidi/zeze/marovany, "
-            "and maloya rouler/piker) with darker cellar tilt and razor-choked r=9..11ms warpedvinyl flips."
+            "Crooked Wax t7 v20 ('Sump & Razor') on live z133 pin 703e1824: rolls all 9 razor/sump "
+            "tracks onto all 15/15 live z133 modes via extends across udmurt-* x5 (krez, kubyz, dumbyr, "
+            "chipchirgan, tangyra), ituri-* x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and "
+            "dagomba-* x5 (gungon, brekete, kologo, goje, dawuro) in dark razor-gated cellar chops; "
+            "strictly instrumental (zero vocals)."
         ),
         "event_stable": True,
         "tempo": [
@@ -457,15 +455,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-santal-tamak-thump",
+                "name": "sump-udmurt-dumbyr-thump",
                 "gain": "-5.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "santal-tamak",
+                    "extends": "udmurt-dumbyr",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.74, "santal": {"kind": "tamak", "sohrae": 0.50, "skin": 0.44, "bite": 0.50, "salwood": 0.56, "sustain": 0.26, "spread": 0.20}},
-                            {"type": "newar", "level": 0.38, "newar": {"kind": "dhime", "patan": 0.24, "sustain": 0.24, "spread": 0.28, "jatra": 0.50, "bite": 0.50, "brass": 0.56}},
+                            {"type": "udmurt", "level": 0.74, "udmurt": {"kind": "dumbyr", "kama": 0.50, "spruce": 0.44, "bite": 0.50, "izhevsk": 0.56, "sustain": 0.26, "spread": 0.20}},
+                            {"type": "dagomba", "level": 0.38, "dagomba": {"kind": "gungon", "savanna": 0.24, "sustain": 0.24, "spread": 0.28, "tamale": 0.50, "bite": 0.50, "calabash": 0.56}},
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
@@ -499,14 +497,14 @@ def build_song() -> dict:
                 "score": t_kick.finish(),
             },
             {
-                "name": "sump-bkit-dustbreak-rebana",
+                "name": "sump-bkit-dustbreak-brekete",
                 "gain": "+2.4dB",
                 "pan": 0.02,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "zapin", "level": 0.38, "zapin": {"kind": "rebana", "johor": 0.24, "sustain": 0.30, "spread": 0.44, "joget": 0.50, "bite": 0.50, "merbau": 0.56}},
+                            {"type": "dagomba", "level": 0.38, "dagomba": {"kind": "brekete", "savanna": 0.24, "sustain": 0.30, "spread": 0.44, "tamale": 0.50, "bite": 0.50, "calabash": 0.56}},
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -540,16 +538,16 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-santal-tumdak-knock",
+                "name": "sump-udmurt-tangyra-knock",
                 "gain": "-5.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "santal-tumdak",
+                    "extends": "udmurt-tangyra",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.68, "santal": {"kind": "tumdak", "sohrae": 0.50, "skin": 0.46, "bite": 0.48, "salwood": 0.54, "sustain": 0.26, "spread": 0.38}},
-                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "marwas", "johor": 0.24, "sustain": 0.24, "spread": 0.42, "joget": 0.50, "bite": 0.50, "merbau": 0.54}},
-                            {"type": "newar", "level": 0.30, "newar": {"kind": "dapha", "patan": 0.24, "sustain": 0.24, "spread": 0.44, "jatra": 0.48, "bite": 0.48, "brass": 0.52}},
+                            {"type": "udmurt", "level": 0.68, "udmurt": {"kind": "tangyra", "kama": 0.50, "spruce": 0.46, "bite": 0.48, "izhevsk": 0.54, "sustain": 0.26, "spread": 0.38}},
+                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "brekete", "savanna": 0.24, "sustain": 0.24, "spread": 0.42, "tamale": 0.50, "bite": 0.50, "calabash": 0.54}},
+                            {"type": "ituri", "level": 0.30, "ituri": {"kind": "mongungu", "congo": 0.24, "sustain": 0.24, "spread": 0.44, "hocket": 0.48, "bite": 0.48, "canopy": 0.52}},
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
@@ -589,16 +587,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-santal-banam-choke",
+                "name": "razor-udmurt-krez-choke",
                 "gain": "-5.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
                 "patch": {
-                    "extends": "santal-banam",
+                    "extends": "udmurt-krez",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.68, "santal": {"kind": "banam", "sohrae": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "skin": 0.48, "bite": 0.44, "salwood": 0.54, "sustain": 0.50, "spread": 0.46}},
-                            {"type": "santal", "level": 0.42, "santal": {"kind": "tirio", "sohrae": 0.46, "skin": 0.46, "bite": 0.44, "salwood": 0.54, "sustain": 0.48, "spread": 0.46}},
+                            {"type": "udmurt", "level": 0.68, "udmurt": {"kind": "krez", "kama": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "spruce": 0.48, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.50, "spread": 0.46}},
+                            {"type": "udmurt", "level": 0.42, "udmurt": {"kind": "kubyz", "kama": 0.46, "spruce": 0.46, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.48, "spread": 0.46}},
                         ],
                         "amp": "a=3ms d=135ms s=0.92 r=62ms",
                     },
@@ -611,16 +609,16 @@ def build_song() -> dict:
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-newar-mwali-ghost",
+                "name": "razor-ituri-molimo-ghost",
                 "gain": "-4.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "newar-mwali",
+                    "extends": "ituri-molimo",
                     "synth": {
                         "layers": [
-                            {"type": "newar", "level": 0.62, "newar": {"kind": "mwali", "patan": 0.24, "sustain": 0.50, "spread": 0.50, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.40, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.48, "spread": 0.50, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.32, "newar": {"kind": "dapha", "patan": 0.24, "sustain": 0.48, "spread": 0.50, "jatra": 0.44, "bite": 0.44, "brass": 0.54}},
+                            {"type": "ituri", "level": 0.62, "ituri": {"kind": "molimo", "congo": 0.24, "sustain": 0.50, "spread": 0.50, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.40, "ituri": {"kind": "limbindi", "congo": 0.24, "sustain": 0.48, "spread": 0.50, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.32, "ituri": {"kind": "ngombi", "congo": 0.24, "sustain": 0.48, "spread": 0.50, "hocket": 0.44, "bite": 0.44, "canopy": 0.54}},
                         ],
                         "amp": "a=4ms d=140ms s=0.88 r=62ms",
                     },
@@ -633,17 +631,17 @@ def build_song() -> dict:
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-zapin-gambus-bark",
+                "name": "razor-dagomba-kologo-bark",
                 "gain": "-4.8dB",
                 "pan": -0.20,
                 "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
-                    "extends": "zapin-gambus",
+                    "extends": "dagomba-kologo",
                     "synth": {
                         "layers": [
-                            {"type": "zapin", "level": 0.64, "zapin": {"kind": "gambus", "johor": 0.24, "sustain": 0.46, "spread": 0.48, "joget": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.46, "merbau": 0.56}},
-                            {"type": "zapin", "level": 0.42, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.44, "spread": 0.48, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "canang", "johor": 0.24, "sustain": 0.44, "spread": 0.48, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
+                            {"type": "dagomba", "level": 0.64, "dagomba": {"kind": "kologo", "savanna": 0.24, "sustain": 0.46, "spread": 0.48, "tamale": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.46, "calabash": 0.56}},
+                            {"type": "dagomba", "level": 0.42, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.44, "spread": 0.48, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "dawuro", "savanna": 0.24, "sustain": 0.44, "spread": 0.48, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
                         ],
                         "amp": "a=3ms d=130ms s=0.88 r=62ms",
                     },
@@ -656,16 +654,16 @@ def build_song() -> dict:
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-newar-bhusya-sob",
+                "name": "razor-ituri-hindewhu-sob",
                 "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "newar-bhusya",
+                    "extends": "ituri-hindewhu",
                     "synth": {
                         "layers": [
-                            {"type": "newar", "level": 0.56, "newar": {"kind": "bhusya", "patan": 0.24, "sustain": 0.48, "spread": 0.48, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.42, "newar": {"kind": "dhime", "patan": 0.24, "sustain": 0.46, "spread": 0.48, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.36, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.46, "spread": 0.48, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
+                            {"type": "ituri", "level": 0.56, "ituri": {"kind": "hindewhu", "congo": 0.24, "sustain": 0.48, "spread": 0.48, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.42, "ituri": {"kind": "mongungu", "congo": 0.24, "sustain": 0.46, "spread": 0.48, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "udmurt", "level": 0.36, "udmurt": {"kind": "chipchirgan", "kama": 0.46, "spruce": 0.46, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.46, "spread": 0.48}},
                         ],
                         "amp": "a=3ms d=130ms s=0.90 r=62ms",
                     },
@@ -678,17 +676,17 @@ def build_song() -> dict:
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-zapin-serunai-jhalka",
+                "name": "razor-dagomba-goje-tangyra",
                 "gain": "-4.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "zapin-serunai",
+                    "extends": "dagomba-goje",
                     "synth": {
                         "layers": [
-                            {"type": "zapin", "level": 0.60, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.44, "spread": 0.48, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.42, "zapin": {"kind": "marwas", "johor": 0.24, "sustain": 0.44, "spread": 0.48, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.34, "zapin": {"kind": "rebana", "johor": 0.24, "sustain": 0.44, "spread": 0.48, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "santal", "level": 0.30, "santal": {"kind": "jhalka", "sohrae": 0.44, "skin": 0.44, "bite": 0.42, "salwood": 0.50, "sustain": 0.42, "spread": 0.48}},
+                            {"type": "dagomba", "level": 0.60, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.44, "spread": 0.48, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.42, "dagomba": {"kind": "brekete", "savanna": 0.24, "sustain": 0.44, "spread": 0.48, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.34, "dagomba": {"kind": "gungon", "savanna": 0.24, "sustain": 0.44, "spread": 0.48, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "udmurt", "level": 0.30, "udmurt": {"kind": "tangyra", "kama": 0.44, "spruce": 0.44, "bite": 0.42, "izhevsk": 0.50, "sustain": 0.42, "spread": 0.48}},
                         ],
                         "amp": "a=3ms d=125ms s=0.88 r=62ms",
                     },
@@ -757,17 +755,17 @@ def build_song() -> dict:
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-santal-tumdak-newar-dhime-sumpecho",
+                "name": "razor-udmurt-dumbyr-dagomba-gungon-sumpecho",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
                 "patch": {
-                    "extends": "santal-tumdak",
+                    "extends": "udmurt-dumbyr",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.58, "santal": {"kind": "tumdak", "sohrae": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "skin": 0.44, "bite": 0.40, "salwood": 0.56, "sustain": 0.42, "spread": 0.46}},
-                            {"type": "newar", "level": 0.48, "newar": {"kind": "dhime", "patan": 0.24, "sustain": 0.42, "spread": 0.44, "jatra": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "brass": 0.56}},
-                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "canang", "johor": 0.24, "sustain": 0.40, "spread": 0.44, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
+                            {"type": "udmurt", "level": 0.58, "udmurt": {"kind": "dumbyr", "kama": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "spruce": 0.44, "bite": 0.40, "izhevsk": 0.56, "sustain": 0.42, "spread": 0.46}},
+                            {"type": "dagomba", "level": 0.48, "dagomba": {"kind": "gungon", "savanna": 0.24, "sustain": 0.42, "spread": 0.44, "tamale": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "calabash": 0.56}},
+                            {"type": "ituri", "level": 0.36, "ituri": {"kind": "molimo", "congo": 0.24, "sustain": 0.40, "spread": 0.44, "hocket": 0.44, "bite": 0.42, "canopy": 0.54}},
                         ],
                         "amp": "a=3ms d=165ms s=0.58 r=180ms",
                     },
@@ -833,6 +831,7 @@ def build_song() -> dict:
             "fx": [
                 "filter kind=hp cutoff=34Hz",
                 "filter kind=peak cutoff=58Hz q=1.05 gain=4.4dB",
+                "filter kind=peak cutoff=71Hz q=3.20 gain=-1.2dB",
                 "filter kind=peak cutoff=106Hz q=1.10 gain=+3.4dB",
                 "filter kind=peak cutoff=342Hz q=1.45 gain=-9.2dB",
                 "filter kind=peak cutoff=660Hz q=1.20 gain=-3.2dB",
