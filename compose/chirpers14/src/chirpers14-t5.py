@@ -363,18 +363,22 @@ def build_song() -> dict:
     t_kanjira = Lane()   # S3 148 bpm & S5 jackfruit frame drum elastic gumki pitch-dip (live bend)
     t_pakhawaj = Lane()  # S1, S2, S3, S5 & S6 Dhrupad booming barrel-drum anchors
 
-    ghatam_pats = [
-        [(0.5, "G3", 0.66), (1.25, "D4", 0.70), (2.25, "B3", 0.64), (3.5, "E4", 0.68)],
-        [(0.25, "G3", 0.64), (1.5, "E4", 0.70), (2.75, "D4", 0.66), (3.5, "B3", 0.68)],
-        [(0.5, "D4", 0.68), (1.25, "B3", 0.64), (2.0, "G3", 0.72), (3.25, "E4", 0.68)],
-        [(0.5, "G3", 0.68), (1.0, "B3", 0.62), (1.75, "D4", 0.72), (2.75, "E4", 0.68), (3.5, "D4", 0.70)],
-    ]
-    for si, (start, bars) in enumerate([(S1, 16), (S3, 16), (S5, 16)]):
-        for bar in range(bars):
-            b0 = start + bar * 4
-            for off, p, v in ghatam_pats[(bar + si) % 4]:
-                t_ghatam.seek(b0 + off)
-                t_ghatam.add(p, 0.30, v)
+    # S1, S3 & S5: 5-against-4 (2.5-beat cycle) accented percussion locking with t_duel polymeter
+    ghatam_pitches = ["G3", "D4", "B3", "E4", "A3"]
+    for si, (start, seg_len) in enumerate([(S1, 64.0), (S3, 64.0), (S5, 64.0)]):
+        pos = start
+        cyc = 0
+        while pos + 0.5 <= start + seg_len - 0.25:
+            t_ghatam.seek(pos)
+            t_ghatam.add(ghatam_pitches[(cyc + si) % 5], 0.34, 0.88 if cyc % 2 == 0 else 0.80)
+            if pos + 1.0 <= start + seg_len - 0.25:
+                t_ghatam.seek(pos + 1.0)
+                t_ghatam.add(ghatam_pitches[(cyc + 2 + si) % 5], 0.26, 0.64)
+            if pos + 1.5 <= start + seg_len - 0.25 and cyc % 3 != 2:
+                t_ghatam.seek(pos + 1.5)
+                t_ghatam.add(ghatam_pitches[(cyc + 4 + si) % 5], 0.26, 0.70)
+            pos += 2.5
+            cyc += 1
 
     tombak_pats = [
         [(0.0, "E2", 0.80), (1.0, "B2", 0.68), (2.0, "E3", 0.74), (3.25, "B2", 0.72), (4.0, "E2", 0.66)],
@@ -400,21 +404,32 @@ def build_song() -> dict:
         [(0.5, "G4", 0.64), (1.75, "E4", 0.68), (3.25, "B4", 0.68)],
         [(0.75, "B4", 0.66), (2.0, "G4", 0.64), (3.5, "E4", 0.70)],
     ]
-    for bar in range(16):
-        b0 = S1 + bar * 4
-        for off, p, v in riq_4[bar % 4]:
-            t_riq.seek(b0 + off)
-            t_riq.add(p, 0.22, v)
-    for bar in range(16):
-        b0 = S2 + bar * 4.5
-        for off, p, v in riq_9[bar % 3]:
-            t_riq.seek(b0 + off)
-            t_riq.add(p, 0.24, v)
-    for bar in range(16):
-        b0 = S5 + bar * 4
-        for off, p, v in riq_4[(bar + 2) % 4]:
-            t_riq.seek(b0 + off)
-            t_riq.add(p, 0.22, v)
+    # S1: 5-against-4 (2.5b) metallic ferrinhos/tsenatsil polymeter shimmer
+    riq_notes = ["D4", "G4", "A4", "E4", "B4"]
+    def add_riq_poly54(start: float, seg_len: float, si: int) -> None:
+        pos = start
+        cyc = 0
+        while pos + 0.3 <= start + seg_len - 0.25:
+            t_riq.seek(pos)
+            t_riq.add(riq_notes[(cyc + si) % 5], 0.24, 0.84 if cyc % 2 == 0 else 0.74)
+            if pos + 1.25 <= start + seg_len - 0.25:
+                t_riq.seek(pos + 1.25)
+                t_riq.add(riq_notes[(cyc + 3 + si) % 5], 0.20, 0.58)
+            pos += 2.5
+            cyc += 1
+    add_riq_poly54(S1, 64.0, 0)
+    # S2: 7-eighth (3.5b) polymetric bell pulse crossing 9/8 (4.5b) bars
+    pos = S2
+    cyc = 0
+    while pos + 0.3 <= S2 + 72.0 - 0.25:
+        t_riq.seek(pos)
+        t_riq.add(["E4", "B4", "G4", "D5"][cyc % 4], 0.26, 0.82 if cyc % 2 == 0 else 0.72)
+        if pos + 1.5 <= S2 + 72.0 - 0.25:
+            t_riq.seek(pos + 1.5)
+            t_riq.add(["G4", "E4", "B4", "A4"][cyc % 4], 0.22, 0.58)
+        pos += 3.5
+        cyc += 1
+    add_riq_poly54(S5, 64.0, 1)
     for bar in range(11):
         b0 = S6 + bar * 4.5
         for off, p, v in riq_9[(bar + 1) % 3]:
@@ -565,6 +580,18 @@ def build_song() -> dict:
         [(0.0, "A4", 0.50, 0.74), (0.5, "C5", 0.50, 0.76), (1.0, "E5", 1.0, 0.82), (2.0, "G5", 1.0, 0.84), (3.0, "F#5", 1.25, 0.80)],
         [(0.0, "B4", 0.50, 0.78), (0.5, "D#5", 0.50, 0.80), (1.0, "F#5", 1.0, 0.84), (2.25, "A5", 0.75, 0.86), (3.0, "G5", 0.75, 0.82), (3.75, "F#5", 0.65, 0.78)],
     ]
+    # S2 bars 0..7: 7-eighth (3.5b) polymetric cross-pulse over 9/8 carnival before S2b ornament duel
+    s2_poly_notes = ["E5,B5", "G5", "F#5", "D#5,B5", "E5", "C5", "B4,F#5", "A4"]
+    pos = S2
+    cyc = 0
+    while pos + 1.0 <= S2 + 36.0 - 0.25:
+        t_duel.seek(pos)
+        t_duel.add(s2_poly_notes[cyc % len(s2_poly_notes)], 0.72, 0.86 if cyc % 2 == 0 else 0.76)
+        if pos + 1.5 <= S2 + 36.0 - 0.25 and cyc % 3 != 2:
+            t_duel.seek(pos + 1.5)
+            t_duel.add(["B4", "G5", "E5", "F#5"][cyc % 4], 0.45, 0.66)
+        pos += 3.5
+        cyc += 1
     for bar in range(8, 16):
         b0 = S2 + bar * 4.5
         for off, p_n, d_n, v_n in duel_98[(bar - 8) % 4]:
@@ -661,11 +688,11 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v42 (live z134 pin 6c0c3f13 musical+polymeter+spectral polish): Motorik "
-            "9/8 Carnival across all 15/15 live z134 library patches via extends (kerala-* x5, "
-            "minho-* x5, axum-* x5; 0 legacy layers), expanding S3 5:4 polymeter fifth dyads, S1 "
-            "antiphonal 5:4 SDE-3000 echo accents, S4 Ab-Lydian #4/9th bell answers, and z134 "
-            "album-balanced master EQ restoring 340 Hz wood warmth and 7.2k+ air while taming 2 kHz."
+            "Demo Tape t5 v43 (live z134 pin 6c0c3f13 polymetric percussion+wind polish): "
+            "all 15/15 live z134 library patches via extends (kerala-* x5, minho-* x5, axum-* x5; "
+            "0 legacy layers), locking chenda/kebero (t_ghatam) and ferrinhos/tsenatsil (t_riq) "
+            "into a 5-against-4 (2.5b) polymetric accent dialogue with the kurumkuzhal+requinta "
+            "fifth-dyad duel across S1/S3/S5 and adding a 7-eighth (3.5b) cross-pulse across S2/S6 9/8."
         ),
         "event_stable": True,
         "tempo": [

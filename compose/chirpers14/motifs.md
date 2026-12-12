@@ -1020,3 +1020,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v36 (live z134 pin `6c0c3f13` musical+spectral polish, Draft 1 `767f32b62cc52bc7`, 0 discarded drafts)
 - Expanded M2 UK 2-step SDE-3000 fills with alternating fifth-dyad punches (`C5,G5`, `Eb5,Bb5`, `F5,C6`, `G5,D6`) and M5 garage turnaround with C-harmonic-minor leading-tone dub stabs (`B4,F5`, `B5,D6`).
 - Re-tilted master EQ from the live z134 8-track profile diff (restoring 60-133 Hz punch bass while smoothing 880-1650 Hz upper mids): s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.37 -> 1.25 dB, distinct 0.574/0.573, barvariety 100.0, levels 100.0 (crest 11.20/11.18 dB, lufs -14.4), polymeter 100.0 (eff_z 3.40/3.66), last2s -240.0 dBFS, modlint 0, 0/24 buried (floor -16.2, next -15.7).
+
+### chirpers14-t5 v43 (live z134 pin `6c0c3f13` polymetric percussion+wind polish, Draft 1 `8f2fce7e1846611c`, 0 discarded drafts)
+- Locked `kerala-chenda`/`axum-kebero` (`t_ghatam`) and `minho-ferrinhos`/`axum-tsenatsil` (`t_riq`) onto a 5-against-4 (`2.5b`) polymetric accent cycle with `t_duel` across S1/S3/S5, and added a 7-eighth (`3.5b`) polymetric cross-pulse on `t_riq` and `t_duel` over the 9/8 (`4.5b`) carnival bars in S2.
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, barvariety `97.6 -> 100.0`, cohesion `0.83 dB`, distinct `0.472/0.460`, levels `100.0` (crest `11.32/11.30 dB`, lufs `-13.4`, `pinned_run 1`), polymeter `52.3/41.2` (multi-tempo 4/4+9/8), last2s `-240.0 dBFS`, modlint `0`, 0/23 buried (floor `-18.8`, next `-17.0`).
