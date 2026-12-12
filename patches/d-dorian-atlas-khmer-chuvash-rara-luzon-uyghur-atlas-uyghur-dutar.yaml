@@ -1,0 +1,40 @@
+{
+ "about": "Silk Road Uyghur two-string carved-mulberry silk lute with warm drone course (non-max expressive defaults). BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur v47 (track atlas-uyghur-dutar): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "type": "uyghur",
+    "uyghur": {
+     "bite": 0.52,
+     "muqam": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "silk": 0.54,
+     "spread": 0.54,
+     "sustain": 0.6
+    }
+   }
+  ]
+ }
+}
