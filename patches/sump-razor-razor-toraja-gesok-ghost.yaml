@@ -1,0 +1,89 @@
+{
+ "about": "Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v22 (track razor-toraja-gesok-ghost): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "380Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.5,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "140ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.62,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "gesok",
+     "nangka": 0.54,
+     "rambu": 0.46,
+     "spread": 0.5,
+     "sustain": 0.5,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   },
+   {
+    "level": 0.4,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "pompang",
+     "nangka": 0.54,
+     "rambu": 0.46,
+     "spread": 0.5,
+     "sustain": 0.48,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   },
+   {
+    "level": 0.32,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "lembang",
+     "nangka": 0.54,
+     "rambu": 0.44,
+     "spread": 0.5,
+     "sustain": 0.48,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   },
+   {
+    "level": 0.28,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "karombi",
+     "nangka": 0.54,
+     "rambu": 0.44,
+     "spread": 0.5,
+     "sustain": 0.46,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   }
+  ]
+ }
+}

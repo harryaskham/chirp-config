@@ -1,0 +1,89 @@
+{
+ "about": "Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v22 (track razor-sami-fadno-seung): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "125ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "sami": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "joik": 0.46,
+     "kind": "fadno",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vidda": 0.28
+    },
+    "type": "sami"
+   },
+   {
+    "level": 0.42,
+    "sami": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "joik": 0.46,
+     "kind": "boska",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vidda": 0.28
+    },
+    "type": "sami"
+   },
+   {
+    "level": 0.34,
+    "sami": {
+     "birch": 0.54,
+     "bite": 0.44,
+     "joik": 0.46,
+     "kind": "guovssahas",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vidda": 0.28
+    },
+    "type": "sami"
+   },
+   {
+    "lanna": {
+     "bite": 0.42,
+     "kind": "seung",
+     "lanna": 0.44,
+     "spread": 0.48,
+     "sustain": 0.42,
+     "teak": 0.5,
+     "temple": 0.44
+    },
+    "level": 0.3,
+    "type": "lanna"
+   }
+  ]
+ }
+}

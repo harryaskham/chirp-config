@@ -109,19 +109,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-axum-embilta-ghost` | Sump & Razor v21 (track razor-axum-embilta-ghost) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
-| `sump-razor-razor-axum-masenqo-choke` | Sump & Razor v21 (track razor-axum-masenqo-choke) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
-| `sump-razor-razor-kerala-kurumkuzhal-sob` | Sump & Razor v21 (track razor-kerala-kurumkuzhal-sob) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
-| `sump-razor-razor-kerala-maddalam-axum-kebero-sumpecho` | Sump & Razor v21 (track razor-kerala-maddalam-axum-kebero-sumpecho) | Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). |
-| `sump-razor-razor-minho-beiroa-bark` | Sump & Razor v21 (track razor-minho-beiroa-bark) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
-| `sump-razor-razor-minho-requinta-chenda` | Sump & Razor v21 (track razor-minho-requinta-chenda) | Galician / Minho transverse boxwood folk piccolo flute. |
+| `sump-razor-razor-assam-pepa-sob` | Sump & Razor v22 (track razor-assam-pepa-sob) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
+| `sump-razor-razor-lanna-salo-choke` | Sump & Razor v22 (track razor-lanna-salo-choke) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
+| `sump-razor-razor-lozi-maoma-assam-bihudhol-sumpecho` | Sump & Razor v22 (track razor-lozi-maoma-assam-bihudhol-sumpecho) | Northeast Indian Assamese carved jackfruit-wood double-headed Bihu barrel drum played with hand and bamboo stick (assam/bihudhol) |
+| `sump-razor-razor-lozi-silimba-bark` | Sump & Razor v22 (track razor-lozi-silimba-bark) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
+| `sump-razor-razor-sami-fadno-seung` | Sump & Razor v22 (track razor-sami-fadno-seung) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
+| `sump-razor-razor-toraja-gesok-ghost` | Sump & Razor v22 (track razor-toraja-gesok-ghost) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-adufe` | Sump & Razor v21 (track sump-bkit-dustbreak-adufe) |  |
+| `sump-razor-sump-bkit-dustbreak-goavddis` | Sump & Razor v22 (track sump-bkit-dustbreak-goavddis) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-kerala-chenda-knock` | Sump & Razor v21 (track sump-kerala-chenda-knock) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
-| `sump-razor-sump-kerala-maddalam-thump` | Sump & Razor v21 (track sump-kerala-maddalam-thump) | Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). |
+| `sump-razor-sump-lanna-klongsabat-knock` | Sump & Razor v22 (track sump-lanna-klongsabat-knock) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
+| `sump-razor-sump-lozi-maoma-thump` | Sump & Razor v22 (track sump-lozi-maoma-thump) | Monumental carved-wood Barotse royal kettledrums (non-max defaults) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z135` | Tar & Trapdoor v15 (track cellar_khmer_skor_z135) |  |
