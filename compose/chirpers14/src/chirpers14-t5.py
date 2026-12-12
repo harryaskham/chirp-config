@@ -562,6 +562,34 @@ def build_song() -> dict:
     t_duel.seek(S6 + 45.0)
     t_duel.add("B4,D5,G5", 3.8, 0.68)
 
+    # 23rd track: SDE-3000 burma-hne + tsonga-xipendana hemiola & fanfare voice (S2 2:3 hemiola, S3b fanfare, S6 coda; S4 stays hushed)
+    t_sde = Lane()
+    # S2 (64..136b, 9/8, 16 bars x 4.5b): crisp 2:3 hemiola (2.25b dotted-quarter accents inside 4.5b 9/8 bars)
+    s2_hemi = [("G5", "D5"), ("F#5", "B4"), ("E5", "C5"), ("D5", "A4")]
+    for bar in range(16):
+        b0 = S2 + bar * 4.5
+        hi, lo = s2_hemi[bar % 4]
+        t_sde.seek(b0)
+        t_sde.add(hi, 0.75, 0.84 if bar % 2 == 0 else 0.76)
+        t_sde.seek(b0 + 2.25)
+        t_sde.add(lo, 0.75, 0.78 if bar % 2 == 0 else 0.70)
+    # S3b (168..200b, 4/4): distinct E-Dorian chromatic reed fanfare differentiating S3b
+    s3_fan = [("E5", 0.75, 0.86), ("G5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("B5", 1.00, 0.86),
+              ("A5", 0.50, 0.80), ("G5", 0.75, 0.82), ("F#5", 1.00, 0.78)]
+    for bar in range(8, 16, 2):
+        t_sde.seek(S3 + bar * 4 + 0.5)
+        for pt, d, v in s3_fan:
+            t_sde.add(pt, d, v)
+    # S6 (320..374b, 9/8 coda): closing 2:3 hemiola echo cadence resolving by 361b
+    for bar in range(2, 9):
+        b0 = S6 + bar * 4.5
+        hi, lo = s2_hemi[bar % 4]
+        v = max(0.46, 0.80 - 0.04 * (bar - 2))
+        t_sde.seek(b0)
+        t_sde.add(hi, 0.75, v)
+        t_sde.seek(b0 + 2.25)
+        t_sde.add(lo, 0.75, v * 0.88)
+
     return {
         "meta": {
             "title": "Motorik 9/8 Carnival — Tsonga, Nubia & Burma",
@@ -570,10 +598,10 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v31 (live z129 pin d5797ca8): rolls Motorik 9/8 Carnival (including the 9/8 duel, S3b hemiola fanfare, S4 glints, S6 canon, and 374b cadence) onto all 15/15 live z129 library patches via "
-            "extends across tsonga-* x5 (xizambi, xipendana, mbila, xigubu, ntsomane), nubia-* x5 "
-            "(waza, daluka, kisir, bangia, kashkush), and burma-* x5 (patwaing, pattala, hne, kyiwaing, "
-            "walet) with non-max expressive defaults, live automation, and warm z129 master EQ."
+            "Demo Tape t5 v32 (live z129 pin d5797ca8): compositional upgrade adding 23rd SDE-3000 "
+            "burma-hne + tsonga-xipendana hemiola & fanfare voice (S2 2:3 dotted-quarter hemiola, "
+            "S3b chromatic E-Dorian fanfare, S6 coda echo cadence; S4 sanctuary kept hushed) and "
+            "lifting kisir-counter & kyiwaing-bridge floor across all 15/15 live z129 patches."
         ),
         "event_stable": True,
         "tempo": [
@@ -682,7 +710,7 @@ def build_song() -> dict:
                 "score": t_konghou.finish(),
             },
             {"name": "tsonga-mbila-lead", "gain": "-4.8dB", "pan": 0.16, "patch": {"extends": "tsonga-mbila"}, "score": t_baroque.finish()},
-            {"name": "burma-kyiwaing-bridge", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "burma-kyiwaing"}, "score": t_saung.finish()},
+            {"name": "burma-kyiwaing-bridge", "gain": "-4.0dB", "pan": -0.14, "patch": {"extends": "burma-kyiwaing"}, "score": t_saung.finish()},
             {
                 "name": "burma-pattala-cascade",
                 "gain": "-5.0dB",
@@ -718,7 +746,7 @@ def build_song() -> dict:
                 "score": t_kamancheh.finish(),
             },
             {"name": "tsonga-xipendana-drone", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "tsonga-xipendana"}, "score": t_rebab.finish()},
-            {"name": "nubia-kisir-counter", "gain": "-5.2dB", "pan": 0.18, "patch": {"extends": "nubia-kisir"}, "score": t_tanbur.finish()},
+            {"name": "nubia-kisir-counter", "gain": "-3.0dB", "pan": 0.18, "patch": {"extends": "nubia-kisir"}, "score": t_tanbur.finish()},
             {"name": "tsonga-xizambi-counter", "gain": "-5.0dB", "pan": -0.18, "patch": {"extends": "tsonga-xizambi"}, "score": t_cumbus.finish()},
             {
                 "name": "nubia-daluka-burma-patwaing",
@@ -836,6 +864,24 @@ def build_song() -> dict:
                 },
                 "auto": {"x": {"points": pts_list([(0, 0.25), (100, 0.78), (184, 0.84), (220, 0.28), (344, 0.84), (374, 0.42)])}},
                 "score": t_duel.finish(),
+            },
+            {
+                "name": "carnival-burma-hne-tsonga-xipendana-sde3000",
+                "gain": "-4.2dB",
+                "pan": 0.26,
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.80), (168, 0.88), (200, 0.28), (320, 0.70), (374, 0.30)])}},
+                "patch": {
+                    "extends": "burma-hne",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.62, "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "teak": 0.56}},
+                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "xipendana", "limpopo": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "buzz": 0.48, "bite": 0.50, "calabash": 0.56, "sustain": 0.58, "spread": 0.52}},
+                        ],
+                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.34 feedback=0.38 mod_depth=0.28 tone=0.64 spread=0.72 mix=0.36"],
+                },
+                "score": t_sde.finish(),
             },
             {
                 "name": "motorik-kit-compex",
