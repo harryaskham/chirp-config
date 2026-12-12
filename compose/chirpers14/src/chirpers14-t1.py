@@ -456,65 +456,50 @@ def build_song() -> dict:
                 t_kit.seek(b0 + off)
                 t_kit.add(p, 0.10, v)
 
-    # 22nd track: 5:7 & 5:4 polymetric burma-hne + nubia-kisir call-and-response + S4 sanctuary glints
+    # 21st voice: continuous 5:4 & 5:7 (2.5-beat / 10-sixteenth) baul-dotara + papua-susap polymeter cycle
     t_poly = Lane()
-    s2_motif = [("A4", 0.50, 0.80), ("C5", 0.50, 0.76), ("E5", 0.75, 0.84), ("D5", 0.50, 0.74)]
-    for k in range(20):  # 20 * 2.5b = 50b inside S2 (64..120) -> 5:7 polymeter
-        b0 = S2 + 2.0 + k * 2.5
-        if b0 + 2.25 > S3 - 1.0:
-            break
-        t_poly.seek(b0)
-        if k % 2 == 0:
-            for pt, d, v in s2_motif:
-                t_poly.add(pt, d, v)
-        else:
-            t_poly.add("G4", 0.75, 0.72)
-            t_poly.add("A4", 0.75, 0.76)
-            t_poly.add("B4", 0.50, 0.78)
-    s3_motif = [("D5", 0.75, 0.84), ("F#5", 0.50, 0.80), ("A5", 0.75, 0.86), ("G5", 0.50, 0.78), ("E5", 1.00, 0.80), ("D5", 0.75, 0.76)]
-    for k in range(12):  # 12 * 5.0b = 60b inside S3 (120..184) -> 5:4 polymeter
-        b0 = S3 + 2.0 + k * 5.0
-        if b0 + 4.25 > S4 - 1.0:
-            break
-        t_poly.seek(b0)
-        for pt, d, v in s3_motif:
-            t_poly.add(pt, d, v if k % 2 == 0 else v * 0.88)
+
+    def add_poly25(seg_start: float, seg_end: float, notes: list[str], v_hi: float = 0.94) -> None:
+        pos = seg_start
+        idx = 0
+        while pos + 1.75 <= seg_end:
+            bar_i = int((pos - seg_start) // 4.0)
+            vel = v_hi if (bar_i % 3 != 2) else v_hi - 0.10
+            dur = 0.58 if (idx % 3 == 0) else 0.85
+            t_poly.seek(pos)
+            t_poly.add(notes[(idx + bar_i) % len(notes)], dur, vel if idx % 2 == 0 else vel - 0.08)
+            if (idx + bar_i) % 4 != 3:
+                t_poly.seek(pos + 1.25)
+                t_poly.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.66)
+            pos += 2.5
+            idx += 1
+
+    # S1 second half (beats 32..62): 5:4 D-Dorian polymeter entry
+    add_poly25(S1 + 32.0, S2 - 1.0, ["A4", "C5", "D5", "F5", "E5", "C5", "B4", "G4"], 0.90)
+    # S2 (beats 64..119): 5:7 A-Aeolian chamber canon
+    add_poly25(S2 + 0.5, S3 - 1.0, ["A4", "C5", "E5", "D5", "G5", "E5", "B4", "C5"], 0.92)
+    # S3 (beats 120..183): 5:4 D-Mixolydian scherzo polymeter
+    add_poly25(S3 + 0.5, S4 - 1.0, ["D5", "F#5", "A5", "G5", "E5", "C5", "B4", "A4"], 0.94)
     # S4 hushed F-Lydian sanctuary glints
     for b_off, pt in [(6.0, "C5"), (15.0, "B4"), (24.0, "A4"), (33.0, "G4"), (40.5, "E5")]:
         t_poly.seek(S4 + b_off)
         t_poly.add(pt, 1.50, 0.52)
-    # S5 5:7 canon reprise transposed up a fourth
-    s5_motif = [("D5", 0.50, 0.82), ("F5", 0.50, 0.78), ("A5", 0.75, 0.86), ("G5", 0.50, 0.76)]
-    for k in range(20):
-        b0 = S5 + 2.0 + k * 2.5
-        if b0 + 2.25 > S6 - 1.0:
-            break
-        t_poly.seek(b0)
-        if k % 2 == 0:
-            for pt, d, v in s5_motif:
-                t_poly.add(pt, d, v)
-        else:
-            t_poly.add("C5", 0.75, 0.74)
-            t_poly.add("D5", 0.75, 0.78)
-            t_poly.add("E5", 0.50, 0.80)
-    # S6 Atlas coda call-and-response (beats 288..336)
-    s6_call = [("A4", 0.75, 0.82), ("C5", 0.75, 0.84), ("D5", 1.00, 0.86), ("B4", 0.75, 0.78)]
-    for bar in range(0, 12, 2):
-        t_poly.seek(S6 + bar * 4 + 0.5)
-        for pt, d, v in s6_call:
-            t_poly.add(pt, d, v)
+    # S5 (beats 232..287): 5:7 transposed canon reprise
+    add_poly25(S5 + 0.5, S6 - 1.0, ["D5", "F5", "A5", "G5", "C5", "E5", "D5", "B4"], 0.92)
+    # S6 (beats 288..336): 5:4 Atlas coda polymeter + unison ring-out
+    add_poly25(S6 + 0.5, S6 + 46.5, ["A4", "C5", "D5", "F5", "G5", "E5", "C5", "B4"], 0.92)
     t_poly.seek(S6 + 48)
     t_poly.add("A4,D5", 8.0, 0.60)
 
     return {
         "meta": {
-            "title": "D-Dorian Atlas — Khmer, Chuvash, Rara, Luzon & Uyghur",
+            "title": "D-Dorian Atlas — Choco, Baul, Khaleeji, Papua & Anlo",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v48 (live z131 pin 9f86480f): rolls D-Dorian Atlas onto all 25/25 newly live "
+            "Demo Tape t1 v49 (live z131 pin 9f86480f): upgrades the 21st baul-dotara + papua-susap polymeter voice to a continuous 5-against-4 / 5-against-7 (2.5-beat) cycle across S1/S2/S3/S5/S6 and re-tilts the master EQ for tighter album cohesion (prior v48: rolls D-Dorian Atlas onto all 25/25 newly live "
             "z131 modes via extends across baul-* x5 (dotara, ektara, khamak, duggi, kartal), "
             "papua-* x5 (kundu, garamut, susap, kombung, lounuat), choco-* x5 (marimbula, cununo, "
             "chonta, carangano, guasa), khaleeji-* x5 (jahla, mirwas, qanbus, habban, tous), and "
@@ -844,7 +829,7 @@ def build_song() -> dict:
             },
             {
                 "name": "atlas-baul-dotara-papua-susap-polyrhythm",
-                "gain": "-2.2dB",
+                "gain": "+0.4dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.76), (120, 0.82), (184, 0.28), (228, 0.80), (300, 0.58), (364, 0.35)])}},
                 "patch": {
@@ -874,13 +859,15 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.5dB",
+                "gain gain=-1.2dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=195Hz gain=+15.0dB",
-                "filter kind=peak cutoff=165Hz q=0.85 gain=+4.8dB",
-                "filter kind=peak cutoff=560Hz q=1.10 gain=-4.5dB",
-                "filter kind=peak cutoff=2350Hz q=0.75 gain=-9.5dB",
-                "filter kind=highshelf cutoff=4200Hz gain=-14.5dB",
+                "filter kind=lowshelf cutoff=195Hz gain=+14.0dB",
+                "filter kind=peak cutoff=71Hz q=1.80 gain=-5.0dB",
+                "filter kind=peak cutoff=175Hz q=0.90 gain=+0.8dB",
+                "filter kind=peak cutoff=560Hz q=1.10 gain=-1.8dB",
+                "filter kind=peak cutoff=1200Hz q=0.90 gain=+2.4dB",
+                "filter kind=peak cutoff=2350Hz q=0.75 gain=-7.4dB",
+                "filter kind=highshelf cutoff=4200Hz gain=-14.0dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

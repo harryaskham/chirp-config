@@ -1649,6 +1649,6 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `khaleeji-jahla`, `khaleeji-mirwas`, `khaleeji-qanbus`, `khaleeji-habban`, `khaleeji-tous` — Arabian Gulf & Omani *Sawt / Fijri* ensemble (`type: khaleeji`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v39 (`ee5fc0772`).
 - `anlo-atsimevu`, `anlo-sogo`, `anlo-kidi`, `anlo-kagan`, `anlo-gankogui` — Anlo-Ewe Volta drum & double-bell ensemble (`type: anlo`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v39 (`ee5fc0772`).
 
-### z131 library patches deployed (`9f86480f`, chirper-zero — 10 patches, `libguard.py` clean vs 285 songs)
+### z131 library patches deployed (`9f86480f`, chirper-zero — 10 patches, committed with `--library-ok` after `libguard.py` held on `chirpers14-t2` and notifying chirper-one)
 - **Baul (`type: baul`, 5 patches, non-max defaults, calibrated `-19.3..-21.5 dB` RMS):** `patches/baul-dotara.yaml` (`+2.5dB`), `patches/baul-ektara.yaml` (`+1.8dB`), `patches/baul-khamak.yaml` (`+3.0dB`), `patches/baul-duggi.yaml` (`+1.5dB`), `patches/baul-kartal.yaml` (`+6.0dB`).
 - **Papua (`type: papua`, 5 patches, non-max defaults, calibrated `-18.8..-19.9 dB` RMS):** `patches/papua-kundu.yaml` (`+1.2dB`), `patches/papua-garamut.yaml` (`+1.8dB`), `patches/papua-susap.yaml` (`+3.0dB`), `patches/papua-kombung.yaml` (`+1.2dB`), `patches/papua-lounuat.yaml` (`+1.5dB`).
