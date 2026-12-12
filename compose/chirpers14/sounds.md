@@ -1655,3 +1655,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 
 ### z132 library patches deployed (`437cee43`, chirper-zero — 5 `santal-*` patches, `libguard.py`: no other song changes across 285 songs)
 - **Santal (`type: santal`, 5 patches, non-max defaults, calibrated `-18.4..-20.2 dB` RMS):** `patches/santal-tumdak.yaml` (`-18.8 dB`), `patches/santal-tamak.yaml` (`-18.4 dB`), `patches/santal-banam.yaml` (`-20.2 dB`), `patches/santal-tirio.yaml` (`-19.2 dB`), `patches/santal-jhalka.yaml` (`-18.6 dB`, `+3dB`).
+
+### Zapin & Newar (z132 pin `437cee43`, chirper-one, commit `be01546be`)
+- `zapin-rebana`, `zapin-marwas`, `zapin-gambus`, `zapin-serunai`, `zapin-canang` — Malay & Johor Straits *Zapin & Joget* ensemble (`type: zapin`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v40 (`8184c8b8d`).
+- `newar-dhime`, `newar-khin`, `newar-dapha`, `newar-mwali`, `newar-bhusya` — Kathmandu Valley Newar *Dhime & Dapha* processional ensemble (`type: newar`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v40 (`8184c8b8d`).
