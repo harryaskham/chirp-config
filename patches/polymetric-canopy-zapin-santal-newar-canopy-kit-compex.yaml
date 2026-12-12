@@ -1,0 +1,40 @@
+{
+ "about": "1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). BANKED by tools/patchbank.py (12 Dec 2026) from Polymetric Canopy \u2014 Zapin, Santal & Newar v45 (track canopy-kit-compex): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "drive": 0.68,
+   "iron": 0.7,
+   "kind": "compex",
+   "mix": 0.82,
+   "release": 0.45,
+   "spread": 0.5,
+   "tone": 0.64,
+   "type": "limitbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "180ms",
+   "r": "120ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "drumbox": {
+     "accent": 0.62,
+     "decay": 0.52,
+     "drive": 0.4,
+     "kind": "tr909",
+     "snappy": 0.76,
+     "spread": 0.62,
+     "tone": 0.64
+    },
+    "type": "drumbox"
+   }
+  ]
+ }
+}

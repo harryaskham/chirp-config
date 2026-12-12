@@ -51,28 +51,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `d-dorian-atlas-zapin-santal-newar-scherzo-zapin-rebana-chords` | D-Dorian Atlas — Zapin, Santal & Newar v50 (track scherzo-zapin-rebana-chords) |  |
 | `d-dorian-atlas-zapin-santal-newar-scherzo-zapin-serunai-newar-mwali` | D-Dorian Atlas — Zapin, Santal & Newar v50 (track scherzo-zapin-serunai-newar-mwali) |  |
 | `d-dorian-atlas-zapin-santal-newar-scherzo-zapin-serunai-solo` | D-Dorian Atlas — Zapin, Santal & Newar v50 (track scherzo-zapin-serunai-solo) |  |
-| `f-lydian-canopy-zapin-santal-newar-bridge-newar-mwali` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track bridge-newar-mwali) |  |
-| `f-lydian-canopy-zapin-santal-newar-bridge-santal-tumdak-zapin-marwas` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track bridge-santal-tumdak-zapin-marwas) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-bridge-zapin-gambus` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track bridge-zapin-gambus) |  |
-| `f-lydian-canopy-zapin-santal-newar-canopy-bass-zapin-rebana-santal-tamak` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-bass-zapin-rebana-santal-tamak) | Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-canopy-kit-compex` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `f-lydian-canopy-zapin-santal-newar-canopy-newar-khin-cascade` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-newar-khin-cascade) |  |
-| `f-lydian-canopy-zapin-santal-newar-canopy-santal-banam` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-santal-banam) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-canopy-santal-banam-zapin-gambus-sde3000` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-santal-banam-zapin-gambus-sde3000) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-canopy-santal-tamak-newar-dhime` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-santal-tamak-newar-dhime) | Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-canopy-zapin-canang-counter` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-zapin-canang-counter) |  |
-| `f-lydian-canopy-zapin-santal-newar-canopy-zapin-canang-santal-banam` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-zapin-canang-santal-banam) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-canopy-zapin-gambus-lead` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-zapin-gambus-lead) |  |
-| `f-lydian-canopy-zapin-santal-newar-canopy-zapin-rebana-pads` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track canopy-zapin-rebana-pads) |  |
-| `f-lydian-canopy-zapin-santal-newar-dnb-newar-dapha-santal-tumdak` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-newar-dapha-santal-tumdak) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-dnb-newar-dapha-zapin-marwas` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-newar-dapha-zapin-marwas) |  |
-| `f-lydian-canopy-zapin-santal-newar-dnb-santal-jhalka-newar-bhusya` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-santal-jhalka-newar-bhusya) | Eastern Indian Santal jhalka paired hammered brass dance hand-cymbals (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-dnb-santal-tirio-zapin-canang` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-santal-tirio-zapin-canang) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-dnb-zapin-serunai-newar-mwali` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-zapin-serunai-newar-mwali) |  |
-| `f-lydian-canopy-zapin-santal-newar-dnb-zapin-serunai-solo` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track dnb-zapin-serunai-solo) |  |
-| `f-lydian-canopy-zapin-santal-newar-gallop-newar-bhusya-counter` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track gallop-newar-bhusya-counter) |  |
-| `f-lydian-canopy-zapin-santal-newar-gallop-santal-tirio-lead` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track gallop-santal-tirio-lead) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
-| `f-lydian-canopy-zapin-santal-newar-valley-santal-tirio-drone` | F# Lydian Canopy — Zapin, Santal & Newar v44 (track valley-santal-tirio-drone) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
 | `gambus-bhusya-yard-valley_sanctuary_sine` | Gambus & Bhusya Yard v40 (track valley_sanctuary_sine) |  |
 | `marwas-dapha-rondo-midnight_phrygian_sine_halo` | Marwas & Dapha Rondo v24 (track midnight_phrygian_sine_halo) |  |
 | `motorik-9-8-carnival-zapin-santal-newar-carnival-santal-banam-zapin-gambus-sde3000` | Motorik 9/8 Carnival — Zapin, Santal & Newar v37 (track carnival-santal-banam-zapin-gambus-sde3000) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
@@ -98,5 +76,27 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-zapin-santal-newar-zapin-rebana-pads` | Motorik 9/8 Carnival — Zapin, Santal & Newar v37 (track zapin-rebana-pads) |  |
 | `motorik-9-8-carnival-zapin-santal-newar-zapin-serunai-newar-mwali` | Motorik 9/8 Carnival — Zapin, Santal & Newar v37 (track zapin-serunai-newar-mwali) |  |
 | `motorik-9-8-carnival-zapin-santal-newar-zapin-serunai-solo` | Motorik 9/8 Carnival — Zapin, Santal & Newar v37 (track zapin-serunai-solo) |  |
+| `polymetric-canopy-zapin-santal-newar-bridge-newar-mwali` | Polymetric Canopy — Zapin, Santal & Newar v45 (track bridge-newar-mwali) |  |
+| `polymetric-canopy-zapin-santal-newar-bridge-santal-tumdak-zapin-marwas` | Polymetric Canopy — Zapin, Santal & Newar v45 (track bridge-santal-tumdak-zapin-marwas) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-bridge-zapin-gambus` | Polymetric Canopy — Zapin, Santal & Newar v45 (track bridge-zapin-gambus) |  |
+| `polymetric-canopy-zapin-santal-newar-canopy-bass-zapin-rebana-santal-tamak` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-bass-zapin-rebana-santal-tamak) | Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-canopy-kit-compex` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `polymetric-canopy-zapin-santal-newar-canopy-newar-khin-cascade` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-newar-khin-cascade) |  |
+| `polymetric-canopy-zapin-santal-newar-canopy-santal-banam` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-santal-banam) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-canopy-santal-banam-zapin-gambus-sde3000` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-santal-banam-zapin-gambus-sde3000) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-canopy-santal-tamak-newar-dhime` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-santal-tamak-newar-dhime) | Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-canopy-zapin-canang-counter` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-zapin-canang-counter) |  |
+| `polymetric-canopy-zapin-santal-newar-canopy-zapin-canang-santal-banam` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-zapin-canang-santal-banam) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-canopy-zapin-gambus-lead` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-zapin-gambus-lead) |  |
+| `polymetric-canopy-zapin-santal-newar-canopy-zapin-rebana-pads` | Polymetric Canopy — Zapin, Santal & Newar v45 (track canopy-zapin-rebana-pads) |  |
+| `polymetric-canopy-zapin-santal-newar-dnb-newar-dapha-santal-tumdak` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-newar-dapha-santal-tumdak) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-dnb-newar-dapha-zapin-marwas` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-newar-dapha-zapin-marwas) |  |
+| `polymetric-canopy-zapin-santal-newar-dnb-santal-jhalka-newar-bhusya` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-santal-jhalka-newar-bhusya) | Eastern Indian Santal jhalka paired hammered brass dance hand-cymbals (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-dnb-santal-tirio-zapin-canang` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-santal-tirio-zapin-canang) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-dnb-zapin-serunai-newar-mwali` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-zapin-serunai-newar-mwali) |  |
+| `polymetric-canopy-zapin-santal-newar-dnb-zapin-serunai-solo` | Polymetric Canopy — Zapin, Santal & Newar v45 (track dnb-zapin-serunai-solo) |  |
+| `polymetric-canopy-zapin-santal-newar-gallop-newar-bhusya-counter` | Polymetric Canopy — Zapin, Santal & Newar v45 (track gallop-newar-bhusya-counter) |  |
+| `polymetric-canopy-zapin-santal-newar-gallop-santal-tirio-lead` | Polymetric Canopy — Zapin, Santal & Newar v45 (track gallop-santal-tirio-lead) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
+| `polymetric-canopy-zapin-santal-newar-valley-santal-tirio-drone` | Polymetric Canopy — Zapin, Santal & Newar v45 (track valley-santal-tirio-drone) | Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults) |
 | `rebana-dhime-coast-valley_cdorian_sine` | Rebana & Dhime Coast v32 (track valley_cdorian_sine) |  |
 | `serunai-mwali-drift-valley_wholetone_sine` | Serunai & Mwali Drift v20 (track valley_wholetone_sine) |  |

@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "180ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "newar": {
+     "bite": 0.46,
+     "brass": 0.56,
+     "jatra": {
+      "mod": [
+       {
+        "amount": 0.22,
+        "src": "auto.bw"
+       }
+      ],
+      "value": 0.46
+     },
+     "kind": "mwali",
+     "spread": 0.54,
+     "sustain": 0.62
+    },
+    "type": "newar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Polymetric Canopy \u2014 Zapin, Santal & Newar v45 (track bridge-newar-mwali): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bw`): give the track that plays it `auto: {bw: \u2026}`, as the song does."
+}
