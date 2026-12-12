@@ -619,7 +619,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v26 ('Moth-Eaten Velvet') on live z131 pin 9f86480f (rolled all 6 swamp-chop voices onto all 5 live z131 engines via extends: baul, papua, choco, khaleeji, anlo; strictly instrumental, 7/7 GhostTown dynamics) (prior v24 on z129: (compositional upgrade adding 20th dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue across S1-S6 through warpedvinyl + 920 Hz LP cellar filter; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
+            "chirpers15-t3 v27 ('Moth-Eaten Velvet') on live z132 pin 437cee43 (rolled all 6 swamp-chop voices onto all 15/15 live z132 modes via extends: santal, zapin, newar; strictly instrumental, 7/7 GhostTown dynamics) (prior v26 on z131: (rolled all 6 swamp-chop voices onto all 5 live z131 engines via extends: baul, papua, choco, khaleeji, anlo; strictly instrumental, 7/7 GhostTown dynamics) (prior v24 on z129: (compositional upgrade adding 20th dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue across S1-S6 through warpedvinyl + 920 Hz LP cellar filter; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
             "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
             "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
             "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
@@ -781,24 +781,24 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-baul-dotara-vinylradio",
+                "name": "velvet-santal-banam-vinylradio",
                 "gain": "-9.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "baul-dotara",
+                    "extends": "santal-banam",
                     "synth": {
                         "layers": [
-                            {"type": "baul", "level": 0.64, "baul": {"kind": "dotara", "baul": 0.46, "gourd": 0.46, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "baul", "level": 0.42, "baul": {"kind": "ektara", "baul": 0.46, "gourd": 0.44, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "baul", "level": 0.34, "baul": {"kind": "khamak", "baul": 0.44, "gourd": 0.44, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "santal", "level": 0.64, "santal": {"kind": "banam", "sohrae": 0.46, "skin": 0.46, "bite": 0.44, "salwood": 0.54, "sustain": 0.40, "spread": 0.50}},
+                            {"type": "santal", "level": 0.42, "santal": {"kind": "tirio", "sohrae": 0.46, "skin": 0.44, "bite": 0.42, "salwood": 0.54, "sustain": 0.40, "spread": 0.48}},
+                            {"type": "santal", "level": 0.32, "santal": {"kind": "jhalka", "sohrae": 0.44, "skin": 0.44, "bite": 0.42, "salwood": 0.50, "sustain": 0.38, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
                         "broadcast kind=vinylradio band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
-                        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.42 noise=0.0 spread=0.52 mix=0.62",
+                        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.40 noise=0.0 spread=0.52 mix=0.62",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=lp cutoff=2750Hz",
+                        "filter kind=lp cutoff=2450Hz",
                     ],
                 },
                 "score": t_muselar.finish(),
@@ -820,47 +820,47 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-choco-chonta-chop",
+                "name": "velvet-zapin-gambus-chop",
                 "gain": "-8.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "choco-chonta",
+                    "extends": "zapin-gambus",
                     "synth": {
                         "layers": [
-                            {"type": "choco", "level": 0.64, "choco": {"kind": "chonta", "pacifico": 0.24, "sustain": 0.42, "spread": 0.54, "currulao": 0.48, "bite": 0.46, "palm": 0.54}},
-                            {"type": "choco", "level": 0.42, "choco": {"kind": "carangano", "pacifico": 0.24, "sustain": 0.40, "spread": 0.54, "currulao": 0.46, "bite": 0.44, "palm": 0.54}},
-                            {"type": "choco", "level": 0.36, "choco": {"kind": "marimbula", "pacifico": 0.24, "sustain": 0.40, "spread": 0.54, "currulao": 0.46, "bite": 0.44, "palm": 0.54}},
+                            {"type": "zapin", "level": 0.64, "zapin": {"kind": "gambus", "johor": 0.24, "sustain": 0.42, "spread": 0.54, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
+                            {"type": "zapin", "level": 0.42, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
+                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "canang", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.40 noise=0.0 spread=0.56 mix=0.62",
+                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.38 noise=0.0 spread=0.56 mix=0.62",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=lp cutoff=2750Hz",
+                        "filter kind=lp cutoff=2450Hz",
                     ],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-papua-susap-mediumwave",
+                "name": "velvet-newar-mwali-mediumwave",
                 "gain": "-10.8dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "papua-susap",
+                    "extends": "newar-mwali",
                     "synth": {
                         "layers": [
-                            {"type": "papua", "level": 0.62, "papua": {"kind": "susap", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "papua", "level": 0.40, "papua": {"kind": "kombung", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.38, "spread": 0.52}},
-                            {"type": "papua", "level": 0.32, "papua": {"kind": "lounuat", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.38, "spread": 0.52}},
+                            {"type": "newar", "level": 0.62, "newar": {"kind": "mwali", "patan": 0.24, "sustain": 0.40, "spread": 0.52, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
+                            {"type": "newar", "level": 0.40, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.38, "spread": 0.52, "jatra": 0.44, "bite": 0.44, "brass": 0.54}},
+                            {"type": "newar", "level": 0.32, "newar": {"kind": "dapha", "patan": 0.24, "sustain": 0.38, "spread": 0.52, "jatra": 0.44, "bite": 0.44, "brass": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
                     "fx": [
                         "broadcast kind=mediumwave band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.30 mix=0.62",
-                        "lofibox kind=genloss wobble=0.68 age=0.52 tone=0.42 noise=0.0 spread=0.54 mix=0.58",
+                        "lofibox kind=genloss wobble=0.68 age=0.52 tone=0.40 noise=0.0 spread=0.54 mix=0.58",
                         "filter kind=hp cutoff=440Hz",
                         "filter kind=peak cutoff=1520Hz q=1.10 gain=-9.5dB",
-                        "filter kind=lp cutoff=2650Hz",
+                        "filter kind=lp cutoff=2350Hz",
                     ],
                 },
                 "score": t_clav.finish(),
@@ -882,25 +882,23 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-anlo-gankogui-dubcast",
+                "name": "velvet-newar-bhusya-dubcast",
                 "gain": "-9.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "anlo-gankogui",
+                    "extends": "newar-bhusya",
                     "synth": {
                         "layers": [
-                            {"type": "anlo", "level": 0.60, "anlo": {"kind": "gankogui", "volta": 0.24, "sustain": 0.40, "spread": 0.54, "agbadza": 0.48, "bite": 0.46, "stave": 0.54}},
-                            {"type": "anlo", "level": 0.40, "anlo": {"kind": "atsimevu", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.46, "stave": 0.54}},
-                            {"type": "anlo", "level": 0.36, "anlo": {"kind": "sogo", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.46, "stave": 0.54}},
-                            {"type": "anlo", "level": 0.32, "anlo": {"kind": "kidi", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.44, "stave": 0.54}},
-                            {"type": "anlo", "level": 0.30, "anlo": {"kind": "kagan", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.44, "stave": 0.54}},
+                            {"type": "newar", "level": 0.56, "newar": {"kind": "bhusya", "patan": 0.24, "sustain": 0.40, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
+                            {"type": "newar", "level": 0.44, "newar": {"kind": "dhime", "patan": 0.24, "sustain": 0.38, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
+                            {"type": "newar", "level": 0.38, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.38, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
                         "broadcast kind=dubcast band=0.56 spread=0.54 drive=0.54 tune=0.56 squelch=0.28 mix=0.64",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=lp cutoff=2750Hz",
+                        "filter kind=lp cutoff=2450Hz",
                     ],
                 },
                 "score": t_laud.finish(),
@@ -973,24 +971,24 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-khaleeji-qanbus-chop",
+                "name": "velvet-zapin-serunai-chop",
                 "gain": "-5.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "khaleeji-qanbus",
+                    "extends": "zapin-serunai",
                     "synth": {
                         "layers": [
-                            {"type": "khaleeji", "level": 0.62, "khaleeji": {"kind": "qanbus", "dhow": 0.24, "sustain": 0.40, "spread": 0.54, "fijri": 0.48, "bite": 0.46, "pearl": 0.54}},
-                            {"type": "khaleeji", "level": 0.44, "khaleeji": {"kind": "habban", "dhow": 0.24, "sustain": 0.40, "spread": 0.52, "fijri": 0.46, "bite": 0.44, "pearl": 0.54}},
-                            {"type": "khaleeji", "level": 0.34, "khaleeji": {"kind": "tous", "dhow": 0.24, "sustain": 0.40, "spread": 0.52, "fijri": 0.46, "bite": 0.44, "pearl": 0.54}},
+                            {"type": "zapin", "level": 0.62, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
+                            {"type": "zapin", "level": 0.44, "zapin": {"kind": "marwas", "johor": 0.24, "sustain": 0.40, "spread": 0.52, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
+                            {"type": "zapin", "level": 0.34, "zapin": {"kind": "rebana", "johor": 0.24, "sustain": 0.40, "spread": 0.52, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.40 noise=0.0 spread=0.54 mix=0.60",
+                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.38 noise=0.0 spread=0.54 mix=0.60",
                         "filter kind=hp cutoff=420Hz",
                         "filter kind=peak cutoff=1530Hz q=1.10 gain=-4.0dB",
-                        "filter kind=lp cutoff=2650Hz",
+                        "filter kind=lp cutoff=2350Hz",
                     ],
                 },
                 "score": t_putor.finish(),
@@ -1026,25 +1024,25 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-papua-garamut-baul-duggi-swampchop",
+                "name": "velvet-santal-tumdak-tamak-swampchop",
                 "gain": "-5.0dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (30, 0.62), (94, 0.68), (136, 0.78), (196, 0.66), (244, 0.30), (272, 0.20)])}},
                 "patch": {
-                    "extends": "papua-garamut",
+                    "extends": "santal-tumdak",
                     "synth": {
                         "layers": [
-                            {"type": "papua", "level": 0.58, "papua": {"kind": "garamut", "sepik": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "formant": 0.44, "bite": 0.42, "kwila": 0.56, "sustain": 0.38, "spread": 0.46}},
-                            {"type": "baul", "level": 0.48, "baul": {"kind": "duggi", "baul": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "gourd": 0.44, "bite": 0.42, "jackfruit": 0.56, "sustain": 0.38, "spread": 0.44}},
-                            {"type": "choco", "level": 0.36, "choco": {"kind": "cununo", "pacifico": 0.26, "sustain": 0.38, "spread": 0.44, "currulao": 0.44, "bite": 0.42, "palm": 0.54}},
-                            {"type": "khaleeji", "level": 0.34, "khaleeji": {"kind": "jahla", "dhow": 0.26, "sustain": 0.38, "spread": 0.44, "fijri": 0.44, "bite": 0.42, "pearl": 0.54}},
+                            {"type": "santal", "level": 0.58, "santal": {"kind": "tumdak", "sohrae": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "skin": 0.44, "bite": 0.42, "salwood": 0.56, "sustain": 0.38, "spread": 0.46}},
+                            {"type": "santal", "level": 0.48, "santal": {"kind": "tamak", "sohrae": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "skin": 0.44, "bite": 0.42, "salwood": 0.56, "sustain": 0.38, "spread": 0.44}},
+                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "rebana", "johor": 0.26, "sustain": 0.38, "spread": 0.44, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
+                            {"type": "newar", "level": 0.34, "newar": {"kind": "dhime", "patan": 0.26, "sustain": 0.38, "spread": 0.44, "jatra": 0.44, "bite": 0.42, "brass": 0.54}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
                         "filter kind=hp cutoff=130Hz",
-                        "filter kind=lp cutoff=920Hz",
+                        "filter kind=lp cutoff=900Hz",
                     ],
                 },
                 "score": t_swampchop.finish(),
