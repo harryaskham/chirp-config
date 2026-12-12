@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Santal tirio seven-holed bamboo transverse forest flute with breathy overblow (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "santal",
+        "santal": {
+          "kind": "tirio",
+          "sohrae": 0.56,
+          "skin": 0.54,
+          "bite": 0.48,
+          "salwood": 0.54,
+          "sustain": 0.66,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=10ms d=240ms s=0.74 r=180ms"
+  }
+}

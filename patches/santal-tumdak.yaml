@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "santal",
+        "santal": {
+          "kind": "tumdak",
+          "sohrae": 0.56,
+          "skin": 0.54,
+          "bite": 0.54,
+          "salwood": 0.56,
+          "sustain": 0.58,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "a=2ms d=230ms s=0.58 r=160ms"
+  }
+}

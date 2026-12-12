@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "santal",
+        "santal": {
+          "kind": "banam",
+          "sohrae": 0.58,
+          "skin": 0.56,
+          "bite": 0.52,
+          "salwood": 0.56,
+          "sustain": 0.66,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=10ms d=240ms s=0.74 r=180ms"
+  }
+}

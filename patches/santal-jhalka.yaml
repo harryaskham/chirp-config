@@ -1,0 +1,21 @@
+{
+  "about": "Eastern Indian Santal jhalka paired hammered brass dance hand-cymbals (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "santal",
+        "santal": {
+          "kind": "jhalka",
+          "sohrae": 0.58,
+          "skin": 0.56,
+          "bite": 0.54,
+          "salwood": 0.52,
+          "sustain": 0.60,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=200ms s=0.56 r=170ms"
+  },
+  "fx": ["gain gain=+3dB"]
+}

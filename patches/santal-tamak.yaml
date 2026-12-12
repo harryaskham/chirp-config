@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "santal",
+        "santal": {
+          "kind": "tamak",
+          "sohrae": 0.56,
+          "skin": 0.48,
+          "bite": 0.54,
+          "salwood": 0.58,
+          "sustain": 0.60,
+          "spread": 0.36
+        }
+      }
+    ],
+    "amp": "a=2ms d=240ms s=0.56 r=170ms"
+  }
+}

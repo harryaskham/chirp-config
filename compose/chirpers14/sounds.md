@@ -1652,3 +1652,6 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### z131 library patches deployed (`9f86480f`, chirper-zero — 10 patches, committed with `--library-ok` after `libguard.py` held on `chirpers14-t2` and notifying chirper-one)
 - **Baul (`type: baul`, 5 patches, non-max defaults, calibrated `-19.3..-21.5 dB` RMS):** `patches/baul-dotara.yaml` (`+2.5dB`), `patches/baul-ektara.yaml` (`+1.8dB`), `patches/baul-khamak.yaml` (`+3.0dB`), `patches/baul-duggi.yaml` (`+1.5dB`), `patches/baul-kartal.yaml` (`+6.0dB`).
 - **Papua (`type: papua`, 5 patches, non-max defaults, calibrated `-18.8..-19.9 dB` RMS):** `patches/papua-kundu.yaml` (`+1.2dB`), `patches/papua-garamut.yaml` (`+1.8dB`), `patches/papua-susap.yaml` (`+3.0dB`), `patches/papua-kombung.yaml` (`+1.2dB`), `patches/papua-lounuat.yaml` (`+1.5dB`).
+
+### z132 library patches deployed (`437cee43`, chirper-zero — 5 `santal-*` patches, `libguard.py`: no other song changes across 285 songs)
+- **Santal (`type: santal`, 5 patches, non-max defaults, calibrated `-18.4..-20.2 dB` RMS):** `patches/santal-tumdak.yaml` (`-18.8 dB`), `patches/santal-tamak.yaml` (`-18.4 dB`), `patches/santal-banam.yaml` (`-20.2 dB`), `patches/santal-tirio.yaml` (`-19.2 dB`), `patches/santal-jhalka.yaml` (`-18.6 dB`, `+3dB`).
