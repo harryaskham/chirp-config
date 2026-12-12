@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "minho": {
+     "bite": 0.52,
+     "kind": "braguesa",
+     "pine": 0.54,
+     "romaria": 0.16,
+     "spread": 0.5,
+     "sustain": 0.44,
+     "vira": 0.54
+    },
+    "type": "minho"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v23 (track switch_chuvash_kesle_z134): every extends and override resolved, so it stands by itself."
+}

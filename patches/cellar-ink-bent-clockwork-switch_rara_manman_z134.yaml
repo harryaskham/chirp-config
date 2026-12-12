@@ -1,0 +1,20 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "axum": {
+     "cedar": 0.56,
+     "lalibela": 0.16,
+     "spread": 0.44,
+     "sustain": 0.44
+    },
+    "type": "axum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v23 (track switch_rara_manman_z134): every extends and override resolved, so it stands by itself."
+}

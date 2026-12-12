@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "axum": {
+     "bite": 0.56,
+     "kind": "masenqo",
+     "lalibela": 0.16,
+     "spread": 0.5,
+     "sustain": 0.44
+    },
+    "type": "axum"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v23 (track swamp_luzon_kudyapi_z134): every extends and override resolved, so it stands by itself."
+}
