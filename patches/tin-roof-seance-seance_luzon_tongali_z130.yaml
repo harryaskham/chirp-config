@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "luzon": {
+     "bamboo": 0.54,
+     "bite": 0.56,
+     "cordillera": 0.16,
+     "kalinga": 0.54,
+     "kind": "tongali",
+     "spread": 0.5,
+     "sustain": 0.42
+    },
+    "type": "luzon"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v18 (track seance_luzon_tongali_z130): every extends and override resolved, so it stands by itself."
+}

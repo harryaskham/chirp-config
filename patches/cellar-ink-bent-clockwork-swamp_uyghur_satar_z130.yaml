@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "type": "uyghur",
+    "uyghur": {
+     "bite": 0.48,
+     "kind": "satar",
+     "mulberry": 0.54,
+     "muqam": 0.56,
+     "silk": 0.54,
+     "spread": 0.48,
+     "sustain": 0.46
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Cellar Ink & Bent Clockwork v19 (track swamp_uyghur_satar_z130): every extends and override resolved, so it stands by itself."
+}

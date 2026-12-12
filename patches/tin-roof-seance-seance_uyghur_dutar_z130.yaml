@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "type": "uyghur",
+    "uyghur": {
+     "bite": 0.48,
+     "muqam": 0.56,
+     "silk": 0.52,
+     "spread": 0.5,
+     "sustain": 0.48
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v18 (track seance_uyghur_dutar_z130): every extends and override resolved, so it stands by itself."
+}

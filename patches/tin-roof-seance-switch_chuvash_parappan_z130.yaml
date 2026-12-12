@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "chuvash": {
+     "birch": 0.54,
+     "bite": 0.52,
+     "kind": "parappan",
+     "reed": 0.48,
+     "spread": 0.44,
+     "sustain": 0.44,
+     "volga": 0.54
+    },
+    "type": "chuvash"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tin-Roof Seance v18 (track switch_chuvash_parappan_z130): every extends and override resolved, so it stands by itself."
+}

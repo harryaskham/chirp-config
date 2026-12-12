@@ -1,0 +1,29 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "12ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "2200Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "luzon": {
+     "bamboo": 0.56,
+     "bite": 0.54,
+     "cordillera": 0.12,
+     "spread": 0.36,
+     "sustain": 0.3
+    },
+    "type": "luzon"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v10 (track cellar_luzon_dabakan_z130): every extends and override resolved, so it stands by itself."
+}

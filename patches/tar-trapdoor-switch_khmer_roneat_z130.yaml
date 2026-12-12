@@ -1,0 +1,30 @@
+{
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "45ms",
+   "r": "9ms",
+   "s": 0
+  },
+  "filters": [
+   {
+    "cutoff": "14000Hz",
+    "q": 0.8
+   }
+  ],
+  "layers": [
+   {
+    "khmer": {
+     "angkor": 0.14,
+     "kind": "roneat",
+     "pinpeat": 0.58,
+     "rosewood": 0.54,
+     "spread": 0.5,
+     "sustain": 0.3
+    },
+    "type": "khmer"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v10 (track switch_khmer_roneat_z130): every extends and override resolved, so it stands by itself."
+}
