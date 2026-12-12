@@ -931,3 +931,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t1 v50 — D-Dorian Atlas — Zapin, Santal & Newar (live z132 `437cee43`)
 - Rolls all 21 acoustic tracks onto all 15/15 live z132 modes (`santal-*` x5 via `extends`, `zapin` x5, `newar` x5; 0 legacy layers) and deploys all 5 calibrated `santal-*` library patches (`libguard.py`: no other song changes across 285 registered songs).
 - Plan `2e6f4b05c7c5ca3b` (Draft 1, 0 discarded drafts): s0 `100.00` / s11 `100.00`, 9 sections, `cohesion 2.45 dB`, `distinct 0.522/0.509`, `barvariety 100.0`, `levels 100.0`, `master 100.0` (`rms -14.87/-14.88`, `crest 10.53 dB`), `polymeter 60.5/65.2`, `last2s -240.0`, `modlint 0`, `presence 0/22` buried (floor `-21.3`, next `-19.4`; all 61 lines read untruncated in 4 chunks). Measured, not heard.
+
+### chirpers14-t3 v44 — F# Lydian Canopy — Zapin, Santal & Newar (live z132 `437cee43`)
+- Rolls all 21 acoustic tracks (including the 22nd SDE-3000 canopy echo voice) onto all 15/15 live z132 modes (`santal-*` x5 via `extends`, `zapin` x5, `newar` x5; 0 legacy layers).
+- Plan `2ff96deadb819757` (Draft 1, 0 discarded drafts): s0 `100.00` / s11 `100.00`, 9/7 sections, `cohesion 2.53 dB`, `distinct 0.625/0.640`, `polymeter 100.0` (`5.02/5.08`), `barvariety 100.0`, `levels 100.0`, `master 100.0` (`rms -15.63`, `crest 10.73/10.74 dB`), `last2s -240.0`, `modlint 0`, `presence 0/22` buried (floor `-19.0`, next `-18.1`; all 54 lines read untruncated in 4 chunks). Measured, not heard.
