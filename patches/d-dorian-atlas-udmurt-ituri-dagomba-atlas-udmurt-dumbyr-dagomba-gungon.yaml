@@ -1,11 +1,5 @@
 {
- "about": "Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Udmurt, Ituri & Dagomba v52 (track atlas-udmurt-dumbyr-dagomba-gungon): every extends and override resolved, so it stands by itself.",
- "fx": [
-  {
-   "gain": "+2.7dB",
-   "type": "gain"
-  }
- ],
+ "about": "Snared cylindrical Dagomba bass drum struck with curved wooden beater. BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Udmurt, Ituri & Dagomba v53 (track atlas-udmurt-dumbyr-dagomba-gungon): every extends and override resolved, so it stands by itself.",
  "play": {
   "event_stable": true
  },

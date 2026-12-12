@@ -1,0 +1,40 @@
+{
+ "about": "1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). BANKED by tools/patchbank.py (12 Dec 2026) from Kama, Ituri & Tamale Dub \u2014 SDE-3000 Polyrhythm v34 (track twostep-kit-compex): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "drive": 0.7,
+   "iron": 0.74,
+   "kind": "compex",
+   "mix": 0.84,
+   "release": 0.42,
+   "spread": 0.52,
+   "tone": 0.62,
+   "type": "limitbox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "1ms",
+   "d": "180ms",
+   "r": "120ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "drumbox": {
+     "accent": 0.62,
+     "decay": 0.52,
+     "drive": 0.4,
+     "kind": "tr909",
+     "snappy": 0.76,
+     "spread": 0.62,
+     "tone": 0.64
+    },
+    "type": "drumbox"
+   }
+  ]
+ }
+}

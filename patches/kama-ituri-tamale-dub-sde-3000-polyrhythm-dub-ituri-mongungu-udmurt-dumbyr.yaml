@@ -1,0 +1,46 @@
+{
+ "about": "Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Kama, Ituri & Tamale Dub \u2014 SDE-3000 Polyrhythm v34 (track dub-ituri-mongungu-udmurt-dumbyr): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+2.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "155ms",
+   "r": "145ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "ituri": {
+     "bite": 0.52,
+     "canopy": 0.56,
+     "hocket": 0.52,
+     "kind": "mongungu",
+     "spread": 0.52,
+     "sustain": 0.54
+    },
+    "level": 0.64,
+    "type": "ituri"
+   },
+   {
+    "level": 0.54,
+    "type": "udmurt",
+    "udmurt": {
+     "bite": 0.52,
+     "kama": 0.54,
+     "kind": "dumbyr",
+     "spread": 0.46,
+     "spruce": 0.52,
+     "sustain": 0.58
+    }
+   }
+  ]
+ }
+}

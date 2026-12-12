@@ -1,0 +1,38 @@
+{
+ "about": "Hollow-wood Mbuti forest ceremonial bass resonance horn. BANKED by tools/patchbank.py (12 Dec 2026) from Kama, Ituri & Tamale Dub \u2014 SDE-3000 Polyrhythm v34 (track dub-ituri-molimo-sde3000): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "feedback": 0.44,
+   "kind": "sde3000",
+   "mix": 0.4,
+   "mod_depth": 0.3,
+   "spread": 0.74,
+   "time": 0.38,
+   "tone": 0.62,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "105ms",
+   "r": "210ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "ituri": {
+     "bite": 0.54,
+     "canopy": 0.64,
+     "hocket": 0.58,
+     "spread": 0.5,
+     "sustain": 0.7
+    },
+    "type": "ituri"
+   }
+  ]
+ }
+}
