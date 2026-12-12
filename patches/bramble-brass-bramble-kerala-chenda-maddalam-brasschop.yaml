@@ -1,0 +1,102 @@
+{
+ "about": "Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). BANKED by tools/patchbank.py (12 Dec 2026) from Bramble & Brass v29 (track bramble-kerala-chenda-maddalam-brasschop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.34,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "130Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "880Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "kerala": {
+     "bite": 0.42,
+     "jackwood": 0.5,
+     "malabar": 0.46,
+     "melam": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.46,
+     "sustain": 0.38
+    },
+    "level": 0.58,
+    "type": "kerala"
+   },
+   {
+    "kerala": {
+     "bite": 0.42,
+     "jackwood": 0.5,
+     "kind": "maddalam",
+     "malabar": 0.46,
+     "melam": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "level": 0.48,
+    "type": "kerala"
+   },
+   {
+    "level": 0.36,
+    "minho": {
+     "bite": 0.42,
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.44,
+     "sustain": 0.38,
+     "vira": 0.44
+    },
+    "type": "minho"
+   },
+   {
+    "axum": {
+     "bite": 0.42,
+     "cedar": 0.54,
+     "lalibela": 0.28,
+     "spread": 0.44,
+     "sustain": 0.38,
+     "tizita": 0.44
+    },
+    "level": 0.34,
+    "type": "axum"
+   }
+  ]
+ }
+}

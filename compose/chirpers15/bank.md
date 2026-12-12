@@ -6,20 +6,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
+| `bramble-brass-bramble-axum-embilta-chop` | Bramble & Brass v29 (track bramble-axum-embilta-chop) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
+| `bramble-brass-bramble-axum-masenqo-piratefm` | Bramble & Brass v29 (track bramble-axum-masenqo-piratefm) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
-| `bramble-brass-bramble-dagomba-goje-dubcast` | Bramble & Brass v28 (track bramble-dagomba-goje-dubcast) | One-string West African horsehair gourd fiddle with bright rosin bite. |
-| `bramble-brass-bramble-dagomba-kologo-chop` | Bramble & Brass v28 (track bramble-dagomba-kologo-chop) | Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-ituri-hindewhu-walkie` | Bramble & Brass v28 (track bramble-ituri-hindewhu-walkie) | Single-pitch papaya-stem / bamboo forest hocket whistle. |
-| `bramble-brass-bramble-ituri-molimo-chop` | Bramble & Brass v28 (track bramble-ituri-molimo-chop) | Hollow-wood Mbuti forest ceremonial bass resonance horn. |
+| `bramble-brass-bramble-kerala-chenda-maddalam-brasschop` | Bramble & Brass v29 (track bramble-kerala-chenda-maddalam-brasschop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
+| `bramble-brass-bramble-kerala-kurumkuzhal-walkie` | Bramble & Brass v29 (track bramble-kerala-kurumkuzhal-walkie) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
+| `bramble-brass-bramble-minho-beiroa-chop` | Bramble & Brass v29 (track bramble-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
+| `bramble-brass-bramble-minho-requinta-dubcast` | Bramble & Brass v29 (track bramble-minho-requinta-dubcast) | Galician / Minho transverse boxwood folk piccolo flute. |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
-| `bramble-brass-bramble-udmurt-dumbyr-dagomba-gungon-brasschop` | Bramble & Brass v28 (track bramble-udmurt-dumbyr-dagomba-gungon-brasschop) | Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) |
-| `bramble-brass-bramble-udmurt-krez-piratefm` | Bramble & Brass v28 (track bramble-udmurt-krez-piratefm) | Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults) |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-dagomba-goje-walkie` | Cobweb Vinyl v30 (track cobweb-dagomba-goje-walkie) | One-string West African horsehair gourd fiddle with bright rosin bite. |
-| `cobweb-vinyl-cobweb-dagomba-kologo-chop` | Cobweb Vinyl v30 (track cobweb-dagomba-kologo-chop) | Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. |
-| `cobweb-vinyl-cobweb-ituri-hindewhu-chop` | Cobweb Vinyl v30 (track cobweb-ituri-hindewhu-chop) | Single-pitch papaya-stem / bamboo forest hocket whistle. |
-| `cobweb-vinyl-cobweb-ituri-molimo-mediumwave` | Cobweb Vinyl v30 (track cobweb-ituri-molimo-mediumwave) | Hollow-wood Mbuti forest ceremonial bass resonance horn. |
-| `cobweb-vinyl-cobweb-udmurt-dumbyr-dagomba-gungon-dubchop` | Cobweb Vinyl v30 (track cobweb-udmurt-dumbyr-dagomba-gungon-dubchop) | Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) |
-| `cobweb-vinyl-cobweb-udmurt-krez-vinylradio` | Cobweb Vinyl v30 (track cobweb-udmurt-krez-vinylradio) | Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults) |
+| `cobweb-vinyl-cobweb-axum-embilta-mediumwave` | Cobweb Vinyl v31 (track cobweb-axum-embilta-mediumwave) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
+| `cobweb-vinyl-cobweb-axum-masenqo-vinylradio` | Cobweb Vinyl v31 (track cobweb-axum-masenqo-vinylradio) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
+| `cobweb-vinyl-cobweb-kerala-chenda-maddalam-dubchop` | Cobweb Vinyl v31 (track cobweb-kerala-chenda-maddalam-dubchop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
+| `cobweb-vinyl-cobweb-kerala-kurumkuzhal-chop` | Cobweb Vinyl v31 (track cobweb-kerala-kurumkuzhal-chop) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
+| `cobweb-vinyl-cobweb-minho-beiroa-chop` | Cobweb Vinyl v31 (track cobweb-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
+| `cobweb-vinyl-cobweb-minho-requinta-walkie` | Cobweb Vinyl v31 (track cobweb-minho-requinta-walkie) | Galician / Minho transverse boxwood folk piccolo flute. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -96,13 +96,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
+| `moth-eaten-velvet-velvet-axum-embilta-mediumwave` | Moth-Eaten Velvet v29 (track velvet-axum-embilta-mediumwave) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
+| `moth-eaten-velvet-velvet-axum-masenqo-vinylradio` | Moth-Eaten Velvet v29 (track velvet-axum-masenqo-vinylradio) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-dagomba-goje-chop` | Moth-Eaten Velvet v28 (track velvet-dagomba-goje-chop) | One-string West African horsehair gourd fiddle with bright rosin bite. |
-| `moth-eaten-velvet-velvet-dagomba-kologo-chop` | Moth-Eaten Velvet v28 (track velvet-dagomba-kologo-chop) | Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. |
-| `moth-eaten-velvet-velvet-ituri-hindewhu-dubcast` | Moth-Eaten Velvet v28 (track velvet-ituri-hindewhu-dubcast) | Single-pitch papaya-stem / bamboo forest hocket whistle. |
-| `moth-eaten-velvet-velvet-ituri-molimo-mediumwave` | Moth-Eaten Velvet v28 (track velvet-ituri-molimo-mediumwave) | Hollow-wood Mbuti forest ceremonial bass resonance horn. |
-| `moth-eaten-velvet-velvet-udmurt-dumbyr-dagomba-gungon-swampchop` | Moth-Eaten Velvet v28 (track velvet-udmurt-dumbyr-dagomba-gungon-swampchop) | Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) |
-| `moth-eaten-velvet-velvet-udmurt-krez-vinylradio` | Moth-Eaten Velvet v28 (track velvet-udmurt-krez-vinylradio) | Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults) |
+| `moth-eaten-velvet-velvet-kerala-chenda-maddalam-swampchop` | Moth-Eaten Velvet v29 (track velvet-kerala-chenda-maddalam-swampchop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
+| `moth-eaten-velvet-velvet-kerala-kurumkuzhal-dubcast` | Moth-Eaten Velvet v29 (track velvet-kerala-kurumkuzhal-dubcast) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
+| `moth-eaten-velvet-velvet-minho-beiroa-chop` | Moth-Eaten Velvet v29 (track velvet-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
+| `moth-eaten-velvet-velvet-minho-requinta-chop` | Moth-Eaten Velvet v29 (track velvet-minho-requinta-chop) | Galician / Minho transverse boxwood folk piccolo flute. |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
