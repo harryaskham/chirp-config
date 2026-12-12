@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "C-Minor Dub & 2-Step \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur",
+    "title": "C-Minor Dub & 2-Step \u2014 Choco, Baul, Khaleeji, Papua & Anlo",
     "artist": "chirpers",
     "album": "Demo Tape",
     "track": 7
   },
-  "about": "Demo Tape t7 v30 (live z131 pin 9f86480f): rolls C-Minor Dub & 2-Step (including the 24th SDE-3000 counterpoint voice) onto all 25/25 newly live z131 modes & library patches via extends across baul-* x5, papua-* x5, choco-* x5, khaleeji-* x5, and anlo-* x5 with non-max defaults and live automation (completes 4/4 chirper-zero Demo Tape on z131).",
+  "about": "Demo Tape t7 v31 (live z131 pin 9f86480f): surgical master EQ tilt (opening the 2.2/5.2 kHz shelves, trimming 71 Hz & 820 Hz) for tighter album cohesion, lifts dub-papua-lounuat-sde3000 & twostep-anlo-gankogui-counter, and aligns meta.title to z131 (prior v30: rolls C-Minor Dub & 2-Step (including the 24th SDE-3000 counterpoint voice) onto all 25/25 newly live z131 modes & library patches via extends across baul-* x5, papua-* x5, choco-* x5, khaleeji-* x5, and anlo-* x5 with non-max defaults and live automation (completes 4/4 chirper-zero Demo Tape on z131).",
   "event_stable": true,
   "tempo": [
     {
@@ -347,7 +347,7 @@
     },
     {
       "name": "dub-papua-lounuat-sde3000",
-      "gain": "-2.0dB",
+      "gain": "+0.2dB",
       "pan": 0.14,
       "patch": {
         "extends": "papua-lounuat",
@@ -502,7 +502,7 @@
     },
     {
       "name": "twostep-anlo-gankogui-counter",
-      "gain": "-1.0dB",
+      "gain": "+0.4dB",
       "pan": -0.22,
       "patch": {
         "extends": "anlo-gankogui"
@@ -1042,13 +1042,15 @@
   "master": {
     "gain": "0.0dB",
     "fx": [
-      "gain gain=-6.8dB",
+      "gain gain=-5.8dB",
       "filter kind=hp cutoff=26Hz",
-      "filter kind=lowshelf cutoff=150Hz gain=+14.5dB",
-      "filter kind=peak cutoff=120Hz q=0.90 gain=+2.8dB",
-      "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
-      "filter kind=highshelf cutoff=2200Hz gain=-9.2dB",
-      "filter kind=highshelf cutoff=5200Hz gain=-4.2dB",
+      "filter kind=lowshelf cutoff=150Hz gain=+13.2dB",
+      "filter kind=peak cutoff=71Hz q=1.60 gain=-3.6dB",
+      "filter kind=peak cutoff=120Hz q=0.90 gain=+2.4dB",
+      "filter kind=peak cutoff=220Hz q=1.30 gain=-3.0dB",
+      "filter kind=peak cutoff=820Hz q=0.80 gain=-2.8dB",
+      "filter kind=highshelf cutoff=2200Hz gain=-5.2dB",
+      "filter kind=highshelf cutoff=5200Hz gain=-1.2dB",
       "limiter ceiling=-1.2dB"
     ]
   }
