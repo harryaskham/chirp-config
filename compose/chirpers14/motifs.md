@@ -1044,3 +1044,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v44 (live z135 pin `a1b2c24f` roll, Draft 1 `94a07ac18866b4cd`, 0 discarded drafts)
 - Rolled all 21 acoustic tracks + bass onto all 25/25 live z135 modes across `lanna`, `lozi`, `toraja`, `sami`, and `assam` via live library patch `extends` and paired layers (0 legacy layers), pairing Lanna `pijum` and Assam `pepa` in the 5:4/7:9 polymetric duel and Lanna `pinpia` with Toraja `gesok` in the SDE-3000 hemiola voice.
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `2.27/2.28 dB`, distinct `0.537/0.511`, barvariety `100.0` (`1.014/1.017`), levels `100.0` (crest `11.08/11.07 dB`, lufs `-12.8`, `pinned_run 1`), polymeter `70.7/60.1` (`eff_z 2.01/1.90`), last2s `-240.0 dBFS`, modlint `0`, 0/23 buried (floor `-15.5`, next `-15.0`).
+
+### chirpers14-t7 v37 (live z135 pin `a1b2c24f` roll, Draft 1 `8296df5cdf02d9ff`, 0 discarded drafts)
+- Rolled all 21 acoustic tracks + bass onto all 25/25 live z135 modes across `lanna`, `lozi`, `toraja`, `sami`, and `assam` via live library patch `extends` and paired layers (0 legacy layers), pairing Lozi `silimba` + Sami `fadno` and Lanna `pinpia` + Assam `pepa` on the SDE-3000 dub echo voices.
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `2.31/2.30 dB`, distinct `0.368/0.376`, barvariety `97.9/97.5` (`0.939/0.936`), levels `100.0` (crest `10.92/10.93 dB`, lufs `-14.5`, `pinned_run 1`), polymeter `100.0` (`eff_z 3.56/3.60`), last2s `-240.0 dBFS`, modlint `0`, 0/24 buried (floor `-17.1`, next `-16.7`).
