@@ -619,11 +619,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t3 v27 ('Moth-Eaten Velvet') on live z132 pin 437cee43 (rolled all 6 swamp-chop voices onto all 15/15 live z132 modes via extends: santal, zapin, newar; strictly instrumental, 7/7 GhostTown dynamics) (prior v26 on z131: (rolled all 6 swamp-chop voices onto all 5 live z131 engines via extends: baul, papua, choco, khaleeji, anlo; strictly instrumental, 7/7 GhostTown dynamics) (prior v24 on z129: (compositional upgrade adding 20th dark gated burma-kyiwaing + tsonga-mbila swamp-chop dialogue across S1-S6 through warpedvinyl + 920 Hz LP cellar filter; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated vinyl/mediumwave/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v17 (call-and-response GhostTown mid-band unlock: staccato bass-clarinet & S5 laud/clarsach/clav/suling/gharp chops, S5 odd-rep talharpa breathing windows, swung odd-bar drum-pocket hi-hat thinning & 2.5 kHz dark cellar shelf) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x talharpa chops with odd-rep breathing pockets, hushed S3 6/4 haze, staccato pifilka/rabeca/portuguesa/pungi answers, and dark master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche pifilka/erke/kultrun, cumbia alegre/tambora, palmwine seprewa, forro rabeca/zabumba via library patches over the 78 bpm B-Dorian cellar swamp) (MPC note-gate phrasing overhaul + presence lift on calascione & ondioline above -20 dB + maloya-piker library patch) (darker gated GhostTown cellar dynamics pass + all 3 live z123 engines: taranta friscalettu/calascione/tammorra, greatlakes adungu/endingidi, maloya piker/rouler): strictly instrumental wonky UK swamp-hop upgrading talharpa hook into alternating A/B Dorian phrases, syncopated 4-bar carpathia-fujara/vinylradio chops & jarocho-marimbol/dubcast S4 beat-switch figures, and lifting dobro/wineglass above -19 dB alongside carpathia gardon, nile-kawala, klezmer fidl & jugband stovepipe; deeper GhostTown sub/dust balance + bass-clarinet Binson Echorec counter-lines + cassette404 warp; weaves all three live z116 engines into instrumental "
-            "wonky UK swamp-hop in the High Focus / GhostTown vein (zero vocals). 78/86/74 bpm "
-            "5/4-4/4-6/4-4/4-5/4 B-Dorian & G#-Melodic-Minor cellar pocket with bowed talharpa, "
-            "warped clarsach harp, Flemish muselar, snake-charmer pungi, Balinese suling flute, "
-            "medstring portuguesa quoting t1's Cobweb motif in S4, weeping Dobro cone slide sighs, 1941 Ondioline counter-lines, bowed glassharp wineglass halos, breathy polynesia putorino flutes, bitcommander synthpedal grit, and Compex/SP-303/REDDI punch."
+            "Crooked Wax t3 v28 ('Moth-Eaten Velvet') on live z133 pin 703e1824: rolls all 6 cellar-chop "
+            "tracks onto all 15/15 live z133 modes via extends across udmurt-* x5 (krez, kubyz, dumbyr, "
+            "chipchirgan, tangyra), ituri-* x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and "
+            "dagomba-* x5 (gungon, brekete, kologo, goje, dawuro) in dark gated vinyl/mediumwave/dubcast "
+            "swamp chops; strictly instrumental (zero vocals)."
         ),
         "event_stable": True,
         "tempo": [
@@ -781,16 +781,16 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-santal-banam-vinylradio",
+                "name": "velvet-udmurt-krez-vinylradio",
                 "gain": "-9.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "santal-banam",
+                    "extends": "udmurt-krez",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.64, "santal": {"kind": "banam", "sohrae": 0.46, "skin": 0.46, "bite": 0.44, "salwood": 0.54, "sustain": 0.40, "spread": 0.50}},
-                            {"type": "santal", "level": 0.42, "santal": {"kind": "tirio", "sohrae": 0.46, "skin": 0.44, "bite": 0.42, "salwood": 0.54, "sustain": 0.40, "spread": 0.48}},
-                            {"type": "santal", "level": 0.32, "santal": {"kind": "jhalka", "sohrae": 0.44, "skin": 0.44, "bite": 0.42, "salwood": 0.50, "sustain": 0.38, "spread": 0.50}},
+                            {"type": "udmurt", "level": 0.64, "udmurt": {"kind": "krez", "kama": 0.46, "spruce": 0.48, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.40, "spread": 0.50}},
+                            {"type": "udmurt", "level": 0.42, "udmurt": {"kind": "kubyz", "kama": 0.46, "spruce": 0.48, "bite": 0.42, "izhevsk": 0.54, "sustain": 0.40, "spread": 0.48}},
+                            {"type": "udmurt", "level": 0.32, "udmurt": {"kind": "tangyra", "kama": 0.44, "spruce": 0.46, "bite": 0.42, "izhevsk": 0.50, "sustain": 0.38, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -820,16 +820,16 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-zapin-gambus-chop",
+                "name": "velvet-dagomba-kologo-chop",
                 "gain": "-8.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "zapin-gambus",
+                    "extends": "dagomba-kologo",
                     "synth": {
                         "layers": [
-                            {"type": "zapin", "level": 0.64, "zapin": {"kind": "gambus", "johor": 0.24, "sustain": 0.42, "spread": 0.54, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.42, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "canang", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
+                            {"type": "dagomba", "level": 0.64, "dagomba": {"kind": "kologo", "savanna": 0.24, "sustain": 0.42, "spread": 0.54, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.42, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "dawuro", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -842,16 +842,16 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-newar-mwali-mediumwave",
+                "name": "velvet-ituri-molimo-mediumwave",
                 "gain": "-10.8dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "newar-mwali",
+                    "extends": "ituri-molimo",
                     "synth": {
                         "layers": [
-                            {"type": "newar", "level": 0.62, "newar": {"kind": "mwali", "patan": 0.24, "sustain": 0.40, "spread": 0.52, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.40, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.38, "spread": 0.52, "jatra": 0.44, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.32, "newar": {"kind": "dapha", "patan": 0.24, "sustain": 0.38, "spread": 0.52, "jatra": 0.44, "bite": 0.44, "brass": 0.54}},
+                            {"type": "ituri", "level": 0.62, "ituri": {"kind": "molimo", "congo": 0.24, "sustain": 0.40, "spread": 0.52, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.40, "ituri": {"kind": "limbindi", "congo": 0.24, "sustain": 0.38, "spread": 0.52, "hocket": 0.44, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.32, "ituri": {"kind": "ngombi", "congo": 0.24, "sustain": 0.38, "spread": 0.52, "hocket": 0.44, "bite": 0.44, "canopy": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -882,16 +882,16 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-newar-bhusya-dubcast",
+                "name": "velvet-ituri-hindewhu-dubcast",
                 "gain": "-9.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "newar-bhusya",
+                    "extends": "ituri-hindewhu",
                     "synth": {
                         "layers": [
-                            {"type": "newar", "level": 0.56, "newar": {"kind": "bhusya", "patan": 0.24, "sustain": 0.40, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.44, "newar": {"kind": "dhime", "patan": 0.24, "sustain": 0.38, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
-                            {"type": "newar", "level": 0.38, "newar": {"kind": "khin", "patan": 0.24, "sustain": 0.38, "spread": 0.54, "jatra": 0.46, "bite": 0.44, "brass": 0.54}},
+                            {"type": "ituri", "level": 0.56, "ituri": {"kind": "hindewhu", "congo": 0.24, "sustain": 0.40, "spread": 0.54, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "ituri", "level": 0.44, "ituri": {"kind": "mongungu", "congo": 0.24, "sustain": 0.38, "spread": 0.54, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "udmurt", "level": 0.38, "udmurt": {"kind": "chipchirgan", "kama": 0.46, "spruce": 0.46, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.38, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -971,16 +971,16 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-zapin-serunai-chop",
+                "name": "velvet-dagomba-goje-chop",
                 "gain": "-5.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "zapin-serunai",
+                    "extends": "dagomba-goje",
                     "synth": {
                         "layers": [
-                            {"type": "zapin", "level": 0.62, "zapin": {"kind": "serunai", "johor": 0.24, "sustain": 0.40, "spread": 0.54, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.44, "zapin": {"kind": "marwas", "johor": 0.24, "sustain": 0.40, "spread": 0.52, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
-                            {"type": "zapin", "level": 0.34, "zapin": {"kind": "rebana", "johor": 0.24, "sustain": 0.40, "spread": 0.52, "joget": 0.46, "bite": 0.44, "merbau": 0.54}},
+                            {"type": "dagomba", "level": 0.62, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.44, "dagomba": {"kind": "brekete", "savanna": 0.24, "sustain": 0.40, "spread": 0.52, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "dagomba", "level": 0.34, "dagomba": {"kind": "gungon", "savanna": 0.24, "sustain": 0.40, "spread": 0.52, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
@@ -1024,18 +1024,18 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-santal-tumdak-tamak-swampchop",
+                "name": "velvet-udmurt-dumbyr-dagomba-gungon-swampchop",
                 "gain": "-5.0dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (30, 0.62), (94, 0.68), (136, 0.78), (196, 0.66), (244, 0.30), (272, 0.20)])}},
                 "patch": {
-                    "extends": "santal-tumdak",
+                    "extends": "udmurt-dumbyr",
                     "synth": {
                         "layers": [
-                            {"type": "santal", "level": 0.58, "santal": {"kind": "tumdak", "sohrae": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "skin": 0.44, "bite": 0.42, "salwood": 0.56, "sustain": 0.38, "spread": 0.46}},
-                            {"type": "santal", "level": 0.48, "santal": {"kind": "tamak", "sohrae": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "skin": 0.44, "bite": 0.42, "salwood": 0.56, "sustain": 0.38, "spread": 0.44}},
-                            {"type": "zapin", "level": 0.36, "zapin": {"kind": "rebana", "johor": 0.26, "sustain": 0.38, "spread": 0.44, "joget": 0.44, "bite": 0.42, "merbau": 0.54}},
-                            {"type": "newar", "level": 0.34, "newar": {"kind": "dhime", "patan": 0.26, "sustain": 0.38, "spread": 0.44, "jatra": 0.44, "bite": 0.42, "brass": 0.54}},
+                            {"type": "udmurt", "level": 0.58, "udmurt": {"kind": "dumbyr", "kama": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "spruce": 0.44, "bite": 0.42, "izhevsk": 0.56, "sustain": 0.38, "spread": 0.46}},
+                            {"type": "udmurt", "level": 0.48, "udmurt": {"kind": "tangyra", "kama": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "spruce": 0.44, "bite": 0.42, "izhevsk": 0.56, "sustain": 0.38, "spread": 0.44}},
+                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "gungon", "savanna": 0.26, "sustain": 0.38, "spread": 0.44, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
+                            {"type": "ituri", "level": 0.34, "ituri": {"kind": "molimo", "congo": 0.26, "sustain": 0.38, "spread": 0.44, "hocket": 0.44, "bite": 0.42, "canopy": 0.54}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
