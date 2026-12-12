@@ -682,17 +682,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Kerala, Minho & Axum",
+            "title": "Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v43 (live z134 pin 6c0c3f13 polymetric percussion+wind polish): "
-            "all 15/15 live z134 library patches via extends (kerala-* x5, minho-* x5, axum-* x5; "
-            "0 legacy layers), locking chenda/kebero (t_ghatam) and ferrinhos/tsenatsil (t_riq) "
-            "into a 5-against-4 (2.5b) polymetric accent dialogue with the kurumkuzhal+requinta "
-            "fifth-dyad duel across S1/S3/S5 and adding a 7-eighth (3.5b) cross-pulse across S2/S6 9/8."
+            "Demo Tape t5 v44 (live z135 pin a1b2c24f roll): Motorik 9/8 Carnival across all 25/25 "
+            "live z135 instruments (lanna, lozi, toraja, sami, assam via live library patch extends "
+            "and paired acoustic layers; 0 legacy layers), pairing Lanna pijum and Assam pepa in "
+            "the 5:4/7:9 polymetric duel and Lanna pinpia with Toraja gesok in the SDE-3000 hemiola."
         ),
         "event_stable": True,
         "tempo": [
@@ -705,49 +704,49 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "axum-masenqo-lead",
-                "gain": "-7.6dB",
+                "name": "lanna-salo-toraja-gesok-lead",
+                "gain": "-4.8dB",
                 "pan": -0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.20), (112, 0.80), (220, 0.18), (320, 0.82), (374, 0.35)])}},
                 "patch": {
-                    "extends": "axum-masenqo",
+                    "extends": "lanna-salo",
                     "synth": {
-                        "layers": [{
-                            "type": "axum",
-                            "axum": {"kind": "masenqo", "lalibela": 0.42, "sustain": 0.64, "spread": 0.52, "tizita": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "cedar": 0.56},
-                        }],
-                        "amp": "a=4ms d=190ms s=0.74 r=170ms",
+                        "layers": [
+                            {"type": "lanna", "level": 0.60, "lanna": {"kind": "salo", "lanna": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "teak": 0.58, "bite": 0.50, "temple": 0.48, "sustain": 0.68, "spread": 0.52}},
+                            {"type": "toraja", "level": 0.46, "toraja": {"kind": "gesok", "tongkonan": 0.44, "sustain": 0.66, "spread": 0.54, "rambu": 0.52, "bite": 0.48, "nangka": 0.58}},
+                        ],
+                        "amp": "a=6ms d=190ms s=0.76 r=175ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "minho-beiroa-lead",
-                "gain": "-4.8dB",
+                "name": "lanna-seung-assam-tokari-lead",
+                "gain": "-3.2dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (120, 0.78), (228, 0.32), (320, 0.80), (374, 0.40)])}},
                 "patch": {
-                    "extends": "minho-beiroa",
+                    "extends": "lanna-seung",
                     "synth": {
-                        "layers": [{
-                            "type": "minho",
-                            "minho": {"kind": "beiroa", "romaria": 0.42, "sustain": 0.64, "spread": 0.54, "vira": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.52, "pine": 0.56},
-                        }],
+                        "layers": [
+                            {"type": "lanna", "level": 0.60, "lanna": {"kind": "seung", "lanna": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "teak": 0.58, "bite": 0.52, "temple": 0.46, "sustain": 0.66, "spread": 0.54}},
+                            {"type": "assam", "level": 0.46, "assam": {"kind": "tokari", "majuli": 0.44, "sustain": 0.64, "spread": 0.54, "bihu": 0.52, "bite": 0.50, "kansa": 0.56}},
+                        ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "kerala-kurumkuzhal-axum-washint",
-                "gain": "-4.6dB",
+                "name": "lanna-pijum-sami-fadno",
+                "gain": "-3.2dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "kerala-kurumkuzhal",
+                    "extends": "lanna-pijum",
                     "synth": {
                         "layers": [
-                            {"type": "kerala", "level": 0.56, "kerala": {"kind": "kurumkuzhal", "melam": 0.52, "jackwood": 0.56, "bite": 0.48, "malabar": 0.48, "sustain": 0.66, "spread": 0.50}},
-                            {"type": "axum", "level": 0.54, "axum": {"kind": "washint", "lalibela": 0.42, "sustain": 0.62, "spread": 0.54, "tizita": 0.52, "bite": 0.50, "cedar": 0.56}},
+                            {"type": "lanna", "level": 0.58, "lanna": {"kind": "pijum", "lanna": 0.52, "teak": 0.56, "bite": 0.48, "temple": 0.48, "sustain": 0.68, "spread": 0.50}},
+                            {"type": "sami", "level": 0.50, "sami": {"kind": "fadno", "vidda": 0.44, "sustain": 0.64, "spread": 0.54, "joik": 0.52, "bite": 0.48, "birch": 0.58}},
                         ],
                         "amp": "a=8ms d=175ms s=0.78 r=165ms",
                     },
@@ -755,105 +754,105 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "minho-requinta-kerala-kombu",
-                "gain": "-4.6dB",
+                "name": "lozi-silimba-assam-pepa",
+                "gain": "-3.2dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "minho-requinta",
+                    "extends": "lozi-silimba",
                     "synth": {
                         "layers": [
-                            {"type": "minho", "level": 0.56, "minho": {"kind": "requinta", "romaria": 0.42, "sustain": 0.62, "spread": 0.54, "vira": 0.52, "bite": 0.48, "pine": 0.56}},
-                            {"type": "kerala", "level": 0.52, "kerala": {"kind": "kombu", "melam": 0.52, "jackwood": 0.56, "bite": 0.48, "malabar": 0.48, "sustain": 0.66, "spread": 0.54}},
+                            {"type": "lozi", "level": 0.58, "lozi": {"kind": "silimba", "lozi": 0.54, "calabash": 0.58, "bite": 0.50, "zambezi": 0.48, "sustain": 0.66, "spread": 0.54}},
+                            {"type": "assam", "level": 0.48, "assam": {"kind": "pepa", "majuli": 0.44, "sustain": 0.64, "spread": 0.54, "bihu": 0.50, "bite": 0.48, "kansa": 0.56}},
                         ],
                         "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
-            {"name": "minho-adufe-pads", "gain": "-5.2dB", "pan": -0.20, "patch": {"extends": "minho-adufe"}, "score": t_clarsach.finish()},
-            {"name": "kerala-kombu-carnival", "gain": "-4.6dB", "pan": -0.20, "patch": {"extends": "kerala-kombu"}, "score": t_paraguay.finish()},
+            {"name": "toraja-lembang-pads", "gain": "-1.8dB", "pan": -0.20, "patch": {"extends": "toraja-lembang"}, "score": t_clarsach.finish()},
+            {"name": "lozi-kangombio-carnival", "gain": "-1.2dB", "pan": -0.20, "patch": {"extends": "lozi-kangombio"}, "score": t_paraguay.finish()},
             {
-                "name": "axum-embilta-kerala-kombu-chords",
-                "gain": "-6.2dB",
+                "name": "toraja-pompang-lanna-pijum-chords",
+                "gain": "-4.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "axum-embilta",
+                    "extends": "toraja-pompang",
                     "synth": {
                         "layers": [
-                            {"type": "axum", "level": 0.60, "axum": {"kind": "embilta", "lalibela": 0.44, "sustain": 0.66, "spread": 0.54, "tizita": 0.50, "bite": 0.46, "cedar": 0.58}},
-                            {"type": "kerala", "level": 0.48, "kerala": {"kind": "kombu", "melam": 0.48, "jackwood": 0.58, "bite": 0.44, "malabar": 0.52, "sustain": 0.66, "spread": 0.52}},
+                            {"type": "toraja", "level": 0.58, "toraja": {"kind": "pompang", "tongkonan": 0.46, "sustain": 0.68, "spread": 0.54, "rambu": 0.50, "bite": 0.44, "nangka": 0.58}},
+                            {"type": "lanna", "level": 0.48, "lanna": {"kind": "pijum", "lanna": 0.50, "teak": 0.58, "bite": 0.44, "temple": 0.50, "sustain": 0.70, "spread": 0.52}},
                         ],
                         "amp": "a=12ms d=210ms s=0.80 r=190ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
-            {"name": "minho-braguesa-motorik", "gain": "-4.4dB", "pan": 0.16, "patch": {"extends": "minho-braguesa"}, "score": t_baroque.finish()},
-            {"name": "axum-embilta-bridge", "gain": "-3.4dB", "pan": -0.14, "patch": {"extends": "axum-embilta"}, "score": t_saung.finish()},
+            {"name": "sami-guovssahas-motorik", "gain": "-2.6dB", "pan": 0.16, "patch": {"extends": "sami-guovssahas"}, "score": t_baroque.finish()},
+            {"name": "sami-boska-bridge", "gain": "-1.0dB", "pan": -0.14, "patch": {"extends": "sami-boska"}, "score": t_saung.finish()},
             {
-                "name": "minho-beiroa-cascade",
-                "gain": "-2.6dB",
+                "name": "lanna-pinpia-lozi-kangombio-cascade",
+                "gain": "-1.4dB",
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.76), (250, 0.38), (330, 0.78), (374, 0.42)])}},
                 "patch": {
-                    "extends": "minho-beiroa",
+                    "extends": "lanna-pinpia",
                     "synth": {
-                        "layers": [{
-                            "type": "minho",
-                            "minho": {"kind": "beiroa", "romaria": 0.42, "sustain": 0.66, "spread": 0.56, "vira": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.52, "pine": 0.56},
-                        }],
+                        "layers": [
+                            {"type": "lanna", "level": 0.58, "lanna": {"kind": "pinpia", "lanna": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "teak": 0.58, "bite": 0.50, "temple": 0.48, "sustain": 0.68, "spread": 0.56}},
+                            {"type": "lozi", "level": 0.48, "lozi": {"kind": "kangombio", "lozi": 0.54, "calabash": 0.54, "bite": 0.50, "zambezi": 0.48, "sustain": 0.68, "spread": 0.54}},
+                        ],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "axum-masenqo-solo",
-                "gain": "-1.6dB",
+                "name": "assam-xutuli-lanna-salo-solo",
+                "gain": "-0.8dB",
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.76), (260, 0.74), (374, 0.40)])}},
                 "patch": {
-                    "extends": "axum-masenqo",
+                    "extends": "assam-xutuli",
                     "synth": {
-                        "layers": [{
-                            "type": "axum",
-                            "axum": {"kind": "masenqo", "lalibela": 0.42, "sustain": 0.66, "spread": 0.54, "tizita": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.52, "cedar": 0.56},
-                        }],
+                        "layers": [
+                            {"type": "assam", "level": 0.56, "assam": {"kind": "xutuli", "majuli": 0.44, "sustain": 0.66, "spread": 0.54, "bihu": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.48, "kansa": 0.56}},
+                            {"type": "lanna", "level": 0.50, "lanna": {"kind": "salo", "lanna": 0.50, "teak": 0.58, "bite": 0.50, "temple": 0.48, "sustain": 0.68, "spread": 0.54}},
+                        ],
                         "amp": "a=6ms d=175ms s=0.78 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "axum-washint-drone", "gain": "+1.8dB", "pan": -0.14, "patch": {"extends": "axum-washint"}, "score": t_rebab.finish()},
-            {"name": "minho-requinta-counter", "gain": "+1.0dB", "pan": 0.18, "patch": {"extends": "minho-requinta"}, "score": t_tanbur.finish()},
-            {"name": "kerala-ilathalam-counter", "gain": "-4.6dB", "pan": -0.18, "patch": {"extends": "kerala-ilathalam"}, "score": t_cumbus.finish()},
+            {"name": "sami-boska-drone", "gain": "+2.2dB", "pan": -0.14, "patch": {"extends": "sami-boska"}, "score": t_rebab.finish()},
+            {"name": "assam-pepa-counter", "gain": "+1.6dB", "pan": 0.18, "patch": {"extends": "assam-pepa"}, "score": t_tanbur.finish()},
+            {"name": "lozi-ngongi-bhortaal-counter", "gain": "+1.6dB", "pan": -0.18, "patch": {"extends": "lozi-ngongi"}, "score": t_cumbus.finish()},
             {
-                "name": "kerala-chenda-maddalam",
-                "gain": "-1.6dB",
+                "name": "lozi-namalwa-toraja-gandang",
+                "gain": "-0.6dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "kerala-chenda",
+                    "extends": "lozi-namalwa",
                     "synth": {
                         "layers": [
-                            {"type": "kerala", "level": 0.62, "kerala": {"kind": "chenda", "melam": 0.52, "jackwood": 0.56, "bite": 0.52, "malabar": 0.48, "sustain": 0.60, "spread": 0.50}},
-                            {"type": "kerala", "level": 0.48, "kerala": {"kind": "maddalam", "melam": 0.52, "jackwood": 0.56, "bite": 0.50, "malabar": 0.48, "sustain": 0.60, "spread": 0.50}},
+                            {"type": "lozi", "level": 0.60, "lozi": {"kind": "namalwa", "lozi": 0.56, "calabash": 0.58, "bite": 0.50, "zambezi": 0.48, "sustain": 0.64, "spread": 0.50}},
+                            {"type": "toraja", "level": 0.50, "toraja": {"kind": "gandang", "tongkonan": 0.44, "sustain": 0.62, "spread": 0.50, "rambu": 0.52, "bite": 0.50, "nangka": 0.58}},
                         ],
-                        "amp": "a=2ms d=170ms s=0.66 r=155ms",
+                        "amp": "a=3ms d=175ms s=0.70 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "axum-kebero-minho-adufe",
-                "gain": "-4.2dB",
+                "name": "lanna-klongsabat-sami-goavddis",
+                "gain": "-3.2dB",
                 "pan": 0.36,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (140, 0.78), (260, 0.74), (374, 0.40)])}},
                 "patch": {
-                    "extends": "axum-kebero",
+                    "extends": "lanna-klongsabat",
                     "synth": {
                         "layers": [
-                            {"type": "axum", "level": 0.60, "axum": {"kind": "kebero", "lalibela": 0.42, "sustain": 0.62, "spread": 0.52, "tizita": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.52, "cedar": 0.56}},
-                            {"type": "minho", "level": 0.48, "minho": {"kind": "adufe", "romaria": 0.42, "sustain": 0.60, "spread": 0.52, "vira": 0.52, "bite": 0.50, "pine": 0.56}},
+                            {"type": "lanna", "level": 0.60, "lanna": {"kind": "klongsabat", "lanna": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "teak": 0.60, "bite": 0.54, "temple": 0.48, "sustain": 0.66, "spread": 0.52}},
+                            {"type": "sami", "level": 0.48, "sami": {"kind": "goavddis", "vidda": 0.44, "sustain": 0.62, "spread": 0.52, "joik": 0.52, "bite": 0.50, "birch": 0.58}},
                         ],
                         "amp": "a=2ms d=170ms s=0.68 r=155ms",
                     },
@@ -861,16 +860,16 @@ def build_song() -> dict:
                 "score": t_tombak.finish(),
             },
             {
-                "name": "minho-ferrinhos-axum-tsenatsil",
-                "gain": "-2.8dB",
+                "name": "sami-riemna-lozi-ngongi-bhortaal",
+                "gain": "+3.2dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "minho-ferrinhos",
+                    "extends": "sami-riemna",
                     "synth": {
                         "layers": [
-                            {"type": "minho", "level": 0.58, "minho": {"kind": "ferrinhos", "romaria": 0.42, "sustain": 0.62, "spread": 0.56, "vira": 0.52, "bite": 0.50, "pine": 0.54}},
-                            {"type": "axum", "level": 0.52, "axum": {"kind": "tsenatsil", "lalibela": 0.42, "sustain": 0.62, "spread": 0.56, "tizita": 0.52, "bite": 0.50, "cedar": 0.54}},
-                            {"type": "kerala", "level": 0.36, "kerala": {"kind": "ilathalam", "melam": 0.50, "jackwood": 0.54, "bite": 0.48, "malabar": 0.48, "sustain": 0.60, "spread": 0.54}},
+                            {"type": "sami", "level": 0.56, "sami": {"kind": "riemna", "vidda": 0.44, "sustain": 0.62, "spread": 0.56, "joik": 0.52, "bite": 0.50, "birch": 0.56}},
+                            {"type": "lozi", "level": 0.52, "lozi": {"kind": "ngongi", "lozi": 0.54, "calabash": 0.54, "bite": 0.50, "zambezi": 0.48, "sustain": 0.64, "spread": 0.56}},
+                            {"type": "assam", "level": 0.36, "assam": {"kind": "bhortaal", "majuli": 0.44, "sustain": 0.60, "spread": 0.54, "bihu": 0.50, "bite": 0.48, "kansa": 0.54}},
                         ],
                         "amp": "a=2ms d=165ms s=0.66 r=155ms",
                     },
@@ -878,16 +877,16 @@ def build_song() -> dict:
                 "score": t_riq.finish(),
             },
             {
-                "name": "axum-tsenatsil-kerala-chenda",
-                "gain": "-1.0dB",
+                "name": "assam-bihudhol-lozi-namalwa-karombi",
+                "gain": "-0.6dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "axum-tsenatsil",
+                    "extends": "assam-bihudhol",
                     "synth": {
                         "layers": [
-                            {"type": "axum", "level": 0.56, "axum": {"kind": "tsenatsil", "lalibela": 0.42, "sustain": 0.60, "spread": 0.56, "tizita": 0.52, "bite": 0.52, "cedar": 0.56}},
-                            {"type": "kerala", "level": 0.50, "kerala": {"kind": "chenda", "melam": 0.52, "jackwood": 0.56, "bite": 0.52, "malabar": 0.48, "sustain": 0.60, "spread": 0.52}},
-                            {"type": "minho", "level": 0.38, "minho": {"kind": "ferrinhos", "romaria": 0.42, "sustain": 0.60, "spread": 0.54, "vira": 0.50, "bite": 0.50, "pine": 0.54}},
+                            {"type": "assam", "level": 0.56, "assam": {"kind": "bihudhol", "majuli": 0.44, "sustain": 0.62, "spread": 0.54, "bihu": 0.52, "bite": 0.52, "kansa": 0.56}},
+                            {"type": "lozi", "level": 0.50, "lozi": {"kind": "namalwa", "lozi": 0.54, "calabash": 0.56, "bite": 0.50, "zambezi": 0.48, "sustain": 0.64, "spread": 0.52}},
+                            {"type": "toraja", "level": 0.38, "toraja": {"kind": "karombi", "tongkonan": 0.44, "sustain": 0.60, "spread": 0.54, "rambu": 0.50, "bite": 0.50, "nangka": 0.54}},
                         ],
                         "amp": "a=2ms d=165ms s=0.66 r=155ms",
                     },
@@ -895,16 +894,16 @@ def build_song() -> dict:
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "kerala-maddalam-axum-kebero-adufe",
-                "gain": "-5.0dB",
+                "name": "lozi-maoma-lanna-klongsabat-goavddis",
+                "gain": "-4.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "kerala-maddalam",
+                    "extends": "lozi-maoma",
                     "synth": {
                         "layers": [
-                            {"type": "kerala", "level": 0.62, "kerala": {"kind": "maddalam", "melam": 0.52, "jackwood": 0.58, "bite": 0.50, "malabar": 0.48, "sustain": 0.62, "spread": 0.46}},
-                            {"type": "axum", "level": 0.54, "axum": {"kind": "kebero", "lalibela": 0.42, "sustain": 0.62, "spread": 0.46, "tizita": 0.50, "bite": 0.50, "cedar": 0.56}},
-                            {"type": "minho", "level": 0.36, "minho": {"kind": "adufe", "romaria": 0.42, "sustain": 0.60, "spread": 0.48, "vira": 0.50, "bite": 0.48, "pine": 0.56}},
+                            {"type": "lozi", "level": 0.62, "lozi": {"kind": "maoma", "lozi": 0.54, "calabash": 0.60, "bite": 0.52, "zambezi": 0.46, "sustain": 0.62, "spread": 0.46}},
+                            {"type": "lanna", "level": 0.52, "lanna": {"kind": "klongsabat", "lanna": 0.52, "teak": 0.60, "bite": 0.52, "temple": 0.48, "sustain": 0.64, "spread": 0.46}},
+                            {"type": "sami", "level": 0.38, "sami": {"kind": "goavddis", "vidda": 0.42, "sustain": 0.60, "spread": 0.48, "joik": 0.50, "bite": 0.48, "birch": 0.56}},
                         ],
                         "amp": "a=2ms d=180ms s=0.68 r=160ms",
                     },
@@ -912,17 +911,17 @@ def build_song() -> dict:
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "motorik-bass-axum-kebero-kerala-maddalam",
+                "name": "motorik-bass-lozi-maoma-assam-bihudhol",
                 "gain": "-7.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "kerala-maddalam",
+                    "extends": "lozi-maoma",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            {"type": "axum", "level": 0.34, "axum": {"kind": "kebero", "lalibela": 0.38, "sustain": 0.60, "spread": 0.34, "tizita": 0.48, "bite": 0.46, "cedar": 0.58}},
-                            {"type": "kerala", "level": 0.34, "kerala": {"kind": "maddalam", "melam": 0.50, "jackwood": 0.58, "bite": 0.46, "malabar": 0.44, "sustain": 0.60, "spread": 0.34}},
+                            {"type": "lozi", "level": 0.34, "lozi": {"kind": "maoma", "lozi": 0.50, "calabash": 0.60, "bite": 0.48, "zambezi": 0.44, "sustain": 0.60, "spread": 0.34}},
+                            {"type": "assam", "level": 0.34, "assam": {"kind": "bihudhol", "majuli": 0.40, "sustain": 0.60, "spread": 0.34, "bihu": 0.50, "bite": 0.48, "kansa": 0.56}},
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -930,15 +929,15 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "kerala-kurumkuzhal-minho-requinta-duel",
-                "gain": "+2.2dB",
+                "name": "lanna-pijum-assam-pepa-duel",
+                "gain": "+1.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "kerala-kurumkuzhal",
+                    "extends": "lanna-pijum",
                     "synth": {
                         "layers": [
-                            {"type": "kerala", "level": 0.58, "kerala": {"kind": "kurumkuzhal", "melam": 0.54, "jackwood": 0.56, "bite": 0.50, "malabar": 0.48, "sustain": 0.66, "spread": 0.56}},
-                            {"type": "minho", "level": 0.52, "minho": {"kind": "requinta", "romaria": 0.42, "sustain": 0.64, "spread": 0.56, "vira": 0.52, "bite": 0.50, "pine": 0.56}},
+                            {"type": "lanna", "level": 0.58, "lanna": {"kind": "pijum", "lanna": 0.54, "teak": 0.56, "bite": 0.50, "temple": 0.48, "sustain": 0.66, "spread": 0.56}},
+                            {"type": "assam", "level": 0.52, "assam": {"kind": "pepa", "majuli": 0.44, "sustain": 0.64, "spread": 0.56, "bihu": 0.52, "bite": 0.50, "kansa": 0.56}},
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -946,16 +945,16 @@ def build_song() -> dict:
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-axum-masenqo-minho-braguesa-sde3000",
-                "gain": "+1.0dB",
+                "name": "carnival-lanna-pinpia-toraja-gesok-sde3000",
+                "gain": "+0.6dB",
                 "pan": 0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.20), (88, 0.78), (160, 0.84), (240, 0.20), (288, 0.82), (374, 0.35)])}},
                 "patch": {
-                    "extends": "axum-masenqo",
+                    "extends": "lanna-pinpia",
                     "synth": {
                         "layers": [
-                            {"type": "axum", "level": 0.58, "axum": {"kind": "masenqo", "lalibela": 0.42, "sustain": 0.64, "spread": 0.56, "tizita": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bite": 0.52, "cedar": 0.56}},
-                            {"type": "minho", "level": 0.52, "minho": {"kind": "braguesa", "romaria": 0.42, "sustain": 0.64, "spread": 0.56, "vira": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "pine": 0.56}},
+                            {"type": "lanna", "level": 0.58, "lanna": {"kind": "pinpia", "lanna": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "teak": 0.58, "bite": 0.50, "temple": 0.48, "sustain": 0.66, "spread": 0.56}},
+                            {"type": "toraja", "level": 0.52, "toraja": {"kind": "gesok", "tongkonan": 0.44, "sustain": 0.64, "spread": 0.56, "rambu": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "nangka": 0.58}},
                         ],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
@@ -977,14 +976,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-2.6dB",
+                "gain gain=-2.2dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=155Hz gain=+14.8dB",
-                "filter kind=peak cutoff=71Hz q=1.80 gain=-9.5dB",
-                "filter kind=peak cutoff=340Hz q=1.10 gain=+3.6dB",
-                "filter kind=peak cutoff=1950Hz q=0.90 gain=-3.8dB",
-                "filter kind=highshelf cutoff=2800Hz gain=-5.4dB",
-                "filter kind=highshelf cutoff=7200Hz gain=-3.0dB",
+                "filter kind=lowshelf cutoff=155Hz gain=+12.0dB",
+                "filter kind=peak cutoff=71Hz q=1.80 gain=-6.5dB",
+                "filter kind=peak cutoff=265Hz q=1.10 gain=-3.2dB",
+                "filter kind=peak cutoff=1200Hz q=0.60 gain=+2.4dB",
+                "filter kind=highshelf cutoff=5400Hz gain=-7.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
