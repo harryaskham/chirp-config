@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — D-Dorian Atlas — Khmer, Chuvash, Rara, Luzon & Uyghur",
+      "reference": "chirpers — D-Dorian Atlas — Choco, Baul, Khaleeji, Papua & Anlo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Atlas — Khmer, Chuvash, Rara, Luzon & Uyghur",
+        "title": "D-Dorian Atlas — Choco, Baul, Khaleeji, Papua & Anlo",
         "track": 1,
         "year": 2026
       },
