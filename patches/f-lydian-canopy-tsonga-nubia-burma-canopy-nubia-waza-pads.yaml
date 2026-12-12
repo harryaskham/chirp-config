@@ -1,25 +1,26 @@
 {
+ "about": "Long telescoping banded calabash-tube Blue Nile bass trumpet. BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v40 (track canopy-nubia-waza-pads): every extends and override resolved, so it stands by itself.",
  "play": {
   "event_stable": true
  },
  "synth": {
   "amp": {
-   "a": "8ms",
-   "d": "170ms",
-   "r": "165ms",
-   "s": 0.78
+   "a": "6ms",
+   "d": "100ms",
+   "r": "190ms",
+   "s": 0.74
   },
   "layers": [
    {
     "nubia": {
-     "bite": 0.5,
-     "gourd": 0.56,
-     "nuba": 0.52,
-     "sustain": 0.6
+     "bite": 0.54,
+     "gourd": 0.64,
+     "nuba": 0.58,
+     "spread": 0.5,
+     "sustain": 0.7
     },
     "type": "nubia"
    }
   ]
- },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v39 (track canopy-nubia-waza-pads): every extends and override resolved, so it stands by itself."
+ }
 }

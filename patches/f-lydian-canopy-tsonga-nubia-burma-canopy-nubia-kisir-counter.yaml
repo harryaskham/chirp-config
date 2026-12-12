@@ -1,27 +1,27 @@
 {
+ "about": "Five-string Nubian wood-and-goatskin bowl lyre with buzzed chords. BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v40 (track canopy-nubia-kisir-counter): every extends and override resolved, so it stands by itself.",
  "play": {
   "event_stable": true
  },
  "synth": {
   "amp": {
-   "a": "4ms",
-   "d": "165ms",
-   "r": "160ms",
-   "s": 0.76
+   "a": "2ms",
+   "d": "85ms",
+   "r": "170ms",
+   "s": 0.7
   },
   "layers": [
    {
     "nubia": {
-     "bite": 0.52,
-     "gourd": 0.56,
+     "aswan": 0.44,
+     "gourd": 0.6,
      "kind": "kisir",
-     "nuba": 0.52,
-     "spread": 0.54,
-     "sustain": 0.58
+     "nuba": 0.58,
+     "spread": 0.6,
+     "sustain": 0.66
     },
     "type": "nubia"
    }
   ]
- },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from F# Lydian Canopy \u2014 Tsonga, Nubia & Burma v39 (track canopy-nubia-kisir-counter): every extends and override resolved, so it stands by itself."
+ }
 }
