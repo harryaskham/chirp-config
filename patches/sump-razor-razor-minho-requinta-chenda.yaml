@@ -1,0 +1,87 @@
+{
+ "about": "Galician / Minho transverse boxwood folk piccolo flute. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v21 (track razor-minho-requinta-chenda): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "125ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "minho": {
+     "bite": 0.44,
+     "kind": "requinta",
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vira": 0.46
+    },
+    "type": "minho"
+   },
+   {
+    "level": 0.42,
+    "minho": {
+     "bite": 0.44,
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vira": 0.46
+    },
+    "type": "minho"
+   },
+   {
+    "level": 0.34,
+    "minho": {
+     "bite": 0.44,
+     "kind": "braguesa",
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vira": 0.46
+    },
+    "type": "minho"
+   },
+   {
+    "kerala": {
+     "bite": 0.42,
+     "jackwood": 0.5,
+     "malabar": 0.44,
+     "melam": 0.44,
+     "spread": 0.48,
+     "sustain": 0.42
+    },
+    "level": 0.3,
+    "type": "kerala"
+   }
+  ]
+ }
+}

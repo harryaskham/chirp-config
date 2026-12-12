@@ -1,0 +1,84 @@
+{
+ "about": "Beira Baixa 12-string Portuguese folk guitar with high drone courses. BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v21 (track razor-minho-beiroa-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "minho": {
+     "bite": 0.46,
+     "kind": "beiroa",
+     "pine": 0.56,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.46,
+     "vira": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     }
+    },
+    "type": "minho"
+   },
+   {
+    "level": 0.42,
+    "minho": {
+     "bite": 0.44,
+     "kind": "braguesa",
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vira": 0.46
+    },
+    "type": "minho"
+   },
+   {
+    "level": 0.36,
+    "minho": {
+     "bite": 0.44,
+     "kind": "ferrinhos",
+     "pine": 0.54,
+     "romaria": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "vira": 0.46
+    },
+    "type": "minho"
+   }
+  ]
+ }
+}

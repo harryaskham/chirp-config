@@ -109,21 +109,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-dagomba-goje-tangyra` | Sump & Razor v20 (track razor-dagomba-goje-tangyra) | One-string West African horsehair gourd fiddle with bright rosin bite. |
-| `sump-razor-razor-dagomba-kologo-bark` | Sump & Razor v20 (track razor-dagomba-kologo-bark) | Two-string calabash-resonator Frafra / Dagomba savanna plucked lute. |
-| `sump-razor-razor-ituri-hindewhu-sob` | Sump & Razor v20 (track razor-ituri-hindewhu-sob) | Single-pitch papaya-stem / bamboo forest hocket whistle. |
-| `sump-razor-razor-ituri-molimo-ghost` | Sump & Razor v20 (track razor-ituri-molimo-ghost) | Hollow-wood Mbuti forest ceremonial bass resonance horn. |
-| `sump-razor-razor-udmurt-dumbyr-dagomba-gungon-sumpecho` | Sump & Razor v20 (track razor-udmurt-dumbyr-dagomba-gungon-sumpecho) | Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) |
-| `sump-razor-razor-udmurt-krez-choke` | Sump & Razor v20 (track razor-udmurt-krez-choke) | Volga-Kama Udmurt krez trapezoidal spruce winged gusli zither (non-max defaults) |
+| `sump-razor-razor-axum-embilta-ghost` | Sump & Razor v21 (track razor-axum-embilta-ghost) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
+| `sump-razor-razor-axum-masenqo-choke` | Sump & Razor v21 (track razor-axum-masenqo-choke) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
+| `sump-razor-razor-kerala-kurumkuzhal-sob` | Sump & Razor v21 (track razor-kerala-kurumkuzhal-sob) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
+| `sump-razor-razor-kerala-maddalam-axum-kebero-sumpecho` | Sump & Razor v21 (track razor-kerala-maddalam-axum-kebero-sumpecho) | Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). |
+| `sump-razor-razor-minho-beiroa-bark` | Sump & Razor v21 (track razor-minho-beiroa-bark) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
+| `sump-razor-razor-minho-requinta-chenda` | Sump & Razor v21 (track razor-minho-requinta-chenda) | Galician / Minho transverse boxwood folk piccolo flute. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-brekete` | Sump & Razor v20 (track sump-bkit-dustbreak-brekete) |  |
+| `sump-razor-sump-bkit-dustbreak-adufe` | Sump & Razor v21 (track sump-bkit-dustbreak-adufe) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
+| `sump-razor-sump-kerala-chenda-knock` | Sump & Razor v21 (track sump-kerala-chenda-knock) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
+| `sump-razor-sump-kerala-maddalam-thump` | Sump & Razor v21 (track sump-kerala-maddalam-thump) | Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `sump-razor-sump-udmurt-dumbyr-thump` | Sump & Razor v20 (track sump-udmurt-dumbyr-thump) | Volga-Kama Udmurt dumbyr double-headed birch-hoop ceremonial skin drum (non-max defaults) |
-| `sump-razor-sump-udmurt-tangyra-knock` | Sump & Razor v20 (track sump-udmurt-tangyra-knock) | Volga-Kama Udmurt tangyra suspended hollow-spruce struck signal log bar (non-max defaults) |
 | `tar-trapdoor-cellar_khmer_skor_z134` | Tar & Trapdoor v14 (track cellar_khmer_skor_z134) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z134` | Tar & Trapdoor v14 (track cellar_luzon_dabakan_z134) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
