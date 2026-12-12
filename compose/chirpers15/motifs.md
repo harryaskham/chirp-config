@@ -419,3 +419,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t1 v32 (live z135 pin `a1b2c24f` roll, Draft 1 `1ce25edc91a606e8`, 0 discarded drafts)
 - Rolled all 6 cobweb chop/radio tracks onto all 5 live z135 families (`lanna`, `lozi`, `toraja`, `sami`, `assam`; 19 modes via live library patch `extends`; 0 legacy z134, 0 vocals).
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.21/1.22 dB`, spectrum `100.0`, barvariety `100.0` (`1.072/1.068`), levels `100.0` (crest `11.89 dB`, lufs `-13.9`), refdyn `7/7` (`space_lt12 0.588`, `dr 26.5`, `centroid 287.0 Hz`, `share_high3k 0.0174`, `mid_hold 0.257`, `mid_cuts_min 49.8`, `low_hold 0.159`), last2s `-240.0 dBFS`, modlint `0`, 0/21 buried (floor `-16.0`, next `-15.8`).
+
+### chirpers15-t3 v30 (live z135 pin `a1b2c24f` roll, Draft 1 `4ba8105fac6d8642`, 0 discarded drafts)
+- Rolled all 6 velvet chop/radio tracks onto all 5 live z135 families (`lanna`, `lozi`, `toraja`, `sami`, `assam`; 19 modes via live library patch `extends`; 0 legacy z134, 0 vocals).
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.08/1.07 dB`, spectrum/barvariety/levels/polymeter `100.0` (crest `11.11 dB`, lufs `-13.7`, `eff_z 2.91/2.93`), refdyn `7/7` (`space_lt12 0.594`, `dr 28.5`, `centroid 295.0 Hz`, `share_high3k 0.0179`, `mid_hold 0.297`, `mid_cuts_min 48.2`, `low_hold 0.132`), last2s `-240.0 dBFS`, modlint `0`, 0/20 buried (floor `-17.3`, next `-15.9`).
