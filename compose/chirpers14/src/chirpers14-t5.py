@@ -592,16 +592,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Tsonga, Nubia & Burma",
+            "title": "Motorik 9/8 Carnival — Khmer, Chuvash, Rara, Luzon & Uyghur",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v32 (live z129 pin d5797ca8): compositional upgrade adding 23rd SDE-3000 "
-            "burma-hne + tsonga-xipendana hemiola & fanfare voice (S2 2:3 dotted-quarter hemiola, "
-            "S3b chromatic E-Dorian fanfare, S6 coda echo cadence; S4 sanctuary kept hushed) and "
-            "lifting kisir-counter & kyiwaing-bridge floor across all 15/15 live z129 patches."
+            "Demo Tape t5 v33 (live z130 pin 78263c37): rolls Motorik 9/8 Carnival (including the 23rd "
+            "SDE-3000 hemiola & fanfare voice) onto all 25/25 newly live z130 modes & library patches via "
+            "extends across chuvash-* x5, uyghur-* x5, khmer-* x5, rara-* x5, and luzon-* x5 with "
+            "non-max expressive defaults and warm z130 master EQ."
         ),
         "event_stable": True,
         "tempo": [
@@ -614,49 +614,49 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "tsonga-xizambi-lead",
-                "gain": "-4.4dB",
+                "name": "uyghur-dutar-lead",
+                "gain": "-7.6dB",
                 "pan": -0.22,
+                "auto": {"sw": {"points": pts_list([(0, 0.20), (112, 0.80), (220, 0.18), (320, 0.82), (374, 0.35)])}},
                 "patch": {
-                    "extends": "tsonga-xizambi",
+                    "extends": "uyghur-dutar",
                     "synth": {
                         "layers": [{
-                            "type": "tsonga",
-                            "tsonga": {"kind": "xizambi", "limpopo": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "buzz": 0.56, "bite": 0.54, "calabash": 0.46, "sustain": 0.58, "spread": 0.54},
+                            "type": "uyghur",
+                            "uyghur": {"kind": "dutar", "muqam": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "silk": 0.54, "bite": 0.52, "mulberry": 0.56, "sustain": 0.60, "spread": 0.54},
                         }],
-                        "amp": "a=8ms d=180ms s=0.76 r=170ms",
+                        "amp": "a=6ms d=180ms s=0.76 r=170ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.2), (64, 0.80), (136, 0.5), (200, 0.78), (248, 0.3), (320, 0.80), (374, 0.4)])}},
                 "score": t_g1.finish(),
             },
             {
-                "name": "nubia-kisir-lead",
+                "name": "chuvash-kesle-lead",
                 "gain": "-4.8dB",
                 "pan": 0.22,
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (120, 0.78), (228, 0.32), (320, 0.80), (374, 0.40)])}},
                 "patch": {
-                    "extends": "nubia-kisir",
+                    "extends": "chuvash-kesle",
                     "synth": {
                         "layers": [{
-                            "type": "nubia",
-                            "nubia": {"kind": "kisir", "aswan": 0.42, "sustain": 0.58, "spread": 0.56, "nuba": {"value": 0.46, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "gourd": 0.56},
+                            "type": "chuvash",
+                            "chuvash": {"kind": "kesle", "volga": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "reed": 0.52, "bite": 0.50, "birch": 0.56, "sustain": 0.60, "spread": 0.54},
                         }],
-                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
+                        "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (136, 0.78), (248, 0.4), (320, 0.80), (374, 0.5)])}},
                 "score": t_g2.finish(),
             },
             {
-                "name": "tsonga-xipendana-burma-hne",
+                "name": "chuvash-shapar-khmer-sralai",
                 "gain": "-4.6dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "tsonga-xipendana",
+                    "extends": "chuvash-shapar",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.62, "tsonga": {"kind": "xipendana", "limpopo": 0.54, "buzz": 0.46, "bite": 0.52, "calabash": 0.56, "sustain": 0.58, "spread": 0.54}},
-                            {"type": "burma", "level": 0.52, "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": 0.52, "bite": 0.50, "teak": 0.56}},
+                            {"type": "chuvash", "level": 0.62, "chuvash": {"kind": "shapar", "volga": 0.52, "reed": 0.52, "bite": 0.50, "birch": 0.56, "sustain": 0.58, "spread": 0.54}},
+                            {"type": "khmer", "level": 0.52, "khmer": {"kind": "sralai", "angkor": 0.42, "sustain": 0.58, "spread": 0.54, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
                         ],
                         "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
@@ -664,222 +664,209 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "nubia-bangia-burma-pattala",
+                "name": "uyghur-satar-khmer-roneat",
                 "gain": "-4.6dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "nubia-bangia",
+                    "extends": "uyghur-satar",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.60, "nubia": {"kind": "bangia", "aswan": 0.42, "sustain": 0.56, "spread": 0.54, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}},
-                            {"type": "burma", "level": 0.54, "burma": {"kind": "pattala", "mandalay": 0.42, "sustain": 0.56, "spread": 0.54, "hsaing": 0.52, "bite": 0.50, "teak": 0.56}},
+                            {"type": "uyghur", "level": 0.60, "uyghur": {"kind": "satar", "muqam": 0.54, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.58, "spread": 0.54}},
+                            {"type": "khmer", "level": 0.54, "khmer": {"kind": "roneat", "angkor": 0.42, "sustain": 0.56, "spread": 0.54, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
                         ],
-                        "amp": "a=4ms d=165ms s=0.76 r=155ms",
+                        "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
+            {"name": "rara-vaksin-pads", "gain": "-3.2dB", "pan": -0.20, "patch": {"extends": "rara-vaksin"}, "score": t_clarsach.finish()},
+            {"name": "chuvash-sarnai-carnival", "gain": "-4.6dB", "pan": -0.20, "patch": {"extends": "chuvash-sarnai"}, "score": t_paraguay.finish()},
             {
-                "name": "nubia-waza-pads",
-                "gain": "-5.6dB",
-                "pan": -0.20,
-                "patch": {
-                    "extends": "nubia-waza",
-                    "synth": {
-                        "layers": [{"type": "nubia", "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.56, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}}],
-                        "amp": "a=8ms d=170ms s=0.78 r=165ms",
-                    },
-                },
-                "score": t_clarsach.finish(),
-            },
-            {"name": "burma-hne-carnival", "gain": "-5.4dB", "pan": -0.20, "patch": {"extends": "burma-hne"}, "score": t_paraguay.finish()},
-            {
-                "name": "nubia-waza-burma-kyiwaing-chords",
-                "gain": "-8.2dB",
+                "name": "khmer-krapeu-luzon-tongali-chords",
+                "gain": "-6.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "burma-kyiwaing",
+                    "extends": "khmer-krapeu",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.62, "nubia": {"kind": "waza", "aswan": 0.42, "sustain": 0.60, "spread": 0.54, "nuba": 0.52, "bite": 0.48, "gourd": 0.56}},
-                            {"type": "burma", "level": 0.44, "burma": {"kind": "kyiwaing", "mandalay": 0.42, "sustain": 0.60, "spread": 0.52, "hsaing": 0.50, "bite": 0.48, "teak": 0.56}},
+                            {"type": "khmer", "level": 0.62, "khmer": {"kind": "krapeu", "angkor": 0.42, "sustain": 0.60, "spread": 0.54, "pinpeat": 0.50, "bite": 0.48, "rosewood": 0.56}},
+                            {"type": "luzon", "level": 0.48, "luzon": {"kind": "tongali", "cordillera": 0.42, "sustain": 0.60, "spread": 0.52, "kalinga": 0.50, "bite": 0.46, "bamboo": 0.56}},
                         ],
                         "amp": "a=12ms d=180ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
-            {"name": "tsonga-mbila-lead", "gain": "-4.8dB", "pan": 0.16, "patch": {"extends": "tsonga-mbila"}, "score": t_baroque.finish()},
-            {"name": "burma-kyiwaing-bridge", "gain": "-4.0dB", "pan": -0.14, "patch": {"extends": "burma-kyiwaing"}, "score": t_saung.finish()},
+            {"name": "uyghur-rawap-lead", "gain": "-4.4dB", "pan": 0.16, "patch": {"extends": "uyghur-rawap"}, "score": t_baroque.finish()},
+            {"name": "chuvash-palnai-bridge", "gain": "-3.4dB", "pan": -0.14, "patch": {"extends": "chuvash-palnai"}, "score": t_saung.finish()},
             {
-                "name": "burma-pattala-cascade",
-                "gain": "-5.0dB",
+                "name": "luzon-kudyapi-cascade",
+                "gain": "-2.6dB",
                 "pan": 0.28,
+                "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.76), (250, 0.38), (330, 0.78), (374, 0.45)])}},
                 "patch": {
-                    "extends": "burma-pattala",
+                    "extends": "luzon-kudyapi",
                     "synth": {
                         "layers": [{
-                            "type": "burma",
-                            "burma": {"kind": "pattala", "mandalay": 0.42, "sustain": 0.58, "spread": 0.56, "hsaing": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "teak": 0.56},
-                        }],
-                        "amp": "a=4ms d=165ms s=0.76 r=165ms",
-                    },
-                },
-                "auto": {"x": {"points": pts_list([(0, 0.3), (120, 0.78), (240, 0.4), (340, 0.78), (374, 0.45)])}},
-                "score": t_santur.finish(),
-            },
-            {
-                "name": "nubia-bangia-solo",
-                "gain": "-4.4dB",
-                "pan": -0.32,
-                "patch": {
-                    "extends": "nubia-bangia",
-                    "synth": {
-                        "layers": [{
-                            "type": "nubia",
-                            "nubia": {"kind": "bangia", "aswan": 0.42, "sustain": 0.58, "spread": 0.56, "nuba": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "bite": 0.52, "gourd": 0.56},
+                            "type": "luzon",
+                            "luzon": {"kind": "kudyapi", "cordillera": 0.42, "sustain": 0.58, "spread": 0.54, "kalinga": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.52, "bamboo": 0.56},
                         }],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.25), (140, 0.78), (260, 0.74), (374, 0.40)])}},
+                "score": t_santur.finish(),
+            },
+            {
+                "name": "uyghur-ghijak-solo",
+                "gain": "-1.6dB",
+                "pan": -0.32,
+                "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.76), (260, 0.74), (374, 0.40)])}},
+                "patch": {
+                    "extends": "uyghur-ghijak",
+                    "synth": {
+                        "layers": [{
+                            "type": "uyghur",
+                            "uyghur": {"kind": "ghijak", "muqam": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.60, "spread": 0.54},
+                        }],
+                        "amp": "a=10ms d=175ms s=0.78 r=170ms",
+                    },
+                },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "tsonga-xipendana-drone", "gain": "-5.6dB", "pan": -0.14, "patch": {"extends": "tsonga-xipendana"}, "score": t_rebab.finish()},
-            {"name": "nubia-kisir-counter", "gain": "-3.0dB", "pan": 0.18, "patch": {"extends": "nubia-kisir"}, "score": t_tanbur.finish()},
-            {"name": "tsonga-xizambi-counter", "gain": "-5.0dB", "pan": -0.18, "patch": {"extends": "tsonga-xizambi"}, "score": t_cumbus.finish()},
+            {"name": "luzon-tongali-drone", "gain": "+1.8dB", "pan": -0.14, "patch": {"extends": "luzon-tongali"}, "score": t_rebab.finish()},
+            {"name": "khmer-krapeu-counter", "gain": "+1.0dB", "pan": 0.18, "patch": {"extends": "khmer-krapeu"}, "score": t_tanbur.finish()},
+            {"name": "luzon-balingbing-counter", "gain": "-1.0dB", "pan": -0.18, "patch": {"extends": "luzon-balingbing"}, "score": t_cumbus.finish()},
             {
-                "name": "nubia-daluka-burma-patwaing",
-                "gain": "-4.2dB",
+                "name": "khmer-samphor-luzon-dabakan",
+                "gain": "-4.0dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "nubia-daluka",
+                    "extends": "khmer-samphor",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.64, "nubia": {"kind": "daluka", "aswan": 0.42, "sustain": 0.54, "spread": 0.52, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}},
-                            {"type": "burma", "level": 0.54, "burma": {"kind": "patwaing", "mandalay": 0.42, "sustain": 0.54, "spread": 0.52, "hsaing": 0.52, "bite": 0.52, "teak": 0.56}},
+                            {"type": "khmer", "level": 0.64, "khmer": {"kind": "samphor", "angkor": 0.42, "sustain": 0.54, "spread": 0.52, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
+                            {"type": "luzon", "level": 0.54, "luzon": {"kind": "dabakan", "cordillera": 0.42, "sustain": 0.54, "spread": 0.52, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}},
                         ],
-                        "amp": "a=2ms d=145ms s=0.68 r=135ms",
+                        "amp": "a=3ms d=155ms s=0.70 r=145ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "tsonga-xigubu-nubia-daluka",
+                "name": "chuvash-parappan-rara-segon",
                 "gain": "-4.2dB",
                 "pan": 0.36,
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (140, 0.78), (260, 0.74), (374, 0.40)])}},
                 "patch": {
-                    "extends": "tsonga-xigubu",
+                    "extends": "chuvash-parappan",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.64, "tsonga": {"kind": "xigubu", "limpopo": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.22}]}, "buzz": 0.40, "bite": 0.54, "calabash": 0.48, "sustain": 0.54, "spread": 0.54}},
-                            {"type": "nubia", "level": 0.52, "nubia": {"kind": "daluka", "aswan": 0.42, "sustain": 0.54, "spread": 0.54, "nuba": 0.52, "bite": 0.52, "gourd": 0.56}},
+                            {"type": "chuvash", "level": 0.64, "chuvash": {"kind": "parappan", "volga": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "reed": 0.44, "bite": 0.52, "birch": 0.54, "sustain": 0.54, "spread": 0.52}},
+                            {"type": "rara", "level": 0.52, "rara": {"kind": "segon", "lakou": 0.42, "sustain": 0.54, "spread": 0.52, "rada": 0.52, "bite": 0.52, "iron": 0.56}},
                         ],
-                        "amp": "a=2ms d=145ms s=0.68 r=135ms",
+                        "amp": "a=3ms d=155ms s=0.70 r=145ms",
                     },
                 },
-                "auto": {"x": {"points": pts_list([(0, 0.26), (136, 0.74), (248, 0.30), (340, 0.72)])}},
                 "score": t_tombak.finish(),
             },
             {
-                "name": "nubia-kashkush-tsonga-ntsomane",
-                "gain": "-1.6dB",
+                "name": "rara-ogan-uyghur-dap",
+                "gain": "-0.5dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "nubia-kashkush",
+                    "extends": "rara-ogan",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.64, "nubia": {"kind": "kashkush", "aswan": 0.42, "sustain": 0.52, "spread": 0.56, "nuba": 0.52, "bite": 0.52, "gourd": 0.54}},
-                            {"type": "tsonga", "level": 0.50, "tsonga": {"kind": "ntsomane", "limpopo": 0.54, "buzz": 0.50, "bite": 0.56, "calabash": 0.44, "sustain": 0.52, "spread": 0.54}},
+                            {"type": "rara", "level": 0.64, "rara": {"kind": "ogan", "lakou": 0.42, "sustain": 0.52, "spread": 0.56, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
+                            {"type": "uyghur", "level": 0.52, "uyghur": {"kind": "dap", "muqam": 0.52, "silk": 0.48, "bite": 0.54, "mulberry": 0.52, "sustain": 0.52, "spread": 0.54}},
                         ],
-                        "amp": "a=2ms d=140ms s=0.66 r=130ms",
+                        "amp": "a=2ms d=145ms s=0.68 r=140ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "burma-walet-tsonga-ntsomane",
-                "gain": "+0.5dB",
+                "name": "rara-boula-luzon-tongatong",
+                "gain": "-1.0dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "burma-walet",
+                    "extends": "rara-boula",
                     "synth": {
                         "layers": [
-                            {"type": "burma", "level": 0.64, "burma": {"kind": "walet", "mandalay": 0.42, "sustain": 0.52, "spread": 0.56, "hsaing": 0.52, "bite": 0.52, "teak": 0.54}},
-                            {"type": "tsonga", "level": 0.50, "tsonga": {"kind": "ntsomane", "limpopo": 0.54, "buzz": 0.50, "bite": 0.54, "calabash": 0.44, "sustain": 0.52, "spread": 0.54}},
+                            {"type": "rara", "level": 0.64, "rara": {"kind": "boula", "lakou": 0.42, "sustain": 0.52, "spread": 0.56, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
+                            {"type": "luzon", "level": 0.52, "luzon": {"kind": "tongatong", "cordillera": 0.42, "sustain": 0.52, "spread": 0.54, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}},
                         ],
-                        "amp": "a=2ms d=140ms s=0.66 r=130ms",
+                        "amp": "a=2ms d=145ms s=0.68 r=140ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "burma-patwaing-tsonga-xigubu-nubia",
+                "name": "khmer-skor-rara-manman-dap",
                 "gain": "-5.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "burma-patwaing",
+                    "extends": "khmer-skor",
                     "synth": {
                         "layers": [
-                            {"type": "burma", "level": 0.60, "burma": {"kind": "patwaing", "mandalay": 0.42, "sustain": 0.56, "spread": 0.50, "hsaing": 0.52, "bite": 0.52, "teak": 0.56}},
-                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "xigubu", "limpopo": 0.52, "buzz": 0.38, "bite": 0.54, "calabash": 0.48, "sustain": 0.56, "spread": 0.50}},
-                            {"type": "nubia", "level": 0.48, "nubia": {"kind": "daluka", "aswan": 0.42, "sustain": 0.54, "spread": 0.50, "nuba": 0.52, "bite": 0.50, "gourd": 0.56}},
+                            {"type": "khmer", "level": 0.60, "khmer": {"kind": "skor", "angkor": 0.42, "sustain": 0.56, "spread": 0.50, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
+                            {"type": "rara", "level": 0.52, "rara": {"kind": "manman", "lakou": 0.42, "sustain": 0.56, "spread": 0.50, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
+                            {"type": "uyghur", "level": 0.46, "uyghur": {"kind": "dap", "muqam": 0.50, "silk": 0.46, "bite": 0.50, "mulberry": 0.52, "sustain": 0.54, "spread": 0.48}},
                         ],
-                        "amp": "a=2ms d=145ms s=0.68 r=135ms",
+                        "amp": "a=3ms d=160ms s=0.72 r=150ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "motorik-bass-burma-patwaing-tsonga-xigubu",
-                "gain": "-5.2dB",
+                "name": "motorik-bass-khmer-skor-rara-manman",
+                "gain": "-7.2dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "tsonga-xigubu",
+                    "extends": "rara-manman",
                     "synth": {
                         "layers": [
-                            {"type": "osc", "wave": "sine", "level": 0.85},
-                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.74, "spread": 0.0, "tone": 0.56, "growl": 0.44, "mute": 0.16}},
-                            {"type": "burma", "level": 0.48, "burma": {"kind": "patwaing", "mandalay": 0.40, "sustain": 0.56, "spread": 0.44, "hsaing": 0.52, "bite": 0.50, "teak": 0.56}},
-                            {"type": "tsonga", "level": 0.44, "tsonga": {"kind": "xigubu", "limpopo": 0.50, "buzz": 0.36, "bite": 0.50, "calabash": 0.48, "sustain": 0.56, "spread": 0.44}},
+                            {"type": "osc", "wave": "sine", "level": 0.82},
+                            {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
+                            {"type": "khmer", "level": 0.48, "khmer": {"kind": "skor", "angkor": 0.40, "sustain": 0.56, "spread": 0.42, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
+                            {"type": "rara", "level": 0.44, "rara": {"kind": "manman", "lakou": 0.40, "sustain": 0.56, "spread": 0.42, "rada": 0.50, "bite": 0.50, "iron": 0.54}},
                         ],
-                        "amp": "a=4ms d=170ms s=0.78 r=155ms",
+                        "amp": "a=4ms d=180ms s=0.78 r=160ms",
                     },
                 },
                 "score": t_bass.finish(),
             },
             {
-                "name": "tsonga-mbila-nubia-kisir-duel",
-                "gain": "-4.2dB",
+                "name": "khmer-roneat-luzon-dabakan-duel",
+                "gain": "-4.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "tsonga-ntsomane",
+                    "extends": "khmer-roneat",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.62, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.50, "mod": [{"src": "auto.x", "amount": 0.22}]}, "buzz": 0.54, "bite": 0.56, "calabash": 0.50, "sustain": 0.56, "spread": 0.54}},
-                            {"type": "nubia", "level": 0.56, "nubia": {"kind": "kisir", "aswan": 0.42, "sustain": 0.56, "spread": 0.54, "nuba": {"value": 0.48, "mod": [{"src": "auto.x", "amount": 0.24}]}, "bite": 0.52, "gourd": 0.56}},
-                        ],
-                        "amp": "a=4ms d=165ms s=0.76 r=155ms",
-                    },
-                },
-                "auto": {"x": {"points": pts_list([(0, 0.25), (100, 0.78), (184, 0.84), (220, 0.28), (344, 0.84), (374, 0.42)])}},
-                "score": t_duel.finish(),
-            },
-            {
-                "name": "carnival-burma-hne-tsonga-xipendana-sde3000",
-                "gain": "-4.2dB",
-                "pan": 0.26,
-                "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.80), (168, 0.88), (200, 0.28), (320, 0.70), (374, 0.30)])}},
-                "patch": {
-                    "extends": "burma-hne",
-                    "synth": {
-                        "layers": [
-                            {"type": "burma", "level": 0.62, "burma": {"kind": "hne", "mandalay": 0.42, "sustain": 0.58, "spread": 0.54, "hsaing": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "teak": 0.56}},
-                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "xipendana", "limpopo": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "buzz": 0.48, "bite": 0.50, "calabash": 0.56, "sustain": 0.58, "spread": 0.52}},
+                            {"type": "khmer", "level": 0.62, "khmer": {"kind": "roneat", "angkor": 0.42, "sustain": 0.56, "spread": 0.54, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
+                            {"type": "luzon", "level": 0.52, "luzon": {"kind": "dabakan", "cordillera": 0.42, "sustain": 0.56, "spread": 0.54, "kalinga": 0.52, "bite": 0.50, "bamboo": 0.56}},
                         ],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
-                    "fx": ["echobox kind=sde3000 time=0.34 feedback=0.38 mod_depth=0.28 tone=0.64 spread=0.72 mix=0.36"],
+                },
+                "score": t_duel.finish(),
+            },
+            {
+                "name": "carnival-khmer-sralai-uyghur-satar-sde3000",
+                "gain": "-1.0dB",
+                "pan": 0.26,
+                "auto": {"sw": {"points": pts_list([(0, 0.20), (88, 0.78), (160, 0.84), (240, 0.20), (288, 0.80), (374, 0.35)])}},
+                "patch": {
+                    "extends": "khmer-sralai",
+                    "synth": {
+                        "layers": [
+                            {"type": "khmer", "level": 0.62, "khmer": {"kind": "sralai", "angkor": 0.42, "sustain": 0.58, "spread": 0.56, "pinpeat": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.52, "rosewood": 0.56}},
+                            {"type": "uyghur", "level": 0.52, "uyghur": {"kind": "satar", "muqam": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.58, "spread": 0.54}},
+                        ],
+                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
+                    },
+                    "fx": ["echobox kind=sde3000 time=0.34 feedback=0.40 mod_depth=0.28 tone=0.64 spread=0.72 mix=0.38"],
                 },
                 "score": t_sde.finish(),
             },
@@ -897,13 +884,13 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.8dB",
+                "gain gain=-7.2dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=210Hz gain=+8.2dB",
-                "filter kind=peak cutoff=72Hz q=1.20 gain=-3.6dB",
-                "filter kind=peak cutoff=950Hz q=1.50 gain=-2.6dB",
-                "filter kind=peak cutoff=2450Hz q=0.80 gain=-6.4dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-3.2dB",
+                "filter kind=lowshelf cutoff=150Hz gain=+15.5dB",
+                "filter kind=peak cutoff=120Hz q=0.90 gain=+3.2dB",
+                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
+                "filter kind=highshelf cutoff=2150Hz gain=-9.5dB",
+                "filter kind=highshelf cutoff=5200Hz gain=-4.5dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
