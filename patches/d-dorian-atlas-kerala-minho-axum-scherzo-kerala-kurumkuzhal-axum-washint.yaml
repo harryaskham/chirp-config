@@ -1,0 +1,46 @@
+{
+ "about": "Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). BANKED by tools/patchbank.py (12 Dec 2026) from D-Dorian Atlas \u2014 Kerala, Minho & Axum v54 (track scherzo-kerala-kurumkuzhal-axum-washint): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-1.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "kerala": {
+     "bite": 0.48,
+     "kind": "kurumkuzhal",
+     "malabar": 0.48,
+     "melam": 0.52,
+     "spread": 0.5,
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "kerala"
+   },
+   {
+    "axum": {
+     "bite": 0.5,
+     "cedar": 0.56,
+     "kind": "washint",
+     "spread": 0.54,
+     "sustain": 0.62,
+     "tizita": 0.52
+    },
+    "level": 0.54,
+    "type": "axum"
+   }
+  ]
+ }
+}
