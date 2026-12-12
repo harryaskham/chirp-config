@@ -588,11 +588,19 @@ def build_song() -> dict:
 
     # 22nd track: SDE-3000 nubia-waza + burma-kyiwaing section-distinctive canopy echo voice
     t_sde = Lane()
-    # S1 (0..60b, 5/4): hushed F# Lydian fifth chimes on beats 3.5 & 4.5
-    s1_notes = ["C#5", "D#5", "F#5", "G#5", "A#5", "F#5"]
-    for bar in range(0, 12, 2):
-        t_sde.seek(B_S1 + bar * 5 + 3.0)
-        t_sde.add(s1_notes[(bar // 2) % len(s1_notes)], 1.25, 0.54)
+    # S1 (0..60b, 5/4): shimmering F# Lydian #4 & 9th stereo canopy chimes across every bar
+    s1_notes = [
+        ("C#5", "G#5"), ("D#5", "B#4"), ("F#5", "C#5"),
+        ("G#5", "D#5"), ("A#5", "E#5"), ("F#5", "C#5"),
+    ]
+    for bar in range(12):
+        n_a, n_b = s1_notes[(bar // 2) % len(s1_notes)]
+        if bar % 2 == 0:
+            t_sde.seek(B_S1 + bar * 5 + 2.5)
+            t_sde.add(n_a, 1.35, 0.56)
+        else:
+            t_sde.seek(B_S1 + bar * 5 + 3.25)
+            t_sde.add(n_b, 1.10, 0.48)
     # S2b half-time pocket (bars 18..29 -> beats 132..180): soaring C# Lydian call-and-response
     ht_phrase = [("C#5", 1.5, 0.80), ("D#5", 0.5, 0.74), ("F#5", 1.5, 0.84), ("E#5", 0.5, 0.76),
                  ("G#5", 1.5, 0.86), ("F#5", 0.5, 0.78), ("D#5", 1.5, 0.76)]
@@ -601,28 +609,34 @@ def build_song() -> dict:
         t_sde.seek(b0)
         for pt, d, v in ht_phrase:
             t_sde.add(pt, d, v if rep_i % 2 == 0 else v * 0.90)
-    # S3 (220..332b, 7/8): 5-eighth-note (2.5b) cross-rhythm kyiwaing chimes against 3.5b 7/8 bars
-    s3_chimes = ["A4", "C#5", "E5", "G#5", "F#5", "B4", "D#5"]
-    for k in range(40):
-        b0 = B_S3 + 1.0 + k * 2.5
+    # S3 (220..332b, 7/8): expanded two-octave A-Lydian 5-against-7 dyad hocket
+    s3_chimes = ["A4", "C#5", "D#5", "E5", "G#5", "A5", "F#5", "B4", "E5", "D#5"]
+    s3_dyads = ["A4,E5", "C#5,G#5", "D#5,A5", "E5,B5"]
+    for k in range(44):
+        b0 = B_S3 + 0.75 + k * 2.5
         if b0 + 1.5 > B_S4 - 1.0:
             break
         t_sde.seek(b0)
-        t_sde.add(s3_chimes[k % len(s3_chimes)], 0.75, 0.74 if k % 2 == 0 else 0.62)
-        if k % 3 == 0:
-            t_sde.add(s3_chimes[(k + 2) % len(s3_chimes)], 0.50, 0.68)
+        note = s3_dyads[(k // 4) % len(s3_dyads)] if k % 4 == 0 else s3_chimes[k % len(s3_chimes)]
+        t_sde.add(note, 0.80 if k % 4 == 0 else 0.65, 0.78 if k % 2 == 0 else 0.64)
+        if k % 3 == 0 and b0 + 1.35 <= B_S4 - 1.0:
+            t_sde.add(s3_chimes[(k + 3) % len(s3_chimes)], 0.48, 0.70)
     # S4 (332..362b, 5/4): hushed translucent Lydian bell arpeggios
     s4_arp = [("C#5", 0.75), ("D#5", 0.75), ("F#5", 1.00), ("G#5", 1.25)]
     for bar in range(6):
         t_sde.seek(B_S4 + bar * 5 + 0.5)
         for pt, d in s4_arp:
             t_sde.add(pt, d, 0.46)
-    # S5 (362..410b, 4/4): distinct upper-octave F#5 triumphant turnaround fanfare (eases recurrence off 0.7 ceiling)
-    s5_fanfare = [("F#5", 0.75, 0.86), ("G#5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("C#6", 1.00, 0.84),
-                  ("A#5", 0.50, 0.78), ("G#5", 0.75, 0.82), ("F#5", 1.50, 0.84)]
-    for bar in range(0, 12, 2):
+    # S5 (362..410b, 4/4): evolving alternating F#-Lydian #4 climax fanfares (call & rising answer)
+    s5_calls = [
+        [("F#5", 0.75, 0.86), ("G#5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("B#5", 0.50, 0.84),
+         ("C#6", 1.00, 0.88), ("A#5", 0.75, 0.80), ("F#5", 1.50, 0.84)],
+        [("A#5", 0.50, 0.86), ("C#6", 0.75, 0.90), ("D#6", 0.75, 0.88), ("C#6", 0.50, 0.82),
+         ("B#5", 0.75, 0.86), ("G#5", 0.75, 0.80), ("F#5,C#6", 1.50, 0.86)],
+    ]
+    for idx_f, bar in enumerate(range(0, 12, 2)):
         t_sde.seek(B_S5 + bar * 4 + 0.5)
-        for pt, d, v in s5_fanfare:
+        for pt, d, v in s5_calls[idx_f % 2]:
             t_sde.add(pt, d, v)
     # S6 (410..440b, 5/4): closing canopy echo cadence
     t_sde.seek(B_S6 + 5.0)
@@ -636,8 +650,11 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v46 (live z133 pin 703e1824): rolls all 21 acoustic tracks onto all 15/15 "
-            "live z133 modes via extends (udmurt-* x5, ituri-* x5, dagomba-* x5; 0 legacy layers)."
+            "Demo Tape t3 v47 (live z133 pin 703e1824): F# Lydian Canopy across all 15/15 live "
+            "z133 modes via extends (udmurt-* x5, ituri-* x5, dagomba-* x5; 0 legacy layers). "
+            "Expands the SDE-3000 canopy voice across S1 (5/4 #4/9th stereo chimes), S3 (two-octave "
+            "A-Lydian 5-against-7 dyad hocket), and S5 (alternating F#-Lydian climax fanfares), while "
+            "restoring warm 130-700 Hz acoustic wood body and smoothing 2.4k-15k presence for album cohesion."
         ),
         "event_stable": True,
         "tempo": [
@@ -977,16 +994,15 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-9.5dB",
-                "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=125Hz gain=+15.8dB",
-                "filter kind=peak cutoff=76Hz q=1.40 gain=-7.2dB",
-                "filter kind=peak cutoff=215Hz q=0.75 gain=-1.8dB",
-                "filter kind=peak cutoff=400Hz q=1.60 gain=-4.2dB",
-                "filter kind=peak cutoff=749Hz q=3.80 gain=-5.2dB",
-                "filter kind=peak cutoff=1200Hz q=2.50 gain=-2.8dB",
-                "filter kind=highshelf cutoff=2400Hz gain=-3.2dB",
-                "filter kind=highshelf cutoff=6200Hz gain=-3.2dB",
+                "gain gain=-10.8dB",
+                "filter kind=hp cutoff=30Hz",
+                "filter kind=lowshelf cutoff=125Hz gain=+13.8dB",
+                "filter kind=peak cutoff=76Hz q=1.40 gain=-7.0dB",
+                "filter kind=peak cutoff=200Hz q=0.72 gain=+2.6dB",
+                "filter kind=peak cutoff=540Hz q=0.80 gain=-0.6dB",
+                "filter kind=peak cutoff=1200Hz q=2.20 gain=-2.0dB",
+                "filter kind=highshelf cutoff=2400Hz gain=-5.2dB",
+                "filter kind=highshelf cutoff=6200Hz gain=-4.8dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
