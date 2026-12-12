@@ -403,3 +403,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t1 v31 (live z134 pin `6c0c3f13`, Draft 1 `a955448b8c75fa6d`, 0 discarded drafts, strictly instrumental)
 - Rolled all 6 cobweb chop/radio tracks onto all 15/15 live z134 modes via `extends` (`kerala` x5, `minho` x5, `axum` x5; 0 legacy udmurt/ituri/dagomba layers, 0 vocals).
 - First-shot 7/7 refdyn (`space_lt12 0.5920`, `dr_p95_p10 26.1`, `centroid_hz 304.0`, `share_high3k 0.0180`, `mid_hold 0.2840`, `mid_cuts_min 51.6`, `low_hold 0.1620`), s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 0.92/0.93 dB, distinct 0.805/0.827, spectrum 100.0, barvariety 100.0, levels 100.0 (crest 11.97 dB, lufs -14.0), last2s -240.0 dBFS, modlint 0, 0/21 buried (floor -15.7, next -10.4).
+
+### chirpers15-t3 v29 (live z134 pin `6c0c3f13`, Draft 1 `e1e7638857a88ea0`, 0 discarded drafts, strictly instrumental)
+- Rolled all 6 velvet chop/radio tracks onto all 15/15 live z134 modes via `extends` (`kerala` x5, `minho` x5, `axum` x5; 0 legacy udmurt/ituri/dagomba layers, 0 vocals).
+- First-shot 7/7 refdyn (`space_lt12 0.6070`, `dr_p95_p10 29.2`, `centroid_hz 298.0`, `share_high3k 0.0187`, `mid_hold 0.2900`, `mid_cuts_min 47.9`, `low_hold 0.1440`), s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.05 dB, distinct 0.547/0.552, spectrum 100.0, barvariety 100.0, levels 100.0 (crest 11.24/11.25 dB, lufs -13.7/-13.8), last2s -240.0 dBFS, modlint 0, 0/20 buried (floor -17.7, next -15.8).

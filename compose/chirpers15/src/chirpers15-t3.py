@@ -619,11 +619,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t3 v28 ('Moth-Eaten Velvet') on live z133 pin 703e1824: rolls all 6 cellar-chop "
-            "tracks onto all 15/15 live z133 modes via extends across udmurt-* x5 (krez, kubyz, dumbyr, "
-            "chipchirgan, tangyra), ituri-* x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and "
-            "dagomba-* x5 (gungon, brekete, kologo, goje, dawuro) in dark gated vinyl/mediumwave/dubcast "
-            "swamp chops; strictly instrumental (zero vocals)."
+            "Crooked Wax t3 v29 (live z134 pin 6c0c3f13; strictly instrumental, 0 vocals): "
+            "Velvet Swamp rolling all 6 velvet chop/radio tracks onto all 15/15 live z134 modes "
+            "via extends (kerala x5, minho x5, axum x5; 0 legacy udmurt/ituri/dagomba layers), "
+            "preserving the 7/7 refdyn dark swamp dub envelope, B-15 velvet bass, and broadcast chops."
         ),
         "event_stable": True,
         "tempo": [
@@ -781,16 +780,16 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-udmurt-krez-vinylradio",
+                "name": "velvet-axum-masenqo-vinylradio",
                 "gain": "-9.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "udmurt-krez",
+                    "extends": "axum-masenqo",
                     "synth": {
                         "layers": [
-                            {"type": "udmurt", "level": 0.64, "udmurt": {"kind": "krez", "kama": 0.46, "spruce": 0.48, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.40, "spread": 0.50}},
-                            {"type": "udmurt", "level": 0.42, "udmurt": {"kind": "kubyz", "kama": 0.46, "spruce": 0.48, "bite": 0.42, "izhevsk": 0.54, "sustain": 0.40, "spread": 0.48}},
-                            {"type": "udmurt", "level": 0.32, "udmurt": {"kind": "tangyra", "kama": 0.44, "spruce": 0.46, "bite": 0.42, "izhevsk": 0.50, "sustain": 0.38, "spread": 0.50}},
+                            {"type": "axum", "level": 0.64, "axum": {"kind": "masenqo", "lalibela": 0.32, "sustain": 0.40, "spread": 0.50, "tizita": 0.46, "bite": 0.44, "cedar": 0.54}},
+                            {"type": "axum", "level": 0.42, "axum": {"kind": "washint", "lalibela": 0.32, "sustain": 0.40, "spread": 0.48, "tizita": 0.46, "bite": 0.42, "cedar": 0.54}},
+                            {"type": "axum", "level": 0.32, "axum": {"kind": "tsenatsil", "lalibela": 0.30, "sustain": 0.38, "spread": 0.50, "tizita": 0.44, "bite": 0.42, "cedar": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -820,16 +819,16 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-dagomba-kologo-chop",
+                "name": "velvet-minho-beiroa-chop",
                 "gain": "-8.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "dagomba-kologo",
+                    "extends": "minho-beiroa",
                     "synth": {
                         "layers": [
-                            {"type": "dagomba", "level": 0.64, "dagomba": {"kind": "kologo", "savanna": 0.24, "sustain": 0.42, "spread": 0.54, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
-                            {"type": "dagomba", "level": 0.42, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
-                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "dawuro", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
+                            {"type": "minho", "level": 0.64, "minho": {"kind": "beiroa", "romaria": 0.28, "sustain": 0.42, "spread": 0.54, "vira": 0.46, "bite": 0.44, "pine": 0.54}},
+                            {"type": "minho", "level": 0.42, "minho": {"kind": "braguesa", "romaria": 0.28, "sustain": 0.40, "spread": 0.54, "vira": 0.44, "bite": 0.42, "pine": 0.54}},
+                            {"type": "minho", "level": 0.36, "minho": {"kind": "ferrinhos", "romaria": 0.28, "sustain": 0.40, "spread": 0.54, "vira": 0.44, "bite": 0.42, "pine": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -842,16 +841,16 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-ituri-molimo-mediumwave",
+                "name": "velvet-axum-embilta-mediumwave",
                 "gain": "-10.8dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "ituri-molimo",
+                    "extends": "axum-embilta",
                     "synth": {
                         "layers": [
-                            {"type": "ituri", "level": 0.62, "ituri": {"kind": "molimo", "congo": 0.24, "sustain": 0.40, "spread": 0.52, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
-                            {"type": "ituri", "level": 0.40, "ituri": {"kind": "limbindi", "congo": 0.24, "sustain": 0.38, "spread": 0.52, "hocket": 0.44, "bite": 0.44, "canopy": 0.54}},
-                            {"type": "ituri", "level": 0.32, "ituri": {"kind": "ngombi", "congo": 0.24, "sustain": 0.38, "spread": 0.52, "hocket": 0.44, "bite": 0.44, "canopy": 0.54}},
+                            {"type": "axum", "level": 0.62, "axum": {"kind": "embilta", "lalibela": 0.30, "sustain": 0.40, "spread": 0.52, "tizita": 0.46, "bite": 0.44, "cedar": 0.54}},
+                            {"type": "axum", "level": 0.40, "axum": {"kind": "kebero", "lalibela": 0.30, "sustain": 0.38, "spread": 0.52, "tizita": 0.44, "bite": 0.44, "cedar": 0.54}},
+                            {"type": "axum", "level": 0.32, "axum": {"kind": "masenqo", "lalibela": 0.30, "sustain": 0.38, "spread": 0.52, "tizita": 0.44, "bite": 0.44, "cedar": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -882,16 +881,16 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-ituri-hindewhu-dubcast",
+                "name": "velvet-kerala-kurumkuzhal-dubcast",
                 "gain": "-9.4dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "ituri-hindewhu",
+                    "extends": "kerala-kurumkuzhal",
                     "synth": {
                         "layers": [
-                            {"type": "ituri", "level": 0.56, "ituri": {"kind": "hindewhu", "congo": 0.24, "sustain": 0.40, "spread": 0.54, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
-                            {"type": "ituri", "level": 0.44, "ituri": {"kind": "mongungu", "congo": 0.24, "sustain": 0.38, "spread": 0.54, "hocket": 0.46, "bite": 0.44, "canopy": 0.54}},
-                            {"type": "udmurt", "level": 0.38, "udmurt": {"kind": "chipchirgan", "kama": 0.46, "spruce": 0.46, "bite": 0.44, "izhevsk": 0.54, "sustain": 0.38, "spread": 0.50}},
+                            {"type": "kerala", "level": 0.56, "kerala": {"kind": "kurumkuzhal", "melam": 0.46, "jackwood": 0.52, "bite": 0.44, "malabar": 0.44, "sustain": 0.40, "spread": 0.54}},
+                            {"type": "kerala", "level": 0.44, "kerala": {"kind": "kombu", "melam": 0.46, "jackwood": 0.52, "bite": 0.44, "malabar": 0.44, "sustain": 0.38, "spread": 0.54}},
+                            {"type": "kerala", "level": 0.38, "kerala": {"kind": "ilathalam", "melam": 0.46, "jackwood": 0.50, "bite": 0.44, "malabar": 0.44, "sustain": 0.38, "spread": 0.50}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -971,16 +970,16 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-dagomba-goje-chop",
+                "name": "velvet-minho-requinta-chop",
                 "gain": "-5.6dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "dagomba-goje",
+                    "extends": "minho-requinta",
                     "synth": {
                         "layers": [
-                            {"type": "dagomba", "level": 0.62, "dagomba": {"kind": "goje", "savanna": 0.24, "sustain": 0.40, "spread": 0.54, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
-                            {"type": "dagomba", "level": 0.44, "dagomba": {"kind": "brekete", "savanna": 0.24, "sustain": 0.40, "spread": 0.52, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
-                            {"type": "dagomba", "level": 0.34, "dagomba": {"kind": "gungon", "savanna": 0.24, "sustain": 0.40, "spread": 0.52, "tamale": 0.46, "bite": 0.44, "calabash": 0.54}},
+                            {"type": "minho", "level": 0.62, "minho": {"kind": "requinta", "romaria": 0.28, "sustain": 0.40, "spread": 0.54, "vira": 0.46, "bite": 0.44, "pine": 0.54}},
+                            {"type": "minho", "level": 0.44, "minho": {"kind": "adufe", "romaria": 0.28, "sustain": 0.40, "spread": 0.52, "vira": 0.46, "bite": 0.44, "pine": 0.54}},
+                            {"type": "minho", "level": 0.34, "minho": {"kind": "braguesa", "romaria": 0.28, "sustain": 0.40, "spread": 0.52, "vira": 0.46, "bite": 0.44, "pine": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
@@ -1024,18 +1023,18 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-udmurt-dumbyr-dagomba-gungon-swampchop",
+                "name": "velvet-kerala-chenda-maddalam-swampchop",
                 "gain": "-5.0dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (30, 0.62), (94, 0.68), (136, 0.78), (196, 0.66), (244, 0.30), (272, 0.20)])}},
                 "patch": {
-                    "extends": "udmurt-dumbyr",
+                    "extends": "kerala-chenda",
                     "synth": {
                         "layers": [
-                            {"type": "udmurt", "level": 0.58, "udmurt": {"kind": "dumbyr", "kama": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "spruce": 0.44, "bite": 0.42, "izhevsk": 0.56, "sustain": 0.38, "spread": 0.46}},
-                            {"type": "udmurt", "level": 0.48, "udmurt": {"kind": "tangyra", "kama": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "spruce": 0.44, "bite": 0.42, "izhevsk": 0.56, "sustain": 0.38, "spread": 0.44}},
-                            {"type": "dagomba", "level": 0.36, "dagomba": {"kind": "gungon", "savanna": 0.26, "sustain": 0.38, "spread": 0.44, "tamale": 0.44, "bite": 0.42, "calabash": 0.54}},
-                            {"type": "ituri", "level": 0.34, "ituri": {"kind": "molimo", "congo": 0.26, "sustain": 0.38, "spread": 0.44, "hocket": 0.44, "bite": 0.42, "canopy": 0.54}},
+                            {"type": "kerala", "level": 0.58, "kerala": {"kind": "chenda", "melam": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "jackwood": 0.50, "bite": 0.42, "malabar": 0.46, "sustain": 0.38, "spread": 0.46}},
+                            {"type": "kerala", "level": 0.48, "kerala": {"kind": "maddalam", "melam": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "jackwood": 0.50, "bite": 0.42, "malabar": 0.46, "sustain": 0.38, "spread": 0.44}},
+                            {"type": "minho", "level": 0.36, "minho": {"kind": "adufe", "romaria": 0.28, "sustain": 0.38, "spread": 0.44, "vira": 0.44, "bite": 0.42, "pine": 0.54}},
+                            {"type": "axum", "level": 0.34, "axum": {"kind": "kebero", "lalibela": 0.28, "sustain": 0.38, "spread": 0.44, "tizita": 0.44, "bite": 0.42, "cedar": 0.54}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
