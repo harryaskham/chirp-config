@@ -1,0 +1,80 @@
+{
+ "about": "Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) BANKED by tools/patchbank.py (12 Dec 2026) from Cobweb Vinyl v32 (track cobweb-toraja-gesok-mediumwave): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.54,
+   "kind": "mediumwave",
+   "mix": 0.62,
+   "spread": 0.56,
+   "squelch": 0.3,
+   "tune": 0.54,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2050Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "115ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "gesok",
+     "nangka": 0.54,
+     "rambu": 0.46,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   },
+   {
+    "level": 0.42,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "pompang",
+     "nangka": 0.54,
+     "rambu": 0.46,
+     "spread": 0.54,
+     "sustain": 0.38,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   },
+   {
+    "level": 0.36,
+    "toraja": {
+     "bite": 0.44,
+     "kind": "lembang",
+     "nangka": 0.54,
+     "rambu": 0.46,
+     "spread": 0.54,
+     "sustain": 0.38,
+     "tongkonan": 0.3
+    },
+    "type": "toraja"
+   }
+  ]
+ }
+}

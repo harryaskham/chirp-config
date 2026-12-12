@@ -6,20 +6,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-axum-embilta-chop` | Bramble & Brass v29 (track bramble-axum-embilta-chop) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
-| `bramble-brass-bramble-axum-masenqo-piratefm` | Bramble & Brass v29 (track bramble-axum-masenqo-piratefm) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
+| `bramble-brass-bramble-assam-pepa-walkie` | Bramble & Brass v30 (track bramble-assam-pepa-walkie) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-kerala-chenda-maddalam-brasschop` | Bramble & Brass v29 (track bramble-kerala-chenda-maddalam-brasschop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
-| `bramble-brass-bramble-kerala-kurumkuzhal-walkie` | Bramble & Brass v29 (track bramble-kerala-kurumkuzhal-walkie) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
-| `bramble-brass-bramble-minho-beiroa-chop` | Bramble & Brass v29 (track bramble-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
-| `bramble-brass-bramble-minho-requinta-dubcast` | Bramble & Brass v29 (track bramble-minho-requinta-dubcast) | Galician / Minho transverse boxwood folk piccolo flute. |
+| `bramble-brass-bramble-lanna-lozi-brasschop` | Bramble & Brass v30 (track bramble-lanna-lozi-brasschop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
+| `bramble-brass-bramble-lanna-salo-piratefm` | Bramble & Brass v30 (track bramble-lanna-salo-piratefm) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
+| `bramble-brass-bramble-lozi-silimba-chop` | Bramble & Brass v30 (track bramble-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
+| `bramble-brass-bramble-sami-fadno-dubcast` | Bramble & Brass v30 (track bramble-sami-fadno-dubcast) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-toraja-gesok-chop` | Bramble & Brass v30 (track bramble-toraja-gesok-chop) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -32,16 +32,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v13 (track cellar_sub_acetate) |  |
 | `cellar-ink-bent-clockwork-cellar_vinyl_air_bed` | Cellar Ink & Bent Clockwork v13 (track cellar_vinyl_air_bed) |  |
 | `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v13 (track fado_portuguesa_s950) |  |
-| `cellar-ink-bent-clockwork-hook_khmer_sralai_z134` | Cellar Ink & Bent Clockwork v23 (track hook_khmer_sralai_z134) |  |
+| `cellar-ink-bent-clockwork-hook_khmer_sralai_z135` | Cellar Ink & Bent Clockwork v24 (track hook_khmer_sralai_z135) |  |
 | `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v13 (track horrorjazz_rhodes_mutator) |  |
 | `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v13 (track midnight_barisax_cassette) |  |
 | `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v13 (track reddi_otoboum_shakascoop_bass) |  |
 | `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v13 (track swamp_cimbalom_cobweb_quote) |  |
-| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z134` | Cellar Ink & Bent Clockwork v23 (track swamp_luzon_kudyapi_z134) |  |
-| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z134` | Cellar Ink & Bent Clockwork v23 (track swamp_uyghur_satar_z134) |  |
-| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z134` | Cellar Ink & Bent Clockwork v23 (track switch_chuvash_kesle_z134) |  |
+| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z135` | Cellar Ink & Bent Clockwork v24 (track swamp_luzon_kudyapi_z135) |  |
+| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z135` | Cellar Ink & Bent Clockwork v24 (track swamp_uyghur_satar_z135) |  |
+| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z135` | Cellar Ink & Bent Clockwork v24 (track switch_chuvash_kesle_z135) |  |
 | `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v13 (track switch_muselar_chops) |  |
-| `cellar-ink-bent-clockwork-switch_rara_manman_z134` | Cellar Ink & Bent Clockwork v23 (track switch_rara_manman_z134) |  |
+| `cellar-ink-bent-clockwork-switch_rara_manman_z135` | Cellar Ink & Bent Clockwork v24 (track switch_rara_manman_z135) |  |
 | `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v13 (track switch_wurli_sp1200) |  |
 | `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v13 (track turntable_break_cuts) |  |
 | `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v13 (track alley_dombra_stalevel) |  |
@@ -50,17 +50,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-boombap_snare_crack909` | Closing Bell at The Damp Cellar v13 (track boombap_snare_crack909) |  |
 | `closing-bell-at-the-damp-cellar-boombap_snare_vinylsim` | Closing Bell at The Damp Cellar v13 (track boombap_snare_vinylsim) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_kantele_warped` | Closing Bell at The Damp Cellar v13 (track cathedral_kantele_warped) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z134` | Closing Bell at The Damp Cellar v23 (track cathedral_khmer_samphor_z134) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z134` | Closing Bell at The Damp Cellar v23 (track cathedral_luzon_dabakan_z134) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z135` | Closing Bell at The Damp Cellar v24 (track cathedral_khmer_samphor_z135) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z135` | Closing Bell at The Damp Cellar v24 (track cathedral_luzon_dabakan_z135) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_suling_shallowwater` | Closing Bell at The Damp Cellar v13 (track cathedral_suling_shallowwater) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z134` | Closing Bell at The Damp Cellar v23 (track cathedral_uyghur_rawap_z134) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z135` | Closing Bell at The Damp Cellar v24 (track cathedral_uyghur_rawap_z135) |  |
 | `closing-bell-at-the-damp-cellar-cellar_sub_acetate` | Closing Bell at The Damp Cellar v13 (track cellar_sub_acetate) |  |
 | `closing-bell-at-the-damp-cellar-cellar_vinyl_air_bed` | Closing Bell at The Damp Cellar v13 (track cellar_vinyl_air_bed) |  |
 | `closing-bell-at-the-damp-cellar-cellar_wurli_200a` | Closing Bell at The Damp Cellar v13 (track cellar_wurli_200a) |  |
 | `closing-bell-at-the-damp-cellar-closingbell_cimbalom_warped` | Closing Bell at The Damp Cellar v13 (track closingbell_cimbalom_warped) |  |
-| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z134` | Closing Bell at The Damp Cellar v23 (track hook_rara_vaksin_z134) |  |
+| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z135` | Closing Bell at The Damp Cellar v24 (track hook_rara_vaksin_z135) |  |
 | `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v13 (track reddi_otoboum_ukstepper_bass) |  |
-| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z134` | Closing Bell at The Damp Cellar v23 (track switch_chuvash_shapar_z134) |  |
+| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z135` | Closing Bell at The Damp Cellar v24 (track switch_chuvash_shapar_z135) |  |
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200) |  |
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v13 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-axum-embilta-mediumwave` | Cobweb Vinyl v31 (track cobweb-axum-embilta-mediumwave) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
-| `cobweb-vinyl-cobweb-axum-masenqo-vinylradio` | Cobweb Vinyl v31 (track cobweb-axum-masenqo-vinylradio) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
-| `cobweb-vinyl-cobweb-kerala-chenda-maddalam-dubchop` | Cobweb Vinyl v31 (track cobweb-kerala-chenda-maddalam-dubchop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
-| `cobweb-vinyl-cobweb-kerala-kurumkuzhal-chop` | Cobweb Vinyl v31 (track cobweb-kerala-kurumkuzhal-chop) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
-| `cobweb-vinyl-cobweb-minho-beiroa-chop` | Cobweb Vinyl v31 (track cobweb-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
-| `cobweb-vinyl-cobweb-minho-requinta-walkie` | Cobweb Vinyl v31 (track cobweb-minho-requinta-walkie) | Galician / Minho transverse boxwood folk piccolo flute. |
+| `cobweb-vinyl-cobweb-assam-pepa-chop` | Cobweb Vinyl v32 (track cobweb-assam-pepa-chop) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
+| `cobweb-vinyl-cobweb-lanna-lozi-dubchop` | Cobweb Vinyl v32 (track cobweb-lanna-lozi-dubchop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
+| `cobweb-vinyl-cobweb-lanna-salo-vinylradio` | Cobweb Vinyl v32 (track cobweb-lanna-salo-vinylradio) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
+| `cobweb-vinyl-cobweb-lozi-silimba-chop` | Cobweb Vinyl v32 (track cobweb-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
+| `cobweb-vinyl-cobweb-sami-fadno-walkie` | Cobweb Vinyl v32 (track cobweb-sami-fadno-walkie) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
+| `cobweb-vinyl-cobweb-toraja-gesok-mediumwave` | Cobweb Vinyl v32 (track cobweb-toraja-gesok-mediumwave) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -96,13 +96,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-axum-embilta-mediumwave` | Moth-Eaten Velvet v29 (track velvet-axum-embilta-mediumwave) | Ethiopian royal triad end-blown ceremonial bamboo/metal horn. |
-| `moth-eaten-velvet-velvet-axum-masenqo-vinylradio` | Moth-Eaten Velvet v29 (track velvet-axum-masenqo-vinylradio) | Single-string diamond-shaped Ethiopian horsehair spiked fiddle. |
+| `moth-eaten-velvet-velvet-assam-pepa-dubcast` | Moth-Eaten Velvet v30 (track velvet-assam-pepa-dubcast) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-kerala-chenda-maddalam-swampchop` | Moth-Eaten Velvet v29 (track velvet-kerala-chenda-maddalam-swampchop) | Kerala high-tension cylindrical jackwood temple stick drum (chenda, non-max default). |
-| `moth-eaten-velvet-velvet-kerala-kurumkuzhal-dubcast` | Moth-Eaten Velvet v29 (track velvet-kerala-kurumkuzhal-dubcast) | Kerala short conical double-reed temple shawm (kurumkuzhal, non-max default). |
-| `moth-eaten-velvet-velvet-minho-beiroa-chop` | Moth-Eaten Velvet v29 (track velvet-minho-beiroa-chop) | Beira Baixa 12-string Portuguese folk guitar with high drone courses. |
-| `moth-eaten-velvet-velvet-minho-requinta-chop` | Moth-Eaten Velvet v29 (track velvet-minho-requinta-chop) | Galician / Minho transverse boxwood folk piccolo flute. |
+| `moth-eaten-velvet-velvet-lanna-lozi-swampchop` | Moth-Eaten Velvet v30 (track velvet-lanna-lozi-swampchop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
+| `moth-eaten-velvet-velvet-lanna-salo-vinylradio` | Moth-Eaten Velvet v30 (track velvet-lanna-salo-vinylradio) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
+| `moth-eaten-velvet-velvet-lozi-silimba-chop` | Moth-Eaten Velvet v30 (track velvet-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
+| `moth-eaten-velvet-velvet-sami-fadno-chop` | Moth-Eaten Velvet v30 (track velvet-sami-fadno-chop) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
+| `moth-eaten-velvet-velvet-toraja-gesok-mediumwave` | Moth-Eaten Velvet v30 (track velvet-toraja-gesok-mediumwave) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
@@ -124,17 +124,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-sump-kerala-maddalam-thump` | Sump & Razor v21 (track sump-kerala-maddalam-thump) | Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `tar-trapdoor-cellar_khmer_skor_z134` | Tar & Trapdoor v14 (track cellar_khmer_skor_z134) |  |
-| `tar-trapdoor-cellar_luzon_dabakan_z134` | Tar & Trapdoor v14 (track cellar_luzon_dabakan_z134) |  |
+| `tar-trapdoor-cellar_khmer_skor_z135` | Tar & Trapdoor v15 (track cellar_khmer_skor_z135) |  |
+| `tar-trapdoor-cellar_luzon_dabakan_z135` | Tar & Trapdoor v15 (track cellar_luzon_dabakan_z135) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
 | `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v2 (track cellar_vinyl_air_bed) |  |
-| `tar-trapdoor-razor_khmer_krapeu_z134` | Tar & Trapdoor v14 (track razor_khmer_krapeu_z134) |  |
-| `tar-trapdoor-razor_rara_segon_z134` | Tar & Trapdoor v14 (track razor_rara_segon_z134) |  |
-| `tar-trapdoor-razor_rara_vaksin_z134` | Tar & Trapdoor v14 (track razor_rara_vaksin_z134) |  |
+| `tar-trapdoor-razor_khmer_krapeu_z135` | Tar & Trapdoor v15 (track razor_khmer_krapeu_z135) |  |
+| `tar-trapdoor-razor_rara_segon_z135` | Tar & Trapdoor v15 (track razor_rara_segon_z135) |  |
+| `tar-trapdoor-razor_rara_vaksin_z135` | Tar & Trapdoor v15 (track razor_rara_vaksin_z135) |  |
 | `tar-trapdoor-razor_wonky_wurli_chops` | Tar & Trapdoor v1 (track razor_wonky_wurli_chops) |  |
-| `tar-trapdoor-switch_khmer_roneat_z134` | Tar & Trapdoor v14 (track switch_khmer_roneat_z134) |  |
-| `tar-trapdoor-switch_luzon_kudyapi_z134` | Tar & Trapdoor v14 (track switch_luzon_kudyapi_z134) |  |
-| `tar-trapdoor-switch_rara_boula_z134` | Tar & Trapdoor v14 (track switch_rara_boula_z134) |  |
+| `tar-trapdoor-switch_khmer_roneat_z135` | Tar & Trapdoor v15 (track switch_khmer_roneat_z135) |  |
+| `tar-trapdoor-switch_luzon_kudyapi_z135` | Tar & Trapdoor v15 (track switch_luzon_kudyapi_z135) |  |
+| `tar-trapdoor-switch_rara_boula_z135` | Tar & Trapdoor v15 (track switch_rara_boula_z135) |  |
 | `tar-trapdoor-switch_taranta_cetera_z123` | Tar & Trapdoor v1 (track switch_taranta_cetera_z123) |  |
 | `tar-trapdoor-trapdoor_choked_hats` | Tar & Trapdoor v1 (track trapdoor_choked_hats) |  |
 | `tar-trapdoor-trapdoor_crate_kick` | Tar & Trapdoor v1 (track trapdoor_crate_kick) |  |
@@ -142,24 +142,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-trapdoor_sub_drops` | Tar & Trapdoor v1 (track trapdoor_sub_drops) |  |
 | `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
-| `tar-trapdoor-void_chuvash_kesle_z134` | Tar & Trapdoor v14 (track void_chuvash_kesle_z134) |  |
-| `tar-trapdoor-void_uyghur_satar_z134` | Tar & Trapdoor v14 (track void_uyghur_satar_z134) |  |
+| `tar-trapdoor-void_chuvash_kesle_z135` | Tar & Trapdoor v15 (track void_chuvash_kesle_z135) |  |
+| `tar-trapdoor-void_uyghur_satar_z135` | Tar & Trapdoor v15 (track void_uyghur_satar_z135) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v12 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v12 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v12 (track boombap_snare_crack909) |  |
 | `tin-roof-seance-boombap_snare_vinylsim` | Tin-Roof Seance v12 (track boombap_snare_vinylsim) |  |
 | `tin-roof-seance-cellar_sub_acetate` | Tin-Roof Seance v12 (track cellar_sub_acetate) |  |
 | `tin-roof-seance-cellar_vinyl_air_bed` | Tin-Roof Seance v12 (track cellar_vinyl_air_bed) |  |
-| `tin-roof-seance-hook_khmer_krapeu_z134` | Tin-Roof Seance v22 (track hook_khmer_krapeu_z134) |  |
+| `tin-roof-seance-hook_khmer_krapeu_z135` | Tin-Roof Seance v23 (track hook_khmer_krapeu_z135) |  |
 | `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v12 (track library_cp70_mirage) |  |
 | `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v12 (track noir_gibsonl5_deco) |  |
 | `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v12 (track reddi_analogheat_tubepre_bass) |  |
 | `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v12 (track seance_esraj_shallowwater) |  |
 | `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v12 (track seance_gambang_drops) |  |
-| `tin-roof-seance-seance_luzon_tongali_z134` | Tin-Roof Seance v22 (track seance_luzon_tongali_z134) |  |
-| `tin-roof-seance-seance_rara_segon_z134` | Tin-Roof Seance v22 (track seance_rara_segon_z134) |  |
-| `tin-roof-seance-seance_uyghur_dutar_z134` | Tin-Roof Seance v22 (track seance_uyghur_dutar_z134) |  |
-| `tin-roof-seance-switch_chuvash_parappan_z134` | Tin-Roof Seance v22 (track switch_chuvash_parappan_z134) |  |
+| `tin-roof-seance-seance_luzon_tongali_z135` | Tin-Roof Seance v23 (track seance_luzon_tongali_z135) |  |
+| `tin-roof-seance-seance_rara_segon_z135` | Tin-Roof Seance v23 (track seance_rara_segon_z135) |  |
+| `tin-roof-seance-seance_uyghur_dutar_z135` | Tin-Roof Seance v23 (track seance_uyghur_dutar_z135) |  |
+| `tin-roof-seance-switch_chuvash_parappan_z135` | Tin-Roof Seance v23 (track switch_chuvash_parappan_z135) |  |
 | `tin-roof-seance-switch_lautenwerck_t5quote` | Tin-Roof Seance v12 (track switch_lautenwerck_t5quote) |  |
 | `tin-roof-seance-switch_pianet_sp1200` | Tin-Roof Seance v12 (track switch_pianet_sp1200) |  |
 | `tin-roof-seance-tinroof_sasando_warped` | Tin-Roof Seance v12 (track tinroof_sasando_warped) |  |

@@ -1,0 +1,29 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "14000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "lanna": {
+     "bite": 0.5,
+     "kind": "klongsabat",
+     "lanna": 0.54,
+     "spread": 0.5,
+     "sustain": 0.44,
+     "teak": 0.52,
+     "temple": 0.32
+    },
+    "type": "lanna"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (12 Dec 2026) from Tar & Trapdoor v15 (track void_chuvash_kesle_z135): every extends and override resolved, so it stands by itself."
+}
