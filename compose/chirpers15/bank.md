@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-assam-pepa-chop` | Cobweb Vinyl v32 (track cobweb-assam-pepa-chop) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
-| `cobweb-vinyl-cobweb-lanna-lozi-dubchop` | Cobweb Vinyl v32 (track cobweb-lanna-lozi-dubchop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
-| `cobweb-vinyl-cobweb-lanna-salo-vinylradio` | Cobweb Vinyl v32 (track cobweb-lanna-salo-vinylradio) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
-| `cobweb-vinyl-cobweb-lozi-silimba-chop` | Cobweb Vinyl v32 (track cobweb-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
-| `cobweb-vinyl-cobweb-sami-fadno-walkie` | Cobweb Vinyl v32 (track cobweb-sami-fadno-walkie) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
-| `cobweb-vinyl-cobweb-toraja-gesok-mediumwave` | Cobweb Vinyl v32 (track cobweb-toraja-gesok-mediumwave) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
+| `cobweb-vinyl-cobweb-guarani-gualambau-vinylradio` | Cobweb Vinyl v33 (track cobweb-guarani-gualambau-vinylradio) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
+| `cobweb-vinyl-cobweb-guarani-mimby-walkie` | Cobweb Vinyl v33 (track cobweb-guarani-mimby-walkie) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
+| `cobweb-vinyl-cobweb-guarani-sindh-odisha-dubchop` | Cobweb Vinyl v33 (track cobweb-guarani-sindh-odisha-dubchop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
+| `cobweb-vinyl-cobweb-odisha-bansi-chop` | Cobweb Vinyl v33 (track cobweb-odisha-bansi-chop) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
+| `cobweb-vinyl-cobweb-odisha-kendara-mediumwave` | Cobweb Vinyl v33 (track cobweb-odisha-kendara-mediumwave) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
+| `cobweb-vinyl-cobweb-sindh-danburo-chop` | Cobweb Vinyl v33 (track cobweb-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -96,13 +96,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-dobro-slide` | Moth-Eaten Velvet v18 (track swamp-dobro-slide) |  |
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
-| `moth-eaten-velvet-velvet-assam-pepa-dubcast` | Moth-Eaten Velvet v30 (track velvet-assam-pepa-dubcast) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-lanna-lozi-swampchop` | Moth-Eaten Velvet v30 (track velvet-lanna-lozi-swampchop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
-| `moth-eaten-velvet-velvet-lanna-salo-vinylradio` | Moth-Eaten Velvet v30 (track velvet-lanna-salo-vinylradio) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
-| `moth-eaten-velvet-velvet-lozi-silimba-chop` | Moth-Eaten Velvet v30 (track velvet-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
-| `moth-eaten-velvet-velvet-sami-fadno-chop` | Moth-Eaten Velvet v30 (track velvet-sami-fadno-chop) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
-| `moth-eaten-velvet-velvet-toraja-gesok-mediumwave` | Moth-Eaten Velvet v30 (track velvet-toraja-gesok-mediumwave) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
+| `moth-eaten-velvet-velvet-guarani-gualambau-vinylradio` | Moth-Eaten Velvet v31 (track velvet-guarani-gualambau-vinylradio) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
+| `moth-eaten-velvet-velvet-guarani-mimby-chop` | Moth-Eaten Velvet v31 (track velvet-guarani-mimby-chop) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
+| `moth-eaten-velvet-velvet-guarani-sindh-odisha-swampchop` | Moth-Eaten Velvet v31 (track velvet-guarani-sindh-odisha-swampchop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
+| `moth-eaten-velvet-velvet-odisha-bansi-dubcast` | Moth-Eaten Velvet v31 (track velvet-odisha-bansi-dubcast) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
+| `moth-eaten-velvet-velvet-odisha-kendara-mediumwave` | Moth-Eaten Velvet v31 (track velvet-odisha-kendara-mediumwave) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
+| `moth-eaten-velvet-velvet-sindh-danburo-chop` | Moth-Eaten Velvet v31 (track velvet-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
