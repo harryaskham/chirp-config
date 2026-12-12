@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "chirpers15-t5 v23 ('Bramble & Brass') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) \u2014 built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
+  "about": "chirpers15-t5 v24 ('Bramble & Brass') on live z129 pin d5797ca8 (compositional upgrade adding 20th dark gated burma-pattala + tsonga-mbila crate-chop dialogue with S3 3:7 Bb-Lydian-Aug interlock through warpedvinyl + 900 Hz LP cellar filter & lifting photoans floor; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) \u2014 built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering 92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass (ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & Thai ranat mallets, cumbus banjo-oud, tangentpiano quoting t3's Velvet Swamp motif in S4, 1958 Photo-ANS glass-plate swells, 1922 Ampico tack-felt chops, singing-flame glassharp pyrophone pipes, Maori polynesia koauau flutes, microsynth synthpedal grit, and Acoustic-360 / REDDI / Compex / SP-303 crunch.",
   "event_stable": true,
   "tempo": [
     {
@@ -629,7 +629,7 @@
     },
     {
       "name": "soviet-photoans-glass",
-      "gain": "-7.2dB",
+      "gain": "-5.2dB",
       "pan": -0.28,
       "auto": {
         "res": {
@@ -859,6 +859,101 @@
         ]
       },
       "score": "R/45.62b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b C#5/0.468b@0.60 R/0.572b Bb4/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b G#4/0.468b@0.60 R/0.572b F4/0.312b@0.60 R/0.348b D4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b A4/0.312b@0.60 R/0.348b G#4/0.416b@0.60 R/10.614b F#4/0.85b@0.48 R/13.15b Bb4/0.85b@0.48 R/13.15b C5/0.85b@0.48 R/80.42b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b D5/0.468b@0.60 R/0.572b C#5/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/48.264b"
+    },
+    {
+      "name": "bramble-burma-pattala-tsonga-mbila-brasschop",
+      "gain": "-4.8dB",
+      "pan": -0.24,
+      "auto": {
+        "sw": {
+          "points": [
+            [
+              "0b",
+              0.24
+            ],
+            [
+              "32b",
+              0.62
+            ],
+            [
+              "96b",
+              0.72
+            ],
+            [
+              "138b",
+              0.78
+            ],
+            [
+              "202b",
+              0.66
+            ],
+            [
+              "266b",
+              0.3
+            ],
+            [
+              "298b",
+              0.2
+            ]
+          ]
+        }
+      },
+      "patch": {
+        "extends": "burma-pattala",
+        "synth": {
+          "layers": [
+            {
+              "type": "burma",
+              "level": 0.64,
+              "burma": {
+                "kind": "pattala",
+                "mandalay": 0.36,
+                "sustain": 0.4,
+                "spread": 0.46,
+                "hsaing": {
+                  "value": 0.36,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.2
+                    }
+                  ]
+                },
+                "bite": 0.42,
+                "teak": 0.56
+              }
+            },
+            {
+              "type": "tsonga",
+              "level": 0.52,
+              "tsonga": {
+                "kind": "mbila",
+                "limpopo": {
+                  "value": 0.36,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.18
+                    }
+                  ]
+                },
+                "buzz": 0.44,
+                "bite": 0.42,
+                "calabash": 0.56,
+                "sustain": 0.38,
+                "spread": 0.44
+              }
+            }
+          ],
+          "amp": "a=2ms d=95ms s=0.35 r=80ms"
+        },
+        "fx": [
+          "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
+          "filter kind=hp cutoff=130Hz",
+          "filter kind=lp cutoff=900Hz"
+        ]
+      },
+      "score": "R/11.5b D3,A3/0.28b@0.64 R/15.72b G#3,C#4/0.26b@0.60 R/9.62b F3,G#3/0.24b@0.78 R/2b E3/0.22b@0.72 R/5.78b D3,A3/0.24b@0.80 R/1.52b C#4/0.22b@0.72 R/5.28b Bb3/0.22b@0.74 R/1.52b A3,D4/0.26b@0.82 R/6.5b G#3,C#4/0.24b@0.78 R/1.93b D3/0.22b@0.74 R/5.61b F3,G#3/0.24b@0.78 R/2b E3/0.22b@0.72 R/5.78b D3,A3/0.24b@0.80 R/1.52b C#4/0.22b@0.72 R/5.28b Bb3/0.22b@0.74 R/1.52b A3,D4/0.26b@0.82 R/6.5b G#3,C#4/0.24b@0.78 R/1.93b D3/0.22b@0.74 R/1.73b Bb3/0.26b@0.72 R/2.74b D4/0.26b@0.62 R/2.74b F#4/0.26b@0.72 R/2.74b A4/0.26b@0.62 R/2.74b E4/0.26b@0.72 R/2.74b C4/0.26b@0.62 R/2.74b G#3/0.26b@0.72 R/2.74b D4/0.26b@0.62 R/2.74b F#4/0.26b@0.72 R/2.74b Bb3/0.26b@0.62 R/2.74b E4/0.26b@0.72 R/2.74b C4/0.26b@0.62 R/12.74b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/6.26b Eb3,A3/0.24b@0.84 R/2.01b D3/0.22b@0.78 R/5.78b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/6.26b Eb3,A3/0.24b@0.84 R/2.01b D3/0.22b@0.78 R/5.78b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/5.89b Bb3/0.22b@0.70 R/1.52b A3,D4/0.26b@0.77 R/6.5b G#3,C#4/0.24b@0.73 R/1.93b D3/0.22b@0.70 R/5.61b F3,G#3/0.24b@0.73 R/2b E3/0.22b@0.68 R/5.78b D3,A3/0.24b@0.75 R/1.52b C#4/0.22b@0.68 R/5.28b Bb3/0.22b@0.70 R/1.52b A3,D4/0.26b@0.77 R/6.5b G#3,C#4/0.24b@0.73 R/1.93b D3/0.22b@0.70 R/5.61b F3,G#3/0.24b@0.73 R/2b E3/0.22b@0.68 R/5.78b D3,A3/0.24b@0.75 R/1.52b C#4/0.22b@0.68 R/3.9b D3,A3/0.28b@0.54 R/9.72b F3,G#3/0.26b@0.40 R/18.24b"
     },
     {
       "name": "bramble-vinyl-bed",

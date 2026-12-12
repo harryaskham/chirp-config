@@ -501,6 +501,56 @@ def build_song() -> dict:
     def to_crate(s: str) -> str:
         return s.replace("D3", "D2").replace("F#4", "F#2").replace("A4", "A#2")
 
+    # 20th track: dark gated burma-pattala + tsonga-mbila crate-chop voice (900 Hz cellar LP, S3 3:7 interlock)
+    t_brasschop = Lane()
+    # S1 (0..32b, D Hungarian Minor): 2 dusty brass-crate knocks
+    t_brasschop.seek(S1 + 11.5)
+    t_brasschop.add("D3,A3", 0.28, 0.64)
+    t_brasschop.seek(S1 + 27.5)
+    t_brasschop.add("G#3,C#4", 0.26, 0.60)
+    # S2 (32..96b, 4/4 D Hungarian Minor, 92 bpm): sparse odd-bar head-snap answers
+    s2_stabs = [
+        [(1.38, "F3,G#3", 0.24, 0.78), (3.62, "E3", 0.22, 0.72)],
+        [(1.62, "D3,A3", 0.24, 0.80), (3.38, "C#4", 0.22, 0.72)],
+        [(0.88, "Bb3", 0.22, 0.74), (2.62, "A3,D4", 0.26, 0.82)],
+        [(1.38, "G#3,C#4", 0.24, 0.78), (3.55, "D3", 0.22, 0.74)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2) % 4]:
+            t_brasschop.seek(b0 + off)
+            t_brasschop.add(pt, d, v)
+    # S3 (96..138b, 7/4 Bb Lydian-Aug, 6 bars x 7b = 42b): crisp 3-against-7 hardwood interlock
+    s3_notes = ["Bb3", "D4", "F#4", "A4", "E4", "C4", "G#3", "D4", "F#4", "Bb3", "E4", "C4"]
+    for k in range(12):
+        b0 = S3 + 1.5 + k * 3.0
+        if b0 + 0.35 > S4 - 1.5:
+            break
+        t_brasschop.seek(b0)
+        t_brasschop.add(s3_notes[k % len(s3_notes)], 0.26, 0.72 if k % 2 == 0 else 0.62)
+    # S4 (138..202b, 4/4 G Minor-9th beat-switch): odd-bar syncopated chops answering tangentpiano
+    s4_chops = [
+        [(1.50, "G3,A3", 0.24, 0.82), (3.25, "F3", 0.22, 0.76)],
+        [(0.75, "Bb3,D4", 0.24, 0.78), (2.75, "C4", 0.24, 0.74)],
+        [(1.25, "Eb3,A3", 0.24, 0.84), (3.50, "D3", 0.22, 0.78)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S4 + bar * 4.0
+        for off, pt, d, v in s4_chops[(bar // 2) % 3]:
+            t_brasschop.seek(b0 + off)
+            t_brasschop.add(pt, d, v)
+    # S5 (202..266b, 4/4 D Hungarian Minor reprise): sparse odd-bar answers
+    for bar in range(1, 16, 2):
+        b0 = S5 + bar * 4.0
+        for off, pt, d, v in s2_stabs[(bar // 2 + 2) % 4]:
+            t_brasschop.seek(b0 + off)
+            t_brasschop.add(pt, d, v * 0.94)
+    # S6 (266..298b, half-speed tape-drag coda): 2 dying knocks, clean silence well before END
+    t_brasschop.seek(S6 + 3.5)
+    t_brasschop.add("D3,A3", 0.28, 0.54)
+    t_brasschop.seek(S6 + 13.5)
+    t_brasschop.add("F3,G#3", 0.26, 0.40)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -511,7 +561,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v23 ('Bramble & Brass') on live z129 pin d5797ca8 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v24 ('Bramble & Brass') on live z129 pin d5797ca8 (compositional upgrade adding 20th dark gated burma-pattala + tsonga-mbila crate-chop dialogue with S3 3:7 Bb-Lydian-Aug interlock through warpedvinyl + 900 Hz LP cellar filter & lifting photoans floor; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -794,7 +844,7 @@ def build_song() -> dict:
             },
             {
                 "name": "soviet-photoans-glass",
-                "gain": "-7.2dB",
+                "gain": "-5.2dB",
                 "pan": -0.28,
                 "auto": {"res": {"points": pts_list([(0, 0.42), (112, 0.86), (274, 0.50)])}},
                 "patch": {
@@ -911,6 +961,28 @@ def build_song() -> dict:
                     ],
                 },
                 "score": t_melo.finish(),
+            },
+            {
+                "name": "bramble-burma-pattala-tsonga-mbila-brasschop",
+                "gain": "-4.8dB",
+                "pan": -0.24,
+                "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
+                "patch": {
+                    "extends": "burma-pattala",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.64, "burma": {"kind": "pattala", "mandalay": 0.36, "sustain": 0.40, "spread": 0.46, "hsaing": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "teak": 0.56}},
+                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "buzz": 0.44, "bite": 0.42, "calabash": 0.56, "sustain": 0.38, "spread": 0.44}},
+                        ],
+                        "amp": "a=2ms d=95ms s=0.35 r=80ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
+                        "filter kind=hp cutoff=130Hz",
+                        "filter kind=lp cutoff=900Hz",
+                    ],
+                },
+                "score": t_brasschop.finish(),
             },
             {
                 "name": "bramble-vinyl-bed",
