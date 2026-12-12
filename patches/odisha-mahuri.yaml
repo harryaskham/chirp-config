@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Odia conical double-reed ceremonial temple shawm (odisha/mahuri)",
+  "synth": {
+    "layers": [
+      {
+        "type": "odisha",
+        "odisha": {
+          "kind": "mahuri",
+          "konark": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "odissi": 0.58,
+          "bite": 0.56,
+          "puri": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara)",
+  "synth": {
+    "layers": [
+      {
+        "type": "odisha",
+        "odisha": {
+          "kind": "kendara",
+          "konark": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "odissi": 0.56,
+          "bite": 0.54,
+          "puri": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

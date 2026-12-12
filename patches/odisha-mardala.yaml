@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Odia asymmetric jackfruit-wood and rice-paste Odissi temple barrel drum (odisha/mardala)",
+  "synth": {
+    "layers": [
+      {
+        "type": "odisha",
+        "odisha": {
+          "kind": "mardala",
+          "konark": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "odissi": 0.54,
+          "bite": 0.58,
+          "puri": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

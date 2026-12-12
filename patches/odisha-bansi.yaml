@@ -1,0 +1,20 @@
+{
+  "about": "Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi)",
+  "synth": {
+    "layers": [
+      {
+        "type": "odisha",
+        "odisha": {
+          "kind": "bansi",
+          "konark": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "odissi": 0.56,
+          "bite": 0.56,
+          "puri": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

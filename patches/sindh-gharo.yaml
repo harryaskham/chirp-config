@@ -1,0 +1,20 @@
+{
+  "about": "Indus Valley Sindhi tuned baked-clay water-pitcher and hammered brass-ring idiophone (sindh/gharo)",
+  "synth": {
+    "layers": [
+      {
+        "type": "sindh",
+        "sindh": {
+          "kind": "gharo",
+          "bhit": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "indus": 0.6,
+          "bite": 0.62,
+          "latif": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}
