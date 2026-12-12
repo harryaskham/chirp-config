@@ -459,18 +459,30 @@ def build_song() -> dict:
     # 21st voice: continuous 5:4 & 5:7 (2.5-beat / 10-sixteenth) baul-dotara + papua-susap polymeter cycle
     t_poly = Lane()
 
-    def add_poly25(seg_start: float, seg_end: float, notes: list[str], v_hi: float = 0.94) -> None:
+    def add_poly25(
+        seg_start: float,
+        seg_end: float,
+        notes: list[str],
+        v_hi: float = 0.94,
+        dyads: list[str] | None = None,
+    ) -> None:
         pos = seg_start
         idx = 0
         while pos + 1.75 <= seg_end:
             bar_i = int((pos - seg_start) // 4.0)
             vel = v_hi if (bar_i % 3 != 2) else v_hi - 0.10
-            dur = 0.58 if (idx % 3 == 0) else 0.85
+            dur = 0.62 if (idx % 3 == 0) else 0.85
             t_poly.seek(pos)
-            t_poly.add(notes[(idx + bar_i) % len(notes)], dur, vel if idx % 2 == 0 else vel - 0.08)
+            if dyads and idx % 4 == 0:
+                t_poly.add(dyads[(idx // 4 + bar_i) % len(dyads)], dur, min(0.96, vel + 0.02))
+            else:
+                t_poly.add(notes[(idx + bar_i) % len(notes)], dur, vel if idx % 2 == 0 else vel - 0.08)
             if (idx + bar_i) % 4 != 3:
                 t_poly.seek(pos + 1.25)
-                t_poly.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.66)
+                t_poly.add(notes[(idx + 3 + bar_i) % len(notes)], 0.45, 0.68)
+                if idx % 6 == 2 and pos + 2.15 <= seg_end:
+                    t_poly.seek(pos + 1.75)
+                    t_poly.add(notes[(idx + 5 + bar_i) % len(notes)], 0.35, 0.60)
             pos += 2.5
             idx += 1
 
@@ -478,18 +490,33 @@ def build_song() -> dict:
     add_poly25(S1 + 32.0, S2 - 1.0, ["A4", "C5", "D5", "F5", "E5", "C5", "B4", "G4"], 0.90)
     # S2 (beats 64..119): 5:7 A-Aeolian chamber canon
     add_poly25(S2 + 0.5, S3 - 1.0, ["A4", "C5", "E5", "D5", "G5", "E5", "B4", "C5"], 0.92)
-    # S3 (beats 120..183): 5:4 D-Mixolydian scherzo polymeter
-    add_poly25(S3 + 0.5, S4 - 1.0, ["D5", "F#5", "A5", "G5", "E5", "C5", "B4", "A4"], 0.94)
-    # S4 hushed F-Lydian sanctuary glints
-    for b_off, pt in [(6.0, "C5"), (15.0, "B4"), (24.0, "A4"), (33.0, "G4"), (40.5, "E5")]:
+    # S3 (beats 120..183): 5:4 D-Mixolydian scherzo polymeter with accented fifth dyads
+    add_poly25(
+        S3 + 0.5, S4 - 1.0,
+        ["D5", "F#5", "A5", "G5", "E5", "C5", "B4", "A4"], 0.94,
+        dyads=["D5,A5", "F#5,C#6", "G5,D6", "E5,B5"],
+    )
+    # S4 hushed F-Lydian sanctuary glints with #4 (B4) and 9th (G5) bell answers
+    for b_off, pt, v in [
+        (5.5, "C5", 0.52), (10.5, "B4", 0.44), (15.0, "A4", 0.52),
+        (21.0, "G5", 0.46), (25.5, "E5", 0.50), (33.0, "B4,F5", 0.48), (40.5, "E5", 0.54),
+    ]:
         t_poly.seek(S4 + b_off)
-        t_poly.add(pt, 1.50, 0.52)
-    # S5 (beats 232..287): 5:7 transposed canon reprise
-    add_poly25(S5 + 0.5, S6 - 1.0, ["D5", "F5", "A5", "G5", "C5", "E5", "D5", "B4"], 0.92)
-    # S6 (beats 288..336): 5:4 Atlas coda polymeter + unison ring-out
-    add_poly25(S6 + 0.5, S6 + 46.5, ["A4", "C5", "D5", "F5", "G5", "E5", "C5", "B4"], 0.92)
+        t_poly.add(pt, 1.50, v)
+    # S5 (beats 232..287): 5:7 transposed canon reprise with open fifths
+    add_poly25(
+        S5 + 0.5, S6 - 1.0,
+        ["D5", "F5", "A5", "G5", "C5", "E5", "D5", "B4"], 0.92,
+        dyads=["D5,A5", "F5,C6", "A5,E6", "C5,G5"],
+    )
+    # S6 (beats 288..336): 5:4 Atlas coda polymeter + resonant D-Dorian ring-out
+    add_poly25(
+        S6 + 0.5, S6 + 46.5,
+        ["A4", "C5", "D5", "F5", "G5", "E5", "C5", "B4"], 0.92,
+        dyads=["D5,A5", "F5,C6", "G5,D6", "A4,E5"],
+    )
     t_poly.seek(S6 + 48)
-    t_poly.add("A4,D5", 8.0, 0.60)
+    t_poly.add("A4,D5,F5", 8.0, 0.62)
 
     return {
         "meta": {
@@ -499,10 +526,11 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v52 (live z133 pin 703e1824): rolls all 21 acoustic tracks onto all 15/15 "
-            "newly live z133 modes across udmurt-* x5 (krez, kubyz, dumbyr, chipchirgan, tangyra via "
-            "extends), ituri x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and dagomba x5 (gungon, "
-            "brekete, kologo, goje, dawuro) with 0 legacy layers, deploying all 5 calibrated udmurt patches."
+            "Demo Tape t1 v53 (live z133 pin 703e1824): D-Dorian Atlas across all 15/15 live z133 "
+            "library patches via extends (udmurt-* x5, ituri-* x5, dagomba-* x5; 0 legacy layers). "
+            "Expands the 5:4 / 5:7 polymetric Atlas counterpoint with fifth dyads and 3/8 echo pickups "
+            "in S3/S5/S6 plus #4/9th sanctuary glints in S4, while clearing 250-1400 Hz mid buildup and "
+            "opening 3k-15k upper air for tighter album cohesion."
         ),
         "event_stable": True,
         "tempo": [
@@ -537,6 +565,7 @@ def build_song() -> dict:
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (364, 0.45)])}},
                 "patch": {
+                    "extends": "dagomba-kologo",
                     "synth": {
                         "layers": [{
                             "type": "dagomba",
@@ -568,6 +597,7 @@ def build_song() -> dict:
                 "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
+                    "extends": "ituri-ngombi",
                     "synth": {
                         "layers": [
                             {"type": "ituri", "level": 0.60, "ituri": {"kind": "ngombi", "congo": 0.42, "sustain": 0.62, "spread": 0.54, "hocket": 0.52, "bite": 0.48, "canopy": 0.56}},
@@ -584,6 +614,7 @@ def build_song() -> dict:
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (140, 0.78), (270, 0.76), (364, 0.40)])}},
                 "patch": {
+                    "extends": "dagomba-kologo",
                     "synth": {
                         "layers": [{
                             "type": "dagomba",
@@ -623,6 +654,7 @@ def build_song() -> dict:
                 "pan": 0.14,
                 "auto": {"bw": {"points": pts_list([(0, 0.35), (140, 0.74), (260, 0.40), (364, 0.64)])}},
                 "patch": {
+                    "extends": "ituri-molimo",
                     "synth": {
                         "layers": [{
                             "type": "ituri",
@@ -638,6 +670,7 @@ def build_song() -> dict:
                 "gain": "-6.0dB",
                 "pan": -0.20,
                 "patch": {
+                    "extends": "dagomba-brekete",
                     "synth": {
                         "layers": [{"type": "dagomba", "dagomba": {"kind": "brekete", "savanna": 0.42, "sustain": 0.60, "spread": 0.56, "tamale": 0.52, "bite": 0.48, "calabash": 0.56}}],
                         "amp": "a=8ms d=170ms s=0.78 r=165ms",
@@ -651,6 +684,7 @@ def build_song() -> dict:
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (150, 0.76), (280, 0.42), (364, 0.45)])}},
                 "patch": {
+                    "extends": "ituri-limbindi",
                     "synth": {
                         "layers": [{
                             "type": "ituri",
@@ -667,6 +701,7 @@ def build_song() -> dict:
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (150, 0.76), (300, 0.74), (364, 0.40)])}},
                 "patch": {
+                    "extends": "dagomba-goje",
                     "synth": {
                         "layers": [{
                             "type": "dagomba",
@@ -695,6 +730,7 @@ def build_song() -> dict:
                 "gain": "-5.0dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "ituri-hindewhu",
                     "synth": {
                         "layers": [{"type": "ituri", "ituri": {"kind": "hindewhu", "congo": 0.42, "sustain": 0.58, "spread": 0.54, "hocket": 0.52, "bite": 0.52, "canopy": 0.56}}],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
@@ -707,6 +743,7 @@ def build_song() -> dict:
                 "gain": "-6.6dB",
                 "pan": 0.32,
                 "patch": {
+                    "extends": "dagomba-dawuro",
                     "synth": {
                         "layers": [{"type": "dagomba", "dagomba": {"kind": "dawuro", "savanna": 0.42, "sustain": 0.56, "spread": 0.54, "tamale": 0.52, "bite": 0.52, "calabash": 0.56}}],
                         "amp": "a=4ms d=160ms s=0.74 r=155ms",
@@ -769,6 +806,7 @@ def build_song() -> dict:
                 "gain": "-3.5dB",
                 "pan": 0.42,
                 "patch": {
+                    "extends": "ituri-mongungu",
                     "synth": {
                         "layers": [
                             {"type": "ituri", "level": 0.64, "ituri": {"kind": "mongungu", "congo": 0.42, "sustain": 0.52, "spread": 0.56, "hocket": 0.52, "bite": 0.52, "canopy": 0.54}},
@@ -785,7 +823,7 @@ def build_song() -> dict:
                 "gain": "-5.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "udmurt-dumbyr",
+                    "extends": "dagomba-gungon",
                     "synth": {
                         "layers": [
                             {"type": "udmurt", "level": 0.60, "udmurt": {"kind": "dumbyr", "kama": 0.54, "spruce": 0.52, "bite": 0.52, "izhevsk": 0.54, "sustain": 0.58, "spread": 0.42}},
@@ -847,16 +885,17 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-1.2dB",
+                "gain gain=+0.4dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=185Hz gain=+14.5dB",
+                "filter kind=lowshelf cutoff=185Hz gain=+13.0dB",
                 "filter kind=peak cutoff=71Hz q=1.90 gain=-9.5dB",
-                "filter kind=peak cutoff=250Hz q=0.70 gain=+2.6dB",
-                "filter kind=peak cutoff=342Hz q=4.50 gain=-4.5dB",
-                "filter kind=peak cutoff=749Hz q=4.50 gain=-6.0dB",
-                "filter kind=peak cutoff=2350Hz q=0.75 gain=-7.8dB",
-                "filter kind=highshelf cutoff=4000Hz gain=-11.8dB",
-                "filter kind=highshelf cutoff=8500Hz gain=-4.2dB",
+                "filter kind=peak cutoff=260Hz q=0.75 gain=-2.6dB",
+                "filter kind=peak cutoff=342Hz q=3.20 gain=-4.8dB",
+                "filter kind=peak cutoff=641Hz q=1.10 gain=-6.8dB",
+                "filter kind=peak cutoff=1250Hz q=1.20 gain=-2.8dB",
+                "filter kind=peak cutoff=2350Hz q=0.75 gain=-4.6dB",
+                "filter kind=highshelf cutoff=4000Hz gain=-8.0dB",
+                "filter kind=highshelf cutoff=8500Hz gain=-2.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
