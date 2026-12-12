@@ -1,0 +1,20 @@
+{
+  "about": "Struck Colombian bamboo tube zither beaten with twin sticks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "choco",
+        "choco": {
+          "kind": "carangano",
+          "pacifico": 0.4,
+          "sustain": 0.62,
+          "spread": 0.62,
+          "currulao": 0.6,
+          "bite": 0.58,
+          "palm": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 70ms 0.66 150ms"
+  }
+}

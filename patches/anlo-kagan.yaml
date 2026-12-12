@@ -1,0 +1,20 @@
+{
+  "about": "High taut-skin narrow open-bottom Anlo-Ewe offbeat accent drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "anlo",
+        "anlo": {
+          "kind": "kagan",
+          "volta": 0.4,
+          "sustain": 0.6,
+          "spread": 0.62,
+          "agbadza": 0.6,
+          "bite": 0.6,
+          "stave": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 65ms 0.64 140ms"
+  }
+}

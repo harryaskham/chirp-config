@@ -1,0 +1,20 @@
+{
+  "about": "Forged-iron Anlo-Ewe double conical timeline bell.",
+  "synth": {
+    "layers": [
+      {
+        "type": "anlo",
+        "anlo": {
+          "kind": "gankogui",
+          "volta": 0.38,
+          "sustain": 0.58,
+          "spread": 0.64,
+          "agbadza": 0.6,
+          "bite": 0.62,
+          "stave": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 60ms 0.60 130ms"
+  }
+}

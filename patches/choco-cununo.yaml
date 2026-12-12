@@ -1,0 +1,20 @@
+{
+  "about": "Conical Colombian Pacific palm-wood hand drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "choco",
+        "choco": {
+          "kind": "cununo",
+          "pacifico": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "currulao": 0.6,
+          "bite": 0.58,
+          "palm": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 75ms 0.68 160ms"
+  }
+}

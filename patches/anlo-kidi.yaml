@@ -1,0 +1,20 @@
+{
+  "about": "Mid-pitched Anlo-Ewe double-stick conversing tenor drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "anlo",
+        "anlo": {
+          "kind": "kidi",
+          "volta": 0.44,
+          "sustain": 0.66,
+          "spread": 0.6,
+          "agbadza": 0.58,
+          "bite": 0.56,
+          "stave": 0.62
+        }
+      }
+    ],
+    "amp": "2ms 85ms 0.70 180ms"
+  }
+}

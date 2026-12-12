@@ -1,0 +1,20 @@
+{
+  "about": "Yemeni/Omani skin-bellied carved short-necked wooden lute.",
+  "synth": {
+    "layers": [
+      {
+        "type": "khaleeji",
+        "khaleeji": {
+          "kind": "qanbus",
+          "dhow": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "fijri": 0.58,
+          "bite": 0.56,
+          "pearl": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

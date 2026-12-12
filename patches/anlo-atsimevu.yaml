@@ -1,0 +1,20 @@
+{
+  "about": "Tall leaning Anlo-Ewe master barrel drum played with stick and bare hand.",
+  "synth": {
+    "layers": [
+      {
+        "type": "anlo",
+        "anlo": {
+          "kind": "atsimevu",
+          "volta": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "agbadza": 0.58,
+          "bite": 0.54,
+          "stave": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

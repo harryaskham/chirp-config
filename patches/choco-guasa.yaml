@@ -1,0 +1,20 @@
+{
+  "about": "Hollow bamboo tube shaker pierced with palm thorns and filled with achira seeds.",
+  "synth": {
+    "layers": [
+      {
+        "type": "choco",
+        "choco": {
+          "kind": "guasa",
+          "pacifico": 0.38,
+          "sustain": 0.58,
+          "spread": 0.64,
+          "currulao": 0.6,
+          "bite": 0.62,
+          "palm": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 60ms 0.60 130ms"
+  }
+}

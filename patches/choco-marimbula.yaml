@@ -1,0 +1,20 @@
+{
+  "about": "Large Afro-Pacific wooden box lamellophone bass with sprung iron blades.",
+  "synth": {
+    "layers": [
+      {
+        "type": "choco",
+        "choco": {
+          "kind": "marimbula",
+          "pacifico": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "currulao": 0.58,
+          "bite": 0.54,
+          "palm": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

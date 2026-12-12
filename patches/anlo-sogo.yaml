@@ -1,0 +1,20 @@
+{
+  "about": "Mid-low closed-bottom Anlo-Ewe barrel supporting drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "anlo",
+        "anlo": {
+          "kind": "sogo",
+          "volta": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "agbadza": 0.6,
+          "bite": 0.58,
+          "stave": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 75ms 0.68 160ms"
+  }
+}

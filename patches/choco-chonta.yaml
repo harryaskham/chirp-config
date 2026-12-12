@@ -1,0 +1,20 @@
+{
+  "about": "Pacific Colombian marimba de chonta (hardened palm bars over bamboo resonators).",
+  "synth": {
+    "layers": [
+      {
+        "type": "choco",
+        "choco": {
+          "kind": "chonta",
+          "pacifico": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "currulao": 0.58,
+          "bite": 0.56,
+          "palm": 0.62
+        }
+      }
+    ],
+    "amp": "3ms 95ms 0.74 200ms"
+  }
+}

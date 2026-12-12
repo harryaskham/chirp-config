@@ -1,0 +1,20 @@
+{
+  "about": "Bahraini/Omani pitched terracotta water-jar bass struck at mouth with open palm.",
+  "synth": {
+    "layers": [
+      {
+        "type": "khaleeji",
+        "khaleeji": {
+          "kind": "jahla",
+          "dhow": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "fijri": 0.58,
+          "bite": 0.54,
+          "pearl": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

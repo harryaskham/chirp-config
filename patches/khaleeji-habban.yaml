@@ -1,0 +1,20 @@
+{
+  "about": "Gulf twin-pipe goatskin bagpipe with reedy drone and chanter.",
+  "synth": {
+    "layers": [
+      {
+        "type": "khaleeji",
+        "khaleeji": {
+          "kind": "habban",
+          "dhow": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "fijri": 0.6,
+          "bite": 0.58,
+          "pearl": 0.6
+        }
+      }
+    ],
+    "amp": "10ms 100ms 0.76 210ms"
+  }
+}
