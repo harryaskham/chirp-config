@@ -964,3 +964,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v46 (live z133 pin `703e1824`, Draft 2 `1c22d41dcf490bc8`)
 - Rolled all 21 acoustic tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy layers).
 - Discarded Draft 1 (`06ce96bd1136b463`, 99.70/99.83 on distinct 0.863/0.857); Draft 2 retilted master EQ (taming 130-400 Hz z132 boosts, narrow notches at 749/1200 Hz, easing highshelf cuts) for 100.00/100.00, 0 ON THE EDGE, cohesion 2.68/2.69 dB, distinct 0.819/0.817, barvariety 100.0/100.0, polymeter 100.0/100.0 (3.84/3.70), crest 10.48/10.47 dB, last2s -240.0 dBFS, 0/22 buried (floor -19.8, next -18.3), modlint 0.
+
+### chirpers14-t5 v39 (live z133 pin `703e1824`, Draft 2 `2141add4ca60f842`)
+- Rolled all 22 acoustic tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy layers), keeping the S3b breakdown and 5-against-4 polymeter cycle.
+- Discarded Draft 1 (`86f2416771e049b6`, 99.84/99.84 on cohesion 3.09 dB); Draft 2 retilted master EQ (lifting 310/640 Hz body, trimming 2.6/7.2 kHz shimmer) for 100.00/100.00, 0 ON THE EDGE, cohesion 1.79/1.79 dB, distinct 0.498/0.491, recurrence 0.544/0.545, barvariety 85.8/86.9, crest 10.43/10.43 dB, last2s -240.0 dBFS, 0/23 buried (floor -20.0, next -18.5), modlint 0.
