@@ -1,0 +1,23 @@
+{
+  "about": "Northern Thai Lanna fretted hardwood plucked lute (type: lanna, kind: seung).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lanna",
+        "lanna": {
+          "kind": "seung",
+          "lanna": 0.56,
+          "teak": 0.58,
+          "bite": 0.54,
+          "temple": 0.46,
+          "sustain": 0.7,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=170ms s=0.72 r=165ms"
+  },
+  "fx": [
+    "gain gain=-1.6dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Zambezi forged-iron lamellaphone with shell buzzers on carved soundboard (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lozi",
+        "lozi": {
+          "kind": "kangombio",
+          "lozi": 0.58,
+          "calabash": 0.54,
+          "bite": 0.52,
+          "zambezi": 0.5,
+          "sustain": 0.72,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=2ms d=210ms s=0.74 r=180ms"
+  },
+  "fx": [
+    "gain gain=-2.1dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lanna",
+        "lanna": {
+          "kind": "salo",
+          "lanna": 0.56,
+          "teak": 0.58,
+          "bite": 0.5,
+          "temple": 0.48,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=12ms d=180ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=+0.4dB"
+  ]
+}

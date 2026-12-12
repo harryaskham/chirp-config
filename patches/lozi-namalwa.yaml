@@ -1,0 +1,23 @@
+{
+  "about": "Conical single-headed Barotse court friction and hand drum (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lozi",
+        "lozi": {
+          "kind": "namalwa",
+          "lozi": 0.56,
+          "calabash": 0.58,
+          "bite": 0.5,
+          "zambezi": 0.48,
+          "sustain": 0.68,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=10ms d=200ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=+3.2dB"
+  ]
+}

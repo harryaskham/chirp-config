@@ -1,0 +1,23 @@
+{
+  "about": "Double welded-iron Barotse royal herald clapperless bell (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lozi",
+        "lozi": {
+          "kind": "ngongi",
+          "lozi": 0.56,
+          "calabash": 0.54,
+          "bite": 0.52,
+          "zambezi": 0.5,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.76 r=185ms"
+  },
+  "fx": [
+    "gain gain=-0.1dB"
+  ]
+}

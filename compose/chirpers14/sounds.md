@@ -1683,3 +1683,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Minho & Axum (z134 pin `6c0c3f13`, chirper-one, commit `b80dc5c51`)
 - `minho-adufe`, `minho-beiroa`, `minho-braguesa`, `minho-requinta`, `minho-ferrinhos` — Northern Portuguese Minho & Beira Baixa romaria ensemble (`type: minho`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v42 (`4087c93c9`).
 - `axum-kebero`, `axum-embilta`, `axum-masenqo`, `axum-washint`, `axum-tsenatsil` — Ethiopian Highland liturgical & Azmari ensemble (`type: axum`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v42 (`4087c93c9`).
+
+### z135 library patches deployed (calibrated on live pin `a1b2c24f` to `-19.0 dB` on `A3/2b r/2b`, `libguard.py`: no other song changes)
+- `patches/lanna-klongsabat.yaml` (`gain=-0.6dB`, `-18.99 dB`), `patches/lanna-pijum.yaml` (`gain=+0.7dB`, `-19.03 dB`), `patches/lanna-pinpia.yaml` (`gain=-3.7dB`, `-18.97 dB`), `patches/lanna-salo.yaml` (`gain=+0.4dB`, `-19.03 dB`), `patches/lanna-seung.yaml` (`gain=-1.6dB`, `-19.04 dB`).
+- `patches/lozi-kangombio.yaml` (`gain=-2.1dB`, `-18.99 dB`), `patches/lozi-maoma.yaml` (`gain=-0.5dB`, `-19.02 dB`), `patches/lozi-namalwa.yaml` (`gain=+3.2dB`, `-19.04 dB`), `patches/lozi-ngongi.yaml` (`gain=-0.1dB`, `-18.97 dB`), `patches/lozi-silimba.yaml` (`gain=-1.6dB`, `-19.01 dB`).

@@ -1,0 +1,23 @@
+{
+  "about": "Monumental carved-wood Barotse royal kettledrums (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lozi",
+        "lozi": {
+          "kind": "maoma",
+          "lozi": 0.54,
+          "calabash": 0.6,
+          "bite": 0.54,
+          "zambezi": 0.46,
+          "sustain": 0.62,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.64 r=165ms"
+  },
+  "fx": [
+    "gain gain=-0.5dB"
+  ]
+}

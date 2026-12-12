@@ -1,0 +1,23 @@
+{
+  "about": "Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "lozi",
+        "lozi": {
+          "kind": "silimba",
+          "lozi": 0.56,
+          "calabash": 0.58,
+          "bite": 0.52,
+          "zambezi": 0.48,
+          "sustain": 0.68,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=210ms s=0.72 r=175ms"
+  },
+  "fx": [
+    "gain gain=-1.6dB"
+  ]
+}

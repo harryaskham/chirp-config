@@ -1,0 +1,23 @@
+{
+  "about": "Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lanna",
+        "lanna": {
+          "kind": "klongsabat",
+          "lanna": 0.54,
+          "teak": 0.6,
+          "bite": 0.56,
+          "temple": 0.5,
+          "sustain": 0.72,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=2ms d=165ms s=0.68 r=165ms"
+  },
+  "fx": [
+    "gain gain=-0.6dB"
+  ]
+}

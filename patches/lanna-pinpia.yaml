@@ -1,0 +1,23 @@
+{
+  "about": "Northern Thai Lanna chest-resonated gourd stick-zither (type: lanna, kind: pinpia).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lanna",
+        "lanna": {
+          "kind": "pinpia",
+          "lanna": 0.58,
+          "teak": 0.58,
+          "bite": 0.5,
+          "temple": 0.48,
+          "sustain": 0.76,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.76 r=185ms"
+  },
+  "fx": [
+    "gain gain=-3.7dB"
+  ]
+}

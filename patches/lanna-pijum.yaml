@@ -1,0 +1,23 @@
+{
+  "about": "Northern Thai Lanna free-reed bamboo mouth-pipe (type: lanna, kind: pijum).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lanna",
+        "lanna": {
+          "kind": "pijum",
+          "lanna": 0.54,
+          "teak": 0.56,
+          "bite": 0.5,
+          "temple": 0.48,
+          "sustain": 0.74,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "a=10ms d=175ms s=0.80 r=175ms"
+  },
+  "fx": [
+    "gain gain=+0.7dB"
+  ]
+}
