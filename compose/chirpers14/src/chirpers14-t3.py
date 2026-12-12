@@ -613,18 +613,18 @@ def build_song() -> dict:
         t_sde.seek(b0)
         for pt, d, v in ht_phrases[rep_i % 2]:
             t_sde.add(pt, d, v)
-    # S3 (220..332b, 7/8): expanded two-octave A-Lydian 5-against-7 dyad hocket
-    s3_chimes = ["A4", "C#5", "D#5", "E5", "G#5", "A5", "F#5", "B4", "E5", "D#5"]
-    s3_dyads = ["A4,E5", "C#5,G#5", "D#5,A5", "E5,B5"]
+    # S3 (220..332b, 7/8): expanded two-octave A-Lydian 5-against-7 bell dyad hocket
+    s3_chimes = ["A4", "C#5", "D#5", "E5", "G#5", "A5", "F#5", "B4", "E5", "D#5", "B5", "G#5"]
+    s3_dyads = ["A4,E5", "B4,F#5", "C#5,G#5", "D#5,A5", "E5,B5", "G#5,D#6"]
     for k in range(44):
         b0 = B_S3 + 0.75 + k * 2.5
         if b0 + 1.5 > B_S4 - 1.0:
             break
         t_sde.seek(b0)
-        note = s3_dyads[(k // 4) % len(s3_dyads)] if k % 4 == 0 else s3_chimes[k % len(s3_chimes)]
-        t_sde.add(note, 0.80 if k % 4 == 0 else 0.65, 0.78 if k % 2 == 0 else 0.64)
-        if k % 3 == 0 and b0 + 1.35 <= B_S4 - 1.0:
-            t_sde.add(s3_chimes[(k + 3) % len(s3_chimes)], 0.48, 0.70)
+        note = s3_dyads[(k // 3) % len(s3_dyads)] if k % 3 == 0 else s3_chimes[(k + (k // 7)) % len(s3_chimes)]
+        t_sde.add(note, 0.82 if k % 3 == 0 else 0.62, 0.80 if k % 2 == 0 else 0.66)
+        if k % 3 != 2 and b0 + 1.35 <= B_S4 - 1.0:
+            t_sde.add(s3_chimes[(k + 4) % len(s3_chimes)], 0.46, 0.70 if k % 3 == 0 else 0.62)
     # S4 (332..362b, 5/4): alternating ascending & inverted translucent Lydian bell arches
     s4_arps = [
         [("C#5", 0.75), ("D#5", 0.75), ("F#5", 1.00), ("G#5,D#6", 1.25)],
@@ -635,20 +635,24 @@ def build_song() -> dict:
         t_sde.seek(B_S4 + bar * 5 + 0.5)
         for pt, d in s4_arps[bar % 3]:
             t_sde.add(pt, d, 0.46)
-    # S5 (362..410b, 4/4): evolving alternating F#-Lydian #4 climax fanfares (call & rising answer)
+    # S5 (362..410b, 4/4): three-part evolving F#-Lydian #4 climax fanfare arc
     s5_calls = [
         [("F#5", 0.75, 0.86), ("G#5", 0.50, 0.80), ("A#5", 0.75, 0.88), ("B#5", 0.50, 0.84),
          ("C#6", 1.00, 0.88), ("A#5", 0.75, 0.80), ("F#5", 1.50, 0.84)],
         [("A#5", 0.50, 0.86), ("C#6", 0.75, 0.90), ("D#6", 0.75, 0.88), ("C#6", 0.50, 0.82),
          ("B#5", 0.75, 0.86), ("G#5", 0.75, 0.80), ("F#5,C#6", 1.50, 0.86)],
+        [("C#6,G#6", 0.75, 0.90), ("B#5", 0.50, 0.84), ("A#5,E#6", 0.75, 0.88), ("G#5", 0.50, 0.82),
+         ("F#5,C#6", 1.25, 0.88), ("D#5,A#5", 1.00, 0.82), ("C#5,G#5", 1.00, 0.80)],
     ]
     for idx_f, bar in enumerate(range(0, 12, 2)):
         t_sde.seek(B_S5 + bar * 4 + 0.5)
-        for pt, d, v in s5_calls[idx_f % 2]:
+        for pt, d, v in s5_calls[idx_f % 3]:
             t_sde.add(pt, d, v)
-    # S6 (410..440b, 5/4): closing canopy echo cadence
-    t_sde.seek(B_S6 + 5.0)
-    t_sde.add("C#5,F#5", 6.0, 0.50)
+    # S6 (410..440b, 5/4): gentle descending F#-Lydian closing canopy echo cadence
+    t_sde.seek(B_S6 + 2.5)
+    t_sde.add("G#5,D#6", 2.0, 0.44)
+    t_sde.seek(B_S6 + 6.0)
+    t_sde.add("C#5,F#5", 5.5, 0.50)
 
     return {
         "meta": {
@@ -658,11 +662,12 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v49 (live z134 pin 6c0c3f13 musical+spectral polish): F# Lydian Canopy "
+            "Demo Tape t3 v50 (live z134 pin 6c0c3f13 musical+spectral polish): F# Lydian Canopy "
             "across all 15/15 live z134 library patches via extends (kerala-* x5, minho-* x5, "
-            "axum-* x5; 0 legacy layers), expanding S2b SDE-3000 half-time calls with alternating "
-            "descending #4/9th dyad answers, S4 inverted Lydian bell arches, and z134 album-balanced "
-            "master EQ clearing 295 Hz mud while restoring 44-71 Hz sub and 640-2600 Hz body."
+            "axum-* x5; 0 legacy layers), expanding S3 5-against-7 Lydian bell dyad hocket, S5 "
+            "three-part climax fanfares, and S6 closing cadence, with master EQ restoring 114-342 Hz "
+            "low-mid warmth (lowshelf 185 Hz +11.6 dB, 88 Hz -3.8 dB) while cutting excess "
+            "877-3600 Hz upper mids (1450 Hz -4.8 dB, 3600 Hz -2.6 dB)."
         ),
         "event_stable": True,
         "tempo": [
@@ -1014,13 +1019,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-3.2dB",
+                "gain gain=-3.0dB",
                 "filter kind=hp cutoff=28Hz",
-                "filter kind=lowshelf cutoff=105Hz gain=+14.4dB",
-                "filter kind=peak cutoff=88Hz q=1.50 gain=-7.6dB",
-                "filter kind=peak cutoff=295Hz q=0.95 gain=-4.6dB",
-                "filter kind=peak cutoff=980Hz q=0.80 gain=-3.2dB",
-                "filter kind=peak cutoff=3400Hz q=1.10 gain=-3.4dB",
+                "filter kind=lowshelf cutoff=185Hz gain=+11.6dB",
+                "filter kind=peak cutoff=88Hz q=1.50 gain=-3.8dB",
+                "filter kind=peak cutoff=1450Hz q=0.65 gain=-4.8dB",
+                "filter kind=peak cutoff=3600Hz q=1.10 gain=-2.6dB",
                 "filter kind=highshelf cutoff=6200Hz gain=-0.6dB",
                 "limiter ceiling=-1.2dB",
             ],
