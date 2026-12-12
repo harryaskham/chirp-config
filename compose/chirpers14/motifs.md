@@ -996,3 +996,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v48 (live z134 pin `6c0c3f13`, Draft 2 `7cc6daa898dc2d07`)
 - Rolled all 21 acoustic tracks onto all 15/15 live z134 library patches via `extends` (`kerala-*` x5, `minho-*` x5, `axum-*` x5; 0 legacy layers), keeping SDE-3000 canopy echo on track 21 and TR-909 Compex kit on track 22.
 - Discarded Draft 1 (`bdab710ecea7c452`, 92.92/92.93 on master rms -22.35 dB); Draft 2 raised master gain (-10.8 -> -3.2 dB) and cleared 880/1450/3400 Hz peaks while opening 6.2k air for s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.96 dB, distinct 0.552/0.541, barvariety 93.5/92.8, levels 100.0/100.0 (crest 11.29/11.30 dB, lufs -14.5), polymeter 100.0/100.0 (eff_z 4.26/4.31), last2s -240.0 dBFS, modlint 0, 0/22 buried (floor -15.6, next -14.3).
+
+### chirpers14-t5 v41 (live z134 pin `6c0c3f13`, Draft 1 `c5b61fa245d33cce`, 0 discarded drafts)
+- Rolled all 22 acoustic tracks onto all 15/15 live z134 library patches via `extends` (`kerala-*` x5, `minho-*` x5, `axum-*` x5; 0 legacy layers), preserving the 5:4 fifth-dyad polymeter cycle, S2 9/8 hemiola, and S5b SDE-3000 echo pulse.
+- First-shot s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 2.27 dB, distinct 0.567/0.562, barvariety 98.7/97.1, levels 100.0/100.0 (crest 11.57/11.56 dB, lufs -13.7, pinned_run 1), polymeter 60.5/61.7 (eff_z 1.91/1.92), last2s -240.0 dBFS, modlint 0, 0/23 buried (floor -19.1, next -18.4).
