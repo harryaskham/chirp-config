@@ -1,0 +1,57 @@
+{
+ "about": "Kerala double-headed tuned jackwood-and-rice-paste barrel drum (maddalam, non-max default). BANKED by tools/patchbank.py (12 Dec 2026) from F# Lydian Canopy \u2014 Kerala, Minho & Axum v48 (track canopy-bass-axum-kebero-kerala-maddalam): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.6dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7
+   },
+   {
+    "ebass": {
+     "growl": 0.14,
+     "tone": 0.34
+    },
+    "level": 0.45,
+    "type": "ebass"
+   },
+   {
+    "axum": {
+     "bite": 0.46,
+     "lalibela": 0.38,
+     "spread": 0.34,
+     "sustain": 0.6,
+     "tizita": 0.48
+    },
+    "level": 0.34,
+    "type": "axum"
+   },
+   {
+    "kerala": {
+     "bite": 0.46,
+     "jackwood": 0.58,
+     "kind": "maddalam",
+     "malabar": 0.44,
+     "melam": 0.5,
+     "spread": 0.34,
+     "sustain": 0.6
+    },
+    "level": 0.34,
+    "type": "kerala"
+   }
+  ]
+ }
+}
