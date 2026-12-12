@@ -636,11 +636,10 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v44 (live z132 pin 437cee43): rolls all 21 acoustic tracks (including the 22nd "
-            "SDE-3000 canopy echo voice) onto all 15/15 newly live z132 modes across santal-* x5 "
-            "(tumdak, tamak, banam, tirio, jhalka via extends), zapin x5 (rebana, marwas, gambus, "
-            "serunai, canang), and newar x5 (dhime, khin, dapha, mwali, bhusya) with non-max expressive "
-            "defaults and live automation (0 legacy layers)."
+            "Demo Tape t3 v45 (live z132 pin 437cee43): cohesion polish retilting the z132 master EQ from "
+            "the 40-band album profile diff (lifting 130-340 Hz body, trimming 6.2-15 kHz shimmer, "
+            "tightening 76 Hz peak) across all 15/15 live z132 modes via extends "
+            "(santal-* x5, zapin-* x5, newar-* x5; 0 legacy layers)."
         ),
         "event_stable": True,
         "tempo": [
@@ -972,14 +971,13 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=-10.0dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+15.2dB",
-                "filter kind=peak cutoff=74Hz q=1.50 gain=-4.5dB",
-                "filter kind=peak cutoff=120Hz q=0.90 gain=+2.8dB",
-                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
-                "filter kind=peak cutoff=400Hz q=1.50 gain=+2.4dB",
-                "filter kind=highshelf cutoff=2100Hz gain=-7.2dB",
-                "filter kind=peak cutoff=5600Hz q=0.90 gain=+2.2dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-3.2dB",
+                "filter kind=lowshelf cutoff=150Hz gain=+15.0dB",
+                "filter kind=peak cutoff=76Hz q=1.30 gain=-6.2dB",
+                "filter kind=peak cutoff=130Hz q=0.90 gain=+4.6dB",
+                "filter kind=peak cutoff=215Hz q=0.65 gain=+3.4dB",
+                "filter kind=peak cutoff=400Hz q=1.50 gain=+0.8dB",
+                "filter kind=highshelf cutoff=2100Hz gain=-6.8dB",
+                "filter kind=highshelf cutoff=6200Hz gain=-7.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
