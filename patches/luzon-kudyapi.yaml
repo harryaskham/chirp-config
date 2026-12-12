@@ -1,0 +1,20 @@
+{
+  "about": "Two-string Mindanao carved boat-lute with beeswax frets and open drone string.",
+  "synth": {
+    "layers": [
+      {
+        "type": "luzon",
+        "luzon": {
+          "kind": "kudyapi",
+          "cordillera": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "kalinga": 0.58,
+          "bite": 0.56,
+          "bamboo": 0.62
+        }
+      }
+    ],
+    "amp": "4ms 95ms 0.74 200ms"
+  }
+}

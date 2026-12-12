@@ -1,0 +1,20 @@
+{
+  "about": "Kalinga bundled bamboo stamping tubes struck vertically on earth.",
+  "synth": {
+    "layers": [
+      {
+        "type": "luzon",
+        "luzon": {
+          "kind": "tongatong",
+          "cordillera": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "kalinga": 0.6,
+          "bite": 0.58,
+          "bamboo": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 75ms 0.68 160ms"
+  }
+}

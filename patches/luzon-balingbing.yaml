@@ -1,0 +1,20 @@
+{
+  "about": "Kalinga split-bamboo buzzing fork idiophone.",
+  "synth": {
+    "layers": [
+      {
+        "type": "luzon",
+        "luzon": {
+          "kind": "balingbing",
+          "cordillera": 0.38,
+          "sustain": 0.58,
+          "spread": 0.64,
+          "kalinga": 0.6,
+          "bite": 0.62,
+          "bamboo": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 60ms 0.62 140ms"
+  }
+}

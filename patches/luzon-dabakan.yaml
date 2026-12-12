@@ -1,0 +1,20 @@
+{
+  "about": "Carved-wood Mindanao goblet lizard-skin bass drum struck with twin rattan sticks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "luzon",
+        "luzon": {
+          "kind": "dabakan",
+          "cordillera": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "kalinga": 0.58,
+          "bite": 0.54,
+          "bamboo": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

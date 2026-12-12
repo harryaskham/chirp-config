@@ -1,0 +1,20 @@
+{
+  "about": "High-pitched taut-skin small Rada ostinato drum played with twin thin sticks.",
+  "synth": {
+    "layers": [
+      {
+        "type": "rara",
+        "rara": {
+          "kind": "boula",
+          "lakou": 0.4,
+          "sustain": 0.58,
+          "spread": 0.62,
+          "rada": 0.6,
+          "bite": 0.6,
+          "iron": 0.58
+        }
+      }
+    ],
+    "amp": "1ms 60ms 0.62 140ms"
+  }
+}

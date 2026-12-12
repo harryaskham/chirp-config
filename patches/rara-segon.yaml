@@ -1,0 +1,20 @@
+{
+  "about": "Mid-register pitched Haitian Rada accompanying drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "rara",
+        "rara": {
+          "kind": "segon",
+          "lakou": 0.4,
+          "sustain": 0.62,
+          "spread": 0.56,
+          "rada": 0.6,
+          "bite": 0.58,
+          "iron": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 70ms 0.68 150ms"
+  }
+}

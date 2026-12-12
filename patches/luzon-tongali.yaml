@@ -1,0 +1,20 @@
+{
+  "about": "Kalinga four-hole bamboo nose flute with breathy overblown harmonic bloom.",
+  "synth": {
+    "layers": [
+      {
+        "type": "luzon",
+        "luzon": {
+          "kind": "tongali",
+          "cordillera": 0.42,
+          "sustain": 0.66,
+          "spread": 0.62,
+          "kalinga": 0.6,
+          "bite": 0.58,
+          "bamboo": 0.6
+        }
+      }
+    ],
+    "amp": "12ms 100ms 0.76 210ms"
+  }
+}

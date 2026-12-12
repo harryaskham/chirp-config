@@ -1,0 +1,20 @@
+{
+  "about": "Three-string crocodile-shaped Khmer hardwood floor zither.",
+  "synth": {
+    "layers": [
+      {
+        "type": "khmer",
+        "khmer": {
+          "kind": "krapeu",
+          "angkor": 0.44,
+          "sustain": 0.66,
+          "spread": 0.6,
+          "pinpeat": 0.58,
+          "bite": 0.58,
+          "rosewood": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 85ms 0.70 170ms"
+  }
+}

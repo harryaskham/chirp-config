@@ -1,0 +1,20 @@
+{
+  "about": "Single-pitch hollowed-bamboo Rara street horn struck while blown.",
+  "synth": {
+    "layers": [
+      {
+        "type": "rara",
+        "rara": {
+          "kind": "vaksin",
+          "lakou": 0.44,
+          "sustain": 0.68,
+          "spread": 0.6,
+          "rada": 0.58,
+          "bite": 0.56,
+          "iron": 0.6
+        }
+      }
+    ],
+    "amp": "6ms 95ms 0.74 190ms"
+  }
+}

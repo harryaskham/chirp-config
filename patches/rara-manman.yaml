@@ -1,0 +1,20 @@
+{
+  "about": "Deepest lead Haitian pegged-head hardwood Rada bass barrel drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "rara",
+        "rara": {
+          "kind": "manman",
+          "lakou": 0.42,
+          "sustain": 0.7,
+          "spread": 0.5,
+          "rada": 0.58,
+          "bite": 0.54,
+          "iron": 0.64
+        }
+      }
+    ],
+    "amp": "2ms 95ms 0.72 190ms"
+  }
+}

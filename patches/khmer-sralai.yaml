@@ -1,0 +1,20 @@
+{
+  "about": "Quadruple-reed bulging-bore Khmer hardwood temple shawm.",
+  "synth": {
+    "layers": [
+      {
+        "type": "khmer",
+        "khmer": {
+          "kind": "sralai",
+          "angkor": 0.46,
+          "sustain": 0.74,
+          "spread": 0.6,
+          "pinpeat": 0.58,
+          "bite": 0.56,
+          "rosewood": 0.6
+        }
+      }
+    ],
+    "amp": "8ms 110ms 0.78 220ms"
+  }
+}
