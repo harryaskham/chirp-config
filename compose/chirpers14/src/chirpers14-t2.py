@@ -111,34 +111,34 @@ song = {
     },
     "tracks": [
         # 1. A & A' motif, chords & arps (15/15 live z126 modes: nyabinghi/occitania/garifuna)
-        {"name": "nyabinghi_funde_motif", "patch": "nubia-waza", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "occitania_boha_a", "patch": "nubia-kisir", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
-        {"name": "garifuna_primera_arp", "patch": "nubia-daluka", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
-        {"name": "occitania_tamborn_a", "patch": "burma-pattala", "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
-        {"name": "nyabinghi_rumbabox_bass", "patch": "burma-patwaing", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "garifuna_segunda_bass", "patch": "tsonga-xigubu", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
-        {"name": "occitania_bodega_bass", "patch": "nubia-waza", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
-        {"name": "nyabinghi_akete_pad", "patch": "tsonga-xipendana", "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
-        {"name": "nyabinghi_abeng_a", "patch": "burma-hne", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
+        {"name": "nyabinghi_funde_motif", "patch": "khmer-skor", "gain": "-7.5dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "occitania_boha_a", "patch": "khmer-krapeu", "gain": "-8.0dB", "score": A_MEL_52 + rest(228) + A_MEL_44},
+        {"name": "garifuna_primera_arp", "patch": "khmer-samphor", "gain": "-8.5dB", "score": A_ARP_52 + rest(228) + A_ARP_44},
+        {"name": "occitania_tamborn_a", "patch": "luzon-tongatong", "gain": "-9.0dB", "score": A_CHORD_52 + rest(228) + A_CHORD_44},
+        {"name": "nyabinghi_rumbabox_bass", "patch": "luzon-dabakan", "gain": "-5.5dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "garifuna_segunda_bass", "patch": "chuvash-parappan", "gain": "-7.0dB", "score": A_BASS_52 + B_BASS_64 + rest(100) + B_BASS_64 + A_BASS_44},
+        {"name": "occitania_bodega_bass", "patch": "rara-manman", "gain": "-8.0dB", "score": rest(52) + B_BASS_64 + rest(100) + B_BASS_64 + rest(44)},
+        {"name": "nyabinghi_akete_pad", "patch": "uyghur-dutar", "gain": "-9.5dB", "score": rest(24) + "D2/4b@0.72 C2/4b@0.70 Bb1/4b@0.72 A1/4b@0.70 D2/4b@0.72 C2/4b@0.70 A1/4b@0.70 " + rest(228) + A_BASS_44},
+        {"name": "nyabinghi_abeng_a", "patch": "khmer-sralai", "gain": "-9.5dB", "score": rest(24) + "D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 Bb2,D3,F3/4b@0.72 A2,C3,E3/4b@0.70 D3,F3,A3/4b@0.72 C3,E3,G3/4b@0.70 A2,C3,E3/4b@0.70 " + rest(228) + A_CHORD_44},
         # 2. Percussion in A2, B, C 3/4, exact B' & A'
-        {"name": "garifuna_wadabagei_abc", "patch": "tsonga-xizambi", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
-        {"name": "occitania_graile_ab", "patch": "nubia-kisir", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
-        {"name": "nyabinghi_repeater_b", "patch": "nubia-kashkush", "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
-        {"name": "garifuna_carapacho_b", "patch": "nubia-bangia", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
-        {"name": "nyabinghi_repeater_hi_b", "patch": "burma-walet", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
-        {"name": "garifuna_sisira_c", "patch": "burma-walet", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
-        {"name": "garifuna_carapacho_b_b", "patch": "burma-kyiwaing", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
+        {"name": "garifuna_wadabagei_abc", "patch": "luzon-kudyapi", "gain": "-8.5dB", "score": rest(24) + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 7) + B_909_64 + C_MP_60 + rest(40) + B_909_64 + ("D2/1b@0.76 A2/1b@0.72 F2/1b@0.74 C3/1b@0.72 " * 11)},
+        {"name": "occitania_graile_ab", "patch": "rara-vaksin", "gain": "-9.0dB", "score": rest(24) + ("D1/2b@0.76 A1/2b@0.72 " * 7) + B_RIFF_64 + rest(100) + B_RIFF_64 + ("D1/2b@0.76 A1/2b@0.72 " * 11)},
+        {"name": "nyabinghi_repeater_b", "patch": "luzon-tongali", "gain": "-9.5dB", "score": rest(52) + B_POWER_64 + rest(100) + B_POWER_64 + rest(44)},
+        {"name": "garifuna_carapacho_b", "patch": "khmer-roneat", "gain": "-11.5dB", "score": rest(52) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(100) + ("r/3.5b D4/0.5b@0.72 r/4b " * 8) + rest(44)},
+        {"name": "nyabinghi_repeater_hi_b", "patch": "rara-ogan", "gain": "-11.5dB", "score": rest(52) + ("r/7b D5/1b@0.74 " * 8) + rest(100) + ("r/7b D5/1b@0.74 " * 8) + rest(44)},
+        {"name": "garifuna_sisira_c", "patch": "luzon-balingbing", "gain": "-12.0dB", "score": rest(116) + ("r/2b D5/0.5b@0.72 r/3.5b " * 10) + rest(148)},
+        {"name": "garifuna_carapacho_b_b", "patch": "rara-boula", "gain": "-12.0dB", "score": rest(52) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(100) + ("r/1.5b A4/0.5b@0.70 r/6b " * 8) + rest(44)},
         # 3. B & exact B' showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-        {"name": "occitania_galoubet_b", "patch": "tsonga-mbila", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
-        {"name": "garifuna_primera_b", "patch": "tsonga-ntsomane", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
-        {"name": "nyabinghi_funde_b", "patch": "nubia-waza", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
-        {"name": "garifuna_wadabagei_b_b", "patch": "nubia-kisir", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
-        {"name": "occitania_galoubet_c_c", "patch": "burma-kyiwaing", "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
+        {"name": "occitania_galoubet_b", "patch": "chuvash-kesle", "gain": "-10.5dB", "score": rest(52) + B_LEAD_64 + rest(100) + B_LEAD_64 + rest(44)},
+        {"name": "garifuna_primera_b", "patch": "uyghur-rawap", "gain": "-9.0dB", "score": rest(52) + B_CHORD_64 + rest(100) + B_CHORD_64 + rest(44)},
+        {"name": "nyabinghi_funde_b", "patch": "uyghur-dap", "gain": "-9.0dB", "score": rest(52) + B_HOOK_64 + rest(100) + B_HOOK_64 + rest(44)},
+        {"name": "garifuna_wadabagei_b_b", "patch": "uyghur-satar", "gain": "-10.5dB", "score": rest(52) + B_STAB_64 + rest(100) + B_STAB_64 + rest(44)},
+        {"name": "occitania_galoubet_c_c", "patch": "chuvash-sarnai", "gain": "-11.0dB", "score": rest(116) + C_CHIME_60 + rest(148)},
         # 4. C 3/4 pastoral waltz & hushed D whispers
-        {"name": "garifuna_sisira_c_c", "patch": "nubia-kashkush", "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
+        {"name": "garifuna_sisira_c_c", "patch": "uyghur-ghijak", "gain": "-10.0dB", "score": rest(116) + C_PAD_60 + rest(148)},
         {
             "name": "occitania_tamborn_cd",
-            "patch": "nubia-daluka",
+            "patch": "rara-segon",
             "gain": "-8.5dB",
             "score": rest(116) + C_MEL_60 + "D4/4b@0.22 r/4b F4/4b@0.24 r/4b A4/4b@0.22 r/4b G4/4b@0.20 r/4b D4/4b@0.20 r/4b " + rest(108),
         },
@@ -147,6 +147,6 @@ song = {
     ],
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t2v32-probe/chirpers14-t2.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("songs/chirpers14-t2.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(song['tracks'])} tracks, 324 beats)")
