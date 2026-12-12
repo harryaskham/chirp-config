@@ -2,7 +2,7 @@
 """chirpers14-t8 v17 generator — Waza & Pattala Drift on live z129 (d5797ca8): all 15 nubia/burma/tsonga modes."""
 import json, pathlib, sys
 
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t8v5-probe/chirpers14-t8.yaml")
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("songs/chirpers14-t8.yaml")
 
 
 def rest(beats):
@@ -98,7 +98,7 @@ tracks = [
     # 1. Cumbia Tambora + Palmwine Gome + Forro Zabumba + Mapuche Erke bass foundation (all 15 live z126 modes (nyabinghi/occitania/garifuna))
     {
         "name": "nyabinghi_rumbabox_bass",
-        "patch": "nubia-waza",
+        "patch": "khmer-skor",
         "gain": "-4.8dB",
         "score": (
             rest(20)
@@ -112,14 +112,14 @@ tracks = [
             + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45
         ),
     },
-    {"name": "garifuna_segunda_bass", "patch": "burma-patwaing", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
-    {"name": "occitania_bodega_b", "patch": "tsonga-xigubu", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
-    {"name": "nyabinghi_akete_a", "patch": "nubia-daluka", "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
+    {"name": "garifuna_segunda_bass", "patch": "rara-manman", "gain": "-6.8dB", "score": A_BASS_45 + "A1/1b@0.82 C#2/1b@0.78 D#2/1b@0.80 E2/1b@0.82 G2/1b@0.80 F#1/1b@0.80 A1/1b@0.78 B1/1b@0.80 C#2/1b@0.82 E2/1b@0.78 E1/2b@0.82 G1/1.5b@0.80 B1/1.5b@0.80 " + B_BASS_75 + C_BASS_56 + rest(36) + B_BASS_75 + A_BASS_45},
+    {"name": "occitania_bodega_b", "patch": "luzon-dabakan", "gain": "-9.5dB", "score": rest(60) + B_BASS_75 + rest(92) + B_BASS_75 + rest(45)},
+    {"name": "nyabinghi_akete_a", "patch": "khmer-samphor", "gain": "-9.5dB", "score": rest(20) + "F#1/5b@0.74 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 G1/5b@0.72 A1/5b@0.74 F#1/5b@0.72 E1/5b@0.70 " + rest(242) + A_BASS_45},
     # 2. Forro Sanfona + Forro Rabeca carrying A, C & A'
-    {"name": "nyabinghi_funde_theme", "patch": "nubia-waza", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
+    {"name": "nyabinghi_funde_theme", "patch": "uyghur-dap", "gain": "-7.5dB", "score": A_MOTIF_60 + rest(75) + C_MEL_56 + rest(111) + A_MOTIF_45},
     {
         "name": "occitania_boha_duet",
-        "patch": "nubia-kisir",
+        "patch": "khmer-krapeu",
         "gain": "-8.5dB",
         "score": (
             A_MOTIF_60
@@ -131,7 +131,7 @@ tracks = [
     # 3. Palmwine Seprewa + Mapuche Trutruka + Cumbia Gaitahembra chords/comping in A, C & A'
     {
         "name": "garifuna_primera_chords",
-        "patch": "burma-pattala",
+        "patch": "rara-segon",
         "gain": "-8.5dB",
         "score": (
             rest(20)
@@ -142,7 +142,7 @@ tracks = [
     },
     {
         "name": "nyabinghi_abeng_bed",
-        "patch": "burma-hne",
+        "patch": "khmer-sralai",
         "gain": "-9.5dB",
         "score": (
             rest(20)
@@ -153,7 +153,7 @@ tracks = [
     },
     {
         "name": "occitania_tamborn_comp",
-        "patch": "tsonga-xipendana",
+        "patch": "luzon-tongatong",
         "gain": "-9.0dB",
         "score": (
             rest(20)
@@ -163,23 +163,23 @@ tracks = [
         ),
     },
     # 4. Cumbia Alegre + Palmwine Atumpan + Mapuche Kultrun + top shakers/bells
-    {"name": "garifuna_wadabagei_ab", "patch": "tsonga-xizambi", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
-    {"name": "occitania_graile_ab", "patch": "nubia-kisir", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
-    {"name": "nyabinghi_repeater_b", "patch": "nubia-kashkush", "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
-    {"name": "garifuna_carapacho_b", "patch": "nubia-bangia", "gain": "-12.0dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
-    {"name": "nyabinghi_repeater_hi_b", "patch": "burma-walet", "gain": "-12.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
-    {"name": "garifuna_sisira_c", "patch": "burma-walet", "gain": "-9.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
-    {"name": "garifuna_carapacho_b_b", "patch": "burma-kyiwaing", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
+    {"name": "garifuna_wadabagei_ab", "patch": "rara-vaksin", "gain": "-9.5dB", "score": rest(20) + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 8) + B_KIT_75 + rest(92) + B_KIT_75 + ("A2/0.5b@0.78 E3/1b@0.72 D3/0.5b@0.76 A2/0.5b@0.70 C#3/1b@0.78 E3/0.5b@0.70 B2/1b@0.74 " * 9)},
+    {"name": "occitania_graile_ab", "patch": "luzon-kudyapi", "gain": "-9.5dB", "score": rest(20) + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 8) + B_SWAMP_75 + rest(92) + B_SWAMP_75 + ("A1/1.5b@0.76 E2/1b@0.72 A1/1.5b@0.76 G2/1b@0.72 " * 9)},
+    {"name": "nyabinghi_repeater_b", "patch": "luzon-tongali", "gain": "-9.5dB", "score": rest(60) + B_SHIM_75 + rest(92) + B_SHIM_75 + rest(45)},
+    {"name": "garifuna_carapacho_b", "patch": "khmer-roneat", "gain": "-12.0dB", "score": rest(60) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(92) + ("r/3.5b C#4/0.5b@0.72 r/3.5b " * 10) + rest(45)},
+    {"name": "nyabinghi_repeater_hi_b", "patch": "luzon-balingbing", "gain": "-12.0dB", "score": rest(60) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(92) + ("r/5.5b C#5/1b@0.76 r/1b " * 10) + rest(45)},
+    {"name": "garifuna_sisira_c", "patch": "rara-ogan", "gain": "-9.5dB", "score": rest(135) + ("r/3.5b A4/0.5b@0.72 r/4b " * 7) + rest(156)},
+    {"name": "garifuna_carapacho_b_b", "patch": "rara-boula", "gain": "-12.5dB", "score": rest(60) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(92) + ("r/2b E4/0.5b@0.70 r/5b " * 10) + rest(45)},
     # 5. 15/8 B & exact B' powerhouse showcasing Palmwine Algaita, Cumbia Canademillo, Forro Sanfona, Mapuche Pifilka
-    {"name": "occitania_galoubet_b", "patch": "tsonga-mbila", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
-    {"name": "garifuna_primera_b", "patch": "tsonga-ntsomane", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
-    {"name": "garifuna_wadabagei_b_b", "patch": "nubia-kisir", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
-    {"name": "occitania_galoubet_c_c", "patch": "burma-kyiwaing", "gain": "-7.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
+    {"name": "occitania_galoubet_b", "patch": "uyghur-rawap", "gain": "-10.5dB", "score": rest(60) + B_RIFF1_75 + rest(92) + B_RIFF1_75 + rest(45)},
+    {"name": "garifuna_primera_b", "patch": "uyghur-dutar", "gain": "-9.0dB", "score": rest(60) + B_COMP_75 + rest(92) + B_COMP_75 + rest(45)},
+    {"name": "garifuna_wadabagei_b_b", "patch": "chuvash-kesle", "gain": "-10.5dB", "score": rest(60) + B_RIFF2_75 + rest(92) + B_RIFF2_75 + rest(45)},
+    {"name": "occitania_galoubet_c_c", "patch": "chuvash-sarnai", "gain": "-7.5dB", "score": rest(135) + C_MEL_56 + rest(156)},
     # 6. C & hushed D whispers
-    {"name": "garifuna_sisira_c_c", "patch": "nubia-kashkush", "gain": "-7.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
+    {"name": "garifuna_sisira_c_c", "patch": "uyghur-ghijak", "gain": "-7.0dB", "score": rest(135) + C_DRONE_56 + rest(156)},
     {
         "name": "occitania_tamborn_cd",
-        "patch": "nubia-daluka",
+        "patch": "chuvash-shapar",
         "gain": "-9.5dB",
         "score": rest(135) + C_ARP_56 + "E4/6b@0.24 r/6b G#4/6b@0.22 r/6b C5/6b@0.22 r/6b " + rest(120),
     },
@@ -207,22 +207,20 @@ song = {
     "tail": "3.0s",
     "master": {
         "fx": [
-            {
-                "type": "eq",
-                "bands": [
-                    {"kind": "lowshelf", "cutoff": "105Hz", "q": 0.707, "gain": "-4.5dB"},
-                    {"kind": "peak", "cutoff": "165Hz", "q": 0.65, "gain": "+2.0dB"},
-                    {"kind": "peak", "cutoff": "560Hz", "q": 0.65, "gain": "-1.8dB"},
-                    {"kind": "highshelf", "cutoff": "3200Hz", "q": 0.707, "gain": "-2.2dB"},
-                ],
-            },
-            {"type": "gain", "gain": "+1.8dB"},
+            {"type": "eq", "bands": [
+                {"kind": "lowshelf", "cutoff": "110Hz", "q": 0.707, "gain": "-6.5dB"},
+                {"kind": "peak", "cutoff": "180Hz", "q": 0.70, "gain": "-1.5dB"},
+                {"kind": "peak", "cutoff": "420Hz", "q": 0.65, "gain": "+0.8dB"},
+                {"kind": "peak", "cutoff": "2400Hz", "q": 0.85, "gain": "-2.6dB"},
+                {"kind": "highshelf", "cutoff": "4500Hz", "q": 0.707, "gain": "+1.8dB"},
+            ]},
+            {"type": "gain", "gain": "+2.6dB"},
             {"type": "limiter", "ceiling": "-1.2dB"},
         ]
     },
     "tracks": tracks,
 }
 
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("/tmp/lt/t8v12-probe/chirpers14-t8.yaml")
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("songs/chirpers14-t8.yaml")
 out.write_text(json.dumps(song, indent=2) + "\n")
 print(f"Wrote {out} ({len(tracks)} tracks, 347 beats)")
