@@ -1679,3 +1679,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
   - `kerala-ilathalam.yaml`: `+2.7 dB` (`raw -21.7 -> cal -19.0 dB`, `pk -8.1 dB`)
   - `kerala-kombu.yaml`: `-2.8 dB` (`raw -16.2 -> cal -19.0 dB`, `pk -11.7 dB`)
   - `kerala-kurumkuzhal.yaml`: `-1.8 dB` (`raw -17.2 -> cal -19.0 dB`, `pk -10.1 dB`)
+
+### Minho & Axum (z134 pin `6c0c3f13`, chirper-one, commit `b80dc5c51`)
+- `minho-adufe`, `minho-beiroa`, `minho-braguesa`, `minho-requinta`, `minho-ferrinhos` — Northern Portuguese Minho & Beira Baixa romaria ensemble (`type: minho`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v42 (`4087c93c9`).
+- `axum-kebero`, `axum-embilta`, `axum-masenqo`, `axum-washint`, `axum-tsenatsil` — Ethiopian Highland liturgical & Azmari ensemble (`type: axum`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v42 (`4087c93c9`).
