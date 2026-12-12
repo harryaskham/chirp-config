@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — Vaksin & Tongali Rondo",
+      "reference": "chirpers — Cununo & Mirwas Rondo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Vaksin & Tongali Rondo",
+        "title": "Cununo & Mirwas Rondo",
         "track": 6,
         "year": 2026
       },
