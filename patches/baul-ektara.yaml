@@ -1,0 +1,23 @@
+{
+  "about": "Bengal Baul ektara split-bamboo single-string gourd monochord with expressive squeeze bend (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "baul",
+        "baul": {
+          "kind": "ektara",
+          "baul": 0.58,
+          "gourd": 0.56,
+          "bite": 0.5,
+          "jackfruit": 0.54,
+          "sustain": 0.66,
+          "spread": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=240ms s=0.72 r=180ms"
+  },
+  "fx": [
+    "gain gain=+1.8dB"
+  ]
+}

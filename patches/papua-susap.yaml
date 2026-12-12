@@ -1,0 +1,23 @@
+{
+  "about": "Papua New Guinea susap carved bamboo tongue-harp lamellophone with buccal mouth-cavity formant (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "papua",
+        "papua": {
+          "kind": "susap",
+          "sepik": 0.58,
+          "formant": 0.56,
+          "bite": 0.54,
+          "kwila": 0.52,
+          "sustain": 0.62,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=3ms d=220ms s=0.68 r=170ms"
+  },
+  "fx": [
+    "gain gain=+3.0dB"
+  ]
+}

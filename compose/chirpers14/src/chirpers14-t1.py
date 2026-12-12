@@ -514,12 +514,12 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v47 (live z130 pin 78263c37): rolls D-Dorian Atlas onto all 25/25 newly live "
-            "z130 modes across chuvash-* x5 via extends (shapar, sarnai, palnai, kesle, parappan), "
-            "uyghur-* x5 via extends (dutar, rawap, satar, ghijak, dap), khmer x5 (skor, samphor, krapeu, "
-            "sralai, roneat), rara x5 (manman, segon, vaksin, boula, ogan), and luzon x5 (dabakan, "
-            "tongatong, kudyapi, tongali, balingbing) with non-max defaults and live automation, "
-            "deploying the 10 chuvash-* & uyghur-* library patches."
+            "Demo Tape t1 v48 (live z131 pin 9f86480f): rolls D-Dorian Atlas onto all 25/25 newly live "
+            "z131 modes via extends across baul-* x5 (dotara, ektara, khamak, duggi, kartal), "
+            "papua-* x5 (kundu, garamut, susap, kombung, lounuat), choco-* x5 (marimbula, cununo, "
+            "chonta, carangano, guasa), khaleeji-* x5 (jahla, mirwas, qanbus, habban, tous), and "
+            "anlo-* x5 (atsimevu, sogo, kidi, kagan, gankogui) with non-max defaults and live "
+            "automation, deploying the 10 baul-* & papua-* library patches."
         ),
         "event_stable": True,
         "tempo": [
@@ -532,16 +532,16 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "atlas-uyghur-dutar",
+                "name": "atlas-baul-dotara",
                 "gain": "-4.4dB",
                 "pan": -0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.78), (192, 0.30), (288, 0.78), (364, 0.40)])}},
                 "patch": {
-                    "extends": "uyghur-dutar",
+                    "extends": "baul-dotara",
                     "synth": {
                         "layers": [{
-                            "type": "uyghur",
-                            "uyghur": {"kind": "dutar", "muqam": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "silk": 0.54, "bite": 0.52, "mulberry": 0.56, "sustain": 0.60, "spread": 0.54},
+                            "type": "baul",
+                            "baul": {"kind": "dotara", "baul": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "gourd": 0.54, "bite": 0.52, "jackfruit": 0.56, "sustain": 0.60, "spread": 0.54},
                         }],
                         "amp": "a=6ms d=180ms s=0.76 r=170ms",
                     },
@@ -549,16 +549,16 @@ def build_song() -> dict:
                 "score": t_g1.text(),
             },
             {
-                "name": "atlas-chuvash-kesle",
+                "name": "atlas-papua-susap",
                 "gain": "-4.6dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (364, 0.45)])}},
                 "patch": {
-                    "extends": "chuvash-kesle",
+                    "extends": "papua-susap",
                     "synth": {
                         "layers": [{
-                            "type": "chuvash",
-                            "chuvash": {"kind": "kesle", "volga": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "reed": 0.52, "bite": 0.50, "birch": 0.56, "sustain": 0.60, "spread": 0.54},
+                            "type": "papua",
+                            "papua": {"kind": "susap", "sepik": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "formant": 0.54, "bite": 0.52, "kwila": 0.54, "sustain": 0.60, "spread": 0.54},
                         }],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -566,15 +566,15 @@ def build_song() -> dict:
                 "score": t_g2.text(),
             },
             {
-                "name": "scherzo-chuvash-shapar-khmer-sralai",
+                "name": "scherzo-khaleeji-habban-choco-chonta",
                 "gain": "-4.8dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "chuvash-shapar",
+                    "extends": "khaleeji-habban",
                     "synth": {
                         "layers": [
-                            {"type": "chuvash", "level": 0.62, "chuvash": {"kind": "shapar", "volga": 0.52, "reed": 0.52, "bite": 0.50, "birch": 0.56, "sustain": 0.58, "spread": 0.54}},
-                            {"type": "khmer", "level": 0.52, "khmer": {"kind": "sralai", "angkor": 0.42, "sustain": 0.58, "spread": 0.54, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
+                            {"type": "khaleeji", "level": 0.62, "khaleeji": {"kind": "habban", "dhow": 0.42, "sustain": 0.58, "spread": 0.54, "fijri": 0.52, "bite": 0.50, "pearl": 0.56}},
+                            {"type": "choco", "level": 0.52, "choco": {"kind": "chonta", "pacifico": 0.42, "sustain": 0.58, "spread": 0.54, "currulao": 0.52, "bite": 0.50, "palm": 0.56}},
                         ],
                         "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
@@ -582,15 +582,15 @@ def build_song() -> dict:
                 "score": t_g3.text(),
             },
             {
-                "name": "scherzo-uyghur-satar-khmer-roneat",
+                "name": "scherzo-baul-ektara-choco-carangano",
                 "gain": "-4.8dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "uyghur-satar",
+                    "extends": "baul-ektara",
                     "synth": {
                         "layers": [
-                            {"type": "uyghur", "level": 0.60, "uyghur": {"kind": "satar", "muqam": 0.54, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.58, "spread": 0.54}},
-                            {"type": "khmer", "level": 0.54, "khmer": {"kind": "roneat", "angkor": 0.42, "sustain": 0.56, "spread": 0.54, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
+                            {"type": "baul", "level": 0.60, "baul": {"kind": "ektara", "baul": 0.54, "gourd": 0.54, "bite": 0.50, "jackfruit": 0.56, "sustain": 0.58, "spread": 0.54}},
+                            {"type": "choco", "level": 0.54, "choco": {"kind": "carangano", "pacifico": 0.42, "sustain": 0.56, "spread": 0.54, "currulao": 0.52, "bite": 0.50, "palm": 0.56}},
                         ],
                         "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
@@ -598,16 +598,16 @@ def build_song() -> dict:
                 "score": t_g4.text(),
             },
             {
-                "name": "fugue-uyghur-rawap",
+                "name": "fugue-khaleeji-qanbus",
                 "gain": "-4.4dB",
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (140, 0.78), (270, 0.76), (364, 0.40)])}},
                 "patch": {
-                    "extends": "uyghur-rawap",
+                    "extends": "khaleeji-qanbus",
                     "synth": {
                         "layers": [{
-                            "type": "uyghur",
-                            "uyghur": {"kind": "rawap", "muqam": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "silk": 0.54, "bite": 0.52, "mulberry": 0.56, "sustain": 0.58, "spread": 0.54},
+                            "type": "khaleeji",
+                            "khaleeji": {"kind": "qanbus", "dhow": 0.42, "sustain": 0.58, "spread": 0.54, "fijri": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.52, "pearl": 0.56},
                         }],
                         "amp": "a=4ms d=165ms s=0.74 r=155ms",
                     },
@@ -615,21 +615,22 @@ def build_song() -> dict:
                 "score": t_baroque.text(),
             },
             {
-                "name": "atlas-chuvash-sarnai-lead",
+                "name": "atlas-papua-kombung-lead",
                 "gain": "-5.2dB",
                 "pan": -0.18,
-                "patch": {"extends": "chuvash-sarnai"},
+                "patch": {"extends": "papua-kombung"},
                 "score": t_paraguay.text(),
             },
             {
-                "name": "sanctuary-khmer-krapeu-luzon-tongali",
-                "gain": "-9.0dB",
+                "name": "sanctuary-choco-chonta-papua-lounuat",
+                "gain": "-8.5dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "papua-lounuat",
                     "synth": {
                         "layers": [
-                            {"type": "khmer", "level": 0.62, "khmer": {"kind": "krapeu", "angkor": 0.42, "sustain": 0.60, "spread": 0.54, "pinpeat": 0.50, "bite": 0.48, "rosewood": 0.56}},
-                            {"type": "luzon", "level": 0.46, "luzon": {"kind": "tongali", "cordillera": 0.42, "sustain": 0.60, "spread": 0.52, "kalinga": 0.50, "bite": 0.46, "bamboo": 0.56}},
+                            {"type": "choco", "level": 0.62, "choco": {"kind": "chonta", "pacifico": 0.42, "sustain": 0.60, "spread": 0.54, "currulao": 0.50, "bite": 0.48, "palm": 0.56}},
+                            {"type": "papua", "level": 0.48, "papua": {"kind": "lounuat", "sepik": 0.54, "formant": 0.54, "bite": 0.48, "kwila": 0.56, "sustain": 0.62, "spread": 0.52}},
                         ],
                         "amp": "a=12ms d=180ms s=0.80 r=180ms",
                     },
@@ -637,16 +638,16 @@ def build_song() -> dict:
                 "score": t_konghou.text(),
             },
             {
-                "name": "atlas-chuvash-palnai-pads",
+                "name": "atlas-papua-lounuat-pads",
                 "gain": "-5.4dB",
                 "pan": 0.14,
                 "auto": {"bw": {"points": pts_list([(0, 0.35), (140, 0.74), (260, 0.40), (364, 0.64)])}},
                 "patch": {
-                    "extends": "chuvash-palnai",
+                    "extends": "papua-lounuat",
                     "synth": {
                         "layers": [{
-                            "type": "chuvash",
-                            "chuvash": {"kind": "palnai", "volga": {"value": 0.46, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "reed": 0.50, "bite": 0.46, "birch": 0.56, "sustain": 0.62, "spread": 0.54},
+                            "type": "papua",
+                            "papua": {"kind": "lounuat", "sepik": {"value": 0.46, "mod": [{"src": "auto.bw", "amount": 0.22}]}, "formant": 0.54, "bite": 0.46, "kwila": 0.56, "sustain": 0.62, "spread": 0.54},
                         }],
                         "amp": "a=12ms d=180ms s=0.78 r=175ms",
                     },
@@ -654,27 +655,29 @@ def build_song() -> dict:
                 "score": t_saung.text(),
             },
             {
-                "name": "scherzo-rara-vaksin-chords",
+                "name": "scherzo-choco-marimbula-chords",
                 "gain": "-3.2dB",
                 "pan": -0.20,
                 "patch": {
+                    "extends": "choco-marimbula",
                     "synth": {
-                        "layers": [{"type": "rara", "rara": {"kind": "vaksin", "lakou": 0.42, "sustain": 0.60, "spread": 0.56, "rada": 0.52, "bite": 0.48, "iron": 0.56}}],
+                        "layers": [{"type": "choco", "choco": {"kind": "marimbula", "pacifico": 0.42, "sustain": 0.60, "spread": 0.56, "currulao": 0.52, "bite": 0.48, "palm": 0.56}}],
                         "amp": "a=8ms d=170ms s=0.78 r=165ms",
                     },
                 },
                 "score": t_clarsach.text(),
             },
             {
-                "name": "atlas-luzon-kudyapi-cascade",
-                "gain": "-5.0dB",
+                "name": "atlas-baul-khamak-cascade",
+                "gain": "-4.6dB",
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (150, 0.76), (280, 0.42), (364, 0.45)])}},
                 "patch": {
+                    "extends": "baul-khamak",
                     "synth": {
                         "layers": [{
-                            "type": "luzon",
-                            "luzon": {"kind": "kudyapi", "cordillera": 0.42, "sustain": 0.58, "spread": 0.54, "kalinga": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.52, "bamboo": 0.56},
+                            "type": "baul",
+                            "baul": {"kind": "khamak", "baul": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "gourd": 0.52, "bite": 0.52, "jackfruit": 0.54, "sustain": 0.58, "spread": 0.54},
                         }],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
@@ -682,16 +685,16 @@ def build_song() -> dict:
                 "score": t_santur.text(),
             },
             {
-                "name": "scherzo-uyghur-ghijak-solo",
+                "name": "scherzo-khaleeji-habban-solo",
                 "gain": "-4.0dB",
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (150, 0.76), (300, 0.74), (364, 0.40)])}},
                 "patch": {
-                    "extends": "uyghur-ghijak",
+                    "extends": "khaleeji-habban",
                     "synth": {
                         "layers": [{
-                            "type": "uyghur",
-                            "uyghur": {"kind": "ghijak", "muqam": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.60, "spread": 0.54},
+                            "type": "khaleeji",
+                            "khaleeji": {"kind": "habban", "dhow": 0.42, "sustain": 0.60, "spread": 0.54, "fijri": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.50, "pearl": 0.56},
                         }],
                         "amp": "a=10ms d=175ms s=0.78 r=170ms",
                     },
@@ -699,50 +702,54 @@ def build_song() -> dict:
                 "score": t_kamancheh.text(),
             },
             {
-                "name": "sanctuary-luzon-tongali-drone",
-                "gain": "+3.2dB",
+                "name": "sanctuary-papua-kombung-drone",
+                "gain": "+2.5dB",
                 "pan": -0.14,
                 "patch": {
+                    "extends": "papua-kombung",
                     "synth": {
-                        "layers": [{"type": "luzon", "luzon": {"kind": "tongali", "cordillera": 0.42, "sustain": 0.62, "spread": 0.54, "kalinga": 0.50, "bite": 0.46, "bamboo": 0.56}}],
+                        "layers": [{"type": "papua", "papua": {"kind": "kombung", "sepik": 0.52, "formant": 0.52, "bite": 0.46, "kwila": 0.56, "sustain": 0.62, "spread": 0.54}}],
                         "amp": "a=14ms d=180ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_rebab.text(),
             },
             {
-                "name": "fugue-khmer-krapeu-counter",
+                "name": "fugue-choco-carangano-counter",
                 "gain": "-5.0dB",
                 "pan": 0.18,
                 "patch": {
+                    "extends": "choco-carangano",
                     "synth": {
-                        "layers": [{"type": "khmer", "khmer": {"kind": "krapeu", "angkor": 0.42, "sustain": 0.58, "spread": 0.54, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}}],
+                        "layers": [{"type": "choco", "choco": {"kind": "carangano", "pacifico": 0.42, "sustain": 0.58, "spread": 0.54, "currulao": 0.52, "bite": 0.52, "palm": 0.56}}],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },
                 },
                 "score": t_tanbur.text(),
             },
             {
-                "name": "atlas-luzon-balingbing-counter",
-                "gain": "-4.8dB",
+                "name": "atlas-anlo-gankogui-counter",
+                "gain": "-4.6dB",
                 "pan": 0.32,
                 "patch": {
+                    "extends": "anlo-gankogui",
                     "synth": {
-                        "layers": [{"type": "luzon", "luzon": {"kind": "balingbing", "cordillera": 0.42, "sustain": 0.56, "spread": 0.54, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}}],
+                        "layers": [{"type": "anlo", "anlo": {"kind": "gankogui", "volta": 0.42, "sustain": 0.56, "spread": 0.54, "agbadza": 0.52, "bite": 0.52, "stave": 0.56}}],
                         "amp": "a=4ms d=160ms s=0.74 r=155ms",
                     },
                 },
                 "score": t_cumbus.text(),
             },
             {
-                "name": "scherzo-khmer-samphor-luzon-dabakan",
+                "name": "scherzo-anlo-kidi-papua-garamut",
                 "gain": "-4.0dB",
                 "pan": -0.36,
                 "patch": {
+                    "extends": "papua-garamut",
                     "synth": {
                         "layers": [
-                            {"type": "khmer", "level": 0.64, "khmer": {"kind": "samphor", "angkor": 0.42, "sustain": 0.54, "spread": 0.52, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
-                            {"type": "luzon", "level": 0.54, "luzon": {"kind": "dabakan", "cordillera": 0.42, "sustain": 0.54, "spread": 0.52, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}},
+                            {"type": "anlo", "level": 0.64, "anlo": {"kind": "kidi", "volta": 0.42, "sustain": 0.54, "spread": 0.52, "agbadza": 0.52, "bite": 0.52, "stave": 0.56}},
+                            {"type": "papua", "level": 0.54, "papua": {"kind": "garamut", "sepik": 0.54, "formant": 0.52, "bite": 0.52, "kwila": 0.56, "sustain": 0.54, "spread": 0.52}},
                         ],
                         "amp": "a=3ms d=155ms s=0.70 r=145ms",
                     },
@@ -750,16 +757,16 @@ def build_song() -> dict:
                 "score": t_ghatam.text(),
             },
             {
-                "name": "fugue-chuvash-parappan-rara-segon",
+                "name": "fugue-papua-kundu-anlo-sogo",
                 "gain": "-4.2dB",
                 "pan": 0.36,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (150, 0.78), (280, 0.74), (364, 0.40)])}},
                 "patch": {
-                    "extends": "chuvash-parappan",
+                    "extends": "papua-kundu",
                     "synth": {
                         "layers": [
-                            {"type": "chuvash", "level": 0.64, "chuvash": {"kind": "parappan", "volga": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "reed": 0.44, "bite": 0.52, "birch": 0.54, "sustain": 0.54, "spread": 0.52}},
-                            {"type": "rara", "level": 0.52, "rara": {"kind": "segon", "lakou": 0.42, "sustain": 0.54, "spread": 0.52, "rada": 0.52, "bite": 0.52, "iron": 0.56}},
+                            {"type": "papua", "level": 0.64, "papua": {"kind": "kundu", "sepik": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "formant": 0.48, "bite": 0.52, "kwila": 0.56, "sustain": 0.54, "spread": 0.52}},
+                            {"type": "anlo", "level": 0.52, "anlo": {"kind": "sogo", "volta": 0.42, "sustain": 0.54, "spread": 0.52, "agbadza": 0.52, "bite": 0.52, "stave": 0.56}},
                         ],
                         "amp": "a=3ms d=155ms s=0.70 r=145ms",
                     },
@@ -767,15 +774,16 @@ def build_song() -> dict:
                 "score": t_tombak.text(),
             },
             {
-                "name": "atlas-rara-ogan-uyghur-dap",
+                "name": "atlas-baul-kartal-khaleeji-tous",
                 "gain": "-5.2dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "uyghur-dap",
+                    "extends": "baul-kartal",
                     "synth": {
                         "layers": [
-                            {"type": "rara", "level": 0.64, "rara": {"kind": "ogan", "lakou": 0.42, "sustain": 0.52, "spread": 0.56, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
-                            {"type": "uyghur", "level": 0.52, "uyghur": {"kind": "dap", "muqam": 0.52, "silk": 0.48, "bite": 0.54, "mulberry": 0.52, "sustain": 0.52, "spread": 0.54}},
+                            {"type": "baul", "level": 0.64, "baul": {"kind": "kartal", "baul": 0.56, "gourd": 0.54, "bite": 0.54, "jackfruit": 0.52, "sustain": 0.54, "spread": 0.54}},
+                            {"type": "khaleeji", "level": 0.52, "khaleeji": {"kind": "tous", "dhow": 0.42, "sustain": 0.52, "spread": 0.56, "fijri": 0.52, "bite": 0.52, "pearl": 0.54}},
+                            {"type": "choco", "level": 0.44, "choco": {"kind": "guasa", "pacifico": 0.42, "sustain": 0.52, "spread": 0.56, "currulao": 0.50, "bite": 0.50, "palm": 0.54}},
                         ],
                         "amp": "a=2ms d=145ms s=0.68 r=140ms",
                     },
@@ -783,14 +791,16 @@ def build_song() -> dict:
                 "score": t_riq.text(),
             },
             {
-                "name": "scherzo-rara-boula-luzon-tongatong",
+                "name": "scherzo-anlo-kagan-khaleeji-mirwas",
                 "gain": "-3.5dB",
                 "pan": 0.42,
                 "patch": {
+                    "extends": "anlo-kagan",
                     "synth": {
                         "layers": [
-                            {"type": "rara", "level": 0.64, "rara": {"kind": "boula", "lakou": 0.42, "sustain": 0.52, "spread": 0.56, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
-                            {"type": "luzon", "level": 0.52, "luzon": {"kind": "tongatong", "cordillera": 0.42, "sustain": 0.52, "spread": 0.54, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}},
+                            {"type": "anlo", "level": 0.64, "anlo": {"kind": "kagan", "volta": 0.42, "sustain": 0.52, "spread": 0.56, "agbadza": 0.52, "bite": 0.52, "stave": 0.54}},
+                            {"type": "khaleeji", "level": 0.52, "khaleeji": {"kind": "mirwas", "dhow": 0.42, "sustain": 0.52, "spread": 0.54, "fijri": 0.52, "bite": 0.52, "pearl": 0.56}},
+                            {"type": "choco", "level": 0.44, "choco": {"kind": "cununo", "pacifico": 0.42, "sustain": 0.52, "spread": 0.54, "currulao": 0.52, "bite": 0.50, "palm": 0.54}},
                         ],
                         "amp": "a=2ms d=145ms s=0.68 r=140ms",
                     },
@@ -798,15 +808,16 @@ def build_song() -> dict:
                 "score": t_kanjira.text(),
             },
             {
-                "name": "atlas-khmer-skor-rara-manman",
+                "name": "atlas-baul-duggi-anlo-atsimevu",
                 "gain": "-5.0dB",
                 "pan": 0.0,
                 "patch": {
+                    "extends": "baul-duggi",
                     "synth": {
                         "layers": [
-                            {"type": "khmer", "level": 0.60, "khmer": {"kind": "skor", "angkor": 0.42, "sustain": 0.56, "spread": 0.50, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
-                            {"type": "rara", "level": 0.52, "rara": {"kind": "manman", "lakou": 0.42, "sustain": 0.56, "spread": 0.50, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
-                            {"type": "uyghur", "level": 0.46, "uyghur": {"kind": "dap", "muqam": 0.50, "silk": 0.46, "bite": 0.50, "mulberry": 0.52, "sustain": 0.54, "spread": 0.48}},
+                            {"type": "baul", "level": 0.60, "baul": {"kind": "duggi", "baul": 0.52, "gourd": 0.46, "bite": 0.52, "jackfruit": 0.56, "sustain": 0.56, "spread": 0.44}},
+                            {"type": "anlo", "level": 0.52, "anlo": {"kind": "atsimevu", "volta": 0.42, "sustain": 0.56, "spread": 0.50, "agbadza": 0.52, "bite": 0.52, "stave": 0.54}},
+                            {"type": "khaleeji", "level": 0.46, "khaleeji": {"kind": "jahla", "dhow": 0.40, "sustain": 0.56, "spread": 0.46, "fijri": 0.50, "bite": 0.50, "pearl": 0.54}},
                         ],
                         "amp": "a=3ms d=160ms s=0.72 r=150ms",
                     },
@@ -814,17 +825,17 @@ def build_song() -> dict:
                 "score": t_pakhawaj.text(),
             },
             {
-                "name": "atlas-bass-khmer-skor-rara-manman",
+                "name": "atlas-bass-choco-marimbula-khaleeji-jahla",
                 "gain": "-2.0dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "chuvash-parappan",
+                    "extends": "khaleeji-jahla",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.82},
                             {"type": "ebass", "ebass": {"kind": "pbass", "attack": 0.62, "body": 0.78, "spread": 0.0, "tone": 0.52, "growl": 0.40, "mute": 0.14}},
-                            {"type": "khmer", "level": 0.48, "khmer": {"kind": "skor", "angkor": 0.40, "sustain": 0.56, "spread": 0.42, "pinpeat": 0.52, "bite": 0.50, "rosewood": 0.56}},
-                            {"type": "rara", "level": 0.44, "rara": {"kind": "manman", "lakou": 0.40, "sustain": 0.56, "spread": 0.42, "rada": 0.50, "bite": 0.50, "iron": 0.54}},
+                            {"type": "choco", "level": 0.48, "choco": {"kind": "marimbula", "pacifico": 0.40, "sustain": 0.56, "spread": 0.42, "currulao": 0.52, "bite": 0.50, "palm": 0.56}},
+                            {"type": "khaleeji", "level": 0.44, "khaleeji": {"kind": "jahla", "dhow": 0.40, "sustain": 0.56, "spread": 0.42, "fijri": 0.50, "bite": 0.50, "pearl": 0.54}},
                         ],
                         "amp": "a=4ms d=180ms s=0.78 r=160ms",
                     },
@@ -832,16 +843,16 @@ def build_song() -> dict:
                 "score": t_bass.text(),
             },
             {
-                "name": "atlas-khmer-sralai-uyghur-satar-polyrhythm",
+                "name": "atlas-baul-dotara-papua-susap-polyrhythm",
                 "gain": "-2.2dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.76), (120, 0.82), (184, 0.28), (228, 0.80), (300, 0.58), (364, 0.35)])}},
                 "patch": {
-                    "extends": "uyghur-satar",
+                    "extends": "baul-dotara",
                     "synth": {
                         "layers": [
-                            {"type": "khmer", "level": 0.62, "khmer": {"kind": "sralai", "angkor": 0.42, "sustain": 0.56, "spread": 0.54, "pinpeat": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "rosewood": 0.56}},
-                            {"type": "uyghur", "level": 0.54, "uyghur": {"kind": "satar", "muqam": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "silk": 0.54, "bite": 0.50, "mulberry": 0.56, "sustain": 0.56, "spread": 0.54}},
+                            {"type": "baul", "level": 0.62, "baul": {"kind": "dotara", "baul": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "gourd": 0.54, "bite": 0.50, "jackfruit": 0.56, "sustain": 0.56, "spread": 0.54}},
+                            {"type": "papua", "level": 0.54, "papua": {"kind": "susap", "sepik": {"value": 0.48, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "formant": 0.54, "bite": 0.50, "kwila": 0.56, "sustain": 0.56, "spread": 0.54}},
                         ],
                         "amp": "a=4ms d=165ms s=0.76 r=160ms",
                     },

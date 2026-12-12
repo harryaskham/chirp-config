@@ -1,0 +1,23 @@
+{
+  "about": "Papua New Guinea kundu carved hourglass lizard-skin hand-drum with beeswax tuning drop (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "papua",
+        "papua": {
+          "kind": "kundu",
+          "sepik": 0.56,
+          "formant": 0.48,
+          "bite": 0.54,
+          "kwila": 0.56,
+          "sustain": 0.58,
+          "spread": 0.36
+        }
+      }
+    ],
+    "amp": "a=2ms d=230ms s=0.56 r=160ms"
+  },
+  "fx": [
+    "gain gain=+1.2dB"
+  ]
+}

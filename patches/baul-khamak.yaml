@@ -1,0 +1,23 @@
+{
+  "about": "Bengal Baul khamak variable-pitch tension-cord waist drum with elastic cord bend (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "baul",
+        "baul": {
+          "kind": "khamak",
+          "baul": 0.58,
+          "gourd": 0.52,
+          "bite": 0.56,
+          "jackfruit": 0.54,
+          "sustain": 0.58,
+          "spread": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.58 r=160ms"
+  },
+  "fx": [
+    "gain gain=+3.0dB"
+  ]
+}

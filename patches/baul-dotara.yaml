@@ -1,0 +1,23 @@
+{
+  "about": "Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "baul",
+        "baul": {
+          "kind": "dotara",
+          "baul": 0.56,
+          "gourd": 0.54,
+          "bite": 0.54,
+          "jackfruit": 0.56,
+          "sustain": 0.62,
+          "spread": 0.48
+        }
+      }
+    ],
+    "amp": "a=3ms d=220ms s=0.66 r=170ms"
+  },
+  "fx": [
+    "gain gain=+2.5dB"
+  ]
+}

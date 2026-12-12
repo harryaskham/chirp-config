@@ -1,0 +1,23 @@
+{
+  "about": "New Ireland lounuat singing carved hardwood friction-wood block with three rubbed tongues (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "papua",
+        "papua": {
+          "kind": "lounuat",
+          "sepik": 0.58,
+          "formant": 0.56,
+          "bite": 0.52,
+          "kwila": 0.56,
+          "sustain": 0.66,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "a=12ms d=240ms s=0.72 r=180ms"
+  },
+  "fx": [
+    "gain gain=+1.5dB"
+  ]
+}

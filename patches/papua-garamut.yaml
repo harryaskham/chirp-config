@@ -1,0 +1,23 @@
+{
+  "about": "Papua New Guinea garamut monumental carved kwila hardwood slit-log gong struck with cane (non-max defaults)",
+  "synth": {
+    "layers": [
+      {
+        "type": "papua",
+        "papua": {
+          "kind": "garamut",
+          "sepik": 0.56,
+          "formant": 0.54,
+          "bite": 0.56,
+          "kwila": 0.58,
+          "sustain": 0.6,
+          "spread": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=220ms s=0.60 r=170ms"
+  },
+  "fx": [
+    "gain gain=+1.8dB"
+  ]
+}
