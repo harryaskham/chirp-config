@@ -7,12 +7,12 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t7 v20 ('Sump & Razor') on live z133 pin 703e1824: rolls all 9 razor/sump tracks onto all 15/15 live z133 modes via extends across udmurt-* x5 (krez, kubyz, dumbyr, chipchirgan, tangyra), ituri-* x5 (molimo, limbindi, ngombi, hindewhu, mongungu), and dagomba-* x5 (gungon, brekete, kologo, goje, dawuro) in dark razor-gated cellar chops; strictly instrumental (zero vocals).",
+  "about": "Crooked Wax t7 v21 (live z134 pin 6c0c3f13; strictly instrumental, 0 vocals): Sump Razor rolling all 9 sump/razor tracks onto all 15/15 live z134 modes via extends (kerala x5, minho x5, axum x5; 0 legacy udmurt/ituri/dagomba layers), preserving the 7/7 refdyn dark boom-bap sump envelope, half-time S4 switch, and razor-choked flips.",
   "event_stable": true,
   "tempo": [
     {
       "at": "0b",
-      "bpm": 84,
+      "bpm": 80,
       "meter": "4/4"
     }
   ],
@@ -45,37 +45,37 @@
       "score": "r/24b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b G1/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b D2/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab1/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.48b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab2/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.9b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b G1/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/4.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b D2/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-udmurt-dumbyr-thump",
+      "name": "sump-kerala-maddalam-thump",
       "gain": "-5.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "udmurt-dumbyr",
+        "extends": "kerala-maddalam",
         "synth": {
           "layers": [
             {
-              "type": "udmurt",
+              "type": "kerala",
               "level": 0.74,
-              "udmurt": {
-                "kind": "dumbyr",
-                "kama": 0.5,
-                "spruce": 0.44,
+              "kerala": {
+                "kind": "maddalam",
+                "melam": 0.5,
+                "jackwood": 0.54,
                 "bite": 0.5,
-                "izhevsk": 0.56,
+                "malabar": 0.48,
                 "sustain": 0.26,
                 "spread": 0.2
               }
             },
             {
-              "type": "dagomba",
+              "type": "axum",
               "level": 0.38,
-              "dagomba": {
-                "kind": "gungon",
-                "savanna": 0.24,
+              "axum": {
+                "kind": "kebero",
+                "lalibela": 0.28,
                 "sustain": 0.24,
                 "spread": 0.28,
-                "tamale": 0.5,
+                "tizita": 0.5,
                 "bite": 0.5,
-                "calabash": 0.56
+                "cedar": 0.56
               }
             }
           ],
@@ -120,7 +120,7 @@
       "score": "r/23.12b D2/0.16b@0.88 r/0.72b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/4.38b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/0.96b C2/0.22b@0.92 r/0.9b D2/0.14b@0.76 r/0.58b C2/0.18b@0.84 r/1.1b D2/0.16b@0.96 r/1.14b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/108.8b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80 r/5.38b C2/0.22b@0.96 r/1.12b C2/0.16b@0.80 r/0.26b D2/0.16b@0.96 r/1.28b C2/0.16b@0.74 r/0.22b C2/0.22b@0.94 r/1.12b D2/0.14b@0.74 r/0.68b D2/0.16b@0.96 r/0.92b C2/0.18b@0.84 r/0.58b C2/0.22b@0.96 r/0.66b C2/0.16b@0.78 r/1.18b D2/0.16b@0.96 r/1.1b D2/0.14b@0.80 r/0.38b C2/0.22b@0.94 r/1.36b C2/0.18b@0.84 r/0.98b D2/0.16b@0.96 r/0.66b C2/0.16b@0.82 r/0.28b C2/0.22b@0.96 r/1.42b C2/0.18b@0.78 r/0.28b D2/0.16b@0.96 r/1.74b C2/0.22b@0.94 r/0.5b C2/0.18b@0.74 r/1.22b D2/0.16b@0.96 r/1.14b C2/0.18b@0.82 r/0.4b C2/0.22b@0.96 r/1.92b D2/0.16b@0.96 r/0.56b C2/0.18b@0.80"
     },
     {
-      "name": "sump-bkit-dustbreak-brekete",
+      "name": "sump-bkit-dustbreak-adufe",
       "gain": "+2.4dB",
       "pan": 0.02,
       "patch": {
@@ -139,16 +139,16 @@
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.38,
-              "dagomba": {
-                "kind": "brekete",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "adufe",
+                "romaria": 0.28,
                 "sustain": 0.3,
                 "spread": 0.44,
-                "tamale": 0.5,
+                "vira": 0.5,
                 "bite": 0.5,
-                "calabash": 0.56
+                "pine": 0.56
               }
             }
           ],
@@ -194,50 +194,50 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-udmurt-tangyra-knock",
+      "name": "sump-kerala-chenda-knock",
       "gain": "-5.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "udmurt-tangyra",
+        "extends": "kerala-chenda",
         "synth": {
           "layers": [
             {
-              "type": "udmurt",
+              "type": "kerala",
               "level": 0.68,
-              "udmurt": {
-                "kind": "tangyra",
-                "kama": 0.5,
-                "spruce": 0.46,
+              "kerala": {
+                "kind": "chenda",
+                "melam": 0.5,
+                "jackwood": 0.52,
                 "bite": 0.48,
-                "izhevsk": 0.54,
+                "malabar": 0.46,
                 "sustain": 0.26,
                 "spread": 0.38
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.36,
-              "dagomba": {
-                "kind": "brekete",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "adufe",
+                "romaria": 0.28,
                 "sustain": 0.24,
                 "spread": 0.42,
-                "tamale": 0.5,
+                "vira": 0.5,
                 "bite": 0.5,
-                "calabash": 0.54
+                "pine": 0.54
               }
             },
             {
-              "type": "ituri",
+              "type": "axum",
               "level": 0.3,
-              "ituri": {
-                "kind": "mongungu",
-                "congo": 0.24,
+              "axum": {
+                "kind": "tsenatsil",
+                "lalibela": 0.28,
                 "sustain": 0.24,
                 "spread": 0.44,
-                "hocket": 0.48,
+                "tizita": 0.48,
                 "bite": 0.48,
-                "canopy": 0.52
+                "cedar": 0.52
               }
             }
           ],
@@ -317,7 +317,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-udmurt-krez-choke",
+      "name": "razor-axum-masenqo-choke",
       "gain": "-5.2dB",
       "pan": 0.22,
       "auto": {
@@ -347,15 +347,18 @@
         }
       },
       "patch": {
-        "extends": "udmurt-krez",
+        "extends": "axum-masenqo",
         "synth": {
           "layers": [
             {
-              "type": "udmurt",
+              "type": "axum",
               "level": 0.68,
-              "udmurt": {
-                "kind": "krez",
-                "kama": {
+              "axum": {
+                "kind": "masenqo",
+                "lalibela": 0.3,
+                "sustain": 0.5,
+                "spread": 0.46,
+                "tizita": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -364,24 +367,21 @@
                     }
                   ]
                 },
-                "spruce": 0.48,
                 "bite": 0.44,
-                "izhevsk": 0.54,
-                "sustain": 0.5,
-                "spread": 0.46
+                "cedar": 0.54
               }
             },
             {
-              "type": "udmurt",
+              "type": "axum",
               "level": 0.42,
-              "udmurt": {
-                "kind": "kubyz",
-                "kama": 0.46,
-                "spruce": 0.46,
-                "bite": 0.44,
-                "izhevsk": 0.54,
+              "axum": {
+                "kind": "washint",
+                "lalibela": 0.3,
                 "sustain": 0.48,
-                "spread": 0.46
+                "spread": 0.46,
+                "tizita": 0.46,
+                "bite": 0.44,
+                "cedar": 0.54
               }
             }
           ],
@@ -396,50 +396,50 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.42b A4/0.3b@0.80 r/3.98b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.38b Bb4/0.34b@0.82 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.42b A4,Eb5/0.3b@0.90 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.38b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.18b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.96b A4/0.3b@0.80 r/3.44b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.54b Bb4,E5/0.34b@0.82 r/3.82b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.96b A4,E5/0.3b@0.90 r/3.44b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.54b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-ituri-molimo-ghost",
+      "name": "razor-axum-embilta-ghost",
       "gain": "-4.8dB",
       "pan": -0.24,
       "patch": {
-        "extends": "ituri-molimo",
+        "extends": "axum-embilta",
         "synth": {
           "layers": [
             {
-              "type": "ituri",
+              "type": "axum",
               "level": 0.62,
-              "ituri": {
-                "kind": "molimo",
-                "congo": 0.24,
+              "axum": {
+                "kind": "embilta",
+                "lalibela": 0.3,
                 "sustain": 0.5,
                 "spread": 0.5,
-                "hocket": 0.46,
+                "tizita": 0.46,
                 "bite": 0.44,
-                "canopy": 0.54
+                "cedar": 0.54
               }
             },
             {
-              "type": "ituri",
+              "type": "axum",
               "level": 0.4,
-              "ituri": {
-                "kind": "limbindi",
-                "congo": 0.24,
+              "axum": {
+                "kind": "kebero",
+                "lalibela": 0.3,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "hocket": 0.46,
+                "tizita": 0.46,
                 "bite": 0.44,
-                "canopy": 0.54
+                "cedar": 0.54
               }
             },
             {
-              "type": "ituri",
+              "type": "axum",
               "level": 0.32,
-              "ituri": {
-                "kind": "ngombi",
-                "congo": 0.24,
+              "axum": {
+                "kind": "masenqo",
+                "lalibela": 0.3,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "hocket": 0.44,
+                "tizita": 0.44,
                 "bite": 0.44,
-                "canopy": 0.54
+                "cedar": 0.54
               }
             }
           ],
@@ -454,7 +454,7 @@
       "score": "r/93.62b Ab5/0.34b@0.66 r/4.52b Gb5/0.34b@0.66 r/6.8b D5/0.34b@0.66 r/8.52b Eb5/0.34b@0.66 r/2.8b C6/0.34b@0.66 r/4.44b Gb5/0.34b@0.64 r/40.62b Gb5/0.24b@0.90 r/7.76b Ab5/0.24b@0.90 r/7.76b C5/0.24b@0.90 r/7.76b Eb5/0.24b@0.90"
     },
     {
-      "name": "razor-dagomba-kologo-bark",
+      "name": "razor-minho-beiroa-bark",
       "gain": "-4.8dB",
       "pan": -0.2,
       "auto": {
@@ -480,18 +480,18 @@
         }
       },
       "patch": {
-        "extends": "dagomba-kologo",
+        "extends": "minho-beiroa",
         "synth": {
           "layers": [
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.64,
-              "dagomba": {
-                "kind": "kologo",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "beiroa",
+                "romaria": 0.28,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "tamale": {
+                "vira": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -501,33 +501,33 @@
                   ]
                 },
                 "bite": 0.46,
-                "calabash": 0.56
+                "pine": 0.56
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.42,
-              "dagomba": {
-                "kind": "goje",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "braguesa",
+                "romaria": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tamale": 0.46,
+                "vira": 0.46,
                 "bite": 0.44,
-                "calabash": 0.54
+                "pine": 0.54
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.36,
-              "dagomba": {
-                "kind": "dawuro",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "ferrinhos",
+                "romaria": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tamale": 0.46,
+                "vira": 0.46,
                 "bite": 0.44,
-                "calabash": 0.54
+                "pine": 0.54
               }
             }
           ],
@@ -542,48 +542,48 @@
       "score": "r/59.04b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.86 r/7.4b F4/0.18b@0.80 r/0.2b E4/0.22b@0.86 r/7.4b G4/0.18b@0.80 r/0.2b F#4/0.22b@0.86 r/7.4b E4/0.18b@0.80 r/0.2b Eb4/0.22b@0.86 r/143.3b C5/0.18b@0.86 r/0.2b B4/0.22b@0.92 r/7.4b G4/0.18b@0.86 r/0.2b F#4/0.22b@0.92 r/7.4b Bb4/0.18b@0.86 r/0.2b A4/0.22b@0.92 r/7.4b F4/0.18b@0.86 r/0.2b E4/0.22b@0.92"
     },
     {
-      "name": "razor-ituri-hindewhu-sob",
+      "name": "razor-kerala-kurumkuzhal-sob",
       "gain": "-5.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "ituri-hindewhu",
+        "extends": "kerala-kurumkuzhal",
         "synth": {
           "layers": [
             {
-              "type": "ituri",
+              "type": "kerala",
               "level": 0.56,
-              "ituri": {
-                "kind": "hindewhu",
-                "congo": 0.24,
+              "kerala": {
+                "kind": "kurumkuzhal",
+                "melam": 0.46,
+                "jackwood": 0.52,
+                "bite": 0.44,
+                "malabar": 0.44,
                 "sustain": 0.48,
-                "spread": 0.48,
-                "hocket": 0.46,
-                "bite": 0.44,
-                "canopy": 0.54
+                "spread": 0.48
               }
             },
             {
-              "type": "ituri",
+              "type": "kerala",
               "level": 0.42,
-              "ituri": {
-                "kind": "mongungu",
-                "congo": 0.24,
-                "sustain": 0.46,
-                "spread": 0.48,
-                "hocket": 0.46,
+              "kerala": {
+                "kind": "kombu",
+                "melam": 0.46,
+                "jackwood": 0.52,
                 "bite": 0.44,
-                "canopy": 0.54
+                "malabar": 0.44,
+                "sustain": 0.46,
+                "spread": 0.48
               }
             },
             {
-              "type": "udmurt",
+              "type": "kerala",
               "level": 0.36,
-              "udmurt": {
-                "kind": "chipchirgan",
-                "kama": 0.46,
-                "spruce": 0.46,
+              "kerala": {
+                "kind": "ilathalam",
+                "melam": 0.46,
+                "jackwood": 0.5,
                 "bite": 0.44,
-                "izhevsk": 0.54,
+                "malabar": 0.44,
                 "sustain": 0.46,
                 "spread": 0.48
               }
@@ -600,61 +600,61 @@
       "score": "r/63.16b F5/0.18b@0.80 r/0.2b E5/0.22b@0.88 r/7.4b E5/0.18b@0.80 r/0.2b Eb5/0.22b@0.88 r/7.4b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.88 r/29.42b F5/0.24b@0.54 r/11.76b Eb5/0.24b@0.54 r/47.66b Gb5/0.22b@0.86 r/7.78b C5/0.22b@0.86 r/7.78b Eb5/0.22b@0.86 r/45.76b G5/0.18b@0.86 r/0.2b F#5/0.22b@0.94 r/7.4b F5/0.18b@0.86 r/0.2b E5/0.22b@0.94 r/7.4b C5/0.18b@0.86 r/0.2b B4/0.22b@0.94"
     },
     {
-      "name": "razor-dagomba-goje-tangyra",
+      "name": "razor-minho-requinta-chenda",
       "gain": "-4.2dB",
       "pan": 0.18,
       "patch": {
-        "extends": "dagomba-goje",
+        "extends": "minho-requinta",
         "synth": {
           "layers": [
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.6,
-              "dagomba": {
-                "kind": "goje",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "requinta",
+                "romaria": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tamale": 0.46,
+                "vira": 0.46,
                 "bite": 0.44,
-                "calabash": 0.54
+                "pine": 0.54
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.42,
-              "dagomba": {
-                "kind": "brekete",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "adufe",
+                "romaria": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tamale": 0.46,
+                "vira": 0.46,
                 "bite": 0.44,
-                "calabash": 0.54
+                "pine": 0.54
               }
             },
             {
-              "type": "dagomba",
+              "type": "minho",
               "level": 0.34,
-              "dagomba": {
-                "kind": "gungon",
-                "savanna": 0.24,
+              "minho": {
+                "kind": "braguesa",
+                "romaria": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tamale": 0.46,
+                "vira": 0.46,
                 "bite": 0.44,
-                "calabash": 0.54
+                "pine": 0.54
               }
             },
             {
-              "type": "udmurt",
+              "type": "kerala",
               "level": 0.3,
-              "udmurt": {
-                "kind": "tangyra",
-                "kama": 0.44,
-                "spruce": 0.44,
+              "kerala": {
+                "kind": "chenda",
+                "melam": 0.44,
+                "jackwood": 0.5,
                 "bite": 0.42,
-                "izhevsk": 0.5,
+                "malabar": 0.44,
                 "sustain": 0.42,
                 "spread": 0.48
               }
@@ -753,7 +753,7 @@
       "score": "r/24b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 r/104b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54"
     },
     {
-      "name": "razor-udmurt-dumbyr-dagomba-gungon-sumpecho",
+      "name": "razor-kerala-maddalam-axum-kebero-sumpecho",
       "gain": "-2.8dB",
       "pan": 0.24,
       "auto": {
@@ -791,15 +791,15 @@
         }
       },
       "patch": {
-        "extends": "udmurt-dumbyr",
+        "extends": "kerala-maddalam",
         "synth": {
           "layers": [
             {
-              "type": "udmurt",
+              "type": "kerala",
               "level": 0.58,
-              "udmurt": {
-                "kind": "dumbyr",
-                "kama": {
+              "kerala": {
+                "kind": "maddalam",
+                "melam": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -808,22 +808,22 @@
                     }
                   ]
                 },
-                "spruce": 0.44,
+                "jackwood": 0.5,
                 "bite": 0.4,
-                "izhevsk": 0.56,
+                "malabar": 0.46,
                 "sustain": 0.42,
                 "spread": 0.46
               }
             },
             {
-              "type": "dagomba",
+              "type": "axum",
               "level": 0.48,
-              "dagomba": {
-                "kind": "gungon",
-                "savanna": 0.24,
+              "axum": {
+                "kind": "kebero",
+                "lalibela": 0.28,
                 "sustain": 0.42,
                 "spread": 0.44,
-                "tamale": {
+                "tizita": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -833,20 +833,20 @@
                   ]
                 },
                 "bite": 0.4,
-                "calabash": 0.56
+                "cedar": 0.56
               }
             },
             {
-              "type": "ituri",
+              "type": "minho",
               "level": 0.36,
-              "ituri": {
-                "kind": "molimo",
-                "congo": 0.24,
+              "minho": {
+                "kind": "adufe",
+                "romaria": 0.28,
                 "sustain": 0.4,
                 "spread": 0.44,
-                "hocket": 0.44,
+                "vira": 0.44,
                 "bite": 0.42,
-                "canopy": 0.54
+                "pine": 0.54
               }
             }
           ],
