@@ -390,3 +390,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Rolled all 6 cellar-chop tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy z132, 0 vocals).
 - First-shot refdyn 7/7: `space_lt12=0.6330`, `dr_p95_p10=29.5`, `centroid_hz=289.0`, `share_high3k=0.0193`, `mid_hold=0.2780`, `mid_cuts_min=47.3`, `low_hold=0.1420`.
 - Compscore s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.04/1.04 dB, distinct 0.583/0.587, barvariety 100.0/100.0, polymeter 100.0 (2.61) / 27.6 (1.58), crest 11.29/11.29 dB, last2s -240.0 dBFS, 0/20 buried (56/56 lines read untruncated; floor -15.7, next -15.6), modlint 0.
+
+### chirpers15-t5 v28 ('Bramble & Brass', live z133 pin `703e1824`, Draft 1 `ab66bff71d9ac564`, 0 discarded)
+- Rolled all 6 brass-cellar chop tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy z132, 0 vocals).
+- First-shot refdyn 7/7: `space_lt12=0.6230`, `dr_p95_p10=31.1`, `centroid_hz=267.0`, `share_high3k=0.0180`, `mid_hold=0.1980`, `mid_cuts_min=47.8`, `low_hold=0.1580`.
+- Compscore s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 0.96/0.96 dB, distinct 0.512/0.516, barvariety 100.0/100.0, crest 10.91/10.90 dB, last2s -240.0 dBFS, 0/20 buried (56/56 lines read untruncated; floor -17.1, next -15.7), modlint 0.
