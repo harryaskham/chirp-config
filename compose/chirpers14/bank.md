@@ -5,7 +5,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `adufe-masenqo-coast-valley_cdorian_sine` | Adufe & Masenqo Coast v34 (track valley_cdorian_sine) |  |
 | `d-dorian-atlas-lanna-lozi-toraja-sami-assam-atlas-bass-lozi-maoma-assam-bihudhol` | D-Dorian Atlas — Lanna, Lozi, Toraja, Sami & Assam v57 (track atlas-bass-lozi-maoma-assam-bihudhol) | Monumental carved-wood Barotse royal kettledrums (non-max defaults) |
 | `d-dorian-atlas-lanna-lozi-toraja-sami-assam-atlas-kit-compex` | D-Dorian Atlas — Lanna, Lozi, Toraja, Sami & Assam v57 (track atlas-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `d-dorian-atlas-lanna-lozi-toraja-sami-assam-atlas-lanna-pinpia-lozi-kangombio` | D-Dorian Atlas — Lanna, Lozi, Toraja, Sami & Assam v57 (track atlas-lanna-pinpia-lozi-kangombio) | Northern Thai Lanna chest-resonated gourd stick-zither (type: lanna, kind: pinpia). |
@@ -51,6 +50,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-lanna-lozi-toraja-sami-assam-gallop-lozi-ngongi-assam-bhortaal-counter` | F# Lydian Canopy — Lanna, Lozi, Toraja, Sami & Assam v51 (track gallop-lozi-ngongi-assam-bhortaal-counter) | Double welded-iron Barotse royal herald clapperless bell (non-max defaults) |
 | `f-lydian-canopy-lanna-lozi-toraja-sami-assam-valley-sami-boska-lanna-pijum-drone` | F# Lydian Canopy — Lanna, Lozi, Toraja, Sami & Assam v51 (track valley-sami-boska-lanna-pijum-drone) | Fennoscandian Sapmi hollowed mountain-pine and willow bark shepherd reed horn (sami/boska) |
 | `gandang-boska-yard-valley_sanctuary_sine` | Gandang & Boska Yard v43 (track valley_sanctuary_sine) |  |
+| `goavddis-tokari-drift-valley_wholetone_sine` | Goavddis & Tokari Drift v23 (track valley_wholetone_sine) |  |
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-dub-kit-tr808` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track dub-kit-tr808) | 1980 Roland TR-808 pure analog bridged-T sub-kick, twin-T snare & 6-osc metallic cowbell/hat (z101 drumbox). |
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-dub-lanna-pinpia-assam-pepa-barvar` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track dub-lanna-pinpia-assam-pepa-barvar) | Northern Thai Lanna chest-resonated gourd stick-zither (type: lanna, kind: pinpia). |
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-dub-lanna-salo-toraja-gesok` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track dub-lanna-salo-toraja-gesok) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
@@ -75,6 +75,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-twostep-lanna-pinpia-sami-guovssahas` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track twostep-lanna-pinpia-sami-guovssahas) | Northern Thai Lanna chest-resonated gourd stick-zither (type: lanna, kind: pinpia). |
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-twostep-lozi-ngongi-counter` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track twostep-lozi-ngongi-counter) | Double welded-iron Barotse royal herald clapperless bell (non-max defaults) |
 | `lanna-lozi-toraja-sami-assam-dub-sde-3000-polyrhythm-valley-assam-pepa-counter` | Lanna, Lozi, Toraja, Sami & Assam Dub — SDE-3000 Polyrhythm v37 (track valley-assam-pepa-counter) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
+| `lembang-pepa-coast-valley_cdorian_sine` | Lembang & Pepa Coast v35 (track valley_cdorian_sine) |  |
 | `motorik-9-8-carnival-lanna-lozi-toraja-sami-assam-assam-bihudhol-lozi-namalwa-karombi` | Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam v44 (track assam-bihudhol-lozi-namalwa-karombi) | Northeast Indian Assamese carved jackfruit-wood double-headed Bihu barrel drum played with hand and bamboo stick (assam/bihudhol) |
 | `motorik-9-8-carnival-lanna-lozi-toraja-sami-assam-assam-pepa-counter` | Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam v44 (track assam-pepa-counter) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
 | `motorik-9-8-carnival-lanna-lozi-toraja-sami-assam-assam-xutuli-lanna-salo-solo` | Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam v44 (track assam-xutuli-lanna-salo-solo) | Northeast Indian Assamese fired-clay crescent Bihu ocarina whistle (assam/xutuli) |
@@ -99,4 +100,3 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-lanna-lozi-toraja-sami-assam-toraja-lembang-pads` | Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam v44 (track toraja-lembang-pads) | Sulawesi Tana Toraja long sacred highland end-blown bamboo ritual flute with airy embouchure chiff (toraja/lembang) |
 | `motorik-9-8-carnival-lanna-lozi-toraja-sami-assam-toraja-pompang-lanna-pijum-chords` | Motorik 9/8 Carnival — Lanna, Lozi, Toraja, Sami & Assam v44 (track toraja-pompang-lanna-pijum-chords) | Sulawesi Tana Toraja tuned bamboo ensemble bass and wind-tube pipe with warm open-bore overtones (toraja/pompang) |
 | `pompang-fadno-rondo-midnight_phrygian_sine_halo` | Pompang & Fadno Rondo v27 (track midnight_phrygian_sine_halo) |  |
-| `requinta-washint-drift-valley_wholetone_sine` | Requinta & Washint Drift v22 (track valley_wholetone_sine) |  |
