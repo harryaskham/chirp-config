@@ -249,10 +249,10 @@ tracks = [
     },
     # 2. Live z123 Maloya Rouler oak-barrel sub kick layer (tight gate)
     {
-        "name": "cellar_khmer_skor_z130",
+        "name": "cellar_khmer_skor_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "khmer", "khmer": {"kind": "skor", "angkor": 0.12, "sustain": 0.34, "spread": 0.18, "pinpeat": 0.54, "bite": 0.56, "rosewood": 0.58}}],
+                "layers": [{"type": "choco", "choco": {"kind": "marimbula", "pacifico": 0.12, "sustain": 0.34, "spread": 0.18, "currulao": 0.54, "bite": 0.56, "palm": 0.58}}],
                 "amp": "2ms 145ms 0 18ms",
                 "filters": [{"kind": "lowpass", "cutoff": "200Hz", "q": 0.8}],
             },
@@ -305,10 +305,10 @@ tracks = [
     },
     # 6. Live z123 Taranta Tammorra muffled wooden frame-drum turnaround knocks
     {
-        "name": "cellar_luzon_dabakan_z130",
+        "name": "cellar_luzon_dabakan_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "luzon", "luzon": {"kind": "dabakan", "cordillera": 0.12, "sustain": 0.30, "spread": 0.36, "kalinga": 0.56, "bite": 0.54, "bamboo": 0.56}}],
+                "layers": [{"type": "anlo", "anlo": {"kind": "atsimevu", "volta": 0.12, "sustain": 0.30, "spread": 0.36, "agbadza": 0.56, "bite": 0.54, "stave": 0.56}}],
                 "amp": "2ms 95ms 0 12ms",
                 "filters": [{"kind": "lowpass", "cutoff": "2200Hz", "q": 0.8}],
             },
@@ -332,10 +332,10 @@ tracks = [
     },
     # 8. Live z123 Taranta Organetto RAZOR-GATED horror squeezebox sample flips
     {
-        "name": "razor_khmer_krapeu_z130",
+        "name": "razor_khmer_krapeu_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "khmer", "khmer": {"kind": "krapeu", "angkor": 0.14, "sustain": 0.40, "spread": 0.48, "pinpeat": 0.56, "bite": 0.58, "rosewood": 0.58}}],
+                "layers": [{"type": "choco", "choco": {"kind": "chonta", "pacifico": 0.14, "sustain": 0.40, "spread": 0.48, "currulao": 0.56, "bite": 0.58, "palm": 0.58}}],
                 "amp": "2ms 0 1 9ms",
                 "filters": [{"kind": "lowpass", "cutoff": "4200Hz", "q": 1.0}],
             },
@@ -349,10 +349,10 @@ tracks = [
     },
     # 9. Live z123 Greatlakes Endingidi mournful spike-fiddle razor answer stabs
     {
-        "name": "razor_rara_vaksin_z130",
+        "name": "razor_rara_vaksin_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "rara", "rara": {"kind": "vaksin", "lakou": 0.14, "sustain": 0.38, "spread": 0.52, "rada": 0.56, "bite": 0.56, "iron": 0.56}}],
+                "layers": [{"type": "khaleeji", "khaleeji": {"kind": "qanbus", "dhow": 0.14, "sustain": 0.38, "spread": 0.52, "fijri": 0.56, "bite": 0.56, "pearl": 0.56}}],
                 "amp": "3ms 0 1 10ms",
                 "filters": [{"kind": "lowpass", "cutoff": "8500Hz", "q": 0.95}],
             },
@@ -380,10 +380,10 @@ tracks = [
     },
     # 11. Live z123 Taranta Calascione off-kilter dark lute stabs
     {
-        "name": "razor_rara_segon_z130",
+        "name": "razor_rara_segon_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "rara", "rara": {"kind": "segon", "lakou": 0.12, "sustain": 0.34, "spread": 0.46, "rada": 0.58, "bite": 0.58, "iron": 0.56}}],
+                "layers": [{"type": "khaleeji", "khaleeji": {"kind": "mirwas", "dhow": 0.12, "sustain": 0.34, "spread": 0.46, "fijri": 0.58, "bite": 0.58, "pearl": 0.56}}],
                 "amp": "2ms 0 1 10ms",
                 "filters": [{"kind": "lowpass", "cutoff": "7000Hz", "q": 0.9}],
             },
@@ -394,10 +394,10 @@ tracks = [
     },
     # 12. S3 Void & S6 Coda: Live z123 Greatlakes Uhadi calabash overtone bow
     {
-        "name": "void_uyghur_satar_z130",
+        "name": "void_uyghur_satar_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "uyghur", "uyghur": {"kind": "satar", "muqam": 0.56, "silk": 0.54, "bite": 0.48, "mulberry": 0.56, "sustain": 0.48, "spread": 0.48}}],
+                "layers": [{"type": "papua", "papua": {"kind": "kundu", "sepik": 0.54, "formant": 0.50, "bite": 0.48, "kwila": 0.56, "sustain": 0.48, "spread": 0.48}}],
                 "amp": "4ms 0 1 13ms",
                 "filters": [{"kind": "lowpass", "cutoff": "10000Hz", "q": 0.9}],
             },
@@ -408,10 +408,10 @@ tracks = [
     },
     # 13. S3 Void: Live z123 Greatlakes Adungu low arched harp
     {
-        "name": "void_chuvash_kesle_z130",
+        "name": "void_chuvash_kesle_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "chuvash", "chuvash": {"kind": "kesle", "volga": 0.54, "reed": 0.52, "bite": 0.50, "birch": 0.52, "sustain": 0.44, "spread": 0.50}}],
+                "layers": [{"type": "baul", "baul": {"kind": "ektara", "baul": 0.54, "gourd": 0.52, "bite": 0.50, "jackfruit": 0.52, "sustain": 0.44, "spread": 0.50}}],
                 "amp": "3ms 0 1 13ms",
                 "filters": [{"kind": "lowpass", "cutoff": "14000Hz", "q": 0.9}],
             },
@@ -421,10 +421,10 @@ tracks = [
     },
     # 14. S4 Switch B: Live z123 Greatlakes Marovany box-zither dark razor chops
     {
-        "name": "switch_luzon_kudyapi_z130",
+        "name": "switch_luzon_kudyapi_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "luzon", "luzon": {"kind": "kudyapi", "cordillera": 0.14, "sustain": 0.44, "spread": 0.46, "kalinga": 0.56, "bite": 0.54, "bamboo": 0.56}}],
+                "layers": [{"type": "anlo", "anlo": {"kind": "sogo", "volta": 0.14, "sustain": 0.44, "spread": 0.46, "agbadza": 0.56, "bite": 0.54, "stave": 0.56}}],
                 "amp": "2ms 0 1 9ms",
                 "filters": [{"kind": "lowpass", "cutoff": "8000Hz", "q": 0.95}],
             },
@@ -449,10 +449,10 @@ tracks = [
     },
     # 16. S4 Switch B: Live z123 Maloya Piker bamboo double-taps + Sati iron ticks
     {
-        "name": "switch_rara_boula_z130",
+        "name": "switch_rara_boula_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "rara", "rara": {"kind": "boula", "lakou": 0.14, "sustain": 0.30, "spread": 0.46, "rada": 0.56, "bite": 0.58, "iron": 0.54}}],
+                "layers": [{"type": "khaleeji", "khaleeji": {"kind": "habban", "dhow": 0.14, "sustain": 0.30, "spread": 0.46, "fijri": 0.56, "bite": 0.58, "pearl": 0.54}}],
                 "amp": "2ms 75ms 0 9ms",
                 "filters": [{"kind": "lowpass", "cutoff": "14000Hz", "q": 0.85}],
             },
@@ -461,10 +461,10 @@ tracks = [
         "score": rest(136) + S4_PIKER + rest(92),
     },
     {
-        "name": "switch_khmer_roneat_z130",
+        "name": "switch_khmer_roneat_z131",
         "patch": {
             "synth": {
-                "layers": [{"type": "khmer", "khmer": {"kind": "roneat", "angkor": 0.14, "sustain": 0.30, "spread": 0.50, "pinpeat": 0.58, "bite": 0.58, "rosewood": 0.54}}],
+                "layers": [{"type": "anlo", "anlo": {"kind": "gankogui", "volta": 0.14, "sustain": 0.30, "spread": 0.50, "agbadza": 0.58, "bite": 0.58, "stave": 0.54}}],
                 "amp": "1ms 45ms 0 9ms",
                 "filters": [{"kind": "lowpass", "cutoff": "14000Hz", "q": 0.8}],
             },
