@@ -10,6 +10,9 @@ main=${CHIRP_MAIN:-/tmp/lt/chirp-main}; pulse=${PULSE:-tcp:sgu24:4713}
 last=""
 while true; do
   bin="$main/cli/chirp/target/release/chirp"
+  # 12 Dec (chirp-eco): /tmp/lt/chirp-main went away after 11 Nov and with it this loop's only binary, so the watchdog
+  # checked nothing for a month (the groove sat silent 10:37-11:24 today unnoticed). Fall back to the groove's own copy.
+  [ -x "$bin" ] || bin="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/chirp-groove"
   reason=""
   if [ -x "$bin" ] && flock -n "${TMPDIR:-/tmp}/chirp-restart-v2.lock" true; then
     if ! "$bin" live list 2>/dev/null | grep -q '^groove '; then
