@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Motorik 9/8 Carnival — Udmurt, Ituri & Dagomba",
+      "reference": "chirpers — Motorik 9/8 Carnival — Kerala, Minho & Axum",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Motorik 9/8 Carnival — Udmurt, Ituri & Dagomba",
+        "title": "Motorik 9/8 Carnival — Kerala, Minho & Axum",
         "track": 5,
         "year": 2026
       },
