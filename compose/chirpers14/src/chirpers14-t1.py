@@ -511,20 +511,24 @@ def build_song() -> dict:
     ]:
         t_poly.seek(S4 + b_off)
         t_poly.add(pt, 1.50, v)
-    # S5 (beats 232..287): 5:7 transposed canon reprise with open fifths
+    # S5 (beats 232..287): 5:7 transposed canon reprise with open D-Dorian 9th/11th triads
     add_poly25(
         S5 + 0.5, S6 - 1.0,
         ["D5", "F5", "A5", "G5", "C5", "E5", "D5", "B4"], 0.92,
-        dyads=["D5,A5", "F5,C6", "A5,E6", "C5,G5"],
+        dyads=["D5,A5,E6", "F5,C6", "C5,G5,D6", "A5,E6"],
     )
-    # S6 (beats 288..336): 5:4 Atlas coda polymeter + resonant D-Dorian ring-out
+    # S6 (beats 288..336): 5:4 Atlas coda polymeter + cascading D-Dorian closing chimes
     add_poly25(
-        S6 + 0.5, S6 + 46.5,
+        S6 + 0.5, S6 + 44.5,
         ["A4", "C5", "D5", "F5", "G5", "E5", "C5", "B4"], 0.92,
-        dyads=["D5,A5", "F5,C6", "G5,D6", "A4,E5"],
+        dyads=["D5,A5,E6", "F5,C6,G6", "G5,D6", "A4,E5"],
     )
-    t_poly.seek(S6 + 48)
-    t_poly.add("A4,D5,F5", 8.0, 0.62)
+    t_poly.seek(S6 + 45.5)
+    t_poly.add("E5,B5", 1.25, 0.56)
+    t_poly.seek(S6 + 47.0)
+    t_poly.add("G5,D6", 1.00, 0.52)
+    t_poly.seek(S6 + 48.5)
+    t_poly.add("A4,D5,F5", 7.5, 0.62)
 
     return {
         "meta": {
@@ -534,12 +538,12 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v55 (live z134 pin 6c0c3f13 musical+spectral polish): D-Dorian Atlas "
+            "Demo Tape t1 v56 (live z134 pin 6c0c3f13 musical+spectral polish): D-Dorian Atlas "
             "across all 15/15 live z134 library patches via extends (kerala-* x5, minho-* x5, "
-            "axum-* x5; 0 legacy layers), expanding the 5:4/5:7 kurumkuzhal+braguesa polymeter "
-            "with S1/S2 fifth dyads, S4 F-Lydian sanctuary bell pairs, SDE-3000 spatial echo, and "
-            "re-tilting master EQ to restore 38-66 Hz sub warmth and 3-16 kHz air while clearing "
-            "460-900 Hz boxiness."
+            "axum-* x5; 0 legacy layers), expanding S5/S6 5:7 & 5:4 polymeter peaks with open "
+            "D-Dorian 9th/11th triads and an S6 closing bell cascade, with master EQ restoring "
+            "210-1030 Hz body (310 Hz +4.8 dB, 1000 Hz +3.2 dB) while trimming 78 Hz (-4.8 dB), "
+            "2250 Hz (-5.4 dB) and 5.6 kHz highshelf (-5.2 dB)."
         ),
         "event_stable": True,
         "tempo": [
@@ -906,14 +910,14 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-0.6dB",
+                "gain gain=-1.8dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=105Hz gain=+10.5dB",
-                "filter kind=peak cutoff=74Hz q=1.80 gain=-4.8dB",
-                "filter kind=peak cutoff=540Hz q=0.75 gain=-5.8dB",
-                "filter kind=peak cutoff=880Hz q=1.20 gain=-3.2dB",
-                "filter kind=peak cutoff=3600Hz q=0.90 gain=-3.6dB",
-                "filter kind=highshelf cutoff=5600Hz gain=-4.0dB",
+                "filter kind=lowshelf cutoff=105Hz gain=+8.0dB",
+                "filter kind=peak cutoff=78Hz q=1.40 gain=-4.8dB",
+                "filter kind=peak cutoff=310Hz q=0.65 gain=+4.8dB",
+                "filter kind=peak cutoff=1000Hz q=1.10 gain=+3.2dB",
+                "filter kind=peak cutoff=2250Hz q=0.80 gain=-5.4dB",
+                "filter kind=highshelf cutoff=5600Hz gain=-5.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
