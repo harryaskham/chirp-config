@@ -380,3 +380,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t7 v19 — Sump & Razor (live z132 `437cee43`; completes 8/8 chirper-zero DT+CW on z132)
 - Rolls all 9 acoustic voices onto all 15/15 live z132 modes via `extends` (`santal-*` x5, `zapin-*` x5, `newar-*` x5; 0 legacy z131 layers, strictly instrumental, 0 vocals).
 - Plan `2e12e0d911225b0d` (Draft 1, 0 discarded drafts): `refdyn 7/7` (`space 0.5610`, `dr 25.1`, `cen 178.0`, `h3k 0.0112`, `mid_hold 0.2240`, `mid_cuts 57.6`, `low_hold 0.1560`), s0 `100.00` / s11 `100.00`, 6 sections, `cohesion 0.97 dB`, `distinct 0.845/0.829`, `barvariety 95.4/95.8`, `levels 100.0`, `master 100.0` (`rms -13.51`, `crest 9.50/9.51 dB`), `last2s -240.0`, `modlint 0`, `presence 0/19` buried (floor `-15.9`, next `-12.2`; all 55 lines read untruncated in 4 chunks). Measured, not heard.
+
+### chirpers15-t1 v30 ('Cobweb Vinyl', live z133 pin `703e1824`, Draft 1 `7309c92394d5d758`, 0 discarded)
+- Rolled all 6 cellar-chop tracks onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy z132, 0 vocals).
+- First-shot refdyn 7/7: `space_lt12=0.5830`, `dr_p95_p10=26.6`, `centroid_hz=297.0`, `share_high3k=0.0183`, `mid_hold=0.2570`, `mid_cuts_min=53.1`, `low_hold=0.1460`.
+- Compscore s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 0.92/0.93 dB, distinct 0.758/0.767, barvariety 100.0/100.0, crest 12.0/12.0 dB, last2s -240.0 dBFS, 0/21 buried (56/56 lines read untruncated; floor -17.8, next -15.7), modlint 0.
