@@ -524,13 +524,18 @@ def build_song() -> dict:
         pos += 0.75 if (idx % 4 != 3) else 1.25
         idx += 1
 
-    # M3 (11/8): 5-against-11 (2.5b) phasing melody across bars 4..13
-    m3_notes = ["Eb5", "C5", "Ab4", "Bb4", "G4", "F4", "Ab4", "C5", "D5", "Eb5"]
-    pos = M3 + 4 * 5.5
+    # M3 (11/8): expanded 5-against-11 (2.5b) two-register call-and-response across bars 2..13
+    m3_notes = [
+        "Eb5", "G4", "C5", "Ab4", "F5", "Bb4", "D5", "G4",
+        "Eb5", "C5", "Ab5", "F4", "G5", "D5", "C5", "Bb4",
+    ]
+    pos = M3 + 2 * 5.5
     idx = 0
     while pos + 1.4 <= M4 - 1.0:
         t_dubecho.seek(pos)
-        t_dubecho.add(m3_notes[idx % len(m3_notes)], 1.35, 0.74 if idx % 2 == 0 else 0.66)
+        dur = 1.45 if idx % 4 == 0 else (0.95 if idx % 4 == 2 else 1.20)
+        vel = 0.80 if idx % 4 == 0 else (0.72 if idx % 2 == 0 else 0.64)
+        t_dubecho.add(m3_notes[idx % len(m3_notes)], dur, vel)
         pos += 2.5
         idx += 1
 
@@ -539,13 +544,20 @@ def build_song() -> dict:
         t_dubecho.seek(M4 + i * 9 + 2.0)
         t_dubecho.add(p_n, 3.2, 0.24)
 
-    # M5b: UK 2-step counterpoint reprise (shifted phase)
-    pos = M5 + 32.0
-    idx = 3
+    # M5b: climactic C-minor / harmonic-minor soaring SDE-3000 dub-solo cascade
+    m5_climax = [
+        "G5", "Eb5", "D5", "C5", "B4", "C5", "Eb5", "F5",
+        "G5", "Ab5", "G5", "F5", "Eb5", "D5", "C5", "G4",
+    ]
+    pos = M5 + 24.0
+    idx = 0
     while pos + 0.55 <= M5 + 71.0:
         t_dubecho.seek(pos)
-        t_dubecho.add(twostep_notes[idx % len(twostep_notes)], 0.52, 0.80 if idx % 3 == 0 else 0.72)
-        pos += 0.75 if (idx % 4 != 3) else 1.25
+        p_note = m5_climax[idx % len(m5_climax)]
+        dur = 0.62 if idx % 4 == 0 else 0.44
+        vel = 0.84 if idx % 4 == 0 else (0.76 if idx % 2 == 0 else 0.68)
+        t_dubecho.add(p_note, dur, vel)
+        pos += 0.75 if (idx % 5 != 4) else 1.00
         idx += 1
 
     # M6: fading dub echo calls stopping cleanly by beat 339
@@ -588,14 +600,17 @@ def build_song() -> dict:
             t_barvar.seek(b0 + off)
             pt = m2_scale[(bar * 3 + j * 2) % len(m2_scale)]
             t_barvar.add(pt, 0.40, 0.76 + 0.04 * ((bar + j) % 3))
-    # M3 (120..197b, 11/8 @ 116 bpm, 14 bars x 5.5b): rotating 3+3+3+2 & 2+3+3+3 minimalist counterpoint
+    # M3 (120..197b, 11/8 @ 116 bpm, 14 bars x 5.5b): rotating 3+3+3+2 & 2+3+3+3 minimalist dyad counterpoint
     m3_scale = ["F4", "G4", "Ab4", "Bb4", "C5", "D5", "Eb5", "F5"]
+    m3_dyads = ["F4,C5", "G4,D5", "Ab4,Eb5", "Bb4,F5", "C5,G5", "D5,Ab5", "Eb5,Bb5", "F5,C6"]
     for bar in range(14):
         b0 = M3 + bar * 5.5
         grid = [0.0, 1.5, 3.0, 4.5] if bar % 3 == 0 else ([0.5, 2.0, 3.5, 4.75] if bar % 3 == 1 else [1.0, 2.25, 3.75, 4.5])
         for j, off in enumerate(grid):
             t_barvar.seek(b0 + off)
-            t_barvar.add(m3_scale[(bar * 2 + j * 3) % len(m3_scale)], 0.50, 0.74 + 0.04 * (j % 3))
+            idx_m = (bar * 2 + j * 3) % len(m3_scale)
+            note = m3_dyads[idx_m] if (j == 0 and bar >= 4) else m3_scale[idx_m]
+            t_barvar.add(note, 0.52, 0.76 + 0.04 * (j % 3))
     # M4 (197..233b): SACRED HUSHED DUB-FOG (zero notes -> preserves 33.8 dB valley!)
     # M5 (233..305b, 4/4 @ 140 bpm): inverted & ascending UK 2-step garage turnaround variations
     for bar in range(18):
@@ -624,11 +639,12 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v33 (live z133 pin 703e1824): 24 tracks (22 non-kit tracks plus 2 kits; "
-            "tracks 8, 21, and 23 carry sde3000) rolled onto all 15/15 live z133 modes via extends "
-            "across udmurt-* x5 (krez, kubyz, dumbyr, chipchirgan, tangyra), ituri-* x5 (molimo, "
-            "limbindi, ngombi, hindewhu, mongungu), and dagomba-* x5 (gungon, brekete, kologo, goje, "
-            "dawuro) with 0 legacy layers."
+            "Demo Tape t7 v34 (live z133 pin 703e1824): C-Minor Kingston Dub, UK 2-Step & 11/8 "
+            "Minimalism across 24 tracks showcasing all 15/15 live z133 modes via extends "
+            "(udmurt-* x5, ituri-* x5, dagomba-* x5; SDE-3000 dub delay on tracks 8, 21 and 23, "
+            "kits on 22 and 24). Expands M3 11/8 into two-register 5-against-11 dyad call-and-response "
+            "and M5b into a soaring C-harmonic-minor SDE-3000 climax solo, while opening the upper "
+            "air (2.4k-15k) and clearing low-mid buildup for tighter album cohesion."
         ),
         "event_stable": True,
         "tempo": [
@@ -932,15 +948,15 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-5.6dB",
-                "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+13.6dB",
-                "filter kind=peak cutoff=71Hz q=1.60 gain=-3.0dB",
-                "filter kind=peak cutoff=125Hz q=0.90 gain=+3.2dB",
-                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.2dB",
-                "filter kind=peak cutoff=820Hz q=0.55 gain=+2.6dB",
-                "filter kind=highshelf cutoff=2200Hz gain=-6.8dB",
-                "filter kind=highshelf cutoff=5600Hz gain=-10.2dB",
+                "gain gain=-2.4dB",
+                "filter kind=hp cutoff=30Hz",
+                "filter kind=lowshelf cutoff=150Hz gain=+10.0dB",
+                "filter kind=peak cutoff=71Hz q=1.60 gain=-3.6dB",
+                "filter kind=peak cutoff=125Hz q=0.90 gain=+1.8dB",
+                "filter kind=peak cutoff=235Hz q=1.15 gain=-4.2dB",
+                "filter kind=peak cutoff=680Hz q=0.65 gain=-2.8dB",
+                "filter kind=highshelf cutoff=2400Hz gain=-2.4dB",
+                "filter kind=highshelf cutoff=6000Hz gain=-3.6dB",
                 "limiter ceiling=-1.2dB",
             ],
         },

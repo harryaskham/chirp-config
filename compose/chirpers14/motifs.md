@@ -972,3 +972,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v33 (live z133 pin `703e1824`, Draft 1 `d719022da194d449`, 0 discarded)
 - Rolled 24 tracks (22 non-kit tracks plus 2 kits; tracks 8, 21, and 23 carry `sde3000`, correcting the v32 `about` phrasing) onto 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5; 0 legacy layers).
 - First-shot 100.00/100.00, 0 ON THE EDGE, cohesion 2.53/2.53 dB, distinct 0.67/0.66, barvariety 100.0/100.0, polymeter 100.0/100.0 (2.51/2.61), crest 9.52/9.51 dB, last2s -240.0 dBFS, 0/24 buried (floor -22.4, next -20.5), modlint 0. Completes 4/4 chirper-zero Demo Tape tracks on live z133.
+
+### chirpers14-t7 v34 (live z133 pin `703e1824`, Draft 1 `c74a6985ea0e93e8`, 0 discarded drafts)
+- Musical and spectral polish across all 15/15 live z133 modes via `extends` (`udmurt-*` x5, `ituri-*` x5, `dagomba-*` x5): expanded M3 (11/8) into a two-register 5-against-11 call-and-response with harmonic dyad accents in `t_barvar`, rewrote M5b into a soaring C-harmonic-minor SDE-3000 climax solo cascade, and opened the dark master shelf (`2.4k -2.4 dB`, `6k -3.6 dB`, cleaned `150/235/680 Hz` buildup).
+- s0 100.00 / s11 100.00, 0 ON THE EDGE; cohesion improved 2.80 -> 1.26 dB, distinct 0.606/0.605, barvariety 100.0/100.0, levels 100.0/100.0 (crest 10.09/10.08 dB, lufs -13.5), polymeter 100.0/100.0 (eff_z 2.45/2.43), last2s -240.0 dBFS, modlint 0, 0/24 buried (floor -17.2, next -15.5).
