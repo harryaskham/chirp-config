@@ -360,6 +360,59 @@ def build_song() -> dict:
 
     t_sub.seek(END)
 
+    # 19th track: dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz cellar LP, evolving bar patterns)
+    t_sumpecho = Lane()
+    # S1 (0..24b, creeping dead-air intro): 2 murky gong-calabash knocks
+    t_sumpecho.seek(S1 + 7.5)
+    t_sumpecho.add("C3,G3", 0.32, 0.56)
+    t_sumpecho.seek(S1 + 19.5)
+    t_sumpecho.add("Db3,Gb3", 0.30, 0.54)
+    # S2 (24..88b, 16 bars, sump pocket A1/A2): rotating non-repeating odd-bar cellar answers
+    s2_pats = [
+        [(1.25, "C3,Eb3", 0.32, 0.74), (3.38, "Gb3", 0.28, 0.70)],
+        [(0.75, "Db3,Ab3", 0.34, 0.78), (2.62, "F3", 0.28, 0.72)],
+        [(1.62, "Bb2,G3", 0.32, 0.76), (3.25, "Eb3", 0.30, 0.70)],
+        [(0.50, "Gb3,C4", 0.30, 0.78), (2.25, "Db3", 0.32, 0.74)],
+        [(1.38, "F3,Ab3", 0.32, 0.76), (3.50, "C3", 0.26, 0.72)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S2 + bar * 4.0
+        for off, pt, d, v in s2_pats[(bar // 2) % 5]:
+            t_sumpecho.seek(b0 + off)
+            t_sumpecho.add(pt, d, v)
+    # S3 (88..128b, 10 bars, drumless haunted cellar void): sparse eerie 5-beat cellar drips
+    s3_notes = ["C3", "Gb3", "Db3", "Eb3", "Ab3", "B2", "F3"]
+    for k in range(7):
+        b0 = S3 + 2.5 + k * 5.0
+        if b0 + 0.4 > S4 - 1.5:
+            break
+        t_sumpecho.seek(b0)
+        t_sumpecho.add(s3_notes[k % len(s3_notes)], 0.36, 0.62 if k % 2 == 0 else 0.54)
+    # S4 (128..192b, 16 bars, Eb-minor half-time beat-switch): alternating dark syncopated chops
+    s4_pats = [
+        [(1.50, "Eb3,Bb3", 0.32, 0.80), (3.25, "Gb3", 0.28, 0.74)],
+        [(0.75, "E3,A3", 0.32, 0.76), (2.75, "Db3", 0.30, 0.72)],
+        [(1.25, "Ab3,Cb4", 0.34, 0.82), (3.50, "Eb3", 0.26, 0.76)],
+        [(0.50, "Gb3,Bb3", 0.30, 0.78), (2.38, "F3", 0.30, 0.74)],
+    ]
+    for bar in range(1, 16, 2):
+        b0 = S4 + bar * 4.0
+        for off, pt, d, v in s4_pats[(bar // 2) % 4]:
+            t_sumpecho.seek(b0 + off)
+            t_sumpecho.add(pt, d, v)
+    # S5 (192..256b, 16 bars, sump pocket A' reprise): shifted non-repeating cellar answers
+    for bar in range(1, 16, 2):
+        b0 = S5 + bar * 4.0
+        for off, pt, d, v in s2_pats[(bar // 2 + 2) % 5]:
+            t_sumpecho.seek(b0 + off)
+            t_sumpecho.add(pt, d, v * 0.94)
+    # S6 (256..288b, power-cut coda): 2 dying knocks well before silent last 12 beats (<= 274b)
+    t_sumpecho.seek(S6 + 4.5)
+    t_sumpecho.add("C3,Gb3", 0.34, 0.52)
+    t_sumpecho.seek(S6 + 13.5)
+    t_sumpecho.add("Db3,Ab3", 0.30, 0.38)
+    t_sumpecho.seek(END)
+
     return {
         "meta": {
             "artist": "The Chirpers",
@@ -370,7 +423,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v15 ('Sump & Razor') on live z129 pin d5797ca8: rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental — built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics — completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v16 ('Sump & Razor') on live z129 pin d5797ca8: compositional upgrade adding 19th dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz LP cellar filter + warpedvinyl, evolving odd-bar patterns easing mid_cuts off ceiling; strictly instrumental, 7/7 GhostTown dynamics) — built on v15 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental — built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics — completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -703,6 +756,28 @@ def build_song() -> dict:
                     ],
                 },
                 "score": t_void_a.finish(),
+            },
+            {
+                "name": "razor-burma-kyiwaing-tsonga-mbila-sumpecho",
+                "gain": "-4.6dB",
+                "pan": 0.24,
+                "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
+                "patch": {
+                    "extends": "burma-kyiwaing",
+                    "synth": {
+                        "layers": [
+                            {"type": "burma", "level": 0.64, "burma": {"kind": "kyiwaing", "mandalay": 0.34, "sustain": 0.44, "spread": 0.46, "hsaing": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "teak": 0.56}},
+                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "buzz": 0.42, "bite": 0.40, "calabash": 0.56, "sustain": 0.42, "spread": 0.44}},
+                        ],
+                        "amp": "a=3ms d=115ms s=0.40 r=95ms",
+                    },
+                    "fx": [
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.56 tone=0.32 noise=0.0 spread=0.40 mix=0.42",
+                        "filter kind=hp cutoff=120Hz",
+                        "filter kind=lp cutoff=880Hz",
+                    ],
+                },
+                "score": t_sumpecho.finish(),
             },
             {
                 "name": "cellar-cassette-bed-b",
