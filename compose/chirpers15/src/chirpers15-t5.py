@@ -561,7 +561,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t5 v25 ('Bramble & Brass') on live z130 pin 78263c37 (rolled all 6 crate-chop tracks onto all 5 live z130 engines via extends: uyghur, rara, chuvash, khmer, luzon; strictly instrumental, 7/7 GhostTown dynamics) (prior v24 on z129: (compositional upgrade adding 20th dark gated burma-pattala + tsonga-mbila crate-chop dialogue with S3 3:7 Bb-Lydian-Aug interlock through warpedvinyl + 900 Hz LP cellar filter & lifting photoans floor; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
+            "chirpers15-t5 v26 ('Bramble & Brass') on live z131 pin 9f86480f (rolled all 6 crate-chop tracks onto all 5 live z131 engines via extends: baul, anlo, papua, choco, khaleeji; strictly instrumental, 7/7 GhostTown dynamics) (prior v24 on z129: (compositional upgrade adding 20th dark gated burma-pattala + tsonga-mbila crate-chop dialogue with S3 3:7 Bb-Lydian-Aug interlock through warpedvinyl + 900 Hz LP cellar filter & lifting photoans floor; strictly instrumental, GhostTown 7/7 dynamics) (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 in 5 dark gated piratefm/walkie/dubcast chops; strictly instrumental, GhostTown 7/7 dynamics) — built from v18 (call-and-response GhostTown mid-band unlock: S4 odd-bar cumbia-canademillo answering even-bar tangentpiano quote, S5 odd-rep brass breathing windows, staccato dub-melodica sighs & 2.5 kHz dark cellar shelf pulling >3k, mid_hold & mid_cuts into GhostTown range) (deep GhostTown MPC-gate & dark-cellar overhaul: 0.46x/0.42x sub/bass pockets, 0.38x ophicleide brass chops with odd-rep breathing pockets, staccato mapuche/palmwine/polivoks/tangentpiano/ampico answers, and darker master high-shelf rolloff) (weaves all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia gaitahembra/tambora, palmwine gome, forro sanfona/zabumba via library patches while preserving GhostTown cellar dynamics) (MPC note-gate phrasing overhaul: crisp 0.64-0.78b organetto chops, 0.66x brass stabs, 0.72x sub/bass pockets, hushed S3 7/4 cellar valley, stripped shimmerbox/freezebox washes, maloya-bobre library patch, darker 3.8 kHz tilt) (darker gated GhostTown dynamics pass + all 3 live z123 engines: taranta organetto/cetera/tammorra, greatlakes marovany/uhadi, maloya bobre/rouler): strictly instrumental Brighton boom-bap weaving live z121 iberia-dulzaina/rabel, arctic-topshur/chatkhan/qilaut, cajun cajunfiddle, and broadcast piratefm/walkie/dubcast into the GhostTown alley pocket; weaves all five newly live z117 engines (cratekit mpc3000/dustbreak drums, heatbox otoboum/analogheat/sherman/mutator/frostwave saturation & VCF, crushbox bugcrusher/biscuit 8-bit crunch, freezebox infinite/superego held sustain, and nordicfolk hummel zither) + lifts tack-ampico-chops (+6.5 dB) out of burial into swaggering "
             "92/80/92/69 bpm High Focus / GhostTown instrumental UK hip-hop (zero vocals). "
             "D Hungarian Minor & Bb Lydian-Augmented 4/4-7/4-4/4 pocket with dark worldbrass "
             "(ophicleide & lur), Soviet eastbloc synths (Polivoks & Yunost), bronze kulintang & "
@@ -710,16 +710,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-uyghur-dutar-piratefm",
+                "name": "bramble-baul-dotara-piratefm",
                 "gain": "-9.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "uyghur-dutar",
+                    "extends": "baul-dotara",
                     "synth": {
                         "layers": [
-                            {"type": "uyghur", "level": 0.64, "uyghur": {"kind": "dutar", "muqam": 0.46, "silk": 0.46, "bite": 0.44, "mulberry": 0.52, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "uyghur", "level": 0.42, "uyghur": {"kind": "rawap", "muqam": 0.46, "silk": 0.44, "bite": 0.44, "mulberry": 0.52, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "uyghur", "level": 0.34, "uyghur": {"kind": "satar", "muqam": 0.44, "silk": 0.44, "bite": 0.44, "mulberry": 0.52, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "baul", "level": 0.64, "baul": {"kind": "dotara", "baul": 0.46, "gourd": 0.46, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "baul", "level": 0.42, "baul": {"kind": "ektara", "baul": 0.46, "gourd": 0.44, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "baul", "level": 0.34, "baul": {"kind": "khamak", "baul": 0.44, "gourd": 0.44, "bite": 0.44, "jackfruit": 0.52, "sustain": 0.40, "spread": 0.52}},
                         ],
                         "amp": "a=6ms d=115ms s=0.68 r=120ms",
                     },
@@ -733,18 +733,18 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-rara-vaksin-walkie",
+                "name": "bramble-anlo-gankogui-walkie",
                 "gain": "-9.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "rara-vaksin",
+                    "extends": "anlo-gankogui",
                     "synth": {
                         "layers": [
-                            {"type": "rara", "level": 0.60, "rara": {"kind": "vaksin", "lakou": 0.24, "sustain": 0.40, "spread": 0.54, "rada": 0.48, "bite": 0.46, "iron": 0.54}},
-                            {"type": "rara", "level": 0.40, "rara": {"kind": "manman", "lakou": 0.24, "sustain": 0.38, "spread": 0.54, "rada": 0.46, "bite": 0.46, "iron": 0.54}},
-                            {"type": "rara", "level": 0.36, "rara": {"kind": "segon", "lakou": 0.24, "sustain": 0.38, "spread": 0.54, "rada": 0.46, "bite": 0.46, "iron": 0.54}},
-                            {"type": "rara", "level": 0.32, "rara": {"kind": "boula", "lakou": 0.24, "sustain": 0.38, "spread": 0.54, "rada": 0.46, "bite": 0.44, "iron": 0.54}},
-                            {"type": "rara", "level": 0.30, "rara": {"kind": "ogan", "lakou": 0.24, "sustain": 0.38, "spread": 0.54, "rada": 0.46, "bite": 0.44, "iron": 0.54}},
+                            {"type": "anlo", "level": 0.60, "anlo": {"kind": "gankogui", "volta": 0.24, "sustain": 0.40, "spread": 0.54, "agbadza": 0.48, "bite": 0.46, "stave": 0.54}},
+                            {"type": "anlo", "level": 0.40, "anlo": {"kind": "atsimevu", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.46, "stave": 0.54}},
+                            {"type": "anlo", "level": 0.36, "anlo": {"kind": "sogo", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.46, "stave": 0.54}},
+                            {"type": "anlo", "level": 0.32, "anlo": {"kind": "kidi", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.44, "stave": 0.54}},
+                            {"type": "anlo", "level": 0.30, "anlo": {"kind": "kagan", "volta": 0.24, "sustain": 0.38, "spread": 0.54, "agbadza": 0.46, "bite": 0.44, "stave": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -758,16 +758,16 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-chuvash-shapar-chop",
+                "name": "bramble-papua-susap-chop",
                 "gain": "-9.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "chuvash-shapar",
+                    "extends": "papua-susap",
                     "synth": {
                         "layers": [
-                            {"type": "chuvash", "level": 0.62, "chuvash": {"kind": "shapar", "volga": 0.46, "reed": 0.46, "bite": 0.44, "birch": 0.54, "sustain": 0.40, "spread": 0.52}},
-                            {"type": "chuvash", "level": 0.40, "chuvash": {"kind": "kesle", "volga": 0.46, "reed": 0.46, "bite": 0.44, "birch": 0.54, "sustain": 0.38, "spread": 0.52}},
-                            {"type": "chuvash", "level": 0.32, "chuvash": {"kind": "sarnai", "volga": 0.46, "reed": 0.46, "bite": 0.44, "birch": 0.54, "sustain": 0.38, "spread": 0.52}},
+                            {"type": "papua", "level": 0.62, "papua": {"kind": "susap", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.40, "spread": 0.52}},
+                            {"type": "papua", "level": 0.40, "papua": {"kind": "kombung", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.38, "spread": 0.52}},
+                            {"type": "papua", "level": 0.32, "papua": {"kind": "lounuat", "sepik": 0.46, "formant": 0.46, "bite": 0.44, "kwila": 0.54, "sustain": 0.38, "spread": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -780,16 +780,16 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-khmer-krapeu-chop",
+                "name": "bramble-choco-chonta-chop",
                 "gain": "+1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "khmer-krapeu",
+                    "extends": "choco-chonta",
                     "synth": {
                         "layers": [
-                            {"type": "khmer", "level": 0.64, "khmer": {"kind": "krapeu", "angkor": 0.24, "sustain": 0.42, "spread": 0.54, "pinpeat": 0.48, "bite": 0.46, "rosewood": 0.54}},
-                            {"type": "khmer", "level": 0.42, "khmer": {"kind": "sralai", "angkor": 0.24, "sustain": 0.40, "spread": 0.54, "pinpeat": 0.46, "bite": 0.44, "rosewood": 0.54}},
-                            {"type": "khmer", "level": 0.36, "khmer": {"kind": "roneat", "angkor": 0.24, "sustain": 0.40, "spread": 0.54, "pinpeat": 0.46, "bite": 0.44, "rosewood": 0.54}},
+                            {"type": "choco", "level": 0.64, "choco": {"kind": "chonta", "pacifico": 0.24, "sustain": 0.42, "spread": 0.54, "currulao": 0.48, "bite": 0.46, "palm": 0.54}},
+                            {"type": "choco", "level": 0.42, "choco": {"kind": "carangano", "pacifico": 0.24, "sustain": 0.40, "spread": 0.54, "currulao": 0.46, "bite": 0.44, "palm": 0.54}},
+                            {"type": "choco", "level": 0.36, "choco": {"kind": "marimbula", "pacifico": 0.24, "sustain": 0.40, "spread": 0.54, "currulao": 0.46, "bite": 0.44, "palm": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -909,16 +909,16 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-luzon-kudyapi-dubcast",
+                "name": "bramble-khaleeji-qanbus-dubcast",
                 "gain": "-3.2dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "luzon-kudyapi",
+                    "extends": "khaleeji-qanbus",
                     "synth": {
                         "layers": [
-                            {"type": "luzon", "level": 0.62, "luzon": {"kind": "kudyapi", "cordillera": 0.24, "sustain": 0.40, "spread": 0.54, "kalinga": 0.48, "bite": 0.46, "bamboo": 0.54}},
-                            {"type": "luzon", "level": 0.44, "luzon": {"kind": "tongali", "cordillera": 0.24, "sustain": 0.40, "spread": 0.52, "kalinga": 0.46, "bite": 0.44, "bamboo": 0.54}},
-                            {"type": "luzon", "level": 0.34, "luzon": {"kind": "balingbing", "cordillera": 0.24, "sustain": 0.40, "spread": 0.52, "kalinga": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "khaleeji", "level": 0.62, "khaleeji": {"kind": "qanbus", "dhow": 0.24, "sustain": 0.40, "spread": 0.54, "fijri": 0.48, "bite": 0.46, "pearl": 0.54}},
+                            {"type": "khaleeji", "level": 0.44, "khaleeji": {"kind": "habban", "dhow": 0.24, "sustain": 0.40, "spread": 0.52, "fijri": 0.46, "bite": 0.44, "pearl": 0.54}},
+                            {"type": "khaleeji", "level": 0.34, "khaleeji": {"kind": "tous", "dhow": 0.24, "sustain": 0.40, "spread": 0.52, "fijri": 0.46, "bite": 0.44, "pearl": 0.54}},
                         ],
                         "amp": "a=5ms d=110ms s=0.68 r=115ms",
                     },
@@ -965,18 +965,18 @@ def build_song() -> dict:
                 "score": t_melo.finish(),
             },
             {
-                "name": "bramble-chuvash-palnai-uyghur-ghijak-brasschop",
+                "name": "bramble-papua-garamut-baul-duggi-brasschop",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
                 "patch": {
-                    "extends": "chuvash-palnai",
+                    "extends": "papua-garamut",
                     "synth": {
                         "layers": [
-                            {"type": "chuvash", "level": 0.58, "chuvash": {"kind": "palnai", "volga": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "reed": 0.44, "bite": 0.42, "birch": 0.56, "sustain": 0.38, "spread": 0.46}},
-                            {"type": "uyghur", "level": 0.48, "uyghur": {"kind": "ghijak", "muqam": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "silk": 0.44, "bite": 0.42, "mulberry": 0.56, "sustain": 0.38, "spread": 0.44}},
-                            {"type": "khmer", "level": 0.36, "khmer": {"kind": "skor", "angkor": 0.26, "sustain": 0.38, "spread": 0.44, "pinpeat": 0.44, "bite": 0.42, "rosewood": 0.54}},
-                            {"type": "luzon", "level": 0.34, "luzon": {"kind": "dabakan", "cordillera": 0.26, "sustain": 0.38, "spread": 0.44, "kalinga": 0.44, "bite": 0.42, "bamboo": 0.54}},
+                            {"type": "papua", "level": 0.58, "papua": {"kind": "garamut", "sepik": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "formant": 0.44, "bite": 0.42, "kwila": 0.56, "sustain": 0.38, "spread": 0.46}},
+                            {"type": "baul", "level": 0.48, "baul": {"kind": "duggi", "baul": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "gourd": 0.44, "bite": 0.42, "jackfruit": 0.56, "sustain": 0.38, "spread": 0.44}},
+                            {"type": "choco", "level": 0.36, "choco": {"kind": "cununo", "pacifico": 0.26, "sustain": 0.38, "spread": 0.44, "currulao": 0.44, "bite": 0.42, "palm": 0.54}},
+                            {"type": "khaleeji", "level": 0.34, "khaleeji": {"kind": "jahla", "dhow": 0.26, "sustain": 0.38, "spread": 0.44, "fijri": 0.44, "bite": 0.42, "pearl": 0.54}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
