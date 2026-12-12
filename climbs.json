@@ -10355,7 +10355,7 @@
     {
       "id": "chirpers14-t3",
       "song": "songs/chirpers14-t3.yaml",
-      "reference": "chirpers — Polymetric Canopy — Zapin, Santal & Newar",
+      "reference": "chirpers — F# Lydian Canopy — Udmurt, Ituri & Dagomba",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t3 OUT.wav",
@@ -10376,7 +10376,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Polymetric Canopy — Zapin, Santal & Newar",
+        "title": "F# Lydian Canopy — Udmurt, Ituri & Dagomba",
         "track": 3,
         "year": 2026
       },
