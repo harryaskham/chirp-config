@@ -1016,3 +1016,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v49 (live z134 pin `6c0c3f13` musical+spectral polish, Draft 1 `0da414ab7759acfe`, 0 discarded drafts)
 - Expanded S2b SDE-3000 half-time calls with alternating descending `#4`/9th dyad answers (`G#5,D#6`, `F#5,C#6`, `C#5,G#5`) and S4 with alternating ascending & inverted translucent Lydian bell arches.
 - Re-tilted master EQ from the live z134 8-track profile diff (clearing 295 Hz mud while restoring 44-71 Hz sub and 640-2600 Hz body): s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.96 -> 1.88 dB, distinct 0.616/0.624, barvariety 88.0/87.5, levels 100.0 (crest 11.01/11.00 dB, lufs -14.1, pinned_run 1), polymeter 100.0 (eff_z 4.20/4.19), last2s -240.0 dBFS, modlint 0, 0/22 buried (floor -18.1, next -15.5).
+
+### chirpers14-t7 v36 (live z134 pin `6c0c3f13` musical+spectral polish, Draft 1 `767f32b62cc52bc7`, 0 discarded drafts)
+- Expanded M2 UK 2-step SDE-3000 fills with alternating fifth-dyad punches (`C5,G5`, `Eb5,Bb5`, `F5,C6`, `G5,D6`) and M5 garage turnaround with C-harmonic-minor leading-tone dub stabs (`B4,F5`, `B5,D6`).
+- Re-tilted master EQ from the live z134 8-track profile diff (restoring 60-133 Hz punch bass while smoothing 880-1650 Hz upper mids): s0 100.00 / s11 100.00, 0 ON THE EDGE, cohesion 1.37 -> 1.25 dB, distinct 0.574/0.573, barvariety 100.0, levels 100.0 (crest 11.20/11.18 dB, lufs -14.4), polymeter 100.0 (eff_z 3.40/3.66), last2s -240.0 dBFS, modlint 0, 0/24 buried (floor -16.2, next -15.7).

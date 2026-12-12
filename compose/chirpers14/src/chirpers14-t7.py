@@ -587,8 +587,9 @@ def build_song() -> dict:
         for off, pt, d, v in pat:
             t_barvar.seek(b0 + min(3.5, off + shift))
             t_barvar.add(pt, d, v if bar % 2 == 0 else v * 0.92)
-    # M2 (48..120b, 4/4 @ 140 bpm): 18 bars of evolving UK 2-step syncopated marimba/pattala fills
+    # M2 (48..120b, 4/4 @ 140 bpm): 18 bars of evolving UK 2-step kurumkuzhal+requinta fills with fifth dyads
     m2_scale = ["C5", "D5", "Eb5", "F5", "G5", "Ab5", "Bb5", "C6"]
+    m2_dyads = ["C5,G5", "Eb5,Bb5", "F5,C6", "G5,D6", "Ab5,Eb6", "Bb5,F6"]
     m2_offs = [
         [0.50, 1.75, 3.25], [0.00, 1.25, 2.50, 3.50], [0.75, 2.25, 3.00],
         [0.25, 1.50, 2.75], [1.00, 2.00, 3.25], [0.50, 1.25, 2.75, 3.50],
@@ -598,8 +599,11 @@ def build_song() -> dict:
         offs = m2_offs[bar % 6]
         for j, off in enumerate(offs):
             t_barvar.seek(b0 + off)
-            pt = m2_scale[(bar * 3 + j * 2) % len(m2_scale)]
-            t_barvar.add(pt, 0.40, 0.76 + 0.04 * ((bar + j) % 3))
+            if j == 0 and bar >= 6 and bar % 2 == 0:
+                pt = m2_dyads[(bar // 2) % len(m2_dyads)]
+            else:
+                pt = m2_scale[(bar * 3 + j * 2) % len(m2_scale)]
+            t_barvar.add(pt, 0.42, 0.76 + 0.04 * ((bar + j) % 3))
     # M3 (120..197b, 11/8 @ 116 bpm, 14 bars x 5.5b): rotating 3+3+3+2 & 2+3+3+3 minimalist dyad counterpoint
     m3_scale = ["F4", "G4", "Ab4", "Bb4", "C5", "D5", "Eb5", "F5"]
     m3_dyads = ["F4,C5", "G4,D5", "Ab4,Eb5", "Bb4,F5", "C5,G5", "D5,Ab5", "Eb5,Bb5", "F5,C6"]
@@ -612,13 +616,17 @@ def build_song() -> dict:
             note = m3_dyads[idx_m] if (j == 0 and bar >= 4) else m3_scale[idx_m]
             t_barvar.add(note, 0.52, 0.76 + 0.04 * (j % 3))
     # M4 (197..233b): SACRED HUSHED DUB-FOG (zero notes -> preserves 33.8 dB valley!)
-    # M5 (233..305b, 4/4 @ 140 bpm): inverted & ascending UK 2-step garage turnaround variations
+    # M5 (233..305b, 4/4 @ 140 bpm): inverted & ascending UK 2-step garage turnaround + C-harmonic-minor stabs
+    m5_stabs = ["B4,F5", "G5,D6", "Ab5,Eb6", "B5,D6"]
     for bar in range(18):
         b0 = M5 + bar * 4.0
         offs = m2_offs[(bar + 3) % 6]
         for j, off in enumerate(offs):
             t_barvar.seek(b0 + off)
-            pt = m2_scale[(len(m2_scale) - 1 - (bar * 2 + j)) % len(m2_scale)]
+            if j == len(offs) - 1 and bar % 3 == 2:
+                pt = m5_stabs[(bar // 3) % len(m5_stabs)]
+            else:
+                pt = m2_scale[(len(m2_scale) - 1 - (bar * 2 + j)) % len(m2_scale)]
             t_barvar.add(pt, 0.45, 0.78 + 0.03 * ((bar + j) % 3))
     # M6 (305..353b, 4/4 @ 70 bpm): fading dub coda resolving cleanly by beat 341
     for bar in range(9):
@@ -639,10 +647,11 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape t7 v35 (live z134 pin 6c0c3f13): C-Minor Kingston Dub, UK 2-Step & 11/8 "
-            "Minimalism across 24 tracks rolling all 22 acoustic tracks onto all 15/15 live z134 "
-            "library patches via extends (kerala-* x5, minho-* x5, axum-* x5; 0 legacy layers; "
-            "SDE-3000 dub delay on tracks 8, 21 and 23, TR-808/TR-909 kits on tracks 22 and 24)."
+            "Demo Tape t7 v36 (live z134 pin 6c0c3f13 musical+spectral polish): C-Minor Kingston Dub, "
+            "UK 2-Step & 11/8 Minimalism across all 15/15 live z134 library patches via extends "
+            "(kerala-* x5, minho-* x5, axum-* x5; 0 legacy layers), expanding M2 UK 2-step SDE-3000 "
+            "fills with fifth-dyad punches, M5 harmonic-minor leading-tone dub stabs, and z134 "
+            "master EQ restoring 60-133 Hz punch bass while smoothing 880-1650 Hz upper mids."
         ),
         "event_stable": True,
         "tempo": [
@@ -948,13 +957,13 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=-2.4dB",
                 "filter kind=hp cutoff=30Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+10.0dB",
-                "filter kind=peak cutoff=71Hz q=1.60 gain=-3.6dB",
-                "filter kind=peak cutoff=125Hz q=0.90 gain=+1.8dB",
-                "filter kind=peak cutoff=235Hz q=1.15 gain=-4.2dB",
-                "filter kind=peak cutoff=680Hz q=0.65 gain=-2.8dB",
-                "filter kind=highshelf cutoff=2400Hz gain=-2.4dB",
-                "filter kind=highshelf cutoff=6000Hz gain=-3.6dB",
+                "filter kind=lowshelf cutoff=150Hz gain=+10.4dB",
+                "filter kind=peak cutoff=71Hz q=1.60 gain=-1.2dB",
+                "filter kind=peak cutoff=95Hz q=0.90 gain=+3.2dB",
+                "filter kind=peak cutoff=235Hz q=1.15 gain=-3.4dB",
+                "filter kind=peak cutoff=1250Hz q=0.80 gain=-3.6dB",
+                "filter kind=highshelf cutoff=2400Hz gain=-2.0dB",
+                "filter kind=highshelf cutoff=6000Hz gain=-3.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
