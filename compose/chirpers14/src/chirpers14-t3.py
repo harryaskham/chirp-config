@@ -630,13 +630,13 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "F# Lydian Canopy — Khmer, Chuvash, Rara, Luzon & Uyghur",
+            "title": "F# Lydian Canopy — Choco, Baul, Khaleeji, Papua & Anlo",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v42 (live z131 pin 9f86480f): rolls F# Lydian Canopy (including the 22nd SDE-3000 "
+            "Demo Tape t3 v43 (live z131 pin 9f86480f): surgical master EQ (-4.5 dB at 74 Hz, +2.4 dB at 400 Hz, opened 2.1/5.2 kHz shelves) for tighter album cohesion, lifts four floor voices (+1.8..+2.2 dB), and aligns meta.title to z131 (prior v42: rolls F# Lydian Canopy (including the 22nd SDE-3000 "
             "canopy echo voice) onto all 25/25 newly live z131 modes via extends across baul-* x5 "
             "(dotara, ektara, khamak, duggi, kartal), papua-* x5 (kundu, garamut, susap, kombung, "
             "lounuat), choco-* x5 (marimbula, cununo, chonta, carangano, guasa), khaleeji-* x5 "
@@ -755,7 +755,7 @@ def build_song() -> dict:
             },
             {
                 "name": "bridge-papua-lounuat",
-                "gain": "-3.6dB",
+                "gain": "-1.6dB",
                 "pan": 0.14,
                 "auto": {"bw": {"points": pts_list([(0, 0.35), (140, 0.74), (260, 0.40), (440, 0.64)])}},
                 "patch": {
@@ -845,7 +845,7 @@ def build_song() -> dict:
             },
             {
                 "name": "gallop-anlo-gankogui-counter",
-                "gain": "+1.6dB",
+                "gain": "+3.4dB",
                 "pan": 0.32,
                 "patch": {
                     "extends": "anlo-gankogui",
@@ -891,7 +891,7 @@ def build_song() -> dict:
             },
             {
                 "name": "dnb-baul-kartal-khaleeji-tous",
-                "gain": "+1.0dB",
+                "gain": "+3.2dB",
                 "pan": -0.42,
                 "patch": {
                     "extends": "baul-kartal",
@@ -908,7 +908,7 @@ def build_song() -> dict:
             },
             {
                 "name": "dnb-anlo-kagan-khaleeji-mirwas",
-                "gain": "-3.5dB",
+                "gain": "-1.5dB",
                 "pan": 0.42,
                 "patch": {
                     "extends": "anlo-kagan",
@@ -981,13 +981,16 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-10.8dB",
+                "gain gain=-10.0dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=150Hz gain=+16.5dB",
-                "filter kind=peak cutoff=120Hz q=0.90 gain=+3.5dB",
-                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.8dB",
-                "filter kind=highshelf cutoff=2100Hz gain=-9.5dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-4.5dB",
+                "filter kind=lowshelf cutoff=150Hz gain=+15.2dB",
+                "filter kind=peak cutoff=74Hz q=1.50 gain=-4.5dB",
+                "filter kind=peak cutoff=120Hz q=0.90 gain=+2.8dB",
+                "filter kind=peak cutoff=220Hz q=1.30 gain=-2.6dB",
+                "filter kind=peak cutoff=400Hz q=1.50 gain=+2.4dB",
+                "filter kind=highshelf cutoff=2100Hz gain=-7.2dB",
+                "filter kind=peak cutoff=5600Hz q=0.90 gain=+2.2dB",
+                "filter kind=highshelf cutoff=5200Hz gain=-3.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
