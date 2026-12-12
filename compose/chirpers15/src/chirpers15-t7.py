@@ -423,7 +423,7 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "chirpers15-t7 v16 ('Sump & Razor') on live z129 pin d5797ca8: compositional upgrade adding 19th dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz LP cellar filter + warpedvinyl, evolving odd-bar patterns easing mid_cuts off ceiling; strictly instrumental, 7/7 GhostTown dynamics) — built on v15 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental — built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics — completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
+            "chirpers15-t7 v17 ('Sump & Razor') on live z130 pin 78263c37: rolled all 9 acoustic tracks onto all 5 live z130 engines via extends (khmer, rara, luzon, chuvash, uyghur; 0 legacy z129 layers; strictly instrumental; 7/7 GhostTown dynamics; completes 8/8 DT+CW on z130) (prior v16 on z129: compositional upgrade adding 19th dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz LP cellar filter + warpedvinyl, evolving odd-bar patterns easing mid_cuts off ceiling; strictly instrumental, 7/7 GhostTown dynamics) — built on v15 (rolled onto all 15/15 live z129 modes via extends across tsonga x5, nubia x5, burma x5 (zero legacy z128 layers) while preserving the 8-bar crooked sump pocket, S4 beat-switch, S3 void answers, and 7/7 GhostTown dynamics; strictly instrumental — built on v12 (rolled onto all 4 live z127 engines via extends: ainu tonkori/mukkuri/pehkutu/kaco, punjab algoza/tumbi/dhadd, bomba buleador/subidor/pandereta, taarab zumari/upatu/chapuo with live spirit/bhangra automation; strictly instrumental, GhostTown 7/7 dynamics — completing 4/4 CW + 4/4 DT chirper-zero tracks on z127) — built from v9 (tighter 120-400 Hz low-band gating on zabumba, tambora, bassclarinet & cellar beds pulling low_hold under 0.19 -> all 7/7 GhostTown refdyn.py dimensions inside study-dynamics.md ranges) (evolved S5 reprise trutruka/rabeca/seprewa harmonic-minor answers & S4 alternating B1/B2 industrial skull-crusher fills + sanfona octave stings, keeping all 6/6 GhostTown refdyn.py dimensions squarely in-range) (seamless cellar tape-room beds across S1/S2/S3/S4/S5/S6 dialing ALL 6/6 GhostTown refdyn.py dimensions inside target ranges incl. dr_p95_p10 19-32 dB & space_lt12 52-67%, plus S3 gaitahembra answers & S4 tritone sanfona stings) (rolled onto all 4 newly live z124 engines: mapuche trutruka/erke/kultrun, cumbia tambora/gaitahembra, palmwine seprewa, forro zabumba/rabeca/sanfona + lifted cellar vinyl/cassette beds so dr_p95_p10 lands inside GhostTown's 19-32 dB range — completing 8/8 chirper-zero Demo Tape + Crooked Wax tracks live on z124) (balanced warm cellar room-tone beds pulling dr_p95_p10 strictly into 19-32 dB & space_lt12 into 52-67% + lifting cellar-cassette-bed-b above -20 dB) (S3 hushed cellar sub-heartbeat pulling dr_p95_p10 & space_lt12 dead-center inside GhostTown, maloya-rouler/piker library patches, live organetto bellows automation) (evolving 4-bar sub-drop/octave-slide pocket, organetto/zeze/endingidi call-and-response, S3 friscalettu cadence, dead-center GhostTown refdyn.py darkness): dark, cavernous, heavily "
             "gated instrumental wonky UK hip-hop (strictly ZERO VOCALS) answering Harry's 11 Dec "
             "dynamics feedback & study-dynamics.md. Built for huge black space between hits, deep "
             "39-58 Hz short-decay sub thumps, razor-choked MPC-style mid cut-offs (r=9..11ms, zero "
@@ -439,7 +439,7 @@ def build_song() -> dict:
             # --- 1. DEEP 39-58 Hz SHORT-DECAY GHOSTTOWN SUB & HOLLOW STONEJUG ---
             {
                 "name": "sump-sub-808",
-                "gain": "+5.6dB",
+                "gain": "+5.0dB",
                 "pan": 0.0,
                 "patch": {
                     "synth": {
@@ -457,15 +457,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-tsonga-xigubu-thump",
-                "gain": "-4.2dB",
+                "name": "sump-khmer-skor-thump",
+                "gain": "-5.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "tsonga-xigubu",
+                    "extends": "khmer-skor",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.76, "tsonga": {"kind": "xigubu", "limpopo": 0.56, "buzz": 0.38, "bite": 0.54, "calabash": 0.48, "sustain": 0.26, "spread": 0.20}},
-                            {"type": "burma", "level": 0.36, "burma": {"kind": "patwaing", "mandalay": 0.22, "sustain": 0.24, "spread": 0.30, "hsaing": 0.54, "bite": 0.54, "teak": 0.56}},
+                            {"type": "khmer", "level": 0.74, "khmer": {"kind": "skor", "angkor": 0.24, "sustain": 0.26, "spread": 0.20, "pinpeat": 0.52, "bite": 0.52, "rosewood": 0.56}},
+                            {"type": "rara", "level": 0.38, "rara": {"kind": "manman", "lakou": 0.24, "sustain": 0.24, "spread": 0.28, "rada": 0.52, "bite": 0.52, "iron": 0.56}},
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
@@ -499,14 +499,14 @@ def build_song() -> dict:
                 "score": t_kick.finish(),
             },
             {
-                "name": "sump-bkit-dustbreak-daluka",
+                "name": "sump-bkit-dustbreak-dabakan",
                 "gain": "+2.4dB",
                 "pan": 0.02,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "nubia", "level": 0.38, "nubia": {"kind": "daluka", "aswan": 0.22, "sustain": 0.30, "spread": 0.44, "nuba": 0.54, "bite": 0.54, "gourd": 0.56}},
+                            {"type": "luzon", "level": 0.38, "luzon": {"kind": "dabakan", "cordillera": 0.24, "sustain": 0.30, "spread": 0.44, "kalinga": 0.52, "bite": 0.52, "bamboo": 0.56}},
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -540,16 +540,16 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-nubia-daluka-knock",
-                "gain": "-4.2dB",
+                "name": "sump-chuvash-parappan-knock",
+                "gain": "-5.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "nubia-daluka",
+                    "extends": "chuvash-parappan",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.74, "nubia": {"kind": "daluka", "aswan": 0.22, "sustain": 0.26, "spread": 0.38, "nuba": 0.54, "bite": 0.54, "gourd": 0.56}},
-                            {"type": "tsonga", "level": 0.34, "tsonga": {"kind": "ntsomane", "limpopo": 0.54, "buzz": 0.46, "bite": 0.54, "calabash": 0.46, "sustain": 0.24, "spread": 0.42}},
-                            {"type": "burma", "level": 0.28, "burma": {"kind": "walet", "mandalay": 0.22, "sustain": 0.24, "spread": 0.44, "hsaing": 0.52, "bite": 0.52, "teak": 0.54}},
+                            {"type": "chuvash", "level": 0.68, "chuvash": {"kind": "parappan", "volga": 0.50, "reed": 0.44, "bite": 0.50, "birch": 0.54, "sustain": 0.26, "spread": 0.38}},
+                            {"type": "rara", "level": 0.36, "rara": {"kind": "segon", "lakou": 0.24, "sustain": 0.24, "spread": 0.42, "rada": 0.52, "bite": 0.52, "iron": 0.54}},
+                            {"type": "uyghur", "level": 0.30, "uyghur": {"kind": "dap", "muqam": 0.50, "silk": 0.46, "bite": 0.50, "mulberry": 0.52, "sustain": 0.24, "spread": 0.44}},
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
@@ -589,113 +589,113 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-tsonga-xizambi-choke",
-                "gain": "-4.2dB",
+                "name": "razor-uyghur-dutar-choke",
+                "gain": "-5.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
                 "patch": {
-                    "extends": "tsonga-xizambi",
+                    "extends": "uyghur-dutar",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.74, "tsonga": {"kind": "xizambi", "limpopo": {"value": 0.48, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "buzz": 0.52, "bite": 0.50, "calabash": 0.48, "sustain": 0.50, "spread": 0.46}},
-                            {"type": "tsonga", "level": 0.44, "tsonga": {"kind": "mbila", "limpopo": 0.52, "buzz": 0.50, "bite": 0.52, "calabash": 0.50, "sustain": 0.48, "spread": 0.46}},
+                            {"type": "uyghur", "level": 0.68, "uyghur": {"kind": "dutar", "muqam": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "silk": 0.48, "bite": 0.46, "mulberry": 0.54, "sustain": 0.50, "spread": 0.46}},
+                            {"type": "uyghur", "level": 0.42, "uyghur": {"kind": "rawap", "muqam": 0.46, "silk": 0.46, "bite": 0.46, "mulberry": 0.54, "sustain": 0.48, "spread": 0.46}},
                         ],
-                        "amp": "a=3ms d=110ms s=0.92 r=12ms",
+                        "amp": "a=3ms d=110ms s=0.92 r=28ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=3000Hz",
+                        "filter kind=lp cutoff=2500Hz",
                         "lofibox kind=genloss wobble=0.80 age=0.54 tone=0.48 noise=0.0 spread=0.46 mix=0.68",
                     ],
                 },
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-burma-hne-ghost",
-                "gain": "-3.6dB",
+                "name": "razor-chuvash-shapar-ghost",
+                "gain": "-4.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "burma-hne",
+                    "extends": "chuvash-shapar",
                     "synth": {
                         "layers": [
-                            {"type": "burma", "level": 0.68, "burma": {"kind": "hne", "mandalay": 0.24, "sustain": 0.50, "spread": 0.50, "hsaing": 0.52, "bite": 0.48, "teak": 0.56}},
-                            {"type": "burma", "level": 0.42, "burma": {"kind": "pattala", "mandalay": 0.24, "sustain": 0.48, "spread": 0.50, "hsaing": 0.50, "bite": 0.48, "teak": 0.56}},
-                            {"type": "burma", "level": 0.32, "burma": {"kind": "kyiwaing", "mandalay": 0.24, "sustain": 0.48, "spread": 0.50, "hsaing": 0.50, "bite": 0.46, "teak": 0.54}},
+                            {"type": "chuvash", "level": 0.62, "chuvash": {"kind": "shapar", "volga": 0.46, "reed": 0.46, "bite": 0.44, "birch": 0.54, "sustain": 0.50, "spread": 0.50}},
+                            {"type": "chuvash", "level": 0.40, "chuvash": {"kind": "kesle", "volga": 0.46, "reed": 0.46, "bite": 0.44, "birch": 0.54, "sustain": 0.48, "spread": 0.50}},
+                            {"type": "chuvash", "level": 0.32, "chuvash": {"kind": "sarnai", "volga": 0.46, "reed": 0.44, "bite": 0.44, "birch": 0.54, "sustain": 0.48, "spread": 0.50}},
                         ],
-                        "amp": "a=4ms d=115ms s=0.88 r=12ms",
+                        "amp": "a=4ms d=115ms s=0.88 r=28ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=380Hz",
-                        "filter kind=lp cutoff=3000Hz",
+                        "filter kind=lp cutoff=2500Hz",
                         "lofibox kind=warpedvinyl wobble=0.82 age=0.56 tone=0.48 noise=0.0 spread=0.50 mix=0.66",
                     ],
                 },
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-nubia-kisir-bark",
-                "gain": "-4.6dB",
+                "name": "razor-khmer-krapeu-bark",
+                "gain": "-4.8dB",
                 "pan": -0.20,
                 "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
-                    "extends": "nubia-kisir",
+                    "extends": "khmer-krapeu",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.68, "nubia": {"kind": "kisir", "aswan": 0.22, "sustain": 0.46, "spread": 0.48, "nuba": {"value": 0.48, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.52, "gourd": 0.56}},
-                            {"type": "nubia", "level": 0.42, "nubia": {"kind": "bangia", "aswan": 0.22, "sustain": 0.44, "spread": 0.48, "nuba": 0.50, "bite": 0.48, "gourd": 0.56}},
-                            {"type": "nubia", "level": 0.36, "nubia": {"kind": "kashkush", "aswan": 0.22, "sustain": 0.44, "spread": 0.48, "nuba": 0.50, "bite": 0.48, "gourd": 0.56}},
+                            {"type": "khmer", "level": 0.64, "khmer": {"kind": "krapeu", "angkor": 0.24, "sustain": 0.46, "spread": 0.48, "pinpeat": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.48, "rosewood": 0.56}},
+                            {"type": "khmer", "level": 0.42, "khmer": {"kind": "sralai", "angkor": 0.24, "sustain": 0.44, "spread": 0.48, "pinpeat": 0.46, "bite": 0.46, "rosewood": 0.54}},
+                            {"type": "khmer", "level": 0.36, "khmer": {"kind": "roneat", "angkor": 0.24, "sustain": 0.44, "spread": 0.48, "pinpeat": 0.46, "bite": 0.46, "rosewood": 0.54}},
                         ],
-                        "amp": "a=3ms d=105ms s=0.88 r=14ms",
+                        "amp": "a=3ms d=105ms s=0.88 r=28ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=3000Hz",
+                        "filter kind=lp cutoff=2500Hz",
                         "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.48 noise=0.0 spread=0.48 mix=0.66",
                     ],
                 },
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-nubia-waza-sob",
-                "gain": "-5.2dB",
+                "name": "razor-rara-vaksin-sob",
+                "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "nubia-waza",
+                    "extends": "rara-vaksin",
                     "synth": {
                         "layers": [
-                            {"type": "nubia", "level": 0.64, "nubia": {"kind": "waza", "aswan": 0.24, "sustain": 0.48, "spread": 0.48, "nuba": 0.52, "bite": 0.48, "gourd": 0.56}},
-                            {"type": "burma", "level": 0.40, "burma": {"kind": "kyiwaing", "mandalay": 0.24, "sustain": 0.46, "spread": 0.48, "hsaing": 0.50, "bite": 0.48, "teak": 0.54}},
-                            {"type": "burma", "level": 0.34, "burma": {"kind": "patwaing", "mandalay": 0.24, "sustain": 0.46, "spread": 0.48, "hsaing": 0.50, "bite": 0.48, "teak": 0.54}},
+                            {"type": "rara", "level": 0.60, "rara": {"kind": "vaksin", "lakou": 0.24, "sustain": 0.48, "spread": 0.48, "rada": 0.48, "bite": 0.46, "iron": 0.54}},
+                            {"type": "rara", "level": 0.38, "rara": {"kind": "boula", "lakou": 0.24, "sustain": 0.46, "spread": 0.48, "rada": 0.46, "bite": 0.46, "iron": 0.54}},
+                            {"type": "rara", "level": 0.32, "rara": {"kind": "ogan", "lakou": 0.24, "sustain": 0.46, "spread": 0.48, "rada": 0.46, "bite": 0.44, "iron": 0.54}},
                         ],
-                        "amp": "a=3ms d=105ms s=0.90 r=12ms",
+                        "amp": "a=3ms d=105ms s=0.90 r=28ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=3000Hz",
+                        "filter kind=lp cutoff=2500Hz",
                         "djfx kind=cassette404 depth=0.60 rate=0.44 tone=0.48 drive=0.38 spread=0.44 mix=0.58",
                     ],
                 },
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-tsonga-xipendana-burma-pattala",
-                "gain": "-3.8dB",
+                "name": "razor-luzon-kudyapi-tongali",
+                "gain": "-4.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "tsonga-xipendana",
+                    "extends": "luzon-kudyapi",
                     "synth": {
                         "layers": [
-                            {"type": "tsonga", "level": 0.60, "tsonga": {"kind": "xipendana", "limpopo": 0.54, "buzz": 0.46, "bite": 0.50, "calabash": 0.54, "sustain": 0.44, "spread": 0.48}},
-                            {"type": "tsonga", "level": 0.42, "tsonga": {"kind": "ntsomane", "limpopo": 0.52, "buzz": 0.48, "bite": 0.50, "calabash": 0.46, "sustain": 0.44, "spread": 0.48}},
-                            {"type": "tsonga", "level": 0.34, "tsonga": {"kind": "xigubu", "limpopo": 0.50, "buzz": 0.38, "bite": 0.48, "calabash": 0.48, "sustain": 0.44, "spread": 0.48}},
-                            {"type": "burma", "level": 0.38, "burma": {"kind": "pattala", "mandalay": 0.24, "sustain": 0.44, "spread": 0.50, "hsaing": 0.50, "bite": 0.48, "teak": 0.54}},
-                            {"type": "nubia", "level": 0.34, "nubia": {"kind": "bangia", "aswan": 0.24, "sustain": 0.44, "spread": 0.48, "nuba": 0.50, "bite": 0.48, "gourd": 0.54}},
+                            {"type": "luzon", "level": 0.60, "luzon": {"kind": "kudyapi", "cordillera": 0.24, "sustain": 0.44, "spread": 0.48, "kalinga": 0.48, "bite": 0.46, "bamboo": 0.54}},
+                            {"type": "luzon", "level": 0.42, "luzon": {"kind": "tongali", "cordillera": 0.24, "sustain": 0.44, "spread": 0.48, "kalinga": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "luzon", "level": 0.34, "luzon": {"kind": "balingbing", "cordillera": 0.24, "sustain": 0.44, "spread": 0.48, "kalinga": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "luzon", "level": 0.32, "luzon": {"kind": "tongatong", "cordillera": 0.24, "sustain": 0.44, "spread": 0.48, "kalinga": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "uyghur", "level": 0.34, "uyghur": {"kind": "satar", "muqam": 0.46, "silk": 0.46, "bite": 0.44, "mulberry": 0.54, "sustain": 0.44, "spread": 0.48}},
                         ],
-                        "amp": "a=3ms d=100ms s=0.88 r=12ms",
+                        "amp": "a=3ms d=100ms s=0.88 r=28ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=3000Hz",
+                        "filter kind=lp cutoff=2500Hz",
                         "lofibox kind=warpedvinyl wobble=0.82 age=0.54 tone=0.48 noise=0.0 spread=0.48 mix=0.66",
                     ],
                 },
@@ -758,18 +758,19 @@ def build_song() -> dict:
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-burma-kyiwaing-tsonga-mbila-sumpecho",
-                "gain": "-4.6dB",
+                "name": "razor-chuvash-palnai-uyghur-ghijak-sumpecho",
+                "gain": "-2.8dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
                 "patch": {
-                    "extends": "burma-kyiwaing",
+                    "extends": "chuvash-palnai",
                     "synth": {
                         "layers": [
-                            {"type": "burma", "level": 0.64, "burma": {"kind": "kyiwaing", "mandalay": 0.34, "sustain": 0.44, "spread": 0.46, "hsaing": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "teak": 0.56}},
-                            {"type": "tsonga", "level": 0.52, "tsonga": {"kind": "mbila", "limpopo": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "buzz": 0.42, "bite": 0.40, "calabash": 0.56, "sustain": 0.42, "spread": 0.44}},
+                            {"type": "chuvash", "level": 0.58, "chuvash": {"kind": "palnai", "volga": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "reed": 0.44, "bite": 0.40, "birch": 0.56, "sustain": 0.42, "spread": 0.46}},
+                            {"type": "uyghur", "level": 0.48, "uyghur": {"kind": "ghijak", "muqam": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "silk": 0.44, "bite": 0.40, "mulberry": 0.56, "sustain": 0.42, "spread": 0.44}},
+                            {"type": "khmer", "level": 0.36, "khmer": {"kind": "samphor", "angkor": 0.24, "sustain": 0.40, "spread": 0.44, "pinpeat": 0.44, "bite": 0.42, "rosewood": 0.54}},
                         ],
-                        "amp": "a=3ms d=115ms s=0.40 r=95ms",
+                        "amp": "a=3ms d=145ms s=0.52 r=140ms",
                     },
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.52 age=0.56 tone=0.32 noise=0.0 spread=0.40 mix=0.42",
