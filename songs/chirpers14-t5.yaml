@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Motorik 9/8 Carnival \u2014 Khmer, Chuvash, Rara, Luzon & Uyghur",
+    "title": "Motorik 9/8 Carnival \u2014 Choco, Baul, Khaleeji, Papua & Anlo",
     "artist": "chirpers",
     "album": "Demo Tape",
     "track": 5
   },
-  "about": "Demo Tape t5 v35 (live z131 pin 9f86480f): rolls all 22 acoustic tracks onto all 25/25 newly live z131 modes via extends (baul, papua, choco, khaleeji, anlo; 0 legacy z130 layers), keeping the 5-against-4 polymeter cycle and tightened master EQ (prior v34: adds 5-against-4 (2.5-beat / 10-sixteenth) khmer-roneat + luzon-dabakan polymeter cycle across S1/S3/S5 motorik sections and tightens master EQ cohesion against the Demo Tape album (prior v33: rolls Motorik 9/8 Carnival (including the 23rd SDE-3000 hemiola & fanfare voice) onto all 25/25 newly live z130 modes & library patches via extends across chuvash-* x5, uyghur-* x5, khmer-* x5, rara-* x5, and luzon-* x5 with non-max expressive defaults and warm z130 master EQ.",
+  "about": "Demo Tape t5 v36 (live z131 pin 9f86480f): showcases all 25/25 live z131 modes via extends across baul-* x5, papua-* x5, choco-* x5, khaleeji-* x5, and anlo-* x5 (0 legacy layers), with a 5-against-4 (2.5-beat / 10-sixteenth) polymeter cycle across S1/S3/S5 and a refined master EQ (75 Hz notch and 1250 Hz trim) for tighter album cohesion.",
   "event_stable": true,
   "tempo": [
     {
@@ -933,10 +933,10 @@
       "gain gain=-6.5dB",
       "filter kind=hp cutoff=26Hz",
       "filter kind=lowshelf cutoff=150Hz gain=+15.0dB",
-      "filter kind=peak cutoff=75Hz q=1.50 gain=-5.0dB",
+      "filter kind=peak cutoff=75Hz q=1.55 gain=-6.0dB",
       "filter kind=peak cutoff=130Hz q=0.90 gain=+2.4dB",
       "filter kind=peak cutoff=420Hz q=0.70 gain=+3.2dB",
-      "filter kind=peak cutoff=1250Hz q=0.90 gain=+3.0dB",
+      "filter kind=peak cutoff=1250Hz q=0.90 gain=+2.7dB",
       "filter kind=highshelf cutoff=2400Hz gain=-8.2dB",
       "filter kind=highshelf cutoff=6500Hz gain=-6.0dB",
       "limiter ceiling=-1.2dB"
