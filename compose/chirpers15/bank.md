@@ -6,20 +6,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-assam-pepa-walkie` | Bramble & Brass v30 (track bramble-assam-pepa-walkie) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
+| `bramble-brass-bramble-guarani-gualambau-piratefm` | Bramble & Brass v31 (track bramble-guarani-gualambau-piratefm) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
+| `bramble-brass-bramble-guarani-mimby-dubcast` | Bramble & Brass v31 (track bramble-guarani-mimby-dubcast) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
+| `bramble-brass-bramble-guarani-sindh-odisha-brasschop` | Bramble & Brass v31 (track bramble-guarani-sindh-odisha-brasschop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-lanna-lozi-brasschop` | Bramble & Brass v30 (track bramble-lanna-lozi-brasschop) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
-| `bramble-brass-bramble-lanna-salo-piratefm` | Bramble & Brass v30 (track bramble-lanna-salo-piratefm) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
-| `bramble-brass-bramble-lozi-silimba-chop` | Bramble & Brass v30 (track bramble-lozi-silimba-chop) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
-| `bramble-brass-bramble-sami-fadno-dubcast` | Bramble & Brass v30 (track bramble-sami-fadno-dubcast) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
+| `bramble-brass-bramble-odisha-bansi-walkie` | Bramble & Brass v31 (track bramble-odisha-bansi-walkie) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
+| `bramble-brass-bramble-odisha-kendara-chop` | Bramble & Brass v31 (track bramble-odisha-kendara-chop) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
+| `bramble-brass-bramble-sindh-danburo-chop` | Bramble & Brass v31 (track bramble-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
-| `bramble-brass-bramble-toraja-gesok-chop` | Bramble & Brass v30 (track bramble-toraja-gesok-chop) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -109,20 +109,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-assam-pepa-sob` | Sump & Razor v22 (track razor-assam-pepa-sob) | Northeast Indian Assamese curved water-buffalo horn single-reed Bihu hornpipe (assam/pepa) |
-| `sump-razor-razor-lanna-salo-choke` | Sump & Razor v22 (track razor-lanna-salo-choke) | Northern Thai Lanna bowed coconut-shell spike fiddle (type: lanna, kind: salo). |
-| `sump-razor-razor-lozi-maoma-assam-bihudhol-sumpecho` | Sump & Razor v22 (track razor-lozi-maoma-assam-bihudhol-sumpecho) | Northeast Indian Assamese carved jackfruit-wood double-headed Bihu barrel drum played with hand and bamboo stick (assam/bihudhol) |
-| `sump-razor-razor-lozi-silimba-bark` | Sump & Razor v22 (track razor-lozi-silimba-bark) | Barotse mulombe rosewood royal xylophone with calabash resonators and mirliton buzz (non-max defaults) |
-| `sump-razor-razor-sami-fadno-seung` | Sump & Razor v22 (track razor-sami-fadno-seung) | Fennoscandian Sapmi hollowed angelica-stalk double-reed pastoral pipe (sami/fadno) |
-| `sump-razor-razor-toraja-gesok-ghost` | Sump & Razor v22 (track razor-toraja-gesok-ghost) | Sulawesi Tana Toraja two-string carved coconut-shell and horsehair spiked bowed fiddle (toraja/gesok) |
+| `sump-razor-razor-guarani-gualambau-choke` | Sump & Razor v23 (track razor-guarani-gualambau-choke) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
+| `sump-razor-razor-guarani-mimby-gharo` | Sump & Razor v23 (track razor-guarani-mimby-gharo) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
+| `sump-razor-razor-odisha-bansi-sob` | Sump & Razor v23 (track razor-odisha-bansi-sob) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
+| `sump-razor-razor-odisha-kendara-ghost` | Sump & Razor v23 (track razor-odisha-kendara-ghost) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
+| `sump-razor-razor-odisha-mardala-guarani-anggua-sumpecho` | Sump & Razor v23 (track razor-odisha-mardala-guarani-anggua-sumpecho) | Eastern Indian Odia asymmetric jackfruit-wood and rice-paste Odissi temple barrel drum (odisha/mardala) |
+| `sump-razor-razor-sindh-danburo-bark` | Sump & Razor v23 (track razor-sindh-danburo-bark) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-goavddis` | Sump & Razor v22 (track sump-bkit-dustbreak-goavddis) |  |
+| `sump-razor-sump-bkit-dustbreak-mardala` | Sump & Razor v23 (track sump-bkit-dustbreak-mardala) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-lanna-klongsabat-knock` | Sump & Razor v22 (track sump-lanna-klongsabat-knock) | Northern Thai Lanna Klong Sabat Chai temple victory barrel drum (type: lanna, kind: klongsabat). |
-| `sump-razor-sump-lozi-maoma-thump` | Sump & Razor v22 (track sump-lozi-maoma-thump) | Monumental carved-wood Barotse royal kettledrums (non-max defaults) |
+| `sump-razor-sump-guarani-takuapu-knock` | Sump & Razor v23 (track sump-guarani-takuapu-knock) | Ceremonial takuara bamboo earth-stamping tube (non-max defaults) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-sindh-dhamal-thump` | Sump & Razor v23 (track sump-sindh-dhamal-thump) | Indus Valley Sindhi carved-teak and goatskin Sufi shrine kettledrum (sindh/dhamal) |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z136` | Tar & Trapdoor v16 (track cellar_khmer_skor_z136) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z136` | Tar & Trapdoor v16 (track cellar_luzon_dabakan_z136) |  |

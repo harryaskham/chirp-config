@@ -1,0 +1,90 @@
+{
+ "about": "Eastern Indian Odia asymmetric jackfruit-wood and rice-paste Odissi temple barrel drum (odisha/mardala) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v23 (track razor-odisha-mardala-guarani-anggua-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "odisha": {
+     "bite": 0.4,
+     "konark": 0.28,
+     "odissi": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "puri": 0.54,
+     "spread": 0.46,
+     "sustain": 0.42
+    },
+    "type": "odisha"
+   },
+   {
+    "guarani": {
+     "bite": 0.4,
+     "guarani": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "anggua",
+     "parana": 0.46,
+     "spread": 0.44,
+     "sustain": 0.42,
+     "takuara": 0.54
+    },
+    "level": 0.48,
+    "type": "guarani"
+   },
+   {
+    "level": 0.36,
+    "sindh": {
+     "bhit": 0.28,
+     "bite": 0.42,
+     "indus": 0.44,
+     "latif": 0.54,
+     "spread": 0.44,
+     "sustain": 0.4
+    },
+    "type": "sindh"
+   }
+  ]
+ }
+}
