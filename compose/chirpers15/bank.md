@@ -6,21 +6,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | name | from | what |
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
-| `bramble-brass-bramble-anlo-gankogui-walkie` | Bramble & Brass v26 (track bramble-anlo-gankogui-walkie) | Forged-iron Anlo-Ewe double conical timeline bell. |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-baul-dotara-piratefm` | Bramble & Brass v26 (track bramble-baul-dotara-piratefm) | Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults) |
-| `bramble-brass-bramble-choco-chonta-chop` | Bramble & Brass v26 (track bramble-choco-chonta-chop) | Pacific Colombian marimba de chonta (hardened palm bars over bamboo resonators). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-khaleeji-qanbus-dubcast` | Bramble & Brass v26 (track bramble-khaleeji-qanbus-dubcast) | Yemeni/Omani skin-bellied carved short-necked wooden lute. |
-| `bramble-brass-bramble-papua-garamut-baul-duggi-brasschop` | Bramble & Brass v26 (track bramble-papua-garamut-baul-duggi-brasschop) | Papua New Guinea garamut monumental carved kwila hardwood slit-log gong struck with cane (non-max defaults) |
-| `bramble-brass-bramble-papua-susap-chop` | Bramble & Brass v26 (track bramble-papua-susap-chop) | Papua New Guinea susap carved bamboo tongue-harp lamellophone with buccal mouth-cavity formant (non-max defaults) |
+| `bramble-brass-bramble-newar-bhusya-walkie` | Bramble & Brass v27 (track bramble-newar-bhusya-walkie) | Large paired hammered brass Newar ritual clash cymbals. |
+| `bramble-brass-bramble-newar-mwali-chop` | Bramble & Brass v27 (track bramble-newar-mwali-chop) | Newar conical copper-belled double-reed ceremonial shawm. |
+| `bramble-brass-bramble-santal-banam-piratefm` | Bramble & Brass v27 (track bramble-santal-banam-piratefm) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
+| `bramble-brass-bramble-santal-tumdak-tamak-brasschop` | Bramble & Brass v27 (track bramble-santal-tumdak-tamak-brasschop) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
+| `bramble-brass-bramble-zapin-gambus-chop` | Bramble & Brass v27 (track bramble-zapin-gambus-chop) | Malay pear-shaped short-necked wooden plucked lute. |
+| `bramble-brass-bramble-zapin-serunai-dubcast` | Bramble & Brass v27 (track bramble-zapin-serunai-dubcast) | Malay quadruple-reed conical oboe. |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
@@ -109,20 +109,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-anlo-gankogui-sob` | Sump & Razor v18 (track razor-anlo-gankogui-sob) | Forged-iron Anlo-Ewe double conical timeline bell. |
-| `sump-razor-razor-baul-dotara-choke` | Sump & Razor v18 (track razor-baul-dotara-choke) | Bengal Baul dotara 4-string fretless jackfruit-wood lute with goatskin belly and fifth drone (non-max defaults) |
-| `sump-razor-razor-baul-khamak-khaleeji-jahla-sumpecho` | Sump & Razor v18 (track razor-baul-khamak-khaleeji-jahla-sumpecho) | Bengal Baul khamak variable-pitch tension-cord waist drum with elastic cord bend (non-max defaults) |
-| `sump-razor-razor-choco-chonta-bark` | Sump & Razor v18 (track razor-choco-chonta-bark) | Pacific Colombian marimba de chonta (hardened palm bars over bamboo resonators). |
-| `sump-razor-razor-khaleeji-qanbus-habban` | Sump & Razor v18 (track razor-khaleeji-qanbus-habban) | Yemeni/Omani skin-bellied carved short-necked wooden lute. |
-| `sump-razor-razor-papua-susap-ghost` | Sump & Razor v18 (track razor-papua-susap-ghost) | Papua New Guinea susap carved bamboo tongue-harp lamellophone with buccal mouth-cavity formant (non-max defaults) |
+| `sump-razor-razor-newar-bhusya-sob` | Sump & Razor v19 (track razor-newar-bhusya-sob) | Large paired hammered brass Newar ritual clash cymbals. |
+| `sump-razor-razor-newar-mwali-ghost` | Sump & Razor v19 (track razor-newar-mwali-ghost) | Newar conical copper-belled double-reed ceremonial shawm. |
+| `sump-razor-razor-santal-banam-choke` | Sump & Razor v19 (track razor-santal-banam-choke) | Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) |
+| `sump-razor-razor-santal-tumdak-newar-dhime-sumpecho` | Sump & Razor v19 (track razor-santal-tumdak-newar-dhime-sumpecho) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
+| `sump-razor-razor-zapin-gambus-bark` | Sump & Razor v19 (track razor-zapin-gambus-bark) | Malay pear-shaped short-necked wooden plucked lute. |
+| `sump-razor-razor-zapin-serunai-jhalka` | Sump & Razor v19 (track razor-zapin-serunai-jhalka) | Malay quadruple-reed conical oboe. |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-baul-duggi-thump` | Sump & Razor v18 (track sump-baul-duggi-thump) | Bengal Baul duggi clay hip kettledrum with palm-pressure bass pitch drop (non-max defaults) |
-| `sump-razor-sump-bkit-dustbreak-kundu` | Sump & Razor v18 (track sump-bkit-dustbreak-kundu) |  |
+| `sump-razor-sump-bkit-dustbreak-rebana` | Sump & Razor v19 (track sump-bkit-dustbreak-rebana) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-papua-garamut-knock` | Sump & Razor v18 (track sump-papua-garamut-knock) | Papua New Guinea garamut monumental carved kwila hardwood slit-log gong struck with cane (non-max defaults) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-santal-tamak-thump` | Sump & Razor v19 (track sump-santal-tamak-thump) | Eastern Indian Santal tamak hemispherical iron-bowl kettledrum struck with wooden beaters (non-max defaults) |
+| `sump-razor-sump-santal-tumdak-knock` | Sump & Razor v19 (track sump-santal-tumdak-knock) | Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z132` | Tar & Trapdoor v12 (track cellar_khmer_skor_z132) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z132` | Tar & Trapdoor v12 (track cellar_luzon_dabakan_z132) |  |

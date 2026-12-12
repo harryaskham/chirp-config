@@ -1,0 +1,89 @@
+{
+ "about": "Eastern Indian Santal tumdak double-headed conical terracotta clay hand-drum (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Sump & Razor v19 (track razor-santal-tumdak-newar-dhime-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "santal": {
+     "bite": 0.4,
+     "skin": 0.44,
+     "sohrae": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "spread": 0.46,
+     "sustain": 0.42
+    },
+    "type": "santal"
+   },
+   {
+    "level": 0.48,
+    "newar": {
+     "bite": 0.4,
+     "brass": 0.56,
+     "jatra": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "patan": 0.24,
+     "spread": 0.44,
+     "sustain": 0.42
+    },
+    "type": "newar"
+   },
+   {
+    "level": 0.36,
+    "type": "zapin",
+    "zapin": {
+     "bite": 0.42,
+     "joget": 0.44,
+     "johor": 0.24,
+     "kind": "canang",
+     "merbau": 0.54,
+     "spread": 0.44,
+     "sustain": 0.4
+    }
+   }
+  ]
+ }
+}

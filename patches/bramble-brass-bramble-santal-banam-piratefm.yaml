@@ -1,0 +1,85 @@
+{
+ "about": "Eastern Indian Santal banam carved single-string sal-wood fiddle with skin belly and horsehair bow (non-max defaults) BANKED by tools/patchbank.py (12 Dec 2026) from Bramble & Brass v27 (track bramble-santal-banam-piratefm): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2350Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "115ms",
+   "r": "120ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.64,
+    "santal": {
+     "bite": 0.44,
+     "kind": "banam",
+     "salwood": 0.54,
+     "skin": 0.46,
+     "sohrae": 0.46,
+     "spread": 0.5,
+     "sustain": 0.4
+    },
+    "type": "santal"
+   },
+   {
+    "level": 0.42,
+    "santal": {
+     "bite": 0.42,
+     "kind": "tirio",
+     "salwood": 0.54,
+     "skin": 0.44,
+     "sohrae": 0.46,
+     "spread": 0.48,
+     "sustain": 0.4
+    },
+    "type": "santal"
+   },
+   {
+    "level": 0.32,
+    "santal": {
+     "bite": 0.42,
+     "kind": "jhalka",
+     "salwood": 0.5,
+     "skin": 0.44,
+     "sohrae": 0.44,
+     "spread": 0.5,
+     "sustain": 0.38
+    },
+    "type": "santal"
+   }
+  ]
+ }
+}
