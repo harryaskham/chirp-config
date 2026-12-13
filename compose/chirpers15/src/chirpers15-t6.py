@@ -426,9 +426,9 @@ tracks = [
     },
     # 12. Live z124 Forro Rabeca gritty bowed stabs in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_rara_vaksin_z136",
+        "name": "hook_rara_vaksin_z137",
         "patch": {
-            "synth": {"layers": [{"type": "sindh", "sindh": {"kind": "surando", "bhit": 0.18, "sustain": 0.46, "spread": 0.48, "indus": 0.56, "bite": 0.54, "latif": 0.56}}], "amp": "4ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "kivu", "kivu": {"kind": "umuduri", "virunga": 0.18, "sustain": 0.46, "spread": 0.48, "kivu": 0.56, "bite": 0.54, "cordia": 0.56}}], "amp": "4ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(84) + LAUD_B_44 + rest(88) + LAUD_B_44 + rest(32),
@@ -468,36 +468,36 @@ tracks = [
     },
     # 17. Cathedral Breakdown C: live z124 Palmwine Algaita shawm cries (24ms gate)
     {
-        "name": "cathedral_uyghur_rawap_z136",
+        "name": "cathedral_uyghur_rawap_z137",
         "patch": {
-            "synth": {"layers": [{"type": "guarani", "guarani": {"kind": "takuapu", "guarani": 0.54, "takuara": 0.56, "bite": 0.50, "parana": 0.36, "sustain": 0.42, "spread": 0.50}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "mizo", "mizo": {"kind": "darbu", "aizawl": 0.16, "sustain": 0.42, "spread": 0.50, "mizo": 0.54, "bite": 0.50, "bamboo": 0.56}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-11.0dB",
         "score": rest(128) + "r/1.5b F4/0.60b@0.68 r/4.90b Ab4/0.60b@0.66 r/6.40b G4/0.60b@0.64 r/6.40b F4/0.65b@0.64 r/14.35b " + rest(128),
     },
     # 18. Cathedral Breakdown C: live z124 Mapuche Kultrun ceremonial frame drum hits (26ms gate)
     {
-        "name": "cathedral_khmer_samphor_z136",
+        "name": "cathedral_khmer_samphor_z137",
         "patch": {
-            "synth": {"layers": [{"type": "odisha", "odisha": {"kind": "mahuri", "konark": 0.16, "sustain": 0.44, "spread": 0.48, "odissi": 0.56, "bite": 0.56, "puri": 0.56}}], "amp": "3ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "mizo", "mizo": {"kind": "tumphit", "aizawl": 0.16, "sustain": 0.44, "spread": 0.48, "mizo": 0.56, "bite": 0.56, "bamboo": 0.56}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.0dB",
         "score": rest(128) + "F3/0.60b@0.78 r/11.40b Eb3/0.60b@0.76 r/11.40b C3/0.65b@0.74 r/11.35b " + rest(128),
     },
     # 19. Cathedral Breakdown C: live z124 Cumbia Alegre low hand-drum hits (24ms gate)
     {
-        "name": "cathedral_luzon_dabakan_z136",
+        "name": "cathedral_luzon_dabakan_z137",
         "patch": {
-            "synth": {"layers": [{"type": "odisha", "odisha": {"kind": "mardala", "konark": 0.16, "sustain": 0.44, "spread": 0.46, "odissi": 0.54, "bite": 0.54, "puri": 0.56}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "mizo", "mizo": {"kind": "khuang", "aizawl": 0.16, "sustain": 0.44, "spread": 0.46, "mizo": 0.54, "bite": 0.54, "bamboo": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-9.0dB",
         "score": rest(128) + "r/3.0b F2/0.60b@0.78 r/14.40b C2/0.60b@0.76 r/17.40b " + rest(128),
     },
     # 20. Switch-Up D (96 bpm, C Phrygian): live z124 Forro Zabumba bass drum thuds (24ms gate)
     {
-        "name": "switch_chuvash_shapar_z136",
+        "name": "switch_chuvash_shapar_z137",
         "patch": {
-            "synth": {"layers": [{"type": "guarani", "guarani": {"kind": "mbaraka", "guarani": 0.54, "takuara": 0.54, "bite": 0.50, "parana": 0.36, "sustain": 0.44, "spread": 0.44}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "kivu", "kivu": {"kind": "ikembe", "virunga": 0.16, "sustain": 0.44, "spread": 0.44, "kivu": 0.54, "bite": 0.50, "cordia": 0.54}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(164) + ("C2/0.55b@0.88 r/1.45b G1/0.45b@0.82 r/0.55b Bb1/0.45b@0.84 r/0.55b C2/0.55b@0.80 r/3.45b " * 6) + "C2/0.55b@0.86 r/3.45b " + rest(76),
