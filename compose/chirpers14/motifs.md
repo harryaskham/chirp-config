@@ -1117,3 +1117,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t1 v62 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
 - Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending all 10 newly calibrated `cham-*` and `sotho-*` patches deployed atomically in this commit (libguard clean against 285 songs) plus `kadazan-*`, `dogon-*`, and `istria-*`, with 0 legacy layers.
 - Plan `32688a6b46e4489b`; pre-save s0 `100.00` / s11 `100.00`; master rms `-15.74 dB`, peak `-4.2 dB`, crest `11.01/11.02`, cohesion `2.6 dB`, distinct `0.658`, polymeter eff_z `2.28/2.34`; presence `0 BURIED` (floor `-14.6 dB`, next `-13.7 dB`); 1 discarded draft (rms -16.11 dB -> +1.0 dB master pre-gain).
+
+### chirpers14-t3 v56 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
+- Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending live `cham-*`, `sotho-*`, `kadazan-*`, `dogon-*`, and `istria-*` patches with 0 legacy layers.
+- Plan `02ff626ac3ed8570`; pre-save s0 `100.00` / s11 `100.00`; master rms `-16.65 dB`, peak `-4.2 dB`, crest `11.35/11.35`, cohesion `2.11 dB`, distinct `0.520/0.521`, polymeter eff_z `4.88/4.88`; presence `0 BURIED` (floor `-16.0 dB`, next `-14.8 dB`); 0 discarded drafts.
