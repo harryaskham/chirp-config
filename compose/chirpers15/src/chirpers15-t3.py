@@ -619,10 +619,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t3 v32 (live z137 pin d81d1e62 roll, strictly instrumental, 0 vocals): "
-            "swapped all 6 velvet chop tracks onto all 10/10 live z137 modes (kivu x5, mizo x5 "
-            "via live library patch extends; 0 legacy z136 layers) while keeping the dark "
-            "velvet-swamp UK hip-hop groove and refdyn 7/7."
+            "Crooked Wax t3 v33 (live z138 pin ad55bd3a roll; strictly instrumental, 0 vocals): "
+            "swapped all 6 velvet chop tracks onto all 15/15 live z138 modes (bastar x5, minang x5, "
+            "garo x5 via calibrated library patch extends; 0 legacy layers) through vinylradio, "
+            "mediumwave, dubcast, and warpedvinyl while preserving the dark wonky UK hip-hop refdyn 7/7 profile."
         ),
         "event_stable": True,
         "tempo": [
@@ -780,15 +780,16 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-kivu-inanga-vinylradio",
+                "name": "velvet-minang-talempong-vinylradio",
                 "gain": "-11.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "kivu-inanga",
+                    "extends": "minang-talempong",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.64, "kivu": {"kind": "inanga", "virunga": 0.32, "sustain": 0.40, "spread": 0.50, "kivu": 0.46, "bite": 0.44, "cordia": 0.54}},
-                            {"type": "kivu", "level": 0.42, "kivu": {"kind": "umwirongi", "virunga": 0.32, "sustain": 0.40, "spread": 0.48, "kivu": 0.46, "bite": 0.42, "cordia": 0.54}},
+                            {"type": "minang", "level": 0.54, "minang": {"kind": "talempong", "padang": 0.32, "sustain": 0.40, "spread": 0.50, "minang": 0.46, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "bastar", "level": 0.38, "bastar": {"kind": "dhankul", "salforest": 0.32, "sustain": 0.40, "spread": 0.48, "bastar": 0.46, "bite": 0.42, "terracotta": 0.54}},
+                            {"type": "garo", "level": 0.34, "garo": {"kind": "dotrong", "tura": 0.32, "sustain": 0.40, "spread": 0.48, "garo": 0.46, "bite": 0.42, "salwood": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -818,15 +819,16 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-mizo-tumphit-chop",
+                "name": "velvet-minang-saluang-chop",
                 "gain": "-10.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "mizo-tumphit",
+                    "extends": "minang-saluang",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.64, "mizo": {"kind": "tumphit", "aizawl": 0.28, "sustain": 0.42, "spread": 0.54, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
-                            {"type": "mizo", "level": 0.42, "mizo": {"kind": "rawchhem", "aizawl": 0.28, "sustain": 0.40, "spread": 0.54, "mizo": 0.44, "bite": 0.42, "bamboo": 0.54}},
+                            {"type": "minang", "level": 0.54, "minang": {"kind": "saluang", "padang": 0.28, "sustain": 0.42, "spread": 0.54, "minang": 0.46, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "minang", "level": 0.36, "minang": {"kind": "pupuik", "padang": 0.28, "sustain": 0.40, "spread": 0.54, "minang": 0.44, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "bastar", "level": 0.34, "bastar": {"kind": "kikir", "salforest": 0.28, "sustain": 0.40, "spread": 0.54, "bastar": 0.44, "bite": 0.42, "terracotta": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -839,15 +841,15 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-kivu-umuduri-mediumwave",
+                "name": "velvet-bastar-todi-mediumwave",
                 "gain": "-12.6dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "kivu-umuduri",
+                    "extends": "bastar-todi",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.62, "kivu": {"kind": "umuduri", "virunga": 0.30, "sustain": 0.40, "spread": 0.52, "kivu": 0.46, "bite": 0.44, "cordia": 0.54}},
-                            {"type": "kivu", "level": 0.40, "kivu": {"kind": "ikembe", "virunga": 0.30, "sustain": 0.38, "spread": 0.52, "kivu": 0.44, "bite": 0.44, "cordia": 0.54}},
+                            {"type": "bastar", "level": 0.54, "bastar": {"kind": "todi", "salforest": 0.30, "sustain": 0.40, "spread": 0.52, "bastar": 0.46, "bite": 0.44, "terracotta": 0.54}},
+                            {"type": "garo", "level": 0.40, "garo": {"kind": "adil", "tura": 0.30, "sustain": 0.38, "spread": 0.52, "garo": 0.44, "bite": 0.44, "salwood": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -878,15 +880,15 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-mizo-darbu-dubcast",
+                "name": "velvet-garo-rang-tasa-dubcast",
                 "gain": "-11.2dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "mizo-darbu",
+                    "extends": "garo-rang",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.56, "mizo": {"kind": "darbu", "aizawl": 0.30, "sustain": 0.40, "spread": 0.54, "mizo": 0.46, "bite": 0.44, "bamboo": 0.52}},
-                            {"type": "kivu", "level": 0.44, "kivu": {"kind": "ikembe", "virunga": 0.30, "sustain": 0.38, "spread": 0.54, "kivu": 0.46, "bite": 0.44, "cordia": 0.52}},
+                            {"type": "garo", "level": 0.52, "garo": {"kind": "rang", "tura": 0.30, "sustain": 0.40, "spread": 0.54, "garo": 0.46, "bite": 0.44, "salwood": 0.52}},
+                            {"type": "minang", "level": 0.44, "minang": {"kind": "tasa", "padang": 0.30, "sustain": 0.38, "spread": 0.54, "minang": 0.46, "bamboo": 0.52, "bite": 0.44}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -966,23 +968,23 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-mizo-lemraw-chop",
-                "gain": "-5.6dB",
+                "name": "velvet-garo-chigring-chop",
+                "gain": "+12.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "mizo-lemraw",
+                    "extends": "garo-chigring",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.62, "mizo": {"kind": "lemraw", "aizawl": 0.28, "sustain": 0.40, "spread": 0.54, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
-                            {"type": "mizo", "level": 0.44, "mizo": {"kind": "darbu", "aizawl": 0.28, "sustain": 0.40, "spread": 0.52, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "garo", "level": 0.54, "garo": {"kind": "chigring", "tura": 0.28, "sustain": 0.40, "spread": 0.54, "garo": 0.46, "bite": 0.44, "salwood": 0.54}},
+                            {"type": "bastar", "level": 0.42, "bastar": {"kind": "chatkula", "salforest": 0.28, "sustain": 0.40, "spread": 0.52, "bastar": 0.46, "bite": 0.44, "terracotta": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
                     "fx": [
                         "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.38 noise=0.0 spread=0.54 mix=0.60",
                         "filter kind=hp cutoff=420Hz",
-                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-4.0dB",
-                        "filter kind=lp cutoff=2350Hz",
+                        "filter kind=peak cutoff=1530Hz q=1.10 gain=-3.0dB",
+                        "filter kind=lp cutoff=2800Hz",
                     ],
                 },
                 "score": t_putor.finish(),
@@ -1018,16 +1020,17 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-kivu-mizo-swampchop",
+                "name": "velvet-minang-bastar-garo-swampchop",
                 "gain": "-6.6dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (30, 0.74), (94, 0.78), (136, 0.90), (196, 0.74), (244, 0.20), (272, 0.12)])}},
                 "patch": {
-                    "extends": "kivu-ingoma",
+                    "extends": "minang-tambua",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "ingoma", "virunga": 0.46, "sustain": 0.38, "spread": 0.46, "kivu": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "cordia": 0.50}},
-                            {"type": "mizo", "level": 0.50, "mizo": {"kind": "khuang", "aizawl": 0.46, "sustain": 0.38, "spread": 0.44, "mizo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "bamboo": 0.50}},
+                            {"type": "minang", "level": 0.48, "minang": {"kind": "tambua", "padang": 0.46, "sustain": 0.38, "spread": 0.46, "minang": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bamboo": 0.50, "bite": 0.42}},
+                            {"type": "bastar", "level": 0.42, "bastar": {"kind": "mandri", "salforest": 0.46, "sustain": 0.38, "spread": 0.44, "bastar": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "terracotta": 0.50}},
+                            {"type": "garo", "level": 0.40, "garo": {"kind": "dama", "tura": 0.46, "sustain": 0.38, "spread": 0.44, "garo": 0.40, "bite": 0.42, "salwood": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
