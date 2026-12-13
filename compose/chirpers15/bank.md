@@ -109,20 +109,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-guarani-gualambau-choke` | Sump & Razor v23 (track razor-guarani-gualambau-choke) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
-| `sump-razor-razor-guarani-mimby-gharo` | Sump & Razor v23 (track razor-guarani-mimby-gharo) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
-| `sump-razor-razor-odisha-bansi-sob` | Sump & Razor v23 (track razor-odisha-bansi-sob) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
-| `sump-razor-razor-odisha-kendara-ghost` | Sump & Razor v23 (track razor-odisha-kendara-ghost) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
-| `sump-razor-razor-odisha-mardala-guarani-anggua-sumpecho` | Sump & Razor v23 (track razor-odisha-mardala-guarani-anggua-sumpecho) | Eastern Indian Odia asymmetric jackfruit-wood and rice-paste Odissi temple barrel drum (odisha/mardala) |
-| `sump-razor-razor-sindh-danburo-bark` | Sump & Razor v23 (track razor-sindh-danburo-bark) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
+| `sump-razor-razor-kivu-inanga-choke` | Sump & Razor v24 (track razor-kivu-inanga-choke) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
+| `sump-razor-razor-kivu-ingoma-mizo-khuang-sumpecho` | Sump & Razor v24 (track razor-kivu-ingoma-mizo-khuang-sumpecho) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
+| `sump-razor-razor-kivu-umuduri-ghost` | Sump & Razor v24 (track razor-kivu-umuduri-ghost) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
+| `sump-razor-razor-mizo-lemraw-darbu` | Sump & Razor v24 (track razor-mizo-lemraw-darbu) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
+| `sump-razor-razor-mizo-rawchhem-sob` | Sump & Razor v24 (track razor-mizo-rawchhem-sob) | Northeast Indian Mizoram gourd-resonated bamboo free-reed mouth organ (mizo/rawchhem) |
+| `sump-razor-razor-mizo-tumphit-bark` | Sump & Razor v24 (track razor-mizo-tumphit-bark) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-mardala` | Sump & Razor v23 (track sump-bkit-dustbreak-mardala) |  |
+| `sump-razor-sump-bkit-dustbreak-khuang` | Sump & Razor v24 (track sump-bkit-dustbreak-khuang) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-guarani-takuapu-knock` | Sump & Razor v23 (track sump-guarani-takuapu-knock) | Ceremonial takuara bamboo earth-stamping tube (non-max defaults) |
+| `sump-razor-sump-kivu-ingoma-thump` | Sump & Razor v24 (track sump-kivu-ingoma-thump) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
+| `sump-razor-sump-mizo-darbu-knock` | Sump & Razor v24 (track sump-mizo-darbu-knock) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
-| `sump-razor-sump-sindh-dhamal-thump` | Sump & Razor v23 (track sump-sindh-dhamal-thump) | Indus Valley Sindhi carved-teak and goatskin Sufi shrine kettledrum (sindh/dhamal) |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z137` | Tar & Trapdoor v17 (track cellar_khmer_skor_z137) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z137` | Tar & Trapdoor v17 (track cellar_luzon_dabakan_z137) |  |
