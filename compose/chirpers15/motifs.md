@@ -503,3 +503,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` x5 + `ossetia` x5, 0 legacy z138, 0 vocals).
 - Plan `c57573f02ceecf61`; s0 `100.00` / s11 `100.00`; rms `-14.97/-14.96`, crest `10.94/10.93`, cohesion `1.0`, barvariety `100.0`, lufs `-13.7`; `0/20` BURIED (floor `-22.2`, next `-20.4`).
 - `refdyn` 7/7: `space_lt12 0.622`, `dr_p95_p10 31.3`, `centroid_hz 269.0`, `share_high3k 0.0181`, `mid_hold 0.216`, `mid_cuts_min 49.6`, `low_hold 0.145`. Measured, not heard.
+
+### chirpers15-t7 v26 (z139 roll — Wayuu & Ossetia, strictly instrumental)
+- Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` x5 + `ossetia` x5, 0 legacy z138, 0 vocals).
+- Plan `a9adead6a798b974`; s0 `100.00` / s11 `100.00`; rms `-13.67/-13.68`, crest `9.67`, cohesion `0.9/0.89`, lufs `-13.1/-13.2`, pinned_run `2`; `0/19` BURIED (floor `-21.1`, next `-16.0`).
+- `refdyn` 7/7: `space_lt12 0.613`, `dr_p95_p10 25.2`, `centroid_hz 178.0`, `share_high3k 0.0121`, `mid_hold 0.259`, `mid_cuts_min 54.3`, `low_hold 0.152`. Measured, not heard.
