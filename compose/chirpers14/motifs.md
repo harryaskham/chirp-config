@@ -1174,3 +1174,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v52 (z143 pin 4e2bc9e7 — kachin, khanty, miskito)
 - Re-voiced all 15 melodic/percussive ensemble tracks across all 15/15 live z143 modes (`kachin` x5 via calibrated `extends: kachin-*`, `khanty` x5, `miskito` x5), preserving `carnival-kit-compex` and `osc`/`ebass` bass foundation (`16 tracks`, `0` legacy or vocal layers).
 - Measured on live `4e2bc9e7`: `s0 100.00 / s11 100.00`, `master rms -16.16/-16.16 dB`, `peak -4.2 dB`, `crest 11.18/11.18`, `cohesion 2.22/2.21 dB` pre-save, `barvariety 88.7/87.9`, `levels 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-18.5` / next `-15.4 dB`); `0` discarded audio drafts. Measured, not heard.
+
+### chirpers14-t7 v45 (z143 pin 4e2bc9e7 — kachin, khanty, miskito)
+- Re-voiced all 16 tracks across all 15/15 live z143 modes (`kachin` x5 via calibrated `extends: kachin-*`, `khanty` x5, `miskito` x5), preserving `osc`/`ebass` sub-bass foundation and SDE-3000 dub delay (`16 tracks`, `0` legacy or vocal layers).
+- Measured on live `4e2bc9e7`: `s0 100.00 / s11 100.00`, `master rms -16.38/-16.37 dB`, `peak -4.2 dB`, `crest 11.49/11.48`, `cohesion 1.52/1.53 dB` pre-save, `barvariety 100.0/100.0`, `levels 100.0`, `polymeter 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-19.6` / next `-15.7 dB`); `0` discarded audio drafts. Measured, not heard.
