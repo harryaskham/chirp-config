@@ -5,7 +5,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `brunghan-pinge-yard-valley_sanctuary_sine` | Brunghan & Pinge Yard v49 (track valley_sanctuary_sine) |  |
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-dub-barvar-lepcha-pumtong-tboli-hegalong-bribri` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track dub-barvar-lepcha-pumtong-tboli-hegalong-bribri) | Eastern Himalayan Sikkim Lepcha four-hole mountain bamboo flute (type: lepcha). |
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-dub-bribri-sabak-lepcha-tangdyar` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track dub-bribri-sabak-lepcha-tangdyar) | Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). |
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-dub-bribri-surayum-lepcha-sutsang-shimmer` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track dub-bribri-surayum-lepcha-sutsang-shimmer) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
@@ -22,7 +21,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-dub-tboli-sludoy-bribri-skak` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track dub-tboli-sludoy-bribri-skak) |  |
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-dub-tboli-tnonggong-bribri-sabak` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track dub-tboli-tnonggong-bribri-sabak) |  |
 | `c-minor-dub-2-step-lepcha-t-boli-bribri-twostep-lepcha-nibryok-tboli-sloli-bribri-solo` | C-Minor Dub & 2-Step — Lepcha, T'boli & Bribri v44 (track twostep-lepcha-nibryok-tboli-sloli-bribri-solo) | Eastern Himalayan Sikkim Lepcha twin-pipe ceremonial bamboo flute (type: lepcha). |
-| `chipsan-konyi-drift-valley_wholetone_sine` | Chipsan & Konyi Drift v29 (track valley_wholetone_sine) |  |
 | `d-dorian-atlas-lepcha-t-boli-bribri-atlas-bass-tboli-tnonggong-bribri-sabak` | D-Dorian Atlas — Lepcha, T'boli & Bribri v64 (track atlas-bass-tboli-tnonggong-bribri-sabak) |  |
 | `d-dorian-atlas-lepcha-t-boli-bribri-atlas-bribri-duru-tboli-sludoy` | D-Dorian Atlas — Lepcha, T'boli & Bribri v64 (track atlas-bribri-duru-tboli-sludoy) |  |
 | `d-dorian-atlas-lepcha-t-boli-bribri-atlas-bribri-surayum-lepcha-sutsang-shimmer` | D-Dorian Atlas — Lepcha, T'boli & Bribri v64 (track atlas-bribri-surayum-lepcha-sutsang-shimmer) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
@@ -67,6 +65,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-lepcha-t-boli-bribri-canopy-tboli-sludoy-bribri-duru` | F# Lydian Canopy — Lepcha, T'boli & Bribri v58 (track canopy-tboli-sludoy-bribri-duru) |  |
 | `f-lydian-canopy-lepcha-t-boli-bribri-canopy-tboli-sludoy-bribri-skak` | F# Lydian Canopy — Lepcha, T'boli & Bribri v58 (track canopy-tboli-sludoy-bribri-skak) |  |
 | `f-lydian-canopy-lepcha-t-boli-bribri-canopy-tboli-tnonggong-bribri-sabak` | F# Lydian Canopy — Lepcha, T'boli & Bribri v58 (track canopy-tboli-tnonggong-bribri-sabak) |  |
+| `hegalong-tsuk-coast-valley_cdorian_sine` | Hegalong & Tsuk Coast v42 (track valley_cdorian_sine) |  |
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-bass-tboli-tnonggong-bribri-sabak` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-bass-tboli-tnonggong-bribri-sabak) |  |
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-bribri-sabak-lepcha-tangdyar` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-bribri-sabak-lepcha-tangdyar) | Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). |
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-bribri-surayum-lepcha-sutsang-shimmer` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-bribri-surayum-lepcha-sutsang-shimmer) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
@@ -83,5 +82,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-lepcha-tungbuk-tboli-sludoy-bribri-sde` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-lepcha-tungbuk-tboli-sludoy-bribri-sde) | Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). |
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-tboli-sludoy-bribri-skak` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-tboli-sludoy-bribri-skak) |  |
 | `motorik-9-8-carnival-lepcha-t-boli-bribri-carnival-tboli-tnonggong-bribri-sabak` | Motorik 9/8 Carnival — Lepcha, T'boli & Bribri v51 (track carnival-tboli-tnonggong-bribri-sabak) |  |
-| `pelyan-gbon-rondo-midnight_phrygian_sine_halo` | Pelyan & Gbon Rondo v33 (track midnight_phrygian_sine_halo) |  |
-| `sigudek-jegele-coast-valley_cdorian_sine` | Sigudek & Jegele Coast v41 (track valley_cdorian_sine) |  |
+| `sloli-skak-drift-valley_wholetone_sine` | Sloli & Skak Drift v30 (track valley_wholetone_sine) |  |
+| `sludoy-duru-rondo-midnight_phrygian_sine_halo` | Sludoy & Duru Rondo v34 (track midnight_phrygian_sine_halo) |  |
+| `tnonggong-sabak-yard-valley_sanctuary_sine` | Tnonggong & Sabak Yard v50 (track valley_sanctuary_sine) |  |
