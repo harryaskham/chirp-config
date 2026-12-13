@@ -7,20 +7,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-cham-kanhi-sotho-lekope-walkie` | Bramble & Brass v35 (track bramble-cham-kanhi-sotho-lekope-walkie) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
+| `bramble-brass-bramble-cham-saranai-sotho-lesiba-piratefm` | Bramble & Brass v35 (track bramble-cham-saranai-sotho-lesiba-piratefm) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
+| `bramble-brass-bramble-dogon-boyna-sotho-moropa-brasschop` | Bramble & Brass v35 (track bramble-dogon-boyna-sotho-moropa-brasschop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
+| `bramble-brass-bramble-dogon-gingiru-kadazan-kulintangan-dubcast` | Bramble & Brass v35 (track bramble-dogon-gingiru-kadazan-kulintangan-dubcast) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-ossetia-dala-maraka-walkie` | Bramble & Brass v34 (track bramble-ossetia-dala-maraka-walkie) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
-| `bramble-brass-bramble-ossetia-duadastanon-piratefm` | Bramble & Brass v34 (track bramble-ossetia-duadastanon-piratefm) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
-| `bramble-brass-bramble-ossetia-kartsganag-dubcast` | Bramble & Brass v34 (track bramble-ossetia-kartsganag-dubcast) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
+| `bramble-brass-bramble-kadazan-sompoton-istria-dvojnice-chop` | Bramble & Brass v35 (track bramble-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
+| `bramble-brass-bramble-sotho-setinkane-istria-mih-chop` | Bramble & Brass v35 (track bramble-sotho-setinkane-istria-mih-chop) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
-| `bramble-brass-bramble-wayuu-kasha-ossetia-brasschop` | Bramble & Brass v34 (track bramble-wayuu-kasha-ossetia-brasschop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
-| `bramble-brass-bramble-wayuu-massi-uadyndz-chop` | Bramble & Brass v34 (track bramble-wayuu-massi-uadyndz-chop) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
-| `bramble-brass-bramble-wayuu-sawawa-chop` | Bramble & Brass v34 (track bramble-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
@@ -109,21 +109,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-ossetia-dala-ghost` | Sump & Razor v26 (track razor-ossetia-dala-ghost) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
-| `sump-razor-razor-ossetia-duadastanon-choke` | Sump & Razor v26 (track razor-ossetia-duadastanon-choke) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
-| `sump-razor-razor-ossetia-uadyndz-kartsganag` | Sump & Razor v26 (track razor-ossetia-uadyndz-kartsganag) | North Caucasus Ossetian mountain shepherd open end-blown cane flute (ossetia/uadyndz) |
+| `sump-razor-razor-cham-chapi-sotho-phala-sumpecho` | Sump & Razor v27 (track razor-cham-chapi-sotho-phala-sumpecho) | Cham Panduranga chapi: Cham/Raglai slit-bamboo idiochord tube zither. |
+| `sump-razor-razor-cham-kanhi-sotho-lekope-ghost` | Sump & Razor v27 (track razor-cham-kanhi-sotho-lekope-ghost) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
+| `sump-razor-razor-cham-saranai-sotho-lesiba-choke` | Sump & Razor v27 (track razor-cham-saranai-sotho-lesiba-choke) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
+| `sump-razor-razor-dogon-gingiru-kadazan-kulintangan` | Sump & Razor v27 (track razor-dogon-gingiru-kadazan-kulintangan) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
+| `sump-razor-razor-kadazan-sompoton-istria-dvojnice-sob` | Sump & Razor v27 (track razor-kadazan-sompoton-istria-dvojnice-sob) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
+| `sump-razor-razor-sotho-setinkane-istria-mih-bark` | Sump & Razor v27 (track razor-sotho-setinkane-istria-mih-bark) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
-| `sump-razor-razor-wayuu-massi-bark` | Sump & Razor v26 (track razor-wayuu-massi-bark) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
-| `sump-razor-razor-wayuu-ossetia-sumpecho` | Sump & Razor v26 (track razor-wayuu-ossetia-sumpecho) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
-| `sump-razor-razor-wayuu-sawawa-sob` | Sump & Razor v26 (track razor-wayuu-sawawa-sob) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-kasha` | Sump & Razor v26 (track sump-bkit-dustbreak-kasha) |  |
+| `sump-razor-sump-bkit-dustbreak-ginang` | Sump & Razor v27 (track sump-bkit-dustbreak-ginang) |  |
+| `sump-razor-sump-cham-baranang-dogon-kele-knock` | Sump & Razor v27 (track sump-cham-baranang-dogon-kele-knock) | Cham Panduranga baranang: single-headed ceremonial frame drum with hand-press pitch inflection. |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
+| `sump-razor-sump-dogon-boyna-sotho-moropa-thump` | Sump & Razor v27 (track sump-dogon-boyna-sotho-moropa-thump) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-ossetia-kartsganag-maraka-knock` | Sump & Razor v26 (track sump-ossetia-kartsganag-maraka-knock) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `sump-razor-sump-wayuu-kasha-thump` | Sump & Razor v26 (track sump-wayuu-kasha-thump) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
 | `tar-trapdoor-cellar_khmer_skor_z140` | Tar & Trapdoor v20 (track cellar_khmer_skor_z140) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z140` | Tar & Trapdoor v20 (track cellar_luzon_dabakan_z140) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |

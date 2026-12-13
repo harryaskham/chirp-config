@@ -1,0 +1,63 @@
+{
+ "about": "North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) BANKED by tools/patchbank.py (13 Dec 2026) from Bramble & Brass v35 (track bramble-kadazan-sompoton-istria-dvojnice-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.56,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "240Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "kadazan": {
+     "bite": 0.42,
+     "kadazan": 0.46,
+     "kinabalu": 0.28,
+     "kind": "sompoton",
+     "sabah": 0.54,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.54,
+    "type": "kadazan"
+   },
+   {
+    "istria": {
+     "bite": 0.42,
+     "istria": 0.44,
+     "kanat": 0.54,
+     "kind": "dvojnice",
+     "pazin": 0.28,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.36,
+    "type": "istria"
+   }
+  ]
+ }
+}

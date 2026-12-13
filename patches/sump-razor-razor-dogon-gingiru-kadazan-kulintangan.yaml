@@ -1,0 +1,62 @@
+{
+ "about": "West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v27 (track razor-dogon-gingiru-kadazan-kulintangan): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "125ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "dogon": {
+     "bandiagara": 0.28,
+     "bite": 0.44,
+     "dogon": 0.46,
+     "kind": "gingiru",
+     "sanga": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "level": 0.58,
+    "type": "dogon"
+   },
+   {
+    "kadazan": {
+     "bite": 0.44,
+     "kadazan": 0.46,
+     "kinabalu": 0.28,
+     "sabah": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "level": 0.46,
+    "type": "kadazan"
+   }
+  ]
+ }
+}

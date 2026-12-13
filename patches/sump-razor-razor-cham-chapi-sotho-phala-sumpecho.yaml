@@ -1,0 +1,79 @@
+{
+ "about": "Cham Panduranga chapi: Cham/Raglai slit-bamboo idiochord tube zither. BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v27 (track razor-cham-chapi-sotho-phala-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "cham": {
+     "bamboo": 0.54,
+     "bite": 0.4,
+     "cham": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "chapi",
+     "panduranga": 0.28,
+     "spread": 0.46,
+     "sustain": 0.42
+    },
+    "level": 0.52,
+    "type": "cham"
+   },
+   {
+    "level": 0.44,
+    "sotho": {
+     "bite": 0.4,
+     "kind": "phala",
+     "maluti": 0.46,
+     "quill": 0.54,
+     "sotho": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "spread": 0.44,
+     "sustain": 0.42
+    },
+    "type": "sotho"
+   }
+  ]
+ }
+}
