@@ -7,17 +7,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-bastar-todi-adil-chop` | Bramble & Brass v33 (track bramble-bastar-todi-adil-chop) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
+| `bramble-brass-bramble-garo-chigring-dubcast` | Bramble & Brass v33 (track bramble-garo-chigring-dubcast) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
+| `bramble-brass-bramble-garo-rang-tasa-walkie` | Bramble & Brass v33 (track bramble-garo-rang-tasa-walkie) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-kivu-inanga-piratefm` | Bramble & Brass v32 (track bramble-kivu-inanga-piratefm) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
-| `bramble-brass-bramble-kivu-mizo-brasschop` | Bramble & Brass v32 (track bramble-kivu-mizo-brasschop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
-| `bramble-brass-bramble-kivu-umuduri-chop` | Bramble & Brass v32 (track bramble-kivu-umuduri-chop) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
-| `bramble-brass-bramble-mizo-darbu-walkie` | Bramble & Brass v32 (track bramble-mizo-darbu-walkie) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
-| `bramble-brass-bramble-mizo-lemraw-dubcast` | Bramble & Brass v32 (track bramble-mizo-lemraw-dubcast) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
-| `bramble-brass-bramble-mizo-tumphit-chop` | Bramble & Brass v32 (track bramble-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
+| `bramble-brass-bramble-minang-bastar-garo-brasschop` | Bramble & Brass v33 (track bramble-minang-bastar-garo-brasschop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
+| `bramble-brass-bramble-minang-saluang-chop` | Bramble & Brass v33 (track bramble-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
+| `bramble-brass-bramble-minang-talempong-piratefm` | Bramble & Brass v33 (track bramble-minang-talempong-piratefm) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-kivu-inanga-vinylradio` | Cobweb Vinyl v34 (track cobweb-kivu-inanga-vinylradio) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
-| `cobweb-vinyl-cobweb-kivu-mizo-dubchop` | Cobweb Vinyl v34 (track cobweb-kivu-mizo-dubchop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
-| `cobweb-vinyl-cobweb-kivu-umuduri-mediumwave` | Cobweb Vinyl v34 (track cobweb-kivu-umuduri-mediumwave) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
-| `cobweb-vinyl-cobweb-mizo-darbu-chop` | Cobweb Vinyl v34 (track cobweb-mizo-darbu-chop) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
-| `cobweb-vinyl-cobweb-mizo-lemraw-walkie` | Cobweb Vinyl v34 (track cobweb-mizo-lemraw-walkie) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
-| `cobweb-vinyl-cobweb-mizo-tumphit-chop` | Cobweb Vinyl v34 (track cobweb-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
+| `cobweb-vinyl-cobweb-bastar-todi-mediumwave` | Cobweb Vinyl v35 (track cobweb-bastar-todi-mediumwave) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
+| `cobweb-vinyl-cobweb-garo-chigring-walkie` | Cobweb Vinyl v35 (track cobweb-garo-chigring-walkie) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
+| `cobweb-vinyl-cobweb-garo-rang-tasa-chop` | Cobweb Vinyl v35 (track cobweb-garo-rang-tasa-chop) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
+| `cobweb-vinyl-cobweb-minang-bastar-garo-dubchop` | Cobweb Vinyl v35 (track cobweb-minang-bastar-garo-dubchop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
+| `cobweb-vinyl-cobweb-minang-saluang-chop` | Cobweb Vinyl v35 (track cobweb-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
+| `cobweb-vinyl-cobweb-minang-talempong-vinylradio` | Cobweb Vinyl v35 (track cobweb-minang-talempong-vinylradio) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,31 +97,31 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-kivu-inanga-vinylradio` | Moth-Eaten Velvet v32 (track velvet-kivu-inanga-vinylradio) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
-| `moth-eaten-velvet-velvet-kivu-mizo-swampchop` | Moth-Eaten Velvet v32 (track velvet-kivu-mizo-swampchop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
-| `moth-eaten-velvet-velvet-kivu-umuduri-mediumwave` | Moth-Eaten Velvet v32 (track velvet-kivu-umuduri-mediumwave) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
-| `moth-eaten-velvet-velvet-mizo-darbu-dubcast` | Moth-Eaten Velvet v32 (track velvet-mizo-darbu-dubcast) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
-| `moth-eaten-velvet-velvet-mizo-lemraw-chop` | Moth-Eaten Velvet v32 (track velvet-mizo-lemraw-chop) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
-| `moth-eaten-velvet-velvet-mizo-tumphit-chop` | Moth-Eaten Velvet v32 (track velvet-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
+| `moth-eaten-velvet-velvet-bastar-todi-mediumwave` | Moth-Eaten Velvet v33 (track velvet-bastar-todi-mediumwave) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
+| `moth-eaten-velvet-velvet-garo-chigring-chop` | Moth-Eaten Velvet v33 (track velvet-garo-chigring-chop) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
+| `moth-eaten-velvet-velvet-garo-rang-tasa-dubcast` | Moth-Eaten Velvet v33 (track velvet-garo-rang-tasa-dubcast) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
+| `moth-eaten-velvet-velvet-minang-bastar-garo-swampchop` | Moth-Eaten Velvet v33 (track velvet-minang-bastar-garo-swampchop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
+| `moth-eaten-velvet-velvet-minang-saluang-chop` | Moth-Eaten Velvet v33 (track velvet-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
+| `moth-eaten-velvet-velvet-minang-talempong-vinylradio` | Moth-Eaten Velvet v33 (track velvet-minang-talempong-vinylradio) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-kivu-inanga-choke` | Sump & Razor v24 (track razor-kivu-inanga-choke) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
-| `sump-razor-razor-kivu-ingoma-mizo-khuang-sumpecho` | Sump & Razor v24 (track razor-kivu-ingoma-mizo-khuang-sumpecho) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
-| `sump-razor-razor-kivu-umuduri-ghost` | Sump & Razor v24 (track razor-kivu-umuduri-ghost) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
-| `sump-razor-razor-mizo-lemraw-darbu` | Sump & Razor v24 (track razor-mizo-lemraw-darbu) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
-| `sump-razor-razor-mizo-rawchhem-sob` | Sump & Razor v24 (track razor-mizo-rawchhem-sob) | Northeast Indian Mizoram gourd-resonated bamboo free-reed mouth organ (mizo/rawchhem) |
-| `sump-razor-razor-mizo-tumphit-bark` | Sump & Razor v24 (track razor-mizo-tumphit-bark) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
+| `sump-razor-razor-bastar-dhankul-ghost` | Sump & Razor v25 (track razor-bastar-dhankul-ghost) | Central Indian Bastar earthen-pot and split-bamboo ritual chordophone (bastar/dhankul) |
+| `sump-razor-razor-garo-adil-chatkula` | Sump & Razor v25 (track razor-garo-adil-chatkula) | Northeast Indian Meghalaya Garo Hills carved buffalo-horn ceremonial bugle (garo/adil) |
+| `sump-razor-razor-minang-bastar-garo-sumpecho` | Sump & Razor v25 (track razor-minang-bastar-garo-sumpecho) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
+| `sump-razor-razor-minang-pupuik-bark` | Sump & Razor v25 (track razor-minang-pupuik-bark) | West Sumatra Minangkabau rice-stalk and flared buffalo-horn pupuik reed oboe. |
+| `sump-razor-razor-minang-saluang-sob` | Sump & Razor v25 (track razor-minang-saluang-sob) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
+| `sump-razor-razor-minang-talempong-choke` | Sump & Razor v25 (track razor-minang-talempong-choke) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-khuang` | Sump & Razor v24 (track sump-bkit-dustbreak-khuang) |  |
+| `sump-razor-sump-bkit-dustbreak-dama` | Sump & Razor v25 (track sump-bkit-dustbreak-dama) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-kivu-ingoma-thump` | Sump & Razor v24 (track sump-kivu-ingoma-thump) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
-| `sump-razor-sump-mizo-darbu-knock` | Sump & Razor v24 (track sump-mizo-darbu-knock) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
+| `sump-razor-sump-garo-rang-tasa-knock` | Sump & Razor v25 (track sump-garo-rang-tasa-knock) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
+| `sump-razor-sump-minang-tambua-thump` | Sump & Razor v25 (track sump-minang-tambua-thump) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z138` | Tar & Trapdoor v18 (track cellar_khmer_skor_z138) |  |

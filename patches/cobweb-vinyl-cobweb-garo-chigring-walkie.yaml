@@ -1,0 +1,74 @@
+{
+ "about": "Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) BANKED by tools/patchbank.py (13 Dec 2026) from Cobweb Vinyl v35 (track cobweb-garo-chigring-walkie): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4600Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.52,
+   "kind": "walkie",
+   "mix": 0.58,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.52,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-9.5dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1550Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "80ms",
+   "r": "38ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "garo": {
+     "bite": 0.44,
+     "garo": 0.46,
+     "kind": "chigring",
+     "salwood": 0.54,
+     "spread": 0.54,
+     "sustain": 0.38,
+     "tura": 0.28
+    },
+    "level": 0.54,
+    "type": "garo"
+   },
+   {
+    "bastar": {
+     "bastar": 0.46,
+     "bite": 0.44,
+     "kind": "chatkula",
+     "salforest": 0.28,
+     "spread": 0.52,
+     "sustain": 0.38,
+     "terracotta": 0.54
+    },
+    "level": 0.4,
+    "type": "bastar"
+   }
+  ]
+ }
+}

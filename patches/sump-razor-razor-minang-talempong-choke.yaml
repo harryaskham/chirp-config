@@ -1,0 +1,70 @@
+{
+ "about": "West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v25 (track razor-minang-talempong-choke): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`bl`): give the track that plays it `auto: {bl: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "genloss",
+   "mix": 0.68,
+   "noise": 0.0,
+   "spread": 0.46,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.8
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "135ms",
+   "r": "62ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "minang": {
+     "bamboo": 0.54,
+     "bite": 0.44,
+     "minang": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.bl"
+       }
+      ],
+      "value": 0.44
+     },
+     "padang": 0.3,
+     "spread": 0.46,
+     "sustain": 0.5
+    },
+    "type": "minang"
+   },
+   {
+    "garo": {
+     "bite": 0.44,
+     "garo": 0.46,
+     "kind": "chigring",
+     "salwood": 0.54,
+     "spread": 0.46,
+     "sustain": 0.48,
+     "tura": 0.3
+    },
+    "level": 0.44,
+    "type": "garo"
+   }
+  ]
+ }
+}
