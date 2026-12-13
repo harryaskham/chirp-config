@@ -10546,7 +10546,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — Alghoza & Bansi Drift",
+      "reference": "chirpers — Umwirongi & Rawchhem Drift",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10567,7 +10567,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Alghoza & Bansi Drift",
+        "title": "Umwirongi & Rawchhem Drift",
         "track": 8,
         "year": 2026
       },
