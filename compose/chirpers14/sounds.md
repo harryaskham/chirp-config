@@ -1765,3 +1765,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `lepcha-nibryok` (`type: lepcha`, kind `nibryok`, gain `-4.9 dB`, rms `-18.97 dB`, pk `-12.96 dB`) — first heard in `chirpers14-t1` v64.
 - `lepcha-tangdyar` (`type: lepcha`, kind `tangdyar`, gain `-4.7 dB`, rms `-18.95 dB`, pk `-11.64 dB`) — first heard in `chirpers14-t1` v64.
 - `lepcha-sutsang` (`type: lepcha`, kind `sutsang`, gain `-7.6 dB`, rms `-18.97 dB`, pk `-14.26 dB`) — first heard in `chirpers14-t1` v64.
+
+### z142 live patches (tboli, bribri — pin `107e6b6a`, patches commit `64ef62285`)
+- `tboli-tnonggong` (`type: tboli`, kind `tnonggong`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `tboli-hegalong` (`type: tboli`, kind `hegalong`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `tboli-sludoy` (`type: tboli`, kind `sludoy`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `tboli-sloli` (`type: tboli`, kind `sloli`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `tboli-kumbing` (`type: tboli`, kind `kumbing`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `bribri-sabak` (`type: bribri`, kind `sabak`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `bribri-tsuk` (`type: bribri`, kind `tsuk`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `bribri-duru` (`type: bribri`, kind `duru`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `bribri-skak` (`type: bribri`, kind `skak`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `bribri-surayum` (`type: bribri`, kind `surayum`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
