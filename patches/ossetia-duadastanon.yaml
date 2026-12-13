@@ -1,0 +1,20 @@
+{
+  "about": "North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon)",
+  "synth": {
+    "layers": [
+      {
+        "type": "ossetia",
+        "ossetia": {
+          "kind": "duadastanon",
+          "tsey": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "ossetia": 0.54,
+          "bite": 0.58,
+          "fandir": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

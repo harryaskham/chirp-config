@@ -1,0 +1,20 @@
+{
+  "about": "North Caucasus Ossetian mountain shepherd open end-blown cane flute (ossetia/uadyndz)",
+  "synth": {
+    "layers": [
+      {
+        "type": "ossetia",
+        "ossetia": {
+          "kind": "uadyndz",
+          "tsey": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "ossetia": 0.56,
+          "bite": 0.56,
+          "fandir": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

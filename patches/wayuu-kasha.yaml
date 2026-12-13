@@ -1,0 +1,20 @@
+{
+  "about": "Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha)",
+  "synth": {
+    "layers": [
+      {
+        "type": "wayuu",
+        "wayuu": {
+          "kind": "kasha",
+          "guajira": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "wayuu": 0.54,
+          "bite": 0.58,
+          "yotojoro": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

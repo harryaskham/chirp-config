@@ -1,0 +1,20 @@
+{
+  "about": "Caribbean La Guajira Wayuu low bamboo & cactus-stem pastoral flute (wayuu/totoroy)",
+  "synth": {
+    "layers": [
+      {
+        "type": "wayuu",
+        "wayuu": {
+          "kind": "totoroy",
+          "guajira": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "wayuu": 0.56,
+          "bite": 0.54,
+          "yotojoro": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

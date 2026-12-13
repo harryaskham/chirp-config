@@ -1,0 +1,20 @@
+{
+  "about": "Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi)",
+  "synth": {
+    "layers": [
+      {
+        "type": "wayuu",
+        "wayuu": {
+          "kind": "massi",
+          "guajira": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "wayuu": 0.56,
+          "bite": 0.56,
+          "yotojoro": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}
