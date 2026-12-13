@@ -1746,3 +1746,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `kanak-puet` (`gain -0.1dB`, cal rms `-18.99 dB`, pk `-11.91 dB`)
 - `kanak-toutoute` (`gain -4.8dB`, cal rms `-18.98 dB`, pk `-12.78 dB`)
 - `kanak-weli` (`gain -3.0dB`, cal rms `-19.01 dB`, pk `-10.19 dB`)
+
+### z141 live patches (komi, senufo — pin `60adbccb`, patches commit `5791cac20`)
+- `komi-brunghan` (`type: komi`, kind `brunghan`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `komi-sigudek` (`type: komi`, kind `sigudek`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `komi-pelyan` (`type: komi`, kind `pelyan`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `komi-chipsan` (`type: komi`, kind `chipsan`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `komi-sharkan` (`type: komi`, kind `sharkan`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `senufo-pinge` (`type: senufo`, kind `pinge`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `senufo-jegele` (`type: senufo`, kind `jegele`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `senufo-gbon` (`type: senufo`, kind `gbon`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `senufo-kagba` (`type: senufo`, kind `kagba`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+- `senufo-plom` (`type: senufo`, kind `plom`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
