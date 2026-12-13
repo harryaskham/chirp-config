@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "kivu": {
+     "bite": 0.54,
+     "cordia": 0.56,
+     "kind": "umuduri",
+     "spread": 0.48,
+     "sustain": 0.46,
+     "virunga": 0.18
+    },
+    "type": "kivu"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Closing Bell at The Damp Cellar v26 (track hook_rara_vaksin_z137): every extends and override resolved, so it stands by itself."
+}

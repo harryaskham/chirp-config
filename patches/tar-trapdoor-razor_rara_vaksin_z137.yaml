@@ -1,0 +1,40 @@
+{
+ "fx": [
+  {
+   "band": 0.48,
+   "drive": 0.46,
+   "kind": "vinylradio",
+   "mix": 0.68,
+   "spread": 0.4,
+   "squelch": 0.15,
+   "tune": 0.35,
+   "type": "broadcast"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "10ms"
+  },
+  "filters": [
+   {
+    "cutoff": "8500Hz",
+    "q": 0.95
+   }
+  ],
+  "layers": [
+   {
+    "mizo": {
+     "aizawl": 0.14,
+     "bamboo": 0.56,
+     "bite": 0.56,
+     "kind": "darbu",
+     "spread": 0.52,
+     "sustain": 0.38
+    },
+    "type": "mizo"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Tar & Trapdoor v17 (track razor_rara_vaksin_z137): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "kivu": {
+     "bite": 0.5,
+     "cordia": 0.54,
+     "kind": "ikembe",
+     "kivu": 0.54,
+     "spread": 0.44,
+     "sustain": 0.44,
+     "virunga": 0.16
+    },
+    "type": "kivu"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Closing Bell at The Damp Cellar v26 (track switch_chuvash_shapar_z137): every extends and override resolved, so it stands by itself."
+}
