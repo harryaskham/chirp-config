@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — D-Dorian Atlas — Guarani, Sindh & Odisha",
+      "reference": "chirpers — D-Dorian Atlas — Kivu & Mizo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Atlas — Guarani, Sindh & Odisha",
+        "title": "D-Dorian Atlas — Kivu & Mizo",
         "track": 1,
         "year": 2026
       },
