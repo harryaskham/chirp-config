@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t5 v35 on live z140 (pin 0f0d90e3): strictly instrumental wonky UK hip-hop showcasing all 5 live z140 ensembles \u2014 cham (saranai/chapi/kanhi/ginang), sotho (lesiba/setinkane/lekope/moropa), kadazan (sompoton/kulintangan), dogon (gingiru/boyna), and istria (dvojnice/mih) \u2014 filtered through piratefm, walkie, dubcast, and warpedvinyl dust with zero vocals and zero legacy z138/z139 layers.",
+  "about": "Crooked Wax t5 v36 on live z141 (pin 60adbccb): strictly instrumental wonky UK hip-hop showcasing all 4 live z141 ensembles \u2014 paiwan (lalingedan/lubuw/tjakit/tjukul), komi (sigudek/chipsan/pelyan), kanak (puet/konyi/toutoute/bwanjep), and senufo (jegele/gbon/pinge) \u2014 filtered through piratefm, walkie, dubcast, and warpedvinyl dust with zero vocals and zero legacy layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -318,48 +318,48 @@
       "score": "R/0.5b D3,A3/0.9b@0.42 R/7.1b Bb2,F3/0.9b@0.42 R/7.1b G#2,D3/0.9b@0.42 R/7.1b A2,E3/0.9b@0.42 R/6.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/3.946b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/3.946b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/110.641b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/5.391b D4/0.8b@0.48 R/3.2b Bb3/0.8b@0.38 R/3.2b A3/0.8b@0.28 R/22.45b"
     },
     {
-      "name": "bramble-cham-saranai-sotho-lesiba-piratefm",
+      "name": "bramble-paiwan-lalingedan-kanak-puet-piratefm",
       "gain": "-9.8dB",
       "pan": 0.2,
       "patch": {
-        "extends": "cham-saranai",
+        "extends": "paiwan-lalingedan",
         "synth": {
           "layers": [
             {
-              "type": "cham",
+              "type": "paiwan",
               "level": 0.52,
-              "cham": {
-                "kind": "saranai",
-                "panduranga": 0.32,
+              "paiwan": {
+                "kind": "lalingedan",
+                "dawu": 0.32,
                 "sustain": 0.4,
                 "spread": 0.5,
-                "cham": 0.46,
+                "paiwan": 0.46,
                 "bamboo": 0.54,
                 "bite": 0.4
               }
             },
             {
-              "type": "sotho",
+              "type": "kanak",
               "level": 0.4,
-              "sotho": {
-                "kind": "lesiba",
-                "maluti": 0.32,
+              "kanak": {
+                "kind": "puet",
+                "lifou": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "sotho": 0.46,
-                "quill": 0.54,
+                "kanak": 0.46,
+                "bamboo": 0.54,
                 "bite": 0.4
               }
             },
             {
-              "type": "cham",
+              "type": "paiwan",
               "level": 0.34,
-              "cham": {
-                "kind": "chapi",
-                "panduranga": 0.32,
+              "paiwan": {
+                "kind": "lubuw",
+                "dawu": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "cham": 0.46,
+                "paiwan": 0.46,
                 "bamboo": 0.54,
                 "bite": 0.4
               }
@@ -377,37 +377,37 @@
       "score": "D3,F3,A3,C#4/1.2b@0.34 R/2.8b Bb2,D3,F3,A3/1.2b@0.34 R/2.8b G#2,B2,D3,F3/1.2b@0.34 R/2.8b A2,C#3,E3,G3/1.2b@0.34 R/2.8b D3,F3,A3,C#4/1.2b@0.34 R/2.8b Bb2,D3,F3,A3/1.2b@0.34 R/2.8b G#2,B2,D3,F3/1.2b@0.34 R/2.8b A2,C#3,E3,G3/1.2b@0.34 R/2.8b D3,F3,A3,C#4/0.4b@0.66 R/3.6b D3,F3,A3,C#4/0.36b@0.60 R/3.64b Bb2,D3,F3,A3/0.38b@0.64 R/2.48b Bb2,D3,F3,A3/0.3b@0.58 R/0.84b Bb2,D3,F3,A3/0.42b@0.64 R/3.58b G#2,B2,D3,F3/0.42b@0.66 R/3.82b G#2,B2,D3,F3/0.36b@0.60 R/3.4b A2,C#3,E3,G3/0.36b@0.64 R/2.2b A2,C#3,E3,G3/0.3b@0.60 R/1.14b A2,C#3,E3,G3/0.42b@0.66 R/3.58b D3,F3,A3,C#4/0.4b@0.66 R/3.6b D3,F3,A3,C#4/0.36b@0.60 R/3.64b Bb2,D3,F3,A3/0.38b@0.64 R/2.48b Bb2,D3,F3,A3/0.3b@0.58 R/0.84b Bb2,D3,F3,A3/0.42b@0.64 R/3.58b G#2,B2,D3,F3/0.42b@0.66 R/3.82b G#2,B2,D3,F3/0.36b@0.60 R/3.4b A2,C#3,E3,G3/0.36b@0.64 R/2.2b A2,C#3,E3,G3/0.3b@0.60 R/1.14b A2,C#3,E3,G3/0.42b@0.66 R/109.58b D3,F3,A3,C#4/0.38b@0.66 R/2.48b D3,F3,A3,C#4/0.3b@0.60 R/0.84b D3,F3,A3,C#4/0.42b@0.66 R/3.58b Bb2,D3,F3,A3/0.42b@0.68 R/3.82b Bb2,D3,F3,A3/0.36b@0.62 R/3.4b G#2,B2,D3,F3/0.36b@0.66 R/2.2b G#2,B2,D3,F3/0.3b@0.62 R/1.14b G#2,B2,D3,F3/0.42b@0.68 R/3.58b A2,C#3,E3,G3/0.4b@0.68 R/3.6b A2,C#3,E3,G3/0.36b@0.62 R/3.64b D3,F3,A3,C#4/0.38b@0.66 R/2.48b D3,F3,A3,C#4/0.3b@0.60 R/0.84b D3,F3,A3,C#4/0.42b@0.66 R/3.58b Bb2,D3,F3,A3/0.42b@0.68 R/3.82b Bb2,D3,F3,A3/0.36b@0.62 R/3.4b G#2,B2,D3,F3/0.36b@0.66 R/2.2b G#2,B2,D3,F3/0.3b@0.62 R/1.14b G#2,B2,D3,F3/0.42b@0.68 R/3.58b A2,C#3,E3,G3/0.4b@0.68 R/3.6b A2,C#3,E3,G3/0.36b@0.62 R/3.64b D3,F3,A3,C#4/0.95b@0.46 R/3.05b Bb2,D3,F3,A3/0.95b@0.38 R/3.05b G#2,B2,D3,F3/0.95b@0.30 R/3.05b A2,C#3,E3,G3/0.95b@0.22 R/19.05b"
     },
     {
-      "name": "bramble-cham-kanhi-sotho-lekope-walkie",
+      "name": "bramble-paiwan-tjakit-komi-chipsan-walkie",
       "gain": "-9.0dB",
       "pan": -0.24,
       "patch": {
-        "extends": "cham-kanhi",
+        "extends": "paiwan-tjakit",
         "synth": {
           "layers": [
             {
-              "type": "cham",
+              "type": "paiwan",
               "level": 0.52,
-              "cham": {
-                "kind": "kanhi",
-                "panduranga": 0.3,
+              "paiwan": {
+                "kind": "tjakit",
+                "dawu": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "cham": 0.46,
+                "paiwan": 0.46,
                 "bamboo": 0.52,
                 "bite": 0.42
               }
             },
             {
-              "type": "sotho",
+              "type": "komi",
               "level": 0.44,
-              "sotho": {
-                "kind": "lekope",
-                "maluti": 0.3,
+              "komi": {
+                "kind": "chipsan",
+                "pechora": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "sotho": 0.46,
-                "quill": 0.52,
-                "bite": 0.42
+                "komi": 0.46,
+                "bite": 0.42,
+                "vychegda": 0.52
               }
             }
           ],
@@ -423,37 +423,37 @@
       "score": "R/36.5b Bb4/0.26b@0.70 R/0.8b D5/0.26b@0.70 R/0.92b G#4/0.26b@0.70 R/5.28b A4/0.26b@0.70 R/0.78b Bb4/0.26b@0.70 R/0.7b D5/0.26b@0.70 R/0.8b G#4/0.26b@0.70 R/5.02b G#4/0.26b@0.70 R/0.96b Bb4/0.26b@0.70 R/0.96b A4/0.26b@0.70 R/4.96b G#4/0.26b@0.70 R/0.54b D5/0.26b@0.70 R/0.72b Bb4/0.26b@0.70 R/0.8b A4/0.26b@0.70 R/5.12b Bb4/0.26b@0.70 R/0.8b D5/0.26b@0.70 R/0.92b G#4/0.26b@0.70 R/5.28b A4/0.26b@0.70 R/0.78b Bb4/0.26b@0.70 R/0.7b D5/0.26b@0.70 R/0.8b G#4/0.26b@0.70 R/5.02b G#4/0.26b@0.70 R/0.96b Bb4/0.26b@0.70 R/0.96b A4/0.26b@0.70 R/4.96b G#4/0.26b@0.70 R/0.54b D5/0.26b@0.70 R/0.72b Bb4/0.26b@0.70 R/0.8b A4/0.26b@0.70 R/0.62b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/72.28b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/32.66b"
     },
     {
-      "name": "bramble-sotho-setinkane-istria-mih-chop",
+      "name": "bramble-kanak-konyi-senufo-jegele-chop",
       "gain": "-1.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "sotho-setinkane",
+        "extends": "kanak-konyi",
         "synth": {
           "layers": [
             {
-              "type": "sotho",
+              "type": "kanak",
               "level": 0.54,
-              "sotho": {
-                "kind": "setinkane",
-                "maluti": 0.3,
+              "kanak": {
+                "kind": "konyi",
+                "lifou": 0.3,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "sotho": 0.46,
-                "quill": 0.54,
+                "kanak": 0.46,
+                "bamboo": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "istria",
+              "type": "senufo",
               "level": 0.4,
-              "istria": {
-                "kind": "mih",
-                "pazin": 0.3,
+              "senufo": {
+                "kind": "jegele",
+                "korhogo": 0.3,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "istria": 0.44,
+                "senufo": 0.44,
                 "bite": 0.42,
-                "kanat": 0.54
+                "poro": 0.54
               }
             }
           ],
@@ -468,37 +468,37 @@
       "score": "R/96b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/6.245b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/105.9b"
     },
     {
-      "name": "bramble-kadazan-sompoton-istria-dvojnice-chop",
+      "name": "bramble-komi-pelyan-kanak-toutoute-chop",
       "gain": "+1.0dB",
       "pan": -0.16,
       "patch": {
-        "extends": "kadazan-sompoton",
+        "extends": "kanak-toutoute",
         "synth": {
           "layers": [
             {
-              "type": "kadazan",
+              "type": "komi",
               "level": 0.54,
-              "kadazan": {
-                "kind": "sompoton",
-                "kinabalu": 0.28,
+              "komi": {
+                "kind": "pelyan",
+                "pechora": 0.28,
                 "sustain": 0.42,
                 "spread": 0.54,
-                "kadazan": 0.46,
+                "komi": 0.46,
                 "bite": 0.42,
-                "sabah": 0.54
+                "vychegda": 0.54
               }
             },
             {
-              "type": "istria",
+              "type": "kanak",
               "level": 0.36,
-              "istria": {
-                "kind": "dvojnice",
-                "pazin": 0.28,
+              "kanak": {
+                "kind": "toutoute",
+                "lifou": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "istria": 0.44,
-                "bite": 0.42,
-                "kanat": 0.54
+                "kanak": 0.44,
+                "bamboo": 0.54,
+                "bite": 0.42
               }
             }
           ],
@@ -690,37 +690,37 @@
       "score": "R/96b Bb4,F#5/3.4b@0.26 R/10.6b D5,A5/3.4b@0.26 R/10.6b C5,G#5/3.4b@0.26 R/138.6b D4,A4/2.6b@0.22 R/29.4b"
     },
     {
-      "name": "bramble-dogon-gingiru-kadazan-kulintangan-dubcast",
+      "name": "bramble-senufo-gbon-komi-sigudek-dubcast",
       "gain": "+19.0dB",
       "pan": 0.24,
       "patch": {
-        "extends": "dogon-gingiru",
+        "extends": "paiwan-lubuw",
         "synth": {
           "layers": [
             {
-              "type": "dogon",
+              "type": "senufo",
               "level": 0.54,
-              "dogon": {
-                "kind": "gingiru",
-                "bandiagara": 0.28,
+              "senufo": {
+                "kind": "gbon",
+                "korhogo": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "dogon": 0.46,
+                "senufo": 0.46,
                 "bite": 0.42,
-                "sanga": 0.54
+                "poro": 0.54
               }
             },
             {
-              "type": "kadazan",
+              "type": "komi",
               "level": 0.42,
-              "kadazan": {
-                "kind": "kulintangan",
-                "kinabalu": 0.28,
+              "komi": {
+                "kind": "sigudek",
+                "pechora": 0.28,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "kadazan": 0.46,
+                "komi": 0.46,
                 "bite": 0.42,
-                "sabah": 0.54
+                "vychegda": 0.54
               }
             }
           ],
@@ -809,7 +809,7 @@
       "score": "R/45.62b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b C#5/0.468b@0.60 R/0.572b Bb4/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b G#4/0.468b@0.60 R/0.572b F4/0.312b@0.60 R/0.348b D4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b A4/0.312b@0.60 R/0.348b G#4/0.416b@0.60 R/10.614b F#4/0.85b@0.48 R/13.15b Bb4/0.85b@0.48 R/13.15b C5/0.85b@0.48 R/80.42b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b D5/0.468b@0.60 R/0.572b C#5/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/48.264b"
     },
     {
-      "name": "bramble-dogon-boyna-sotho-moropa-brasschop",
+      "name": "bramble-senufo-pinge-kanak-bwanjep-brasschop",
       "gain": "-5.4dB",
       "pan": -0.24,
       "auto": {
@@ -847,18 +847,18 @@
         }
       },
       "patch": {
-        "extends": "dogon-boyna",
+        "extends": "kanak-bwanjep",
         "synth": {
           "layers": [
             {
-              "type": "dogon",
+              "type": "senufo",
               "level": 0.5,
-              "dogon": {
-                "kind": "boyna",
-                "bandiagara": 0.46,
+              "senufo": {
+                "kind": "pinge",
+                "korhogo": 0.46,
                 "sustain": 0.38,
                 "spread": 0.46,
-                "dogon": {
+                "senufo": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -868,18 +868,18 @@
                   ]
                 },
                 "bite": 0.42,
-                "sanga": 0.5
+                "poro": 0.5
               }
             },
             {
-              "type": "sotho",
+              "type": "kanak",
               "level": 0.44,
-              "sotho": {
-                "kind": "moropa",
-                "maluti": 0.46,
+              "kanak": {
+                "kind": "bwanjep",
+                "lifou": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "sotho": {
+                "kanak": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -888,19 +888,19 @@
                     }
                   ]
                 },
-                "quill": 0.5,
+                "bamboo": 0.5,
                 "bite": 0.4
               }
             },
             {
-              "type": "cham",
+              "type": "paiwan",
               "level": 0.36,
-              "cham": {
-                "kind": "ginang",
-                "panduranga": 0.46,
+              "paiwan": {
+                "kind": "tjukul",
+                "dawu": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "cham": {
+                "paiwan": {
                   "value": 0.36,
                   "mod": [
                     {
