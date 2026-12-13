@@ -1,0 +1,42 @@
+{
+ "about": "Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Lepcha, T'boli & Bribri v58 (track canopy-lepcha-tungbuk-tboli-hegalong-drone): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-1.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "190ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "lepcha": {
+     "bamboo": 0.54,
+     "lepcha": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.54,
+    "type": "lepcha"
+   },
+   {
+    "level": 0.46,
+    "tboli": {
+     "bite": 0.56,
+     "cotabato": 0.56,
+     "kind": "hegalong",
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "type": "tboli"
+   }
+  ]
+ }
+}

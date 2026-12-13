@@ -1,0 +1,62 @@
+{
+ "about": "Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). BANKED by tools/patchbank.py (13 Dec 2026) from C-Minor Dub & 2-Step \u2014 Lepcha, T'boli & Bribri v44 (track dub-tboli-kumbing-bribri-duru-lepcha): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`dr`): give the track that plays it `auto: {dr: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-1.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "185ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "tboli": {
+     "bite": 0.56,
+     "cotabato": 0.56,
+     "kind": "kumbing",
+     "spread": 0.54,
+     "sustain": 0.66,
+     "tboli": {
+      "mod": [
+       {
+        "amount": 0.56,
+        "src": "auto.dr"
+       }
+      ],
+      "value": 0.3
+     }
+    },
+    "type": "tboli"
+   },
+   {
+    "bribri": {
+     "awapa": 0.56,
+     "bite": 0.56,
+     "kind": "duru",
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.46,
+    "type": "bribri"
+   },
+   {
+    "lepcha": {
+     "bamboo": 0.54,
+     "lepcha": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.44,
+    "type": "lepcha"
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "about": "Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Lepcha, T'boli & Bribri v51 (track carnival-lepcha-tangdyar-tboli-tnonggong): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "170ms",
+   "r": "155ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "lepcha": {
+     "bamboo": 0.54,
+     "kind": "tangdyar",
+     "lepcha": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "lepcha"
+   },
+   {
+    "level": 0.48,
+    "tboli": {
+     "bite": 0.56,
+     "cotabato": 0.56,
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "type": "tboli"
+   }
+  ]
+ }
+}

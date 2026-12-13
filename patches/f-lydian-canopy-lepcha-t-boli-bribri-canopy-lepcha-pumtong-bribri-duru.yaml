@@ -1,0 +1,51 @@
+{
+ "about": "Eastern Himalayan Sikkim Lepcha four-hole mountain bamboo flute (type: lepcha). BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Lepcha, T'boli & Bribri v58 (track canopy-lepcha-pumtong-bribri-duru): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-0.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "lepcha": {
+     "bamboo": 0.54,
+     "kind": "pumtong",
+     "lepcha": {
+      "mod": [
+       {
+        "amount": 0.56,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.3
+     },
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "lepcha"
+   },
+   {
+    "bribri": {
+     "awapa": 0.56,
+     "bite": 0.56,
+     "kind": "duru",
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.48,
+    "type": "bribri"
+   }
+  ]
+ }
+}
