@@ -1716,3 +1716,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `patches/minang-tambua.yaml`: West Sumatra double-headed ceremonial slung bass drum (`+0.9 dB`, calibrated `-19.03 dB`, pk `-8.73 dBFS`).
 - `patches/minang-tasa.yaml`: Minangkabau high-tension shallow lead kettle drum (`+2.2 dB`, calibrated `-18.98 dB`, pk `-5.02 dBFS`).
 - `tools/libguard.py` verified on all 5 files against 285 registered songs: `no other song changes`.
+
+### Bastar & Garo (z138 pin `ad55bd3a`, chirper-one, commit `fd7a0f497`)
+- `bastar-mandri`, `bastar-dhankul`, `bastar-kikir`, `bastar-todi`, `bastar-chatkula` — Central Indian Chhattisgarh Bastar Gond & Muria ensemble (`type: bastar`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v46 (`555260763`).
+- `garo-dama`, `garo-rang`, `garo-adil`, `garo-dotrong`, `garo-chigring` — Northeast Indian Meghalaya Garo Hills Wangala harvest ensemble (`type: garo`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v46 (`555260763`).
