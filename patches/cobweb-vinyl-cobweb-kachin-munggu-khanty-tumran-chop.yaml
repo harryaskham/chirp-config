@@ -1,0 +1,62 @@
+{
+ "about": "Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). BANKED by tools/patchbank.py (13 Dec 2026) from Cobweb Vinyl v40 (track cobweb-kachin-munggu-khanty-tumran-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "1500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "kachin": {
+     "bite": 0.42,
+     "kachin": 0.46,
+     "kind": "munggu",
+     "manau": 0.3,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.52,
+    "type": "kachin"
+   },
+   {
+    "khanty": {
+     "bite": 0.42,
+     "jugra": 0.52,
+     "khanty": 0.46,
+     "kind": "tumran",
+     "spread": 0.54,
+     "surgut": 0.3,
+     "sustain": 0.38
+    },
+    "level": 0.44,
+    "type": "khanty"
+   }
+  ]
+ }
+}

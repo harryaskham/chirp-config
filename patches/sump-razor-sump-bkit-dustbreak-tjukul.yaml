@@ -51,18 +51,18 @@
     "type": "cratekit"
    },
    {
-    "level": 0.38,
-    "tboli": {
+    "khanty": {
      "bite": 0.46,
-     "cotabato": 0.56,
-     "sebu": 0.28,
+     "jugra": 0.56,
+     "khanty": 0.5,
      "spread": 0.44,
-     "sustain": 0.3,
-     "tboli": 0.5
+     "surgut": 0.28,
+     "sustain": 0.3
     },
-    "type": "tboli"
+    "level": 0.38,
+    "type": "khanty"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v29 (track sump-bkit-dustbreak-tjukul): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v30 (track sump-bkit-dustbreak-tjukul): every extends and override resolved, so it stands by itself."
 }
