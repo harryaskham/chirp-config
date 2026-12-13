@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "bribri": {
+     "awapa": 0.56,
+     "bite": 0.56,
+     "kind": "tsuk",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "talamanca": 0.16
+    },
+    "type": "bribri"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Closing Bell at The Damp Cellar v31 (track cathedral_khmer_samphor_z142): every extends and override resolved, so it stands by itself."
+}

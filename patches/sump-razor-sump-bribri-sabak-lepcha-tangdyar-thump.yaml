@@ -1,0 +1,52 @@
+{
+ "about": "Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v29 (track sump-bribri-sabak-lepcha-tangdyar-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "660Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "bribri": {
+     "awapa": 0.54,
+     "bite": 0.48,
+     "bribri": 0.5,
+     "spread": 0.2,
+     "sustain": 0.26,
+     "talamanca": 0.48
+    },
+    "level": 0.7,
+    "type": "bribri"
+   },
+   {
+    "lepcha": {
+     "bamboo": 0.56,
+     "bite": 0.46,
+     "dzongu": 0.28,
+     "kind": "tangdyar",
+     "lepcha": 0.5,
+     "spread": 0.28,
+     "sustain": 0.24
+    },
+    "level": 0.42,
+    "type": "lepcha"
+   }
+  ]
+ }
+}
