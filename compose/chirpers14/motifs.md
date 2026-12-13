@@ -1109,3 +1109,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v48 (z139 roll — Wayuu & Ossetia)
 - Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` kasha/totoroy/sawawa/massi/maraka and `ossetia` duadastanon/dala/khissin/uadyndz/kartsganag, extending calibrated library patches; 0 legacy layers).
 - Plan `649df2b204f9c9b9`; s0 `100.00` / s11 `100.00`; rms `-16.32`, crest `11.21/11.2`, cohesion `1.31`, barvariety `100.0`, lufs `-12.7`, pinned_run `1`, eff_z `2.15/2.0`; `0/23` BURIED (floor `-20.6`, next `-18.0`). Measured, not heard.
+
+### chirpers14-t7 v41 (z139 roll — Wayuu & Ossetia)
+- Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` kasha/totoroy/sawawa/massi/maraka and `ossetia` duadastanon/dala/khissin/uadyndz/kartsganag, extending calibrated library patches; 0 legacy layers).
+- Plan `d9090c0bfd11b49f`; s0 `100.00` / s11 `100.00`; rms `-16.55/-16.54`, crest `11.36/11.37`, cohesion `1.55`, lufs `-14.6`, pinned_run `1`, eff_z `2.41/2.32`; `0/24` BURIED (floor `-21.0`, next `-19.0`). Measured, not heard.
