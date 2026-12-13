@@ -561,10 +561,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t5 v33 (live z138 pin ad55bd3a roll; strictly instrumental, 0 vocals): "
-            "swapped all 6 bramble chop tracks onto all 15/15 live z138 modes (bastar x5, minang x5, "
-            "garo x5 via calibrated library patch extends; 0 legacy layers) through piratefm, walkie, "
-            "dubcast, and warpedvinyl while preserving the dark wonky UK hip-hop refdyn 7/7 profile."
+            "Crooked Wax t5 v34 (live z139 pin 6a4cf67a roll; strictly instrumental, no vocals): "
+            "all 10/10 live z139 instruments (wayuu kasha/totoroy/sawawa/massi/maraka and ossetia "
+            "duadastanon/dala/khissin/uadyndz/kartsganag; 0 legacy z138 layers) warped through "
+            "piratefm, walkie, dubcast, and warpedvinyl over the mpc3000/dustbreak crate."
         ),
         "event_stable": True,
         "tempo": [
@@ -708,16 +708,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-minang-talempong-piratefm",
+                "name": "bramble-ossetia-duadastanon-piratefm",
                 "gain": "-9.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "minang-talempong",
+                    "extends": "ossetia-duadastanon",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.54, "minang": {"kind": "talempong", "padang": 0.32, "sustain": 0.40, "spread": 0.50, "minang": 0.46, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "bastar", "level": 0.38, "bastar": {"kind": "dhankul", "salforest": 0.32, "sustain": 0.40, "spread": 0.48, "bastar": 0.46, "bite": 0.42, "terracotta": 0.54}},
-                            {"type": "garo", "level": 0.34, "garo": {"kind": "dotrong", "tura": 0.32, "sustain": 0.40, "spread": 0.48, "garo": 0.46, "bite": 0.42, "salwood": 0.54}},
+                            {"type": "ossetia", "level": 0.54, "ossetia": {"kind": "duadastanon", "tsey": 0.32, "sustain": 0.40, "spread": 0.50, "ossetia": 0.46, "bite": 0.42, "fandir": 0.54}},
+                            {"type": "wayuu", "level": 0.38, "wayuu": {"kind": "totoroy", "guajira": 0.32, "sustain": 0.40, "spread": 0.48, "wayuu": 0.46, "bite": 0.42, "yotojoro": 0.54}},
+                            {"type": "ossetia", "level": 0.34, "ossetia": {"kind": "dala", "tsey": 0.32, "sustain": 0.40, "spread": 0.48, "ossetia": 0.46, "bite": 0.42, "fandir": 0.54}},
                         ],
                         "amp": "a=6ms d=115ms s=0.68 r=120ms",
                     },
@@ -731,15 +731,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-garo-rang-tasa-walkie",
+                "name": "bramble-ossetia-dala-maraka-walkie",
                 "gain": "-9.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "garo-rang",
+                    "extends": "ossetia-dala",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.52, "garo": {"kind": "rang", "tura": 0.30, "sustain": 0.40, "spread": 0.54, "garo": 0.46, "bite": 0.44, "salwood": 0.52}},
-                            {"type": "minang", "level": 0.44, "minang": {"kind": "tasa", "padang": 0.30, "sustain": 0.38, "spread": 0.54, "minang": 0.46, "bamboo": 0.52, "bite": 0.44}},
+                            {"type": "ossetia", "level": 0.52, "ossetia": {"kind": "dala", "tsey": 0.30, "sustain": 0.40, "spread": 0.54, "ossetia": 0.46, "bite": 0.44, "fandir": 0.52}},
+                            {"type": "wayuu", "level": 0.44, "wayuu": {"kind": "maraka", "guajira": 0.30, "sustain": 0.38, "spread": 0.54, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -753,15 +753,15 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-bastar-todi-adil-chop",
+                "name": "bramble-wayuu-massi-uadyndz-chop",
                 "gain": "-1.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "bastar-todi",
+                    "extends": "wayuu-massi",
                     "synth": {
                         "layers": [
-                            {"type": "bastar", "level": 0.54, "bastar": {"kind": "todi", "salforest": 0.30, "sustain": 0.40, "spread": 0.52, "bastar": 0.46, "bite": 0.44, "terracotta": 0.54}},
-                            {"type": "garo", "level": 0.40, "garo": {"kind": "adil", "tura": 0.30, "sustain": 0.38, "spread": 0.52, "garo": 0.44, "bite": 0.44, "salwood": 0.54}},
+                            {"type": "wayuu", "level": 0.54, "wayuu": {"kind": "massi", "guajira": 0.30, "sustain": 0.40, "spread": 0.52, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.54}},
+                            {"type": "ossetia", "level": 0.40, "ossetia": {"kind": "uadyndz", "tsey": 0.30, "sustain": 0.38, "spread": 0.52, "ossetia": 0.44, "bite": 0.44, "fandir": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -774,16 +774,15 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-minang-saluang-chop",
+                "name": "bramble-wayuu-sawawa-chop",
                 "gain": "+1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "minang-saluang",
+                    "extends": "wayuu-sawawa",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.54, "minang": {"kind": "saluang", "padang": 0.28, "sustain": 0.42, "spread": 0.54, "minang": 0.46, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "minang", "level": 0.36, "minang": {"kind": "pupuik", "padang": 0.28, "sustain": 0.40, "spread": 0.54, "minang": 0.44, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "bastar", "level": 0.34, "bastar": {"kind": "kikir", "salforest": 0.28, "sustain": 0.40, "spread": 0.54, "bastar": 0.44, "bite": 0.42, "terracotta": 0.54}},
+                            {"type": "wayuu", "level": 0.54, "wayuu": {"kind": "sawawa", "guajira": 0.28, "sustain": 0.42, "spread": 0.54, "wayuu": 0.46, "bite": 0.42, "yotojoro": 0.54}},
+                            {"type": "ossetia", "level": 0.36, "ossetia": {"kind": "khissin", "tsey": 0.28, "sustain": 0.40, "spread": 0.54, "ossetia": 0.44, "bite": 0.42, "fandir": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -903,15 +902,15 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-garo-chigring-dubcast",
+                "name": "bramble-ossetia-kartsganag-dubcast",
                 "gain": "+19.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "garo-chigring",
+                    "extends": "ossetia-kartsganag",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.54, "garo": {"kind": "chigring", "tura": 0.28, "sustain": 0.40, "spread": 0.54, "garo": 0.46, "bite": 0.44, "salwood": 0.54}},
-                            {"type": "bastar", "level": 0.42, "bastar": {"kind": "chatkula", "salforest": 0.28, "sustain": 0.40, "spread": 0.52, "bastar": 0.46, "bite": 0.44, "terracotta": 0.54}},
+                            {"type": "ossetia", "level": 0.54, "ossetia": {"kind": "kartsganag", "tsey": 0.28, "sustain": 0.40, "spread": 0.54, "ossetia": 0.46, "bite": 0.44, "fandir": 0.54}},
+                            {"type": "wayuu", "level": 0.42, "wayuu": {"kind": "maraka", "guajira": 0.28, "sustain": 0.40, "spread": 0.52, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.54}},
                         ],
                         "amp": "a=5ms d=110ms s=0.68 r=115ms",
                     },
@@ -958,17 +957,16 @@ def build_song() -> dict:
                 "score": t_melo.finish(),
             },
             {
-                "name": "bramble-minang-bastar-garo-brasschop",
+                "name": "bramble-wayuu-kasha-ossetia-brasschop",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
                 "patch": {
-                    "extends": "minang-tambua",
+                    "extends": "wayuu-kasha",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.48, "minang": {"kind": "tambua", "padang": 0.46, "sustain": 0.38, "spread": 0.46, "minang": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bamboo": 0.50, "bite": 0.42}},
-                            {"type": "bastar", "level": 0.42, "bastar": {"kind": "mandri", "salforest": 0.46, "sustain": 0.38, "spread": 0.44, "bastar": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "terracotta": 0.50}},
-                            {"type": "garo", "level": 0.40, "garo": {"kind": "dama", "tura": 0.46, "sustain": 0.38, "spread": 0.44, "garo": 0.40, "bite": 0.42, "salwood": 0.50}},
+                            {"type": "wayuu", "level": 0.52, "wayuu": {"kind": "kasha", "guajira": 0.46, "sustain": 0.38, "spread": 0.46, "wayuu": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "yotojoro": 0.50}},
+                            {"type": "ossetia", "level": 0.44, "ossetia": {"kind": "duadastanon", "tsey": 0.46, "sustain": 0.38, "spread": 0.44, "ossetia": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "fandir": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
