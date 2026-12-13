@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Palmwine Seprewa harp-lute chops in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_khmer_krapeu_z139",
+        "name": "hook_khmer_krapeu_z140",
         "patch": {
-            "synth": {"layers": [{"type": "wayuu", "wayuu": {"kind": "totoroy", "guajira": 0.18, "sustain": 0.44, "spread": 0.48, "wayuu": 0.56, "bite": 0.56, "yotojoro": 0.58}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "kadazan", "kadazan": {"kind": "sundatang", "kinabalu": 0.18, "sustain": 0.44, "spread": 0.48, "kadazan": 0.56, "bite": 0.56, "sabah": 0.58}}], "amp": "3ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
@@ -450,36 +450,36 @@ tracks = [
     },
     # 17. Seance Breakdown C: live z124 Cumbia Canademillo dark reed cries (24ms gate)
     {
-        "name": "seance_luzon_tongali_z139",
+        "name": "seance_luzon_tongali_z140",
         "patch": {
-            "synth": {"layers": [{"type": "ossetia", "ossetia": {"kind": "uadyndz", "tsey": 0.16, "sustain": 0.42, "spread": 0.50, "ossetia": 0.54, "bite": 0.56, "fandir": 0.54}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "sotho", "sotho": {"kind": "lesiba", "maluti": 0.34, "sustain": 0.42, "spread": 0.50, "sotho": 0.54, "quill": 0.56, "bite": 0.50}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b " + rest(117),
     },
     # 18. Seance Breakdown C: live z124 Mapuche Erke subterranean low horn blasts (28ms gate)
     {
-        "name": "seance_rara_segon_z139",
+        "name": "seance_rara_segon_z140",
         "patch": {
-            "synth": {"layers": [{"type": "ossetia", "ossetia": {"kind": "duadastanon", "tsey": 0.16, "sustain": 0.44, "spread": 0.48, "ossetia": 0.56, "bite": 0.58, "fandir": 0.56}}], "amp": "3ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "dogon", "dogon": {"kind": "boyna", "bandiagara": 0.16, "sustain": 0.44, "spread": 0.48, "dogon": 0.56, "bite": 0.58, "sanga": 0.56}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b " + rest(117),
     },
     # 19. Seance Breakdown C: live z124 Forro Pifano cane-flute stabs (24ms gate)
     {
-        "name": "seance_uyghur_dutar_z139",
+        "name": "seance_uyghur_dutar_z140",
         "patch": {
-            "synth": {"layers": [{"type": "wayuu", "wayuu": {"kind": "massi", "guajira": 0.18, "sustain": 0.48, "spread": 0.50, "wayuu": 0.54, "bite": 0.54, "yotojoro": 0.56}}], "amp": "3ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "cham", "cham": {"kind": "saranai", "panduranga": 0.34, "sustain": 0.48, "spread": 0.50, "cham": 0.54, "bamboo": 0.54, "bite": 0.50}}], "amp": "3ms 0 1 24ms"},
         },
         "gain": "-4.5dB",
         "score": rest(120) + "D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b " + rest(117),
     },
     # 20. Switch-Up D (90 bpm, Ab Hungarian Minor): live z124 Cumbia Tambora bass-drum thuds (24ms gate)
     {
-        "name": "switch_chuvash_parappan_z139",
+        "name": "switch_chuvash_parappan_z140",
         "patch": {
-            "synth": {"layers": [{"type": "wayuu", "wayuu": {"kind": "kasha", "guajira": 0.16, "sustain": 0.44, "spread": 0.44, "wayuu": 0.54, "bite": 0.54, "yotojoro": 0.56}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "istria", "istria": {"kind": "mih", "pazin": 0.16, "sustain": 0.44, "spread": 0.44, "istria": 0.54, "bite": 0.54, "kanat": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(155) + ("Ab1/0.55b@0.88 r/1.45b Eb2/0.45b@0.82 r/0.55b G1/0.45b@0.84 r/0.55b D2/0.55b@0.80 r/3.45b " * 6) + rest(69),
@@ -558,7 +558,7 @@ song = {
                     {"kind": "peak", "cutoff": "290Hz", "q": 0.85, "gain": "-11.8dB"},
                     {"kind": "peak", "cutoff": "540Hz", "q": 0.68, "gain": "-8.9dB"},
                     {"kind": "peak", "cutoff": "1800Hz", "q": 0.65, "gain": "-4.2dB"},
-                    {"kind": "highshelf", "cutoff": "4200Hz", "q": 0.707, "gain": "-2.0dB"},
+                    {"kind": "highshelf", "cutoff": "4200Hz", "q": 0.707, "gain": "-0.7dB"},
                 ],
             },
             {"type": "gain", "gain": "+11.9dB"},
