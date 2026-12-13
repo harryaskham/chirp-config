@@ -682,16 +682,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Bastar, Minang & Garo",
+            "title": "Motorik 9/8 Carnival — Wayuu & Ossetia",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v47 (live z138 pin ad55bd3a roll): Motorik 9/8 Carnival across all "
-            "15/15 live z138 instruments via calibrated library patch extends (bastar x5, minang x5, "
-            "garo x5; 0 legacy layers), pairing Minang talempong, Bastar dhankul, and Garo "
-            "dotrong on the duel and SDE-3000 carnival voices."
+            "Demo Tape t5 v48 (live z139 pin 6a4cf67a roll): Motorik 9/8 Carnival across all "
+            "10/10 live z139 instruments (wayuu kasha/totoroy/sawawa/massi/maraka and ossetia "
+            "duadastanon/dala/khissin/uadyndz/kartsganag; 0 legacy layers), pairing Ossetian "
+            "dala lute, khissin fiddle, and kartsganag clapper with Wayuu Yonna kasha and reeds."
         ),
         "event_stable": True,
         "tempo": [
@@ -704,16 +704,16 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "carnival-minang-talempong-bastar-dhankul",
+                "name": "carnival-ossetia-duadastanon-wayuu-totoroy",
                 "gain": "-4.2dB",
                 "pan": -0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (108, 0.78), (216, 0.32), (324, 0.78), (414, 0.42)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (108, 0.78), (216, 0.32), (324, 0.78), (414, 0.40)])}},
                 "patch": {
-                    "extends": "minang-talempong",
+                    "extends": "ossetia-duadastanon",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.60, "minang": {"kind": "talempong", "padang": 0.42, "sustain": 0.68, "spread": 0.52, "minang": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bamboo": 0.56, "bite": 0.46}},
-                            {"type": "bastar", "level": 0.46, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.54, "bastar": 0.52, "bite": 0.48, "terracotta": 0.58}},
+                            {"type": "ossetia", "level": 0.60, "ossetia": {"kind": "duadastanon", "tsey": 0.44, "sustain": 0.68, "spread": 0.54, "ossetia": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.46, "wayuu": {"kind": "totoroy", "guajira": 0.44, "sustain": 0.66, "spread": 0.54, "wayuu": 0.52, "bite": 0.48, "yotojoro": 0.58}},
                         ],
                         "amp": "a=8ms d=185ms s=0.76 r=175ms",
                     },
@@ -721,16 +721,16 @@ def build_song() -> dict:
                 "score": t_g1.finish(),
             },
             {
-                "name": "carnival-garo-dotrong-minang-saluang",
+                "name": "carnival-ossetia-dala-wayuu-sawawa",
                 "gain": "-4.2dB",
                 "pan": 0.22,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (117, 0.76), (225, 0.36), (333, 0.78), (414, 0.45)])}},
                 "patch": {
-                    "extends": "garo-dotrong",
+                    "extends": "ossetia-dala",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.58, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "salwood": 0.58}},
-                            {"type": "minang", "level": 0.48, "minang": {"kind": "saluang", "padang": 0.44, "sustain": 0.66, "spread": 0.52, "minang": 0.52, "bamboo": 0.58, "bite": 0.44}},
+                            {"type": "ossetia", "level": 0.58, "ossetia": {"kind": "dala", "tsey": 0.44, "sustain": 0.66, "spread": 0.54, "ossetia": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.48, "wayuu": {"kind": "sawawa", "guajira": 0.44, "sustain": 0.66, "spread": 0.52, "wayuu": 0.52, "bite": 0.48, "yotojoro": 0.56}},
                         ],
                         "amp": "a=4ms d=170ms s=0.74 r=165ms",
                     },
@@ -738,15 +738,15 @@ def build_song() -> dict:
                 "score": t_g2.finish(),
             },
             {
-                "name": "carnival-minang-pupuik-bastar-todi",
+                "name": "carnival-wayuu-massi-ossetia-khissin",
                 "gain": "-4.4dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "minang-pupuik",
+                    "extends": "wayuu-massi",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.58, "minang": {"kind": "pupuik", "padang": 0.44, "sustain": 0.68, "spread": 0.52, "minang": 0.52, "bamboo": 0.56, "bite": 0.46}},
-                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "todi", "salforest": 0.44, "sustain": 0.64, "spread": 0.54, "bastar": 0.52, "bite": 0.48, "terracotta": 0.58}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "massi", "guajira": 0.44, "sustain": 0.68, "spread": 0.52, "wayuu": 0.52, "bite": 0.48, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.48, "ossetia": {"kind": "khissin", "tsey": 0.44, "sustain": 0.64, "spread": 0.54, "ossetia": 0.52, "bite": 0.48, "fandir": 0.58}},
                         ],
                         "amp": "a=8ms d=175ms s=0.78 r=165ms",
                     },
@@ -754,171 +754,171 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "carnival-garo-adil-bastar-kikir",
+                "name": "carnival-ossetia-uadyndz-wayuu-sawawa",
                 "gain": "-4.4dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "garo-adil",
+                    "extends": "ossetia-uadyndz",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.58, "garo": {"kind": "adil", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.52, "bite": 0.50, "salwood": 0.58}},
-                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "kikir", "salforest": 0.44, "sustain": 0.64, "spread": 0.54, "bastar": 0.50, "bite": 0.48, "terracotta": 0.56}},
+                            {"type": "ossetia", "level": 0.58, "ossetia": {"kind": "uadyndz", "tsey": 0.44, "sustain": 0.66, "spread": 0.54, "ossetia": 0.52, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.48, "wayuu": {"kind": "sawawa", "guajira": 0.44, "sustain": 0.64, "spread": 0.54, "wayuu": 0.50, "bite": 0.48, "yotojoro": 0.56}},
                         ],
-                        "amp": "a=6ms d=170ms s=0.76 r=160ms",
+                        "amp": "a=6ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
-            {"name": "bastar-dhankul-pads", "gain": "-1.6dB", "pan": -0.20, "patch": {"extends": "bastar-dhankul"}, "score": t_clarsach.finish()},
-            {"name": "bastar-chatkula-carnival", "gain": "-1.0dB", "pan": -0.20, "patch": {"extends": "bastar-chatkula"}, "score": t_paraguay.finish()},
+            {"name": "ossetia-duadastanon-pads", "gain": "-1.6dB", "pan": -0.20, "patch": {"extends": "ossetia-duadastanon"}, "score": t_clarsach.finish()},
+            {"name": "ossetia-kartsganag-carnival", "gain": "-1.0dB", "pan": -0.20, "patch": {"extends": "ossetia-kartsganag"}, "score": t_paraguay.finish()},
             {
-                "name": "carnival-minang-saluang-bastar-kikir",
+                "name": "carnival-wayuu-totoroy-ossetia-khissin",
                 "gain": "-4.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "minang-saluang",
+                    "extends": "wayuu-totoroy",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.58, "minang": {"kind": "saluang", "padang": 0.46, "sustain": 0.70, "spread": 0.52, "minang": 0.50, "bamboo": 0.58, "bite": 0.42}},
-                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "kikir", "salforest": 0.46, "sustain": 0.68, "spread": 0.54, "bastar": 0.50, "bite": 0.44, "terracotta": 0.58}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "totoroy", "guajira": 0.46, "sustain": 0.70, "spread": 0.52, "wayuu": 0.50, "bite": 0.46, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.48, "ossetia": {"kind": "khissin", "tsey": 0.46, "sustain": 0.68, "spread": 0.54, "ossetia": 0.50, "bite": 0.44, "fandir": 0.58}},
                         ],
                         "amp": "a=12ms d=210ms s=0.80 r=190ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
-            {"name": "garo-chigring-motorik", "gain": "-2.2dB", "pan": 0.16, "patch": {"extends": "garo-chigring"}, "score": t_baroque.finish()},
-            {"name": "bastar-todi-bridge", "gain": "-0.8dB", "pan": -0.14, "patch": {"extends": "bastar-todi"}, "score": t_saung.finish()},
+            {"name": "wayuu-maraka-motorik", "gain": "-2.2dB", "pan": 0.16, "patch": {"extends": "wayuu-maraka"}, "score": t_baroque.finish()},
+            {"name": "wayuu-sawawa-bridge", "gain": "-0.8dB", "pan": -0.14, "patch": {"extends": "wayuu-sawawa"}, "score": t_saung.finish()},
             {
-                "name": "carnival-garo-rang-minang-talempong-cascade",
+                "name": "carnival-ossetia-duadastanon-wayuu-maraka-cascade",
                 "gain": "-1.0dB",
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.76), (260, 0.42), (360, 0.76), (414, 0.45)])}},
                 "patch": {
-                    "extends": "garo-rang",
+                    "extends": "ossetia-duadastanon",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.58, "garo": {"kind": "rang", "tura": 0.44, "sustain": 0.68, "spread": 0.56, "garo": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.50, "salwood": 0.56}},
-                            {"type": "minang", "level": 0.48, "minang": {"kind": "talempong", "padang": 0.44, "sustain": 0.68, "spread": 0.54, "minang": 0.54, "bamboo": 0.58, "bite": 0.46}},
+                            {"type": "ossetia", "level": 0.58, "ossetia": {"kind": "duadastanon", "tsey": 0.44, "sustain": 0.68, "spread": 0.54, "ossetia": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.46, "wayuu": {"kind": "maraka", "guajira": 0.44, "sustain": 0.64, "spread": 0.54, "wayuu": 0.50, "bite": 0.48, "yotojoro": 0.56}},
                         ],
-                        "amp": "a=3ms d=180ms s=0.74 r=170ms",
+                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "carnival-minang-pupuik-garo-adil-solo",
+                "name": "carnival-wayuu-massi-ossetia-uadyndz-solo",
                 "gain": "-0.4dB",
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.76), (280, 0.74), (414, 0.40)])}},
                 "patch": {
-                    "extends": "minang-pupuik",
+                    "extends": "wayuu-massi",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.56, "minang": {"kind": "pupuik", "padang": 0.44, "sustain": 0.66, "spread": 0.54, "minang": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bamboo": 0.56, "bite": 0.46}},
-                            {"type": "garo", "level": 0.50, "garo": {"kind": "adil", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.50, "bite": 0.50, "salwood": 0.58}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "massi", "guajira": 0.44, "sustain": 0.68, "spread": 0.54, "wayuu": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.48, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.48, "ossetia": {"kind": "uadyndz", "tsey": 0.44, "sustain": 0.68, "spread": 0.54, "ossetia": 0.54, "bite": 0.50, "fandir": 0.58}},
                         ],
-                        "amp": "a=6ms d=175ms s=0.78 r=165ms",
+                        "amp": "a=8ms d=180ms s=0.78 r=170ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "bastar-kikir-drone", "gain": "+2.2dB", "pan": -0.14, "patch": {"extends": "bastar-kikir"}, "score": t_rebab.finish()},
-            {"name": "minang-talempong-counter", "gain": "+1.8dB", "pan": 0.18, "patch": {"extends": "minang-talempong"}, "score": t_tanbur.finish()},
-            {"name": "garo-rang-counter", "gain": "+2.0dB", "pan": -0.18, "patch": {"extends": "garo-rang"}, "score": t_cumbus.finish()},
+            {"name": "ossetia-khissin-drone", "gain": "+2.2dB", "pan": -0.14, "patch": {"extends": "ossetia-khissin"}, "score": t_rebab.finish()},
+            {"name": "ossetia-dala-counter", "gain": "+1.8dB", "pan": 0.18, "patch": {"extends": "ossetia-dala"}, "score": t_tanbur.finish()},
+            {"name": "wayuu-totoroy-counter", "gain": "+2.0dB", "pan": -0.18, "patch": {"extends": "wayuu-totoroy"}, "score": t_cumbus.finish()},
             {
-                "name": "carnival-minang-tambua-bastar-mandri",
+                "name": "carnival-wayuu-kasha-ossetia-duadastanon",
                 "gain": "+0.8dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "minang-tambua",
+                    "extends": "wayuu-kasha",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.60, "minang": {"kind": "tambua", "padang": 0.44, "sustain": 0.64, "spread": 0.50, "minang": 0.54, "bamboo": 0.58, "bite": 0.48}},
-                            {"type": "bastar", "level": 0.50, "bastar": {"kind": "mandri", "salforest": 0.44, "sustain": 0.62, "spread": 0.50, "bastar": 0.52, "bite": 0.50, "terracotta": 0.58}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "kasha", "guajira": 0.42, "sustain": 0.64, "spread": 0.46, "wayuu": 0.54, "bite": 0.50, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "duadastanon", "tsey": 0.42, "sustain": 0.64, "spread": 0.48, "ossetia": 0.50, "bite": 0.48, "fandir": 0.56}},
                         ],
-                        "amp": "a=3ms d=175ms s=0.70 r=160ms",
+                        "amp": "a=2ms d=165ms s=0.68 r=155ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "carnival-garo-dama-minang-tambua",
+                "name": "carnival-wayuu-kasha-ossetia-dala",
                 "gain": "-2.2dB",
                 "pan": 0.36,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (140, 0.78), (280, 0.74), (414, 0.40)])}},
                 "patch": {
-                    "extends": "garo-dama",
+                    "extends": "wayuu-kasha",
                     "synth": {
                         "layers": [
-                            {"type": "garo", "level": 0.60, "garo": {"kind": "dama", "tura": 0.44, "sustain": 0.66, "spread": 0.52, "garo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.54, "salwood": 0.60}},
-                            {"type": "minang", "level": 0.48, "minang": {"kind": "tambua", "padang": 0.44, "sustain": 0.62, "spread": 0.52, "minang": 0.52, "bamboo": 0.58, "bite": 0.48}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "kasha", "guajira": 0.42, "sustain": 0.64, "spread": 0.48, "wayuu": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "dala", "tsey": 0.42, "sustain": 0.64, "spread": 0.48, "ossetia": 0.52, "bite": 0.48, "fandir": 0.56}},
                         ],
-                        "amp": "a=2ms d=170ms s=0.68 r=155ms",
+                        "amp": "a=2ms d=165ms s=0.68 r=155ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "carnival-minang-tasa-bastar-chatkula-shimmer",
+                "name": "carnival-wayuu-maraka-ossetia-kartsganag-shimmer",
                 "gain": "+3.6dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "minang-tasa",
+                    "extends": "wayuu-maraka",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.56, "minang": {"kind": "tasa", "padang": 0.44, "sustain": 0.64, "spread": 0.56, "minang": 0.54, "bamboo": 0.54, "bite": 0.48}},
-                            {"type": "bastar", "level": 0.52, "bastar": {"kind": "chatkula", "salforest": 0.44, "sustain": 0.62, "spread": 0.56, "bastar": 0.52, "bite": 0.50, "terracotta": 0.56}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "maraka", "guajira": 0.44, "sustain": 0.62, "spread": 0.54, "wayuu": 0.54, "bite": 0.52, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "kartsganag", "tsey": 0.44, "sustain": 0.60, "spread": 0.54, "ossetia": 0.52, "bite": 0.50, "fandir": 0.56}},
                         ],
-                        "amp": "a=2ms d=165ms s=0.66 r=155ms",
+                        "amp": "a=2ms d=155ms s=0.66 r=145ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "carnival-minang-tasa-garo-chigring",
+                "name": "carnival-wayuu-maraka-ossetia-uadyndz",
                 "gain": "+1.8dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "minang-tasa",
+                    "extends": "wayuu-maraka",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.56, "minang": {"kind": "tasa", "padang": 0.44, "sustain": 0.62, "spread": 0.54, "minang": 0.52, "bamboo": 0.56, "bite": 0.50}},
-                            {"type": "garo", "level": 0.50, "garo": {"kind": "chigring", "tura": 0.44, "sustain": 0.64, "spread": 0.52, "garo": 0.54, "bite": 0.50, "salwood": 0.56}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "maraka", "guajira": 0.44, "sustain": 0.62, "spread": 0.54, "wayuu": 0.54, "bite": 0.52, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "uadyndz", "tsey": 0.44, "sustain": 0.64, "spread": 0.54, "ossetia": 0.52, "bite": 0.48, "fandir": 0.56}},
                         ],
-                        "amp": "a=2ms d=165ms s=0.66 r=155ms",
+                        "amp": "a=3ms d=160ms s=0.68 r=150ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "carnival-bastar-mandri-garo-dama",
+                "name": "carnival-wayuu-kasha-ossetia-khissin",
                 "gain": "-3.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "bastar-mandri",
+                    "extends": "wayuu-kasha",
                     "synth": {
                         "layers": [
-                            {"type": "bastar", "level": 0.62, "bastar": {"kind": "mandri", "salforest": 0.44, "sustain": 0.62, "spread": 0.46, "bastar": 0.54, "bite": 0.52, "terracotta": 0.58}},
-                            {"type": "garo", "level": 0.52, "garo": {"kind": "dama", "tura": 0.44, "sustain": 0.64, "spread": 0.46, "garo": 0.52, "bite": 0.52, "salwood": 0.60}},
+                            {"type": "wayuu", "level": 0.58, "wayuu": {"kind": "kasha", "guajira": 0.42, "sustain": 0.62, "spread": 0.42, "wayuu": 0.54, "bite": 0.50, "yotojoro": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "khissin", "tsey": 0.42, "sustain": 0.62, "spread": 0.42, "ossetia": 0.50, "bite": 0.48, "fandir": 0.56}},
                         ],
-                        "amp": "a=2ms d=180ms s=0.68 r=160ms",
+                        "amp": "a=2ms d=165ms s=0.68 r=155ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "carnival-bass-minang-tambua-bastar-mandri",
+                "name": "carnival-bass-wayuu-kasha-ossetia-duadastanon",
                 "gain": "-3.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "minang-tambua",
+                    "extends": "wayuu-kasha",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            {"type": "minang", "level": 0.34, "minang": {"kind": "tambua", "padang": 0.40, "sustain": 0.60, "spread": 0.34, "minang": 0.50, "bamboo": 0.58, "bite": 0.46}},
-                            {"type": "bastar", "level": 0.34, "bastar": {"kind": "mandri", "salforest": 0.40, "sustain": 0.60, "spread": 0.34, "bastar": 0.50, "bite": 0.48, "terracotta": 0.56}},
+                            {"type": "wayuu", "level": 0.34, "wayuu": {"kind": "kasha", "guajira": 0.40, "sustain": 0.60, "spread": 0.34, "wayuu": 0.50, "bite": 0.48, "yotojoro": 0.56}},
+                            {"type": "ossetia", "level": 0.34, "ossetia": {"kind": "duadastanon", "tsey": 0.40, "sustain": 0.60, "spread": 0.34, "ossetia": 0.50, "bite": 0.48, "fandir": 0.56}},
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -926,33 +926,33 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "carnival-bastar-dhankul-garo-dotrong-duel",
+                "name": "carnival-ossetia-dala-wayuu-sawawa-duel",
                 "gain": "-2.6dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "bastar-dhankul",
+                    "extends": "ossetia-dala",
                     "synth": {
                         "layers": [
-                            {"type": "bastar", "level": 0.58, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.54, "bastar": 0.54, "bite": 0.48, "terracotta": 0.58}},
-                            {"type": "garo", "level": 0.48, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.52, "bite": 0.48, "salwood": 0.58}},
+                            {"type": "ossetia", "level": 0.58, "ossetia": {"kind": "dala", "tsey": 0.44, "sustain": 0.66, "spread": 0.54, "ossetia": 0.54, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.48, "wayuu": {"kind": "sawawa", "guajira": 0.44, "sustain": 0.64, "spread": 0.54, "wayuu": 0.52, "bite": 0.48, "yotojoro": 0.58}},
                         ],
-                        "amp": "a=3ms d=175ms s=0.74 r=160ms",
+                        "amp": "a=4ms d=170ms s=0.74 r=160ms",
                     },
                 },
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-minang-talempong-bastar-dhankul-garo-sde",
+                "name": "carnival-ossetia-duadastanon-dala-wayuu-sde",
                 "gain": "-1.2dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (72, 0.76), (144, 0.82), (216, 0.28), (288, 0.78), (360, 0.80), (414, 0.42)])}},
                 "patch": {
-                    "extends": "minang-talempong",
+                    "extends": "ossetia-duadastanon",
                     "synth": {
                         "layers": [
-                            {"type": "minang", "level": 0.56, "minang": {"kind": "talempong", "padang": 0.44, "sustain": 0.68, "spread": 0.56, "minang": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bamboo": 0.58, "bite": 0.46}},
-                            {"type": "bastar", "level": 0.46, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.56, "bastar": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.48, "terracotta": 0.58}},
-                            {"type": "garo", "level": 0.44, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.56, "garo": 0.50, "bite": 0.48, "salwood": 0.58}},
+                            {"type": "ossetia", "level": 0.56, "ossetia": {"kind": "duadastanon", "tsey": 0.44, "sustain": 0.68, "spread": 0.56, "ossetia": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bite": 0.50, "fandir": 0.58}},
+                            {"type": "ossetia", "level": 0.46, "ossetia": {"kind": "dala", "tsey": 0.44, "sustain": 0.66, "spread": 0.56, "ossetia": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.48, "fandir": 0.58}},
+                            {"type": "wayuu", "level": 0.44, "wayuu": {"kind": "totoroy", "guajira": 0.44, "sustain": 0.66, "spread": 0.56, "wayuu": 0.50, "bite": 0.48, "yotojoro": 0.58}},
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -966,7 +966,7 @@ def build_song() -> dict:
                 "pan": 0.0,
                 "patch": {
                     "extends": "drumbox-tr909",
-                    "fx": ["limitbox kind=compex drive=0.66 release=0.45 tone=0.64 iron=0.70 spread=0.48 mix=0.80"],
+                    "fx": ["limitbox kind=compex drive=0.66 release=0.45 tone=0.64 iron=0.70 spread=0.48 mix=0.76"],
                 },
                 "score": t_kit.finish(),
             },
