@@ -520,3 +520,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t5 v35 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
 - Rolled onto live z140 (`chirp-0f0d90e3`): all 5/5 live z140 ensembles (`cham`, `sotho`, `kadazan`, `dogon`, `istria`) across the 6 bramble dust-chop tracks, strictly instrumental (0 vocals), 0 legacy z138/z139 layers.
 - Plan `115d77cd726d3a5e`; pre-save s0 `100.00` / s11 `100.00`; master rms `-14.72/-14.71 dB`, peak `-4.0 dB`, crest `10.70/10.68`, cohesion `0.98 dB`, distinct `0.524/0.511`; refdyn 7/7 (`space_lt12=0.588`, `dr=30.9`, `centroid=267.0`, `share_high3k=0.0168`, `mid_hold=0.255`, `mid_cuts_min=45.3`, `low_hold=0.172`); presence `0 BURIED` (floor `-19.8 dB`, next `-16.0 dB`); 0 discarded drafts.
+
+### chirpers15-t7 v27 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
+- Rolled onto live z140 (`chirp-0f0d90e3`): all 5/5 live z140 ensembles (`cham`, `sotho`, `kadazan`, `dogon`, `istria`) across all 9 sump/razor tracks, strictly instrumental (0 vocals), 0 legacy z138/z139 layers.
+- Plan `910b605d73913e37`; pre-save s0 `100.00` / s11 `100.00`; master rms `-13.45 dB`, peak `-4.0 dB`, crest `9.45/9.45`, cohesion `0.68/0.67 dB`, distinct `0.666/0.652`; refdyn 7/7 (`space_lt12=0.573`, `dr=25.1`, `centroid=184.0`, `share_high3k=0.0110`, `mid_hold=0.242`, `mid_cuts_min=49.6`, `low_hold=0.170`); presence `0 BURIED` (floor `-15.9 dB`, next `-15.8 dB`); 0 discarded drafts.
