@@ -1,0 +1,61 @@
+{
+ "about": "Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. BANKED by tools/patchbank.py (13 Dec 2026) from Cobweb Vinyl v37 (track cobweb-cham-kanhi-sotho-lekope-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "1500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "cham": {
+     "bamboo": 0.52,
+     "cham": 0.46,
+     "kind": "kanhi",
+     "panduranga": 0.3,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.52,
+    "type": "cham"
+   },
+   {
+    "level": 0.44,
+    "sotho": {
+     "kind": "lekope",
+     "maluti": 0.3,
+     "quill": 0.52,
+     "sotho": 0.46,
+     "spread": 0.54,
+     "sustain": 0.38
+    },
+    "type": "sotho"
+   }
+  ]
+ }
+}

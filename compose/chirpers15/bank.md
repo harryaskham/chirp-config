@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-ossetia-dala-maraka-chop` | Cobweb Vinyl v36 (track cobweb-ossetia-dala-maraka-chop) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
-| `cobweb-vinyl-cobweb-ossetia-duadastanon-vinylradio` | Cobweb Vinyl v36 (track cobweb-ossetia-duadastanon-vinylradio) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
-| `cobweb-vinyl-cobweb-ossetia-kartsganag-walkie` | Cobweb Vinyl v36 (track cobweb-ossetia-kartsganag-walkie) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
-| `cobweb-vinyl-cobweb-wayuu-kasha-ossetia-dubchop` | Cobweb Vinyl v36 (track cobweb-wayuu-kasha-ossetia-dubchop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
-| `cobweb-vinyl-cobweb-wayuu-massi-mediumwave` | Cobweb Vinyl v36 (track cobweb-wayuu-massi-mediumwave) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
-| `cobweb-vinyl-cobweb-wayuu-sawawa-chop` | Cobweb Vinyl v36 (track cobweb-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
+| `cobweb-vinyl-cobweb-cham-kanhi-sotho-lekope-chop` | Cobweb Vinyl v37 (track cobweb-cham-kanhi-sotho-lekope-chop) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
+| `cobweb-vinyl-cobweb-cham-saranai-sotho-lesiba-vinylradio` | Cobweb Vinyl v37 (track cobweb-cham-saranai-sotho-lesiba-vinylradio) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
+| `cobweb-vinyl-cobweb-dogon-boyna-sotho-moropa-dubchop` | Cobweb Vinyl v37 (track cobweb-dogon-boyna-sotho-moropa-dubchop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
+| `cobweb-vinyl-cobweb-dogon-gingiru-kadazan-kulintangan-walkie` | Cobweb Vinyl v37 (track cobweb-dogon-gingiru-kadazan-kulintangan-walkie) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
+| `cobweb-vinyl-cobweb-kadazan-sompoton-istria-dvojnice-chop` | Cobweb Vinyl v37 (track cobweb-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
+| `cobweb-vinyl-cobweb-sotho-setinkane-istria-mih-mediumwave` | Cobweb Vinyl v37 (track cobweb-sotho-setinkane-istria-mih-mediumwave) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,13 +97,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-ossetia-dala-maraka-dubcast` | Moth-Eaten Velvet v34 (track velvet-ossetia-dala-maraka-dubcast) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
-| `moth-eaten-velvet-velvet-ossetia-duadastanon-vinylradio` | Moth-Eaten Velvet v34 (track velvet-ossetia-duadastanon-vinylradio) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
-| `moth-eaten-velvet-velvet-ossetia-kartsganag-chop` | Moth-Eaten Velvet v34 (track velvet-ossetia-kartsganag-chop) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
+| `moth-eaten-velvet-velvet-cham-kanhi-sotho-lekope-dubcast` | Moth-Eaten Velvet v35 (track velvet-cham-kanhi-sotho-lekope-dubcast) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
+| `moth-eaten-velvet-velvet-cham-saranai-sotho-lesiba-vinylradio` | Moth-Eaten Velvet v35 (track velvet-cham-saranai-sotho-lesiba-vinylradio) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
+| `moth-eaten-velvet-velvet-dogon-boyna-sotho-moropa-swampchop` | Moth-Eaten Velvet v35 (track velvet-dogon-boyna-sotho-moropa-swampchop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
+| `moth-eaten-velvet-velvet-dogon-gingiru-kadazan-kulintangan-chop` | Moth-Eaten Velvet v35 (track velvet-dogon-gingiru-kadazan-kulintangan-chop) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
+| `moth-eaten-velvet-velvet-kadazan-sompoton-istria-dvojnice-chop` | Moth-Eaten Velvet v35 (track velvet-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
+| `moth-eaten-velvet-velvet-sotho-setinkane-istria-mih-mediumwave` | Moth-Eaten Velvet v35 (track velvet-sotho-setinkane-istria-mih-mediumwave) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
-| `moth-eaten-velvet-velvet-wayuu-kasha-ossetia-swampchop` | Moth-Eaten Velvet v34 (track velvet-wayuu-kasha-ossetia-swampchop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
-| `moth-eaten-velvet-velvet-wayuu-massi-mediumwave` | Moth-Eaten Velvet v34 (track velvet-wayuu-massi-mediumwave) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
-| `moth-eaten-velvet-velvet-wayuu-sawawa-chop` | Moth-Eaten Velvet v34 (track velvet-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
