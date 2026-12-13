@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t1 v33 (live z136 pin 4c385b65 roll, strictly instrumental, 0 vocals): swapped all 6 cobweb chop tracks onto all 15/15 live z136 modes (guarani x5, sindh x5, odisha x5 via live library patch extends; 0 legacy z135 layers) while keeping the dark sub-weighted 92 BPM wonky UK hip-hop groove and refdyn 7/7.",
+  "about": "Crooked Wax t1 v34 (live z137 pin d81d1e62 roll, strictly instrumental, 0 vocals): swapped all 6 cobweb chop tracks onto all 10/10 live z137 modes (kivu x5, mizo x5 via live library patch extends; 0 legacy z136 layers) while keeping the dark sub-weighted 92 BPM wonky UK hip-hop groove and refdyn 7/7.",
   "event_stable": true,
   "tempo": [
     {
@@ -316,50 +316,37 @@
       "score": "R/32b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/12.629b D5/0.396b@0.48 R/2.27b Ab5/0.396b@0.48 R/2.27b G5/0.396b@0.48 R/10.272b D5/0.396b@0.48 R/2.27b Ab5/0.396b@0.48 R/2.27b G5/0.396b@0.48 R/70.272b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/1.863b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/1.863b Ab4/0.231b@0.78 R/3.909b E4/0.177b@0.78 R/0.543b F4/0.163b@0.82 R/0.897b C5/0.218b@0.84 R/0.542b Gb4/0.19b@0.78 R/1.11b F4/0.245b@0.80 R/1.175b Db5/0.211b@0.86 R/1.329b Ab4/0.163b@0.74 R/1.037b E4/0.177b@0.76 R/0.543b F4/0.15b@0.80 R/0.93b Eb5/0.197b@0.86 R/0.583b Db5/0.17b@0.80 R/1.11b Ab4/0.231b@0.78 R/40.629b"
     },
     {
-      "name": "cobweb-guarani-gualambau-vinylradio",
+      "name": "cobweb-kivu-inanga-vinylradio",
       "gain": "-12.4dB",
       "pan": 0.18,
       "patch": {
-        "extends": "guarani-gualambau",
+        "extends": "kivu-inanga",
         "synth": {
           "layers": [
             {
-              "type": "guarani",
+              "type": "kivu",
               "level": 0.64,
-              "guarani": {
-                "kind": "gualambau",
-                "guarani": 0.46,
-                "takuara": 0.54,
+              "kivu": {
+                "kind": "inanga",
+                "virunga": 0.32,
+                "sustain": 0.38,
+                "spread": 0.5,
+                "kivu": 0.46,
                 "bite": 0.44,
-                "parana": 0.32,
-                "sustain": 0.38,
-                "spread": 0.5
+                "cordia": 0.54
               }
             },
             {
-              "type": "guarani",
+              "type": "kivu",
               "level": 0.42,
-              "guarani": {
-                "kind": "mimby",
-                "guarani": 0.46,
-                "takuara": 0.54,
-                "bite": 0.42,
-                "parana": 0.32,
+              "kivu": {
+                "kind": "umwirongi",
+                "virunga": 0.32,
                 "sustain": 0.38,
-                "spread": 0.48
-              }
-            },
-            {
-              "type": "guarani",
-              "level": 0.34,
-              "guarani": {
-                "kind": "takuapu",
-                "guarani": 0.44,
-                "takuara": 0.52,
+                "spread": 0.48,
+                "kivu": 0.46,
                 "bite": 0.42,
-                "parana": 0.3,
-                "sustain": 0.36,
-                "spread": 0.5
+                "cordia": 0.54
               }
             }
           ],
@@ -405,50 +392,37 @@
       "score": "R/136b C3,Eb3,G3,Bb3/0.32b@0.82 R/2.24b C3,Eb3,G3,Bb3/0.3b@0.76 R/1.14b Db3,F3,Ab3,C4/0.3b@0.78 R/2.26b Db3,F3,Ab3,C4/0.32b@0.80 R/1.4b Ab2,C3,Eb3,G3/0.28b@0.76 R/2.5b Ab2,C3,Eb3,G3/0.3b@0.80 R/0.64b G2,B2,D3,F3/0.3b@0.80 R/1.98b G2,B2,D3,F3/0.26b@0.76 R/0.78b G2,B2,D3,F3/0.26b@0.78 R/0.42b C3,Eb3,G3,Bb3/0.32b@0.82 R/2.24b C3,Eb3,G3,Bb3/0.3b@0.76 R/1.14b Db3,F3,Ab3,C4/0.3b@0.78 R/2.26b Db3,F3,Ab3,C4/0.32b@0.80 R/1.4b Ab2,C3,Eb3,G3/0.28b@0.76 R/2.5b Ab2,C3,Eb3,G3/0.3b@0.80 R/0.64b G2,B2,D3,F3/0.3b@0.80 R/1.98b G2,B2,D3,F3/0.26b@0.76 R/0.78b G2,B2,D3,F3/0.26b@0.78 R/0.42b C3,Eb3,G3,Bb3/0.32b@0.82 R/2.24b C3,Eb3,G3,Bb3/0.3b@0.76 R/1.14b Db3,F3,Ab3,C4/0.3b@0.78 R/2.26b Db3,F3,Ab3,C4/0.32b@0.80 R/1.4b Ab2,C3,Eb3,G3/0.28b@0.76 R/2.5b Ab2,C3,Eb3,G3/0.3b@0.80 R/0.64b G2,B2,D3,F3/0.3b@0.80 R/1.98b G2,B2,D3,F3/0.26b@0.76 R/0.78b G2,B2,D3,F3/0.26b@0.78 R/0.42b C3,Eb3,G3,Bb3/0.32b@0.82 R/2.24b C3,Eb3,G3,Bb3/0.3b@0.76 R/1.14b Db3,F3,Ab3,C4/0.3b@0.78 R/2.26b Db3,F3,Ab3,C4/0.32b@0.80 R/105.12b"
     },
     {
-      "name": "cobweb-sindh-danburo-chop",
+      "name": "cobweb-mizo-tumphit-chop",
       "gain": "-9.0dB",
       "pan": 0.26,
       "patch": {
-        "extends": "sindh-danburo",
+        "extends": "mizo-tumphit",
         "synth": {
           "layers": [
             {
-              "type": "sindh",
+              "type": "mizo",
               "level": 0.62,
-              "sindh": {
-                "kind": "danburo",
-                "bhit": 0.28,
+              "mizo": {
+                "kind": "tumphit",
+                "aizawl": 0.28,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "indus": 0.46,
+                "mizo": 0.46,
                 "bite": 0.44,
-                "latif": 0.54
+                "bamboo": 0.54
               }
             },
             {
-              "type": "sindh",
+              "type": "mizo",
               "level": 0.42,
-              "sindh": {
-                "kind": "surando",
-                "bhit": 0.28,
+              "mizo": {
+                "kind": "rawchhem",
+                "aizawl": 0.28,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "indus": 0.44,
+                "mizo": 0.44,
                 "bite": 0.42,
-                "latif": 0.54
-              }
-            },
-            {
-              "type": "sindh",
-              "level": 0.34,
-              "sindh": {
-                "kind": "alghoza",
-                "bhit": 0.28,
-                "sustain": 0.38,
-                "spread": 0.52,
-                "indus": 0.44,
-                "bite": 0.42,
-                "latif": 0.54
+                "bamboo": 0.54
               }
             }
           ],
@@ -463,50 +437,37 @@
       "score": "R/1b C5/0.7b@0.38 R/3.55b Eb4/0.8b@0.38 R/2.95b C5/0.7b@0.38 R/3.55b Eb4/0.8b@0.38 R/2.95b C5/0.7b@0.38 R/3.55b Eb4/0.8b@0.38 R/2.95b C5/0.7b@0.38 R/3.55b Eb4/0.8b@0.38 R/4.45b C5/0.506b@0.60 R/3.494b Gb4/0.506b@0.56 R/3.244b Ab4/0.46b@0.58 R/2.79b F4/0.552b@0.56 R/4.198b Bb4/0.506b@0.60 R/2.994b Gb4/0.414b@0.56 R/3.336b C5/0.552b@0.62 R/3.948b E4/0.552b@0.58 R/3.948b C5/0.506b@0.60 R/3.494b Gb4/0.506b@0.56 R/3.244b Ab4/0.46b@0.58 R/2.79b F4/0.552b@0.56 R/4.198b Bb4/0.506b@0.60 R/2.994b Gb4/0.414b@0.56 R/3.336b C5/0.552b@0.62 R/3.948b E4/0.552b@0.58 R/48.488b Db5/0.34b@0.62 R/15.66b C5/0.34b@0.62 R/15.66b Gb4/0.34b@0.62 R/15.66b Eb5/0.34b@0.62 R/9.12b C5/0.46b@0.66 R/1.54b Ab4/0.42b@0.62 R/5.58b Db5/0.46b@0.66 R/1.54b Gb4/0.42b@0.62 R/5.58b Bb4/0.46b@0.66 R/1.54b F4/0.42b@0.62 R/5.58b G4/0.46b@0.66 R/1.54b E4/0.42b@0.62 R/5.58b C5/0.46b@0.66 R/1.54b Ab4/0.42b@0.62 R/5.58b Db5/0.46b@0.66 R/1.54b Gb4/0.42b@0.62 R/5.58b Bb4/0.46b@0.66 R/1.54b F4/0.42b@0.62 R/5.58b G4/0.46b@0.66 R/1.54b E4/0.42b@0.62 R/1.83b C5/0.65b@0.42 R/3.35b Gb4/0.65b@0.34 R/3.35b F4/0.65b@0.26 R/3.35b Eb4/0.65b@0.18 R/22.6b"
     },
     {
-      "name": "cobweb-odisha-kendara-mediumwave",
+      "name": "cobweb-kivu-umuduri-mediumwave",
       "gain": "-11.0dB",
       "pan": -0.24,
       "patch": {
-        "extends": "odisha-kendara",
+        "extends": "kivu-umuduri",
         "synth": {
           "layers": [
             {
-              "type": "odisha",
+              "type": "kivu",
               "level": 0.64,
-              "odisha": {
-                "kind": "kendara",
-                "konark": 0.3,
+              "kivu": {
+                "kind": "umuduri",
+                "virunga": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "odissi": 0.46,
+                "kivu": 0.46,
                 "bite": 0.44,
-                "puri": 0.54
+                "cordia": 0.54
               }
             },
             {
-              "type": "odisha",
+              "type": "kivu",
               "level": 0.42,
-              "odisha": {
-                "kind": "mahuri",
-                "konark": 0.3,
+              "kivu": {
+                "kind": "ikembe",
+                "virunga": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "odissi": 0.46,
+                "kivu": 0.46,
                 "bite": 0.44,
-                "puri": 0.54
-              }
-            },
-            {
-              "type": "odisha",
-              "level": 0.36,
-              "odisha": {
-                "kind": "bansi",
-                "konark": 0.3,
-                "sustain": 0.38,
-                "spread": 0.54,
-                "odissi": 0.46,
-                "bite": 0.44,
-                "puri": 0.54
+                "cordia": 0.54
               }
             }
           ],
@@ -555,50 +516,37 @@
       "score": "R/0.5b Ab4/0.7b@0.34 R/7.3b G4/0.7b@0.34 R/7.3b Ab4/0.7b@0.34 R/7.3b G4/0.7b@0.34 R/71.3b D4/1.6b@0.38 R/6.4b Ab4/1.6b@0.38 R/6.4b F4/1.6b@0.38 R/6.4b G4/1.6b@0.38 R/6.4b E4/1.6b@0.38 R/67.9b Ab4/1.4b@0.48 R/14.6b G4/1.4b@0.48 R/14.6b Ab4/1.4b@0.48 R/14.6b G4/1.4b@0.48 R/48.6b"
     },
     {
-      "name": "cobweb-guarani-mimby-walkie",
+      "name": "cobweb-mizo-lemraw-walkie",
       "gain": "-9.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "guarani-mimby",
+        "extends": "mizo-lemraw",
         "synth": {
           "layers": [
             {
-              "type": "guarani",
+              "type": "mizo",
               "level": 0.62,
-              "guarani": {
-                "kind": "mimby",
-                "guarani": 0.46,
-                "takuara": 0.54,
-                "bite": 0.44,
-                "parana": 0.28,
+              "mizo": {
+                "kind": "lemraw",
+                "aizawl": 0.28,
                 "sustain": 0.38,
-                "spread": 0.54
+                "spread": 0.54,
+                "mizo": 0.46,
+                "bite": 0.44,
+                "bamboo": 0.54
               }
             },
             {
-              "type": "guarani",
+              "type": "mizo",
               "level": 0.44,
-              "guarani": {
-                "kind": "mbaraka",
-                "guarani": 0.46,
-                "takuara": 0.54,
-                "bite": 0.44,
-                "parana": 0.28,
-                "sustain": 0.38,
-                "spread": 0.52
-              }
-            },
-            {
-              "type": "sindh",
-              "level": 0.34,
-              "sindh": {
-                "kind": "gharo",
-                "bhit": 0.28,
+              "mizo": {
+                "kind": "darbu",
+                "aizawl": 0.28,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "indus": 0.46,
+                "mizo": 0.46,
                 "bite": 0.44,
-                "latif": 0.54
+                "bamboo": 0.54
               }
             }
           ],
@@ -615,50 +563,37 @@
       "score": "R/37.54b F3,Ab3/0.44b@0.66 R/1.08b F3,Ab3/0.34b@0.58 R/5.38b Db3,F3/0.36b@0.60 R/1.14b Db3,F3/0.48b@0.68 R/6.78b Gb3,Bb3/0.44b@0.66 R/1.08b Gb3,Bb3/0.34b@0.58 R/5.38b E3,G3/0.36b@0.60 R/1.14b E3,G3/0.48b@0.68 R/6.78b F3,Ab3/0.44b@0.66 R/1.08b F3,Ab3/0.34b@0.58 R/5.38b Db3,F3/0.36b@0.60 R/1.14b Db3,F3/0.48b@0.68 R/6.78b Gb3,Bb3/0.44b@0.66 R/1.08b Gb3,Bb3/0.34b@0.58 R/5.38b E3,G3/0.36b@0.60 R/1.14b E3,G3/0.48b@0.68 R/50.96b C3,Eb3,G3/0.38b@0.68 R/0.58b C3,Eb3,G3/0.3b@0.60 R/14.74b Db3,F3,Ab3/0.38b@0.68 R/0.58b Db3,F3,Ab3/0.3b@0.60 R/14.74b C3,Gb3,Bb3/0.38b@0.68 R/0.58b C3,Gb3,Bb3/0.3b@0.60 R/14.74b B2,D3,G3/0.38b@0.68 R/0.58b B2,D3,G3/0.3b@0.60 R/5.8b F3,Ab3,C4/0.34b@0.64 R/1.16b F3,Ab3,C4/0.46b@0.72 R/6.8b Db3,F3,Ab3/0.44b@0.70 R/1.08b Db3,F3,Ab3/0.32b@0.62 R/5.4b Gb3,Bb3,Db4/0.34b@0.64 R/1.16b Gb3,Bb3,Db4/0.46b@0.72 R/6.8b C3,E3,G3/0.44b@0.70 R/1.08b C3,E3,G3/0.32b@0.62 R/5.4b F3,Ab3,C4/0.34b@0.64 R/1.16b F3,Ab3,C4/0.46b@0.72 R/6.8b Db3,F3,Ab3/0.44b@0.70 R/1.08b Db3,F3,Ab3/0.32b@0.62 R/5.4b Gb3,Bb3,Db4/0.34b@0.64 R/1.16b Gb3,Bb3,Db4/0.46b@0.72 R/6.8b C3,E3,G3/0.44b@0.70 R/1.08b C3,E3,G3/0.32b@0.62 R/36.62b"
     },
     {
-      "name": "cobweb-odisha-bansi-chop",
+      "name": "cobweb-mizo-darbu-chop",
       "gain": "-7.2dB",
       "pan": -0.16,
       "patch": {
-        "extends": "odisha-bansi",
+        "extends": "mizo-darbu",
         "synth": {
           "layers": [
             {
-              "type": "odisha",
+              "type": "mizo",
               "level": 0.56,
-              "odisha": {
-                "kind": "bansi",
-                "konark": 0.3,
+              "mizo": {
+                "kind": "darbu",
+                "aizawl": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "odissi": 0.46,
+                "mizo": 0.46,
                 "bite": 0.44,
-                "puri": 0.52
+                "bamboo": 0.52
               }
             },
             {
-              "type": "odisha",
+              "type": "kivu",
               "level": 0.44,
-              "odisha": {
-                "kind": "gini",
-                "konark": 0.3,
+              "kivu": {
+                "kind": "ikembe",
+                "virunga": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "odissi": 0.46,
+                "kivu": 0.46,
                 "bite": 0.44,
-                "puri": 0.52
-              }
-            },
-            {
-              "type": "guarani",
-              "level": 0.38,
-              "guarani": {
-                "kind": "anggua",
-                "guarani": 0.46,
-                "takuara": 0.5,
-                "bite": 0.44,
-                "parana": 0.3,
-                "sustain": 0.38,
-                "spread": 0.5
+                "cordia": 0.52
               }
             }
           ],
@@ -955,7 +890,7 @@
       "score": "R/46.5b F4,Ab4,C5/1.1b@0.56 R/14.9b Gb4,Bb4,Db5/1.1b@0.56 R/14.9b F4,B4,D5/1.1b@0.56 R/14.9b E4,Ab4,C5/1.1b@0.56 R/54.9b C4,Eb4,Gb4/1.1b@0.58 R/14.9b Db4,F4,Ab4/1.1b@0.58 R/14.9b C4,Eb4,Bb4/1.1b@0.58 R/14.9b B3,D4,Ab4/1.1b@0.58 R/10.9b F4,Ab4,C5/1.1b@0.56 R/14.9b Gb4,Bb4,Db5/1.1b@0.56 R/14.9b E4,G4,C5/1.1b@0.56 R/52.4b"
     },
     {
-      "name": "cobweb-guarani-sindh-odisha-dubchop",
+      "name": "cobweb-kivu-mizo-dubchop",
       "gain": "-6.2dB",
       "pan": -0.26,
       "auto": {
@@ -993,15 +928,18 @@
         }
       },
       "patch": {
-        "extends": "guarani-anggua",
+        "extends": "kivu-ingoma",
         "synth": {
           "layers": [
             {
-              "type": "guarani",
+              "type": "kivu",
               "level": 0.58,
-              "guarani": {
-                "kind": "anggua",
-                "guarani": {
+              "kivu": {
+                "kind": "ingoma",
+                "virunga": 0.46,
+                "sustain": 0.38,
+                "spread": 0.46,
+                "kivu": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -1010,22 +948,19 @@
                     }
                   ]
                 },
-                "takuara": 0.5,
                 "bite": 0.42,
-                "parana": 0.46,
-                "sustain": 0.38,
-                "spread": 0.46
+                "cordia": 0.5
               }
             },
             {
-              "type": "sindh",
-              "level": 0.48,
-              "sindh": {
-                "kind": "dhamal",
-                "bhit": 0.46,
+              "type": "mizo",
+              "level": 0.5,
+              "mizo": {
+                "kind": "khuang",
+                "aizawl": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "indus": {
+                "mizo": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -1035,33 +970,7 @@
                   ]
                 },
                 "bite": 0.42,
-                "latif": 0.5
-              }
-            },
-            {
-              "type": "odisha",
-              "level": 0.36,
-              "odisha": {
-                "kind": "mardala",
-                "konark": 0.28,
-                "sustain": 0.38,
-                "spread": 0.44,
-                "odissi": 0.44,
-                "bite": 0.42,
-                "puri": 0.54
-              }
-            },
-            {
-              "type": "guarani",
-              "level": 0.34,
-              "guarani": {
-                "kind": "mbaraka",
-                "guarani": 0.44,
-                "takuara": 0.54,
-                "bite": 0.42,
-                "parana": 0.28,
-                "sustain": 0.38,
-                "spread": 0.44
+                "bamboo": 0.5
               }
             }
           ],
