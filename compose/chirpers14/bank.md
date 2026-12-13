@@ -65,7 +65,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-kachin-khanty-miskito-canopy-miskito-kiskis-kachin-munggu-shimmer` | F# Lydian Canopy — Kachin, Khanty & Miskito v59 (track canopy-miskito-kiskis-kachin-munggu-shimmer) |  |
 | `f-lydian-canopy-kachin-khanty-miskito-canopy-miskito-kungbi-kachin-bawm` | F# Lydian Canopy — Kachin, Khanty & Miskito v59 (track canopy-miskito-kungbi-kachin-bawm) |  |
 | `f-lydian-canopy-kachin-khanty-miskito-canopy-miskito-lunku-khanty-toropsjux` | F# Lydian Canopy — Kachin, Khanty & Miskito v59 (track canopy-miskito-lunku-khanty-toropsjux) |  |
-| `hegalong-tsuk-coast-valley_cdorian_sine` | Hegalong & Tsuk Coast v42 (track valley_cdorian_sine) |  |
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-bass-khanty-toropsjux-miskito-kungbi` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-bass-khanty-toropsjux-miskito-kungbi) |  |
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-kachin-bawm-khanty-narsjux` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-kachin-bawm-khanty-narsjux) | Northern Myanmar Kachin double-headed Manau festival barrel drum (type: kachin). |
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-kachin-dumba-khanty-sangultap-duel` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-kachin-dumba-khanty-sangultap-duel) |  |
@@ -82,6 +81,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-miskito-bra-khanty-tumran` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-miskito-bra-khanty-tumran) |  |
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-miskito-kiskis-kachin-munggu-shimmer` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-miskito-kiskis-kachin-munggu-shimmer) |  |
 | `motorik-9-8-carnival-kachin-khanty-miskito-carnival-miskito-kungbi-kachin-bawm` | Motorik 9/8 Carnival — Kachin, Khanty & Miskito v52 (track carnival-miskito-kungbi-kachin-bawm) |  |
-| `sloli-skak-drift-valley_wholetone_sine` | Sloli & Skak Drift v30 (track valley_wholetone_sine) |  |
-| `sludoy-duru-rondo-midnight_phrygian_sine_halo` | Sludoy & Duru Rondo v34 (track midnight_phrygian_sine_halo) |  |
-| `tnonggong-sabak-yard-valley_sanctuary_sine` | Tnonggong & Sabak Yard v50 (track valley_sanctuary_sine) |  |
+| `narsjux-lunku-coast-valley_cdorian_sine` | Narsjux & Lunku Coast v43 (track valley_cdorian_sine) |  |
+| `ninkjux-bra-drift-valley_wholetone_sine` | Ninkjux & Bra Drift v31 (track valley_wholetone_sine) |  |
+| `sangultap-inmpata-rondo-midnight_phrygian_sine_halo` | Sangultap & Inmpata Rondo v35 (track midnight_phrygian_sine_halo) |  |
+| `toropsjux-kungbi-yard-valley_sanctuary_sine` | Toropsjux & Kungbi Yard v51 (track valley_sanctuary_sine) |  |
