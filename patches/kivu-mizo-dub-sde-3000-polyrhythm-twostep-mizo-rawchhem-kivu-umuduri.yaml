@@ -1,0 +1,41 @@
+{
+ "about": "Northeast Indian Mizoram gourd-resonated bamboo free-reed mouth organ (mizo/rawchhem) BANKED by tools/patchbank.py (13 Dec 2026) from Kivu & Mizo Dub \u2014 SDE-3000 Polyrhythm v39 (track twostep-mizo-rawchhem-kivu-umuduri): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "mizo": {
+     "aizawl": 0.44,
+     "bite": 0.5,
+     "kind": "rawchhem",
+     "mizo": 0.54,
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "type": "mizo"
+   },
+   {
+    "kivu": {
+     "bite": 0.48,
+     "cordia": 0.56,
+     "kind": "umuduri",
+     "kivu": 0.5,
+     "spread": 0.54,
+     "sustain": 0.64,
+     "virunga": 0.44
+    },
+    "level": 0.48,
+    "type": "kivu"
+   }
+  ]
+ }
+}
