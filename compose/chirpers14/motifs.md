@@ -1129,3 +1129,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v42 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
 - Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending live `cham-*`, `sotho-*`, `kadazan-*`, `dogon-*`, and `istria-*` patches with 0 legacy layers.
 - Plan `78a431b8f9e110a3`; pre-save s0 `100.00` / s11 `100.00`; master rms `-18.12 dB`, peak `-4.2 dB`, crest `12.39/12.39`, cohesion `1.68/1.69 dB`, distinct `0.408/0.412`, polymeter eff_z `2.41/2.36`; presence `0 BURIED` (floor `-15.6 dB`, next `-13.5 dB`); 0 discarded drafts.
+
+### chirpers14-t1 v63 (z141 pin 60adbccb — paiwan, komi, kanak, senufo + 10 paiwan-*/kanak-* patches)
+- Re-voiced all 20 melodic/percussive ensemble tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 newly calibrated `paiwan-*` and `kanak-*` library patches (`rms -19.04..-18.95 dB` on `60adbccb`, libguard clean against 285 registered songs); `0` legacy layers, `atlas-kit-compex` and `osc`/`ebass` bass foundation preserved (`22 tracks`).
+- Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -16.13/-16.14 dB`, `crest 11.35/11.35`, `cohesion 2.33/2.32 dB`, `distinct 0.719/0.724`, `levels 100.0`, `polymeter 100.0 (2.96/2.90)`, `presence.py (0..120s)` `0 BURIED` (floor `-19.4` / next `-15.3 dB`); `0` discarded drafts (1 pre-render `ebass.sustain` field error fixed). Measured, not heard.

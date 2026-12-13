@@ -1,0 +1,23 @@
+{
+  "about": "Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kanak",
+        "kanak": {
+          "kind": "bwanjep",
+          "lifou": 0.42,
+          "sustain": 0.62,
+          "spread": 0.44,
+          "kanak": 0.52,
+          "bamboo": 0.58,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.68 r=160ms"
+  },
+  "fx": [
+    "gain gain=-4.0dB"
+  ]
+}

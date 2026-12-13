@@ -1,0 +1,23 @@
+{
+  "about": "Southern Taiwan Paiwan hollowed-camphor ceremonial mortar drum (type: paiwan).",
+  "synth": {
+    "layers": [
+      {
+        "type": "paiwan",
+        "paiwan": {
+          "kind": "tjukul",
+          "dawu": 0.42,
+          "sustain": 0.62,
+          "spread": 0.44,
+          "paiwan": 0.52,
+          "bamboo": 0.58,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.68 r=160ms"
+  },
+  "fx": [
+    "gain gain=-4.6dB"
+  ]
+}

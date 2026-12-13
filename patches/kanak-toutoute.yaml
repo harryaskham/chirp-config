@@ -1,0 +1,23 @@
+{
+  "about": "Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kanak",
+        "kanak": {
+          "kind": "toutoute",
+          "lifou": 0.44,
+          "sustain": 0.7,
+          "spread": 0.52,
+          "kanak": 0.54,
+          "bamboo": 0.58,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=8ms d=195ms s=0.82 r=185ms"
+  },
+  "fx": [
+    "gain gain=-4.8dB"
+  ]
+}

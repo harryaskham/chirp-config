@@ -1,0 +1,23 @@
+{
+  "about": "Melanesian New Caledonia Kanak folded niaouli-bark ceremonial clapper (type: kanak).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kanak",
+        "kanak": {
+          "kind": "weli",
+          "lifou": 0.44,
+          "sustain": 0.64,
+          "spread": 0.52,
+          "kanak": 0.54,
+          "bamboo": 0.54,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=170ms s=0.70 r=165ms"
+  },
+  "fx": [
+    "gain gain=-3.0dB"
+  ]
+}

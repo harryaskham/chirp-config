@@ -1,0 +1,23 @@
+{
+  "about": "Southern Taiwan Paiwan single-bore highland bamboo mouth flute (type: paiwan).",
+  "synth": {
+    "layers": [
+      {
+        "type": "paiwan",
+        "paiwan": {
+          "kind": "tjuku",
+          "dawu": 0.44,
+          "sustain": 0.66,
+          "spread": 0.48,
+          "paiwan": 0.55,
+          "bamboo": 0.56,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=6ms d=185ms s=0.80 r=175ms"
+  },
+  "fx": [
+    "gain gain=-5.1dB"
+  ]
+}

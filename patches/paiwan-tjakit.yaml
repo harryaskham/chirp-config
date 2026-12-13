@@ -1,0 +1,23 @@
+{
+  "about": "Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan).",
+  "synth": {
+    "layers": [
+      {
+        "type": "paiwan",
+        "paiwan": {
+          "kind": "tjakit",
+          "dawu": 0.44,
+          "sustain": 0.7,
+          "spread": 0.58,
+          "paiwan": 0.56,
+          "bamboo": 0.54,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=185ms s=0.76 r=185ms"
+  },
+  "fx": [
+    "gain gain=-3.5dB"
+  ]
+}

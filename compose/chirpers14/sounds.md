@@ -1733,3 +1733,16 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 - `kadazan-kulintangan`, `kadazan-sundatang`, `kadazan-sompoton`, `kadazan-turali`, `kadazan-bungkau` — North Borneo Sabah Kadazan-Dusun *Kaamatan* ensemble (`type: kadazan`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
 - `dogon-boyna`, `dogon-koro`, `dogon-gingiru`, `dogon-gomboy`, `dogon-kele` — West African Mali Bandiagara Dogon cliffside ensemble (`type: dogon`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
 - `istria-mih`, `istria-rojenice`, `istria-sopila`, `istria-shurle`, `istria-dvojnice` — Northern Adriatic Istrian peninsula *kanat* ensemble (`type: istria`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
+
+### z141 calibrated library patches (chirper-zero, pin 60adbccb — 10 patches)
+Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB` over `0.02..0.98 s`, `peak < -1.0 dB`; `libguard.py` reported `no other song changes` against 285 registered songs), deployed atomically with `chirpers14-t1 v63`:
+- `paiwan-lalingedan` (`gain -0.8dB`, cal rms `-19.00 dB`, pk `-11.99 dB`)
+- `paiwan-lubuw` (`gain -7.7dB`, cal rms `-19.04 dB`, pk `-14.24 dB`)
+- `paiwan-tjakit` (`gain -3.5dB`, cal rms `-18.95 dB`, pk `-11.02 dB`)
+- `paiwan-tjuku` (`gain -5.1dB`, cal rms `-19.01 dB`, pk `-13.00 dB`)
+- `paiwan-tjukul` (`gain -4.6dB`, cal rms `-18.97 dB`, pk `-11.79 dB`)
+- `kanak-bwanjep` (`gain -4.0dB`, cal rms `-18.99 dB`, pk `-11.17 dB`)
+- `kanak-konyi` (`gain -7.7dB`, cal rms `-19.00 dB`, pk `-14.21 dB`)
+- `kanak-puet` (`gain -0.1dB`, cal rms `-18.99 dB`, pk `-11.91 dB`)
+- `kanak-toutoute` (`gain -4.8dB`, cal rms `-18.98 dB`, pk `-12.78 dB`)
+- `kanak-weli` (`gain -3.0dB`, cal rms `-19.01 dB`, pk `-10.19 dB`)
