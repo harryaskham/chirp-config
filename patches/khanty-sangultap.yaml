@@ -1,0 +1,20 @@
+{
+  "about": "Western Siberian Ob-Ugric Khanty ceremonial swan lute (khanty/sangultap)",
+  "synth": {
+    "layers": [
+      {
+        "type": "khanty",
+        "khanty": {
+          "kind": "sangultap",
+          "surgut": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "khanty": 0.58,
+          "bite": 0.56,
+          "jugra": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

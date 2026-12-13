@@ -1,0 +1,20 @@
+{
+  "about": "Western Siberian Ob-Ugric Khanty five-string spruce boat zither (khanty/narsjux)",
+  "synth": {
+    "layers": [
+      {
+        "type": "khanty",
+        "khanty": {
+          "kind": "narsjux",
+          "surgut": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "khanty": 0.56,
+          "bite": 0.54,
+          "jugra": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

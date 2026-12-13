@@ -1,0 +1,20 @@
+{
+  "about": "Moskitia Caribbean coast Miskito mahogany hand drum (miskito/kungbi)",
+  "synth": {
+    "layers": [
+      {
+        "type": "miskito",
+        "miskito": {
+          "kind": "kungbi",
+          "moskitia": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "miskito": 0.54,
+          "bite": 0.58,
+          "bilwi": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Western Siberian Ob-Ugric Khanty carved bone jaw harp (khanty/tumran)",
+  "synth": {
+    "layers": [
+      {
+        "type": "khanty",
+        "khanty": {
+          "kind": "tumran",
+          "surgut": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "khanty": 0.6,
+          "bite": 0.62,
+          "jugra": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

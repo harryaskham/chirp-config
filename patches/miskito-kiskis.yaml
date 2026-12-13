@@ -1,0 +1,20 @@
+{
+  "about": "Moskitia Caribbean coast Miskito calabash and shell rattle (miskito/kiskis)",
+  "synth": {
+    "layers": [
+      {
+        "type": "miskito",
+        "miskito": {
+          "kind": "kiskis",
+          "moskitia": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "miskito": 0.6,
+          "bite": 0.62,
+          "bilwi": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

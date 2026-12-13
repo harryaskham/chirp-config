@@ -1,0 +1,20 @@
+{
+  "about": "Western Siberian Ob-Ugric Khanty bowed sinew spike fiddle (khanty/ninkjux)",
+  "synth": {
+    "layers": [
+      {
+        "type": "khanty",
+        "khanty": {
+          "kind": "ninkjux",
+          "surgut": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "khanty": 0.56,
+          "bite": 0.56,
+          "jugra": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}
