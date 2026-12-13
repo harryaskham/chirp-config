@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t3 v34 (live z139 pin 6a4cf67a roll; strictly instrumental, no vocals): all 10/10 live z139 instruments (wayuu kasha/totoroy/sawawa/massi/maraka and ossetia duadastanon/dala/khissin/uadyndz/kartsganag; 0 legacy z138 layers) warped through vinylradio, mediumwave, dubcast, and warpedvinyl over the asr10/jazzbrush crate.",
+  "about": "Crooked Wax t3 v35 on live z140 (pin 0f0d90e3): strictly instrumental wonky UK hip-hop showcasing all 5 live z140 ensembles \u2014 cham (saranai/chapi/kanhi/ginang), sotho (lesiba/setinkane/lekope/moropa), kadazan (sompoton/kulintangan), dogon (gingiru/boyna), and istria (dvojnice/mih) \u2014 filtered through vinylradio, mediumwave, dubcast, and warpedvinyl dust with zero vocals and zero legacy z138/z139 layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -320,50 +320,50 @@
       "score": "B3,D4,F#4,A4/0.95b@0.52 R/4.05b A3,C#4,E4,G#4/0.95b@0.52 R/4.05b G3,B3,D4,F#4/0.95b@0.52 R/4.05b F#3,A3,C#4,E4/0.95b@0.52 R/4.05b B3,D4,F#4,A4/0.95b@0.52 R/4.05b E3,G#3,B3,D4/0.95b@0.52 R/6.55b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/11.64b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/159.14b B3,D4,F#4,A4/1.1b@0.46 R/3.9b A3,C#4,E4,G#4/1.1b@0.36 R/3.9b G3,B3,D4,F#4/1.1b@0.26 R/16.9b"
     },
     {
-      "name": "velvet-ossetia-duadastanon-vinylradio",
+      "name": "velvet-cham-saranai-sotho-lesiba-vinylradio",
       "gain": "-11.4dB",
       "pan": 0.18,
       "patch": {
-        "extends": "ossetia-duadastanon",
+        "extends": "cham-saranai",
         "synth": {
           "layers": [
             {
-              "type": "ossetia",
-              "level": 0.54,
-              "ossetia": {
-                "kind": "duadastanon",
-                "tsey": 0.32,
+              "type": "cham",
+              "level": 0.52,
+              "cham": {
+                "kind": "saranai",
+                "panduranga": 0.32,
                 "sustain": 0.4,
                 "spread": 0.5,
-                "ossetia": 0.46,
-                "bite": 0.42,
-                "fandir": 0.54
+                "cham": 0.46,
+                "bamboo": 0.54,
+                "bite": 0.4
               }
             },
             {
-              "type": "wayuu",
-              "level": 0.38,
-              "wayuu": {
-                "kind": "totoroy",
-                "guajira": 0.32,
+              "type": "sotho",
+              "level": 0.4,
+              "sotho": {
+                "kind": "lesiba",
+                "maluti": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "wayuu": 0.46,
-                "bite": 0.42,
-                "yotojoro": 0.54
+                "sotho": 0.46,
+                "quill": 0.54,
+                "bite": 0.4
               }
             },
             {
-              "type": "ossetia",
+              "type": "cham",
               "level": 0.34,
-              "ossetia": {
-                "kind": "dala",
-                "tsey": 0.32,
+              "cham": {
+                "kind": "chapi",
+                "panduranga": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "ossetia": 0.46,
-                "bite": 0.42,
-                "fandir": 0.54
+                "cham": 0.46,
+                "bamboo": 0.54,
+                "bite": 0.4
               }
             }
           ],
@@ -408,37 +408,37 @@
       "score": "R/35.56b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/7.48b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/109.48b F#4/0.48b@0.68 R/7.52b G#4/0.48b@0.68 R/7.52b D4/0.48b@0.68 R/8.2b C#4/0.48b@0.68 R/7.52b A#4/0.48b@0.68 R/7.52b F#4/0.48b@0.68 R/29.28b"
     },
     {
-      "name": "velvet-wayuu-sawawa-chop",
+      "name": "velvet-kadazan-sompoton-istria-dvojnice-chop",
       "gain": "-10.4dB",
       "pan": 0.26,
       "patch": {
-        "extends": "wayuu-sawawa",
+        "extends": "kadazan-sompoton",
         "synth": {
           "layers": [
             {
-              "type": "wayuu",
+              "type": "kadazan",
               "level": 0.54,
-              "wayuu": {
-                "kind": "sawawa",
-                "guajira": 0.28,
+              "kadazan": {
+                "kind": "sompoton",
+                "kinabalu": 0.28,
                 "sustain": 0.42,
                 "spread": 0.54,
-                "wayuu": 0.46,
+                "kadazan": 0.46,
                 "bite": 0.42,
-                "yotojoro": 0.54
+                "sabah": 0.54
               }
             },
             {
-              "type": "ossetia",
+              "type": "istria",
               "level": 0.36,
-              "ossetia": {
-                "kind": "khissin",
-                "tsey": 0.28,
+              "istria": {
+                "kind": "dvojnice",
+                "pazin": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "ossetia": 0.44,
+                "istria": 0.44,
                 "bite": 0.42,
-                "fandir": 0.54
+                "kanat": 0.54
               }
             }
           ],
@@ -453,37 +453,37 @@
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/110.104b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "velvet-wayuu-massi-mediumwave",
+      "name": "velvet-sotho-setinkane-istria-mih-mediumwave",
       "gain": "-12.6dB",
       "pan": -0.16,
       "patch": {
-        "extends": "wayuu-massi",
+        "extends": "sotho-setinkane",
         "synth": {
           "layers": [
             {
-              "type": "wayuu",
+              "type": "sotho",
               "level": 0.54,
-              "wayuu": {
-                "kind": "massi",
-                "guajira": 0.3,
+              "sotho": {
+                "kind": "setinkane",
+                "maluti": 0.3,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "wayuu": 0.46,
-                "bite": 0.44,
-                "yotojoro": 0.54
+                "sotho": 0.46,
+                "quill": 0.54,
+                "bite": 0.42
               }
             },
             {
-              "type": "ossetia",
+              "type": "istria",
               "level": 0.4,
-              "ossetia": {
-                "kind": "uadyndz",
-                "tsey": 0.3,
+              "istria": {
+                "kind": "mih",
+                "pazin": 0.3,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "ossetia": 0.44,
-                "bite": 0.44,
-                "fandir": 0.54
+                "istria": 0.44,
+                "bite": 0.42,
+                "kanat": 0.54
               }
             }
           ],
@@ -529,37 +529,37 @@
       "score": "R/136b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/80.4b"
     },
     {
-      "name": "velvet-ossetia-dala-maraka-dubcast",
+      "name": "velvet-cham-kanhi-sotho-lekope-dubcast",
       "gain": "-11.2dB",
       "pan": 0.22,
       "patch": {
-        "extends": "ossetia-dala",
+        "extends": "cham-kanhi",
         "synth": {
           "layers": [
             {
-              "type": "ossetia",
+              "type": "cham",
               "level": 0.52,
-              "ossetia": {
-                "kind": "dala",
-                "tsey": 0.3,
+              "cham": {
+                "kind": "kanhi",
+                "panduranga": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "ossetia": 0.46,
-                "bite": 0.44,
-                "fandir": 0.52
+                "cham": 0.46,
+                "bamboo": 0.52,
+                "bite": 0.42
               }
             },
             {
-              "type": "wayuu",
+              "type": "sotho",
               "level": 0.44,
-              "wayuu": {
-                "kind": "maraka",
-                "guajira": 0.3,
+              "sotho": {
+                "kind": "lekope",
+                "maluti": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "wayuu": 0.46,
-                "bite": 0.44,
-                "yotojoro": 0.52
+                "sotho": 0.46,
+                "quill": 0.52,
+                "bite": 0.42
               }
             }
           ],
@@ -718,37 +718,37 @@
       "score": "R/94b B4,F#5/3b@0.46 R/9b C#5,G#5/3b@0.46 R/9b A4,E5/3b@0.46 R/9b B4,D5/2.6b@0.46 R/111.4b B4,F#5/7.5b@0.22 R/20.5b"
     },
     {
-      "name": "velvet-ossetia-kartsganag-chop",
+      "name": "velvet-dogon-gingiru-kadazan-kulintangan-chop",
       "gain": "+12.0dB",
       "pan": 0.24,
       "patch": {
-        "extends": "ossetia-kartsganag",
+        "extends": "dogon-gingiru",
         "synth": {
           "layers": [
             {
-              "type": "ossetia",
+              "type": "dogon",
               "level": 0.54,
-              "ossetia": {
-                "kind": "kartsganag",
-                "tsey": 0.28,
+              "dogon": {
+                "kind": "gingiru",
+                "bandiagara": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "ossetia": 0.46,
-                "bite": 0.44,
-                "fandir": 0.54
+                "dogon": 0.46,
+                "bite": 0.42,
+                "sanga": 0.54
               }
             },
             {
-              "type": "wayuu",
+              "type": "kadazan",
               "level": 0.42,
-              "wayuu": {
-                "kind": "maraka",
-                "guajira": 0.28,
+              "kadazan": {
+                "kind": "kulintangan",
+                "kinabalu": 0.28,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "wayuu": 0.46,
-                "bite": 0.44,
-                "yotojoro": 0.54
+                "kadazan": 0.46,
+                "bite": 0.42,
+                "sabah": 0.54
               }
             }
           ],
@@ -807,7 +807,7 @@
       "score": "R/35.25b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/8.87b G#2/0.85b@0.48 R/11.15b B2/0.85b@0.48 R/11.15b F#2/0.85b@0.48 R/74.4b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b A2/0.38b@0.52 R/28.87b"
     },
     {
-      "name": "velvet-wayuu-kasha-ossetia-swampchop",
+      "name": "velvet-dogon-boyna-sotho-moropa-swampchop",
       "gain": "-6.6dB",
       "pan": 0.24,
       "auto": {
@@ -845,18 +845,18 @@
         }
       },
       "patch": {
-        "extends": "wayuu-kasha",
+        "extends": "dogon-boyna",
         "synth": {
           "layers": [
             {
-              "type": "wayuu",
-              "level": 0.52,
-              "wayuu": {
-                "kind": "kasha",
-                "guajira": 0.46,
+              "type": "dogon",
+              "level": 0.5,
+              "dogon": {
+                "kind": "boyna",
+                "bandiagara": 0.46,
                 "sustain": 0.38,
                 "spread": 0.46,
-                "wayuu": {
+                "dogon": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -866,18 +866,18 @@
                   ]
                 },
                 "bite": 0.42,
-                "yotojoro": 0.5
+                "sanga": 0.5
               }
             },
             {
-              "type": "ossetia",
+              "type": "sotho",
               "level": 0.44,
-              "ossetia": {
-                "kind": "duadastanon",
-                "tsey": 0.46,
+              "sotho": {
+                "kind": "moropa",
+                "maluti": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "ossetia": {
+                "sotho": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -886,8 +886,29 @@
                     }
                   ]
                 },
-                "bite": 0.42,
-                "fandir": 0.5
+                "quill": 0.5,
+                "bite": 0.4
+              }
+            },
+            {
+              "type": "cham",
+              "level": 0.36,
+              "cham": {
+                "kind": "ginang",
+                "panduranga": 0.46,
+                "sustain": 0.38,
+                "spread": 0.44,
+                "cham": {
+                  "value": 0.36,
+                  "mod": [
+                    {
+                      "src": "auto.sw",
+                      "amount": 0.18
+                    }
+                  ]
+                },
+                "bamboo": 0.5,
+                "bite": 0.4
               }
             }
           ],

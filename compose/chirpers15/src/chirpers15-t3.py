@@ -619,10 +619,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t3 v34 (live z139 pin 6a4cf67a roll; strictly instrumental, no vocals): "
-            "all 10/10 live z139 instruments (wayuu kasha/totoroy/sawawa/massi/maraka and ossetia "
-            "duadastanon/dala/khissin/uadyndz/kartsganag; 0 legacy z138 layers) warped through "
-            "vinylradio, mediumwave, dubcast, and warpedvinyl over the asr10/jazzbrush crate."
+            "Crooked Wax t3 v35 on live z140 (pin 0f0d90e3): strictly instrumental wonky UK hip-hop "
+            "showcasing all 5 live z140 ensembles — cham (saranai/chapi/kanhi/ginang), sotho "
+            "(lesiba/setinkane/lekope/moropa), kadazan (sompoton/kulintangan), dogon (gingiru/boyna), "
+            "and istria (dvojnice/mih) — filtered through vinylradio, mediumwave, dubcast, and "
+            "warpedvinyl dust with zero vocals and zero legacy z138/z139 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -780,16 +781,16 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-ossetia-duadastanon-vinylradio",
+                "name": "velvet-cham-saranai-sotho-lesiba-vinylradio",
                 "gain": "-11.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "ossetia-duadastanon",
+                    "extends": "cham-saranai",
                     "synth": {
                         "layers": [
-                            {"type": "ossetia", "level": 0.54, "ossetia": {"kind": "duadastanon", "tsey": 0.32, "sustain": 0.40, "spread": 0.50, "ossetia": 0.46, "bite": 0.42, "fandir": 0.54}},
-                            {"type": "wayuu", "level": 0.38, "wayuu": {"kind": "totoroy", "guajira": 0.32, "sustain": 0.40, "spread": 0.48, "wayuu": 0.46, "bite": 0.42, "yotojoro": 0.54}},
-                            {"type": "ossetia", "level": 0.34, "ossetia": {"kind": "dala", "tsey": 0.32, "sustain": 0.40, "spread": 0.48, "ossetia": 0.46, "bite": 0.42, "fandir": 0.54}},
+                            {"type": "cham", "level": 0.52, "cham": {"kind": "saranai", "panduranga": 0.32, "sustain": 0.40, "spread": 0.50, "cham": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "sotho", "level": 0.40, "sotho": {"kind": "lesiba", "maluti": 0.32, "sustain": 0.40, "spread": 0.48, "sotho": 0.46, "quill": 0.54, "bite": 0.40}},
+                            {"type": "cham", "level": 0.34, "cham": {"kind": "chapi", "panduranga": 0.32, "sustain": 0.40, "spread": 0.48, "cham": 0.46, "bamboo": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -819,15 +820,15 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-wayuu-sawawa-chop",
+                "name": "velvet-kadazan-sompoton-istria-dvojnice-chop",
                 "gain": "-10.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "wayuu-sawawa",
+                    "extends": "kadazan-sompoton",
                     "synth": {
                         "layers": [
-                            {"type": "wayuu", "level": 0.54, "wayuu": {"kind": "sawawa", "guajira": 0.28, "sustain": 0.42, "spread": 0.54, "wayuu": 0.46, "bite": 0.42, "yotojoro": 0.54}},
-                            {"type": "ossetia", "level": 0.36, "ossetia": {"kind": "khissin", "tsey": 0.28, "sustain": 0.40, "spread": 0.54, "ossetia": 0.44, "bite": 0.42, "fandir": 0.54}},
+                            {"type": "kadazan", "level": 0.54, "kadazan": {"kind": "sompoton", "kinabalu": 0.28, "sustain": 0.42, "spread": 0.54, "kadazan": 0.46, "bite": 0.42, "sabah": 0.54}},
+                            {"type": "istria", "level": 0.36, "istria": {"kind": "dvojnice", "pazin": 0.28, "sustain": 0.40, "spread": 0.54, "istria": 0.44, "bite": 0.42, "kanat": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -840,15 +841,15 @@ def build_song() -> dict:
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-wayuu-massi-mediumwave",
+                "name": "velvet-sotho-setinkane-istria-mih-mediumwave",
                 "gain": "-12.6dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "wayuu-massi",
+                    "extends": "sotho-setinkane",
                     "synth": {
                         "layers": [
-                            {"type": "wayuu", "level": 0.54, "wayuu": {"kind": "massi", "guajira": 0.30, "sustain": 0.40, "spread": 0.52, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.54}},
-                            {"type": "ossetia", "level": 0.40, "ossetia": {"kind": "uadyndz", "tsey": 0.30, "sustain": 0.38, "spread": 0.52, "ossetia": 0.44, "bite": 0.44, "fandir": 0.54}},
+                            {"type": "sotho", "level": 0.54, "sotho": {"kind": "setinkane", "maluti": 0.30, "sustain": 0.40, "spread": 0.52, "sotho": 0.46, "quill": 0.54, "bite": 0.42}},
+                            {"type": "istria", "level": 0.40, "istria": {"kind": "mih", "pazin": 0.30, "sustain": 0.38, "spread": 0.52, "istria": 0.44, "bite": 0.42, "kanat": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -879,15 +880,15 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-ossetia-dala-maraka-dubcast",
+                "name": "velvet-cham-kanhi-sotho-lekope-dubcast",
                 "gain": "-11.2dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "ossetia-dala",
+                    "extends": "cham-kanhi",
                     "synth": {
                         "layers": [
-                            {"type": "ossetia", "level": 0.52, "ossetia": {"kind": "dala", "tsey": 0.30, "sustain": 0.40, "spread": 0.54, "ossetia": 0.46, "bite": 0.44, "fandir": 0.52}},
-                            {"type": "wayuu", "level": 0.44, "wayuu": {"kind": "maraka", "guajira": 0.30, "sustain": 0.38, "spread": 0.54, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.52}},
+                            {"type": "cham", "level": 0.52, "cham": {"kind": "kanhi", "panduranga": 0.30, "sustain": 0.40, "spread": 0.54, "cham": 0.46, "bamboo": 0.52, "bite": 0.42}},
+                            {"type": "sotho", "level": 0.44, "sotho": {"kind": "lekope", "maluti": 0.30, "sustain": 0.38, "spread": 0.54, "sotho": 0.46, "quill": 0.52, "bite": 0.42}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -967,15 +968,15 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-ossetia-kartsganag-chop",
+                "name": "velvet-dogon-gingiru-kadazan-kulintangan-chop",
                 "gain": "+12.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "ossetia-kartsganag",
+                    "extends": "dogon-gingiru",
                     "synth": {
                         "layers": [
-                            {"type": "ossetia", "level": 0.54, "ossetia": {"kind": "kartsganag", "tsey": 0.28, "sustain": 0.40, "spread": 0.54, "ossetia": 0.46, "bite": 0.44, "fandir": 0.54}},
-                            {"type": "wayuu", "level": 0.42, "wayuu": {"kind": "maraka", "guajira": 0.28, "sustain": 0.40, "spread": 0.52, "wayuu": 0.46, "bite": 0.44, "yotojoro": 0.54}},
+                            {"type": "dogon", "level": 0.54, "dogon": {"kind": "gingiru", "bandiagara": 0.28, "sustain": 0.40, "spread": 0.54, "dogon": 0.46, "bite": 0.42, "sanga": 0.54}},
+                            {"type": "kadazan", "level": 0.42, "kadazan": {"kind": "kulintangan", "kinabalu": 0.28, "sustain": 0.40, "spread": 0.52, "kadazan": 0.46, "bite": 0.42, "sabah": 0.54}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
@@ -1019,16 +1020,17 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-wayuu-kasha-ossetia-swampchop",
+                "name": "velvet-dogon-boyna-sotho-moropa-swampchop",
                 "gain": "-6.6dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (30, 0.74), (94, 0.78), (136, 0.90), (196, 0.74), (244, 0.20), (272, 0.12)])}},
                 "patch": {
-                    "extends": "wayuu-kasha",
+                    "extends": "dogon-boyna",
                     "synth": {
                         "layers": [
-                            {"type": "wayuu", "level": 0.52, "wayuu": {"kind": "kasha", "guajira": 0.46, "sustain": 0.38, "spread": 0.46, "wayuu": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "yotojoro": 0.50}},
-                            {"type": "ossetia", "level": 0.44, "ossetia": {"kind": "duadastanon", "tsey": 0.46, "sustain": 0.38, "spread": 0.44, "ossetia": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.42, "fandir": 0.50}},
+                            {"type": "dogon", "level": 0.50, "dogon": {"kind": "boyna", "bandiagara": 0.46, "sustain": 0.38, "spread": 0.46, "dogon": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "sanga": 0.50}},
+                            {"type": "sotho", "level": 0.44, "sotho": {"kind": "moropa", "maluti": 0.46, "sustain": 0.38, "spread": 0.44, "sotho": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "quill": 0.50, "bite": 0.40}},
+                            {"type": "cham", "level": 0.36, "cham": {"kind": "ginang", "panduranga": 0.46, "sustain": 0.38, "spread": 0.44, "cham": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
