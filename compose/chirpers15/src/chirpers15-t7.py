@@ -423,10 +423,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t7 v29 on live z142 (pin 107e6b6a): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z142 ensembles — lepcha (tungbuk/pumtong/nibryok/tangdyar/sutsang), "
-            "tboli (tnonggong/hegalong/sludoy/sloli/kumbing), and bribri "
-            "(sabak/tsuk/duru/skak/surayum) — razor-choked through warpedvinyl, genloss, "
+            "Crooked Wax t7 v30 on live z143 (pin 4e2bc9e7): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z143 ensembles — kachin (bawm/dumba/tengna/sumpyi/munggu), "
+            "khanty (toropsjux/narsjux/sangultap/ninkjux/tumran), and miskito "
+            "(kungbi/lunku/inmpata/bra/kiskis) — razor-choked through warpedvinyl, genloss, "
             "and cassette404 with zero vocals and zero legacy layers."
         ),
         "event_stable": True,
@@ -455,15 +455,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-bribri-sabak-lepcha-tangdyar-thump",
+                "name": "sump-miskito-kungbi-kachin-bawm-thump",
                 "gain": "-5.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "lepcha-tangdyar",
+                    "extends": "kachin-bawm",
                     "synth": {
                         "layers": [
-                            {"type": "bribri", "level": 0.70, "bribri": {"kind": "sabak", "talamanca": 0.48, "sustain": 0.26, "spread": 0.20, "bribri": 0.50, "bite": 0.48, "awapa": 0.54}},
-                            {"type": "lepcha", "level": 0.42, "lepcha": {"kind": "tangdyar", "dzongu": 0.28, "sustain": 0.24, "spread": 0.28, "lepcha": 0.50, "bamboo": 0.56, "bite": 0.46}},
+                            {"type": "miskito", "level": 0.70, "miskito": {"kind": "kungbi", "moskitia": 0.48, "sustain": 0.26, "spread": 0.20, "miskito": 0.50, "bite": 0.48, "bilwi": 0.54}},
+                            {"type": "kachin", "level": 0.42, "kachin": {"kind": "bawm", "manau": 0.28, "sustain": 0.24, "spread": 0.28, "kachin": 0.50, "bamboo": 0.56, "bite": 0.46}},
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
@@ -504,7 +504,7 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "tboli", "level": 0.38, "tboli": {"kind": "tnonggong", "sebu": 0.28, "sustain": 0.30, "spread": 0.44, "tboli": 0.50, "bite": 0.46, "cotabato": 0.56}},
+                            {"type": "khanty", "level": 0.38, "khanty": {"kind": "toropsjux", "surgut": 0.28, "sustain": 0.30, "spread": 0.44, "khanty": 0.50, "bite": 0.46, "jugra": 0.56}},
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -538,15 +538,15 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-bribri-surayum-lepcha-sutsang-knock",
+                "name": "sump-miskito-kiskis-kachin-munggu-knock",
                 "gain": "-5.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "lepcha-sutsang",
+                    "extends": "kachin-munggu",
                     "synth": {
                         "layers": [
-                            {"type": "bribri", "level": 0.64, "bribri": {"kind": "surayum", "talamanca": 0.46, "sustain": 0.26, "spread": 0.38, "bribri": 0.50, "bite": 0.46, "awapa": 0.52}},
-                            {"type": "lepcha", "level": 0.42, "lepcha": {"kind": "sutsang", "dzongu": 0.28, "sustain": 0.24, "spread": 0.42, "lepcha": 0.50, "bamboo": 0.54, "bite": 0.48}},
+                            {"type": "miskito", "level": 0.64, "miskito": {"kind": "kiskis", "moskitia": 0.46, "sustain": 0.26, "spread": 0.38, "miskito": 0.50, "bite": 0.46, "bilwi": 0.52}},
+                            {"type": "kachin", "level": 0.42, "kachin": {"kind": "munggu", "manau": 0.28, "sustain": 0.24, "spread": 0.42, "kachin": 0.50, "bamboo": 0.54, "bite": 0.48}},
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
@@ -586,16 +586,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-lepcha-tungbuk-tboli-hegalong-choke",
+                "name": "razor-kachin-tengna-khanty-narsjux-choke",
                 "gain": "-5.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
                 "patch": {
-                    "extends": "lepcha-tungbuk",
+                    "extends": "kachin-tengna",
                     "synth": {
                         "layers": [
-                            {"type": "lepcha", "level": 0.60, "lepcha": {"kind": "tungbuk", "dzongu": 0.30, "sustain": 0.50, "spread": 0.46, "lepcha": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "tboli", "level": 0.44, "tboli": {"kind": "hegalong", "sebu": 0.30, "sustain": 0.48, "spread": 0.46, "tboli": 0.46, "bite": 0.42, "cotabato": 0.54}},
+                            {"type": "kachin", "level": 0.60, "kachin": {"kind": "tengna", "manau": 0.30, "sustain": 0.50, "spread": 0.46, "kachin": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "khanty", "level": 0.44, "khanty": {"kind": "narsjux", "surgut": 0.30, "sustain": 0.48, "spread": 0.46, "khanty": 0.46, "bite": 0.42, "jugra": 0.54}},
                         ],
                         "amp": "a=3ms d=135ms s=0.92 r=62ms",
                     },
@@ -608,15 +608,15 @@ def build_song() -> dict:
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-lepcha-pumtong-tboli-kumbing-ghost",
+                "name": "razor-kachin-dumba-khanty-tumran-ghost",
                 "gain": "-4.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "lepcha-pumtong",
+                    "extends": "kachin-dumba",
                     "synth": {
                         "layers": [
-                            {"type": "lepcha", "level": 0.60, "lepcha": {"kind": "pumtong", "dzongu": 0.30, "sustain": 0.50, "spread": 0.50, "lepcha": 0.46, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "tboli", "level": 0.44, "tboli": {"kind": "kumbing", "sebu": 0.30, "sustain": 0.48, "spread": 0.50, "tboli": 0.46, "bite": 0.42, "cotabato": 0.54}},
+                            {"type": "kachin", "level": 0.60, "kachin": {"kind": "dumba", "manau": 0.30, "sustain": 0.50, "spread": 0.50, "kachin": 0.46, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "khanty", "level": 0.44, "khanty": {"kind": "tumran", "surgut": 0.30, "sustain": 0.48, "spread": 0.50, "khanty": 0.46, "bite": 0.42, "jugra": 0.54}},
                         ],
                         "amp": "a=4ms d=140ms s=0.88 r=62ms",
                     },
@@ -629,16 +629,16 @@ def build_song() -> dict:
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-tboli-sludoy-bribri-skak-bark",
+                "name": "razor-khanty-sangultap-miskito-inmpata-bark",
                 "gain": "-4.8dB",
                 "pan": -0.20,
                 "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
-                    "extends": "lepcha-nibryok",
+                    "extends": "kachin-sumpyi",
                     "synth": {
                         "layers": [
-                            {"type": "tboli", "level": 0.60, "tboli": {"kind": "sludoy", "sebu": 0.28, "sustain": 0.46, "spread": 0.48, "tboli": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.44, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.44, "bribri": {"kind": "skak", "talamanca": 0.28, "sustain": 0.44, "spread": 0.48, "bribri": 0.46, "bite": 0.44, "awapa": 0.54}},
+                            {"type": "khanty", "level": 0.60, "khanty": {"kind": "sangultap", "surgut": 0.28, "sustain": 0.46, "spread": 0.48, "khanty": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.44, "jugra": 0.56}},
+                            {"type": "miskito", "level": 0.44, "miskito": {"kind": "inmpata", "moskitia": 0.28, "sustain": 0.44, "spread": 0.48, "miskito": 0.46, "bite": 0.44, "bilwi": 0.54}},
                         ],
                         "amp": "a=3ms d=130ms s=0.88 r=62ms",
                     },
@@ -651,15 +651,15 @@ def build_song() -> dict:
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-bribri-duru-lepcha-nibryok-sob",
+                "name": "razor-miskito-lunku-kachin-sumpyi-sob",
                 "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "lepcha-nibryok",
+                    "extends": "kachin-sumpyi",
                     "synth": {
                         "layers": [
-                            {"type": "bribri", "level": 0.56, "bribri": {"kind": "duru", "talamanca": 0.30, "sustain": 0.48, "spread": 0.48, "bribri": 0.46, "bite": 0.44, "awapa": 0.52}},
-                            {"type": "lepcha", "level": 0.44, "lepcha": {"kind": "nibryok", "dzongu": 0.30, "sustain": 0.46, "spread": 0.48, "lepcha": 0.46, "bamboo": 0.52, "bite": 0.44}},
+                            {"type": "miskito", "level": 0.56, "miskito": {"kind": "lunku", "moskitia": 0.30, "sustain": 0.48, "spread": 0.48, "miskito": 0.46, "bite": 0.44, "bilwi": 0.52}},
+                            {"type": "kachin", "level": 0.44, "kachin": {"kind": "sumpyi", "manau": 0.30, "sustain": 0.46, "spread": 0.48, "kachin": 0.46, "bamboo": 0.52, "bite": 0.44}},
                         ],
                         "amp": "a=3ms d=130ms s=0.90 r=62ms",
                     },
@@ -672,15 +672,15 @@ def build_song() -> dict:
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-bribri-tsuk-tboli-sloli",
+                "name": "razor-miskito-bra-khanty-ninkjux",
                 "gain": "-4.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "lepcha-pumtong",
+                    "extends": "kachin-dumba",
                     "synth": {
                         "layers": [
-                            {"type": "bribri", "level": 0.58, "bribri": {"kind": "tsuk", "talamanca": 0.28, "sustain": 0.44, "spread": 0.48, "bribri": 0.46, "bite": 0.44, "awapa": 0.54}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "sloli", "sebu": 0.28, "sustain": 0.44, "spread": 0.48, "tboli": 0.46, "bite": 0.44, "cotabato": 0.54}},
+                            {"type": "miskito", "level": 0.58, "miskito": {"kind": "bra", "moskitia": 0.28, "sustain": 0.44, "spread": 0.48, "miskito": 0.46, "bite": 0.44, "bilwi": 0.54}},
+                            {"type": "khanty", "level": 0.46, "khanty": {"kind": "ninkjux", "surgut": 0.28, "sustain": 0.44, "spread": 0.48, "khanty": 0.46, "bite": 0.44, "jugra": 0.54}},
                         ],
                         "amp": "a=3ms d=125ms s=0.88 r=62ms",
                     },
@@ -749,16 +749,16 @@ def build_song() -> dict:
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-lepcha-sutsang-tboli-hegalong-sumpecho",
+                "name": "razor-kachin-munggu-khanty-narsjux-sumpecho",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
                 "patch": {
-                    "extends": "lepcha-sutsang",
+                    "extends": "kachin-munggu",
                     "synth": {
                         "layers": [
-                            {"type": "lepcha", "level": 0.52, "lepcha": {"kind": "sutsang", "dzongu": 0.28, "sustain": 0.42, "spread": 0.46, "lepcha": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bamboo": 0.54, "bite": 0.40}},
-                            {"type": "tboli", "level": 0.44, "tboli": {"kind": "hegalong", "sebu": 0.46, "sustain": 0.42, "spread": 0.44, "tboli": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "cotabato": 0.54}},
+                            {"type": "kachin", "level": 0.52, "kachin": {"kind": "munggu", "manau": 0.28, "sustain": 0.42, "spread": 0.46, "kachin": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "khanty", "level": 0.44, "khanty": {"kind": "narsjux", "surgut": 0.46, "sustain": 0.42, "spread": 0.44, "khanty": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "jugra": 0.54}},
                         ],
                         "amp": "a=3ms d=165ms s=0.58 r=180ms",
                     },
