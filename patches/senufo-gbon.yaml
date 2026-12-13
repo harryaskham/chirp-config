@@ -1,0 +1,20 @@
+{
+  "about": "Northern Cote d'Ivoire Senufo calabash bridge harp (senufo/gbon)",
+  "synth": {
+    "layers": [
+      {
+        "type": "senufo",
+        "senufo": {
+          "kind": "gbon",
+          "korhogo": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "senufo": 0.58,
+          "bite": 0.56,
+          "poro": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

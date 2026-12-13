@@ -1,0 +1,20 @@
+{
+  "about": "Northern Cote d'Ivoire Senufo ceremonial bass drum (senufo/pinge)",
+  "synth": {
+    "layers": [
+      {
+        "type": "senufo",
+        "senufo": {
+          "kind": "pinge",
+          "korhogo": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "senufo": 0.54,
+          "bite": 0.58,
+          "poro": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

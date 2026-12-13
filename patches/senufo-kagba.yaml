@@ -1,0 +1,20 @@
+{
+  "about": "Northern Cote d'Ivoire Senufo cane and gourd ceremonial horn (senufo/kagba)",
+  "synth": {
+    "layers": [
+      {
+        "type": "senufo",
+        "senufo": {
+          "kind": "kagba",
+          "korhogo": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "senufo": 0.56,
+          "bite": 0.56,
+          "poro": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}
