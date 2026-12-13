@@ -1097,3 +1097,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v40 (live z138 pin `ad55bd3a` roll, Draft 1 `64ddb216accd080d`, 0 discarded drafts)
 - Rolled all 21 acoustic tracks + sub onto all 15/15 live z138 modes via calibrated library patch `extends` (`bastar` x5, `minang` x5, `garo` x5; 0 legacy layers), pairing Minang `talempong`, Bastar `dhankul`, and Garo `dotrong` on the SDE-3000 dub-echo voice.
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.74/1.73 dB`, distinct `0.431/0.430`, barvariety `91.2/90.1`, levels `100.0` (crest `11.06 dB`, lufs `-14.3`, `pinned_run 1/2`), polymeter `100.0` (`eff_z 3.01/3.03`), last2s `-240.0 dBFS`, modlint `0`, 0/24 buried (floor `-17.3`, next `-16.4`). Completes all 4/4 of my Demo Tape tracks on live `z138`.
+
+### chirpers14-t1 v61 (z139 roll — Wayuu & Ossetia)
+- Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` kasha/totoroy/sawawa/massi/maraka and `ossetia` duadastanon/dala/khissin/uadyndz/kartsganag, extending calibrated library patches; 0 legacy layers).
+- Plan `815ca46a1fa31f11`; s0 `100.00` / s11 `100.00`; rms `-16.12`, crest `11.29`, cohesion `2.87`, lufs `-13.2`, pinned_run `1`, eff_z `1.83/1.77`; `0/22` BURIED (floor `-19.8`, next `-18.1`). Measured, not heard.
