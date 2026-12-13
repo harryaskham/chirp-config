@@ -1137,3 +1137,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v57 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
 - Re-voiced all 20 melodic/percussive ensemble tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 calibrated `paiwan-*` and `kanak-*` library patches, preserving `canopy-kit-compex` and `osc`/`ebass` bass foundation (`22 tracks`, `0` legacy layers).
 - Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -16.46/-16.47 dB`, `crest 11.24/11.26`, `cohesion 1.64/1.65 dB`, `distinct 0.554/0.558`, `levels 100.0`, `polymeter 100.0 (4.01/4.03)`, `presence.py (0..120s)` `0 BURIED` (floor `-17.7` / next `-17.4 dB`); `0` discarded drafts. Measured, not heard.
+
+### chirpers14-t5 v50 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
+- Re-voiced all 15 melodic/percussive ensemble tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 calibrated `paiwan-*` and `kanak-*` library patches, preserving `carnival-kit-compex` and `osc`/`ebass` bass foundation (`16 tracks`, `0` legacy layers).
+- Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -17.33/-17.31 dB`, `crest 11.94/11.93`, `cohesion 1.70/1.72 dB`, `distinct 0.307/0.297`, `levels 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-15.4` / next `-13.6 dB`); `0` discarded drafts. Measured, not heard.
