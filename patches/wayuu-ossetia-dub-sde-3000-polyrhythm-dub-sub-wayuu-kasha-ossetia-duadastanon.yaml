@@ -1,0 +1,51 @@
+{
+ "about": "Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) BANKED by tools/patchbank.py (13 Dec 2026) from Wayuu & Ossetia Dub \u2014 SDE-3000 Polyrhythm v41 (track dub-sub-wayuu-kasha-ossetia-duadastanon): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7
+   },
+   {
+    "ebass": {
+     "growl": 0.14,
+     "tone": 0.34
+    },
+    "level": 0.45,
+    "type": "ebass"
+   },
+   {
+    "level": 0.34,
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.48,
+     "guajira": 0.4,
+     "spread": 0.34,
+     "sustain": 0.6,
+     "wayuu": 0.5,
+     "yotojoro": 0.56
+    }
+   },
+   {
+    "level": 0.34,
+    "ossetia": {
+     "bite": 0.48,
+     "fandir": 0.56,
+     "ossetia": 0.5,
+     "spread": 0.34,
+     "sustain": 0.6,
+     "tsey": 0.4
+    },
+    "type": "ossetia"
+   }
+  ]
+ }
+}
