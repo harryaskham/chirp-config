@@ -1,0 +1,42 @@
+{
+ "about": "Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Paiwan, Komi, Kanak & Senufo v50 (track carnival-komi-chipsan-paiwan-lubuw-duel): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-7.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "komi": {
+     "bite": 0.56,
+     "kind": "chipsan",
+     "sustain": 0.66
+    },
+    "level": 0.54,
+    "type": "komi"
+   },
+   {
+    "level": 0.48,
+    "paiwan": {
+     "bamboo": 0.54,
+     "kind": "lubuw",
+     "paiwan": 0.56,
+     "spread": 0.52,
+     "sustain": 0.66
+    },
+    "type": "paiwan"
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "about": "Melanesian New Caledonia Kanak folded niaouli-bark ceremonial clapper (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from C-Minor Dub & 2-Step \u2014 Paiwan, Komi, Kanak & Senufo v43 (track dub-kanak-weli-komi-sharkan-shimmer): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-3.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.7
+  },
+  "layers": [
+   {
+    "kanak": {
+     "bamboo": 0.54,
+     "kanak": 0.56,
+     "kind": "weli",
+     "spread": 0.52,
+     "sustain": 0.66
+    },
+    "level": 0.54,
+    "type": "kanak"
+   },
+   {
+    "komi": {
+     "bite": 0.56,
+     "kind": "sharkan",
+     "sustain": 0.66
+    },
+    "level": 0.48,
+    "type": "komi"
+   }
+  ]
+ }
+}

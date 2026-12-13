@@ -1,0 +1,42 @@
+{
+ "about": "Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Paiwan, Komi, Kanak & Senufo v57 (track canopy-kanak-toutoute-senufo-jegele): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "kanak": {
+     "bamboo": 0.54,
+     "kanak": 0.56,
+     "kind": "toutoute",
+     "spread": 0.52,
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "kanak"
+   },
+   {
+    "level": 0.46,
+    "senufo": {
+     "bite": 0.56,
+     "kind": "jegele",
+     "sustain": 0.66
+    },
+    "type": "senufo"
+   }
+  ]
+ }
+}

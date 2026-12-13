@@ -1,0 +1,51 @@
+{
+ "about": "Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from C-Minor Dub & 2-Step \u2014 Paiwan, Komi, Kanak & Senufo v43 (track dub-sub-senufo-pinge-komi-brunghan): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7
+   },
+   {
+    "ebass": {
+     "growl": 0.14,
+     "tone": 0.34
+    },
+    "level": 0.45,
+    "type": "ebass"
+   },
+   {
+    "level": 0.34,
+    "senufo": {
+     "bite": 0.56,
+     "spread": 0.22,
+     "sustain": 0.66
+    },
+    "type": "senufo"
+   },
+   {
+    "komi": {
+     "bite": 0.56,
+     "spread": 0.22,
+     "sustain": 0.66
+    },
+    "level": 0.34,
+    "type": "komi"
+   }
+  ]
+ }
+}

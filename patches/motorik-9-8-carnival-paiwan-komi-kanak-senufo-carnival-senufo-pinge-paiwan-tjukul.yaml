@@ -1,0 +1,41 @@
+{
+ "about": "Southern Taiwan Paiwan hollowed-camphor ceremonial mortar drum (type: paiwan). BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Paiwan, Komi, Kanak & Senufo v50 (track carnival-senufo-pinge-paiwan-tjukul): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.6dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "senufo": {
+     "bite": 0.56,
+     "sustain": 0.66
+    },
+    "type": "senufo"
+   },
+   {
+    "level": 0.48,
+    "paiwan": {
+     "bamboo": 0.54,
+     "kind": "tjukul",
+     "paiwan": 0.56,
+     "spread": 0.52,
+     "sustain": 0.66
+    },
+    "type": "paiwan"
+   }
+  ]
+ }
+}
