@@ -7,19 +7,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-bribri-duru-lepcha-nibryok-chop` | Bramble & Brass v37 (track bramble-bribri-duru-lepcha-nibryok-chop) | Eastern Himalayan Sikkim Lepcha twin-pipe ceremonial bamboo flute (type: lepcha). |
+| `bramble-brass-bramble-bribri-sabak-lepcha-tangdyar-tboli-brasschop` | Bramble & Brass v37 (track bramble-bribri-sabak-lepcha-tangdyar-tboli-brasschop) | Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). |
+| `bramble-brass-bramble-bribri-tsuk-tboli-sloli-dubcast` | Bramble & Brass v37 (track bramble-bribri-tsuk-tboli-sloli-dubcast) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-kanak-konyi-senufo-jegele-chop` | Bramble & Brass v36 (track bramble-kanak-konyi-senufo-jegele-chop) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
-| `bramble-brass-bramble-komi-pelyan-kanak-toutoute-chop` | Bramble & Brass v36 (track bramble-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
-| `bramble-brass-bramble-paiwan-lalingedan-kanak-puet-piratefm` | Bramble & Brass v36 (track bramble-paiwan-lalingedan-kanak-puet-piratefm) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
-| `bramble-brass-bramble-paiwan-tjakit-komi-chipsan-walkie` | Bramble & Brass v36 (track bramble-paiwan-tjakit-komi-chipsan-walkie) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
-| `bramble-brass-bramble-senufo-gbon-komi-sigudek-dubcast` | Bramble & Brass v36 (track bramble-senufo-gbon-komi-sigudek-dubcast) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
-| `bramble-brass-bramble-senufo-pinge-kanak-bwanjep-brasschop` | Bramble & Brass v36 (track bramble-senufo-pinge-kanak-bwanjep-brasschop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
+| `bramble-brass-bramble-lepcha-sutsang-tboli-kumbing-walkie` | Bramble & Brass v37 (track bramble-lepcha-sutsang-tboli-kumbing-walkie) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
+| `bramble-brass-bramble-lepcha-tungbuk-tboli-hegalong-piratefm` | Bramble & Brass v37 (track bramble-lepcha-tungbuk-tboli-hegalong-piratefm) | Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-tboli-sludoy-bribri-skak-chop` | Bramble & Brass v37 (track bramble-tboli-sludoy-bribri-skak-chop) | Eastern Himalayan Sikkim Lepcha four-hole mountain bamboo flute (type: lepcha). |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-kanak-konyi-senufo-jegele-mediumwave` | Cobweb Vinyl v38 (track cobweb-kanak-konyi-senufo-jegele-mediumwave) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
-| `cobweb-vinyl-cobweb-komi-pelyan-kanak-toutoute-chop` | Cobweb Vinyl v38 (track cobweb-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
-| `cobweb-vinyl-cobweb-paiwan-lalingedan-kanak-puet-vinylradio` | Cobweb Vinyl v38 (track cobweb-paiwan-lalingedan-kanak-puet-vinylradio) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
-| `cobweb-vinyl-cobweb-paiwan-tjakit-komi-chipsan-chop` | Cobweb Vinyl v38 (track cobweb-paiwan-tjakit-komi-chipsan-chop) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
-| `cobweb-vinyl-cobweb-senufo-gbon-komi-sigudek-walkie` | Cobweb Vinyl v38 (track cobweb-senufo-gbon-komi-sigudek-walkie) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
-| `cobweb-vinyl-cobweb-senufo-pinge-kanak-bwanjep-dubchop` | Cobweb Vinyl v38 (track cobweb-senufo-pinge-kanak-bwanjep-dubchop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
+| `cobweb-vinyl-cobweb-bribri-duru-lepcha-nibryok-chop` | Cobweb Vinyl v39 (track cobweb-bribri-duru-lepcha-nibryok-chop) | Eastern Himalayan Sikkim Lepcha twin-pipe ceremonial bamboo flute (type: lepcha). |
+| `cobweb-vinyl-cobweb-bribri-sabak-lepcha-tangdyar-tboli-dubchop` | Cobweb Vinyl v39 (track cobweb-bribri-sabak-lepcha-tangdyar-tboli-dubchop) | Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). |
+| `cobweb-vinyl-cobweb-bribri-tsuk-tboli-sloli-walkie` | Cobweb Vinyl v39 (track cobweb-bribri-tsuk-tboli-sloli-walkie) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
+| `cobweb-vinyl-cobweb-lepcha-sutsang-tboli-kumbing-chop` | Cobweb Vinyl v39 (track cobweb-lepcha-sutsang-tboli-kumbing-chop) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
+| `cobweb-vinyl-cobweb-lepcha-tungbuk-tboli-hegalong-vinylradio` | Cobweb Vinyl v39 (track cobweb-lepcha-tungbuk-tboli-hegalong-vinylradio) | Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). |
+| `cobweb-vinyl-cobweb-tboli-sludoy-bribri-skak-mediumwave` | Cobweb Vinyl v39 (track cobweb-tboli-sludoy-bribri-skak-mediumwave) | Eastern Himalayan Sikkim Lepcha four-hole mountain bamboo flute (type: lepcha). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,12 +97,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-kanak-konyi-senufo-jegele-mediumwave` | Moth-Eaten Velvet v36 (track velvet-kanak-konyi-senufo-jegele-mediumwave) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
-| `moth-eaten-velvet-velvet-komi-pelyan-kanak-toutoute-chop` | Moth-Eaten Velvet v36 (track velvet-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
-| `moth-eaten-velvet-velvet-paiwan-lalingedan-kanak-puet-vinylradio` | Moth-Eaten Velvet v36 (track velvet-paiwan-lalingedan-kanak-puet-vinylradio) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
-| `moth-eaten-velvet-velvet-paiwan-tjakit-komi-chipsan-dubcast` | Moth-Eaten Velvet v36 (track velvet-paiwan-tjakit-komi-chipsan-dubcast) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
-| `moth-eaten-velvet-velvet-senufo-gbon-komi-sigudek-chop` | Moth-Eaten Velvet v36 (track velvet-senufo-gbon-komi-sigudek-chop) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
-| `moth-eaten-velvet-velvet-senufo-pinge-kanak-bwanjep-swampchop` | Moth-Eaten Velvet v36 (track velvet-senufo-pinge-kanak-bwanjep-swampchop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
+| `moth-eaten-velvet-velvet-bribri-duru-lepcha-nibryok-chop` | Moth-Eaten Velvet v37 (track velvet-bribri-duru-lepcha-nibryok-chop) | Eastern Himalayan Sikkim Lepcha twin-pipe ceremonial bamboo flute (type: lepcha). |
+| `moth-eaten-velvet-velvet-bribri-sabak-lepcha-tangdyar-tboli-swampchop` | Moth-Eaten Velvet v37 (track velvet-bribri-sabak-lepcha-tangdyar-tboli-swampchop) | Eastern Himalayan Sikkim Lepcha ceremonial wood-and-hide frame drum (type: lepcha). |
+| `moth-eaten-velvet-velvet-bribri-tsuk-tboli-sloli-chop` | Moth-Eaten Velvet v37 (track velvet-bribri-tsuk-tboli-sloli-chop) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
+| `moth-eaten-velvet-velvet-lepcha-sutsang-tboli-kumbing-dubcast` | Moth-Eaten Velvet v37 (track velvet-lepcha-sutsang-tboli-kumbing-dubcast) | Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha). |
+| `moth-eaten-velvet-velvet-lepcha-tungbuk-tboli-hegalong-vinylradio` | Moth-Eaten Velvet v37 (track velvet-lepcha-tungbuk-tboli-hegalong-vinylradio) | Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha). |
+| `moth-eaten-velvet-velvet-tboli-sludoy-bribri-skak-mediumwave` | Moth-Eaten Velvet v37 (track velvet-tboli-sludoy-bribri-skak-mediumwave) | Eastern Himalayan Sikkim Lepcha four-hole mountain bamboo flute (type: lepcha). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
