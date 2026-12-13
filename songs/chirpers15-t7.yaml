@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t7 v28 on live z141 (pin 60adbccb): strictly instrumental wonky UK hip-hop showcasing all 4 live z141 ensembles \u2014 paiwan (lalingedan/tjuku/lubuw/tjakit/tjukul), komi (brunghan/sigudek/pelyan/chipsan/sharkan), kanak (bwanjep/puet/konyi/toutoute/weli), and senufo (pinge/jegele/gbon/kagba/plom) \u2014 razor-choked through warpedvinyl, genloss, and cassette404 with zero vocals and zero legacy layers.",
+  "about": "Crooked Wax t7 v29 on live z142 (pin 107e6b6a): strictly instrumental wonky UK hip-hop showcasing all 3 live z142 ensembles \u2014 lepcha (tungbuk/pumtong/nibryok/tangdyar/sutsang), tboli (tnonggong/hegalong/sludoy/sloli/kumbing), and bribri (sabak/tsuk/duru/skak/surayum) \u2014 razor-choked through warpedvinyl, genloss, and cassette404 with zero vocals and zero legacy layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -45,35 +45,35 @@
       "score": "r/24b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b G1/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.64b@0.94 r/1.2b D2/0.54b@0.88 r/2.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.38b@0.94 r/3.62b Ab1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b D1/0.38b@0.38 r/7.62b Gb1/0.38b@0.38 r/7.62b E1/0.38b@0.38 r/7.62b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab1/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C2/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db2/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.48b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.6b@0.92 r/0.56b Ab2/0.44b@0.86 r/2.4b C2/0.66b@0.92 r/1.18b C3/0.44b@0.82 r/1.72b Db2/0.62b@0.92 r/2.82b Db3/0.42b@0.84 r/0.48b F#1/0.64b@0.94 r/3.02b Ab1/0.52b@0.92 r/3.9b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F1/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Eb1/0.44b@0.84 r/1.62b Eb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b G1/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F1/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Eb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/4.04b E1/0.62b@0.96 r/1.64b E1/0.48b@0.86 r/0.84b F1/0.64b@0.96 r/2.6b F2/0.52b@0.90 r/0.24b Eb1/0.68b@0.96 r/0.2b Bb1/0.44b@0.84 r/1.62b Bb1/0.46b@0.86 r/0.6b G1/0.62b@0.94 r/0.96b D2/0.52b@0.88 r/1.9b E1/0.7b@0.96 r/0.94b E1/0.54b@0.88 r/1.82b F1/0.66b@0.96 r/2.76b F2/0.5b@0.88 r/0.08b Eb1/0.72b@0.96 r/2.14b Bb1/0.54b@0.88 r/0.6b G1/0.38b@0.94 r/3.62b E1/0.34b@0.68 r/3.66b E1/0.34b@0.59 r/3.66b E1/0.34b@0.50 r/23.66b"
     },
     {
-      "name": "sump-senufo-pinge-kanak-bwanjep-thump",
+      "name": "sump-bribri-sabak-lepcha-tangdyar-thump",
       "gain": "-5.6dB",
       "pan": -0.06,
       "patch": {
-        "extends": "kanak-bwanjep",
+        "extends": "lepcha-tangdyar",
         "synth": {
           "layers": [
             {
-              "type": "senufo",
+              "type": "bribri",
               "level": 0.7,
-              "senufo": {
-                "kind": "pinge",
-                "korhogo": 0.48,
+              "bribri": {
+                "kind": "sabak",
+                "talamanca": 0.48,
                 "sustain": 0.26,
                 "spread": 0.2,
-                "senufo": 0.5,
+                "bribri": 0.5,
                 "bite": 0.48,
-                "poro": 0.54
+                "awapa": 0.54
               }
             },
             {
-              "type": "kanak",
+              "type": "lepcha",
               "level": 0.42,
-              "kanak": {
-                "kind": "bwanjep",
-                "lifou": 0.28,
+              "lepcha": {
+                "kind": "tangdyar",
+                "dzongu": 0.28,
                 "sustain": 0.24,
                 "spread": 0.28,
-                "kanak": 0.5,
+                "lepcha": 0.5,
                 "bamboo": 0.56,
                 "bite": 0.46
               }
@@ -139,16 +139,16 @@
               }
             },
             {
-              "type": "paiwan",
+              "type": "tboli",
               "level": 0.38,
-              "paiwan": {
-                "kind": "tjukul",
-                "dawu": 0.28,
+              "tboli": {
+                "kind": "tnonggong",
+                "sebu": 0.28,
                 "sustain": 0.3,
                 "spread": 0.44,
-                "paiwan": 0.5,
-                "bamboo": 0.56,
-                "bite": 0.46
+                "tboli": 0.5,
+                "bite": 0.46,
+                "cotabato": 0.56
               }
             }
           ],
@@ -194,37 +194,37 @@
       "score": "r/26.68b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/45.88b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/3.92b F#2/0.08b@0.78 r/7.92b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/1.08b F#2/0.08b@0.78 r/1.6b F#2/0.08b@0.76 r/1.08b F#2/0.08b@0.72 r/7.12b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/2.52b F#2/0.08b@0.64 r/5.32b F#2/0.08b@0.66 r/5.8b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78 r/2.52b F#2/0.08b@0.74 r/2.26b F#2/0.08b@0.68 r/0.86b F#2/0.08b@0.74 r/2.04b F#2/0.08b@0.78"
     },
     {
-      "name": "sump-kanak-weli-komi-sharkan-knock",
+      "name": "sump-bribri-surayum-lepcha-sutsang-knock",
       "gain": "-5.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "kanak-weli",
+        "extends": "lepcha-sutsang",
         "synth": {
           "layers": [
             {
-              "type": "kanak",
+              "type": "bribri",
               "level": 0.64,
-              "kanak": {
-                "kind": "weli",
-                "lifou": 0.46,
+              "bribri": {
+                "kind": "surayum",
+                "talamanca": 0.46,
                 "sustain": 0.26,
                 "spread": 0.38,
-                "kanak": 0.5,
-                "bamboo": 0.52,
-                "bite": 0.46
+                "bribri": 0.5,
+                "bite": 0.46,
+                "awapa": 0.52
               }
             },
             {
-              "type": "komi",
+              "type": "lepcha",
               "level": 0.42,
-              "komi": {
-                "kind": "sharkan",
-                "pechora": 0.28,
+              "lepcha": {
+                "kind": "sutsang",
+                "dzongu": 0.28,
                 "sustain": 0.24,
                 "spread": 0.42,
-                "komi": 0.5,
-                "bite": 0.48,
-                "vychegda": 0.54
+                "lepcha": 0.5,
+                "bamboo": 0.54,
+                "bite": 0.48
               }
             }
           ],
@@ -304,7 +304,7 @@
       "score": "r/0.14b E3,F3,B3/0.36b@0.56 r/3.64b Bb2,E3,G3/0.36b@0.48 r/3.64b F3,A3,B3/0.36b@0.56 r/3.64b E3,G3,Bb3/0.36b@0.48 r/3.64b C3,F3,B3/0.36b@0.56 r/3.64b E3,F3,Bb3/0.36b@0.48 r/3.56b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/107.4b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.76 r/7.68b E3,G3,Bb3/0.32b@0.76 r/7.68b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.36b E3,F3,B3/0.32b@0.90 r/1.1b F3,Ab3,C4/0.26b@0.80 r/2.64b F3,Ab3,C4/0.32b@0.90 r/3.36b E3,G3,Bb3/0.32b@0.90 r/1.1b D#3,F#3,A3/0.26b@0.80 r/2.64b D#3,F#3,A3/0.32b@0.90 r/3.48b E3,F3,B3/0.3b@0.60 r/3.7b Bb2,E3,G3/0.3b@0.52 r/3.7b F3,A3,B3/0.3b@0.44 r/3.7b E3,G3,Bb3/0.3b@0.36 r/3.7b C3,F3,B3/0.3b@0.28"
     },
     {
-      "name": "razor-paiwan-lalingedan-kanak-puet-choke",
+      "name": "razor-lepcha-tungbuk-tboli-hegalong-choke",
       "gain": "-5.2dB",
       "pan": 0.22,
       "auto": {
@@ -334,18 +334,18 @@
         }
       },
       "patch": {
-        "extends": "paiwan-lalingedan",
+        "extends": "lepcha-tungbuk",
         "synth": {
           "layers": [
             {
-              "type": "paiwan",
+              "type": "lepcha",
               "level": 0.6,
-              "paiwan": {
-                "kind": "lalingedan",
-                "dawu": 0.3,
+              "lepcha": {
+                "kind": "tungbuk",
+                "dzongu": 0.3,
                 "sustain": 0.5,
                 "spread": 0.46,
-                "paiwan": {
+                "lepcha": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -359,16 +359,16 @@
               }
             },
             {
-              "type": "kanak",
+              "type": "tboli",
               "level": 0.44,
-              "kanak": {
-                "kind": "puet",
-                "lifou": 0.3,
+              "tboli": {
+                "kind": "hegalong",
+                "sebu": 0.3,
                 "sustain": 0.48,
                 "spread": 0.46,
-                "kanak": 0.46,
-                "bamboo": 0.54,
-                "bite": 0.42
+                "tboli": 0.46,
+                "bite": 0.42,
+                "cotabato": 0.54
               }
             }
           ],
@@ -383,37 +383,37 @@
       "score": "r/6.38b F4,B4/0.32b@0.52 r/7.68b E4,Bb4/0.32b@0.52 r/7.68b F4,G4/0.32b@0.52 r/3.82b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.42b A4/0.3b@0.80 r/3.98b B4/0.3b@0.80 r/3.42b C5/0.3b@0.80 r/3.98b Bb4/0.3b@0.80 r/3.38b Bb4/0.34b@0.82 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.42b A4,Eb5/0.3b@0.90 r/3.98b B4,E5/0.3b@0.90 r/3.42b C5,F5/0.3b@0.90 r/3.98b Bb4,E5/0.3b@0.90 r/3.38b Bb4/0.34b@0.82 r/6.34b Eb4/0.3b@0.48 r/7.7b Bb4/0.3b@0.48 r/7.7b Ab4/0.3b@0.48 r/7.7b F4/0.3b@0.48 r/77.18b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.96b A4/0.3b@0.80 r/3.44b B4/0.3b@0.80 r/3.96b C5/0.3b@0.80 r/3.44b Bb4/0.3b@0.80 r/3.54b Bb4,E5/0.34b@0.82 r/3.82b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.96b A4,E5/0.3b@0.90 r/3.44b B4,F5/0.3b@0.90 r/3.96b C5,Gb5/0.3b@0.90 r/3.44b Bb4,F5/0.3b@0.90 r/3.54b Bb4,E5/0.34b@0.82 r/3.78b Bb4/0.26b@0.54 r/3.74b F4/0.26b@0.47 r/3.74b E4/0.26b@0.40 r/3.74b B3/0.26b@0.33"
     },
     {
-      "name": "razor-paiwan-tjakit-komi-chipsan-ghost",
+      "name": "razor-lepcha-pumtong-tboli-kumbing-ghost",
       "gain": "-4.8dB",
       "pan": -0.24,
       "patch": {
-        "extends": "paiwan-tjakit",
+        "extends": "lepcha-pumtong",
         "synth": {
           "layers": [
             {
-              "type": "paiwan",
+              "type": "lepcha",
               "level": 0.6,
-              "paiwan": {
-                "kind": "tjakit",
-                "dawu": 0.3,
+              "lepcha": {
+                "kind": "pumtong",
+                "dzongu": 0.3,
                 "sustain": 0.5,
                 "spread": 0.5,
-                "paiwan": 0.46,
+                "lepcha": 0.46,
                 "bamboo": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "komi",
+              "type": "tboli",
               "level": 0.44,
-              "komi": {
-                "kind": "chipsan",
-                "pechora": 0.3,
+              "tboli": {
+                "kind": "kumbing",
+                "sebu": 0.3,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "komi": 0.46,
+                "tboli": 0.46,
                 "bite": 0.42,
-                "vychegda": 0.54
+                "cotabato": 0.54
               }
             }
           ],
@@ -428,7 +428,7 @@
       "score": "r/93.62b Ab5/0.34b@0.66 r/4.52b Gb5/0.34b@0.66 r/6.8b D5/0.34b@0.66 r/8.52b Eb5/0.34b@0.66 r/2.8b C6/0.34b@0.66 r/4.44b Gb5/0.34b@0.64 r/40.62b Gb5/0.24b@0.90 r/7.76b Ab5/0.24b@0.90 r/7.76b C5/0.24b@0.90 r/7.76b Eb5/0.24b@0.90"
     },
     {
-      "name": "razor-kanak-konyi-senufo-jegele-bark",
+      "name": "razor-tboli-sludoy-bribri-skak-bark",
       "gain": "-4.8dB",
       "pan": -0.2,
       "auto": {
@@ -454,18 +454,18 @@
         }
       },
       "patch": {
-        "extends": "kanak-konyi",
+        "extends": "lepcha-nibryok",
         "synth": {
           "layers": [
             {
-              "type": "kanak",
+              "type": "tboli",
               "level": 0.6,
-              "kanak": {
-                "kind": "konyi",
-                "lifou": 0.28,
+              "tboli": {
+                "kind": "sludoy",
+                "sebu": 0.28,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "kanak": {
+                "tboli": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -474,21 +474,21 @@
                     }
                   ]
                 },
-                "bamboo": 0.56,
-                "bite": 0.44
+                "bite": 0.44,
+                "cotabato": 0.56
               }
             },
             {
-              "type": "senufo",
+              "type": "bribri",
               "level": 0.44,
-              "senufo": {
-                "kind": "jegele",
-                "korhogo": 0.28,
+              "bribri": {
+                "kind": "skak",
+                "talamanca": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "senufo": 0.46,
+                "bribri": 0.46,
                 "bite": 0.44,
-                "poro": 0.54
+                "awapa": 0.54
               }
             }
           ],
@@ -503,35 +503,35 @@
       "score": "r/59.04b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.86 r/7.4b F4/0.18b@0.80 r/0.2b E4/0.22b@0.86 r/7.4b G4/0.18b@0.80 r/0.2b F#4/0.22b@0.86 r/7.4b E4/0.18b@0.80 r/0.2b Eb4/0.22b@0.86 r/143.3b C5/0.18b@0.86 r/0.2b B4/0.22b@0.92 r/7.4b G4/0.18b@0.86 r/0.2b F#4/0.22b@0.92 r/7.4b Bb4/0.18b@0.86 r/0.2b A4/0.22b@0.92 r/7.4b F4/0.18b@0.86 r/0.2b E4/0.22b@0.92"
     },
     {
-      "name": "razor-komi-pelyan-kanak-toutoute-sob",
+      "name": "razor-bribri-duru-lepcha-nibryok-sob",
       "gain": "-5.4dB",
       "pan": 0.24,
       "patch": {
-        "extends": "kanak-toutoute",
+        "extends": "lepcha-nibryok",
         "synth": {
           "layers": [
             {
-              "type": "komi",
+              "type": "bribri",
               "level": 0.56,
-              "komi": {
-                "kind": "pelyan",
-                "pechora": 0.3,
+              "bribri": {
+                "kind": "duru",
+                "talamanca": 0.3,
                 "sustain": 0.48,
                 "spread": 0.48,
-                "komi": 0.46,
+                "bribri": 0.46,
                 "bite": 0.44,
-                "vychegda": 0.52
+                "awapa": 0.52
               }
             },
             {
-              "type": "kanak",
+              "type": "lepcha",
               "level": 0.44,
-              "kanak": {
-                "kind": "toutoute",
-                "lifou": 0.3,
+              "lepcha": {
+                "kind": "nibryok",
+                "dzongu": 0.3,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "kanak": 0.46,
+                "lepcha": 0.46,
                 "bamboo": 0.52,
                 "bite": 0.44
               }
@@ -548,37 +548,37 @@
       "score": "r/63.16b F5/0.18b@0.80 r/0.2b E5/0.22b@0.88 r/7.4b E5/0.18b@0.80 r/0.2b Eb5/0.22b@0.88 r/7.4b Bb4/0.18b@0.80 r/0.2b A4/0.22b@0.88 r/29.42b F5/0.24b@0.54 r/11.76b Eb5/0.24b@0.54 r/47.66b Gb5/0.22b@0.86 r/7.78b C5/0.22b@0.86 r/7.78b Eb5/0.22b@0.86 r/45.76b G5/0.18b@0.86 r/0.2b F#5/0.22b@0.94 r/7.4b F5/0.18b@0.86 r/0.2b E5/0.22b@0.94 r/7.4b C5/0.18b@0.86 r/0.2b B4/0.22b@0.94"
     },
     {
-      "name": "razor-senufo-gbon-komi-sigudek",
+      "name": "razor-bribri-tsuk-tboli-sloli",
       "gain": "-4.2dB",
       "pan": 0.18,
       "patch": {
-        "extends": "paiwan-lubuw",
+        "extends": "lepcha-pumtong",
         "synth": {
           "layers": [
             {
-              "type": "senufo",
+              "type": "bribri",
               "level": 0.58,
-              "senufo": {
-                "kind": "gbon",
-                "korhogo": 0.28,
+              "bribri": {
+                "kind": "tsuk",
+                "talamanca": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "senufo": 0.46,
+                "bribri": 0.46,
                 "bite": 0.44,
-                "poro": 0.54
+                "awapa": 0.54
               }
             },
             {
-              "type": "komi",
+              "type": "tboli",
               "level": 0.46,
-              "komi": {
-                "kind": "sigudek",
-                "pechora": 0.28,
+              "tboli": {
+                "kind": "sloli",
+                "sebu": 0.28,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "komi": 0.46,
+                "tboli": 0.46,
                 "bite": 0.44,
-                "vychegda": 0.54
+                "cotabato": 0.54
               }
             }
           ],
@@ -675,7 +675,7 @@
       "score": "r/24b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 r/104b C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54 C4/8b@0.54"
     },
     {
-      "name": "razor-paiwan-tjuku-senufo-kagba-sumpecho",
+      "name": "razor-lepcha-sutsang-tboli-hegalong-sumpecho",
       "gain": "-2.8dB",
       "pan": 0.24,
       "auto": {
@@ -713,18 +713,18 @@
         }
       },
       "patch": {
-        "extends": "paiwan-tjuku",
+        "extends": "lepcha-sutsang",
         "synth": {
           "layers": [
             {
-              "type": "paiwan",
+              "type": "lepcha",
               "level": 0.52,
-              "paiwan": {
-                "kind": "tjuku",
-                "dawu": 0.28,
+              "lepcha": {
+                "kind": "sutsang",
+                "dzongu": 0.28,
                 "sustain": 0.42,
                 "spread": 0.46,
-                "paiwan": {
+                "lepcha": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -738,14 +738,14 @@
               }
             },
             {
-              "type": "senufo",
+              "type": "tboli",
               "level": 0.44,
-              "senufo": {
-                "kind": "kagba",
-                "korhogo": 0.46,
+              "tboli": {
+                "kind": "hegalong",
+                "sebu": 0.46,
                 "sustain": 0.42,
                 "spread": 0.44,
-                "senufo": {
+                "tboli": {
                   "value": 0.34,
                   "mod": [
                     {
@@ -755,7 +755,7 @@
                   ]
                 },
                 "bite": 0.4,
-                "poro": 0.54
+                "cotabato": 0.54
               }
             }
           ],
