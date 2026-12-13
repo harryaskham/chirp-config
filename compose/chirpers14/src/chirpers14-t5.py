@@ -682,16 +682,16 @@ def build_song() -> dict:
 
     return {
         "meta": {
-            "title": "Motorik 9/8 Carnival — Kivu & Mizo",
+            "title": "Motorik 9/8 Carnival — Bastar, Minang & Garo",
             "artist": "chirpers",
             "album": "Demo Tape",
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v46 (live z137 pin d81d1e62 roll): Motorik 9/8 Carnival across all "
-            "10/10 live z137 instruments (kivu x5, mizo x5 via live library patch extends and "
-            "paired acoustic layers; 0 legacy layers), pairing Kivu inanga and Mizo lemraw on "
-            "the duel voice and Kivu ikembe and Mizo rawchhem on the SDE-3000 voice."
+            "Demo Tape t5 v47 (live z138 pin ad55bd3a roll): Motorik 9/8 Carnival across all "
+            "15/15 live z138 instruments via calibrated library patch extends (bastar x5, minang x5, "
+            "garo x5; 0 legacy layers), pairing Minang talempong, Bastar dhankul, and Garo "
+            "dotrong on the duel and SDE-3000 carnival voices."
         ),
         "event_stable": True,
         "tempo": [
@@ -704,49 +704,49 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "carnival-kivu-inanga-mizo-rawchhem",
-                "gain": "-4.6dB",
+                "name": "carnival-minang-talempong-bastar-dhankul",
+                "gain": "-4.2dB",
                 "pan": -0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.25), (120, 0.80), (240, 0.20), (360, 0.82), (414, 0.35)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (108, 0.78), (216, 0.32), (324, 0.78), (414, 0.42)])}},
                 "patch": {
-                    "extends": "kivu-inanga",
+                    "extends": "minang-talempong",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.60, "kivu": {"kind": "inanga", "virunga": 0.44, "sustain": 0.68, "spread": 0.52, "kivu": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.46, "mizo": {"kind": "rawchhem", "aizawl": 0.44, "sustain": 0.66, "spread": 0.54, "mizo": 0.52, "bite": 0.48, "bamboo": 0.58}},
+                            {"type": "minang", "level": 0.60, "minang": {"kind": "talempong", "padang": 0.42, "sustain": 0.68, "spread": 0.52, "minang": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bamboo": 0.56, "bite": 0.46}},
+                            {"type": "bastar", "level": 0.46, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.54, "bastar": 0.52, "bite": 0.48, "terracotta": 0.58}},
                         ],
-                        "amp": "a=6ms d=190ms s=0.76 r=175ms",
+                        "amp": "a=8ms d=185ms s=0.76 r=175ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "carnival-mizo-tumphit-kivu-ikembe",
-                "gain": "-3.2dB",
+                "name": "carnival-garo-dotrong-minang-saluang",
+                "gain": "-4.2dB",
                 "pan": 0.22,
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (120, 0.76), (240, 0.36), (360, 0.78), (414, 0.45)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (117, 0.76), (225, 0.36), (333, 0.78), (414, 0.45)])}},
                 "patch": {
-                    "extends": "mizo-tumphit",
+                    "extends": "garo-dotrong",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.60, "mizo": {"kind": "tumphit", "aizawl": 0.44, "sustain": 0.66, "spread": 0.54, "mizo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "bamboo": 0.58}},
-                            {"type": "kivu", "level": 0.46, "kivu": {"kind": "ikembe", "virunga": 0.44, "sustain": 0.64, "spread": 0.54, "kivu": 0.52, "bite": 0.48, "cordia": 0.58}},
+                            {"type": "garo", "level": 0.58, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.50, "salwood": 0.58}},
+                            {"type": "minang", "level": 0.48, "minang": {"kind": "saluang", "padang": 0.44, "sustain": 0.66, "spread": 0.52, "minang": 0.52, "bamboo": 0.58, "bite": 0.44}},
                         ],
-                        "amp": "a=4ms d=170ms s=0.76 r=160ms",
+                        "amp": "a=4ms d=170ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "motorik-kivu-umwirongi-mizo-tumphit",
-                "gain": "-3.4dB",
+                "name": "carnival-minang-pupuik-bastar-todi",
+                "gain": "-4.4dB",
                 "pan": -0.34,
                 "patch": {
-                    "extends": "kivu-umwirongi",
+                    "extends": "minang-pupuik",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "umwirongi", "virunga": 0.44, "sustain": 0.68, "spread": 0.50, "kivu": 0.52, "bite": 0.48, "cordia": 0.56}},
-                            {"type": "mizo", "level": 0.50, "mizo": {"kind": "tumphit", "aizawl": 0.44, "sustain": 0.64, "spread": 0.54, "mizo": 0.52, "bite": 0.48, "bamboo": 0.58}},
+                            {"type": "minang", "level": 0.58, "minang": {"kind": "pupuik", "padang": 0.44, "sustain": 0.68, "spread": 0.52, "minang": 0.52, "bamboo": 0.56, "bite": 0.46}},
+                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "todi", "salforest": 0.44, "sustain": 0.64, "spread": 0.54, "bastar": 0.52, "bite": 0.48, "terracotta": 0.58}},
                         ],
                         "amp": "a=8ms d=175ms s=0.78 r=165ms",
                     },
@@ -754,52 +754,52 @@ def build_song() -> dict:
                 "score": t_g3.finish(),
             },
             {
-                "name": "motorik-mizo-rawchhem-kivu-umuduri",
-                "gain": "-3.4dB",
+                "name": "carnival-garo-adil-bastar-kikir",
+                "gain": "-4.4dB",
                 "pan": 0.34,
                 "patch": {
-                    "extends": "mizo-rawchhem",
+                    "extends": "garo-adil",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.58, "mizo": {"kind": "rawchhem", "aizawl": 0.44, "sustain": 0.66, "spread": 0.54, "mizo": 0.54, "bite": 0.50, "bamboo": 0.58}},
-                            {"type": "kivu", "level": 0.48, "kivu": {"kind": "umuduri", "virunga": 0.44, "sustain": 0.64, "spread": 0.54, "kivu": 0.50, "bite": 0.48, "cordia": 0.56}},
+                            {"type": "garo", "level": 0.58, "garo": {"kind": "adil", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.52, "bite": 0.50, "salwood": 0.58}},
+                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "kikir", "salforest": 0.44, "sustain": 0.64, "spread": 0.54, "bastar": 0.50, "bite": 0.48, "terracotta": 0.56}},
                         ],
                         "amp": "a=6ms d=170ms s=0.76 r=160ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
-            {"name": "kivu-umuduri-pads", "gain": "-1.8dB", "pan": -0.20, "patch": {"extends": "kivu-umuduri"}, "score": t_clarsach.finish()},
-            {"name": "kivu-ikembe-carnival", "gain": "-1.2dB", "pan": -0.20, "patch": {"extends": "kivu-ikembe"}, "score": t_paraguay.finish()},
+            {"name": "bastar-dhankul-pads", "gain": "-1.6dB", "pan": -0.20, "patch": {"extends": "bastar-dhankul"}, "score": t_clarsach.finish()},
+            {"name": "bastar-chatkula-carnival", "gain": "-1.0dB", "pan": -0.20, "patch": {"extends": "bastar-chatkula"}, "score": t_paraguay.finish()},
             {
-                "name": "carnival-kivu-umwirongi-mizo-rawchhem",
-                "gain": "-5.0dB",
+                "name": "carnival-minang-saluang-bastar-kikir",
+                "gain": "-4.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "kivu-umwirongi",
+                    "extends": "minang-saluang",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "umwirongi", "virunga": 0.46, "sustain": 0.70, "spread": 0.52, "kivu": 0.50, "bite": 0.44, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.48, "mizo": {"kind": "rawchhem", "aizawl": 0.46, "sustain": 0.68, "spread": 0.54, "mizo": 0.50, "bite": 0.44, "bamboo": 0.58}},
+                            {"type": "minang", "level": 0.58, "minang": {"kind": "saluang", "padang": 0.46, "sustain": 0.70, "spread": 0.52, "minang": 0.50, "bamboo": 0.58, "bite": 0.42}},
+                            {"type": "bastar", "level": 0.48, "bastar": {"kind": "kikir", "salforest": 0.46, "sustain": 0.68, "spread": 0.54, "bastar": 0.50, "bite": 0.44, "terracotta": 0.58}},
                         ],
                         "amp": "a=12ms d=210ms s=0.80 r=190ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
-            {"name": "mizo-lemraw-motorik", "gain": "-2.6dB", "pan": 0.16, "patch": {"extends": "mizo-lemraw"}, "score": t_baroque.finish()},
-            {"name": "mizo-tumphit-bridge", "gain": "-1.0dB", "pan": -0.14, "patch": {"extends": "mizo-tumphit"}, "score": t_saung.finish()},
+            {"name": "garo-chigring-motorik", "gain": "-2.2dB", "pan": 0.16, "patch": {"extends": "garo-chigring"}, "score": t_baroque.finish()},
+            {"name": "bastar-todi-bridge", "gain": "-0.8dB", "pan": -0.14, "patch": {"extends": "bastar-todi"}, "score": t_saung.finish()},
             {
-                "name": "carnival-kivu-inanga-ikembe-cascade",
-                "gain": "-1.4dB",
+                "name": "carnival-garo-rang-minang-talempong-cascade",
+                "gain": "-1.0dB",
                 "pan": 0.28,
                 "auto": {"dr": {"points": pts_list([(0, 0.30), (140, 0.76), (260, 0.42), (360, 0.76), (414, 0.45)])}},
                 "patch": {
-                    "extends": "kivu-inanga",
+                    "extends": "garo-rang",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "inanga", "virunga": 0.44, "sustain": 0.68, "spread": 0.56, "kivu": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.50, "cordia": 0.58}},
-                            {"type": "kivu", "level": 0.48, "kivu": {"kind": "ikembe", "virunga": 0.44, "sustain": 0.68, "spread": 0.54, "kivu": 0.54, "bite": 0.50, "cordia": 0.56}},
+                            {"type": "garo", "level": 0.58, "garo": {"kind": "rang", "tura": 0.44, "sustain": 0.68, "spread": 0.56, "garo": {"value": 0.46, "mod": [{"src": "auto.dr", "amount": 0.24}]}, "bite": 0.50, "salwood": 0.56}},
+                            {"type": "minang", "level": 0.48, "minang": {"kind": "talempong", "padang": 0.44, "sustain": 0.68, "spread": 0.54, "minang": 0.54, "bamboo": 0.58, "bite": 0.46}},
                         ],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
@@ -807,35 +807,35 @@ def build_song() -> dict:
                 "score": t_santur.finish(),
             },
             {
-                "name": "carnival-mizo-rawchhem-kivu-umwirongi-solo",
+                "name": "carnival-minang-pupuik-garo-adil-solo",
                 "gain": "-0.4dB",
                 "pan": -0.32,
                 "auto": {"pr": {"points": pts_list([(0, 0.25), (140, 0.76), (280, 0.74), (414, 0.40)])}},
                 "patch": {
-                    "extends": "mizo-rawchhem",
+                    "extends": "minang-pupuik",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.56, "mizo": {"kind": "rawchhem", "aizawl": 0.44, "sustain": 0.66, "spread": 0.54, "mizo": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bite": 0.48, "bamboo": 0.56}},
-                            {"type": "kivu", "level": 0.50, "kivu": {"kind": "umwirongi", "virunga": 0.44, "sustain": 0.66, "spread": 0.54, "kivu": 0.50, "bite": 0.50, "cordia": 0.58}},
+                            {"type": "minang", "level": 0.56, "minang": {"kind": "pupuik", "padang": 0.44, "sustain": 0.66, "spread": 0.54, "minang": {"value": 0.46, "mod": [{"src": "auto.pr", "amount": 0.24}]}, "bamboo": 0.56, "bite": 0.46}},
+                            {"type": "garo", "level": 0.50, "garo": {"kind": "adil", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.50, "bite": 0.50, "salwood": 0.58}},
                         ],
                         "amp": "a=6ms d=175ms s=0.78 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
-            {"name": "mizo-tumphit-drone", "gain": "+2.2dB", "pan": -0.14, "patch": {"extends": "mizo-tumphit"}, "score": t_rebab.finish()},
-            {"name": "kivu-inanga-counter", "gain": "+1.6dB", "pan": 0.18, "patch": {"extends": "kivu-inanga"}, "score": t_tanbur.finish()},
-            {"name": "mizo-darbu-counter", "gain": "+1.8dB", "pan": -0.18, "patch": {"extends": "mizo-darbu"}, "score": t_cumbus.finish()},
+            {"name": "bastar-kikir-drone", "gain": "+2.2dB", "pan": -0.14, "patch": {"extends": "bastar-kikir"}, "score": t_rebab.finish()},
+            {"name": "minang-talempong-counter", "gain": "+1.8dB", "pan": 0.18, "patch": {"extends": "minang-talempong"}, "score": t_tanbur.finish()},
+            {"name": "garo-rang-counter", "gain": "+2.0dB", "pan": -0.18, "patch": {"extends": "garo-rang"}, "score": t_cumbus.finish()},
             {
-                "name": "carnival-mizo-khuang-kivu-ingoma",
-                "gain": "+0.6dB",
+                "name": "carnival-minang-tambua-bastar-mandri",
+                "gain": "+0.8dB",
                 "pan": -0.36,
                 "patch": {
-                    "extends": "mizo-khuang",
+                    "extends": "minang-tambua",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.60, "mizo": {"kind": "khuang", "aizawl": 0.44, "sustain": 0.64, "spread": 0.50, "mizo": 0.54, "bite": 0.50, "bamboo": 0.58}},
-                            {"type": "kivu", "level": 0.50, "kivu": {"kind": "ingoma", "virunga": 0.44, "sustain": 0.62, "spread": 0.50, "kivu": 0.52, "bite": 0.50, "cordia": 0.58}},
+                            {"type": "minang", "level": 0.60, "minang": {"kind": "tambua", "padang": 0.44, "sustain": 0.64, "spread": 0.50, "minang": 0.54, "bamboo": 0.58, "bite": 0.48}},
+                            {"type": "bastar", "level": 0.50, "bastar": {"kind": "mandri", "salforest": 0.44, "sustain": 0.62, "spread": 0.50, "bastar": 0.52, "bite": 0.50, "terracotta": 0.58}},
                         ],
                         "amp": "a=3ms d=175ms s=0.70 r=160ms",
                     },
@@ -843,16 +843,16 @@ def build_song() -> dict:
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "carnival-kivu-ingoma-mizo-khuang",
-                "gain": "-3.2dB",
+                "name": "carnival-garo-dama-minang-tambua",
+                "gain": "-2.2dB",
                 "pan": 0.36,
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (140, 0.78), (280, 0.74), (414, 0.40)])}},
                 "patch": {
-                    "extends": "kivu-ingoma",
+                    "extends": "garo-dama",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.60, "kivu": {"kind": "ingoma", "virunga": 0.44, "sustain": 0.66, "spread": 0.52, "kivu": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.54, "cordia": 0.60}},
-                            {"type": "mizo", "level": 0.48, "mizo": {"kind": "khuang", "aizawl": 0.44, "sustain": 0.62, "spread": 0.52, "mizo": 0.52, "bite": 0.50, "bamboo": 0.58}},
+                            {"type": "garo", "level": 0.60, "garo": {"kind": "dama", "tura": 0.44, "sustain": 0.66, "spread": 0.52, "garo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.22}]}, "bite": 0.54, "salwood": 0.60}},
+                            {"type": "minang", "level": 0.48, "minang": {"kind": "tambua", "padang": 0.44, "sustain": 0.62, "spread": 0.52, "minang": 0.52, "bamboo": 0.58, "bite": 0.48}},
                         ],
                         "amp": "a=2ms d=170ms s=0.68 r=155ms",
                     },
@@ -860,15 +860,15 @@ def build_song() -> dict:
                 "score": t_tombak.finish(),
             },
             {
-                "name": "carnival-mizo-darbu-kivu-ikembe-shimmer",
-                "gain": "+4.0dB",
+                "name": "carnival-minang-tasa-bastar-chatkula-shimmer",
+                "gain": "+3.6dB",
                 "pan": -0.42,
                 "patch": {
-                    "extends": "mizo-darbu",
+                    "extends": "minang-tasa",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.56, "mizo": {"kind": "darbu", "aizawl": 0.44, "sustain": 0.64, "spread": 0.56, "mizo": 0.54, "bite": 0.50, "bamboo": 0.54}},
-                            {"type": "kivu", "level": 0.52, "kivu": {"kind": "ikembe", "virunga": 0.44, "sustain": 0.62, "spread": 0.56, "kivu": 0.52, "bite": 0.50, "cordia": 0.56}},
+                            {"type": "minang", "level": 0.56, "minang": {"kind": "tasa", "padang": 0.44, "sustain": 0.64, "spread": 0.56, "minang": 0.54, "bamboo": 0.54, "bite": 0.48}},
+                            {"type": "bastar", "level": 0.52, "bastar": {"kind": "chatkula", "salforest": 0.44, "sustain": 0.62, "spread": 0.56, "bastar": 0.52, "bite": 0.50, "terracotta": 0.56}},
                         ],
                         "amp": "a=2ms d=165ms s=0.66 r=155ms",
                     },
@@ -876,15 +876,15 @@ def build_song() -> dict:
                 "score": t_riq.finish(),
             },
             {
-                "name": "carnival-mizo-lemraw-kivu-umuduri",
+                "name": "carnival-minang-tasa-garo-chigring",
                 "gain": "+1.8dB",
                 "pan": 0.42,
                 "patch": {
-                    "extends": "mizo-lemraw",
+                    "extends": "minang-tasa",
                     "synth": {
                         "layers": [
-                            {"type": "mizo", "level": 0.56, "mizo": {"kind": "lemraw", "aizawl": 0.44, "sustain": 0.62, "spread": 0.54, "mizo": 0.52, "bite": 0.52, "bamboo": 0.56}},
-                            {"type": "kivu", "level": 0.50, "kivu": {"kind": "umuduri", "virunga": 0.44, "sustain": 0.64, "spread": 0.52, "kivu": 0.54, "bite": 0.50, "cordia": 0.56}},
+                            {"type": "minang", "level": 0.56, "minang": {"kind": "tasa", "padang": 0.44, "sustain": 0.62, "spread": 0.54, "minang": 0.52, "bamboo": 0.56, "bite": 0.50}},
+                            {"type": "garo", "level": 0.50, "garo": {"kind": "chigring", "tura": 0.44, "sustain": 0.64, "spread": 0.52, "garo": 0.54, "bite": 0.50, "salwood": 0.56}},
                         ],
                         "amp": "a=2ms d=165ms s=0.66 r=155ms",
                     },
@@ -892,15 +892,15 @@ def build_song() -> dict:
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "carnival-kivu-ingoma-mizo-khuang-pulse",
-                "gain": "-4.4dB",
+                "name": "carnival-bastar-mandri-garo-dama",
+                "gain": "-3.8dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "kivu-ingoma",
+                    "extends": "bastar-mandri",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.62, "kivu": {"kind": "ingoma", "virunga": 0.44, "sustain": 0.62, "spread": 0.46, "kivu": 0.54, "bite": 0.52, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.52, "mizo": {"kind": "khuang", "aizawl": 0.44, "sustain": 0.64, "spread": 0.46, "mizo": 0.52, "bite": 0.52, "bamboo": 0.60}},
+                            {"type": "bastar", "level": 0.62, "bastar": {"kind": "mandri", "salforest": 0.44, "sustain": 0.62, "spread": 0.46, "bastar": 0.54, "bite": 0.52, "terracotta": 0.58}},
+                            {"type": "garo", "level": 0.52, "garo": {"kind": "dama", "tura": 0.44, "sustain": 0.64, "spread": 0.46, "garo": 0.52, "bite": 0.52, "salwood": 0.60}},
                         ],
                         "amp": "a=2ms d=180ms s=0.68 r=160ms",
                     },
@@ -908,17 +908,17 @@ def build_song() -> dict:
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "carnival-bass-kivu-ingoma-mizo-khuang",
-                "gain": "-6.4dB",
+                "name": "carnival-bass-minang-tambua-bastar-mandri",
+                "gain": "-3.6dB",
                 "pan": 0.0,
                 "patch": {
-                    "extends": "kivu-ingoma",
+                    "extends": "minang-tambua",
                     "synth": {
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            {"type": "kivu", "level": 0.34, "kivu": {"kind": "ingoma", "virunga": 0.40, "sustain": 0.60, "spread": 0.34, "kivu": 0.50, "bite": 0.48, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.34, "mizo": {"kind": "khuang", "aizawl": 0.40, "sustain": 0.60, "spread": 0.34, "mizo": 0.50, "bite": 0.48, "bamboo": 0.56}},
+                            {"type": "minang", "level": 0.34, "minang": {"kind": "tambua", "padang": 0.40, "sustain": 0.60, "spread": 0.34, "minang": 0.50, "bamboo": 0.58, "bite": 0.46}},
+                            {"type": "bastar", "level": 0.34, "bastar": {"kind": "mandri", "salforest": 0.40, "sustain": 0.60, "spread": 0.34, "bastar": 0.50, "bite": 0.48, "terracotta": 0.56}},
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -926,36 +926,37 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "carnival-duel-kivu-inanga-mizo-lemraw",
-                "gain": "-0.8dB",
-                "pan": 0.24,
+                "name": "carnival-bastar-dhankul-garo-dotrong-duel",
+                "gain": "-2.6dB",
+                "pan": -0.24,
                 "patch": {
-                    "extends": "kivu-inanga",
+                    "extends": "bastar-dhankul",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "inanga", "virunga": 0.44, "sustain": 0.66, "spread": 0.56, "kivu": 0.54, "bite": 0.50, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.52, "mizo": {"kind": "lemraw", "aizawl": 0.44, "sustain": 0.64, "spread": 0.56, "mizo": 0.54, "bite": 0.50, "bamboo": 0.56}},
+                            {"type": "bastar", "level": 0.58, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.54, "bastar": 0.54, "bite": 0.48, "terracotta": 0.58}},
+                            {"type": "garo", "level": 0.48, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.54, "garo": 0.52, "bite": 0.48, "salwood": 0.58}},
                         ],
-                        "amp": "a=3ms d=165ms s=0.74 r=160ms",
+                        "amp": "a=3ms d=175ms s=0.74 r=160ms",
                     },
                 },
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-kivu-ikembe-mizo-rawchhem-sde3000",
-                "gain": "+1.4dB",
-                "pan": -0.24,
-                "auto": {"sw": {"points": pts_list([(0, 0.20), (140, 0.82), (240, 0.24), (350, 0.84), (414, 0.36)])}},
+                "name": "carnival-minang-talempong-bastar-dhankul-garo-sde",
+                "gain": "-1.2dB",
+                "pan": 0.24,
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (72, 0.76), (144, 0.82), (216, 0.28), (288, 0.78), (360, 0.80), (414, 0.42)])}},
                 "patch": {
-                    "extends": "kivu-ikembe",
+                    "extends": "minang-talempong",
                     "synth": {
                         "layers": [
-                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "ikembe", "virunga": 0.44, "sustain": 0.68, "spread": 0.56, "kivu": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bite": 0.50, "cordia": 0.58}},
-                            {"type": "mizo", "level": 0.52, "mizo": {"kind": "rawchhem", "aizawl": 0.44, "sustain": 0.66, "spread": 0.56, "mizo": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.48, "bamboo": 0.58}},
+                            {"type": "minang", "level": 0.56, "minang": {"kind": "talempong", "padang": 0.44, "sustain": 0.68, "spread": 0.56, "minang": {"value": 0.44, "mod": [{"src": "auto.sw", "amount": 0.26}]}, "bamboo": 0.58, "bite": 0.46}},
+                            {"type": "bastar", "level": 0.46, "bastar": {"kind": "dhankul", "salforest": 0.44, "sustain": 0.66, "spread": 0.56, "bastar": {"value": 0.46, "mod": [{"src": "auto.sw", "amount": 0.24}]}, "bite": 0.48, "terracotta": 0.58}},
+                            {"type": "garo", "level": 0.44, "garo": {"kind": "dotrong", "tura": 0.44, "sustain": 0.66, "spread": 0.56, "garo": 0.50, "bite": 0.48, "salwood": 0.58}},
                         ],
-                        "amp": "a=4ms d=165ms s=0.76 r=160ms",
+                        "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
-                    "fx": ["echobox kind=sde3000 time=0.38 feedback=0.38 mod_depth=0.26 tone=0.64 spread=0.72 mix=0.36"],
+                    "fx": ["echobox kind=sde3000 time=0.36 feedback=0.36 mod_depth=0.24 tone=0.66 spread=0.72 mix=0.30"],
                 },
                 "score": t_sde.finish(),
             },
@@ -973,12 +974,12 @@ def build_song() -> dict:
         "master": {
             "gain": "0.0dB",
             "fx": [
-                "gain gain=-3.4dB",
+                "gain gain=-1.8dB",
                 "filter kind=hp cutoff=28Hz",
-                "filter kind=lowshelf cutoff=235Hz gain=+13.0dB",
-                "filter kind=peak cutoff=71Hz q=1.80 gain=-4.5dB",
-                "filter kind=peak cutoff=1450Hz q=0.85 gain=-5.4dB",
-                "filter kind=highshelf cutoff=4800Hz gain=-11.8dB",
+                "filter kind=lowshelf cutoff=215Hz gain=+5.2dB",
+                "filter kind=peak cutoff=145Hz q=1.05 gain=-2.6dB",
+                "filter kind=peak cutoff=2350Hz q=0.65 gain=+3.4dB",
+                "filter kind=highshelf cutoff=5400Hz gain=-7.6dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
