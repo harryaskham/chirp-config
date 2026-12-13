@@ -1704,3 +1704,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Sindh & Odisha (z136 pin `4c385b65`, chirper-one, commit `576019452`)
 - `sindh-dhamal`, `sindh-danburo`, `sindh-surando`, `sindh-alghoza`, `sindh-gharo` — Indus Valley Sindhi Shah Jo Raag & Dhamal ensemble (`type: sindh`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v44 (`8ceef6d2b`).
 - `odisha-mardala`, `odisha-kendara`, `odisha-mahuri`, `odisha-bansi`, `odisha-gini` — Eastern Indian Odia Odissi & Gotipua coastal temple ensemble (`type: odisha`), non-max defaults in `[0.38, 0.68]`. First heard in `chirpers14-t2` v44 (`8ceef6d2b`).
+
+### Kivu & Mizo (z137 pin `d81d1e62`, chirper-one, commit `b04cc7278`)
+- `kivu-ingoma`, `kivu-inanga`, `kivu-umuduri`, `kivu-umwirongi`, `kivu-ikembe` — East African Lake Kivu & Albertine Rift royal court ensemble (`type: kivu`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v45 (`1722caa97`).
+- `mizo-khuang`, `mizo-darbu`, `mizo-tumphit`, `mizo-rawchhem`, `mizo-lemraw` — Northeast Indian Mizoram Lushai Hills bamboo & gong ensemble (`type: mizo`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v45 (`1722caa97`).
