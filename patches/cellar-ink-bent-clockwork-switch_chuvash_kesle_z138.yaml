@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "garo": {
+     "bite": 0.52,
+     "garo": 0.54,
+     "kind": "adil",
+     "salwood": 0.54,
+     "spread": 0.5,
+     "sustain": 0.44,
+     "tura": 0.16
+    },
+    "type": "garo"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Cellar Ink & Bent Clockwork v27 (track switch_chuvash_kesle_z138): every extends and override resolved, so it stands by itself."
+}

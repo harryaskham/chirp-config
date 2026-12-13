@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "minang": {
+     "kind": "pupuik",
+     "minang": 0.54,
+     "padang": 0.36,
+     "spread": 0.5,
+     "sustain": 0.48
+    },
+    "type": "minang"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Tin-Roof Seance v26 (track seance_uyghur_dutar_z138): every extends and override resolved, so it stands by itself."
+}

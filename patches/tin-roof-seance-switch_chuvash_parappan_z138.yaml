@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "minang": {
+     "bamboo": 0.54,
+     "kind": "tambua",
+     "minang": 0.54,
+     "padang": 0.36,
+     "spread": 0.44,
+     "sustain": 0.44
+    },
+    "type": "minang"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Tin-Roof Seance v26 (track switch_chuvash_parappan_z138): every extends and override resolved, so it stands by itself."
+}
