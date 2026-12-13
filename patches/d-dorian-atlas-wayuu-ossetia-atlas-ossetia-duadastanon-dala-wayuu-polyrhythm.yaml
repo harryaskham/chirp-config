@@ -1,0 +1,75 @@
+{
+ "about": "North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Wayuu & Ossetia v61 (track atlas-ossetia-duadastanon-dala-wayuu-polyrhythm): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.36,
+   "kind": "sde3000",
+   "mix": 0.3,
+   "mod_depth": 0.24,
+   "time": 0.36,
+   "tone": 0.66,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "ossetia": {
+     "bite": 0.5,
+     "ossetia": {
+      "mod": [
+       {
+        "amount": 0.26,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.44
+     },
+     "sustain": 0.68,
+     "tsey": 0.44
+    },
+    "type": "ossetia"
+   },
+   {
+    "level": 0.46,
+    "ossetia": {
+     "bite": 0.48,
+     "kind": "dala",
+     "ossetia": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "sustain": 0.66,
+     "tsey": 0.44
+    },
+    "type": "ossetia"
+   },
+   {
+    "level": 0.44,
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.48,
+     "guajira": 0.44,
+     "kind": "totoroy",
+     "sustain": 0.66,
+     "wayuu": 0.5
+    }
+   }
+  ]
+ }
+}

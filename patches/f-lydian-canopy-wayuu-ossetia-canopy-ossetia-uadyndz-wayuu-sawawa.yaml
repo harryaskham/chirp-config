@@ -1,0 +1,41 @@
+{
+ "about": "North Caucasus Ossetian mountain shepherd open end-blown cane flute (ossetia/uadyndz) BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Wayuu & Ossetia v55 (track canopy-ossetia-uadyndz-wayuu-sawawa): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "ossetia": {
+     "bite": 0.5,
+     "kind": "uadyndz",
+     "ossetia": 0.52,
+     "spread": 0.54,
+     "sustain": 0.66,
+     "tsey": 0.44
+    },
+    "type": "ossetia"
+   },
+   {
+    "level": 0.48,
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.48,
+     "guajira": 0.44,
+     "kind": "sawawa",
+     "spread": 0.54,
+     "sustain": 0.64,
+     "wayuu": 0.5,
+     "yotojoro": 0.56
+    }
+   }
+  ]
+ }
+}

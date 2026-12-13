@@ -1,0 +1,27 @@
+{
+ "about": "Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Wayuu & Ossetia v48 (track wayuu-sawawa-bridge): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "14ms",
+   "d": "260ms",
+   "r": "190ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.56,
+     "guajira": 0.46,
+     "kind": "sawawa",
+     "spread": 0.54,
+     "sustain": 0.68,
+     "wayuu": 0.58
+    }
+   }
+  ]
+ }
+}
