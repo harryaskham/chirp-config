@@ -1,0 +1,49 @@
+{
+ "about": "Northern Adriatic Istrian sheepskin twin-chanter bagpipe (istria/mih) BANKED by tools/patchbank.py (13 Dec 2026) from Cham, Sotho, Kadazan, Dogon & Istria Dub \u2014 SDE-3000 Polyrhythm v42 (track dub-istria-mih-shurle-sotho-lesiba): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "210ms",
+   "r": "190ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "istria": {
+     "bite": 0.54,
+     "kanat": 0.56,
+     "pazin": 0.46,
+     "spread": 0.54
+    },
+    "level": 0.54,
+    "type": "istria"
+   },
+   {
+    "istria": {
+     "bite": 0.54,
+     "kanat": 0.56,
+     "kind": "shurle",
+     "pazin": 0.46,
+     "spread": 0.54
+    },
+    "level": 0.44,
+    "type": "istria"
+   },
+   {
+    "level": 0.4,
+    "sotho": {
+     "bite": 0.44,
+     "maluti": 0.46,
+     "quill": 0.56,
+     "sotho": 0.54,
+     "spread": 0.48,
+     "sustain": 0.66
+    },
+    "type": "sotho"
+   }
+  ]
+ }
+}
