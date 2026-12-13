@@ -1125,3 +1125,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v49 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
 - Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending live `cham-*`, `sotho-*`, `kadazan-*`, `dogon-*`, and `istria-*` patches with 0 legacy layers.
 - Plan `9d0ee5ee48c7bf20`; pre-save s0 `100.00` / s11 `100.00`; master rms `-16.97 dB`, peak `-4.2 dB`, crest `11.73/11.74`, cohesion `1.99 dB`, distinct `0.374/0.371`, polymeter eff_z `1.97/1.95`; presence `0 BURIED` (floor `-13.6 dB`, next `-13.5 dB`); 0 discarded drafts.
+
+### chirpers14-t7 v42 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
+- Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending live `cham-*`, `sotho-*`, `kadazan-*`, `dogon-*`, and `istria-*` patches with 0 legacy layers.
+- Plan `78a431b8f9e110a3`; pre-save s0 `100.00` / s11 `100.00`; master rms `-18.12 dB`, peak `-4.2 dB`, crest `12.39/12.39`, cohesion `1.68/1.69 dB`, distinct `0.408/0.412`, polymeter eff_z `2.41/2.36`; presence `0 BURIED` (floor `-15.6 dB`, next `-13.5 dB`); 0 discarded drafts.
