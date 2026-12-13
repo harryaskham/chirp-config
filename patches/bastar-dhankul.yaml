@@ -1,0 +1,20 @@
+{
+  "about": "Central Indian Bastar earthen-pot and split-bamboo ritual chordophone (bastar/dhankul)",
+  "synth": {
+    "layers": [
+      {
+        "type": "bastar",
+        "bastar": {
+          "kind": "dhankul",
+          "salforest": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "bastar": 0.56,
+          "bite": 0.54,
+          "terracotta": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

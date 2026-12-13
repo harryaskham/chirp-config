@@ -1,0 +1,20 @@
+{
+  "about": "Central Indian Bastar brass-disc and hardwood ceremonial clapper bells (bastar/chatkula)",
+  "synth": {
+    "layers": [
+      {
+        "type": "bastar",
+        "bastar": {
+          "kind": "chatkula",
+          "salforest": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "bastar": 0.6,
+          "bite": 0.62,
+          "terracotta": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

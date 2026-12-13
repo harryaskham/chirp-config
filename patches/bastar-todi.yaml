@@ -1,0 +1,20 @@
+{
+  "about": "Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi)",
+  "synth": {
+    "layers": [
+      {
+        "type": "bastar",
+        "bastar": {
+          "kind": "todi",
+          "salforest": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "bastar": 0.56,
+          "bite": 0.56,
+          "terracotta": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

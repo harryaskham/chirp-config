@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring)",
+  "synth": {
+    "layers": [
+      {
+        "type": "garo",
+        "garo": {
+          "kind": "chigring",
+          "tura": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "garo": 0.6,
+          "bite": 0.62,
+          "salwood": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

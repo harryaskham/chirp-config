@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang)",
+  "synth": {
+    "layers": [
+      {
+        "type": "garo",
+        "garo": {
+          "kind": "rang",
+          "tura": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "garo": 0.56,
+          "bite": 0.54,
+          "salwood": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}
