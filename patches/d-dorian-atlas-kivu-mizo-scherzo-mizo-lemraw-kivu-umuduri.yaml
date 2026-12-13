@@ -1,0 +1,42 @@
+{
+ "about": "Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Kivu & Mizo v59 (track scherzo-mizo-lemraw-kivu-umuduri): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.66
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "mizo": {
+     "aizawl": 0.44,
+     "bamboo": 0.56,
+     "bite": 0.52,
+     "kind": "lemraw",
+     "mizo": 0.52,
+     "spread": 0.54,
+     "sustain": 0.62
+    },
+    "type": "mizo"
+   },
+   {
+    "kivu": {
+     "bite": 0.5,
+     "cordia": 0.56,
+     "kind": "umuduri",
+     "kivu": 0.54,
+     "spread": 0.52,
+     "sustain": 0.64,
+     "virunga": 0.44
+    },
+    "level": 0.5,
+    "type": "kivu"
+   }
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "about": "East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Kivu & Mizo v59 (track atlas-kivu-inanga-mizo-rawchhem-polyrhythm): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.36,
+   "kind": "sde3000",
+   "mix": 0.3,
+   "mod_depth": 0.24,
+   "time": 0.36,
+   "tone": 0.66,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "kivu": {
+     "bite": 0.5,
+     "kind": "inanga",
+     "kivu": {
+      "mod": [
+       {
+        "amount": 0.26,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.44
+     },
+     "sustain": 0.68,
+     "virunga": 0.44
+    },
+    "level": 0.58,
+    "type": "kivu"
+   },
+   {
+    "level": 0.54,
+    "mizo": {
+     "aizawl": 0.44,
+     "bite": 0.5,
+     "kind": "rawchhem",
+     "mizo": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "sustain": 0.66
+    },
+    "type": "mizo"
+   }
+  ]
+ }
+}

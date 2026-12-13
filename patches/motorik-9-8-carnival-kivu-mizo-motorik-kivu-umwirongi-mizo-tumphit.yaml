@@ -1,0 +1,41 @@
+{
+ "about": "East African Lake Kivu oblique end-blown bamboo pastoral flute (kivu/umwirongi) BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Kivu & Mizo v46 (track motorik-kivu-umwirongi-mizo-tumphit): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "kivu": {
+     "bite": 0.48,
+     "cordia": 0.56,
+     "kind": "umwirongi",
+     "kivu": 0.52,
+     "spread": 0.5,
+     "sustain": 0.68,
+     "virunga": 0.44
+    },
+    "level": 0.58,
+    "type": "kivu"
+   },
+   {
+    "level": 0.5,
+    "mizo": {
+     "aizawl": 0.44,
+     "bite": 0.48,
+     "kind": "tumphit",
+     "mizo": 0.52,
+     "spread": 0.54,
+     "sustain": 0.64
+    },
+    "type": "mizo"
+   }
+  ]
+ }
+}
