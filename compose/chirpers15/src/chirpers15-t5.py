@@ -561,11 +561,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t5 v36 on live z141 (pin 60adbccb): strictly instrumental wonky UK hip-hop "
-            "showcasing all 4 live z141 ensembles — paiwan (lalingedan/lubuw/tjakit/tjukul), komi "
-            "(sigudek/chipsan/pelyan), kanak (puet/konyi/toutoute/bwanjep), and senufo "
-            "(jegele/gbon/pinge) — filtered through piratefm, walkie, dubcast, and warpedvinyl "
-            "dust with zero vocals and zero legacy layers."
+            "Crooked Wax t5 v37 on live z142 (pin 107e6b6a): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z142 ensembles — lepcha (tungbuk/pumtong/nibryok/tangdyar/sutsang), "
+            "tboli (tnonggong/hegalong/sludoy/sloli/kumbing), and bribri "
+            "(sabak/tsuk/duru/skak/surayum) — filtered through piratefm, walkie, dubcast, and "
+            "warpedvinyl dust with zero vocals and zero legacy layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -709,16 +709,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-paiwan-lalingedan-kanak-puet-piratefm",
+                "name": "bramble-lepcha-tungbuk-tboli-hegalong-piratefm",
                 "gain": "-9.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "paiwan-lalingedan",
+                    "extends": "lepcha-tungbuk",
                     "synth": {
                         "layers": [
-                            {"type": "paiwan", "level": 0.52, "paiwan": {"kind": "lalingedan", "dawu": 0.32, "sustain": 0.40, "spread": 0.50, "paiwan": 0.46, "bamboo": 0.54, "bite": 0.40}},
-                            {"type": "kanak", "level": 0.40, "kanak": {"kind": "puet", "lifou": 0.32, "sustain": 0.40, "spread": 0.48, "kanak": 0.46, "bamboo": 0.54, "bite": 0.40}},
-                            {"type": "paiwan", "level": 0.34, "paiwan": {"kind": "lubuw", "dawu": 0.32, "sustain": 0.40, "spread": 0.48, "paiwan": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "lepcha", "level": 0.52, "lepcha": {"kind": "tungbuk", "dzongu": 0.32, "sustain": 0.40, "spread": 0.50, "lepcha": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "tboli", "level": 0.40, "tboli": {"kind": "hegalong", "sebu": 0.32, "sustain": 0.40, "spread": 0.48, "tboli": 0.46, "bite": 0.40, "cotabato": 0.54}},
+                            {"type": "lepcha", "level": 0.34, "lepcha": {"kind": "pumtong", "dzongu": 0.32, "sustain": 0.40, "spread": 0.48, "lepcha": 0.46, "bamboo": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=6ms d=115ms s=0.68 r=120ms",
                     },
@@ -732,15 +732,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-paiwan-tjakit-komi-chipsan-walkie",
+                "name": "bramble-lepcha-sutsang-tboli-kumbing-walkie",
                 "gain": "-9.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "paiwan-tjakit",
+                    "extends": "lepcha-sutsang",
                     "synth": {
                         "layers": [
-                            {"type": "paiwan", "level": 0.52, "paiwan": {"kind": "tjakit", "dawu": 0.30, "sustain": 0.40, "spread": 0.54, "paiwan": 0.46, "bamboo": 0.52, "bite": 0.42}},
-                            {"type": "komi", "level": 0.44, "komi": {"kind": "chipsan", "pechora": 0.30, "sustain": 0.38, "spread": 0.54, "komi": 0.46, "bite": 0.42, "vychegda": 0.52}},
+                            {"type": "lepcha", "level": 0.52, "lepcha": {"kind": "sutsang", "dzongu": 0.30, "sustain": 0.40, "spread": 0.54, "lepcha": 0.46, "bamboo": 0.52, "bite": 0.42}},
+                            {"type": "tboli", "level": 0.44, "tboli": {"kind": "kumbing", "sebu": 0.30, "sustain": 0.38, "spread": 0.54, "tboli": 0.46, "bite": 0.42, "cotabato": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -754,15 +754,15 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-kanak-konyi-senufo-jegele-chop",
+                "name": "bramble-tboli-sludoy-bribri-skak-chop",
                 "gain": "-1.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "kanak-konyi",
+                    "extends": "lepcha-pumtong",
                     "synth": {
                         "layers": [
-                            {"type": "kanak", "level": 0.54, "kanak": {"kind": "konyi", "lifou": 0.30, "sustain": 0.40, "spread": 0.52, "kanak": 0.46, "bamboo": 0.54, "bite": 0.42}},
-                            {"type": "senufo", "level": 0.40, "senufo": {"kind": "jegele", "korhogo": 0.30, "sustain": 0.38, "spread": 0.52, "senufo": 0.44, "bite": 0.42, "poro": 0.54}},
+                            {"type": "tboli", "level": 0.54, "tboli": {"kind": "sludoy", "sebu": 0.30, "sustain": 0.40, "spread": 0.52, "tboli": 0.46, "bite": 0.42, "cotabato": 0.54}},
+                            {"type": "bribri", "level": 0.40, "bribri": {"kind": "skak", "talamanca": 0.30, "sustain": 0.38, "spread": 0.52, "bribri": 0.44, "bite": 0.42, "awapa": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -775,15 +775,15 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-komi-pelyan-kanak-toutoute-chop",
+                "name": "bramble-bribri-duru-lepcha-nibryok-chop",
                 "gain": "+1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "kanak-toutoute",
+                    "extends": "lepcha-nibryok",
                     "synth": {
                         "layers": [
-                            {"type": "komi", "level": 0.54, "komi": {"kind": "pelyan", "pechora": 0.28, "sustain": 0.42, "spread": 0.54, "komi": 0.46, "bite": 0.42, "vychegda": 0.54}},
-                            {"type": "kanak", "level": 0.36, "kanak": {"kind": "toutoute", "lifou": 0.28, "sustain": 0.40, "spread": 0.54, "kanak": 0.44, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "duru", "talamanca": 0.28, "sustain": 0.42, "spread": 0.54, "bribri": 0.46, "bite": 0.42, "awapa": 0.54}},
+                            {"type": "lepcha", "level": 0.36, "lepcha": {"kind": "nibryok", "dzongu": 0.28, "sustain": 0.40, "spread": 0.54, "lepcha": 0.44, "bamboo": 0.54, "bite": 0.42}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -903,15 +903,15 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-senufo-gbon-komi-sigudek-dubcast",
+                "name": "bramble-bribri-tsuk-tboli-sloli-dubcast",
                 "gain": "+19.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "paiwan-lubuw",
+                    "extends": "lepcha-sutsang",
                     "synth": {
                         "layers": [
-                            {"type": "senufo", "level": 0.54, "senufo": {"kind": "gbon", "korhogo": 0.28, "sustain": 0.40, "spread": 0.54, "senufo": 0.46, "bite": 0.42, "poro": 0.54}},
-                            {"type": "komi", "level": 0.42, "komi": {"kind": "sigudek", "pechora": 0.28, "sustain": 0.40, "spread": 0.52, "komi": 0.46, "bite": 0.42, "vychegda": 0.54}},
+                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "tsuk", "talamanca": 0.28, "sustain": 0.40, "spread": 0.54, "bribri": 0.46, "bite": 0.42, "awapa": 0.54}},
+                            {"type": "tboli", "level": 0.42, "tboli": {"kind": "sloli", "sebu": 0.28, "sustain": 0.40, "spread": 0.52, "tboli": 0.46, "bite": 0.42, "cotabato": 0.54}},
                         ],
                         "amp": "a=5ms d=110ms s=0.68 r=115ms",
                     },
@@ -958,17 +958,17 @@ def build_song() -> dict:
                 "score": t_melo.finish(),
             },
             {
-                "name": "bramble-senufo-pinge-kanak-bwanjep-brasschop",
+                "name": "bramble-bribri-sabak-lepcha-tangdyar-tboli-brasschop",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
                 "patch": {
-                    "extends": "kanak-bwanjep",
+                    "extends": "lepcha-tangdyar",
                     "synth": {
                         "layers": [
-                            {"type": "senufo", "level": 0.50, "senufo": {"kind": "pinge", "korhogo": 0.46, "sustain": 0.38, "spread": 0.46, "senufo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "poro": 0.50}},
-                            {"type": "kanak", "level": 0.44, "kanak": {"kind": "bwanjep", "lifou": 0.46, "sustain": 0.38, "spread": 0.44, "kanak": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
-                            {"type": "paiwan", "level": 0.36, "paiwan": {"kind": "tjukul", "dawu": 0.46, "sustain": 0.38, "spread": 0.44, "paiwan": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
+                            {"type": "bribri", "level": 0.50, "bribri": {"kind": "sabak", "talamanca": 0.46, "sustain": 0.38, "spread": 0.46, "bribri": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "awapa": 0.50}},
+                            {"type": "lepcha", "level": 0.44, "lepcha": {"kind": "tangdyar", "dzongu": 0.46, "sustain": 0.38, "spread": 0.44, "lepcha": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
+                            {"type": "tboli", "level": 0.36, "tboli": {"kind": "tnonggong", "sebu": 0.46, "sustain": 0.38, "spread": 0.44, "tboli": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "cotabato": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
