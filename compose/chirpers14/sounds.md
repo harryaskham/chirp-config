@@ -1728,3 +1728,8 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Cham & Sotho (z140 pin `0f0d90e3`, chirper-zero)
 - `cham-saranai` (-3.2 dB -> -19.01 dB), `cham-ginang` (-5.0 dB -> -18.97 dB), `cham-baranang` (-3.1 dB -> -19.00 dB), `cham-kanhi` (-3.2 dB -> -19.02 dB), `cham-chapi` (-1.9 dB -> -19.00 dB) — Central-coastal Vietnam Cham *Panduranga* temple-tower ensemble (`type: cham`).
 - `sotho-lesiba` (+1.8 dB -> -18.93 dB), `sotho-moropa` (-4.3 dB -> -19.01 dB), `sotho-setinkane` (-6.8 dB -> -18.99 dB), `sotho-lekope` (-1.1 dB -> -18.97 dB), `sotho-phala` (-5.5 dB -> -19.24 dB) — Southern African Lesotho Maluti highlands Basotho ensemble (`type: sotho`).
+
+### Kadazan, Dogon & Istria (z140 pin `0f0d90e3`, chirper-one, commit `8a7fced7c`)
+- `kadazan-kulintangan`, `kadazan-sundatang`, `kadazan-sompoton`, `kadazan-turali`, `kadazan-bungkau` — North Borneo Sabah Kadazan-Dusun *Kaamatan* ensemble (`type: kadazan`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
+- `dogon-boyna`, `dogon-koro`, `dogon-gingiru`, `dogon-gomboy`, `dogon-kele` — West African Mali Bandiagara Dogon cliffside ensemble (`type: dogon`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
+- `istria-mih`, `istria-rojenice`, `istria-sopila`, `istria-shurle`, `istria-dvojnice` — Northern Adriatic Istrian peninsula *kanat* ensemble (`type: istria`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v48 (`5b02ca970`).
