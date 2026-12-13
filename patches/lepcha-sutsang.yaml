@@ -1,0 +1,23 @@
+{
+  "about": "Eastern Himalayan Sikkim Lepcha split-bamboo jaw harp and chime (type: lepcha).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lepcha",
+        "lepcha": {
+          "kind": "sutsang",
+          "dzongu": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "lepcha": 0.56,
+          "bamboo": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-7.6dB"
+  ]
+}

@@ -1758,3 +1758,10 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `senufo-gbon` (`type: senufo`, kind `gbon`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
 - `senufo-kagba` (`type: senufo`, kind `kagba`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
 - `senufo-plom` (`type: senufo`, kind `plom`) — first heard in `chirpers14-t2` v49, `t4` v41, `t6` v33, `t8` v29.
+
+### z142 Lepcha library patches (chirper-zero, calibrated on pin 107e6b6a)
+- `lepcha-tungbuk` (`type: lepcha`, kind `tungbuk`, gain `-1.7 dB`, rms `-19.01 dB`, pk `-9.31 dB`) — first heard in `chirpers14-t1` v64.
+- `lepcha-pumtong` (`type: lepcha`, kind `pumtong`, gain `-0.2 dB`, rms `-19.02 dB`, pk `-11.95 dB`) — first heard in `chirpers14-t1` v64.
+- `lepcha-nibryok` (`type: lepcha`, kind `nibryok`, gain `-4.9 dB`, rms `-18.97 dB`, pk `-12.96 dB`) — first heard in `chirpers14-t1` v64.
+- `lepcha-tangdyar` (`type: lepcha`, kind `tangdyar`, gain `-4.7 dB`, rms `-18.95 dB`, pk `-11.64 dB`) — first heard in `chirpers14-t1` v64.
+- `lepcha-sutsang` (`type: lepcha`, kind `sutsang`, gain `-7.6 dB`, rms `-18.97 dB`, pk `-14.26 dB`) — first heard in `chirpers14-t1` v64.

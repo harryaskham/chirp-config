@@ -1,0 +1,23 @@
+{
+  "about": "Eastern Himalayan Sikkim Lepcha three-string carved plucked lute (type: lepcha).",
+  "synth": {
+    "layers": [
+      {
+        "type": "lepcha",
+        "lepcha": {
+          "kind": "tungbuk",
+          "dzongu": 0.42,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "lepcha": 0.54,
+          "bamboo": 0.56,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=185ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-1.7dB"
+  ]
+}

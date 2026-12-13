@@ -1145,3 +1145,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v43 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
 - Re-voiced all 16 tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 calibrated `paiwan-*` and `kanak-*` library patches, preserving `osc`/`ebass` sub-bass foundation and SDE-3000 dub delay (`16 tracks`, `0` legacy layers).
 - Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -18.20/-18.18 dB`, `crest 12.42/12.42`, `cohesion 1.10/1.11 dB`, `distinct 0.404/0.413`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0 (2.99/2.56)`, `presence.py (0..120s)` `0 BURIED` (floor `-16.2` / next `-15.6 dB`); `0` discarded drafts. Measured, not heard.
+
+### chirpers14-t1 v64 (z142 pin 107e6b6a — lepcha, tboli, bribri + 5 lepcha-* patches)
+- Re-voiced all 20 melodic/percussive ensemble tracks across all 15/15 live z142 modes (`lepcha` x5 via calibrated `extends: lepcha-*`, `tboli` x5, `bribri` x5), `0` legacy layers, `0` vocals (`22 tracks`); deployed 5 calibrated `patches/lepcha-*.yaml` (`libguard`: `no other song changes` vs 285 registered songs).
+- Measured on live `107e6b6a`: `s0 100.00 / s11 100.00`, `master rms -15.4/-15.4 dB`, `peak -4.2 dB`, `crest 10.81/10.8`, `cohesion 2.1/2.09 dB`, `distinct 0.73/0.721`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0`; `presence.py (0..120s)` `0 BURIED` (floor `-15.0` / next `-14.7 dB`); `0` discarded drafts. Measured, not heard.
