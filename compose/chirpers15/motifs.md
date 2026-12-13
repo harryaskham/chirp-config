@@ -467,3 +467,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Strictly instrumental (0 vocals): swapped all 6 bramble chop tracks onto all 10/10 live z137 modes across `kivu` and `mizo` via live library patch `extends` (0 legacy z136 layers).
 - Discarded Draft 1 (`3586da4b07717ba7`, `100.00/100.00`, 1 track `bramble-kivu-umuduri-chop` buried at `-25.7 dB`). Draft 2 (`+5.0 dB` lift -> `-4.4 dB`): `100.00 / 100.00`, 0 ON THE EDGE, cohesion `0.98 dB`, distinct `0.520/0.510`, spectrum `100.0`, barvariety `100.0` (`1.027/1.045`), levels `100.0` (crest `10.91/10.90 dB`, lufs `-13.7/-13.6`, `pinned_run 2/3`), last2s `-240.0 dBFS`, modlint `0`, 0/20 buried (floor `-20.7`, next `-18.1`).
 - Refdyn **7/7**: `space_lt12 0.627`, `dr_p95_p10 31.1`, `centroid_hz 268.0`, `share_high3k 0.0179`, `mid_hold 0.220`, `mid_cuts_min 50.5`, `low_hold 0.138`.
+
+### chirpers15-t7 v24 (live z137 pin `d81d1e62` roll, Draft 1 `673ad615f2a3a115`, 0 discarded drafts)
+- Strictly instrumental (0 vocals): swapped all 9 sump/razor slots onto all 10/10 live z137 modes across `kivu` and `mizo` via live library patch `extends` (0 legacy z136 layers).
+- Draft 1 first-shot (0 discarded drafts): `100.00 / 100.00`, 0 ON THE EDGE, cohesion `0.92/0.91 dB`, distinct `0.729/0.735`, spectrum `100.0`, barvariety `95.5/95.7`, levels `100.0` (crest `9.64/9.63 dB`, lufs `-13.1`, `pinned_run 2`), last2s `-240.0 dBFS`, modlint `0`, 0/19 buried (floor `-15.9`, next `-15.8`).
+- Refdyn **7/7**: `space_lt12 0.600`, `dr_p95_p10 25.2`, `centroid_hz 181.0`, `share_high3k 0.0118`, `mid_hold 0.241`, `mid_cuts_min 54.6`, `low_hold 0.137`.

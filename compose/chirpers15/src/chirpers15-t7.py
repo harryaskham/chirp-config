@@ -423,9 +423,9 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t7 v23 (live z136 pin 4c385b65 roll, strictly instrumental, 0 vocals): "
-            "swapped all 9 z135 drum/chop slots onto all 15/15 live z136 modes (guarani x5, sindh x5, "
-            "odisha x5 via live library patch extends; 0 legacy z135 layers) while keeping the razor-choked "
+            "Crooked Wax t7 v24 (live z137 pin d81d1e62 roll, strictly instrumental, 0 vocals): "
+            "swapped all 9 z136 drum/chop slots onto all 10/10 live z137 modes (kivu x5, mizo x5 "
+            "via live library patch extends; 0 legacy z136 layers) while keeping the razor-choke "
             "sump UK hip-hop groove and refdyn 7/7."
         ),
         "event_stable": True,
@@ -454,15 +454,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-sindh-dhamal-thump",
+                "name": "sump-kivu-ingoma-thump",
                 "gain": "-5.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "sindh-dhamal",
+                    "extends": "kivu-ingoma",
                     "synth": {
                         "layers": [
-                            {"type": "sindh", "level": 0.74, "sindh": {"kind": "dhamal", "bhit": 0.48, "sustain": 0.26, "spread": 0.20, "indus": 0.50, "bite": 0.50, "latif": 0.54}},
-                            {"type": "guarani", "level": 0.38, "guarani": {"kind": "anggua", "guarani": 0.50, "takuara": 0.56, "bite": 0.50, "parana": 0.28, "sustain": 0.24, "spread": 0.28}},
+                            {"type": "kivu", "level": 0.74, "kivu": {"kind": "ingoma", "virunga": 0.48, "sustain": 0.26, "spread": 0.20, "kivu": 0.50, "bite": 0.50, "cordia": 0.54}},
+                            {"type": "mizo", "level": 0.40, "mizo": {"kind": "khuang", "aizawl": 0.28, "sustain": 0.24, "spread": 0.28, "mizo": 0.50, "bite": 0.50, "bamboo": 0.56}},
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
@@ -496,14 +496,14 @@ def build_song() -> dict:
                 "score": t_kick.finish(),
             },
             {
-                "name": "sump-bkit-dustbreak-mardala",
+                "name": "sump-bkit-dustbreak-khuang",
                 "gain": "+2.4dB",
                 "pan": 0.02,
                 "patch": {
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "odisha", "level": 0.38, "odisha": {"kind": "mardala", "konark": 0.28, "sustain": 0.30, "spread": 0.44, "odissi": 0.50, "bite": 0.50, "puri": 0.56}},
+                            {"type": "mizo", "level": 0.38, "mizo": {"kind": "khuang", "aizawl": 0.28, "sustain": 0.30, "spread": 0.44, "mizo": 0.50, "bite": 0.50, "bamboo": 0.56}},
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -537,16 +537,15 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-guarani-takuapu-knock",
+                "name": "sump-mizo-darbu-knock",
                 "gain": "-5.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "guarani-takuapu",
+                    "extends": "mizo-darbu",
                     "synth": {
                         "layers": [
-                            {"type": "guarani", "level": 0.68, "guarani": {"kind": "takuapu", "guarani": 0.50, "takuara": 0.52, "bite": 0.48, "parana": 0.46, "sustain": 0.26, "spread": 0.38}},
-                            {"type": "sindh", "level": 0.36, "sindh": {"kind": "gharo", "bhit": 0.28, "sustain": 0.24, "spread": 0.42, "indus": 0.50, "bite": 0.50, "latif": 0.54}},
-                            {"type": "odisha", "level": 0.30, "odisha": {"kind": "gini", "konark": 0.28, "sustain": 0.24, "spread": 0.44, "odissi": 0.48, "bite": 0.48, "puri": 0.52}},
+                            {"type": "mizo", "level": 0.68, "mizo": {"kind": "darbu", "aizawl": 0.46, "sustain": 0.26, "spread": 0.38, "mizo": 0.50, "bite": 0.48, "bamboo": 0.52}},
+                            {"type": "kivu", "level": 0.38, "kivu": {"kind": "ikembe", "virunga": 0.28, "sustain": 0.24, "spread": 0.42, "kivu": 0.50, "bite": 0.50, "cordia": 0.54}},
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
@@ -586,17 +585,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-guarani-gualambau-choke",
+                "name": "razor-kivu-inanga-choke",
                 "gain": "-5.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
                 "patch": {
-                    "extends": "guarani-gualambau",
+                    "extends": "kivu-inanga",
                     "synth": {
                         "layers": [
-                            {"type": "guarani", "level": 0.68, "guarani": {"kind": "gualambau", "guarani": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "takuara": 0.54, "bite": 0.44, "parana": 0.30, "sustain": 0.50, "spread": 0.46}},
-                            {"type": "guarani", "level": 0.42, "guarani": {"kind": "mimby", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.30, "sustain": 0.48, "spread": 0.46}},
-                            {"type": "guarani", "level": 0.30, "guarani": {"kind": "takuapu", "guarani": 0.44, "takuara": 0.54, "bite": 0.42, "parana": 0.30, "sustain": 0.46, "spread": 0.46}},
+                            {"type": "kivu", "level": 0.68, "kivu": {"kind": "inanga", "virunga": 0.30, "sustain": 0.50, "spread": 0.46, "kivu": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "bite": 0.44, "cordia": 0.54}},
+                            {"type": "kivu", "level": 0.42, "kivu": {"kind": "umwirongi", "virunga": 0.30, "sustain": 0.48, "spread": 0.46, "kivu": 0.46, "bite": 0.44, "cordia": 0.54}},
                         ],
                         "amp": "a=3ms d=135ms s=0.92 r=62ms",
                     },
@@ -609,17 +607,15 @@ def build_song() -> dict:
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-odisha-kendara-ghost",
+                "name": "razor-kivu-umuduri-ghost",
                 "gain": "-4.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "odisha-kendara",
+                    "extends": "kivu-umuduri",
                     "synth": {
                         "layers": [
-                            {"type": "odisha", "level": 0.62, "odisha": {"kind": "kendara", "konark": 0.30, "sustain": 0.50, "spread": 0.50, "odissi": 0.46, "bite": 0.44, "puri": 0.54}},
-                            {"type": "odisha", "level": 0.40, "odisha": {"kind": "mahuri", "konark": 0.30, "sustain": 0.48, "spread": 0.50, "odissi": 0.46, "bite": 0.44, "puri": 0.54}},
-                            {"type": "odisha", "level": 0.32, "odisha": {"kind": "bansi", "konark": 0.30, "sustain": 0.48, "spread": 0.50, "odissi": 0.44, "bite": 0.44, "puri": 0.54}},
-                            {"type": "odisha", "level": 0.28, "odisha": {"kind": "gini", "konark": 0.30, "sustain": 0.46, "spread": 0.50, "odissi": 0.44, "bite": 0.44, "puri": 0.54}},
+                            {"type": "kivu", "level": 0.62, "kivu": {"kind": "umuduri", "virunga": 0.30, "sustain": 0.50, "spread": 0.50, "kivu": 0.46, "bite": 0.44, "cordia": 0.54}},
+                            {"type": "kivu", "level": 0.42, "kivu": {"kind": "ikembe", "virunga": 0.30, "sustain": 0.48, "spread": 0.50, "kivu": 0.46, "bite": 0.44, "cordia": 0.54}},
                         ],
                         "amp": "a=4ms d=140ms s=0.88 r=62ms",
                     },
@@ -632,17 +628,16 @@ def build_song() -> dict:
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-sindh-danburo-bark",
+                "name": "razor-mizo-tumphit-bark",
                 "gain": "-4.8dB",
                 "pan": -0.20,
                 "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
-                    "extends": "sindh-danburo",
+                    "extends": "mizo-tumphit",
                     "synth": {
                         "layers": [
-                            {"type": "sindh", "level": 0.64, "sindh": {"kind": "danburo", "bhit": 0.28, "sustain": 0.46, "spread": 0.48, "indus": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.46, "latif": 0.56}},
-                            {"type": "sindh", "level": 0.42, "sindh": {"kind": "surando", "bhit": 0.28, "sustain": 0.44, "spread": 0.48, "indus": 0.46, "bite": 0.44, "latif": 0.54}},
-                            {"type": "sindh", "level": 0.36, "sindh": {"kind": "alghoza", "bhit": 0.28, "sustain": 0.44, "spread": 0.48, "indus": 0.46, "bite": 0.44, "latif": 0.54}},
+                            {"type": "mizo", "level": 0.64, "mizo": {"kind": "tumphit", "aizawl": 0.28, "sustain": 0.46, "spread": 0.48, "mizo": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "bite": 0.46, "bamboo": 0.56}},
+                            {"type": "mizo", "level": 0.44, "mizo": {"kind": "rawchhem", "aizawl": 0.28, "sustain": 0.44, "spread": 0.48, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
                         ],
                         "amp": "a=3ms d=130ms s=0.88 r=62ms",
                     },
@@ -655,16 +650,15 @@ def build_song() -> dict:
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-odisha-bansi-sob",
+                "name": "razor-mizo-rawchhem-sob",
                 "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "odisha-bansi",
+                    "extends": "mizo-rawchhem",
                     "synth": {
                         "layers": [
-                            {"type": "odisha", "level": 0.56, "odisha": {"kind": "bansi", "konark": 0.30, "sustain": 0.48, "spread": 0.48, "odissi": 0.46, "bite": 0.44, "puri": 0.52}},
-                            {"type": "odisha", "level": 0.42, "odisha": {"kind": "mahuri", "konark": 0.30, "sustain": 0.46, "spread": 0.48, "odissi": 0.46, "bite": 0.44, "puri": 0.52}},
-                            {"type": "guarani", "level": 0.36, "guarani": {"kind": "mbaraka", "guarani": 0.46, "takuara": 0.50, "bite": 0.44, "parana": 0.30, "sustain": 0.46, "spread": 0.48}},
+                            {"type": "mizo", "level": 0.56, "mizo": {"kind": "rawchhem", "aizawl": 0.30, "sustain": 0.48, "spread": 0.48, "mizo": 0.46, "bite": 0.44, "bamboo": 0.52}},
+                            {"type": "kivu", "level": 0.44, "kivu": {"kind": "umwirongi", "virunga": 0.30, "sustain": 0.46, "spread": 0.48, "kivu": 0.46, "bite": 0.44, "cordia": 0.52}},
                         ],
                         "amp": "a=3ms d=130ms s=0.90 r=62ms",
                     },
@@ -677,17 +671,15 @@ def build_song() -> dict:
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-guarani-mimby-gharo",
+                "name": "razor-mizo-lemraw-darbu",
                 "gain": "-4.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "guarani-mimby",
+                    "extends": "mizo-lemraw",
                     "synth": {
                         "layers": [
-                            {"type": "guarani", "level": 0.60, "guarani": {"kind": "mimby", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.28, "sustain": 0.44, "spread": 0.48}},
-                            {"type": "guarani", "level": 0.42, "guarani": {"kind": "mbaraka", "guarani": 0.46, "takuara": 0.54, "bite": 0.44, "parana": 0.28, "sustain": 0.44, "spread": 0.48}},
-                            {"type": "sindh", "level": 0.34, "sindh": {"kind": "gharo", "bhit": 0.28, "sustain": 0.44, "spread": 0.48, "indus": 0.46, "bite": 0.44, "latif": 0.54}},
-                            {"type": "sindh", "level": 0.30, "sindh": {"kind": "surando", "bhit": 0.44, "sustain": 0.42, "spread": 0.48, "indus": 0.44, "bite": 0.42, "latif": 0.50}},
+                            {"type": "mizo", "level": 0.60, "mizo": {"kind": "lemraw", "aizawl": 0.28, "sustain": 0.44, "spread": 0.48, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
+                            {"type": "mizo", "level": 0.44, "mizo": {"kind": "darbu", "aizawl": 0.28, "sustain": 0.44, "spread": 0.48, "mizo": 0.46, "bite": 0.44, "bamboo": 0.54}},
                         ],
                         "amp": "a=3ms d=125ms s=0.88 r=62ms",
                     },
@@ -756,17 +748,16 @@ def build_song() -> dict:
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-odisha-mardala-guarani-anggua-sumpecho",
+                "name": "razor-kivu-ingoma-mizo-khuang-sumpecho",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
                 "patch": {
-                    "extends": "odisha-mardala",
+                    "extends": "kivu-ingoma",
                     "synth": {
                         "layers": [
-                            {"type": "odisha", "level": 0.58, "odisha": {"kind": "mardala", "konark": 0.28, "sustain": 0.42, "spread": 0.46, "odissi": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "puri": 0.54}},
-                            {"type": "guarani", "level": 0.48, "guarani": {"kind": "anggua", "guarani": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "takuara": 0.54, "bite": 0.40, "parana": 0.46, "sustain": 0.42, "spread": 0.44}},
-                            {"type": "sindh", "level": 0.36, "sindh": {"kind": "dhamal", "bhit": 0.28, "sustain": 0.40, "spread": 0.44, "indus": 0.44, "bite": 0.42, "latif": 0.54}},
+                            {"type": "kivu", "level": 0.58, "kivu": {"kind": "ingoma", "virunga": 0.28, "sustain": 0.42, "spread": 0.46, "kivu": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "cordia": 0.54}},
+                            {"type": "mizo", "level": 0.50, "mizo": {"kind": "khuang", "aizawl": 0.46, "sustain": 0.42, "spread": 0.44, "mizo": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "bamboo": 0.54}},
                         ],
                         "amp": "a=3ms d=165ms s=0.58 r=180ms",
                     },
