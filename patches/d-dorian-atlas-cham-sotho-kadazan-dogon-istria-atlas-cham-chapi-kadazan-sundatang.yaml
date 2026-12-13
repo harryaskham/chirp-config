@@ -1,0 +1,52 @@
+{
+ "about": "Cham Panduranga chapi: Cham/Raglai slit-bamboo idiochord tube zither. BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Cham, Sotho, Kadazan, Dogon & Istria v62 (track atlas-cham-chapi-kadazan-sundatang): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-1.9dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "cham": {
+     "bamboo": 0.56,
+     "bite": 0.44,
+     "cham": {
+      "mod": [
+       {
+        "amount": 0.56,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "chapi",
+     "spread": 0.5,
+     "sustain": 0.66
+    },
+    "level": 0.58,
+    "type": "cham"
+   },
+   {
+    "kadazan": {
+     "bite": 0.54,
+     "kind": "sundatang",
+     "sabah": 0.56,
+     "spread": 0.54
+    },
+    "level": 0.48,
+    "type": "kadazan"
+   }
+  ]
+ }
+}
