@@ -1,0 +1,23 @@
+{
+  "about": "West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minang",
+        "minang": {
+          "kind": "saluang",
+          "minang": 0.56,
+          "bamboo": 0.6,
+          "bite": 0.46,
+          "padang": 0.52,
+          "sustain": 0.78,
+          "spread": 0.5
+        }
+      }
+    ],
+    "amp": "18ms 140ms 0.84 620ms"
+  },
+  "fx": [
+    "gain gain=+0.1dB"
+  ]
+}

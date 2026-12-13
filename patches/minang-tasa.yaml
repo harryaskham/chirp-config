@@ -1,0 +1,23 @@
+{
+  "about": "West Sumatra Minangkabau copper-shell rattan-struck tasa kettle snare drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minang",
+        "minang": {
+          "kind": "tasa",
+          "minang": 0.64,
+          "bamboo": 0.52,
+          "bite": 0.62,
+          "padang": 0.46,
+          "sustain": 0.64,
+          "spread": 0.56
+        }
+      }
+    ],
+    "amp": "2ms 140ms 0.58 480ms"
+  },
+  "fx": [
+    "gain gain=+2.2dB"
+  ]
+}

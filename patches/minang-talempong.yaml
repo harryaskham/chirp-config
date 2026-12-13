@@ -1,0 +1,23 @@
+{
+  "about": "West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minang",
+        "minang": {
+          "kind": "talempong",
+          "minang": 0.6,
+          "bamboo": 0.58,
+          "bite": 0.52,
+          "padang": 0.5,
+          "sustain": 0.76,
+          "spread": 0.54
+        }
+      }
+    ],
+    "amp": "4ms 180ms 0.72 780ms"
+  },
+  "fx": [
+    "gain gain=+2.3dB"
+  ]
+}

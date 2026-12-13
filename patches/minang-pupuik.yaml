@@ -1,0 +1,23 @@
+{
+  "about": "West Sumatra Minangkabau rice-stalk and flared buffalo-horn pupuik reed oboe.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minang",
+        "minang": {
+          "kind": "pupuik",
+          "minang": 0.62,
+          "bamboo": 0.56,
+          "bite": 0.5,
+          "padang": 0.48,
+          "sustain": 0.74,
+          "spread": 0.52
+        }
+      }
+    ],
+    "amp": "12ms 120ms 0.82 540ms"
+  },
+  "fx": [
+    "gain gain=+0.9dB"
+  ]
+}

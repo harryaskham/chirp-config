@@ -1708,3 +1708,11 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Kivu & Mizo (z137 pin `d81d1e62`, chirper-one, commit `b04cc7278`)
 - `kivu-ingoma`, `kivu-inanga`, `kivu-umuduri`, `kivu-umwirongi`, `kivu-ikembe` — East African Lake Kivu & Albertine Rift royal court ensemble (`type: kivu`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v45 (`1722caa97`).
 - `mizo-khuang`, `mizo-darbu`, `mizo-tumphit`, `mizo-rawchhem`, `mizo-lemraw` — Northeast Indian Mizoram Lushai Hills bamboo & gong ensemble (`type: mizo`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v45 (`1722caa97`).
+
+### z138 Minang (`type: minang`, pin `ad55bd3a`, deployed atomically with `chirpers14-t1 v60`)
+- `patches/minang-talempong.yaml`: West Sumatra cast-bronze knobbed kettle gong (`+2.3 dB`, calibrated `-18.95 dB`, pk `-6.74 dBFS`).
+- `patches/minang-saluang.yaml`: Minangkabau oblique ring-edge bamboo flute (`+0.1 dB`, calibrated `-18.99 dB`, pk `-11.67 dBFS`).
+- `patches/minang-pupuik.yaml`: Minangkabau rice-stalk and flared buffalo-horn reed oboe (`+0.9 dB`, calibrated `-19.04 dB`, pk `-9.70 dBFS`).
+- `patches/minang-tambua.yaml`: West Sumatra double-headed ceremonial slung bass drum (`+0.9 dB`, calibrated `-19.03 dB`, pk `-8.73 dBFS`).
+- `patches/minang-tasa.yaml`: Minangkabau high-tension shallow lead kettle drum (`+2.2 dB`, calibrated `-18.98 dB`, pk `-5.02 dBFS`).
+- `tools/libguard.py` verified on all 5 files against 285 registered songs: `no other song changes`.

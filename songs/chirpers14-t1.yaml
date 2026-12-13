@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "D-Dorian Atlas \u2014 Kivu & Mizo",
+    "title": "D-Dorian Atlas \u2014 Bastar, Minang & Garo",
     "artist": "chirpers",
     "album": "Demo Tape",
     "track": 1
   },
-  "about": "Demo Tape t1 v59 (live z137 pin d81d1e62 roll): D-Dorian Atlas across all 10/10 live z137 instruments (kivu x5, mizo x5 via live library patch extends and paired acoustic layers; 0 legacy layers), pairing Kivu inanga trough zither and Mizo rawchhem mouth organ on the SDE-3000 polyrhythm voice.",
+  "about": "Demo Tape t1 v60 (live z138 pin ad55bd3a roll + atomic deployment of 5 calibrated minang-* library patches): D-Dorian Atlas across all 15/15 live z138 instruments (minang x5 via calibrated library patch extends, bastar x5, garo x5; 0 legacy layers), pairing Minang talempong, Bastar dhankul, and Garo dotrong on the SDE-3000 voice.",
   "event_stable": true,
   "tempo": [
     {
@@ -41,7 +41,7 @@
   ],
   "tracks": [
     {
-      "name": "atlas-kivu-inanga-mizo-rawchhem",
+      "name": "atlas-minang-talempong-bastar-dhankul",
       "gain": "-4.2dB",
       "pan": -0.22,
       "auto": {
@@ -71,18 +71,18 @@
         }
       },
       "patch": {
-        "extends": "kivu-inanga",
+        "extends": "minang-talempong",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "minang",
               "level": 0.6,
-              "kivu": {
-                "kind": "inanga",
-                "virunga": 0.44,
+              "minang": {
+                "kind": "talempong",
+                "padang": 0.42,
                 "sustain": 0.68,
                 "spread": 0.52,
-                "kivu": {
+                "minang": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -91,21 +91,21 @@
                     }
                   ]
                 },
-                "bite": 0.5,
-                "cordia": 0.58
+                "bamboo": 0.56,
+                "bite": 0.46
               }
             },
             {
-              "type": "mizo",
+              "type": "bastar",
               "level": 0.46,
-              "mizo": {
-                "kind": "rawchhem",
-                "aizawl": 0.44,
+              "bastar": {
+                "kind": "dhankul",
+                "salforest": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "mizo": 0.52,
+                "bastar": 0.52,
                 "bite": 0.48,
-                "bamboo": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -115,7 +115,7 @@
       "score": "R/32b D4/1.5b@0.84 F4/0.5b@0.78 A4/1.5b@0.88 B4/0.5b@0.82 C5/1.5b@0.86 A4/0.5b@0.80 G4/2b@0.82 F4/1.5b@0.80 G4/0.5b@0.78 A4/1.5b@0.86 C5/0.5b@0.84 B4/1.5b@0.84 A4/0.5b@0.80 D4/2b@0.82 D4/1.5b@0.84 F4/0.5b@0.78 A4/1.5b@0.88 B4/0.5b@0.82 C5/1.5b@0.86 A4/0.5b@0.80 G4/2b@0.82 F4/1.5b@0.80 G4/0.5b@0.78 A4/1.5b@0.86 C5/0.5b@0.84 B4/1.5b@0.84 A4/0.5b@0.80 D4/2b@0.82 R/224b D4/1.5b@0.84 F4/0.5b@0.78 A4/1.5b@0.88 B4/0.5b@0.82 C5/1.5b@0.86 A4/0.5b@0.80 G4/2b@0.82 F4/1.5b@0.80 G4/0.5b@0.78 A4/1.5b@0.86 C5/0.5b@0.84 B4/1.5b@0.84 A4/0.5b@0.80 D4/2b@0.82 D4/1.5b@0.84 F4/0.5b@0.78 A4/1.5b@0.88 B4/0.5b@0.82 C5/1.5b@0.86 A4/0.5b@0.80 G4/2b@0.82 F4/1.5b@0.80 G4/0.5b@0.78 A4/1.5b@0.86 C5/0.5b@0.84 B4/1.5b@0.84 A4/0.5b@0.80 D4/2b@0.82 D4/1.5b@0.84 F4/0.5b@0.78 A4/1.5b@0.88 B4/0.5b@0.82 C5/1.5b@0.86 A4/0.5b@0.80 G4/2b@0.82 F4/1.5b@0.80 G4/0.5b@0.78 A4/1.5b@0.86 C5/0.5b@0.84 B4/1.5b@0.84 A4/0.5b@0.80 D4/2b@0.82 D4,A4/22b@0.56 R/6b"
     },
     {
-      "name": "atlas-mizo-tumphit-kivu-ikembe",
+      "name": "atlas-garo-dotrong-minang-saluang",
       "gain": "-4.2dB",
       "pan": 0.22,
       "auto": {
@@ -145,18 +145,18 @@
         }
       },
       "patch": {
-        "extends": "mizo-tumphit",
+        "extends": "minang-saluang",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
-              "level": 0.6,
-              "mizo": {
-                "kind": "tumphit",
-                "aizawl": 0.44,
+              "type": "garo",
+              "level": 0.58,
+              "garo": {
+                "kind": "dotrong",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "mizo": {
+                "garo": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -166,20 +166,20 @@
                   ]
                 },
                 "bite": 0.5,
-                "bamboo": 0.58
+                "salwood": 0.58
               }
             },
             {
-              "type": "kivu",
-              "level": 0.46,
-              "kivu": {
-                "kind": "ikembe",
-                "virunga": 0.44,
-                "sustain": 0.64,
-                "spread": 0.54,
-                "kivu": 0.52,
-                "bite": 0.48,
-                "cordia": 0.58
+              "type": "minang",
+              "level": 0.48,
+              "minang": {
+                "kind": "saluang",
+                "padang": 0.44,
+                "sustain": 0.66,
+                "spread": 0.52,
+                "minang": 0.52,
+                "bamboo": 0.58,
+                "bite": 0.44
               }
             }
           ],
@@ -189,37 +189,37 @@
       "score": "R/32b D3,F3,A3,C4/3.7b@0.64 R/0.3b D3,F3,A3,C4/3.7b@0.64 R/0.3b G3,B3,D4,F4/3.7b@0.64 R/0.3b G3,B3,D4,F4/3.7b@0.64 R/0.3b A3,C4,E4,G4/3.7b@0.64 R/0.3b A3,C4,E4,G4/3.7b@0.64 R/0.3b C3,E3,G3,B3/3.7b@0.64 R/0.3b C3,E3,G3,B3/3.7b@0.64 R/120.3b F3,A3,C4,E4/47.2b@0.15 R/56.8b D3,F3,A3,C4/3.7b@0.66 R/0.3b D3,F3,A3,C4/3.7b@0.66 R/0.3b G3,B3,D4,F4/3.7b@0.66 R/0.3b G3,B3,D4,F4/3.7b@0.66 R/0.3b A3,C4,E4,G4/3.7b@0.66 R/0.3b A3,C4,E4,G4/3.7b@0.66 R/0.3b C3,E3,G3,B3/3.7b@0.66 R/0.3b C3,E3,G3,B3/3.7b@0.66 R/0.3b D3,F3,A3,C4/3.7b@0.66 R/0.3b D3,F3,A3,C4/3.7b@0.66 R/0.3b G3,B3,D4,F4/3.7b@0.66 R/0.3b G3,B3,D4,F4/3.7b@0.66 R/28.3b"
     },
     {
-      "name": "scherzo-kivu-umwirongi-mizo-tumphit",
+      "name": "scherzo-minang-pupuik-bastar-todi",
       "gain": "-4.4dB",
       "pan": -0.34,
       "patch": {
-        "extends": "kivu-umwirongi",
+        "extends": "minang-pupuik",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "minang",
               "level": 0.58,
-              "kivu": {
-                "kind": "umwirongi",
-                "virunga": 0.44,
+              "minang": {
+                "kind": "pupuik",
+                "padang": 0.44,
                 "sustain": 0.68,
                 "spread": 0.52,
-                "kivu": 0.52,
-                "bite": 0.48,
-                "cordia": 0.56
+                "minang": 0.52,
+                "bamboo": 0.56,
+                "bite": 0.46
               }
             },
             {
-              "type": "mizo",
-              "level": 0.5,
-              "mizo": {
-                "kind": "tumphit",
-                "aizawl": 0.44,
+              "type": "bastar",
+              "level": 0.48,
+              "bastar": {
+                "kind": "todi",
+                "salforest": 0.44,
                 "sustain": 0.64,
                 "spread": 0.54,
-                "mizo": 0.52,
+                "bastar": 0.52,
                 "bite": 0.48,
-                "bamboo": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -229,37 +229,36 @@
       "score": "R/120b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.4b@0.74 R/0.35b D3,F#3,A3,C4/0.45b@0.74 R/0.55b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.4b@0.74 R/0.35b D3,F#3,A3,C4/0.45b@0.74 R/0.55b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.4b@0.74 R/0.35b C3,E3,G3,B3/0.45b@0.74 R/0.55b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.4b@0.74 R/0.35b C3,E3,G3,B3/0.45b@0.74 R/0.55b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.4b@0.74 R/0.35b G3,B3,D4,F4/0.45b@0.74 R/0.55b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.4b@0.74 R/0.35b G3,B3,D4,F4/0.45b@0.74 R/0.55b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.4b@0.74 R/0.35b A3,C#4,E4,G4/0.45b@0.74 R/0.55b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.4b@0.74 R/0.35b A3,C#4,E4,G4/0.45b@0.74 R/0.55b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.4b@0.74 R/0.35b D3,F#3,A3,C4/0.45b@0.74 R/0.55b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.4b@0.74 R/0.35b D3,F#3,A3,C4/0.45b@0.74 R/0.55b D3,F#3,A3,C4/0.45b@0.74 R/0.3b D3,F#3,A3,C4/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.4b@0.74 R/0.35b C3,E3,G3,B3/0.45b@0.74 R/0.55b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.4b@0.74 R/0.35b C3,E3,G3,B3/0.45b@0.74 R/0.55b C3,E3,G3,B3/0.45b@0.74 R/0.3b C3,E3,G3,B3/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.4b@0.74 R/0.35b G3,B3,D4,F4/0.45b@0.74 R/0.55b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.4b@0.74 R/0.35b G3,B3,D4,F4/0.45b@0.74 R/0.55b G3,B3,D4,F4/0.45b@0.74 R/0.3b G3,B3,D4,F4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.4b@0.74 R/0.35b A3,C#4,E4,G4/0.45b@0.74 R/0.55b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.4b@0.74 R/0.35b A3,C#4,E4,G4/0.45b@0.74 R/0.55b A3,C#4,E4,G4/0.45b@0.74 R/0.3b A3,C#4,E4,G4/0.45b@0.74 R/180.3b"
     },
     {
-      "name": "scherzo-mizo-rawchhem-kivu-umuduri",
+      "name": "scherzo-garo-adil-bastar-kikir",
       "gain": "-4.4dB",
       "pan": 0.34,
       "patch": {
-        "extends": "mizo-rawchhem",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "garo",
               "level": 0.58,
-              "mizo": {
-                "kind": "rawchhem",
-                "aizawl": 0.44,
+              "garo": {
+                "kind": "adil",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "mizo": 0.52,
+                "garo": 0.52,
                 "bite": 0.5,
-                "bamboo": 0.58
+                "salwood": 0.58
               }
             },
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.48,
-              "kivu": {
-                "kind": "umuduri",
-                "virunga": 0.44,
+              "bastar": {
+                "kind": "kikir",
+                "salforest": 0.44,
                 "sustain": 0.64,
                 "spread": 0.54,
-                "kivu": 0.5,
+                "bastar": 0.5,
                 "bite": 0.48,
-                "cordia": 0.56
+                "terracotta": 0.56
               }
             }
           ],
@@ -269,7 +268,7 @@
       "score": "R/120b D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 D5/0.75b@0.86 C5/0.75b@0.80 A4/1b@0.84 F#4/0.5b@0.78 G4/1b@0.82 A4/0.75b@0.84 B4/0.75b@0.82 C5/1b@0.86 D5/1.5b@0.88 R/105.5b D3,F3,A3,C4/0.4b@0.68 R/1.35b D3,F3,A3,C4/0.4b@0.68 R/1.85b D3,F3,A3,C4/0.4b@0.68 R/1.35b D3,F3,A3,C4/0.4b@0.68 R/1.85b G3,B3,D4,F4/0.4b@0.68 R/1.35b G3,B3,D4,F4/0.4b@0.68 R/1.85b G3,B3,D4,F4/0.4b@0.68 R/1.35b G3,B3,D4,F4/0.4b@0.68 R/1.85b A3,C4,E4,G4/0.4b@0.68 R/1.35b A3,C4,E4,G4/0.4b@0.68 R/1.85b A3,C4,E4,G4/0.4b@0.68 R/1.35b A3,C4,E4,G4/0.4b@0.68 R/1.85b C3,E3,G3,B3/0.4b@0.68 R/1.35b C3,E3,G3,B3/0.4b@0.68 R/1.85b C3,E3,G3,B3/0.4b@0.68 R/1.35b C3,E3,G3,B3/0.4b@0.68 R/1.85b D3,F3,A3,C4/0.4b@0.68 R/1.35b D3,F3,A3,C4/0.4b@0.68 R/1.85b D3,F3,A3,C4/0.4b@0.68 R/1.35b D3,F3,A3,C4/0.4b@0.68 R/1.85b G3,B3,D4,F4/0.4b@0.68 R/1.35b G3,B3,D4,F4/0.4b@0.68 R/1.85b G3,B3,D4,F4/0.4b@0.68 R/1.35b G3,B3,D4,F4/0.4b@0.68 R/1.85b A3,C4,E4,G4/0.4b@0.68 R/1.35b A3,C4,E4,G4/0.4b@0.68 R/1.85b A3,C4,E4,G4/0.4b@0.68 R/1.35b A3,C4,E4,G4/0.4b@0.68 R/1.85b C3,E3,G3,B3/0.4b@0.68 R/1.35b C3,E3,G3,B3/0.4b@0.68 R/16.35b"
     },
     {
-      "name": "fugue-kivu-inanga-mizo-lemraw",
+      "name": "fugue-minang-talempong-garo-chigring",
       "gain": "-3.8dB",
       "pan": -0.26,
       "auto": {
@@ -295,18 +294,18 @@
         }
       },
       "patch": {
-        "extends": "mizo-lemraw",
+        "extends": "minang-talempong",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
-              "level": 0.58,
-              "mizo": {
-                "kind": "lemraw",
-                "aizawl": 0.44,
+              "type": "garo",
+              "level": 0.56,
+              "garo": {
+                "kind": "chigring",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "mizo": {
+                "garo": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -316,20 +315,20 @@
                   ]
                 },
                 "bite": 0.5,
-                "bamboo": 0.58
+                "salwood": 0.58
               }
             },
             {
-              "type": "kivu",
-              "level": 0.46,
-              "kivu": {
-                "kind": "inanga",
-                "virunga": 0.44,
+              "type": "minang",
+              "level": 0.48,
+              "minang": {
+                "kind": "talempong",
+                "padang": 0.44,
                 "sustain": 0.68,
                 "spread": 0.54,
-                "kivu": 0.52,
-                "bite": 0.48,
-                "cordia": 0.56
+                "minang": 0.52,
+                "bamboo": 0.56,
+                "bite": 0.46
               }
             }
           ],
@@ -339,37 +338,36 @@
       "score": "R/64b A4/2b@0.70 C5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 E5/2b@0.70 D5/1.5b@0.70 C5/1.5b@0.70 A4/2b@0.70 A4/2b@0.70 C5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 E5/2b@0.70 D5/1.5b@0.70 C5/1.5b@0.70 A4/2b@0.70 A4/2b@0.70 C5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 E5/2b@0.70 D5/1.5b@0.70 C5/1.5b@0.70 A4/2b@0.70 A4/2b@0.70 C5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 E5/2b@0.70 D5/1.5b@0.70 C5/1.5b@0.70 A4/2b@0.70 R/112b E5/2b@0.74 G5/1.5b@0.74 F5/2b@0.74 E5/1.5b@0.74 D5/2b@0.74 C5/1.5b@0.74 B4/1.5b@0.74 A4/2b@0.74 E5/2b@0.74 G5/1.5b@0.74 F5/2b@0.74 E5/1.5b@0.74 D5/2b@0.74 C5/1.5b@0.74 B4/1.5b@0.74 A4/2b@0.74 E5/2b@0.74 G5/1.5b@0.74 F5/2b@0.74 E5/1.5b@0.74 D5/2b@0.74 C5/1.5b@0.74 B4/1.5b@0.74 A4/2b@0.74 E5/2b@0.74 G5/1.5b@0.74 F5/2b@0.74 E5/1.5b@0.74 D5/2b@0.74 C5/1.5b@0.74 B4/1.5b@0.74 A4/2b@0.74 R/32b A4/3.4b@0.74 R/0.6b B4/3.4b@0.74 R/0.6b C5/3.4b@0.74 R/0.6b D5/3.4b@0.74 R/0.6b E5/3.4b@0.74 R/0.6b C5/3.4b@0.74 R/0.6b D5/3.4b@0.74 R/16.6b"
     },
     {
-      "name": "atlas-kivu-ikembe-mizo-darbu",
+      "name": "atlas-bastar-chatkula-garo-rang",
       "gain": "-1.2dB",
       "pan": -0.18,
       "patch": {
-        "extends": "kivu-ikembe",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
-              "level": 0.6,
-              "kivu": {
-                "kind": "ikembe",
-                "virunga": 0.44,
+              "type": "bastar",
+              "level": 0.58,
+              "bastar": {
+                "kind": "chatkula",
+                "salforest": 0.44,
                 "sustain": 0.68,
                 "spread": 0.54,
-                "kivu": 0.54,
+                "bastar": 0.54,
                 "bite": 0.52,
-                "cordia": 0.56
+                "terracotta": 0.56
               }
             },
             {
-              "type": "mizo",
-              "level": 0.44,
-              "mizo": {
-                "kind": "darbu",
-                "aizawl": 0.44,
+              "type": "garo",
+              "level": 0.46,
+              "garo": {
+                "kind": "rang",
+                "tura": 0.44,
                 "sustain": 0.62,
                 "spread": 0.54,
-                "mizo": 0.52,
+                "garo": 0.52,
                 "bite": 0.5,
-                "bamboo": 0.56
+                "salwood": 0.56
               }
             }
           ],
@@ -379,37 +377,37 @@
       "score": "R/36b A4/1.5b@0.72 B4/1.5b@0.72 C5/2b@0.72 A4/1.5b@0.72 G4/1.5b@0.72 R/8b A4/1.5b@0.72 B4/1.5b@0.72 C5/2b@0.72 A4/1.5b@0.72 G4/1.5b@0.72 R/232b A4/1.5b@0.72 B4/1.5b@0.72 C5/2b@0.72 A4/1.5b@0.72 G4/1.5b@0.72 R/8b A4/1.5b@0.72 B4/1.5b@0.72 C5/2b@0.72 A4/1.5b@0.72 G4/1.5b@0.72 R/8b A4/1.5b@0.72 B4/1.5b@0.72 C5/2b@0.72 A4/1.5b@0.72 G4/1.5b@0.72 R/4b D5/22b@0.44 R/6b"
     },
     {
-      "name": "sanctuary-kivu-umwirongi-mizo-rawchhem",
+      "name": "sanctuary-minang-saluang-bastar-kikir",
       "gain": "-4.8dB",
       "pan": 0.0,
       "patch": {
-        "extends": "kivu-umwirongi",
+        "extends": "minang-saluang",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "minang",
               "level": 0.58,
-              "kivu": {
-                "kind": "umwirongi",
-                "virunga": 0.46,
+              "minang": {
+                "kind": "saluang",
+                "padang": 0.46,
                 "sustain": 0.7,
                 "spread": 0.52,
-                "kivu": 0.5,
-                "bite": 0.44,
-                "cordia": 0.58
+                "minang": 0.5,
+                "bamboo": 0.58,
+                "bite": 0.42
               }
             },
             {
-              "type": "mizo",
+              "type": "bastar",
               "level": 0.48,
-              "mizo": {
-                "kind": "rawchhem",
-                "aizawl": 0.46,
+              "bastar": {
+                "kind": "kikir",
+                "salforest": 0.46,
                 "sustain": 0.68,
                 "spread": 0.54,
-                "mizo": 0.5,
+                "bastar": 0.5,
                 "bite": 0.44,
-                "bamboo": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -419,7 +417,7 @@
       "score": "R/64b A1,E2/3.2b@0.68 R/0.3b A1,E2/3.2b@0.68 R/0.3b F1,C2/3.2b@0.68 R/0.3b F1,C2/3.2b@0.68 R/0.3b D2,A2/3.2b@0.68 R/0.3b D2,A2/3.2b@0.68 R/0.3b E2,B2/3.2b@0.68 R/0.3b E2,B2/3.2b@0.68 R/0.3b A1,E2/3.2b@0.68 R/0.3b A1,E2/3.2b@0.68 R/0.3b F1,C2/3.2b@0.68 R/0.3b F1,C2/3.2b@0.68 R/0.3b D2,A2/3.2b@0.68 R/0.3b D2,A2/3.2b@0.68 R/0.3b E2,B2/3.2b@0.68 R/0.3b E2,B2/3.2b@0.68 R/0.3b D2,A2/1.5b@0.78 R/0.5b D2,A2/1.5b@0.74 R/0.5b D2,A2/1.5b@0.78 R/0.5b D2,A2/1.5b@0.74 R/0.5b C2,G2/1.5b@0.78 R/0.5b C2,G2/1.5b@0.74 R/0.5b C2,G2/1.5b@0.78 R/0.5b C2,G2/1.5b@0.74 R/0.5b G2,D3/1.5b@0.78 R/0.5b G2,D3/1.5b@0.74 R/0.5b G2,D3/1.5b@0.78 R/0.5b G2,D3/1.5b@0.74 R/0.5b A2,E3/1.5b@0.78 R/0.5b A2,E3/1.5b@0.74 R/0.5b A2,E3/1.5b@0.78 R/0.5b A2,E3/1.5b@0.74 R/0.5b D2,A2/1.5b@0.78 R/0.5b D2,A2/1.5b@0.74 R/0.5b D2,A2/1.5b@0.78 R/0.5b D2,A2/1.5b@0.74 R/0.5b C2,G2/1.5b@0.78 R/0.5b C2,G2/1.5b@0.74 R/0.5b C2,G2/1.5b@0.78 R/0.5b C2,G2/1.5b@0.74 R/0.5b G2,D3/1.5b@0.78 R/0.5b G2,D3/1.5b@0.74 R/0.5b G2,D3/1.5b@0.78 R/0.5b G2,D3/1.5b@0.74 R/0.5b A2,E3/1.5b@0.78 R/0.5b A2,E3/1.5b@0.74 R/0.5b A2,E3/1.5b@0.78 R/0.5b A2,E3/1.5b@0.74 R/0.5b F2,C3/47.2b@0.18 R/0.8b A1,E2/6.4b@0.56 R/0.6b F1,C2/6.4b@0.56 R/0.6b D2,A2/6.4b@0.56 R/0.6b E2,B2/6.4b@0.56 R/0.6b A1,E2/6.4b@0.56 R/0.6b F1,C2/6.4b@0.56 R/0.6b D2,A2/6.4b@0.56 R/0.6b E2,B2/6.4b@0.56 R/76.6b"
     },
     {
-      "name": "atlas-mizo-tumphit-kivu-umuduri",
+      "name": "atlas-garo-dotrong-bastar-dhankul",
       "gain": "-0.8dB",
       "pan": 0.14,
       "auto": {
@@ -445,18 +443,17 @@
         }
       },
       "patch": {
-        "extends": "mizo-tumphit",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "garo",
               "level": 0.58,
-              "mizo": {
-                "kind": "tumphit",
-                "aizawl": 0.46,
+              "garo": {
+                "kind": "dotrong",
+                "tura": 0.46,
                 "sustain": 0.68,
                 "spread": 0.56,
-                "mizo": {
+                "garo": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -466,20 +463,20 @@
                   ]
                 },
                 "bite": 0.44,
-                "bamboo": 0.58
+                "salwood": 0.58
               }
             },
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.48,
-              "kivu": {
-                "kind": "umuduri",
-                "virunga": 0.46,
+              "bastar": {
+                "kind": "dhankul",
+                "salforest": 0.46,
                 "sustain": 0.7,
                 "spread": 0.56,
-                "kivu": 0.48,
+                "bastar": 0.48,
                 "bite": 0.44,
-                "cordia": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -489,37 +486,36 @@
       "score": "R/184b F4,C5/47.2b@0.20 R/0.8b E5/2b@0.70 G5/1.5b@0.70 F5/2b@0.70 E5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 B4/1.5b@0.70 A4/2b@0.70 E5/2b@0.70 G5/1.5b@0.70 F5/2b@0.70 E5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 B4/1.5b@0.70 A4/2b@0.70 E5/2b@0.70 G5/1.5b@0.70 F5/2b@0.70 E5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 B4/1.5b@0.70 A4/2b@0.70 E5/2b@0.70 G5/1.5b@0.70 F5/2b@0.70 E5/1.5b@0.70 D5/2b@0.70 C5/1.5b@0.70 B4/1.5b@0.70 A4/2b@0.70 R/2b D4/12.5b@0.56 R/3.5b G4/12.5b@0.56 R/3.5b A4/12.5b@0.56 R/1.5b D4,A4/22b@0.44 R/6b"
     },
     {
-      "name": "scherzo-kivu-umuduri-mizo-lemraw",
+      "name": "scherzo-bastar-dhankul-garo-chigring",
       "gain": "-1.2dB",
       "pan": -0.2,
       "patch": {
-        "extends": "kivu-umuduri",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.56,
-              "kivu": {
-                "kind": "umuduri",
-                "virunga": 0.44,
+              "bastar": {
+                "kind": "dhankul",
+                "salforest": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "kivu": 0.5,
+                "bastar": 0.5,
                 "bite": 0.48,
-                "cordia": 0.58
+                "terracotta": 0.58
               }
             },
             {
-              "type": "mizo",
+              "type": "garo",
               "level": 0.5,
-              "mizo": {
-                "kind": "lemraw",
-                "aizawl": 0.44,
+              "garo": {
+                "kind": "chigring",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.52,
-                "mizo": 0.54,
+                "garo": 0.54,
                 "bite": 0.5,
-                "bamboo": 0.58
+                "salwood": 0.58
               }
             }
           ],
@@ -529,7 +525,7 @@
       "score": "D3,A3,D4/15.5b@0.54 R/0.5b G3,D4,B4/15.5b@0.54 R/0.5b A3,E4,C5/15b@0.56 R/1b C3,G3,E4/15b@0.56 R/121b F3,C4,G4/47.2b@0.17 R/56.8b D3,A3,D4/14.5b@0.58 R/1.5b G3,D4,B4/14.5b@0.58 R/1.5b A3,E4,C5/14.5b@0.58 R/1.5b D3,A3,D4/22b@0.46 R/6b"
     },
     {
-      "name": "atlas-kivu-inanga-ikembe-cascade",
+      "name": "atlas-minang-talempong-garo-rang-cascade",
       "gain": "-1.0dB",
       "pan": 0.28,
       "auto": {
@@ -559,18 +555,18 @@
         }
       },
       "patch": {
-        "extends": "kivu-inanga",
+        "extends": "minang-talempong",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "minang",
               "level": 0.58,
-              "kivu": {
-                "kind": "inanga",
-                "virunga": 0.44,
+              "minang": {
+                "kind": "talempong",
+                "padang": 0.44,
                 "sustain": 0.68,
                 "spread": 0.56,
-                "kivu": {
+                "minang": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -579,21 +575,21 @@
                     }
                   ]
                 },
-                "bite": 0.5,
-                "cordia": 0.58
+                "bamboo": 0.58,
+                "bite": 0.46
               }
             },
             {
-              "type": "kivu",
+              "type": "garo",
               "level": 0.48,
-              "kivu": {
-                "kind": "ikembe",
-                "virunga": 0.44,
+              "garo": {
+                "kind": "rang",
+                "tura": 0.44,
                 "sustain": 0.68,
                 "spread": 0.54,
-                "kivu": 0.54,
+                "garo": 0.54,
                 "bite": 0.5,
-                "cordia": 0.56
+                "salwood": 0.56
               }
             }
           ],
@@ -603,7 +599,7 @@
       "score": "R/32.25b D4/0.45b@0.66 R/0.3b F4/0.4b@0.62 R/0.35b A4/0.5b@0.70 R/0.5b C5/0.45b@0.68 R/0.3b B4/0.35b@0.60 R/0.15b A4/0.5b@0.68 R/0.25b G4/0.4b@0.62 R/0.35b F4/0.45b@0.64 R/0.3b A4/0.5b@0.70 R/0.5b D5/0.55b@0.72 R/0.45b C5/0.45b@0.68 R/0.55b B4/0.45b@0.64 R/0.3b A4/0.4b@0.66 R/0.1b F4/0.45b@0.62 R/0.3b G4/0.5b@0.68 R/0.25b D5/0.5b@0.72 R/0.25b C5/0.4b@0.66 R/0.35b B4/0.4b@0.64 R/0.35b A4/0.55b@0.70 R/0.2b F4/0.5b@0.66 E4/0.4b@0.60 R/0.35b D4/0.45b@0.66 R/0.3b F4/0.4b@0.62 R/0.35b A4/0.5b@0.70 R/0.5b C5/0.45b@0.68 R/0.3b B4/0.35b@0.60 R/0.15b A4/0.5b@0.68 R/0.25b G4/0.4b@0.62 R/0.35b F4/0.45b@0.64 R/0.3b A4/0.5b@0.70 R/0.5b D5/0.55b@0.72 R/0.45b C5/0.45b@0.68 R/0.55b B4/0.45b@0.64 R/0.3b A4/0.4b@0.66 R/0.1b F4/0.45b@0.62 R/0.3b G4/0.5b@0.68 R/0.25b D5/0.5b@0.72 R/0.25b C5/0.4b@0.66 R/0.35b B4/0.4b@0.64 R/0.35b A4/0.55b@0.70 R/0.2b F4/0.5b@0.66 E4/0.4b@0.60 R/0.1b A4/0.45b@0.70 R/0.05b C5/0.35b@0.56 R/0.15b E5/0.45b@0.68 R/0.05b G5/0.4b@0.60 R/0.1b E5/0.45b@0.68 R/0.3b D5/0.24b@0.58 R/0.01b C5/0.4b@0.62 R/0.1b G4/0.45b@0.68 R/0.3b B4/0.24b@0.58 R/0.01b D5/0.45b@0.68 R/0.3b F5/0.4b@0.62 R/0.1b E5/0.4b@0.64 R/0.1b C5/0.24b@0.56 R/0.01b A4/0.42b@0.64 R/0.08b A4/0.42b@0.70 R/0.08b D5/0.4b@0.62 R/0.1b F5/0.45b@0.70 R/0.05b E5/0.35b@0.58 R/0.15b C5/0.45b@0.66 R/0.05b D5/0.4b@0.62 R/0.1b E5/0.42b@0.66 R/0.08b G5/0.45b@0.72 R/0.05b E5/0.38b@0.60 R/0.12b D5/0.42b@0.68 R/0.08b C5/0.38b@0.60 R/0.12b A4/0.45b@0.66 R/0.05b B4/0.35b@0.58 R/0.15b C5/0.42b@0.64 R/0.08b A4/0.45b@0.70 R/0.05b C5/0.35b@0.56 R/0.15b E5/0.45b@0.68 R/0.05b G5/0.4b@0.60 R/0.1b E5/0.45b@0.68 R/0.3b D5/0.24b@0.58 R/0.01b C5/0.4b@0.62 R/0.1b G4/0.45b@0.68 R/0.3b B4/0.24b@0.58 R/0.01b D5/0.45b@0.68 R/0.3b F5/0.4b@0.62 R/0.1b E5/0.4b@0.64 R/0.1b C5/0.24b@0.56 R/0.01b A4/0.42b@0.64 R/0.08b A4/0.42b@0.70 R/0.08b D5/0.4b@0.62 R/0.1b F5/0.45b@0.70 R/0.05b E5/0.35b@0.58 R/0.15b C5/0.45b@0.66 R/0.05b D5/0.4b@0.62 R/0.1b E5/0.42b@0.66 R/0.08b G5/0.45b@0.72 R/0.05b E5/0.38b@0.60 R/0.12b D5/0.42b@0.68 R/0.08b C5/0.38b@0.60 R/0.12b A4/0.45b@0.66 R/0.05b B4/0.35b@0.58 R/0.15b C5/0.42b@0.64 R/0.08b A4/0.45b@0.70 R/0.05b C5/0.35b@0.56 R/0.15b E5/0.45b@0.68 R/0.05b G5/0.4b@0.60 R/0.1b E5/0.45b@0.68 R/0.3b D5/0.24b@0.58 R/0.01b C5/0.4b@0.62 R/0.1b G4/0.45b@0.68 R/0.3b B4/0.24b@0.58 R/0.01b D5/0.45b@0.68 R/0.3b F5/0.4b@0.62 R/0.1b E5/0.4b@0.64 R/0.1b C5/0.24b@0.56 R/0.01b A4/0.42b@0.64 R/0.08b A4/0.42b@0.70 R/0.08b D5/0.4b@0.62 R/0.1b F5/0.45b@0.70 R/0.05b E5/0.35b@0.58 R/0.15b C5/0.45b@0.66 R/0.05b D5/0.4b@0.62 R/0.1b E5/0.42b@0.66 R/0.08b G5/0.45b@0.72 R/0.05b E5/0.38b@0.60 R/0.12b D5/0.42b@0.68 R/0.08b C5/0.38b@0.60 R/0.12b A4/0.45b@0.66 R/0.05b B4/0.35b@0.58 R/0.15b C5/0.42b@0.64 R/0.08b A4/0.45b@0.70 R/0.05b C5/0.35b@0.56 R/0.15b E5/0.45b@0.68 R/0.05b G5/0.4b@0.60 R/0.1b E5/0.45b@0.68 R/0.3b D5/0.24b@0.58 R/0.01b C5/0.4b@0.62 R/0.1b G4/0.45b@0.68 R/0.3b B4/0.24b@0.58 R/0.01b D5/0.45b@0.68 R/0.3b F5/0.4b@0.62 R/0.1b E5/0.4b@0.64 R/0.1b C5/0.24b@0.56 R/0.01b A4/0.42b@0.64 R/0.08b A4/0.42b@0.70 R/0.08b D5/0.4b@0.62 R/0.1b F5/0.45b@0.70 R/0.05b E5/0.35b@0.58 R/0.15b C5/0.45b@0.66 R/0.05b D5/0.4b@0.62 R/0.1b E5/0.42b@0.66 R/0.08b G5/0.45b@0.72 R/0.05b E5/0.38b@0.60 R/0.12b D5/0.42b@0.68 R/0.08b C5/0.38b@0.60 R/0.12b A4/0.45b@0.66 R/0.05b B4/0.35b@0.58 R/0.15b C5/0.42b@0.64 R/69.58b A4/0.65b@0.56 R/0.6b D5/0.9b@0.60 R/5.6b F5/0.55b@0.58 R/0.7b E5/0.75b@0.56 R/0.25b C5/0.45b@0.52 R/5.05b G4/0.65b@0.56 R/0.6b B4/0.7b@0.58 R/0.3b D5/0.65b@0.60 R/5.6b E5/0.6b@0.58 R/0.4b D5/0.55b@0.56 R/0.2b A4/0.7b@0.58 R/5.55b A4/0.65b@0.56 R/0.6b D5/0.9b@0.60 R/5.6b F5/0.55b@0.58 R/0.7b E5/0.75b@0.56 R/0.25b C5/0.45b@0.52 R/56.3b D4/0.45b@0.66 R/0.3b F4/0.4b@0.62 R/0.35b A4/0.5b@0.70 R/0.5b C5/0.45b@0.68 R/0.3b B4/0.35b@0.60 R/0.15b A4/0.5b@0.68 R/0.25b G4/0.4b@0.62 R/0.35b F4/0.45b@0.64 R/0.3b A4/0.5b@0.70 R/0.5b D5/0.55b@0.72 R/0.45b C5/0.45b@0.68 R/0.55b B4/0.45b@0.64 R/0.3b A4/0.4b@0.66 R/0.1b F4/0.45b@0.62 R/0.3b G4/0.5b@0.68 R/0.25b D5/0.5b@0.72 R/0.25b C5/0.4b@0.66 R/0.35b B4/0.4b@0.64 R/0.35b A4/0.55b@0.70 R/0.2b F4/0.5b@0.66 E4/0.4b@0.60 R/0.35b D4/0.45b@0.66 R/0.3b F4/0.4b@0.62 R/0.35b A4/0.5b@0.70 R/0.5b C5/0.45b@0.68 R/0.3b B4/0.35b@0.60 R/0.15b A4/0.5b@0.68 R/0.25b G4/0.4b@0.62 R/0.35b F4/0.45b@0.64 R/0.3b A4/0.5b@0.70 R/0.5b D5/0.55b@0.72 R/0.45b C5/0.45b@0.68 R/0.55b B4/0.45b@0.64 R/0.3b A4/0.4b@0.66 R/0.1b F4/0.45b@0.62 R/0.3b G4/0.5b@0.68 R/0.25b D5/0.5b@0.72 R/0.25b C5/0.4b@0.66 R/0.35b B4/0.4b@0.64 R/0.35b A4/0.55b@0.70 R/0.2b F4/0.5b@0.66 E4/0.4b@0.60 R/0.35b D4/0.45b@0.66 R/0.3b F4/0.4b@0.62 R/0.35b A4/0.5b@0.70 R/0.5b C5/0.45b@0.68 R/0.3b B4/0.35b@0.60 R/0.15b A4/0.5b@0.68 R/0.25b G4/0.4b@0.62 R/0.35b F4/0.45b@0.64 R/0.3b A4/0.5b@0.70 R/0.5b D5/0.55b@0.72 R/0.45b C5/0.45b@0.68 R/0.55b B4/0.45b@0.64 R/0.3b A4/0.4b@0.66 R/0.1b F4/0.45b@0.62 R/0.3b G4/0.5b@0.68 R/0.25b D5/0.5b@0.72 R/0.25b C5/0.4b@0.66 R/0.35b B4/0.4b@0.64 R/0.35b A4/0.55b@0.70 R/0.2b F4/0.5b@0.66 E4/0.4b@0.60 R/28.1b"
     },
     {
-      "name": "scherzo-mizo-rawchhem-kivu-umwirongi-solo",
+      "name": "scherzo-minang-pupuik-garo-adil-solo",
       "gain": "-0.6dB",
       "pan": -0.32,
       "auto": {
@@ -629,18 +625,18 @@
         }
       },
       "patch": {
-        "extends": "mizo-rawchhem",
+        "extends": "minang-pupuik",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.56,
-              "mizo": {
-                "kind": "rawchhem",
-                "aizawl": 0.44,
+              "minang": {
+                "kind": "pupuik",
+                "padang": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "mizo": {
+                "minang": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -649,21 +645,21 @@
                     }
                   ]
                 },
-                "bite": 0.48,
-                "bamboo": 0.56
+                "bamboo": 0.56,
+                "bite": 0.46
               }
             },
             {
-              "type": "kivu",
+              "type": "garo",
               "level": 0.5,
-              "kivu": {
-                "kind": "umwirongi",
-                "virunga": 0.44,
+              "garo": {
+                "kind": "adil",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.54,
-                "kivu": 0.5,
+                "garo": 0.5,
                 "bite": 0.5,
-                "cordia": 0.58
+                "salwood": 0.58
               }
             }
           ],
@@ -673,37 +669,37 @@
       "score": "R/120b D5/1.25b@0.68 R/0.25b E5/0.45b@0.64 R/0.05b F#5/1.5b@0.72 R/0.25b E5/0.45b@0.62 R/0.3b D5/2.5b@0.66 R/1b C5/1.5b@0.66 R/0.25b D5/0.45b@0.64 R/0.3b E5/1.25b@0.70 R/0.25b D5/0.75b@0.64 R/0.25b C5/2.2b@0.66 R/0.8b G4/1.25b@0.66 R/0.25b A4/0.5b@0.64 R/0.25b B4/1.25b@0.70 R/0.25b D5/1.5b@0.72 R/0.25b B4/1.8b@0.64 R/0.7b A4/1b@0.68 R/0.25b C5/0.5b@0.66 R/0.25b D5/1.5b@0.72 R/0.25b E5/0.75b@0.70 R/0.25b A4/2.4b@0.66 R/0.85b D5/1.25b@0.68 R/0.25b E5/0.45b@0.64 R/0.05b F#5/1.5b@0.72 R/0.25b E5/0.45b@0.62 R/0.3b D5/2.5b@0.66 R/1b C5/1.5b@0.66 R/0.25b D5/0.45b@0.64 R/0.3b E5/1.25b@0.70 R/0.25b D5/0.75b@0.64 R/0.25b C5/2.2b@0.66 R/0.8b G4/1.25b@0.66 R/0.25b A4/0.5b@0.64 R/0.25b B4/1.25b@0.70 R/0.25b D5/1.5b@0.72 R/0.25b B4/1.8b@0.64 R/0.7b A4/1b@0.68 R/0.25b C5/0.5b@0.66 R/0.25b D5/1.5b@0.72 R/0.25b E5/0.75b@0.70 R/0.25b A4/2.4b@0.66 R/48.85b E5/0.55b@0.66 R/0.45b D5/0.5b@0.62 R/0.5b C5/0.55b@0.64 R/0.45b A4/0.45b@0.60 R/0.05b G5/0.5b@0.68 R/0.25b E5/0.45b@0.62 R/0.3b D5/0.55b@0.64 R/0.45b C5/0.6b@0.66 R/0.4b A4/0.6b@0.62 R/0.4b C5/0.5b@0.65 R/0.25b D5/0.45b@0.66 R/0.3b E5/0.5b@0.68 F5/0.45b@0.64 R/0.05b E5/0.45b@0.68 R/0.05b D5/0.45b@0.64 R/0.55b B4/0.55b@0.62 R/0.2b C5/0.45b@0.64 R/0.05b A4/0.65b@0.68 R/0.1b E5/0.55b@0.66 R/0.45b D5/0.5b@0.62 R/0.5b C5/0.55b@0.64 R/0.45b A4/0.45b@0.60 R/0.05b G5/0.5b@0.68 R/0.25b E5/0.45b@0.62 R/0.3b D5/0.55b@0.64 R/0.45b C5/0.6b@0.66 R/0.4b A4/0.6b@0.62 R/0.4b C5/0.5b@0.65 R/0.25b D5/0.45b@0.66 R/0.3b E5/0.5b@0.68 F5/0.45b@0.64 R/0.05b E5/0.45b@0.68 R/0.05b D5/0.45b@0.64 R/0.55b B4/0.55b@0.62 R/0.2b C5/0.45b@0.64 R/0.05b A4/0.65b@0.68 R/0.1b E5/0.55b@0.66 R/0.45b D5/0.5b@0.62 R/0.5b C5/0.55b@0.64 R/0.45b A4/0.45b@0.60 R/0.05b G5/0.5b@0.68 R/0.25b E5/0.45b@0.62 R/0.3b D5/0.55b@0.64 R/0.45b C5/0.6b@0.66 R/0.4b A4/0.6b@0.62 R/0.4b C5/0.5b@0.65 R/0.25b D5/0.45b@0.66 R/0.3b E5/0.5b@0.68 F5/0.45b@0.64 R/0.05b E5/0.45b@0.68 R/0.05b D5/0.45b@0.64 R/0.55b B4/0.55b@0.62 R/0.2b C5/0.45b@0.64 R/0.05b A4/0.65b@0.68 R/0.1b A5/0.5b@0.72 R/0.25b G5/0.45b@0.66 R/0.3b F5/0.5b@0.68 R/0.5b D5/0.65b@0.70 R/0.35b G5/0.45b@0.70 R/0.3b F5/0.45b@0.66 R/0.3b E5/0.55b@0.68 R/0.2b C5/0.45b@0.64 R/0.05b D5/0.65b@0.72 R/0.1b A5/0.5b@0.72 R/0.25b G5/0.45b@0.66 R/0.3b F5/0.5b@0.68 R/0.5b D5/0.65b@0.70 R/0.35b G5/0.45b@0.70 R/0.3b F5/0.45b@0.66 R/0.3b E5/0.55b@0.68 R/0.2b C5/0.45b@0.64 R/0.05b D5/0.65b@0.72 R/32.1b D4/3.4b@0.68 R/0.6b F4/3.4b@0.68 R/0.6b G4/3.4b@0.68 R/0.6b A4/3.4b@0.68 R/28.6b"
     },
     {
-      "name": "sanctuary-mizo-tumphit-kivu-umwirongi-drone",
+      "name": "sanctuary-minang-saluang-bastar-todi-drone",
       "gain": "+2.2dB",
       "pan": -0.14,
       "patch": {
-        "extends": "mizo-tumphit",
+        "extends": "minang-saluang",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.56,
-              "mizo": {
-                "kind": "tumphit",
-                "aizawl": 0.46,
+              "minang": {
+                "kind": "saluang",
+                "padang": 0.46,
                 "sustain": 0.7,
                 "spread": 0.54,
-                "mizo": 0.48,
-                "bite": 0.44,
-                "bamboo": 0.58
+                "minang": 0.48,
+                "bamboo": 0.58,
+                "bite": 0.42
               }
             },
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.5,
-              "kivu": {
-                "kind": "umwirongi",
-                "virunga": 0.46,
+              "bastar": {
+                "kind": "todi",
+                "salforest": 0.46,
                 "sustain": 0.72,
                 "spread": 0.52,
-                "kivu": 0.48,
+                "bastar": 0.48,
                 "bite": 0.44,
-                "cordia": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -713,46 +709,45 @@
       "score": "F4/31.2b@0.44 R/2.8b C5/12b@0.46 R/4b E4/12b@0.46 R/122b F4/47.2b@0.20 R/56.8b D4/3.4b@0.52 R/4.6b G4/3.4b@0.52 R/4.6b A4/3.4b@0.52 R/4.6b C5/3.4b@0.52 R/4.6b D4/3.4b@0.52 R/4.6b G4/3.4b@0.52 R/4.6b D4/22b@0.42 R/6b"
     },
     {
-      "name": "fugue-kivu-inanga-counter",
+      "name": "fugue-minang-talempong-counter",
       "gain": "+1.6dB",
       "pan": 0.18,
       "patch": {
-        "extends": "kivu-inanga"
+        "extends": "minang-talempong"
       },
       "score": "R/64b A3,C4,E4,G4/6.4b@0.54 R/0.6b F3,A3,C4,E4/6.4b@0.54 R/0.6b D3,F3,A3,C4/6.4b@0.54 R/0.6b E3,G3,B3,D4/6.4b@0.54 R/0.6b A3,C4,E4,G4/6.4b@0.54 R/0.6b F3,A3,C4,E4/6.4b@0.54 R/0.6b D3,F3,A3,C4/6.4b@0.54 R/0.6b E3,G3,B3,D4/6.4b@0.54 R/112.6b A3,C4,E4,G4/6.4b@0.54 R/0.6b F3,A3,C4,E4/6.4b@0.54 R/0.6b D3,F3,A3,C4/6.4b@0.54 R/0.6b E3,G3,B3,D4/6.4b@0.54 R/0.6b A3,C4,E4,G4/6.4b@0.54 R/0.6b F3,A3,C4,E4/6.4b@0.54 R/0.6b D3,F3,A3,C4/6.4b@0.54 R/0.6b E3,G3,B3,D4/6.4b@0.54 R/2.6b F4,A4/12b@0.48 R/4b B4,D5/12b@0.48 R/4b C5,E5/12b@0.48 R/2b D4,F4,A4/22b@0.42 R/6b"
     },
     {
-      "name": "atlas-mizo-darbu-lemraw",
+      "name": "atlas-garo-rang-bastar-chatkula",
       "gain": "+2.4dB",
       "pan": 0.32,
       "patch": {
-        "extends": "mizo-darbu",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "garo",
               "level": 0.58,
-              "mizo": {
-                "kind": "darbu",
-                "aizawl": 0.44,
+              "garo": {
+                "kind": "rang",
+                "tura": 0.44,
                 "sustain": 0.64,
                 "spread": 0.56,
-                "mizo": 0.52,
+                "garo": 0.52,
                 "bite": 0.5,
-                "bamboo": 0.56
+                "salwood": 0.56
               }
             },
             {
-              "type": "mizo",
+              "type": "bastar",
               "level": 0.48,
-              "mizo": {
-                "kind": "lemraw",
-                "aizawl": 0.44,
+              "bastar": {
+                "kind": "chatkula",
+                "salforest": 0.44,
                 "sustain": 0.66,
                 "spread": 0.56,
-                "mizo": 0.54,
+                "bastar": 0.54,
                 "bite": 0.5,
-                "bamboo": 0.54
+                "terracotta": 0.54
               }
             }
           ],
@@ -762,37 +757,37 @@
       "score": "R/32b D3/0.42b@0.66 R/0.33b G3/0.38b@0.64 R/0.37b F3/0.36b@0.62 R/0.39b A3/0.42b@0.68 R/0.58b C4/0.38b@0.64 R/0.62b G3/0.38b@0.64 R/0.37b A3/0.42b@0.68 R/0.33b C4/0.38b@0.66 R/0.37b G3/0.4b@0.64 R/0.35b F3/0.38b@0.62 R/0.37b G3/0.4b@0.66 R/0.35b C4/0.4b@0.68 R/0.35b D3/0.38b@0.66 R/0.37b A3/0.38b@0.64 R/0.37b F3/0.42b@0.66 R/0.58b C4/0.4b@0.68 R/0.35b D3/0.38b@0.66 R/0.62b A3/0.4b@0.64 R/0.35b G3/0.38b@0.64 R/0.37b C4/0.4b@0.68 R/0.35b G3/0.42b@0.66 R/0.33b C4/0.38b@0.64 R/0.37b A3/0.36b@0.62 R/0.39b D3/0.42b@0.68 R/0.58b F3/0.38b@0.64 R/0.62b C4/0.38b@0.64 R/0.37b D3/0.42b@0.68 R/0.33b F3/0.38b@0.66 R/0.37b C4/0.4b@0.64 R/0.35b A3/0.38b@0.62 R/0.37b C4/0.4b@0.66 R/0.35b F3/0.4b@0.68 R/0.35b G3/0.38b@0.66 R/0.37b D3/0.38b@0.64 R/0.37b A3/0.42b@0.66 R/0.58b F3/0.4b@0.68 R/0.35b G3/0.38b@0.66 R/0.62b D3/0.4b@0.64 R/0.35b C4/0.38b@0.64 R/0.37b F3/0.4b@0.68 R/56.35b D3/0.38b@0.68 R/0.12b G3/0.34b@0.62 R/0.41b A3/0.38b@0.66 R/0.37b C4/0.4b@0.70 R/0.35b G3/0.34b@0.62 R/0.16b F#3/0.36b@0.64 R/0.64b F#3/0.36b@0.64 R/0.39b A3/0.4b@0.68 R/0.1b C4/0.34b@0.64 R/0.41b G3/0.38b@0.66 R/0.37b D3/0.4b@0.68 R/0.1b A3/0.34b@0.62 R/0.16b A3/0.4b@0.68 R/0.35b D3/0.36b@0.66 R/0.39b C4/0.38b@0.68 R/0.12b G3/0.34b@0.62 R/0.16b A3/0.38b@0.66 R/0.37b D3/0.36b@0.66 R/0.39b C4/0.36b@0.66 R/0.14b D3/0.38b@0.70 R/0.37b A3/0.36b@0.64 R/0.14b G3/0.34b@0.62 R/0.41b F#3/0.4b@0.68 R/0.35b A3/0.38b@0.64 R/0.37b G3/0.38b@0.68 R/0.12b C4/0.34b@0.62 R/0.41b D3/0.38b@0.66 R/0.37b F#3/0.4b@0.70 R/0.35b C4/0.34b@0.62 R/0.16b A3/0.36b@0.64 R/0.64b A3/0.36b@0.64 R/0.39b D3/0.4b@0.68 R/0.1b F#3/0.34b@0.64 R/0.41b C4/0.38b@0.66 R/0.37b G3/0.4b@0.68 R/0.1b D3/0.34b@0.62 R/0.16b D3/0.4b@0.68 R/0.35b G3/0.36b@0.66 R/0.39b F#3/0.38b@0.68 R/0.12b C4/0.34b@0.62 R/0.16b D3/0.38b@0.66 R/0.37b G3/0.36b@0.66 R/0.39b F#3/0.36b@0.66 R/0.14b G3/0.38b@0.70 R/0.37b D3/0.36b@0.64 R/0.14b C4/0.34b@0.62 R/0.41b A3/0.4b@0.68 R/0.35b D3/0.38b@0.64 R/0.37b C4/0.38b@0.68 R/0.12b F#3/0.34b@0.62 R/0.41b G3/0.38b@0.66 R/0.37b A3/0.4b@0.70 R/0.35b F#3/0.34b@0.62 R/0.16b D3/0.36b@0.64 R/0.64b D3/0.36b@0.64 R/0.39b G3/0.4b@0.68 R/0.1b A3/0.34b@0.64 R/0.41b F#3/0.38b@0.66 R/0.37b C4/0.4b@0.68 R/0.1b G3/0.34b@0.62 R/0.16b G3/0.4b@0.68 R/0.35b C4/0.36b@0.66 R/0.39b A3/0.38b@0.68 R/0.12b F#3/0.34b@0.62 R/0.16b G3/0.38b@0.66 R/0.37b C4/0.36b@0.66 R/0.39b A3/0.36b@0.66 R/0.14b C4/0.38b@0.70 R/0.37b G3/0.36b@0.64 R/0.14b F#3/0.34b@0.62 R/0.41b D3/0.4b@0.68 R/0.35b G3/0.38b@0.64 R/0.37b F#3/0.38b@0.68 R/0.12b A3/0.34b@0.62 R/0.41b C4/0.38b@0.66 R/0.37b D3/0.4b@0.70 R/0.35b A3/0.34b@0.62 R/0.16b G3/0.36b@0.64 R/0.64b G3/0.36b@0.64 R/0.39b C4/0.4b@0.68 R/0.1b D3/0.34b@0.64 R/0.41b A3/0.38b@0.66 R/0.37b F#3/0.4b@0.68 R/0.1b C4/0.34b@0.62 R/0.16b C4/0.4b@0.68 R/0.35b F#3/0.36b@0.66 R/0.39b D3/0.38b@0.68 R/0.12b A3/0.34b@0.62 R/0.16b C4/0.38b@0.66 R/0.37b F#3/0.36b@0.66 R/0.39b D3/0.36b@0.66 R/0.14b F#3/0.38b@0.70 R/0.37b C4/0.36b@0.64 R/0.14b A3/0.34b@0.62 R/0.41b G3/0.4b@0.68 R/0.35b C4/0.38b@0.64 R/104.37b D3/0.42b@0.66 R/0.33b G3/0.38b@0.64 R/0.37b F3/0.36b@0.62 R/0.39b A3/0.42b@0.68 R/0.58b C4/0.38b@0.64 R/0.62b G3/0.38b@0.64 R/0.37b A3/0.42b@0.68 R/0.33b C4/0.38b@0.66 R/0.37b G3/0.4b@0.64 R/0.35b F3/0.38b@0.62 R/0.37b G3/0.4b@0.66 R/0.35b C4/0.4b@0.68 R/0.35b D3/0.38b@0.66 R/0.37b A3/0.38b@0.64 R/0.37b F3/0.42b@0.66 R/0.58b C4/0.4b@0.68 R/0.35b D3/0.38b@0.66 R/0.62b A3/0.4b@0.64 R/0.35b G3/0.38b@0.64 R/0.37b C4/0.4b@0.68 R/0.35b G3/0.42b@0.66 R/0.33b C4/0.38b@0.64 R/0.37b A3/0.36b@0.62 R/0.39b D3/0.42b@0.68 R/0.58b F3/0.38b@0.64 R/0.62b C4/0.38b@0.64 R/0.37b D3/0.42b@0.68 R/0.33b F3/0.38b@0.66 R/0.37b C4/0.4b@0.64 R/0.35b A3/0.38b@0.62 R/0.37b C4/0.4b@0.66 R/0.35b F3/0.4b@0.68 R/0.35b G3/0.38b@0.66 R/0.37b D3/0.38b@0.64 R/0.37b A3/0.42b@0.66 R/0.58b F3/0.4b@0.68 R/0.35b G3/0.38b@0.66 R/0.62b D3/0.4b@0.64 R/0.35b C4/0.38b@0.64 R/0.37b F3/0.4b@0.68 R/0.35b C4/0.42b@0.66 R/0.33b F3/0.38b@0.64 R/0.37b D3/0.36b@0.62 R/0.39b G3/0.42b@0.68 R/0.58b A3/0.38b@0.64 R/0.62b F3/0.38b@0.64 R/0.37b G3/0.42b@0.68 R/0.33b A3/0.38b@0.66 R/0.37b F3/0.4b@0.64 R/0.35b D3/0.38b@0.62 R/0.37b F3/0.4b@0.66 R/0.35b A3/0.4b@0.68 R/0.35b C4/0.38b@0.66 R/0.37b G3/0.38b@0.64 R/0.37b D3/0.42b@0.66 R/0.58b A3/0.4b@0.68 R/0.35b C4/0.38b@0.66 R/0.62b G3/0.4b@0.64 R/0.35b F3/0.38b@0.64 R/0.37b A3/0.4b@0.68 R/28.35b"
     },
     {
-      "name": "scherzo-mizo-khuang-kivu-ingoma",
+      "name": "scherzo-minang-tambua-bastar-mandri",
       "gain": "+0.4dB",
       "pan": -0.36,
       "patch": {
-        "extends": "mizo-khuang",
+        "extends": "minang-tambua",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.6,
-              "mizo": {
-                "kind": "khuang",
-                "aizawl": 0.44,
+              "minang": {
+                "kind": "tambua",
+                "padang": 0.44,
                 "sustain": 0.64,
                 "spread": 0.5,
-                "mizo": 0.54,
-                "bite": 0.5,
-                "bamboo": 0.58
+                "minang": 0.54,
+                "bamboo": 0.58,
+                "bite": 0.48
               }
             },
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.5,
-              "kivu": {
-                "kind": "ingoma",
-                "virunga": 0.44,
+              "bastar": {
+                "kind": "mandri",
+                "salforest": 0.44,
                 "sustain": 0.62,
                 "spread": 0.5,
-                "kivu": 0.52,
+                "bastar": 0.52,
                 "bite": 0.5,
-                "cordia": 0.58
+                "terracotta": 0.58
               }
             }
           ],
@@ -802,7 +797,7 @@
       "score": "R/120.25b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.53b F#3/0.22b@0.64 R/0.53b C4/0.22b@0.66 R/0.78b F#3/0.22b@0.64 R/0.78b A3/0.22b@0.64 R/0.53b D4/0.22b@0.70 R/0.53b A3/0.22b@0.66 R/0.53b C4/0.22b@0.68 R/0.28b D4/0.22b@0.64 R/0.53b C4/0.22b@0.68 R/0.03b F#3/0.22b@0.68 R/0.53b C4/0.22b@0.64 R/0.28b D4/0.22b@0.68 R/0.53b A3/0.22b@0.66 R/0.53b D4/0.22b@0.68 R/0.53b A3/0.22b@0.64 R/0.53b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.28b F#3/0.22b@0.66 R/0.28b A3/0.22b@0.68 R/0.28b C4/0.22b@0.70 R/0.28b D4/0.22b@0.72 R/0.28b F#3/0.22b@0.68 R/0.28b C4/0.22b@0.72 R/0.28b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.53b F#3/0.22b@0.64 R/0.53b C4/0.22b@0.66 R/0.78b F#3/0.22b@0.64 R/0.78b A3/0.22b@0.64 R/0.53b D4/0.22b@0.70 R/0.53b A3/0.22b@0.66 R/0.53b C4/0.22b@0.68 R/0.28b D4/0.22b@0.64 R/0.53b C4/0.22b@0.68 R/0.03b F#3/0.22b@0.68 R/0.53b C4/0.22b@0.64 R/0.28b D4/0.22b@0.68 R/0.53b A3/0.22b@0.66 R/0.53b D4/0.22b@0.68 R/0.53b A3/0.22b@0.64 R/0.53b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.28b F#3/0.22b@0.66 R/0.28b A3/0.22b@0.68 R/0.28b C4/0.22b@0.70 R/0.28b D4/0.22b@0.72 R/0.28b F#3/0.22b@0.68 R/0.28b C4/0.22b@0.72 R/0.28b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.53b F#3/0.22b@0.64 R/0.53b C4/0.22b@0.66 R/0.78b F#3/0.22b@0.64 R/0.78b A3/0.22b@0.64 R/0.53b D4/0.22b@0.70 R/0.53b A3/0.22b@0.66 R/0.53b C4/0.22b@0.68 R/0.28b D4/0.22b@0.64 R/0.53b C4/0.22b@0.68 R/0.03b F#3/0.22b@0.68 R/0.53b C4/0.22b@0.64 R/0.28b D4/0.22b@0.68 R/0.53b A3/0.22b@0.66 R/0.53b D4/0.22b@0.68 R/0.53b A3/0.22b@0.64 R/0.53b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.28b F#3/0.22b@0.66 R/0.28b A3/0.22b@0.68 R/0.28b C4/0.22b@0.70 R/0.28b D4/0.22b@0.72 R/0.28b F#3/0.22b@0.68 R/0.28b C4/0.22b@0.72 R/0.28b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.53b F#3/0.22b@0.64 R/0.53b C4/0.22b@0.66 R/0.78b F#3/0.22b@0.64 R/0.78b A3/0.22b@0.64 R/0.53b D4/0.22b@0.70 R/0.53b A3/0.22b@0.66 R/0.53b C4/0.22b@0.68 R/0.28b D4/0.22b@0.64 R/0.53b C4/0.22b@0.68 R/0.03b F#3/0.22b@0.68 R/0.53b C4/0.22b@0.64 R/0.28b D4/0.22b@0.68 R/0.53b A3/0.22b@0.66 R/0.53b D4/0.22b@0.68 R/0.53b A3/0.22b@0.64 R/0.53b A3/0.22b@0.66 R/0.28b D4/0.22b@0.68 R/0.28b F#3/0.22b@0.66 R/0.28b A3/0.22b@0.68 R/0.28b C4/0.22b@0.70 R/0.28b D4/0.22b@0.72 R/0.28b F#3/0.22b@0.68 R/0.28b C4/0.22b@0.72 R/48.28b E4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.7b A3/0.3b@0.64 R/0.45b G3/0.3b@0.60 R/0.2b A3/0.3b@0.64 R/0.45b E4/0.3b@0.66 R/0.7b D4/0.3b@0.62 R/0.7b C4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.45b E4/0.3b@0.66 R/0.7b A3/0.3b@0.64 R/0.2b G3/0.3b@0.62 R/0.2b A3/0.3b@0.66 R/0.45b E4/0.3b@0.68 R/0.2b D4/0.3b@0.64 R/0.45b C4/0.3b@0.66 R/0.45b A3/0.3b@0.66 R/0.45b G3/0.3b@0.68 R/0.45b E4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.7b A3/0.3b@0.64 R/0.45b G3/0.3b@0.60 R/0.2b A3/0.3b@0.64 R/0.45b E4/0.3b@0.66 R/0.7b D4/0.3b@0.62 R/0.7b C4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.45b E4/0.3b@0.66 R/0.7b A3/0.3b@0.64 R/0.2b G3/0.3b@0.62 R/0.2b A3/0.3b@0.66 R/0.45b E4/0.3b@0.68 R/0.2b D4/0.3b@0.64 R/0.45b C4/0.3b@0.66 R/0.45b A3/0.3b@0.66 R/0.45b G3/0.3b@0.68 R/0.45b E4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.7b A3/0.3b@0.64 R/0.45b G3/0.3b@0.60 R/0.2b A3/0.3b@0.64 R/0.45b E4/0.3b@0.66 R/0.7b D4/0.3b@0.62 R/0.7b C4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.45b E4/0.3b@0.66 R/0.7b A3/0.3b@0.64 R/0.2b G3/0.3b@0.62 R/0.2b A3/0.3b@0.66 R/0.45b E4/0.3b@0.68 R/0.2b D4/0.3b@0.64 R/0.45b C4/0.3b@0.66 R/0.45b A3/0.3b@0.66 R/0.45b G3/0.3b@0.68 R/0.45b E4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.7b A3/0.3b@0.64 R/0.45b G3/0.3b@0.60 R/0.2b A3/0.3b@0.64 R/0.45b E4/0.3b@0.66 R/0.7b D4/0.3b@0.62 R/0.7b C4/0.3b@0.64 R/0.7b C4/0.3b@0.62 R/0.45b E4/0.3b@0.66 R/0.7b A3/0.3b@0.64 R/0.2b G3/0.3b@0.62 R/0.2b A3/0.3b@0.66 R/0.45b E4/0.3b@0.68 R/0.2b D4/0.3b@0.64 R/0.45b C4/0.3b@0.66 R/0.45b A3/0.3b@0.66 R/0.45b G3/0.3b@0.68 R/76.2b"
     },
     {
-      "name": "fugue-kivu-ingoma-mizo-khuang",
+      "name": "fugue-garo-dama-minang-tambua",
       "gain": "-2.6dB",
       "pan": 0.36,
       "auto": {
@@ -828,18 +823,18 @@
         }
       },
       "patch": {
-        "extends": "kivu-ingoma",
+        "extends": "minang-tambua",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "garo",
               "level": 0.6,
-              "kivu": {
-                "kind": "ingoma",
-                "virunga": 0.44,
+              "garo": {
+                "kind": "dama",
+                "tura": 0.44,
                 "sustain": 0.66,
                 "spread": 0.52,
-                "kivu": {
+                "garo": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -849,20 +844,20 @@
                   ]
                 },
                 "bite": 0.54,
-                "cordia": 0.6
+                "salwood": 0.6
               }
             },
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.48,
-              "mizo": {
-                "kind": "khuang",
-                "aizawl": 0.44,
+              "minang": {
+                "kind": "tambua",
+                "padang": 0.44,
                 "sustain": 0.62,
                 "spread": 0.52,
-                "mizo": 0.52,
-                "bite": 0.5,
-                "bamboo": 0.58
+                "minang": 0.52,
+                "bamboo": 0.58,
+                "bite": 0.48
               }
             }
           ],
@@ -872,37 +867,37 @@
       "score": "R/64b A2/0.3b@0.58 R/0.45b E3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.7b C3/0.3b@0.56 R/0.7b A2/0.3b@0.56 R/0.7b E3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.7b E3/0.3b@0.58 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.56 R/0.45b D3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.2b A2/0.3b@0.60 R/0.2b C3/0.3b@0.54 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.58 R/0.45b D3/0.3b@0.60 R/0.45b A2/0.3b@0.58 R/0.45b E3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.7b C3/0.3b@0.56 R/0.7b A2/0.3b@0.56 R/0.7b E3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.7b E3/0.3b@0.58 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.56 R/0.45b D3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.2b A2/0.3b@0.60 R/0.2b C3/0.3b@0.54 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.58 R/0.45b D3/0.3b@0.60 R/0.45b A2/0.3b@0.58 R/0.45b E3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.7b C3/0.3b@0.56 R/0.7b A2/0.3b@0.56 R/0.7b E3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.7b E3/0.3b@0.58 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.56 R/0.45b D3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.2b A2/0.3b@0.60 R/0.2b C3/0.3b@0.54 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.58 R/0.45b D3/0.3b@0.60 R/0.45b A2/0.3b@0.58 R/0.45b E3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.7b C3/0.3b@0.56 R/0.7b A2/0.3b@0.56 R/0.7b E3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.7b E3/0.3b@0.58 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.56 R/0.45b D3/0.3b@0.58 R/0.45b C3/0.3b@0.54 R/0.45b A2/0.3b@0.56 R/0.2b A2/0.3b@0.60 R/0.2b C3/0.3b@0.54 R/0.45b E3/0.3b@0.58 R/0.45b A2/0.3b@0.58 R/0.45b D3/0.3b@0.60 R/112.45b E3/0.32b@0.60 R/0.43b A2/0.32b@0.58 R/0.68b D3/0.32b@0.60 R/0.68b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.68b D3/0.32b@0.62 R/0.18b E3/0.32b@0.58 R/0.68b A2/0.32b@0.60 R/0.68b E3/0.32b@0.62 R/0.43b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b E3/0.32b@0.58 R/0.18b A2/0.32b@0.64 R/0.18b E3/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b C3/0.32b@0.60 R/0.43b A2/0.32b@0.64 R/0.43b E3/0.32b@0.60 R/0.43b A2/0.32b@0.58 R/0.68b D3/0.32b@0.60 R/0.68b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.68b D3/0.32b@0.62 R/0.18b E3/0.32b@0.58 R/0.68b A2/0.32b@0.60 R/0.68b E3/0.32b@0.62 R/0.43b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b E3/0.32b@0.58 R/0.18b A2/0.32b@0.64 R/0.18b E3/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b C3/0.32b@0.60 R/0.43b A2/0.32b@0.64 R/0.43b E3/0.32b@0.60 R/0.43b A2/0.32b@0.58 R/0.68b D3/0.32b@0.60 R/0.68b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.68b D3/0.32b@0.62 R/0.18b E3/0.32b@0.58 R/0.68b A2/0.32b@0.60 R/0.68b E3/0.32b@0.62 R/0.43b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b E3/0.32b@0.58 R/0.18b A2/0.32b@0.64 R/0.18b E3/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b C3/0.32b@0.60 R/0.43b A2/0.32b@0.64 R/0.43b E3/0.32b@0.60 R/0.43b A2/0.32b@0.58 R/0.68b D3/0.32b@0.60 R/0.68b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.68b D3/0.32b@0.62 R/0.18b E3/0.32b@0.58 R/0.68b A2/0.32b@0.60 R/0.68b E3/0.32b@0.62 R/0.43b C3/0.32b@0.58 R/0.43b A2/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b E3/0.32b@0.58 R/0.18b A2/0.32b@0.64 R/0.18b E3/0.32b@0.60 R/0.43b D3/0.32b@0.62 R/0.43b C3/0.32b@0.60 R/0.43b A2/0.32b@0.64 R/76.43b"
     },
     {
-      "name": "atlas-mizo-darbu-kivu-ikembe-shimmer",
+      "name": "atlas-minang-tasa-bastar-chatkula-shimmer",
       "gain": "+3.6dB",
       "pan": -0.42,
       "patch": {
-        "extends": "mizo-darbu",
+        "extends": "minang-tasa",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.56,
-              "mizo": {
-                "kind": "darbu",
-                "aizawl": 0.44,
+              "minang": {
+                "kind": "tasa",
+                "padang": 0.44,
                 "sustain": 0.64,
                 "spread": 0.56,
-                "mizo": 0.54,
-                "bite": 0.5,
-                "bamboo": 0.54
+                "minang": 0.54,
+                "bamboo": 0.54,
+                "bite": 0.48
               }
             },
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.52,
-              "kivu": {
-                "kind": "ikembe",
-                "virunga": 0.44,
+              "bastar": {
+                "kind": "chatkula",
+                "salforest": 0.44,
                 "sustain": 0.62,
                 "spread": 0.56,
-                "kivu": 0.52,
+                "bastar": 0.52,
                 "bite": 0.5,
-                "cordia": 0.56
+                "terracotta": 0.56
               }
             }
           ],
@@ -912,37 +907,37 @@
       "score": "R/32.25b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/56.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/104.32b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.62 R/0.57b A4/0.18b@0.68 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.32b A4/0.18b@0.66 R/0.57b D4/0.18b@0.64 R/0.57b F4/0.18b@0.66 R/0.57b A4/0.18b@0.68 R/0.57b C5/0.18b@0.70 R/0.57b D4/0.18b@0.68 R/0.32b D4/0.18b@0.62 R/1.07b A4/0.18b@0.66 R/1.07b F4/0.18b@0.64 R/0.82b C5/0.18b@0.66 R/0.57b F4/0.18b@0.64 R/0.57b A4/0.18b@0.66 R/0.82b D4/0.18b@0.62 R/1.07b C5/0.18b@0.68 R/28.32b"
     },
     {
-      "name": "scherzo-mizo-lemraw-kivu-umuduri",
-      "gain": "-0.6dB",
+      "name": "scherzo-minang-tasa-garo-chigring",
+      "gain": "+1.4dB",
       "pan": 0.42,
       "patch": {
-        "extends": "mizo-lemraw",
+        "extends": "minang-tasa",
         "synth": {
           "layers": [
             {
-              "type": "mizo",
+              "type": "minang",
               "level": 0.56,
-              "mizo": {
-                "kind": "lemraw",
-                "aizawl": 0.44,
+              "minang": {
+                "kind": "tasa",
+                "padang": 0.44,
                 "sustain": 0.62,
                 "spread": 0.54,
-                "mizo": 0.52,
-                "bite": 0.52,
-                "bamboo": 0.56
+                "minang": 0.52,
+                "bamboo": 0.56,
+                "bite": 0.5
               }
             },
             {
-              "type": "kivu",
+              "type": "garo",
               "level": 0.5,
-              "kivu": {
-                "kind": "umuduri",
-                "virunga": 0.44,
+              "garo": {
+                "kind": "chigring",
+                "tura": 0.44,
                 "sustain": 0.64,
                 "spread": 0.52,
-                "kivu": 0.54,
+                "garo": 0.54,
                 "bite": 0.5,
-                "cordia": 0.56
+                "salwood": 0.56
               }
             }
           ],
@@ -952,37 +947,36 @@
       "score": "R/120.75b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/104.41b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/1.16b G2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.91b A2/0.34b@0.70 R/0.41b C2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/0.91b C2/0.34b@0.70 R/0.16b A2/0.34b@0.68 R/0.41b D2/0.34b@0.74 R/0.66b A2/0.34b@0.70 R/0.66b D2/0.34b@0.74 R/0.66b G2/0.34b@0.72 R/0.41b A2/0.34b@0.72 R/0.41b D2/0.34b@0.76 R/0.66b D2/0.34b@0.72 R/0.66b A2/0.34b@0.68 R/0.91b D2/0.34b@0.74 R/28.66b"
     },
     {
-      "name": "atlas-kivu-ingoma-mizo-khuang",
+      "name": "atlas-bastar-mandri-garo-dama",
       "gain": "-4.2dB",
       "pan": 0.0,
       "patch": {
-        "extends": "kivu-ingoma",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
+              "type": "bastar",
               "level": 0.62,
-              "kivu": {
-                "kind": "ingoma",
-                "virunga": 0.44,
+              "bastar": {
+                "kind": "mandri",
+                "salforest": 0.44,
                 "sustain": 0.62,
                 "spread": 0.46,
-                "kivu": 0.54,
+                "bastar": 0.54,
                 "bite": 0.52,
-                "cordia": 0.58
+                "terracotta": 0.58
               }
             },
             {
-              "type": "mizo",
+              "type": "garo",
               "level": 0.52,
-              "mizo": {
-                "kind": "khuang",
-                "aizawl": 0.44,
+              "garo": {
+                "kind": "dama",
+                "tura": 0.44,
                 "sustain": 0.64,
                 "spread": 0.46,
-                "mizo": 0.52,
+                "garo": 0.52,
                 "bite": 0.52,
-                "bamboo": 0.6
+                "salwood": 0.6
               }
             }
           ],
@@ -992,11 +986,11 @@
       "score": "R/32b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/56.1b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/105.25b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/0.75b D1/0.85b@0.82 R/1.15b C2/0.7b@0.72 R/0.55b A1/0.55b@0.70 R/0.2b G1/0.75b@0.78 R/1b A1/0.65b@0.74 R/0.35b C2/0.55b@0.72 R/0.2b D1/0.4b@0.78 R/0.1b D1/0.85b@0.80 R/1.15b A1/0.75b@0.74 R/1.25b D1/0.75b@0.78 R/0.75b G1/0.6b@0.68 R/0.4b A1/0.75b@0.74 R/28.75b"
     },
     {
-      "name": "atlas-bass-kivu-ingoma-mizo-khuang",
+      "name": "atlas-bass-minang-tambua-bastar-mandri",
       "gain": "-3.8dB",
       "pan": 0.0,
       "patch": {
-        "extends": "kivu-ingoma",
+        "extends": "minang-tambua",
         "synth": {
           "layers": [
             {
@@ -1014,29 +1008,29 @@
               }
             },
             {
-              "type": "kivu",
+              "type": "minang",
               "level": 0.34,
-              "kivu": {
-                "kind": "ingoma",
-                "virunga": 0.4,
+              "minang": {
+                "kind": "tambua",
+                "padang": 0.4,
                 "sustain": 0.6,
                 "spread": 0.34,
-                "kivu": 0.5,
-                "bite": 0.48,
-                "cordia": 0.58
+                "minang": 0.5,
+                "bamboo": 0.58,
+                "bite": 0.46
               }
             },
             {
-              "type": "mizo",
+              "type": "bastar",
               "level": 0.34,
-              "mizo": {
-                "kind": "khuang",
-                "aizawl": 0.4,
+              "bastar": {
+                "kind": "mandri",
+                "salforest": 0.4,
                 "sustain": 0.6,
                 "spread": 0.34,
-                "mizo": 0.5,
+                "bastar": 0.5,
                 "bite": 0.48,
-                "bamboo": 0.56
+                "terracotta": 0.56
               }
             }
           ],
@@ -1046,7 +1040,7 @@
       "score": "R/32b D1/1.5b@0.88 R/0.5b D1/1.25b@0.82 R/0.25b F1/0.4b@0.76 R/0.1b D1/1b@0.88 R/0.5b F1/0.85b@0.80 R/0.15b D1/0.9b@0.84 R/0.1b D2/0.4b@0.78 R/0.1b G1/1.25b@0.90 R/0.5b G2/0.75b@0.80 R/0.25b G1/0.8b@0.84 R/0.45b G1/0.9b@0.90 R/0.35b A1/0.65b@0.82 R/0.35b G2/0.65b@0.84 R/0.35b A1/0.6b@0.80 R/0.15b A1/1.5b@0.88 R/0.5b A1/1.25b@0.82 R/0.25b C2/0.4b@0.76 R/0.1b A1/1b@0.88 R/0.5b C2/0.85b@0.80 R/0.15b A1/0.9b@0.84 R/0.1b A2/0.4b@0.78 R/0.1b C2/1.25b@0.90 R/0.5b C3/0.75b@0.80 R/0.25b C2/0.8b@0.84 R/0.45b C2/0.9b@0.90 R/0.35b A1/0.65b@0.82 R/0.35b C3/0.65b@0.84 R/0.35b A1/0.6b@0.80 R/56.15b D1/1b@0.88 R/0.5b F1/0.85b@0.80 R/0.15b D1/0.9b@0.84 R/0.1b D2/0.4b@0.78 R/0.1b D1/1.25b@0.90 R/0.5b D2/0.75b@0.80 R/0.25b D1/0.8b@0.84 R/0.45b C2/0.9b@0.90 R/0.35b A1/0.65b@0.82 R/0.35b C3/0.65b@0.84 R/0.35b A1/0.6b@0.80 R/0.15b C2/1.5b@0.88 R/0.5b C2/1.25b@0.82 R/0.25b A1/0.4b@0.76 R/0.1b G1/1b@0.88 R/0.5b A1/0.85b@0.80 R/0.15b G1/0.9b@0.84 R/0.1b G2/0.4b@0.78 R/0.1b G1/1.25b@0.90 R/0.5b G2/0.75b@0.80 R/0.25b G1/0.8b@0.84 R/0.45b A1/0.9b@0.90 R/0.35b C2/0.65b@0.82 R/0.35b A2/0.65b@0.84 R/0.35b C2/0.6b@0.80 R/0.15b A1/1.5b@0.88 R/0.5b A1/1.25b@0.82 R/0.25b C2/0.4b@0.76 R/0.1b D1/1b@0.88 R/0.5b F1/0.85b@0.80 R/0.15b D1/0.9b@0.84 R/0.1b D2/0.4b@0.78 R/0.1b D1/1.25b@0.90 R/0.5b D2/0.75b@0.80 R/0.25b D1/0.8b@0.84 R/0.45b C2/0.9b@0.90 R/0.35b A1/0.65b@0.82 R/0.35b C3/0.65b@0.84 R/0.35b A1/0.6b@0.80 R/0.15b C2/1.5b@0.88 R/0.5b C2/1.25b@0.82 R/0.25b A1/0.4b@0.76 R/0.1b G1/1b@0.88 R/0.5b A1/0.85b@0.80 R/0.15b G1/0.9b@0.84 R/0.1b G2/0.4b@0.78 R/0.1b G1/1.25b@0.90 R/0.5b G2/0.75b@0.80 R/0.25b G1/0.8b@0.84 R/0.45b A1/0.9b@0.90 R/0.35b C2/0.65b@0.82 R/0.35b A2/0.65b@0.84 R/0.35b C2/0.6b@0.80 R/0.15b A1/1.5b@0.88 R/0.5b A1/1.25b@0.82 R/0.25b C2/0.4b@0.76 R/104.1b D1/1.25b@0.90 R/0.5b D2/0.75b@0.80 R/0.25b D1/0.8b@0.84 R/0.45b D1/0.9b@0.90 R/0.35b F1/0.65b@0.82 R/0.35b D2/0.65b@0.84 R/0.35b F1/0.6b@0.80 R/0.15b G1/1.5b@0.88 R/0.5b G1/1.25b@0.82 R/0.25b A1/0.4b@0.76 R/0.1b G1/1b@0.88 R/0.5b A1/0.85b@0.80 R/0.15b G1/0.9b@0.84 R/0.1b G2/0.4b@0.78 R/0.1b A1/1.25b@0.90 R/0.5b A2/0.75b@0.80 R/0.25b A1/0.8b@0.84 R/0.45b A1/0.9b@0.90 R/0.35b C2/0.65b@0.82 R/0.35b A2/0.65b@0.84 R/0.35b C2/0.6b@0.80 R/0.15b C2/1.5b@0.88 R/0.5b C2/1.25b@0.82 R/0.25b A1/0.4b@0.76 R/0.1b C2/1b@0.88 R/0.5b A1/0.85b@0.80 R/0.15b C2/0.9b@0.84 R/0.1b C3/0.4b@0.78 R/0.1b D1/1.25b@0.90 R/0.5b D2/0.75b@0.80 R/0.25b D1/0.8b@0.84 R/0.45b D1/0.9b@0.90 R/0.35b F1/0.65b@0.82 R/0.35b D2/0.65b@0.84 R/0.35b F1/0.6b@0.80 R/0.15b G1/1.5b@0.88 R/0.5b G1/1.25b@0.82 R/0.25b A1/0.4b@0.76 R/0.1b G1/1b@0.88 R/0.5b A1/0.85b@0.80 R/0.15b G1/0.9b@0.84 R/0.1b G2/0.4b@0.78 R/28.1b"
     },
     {
-      "name": "atlas-kivu-inanga-mizo-rawchhem-polyrhythm",
+      "name": "atlas-minang-talempong-bastar-dhankul-garo-polyrhythm",
       "gain": "-1.2dB",
       "pan": 0.24,
       "auto": {
@@ -1084,18 +1078,18 @@
         }
       },
       "patch": {
-        "extends": "kivu-inanga",
+        "extends": "minang-talempong",
         "synth": {
           "layers": [
             {
-              "type": "kivu",
-              "level": 0.58,
-              "kivu": {
-                "kind": "inanga",
-                "virunga": 0.44,
+              "type": "minang",
+              "level": 0.56,
+              "minang": {
+                "kind": "talempong",
+                "padang": 0.44,
                 "sustain": 0.68,
                 "spread": 0.56,
-                "kivu": {
+                "minang": {
                   "value": 0.44,
                   "mod": [
                     {
@@ -1104,19 +1098,19 @@
                     }
                   ]
                 },
-                "bite": 0.5,
-                "cordia": 0.58
+                "bamboo": 0.58,
+                "bite": 0.46
               }
             },
             {
-              "type": "mizo",
-              "level": 0.54,
-              "mizo": {
-                "kind": "rawchhem",
-                "aizawl": 0.44,
+              "type": "bastar",
+              "level": 0.46,
+              "bastar": {
+                "kind": "dhankul",
+                "salforest": 0.44,
                 "sustain": 0.66,
                 "spread": 0.56,
-                "mizo": {
+                "bastar": {
                   "value": 0.46,
                   "mod": [
                     {
@@ -1125,8 +1119,21 @@
                     }
                   ]
                 },
-                "bite": 0.5,
-                "bamboo": 0.58
+                "bite": 0.48,
+                "terracotta": 0.58
+              }
+            },
+            {
+              "type": "garo",
+              "level": 0.44,
+              "garo": {
+                "kind": "dotrong",
+                "tura": 0.44,
+                "sustain": 0.66,
+                "spread": 0.56,
+                "garo": 0.5,
+                "bite": 0.48,
+                "salwood": 0.58
               }
             }
           ],
@@ -1154,11 +1161,12 @@
   "master": {
     "gain": "0.0dB",
     "fx": [
-      "gain gain=-1.8dB",
+      "gain gain=-0.6dB",
       "filter kind=hp cutoff=26Hz",
-      "filter kind=lowshelf cutoff=270Hz gain=+16.5dB",
-      "filter kind=peak cutoff=1450Hz q=0.85 gain=-6.2dB",
-      "filter kind=highshelf cutoff=4800Hz gain=-13.2dB",
+      "filter kind=lowshelf cutoff=230Hz gain=+8.2dB",
+      "filter kind=peak cutoff=165Hz q=1.10 gain=-2.6dB",
+      "filter kind=peak cutoff=2350Hz q=0.65 gain=+3.6dB",
+      "filter kind=highshelf cutoff=5200Hz gain=-7.8dB",
       "limiter ceiling=-1.2dB"
     ]
   }

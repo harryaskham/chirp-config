@@ -1,0 +1,23 @@
+{
+  "about": "West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum.",
+  "synth": {
+    "layers": [
+      {
+        "type": "minang",
+        "minang": {
+          "kind": "tambua",
+          "minang": 0.52,
+          "bamboo": 0.64,
+          "bite": 0.56,
+          "padang": 0.46,
+          "sustain": 0.7,
+          "spread": 0.42
+        }
+      }
+    ],
+    "amp": "2ms 160ms 0.68 650ms"
+  },
+  "fx": [
+    "gain gain=+0.9dB"
+  ]
+}
