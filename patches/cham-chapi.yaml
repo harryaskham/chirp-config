@@ -1,0 +1,23 @@
+{
+  "about": "Cham Panduranga chapi: Cham/Raglai slit-bamboo idiochord tube zither.",
+  "synth": {
+    "layers": [
+      {
+        "type": "cham",
+        "cham": {
+          "kind": "chapi",
+          "panduranga": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "cham": 0.56,
+          "bamboo": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=3ms d=180ms s=0.74 r=180ms"
+  },
+  "fx": [
+    "gain gain=-1.9dB"
+  ]
+}

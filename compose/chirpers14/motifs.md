@@ -1113,3 +1113,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v41 (z139 roll — Wayuu & Ossetia)
 - Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` kasha/totoroy/sawawa/massi/maraka and `ossetia` duadastanon/dala/khissin/uadyndz/kartsganag, extending calibrated library patches; 0 legacy layers).
 - Plan `d9090c0bfd11b49f`; s0 `100.00` / s11 `100.00`; rms `-16.55/-16.54`, crest `11.36/11.37`, cohesion `1.55`, lufs `-14.6`, pinned_run `1`, eff_z `2.41/2.32`; `0/24` BURIED (floor `-21.0`, next `-19.0`). Measured, not heard.
+
+### chirpers14-t1 v62 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
+- Rolled onto live z140 (`chirp-0f0d90e3`): all 25/25 live z140 modes across `cham`, `sotho`, `kadazan`, `dogon`, and `istria`, extending all 10 newly calibrated `cham-*` and `sotho-*` patches deployed atomically in this commit (libguard clean against 285 songs) plus `kadazan-*`, `dogon-*`, and `istria-*`, with 0 legacy layers.
+- Plan `32688a6b46e4489b`; pre-save s0 `100.00` / s11 `100.00`; master rms `-15.74 dB`, peak `-4.2 dB`, crest `11.01/11.02`, cohesion `2.6 dB`, distinct `0.658`, polymeter eff_z `2.28/2.34`; presence `0 BURIED` (floor `-14.6 dB`, next `-13.7 dB`); 1 discarded draft (rms -16.11 dB -> +1.0 dB master pre-gain).

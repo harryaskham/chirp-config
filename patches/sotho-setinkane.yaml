@@ -1,0 +1,23 @@
+{
+  "about": "Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sotho",
+        "sotho": {
+          "kind": "setinkane",
+          "maluti": 0.44,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "sotho": 0.56,
+          "quill": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=175ms"
+  },
+  "fx": [
+    "gain gain=-6.8dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Basotho reed and antelope-horn highland call whistle (type: sotho).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sotho",
+        "sotho": {
+          "kind": "phala",
+          "maluti": 0.44,
+          "sustain": 0.66,
+          "spread": 0.48,
+          "sotho": 0.54,
+          "quill": 0.56,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=6ms d=185ms s=0.80 r=175ms"
+  },
+  "fx": [
+    "gain gain=-5.5dB"
+  ]
+}

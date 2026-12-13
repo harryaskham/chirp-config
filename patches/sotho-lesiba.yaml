@@ -1,0 +1,23 @@
+{
+  "about": "Basotho shepherd breath-blown quill-and-sinew mouth bow (type: sotho).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sotho",
+        "sotho": {
+          "kind": "lesiba",
+          "maluti": 0.44,
+          "sustain": 0.66,
+          "spread": 0.48,
+          "sotho": 0.54,
+          "quill": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=+1.8dB"
+  ]
+}

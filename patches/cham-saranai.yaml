@@ -1,0 +1,23 @@
+{
+  "about": "Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz.",
+  "synth": {
+    "layers": [
+      {
+        "type": "cham",
+        "cham": {
+          "kind": "saranai",
+          "panduranga": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "cham": 0.54,
+          "bamboo": 0.52,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=8ms d=180ms s=0.78 r=180ms"
+  },
+  "fx": [
+    "gain gain=-3.2dB"
+  ]
+}

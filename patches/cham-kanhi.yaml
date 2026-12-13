@@ -1,0 +1,23 @@
+{
+  "about": "Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle.",
+  "synth": {
+    "layers": [
+      {
+        "type": "cham",
+        "cham": {
+          "kind": "kanhi",
+          "panduranga": 0.46,
+          "sustain": 0.7,
+          "spread": 0.52,
+          "cham": 0.54,
+          "bamboo": 0.56,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=12ms d=200ms s=0.80 r=190ms"
+  },
+  "fx": [
+    "gain gain=-3.2dB"
+  ]
+}

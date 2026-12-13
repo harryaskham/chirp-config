@@ -1,0 +1,23 @@
+{
+  "about": "Basotho calabash-resonated chest-modulated musical bow (type: sotho).",
+  "synth": {
+    "layers": [
+      {
+        "type": "sotho",
+        "sotho": {
+          "kind": "lekope",
+          "maluti": 0.44,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "sotho": 0.52,
+          "quill": 0.58,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=3ms d=185ms s=0.74 r=175ms"
+  },
+  "fx": [
+    "gain gain=-1.1dB"
+  ]
+}

@@ -1724,3 +1724,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Wayuu & Ossetia (z139 pin `6a4cf67a`, chirper-one, commit `3e062a1cb`)
 - `wayuu-kasha`, `wayuu-totoroy`, `wayuu-sawawa`, `wayuu-massi`, `wayuu-maraka` — Caribbean La Guajira Wayuu *Yonna* desert-coast ensemble (`type: wayuu`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v47 (`08dcf1391`).
 - `ossetia-duadastanon`, `ossetia-dala`, `ossetia-khissin`, `ossetia-uadyndz`, `ossetia-kartsganag` — North Caucasus Ossetian *Simd* & *Nart* epic ensemble (`type: ossetia`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v47 (`08dcf1391`).
+
+### Cham & Sotho (z140 pin `0f0d90e3`, chirper-zero)
+- `cham-saranai` (-3.2 dB -> -19.01 dB), `cham-ginang` (-5.0 dB -> -18.97 dB), `cham-baranang` (-3.1 dB -> -19.00 dB), `cham-kanhi` (-3.2 dB -> -19.02 dB), `cham-chapi` (-1.9 dB -> -19.00 dB) — Central-coastal Vietnam Cham *Panduranga* temple-tower ensemble (`type: cham`).
+- `sotho-lesiba` (+1.8 dB -> -18.93 dB), `sotho-moropa` (-4.3 dB -> -19.01 dB), `sotho-setinkane` (-6.8 dB -> -18.99 dB), `sotho-lekope` (-1.1 dB -> -18.97 dB), `sotho-phala` (-5.5 dB -> -19.24 dB) — Southern African Lesotho Maluti highlands Basotho ensemble (`type: sotho`).
