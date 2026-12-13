@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.54,
+     "guajira": 0.18,
+     "kind": "massi",
+     "spread": 0.5,
+     "sustain": 0.48,
+     "wayuu": 0.54,
+     "yotojoro": 0.56
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Tin-Roof Seance v27 (track seance_uyghur_dutar_z139): every extends and override resolved, so it stands by itself."
+}
