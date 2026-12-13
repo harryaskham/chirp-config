@@ -10546,7 +10546,7 @@
     {
       "id": "chirpers14-t8",
       "song": "songs/chirpers14-t8.yaml",
-      "reference": "chirpers — Todi & Dotrong Drift",
+      "reference": "chirpers — Massi & Uadyndz Drift",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t8 OUT.wav",
@@ -10567,7 +10567,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Todi & Dotrong Drift",
+        "title": "Massi & Uadyndz Drift",
         "track": 8,
         "year": 2026
       },
