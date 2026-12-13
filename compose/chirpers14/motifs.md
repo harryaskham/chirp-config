@@ -1157,3 +1157,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v51 (z142 pin 107e6b6a — lepcha, tboli, bribri)
 - Re-voiced all 15 melodic/percussive ensemble tracks across all 15/15 live z142 modes (`lepcha` x5 via calibrated `extends: lepcha-*`, `tboli` x5, `bribri` x5), `0` legacy layers, `0` vocals (`16 tracks`).
 - Measured on live `107e6b6a`: `s0 100.00 / s11 100.00`, `master rms -16.37/-16.37 dB`, `peak -4.2 dB`, `crest 11.39/11.39`, `cohesion 2.24/2.24 dB`, `distinct 0.311/0.301`, `barvariety 100.0`, `levels 100.0`; `presence.py (0..120s)` `0 BURIED` (floor `-16.5` / next `-15.0 dB`); `0` discarded drafts. Measured, not heard.
+
+### chirpers14-t7 v44 (z142 pin 107e6b6a — lepcha, tboli, bribri)
+- Re-voiced all 16 tracks across all 15/15 live z142 modes (`lepcha` x5 via calibrated `extends: lepcha-*`, `tboli` x5, `bribri` x5), `0` legacy layers, `0` vocals (`16 tracks`).
+- Measured on live `107e6b6a`: `s0 100.00 / s11 100.00`, `master rms -16.48/-16.47 dB`, `peak -4.2 dB`, `crest 11.49/11.5`, `cohesion 1.47/1.47 dB`, `distinct 0.445/0.435`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0`; `presence.py (0..120s)` `0 BURIED` (floor `-18.1` / next `-16.2 dB`); `0` discarded drafts. Measured, not heard.
