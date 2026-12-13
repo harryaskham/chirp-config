@@ -684,11 +684,11 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t1 v37 on live z140 (pin 0f0d90e3): strictly instrumental wonky UK hip-hop "
-            "showcasing all 5 live z140 ensembles — cham (saranai/chapi/kanhi/ginang), sotho "
-            "(lesiba/setinkane/lekope/moropa), kadazan (sompoton/kulintangan), dogon (gingiru/boyna), "
-            "and istria (dvojnice/mih) — filtered through vinylradio, mediumwave, walkie, and "
-            "warpedvinyl dust with zero vocals and zero legacy z138/z139 layers."
+            "Crooked Wax t1 v38 on live z141 (pin 60adbccb): strictly instrumental wonky UK hip-hop "
+            "showcasing all 4 live z141 ensembles — paiwan (lalingedan/lubuw/tjakit/tjukul), komi "
+            "(sigudek/chipsan/brunghan/pelyan), kanak (puet/konyi/toutoute/bwanjep), and senufo "
+            "(jegele/gbon/pinge) — filtered through vinylradio, mediumwave, walkie, and warpedvinyl "
+            "dust with zero vocals and zero legacy layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -831,16 +831,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-cham-saranai-sotho-lesiba-vinylradio",
+                "name": "cobweb-paiwan-lalingedan-kanak-puet-vinylradio",
                 "gain": "-12.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "cham-saranai",
+                    "extends": "paiwan-lalingedan",
                     "synth": {
                         "layers": [
-                            {"type": "cham", "level": 0.52, "cham": {"kind": "saranai", "panduranga": 0.32, "sustain": 0.38, "spread": 0.50, "cham": 0.46, "bamboo": 0.54, "bite": 0.40}},
-                            {"type": "sotho", "level": 0.40, "sotho": {"kind": "lesiba", "maluti": 0.32, "sustain": 0.38, "spread": 0.48, "sotho": 0.46, "quill": 0.54, "bite": 0.40}},
-                            {"type": "cham", "level": 0.34, "cham": {"kind": "chapi", "panduranga": 0.32, "sustain": 0.38, "spread": 0.48, "cham": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "paiwan", "level": 0.52, "paiwan": {"kind": "lalingedan", "dawu": 0.32, "sustain": 0.38, "spread": 0.50, "paiwan": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "kanak", "level": 0.40, "kanak": {"kind": "puet", "lifou": 0.32, "sustain": 0.38, "spread": 0.48, "kanak": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "paiwan", "level": 0.34, "paiwan": {"kind": "lubuw", "dawu": 0.32, "sustain": 0.38, "spread": 0.48, "paiwan": 0.46, "bamboo": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=135ms",
                     },
@@ -874,15 +874,15 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-kadazan-sompoton-istria-dvojnice-chop",
+                "name": "cobweb-komi-pelyan-kanak-toutoute-chop",
                 "gain": "-9.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "kadazan-sompoton",
+                    "extends": "kanak-toutoute",
                     "synth": {
                         "layers": [
-                            {"type": "kadazan", "level": 0.54, "kadazan": {"kind": "sompoton", "kinabalu": 0.28, "sustain": 0.38, "spread": 0.52, "kadazan": 0.46, "bite": 0.42, "sabah": 0.54}},
-                            {"type": "istria", "level": 0.36, "istria": {"kind": "dvojnice", "pazin": 0.28, "sustain": 0.38, "spread": 0.52, "istria": 0.44, "bite": 0.42, "kanat": 0.54}},
+                            {"type": "komi", "level": 0.54, "komi": {"kind": "pelyan", "pechora": 0.28, "sustain": 0.38, "spread": 0.52, "komi": 0.46, "bite": 0.42, "vychegda": 0.54}},
+                            {"type": "kanak", "level": 0.36, "kanak": {"kind": "toutoute", "lifou": 0.28, "sustain": 0.38, "spread": 0.52, "kanak": 0.44, "bamboo": 0.54, "bite": 0.42}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=125ms",
                     },
@@ -895,15 +895,15 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-sotho-setinkane-istria-mih-mediumwave",
+                "name": "cobweb-kanak-konyi-senufo-jegele-mediumwave",
                 "gain": "-11.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "sotho-setinkane",
+                    "extends": "kanak-konyi",
                     "synth": {
                         "layers": [
-                            {"type": "sotho", "level": 0.54, "sotho": {"kind": "setinkane", "maluti": 0.30, "sustain": 0.40, "spread": 0.54, "sotho": 0.46, "quill": 0.54, "bite": 0.42}},
-                            {"type": "istria", "level": 0.40, "istria": {"kind": "mih", "pazin": 0.30, "sustain": 0.38, "spread": 0.54, "istria": 0.46, "bite": 0.42, "kanat": 0.54}},
+                            {"type": "kanak", "level": 0.54, "kanak": {"kind": "konyi", "lifou": 0.30, "sustain": 0.40, "spread": 0.54, "kanak": 0.46, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "senufo", "level": 0.40, "senufo": {"kind": "jegele", "korhogo": 0.30, "sustain": 0.38, "spread": 0.54, "senufo": 0.46, "bite": 0.42, "poro": 0.54}},
                         ],
                         "amp": "a=3ms d=115ms s=0.68 r=135ms",
                     },
@@ -940,15 +940,15 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-dogon-gingiru-kadazan-kulintangan-walkie",
+                "name": "cobweb-senufo-gbon-komi-sigudek-walkie",
                 "gain": "-9.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "dogon-gingiru",
+                    "extends": "paiwan-lubuw",
                     "synth": {
                         "layers": [
-                            {"type": "dogon", "level": 0.54, "dogon": {"kind": "gingiru", "bandiagara": 0.28, "sustain": 0.38, "spread": 0.54, "dogon": 0.46, "bite": 0.42, "sanga": 0.54}},
-                            {"type": "kadazan", "level": 0.40, "kadazan": {"kind": "kulintangan", "kinabalu": 0.28, "sustain": 0.38, "spread": 0.52, "kadazan": 0.46, "bite": 0.42, "sabah": 0.54}},
+                            {"type": "senufo", "level": 0.54, "senufo": {"kind": "gbon", "korhogo": 0.28, "sustain": 0.38, "spread": 0.54, "senufo": 0.46, "bite": 0.42, "poro": 0.54}},
+                            {"type": "komi", "level": 0.40, "komi": {"kind": "sigudek", "pechora": 0.28, "sustain": 0.38, "spread": 0.52, "komi": 0.46, "bite": 0.42, "vychegda": 0.54}},
                         ],
                         "amp": "a=6ms d=80ms s=0.60 r=38ms",
                     },
@@ -963,15 +963,15 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-cham-kanhi-sotho-lekope-chop",
+                "name": "cobweb-paiwan-tjakit-komi-chipsan-chop",
                 "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "cham-kanhi",
+                    "extends": "paiwan-tjakit",
                     "synth": {
                         "layers": [
-                            {"type": "cham", "level": 0.52, "cham": {"kind": "kanhi", "panduranga": 0.30, "sustain": 0.40, "spread": 0.54, "cham": 0.46, "bamboo": 0.52, "bite": 0.42}},
-                            {"type": "sotho", "level": 0.44, "sotho": {"kind": "lekope", "maluti": 0.30, "sustain": 0.38, "spread": 0.54, "sotho": 0.46, "quill": 0.52, "bite": 0.42}},
+                            {"type": "paiwan", "level": 0.52, "paiwan": {"kind": "tjakit", "dawu": 0.30, "sustain": 0.40, "spread": 0.54, "paiwan": 0.46, "bamboo": 0.52, "bite": 0.42}},
+                            {"type": "komi", "level": 0.44, "komi": {"kind": "chipsan", "pechora": 0.30, "sustain": 0.38, "spread": 0.54, "komi": 0.46, "bite": 0.42, "vychegda": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -1127,17 +1127,17 @@ def build_song() -> dict:
                 "score": t_hstab.finish(),
             },
             {
-                "name": "cobweb-dogon-boyna-sotho-moropa-dubchop",
+                "name": "cobweb-senufo-pinge-kanak-bwanjep-dubchop",
                 "gain": "-6.2dB",
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.26), (32, 0.62), (96, 0.72), (136, 0.78), (196, 0.66), (260, 0.30), (296, 0.20)])}},
                 "patch": {
-                    "extends": "dogon-boyna",
+                    "extends": "kanak-bwanjep",
                     "synth": {
                         "layers": [
-                            {"type": "dogon", "level": 0.50, "dogon": {"kind": "boyna", "bandiagara": 0.46, "sustain": 0.38, "spread": 0.46, "dogon": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "sanga": 0.50}},
-                            {"type": "sotho", "level": 0.44, "sotho": {"kind": "moropa", "maluti": 0.46, "sustain": 0.38, "spread": 0.44, "sotho": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "quill": 0.50, "bite": 0.40}},
-                            {"type": "cham", "level": 0.36, "cham": {"kind": "ginang", "panduranga": 0.46, "sustain": 0.38, "spread": 0.44, "cham": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
+                            {"type": "senufo", "level": 0.50, "senufo": {"kind": "pinge", "korhogo": 0.46, "sustain": 0.38, "spread": 0.46, "senufo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "poro": 0.50}},
+                            {"type": "kanak", "level": 0.44, "kanak": {"kind": "bwanjep", "lifou": 0.46, "sustain": 0.38, "spread": 0.44, "kanak": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
+                            {"type": "paiwan", "level": 0.36, "paiwan": {"kind": "tjukul", "dawu": 0.46, "sustain": 0.38, "spread": 0.44, "paiwan": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
