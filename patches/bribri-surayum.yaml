@@ -1,0 +1,20 @@
+{
+  "about": "Costa Rica Talamanca Bribri calabash and wild-seed rattle (bribri/surayum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "bribri",
+        "bribri": {
+          "kind": "surayum",
+          "talamanca": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "bribri": 0.6,
+          "bite": 0.62,
+          "awapa": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

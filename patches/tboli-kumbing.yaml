@@ -1,0 +1,20 @@
+{
+  "about": "Southern Mindanao T'boli hand-carved bamboo jaw harp (tboli/kumbing)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tboli",
+        "tboli": {
+          "kind": "kumbing",
+          "sebu": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "tboli": 0.6,
+          "bite": 0.62,
+          "cotabato": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

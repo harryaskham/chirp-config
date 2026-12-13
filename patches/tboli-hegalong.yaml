@@ -1,0 +1,20 @@
+{
+  "about": "Southern Mindanao T'boli two-string carved boat lute (tboli/hegalong)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tboli",
+        "tboli": {
+          "kind": "hegalong",
+          "sebu": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "tboli": 0.56,
+          "bite": 0.54,
+          "cotabato": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}
