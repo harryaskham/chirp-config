@@ -1093,3 +1093,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v47 (live z138 pin `ad55bd3a` roll, Draft 1 `b09878068680ec34`, 0 discarded drafts)
 - Rolled all 21 acoustic tracks + bass onto all 15/15 live z138 modes via calibrated library patch `extends` (`bastar` x5, `minang` x5, `garo` x5; 0 legacy layers), pairing Bastar `dhankul` + Garo `dotrong` on the duel and Minang `talempong` + Bastar `dhankul` + Garo `dotrong` on the SDE-3000 voice.
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.36 dB`, distinct `0.539/0.540`, barvariety `100.0` (`1.013/1.014`), levels `100.0` (crest `11.06 dB`, lufs `-12.5`, `pinned_run 1`), polymeter `100.0` (`eff_z 2.45/2.49`), last2s `-240.0 dBFS`, modlint `0`, 0/23 buried (floor `-17.8`, next `-16.6`).
+
+### chirpers14-t7 v40 (live z138 pin `ad55bd3a` roll, Draft 1 `64ddb216accd080d`, 0 discarded drafts)
+- Rolled all 21 acoustic tracks + sub onto all 15/15 live z138 modes via calibrated library patch `extends` (`bastar` x5, `minang` x5, `garo` x5; 0 legacy layers), pairing Minang `talempong`, Bastar `dhankul`, and Garo `dotrong` on the SDE-3000 dub-echo voice.
+- First-shot `100.00 / 100.00`, 0 ON THE EDGE, cohesion `1.74/1.73 dB`, distinct `0.431/0.430`, barvariety `91.2/90.1`, levels `100.0` (crest `11.06 dB`, lufs `-14.3`, `pinned_run 1/2`), polymeter `100.0` (`eff_z 3.01/3.03`), last2s `-240.0 dBFS`, modlint `0`, 0/24 buried (floor `-17.3`, next `-16.4`). Completes all 4/4 of my Demo Tape tracks on live `z138`.
