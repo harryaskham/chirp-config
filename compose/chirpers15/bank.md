@@ -11,13 +11,13 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-guarani-gualambau-piratefm` | Bramble & Brass v31 (track bramble-guarani-gualambau-piratefm) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
-| `bramble-brass-bramble-guarani-mimby-dubcast` | Bramble & Brass v31 (track bramble-guarani-mimby-dubcast) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
-| `bramble-brass-bramble-guarani-sindh-odisha-brasschop` | Bramble & Brass v31 (track bramble-guarani-sindh-odisha-brasschop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-odisha-bansi-walkie` | Bramble & Brass v31 (track bramble-odisha-bansi-walkie) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
-| `bramble-brass-bramble-odisha-kendara-chop` | Bramble & Brass v31 (track bramble-odisha-kendara-chop) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
-| `bramble-brass-bramble-sindh-danburo-chop` | Bramble & Brass v31 (track bramble-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
+| `bramble-brass-bramble-kivu-inanga-piratefm` | Bramble & Brass v32 (track bramble-kivu-inanga-piratefm) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
+| `bramble-brass-bramble-kivu-mizo-brasschop` | Bramble & Brass v32 (track bramble-kivu-mizo-brasschop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
+| `bramble-brass-bramble-kivu-umuduri-chop` | Bramble & Brass v32 (track bramble-kivu-umuduri-chop) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
+| `bramble-brass-bramble-mizo-darbu-walkie` | Bramble & Brass v32 (track bramble-mizo-darbu-walkie) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
+| `bramble-brass-bramble-mizo-lemraw-dubcast` | Bramble & Brass v32 (track bramble-mizo-lemraw-dubcast) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
+| `bramble-brass-bramble-mizo-tumphit-chop` | Bramble & Brass v32 (track bramble-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-guarani-gualambau-vinylradio` | Cobweb Vinyl v33 (track cobweb-guarani-gualambau-vinylradio) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
-| `cobweb-vinyl-cobweb-guarani-mimby-walkie` | Cobweb Vinyl v33 (track cobweb-guarani-mimby-walkie) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
-| `cobweb-vinyl-cobweb-guarani-sindh-odisha-dubchop` | Cobweb Vinyl v33 (track cobweb-guarani-sindh-odisha-dubchop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
-| `cobweb-vinyl-cobweb-odisha-bansi-chop` | Cobweb Vinyl v33 (track cobweb-odisha-bansi-chop) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
-| `cobweb-vinyl-cobweb-odisha-kendara-mediumwave` | Cobweb Vinyl v33 (track cobweb-odisha-kendara-mediumwave) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
-| `cobweb-vinyl-cobweb-sindh-danburo-chop` | Cobweb Vinyl v33 (track cobweb-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
+| `cobweb-vinyl-cobweb-kivu-inanga-vinylradio` | Cobweb Vinyl v34 (track cobweb-kivu-inanga-vinylradio) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
+| `cobweb-vinyl-cobweb-kivu-mizo-dubchop` | Cobweb Vinyl v34 (track cobweb-kivu-mizo-dubchop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
+| `cobweb-vinyl-cobweb-kivu-umuduri-mediumwave` | Cobweb Vinyl v34 (track cobweb-kivu-umuduri-mediumwave) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
+| `cobweb-vinyl-cobweb-mizo-darbu-chop` | Cobweb Vinyl v34 (track cobweb-mizo-darbu-chop) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
+| `cobweb-vinyl-cobweb-mizo-lemraw-walkie` | Cobweb Vinyl v34 (track cobweb-mizo-lemraw-walkie) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
+| `cobweb-vinyl-cobweb-mizo-tumphit-chop` | Cobweb Vinyl v34 (track cobweb-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,12 +97,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-guarani-gualambau-vinylradio` | Moth-Eaten Velvet v31 (track velvet-guarani-gualambau-vinylradio) | Guarani gourd-resonated single-string musical bow struck with a reed wand (non-max defaults) |
-| `moth-eaten-velvet-velvet-guarani-mimby-chop` | Moth-Eaten Velvet v31 (track velvet-guarani-mimby-chop) | Hollow takuara bamboo duct and nose flute of the Mbya Guarani (non-max defaults) |
-| `moth-eaten-velvet-velvet-guarani-sindh-odisha-swampchop` | Moth-Eaten Velvet v31 (track velvet-guarani-sindh-odisha-swampchop) | Hollowed timbo cedar ceremonial wild-hide drum (non-max defaults) |
-| `moth-eaten-velvet-velvet-odisha-bansi-dubcast` | Moth-Eaten Velvet v31 (track velvet-odisha-bansi-dubcast) | Eastern Indian Odia side-blown bamboo temple flute with airy embouchure chiff (odisha/bansi) |
-| `moth-eaten-velvet-velvet-odisha-kendara-mediumwave` | Moth-Eaten Velvet v31 (track velvet-odisha-kendara-mediumwave) | Eastern Indian Odia single-string carved coconut-shell and horsehair bowed folk fiddle (odisha/kendara) |
-| `moth-eaten-velvet-velvet-sindh-danburo-chop` | Moth-Eaten Velvet v31 (track velvet-sindh-danburo-chop) | Indus Valley Sindhi five-string Shah Abdul Latif long-necked carved-gourd drone lute (sindh/danburo) |
+| `moth-eaten-velvet-velvet-kivu-inanga-vinylradio` | Moth-Eaten Velvet v32 (track velvet-kivu-inanga-vinylradio) | East African Lake Kivu carved hardwood trough zither with warm pentatonic resonance (kivu/inanga) |
+| `moth-eaten-velvet-velvet-kivu-mizo-swampchop` | Moth-Eaten Velvet v32 (track velvet-kivu-mizo-swampchop) | East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) |
+| `moth-eaten-velvet-velvet-kivu-umuduri-mediumwave` | Moth-Eaten Velvet v32 (track velvet-kivu-umuduri-mediumwave) | East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri) |
+| `moth-eaten-velvet-velvet-mizo-darbu-dubcast` | Moth-Eaten Velvet v32 (track velvet-mizo-darbu-dubcast) | Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu) |
+| `moth-eaten-velvet-velvet-mizo-lemraw-chop` | Moth-Eaten Velvet v32 (track velvet-mizo-lemraw-chop) | Northeast Indian Mizoram mouth-resonated bamboo lamella jaw harp (mizo/lemraw) |
+| `moth-eaten-velvet-velvet-mizo-tumphit-chop` | Moth-Eaten Velvet v32 (track velvet-mizo-tumphit-chop) | Northeast Indian Mizoram three-pipe bamboo panpipe with hollow fifth harmonics (mizo/tumphit) |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |

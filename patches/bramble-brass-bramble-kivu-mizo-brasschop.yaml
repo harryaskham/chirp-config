@@ -1,0 +1,77 @@
+{
+ "about": "East African Lake Kivu carved cordia-wood cylindrical royal court drum (kivu/ingoma) BANKED by tools/patchbank.py (13 Dec 2026) from Bramble & Brass v32 (track bramble-kivu-mizo-brasschop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.34,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "130Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "880Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "kivu": {
+     "bite": 0.42,
+     "cordia": 0.5,
+     "kivu": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.46,
+     "sustain": 0.38,
+     "virunga": 0.46
+    },
+    "level": 0.58,
+    "type": "kivu"
+   },
+   {
+    "level": 0.5,
+    "mizo": {
+     "aizawl": 0.46,
+     "bamboo": 0.5,
+     "bite": 0.42,
+     "mizo": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "type": "mizo"
+   }
+  ]
+ }
+}
