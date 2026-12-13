@@ -55,6 +55,20 @@ class Lane:
         return " ".join(self.toks)
 
 
+
+def _K(kind, lvl=0.54, kachin=0.55, bamboo=0.52, bite=0.44, manau=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    kv = {"value": kachin, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else kachin
+    return {"type": "kachin", "level": lvl, "kachin": {"kind": kind, "manau": manau, "sustain": sustain, "spread": spread, "kachin": kv, "bamboo": bamboo, "bite": bite}}
+
+def _H(kind, lvl=0.50, khanty=0.56, bite=0.58, jugra=0.58, surgut=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    hv = {"value": khanty, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else khanty
+    return {"type": "khanty", "level": lvl, "khanty": {"kind": kind, "surgut": surgut, "sustain": sustain, "spread": spread, "khanty": hv, "bite": bite, "jugra": jugra}}
+
+def _M(kind, lvl=0.48, miskito=0.56, bite=0.58, bilwi=0.58, moskitia=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    mv = {"value": miskito, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else miskito
+    return {"type": "miskito", "level": lvl, "miskito": {"kind": kind, "moskitia": moskitia, "sustain": sustain, "spread": spread, "miskito": mv, "bite": bite, "bilwi": bilwi}}
+
+
 def build_song() -> dict:
     lyd_ch = ["F#3,A#3,C#4,E#4", "G#3,B#3,D#4,F#4", "D#3,F#3,A#3,C#4", "C#3,E#3,G#3,B#3"]
     alyd_ch = ["A3,C#4,E4,G#4", "B3,D#4,F#4,A4", "F#3,A3,C#4,E4", "E3,G#3,B3,D#4"]
@@ -661,12 +675,9 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v56 on live z140 (pin 0f0d90e3): five newly live z140 ensembles — "
-            "cham (saranai/ginang/baranang/kanhi/chapi), sotho (lesiba/moropa/setinkane/lekope/phala), "
-            "kadazan (kulintangan/sundatang/sompoton/turali/bungkau), dogon (boyna/koro/gingiru/gomboy/kele), "
-            "and istria (mih/rojenice/sopila/shurle/dvojnice) — covering all 25 z140 modes across "
-            "extends of cham-*, sotho-*, kadazan-*, dogon-*, and istria-* patches with zero legacy "
-            "layers, preserving the original Canopy polymetric form, live auto sweeps, and compex kit."
+            "Demo Tape t3 v59 on live z143 (pin 4e2bc9e7): F# Lydian Kachin Manau, "
+            "Ob-Ugric Khanty & Moskitia Miskito canopy covering all 15 z143 modes "
+            "plus 5 calibrated kachin-* library extends with zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -679,316 +690,252 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "canopy-lepcha-tungbuk-tboli-hegalong",
+                "name": "canopy-kachin-tengna-khanty-narsjux",
                 "pan": -0.22,
                 "gain": "-4.2dB",
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.78), (192, 0.3), (288, 0.78), (384, 0.42)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.78), (192, 0.30), (288, 0.78), (384, 0.38)])}},
                 "patch": {
-                    "extends": "lepcha-tungbuk",
+                    "extends": "kachin-tengna",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.58, "lepcha": {"kind": "tungbuk", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": {"value": 0.3, "mod": [{"src": "auto.sw", "amount": 0.56}]}, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.48, "tboli": {"kind": "hegalong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=8ms d=185ms s=0.76 r=175ms",
+                        "layers": [_K("tengna", 0.56, 0.54, 0.54, 0.44, auto_src="auto.sw"), _H("narsjux", 0.48, 0.54, 0.52, 0.56)],
+                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "canopy-lepcha-pumtong-bribri-duru",
+                "name": "canopy-kachin-dumba-miskito-lunku",
                 "pan": 0.22,
                 "gain": "-4.2dB",
-                "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (384, 0.4)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (384, 0.32)])}},
                 "patch": {
-                    "extends": "lepcha-pumtong",
+                    "extends": "kachin-dumba",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "pumtong", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": {"value": 0.3, "mod": [{"src": "auto.sw", "amount": 0.56}]}, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "bribri", "level": 0.48, "bribri": {"kind": "duru", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=4ms d=170ms s=0.74 r=165ms",
+                        "layers": [_K("dumba", 0.56, 0.54, 0.54, 0.44, auto_src="auto.sw"), _M("lunku", 0.46, 0.54, 0.52, 0.56)],
+                        "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "canopy-tboli-sludoy-bribri-skak",
+                "name": "canopy-khanty-sangultap-miskito-inmpata",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "tboli", "level": 0.56, "tboli": {"kind": "sludoy", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.46, "bribri": {"kind": "skak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=6ms d=175ms s=0.78 r=165ms",
+                        "layers": [_H("sangultap", 0.54, 0.58, 0.54, 0.56), _M("inmpata", 0.48, 0.56, 0.52, 0.56)],
+                        "amp": "a=4ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "canopy-lepcha-nibryok-tboli-sloli",
+                "name": "canopy-kachin-sumpyi-khanty-ninkjux",
                 "pan": 0.34,
                 "gain": "-4.4dB",
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (140, 0.78), (270, 0.76), (384, 0.40)])}},
                 "patch": {
-                    "extends": "lepcha-nibryok",
+                    "extends": "kachin-sumpyi",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "nibryok", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "sloli", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=6ms d=175ms s=0.78 r=165ms",
+                        "layers": [_K("sumpyi", 0.56, 0.54, 0.52, 0.42, auto_src="auto.sw"), _H("ninkjux", 0.46, 0.56, 0.54, 0.58)],
+                        "amp": "a=7ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "canopy-bribri-tsuk-tboli-hegalong",
+                "name": "canopy-miskito-bra-khanty-narsjux",
                 "pan": -0.26,
                 "gain": "-3.6dB",
-                "auto": {"sw": {"points": pts_list([(0, 0.3), (140, 0.78), (270, 0.76), (384, 0.4)])}},
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "bribri", "level": 0.56, "bribri": {"kind": "tsuk", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": {"value": 0.3, "mod": [{"src": "auto.sw", "amount": 0.56}]}, "bite": 0.56, "awapa": 0.56}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "hegalong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=4ms d=175ms s=0.74 r=165ms",
+                        "layers": [_M("bra", 0.54, 0.56, 0.54, 0.58), _H("narsjux", 0.48, 0.54, 0.52, 0.56)],
+                        "amp": "a=4ms d=175ms s=0.76 r=165ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
             {
-                "name": "canopy-lepcha-sutsang-bribri-surayum",
+                "name": "canopy-kachin-munggu-miskito-kiskis",
                 "pan": -0.18,
                 "gain": "-0.8dB",
                 "patch": {
-                    "extends": "lepcha-sutsang",
+                    "extends": "kachin-munggu",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.54, "lepcha": {"kind": "sutsang", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "bribri", "level": 0.46, "bribri": {"kind": "surayum", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=4ms d=170ms s=0.76 r=160ms",
+                        "layers": [_K("munggu", 0.54, 0.54, 0.54, 0.42), _M("kiskis", 0.44, 0.54, 0.52, 0.56)],
+                        "amp": "a=4ms d=180ms s=0.76 r=175ms",
                     },
                 },
                 "score": t_paraguay.finish(),
             },
             {
-                "name": "canopy-lepcha-tungbuk-bribri-sabak",
+                "name": "canopy-kachin-bawm-miskito-kungbi",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "lepcha-tungbuk",
+                    "extends": "kachin-bawm",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "tungbuk", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "bribri", "level": 0.46, "bribri": {"kind": "sabak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=6ms d=185ms s=0.78 r=175ms",
+                        "layers": [_K("bawm", 0.56, 0.52, 0.58, 0.46), _M("kungbi", 0.48, 0.54, 0.54, 0.58)],
+                        "amp": "a=2ms d=175ms s=0.70 r=160ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "canopy-tboli-sludoy-bribri-duru",
+                "name": "canopy-khanty-toropsjux-miskito-lunku",
                 "pan": 0.14,
                 "gain": "-0.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "tboli", "level": 0.54, "tboli": {"kind": "sludoy", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.48, "bribri": {"kind": "duru", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=6ms d=175ms s=0.78 r=165ms",
+                        "layers": [_H("toropsjux", 0.56, 0.54, 0.52, 0.58), _M("lunku", 0.46, 0.54, 0.52, 0.56)],
+                        "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_saung.finish(),
             },
             {
-                "name": "canopy-tboli-kumbing-bribri-surayum",
+                "name": "canopy-khanty-tumran-miskito-kiskis",
                 "pan": -0.2,
                 "gain": "+0.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "tboli", "level": 0.54, "tboli": {"kind": "kumbing", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.46, "bribri": {"kind": "surayum", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=4ms d=170ms s=0.76 r=160ms",
+                        "layers": [_H("tumran", 0.54, 0.58, 0.54, 0.56), _M("kiskis", 0.44, 0.54, 0.52, 0.56)],
+                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "canopy-lepcha-pumtong-tboli-sloli-cascade",
+                "name": "canopy-kachin-dumba-khanty-ninkjux-cascade",
                 "pan": 0.28,
                 "gain": "-0.8dB",
                 "patch": {
-                    "extends": "lepcha-pumtong",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "pumtong", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.48, "tboli": {"kind": "sloli", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=6ms d=180ms s=0.78 r=170ms",
+                        "layers": [_K("dumba", 0.52, 0.56, 0.54, 0.44), _H("ninkjux", 0.48, 0.56, 0.54, 0.58)],
+                        "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "canopy-lepcha-nibryok-bribri-skak-solo",
+                "name": "canopy-kachin-sumpyi-miskito-inmpata-solo",
                 "pan": -0.32,
                 "gain": "-0.4dB",
                 "patch": {
-                    "extends": "lepcha-nibryok",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "nibryok", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "bribri", "level": 0.48, "bribri": {"kind": "skak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
-                        "amp": "a=6ms d=180ms s=0.78 r=170ms",
+                        "layers": [_K("sumpyi", 0.54, 0.58, 0.54, 0.44), _M("inmpata", 0.48, 0.56, 0.54, 0.56)],
+                        "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "canopy-lepcha-tungbuk-tboli-hegalong-drone",
+                "name": "canopy-kachin-tengna-khanty-toropsjux-drone",
                 "pan": -0.14,
                 "gain": "+2.4dB",
                 "patch": {
-                    "extends": "lepcha-tungbuk",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.54, "lepcha": {"kind": "tungbuk", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "hegalong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=8ms d=190ms s=0.80 r=180ms",
+                        "layers": [_K("tengna", 0.52, 0.52, 0.56, 0.42), _H("toropsjux", 0.50, 0.54, 0.52, 0.58)],
+                        "amp": "a=6ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_rebab.finish(),
             },
             {
-                "name": "canopy-lepcha-sutsang-tboli-kumbing-counter",
+                "name": "canopy-kachin-munggu-khanty-tumran-counter",
                 "pan": 0.18,
                 "gain": "+2.0dB",
                 "patch": {
-                    "extends": "lepcha-sutsang",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.54, "lepcha": {"kind": "sutsang", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "kumbing", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=4ms d=175ms s=0.76 r=165ms",
+                        "layers": [_K("munggu", 0.50, 0.56, 0.54, 0.44), _H("tumran", 0.48, 0.56, 0.54, 0.56)],
+                        "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_tanbur.finish(),
             },
             {
-                "name": "canopy-bribri-duru-tboli-sludoy",
+                "name": "canopy-miskito-bra-khanty-sangultap",
                 "pan": 0.32,
                 "gain": "+2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "duru", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "sludoy", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=6ms d=175ms s=0.76 r=165ms",
+                        "layers": [_M("bra", 0.52, 0.56, 0.54, 0.58), _H("sangultap", 0.48, 0.56, 0.52, 0.56)],
+                        "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_cumbus.finish(),
             },
             {
-                "name": "canopy-lepcha-tangdyar-tboli-tnonggong",
+                "name": "canopy-kachin-bawm-khanty-narsjux",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "lepcha-tangdyar",
                     "synth": {
-                        "layers": [
-                            {"type": "lepcha", "level": 0.56, "lepcha": {"kind": "tangdyar", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.48, "tboli": {"kind": "tnonggong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=2ms d=170ms s=0.70 r=155ms",
+                        "layers": [_K("bawm", 0.56, 0.54, 0.56, 0.48), _H("narsjux", 0.44, 0.54, 0.54, 0.56)],
+                        "amp": "a=2ms d=170ms s=0.70 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "canopy-bribri-sabak-lepcha-tangdyar",
+                "name": "canopy-miskito-kungbi-kachin-bawm",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
-                    "extends": "lepcha-tangdyar",
                     "synth": {
-                        "layers": [
-                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "sabak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                            {"type": "lepcha", "level": 0.48, "lepcha": {"kind": "tangdyar", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                        ],
+                        "layers": [_M("kungbi", 0.54, 0.56, 0.56, 0.58), _K("bawm", 0.48, 0.52, 0.58, 0.48)],
                         "amp": "a=2ms d=170ms s=0.70 r=155ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "canopy-bribri-surayum-lepcha-sutsang-shimmer",
+                "name": "canopy-miskito-kiskis-kachin-munggu-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
-                    "extends": "lepcha-sutsang",
                     "synth": {
-                        "layers": [
-                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "surayum", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                            {"type": "lepcha", "level": 0.46, "lepcha": {"kind": "sutsang", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": 0.54, "bamboo": 0.54, "bite": 0.44}},
-                        ],
-                        "amp": "a=2ms d=165ms s=0.72 r=155ms",
+                        "layers": [_M("kiskis", 0.52, 0.56, 0.54, 0.56), _K("munggu", 0.46, 0.58, 0.54, 0.44)],
+                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "canopy-bribri-tsuk-tboli-tnonggong",
+                "name": "canopy-miskito-lunku-khanty-toropsjux",
                 "pan": 0.42,
                 "gain": "+1.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "bribri", "level": 0.54, "bribri": {"kind": "tsuk", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                            {"type": "tboli", "level": 0.48, "tboli": {"kind": "tnonggong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                        ],
-                        "amp": "a=2ms d=170ms s=0.70 r=155ms",
+                        "layers": [_M("lunku", 0.52, 0.56, 0.54, 0.58), _H("toropsjux", 0.48, 0.54, 0.54, 0.58)],
+                        "amp": "a=3ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "canopy-tboli-tnonggong-bribri-sabak",
+                "name": "canopy-khanty-toropsjux-miskito-kungbi",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [
-                            {"type": "tboli", "level": 0.56, "tboli": {"kind": "tnonggong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.48, "bribri": {"kind": "sabak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
-                        ],
+                        "layers": [_H("toropsjux", 0.56, 0.52, 0.54, 0.58), _M("kungbi", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "canopy-bass-tboli-tnonggong-bribri-sabak",
+                "name": "canopy-bass-khanty-toropsjux-miskito-kungbi",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
                         "layers": [
-                            {"type": "osc", "wave": "sine", "level": 0.7},
+                            {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            {"type": "tboli", "level": 0.34, "tboli": {"kind": "tnonggong", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.34, "bribri": {"kind": "sabak", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
+                            _H("toropsjux", 0.34, 0.52, 0.50, 0.58),
+                            _M("kungbi", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -996,21 +943,21 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "canopy-lepcha-tungbuk-tboli-sludoy-bribri-sde",
+                "name": "canopy-kachin-tengna-khanty-sangultap-miskito-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
-                "auto": {"sw": {"points": pts_list([(0, 0.3), (60, 0.76), (220, 0.82), (332, 0.28), (362, 0.78), (384, 0.4)])}},
+                "auto": {"sw": {"points": pts_list([(0, 0.30), (60, 0.76), (220, 0.82), (332, 0.28), (362, 0.76), (B_END, 0.34)])}},
                 "patch": {
-                    "extends": "lepcha-tungbuk",
+                    "extends": "kachin-tengna",
                     "synth": {
                         "layers": [
-                            {"type": "lepcha", "level": 0.52, "lepcha": {"kind": "tungbuk", "dzongu": 0.42, "sustain": 0.66, "spread": 0.5, "lepcha": {"value": 0.3, "mod": [{"src": "auto.sw", "amount": 0.56}]}, "bamboo": 0.54, "bite": 0.44}},
-                            {"type": "tboli", "level": 0.46, "tboli": {"kind": "sludoy", "sebu": 0.42, "sustain": 0.66, "spread": 0.54, "tboli": 0.56, "bite": 0.56, "cotabato": 0.56}},
-                            {"type": "bribri", "level": 0.42, "bribri": {"kind": "duru", "talamanca": 0.42, "sustain": 0.66, "spread": 0.54, "bribri": 0.56, "bite": 0.56, "awapa": 0.56}},
+                            _K("tengna", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _H("sangultap", 0.46, 0.56, 0.54, 0.58),
+                            _M("bra", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
-                    "fx": ["echobox kind=sde3000 time=0.36 feedback=0.36 mod_depth=0.24 tone=0.66 spread=0.72 mix=0.32"],
+                    "fx": ["echobox kind=sde3000 time=0.36 feedback=0.36 mod_depth=0.24 tone=0.66 spread=0.72 mix=0.28"],
                 },
                 "score": t_sde.finish(),
             },
@@ -1020,7 +967,7 @@ def build_song() -> dict:
                 "gain": "-3.2dB",
                 "patch": {
                     "extends": "drumbox-tr909",
-                    "fx": ["limitbox kind=compex drive=0.64 release=0.46 tone=0.66 iron=0.68 spread=0.46 mix=0.44"],
+                    "fx": ["limitbox kind=compex drive=0.64 release=0.46 tone=0.66 iron=0.68 spread=0.46 mix=0.58"],
                 },
                 "score": t_kit.finish(),
             },
