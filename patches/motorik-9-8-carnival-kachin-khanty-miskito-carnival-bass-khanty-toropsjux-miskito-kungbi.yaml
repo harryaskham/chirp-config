@@ -1,0 +1,45 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7
+   },
+   {
+    "ebass": {
+     "growl": 0.14,
+     "tone": 0.34
+    },
+    "level": 0.45,
+    "type": "ebass"
+   },
+   {
+    "khanty": {
+     "bite": 0.5,
+     "khanty": 0.52,
+     "spread": 0.54
+    },
+    "level": 0.34,
+    "type": "khanty"
+   },
+   {
+    "level": 0.34,
+    "miskito": {
+     "bite": 0.5,
+     "miskito": 0.52,
+     "spread": 0.54
+    },
+    "type": "miskito"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Kachin, Khanty & Miskito v52 (track carnival-bass-khanty-toropsjux-miskito-kungbi): every extends and override resolved, so it stands by itself."
+}

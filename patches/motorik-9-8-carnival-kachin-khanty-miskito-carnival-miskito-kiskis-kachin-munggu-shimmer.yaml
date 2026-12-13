@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "miskito": {
+     "bilwi": 0.56,
+     "bite": 0.54,
+     "kind": "kiskis",
+     "spread": 0.54
+    },
+    "type": "miskito"
+   },
+   {
+    "kachin": {
+     "bamboo": 0.54,
+     "kachin": 0.58,
+     "kind": "munggu"
+    },
+    "level": 0.46,
+    "type": "kachin"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Motorik 9/8 Carnival \u2014 Kachin, Khanty & Miskito v52 (track carnival-miskito-kiskis-kachin-munggu-shimmer): every extends and override resolved, so it stands by itself."
+}

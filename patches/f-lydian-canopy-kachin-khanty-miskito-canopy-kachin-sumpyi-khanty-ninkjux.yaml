@@ -1,0 +1,48 @@
+{
+ "about": "Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Kachin, Khanty & Miskito v59 (track canopy-kachin-sumpyi-khanty-ninkjux): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-0.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "d": "185ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "kachin": {
+     "bite": 0.42,
+     "kachin": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.54
+     },
+     "kind": "sumpyi"
+    },
+    "level": 0.56,
+    "type": "kachin"
+   },
+   {
+    "khanty": {
+     "bite": 0.54,
+     "kind": "ninkjux",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "khanty"
+   }
+  ]
+ }
+}

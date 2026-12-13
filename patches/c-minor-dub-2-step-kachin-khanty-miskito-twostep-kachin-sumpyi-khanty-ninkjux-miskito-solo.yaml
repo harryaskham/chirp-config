@@ -1,0 +1,52 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "185ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "kachin": {
+     "bamboo": 0.54,
+     "kachin": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.58
+     },
+     "kind": "sumpyi"
+    },
+    "level": 0.54,
+    "type": "kachin"
+   },
+   {
+    "khanty": {
+     "bite": 0.54,
+     "kind": "ninkjux",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "khanty"
+   },
+   {
+    "level": 0.44,
+    "miskito": {
+     "bilwi": 0.56,
+     "bite": 0.54,
+     "kind": "inmpata",
+     "spread": 0.54
+    },
+    "type": "miskito"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from C-Minor Dub & 2-Step \u2014 Kachin, Khanty & Miskito v45 (track twostep-kachin-sumpyi-khanty-ninkjux-miskito-solo): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does."
+}

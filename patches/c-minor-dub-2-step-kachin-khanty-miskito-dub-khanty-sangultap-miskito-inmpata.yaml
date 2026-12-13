@@ -1,0 +1,37 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "khanty": {
+     "bite": 0.54,
+     "jugra": 0.56,
+     "khanty": 0.58,
+     "kind": "sangultap",
+     "spread": 0.54
+    },
+    "level": 0.54,
+    "type": "khanty"
+   },
+   {
+    "level": 0.48,
+    "miskito": {
+     "bilwi": 0.56,
+     "bite": 0.52,
+     "kind": "inmpata",
+     "spread": 0.54
+    },
+    "type": "miskito"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from C-Minor Dub & 2-Step \u2014 Kachin, Khanty & Miskito v45 (track dub-khanty-sangultap-miskito-inmpata): every extends and override resolved, so it stands by itself."
+}
