@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Mizoram tuned three-piece brass gong set (mizo/darbu)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mizo",
+        "mizo": {
+          "kind": "darbu",
+          "aizawl": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "mizo": 0.56,
+          "bite": 0.54,
+          "bamboo": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

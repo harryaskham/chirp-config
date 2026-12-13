@@ -1,0 +1,20 @@
+{
+  "about": "Northeast Indian Mizoram gourd-resonated bamboo free-reed mouth organ (mizo/rawchhem)",
+  "synth": {
+    "layers": [
+      {
+        "type": "mizo",
+        "mizo": {
+          "kind": "rawchhem",
+          "aizawl": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "mizo": 0.56,
+          "bite": 0.56,
+          "bamboo": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

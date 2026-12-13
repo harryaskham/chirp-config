@@ -1,0 +1,20 @@
+{
+  "about": "East African Lake Kivu single-string calabash-resonated highland musical bow (kivu/umuduri)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kivu",
+        "kivu": {
+          "kind": "umuduri",
+          "virunga": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "kivu": 0.58,
+          "bite": 0.56,
+          "cordia": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}
