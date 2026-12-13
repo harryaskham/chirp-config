@@ -10470,7 +10470,7 @@
     {
       "id": "chirpers14-t6",
       "song": "songs/chirpers14-t6.yaml",
-      "reference": "chirpers — Umuduri & Tumphit Rondo",
+      "reference": "chirpers — Kikir & Adil Rondo",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t6 OUT.wav",
@@ -10491,7 +10491,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Umuduri & Tumphit Rondo",
+        "title": "Kikir & Adil Rondo",
         "track": 6,
         "year": 2026
       },
