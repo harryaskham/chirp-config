@@ -1782,3 +1782,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `kachin-tengna` (`type: kachin`, kind `tengna`, gain `-4.2dB`, cal `-18.95 dB` / pk `-11.14 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
 - `kachin-sumpyi` (`type: kachin`, kind `sumpyi`, gain `-0.8dB`, cal `-18.98 dB` / pk `-12.26 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
 - `kachin-munggu` (`type: kachin`, kind `munggu`, gain `-7.7dB`, cal `-19.04 dB` / pk `-14.52 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
+
+### z143 live patches (khanty, miskito — pin `4e2bc9e7`, patches commit `3bb47219d`)
+- `khanty-toropsjux` (`type: khanty`, kind `toropsjux`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `khanty-narsjux` (`type: khanty`, kind `narsjux`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `khanty-sangultap` (`type: khanty`, kind `sangultap`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `khanty-ninkjux` (`type: khanty`, kind `ninkjux`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `khanty-tumran` (`type: khanty`, kind `tumran`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `miskito-kungbi` (`type: miskito`, kind `kungbi`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `miskito-lunku` (`type: miskito`, kind `lunku`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `miskito-inmpata` (`type: miskito`, kind `inmpata`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `miskito-bra` (`type: miskito`, kind `bra`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `miskito-kiskis` (`type: miskito`, kind `kiskis`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
