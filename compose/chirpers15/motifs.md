@@ -540,3 +540,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t7 v28 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
 - Re-voiced all 9 ensemble tracks across all 4/4 live z141 ensembles (`paiwan`, `komi`, `kanak`, `senufo`), strictly instrumental (`0` vocals), `0` legacy layers (`19 tracks`).
 - Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -13.60/-13.59 dB`, `crest 9.59/9.59`, `cohesion 0.70/0.69 dB`, `distinct 0.672/0.674`, `barvariety 100.0`, `levels 100.0`; `refdyn` `7/7` (`space_lt12=0.575`, `dr_p95_p10=25.1`, `centroid_hz=190.0`, `share_high3k=0.0114`, `mid_hold=0.232`, `mid_cuts_min=51.1`, `low_hold=0.176`); `presence.py (0..120s)` `0 BURIED` (floor `-15.8` / next `-12.2 dB`); `0` discarded drafts. Measured, not heard.
+
+### chirpers15-t1 v39 (z142 pin 107e6b6a — lepcha, tboli, bribri)
+- Re-voiced all 6 ensemble tracks across all 3/3 live z142 ensembles (`lepcha` via calibrated `extends: lepcha-*`, `tboli`, `bribri`), strictly instrumental (`0` vocals), `0` legacy layers (`21 tracks`).
+- Measured on live `107e6b6a`: `s0 100.00 / s11 100.00`, `master rms -15.74/-15.73 dB`, `peak -3.5 dB`, `crest 12.2/12.19`, `cohesion 1.06/1.07 dB`, `distinct 0.563/0.572`, `barvariety 100.0`, `levels 100.0`; `refdyn` `7/7` (`space_lt12=0.603`, `dr_p95_p10=26.6`, `centroid_hz=292.0`, `share_high3k=0.0189`, `mid_hold=0.283`, `mid_cuts_min=47.1`, `low_hold=0.152`); `presence.py (0..120s)` `0 BURIED` (floor `-15.8` / next `-13.9 dB`); `0` discarded drafts. Measured, not heard.
