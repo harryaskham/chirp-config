@@ -1,0 +1,38 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "bribri": {
+     "awapa": 0.56,
+     "bite": 0.56,
+     "kind": "tsuk",
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "bribri"
+   },
+   {
+    "level": 0.46,
+    "tboli": {
+     "bite": 0.56,
+     "cotabato": 0.56,
+     "kind": "hegalong",
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "type": "tboli"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Lepcha, T'boli & Bribri v64 (track fugue-bribri-tsuk-tboli-hegalong): every extends and override resolved, so it stands by itself."
+}
