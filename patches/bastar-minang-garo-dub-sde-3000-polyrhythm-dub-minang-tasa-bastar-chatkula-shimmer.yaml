@@ -1,0 +1,47 @@
+{
+ "about": "West Sumatra Minangkabau copper-shell rattan-struck tasa kettle snare drum. BANKED by tools/patchbank.py (13 Dec 2026) from Bastar, Minang & Garo Dub \u2014 SDE-3000 Polyrhythm v40 (track dub-minang-tasa-bastar-chatkula-shimmer): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+2.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "165ms",
+   "r": "155ms",
+   "s": 0.66
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "minang": {
+     "bamboo": 0.54,
+     "bite": 0.48,
+     "kind": "tasa",
+     "minang": 0.54,
+     "padang": 0.44,
+     "spread": 0.56,
+     "sustain": 0.64
+    },
+    "type": "minang"
+   },
+   {
+    "bastar": {
+     "bastar": 0.52,
+     "bite": 0.5,
+     "kind": "chatkula",
+     "salforest": 0.44,
+     "sustain": 0.62,
+     "terracotta": 0.56
+    },
+    "level": 0.52,
+    "type": "bastar"
+   }
+  ]
+ }
+}

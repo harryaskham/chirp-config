@@ -1,0 +1,41 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "garo": {
+     "bite": 0.5,
+     "garo": 0.52,
+     "kind": "adil",
+     "spread": 0.54,
+     "sustain": 0.66,
+     "tura": 0.44
+    },
+    "level": 0.58,
+    "type": "garo"
+   },
+   {
+    "bastar": {
+     "bastar": 0.5,
+     "bite": 0.48,
+     "kind": "kikir",
+     "salforest": 0.44,
+     "spread": 0.54,
+     "sustain": 0.64,
+     "terracotta": 0.56
+    },
+    "level": 0.48,
+    "type": "bastar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Bastar, Minang & Garo v60 (track scherzo-garo-adil-bastar-kikir): every extends and override resolved, so it stands by itself."
+}

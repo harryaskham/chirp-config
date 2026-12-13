@@ -1,0 +1,46 @@
+{
+ "about": "West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Bastar, Minang & Garo v54 (track canopy-minang-saluang-garo-adil-drone): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "+0.1dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "210ms",
+   "r": "190ms",
+   "s": 0.82
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "minang": {
+     "bamboo": 0.58,
+     "bite": 0.42,
+     "kind": "saluang",
+     "minang": 0.48,
+     "padang": 0.46,
+     "sustain": 0.7
+    },
+    "type": "minang"
+   },
+   {
+    "garo": {
+     "bite": 0.44,
+     "garo": 0.48,
+     "kind": "adil",
+     "spread": 0.52,
+     "sustain": 0.72,
+     "tura": 0.46
+    },
+    "level": 0.5,
+    "type": "garo"
+   }
+  ]
+ }
+}

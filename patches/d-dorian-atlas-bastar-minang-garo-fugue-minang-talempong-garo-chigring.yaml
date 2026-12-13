@@ -1,0 +1,52 @@
+{
+ "about": "West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. BANKED by tools/patchbank.py (13 Dec 2026) from D-Dorian Atlas \u2014 Bastar, Minang & Garo v60 (track fugue-minang-talempong-garo-chigring): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+2.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "165ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "garo": {
+     "bite": 0.5,
+     "garo": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "kind": "chigring",
+     "spread": 0.54,
+     "sustain": 0.66,
+     "tura": 0.44
+    },
+    "level": 0.56,
+    "type": "garo"
+   },
+   {
+    "level": 0.48,
+    "minang": {
+     "bite": 0.46,
+     "minang": 0.52,
+     "padang": 0.44,
+     "sustain": 0.68
+    },
+    "type": "minang"
+   }
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "about": "West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Bastar, Minang & Garo v54 (track canopy-minang-talempong-bastar-dhankul): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+2.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "185ms",
+   "r": "175ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "minang": {
+     "bite": 0.46,
+     "minang": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.46
+     },
+     "padang": 0.42,
+     "spread": 0.52,
+     "sustain": 0.68
+    },
+    "type": "minang"
+   },
+   {
+    "bastar": {
+     "bastar": 0.52,
+     "bite": 0.48,
+     "kind": "dhankul",
+     "salforest": 0.44,
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.46,
+    "type": "bastar"
+   }
+  ]
+ }
+}

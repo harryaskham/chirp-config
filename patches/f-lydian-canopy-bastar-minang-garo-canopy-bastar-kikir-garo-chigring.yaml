@@ -1,0 +1,40 @@
+{
+ "about": "Central Indian Bastar coconut-shell and bamboo bowed folk fiddle (bastar/kikir) BANKED by tools/patchbank.py (13 Dec 2026) from F# Lydian Canopy \u2014 Bastar, Minang & Garo v54 (track canopy-bastar-kikir-garo-chigring): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "bastar": {
+     "bastar": 0.5,
+     "bite": 0.48,
+     "kind": "kikir",
+     "salforest": 0.44,
+     "spread": 0.54,
+     "sustain": 0.66
+    },
+    "level": 0.56,
+    "type": "bastar"
+   },
+   {
+    "garo": {
+     "bite": 0.5,
+     "garo": 0.54,
+     "kind": "chigring",
+     "spread": 0.52,
+     "sustain": 0.66,
+     "tura": 0.44
+    },
+    "level": 0.5,
+    "type": "garo"
+   }
+  ]
+ }
+}
