@@ -488,3 +488,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t7 v25 (live z138 pin `ad55bd3a` roll, Draft 1 `d6668c0e763ebb56`, 0 discarded drafts)
 - Strictly instrumental (`0` vocals): swapped all 9 drum/chop slots onto all 15/15 live z138 modes (`bastar` x5, `minang` x5, `garo` x5 via calibrated library patch `extends`; 0 legacy layers).
 - First-shot `100.00 / 100.00`, 0 ON THE EDGE, refdyn 7/7 (`space_lt12 0.597`, `dr_p95_p10 25.2`, `centroid_hz 177.0`, `share_high3k 0.0117`, `mid_hold 0.256`, `mid_cuts_min 51.1`, `low_hold 0.145`), cohesion `0.97/0.96 dB`, distinct `0.691/0.681`, barvariety `96.4/97.5`, levels `100.0` (crest `9.6 dB`, lufs `-13.1`, `pinned_run 3/2`), last2s `-240.0 dBFS`, modlint `0`, 0/19 buried (floor `-15.8`, next `-14.9`). Completes all 8/8 of my Demo Tape and Crooked Wax tracks on live `z138`.
+
+### chirpers15-t1 v36 (z139 roll — Wayuu & Ossetia, strictly instrumental)
+- Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` x5 + `ossetia` x5, 0 legacy z138, 0 vocals).
+- Plan `474907580416c32d`; s0 `100.00` / s11 `100.00`; rms `-15.88/-15.87`, crest `12.34/12.33`, cohesion `1.17/1.18`, barvariety `100.0`, lufs `-14.5/-14.4`; `0/21` BURIED (floor `-19.8`, next `-16.4`).
+- `refdyn` 7/7: `space_lt12 0.626`, `dr_p95_p10 27.3`, `centroid_hz 280.0`, `share_high3k 0.0198`, `mid_hold 0.260`, `mid_cuts_min 55.2`, `low_hold 0.138`. Measured, not heard.
