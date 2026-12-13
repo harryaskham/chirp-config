@@ -1,0 +1,63 @@
+{
+ "about": "North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) BANKED by tools/patchbank.py (13 Dec 2026) from Moth-Eaten Velvet v34 (track velvet-ossetia-dala-maraka-dubcast): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "dubcast",
+   "mix": 0.64,
+   "spread": 0.54,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "ossetia": {
+     "bite": 0.44,
+     "fandir": 0.52,
+     "kind": "dala",
+     "ossetia": 0.46,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "tsey": 0.3
+    },
+    "type": "ossetia"
+   },
+   {
+    "level": 0.44,
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.44,
+     "guajira": 0.3,
+     "kind": "maraka",
+     "spread": 0.54,
+     "sustain": 0.38,
+     "wayuu": 0.46,
+     "yotojoro": 0.52
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "about": "Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) BANKED by tools/patchbank.py (13 Dec 2026) from Cobweb Vinyl v36 (track cobweb-wayuu-kasha-ossetia-dubchop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "140Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "940Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "type": "wayuu",
+    "wayuu": {
+     "bite": 0.42,
+     "guajira": 0.46,
+     "spread": 0.46,
+     "sustain": 0.38,
+     "wayuu": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "yotojoro": 0.5
+    }
+   },
+   {
+    "level": 0.44,
+    "ossetia": {
+     "bite": 0.42,
+     "fandir": 0.5,
+     "ossetia": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.44,
+     "sustain": 0.38,
+     "tsey": 0.46
+    },
+    "type": "ossetia"
+   }
+  ]
+ }
+}

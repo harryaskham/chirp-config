@@ -7,20 +7,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-bastar-todi-adil-chop` | Bramble & Brass v33 (track bramble-bastar-todi-adil-chop) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
-| `bramble-brass-bramble-garo-chigring-dubcast` | Bramble & Brass v33 (track bramble-garo-chigring-dubcast) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
-| `bramble-brass-bramble-garo-rang-tasa-walkie` | Bramble & Brass v33 (track bramble-garo-rang-tasa-walkie) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-minang-bastar-garo-brasschop` | Bramble & Brass v33 (track bramble-minang-bastar-garo-brasschop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
-| `bramble-brass-bramble-minang-saluang-chop` | Bramble & Brass v33 (track bramble-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
-| `bramble-brass-bramble-minang-talempong-piratefm` | Bramble & Brass v33 (track bramble-minang-talempong-piratefm) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
+| `bramble-brass-bramble-ossetia-dala-maraka-walkie` | Bramble & Brass v34 (track bramble-ossetia-dala-maraka-walkie) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
+| `bramble-brass-bramble-ossetia-duadastanon-piratefm` | Bramble & Brass v34 (track bramble-ossetia-duadastanon-piratefm) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
+| `bramble-brass-bramble-ossetia-kartsganag-dubcast` | Bramble & Brass v34 (track bramble-ossetia-kartsganag-dubcast) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
+| `bramble-brass-bramble-wayuu-kasha-ossetia-brasschop` | Bramble & Brass v34 (track bramble-wayuu-kasha-ossetia-brasschop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
+| `bramble-brass-bramble-wayuu-massi-uadyndz-chop` | Bramble & Brass v34 (track bramble-wayuu-massi-uadyndz-chop) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
+| `bramble-brass-bramble-wayuu-sawawa-chop` | Bramble & Brass v34 (track bramble-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-bastar-todi-mediumwave` | Cobweb Vinyl v35 (track cobweb-bastar-todi-mediumwave) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
-| `cobweb-vinyl-cobweb-garo-chigring-walkie` | Cobweb Vinyl v35 (track cobweb-garo-chigring-walkie) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
-| `cobweb-vinyl-cobweb-garo-rang-tasa-chop` | Cobweb Vinyl v35 (track cobweb-garo-rang-tasa-chop) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
-| `cobweb-vinyl-cobweb-minang-bastar-garo-dubchop` | Cobweb Vinyl v35 (track cobweb-minang-bastar-garo-dubchop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
-| `cobweb-vinyl-cobweb-minang-saluang-chop` | Cobweb Vinyl v35 (track cobweb-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
-| `cobweb-vinyl-cobweb-minang-talempong-vinylradio` | Cobweb Vinyl v35 (track cobweb-minang-talempong-vinylradio) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
+| `cobweb-vinyl-cobweb-ossetia-dala-maraka-chop` | Cobweb Vinyl v36 (track cobweb-ossetia-dala-maraka-chop) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
+| `cobweb-vinyl-cobweb-ossetia-duadastanon-vinylradio` | Cobweb Vinyl v36 (track cobweb-ossetia-duadastanon-vinylradio) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
+| `cobweb-vinyl-cobweb-ossetia-kartsganag-walkie` | Cobweb Vinyl v36 (track cobweb-ossetia-kartsganag-walkie) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
+| `cobweb-vinyl-cobweb-wayuu-kasha-ossetia-dubchop` | Cobweb Vinyl v36 (track cobweb-wayuu-kasha-ossetia-dubchop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
+| `cobweb-vinyl-cobweb-wayuu-massi-mediumwave` | Cobweb Vinyl v36 (track cobweb-wayuu-massi-mediumwave) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
+| `cobweb-vinyl-cobweb-wayuu-sawawa-chop` | Cobweb Vinyl v36 (track cobweb-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,33 +97,33 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-bastar-todi-mediumwave` | Moth-Eaten Velvet v33 (track velvet-bastar-todi-mediumwave) | Central Indian Bastar curved cast-bronze forest hunting horn (bastar/todi) |
-| `moth-eaten-velvet-velvet-garo-chigring-chop` | Moth-Eaten Velvet v33 (track velvet-garo-chigring-chop) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
-| `moth-eaten-velvet-velvet-garo-rang-tasa-dubcast` | Moth-Eaten Velvet v33 (track velvet-garo-rang-tasa-dubcast) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
-| `moth-eaten-velvet-velvet-minang-bastar-garo-swampchop` | Moth-Eaten Velvet v33 (track velvet-minang-bastar-garo-swampchop) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
-| `moth-eaten-velvet-velvet-minang-saluang-chop` | Moth-Eaten Velvet v33 (track velvet-minang-saluang-chop) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
-| `moth-eaten-velvet-velvet-minang-talempong-vinylradio` | Moth-Eaten Velvet v33 (track velvet-minang-talempong-vinylradio) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
+| `moth-eaten-velvet-velvet-ossetia-dala-maraka-dubcast` | Moth-Eaten Velvet v34 (track velvet-ossetia-dala-maraka-dubcast) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
+| `moth-eaten-velvet-velvet-ossetia-duadastanon-vinylradio` | Moth-Eaten Velvet v34 (track velvet-ossetia-duadastanon-vinylradio) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
+| `moth-eaten-velvet-velvet-ossetia-kartsganag-chop` | Moth-Eaten Velvet v34 (track velvet-ossetia-kartsganag-chop) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
+| `moth-eaten-velvet-velvet-wayuu-kasha-ossetia-swampchop` | Moth-Eaten Velvet v34 (track velvet-wayuu-kasha-ossetia-swampchop) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
+| `moth-eaten-velvet-velvet-wayuu-massi-mediumwave` | Moth-Eaten Velvet v34 (track velvet-wayuu-massi-mediumwave) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
+| `moth-eaten-velvet-velvet-wayuu-sawawa-chop` | Moth-Eaten Velvet v34 (track velvet-wayuu-sawawa-chop) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-bastar-dhankul-ghost` | Sump & Razor v25 (track razor-bastar-dhankul-ghost) | Central Indian Bastar earthen-pot and split-bamboo ritual chordophone (bastar/dhankul) |
-| `sump-razor-razor-garo-adil-chatkula` | Sump & Razor v25 (track razor-garo-adil-chatkula) | Northeast Indian Meghalaya Garo Hills carved buffalo-horn ceremonial bugle (garo/adil) |
-| `sump-razor-razor-minang-bastar-garo-sumpecho` | Sump & Razor v25 (track razor-minang-bastar-garo-sumpecho) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
-| `sump-razor-razor-minang-pupuik-bark` | Sump & Razor v25 (track razor-minang-pupuik-bark) | West Sumatra Minangkabau rice-stalk and flared buffalo-horn pupuik reed oboe. |
-| `sump-razor-razor-minang-saluang-sob` | Sump & Razor v25 (track razor-minang-saluang-sob) | West Sumatra Minangkabau slanted end-blown thin bamboo saluang flute with breath chiff. |
-| `sump-razor-razor-minang-talempong-choke` | Sump & Razor v25 (track razor-minang-talempong-choke) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
+| `sump-razor-razor-ossetia-dala-ghost` | Sump & Razor v26 (track razor-ossetia-dala-ghost) | North Caucasus Ossetian three-string carved wooden plucked lute (ossetia/dala) |
+| `sump-razor-razor-ossetia-duadastanon-choke` | Sump & Razor v26 (track razor-ossetia-duadastanon-choke) | North Caucasus Ossetian twelve-string angular bass harp (ossetia/duadastanon) |
+| `sump-razor-razor-ossetia-uadyndz-kartsganag` | Sump & Razor v26 (track razor-ossetia-uadyndz-kartsganag) | North Caucasus Ossetian mountain shepherd open end-blown cane flute (ossetia/uadyndz) |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
+| `sump-razor-razor-wayuu-massi-bark` | Sump & Razor v26 (track razor-wayuu-massi-bark) | Caribbean La Guajira Wayuu single-reed notched pastoral cane flute (wayuu/massi) |
+| `sump-razor-razor-wayuu-ossetia-sumpecho` | Sump & Razor v26 (track razor-wayuu-ossetia-sumpecho) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
+| `sump-razor-razor-wayuu-sawawa-sob` | Sump & Razor v26 (track razor-wayuu-sawawa-sob) | Caribbean La Guajira Wayuu slender end-blown cane reed clarinet (wayuu/sawawa) |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-dama` | Sump & Razor v25 (track sump-bkit-dustbreak-dama) |  |
+| `sump-razor-sump-bkit-dustbreak-kasha` | Sump & Razor v26 (track sump-bkit-dustbreak-kasha) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-garo-rang-tasa-knock` | Sump & Razor v25 (track sump-garo-rang-tasa-knock) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
-| `sump-razor-sump-minang-tambua-thump` | Sump & Razor v25 (track sump-minang-tambua-thump) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
+| `sump-razor-sump-ossetia-kartsganag-maraka-knock` | Sump & Razor v26 (track sump-ossetia-kartsganag-maraka-knock) | North Caucasus Ossetian stacked-maple rhythmic slapstick clapper (ossetia/kartsganag) |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
+| `sump-razor-sump-wayuu-kasha-thump` | Sump & Razor v26 (track sump-wayuu-kasha-thump) | Caribbean La Guajira Wayuu double-headed hollow-log Yonna dance drum (wayuu/kasha) |
 | `tar-trapdoor-cellar_khmer_skor_z139` | Tar & Trapdoor v19 (track cellar_khmer_skor_z139) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z139` | Tar & Trapdoor v19 (track cellar_luzon_dabakan_z139) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
