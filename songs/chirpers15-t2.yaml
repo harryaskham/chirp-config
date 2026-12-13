@@ -488,20 +488,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_khmer_sralai_z140",
+      "name": "hook_khmer_sralai_z141",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "kadazan",
-              "kadazan": {
-                "kind": "turali",
-                "kinabalu": 0.18,
+              "type": "komi",
+              "komi": {
+                "kind": "chipsan",
+                "pechora": 0.18,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "kadazan": 0.56,
+                "komi": 0.56,
                 "bite": 0.58,
-                "sabah": 0.54
+                "vychegda": 0.54
               }
             }
           ],
@@ -578,18 +578,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_luzon_kudyapi_z140",
+      "name": "swamp_luzon_kudyapi_z141",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "cham",
-              "cham": {
-                "kind": "kanhi",
-                "panduranga": 0.34,
+              "type": "paiwan",
+              "paiwan": {
+                "kind": "lalingedan",
+                "dawu": 0.34,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "cham": 0.56,
+                "paiwan": 0.56,
                 "bamboo": 0.54,
                 "bite": 0.5
               }
@@ -602,20 +602,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_uyghur_satar_z140",
+      "name": "swamp_uyghur_satar_z141",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "dogon",
-              "dogon": {
-                "kind": "gingiru",
-                "bandiagara": 0.18,
+              "type": "senufo",
+              "senufo": {
+                "kind": "gbon",
+                "korhogo": 0.18,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "dogon": 0.54,
+                "senufo": 0.54,
                 "bite": 0.52,
-                "sanga": 0.56
+                "poro": 0.56
               }
             }
           ],
@@ -626,19 +626,19 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_rara_manman_z140",
+      "name": "switch_rara_manman_z141",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "sotho",
-              "sotho": {
-                "kind": "moropa",
-                "maluti": 0.34,
+              "type": "kanak",
+              "kanak": {
+                "kind": "bwanjep",
+                "lifou": 0.34,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "sotho": 0.56,
-                "quill": 0.54,
+                "kanak": 0.56,
+                "bamboo": 0.54,
                 "bite": 0.52
               }
             }
@@ -650,20 +650,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_chuvash_kesle_z140",
+      "name": "switch_chuvash_kesle_z141",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "istria",
-              "istria": {
-                "kind": "sopila",
-                "pazin": 0.16,
+              "type": "komi",
+              "komi": {
+                "kind": "pelyan",
+                "pechora": 0.16,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "istria": 0.54,
+                "komi": 0.54,
                 "bite": 0.52,
-                "kanat": 0.54
+                "vychegda": 0.54
               }
             }
           ],
