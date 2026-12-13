@@ -1,0 +1,20 @@
+{
+  "about": "Northern Adriatic Istrian sheepskin twin-chanter bagpipe (istria/mih)",
+  "synth": {
+    "layers": [
+      {
+        "type": "istria",
+        "istria": {
+          "kind": "mih",
+          "pazin": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "istria": 0.54,
+          "bite": 0.58,
+          "kanat": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

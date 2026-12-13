@@ -1,0 +1,20 @@
+{
+  "about": "Northern Adriatic Istrian twin-pipe wooden hornpipe (istria/shurle)",
+  "synth": {
+    "layers": [
+      {
+        "type": "istria",
+        "istria": {
+          "kind": "shurle",
+          "pazin": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "istria": 0.56,
+          "bite": 0.56,
+          "kanat": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

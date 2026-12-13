@@ -1,0 +1,20 @@
+{
+  "about": "West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru)",
+  "synth": {
+    "layers": [
+      {
+        "type": "dogon",
+        "dogon": {
+          "kind": "gingiru",
+          "bandiagara": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "dogon": 0.58,
+          "bite": 0.56,
+          "sanga": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

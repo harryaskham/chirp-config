@@ -1,0 +1,20 @@
+{
+  "about": "Northern Adriatic Istrian high piercing festival shawm (istria/sopila)",
+  "synth": {
+    "layers": [
+      {
+        "type": "istria",
+        "istria": {
+          "kind": "sopila",
+          "pazin": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "istria": 0.58,
+          "bite": 0.56,
+          "kanat": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

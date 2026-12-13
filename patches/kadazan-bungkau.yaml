@@ -1,0 +1,20 @@
+{
+  "about": "North Borneo Sabah Kadazan-Dusun carved palm-wood jaw harp (kadazan/bungkau)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kadazan",
+        "kadazan": {
+          "kind": "bungkau",
+          "kinabalu": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "kadazan": 0.6,
+          "bite": 0.62,
+          "sabah": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

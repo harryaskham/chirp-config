@@ -1,0 +1,20 @@
+{
+  "about": "Northern Adriatic Istrian low double-reed shawm (istria/rojenice)",
+  "synth": {
+    "layers": [
+      {
+        "type": "istria",
+        "istria": {
+          "kind": "rojenice",
+          "pazin": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "istria": 0.56,
+          "bite": 0.54,
+          "kanat": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}
