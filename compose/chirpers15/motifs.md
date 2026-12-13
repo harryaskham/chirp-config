@@ -508,3 +508,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - Rolled onto live z139 (`chirp-6a4cf67a`): all 10/10 live z139 instruments (`wayuu` x5 + `ossetia` x5, 0 legacy z138, 0 vocals).
 - Plan `a9adead6a798b974`; s0 `100.00` / s11 `100.00`; rms `-13.67/-13.68`, crest `9.67`, cohesion `0.9/0.89`, lufs `-13.1/-13.2`, pinned_run `2`; `0/19` BURIED (floor `-21.1`, next `-16.0`).
 - `refdyn` 7/7: `space_lt12 0.613`, `dr_p95_p10 25.2`, `centroid_hz 178.0`, `share_high3k 0.0121`, `mid_hold 0.259`, `mid_cuts_min 54.3`, `low_hold 0.152`. Measured, not heard.
+
+### chirpers15-t1 v37 (z140 roll — Cham, Sotho, Kadazan, Dogon & Istria)
+- Rolled onto live z140 (`chirp-0f0d90e3`): all 5/5 live z140 ensembles (`cham`, `sotho`, `kadazan`, `dogon`, `istria`) across the 6 cobweb dust-chop tracks, strictly instrumental (0 vocals), 0 legacy z138/z139 layers.
+- Plan `b4283a41b0f1d3b3`; pre-save s0 `100.00` / s11 `100.00`; master rms `-15.55 dB`, peak `-3.5 dB`, crest `12.01/12.01`, cohesion `1.12/1.13 dB`, distinct `0.593/0.608`; refdyn 7/7 (`space_lt12=0.582`, `dr=27.3`, `centroid=299.0`, `share_high3k=0.0180`, `mid_hold=0.258`, `mid_cuts_min=49.8`, `low_hold=0.159`); presence `0 BURIED` (floor `-20.9 dB`, next `-16.0 dB`); 0 discarded drafts.
