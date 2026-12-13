@@ -51,6 +51,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `d-dorian-atlas-bastar-minang-garo-scherzo-minang-pupuik-garo-adil-solo` | D-Dorian Atlas — Bastar, Minang & Garo v60 (track scherzo-minang-pupuik-garo-adil-solo) | West Sumatra Minangkabau rice-stalk and flared buffalo-horn pupuik reed oboe. |
 | `d-dorian-atlas-bastar-minang-garo-scherzo-minang-tambua-bastar-mandri` | D-Dorian Atlas — Bastar, Minang & Garo v60 (track scherzo-minang-tambua-bastar-mandri) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
 | `d-dorian-atlas-bastar-minang-garo-scherzo-minang-tasa-garo-chigring` | D-Dorian Atlas — Bastar, Minang & Garo v60 (track scherzo-minang-tasa-garo-chigring) | West Sumatra Minangkabau copper-shell rattan-struck tasa kettle snare drum. |
+| `dhankul-rang-coast-valley_cdorian_sine` | Dhankul & Rang Coast v38 (track valley_cdorian_sine) |  |
 | `f-lydian-canopy-bastar-minang-garo-canopy-bass-minang-tambua-bastar-mandri` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-bass-minang-tambua-bastar-mandri) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
 | `f-lydian-canopy-bastar-minang-garo-canopy-bastar-chatkula-garo-rang` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-bastar-chatkula-garo-rang) | Central Indian Bastar brass-disc and hardwood ceremonial clapper bells (bastar/chatkula) |
 | `f-lydian-canopy-bastar-minang-garo-canopy-bastar-dhankul-garo-dotrong` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-bastar-dhankul-garo-dotrong) | Central Indian Bastar earthen-pot and split-bamboo ritual chordophone (bastar/dhankul) |
@@ -73,8 +74,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-bastar-minang-garo-canopy-minang-tambua-bastar-mandri` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-minang-tambua-bastar-mandri) | West Sumatra Minangkabau deep double-headed gandang tambua parade bass barrel drum. |
 | `f-lydian-canopy-bastar-minang-garo-canopy-minang-tasa-bastar-chatkula-shimmer` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-minang-tasa-bastar-chatkula-shimmer) | West Sumatra Minangkabau copper-shell rattan-struck tasa kettle snare drum. |
 | `f-lydian-canopy-bastar-minang-garo-canopy-minang-tasa-garo-chigring` | F# Lydian Canopy — Bastar, Minang & Garo v54 (track canopy-minang-tasa-garo-chigring) | West Sumatra Minangkabau copper-shell rattan-struck tasa kettle snare drum. |
-| `inanga-darbu-coast-valley_cdorian_sine` | Inanga & Darbu Coast v37 (track valley_cdorian_sine) |  |
-| `ingoma-khuang-yard-valley_sanctuary_sine` | Ingoma & Khuang Yard v45 (track valley_sanctuary_sine) |  |
+| `kikir-adil-rondo-midnight_phrygian_sine_halo` | Kikir & Adil Rondo v30 (track midnight_phrygian_sine_halo) |  |
+| `mandri-dama-yard-valley_sanctuary_sine` | Mandri & Dama Yard v46 (track valley_sanctuary_sine) |  |
 | `motorik-9-8-carnival-bastar-minang-garo-bastar-chatkula-carnival` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track bastar-chatkula-carnival) | Central Indian Bastar brass-disc and hardwood ceremonial clapper bells (bastar/chatkula) |
 | `motorik-9-8-carnival-bastar-minang-garo-bastar-dhankul-pads` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track bastar-dhankul-pads) | Central Indian Bastar earthen-pot and split-bamboo ritual chordophone (bastar/dhankul) |
 | `motorik-9-8-carnival-bastar-minang-garo-bastar-kikir-drone` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track bastar-kikir-drone) | Central Indian Bastar coconut-shell and bamboo bowed folk fiddle (bastar/kikir) |
@@ -98,5 +99,4 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-bastar-minang-garo-garo-chigring-motorik` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track garo-chigring-motorik) | Northeast Indian Meghalaya Garo Hills split-bamboo struck tube zither (garo/chigring) |
 | `motorik-9-8-carnival-bastar-minang-garo-garo-rang-counter` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track garo-rang-counter) | Northeast Indian Meghalaya Garo Hills heavy cast-brass bossed festival gong (garo/rang) |
 | `motorik-9-8-carnival-bastar-minang-garo-minang-talempong-counter` | Motorik 9/8 Carnival — Bastar, Minang & Garo v47 (track minang-talempong-counter) | West Sumatra Minangkabau cast-bronze knobbed talempong kettle gong on hardwood cord rack. |
-| `umuduri-tumphit-rondo-midnight_phrygian_sine_halo` | Umuduri & Tumphit Rondo v29 (track midnight_phrygian_sine_halo) |  |
-| `umwirongi-rawchhem-drift-valley_wholetone_sine` | Umwirongi & Rawchhem Drift v25 (track valley_wholetone_sine) |  |
+| `todi-dotrong-drift-valley_wholetone_sine` | Todi & Dotrong Drift v26 (track valley_wholetone_sine) |  |
