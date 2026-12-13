@@ -511,20 +511,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b F4/0.55b@0.86 r/3.95b r/2.2b D4/0.42b@0.82 r/0.58b C4/0.48b@0.84 r/0.52b Bb3/0.55b@0.80 r/3.25b r/2.6b E4/0.45b@0.84 r/0.45b Bb3/0.55b@0.84 r/3.95b r/2.0b A3/0.50b@0.82 r/1.50b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.84 r/1.45b A3/0.55b@0.80 r/1.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.86 r/1.45b C4/0.48b@0.84 r/1.52b G3/0.55b@0.84 r/1.45b E3/0.60b@0.86 r/1.40b E4/0.55b@0.84 r/1.45b A3/0.55b@0.80 r/1.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_rara_vaksin_z141",
+      "name": "hook_rara_vaksin_z142",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "komi",
-              "komi": {
-                "kind": "pelyan",
-                "pechora": 0.18,
+              "type": "tboli",
+              "tboli": {
+                "kind": "sludoy",
+                "sebu": 0.18,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "komi": 0.56,
+                "tboli": 0.56,
                 "bite": 0.54,
-                "vychegda": 0.56
+                "cotabato": 0.56
               }
             }
           ],
@@ -607,18 +607,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b B4/0.65b@0.76 r/3.85b r/1.5b G4/0.65b@0.74 r/3.85b r/1.5b C5/0.65b@0.76 r/3.85b r/1.5b A4/0.65b@0.72 r/3.85b r/1.5b F4/0.65b@0.70 r/3.85b r/2.0b E4/0.75b@0.66 r/3.25b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_uyghur_rawap_z141",
+      "name": "cathedral_uyghur_rawap_z142",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "kanak",
-              "kanak": {
-                "kind": "toutoute",
-                "lifou": 0.34,
+              "type": "lepcha",
+              "lepcha": {
+                "kind": "sutsang",
+                "dzongu": 0.34,
                 "sustain": 0.42,
                 "spread": 0.5,
-                "kanak": 0.54,
+                "lepcha": 0.54,
                 "bamboo": 0.54,
                 "bite": 0.5
               }
@@ -631,20 +631,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b F4/0.60b@0.68 r/4.90b Ab4/0.60b@0.66 r/6.40b G4/0.60b@0.64 r/6.40b F4/0.65b@0.64 r/14.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_khmer_samphor_z141",
+      "name": "cathedral_khmer_samphor_z142",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "senufo",
-              "senufo": {
-                "kind": "jegele",
-                "korhogo": 0.16,
+              "type": "bribri",
+              "bribri": {
+                "kind": "tsuk",
+                "talamanca": 0.16,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "senufo": 0.56,
+                "bribri": 0.56,
                 "bite": 0.56,
-                "poro": 0.56
+                "awapa": 0.56
               }
             }
           ],
@@ -655,18 +655,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F3/0.60b@0.78 r/11.40b Eb3/0.60b@0.76 r/11.40b C3/0.65b@0.74 r/11.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "cathedral_luzon_dabakan_z141",
+      "name": "cathedral_luzon_dabakan_z142",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "paiwan",
-              "paiwan": {
-                "kind": "tjukul",
-                "dawu": 0.34,
+              "type": "lepcha",
+              "lepcha": {
+                "kind": "tangdyar",
+                "dzongu": 0.34,
                 "sustain": 0.44,
                 "spread": 0.46,
-                "paiwan": 0.54,
+                "lepcha": 0.54,
                 "bamboo": 0.54,
                 "bite": 0.5
               }
@@ -679,20 +679,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b F2/0.60b@0.78 r/14.40b C2/0.60b@0.76 r/17.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_chuvash_shapar_z141",
+      "name": "switch_chuvash_shapar_z142",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "senufo",
-              "senufo": {
-                "kind": "plom",
-                "korhogo": 0.16,
+              "type": "bribri",
+              "bribri": {
+                "kind": "surayum",
+                "talamanca": 0.16,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "senufo": 0.54,
+                "bribri": 0.54,
                 "bite": 0.54,
-                "poro": 0.56
+                "awapa": 0.56
               }
             }
           ],
