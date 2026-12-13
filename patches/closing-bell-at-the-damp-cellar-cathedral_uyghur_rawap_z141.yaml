@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "kanak": {
+     "bamboo": 0.54,
+     "bite": 0.5,
+     "kanak": 0.54,
+     "kind": "toutoute",
+     "lifou": 0.34,
+     "sustain": 0.42
+    },
+    "type": "kanak"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Closing Bell at The Damp Cellar v30 (track cathedral_uyghur_rawap_z141): every extends and override resolved, so it stands by itself."
+}

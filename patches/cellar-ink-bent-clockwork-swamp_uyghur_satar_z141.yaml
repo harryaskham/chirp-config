@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "senufo": {
+     "bite": 0.52,
+     "kind": "gbon",
+     "korhogo": 0.18,
+     "poro": 0.56,
+     "senufo": 0.54,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "senufo"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Cellar Ink & Bent Clockwork v30 (track swamp_uyghur_satar_z141): every extends and override resolved, so it stands by itself."
+}

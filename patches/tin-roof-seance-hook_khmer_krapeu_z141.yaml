@@ -1,0 +1,21 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "22ms"
+  },
+  "layers": [
+   {
+    "komi": {
+     "bite": 0.56,
+     "kind": "sigudek",
+     "pechora": 0.18,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "type": "komi"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (13 Dec 2026) from Tin-Roof Seance v29 (track hook_khmer_krapeu_z141): every extends and override resolved, so it stands by itself."
+}
