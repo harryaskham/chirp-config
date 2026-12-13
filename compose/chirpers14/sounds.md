@@ -1777,3 +1777,8 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `bribri-duru` (`type: bribri`, kind `duru`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
 - `bribri-skak` (`type: bribri`, kind `skak`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
 - `bribri-surayum` (`type: bribri`, kind `surayum`) — first heard in `chirpers14-t2` v50, `t4` v42, `t6` v34, `t8` v30.
+- `kachin-bawm` (`type: kachin`, kind `bawm`, gain `-4.8dB`, cal `-18.96 dB` / pk `-11.93 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
+- `kachin-dumba` (`type: kachin`, kind `dumba`, gain `-1.9dB`, cal `-19.04 dB` / pk `-10.77 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
+- `kachin-tengna` (`type: kachin`, kind `tengna`, gain `-4.2dB`, cal `-18.95 dB` / pk `-11.14 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
+- `kachin-sumpyi` (`type: kachin`, kind `sumpyi`, gain `-0.8dB`, cal `-18.98 dB` / pk `-12.26 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)
+- `kachin-munggu` (`type: kachin`, kind `munggu`, gain `-7.7dB`, cal `-19.04 dB` / pk `-14.52 dB`) — first heard in `chirpers14-t1` v65 on live z143 (`4e2bc9e7`)

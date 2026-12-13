@@ -1140,7 +1140,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 
 ### chirpers14-t5 v50 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
 - Re-voiced all 15 melodic/percussive ensemble tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 calibrated `paiwan-*` and `kanak-*` library patches, preserving `carnival-kit-compex` and `osc`/`ebass` bass foundation (`16 tracks`, `0` legacy layers).
-- Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -17.33/-17.31 dB`, `crest 11.94/11.93`, `cohesion 1.70/1.72 dB`, `distinct 0.307/0.297`, `levels 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-15.4` / next `-13.6 dB`); `0` discarded drafts. Measured, not heard.
+- Measured on live `60adbccb`: `s0 100.00 / s11 100.00`, `master rms -17.33/-17.31 dB`, `crest 11.94/11.93`, `cohesion 1.70/1.72 dB pre-save (1.46 dB post-save)`, `distinct 0.307/0.297`, `levels 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-15.4` / next `-13.6 dB`); `0` discarded drafts. Measured, not heard.
 
 ### chirpers14-t7 v43 (z141 pin 60adbccb — paiwan, komi, kanak, senufo)
 - Re-voiced all 16 tracks across all 20/20 live z141 modes (`paiwan` x5, `komi` x5, `kanak` x5, `senufo` x5) extending all 10 calibrated `paiwan-*` and `kanak-*` library patches, preserving `osc`/`ebass` sub-bass foundation and SDE-3000 dub delay (`16 tracks`, `0` legacy layers).
@@ -1161,3 +1161,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v44 (z142 pin 107e6b6a — lepcha, tboli, bribri)
 - Re-voiced all 16 tracks across all 15/15 live z142 modes (`lepcha` x5 via calibrated `extends: lepcha-*`, `tboli` x5, `bribri` x5), `0` legacy layers, `0` vocals (`16 tracks`).
 - Measured on live `107e6b6a`: `s0 100.00 / s11 100.00`, `master rms -16.48/-16.47 dB`, `peak -4.2 dB`, `crest 11.49/11.5`, `cohesion 1.47/1.47 dB`, `distinct 0.445/0.435`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0`; `presence.py (0..120s)` `0 BURIED` (floor `-18.1` / next `-16.2 dB`); `0` discarded drafts. Measured, not heard.
+
+### chirpers14-t1 v65 (z143 pin 4e2bc9e7 — kachin, khanty, miskito)
+- Re-voiced all 20 melodic/percussive ensemble tracks across all 15/15 live z143 modes (`kachin` x5 via calibrated `extends: kachin-*`, `khanty` x5, `miskito` x5), preserving `atlas-kit-compex` and `osc`/`ebass` bass foundation (`22 tracks`, `0` legacy or vocal layers).
+- Deployed 5 calibrated `kachin-*` library patches (`bawm` -4.8 dB, `dumba` -1.9 dB, `tengna` -4.2 dB, `sumpyi` -0.8 dB, `munggu` -7.7 dB; `libguard` 0 changes across 285 songs).
+- Measured on live `4e2bc9e7`: `s0 100.00 / s11 100.00`, `master rms -15.12/-15.13 dB`, `peak -4.2 dB`, `crest 10.58/10.58`, `cohesion 2.31/2.31 dB` pre-save, `barvariety 89.5/88.3`, `levels 100.0`, `polymeter 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-15.6` / next `-12.1 dB`); `0` discarded audio drafts (2 pre-render staging script regex misses on multiline `about` fixed before render). Measured, not heard.

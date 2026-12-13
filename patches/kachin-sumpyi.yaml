@@ -1,0 +1,23 @@
+{
+  "about": "Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kachin",
+        "kachin": {
+          "kind": "sumpyi",
+          "manau": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "kachin": 0.54,
+          "bamboo": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.8dB"
+  ]
+}

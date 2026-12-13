@@ -1,0 +1,23 @@
+{
+  "about": "Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kachin",
+        "kachin": {
+          "kind": "munggu",
+          "manau": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "kachin": 0.56,
+          "bamboo": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-7.7dB"
+  ]
+}

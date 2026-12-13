@@ -1,0 +1,23 @@
+{
+  "about": "Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kachin",
+        "kachin": {
+          "kind": "dumba",
+          "manau": 0.44,
+          "sustain": 0.7,
+          "spread": 0.52,
+          "kachin": 0.54,
+          "bamboo": 0.58,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-1.9dB"
+  ]
+}

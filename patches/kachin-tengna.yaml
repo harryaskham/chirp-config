@@ -1,0 +1,23 @@
+{
+  "about": "Northern Myanmar Kachin six-string arched harp-zither (type: kachin).",
+  "synth": {
+    "layers": [
+      {
+        "type": "kachin",
+        "kachin": {
+          "kind": "tengna",
+          "manau": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "kachin": 0.54,
+          "bamboo": 0.56,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.2dB"
+  ]
+}
