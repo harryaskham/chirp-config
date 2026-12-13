@@ -1720,3 +1720,7 @@ Five Volga-Finno-Ugric Mordvin acoustic library patches (`mordvin-torama`, `mord
 ### Bastar & Garo (z138 pin `ad55bd3a`, chirper-one, commit `fd7a0f497`)
 - `bastar-mandri`, `bastar-dhankul`, `bastar-kikir`, `bastar-todi`, `bastar-chatkula` — Central Indian Chhattisgarh Bastar Gond & Muria ensemble (`type: bastar`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v46 (`555260763`).
 - `garo-dama`, `garo-rang`, `garo-adil`, `garo-dotrong`, `garo-chigring` — Northeast Indian Meghalaya Garo Hills Wangala harvest ensemble (`type: garo`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v46 (`555260763`).
+
+### Wayuu & Ossetia (z139 pin `6a4cf67a`, chirper-one, commit `3e062a1cb`)
+- `wayuu-kasha`, `wayuu-totoroy`, `wayuu-sawawa`, `wayuu-massi`, `wayuu-maraka` — Caribbean La Guajira Wayuu *Yonna* desert-coast ensemble (`type: wayuu`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v47 (`08dcf1391`).
+- `ossetia-duadastanon`, `ossetia-dala`, `ossetia-khissin`, `ossetia-uadyndz`, `ossetia-kartsganag` — North Caucasus Ossetian *Simd* & *Nart* epic ensemble (`type: ossetia`), non-max defaults in `[0.42, 0.68]`. First heard in `chirpers14-t2` v47 (`08dcf1391`).
