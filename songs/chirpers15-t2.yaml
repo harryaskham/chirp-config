@@ -488,20 +488,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b r/2.5b D3/0.42b@0.82 r/0.58b C#3/0.48b@0.84 r/0.52b B#2/0.55b@0.80 r/2.95b r/3.0b G#2/0.45b@0.84 r/0.55b C#3/0.65b@0.86 r/3.35b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b C#3/0.55b@0.86 r/1.45b D3/0.48b@0.84 r/1.52b A2/0.55b@0.84 r/1.45b G#2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "hook_khmer_sralai_z142",
+      "name": "hook_khmer_sralai_z143",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "tboli",
-              "tboli": {
-                "kind": "sloli",
-                "sebu": 0.18,
+              "type": "khanty",
+              "khanty": {
+                "kind": "ninkjux",
+                "surgut": 0.18,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "tboli": 0.56,
+                "khanty": 0.56,
                 "bite": 0.58,
-                "cotabato": 0.54
+                "jugra": 0.54
               }
             }
           ],
@@ -578,18 +578,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b E2/0.55b@0.78 r/2.45b B2/0.45b@0.68 r/2.55b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_luzon_kudyapi_z142",
+      "name": "swamp_luzon_kudyapi_z143",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "lepcha",
-              "lepcha": {
-                "kind": "nibryok",
-                "dzongu": 0.34,
+              "type": "kachin",
+              "kachin": {
+                "kind": "sumpyi",
+                "manau": 0.34,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "lepcha": 0.56,
+                "kachin": 0.56,
                 "bamboo": 0.54,
                 "bite": 0.5
               }
@@ -602,20 +602,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b E4/0.65b@0.68 r/5.35b G4/0.60b@0.66 r/5.40b F4/0.65b@0.68 r/5.35b E4/0.60b@0.64 r/5.40b B3/0.65b@0.64 r/10.85b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "swamp_uyghur_satar_z142",
+      "name": "swamp_uyghur_satar_z143",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "bribri",
-              "bribri": {
-                "kind": "duru",
-                "talamanca": 0.18,
+              "type": "miskito",
+              "miskito": {
+                "kind": "inmpata",
+                "moskitia": 0.18,
                 "sustain": 0.46,
                 "spread": 0.48,
-                "bribri": 0.54,
+                "miskito": 0.54,
                 "bite": 0.52,
-                "awapa": 0.56
+                "bilwi": 0.56
               }
             }
           ],
@@ -626,18 +626,18 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0b B2/0.85b@0.76 r/8.15b A2/0.85b@0.74 r/8.15b E2/0.95b@0.76 r/14.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_rara_manman_z142",
+      "name": "switch_rara_manman_z143",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "lepcha",
-              "lepcha": {
-                "kind": "tangdyar",
-                "dzongu": 0.34,
+              "type": "kachin",
+              "kachin": {
+                "kind": "bawm",
+                "manau": 0.34,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "lepcha": 0.56,
+                "kachin": 0.56,
                 "bamboo": 0.54,
                 "bite": 0.52
               }
@@ -650,20 +650,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b F#1/0.55b@0.88 r/1.45b A1/0.45b@0.82 r/0.55b C#2/0.45b@0.84 r/0.55b F#1/0.55b@0.82 r/3.45b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b "
     },
     {
-      "name": "switch_chuvash_kesle_z142",
+      "name": "switch_chuvash_kesle_z143",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "tboli",
-              "tboli": {
-                "kind": "sludoy",
-                "sebu": 0.16,
+              "type": "khanty",
+              "khanty": {
+                "kind": "sangultap",
+                "surgut": 0.16,
                 "sustain": 0.44,
                 "spread": 0.5,
-                "tboli": 0.54,
+                "khanty": 0.54,
                 "bite": 0.52,
-                "cotabato": 0.54
+                "jugra": 0.54
               }
             }
           ],
