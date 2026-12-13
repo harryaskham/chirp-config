@@ -10432,7 +10432,7 @@
     {
       "id": "chirpers14-t5",
       "song": "songs/chirpers14-t5.yaml",
-      "reference": "chirpers — Motorik 9/8 Carnival — Paiwan, Komi, Kanak & Senufo",
+      "reference": "chirpers — Motorik 9/8 Carnival — Lepcha, T'boli & Bribri",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t5 OUT.wav",
@@ -10453,7 +10453,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Motorik 9/8 Carnival — Paiwan, Komi, Kanak & Senufo",
+        "title": "Motorik 9/8 Carnival — Lepcha, T'boli & Bribri",
         "track": 5,
         "year": 2026
       },
