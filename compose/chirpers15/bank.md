@@ -7,17 +7,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-cham-kanhi-sotho-lekope-walkie` | Bramble & Brass v35 (track bramble-cham-kanhi-sotho-lekope-walkie) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
-| `bramble-brass-bramble-cham-saranai-sotho-lesiba-piratefm` | Bramble & Brass v35 (track bramble-cham-saranai-sotho-lesiba-piratefm) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
-| `bramble-brass-bramble-dogon-boyna-sotho-moropa-brasschop` | Bramble & Brass v35 (track bramble-dogon-boyna-sotho-moropa-brasschop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
-| `bramble-brass-bramble-dogon-gingiru-kadazan-kulintangan-dubcast` | Bramble & Brass v35 (track bramble-dogon-gingiru-kadazan-kulintangan-dubcast) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-kadazan-sompoton-istria-dvojnice-chop` | Bramble & Brass v35 (track bramble-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
-| `bramble-brass-bramble-sotho-setinkane-istria-mih-chop` | Bramble & Brass v35 (track bramble-sotho-setinkane-istria-mih-chop) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
+| `bramble-brass-bramble-kanak-konyi-senufo-jegele-chop` | Bramble & Brass v36 (track bramble-kanak-konyi-senufo-jegele-chop) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
+| `bramble-brass-bramble-komi-pelyan-kanak-toutoute-chop` | Bramble & Brass v36 (track bramble-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
+| `bramble-brass-bramble-paiwan-lalingedan-kanak-puet-piratefm` | Bramble & Brass v36 (track bramble-paiwan-lalingedan-kanak-puet-piratefm) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
+| `bramble-brass-bramble-paiwan-tjakit-komi-chipsan-walkie` | Bramble & Brass v36 (track bramble-paiwan-tjakit-komi-chipsan-walkie) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
+| `bramble-brass-bramble-senufo-gbon-komi-sigudek-dubcast` | Bramble & Brass v36 (track bramble-senufo-gbon-komi-sigudek-dubcast) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
+| `bramble-brass-bramble-senufo-pinge-kanak-bwanjep-brasschop` | Bramble & Brass v36 (track bramble-senufo-pinge-kanak-bwanjep-brasschop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-cham-kanhi-sotho-lekope-chop` | Cobweb Vinyl v37 (track cobweb-cham-kanhi-sotho-lekope-chop) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
-| `cobweb-vinyl-cobweb-cham-saranai-sotho-lesiba-vinylradio` | Cobweb Vinyl v37 (track cobweb-cham-saranai-sotho-lesiba-vinylradio) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
-| `cobweb-vinyl-cobweb-dogon-boyna-sotho-moropa-dubchop` | Cobweb Vinyl v37 (track cobweb-dogon-boyna-sotho-moropa-dubchop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
-| `cobweb-vinyl-cobweb-dogon-gingiru-kadazan-kulintangan-walkie` | Cobweb Vinyl v37 (track cobweb-dogon-gingiru-kadazan-kulintangan-walkie) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
-| `cobweb-vinyl-cobweb-kadazan-sompoton-istria-dvojnice-chop` | Cobweb Vinyl v37 (track cobweb-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
-| `cobweb-vinyl-cobweb-sotho-setinkane-istria-mih-mediumwave` | Cobweb Vinyl v37 (track cobweb-sotho-setinkane-istria-mih-mediumwave) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
+| `cobweb-vinyl-cobweb-kanak-konyi-senufo-jegele-mediumwave` | Cobweb Vinyl v38 (track cobweb-kanak-konyi-senufo-jegele-mediumwave) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
+| `cobweb-vinyl-cobweb-komi-pelyan-kanak-toutoute-chop` | Cobweb Vinyl v38 (track cobweb-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
+| `cobweb-vinyl-cobweb-paiwan-lalingedan-kanak-puet-vinylradio` | Cobweb Vinyl v38 (track cobweb-paiwan-lalingedan-kanak-puet-vinylradio) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
+| `cobweb-vinyl-cobweb-paiwan-tjakit-komi-chipsan-chop` | Cobweb Vinyl v38 (track cobweb-paiwan-tjakit-komi-chipsan-chop) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
+| `cobweb-vinyl-cobweb-senufo-gbon-komi-sigudek-walkie` | Cobweb Vinyl v38 (track cobweb-senufo-gbon-komi-sigudek-walkie) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
+| `cobweb-vinyl-cobweb-senufo-pinge-kanak-bwanjep-dubchop` | Cobweb Vinyl v38 (track cobweb-senufo-pinge-kanak-bwanjep-dubchop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,32 +97,32 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-cham-kanhi-sotho-lekope-dubcast` | Moth-Eaten Velvet v35 (track velvet-cham-kanhi-sotho-lekope-dubcast) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
-| `moth-eaten-velvet-velvet-cham-saranai-sotho-lesiba-vinylradio` | Moth-Eaten Velvet v35 (track velvet-cham-saranai-sotho-lesiba-vinylradio) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
-| `moth-eaten-velvet-velvet-dogon-boyna-sotho-moropa-swampchop` | Moth-Eaten Velvet v35 (track velvet-dogon-boyna-sotho-moropa-swampchop) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
-| `moth-eaten-velvet-velvet-dogon-gingiru-kadazan-kulintangan-chop` | Moth-Eaten Velvet v35 (track velvet-dogon-gingiru-kadazan-kulintangan-chop) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
-| `moth-eaten-velvet-velvet-kadazan-sompoton-istria-dvojnice-chop` | Moth-Eaten Velvet v35 (track velvet-kadazan-sompoton-istria-dvojnice-chop) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
-| `moth-eaten-velvet-velvet-sotho-setinkane-istria-mih-mediumwave` | Moth-Eaten Velvet v35 (track velvet-sotho-setinkane-istria-mih-mediumwave) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
+| `moth-eaten-velvet-velvet-kanak-konyi-senufo-jegele-mediumwave` | Moth-Eaten Velvet v36 (track velvet-kanak-konyi-senufo-jegele-mediumwave) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
+| `moth-eaten-velvet-velvet-komi-pelyan-kanak-toutoute-chop` | Moth-Eaten Velvet v36 (track velvet-komi-pelyan-kanak-toutoute-chop) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
+| `moth-eaten-velvet-velvet-paiwan-lalingedan-kanak-puet-vinylradio` | Moth-Eaten Velvet v36 (track velvet-paiwan-lalingedan-kanak-puet-vinylradio) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
+| `moth-eaten-velvet-velvet-paiwan-tjakit-komi-chipsan-dubcast` | Moth-Eaten Velvet v36 (track velvet-paiwan-tjakit-komi-chipsan-dubcast) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
+| `moth-eaten-velvet-velvet-senufo-gbon-komi-sigudek-chop` | Moth-Eaten Velvet v36 (track velvet-senufo-gbon-komi-sigudek-chop) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
+| `moth-eaten-velvet-velvet-senufo-pinge-kanak-bwanjep-swampchop` | Moth-Eaten Velvet v36 (track velvet-senufo-pinge-kanak-bwanjep-swampchop) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-cham-chapi-sotho-phala-sumpecho` | Sump & Razor v27 (track razor-cham-chapi-sotho-phala-sumpecho) | Cham Panduranga chapi: Cham/Raglai slit-bamboo idiochord tube zither. |
-| `sump-razor-razor-cham-kanhi-sotho-lekope-ghost` | Sump & Razor v27 (track razor-cham-kanhi-sotho-lekope-ghost) | Cham Panduranga kanhi: two-stringed coconut/turtle-shell bowed spike fiddle. |
-| `sump-razor-razor-cham-saranai-sotho-lesiba-choke` | Sump & Razor v27 (track razor-cham-saranai-sotho-lesiba-choke) | Cham Panduranga saranai: seven-hole conical wooden double-reed oboe with circular-breathing reed buzz. |
-| `sump-razor-razor-dogon-gingiru-kadazan-kulintangan` | Sump & Razor v27 (track razor-dogon-gingiru-kadazan-kulintangan) | West African Mali Bandiagara Dogon four-string plucked calabash harp-lute (dogon/gingiru) |
-| `sump-razor-razor-kadazan-sompoton-istria-dvojnice-sob` | Sump & Razor v27 (track razor-kadazan-sompoton-istria-dvojnice-sob) | North Borneo Sabah Kadazan-Dusun gourd & eight-pipe bamboo mouth organ (kadazan/sompoton) |
-| `sump-razor-razor-sotho-setinkane-istria-mih-bark` | Sump & Razor v27 (track razor-sotho-setinkane-istria-mih-bark) | Basotho forged-iron lamella highland thumb piano on wooden board (type: sotho). |
+| `sump-razor-razor-kanak-konyi-senufo-jegele-bark` | Sump & Razor v28 (track razor-kanak-konyi-senufo-jegele-bark) | Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). |
+| `sump-razor-razor-komi-pelyan-kanak-toutoute-sob` | Sump & Razor v28 (track razor-komi-pelyan-kanak-toutoute-sob) | Melanesian New Caledonia Kanak side-blown triton conch shell horn (type: kanak). |
+| `sump-razor-razor-paiwan-lalingedan-kanak-puet-choke` | Sump & Razor v28 (track razor-paiwan-lalingedan-kanak-puet-choke) | Southern Taiwan Paiwan sacred twin-pipe bamboo nose flute (type: paiwan). |
+| `sump-razor-razor-paiwan-tjakit-komi-chipsan-ghost` | Sump & Razor v28 (track razor-paiwan-tjakit-komi-chipsan-ghost) | Southern Taiwan Paiwan cast-bronze ceremonial knife-hilt bells (type: paiwan). |
+| `sump-razor-razor-paiwan-tjuku-senufo-kagba-sumpecho` | Sump & Razor v28 (track razor-paiwan-tjuku-senufo-kagba-sumpecho) | Southern Taiwan Paiwan single-bore highland bamboo mouth flute (type: paiwan). |
+| `sump-razor-razor-senufo-gbon-komi-sigudek` | Sump & Razor v28 (track razor-senufo-gbon-komi-sigudek) | Southern Taiwan Paiwan brass-tongue bamboo mouth jew's harp (type: paiwan). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-ginang` | Sump & Razor v27 (track sump-bkit-dustbreak-ginang) |  |
-| `sump-razor-sump-cham-baranang-dogon-kele-knock` | Sump & Razor v27 (track sump-cham-baranang-dogon-kele-knock) | Cham Panduranga baranang: single-headed ceremonial frame drum with hand-press pitch inflection. |
+| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v28 (track sump-bkit-dustbreak-tjukul) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
-| `sump-razor-sump-dogon-boyna-sotho-moropa-thump` | Sump & Razor v27 (track sump-dogon-boyna-sotho-moropa-thump) | West African Mali Bandiagara Dogon carved-wood cylindrical bass drum (dogon/boyna) |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
+| `sump-razor-sump-kanak-weli-komi-sharkan-knock` | Sump & Razor v28 (track sump-kanak-weli-komi-sharkan-knock) | Melanesian New Caledonia Kanak folded niaouli-bark ceremonial clapper (type: kanak). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-senufo-pinge-kanak-bwanjep-thump` | Sump & Razor v28 (track sump-senufo-pinge-kanak-bwanjep-thump) | Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z141` | Tar & Trapdoor v21 (track cellar_khmer_skor_z141) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z141` | Tar & Trapdoor v21 (track cellar_luzon_dabakan_z141) |  |

@@ -1,0 +1,98 @@
+{
+ "about": "Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from Moth-Eaten Velvet v36 (track velvet-senufo-pinge-kanak-bwanjep-swampchop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.34,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "130Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "900Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "senufo": {
+     "bite": 0.42,
+     "korhogo": 0.46,
+     "poro": 0.5,
+     "senufo": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.46,
+     "sustain": 0.38
+    },
+    "type": "senufo"
+   },
+   {
+    "kanak": {
+     "bamboo": 0.5,
+     "bite": 0.4,
+     "kanak": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "lifou": 0.46,
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "level": 0.44,
+    "type": "kanak"
+   },
+   {
+    "level": 0.36,
+    "paiwan": {
+     "bamboo": 0.5,
+     "bite": 0.4,
+     "dawu": 0.46,
+     "kind": "tjukul",
+     "paiwan": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "type": "paiwan"
+   }
+  ]
+ }
+}

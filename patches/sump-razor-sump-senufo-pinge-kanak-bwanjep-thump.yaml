@@ -1,0 +1,51 @@
+{
+ "about": "Melanesian New Caledonia Kanak stamped giant-bamboo percussion tube (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v28 (track sump-senufo-pinge-kanak-bwanjep-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "660Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "level": 0.7,
+    "senufo": {
+     "bite": 0.48,
+     "korhogo": 0.48,
+     "poro": 0.54,
+     "senufo": 0.5,
+     "spread": 0.2,
+     "sustain": 0.26
+    },
+    "type": "senufo"
+   },
+   {
+    "kanak": {
+     "bamboo": 0.56,
+     "bite": 0.46,
+     "kanak": 0.5,
+     "lifou": 0.28,
+     "spread": 0.28,
+     "sustain": 0.24
+    },
+    "level": 0.42,
+    "type": "kanak"
+   }
+  ]
+ }
+}

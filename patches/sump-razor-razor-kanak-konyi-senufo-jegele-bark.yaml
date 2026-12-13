@@ -1,0 +1,70 @@
+{
+ "about": "Melanesian New Caledonia Kanak coconut-leaf buzz reed and jew's harp (type: kanak). BANKED by tools/patchbank.py (13 Dec 2026) from Sump & Razor v28 (track razor-kanak-konyi-senufo-jegele-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "kanak": {
+     "bamboo": 0.56,
+     "kanak": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     },
+     "kind": "konyi",
+     "lifou": 0.28,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "level": 0.6,
+    "type": "kanak"
+   },
+   {
+    "level": 0.44,
+    "senufo": {
+     "bite": 0.44,
+     "kind": "jegele",
+     "korhogo": 0.28,
+     "poro": 0.54,
+     "senufo": 0.46,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "type": "senufo"
+   }
+  ]
+ }
+}
