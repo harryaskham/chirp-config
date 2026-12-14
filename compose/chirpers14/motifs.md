@@ -1206,3 +1206,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v54 — Motorik 9/8 Carnival (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
 - Rolled `chirpers14-t5` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`, `oromo`, `choctaw`, `bunun`) plus all 10 calibrated `oromo-*` and `bunun-*` library extends with zero legacy or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.26 / 1.25`, `timbre_spread_db 7.67 / 7.66`, `barvariety 100.0`, `rms -15.46 dB`, `peak -4.2 dBFS`, `crest 10.76 / 10.75 dB`, `BURIED=0`, plan `d2720f69438cac92`). Measured, not heard.
+
+### chirpers14-t7 v47 — C-Minor Dub & 2-Step (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
+- Rolled `chirpers14-t7` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`, `oromo`, `choctaw`, `bunun`) plus all 10 calibrated `oromo-*` and `bunun-*` library extends with zero legacy or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.53 / 1.53`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0`, `rms -15.17 / -15.18 dB`, `peak -4.2 dBFS`, `crest 10.6 dB`, `BURIED=0`, plan `61f951e73acaca40`). Measured, not heard.

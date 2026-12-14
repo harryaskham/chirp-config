@@ -5,7 +5,7 @@
     "album": "Demo Tape",
     "track": 7
   },
-  "about": "Demo Tape t7 v46 on live z144 (pin a6116885): C-Minor Dub & 2-Step across Chukchi, Haida Gwaii, Nagaland Naga & Sarawak Iban covering all 20 z144 modes plus 10 calibrated haida-* and iban-* library extends with zero legacy or vocal layers.",
+  "about": "Demo Tape t7 v47 on live z145 (pin 236bff91): C-Minor Dub & 2-Step across Shuar, Oromo, Choctaw & Bunun covering all 20 z145 modes plus 10 calibrated oromo-* and bunun-* library extends with zero legacy or vocal layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -41,7 +41,7 @@
   ],
   "tracks": [
     {
-      "name": "dub-haida-kwaa-chukchi-vanniyarar",
+      "name": "dub-oromo-waata-shuar-tampur",
       "pan": -0.22,
       "gain": "-4.2dB",
       "auto": {
@@ -71,41 +71,41 @@
         }
       },
       "patch": {
-        "extends": "haida-kwaa",
+        "extends": "oromo-waata",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.54,
-              "haida": {
-                "kind": "kwaa",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "waata",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": {
+                "oromo": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "cedar": 0.54,
+                "acacia": 0.54,
                 "bite": 0.46
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "vanniyarar",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "tampur",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.56,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -115,7 +115,7 @@
       "score": "R/0.5b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.86 R/0.03b C4,Eb4,G4/0.16b@0.62 R/0.59b C4,Eb4,G4/0.22b@0.76 R/0.78b C4,Eb4,G4/0.24b@0.88 R/0.76b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.86 R/0.03b C4,Eb4,G4/0.16b@0.62 R/0.59b C4,Eb4,G4/0.22b@0.76 R/0.78b C4,Eb4,G4/0.24b@0.88 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.86 R/0.03b Ab3,C4,Eb4/0.16b@0.62 R/0.59b Ab3,C4,Eb4/0.22b@0.76 R/0.78b Ab3,C4,Eb4/0.24b@0.88 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.86 R/0.03b Ab3,C4,Eb4/0.16b@0.62 R/0.59b Ab3,C4,Eb4/0.22b@0.76 R/0.78b Ab3,C4,Eb4/0.24b@0.88 R/0.76b F3,Ab3,C4/0.22b@0.78 R/0.78b F3,Ab3,C4/0.22b@0.86 R/0.03b F3,Ab3,C4/0.16b@0.62 R/0.59b F3,Ab3,C4/0.22b@0.76 R/0.78b F3,Ab3,C4/0.24b@0.88 R/0.76b F3,Ab3,C4/0.22b@0.78 R/0.78b F3,Ab3,C4/0.22b@0.86 R/0.03b F3,Ab3,C4/0.16b@0.62 R/0.59b F3,Ab3,C4/0.22b@0.76 R/0.78b F3,Ab3,C4/0.24b@0.88 R/0.76b G3,B3,D4/0.22b@0.78 R/0.78b G3,B3,D4/0.22b@0.86 R/0.03b G3,B3,D4/0.16b@0.62 R/0.59b G3,B3,D4/0.22b@0.76 R/0.78b G3,B3,D4/0.24b@0.88 R/0.76b G3,B3,D4/0.22b@0.78 R/0.78b G3,B3,D4/0.22b@0.86 R/0.03b G3,B3,D4/0.16b@0.62 R/0.59b G3,B3,D4/0.22b@0.76 R/0.78b G3,B3,D4/0.24b@0.88 R/0.76b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.86 R/0.03b C4,Eb4,G4/0.16b@0.62 R/0.59b C4,Eb4,G4/0.22b@0.76 R/0.78b C4,Eb4,G4/0.24b@0.88 R/0.76b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.86 R/0.03b C4,Eb4,G4/0.16b@0.62 R/0.59b C4,Eb4,G4/0.22b@0.76 R/0.78b C4,Eb4,G4/0.24b@0.88 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.86 R/0.03b Ab3,C4,Eb4/0.16b@0.62 R/0.59b Ab3,C4,Eb4/0.22b@0.76 R/0.78b Ab3,C4,Eb4/0.24b@0.88 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.86 R/0.03b Ab3,C4,Eb4/0.16b@0.62 R/0.59b Ab3,C4,Eb4/0.22b@0.76 R/0.78b Ab3,C4,Eb4/0.24b@0.88 R/257.76b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.84 R/0.78b C4,Eb4,G4/0.22b@0.74 R/0.78b C4,Eb4,G4/0.24b@0.84 R/0.76b C4,Eb4,G4/0.22b@0.78 R/0.78b C4,Eb4,G4/0.22b@0.84 R/0.78b C4,Eb4,G4/0.22b@0.74 R/0.78b C4,Eb4,G4/0.24b@0.84 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.84 R/0.78b Ab3,C4,Eb4/0.22b@0.74 R/0.78b Ab3,C4,Eb4/0.24b@0.84 R/0.76b Ab3,C4,Eb4/0.22b@0.78 R/0.78b Ab3,C4,Eb4/0.22b@0.84 R/0.78b Ab3,C4,Eb4/0.22b@0.74 R/0.78b Ab3,C4,Eb4/0.24b@0.84 R/0.76b F3,Ab3,C4/0.22b@0.78 R/0.78b F3,Ab3,C4/0.22b@0.84 R/0.78b F3,Ab3,C4/0.22b@0.74 R/0.78b F3,Ab3,C4/0.24b@0.84 R/0.76b F3,Ab3,C4/0.22b@0.78 R/0.78b F3,Ab3,C4/0.22b@0.84 R/0.78b F3,Ab3,C4/0.22b@0.74 R/0.78b F3,Ab3,C4/0.24b@0.84 R/0.76b G3,B3,D4/0.22b@0.67 R/0.78b G3,B3,D4/0.22b@0.72 R/0.78b G3,B3,D4/0.22b@0.64 R/0.78b G3,B3,D4/0.24b@0.72 R/0.76b G3,B3,D4/0.22b@0.56 R/0.78b G3,B3,D4/0.22b@0.60 R/0.78b G3,B3,D4/0.22b@0.53 R/0.78b G3,B3,D4/0.24b@0.60 R/1.76b C4,Eb4,G4/0.22b@0.35 R/1.78b C4,Eb4,G4/0.22b@0.28 R/1.78b C4,Eb4,G4/0.22b@0.26 R/1.78b C4,Eb4,G4/0.22b@0.21 R/8.28b"
     },
     {
-      "name": "dub-iban-engkerumong-naga-tati",
+      "name": "dub-bunun-tuhung-choctaw-nashoba",
       "pan": 0.22,
       "gain": "-4.2dB",
       "auto": {
@@ -145,41 +145,41 @@
         }
       },
       "patch": {
-        "extends": "iban-engkerumong",
+        "extends": "bunun-tuhung",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "engkerumong",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "tuhung",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": {
+                "bunun": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "bronze": 0.54,
+                "cypress": 0.54,
                 "bite": 0.46
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.46,
-              "naga": {
-                "kind": "tati",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "nashoba",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -189,37 +189,37 @@
       "score": "R/2.5b C4,Eb4,G4/0.45b@0.80 R/7.55b Ab3,C4,Eb4/0.45b@0.80 R/7.55b F3,Ab3,C4/0.45b@0.80 R/7.55b G3,B3,D4/0.45b@0.80 R/7.55b C4,Eb4,G4/0.45b@0.80 R/7.55b Ab3,C4,Eb4/0.45b@0.80 R/9.05b F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 R/121b F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 F4/0.75b@0.86 Ab4/0.75b@0.82 C5/1b@0.88 D5/0.5b@0.82 C5/1b@0.84 Bb4/0.75b@0.82 Ab4/0.75b@0.78 G4/1.5b@0.84 F4/1b@0.80 C5/0.75b@0.86 Eb5/0.75b@0.88 D5/1b@0.84 C5/0.75b@0.80 Ab4/0.75b@0.78 G4/1b@0.82 Ab4/1b@0.84 F4/2b@0.86 R/6.5b C4,Eb4,G4/0.45b@0.74 R/7.55b Ab3,C4,Eb4/0.45b@0.64 R/7.55b F3,Ab3,C4/0.45b@0.54 R/7.55b G3,B3,D4/0.45b@0.44 R/21.05b"
     },
     {
-      "name": "dub-iban-bebendai-chukchi-kalal",
+      "name": "dub-bunun-qongqong-shuar-kaer",
       "pan": -0.34,
       "gain": "-4.4dB",
       "patch": {
-        "extends": "iban-bebendai",
+        "extends": "bunun-qongqong",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "bebendai",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "qongqong",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.56,
-                "bronze": 0.54,
+                "bunun": 0.56,
+                "cypress": 0.54,
                 "bite": 0.46
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "kalal",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "kaer",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.54,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -229,7 +229,7 @@
       "score": "R/48b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/113.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b G3,Bb3,D4,F4/0.35b@0.78 R/0.4b G3,Bb3,D4,F4/0.3b@0.66 R/0.45b G3,Bb3,D4,F4/0.4b@0.82 R/0.85b G3,Bb3,D4,F4/0.35b@0.74 R/0.4b G3,Bb3,D4,F4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b Eb3,G3,Bb3,D4/0.35b@0.78 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.66 R/0.45b Eb3,G3,Bb3,D4/0.4b@0.82 R/0.85b Eb3,G3,Bb3,D4/0.35b@0.74 R/0.4b Eb3,G3,Bb3,D4/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b C3,Eb3,G3,Bb3/0.35b@0.78 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.66 R/0.45b C3,Eb3,G3,Bb3/0.4b@0.82 R/0.85b C3,Eb3,G3,Bb3/0.35b@0.74 R/0.4b C3,Eb3,G3,Bb3/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/0.2b F3,Ab3,C4,Eb4/0.35b@0.78 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.66 R/0.45b F3,Ab3,C4,Eb4/0.4b@0.82 R/0.85b F3,Ab3,C4,Eb4/0.35b@0.74 R/0.4b F3,Ab3,C4,Eb4/0.3b@0.70 R/48.2b"
     },
     {
-      "name": "dub-haida-skaa-naga-theku",
+      "name": "dub-oromo-ulullee-choctaw-fani",
       "pan": 0.34,
       "gain": "-4.4dB",
       "auto": {
@@ -255,41 +255,41 @@
         }
       },
       "patch": {
-        "extends": "haida-skaa",
+        "extends": "oromo-ulullee",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.54,
-              "haida": {
-                "kind": "skaa",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "ulullee",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": {
+                "oromo": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "cedar": 0.56,
+                "acacia": 0.56,
                 "bite": 0.42
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.46,
-              "naga": {
-                "kind": "theku",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "fani",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -299,37 +299,37 @@
       "score": "R/120b Ab3,C4,Eb4/9b@0.52 R/2b Bb3,D4,F4/9b@0.52 R/2b Eb3,G3,Bb3/9b@0.52 R/2b Ab3,C4,G4/9b@0.52 R/2b Ab3,C4,Eb4/9b@0.52 R/2b Bb3,D4,F4/9b@0.52 R/2b Eb3,G3,Bb3/9b@0.52 R/2.5b Db3,F3,Ab3/4.6b@0.20 R/1.4b Cb3,Eb3,Gb3/4.6b@0.20 R/1.4b Bb2,Db3,F3/4.6b@0.20 R/1.4b Db3,F3,Ab3/4.6b@0.20 R/1.4b Cb3,Eb3,Gb3/4.6b@0.20 R/1.4b Bb2,Db3,F3/4.6b@0.20 R/120.9b"
     },
     {
-      "name": "dub-iban-engkerurai-chukchi-peleng",
+      "name": "dub-bunun-lalik-shuar-pinkiui",
       "pan": -0.26,
       "gain": "-3.2dB",
       "patch": {
-        "extends": "iban-engkerurai",
+        "extends": "bunun-lalik",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "engkerurai",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "lalik",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.55,
-                "bronze": 0.56,
+                "bunun": 0.55,
+                "cypress": 0.56,
                 "bite": 0.42
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "peleng",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "pinkiui",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.54,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -339,50 +339,50 @@
       "score": "R/50b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/7.5b C5/3.5b@0.62 R/7.5b D5/3.5b@0.62 R/7.5b Eb5/3.5b@0.62 R/7.5b G5/3.5b@0.62 R/7.5b F5/3.5b@0.62 R/7.5b Eb5/3.5b@0.62 R/7.5b C5/3.5b@0.62 R/38.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/10.5b F4/0.75b@0.72 Ab4/0.75b@0.74 C5/1.5b@0.78 Bb4/1b@0.72 G4/1.5b@0.70 R/48.5b"
     },
     {
-      "name": "dub-naga-bamhum-chukchi-peleng-haida-skil",
+      "name": "dub-choctaw-shukcha-shuar-pinkiui-oromo-kirara",
       "pan": 0.0,
       "gain": "+0.0dB",
       "patch": {
-        "extends": "haida-skil",
+        "extends": "oromo-kirara",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.5,
-              "haida": {
-                "kind": "skil",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "kirara",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": 0.54,
-                "cedar": 0.56,
+                "oromo": 0.54,
+                "acacia": 0.56,
                 "bite": 0.46
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.44,
-              "naga": {
-                "kind": "bamhum",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "shukcha",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.38,
-              "chukchi": {
-                "kind": "peleng",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "pinkiui",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.54,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -392,7 +392,7 @@
       "score": "C2,G2/1.5b@0.68 R/0.75b C2,G2/1.1b@0.62 R/0.65b C2,G2/1.25b@0.66 R/0.5b C2,G2/0.75b@0.60 R/0.25b C2,G2/0.9b@0.64 R/0.85b Ab2,Eb3/1.25b@0.64 R/0.25b Ab2,Eb3/1.4b@0.68 R/0.6b Ab2,Eb3/1b@0.68 R/0.5b Ab2,Eb3/1b@0.62 R/0.25b Ab2,Eb3/1b@0.66 R/0.25b F2,C3/1.5b@0.68 R/0.75b F2,C3/1.1b@0.62 R/0.65b F2,C3/1.25b@0.66 R/0.5b F2,C3/0.75b@0.60 R/0.25b F2,C3/0.9b@0.64 R/0.85b G2,D3/1.25b@0.64 R/0.25b G2,D3/1.4b@0.68 R/0.6b G2,D3/1b@0.68 R/0.5b G2,D3/1b@0.62 R/0.25b G2,D3/1b@0.66 R/0.25b C2,G2/1.5b@0.68 R/0.75b C2,G2/1.1b@0.62 R/0.65b C2,G2/1.25b@0.66 R/0.5b C2,G2/0.75b@0.60 R/0.25b C2,G2/0.9b@0.64 R/0.85b Ab2,Eb3/1.25b@0.64 R/0.25b Ab2,Eb3/1.4b@0.68 R/0.6b Ab2,Eb3/1b@0.68 R/0.5b Ab2,Eb3/1b@0.62 R/0.25b Ab2,Eb3/1b@0.66 R/149.25b Db2,Ab2/4.8b@0.22 R/1.2b Cb2,Gb2/4.8b@0.22 R/1.2b Bb2,F3/4.8b@0.22 R/1.2b Db2,Ab2/4.8b@0.22 R/1.2b Cb2,Gb2/4.8b@0.22 R/1.2b Bb2,F3/4.8b@0.22 R/73.2b C2,G2/1.25b@0.56 R/0.5b C2,G2/0.75b@0.51 R/0.25b C2,G2/0.9b@0.54 R/0.85b C2,G2/1.25b@0.54 R/0.25b C2,G2/1.4b@0.58 R/0.6b Ab2,Eb3/1b@0.58 R/0.5b Ab2,Eb3/1b@0.53 R/0.25b Ab2,Eb3/1b@0.56 R/0.25b Ab2,Eb3/1.5b@0.58 R/0.75b Ab2,Eb3/1.1b@0.53 R/0.65b F2,C3/1.25b@0.56 R/0.5b F2,C3/0.75b@0.51 R/0.25b F2,C3/0.9b@0.54 R/0.85b F2,C3/1.25b@0.47 R/0.25b F2,C3/1.4b@0.50 R/0.6b G2,D3/1b@0.42 R/0.5b G2,D3/1b@0.38 R/0.25b G2,D3/1b@0.40 R/0.25b G2,D3/1.5b@0.34 R/0.75b G2,D3/1.1b@0.31 R/0.65b C2,G2/1.25b@0.25 R/0.5b C2,G2/0.75b@0.22 R/0.25b C2,G2/0.9b@0.24 R/12.35b"
     },
     {
-      "name": "dub-haida-sisa-chukchi-chavchu-cascade",
+      "name": "dub-oromo-xurumbaa-shuar-shakap-cascade",
       "pan": 0.28,
       "gain": "-1.0dB",
       "auto": {
@@ -418,41 +418,41 @@
         }
       },
       "patch": {
-        "extends": "haida-sisa",
+        "extends": "oromo-xurumbaa",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.54,
-              "haida": {
-                "kind": "sisa",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "xurumbaa",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": {
+                "oromo": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "cedar": 0.54,
+                "acacia": 0.54,
                 "bite": 0.46
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "chavchu",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "shakap",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.56,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -462,7 +462,7 @@
       "score": "R/120b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b D5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b D5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Ab4/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Bb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.54b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.54b C5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b Bb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Bb5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b D5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.54b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.54b G5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b D5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b G5/0.46b@0.78 R/0.04b Bb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b D5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Bb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b Ab4/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.54b Bb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.54b Eb5/0.46b@0.78 R/0.04b C5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Eb5/0.36b@0.56 R/0.14b G5/0.36b@0.56 R/0.14b Bb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b Eb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Bb5/0.46b@0.78 R/0.04b G5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b D5/0.36b@0.56 R/0.14b Eb5/0.36b@0.56 R/0.14b C5/0.46b@0.78 R/0.04b Ab4/0.36b@0.56 R/0.14b C5/0.36b@0.56 R/0.14b Db4,F4,Ab4/4.8b@0.22 R/1.2b Ebb4,Gb4,Bb4/4.8b@0.22 R/1.2b Cb4,Eb4,Gb4/4.8b@0.22 R/1.2b Db4,F4,Ab4/4.8b@0.22 R/1.2b Ebb4,Gb4,Bb4/4.8b@0.22 R/1.2b Cb4,Eb4,Gb4/4.8b@0.22 R/121.2b"
     },
     {
-      "name": "twostep-haida-skaa-naga-tati-solo",
+      "name": "twostep-oromo-ulullee-choctaw-nashoba-solo",
       "pan": -0.32,
       "gain": "-0.4dB",
       "auto": {
@@ -491,37 +491,37 @@
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.54,
-              "haida": {
-                "kind": "skaa",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "ulullee",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": {
+                "oromo": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "cedar": 0.56,
+                "acacia": 0.56,
                 "bite": 0.44
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.46,
-              "naga": {
-                "kind": "tati",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "nashoba",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -531,37 +531,37 @@
       "score": "R/48.5b F5/1b@0.62 R/0.25b G5/0.5b@0.60 R/0.25b Ab5/1.25b@0.66 R/0.75b G5/0.75b@0.62 R/0.5b F5/1.5b@0.60 R/1.5b G5/1b@0.64 R/0.25b Bb5/0.75b@0.66 R/0.5b Ab5/1.25b@0.64 R/0.5b G5/1b@0.62 R/0.25b Eb5/1b@0.58 R/1.25b Eb5/1.25b@0.62 R/0.25b F5/0.75b@0.64 R/0.25b G5/1.5b@0.66 R/0.5b F5/0.75b@0.62 R/0.25b C5/1.25b@0.58 R/1b C5/1b@0.60 R/0.25b Eb5/0.75b@0.64 R/0.25b G5/1.25b@0.68 R/0.5b F5/1b@0.64 R/0.5b D5/1.5b@0.60 R/1.25b F5/1b@0.62 R/0.25b G5/0.5b@0.60 R/0.25b Ab5/1.25b@0.66 R/0.75b G5/0.75b@0.62 R/0.5b F5/1.5b@0.60 R/1.5b G5/1b@0.64 R/0.25b Bb5/0.75b@0.66 R/0.5b Ab5/1.25b@0.64 R/0.5b G5/1b@0.62 R/0.25b Eb5/1b@0.58 R/1.25b Eb5/1.25b@0.62 R/0.25b F5/0.75b@0.64 R/0.25b G5/1.5b@0.66 R/0.5b F5/0.75b@0.62 R/0.25b C5/1.25b@0.58 R/1b C5/1b@0.60 R/0.25b Eb5/0.75b@0.64 R/0.25b G5/1.25b@0.68 R/0.5b F5/1b@0.64 R/0.5b D5/1.5b@0.60 R/1.25b F5/1b@0.62 R/0.25b G5/0.5b@0.60 R/0.25b Ab5/1.25b@0.66 R/0.75b G5/0.75b@0.62 R/0.5b F5/1.5b@0.60 R/114.5b G5/1b@0.64 R/0.25b Bb5/0.75b@0.66 R/0.5b Ab5/1.25b@0.64 R/0.5b G5/1b@0.62 R/0.25b Eb5/1b@0.58 R/1.25b Eb5/1.25b@0.62 R/0.25b F5/0.75b@0.64 R/0.25b G5/1.5b@0.66 R/0.5b F5/0.75b@0.62 R/0.25b C5/1.25b@0.58 R/1b C5/1b@0.60 R/0.25b Eb5/0.75b@0.64 R/0.25b G5/1.25b@0.68 R/0.5b F5/1b@0.64 R/0.5b D5/1.5b@0.60 R/1.25b F5/1b@0.62 R/0.25b G5/0.5b@0.60 R/0.25b Ab5/1.25b@0.66 R/0.75b G5/0.75b@0.62 R/0.5b F5/1.5b@0.60 R/1.5b G5/1b@0.64 R/0.25b Bb5/0.75b@0.66 R/0.5b Ab5/1.25b@0.64 R/0.5b G5/1b@0.62 R/0.25b Eb5/1b@0.58 R/1.25b Eb5/1.25b@0.62 R/0.25b F5/0.75b@0.64 R/0.25b G5/1.5b@0.66 R/0.5b F5/0.75b@0.62 R/0.25b C5/1.25b@0.58 R/1b C5/1b@0.60 R/0.25b Eb5/0.75b@0.64 R/0.25b G5/1.25b@0.68 R/0.5b F5/1b@0.64 R/0.5b D5/1.5b@0.60 R/1.25b F5/1b@0.62 R/0.25b G5/0.5b@0.60 R/0.25b Ab5/1.25b@0.66 R/0.75b G5/0.75b@0.62 R/0.5b F5/1.5b@0.60 R/1.5b G5/1b@0.64 R/0.25b Bb5/0.75b@0.66 R/0.5b Ab5/1.25b@0.64 R/0.5b G5/1b@0.62 R/0.25b Eb5/1b@0.58 R/48.75b"
     },
     {
-      "name": "dub-haida-gaw-chukchi-yarar",
+      "name": "dub-oromo-dibbee-shuar-tuntui",
       "pan": -0.36,
       "gain": "+0.8dB",
       "patch": {
-        "extends": "haida-gaw",
+        "extends": "oromo-dibbee",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.54,
-              "haida": {
-                "kind": "gaw",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "dibbee",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": 0.52,
-                "cedar": 0.58,
+                "oromo": 0.52,
+                "acacia": 0.58,
                 "bite": 0.46
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "yarar",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "tuntui",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.54,
+                "shuar": 0.54,
                 "bite": 0.56,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -571,37 +571,37 @@
       "score": "C4/0.45b@0.68 R/1.05b G4/0.35b@0.62 R/0.4b Eb4/0.45b@0.70 R/1.3b Ab3/0.45b@0.66 R/0.8b Eb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/0.6b C4/0.35b@0.62 R/0.15b F3/0.45b@0.68 R/1.3b C4/0.4b@0.66 R/0.6b Ab3/0.4b@0.64 R/0.85b G3/0.45b@0.68 R/0.55b D4/0.35b@0.64 R/0.65b F4/0.4b@0.70 R/0.85b D4/0.35b@0.66 R/0.4b C4/0.45b@0.68 R/1.05b G4/0.35b@0.62 R/0.4b Eb4/0.45b@0.70 R/1.3b Ab3/0.45b@0.66 R/0.8b Eb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/0.6b C4/0.35b@0.62 R/0.15b F3/0.45b@0.68 R/1.3b C4/0.4b@0.66 R/0.6b Ab3/0.4b@0.64 R/0.85b G3/0.45b@0.68 R/0.55b D4/0.35b@0.64 R/0.65b F4/0.4b@0.70 R/0.85b D4/0.35b@0.66 R/0.4b C4/0.45b@0.68 R/1.05b G4/0.35b@0.62 R/0.4b Eb4/0.45b@0.70 R/1.3b Ab3/0.45b@0.66 R/0.8b Eb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/0.6b C4/0.35b@0.62 R/0.15b F3/0.45b@0.68 R/1.3b C4/0.4b@0.66 R/0.6b Ab3/0.4b@0.64 R/0.85b G3/0.45b@0.68 R/0.55b D4/0.35b@0.64 R/0.65b F4/0.4b@0.70 R/0.85b D4/0.35b@0.66 R/0.9b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/113.43b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.6b C4/0.38b@0.66 R/0.87b G4/0.35b@0.66 R/0.4b Eb4/0.35b@0.64 R/0.4b C5/0.38b@0.68 R/0.87b F4/0.38b@0.66 R/0.87b C5/0.35b@0.64 R/0.65b Ab4/0.4b@0.66 R/1.1b G4/0.38b@0.64 R/0.87b D5/0.35b@0.66 R/0.65b Bb4/0.38b@0.64 R/0.62b G4/0.32b@0.62 R/0.68b Eb4/0.38b@0.66 R/0.37b Bb4/0.35b@0.64 R/0.9b G4/0.4b@0.68 R/1.1b C4/0.55b@0.64 R/3.45b C4/0.55b@0.64 R/3.45b Ab3/0.55b@0.64 R/3.45b Ab3/0.55b@0.64 R/3.45b F3/0.55b@0.64 R/3.45b F3/0.55b@0.55 R/3.45b G3/0.55b@0.46 R/3.45b G3/0.55b@0.37 R/3.45b C4/0.55b@0.28 R/15.45b"
     },
     {
-      "name": "dub-iban-ketebong-naga-sungkong",
+      "name": "dub-bunun-pistus-choctaw-alepa",
       "pan": 0.36,
       "gain": "-2.0dB",
       "patch": {
-        "extends": "iban-ketebong",
+        "extends": "bunun-pistus",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "ketebong",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "pistus",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.54,
-                "bronze": 0.58,
+                "bunun": 0.54,
+                "cypress": 0.58,
                 "bite": 0.46
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.46,
-              "naga": {
-                "kind": "sungkong",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "alepa",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.54,
+                "choctaw": 0.54,
                 "bite": 0.56,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -611,36 +611,36 @@
       "score": "R/49b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/114.01b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/1.01b C3/0.24b@0.66 R/0.51b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.72 R/0.51b F3/0.24b@0.70 R/0.26b G3/0.24b@0.72 R/1.26b C3/0.24b@0.68 R/0.76b F3/0.24b@0.70 R/0.76b Ab3/0.24b@0.68 R/1.51b C3/0.24b@0.66 R/0.76b Ab3/0.24b@0.70 R/0.76b F3/0.24b@0.68 R/0.51b C3/0.24b@0.66 R/1.26b F3/0.24b@0.70 R/1.01b Ab3/0.24b@0.72 R/0.76b C3/0.24b@0.68 R/48.51b"
     },
     {
-      "name": "dub-naga-angami-chukchi-chavchu-shimmer",
+      "name": "dub-choctaw-kaf-shuar-shakap-shimmer",
       "pan": -0.42,
       "gain": "+3.6dB",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.54,
-              "naga": {
-                "kind": "angami",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "kaf",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.56,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.46,
-              "chukchi": {
-                "kind": "chavchu",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "shakap",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.56,
-                "beringia": 0.58
+                "upano": 0.58
               }
             }
           ],
@@ -650,37 +650,37 @@
       "score": "R/0.75b G4/0.18b@0.60 R/1.32b C5/0.18b@0.64 R/1.07b Eb5/0.18b@0.62 R/0.82b C5/0.18b@0.62 R/1.07b Eb5/0.18b@0.64 R/1.32b G4/0.18b@0.62 R/1.32b Eb5/0.18b@0.62 R/1.07b G4/0.18b@0.60 R/0.57b C5/0.18b@0.66 R/0.57b Eb5/0.18b@0.64 R/0.57b G4/0.18b@0.60 R/1.07b C5/0.18b@0.64 R/0.82b Eb5/0.18b@0.66 R/0.82b G4/0.18b@0.64 R/1.07b G4/0.18b@0.60 R/1.32b C5/0.18b@0.64 R/1.07b Eb5/0.18b@0.62 R/0.82b C5/0.18b@0.62 R/1.07b Eb5/0.18b@0.64 R/1.32b G4/0.18b@0.62 R/1.32b Eb5/0.18b@0.62 R/1.07b G4/0.18b@0.60 R/0.57b C5/0.18b@0.66 R/0.57b Eb5/0.18b@0.64 R/0.57b G4/0.18b@0.60 R/1.07b C5/0.18b@0.64 R/0.82b Eb5/0.18b@0.66 R/0.82b G4/0.18b@0.64 R/1.07b G4/0.18b@0.60 R/1.32b C5/0.18b@0.64 R/1.07b Eb5/0.18b@0.62 R/0.82b C5/0.18b@0.62 R/1.07b Eb5/0.18b@0.64 R/1.32b G4/0.18b@0.62 R/1.32b Eb5/0.18b@0.62 R/1.07b G4/0.18b@0.60 R/0.57b C5/0.18b@0.66 R/0.57b Eb5/0.18b@0.64 R/0.57b G4/0.18b@0.60 R/1.07b C5/0.18b@0.64 R/0.82b Eb5/0.18b@0.66 R/0.82b G4/0.18b@0.64 R/0.82b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/113.57b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/1.32b F4/0.18b@0.64 R/0.57b Ab4/0.18b@0.62 R/0.82b C5/0.18b@0.68 R/0.82b Eb5/0.18b@0.68 R/1.07b F4/0.18b@0.62 R/1.07b C5/0.18b@0.66 R/1.32b Ab4/0.18b@0.64 R/0.82b C5/0.18b@0.64 R/1.07b Ab4/0.18b@0.64 R/1.07b F4/0.18b@0.66 R/0.57b C5/0.18b@0.66 R/1.07b Ab4/0.18b@0.64 R/1.07b C5/0.18b@0.68 R/0.82b F4/0.18b@0.64 R/3.07b C5/0.18b@0.60 R/3.32b Eb5/0.18b@0.60 R/4.32b C5/0.18b@0.60 R/3.32b Eb5/0.18b@0.60 R/4.32b C5/0.18b@0.60 R/3.32b Eb5/0.18b@0.50 R/4.32b C5/0.18b@0.41 R/3.32b Eb5/0.18b@0.31 R/18.07b"
     },
     {
-      "name": "dub-iban-tawak-naga-sungkong",
+      "name": "dub-bunun-latuk-choctaw-alepa",
       "pan": 0.42,
       "gain": "+1.8dB",
       "patch": {
-        "extends": "iban-tawak",
+        "extends": "bunun-latuk",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "tawak",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "latuk",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.52,
-                "bronze": 0.58,
+                "bunun": 0.52,
+                "cypress": 0.58,
                 "bite": 0.46
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.46,
-              "naga": {
-                "kind": "sungkong",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "alepa",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.54,
+                "choctaw": 0.54,
                 "bite": 0.56,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -690,36 +690,36 @@
       "score": "R/48.75b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/113.9b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/0.87b C3/0.36b@0.68 R/0.89b F2/0.42b@0.74 R/0.83b Ab2/0.38b@0.72 R/1.62b F2/0.42b@0.72 R/1.58b C3/0.38b@0.68 R/1.37b Ab2/0.4b@0.70 R/1.35b F2/0.42b@0.72 R/0.58b C3/0.35b@0.68 R/1.15b F2/0.42b@0.74 R/0.58b C3/0.36b@0.68 R/0.89b G2/0.38b@0.70 R/48.62b"
     },
     {
-      "name": "dub-chukchi-yarar-naga-sungkong",
+      "name": "dub-shuar-tuntui-choctaw-alepa",
       "pan": 0.0,
       "gain": "-3.8dB",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.56,
-              "chukchi": {
-                "kind": "yarar",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "tuntui",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.52,
+                "shuar": 0.52,
                 "bite": 0.54,
-                "beringia": 0.58
+                "upano": 0.58
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.48,
-              "naga": {
-                "kind": "sungkong",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "alepa",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.54,
+                "choctaw": 0.54,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -729,7 +729,7 @@
       "score": "C1/0.9b@0.78 R/3.1b C1/0.8b@0.78 R/1.7b G1/0.65b@0.72 R/0.85b Ab1/0.85b@0.76 R/2.15b G1/0.55b@0.72 R/0.45b C1/0.8b@0.80 R/0.95b F1/0.55b@0.70 R/0.7b G1/0.55b@0.74 R/0.45b C1/0.9b@0.78 R/3.1b C1/0.8b@0.78 R/1.7b G1/0.65b@0.72 R/0.85b Ab1/0.85b@0.76 R/2.15b G1/0.55b@0.72 R/0.45b C1/0.8b@0.80 R/0.95b F1/0.55b@0.70 R/0.7b G1/0.55b@0.74 R/0.45b C1/0.9b@0.78 R/3.1b C1/0.8b@0.78 R/1.7b G1/0.65b@0.72 R/0.85b Ab1/0.85b@0.76 R/2.15b G1/0.55b@0.72 R/0.45b C1/0.8b@0.80 R/0.95b F1/0.55b@0.70 R/0.7b G1/0.55b@0.74 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/114.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b F1/0.75b@0.80 R/0.75b Ab1/0.5b@0.72 R/1b C2/0.55b@0.76 R/0.45b F1/0.8b@0.78 R/3.2b F1/0.75b@0.78 R/1.5b C2/0.55b@0.72 R/1.2b Eb1/0.8b@0.76 R/1.95b C2/0.5b@0.72 R/0.75b C1/0.85b@0.74 R/3.15b C1/0.85b@0.74 R/3.15b C1/0.85b@0.74 R/3.15b C1/0.85b@0.74 R/3.15b C1/0.85b@0.74 R/3.15b C1/0.85b@0.62 R/3.15b C1/0.85b@0.50 R/3.15b C1/0.85b@0.38 R/19.15b"
     },
     {
-      "name": "dub-sub-chukchi-yarar-naga-sungkong",
+      "name": "dub-sub-shuar-tuntui-choctaw-alepa",
       "pan": 0.0,
       "gain": "-3.2dB",
       "patch": {
@@ -750,29 +750,29 @@
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.34,
-              "chukchi": {
-                "kind": "yarar",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "tuntui",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.52,
+                "shuar": 0.52,
                 "bite": 0.5,
-                "beringia": 0.58
+                "upano": 0.58
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.34,
-              "naga": {
-                "kind": "sungkong",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "alepa",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.52,
+                "choctaw": 0.52,
                 "bite": 0.5,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -782,7 +782,7 @@
       "score": "C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b F1/1.5b@0.92 R/0.75b F1/1.25b@0.86 R/0.5b F1/1.5b@0.92 R/0.75b F1/1.25b@0.86 R/0.5b G1/1.5b@0.92 R/0.75b G1/1.25b@0.86 R/0.5b G1/1.5b@0.92 R/0.75b G1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b C1/1.5b@0.92 R/0.75b C1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b Ab1/1.5b@0.92 R/0.75b Ab1/1.25b@0.86 R/0.5b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b G1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/113.35b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b G1/0.75b@0.92 R/0.75b G1/1b@0.88 R/0.5b G1/0.75b@0.84 R/0.25b G1/0.75b@0.92 R/0.5b G2/0.65b@0.84 R/0.35b G1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b Eb1/0.75b@0.92 R/0.75b Eb1/1b@0.88 R/0.5b Eb1/0.75b@0.84 R/0.25b Eb1/0.75b@0.92 R/1b Eb1/0.9b@0.88 R/0.35b Eb2/0.65b@0.80 R/0.35b C1/0.75b@0.92 R/0.75b C1/1b@0.88 R/0.5b C1/0.75b@0.84 R/0.25b C1/0.75b@0.92 R/0.5b C2/0.65b@0.84 R/0.35b C1/0.75b@0.88 R/0.25b Bb1/0.55b@0.82 R/0.2b F1/0.75b@0.92 R/0.75b F1/1b@0.88 R/0.5b F1/0.75b@0.84 R/0.25b F1/0.75b@0.92 R/1b F1/0.9b@0.88 R/0.35b F2/0.65b@0.80 R/0.35b C1/1.5b@0.90 R/0.75b C1/1.25b@0.82 R/0.5b C1/1.5b@0.90 R/0.75b C1/1.25b@0.82 R/0.5b Ab1/1.5b@0.90 R/0.75b Ab1/1.25b@0.82 R/0.5b Ab1/1.5b@0.90 R/0.75b Ab1/1.25b@0.82 R/0.5b F1/1.5b@0.90 R/0.75b F1/1.25b@0.82 R/0.5b F1/1.5b@0.77 R/0.75b F1/1.25b@0.71 R/0.5b G1/1.5b@0.65 R/0.75b G1/1.25b@0.59 R/0.5b G1/1.5b@0.52 R/0.75b G1/1.25b@0.48 R/0.5b C1/1.5b@0.40 R/0.75b C1/1.25b@0.36 R/12.5b"
     },
     {
-      "name": "dub-sde3000-haida-kwaa-iban-bebendai-naga-bamhum",
+      "name": "dub-sde3000-oromo-waata-bunun-qongqong-choctaw-shukcha",
       "pan": 0.24,
       "gain": "-1.0dB",
       "auto": {
@@ -816,54 +816,54 @@
         }
       },
       "patch": {
-        "extends": "haida-kwaa",
+        "extends": "oromo-waata",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.52,
-              "haida": {
-                "kind": "kwaa",
-                "gwaii": 0.42,
+              "oromo": {
+                "kind": "waata",
+                "borana": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "haida": {
+                "oromo": {
                   "value": 0.3,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.5
+                      "amount": 0.56
                     }
                   ]
                 },
-                "cedar": 0.54,
+                "acacia": 0.54,
                 "bite": 0.44
               }
             },
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.46,
-              "iban": {
-                "kind": "bebendai",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "qongqong",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.56,
-                "bronze": 0.54,
+                "bunun": 0.56,
+                "cypress": 0.54,
                 "bite": 0.44
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.42,
-              "naga": {
-                "kind": "bamhum",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "shukcha",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.52,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -876,49 +876,49 @@
       "score": "R/1.5b G4/0.65b@0.72 R/0.35b Eb4/0.55b@0.68 R/0.45b C4/0.45b@0.70 R/6.05b Ab4/0.75b@0.74 R/0.5b G4/0.6b@0.70 R/5.65b F4/0.6b@0.72 R/0.65b D4/0.55b@0.68 R/0.2b G4/0.45b@0.74 R/5.55b G4/0.65b@0.72 R/0.35b Eb4/0.55b@0.68 R/0.45b C4/0.45b@0.70 R/6.05b Ab4/0.75b@0.74 R/0.5b G4/0.6b@0.70 R/5.65b F4/0.6b@0.72 R/0.65b D4/0.55b@0.68 R/0.2b G4/0.45b@0.74 R/36.05b C5/0.52b@0.78 R/0.23b Bb4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.78 R/0.73b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.23b Bb4/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.73b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.73b Ab4/0.52b@0.78 R/0.23b G4/0.52b@0.70 R/0.23b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.78 R/0.73b Bb4/0.52b@0.70 R/0.23b C5/0.52b@0.70 R/0.23b Eb5/0.52b@0.78 R/0.23b D5/0.52b@0.70 R/0.73b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.78 R/0.23b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.70 R/0.73b F4/0.52b@0.78 R/0.23b Ab4/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.23b C5/0.52b@0.78 R/0.73b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.70 R/0.23b C5/0.52b@0.78 R/0.23b Bb4/0.52b@0.70 R/0.73b Ab4/0.52b@0.70 R/0.23b G4/0.52b@0.78 R/0.23b F4/0.52b@0.70 R/0.23b Ab4/0.52b@0.70 R/0.73b Bb4/0.52b@0.78 R/0.23b C5/0.52b@0.70 R/0.23b Eb5/0.52b@0.70 R/0.23b D5/0.52b@0.78 R/0.73b C5/0.52b@0.70 R/0.23b Bb4/0.52b@0.70 R/0.23b Ab4/0.52b@0.78 R/0.23b G4/0.52b@0.70 R/13.23b Eb5/1.45b@0.80 R/1.05b G4/1.2b@0.64 R/1.3b C5/0.95b@0.72 R/1.55b Ab4/1.2b@0.64 R/1.3b F5/1.45b@0.80 R/1.05b Bb4/1.2b@0.64 R/1.3b D5/0.95b@0.72 R/1.55b G4/1.2b@0.64 R/1.3b Eb5/1.45b@0.80 R/1.05b C5/1.2b@0.64 R/1.3b Ab5/0.95b@0.72 R/1.55b F4/1.2b@0.64 R/1.3b G5/1.45b@0.80 R/1.05b D5/1.2b@0.64 R/1.3b C5/0.95b@0.72 R/1.55b Bb4/1.2b@0.64 R/1.3b Eb5/1.45b@0.80 R/1.05b G4/1.2b@0.64 R/1.3b C5/0.95b@0.72 R/1.55b Ab4/1.2b@0.64 R/1.3b F5/1.45b@0.80 R/1.05b Bb4/1.2b@0.64 R/1.3b D5/0.95b@0.72 R/1.55b G4/1.2b@0.64 R/1.3b Eb5/1.45b@0.80 R/1.05b C5/1.2b@0.64 R/4.3b Ab4/3.2b@0.24 R/5.8b Gb4/3.2b@0.24 R/5.8b F4/3.2b@0.24 R/5.8b Db4/3.2b@0.24 R/27.8b G5/0.62b@0.84 R/0.13b Eb5/0.44b@0.68 R/0.31b D5/0.44b@0.76 R/0.31b C5/0.44b@0.68 R/0.31b B4/0.62b@0.84 R/0.38b C5/0.44b@0.68 R/0.31b Eb5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.13b Ab5/0.44b@0.68 R/0.56b G5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.31b Eb5/0.62b@0.84 R/0.13b D5/0.44b@0.68 R/0.31b C5/0.44b@0.76 R/0.56b G4/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.13b Eb5/0.44b@0.68 R/0.31b D5/0.44b@0.76 R/0.31b C5/0.44b@0.68 R/0.56b B4/0.62b@0.84 R/0.13b C5/0.44b@0.68 R/0.31b Eb5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.38b Ab5/0.44b@0.68 R/0.31b G5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.31b Eb5/0.62b@0.84 R/0.13b D5/0.44b@0.68 R/0.56b C5/0.44b@0.76 R/0.31b G4/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.13b Eb5/0.44b@0.68 R/0.31b D5/0.44b@0.76 R/0.56b C5/0.44b@0.68 R/0.31b B4/0.62b@0.84 R/0.13b C5/0.44b@0.68 R/0.31b Eb5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.56b G5/0.62b@0.84 R/0.13b Ab5/0.44b@0.68 R/0.31b G5/0.44b@0.76 R/0.31b F5/0.44b@0.68 R/0.31b Eb5/0.62b@0.84 R/0.38b D5/0.44b@0.68 R/0.31b C5/0.44b@0.76 R/0.31b G4/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.13b Eb5/0.44b@0.68 R/0.56b D5/0.44b@0.76 R/0.31b C5/0.44b@0.68 R/0.31b B4/0.62b@0.84 R/0.13b C5/0.44b@0.68 R/0.31b Eb5/0.44b@0.76 R/0.56b F5/0.44b@0.68 R/0.31b G5/0.62b@0.84 R/0.13b Ab5/0.44b@0.68 R/0.31b G5/0.44b@0.76 R/2.81b G4/0.65b@0.52 R/0.35b Eb4/0.55b@0.49 R/0.45b C4/0.45b@0.50 R/6.05b Ab4/0.75b@0.44 R/0.5b G4/0.6b@0.42 R/5.65b F4/0.6b@0.35 R/0.65b D4/0.55b@0.33 R/0.2b G4/0.45b@0.36 R/5.55b G4/0.65b@0.26 R/0.35b Eb4/0.55b@0.24 R/0.45b C4/0.45b@0.25 R/20.05b"
     },
     {
-      "name": "dub-barvar-iban-engkerumong-chukchi-kalal-naga-theku",
+      "name": "dub-barvar-bunun-tuhung-shuar-kaer-choctaw-fani",
       "pan": 0.26,
       "gain": "+0.8dB",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.5,
-              "iban": {
-                "kind": "engkerumong",
-                "sarawak": 0.42,
+              "bunun": {
+                "kind": "tuhung",
+                "yushan": 0.42,
                 "sustain": 0.65,
                 "spread": 0.5,
-                "iban": 0.56,
-                "bronze": 0.54,
+                "bunun": 0.56,
+                "cypress": 0.54,
                 "bite": 0.46
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.44,
-              "chukchi": {
-                "kind": "kalal",
-                "anadyr": 0.42,
+              "shuar": {
+                "kind": "kaer",
+                "morona": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "chukchi": 0.56,
+                "shuar": 0.56,
                 "bite": 0.54,
-                "beringia": 0.58
+                "upano": 0.58
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.4,
-              "naga": {
-                "kind": "theku",
-                "kohima": 0.42,
+              "choctaw": {
+                "kind": "fani",
+                "naniwaya": 0.42,
                 "sustain": 0.65,
                 "spread": 0.54,
-                "naga": 0.56,
+                "choctaw": 0.56,
                 "bite": 0.54,
-                "hornbill": 0.58
+                "chahta": 0.58
               }
             }
           ],
@@ -933,10 +933,10 @@
     "fx": [
       "gain gain=-1.8dB",
       "filter kind=hp cutoff=30Hz",
-      "filter kind=lowshelf cutoff=215Hz gain=+5.2dB",
-      "filter kind=peak cutoff=145Hz q=1.05 gain=-2.6dB",
-      "filter kind=peak cutoff=2350Hz q=0.65 gain=+3.4dB",
-      "filter kind=highshelf cutoff=5400Hz gain=-7.6dB",
+      "filter kind=lowshelf cutoff=145Hz gain=+8.2dB",
+      "filter kind=peak cutoff=230Hz q=0.90 gain=-2.8dB",
+      "filter kind=peak cutoff=1850Hz q=0.75 gain=-2.0dB",
+      "filter kind=highshelf cutoff=5400Hz gain=-5.4dB",
       "limiter ceiling=-1.2dB"
     ]
   }
