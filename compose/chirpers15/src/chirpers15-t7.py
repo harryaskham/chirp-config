@@ -423,10 +423,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t7 v32 on live z145 (pin 236bff91): strictly instrumental wonky UK hip-hop "
-            "showcasing all 4 live z145 ensembles — shuar, oromo, choctaw, and bunun — with calibrated "
-            "oromo-* and bunun-* library extends razor-choked through warpedvinyl, genloss, and "
-            "cassette404 with zero vocals and zero legacy z144 layers."
+            "Crooked Wax t7 v33 on live z146 (pin 44cbbb78): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z146 ensembles — pohnpei, taino, and zapotec — with calibrated "
+            "zapotec-* library extends razor-choked through warpedvinyl, genloss, and "
+            "cassette404 with zero vocals and zero legacy z145 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -454,15 +454,15 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-shuar-tuntui-oromo-dibbee-thump",
+                "name": "sump-pohnpei-aip-zapotec-huehuetl-thump",
                 "gain": "-5.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "oromo-dibbee",
+                    "extends": "zapotec-huehuetl",
                     "synth": {
                         "layers": [
-                            {"type": "shuar", "level": 0.70, "shuar": {"kind": "tuntui", "morona": 0.48, "sustain": 0.26, "spread": 0.20, "shuar": 0.50, "bite": 0.48, "upano": 0.54}},
-                            {"type": "oromo", "level": 0.42, "oromo": {"kind": "dibbee", "borana": 0.28, "sustain": 0.24, "spread": 0.28, "oromo": 0.50, "acacia": 0.56, "bite": 0.46}},
+                            {"type": "pohnpei", "level": 0.70, "pohnpei": {"kind": "aip", "sokehs": 0.48, "sustain": 0.26, "spread": 0.20, "pohnpei": 0.50, "bite": 0.48, "nanmadol": 0.54}},
+                            {"type": "zapotec", "level": 0.42, "zapotec": {"kind": "huehuetl", "oaxaca": 0.28, "sustain": 0.24, "spread": 0.28, "zapotec": 0.50, "copal": 0.56, "bite": 0.46}},
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
@@ -503,7 +503,7 @@ def build_song() -> dict:
                     "synth": {
                         "layers": [
                             {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "choctaw", "level": 0.38, "choctaw": {"kind": "alepa", "naniwaya": 0.28, "sustain": 0.30, "spread": 0.44, "choctaw": 0.50, "bite": 0.46, "chahta": 0.56}},
+                            {"type": "taino", "level": 0.38, "taino": {"kind": "mayohuacan", "boriken": 0.28, "sustain": 0.30, "spread": 0.44, "taino": 0.50, "bite": 0.46, "areito": 0.56}},
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -537,15 +537,15 @@ def build_song() -> dict:
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-shuar-shakap-oromo-xurumbaa-knock",
+                "name": "sump-pohnpei-pehi-zapotec-chirimia-knock",
                 "gain": "-5.2dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "oromo-xurumbaa",
+                    "extends": "zapotec-chirimia",
                     "synth": {
                         "layers": [
-                            {"type": "shuar", "level": 0.64, "shuar": {"kind": "shakap", "morona": 0.46, "sustain": 0.26, "spread": 0.38, "shuar": 0.50, "bite": 0.46, "upano": 0.52}},
-                            {"type": "oromo", "level": 0.42, "oromo": {"kind": "xurumbaa", "borana": 0.28, "sustain": 0.24, "spread": 0.42, "oromo": 0.50, "acacia": 0.54, "bite": 0.48}},
+                            {"type": "pohnpei", "level": 0.64, "pohnpei": {"kind": "pehi", "sokehs": 0.46, "sustain": 0.26, "spread": 0.38, "pohnpei": 0.50, "bite": 0.46, "nanmadol": 0.52}},
+                            {"type": "zapotec", "level": 0.42, "zapotec": {"kind": "chirimia", "oaxaca": 0.28, "sustain": 0.24, "spread": 0.42, "zapotec": 0.50, "copal": 0.54, "bite": 0.48}},
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
@@ -585,16 +585,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-oromo-waata-shuar-pinkiui-choke",
+                "name": "razor-zapotec-caparazon-pohnpei-kating-choke",
                 "gain": "-5.2dB",
                 "pan": 0.22,
                 "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
                 "patch": {
-                    "extends": "oromo-waata",
+                    "extends": "zapotec-caparazon",
                     "synth": {
                         "layers": [
-                            {"type": "oromo", "level": 0.60, "oromo": {"kind": "waata", "borana": 0.30, "sustain": 0.50, "spread": 0.46, "oromo": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "acacia": 0.54, "bite": 0.42}},
-                            {"type": "shuar", "level": 0.44, "shuar": {"kind": "pinkiui", "morona": 0.30, "sustain": 0.48, "spread": 0.46, "shuar": 0.46, "bite": 0.42, "upano": 0.54}},
+                            {"type": "zapotec", "level": 0.60, "zapotec": {"kind": "caparazon", "oaxaca": 0.30, "sustain": 0.50, "spread": 0.46, "zapotec": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "copal": 0.54, "bite": 0.42}},
+                            {"type": "pohnpei", "level": 0.44, "pohnpei": {"kind": "kating", "sokehs": 0.30, "sustain": 0.48, "spread": 0.46, "pohnpei": 0.46, "bite": 0.42, "nanmadol": 0.54}},
                         ],
                         "amp": "a=3ms d=135ms s=0.92 r=62ms",
                     },
@@ -607,15 +607,15 @@ def build_song() -> dict:
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-bunun-qongqong-choctaw-kaf-ghost",
+                "name": "razor-zapotec-teponaztle-taino-higuera-ghost",
                 "gain": "-4.8dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "bunun-qongqong",
+                    "extends": "zapotec-teponaztle",
                     "synth": {
                         "layers": [
-                            {"type": "bunun", "level": 0.60, "bunun": {"kind": "qongqong", "yushan": 0.30, "sustain": 0.50, "spread": 0.50, "bunun": 0.46, "cypress": 0.54, "bite": 0.42}},
-                            {"type": "choctaw", "level": 0.44, "choctaw": {"kind": "kaf", "naniwaya": 0.30, "sustain": 0.48, "spread": 0.50, "choctaw": 0.46, "bite": 0.42, "chahta": 0.54}},
+                            {"type": "zapotec", "level": 0.60, "zapotec": {"kind": "teponaztle", "oaxaca": 0.30, "sustain": 0.50, "spread": 0.50, "zapotec": 0.46, "copal": 0.54, "bite": 0.42}},
+                            {"type": "taino", "level": 0.44, "taino": {"kind": "higuera", "boriken": 0.30, "sustain": 0.48, "spread": 0.50, "taino": 0.46, "bite": 0.42, "areito": 0.54}},
                         ],
                         "amp": "a=4ms d=140ms s=0.88 r=62ms",
                     },
@@ -628,16 +628,16 @@ def build_song() -> dict:
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-bunun-tuhung-choctaw-shukcha-bark",
+                "name": "razor-zapotec-chirimia-pohnpei-sakau-bark",
                 "gain": "-4.8dB",
                 "pan": -0.20,
                 "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
                 "patch": {
-                    "extends": "bunun-tuhung",
+                    "extends": "zapotec-chirimia",
                     "synth": {
                         "layers": [
-                            {"type": "bunun", "level": 0.60, "bunun": {"kind": "tuhung", "yushan": 0.28, "sustain": 0.46, "spread": 0.48, "bunun": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "cypress": 0.56, "bite": 0.44}},
-                            {"type": "choctaw", "level": 0.44, "choctaw": {"kind": "shukcha", "naniwaya": 0.28, "sustain": 0.44, "spread": 0.48, "choctaw": 0.46, "bite": 0.44, "chahta": 0.54}},
+                            {"type": "zapotec", "level": 0.60, "zapotec": {"kind": "chirimia", "oaxaca": 0.28, "sustain": 0.46, "spread": 0.48, "zapotec": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "copal": 0.56, "bite": 0.44}},
+                            {"type": "pohnpei", "level": 0.44, "pohnpei": {"kind": "sakau", "sokehs": 0.28, "sustain": 0.44, "spread": 0.48, "pohnpei": 0.46, "bite": 0.44, "nanmadol": 0.54}},
                         ],
                         "amp": "a=3ms d=130ms s=0.88 r=62ms",
                     },
@@ -650,15 +650,15 @@ def build_song() -> dict:
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-choctaw-nashoba-oromo-ulullee-sob",
+                "name": "razor-taino-guayo-zapotec-carrizo-sob",
                 "gain": "-5.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "oromo-ulullee",
+                    "extends": "zapotec-carrizo",
                     "synth": {
                         "layers": [
-                            {"type": "choctaw", "level": 0.56, "choctaw": {"kind": "nashoba", "naniwaya": 0.30, "sustain": 0.48, "spread": 0.48, "choctaw": 0.46, "bite": 0.44, "chahta": 0.52}},
-                            {"type": "oromo", "level": 0.44, "oromo": {"kind": "ulullee", "borana": 0.30, "sustain": 0.46, "spread": 0.48, "oromo": 0.46, "acacia": 0.52, "bite": 0.44}},
+                            {"type": "taino", "level": 0.56, "taino": {"kind": "guayo", "boriken": 0.30, "sustain": 0.48, "spread": 0.48, "taino": 0.46, "bite": 0.44, "areito": 0.52}},
+                            {"type": "zapotec", "level": 0.44, "zapotec": {"kind": "carrizo", "oaxaca": 0.30, "sustain": 0.46, "spread": 0.48, "zapotec": 0.46, "copal": 0.52, "bite": 0.44}},
                         ],
                         "amp": "a=3ms d=130ms s=0.90 r=62ms",
                     },
@@ -671,15 +671,15 @@ def build_song() -> dict:
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-bunun-lalik-shuar-kaer",
+                "name": "razor-zapotec-carrizo-pohnpei-pwil",
                 "gain": "-4.2dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "bunun-lalik",
+                    "extends": "zapotec-carrizo",
                     "synth": {
                         "layers": [
-                            {"type": "bunun", "level": 0.58, "bunun": {"kind": "lalik", "yushan": 0.28, "sustain": 0.44, "spread": 0.48, "bunun": 0.46, "cypress": 0.54, "bite": 0.44}},
-                            {"type": "shuar", "level": 0.46, "shuar": {"kind": "kaer", "morona": 0.28, "sustain": 0.44, "spread": 0.48, "shuar": 0.46, "bite": 0.44, "upano": 0.54}},
+                            {"type": "zapotec", "level": 0.58, "zapotec": {"kind": "carrizo", "oaxaca": 0.28, "sustain": 0.44, "spread": 0.48, "zapotec": 0.46, "copal": 0.54, "bite": 0.44}},
+                            {"type": "pohnpei", "level": 0.46, "pohnpei": {"kind": "pwil", "sokehs": 0.28, "sustain": 0.44, "spread": 0.48, "pohnpei": 0.46, "bite": 0.44, "nanmadol": 0.54}},
                         ],
                         "amp": "a=3ms d=125ms s=0.88 r=62ms",
                     },
@@ -748,16 +748,16 @@ def build_song() -> dict:
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-bunun-latuk-oromo-kirara-sumpecho",
+                "name": "razor-taino-fotuto-zapotec-teponaztle-sumpecho",
                 "gain": "-2.8dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
                 "patch": {
-                    "extends": "bunun-latuk",
+                    "extends": "zapotec-teponaztle",
                     "synth": {
                         "layers": [
-                            {"type": "bunun", "level": 0.52, "bunun": {"kind": "latuk", "yushan": 0.28, "sustain": 0.42, "spread": 0.46, "bunun": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "cypress": 0.54, "bite": 0.40}},
-                            {"type": "oromo", "level": 0.44, "oromo": {"kind": "kirara", "borana": 0.46, "sustain": 0.42, "spread": 0.44, "oromo": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "acacia": 0.54, "bite": 0.40}},
+                            {"type": "taino", "level": 0.52, "taino": {"kind": "fotuto", "boriken": 0.28, "sustain": 0.42, "spread": 0.46, "taino": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "areito": 0.54}},
+                            {"type": "zapotec", "level": 0.44, "zapotec": {"kind": "teponaztle", "oaxaca": 0.46, "sustain": 0.42, "spread": 0.44, "zapotec": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "copal": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=3ms d=165ms s=0.58 r=180ms",
                     },
