@@ -1,0 +1,41 @@
+{
+ "about": "Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 The Returning Stair v72 (track stair-makonde-njuga-selkup-tyldy): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.9dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "makonde": {
+     "bite": 0.46,
+     "kind": "njuga",
+     "makonde": 0.54,
+     "ruvuma": 0.58
+    },
+    "type": "makonde"
+   },
+   {
+    "level": 0.46,
+    "selkup": {
+     "bite": 0.56,
+     "kind": "tyldy",
+     "spread": 0.54
+    },
+    "type": "selkup"
+   }
+  ]
+ }
+}

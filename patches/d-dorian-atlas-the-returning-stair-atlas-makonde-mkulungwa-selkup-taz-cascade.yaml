@@ -1,0 +1,40 @@
+{
+ "about": "Southern Tanzania Makonde taut single-headed wooden lead drum (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 The Returning Stair v72 (track atlas-makonde-mkulungwa-selkup-taz-cascade): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "makonde": {
+     "kind": "mkulungwa",
+     "makonde": 0.56,
+     "ruvuma": 0.54
+    },
+    "type": "makonde"
+   },
+   {
+    "level": 0.46,
+    "selkup": {
+     "bite": 0.56,
+     "kind": "taz",
+     "spread": 0.54
+    },
+    "type": "selkup"
+   }
+  ]
+ }
+}

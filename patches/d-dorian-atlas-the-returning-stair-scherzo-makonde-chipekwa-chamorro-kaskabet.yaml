@@ -1,0 +1,41 @@
+{
+ "about": "Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 The Returning Stair v72 (track scherzo-makonde-chipekwa-chamorro-kaskabet): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "makonde": {
+     "bite": 0.46,
+     "kind": "chipekwa",
+     "makonde": 0.56,
+     "ruvuma": 0.54
+    },
+    "type": "makonde"
+   },
+   {
+    "chamorro": {
+     "bite": 0.56,
+     "kind": "kaskabet",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "chamorro"
+   }
+  ]
+ }
+}

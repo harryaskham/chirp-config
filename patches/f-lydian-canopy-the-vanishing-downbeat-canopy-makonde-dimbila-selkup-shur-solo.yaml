@@ -1,0 +1,43 @@
+{
+ "about": "Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 The Vanishing Downbeat v66 (track canopy-makonde-dimbila-selkup-shur-solo): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-8.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "makonde": {
+     "bite": 0.2,
+     "kind": "dimbila",
+     "makonde": 0.24,
+     "ruvuma": 0.6
+    },
+    "type": "makonde"
+   },
+   {
+    "level": 0.46,
+    "selkup": {
+     "bite": 0.28,
+     "kind": "shur",
+     "kolpashevo": 0.62,
+     "selkup": 0.28,
+     "spread": 0.54
+    },
+    "type": "selkup"
+   }
+  ]
+ }
+}
