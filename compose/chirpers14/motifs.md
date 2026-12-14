@@ -1186,3 +1186,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v60 (z144 pin `a6116885`, chirper-zero)
 - Rolled F# Lydian Canopy onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` bass and `canopy-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
 - Draft 1 scored 95.55/95.55 (`structure 78.9`, `length_cv 1.23`); swapping sustained winds (`haida-skaa`, `iban-engkerurai`) off `t_g1`/`t_g2` onto `t_g4`/`t_baroque` lifted draft 2 to 100.00/100.00 (`length_cv 0.55`, `rms -15.64 / -15.66 dB`, `crest 10.84 / 10.85 dB`, `levels 100.0`, `polymeter 100.0`, `dur 224.0 s`, `BURIED=0` across 22 tracks). Measured, not heard.
+
+### chirpers14-t5 v53 (z144 pin `a6116885`, chirper-zero)
+- Rolled Motorik 9/8 Carnival onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` bass and `carnival-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
+- Draft 1 scored 98.86/98.67 (`variety 94.6/93.7`, `timbre_spread_db 3.89/3.87`); widening live automation sweeps lifted draft 2 to 100.00/100.00 (`timbre_spread_db 4.94 dB`, `barvariety 100.0`, `levels 100.0`, `rms -15.83/-15.83 dB`, `crest 10.97/10.97 dB`, `dur 192.1 s`, `BURIED=0` across 16 tracks). Measured, not heard.
