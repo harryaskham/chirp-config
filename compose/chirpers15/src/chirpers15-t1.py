@@ -684,10 +684,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t1 v43 on live z146 (pin 44cbbb78): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z146 ensembles — pohnpei, taino, and zapotec — with calibrated "
-            "zapotec-* library extends filtered through vinylradio, mediumwave, walkie, and "
-            "warpedvinyl dust with zero vocals and zero legacy z145 layers."
+            "Crooked Wax t1 v44 on live z147 (pin a7066520): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z147 ensembles — warao, kuna, and chewa — with calibrated "
+            "chewa-* library extends filtered through vinylradio, mediumwave, walkie, and "
+            "warpedvinyl dust with zero vocals and zero legacy z146 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -830,16 +830,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-zapotec-caparazon-pohnpei-kating-vinylradio",
+                "name": "cobweb-chewa-ulimbe-warao-sekeseke-vinylradio",
                 "gain": "-12.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
                         "layers": [
-                            {"type": "zapotec", "level": 0.52, "zapotec": {"kind": "caparazon", "oaxaca": 0.32, "sustain": 0.38, "spread": 0.50, "zapotec": 0.46, "copal": 0.54, "bite": 0.40}},
-                            {"type": "pohnpei", "level": 0.40, "pohnpei": {"kind": "kating", "sokehs": 0.32, "sustain": 0.38, "spread": 0.48, "pohnpei": 0.46, "bite": 0.40, "nanmadol": 0.54}},
-                            {"type": "taino", "level": 0.34, "taino": {"kind": "guamo", "boriken": 0.32, "sustain": 0.38, "spread": 0.48, "taino": 0.46, "bite": 0.40, "areito": 0.54}},
+                            {"type": "chewa", "level": 0.52, "chewa": {"kind": "ulimbe", "lilongwe": 0.32, "sustain": 0.38, "spread": 0.50, "chewa": 0.46, "miombo": 0.54, "bite": 0.40}},
+                            {"type": "warao", "level": 0.40, "warao": {"kind": "sekeseke", "orinoco": 0.32, "sustain": 0.38, "spread": 0.48, "warao": 0.46, "bite": 0.40, "amacuro": 0.54}},
+                            {"type": "kuna", "level": 0.34, "kuna": {"kind": "supe", "gunayala": 0.32, "sustain": 0.38, "spread": 0.48, "kuna": 0.46, "bite": 0.40, "burui": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=135ms",
                     },
@@ -873,15 +873,15 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-taino-guayo-zapotec-carrizo-chop",
+                "name": "cobweb-kuna-kuli-chewa-bangwe-chop",
                 "gain": "-9.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "zapotec-carrizo",
+                    "extends": "chewa-bangwe",
                     "synth": {
                         "layers": [
-                            {"type": "taino", "level": 0.54, "taino": {"kind": "guayo", "boriken": 0.28, "sustain": 0.38, "spread": 0.52, "taino": 0.46, "bite": 0.42, "areito": 0.54}},
-                            {"type": "zapotec", "level": 0.36, "zapotec": {"kind": "carrizo", "oaxaca": 0.28, "sustain": 0.38, "spread": 0.52, "zapotec": 0.44, "copal": 0.54, "bite": 0.42}},
+                            {"type": "kuna", "level": 0.54, "kuna": {"kind": "kuli", "gunayala": 0.28, "sustain": 0.38, "spread": 0.52, "kuna": 0.46, "bite": 0.42, "burui": 0.54}},
+                            {"type": "chewa", "level": 0.36, "chewa": {"kind": "bangwe", "lilongwe": 0.28, "sustain": 0.38, "spread": 0.52, "chewa": 0.44, "miombo": 0.54, "bite": 0.42}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=125ms",
                     },
@@ -894,15 +894,15 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-zapotec-teponaztle-pohnpei-sakau-mediumwave",
+                "name": "cobweb-chewa-mbalule-warao-muhusemoi-mediumwave",
                 "gain": "-11.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "zapotec-teponaztle",
+                    "extends": "chewa-mbalule",
                     "synth": {
                         "layers": [
-                            {"type": "zapotec", "level": 0.54, "zapotec": {"kind": "teponaztle", "oaxaca": 0.30, "sustain": 0.40, "spread": 0.54, "zapotec": 0.46, "copal": 0.54, "bite": 0.42}},
-                            {"type": "pohnpei", "level": 0.40, "pohnpei": {"kind": "sakau", "sokehs": 0.30, "sustain": 0.38, "spread": 0.54, "pohnpei": 0.46, "bite": 0.42, "nanmadol": 0.54}},
+                            {"type": "chewa", "level": 0.54, "chewa": {"kind": "mbalule", "lilongwe": 0.30, "sustain": 0.40, "spread": 0.54, "chewa": 0.46, "miombo": 0.54, "bite": 0.42}},
+                            {"type": "warao", "level": 0.40, "warao": {"kind": "muhusemoi", "orinoco": 0.30, "sustain": 0.38, "spread": 0.54, "warao": 0.46, "bite": 0.42, "amacuro": 0.54}},
                         ],
                         "amp": "a=3ms d=115ms s=0.68 r=135ms",
                     },
@@ -939,15 +939,15 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-zapotec-chirimia-pohnpei-pwil-walkie",
+                "name": "cobweb-chewa-chitoliro-warao-isimoi-walkie",
                 "gain": "-9.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
                         "layers": [
-                            {"type": "zapotec", "level": 0.54, "zapotec": {"kind": "chirimia", "oaxaca": 0.28, "sustain": 0.38, "spread": 0.54, "zapotec": 0.46, "copal": 0.54, "bite": 0.42}},
-                            {"type": "pohnpei", "level": 0.40, "pohnpei": {"kind": "pwil", "sokehs": 0.28, "sustain": 0.38, "spread": 0.52, "pohnpei": 0.46, "bite": 0.42, "nanmadol": 0.54}},
+                            {"type": "chewa", "level": 0.54, "chewa": {"kind": "chitoliro", "lilongwe": 0.28, "sustain": 0.38, "spread": 0.54, "chewa": 0.46, "miombo": 0.54, "bite": 0.42}},
+                            {"type": "warao", "level": 0.40, "warao": {"kind": "isimoi", "orinoco": 0.28, "sustain": 0.38, "spread": 0.52, "warao": 0.46, "bite": 0.42, "amacuro": 0.54}},
                         ],
                         "amp": "a=6ms d=80ms s=0.60 r=38ms",
                     },
@@ -962,15 +962,15 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-zapotec-chirimia-taino-fotuto-chop",
+                "name": "cobweb-chewa-chitoliro-kuna-tolo-chop",
                 "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
                         "layers": [
-                            {"type": "zapotec", "level": 0.52, "zapotec": {"kind": "chirimia", "oaxaca": 0.30, "sustain": 0.40, "spread": 0.54, "zapotec": 0.46, "copal": 0.52, "bite": 0.42}},
-                            {"type": "taino", "level": 0.44, "taino": {"kind": "fotuto", "boriken": 0.30, "sustain": 0.38, "spread": 0.54, "taino": 0.46, "bite": 0.42, "areito": 0.52}},
+                            {"type": "chewa", "level": 0.52, "chewa": {"kind": "chitoliro", "lilongwe": 0.30, "sustain": 0.40, "spread": 0.54, "chewa": 0.46, "miombo": 0.52, "bite": 0.42}},
+                            {"type": "kuna", "level": 0.44, "kuna": {"kind": "tolo", "gunayala": 0.30, "sustain": 0.38, "spread": 0.54, "kuna": 0.46, "bite": 0.42, "burui": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -1126,17 +1126,17 @@ def build_song() -> dict:
                 "score": t_hstab.finish(),
             },
             {
-                "name": "cobweb-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-dubchop",
+                "name": "cobweb-warao-ehuru-chewa-gunda-kuna-gammu-dubchop",
                 "gain": "-6.2dB",
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.26), (32, 0.62), (96, 0.72), (136, 0.78), (196, 0.66), (260, 0.30), (296, 0.20)])}},
                 "patch": {
-                    "extends": "zapotec-huehuetl",
+                    "extends": "chewa-gunda",
                     "synth": {
                         "layers": [
-                            {"type": "pohnpei", "level": 0.50, "pohnpei": {"kind": "aip", "sokehs": 0.46, "sustain": 0.38, "spread": 0.46, "pohnpei": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "nanmadol": 0.50}},
-                            {"type": "zapotec", "level": 0.44, "zapotec": {"kind": "huehuetl", "oaxaca": 0.46, "sustain": 0.38, "spread": 0.44, "zapotec": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "copal": 0.50, "bite": 0.40}},
-                            {"type": "taino", "level": 0.36, "taino": {"kind": "mayohuacan", "boriken": 0.46, "sustain": 0.38, "spread": 0.44, "taino": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "areito": 0.50}},
+                            {"type": "warao", "level": 0.50, "warao": {"kind": "ehuru", "orinoco": 0.46, "sustain": 0.38, "spread": 0.46, "warao": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "amacuro": 0.50}},
+                            {"type": "chewa", "level": 0.44, "chewa": {"kind": "gunda", "lilongwe": 0.46, "sustain": 0.38, "spread": 0.44, "chewa": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "miombo": 0.50, "bite": 0.40}},
+                            {"type": "kuna", "level": 0.36, "kuna": {"kind": "gammu", "gunayala": 0.46, "sustain": 0.38, "spread": 0.44, "kuna": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "burui": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
