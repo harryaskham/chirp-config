@@ -59,19 +59,19 @@ def glassharp_patch(kind: str, extra_fx: list | None = None) -> dict:
 
 
 
-def _P(kind, lvl=0.50, pohnpei=0.56, bite=0.58, nanmadol=0.58, sokehs=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    pv = {"value": pohnpei, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else pohnpei
-    return {"type": "pohnpei", "level": lvl, "pohnpei": {"kind": kind, "sokehs": sokehs, "sustain": sustain, "spread": spread, "pohnpei": pv, "bite": bite, "nanmadol": nanmadol}}
+def _W(kind, lvl=0.50, warao=0.56, bite=0.58, amacuro=0.58, orinoco=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    wv = {"value": warao, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else warao
+    return {"type": "warao", "level": lvl, "warao": {"kind": kind, "orinoco": orinoco, "sustain": sustain, "spread": spread, "warao": wv, "bite": bite, "amacuro": amacuro}}
 
 
-def _T(kind, lvl=0.50, taino=0.56, bite=0.58, areito=0.58, boriken=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": taino, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else taino
-    return {"type": "taino", "level": lvl, "taino": {"kind": kind, "boriken": boriken, "sustain": sustain, "spread": spread, "taino": tv, "bite": bite, "areito": areito}}
+def _K(kind, lvl=0.50, kuna=0.56, bite=0.58, burui=0.58, gunayala=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    kv = {"value": kuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else kuna
+    return {"type": "kuna", "level": lvl, "kuna": {"kind": kind, "gunayala": gunayala, "sustain": sustain, "spread": spread, "kuna": kv, "bite": bite, "burui": burui}}
 
 
-def _Z(kind, lvl=0.54, zapotec=0.55, copal=0.52, bite=0.44, oaxaca=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    zv = {"value": zapotec, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else zapotec
-    return {"type": "zapotec", "level": lvl, "zapotec": {"kind": kind, "oaxaca": oaxaca, "sustain": sustain, "spread": spread, "zapotec": zv, "copal": copal, "bite": bite}}
+def _C(kind, lvl=0.54, chewa=0.55, miombo=0.52, bite=0.44, lilongwe=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    cv = {"value": chewa, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else chewa
+    return {"type": "chewa", "level": lvl, "chewa": {"kind": kind, "lilongwe": lilongwe, "sustain": sustain, "spread": spread, "chewa": cv, "miombo": miombo, "bite": bite}}
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
@@ -703,11 +703,11 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape track 5 (v55, live z146 pin 44cbbb78): Carnival — Pohnpei, Taino & Zapotec — "
-            "Micronesian Pohnpei reef ensemble (aip, sakau, kating, pwil, pehi), Caribbean Taino "
-            "batey ceremonial ensemble (mayohuacan, guamo, fotuto, guayo, higuera), and Oaxaca "
-            "Isthmus Zapotec Sones Istmenos ensemble (huehuetl, teponaztle, caparazon, carrizo, "
-            "chirimia) with 5 calibrated zapotec-* library patches. Zero legacy or vocal layers."
+            "Demo Tape track 5 (v56, live z147 pin a7066520): Carnival — Warao, Kuna & Chewa — "
+            "Orinoco Delta Warao river ensemble (ehuru, sekeseke, muhusemoi, isimoi, hebu), "
+            "Guna Yala Kuna island ensemble (gammu, supe, tolo, kuli, nasisi), and Malawi "
+            "Central Plateau Chewa Gule Wamkulu ensemble (gunda, mbalule, ulimbe, bangwe, "
+            "chitoliro) with 5 calibrated chewa-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -720,165 +720,165 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "carnival-zapotec-carrizo-pohnpei-kating",
+                "name": "carnival-chewa-bangwe-warao-sekeseke",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (108, 0.94), (216, 0.10), (324, 0.92), (END, 0.12)])}},
                 "patch": {
-                    "extends": "zapotec-carrizo",
+                    "extends": "chewa-bangwe",
                     "synth": {
-                        "layers": [_Z("carrizo", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _P("kating", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("bangwe", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "carnival-zapotec-chirimia-taino-fotuto",
+                "name": "carnival-chewa-chitoliro-kuna-tolo",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.10), (117, 0.92), (225, 0.12), (333, 0.94), (END, 0.10)])}},
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
-                        "layers": [_Z("chirimia", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _T("fotuto", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("chitoliro", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _K("tolo", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "carnival-zapotec-teponaztle-pohnpei-pwil",
+                "name": "carnival-chewa-mbalule-warao-isimoi",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "zapotec-teponaztle",
+                    "extends": "chewa-mbalule",
                     "synth": {
-                        "layers": [_Z("teponaztle", 0.54, 0.58, 0.56, 0.46), _P("pwil", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("mbalule", 0.54, 0.58, 0.56, 0.46), _W("isimoi", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "carnival-zapotec-caparazon-taino-guayo",
+                "name": "carnival-chewa-ulimbe-kuna-kuli",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
-                        "layers": [_Z("caparazon", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _T("guayo", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("ulimbe", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _K("kuli", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "carnival-zapotec-huehuetl-pohnpei-aip-taino-mayohuacan",
+                "name": "carnival-chewa-gunda-warao-ehuru-kuna-gammu",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "zapotec-huehuetl",
+                    "extends": "chewa-gunda",
                     "synth": {
-                        "layers": [_Z("huehuetl", 0.52, 0.52, 0.58, 0.46), _P("aip", 0.44, 0.54, 0.56, 0.58), _T("mayohuacan", 0.42, 0.54, 0.54, 0.58)],
+                        "layers": [_C("gunda", 0.52, 0.52, 0.58, 0.46), _W("ehuru", 0.44, 0.54, 0.56, 0.58), _K("gammu", 0.42, 0.54, 0.54, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "carnival-zapotec-chirimia-pohnpei-pehi-cascade",
+                "name": "carnival-chewa-chitoliro-warao-hebu-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (260, 0.14), (END, 0.12)])}},
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
-                        "layers": [_Z("chirimia", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _P("pehi", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_C("chitoliro", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _W("hebu", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "carnival-zapotec-carrizo-taino-guayo-solo",
+                "name": "carnival-chewa-bangwe-kuna-kuli-solo",
                 "pan": -0.32,
                 "gain": "-0.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.06), (140, 0.92), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "zapotec-carrizo",
+                    "extends": "chewa-bangwe",
                     "synth": {
-                        "layers": [_Z("carrizo", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _T("guayo", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_C("bangwe", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _K("kuli", 0.48, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "carnival-zapotec-huehuetl-pohnpei-aip",
+                "name": "carnival-chewa-gunda-warao-ehuru",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "zapotec-huehuetl",
+                    "extends": "chewa-gunda",
                     "synth": {
-                        "layers": [_Z("huehuetl", 0.54, 0.52, 0.58, 0.46), _P("aip", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_C("gunda", 0.54, 0.52, 0.58, 0.46), _W("ehuru", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "carnival-zapotec-teponaztle-taino-guamo",
+                "name": "carnival-chewa-mbalule-kuna-supe",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
-                    "extends": "zapotec-teponaztle",
+                    "extends": "chewa-mbalule",
                     "synth": {
-                        "layers": [_Z("teponaztle", 0.54, 0.54, 0.58, 0.46), _T("guamo", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_C("mbalule", 0.54, 0.54, 0.58, 0.46), _K("supe", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "carnival-pohnpei-pehi-taino-higuera-shimmer",
+                "name": "carnival-warao-hebu-kuna-nasisi-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("pehi", 0.54, 0.56, 0.56, 0.58), _T("higuera", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_W("hebu", 0.54, 0.56, 0.56, 0.58), _K("nasisi", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "carnival-pohnpei-sakau-taino-mayohuacan",
+                "name": "carnival-warao-muhusemoi-kuna-gammu",
                 "pan": 0.42,
                 "gain": "+1.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("sakau", 0.54, 0.54, 0.56, 0.58), _T("mayohuacan", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_W("muhusemoi", 0.54, 0.54, 0.56, 0.58), _K("gammu", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "carnival-pohnpei-aip-taino-mayohuacan",
+                "name": "carnival-warao-ehuru-kuna-gammu",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("aip", 0.56, 0.52, 0.54, 0.58), _T("mayohuacan", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_W("ehuru", 0.56, 0.52, 0.54, 0.58), _K("gammu", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "carnival-bass-pohnpei-aip-taino-mayohuacan",
+                "name": "carnival-bass-warao-ehuru-kuna-gammu",
                 "pan": 0.0,
                 "gain": "-3.6dB",
                 "patch": {
@@ -886,8 +886,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _P("aip", 0.34, 0.52, 0.50, 0.58),
-                            _T("mayohuacan", 0.34, 0.52, 0.50, 0.58),
+                            _W("ehuru", 0.34, 0.52, 0.50, 0.58),
+                            _K("gammu", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -895,29 +895,29 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "carnival-zapotec-caparazon-pohnpei-kating-duel",
+                "name": "carnival-chewa-ulimbe-warao-sekeseke-duel",
                 "pan": -0.24,
                 "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_Z("caparazon", 0.54, 0.56, 0.54, 0.44), _P("kating", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("ulimbe", 0.54, 0.56, 0.54, 0.44), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=175ms s=0.76 r=165ms",
                     },
                 },
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-zapotec-caparazon-pohnpei-pwil-taino-guayo-sde",
+                "name": "carnival-chewa-ulimbe-warao-isimoi-kuna-kuli-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (72, 0.76), (144, 0.82), (216, 0.28), (288, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
                         "layers": [
-                            _Z("caparazon", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _P("pwil", 0.46, 0.56, 0.54, 0.58),
-                            _T("guayo", 0.42, 0.56, 0.52, 0.58),
+                            _C("ulimbe", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _W("isimoi", 0.46, 0.56, 0.54, 0.58),
+                            _K("kuli", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
