@@ -1,0 +1,61 @@
+{
+ "about": "Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v45 (track velvet-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-8.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.48,
+    "selkup": {
+     "bite": 0.12,
+     "kind": "shur",
+     "kolpashevo": 0.48,
+     "narym": 0.28,
+     "selkup": 0.2,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "type": "selkup"
+   },
+   {
+    "level": 0.36,
+    "makonde": {
+     "bite": 0.1,
+     "kind": "dimbila",
+     "makonde": 0.2,
+     "mueda": 0.28,
+     "ruvuma": 0.48,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "type": "makonde"
+   },
+   {
+    "chamorro": {
+     "bite": 0.12,
+     "chamorro": 0.18,
+     "hagatna": 0.28,
+     "kind": "kaskabet",
+     "latte": 0.46,
+     "spread": 0.52,
+     "sustain": 0.36
+    },
+    "level": 0.16,
+    "type": "chamorro"
+   }
+  ]
+ }
+}
