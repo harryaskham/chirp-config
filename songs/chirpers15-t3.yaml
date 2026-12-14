@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t3 v42 on live z147 (pin a7066520): strictly instrumental wonky UK hip-hop showcasing all 3 live z147 ensembles \u2014 warao, kuna, and chewa \u2014 with calibrated chewa-* library extends filtered through vinylradio, mediumwave, dubcast, and warpedvinyl dust with zero vocals and zero legacy z146 layers.",
+  "about": "Crooked Wax t3 v43 on live z148 (pin d0296c80): strictly instrumental wonky UK hip-hop showcasing all 3 live z148 ensembles \u2014 tikuna, tlingit, and ovambo (all 15/15 modes) \u2014 with calibrated ovambo-* library extends filtered through vinylradio, mediumwave, dubcast, and warpedvinyl dust with zero vocals and zero legacy z147 layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -320,50 +320,50 @@
       "score": "B3,D4,F#4,A4/0.95b@0.52 R/4.05b A3,C#4,E4,G#4/0.95b@0.52 R/4.05b G3,B3,D4,F#4/0.95b@0.52 R/4.05b F#3,A3,C#4,E4/0.95b@0.52 R/4.05b B3,D4,F#4,A4/0.95b@0.52 R/4.05b E3,G#3,B3,D4/0.95b@0.52 R/6.55b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/11.64b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/159.14b B3,D4,F#4,A4/1.1b@0.46 R/3.9b A3,C#4,E4,G#4/1.1b@0.36 R/3.9b G3,B3,D4,F#4/1.1b@0.26 R/16.9b"
     },
     {
-      "name": "velvet-chewa-ulimbe-warao-sekeseke-vinylradio",
-      "gain": "-11.4dB",
+      "name": "velvet-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio",
+      "gain": "-12.6dB",
       "pan": 0.18,
       "patch": {
-        "extends": "chewa-ulimbe",
+        "extends": "ovambo-oshandja",
         "synth": {
           "layers": [
             {
-              "type": "chewa",
+              "type": "ovambo",
               "level": 0.52,
-              "chewa": {
-                "kind": "ulimbe",
-                "lilongwe": 0.32,
+              "ovambo": {
+                "kind": "oshandja",
+                "ondangwa": 0.32,
                 "sustain": 0.4,
                 "spread": 0.5,
-                "chewa": 0.46,
-                "miombo": 0.54,
+                "ovambo": 0.46,
+                "marula": 0.54,
                 "bite": 0.4
               }
             },
             {
-              "type": "warao",
+              "type": "tikuna",
               "level": 0.4,
-              "warao": {
-                "kind": "sekeseke",
-                "orinoco": 0.32,
+              "tikuna": {
+                "kind": "toru",
+                "leticia": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "warao": 0.46,
+                "tikuna": 0.46,
                 "bite": 0.4,
-                "amacuro": 0.54
+                "pelazon": 0.54
               }
             },
             {
-              "type": "kuna",
+              "type": "tlingit",
               "level": 0.34,
-              "kuna": {
-                "kind": "supe",
-                "gunayala": 0.32,
+              "tlingit": {
+                "kind": "yaakw",
+                "klukwan": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "kuna": 0.46,
+                "tlingit": 0.46,
                 "bite": 0.4,
-                "burui": 0.54
+                "kooeex": 0.54
               }
             }
           ],
@@ -408,37 +408,50 @@
       "score": "R/35.56b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/7.48b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/109.48b F#4/0.48b@0.68 R/7.52b G#4/0.48b@0.68 R/7.52b D4/0.48b@0.68 R/8.2b C#4/0.48b@0.68 R/7.52b A#4/0.48b@0.68 R/7.52b F#4/0.48b@0.68 R/29.28b"
     },
     {
-      "name": "velvet-kuna-kuli-chewa-bangwe-chop",
+      "name": "velvet-tlingit-kux-ovambo-okambu-tikuna-nguta-chop",
       "gain": "-10.4dB",
       "pan": 0.26,
       "patch": {
-        "extends": "chewa-bangwe",
+        "extends": "ovambo-okambu",
         "synth": {
           "layers": [
             {
-              "type": "kuna",
-              "level": 0.54,
-              "kuna": {
-                "kind": "kuli",
-                "gunayala": 0.28,
+              "type": "tlingit",
+              "level": 0.48,
+              "tlingit": {
+                "kind": "kux",
+                "klukwan": 0.28,
                 "sustain": 0.42,
                 "spread": 0.54,
-                "kuna": 0.2,
+                "tlingit": 0.2,
                 "bite": 0.12,
-                "burui": 0.48
+                "kooeex": 0.48
               }
             },
             {
-              "type": "chewa",
+              "type": "ovambo",
               "level": 0.36,
-              "chewa": {
-                "kind": "bangwe",
-                "lilongwe": 0.28,
+              "ovambo": {
+                "kind": "okambu",
+                "ondangwa": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "chewa": 0.2,
-                "miombo": 0.48,
+                "ovambo": 0.2,
+                "marula": 0.48,
                 "bite": 0.1
+              }
+            },
+            {
+              "type": "tikuna",
+              "level": 0.16,
+              "tikuna": {
+                "kind": "nguta",
+                "leticia": 0.28,
+                "sustain": 0.36,
+                "spread": 0.52,
+                "tikuna": 0.18,
+                "bite": 0.12,
+                "pelazon": 0.46
               }
             }
           ],
@@ -454,37 +467,37 @@
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/110.104b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "velvet-chewa-mbalule-warao-muhusemoi-mediumwave",
+      "name": "velvet-ovambo-ekola-tikuna-weki-mediumwave",
       "gain": "-12.6dB",
       "pan": -0.16,
       "patch": {
-        "extends": "chewa-mbalule",
+        "extends": "ovambo-ekola",
         "synth": {
           "layers": [
             {
-              "type": "chewa",
-              "level": 0.54,
-              "chewa": {
-                "kind": "mbalule",
-                "lilongwe": 0.3,
+              "type": "ovambo",
+              "level": 0.46,
+              "ovambo": {
+                "kind": "ekola",
+                "ondangwa": 0.3,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "chewa": 0.46,
-                "miombo": 0.54,
-                "bite": 0.42
+                "ovambo": 0.44,
+                "marula": 0.54,
+                "bite": 0.4
               }
             },
             {
-              "type": "warao",
-              "level": 0.4,
-              "warao": {
-                "kind": "muhusemoi",
-                "orinoco": 0.3,
+              "type": "tikuna",
+              "level": 0.34,
+              "tikuna": {
+                "kind": "weki",
+                "leticia": 0.3,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "warao": 0.44,
-                "bite": 0.42,
-                "amacuro": 0.54
+                "tikuna": 0.42,
+                "bite": 0.4,
+                "pelazon": 0.54
               }
             }
           ],
@@ -530,37 +543,37 @@
       "score": "R/136b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/80.4b"
     },
     {
-      "name": "velvet-chewa-chitoliro-kuna-tolo-dubcast",
-      "gain": "-9.8dB",
+      "name": "velvet-ovambo-ohiva-tlingit-taku-dubcast",
+      "gain": "-11.0dB",
       "pan": 0.22,
       "patch": {
-        "extends": "chewa-chitoliro",
+        "extends": "ovambo-ohiva",
         "synth": {
           "layers": [
             {
-              "type": "chewa",
+              "type": "ovambo",
               "level": 0.56,
-              "chewa": {
-                "kind": "chitoliro",
-                "lilongwe": 0.3,
+              "ovambo": {
+                "kind": "ohiva",
+                "ondangwa": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "chewa": 0.72,
-                "miombo": 0.56,
+                "ovambo": 0.72,
+                "marula": 0.56,
                 "bite": 0.48
               }
             },
             {
-              "type": "kuna",
+              "type": "tlingit",
               "level": 0.46,
-              "kuna": {
-                "kind": "tolo",
-                "gunayala": 0.3,
+              "tlingit": {
+                "kind": "taku",
+                "klukwan": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "kuna": 0.72,
+                "tlingit": 0.72,
                 "bite": 0.48,
-                "burui": 0.56
+                "kooeex": 0.56
               }
             }
           ],
@@ -719,37 +732,50 @@
       "score": "R/94b B4,F#5/3b@0.46 R/9b C#5,G#5/3b@0.46 R/9b A4,E5/3b@0.46 R/9b B4,D5/2.6b@0.46 R/111.4b B4,F#5/7.5b@0.22 R/20.5b"
     },
     {
-      "name": "velvet-chewa-bangwe-warao-isimoi-chop",
+      "name": "velvet-ovambo-okambu-tikuna-yuri-tlingit-sheish-chop",
       "gain": "+12.0dB",
       "pan": 0.24,
       "patch": {
-        "extends": "chewa-bangwe",
+        "extends": "ovambo-okambu",
         "synth": {
           "layers": [
             {
-              "type": "chewa",
-              "level": 0.54,
-              "chewa": {
-                "kind": "bangwe",
-                "lilongwe": 0.28,
+              "type": "ovambo",
+              "level": 0.5,
+              "ovambo": {
+                "kind": "okambu",
+                "ondangwa": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "chewa": 0.18,
-                "miombo": 0.46,
+                "ovambo": 0.18,
+                "marula": 0.46,
                 "bite": 0.1
               }
             },
             {
-              "type": "warao",
-              "level": 0.42,
-              "warao": {
-                "kind": "isimoi",
-                "orinoco": 0.28,
+              "type": "tikuna",
+              "level": 0.38,
+              "tikuna": {
+                "kind": "yuri",
+                "leticia": 0.28,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "warao": 0.18,
+                "tikuna": 0.18,
                 "bite": 0.12,
-                "amacuro": 0.46
+                "pelazon": 0.46
+              }
+            },
+            {
+              "type": "tlingit",
+              "level": 0.16,
+              "tlingit": {
+                "kind": "sheish",
+                "klukwan": 0.28,
+                "sustain": 0.36,
+                "spread": 0.5,
+                "tlingit": 0.18,
+                "bite": 0.12,
+                "kooeex": 0.46
               }
             }
           ],
@@ -809,7 +835,7 @@
       "score": "R/35.25b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/8.87b G#2/0.85b@0.48 R/11.15b B2/0.85b@0.48 R/11.15b F#2/0.85b@0.48 R/74.4b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b A2/0.38b@0.52 R/28.87b"
     },
     {
-      "name": "velvet-warao-ehuru-chewa-gunda-kuna-gammu-swampchop",
+      "name": "velvet-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-swampchop",
       "gain": "-6.6dB",
       "pan": 0.24,
       "auto": {
@@ -847,18 +873,18 @@
         }
       },
       "patch": {
-        "extends": "chewa-gunda",
+        "extends": "ovambo-ontunda",
         "synth": {
           "layers": [
             {
-              "type": "warao",
+              "type": "tikuna",
               "level": 0.5,
-              "warao": {
-                "kind": "ehuru",
-                "orinoco": 0.46,
+              "tikuna": {
+                "kind": "tutu",
+                "leticia": 0.46,
                 "sustain": 0.38,
                 "spread": 0.46,
-                "warao": {
+                "tikuna": {
                   "value": 0.24,
                   "mod": [
                     {
@@ -868,18 +894,18 @@
                   ]
                 },
                 "bite": 0.42,
-                "amacuro": 0.5
+                "pelazon": 0.5
               }
             },
             {
-              "type": "chewa",
+              "type": "ovambo",
               "level": 0.44,
-              "chewa": {
-                "kind": "gunda",
-                "lilongwe": 0.46,
+              "ovambo": {
+                "kind": "ontunda",
+                "ondangwa": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "chewa": {
+                "ovambo": {
                   "value": 0.22,
                   "mod": [
                     {
@@ -888,19 +914,19 @@
                     }
                   ]
                 },
-                "miombo": 0.5,
+                "marula": 0.5,
                 "bite": 0.4
               }
             },
             {
-              "type": "kuna",
+              "type": "tlingit",
               "level": 0.36,
-              "kuna": {
-                "kind": "gammu",
-                "gunayala": 0.46,
+              "tlingit": {
+                "kind": "gaaw",
+                "klukwan": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "kuna": {
+                "tlingit": {
                   "value": 0.22,
                   "mod": [
                     {
@@ -910,7 +936,7 @@
                   ]
                 },
                 "bite": 0.4,
-                "burui": 0.5
+                "kooeex": 0.5
               }
             }
           ],
@@ -957,7 +983,7 @@
       "filter kind=peak cutoff=72Hz q=1.25 gain=-5.6dB",
       "filter kind=peak cutoff=165Hz q=0.90 gain=-4.8dB",
       "filter kind=peak cutoff=342Hz q=1.20 gain=-11.2dB",
-      "filter kind=peak cutoff=740Hz q=0.85 gain=-11.2dB",
+      "filter kind=peak cutoff=740Hz q=0.85 gain=-11.8dB",
       "filter kind=peak cutoff=1250Hz q=1.00 gain=-8.2dB",
       "filter kind=peak cutoff=3400Hz q=0.90 gain=-14.2dB",
       "filter kind=highshelf cutoff=2800Hz gain=-7.2dB",
