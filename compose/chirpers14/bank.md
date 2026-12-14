@@ -27,7 +27,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `d-dorian-atlas-fjord-savanna-scherzo-tikuna-toru-ovambo-ekola` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-toru-ovambo-ekola) |  |
 | `d-dorian-atlas-fjord-savanna-scherzo-tikuna-tutu-ovambo-ontunda` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-tutu-ovambo-ontunda) |  |
 | `d-dorian-atlas-fjord-savanna-scherzo-tikuna-yuri-tlingit-kux` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-yuri-tlingit-kux) |  |
-| `ehuru-gammu-yard-valley_sanctuary_sine` | Ehuru & Gammu Yard v55 (track valley_sanctuary_sine) |  |
 | `f-lydian-canopy-fjord-savanna-canopy-bass-tikuna-tutu-tlingit-gaaw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-bass-tikuna-tutu-tlingit-gaaw) |  |
 | `f-lydian-canopy-fjord-savanna-canopy-kit-compex` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `f-lydian-canopy-fjord-savanna-canopy-ovambo-ekola-tlingit-sheish-cascade` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ekola-tlingit-sheish-cascade) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
@@ -66,7 +65,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-weki-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-weki-tlingit-gaaw) |  |
 | `fjord-savanna-dub-sde-3000-polyrhythm-dub-tlingit-taku-tikuna-toru` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tlingit-taku-tikuna-toru) |  |
 | `fjord-savanna-dub-sde-3000-polyrhythm-twostep-ovambo-okambu-tlingit-kux-solo` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track twostep-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `isimoi-kuli-drift-valley_wholetone_sine` | Isimoi & Kuli Drift v35 (track valley_wholetone_sine) |  |
 | `motorik-9-8-carnival-fjord-savanna-carnival-bass-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-bass-tikuna-tutu-tlingit-gaaw) |  |
 | `motorik-9-8-carnival-fjord-savanna-carnival-kit-compex` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ekola-tikuna-yuri` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ekola-tikuna-yuri) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
@@ -83,5 +81,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-nguta-tlingit-sheish-shimmer` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-nguta-tlingit-sheish-shimmer) |  |
 | `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-tutu-tlingit-gaaw) |  |
 | `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-weki-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-weki-tlingit-gaaw) |  |
-| `muhusemoi-tolo-rondo-midnight_phrygian_sine_halo` | Muhusemoi & Tolo Rondo v39 (track midnight_phrygian_sine_halo) |  |
-| `sekeseke-supe-coast-valley_cdorian_sine` | Sekeseke & Supe Coast v47 (track valley_cdorian_sine) |  |
+| `toru-yaakw-coast-valley_cdorian_sine` | Toru & Yaakw Coast v48 (track valley_cdorian_sine) |  |
+| `tutu-gaaw-yard-valley_sanctuary_sine` | Tutu & Gaaw Yard v56 (track valley_sanctuary_sine) |  |
+| `weki-taku-rondo-midnight_phrygian_sine_halo` | Weki & Taku Rondo v40 (track midnight_phrygian_sine_halo) |  |
+| `yuri-kux-drift-valley_wholetone_sine` | Yuri & Kux Drift v36 (track valley_wholetone_sine) |  |
