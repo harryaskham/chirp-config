@@ -657,3 +657,16 @@ All 15 Chamorro, Makonde and Selkup modes. Six references carry five calibrated 
 gains before the track effects. Seeds 0 and 11 scored 100.00 and passed 7/7 dynamics
 checks each. No buried parts across 20 tracks in the first 120 seconds.
 Separate polymeter detail: 47.5 / 28.9. Measured, not heard.
+
+### t5 v45 — Bramble & Brass: the missing note (z150, `491252fc`)
+
+At the beat switch the tangent piano asks a six-note question. A belembao on the left
+and a melodica on the right play its pitches and uneven gaps backwards. The first
+reply drops its opening note, the second drops its second note, and the gap travels
+to the end. The seventh answer restores all six notes, starting on the right.
+
+All 36 reply notes checked for pitch, timing and side. All 15 Chamorro, Makonde and
+Selkup modes, with five Makonde patch gains inherited across six references. Seeds
+0 and 11 each scored 100.00 and passed 7/7 dynamics checks. No buried parts across
+20 tracks in the first 120 seconds. Separate polymeter detail: 0.0 / 0.0.
+Measured, not heard.

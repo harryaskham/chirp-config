@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t5 v44 on live z149 (pin 772f42f4): strictly instrumental wonky UK hip-hop showcasing all 3 live z149 ensembles \u2014 rapanui, khmu, and palau (all 15/15 modes) \u2014 with calibrated khmu-* library extends filtered through piratefm, walkie, dubcast, and warpedvinyl dust with zero vocals and zero legacy z148 layers.",
+  "about": "Crooked Wax t5 v45 on z150 pin 491252fc. A musical bow and melodica pass a reversed piano phrase between them. The missing attack moves through six slots, then the seventh reply restores the entire phrase. Instrumental UK hip-hop, fifteen Chamorro, Makonde and Selkup modes, five Makonde gains.",
   "event_stable": true,
   "tempo": [
     {
@@ -182,68 +182,42 @@
               }
             },
             {
-              "type": "caucasus",
-              "level": 0.34,
-              "caucasus": {
-                "kind": "dhol",
-                "gorge": 0.48,
-                "sustain": 0.62,
-                "spread": 0.6,
-                "mugham": 0.42,
-                "bite": 0.72,
-                "wood": 0.76
+              "type": "makonde",
+              "level": 0.42,
+              "makonde": {
+                "kind": "lipiko",
+                "mueda": 0.24,
+                "sustain": 0.3,
+                "spread": 0.52,
+                "makonde": 0.48,
+                "bite": 0.6,
+                "ruvuma": 0.54
               }
             },
             {
-              "type": "smyrna",
+              "type": "selkup",
               "level": 0.38,
-              "smyrna": {
-                "kind": "toumbeleki",
-                "cafe": 0.22,
-                "sustain": 0.32,
+              "selkup": {
+                "kind": "pyngyr",
+                "narym": 0.22,
+                "sustain": 0.3,
                 "spread": 0.52,
-                "taxim": 0.52,
+                "selkup": 0.46,
                 "bite": 0.52,
-                "cedar": 0.54
+                "kolpashevo": 0.52
               }
             },
             {
-              "type": "dabke",
-              "level": 0.36,
-              "dabke": {
-                "kind": "tablbaladi",
-                "levant": 0.22,
-                "sustain": 0.32,
-                "spread": 0.52,
-                "maqam": 0.52,
-                "bite": 0.52,
-                "cane": 0.54
-              }
-            },
-            {
-              "type": "baloch",
-              "level": 0.36,
-              "baloch": {
-                "kind": "dohel",
-                "makran": 0.22,
-                "sustain": 0.32,
-                "spread": 0.52,
-                "zahirok": 0.52,
-                "bite": 0.52,
-                "mulberry": 0.54
-              }
-            },
-            {
-              "type": "smyrna",
-              "level": 0.3,
-              "smyrna": {
-                "kind": "zilia",
-                "cafe": 0.22,
-                "sustain": 0.28,
+              "type": "chamorro",
+              "level": 0.28,
+              "chamorro": {
+                "kind": "kaskabet",
+                "hagatna": 0.22,
+                "sustain": 0.26,
                 "spread": 0.54,
-                "taxim": 0.5,
-                "bite": 0.5,
-                "cedar": 0.54
+                "chamorro": 0.4,
+                "bite": 0.44,
+                "latte": 0.5
               }
             }
           ],
@@ -318,211 +292,211 @@
       "score": "R/0.5b D3,A3/0.9b@0.42 R/7.1b Bb2,F3/0.9b@0.42 R/7.1b G#2,D3/0.9b@0.42 R/7.1b A2,E3/0.9b@0.42 R/6.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/3.946b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/3.946b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/110.641b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/3.921b E4/0.12b@0.76 R/0.6b D4/0.125b@0.84 R/0.475b F4/0.106b@0.76 R/0.394b G#4/0.158b@0.86 R/0.622b A4/0.134b@0.80 R/0.586b Bb4/0.106b@0.76 R/0.474b A4/0.154b@0.80 R/0.666b D4/0.11b@0.80 R/0.47b C#5/0.149b@0.86 R/0.631b Bb4/0.115b@0.80 R/0.585b A4/0.11b@0.76 R/0.55b G#4/0.106b@0.74 R/0.454b F4/0.125b@0.78 R/0.595b D4/0.125b@0.84 R/0.475b E4/0.101b@0.74 R/0.399b F4/0.12b@0.80 R/0.5b G#4/0.163b@0.86 R/0.677b A4/0.13b@0.82 R/0.53b G#4/0.139b@0.78 R/5.391b D4/0.8b@0.48 R/3.2b Bb3/0.8b@0.38 R/3.2b A3/0.8b@0.28 R/22.45b"
     },
     {
-      "name": "bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm",
-      "gain": "-9.8dB",
+      "name": "bramble-makonde-njuga-chamorro-belembao-selkup-tyldy-piratefm",
+      "gain": "-7.6dB",
       "pan": 0.2,
       "patch": {
-        "extends": "khmu-hroong",
+        "extends": "makonde-njuga",
         "synth": {
           "layers": [
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.52,
-              "khmu": {
-                "kind": "hroong",
-                "luang": 0.32,
+              "makonde": {
+                "kind": "njuga",
+                "mueda": 0.32,
                 "sustain": 0.4,
                 "spread": 0.5,
-                "khmu": 0.46,
-                "namtha": 0.54,
+                "makonde": 0.46,
+                "ruvuma": 0.54,
                 "bite": 0.4
               }
             },
             {
-              "type": "rapanui",
+              "type": "chamorro",
               "level": 0.4,
-              "rapanui": {
-                "kind": "kauaha",
-                "orongo": 0.32,
+              "chamorro": {
+                "kind": "belembao",
+                "hagatna": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "rapanui": 0.46,
+                "chamorro": 0.46,
                 "bite": 0.4,
-                "tapati": 0.54
+                "latte": 0.54
               }
             },
             {
-              "type": "palau",
+              "type": "selkup",
               "level": 0.34,
-              "palau": {
-                "kind": "tumd",
-                "koror": 0.32,
+              "selkup": {
+                "kind": "tyldy",
+                "narym": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "palau": 0.46,
+                "selkup": 0.46,
                 "bite": 0.4,
-                "ngloik": 0.54
+                "kolpashevo": 0.54
               }
             }
           ],
           "amp": "a=6ms d=115ms s=0.68 r=120ms"
-        },
-        "fx": [
-          "broadcast kind=piratefm band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
-          "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.40 noise=0.0 spread=0.52 mix=0.62",
-          "filter kind=hp cutoff=440Hz",
-          "filter kind=lp cutoff=2350Hz"
-        ]
+        }
       },
+      "fx": [
+        "broadcast kind=piratefm band=0.56 spread=0.58 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
+        "lofibox kind=warpedvinyl wobble=0.72 age=0.54 tone=0.40 noise=0.0 spread=0.52 mix=0.62",
+        "filter kind=hp cutoff=440Hz",
+        "filter kind=lp cutoff=2350Hz"
+      ],
       "score": "D3,F3,A3,C#4/1.2b@0.34 R/2.8b Bb2,D3,F3,A3/1.2b@0.34 R/2.8b G#2,B2,D3,F3/1.2b@0.34 R/2.8b A2,C#3,E3,G3/1.2b@0.34 R/2.8b D3,F3,A3,C#4/1.2b@0.34 R/2.8b Bb2,D3,F3,A3/1.2b@0.34 R/2.8b G#2,B2,D3,F3/1.2b@0.34 R/2.8b A2,C#3,E3,G3/1.2b@0.34 R/2.8b D3,F3,A3,C#4/0.4b@0.66 R/3.6b D3,F3,A3,C#4/0.36b@0.60 R/3.64b Bb2,D3,F3,A3/0.38b@0.64 R/2.48b Bb2,D3,F3,A3/0.3b@0.58 R/0.84b Bb2,D3,F3,A3/0.42b@0.64 R/3.58b G#2,B2,D3,F3/0.42b@0.66 R/3.82b G#2,B2,D3,F3/0.36b@0.60 R/3.4b A2,C#3,E3,G3/0.36b@0.64 R/2.2b A2,C#3,E3,G3/0.3b@0.60 R/1.14b A2,C#3,E3,G3/0.42b@0.66 R/3.58b D3,F3,A3,C#4/0.4b@0.66 R/3.6b D3,F3,A3,C#4/0.36b@0.60 R/3.64b Bb2,D3,F3,A3/0.38b@0.64 R/2.48b Bb2,D3,F3,A3/0.3b@0.58 R/0.84b Bb2,D3,F3,A3/0.42b@0.64 R/3.58b G#2,B2,D3,F3/0.42b@0.66 R/3.82b G#2,B2,D3,F3/0.36b@0.60 R/3.4b A2,C#3,E3,G3/0.36b@0.64 R/2.2b A2,C#3,E3,G3/0.3b@0.60 R/1.14b A2,C#3,E3,G3/0.42b@0.66 R/109.58b D3,F3,A3,C#4/0.38b@0.66 R/2.48b D3,F3,A3,C#4/0.3b@0.60 R/0.84b D3,F3,A3,C#4/0.42b@0.66 R/3.58b Bb2,D3,F3,A3/0.42b@0.68 R/3.82b Bb2,D3,F3,A3/0.36b@0.62 R/3.4b G#2,B2,D3,F3/0.36b@0.66 R/2.2b G#2,B2,D3,F3/0.3b@0.62 R/1.14b G#2,B2,D3,F3/0.42b@0.68 R/3.58b A2,C#3,E3,G3/0.4b@0.68 R/3.6b A2,C#3,E3,G3/0.36b@0.62 R/3.64b D3,F3,A3,C#4/0.38b@0.66 R/2.48b D3,F3,A3,C#4/0.3b@0.60 R/0.84b D3,F3,A3,C#4/0.42b@0.66 R/3.58b Bb2,D3,F3,A3/0.42b@0.68 R/3.82b Bb2,D3,F3,A3/0.36b@0.62 R/3.4b G#2,B2,D3,F3/0.36b@0.66 R/2.2b G#2,B2,D3,F3/0.3b@0.62 R/1.14b G#2,B2,D3,F3/0.42b@0.68 R/3.58b A2,C#3,E3,G3/0.4b@0.68 R/3.6b A2,C#3,E3,G3/0.36b@0.62 R/3.64b D3,F3,A3,C#4/0.95b@0.46 R/3.05b Bb2,D3,F3,A3/0.95b@0.38 R/3.05b G#2,B2,D3,F3/0.95b@0.30 R/3.05b A2,C#3,E3,G3/0.95b@0.22 R/19.05b"
     },
     {
-      "name": "bramble-khmu-pih-palau-debusech-walkie",
+      "name": "bramble-makonde-chipekwa-selkup-parang-walkie",
       "gain": "-9.0dB",
       "pan": -0.24,
       "patch": {
-        "extends": "khmu-pih",
+        "extends": "makonde-chipekwa",
         "synth": {
           "layers": [
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.52,
-              "khmu": {
-                "kind": "pih",
-                "luang": 0.3,
+              "makonde": {
+                "kind": "chipekwa",
+                "mueda": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "khmu": 0.46,
-                "namtha": 0.52,
+                "makonde": 0.46,
+                "ruvuma": 0.52,
                 "bite": 0.42
               }
             },
             {
-              "type": "palau",
+              "type": "selkup",
               "level": 0.44,
-              "palau": {
-                "kind": "debusech",
-                "koror": 0.3,
+              "selkup": {
+                "kind": "parang",
+                "narym": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "palau": 0.46,
+                "selkup": 0.46,
                 "bite": 0.42,
-                "ngloik": 0.52
+                "kolpashevo": 0.52
               }
             }
           ],
           "amp": "a=4ms d=115ms s=0.68 r=120ms"
-        },
-        "fx": [
-          "broadcast kind=walkie band=0.56 spread=0.56 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
-          "lofibox kind=shallowwater wobble=0.54 age=0.48 tone=0.40 noise=0.0 spread=0.54 mix=0.56",
-          "filter kind=hp cutoff=440Hz",
-          "filter kind=lp cutoff=2350Hz"
-        ]
+        }
       },
+      "fx": [
+        "broadcast kind=walkie band=0.56 spread=0.56 drive=0.54 tune=0.56 squelch=0.28 mix=0.62",
+        "lofibox kind=shallowwater wobble=0.54 age=0.48 tone=0.40 noise=0.0 spread=0.54 mix=0.56",
+        "filter kind=hp cutoff=440Hz",
+        "filter kind=lp cutoff=2350Hz"
+      ],
       "score": "R/36.5b Bb4/0.26b@0.70 R/0.8b D5/0.26b@0.70 R/0.92b G#4/0.26b@0.70 R/5.28b A4/0.26b@0.70 R/0.78b Bb4/0.26b@0.70 R/0.7b D5/0.26b@0.70 R/0.8b G#4/0.26b@0.70 R/5.02b G#4/0.26b@0.70 R/0.96b Bb4/0.26b@0.70 R/0.96b A4/0.26b@0.70 R/4.96b G#4/0.26b@0.70 R/0.54b D5/0.26b@0.70 R/0.72b Bb4/0.26b@0.70 R/0.8b A4/0.26b@0.70 R/5.12b Bb4/0.26b@0.70 R/0.8b D5/0.26b@0.70 R/0.92b G#4/0.26b@0.70 R/5.28b A4/0.26b@0.70 R/0.78b Bb4/0.26b@0.70 R/0.7b D5/0.26b@0.70 R/0.8b G#4/0.26b@0.70 R/5.02b G#4/0.26b@0.70 R/0.96b Bb4/0.26b@0.70 R/0.96b A4/0.26b@0.70 R/4.96b G#4/0.26b@0.70 R/0.54b D5/0.26b@0.70 R/0.72b Bb4/0.26b@0.70 R/0.8b A4/0.26b@0.70 R/0.62b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/1.54b Bb4/0.8b@0.26 R/1.53b E5/0.8b@0.26 R/1.53b F#5/0.8b@0.26 R/72.28b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/7.4b D5/0.6b@0.66 R/32.66b"
     },
     {
-      "name": "bramble-khmu-daaw-rapanui-hio-chop",
-      "gain": "-1.4dB",
+      "name": "bramble-makonde-mkulungwa-chamorro-kulu-chop",
+      "gain": "+0.8dB",
       "pan": 0.24,
       "patch": {
-        "extends": "khmu-daaw",
+        "extends": "makonde-mkulungwa",
         "synth": {
           "layers": [
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.54,
-              "khmu": {
-                "kind": "daaw",
-                "luang": 0.3,
+              "makonde": {
+                "kind": "mkulungwa",
+                "mueda": 0.3,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "khmu": 0.46,
-                "namtha": 0.54,
+                "makonde": 0.46,
+                "ruvuma": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "rapanui",
+              "type": "chamorro",
               "level": 0.4,
-              "rapanui": {
-                "kind": "hio",
-                "orongo": 0.3,
+              "chamorro": {
+                "kind": "kulu",
+                "hagatna": 0.3,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "rapanui": 0.44,
+                "chamorro": 0.44,
                 "bite": 0.42,
-                "tapati": 0.54
+                "latte": 0.54
               }
             }
           ],
           "amp": "a=4ms d=115ms s=0.68 r=120ms"
-        },
-        "fx": [
-          "lofibox kind=warpedvinyl wobble=0.72 age=0.52 tone=0.40 noise=0.0 spread=0.58 mix=0.60",
-          "filter kind=hp cutoff=440Hz",
-          "filter kind=lp cutoff=2350Hz"
-        ]
+        }
       },
+      "fx": [
+        "lofibox kind=warpedvinyl wobble=0.72 age=0.52 tone=0.40 noise=0.0 spread=0.58 mix=0.60",
+        "filter kind=hp cutoff=440Hz",
+        "filter kind=lp cutoff=2350Hz"
+      ],
       "score": "R/96b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/0.745b Bb4/0.495b@0.30 R/0.465b D5/0.495b@0.22 R/0.465b F#5/0.495b@0.30 R/0.465b E5/0.495b@0.22 R/0.465b C5/0.495b@0.30 R/0.465b A4/0.495b@0.22 R/0.465b F#4/0.495b@0.30 R/6.245b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/7.4b G5/0.6b@0.62 R/105.9b"
     },
     {
-      "name": "bramble-palau-olai-khmu-teung-rapanui-upah-chop",
-      "gain": "+1.0dB",
+      "name": "bramble-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop",
+      "gain": "+6.2dB",
       "pan": -0.16,
       "patch": {
-        "extends": "khmu-teung",
+        "extends": "makonde-dimbila",
         "synth": {
           "layers": [
             {
-              "type": "palau",
+              "type": "selkup",
               "level": 0.48,
-              "palau": {
-                "kind": "olai",
-                "koror": 0.28,
+              "selkup": {
+                "kind": "shur",
+                "narym": 0.28,
                 "sustain": 0.42,
                 "spread": 0.54,
-                "palau": 0.46,
+                "selkup": 0.46,
                 "bite": 0.42,
-                "ngloik": 0.54
+                "kolpashevo": 0.54
               }
             },
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.36,
-              "khmu": {
-                "kind": "teung",
-                "luang": 0.28,
+              "makonde": {
+                "kind": "dimbila",
+                "mueda": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "khmu": 0.44,
-                "namtha": 0.54,
+                "makonde": 0.44,
+                "ruvuma": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "rapanui",
+              "type": "chamorro",
               "level": 0.16,
-              "rapanui": {
-                "kind": "upah",
-                "orongo": 0.28,
+              "chamorro": {
+                "kind": "kaskabet",
+                "hagatna": 0.28,
                 "sustain": 0.36,
                 "spread": 0.5,
-                "rapanui": 0.4,
+                "chamorro": 0.4,
                 "bite": 0.36,
-                "tapati": 0.52
+                "latte": 0.52
               }
             }
           ],
           "amp": "a=4ms d=115ms s=0.68 r=125ms"
-        },
-        "fx": [
-          "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.40 noise=0.0 spread=0.56 mix=0.56",
-          "filter kind=hp cutoff=240Hz",
-          "filter kind=lp cutoff=2250Hz"
-        ]
+        }
       },
+      "fx": [
+        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.40 noise=0.0 spread=0.56 mix=0.56",
+        "filter kind=hp cutoff=240Hz",
+        "filter kind=lp cutoff=2250Hz"
+      ],
       "score": "R/96b Bb3,F4/1.2b@0.36 R/5.8b C4,G4/1.2b@0.36 R/5.8b E3,B3/1.2b@0.36 R/5.8b F#3,C#4/1.2b@0.36 R/5.8b Bb3,F4/1.2b@0.36 R/5.8b A3,E4/1.2b@0.36 R/141.8b D3,A3/1.2b@0.36 R/22.8b"
     },
     {
@@ -557,23 +531,23 @@
       "score": "R/138b G3/0.56b@0.76 R/1.64b Bb3/0.52b@0.74 R/5.28b Eb3/0.56b@0.76 R/1.64b G3/0.52b@0.74 R/5.28b C3/0.56b@0.76 R/1.64b F3/0.52b@0.74 R/5.28b D3/0.56b@0.76 R/1.64b A3/0.52b@0.74 R/5.28b G3/0.56b@0.76 R/1.64b Bb3/0.52b@0.74 R/5.28b Eb3/0.56b@0.76 R/1.64b G3/0.52b@0.74 R/5.28b C3/0.56b@0.76 R/1.64b F3/0.52b@0.74 R/5.28b D3/0.56b@0.76 R/1.64b A3/0.52b@0.74 R/10.84b D4/0.54b@0.70 R/7.46b Bb3/0.54b@0.70 R/7.46b G#3/0.54b@0.70 R/7.46b A3/0.54b@0.70 R/7.46b D4/0.54b@0.70 R/7.46b Bb3/0.54b@0.70 R/7.46b G#3/0.54b@0.70 R/7.46b A3/0.54b@0.70 R/33.9b"
     },
     {
-      "name": "bramble-gugak-haegeum-ukstepper",
-      "gain": "-8.2dB",
-      "pan": -0.22,
+      "name": "bramble-chamorro-belembao-ukstepper",
+      "gain": "-7.0dB",
+      "pan": -0.56,
       "patch": {
-        "extends": "gugak-haegeum",
         "synth": {
           "layers": [
             {
-              "type": "gugak",
-              "gugak": {
-                "kind": "haegeum",
-                "hall": 0.56,
-                "sustain": 0.78,
-                "spread": 0.66,
-                "nonghyeon": 0.62,
-                "strike": 0.64,
-                "wood": 0.72
+              "type": "chamorro",
+              "level": 0.88,
+              "chamorro": {
+                "kind": "belembao",
+                "hagatna": 0.42,
+                "sustain": 0.58,
+                "spread": 0.44,
+                "chamorro": 0.52,
+                "bite": 0.46,
+                "latte": 0.62
               }
             }
           ],
@@ -586,7 +560,7 @@
           "filter kind=hp cutoff=440Hz"
         ]
       },
-      "score": "R/142.56b Bb4/0.34b@0.76 R/0.94b D5/0.34b@0.76 R/0.92b F5/0.34b@0.76 R/5.12b F5/0.34b@0.76 R/0.94b C5/0.34b@0.76 R/0.92b G4/0.34b@0.76 R/5.12b G4/0.34b@0.76 R/0.94b Bb4/0.34b@0.76 R/0.92b D5/0.34b@0.76 R/5.12b D5/0.34b@0.76 R/0.94b F5/0.34b@0.76 R/0.92b C5/0.34b@0.76 R/5.12b C5/0.34b@0.76 R/0.94b G4/0.34b@0.76 R/0.92b Bb4/0.34b@0.76 R/5.12b Bb4/0.34b@0.76 R/0.94b D5/0.34b@0.76 R/0.92b F5/0.34b@0.76 R/5.12b F5/0.34b@0.76 R/0.94b C5/0.34b@0.76 R/0.92b G4/0.34b@0.76 R/13.06b A4/0.48b@0.68 R/7.52b Bb4/0.48b@0.68 R/7.52b D5/0.48b@0.68 R/7.52b F4/0.48b@0.68 R/7.52b A4/0.48b@0.68 R/7.52b Bb4/0.48b@0.68 R/7.52b D5/0.48b@0.68 R/7.52b F4/0.48b@0.68 R/35.02b"
+      "score": "R/143.76b B4/0.27b@0.69 R/1.05b F5/0.21b@0.65 R/5.19b A4/0.31b@0.69 R/0.97b B4/0.27b@0.69 R/1.05b F5/0.21b@0.65 R/5.77b C5/0.22b@0.65 R/1.28b A5/0.31b@0.72 R/0.79b D5/0.24b@0.70 R/5.16b C5/0.22b@0.65 R/2.38b D5/0.24b@0.70 R/4.58b A4/0.31b@0.69 R/0.97b B4/0.27b@0.69 R/6.45b A4/0.31b@0.69 R/0.97b B4/0.27b@0.69 R/1.05b F5/0.21b@0.65 R/5.77b C5/0.22b@0.74 R/1.28b A5/0.31b@0.82 R/0.79b D5/0.24b@0.80 R/12.6b A4/0.48b@0.68 R/7.52b Bb4/0.48b@0.68 R/7.52b D5/0.48b@0.68 R/7.52b F4/0.48b@0.68 R/7.52b A4/0.48b@0.68 R/7.52b Bb4/0.48b@0.68 R/7.52b D5/0.48b@0.68 R/7.52b F4/0.48b@0.68 R/35.02b"
     },
     {
       "name": "tangentpiano-swamp-quote",
@@ -703,69 +677,69 @@
       "score": "R/96b Bb4,F#5/3.4b@0.26 R/10.6b D5,A5/3.4b@0.26 R/10.6b C5,G#5/3.4b@0.26 R/138.6b D4,A4/2.6b@0.22 R/29.4b"
     },
     {
-      "name": "bramble-khmu-teung-rapanui-maea-palau-chelbacheb-dubcast",
-      "gain": "+19.0dB",
+      "name": "bramble-makonde-dimbila-chamorro-piao-selkup-taz-dubcast",
+      "gain": "+18.8dB",
       "pan": 0.24,
       "patch": {
-        "extends": "khmu-teung",
+        "extends": "makonde-dimbila",
         "synth": {
           "layers": [
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.5,
-              "khmu": {
-                "kind": "teung",
-                "luang": 0.28,
+              "makonde": {
+                "kind": "dimbila",
+                "mueda": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "khmu": 0.46,
-                "namtha": 0.54,
+                "makonde": 0.46,
+                "ruvuma": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "rapanui",
+              "type": "chamorro",
               "level": 0.38,
-              "rapanui": {
-                "kind": "maea",
-                "orongo": 0.28,
+              "chamorro": {
+                "kind": "piao",
+                "hagatna": 0.28,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "rapanui": 0.46,
+                "chamorro": 0.46,
                 "bite": 0.42,
-                "tapati": 0.54
+                "latte": 0.54
               }
             },
             {
-              "type": "palau",
+              "type": "selkup",
               "level": 0.16,
-              "palau": {
-                "kind": "chelbacheb",
-                "koror": 0.28,
+              "selkup": {
+                "kind": "taz",
+                "narym": 0.28,
                 "sustain": 0.36,
                 "spread": 0.5,
-                "palau": 0.4,
+                "selkup": 0.4,
                 "bite": 0.36,
-                "ngloik": 0.52
+                "kolpashevo": 0.52
               }
             }
           ],
           "amp": "a=5ms d=110ms s=0.68 r=115ms"
-        },
-        "fx": [
-          "broadcast kind=dubcast band=0.56 spread=0.56 drive=0.52 tune=0.56 squelch=0.28 mix=0.60",
-          "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.40 noise=0.0 spread=0.54 mix=0.58",
-          "filter kind=hp cutoff=440Hz",
-          "filter kind=peak cutoff=1530Hz q=1.10 gain=-3.0dB",
-          "filter kind=lp cutoff=2750Hz"
-        ]
+        }
       },
+      "fx": [
+        "broadcast kind=dubcast band=0.56 spread=0.56 drive=0.52 tune=0.56 squelch=0.28 mix=0.60",
+        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.40 noise=0.0 spread=0.54 mix=0.58",
+        "filter kind=hp cutoff=440Hz",
+        "filter kind=peak cutoff=1530Hz q=1.10 gain=-3.0dB",
+        "filter kind=lp cutoff=2750Hz"
+      ],
       "score": "A4/2.2b@0.30 R/13.8b G#4/2.2b@0.30 R/77.8b F#5/2.8b@0.26 R/18.2b C#5/2.8b@0.26 R/146.2b F4/2.2b@0.22 R/29.8b"
     },
     {
       "name": "bramble-dub-melodica",
       "gain": "-8.4dB",
-      "pan": 0.22,
+      "pan": 0.56,
       "auto": {
         "cup": {
           "points": [
@@ -832,11 +806,11 @@
           "filter kind=lp cutoff=4600Hz"
         ]
       },
-      "score": "R/45.62b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b C#5/0.468b@0.60 R/0.572b Bb4/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b G#4/0.468b@0.60 R/0.572b F4/0.312b@0.60 R/0.348b D4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b A4/0.312b@0.60 R/0.348b G#4/0.416b@0.60 R/10.614b F#4/0.85b@0.48 R/13.15b Bb4/0.85b@0.48 R/13.15b C5/0.85b@0.48 R/80.42b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b D5/0.468b@0.60 R/0.572b C#5/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/48.264b"
+      "score": "R/45.62b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b C#5/0.468b@0.60 R/0.572b Bb4/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b G#4/0.468b@0.60 R/0.572b F4/0.312b@0.60 R/0.348b D4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b A4/0.312b@0.60 R/0.348b G#4/0.416b@0.60 R/10.614b F#4/0.85b@0.48 R/13.15b Bb4/0.85b@0.48 R/13.15b C5/0.85b@0.48 R/7.86b C5/0.22b@0.65 R/1.28b A5/0.31b@0.72 R/0.79b D5/0.24b@0.70 R/6.66b A5/0.31b@0.72 R/0.79b D5/0.24b@0.70 R/4.58b A4/0.31b@0.69 R/2.29b F5/0.21b@0.65 R/5.19b A4/0.31b@0.69 R/0.97b B4/0.27b@0.69 R/1.05b F5/0.21b@0.65 R/5.77b C5/0.22b@0.65 R/1.28b A5/0.31b@0.72 R/0.79b D5/0.24b@0.70 R/5.16b C5/0.22b@0.65 R/1.28b A5/0.31b@0.72 R/5.61b A4/0.31b@0.78 R/0.97b B4/0.27b@0.78 R/1.05b F5/0.21b@0.74 R/22.33b A4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/13.884b D5/0.468b@0.60 R/0.572b C#5/0.312b@0.60 R/0.348b A4/0.416b@0.60 R/13.884b Bb4/0.468b@0.60 R/0.572b G#4/0.312b@0.60 R/0.348b F4/0.416b@0.60 R/48.264b"
     },
     {
-      "name": "bramble-rapanui-keho-khmu-klo-palau-ngal-brasschop",
-      "gain": "-5.4dB",
+      "name": "bramble-chamorro-haggan-makonde-lipiko-selkup-pyngyr-brasschop",
+      "gain": "-2.8dB",
       "pan": -0.24,
       "auto": {
         "sw": {
@@ -873,18 +847,18 @@
         }
       },
       "patch": {
-        "extends": "khmu-klo",
+        "extends": "makonde-lipiko",
         "synth": {
           "layers": [
             {
-              "type": "rapanui",
+              "type": "chamorro",
               "level": 0.5,
-              "rapanui": {
-                "kind": "keho",
-                "orongo": 0.46,
+              "chamorro": {
+                "kind": "haggan",
+                "hagatna": 0.46,
                 "sustain": 0.38,
                 "spread": 0.46,
-                "rapanui": {
+                "chamorro": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -894,18 +868,18 @@
                   ]
                 },
                 "bite": 0.42,
-                "tapati": 0.5
+                "latte": 0.5
               }
             },
             {
-              "type": "khmu",
+              "type": "makonde",
               "level": 0.44,
-              "khmu": {
-                "kind": "klo",
-                "luang": 0.46,
+              "makonde": {
+                "kind": "lipiko",
+                "mueda": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "khmu": {
+                "makonde": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -914,19 +888,19 @@
                     }
                   ]
                 },
-                "namtha": 0.5,
+                "ruvuma": 0.5,
                 "bite": 0.4
               }
             },
             {
-              "type": "palau",
+              "type": "selkup",
               "level": 0.36,
-              "palau": {
-                "kind": "ngal",
-                "koror": 0.46,
+              "selkup": {
+                "kind": "pyngyr",
+                "narym": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "palau": {
+                "selkup": {
                   "value": 0.36,
                   "mod": [
                     {
@@ -936,18 +910,18 @@
                   ]
                 },
                 "bite": 0.4,
-                "ngloik": 0.5
+                "kolpashevo": 0.5
               }
             }
           ],
           "amp": "a=2ms d=95ms s=0.35 r=80ms"
-        },
-        "fx": [
-          "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
-          "filter kind=hp cutoff=130Hz",
-          "filter kind=lp cutoff=880Hz"
-        ]
+        }
       },
+      "fx": [
+        "lofibox kind=warpedvinyl wobble=0.52 age=0.54 tone=0.34 noise=0.0 spread=0.40 mix=0.42",
+        "filter kind=hp cutoff=130Hz",
+        "filter kind=lp cutoff=880Hz"
+      ],
       "score": "R/11.5b D3,A3/0.28b@0.64 R/15.72b G#3,C#4/0.26b@0.60 R/9.62b F3,G#3/0.24b@0.78 R/2b E3/0.22b@0.72 R/5.78b D3,A3/0.24b@0.80 R/1.52b C#4/0.22b@0.72 R/5.28b Bb3/0.22b@0.74 R/1.52b A3,D4/0.26b@0.82 R/6.5b G#3,C#4/0.24b@0.78 R/1.93b D3/0.22b@0.74 R/5.61b F3,G#3/0.24b@0.78 R/2b E3/0.22b@0.72 R/5.78b D3,A3/0.24b@0.80 R/1.52b C#4/0.22b@0.72 R/5.28b Bb3/0.22b@0.74 R/1.52b A3,D4/0.26b@0.82 R/6.5b G#3,C#4/0.24b@0.78 R/1.93b D3/0.22b@0.74 R/1.73b Bb3/0.26b@0.72 R/2.74b D4/0.26b@0.62 R/2.74b F#4/0.26b@0.72 R/2.74b A4/0.26b@0.62 R/2.74b E4/0.26b@0.72 R/2.74b C4/0.26b@0.62 R/2.74b G#3/0.26b@0.72 R/2.74b D4/0.26b@0.62 R/2.74b F#4/0.26b@0.72 R/2.74b Bb3/0.26b@0.62 R/2.74b E4/0.26b@0.72 R/2.74b C4/0.26b@0.62 R/12.74b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/6.26b Eb3,A3/0.24b@0.84 R/2.01b D3/0.22b@0.78 R/5.78b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/6.26b Eb3,A3/0.24b@0.84 R/2.01b D3/0.22b@0.78 R/5.78b G3,A3/0.24b@0.82 R/1.51b F3/0.22b@0.76 R/5.28b Bb3,D4/0.24b@0.78 R/1.76b C4/0.24b@0.74 R/5.89b Bb3/0.22b@0.70 R/1.52b A3,D4/0.26b@0.77 R/6.5b G#3,C#4/0.24b@0.73 R/1.93b D3/0.22b@0.70 R/5.61b F3,G#3/0.24b@0.73 R/2b E3/0.22b@0.68 R/5.78b D3,A3/0.24b@0.75 R/1.52b C#4/0.22b@0.68 R/5.28b Bb3/0.22b@0.70 R/1.52b A3,D4/0.26b@0.77 R/6.5b G#3,C#4/0.24b@0.73 R/1.93b D3/0.22b@0.70 R/5.61b F3,G#3/0.24b@0.73 R/2b E3/0.22b@0.68 R/5.78b D3,A3/0.24b@0.75 R/1.52b C#4/0.22b@0.68 R/3.9b D3,A3/0.28b@0.54 R/9.72b F3,G#3/0.26b@0.40 R/18.24b"
     },
     {
