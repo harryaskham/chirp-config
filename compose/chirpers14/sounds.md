@@ -1828,3 +1828,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `bunun-qongqong` (`type: bunun`, kind `qongqong`, gain `-4.3dB`, rms `-19.03 dB`) — first heard in `chirpers14-t1` v67.
 - `bunun-tuhung` (`type: bunun`, kind `tuhung`, gain `-7.6dB`, rms `-19.03 dB`) — first heard in `chirpers14-t1` v67.
 - `bunun-lalik` (`type: bunun`, kind `lalik`, gain `-0.3dB`, rms `-19.04 dB`) — first heard in `chirpers14-t1` v67.
+
+### z145 live patches (shuar, choctaw — pin `236bff91`, patches commit `92a044674`)
+- `shuar-tuntui` (`type: shuar`, kind `tuntui`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `shuar-tampur` (`type: shuar`, kind `tampur`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `shuar-kaer` (`type: shuar`, kind `kaer`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `shuar-pinkiui` (`type: shuar`, kind `pinkiui`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `shuar-shakap` (`type: shuar`, kind `shakap`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `choctaw-alepa` (`type: choctaw`, kind `alepa`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `choctaw-shukcha` (`type: choctaw`, kind `shukcha`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `choctaw-fani` (`type: choctaw`, kind `fani`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `choctaw-nashoba` (`type: choctaw`, kind `nashoba`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+- `choctaw-kaf` (`type: choctaw`, kind `kaf`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
