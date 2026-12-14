@@ -1938,3 +1938,16 @@ Calibrated at A3 from 0.02 to 0.98 seconds, with a target of −19 dB RMS.
 All 11 Makonde references in t1 inherit gain. The whistle echo is on the track, so it does
 not replace the patch gain. Removing the references in a temporary copy changed 11 canonical
 FX fields and 11 descriptions. Library check: no other song changes across 285 registered songs.
+
+### z150 live patches (chamorro, selkup — pin `491252fc`, patches commit `2165d3c59`)
+
+- `chamorro-haggan` (`type: chamorro`, `kind: haggan`): Chamorro hollowed ifil-wood ceremonial drum — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `chamorro-belembao` (`type: chamorro`, `kind: belembao`): Chamorro gourd-resonated musical bow (belembaotuyan) — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `chamorro-kulu` (`type: chamorro`, `kind: kulu`): Chamorro triton-shell ocean signaling horn — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `chamorro-piao` (`type: chamorro`, `kind: piao`): Chamorro Marianas bamboo ceremonial nose flute — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `chamorro-kaskabet` (`type: chamorro`, `kind: kaskabet`): Chamorro shell-and-seed festive dance rattle — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `selkup-pyngyr` (`type: selkup`, `kind: pyngyr`): Selkup reindeer-hide ceremonial frame drum — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `selkup-tyldy` (`type: selkup`, `kind: tyldy`): Selkup carved cedar taiga bow-harp — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `selkup-parang` (`type: selkup`, `kind: parang`): Selkup birch-bark riverside calling horn — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `selkup-shur` (`type: selkup`, `kind: shur`): Selkup carved bone taiga spirit whistle — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
+- `selkup-taz` (`type: selkup`, `kind: taz`): Selkup antler and river-pebble dance rattle — first heard in `chirpers14-t2` v58, `t4` v50, `t6` v42, `t8` v38.
