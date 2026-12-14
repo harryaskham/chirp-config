@@ -1804,3 +1804,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `iban-bebendai` (`type: iban`, kind `bebendai`, gain `-4.3dB`, calibrated `-18.97 dB` RMS / `-11.28 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
 - `iban-engkerumong` (`type: iban`, kind `engkerumong`, gain `-7.6dB`, calibrated `-18.95 dB` RMS / `-14.34 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
 - `iban-engkerurai` (`type: iban`, kind `engkerurai`, gain `+0.3dB`, calibrated `-18.99 dB` RMS / `-11.76 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+
+### z144 live patches (chukchi, naga — pin `a6116885`, patches commit `45164fea4`)
+- `chukchi-yarar` (`type: chukchi`, kind `yarar`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `chukchi-vanniyarar` (`type: chukchi`, kind `vanniyarar`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `chukchi-peleng` (`type: chukchi`, kind `peleng`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `chukchi-kalal` (`type: chukchi`, kind `kalal`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `chukchi-chavchu` (`type: chukchi`, kind `chavchu`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `naga-sungkong` (`type: naga`, kind `sungkong`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `naga-tati` (`type: naga`, kind `tati`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `naga-bamhum` (`type: naga`, kind `bamhum`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `naga-theku` (`type: naga`, kind `theku`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+- `naga-angami` (`type: naga`, kind `angami`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
