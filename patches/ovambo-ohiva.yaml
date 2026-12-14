@@ -1,0 +1,23 @@
+{
+  "about": "Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ovambo",
+        "ovambo": {
+          "kind": "ohiva",
+          "ondangwa": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "ovambo": 0.54,
+          "marula": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.2dB"
+  ]
+}

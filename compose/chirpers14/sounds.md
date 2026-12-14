@@ -1882,3 +1882,11 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `kuna-tolo` (`type: kuna`, `kind: tolo`): Kuna carved hardwood reed-duct flute — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
 - `kuna-kuli` (`type: kuna`, `kind: kuli`): Kuna bone-and-wax melodic reed pipe — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
 - `kuna-nasisi` (`type: kuna`, `kind: nasisi`): Kuna calabash-and-seed ceremonial rattle — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+
+### z148 live patches (ovambo — pin `d0296c80`, calibrated on live pin to -19.0 dB RMS)
+
+- `ovambo-ontunda` (`type: ovambo`, `kind: ontunda`, `-5.0dB`): Northern Namibia Ovambo tall carved-marula ceremonial goblet drum — first heard in `chirpers14-t1` v70.
+- `ovambo-ekola` (`type: ovambo`, `kind: ekola`, `-2.8dB`): Northern Namibia Ovambo notched palm-rib and double-calabash ceremonial idiophone — first heard in `chirpers14-t1` v70.
+- `ovambo-oshandja` (`type: ovambo`, `kind: oshandja`, `-4.8dB`): Northern Namibia Ovambo forged-iron lamellaphone on carved wooden soundboard — first heard in `chirpers14-t1` v70.
+- `ovambo-okambu` (`type: ovambo`, `kind: okambu`, `-8.2dB`): Northern Namibia Ovambo gourd-resonated struck musical bow — first heard in `chirpers14-t1` v70.
+- `ovambo-ohiva` (`type: ovambo`, `kind: ohiva`, `-0.2dB`): Northern Namibia Ovambo antelope-horn and river-reed end-blown whistle — first heard in `chirpers14-t1` v70.

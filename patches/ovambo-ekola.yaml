@@ -1,0 +1,23 @@
+{
+  "about": "Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ovambo",
+        "ovambo": {
+          "kind": "ekola",
+          "ondangwa": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "ovambo": 0.54,
+          "marula": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-2.8dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "ovambo",
+        "ovambo": {
+          "kind": "oshandja",
+          "ondangwa": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "ovambo": 0.55,
+          "marula": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.8dB"
+  ]
+}
