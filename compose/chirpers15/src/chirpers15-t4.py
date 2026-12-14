@@ -410,9 +410,9 @@ tracks = [
     },
     # 12. Live z124 Palmwine Seprewa harp-lute chops in Hook B & exact Hook B' (22ms gate)
     {
-        "name": "hook_khmer_krapeu_z147",
+        "name": "hook_khmer_krapeu_z148",
         "patch": {
-            "synth": {"layers": [{"type": "warao", "warao": {"kind": "sekeseke", "orinoco": 0.18, "sustain": 0.44, "spread": 0.48, "warao": 0.56, "bite": 0.56, "amacuro": 0.58}}], "amp": "3ms 0 1 22ms"},
+            "synth": {"layers": [{"type": "tikuna", "tikuna": {"kind": "toru", "leticia": 0.18, "sustain": 0.44, "spread": 0.48, "tikuna": 0.56, "bite": 0.56, "pelazon": 0.58}}], "amp": "3ms 0 1 22ms"},
         },
         "gain": "-8.5dB",
         "score": rest(80) + L5_B_40 + rest(83) + L5_B_40 + rest(29),
@@ -450,36 +450,36 @@ tracks = [
     },
     # 17. Seance Breakdown C: live z124 Cumbia Canademillo dark reed cries (24ms gate)
     {
-        "name": "seance_luzon_tongali_z147",
+        "name": "seance_luzon_tongali_z148",
         "patch": {
-            "synth": {"layers": [{"type": "chewa", "chewa": {"kind": "mbalule", "lilongwe": 0.34, "sustain": 0.42, "spread": 0.50, "chewa": 0.54, "miombo": 0.56, "bite": 0.50}}], "amp": "4ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "ovambo", "ovambo": {"kind": "ekola", "ondangwa": 0.34, "sustain": 0.42, "spread": 0.50, "ovambo": 0.54, "marula": 0.56, "bite": 0.50}}], "amp": "4ms 0 1 24ms"},
         },
         "gain": "-10.5dB",
         "score": rest(120) + "r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b " + rest(117),
     },
     # 18. Seance Breakdown C: live z124 Mapuche Erke subterranean low horn blasts (28ms gate)
     {
-        "name": "seance_rara_segon_z147",
+        "name": "seance_rara_segon_z148",
         "patch": {
-            "synth": {"layers": [{"type": "kuna", "kuna": {"kind": "gammu", "gunayala": 0.16, "sustain": 0.44, "spread": 0.48, "kuna": 0.56, "bite": 0.58, "burui": 0.56}}], "amp": "3ms 0 1 26ms"},
+            "synth": {"layers": [{"type": "tlingit", "tlingit": {"kind": "gaaw", "klukwan": 0.16, "sustain": 0.44, "spread": 0.48, "tlingit": 0.56, "bite": 0.58, "kooeex": 0.56}}], "amp": "3ms 0 1 26ms"},
         },
         "gain": "-9.5dB",
         "score": rest(120) + "r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b " + rest(117),
     },
     # 19. Seance Breakdown C: live z124 Forro Pifano cane-flute stabs (24ms gate)
     {
-        "name": "seance_uyghur_dutar_z147",
+        "name": "seance_uyghur_dutar_z148",
         "patch": {
-            "synth": {"layers": [{"type": "chewa", "chewa": {"kind": "chitoliro", "lilongwe": 0.34, "sustain": 0.48, "spread": 0.50, "chewa": 0.54, "miombo": 0.54, "bite": 0.50}}], "amp": "3ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "ovambo", "ovambo": {"kind": "ohiva", "ondangwa": 0.34, "sustain": 0.48, "spread": 0.50, "ovambo": 0.54, "marula": 0.54, "bite": 0.50}}], "amp": "3ms 0 1 24ms"},
         },
         "gain": "-4.5dB",
         "score": rest(120) + "D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b " + rest(117),
     },
     # 20. Switch-Up D (90 bpm, Ab Hungarian Minor): live z124 Cumbia Tambora bass-drum thuds (24ms gate)
     {
-        "name": "switch_chuvash_parappan_z147",
+        "name": "switch_chuvash_parappan_z148",
         "patch": {
-            "synth": {"layers": [{"type": "warao", "warao": {"kind": "ehuru", "orinoco": 0.16, "sustain": 0.44, "spread": 0.44, "warao": 0.54, "bite": 0.54, "amacuro": 0.56}}], "amp": "2ms 0 1 24ms"},
+            "synth": {"layers": [{"type": "tikuna", "tikuna": {"kind": "tutu", "leticia": 0.16, "sustain": 0.44, "spread": 0.44, "tikuna": 0.54, "bite": 0.54, "pelazon": 0.56}}], "amp": "2ms 0 1 24ms"},
         },
         "gain": "-7.5dB",
         "score": rest(155) + ("Ab1/0.55b@0.88 r/1.45b Eb2/0.45b@0.82 r/0.55b G1/0.45b@0.84 r/0.55b D2/0.55b@0.80 r/3.45b " * 6) + rest(69),

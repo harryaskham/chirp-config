@@ -504,20 +504,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b r/2.2b F3/0.42b@0.82 r/0.58b Eb3/0.48b@0.84 r/0.52b Bb2/0.55b@0.80 r/3.25b r/2.6b Db3/0.45b@0.84 r/0.45b Eb3/0.60b@0.86 r/3.90b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/3.0000b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b Eb3/0.55b@0.86 r/1.45b F3/0.48b@0.84 r/1.52b C3/0.55b@0.84 r/1.45b Bb2/0.60b@0.86 r/1.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "hook_khmer_krapeu_z147",
+      "name": "hook_khmer_krapeu_z148",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "warao",
-              "warao": {
-                "kind": "sekeseke",
-                "orinoco": 0.18,
+              "type": "tikuna",
+              "tikuna": {
+                "kind": "toru",
+                "leticia": 0.18,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "warao": 0.56,
+                "tikuna": 0.56,
                 "bite": 0.56,
-                "amacuro": 0.58
+                "pelazon": 0.58
               }
             }
           ],
@@ -600,19 +600,19 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b G4/0.35b@0.74 r/1.15b D5/0.40b@0.76 r/1.60b r/1.5b E4/0.35b@0.72 r/1.15b C5/0.40b@0.74 r/1.60b r/1.5b D4/0.45b@0.68 r/3.05b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_luzon_tongali_z147",
+      "name": "seance_luzon_tongali_z148",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "chewa",
-              "chewa": {
-                "kind": "mbalule",
-                "lilongwe": 0.34,
+              "type": "ovambo",
+              "ovambo": {
+                "kind": "ekola",
+                "ondangwa": 0.34,
                 "sustain": 0.42,
                 "spread": 0.5,
-                "chewa": 0.54,
-                "miombo": 0.56,
+                "ovambo": 0.54,
+                "marula": 0.56,
                 "bite": 0.5
               }
             }
@@ -624,20 +624,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.5b G4/0.60b@0.68 r/4.90b Bb4/0.60b@0.66 r/6.40b A4/0.60b@0.64 r/6.40b G4/0.65b@0.64 r/13.35b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_rara_segon_z147",
+      "name": "seance_rara_segon_z148",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "kuna",
-              "kuna": {
-                "kind": "gammu",
-                "gunayala": 0.16,
+              "type": "tlingit",
+              "tlingit": {
+                "kind": "gaaw",
+                "klukwan": 0.16,
                 "sustain": 0.44,
                 "spread": 0.48,
-                "kuna": 0.56,
+                "tlingit": 0.56,
                 "bite": 0.58,
-                "burui": 0.56
+                "kooeex": 0.56
               }
             }
           ],
@@ -648,19 +648,19 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/2.5b G2/0.80b@0.76 r/6.70b F2/0.80b@0.74 r/6.70b D2/0.90b@0.76 r/16.60b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "seance_uyghur_dutar_z147",
+      "name": "seance_uyghur_dutar_z148",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "chewa",
-              "chewa": {
-                "kind": "chitoliro",
-                "lilongwe": 0.34,
+              "type": "ovambo",
+              "ovambo": {
+                "kind": "ohiva",
+                "ondangwa": 0.34,
                 "sustain": 0.48,
                 "spread": 0.5,
-                "chewa": 0.54,
-                "miombo": 0.54,
+                "ovambo": 0.54,
+                "marula": 0.54,
                 "bite": 0.5
               }
             }
@@ -672,20 +672,20 @@
       "score": "r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b D4/0.55b@0.66 r/4.45b G4/0.55b@0.64 r/9.45b F4/0.55b@0.64 r/9.45b D4/0.60b@0.62 r/9.40b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/4b r/1.0000b "
     },
     {
-      "name": "switch_chuvash_parappan_z147",
+      "name": "switch_chuvash_parappan_z148",
       "patch": {
         "synth": {
           "layers": [
             {
-              "type": "warao",
-              "warao": {
-                "kind": "ehuru",
-                "orinoco": 0.16,
+              "type": "tikuna",
+              "tikuna": {
+                "kind": "tutu",
+                "leticia": 0.16,
                 "sustain": 0.44,
                 "spread": 0.44,
-                "warao": 0.54,
+                "tikuna": 0.54,
                 "bite": 0.54,
-                "amacuro": 0.56
+                "pelazon": 0.56
               }
             }
           ],
