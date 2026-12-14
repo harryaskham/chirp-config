@@ -1,0 +1,20 @@
+{
+  "about": "Taino ceremonial vessel percussion and shell frame drum (taino/guamo)",
+  "synth": {
+    "layers": [
+      {
+        "type": "taino",
+        "taino": {
+          "kind": "guamo",
+          "boriken": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "taino": 0.56,
+          "bite": 0.54,
+          "areito": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

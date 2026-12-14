@@ -1,0 +1,20 @@
+{
+  "about": "Pohnpei basalt pounding stones and hibiscus slab (pohnpei/sakau)",
+  "synth": {
+    "layers": [
+      {
+        "type": "pohnpei",
+        "pohnpei": {
+          "kind": "sakau",
+          "sokehs": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "pohnpei": 0.56,
+          "bite": 0.54,
+          "nanmadol": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

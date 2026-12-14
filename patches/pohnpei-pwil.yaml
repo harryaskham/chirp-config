@@ -1,0 +1,20 @@
+{
+  "about": "Pohnpei carved triton shell and coral high reef horn (pohnpei/pwil)",
+  "synth": {
+    "layers": [
+      {
+        "type": "pohnpei",
+        "pohnpei": {
+          "kind": "pwil",
+          "sokehs": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "pohnpei": 0.56,
+          "bite": 0.56,
+          "nanmadol": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}
