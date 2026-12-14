@@ -65,6 +65,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-chukchi-haida-naga-iban-canopy-kit-compex` | F# Lydian Canopy — Chukchi, Haida, Naga & Iban v60 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `f-lydian-canopy-chukchi-haida-naga-iban-canopy-naga-bamhum-chukchi-peleng` | F# Lydian Canopy — Chukchi, Haida, Naga & Iban v60 (track canopy-naga-bamhum-chukchi-peleng) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
 | `f-lydian-canopy-chukchi-haida-naga-iban-canopy-naga-sungkong-iban-ketebong` | F# Lydian Canopy — Chukchi, Haida, Naga & Iban v60 (track canopy-naga-sungkong-iban-ketebong) |  |
+| `kalal-theku-drift-valley_wholetone_sine` | Kalal & Theku Drift v32 (track valley_wholetone_sine) |  |
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-bass-chukchi-yarar-naga-sungkong` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-bass-chukchi-yarar-naga-sungkong) |  |
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-chukchi-yarar-naga-sungkong` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-chukchi-yarar-naga-sungkong) |  |
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-haida-gaw-chukchi-yarar` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-haida-gaw-chukchi-yarar) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
@@ -81,7 +82,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-iban-tawak-naga-sungkong` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-iban-tawak-naga-sungkong) | Sarawak Iban deep suspended hanging bossed bronze gong (type: iban). |
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-kit-compex` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
 | `motorik-9-8-carnival-chukchi-haida-naga-iban-carnival-naga-angami-chukchi-chavchu-shimmer` | Motorik 9/8 Carnival — Chukchi, Haida, Naga & Iban v53 (track carnival-naga-angami-chukchi-chavchu-shimmer) |  |
-| `narsjux-lunku-coast-valley_cdorian_sine` | Narsjux & Lunku Coast v43 (track valley_cdorian_sine) |  |
-| `ninkjux-bra-drift-valley_wholetone_sine` | Ninkjux & Bra Drift v31 (track valley_wholetone_sine) |  |
-| `sangultap-inmpata-rondo-midnight_phrygian_sine_halo` | Sangultap & Inmpata Rondo v35 (track midnight_phrygian_sine_halo) |  |
-| `toropsjux-kungbi-yard-valley_sanctuary_sine` | Toropsjux & Kungbi Yard v51 (track valley_sanctuary_sine) |  |
+| `peleng-bamhum-rondo-midnight_phrygian_sine_halo` | Peleng & Bamhum Rondo v36 (track midnight_phrygian_sine_halo) |  |
+| `vanniyarar-tati-coast-valley_cdorian_sine` | Vanniyarar & Tati Coast v44 (track valley_cdorian_sine) |  |
+| `yarar-sungkong-yard-valley_sanctuary_sine` | Yarar & Sungkong Yard v52 (track valley_sanctuary_sine) |  |
