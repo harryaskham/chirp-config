@@ -1,0 +1,23 @@
+{
+  "about": "Pacific Northwest Haida carved red-cedar hand frame drum (type: haida).",
+  "synth": {
+    "layers": [
+      {
+        "type": "haida",
+        "haida": {
+          "kind": "skil",
+          "gwaii": 0.42,
+          "sustain": 0.64,
+          "spread": 0.48,
+          "haida": 0.54,
+          "cedar": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.70 r=165ms"
+  },
+  "fx": [
+    "gain gain=-4.4dB"
+  ]
+}

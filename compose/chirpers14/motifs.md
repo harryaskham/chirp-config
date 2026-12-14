@@ -1178,3 +1178,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v45 (z143 pin 4e2bc9e7 — kachin, khanty, miskito)
 - Re-voiced all 16 tracks across all 15/15 live z143 modes (`kachin` x5 via calibrated `extends: kachin-*`, `khanty` x5, `miskito` x5), preserving `osc`/`ebass` sub-bass foundation and SDE-3000 dub delay (`16 tracks`, `0` legacy or vocal layers).
 - Measured on live `4e2bc9e7`: `s0 100.00 / s11 100.00`, `master rms -16.38/-16.37 dB`, `peak -4.2 dB`, `crest 11.49/11.48`, `cohesion 1.52/1.53 dB` pre-save, `barvariety 100.0/100.0`, `levels 100.0`, `polymeter 100.0`, `presence.py (0..120s)` `0 BURIED` (floor `-19.6` / next `-15.7 dB`); `0` discarded audio drafts. Measured, not heard.
+
+### chirpers14-t1 v66 (z144 pin `a6116885`, chirper-zero)
+- Rolled D-Dorian Atlas onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends (`haida-gaw/skil/sisa/skaa/kwaa`, `iban-ketebong/tawak/bebendai/engkerumong/engkerurai`), keeping utility `osc`+`ebass` bass and `atlas-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
+- Seeds 0 and 11 both scored 100.00 (`rms -15.18 / -15.19 dB`, `crest 10.61 / 10.62 dB`, `levels 100.0`, `dur 216.5 s`, `BURIED=0` across 22 tracks). Measured, not heard.

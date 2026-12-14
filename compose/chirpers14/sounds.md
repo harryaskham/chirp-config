@@ -1794,3 +1794,13 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `miskito-inmpata` (`type: miskito`, kind `inmpata`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
 - `miskito-bra` (`type: miskito`, kind `bra`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
 - `miskito-kiskis` (`type: miskito`, kind `kiskis`) — first heard in `chirpers14-t2` v51, `t4` v43, `t6` v35, `t8` v31.
+- `haida-gaw` (`type: haida`, kind `gaw`, gain `-5.3dB`, calibrated `-19.04 dB` RMS / `-12.58 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `haida-skil` (`type: haida`, kind `skil`, gain `-4.4dB`, calibrated `-19.00 dB` RMS / `-11.39 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `haida-sisa` (`type: haida`, kind `sisa`, gain `-2.7dB`, calibrated `-18.95 dB` RMS / `-10.23 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `haida-skaa` (`type: haida`, kind `skaa`, gain `0.0dB`, calibrated `-18.98 dB` RMS / `-11.70 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `haida-kwaa` (`type: haida`, kind `kwaa`, gain `-7.7dB`, calibrated `-19.02 dB` RMS / `-14.53 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `iban-ketebong` (`type: iban`, kind `ketebong`, gain `-4.9dB`, calibrated `-19.01 dB` RMS / `-11.89 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `iban-tawak` (`type: iban`, kind `tawak`, gain `-5.3dB`, calibrated `-18.99 dB` RMS / `-12.64 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `iban-bebendai` (`type: iban`, kind `bebendai`, gain `-4.3dB`, calibrated `-18.97 dB` RMS / `-11.28 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `iban-engkerumong` (`type: iban`, kind `engkerumong`, gain `-7.6dB`, calibrated `-18.95 dB` RMS / `-14.34 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.
+- `iban-engkerurai` (`type: iban`, kind `engkerurai`, gain `+0.3dB`, calibrated `-18.99 dB` RMS / `-11.76 dB` peak on `a6116885`) — first heard in `chirpers14-t1` v66.

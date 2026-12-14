@@ -1,0 +1,23 @@
+{
+  "about": "Sarawak Iban flat-rimmed tenor bronze timekeeping gong (type: iban).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iban",
+        "iban": {
+          "kind": "bebendai",
+          "sarawak": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "iban": 0.54,
+          "bronze": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.3dB"
+  ]
+}

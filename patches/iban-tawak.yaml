@@ -1,0 +1,23 @@
+{
+  "about": "Sarawak Iban deep suspended hanging bossed bronze gong (type: iban).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iban",
+        "iban": {
+          "kind": "tawak",
+          "sarawak": 0.44,
+          "sustain": 0.72,
+          "spread": 0.52,
+          "iban": 0.54,
+          "bronze": 0.58,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=4ms d=190ms s=0.80 r=185ms"
+  },
+  "fx": [
+    "gain gain=-5.3dB"
+  ]
+}

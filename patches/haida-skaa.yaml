@@ -1,0 +1,23 @@
+{
+  "about": "Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida).",
+  "synth": {
+    "layers": [
+      {
+        "type": "haida",
+        "haida": {
+          "kind": "skaa",
+          "gwaii": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "haida": 0.54,
+          "cedar": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=0.0dB"
+  ]
+}

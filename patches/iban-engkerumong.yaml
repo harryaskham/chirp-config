@@ -1,0 +1,23 @@
+{
+  "about": "Sarawak Iban tuned small bossed bronze kettle gong row (type: iban).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iban",
+        "iban": {
+          "kind": "engkerumong",
+          "sarawak": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "iban": 0.56,
+          "bronze": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-7.6dB"
+  ]
+}

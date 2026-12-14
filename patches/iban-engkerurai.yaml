@@ -1,0 +1,23 @@
+{
+  "about": "Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban).",
+  "synth": {
+    "layers": [
+      {
+        "type": "iban",
+        "iban": {
+          "kind": "engkerurai",
+          "sarawak": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "iban": 0.54,
+          "bronze": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=+0.3dB"
+  ]
+}

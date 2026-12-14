@@ -1,0 +1,23 @@
+{
+  "about": "Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida).",
+  "synth": {
+    "layers": [
+      {
+        "type": "haida",
+        "haida": {
+          "kind": "kwaa",
+          "gwaii": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "haida": 0.56,
+          "cedar": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.76 r=175ms"
+  },
+  "fx": [
+    "gain gain=-7.7dB"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "about": "Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida).",
+  "synth": {
+    "layers": [
+      {
+        "type": "haida",
+        "haida": {
+          "kind": "sisa",
+          "gwaii": 0.42,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "haida": 0.54,
+          "cedar": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-2.7dB"
+  ]
+}
