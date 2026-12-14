@@ -1190,3 +1190,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v53 (z144 pin `a6116885`, chirper-zero)
 - Rolled Motorik 9/8 Carnival onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` bass and `carnival-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
 - Draft 1 scored 98.86/98.67 (`variety 94.6/93.7`, `timbre_spread_db 3.89/3.87`); widening live automation sweeps lifted draft 2 to 100.00/100.00 (`timbre_spread_db 4.94 dB`, `barvariety 100.0`, `levels 100.0`, `rms -15.83/-15.83 dB`, `crest 10.97/10.97 dB`, `dur 192.1 s`, `BURIED=0` across 16 tracks). Measured, not heard.
+
+### chirpers14-t7 v46 (z144 pin `a6116885`, chirper-zero)
+- Rolled C-Minor Dub & 2-Step onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` sub bass and SDE-3000 dub echo with zero legacy or vocal layers.
+- One-shot 100.00/100.00 across seeds 0 and 11 (`rms -16.04/-16.04 dB`, `crest 11.06/11.05 dB`, `barvariety 100.0`, `levels 100.0`, `dur 213.1 s`, `BURIED=0` across 16 tracks). Measured, not heard.
