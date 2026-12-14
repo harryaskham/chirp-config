@@ -1,0 +1,89 @@
+{
+ "about": "Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). BANKED by tools/patchbank.py (14 Dec 2026) from Cobweb Vinyl v43 (track cobweb-zapotec-caparazon-pohnpei-kating-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.54,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.42,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "2100Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "type": "zapotec",
+    "zapotec": {
+     "bite": 0.4,
+     "copal": 0.54,
+     "kind": "caparazon",
+     "oaxaca": 0.32,
+     "sustain": 0.38,
+     "zapotec": 0.46
+    }
+   },
+   {
+    "level": 0.4,
+    "pohnpei": {
+     "bite": 0.4,
+     "kind": "kating",
+     "nanmadol": 0.54,
+     "pohnpei": 0.46,
+     "sokehs": 0.32,
+     "spread": 0.48,
+     "sustain": 0.38
+    },
+    "type": "pohnpei"
+   },
+   {
+    "level": 0.34,
+    "taino": {
+     "areito": 0.54,
+     "bite": 0.4,
+     "boriken": 0.32,
+     "kind": "guamo",
+     "spread": 0.48,
+     "sustain": 0.38,
+     "taino": 0.46
+    },
+    "type": "taino"
+   }
+  ]
+ }
+}

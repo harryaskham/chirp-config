@@ -1,0 +1,67 @@
+{
+ "about": "Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v41 (track velvet-taino-guayo-zapotec-carrizo-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.3,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2400Hz",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "taino": {
+     "areito": 0.48,
+     "bite": 0.12,
+     "boriken": 0.28,
+     "kind": "guayo",
+     "spread": 0.54,
+     "sustain": 0.42,
+     "taino": 0.2
+    },
+    "type": "taino"
+   },
+   {
+    "level": 0.36,
+    "type": "zapotec",
+    "zapotec": {
+     "bite": 0.1,
+     "copal": 0.48,
+     "kind": "carrizo",
+     "oaxaca": 0.28,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "zapotec": 0.2
+    }
+   }
+  ]
+ }
+}

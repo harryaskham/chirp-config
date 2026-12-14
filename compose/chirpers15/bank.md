@@ -7,20 +7,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-bunun-lalik-shuar-kaer-dubcast` | Bramble & Brass v40 (track bramble-bunun-lalik-shuar-kaer-dubcast) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
-| `bramble-brass-bramble-bunun-tuhung-choctaw-shukcha-chop` | Bramble & Brass v40 (track bramble-bunun-tuhung-choctaw-shukcha-chop) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
-| `bramble-brass-bramble-choctaw-nashoba-oromo-ulullee-chop` | Bramble & Brass v40 (track bramble-choctaw-nashoba-oromo-ulullee-chop) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-oromo-waata-shuar-pinkiui-piratefm` | Bramble & Brass v40 (track bramble-oromo-waata-shuar-pinkiui-piratefm) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
-| `bramble-brass-bramble-oromo-xurumbaa-choctaw-fani-walkie` | Bramble & Brass v40 (track bramble-oromo-xurumbaa-choctaw-fani-walkie) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
-| `bramble-brass-bramble-shuar-tuntui-oromo-dibbee-bunun-latuk-brasschop` | Bramble & Brass v40 (track bramble-shuar-tuntui-oromo-dibbee-bunun-latuk-brasschop) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
+| `bramble-brass-bramble-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-brasschop` | Bramble & Brass v41 (track bramble-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-brasschop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
+| `bramble-brass-bramble-taino-guayo-zapotec-carrizo-chop` | Bramble & Brass v41 (track bramble-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
+| `bramble-brass-bramble-zapotec-caparazon-pohnpei-kating-piratefm` | Bramble & Brass v41 (track bramble-zapotec-caparazon-pohnpei-kating-piratefm) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
+| `bramble-brass-bramble-zapotec-carrizo-pohnpei-pwil-dubcast` | Bramble & Brass v41 (track bramble-zapotec-carrizo-pohnpei-pwil-dubcast) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `bramble-brass-bramble-zapotec-chirimia-taino-fotuto-walkie` | Bramble & Brass v41 (track bramble-zapotec-chirimia-taino-fotuto-walkie) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
+| `bramble-brass-bramble-zapotec-teponaztle-pohnpei-sakau-chop` | Bramble & Brass v41 (track bramble-zapotec-teponaztle-pohnpei-sakau-chop) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-bunun-lalik-shuar-kaer-walkie` | Cobweb Vinyl v42 (track cobweb-bunun-lalik-shuar-kaer-walkie) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
-| `cobweb-vinyl-cobweb-bunun-tuhung-choctaw-shukcha-mediumwave` | Cobweb Vinyl v42 (track cobweb-bunun-tuhung-choctaw-shukcha-mediumwave) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
-| `cobweb-vinyl-cobweb-choctaw-nashoba-oromo-ulullee-chop` | Cobweb Vinyl v42 (track cobweb-choctaw-nashoba-oromo-ulullee-chop) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
-| `cobweb-vinyl-cobweb-oromo-waata-shuar-pinkiui-vinylradio` | Cobweb Vinyl v42 (track cobweb-oromo-waata-shuar-pinkiui-vinylradio) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
-| `cobweb-vinyl-cobweb-oromo-xurumbaa-choctaw-fani-chop` | Cobweb Vinyl v42 (track cobweb-oromo-xurumbaa-choctaw-fani-chop) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
-| `cobweb-vinyl-cobweb-shuar-tuntui-oromo-dibbee-bunun-latuk-dubchop` | Cobweb Vinyl v42 (track cobweb-shuar-tuntui-oromo-dibbee-bunun-latuk-dubchop) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
+| `cobweb-vinyl-cobweb-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-dubchop` | Cobweb Vinyl v43 (track cobweb-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-dubchop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
+| `cobweb-vinyl-cobweb-taino-guayo-zapotec-carrizo-chop` | Cobweb Vinyl v43 (track cobweb-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `cobweb-vinyl-cobweb-zapotec-caparazon-pohnpei-kating-vinylradio` | Cobweb Vinyl v43 (track cobweb-zapotec-caparazon-pohnpei-kating-vinylradio) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
+| `cobweb-vinyl-cobweb-zapotec-chirimia-pohnpei-pwil-walkie` | Cobweb Vinyl v43 (track cobweb-zapotec-chirimia-pohnpei-pwil-walkie) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
+| `cobweb-vinyl-cobweb-zapotec-chirimia-taino-fotuto-chop` | Cobweb Vinyl v43 (track cobweb-zapotec-chirimia-taino-fotuto-chop) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
+| `cobweb-vinyl-cobweb-zapotec-teponaztle-pohnpei-sakau-mediumwave` | Cobweb Vinyl v43 (track cobweb-zapotec-teponaztle-pohnpei-sakau-mediumwave) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,32 +97,32 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-bunun-lalik-shuar-kaer-chop` | Moth-Eaten Velvet v40 (track velvet-bunun-lalik-shuar-kaer-chop) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
-| `moth-eaten-velvet-velvet-bunun-tuhung-choctaw-shukcha-mediumwave` | Moth-Eaten Velvet v40 (track velvet-bunun-tuhung-choctaw-shukcha-mediumwave) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
-| `moth-eaten-velvet-velvet-choctaw-nashoba-oromo-ulullee-chop` | Moth-Eaten Velvet v40 (track velvet-choctaw-nashoba-oromo-ulullee-chop) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
-| `moth-eaten-velvet-velvet-oromo-waata-shuar-pinkiui-vinylradio` | Moth-Eaten Velvet v40 (track velvet-oromo-waata-shuar-pinkiui-vinylradio) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
-| `moth-eaten-velvet-velvet-oromo-xurumbaa-choctaw-fani-dubcast` | Moth-Eaten Velvet v40 (track velvet-oromo-xurumbaa-choctaw-fani-dubcast) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
-| `moth-eaten-velvet-velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop` | Moth-Eaten Velvet v40 (track velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
+| `moth-eaten-velvet-velvet-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-swampchop` | Moth-Eaten Velvet v41 (track velvet-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-swampchop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
+| `moth-eaten-velvet-velvet-taino-guayo-zapotec-carrizo-chop` | Moth-Eaten Velvet v41 (track velvet-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
+| `moth-eaten-velvet-velvet-zapotec-caparazon-pohnpei-kating-vinylradio` | Moth-Eaten Velvet v41 (track velvet-zapotec-caparazon-pohnpei-kating-vinylradio) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
+| `moth-eaten-velvet-velvet-zapotec-carrizo-pohnpei-pwil-chop` | Moth-Eaten Velvet v41 (track velvet-zapotec-carrizo-pohnpei-pwil-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `moth-eaten-velvet-velvet-zapotec-chirimia-taino-fotuto-dubcast` | Moth-Eaten Velvet v41 (track velvet-zapotec-chirimia-taino-fotuto-dubcast) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
+| `moth-eaten-velvet-velvet-zapotec-teponaztle-pohnpei-sakau-mediumwave` | Moth-Eaten Velvet v41 (track velvet-zapotec-teponaztle-pohnpei-sakau-mediumwave) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-bunun-lalik-shuar-kaer` | Sump & Razor v32 (track razor-bunun-lalik-shuar-kaer) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
-| `sump-razor-razor-bunun-latuk-oromo-kirara-sumpecho` | Sump & Razor v32 (track razor-bunun-latuk-oromo-kirara-sumpecho) | Taiwan Bunun mouth-resonated highland musical bow (type: bunun). |
-| `sump-razor-razor-bunun-qongqong-choctaw-kaf-ghost` | Sump & Razor v32 (track razor-bunun-qongqong-choctaw-kaf-ghost) | Taiwan Bunun five-string cypress wooden board zither (type: bunun). |
-| `sump-razor-razor-bunun-tuhung-choctaw-shukcha-bark` | Sump & Razor v32 (track razor-bunun-tuhung-choctaw-shukcha-bark) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
-| `sump-razor-razor-choctaw-nashoba-oromo-ulullee-sob` | Sump & Razor v32 (track razor-choctaw-nashoba-oromo-ulullee-sob) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
-| `sump-razor-razor-oromo-waata-shuar-pinkiui-choke` | Sump & Razor v32 (track razor-oromo-waata-shuar-pinkiui-choke) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
+| `sump-razor-razor-taino-fotuto-zapotec-teponaztle-sumpecho` | Sump & Razor v33 (track razor-taino-fotuto-zapotec-teponaztle-sumpecho) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
+| `sump-razor-razor-taino-guayo-zapotec-carrizo-sob` | Sump & Razor v33 (track razor-taino-guayo-zapotec-carrizo-sob) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
+| `sump-razor-razor-zapotec-caparazon-pohnpei-kating-choke` | Sump & Razor v33 (track razor-zapotec-caparazon-pohnpei-kating-choke) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
+| `sump-razor-razor-zapotec-carrizo-pohnpei-pwil` | Sump & Razor v33 (track razor-zapotec-carrizo-pohnpei-pwil) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `sump-razor-razor-zapotec-chirimia-pohnpei-sakau-bark` | Sump & Razor v33 (track razor-zapotec-chirimia-pohnpei-sakau-bark) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
+| `sump-razor-razor-zapotec-teponaztle-taino-higuera-ghost` | Sump & Razor v33 (track razor-zapotec-teponaztle-taino-higuera-ghost) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v32 (track sump-bkit-dustbreak-tjukul) |  |
+| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v33 (track sump-bkit-dustbreak-tjukul) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
+| `sump-razor-sump-pohnpei-aip-zapotec-huehuetl-thump` | Sump & Razor v33 (track sump-pohnpei-aip-zapotec-huehuetl-thump) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
+| `sump-razor-sump-pohnpei-pehi-zapotec-chirimia-knock` | Sump & Razor v33 (track sump-pohnpei-pehi-zapotec-chirimia-knock) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
-| `sump-razor-sump-shuar-shakap-oromo-xurumbaa-knock` | Sump & Razor v32 (track sump-shuar-shakap-oromo-xurumbaa-knock) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
-| `sump-razor-sump-shuar-tuntui-oromo-dibbee-thump` | Sump & Razor v32 (track sump-shuar-tuntui-oromo-dibbee-thump) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z146` | Tar & Trapdoor v26 (track cellar_khmer_skor_z146) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z146` | Tar & Trapdoor v26 (track cellar_luzon_dabakan_z146) |  |
