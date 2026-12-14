@@ -580,3 +580,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t3 v39 (z144 pin `a6116885`, chirper-zero)
 - Rolled Crooked Wax t3 onto live `z144` replacing z143 layers across all 6 featured chop/radio tracks with all 4 live `z144` ensembles (`chukchi`, `haida`, `naga`, `iban`) plus calibrated `haida-*` and `iban-*` library extends, keeping zero vocals.
 - One-shot s0/s11 100.00/100.00 (`rms -15.19/-15.19 dB`, `crest 11.13/11.13 dB`, `barvariety 100.0`, `levels 100.0`, `dur 206.2 s`, `BURIED=0` across 20 tracks) and refdyn 7/7 (`space_lt12 0.591`, `dr_p95_p10 28.6`, `centroid_hz 320.0`, `share_high3k 0.0184`, `mid_hold 0.314`, `mid_cuts_min 47.0`, `low_hold 0.143`). Measured, not heard.
+
+### chirpers15-t5 v39 (z144 pin `a6116885`, chirper-zero)
+- Rolled Crooked Wax t5 onto live `z144` replacing z143 layers across all 6 featured chop/radio tracks with all 4 live `z144` ensembles (`chukchi`, `haida`, `naga`, `iban`) plus calibrated `haida-*` and `iban-*` library extends, keeping zero vocals.
+- One-shot s0/s11 100.00/100.00 (`rms -14.54/-14.53 dB`, `crest 10.51/10.49 dB`, `barvariety 100.0`, `levels 100.0`, `dur 205.5 s`, `BURIED=0` across 20 tracks) and refdyn 7/7 (`space_lt12 0.538`, `dr_p95_p10 30.7`, `centroid_hz 324.0`, `share_high3k 0.0164`, `mid_hold 0.275`, `mid_cuts_min 42.3`, `low_hold 0.179`). Measured, not heard.

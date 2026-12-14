@@ -561,11 +561,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t5 v38 on live z143 (pin 4e2bc9e7): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z143 ensembles — kachin (bawm/dumba/tengna/sumpyi/munggu), "
-            "khanty (toropsjux/narsjux/sangultap/ninkjux/tumran), and miskito "
-            "(kungbi/lunku/inmpata/bra/kiskis) — filtered through piratefm, walkie, dubcast, and "
-            "warpedvinyl dust with zero vocals and zero legacy layers."
+            "Crooked Wax t5 v39 on live z144 (pin a6116885): strictly instrumental wonky UK hip-hop "
+            "showcasing all 4 live z144 ensembles — chukchi, haida, naga, and iban — with calibrated "
+            "haida-* and iban-* library extends filtered through piratefm, walkie, dubcast, and "
+            "warpedvinyl dust with zero vocals and zero legacy z143 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -709,16 +708,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-kachin-tengna-khanty-narsjux-piratefm",
+                "name": "bramble-haida-kwaa-chukchi-peleng-piratefm",
                 "gain": "-9.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "kachin-tengna",
+                    "extends": "haida-kwaa",
                     "synth": {
                         "layers": [
-                            {"type": "kachin", "level": 0.52, "kachin": {"kind": "tengna", "manau": 0.32, "sustain": 0.40, "spread": 0.50, "kachin": 0.46, "bamboo": 0.54, "bite": 0.40}},
-                            {"type": "khanty", "level": 0.40, "khanty": {"kind": "narsjux", "surgut": 0.32, "sustain": 0.40, "spread": 0.48, "khanty": 0.46, "bite": 0.40, "jugra": 0.54}},
-                            {"type": "kachin", "level": 0.34, "kachin": {"kind": "dumba", "manau": 0.32, "sustain": 0.40, "spread": 0.48, "kachin": 0.46, "bamboo": 0.54, "bite": 0.40}},
+                            {"type": "haida", "level": 0.52, "haida": {"kind": "kwaa", "gwaii": 0.32, "sustain": 0.40, "spread": 0.50, "haida": 0.46, "cedar": 0.54, "bite": 0.40}},
+                            {"type": "chukchi", "level": 0.40, "chukchi": {"kind": "peleng", "anadyr": 0.32, "sustain": 0.40, "spread": 0.48, "chukchi": 0.46, "bite": 0.40, "beringia": 0.54}},
+                            {"type": "iban", "level": 0.34, "iban": {"kind": "bebendai", "sarawak": 0.32, "sustain": 0.40, "spread": 0.48, "iban": 0.46, "bronze": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=6ms d=115ms s=0.68 r=120ms",
                     },
@@ -732,15 +731,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-kachin-munggu-khanty-tumran-walkie",
+                "name": "bramble-haida-sisa-naga-theku-walkie",
                 "gain": "-9.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "kachin-munggu",
+                    "extends": "haida-sisa",
                     "synth": {
                         "layers": [
-                            {"type": "kachin", "level": 0.52, "kachin": {"kind": "munggu", "manau": 0.30, "sustain": 0.40, "spread": 0.54, "kachin": 0.46, "bamboo": 0.52, "bite": 0.42}},
-                            {"type": "khanty", "level": 0.44, "khanty": {"kind": "tumran", "surgut": 0.30, "sustain": 0.38, "spread": 0.54, "khanty": 0.46, "bite": 0.42, "jugra": 0.52}},
+                            {"type": "haida", "level": 0.52, "haida": {"kind": "sisa", "gwaii": 0.30, "sustain": 0.40, "spread": 0.54, "haida": 0.46, "cedar": 0.52, "bite": 0.42}},
+                            {"type": "naga", "level": 0.44, "naga": {"kind": "theku", "kohima": 0.30, "sustain": 0.38, "spread": 0.54, "naga": 0.46, "bite": 0.42, "hornbill": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -754,15 +753,15 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-khanty-sangultap-miskito-inmpata-chop",
+                "name": "bramble-iban-engkerumong-naga-bamhum-chop",
                 "gain": "-1.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "kachin-dumba",
+                    "extends": "iban-engkerumong",
                     "synth": {
                         "layers": [
-                            {"type": "khanty", "level": 0.54, "khanty": {"kind": "sangultap", "surgut": 0.30, "sustain": 0.40, "spread": 0.52, "khanty": 0.46, "bite": 0.42, "jugra": 0.54}},
-                            {"type": "miskito", "level": 0.40, "miskito": {"kind": "inmpata", "moskitia": 0.30, "sustain": 0.38, "spread": 0.52, "miskito": 0.44, "bite": 0.42, "bilwi": 0.54}},
+                            {"type": "iban", "level": 0.54, "iban": {"kind": "engkerumong", "sarawak": 0.30, "sustain": 0.40, "spread": 0.52, "iban": 0.46, "bronze": 0.54, "bite": 0.42}},
+                            {"type": "naga", "level": 0.40, "naga": {"kind": "bamhum", "kohima": 0.30, "sustain": 0.38, "spread": 0.52, "naga": 0.44, "bite": 0.42, "hornbill": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -775,15 +774,15 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-miskito-lunku-kachin-sumpyi-chop",
+                "name": "bramble-naga-tati-haida-skaa-chop",
                 "gain": "+1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "kachin-sumpyi",
+                    "extends": "haida-skaa",
                     "synth": {
                         "layers": [
-                            {"type": "miskito", "level": 0.54, "miskito": {"kind": "lunku", "moskitia": 0.28, "sustain": 0.42, "spread": 0.54, "miskito": 0.46, "bite": 0.42, "bilwi": 0.54}},
-                            {"type": "kachin", "level": 0.36, "kachin": {"kind": "sumpyi", "manau": 0.28, "sustain": 0.40, "spread": 0.54, "kachin": 0.44, "bamboo": 0.54, "bite": 0.42}},
+                            {"type": "naga", "level": 0.54, "naga": {"kind": "tati", "kohima": 0.28, "sustain": 0.42, "spread": 0.54, "naga": 0.46, "bite": 0.42, "hornbill": 0.54}},
+                            {"type": "haida", "level": 0.36, "haida": {"kind": "skaa", "gwaii": 0.28, "sustain": 0.40, "spread": 0.54, "haida": 0.44, "cedar": 0.54, "bite": 0.42}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -903,15 +902,15 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-miskito-bra-khanty-ninkjux-dubcast",
+                "name": "bramble-iban-engkerurai-chukchi-kalal-dubcast",
                 "gain": "+19.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "kachin-munggu",
+                    "extends": "iban-engkerurai",
                     "synth": {
                         "layers": [
-                            {"type": "miskito", "level": 0.54, "miskito": {"kind": "bra", "moskitia": 0.28, "sustain": 0.40, "spread": 0.54, "miskito": 0.46, "bite": 0.42, "bilwi": 0.54}},
-                            {"type": "khanty", "level": 0.42, "khanty": {"kind": "ninkjux", "surgut": 0.28, "sustain": 0.40, "spread": 0.52, "khanty": 0.46, "bite": 0.42, "jugra": 0.54}},
+                            {"type": "iban", "level": 0.54, "iban": {"kind": "engkerurai", "sarawak": 0.28, "sustain": 0.40, "spread": 0.54, "iban": 0.46, "bronze": 0.54, "bite": 0.42}},
+                            {"type": "chukchi", "level": 0.42, "chukchi": {"kind": "kalal", "anadyr": 0.28, "sustain": 0.40, "spread": 0.52, "chukchi": 0.46, "bite": 0.42, "beringia": 0.54}},
                         ],
                         "amp": "a=5ms d=110ms s=0.68 r=115ms",
                     },
@@ -958,17 +957,17 @@ def build_song() -> dict:
                 "score": t_melo.finish(),
             },
             {
-                "name": "bramble-miskito-kungbi-kachin-bawm-khanty-brasschop",
+                "name": "bramble-chukchi-yarar-haida-gaw-iban-tawak-brasschop",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
                 "patch": {
-                    "extends": "kachin-bawm",
+                    "extends": "haida-gaw",
                     "synth": {
                         "layers": [
-                            {"type": "miskito", "level": 0.50, "miskito": {"kind": "kungbi", "moskitia": 0.46, "sustain": 0.38, "spread": 0.46, "miskito": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "bilwi": 0.50}},
-                            {"type": "kachin", "level": 0.44, "kachin": {"kind": "bawm", "manau": 0.46, "sustain": 0.38, "spread": 0.44, "kachin": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bamboo": 0.50, "bite": 0.40}},
-                            {"type": "khanty", "level": 0.36, "khanty": {"kind": "toropsjux", "surgut": 0.46, "sustain": 0.38, "spread": 0.44, "khanty": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "jugra": 0.50}},
+                            {"type": "chukchi", "level": 0.50, "chukchi": {"kind": "yarar", "anadyr": 0.46, "sustain": 0.38, "spread": 0.46, "chukchi": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "beringia": 0.50}},
+                            {"type": "haida", "level": 0.44, "haida": {"kind": "gaw", "gwaii": 0.46, "sustain": 0.38, "spread": 0.44, "haida": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "cedar": 0.50, "bite": 0.40}},
+                            {"type": "iban", "level": 0.36, "iban": {"kind": "tawak", "sarawak": 0.46, "sustain": 0.38, "spread": 0.44, "iban": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bronze": 0.50, "bite": 0.40}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
