@@ -1,0 +1,79 @@
+{
+ "about": "Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v36 (track razor-palau-debusech-khmu-daaw-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "level": 0.52,
+    "palau": {
+     "bite": 0.4,
+     "kind": "debusech",
+     "koror": 0.28,
+     "ngloik": 0.54,
+     "palau": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "spread": 0.46,
+     "sustain": 0.42
+    },
+    "type": "palau"
+   },
+   {
+    "khmu": {
+     "bite": 0.4,
+     "khmu": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "daaw",
+     "luang": 0.46,
+     "namtha": 0.54,
+     "spread": 0.44,
+     "sustain": 0.42
+    },
+    "level": 0.44,
+    "type": "khmu"
+   }
+  ]
+ }
+}

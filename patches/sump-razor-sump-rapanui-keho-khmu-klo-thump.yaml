@@ -1,0 +1,51 @@
+{
+ "about": "Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v36 (track sump-rapanui-keho-khmu-klo-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "660Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "level": 0.7,
+    "rapanui": {
+     "bite": 0.48,
+     "orongo": 0.48,
+     "rapanui": 0.5,
+     "spread": 0.2,
+     "sustain": 0.26,
+     "tapati": 0.54
+    },
+    "type": "rapanui"
+   },
+   {
+    "khmu": {
+     "bite": 0.46,
+     "khmu": 0.5,
+     "luang": 0.28,
+     "namtha": 0.56,
+     "spread": 0.28,
+     "sustain": 0.24
+    },
+    "level": 0.42,
+    "type": "khmu"
+   }
+  ]
+ }
+}

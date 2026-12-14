@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "rapanui": {
+     "bite": 0.52,
+     "kind": "hio",
+     "orongo": 0.16,
+     "rapanui": 0.54,
+     "spread": 0.5,
+     "sustain": 0.44,
+     "tapati": 0.54
+    },
+    "type": "rapanui"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Cellar Ink & Bent Clockwork v38 (track switch_chuvash_kesle_z149): every extends and override resolved, so it stands by itself."
+}

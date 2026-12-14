@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "khmu": {
+     "bite": 0.5,
+     "khmu": 0.54,
+     "kind": "daaw",
+     "luang": 0.34,
+     "namtha": 0.56,
+     "sustain": 0.42
+    },
+    "type": "khmu"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Tin-Roof Seance v37 (track seance_luzon_tongali_z149): every extends and override resolved, so it stands by itself."
+}
