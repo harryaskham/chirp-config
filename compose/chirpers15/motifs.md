@@ -613,3 +613,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t3 v41 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
 - Rolled `chirpers15-t3` onto live `z146` (`44cbbb78`) across all 3 live `z146` ensembles (`pohnpei`, `taino`, `zapotec`) and all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`structure 100.0`, `sections 8`, `length_cv 0.62`, `from_album_db 1.1`, `rms -15.05 / -15.06 dB`, `peak -4.0 dBFS`, `crest 11.0 dB`, `lufs -13.2`, `barvariety 100.0`, `levels 100.0`), `refdyn 7/7` (`space_lt12 0.593`, `dr_p95_p10 28.7`, `centroid_hz 316.0`, `share_high3k 0.0175`, `mid_hold 0.295`, `mid_cuts_min 46.4`, `low_hold 0.138`), `BURIED=0`, plan `1910b3ca102b4288`. Measured, not heard.
+
+### chirpers15-t5 v41 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
+- Rolled `chirpers15-t5` onto live `z146` (`44cbbb78`) across all 3 live `z146` ensembles (`pohnpei`, `taino`, `zapotec`) and all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 0.96`, `rms -14.54 / -14.53 dB`, `peak -4.0 dBFS`, `crest 10.51 / 10.5 dB`, `lufs -13.0`, `barvariety 100.0`, `levels 100.0`), `refdyn 7/7` (`space_lt12 0.543`, `dr_p95_p10 30.8`, `centroid_hz 323.0`, `share_high3k 0.0162`, `mid_hold 0.266`, `mid_cuts_min 41.3`, `low_hold 0.168`), `BURIED=0`, plan `db0e94f5d6e6f865`. Measured, not heard.
