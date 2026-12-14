@@ -1,0 +1,23 @@
+{
+  "about": "Taiwan Bunun mouth-resonated highland musical bow (type: bunun).",
+  "synth": {
+    "layers": [
+      {
+        "type": "bunun",
+        "bunun": {
+          "kind": "latuk",
+          "yushan": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "bunun": 0.54,
+          "cypress": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.5dB"
+  ]
+}

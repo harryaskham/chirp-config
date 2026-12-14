@@ -1,0 +1,23 @@
+{
+  "about": "Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "oromo",
+        "oromo": {
+          "kind": "waata",
+          "borana": 0.44,
+          "sustain": 0.7,
+          "spread": 0.52,
+          "oromo": 0.55,
+          "acacia": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=10ms d=190ms s=0.80 r=185ms"
+  },
+  "fx": [
+    "gain gain=-1.1dB"
+  ]
+}

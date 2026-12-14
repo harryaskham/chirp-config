@@ -1,0 +1,23 @@
+{
+  "about": "Taiwan Bunun hardwood pestle-and-slate pounding idiophone (type: bunun).",
+  "synth": {
+    "layers": [
+      {
+        "type": "bunun",
+        "bunun": {
+          "kind": "pistus",
+          "yushan": 0.42,
+          "sustain": 0.62,
+          "spread": 0.44,
+          "bunun": 0.52,
+          "cypress": 0.58,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.68 r=160ms"
+  },
+  "fx": [
+    "gain gain=-4.8dB"
+  ]
+}

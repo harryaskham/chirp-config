@@ -1,0 +1,23 @@
+{
+  "about": "Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "oromo",
+        "oromo": {
+          "kind": "ulullee",
+          "borana": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "oromo": 0.54,
+          "acacia": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.2dB"
+  ]
+}

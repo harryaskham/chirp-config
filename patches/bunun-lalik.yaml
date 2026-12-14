@@ -1,0 +1,23 @@
+{
+  "about": "Taiwan Bunun vertical highland bamboo whistle flute (type: bunun).",
+  "synth": {
+    "layers": [
+      {
+        "type": "bunun",
+        "bunun": {
+          "kind": "lalik",
+          "yushan": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "bunun": 0.54,
+          "cypress": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.3dB"
+  ]
+}

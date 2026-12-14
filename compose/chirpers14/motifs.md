@@ -1194,3 +1194,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v46 (z144 pin `a6116885`, chirper-zero)
 - Rolled C-Minor Dub & 2-Step onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` sub bass and SDE-3000 dub echo with zero legacy or vocal layers.
 - One-shot 100.00/100.00 across seeds 0 and 11 (`rms -16.04/-16.04 dB`, `crest 11.06/11.05 dB`, `barvariety 100.0`, `levels 100.0`, `dur 213.1 s`, `BURIED=0` across 16 tracks). Measured, not heard.
+
+### chirpers14-t1 v67 — D-Dorian Atlas (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
+- Rolled `chirpers14-t1` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`: `tuntui`, `tampur`, `kaer`, `pinkiui`, `shakap`; `oromo`: `dibbee`, `kirara`, `ulullee`, `xurumbaa`, `waata`; `choctaw`: `alepa`, `shukcha`, `fani`, `nashoba`, `kaf`; `bunun`: `pistus`, `latuk`, `qongqong`, `tuhung`, `lalik`) and deploying 10 calibrated `oromo-*` and `bunun-*` library patches atomically (`libguard` clean vs 285 songs).
+- Master EQ tuned after drafts 1 (`98.98/98.98`, `cohesion 80.6`) and 2 (`98.81/98.83`, `cohesion 77.5`) to pull `180-2650 Hz` into the album envelope (`from_album_db 2.23 / 2.22`). Measured `100.00 / 100.00` on seeds 0 and 11, `BURIED=0`, plan `40b2bfbd044651ac`. Measured, not heard.

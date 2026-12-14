@@ -1,0 +1,23 @@
+{
+  "about": "Taiwan Bunun five-string cypress wooden board zither (type: bunun).",
+  "synth": {
+    "layers": [
+      {
+        "type": "bunun",
+        "bunun": {
+          "kind": "qongqong",
+          "yushan": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "bunun": 0.55,
+          "cypress": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.76 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.3dB"
+  ]
+}

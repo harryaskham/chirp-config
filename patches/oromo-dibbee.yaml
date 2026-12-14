@@ -1,0 +1,23 @@
+{
+  "about": "Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo).",
+  "synth": {
+    "layers": [
+      {
+        "type": "oromo",
+        "oromo": {
+          "kind": "dibbee",
+          "borana": 0.42,
+          "sustain": 0.62,
+          "spread": 0.44,
+          "oromo": 0.52,
+          "acacia": 0.58,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.68 r=160ms"
+  },
+  "fx": [
+    "gain gain=-5.0dB"
+  ]
+}

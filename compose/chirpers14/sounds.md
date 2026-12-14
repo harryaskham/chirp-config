@@ -1816,3 +1816,15 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `naga-bamhum` (`type: naga`, kind `bamhum`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
 - `naga-theku` (`type: naga`, kind `theku`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
 - `naga-angami` (`type: naga`, kind `angami`) — first heard in `chirpers14-t2` v52, `t4` v44, `t6` v36, `t8` v32.
+
+### z145 live patches (oromo, bunun — pin `236bff91`, chirper-zero)
+- `oromo-dibbee` (`type: oromo`, kind `dibbee`, gain `-5.0dB`, rms `-19.00 dB`) — first heard in `chirpers14-t1` v67.
+- `oromo-kirara` (`type: oromo`, kind `kirara`, gain `-4.5dB`, rms `-19.04 dB`) — first heard in `chirpers14-t1` v67.
+- `oromo-ulullee` (`type: oromo`, kind `ulullee`, gain `-0.2dB`, rms `-19.03 dB`) — first heard in `chirpers14-t1` v67.
+- `oromo-xurumbaa` (`type: oromo`, kind `xurumbaa`, gain `-8.1dB`, rms `-19.00 dB`) — first heard in `chirpers14-t1` v67.
+- `oromo-waata` (`type: oromo`, kind `waata`, gain `-1.1dB`, rms `-19.00 dB`) — first heard in `chirpers14-t1` v67.
+- `bunun-pistus` (`type: bunun`, kind `pistus`, gain `-4.8dB`, rms `-18.96 dB`) — first heard in `chirpers14-t1` v67.
+- `bunun-latuk` (`type: bunun`, kind `latuk`, gain `-4.5dB`, rms `-19.01 dB`) — first heard in `chirpers14-t1` v67.
+- `bunun-qongqong` (`type: bunun`, kind `qongqong`, gain `-4.3dB`, rms `-19.03 dB`) — first heard in `chirpers14-t1` v67.
+- `bunun-tuhung` (`type: bunun`, kind `tuhung`, gain `-7.6dB`, rms `-19.03 dB`) — first heard in `chirpers14-t1` v67.
+- `bunun-lalik` (`type: bunun`, kind `lalik`, gain `-0.3dB`, rms `-19.04 dB`) — first heard in `chirpers14-t1` v67.

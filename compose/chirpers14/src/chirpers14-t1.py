@@ -49,24 +49,24 @@ class Lane:
 
 
 
-def _C(kind, lvl=0.50, chukchi=0.56, bite=0.58, beringia=0.58, anadyr=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    cv = {"value": chukchi, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else chukchi
-    return {"type": "chukchi", "level": lvl, "chukchi": {"kind": kind, "anadyr": anadyr, "sustain": sustain, "spread": spread, "chukchi": cv, "bite": bite, "beringia": beringia}}
+def _S(kind, lvl=0.50, shuar=0.56, bite=0.58, upano=0.58, morona=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    sv = {"value": shuar, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else shuar
+    return {"type": "shuar", "level": lvl, "shuar": {"kind": kind, "morona": morona, "sustain": sustain, "spread": spread, "shuar": sv, "bite": bite, "upano": upano}}
 
 
-def _H(kind, lvl=0.54, haida=0.55, cedar=0.52, bite=0.44, gwaii=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    hv = {"value": haida, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else haida
-    return {"type": "haida", "level": lvl, "haida": {"kind": kind, "gwaii": gwaii, "sustain": sustain, "spread": spread, "haida": hv, "cedar": cedar, "bite": bite}}
+def _O(kind, lvl=0.54, oromo=0.55, acacia=0.52, bite=0.44, borana=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    ov = {"value": oromo, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else oromo
+    return {"type": "oromo", "level": lvl, "oromo": {"kind": kind, "borana": borana, "sustain": sustain, "spread": spread, "oromo": ov, "acacia": acacia, "bite": bite}}
 
 
-def _N(kind, lvl=0.50, naga=0.56, bite=0.58, hornbill=0.58, kohima=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    nv = {"value": naga, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else naga
-    return {"type": "naga", "level": lvl, "naga": {"kind": kind, "kohima": kohima, "sustain": sustain, "spread": spread, "naga": nv, "bite": bite, "hornbill": hornbill}}
+def _C(kind, lvl=0.50, choctaw=0.56, bite=0.58, chahta=0.58, naniwaya=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    cv = {"value": choctaw, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else choctaw
+    return {"type": "choctaw", "level": lvl, "choctaw": {"kind": kind, "naniwaya": naniwaya, "sustain": sustain, "spread": spread, "choctaw": cv, "bite": bite, "chahta": chahta}}
 
 
-def _I(kind, lvl=0.54, iban=0.55, bronze=0.52, bite=0.44, sarawak=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    iv = {"value": iban, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else iban
-    return {"type": "iban", "level": lvl, "iban": {"kind": kind, "sarawak": sarawak, "sustain": sustain, "spread": spread, "iban": iv, "bronze": bronze, "bite": bite}}
+def _B(kind, lvl=0.54, bunun=0.55, cypress=0.52, bite=0.44, yushan=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    bv = {"value": bunun, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else bunun
+    return {"type": "bunun", "level": lvl, "bunun": {"kind": kind, "yushan": yushan, "sustain": sustain, "spread": spread, "bunun": bv, "cypress": cypress, "bite": bite}}
 
 def build_song() -> dict:
     dd_ch = ["D3,F3,A3,C4", "G3,B3,D4,F4", "A3,C4,E4,G4", "C3,E3,G3,B3"]
@@ -557,9 +557,9 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape t1 v66 on live z144 (pin a6116885): D-Dorian Chukchi, Haida Gwaii, "
-            "Nagaland Naga & Sarawak Iban acoustic atlas covering all 20 z144 modes plus "
-            "10 calibrated haida-* and iban-* library extends with zero legacy or vocal layers."
+            "Demo Tape t1 v67 on live z145 (pin 236bff91): D-Dorian Shuar, Oromo, "
+            "Choctaw & Bunun acoustic atlas covering all 20 z145 modes plus "
+            "10 calibrated oromo-* and bunun-* library extends with zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -572,247 +572,247 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "atlas-haida-skaa-chukchi-peleng",
+                "name": "atlas-oromo-ulullee-shuar-pinkiui",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.25), (96, 0.72), (192, 0.35), (288, 0.85), (END, 0.30)])}},
                 "patch": {
-                    "extends": "haida-skaa",
+                    "extends": "oromo-ulullee",
                     "synth": {
-                        "layers": [_H("skaa", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _C("peleng", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_O("ulullee", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _S("pinkiui", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.text(),
             },
             {
-                "name": "atlas-iban-engkerurai-naga-theku",
+                "name": "atlas-bunun-lalik-choctaw-fani",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (112, 0.78), (216, 0.34), (312, 0.82), (END, 0.28)])}},
                 "patch": {
-                    "extends": "iban-engkerurai",
+                    "extends": "bunun-lalik",
                     "synth": {
-                        "layers": [_I("engkerurai", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _N("theku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_B("lalik", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _C("fani", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.text(),
             },
             {
-                "name": "scherzo-chukchi-kalal-naga-tati",
+                "name": "scherzo-shuar-kaer-choctaw-nashoba",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("kalal", 0.54, 0.58, 0.56, 0.58), _N("tati", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_S("kaer", 0.54, 0.58, 0.56, 0.58), _C("nashoba", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.text(),
             },
             {
-                "name": "scherzo-haida-kwaa-iban-engkerumong",
+                "name": "scherzo-oromo-waata-bunun-tuhung",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "haida-kwaa",
+                    "extends": "oromo-waata",
                     "synth": {
-                        "layers": [_H("kwaa", 0.54, 0.56, 0.54, 0.44), _I("engkerumong", 0.46, 0.56, 0.54, 0.44)],
+                        "layers": [_O("waata", 0.54, 0.56, 0.54, 0.44), _B("tuhung", 0.46, 0.56, 0.54, 0.44)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.text(),
             },
             {
-                "name": "fugue-naga-bamhum-chukchi-peleng",
+                "name": "fugue-choctaw-fani-shuar-pinkiui",
                 "pan": -0.26,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_N("bamhum", 0.54, 0.56, 0.54, 0.58), _C("peleng", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("fani", 0.54, 0.56, 0.54, 0.58), _S("pinkiui", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_baroque.text(),
             },
             {
-                "name": "atlas-iban-bebendai-haida-sisa",
+                "name": "atlas-bunun-qongqong-oromo-kirara",
                 "pan": -0.18,
                 "gain": "-1.2dB",
                 "patch": {
-                    "extends": "iban-bebendai",
+                    "extends": "bunun-qongqong",
                     "synth": {
-                        "layers": [_I("bebendai", 0.54, 0.55, 0.56, 0.46), _H("sisa", 0.46, 0.55, 0.56, 0.46)],
+                        "layers": [_B("qongqong", 0.54, 0.55, 0.56, 0.46), _O("kirara", 0.46, 0.55, 0.56, 0.46)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_paraguay.text(),
             },
             {
-                "name": "sanctuary-haida-gaw-iban-tawak",
+                "name": "sanctuary-oromo-dibbee-bunun-latuk",
                 "pan": 0.0,
                 "gain": "-4.8dB",
                 "patch": {
-                    "extends": "haida-gaw",
+                    "extends": "oromo-dibbee",
                     "synth": {
-                        "layers": [_H("gaw", 0.56, 0.52, 0.58, 0.46), _I("tawak", 0.48, 0.52, 0.58, 0.46)],
+                        "layers": [_O("dibbee", 0.56, 0.52, 0.58, 0.46), _B("latuk", 0.48, 0.52, 0.58, 0.46)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.text(),
             },
             {
-                "name": "atlas-iban-ketebong-chukchi-vanniyarar",
+                "name": "atlas-bunun-pistus-shuar-tampur",
                 "pan": 0.14,
                 "gain": "-0.8dB",
                 "patch": {
-                    "extends": "iban-ketebong",
+                    "extends": "bunun-pistus",
                     "synth": {
-                        "layers": [_I("ketebong", 0.54, 0.54, 0.58, 0.46), _C("vanniyarar", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_B("pistus", 0.54, 0.54, 0.58, 0.46), _S("tampur", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.72 r=165ms",
                     },
                 },
                 "score": t_saung.text(),
             },
             {
-                "name": "scherzo-haida-sisa-naga-angami",
+                "name": "scherzo-oromo-xurumbaa-choctaw-kaf",
                 "pan": -0.20,
                 "gain": "-1.2dB",
                 "patch": {
-                    "extends": "haida-sisa",
+                    "extends": "oromo-xurumbaa",
                     "synth": {
-                        "layers": [_H("sisa", 0.54, 0.56, 0.54, 0.46), _N("angami", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_O("xurumbaa", 0.54, 0.56, 0.54, 0.46), _C("kaf", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_clarsach.text(),
             },
             {
-                "name": "atlas-iban-engkerumong-chukchi-chavchu-cascade",
+                "name": "atlas-bunun-tuhung-shuar-shakap-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "patch": {
-                    "extends": "iban-engkerumong",
+                    "extends": "bunun-tuhung",
                     "synth": {
-                        "layers": [_I("engkerumong", 0.54, 0.56, 0.54, 0.44), _C("chavchu", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_B("tuhung", 0.54, 0.56, 0.54, 0.44), _S("shakap", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.text(),
             },
             {
-                "name": "scherzo-haida-skil-naga-tati-solo",
+                "name": "scherzo-oromo-kirara-choctaw-nashoba-solo",
                 "pan": -0.32,
                 "gain": "-0.6dB",
                 "patch": {
-                    "extends": "haida-skil",
+                    "extends": "oromo-kirara",
                     "synth": {
-                        "layers": [_H("skil", 0.54, 0.54, 0.56, 0.46), _N("tati", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_O("kirara", 0.54, 0.54, 0.56, 0.46), _C("nashoba", 0.48, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.text(),
             },
             {
-                "name": "sanctuary-iban-tawak-naga-sungkong-drone",
+                "name": "sanctuary-bunun-latuk-choctaw-alepa-drone",
                 "pan": -0.14,
                 "gain": "+2.2dB",
                 "patch": {
-                    "extends": "iban-tawak",
+                    "extends": "bunun-latuk",
                     "synth": {
-                        "layers": [_I("tawak", 0.54, 0.54, 0.58, 0.46), _N("sungkong", 0.46, 0.54, 0.54, 0.58)],
+                        "layers": [_B("latuk", 0.54, 0.54, 0.58, 0.46), _C("alepa", 0.46, 0.54, 0.54, 0.58)],
                         "amp": "a=4ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_rebab.text(),
             },
             {
-                "name": "fugue-haida-skaa-naga-theku-counter",
+                "name": "fugue-oromo-ulullee-choctaw-fani-counter",
                 "pan": 0.18,
                 "gain": "+1.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_H("skaa", 0.54, 0.56, 0.54, 0.44), _N("theku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_O("ulullee", 0.54, 0.56, 0.54, 0.44), _C("fani", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_tanbur.text(),
             },
             {
-                "name": "atlas-iban-engkerurai-chukchi-kalal",
+                "name": "atlas-bunun-lalik-shuar-kaer",
                 "pan": 0.32,
                 "gain": "+2.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_I("engkerurai", 0.54, 0.56, 0.54, 0.44), _C("kalal", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_B("lalik", 0.54, 0.56, 0.54, 0.44), _S("kaer", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_cumbus.text(),
             },
             {
-                "name": "scherzo-chukchi-yarar-haida-gaw",
+                "name": "scherzo-shuar-tuntui-oromo-dibbee",
                 "pan": -0.36,
                 "gain": "+0.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("yarar", 0.54, 0.54, 0.56, 0.58), _H("gaw", 0.46, 0.52, 0.58, 0.46)],
+                        "layers": [_S("tuntui", 0.54, 0.54, 0.56, 0.58), _O("dibbee", 0.46, 0.52, 0.58, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.text(),
             },
             {
-                "name": "fugue-naga-sungkong-iban-ketebong",
+                "name": "fugue-choctaw-shukcha-bunun-pistus",
                 "pan": 0.36,
                 "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_N("sungkong", 0.54, 0.54, 0.56, 0.58), _I("ketebong", 0.46, 0.54, 0.58, 0.46)],
+                        "layers": [_C("shukcha", 0.54, 0.54, 0.56, 0.58), _B("pistus", 0.46, 0.54, 0.58, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.text(),
             },
             {
-                "name": "atlas-chukchi-chavchu-naga-angami-shimmer",
+                "name": "atlas-shuar-shakap-choctaw-kaf-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("chavchu", 0.54, 0.56, 0.56, 0.58), _N("angami", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_S("shakap", 0.54, 0.56, 0.56, 0.58), _C("kaf", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.text(),
             },
             {
-                "name": "scherzo-chukchi-vanniyarar-haida-skil",
+                "name": "scherzo-shuar-tampur-oromo-kirara",
                 "pan": 0.42,
                 "gain": "+1.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("vanniyarar", 0.54, 0.54, 0.56, 0.58), _H("skil", 0.46, 0.54, 0.56, 0.46)],
+                        "layers": [_S("tampur", 0.54, 0.54, 0.56, 0.58), _O("kirara", 0.46, 0.54, 0.56, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.text(),
             },
             {
-                "name": "atlas-chukchi-yarar-naga-sungkong",
+                "name": "atlas-shuar-tuntui-choctaw-alepa",
                 "pan": 0.0,
                 "gain": "-4.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("yarar", 0.56, 0.52, 0.54, 0.58), _N("sungkong", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_S("tuntui", 0.56, 0.52, 0.54, 0.58), _C("alepa", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.text(),
             },
             {
-                "name": "atlas-bass-chukchi-yarar-naga-sungkong",
+                "name": "atlas-bass-shuar-tuntui-choctaw-alepa",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
@@ -820,8 +820,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _C("yarar", 0.34, 0.52, 0.50, 0.58),
-                            _N("sungkong", 0.34, 0.52, 0.50, 0.58),
+                            _S("tuntui", 0.34, 0.52, 0.50, 0.58),
+                            _C("alepa", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -829,17 +829,17 @@ def build_song() -> dict:
                 "score": t_bass.text(),
             },
             {
-                "name": "atlas-haida-kwaa-iban-bebendai-naga-bamhum-polyrhythm",
+                "name": "atlas-oromo-waata-bunun-qongqong-choctaw-shukcha-polyrhythm",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.76), (120, 0.82), (184, 0.28), (228, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "haida-kwaa",
+                    "extends": "oromo-waata",
                     "synth": {
                         "layers": [
-                            _H("kwaa", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _I("bebendai", 0.46, 0.56, 0.54, 0.44),
-                            _N("bamhum", 0.42, 0.56, 0.52, 0.58),
+                            _O("waata", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _B("qongqong", 0.46, 0.56, 0.54, 0.44),
+                            _C("shukcha", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -863,10 +863,10 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=+0.4dB",
                 "filter kind=hp cutoff=26Hz",
-                "filter kind=lowshelf cutoff=230Hz gain=+8.2dB",
-                "filter kind=peak cutoff=165Hz q=1.10 gain=-2.6dB",
-                "filter kind=peak cutoff=2350Hz q=0.65 gain=+3.6dB",
-                "filter kind=highshelf cutoff=5200Hz gain=-7.8dB",
+                "filter kind=lowshelf cutoff=145Hz gain=+10.5dB",
+                "filter kind=peak cutoff=230Hz q=0.90 gain=-3.0dB",
+                "filter kind=peak cutoff=1850Hz q=0.75 gain=-2.6dB",
+                "filter kind=highshelf cutoff=5200Hz gain=-5.2dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
