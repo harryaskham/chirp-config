@@ -1,0 +1,70 @@
+{
+ "about": "Taiwan Bunun highland bamboo jaw harp (type: bunun). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v32 (track razor-bunun-tuhung-choctaw-shukcha-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "bunun": {
+     "bunun": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     },
+     "cypress": 0.56,
+     "kind": "tuhung",
+     "spread": 0.48,
+     "sustain": 0.46,
+     "yushan": 0.28
+    },
+    "level": 0.6,
+    "type": "bunun"
+   },
+   {
+    "choctaw": {
+     "bite": 0.44,
+     "chahta": 0.54,
+     "choctaw": 0.46,
+     "kind": "shukcha",
+     "naniwaya": 0.28,
+     "spread": 0.48,
+     "sustain": 0.44
+    },
+    "level": 0.44,
+    "type": "choctaw"
+   }
+  ]
+ }
+}

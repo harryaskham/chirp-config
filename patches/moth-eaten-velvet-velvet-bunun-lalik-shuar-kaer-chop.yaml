@@ -1,0 +1,74 @@
+{
+ "about": "Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v40 (track velvet-bunun-lalik-shuar-kaer-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.6,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.3,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-3.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2800Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "bunun": {
+     "bite": 0.1,
+     "bunun": 0.18,
+     "cypress": 0.46,
+     "kind": "lalik",
+     "spread": 0.54,
+     "sustain": 0.4,
+     "yushan": 0.28
+    },
+    "level": 0.54,
+    "type": "bunun"
+   },
+   {
+    "level": 0.42,
+    "shuar": {
+     "bite": 0.12,
+     "kind": "kaer",
+     "morona": 0.28,
+     "shuar": 0.18,
+     "spread": 0.52,
+     "sustain": 0.4,
+     "upano": 0.46
+    },
+    "type": "shuar"
+   }
+  ]
+ }
+}

@@ -7,17 +7,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
-| `bramble-brass-bramble-chukchi-yarar-haida-gaw-iban-tawak-brasschop` | Bramble & Brass v39 (track bramble-chukchi-yarar-haida-gaw-iban-tawak-brasschop) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
+| `bramble-brass-bramble-bunun-lalik-shuar-kaer-dubcast` | Bramble & Brass v40 (track bramble-bunun-lalik-shuar-kaer-dubcast) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
+| `bramble-brass-bramble-bunun-tuhung-choctaw-shukcha-chop` | Bramble & Brass v40 (track bramble-bunun-tuhung-choctaw-shukcha-chop) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
+| `bramble-brass-bramble-choctaw-nashoba-oromo-ulullee-chop` | Bramble & Brass v40 (track bramble-choctaw-nashoba-oromo-ulullee-chop) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-haida-kwaa-chukchi-peleng-piratefm` | Bramble & Brass v39 (track bramble-haida-kwaa-chukchi-peleng-piratefm) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
-| `bramble-brass-bramble-haida-sisa-naga-theku-walkie` | Bramble & Brass v39 (track bramble-haida-sisa-naga-theku-walkie) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
-| `bramble-brass-bramble-iban-engkerumong-naga-bamhum-chop` | Bramble & Brass v39 (track bramble-iban-engkerumong-naga-bamhum-chop) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
-| `bramble-brass-bramble-iban-engkerurai-chukchi-kalal-dubcast` | Bramble & Brass v39 (track bramble-iban-engkerurai-chukchi-kalal-dubcast) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
-| `bramble-brass-bramble-naga-tati-haida-skaa-chop` | Bramble & Brass v39 (track bramble-naga-tati-haida-skaa-chop) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
+| `bramble-brass-bramble-oromo-waata-shuar-pinkiui-piratefm` | Bramble & Brass v40 (track bramble-oromo-waata-shuar-pinkiui-piratefm) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
+| `bramble-brass-bramble-oromo-xurumbaa-choctaw-fani-walkie` | Bramble & Brass v40 (track bramble-oromo-xurumbaa-choctaw-fani-walkie) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
+| `bramble-brass-bramble-shuar-tuntui-oromo-dibbee-bunun-latuk-brasschop` | Bramble & Brass v40 (track bramble-shuar-tuntui-oromo-dibbee-bunun-latuk-brasschop) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
@@ -97,32 +97,32 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop` | Moth-Eaten Velvet v39 (track velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
-| `moth-eaten-velvet-velvet-haida-kwaa-chukchi-peleng-vinylradio` | Moth-Eaten Velvet v39 (track velvet-haida-kwaa-chukchi-peleng-vinylradio) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
-| `moth-eaten-velvet-velvet-haida-sisa-naga-theku-dubcast` | Moth-Eaten Velvet v39 (track velvet-haida-sisa-naga-theku-dubcast) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
-| `moth-eaten-velvet-velvet-iban-engkerumong-naga-bamhum-mediumwave` | Moth-Eaten Velvet v39 (track velvet-iban-engkerumong-naga-bamhum-mediumwave) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
-| `moth-eaten-velvet-velvet-iban-engkerurai-chukchi-kalal-chop` | Moth-Eaten Velvet v39 (track velvet-iban-engkerurai-chukchi-kalal-chop) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
-| `moth-eaten-velvet-velvet-naga-tati-haida-skaa-chop` | Moth-Eaten Velvet v39 (track velvet-naga-tati-haida-skaa-chop) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
+| `moth-eaten-velvet-velvet-bunun-lalik-shuar-kaer-chop` | Moth-Eaten Velvet v40 (track velvet-bunun-lalik-shuar-kaer-chop) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
+| `moth-eaten-velvet-velvet-bunun-tuhung-choctaw-shukcha-mediumwave` | Moth-Eaten Velvet v40 (track velvet-bunun-tuhung-choctaw-shukcha-mediumwave) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
+| `moth-eaten-velvet-velvet-choctaw-nashoba-oromo-ulullee-chop` | Moth-Eaten Velvet v40 (track velvet-choctaw-nashoba-oromo-ulullee-chop) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
+| `moth-eaten-velvet-velvet-oromo-waata-shuar-pinkiui-vinylradio` | Moth-Eaten Velvet v40 (track velvet-oromo-waata-shuar-pinkiui-vinylradio) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
+| `moth-eaten-velvet-velvet-oromo-xurumbaa-choctaw-fani-dubcast` | Moth-Eaten Velvet v40 (track velvet-oromo-xurumbaa-choctaw-fani-dubcast) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
+| `moth-eaten-velvet-velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop` | Moth-Eaten Velvet v40 (track velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-haida-kwaa-chukchi-peleng-choke` | Sump & Razor v31 (track razor-haida-kwaa-chukchi-peleng-choke) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
-| `sump-razor-razor-iban-bebendai-naga-angami-ghost` | Sump & Razor v31 (track razor-iban-bebendai-naga-angami-ghost) | Sarawak Iban flat-rimmed tenor bronze timekeeping gong (type: iban). |
-| `sump-razor-razor-iban-engkerumong-naga-bamhum-bark` | Sump & Razor v31 (track razor-iban-engkerumong-naga-bamhum-bark) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
-| `sump-razor-razor-iban-engkerurai-chukchi-kalal` | Sump & Razor v31 (track razor-iban-engkerurai-chukchi-kalal) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
-| `sump-razor-razor-iban-tawak-haida-skil-sumpecho` | Sump & Razor v31 (track razor-iban-tawak-haida-skil-sumpecho) | Sarawak Iban deep suspended hanging bossed bronze gong (type: iban). |
-| `sump-razor-razor-naga-tati-haida-skaa-sob` | Sump & Razor v31 (track razor-naga-tati-haida-skaa-sob) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
+| `sump-razor-razor-bunun-lalik-shuar-kaer` | Sump & Razor v32 (track razor-bunun-lalik-shuar-kaer) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
+| `sump-razor-razor-bunun-latuk-oromo-kirara-sumpecho` | Sump & Razor v32 (track razor-bunun-latuk-oromo-kirara-sumpecho) | Taiwan Bunun mouth-resonated highland musical bow (type: bunun). |
+| `sump-razor-razor-bunun-qongqong-choctaw-kaf-ghost` | Sump & Razor v32 (track razor-bunun-qongqong-choctaw-kaf-ghost) | Taiwan Bunun five-string cypress wooden board zither (type: bunun). |
+| `sump-razor-razor-bunun-tuhung-choctaw-shukcha-bark` | Sump & Razor v32 (track razor-bunun-tuhung-choctaw-shukcha-bark) | Taiwan Bunun highland bamboo jaw harp (type: bunun). |
+| `sump-razor-razor-choctaw-nashoba-oromo-ulullee-sob` | Sump & Razor v32 (track razor-choctaw-nashoba-oromo-ulullee-sob) | Ethiopian Oromo end-blown highland bamboo cane flute (type: oromo). |
+| `sump-razor-razor-oromo-waata-shuar-pinkiui-choke` | Sump & Razor v32 (track razor-oromo-waata-shuar-pinkiui-choke) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v31 (track sump-bkit-dustbreak-tjukul) |  |
-| `sump-razor-sump-chukchi-chavchu-haida-sisa-knock` | Sump & Razor v31 (track sump-chukchi-chavchu-haida-sisa-knock) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
-| `sump-razor-sump-chukchi-yarar-haida-gaw-thump` | Sump & Razor v31 (track sump-chukchi-yarar-haida-gaw-thump) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
+| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v32 (track sump-bkit-dustbreak-tjukul) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
+| `sump-razor-sump-shuar-shakap-oromo-xurumbaa-knock` | Sump & Razor v32 (track sump-shuar-shakap-oromo-xurumbaa-knock) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
+| `sump-razor-sump-shuar-tuntui-oromo-dibbee-thump` | Sump & Razor v32 (track sump-shuar-tuntui-oromo-dibbee-thump) | Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z145` | Tar & Trapdoor v25 (track cellar_khmer_skor_z145) |  |
 | `tar-trapdoor-cellar_luzon_dabakan_z145` | Tar & Trapdoor v25 (track cellar_luzon_dabakan_z145) |  |

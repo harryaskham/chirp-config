@@ -1,0 +1,98 @@
+{
+ "about": "Ethiopian Oromo double-headed cowhide conical kettle drum (type: oromo). BANKED by tools/patchbank.py (14 Dec 2026) from Bramble & Brass v40 (track bramble-shuar-tuntui-oromo-dibbee-bunun-latuk-brasschop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.34,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "130Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "880Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "shuar": {
+     "bite": 0.42,
+     "morona": 0.46,
+     "shuar": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.46,
+     "sustain": 0.38,
+     "upano": 0.5
+    },
+    "type": "shuar"
+   },
+   {
+    "level": 0.44,
+    "oromo": {
+     "acacia": 0.5,
+     "bite": 0.4,
+     "borana": 0.46,
+     "oromo": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "type": "oromo"
+   },
+   {
+    "bunun": {
+     "bite": 0.4,
+     "bunun": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.36
+     },
+     "cypress": 0.5,
+     "kind": "latuk",
+     "spread": 0.44,
+     "sustain": 0.38,
+     "yushan": 0.46
+    },
+    "level": 0.36,
+    "type": "bunun"
+   }
+  ]
+ }
+}

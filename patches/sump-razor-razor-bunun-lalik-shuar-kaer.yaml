@@ -1,0 +1,62 @@
+{
+ "about": "Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v32 (track razor-bunun-lalik-shuar-kaer): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.82
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "125ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "bunun": {
+     "bunun": 0.46,
+     "cypress": 0.54,
+     "kind": "lalik",
+     "spread": 0.48,
+     "sustain": 0.44,
+     "yushan": 0.28
+    },
+    "level": 0.58,
+    "type": "bunun"
+   },
+   {
+    "level": 0.46,
+    "shuar": {
+     "bite": 0.44,
+     "kind": "kaer",
+     "morona": 0.28,
+     "shuar": 0.46,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "upano": 0.54
+    },
+    "type": "shuar"
+   }
+  ]
+ }
+}
