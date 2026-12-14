@@ -1,0 +1,43 @@
+{
+ "about": "Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Fjord & Savanna v64 (track canopy-ovambo-ekola-tlingit-sheish-cascade): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-2.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.58,
+    "ovambo": {
+     "bite": 0.74,
+     "kind": "ekola",
+     "marula": 0.56,
+     "ovambo": 0.86
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.5,
+    "tlingit": {
+     "bite": 0.8,
+     "kind": "sheish",
+     "kooeex": 0.6,
+     "spread": 0.54,
+     "tlingit": 0.86
+    },
+    "type": "tlingit"
+   }
+  ]
+ }
+}

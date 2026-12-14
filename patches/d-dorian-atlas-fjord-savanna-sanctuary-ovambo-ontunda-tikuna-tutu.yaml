@@ -1,0 +1,39 @@
+{
+ "about": "Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Fjord & Savanna v70 (track sanctuary-ovambo-ontunda-tikuna-tutu): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-5.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "ovambo": {
+     "bite": 0.46,
+     "marula": 0.58,
+     "ovambo": 0.52
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.48,
+    "tikuna": {
+     "spread": 0.54,
+     "tikuna": 0.52
+    },
+    "type": "tikuna"
+   }
+  ]
+ }
+}

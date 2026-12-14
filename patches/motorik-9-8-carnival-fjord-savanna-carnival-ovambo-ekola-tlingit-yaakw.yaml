@@ -1,0 +1,41 @@
+{
+ "about": "Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from Motorik 9/8 Carnival \u2014 Fjord & Savanna v57 (track carnival-ovambo-ekola-tlingit-yaakw): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-2.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "ovambo": {
+     "bite": 0.46,
+     "kind": "ekola",
+     "marula": 0.56,
+     "ovambo": 0.54
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.46,
+    "tlingit": {
+     "kind": "yaakw",
+     "spread": 0.54,
+     "tlingit": 0.54
+    },
+    "type": "tlingit"
+   }
+  ]
+ }
+}

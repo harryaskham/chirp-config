@@ -5,83 +5,83 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `d-dorian-atlas-delta-miombo-atlas-bass-warao-ehuru-kuna-gammu` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-bass-warao-ehuru-kuna-gammu) |  |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-bangwe-warao-sekeseke` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-bangwe-warao-sekeseke) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-chitoliro-kuna-tolo` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-chitoliro-kuna-tolo) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-chitoliro-warao-isimoi` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-chitoliro-warao-isimoi) |  |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-mbalule-kuna-gammu` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-mbalule-kuna-gammu) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-mbalule-kuna-nasisi-cascade` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-mbalule-kuna-nasisi-cascade) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-ulimbe-kuna-supe` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-ulimbe-kuna-supe) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-chewa-ulimbe-warao-isimoi-kuna-kuli-polyrhythm` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-chewa-ulimbe-warao-isimoi-kuna-kuli-polyrhythm) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `d-dorian-atlas-delta-miombo-atlas-kit-compex` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `d-dorian-atlas-delta-miombo-atlas-warao-ehuru-kuna-gammu` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-warao-ehuru-kuna-gammu) |  |
-| `d-dorian-atlas-delta-miombo-atlas-warao-hebu-kuna-nasisi-shimmer` | D-Dorian Atlas — Delta & Miombo v69 (track atlas-warao-hebu-kuna-nasisi-shimmer) |  |
-| `d-dorian-atlas-delta-miombo-fugue-kuna-supe-warao-muhusemoi` | D-Dorian Atlas — Delta & Miombo v69 (track fugue-kuna-supe-warao-muhusemoi) |  |
-| `d-dorian-atlas-delta-miombo-fugue-kuna-tolo-warao-sekeseke` | D-Dorian Atlas — Delta & Miombo v69 (track fugue-kuna-tolo-warao-sekeseke) |  |
-| `d-dorian-atlas-delta-miombo-fugue-warao-sekeseke-kuna-tolo-counter` | D-Dorian Atlas — Delta & Miombo v69 (track fugue-warao-sekeseke-kuna-tolo-counter) |  |
-| `d-dorian-atlas-delta-miombo-sanctuary-chewa-gunda-kuna-gammu-drone` | D-Dorian Atlas — Delta & Miombo v69 (track sanctuary-chewa-gunda-kuna-gammu-drone) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `d-dorian-atlas-delta-miombo-sanctuary-chewa-gunda-warao-ehuru` | D-Dorian Atlas — Delta & Miombo v69 (track sanctuary-chewa-gunda-warao-ehuru) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `d-dorian-atlas-delta-miombo-scherzo-chewa-bangwe-kuna-kuli-solo` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-chewa-bangwe-kuna-kuli-solo) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `d-dorian-atlas-delta-miombo-scherzo-chewa-chitoliro-warao-hebu` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-chewa-chitoliro-warao-hebu) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `d-dorian-atlas-delta-miombo-scherzo-chewa-ulimbe-warao-muhusemoi` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-chewa-ulimbe-warao-muhusemoi) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `d-dorian-atlas-delta-miombo-scherzo-warao-ehuru-chewa-gunda` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-warao-ehuru-chewa-gunda) |  |
-| `d-dorian-atlas-delta-miombo-scherzo-warao-isimoi-kuna-kuli` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-warao-isimoi-kuna-kuli) |  |
-| `d-dorian-atlas-delta-miombo-scherzo-warao-muhusemoi-chewa-mbalule` | D-Dorian Atlas — Delta & Miombo v69 (track scherzo-warao-muhusemoi-chewa-mbalule) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-barvar-chewa-chitoliro-warao-isimoi-kuna-tolo` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-barvar-chewa-chitoliro-warao-isimoi-kuna-tolo) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-bangwe-warao-sekeseke` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-bangwe-warao-sekeseke) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-chitoliro-kuna-tolo` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-chitoliro-kuna-tolo) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-chitoliro-warao-hebu-cascade` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-chitoliro-warao-hebu-cascade) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-gunda-warao-ehuru` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-gunda-warao-ehuru) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-gunda-warao-ehuru-kuna-gammu` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-gunda-warao-ehuru-kuna-gammu) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-mbalule-kuna-supe` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-mbalule-kuna-supe) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-mbalule-warao-isimoi` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-mbalule-warao-isimoi) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-chewa-ulimbe-kuna-kuli` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-chewa-ulimbe-kuna-kuli) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-kuna-tolo-warao-sekeseke` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-kuna-tolo-warao-sekeseke) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-sde3000-chewa-ulimbe-warao-isimoi-kuna-kuli` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-sde3000-chewa-ulimbe-warao-isimoi-kuna-kuli) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-sub-warao-ehuru-kuna-gammu` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-sub-warao-ehuru-kuna-gammu) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-warao-ehuru-kuna-gammu` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-warao-ehuru-kuna-gammu) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-warao-hebu-kuna-nasisi-shimmer` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-warao-hebu-kuna-nasisi-shimmer) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-dub-warao-muhusemoi-kuna-gammu` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track dub-warao-muhusemoi-kuna-gammu) |  |
-| `delta-miombo-dub-sde-3000-polyrhythm-twostep-chewa-bangwe-kuna-kuli-solo` | Delta & Miombo Dub — SDE-3000 Polyrhythm v49 (track twostep-chewa-bangwe-kuna-kuli-solo) |  |
+| `d-dorian-atlas-fjord-savanna-atlas-bass-tikuna-tutu-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-bass-tikuna-tutu-tlingit-gaaw) |  |
+| `d-dorian-atlas-fjord-savanna-atlas-kit-compex` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ekola-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ekola-tlingit-gaaw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ekola-tlingit-sheish-cascade` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ekola-tlingit-sheish-cascade) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ohiva-tikuna-yuri` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ohiva-tikuna-yuri) |  |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ohiva-tlingit-taku` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-okambu-tikuna-weki` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-okambu-tikuna-weki) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-oshandja-tikuna-yuri-tlingit-kux-polyrhythm` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-oshandja-tikuna-yuri-tlingit-kux-polyrhythm) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-ovambo-oshandja-tlingit-yaakw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-oshandja-tlingit-yaakw) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-atlas-tikuna-nguta-tlingit-sheish-shimmer` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-tikuna-nguta-tlingit-sheish-shimmer) |  |
+| `d-dorian-atlas-fjord-savanna-atlas-tikuna-tutu-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-tikuna-tutu-tlingit-gaaw) |  |
+| `d-dorian-atlas-fjord-savanna-fugue-tikuna-weki-tlingit-taku-counter` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tikuna-weki-tlingit-taku-counter) |  |
+| `d-dorian-atlas-fjord-savanna-fugue-tlingit-taku-tikuna-weki` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tlingit-taku-tikuna-weki) |  |
+| `d-dorian-atlas-fjord-savanna-fugue-tlingit-yaakw-tikuna-toru` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tlingit-yaakw-tikuna-toru) |  |
+| `d-dorian-atlas-fjord-savanna-sanctuary-ovambo-ontunda-tikuna-tutu` | D-Dorian Atlas — Fjord & Savanna v70 (track sanctuary-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-sanctuary-ovambo-ontunda-tlingit-gaaw-drone` | D-Dorian Atlas — Fjord & Savanna v70 (track sanctuary-ovambo-ontunda-tlingit-gaaw-drone) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-ohiva-tikuna-nguta` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-ohiva-tikuna-nguta) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-okambu-tlingit-kux-solo` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-oshandja-tikuna-toru` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-oshandja-tikuna-toru) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-toru-ovambo-ekola` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-toru-ovambo-ekola) |  |
+| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-tutu-ovambo-ontunda` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-tutu-ovambo-ontunda) |  |
+| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-yuri-tlingit-kux` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-yuri-tlingit-kux) |  |
 | `ehuru-gammu-yard-valley_sanctuary_sine` | Ehuru & Gammu Yard v55 (track valley_sanctuary_sine) |  |
-| `f-lydian-canopy-delta-miombo-canopy-bass-warao-ehuru-kuna-gammu` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-bass-warao-ehuru-kuna-gammu) |  |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-bangwe-kuna-kuli-solo` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-bangwe-kuna-kuli-solo) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-bangwe-warao-sekeseke` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-bangwe-warao-sekeseke) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-chitoliro-kuna-tolo` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-chitoliro-kuna-tolo) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-chitoliro-warao-hebu` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-chitoliro-warao-hebu) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-chitoliro-warao-isimoi` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-chitoliro-warao-isimoi) |  |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-chitoliro-warao-isimoi-s3` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-chitoliro-warao-isimoi-s3) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-gunda-kuna-gammu-drone` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-gunda-kuna-gammu-drone) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-gunda-warao-ehuru` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-gunda-warao-ehuru) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-mbalule-kuna-nasisi-cascade` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-mbalule-kuna-nasisi-cascade) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-ulimbe-kuna-supe` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-ulimbe-kuna-supe) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-ulimbe-warao-isimoi-kuna-kuli-sde` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-ulimbe-warao-isimoi-kuna-kuli-sde) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-chewa-ulimbe-warao-muhusemoi` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-chewa-ulimbe-warao-muhusemoi) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `f-lydian-canopy-delta-miombo-canopy-kit-compex` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `f-lydian-canopy-delta-miombo-canopy-kuna-supe-warao-muhusemoi` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-kuna-supe-warao-muhusemoi) |  |
-| `f-lydian-canopy-delta-miombo-canopy-kuna-tolo-warao-sekeseke` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-kuna-tolo-warao-sekeseke) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-ehuru-chewa-gunda` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-ehuru-chewa-gunda) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-ehuru-kuna-gammu` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-ehuru-kuna-gammu) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-ehuru-kuna-gammu-s2` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-ehuru-kuna-gammu-s2) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-hebu-kuna-nasisi-shimmer` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-hebu-kuna-nasisi-shimmer) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-muhusemoi-chewa-mbalule` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-muhusemoi-chewa-mbalule) |  |
-| `f-lydian-canopy-delta-miombo-canopy-warao-sekeseke-kuna-tolo-counter` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-sekeseke-kuna-tolo-counter) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-bass-tikuna-tutu-tlingit-gaaw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-bass-tikuna-tutu-tlingit-gaaw) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-kit-compex` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ekola-tlingit-sheish-cascade` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ekola-tlingit-sheish-cascade) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-nguta` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-nguta) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-yuri` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-yuri) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-yuri-s3` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-yuri-s3) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tlingit-taku` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-okambu-tikuna-weki` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-okambu-tikuna-weki) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-okambu-tlingit-kux-solo` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ontunda-tikuna-tutu` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ontunda-tlingit-gaaw-drone` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ontunda-tlingit-gaaw-drone) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tikuna-toru` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tikuna-toru) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tlingit-yaakw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tlingit-yaakw) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-nguta-tlingit-sheish-shimmer` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-nguta-tlingit-sheish-shimmer) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-toru-ovambo-ekola` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-toru-ovambo-ekola) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-ovambo-ontunda` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-ovambo-ontunda) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-tlingit-gaaw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-tlingit-gaaw) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-tlingit-gaaw-s2` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-tlingit-gaaw-s2) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tikuna-weki-tlingit-taku-counter` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-weki-tlingit-taku-counter) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tlingit-taku-tikuna-weki` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tlingit-taku-tikuna-weki) |  |
+| `f-lydian-canopy-fjord-savanna-canopy-tlingit-yaakw-tikuna-toru` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tlingit-yaakw-tikuna-toru) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-barvar-ovambo-ohiva-tikuna-yuri-tlingit-taku` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-barvar-ovambo-ohiva-tikuna-yuri-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ekola-tikuna-yuri` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ekola-tikuna-yuri) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ekola-tlingit-yaakw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ekola-tlingit-yaakw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ohiva-tikuna-nguta-cascade` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ohiva-tikuna-nguta-cascade) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ohiva-tlingit-taku` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-okambu-tikuna-toru` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-okambu-tikuna-toru) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ontunda-tikuna-tutu` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ontunda-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ontunda-tikuna-tutu-tlingit-gaaw) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-oshandja-tlingit-kux` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-oshandja-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-sde3000-ovambo-oshandja-tikuna-yuri-tlingit-kux` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-sde3000-ovambo-oshandja-tikuna-yuri-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-sub-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-sub-tikuna-tutu-tlingit-gaaw) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-nguta-tlingit-sheish-shimmer` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-nguta-tlingit-sheish-shimmer) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-tutu-tlingit-gaaw) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-weki-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-weki-tlingit-gaaw) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tlingit-taku-tikuna-toru` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tlingit-taku-tikuna-toru) |  |
+| `fjord-savanna-dub-sde-3000-polyrhythm-twostep-ovambo-okambu-tlingit-kux-solo` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track twostep-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
 | `isimoi-kuli-drift-valley_wholetone_sine` | Isimoi & Kuli Drift v35 (track valley_wholetone_sine) |  |
-| `motorik-9-8-carnival-delta-miombo-carnival-bass-warao-ehuru-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-bass-warao-ehuru-kuna-gammu) |  |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-bangwe-kuna-kuli-solo` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-bangwe-kuna-kuli-solo) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-bangwe-warao-sekeseke` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-bangwe-warao-sekeseke) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-chitoliro-kuna-tolo` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-chitoliro-kuna-tolo) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-chitoliro-warao-hebu-cascade` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-chitoliro-warao-hebu-cascade) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-gunda-warao-ehuru` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-gunda-warao-ehuru) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-gunda-warao-ehuru-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-gunda-warao-ehuru-kuna-gammu) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-mbalule-kuna-supe` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-mbalule-kuna-supe) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-mbalule-warao-isimoi` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-mbalule-warao-isimoi) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-ulimbe-kuna-kuli` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-ulimbe-kuna-kuli) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-ulimbe-warao-isimoi-kuna-kuli-sde` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-ulimbe-warao-isimoi-kuna-kuli-sde) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `motorik-9-8-carnival-delta-miombo-carnival-chewa-ulimbe-warao-sekeseke-duel` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-ulimbe-warao-sekeseke-duel) |  |
-| `motorik-9-8-carnival-delta-miombo-carnival-kit-compex` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `motorik-9-8-carnival-delta-miombo-carnival-warao-ehuru-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-ehuru-kuna-gammu) |  |
-| `motorik-9-8-carnival-delta-miombo-carnival-warao-hebu-kuna-nasisi-shimmer` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-hebu-kuna-nasisi-shimmer) |  |
-| `motorik-9-8-carnival-delta-miombo-carnival-warao-muhusemoi-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-muhusemoi-kuna-gammu) |  |
+| `motorik-9-8-carnival-fjord-savanna-carnival-bass-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-bass-tikuna-tutu-tlingit-gaaw) |  |
+| `motorik-9-8-carnival-fjord-savanna-carnival-kit-compex` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ekola-tikuna-yuri` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ekola-tikuna-yuri) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ekola-tlingit-yaakw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ekola-tlingit-yaakw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ohiva-tikuna-nguta-cascade` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ohiva-tikuna-nguta-cascade) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ohiva-tlingit-taku` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-okambu-tikuna-toru` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-okambu-tikuna-toru) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-okambu-tlingit-kux-solo` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ontunda-tikuna-tutu` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ontunda-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ontunda-tikuna-tutu-tlingit-gaaw) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tikuna-toru-duel` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tikuna-toru-duel) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tlingit-kux` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-nguta-tlingit-sheish-shimmer` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-nguta-tlingit-sheish-shimmer) |  |
+| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-tutu-tlingit-gaaw) |  |
+| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-weki-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-weki-tlingit-gaaw) |  |
 | `muhusemoi-tolo-rondo-midnight_phrygian_sine_halo` | Muhusemoi & Tolo Rondo v39 (track midnight_phrygian_sine_halo) |  |
 | `sekeseke-supe-coast-valley_cdorian_sine` | Sekeseke & Supe Coast v47 (track valley_cdorian_sine) |  |

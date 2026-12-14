@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "tikuna": {
+     "bite": 0.26,
+     "pelazon": 0.62,
+     "spread": 0.54,
+     "tikuna": 0.24
+    },
+    "type": "tikuna"
+   },
+   {
+    "level": 0.48,
+    "tlingit": {
+     "bite": 0.26,
+     "kooeex": 0.62,
+     "spread": 0.54,
+     "tlingit": 0.24
+    },
+    "type": "tlingit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Fjord & Savanna v64 (track canopy-tikuna-tutu-tlingit-gaaw-s2): every extends and override resolved, so it stands by itself."
+}

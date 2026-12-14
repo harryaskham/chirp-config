@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "tikuna": {
+     "bite": 0.56,
+     "kind": "weki",
+     "spread": 0.54,
+     "tikuna": 0.54
+    },
+    "type": "tikuna"
+   },
+   {
+    "level": 0.46,
+    "tlingit": {
+     "bite": 0.56,
+     "spread": 0.54,
+     "tlingit": 0.54
+    },
+    "type": "tlingit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Fjord & Savanna Dub \u2014 SDE-3000 Polyrhythm v50 (track dub-tikuna-weki-tlingit-gaaw): every extends and override resolved, so it stands by itself."
+}

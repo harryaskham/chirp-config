@@ -1,0 +1,37 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "tikuna": {
+     "bite": 0.26,
+     "kind": "toru",
+     "pelazon": 0.62,
+     "spread": 0.54,
+     "tikuna": 0.26
+    },
+    "type": "tikuna"
+   },
+   {
+    "level": 0.48,
+    "ovambo": {
+     "bite": 0.2,
+     "kind": "ekola",
+     "marula": 0.62,
+     "ovambo": 0.26
+    },
+    "type": "ovambo"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Fjord & Savanna v64 (track canopy-tikuna-toru-ovambo-ekola): every extends and override resolved, so it stands by itself."
+}
