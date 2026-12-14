@@ -645,3 +645,15 @@ All 15 Chamorro, Makonde and Selkup modes. The six Makonde references carry the 
 calibrated gains before the track effects. Seeds 0 and 11 scored 100.00 and cleared
 7/7 dynamics checks. No buried parts across 21 tracks in the first 120 seconds.
 Separate polymeter detail: 22.5 / 0.0. Measured, not heard.
+
+### t3 v45 — Moth-Eaten Velvet: the slipping clarinet (z150, `491252fc`)
+
+In the 6/4 middle the drum on the right plays three even strokes against two bass
+clarinet notes on the left. The reed falls a sixteenth behind in bar two and an eighth
+behind in bars three and four. It catches up over the next two bars. Both rest in bar
+seven so the upper melody has room before the switch to 86 bpm.
+
+All 15 Chamorro, Makonde and Selkup modes. Six references carry five calibrated Makonde
+gains before the track effects. Seeds 0 and 11 scored 100.00 and passed 7/7 dynamics
+checks each. No buried parts across 20 tracks in the first 120 seconds.
+Separate polymeter detail: 47.5 / 28.9. Measured, not heard.
