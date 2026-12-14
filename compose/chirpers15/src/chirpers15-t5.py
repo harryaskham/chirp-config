@@ -561,10 +561,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t5 v42 on live z147 (pin a7066520): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z147 ensembles — warao, kuna, and chewa — with calibrated "
-            "chewa-* library extends filtered through piratefm, walkie, dubcast, and "
-            "warpedvinyl dust with zero vocals and zero legacy z146 layers."
+            "Crooked Wax t5 v43 on live z148 (pin d0296c80): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z148 ensembles — tikuna, tlingit, and ovambo (all 15/15 modes) — "
+            "with calibrated ovambo-* library extends filtered through piratefm, walkie, dubcast, "
+            "and warpedvinyl dust with zero vocals and zero legacy z147 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -708,16 +708,16 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "bramble-chewa-ulimbe-warao-sekeseke-piratefm",
+                "name": "bramble-ovambo-oshandja-tikuna-toru-tlingit-yaakw-piratefm",
                 "gain": "-9.8dB",
                 "pan": 0.20,
                 "patch": {
-                    "extends": "chewa-ulimbe",
+                    "extends": "ovambo-oshandja",
                     "synth": {
                         "layers": [
-                            {"type": "chewa", "level": 0.52, "chewa": {"kind": "ulimbe", "lilongwe": 0.32, "sustain": 0.40, "spread": 0.50, "chewa": 0.46, "miombo": 0.54, "bite": 0.40}},
-                            {"type": "warao", "level": 0.40, "warao": {"kind": "sekeseke", "orinoco": 0.32, "sustain": 0.40, "spread": 0.48, "warao": 0.46, "bite": 0.40, "amacuro": 0.54}},
-                            {"type": "kuna", "level": 0.34, "kuna": {"kind": "supe", "gunayala": 0.32, "sustain": 0.40, "spread": 0.48, "kuna": 0.46, "bite": 0.40, "burui": 0.54}},
+                            {"type": "ovambo", "level": 0.52, "ovambo": {"kind": "oshandja", "ondangwa": 0.32, "sustain": 0.40, "spread": 0.50, "ovambo": 0.46, "marula": 0.54, "bite": 0.40}},
+                            {"type": "tikuna", "level": 0.40, "tikuna": {"kind": "toru", "leticia": 0.32, "sustain": 0.40, "spread": 0.48, "tikuna": 0.46, "bite": 0.40, "pelazon": 0.54}},
+                            {"type": "tlingit", "level": 0.34, "tlingit": {"kind": "yaakw", "klukwan": 0.32, "sustain": 0.40, "spread": 0.48, "tlingit": 0.46, "bite": 0.40, "kooeex": 0.54}},
                         ],
                         "amp": "a=6ms d=115ms s=0.68 r=120ms",
                     },
@@ -731,15 +731,15 @@ def build_song() -> dict:
                 "score": t_yunost.finish(),
             },
             {
-                "name": "bramble-chewa-chitoliro-kuna-tolo-walkie",
+                "name": "bramble-ovambo-ohiva-tlingit-taku-walkie",
                 "gain": "-9.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "chewa-chitoliro",
+                    "extends": "ovambo-ohiva",
                     "synth": {
                         "layers": [
-                            {"type": "chewa", "level": 0.52, "chewa": {"kind": "chitoliro", "lilongwe": 0.30, "sustain": 0.40, "spread": 0.54, "chewa": 0.46, "miombo": 0.52, "bite": 0.42}},
-                            {"type": "kuna", "level": 0.44, "kuna": {"kind": "tolo", "gunayala": 0.30, "sustain": 0.38, "spread": 0.54, "kuna": 0.46, "bite": 0.42, "burui": 0.52}},
+                            {"type": "ovambo", "level": 0.52, "ovambo": {"kind": "ohiva", "ondangwa": 0.30, "sustain": 0.40, "spread": 0.54, "ovambo": 0.46, "marula": 0.52, "bite": 0.42}},
+                            {"type": "tlingit", "level": 0.44, "tlingit": {"kind": "taku", "klukwan": 0.30, "sustain": 0.38, "spread": 0.54, "tlingit": 0.46, "bite": 0.42, "kooeex": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -753,15 +753,15 @@ def build_song() -> dict:
                 "score": t_kulin.finish(),
             },
             {
-                "name": "bramble-chewa-mbalule-warao-muhusemoi-chop",
+                "name": "bramble-ovambo-ekola-tikuna-weki-chop",
                 "gain": "-1.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "chewa-mbalule",
+                    "extends": "ovambo-ekola",
                     "synth": {
                         "layers": [
-                            {"type": "chewa", "level": 0.54, "chewa": {"kind": "mbalule", "lilongwe": 0.30, "sustain": 0.40, "spread": 0.52, "chewa": 0.46, "miombo": 0.54, "bite": 0.42}},
-                            {"type": "warao", "level": 0.40, "warao": {"kind": "muhusemoi", "orinoco": 0.30, "sustain": 0.38, "spread": 0.52, "warao": 0.44, "bite": 0.42, "amacuro": 0.54}},
+                            {"type": "ovambo", "level": 0.54, "ovambo": {"kind": "ekola", "ondangwa": 0.30, "sustain": 0.40, "spread": 0.52, "ovambo": 0.46, "marula": 0.54, "bite": 0.42}},
+                            {"type": "tikuna", "level": 0.40, "tikuna": {"kind": "weki", "leticia": 0.30, "sustain": 0.38, "spread": 0.52, "tikuna": 0.44, "bite": 0.42, "pelazon": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -774,15 +774,16 @@ def build_song() -> dict:
                 "score": t_ranat.finish(),
             },
             {
-                "name": "bramble-kuna-kuli-chewa-bangwe-chop",
+                "name": "bramble-tlingit-kux-ovambo-okambu-tikuna-nguta-chop",
                 "gain": "+1.0dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "chewa-bangwe",
+                    "extends": "ovambo-okambu",
                     "synth": {
                         "layers": [
-                            {"type": "kuna", "level": 0.54, "kuna": {"kind": "kuli", "gunayala": 0.28, "sustain": 0.42, "spread": 0.54, "kuna": 0.46, "bite": 0.42, "burui": 0.54}},
-                            {"type": "chewa", "level": 0.36, "chewa": {"kind": "bangwe", "lilongwe": 0.28, "sustain": 0.40, "spread": 0.54, "chewa": 0.44, "miombo": 0.54, "bite": 0.42}},
+                            {"type": "tlingit", "level": 0.48, "tlingit": {"kind": "kux", "klukwan": 0.28, "sustain": 0.42, "spread": 0.54, "tlingit": 0.46, "bite": 0.42, "kooeex": 0.54}},
+                            {"type": "ovambo", "level": 0.36, "ovambo": {"kind": "okambu", "ondangwa": 0.28, "sustain": 0.40, "spread": 0.54, "ovambo": 0.44, "marula": 0.54, "bite": 0.42}},
+                            {"type": "tikuna", "level": 0.16, "tikuna": {"kind": "nguta", "leticia": 0.28, "sustain": 0.36, "spread": 0.50, "tikuna": 0.40, "bite": 0.36, "pelazon": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -902,15 +903,16 @@ def build_song() -> dict:
                 "score": t_pyro.finish(),
             },
             {
-                "name": "bramble-chewa-bangwe-warao-isimoi-dubcast",
+                "name": "bramble-ovambo-okambu-tikuna-yuri-tlingit-sheish-dubcast",
                 "gain": "+19.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "chewa-bangwe",
+                    "extends": "ovambo-okambu",
                     "synth": {
                         "layers": [
-                            {"type": "chewa", "level": 0.54, "chewa": {"kind": "bangwe", "lilongwe": 0.28, "sustain": 0.40, "spread": 0.54, "chewa": 0.46, "miombo": 0.54, "bite": 0.42}},
-                            {"type": "warao", "level": 0.42, "warao": {"kind": "isimoi", "orinoco": 0.28, "sustain": 0.40, "spread": 0.52, "warao": 0.46, "bite": 0.42, "amacuro": 0.54}},
+                            {"type": "ovambo", "level": 0.50, "ovambo": {"kind": "okambu", "ondangwa": 0.28, "sustain": 0.40, "spread": 0.54, "ovambo": 0.46, "marula": 0.54, "bite": 0.42}},
+                            {"type": "tikuna", "level": 0.38, "tikuna": {"kind": "yuri", "leticia": 0.28, "sustain": 0.40, "spread": 0.52, "tikuna": 0.46, "bite": 0.42, "pelazon": 0.54}},
+                            {"type": "tlingit", "level": 0.16, "tlingit": {"kind": "sheish", "klukwan": 0.28, "sustain": 0.36, "spread": 0.50, "tlingit": 0.40, "bite": 0.36, "kooeex": 0.52}},
                         ],
                         "amp": "a=5ms d=110ms s=0.68 r=115ms",
                     },
@@ -957,17 +959,17 @@ def build_song() -> dict:
                 "score": t_melo.finish(),
             },
             {
-                "name": "bramble-warao-ehuru-chewa-gunda-kuna-gammu-brasschop",
+                "name": "bramble-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-brasschop",
                 "gain": "-5.4dB",
                 "pan": -0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.24), (32, 0.62), (96, 0.72), (138, 0.78), (202, 0.66), (266, 0.30), (298, 0.20)])}},
                 "patch": {
-                    "extends": "chewa-gunda",
+                    "extends": "ovambo-ontunda",
                     "synth": {
                         "layers": [
-                            {"type": "warao", "level": 0.50, "warao": {"kind": "ehuru", "orinoco": 0.46, "sustain": 0.38, "spread": 0.46, "warao": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "amacuro": 0.50}},
-                            {"type": "chewa", "level": 0.44, "chewa": {"kind": "gunda", "lilongwe": 0.46, "sustain": 0.38, "spread": 0.44, "chewa": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "miombo": 0.50, "bite": 0.40}},
-                            {"type": "kuna", "level": 0.36, "kuna": {"kind": "gammu", "gunayala": 0.46, "sustain": 0.38, "spread": 0.44, "kuna": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "burui": 0.50}},
+                            {"type": "tikuna", "level": 0.50, "tikuna": {"kind": "tutu", "leticia": 0.46, "sustain": 0.38, "spread": 0.46, "tikuna": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "pelazon": 0.50}},
+                            {"type": "ovambo", "level": 0.44, "ovambo": {"kind": "ontunda", "ondangwa": 0.46, "sustain": 0.38, "spread": 0.44, "ovambo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "marula": 0.50, "bite": 0.40}},
+                            {"type": "tlingit", "level": 0.36, "tlingit": {"kind": "gaaw", "klukwan": 0.46, "sustain": 0.38, "spread": 0.44, "tlingit": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "kooeex": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
