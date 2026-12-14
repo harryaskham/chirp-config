@@ -1,0 +1,63 @@
+{
+ "about": "Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). BANKED by tools/patchbank.py (14 Dec 2026) from C-Minor Dub & 2-Step \u2014 Chukchi, Haida, Naga & Iban v46 (track dub-sde3000-haida-kwaa-iban-bebendai-naga-bamhum): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "feedback": 0.4,
+   "kind": "sde3000",
+   "mix": 0.32,
+   "mod_depth": 0.26,
+   "spread": 0.74,
+   "time": 0.36,
+   "tone": 0.66,
+   "type": "echobox"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "haida": {
+     "cedar": 0.54,
+     "haida": {
+      "mod": [
+       {
+        "amount": 0.5,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.3
+     },
+     "kind": "kwaa"
+    },
+    "level": 0.52,
+    "type": "haida"
+   },
+   {
+    "iban": {
+     "bronze": 0.54,
+     "iban": 0.56,
+     "kind": "bebendai"
+    },
+    "level": 0.46,
+    "type": "iban"
+   },
+   {
+    "level": 0.42,
+    "naga": {
+     "bite": 0.52,
+     "kind": "bamhum",
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ }
+}
