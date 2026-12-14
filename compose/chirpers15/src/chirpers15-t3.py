@@ -619,10 +619,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t3 v39 on live z144 (pin a6116885): strictly instrumental wonky UK hip-hop "
-            "showcasing all 4 live z144 ensembles — chukchi, haida, naga, and iban — with calibrated "
-            "haida-* and iban-* library extends filtered through vinylradio, mediumwave, dubcast, and "
-            "warpedvinyl dust with zero vocals and zero legacy z143 layers."
+            "Crooked Wax t3 v40 on live z145 (pin 236bff91): strictly instrumental wonky UK hip-hop "
+            "showcasing all 4 live z145 ensembles — shuar, oromo, choctaw, and bunun — with calibrated "
+            "oromo-* and bunun-* library extends filtered through vinylradio, mediumwave, dubcast, and "
+            "warpedvinyl dust with zero vocals and zero legacy z144 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -780,16 +780,16 @@ def build_song() -> dict:
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "velvet-haida-kwaa-chukchi-peleng-vinylradio",
+                "name": "velvet-oromo-waata-shuar-pinkiui-vinylradio",
                 "gain": "-11.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "haida-kwaa",
+                    "extends": "oromo-waata",
                     "synth": {
                         "layers": [
-                            {"type": "haida", "level": 0.52, "haida": {"kind": "kwaa", "gwaii": 0.32, "sustain": 0.40, "spread": 0.50, "haida": 0.46, "cedar": 0.54, "bite": 0.40}},
-                            {"type": "chukchi", "level": 0.40, "chukchi": {"kind": "peleng", "anadyr": 0.32, "sustain": 0.40, "spread": 0.48, "chukchi": 0.46, "bite": 0.40, "beringia": 0.54}},
-                            {"type": "iban", "level": 0.34, "iban": {"kind": "bebendai", "sarawak": 0.32, "sustain": 0.40, "spread": 0.48, "iban": 0.46, "bronze": 0.54, "bite": 0.40}},
+                            {"type": "oromo", "level": 0.52, "oromo": {"kind": "waata", "borana": 0.32, "sustain": 0.40, "spread": 0.50, "oromo": 0.46, "acacia": 0.54, "bite": 0.40}},
+                            {"type": "shuar", "level": 0.40, "shuar": {"kind": "pinkiui", "morona": 0.32, "sustain": 0.40, "spread": 0.48, "shuar": 0.46, "bite": 0.40, "upano": 0.54}},
+                            {"type": "bunun", "level": 0.34, "bunun": {"kind": "qongqong", "yushan": 0.32, "sustain": 0.40, "spread": 0.48, "bunun": 0.46, "cypress": 0.54, "bite": 0.40}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -819,36 +819,37 @@ def build_song() -> dict:
                 "score": t_pungi.finish(),
             },
             {
-                "name": "velvet-naga-tati-haida-skaa-chop",
+                "name": "velvet-choctaw-nashoba-oromo-ulullee-chop",
                 "gain": "-10.4dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "haida-skaa",
+                    "extends": "oromo-ulullee",
                     "synth": {
                         "layers": [
-                            {"type": "naga", "level": 0.54, "naga": {"kind": "tati", "kohima": 0.28, "sustain": 0.42, "spread": 0.54, "naga": 0.46, "bite": 0.42, "hornbill": 0.54}},
-                            {"type": "haida", "level": 0.36, "haida": {"kind": "skaa", "gwaii": 0.28, "sustain": 0.40, "spread": 0.54, "haida": 0.44, "cedar": 0.54, "bite": 0.42}},
+                            {"type": "choctaw", "level": 0.54, "choctaw": {"kind": "nashoba", "naniwaya": 0.28, "sustain": 0.42, "spread": 0.54, "choctaw": 0.20, "bite": 0.12, "chahta": 0.48}},
+                            {"type": "oromo", "level": 0.36, "oromo": {"kind": "ulullee", "borana": 0.28, "sustain": 0.40, "spread": 0.54, "oromo": 0.20, "acacia": 0.48, "bite": 0.10}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.38 noise=0.0 spread=0.56 mix=0.62",
+                        "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.30 noise=0.0 spread=0.56 mix=0.62",
                         "filter kind=hp cutoff=420Hz",
+                        "filter kind=lp cutoff=2400Hz",
                         "filter kind=lp cutoff=2450Hz",
                     ],
                 },
                 "score": t_suling.finish(),
             },
             {
-                "name": "velvet-iban-engkerumong-naga-bamhum-mediumwave",
+                "name": "velvet-bunun-tuhung-choctaw-shukcha-mediumwave",
                 "gain": "-12.6dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "iban-engkerumong",
+                    "extends": "bunun-tuhung",
                     "synth": {
                         "layers": [
-                            {"type": "iban", "level": 0.54, "iban": {"kind": "engkerumong", "sarawak": 0.30, "sustain": 0.40, "spread": 0.52, "iban": 0.46, "bronze": 0.54, "bite": 0.42}},
-                            {"type": "naga", "level": 0.40, "naga": {"kind": "bamhum", "kohima": 0.30, "sustain": 0.38, "spread": 0.52, "naga": 0.44, "bite": 0.42, "hornbill": 0.54}},
+                            {"type": "bunun", "level": 0.54, "bunun": {"kind": "tuhung", "yushan": 0.30, "sustain": 0.40, "spread": 0.52, "bunun": 0.46, "cypress": 0.54, "bite": 0.42}},
+                            {"type": "choctaw", "level": 0.40, "choctaw": {"kind": "shukcha", "naniwaya": 0.30, "sustain": 0.38, "spread": 0.52, "choctaw": 0.44, "bite": 0.42, "chahta": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=120ms",
                     },
@@ -879,15 +880,15 @@ def build_song() -> dict:
                 "score": t_port.finish(),
             },
             {
-                "name": "velvet-haida-sisa-naga-theku-dubcast",
-                "gain": "-11.2dB",
+                "name": "velvet-oromo-xurumbaa-choctaw-fani-dubcast",
+                "gain": "-9.8dB",
                 "pan": 0.22,
                 "patch": {
-                    "extends": "haida-sisa",
+                    "extends": "oromo-xurumbaa",
                     "synth": {
                         "layers": [
-                            {"type": "haida", "level": 0.52, "haida": {"kind": "sisa", "gwaii": 0.30, "sustain": 0.40, "spread": 0.54, "haida": 0.46, "cedar": 0.52, "bite": 0.42}},
-                            {"type": "naga", "level": 0.44, "naga": {"kind": "theku", "kohima": 0.30, "sustain": 0.38, "spread": 0.54, "naga": 0.46, "bite": 0.42, "hornbill": 0.52}},
+                            {"type": "oromo", "level": 0.56, "oromo": {"kind": "xurumbaa", "borana": 0.30, "sustain": 0.40, "spread": 0.54, "oromo": 0.72, "acacia": 0.56, "bite": 0.48}},
+                            {"type": "choctaw", "level": 0.46, "choctaw": {"kind": "fani", "naniwaya": 0.30, "sustain": 0.38, "spread": 0.54, "choctaw": 0.72, "bite": 0.48, "chahta": 0.56}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -967,21 +968,22 @@ def build_song() -> dict:
                 "score": t_gharp.finish(),
             },
             {
-                "name": "velvet-iban-engkerurai-chukchi-kalal-chop",
+                "name": "velvet-bunun-lalik-shuar-kaer-chop",
                 "gain": "+12.0dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "iban-engkerurai",
+                    "extends": "bunun-lalik",
                     "synth": {
                         "layers": [
-                            {"type": "iban", "level": 0.54, "iban": {"kind": "engkerurai", "sarawak": 0.28, "sustain": 0.40, "spread": 0.54, "iban": 0.46, "bronze": 0.54, "bite": 0.42}},
-                            {"type": "chukchi", "level": 0.42, "chukchi": {"kind": "kalal", "anadyr": 0.28, "sustain": 0.40, "spread": 0.52, "chukchi": 0.46, "bite": 0.42, "beringia": 0.54}},
+                            {"type": "bunun", "level": 0.54, "bunun": {"kind": "lalik", "yushan": 0.28, "sustain": 0.40, "spread": 0.54, "bunun": 0.18, "cypress": 0.46, "bite": 0.10}},
+                            {"type": "shuar", "level": 0.42, "shuar": {"kind": "kaer", "morona": 0.28, "sustain": 0.40, "spread": 0.52, "shuar": 0.18, "bite": 0.12, "upano": 0.46}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=115ms",
                     },
                     "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.38 noise=0.0 spread=0.54 mix=0.60",
+                        "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.30 noise=0.0 spread=0.54 mix=0.60",
                         "filter kind=hp cutoff=420Hz",
+                        "filter kind=lp cutoff=2200Hz",
                         "filter kind=peak cutoff=1530Hz q=1.10 gain=-3.0dB",
                         "filter kind=lp cutoff=2800Hz",
                     ],
@@ -1019,17 +1021,17 @@ def build_song() -> dict:
                 "score": t_bclar.finish(),
             },
             {
-                "name": "velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop",
+                "name": "velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop",
                 "gain": "-6.6dB",
                 "pan": 0.24,
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (30, 0.74), (94, 0.78), (136, 0.90), (196, 0.74), (244, 0.20), (272, 0.12)])}},
                 "patch": {
-                    "extends": "haida-gaw",
+                    "extends": "oromo-dibbee",
                     "synth": {
                         "layers": [
-                            {"type": "chukchi", "level": 0.50, "chukchi": {"kind": "yarar", "anadyr": 0.46, "sustain": 0.38, "spread": 0.46, "chukchi": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "beringia": 0.50}},
-                            {"type": "haida", "level": 0.44, "haida": {"kind": "gaw", "gwaii": 0.46, "sustain": 0.38, "spread": 0.44, "haida": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "cedar": 0.50, "bite": 0.40}},
-                            {"type": "iban", "level": 0.36, "iban": {"kind": "tawak", "sarawak": 0.46, "sustain": 0.38, "spread": 0.44, "iban": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bronze": 0.50, "bite": 0.40}},
+                            {"type": "shuar", "level": 0.50, "shuar": {"kind": "tuntui", "morona": 0.46, "sustain": 0.38, "spread": 0.46, "shuar": {"value": 0.24, "mod": [{"src": "auto.sw", "amount": 0.52}]}, "bite": 0.42, "upano": 0.50}},
+                            {"type": "oromo", "level": 0.44, "oromo": {"kind": "dibbee", "borana": 0.46, "sustain": 0.38, "spread": 0.44, "oromo": {"value": 0.22, "mod": [{"src": "auto.sw", "amount": 0.54}]}, "acacia": 0.50, "bite": 0.40}},
+                            {"type": "bunun", "level": 0.36, "bunun": {"kind": "latuk", "yushan": 0.46, "sustain": 0.38, "spread": 0.44, "bunun": {"value": 0.22, "mod": [{"src": "auto.sw", "amount": 0.54}]}, "cypress": 0.50, "bite": 0.40}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },

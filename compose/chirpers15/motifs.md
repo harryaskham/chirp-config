@@ -592,3 +592,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t1 v42 — live z145 rollout (Shuar, Oromo, Choctaw & Bunun on pin `236bff91`)
 - Rolled `chirpers15-t1` onto live `z145` (`236bff91`) with all 4 live `z145` ensembles (`shuar`, `oromo`, `choctaw`, `bunun`) and calibrated `oromo-*`/`bunun-*` extends; zero legacy (including z144) or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.13 / 1.14`, `rms -15.61 dB`, `peak -3.5 dBFS`, `crest 12.07 / 12.06 dB`, `levels 100.0`, `barvariety 100.0`), `refdyn 7/7` (`space_lt12 0.581`, `dr_p95_p10 26.5`, `centroid_hz 310.0`, `share_high3k 0.0182`, `mid_hold 0.285`, `mid_cuts_min 45.2`, `low_hold 0.168`), `BURIED=0`, plan `2dacef8c6838f7a7`. Measured, not heard.
+
+### chirpers15-t3 v40 — live z145 rollout (Shuar, Oromo, Choctaw & Bunun on pin `236bff91`)
+- Rolled `chirpers15-t3` onto live `z145` (`236bff91`) with all 4 live `z145` ensembles (`shuar`, `oromo`, `choctaw`, `bunun`) and calibrated `oromo-*`/`bunun-*` extends; zero legacy (including z144) or vocal layers.
+- Restored the `S3 -> S4` (`t=104.5 s`) spectral contrast by keeping the `S3` haze flutes (`t_suling`, `t_putor`) dark (`lp 2.2-2.4 kHz`, low `bite`) against crisp `S4` `t_laud` entry after discarding drafts 1-4 (`84.66-85.12`, merged `72..183 s` section).
+- Measured `100.00 / 100.00` on seeds 0 and 11 (`sections 7`, `length_cv 0.87`, `returns 2/5`, `from_album_db 1.15 / 1.14`, `rms -15.08 / -15.09 dB`, `peak -4.0 dBFS`, `crest 11.02 / 11.03 dB`), `refdyn 7/7` (`space_lt12 0.592`, `dr_p95_p10 28.7`, `centroid_hz 319.0`, `share_high3k 0.0176`, `mid_hold 0.289`, `mid_cuts_min 46.1`, `low_hold 0.135`), `BURIED=0`, plan `3470f15d73de8f51`. Measured, not heard.

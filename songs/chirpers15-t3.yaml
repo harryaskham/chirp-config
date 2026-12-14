@@ -7,7 +7,7 @@
     "year": 2026,
     "genre": "Instrumental Wonky UK Hip-Hop"
   },
-  "about": "Crooked Wax t3 v39 on live z144 (pin a6116885): strictly instrumental wonky UK hip-hop showcasing all 4 live z144 ensembles \u2014 chukchi, haida, naga, and iban \u2014 with calibrated haida-* and iban-* library extends filtered through vinylradio, mediumwave, dubcast, and warpedvinyl dust with zero vocals and zero legacy z143 layers.",
+  "about": "Crooked Wax t3 v40 on live z145 (pin 236bff91): strictly instrumental wonky UK hip-hop showcasing all 4 live z145 ensembles \u2014 shuar, oromo, choctaw, and bunun \u2014 with calibrated oromo-* and bunun-* library extends filtered through vinylradio, mediumwave, dubcast, and warpedvinyl dust with zero vocals and zero legacy z144 layers.",
   "event_stable": true,
   "tempo": [
     {
@@ -320,49 +320,49 @@
       "score": "B3,D4,F#4,A4/0.95b@0.52 R/4.05b A3,C#4,E4,G#4/0.95b@0.52 R/4.05b G3,B3,D4,F#4/0.95b@0.52 R/4.05b F#3,A3,C#4,E4/0.95b@0.52 R/4.05b B3,D4,F#4,A4/0.95b@0.52 R/4.05b E3,G#3,B3,D4/0.95b@0.52 R/6.55b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/11.64b F#4,B4/0.42b@0.66 R/3.58b D4,G#4/0.36b@0.62 R/11.64b E4,A4/0.42b@0.66 R/3.58b C#4,F#4/0.36b@0.62 R/159.14b B3,D4,F#4,A4/1.1b@0.46 R/3.9b A3,C#4,E4,G#4/1.1b@0.36 R/3.9b G3,B3,D4,F#4/1.1b@0.26 R/16.9b"
     },
     {
-      "name": "velvet-haida-kwaa-chukchi-peleng-vinylradio",
+      "name": "velvet-oromo-waata-shuar-pinkiui-vinylradio",
       "gain": "-11.4dB",
       "pan": 0.18,
       "patch": {
-        "extends": "haida-kwaa",
+        "extends": "oromo-waata",
         "synth": {
           "layers": [
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.52,
-              "haida": {
-                "kind": "kwaa",
-                "gwaii": 0.32,
+              "oromo": {
+                "kind": "waata",
+                "borana": 0.32,
                 "sustain": 0.4,
                 "spread": 0.5,
-                "haida": 0.46,
-                "cedar": 0.54,
+                "oromo": 0.46,
+                "acacia": 0.54,
                 "bite": 0.4
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.4,
-              "chukchi": {
-                "kind": "peleng",
-                "anadyr": 0.32,
+              "shuar": {
+                "kind": "pinkiui",
+                "morona": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "chukchi": 0.46,
+                "shuar": 0.46,
                 "bite": 0.4,
-                "beringia": 0.54
+                "upano": 0.54
               }
             },
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.34,
-              "iban": {
-                "kind": "bebendai",
-                "sarawak": 0.32,
+              "bunun": {
+                "kind": "qongqong",
+                "yushan": 0.32,
                 "sustain": 0.4,
                 "spread": 0.48,
-                "iban": 0.46,
-                "bronze": 0.54,
+                "bunun": 0.46,
+                "cypress": 0.54,
                 "bite": 0.4
               }
             }
@@ -408,82 +408,83 @@
       "score": "R/35.56b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/7.48b F#4/0.52b@0.64 R/7.48b G#4/0.52b@0.64 R/7.48b D4/0.52b@0.64 R/7.48b C#4/0.52b@0.64 R/109.48b F#4/0.48b@0.68 R/7.52b G#4/0.48b@0.68 R/7.52b D4/0.48b@0.68 R/8.2b C#4/0.48b@0.68 R/7.52b A#4/0.48b@0.68 R/7.52b F#4/0.48b@0.68 R/29.28b"
     },
     {
-      "name": "velvet-naga-tati-haida-skaa-chop",
+      "name": "velvet-choctaw-nashoba-oromo-ulullee-chop",
       "gain": "-10.4dB",
       "pan": 0.26,
       "patch": {
-        "extends": "haida-skaa",
+        "extends": "oromo-ulullee",
         "synth": {
           "layers": [
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.54,
-              "naga": {
-                "kind": "tati",
-                "kohima": 0.28,
+              "choctaw": {
+                "kind": "nashoba",
+                "naniwaya": 0.28,
                 "sustain": 0.42,
                 "spread": 0.54,
-                "naga": 0.46,
-                "bite": 0.42,
-                "hornbill": 0.54
+                "choctaw": 0.2,
+                "bite": 0.12,
+                "chahta": 0.48
               }
             },
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.36,
-              "haida": {
-                "kind": "skaa",
-                "gwaii": 0.28,
+              "oromo": {
+                "kind": "ulullee",
+                "borana": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "haida": 0.44,
-                "cedar": 0.54,
-                "bite": 0.42
+                "oromo": 0.2,
+                "acacia": 0.48,
+                "bite": 0.1
               }
             }
           ],
           "amp": "a=4ms d=115ms s=0.68 r=125ms"
         },
         "fx": [
-          "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.38 noise=0.0 spread=0.56 mix=0.62",
+          "lofibox kind=warpedvinyl wobble=0.74 age=0.52 tone=0.30 noise=0.0 spread=0.56 mix=0.62",
           "filter kind=hp cutoff=420Hz",
+          "filter kind=lp cutoff=2400Hz",
           "filter kind=lp cutoff=2450Hz"
         ]
       },
       "score": "R/6b F#5/3.2b@0.54 R/6.8b G#5/3.2b@0.54 R/6.8b E5/3.2b@0.54 R/65.2b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/1.504b D#5/0.768b@0.68 R/0.432b E#5/0.768b@0.68 R/0.432b G#5/0.832b@0.68 R/0.468b B4/0.832b@0.68 R/1.468b G#5/0.832b@0.68 R/0.468b B5/0.704b@0.68 R/0.396b A#5/0.768b@0.68 R/0.432b F#5/0.896b@0.68 R/110.104b F#5/3b@0.50 R/2b D5/3b@0.36 R/2b B4/3b@0.22 R/14b"
     },
     {
-      "name": "velvet-iban-engkerumong-naga-bamhum-mediumwave",
+      "name": "velvet-bunun-tuhung-choctaw-shukcha-mediumwave",
       "gain": "-12.6dB",
       "pan": -0.16,
       "patch": {
-        "extends": "iban-engkerumong",
+        "extends": "bunun-tuhung",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "engkerumong",
-                "sarawak": 0.3,
+              "bunun": {
+                "kind": "tuhung",
+                "yushan": 0.3,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "iban": 0.46,
-                "bronze": 0.54,
+                "bunun": 0.46,
+                "cypress": 0.54,
                 "bite": 0.42
               }
             },
             {
-              "type": "naga",
+              "type": "choctaw",
               "level": 0.4,
-              "naga": {
-                "kind": "bamhum",
-                "kohima": 0.3,
+              "choctaw": {
+                "kind": "shukcha",
+                "naniwaya": 0.3,
                 "sustain": 0.38,
                 "spread": 0.52,
-                "naga": 0.44,
+                "choctaw": 0.44,
                 "bite": 0.42,
-                "hornbill": 0.54
+                "chahta": 0.54
               }
             }
           ],
@@ -529,37 +530,37 @@
       "score": "R/136b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/0.4b B4/0.115b@0.80 R/0.445b D5/0.101b@0.74 R/0.399b F#5/0.154b@0.82 R/0.606b C5/0.134b@0.78 R/0.606b A#4/0.106b@0.74 R/0.454b B4/0.163b@0.78 R/0.997b F#5/0.22b@0.74 R/0.58b E5/0.22b@0.74 R/0.54b D5/0.22b@0.74 R/0.72b C5/0.22b@0.74 R/0.38b B4/0.22b@0.74 R/80.4b"
     },
     {
-      "name": "velvet-haida-sisa-naga-theku-dubcast",
-      "gain": "-11.2dB",
+      "name": "velvet-oromo-xurumbaa-choctaw-fani-dubcast",
+      "gain": "-9.8dB",
       "pan": 0.22,
       "patch": {
-        "extends": "haida-sisa",
+        "extends": "oromo-xurumbaa",
         "synth": {
           "layers": [
             {
-              "type": "haida",
-              "level": 0.52,
-              "haida": {
-                "kind": "sisa",
-                "gwaii": 0.3,
+              "type": "oromo",
+              "level": 0.56,
+              "oromo": {
+                "kind": "xurumbaa",
+                "borana": 0.3,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "haida": 0.46,
-                "cedar": 0.52,
-                "bite": 0.42
+                "oromo": 0.72,
+                "acacia": 0.56,
+                "bite": 0.48
               }
             },
             {
-              "type": "naga",
-              "level": 0.44,
-              "naga": {
-                "kind": "theku",
-                "kohima": 0.3,
+              "type": "choctaw",
+              "level": 0.46,
+              "choctaw": {
+                "kind": "fani",
+                "naniwaya": 0.3,
                 "sustain": 0.38,
                 "spread": 0.54,
-                "naga": 0.46,
-                "bite": 0.42,
-                "hornbill": 0.52
+                "choctaw": 0.72,
+                "bite": 0.48,
+                "chahta": 0.56
               }
             }
           ],
@@ -718,45 +719,46 @@
       "score": "R/94b B4,F#5/3b@0.46 R/9b C#5,G#5/3b@0.46 R/9b A4,E5/3b@0.46 R/9b B4,D5/2.6b@0.46 R/111.4b B4,F#5/7.5b@0.22 R/20.5b"
     },
     {
-      "name": "velvet-iban-engkerurai-chukchi-kalal-chop",
+      "name": "velvet-bunun-lalik-shuar-kaer-chop",
       "gain": "+12.0dB",
       "pan": 0.24,
       "patch": {
-        "extends": "iban-engkerurai",
+        "extends": "bunun-lalik",
         "synth": {
           "layers": [
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.54,
-              "iban": {
-                "kind": "engkerurai",
-                "sarawak": 0.28,
+              "bunun": {
+                "kind": "lalik",
+                "yushan": 0.28,
                 "sustain": 0.4,
                 "spread": 0.54,
-                "iban": 0.46,
-                "bronze": 0.54,
-                "bite": 0.42
+                "bunun": 0.18,
+                "cypress": 0.46,
+                "bite": 0.1
               }
             },
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.42,
-              "chukchi": {
-                "kind": "kalal",
-                "anadyr": 0.28,
+              "shuar": {
+                "kind": "kaer",
+                "morona": 0.28,
                 "sustain": 0.4,
                 "spread": 0.52,
-                "chukchi": 0.46,
-                "bite": 0.42,
-                "beringia": 0.54
+                "shuar": 0.18,
+                "bite": 0.12,
+                "upano": 0.46
               }
             }
           ],
           "amp": "a=6ms d=110ms s=0.68 r=115ms"
         },
         "fx": [
-          "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.38 noise=0.0 spread=0.54 mix=0.60",
+          "lofibox kind=warpedvinyl wobble=0.70 age=0.52 tone=0.30 noise=0.0 spread=0.54 mix=0.60",
           "filter kind=hp cutoff=420Hz",
+          "filter kind=lp cutoff=2200Hz",
           "filter kind=peak cutoff=1530Hz q=1.10 gain=-3.0dB",
           "filter kind=lp cutoff=2800Hz"
         ]
@@ -807,7 +809,7 @@
       "score": "R/35.25b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b A2/0.46b@0.62 R/1.04b G#2/0.38b@0.52 R/8.87b G#2/0.85b@0.48 R/11.15b B2/0.85b@0.48 R/11.15b F#2/0.85b@0.48 R/74.4b B2/0.46b@0.62 R/1.04b Bb2/0.38b@0.52 R/6.12b D3/0.46b@0.62 R/1.04b C#3/0.38b@0.52 R/6.12b C#3/0.46b@0.62 R/1.04b C3/0.38b@0.52 R/6.12b G#2/0.46b@0.62 R/1.04b G2/0.38b@0.52 R/6.12b F#2/0.46b@0.62 R/1.04b F2/0.38b@0.52 R/6.12b B2/0.46b@0.62 R/1.04b A2/0.38b@0.52 R/28.87b"
     },
     {
-      "name": "velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop",
+      "name": "velvet-shuar-tuntui-oromo-dibbee-bunun-latuk-swampchop",
       "gain": "-6.6dB",
       "pan": 0.24,
       "auto": {
@@ -845,69 +847,69 @@
         }
       },
       "patch": {
-        "extends": "haida-gaw",
+        "extends": "oromo-dibbee",
         "synth": {
           "layers": [
             {
-              "type": "chukchi",
+              "type": "shuar",
               "level": 0.5,
-              "chukchi": {
-                "kind": "yarar",
-                "anadyr": 0.46,
+              "shuar": {
+                "kind": "tuntui",
+                "morona": 0.46,
                 "sustain": 0.38,
                 "spread": 0.46,
-                "chukchi": {
-                  "value": 0.36,
+                "shuar": {
+                  "value": 0.24,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.2
+                      "amount": 0.52
                     }
                   ]
                 },
                 "bite": 0.42,
-                "beringia": 0.5
+                "upano": 0.5
               }
             },
             {
-              "type": "haida",
+              "type": "oromo",
               "level": 0.44,
-              "haida": {
-                "kind": "gaw",
-                "gwaii": 0.46,
+              "oromo": {
+                "kind": "dibbee",
+                "borana": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "haida": {
-                  "value": 0.36,
+                "oromo": {
+                  "value": 0.22,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.18
+                      "amount": 0.54
                     }
                   ]
                 },
-                "cedar": 0.5,
+                "acacia": 0.5,
                 "bite": 0.4
               }
             },
             {
-              "type": "iban",
+              "type": "bunun",
               "level": 0.36,
-              "iban": {
-                "kind": "tawak",
-                "sarawak": 0.46,
+              "bunun": {
+                "kind": "latuk",
+                "yushan": 0.46,
                 "sustain": 0.38,
                 "spread": 0.44,
-                "iban": {
-                  "value": 0.36,
+                "bunun": {
+                  "value": 0.22,
                   "mod": [
                     {
                       "src": "auto.sw",
-                      "amount": 0.18
+                      "amount": 0.54
                     }
                   ]
                 },
-                "bronze": 0.5,
+                "cypress": 0.5,
                 "bite": 0.4
               }
             }
