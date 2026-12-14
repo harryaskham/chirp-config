@@ -1223,3 +1223,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t5 v55 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
 - Rolled `chirpers14-t5` onto live `z146` (`44cbbb78`) across all 15 modes of `pohnpei`, `taino`, and `zapotec` plus all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`structure 100.0`, `length_cv 0.6`, `cohesion 100.0`, `from_album_db 1.43 / 1.44`, `rms -15.4 dB`, `peak -4.2 dBFS`, `crest 10.65 dB`, `lufs -13.4`, `levels 100.0`), `BURIED=0`, plan `726554b8aaa1ade4`. Measured, not heard.
+
+### chirpers14-t7 v48 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
+- Rolled `chirpers14-t7` onto live `z146` (`44cbbb78`) across all 15 modes of `pohnpei`, `taino`, and `zapotec` plus all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`structure 100.0`, `length_cv 0.71`, `cohesion 100.0`, `from_album_db 1.82 / 1.8`, `rms -15.05 / -15.04 dB`, `peak -4.2 dBFS`, `crest 10.56 dB`, `lufs -14.1`, `polymeter 100.0`), `BURIED=0`, plan `d957891c2e7e1dd6`. Measured, not heard.
