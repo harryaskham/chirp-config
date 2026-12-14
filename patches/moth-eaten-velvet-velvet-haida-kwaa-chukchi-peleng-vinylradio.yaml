@@ -1,0 +1,85 @@
+{
+ "about": "Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v39 (track velvet-haida-kwaa-chukchi-peleng-vinylradio): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "kind": "vinylradio",
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "haida": {
+     "bite": 0.4,
+     "cedar": 0.54,
+     "gwaii": 0.32,
+     "haida": 0.46,
+     "kind": "kwaa",
+     "sustain": 0.4
+    },
+    "level": 0.52,
+    "type": "haida"
+   },
+   {
+    "chukchi": {
+     "anadyr": 0.32,
+     "beringia": 0.54,
+     "bite": 0.4,
+     "chukchi": 0.46,
+     "kind": "peleng",
+     "spread": 0.48,
+     "sustain": 0.4
+    },
+    "level": 0.4,
+    "type": "chukchi"
+   },
+   {
+    "iban": {
+     "bite": 0.4,
+     "bronze": 0.54,
+     "iban": 0.46,
+     "kind": "bebendai",
+     "sarawak": 0.32,
+     "spread": 0.48,
+     "sustain": 0.4
+    },
+    "level": 0.34,
+    "type": "iban"
+   }
+  ]
+ }
+}

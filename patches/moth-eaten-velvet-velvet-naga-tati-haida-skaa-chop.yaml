@@ -1,0 +1,63 @@
+{
+ "about": "Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v39 (track velvet-naga-tati-haida-skaa-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.38,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "naga": {
+     "bite": 0.42,
+     "hornbill": 0.54,
+     "kind": "tati",
+     "kohima": 0.28,
+     "naga": 0.46,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "type": "naga"
+   },
+   {
+    "haida": {
+     "bite": 0.42,
+     "cedar": 0.54,
+     "gwaii": 0.28,
+     "haida": 0.44,
+     "kind": "skaa",
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.36,
+    "type": "haida"
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "about": "Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from Bramble & Brass v39 (track bramble-iban-engkerurai-chukchi-kalal-dubcast): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.58,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-3.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2750Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.42,
+     "bronze": 0.54,
+     "iban": 0.46,
+     "kind": "engkerurai",
+     "sarawak": 0.28,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "chukchi": {
+     "anadyr": 0.28,
+     "beringia": 0.54,
+     "bite": 0.42,
+     "chukchi": 0.46,
+     "kind": "kalal",
+     "spread": 0.52,
+     "sustain": 0.4
+    },
+    "level": 0.42,
+    "type": "chukchi"
+   }
+  ]
+ }
+}

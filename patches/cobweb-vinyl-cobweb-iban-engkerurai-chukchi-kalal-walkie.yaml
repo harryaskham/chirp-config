@@ -1,0 +1,74 @@
+{
+ "about": "Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from Cobweb Vinyl v41 (track cobweb-iban-engkerurai-chukchi-kalal-walkie): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4600Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.52,
+   "kind": "walkie",
+   "mix": 0.58,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.52,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-9.5dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1550Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "80ms",
+   "r": "38ms",
+   "s": 0.6
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.42,
+     "bronze": 0.54,
+     "iban": 0.46,
+     "kind": "engkerurai",
+     "sarawak": 0.28,
+     "spread": 0.54,
+     "sustain": 0.38
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "chukchi": {
+     "anadyr": 0.28,
+     "beringia": 0.54,
+     "bite": 0.42,
+     "chukchi": 0.46,
+     "kind": "kalal",
+     "spread": 0.52,
+     "sustain": 0.38
+    },
+    "level": 0.4,
+    "type": "chukchi"
+   }
+  ]
+ }
+}

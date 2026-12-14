@@ -1,0 +1,51 @@
+{
+ "about": "Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v31 (track sump-chukchi-yarar-haida-gaw-thump): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "85Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "660Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.48
+  },
+  "layers": [
+   {
+    "chukchi": {
+     "anadyr": 0.48,
+     "beringia": 0.54,
+     "bite": 0.48,
+     "chukchi": 0.5,
+     "spread": 0.2,
+     "sustain": 0.26
+    },
+    "level": 0.7,
+    "type": "chukchi"
+   },
+   {
+    "haida": {
+     "bite": 0.46,
+     "cedar": 0.56,
+     "gwaii": 0.28,
+     "haida": 0.5,
+     "spread": 0.28,
+     "sustain": 0.24
+    },
+    "level": 0.42,
+    "type": "haida"
+   }
+  ]
+ }
+}

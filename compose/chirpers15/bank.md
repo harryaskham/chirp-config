@@ -7,17 +7,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-chukchi-yarar-haida-gaw-iban-tawak-brasschop` | Bramble & Brass v39 (track bramble-chukchi-yarar-haida-gaw-iban-tawak-brasschop) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-kachin-munggu-khanty-tumran-walkie` | Bramble & Brass v38 (track bramble-kachin-munggu-khanty-tumran-walkie) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `bramble-brass-bramble-kachin-tengna-khanty-narsjux-piratefm` | Bramble & Brass v38 (track bramble-kachin-tengna-khanty-narsjux-piratefm) | Northern Myanmar Kachin six-string arched harp-zither (type: kachin). |
-| `bramble-brass-bramble-khanty-sangultap-miskito-inmpata-chop` | Bramble & Brass v38 (track bramble-khanty-sangultap-miskito-inmpata-chop) | Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin). |
-| `bramble-brass-bramble-miskito-bra-khanty-ninkjux-dubcast` | Bramble & Brass v38 (track bramble-miskito-bra-khanty-ninkjux-dubcast) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `bramble-brass-bramble-miskito-kungbi-kachin-bawm-khanty-brasschop` | Bramble & Brass v38 (track bramble-miskito-kungbi-kachin-bawm-khanty-brasschop) | Northern Myanmar Kachin double-headed Manau festival barrel drum (type: kachin). |
-| `bramble-brass-bramble-miskito-lunku-kachin-sumpyi-chop` | Bramble & Brass v38 (track bramble-miskito-lunku-kachin-sumpyi-chop) | Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). |
+| `bramble-brass-bramble-haida-kwaa-chukchi-peleng-piratefm` | Bramble & Brass v39 (track bramble-haida-kwaa-chukchi-peleng-piratefm) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
+| `bramble-brass-bramble-haida-sisa-naga-theku-walkie` | Bramble & Brass v39 (track bramble-haida-sisa-naga-theku-walkie) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
+| `bramble-brass-bramble-iban-engkerumong-naga-bamhum-chop` | Bramble & Brass v39 (track bramble-iban-engkerumong-naga-bamhum-chop) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
+| `bramble-brass-bramble-iban-engkerurai-chukchi-kalal-dubcast` | Bramble & Brass v39 (track bramble-iban-engkerurai-chukchi-kalal-dubcast) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
+| `bramble-brass-bramble-naga-tati-haida-skaa-chop` | Bramble & Brass v39 (track bramble-naga-tati-haida-skaa-chop) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-kachin-munggu-khanty-tumran-chop` | Cobweb Vinyl v40 (track cobweb-kachin-munggu-khanty-tumran-chop) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `cobweb-vinyl-cobweb-kachin-tengna-khanty-narsjux-vinylradio` | Cobweb Vinyl v40 (track cobweb-kachin-tengna-khanty-narsjux-vinylradio) | Northern Myanmar Kachin six-string arched harp-zither (type: kachin). |
-| `cobweb-vinyl-cobweb-khanty-sangultap-miskito-inmpata-mediumwave` | Cobweb Vinyl v40 (track cobweb-khanty-sangultap-miskito-inmpata-mediumwave) | Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin). |
-| `cobweb-vinyl-cobweb-miskito-bra-khanty-ninkjux-walkie` | Cobweb Vinyl v40 (track cobweb-miskito-bra-khanty-ninkjux-walkie) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `cobweb-vinyl-cobweb-miskito-kungbi-kachin-bawm-khanty-dubchop` | Cobweb Vinyl v40 (track cobweb-miskito-kungbi-kachin-bawm-khanty-dubchop) | Northern Myanmar Kachin double-headed Manau festival barrel drum (type: kachin). |
-| `cobweb-vinyl-cobweb-miskito-lunku-kachin-sumpyi-chop` | Cobweb Vinyl v40 (track cobweb-miskito-lunku-kachin-sumpyi-chop) | Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). |
+| `cobweb-vinyl-cobweb-chukchi-yarar-haida-gaw-iban-tawak-dubchop` | Cobweb Vinyl v41 (track cobweb-chukchi-yarar-haida-gaw-iban-tawak-dubchop) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
+| `cobweb-vinyl-cobweb-haida-kwaa-chukchi-peleng-vinylradio` | Cobweb Vinyl v41 (track cobweb-haida-kwaa-chukchi-peleng-vinylradio) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
+| `cobweb-vinyl-cobweb-haida-sisa-naga-theku-chop` | Cobweb Vinyl v41 (track cobweb-haida-sisa-naga-theku-chop) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
+| `cobweb-vinyl-cobweb-iban-engkerumong-naga-bamhum-mediumwave` | Cobweb Vinyl v41 (track cobweb-iban-engkerumong-naga-bamhum-mediumwave) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
+| `cobweb-vinyl-cobweb-iban-engkerurai-chukchi-kalal-walkie` | Cobweb Vinyl v41 (track cobweb-iban-engkerurai-chukchi-kalal-walkie) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
+| `cobweb-vinyl-cobweb-naga-tati-haida-skaa-chop` | Cobweb Vinyl v41 (track cobweb-naga-tati-haida-skaa-chop) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,31 +97,31 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-kachin-munggu-khanty-tumran-dubcast` | Moth-Eaten Velvet v38 (track velvet-kachin-munggu-khanty-tumran-dubcast) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `moth-eaten-velvet-velvet-kachin-tengna-khanty-narsjux-vinylradio` | Moth-Eaten Velvet v38 (track velvet-kachin-tengna-khanty-narsjux-vinylradio) | Northern Myanmar Kachin six-string arched harp-zither (type: kachin). |
-| `moth-eaten-velvet-velvet-khanty-sangultap-miskito-inmpata-mediumwave` | Moth-Eaten Velvet v38 (track velvet-khanty-sangultap-miskito-inmpata-mediumwave) | Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin). |
-| `moth-eaten-velvet-velvet-miskito-bra-khanty-ninkjux-chop` | Moth-Eaten Velvet v38 (track velvet-miskito-bra-khanty-ninkjux-chop) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `moth-eaten-velvet-velvet-miskito-kungbi-kachin-bawm-khanty-swampchop` | Moth-Eaten Velvet v38 (track velvet-miskito-kungbi-kachin-bawm-khanty-swampchop) | Northern Myanmar Kachin double-headed Manau festival barrel drum (type: kachin). |
-| `moth-eaten-velvet-velvet-miskito-lunku-kachin-sumpyi-chop` | Moth-Eaten Velvet v38 (track velvet-miskito-lunku-kachin-sumpyi-chop) | Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). |
+| `moth-eaten-velvet-velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop` | Moth-Eaten Velvet v39 (track velvet-chukchi-yarar-haida-gaw-iban-tawak-swampchop) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
+| `moth-eaten-velvet-velvet-haida-kwaa-chukchi-peleng-vinylradio` | Moth-Eaten Velvet v39 (track velvet-haida-kwaa-chukchi-peleng-vinylradio) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
+| `moth-eaten-velvet-velvet-haida-sisa-naga-theku-dubcast` | Moth-Eaten Velvet v39 (track velvet-haida-sisa-naga-theku-dubcast) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
+| `moth-eaten-velvet-velvet-iban-engkerumong-naga-bamhum-mediumwave` | Moth-Eaten Velvet v39 (track velvet-iban-engkerumong-naga-bamhum-mediumwave) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
+| `moth-eaten-velvet-velvet-iban-engkerurai-chukchi-kalal-chop` | Moth-Eaten Velvet v39 (track velvet-iban-engkerurai-chukchi-kalal-chop) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
+| `moth-eaten-velvet-velvet-naga-tati-haida-skaa-chop` | Moth-Eaten Velvet v39 (track velvet-naga-tati-haida-skaa-chop) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-kachin-dumba-khanty-tumran-ghost` | Sump & Razor v30 (track razor-kachin-dumba-khanty-tumran-ghost) | Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin). |
-| `sump-razor-razor-kachin-munggu-khanty-narsjux-sumpecho` | Sump & Razor v30 (track razor-kachin-munggu-khanty-narsjux-sumpecho) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `sump-razor-razor-kachin-tengna-khanty-narsjux-choke` | Sump & Razor v30 (track razor-kachin-tengna-khanty-narsjux-choke) | Northern Myanmar Kachin six-string arched harp-zither (type: kachin). |
-| `sump-razor-razor-khanty-sangultap-miskito-inmpata-bark` | Sump & Razor v30 (track razor-khanty-sangultap-miskito-inmpata-bark) | Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). |
-| `sump-razor-razor-miskito-bra-khanty-ninkjux` | Sump & Razor v30 (track razor-miskito-bra-khanty-ninkjux) | Northern Myanmar Kachin twin-bore bamboo single-reed drone horn (type: kachin). |
-| `sump-razor-razor-miskito-lunku-kachin-sumpyi-sob` | Sump & Razor v30 (track razor-miskito-lunku-kachin-sumpyi-sob) | Northern Myanmar Kachin side-blown highland bamboo flute (type: kachin). |
+| `sump-razor-razor-haida-kwaa-chukchi-peleng-choke` | Sump & Razor v31 (track razor-haida-kwaa-chukchi-peleng-choke) | Pacific Northwest Haida hammered ceremonial copper shield gong (type: haida). |
+| `sump-razor-razor-iban-bebendai-naga-angami-ghost` | Sump & Razor v31 (track razor-iban-bebendai-naga-angami-ghost) | Sarawak Iban flat-rimmed tenor bronze timekeeping gong (type: iban). |
+| `sump-razor-razor-iban-engkerumong-naga-bamhum-bark` | Sump & Razor v31 (track razor-iban-engkerumong-naga-bamhum-bark) | Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). |
+| `sump-razor-razor-iban-engkerurai-chukchi-kalal` | Sump & Razor v31 (track razor-iban-engkerurai-chukchi-kalal) | Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). |
+| `sump-razor-razor-iban-tawak-haida-skil-sumpecho` | Sump & Razor v31 (track razor-iban-tawak-haida-skil-sumpecho) | Sarawak Iban deep suspended hanging bossed bronze gong (type: iban). |
+| `sump-razor-razor-naga-tati-haida-skaa-sob` | Sump & Razor v31 (track razor-naga-tati-haida-skaa-sob) | Pacific Northwest Haida twin-reed red-cedar spirit whistle (type: haida). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v30 (track sump-bkit-dustbreak-tjukul) |  |
+| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v31 (track sump-bkit-dustbreak-tjukul) |  |
+| `sump-razor-sump-chukchi-chavchu-haida-sisa-knock` | Sump & Razor v31 (track sump-chukchi-chavchu-haida-sisa-knock) | Pacific Northwest Haida carved raven cedar ceremonial rattle (type: haida). |
+| `sump-razor-sump-chukchi-yarar-haida-gaw-thump` | Sump & Razor v31 (track sump-chukchi-yarar-haida-gaw-thump) | Pacific Northwest Haida steamed red-cedar bentwood box drum (type: haida). |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-miskito-kiskis-kachin-munggu-knock` | Sump & Razor v30 (track sump-miskito-kiskis-kachin-munggu-knock) | Northern Myanmar Kachin forged bossed bronze ceremonial gong (type: kachin). |
-| `sump-razor-sump-miskito-kungbi-kachin-bawm-thump` | Sump & Razor v30 (track sump-miskito-kungbi-kachin-bawm-thump) | Northern Myanmar Kachin double-headed Manau festival barrel drum (type: kachin). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
 | `tar-trapdoor-cellar_khmer_skor_z144` | Tar & Trapdoor v24 (track cellar_khmer_skor_z144) |  |

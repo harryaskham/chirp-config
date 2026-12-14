@@ -1,0 +1,67 @@
+{
+ "about": "Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from Cobweb Vinyl v41 (track cobweb-iban-engkerumong-naga-bamhum-mediumwave): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "4800Hz",
+   "type": "filter"
+  },
+  {
+   "band": 0.54,
+   "drive": 0.54,
+   "kind": "mediumwave",
+   "mix": 0.62,
+   "spread": 0.56,
+   "squelch": 0.3,
+   "tune": 0.54,
+   "type": "broadcast"
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2050Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "115ms",
+   "r": "135ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.42,
+     "bronze": 0.54,
+     "iban": 0.46,
+     "kind": "engkerumong",
+     "sarawak": 0.3,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "level": 0.4,
+    "naga": {
+     "bite": 0.42,
+     "hornbill": 0.54,
+     "kind": "bamhum",
+     "kohima": 0.3,
+     "naga": 0.46,
+     "spread": 0.54,
+     "sustain": 0.38
+    },
+    "type": "naga"
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "about": "Sarawak Iban deep suspended hanging bossed bronze gong (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v31 (track razor-iban-tawak-haida-skil-sumpecho): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.56,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.32,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "120Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "860Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "165ms",
+   "r": "180ms",
+   "s": 0.58
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.4,
+     "bronze": 0.54,
+     "iban": {
+      "mod": [
+       {
+        "amount": 0.2,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "tawak",
+     "sarawak": 0.28,
+     "spread": 0.46,
+     "sustain": 0.42
+    },
+    "level": 0.52,
+    "type": "iban"
+   },
+   {
+    "haida": {
+     "bite": 0.4,
+     "cedar": 0.54,
+     "gwaii": 0.46,
+     "haida": {
+      "mod": [
+       {
+        "amount": 0.18,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.34
+     },
+     "kind": "skil",
+     "spread": 0.44,
+     "sustain": 0.42
+    },
+    "level": 0.44,
+    "type": "haida"
+   }
+  ]
+ }
+}
