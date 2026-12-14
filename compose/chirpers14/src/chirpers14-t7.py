@@ -58,19 +58,19 @@ class Lane:
 
 
 
-def _TK(kind, lvl=0.50, tikuna=0.56, bite=0.58, pelazon=0.58, leticia=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": tikuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tikuna
-    return {"type": "tikuna", "level": lvl, "tikuna": {"kind": kind, "leticia": leticia, "sustain": sustain, "spread": spread, "tikuna": tv, "bite": bite, "pelazon": pelazon}}
+def _RP(kind, lvl=0.50, rapanui=0.56, bite=0.58, tapati=0.58, orongo=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    rv = {"value": rapanui, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else rapanui
+    return {"type": "rapanui", "level": lvl, "rapanui": {"kind": kind, "orongo": orongo, "sustain": sustain, "spread": spread, "rapanui": rv, "bite": bite, "tapati": tapati}}
 
 
-def _TL(kind, lvl=0.50, tlingit=0.56, bite=0.58, kooeex=0.58, klukwan=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": tlingit, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tlingit
-    return {"type": "tlingit", "level": lvl, "tlingit": {"kind": kind, "klukwan": klukwan, "sustain": sustain, "spread": spread, "tlingit": tv, "bite": bite, "kooeex": kooeex}}
+def _PL(kind, lvl=0.50, palau=0.56, bite=0.58, ngloik=0.58, koror=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    pv = {"value": palau, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else palau
+    return {"type": "palau", "level": lvl, "palau": {"kind": kind, "koror": koror, "sustain": sustain, "spread": spread, "palau": pv, "bite": bite, "ngloik": ngloik}}
 
 
-def _OV(kind, lvl=0.54, ovambo=0.55, marula=0.52, bite=0.44, ondangwa=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    ov = {"value": ovambo, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else ovambo
-    return {"type": "ovambo", "level": lvl, "ovambo": {"kind": kind, "ondangwa": ondangwa, "sustain": sustain, "spread": spread, "ovambo": ov, "marula": marula, "bite": bite}}
+def _KH(kind, lvl=0.54, khmu=0.55, namtha=0.52, bite=0.44, luang=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    kv = {"value": khmu, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else khmu
+    return {"type": "khmu", "level": lvl, "khmu": {"kind": kind, "luang": luang, "sustain": sustain, "spread": spread, "khmu": kv, "namtha": namtha, "bite": bite}}
 
 def build_song() -> dict:
     cm_dub = ["C4,Eb4,G4", "Ab3,C4,Eb4", "F3,Ab3,C4", "G3,B3,D4"]
@@ -662,11 +662,11 @@ def build_song() -> dict:
             "track": 7,
         },
         "about": (
-            "Demo Tape track 7 (v50, live z148 pin d0296c80): Fjord & Savanna Dub — "
-            "Upper Amazon Tikuna ensemble (tutu, toru, weki, yuri, nguta), Southeast Alaska "
-            "Tlingit Koo.eex ensemble (gaaw, yaakw, taku, kux, sheish), and Northern Namibia "
-            "Ovambo Oshiwambo savanna ensemble (ontunda, ekola, oshandja, okambu, ohiva) with "
-            "5 calibrated ovambo-* library patches. Zero legacy or vocal layers."
+            "Demo Tape track 7 (v51, live z149 pin 772f42f4): Upland & Lagoon Dub — "
+            "Easter Island Rapa Nui Tapati ensemble (keho, kauaha, hio, maea, upah), Northern "
+            "Laos Khmu upland ensemble (klo, daaw, teung, pih, hroong), and Western Caroline "
+            "Islands Palau Ngloik ensemble (ngal, tumd, debusech, olai, chelbacheb) with "
+            "5 calibrated khmu-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -679,177 +679,177 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "dub-ovambo-okambu-tikuna-toru",
+                "name": "dub-khmu-teung-rapanui-kauaha",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (105, 0.88), (210, 0.16), (315, 0.88), (END, 0.20)])}},
                 "patch": {
-                    "extends": "ovambo-okambu",
+                    "extends": "khmu-teung",
                     "synth": {
-                        "layers": [_OV("okambu", 0.54, 0.30, 0.54, 0.46, auto_src="auto.sw"), _TK("toru", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("teung", 0.54, 0.30, 0.54, 0.46, auto_src="auto.sw"), _RP("kauaha", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "dub-ovambo-ohiva-tlingit-taku",
+                "name": "dub-khmu-pih-palau-debusech",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.16), (110, 0.86), (220, 0.18), (330, 0.88), (END, 0.18)])}},
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
-                        "layers": [_OV("ohiva", 0.54, 0.30, 0.54, 0.46, auto_src="auto.sw"), _TL("taku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("pih", 0.54, 0.30, 0.54, 0.46, auto_src="auto.sw"), _PL("debusech", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "dub-ovambo-ekola-tikuna-yuri",
+                "name": "dub-khmu-daaw-rapanui-maea",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "ovambo-ekola",
+                    "extends": "khmu-daaw",
                     "synth": {
-                        "layers": [_OV("ekola", 0.54, 0.56, 0.56, 0.46), _TK("yuri", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("daaw", 0.54, 0.56, 0.56, 0.46), _RP("maea", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "dub-ovambo-oshandja-tlingit-kux",
+                "name": "dub-khmu-hroong-palau-olai",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (140, 0.88), (280, 0.84), (END, 0.22)])}},
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
-                        "layers": [_OV("oshandja", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _TL("kux", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("hroong", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _PL("olai", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "dub-tlingit-taku-tikuna-toru",
+                "name": "dub-palau-debusech-rapanui-kauaha",
                 "pan": -0.26,
                 "gain": "-3.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TL("taku", 0.54, 0.56, 0.54, 0.58), _TK("toru", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_PL("debusech", 0.54, 0.56, 0.54, 0.58), _RP("kauaha", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
             {
-                "name": "dub-ovambo-ontunda-tikuna-tutu-tlingit-gaaw",
+                "name": "dub-khmu-klo-rapanui-keho-palau-ngal",
                 "pan": 0.0,
                 "gain": "+0.0dB",
                 "patch": {
-                    "extends": "ovambo-ontunda",
+                    "extends": "khmu-klo",
                     "synth": {
-                        "layers": [_OV("ontunda", 0.52, 0.52, 0.58, 0.46), _TK("tutu", 0.42, 0.52, 0.56, 0.58), _TL("gaaw", 0.40, 0.52, 0.56, 0.58)],
+                        "layers": [_KH("klo", 0.52, 0.52, 0.58, 0.46), _RP("keho", 0.42, 0.52, 0.56, 0.58), _PL("ngal", 0.40, 0.52, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "dub-ovambo-ohiva-tikuna-nguta-cascade",
+                "name": "dub-khmu-pih-rapanui-upah-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.14), (140, 0.88), (260, 0.22), (END, 0.18)])}},
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
-                        "layers": [_OV("ohiva", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _TK("nguta", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("pih", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _RP("upah", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "twostep-ovambo-okambu-tlingit-kux-solo",
+                "name": "twostep-khmu-teung-palau-olai-solo",
                 "pan": -0.32,
                 "gain": "-0.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.12), (140, 0.88), (280, 0.84), (END, 0.20)])}},
                 "patch": {
-                    "extends": "ovambo-okambu",
+                    "extends": "khmu-teung",
                     "synth": {
-                        "layers": [_OV("okambu", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _TL("kux", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("teung", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _PL("olai", 0.48, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "dub-ovambo-ontunda-tikuna-tutu",
+                "name": "dub-khmu-klo-rapanui-keho",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "ovambo-ontunda",
+                    "extends": "khmu-klo",
                     "synth": {
-                        "layers": [_OV("ontunda", 0.54, 0.54, 0.58, 0.46), _TK("tutu", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_KH("klo", 0.54, 0.54, 0.58, 0.46), _RP("keho", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "dub-ovambo-ekola-tlingit-yaakw",
+                "name": "dub-khmu-daaw-palau-tumd",
                 "pan": 0.36,
                 "gain": "-2.0dB",
                 "patch": {
-                    "extends": "ovambo-ekola",
+                    "extends": "khmu-daaw",
                     "synth": {
-                        "layers": [_OV("ekola", 0.54, 0.54, 0.56, 0.46), _TL("yaakw", 0.46, 0.54, 0.58, 0.58)],
+                        "layers": [_KH("daaw", 0.54, 0.54, 0.56, 0.46), _PL("tumd", 0.46, 0.54, 0.58, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "dub-tikuna-nguta-tlingit-sheish-shimmer",
+                "name": "dub-rapanui-upah-palau-chelbacheb-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("nguta", 0.54, 0.56, 0.56, 0.58), _TL("sheish", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_RP("upah", 0.54, 0.56, 0.56, 0.58), _PL("chelbacheb", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "dub-tikuna-weki-tlingit-gaaw",
+                "name": "dub-rapanui-hio-palau-ngal",
                 "pan": 0.42,
                 "gain": "+1.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("weki", 0.54, 0.54, 0.56, 0.58), _TL("gaaw", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_RP("hio", 0.54, 0.54, 0.56, 0.58), _PL("ngal", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "dub-tikuna-tutu-tlingit-gaaw",
+                "name": "dub-rapanui-keho-palau-ngal",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("tutu", 0.56, 0.52, 0.54, 0.58), _TL("gaaw", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_RP("keho", 0.56, 0.52, 0.54, 0.58), _PL("ngal", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "dub-sub-tikuna-tutu-tlingit-gaaw",
+                "name": "dub-sub-rapanui-keho-palau-ngal",
                 "pan": 0.0,
                 "gain": "-3.2dB",
                 "patch": {
@@ -857,8 +857,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _TK("tutu", 0.34, 0.52, 0.50, 0.58),
-                            _TL("gaaw", 0.34, 0.52, 0.50, 0.58),
+                            _RP("keho", 0.34, 0.52, 0.50, 0.58),
+                            _PL("ngal", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -866,17 +866,17 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "dub-sde3000-ovambo-oshandja-tikuna-yuri-tlingit-kux",
+                "name": "dub-sde3000-khmu-hroong-rapanui-maea-palau-olai",
                 "pan": 0.24,
                 "gain": "-1.0dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (84, 0.76), (168, 0.82), (252, 0.28), (308, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
                         "layers": [
-                            _OV("oshandja", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _TK("yuri", 0.46, 0.56, 0.54, 0.58),
-                            _TL("kux", 0.42, 0.56, 0.52, 0.58),
+                            _KH("hroong", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _RP("maea", 0.46, 0.56, 0.54, 0.58),
+                            _PL("olai", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -885,13 +885,13 @@ def build_song() -> dict:
                 "score": t_dubecho.finish(),
             },
             {
-                "name": "dub-barvar-ovambo-ohiva-tikuna-yuri-tlingit-taku",
+                "name": "dub-barvar-khmu-pih-rapanui-maea-palau-debusech",
                 "pan": 0.26,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
-                        "layers": [_OV("ohiva", 0.52, 0.58, 0.54, 0.46), _TK("yuri", 0.44, 0.56, 0.54, 0.58), _TL("taku", 0.40, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("pih", 0.52, 0.58, 0.54, 0.46), _RP("maea", 0.44, 0.56, 0.54, 0.58), _PL("debusech", 0.40, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=175ms s=0.76 r=165ms",
                     },
                 },
