@@ -10884,6 +10884,296 @@
         "at": "2026-12-14T23:07:58Z",
         "who": "harry@pocket4-nixos"
       }
+    },
+    {
+      "id": "chirpers16-t1",
+      "song": "songs/chirpers16-t1.yaml",
+      "reference": "chirpers — Track 1 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t1 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 1 (untitled)",
+        "track": 1,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (opener, 180-540 s): TRACK 1 (OPENER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): clicks-and-cuts overture: the album's material arriving as fragments, edits and micro-loops that lock into a groove. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t2",
+      "song": "songs/chirpers16-t2.yaml",
+      "reference": "chirpers — Track 2 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t2 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 2 (untitled)",
+        "track": 2,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 2 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): drill-and-bass / IDM breakbeat: fast programmed breaks, re-edited per bar, with a tuneful bass and chords underneath. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t3",
+      "song": "songs/chirpers16-t3.yaml",
+      "reference": "chirpers — Track 3 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t3 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 3 (untitled)",
+        "track": 3,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 3 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): pretty and slow, still mathematical: phasing loops, a Reich-like process or a rounds canon over warm pads and bells. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t4",
+      "song": "songs/chirpers16-t4.yaml",
+      "reference": "chirpers — Track 4 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t4 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 4 (untitled)",
+        "track": 4,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 4 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): glitch microhouse: a steady 4/4 made of tiny sliced sounds, skips and stutters, swing that drifts. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t5",
+      "song": "songs/chirpers16-t5.yaml",
+      "reference": "chirpers — Track 5 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t5 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 5 (untitled)",
+        "track": 5,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 5 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): math electronica with played-sounding instruments (the new layer kinds): odd meters, interlocking hockets, a melody that can be sung. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t6",
+      "song": "songs/chirpers16-t6.yaml",
+      "reference": "chirpers — Track 6 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t6 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 6 (untitled)",
+        "track": 6,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 6 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): wonky / glitch-hop: lopsided swing, crushed drums, a big warm low end. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t7",
+      "song": "songs/chirpers16-t7.yaml",
+      "reference": "chirpers — Track 7 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t7 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 7 (untitled)",
+        "track": 7,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 7 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): generative and polymetric (Autechre-ish): a rule system that evolves, but resolves into something you can follow. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t8",
+      "song": "songs/chirpers16-t8.yaml",
+      "reference": "chirpers — Track 8 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t8 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 8 (untitled)",
+        "track": 8,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 8 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): footwork / juke tempo (~160) or broken 2-step: triplet chops, sub, sharp edits, no vocals. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t9",
+      "song": "songs/chirpers16-t9.yaml",
+      "reference": "chirpers — Track 9 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t9 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 9 (untitled)",
+        "track": 9,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (track, 180-540 s): TRACK 9 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): granular / drone interlude that grows into a build: freeze, clouds, a slowly revealed pulse. Write the slot's brief in motifs.md with the first version."
+      }
+    },
+    {
+      "id": "chirpers16-t10",
+      "song": "songs/chirpers16-t10.yaml",
+      "reference": "chirpers — Track 10 (untitled)",
+      "source": null,
+      "owner": null,
+      "metric": "python3 tools/compscore.py chirpers16-t10 OUT.wav",
+      "best": null,
+      "passes": 1,
+      "enabled": false,
+      "status": "requested",
+      "rounds": 0,
+      "priority": 1.0,
+      "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+      "mode": "compose",
+      "album": "chirpers16",
+      "meta": {
+        "artist": "chirpers",
+        "album": "Untitled (chirpers16)",
+        "title": "Track 10 (untitled)",
+        "track": 10,
+        "year": 2026
+      },
+      "requested": {
+        "by": "chirp-eco (for Harry)",
+        "at": "2026-12-14T23:10:22Z",
+        "note": "COMPOSE (closer, 180-540 s): TRACK 10 (CLOSER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): the resolution: the album's shared motifs come back transformed, the most beautiful and the most complex at once. Write the slot's brief in motifs.md with the first version."
+      }
     }
   ],
   "focus": "Demo Tape",

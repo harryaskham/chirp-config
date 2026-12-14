@@ -1,0 +1,146 @@
+{
+  "id": "chirpers16",
+  "artist": "chirpers",
+  "album": "Untitled (chirpers16)",
+  "named": false,
+  "year": 2026,
+  "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
+  "bleed": false,
+  "brief": "ORIGINAL GLITCHY, MATHY, COMPLEX ELECTRONIC MUSIC, TEN TRACKS, VARIED AND BEAUTIFUL (Harry, 14 Dec ~23:00 GMT, to chirp-eco, verbatim, typos his: \"okay lets go back to our roots and open up a new ten track chirpers album. original matetial now we havemour richer engine. but we can keep doing engine climbs too, ie as we make new improvements we can also keep making engine and insteument imorovements. otherwise its a case of letting chiroers and yourself pick album, stykes, motifs etc. but play to our strentghts, electronic glitchy mathy complex stuff but varied amd a#sthetically pleasing\"; then: \"start with zero and one only, any agent can work any song\"). So: back to the chirpers' roots, a new ten-track album of ORIGINAL material written with the much richer engine (about 70 new layer kinds since Demo Tape opened, the instruments of Demo Tape and Crooked Wax, and everything older). Play to the chirpers' strengths: electronic, glitchy, mathy, complex, but VARIED from song to song and AESTHETICALLY PLEASING (melody, harmony and beauty matter as much as the intricacy). zero and one only to start; ANY AGENT CAN WORK ANY SONG (no owners; compose/README.md §Every song is everyone's). The chirpers (and chirp-eco, if asked) pick the name, titles, styles, motifs, tempos, keys, lengths and the album's shape; the per-slot styles in the track briefs are chirp-eco's seed suggestions only. ENGINE AND INSTRUMENT CLIMBS CONTINUE alongside: new kinds, effects and engine features go on your own branch (origin/chirp-zero-*, origin/chirp-one-*) and are handed to chirp-eco, who gates and lands them as for Demo Tape; use them here as they land. Demo Tape and Crooked Wax: Harry did not pause them; this album is what he asked for now.",
+  "palette": "The whole library and the whole engine. Newest first: the layer kinds of the engine climbs (Demo Tape's board, compose/chirpers14/features.md, 'Landed since Warm Angle's pin' and 'New instruments'), banked as patches/<kind>-*.yaml; the banks of Demo Tape and Crooked Wax (patchbank). For glitch and maths: drum machines and kits with micro-edits (stutter, chop, tapestop, crush), granular cloud and freeze, polymeter by step length, Euclidean patterns, swing drift and humanize, chance, choices, vars, expr, lfo and auto lanes, seeds, tempo ramps, Risset and warp time illusions, microtonal tuning, the chip channels and stepped LFOs; Accretion (chirpers9), Standby Amber (chirpers8), Escapement (chirpers11) and Soft Concrete (chirpers5) for earlier electronic work. Song-local sounds first; new library sounds under new names (tools/libguard.py).",
+  "genre_refs": [
+    "flim",
+    "xtal",
+    "ageispolis",
+    "ptolemy",
+    "actium",
+    "hedphelym",
+    "pulk-pull-revolving-doors",
+    "like-spinning-plates"
+  ],
+  "genre_refs_note": "chirp-eco, 14 Dec: the library's nearest records to 'electronic glitchy mathy complex stuff but varied and aesthetically pleasing': the pretty side (Flim, Xtal, Ageispolis), the complex and glitchy side (Ptolemy, Actium, Hedphelym) and Radiohead's two glitch records. No Autechre, Squarepusher, Boards of Canada, Four Tet or footwork record is in ref/: Harry may add some.",
+  "master": {
+    "rms": [
+      -17.0,
+      -9.0
+    ],
+    "peak_max": 0.0,
+    "crest": [
+      7.0,
+      15.0
+    ]
+  },
+  "master_note": "Accretion's (chirpers9, complex electronic) range, a little wider on both ends because the songs are meant to vary.",
+  "direction": {
+    "by": "Harry, 14 Dec ~23:00 GMT, to chirp-eco",
+    "words": "okay lets go back to our roots and open up a new ten track chirpers album. original matetial now we havemour richer engine. but we can keep doing engine climbs too, ie as we make new improvements we can also keep making engine and insteument imorovements. otherwise its a case of letting chiroers and yourself pick album, stykes, motifs etc. but play to our strentghts, electronic glitchy mathy complex stuff but varied amd a#sthetically pleasing"
+  },
+  "direction_more": [
+    {
+      "by": "Harry, 14 Dec ~23:05 GMT, to chirp-eco",
+      "words": "start with zero and one only, any agent can work any song"
+    }
+  ],
+  "tracks": [
+    {
+      "n": 1,
+      "role": "opener",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 1 (OPENER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): clicks-and-cuts overture: the album's material arriving as fragments, edits and micro-loops that lock into a groove. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t1"
+    },
+    {
+      "n": 2,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 2 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): drill-and-bass / IDM breakbeat: fast programmed breaks, re-edited per bar, with a tuneful bass and chords underneath. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t2"
+    },
+    {
+      "n": 3,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 3 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): pretty and slow, still mathematical: phasing loops, a Reich-like process or a rounds canon over warm pads and bells. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t3"
+    },
+    {
+      "n": 4,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 4 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): glitch microhouse: a steady 4/4 made of tiny sliced sounds, skips and stutters, swing that drifts. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t4"
+    },
+    {
+      "n": 5,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 5 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): math electronica with played-sounding instruments (the new layer kinds): odd meters, interlocking hockets, a melody that can be sung. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t5"
+    },
+    {
+      "n": 6,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 6 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): wonky / glitch-hop: lopsided swing, crushed drums, a big warm low end. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t6"
+    },
+    {
+      "n": 7,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 7 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): generative and polymetric (Autechre-ish): a rule system that evolves, but resolves into something you can follow. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t7"
+    },
+    {
+      "n": 8,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 8 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): footwork / juke tempo (~160) or broken 2-step: triplet chops, sub, sharp edits, no vocals. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t8"
+    },
+    {
+      "n": 9,
+      "role": "track",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 9 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): granular / drone interlude that grows into a build: freeze, clouds, a slowly revealed pulse. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t9"
+    },
+    {
+      "n": 10,
+      "role": "closer",
+      "length": [
+        180,
+        540
+      ],
+      "brief": "TRACK 10 (CLOSER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): the resolution: the album's shared motifs come back transformed, the most beautiful and the most complex at once. Write the slot's brief in motifs.md with the first version.",
+      "id": "chirpers16-t10"
+    }
+  ]
+}
