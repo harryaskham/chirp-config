@@ -1,0 +1,48 @@
+{
+ "about": "Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v37 (track sump-chamorro-kaskabet-makonde-chipekwa-knock): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "60ms",
+   "r": "10ms",
+   "s": 0.46
+  },
+  "layers": [
+   {
+    "chamorro": {
+     "bite": 0.46,
+     "chamorro": 0.5,
+     "hagatna": 0.46,
+     "kind": "kaskabet",
+     "latte": 0.52,
+     "spread": 0.38,
+     "sustain": 0.26
+    },
+    "level": 0.64,
+    "type": "chamorro"
+   },
+   {
+    "level": 0.42,
+    "makonde": {
+     "bite": 0.48,
+     "kind": "chipekwa",
+     "makonde": 0.5,
+     "mueda": 0.28,
+     "ruvuma": 0.54,
+     "spread": 0.42,
+     "sustain": 0.24
+    },
+    "type": "makonde"
+   }
+  ]
+ }
+}

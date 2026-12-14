@@ -46,68 +46,43 @@
     "type": "talkdrum"
    },
    {
-    "caucasus": {
-     "bite": 0.72,
-     "gorge": 0.48,
-     "kind": "dhol",
-     "mugham": 0.42,
-     "spread": 0.6,
-     "sustain": 0.62,
-     "wood": 0.76
+    "level": 0.42,
+    "makonde": {
+     "bite": 0.6,
+     "makonde": 0.48,
+     "mueda": 0.24,
+     "ruvuma": 0.54,
+     "spread": 0.52,
+     "sustain": 0.3
     },
-    "level": 0.34,
-    "type": "caucasus"
+    "type": "makonde"
    },
    {
     "level": 0.38,
-    "smyrna": {
+    "selkup": {
      "bite": 0.52,
-     "cafe": 0.22,
-     "cedar": 0.54,
+     "kolpashevo": 0.52,
+     "narym": 0.22,
+     "selkup": 0.46,
      "spread": 0.52,
-     "sustain": 0.32,
-     "taxim": 0.52
+     "sustain": 0.3
     },
-    "type": "smyrna"
+    "type": "selkup"
    },
    {
-    "dabke": {
-     "bite": 0.52,
-     "cane": 0.54,
-     "levant": 0.22,
-     "maqam": 0.52,
-     "spread": 0.52,
-     "sustain": 0.32
-    },
-    "level": 0.36,
-    "type": "dabke"
-   },
-   {
-    "baloch": {
-     "bite": 0.52,
-     "makran": 0.22,
-     "mulberry": 0.54,
-     "spread": 0.52,
-     "sustain": 0.32,
-     "zahirok": 0.52
-    },
-    "level": 0.36,
-    "type": "baloch"
-   },
-   {
-    "level": 0.3,
-    "smyrna": {
-     "bite": 0.5,
-     "cafe": 0.22,
-     "cedar": 0.54,
-     "kind": "zilia",
+    "chamorro": {
+     "bite": 0.44,
+     "chamorro": 0.4,
+     "hagatna": 0.22,
+     "kind": "kaskabet",
+     "latte": 0.5,
      "spread": 0.54,
-     "sustain": 0.28,
-     "taxim": 0.5
+     "sustain": 0.26
     },
-    "type": "smyrna"
+    "level": 0.28,
+    "type": "chamorro"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (11 Dec 2026) from Bramble & Brass v22 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Bramble & Brass v45 (track bramble-talkdrum-tama): every extends and override resolved, so it stands by itself."
 }

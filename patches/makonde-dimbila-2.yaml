@@ -1,0 +1,44 @@
+{
+ "about": "Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from `makonde-dimbila` as the songs left it: a `filter` after the patch's own effects, as Cobweb Vinyl's `cobweb-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop` has it ({\"cutoff\": \"360Hz\", \"kind\": \"hp\"}); a `lofibox` after the patch's own effects, as Cobweb Vinyl's `cobweb-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop` has it ({\"age\": 0.54, \"kind\": \"warpedvinyl\", \"mix\": 0.64, \"noise\": 0.0, \"spread\": 0.54, \"tone\": 0.36, \"wobble\": 0.76}). The songs that use `makonde-dimbila`: tracks 1, 3, 5, 7. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-8.3dB",
+   "type": "gain"
+  },
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.64,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.76
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "makonde": {
+     "kind": "dimbila",
+     "makonde": 0.56,
+     "ruvuma": 0.54,
+     "spread": 0.54,
+     "sustain": 0.68
+    },
+    "type": "makonde"
+   }
+  ]
+ }
+}

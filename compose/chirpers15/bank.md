@@ -7,19 +7,19 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-chamorro-belembao-ukstepper` | Bramble & Brass v45 (track bramble-chamorro-belembao-ukstepper) |  |
+| `bramble-brass-bramble-chamorro-haggan-makonde-lipiko-selkup-pyngyr-brasschop` | Bramble & Brass v45 (track bramble-chamorro-haggan-makonde-lipiko-selkup-pyngyr-brasschop) | Southern Tanzania Makonde deep carved-trunk mapiko bass drum (type: makonde). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
-| `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-khmu-daaw-rapanui-hio-chop` | Bramble & Brass v44 (track bramble-khmu-daaw-rapanui-hio-chop) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
-| `bramble-brass-bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm` | Bramble & Brass v44 (track bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
-| `bramble-brass-bramble-khmu-pih-palau-debusech-walkie` | Bramble & Brass v44 (track bramble-khmu-pih-palau-debusech-walkie) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
-| `bramble-brass-bramble-khmu-teung-rapanui-maea-palau-chelbacheb-dubcast` | Bramble & Brass v44 (track bramble-khmu-teung-rapanui-maea-palau-chelbacheb-dubcast) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
-| `bramble-brass-bramble-palau-olai-khmu-teung-rapanui-upah-chop` | Bramble & Brass v44 (track bramble-palau-olai-khmu-teung-rapanui-upah-chop) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
-| `bramble-brass-bramble-rapanui-keho-khmu-klo-palau-ngal-brasschop` | Bramble & Brass v44 (track bramble-rapanui-keho-khmu-klo-palau-ngal-brasschop) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `bramble-brass-bramble-makonde-chipekwa-selkup-parang-walkie` | Bramble & Brass v45 (track bramble-makonde-chipekwa-selkup-parang-walkie) | Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). |
+| `bramble-brass-bramble-makonde-dimbila-chamorro-piao-selkup-taz-dubcast` | Bramble & Brass v45 (track bramble-makonde-dimbila-chamorro-piao-selkup-taz-dubcast) | Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). |
+| `bramble-brass-bramble-makonde-mkulungwa-chamorro-kulu-chop` | Bramble & Brass v45 (track bramble-makonde-mkulungwa-chamorro-kulu-chop) | Southern Tanzania Makonde taut single-headed wooden lead drum (type: makonde). |
+| `bramble-brass-bramble-makonde-njuga-chamorro-belembao-selkup-tyldy-piratefm` | Bramble & Brass v45 (track bramble-makonde-njuga-chamorro-belembao-selkup-tyldy-piratefm) | Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde). |
+| `bramble-brass-bramble-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop` | Bramble & Brass v45 (track bramble-selkup-shur-makonde-dimbila-chamorro-kaskabet-chop) | Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
+| `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v45 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -32,16 +32,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v13 (track cellar_sub_acetate) |  |
 | `cellar-ink-bent-clockwork-cellar_vinyl_air_bed` | Cellar Ink & Bent Clockwork v13 (track cellar_vinyl_air_bed) |  |
 | `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v13 (track fado_portuguesa_s950) |  |
-| `cellar-ink-bent-clockwork-hook_khmer_sralai_z149` | Cellar Ink & Bent Clockwork v38 (track hook_khmer_sralai_z149) |  |
+| `cellar-ink-bent-clockwork-hook_khmer_sralai_z150` | Cellar Ink & Bent Clockwork v39 (track hook_khmer_sralai_z150) |  |
 | `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v13 (track horrorjazz_rhodes_mutator) |  |
 | `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v13 (track midnight_barisax_cassette) |  |
 | `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v13 (track reddi_otoboum_shakascoop_bass) |  |
 | `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v13 (track swamp_cimbalom_cobweb_quote) |  |
-| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z149` | Cellar Ink & Bent Clockwork v38 (track swamp_luzon_kudyapi_z149) |  |
-| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z149` | Cellar Ink & Bent Clockwork v38 (track swamp_uyghur_satar_z149) |  |
-| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z149` | Cellar Ink & Bent Clockwork v38 (track switch_chuvash_kesle_z149) |  |
+| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z150` | Cellar Ink & Bent Clockwork v39 (track swamp_luzon_kudyapi_z150) |  |
+| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z150` | Cellar Ink & Bent Clockwork v39 (track swamp_uyghur_satar_z150) |  |
+| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z150` | Cellar Ink & Bent Clockwork v39 (track switch_chuvash_kesle_z150) |  |
 | `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v13 (track switch_muselar_chops) |  |
-| `cellar-ink-bent-clockwork-switch_rara_manman_z149` | Cellar Ink & Bent Clockwork v38 (track switch_rara_manman_z149) |  |
+| `cellar-ink-bent-clockwork-switch_rara_manman_z150` | Cellar Ink & Bent Clockwork v39 (track switch_rara_manman_z150) |  |
 | `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v13 (track switch_wurli_sp1200) |  |
 | `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v13 (track turntable_break_cuts) |  |
 | `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v13 (track alley_dombra_stalevel) |  |
@@ -50,17 +50,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-boombap_snare_crack909` | Closing Bell at The Damp Cellar v13 (track boombap_snare_crack909) |  |
 | `closing-bell-at-the-damp-cellar-boombap_snare_vinylsim` | Closing Bell at The Damp Cellar v13 (track boombap_snare_vinylsim) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_kantele_warped` | Closing Bell at The Damp Cellar v13 (track cathedral_kantele_warped) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z149` | Closing Bell at The Damp Cellar v38 (track cathedral_khmer_samphor_z149) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z149` | Closing Bell at The Damp Cellar v38 (track cathedral_luzon_dabakan_z149) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z150` | Closing Bell at The Damp Cellar v39 (track cathedral_khmer_samphor_z150) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z150` | Closing Bell at The Damp Cellar v39 (track cathedral_luzon_dabakan_z150) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_suling_shallowwater` | Closing Bell at The Damp Cellar v13 (track cathedral_suling_shallowwater) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z149` | Closing Bell at The Damp Cellar v38 (track cathedral_uyghur_rawap_z149) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z150` | Closing Bell at The Damp Cellar v39 (track cathedral_uyghur_rawap_z150) |  |
 | `closing-bell-at-the-damp-cellar-cellar_sub_acetate` | Closing Bell at The Damp Cellar v13 (track cellar_sub_acetate) |  |
 | `closing-bell-at-the-damp-cellar-cellar_vinyl_air_bed` | Closing Bell at The Damp Cellar v13 (track cellar_vinyl_air_bed) |  |
 | `closing-bell-at-the-damp-cellar-cellar_wurli_200a` | Closing Bell at The Damp Cellar v13 (track cellar_wurli_200a) |  |
 | `closing-bell-at-the-damp-cellar-closingbell_cimbalom_warped` | Closing Bell at The Damp Cellar v13 (track closingbell_cimbalom_warped) |  |
-| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z149` | Closing Bell at The Damp Cellar v38 (track hook_rara_vaksin_z149) |  |
+| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z150` | Closing Bell at The Damp Cellar v39 (track hook_rara_vaksin_z150) |  |
 | `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v13 (track reddi_otoboum_ukstepper_bass) |  |
-| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z149` | Closing Bell at The Damp Cellar v38 (track switch_chuvash_shapar_z149) |  |
+| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z150` | Closing Bell at The Damp Cellar v39 (track switch_chuvash_shapar_z150) |  |
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200) |  |
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v13 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts) |  |
@@ -109,32 +109,32 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-khmu-daaw-palau-chelbacheb-ghost` | Sump & Razor v36 (track razor-khmu-daaw-palau-chelbacheb-ghost) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
-| `sump-razor-razor-khmu-hroong-rapanui-kauaha-choke` | Sump & Razor v36 (track razor-khmu-hroong-rapanui-kauaha-choke) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
-| `sump-razor-razor-khmu-pih-rapanui-hio-bark` | Sump & Razor v36 (track razor-khmu-pih-rapanui-hio-bark) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
-| `sump-razor-razor-khmu-teung-rapanui-maea-palau-tumd` | Sump & Razor v36 (track razor-khmu-teung-rapanui-maea-palau-tumd) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
-| `sump-razor-razor-palau-debusech-khmu-daaw-sumpecho` | Sump & Razor v36 (track razor-palau-debusech-khmu-daaw-sumpecho) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
-| `sump-razor-razor-palau-olai-khmu-teung-sob` | Sump & Razor v36 (track razor-palau-olai-khmu-teung-sob) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `sump-razor-razor-makonde-chipekwa-chamorro-kulu-bark` | Sump & Razor v37 (track razor-makonde-chipekwa-chamorro-kulu-bark) | Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). |
+| `sump-razor-razor-makonde-dimbila-chamorro-piao-selkup-tyldy` | Sump & Razor v37 (track razor-makonde-dimbila-chamorro-piao-selkup-tyldy) | Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). |
+| `sump-razor-razor-makonde-mkulungwa-selkup-taz-ghost` | Sump & Razor v37 (track razor-makonde-mkulungwa-selkup-taz-ghost) | Southern Tanzania Makonde taut single-headed wooden lead drum (type: makonde). |
+| `sump-razor-razor-makonde-njuga-chamorro-belembao-choke` | Sump & Razor v37 (track razor-makonde-njuga-chamorro-belembao-choke) | Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde). |
+| `sump-razor-razor-selkup-parang-makonde-mkulungwa-sumpecho` | Sump & Razor v37 (track razor-selkup-parang-makonde-mkulungwa-sumpecho) | Southern Tanzania Makonde taut single-headed wooden lead drum (type: makonde). |
+| `sump-razor-razor-selkup-shur-makonde-dimbila-sob` | Sump & Razor v37 (track razor-selkup-shur-makonde-dimbila-sob) | Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v36 (track sump-bkit-dustbreak-tjukul) |  |
+| `sump-razor-sump-bkit-dustbreak-selkup-pyngyr` | Sump & Razor v37 (track sump-bkit-dustbreak-selkup-pyngyr) |  |
+| `sump-razor-sump-chamorro-haggan-makonde-lipiko-thump` | Sump & Razor v37 (track sump-chamorro-haggan-makonde-lipiko-thump) | Southern Tanzania Makonde deep carved-trunk mapiko bass drum (type: makonde). |
+| `sump-razor-sump-chamorro-kaskabet-makonde-chipekwa-knock` | Sump & Razor v37 (track sump-chamorro-kaskabet-makonde-chipekwa-knock) | Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
-| `sump-razor-sump-rapanui-keho-khmu-klo-thump` | Sump & Razor v36 (track sump-rapanui-keho-khmu-klo-thump) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
-| `sump-razor-sump-rapanui-upah-khmu-pih-knock` | Sump & Razor v36 (track sump-rapanui-upah-khmu-pih-knock) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `tar-trapdoor-cellar_khmer_skor_z149` | Tar & Trapdoor v29 (track cellar_khmer_skor_z149) |  |
-| `tar-trapdoor-cellar_luzon_dabakan_z149` | Tar & Trapdoor v29 (track cellar_luzon_dabakan_z149) |  |
+| `tar-trapdoor-cellar_khmer_skor_z150` | Tar & Trapdoor v30 (track cellar_khmer_skor_z150) |  |
+| `tar-trapdoor-cellar_luzon_dabakan_z150` | Tar & Trapdoor v30 (track cellar_luzon_dabakan_z150) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
 | `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v2 (track cellar_vinyl_air_bed) |  |
-| `tar-trapdoor-razor_khmer_krapeu_z149` | Tar & Trapdoor v29 (track razor_khmer_krapeu_z149) |  |
-| `tar-trapdoor-razor_rara_segon_z149` | Tar & Trapdoor v29 (track razor_rara_segon_z149) |  |
-| `tar-trapdoor-razor_rara_vaksin_z149` | Tar & Trapdoor v29 (track razor_rara_vaksin_z149) |  |
+| `tar-trapdoor-razor_khmer_krapeu_z150` | Tar & Trapdoor v30 (track razor_khmer_krapeu_z150) |  |
+| `tar-trapdoor-razor_rara_segon_z150` | Tar & Trapdoor v30 (track razor_rara_segon_z150) |  |
+| `tar-trapdoor-razor_rara_vaksin_z150` | Tar & Trapdoor v30 (track razor_rara_vaksin_z150) |  |
 | `tar-trapdoor-razor_wonky_wurli_chops` | Tar & Trapdoor v1 (track razor_wonky_wurli_chops) |  |
-| `tar-trapdoor-switch_khmer_roneat_z149` | Tar & Trapdoor v29 (track switch_khmer_roneat_z149) |  |
-| `tar-trapdoor-switch_luzon_kudyapi_z149` | Tar & Trapdoor v29 (track switch_luzon_kudyapi_z149) |  |
-| `tar-trapdoor-switch_rara_boula_z149` | Tar & Trapdoor v29 (track switch_rara_boula_z149) |  |
+| `tar-trapdoor-switch_khmer_roneat_z150` | Tar & Trapdoor v30 (track switch_khmer_roneat_z150) |  |
+| `tar-trapdoor-switch_luzon_kudyapi_z150` | Tar & Trapdoor v30 (track switch_luzon_kudyapi_z150) |  |
+| `tar-trapdoor-switch_rara_boula_z150` | Tar & Trapdoor v30 (track switch_rara_boula_z150) |  |
 | `tar-trapdoor-switch_taranta_cetera_z123` | Tar & Trapdoor v1 (track switch_taranta_cetera_z123) |  |
 | `tar-trapdoor-trapdoor_choked_hats` | Tar & Trapdoor v1 (track trapdoor_choked_hats) |  |
 | `tar-trapdoor-trapdoor_crate_kick` | Tar & Trapdoor v1 (track trapdoor_crate_kick) |  |
@@ -142,24 +142,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-trapdoor_sub_drops` | Tar & Trapdoor v1 (track trapdoor_sub_drops) |  |
 | `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
-| `tar-trapdoor-void_chuvash_kesle_z149` | Tar & Trapdoor v29 (track void_chuvash_kesle_z149) |  |
-| `tar-trapdoor-void_uyghur_satar_z149` | Tar & Trapdoor v29 (track void_uyghur_satar_z149) |  |
+| `tar-trapdoor-void_chuvash_kesle_z150` | Tar & Trapdoor v30 (track void_chuvash_kesle_z150) |  |
+| `tar-trapdoor-void_uyghur_satar_z150` | Tar & Trapdoor v30 (track void_uyghur_satar_z150) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v12 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v12 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v12 (track boombap_snare_crack909) |  |
 | `tin-roof-seance-boombap_snare_vinylsim` | Tin-Roof Seance v12 (track boombap_snare_vinylsim) |  |
 | `tin-roof-seance-cellar_sub_acetate` | Tin-Roof Seance v12 (track cellar_sub_acetate) |  |
 | `tin-roof-seance-cellar_vinyl_air_bed` | Tin-Roof Seance v12 (track cellar_vinyl_air_bed) |  |
-| `tin-roof-seance-hook_khmer_krapeu_z149` | Tin-Roof Seance v37 (track hook_khmer_krapeu_z149) |  |
+| `tin-roof-seance-hook_khmer_krapeu_z150` | Tin-Roof Seance v38 (track hook_khmer_krapeu_z150) |  |
 | `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v12 (track library_cp70_mirage) |  |
 | `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v12 (track noir_gibsonl5_deco) |  |
 | `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v12 (track reddi_analogheat_tubepre_bass) |  |
 | `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v12 (track seance_esraj_shallowwater) |  |
 | `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v12 (track seance_gambang_drops) |  |
-| `tin-roof-seance-seance_luzon_tongali_z149` | Tin-Roof Seance v37 (track seance_luzon_tongali_z149) |  |
-| `tin-roof-seance-seance_rara_segon_z149` | Tin-Roof Seance v37 (track seance_rara_segon_z149) |  |
-| `tin-roof-seance-seance_uyghur_dutar_z149` | Tin-Roof Seance v37 (track seance_uyghur_dutar_z149) |  |
-| `tin-roof-seance-switch_chuvash_parappan_z149` | Tin-Roof Seance v37 (track switch_chuvash_parappan_z149) |  |
+| `tin-roof-seance-seance_luzon_tongali_z150` | Tin-Roof Seance v38 (track seance_luzon_tongali_z150) |  |
+| `tin-roof-seance-seance_rara_segon_z150` | Tin-Roof Seance v38 (track seance_rara_segon_z150) |  |
+| `tin-roof-seance-seance_uyghur_dutar_z150` | Tin-Roof Seance v38 (track seance_uyghur_dutar_z150) |  |
+| `tin-roof-seance-switch_chuvash_parappan_z150` | Tin-Roof Seance v38 (track switch_chuvash_parappan_z150) |  |
 | `tin-roof-seance-switch_lautenwerck_t5quote` | Tin-Roof Seance v12 (track switch_lautenwerck_t5quote) |  |
 | `tin-roof-seance-switch_pianet_sp1200` | Tin-Roof Seance v12 (track switch_pianet_sp1200) |  |
 | `tin-roof-seance-tinroof_sasando_warped` | Tin-Roof Seance v12 (track tinroof_sasando_warped) |  |

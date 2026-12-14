@@ -1,0 +1,44 @@
+{
+ "about": "Southern Tanzania Makonde deep carved-trunk mapiko bass drum (type: makonde). BANKED by tools/patchbank.py (14 Dec 2026) from `makonde-lipiko` as the songs left it: a `lofibox` after the patch's own effects, as Cobweb Vinyl's `cobweb-chamorro-haggan-makonde-lipiko-selkup-pyngyr-dubchop` has it ({\"age\": 0.54, \"kind\": \"warpedvinyl\", \"mix\": 0.42, \"noise\": 0.0, \"spread\": 0.4, \"tone\": 0.36, \"wobble\": 0.52}); a `filter` after the patch's own effects, as Cobweb Vinyl's `cobweb-chamorro-haggan-makonde-lipiko-selkup-pyngyr-dubchop` has it ({\"cutoff\": \"140Hz\", \"kind\": \"hp\"}). The songs that use `makonde-lipiko`: tracks 1, 3, 5, 7. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.6dB",
+   "type": "gain"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "140Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "makonde": {
+     "bite": 0.48,
+     "makonde": 0.52,
+     "ruvuma": 0.58,
+     "spread": 0.44,
+     "sustain": 0.64
+    },
+    "type": "makonde"
+   }
+  ]
+ }
+}
