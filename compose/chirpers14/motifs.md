@@ -1219,3 +1219,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t3 v62 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
 - Rolled `chirpers14-t3` onto live `z146` (`44cbbb78`) across all 15 modes of `pohnpei`, `taino`, and `zapotec` plus all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
 - Draft 1 (`95.35 / 95.44`, `structure 78.9`, `length_cv 1.22` with merged `S2`/`S3` span `45.1..160.9 s`) was discarded; draft 2 sharpened dark `S2`-only (`t_g3`/`t_kamancheh`/`t_kanjira`) vs bright `S3`-only (`t_paraguay`/`t_santur`/`t_tanbur`) contrast, scoring `100.00 / 100.00` on seeds 0 and 11 (`structure 100.0`, `length_cv 0.66`, `recurrence 100.0`, `cohesion 100.0`, `from_album_db 1.37`, `rms -14.34 / -14.33 dB`, `peak -4.2 dBFS`, `crest 9.74 dB`, `lufs -12.9`, `levels 100.0`, `polymeter 100.0`), `BURIED=0`, plan `db8a0a5180a5cf86`. Measured, not heard.
+
+### chirpers14-t5 v55 — live z146 rollout (Pohnpei, Taino & Zapotec on pin `44cbbb78`)
+- Rolled `chirpers14-t5` onto live `z146` (`44cbbb78`) across all 15 modes of `pohnpei`, `taino`, and `zapotec` plus all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`structure 100.0`, `length_cv 0.6`, `cohesion 100.0`, `from_album_db 1.43 / 1.44`, `rms -15.4 dB`, `peak -4.2 dBFS`, `crest 10.65 dB`, `lufs -13.4`, `levels 100.0`), `BURIED=0`, plan `726554b8aaa1ade4`. Measured, not heard.
