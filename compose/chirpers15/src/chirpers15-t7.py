@@ -1,21 +1,9 @@
-#!/usr/bin/env python3
-"""Generate songs/chirpers15-t7.yaml — 'Sump & Razor' (Crooked Wax, Track 7, v1).
+"""Sump & Razor, Crooked Wax t7 v37. Instrumental wonky UK hip-hop.
 
-DARKER CUT for Crooked Wax (Harry, 11 Dec ~02:1x GMT; refdyn.py study-dynamics.md):
-- Strictly instrumental wonky UK hip-hop (High Focus / GhostTown style), ZERO VOCALS.
-- Engineered directly beside GhostTown's Fine, Velvet Swamp & Tin Of Worms via tools/refdyn.py:
-  * HUGE BLACK CELLAR SPACE (space >=12dB ~54-66%, p95-p10 ~21-32 dB via gated vinyl cellar air,
-    silent last 12 beats -> -240 dBFS)
-  * ABRUPT MPC CHOKE / RAZOR-GATE MID CUT-OFFS (~48-70/min; r=9..11ms dry choked chops)
-  * DEEP INTRA-BEAT BREATHING (mid hold ~14-30%, low hold ~9-19%, mid beat-depth 12-22 dB,
-    low beat-depth 16-26 dB — short punchy sub thumps & gated drums with hollow void between)
-  * DARK MURKY CELLAR SPECTRUM (centroid ~200-320 Hz, >3 kHz 0.9-2.3%, <120 Hz 64-82%)
-  * CLEAR MULTI-SECTION FORM AT UNIFIED 84 BPM:
-    S1 Intro -> S2a/S2b Sump Pocket A -> S3 Drumless Haunted Cellar -> S4a/S4b Half-Time Eb-Minor
-    Beat-Switch B -> S5a/S5b Sump Pocket A' Reprise -> S6 Power-Cut Coda.
-- Showcases all 5 live z122 engines (carpathia-tarogato & fujara, nile-arghul & kawala,
-  klezmer krekhts, jarocho-marimbol & quijada, jugband stonejug & cigarbox).
+Short dry gates, deep sub, room noise and gaps. Two clocks trade speeds
+in the ten-bar breakdown. Live z150, 288 beats at 80 bpm.
 """
+
 from __future__ import annotations
 
 import json
@@ -51,16 +39,8 @@ def pts_list(pairs: list[tuple[float, float]]) -> list[list]:
 
 
 def build_song() -> dict:
-    # Unified 84 BPM crooked drunk pocket (total 288 beats = ~205.7 s):
-    # S1:  0..24    (6 bars)   — Creeping Dead-Air Intro (quiet warped stabs + void)
-    # S2a: 24..56   (8 bars)   — Sump Pocket A1 (stripped sub + swampkit + tarogato chops)
-    # S2b: 56..88   (8 bars)   — Sump Pocket A2 (full razor flips: virginal + krekhts + arghul + bclar)
-    # S3:  88..128  (10 bars)  — Quiet Drumless Cellar Void (sparse eerie fujara/marimbol/cigarbox drips)
-    # S4a: 128..160 (8 bars)   — Beat-Switch B1 (Eb-minor half-time dustbreak/quijada + Polivoks)
-    # S4b: 160..192 (8 bars)   — Beat-Switch B2 (adds cigarbox/kawala + arghul + bclar + stonejug)
-    # S5a: 192..224 (8 bars)   — Sump Pocket A1' Reprise (stripped heavy slam + dropout)
-    # S5b: 224..256 (8 bars)   — Sump Pocket A2' Full Climax (all razor chops locked in)
-    # S6:  256..288 (8 bars)   — Power-Cut Coda (fading stabs beats 256..276, silent last 12 beats)
+    # Six intro bars, sixteen pocket bars, ten cellar bars, sixteen each of the
+    # half-time switch and reprise, then eight bars for the drop to silence.
     S1 = 0
     S2 = S1 + 24
     S3 = S2 + 64
@@ -69,27 +49,27 @@ def build_song() -> dict:
     S6 = S5 + 64
     END = S6 + 32  # 288 beats
 
-    t_sub = Lane()      # Deep 39-58 Hz GhostTown short-decay sub thumps
-    t_jug = Lane()      # Live z122 jugband stonejug hollow cellar low-thumps
-    t_kick = Lane()     # Dark gated swampkit kick + crisp-dark dry snare (A/A')
-    t_bkit = Lane()     # Half-time heavy dustbreak + quijada beat-switch kit (S4)
-    t_hat = Lane()      # Ultra-sparse dark muted ghost rim/hat ticks (zero constant chatter!)
-    t_marim = Lane()    # Live z122 jarocho-marimbol low hollow wood knocks
-    t_targo = Lane()    # Live z122 carpathia-tarogato dark warped choked reed stabs
-    t_argh = Lane()     # Live z122 nile-arghul bent murky tritone barks
-    t_krek = Lane()     # Live z122 klezmer krekhts weeping crooked minor stabs
-    t_virg = Lane()     # Detuned cellar virginal short haunted chops (S1, S2b, S5b, S6)
-    t_poli = Lane()     # S4 beat-switch dark Polivoks snarl stabs (choked dry!)
-    t_cigar = Lane()    # S4b / S3 jugband cigarbox + nile-kawala warped chops (choked!)
-    t_bclar = Lane()    # Deep subterranean wood-reed bass-clarinet snarl accents
-    t_fuj = Lane()      # S3 / S4b eerie choked high carpathia-fujara cellar ghosts
-    t_void_a = Lane()   # S2/S5 warm dark low-mid vinyl floor (lp 1100Hz)
-    t_void_b = Lane()   # S4 gritty mid-band cassette floor (hp 460Hz, lp 3800Hz)
-    t_void_s = Lane()   # S1/S6 quiet airy cellar mist (hp 1450Hz, lp 5600Hz)
-    t_void_c = Lane()   # S3 dark subterranean low-mid cellar rumble (hp 140Hz, lp 720Hz)
+    t_sub = Lane()
+    t_jug = Lane()
+    t_kick = Lane()
+    t_bkit = Lane()
+    t_hat = Lane()
+    t_marim = Lane()
+    t_targo = Lane()
+    t_argh = Lane()
+    t_krek = Lane()
+    t_virg = Lane()
+    t_poli = Lane()
+    t_cigar = Lane()
+    t_bclar = Lane()
+    t_fuj = Lane()
+    t_void_a = Lane()
+    t_void_b = Lane()
+    t_void_s = Lane()
+    t_void_c = Lane()
 
-    # Broadband dusty vinyl room-floor ONLY under S2, S4, S5 (turns off in S1/S3/S6 for true section contrast
-    # & clean -240 dBFS coda tail, while keeping beat-level noise floor ~-26 dB during active grooves!)
+    # Vinyl under both A sections, cassette under the switch.
+    # Mist frames the intro and coda. The breakdown has a separate rumble.
     for start, bars in [(S2, 16), (S5, 16)]:
         for off in range(0, bars * 4, 8):
             t_void_a.seek(start + off)
@@ -126,7 +106,7 @@ def build_song() -> dict:
             t_kick.add("D2", 0.16, 0.88)
 
     # ------------------------------------------------------------------
-    # SECTION A / A': SUMP POCKET (16 bars split into 8-bar stripped A1 + 8-bar full A2!)
+    # SECTION A / A': SUMP POCKET (16 bars split into 8-bar stripped A1 + 8-bar full A2)
     # ------------------------------------------------------------------
     def write_a_section(start_beat: int, bars: int, is_reprise: bool = False) -> None:
         sub_roots = ["E1", "F1", "Eb1", "G1"]
@@ -134,14 +114,44 @@ def build_song() -> dict:
         a_chords = ["E3,F3,B3", "F3,Ab3,C4", "E3,G3,Bb3", "D#3,F#3,A3"]
         drum_pats = [
             [(0.0, "C2", 0.22, 0.96), (1.64, "C2", 0.18, 0.78), (2.10, "D2", 0.16, 0.96)],
-            [(0.0, "C2", 0.22, 0.94), (0.72, "C2", 0.18, 0.74), (2.12, "D2", 0.16, 0.96), (3.42, "C2", 0.18, 0.82)],
+            [
+                (0.0, "C2", 0.22, 0.94),
+                (0.72, "C2", 0.18, 0.74),
+                (2.12, "D2", 0.16, 0.96),
+                (3.42, "C2", 0.18, 0.82),
+            ],
             [(0.0, "C2", 0.22, 0.96), (2.14, "D2", 0.16, 0.96), (2.86, "C2", 0.18, 0.80)],
-            [(0.0, "C2", 0.22, 0.92), (1.12, "D2", 0.14, 0.76), (1.84, "C2", 0.18, 0.84), (3.12, "D2", 0.16, 0.96)],
-            # Crooked second-half variants (vacuum beat-0 delay, drunk drag snares, asymmetric skips)
-            [(0.42, "C2", 0.22, 0.96), (1.76, "C2", 0.16, 0.80), (2.18, "D2", 0.16, 0.96), (3.62, "C2", 0.16, 0.74)],
-            [(0.0, "C2", 0.22, 0.94), (1.34, "D2", 0.14, 0.74), (2.16, "D2", 0.16, 0.96), (3.24, "C2", 0.18, 0.84)],
-            [(0.0, "C2", 0.22, 0.96), (0.88, "C2", 0.16, 0.78), (2.22, "D2", 0.16, 0.96), (3.48, "D2", 0.14, 0.80)],
-            [(0.0, "C2", 0.22, 0.94), (1.58, "C2", 0.18, 0.84), (2.74, "D2", 0.16, 0.96), (3.56, "C2", 0.16, 0.82)],
+            [
+                (0.0, "C2", 0.22, 0.92),
+                (1.12, "D2", 0.14, 0.76),
+                (1.84, "C2", 0.18, 0.84),
+                (3.12, "D2", 0.16, 0.96),
+            ],
+            # Second-half variants delay the downbeat and drag the snare.
+            [
+                (0.42, "C2", 0.22, 0.96),
+                (1.76, "C2", 0.16, 0.80),
+                (2.18, "D2", 0.16, 0.96),
+                (3.62, "C2", 0.16, 0.74),
+            ],
+            [
+                (0.0, "C2", 0.22, 0.94),
+                (1.34, "D2", 0.14, 0.74),
+                (2.16, "D2", 0.16, 0.96),
+                (3.24, "C2", 0.18, 0.84),
+            ],
+            [
+                (0.0, "C2", 0.22, 0.96),
+                (0.88, "C2", 0.16, 0.78),
+                (2.22, "D2", 0.16, 0.96),
+                (3.48, "D2", 0.14, 0.80),
+            ],
+            [
+                (0.0, "C2", 0.22, 0.94),
+                (1.58, "C2", 0.18, 0.84),
+                (2.74, "D2", 0.16, 0.96),
+                (3.56, "C2", 0.16, 0.82),
+            ],
         ]
         sub_pats = [
             [(0.0, 0.70, 0.96), (1.64, 0.54, 0.88)],
@@ -158,7 +168,7 @@ def build_song() -> dict:
             m4 = bar % 4
             m8 = bar % 8
             root = sub_roots[m4]
-            full_half = (bar >= 8)
+            full_half = bar >= 8
             is_drop = (bar == 7) or (bar == bars - 1)
             if not is_drop:
                 pat_idx = (m8 + (4 if is_reprise else 0)) % 8
@@ -170,7 +180,11 @@ def build_song() -> dict:
                     p_sub = sub_hi[m4] if (full_half and idx_s >= 1 and m4 in (1, 2, 3)) else root
                     t_sub.add(p_sub, d, v)
                 if full_half:
-                    hat_offs = [(0.56, 0.74), (2.68, 0.78)] if m4 % 2 == 0 else [(1.28, 0.74), (3.62, 0.68)]
+                    hat_offs = (
+                        [(0.56, 0.74), (2.68, 0.78)]
+                        if m4 % 2 == 0
+                        else [(1.28, 0.74), (3.62, 0.68)]
+                    )
                 else:
                     hat_offs = [(2.68, 0.66)] if m4 % 2 == 0 else [(1.28, 0.64)]
                 for off, v in hat_offs:
@@ -186,8 +200,8 @@ def build_song() -> dict:
                 t_sub.seek(b0)
                 t_sub.add(root, 0.38, 0.94)
 
-            # A1 (bars 0..7): stark tarogato + sparse virginal single-chops;
-            # A2 (bars 8..15): full stacked razor flips (double virginal + krekhts + arghul + bclar)!
+            # Sparse bow and virginal strokes in the first half.
+            # Add short opposing chops and bass clarinet in the second.
             ch = a_chords[m4]
             chop_off = 0.06 if m4 % 2 == 0 else 0.38
             if full_half or (bar % 2 == 0):
@@ -198,12 +212,20 @@ def build_song() -> dict:
                 t_virg.add(a_chords[(m4 + 1) % 4], 0.26, 0.80)
 
             if not is_drop:
-                t_off = (2.36 if m4 % 2 == 0 else 2.62) if is_reprise else (2.52 if m4 % 2 == 0 else 2.24)
+                t_off = (
+                    (2.36 if m4 % 2 == 0 else 2.62)
+                    if is_reprise
+                    else (2.52 if m4 % 2 == 0 else 2.24)
+                )
                 t_targo.seek(b0 + t_off)
                 if is_reprise and full_half:
                     org_p = ["B4,F5", "C5,Gb5", "Bb4,F5", "A4,E5"][m4]
                 else:
-                    org_p = (["B4,E5", "C5,F5", "Bb4,E5", "A4,Eb5"] if full_half else ["B4", "C5", "Bb4", "A4"])[m4]
+                    org_p = (
+                        ["B4,E5", "C5,F5", "Bb4,E5", "A4,Eb5"]
+                        if full_half
+                        else ["B4", "C5", "Bb4", "A4"]
+                    )[m4]
                 t_targo.add(org_p, 0.30, 0.90 if full_half else 0.80)
             else:
                 t_targo.seek(b0 + 2.20)
@@ -211,7 +233,11 @@ def build_song() -> dict:
 
             if full_half and bar % 2 == 1 and not is_drop:
                 idx_k = (bar // 2) % 4
-                k_pairs = [("G5", "F#5"), ("F5", "E5"), ("C5", "B4"), ("Bb5", "A5")] if is_reprise else [("F5", "E5"), ("E5", "Eb5"), ("Bb4", "A4"), ("G5", "F5")]
+                k_pairs = (
+                    [("G5", "F#5"), ("F5", "E5"), ("C5", "B4"), ("Bb5", "A5")]
+                    if is_reprise
+                    else [("F5", "E5"), ("E5", "Eb5"), ("Bb4", "A4"), ("G5", "F5")]
+                )
                 p1, p2 = k_pairs[idx_k]
                 t_krek.seek(b0 + (3.06 if is_reprise else 3.16))
                 t_krek.add(p1, 0.18, 0.86 if is_reprise else 0.80)
@@ -220,7 +246,11 @@ def build_song() -> dict:
 
             if full_half and bar % 2 == 0 and not is_drop:
                 idx_a = (bar // 2) % 4
-                a_pairs = [("C5", "B4"), ("G4", "F#4"), ("Bb4", "A4"), ("F4", "E4")] if is_reprise else [("Bb4", "A4"), ("F4", "E4"), ("G4", "F#4"), ("E4", "Eb4")]
+                a_pairs = (
+                    [("C5", "B4"), ("G4", "F#4"), ("Bb4", "A4"), ("F4", "E4")]
+                    if is_reprise
+                    else [("Bb4", "A4"), ("F4", "E4"), ("G4", "F#4"), ("E4", "Eb4")]
+                )
                 p1, p2 = a_pairs[idx_a]
                 t_argh.seek(b0 + (2.94 if is_reprise else 3.04))
                 t_argh.add(p1, 0.18, 0.86 if is_reprise else 0.80)
@@ -234,8 +264,25 @@ def build_song() -> dict:
     write_a_section(S2, 16, is_reprise=False)
 
     # ------------------------------------------------------------------
-    # S3: QUIET 10-BAR DRUMLESS HAUNTED CELLAR BREAKDOWN (TRUE DYNAMIC VALLEY!)
+    # S3: ten bars in the cellar.
     # ------------------------------------------------------------------
+    # Each 20-beat pass starts with the two clocks striking together.
+    # They trade periods at the second meeting, keeping the pitches on their sides.
+    def clocks(lane: Lane, high: bool) -> None:
+        pitches = (
+            ("Ab5", "Gb5", "D5", "Eb5", "C6", "Gb5", "Eb5", "D5", "Ab5")
+            if high
+            else ("Ab3", "Gb3", "Db3", "Eb3", "Gb3", "B2", "F3", "C3", "Ab3")
+        )
+        periods = (4, 5) if high else (5, 4)
+        notes = iter(pitches)
+        for half, period in enumerate(periods):
+            for offset in range(0, 20, period):
+                lane.seek(S3 + half * 20 + 1.5 + offset)
+                velocity = 0.68 if offset == 0 else (0.52 if high else 0.56)
+                lane.add(next(notes), 0.21 if high else 0.32, velocity)
+
+    clocks(t_fuj, high=True)
     s3_subs = ["Ab1", "E1", "D1", "Gb1", "E1"]
     for bar in range(10):
         b0 = S3 + bar * 4
@@ -247,9 +294,6 @@ def build_song() -> dict:
         if bar % 2 == 1 and bar < 9:
             t_targo.seek(b0 + 0.88)
             t_targo.add(["Eb4", "Bb4", "Ab4", "F4"][bar // 2], 0.30, 0.48)
-        if bar in (1, 2, 4, 6, 7):
-            t_fuj.seek(b0 + (1.62 if bar in (1, 4, 7) else 2.48))
-            t_fuj.add({1: "Ab5", 2: "Gb5", 4: "D5", 6: "Eb5", 7: "C6"}[bar], 0.34, 0.66)
         if bar in (2, 6):
             t_bclar.seek(b0 + 1.44)
             t_bclar.add("E2" if bar == 2 else "Bb2", 0.30, 0.58)
@@ -259,15 +303,12 @@ def build_song() -> dict:
         if bar in (5, 8):
             t_krek.seek(b0 + 1.18)
             t_krek.add("F5" if bar == 5 else "Eb5", 0.24, 0.54)
-        if bar == 8:
-            t_fuj.seek(b0 + 2.40)
-            t_fuj.add("Gb5", 0.34, 0.64)
         if bar == 9:
             t_bkit.seek(b0 + 3.16)
             t_bkit.add("D2", 0.16, 0.90)
 
     # ------------------------------------------------------------------
-    # S4: SECTION B HALF-TIME SKULL-CRUSHER BEAT-SWITCH (16 bars = B1 stripped + B2 full!)
+    # S4: SECTION B HALF-TIME SKULL-CRUSHER BEAT-SWITCH (16 bars = B1 stripped + B2 full)
     # ------------------------------------------------------------------
     b_roots = ["C2", "Db2", "F#1", "Ab1"]
     b_chords = ["C4,Eb4,Gb4", "Db4,F4,Ab4", "C4,Gb4,Ab4", "Eb4,Gb4,C5"]
@@ -275,13 +316,33 @@ def build_song() -> dict:
         b0 = S4 + bar * 4
         m4 = bar % 4
         root = b_roots[m4]
-        full_half = (bar >= 8)
+        full_half = bar >= 8
         is_drop = (bar == 7) or (bar == 15)
         bkit_bars = [
-            [(0.0, "C2", 0.22, 0.96), (1.24, "D2", 0.14, 0.76), (1.84, "C2", 0.18, 0.86), (2.88, "D2", 0.18, 0.96)],
-            [(0.0, "C2", 0.22, 0.94), (0.86, "C2", 0.16, 0.74), (2.14, "D2", 0.18, 0.96), (3.44, "C2", 0.16, 0.82)],
-            [(0.34, "C2", 0.22, 0.96), (1.52, "D2", 0.14, 0.78), (2.86, "D2", 0.18, 0.96), (3.58, "C2", 0.16, 0.78)],
-            [(0.0, "C2", 0.22, 0.94), (1.16, "C2", 0.18, 0.84), (2.64, "D2", 0.18, 0.96), (3.40, "D2", 0.14, 0.84)],
+            [
+                (0.0, "C2", 0.22, 0.96),
+                (1.24, "D2", 0.14, 0.76),
+                (1.84, "C2", 0.18, 0.86),
+                (2.88, "D2", 0.18, 0.96),
+            ],
+            [
+                (0.0, "C2", 0.22, 0.94),
+                (0.86, "C2", 0.16, 0.74),
+                (2.14, "D2", 0.18, 0.96),
+                (3.44, "C2", 0.16, 0.82),
+            ],
+            [
+                (0.34, "C2", 0.22, 0.96),
+                (1.52, "D2", 0.14, 0.78),
+                (2.86, "D2", 0.18, 0.96),
+                (3.58, "C2", 0.16, 0.78),
+            ],
+            [
+                (0.0, "C2", 0.22, 0.94),
+                (1.16, "C2", 0.18, 0.84),
+                (2.64, "D2", 0.18, 0.96),
+                (3.40, "D2", 0.14, 0.84),
+            ],
         ]
         bsub_bars = [
             [(0.0, 0.66, 0.92), (1.84, 0.44, 0.82)],
@@ -320,7 +381,7 @@ def build_song() -> dict:
             t_jug.seek(b0 + 3.44)
             t_jug.add("C2" if bar == 7 else "E2", 0.16, 0.92)
 
-        # Contrasting C-minor / F#-tritone double-choked industrial flips (stops at beat 190 for 2-beat breath!)
+        # C minor and tritone chops leave a breath before the reprise.
         if bar < 15:
             t_cigar.seek(b0 + 0.12)
             t_cigar.add(b_chords[m4], 0.26, 0.94)
@@ -330,7 +391,15 @@ def build_song() -> dict:
                 t_poli.seek(b0 + 0.04)
                 t_poli.add(["C2", "Db2", "F#2", "Ab2"][m4], 0.20, 0.96)
                 t_poli.seek(b0 + (2.18 if full_half else 2.26))
-                t_poli.add((["Gb4", "Ab3", "C4", "Db4"] if (full_half and m4 in (0, 2)) else ["Gb3", "Ab3", "C3", "Db3"])[m4], 0.26, 0.94)
+                t_poli.add(
+                    (
+                        ["Gb4", "Ab3", "C4", "Db4"]
+                        if (full_half and m4 in (0, 2))
+                        else ["Gb3", "Ab3", "C3", "Db3"]
+                    )[m4],
+                    0.26,
+                    0.94,
+                )
             if full_half and bar % 2 == 0 and not is_drop:
                 t_fuj.seek(b0 + 3.36)
                 t_fuj.add(["Gb5", "Ab5", "C5", "Eb5"][(bar // 2) % 4], 0.24, 0.90)
@@ -344,7 +413,7 @@ def build_song() -> dict:
     write_a_section(S5, 16, is_reprise=True)
 
     # ------------------------------------------------------------------
-    # S6: POWER-CUT CODA (8 bars — quiet dying stabs beats 256..274, silent last 14 beats!)
+    # S6: POWER-CUT CODA (8 bars — quiet dying stabs beats 256..274, silent last 14 beats)
     # ------------------------------------------------------------------
     for bar in range(5):
         b0 = S6 + bar * 4
@@ -360,7 +429,7 @@ def build_song() -> dict:
 
     t_sub.seek(END)
 
-    # 19th track: dark haunted burma-kyiwaing + tsonga-mbila sump-echo voice (880 Hz cellar LP, evolving bar patterns)
+    # Low-passed answer to the left-hand clock.
     t_sumpecho = Lane()
     # S1 (0..24b, creeping dead-air intro): 2 murky gong-calabash knocks
     t_sumpecho.seek(S1 + 7.5)
@@ -380,14 +449,7 @@ def build_song() -> dict:
         for off, pt, d, v in s2_pats[(bar // 2) % 5]:
             t_sumpecho.seek(b0 + off)
             t_sumpecho.add(pt, d, v)
-    # S3 (88..128b, 10 bars, drumless haunted cellar void): sparse eerie 5-beat cellar drips
-    s3_notes = ["C3", "Gb3", "Db3", "Eb3", "Ab3", "B2", "F3"]
-    for k in range(7):
-        b0 = S3 + 2.5 + k * 5.0
-        if b0 + 0.4 > S4 - 1.5:
-            break
-        t_sumpecho.seek(b0)
-        t_sumpecho.add(s3_notes[k % len(s3_notes)], 0.36, 0.62 if k % 2 == 0 else 0.54)
+    clocks(t_sumpecho, high=False)
     # S4 (128..192b, 16 bars, Eb-minor half-time beat-switch): alternating dark syncopated chops
     s4_pats = [
         [(1.50, "Eb3,Bb3", 0.32, 0.80), (3.25, "Gb3", 0.28, 0.74)],
@@ -423,10 +485,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t7 v36 on live z149 (pin 772f42f4): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z149 ensembles — rapanui, khmu, and palau (all 15/15 modes) — "
-            "with calibrated khmu-* library extends razor-choked through warpedvinyl, genloss, and "
-            "cassette404 with zero vocals and zero legacy z148 layers."
+            "Crooked Wax t7 v37 on z150 pin 491252fc. Two cellar clocks meet at 89.5 "
+            "and 109.5 beats. The high chop on the left and the muffled right answer "
+            "trade four- and five-beat pulses. Instrumental UK hip-hop, fifteen Chamorro, "
+            "Makonde and Selkup modes with five Makonde gains before the track effects."
         ),
         "event_stable": True,
         "tempo": [
@@ -454,23 +516,47 @@ def build_song() -> dict:
                 "score": t_sub.finish(),
             },
             {
-                "name": "sump-rapanui-keho-khmu-klo-thump",
-                "gain": "-5.6dB",
+                "name": "sump-chamorro-haggan-makonde-lipiko-thump",
+                "gain": "-3.6dB",
                 "pan": -0.06,
                 "patch": {
-                    "extends": "khmu-klo",
+                    "extends": "makonde-lipiko",
                     "synth": {
                         "layers": [
-                            {"type": "rapanui", "level": 0.70, "rapanui": {"kind": "keho", "orongo": 0.48, "sustain": 0.26, "spread": 0.20, "rapanui": 0.50, "bite": 0.48, "tapati": 0.54}},
-                            {"type": "khmu", "level": 0.42, "khmu": {"kind": "klo", "luang": 0.28, "sustain": 0.24, "spread": 0.28, "khmu": 0.50, "namtha": 0.56, "bite": 0.46}},
+                            {
+                                "type": "chamorro",
+                                "level": 0.70,
+                                "chamorro": {
+                                    "kind": "haggan",
+                                    "hagatna": 0.48,
+                                    "sustain": 0.26,
+                                    "spread": 0.20,
+                                    "chamorro": 0.50,
+                                    "bite": 0.48,
+                                    "latte": 0.54,
+                                },
+                            },
+                            {
+                                "type": "makonde",
+                                "level": 0.42,
+                                "makonde": {
+                                    "kind": "lipiko",
+                                    "mueda": 0.28,
+                                    "sustain": 0.24,
+                                    "spread": 0.28,
+                                    "makonde": 0.50,
+                                    "ruvuma": 0.56,
+                                    "bite": 0.46,
+                                },
+                            },
                         ],
                         "amp": "a=4ms d=60ms s=0.48 r=10ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=85Hz",
-                        "filter kind=lp cutoff=660Hz",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=85Hz",
+                    "filter kind=lp cutoff=660Hz",
+                ],
                 "score": t_jug.finish(),
             },
             # --- 2. DARK GATED CROOKED BOOM-BAP DRUMS (S2/S5) & S4 HALF-TIME BEAT-SWITCH KIT ---
@@ -480,30 +566,66 @@ def build_song() -> dict:
                 "pan": 0.0,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cratekit",
-                            "cratekit": {"kind": "swampkit", "room": 0.22, "sub": 0.66, "spread": 0.18, "grit": 0.34, "tune": 0.40, "snap": 0.80},
-                        }],
+                        "layers": [
+                            {
+                                "type": "cratekit",
+                                "cratekit": {
+                                    "kind": "swampkit",
+                                    "room": 0.22,
+                                    "sub": 0.66,
+                                    "spread": 0.18,
+                                    "grit": 0.34,
+                                    "tune": 0.40,
+                                    "snap": 0.80,
+                                },
+                            }
+                        ],
                         "amp": "a=1ms d=58ms s=0.32 r=9ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=48Hz",
                         "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
                         "filter kind=lp cutoff=8500Hz",
-                        "heatbox kind=otoboum drive=0.52 cutoff=0.68 env_amt=0.38 res=0.26 spread=0.14 mix=0.46",
+                        (
+                            "heatbox kind=otoboum drive=0.52 cutoff=0.68 "
+                            "env_amt=0.38 res=0.26 spread=0.14 mix=0.46"
+                        ),
                     ],
                 },
                 "score": t_kick.finish(),
             },
             {
-                "name": "sump-bkit-dustbreak-tjukul",
+                "name": "sump-bkit-dustbreak-selkup-pyngyr",
                 "gain": "+2.4dB",
                 "pan": 0.02,
                 "patch": {
                     "synth": {
                         "layers": [
-                            {"type": "cratekit", "cratekit": {"kind": "dustbreak", "room": 0.24, "sub": 0.64, "spread": 0.22, "grit": 0.34, "tune": 0.38, "snap": 0.78}},
-                            {"type": "palau", "level": 0.38, "palau": {"kind": "ngal", "koror": 0.28, "sustain": 0.30, "spread": 0.44, "palau": 0.50, "bite": 0.46, "ngloik": 0.56}},
+                            {
+                                "type": "cratekit",
+                                "cratekit": {
+                                    "kind": "dustbreak",
+                                    "room": 0.24,
+                                    "sub": 0.64,
+                                    "spread": 0.22,
+                                    "grit": 0.34,
+                                    "tune": 0.38,
+                                    "snap": 0.78,
+                                },
+                            },
+                            {
+                                "type": "selkup",
+                                "level": 0.38,
+                                "selkup": {
+                                    "kind": "pyngyr",
+                                    "narym": 0.28,
+                                    "sustain": 0.30,
+                                    "spread": 0.44,
+                                    "selkup": 0.50,
+                                    "bite": 0.46,
+                                    "kolpashevo": 0.56,
+                                },
+                            },
                         ],
                         "amp": "a=1ms d=56ms s=0.30 r=9ms",
                     },
@@ -511,7 +633,10 @@ def build_song() -> dict:
                         "filter kind=hp cutoff=48Hz",
                         "filter kind=peak cutoff=105Hz q=1.20 gain=-3.2dB",
                         "filter kind=lp cutoff=8500Hz",
-                        "heatbox kind=analogheat drive=0.50 cutoff=0.66 env_amt=0.36 res=0.28 spread=0.18 mix=0.44",
+                        (
+                            "heatbox kind=analogheat drive=0.50 cutoff=0.66 "
+                            "env_amt=0.36 res=0.28 spread=0.18 mix=0.44"
+                        ),
                     ],
                 },
                 "score": t_bkit.finish(),
@@ -522,174 +647,393 @@ def build_song() -> dict:
                 "pan": 0.14,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "cratekit",
-                            "cratekit": {"kind": "dustbreak", "room": 0.18, "sub": 0.16, "spread": 0.28, "grit": 0.36, "tune": 0.60, "snap": 0.86},
-                        }],
+                        "layers": [
+                            {
+                                "type": "cratekit",
+                                "cratekit": {
+                                    "kind": "dustbreak",
+                                    "room": 0.18,
+                                    "sub": 0.16,
+                                    "spread": 0.28,
+                                    "grit": 0.36,
+                                    "tune": 0.60,
+                                    "snap": 0.86,
+                                },
+                            }
+                        ],
                         "amp": "a=1ms d=55ms s=0.35 r=12ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=520Hz",
                         "filter kind=lp cutoff=12500Hz",
-                        "lofibox kind=sp303 wobble=0.22 age=0.46 tone=0.72 noise=0.0 spread=0.24 mix=0.46",
+                        (
+                            "lofibox kind=sp303 wobble=0.22 age=0.46 tone=0.72 "
+                            "noise=0.0 spread=0.24 mix=0.46"
+                        ),
                     ],
                 },
                 "score": t_hat.finish(),
             },
             {
-                "name": "sump-rapanui-upah-khmu-pih-knock",
-                "gain": "-5.2dB",
+                "name": "sump-chamorro-kaskabet-makonde-chipekwa-knock",
+                "gain": "-1.8dB",
                 "pan": -0.18,
                 "patch": {
-                    "extends": "khmu-pih",
+                    "extends": "makonde-chipekwa",
                     "synth": {
                         "layers": [
-                            {"type": "rapanui", "level": 0.64, "rapanui": {"kind": "upah", "orongo": 0.46, "sustain": 0.26, "spread": 0.38, "rapanui": 0.50, "bite": 0.46, "tapati": 0.52}},
-                            {"type": "khmu", "level": 0.42, "khmu": {"kind": "pih", "luang": 0.28, "sustain": 0.24, "spread": 0.42, "khmu": 0.50, "namtha": 0.54, "bite": 0.48}},
+                            {
+                                "type": "chamorro",
+                                "level": 0.64,
+                                "chamorro": {
+                                    "kind": "kaskabet",
+                                    "hagatna": 0.46,
+                                    "sustain": 0.26,
+                                    "spread": 0.38,
+                                    "chamorro": 0.50,
+                                    "bite": 0.46,
+                                    "latte": 0.52,
+                                },
+                            },
+                            {
+                                "type": "makonde",
+                                "level": 0.42,
+                                "makonde": {
+                                    "kind": "chipekwa",
+                                    "mueda": 0.28,
+                                    "sustain": 0.24,
+                                    "spread": 0.42,
+                                    "makonde": 0.50,
+                                    "ruvuma": 0.54,
+                                    "bite": 0.48,
+                                },
+                            },
                         ],
                         "amp": "a=2ms d=60ms s=0.46 r=10ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=340Hz",
-                        "filter kind=lp cutoff=2200Hz",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=340Hz",
+                    "filter kind=lp cutoff=2200Hz",
+                ],
                 "score": t_marim.finish(),
             },
-            # --- 3. RAZOR-CHOKED WONKY DARK SAMPLE FLIPS (r=9..11ms, ZERO REVERB WASH!) ---
+            # --- 3. RAZOR-CHOKED WONKY DARK SAMPLE FLIPS (r=9..11ms, ZERO REVERB WASH) ---
             {
                 "name": "razor-virginal-warpedchop",
                 "gain": "-3.8dB",
                 "pan": -0.22,
-                "auto": {"ql": {"points": pts_list([(0, 0.42), (64, 0.76), (128, 0.34), (192, 0.72), (272, 0.36)])}},
+                "auto": {
+                    "ql": {
+                        "points": pts_list(
+                            [(0, 0.42), (64, 0.76), (128, 0.34), (192, 0.72), (272, 0.36)]
+                        )
+                    }
+                },
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "earlykeys",
-                            "earlykeys": {
-                                "kind": "virginal", "case_wood": 0.74, "room": 0.16, "spread": 0.52,
-                                "quill": {"value": 0.38, "mod": [{"src": "auto.ql", "amount": 0.40}]},
-                                "choir": 0.58, "damp": 0.32,
-                            },
-                        }],
+                        "layers": [
+                            {
+                                "type": "earlykeys",
+                                "earlykeys": {
+                                    "kind": "virginal",
+                                    "case_wood": 0.74,
+                                    "room": 0.16,
+                                    "spread": 0.52,
+                                    "quill": {
+                                        "value": 0.38,
+                                        "mod": [{"src": "auto.ql", "amount": 0.40}],
+                                    },
+                                    "choir": 0.58,
+                                    "damp": 0.32,
+                                },
+                            }
+                        ],
                         "amp": "a=2ms d=110ms s=0.90 r=9ms",
                     },
                     "fx": [
                         "filter kind=hp cutoff=360Hz",
                         "filter kind=lp cutoff=5200Hz",
-                        "crushbox kind=biscuit bits=0.46 downsample=0.28 tone=0.60 drive=0.44 spread=0.42 mix=0.42",
-                        "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.60 noise=0.0 spread=0.48 mix=0.68",
+                        (
+                            "crushbox kind=biscuit bits=0.46 downsample=0.28 "
+                            "tone=0.60 drive=0.44 spread=0.42 mix=0.42"
+                        ),
+                        (
+                            "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.60 "
+                            "noise=0.0 spread=0.48 mix=0.68"
+                        ),
                         "filter kind=hp cutoff=380Hz",
                     ],
                 },
                 "score": t_virg.finish(),
             },
             {
-                "name": "razor-khmu-hroong-rapanui-kauaha-choke",
-                "gain": "-5.2dB",
+                "name": "razor-makonde-njuga-chamorro-belembao-choke",
+                "gain": "-2.2dB",
                 "pan": 0.22,
-                "auto": {"bl": {"points": pts_list([(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)])}},
+                "auto": {
+                    "bl": {
+                        "points": pts_list(
+                            [(0, 0.35), (64, 0.82), (128, 0.30), (224, 0.82), (272, 0.40)]
+                        )
+                    }
+                },
                 "patch": {
-                    "extends": "khmu-hroong",
+                    "extends": "makonde-njuga",
                     "synth": {
                         "layers": [
-                            {"type": "khmu", "level": 0.60, "khmu": {"kind": "hroong", "luang": 0.30, "sustain": 0.50, "spread": 0.46, "khmu": {"value": 0.44, "mod": [{"src": "auto.bl", "amount": 0.24}]}, "namtha": 0.54, "bite": 0.42}},
-                            {"type": "rapanui", "level": 0.44, "rapanui": {"kind": "kauaha", "orongo": 0.30, "sustain": 0.48, "spread": 0.46, "rapanui": 0.46, "bite": 0.42, "tapati": 0.54}},
+                            {
+                                "type": "makonde",
+                                "level": 0.60,
+                                "makonde": {
+                                    "kind": "njuga",
+                                    "mueda": 0.30,
+                                    "sustain": 0.50,
+                                    "spread": 0.46,
+                                    "makonde": {
+                                        "value": 0.44,
+                                        "mod": [{"src": "auto.bl", "amount": 0.24}],
+                                    },
+                                    "ruvuma": 0.54,
+                                    "bite": 0.42,
+                                },
+                            },
+                            {
+                                "type": "chamorro",
+                                "level": 0.44,
+                                "chamorro": {
+                                    "kind": "belembao",
+                                    "hagatna": 0.30,
+                                    "sustain": 0.48,
+                                    "spread": 0.46,
+                                    "chamorro": 0.46,
+                                    "bite": 0.42,
+                                    "latte": 0.54,
+                                },
+                            },
                         ],
                         "amp": "a=3ms d=135ms s=0.92 r=62ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=2250Hz",
-                        "lofibox kind=genloss wobble=0.80 age=0.54 tone=0.44 noise=0.0 spread=0.46 mix=0.68",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=360Hz",
+                    "filter kind=lp cutoff=2250Hz",
+                    (
+                        "lofibox kind=genloss wobble=0.80 age=0.54 tone=0.44 "
+                        "noise=0.0 spread=0.46 mix=0.68"
+                    ),
+                ],
                 "score": t_targo.finish(),
             },
             {
-                "name": "razor-khmu-daaw-palau-chelbacheb-ghost",
-                "gain": "-4.8dB",
-                "pan": -0.24,
+                "name": "razor-makonde-mkulungwa-selkup-taz-ghost",
+                "gain": "-2.6dB",
+                "pan": -0.59,
                 "patch": {
-                    "extends": "khmu-daaw",
+                    "extends": "makonde-mkulungwa",
                     "synth": {
                         "layers": [
-                            {"type": "khmu", "level": 0.60, "khmu": {"kind": "daaw", "luang": 0.30, "sustain": 0.50, "spread": 0.50, "khmu": 0.46, "namtha": 0.54, "bite": 0.42}},
-                            {"type": "palau", "level": 0.44, "palau": {"kind": "chelbacheb", "koror": 0.30, "sustain": 0.48, "spread": 0.50, "palau": 0.46, "bite": 0.42, "ngloik": 0.54}},
+                            {
+                                "type": "makonde",
+                                "level": 0.60,
+                                "makonde": {
+                                    "kind": "mkulungwa",
+                                    "mueda": 0.30,
+                                    "sustain": 0.50,
+                                    "spread": 0.50,
+                                    "makonde": 0.46,
+                                    "ruvuma": 0.54,
+                                    "bite": 0.42,
+                                },
+                            },
+                            {
+                                "type": "selkup",
+                                "level": 0.44,
+                                "selkup": {
+                                    "kind": "taz",
+                                    "narym": 0.30,
+                                    "sustain": 0.48,
+                                    "spread": 0.50,
+                                    "selkup": 0.46,
+                                    "bite": 0.42,
+                                    "kolpashevo": 0.54,
+                                },
+                            },
                         ],
                         "amp": "a=4ms d=140ms s=0.88 r=62ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=380Hz",
-                        "filter kind=lp cutoff=2250Hz",
-                        "lofibox kind=warpedvinyl wobble=0.82 age=0.56 tone=0.44 noise=0.0 spread=0.50 mix=0.66",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=380Hz",
+                    "filter kind=lp cutoff=2250Hz",
+                    (
+                        "lofibox kind=warpedvinyl wobble=0.82 age=0.56 tone=0.44 "
+                        "noise=0.0 spread=0.50 mix=0.66"
+                    ),
+                ],
                 "score": t_fuj.finish(),
             },
             {
-                "name": "razor-khmu-pih-rapanui-hio-bark",
+                "name": "razor-makonde-chipekwa-chamorro-kulu-bark",
                 "gain": "-4.8dB",
-                "pan": -0.20,
-                "auto": {"ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}},
+                "pan": -0.2,
+                "auto": {
+                    "ch": {"points": pts_list([(0, 0.38), (80, 0.80), (160, 0.42), (248, 0.84)])}
+                },
                 "patch": {
-                    "extends": "khmu-pih",
+                    "extends": "makonde-chipekwa",
                     "synth": {
                         "layers": [
-                            {"type": "khmu", "level": 0.60, "khmu": {"kind": "pih", "luang": 0.28, "sustain": 0.46, "spread": 0.48, "khmu": {"value": 0.44, "mod": [{"src": "auto.ch", "amount": 0.24}]}, "namtha": 0.56, "bite": 0.44}},
-                            {"type": "rapanui", "level": 0.44, "rapanui": {"kind": "hio", "orongo": 0.28, "sustain": 0.44, "spread": 0.48, "rapanui": 0.46, "bite": 0.44, "tapati": 0.54}},
+                            {
+                                "type": "makonde",
+                                "level": 0.60,
+                                "makonde": {
+                                    "kind": "chipekwa",
+                                    "mueda": 0.28,
+                                    "sustain": 0.46,
+                                    "spread": 0.48,
+                                    "makonde": {
+                                        "value": 0.44,
+                                        "mod": [{"src": "auto.ch", "amount": 0.24}],
+                                    },
+                                    "ruvuma": 0.56,
+                                    "bite": 0.44,
+                                },
+                            },
+                            {
+                                "type": "chamorro",
+                                "level": 0.44,
+                                "chamorro": {
+                                    "kind": "kulu",
+                                    "hagatna": 0.28,
+                                    "sustain": 0.44,
+                                    "spread": 0.48,
+                                    "chamorro": 0.46,
+                                    "bite": 0.44,
+                                    "latte": 0.54,
+                                },
+                            },
                         ],
                         "amp": "a=3ms d=130ms s=0.88 r=62ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=2250Hz",
-                        "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.44 noise=0.0 spread=0.48 mix=0.66",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=360Hz",
+                    "filter kind=lp cutoff=2250Hz",
+                    (
+                        "lofibox kind=warpedvinyl wobble=0.84 age=0.54 tone=0.44 "
+                        "noise=0.0 spread=0.48 mix=0.66"
+                    ),
+                ],
                 "score": t_argh.finish(),
             },
             {
-                "name": "razor-palau-olai-khmu-teung-sob",
-                "gain": "-5.4dB",
+                "name": "razor-selkup-shur-makonde-dimbila-sob",
+                "gain": "-0.2dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "khmu-teung",
+                    "extends": "makonde-dimbila",
                     "synth": {
                         "layers": [
-                            {"type": "palau", "level": 0.56, "palau": {"kind": "olai", "koror": 0.30, "sustain": 0.48, "spread": 0.48, "palau": 0.46, "bite": 0.44, "ngloik": 0.52}},
-                            {"type": "khmu", "level": 0.44, "khmu": {"kind": "teung", "luang": 0.30, "sustain": 0.46, "spread": 0.48, "khmu": 0.46, "namtha": 0.52, "bite": 0.44}},
+                            {
+                                "type": "selkup",
+                                "level": 0.56,
+                                "selkup": {
+                                    "kind": "shur",
+                                    "narym": 0.30,
+                                    "sustain": 0.48,
+                                    "spread": 0.48,
+                                    "selkup": 0.46,
+                                    "bite": 0.44,
+                                    "kolpashevo": 0.52,
+                                },
+                            },
+                            {
+                                "type": "makonde",
+                                "level": 0.44,
+                                "makonde": {
+                                    "kind": "dimbila",
+                                    "mueda": 0.30,
+                                    "sustain": 0.46,
+                                    "spread": 0.48,
+                                    "makonde": 0.46,
+                                    "ruvuma": 0.52,
+                                    "bite": 0.44,
+                                },
+                            },
                         ],
                         "amp": "a=3ms d=130ms s=0.90 r=62ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=2200Hz",
-                        "djfx kind=cassette404 depth=0.60 rate=0.44 tone=0.44 drive=0.38 spread=0.44 mix=0.58",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=360Hz",
+                    "filter kind=lp cutoff=2200Hz",
+                    (
+                        "djfx kind=cassette404 depth=0.60 rate=0.44 tone=0.44 "
+                        "drive=0.38 spread=0.44 mix=0.58"
+                    ),
+                ],
                 "score": t_krek.finish(),
             },
             {
-                "name": "razor-khmu-teung-rapanui-maea-palau-tumd",
-                "gain": "-4.2dB",
+                "name": "razor-makonde-dimbila-chamorro-piao-selkup-tyldy",
+                "gain": "+1.0dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "khmu-teung",
+                    "extends": "makonde-dimbila",
                     "synth": {
                         "layers": [
-                            {"type": "khmu", "level": 0.50, "khmu": {"kind": "teung", "luang": 0.28, "sustain": 0.44, "spread": 0.48, "khmu": 0.46, "namtha": 0.54, "bite": 0.44}},
-                            {"type": "rapanui", "level": 0.38, "rapanui": {"kind": "maea", "orongo": 0.28, "sustain": 0.44, "spread": 0.48, "rapanui": 0.46, "bite": 0.44, "tapati": 0.54}},
-                            {"type": "palau", "level": 0.24, "palau": {"kind": "tumd", "koror": 0.28, "sustain": 0.42, "spread": 0.48, "palau": 0.44, "bite": 0.42, "ngloik": 0.54}},
+                            {
+                                "type": "makonde",
+                                "level": 0.50,
+                                "makonde": {
+                                    "kind": "dimbila",
+                                    "mueda": 0.28,
+                                    "sustain": 0.44,
+                                    "spread": 0.48,
+                                    "makonde": 0.46,
+                                    "ruvuma": 0.54,
+                                    "bite": 0.44,
+                                },
+                            },
+                            {
+                                "type": "chamorro",
+                                "level": 0.38,
+                                "chamorro": {
+                                    "kind": "piao",
+                                    "hagatna": 0.28,
+                                    "sustain": 0.44,
+                                    "spread": 0.48,
+                                    "chamorro": 0.46,
+                                    "bite": 0.44,
+                                    "latte": 0.54,
+                                },
+                            },
+                            {
+                                "type": "selkup",
+                                "level": 0.24,
+                                "selkup": {
+                                    "kind": "tyldy",
+                                    "narym": 0.28,
+                                    "sustain": 0.42,
+                                    "spread": 0.48,
+                                    "selkup": 0.44,
+                                    "bite": 0.42,
+                                    "kolpashevo": 0.54,
+                                },
+                            },
                         ],
                         "amp": "a=3ms d=125ms s=0.88 r=62ms",
                     },
-                    "fx": [
-                        "filter kind=hp cutoff=360Hz",
-                        "filter kind=lp cutoff=2200Hz",
-                        "lofibox kind=warpedvinyl wobble=0.82 age=0.54 tone=0.44 noise=0.0 spread=0.48 mix=0.66",
-                    ],
                 },
+                "fx": [
+                    "filter kind=hp cutoff=360Hz",
+                    "filter kind=lp cutoff=2200Hz",
+                    (
+                        "lofibox kind=warpedvinyl wobble=0.82 age=0.54 tone=0.44 "
+                        "noise=0.0 spread=0.48 mix=0.66"
+                    ),
+                ],
                 "score": t_cigar.finish(),
             },
             {
@@ -698,10 +1042,20 @@ def build_song() -> dict:
                 "pan": -0.16,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "eastbloc",
-                            "eastbloc": {"kind": "polivoks", "detune": 0.58, "sub": 0.34, "spread": 0.44, "cutoff": 0.60, "res": 0.66, "grit": 0.64},
-                        }],
+                        "layers": [
+                            {
+                                "type": "eastbloc",
+                                "eastbloc": {
+                                    "kind": "polivoks",
+                                    "detune": 0.58,
+                                    "sub": 0.34,
+                                    "spread": 0.44,
+                                    "cutoff": 0.60,
+                                    "res": 0.66,
+                                    "grit": 0.64,
+                                },
+                            }
+                        ],
                         "amp": "a=3ms d=105ms s=0.88 r=10ms",
                     },
                     "fx": [
@@ -717,10 +1071,20 @@ def build_song() -> dict:
                 "pan": -0.14,
                 "patch": {
                     "synth": {
-                        "layers": [{
-                            "type": "woodwind",
-                            "woodwind": {"kind": "clarinet", "breath": 0.76, "reed": 0.60, "growl": 0.48, "vibrato": 0.34, "keyclick": 0.28, "spread": 0.36},
-                        }],
+                        "layers": [
+                            {
+                                "type": "woodwind",
+                                "woodwind": {
+                                    "kind": "clarinet",
+                                    "breath": 0.76,
+                                    "reed": 0.60,
+                                    "growl": 0.48,
+                                    "vibrato": 0.34,
+                                    "keyclick": 0.28,
+                                    "spread": 0.36,
+                                },
+                            }
+                        ],
                         "amp": "a=4ms d=95ms s=0.86 r=10ms",
                     },
                     "fx": [
@@ -743,31 +1107,81 @@ def build_song() -> dict:
                         "filter kind=hp cutoff=55Hz",
                         "filter kind=lp cutoff=1250Hz",
                         "filter kind=peak cutoff=240Hz q=0.65 gain=-13.5dB",
-                        "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 noise=0.0 spread=0.44 mix=0.52",
+                        (
+                            "lofibox kind=warpedvinyl wobble=0.62 age=0.64 tone=0.42 "
+                            "noise=0.0 spread=0.44 mix=0.52"
+                        ),
                     ],
                 },
                 "score": t_void_a.finish(),
             },
             {
-                "name": "razor-palau-debusech-khmu-daaw-sumpecho",
-                "gain": "-2.8dB",
-                "pan": 0.24,
-                "auto": {"sw": {"points": pts_list([(0, 0.22), (24, 0.58), (88, 0.66), (128, 0.76), (192, 0.62), (256, 0.28), (288, 0.18)])}},
+                "name": "razor-selkup-parang-makonde-mkulungwa-sumpecho",
+                "gain": "-0.6dB",
+                "pan": 0.59,
+                "auto": {
+                    "sw": {
+                        "points": pts_list(
+                            [
+                                (0, 0.22),
+                                (24, 0.58),
+                                (88, 0.66),
+                                (128, 0.76),
+                                (192, 0.62),
+                                (256, 0.28),
+                                (288, 0.18),
+                            ]
+                        )
+                    }
+                },
                 "patch": {
-                    "extends": "khmu-daaw",
+                    "extends": "makonde-mkulungwa",
                     "synth": {
                         "layers": [
-                            {"type": "palau", "level": 0.52, "palau": {"kind": "debusech", "koror": 0.28, "sustain": 0.42, "spread": 0.46, "palau": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.40, "ngloik": 0.54}},
-                            {"type": "khmu", "level": 0.44, "khmu": {"kind": "daaw", "luang": 0.46, "sustain": 0.42, "spread": 0.44, "khmu": {"value": 0.34, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "namtha": 0.54, "bite": 0.40}},
+                            {
+                                "type": "selkup",
+                                "level": 0.52,
+                                "selkup": {
+                                    "kind": "parang",
+                                    "narym": 0.28,
+                                    "sustain": 0.42,
+                                    "spread": 0.46,
+                                    "selkup": {
+                                        "value": 0.34,
+                                        "mod": [{"src": "auto.sw", "amount": 0.20}],
+                                    },
+                                    "bite": 0.40,
+                                    "kolpashevo": 0.54,
+                                },
+                            },
+                            {
+                                "type": "makonde",
+                                "level": 0.44,
+                                "makonde": {
+                                    "kind": "mkulungwa",
+                                    "mueda": 0.46,
+                                    "sustain": 0.42,
+                                    "spread": 0.44,
+                                    "makonde": {
+                                        "value": 0.34,
+                                        "mod": [{"src": "auto.sw", "amount": 0.18}],
+                                    },
+                                    "ruvuma": 0.54,
+                                    "bite": 0.40,
+                                },
+                            },
                         ],
                         "amp": "a=3ms d=165ms s=0.58 r=180ms",
                     },
-                    "fx": [
-                        "lofibox kind=warpedvinyl wobble=0.52 age=0.56 tone=0.32 noise=0.0 spread=0.40 mix=0.42",
-                        "filter kind=hp cutoff=120Hz",
-                        "filter kind=lp cutoff=860Hz",
-                    ],
                 },
+                "fx": [
+                    (
+                        "lofibox kind=warpedvinyl wobble=0.52 age=0.56 tone=0.32 "
+                        "noise=0.0 spread=0.40 mix=0.42"
+                    ),
+                    "filter kind=hp cutoff=120Hz",
+                    "filter kind=lp cutoff=860Hz",
+                ],
                 "score": t_sumpecho.finish(),
             },
             {
@@ -782,7 +1196,10 @@ def build_song() -> dict:
                     "fx": [
                         "filter kind=hp cutoff=480Hz",
                         "filter kind=lp cutoff=4200Hz",
-                        "lofibox kind=genloss wobble=0.56 age=0.62 tone=0.58 noise=0.0 spread=0.48 mix=0.54",
+                        (
+                            "lofibox kind=genloss wobble=0.56 age=0.62 tone=0.58 "
+                            "noise=0.0 spread=0.48 mix=0.54"
+                        ),
                     ],
                 },
                 "score": t_void_b.finish(),

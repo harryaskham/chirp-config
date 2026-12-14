@@ -670,3 +670,15 @@ Selkup modes, with five Makonde patch gains inherited across six references. See
 0 and 11 each scored 100.00 and passed 7/7 dynamics checks. No buried parts across
 20 tracks in the first 120 seconds. Separate polymeter detail: 0.0 / 0.0.
 Measured, not heard.
+
+### t7 v37 — Sump & Razor: two cellar clocks (z150, `491252fc`)
+
+In the ten-bar break, a high chop on the left marks four beats and a muffled answer
+on the right marks five. They start together on Ab at beat 89.5 and strike Gb together
+at 109.5, two octaves apart. There they trade speeds, keeping the pitches on their
+original sides. The last two Ab hits land a beat apart before the half-time switch.
+
+All 18 onsets checked. All 15 Chamorro, Makonde and Selkup modes, eight references to
+five inherited Makonde gains. Seeds 0 and 11 scored 100.00 and passed 7/7 dynamics
+checks each. No buried parts across 19 tracks in the first 120 seconds. Separate
+polymeter detail: 0.8 / 0.0. Measured, not heard.
