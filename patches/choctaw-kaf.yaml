@@ -1,0 +1,20 @@
+{
+  "about": "Mississippi Choctaw box-turtle shell dance leg rattle (choctaw/kaf)",
+  "synth": {
+    "layers": [
+      {
+        "type": "choctaw",
+        "choctaw": {
+          "kind": "kaf",
+          "naniwaya": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "choctaw": 0.6,
+          "bite": 0.62,
+          "chahta": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

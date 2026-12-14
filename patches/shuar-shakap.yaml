@@ -1,0 +1,20 @@
+{
+  "about": "Ecuadorian Amazon Morona-Santiago Shuar forest-seed waist rattle (shuar/shakap)",
+  "synth": {
+    "layers": [
+      {
+        "type": "shuar",
+        "shuar": {
+          "kind": "shakap",
+          "morona": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "shuar": 0.6,
+          "bite": 0.62,
+          "upano": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

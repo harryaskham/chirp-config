@@ -1,0 +1,20 @@
+{
+  "about": "Mississippi Choctaw cypress ceremonial water drum (choctaw/alepa)",
+  "synth": {
+    "layers": [
+      {
+        "type": "choctaw",
+        "choctaw": {
+          "kind": "alepa",
+          "naniwaya": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "choctaw": 0.54,
+          "bite": 0.58,
+          "chahta": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

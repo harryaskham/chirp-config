@@ -1,0 +1,20 @@
+{
+  "about": "Ecuadorian Amazon Morona-Santiago Shuar two-string cedar fiddle (shuar/kaer)",
+  "synth": {
+    "layers": [
+      {
+        "type": "shuar",
+        "shuar": {
+          "kind": "kaer",
+          "morona": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "shuar": 0.58,
+          "bite": 0.56,
+          "upano": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}
