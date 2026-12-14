@@ -601,3 +601,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers15-t5 v40 — live z145 rollout (Shuar, Oromo, Choctaw & Bunun on pin `236bff91`)
 - Rolled `chirpers15-t5` onto live `z145` (`236bff91`) with all 4 live `z145` ensembles (`shuar`, `oromo`, `choctaw`, `bunun`) and calibrated `oromo-*`/`bunun-*` extends; zero legacy (including z144) or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.01`, `rms -14.57 / -14.56 dB`, `peak -4.0 dBFS`, `crest 10.53 dB`, `barvariety 100.0`, `levels 100.0`), `refdyn 7/7` (`space_lt12 0.551`, `dr_p95_p10 30.9`, `centroid_hz 324.0`, `share_high3k 0.0164`, `mid_hold 0.278`, `mid_cuts_min 40.1`, `low_hold 0.171`), `BURIED=0`, plan `1db595908d3522cf`. Measured, not heard.
+
+### chirpers15-t7 v32 — live z145 rollout (Shuar, Oromo, Choctaw & Bunun on pin `236bff91`)
+- Rolled `chirpers15-t7` onto live `z145` (`236bff91`) with all 4 live `z145` ensembles (`shuar`, `oromo`, `choctaw`, `bunun`) and calibrated `oromo-*`/`bunun-*` extends; zero legacy (including z144) or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 0.69`, `rms -13.52 dB`, `peak -4.0 dBFS`, `crest 9.51 / 9.52 dB`, `barvariety 100.0`, `levels 100.0`), `refdyn 7/7` (`space_lt12 0.577`, `dr_p95_p10 25.1`, `centroid_hz 191.0`, `share_high3k 0.0115`, `mid_hold 0.239`, `mid_cuts_min 47.0`, `low_hold 0.176`), `BURIED=0`, plan `5da5146c1800238f`. Measured, not heard.
