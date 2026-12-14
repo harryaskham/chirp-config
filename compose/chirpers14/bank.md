@@ -49,6 +49,10 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-upland-lagoon-canopy-rapanui-keho-palau-ngal` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-keho-palau-ngal) |  |
 | `f-lydian-canopy-upland-lagoon-canopy-rapanui-keho-palau-ngal-s2` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-keho-palau-ngal-s2) |  |
 | `f-lydian-canopy-upland-lagoon-canopy-rapanui-upah-palau-chelbacheb-shimmer` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-upah-palau-chelbacheb-shimmer) |  |
+| `hio-debusech-rondo-midnight_phrygian_sine_halo` | Hio & Debusech Rondo v41 (track midnight_phrygian_sine_halo) |  |
+| `kauaha-tumd-coast-valley_cdorian_sine` | Kauaha & Tumd Coast v49 (track valley_cdorian_sine) |  |
+| `keho-ngal-yard-valley_sanctuary_sine` | Keho & Ngal Yard v57 (track valley_sanctuary_sine) |  |
+| `maea-olai-drift-valley_wholetone_sine` | Maea & Olai Drift v37 (track valley_wholetone_sine) |  |
 | `motorik-9-8-carnival-upland-lagoon-carnival-bass-rapanui-keho-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-bass-rapanui-keho-palau-ngal) |  |
 | `motorik-9-8-carnival-upland-lagoon-carnival-khmu-daaw-palau-tumd` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-daaw-palau-tumd) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
 | `motorik-9-8-carnival-upland-lagoon-carnival-khmu-daaw-rapanui-maea` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-daaw-rapanui-maea) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
@@ -65,8 +69,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-hio-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-hio-palau-ngal) |  |
 | `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-keho-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-keho-palau-ngal) |  |
 | `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-upah-palau-chelbacheb-shimmer` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-upah-palau-chelbacheb-shimmer) |  |
-| `toru-yaakw-coast-valley_cdorian_sine` | Toru & Yaakw Coast v48 (track valley_cdorian_sine) |  |
-| `tutu-gaaw-yard-valley_sanctuary_sine` | Tutu & Gaaw Yard v56 (track valley_sanctuary_sine) |  |
 | `upland-lagoon-dub-sde-3000-polyrhythm-dub-barvar-khmu-pih-rapanui-maea-palau-debusech` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-barvar-khmu-pih-rapanui-maea-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
 | `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-daaw-palau-tumd` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-daaw-palau-tumd) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
 | `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-daaw-rapanui-maea` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-daaw-rapanui-maea) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
@@ -83,5 +85,3 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `upland-lagoon-dub-sde-3000-polyrhythm-dub-sde3000-khmu-hroong-rapanui-maea-palau-olai` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-sde3000-khmu-hroong-rapanui-maea-palau-olai) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
 | `upland-lagoon-dub-sde-3000-polyrhythm-dub-sub-rapanui-keho-palau-ngal` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-sub-rapanui-keho-palau-ngal) |  |
 | `upland-lagoon-dub-sde-3000-polyrhythm-twostep-khmu-teung-palau-olai-solo` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track twostep-khmu-teung-palau-olai-solo) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
-| `weki-taku-rondo-midnight_phrygian_sine_halo` | Weki & Taku Rondo v40 (track midnight_phrygian_sine_halo) |  |
-| `yuri-kux-drift-valley_wholetone_sine` | Yuri & Kux Drift v36 (track valley_wholetone_sine) |  |
