@@ -1,0 +1,50 @@
+{
+ "about": "Ethiopian Oromo five-string carved wooden bowl lyre (type: oromo). BANKED by tools/patchbank.py (14 Dec 2026) from C-Minor Dub & 2-Step \u2014 Shuar, Oromo, Choctaw & Bunun v47 (track dub-choctaw-shukcha-shuar-pinkiui-oromo-kirara): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.5dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "oromo": {
+     "acacia": 0.56,
+     "bite": 0.46,
+     "kind": "kirara",
+     "oromo": 0.54
+    },
+    "type": "oromo"
+   },
+   {
+    "choctaw": {
+     "bite": 0.54,
+     "kind": "shukcha",
+     "spread": 0.54
+    },
+    "level": 0.44,
+    "type": "choctaw"
+   },
+   {
+    "level": 0.38,
+    "shuar": {
+     "bite": 0.54,
+     "kind": "pinkiui",
+     "spread": 0.54
+    },
+    "type": "shuar"
+   }
+  ]
+ }
+}

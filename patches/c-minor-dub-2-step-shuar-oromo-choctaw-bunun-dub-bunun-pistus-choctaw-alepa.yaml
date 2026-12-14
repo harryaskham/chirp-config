@@ -1,0 +1,40 @@
+{
+ "about": "Taiwan Bunun hardwood pestle-and-slate pounding idiophone (type: bunun). BANKED by tools/patchbank.py (14 Dec 2026) from C-Minor Dub & 2-Step \u2014 Shuar, Oromo, Choctaw & Bunun v47 (track dub-bunun-pistus-choctaw-alepa): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.8dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "bunun": {
+     "bite": 0.46,
+     "bunun": 0.54,
+     "cypress": 0.58
+    },
+    "level": 0.54,
+    "type": "bunun"
+   },
+   {
+    "choctaw": {
+     "bite": 0.56,
+     "choctaw": 0.54,
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "choctaw"
+   }
+  ]
+ }
+}
