@@ -1,0 +1,40 @@
+{
+ "about": "Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). BANKED by tools/patchbank.py (14 Dec 2026) from C-Minor Dub & 2-Step \u2014 Pohnpei, Taino & Zapotec v48 (track dub-zapotec-huehuetl-pohnpei-aip): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-5.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "type": "zapotec",
+    "zapotec": {
+     "bite": 0.46,
+     "copal": 0.58,
+     "zapotec": 0.52
+    }
+   },
+   {
+    "level": 0.46,
+    "pohnpei": {
+     "bite": 0.56,
+     "pohnpei": 0.54,
+     "spread": 0.54
+    },
+    "type": "pohnpei"
+   }
+  ]
+ }
+}
