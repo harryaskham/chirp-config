@@ -1,0 +1,70 @@
+{
+ "about": "Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v35 (track razor-ovambo-ohiva-tikuna-weki-bark): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`ch`): give the track that plays it `auto: {ch: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "cutoff": "360Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2250Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.66,
+   "noise": 0.0,
+   "spread": 0.48,
+   "tone": 0.44,
+   "type": "lofibox",
+   "wobble": 0.84
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "130ms",
+   "r": "62ms",
+   "s": 0.88
+  },
+  "layers": [
+   {
+    "level": 0.6,
+    "ovambo": {
+     "kind": "ohiva",
+     "marula": 0.56,
+     "ondangwa": 0.28,
+     "ovambo": {
+      "mod": [
+       {
+        "amount": 0.24,
+        "src": "auto.ch"
+       }
+      ],
+      "value": 0.44
+     },
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.44,
+    "tikuna": {
+     "bite": 0.44,
+     "kind": "weki",
+     "leticia": 0.28,
+     "pelazon": 0.54,
+     "spread": 0.48,
+     "sustain": 0.44,
+     "tikuna": 0.46
+    },
+    "type": "tikuna"
+   }
+  ]
+ }
+}

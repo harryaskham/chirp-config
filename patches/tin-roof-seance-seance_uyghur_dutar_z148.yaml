@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "ovambo": {
+     "bite": 0.5,
+     "kind": "ohiva",
+     "marula": 0.54,
+     "ondangwa": 0.34,
+     "ovambo": 0.54,
+     "sustain": 0.48
+    },
+    "type": "ovambo"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Tin-Roof Seance v36 (track seance_uyghur_dutar_z148): every extends and override resolved, so it stands by itself."
+}

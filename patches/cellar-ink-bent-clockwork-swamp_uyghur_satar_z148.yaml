@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "tlingit": {
+     "bite": 0.52,
+     "kind": "taku",
+     "klukwan": 0.18,
+     "kooeex": 0.56,
+     "spread": 0.48,
+     "sustain": 0.46,
+     "tlingit": 0.54
+    },
+    "type": "tlingit"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Cellar Ink & Bent Clockwork v37 (track swamp_uyghur_satar_z148): every extends and override resolved, so it stands by itself."
+}

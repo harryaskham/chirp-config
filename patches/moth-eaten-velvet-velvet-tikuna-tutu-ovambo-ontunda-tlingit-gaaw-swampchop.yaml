@@ -1,0 +1,97 @@
+{
+ "about": "Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v43 (track velvet-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-swampchop): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.42,
+   "noise": 0.0,
+   "spread": 0.4,
+   "tone": 0.34,
+   "type": "lofibox",
+   "wobble": 0.52
+  },
+  {
+   "cutoff": "130Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "900Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "95ms",
+   "r": "80ms",
+   "s": 0.35
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "tikuna": {
+     "bite": 0.42,
+     "leticia": 0.46,
+     "pelazon": 0.5,
+     "spread": 0.46,
+     "sustain": 0.38,
+     "tikuna": {
+      "mod": [
+       {
+        "amount": 0.52,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.24
+     }
+    },
+    "type": "tikuna"
+   },
+   {
+    "level": 0.44,
+    "ovambo": {
+     "bite": 0.4,
+     "marula": 0.5,
+     "ondangwa": 0.46,
+     "ovambo": {
+      "mod": [
+       {
+        "amount": 0.54,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.22
+     },
+     "spread": 0.44,
+     "sustain": 0.38
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.36,
+    "tlingit": {
+     "bite": 0.4,
+     "klukwan": 0.46,
+     "kooeex": 0.5,
+     "spread": 0.44,
+     "sustain": 0.38,
+     "tlingit": {
+      "mod": [
+       {
+        "amount": 0.54,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.22
+     }
+    },
+    "type": "tlingit"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "about": "Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from Bramble & Brass v43 (track bramble-ovambo-okambu-tikuna-yuri-tlingit-sheish-dubcast): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.52,
+   "kind": "dubcast",
+   "mix": 0.6,
+   "spread": 0.56,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.58,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-3.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2750Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "5ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "ovambo": {
+     "bite": 0.42,
+     "kind": "okambu",
+     "marula": 0.54,
+     "ondangwa": 0.28,
+     "ovambo": 0.46,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "type": "ovambo"
+   },
+   {
+    "level": 0.38,
+    "tikuna": {
+     "bite": 0.42,
+     "kind": "yuri",
+     "leticia": 0.28,
+     "pelazon": 0.54,
+     "spread": 0.52,
+     "sustain": 0.4,
+     "tikuna": 0.46
+    },
+    "type": "tikuna"
+   },
+   {
+    "level": 0.16,
+    "tlingit": {
+     "bite": 0.36,
+     "kind": "sheish",
+     "klukwan": 0.28,
+     "kooeex": 0.52,
+     "spread": 0.5,
+     "sustain": 0.36,
+     "tlingit": 0.4
+    },
+    "type": "tlingit"
+   }
+  ]
+ }
+}
