@@ -1,0 +1,20 @@
+{
+  "about": "Northeast India Nagaland Naga carved bamboo wind tube (naga/bamhum)",
+  "synth": {
+    "layers": [
+      {
+        "type": "naga",
+        "naga": {
+          "kind": "bamhum",
+          "kohima": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "naga": 0.58,
+          "bite": 0.56,
+          "hornbill": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

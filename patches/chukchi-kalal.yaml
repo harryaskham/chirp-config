@@ -1,0 +1,20 @@
+{
+  "about": "Chukotka Bering Strait Chukchi ivory sea-ice whistle (chukchi/kalal)",
+  "synth": {
+    "layers": [
+      {
+        "type": "chukchi",
+        "chukchi": {
+          "kind": "kalal",
+          "anadyr": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "chukchi": 0.56,
+          "bite": 0.56,
+          "beringia": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

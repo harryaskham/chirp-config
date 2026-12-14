@@ -1,0 +1,20 @@
+{
+  "about": "Chukotka Bering Strait Chukchi carved driftwood flute (chukchi/peleng)",
+  "synth": {
+    "layers": [
+      {
+        "type": "chukchi",
+        "chukchi": {
+          "kind": "peleng",
+          "anadyr": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "chukchi": 0.58,
+          "bite": 0.56,
+          "beringia": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}
