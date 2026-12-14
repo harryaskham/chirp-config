@@ -1272,3 +1272,16 @@ All 15 Chamorro, Makonde and Selkup modes. The SDE-3000 is on the track so the M
 gain survives. Both seeds scored 100.00 overall; the separate polymeter diagnostic was
 50.5 / 54.3. All 16 tracks cleared the first 120 seconds without a buried part.
 Measured, not heard.
+
+### t7 v52 — C-Minor Dub: The Early Echo (z150, `491252fc`)
+
+In the middle ten bars of 11/8, the left side plays eleven notes five eighths apart,
+then plays them backwards. The right starts five 32nd notes late, gains a 32nd each
+time and catches up on note six. By note eleven it leads by five 32nds. On the return
+it slips back through unison at note seventeen. The notes are written separately;
+the SDE-3000 adds tails to the right side rather than making the moving copy.
+
+Both scores matched the expected pitches and timing across 22 pairs. All 15 Chamorro,
+Makonde and Selkup modes. Seeds 0 and 11 scored 100.00 overall and on the separate
+polymeter diagnostic. All 11 Makonde references inherit their calibrated gain. No buried
+parts across 16 tracks in the first 120 seconds. Measured, not heard.
