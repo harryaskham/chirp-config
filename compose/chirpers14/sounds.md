@@ -1911,3 +1911,16 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `khmu-teung` (`type: khmu`, `kind: teung`, `-8.2dB`): Northern Laos Khmu two-string carved-gourd upland lute — first heard in `chirpers14-t1` v71.
 - `khmu-pih` (`type: khmu`, `kind: pih`, `+0.1dB`): Northern Laos Khmu free-reed upland bamboo flute — first heard in `chirpers14-t1` v71.
 - `khmu-hroong` (`type: khmu`, `kind: hroong`, `-4.0dB`): Northern Laos Khmu hand-carved bamboo jaw harp — first heard in `chirpers14-t1` v71.
+
+### z149 live patches (rapanui, palau — pin `772f42f4`, patches commit `8ace8741b`)
+
+- `rapanui-keho` (`type: rapanui`, `kind: keho`): Rapa Nui subterranean basalt-slab foot drum — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `rapanui-kauaha` (`type: rapanui`, `kind: kauaha`): Rapa Nui sun-dried jawbone percussion scraper and rattle — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `rapanui-hio` (`type: rapanui`, `kind: hio`): Rapa Nui bamboo ceremonial reed horn — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `rapanui-maea` (`type: rapanui`, `kind: maea`): Rapa Nui water-worn volcanic percussion stones — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `rapanui-upah` (`type: rapanui`, `kind: upah`): Rapa Nui woven reed and shell festival dance rattle — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `palau-ngal` (`type: palau`, `kind: ngal`): Palau hollow mangrove ceremonial slit drum — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `palau-tumd` (`type: palau`, `kind: tumd`): Palau carved bamboo ceremonial jaw harp — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `palau-debusech` (`type: palau`, `kind: debusech`): Palau triton-shell lagoon signaling conch — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `palau-olai` (`type: palau`, `kind: olai`): Palau bamboo lagoon ceremonial nose flute — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+- `palau-chelbacheb` (`type: palau`, `kind: chelbacheb`): Palau coral-shell and palm-seed dance rattle — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
