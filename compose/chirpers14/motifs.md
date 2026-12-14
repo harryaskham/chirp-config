@@ -1198,3 +1198,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t1 v67 — D-Dorian Atlas (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
 - Rolled `chirpers14-t1` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`: `tuntui`, `tampur`, `kaer`, `pinkiui`, `shakap`; `oromo`: `dibbee`, `kirara`, `ulullee`, `xurumbaa`, `waata`; `choctaw`: `alepa`, `shukcha`, `fani`, `nashoba`, `kaf`; `bunun`: `pistus`, `latuk`, `qongqong`, `tuhung`, `lalik`) and deploying 10 calibrated `oromo-*` and `bunun-*` library patches atomically (`libguard` clean vs 285 songs).
 - Master EQ tuned after drafts 1 (`98.98/98.98`, `cohesion 80.6`) and 2 (`98.81/98.83`, `cohesion 77.5`) to pull `180-2650 Hz` into the album envelope (`from_album_db 2.23 / 2.22`). Measured `100.00 / 100.00` on seeds 0 and 11, `BURIED=0`, plan `40b2bfbd044651ac`. Measured, not heard.
+
+### chirpers14-t3 v61 — F# Lydian Canopy (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
+- Rolled `chirpers14-t3` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`, `oromo`, `choctaw`, `bunun`) plus all 10 calibrated `oromo-*` and `bunun-*` library extends with zero legacy or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.26 / 1.25`, `length_cv 0.68`, `rms -14.19 dB`, `peak -4.2 dBFS`, `crest 9.64 dB`, `BURIED=0`, plan `bc0fa44b41ca48d2`). Measured, not heard.
