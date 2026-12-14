@@ -1869,3 +1869,16 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `chewa-ulimbe` (`type: chewa`, `kind: ulimbe`, `-4.7dB`): Malawi Central Plateau Chewa calabash-resonated pentatonic hardwood xylophone — first heard in `chirpers14-t1` v69.
 - `chewa-bangwe` (`type: chewa`, `kind: bangwe`, `-8.2dB`): Malawi Central Plateau Chewa seven-string carved-board zither inside a cut gourd resonator — first heard in `chirpers14-t1` v69.
 - `chewa-chitoliro` (`type: chewa`, `kind: chitoliro`, `-0.3dB`): Malawi Central Plateau Chewa notched bamboo end-blown flute — first heard in `chirpers14-t1` v69.
+
+### z147 live patches (warao, kuna — pin `a7066520`, patches commit `1ab0a4c2c`)
+
+- `warao-ehuru` (`type: warao`, `kind: ehuru`): Warao hollowed-cedar double-headed Orinoco drum — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `warao-sekeseke` (`type: warao`, `kind: sekeseke`): Warao four-string bowed moriche-palm fiddle — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `warao-muhusemoi` (`type: warao`, `kind: muhusemoi`): Warao carved bone ceremonial delta flute — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `warao-isimoi` (`type: warao`, `kind: isimoi`): Warao bamboo ceremonial clarinet — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `warao-hebu` (`type: warao`, `kind: hebu`): Warao sacred calabash *hebu mataro* rattle — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `kuna-gammu` (`type: kuna`, `kind: gammu`): Kuna tied-cane *gammu burui* paired panpipes — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `kuna-supe` (`type: kuna`, `kind: supe`): Kuna long bamboo ceremonial flute — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `kuna-tolo` (`type: kuna`, `kind: tolo`): Kuna carved hardwood reed-duct flute — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `kuna-kuli` (`type: kuna`, `kind: kuli`): Kuna bone-and-wax melodic reed pipe — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
+- `kuna-nasisi` (`type: kuna`, `kind: nasisi`): Kuna calabash-and-seed ceremonial rattle — first heard in `chirpers14-t2` v55, `t4` v47, `t6` v39, `t8` v35.
