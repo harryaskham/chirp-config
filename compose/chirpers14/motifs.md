@@ -1248,3 +1248,14 @@ flights lasts six cycles. The seven-note stair reverses for the 7/8 canon, then 
 F-sharp for the 4/4 scherzo. After the last flight the same pair moves to a long F–C fifth.
 The six movements span 364 beats. All 15 Chamorro, Makonde and Selkup modes are present.
 Seeds 0 and 11 scored 100.00; 22 tracks, none buried in the first 120 seconds. Measured, not heard.
+
+### t3 v66 — F# Lydian Canopy: The Vanishing Downbeat (z150, `491252fc`)
+
+In the opening 5/4, lipiko and pyngyr on the left anticipate the right-hand whistles by half
+a beat. At beat 220 the drums mark seven eighths against the whistles’ five. They meet every
+35 eighths, but both skip the attack at the five inner meetings. The SDE-3000 tail hangs in
+the gaps. They strike together again at beat 325, bar 31 of the 7/8 section.
+
+All 15 Chamorro, Makonde and Selkup modes. The echo runs on the track; all 11 Makonde
+references retain their calibrated gains. Seeds 0 and 11 scored 100.00. No buried parts in
+the first 120 seconds across 22 tracks. Measured, not heard.
