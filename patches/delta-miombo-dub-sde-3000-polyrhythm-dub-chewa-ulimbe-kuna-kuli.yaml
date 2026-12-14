@@ -1,0 +1,48 @@
+{
+ "about": "Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). BANKED by tools/patchbank.py (14 Dec 2026) from Delta & Miombo Dub \u2014 SDE-3000 Polyrhythm v49 (track dub-chewa-ulimbe-kuna-kuli): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-4.7dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "chewa": {
+     "chewa": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.3
+     },
+     "kind": "ulimbe",
+     "miombo": 0.54
+    },
+    "level": 0.54,
+    "type": "chewa"
+   },
+   {
+    "kuna": {
+     "bite": 0.54,
+     "kind": "kuli",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "kuna"
+   }
+  ]
+ }
+}

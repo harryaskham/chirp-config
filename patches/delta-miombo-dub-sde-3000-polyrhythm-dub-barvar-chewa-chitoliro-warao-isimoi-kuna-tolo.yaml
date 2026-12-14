@@ -1,0 +1,44 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "chewa": {
+     "bite": 0.46,
+     "chewa": 0.56,
+     "kind": "chitoliro",
+     "miombo": 0.54
+    },
+    "level": 0.5,
+    "type": "chewa"
+   },
+   {
+    "level": 0.44,
+    "type": "warao",
+    "warao": {
+     "bite": 0.54,
+     "kind": "isimoi",
+     "spread": 0.54
+    }
+   },
+   {
+    "kuna": {
+     "bite": 0.54,
+     "kind": "tolo",
+     "spread": 0.54
+    },
+    "level": 0.4,
+    "type": "kuna"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Delta & Miombo Dub \u2014 SDE-3000 Polyrhythm v49 (track dub-barvar-chewa-chitoliro-warao-isimoi-kuna-tolo): every extends and override resolved, so it stands by itself."
+}

@@ -1,0 +1,49 @@
+{
+ "about": "Malawi Chewa notched bamboo end-blown flute (type: chewa). BANKED by tools/patchbank.py (14 Dec 2026) from Motorik 9/8 Carnival \u2014 Delta & Miombo v56 (track carnival-chewa-chitoliro-kuna-tolo): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-0.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "190ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "chewa": {
+     "bite": 0.42,
+     "chewa": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.55
+     },
+     "kind": "chitoliro",
+     "miombo": 0.56
+    },
+    "level": 0.56,
+    "type": "chewa"
+   },
+   {
+    "kuna": {
+     "bite": 0.54,
+     "kind": "tolo",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "kuna"
+   }
+  ]
+ }
+}
