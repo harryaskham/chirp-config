@@ -59,24 +59,24 @@ def glassharp_patch(kind: str, extra_fx: list | None = None) -> dict:
 
 
 
-def _C(kind, lvl=0.50, chukchi=0.56, bite=0.58, beringia=0.58, anadyr=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    cv = {"value": chukchi, "mod": [{"src": auto_src, "amount": 0.58}]} if auto_src else chukchi
-    return {"type": "chukchi", "level": lvl, "chukchi": {"kind": kind, "anadyr": anadyr, "sustain": sustain, "spread": spread, "chukchi": cv, "bite": bite, "beringia": beringia}}
+def _S(kind, lvl=0.50, shuar=0.56, bite=0.58, upano=0.58, morona=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    sv = {"value": shuar, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else shuar
+    return {"type": "shuar", "level": lvl, "shuar": {"kind": kind, "morona": morona, "sustain": sustain, "spread": spread, "shuar": sv, "bite": bite, "upano": upano}}
 
 
-def _H(kind, lvl=0.54, haida=0.55, cedar=0.52, bite=0.44, gwaii=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    hv = {"value": haida, "mod": [{"src": auto_src, "amount": 0.62}]} if auto_src else haida
-    return {"type": "haida", "level": lvl, "haida": {"kind": kind, "gwaii": gwaii, "sustain": sustain, "spread": spread, "haida": hv, "cedar": cedar, "bite": bite}}
+def _O(kind, lvl=0.54, oromo=0.55, acacia=0.52, bite=0.44, borana=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    ov = {"value": oromo, "mod": [{"src": auto_src, "amount": 0.68}]} if auto_src else oromo
+    return {"type": "oromo", "level": lvl, "oromo": {"kind": kind, "borana": borana, "sustain": sustain, "spread": spread, "oromo": ov, "acacia": acacia, "bite": bite}}
 
 
-def _N(kind, lvl=0.50, naga=0.56, bite=0.58, hornbill=0.58, kohima=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    nv = {"value": naga, "mod": [{"src": auto_src, "amount": 0.58}]} if auto_src else naga
-    return {"type": "naga", "level": lvl, "naga": {"kind": kind, "kohima": kohima, "sustain": sustain, "spread": spread, "naga": nv, "bite": bite, "hornbill": hornbill}}
+def _C(kind, lvl=0.50, choctaw=0.56, bite=0.58, chahta=0.58, naniwaya=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    cv = {"value": choctaw, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else choctaw
+    return {"type": "choctaw", "level": lvl, "choctaw": {"kind": kind, "naniwaya": naniwaya, "sustain": sustain, "spread": spread, "choctaw": cv, "bite": bite, "chahta": chahta}}
 
 
-def _I(kind, lvl=0.54, iban=0.55, bronze=0.52, bite=0.44, sarawak=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    iv = {"value": iban, "mod": [{"src": auto_src, "amount": 0.62}]} if auto_src else iban
-    return {"type": "iban", "level": lvl, "iban": {"kind": kind, "sarawak": sarawak, "sustain": sustain, "spread": spread, "iban": iv, "bronze": bronze, "bite": bite}}
+def _B(kind, lvl=0.54, bunun=0.55, cypress=0.52, bite=0.44, yushan=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    bv = {"value": bunun, "mod": [{"src": auto_src, "amount": 0.68}]} if auto_src else bunun
+    return {"type": "bunun", "level": lvl, "bunun": {"kind": kind, "yushan": yushan, "sustain": sustain, "spread": spread, "bunun": bv, "cypress": cypress, "bite": bite}}
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
@@ -708,9 +708,9 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape t5 v53 on live z144 (pin a6116885): Motorik 9/8 Carnival across Chukchi, "
-            "Haida Gwaii, Nagaland Naga & Sarawak Iban covering all 20 z144 modes plus "
-            "10 calibrated haida-* and iban-* library extends with zero legacy or vocal layers."
+            "Demo Tape t5 v54 on live z145 (pin 236bff91): Motorik 9/8 Carnival across Shuar, "
+            "Oromo, Choctaw & Bunun covering all 20 z145 modes plus "
+            "10 calibrated oromo-* and bunun-* library extends with zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -723,166 +723,166 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "carnival-haida-kwaa-chukchi-vanniyarar",
+                "name": "carnival-oromo-waata-shuar-tampur",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (108, 0.94), (216, 0.10), (324, 0.92), (END, 0.12)])}},
                 "patch": {
-                    "extends": "haida-kwaa",
+                    "extends": "oromo-waata",
                     "synth": {
-                        "layers": [_H("kwaa", 0.56, 0.22, 0.54, 0.44, auto_src="auto.sw"), _C("vanniyarar", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_O("waata", 0.56, 0.22, 0.54, 0.44, auto_src="auto.sw"), _S("tampur", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "carnival-iban-engkerumong-naga-tati",
+                "name": "carnival-bunun-tuhung-choctaw-nashoba",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.10), (117, 0.92), (225, 0.12), (333, 0.94), (END, 0.10)])}},
                 "patch": {
-                    "extends": "iban-engkerumong",
+                    "extends": "bunun-tuhung",
                     "synth": {
-                        "layers": [_I("engkerumong", 0.56, 0.22, 0.54, 0.44, auto_src="auto.sw"), _N("tati", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_B("tuhung", 0.56, 0.22, 0.54, 0.44, auto_src="auto.sw"), _C("nashoba", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "carnival-iban-bebendai-chukchi-kalal",
+                "name": "carnival-bunun-qongqong-shuar-kaer",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "iban-bebendai",
+                    "extends": "bunun-qongqong",
                     "synth": {
-                        "layers": [_I("bebendai", 0.54, 0.56, 0.54, 0.46), _C("kalal", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_B("qongqong", 0.54, 0.56, 0.54, 0.46), _S("kaer", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "carnival-haida-skaa-naga-theku",
+                "name": "carnival-oromo-ulullee-choctaw-fani",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "haida-skaa",
+                    "extends": "oromo-ulullee",
                     "synth": {
-                        "layers": [_H("skaa", 0.56, 0.24, 0.56, 0.42, auto_src="auto.sw"), _N("theku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_O("ulullee", 0.56, 0.24, 0.56, 0.42, auto_src="auto.sw"), _C("fani", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "carnival-iban-engkerurai-chukchi-peleng-naga-bamhum",
+                "name": "carnival-bunun-lalik-shuar-pinkiui-choctaw-shukcha",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "iban-engkerurai",
+                    "extends": "bunun-lalik",
                     "synth": {
-                        "layers": [_I("engkerurai", 0.50, 0.55, 0.56, 0.42), _C("peleng", 0.42, 0.56, 0.54, 0.58), _N("bamhum", 0.40, 0.56, 0.54, 0.58)],
+                        "layers": [_B("lalik", 0.50, 0.55, 0.56, 0.42), _S("pinkiui", 0.42, 0.56, 0.54, 0.58), _C("shukcha", 0.40, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "carnival-haida-sisa-chukchi-chavchu-cascade",
+                "name": "carnival-oromo-xurumbaa-shuar-shakap-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (260, 0.14), (END, 0.12)])}},
                 "patch": {
-                    "extends": "haida-sisa",
+                    "extends": "oromo-xurumbaa",
                     "synth": {
-                        "layers": [_H("sisa", 0.56, 0.24, 0.54, 0.46, auto_src="auto.sw"), _C("chavchu", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_O("xurumbaa", 0.56, 0.24, 0.54, 0.46, auto_src="auto.sw"), _S("shakap", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "carnival-haida-skil-naga-tati-solo",
+                "name": "carnival-oromo-kirara-choctaw-nashoba-solo",
                 "pan": -0.32,
                 "gain": "-0.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.06), (140, 0.92), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "haida-skil",
+                    "extends": "oromo-kirara",
                     "synth": {
-                        "layers": [_H("skil", 0.56, 0.22, 0.56, 0.46, auto_src="auto.sw"), _N("tati", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_O("kirara", 0.56, 0.22, 0.56, 0.46, auto_src="auto.sw"), _C("nashoba", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "carnival-haida-gaw-chukchi-yarar",
+                "name": "carnival-oromo-dibbee-shuar-tuntui",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "haida-gaw",
+                    "extends": "oromo-dibbee",
                     "synth": {
-                        "layers": [_H("gaw", 0.54, 0.52, 0.58, 0.46), _C("yarar", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_O("dibbee", 0.54, 0.52, 0.58, 0.46), _S("tuntui", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "carnival-iban-ketebong-naga-sungkong",
+                "name": "carnival-bunun-pistus-choctaw-alepa",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
-                    "extends": "iban-ketebong",
+                    "extends": "bunun-pistus",
                     "synth": {
-                        "layers": [_I("ketebong", 0.54, 0.54, 0.58, 0.46), _N("sungkong", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_B("pistus", 0.54, 0.54, 0.58, 0.46), _C("alepa", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "carnival-naga-angami-chukchi-chavchu-shimmer",
+                "name": "carnival-choctaw-kaf-shuar-shakap-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_N("angami", 0.54, 0.56, 0.56, 0.58), _C("chavchu", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_C("kaf", 0.54, 0.56, 0.56, 0.58), _S("shakap", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "carnival-iban-tawak-naga-sungkong",
+                "name": "carnival-bunun-latuk-choctaw-alepa",
                 "pan": 0.42,
                 "gain": "+1.8dB",
                 "patch": {
-                    "extends": "iban-tawak",
+                    "extends": "bunun-latuk",
                     "synth": {
-                        "layers": [_I("tawak", 0.54, 0.52, 0.58, 0.46), _N("sungkong", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_B("latuk", 0.54, 0.52, 0.58, 0.46), _C("alepa", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "carnival-chukchi-yarar-naga-sungkong",
+                "name": "carnival-shuar-tuntui-choctaw-alepa",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("yarar", 0.56, 0.52, 0.54, 0.58), _N("sungkong", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_S("tuntui", 0.56, 0.52, 0.54, 0.58), _C("alepa", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "carnival-bass-chukchi-yarar-naga-sungkong",
+                "name": "carnival-bass-shuar-tuntui-choctaw-alepa",
                 "pan": 0.0,
                 "gain": "-3.6dB",
                 "patch": {
@@ -890,8 +890,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _C("yarar", 0.34, 0.52, 0.50, 0.58),
-                            _N("sungkong", 0.34, 0.52, 0.50, 0.58),
+                            _S("tuntui", 0.34, 0.52, 0.50, 0.58),
+                            _C("alepa", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -899,29 +899,29 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "carnival-haida-kwaa-iban-engkerumong-duel",
+                "name": "carnival-oromo-waata-bunun-tuhung-duel",
                 "pan": -0.24,
                 "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_H("kwaa", 0.52, 0.56, 0.54, 0.46), _I("engkerumong", 0.48, 0.56, 0.54, 0.46)],
+                        "layers": [_O("waata", 0.52, 0.56, 0.54, 0.46), _B("tuhung", 0.48, 0.56, 0.54, 0.46)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-haida-skaa-iban-bebendai-naga-bamhum-sde",
+                "name": "carnival-oromo-waata-bunun-qongqong-choctaw-shukcha-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (72, 0.76), (144, 0.82), (216, 0.28), (288, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "haida-kwaa",
+                    "extends": "oromo-waata",
                     "synth": {
                         "layers": [
-                            _H("kwaa", 0.54, 0.24, 0.54, 0.44, auto_src="auto.sw"),
-                            _I("bebendai", 0.46, 0.56, 0.54, 0.44),
-                            _N("bamhum", 0.42, 0.56, 0.52, 0.58),
+                            _O("waata", 0.54, 0.24, 0.54, 0.44, auto_src="auto.sw"),
+                            _B("qongqong", 0.46, 0.56, 0.54, 0.44),
+                            _C("shukcha", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
@@ -945,10 +945,10 @@ def build_song() -> dict:
             "fx": [
                 "gain gain=-1.8dB",
                 "filter kind=hp cutoff=28Hz",
-                "filter kind=lowshelf cutoff=215Hz gain=+5.2dB",
-                "filter kind=peak cutoff=145Hz q=1.05 gain=-2.6dB",
-                "filter kind=peak cutoff=2350Hz q=0.65 gain=+3.4dB",
-                "filter kind=highshelf cutoff=5400Hz gain=-7.6dB",
+                "filter kind=lowshelf cutoff=145Hz gain=+8.2dB",
+                "filter kind=peak cutoff=230Hz q=0.90 gain=-2.8dB",
+                "filter kind=peak cutoff=1850Hz q=0.75 gain=-2.0dB",
+                "filter kind=highshelf cutoff=5400Hz gain=-5.4dB",
                 "limiter ceiling=-1.2dB",
             ],
         },
