@@ -684,10 +684,10 @@ def build_song() -> dict:
             "genre": "Instrumental Wonky UK Hip-Hop",
         },
         "about": (
-            "Crooked Wax t1 v45 on live z148 (pin d0296c80): strictly instrumental wonky UK hip-hop "
-            "showcasing all 3 live z148 ensembles — tikuna, tlingit, and ovambo (all 15/15 modes) — "
-            "with calibrated ovambo-* library extends filtered through vinylradio, mediumwave, walkie, "
-            "and warpedvinyl dust with zero vocals and zero legacy z147 layers."
+            "Crooked Wax t1 v46 on live z149 (pin 772f42f4): strictly instrumental wonky UK hip-hop "
+            "showcasing all 3 live z149 ensembles — rapanui, khmu, and palau (all 15/15 modes) — "
+            "with calibrated khmu-* library extends filtered through vinylradio, mediumwave, walkie, "
+            "and warpedvinyl dust with zero vocals and zero legacy z148 layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -830,16 +830,16 @@ def build_song() -> dict:
                 "score": t_virg.finish(),
             },
             {
-                "name": "cobweb-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio",
+                "name": "cobweb-khmu-hroong-rapanui-kauaha-palau-tumd-vinylradio",
                 "gain": "-12.4dB",
                 "pan": 0.18,
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
                         "layers": [
-                            {"type": "ovambo", "level": 0.52, "ovambo": {"kind": "oshandja", "ondangwa": 0.32, "sustain": 0.38, "spread": 0.50, "ovambo": 0.46, "marula": 0.54, "bite": 0.40}},
-                            {"type": "tikuna", "level": 0.40, "tikuna": {"kind": "toru", "leticia": 0.32, "sustain": 0.38, "spread": 0.48, "tikuna": 0.46, "bite": 0.40, "pelazon": 0.54}},
-                            {"type": "tlingit", "level": 0.34, "tlingit": {"kind": "yaakw", "klukwan": 0.32, "sustain": 0.38, "spread": 0.48, "tlingit": 0.46, "bite": 0.40, "kooeex": 0.54}},
+                            {"type": "khmu", "level": 0.52, "khmu": {"kind": "hroong", "luang": 0.32, "sustain": 0.38, "spread": 0.50, "khmu": 0.46, "namtha": 0.54, "bite": 0.40}},
+                            {"type": "rapanui", "level": 0.40, "rapanui": {"kind": "kauaha", "orongo": 0.32, "sustain": 0.38, "spread": 0.48, "rapanui": 0.46, "bite": 0.40, "tapati": 0.54}},
+                            {"type": "palau", "level": 0.34, "palau": {"kind": "tumd", "koror": 0.32, "sustain": 0.38, "spread": 0.48, "palau": 0.46, "bite": 0.40, "ngloik": 0.54}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=135ms",
                     },
@@ -873,16 +873,16 @@ def build_song() -> dict:
                 "score": t_tangent.finish(),
             },
             {
-                "name": "cobweb-tlingit-kux-ovambo-okambu-tikuna-nguta-chop",
+                "name": "cobweb-palau-olai-khmu-teung-rapanui-upah-chop",
                 "gain": "-9.0dB",
                 "pan": 0.26,
                 "patch": {
-                    "extends": "ovambo-okambu",
+                    "extends": "khmu-teung",
                     "synth": {
                         "layers": [
-                            {"type": "tlingit", "level": 0.44, "tlingit": {"kind": "kux", "klukwan": 0.28, "sustain": 0.38, "spread": 0.52, "tlingit": 0.46, "bite": 0.42, "kooeex": 0.54}},
-                            {"type": "ovambo", "level": 0.36, "ovambo": {"kind": "okambu", "ondangwa": 0.28, "sustain": 0.38, "spread": 0.52, "ovambo": 0.44, "marula": 0.54, "bite": 0.42}},
-                            {"type": "tikuna", "level": 0.20, "tikuna": {"kind": "nguta", "leticia": 0.28, "sustain": 0.34, "spread": 0.50, "tikuna": 0.42, "bite": 0.38, "pelazon": 0.52}},
+                            {"type": "palau", "level": 0.44, "palau": {"kind": "olai", "koror": 0.28, "sustain": 0.38, "spread": 0.52, "palau": 0.46, "bite": 0.42, "ngloik": 0.54}},
+                            {"type": "khmu", "level": 0.36, "khmu": {"kind": "teung", "luang": 0.28, "sustain": 0.38, "spread": 0.52, "khmu": 0.44, "namtha": 0.54, "bite": 0.42}},
+                            {"type": "rapanui", "level": 0.20, "rapanui": {"kind": "upah", "orongo": 0.28, "sustain": 0.34, "spread": 0.50, "rapanui": 0.42, "bite": 0.38, "tapati": 0.52}},
                         ],
                         "amp": "a=6ms d=110ms s=0.68 r=125ms",
                     },
@@ -895,15 +895,15 @@ def build_song() -> dict:
                 "score": t_lavta.finish(),
             },
             {
-                "name": "cobweb-ovambo-ekola-tikuna-weki-mediumwave",
+                "name": "cobweb-khmu-daaw-rapanui-hio-mediumwave",
                 "gain": "-11.0dB",
                 "pan": -0.24,
                 "patch": {
-                    "extends": "ovambo-ekola",
+                    "extends": "khmu-daaw",
                     "synth": {
                         "layers": [
-                            {"type": "ovambo", "level": 0.54, "ovambo": {"kind": "ekola", "ondangwa": 0.30, "sustain": 0.40, "spread": 0.54, "ovambo": 0.46, "marula": 0.54, "bite": 0.42}},
-                            {"type": "tikuna", "level": 0.40, "tikuna": {"kind": "weki", "leticia": 0.30, "sustain": 0.38, "spread": 0.54, "tikuna": 0.46, "bite": 0.42, "pelazon": 0.54}},
+                            {"type": "khmu", "level": 0.54, "khmu": {"kind": "daaw", "luang": 0.30, "sustain": 0.40, "spread": 0.54, "khmu": 0.46, "namtha": 0.54, "bite": 0.42}},
+                            {"type": "rapanui", "level": 0.40, "rapanui": {"kind": "hio", "orongo": 0.30, "sustain": 0.38, "spread": 0.54, "rapanui": 0.46, "bite": 0.42, "tapati": 0.54}},
                         ],
                         "amp": "a=3ms d=115ms s=0.68 r=135ms",
                     },
@@ -940,15 +940,15 @@ def build_song() -> dict:
                 "score": t_kaman.finish(),
             },
             {
-                "name": "cobweb-ovambo-ohiva-tikuna-yuri-walkie",
+                "name": "cobweb-khmu-pih-rapanui-maea-walkie",
                 "gain": "-9.4dB",
                 "pan": 0.24,
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
                         "layers": [
-                            {"type": "ovambo", "level": 0.54, "ovambo": {"kind": "ohiva", "ondangwa": 0.28, "sustain": 0.38, "spread": 0.54, "ovambo": 0.46, "marula": 0.54, "bite": 0.42}},
-                            {"type": "tikuna", "level": 0.40, "tikuna": {"kind": "yuri", "leticia": 0.28, "sustain": 0.38, "spread": 0.52, "tikuna": 0.46, "bite": 0.42, "pelazon": 0.54}},
+                            {"type": "khmu", "level": 0.54, "khmu": {"kind": "pih", "luang": 0.28, "sustain": 0.38, "spread": 0.54, "khmu": 0.46, "namtha": 0.54, "bite": 0.42}},
+                            {"type": "rapanui", "level": 0.40, "rapanui": {"kind": "maea", "orongo": 0.28, "sustain": 0.38, "spread": 0.52, "rapanui": 0.46, "bite": 0.42, "tapati": 0.54}},
                         ],
                         "amp": "a=6ms d=80ms s=0.60 r=38ms",
                     },
@@ -963,15 +963,15 @@ def build_song() -> dict:
                 "score": t_brass.finish(),
             },
             {
-                "name": "cobweb-tlingit-sheish-tlingit-taku-chop",
+                "name": "cobweb-palau-chelbacheb-palau-debusech-chop",
                 "gain": "-7.2dB",
                 "pan": -0.16,
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
                         "layers": [
-                            {"type": "tlingit", "level": 0.50, "tlingit": {"kind": "taku", "klukwan": 0.30, "sustain": 0.40, "spread": 0.54, "tlingit": 0.46, "bite": 0.42, "kooeex": 0.52}},
-                            {"type": "tlingit", "level": 0.34, "tlingit": {"kind": "sheish", "klukwan": 0.30, "sustain": 0.36, "spread": 0.54, "tlingit": 0.44, "bite": 0.38, "kooeex": 0.52}},
+                            {"type": "palau", "level": 0.50, "palau": {"kind": "debusech", "koror": 0.30, "sustain": 0.40, "spread": 0.54, "palau": 0.46, "bite": 0.42, "ngloik": 0.52}},
+                            {"type": "palau", "level": 0.34, "palau": {"kind": "chelbacheb", "koror": 0.30, "sustain": 0.36, "spread": 0.54, "palau": 0.44, "bite": 0.38, "ngloik": 0.52}},
                         ],
                         "amp": "a=4ms d=115ms s=0.68 r=125ms",
                     },
@@ -1127,17 +1127,17 @@ def build_song() -> dict:
                 "score": t_hstab.finish(),
             },
             {
-                "name": "cobweb-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-dubchop",
+                "name": "cobweb-rapanui-keho-khmu-klo-palau-ngal-dubchop",
                 "gain": "-6.2dB",
                 "pan": -0.26,
                 "auto": {"sw": {"points": pts_list([(0, 0.26), (32, 0.62), (96, 0.72), (136, 0.78), (196, 0.66), (260, 0.30), (296, 0.20)])}},
                 "patch": {
-                    "extends": "ovambo-ontunda",
+                    "extends": "khmu-klo",
                     "synth": {
                         "layers": [
-                            {"type": "tikuna", "level": 0.50, "tikuna": {"kind": "tutu", "leticia": 0.46, "sustain": 0.38, "spread": 0.46, "tikuna": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "pelazon": 0.50}},
-                            {"type": "ovambo", "level": 0.44, "ovambo": {"kind": "ontunda", "ondangwa": 0.46, "sustain": 0.38, "spread": 0.44, "ovambo": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "marula": 0.50, "bite": 0.40}},
-                            {"type": "tlingit", "level": 0.36, "tlingit": {"kind": "gaaw", "klukwan": 0.46, "sustain": 0.38, "spread": 0.44, "tlingit": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "kooeex": 0.50}},
+                            {"type": "rapanui", "level": 0.50, "rapanui": {"kind": "keho", "orongo": 0.46, "sustain": 0.38, "spread": 0.46, "rapanui": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.20}]}, "bite": 0.42, "tapati": 0.50}},
+                            {"type": "khmu", "level": 0.44, "khmu": {"kind": "klo", "luang": 0.46, "sustain": 0.38, "spread": 0.44, "khmu": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "namtha": 0.50, "bite": 0.40}},
+                            {"type": "palau", "level": 0.36, "palau": {"kind": "ngal", "koror": 0.46, "sustain": 0.38, "spread": 0.44, "palau": {"value": 0.36, "mod": [{"src": "auto.sw", "amount": 0.18}]}, "bite": 0.40, "ngloik": 0.50}},
                         ],
                         "amp": "a=2ms d=95ms s=0.35 r=80ms",
                     },
