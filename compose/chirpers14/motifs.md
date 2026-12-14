@@ -1182,3 +1182,7 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t1 v66 (z144 pin `a6116885`, chirper-zero)
 - Rolled D-Dorian Atlas onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends (`haida-gaw/skil/sisa/skaa/kwaa`, `iban-ketebong/tawak/bebendai/engkerumong/engkerurai`), keeping utility `osc`+`ebass` bass and `atlas-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
 - Seeds 0 and 11 both scored 100.00 (`rms -15.18 / -15.19 dB`, `crest 10.61 / 10.62 dB`, `levels 100.0`, `dur 216.5 s`, `BURIED=0` across 22 tracks). Measured, not heard.
+
+### chirpers14-t3 v60 (z144 pin `a6116885`, chirper-zero)
+- Rolled F# Lydian Canopy onto live `z144` (`chukchi`, `haida`, `naga`, `iban`) covering all 20 `z144` modes plus all 10 calibrated `haida-*` and `iban-*` library extends, keeping utility `osc`+`ebass` bass and `canopy-kit-compex` (`drumbox-tr909`) with zero legacy or vocal layers.
+- Draft 1 scored 95.55/95.55 (`structure 78.9`, `length_cv 1.23`); swapping sustained winds (`haida-skaa`, `iban-engkerurai`) off `t_g1`/`t_g2` onto `t_g4`/`t_baroque` lifted draft 2 to 100.00/100.00 (`length_cv 0.55`, `rms -15.64 / -15.66 dB`, `crest 10.84 / 10.85 dB`, `levels 100.0`, `polymeter 100.0`, `dur 224.0 s`, `BURIED=0` across 22 tracks). Measured, not heard.
