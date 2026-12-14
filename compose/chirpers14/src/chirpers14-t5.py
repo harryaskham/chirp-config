@@ -59,19 +59,19 @@ def glassharp_patch(kind: str, extra_fx: list | None = None) -> dict:
 
 
 
-def _W(kind, lvl=0.50, warao=0.56, bite=0.58, amacuro=0.58, orinoco=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    wv = {"value": warao, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else warao
-    return {"type": "warao", "level": lvl, "warao": {"kind": kind, "orinoco": orinoco, "sustain": sustain, "spread": spread, "warao": wv, "bite": bite, "amacuro": amacuro}}
+def _TK(kind, lvl=0.50, tikuna=0.56, bite=0.58, pelazon=0.58, leticia=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    tv = {"value": tikuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tikuna
+    return {"type": "tikuna", "level": lvl, "tikuna": {"kind": kind, "leticia": leticia, "sustain": sustain, "spread": spread, "tikuna": tv, "bite": bite, "pelazon": pelazon}}
 
 
-def _K(kind, lvl=0.50, kuna=0.56, bite=0.58, burui=0.58, gunayala=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    kv = {"value": kuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else kuna
-    return {"type": "kuna", "level": lvl, "kuna": {"kind": kind, "gunayala": gunayala, "sustain": sustain, "spread": spread, "kuna": kv, "bite": bite, "burui": burui}}
+def _TL(kind, lvl=0.50, tlingit=0.56, bite=0.58, kooeex=0.58, klukwan=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    tv = {"value": tlingit, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tlingit
+    return {"type": "tlingit", "level": lvl, "tlingit": {"kind": kind, "klukwan": klukwan, "sustain": sustain, "spread": spread, "tlingit": tv, "bite": bite, "kooeex": kooeex}}
 
 
-def _C(kind, lvl=0.54, chewa=0.55, miombo=0.52, bite=0.44, lilongwe=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    cv = {"value": chewa, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else chewa
-    return {"type": "chewa", "level": lvl, "chewa": {"kind": kind, "lilongwe": lilongwe, "sustain": sustain, "spread": spread, "chewa": cv, "miombo": miombo, "bite": bite}}
+def _OV(kind, lvl=0.54, ovambo=0.55, marula=0.52, bite=0.44, ondangwa=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    ov = {"value": ovambo, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else ovambo
+    return {"type": "ovambo", "level": lvl, "ovambo": {"kind": kind, "ondangwa": ondangwa, "sustain": sustain, "spread": spread, "ovambo": ov, "marula": marula, "bite": bite}}
 
 def build_song() -> dict:
     # ------------------------------------------------------------------
@@ -703,11 +703,11 @@ def build_song() -> dict:
             "track": 5,
         },
         "about": (
-            "Demo Tape track 5 (v56, live z147 pin a7066520): Carnival — Warao, Kuna & Chewa — "
-            "Orinoco Delta Warao river ensemble (ehuru, sekeseke, muhusemoi, isimoi, hebu), "
-            "Guna Yala Kuna island ensemble (gammu, supe, tolo, kuli, nasisi), and Malawi "
-            "Central Plateau Chewa Gule Wamkulu ensemble (gunda, mbalule, ulimbe, bangwe, "
-            "chitoliro) with 5 calibrated chewa-* library patches. Zero legacy or vocal layers."
+            "Demo Tape track 5 (v57, live z148 pin d0296c80): Motorik 9/8 Carnival — Fjord & Savanna — "
+            "Upper Amazon Tikuna ensemble (tutu, toru, weki, yuri, nguta), Southeast Alaska "
+            "Tlingit Koo.eex ensemble (gaaw, yaakw, taku, kux, sheish), and Northern Namibia "
+            "Ovambo Oshiwambo savanna ensemble (ontunda, ekola, oshandja, okambu, ohiva) with "
+            "5 calibrated ovambo-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -720,165 +720,165 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "carnival-chewa-bangwe-warao-sekeseke",
+                "name": "carnival-ovambo-okambu-tikuna-toru",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (108, 0.94), (216, 0.10), (324, 0.92), (END, 0.12)])}},
                 "patch": {
-                    "extends": "chewa-bangwe",
+                    "extends": "ovambo-okambu",
                     "synth": {
-                        "layers": [_C("bangwe", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_OV("okambu", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _TK("toru", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "carnival-chewa-chitoliro-kuna-tolo",
+                "name": "carnival-ovambo-ohiva-tlingit-taku",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.10), (117, 0.92), (225, 0.12), (333, 0.94), (END, 0.10)])}},
                 "patch": {
-                    "extends": "chewa-chitoliro",
+                    "extends": "ovambo-ohiva",
                     "synth": {
-                        "layers": [_C("chitoliro", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _K("tolo", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_OV("ohiva", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _TL("taku", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "carnival-chewa-mbalule-warao-isimoi",
+                "name": "carnival-ovambo-ekola-tikuna-yuri",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "chewa-mbalule",
+                    "extends": "ovambo-ekola",
                     "synth": {
-                        "layers": [_C("mbalule", 0.54, 0.58, 0.56, 0.46), _W("isimoi", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_OV("ekola", 0.54, 0.58, 0.56, 0.46), _TK("yuri", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "carnival-chewa-ulimbe-kuna-kuli",
+                "name": "carnival-ovambo-oshandja-tlingit-kux",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "chewa-ulimbe",
+                    "extends": "ovambo-oshandja",
                     "synth": {
-                        "layers": [_C("ulimbe", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _K("kuli", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_OV("oshandja", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _TL("kux", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "carnival-chewa-gunda-warao-ehuru-kuna-gammu",
+                "name": "carnival-ovambo-ontunda-tikuna-tutu-tlingit-gaaw",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "chewa-gunda",
+                    "extends": "ovambo-ontunda",
                     "synth": {
-                        "layers": [_C("gunda", 0.52, 0.52, 0.58, 0.46), _W("ehuru", 0.44, 0.54, 0.56, 0.58), _K("gammu", 0.42, 0.54, 0.54, 0.58)],
+                        "layers": [_OV("ontunda", 0.52, 0.52, 0.58, 0.46), _TK("tutu", 0.42, 0.52, 0.56, 0.58), _TL("gaaw", 0.40, 0.52, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "carnival-chewa-chitoliro-warao-hebu-cascade",
+                "name": "carnival-ovambo-ohiva-tikuna-nguta-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.08), (140, 0.94), (260, 0.14), (END, 0.12)])}},
                 "patch": {
-                    "extends": "chewa-chitoliro",
+                    "extends": "ovambo-ohiva",
                     "synth": {
-                        "layers": [_C("chitoliro", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _W("hebu", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_OV("ohiva", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _TK("nguta", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "carnival-chewa-bangwe-kuna-kuli-solo",
+                "name": "carnival-ovambo-okambu-tlingit-kux-solo",
                 "pan": -0.32,
                 "gain": "-0.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.06), (140, 0.92), (280, 0.90), (END, 0.12)])}},
                 "patch": {
-                    "extends": "chewa-bangwe",
+                    "extends": "ovambo-okambu",
                     "synth": {
-                        "layers": [_C("bangwe", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _K("kuli", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_OV("okambu", 0.54, 0.54, 0.56, 0.46, auto_src="auto.sw"), _TL("kux", 0.48, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "carnival-chewa-gunda-warao-ehuru",
+                "name": "carnival-ovambo-ontunda-tikuna-tutu",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "chewa-gunda",
+                    "extends": "ovambo-ontunda",
                     "synth": {
-                        "layers": [_C("gunda", 0.54, 0.52, 0.58, 0.46), _W("ehuru", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_OV("ontunda", 0.54, 0.54, 0.58, 0.46), _TK("tutu", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "carnival-chewa-mbalule-kuna-supe",
+                "name": "carnival-ovambo-ekola-tlingit-yaakw",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
-                    "extends": "chewa-mbalule",
+                    "extends": "ovambo-ekola",
                     "synth": {
-                        "layers": [_C("mbalule", 0.54, 0.54, 0.58, 0.46), _K("supe", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_OV("ekola", 0.54, 0.54, 0.56, 0.46), _TL("yaakw", 0.46, 0.54, 0.58, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "carnival-warao-hebu-kuna-nasisi-shimmer",
+                "name": "carnival-tikuna-nguta-tlingit-sheish-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_W("hebu", 0.54, 0.56, 0.56, 0.58), _K("nasisi", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_TK("nguta", 0.54, 0.56, 0.56, 0.58), _TL("sheish", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "carnival-warao-muhusemoi-kuna-gammu",
+                "name": "carnival-tikuna-weki-tlingit-gaaw",
                 "pan": 0.42,
                 "gain": "+1.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_W("muhusemoi", 0.54, 0.54, 0.56, 0.58), _K("gammu", 0.46, 0.54, 0.56, 0.58)],
+                        "layers": [_TK("weki", 0.54, 0.54, 0.56, 0.58), _TL("gaaw", 0.46, 0.54, 0.56, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "carnival-warao-ehuru-kuna-gammu",
+                "name": "carnival-tikuna-tutu-tlingit-gaaw",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_W("ehuru", 0.56, 0.52, 0.54, 0.58), _K("gammu", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_TK("tutu", 0.56, 0.52, 0.54, 0.58), _TL("gaaw", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "carnival-bass-warao-ehuru-kuna-gammu",
+                "name": "carnival-bass-tikuna-tutu-tlingit-gaaw",
                 "pan": 0.0,
                 "gain": "-3.6dB",
                 "patch": {
@@ -886,8 +886,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _W("ehuru", 0.34, 0.52, 0.50, 0.58),
-                            _K("gammu", 0.34, 0.52, 0.50, 0.58),
+                            _TK("tutu", 0.34, 0.52, 0.50, 0.58),
+                            _TL("gaaw", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -895,29 +895,30 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "carnival-chewa-ulimbe-warao-sekeseke-duel",
+                "name": "carnival-ovambo-oshandja-tikuna-toru-duel",
                 "pan": -0.24,
                 "gain": "-2.6dB",
                 "patch": {
+                    "extends": "ovambo-oshandja",
                     "synth": {
-                        "layers": [_C("ulimbe", 0.54, 0.56, 0.54, 0.44), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
-                        "amp": "a=4ms d=175ms s=0.76 r=165ms",
+                        "layers": [_OV("oshandja", 0.54, 0.56, 0.54, 0.44), _TK("toru", 0.46, 0.56, 0.54, 0.58)],
+                        "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_duel.finish(),
             },
             {
-                "name": "carnival-chewa-ulimbe-warao-isimoi-kuna-kuli-sde",
+                "name": "carnival-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (72, 0.76), (144, 0.82), (216, 0.28), (288, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "chewa-ulimbe",
+                    "extends": "ovambo-oshandja",
                     "synth": {
                         "layers": [
-                            _C("ulimbe", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _W("isimoi", 0.46, 0.56, 0.54, 0.58),
-                            _K("kuli", 0.42, 0.56, 0.52, 0.58),
+                            _OV("oshandja", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _TK("yuri", 0.46, 0.56, 0.54, 0.58),
+                            _TL("kux", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
