@@ -10316,7 +10316,7 @@
     {
       "id": "chirpers14-t2",
       "song": "songs/chirpers14-t2.yaml",
-      "reference": "chirpers — Tuntui & Alepa Yard",
+      "reference": "chirpers — Aip & Mayohuacan Yard",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t2 OUT.wav",
@@ -10338,7 +10338,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "Tuntui & Alepa Yard",
+        "title": "Aip & Mayohuacan Yard",
         "track": 2,
         "year": 2026
       },
