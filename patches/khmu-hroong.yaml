@@ -1,0 +1,23 @@
+{
+  "about": "Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu).",
+  "synth": {
+    "layers": [
+      {
+        "type": "khmu",
+        "khmu": {
+          "kind": "hroong",
+          "luang": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "khmu": 0.55,
+          "namtha": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.0dB"
+  ]
+}

@@ -49,19 +49,19 @@ class Lane:
 
 
 
-def _TK(kind, lvl=0.50, tikuna=0.56, bite=0.58, pelazon=0.58, leticia=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": tikuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tikuna
-    return {"type": "tikuna", "level": lvl, "tikuna": {"kind": kind, "leticia": leticia, "sustain": sustain, "spread": spread, "tikuna": tv, "bite": bite, "pelazon": pelazon}}
+def _RP(kind, lvl=0.50, rapanui=0.56, bite=0.58, tapati=0.58, orongo=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    rv = {"value": rapanui, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else rapanui
+    return {"type": "rapanui", "level": lvl, "rapanui": {"kind": kind, "orongo": orongo, "sustain": sustain, "spread": spread, "rapanui": rv, "bite": bite, "tapati": tapati}}
 
 
-def _TL(kind, lvl=0.50, tlingit=0.56, bite=0.58, kooeex=0.58, klukwan=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": tlingit, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else tlingit
-    return {"type": "tlingit", "level": lvl, "tlingit": {"kind": kind, "klukwan": klukwan, "sustain": sustain, "spread": spread, "tlingit": tv, "bite": bite, "kooeex": kooeex}}
+def _PL(kind, lvl=0.50, palau=0.56, bite=0.58, ngloik=0.58, koror=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    pv = {"value": palau, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else palau
+    return {"type": "palau", "level": lvl, "palau": {"kind": kind, "koror": koror, "sustain": sustain, "spread": spread, "palau": pv, "bite": bite, "ngloik": ngloik}}
 
 
-def _OV(kind, lvl=0.54, ovambo=0.55, marula=0.52, bite=0.44, ondangwa=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    ov = {"value": ovambo, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else ovambo
-    return {"type": "ovambo", "level": lvl, "ovambo": {"kind": kind, "ondangwa": ondangwa, "sustain": sustain, "spread": spread, "ovambo": ov, "marula": marula, "bite": bite}}
+def _KH(kind, lvl=0.54, khmu=0.55, namtha=0.52, bite=0.44, luang=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    kv = {"value": khmu, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else khmu
+    return {"type": "khmu", "level": lvl, "khmu": {"kind": kind, "luang": luang, "sustain": sustain, "spread": spread, "khmu": kv, "namtha": namtha, "bite": bite}}
 
 def build_song() -> dict:
     dd_ch = ["D3,F3,A3,C4", "G3,B3,D4,F4", "A3,C4,E4,G4", "C3,E3,G3,B3"]
@@ -552,11 +552,11 @@ def build_song() -> dict:
             "track": 1,
         },
         "about": (
-            "Demo Tape track 1 (v70, live z148 pin d0296c80): Amazon, Fjord & Savanna — "
-            "Upper Amazon Tikuna ensemble (tutu, toru, weki, yuri, nguta), Southeast Alaska "
-            "Tlingit Koo.eex ensemble (gaaw, yaakw, taku, kux, sheish), and Northern Namibia "
-            "Ovambo Oshiwambo savanna ensemble (ontunda, ekola, oshandja, okambu, ohiva) with "
-            "5 calibrated ovambo-* library patches. Zero legacy or vocal layers."
+            "Demo Tape track 1 (v71, live z149 pin 772f42f4): Crater, Upland & Lagoon — "
+            "Easter Island Rapa Nui Tapati ensemble (keho, kauaha, hio, maea, upah), Northern "
+            "Laos Khmu upland ensemble (klo, daaw, teung, pih, hroong), and Western Caroline "
+            "Islands Palau Ngloik ensemble (ngal, tumd, debusech, olai, chelbacheb) with "
+            "5 calibrated khmu-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -569,247 +569,247 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "atlas-ovambo-okambu-tikuna-weki",
+                "name": "atlas-khmu-teung-rapanui-hio",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.25), (96, 0.72), (192, 0.35), (288, 0.85), (END, 0.30)])}},
                 "patch": {
-                    "extends": "ovambo-okambu",
+                    "extends": "khmu-teung",
                     "synth": {
-                        "layers": [_OV("okambu", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _TK("weki", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("teung", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _RP("hio", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.text(),
             },
             {
-                "name": "atlas-ovambo-ohiva-tlingit-taku",
+                "name": "atlas-khmu-pih-palau-debusech",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (112, 0.78), (216, 0.34), (312, 0.82), (END, 0.28)])}},
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
-                        "layers": [_OV("ohiva", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _TL("taku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("pih", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _PL("debusech", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.text(),
             },
             {
-                "name": "scherzo-tikuna-yuri-tlingit-kux",
+                "name": "scherzo-rapanui-maea-palau-olai",
                 "pan": -0.34,
                 "gain": "-4.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("yuri", 0.54, 0.58, 0.56, 0.58), _TL("kux", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_RP("maea", 0.54, 0.58, 0.56, 0.58), _PL("olai", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.text(),
             },
             {
-                "name": "scherzo-ovambo-oshandja-tikuna-toru",
+                "name": "scherzo-khmu-hroong-rapanui-kauaha",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
-                        "layers": [_OV("oshandja", 0.54, 0.56, 0.54, 0.44), _TK("toru", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("hroong", 0.54, 0.56, 0.54, 0.44), _RP("kauaha", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.text(),
             },
             {
-                "name": "fugue-tlingit-taku-tikuna-weki",
+                "name": "fugue-palau-debusech-rapanui-hio",
                 "pan": -0.26,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TL("taku", 0.54, 0.56, 0.54, 0.58), _TK("weki", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_PL("debusech", 0.54, 0.56, 0.54, 0.58), _RP("hio", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_baroque.text(),
             },
             {
-                "name": "atlas-ovambo-ekola-tlingit-gaaw",
+                "name": "atlas-khmu-daaw-palau-ngal",
                 "pan": -0.18,
                 "gain": "-1.2dB",
                 "patch": {
-                    "extends": "ovambo-ekola",
+                    "extends": "khmu-daaw",
                     "synth": {
-                        "layers": [_OV("ekola", 0.54, 0.55, 0.56, 0.46), _TL("gaaw", 0.46, 0.55, 0.56, 0.58)],
+                        "layers": [_KH("daaw", 0.54, 0.55, 0.56, 0.46), _PL("ngal", 0.46, 0.55, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_paraguay.text(),
             },
             {
-                "name": "sanctuary-ovambo-ontunda-tikuna-tutu",
+                "name": "sanctuary-khmu-klo-rapanui-keho",
                 "pan": 0.0,
                 "gain": "-4.8dB",
                 "patch": {
-                    "extends": "ovambo-ontunda",
+                    "extends": "khmu-klo",
                     "synth": {
-                        "layers": [_OV("ontunda", 0.56, 0.52, 0.58, 0.46), _TK("tutu", 0.48, 0.52, 0.58, 0.58)],
+                        "layers": [_KH("klo", 0.56, 0.52, 0.58, 0.46), _RP("keho", 0.48, 0.52, 0.58, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.text(),
             },
             {
-                "name": "atlas-ovambo-oshandja-tlingit-yaakw",
+                "name": "atlas-khmu-hroong-palau-tumd",
                 "pan": 0.14,
                 "gain": "-0.8dB",
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
-                        "layers": [_OV("oshandja", 0.54, 0.54, 0.58, 0.46), _TL("yaakw", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("hroong", 0.54, 0.54, 0.58, 0.46), _PL("tumd", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.72 r=165ms",
                     },
                 },
                 "score": t_saung.text(),
             },
             {
-                "name": "scherzo-ovambo-ohiva-tikuna-nguta",
+                "name": "scherzo-khmu-pih-rapanui-upah",
                 "pan": -0.20,
                 "gain": "-1.2dB",
                 "patch": {
-                    "extends": "ovambo-ohiva",
+                    "extends": "khmu-pih",
                     "synth": {
-                        "layers": [_OV("ohiva", 0.54, 0.56, 0.54, 0.46), _TK("nguta", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("pih", 0.54, 0.56, 0.54, 0.46), _RP("upah", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_clarsach.text(),
             },
             {
-                "name": "atlas-ovambo-ekola-tlingit-sheish-cascade",
+                "name": "atlas-khmu-daaw-palau-chelbacheb-cascade",
                 "pan": 0.28,
                 "gain": "-1.0dB",
                 "patch": {
-                    "extends": "ovambo-ekola",
+                    "extends": "khmu-daaw",
                     "synth": {
-                        "layers": [_OV("ekola", 0.54, 0.56, 0.54, 0.44), _TL("sheish", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("daaw", 0.54, 0.56, 0.54, 0.44), _PL("chelbacheb", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.text(),
             },
             {
-                "name": "scherzo-ovambo-okambu-tlingit-kux-solo",
+                "name": "scherzo-khmu-teung-palau-olai-solo",
                 "pan": -0.32,
                 "gain": "-0.6dB",
                 "patch": {
-                    "extends": "ovambo-okambu",
+                    "extends": "khmu-teung",
                     "synth": {
-                        "layers": [_OV("okambu", 0.54, 0.54, 0.56, 0.46), _TL("kux", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_KH("teung", 0.54, 0.54, 0.56, 0.46), _PL("olai", 0.48, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.text(),
             },
             {
-                "name": "sanctuary-ovambo-ontunda-tlingit-gaaw-drone",
+                "name": "sanctuary-khmu-klo-palau-ngal-drone",
                 "pan": -0.14,
                 "gain": "+2.2dB",
                 "patch": {
-                    "extends": "ovambo-ontunda",
+                    "extends": "khmu-klo",
                     "synth": {
-                        "layers": [_OV("ontunda", 0.54, 0.54, 0.58, 0.46), _TL("gaaw", 0.46, 0.54, 0.54, 0.58)],
+                        "layers": [_KH("klo", 0.54, 0.54, 0.58, 0.46), _PL("ngal", 0.46, 0.54, 0.54, 0.58)],
                         "amp": "a=4ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_rebab.text(),
             },
             {
-                "name": "fugue-tikuna-weki-tlingit-taku-counter",
+                "name": "fugue-rapanui-hio-palau-debusech-counter",
                 "pan": 0.18,
                 "gain": "+1.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("weki", 0.54, 0.56, 0.54, 0.58), _TL("taku", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_RP("hio", 0.54, 0.56, 0.54, 0.58), _PL("debusech", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_tanbur.text(),
             },
             {
-                "name": "atlas-ovambo-ohiva-tikuna-yuri",
+                "name": "atlas-khmu-pih-rapanui-maea",
                 "pan": 0.32,
                 "gain": "+2.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_OV("ohiva", 0.54, 0.56, 0.54, 0.44), _TK("yuri", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_KH("pih", 0.54, 0.56, 0.54, 0.44), _RP("maea", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_cumbus.text(),
             },
             {
-                "name": "scherzo-tikuna-tutu-ovambo-ontunda",
+                "name": "scherzo-rapanui-keho-khmu-klo",
                 "pan": -0.36,
                 "gain": "+0.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("tutu", 0.54, 0.54, 0.56, 0.58), _OV("ontunda", 0.46, 0.52, 0.58, 0.46)],
+                        "layers": [_RP("keho", 0.54, 0.54, 0.56, 0.58), _KH("klo", 0.46, 0.52, 0.58, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.text(),
             },
             {
-                "name": "fugue-tlingit-yaakw-tikuna-toru",
+                "name": "fugue-palau-tumd-rapanui-kauaha",
                 "pan": 0.36,
                 "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TL("yaakw", 0.54, 0.54, 0.56, 0.58), _TK("toru", 0.46, 0.54, 0.58, 0.58)],
+                        "layers": [_PL("tumd", 0.54, 0.54, 0.56, 0.58), _RP("kauaha", 0.46, 0.54, 0.58, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.text(),
             },
             {
-                "name": "atlas-tikuna-nguta-tlingit-sheish-shimmer",
+                "name": "atlas-rapanui-upah-palau-chelbacheb-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("nguta", 0.54, 0.56, 0.56, 0.58), _TL("sheish", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_RP("upah", 0.54, 0.56, 0.56, 0.58), _PL("chelbacheb", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.text(),
             },
             {
-                "name": "scherzo-tikuna-toru-ovambo-ekola",
+                "name": "scherzo-rapanui-kauaha-khmu-daaw",
                 "pan": 0.42,
                 "gain": "+1.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("toru", 0.54, 0.54, 0.56, 0.58), _OV("ekola", 0.46, 0.54, 0.56, 0.46)],
+                        "layers": [_RP("kauaha", 0.54, 0.54, 0.56, 0.58), _KH("daaw", 0.46, 0.54, 0.56, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.text(),
             },
             {
-                "name": "atlas-tikuna-tutu-tlingit-gaaw",
+                "name": "atlas-rapanui-keho-palau-ngal",
                 "pan": 0.0,
                 "gain": "-4.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [_TK("tutu", 0.56, 0.52, 0.54, 0.58), _TL("gaaw", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_RP("keho", 0.56, 0.52, 0.54, 0.58), _PL("ngal", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.text(),
             },
             {
-                "name": "atlas-bass-tikuna-tutu-tlingit-gaaw",
+                "name": "atlas-bass-rapanui-keho-palau-ngal",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
@@ -817,8 +817,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _TK("tutu", 0.34, 0.52, 0.50, 0.58),
-                            _TL("gaaw", 0.34, 0.52, 0.50, 0.58),
+                            _RP("keho", 0.34, 0.52, 0.50, 0.58),
+                            _PL("ngal", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -826,17 +826,17 @@ def build_song() -> dict:
                 "score": t_bass.text(),
             },
             {
-                "name": "atlas-ovambo-oshandja-tikuna-yuri-tlingit-kux-polyrhythm",
+                "name": "atlas-khmu-hroong-rapanui-maea-palau-olai-polyrhythm",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (64, 0.76), (120, 0.82), (184, 0.28), (228, 0.76), (END, 0.34)])}},
                 "patch": {
-                    "extends": "ovambo-oshandja",
+                    "extends": "khmu-hroong",
                     "synth": {
                         "layers": [
-                            _OV("oshandja", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _TK("yuri", 0.46, 0.56, 0.54, 0.58),
-                            _TL("kux", 0.42, 0.56, 0.52, 0.58),
+                            _KH("hroong", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _RP("maea", 0.46, 0.56, 0.54, 0.58),
+                            _PL("olai", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },

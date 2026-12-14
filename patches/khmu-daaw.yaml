@@ -1,0 +1,23 @@
+{
+  "about": "Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu).",
+  "synth": {
+    "layers": [
+      {
+        "type": "khmu",
+        "khmu": {
+          "kind": "daaw",
+          "luang": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "khmu": 0.54,
+          "namtha": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.2dB"
+  ]
+}

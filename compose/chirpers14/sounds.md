@@ -1903,3 +1903,11 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `tlingit-taku` (`type: tlingit`, `kind: taku`): Tlingit carved cedar and kelp-bulb coastal fjord horn — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
 - `tlingit-kux` (`type: tlingit`, `kind: kux`): Tlingit carved bone and cedar spirit whistle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
 - `tlingit-sheish` (`type: tlingit`, `kind: sheish`): Tlingit carved cedar and puffin-beak dance rattle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+
+### z149 live patches (khmu — pin `772f42f4`, calibrated on live pin to -19.0 dB RMS)
+
+- `khmu-klo` (`type: khmu`, `kind: klo`, `-4.5dB`): Northern Laos Khmu cast-bronze ceremonial rain-drum — first heard in `chirpers14-t1` v71.
+- `khmu-daaw` (`type: khmu`, `kind: daaw`, `-4.2dB`): Northern Laos Khmu bundled bamboo stamping tubes and clapper — first heard in `chirpers14-t1` v71.
+- `khmu-teung` (`type: khmu`, `kind: teung`, `-8.2dB`): Northern Laos Khmu two-string carved-gourd upland lute — first heard in `chirpers14-t1` v71.
+- `khmu-pih` (`type: khmu`, `kind: pih`, `+0.1dB`): Northern Laos Khmu free-reed upland bamboo flute — first heard in `chirpers14-t1` v71.
+- `khmu-hroong` (`type: khmu`, `kind: hroong`, `-4.0dB`): Northern Laos Khmu hand-carved bamboo jaw harp — first heard in `chirpers14-t1` v71.
