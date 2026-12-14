@@ -10888,7 +10888,7 @@
     {
       "id": "chirpers16-t1",
       "song": "songs/chirpers16-t1.yaml",
-      "reference": "chirpers — Track 1 (untitled)",
+      "reference": "chirpers — A Drop Out of Place",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t1 OUT.wav",
@@ -10908,7 +10908,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 1 (untitled)",
+        "title": "A Drop Out of Place",
         "track": 1,
         "year": 2026
       },
