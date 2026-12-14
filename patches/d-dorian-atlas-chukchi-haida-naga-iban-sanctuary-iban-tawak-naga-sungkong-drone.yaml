@@ -1,0 +1,41 @@
+{
+ "about": "Sarawak Iban deep suspended hanging bossed bronze gong (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Chukchi, Haida, Naga & Iban v66 (track sanctuary-iban-tawak-naga-sungkong-drone): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-5.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "185ms",
+   "r": "175ms",
+   "s": 0.78
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.46,
+     "bronze": 0.58,
+     "iban": 0.54,
+     "kind": "tawak"
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "level": 0.46,
+    "naga": {
+     "bite": 0.54,
+     "naga": 0.54,
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ }
+}

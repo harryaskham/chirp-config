@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "chukchi": {
+     "bite": 0.56,
+     "chukchi": 0.58,
+     "kind": "kalal",
+     "spread": 0.54
+    },
+    "level": 0.54,
+    "type": "chukchi"
+   },
+   {
+    "level": 0.46,
+    "naga": {
+     "bite": 0.54,
+     "kind": "tati",
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Chukchi, Haida, Naga & Iban v60 (track canopy-chukchi-kalal-naga-tati): every extends and override resolved, so it stands by itself."
+}

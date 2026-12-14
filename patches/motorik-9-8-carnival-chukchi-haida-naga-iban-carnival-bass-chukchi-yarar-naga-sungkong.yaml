@@ -1,0 +1,45 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "150ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.7
+   },
+   {
+    "ebass": {
+     "growl": 0.14,
+     "tone": 0.34
+    },
+    "level": 0.45,
+    "type": "ebass"
+   },
+   {
+    "chukchi": {
+     "bite": 0.5,
+     "chukchi": 0.52,
+     "spread": 0.54
+    },
+    "level": 0.34,
+    "type": "chukchi"
+   },
+   {
+    "level": 0.34,
+    "naga": {
+     "bite": 0.5,
+     "naga": 0.52,
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Motorik 9/8 Carnival \u2014 Chukchi, Haida, Naga & Iban v53 (track carnival-bass-chukchi-yarar-naga-sungkong): every extends and override resolved, so it stands by itself."
+}

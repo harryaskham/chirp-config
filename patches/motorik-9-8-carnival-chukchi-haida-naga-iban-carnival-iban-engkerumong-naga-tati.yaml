@@ -1,0 +1,48 @@
+{
+ "about": "Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from Motorik 9/8 Carnival \u2014 Chukchi, Haida, Naga & Iban v53 (track carnival-iban-engkerumong-naga-tati): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-7.6dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "iban": {
+     "bronze": 0.54,
+     "iban": {
+      "mod": [
+       {
+        "amount": 0.62,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.22
+     },
+     "kind": "engkerumong"
+    },
+    "level": 0.56,
+    "type": "iban"
+   },
+   {
+    "level": 0.46,
+    "naga": {
+     "bite": 0.54,
+     "kind": "tati",
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ }
+}

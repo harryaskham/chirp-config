@@ -1,0 +1,49 @@
+{
+ "about": "Sarawak Iban gourd seven-pipe bamboo free-reed mouth organ (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Chukchi, Haida, Naga & Iban v66 (track atlas-iban-engkerurai-naga-theku): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "+0.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "190ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.42,
+     "bronze": 0.56,
+     "iban": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.55
+     },
+     "kind": "engkerurai"
+    },
+    "level": 0.56,
+    "type": "iban"
+   },
+   {
+    "level": 0.46,
+    "naga": {
+     "bite": 0.54,
+     "kind": "theku",
+     "spread": 0.54
+    },
+    "type": "naga"
+   }
+  ]
+ }
+}

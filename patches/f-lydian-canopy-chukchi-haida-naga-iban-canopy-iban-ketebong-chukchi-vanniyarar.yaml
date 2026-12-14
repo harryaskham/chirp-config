@@ -1,0 +1,40 @@
+{
+ "about": "Sarawak Iban waisted hourglass longhouse wooden drum (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Chukchi, Haida, Naga & Iban v60 (track canopy-iban-ketebong-chukchi-vanniyarar): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.9dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "iban": {
+     "bite": 0.46,
+     "bronze": 0.58,
+     "iban": 0.54
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "chukchi": {
+     "bite": 0.56,
+     "kind": "vanniyarar",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "chukchi"
+   }
+  ]
+ }
+}

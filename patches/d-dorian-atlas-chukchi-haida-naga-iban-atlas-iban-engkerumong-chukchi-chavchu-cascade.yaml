@@ -1,0 +1,40 @@
+{
+ "about": "Sarawak Iban tuned small bossed bronze kettle gong row (type: iban). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Chukchi, Haida, Naga & Iban v66 (track atlas-iban-engkerumong-chukchi-chavchu-cascade): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-7.6dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "iban": {
+     "bronze": 0.54,
+     "iban": 0.56,
+     "kind": "engkerumong"
+    },
+    "level": 0.54,
+    "type": "iban"
+   },
+   {
+    "chukchi": {
+     "bite": 0.56,
+     "kind": "chavchu",
+     "spread": 0.54
+    },
+    "level": 0.46,
+    "type": "chukchi"
+   }
+  ]
+ }
+}
