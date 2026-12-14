@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "bunun": {
+     "bite": 0.5,
+     "bunun": 0.54,
+     "cypress": 0.54,
+     "kind": "latuk",
+     "spread": 0.46,
+     "sustain": 0.44,
+     "yushan": 0.34
+    },
+    "type": "bunun"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Closing Bell at The Damp Cellar v34 (track cathedral_luzon_dabakan_z145): every extends and override resolved, so it stands by itself."
+}
