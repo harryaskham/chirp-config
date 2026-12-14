@@ -1848,3 +1848,16 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `patches/zapotec-caparazon.yaml` (`gain -4.6dB`, cal rms `-19.05 dB`, pk `-11.69 dBFS`): antler-struck turtle-shell carapace idiophone.
 - `patches/zapotec-carrizo.yaml` (`gain -0.1dB`, cal rms `-18.93 dB`, pk `-11.55 dBFS`): Isthmus river-cane vertical flute.
 - `patches/zapotec-chirimia.yaml` (`gain -8.0dB`, cal rms `-18.96 dB`, pk `-14.65 dBFS`): Oaxacan double-reed conical shawm.
+
+### z146 live patches (pohnpei, taino — pin `44cbbb78`, patches commit `977ecd7db`)
+
+- `pohnpei-aip` (`type: pohnpei`, `kind: aip`): Pohnpei hollowed-breadfruit hourglass drum — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `pohnpei-sakau` (`type: pohnpei`, `kind: sakau`): Pohnpei basalt *sakau* pounding slab percussion — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `pohnpei-kating` (`type: pohnpei`, `kind: kating`): Pohnpei nose-blown bamboo ceremonial flute — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `pohnpei-pwil` (`type: pohnpei`, `kind: pwil`): Pohnpei triton-shell ceremonial conch horn — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `pohnpei-pehi` (`type: pohnpei`, `kind: pehi`): Pohnpei carved-wood dance sticks and coral-shell rattle — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `taino-mayohuacan` (`type: taino`, `kind: mayohuacan`): Taino carved mahogany ceremonial H-slit drum — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `taino-guamo` (`type: taino`, `kind: guamo`): Taino queen-conch ceremonial coastal horn — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `taino-fotuto` (`type: taino`, `kind: fotuto`): Taino hollowed palm-trunk festival trumpet — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `taino-guayo` (`type: taino`, `kind: guayo`): Taino notched hardwood and bone rhythmic scraper — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+- `taino-higuera` (`type: taino`, `kind: higuera`): Taino dried calabash and coastal-pebble dance shaker — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
