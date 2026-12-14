@@ -56,19 +56,19 @@ class Lane:
 
 
 
-def _P(kind, lvl=0.50, pohnpei=0.56, bite=0.58, nanmadol=0.58, sokehs=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    pv = {"value": pohnpei, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else pohnpei
-    return {"type": "pohnpei", "level": lvl, "pohnpei": {"kind": kind, "sokehs": sokehs, "sustain": sustain, "spread": spread, "pohnpei": pv, "bite": bite, "nanmadol": nanmadol}}
+def _W(kind, lvl=0.50, warao=0.56, bite=0.58, amacuro=0.58, orinoco=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    wv = {"value": warao, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else warao
+    return {"type": "warao", "level": lvl, "warao": {"kind": kind, "orinoco": orinoco, "sustain": sustain, "spread": spread, "warao": wv, "bite": bite, "amacuro": amacuro}}
 
 
-def _T(kind, lvl=0.50, taino=0.56, bite=0.58, areito=0.58, boriken=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    tv = {"value": taino, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else taino
-    return {"type": "taino", "level": lvl, "taino": {"kind": kind, "boriken": boriken, "sustain": sustain, "spread": spread, "taino": tv, "bite": bite, "areito": areito}}
+def _K(kind, lvl=0.50, kuna=0.56, bite=0.58, burui=0.58, gunayala=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    kv = {"value": kuna, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else kuna
+    return {"type": "kuna", "level": lvl, "kuna": {"kind": kind, "gunayala": gunayala, "sustain": sustain, "spread": spread, "kuna": kv, "bite": bite, "burui": burui}}
 
 
-def _Z(kind, lvl=0.54, zapotec=0.55, copal=0.52, bite=0.44, oaxaca=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    zv = {"value": zapotec, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else zapotec
-    return {"type": "zapotec", "level": lvl, "zapotec": {"kind": kind, "oaxaca": oaxaca, "sustain": sustain, "spread": spread, "zapotec": zv, "copal": copal, "bite": bite}}
+def _C(kind, lvl=0.54, chewa=0.55, miombo=0.52, bite=0.44, lilongwe=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    cv = {"value": chewa, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else chewa
+    return {"type": "chewa", "level": lvl, "chewa": {"kind": kind, "lilongwe": lilongwe, "sustain": sustain, "spread": spread, "chewa": cv, "miombo": miombo, "bite": bite}}
 
 def build_song() -> dict:
     lyd_ch = ["F#3,A#3,C#4,E#4", "G#3,B#3,D#4,F#4", "D#3,F#3,A#3,C#4", "C#3,E#3,G#3,B#3"]
@@ -676,11 +676,11 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape track 3 (v62, live z146 pin 44cbbb78): Canopy — Pohnpei, Taino & Zapotec — "
-            "Micronesian Pohnpei reef ensemble (aip, sakau, kating, pwil, pehi), Caribbean Taino "
-            "batey ceremonial ensemble (mayohuacan, guamo, fotuto, guayo, higuera), and Oaxaca "
-            "Isthmus Zapotec Sones Istmenos ensemble (huehuetl, teponaztle, caparazon, carrizo, "
-            "chirimia) with 5 calibrated zapotec-* library patches. Zero legacy or vocal layers."
+            "Demo Tape track 3 (v63, live z147 pin a7066520): Canopy — Warao, Kuna & Chewa — "
+            "Orinoco Delta Warao river ensemble (ehuru, sekeseke, muhusemoi, isimoi, hebu), "
+            "Guna Yala Kuna island ensemble (gammu, supe, tolo, kuli, nasisi), and Malawi "
+            "Central Plateau Chewa Gule Wamkulu ensemble (gunda, mbalule, ulimbe, bangwe, "
+            "chitoliro) with 5 calibrated chewa-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -693,248 +693,248 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "canopy-zapotec-carrizo-pohnpei-kating",
+                "name": "canopy-chewa-bangwe-warao-sekeseke",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.78), (192, 0.30), (288, 0.78), (384, 0.38)])}},
                 "patch": {
-                    "extends": "zapotec-carrizo",
+                    "extends": "chewa-bangwe",
                     "synth": {
-                        "layers": [_Z("carrizo", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _P("kating", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("bangwe", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "canopy-zapotec-chirimia-taino-fotuto",
+                "name": "canopy-chewa-chitoliro-kuna-tolo",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (384, 0.32)])}},
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
-                        "layers": [_Z("chirimia", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _T("fotuto", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("chitoliro", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _K("tolo", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "canopy-pohnpei-aip-taino-mayohuacan-s2",
+                "name": "canopy-warao-ehuru-kuna-gammu-s2",
                 "pan": -0.34,
                 "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("aip", 0.56, 0.24, 0.26, 0.62), _T("mayohuacan", 0.48, 0.24, 0.26, 0.62)],
+                        "layers": [_W("ehuru", 0.56, 0.24, 0.26, 0.62), _K("gammu", 0.48, 0.24, 0.26, 0.62)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "canopy-zapotec-caparazon-pohnpei-sakau",
+                "name": "canopy-chewa-ulimbe-warao-muhusemoi",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (140, 0.78), (270, 0.76), (384, 0.40)])}},
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
-                        "layers": [_Z("caparazon", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _P("sakau", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("ulimbe", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _W("muhusemoi", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "canopy-taino-fotuto-pohnpei-kating",
+                "name": "canopy-kuna-tolo-warao-sekeseke",
                 "pan": -0.26,
                 "gain": "-3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_T("fotuto", 0.54, 0.56, 0.54, 0.58), _P("kating", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_K("tolo", 0.54, 0.56, 0.54, 0.58), _W("sekeseke", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
             {
-                "name": "canopy-zapotec-chirimia-pohnpei-pwil-s3",
+                "name": "canopy-chewa-chitoliro-warao-isimoi-s3",
                 "pan": -0.18,
                 "gain": "+1.8dB",
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
-                        "layers": [_Z("chirimia", 0.58, 0.86, 0.58, 0.72), _P("pwil", 0.50, 0.84, 0.76, 0.62)],
+                        "layers": [_C("chitoliro", 0.58, 0.86, 0.58, 0.72), _W("isimoi", 0.50, 0.84, 0.76, 0.62)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_paraguay.finish(),
             },
             {
-                "name": "canopy-zapotec-huehuetl-pohnpei-aip",
+                "name": "canopy-chewa-gunda-warao-ehuru",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "zapotec-huehuetl",
+                    "extends": "chewa-gunda",
                     "synth": {
-                        "layers": [_Z("huehuetl", 0.56, 0.52, 0.58, 0.46), _P("aip", 0.48, 0.52, 0.58, 0.58)],
+                        "layers": [_C("gunda", 0.56, 0.52, 0.58, 0.46), _W("ehuru", 0.48, 0.52, 0.58, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "canopy-zapotec-caparazon-taino-guamo",
+                "name": "canopy-chewa-ulimbe-kuna-supe",
                 "pan": 0.14,
                 "gain": "-0.6dB",
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
-                        "layers": [_Z("caparazon", 0.54, 0.54, 0.58, 0.46), _T("guamo", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_C("ulimbe", 0.54, 0.54, 0.58, 0.46), _K("supe", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.72 r=165ms",
                     },
                 },
                 "score": t_saung.finish(),
             },
             {
-                "name": "canopy-zapotec-chirimia-pohnpei-pehi",
+                "name": "canopy-chewa-chitoliro-warao-hebu",
                 "pan": -0.20,
                 "gain": "+0.2dB",
                 "patch": {
-                    "extends": "zapotec-chirimia",
+                    "extends": "chewa-chitoliro",
                     "synth": {
-                        "layers": [_Z("chirimia", 0.54, 0.56, 0.54, 0.46), _P("pehi", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_C("chitoliro", 0.54, 0.56, 0.54, 0.46), _W("hebu", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "canopy-zapotec-teponaztle-taino-higuera-cascade",
+                "name": "canopy-chewa-mbalule-kuna-nasisi-cascade",
                 "pan": 0.28,
                 "gain": "+1.6dB",
                 "patch": {
-                    "extends": "zapotec-teponaztle",
+                    "extends": "chewa-mbalule",
                     "synth": {
-                        "layers": [_Z("teponaztle", 0.58, 0.86, 0.56, 0.74), _T("higuera", 0.50, 0.86, 0.80, 0.60)],
+                        "layers": [_C("mbalule", 0.58, 0.86, 0.56, 0.74), _K("nasisi", 0.50, 0.86, 0.80, 0.60)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "canopy-zapotec-carrizo-taino-guayo-solo",
+                "name": "canopy-chewa-bangwe-kuna-kuli-solo",
                 "pan": -0.32,
                 "gain": "+0.8dB",
                 "patch": {
-                    "extends": "zapotec-carrizo",
+                    "extends": "chewa-bangwe",
                     "synth": {
-                        "layers": [_Z("carrizo", 0.56, 0.24, 0.60, 0.20), _T("guayo", 0.46, 0.28, 0.28, 0.62)],
+                        "layers": [_C("bangwe", 0.56, 0.24, 0.60, 0.20), _K("kuli", 0.46, 0.28, 0.28, 0.62)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "canopy-zapotec-huehuetl-taino-mayohuacan-drone",
+                "name": "canopy-chewa-gunda-kuna-gammu-drone",
                 "pan": -0.14,
                 "gain": "+2.4dB",
                 "patch": {
-                    "extends": "zapotec-huehuetl",
+                    "extends": "chewa-gunda",
                     "synth": {
-                        "layers": [_Z("huehuetl", 0.54, 0.54, 0.58, 0.46), _T("mayohuacan", 0.46, 0.54, 0.54, 0.58)],
+                        "layers": [_C("gunda", 0.54, 0.54, 0.58, 0.46), _K("gammu", 0.46, 0.54, 0.54, 0.58)],
                         "amp": "a=4ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_rebab.finish(),
             },
             {
-                "name": "canopy-pohnpei-kating-taino-fotuto-counter",
+                "name": "canopy-warao-sekeseke-kuna-tolo-counter",
                 "pan": 0.18,
                 "gain": "+3.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("kating", 0.58, 0.84, 0.72, 0.60), _T("fotuto", 0.50, 0.84, 0.72, 0.60)],
+                        "layers": [_W("sekeseke", 0.58, 0.84, 0.72, 0.60), _K("tolo", 0.50, 0.84, 0.72, 0.60)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_tanbur.finish(),
             },
             {
-                "name": "canopy-zapotec-chirimia-pohnpei-pwil",
+                "name": "canopy-chewa-chitoliro-warao-isimoi",
                 "pan": 0.32,
                 "gain": "+2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_Z("chirimia", 0.54, 0.56, 0.54, 0.44), _P("pwil", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_C("chitoliro", 0.54, 0.56, 0.54, 0.44), _W("isimoi", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_cumbus.finish(),
             },
             {
-                "name": "canopy-pohnpei-aip-zapotec-huehuetl",
+                "name": "canopy-warao-ehuru-chewa-gunda",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("aip", 0.54, 0.54, 0.56, 0.58), _Z("huehuetl", 0.46, 0.52, 0.58, 0.46)],
+                        "layers": [_W("ehuru", 0.54, 0.54, 0.56, 0.58), _C("gunda", 0.46, 0.52, 0.58, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "canopy-taino-guamo-pohnpei-sakau",
+                "name": "canopy-kuna-supe-warao-muhusemoi",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [_T("guamo", 0.54, 0.54, 0.56, 0.58), _P("sakau", 0.46, 0.54, 0.58, 0.58)],
+                        "layers": [_K("supe", 0.54, 0.54, 0.56, 0.58), _W("muhusemoi", 0.46, 0.54, 0.58, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "canopy-pohnpei-pehi-taino-higuera-shimmer",
+                "name": "canopy-warao-hebu-kuna-nasisi-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("pehi", 0.54, 0.56, 0.56, 0.58), _T("higuera", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_W("hebu", 0.54, 0.56, 0.56, 0.58), _K("nasisi", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "canopy-pohnpei-sakau-zapotec-teponaztle",
+                "name": "canopy-warao-muhusemoi-chewa-mbalule",
                 "pan": 0.42,
                 "gain": "+2.0dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("sakau", 0.56, 0.26, 0.26, 0.62), _Z("teponaztle", 0.48, 0.26, 0.62, 0.20)],
+                        "layers": [_W("muhusemoi", 0.56, 0.26, 0.26, 0.62), _C("mbalule", 0.48, 0.26, 0.62, 0.20)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "canopy-pohnpei-aip-taino-mayohuacan",
+                "name": "canopy-warao-ehuru-kuna-gammu",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_P("aip", 0.56, 0.52, 0.54, 0.58), _T("mayohuacan", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_W("ehuru", 0.56, 0.52, 0.54, 0.58), _K("gammu", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "canopy-bass-pohnpei-aip-taino-mayohuacan",
+                "name": "canopy-bass-warao-ehuru-kuna-gammu",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
@@ -942,8 +942,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _P("aip", 0.34, 0.52, 0.50, 0.58),
-                            _T("mayohuacan", 0.34, 0.52, 0.50, 0.58),
+                            _W("ehuru", 0.34, 0.52, 0.50, 0.58),
+                            _K("gammu", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -951,17 +951,17 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "canopy-zapotec-caparazon-pohnpei-pwil-taino-guayo-sde",
+                "name": "canopy-chewa-ulimbe-warao-isimoi-kuna-kuli-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (60, 0.76), (220, 0.82), (332, 0.28), (362, 0.76), (B_END, 0.34)])}},
                 "patch": {
-                    "extends": "zapotec-caparazon",
+                    "extends": "chewa-ulimbe",
                     "synth": {
                         "layers": [
-                            _Z("caparazon", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _P("pwil", 0.46, 0.56, 0.54, 0.58),
-                            _T("guayo", 0.42, 0.56, 0.52, 0.58),
+                            _C("ulimbe", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _W("isimoi", 0.46, 0.56, 0.54, 0.58),
+                            _K("kuli", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
