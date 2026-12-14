@@ -10277,7 +10277,7 @@
     {
       "id": "chirpers14-t1",
       "song": "songs/chirpers14-t1.yaml",
-      "reference": "chirpers — D-Dorian Atlas — Delta & Miombo",
+      "reference": "chirpers — D-Dorian Atlas — Fjord & Savanna",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers14-t1 OUT.wav",
@@ -10298,7 +10298,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "Demo Tape",
-        "title": "D-Dorian Atlas — Delta & Miombo",
+        "title": "D-Dorian Atlas — Fjord & Savanna",
         "track": 1,
         "year": 2026
       },
