@@ -1,0 +1,23 @@
+{
+  "about": "Oaxaca Zapotec double-reed conical shawm (type: zapotec).",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapotec",
+        "zapotec": {
+          "kind": "chirimia",
+          "oaxaca": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "zapotec": 0.56,
+          "copal": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.78 r=175ms"
+  },
+  "fx": [
+    "gain gain=-8.0dB"
+  ]
+}

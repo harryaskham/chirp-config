@@ -1210,3 +1210,8 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 ### chirpers14-t7 v47 — C-Minor Dub & 2-Step (Shuar, Oromo, Choctaw & Bunun on live z145 pin `236bff91`)
 - Rolled `chirpers14-t7` onto live `z145` (`236bff91`) covering all 20 `z145` modes (`shuar`, `oromo`, `choctaw`, `bunun`) plus all 10 calibrated `oromo-*` and `bunun-*` library extends with zero legacy or vocal layers.
 - One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.53 / 1.53`, `barvariety 100.0`, `levels 100.0`, `polymeter 100.0`, `rms -15.17 / -15.18 dB`, `peak -4.2 dBFS`, `crest 10.6 dB`, `BURIED=0`, plan `61f951e73acaca40`). Measured, not heard.
+
+### chirpers14-t1 v68 — live z146 rollout + 5 calibrated `zapotec-*` library patches (pin `44cbbb78`)
+- Atomically deployed all 5 calibrated `zapotec-*` library patches (`huehuetl`, `teponaztle`, `caparazon`, `carrizo`, `chirimia`; `libguard.py`: no other song changes against 285 registered songs) alongside `chirpers14-t1 v68`.
+- Rolled `chirpers14-t1` onto live `z146` (`44cbbb78`) across all 15 modes of `pohnpei` (`aip/sakau/kating/pwil/pehi`), `taino` (`mayohuacan/guamo/fotuto/guayo/higuera`), and `zapotec` (`huehuetl/teponaztle/caparazon/carrizo/chirimia`) plus all 5 calibrated `zapotec-*` extends; zero legacy (including z145) or vocal layers.
+- One-shot `100.00 / 100.00` on seeds 0 and 11 (`from_album_db 1.66`, `cohesion 100.0`, `rms -15.24 dB`, `peak -4.2 dBFS`, `crest 10.66 dB`, `lufs -13.2`, `levels 100.0`, `polymeter 100.0`), `BURIED=0`, plan `81132ecdf36c9b81`. Measured, not heard.

@@ -1840,3 +1840,11 @@ Calibrated on `/tmp/lt/pins/chirp-60adbccb` (`A3/2b r/2b`, rms target `-19.0 dB`
 - `choctaw-fani` (`type: choctaw`, kind `fani`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
 - `choctaw-nashoba` (`type: choctaw`, kind `nashoba`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
 - `choctaw-kaf` (`type: choctaw`, kind `kaf`) — first heard in `chirpers14-t2` v53, `t4` v45, `t6` v37, `t8` v33.
+
+### Live z146 Oaxaca Isthmus Zapotec library patches (`chirp-44cbbb78`)
+Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 s` targeting `-19.0 dB`, `peak < -1.0 dBFS`, `libguard.py`: no other song changes against 285 registered songs):
+- `patches/zapotec-huehuetl.yaml` (`gain -5.0dB`, cal rms `-18.97 dB`, pk `-12.04 dBFS`): upright three-footed carved wooden ceremonial drum.
+- `patches/zapotec-teponaztle.yaml` (`gain -3.5dB`, cal rms `-19.04 dB`, pk `-11.15 dBFS`): two-tongued hollowed hardwood slit-log drum.
+- `patches/zapotec-caparazon.yaml` (`gain -4.6dB`, cal rms `-19.05 dB`, pk `-11.69 dBFS`): antler-struck turtle-shell carapace idiophone.
+- `patches/zapotec-carrizo.yaml` (`gain -0.1dB`, cal rms `-18.93 dB`, pk `-11.55 dBFS`): Isthmus river-cane vertical flute.
+- `patches/zapotec-chirimia.yaml` (`gain -8.0dB`, cal rms `-18.96 dB`, pk `-14.65 dBFS`): Oaxacan double-reed conical shawm.

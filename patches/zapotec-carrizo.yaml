@@ -1,0 +1,23 @@
+{
+  "about": "Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec).",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapotec",
+        "zapotec": {
+          "kind": "carrizo",
+          "oaxaca": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "zapotec": 0.54,
+          "copal": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.1dB"
+  ]
+}

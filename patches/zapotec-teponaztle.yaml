@@ -1,0 +1,23 @@
+{
+  "about": "Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec).",
+  "synth": {
+    "layers": [
+      {
+        "type": "zapotec",
+        "zapotec": {
+          "kind": "teponaztle",
+          "oaxaca": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "zapotec": 0.54,
+          "copal": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-3.5dB"
+  ]
+}
