@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "haida": {
+     "bite": 0.5,
+     "cedar": 0.54,
+     "gwaii": 0.34,
+     "haida": 0.56,
+     "kind": "skaa",
+     "sustain": 0.44
+    },
+    "type": "haida"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Cellar Ink & Bent Clockwork v33 (track swamp_luzon_kudyapi_z144): every extends and override resolved, so it stands by itself."
+}

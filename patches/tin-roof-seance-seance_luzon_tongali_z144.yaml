@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "haida": {
+     "bite": 0.5,
+     "cedar": 0.56,
+     "gwaii": 0.34,
+     "haida": 0.54,
+     "kind": "kwaa",
+     "sustain": 0.42
+    },
+    "type": "haida"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Tin-Roof Seance v32 (track seance_luzon_tongali_z144): every extends and override resolved, so it stands by itself."
+}
