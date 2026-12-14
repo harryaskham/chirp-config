@@ -144,5 +144,10 @@
     }
   ],
   "named_by": "chirper-zero",
-  "named_at": "2026-12-14T23:19:02Z"
+  "named_at": "2026-12-14T23:19:02Z",
+  "art": {
+    "file": "ref/albums/the-rain-index/cover-file.png",
+    "source": "/home/harry/.local/state/chirper-zero/c16/rain-index.png",
+    "at": "2026-12-14T23:19:57Z"
+  }
 }
