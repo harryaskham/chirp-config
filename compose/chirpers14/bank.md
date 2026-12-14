@@ -67,7 +67,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-delta-miombo-canopy-warao-muhusemoi-chewa-mbalule` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-muhusemoi-chewa-mbalule) |  |
 | `f-lydian-canopy-delta-miombo-canopy-warao-sekeseke-kuna-tolo-counter` | F# Lydian Canopy — Delta & Miombo v63 (track canopy-warao-sekeseke-kuna-tolo-counter) |  |
 | `isimoi-kuli-drift-valley_wholetone_sine` | Isimoi & Kuli Drift v35 (track valley_wholetone_sine) |  |
-| `kating-fotuto-rondo-midnight_phrygian_sine_halo` | Kating & Fotuto Rondo v38 (track midnight_phrygian_sine_halo) |  |
 | `motorik-9-8-carnival-delta-miombo-carnival-bass-warao-ehuru-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-bass-warao-ehuru-kuna-gammu) |  |
 | `motorik-9-8-carnival-delta-miombo-carnival-chewa-bangwe-kuna-kuli-solo` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-bangwe-kuna-kuli-solo) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
 | `motorik-9-8-carnival-delta-miombo-carnival-chewa-bangwe-warao-sekeseke` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-chewa-bangwe-warao-sekeseke) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
@@ -84,4 +83,5 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-delta-miombo-carnival-warao-ehuru-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-ehuru-kuna-gammu) |  |
 | `motorik-9-8-carnival-delta-miombo-carnival-warao-hebu-kuna-nasisi-shimmer` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-hebu-kuna-nasisi-shimmer) |  |
 | `motorik-9-8-carnival-delta-miombo-carnival-warao-muhusemoi-kuna-gammu` | Motorik 9/8 Carnival — Delta & Miombo v56 (track carnival-warao-muhusemoi-kuna-gammu) |  |
+| `muhusemoi-tolo-rondo-midnight_phrygian_sine_halo` | Muhusemoi & Tolo Rondo v39 (track midnight_phrygian_sine_halo) |  |
 | `sekeseke-supe-coast-valley_cdorian_sine` | Sekeseke & Supe Coast v47 (track valley_cdorian_sine) |  |
