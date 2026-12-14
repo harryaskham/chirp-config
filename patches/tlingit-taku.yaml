@@ -1,0 +1,20 @@
+{
+  "about": "Tlingit carved cedar and kelp-bulb coastal fjord horn (tlingit/taku)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tlingit",
+        "tlingit": {
+          "kind": "taku",
+          "klukwan": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "tlingit": 0.58,
+          "bite": 0.56,
+          "kooeex": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

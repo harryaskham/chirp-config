@@ -1,0 +1,20 @@
+{
+  "about": "Tikuna carved bamboo paired reed festival whistle (tikuna/yuri)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tikuna",
+        "tikuna": {
+          "kind": "yuri",
+          "leticia": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "tikuna": 0.56,
+          "bite": 0.56,
+          "pelazon": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

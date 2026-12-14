@@ -1,0 +1,20 @@
+{
+  "about": "Tikuna hollowed-bark double-headed Amazonian drum (tikuna/tutu)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tikuna",
+        "tikuna": {
+          "kind": "tutu",
+          "leticia": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "tikuna": 0.54,
+          "bite": 0.58,
+          "pelazon": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

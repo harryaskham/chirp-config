@@ -1,0 +1,20 @@
+{
+  "about": "Tlingit yellow-cedar and deer-hide ceremonial frame drum (tlingit/gaaw)",
+  "synth": {
+    "layers": [
+      {
+        "type": "tlingit",
+        "tlingit": {
+          "kind": "gaaw",
+          "klukwan": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "tlingit": 0.54,
+          "bite": 0.58,
+          "kooeex": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}
