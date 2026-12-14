@@ -1,0 +1,20 @@
+{
+  "about": "Selkup birch-bark riverside calling horn (selkup/parang)",
+  "synth": {
+    "layers": [
+      {
+        "type": "selkup",
+        "selkup": {
+          "kind": "parang",
+          "narym": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "selkup": 0.58,
+          "bite": 0.56,
+          "kolpashevo": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}

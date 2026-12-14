@@ -1,0 +1,20 @@
+{
+  "about": "Chamorro dried seed-pod and coral-shell dance rattle (chamorro/kaskabet)",
+  "synth": {
+    "layers": [
+      {
+        "type": "chamorro",
+        "chamorro": {
+          "kind": "kaskabet",
+          "hagatna": 0.42,
+          "sustain": 0.6,
+          "spread": 0.58,
+          "chamorro": 0.6,
+          "bite": 0.62,
+          "latte": 0.54
+        }
+      }
+    ],
+    "amp": "a=3ms d=200ms s=0.66 r=150ms"
+  }
+}

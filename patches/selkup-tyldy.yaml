@@ -1,0 +1,20 @@
+{
+  "about": "Selkup carved cedar taiga bow-harp (selkup/tyldy)",
+  "synth": {
+    "layers": [
+      {
+        "type": "selkup",
+        "selkup": {
+          "kind": "tyldy",
+          "narym": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "selkup": 0.56,
+          "bite": 0.54,
+          "kolpashevo": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}
