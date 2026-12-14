@@ -1,0 +1,67 @@
+{
+ "about": "Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v42 (track velvet-kuna-kuli-chewa-bangwe-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.3,
+   "type": "lofibox",
+   "wobble": 0.74
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2400Hz",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2450Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "kuna": {
+     "bite": 0.12,
+     "burui": 0.48,
+     "gunayala": 0.28,
+     "kind": "kuli",
+     "kuna": 0.2,
+     "spread": 0.54,
+     "sustain": 0.42
+    },
+    "level": 0.54,
+    "type": "kuna"
+   },
+   {
+    "chewa": {
+     "bite": 0.1,
+     "chewa": 0.2,
+     "kind": "bangwe",
+     "lilongwe": 0.28,
+     "miombo": 0.48,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.36,
+    "type": "chewa"
+   }
+  ]
+ }
+}

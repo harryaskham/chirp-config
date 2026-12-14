@@ -51,18 +51,18 @@
     "type": "cratekit"
    },
    {
-    "level": 0.38,
-    "taino": {
-     "areito": 0.56,
+    "kuna": {
      "bite": 0.46,
-     "boriken": 0.28,
+     "burui": 0.56,
+     "gunayala": 0.28,
+     "kuna": 0.5,
      "spread": 0.44,
-     "sustain": 0.3,
-     "taino": 0.5
+     "sustain": 0.3
     },
-    "type": "taino"
+    "level": 0.38,
+    "type": "kuna"
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v33 (track sump-bkit-dustbreak-tjukul): every extends and override resolved, so it stands by itself."
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Sump & Razor v34 (track sump-bkit-dustbreak-tjukul): every extends and override resolved, so it stands by itself."
 }

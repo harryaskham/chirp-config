@@ -1,0 +1,23 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "26ms"
+  },
+  "layers": [
+   {
+    "kuna": {
+     "bite": 0.52,
+     "burui": 0.56,
+     "gunayala": 0.18,
+     "kind": "tolo",
+     "kuna": 0.54,
+     "spread": 0.48,
+     "sustain": 0.46
+    },
+    "type": "kuna"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Cellar Ink & Bent Clockwork v36 (track swamp_uyghur_satar_z147): every extends and override resolved, so it stands by itself."
+}

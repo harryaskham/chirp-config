@@ -7,20 +7,20 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 |---|---|---|
 | `bramble-brass-alley-ophicleide-rs124` | Bramble & Brass v19 (track alley-ophicleide-rs124) |  |
 | `bramble-brass-bramble-bass-a360` | Bramble & Brass v19 (track bramble-bass-a360) | 1968 Acoustic 360/361 folded-horn + Jaco Variamp midrange bark over fretless bass (Engine Climb #75). |
+| `bramble-brass-bramble-chewa-bangwe-warao-isimoi-dubcast` | Bramble & Brass v42 (track bramble-chewa-bangwe-warao-isimoi-dubcast) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
+| `bramble-brass-bramble-chewa-chitoliro-kuna-tolo-walkie` | Bramble & Brass v42 (track bramble-chewa-chitoliro-kuna-tolo-walkie) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `bramble-brass-bramble-chewa-mbalule-warao-muhusemoi-chop` | Bramble & Brass v42 (track bramble-chewa-mbalule-warao-muhusemoi-chop) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
+| `bramble-brass-bramble-chewa-ulimbe-warao-sekeseke-piratefm` | Bramble & Brass v42 (track bramble-chewa-ulimbe-warao-sekeseke-piratefm) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
 | `bramble-brass-bramble-crate-dustbreak-heat` | Bramble & Brass v19 (track bramble-crate-dustbreak-heat) |  |
 | `bramble-brass-bramble-crate-mpc3000-otoboum` | Bramble & Brass v19 (track bramble-crate-mpc3000-otoboum) |  |
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-brasschop` | Bramble & Brass v41 (track bramble-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-brasschop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
+| `bramble-brass-bramble-kuna-kuli-chewa-bangwe-chop` | Bramble & Brass v42 (track bramble-kuna-kuli-chewa-bangwe-chop) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
-| `bramble-brass-bramble-taino-guayo-zapotec-carrizo-chop` | Bramble & Brass v41 (track bramble-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
-| `bramble-brass-bramble-zapotec-caparazon-pohnpei-kating-piratefm` | Bramble & Brass v41 (track bramble-zapotec-caparazon-pohnpei-kating-piratefm) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
-| `bramble-brass-bramble-zapotec-carrizo-pohnpei-pwil-dubcast` | Bramble & Brass v41 (track bramble-zapotec-carrizo-pohnpei-pwil-dubcast) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
-| `bramble-brass-bramble-zapotec-chirimia-taino-fotuto-walkie` | Bramble & Brass v41 (track bramble-zapotec-chirimia-taino-fotuto-walkie) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
-| `bramble-brass-bramble-zapotec-teponaztle-pohnpei-sakau-chop` | Bramble & Brass v41 (track bramble-zapotec-teponaztle-pohnpei-sakau-chop) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
+| `bramble-brass-bramble-warao-ehuru-chewa-gunda-kuna-gammu-brasschop` | Bramble & Brass v42 (track bramble-warao-ehuru-chewa-gunda-kuna-gammu-brasschop) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
 | `bramble-brass-tack-ampico-chops` | Bramble & Brass v19 (track tack-ampico-chops) |  |
@@ -32,16 +32,16 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cellar-ink-bent-clockwork-cellar_sub_acetate` | Cellar Ink & Bent Clockwork v13 (track cellar_sub_acetate) |  |
 | `cellar-ink-bent-clockwork-cellar_vinyl_air_bed` | Cellar Ink & Bent Clockwork v13 (track cellar_vinyl_air_bed) |  |
 | `cellar-ink-bent-clockwork-fado_portuguesa_s950` | Cellar Ink & Bent Clockwork v13 (track fado_portuguesa_s950) |  |
-| `cellar-ink-bent-clockwork-hook_khmer_sralai_z146` | Cellar Ink & Bent Clockwork v35 (track hook_khmer_sralai_z146) |  |
+| `cellar-ink-bent-clockwork-hook_khmer_sralai_z147` | Cellar Ink & Bent Clockwork v36 (track hook_khmer_sralai_z147) |  |
 | `cellar-ink-bent-clockwork-horrorjazz_rhodes_mutator` | Cellar Ink & Bent Clockwork v13 (track horrorjazz_rhodes_mutator) |  |
 | `cellar-ink-bent-clockwork-midnight_barisax_cassette` | Cellar Ink & Bent Clockwork v13 (track midnight_barisax_cassette) |  |
 | `cellar-ink-bent-clockwork-reddi_otoboum_shakascoop_bass` | Cellar Ink & Bent Clockwork v13 (track reddi_otoboum_shakascoop_bass) |  |
 | `cellar-ink-bent-clockwork-swamp_cimbalom_cobweb_quote` | Cellar Ink & Bent Clockwork v13 (track swamp_cimbalom_cobweb_quote) |  |
-| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z146` | Cellar Ink & Bent Clockwork v35 (track swamp_luzon_kudyapi_z146) |  |
-| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z146` | Cellar Ink & Bent Clockwork v35 (track swamp_uyghur_satar_z146) |  |
-| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z146` | Cellar Ink & Bent Clockwork v35 (track switch_chuvash_kesle_z146) |  |
+| `cellar-ink-bent-clockwork-swamp_luzon_kudyapi_z147` | Cellar Ink & Bent Clockwork v36 (track swamp_luzon_kudyapi_z147) |  |
+| `cellar-ink-bent-clockwork-swamp_uyghur_satar_z147` | Cellar Ink & Bent Clockwork v36 (track swamp_uyghur_satar_z147) |  |
+| `cellar-ink-bent-clockwork-switch_chuvash_kesle_z147` | Cellar Ink & Bent Clockwork v36 (track switch_chuvash_kesle_z147) |  |
 | `cellar-ink-bent-clockwork-switch_muselar_chops` | Cellar Ink & Bent Clockwork v13 (track switch_muselar_chops) |  |
-| `cellar-ink-bent-clockwork-switch_rara_manman_z146` | Cellar Ink & Bent Clockwork v35 (track switch_rara_manman_z146) |  |
+| `cellar-ink-bent-clockwork-switch_rara_manman_z147` | Cellar Ink & Bent Clockwork v36 (track switch_rara_manman_z147) |  |
 | `cellar-ink-bent-clockwork-switch_wurli_sp1200` | Cellar Ink & Bent Clockwork v13 (track switch_wurli_sp1200) |  |
 | `cellar-ink-bent-clockwork-turntable_break_cuts` | Cellar Ink & Bent Clockwork v13 (track turntable_break_cuts) |  |
 | `closing-bell-at-the-damp-cellar-alley_dombra_stalevel` | Closing Bell at The Damp Cellar v13 (track alley_dombra_stalevel) |  |
@@ -50,17 +50,17 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `closing-bell-at-the-damp-cellar-boombap_snare_crack909` | Closing Bell at The Damp Cellar v13 (track boombap_snare_crack909) |  |
 | `closing-bell-at-the-damp-cellar-boombap_snare_vinylsim` | Closing Bell at The Damp Cellar v13 (track boombap_snare_vinylsim) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_kantele_warped` | Closing Bell at The Damp Cellar v13 (track cathedral_kantele_warped) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z146` | Closing Bell at The Damp Cellar v35 (track cathedral_khmer_samphor_z146) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z146` | Closing Bell at The Damp Cellar v35 (track cathedral_luzon_dabakan_z146) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_khmer_samphor_z147` | Closing Bell at The Damp Cellar v36 (track cathedral_khmer_samphor_z147) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_luzon_dabakan_z147` | Closing Bell at The Damp Cellar v36 (track cathedral_luzon_dabakan_z147) |  |
 | `closing-bell-at-the-damp-cellar-cathedral_suling_shallowwater` | Closing Bell at The Damp Cellar v13 (track cathedral_suling_shallowwater) |  |
-| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z146` | Closing Bell at The Damp Cellar v35 (track cathedral_uyghur_rawap_z146) |  |
+| `closing-bell-at-the-damp-cellar-cathedral_uyghur_rawap_z147` | Closing Bell at The Damp Cellar v36 (track cathedral_uyghur_rawap_z147) |  |
 | `closing-bell-at-the-damp-cellar-cellar_sub_acetate` | Closing Bell at The Damp Cellar v13 (track cellar_sub_acetate) |  |
 | `closing-bell-at-the-damp-cellar-cellar_vinyl_air_bed` | Closing Bell at The Damp Cellar v13 (track cellar_vinyl_air_bed) |  |
 | `closing-bell-at-the-damp-cellar-cellar_wurli_200a` | Closing Bell at The Damp Cellar v13 (track cellar_wurli_200a) |  |
 | `closing-bell-at-the-damp-cellar-closingbell_cimbalom_warped` | Closing Bell at The Damp Cellar v13 (track closingbell_cimbalom_warped) |  |
-| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z146` | Closing Bell at The Damp Cellar v35 (track hook_rara_vaksin_z146) |  |
+| `closing-bell-at-the-damp-cellar-hook_rara_vaksin_z147` | Closing Bell at The Damp Cellar v36 (track hook_rara_vaksin_z147) |  |
 | `closing-bell-at-the-damp-cellar-reddi_otoboum_ukstepper_bass` | Closing Bell at The Damp Cellar v13 (track reddi_otoboum_ukstepper_bass) |  |
-| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z146` | Closing Bell at The Damp Cellar v35 (track switch_chuvash_shapar_z146) |  |
+| `closing-bell-at-the-damp-cellar-switch_chuvash_shapar_z147` | Closing Bell at The Damp Cellar v36 (track switch_chuvash_shapar_z147) |  |
 | `closing-bell-at-the-damp-cellar-switch_tangent_sp1200` | Closing Bell at The Damp Cellar v13 (track switch_tangent_sp1200) |  |
 | `closing-bell-at-the-damp-cellar-switch_virginal_t1quote` | Closing Bell at The Damp Cellar v13 (track switch_virginal_t1quote) |  |
 | `closing-bell-at-the-damp-cellar-turntable_rhodes_cuts` | Closing Bell at The Damp Cellar v13 (track turntable_rhodes_cuts) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-dubchop` | Cobweb Vinyl v43 (track cobweb-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-dubchop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
-| `cobweb-vinyl-cobweb-taino-guayo-zapotec-carrizo-chop` | Cobweb Vinyl v43 (track cobweb-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
-| `cobweb-vinyl-cobweb-zapotec-caparazon-pohnpei-kating-vinylradio` | Cobweb Vinyl v43 (track cobweb-zapotec-caparazon-pohnpei-kating-vinylradio) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
-| `cobweb-vinyl-cobweb-zapotec-chirimia-pohnpei-pwil-walkie` | Cobweb Vinyl v43 (track cobweb-zapotec-chirimia-pohnpei-pwil-walkie) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
-| `cobweb-vinyl-cobweb-zapotec-chirimia-taino-fotuto-chop` | Cobweb Vinyl v43 (track cobweb-zapotec-chirimia-taino-fotuto-chop) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
-| `cobweb-vinyl-cobweb-zapotec-teponaztle-pohnpei-sakau-mediumwave` | Cobweb Vinyl v43 (track cobweb-zapotec-teponaztle-pohnpei-sakau-mediumwave) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
+| `cobweb-vinyl-cobweb-chewa-chitoliro-kuna-tolo-chop` | Cobweb Vinyl v44 (track cobweb-chewa-chitoliro-kuna-tolo-chop) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `cobweb-vinyl-cobweb-chewa-chitoliro-warao-isimoi-walkie` | Cobweb Vinyl v44 (track cobweb-chewa-chitoliro-warao-isimoi-walkie) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `cobweb-vinyl-cobweb-chewa-mbalule-warao-muhusemoi-mediumwave` | Cobweb Vinyl v44 (track cobweb-chewa-mbalule-warao-muhusemoi-mediumwave) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
+| `cobweb-vinyl-cobweb-chewa-ulimbe-warao-sekeseke-vinylradio` | Cobweb Vinyl v44 (track cobweb-chewa-ulimbe-warao-sekeseke-vinylradio) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
+| `cobweb-vinyl-cobweb-kuna-kuli-chewa-bangwe-chop` | Cobweb Vinyl v44 (track cobweb-kuna-kuli-chewa-bangwe-chop) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
+| `cobweb-vinyl-cobweb-warao-ehuru-chewa-gunda-kuna-gammu-dubchop` | Cobweb Vinyl v44 (track cobweb-warao-ehuru-chewa-gunda-kuna-gammu-dubchop) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,44 +97,44 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-swampchop` | Moth-Eaten Velvet v41 (track velvet-pohnpei-aip-zapotec-huehuetl-taino-mayohuacan-swampchop) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
-| `moth-eaten-velvet-velvet-taino-guayo-zapotec-carrizo-chop` | Moth-Eaten Velvet v41 (track velvet-taino-guayo-zapotec-carrizo-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `moth-eaten-velvet-velvet-chewa-bangwe-warao-isimoi-chop` | Moth-Eaten Velvet v42 (track velvet-chewa-bangwe-warao-isimoi-chop) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
+| `moth-eaten-velvet-velvet-chewa-chitoliro-kuna-tolo-dubcast` | Moth-Eaten Velvet v42 (track velvet-chewa-chitoliro-kuna-tolo-dubcast) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `moth-eaten-velvet-velvet-chewa-mbalule-warao-muhusemoi-mediumwave` | Moth-Eaten Velvet v42 (track velvet-chewa-mbalule-warao-muhusemoi-mediumwave) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
+| `moth-eaten-velvet-velvet-chewa-ulimbe-warao-sekeseke-vinylradio` | Moth-Eaten Velvet v42 (track velvet-chewa-ulimbe-warao-sekeseke-vinylradio) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
+| `moth-eaten-velvet-velvet-kuna-kuli-chewa-bangwe-chop` | Moth-Eaten Velvet v42 (track velvet-kuna-kuli-chewa-bangwe-chop) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
-| `moth-eaten-velvet-velvet-zapotec-caparazon-pohnpei-kating-vinylradio` | Moth-Eaten Velvet v41 (track velvet-zapotec-caparazon-pohnpei-kating-vinylradio) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
-| `moth-eaten-velvet-velvet-zapotec-carrizo-pohnpei-pwil-chop` | Moth-Eaten Velvet v41 (track velvet-zapotec-carrizo-pohnpei-pwil-chop) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
-| `moth-eaten-velvet-velvet-zapotec-chirimia-taino-fotuto-dubcast` | Moth-Eaten Velvet v41 (track velvet-zapotec-chirimia-taino-fotuto-dubcast) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
-| `moth-eaten-velvet-velvet-zapotec-teponaztle-pohnpei-sakau-mediumwave` | Moth-Eaten Velvet v41 (track velvet-zapotec-teponaztle-pohnpei-sakau-mediumwave) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
+| `moth-eaten-velvet-velvet-warao-ehuru-chewa-gunda-kuna-gammu-swampchop` | Moth-Eaten Velvet v42 (track velvet-warao-ehuru-chewa-gunda-kuna-gammu-swampchop) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |
 | `sump-razor-cellar-cassette-bed-b` | Sump & Razor v1 (track cellar-cassette-bed-b) |  |
 | `sump-razor-cellar-subvoid-bed-c` | Sump & Razor v11 (track cellar-subvoid-bed-c) |  |
 | `sump-razor-cellar-vinyl-bed-a` | Sump & Razor v10 (track cellar-vinyl-bed-a) |  |
-| `sump-razor-razor-taino-fotuto-zapotec-teponaztle-sumpecho` | Sump & Razor v33 (track razor-taino-fotuto-zapotec-teponaztle-sumpecho) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
-| `sump-razor-razor-taino-guayo-zapotec-carrizo-sob` | Sump & Razor v33 (track razor-taino-guayo-zapotec-carrizo-sob) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
+| `sump-razor-razor-chewa-bangwe-warao-isimoi` | Sump & Razor v34 (track razor-chewa-bangwe-warao-isimoi) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
+| `sump-razor-razor-chewa-chitoliro-warao-muhusemoi-bark` | Sump & Razor v34 (track razor-chewa-chitoliro-warao-muhusemoi-bark) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `sump-razor-razor-chewa-mbalule-kuna-nasisi-ghost` | Sump & Razor v34 (track razor-chewa-mbalule-kuna-nasisi-ghost) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
+| `sump-razor-razor-chewa-ulimbe-warao-sekeseke-choke` | Sump & Razor v34 (track razor-chewa-ulimbe-warao-sekeseke-choke) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
+| `sump-razor-razor-kuna-kuli-chewa-bangwe-sob` | Sump & Razor v34 (track razor-kuna-kuli-chewa-bangwe-sob) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
+| `sump-razor-razor-kuna-tolo-chewa-mbalule-sumpecho` | Sump & Razor v34 (track razor-kuna-tolo-chewa-mbalule-sumpecho) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
 | `sump-razor-razor-virginal-warpedchop` | Sump & Razor v11 (track razor-virginal-warpedchop) |  |
-| `sump-razor-razor-zapotec-caparazon-pohnpei-kating-choke` | Sump & Razor v33 (track razor-zapotec-caparazon-pohnpei-kating-choke) | Oaxaca Zapotec antler-struck turtle carapace idiophone (type: zapotec). |
-| `sump-razor-razor-zapotec-carrizo-pohnpei-pwil` | Sump & Razor v33 (track razor-zapotec-carrizo-pohnpei-pwil) | Oaxaca Zapotec Isthmus river-cane vertical flute (type: zapotec). |
-| `sump-razor-razor-zapotec-chirimia-pohnpei-sakau-bark` | Sump & Razor v33 (track razor-zapotec-chirimia-pohnpei-sakau-bark) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
-| `sump-razor-razor-zapotec-teponaztle-taino-higuera-ghost` | Sump & Razor v33 (track razor-zapotec-teponaztle-taino-higuera-ghost) | Oaxaca Zapotec two-tongued hollow hardwood slit-log drum (type: zapotec). |
 | `sump-razor-sump-bassclarinet-snarl` | Sump & Razor v11 (track sump-bassclarinet-snarl) |  |
-| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v33 (track sump-bkit-dustbreak-tjukul) |  |
+| `sump-razor-sump-bkit-dustbreak-tjukul` | Sump & Razor v34 (track sump-bkit-dustbreak-tjukul) |  |
 | `sump-razor-sump-crate-swampkit-gate` | Sump & Razor v9 (track sump-crate-swampkit-gate) |  |
 | `sump-razor-sump-dustbreak-rimghost` | Sump & Razor v1 (track sump-dustbreak-rimghost) |  |
-| `sump-razor-sump-pohnpei-aip-zapotec-huehuetl-thump` | Sump & Razor v33 (track sump-pohnpei-aip-zapotec-huehuetl-thump) | Oaxaca Zapotec upright three-footed carved wooden drum (type: zapotec). |
-| `sump-razor-sump-pohnpei-pehi-zapotec-chirimia-knock` | Sump & Razor v33 (track sump-pohnpei-pehi-zapotec-chirimia-knock) | Oaxaca Zapotec double-reed conical shawm (type: zapotec). |
 | `sump-razor-sump-polivoks-snarl-choke` | Sump & Razor v11 (track sump-polivoks-snarl-choke) |  |
 | `sump-razor-sump-sub-808` | Sump & Razor v1 (track sump-sub-808) |  |
-| `tar-trapdoor-cellar_khmer_skor_z146` | Tar & Trapdoor v26 (track cellar_khmer_skor_z146) |  |
-| `tar-trapdoor-cellar_luzon_dabakan_z146` | Tar & Trapdoor v26 (track cellar_luzon_dabakan_z146) |  |
+| `sump-razor-sump-warao-ehuru-chewa-gunda-thump` | Sump & Razor v34 (track sump-warao-ehuru-chewa-gunda-thump) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
+| `sump-razor-sump-warao-hebu-chewa-chitoliro-knock` | Sump & Razor v34 (track sump-warao-hebu-chewa-chitoliro-knock) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
+| `tar-trapdoor-cellar_khmer_skor_z147` | Tar & Trapdoor v27 (track cellar_khmer_skor_z147) |  |
+| `tar-trapdoor-cellar_luzon_dabakan_z147` | Tar & Trapdoor v27 (track cellar_luzon_dabakan_z147) |  |
 | `tar-trapdoor-cellar_maloya_bobre_z123` | Tar & Trapdoor v1 (track cellar_maloya_bobre_z123) |  |
 | `tar-trapdoor-cellar_vinyl_air_bed` | Tar & Trapdoor v2 (track cellar_vinyl_air_bed) |  |
-| `tar-trapdoor-razor_khmer_krapeu_z146` | Tar & Trapdoor v26 (track razor_khmer_krapeu_z146) |  |
-| `tar-trapdoor-razor_rara_segon_z146` | Tar & Trapdoor v26 (track razor_rara_segon_z146) |  |
-| `tar-trapdoor-razor_rara_vaksin_z146` | Tar & Trapdoor v26 (track razor_rara_vaksin_z146) |  |
+| `tar-trapdoor-razor_khmer_krapeu_z147` | Tar & Trapdoor v27 (track razor_khmer_krapeu_z147) |  |
+| `tar-trapdoor-razor_rara_segon_z147` | Tar & Trapdoor v27 (track razor_rara_segon_z147) |  |
+| `tar-trapdoor-razor_rara_vaksin_z147` | Tar & Trapdoor v27 (track razor_rara_vaksin_z147) |  |
 | `tar-trapdoor-razor_wonky_wurli_chops` | Tar & Trapdoor v1 (track razor_wonky_wurli_chops) |  |
-| `tar-trapdoor-switch_khmer_roneat_z146` | Tar & Trapdoor v26 (track switch_khmer_roneat_z146) |  |
-| `tar-trapdoor-switch_luzon_kudyapi_z146` | Tar & Trapdoor v26 (track switch_luzon_kudyapi_z146) |  |
-| `tar-trapdoor-switch_rara_boula_z146` | Tar & Trapdoor v26 (track switch_rara_boula_z146) |  |
+| `tar-trapdoor-switch_khmer_roneat_z147` | Tar & Trapdoor v27 (track switch_khmer_roneat_z147) |  |
+| `tar-trapdoor-switch_luzon_kudyapi_z147` | Tar & Trapdoor v27 (track switch_luzon_kudyapi_z147) |  |
+| `tar-trapdoor-switch_rara_boula_z147` | Tar & Trapdoor v27 (track switch_rara_boula_z147) |  |
 | `tar-trapdoor-switch_taranta_cetera_z123` | Tar & Trapdoor v1 (track switch_taranta_cetera_z123) |  |
 | `tar-trapdoor-trapdoor_choked_hats` | Tar & Trapdoor v1 (track trapdoor_choked_hats) |  |
 | `tar-trapdoor-trapdoor_crate_kick` | Tar & Trapdoor v1 (track trapdoor_crate_kick) |  |
@@ -142,24 +142,24 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `tar-trapdoor-trapdoor_sub_drops` | Tar & Trapdoor v1 (track trapdoor_sub_drops) |  |
 | `tar-trapdoor-turnaround_greatlakes_zeze_z123` | Tar & Trapdoor v1 (track turnaround_greatlakes_zeze_z123) |  |
 | `tar-trapdoor-turntable_trapdoor_cuts` | Tar & Trapdoor v1 (track turntable_trapdoor_cuts) |  |
-| `tar-trapdoor-void_chuvash_kesle_z146` | Tar & Trapdoor v26 (track void_chuvash_kesle_z146) |  |
-| `tar-trapdoor-void_uyghur_satar_z146` | Tar & Trapdoor v26 (track void_uyghur_satar_z146) |  |
+| `tar-trapdoor-void_chuvash_kesle_z147` | Tar & Trapdoor v27 (track void_chuvash_kesle_z147) |  |
+| `tar-trapdoor-void_uyghur_satar_z147` | Tar & Trapdoor v27 (track void_uyghur_satar_z147) |  |
 | `tin-roof-seance-alley_rubab_nagra` | Tin-Roof Seance v12 (track alley_rubab_nagra) |  |
 | `tin-roof-seance-boombap_hats_compex909` | Tin-Roof Seance v12 (track boombap_hats_compex909) |  |
 | `tin-roof-seance-boombap_snare_crack909` | Tin-Roof Seance v12 (track boombap_snare_crack909) |  |
 | `tin-roof-seance-boombap_snare_vinylsim` | Tin-Roof Seance v12 (track boombap_snare_vinylsim) |  |
 | `tin-roof-seance-cellar_sub_acetate` | Tin-Roof Seance v12 (track cellar_sub_acetate) |  |
 | `tin-roof-seance-cellar_vinyl_air_bed` | Tin-Roof Seance v12 (track cellar_vinyl_air_bed) |  |
-| `tin-roof-seance-hook_khmer_krapeu_z146` | Tin-Roof Seance v34 (track hook_khmer_krapeu_z146) |  |
+| `tin-roof-seance-hook_khmer_krapeu_z147` | Tin-Roof Seance v35 (track hook_khmer_krapeu_z147) |  |
 | `tin-roof-seance-library_cp70_mirage` | Tin-Roof Seance v12 (track library_cp70_mirage) |  |
 | `tin-roof-seance-noir_gibsonl5_deco` | Tin-Roof Seance v12 (track noir_gibsonl5_deco) |  |
 | `tin-roof-seance-reddi_analogheat_tubepre_bass` | Tin-Roof Seance v12 (track reddi_analogheat_tubepre_bass) |  |
 | `tin-roof-seance-seance_esraj_shallowwater` | Tin-Roof Seance v12 (track seance_esraj_shallowwater) |  |
 | `tin-roof-seance-seance_gambang_drops` | Tin-Roof Seance v12 (track seance_gambang_drops) |  |
-| `tin-roof-seance-seance_luzon_tongali_z146` | Tin-Roof Seance v34 (track seance_luzon_tongali_z146) |  |
-| `tin-roof-seance-seance_rara_segon_z146` | Tin-Roof Seance v34 (track seance_rara_segon_z146) |  |
-| `tin-roof-seance-seance_uyghur_dutar_z146` | Tin-Roof Seance v34 (track seance_uyghur_dutar_z146) |  |
-| `tin-roof-seance-switch_chuvash_parappan_z146` | Tin-Roof Seance v34 (track switch_chuvash_parappan_z146) |  |
+| `tin-roof-seance-seance_luzon_tongali_z147` | Tin-Roof Seance v35 (track seance_luzon_tongali_z147) |  |
+| `tin-roof-seance-seance_rara_segon_z147` | Tin-Roof Seance v35 (track seance_rara_segon_z147) |  |
+| `tin-roof-seance-seance_uyghur_dutar_z147` | Tin-Roof Seance v35 (track seance_uyghur_dutar_z147) |  |
+| `tin-roof-seance-switch_chuvash_parappan_z147` | Tin-Roof Seance v35 (track switch_chuvash_parappan_z147) |  |
 | `tin-roof-seance-switch_lautenwerck_t5quote` | Tin-Roof Seance v12 (track switch_lautenwerck_t5quote) |  |
 | `tin-roof-seance-switch_pianet_sp1200` | Tin-Roof Seance v12 (track switch_pianet_sp1200) |  |
 | `tin-roof-seance-tinroof_sasando_warped` | Tin-Roof Seance v12 (track tinroof_sasando_warped) |  |
