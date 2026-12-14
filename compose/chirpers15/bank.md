@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-chewa-chitoliro-kuna-tolo-chop` | Cobweb Vinyl v44 (track cobweb-chewa-chitoliro-kuna-tolo-chop) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `cobweb-vinyl-cobweb-chewa-chitoliro-warao-isimoi-walkie` | Cobweb Vinyl v44 (track cobweb-chewa-chitoliro-warao-isimoi-walkie) | Malawi Chewa notched bamboo end-blown flute (type: chewa). |
-| `cobweb-vinyl-cobweb-chewa-mbalule-warao-muhusemoi-mediumwave` | Cobweb Vinyl v44 (track cobweb-chewa-mbalule-warao-muhusemoi-mediumwave) | Malawi Chewa taut single-headed lead ceremonial wooden drum (type: chewa). |
-| `cobweb-vinyl-cobweb-chewa-ulimbe-warao-sekeseke-vinylradio` | Cobweb Vinyl v44 (track cobweb-chewa-ulimbe-warao-sekeseke-vinylradio) | Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa). |
-| `cobweb-vinyl-cobweb-kuna-kuli-chewa-bangwe-chop` | Cobweb Vinyl v44 (track cobweb-kuna-kuli-chewa-bangwe-chop) | Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa). |
-| `cobweb-vinyl-cobweb-warao-ehuru-chewa-gunda-kuna-gammu-dubchop` | Cobweb Vinyl v44 (track cobweb-warao-ehuru-chewa-gunda-kuna-gammu-dubchop) | Malawi Chewa deep double-headed carved-trunk bass drum (type: chewa). |
+| `cobweb-vinyl-cobweb-ovambo-ekola-tikuna-weki-mediumwave` | Cobweb Vinyl v45 (track cobweb-ovambo-ekola-tikuna-weki-mediumwave) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
+| `cobweb-vinyl-cobweb-ovambo-ohiva-tikuna-yuri-walkie` | Cobweb Vinyl v45 (track cobweb-ovambo-ohiva-tikuna-yuri-walkie) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `cobweb-vinyl-cobweb-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio` | Cobweb Vinyl v45 (track cobweb-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `cobweb-vinyl-cobweb-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-dubchop` | Cobweb Vinyl v45 (track cobweb-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-dubchop) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
+| `cobweb-vinyl-cobweb-tlingit-kux-ovambo-okambu-tikuna-nguta-chop` | Cobweb Vinyl v45 (track cobweb-tlingit-kux-ovambo-okambu-tikuna-nguta-chop) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `cobweb-vinyl-cobweb-tlingit-sheish-tlingit-taku-chop` | Cobweb Vinyl v45 (track cobweb-tlingit-sheish-tlingit-taku-chop) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |

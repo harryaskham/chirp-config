@@ -1,0 +1,63 @@
+{
+ "about": "Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). BANKED by tools/patchbank.py (14 Dec 2026) from Cobweb Vinyl v45 (track cobweb-tlingit-sheish-tlingit-taku-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "cutoff": "1500Hz",
+   "type": "filter"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.56,
+   "tone": 0.36,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "115ms",
+   "r": "125ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "level": 0.5,
+    "tlingit": {
+     "bite": 0.42,
+     "kind": "taku",
+     "klukwan": 0.3,
+     "kooeex": 0.52,
+     "spread": 0.54,
+     "sustain": 0.4,
+     "tlingit": 0.46
+    },
+    "type": "tlingit"
+   },
+   {
+    "level": 0.34,
+    "tlingit": {
+     "bite": 0.38,
+     "kind": "sheish",
+     "klukwan": 0.3,
+     "kooeex": 0.52,
+     "spread": 0.54,
+     "sustain": 0.36,
+     "tlingit": 0.44
+    },
+    "type": "tlingit"
+   }
+  ]
+ }
+}
