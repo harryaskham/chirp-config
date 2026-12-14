@@ -1,0 +1,20 @@
+{
+  "about": "Palau carved bamboo percussion and jaw-harp (palau/tumd)",
+  "synth": {
+    "layers": [
+      {
+        "type": "palau",
+        "palau": {
+          "kind": "tumd",
+          "koror": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "palau": 0.56,
+          "bite": 0.54,
+          "ngloik": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

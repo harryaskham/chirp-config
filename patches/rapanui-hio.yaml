@@ -1,0 +1,20 @@
+{
+  "about": "Rapa Nui carved reed coastal ceremonial flute (rapanui/hio)",
+  "synth": {
+    "layers": [
+      {
+        "type": "rapanui",
+        "rapanui": {
+          "kind": "hio",
+          "orongo": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "rapanui": 0.58,
+          "bite": 0.56,
+          "tapati": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}
