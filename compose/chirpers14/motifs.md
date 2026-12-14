@@ -1259,3 +1259,16 @@ the gaps. They strike together again at beat 325, bar 31 of the 7/8 section.
 All 15 Chamorro, Makonde and Selkup modes. The echo runs on the track; all 11 Makonde
 references retain their calibrated gains. Seeds 0 and 11 scored 100.00. No buried parts in
 the first 120 seconds across 22 tracks. Measured, not heard.
+
+### t5 v59 — Motorik 9/8 Carnival: The Long Step (z150, `491252fc`)
+
+In the first 9/8 section the left conch and frame drum trade attacks with whistles and ankle
+bells on the right. Four strides fill each bar, but the long one moves: 2+2+2+3, 2+2+3+2,
+2+3+2+2, 3+2+2+2. The right side starts the first eight bars, then the left takes the lead.
+The rattles keep their separate seven-eighth pulse. The coda walks the groupings backwards
+for eight bars. The other 14 parts retain their earlier note sequences.
+
+All 15 Chamorro, Makonde and Selkup modes. The SDE-3000 is on the track so the Makonde
+gain survives. Both seeds scored 100.00 overall; the separate polymeter diagnostic was
+50.5 / 54.3. All 16 tracks cleared the first 120 seconds without a buried part.
+Measured, not heard.
