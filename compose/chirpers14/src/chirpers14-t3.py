@@ -56,24 +56,19 @@ class Lane:
 
 
 
-def _S(kind, lvl=0.50, shuar=0.56, bite=0.58, upano=0.58, morona=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    sv = {"value": shuar, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else shuar
-    return {"type": "shuar", "level": lvl, "shuar": {"kind": kind, "morona": morona, "sustain": sustain, "spread": spread, "shuar": sv, "bite": bite, "upano": upano}}
+def _P(kind, lvl=0.50, pohnpei=0.56, bite=0.58, nanmadol=0.58, sokehs=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    pv = {"value": pohnpei, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else pohnpei
+    return {"type": "pohnpei", "level": lvl, "pohnpei": {"kind": kind, "sokehs": sokehs, "sustain": sustain, "spread": spread, "pohnpei": pv, "bite": bite, "nanmadol": nanmadol}}
 
 
-def _O(kind, lvl=0.54, oromo=0.55, acacia=0.52, bite=0.44, borana=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    ov = {"value": oromo, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else oromo
-    return {"type": "oromo", "level": lvl, "oromo": {"kind": kind, "borana": borana, "sustain": sustain, "spread": spread, "oromo": ov, "acacia": acacia, "bite": bite}}
+def _T(kind, lvl=0.50, taino=0.56, bite=0.58, areito=0.58, boriken=0.42, sustain=0.65, spread=0.54, auto_src=None):
+    tv = {"value": taino, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else taino
+    return {"type": "taino", "level": lvl, "taino": {"kind": kind, "boriken": boriken, "sustain": sustain, "spread": spread, "taino": tv, "bite": bite, "areito": areito}}
 
 
-def _C(kind, lvl=0.50, choctaw=0.56, bite=0.58, chahta=0.58, naniwaya=0.42, sustain=0.65, spread=0.54, auto_src=None):
-    cv = {"value": choctaw, "mod": [{"src": auto_src, "amount": 0.28}]} if auto_src else choctaw
-    return {"type": "choctaw", "level": lvl, "choctaw": {"kind": kind, "naniwaya": naniwaya, "sustain": sustain, "spread": spread, "choctaw": cv, "bite": bite, "chahta": chahta}}
-
-
-def _B(kind, lvl=0.54, bunun=0.55, cypress=0.52, bite=0.44, yushan=0.42, sustain=0.65, spread=0.50, auto_src=None):
-    bv = {"value": bunun, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else bunun
-    return {"type": "bunun", "level": lvl, "bunun": {"kind": kind, "yushan": yushan, "sustain": sustain, "spread": spread, "bunun": bv, "cypress": cypress, "bite": bite}}
+def _Z(kind, lvl=0.54, zapotec=0.55, copal=0.52, bite=0.44, oaxaca=0.42, sustain=0.65, spread=0.50, auto_src=None):
+    zv = {"value": zapotec, "mod": [{"src": auto_src, "amount": 0.30}]} if auto_src else zapotec
+    return {"type": "zapotec", "level": lvl, "zapotec": {"kind": kind, "oaxaca": oaxaca, "sustain": sustain, "spread": spread, "zapotec": zv, "copal": copal, "bite": bite}}
 
 def build_song() -> dict:
     lyd_ch = ["F#3,A#3,C#4,E#4", "G#3,B#3,D#4,F#4", "D#3,F#3,A#3,C#4", "C#3,E#3,G#3,B#3"]
@@ -681,9 +676,11 @@ def build_song() -> dict:
             "track": 3,
         },
         "about": (
-            "Demo Tape t3 v61 on live z145 (pin 236bff91): F# Lydian Canopy across Shuar, "
-            "Oromo, Choctaw & Bunun covering all 20 z145 modes plus "
-            "10 calibrated oromo-* and bunun-* library extends with zero legacy or vocal layers."
+            "Demo Tape track 3 (v62, live z146 pin 44cbbb78): Canopy — Pohnpei, Taino & Zapotec — "
+            "Micronesian Pohnpei reef ensemble (aip, sakau, kating, pwil, pehi), Caribbean Taino "
+            "batey ceremonial ensemble (mayohuacan, guamo, fotuto, guayo, higuera), and Oaxaca "
+            "Isthmus Zapotec Sones Istmenos ensemble (huehuetl, teponaztle, caparazon, carrizo, "
+            "chirimia) with 5 calibrated zapotec-* library patches. Zero legacy or vocal layers."
         ),
         "event_stable": True,
         "tempo": [
@@ -696,249 +693,248 @@ def build_song() -> dict:
         ],
         "tracks": [
             {
-                "name": "canopy-oromo-waata-shuar-tampur",
+                "name": "canopy-zapotec-carrizo-pohnpei-kating",
                 "pan": -0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (96, 0.78), (192, 0.30), (288, 0.78), (384, 0.38)])}},
                 "patch": {
-                    "extends": "oromo-waata",
+                    "extends": "zapotec-carrizo",
                     "synth": {
-                        "layers": [_O("waata", 0.54, 0.55, 0.54, 0.46, auto_src="auto.sw"), _S("tampur", 0.46, 0.56, 0.56, 0.58)],
-                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
+                        "layers": [_Z("carrizo", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _P("kating", 0.46, 0.56, 0.54, 0.58)],
+                        "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g1.finish(),
             },
             {
-                "name": "canopy-bunun-tuhung-choctaw-nashoba",
+                "name": "canopy-zapotec-chirimia-taino-fotuto",
                 "pan": 0.22,
                 "gain": "-4.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.35), (104, 0.76), (200, 0.36), (296, 0.78), (384, 0.32)])}},
                 "patch": {
-                    "extends": "bunun-tuhung",
+                    "extends": "zapotec-chirimia",
                     "synth": {
-                        "layers": [_B("tuhung", 0.54, 0.55, 0.54, 0.46, auto_src="auto.sw"), _C("nashoba", 0.46, 0.56, 0.54, 0.58)],
-                        "amp": "a=3ms d=175ms s=0.74 r=165ms",
+                        "layers": [_Z("chirimia", 0.56, 0.55, 0.56, 0.42, auto_src="auto.sw"), _T("fotuto", 0.46, 0.56, 0.54, 0.58)],
+                        "amp": "a=8ms d=190ms s=0.80 r=180ms",
                     },
                 },
                 "score": t_g2.finish(),
             },
             {
-                "name": "canopy-shuar-kaer-choctaw-nashoba",
+                "name": "canopy-pohnpei-aip-taino-mayohuacan-s2",
                 "pan": -0.34,
-                "gain": "-4.4dB",
+                "gain": "-2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_S("kaer", 0.54, 0.58, 0.56, 0.58), _C("nashoba", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_P("aip", 0.56, 0.24, 0.26, 0.62), _T("mayohuacan", 0.48, 0.24, 0.26, 0.62)],
                         "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g3.finish(),
             },
             {
-                "name": "canopy-oromo-ulullee-choctaw-fani",
+                "name": "canopy-zapotec-caparazon-pohnpei-sakau",
                 "pan": 0.34,
                 "gain": "-4.4dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (140, 0.78), (270, 0.76), (384, 0.40)])}},
                 "patch": {
-                    "extends": "oromo-ulullee",
+                    "extends": "zapotec-caparazon",
                     "synth": {
-                        "layers": [_O("ulullee", 0.54, 0.56, 0.56, 0.42, auto_src="auto.sw"), _C("fani", 0.46, 0.56, 0.54, 0.58)],
-                        "amp": "a=6ms d=185ms s=0.78 r=175ms",
+                        "layers": [_Z("caparazon", 0.54, 0.56, 0.54, 0.44, auto_src="auto.sw"), _P("sakau", 0.46, 0.56, 0.54, 0.58)],
+                        "amp": "a=4ms d=180ms s=0.76 r=170ms",
                     },
                 },
                 "score": t_g4.finish(),
             },
             {
-                "name": "canopy-bunun-lalik-shuar-pinkiui",
+                "name": "canopy-taino-fotuto-pohnpei-kating",
                 "pan": -0.26,
                 "gain": "-3.6dB",
                 "patch": {
-                    "extends": "bunun-lalik",
                     "synth": {
-                        "layers": [_B("lalik", 0.54, 0.55, 0.56, 0.42), _S("pinkiui", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_T("fotuto", 0.54, 0.56, 0.54, 0.58), _P("kating", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_baroque.finish(),
             },
             {
-                "name": "canopy-bunun-qongqong-oromo-xurumbaa",
+                "name": "canopy-zapotec-chirimia-pohnpei-pwil-s3",
                 "pan": -0.18,
-                "gain": "-0.8dB",
+                "gain": "+1.8dB",
                 "patch": {
-                    "extends": "bunun-qongqong",
+                    "extends": "zapotec-chirimia",
                     "synth": {
-                        "layers": [_B("qongqong", 0.54, 0.55, 0.56, 0.46), _O("xurumbaa", 0.46, 0.55, 0.56, 0.46)],
+                        "layers": [_Z("chirimia", 0.58, 0.86, 0.58, 0.72), _P("pwil", 0.50, 0.84, 0.76, 0.62)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_paraguay.finish(),
             },
             {
-                "name": "canopy-oromo-dibbee-bunun-latuk",
+                "name": "canopy-zapotec-huehuetl-pohnpei-aip",
                 "pan": 0.0,
                 "gain": "-4.6dB",
                 "patch": {
-                    "extends": "oromo-dibbee",
+                    "extends": "zapotec-huehuetl",
                     "synth": {
-                        "layers": [_O("dibbee", 0.56, 0.52, 0.58, 0.46), _B("latuk", 0.48, 0.52, 0.58, 0.46)],
+                        "layers": [_Z("huehuetl", 0.56, 0.52, 0.58, 0.46), _P("aip", 0.48, 0.52, 0.58, 0.58)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_konghou.finish(),
             },
             {
-                "name": "canopy-bunun-pistus-shuar-tampur",
+                "name": "canopy-zapotec-caparazon-taino-guamo",
                 "pan": 0.14,
                 "gain": "-0.6dB",
                 "patch": {
-                    "extends": "bunun-pistus",
+                    "extends": "zapotec-caparazon",
                     "synth": {
-                        "layers": [_B("pistus", 0.54, 0.54, 0.58, 0.46), _S("tampur", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_Z("caparazon", 0.54, 0.54, 0.58, 0.46), _T("guamo", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=3ms d=175ms s=0.72 r=165ms",
                     },
                 },
                 "score": t_saung.finish(),
             },
             {
-                "name": "canopy-oromo-xurumbaa-choctaw-kaf",
+                "name": "canopy-zapotec-chirimia-pohnpei-pehi",
                 "pan": -0.20,
                 "gain": "+0.2dB",
                 "patch": {
-                    "extends": "oromo-xurumbaa",
+                    "extends": "zapotec-chirimia",
                     "synth": {
-                        "layers": [_O("xurumbaa", 0.54, 0.56, 0.54, 0.46), _C("kaf", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_Z("chirimia", 0.54, 0.56, 0.54, 0.46), _P("pehi", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_clarsach.finish(),
             },
             {
-                "name": "canopy-bunun-tuhung-shuar-shakap-cascade",
+                "name": "canopy-zapotec-teponaztle-taino-higuera-cascade",
                 "pan": 0.28,
-                "gain": "-0.8dB",
+                "gain": "+1.6dB",
                 "patch": {
-                    "extends": "bunun-tuhung",
+                    "extends": "zapotec-teponaztle",
                     "synth": {
-                        "layers": [_B("tuhung", 0.54, 0.56, 0.54, 0.44), _S("shakap", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_Z("teponaztle", 0.58, 0.86, 0.56, 0.74), _T("higuera", 0.50, 0.86, 0.80, 0.60)],
                         "amp": "a=3ms d=180ms s=0.74 r=170ms",
                     },
                 },
                 "score": t_santur.finish(),
             },
             {
-                "name": "canopy-oromo-kirara-choctaw-nashoba-solo",
+                "name": "canopy-zapotec-carrizo-taino-guayo-solo",
                 "pan": -0.32,
-                "gain": "-0.4dB",
+                "gain": "+0.8dB",
                 "patch": {
-                    "extends": "oromo-kirara",
+                    "extends": "zapotec-carrizo",
                     "synth": {
-                        "layers": [_O("kirara", 0.54, 0.54, 0.56, 0.46), _C("nashoba", 0.48, 0.56, 0.56, 0.58)],
+                        "layers": [_Z("carrizo", 0.56, 0.24, 0.60, 0.20), _T("guayo", 0.46, 0.28, 0.28, 0.62)],
                         "amp": "a=3ms d=175ms s=0.74 r=165ms",
                     },
                 },
                 "score": t_kamancheh.finish(),
             },
             {
-                "name": "canopy-bunun-latuk-choctaw-alepa-drone",
+                "name": "canopy-zapotec-huehuetl-taino-mayohuacan-drone",
                 "pan": -0.14,
                 "gain": "+2.4dB",
                 "patch": {
-                    "extends": "bunun-latuk",
+                    "extends": "zapotec-huehuetl",
                     "synth": {
-                        "layers": [_B("latuk", 0.54, 0.54, 0.58, 0.46), _C("alepa", 0.46, 0.54, 0.54, 0.58)],
+                        "layers": [_Z("huehuetl", 0.54, 0.54, 0.58, 0.46), _T("mayohuacan", 0.46, 0.54, 0.54, 0.58)],
                         "amp": "a=4ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_rebab.finish(),
             },
             {
-                "name": "canopy-oromo-ulullee-choctaw-fani-counter",
+                "name": "canopy-pohnpei-kating-taino-fotuto-counter",
                 "pan": 0.18,
-                "gain": "+2.0dB",
+                "gain": "+3.4dB",
                 "patch": {
                     "synth": {
-                        "layers": [_O("ulullee", 0.54, 0.56, 0.54, 0.44), _C("fani", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_P("kating", 0.58, 0.84, 0.72, 0.60), _T("fotuto", 0.50, 0.84, 0.72, 0.60)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_tanbur.finish(),
             },
             {
-                "name": "canopy-bunun-lalik-shuar-kaer",
+                "name": "canopy-zapotec-chirimia-pohnpei-pwil",
                 "pan": 0.32,
                 "gain": "+2.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_B("lalik", 0.54, 0.56, 0.54, 0.44), _S("kaer", 0.46, 0.56, 0.54, 0.58)],
+                        "layers": [_Z("chirimia", 0.54, 0.56, 0.54, 0.44), _P("pwil", 0.46, 0.56, 0.54, 0.58)],
                         "amp": "a=6ms d=185ms s=0.78 r=175ms",
                     },
                 },
                 "score": t_cumbus.finish(),
             },
             {
-                "name": "canopy-shuar-tuntui-oromo-dibbee",
+                "name": "canopy-pohnpei-aip-zapotec-huehuetl",
                 "pan": -0.36,
                 "gain": "+0.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_S("tuntui", 0.54, 0.54, 0.56, 0.58), _O("dibbee", 0.46, 0.52, 0.58, 0.46)],
+                        "layers": [_P("aip", 0.54, 0.54, 0.56, 0.58), _Z("huehuetl", 0.46, 0.52, 0.58, 0.46)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_ghatam.finish(),
             },
             {
-                "name": "canopy-choctaw-shukcha-bunun-pistus",
+                "name": "canopy-taino-guamo-pohnpei-sakau",
                 "pan": 0.36,
                 "gain": "-2.2dB",
                 "patch": {
                     "synth": {
-                        "layers": [_C("shukcha", 0.54, 0.54, 0.56, 0.58), _B("pistus", 0.46, 0.54, 0.58, 0.46)],
+                        "layers": [_T("guamo", 0.54, 0.54, 0.56, 0.58), _P("sakau", 0.46, 0.54, 0.58, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_tombak.finish(),
             },
             {
-                "name": "canopy-shuar-shakap-choctaw-kaf-shimmer",
+                "name": "canopy-pohnpei-pehi-taino-higuera-shimmer",
                 "pan": -0.42,
                 "gain": "+3.6dB",
                 "patch": {
                     "synth": {
-                        "layers": [_S("shakap", 0.54, 0.56, 0.56, 0.58), _C("kaf", 0.46, 0.56, 0.56, 0.58)],
+                        "layers": [_P("pehi", 0.54, 0.56, 0.56, 0.58), _T("higuera", 0.46, 0.56, 0.56, 0.58)],
                         "amp": "a=2ms d=170ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_riq.finish(),
             },
             {
-                "name": "canopy-shuar-tampur-oromo-kirara",
+                "name": "canopy-pohnpei-sakau-zapotec-teponaztle",
                 "pan": 0.42,
-                "gain": "+1.8dB",
+                "gain": "+2.0dB",
                 "patch": {
                     "synth": {
-                        "layers": [_S("tampur", 0.54, 0.54, 0.56, 0.58), _O("kirara", 0.46, 0.54, 0.56, 0.46)],
+                        "layers": [_P("sakau", 0.56, 0.26, 0.26, 0.62), _Z("teponaztle", 0.48, 0.26, 0.62, 0.20)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_kanjira.finish(),
             },
             {
-                "name": "canopy-shuar-tuntui-choctaw-alepa",
+                "name": "canopy-pohnpei-aip-taino-mayohuacan",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
                     "synth": {
-                        "layers": [_S("tuntui", 0.56, 0.52, 0.54, 0.58), _C("alepa", 0.48, 0.54, 0.54, 0.58)],
+                        "layers": [_P("aip", 0.56, 0.52, 0.54, 0.58), _T("mayohuacan", 0.48, 0.54, 0.54, 0.58)],
                         "amp": "a=2ms d=175ms s=0.72 r=160ms",
                     },
                 },
                 "score": t_pakhawaj.finish(),
             },
             {
-                "name": "canopy-bass-shuar-tuntui-choctaw-alepa",
+                "name": "canopy-bass-pohnpei-aip-taino-mayohuacan",
                 "pan": 0.0,
                 "gain": "-3.8dB",
                 "patch": {
@@ -946,8 +942,8 @@ def build_song() -> dict:
                         "layers": [
                             {"type": "osc", "wave": "sine", "level": 0.70},
                             {"type": "ebass", "level": 0.45, "ebass": {"kind": "pbass", "tone": 0.34, "growl": 0.14}},
-                            _S("tuntui", 0.34, 0.52, 0.50, 0.58),
-                            _C("alepa", 0.34, 0.52, 0.50, 0.58),
+                            _P("aip", 0.34, 0.52, 0.50, 0.58),
+                            _T("mayohuacan", 0.34, 0.52, 0.50, 0.58),
                         ],
                         "amp": "a=3ms d=180ms s=0.72 r=150ms",
                     },
@@ -955,17 +951,17 @@ def build_song() -> dict:
                 "score": t_bass.finish(),
             },
             {
-                "name": "canopy-oromo-waata-bunun-qongqong-choctaw-shukcha-sde",
+                "name": "canopy-zapotec-caparazon-pohnpei-pwil-taino-guayo-sde",
                 "pan": 0.24,
                 "gain": "-1.2dB",
                 "auto": {"sw": {"points": pts_list([(0, 0.30), (60, 0.76), (220, 0.82), (332, 0.28), (362, 0.76), (B_END, 0.34)])}},
                 "patch": {
-                    "extends": "oromo-waata",
+                    "extends": "zapotec-caparazon",
                     "synth": {
                         "layers": [
-                            _O("waata", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
-                            _B("qongqong", 0.46, 0.56, 0.54, 0.44),
-                            _C("shukcha", 0.42, 0.56, 0.52, 0.58),
+                            _Z("caparazon", 0.52, 0.56, 0.54, 0.44, auto_src="auto.sw"),
+                            _P("pwil", 0.46, 0.56, 0.54, 0.58),
+                            _T("guayo", 0.42, 0.56, 0.52, 0.58),
                         ],
                         "amp": "a=4ms d=170ms s=0.76 r=160ms",
                     },
