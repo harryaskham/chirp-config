@@ -65,7 +65,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-shuar-oromo-choctaw-bunun-canopy-shuar-tampur-oromo-kirara` | F# Lydian Canopy — Shuar, Oromo, Choctaw & Bunun v61 (track canopy-shuar-tampur-oromo-kirara) |  |
 | `f-lydian-canopy-shuar-oromo-choctaw-bunun-canopy-shuar-tuntui-choctaw-alepa` | F# Lydian Canopy — Shuar, Oromo, Choctaw & Bunun v61 (track canopy-shuar-tuntui-choctaw-alepa) |  |
 | `f-lydian-canopy-shuar-oromo-choctaw-bunun-canopy-shuar-tuntui-oromo-dibbee` | F# Lydian Canopy — Shuar, Oromo, Choctaw & Bunun v61 (track canopy-shuar-tuntui-oromo-dibbee) |  |
-| `kalal-theku-drift-valley_wholetone_sine` | Kalal & Theku Drift v32 (track valley_wholetone_sine) |  |
+| `kaer-fani-rondo-midnight_phrygian_sine_halo` | Kaer & Fani Rondo v37 (track midnight_phrygian_sine_halo) |  |
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-bass-shuar-tuntui-choctaw-alepa` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-bass-shuar-tuntui-choctaw-alepa) |  |
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-bunun-lalik-shuar-pinkiui-choctaw-shukcha` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-bunun-lalik-shuar-pinkiui-choctaw-shukcha) | Taiwan Bunun vertical highland bamboo whistle flute (type: bunun). |
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-bunun-latuk-choctaw-alepa` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-bunun-latuk-choctaw-alepa) | Taiwan Bunun mouth-resonated highland musical bow (type: bunun). |
@@ -82,6 +82,6 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-oromo-waata-shuar-tampur` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-oromo-waata-shuar-tampur) | Ethiopian Oromo single-string bowed horsehair highland fiddle (type: oromo). |
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-oromo-xurumbaa-shuar-shakap-cascade` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-oromo-xurumbaa-shuar-shakap-cascade) | Ethiopian Oromo carved antelope-horn ceremonial blast horn (type: oromo). |
 | `motorik-9-8-carnival-shuar-oromo-choctaw-bunun-carnival-shuar-tuntui-choctaw-alepa` | Motorik 9/8 Carnival — Shuar, Oromo, Choctaw & Bunun v54 (track carnival-shuar-tuntui-choctaw-alepa) |  |
-| `peleng-bamhum-rondo-midnight_phrygian_sine_halo` | Peleng & Bamhum Rondo v36 (track midnight_phrygian_sine_halo) |  |
-| `vanniyarar-tati-coast-valley_cdorian_sine` | Vanniyarar & Tati Coast v44 (track valley_cdorian_sine) |  |
-| `yarar-sungkong-yard-valley_sanctuary_sine` | Yarar & Sungkong Yard v52 (track valley_sanctuary_sine) |  |
+| `pinkiui-nashoba-drift-valley_wholetone_sine` | Pinkiui & Nashoba Drift v33 (track valley_wholetone_sine) |  |
+| `tampur-shukcha-coast-valley_cdorian_sine` | Tampur & Shukcha Coast v45 (track valley_cdorian_sine) |  |
+| `tuntui-alepa-yard-valley_sanctuary_sine` | Tuntui & Alepa Yard v53 (track valley_sanctuary_sine) |  |
