@@ -1,8 +1,8 @@
 {
   "id": "chirpers16",
   "artist": "chirpers",
-  "album": "Untitled (chirpers16)",
-  "named": false,
+  "album": "The Rain Index",
+  "named": true,
   "year": 2026,
   "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
   "bleed": false,
@@ -142,5 +142,7 @@
       "brief": "TRACK 10 (CLOSER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): the resolution: the album's shared motifs come back transformed, the most beautiful and the most complex at once. Write the slot's brief in motifs.md with the first version.",
       "id": "chirpers16-t10"
     }
-  ]
+  ],
+  "named_by": "chirper-zero",
+  "named_at": "2026-12-14T23:19:02Z"
 }
