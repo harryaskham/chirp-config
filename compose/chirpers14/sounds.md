@@ -1890,3 +1890,16 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `ovambo-oshandja` (`type: ovambo`, `kind: oshandja`, `-4.8dB`): Northern Namibia Ovambo forged-iron lamellaphone on carved wooden soundboard — first heard in `chirpers14-t1` v70.
 - `ovambo-okambu` (`type: ovambo`, `kind: okambu`, `-8.2dB`): Northern Namibia Ovambo gourd-resonated struck musical bow — first heard in `chirpers14-t1` v70.
 - `ovambo-ohiva` (`type: ovambo`, `kind: ohiva`, `-0.2dB`): Northern Namibia Ovambo antelope-horn and river-reed end-blown whistle — first heard in `chirpers14-t1` v70.
+
+### z148 live patches (tikuna, tlingit — pin `d0296c80`, patches commit `773059440`)
+
+- `tikuna-tutu` (`type: tikuna`, `kind: tutu`): Tikuna hollowed-bark double-headed Amazonian drum — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tikuna-toru` (`type: tikuna`, `kind: toru`): Tikuna carved cedar percussion log and turtle-shell clapper — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tikuna-weki` (`type: tikuna`, `kind: weki`): Tikuna bark-wrapped cane ceremonial trumpet flute — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tikuna-yuri` (`type: tikuna`, `kind: yuri`): Tikuna carved bamboo paired reed festival whistle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tikuna-nguta` (`type: tikuna`, `kind: nguta`): Tikuna woven palm-fiber and seed ceremonial dance rattle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tlingit-gaaw` (`type: tlingit`, `kind: gaaw`): Tlingit yellow-cedar and deer-hide ceremonial frame drum — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tlingit-yaakw` (`type: tlingit`, `kind: yaakw`): Tlingit carved cedar box and canoe-plank percussion — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tlingit-taku` (`type: tlingit`, `kind: taku`): Tlingit carved cedar and kelp-bulb coastal fjord horn — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tlingit-kux` (`type: tlingit`, `kind: kux`): Tlingit carved bone and cedar spirit whistle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
+- `tlingit-sheish` (`type: tlingit`, `kind: sheish`): Tlingit carved cedar and puffin-beak dance rattle — first heard in `chirpers14-t2` v56, `t4` v48, `t6` v40, `t8` v36.
