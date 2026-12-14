@@ -1,0 +1,20 @@
+{
+  "about": "Kuna reedy mangrove-cane archipelago whistle (kuna/kuli)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kuna",
+        "kuna": {
+          "kind": "kuli",
+          "gunayala": 0.5,
+          "sustain": 0.66,
+          "spread": 0.56,
+          "kuna": 0.56,
+          "bite": 0.56,
+          "burui": 0.56
+        }
+      }
+    ],
+    "amp": "a=14ms d=240ms s=0.74 r=200ms"
+  }
+}

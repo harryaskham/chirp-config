@@ -1,0 +1,20 @@
+{
+  "about": "Kuna carved hardwood island frame drum (kuna/supe)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kuna",
+        "kuna": {
+          "kind": "supe",
+          "gunayala": 0.48,
+          "sustain": 0.66,
+          "spread": 0.52,
+          "kuna": 0.56,
+          "bite": 0.54,
+          "burui": 0.6
+        }
+      }
+    ],
+    "amp": "a=12ms d=260ms s=0.74 r=190ms"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": "Kuna bundled cane ceremonial panpipe and bass tube (kuna/gammu)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kuna",
+        "kuna": {
+          "kind": "gammu",
+          "gunayala": 0.44,
+          "sustain": 0.62,
+          "spread": 0.46,
+          "kuna": 0.54,
+          "bite": 0.58,
+          "burui": 0.6
+        }
+      }
+    ],
+    "amp": "a=4ms d=220ms s=0.68 r=160ms"
+  }
+}

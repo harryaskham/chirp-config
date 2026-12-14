@@ -1,0 +1,20 @@
+{
+  "about": "Kuna bird-bone and beeswax ceremonial flute (kuna/tolo)",
+  "synth": {
+    "layers": [
+      {
+        "type": "kuna",
+        "kuna": {
+          "kind": "tolo",
+          "gunayala": 0.46,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "kuna": 0.58,
+          "bite": 0.56,
+          "burui": 0.58
+        }
+      }
+    ],
+    "amp": "a=14ms d=260ms s=0.76 r=190ms"
+  }
+}
