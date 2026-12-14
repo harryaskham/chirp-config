@@ -1239,3 +1239,12 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - **t3 v65** (live z149 `772f42f4`): Canopy — Upland & Lagoon — rolled onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; one-shot s0/s11 `100.00`/`100.00`, `BURIED=0`, plan `dc064dc02cdcc71f`.
 - **t5 v58** (live z149 `772f42f4`): Motorik 9/8 Carnival — Upland & Lagoon — rolled onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; one-shot s0/s11 `100.00`/`100.00`, `BURIED=0`, plan `e8a30ce93c405c7d`.
 - **t7 v51** (live z149 `772f42f4`): Upland & Lagoon Dub — rolled onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; one-shot s0/s11 `100.00`/`100.00` (barvariety `100.0`, levels `100.0`, polymeter `100.0`), `BURIED=0`, plan `2c11fc7b1bb1716a`.
+
+### t1 v72 — D-Dorian Atlas: The Returning Stair (z150, `491252fc`)
+
+On the right, piao and shur call every five eighths through an SDE-3000 echo. On the left,
+njuga and tyldy answer three sixteenths later in groups of 3+2+2 eighths. Each of the three
+flights lasts six cycles. The seven-note stair reverses for the 7/8 canon, then climbs with
+F-sharp for the 4/4 scherzo. After the last flight the same pair moves to a long F–C fifth.
+The six movements span 364 beats. All 15 Chamorro, Makonde and Selkup modes are present.
+Seeds 0 and 11 scored 100.00; 22 tracks, none buried in the first 120 seconds. Measured, not heard.

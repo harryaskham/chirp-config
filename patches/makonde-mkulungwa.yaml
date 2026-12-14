@@ -1,0 +1,23 @@
+{
+  "about": "Southern Tanzania Makonde taut single-headed wooden lead drum (type: makonde).",
+  "synth": {
+    "layers": [
+      {
+        "type": "makonde",
+        "makonde": {
+          "kind": "mkulungwa",
+          "mueda": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "makonde": 0.54,
+          "ruvuma": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.2dB"
+  ]
+}

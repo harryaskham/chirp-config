@@ -1,0 +1,23 @@
+{
+  "about": "Southern Tanzania Makonde calabash-resonated log xylophone (type: makonde).",
+  "synth": {
+    "layers": [
+      {
+        "type": "makonde",
+        "makonde": {
+          "kind": "dimbila",
+          "mueda": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "makonde": 0.56,
+          "ruvuma": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.78 r=175ms"
+  },
+  "fx": [
+    "gain gain=-8.3dB"
+  ]
+}

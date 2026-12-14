@@ -1,0 +1,23 @@
+{
+  "about": "Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde).",
+  "synth": {
+    "layers": [
+      {
+        "type": "makonde",
+        "makonde": {
+          "kind": "njuga",
+          "mueda": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "makonde": 0.55,
+          "ruvuma": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.9dB"
+  ]
+}

@@ -1924,3 +1924,17 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `palau-debusech` (`type: palau`, `kind: debusech`): Palau triton-shell lagoon signaling conch — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
 - `palau-olai` (`type: palau`, `kind: olai`): Palau bamboo lagoon ceremonial nose flute — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
 - `palau-chelbacheb` (`type: palau`, `kind: chelbacheb`): Palau coral-shell and palm-seed dance rattle — first heard in `chirpers14-t2` v57, `t4` v49, `t6` v41, `t8` v37.
+
+### Makonde — t1 v72, z150 (`491252fc`)
+
+Calibrated at A3 from 0.02 to 0.98 seconds, with a target of −19 dB RMS.
+
+- `makonde-lipiko` (−4.6 dB): deep carved-trunk bass drum.
+- `makonde-mkulungwa` (−4.2 dB): single-headed wooden lead drum.
+- `makonde-dimbila` (−8.3 dB): calabash-resonated log xylophone.
+- `makonde-chipekwa` (−0.2 dB): side-blown wooden horn.
+- `makonde-njuga` (−4.9 dB): iron ankle bells and rattle.
+
+All 11 Makonde references in t1 inherit gain. The whistle echo is on the track, so it does
+not replace the patch gain. Removing the references in a temporary copy changed 11 canonical
+FX fields and 11 descriptions. Library check: no other song changes across 285 registered songs.
