@@ -1,0 +1,41 @@
+{
+ "about": "Malawi Chewa notched bamboo end-blown flute (type: chewa). BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Delta & Miombo v69 (track scherzo-chewa-chitoliro-warao-hebu): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "170ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "chewa": {
+     "bite": 0.46,
+     "chewa": 0.56,
+     "kind": "chitoliro",
+     "miombo": 0.54
+    },
+    "level": 0.54,
+    "type": "chewa"
+   },
+   {
+    "level": 0.46,
+    "type": "warao",
+    "warao": {
+     "bite": 0.56,
+     "kind": "hebu",
+     "spread": 0.54
+    }
+   }
+  ]
+ }
+}

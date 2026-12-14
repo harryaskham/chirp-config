@@ -1,0 +1,43 @@
+{
+ "about": "Malawi Chewa notched bamboo end-blown flute (type: chewa). BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Delta & Miombo v63 (track canopy-chewa-chitoliro-warao-isimoi-s3): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-0.3dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "175ms",
+   "r": "165ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "chewa": {
+     "bite": 0.72,
+     "chewa": 0.86,
+     "kind": "chitoliro",
+     "miombo": 0.58
+    },
+    "level": 0.58,
+    "type": "chewa"
+   },
+   {
+    "level": 0.5,
+    "type": "warao",
+    "warao": {
+     "amacuro": 0.62,
+     "bite": 0.76,
+     "kind": "isimoi",
+     "spread": 0.54,
+     "warao": 0.84
+    }
+   }
+  ]
+ }
+}

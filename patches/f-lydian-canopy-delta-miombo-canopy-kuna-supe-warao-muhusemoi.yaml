@@ -1,0 +1,35 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "kuna": {
+     "bite": 0.56,
+     "kind": "supe",
+     "kuna": 0.54,
+     "spread": 0.54
+    },
+    "level": 0.54,
+    "type": "kuna"
+   },
+   {
+    "level": 0.46,
+    "type": "warao",
+    "warao": {
+     "kind": "muhusemoi",
+     "spread": 0.54,
+     "warao": 0.54
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Delta & Miombo v63 (track canopy-kuna-supe-warao-muhusemoi): every extends and override resolved, so it stands by itself."
+}
