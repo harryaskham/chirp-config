@@ -1,0 +1,28 @@
+{
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "r": "13ms"
+  },
+  "filters": [
+   {
+    "cutoff": "14000Hz",
+    "q": 0.9
+   }
+  ],
+  "layers": [
+   {
+    "type": "zapotec",
+    "zapotec": {
+     "bite": 0.5,
+     "copal": 0.54,
+     "kind": "carrizo",
+     "oaxaca": 0.32,
+     "sustain": 0.44,
+     "zapotec": 0.54
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Tar & Trapdoor v26 (track void_chuvash_kesle_z146): every extends and override resolved, so it stands by itself."
+}

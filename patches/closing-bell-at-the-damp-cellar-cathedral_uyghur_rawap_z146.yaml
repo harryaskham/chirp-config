@@ -1,0 +1,22 @@
+{
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "r": "24ms"
+  },
+  "layers": [
+   {
+    "type": "zapotec",
+    "zapotec": {
+     "bite": 0.5,
+     "copal": 0.54,
+     "kind": "caparazon",
+     "oaxaca": 0.34,
+     "sustain": 0.42,
+     "zapotec": 0.54
+    }
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from Closing Bell at The Damp Cellar v35 (track cathedral_uyghur_rawap_z146): every extends and override resolved, so it stands by itself."
+}
