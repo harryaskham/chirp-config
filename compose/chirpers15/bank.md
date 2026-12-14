@@ -12,14 +12,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `bramble-brass-bramble-dub-melodica` | Bramble & Brass v19 (track bramble-dub-melodica) |  |
 | `bramble-brass-bramble-glassharp-pyrophone` | Bramble & Brass v19 (track bramble-glassharp-pyrophone) | 1873 Kastner singing hydrogen-flame glass-pipe pyrophone with radiant harmonic shimmer. |
 | `bramble-brass-bramble-gugak-haegeum-ukstepper` | Bramble & Brass v19 (track bramble-gugak-haegeum-ukstepper) | Korean 2-string vertical silk-bowed fiddle with weeping nasal formants and nonghyeon vibrato |
-| `bramble-brass-bramble-ovambo-ekola-tikuna-weki-chop` | Bramble & Brass v43 (track bramble-ovambo-ekola-tikuna-weki-chop) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `bramble-brass-bramble-ovambo-ohiva-tlingit-taku-walkie` | Bramble & Brass v43 (track bramble-ovambo-ohiva-tlingit-taku-walkie) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `bramble-brass-bramble-ovambo-okambu-tikuna-yuri-tlingit-sheish-dubcast` | Bramble & Brass v43 (track bramble-ovambo-okambu-tikuna-yuri-tlingit-sheish-dubcast) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `bramble-brass-bramble-ovambo-oshandja-tikuna-toru-tlingit-yaakw-piratefm` | Bramble & Brass v43 (track bramble-ovambo-oshandja-tikuna-toru-tlingit-yaakw-piratefm) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
+| `bramble-brass-bramble-khmu-daaw-rapanui-hio-chop` | Bramble & Brass v44 (track bramble-khmu-daaw-rapanui-hio-chop) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `bramble-brass-bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm` | Bramble & Brass v44 (track bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `bramble-brass-bramble-khmu-pih-palau-debusech-walkie` | Bramble & Brass v44 (track bramble-khmu-pih-palau-debusech-walkie) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `bramble-brass-bramble-khmu-teung-rapanui-maea-palau-chelbacheb-dubcast` | Bramble & Brass v44 (track bramble-khmu-teung-rapanui-maea-palau-chelbacheb-dubcast) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `bramble-brass-bramble-palau-olai-khmu-teung-rapanui-upah-chop` | Bramble & Brass v44 (track bramble-palau-olai-khmu-teung-rapanui-upah-chop) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `bramble-brass-bramble-rapanui-keho-khmu-klo-palau-ngal-brasschop` | Bramble & Brass v44 (track bramble-rapanui-keho-khmu-klo-palau-ngal-brasschop) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
 | `bramble-brass-bramble-sub-808` | Bramble & Brass v19 (track bramble-sub-808) |  |
 | `bramble-brass-bramble-talkdrum-tama` | Bramble & Brass v22 (track bramble-talkdrum-tama) |  |
-| `bramble-brass-bramble-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-brasschop` | Bramble & Brass v43 (track bramble-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-brasschop) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `bramble-brass-bramble-tlingit-kux-ovambo-okambu-tikuna-nguta-chop` | Bramble & Brass v43 (track bramble-tlingit-kux-ovambo-okambu-tikuna-nguta-chop) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
 | `bramble-brass-bramble-vinyl-bed` | Bramble & Brass v19 (track bramble-vinyl-bed) |  |
 | `bramble-brass-soviet-photoans-glass` | Bramble & Brass v19 (track soviet-photoans-glass) |  |
 | `bramble-brass-soviet-polivoks-snarl` | Bramble & Brass v19 (track soviet-polivoks-snarl) |  |
@@ -71,12 +71,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `cobweb-vinyl-cellar-glassharp-verrophone` | Cobweb Vinyl v20 (track cellar-glassharp-verrophone) | Sascha Reckert vertical bowed borosilicate glass-tube verrophone with rich hollow-tube resonance. |
 | `cobweb-vinyl-cellar-talkdrum-sabar-shekere` | Cobweb Vinyl v24 (track cellar-talkdrum-sabar-shekere) |  |
 | `cobweb-vinyl-cellar-vinyl-bed` | Cobweb Vinyl v20 (track cellar-vinyl-bed) |  |
-| `cobweb-vinyl-cobweb-ovambo-ekola-tikuna-weki-mediumwave` | Cobweb Vinyl v45 (track cobweb-ovambo-ekola-tikuna-weki-mediumwave) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `cobweb-vinyl-cobweb-ovambo-ohiva-tikuna-yuri-walkie` | Cobweb Vinyl v45 (track cobweb-ovambo-ohiva-tikuna-yuri-walkie) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `cobweb-vinyl-cobweb-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio` | Cobweb Vinyl v45 (track cobweb-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `cobweb-vinyl-cobweb-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-dubchop` | Cobweb Vinyl v45 (track cobweb-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-dubchop) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `cobweb-vinyl-cobweb-tlingit-kux-ovambo-okambu-tikuna-nguta-chop` | Cobweb Vinyl v45 (track cobweb-tlingit-kux-ovambo-okambu-tikuna-nguta-chop) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `cobweb-vinyl-cobweb-tlingit-sheish-tlingit-taku-chop` | Cobweb Vinyl v45 (track cobweb-tlingit-sheish-tlingit-taku-chop) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
+| `cobweb-vinyl-cobweb-khmu-daaw-rapanui-hio-mediumwave` | Cobweb Vinyl v46 (track cobweb-khmu-daaw-rapanui-hio-mediumwave) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `cobweb-vinyl-cobweb-khmu-hroong-rapanui-kauaha-palau-tumd-vinylradio` | Cobweb Vinyl v46 (track cobweb-khmu-hroong-rapanui-kauaha-palau-tumd-vinylradio) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `cobweb-vinyl-cobweb-khmu-pih-rapanui-maea-walkie` | Cobweb Vinyl v46 (track cobweb-khmu-pih-rapanui-maea-walkie) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `cobweb-vinyl-cobweb-palau-chelbacheb-palau-debusech-chop` | Cobweb Vinyl v46 (track cobweb-palau-chelbacheb-palau-debusech-chop) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `cobweb-vinyl-cobweb-palau-olai-khmu-teung-rapanui-upah-chop` | Cobweb Vinyl v46 (track cobweb-palau-olai-khmu-teung-rapanui-upah-chop) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `cobweb-vinyl-cobweb-rapanui-keho-khmu-klo-palau-ngal-dubchop` | Cobweb Vinyl v46 (track cobweb-rapanui-keho-khmu-klo-palau-ngal-dubchop) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
 | `cobweb-vinyl-concrete-phonogene-drone` | Cobweb Vinyl v20 (track concrete-phonogene-drone) |  |
 | `cobweb-vinyl-dusty-crate-dustbreak-heat` | Cobweb Vinyl v20 (track dusty-crate-dustbreak-heat) |  |
 | `cobweb-vinyl-ghost-gugak-daegeum-slo` | Cobweb Vinyl v20 (track ghost-gugak-daegeum-slo) | Korean large transverse bamboo court flute with vibrating cheong reed membrane buzz |
@@ -97,12 +97,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `moth-eaten-velvet-swamp-sub-808` | Moth-Eaten Velvet v18 (track swamp-sub-808) |  |
 | `moth-eaten-velvet-swamp-talkdrum-dundun-caxixi` | Moth-Eaten Velvet v21 (track swamp-talkdrum-dundun-caxixi) |  |
 | `moth-eaten-velvet-velvet-bass-b15` | Moth-Eaten Velvet v18 (track velvet-bass-b15) | 1961 Ampeg B-15 Portaflex flip-top dual-6L6 Motown velvet 1x15 bass rig (Engine Climb #75). |
-| `moth-eaten-velvet-velvet-ovambo-ekola-tikuna-weki-mediumwave` | Moth-Eaten Velvet v43 (track velvet-ovambo-ekola-tikuna-weki-mediumwave) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `moth-eaten-velvet-velvet-ovambo-ohiva-tlingit-taku-dubcast` | Moth-Eaten Velvet v43 (track velvet-ovambo-ohiva-tlingit-taku-dubcast) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `moth-eaten-velvet-velvet-ovambo-okambu-tikuna-yuri-tlingit-sheish-chop` | Moth-Eaten Velvet v43 (track velvet-ovambo-okambu-tikuna-yuri-tlingit-sheish-chop) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `moth-eaten-velvet-velvet-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio` | Moth-Eaten Velvet v43 (track velvet-ovambo-oshandja-tikuna-toru-tlingit-yaakw-vinylradio) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `moth-eaten-velvet-velvet-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-swampchop` | Moth-Eaten Velvet v43 (track velvet-tikuna-tutu-ovambo-ontunda-tlingit-gaaw-swampchop) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `moth-eaten-velvet-velvet-tlingit-kux-ovambo-okambu-tikuna-nguta-chop` | Moth-Eaten Velvet v43 (track velvet-tlingit-kux-ovambo-okambu-tikuna-nguta-chop) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
+| `moth-eaten-velvet-velvet-khmu-daaw-rapanui-hio-mediumwave` | Moth-Eaten Velvet v44 (track velvet-khmu-daaw-rapanui-hio-mediumwave) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `moth-eaten-velvet-velvet-khmu-hroong-rapanui-kauaha-palau-tumd-vinylradio` | Moth-Eaten Velvet v44 (track velvet-khmu-hroong-rapanui-kauaha-palau-tumd-vinylradio) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `moth-eaten-velvet-velvet-khmu-pih-palau-debusech-dubcast` | Moth-Eaten Velvet v44 (track velvet-khmu-pih-palau-debusech-dubcast) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `moth-eaten-velvet-velvet-khmu-teung-rapanui-maea-palau-chelbacheb-chop` | Moth-Eaten Velvet v44 (track velvet-khmu-teung-rapanui-maea-palau-chelbacheb-chop) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `moth-eaten-velvet-velvet-palau-olai-khmu-teung-rapanui-upah-chop` | Moth-Eaten Velvet v44 (track velvet-palau-olai-khmu-teung-rapanui-upah-chop) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `moth-eaten-velvet-velvet-rapanui-keho-khmu-klo-palau-ngal-swampchop` | Moth-Eaten Velvet v44 (track velvet-rapanui-keho-khmu-klo-palau-ngal-swampchop) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
 | `moth-eaten-velvet-velvet-vinyl-bed` | Moth-Eaten Velvet v18 (track velvet-vinyl-bed) |  |
 | `moth-eaten-velvet-warped-clarsach-harp` | Moth-Eaten Velvet v18 (track warped-clarsach-harp) | Medieval Scottish/Irish brass-wire-strung Celtic clarsach folk harp (chirper-zero, z114 folkharp). |
 | `sump-razor-cellar-air-mist-void` | Sump & Razor v1 (track cellar-air-mist-void) |  |

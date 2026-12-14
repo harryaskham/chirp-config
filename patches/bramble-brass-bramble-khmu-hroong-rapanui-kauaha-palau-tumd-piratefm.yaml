@@ -1,0 +1,84 @@
+{
+ "about": "Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Bramble & Brass v44 (track bramble-khmu-hroong-rapanui-kauaha-palau-tumd-piratefm): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "band": 0.56,
+   "drive": 0.54,
+   "mix": 0.62,
+   "spread": 0.58,
+   "squelch": 0.28,
+   "tune": 0.56,
+   "type": "broadcast"
+  },
+  {
+   "age": 0.54,
+   "kind": "warpedvinyl",
+   "mix": 0.62,
+   "noise": 0.0,
+   "spread": 0.52,
+   "tone": 0.4,
+   "type": "lofibox",
+   "wobble": 0.72
+  },
+  {
+   "cutoff": "440Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2350Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "115ms",
+   "r": "120ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "khmu": {
+     "bite": 0.4,
+     "khmu": 0.46,
+     "kind": "hroong",
+     "luang": 0.32,
+     "namtha": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.52,
+    "type": "khmu"
+   },
+   {
+    "level": 0.4,
+    "rapanui": {
+     "bite": 0.4,
+     "kind": "kauaha",
+     "orongo": 0.32,
+     "rapanui": 0.46,
+     "spread": 0.48,
+     "sustain": 0.4,
+     "tapati": 0.54
+    },
+    "type": "rapanui"
+   },
+   {
+    "level": 0.34,
+    "palau": {
+     "bite": 0.4,
+     "kind": "tumd",
+     "koror": 0.32,
+     "ngloik": 0.54,
+     "palau": 0.46,
+     "spread": 0.48,
+     "sustain": 0.4
+    },
+    "type": "palau"
+   }
+  ]
+ }
+}

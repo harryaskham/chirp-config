@@ -1,0 +1,87 @@
+{
+ "about": "Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Moth-Eaten Velvet v44 (track velvet-khmu-teung-rapanui-maea-palau-chelbacheb-chop): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "age": 0.52,
+   "kind": "warpedvinyl",
+   "mix": 0.6,
+   "noise": 0.0,
+   "spread": 0.54,
+   "tone": 0.3,
+   "type": "lofibox",
+   "wobble": 0.7
+  },
+  {
+   "cutoff": "420Hz",
+   "kind": "hp",
+   "type": "filter"
+  },
+  {
+   "cutoff": "2200Hz",
+   "type": "filter"
+  },
+  {
+   "cutoff": "1530Hz",
+   "gain": "-3.0dB",
+   "kind": "peak",
+   "q": 1.1,
+   "type": "filter"
+  },
+  {
+   "cutoff": "2800Hz",
+   "type": "filter"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "6ms",
+   "d": "110ms",
+   "r": "115ms",
+   "s": 0.68
+  },
+  "layers": [
+   {
+    "khmu": {
+     "bite": 0.1,
+     "khmu": 0.18,
+     "kind": "teung",
+     "luang": 0.28,
+     "namtha": 0.46,
+     "spread": 0.54,
+     "sustain": 0.4
+    },
+    "level": 0.5,
+    "type": "khmu"
+   },
+   {
+    "level": 0.38,
+    "rapanui": {
+     "bite": 0.12,
+     "kind": "maea",
+     "orongo": 0.28,
+     "rapanui": 0.18,
+     "spread": 0.52,
+     "sustain": 0.4,
+     "tapati": 0.46
+    },
+    "type": "rapanui"
+   },
+   {
+    "level": 0.16,
+    "palau": {
+     "bite": 0.12,
+     "kind": "chelbacheb",
+     "koror": 0.28,
+     "ngloik": 0.46,
+     "palau": 0.18,
+     "spread": 0.5,
+     "sustain": 0.36
+    },
+    "type": "palau"
+   }
+  ]
+ }
+}
