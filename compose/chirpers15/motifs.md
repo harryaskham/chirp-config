@@ -633,3 +633,15 @@ Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album toget
 - **t3 v44** (live z149 `772f42f4`): rolled all 6 sample-chop tracks onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; 0 legacy, 0 vocals; one-shot s0/s11 `100.00`/`100.00`, `refdyn 7/7` (`space_lt12=0.597`, `dr_p95_p10=28.3`, `centroid_hz=323.0`, `share_high3k=0.0170`, `mid_hold=0.310`, `mid_cuts_min=48.2`, `low_hold=0.131`), `BURIED=0`, plan `2f1394e3a2f742d1`.
 - **t5 v44** (live z149 `772f42f4`): rolled all 6 sample-chop tracks onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; 0 legacy, 0 vocals; one-shot s0/s11 `100.00`/`100.00`, `refdyn 7/7` (`space_lt12=0.568`, `dr_p95_p10=30.8`, `centroid_hz=308.0`, `share_high3k=0.0164`, `mid_hold=0.260`, `mid_cuts_min=42.9`, `low_hold=0.165`), `BURIED=0`, plan `4dfe2084d357b229`.
 - **t7 v36** (live z149 `772f42f4`): rolled all 9 sample-chop & drum-layer tracks onto all 15/15 live z149 modes across Rapa Nui (`keho`, `kauaha`, `hio`, `maea`, `upah`), Khmu (`klo`, `daaw`, `teung`, `pih`, `hroong`), and Palau (`ngal`, `tumd`, `debusech`, `olai`, `chelbacheb`) + all 5 calibrated `khmu-*` extends; 0 legacy, 0 vocals; one-shot s0/s11 `100.00`/`100.00`, `refdyn 7/7` (`space_lt12=0.576`, `dr_p95_p10=25.1`, `centroid_hz=195.0`, `share_high3k=0.0117`, `mid_hold=0.240`, `mid_cuts_min=49.6`, `low_hold=0.172`), `BURIED=0`, plan `a1b4b873129a8f07`.
+
+### t1 v47 — Cobweb Vinyl: the skipping needle (z150, `491252fc`)
+
+A drum chop on the left throws two short shur notes to the right, an octave above its
+bottom note. The replies trail eight hits by 0.28 and 0.55 beats. After the beat switch
+the reprise turns the figure round: the quieter note now arrives first, 0.55 beats
+ahead of the drum, then the louder pickup at 0.28. Seven pickups, then a long held Ab.
+
+All 15 Chamorro, Makonde and Selkup modes. The six Makonde references carry the five
+calibrated gains before the track effects. Seeds 0 and 11 scored 100.00 and cleared
+7/7 dynamics checks. No buried parts across 21 tracks in the first 120 seconds.
+Separate polymeter detail: 22.5 / 0.0. Measured, not heard.
