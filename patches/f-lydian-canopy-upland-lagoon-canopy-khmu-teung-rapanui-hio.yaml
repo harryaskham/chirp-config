@@ -1,0 +1,49 @@
+{
+ "about": "Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Upland & Lagoon v65 (track canopy-khmu-teung-rapanui-hio): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "-8.2dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "190ms",
+   "r": "180ms",
+   "s": 0.8
+  },
+  "layers": [
+   {
+    "khmu": {
+     "bite": 0.42,
+     "khmu": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.55
+     },
+     "kind": "teung",
+     "namtha": 0.56
+    },
+    "level": 0.56,
+    "type": "khmu"
+   },
+   {
+    "level": 0.46,
+    "rapanui": {
+     "bite": 0.54,
+     "kind": "hio",
+     "spread": 0.54
+    },
+    "type": "rapanui"
+   }
+  ]
+ }
+}

@@ -5,83 +5,83 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
-| `d-dorian-atlas-fjord-savanna-atlas-bass-tikuna-tutu-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-bass-tikuna-tutu-tlingit-gaaw) |  |
-| `d-dorian-atlas-fjord-savanna-atlas-kit-compex` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ekola-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ekola-tlingit-gaaw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ekola-tlingit-sheish-cascade` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ekola-tlingit-sheish-cascade) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ohiva-tikuna-yuri` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ohiva-tikuna-yuri) |  |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-ohiva-tlingit-taku` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-okambu-tikuna-weki` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-okambu-tikuna-weki) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-oshandja-tikuna-yuri-tlingit-kux-polyrhythm` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-oshandja-tikuna-yuri-tlingit-kux-polyrhythm) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-ovambo-oshandja-tlingit-yaakw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-ovambo-oshandja-tlingit-yaakw) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-atlas-tikuna-nguta-tlingit-sheish-shimmer` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-tikuna-nguta-tlingit-sheish-shimmer) |  |
-| `d-dorian-atlas-fjord-savanna-atlas-tikuna-tutu-tlingit-gaaw` | D-Dorian Atlas — Fjord & Savanna v70 (track atlas-tikuna-tutu-tlingit-gaaw) |  |
-| `d-dorian-atlas-fjord-savanna-fugue-tikuna-weki-tlingit-taku-counter` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tikuna-weki-tlingit-taku-counter) |  |
-| `d-dorian-atlas-fjord-savanna-fugue-tlingit-taku-tikuna-weki` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tlingit-taku-tikuna-weki) |  |
-| `d-dorian-atlas-fjord-savanna-fugue-tlingit-yaakw-tikuna-toru` | D-Dorian Atlas — Fjord & Savanna v70 (track fugue-tlingit-yaakw-tikuna-toru) |  |
-| `d-dorian-atlas-fjord-savanna-sanctuary-ovambo-ontunda-tikuna-tutu` | D-Dorian Atlas — Fjord & Savanna v70 (track sanctuary-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-sanctuary-ovambo-ontunda-tlingit-gaaw-drone` | D-Dorian Atlas — Fjord & Savanna v70 (track sanctuary-ovambo-ontunda-tlingit-gaaw-drone) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-ohiva-tikuna-nguta` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-ohiva-tikuna-nguta) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-okambu-tlingit-kux-solo` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-scherzo-ovambo-oshandja-tikuna-toru` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-ovambo-oshandja-tikuna-toru) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-toru-ovambo-ekola` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-toru-ovambo-ekola) |  |
-| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-tutu-ovambo-ontunda` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-tutu-ovambo-ontunda) |  |
-| `d-dorian-atlas-fjord-savanna-scherzo-tikuna-yuri-tlingit-kux` | D-Dorian Atlas — Fjord & Savanna v70 (track scherzo-tikuna-yuri-tlingit-kux) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-bass-tikuna-tutu-tlingit-gaaw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-bass-tikuna-tutu-tlingit-gaaw) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-kit-compex` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ekola-tlingit-sheish-cascade` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ekola-tlingit-sheish-cascade) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-nguta` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-nguta) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-yuri` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-yuri) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tikuna-yuri-s3` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tikuna-yuri-s3) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ohiva-tlingit-taku` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-okambu-tikuna-weki` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-okambu-tikuna-weki) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-okambu-tlingit-kux-solo` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ontunda-tikuna-tutu` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-ontunda-tlingit-gaaw-drone` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-ontunda-tlingit-gaaw-drone) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tikuna-toru` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tikuna-toru) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-ovambo-oshandja-tlingit-yaakw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-ovambo-oshandja-tlingit-yaakw) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-nguta-tlingit-sheish-shimmer` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-nguta-tlingit-sheish-shimmer) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-toru-ovambo-ekola` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-toru-ovambo-ekola) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-ovambo-ontunda` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-ovambo-ontunda) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-tlingit-gaaw` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-tlingit-gaaw) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-tutu-tlingit-gaaw-s2` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-tutu-tlingit-gaaw-s2) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tikuna-weki-tlingit-taku-counter` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tikuna-weki-tlingit-taku-counter) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tlingit-taku-tikuna-weki` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tlingit-taku-tikuna-weki) |  |
-| `f-lydian-canopy-fjord-savanna-canopy-tlingit-yaakw-tikuna-toru` | F# Lydian Canopy — Fjord & Savanna v64 (track canopy-tlingit-yaakw-tikuna-toru) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-barvar-ovambo-ohiva-tikuna-yuri-tlingit-taku` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-barvar-ovambo-ohiva-tikuna-yuri-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ekola-tikuna-yuri` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ekola-tikuna-yuri) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ekola-tlingit-yaakw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ekola-tlingit-yaakw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ohiva-tikuna-nguta-cascade` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ohiva-tikuna-nguta-cascade) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ohiva-tlingit-taku` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-okambu-tikuna-toru` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-okambu-tikuna-toru) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ontunda-tikuna-tutu` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-ontunda-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-ontunda-tikuna-tutu-tlingit-gaaw) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-ovambo-oshandja-tlingit-kux` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-ovambo-oshandja-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-sde3000-ovambo-oshandja-tikuna-yuri-tlingit-kux` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-sde3000-ovambo-oshandja-tikuna-yuri-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-sub-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-sub-tikuna-tutu-tlingit-gaaw) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-nguta-tlingit-sheish-shimmer` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-nguta-tlingit-sheish-shimmer) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-tutu-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-tutu-tlingit-gaaw) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tikuna-weki-tlingit-gaaw` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tikuna-weki-tlingit-gaaw) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-dub-tlingit-taku-tikuna-toru` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track dub-tlingit-taku-tikuna-toru) |  |
-| `fjord-savanna-dub-sde-3000-polyrhythm-twostep-ovambo-okambu-tlingit-kux-solo` | Fjord & Savanna Dub — SDE-3000 Polyrhythm v50 (track twostep-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-bass-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-bass-tikuna-tutu-tlingit-gaaw) |  |
-| `motorik-9-8-carnival-fjord-savanna-carnival-kit-compex` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ekola-tikuna-yuri` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ekola-tikuna-yuri) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ekola-tlingit-yaakw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ekola-tlingit-yaakw) | Namibia Ovambo notched palm-rib and double-calabash idiophone (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ohiva-tikuna-nguta-cascade` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ohiva-tikuna-nguta-cascade) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ohiva-tlingit-taku` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ohiva-tlingit-taku) | Namibia Ovambo horn and river-reed end-blown whistle/flute (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-okambu-tikuna-toru` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-okambu-tikuna-toru) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-okambu-tlingit-kux-solo` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-okambu-tlingit-kux-solo) | Namibia Ovambo okambulumbumbwa gourd-resonated musical bow (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ontunda-tikuna-tutu` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ontunda-tikuna-tutu) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-ontunda-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-ontunda-tikuna-tutu-tlingit-gaaw) | Namibia Ovambo tall carved-marula ceremonial goblet drum (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tikuna-toru-duel` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tikuna-toru-duel) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tikuna-yuri-tlingit-kux-sde) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-ovambo-oshandja-tlingit-kux` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-ovambo-oshandja-tlingit-kux) | Namibia Ovambo forged-iron lamellaphone on wooden board (type: ovambo). |
-| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-nguta-tlingit-sheish-shimmer` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-nguta-tlingit-sheish-shimmer) |  |
-| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-tutu-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-tutu-tlingit-gaaw) |  |
-| `motorik-9-8-carnival-fjord-savanna-carnival-tikuna-weki-tlingit-gaaw` | Motorik 9/8 Carnival — Fjord & Savanna v57 (track carnival-tikuna-weki-tlingit-gaaw) |  |
+| `d-dorian-atlas-upland-lagoon-atlas-bass-rapanui-keho-palau-ngal` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-bass-rapanui-keho-palau-ngal) |  |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-daaw-palau-chelbacheb-cascade` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-daaw-palau-chelbacheb-cascade) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-daaw-palau-ngal` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-daaw-palau-ngal) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-hroong-palau-tumd` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-hroong-palau-tumd) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-hroong-rapanui-maea-palau-olai-polyrhythm` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-hroong-rapanui-maea-palau-olai-polyrhythm) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-pih-palau-debusech` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-pih-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-pih-rapanui-maea` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-pih-rapanui-maea) |  |
+| `d-dorian-atlas-upland-lagoon-atlas-khmu-teung-rapanui-hio` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-khmu-teung-rapanui-hio) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-atlas-kit-compex` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `d-dorian-atlas-upland-lagoon-atlas-rapanui-keho-palau-ngal` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-rapanui-keho-palau-ngal) |  |
+| `d-dorian-atlas-upland-lagoon-atlas-rapanui-upah-palau-chelbacheb-shimmer` | D-Dorian Atlas — Upland & Lagoon v71 (track atlas-rapanui-upah-palau-chelbacheb-shimmer) |  |
+| `d-dorian-atlas-upland-lagoon-fugue-palau-debusech-rapanui-hio` | D-Dorian Atlas — Upland & Lagoon v71 (track fugue-palau-debusech-rapanui-hio) |  |
+| `d-dorian-atlas-upland-lagoon-fugue-palau-tumd-rapanui-kauaha` | D-Dorian Atlas — Upland & Lagoon v71 (track fugue-palau-tumd-rapanui-kauaha) |  |
+| `d-dorian-atlas-upland-lagoon-fugue-rapanui-hio-palau-debusech-counter` | D-Dorian Atlas — Upland & Lagoon v71 (track fugue-rapanui-hio-palau-debusech-counter) |  |
+| `d-dorian-atlas-upland-lagoon-sanctuary-khmu-klo-palau-ngal-drone` | D-Dorian Atlas — Upland & Lagoon v71 (track sanctuary-khmu-klo-palau-ngal-drone) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-sanctuary-khmu-klo-rapanui-keho` | D-Dorian Atlas — Upland & Lagoon v71 (track sanctuary-khmu-klo-rapanui-keho) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-scherzo-khmu-hroong-rapanui-kauaha` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-khmu-hroong-rapanui-kauaha) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-scherzo-khmu-pih-rapanui-upah` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-khmu-pih-rapanui-upah) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-scherzo-khmu-teung-palau-olai-solo` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-khmu-teung-palau-olai-solo) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `d-dorian-atlas-upland-lagoon-scherzo-rapanui-kauaha-khmu-daaw` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-rapanui-kauaha-khmu-daaw) |  |
+| `d-dorian-atlas-upland-lagoon-scherzo-rapanui-keho-khmu-klo` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-rapanui-keho-khmu-klo) |  |
+| `d-dorian-atlas-upland-lagoon-scherzo-rapanui-maea-palau-olai` | D-Dorian Atlas — Upland & Lagoon v71 (track scherzo-rapanui-maea-palau-olai) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-bass-rapanui-keho-palau-ngal` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-bass-rapanui-keho-palau-ngal) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-daaw-palau-chelbacheb-cascade` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-daaw-palau-chelbacheb-cascade) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-hroong-palau-tumd` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-hroong-palau-tumd) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-hroong-rapanui-kauaha` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-hroong-rapanui-kauaha) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-hroong-rapanui-maea-palau-olai-sde` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-hroong-rapanui-maea-palau-olai-sde) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-klo-palau-ngal-drone` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-klo-palau-ngal-drone) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-klo-rapanui-keho` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-klo-rapanui-keho) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-pih-palau-debusech` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-pih-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-pih-rapanui-maea` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-pih-rapanui-maea) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-pih-rapanui-maea-s3` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-pih-rapanui-maea-s3) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-pih-rapanui-upah` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-pih-rapanui-upah) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-teung-palau-olai-solo` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-teung-palau-olai-solo) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-khmu-teung-rapanui-hio` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-khmu-teung-rapanui-hio) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `f-lydian-canopy-upland-lagoon-canopy-kit-compex` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `f-lydian-canopy-upland-lagoon-canopy-palau-debusech-rapanui-hio` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-palau-debusech-rapanui-hio) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-palau-tumd-rapanui-kauaha` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-palau-tumd-rapanui-kauaha) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-hio-palau-debusech-counter` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-hio-palau-debusech-counter) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-kauaha-khmu-daaw` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-kauaha-khmu-daaw) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-keho-khmu-klo` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-keho-khmu-klo) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-keho-palau-ngal` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-keho-palau-ngal) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-keho-palau-ngal-s2` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-keho-palau-ngal-s2) |  |
+| `f-lydian-canopy-upland-lagoon-canopy-rapanui-upah-palau-chelbacheb-shimmer` | F# Lydian Canopy — Upland & Lagoon v65 (track canopy-rapanui-upah-palau-chelbacheb-shimmer) |  |
+| `motorik-9-8-carnival-upland-lagoon-carnival-bass-rapanui-keho-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-bass-rapanui-keho-palau-ngal) |  |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-daaw-palau-tumd` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-daaw-palau-tumd) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-daaw-rapanui-maea` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-daaw-rapanui-maea) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-hroong-palau-olai` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-hroong-palau-olai) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-hroong-rapanui-kauaha-duel` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-hroong-rapanui-kauaha-duel) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-hroong-rapanui-maea-palau-olai-sde` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-hroong-rapanui-maea-palau-olai-sde) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-klo-rapanui-keho` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-klo-rapanui-keho) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-klo-rapanui-keho-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-klo-rapanui-keho-palau-ngal) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-pih-palau-debusech` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-pih-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-pih-rapanui-upah-cascade` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-pih-rapanui-upah-cascade) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-teung-palau-olai-solo` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-teung-palau-olai-solo) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-khmu-teung-rapanui-kauaha` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-khmu-teung-rapanui-kauaha) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-kit-compex` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-kit-compex) | 1983 Roland TR-909 punchy pitch-swept kick, dual-osc snare/clap & metallic ride (z101 drumbox). |
+| `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-hio-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-hio-palau-ngal) |  |
+| `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-keho-palau-ngal` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-keho-palau-ngal) |  |
+| `motorik-9-8-carnival-upland-lagoon-carnival-rapanui-upah-palau-chelbacheb-shimmer` | Motorik 9/8 Carnival — Upland & Lagoon v58 (track carnival-rapanui-upah-palau-chelbacheb-shimmer) |  |
 | `toru-yaakw-coast-valley_cdorian_sine` | Toru & Yaakw Coast v48 (track valley_cdorian_sine) |  |
 | `tutu-gaaw-yard-valley_sanctuary_sine` | Tutu & Gaaw Yard v56 (track valley_sanctuary_sine) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-barvar-khmu-pih-rapanui-maea-palau-debusech` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-barvar-khmu-pih-rapanui-maea-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-daaw-palau-tumd` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-daaw-palau-tumd) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-daaw-rapanui-maea` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-daaw-rapanui-maea) | Northern Laos Khmu bundled bamboo stamping tube and clapper (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-hroong-palau-olai` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-hroong-palau-olai) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-klo-rapanui-keho` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-klo-rapanui-keho) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-klo-rapanui-keho-palau-ngal` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-klo-rapanui-keho-palau-ngal) | Northern Laos Khmu cast-bronze ceremonial rain-drum (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-pih-palau-debusech` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-pih-palau-debusech) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-pih-rapanui-upah-cascade` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-pih-rapanui-upah-cascade) | Northern Laos Khmu free-reed upland bamboo flute (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-khmu-teung-rapanui-kauaha` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-khmu-teung-rapanui-kauaha) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-palau-debusech-rapanui-kauaha` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-palau-debusech-rapanui-kauaha) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-rapanui-hio-palau-ngal` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-rapanui-hio-palau-ngal) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-rapanui-keho-palau-ngal` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-rapanui-keho-palau-ngal) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-rapanui-upah-palau-chelbacheb-shimmer` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-rapanui-upah-palau-chelbacheb-shimmer) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-sde3000-khmu-hroong-rapanui-maea-palau-olai` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-sde3000-khmu-hroong-rapanui-maea-palau-olai) | Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). |
+| `upland-lagoon-dub-sde-3000-polyrhythm-dub-sub-rapanui-keho-palau-ngal` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track dub-sub-rapanui-keho-palau-ngal) |  |
+| `upland-lagoon-dub-sde-3000-polyrhythm-twostep-khmu-teung-palau-olai-solo` | Upland & Lagoon Dub — SDE-3000 Polyrhythm v51 (track twostep-khmu-teung-palau-olai-solo) | Northern Laos Khmu two-string carved-gourd upland lute (type: khmu). |
 | `weki-taku-rondo-midnight_phrygian_sine_halo` | Weki & Taku Rondo v40 (track midnight_phrygian_sine_halo) |  |
 | `yuri-kux-drift-valley_wholetone_sine` | Yuri & Kux Drift v36 (track valley_wholetone_sine) |  |

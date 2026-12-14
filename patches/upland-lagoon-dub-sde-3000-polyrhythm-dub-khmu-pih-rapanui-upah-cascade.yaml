@@ -1,0 +1,48 @@
+{
+ "about": "Northern Laos Khmu free-reed upland bamboo flute (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Upland & Lagoon Dub \u2014 SDE-3000 Polyrhythm v51 (track dub-khmu-pih-rapanui-upah-cascade): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`sw`): give the track that plays it `auto: {sw: \u2026}`, as the song does.",
+ "fx": [
+  {
+   "gain": "0.1dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "khmu": {
+     "khmu": {
+      "mod": [
+       {
+        "amount": 0.3,
+        "src": "auto.sw"
+       }
+      ],
+      "value": 0.56
+     },
+     "kind": "pih",
+     "namtha": 0.54
+    },
+    "level": 0.54,
+    "type": "khmu"
+   },
+   {
+    "level": 0.46,
+    "rapanui": {
+     "bite": 0.56,
+     "kind": "upah",
+     "spread": 0.54
+    },
+    "type": "rapanui"
+   }
+  ]
+ }
+}

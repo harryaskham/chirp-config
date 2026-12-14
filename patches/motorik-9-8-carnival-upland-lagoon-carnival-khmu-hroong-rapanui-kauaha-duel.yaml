@@ -1,0 +1,40 @@
+{
+ "about": "Northern Laos Khmu hand-carved bamboo jaw harp (type: khmu). BANKED by tools/patchbank.py (14 Dec 2026) from Motorik 9/8 Carnival \u2014 Upland & Lagoon v58 (track carnival-khmu-hroong-rapanui-kauaha-duel): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.0dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "khmu": {
+     "khmu": 0.56,
+     "kind": "hroong",
+     "namtha": 0.54
+    },
+    "level": 0.54,
+    "type": "khmu"
+   },
+   {
+    "level": 0.46,
+    "rapanui": {
+     "bite": 0.54,
+     "kind": "kauaha",
+     "spread": 0.54
+    },
+    "type": "rapanui"
+   }
+  ]
+ }
+}

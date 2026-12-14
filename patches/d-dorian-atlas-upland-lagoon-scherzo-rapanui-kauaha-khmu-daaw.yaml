@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "175ms",
+   "r": "160ms",
+   "s": 0.72
+  },
+  "layers": [
+   {
+    "level": 0.54,
+    "rapanui": {
+     "bite": 0.56,
+     "kind": "kauaha",
+     "rapanui": 0.54,
+     "spread": 0.54
+    },
+    "type": "rapanui"
+   },
+   {
+    "khmu": {
+     "bite": 0.46,
+     "khmu": 0.54,
+     "kind": "daaw",
+     "namtha": 0.56
+    },
+    "level": 0.46,
+    "type": "khmu"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from D-Dorian Atlas \u2014 Upland & Lagoon v71 (track scherzo-rapanui-kauaha-khmu-daaw): every extends and override resolved, so it stands by itself."
+}

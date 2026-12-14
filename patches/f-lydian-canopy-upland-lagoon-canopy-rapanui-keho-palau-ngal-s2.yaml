@@ -1,0 +1,36 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "4ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.76
+  },
+  "layers": [
+   {
+    "level": 0.56,
+    "rapanui": {
+     "bite": 0.26,
+     "rapanui": 0.24,
+     "spread": 0.54,
+     "tapati": 0.62
+    },
+    "type": "rapanui"
+   },
+   {
+    "level": 0.48,
+    "palau": {
+     "bite": 0.26,
+     "ngloik": 0.62,
+     "palau": 0.24,
+     "spread": 0.54
+    },
+    "type": "palau"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (14 Dec 2026) from F# Lydian Canopy \u2014 Upland & Lagoon v65 (track canopy-rapanui-keho-palau-ngal-s2): every extends and override resolved, so it stands by itself."
+}
