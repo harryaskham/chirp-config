@@ -1,0 +1,23 @@
+{
+  "about": "Malawi Chewa carved-board zither with cut-gourd resonator (type: chewa).",
+  "synth": {
+    "layers": [
+      {
+        "type": "chewa",
+        "chewa": {
+          "kind": "bangwe",
+          "lilongwe": 0.42,
+          "sustain": 0.68,
+          "spread": 0.54,
+          "chewa": 0.56,
+          "miombo": 0.54,
+          "bite": 0.44
+        }
+      }
+    ],
+    "amp": "a=4ms d=180ms s=0.78 r=175ms"
+  },
+  "fx": [
+    "gain gain=-8.2dB"
+  ]
+}

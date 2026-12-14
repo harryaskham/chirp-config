@@ -1,0 +1,23 @@
+{
+  "about": "Malawi Chewa calabash-resonated pentatonic xylophone (type: chewa).",
+  "synth": {
+    "layers": [
+      {
+        "type": "chewa",
+        "chewa": {
+          "kind": "ulimbe",
+          "lilongwe": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "chewa": 0.55,
+          "miombo": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.7dB"
+  ]
+}

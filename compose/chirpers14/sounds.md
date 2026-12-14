@@ -1861,3 +1861,11 @@ Calibrated on `/tmp/lt/pins/chirp-44cbbb78` (`A3/2b r/2b`, rms over `0.02..0.98 
 - `taino-fotuto` (`type: taino`, `kind: fotuto`): Taino hollowed palm-trunk festival trumpet — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
 - `taino-guayo` (`type: taino`, `kind: guayo`): Taino notched hardwood and bone rhythmic scraper — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
 - `taino-higuera` (`type: taino`, `kind: higuera`): Taino dried calabash and coastal-pebble dance shaker — first heard in `chirpers14-t2` v54, `t4` v46, `t6` v38, `t8` v34.
+
+### z147 live patches (chewa — pin `a7066520`, calibrated on live pin to -19.0 dB RMS)
+
+- `chewa-gunda` (`type: chewa`, `kind: gunda`, `-5.1dB`): Malawi Central Plateau Chewa deep double-headed carved-trunk bass drum — first heard in `chirpers14-t1` v69.
+- `chewa-mbalule` (`type: chewa`, `kind: mbalule`, `-3.4dB`): Malawi Central Plateau Chewa taut single-headed lead ceremonial wooden drum — first heard in `chirpers14-t1` v69.
+- `chewa-ulimbe` (`type: chewa`, `kind: ulimbe`, `-4.7dB`): Malawi Central Plateau Chewa calabash-resonated pentatonic hardwood xylophone — first heard in `chirpers14-t1` v69.
+- `chewa-bangwe` (`type: chewa`, `kind: bangwe`, `-8.2dB`): Malawi Central Plateau Chewa seven-string carved-board zither inside a cut gourd resonator — first heard in `chirpers14-t1` v69.
+- `chewa-chitoliro` (`type: chewa`, `kind: chitoliro`, `-0.3dB`): Malawi Central Plateau Chewa notched bamboo end-blown flute — first heard in `chirpers14-t1` v69.

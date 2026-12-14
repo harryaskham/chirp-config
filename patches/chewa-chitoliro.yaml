@@ -1,0 +1,23 @@
+{
+  "about": "Malawi Chewa notched bamboo end-blown flute (type: chewa).",
+  "synth": {
+    "layers": [
+      {
+        "type": "chewa",
+        "chewa": {
+          "kind": "chitoliro",
+          "lilongwe": 0.44,
+          "sustain": 0.68,
+          "spread": 0.5,
+          "chewa": 0.54,
+          "miombo": 0.56,
+          "bite": 0.42
+        }
+      }
+    ],
+    "amp": "a=8ms d=190ms s=0.80 r=180ms"
+  },
+  "fx": [
+    "gain gain=-0.3dB"
+  ]
+}
