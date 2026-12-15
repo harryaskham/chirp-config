@@ -165,7 +165,7 @@ def teeth(key, tempo):
         ratio = (centre + direction * gap / 2) / reference
         # Keep like sidebands together as the hands cross. Their
         # differences lie 0.9 Hz either side of the missing fundamental.
-        pan = ride("double", 0, direction * 0.98)
+        pan = ride("inside" if tempo == BPM else "double", 0, direction * 0.98)
         layers.append({"wave": "sine", "ratio": ratio, "level": "-6dB", "pan": pan})
         layers.append(
             {
@@ -245,6 +245,21 @@ def crossing(tr, name, key):
         ]
     )
     tr["sends"]["under"] = ride("double", "-100dB", 114)
+    if name == "fast":
+        # Reverse the right and left members before the last C.
+        last = OPEN + 7 * LOCK
+        tr["auto"]["inside"] = lane(
+            [
+                (0, 0),
+                (OPEN - 0.2, 0),
+                (OPEN, 1),
+                (last - 0.16, 1),
+                (last, -1),
+                (last + LOCK - 0.16, -1),
+                (last + LOCK, 0),
+                (END, 0),
+            ]
+        )
 
 
 def mesh(lanes):
@@ -259,6 +274,96 @@ def mesh(lanes):
             lanes[name].append((t, "C4", span, 0.65))
     for name in ("chain", "tick", "frame", "paper", "rubber", "roof"):
         lanes[name][:] = [e for e in lanes[name] if not TURN <= e[0] < TURN + 2 * STRIDE]
+
+
+def awning():
+    # Rectify the sum of the two bass lines. Take their difference
+    # (13.8 Hz), then climb three octaves to A2. No new oscillator.
+    fold = "wavefold kind=octave folds=.05 symmetry=0 spread=0 mix=1"
+    fx = [fold, "lp cutoff=20", "lp cutoff=20", "lp cutoff=20", "gain gain=22dB"]
+    pulse = (BPM + 90) / 15
+    for i in range(1, 4):
+        f = pulse * 2**i
+        fx.extend([fold, *[f"bp cutoff={f:g} q=3"] * 2, "gain gain=-5dB"])
+    # Carry the first A across five short bars. Every head reads the
+    # last pass, not a fresh note.
+    end = OPEN + 2 * STRIDE
+    for i in range(5):
+        t = end + CORNERS[2] / 2 + i * STRIDE
+        fx.append(
+            {
+                "type": "rollscore",
+                "dry": int(i > 0),
+                "gestures": [
+                    {
+                        "at": f"{t:g}b",
+                        "from": f"{(t - STRIDE if i else end - LOCK + 0.45):g}b",
+                        "len": "2.45b",
+                        "fade": "14ms",
+                        "level": 1,
+                    }
+                ],
+            }
+        )
+    # In the dance count the little bar from two up to six. First
+    # hear the folded A as it stands; let the phrase rise by octaves.
+    tunes = (
+        (45, 48),
+        (50, 48, 45),
+        (57, 55, 53, 51),
+        (57, 60, 62, 60, 57),
+        (69, 67, 65, 63, 62, 60),
+    )
+    lift = ((2, 2), (3, 2, 2), (6, 5, 4, 3), (7, 6, 6, 7, 5), (10, 6, 5, 4, 3, 6))
+    voice = []
+    shade = []
+    step = []
+    for i, notes in enumerate(tunes):
+        at = end + CORNERS[2] / 2 + i * STRIDE
+        width = STEPS[2] / 2 / len(notes)
+        for j, n in enumerate(notes):
+            t = at + width * j
+            amount = (440 * 2 ** ((n - 69) / 12) - 8 * pulse) / 360
+            side = (j + i) % 2
+            voice.extend([(t, amount), (t + width - 0.07, amount)])
+            step.extend([(t, side), (t + width - 0.07, side)])
+            top = (29 + lift[i][j]) / 39
+            shade.extend([(t, 0), (t + 0.055, top), (t + width * 0.74, top), (t + width - 0.02, 0)])
+    fx.extend(
+        [
+            {"type": "freqshift", "kind": "bode", "shift": ride("rise", 0, 360), "mix": 1},
+            {"type": "gain", "gain": ride("light", "-45dB", 39)},
+            "reverb kind=chamber decay=.72s predelay=12ms mix=.16",
+        ]
+    )
+    return {
+        "fx": fx,
+        "pan": ride("feet", -0.47, 0.94),
+        "auto": {"rise": lane(voice), "feet": lane(step), "light": lane(shade)},
+    }
+
+
+def canopy(tracks):
+    # Keep the dance running on each side of the five. Pull the roof
+    # back to uncover the new solo and the zipper underneath it.
+    points = [(0, 0)]
+    for i in range(5):
+        t = start_of("dance") + CORNERS[2] / 2 + i * STRIDE
+        points.extend([(t - 0.14, 0), (t, 1), (t + STEPS[2] / 2 - 0.1, 1), (t + STEPS[2] / 2, 0)])
+    for tr in tracks:
+        depth = {
+            "door": 14,
+            "roof": 14,
+            "floor": 15,
+            "rubber": 13,
+            "kick": 9,
+            "yellow": 5,
+            "blue": 5,
+            "zip": 3,
+        }.get(tr["name"])
+        if depth:
+            tr.setdefault("auto", {})["duck"] = lane(points)
+            tr.setdefault("fx", []).append({"type": "gain", "gain": ride("duck", "0dB", -depth)})
 
 
 def build_song():
@@ -614,6 +719,7 @@ def build_song():
             )
         }
         crossing(tracks[-1], name, key)
+    canopy(tracks)
     assert not lanes
     return {
         "meta": {
@@ -629,7 +735,20 @@ def build_song():
         "tail": "3s",
         "tracks": tracks,
         "buses": {
+            "awning": awning(),
             "under": {
+                "auto": {
+                    "last": lane(
+                        [
+                            (0, 0),
+                            (OPEN + 7 * LOCK - 0.2, 0),
+                            (OPEN + 7 * LOCK, 1),
+                            (OPEN + 8 * LOCK - 0.16, 1),
+                            (OPEN + 8 * LOCK, 0),
+                        ]
+                    )
+                },
+                "sends": {"awning": "-2dB"},
                 "fx": [
                     "width width=1",
                     "lp cutoff=800",
@@ -638,8 +757,8 @@ def build_song():
                     "lp cutoff=144",
                     "lp cutoff=156",
                     "width width=0",
-                    "gain gain=-3dB",
-                ]
+                    {"type": "gain", "gain": ride("last", "-3dB", 2)},
+                ],
             },
             "left": transfer(WAIT, 0.64),
             "right": transfer(LIGHTS, -0.64),

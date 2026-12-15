@@ -199,7 +199,7 @@ second eleven beats. Mute either pin to keep the low octave throughout.
 As the kick lands, give both pins a little more body around 106 Hz
 and cut the box sound at 350 Hz. Ease out of both moves after 22 beats.
 
-## 05 · Umbrella Exchange · v4
+## 05 · Umbrella Exchange · v5
 
 **Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
 3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
@@ -233,6 +233,25 @@ the rectifier. Fold the result to mono afterwards. The 3.9 and 3 Hz
 offsets subtract too: the bass has lines 0.9 Hz either side of the root.
 That makes three pulses in the time the other two take to play thirteen
 and ten. Flip the fast pair and the offsets add instead.
+
+**The awning · v5.** Just before the eighth bass note, turn the fast
+pair round. Put sharp against flat and flat against sharp. The C now
+has two lines 6.9 Hz either side of it. Give that C another 2 dB.
+
+Take the mono return to a second octave rectifier. Low-pass three
+times at 20 Hz. The difference between the two lines is 13.8 Hz.
+Double it three times. At each step use two band-passes at Q 3,
+first at 27.6 Hz, then 55.2 and finally 110.4. That gives you A2
+from the rhythm itself.
+
+Capture 2.45 beats, starting 0.45 beat into the C. Play that A at the
+start of the next 5/8. Four more rollscore inserts pass it along.
+Each reads the previous short bar, thirteen beats back. Leave the
+dry signal in from the second insert on. Translate the A with a Bode
+shifter, move the pan and dip the level between notes. Keep the head
+fades short: five passes can swallow the start of the last high A.
+Pull the bass, kick, roof and both leads back for each short bar.
+When the fast pair stays put, the solo disappears.
 
 ## 06 · Between Wipes · v4
 
