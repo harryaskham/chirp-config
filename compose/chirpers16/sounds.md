@@ -36,3 +36,17 @@ through tape. Let the dry thumb push that return down 12 dB. Bring the dry
 voice forward as the chord folds up. For a solo on pin 901887e0 include the
 inner track as well: `--solo wake --solo iron`. To hear what the bar loses,
 use `--mute clack --mute wake --mute choir --mute swell` on the full song.
+
+## 10 · The Sky in Every Window · v2
+
+**Make the empty bars sing.** In the generator, `gallery` takes a clock,
+pitch, side and grain. Send the bowed line to two buses. Delay five beats
+on the left and six on the right, no feedback, fully wet. Shift the left
+up a fifth in 74 ms grains, the right up an octave in 58 ms grains. Let each
+brush the A4 F#4 E4 C#4 B3 strings, tuned to sound. A small amount of tape,
+a high-pass after it, a short plate. Duck both returns from the dry bow.
+
+Ride both sends together with `arches`. Let a little through at the first
+crossing. Bring the far players up close in the blackout and again on the
+roof. The long echoes run on into the next section when the send closes.
+To test the room, set the two bus gains to zero. Don't mute the cello.

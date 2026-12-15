@@ -56,6 +56,52 @@ WINDOW = [
 ]
 
 
+BLACKOUT = next(i for i, row in enumerate(FORM) if row[0] == "power") * SHEET
+SKY = next(i for i, row in enumerate(FORM) if row[0] == "sky") * SHEET
+FIRST = next(i for i, row in enumerate(FORM) if row[0] == "cross") * SHEET
+# The two absent bars are played by the room. Bow three calls instead of five rows.
+CALL = [
+    [(0, "B3", 1.35), (2.25, "A3", 0.44), (3, "F#3", 1.73)],
+    [],
+    [(0.5, "E3", 0.69), (1.5, "F#3", 0.47), (2.25, "A3", 0.91), (3.75, "C#4", 0.9)],
+    [],
+    [(0, "C#4", 1.25), (1.5, "B3", 0.48), (2.25, "A3", 0.72), (3.25, "C#3", 1.67)],
+]
+
+
+def lane(points):
+    return {"points": [[f"{t:g}b", value] for t, value in points]}
+
+
+def ride(name, base, depth):
+    return {"value": f"{base}dB", "mod": [{"src": f"auto.{name}", "amount": depth}]}
+
+
+def gallery(beats, pitch, pan, grain):
+    # The other side of the duet: no note events. The delayed bow excites the
+    # opening chord's five sympathetic strings before a short plate.
+    return {
+        "pan": pan,
+        "fx": [
+            "hp cutoff=142",
+            f"delay time={beats}b feedback=0 mix=1",
+            f"pitch semitones={pitch} grain={grain}ms mix=1",
+            {
+                "type": "sympathetic",
+                "notes": STACK,
+                "decay": "1.2s",
+                "tune_sounding": True,
+                "mix": 0.12,
+            },
+            "lp cutoff=3500",
+            "tape warmth=0.41 mix=0.36",
+            "hp cutoff=118",
+            "reverb kind=plate decay=1.45s mix=0.36 predelay=28ms",
+            "duck by=cello depth=-6dB release=95ms attack=9ms",
+        ],
+    }
+
+
 def score(events):
     out = []
     prev = 0
@@ -78,6 +124,17 @@ def build_song():
 
     def play(name, at, note, gate, vel):
         voices[name].append((round(at, 8), note, gate, vel))
+
+    def call(t, bar, level):
+        for i, (off, note, gate) in enumerate(CALL[bar]):
+            play("cello", t + off, note, gate, level * (0.83 if i else 1.0))
+
+    # The uncut tune now takes ten bars in the choir. Its final low C# arrives
+    # while the bells are still climbing. 108 becomes 54 against the mbira's 72.
+    for bar, row in enumerate(WINDOW):
+        for off, note, gate in row:
+            at = BLACKOUT + SHEET + 2 * (bar * BAR + off)
+            play("choir", at, note, gate * 1.68, 0.57)
 
     for n, (scene, changes, force) in enumerate(FORM):
         base = n * SHEET
@@ -161,24 +218,31 @@ def build_song():
                     play("centre", t, "D4", 4.13, 0.55)
                 play("floor", t, root, 3.6 if bar < 4 else 3.25, 0.47 if bar < 4 else 0.38)
                 continue
+            if scene == "power":
+                call(t, bar, 0.93)
+                continue
+            if scene == "sky" and n != 16:
+                call(t, bar, 0.82)
             if first:
                 play("keys", t, "G#3,F#4", 3.9, 0.5)
                 play("window", t, "E4", 3.5, 0.60)
-            elif scene in ("lamp", "open", "home") or (scene == "power" and bar % 2 == 0):
+            elif scene in ("lamp", "open", "home"):
                 play("keys", t + 0.125, chord, 3.54, 0.51)
             if scene in ("cross", "street", "choir", "sky"):
                 for off in [0.75, 2.25, 4.75] if bright else [1.5, 4.5]:
                     play("prism", t + off, pair, 0.38, 0.68 if bright else 0.52)
             if scene in ("lamp", "stairs", "cross", "open", "choir", "sky", "home") and not first:
                 play("horizon", t + 0.25, chord, 4.82, 0.42 if not bright else 0.54)
-            if scene in ("open", "choir", "sky") or n in (1, 17):
+            if scene in ("choir", "sky") or n in (1, 17):
                 play("choir", t + 0.75, pair, 4.84, 0.48 + 0.12 * force)
-            if scene in ("lamp", "cross", "power", "choir", "home"):
+            if scene in ("lamp", "cross", "choir", "home"):
                 play("cello", t + 1.5, cello, 2.83, 0.64 if drum else 0.56)
                 if bar % 2:
                     play("cello", t + 4.75, "E3", 0.95, 0.50)
             if scene in ("stairs", "cross", "street", "open", "choir", "sky", "home"):
                 for i, (off, pitch, length) in enumerate(WINDOW[bar]):
+                    if n == 14 or (n == 15 and CALL[bar]) or (n == 10 and bar < 2):
+                        continue
                     if scene == "stairs" and i > n - 2:
                         continue
                     if scene == "street" and (n == 7 or (n == 8 and bar < 3)):
@@ -190,11 +254,6 @@ def build_song():
                     if n == 16 and bar == 4 and i == 3:
                         pitch = "D5"
                     play("window", t + off, pitch, length, 0.73 if not i else 0.63)
-            if scene == "power":
-                # A local blackout. Leave the old pulse to the inner voice.
-                if bar == 4:
-                    play("floor", t + 3, root, 2.8, 0.38)
-                continue
             if not drum:
                 play("floor", t, root, 5.46, 0.45 if scene != "home" else 0.5)
             else:
@@ -207,7 +266,10 @@ def build_song():
                 # Open a break to frame the first crossing and the last turn up to D5.
                 if (n == 13 and bar == 4) or (n in (4, 16) and not bar):
                     continue
-                if bright:
+                if n in (14, 15) and CALL[bar]:
+                    # Bow and foot lock. In the rests the drums keep the 5+6 illusion.
+                    hits = [off for off, _, _ in CALL[bar]]
+                elif bright:
                     hits = (0, 1.75, 3, 4.25, 5.5) if bar % 2 else (0, 1.25, 2.625, 4.5)
                 else:
                     hits = (0, 3) if bar % 2 else (0, 3.75)
@@ -220,8 +282,27 @@ def build_song():
                         play("clap", t + off, "rs", 0.083, 0.60)
             if scene not in ("home", "open"):
                 for slot in range(24):
+                    # Open a half bar in the hiss for the answering voices.
+                    # On the second pass, swap the missing half bar.
+                    if n in (14, 15) and not CALL[bar] and (slot < 12) == (n == 14):
+                        continue
                     if slot % 8 in ((0, 3, 4, 6, 7) if bright else (0, 3, 6)):
                         play("mist", t + slot / 4, "C5", 0.095, 0.67 if slot % 4 == 0 else 0.47)
+    # Remove the old lighting before the first stroke. Give the echo the whole gap.
+    for name, events in voices.items():
+        if name in (
+            "window",
+            "floor",
+            "under",
+            "kick",
+            "log",
+            "clap",
+            "mist",
+            "coin",
+            "prism",
+            "lamp",
+        ):
+            events[:] = [e for e in events if not BLACKOUT - 1.5 <= e[0] < BLACKOUT]
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -240,8 +321,22 @@ def build_song():
             track["auto"] = {auto: {"points": light}}
         tracks.append(track)
 
-    part("rain", "glassharp-icebell", -13, -0.41, -11, ["hp cutoff=250", "lp cutoff=3400"])
-    part("ebb", "bellows-air-celesta", -8, 0.41, -12, ["hp cutoff=215", "lp cutoff=4200"])
+    part(
+        "rain",
+        "glassharp-icebell",
+        -14,
+        -0.55,
+        -14,
+        ["hp cutoff=270", "filter kind=peak cutoff=1560Hz q=1.15 gain=-3dB", "lp cutoff=3400"],
+    )
+    part(
+        "ebb",
+        "bellows-air-celesta",
+        -9,
+        0.55,
+        -14,
+        ["hp cutoff=235", "filter kind=peak cutoff=1600Hz q=1.15 gain=-3dB", "lp cutoff=4200"],
+    )
     part("centre", {"extends": "tiv-korough"}, -6, 0, -10, ["hp cutoff=235", "lp cutoff=2450"])
     part("lamp", "chime-mbira", -3, 0.18, -13, ["hp cutoff=230", "lp cutoff=3150"])
     part(
@@ -260,7 +355,15 @@ def build_song():
         ],
     )
     part("keys", "piano-felt", -12, 0.08, -12, ["hp cutoff=135", "lp cutoff=3650"])
-    part("cello", "bellows-air-cello", -9, -0.15, -14, ["hp cutoff=80", "lp cutoff=1420"], "pos")
+    part(
+        "cello",
+        "bellows-air-cello",
+        -10,
+        -0.04,
+        None,
+        ["hp cutoff=115", "lp cutoff=1780", "transient attack=1.8 sustain=-1.4"],
+        "pos",
+    )
     part(
         "choir",
         "felt-voices-reeds-choir_cathedral",
@@ -324,8 +427,84 @@ def build_song():
             "amp": "a=5ms d=57ms s=0.3 r=60ms",
         }
     }
-    part("mist", dust, -4.5, -0.07, -16, ["hp cutoff=4600", "lp cutoff=15200"])
+    part("mist", dust, -9.8, -0.035, -21, ["hp cutoff=4600", "lp cutoff=14700"])
     assert not voices
+    by_name = {t["name"]: t for t in tracks}
+    bow = by_name["cello"]
+    # A pinhole at the first crossing, a pair of open arches at the blackout,
+    # then the same room against drums. Close both returns before the final verse.
+    bow["auto"]["arches"] = lane(
+        [
+            (0, 0),
+            (FIRST - 0.5, 0),
+            (FIRST, 0.9),
+            (FIRST + 4.5, 0.9),
+            (FIRST + 5, 0),
+            (BLACKOUT - 1, 0),
+            (BLACKOUT, 1),
+            (BLACKOUT + SHEET, 1),
+            (BLACKOUT + SHEET + 1, 0),
+            (SKY - 1, 0),
+            (SKY, 1),
+            (SKY + 2 * SHEET, 1),
+            (SKY + 2 * SHEET + 1, 0),
+        ]
+    )
+    bow["sends"] = {"five": ride("arches", -72, 75.5), "six": ride("arches", -72, 76)}
+    # When the answering voices come near, move the old hall behind them.
+    for name in ("window", "horizon", "keys", "choir"):
+        tr = by_name[name]
+        tr.setdefault("auto", {})["near"] = lane(
+            [
+                (0, 0),
+                (FIRST, 0.35),
+                (BLACKOUT - 2, 0.4),
+                (BLACKOUT, 1),
+                (BLACKOUT + 2 * SHEET, 1),
+                (SKY, 0.25),
+                (SKY + 3 * SHEET, 0),
+                (END - BAR, 1),
+            ]
+        )
+        tr["sends"]["atrium"] = ride("near", -11, -17)
+        tr["fx"].append("filter kind=peak cutoff=406Hz q=1.05 gain=-3dB")
+    # Let the middle note cut through both bells, rather than turning the horn up.
+    for name in ("rain", "ebb"):
+        by_name[name]["fx"].append("duck by=centre depth=-5dB attack=4ms release=95ms")
+    by_name["mist"]["fx"] += ["transient attack=3.2 sustain=-2.8"]
+    by_name["clap"]["fx"] += ["transient attack=2 sustain=-3.4", "lp cutoff=7350"]
+    by_name["floor"]["fx"] += ["gain gain=-1.5dB"]
+    # Move the bow towards the fingerboard and back with each new stroke.
+    pos = bow["auto"]["pos"]["points"]
+    for start in (BLACKOUT, SKY, SKY + SHEET):
+        for bar, row in enumerate(CALL):
+            if not row:
+                continue
+            t = start + bar * BAR
+            pos[:] = [p for p in pos if p[0] != f"{t}b"]
+            for off, _, gate in row:
+                pos.extend(lane([(t + off, 0.86), (t + off + gate * 0.83, 0.2)])["points"])
+    pos.sort(key=lambda p: float(p[0][:-1]))
+    for name, db in (("cello", 3), ("choir", 1.5), ("centre", 2.3)):
+        tr = by_name[name]
+        tr.setdefault("auto", {})["front"] = lane(
+            [
+                (0, 0),
+                (FIRST - 1, 0),
+                (FIRST, 0.6),
+                (FIRST + 6, 0.6),
+                (FIRST + 7, 0),
+                (BLACKOUT - 1, 0),
+                (BLACKOUT, 1),
+                (SKY - 2, 1),
+                (SKY, 0.5),
+                (SKY + SHEET * 2, 0.5),
+                (SKY + SHEET * 2 + 1, 0),
+                (END - BAR - 1, 0),
+                (END - BAR, 0.8),
+            ]
+        )
+        tr["fx"].append({"type": "gain", "gain": ride("front", 0, db)})
     return {
         "meta": {
             "title": "The Sky in Every Window",
@@ -333,23 +512,27 @@ def build_song():
             "album": "The Rain Index",
             "track": 10,
         },
-        "about": "Falling in five, rising in six. One E at the crossing, a final D under the sky.",
+        "about": "When the bells go out, the room sings back to the bow in five and six.",
         "tempo": [{"at": "0b", "bpm": BPM, "meter": "6/4"}],
         "event_stable": True,
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
-            "atrium": {"fx": ["hp cutoff=230", "reverb kind=hall decay=3.6s mix=1 predelay=31ms"]}
+            "atrium": {"fx": ["hp cutoff=290", "reverb kind=hall decay=2.68s mix=1 predelay=31ms"]},
+            "five": gallery(5, 7, -0.82, 74),
+            "six": gallery(6, 12, 0.82, 58),
         },
         "tracks": tracks,
         "master": {
             "fx": [
                 "hp cutoff=26",
                 "filter kind=lowshelf cutoff=114Hz gain=2.5dB",
-                "filter kind=peak cutoff=350Hz q=1.03 gain=-4.4dB",
+                "filter kind=peak cutoff=350Hz q=1.03 gain=-3.5dB",
                 "filter kind=peak cutoff=1550Hz q=1.2 gain=-1.5dB",
-                "gain gain=10dB",
-                "limiter ceiling=-1.3dB release=110ms",
+                "width width=1.18 mono_below=155",
+                "transient attack=2.1 sustain=-0.9",
+                "gain gain=8.7dB",
+                "limiter ceiling=-1.3dB release=138ms",
             ]
         },
     }

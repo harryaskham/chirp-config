@@ -240,7 +240,7 @@ without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
 long notes. Return to the bare interval; the bass rises from E1 to E2 and
 the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
 
-## 10 · The Sky in Every Window · v1
+## 10 · The Sky in Every Window · v2
 
 **Slot brief.** Turn the opening song's last stack into a duet. Start on the
 E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
@@ -258,6 +258,17 @@ Let it out a note per bar, then two, then sing it through. At 2:30 the lights
 go out. Bring the tune back an octave down. At 4:41.81 the last fall turns up
 to D5 instead. Underneath, break Coin into six quickening cuts and count seven
 sixteenths on a slit log.
+
+**Two empty bars.** Leave the 2:30 blackout to the bow. Shorten the first
+two rows of Window and its last row, all an octave down. Play them in bars
+one, three and five. No new strokes in two and four. Five beats behind the
+bow a fifth comes back from the left; six behind it an octave from the right.
+At 2:46.67 the choir answers all five rows, spaced twice as far apart.
+
+**The roof.** At 3:53.33 bring the same three calls back twice. Put a kick
+under each of the eleven strokes. Cut the first half of the hiss in both
+answer bars, then the second half on the repeat. The synth sits out the first
+pass, answers in the two openings on the second and takes the tune on the third.
 
 **One.** At 5:23.33 the felt piano stacks the five notes from track 1 over B.
 At 5:26.67 the bell drops them one by one over D. At 5:30 the horn lands on D4.
