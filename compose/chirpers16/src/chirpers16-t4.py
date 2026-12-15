@@ -240,6 +240,191 @@ def wheel(lock=False):
     return lanes
 
 
+def teeth(edge):
+    # Scramble the fifth contact into air. No noise patch: each grain
+    # contains the same attack. Read it backwards to draw breath.
+    start = SPIN + LAP
+    source = SPIN + LAP // 4
+    edge["auto"]["tap"] = arc(
+        [
+            (0, 0),
+            (source - BEAT // 3, 0),
+            (source, 1),
+            (source + BEAT // 8, 1),
+            (source + BEAT // 4, 0),
+        ]
+    )
+    edge["sends"]["teeth"] = ride("tap", "-120dB", 120)
+    score = []
+    for end, span, n, weight, reverse in [
+        (0, 3, 335, 0.73, True),
+        (0.05, 0.16, 48, 0.89, False),
+        (5.96, 0.19, 52, 1, False),
+        (6.28, 0.31, 90, 0.45, True),
+        (8.05, 0.4, 87, 0.72, False),
+        (10.95, 1.06, 190, 0.92, True),
+    ]:
+        # Thicken each puff without turning up the metal.
+        n *= 4
+        head = source / BEAT - 0.0002 + (0.00255 * BPM / 60 if reverse else 0)
+        for k in range(n):
+            u = k / n
+            jitter = ((k + 1) ** 2 * math.sqrt(5)) % 1
+            t = start + (end - span + span * (k + jitter * 0.95) / n) * BEAT
+            pan = (2 * ((k * math.sqrt(3)) % 1) - 1) * 0.86
+            score.append(
+                {
+                    "at": f"{t / BEAT:.7f}b",
+                    "from": f"{head:.6f}b",
+                    "len": "2.55ms",
+                    "fade": ".18ms",
+                    "tone": 0.83,
+                    "pitch": round(6 * ((k * math.sqrt(13)) % 1) - 3, 5),
+                    "speed": -1 if reverse else 1,
+                    "pan": round(pan, 5),
+                    "level": round(weight * (u**1.6 if reverse else (1 - u) ** 1.4), 6),
+                }
+            )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": score},
+            "hp cutoff=1160",
+            "filter kind=peak cutoff=2930 q=1 gain=-3dB",
+            "lp cutoff=5600",
+            "gain gain=1dB",
+        ]
+    }
+
+
+def throat(edge):
+    # The spin supplies the pitch. Let it push air through a mouth.
+    edge["auto"]["lip"] = arc(
+        [
+            (0, 0),
+            (SPIN + LAP - BEAT, 0),
+            (SPIN + LAP, 1),
+            (SPIN + 2 * LAP - BEAT // 6, 1),
+            (SPIN + 2 * LAP, 0),
+        ]
+    )
+    edge["sends"]["lip"] = ride("lip", "-120dB", 113)
+    edge["auto"]["stop"] = arc(
+        [
+            (0, 0),
+            *[
+                (start * BEAT + i, v)
+                for start in [212, 215, 217, 220]
+                for i, v in ((-17, 0), (-10, 1), (-3, 1), (0, 0))
+            ],
+        ]
+    )
+    edge["fx"].append({"type": "gain", "gain": ride("stop", "0dB", -17)})
+    return {
+        "teeth": teeth(edge),
+        "lip": {
+            "auto": {
+                "turn": arc(
+                    [
+                        (0, 0),
+                        *[
+                            (round(t * BEAT), v)
+                            for t, v in [
+                                (208, -0.75),
+                                (210, -0.75),
+                                (211.7, -0.24),
+                                (212, 0.9),
+                                (214.8, 0.9),
+                                (215, -0.9),
+                                (216.77, -0.9),
+                                (217, 0.75),
+                                (219.6, 0),
+                            ]
+                        ],
+                    ]
+                ),
+                "shape": arc(
+                    [
+                        (0, 0.75),
+                        *[
+                            (round(t * BEAT), x / 4)
+                            for t, x in [
+                                (209, 3),
+                                (210.05, 3),
+                                (211.08, 2),
+                                (211.7, 4),
+                                (212, 0),
+                                (213.81, 0),
+                                (214.48, 3),
+                                (215, 4),
+                                (215.42, 1),
+                                (216.82, 1),
+                                (217.22, 0.5),
+                                (218.75, 0.5),
+                                (219.9, 4),
+                            ]
+                        ],
+                    ]
+                ),
+            },
+            "fx": [
+                "width width=0",
+                {"type": "formant", "vowel": ride("shape", 0, 4), "q": 7, "mix": 1},
+                "hp cutoff=190",
+                "lp cutoff=3800",
+                {"type": "pan", "pan": ride("turn", 0, 0.49)},
+            ],
+        },
+    }
+
+
+def pause(tracks):
+    # Delay the weight of the band without moving the eleven.
+    for name in ("round", "spring", "token", "stamp", "copper", "nickel"):
+        tr = tracks[name]
+        t = SPIN + 2 * LAP
+        tr.setdefault("auto", {})["clutch"] = arc(
+            [
+                (0, 0),
+                (t - BEAT, 0),
+                (t, 1),
+                (t + 3 * BEAT, 0.8),
+                (t + 6 * BEAT, 0.24),
+                (t + 8 * BEAT, 0),
+            ]
+        )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": ride("clutch", "0dB", -6)})
+    for name in ("near", "far"):
+        tr = tracks[name]
+        tr["fx"].append(
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 106,
+                "q": 0.85,
+                "gain": ride("box", "0dB", 2.35),
+            }
+        )
+        tr["auto"]["box"] = arc(
+            [
+                (0, 0),
+                (REFUND - BEAT, 0),
+                (REFUND, 1),
+                (REFUND + 2 * LAP, 1),
+                (REFUND + 2 * LAP + BEAT, 0),
+            ]
+        )
+        tr["fx"].append(
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 350,
+                "q": 1.45,
+                "gain": ride("box", "0dB", -6.5),
+            }
+        )
+
+
 def build():
     lanes = defaultdict(list)
     for row, section in enumerate(ROWS):
@@ -747,6 +932,8 @@ def build():
     for name in ("stamp", "awning"):
         by_name[name]["fx"].append("duck by=counter depth=-5dB release=143ms")
     by_name["tape"]["fx"] = ["hp cutoff=96", "transient attack=2.2 sustain=-2.5"]
+    pause(by_name)
+    returns = throat(edge)
     assert not lanes
     return {
         "meta": {
@@ -761,6 +948,7 @@ def build():
         "tail": "4s",
         "event_stable": True,
         "buses": {
+            **returns,
             "alley": {
                 "fx": [
                     "hp cutoff=370",

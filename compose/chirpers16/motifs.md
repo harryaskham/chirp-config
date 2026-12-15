@@ -165,7 +165,7 @@ the last two notes an octave down six times. At 3:22.14 it reaches up to play
 E4 A3 at the flute's pitch. The two bells come together under the flute's G4.
 The last B3 becomes the first note of the piano on Coin-Op Weather.
 
-## 04 · Coin-Op Weather · v3
+## 04 · Coin-Op Weather · v4
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -186,6 +186,13 @@ last bar for the six close strokes of the refund.
 At 1:39.52 the buzz sings E3 C3 B2 G2 with no change of key on the instrument.
 Hold those four rates for 3+3+2+3 beats, two octaves below the original.
 At 1:44.76 clip the ends short and let the piano fill the gaps.
+
+**The title · v4.** At 1:38.10 the fifth tap of the spin comes back as
+an intake of breath. Shape the four notes like the four syllables of
+Coin-Op Weather. Put Coin and Weath on the left and Op and er on the
+right. Cut the air between Coin and Op. Let it slip out of the gaps in
+the next two syllables. The last breath runs into the motor. Hold back the
+chords and bass until the piano has given its first answer.
 
 **Six springs · v3.** At 1:50.00 leave the kit turning and take out the
 bass, chords and Coin. Start on a low G. Split one pulse into two, then

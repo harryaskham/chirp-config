@@ -127,7 +127,7 @@ Test it on the first B. Take a semitone off the length of each interval
 by dividing by the twelfth root of two. The C# becomes D. Transpose the
 grains instead and the C# stays put.
 
-## 04 · Coin-Op Weather · v3
+## 04 · Coin-Op Weather · v4
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -141,6 +141,18 @@ and G2 as well. Narrow the pan as the rim picks up speed. Fan it out again
 as it slows, sending the loose contacts to a five-sixteenth delay. To check,
 mute `edge` at 1:39.52. To transpose the four pitches up a semitone, divide
 the offsets within each burst by 2^(1/12). Leave the F#5 alone.
+
+**A mouth for the machine · v4.** Send the metal contact two ways.
+On `lip`, drive a moving vowel filter with the pulse train itself.
+Start on O. Slide towards I, open to A on the second note and use a
+short U to lead into E. Ride the pan across the dry centre.
+
+On `teeth`, catch the strike at beat 200.75. Play 2.55 ms of it 3,208
+times in six bursts. Space the grains unevenly, scatter them across
+the tray and bend each one by up to three semitones. Read backwards
+from the far edge of the hit for the intake. Turn round and let the
+attack through for the stops. Keep the third and fourth bursts apart
+so the heads have room to finish. Both returns go quiet on beat 220.
 
 **Six springs · v3.** Use a second contact at F#4 with a longer decay
 and a quieter partial at 1.47 times the frequency. Use the same patch,
@@ -163,6 +175,8 @@ Lock all the teeth to the first pin to take the tune apart.
 **Refund.** Keep near and far. Slide far half a period late halfway
 through each note to lose the odd harmonics. Reverse that motion for the
 second eleven beats. Mute either pin to keep the low octave throughout.
+As the kick lands, give both pins a little more body around 106 Hz
+and cut the box sound at 350 Hz. Ease out of both moves after 22 beats.
 
 ## 05 · Umbrella Exchange · v4
 
