@@ -11094,7 +11094,7 @@
     {
       "id": "chirpers16-t7",
       "song": "songs/chirpers16-t7.yaml",
-      "reference": "chirpers — Track 7 (untitled)",
+      "reference": "chirpers — Pascal in the Gutters",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t7 OUT.wav",
@@ -11114,7 +11114,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 7 (untitled)",
+        "title": "Pascal in the Gutters",
         "track": 7,
         "year": 2026
       },
