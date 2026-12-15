@@ -49,13 +49,6 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 3 | 3 | `210` in 1; `200` in 3; `215` in 10 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 1, 3, 10 | AGREED |
 
-## `chime-mbira`: 3 songs, 3 tracks; as it comes in tracks 3, 8, 10
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `380` in 3; `240` in 8; `230` in 10 |  |
-| `+filter.kind` | 3 | 3 | `hp` in 3, 8, 10 | AGREED |
-
 ## `nias-druri`: 3 songs, 3 tracks; as it comes in tracks 4, 5, 9
 
 | field | tracks | songs | values (the songs) | |
@@ -150,6 +143,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `5200` in 2; `180` in 3 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 3 |  |
+
+## `chime-mbira`: 2 songs, 2 tracks; as it comes in tracks 3, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `380` in 3; `230` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 3, 10 |  |
 
 ## `dx-epiano`: 2 songs, 2 tracks; as it comes in tracks 8, 10
 
