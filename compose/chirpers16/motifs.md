@@ -199,7 +199,7 @@ inner hat figures at 0:53.33, then bring them back at 1:46.67 with the new key.
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
 
-## 09 · The Negative of Rain · v1
+## 09 · The Negative of Rain · v2
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -215,10 +215,19 @@ play the four notes in 3+3+2+3 sixteenths. At step 11 reflect the pitches and
 put the short gap second. One side is bright, the other distant. Repeat at the
 ends of bars 24, 36 and 56. In the final four bars the glass falls a beat late.
 
-**Silver.** At 2:46.67 the bass stops walking for four bars. Against the E1
-pedal, fit thirteen wisps into each bar, with the accent crossing the barline.
-Then lift the flute to E5 C#5 B4 G#4 in long notes. Return to the bare interval;
-the bass rises from E1 to E2 and the flute rests on E4.
+**Mirror · v2.** At 1:03.75 the vibraphone on the left plays F#4 E4 B3 C#4.
+These are the last four mbira notes on track 8. Keep the time between them:
+two and a quarter beats at 162 bpm become one beat here. Half a beat either
+side of 1:06.67, let the two C#s face each other. Bowed glass on the right
+plays the notes backwards. Give it one bar with the piano and gong before
+the bass and drums come in at 1:10.83. Stretch the mirror to twice its width
+around 3:20, when the freeze starts letting go early.
+
+**Silver · v2.** At 2:46.67 the bass stops walking for four bars. Against the
+E1 pedal, fit thirteen brush strokes into each bar. Accent every third stroke
+without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
+long notes. Return to the bare interval; the bass rises from E1 to E2 and
+the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
 
 ## 10 · The Sky in Every Window · v1
 

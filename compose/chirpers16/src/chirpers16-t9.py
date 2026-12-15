@@ -74,7 +74,16 @@ def build_song():
                 t = bar * BAR
                 root, fifth, chord, upper = COLOURS[key]
                 bright = section in ("red", "light")
-                drums = bright or section in ("ghost", "after")
+                # Reflect the last four mbira notes from track 8 around the first
+                # downbeat of Ghost. Stretch the same mirror across the return.
+                if section in ("ghost", "after") and not (row or j):
+                    unit = 1 if section == "ghost" else 2
+                    for i, pitch in enumerate(("F#4", "E4", "B3", "C#4")):
+                        delta = (3.5 - i) * unit
+                        play("source", t - delta, pitch, 0.61 * unit, 0.69 - 0.04 * i)
+                        play("mirror", t + delta, pitch, 0.78 * unit, 0.54 + 0.04 * i)
+                suspended = section == "ghost" and not (row or j)
+                drums = bright or (section in ("ghost", "after") and not suspended)
                 last = j == LENGTH - 1 and row == count - 1
                 end = last and section == "wash"
                 aperture.append([f"{t}b", round(amount * (0.88 + j * 0.04), 4)])
@@ -90,9 +99,9 @@ def build_song():
                 # Begin and end on bare intervals, opening the aperture in the second phrase.
                 bare = (section == "silver" and not row) or (section == "wash" and row)
                 play("film", t, upper if bare else chord, 1.84, 0.41 + 0.24 * amount)
-                if not bare or end:
+                if (not bare and not suspended) or end:
                     play("trace", t + 2.125, upper, 1.76 if not end else 1.39, 0.45 + 0.12 * amount)
-                if section not in ("negative", "red") and not end:
+                if section not in ("negative", "red") and not end and not suspended:
                     # The reflection falls a beat behind in the second half of the wash.
                     dt = 3.5 if section == "wash" and row else 2.5
                     play("drop", t + dt, SHADOW[j], 0.81 if not bright else 0.32, 0.68)
@@ -106,7 +115,7 @@ def build_song():
                             continue
                         if section == "after" and j == 3:
                             continue
-                        if section == "ghost" and row == 1 and j < 2:
+                        if suspended or (section == "ghost" and row == 1 and j < 2):
                             continue
                         if section == "light" and row == 2:
                             # Open the last chorus out to the fifth, with the high B held.
@@ -119,7 +128,7 @@ def build_song():
                     for slot in range(9):
                         if slot % 4 != j:
                             play("contact", t + 0.125 + slot * 0.5, SHADOW[slot % 4], 0.11, 0.48)
-                if section in ("ghost", "negative", "light", "wash") and not end:
+                if section in ("ghost", "negative", "light", "wash") and not end and not suspended:
                     # A low reed slowly folds the top line under itself.
                     pitch = ("G#3", "B3", "C#4", "E4")[j]
                     play("reed", t + 0.35, pitch, 2.56 if not bright else 1.76, 0.51)
@@ -132,7 +141,7 @@ def build_song():
                     bar += 1
                     continue
                 # The pulse first appears as changes in the duration of the bass note.
-                if bare:
+                if bare or suspended:
                     if section == "wash":
                         play("floor", t, "E1", 3.57, 0.34)
                 elif section == "negative":
@@ -171,7 +180,7 @@ def build_song():
                         play("back", t + 2.535, "s", 0.19, 0.8)
                         if section == "light" and row:
                             play("back", t + 4.625, "rs", 0.11, 0.51)
-                if not bare and section not in ("negative", "wash"):
+                if not bare and not suspended and section not in ("negative", "wash"):
                     # Run through a changing number of spokes, tightening up around the pedal.
                     counts = {
                         "silver": 2,
@@ -186,7 +195,13 @@ def build_song():
                         phase = (tick + 0.5) / n
                         size = 0.125 if n > 7 else 0.19
                         accent = 0.27 if (tick + bar) % 3 == 0 else 0
-                        play("silver", t + round(phase * BAR, 5), "G5", size, 0.39 + accent)
+                        # Replace the fast screen of noise with a moving brush.
+                        # At the slower speeds keep air between the brushed accents.
+                        at = t + round(phase * BAR, 5)
+                        if n == 13 or (accent and n >= 3):
+                            play("brush", at, "D3" if accent else "A3", size, 0.50 + accent)
+                        else:
+                            play("silver", at, "G5", size, 0.39 + accent)
                 if last and section in ("print", "ghost", "red", "after"):
                     # Coin split 3+3+2+3. Read its negative in the echo: 3+2+3+3.
                     for off, note in zip((0, 0.75, 1.5, 2), SHADOW, strict=True):
@@ -240,12 +255,13 @@ def build_song():
     part(
         "image",
         "yami-sira",
-        -10,
+        -9,
         0.08,
         -10,
         [
             "hp cutoff=170",
-            "lp cutoff=3250",
+            "lp cutoff=2650",
+            "filter kind=peak cutoff=3180Hz q=1.3 gain=-2.4dB",
             "delay time=3/16 feedback=0.28 mix=0.20 ping_pong=true tone=2450",
         ],
     )
@@ -280,7 +296,26 @@ def build_song():
             "amp": "a=21ms d=85ms s=0.51 r=145ms",
         }
     }
-    part("silver", air, -8, -0.04, -14, ["hp cutoff=5800", "lp cutoff=17300"])
+    part("silver", air, -9, -0.04, -14, ["hp cutoff=5300", "lp cutoff=15800"])
+    part(
+        "brush",
+        "bellows-air-jazz_brush",
+        -7,
+        0.21,
+        -15,
+        ["hp cutoff=300", "lp cutoff=8300"],
+        {"swirl": aperture},
+    )
+    part("source", "bar-vibe", -13, -0.45, -11, ["hp cutoff=220", "lp cutoff=3550"])
+    part(
+        "mirror",
+        "bellows-air-cristal_bowed",
+        -12,
+        0.45,
+        -12,
+        ["hp cutoff=210", "lp cutoff=2900"],
+        {"bow": aperture},
+    )
     assert not lanes
     return {
         "meta": {
@@ -301,8 +336,8 @@ def build_song():
         "master": {
             "fx": [
                 "hp cutoff=26",
-                "filter kind=lowshelf cutoff=120Hz gain=2.4dB",
-                "filter kind=peak cutoff=235Hz q=1.15 gain=-4.5dB",
+                "filter kind=lowshelf cutoff=90Hz gain=3.1dB",
+                "filter kind=peak cutoff=221Hz q=1.25 gain=-6.3dB",
                 "filter kind=peak cutoff=730Hz q=1.13 gain=-0.5dB",
                 "gain gain=10.5dB",
                 "limiter ceiling=-1.3dB release=120ms",
