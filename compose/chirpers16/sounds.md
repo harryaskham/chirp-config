@@ -225,7 +225,7 @@ speeds. In the tunnel leave the last drop in each group intact as the
 source of the next group. Filter above 5.4 kHz and put it through a short
 plate. The drummer need not play inside the tunnel.
 
-## 07 · Pascal in the Gutters · v3
+## 07 · Pascal in the Gutters · v4
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -260,6 +260,26 @@ hit and centre it before the long rest. Pan left for an even number of
 delay passes, right for odd. The full row goes L R R L R L L R, then
 its opposite. In the river halve the offsets for A3 and take them out
 for the last five notes. Pull the offbeat hiss back by up to 6.5 dB.
+
+**Three mouths · v4.** A G3 with two sines and a Klatt vowel plays
+once. Keep the sound inside a sixteenth, leaving a gap on each side.
+Record that step. Keep it, play it backwards, play it forwards. Raise
+the backwards copy by a quarter of G3 in Hz, the forwards one by half.
+Now do the same to the entire result. After four passes there are
+81 syllables from eight replay gestures. The heights go 0 1 2 3 2 1
+2 3 4 and so on. Take out pass three and the last reversal leaves
+steps 1–9, 46–54 and 55–63.
+
+Shift the nine heights onto G3 A3 B3 C4 D4 E4 F4 G4 A4. Open the
+talkbox vowel as the line climbs. Trade sides as the syllables
+reverse, swapping the pattern every nine steps and again at 55.
+Lean on every third step, harder every ninth.
+
+Send the result to a mono capture. At step 55 play steps 1–27 on the
+left and 28–54 on the right, 10.7 ms ahead of the live voice. The
+first climbs a third below it. The other goes the opposite way.
+Keep the voices out of the hall. As the five low notes approach,
+dip the scrape, horn and pad by 6.5 dB at 1.92 kHz.
 
 ## 08 · One Stair Missing · v3
 

@@ -196,6 +196,171 @@ def pebble():
     }
 
 
+# Six notes, one sixteenth longer each time, from the scrape to four.
+# A wave has 3**4 sounded cells. Here they run together without the rests.
+WIDTHS = tuple(range(11, SLOTS + 1))
+LAND = origin("river") - BAR
+TAKEOFF = LAND - sum(WIDTHS) / 4
+assert sum(WIDTHS) == 3**4
+
+
+def crossing(notes):
+    assert TAKEOFF in (note[0] for note in notes["scrape"])
+    for name in ("line", "reed", "wire", "blip", "haze", "glass", "arc"):
+        notes[name][:] = [e for e in notes[name] if not TAKEOFF <= e[0] < LAND]
+    # Clear the held horn before the new voice enters.
+    for name in ("line", "reed", "haze"):
+        notes[name][:] = [
+            (t, p, min(n, TAKEOFF - 0.28 - t) if t < TAKEOFF else n, v)
+            for t, p, n, v in notes[name]
+        ]
+    head = [p for row in THEME[2:] for _, p, _ in row]
+    at = TAKEOFF
+    for width, pitch in zip(WIDTHS, head, strict=True):
+        notes["line"].append((at, pitch, width / 4 - 0.21, 0.89))
+        at += width / 4
+    assert at == LAND
+    # Let the fast phrase interrupt the low end rather than sit on it.
+    for name in ("floor", "cut", "hiss", "seed"):
+        notes[name][:] = [
+            e for e in notes[name] if not TAKEOFF <= e[0] < TAKEOFF + sum(WIDTHS[:3]) / 4
+        ]
+    # The last B pivot waits for the new B4. Leave a hole after B1
+    # for the three voices to lock. Land on C under the final A.
+    turn = TAKEOFF + sum(WIDTHS[:3]) / 4
+    pivot = turn + WIDTHS[3] / 4
+    home = LAND - BAR
+    notes["floor"][:] = [e for e in notes["floor"] if not turn <= e[0] < home]
+    notes["floor"].extend([(turn, "C2", 2.71, 0.59), (pivot, "B1", 1.45, 0.69)])
+    notes["tongue"].append((TAKEOFF + 0.038, "G3", 0.122, 0.83))
+
+
+def glyph():
+    return {
+        "synth": {
+            "amp": "a=3ms d=33ms s=.39 r=14ms",
+            "layers": [
+                "sine",
+                "sine ratio=2 level=-12dB",
+                {
+                    "type": "phoneme",
+                    "level": "-3dB",
+                    "phoneme": {
+                        "kind": "klatt",
+                        "vowel": 0.55,
+                        "breath": 0.12,
+                        "vibrato": 0,
+                        "bend": 0.08,
+                    },
+                },
+            ],
+        }
+    }
+
+
+def fold():
+    # Keep the first third, turn the second inside out and copy the
+    # first into the third. Step up a harmonic at each fold.
+    chain = []
+    lanes = {}
+    for i in range(4):
+        span = 3**i / 4
+        middle = TAKEOFF + span
+        last = middle + span
+        copies = []
+        for t, source, speed in [(middle, middle - 0.001, -1), (last, TAKEOFF, 1)]:
+            copies.append(
+                {
+                    "at": f"{t:g}b",
+                    "from": f"{source:.4f}b",
+                    "speed": speed,
+                    "len": f"{span - 0.001:g}b",
+                    "fade": "0.22ms",
+                }
+            )
+        chain.append({"type": "rollscore", "dry": 1, "gestures": copies})
+        name = f"fold{i}"
+        lanes[name] = {
+            "points": [
+                ["0b", 0],
+                [f"{middle - 0.022:g}b", 0],
+                [f"{middle - 0.005:g}b", 0.5],
+                [f"{last - 0.022:g}b", 0.5],
+                [f"{last - 0.005:g}b", 1],
+            ]
+        }
+        chain.append(
+            {"type": "freqshift", "kind": "bode", "shift": ride(name, 0, hz("G3") / 2), "mix": 1}
+        )
+    # The folds visit nine heights. Map those onto the white keys in F Lydian.
+    heights = [0]
+    for _ in range(4):
+        heights += [1 + x for x in reversed(heights)] + [2 + x for x in heights]
+    keys = ["G3", "A3", "B3", "C4", "D4", "E4", "F4", "G4", "A4"]
+    tuning, bank, mouth, accent = [], [], [], []
+    for i, k in enumerate(heights):
+        t = TAKEOFF + i / 4
+        lift = hz(keys[k]) - hz(keys[0]) * (1 + k / 4)
+        open_cell(tuning, t, lift / 160)
+        # Go out on one side, breathe in on the other. Turn round at
+        # each set of nine, then swap the two mouths in the last third.
+        side = (i + i // 9 + i // 54) % 2
+        open_cell(bank, t, side)
+        open_cell(mouth, t, k / 8)
+        open_cell(accent, t, 0 if i % 9 == 0 else (0.36 if i % 3 == 0 else 1))
+    for k, points in zip(
+        ("key", "bank", "mouth", "accent"), (tuning, bank, mouth, accent), strict=True
+    ):
+        lanes[k] = {"points": points}
+    chain.extend(
+        [
+            {"type": "freqshift", "kind": "bode", "shift": ride("key", 0, 160), "mix": 1},
+            {
+                "type": "talkbox",
+                "kind": "korgvocal",
+                "vowel": ride("mouth", 0.14, 0.78),
+                "drive": 0.29,
+                "tube": 0.47,
+                "mix": 0.34,
+                "spread": 0.36,
+            },
+            "hp cutoff=142",
+            "lp cutoff=3270",
+            {"type": "pan", "pan": ride("bank", -0.77, 1.54)},
+            {"type": "gain", "gain": ride("accent", "0dB", -4.5)},
+        ]
+    )
+    return chain, lanes
+
+
+def braid():
+    # First 27 climb. The next 27 retrace the hill upside down. Bring
+    # both back under the last 27: a third below, plus a contrary voice.
+    # Let the two banks lead by just under a tenth of a cell.
+    span = (LAND - TAKEOFF) / 3
+    lead = 0.024
+    copies = []
+    for n in range(2):
+        copies.append(
+            {
+                "at": f"{LAND - span - lead:g}b",
+                "from": f"{TAKEOFF + n * span:g}b",
+                "len": f"{span - lead - 0.001:g}b",
+                "fade": "3ms",
+                "pan": 0.96 if n else -0.96,
+                "level": 0.81 if n else 0.93,
+            }
+        )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": copies},
+            "hp cutoff=125",
+            "lp cutoff=4200",
+        ]
+    }
+
+
 def build_song():
     notes = defaultdict(list)
     motion = []
@@ -351,6 +516,7 @@ def build_song():
                     play("hiss", t + tick / 4, "C5", 0.12, 0.49 if tick % 2 else 0.72)
     assert played == len(solo)
     returns, switches = triangle(notes)
+    crossing(notes)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -476,6 +642,30 @@ def build_song():
         ["hp cutoff=4850", "lp cutoff=15500", {"type": "gain", "gain": ride("mist", "0dB", -6.5)}],
     )
     tracks[-1]["auto"] = {"mist": {"points": [[f"{t:g}b", v] for t, v in mist]}}
+    # Let the five low notes through the scrape, horn and pad.
+    for tr in tracks:
+        if tr["name"] in ("scrape", "reed", "haze"):
+            tr.setdefault("auto", {})["drain"] = {
+                "points": [
+                    ["0b", 0],
+                    [f"{END - 6 * BAR}b", 0],
+                    [f"{END - 5 * BAR}b", 1],
+                    [f"{END}b", 1],
+                ]
+            }
+            tr["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 1920,
+                    "q": 0.65,
+                    "gain": ride("drain", "0dB", -6.5),
+                }
+            )
+    steps, shift = fold()
+    part("tongue", glyph(), 0, 0, fx=steps)
+    tracks[-1].setdefault("sends", {})["canon"] = "0dB"
+    tracks[-1]["auto"] = shift
     part("branch", pebble(), -4.5, 0, -17, returns)
     tracks[-1]["auto"] = switches
     assert not notes
@@ -492,7 +682,8 @@ def build_song():
         "ceiling": "-1.2dB",
         "event_stable": True,
         "buses": {
-            "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]}
+            "canon": braid(),
+            "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]},
         },
         "tracks": tracks,
         "master": {

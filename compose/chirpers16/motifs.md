@@ -292,7 +292,7 @@ squeak to the return stroke. The horn doubles long notes an octave down from
 the fourth bar. At 3:17.33 count six evenly spaced notes per bar. That is 135
 bpm. At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
 
-## 07 · Pascal in the Gutters · v3
+## 07 · Pascal in the Gutters · v4
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -313,7 +313,8 @@ it out; at 1:53.78 a horn stretches it fourfold.
 
 **High water · v2.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with
 fragments. At 2:50.67 the full tune, horn and pipe meet. On the third note
-the bass goes to B1. Do that four times, once per statement.
+the bass goes to B1. Meet B4 with B1 four times; the last waits for the
+long descent.
 
 **Missing stair.** At 2:57.78 clear four bars for the pipe. It plays the twelve
 pitches that end track 6, then repeats the first six. Keep counting 4+4+3:
@@ -326,6 +327,19 @@ four delays to grow a second triangle. Each echo switches banks. At 1:52
 the full row plays High water in sixteen sixteenths: the twelve notes above,
 then C5 G4 E4 F4. Let the long voice stretch the head of each three-note
 group over two bars while the glass fills in the gaps.
+
+**Three mouths · v4.** Just before bar 107, at 3:08.33, leave the kick
+on the scraper but take the floor out. Let B4 C5 D5 C5 B4 A4 take eleven,
+twelve, thirteen, fourteen, fifteen and sixteen sixteenths. The first
+two notes start on scrapes. The last starts on the downbeat of bar 111.
+Bring the bass back on the descending C, then meet B4 with B1.
+
+That span has 81 steps: exactly as many hits as the two hands play in
+a sixteen-bar wave. Squeeze a second wave into those nine seconds.
+Start on G3 and climb the white keys, turning back at each fold.
+On the last 27 steps hear all three thirds together, two going up
+in thirds against one coming down. All three stop for the glass climb
+at 3:17.33. The last quick note and the held line both reach A4.
 
 **Low water · v3.** At 3:19.11 the same sixteen steps start the last wave
 an octave lower. Drain the echo pattern from sixteen attacks to one.
