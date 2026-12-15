@@ -38,7 +38,7 @@ or reverse switch. Pan the bodies down the keyboard and throw the short
 rings to alternate sides. To hear a chord instead, set every strike to
 the first time and trim 6 dB.
 
-## 02 · Up the Downpipe · v3
+## 02 · Up the Downpipe · v4
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -75,6 +75,19 @@ motion. The two MIDI numbers add to 111. Throw each pair left then right
 or right then left. On the return flip the pans and open the stick send
 by 10 dB. To take either line apart, change its source stroke, not the
 notes of the plucked tune.
+
+**Fork · v4.** Take the last B3 stick at beat 477 and a third. Freeze
+320 frames at 48 kHz just after the strike. Two overlapping heads
+give a period of 160 frames. Pull the 600 Hz harmonic out of the loop
+with two bandpasses. Move that one tone with a Bode shifter to halfway
+between the two pitches in Hz. Shift it again in opposite directions by
+half their signed difference. Both notes now come from one frozen hit.
+
+Ride the pressure down for each change of fingering. Ease the right side
+forward for the high answer. As the kit drops out, narrow the image and
+move the centre to B4. Split by ±2.45 Hz. At 168 bpm the 4.9 Hz difference
+gives seven swells over four beats. The rhythm lives between the notes,
+so keep some of each side in both speakers.
 
 ## 03 · The Tidemark · v4
 

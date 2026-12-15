@@ -254,6 +254,7 @@ def horsehair():
             "lp cutoff=2250",
             "reverb kind=chamber decay=0.94s mix=0.23 predelay=18ms",
             "gain gain=-1dB",
+            "filter kind=peak cutoff=346Hz q=1.2 gain=-4dB",
         ]
     }
 
@@ -293,7 +294,112 @@ def rosin():
             "hp cutoff=174",
             "lp cutoff=3200",
             "gain gain=7dB",
+            "filter kind=peak cutoff=306Hz q=1.4 gain=-2dB",
         ]
+    }
+
+
+FORK = BREAK + 4 * TURN
+SPINE = (2, 1, 2, 1, 2)
+SPAN = sum(SPINE) * SEVEN
+LOCK = FORK + 2 * SPAN
+BACK = FORK + 4 * TURN
+
+
+def pick_up(notes):
+    # Leave the floor and the snare in. Two pipes share the tune
+    # for fourteen beats before the reed takes the stick up an octave.
+    for k, events in notes.items():
+        start = (
+            FORK
+            if k in ("reed", "halo", "glass", "wood", "air", "vellum", "stitch", "zip")
+            else LOCK
+        )
+        events[:] = [e for e in events if not start <= e[0] < BACK]
+    t = FORK + SPAN
+    for w, key in zip(SPINE, ("E5", "B4", "C#5", "A4", "F#4"), strict=True):
+        notes["reed"].append((t, key, w * SEVEN - 6, 0.85))
+        t += w * SEVEN
+
+
+def split():
+    # Freeze overlaps two half-windows. In 320 frames its second
+    # harmonic at 48 kHz is 600 Hz, near the stick's first partial.
+    hit = FORK - TURN + STEPS[3]
+    catch = hit + 1
+    centre = []
+    sides = []
+    pressure = [(0, 0), (FORK - 6, 0)]
+    t = FORK
+
+    def finger(mid, gap):
+        for line, value in ((centre, (mid - 200) / 500), (sides, 0.5 + gap / 800)):
+            if not line:
+                line.append((0, value))
+            line.extend([(t - 4, line[-1][1]), (t + 1, value)])
+
+    for turn in range(2):
+        for i, width in enumerate(SPINE):
+
+            def hz(m):
+                return 440 * 2 ** ((m + 12 - 69) / 12)
+
+            # Start with the two earlier stick parts. On the second
+            # lap read the other hand backwards, one octave higher.
+            a = hz(BOW[i])
+            b = hz(HIGH[i]) if not turn else hz(HIGH[-1 - i] + 12)
+            finger((a + b) / 2, (a - b) / 2)
+            length = SEVEN * width
+            pressure.extend([(t - 2, 0.65), (t + 3, 1), (t + length - 6, 0.938)])
+            t += length
+    # With four beats left, replace the whole kit by seven swells.
+    finger(440 * 2 ** (2 / 12), 7 * BPM / 60 / 8)
+    pressure.extend([(LOCK - 2, 0.81), (LOCK + 6, 1), (BACK - 5, 1), (BACK + 1, 0)])
+    return {
+        "auto": {
+            "valves": lane(centre),
+            "bore": lane(sides),
+            "bloom": lane(
+                [
+                    (0, 0.28),
+                    (FORK + SPAN - 6, 0.28),
+                    (FORK + SPAN + 4, 0),
+                    (LOCK - 4, 0),
+                    (LOCK + 3, 1),
+                    (BACK, 1),
+                ]
+            ),
+            "lean": lane(
+                [(0, 0), (FORK + SPAN - 4, 0), (FORK + SPAN + 1, 1), (LOCK - 4, 1), (LOCK + 1, 0)]
+            ),
+            "mouth": lane(
+                [
+                    (0, 0.89),
+                    (FORK + SPAN - 5, 0.89),
+                    (FORK + SPAN + 3, 1),
+                    (LOCK - 6, 1),
+                    (LOCK + 4, 0.08),
+                    (BACK, 0.08),
+                ]
+            ),
+            "breath": lane(pressure),
+            "catch": lane([(0, 0), (catch - 1, 0), (catch, 1), (BACK + 4, 1), (BACK + 5, 0)]),
+        },
+        "fx": [
+            "width width=0",
+            {"type": "freeze", "hold": ride("catch", 0, 1), "size": "6.675ms", "mix": 1},
+            "filter kind=bp cutoff=600Hz q=13",
+            "filter kind=bp cutoff=600Hz q=13",
+            {"type": "freqshift", "kind": "bode", "shift": ride("valves", -400, 500), "mix": 1},
+            {"type": "freqshift", "kind": "dual", "shift": ride("bore", -400, 800), "mix": 1},
+            {"type": "width", "width": ride("mouth", 0, 1.23), "mono_below": 0},
+            {"type": "gain", "gain": ride("breath", "-120dB", 103)},
+            "drive drive=0.22 mix=0.5",
+            {"type": "gain", "gain": ride("bloom", "-29dB", 11)},
+            {"type": "pan", "pan": ride("lean", 0, 0.24)},
+            "hp cutoff=152",
+            "lp cutoff=3280",
+        ],
     }
 
 
@@ -521,6 +627,7 @@ def song():
         start += bars * BAR
     assert start == END
     fly(notes)
+    pick_up(notes)
     for at in (scene("spray"), BREAK):
         notes["rung"][:] = [e for e in notes["rung"] if not at + TURN <= e[0] < at + 3 * TURN]
     tracks = []
@@ -824,6 +931,25 @@ def song():
     # the return, where the reed and the full kit start up again.
     by_name["stick"]["auto"]["reach"] = lane([(0, 0), (BREAK - BAR, 0), (BREAK, 1), (END, 1)])
     by_name["stick"]["sends"]["rosin"] = ride("reach", "-10dB", 10)
+    by_name["stick"]["auto"]["cup"] = lane([(0, 0), (FORK - BAR, 0), (FORK - 3 * Q, 1), (FORK, 1)])
+    by_name["stick"]["sends"]["split"] = ride("cup", "-120dB", 120)
+    reed_line = by_name["reed"]
+    reed_line.setdefault("auto", {})["body"] = lane(
+        [(0, 0), (BREAK + TURN, 0), (BREAK + 2 * TURN, 1), (FORK - 1, 1), (FORK, 0)]
+    )
+    reed_line["auto"]["take"] = lane(
+        [(0, 0), (FORK + SPAN - 8, 0), (FORK + SPAN, 1), (LOCK - 1, 1), (LOCK + Q, 0)]
+    )
+    reed_line["fx"].append({"type": "gain", "gain": ride("take", "0dB", 4)})
+    reed_line["fx"].append(
+        {
+            "type": "filter",
+            "kind": "peak",
+            "cutoff": 392,
+            "q": 1.35,
+            "gain": ride("body", "0dB", -3.5),
+        }
+    )
     assert not notes
     return {
         "meta": {
@@ -839,6 +965,7 @@ def song():
         "tail": "4s",
         "ceiling": "-1.2dB",
         "buses": {
+            "split": split(),
             "hair": horsehair(),
             "rosin": rosin(),
             "well": {
