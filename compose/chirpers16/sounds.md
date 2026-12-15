@@ -59,7 +59,7 @@ the thumb a breath of white noise high-passed at 5.9 kHz. Start it 1¼ beats
 early and let the attack take nearly the whole note. Pull it back by
 6.5 dB as the bass drops out.
 
-## 04 · Coin-Op Weather · v2
+## 04 · Coin-Op Weather · v3
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -73,6 +73,28 @@ and G2 as well. Narrow the pan as the rim picks up speed. Fan it out again
 as it slows, sending the loose contacts to a five-sixteenth delay. To check,
 mute `edge` at 1:39.52. To transpose the four pitches up a semitone, divide
 the offsets within each burst by 2^(1/12). Leave the F#5 alone.
+
+**Six springs · v3.** Use a second contact at F#4 with a longer decay
+and a quieter partial at 1.47 times the frequency. Use the same patch,
+velocity and filters on all six pins. At 49 hits per second per pin the
+middle of the stereo picture can sing 49, 98, 147 or 294 Hz. Change the
+order of the attacks, not their number.
+
+For m = 1, 2, 3 or 6, shift pin j by (j mod m)/m of a period. Ease into
+each new pattern over a sixteenth. Sum to mono and the harmonics that
+are not multiples of m cancel. Raise the level by 10 log10(m) dB as the
+pins separate. Pan even and odd pins apart on the fan lane. In sixth
+gear the two sides play three against three, half a cycle apart at the
+lower octave. Collapse the fan to hear the upper line alone.
+
+**Ebb.** At beat 253 divide the eight piano frequencies by six and use
+those as the pin rates. Give the six attacks of a cycle the same velocity.
+Decay from cycle to cycle, rise into the A and G, and clip the last D.
+Lock all the teeth to the first pin to take the tune apart.
+
+**Refund.** Keep near and far. Slide far half a period late halfway
+through each note to lose the odd harmonics. Reverse that motion for the
+second eleven beats. Mute either pin to keep the low octave throughout.
 
 ## 05 · Umbrella Exchange · v3
 

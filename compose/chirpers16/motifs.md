@@ -124,7 +124,7 @@ the last two notes an octave down six times. At 3:22.14 it reaches up to play
 E4 A3 at the flute's pitch. The two bells come together under the flute's G4.
 The last B3 becomes the first note of the piano on Coin-Op Weather.
 
-## 04 · Coin-Op Weather · v2
+## 04 · Coin-Op Weather · v3
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -146,6 +146,16 @@ At 1:39.52 the buzz sings E3 C3 B2 G2 with no change of key on the instrument.
 Hold those four rates for 3+3+2+3 beats, two octaves below the original.
 At 1:44.76 clip the ends short and let the piano fill the gaps.
 
+**Six springs · v3.** At 1:50.00 leave the kit turning and take out the
+bass, chords and Coin. Start on a low G. Split one pulse into two, then
+three, then six, over 3+3+2+3 beats. G1 G2 D3 D4. Start again on F1
+already in sixth gear. Come down C4 C3 F2 F1 over 3+2+3+3. In the middle,
+the D and C each have a lower twin out at the sides.
+
+**Ebb · v3.** At 2:00.48 make the six springs play the opening piano line
+at the old 84. Put a brush in the seven gaps, grouped three and four.
+Leave half a beat for the final D. Coin takes the downbeat back at 2:05.71.
+
 **Change.** At 1:02.86 the kick takes over the eleven and a rim counts five.
 At 2:47.62 the second kick moves from step 6 to 5 and a higher one answers on
 step 8 every other turn. Five high cuts use Up the Downpipe's shrinking gaps;
@@ -153,7 +163,9 @@ the gaps widen on the return. At 2:58.10 the bass drops out for G2 B2 C3 E3.
 At 3:03.33 unwind the clock. Tin follows sixteen of the contacts and the kick
 follows the final four. At 3:08.57 the fourth kick starts the refund.
 
-**Refund.** In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
+**Refund.** At 3:08.57 keep two of the six springs. Play E2 C2 B1 G1,
+answering each note an octave up. Turn it round: G Bb C G, high then low.
+In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
 ## 05 · Umbrella Exchange · v3
 

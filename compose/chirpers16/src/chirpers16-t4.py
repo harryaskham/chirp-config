@@ -158,6 +158,88 @@ def score(events):
     return " ".join(out)
 
 
+REFUND = ROWS.index("refund") * ROW
+
+
+def springs(offset=True):
+    # Two copies of one short strike. Align the teeth and the low octave
+    # wins. Put one halfway between the others and the frequency doubles.
+    first = []
+    second = []
+    t = REFUND
+    for lap, keys in enumerate(((40, 36, 35, 31), (31, 34, 36, 31))):
+        for width, midi in zip(STRIDE, keys, strict=True):
+            rate = 440 * 2 ** ((midi - 69) / 12)
+            dt = TPS / rate
+            for n in range(math.floor(width * BEAT / dt) - 1):
+                u = n * dt / BEAT
+                # Change by half a tooth in an eighth of a beat. On
+                # the way back the low note is the reply.
+                phase = min(1, max(0, 8 * (u - width / 2) + 0.5))
+                if lap:
+                    phase = 1 - phase
+                level = 0.52 * (70 / rate) ** 0.23
+                first.append((t + n * dt, "F#4", 0.6, level))
+                lag = dt * phase / 2 if offset else 0
+                second.append((t + n * dt + lag, "F#4", 0.6, level))
+            t += width * BEAT
+    return first, second
+
+
+WHEEL = ("near", "two", "three", "four", "five", "far")
+DRIVE = SPIN + 3 * LAP
+
+
+def wheel(lock=False):
+    # Six equal springs. For an m-fold split, put 6/m of them at
+    # each of m equally spaced phases. The first surviving line is m*f.
+    lanes = {name: [] for name in WHEEL}
+    for lap, midi in enumerate((31, 29)):
+        rate = 440 * 2 ** ((midi - 69) / 12)
+        dt = TPS / rate
+        start = DRIVE + lap * LAP
+        order = (1, 2, 3, 6) if not lap else (6, 3, 2, 1)
+        cuts = (0, 3, 6, 8) if not lap else (0, 3, 5, 8)
+        for j, name in enumerate(WHEEL):
+            for n in range(math.floor(LAP / dt) - 1):
+                u = n * dt / BEAT
+                i = max(k for k, v in enumerate(cuts) if v <= u)
+                count = order[i]
+                old = order[max(0, i - 1)]
+                # Ease the clutch so the moving teeth don't overtake.
+                w = min(1, (u - cuts[i]) * 4)
+                w = w * w * (3 - 2 * w)
+                phase = (1 - w) * (j % old) / old + w * (j % count) / count
+                at = start + (n + (0 if lock else phase)) * dt
+                lanes[name].append((at, "F#4", 0.6, 0.185))
+    # Use sixth gear as a melody voice. Each pin plays at one sixth
+    # of Ebb's frequency. Their attacks interleave to make a single
+    # decaying note at the piano's pitch. Shorten the last D to a pickup.
+    for k, midi in enumerate((59, 61, 64, 66, 69, 67, 64, 62)):
+        rate = 440 * 2 ** ((midi - 69) / 12)
+        spacing = TPS / rate
+        t = DRIVE + 2 * LAP + k * 3 * BEAT // 2
+        duration = (1.28 if k < 7 else 0.44) * BEAT
+        cycles = math.floor(duration / (6 * spacing))
+        for n in range(cycles):
+            level = (0.30 + 0.30 * math.exp(-4 * n / cycles)) * (
+                1.02,
+                1.1,
+                1.36,
+                1.16,
+                1.41,
+                1.48,
+                1.3,
+                0.9,
+            )[k]
+            for j, name in enumerate(WHEEL):
+                at = t + (6 * n + (0 if lock else j)) * spacing
+                lanes[name].append((at, "F#4", 0.6, level))
+    for name, events in zip(("near", "far"), springs(not lock), strict=True):
+        lanes[name].extend(events)
+    return lanes
+
+
 def build():
     lanes = defaultdict(list)
     for row, section in enumerate(ROWS):
@@ -367,6 +449,24 @@ def build():
         lanes["tape"].append((SPIN + 2 * LAP + slot * S, note, BEAT, 0.63))
     # Lift the pad midway through the fog. Let the speeding rim stand alone.
     lanes["awning"][:] = [e for e in lanes["awning"] if not SPIN <= e[0] < SPIN + 2 * LAP]
+    lanes.update(wheel())
+    # Let the brushes wait for the surge of the wheel.
+    song = DRIVE + 2 * LAP
+    lanes["brush"][:] = [
+        e for e in lanes["brush"] if not (SPIN <= e[0] < DRIVE or song <= e[0] < song + LAP)
+    ]
+    # Brush a sixth of a beat before each new Ebb note, in the space
+    # between the release and the next pin. Count out three plus four.
+    for k in range(7):
+        lanes["brush"].append(
+            (song + (k + 1) * 3 * BEAT // 2 - BEAT // 6, "C4", 4, 0.84 if k in (0, 3) else 0.64)
+        )
+    for name in ("round", "spring", "stamp", "copper", "nickel", "token"):
+        lanes[name][:] = [e for e in lanes[name] if not DRIVE <= e[0] < DRIVE + 2 * LAP]
+    for name in ("round", "spring"):
+        lanes[name][:] = [e for e in lanes[name] if not REFUND <= e[0] < REFUND + 2 * LAP]
+    for name in ("stamp", "copper", "nickel", "token"):
+        lanes[name][:] = [e for e in lanes[name] if not DRIVE + 2 * LAP <= e[0] < DRIVE + 3 * LAP]
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -525,6 +625,76 @@ def build():
     edge["pan"] = ride("angle", 0, 0.78)
     edge["sends"] = {"tray": ride("spin", "-8dB", -5)}
     edge["fx"].append({"type": "gain", "gain": ride("spin", "7dB", -4)})
+    edge["auto"]["push"] = arc(
+        [
+            (0, 0),
+            (SPIN + 2 * LAP - BEAT // 8, 0),
+            (SPIN + 2 * LAP, 1),
+            (SPIN + 3 * LAP, 1),
+            (SPIN + 3 * LAP + BEAT, 0),
+            (END, 0),
+        ]
+    )
+    edge["fx"].append({"type": "gain", "gain": ride("push", "0dB", 6)})
+    coil = synth(
+        "One fixed-phase tooth of the low spring.",
+        ["sine phase=0", "sine phase=0 ratio=1.47 level=-8dB"],
+        "0.13ms 3.7ms 0 0.4ms",
+    )
+    # Power falls as coincident strikes separate. Restore sqrt(m)
+    # at each change. The dry sum keeps the mth harmonic and its multiples;
+    # spread alternate teeth so a lower line escapes to the sides.
+    split = arc(
+        [
+            (0, 0),
+            (DRIVE, 0),
+            *[
+                (DRIVE + int((t + dt) * BEAT), round(math.log(m, 6), 6))
+                for t, old, new in (
+                    (3, 1, 2),
+                    (6, 2, 3),
+                    (8, 3, 6),
+                    (14, 6, 3),
+                    (16, 3, 2),
+                    (19, 2, 1),
+                )
+                for dt, m in ((0, old), (0.25, new))
+            ],
+            (END, 0),
+        ]
+    )
+    fan = arc(
+        [
+            (0, 0),
+            (DRIVE, 0),
+            (DRIVE + 8 * BEAT, 1),
+            (DRIVE + 14 * BEAT, 1),
+            (DRIVE + 2 * LAP, 0),
+            (DRIVE + 2 * LAP + 3 * BEAT, 0.94),
+            (DRIVE + 2 * LAP + 6 * BEAT, 0),
+            (DRIVE + 2 * LAP + 9 * BEAT, -0.94),
+            (DRIVE + 3 * LAP, 0),
+            (REFUND, 0),
+            (REFUND + LAP, 0.51),
+            (REFUND + 2 * LAP, 0),
+            (END, 0),
+        ]
+    )
+    for i, name in enumerate(WHEEL):
+        track(
+            name,
+            coil,
+            -2,
+            fx=[
+                "hp cutoff=35",
+                "filter kind=peak cutoff=112Hz q=.7 gain=3.5dB",
+                "lp cutoff=1600",
+                {"type": "gain", "gain": ride("split", "0dB", round(10 * math.log10(6), 5))},
+            ],
+        )
+        tooth = tracks[-1]
+        tooth["auto"] = {"split": split, "fan": fan}
+        tooth["pan"] = ride("fan", 0, 0.96 if i % 2 else -0.96)
     reply = synth(
         "A fluted answer under the canary.",
         [
@@ -553,9 +723,26 @@ def build():
     reply["sends"]["tray"] = ride("lift", "-19dB", 10)
     reply["pan"] = ride("lift", -0.45, 0.88)
     by_name = {tr["name"]: tr for tr in tracks}
+    # Clear the click band as the six pins separate.
+    for name in ("tin", "brush", "palm"):
+        lane = by_name[name]
+        release = DRIVE + (2 if name == "brush" else 3) * LAP
+        lane.setdefault("auto", {})["felt"] = arc(
+            [
+                (0, 0),
+                (DRIVE - BEAT, 0),
+                (DRIVE, 1),
+                (release - BEAT, 1),
+                (release, 0),
+                (END, 0),
+            ]
+        )
+        lane["fx"].append(
+            {"type": "gain", "gain": ride("felt", "0dB", -2 if name == "palm" else -5)}
+        )
     by_name["awning"]["fx"] += ["filter kind=peak cutoff=385Hz q=1.2 gain=-1.7dB"]
     by_name["palm"]["fx"] += ["transient attack=1.4 sustain=-2.5"]
-    by_name["palm"]["auto"] = {"shade": arc(dim)}
+    by_name["palm"]["auto"]["shade"] = arc(dim)
     by_name["palm"]["fx"].append({"type": "gain", "gain": ride("shade", "0dB", -2.6)})
     for name in ("stamp", "awning"):
         by_name[name]["fx"].append("duck by=counter depth=-5dB release=143ms")
