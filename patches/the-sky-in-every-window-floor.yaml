@@ -1,0 +1,31 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "39ms",
+   "d": "630ms",
+   "r": "345ms",
+   "s": 0.75
+  },
+  "filters": [
+   {
+    "cutoff": 200,
+    "q": 0.76
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-6dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-14dB",
+    "ratio": 3.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from The Sky in Every Window v1 (track floor): every extends and override resolved, so it stands by itself."
+}

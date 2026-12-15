@@ -1,0 +1,44 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "45ms",
+   "d": "460ms",
+   "r": "325ms",
+   "s": 0.77
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.85,
+       "src": "auto.glow"
+      }
+     ],
+     "value": 725
+    },
+    "q": 0.85
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-9dB",
+    "ratio": 2.0013
+   },
+   {
+    "level": "-17dB",
+    "ratio": 2.997
+   },
+   {
+    "level": "-11dB",
+    "ratio": 1.003,
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from The Sky in Every Window v1 (track window): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`glow`): give the track that plays it `auto: {glow: \u2026}`, as the song does."
+}

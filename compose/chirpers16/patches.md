@@ -5,17 +5,28 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `909`: 9 songs, 22 tracks; as it comes in tracks 1, 2, 3, 4, 5, 6, 7, 8, 9
+## `909`: 10 songs, 24 tracks; as it comes in tracks 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 9 | 5 | `8000` in 2; `225` in 2; `9500` in 2; `370` in 2; `1640Hz` in 4; `14200` in 5; `8600` in 6; `11700` in 6; and 1 more values |  |
+| `+filter.cutoff` | 10 | 6 | `8000` in 2; `225` in 2; `9500` in 2; `370` in 2; `1640Hz` in 4; `14200` in 5; `8600` in 6; `11700` in 6; and 2 more values |  |
 | `+filter.kind` | 3 | 2 | `hp` in 2; `peak` in 4 |  |
 | `+filter.gain` | 1 | 1 | `-4.6dB` in 4 |  |
 | `+filter.q` | 1 | 1 | `1.75` in 4 |  |
 | `+crush.bits` | 1 | 1 | `9.0` in 6 |  |
 | `+crush.mix` | 1 | 1 | `0.45` in 6 |  |
 | `+crush.rate` | 1 | 1 | `14000` in 6 |  |
+
+## `808`: 4 songs, 4 tracks; as it comes in tracks 1, 7, 9, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 3 | 3 | `33` in 7; `710` in 9; `39` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 7, 10 |  |
+| `+pump.attack` | 1 | 1 | `1ms` in 1 |  |
+| `+pump.depth` | 1 | 1 | `-4dB` in 1 |  |
+| `+pump.on` | 1 | 1 | `kick.k` in 1 |  |
+| `+pump.release` | 1 | 1 | `110ms` in 1 |  |
 
 ## `juno-pad`: 4 songs, 4 tracks; as it comes in tracks 3, 4, 6, 8
 
@@ -24,23 +35,23 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 4 | 4 | `145` in 3; `220` in 4; `250` in 6; `165` in 8 |  |
 | `+filter.kind` | 4 | 4 | `hp` in 3, 4, 6, 8 | AGREED |
 
-## `808`: 3 songs, 3 tracks; as it comes in tracks 1, 7, 9
-
-| field | tracks | songs | values (the songs) | |
-|---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `33` in 7; `710` in 9 |  |
-| `+pump.attack` | 1 | 1 | `1ms` in 1 |  |
-| `+pump.depth` | 1 | 1 | `-4dB` in 1 |  |
-| `+pump.on` | 1 | 1 | `kick.k` in 1 |  |
-| `+pump.release` | 1 | 1 | `110ms` in 1 |  |
-| `+filter.kind` | 1 | 1 | `hp` in 7 |  |
-
 ## `pad-glass`: 3 songs, 3 tracks; as it comes in tracks 1, 2, 9
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `+filter.cutoff` | 3 | 3 | `320` in 1; `370` in 2; `190` in 9 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 1, 2, 9 | AGREED |
+
+## `piano-felt`: 3 songs, 3 tracks; as it comes in tracks 8, 9, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 3 | 3 | `155` in 8; `190` in 9; `135` in 10 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 8, 9, 10 | AGREED |
+| `+granular.feedback` | 1 | 1 | `0.18` in 9 |  |
+| `+granular.mix` | 1 | 1 | `0.84` in 9 |  |
+| `+granular.size` | 1 | 1 | `0.66` in 9 |  |
+| `+granular.spread` | 1 | 1 | `0.84` in 9 |  |
 
 ## `selkup-tyldy`: 3 songs, 3 tracks; as it comes in tracks 1, 3, 5
 
@@ -56,12 +67,33 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 1 | 1 | `600` in 3 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 3 |  |
 
+## `tiv-indyer`: 3 songs, 3 tracks; as it comes in tracks 7, 8, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 3 | 3 | `115` in 7; `120` in 8; `105` in 10 |  |
+| `+filter.kind` | 3 | 3 | `hp` in 7, 8, 10 | AGREED |
+
 ## `acid-reese`: 2 songs, 2 tracks; as it comes in tracks 2, 5
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `95` in 2; `68` in 5 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 2, 5 |  |
+
+## `bellows-air-celesta`: 2 songs, 2 tracks; as it comes in tracks 3, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `200` in 3; `215` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 3, 10 |  |
+
+## `bellows-air-cello`: 2 songs, 2 tracks; as it comes in tracks 3, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `55` in 3; `80` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 3, 10 |  |
 
 ## `chamorro-belembao`: 2 songs, 2 tracks; as it comes in tracks 1, 2
 
@@ -76,6 +108,34 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `5200` in 2; `180` in 3 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 3 |  |
+
+## `chime-mbira`: 2 songs, 2 tracks; as it comes in tracks 8, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `240` in 8; `230` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 8, 10 |  |
+
+## `dx-epiano`: 2 songs, 2 tracks; as it comes in tracks 8, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `315` in 8; `185` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 8, 10 |  |
+| `+glitchbox.activity` | 1 | 1 | `0.73` in 8 |  |
+| `+glitchbox.kind` | 1 | 1 | `tensor` in 8 |  |
+| `+glitchbox.mix` | 1 | 1 | `0.36` in 8 |  |
+| `+glitchbox.pitch` | 1 | 1 | `0.61` in 8 |  |
+| `+glitchbox.size` | 1 | 1 | `0.27` in 8 |  |
+| `+glitchbox.spread` | 1 | 1 | `0.81` in 8 |  |
+| `+glitchbox.tone` | 1 | 1 | `0.62` in 8 |  |
+
+## `glassharp-icebell`: 2 songs, 2 tracks; as it comes in tracks 1, 10
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `490` in 1; `250` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 10 |  |
 
 ## `makonde-dimbila`: 2 songs, 2 tracks; as it comes in tracks 1, 3
 
@@ -111,23 +171,26 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 2 | 2 | `6950` in 4; `270` in 9 |  |
 | `+filter.kind` | 1 | 1 | `hp` in 9 |  |
 
-## `piano-felt`: 2 songs, 2 tracks; as it comes in tracks 8, 9
+## `radiolab-wireharp`: 2 songs, 2 tracks; as it comes in tracks 8, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `155` in 8; `190` in 9 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 8, 9 |  |
-| `+granular.feedback` | 1 | 1 | `0.18` in 9 |  |
-| `+granular.mix` | 1 | 1 | `0.84` in 9 |  |
-| `+granular.size` | 1 | 1 | `0.66` in 9 |  |
-| `+granular.spread` | 1 | 1 | `0.84` in 9 |  |
+| `+filter.cutoff` | 2 | 2 | `280` in 8; `310` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 8, 10 |  |
+| `+glitchbox.activity` | 1 | 1 | `0.61` in 10 |  |
+| `+glitchbox.kind` | 1 | 1 | `tensor` in 10 |  |
+| `+glitchbox.mix` | 1 | 1 | `0.37` in 10 |  |
+| `+glitchbox.pitch` | 1 | 1 | `0.52` in 10 |  |
+| `+glitchbox.size` | 1 | 1 | `0.22` in 10 |  |
+| `+glitchbox.spread` | 1 | 1 | `0.79` in 10 |  |
+| `+glitchbox.tone` | 1 | 1 | `0.62` in 10 |  |
 
-## `tiv-indyer`: 2 songs, 2 tracks; as it comes in tracks 7, 8
+## `tiv-korough`: 2 songs, 2 tracks; as it comes in tracks 7, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `115` in 7; `120` in 8 |  |
-| `+filter.kind` | 2 | 2 | `hp` in 7, 8 |  |
+| `+filter.cutoff` | 2 | 2 | `220` in 7; `235` in 10 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 7, 10 |  |
 
 ## `yami-sira`: 2 songs, 2 tracks; as it comes in tracks 4, 9
 

@@ -34,6 +34,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pascal-in-the-gutters-skin` | Pascal in the Gutters v1 (track skin) | Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv). |
 | `the-negative-of-rain-floor` | The Negative of Rain v1 (track floor) |  |
 | `the-negative-of-rain-silver` | The Negative of Rain v1 (track silver) |  |
+| `the-sky-in-every-window-centre` | The Sky in Every Window v1 (track centre) | Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). |
+| `the-sky-in-every-window-floor` | The Sky in Every Window v1 (track floor) |  |
+| `the-sky-in-every-window-log` | The Sky in Every Window v1 (track log) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
+| `the-sky-in-every-window-mist` | The Sky in Every Window v1 (track mist) |  |
+| `the-sky-in-every-window-window` | The Sky in Every Window v1 (track window) |  |
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
 | `the-tidemark-froth` | The Tidemark v1 (track froth) |  |
 | `the-tidemark-tide` | The Tidemark v1 (track tide) |  |
