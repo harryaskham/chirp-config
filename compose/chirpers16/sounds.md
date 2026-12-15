@@ -416,7 +416,7 @@ For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
 Pull the glass out of the big hall for the change. Leave the first
 mirror clear.
 
-## 10 · The Sky in Every Window · v3
+## 10 · The Sky in Every Window · v4
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -444,9 +444,25 @@ mono before panning. The two copies beat at twice the shift. In a bar of
 what the detuning plays. Change the first B3 to C4 to unsettle the first
 answer without touching the next.
 
-On the roof send 7.5 dB more bow to the panes. In each answer dip the
-choir, pad, electric piano, mbira and wire harp by 7 dB. Leave the beat
-and the crossing bells in place.
+**A low pulse on the roof · v4.** Send 10.5 dB more bow to the panes.
+On the first answer add two cosines at five and six cycles per bar, with
+the crests near the pulses in the room. Let that move the gain of a held
+F#1 over 17 dB. When the drums return, let the kick carry six and the
+bass five. Keep the two bells counting 36 dB down. Ride the pad down
+after its chorus and the wire harp after its tape cuts. Keep both effects
+running through the breaks so they come home in time.
+
+**Five against six becomes a chord.** On `flight` and `lift` read the
+same 4.4 ms of the kick, starting 6 ms after beat 491.5. Start the two
+rolls at 1.5 and 1.8 Hz. Raise the rate exponentially. To set the time
+of strike i in seconds from the start, use log(1 + i × k / r) / k,
+where r is the starting rate and k is the change in rate divided by
+the number of intervals. Allow 110 intervals on flight and 132 on lift.
+Narrow the lows below 155 Hz in the master. Back off as the roll
+crosses the bass E. At beat 501 hold the
+rates at 91⅔ and 110 Hz. Take both up two semitones on the next note.
+Mute the source kick to lose the chord too. To keep the chord without
+the run up, set the gesture levels before beat 501 to zero.
 
 **Silver.** Let the falling glass notes inhale together. Their bright
 partial is about 2.02 times the root. Read 0.53 beat of each backwards

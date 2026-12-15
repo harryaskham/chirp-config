@@ -169,6 +169,7 @@ def panes(count):
                             69: 1.48,
                             71: 2.9,
                         }[key]
+                        * ({57: 1.15, 61: 0.85}.get(key, 1) if start >= SKY else 1)
                         if tune
                         else 1.39,
                         "fade": "45ms",
@@ -220,6 +221,116 @@ def reverse_rain():
             "lp cutoff=1950",
         ]
     }
+
+
+def takeoff(count):
+    # Both clocks accelerate together. Choose the length so that
+    # both land on beat four, after 22 groups of five and six.
+    bps = BPM / 60
+    end = SKY + 2 * SHEET + 3.5 * BAR
+    first = count * bps / BAR
+    last = 110 * count / 6
+    slope = (last - first) / (22 * count)
+    start = end - bps * math.log(last / first) / slope
+    heads = []
+
+    def flick(t, level):
+        # The down-slope of the kick, from just after the initial click.
+        heads.append(
+            {
+                "at": f"{t:.9f}b",
+                "from": f"{end - 9.5 + 0.0108:.9f}b",
+                "len": "4.4ms",
+                "fade": "1.55ms",
+                "pan": -0.56 if count == 5 else 0.56,
+                "level": level,
+            }
+        )
+
+    for i in range(22 * count):
+        t = start + bps * math.log1p(i * slope / first) / slope
+        # Leave a hole for the last bass note as the roll crosses it.
+        distance = min(1, abs(t - end + 0.68) / 0.68)
+        flick(t, (2.9 - 1.95 * i / (22 * count)) * (0.16 + 0.84 * distance**2))
+    for off, hz, span in [(0, 110, 1.18), (1.5, 110 * 2 ** (2 / 12), 1.25)]:
+        n = round(hz * count / 6 * span / bps)
+        for j in range(n):
+            flick(end + off + j * bps / (hz * count / 6), 1.5 * min(1, (n - j) / 11))
+    return {
+        "fx": [
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=60",
+            "lp cutoff=720",
+            "gain gain=-5.5dB" if count == 5 else "gain gain=-4dB",
+        ]
+    }
+
+
+def reveal(voices):
+    # First let the room and bass play without the kit. On the next
+    # sheet swap clocks. Five plucks under six kicks.
+    trade = SKY + 2 * SHEET + 3 * BAR
+    for i in range(4):
+        t = SKY + i // 2 * SHEET + (1 + 2 * (i % 2)) * BAR
+        for name, events in voices.items():
+            if name in ("rain", "ebb", "horizon", "coin") or (
+                i >= 2 and name in ("window", "clap", "mist")
+            ):
+                continue
+            events[:] = [e for e in events if not t <= e[0] < t + BAR]
+        if i == 0:
+            voices["floor"].append((t, "F#1", 5.96, 0.84))
+            continue
+        count = 6 if i == 1 else 5
+        note = ("F#1", "A1", "D2", "B1")[i]
+        for j in range(count):
+            voices["floor"].append((t + j * BAR / count, note, 0.26, 0.68))
+        if i >= 2:
+            for j in range(6):
+                voices["kick"].append((t + j, "k", 0.16, 0.81))
+    # The bass takes row four, then gives the last two notes to the foot.
+    for name in ("floor", "window", "kick", "under", "mist", "clap", "log", "prism"):
+        voices[name][:] = [e for e in voices[name] if not trade <= e[0] < trade + BAR]
+    for i, (off, n, gate) in enumerate(WINDOW[3]):
+        if i < 2:
+            voices["floor"].append((trade + off, n[:-1] + "2", gate, 0.63))
+    return {"flight": takeoff(5), "lift": takeoff(6)}
+
+
+def open_sky(by_name):
+    # Keep two clocks running behind the glass: the pad's chorus and
+    # the wire harp's tape cuts. Dip the players after those effects.
+    levels = [(0, 0)]
+    for base in (SKY, SKY + SHEET):
+        for row in (1, 3):
+            t = base + row * BAR
+            levels.extend([(t - 0.22, 0), (t, 1), (t + BAR - 0.13, 1), (t + BAR, 0)])
+    for name in ("rain", "ebb", "horizon", "coin"):
+        tr = by_name[name]
+        tr.setdefault("auto", {})["veil"] = lane(levels)
+        tr["fx"].append(
+            {"type": "gain", "gain": ride("veil", 0, -80 if name in ("horizon", "coin") else -36)}
+        )
+    by_name["kick"].setdefault("sends", {}).update({"flight": "0dB", "lift": "0dB"})
+    # One held F# plays both clocks. Line up its peaks with the two panes.
+    floor = by_name["floor"]
+    t = SKY + BAR
+    ripple = [(0, 0), (t - 0.1, 0)]
+    for i in range(241):
+        phase = math.tau * i / 240
+        ripple.append(
+            (t + i / 40, (2 - math.cos(5 * phase - 0.82) - math.cos(6 * phase - 0.35)) / 4)
+        )
+    ripple.append((t + 6.12, 0))
+    floor.setdefault("auto", {})["ripple"] = lane(ripple)
+    floor["fx"].append({"type": "gain", "gain": ride("ripple", 0, -17)})
+    mist = by_name["mist"]
+    mist.setdefault("auto", {})["lift"] = lane(
+        [(0, 0), (SKY - 1, 0), (SKY, 1), (SKY + 2 * SHEET, 1), (SKY + 2 * SHEET + 1, 0)]
+    )
+    mist["fx"].append(
+        {"type": "filter", "kind": "highshelf", "cutoff": 10200, "gain": ride("lift", 0, 4.5)}
+    )
 
 
 def build_song():
@@ -408,6 +519,7 @@ def build_song():
             "lamp",
         ):
             events[:] = [e for e in events if not BLACKOUT - 1.5 <= e[0] < BLACKOUT]
+    replies = reveal(voices)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -560,7 +672,7 @@ def build_song():
         [(0, 0), (SKY - 1, 0), (SKY, 1), (SKY + 2 * SHEET, 1), (SKY + 2 * SHEET + 1, 0)]
     )
     for name in ("west", "east"):
-        bow["sends"][name] = ride("roof", 0, 7.5)
+        bow["sends"][name] = ride("roof", 0, 10.5)
     # When the answering voices come near, move the old hall behind them.
     for name in ("window", "horizon", "keys", "choir"):
         tr = by_name[name]
@@ -628,6 +740,7 @@ def build_song():
             ]
         )
         tr["fx"].append({"type": "gain", "gain": ride("front", 0, db)})
+    open_sky(by_name)
     return {
         "meta": {
             "title": "The Sky in Every Window",
@@ -643,6 +756,7 @@ def build_song():
         "buses": {
             "atrium": {"fx": ["hp cutoff=290", "reverb kind=hall decay=2.68s mix=1 predelay=31ms"]},
             "silver": reverse_rain(),
+            **replies,
             "west": panes(5),
             "east": panes(6),
             "five": gallery(5, 7, -0.82, 74),
