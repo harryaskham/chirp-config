@@ -74,6 +74,24 @@ as it slows, sending the loose contacts to a five-sixteenth delay. To check,
 mute `edge` at 1:39.52. To transpose the four pitches up a semitone, divide
 the offsets within each burst by 2^(1/12). Leave the F#5 alone.
 
+## 05 · Umbrella Exchange · v3
+
+**Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
+3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
+each pair gives the sixteenths at 117 and 90 bpm. Double each oscillator
+with a vocal pulsar at the same ratio. Leave jitter off. Open the duty
+from 0.18 to 0.83 over two crossings and close it over the next two.
+Hold the notes through each half with gate 1. No retriggers for the pulses.
+
+**Spare tick.** The other clock runs at six steps per second. Set a
+rollscore return on each lead, dry at zero. Recall the real attacks of
+the solo crossing on a grid of 26 half-steps. Read even indices into
+one sweep, then odd indices at half speed and down an octave into the
+next. Join them at normal pitch in sweep three, with shorter gates.
+Count each sweep from the wiper stroke. The odd group enters one step
+later. Repeat the last attack at step 39 and give it one step. Send the
+cuts through a short plate into the horns.
+
 ## 06 · Between Wipes · v2
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys

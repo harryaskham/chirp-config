@@ -58,6 +58,141 @@ def score(events):
     return " ".join(tokens)
 
 
+def start_of(section):
+    index = next(i for i, row in enumerate(FORM) if row[0] == section)
+    return STRIDE * sum(row[1] for row in FORM[:index])
+
+
+LIGHTS = start_of("lights")
+WAIT = start_of("wait")
+TURN = start_of("turn")
+WIPER = BPM / 90 / 4
+SWEEP = 13 * WIPER
+assert abs(3 * SWEEP + WIPER - STRIDE) < 1e-9
+
+
+def ride(lane, value, amount):
+    return {"value": value, "mod": [{"src": "auto." + lane, "amount": amount}]}
+
+
+def lane(points):
+    return {"points": [[f"{t:g}b", v] for t, v in points]}
+
+
+def solo(lanes):
+    # Right takes a whole crossing, then left answers with more bow in
+    # the note. Keep the 15 pitches, their exact starts and the zip.
+    for at, hand, gate in [(LIGHTS, "blue", 0.72), (WAIT, "yellow", 0.95)]:
+        call = []
+        for name in ("yellow", "blue"):
+            call.extend(e for e in lanes[name] if at - STRIDE <= e[0] < at)
+            lanes[name][:] = [e for e in lanes[name] if not at - STRIDE <= e[0] < at]
+        call.sort()
+        assert len(call) == 15
+        stops = [n[0] for n in call[1:]] + [at]
+        for (t, pitch, _, v), end in zip(call, stops, strict=True):
+            lanes[hand].append((t, pitch, (end - t) * gate, v))
+        # Clear the last five and seven. The spring stays in time.
+        for name in ("rubber", "kick", "snap", "tick", "door", "chain", "frame", "paper"):
+            lanes[name][:] = [e for e in lanes[name] if not at - 6 <= e[0] < at]
+
+
+def transfer(at, side):
+    # Three sweeps into the run's last lap, the wipers lead by a tick.
+    anchor = at if at == LIGHTS else at - WIPER
+    taps = [
+        (corner + off) / 2 for corner, bar in zip(CORNERS[:-1], TAPS, strict=True) for off in bar
+    ]
+    heads = []
+    # Send the even notes home, then the odd notes across, then interlock.
+    for turn, group in enumerate((range(0, 15, 2), range(1, 15, 2), range(15))):
+        for i in group:
+            t = anchor + turn * SWEEP + WIPER * taps[i]
+            stop = taps[i + 1] if i < 14 else STRIDE
+            length = (stop - taps[i]) * WIPER * (1.38 if turn < 2 else 0.83)
+            octave = (0, -12, 0)[turn]
+            speed = 2 ** (octave / 12)
+            pan = side * (-1 if (i % 2 if turn == 2 else turn == 0) else 1)
+            heads.append(
+                {
+                    "at": f"{t:.7f}b",
+                    "from": f"{at - STRIDE + taps[i]:.7f}b",
+                    "len": f"{length:.7f}b",
+                    "speed": speed,
+                    "pitch": octave,
+                    "level": (1.18, 1.41, 1.21)[turn],
+                    "pan": pan,
+                    "fade": "3ms",
+                }
+            )
+    # Give the spare tick to the soloist on the last note.
+    heads.append(
+        {
+            "at": f"{anchor + 3 * SWEEP:g}b",
+            "from": f"{at - 1:g}b",
+            "len": f"{WIPER}b",
+            "pan": -side,
+            "level": 1.24,
+            "fade": "4ms",
+        }
+    )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=105",
+            "lp cutoff=4700",
+            "reverb kind=plate decay=0.72s mix=0.12 predelay=23ms",
+            "gain gain=1dB",
+        ]
+    }
+
+
+def teeth(key, tempo):
+    # Hold the note. At 90 and 117 the two sine pairs beat
+    # forty and fifty-two times per crossing, meeting four times.
+    reference = 440 * 2 ** (-9 / 12)
+    centre = reference * 2 ** (key / 12)
+    gap = tempo / 60 * 4
+    layers = []
+    for direction in (-1, 1):
+        ratio = (centre + direction * gap / 2) / reference
+        layers.append({"wave": "sine", "ratio": ratio, "level": "-6dB"})
+        layers.append(
+            {
+                "type": "pulsar",
+                "ratio": ratio,
+                "level": "-11dB",
+                "pulsar": {
+                    "kind": "vocal",
+                    "duty": ride("teeth", 0.18, 0.65),
+                    "morph": 0.34,
+                    "mask": 0,
+                    "drive": 0.12,
+                    "jitter": 0,
+                },
+            }
+        )
+    return {
+        "synth": {"layers": layers, "amp": "a=23ms d=180ms s=0.92 r=159ms"},
+        "play": {"gate": 1},
+    }
+
+
+def mesh(lanes):
+    # Four starts. Tease one set of teeth in isolation, let the
+    # wiper take over, then bring the two together.
+    for name, laps in (
+        ("fast", (LIGHTS - STRIDE, TURN, TURN + 2 * STRIDE)),
+        ("slow", (WAIT - STRIDE, TURN, TURN + 2 * STRIDE)),
+    ):
+        for t in laps:
+            span = STRIDE if t < TURN else 2 * STRIDE
+            lanes[name].append((t, "C4", span, 0.65))
+    for name in ("chain", "tick", "frame", "paper", "rubber", "roof"):
+        lanes[name][:] = [e for e in lanes[name] if not TURN <= e[0] < TURN + 2 * STRIDE]
+
+
 def build_song():
     lanes = defaultdict(list)
     tempo = []
@@ -68,7 +203,7 @@ def build_song():
 
     # Let the car start before the exchange ends. The next song's quarter lasts
     # 1.3 of ours. Forty sweeps of thirteen sixteenths fit thirteen crossings.
-    wiper = BPM / 90 / 4
+    wiper = WIPER
     seam = END - 13 * STRIDE
     assert 40 * 13 * wiper == 13 * STRIDE
 
@@ -244,6 +379,8 @@ def build_song():
                         play("chain", t + k / 4, "C5", 0.085, 0.48 if k % 2 else 0.63)
             step += 1
     assert step * STRIDE == END
+    solo(lanes)
+    mesh(lanes)
     tracks = []
 
     def part(name, patch, gain, pan=0, room=None, fx=(), auto=None):
@@ -299,6 +436,26 @@ def build_song():
     part("shut", "nias-druri", -7.5, 0.4, -12, ["hp cutoff=155", "lp cutoff=3650"])
     part("yellow", "acid-sh101", -7, -0.25, -15, ["hp cutoff=175", "lp cutoff=4250"])
     part("blue", pick, -10.5, 0.28, -13, ["hp cutoff=175"], "lamp")
+    for hand, bus, boost, pan in (
+        (tracks[-2], "left", 2.8, -0.25),
+        (tracks[-1], "right", -1.6, 0.28),
+    ):
+        hand.setdefault("auto", {})["exchange"] = lane(
+            [
+                (0, 0),
+                (LIGHTS - STRIDE - 0.25, 0),
+                (LIGHTS - STRIDE, 0.42),
+                (LIGHTS + 1, 0.42),
+                (LIGHTS + 2, 0),
+                (WAIT - STRIDE - 1, 0),
+                (WAIT - STRIDE, 1),
+                (END - STRIDE - 0.25, 1),
+                (END - STRIDE, 0),
+            ]
+        )
+        hand["pan"] = ride("exchange", pan, pan * 0.67)
+        hand["fx"].append({"type": "gain", "gain": ride("exchange", "0dB", boost)})
+        hand["sends"][bus] = "0dB"
     # A small pitch-following brass signal; the delayed notes fit inside the answering bars.
     signal = {
         "synth": {
@@ -366,6 +523,22 @@ def build_song():
         }
     }
     part("paper", paper, -5, -0.24, -17, ["hp cutoff=5950", "lp cutoff=13200"])
+    for name, key, clock, pan in (("fast", 7, BPM, -0.55), ("slow", 0, 90, 0.55)):
+        part(name, teeth(key, clock), -11, pan, -17, ["hp cutoff=140", "lp cutoff=3900"])
+        tracks[-1]["auto"] = {
+            "teeth": lane(
+                [
+                    (0, 0),
+                    (LIGHTS - STRIDE, 0),
+                    (LIGHTS, 1),
+                    (WAIT - STRIDE, 1),
+                    (WAIT, 0),
+                    (TURN, 0),
+                    (TURN + 2 * STRIDE, 1),
+                    (TURN + 4 * STRIDE, 0),
+                ]
+            )
+        }
     assert not lanes
     return {
         "meta": {
@@ -381,7 +554,9 @@ def build_song():
         "tail": "3s",
         "tracks": tracks,
         "buses": {
-            "arcade": {"fx": ["hp cutoff=275", "reverb kind=room decay=1.3s mix=1 predelay=15ms"]}
+            "left": transfer(WAIT, 0.64),
+            "right": transfer(LIGHTS, -0.64),
+            "arcade": {"fx": ["hp cutoff=275", "reverb kind=room decay=1.3s mix=1 predelay=15ms"]},
         },
         "master": {
             "fx": [
@@ -391,6 +566,7 @@ def build_song():
                 "filter kind=peak cutoff=1410Hz q=2 gain=-4.8dB",
                 "filter kind=peak cutoff=2540Hz q=1.8 gain=-1.8dB",
                 "filter kind=highshelf cutoff=6650Hz gain=1dB",
+                "width width=1.14 mono_below=152",
                 "gain gain=9dB",
                 "limiter ceiling=-1.3dB release=84ms",
             ]

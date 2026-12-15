@@ -155,7 +155,7 @@ follows the final four. At 3:08.57 the fourth kick starts the refund.
 
 **Refund.** In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
-## 05 · Umbrella Exchange · v2
+## 05 · Umbrella Exchange · v3
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -185,6 +185,19 @@ reed on 8. At 2:06.67 start again. Forty sweeps take the same time as thirteen
 crossings at 117. Listen left from 3:30.26: G4 Bb4 C5 G4, the piano's last four
 notes on track 4 and the vibraphone's first four on track 6. The right pluck
 fills in Eb4 D4 Bb4.
+
+**Spare tick · v3.** At 1:13.33 the right pluck takes all fifteen notes.
+At 1:20 the wipers take the sound apart: eight notes on the right, the
+other seven on the left an octave down, then all fifteen interleaved.
+Give the fortieth tick to the last C. At 2:06.67 the left synth takes a
+whole crossing of its own, holding each note longer. Start its three
+replies a wiper tick early at 2:13.17. The tag is F this time.
+
+**Teeth · v3.** Follow the buzz beside each solo. At 2:26.67 the two
+clocks become a held fifth. The high G beats 52 times per crossing and
+the C beats 40. They meet every 13 and 10 pulses. Leave out the hats
+and chain until 2:40, then let them play against the fifth on the way
+into the dance.
 
 ## 06 · Between Wipes · v2
 
