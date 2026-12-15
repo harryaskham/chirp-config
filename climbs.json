@@ -11073,7 +11073,7 @@
     {
       "id": "chirpers16-t6",
       "song": "songs/chirpers16-t6.yaml",
-      "reference": "chirpers — Track 6 (untitled)",
+      "reference": "chirpers — Between Wipes",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t6 OUT.wav",
@@ -11089,7 +11089,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 6 (untitled)",
+        "title": "Between Wipes",
         "track": 6,
         "year": 2026
       },
