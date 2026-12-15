@@ -76,12 +76,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 3 | 3 | `320` in 1; `370` in 2; `190` in 9 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 1, 2, 9 | AGREED |
 
-## `piano-felt`: 3 songs, 3 tracks; as it comes in tracks 8, 9, 10
+## `piano-felt`: 3 songs, 4 tracks; as it comes in tracks 8, 9, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `155` in 8; `190` in 9; `135` in 10 |  |
-| `+filter.kind` | 3 | 3 | `hp` in 8, 9, 10 | AGREED |
+| `+filter.cutoff` | 4 | 3 | `155` in 8; `190` in 9; `38` in 9; `135` in 10 |  |
+| `+filter.kind` | 4 | 3 | `hp` in 8, 9, 10 | AGREED |
 | `+granular.feedback` | 1 | 1 | `0.18` in 9 |  |
 | `+granular.mix` | 1 | 1 | `0.84` in 9 |  |
 | `+granular.size` | 1 | 1 | `0.66` in 9 |  |
