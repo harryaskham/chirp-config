@@ -10999,7 +10999,7 @@
     {
       "id": "chirpers16-t4",
       "song": "songs/chirpers16-t4.yaml",
-      "reference": "chirpers — Track 4 (untitled)",
+      "reference": "chirpers — Coin-Op Weather",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t4 OUT.wav",
@@ -11015,7 +11015,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 4 (untitled)",
+        "title": "Coin-Op Weather",
         "track": 4,
         "year": 2026
       },
