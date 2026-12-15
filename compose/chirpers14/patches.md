@@ -5,7 +5,7 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
-## `makonde-njuga`: 4 songs, 11 tracks; as it comes in tracks 1, 3, 5, 7
+## `makonde-njuga`: 8 songs, 17 tracks; as it comes in tracks 1, 2, 3, 4, 5, 6, 7, 8
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|

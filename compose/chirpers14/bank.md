@@ -5,6 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `belembao-tyldy-coast-valley_cdorian_sine` | Belembao & Tyldy Coast v50 (track valley_cdorian_sine) |  |
 | `c-minor-dub-the-early-echo-dub-call-makonde-chipekwa-chamorro-piao-selkup-parang` | C-Minor Dub — The Early Echo v52 (track dub-call-makonde-chipekwa-chamorro-piao-selkup-parang) | Southern Tanzania Makonde carved wooden side-blown horn (type: makonde). |
 | `c-minor-dub-the-early-echo-dub-chamorro-haggan-selkup-pyngyr` | C-Minor Dub — The Early Echo v52 (track dub-chamorro-haggan-selkup-pyngyr) |  |
 | `c-minor-dub-the-early-echo-dub-chamorro-kaskabet-selkup-taz-shimmer` | C-Minor Dub — The Early Echo v52 (track dub-chamorro-kaskabet-selkup-taz-shimmer) |  |
@@ -65,10 +66,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `f-lydian-canopy-the-vanishing-downbeat-canopy-selkup-parang-chamorro-kulu` | F# Lydian Canopy — The Vanishing Downbeat v66 (track canopy-selkup-parang-chamorro-kulu) |  |
 | `f-lydian-canopy-the-vanishing-downbeat-canopy-selkup-tyldy-chamorro-belembao` | F# Lydian Canopy — The Vanishing Downbeat v66 (track canopy-selkup-tyldy-chamorro-belembao) |  |
 | `f-lydian-canopy-the-vanishing-downbeat-shadow-makonde-lipiko-selkup-pyngyr` | F# Lydian Canopy — The Vanishing Downbeat v66 (track shadow-makonde-lipiko-selkup-pyngyr) | Southern Tanzania Makonde deep carved-trunk mapiko bass drum (type: makonde). |
-| `hio-debusech-rondo-midnight_phrygian_sine_halo` | Hio & Debusech Rondo v41 (track midnight_phrygian_sine_halo) |  |
-| `kauaha-tumd-coast-valley_cdorian_sine` | Kauaha & Tumd Coast v49 (track valley_cdorian_sine) |  |
-| `keho-ngal-yard-valley_sanctuary_sine` | Keho & Ngal Yard v57 (track valley_sanctuary_sine) |  |
-| `maea-olai-drift-valley_wholetone_sine` | Maea & Olai Drift v37 (track valley_wholetone_sine) |  |
+| `haggan-pyngyr-yard-valley_sanctuary_sine` | Haggan & Pyngyr Yard v58 (track valley_sanctuary_sine) |  |
+| `kulu-parang-rondo-midnight_phrygian_sine_halo` | Kulu & Parang Rondo v42 (track midnight_phrygian_sine_halo) |  |
 | `motorik-9-8-carnival-the-long-step-carnival-bass-chamorro-haggan-selkup-pyngyr` | Motorik 9/8 Carnival — The Long Step v59 (track carnival-bass-chamorro-haggan-selkup-pyngyr) |  |
 | `motorik-9-8-carnival-the-long-step-carnival-chamorro-haggan-selkup-pyngyr` | Motorik 9/8 Carnival — The Long Step v59 (track carnival-chamorro-haggan-selkup-pyngyr) |  |
 | `motorik-9-8-carnival-the-long-step-carnival-chamorro-kaskabet-selkup-taz-shimmer` | Motorik 9/8 Carnival — The Long Step v59 (track carnival-chamorro-kaskabet-selkup-taz-shimmer) |  |
@@ -85,3 +84,4 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `motorik-9-8-carnival-the-long-step-carnival-makonde-njuga-chamorro-piao-selkup-shur-sde` | Motorik 9/8 Carnival — The Long Step v59 (track carnival-makonde-njuga-chamorro-piao-selkup-shur-sde) | Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde). |
 | `motorik-9-8-carnival-the-long-step-carnival-makonde-njuga-selkup-shur` | Motorik 9/8 Carnival — The Long Step v59 (track carnival-makonde-njuga-selkup-shur) | Southern Tanzania Makonde forged iron ankle bells and rattle (type: makonde). |
 | `motorik-9-8-carnival-the-long-step-stride-chamorro-kulu-selkup-pyngyr` | Motorik 9/8 Carnival — The Long Step v59 (track stride-chamorro-kulu-selkup-pyngyr) |  |
+| `piao-shur-drift-valley_wholetone_sine` | Piao & Shur Drift v38 (track valley_wholetone_sine) |  |
