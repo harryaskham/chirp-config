@@ -90,8 +90,12 @@ def solo(lanes):
         call.sort()
         assert len(call) == 15
         stops = [n[0] for n in call[1:]] + [at]
-        for (t, pitch, _, v), end in zip(call, stops, strict=True):
-            lanes[hand].append((t, pitch, (end - t) * gate, v))
+        for j, ((t, pitch, _, v), end) in enumerate(zip(call, stops, strict=True)):
+            # Let the sub oscillator die before the short cuts.
+            hold = gate
+            if hand == "yellow":
+                hold = {4: 0.49, 6: 0.49, 8: 0.24, 11: 0.49}.get(j, gate)
+            lanes[hand].append((t, pitch, (end - t) * hold, v))
         # Clear the last five and seven. The spring stays in time.
         for name in ("rubber", "kick", "snap", "tick", "door", "chain", "frame", "paper"):
             lanes[name][:] = [e for e in lanes[name] if not at - 6 <= e[0] < at]
@@ -110,6 +114,8 @@ def transfer(at, side):
             t = anchor + turn * SWEEP + WIPER * taps[i]
             stop = taps[i + 1] if i < 14 else STRIDE
             length = (stop - taps[i]) * WIPER * (1.38 if turn < 2 else 0.83)
+            if at == WAIT and i == 9:
+                length *= 1.16 if turn == 1 else 0.86
             octave = (0, -12, 0)[turn]
             speed = 2 ** (octave / 12)
             pan = side * (-1 if (i % 2 if turn == 2 else turn == 0) else 1)
@@ -140,7 +146,7 @@ def transfer(at, side):
         "fx": [
             "width width=0",
             {"type": "rollscore", "dry": 0, "gestures": heads},
-            "hp cutoff=105",
+            "hp cutoff=71" if at == WAIT else "hp cutoff=105",
             "lp cutoff=4700",
             "reverb kind=plate decay=0.72s mix=0.12 predelay=23ms",
             "gain gain=1dB",
@@ -157,10 +163,14 @@ def teeth(key, tempo):
     layers = []
     for direction in (-1, 1):
         ratio = (centre + direction * gap / 2) / reference
-        layers.append({"wave": "sine", "ratio": ratio, "level": "-6dB"})
+        # Keep like sidebands together as the hands cross. Their
+        # differences lie 0.9 Hz either side of the missing fundamental.
+        pan = ride("double", 0, direction * 0.98)
+        layers.append({"wave": "sine", "ratio": ratio, "level": "-6dB", "pan": pan})
         layers.append(
             {
                 "type": "pulsar",
+                "pan": pan,
                 "ratio": ratio,
                 "level": "-11dB",
                 "pulsar": {
@@ -179,15 +189,73 @@ def teeth(key, tempo):
     }
 
 
+# Both sides agree every 13 fast or 10 slow teeth. Move the two
+# frequencies by the same number of Hz, keeping the difference intact.
+LOCK = STRIDE / 4
+OPEN = TURN + 2 * STRIDE
+# Approach head on. Then sound two adjacent harmonics at a time.
+# The missing root comes out of the rectifier.
+ROOTS = (41, 46, 43, 48) * 2
+RANKS = {
+    "fast": (4, 3, 4, 4, 5, 6, 6, 4),
+    "slow": (5, 4, 3, 5, 6, 5, 7, 3),
+}
+LINES = {
+    "fast": (67, 65, 63, 62),
+    "slow": (60, 63, 65, 67),
+}
+
+
+def crossing(tr, name, key):
+    base = 440 * 2 ** ((key + 60 - 69) / 12)
+    bend = [(0, 0), (TURN + STRIDE - 0.16, 0)]
+    previous = 0
+    notes = [440 * 2 ** ((m - 69) / 12) for m in LINES[name]]
+    notes.extend(
+        440 * 2 ** ((m - 69) / 12) * rank for m, rank in zip(ROOTS, RANKS[name], strict=True)
+    )
+    for j, hz in enumerate(notes):
+        at = TURN + STRIDE + j * LOCK
+        amount = (hz - base) / 800
+        if j:
+            bend.append((at - 0.16, previous))
+        bend.append((at, amount))
+        previous = amount
+    bend.append((TURN + 4 * STRIDE, previous))
+    tr["auto"]["bend"] = lane(bend)
+    tr["auto"]["air"] = lane(
+        [(0, 0), (OPEN - 1.12, 0), (OPEN - 0.65, 1), (OPEN - 0.10, 1), (OPEN + 0.06, 0), (END, 0)]
+    )
+    tr["auto"]["swap"] = lane([(0, 0), (TURN + STRIDE, 0), (OPEN, 1), (TURN + 4 * STRIDE, 1)])
+    tr["fx"].extend(
+        [
+            {"type": "freqshift", "kind": "bode", "shift": ride("bend", 0, 800), "mix": 1},
+            {"type": "gain", "gain": ride("air", "0dB", -48)},
+        ]
+    )
+    tr["pan"] = ride("swap", tr["pan"], -2 * tr["pan"])
+    tr["auto"]["double"] = lane(
+        [
+            (0, 0),
+            (OPEN - 0.2, 0),
+            (OPEN, 1),
+            (OPEN + 2 * STRIDE - 0.16, 1),
+            (OPEN + 2 * STRIDE, 0),
+            (END, 0),
+        ]
+    )
+    tr["sends"]["under"] = ride("double", "-100dB", 114)
+
+
 def mesh(lanes):
-    # Four starts. Tease one set of teeth in isolation, let the
+    # Two starts per hand. Tease one set of teeth in isolation, let the
     # wiper take over, then bring the two together.
     for name, laps in (
-        ("fast", (LIGHTS - STRIDE, TURN, TURN + 2 * STRIDE)),
-        ("slow", (WAIT - STRIDE, TURN, TURN + 2 * STRIDE)),
+        ("fast", (LIGHTS - STRIDE, TURN)),
+        ("slow", (WAIT - STRIDE, TURN)),
     ):
         for t in laps:
-            span = STRIDE if t < TURN else 2 * STRIDE
+            span = STRIDE if t < TURN else 4 * STRIDE
             lanes[name].append((t, "C4", span, 0.65))
     for name in ("chain", "tick", "frame", "paper", "rubber", "roof"):
         lanes[name][:] = [e for e in lanes[name] if not TURN <= e[0] < TURN + 2 * STRIDE]
@@ -381,6 +449,12 @@ def build_song():
     assert step * STRIDE == END
     solo(lanes)
     mesh(lanes)
+    # A mouthful of air after the C, then give the hooks to the clocks.
+    lanes["floor"][:] = [e for e in lanes["floor"] if e[0] != OPEN - 1]
+    for name in ("kick", "floor", "snap", "roof", "door", "lining", "signal", "blue", "yellow"):
+        lanes[name][:] = [e for e in lanes[name] if not OPEN - 0.99 <= e[0] < OPEN]
+    for name in ("signal", "lining", "door", "roof", "floor", "rubber"):
+        lanes[name][:] = [e for e in lanes[name] if not OPEN <= e[0] < OPEN + 2 * STRIDE]
     tracks = []
 
     def part(name, patch, gain, pan=0, room=None, fx=(), auto=None):
@@ -524,7 +598,7 @@ def build_song():
     }
     part("paper", paper, -5, -0.24, -17, ["hp cutoff=5950", "lp cutoff=13200"])
     for name, key, clock, pan in (("fast", 7, BPM, -0.55), ("slow", 0, 90, 0.55)):
-        part(name, teeth(key, clock), -11, pan, -17, ["hp cutoff=140", "lp cutoff=3900"])
+        part(name, teeth(key, clock), -15, pan, -17, ["hp cutoff=140", "lp cutoff=3900"])
         tracks[-1]["auto"] = {
             "teeth": lane(
                 [
@@ -539,6 +613,7 @@ def build_song():
                 ]
             )
         }
+        crossing(tracks[-1], name, key)
     assert not lanes
     return {
         "meta": {
@@ -554,6 +629,18 @@ def build_song():
         "tail": "3s",
         "tracks": tracks,
         "buses": {
+            "under": {
+                "fx": [
+                    "width width=1",
+                    "lp cutoff=800",
+                    "wavefold kind=octave folds=.24 symmetry=0 spread=0 mix=1",
+                    "hp cutoff=57",
+                    "lp cutoff=144",
+                    "lp cutoff=156",
+                    "width width=0",
+                    "gain gain=-3dB",
+                ]
+            },
             "left": transfer(WAIT, 0.64),
             "right": transfer(LIGHTS, -0.64),
             "arcade": {"fx": ["hp cutoff=275", "reverb kind=room decay=1.3s mix=1 predelay=15ms"]},

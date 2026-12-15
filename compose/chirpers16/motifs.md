@@ -198,7 +198,7 @@ follows the final four. At 3:08.57 the fourth kick starts the refund.
 answering each note an octave up. Turn it round: G Bb C G, high then low.
 In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
-## 05 · Umbrella Exchange · v3
+## 05 · Umbrella Exchange · v4
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -233,14 +233,23 @@ fills in Eb4 D4 Bb4.
 At 1:20 the wipers take the sound apart: eight notes on the right, the
 other seven on the left an octave down, then all fifteen interleaved.
 Give the fortieth tick to the last C. At 2:06.67 the left synth takes a
-whole crossing of its own, holding each note longer. Start its three
+whole crossing of its own. Shorten four notes to let the sub oscillator
+die before the short cuts. Start its three
 replies a wiper tick early at 2:13.17. The tag is F this time.
 
 **Teeth · v3.** Follow the buzz beside each solo. At 2:26.67 the two
 clocks become a held fifth. The high G beats 52 times per crossing and
 the C beats 40. They meet every 13 and 10 pulses. Leave out the hats
-and chain until 2:40, then let them play against the fifth on the way
-into the dance.
+and chain until 2:40.
+
+**Three from two · v4.** Let one key on each side ring from 2:26.67
+to 2:53.33. At 2:33.33 cross the two lines. The left sings G4 F4 Eb4
+D4 going right. The right sings C4 Eb4 F4 G4 going left. Take a breath
+on the last C of the pluck. At 2:40 bring back the hats and take away
+both bass parts, the horns and the chords. The two high voices make a
+new bass line: F2 Bb2 G2 C3, twice. Count three pulses below each group
+of thirteen and ten. The bass turns every thirteen sixteenths, not at
+the bar lines. The written bass comes back with the dance.
 
 ## 06 · Between Wipes · v3
 

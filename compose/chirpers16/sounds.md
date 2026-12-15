@@ -151,14 +151,14 @@ Lock all the teeth to the first pin to take the tune apart.
 through each note to lose the odd harmonics. Reverse that motion for the
 second eleven beats. Mute either pin to keep the low octave throughout.
 
-## 05 · Umbrella Exchange · v3
+## 05 · Umbrella Exchange · v4
 
 **Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
 3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
 each pair gives the sixteenths at 117 and 90 bpm. Double each oscillator
 with a vocal pulsar at the same ratio. Leave jitter off. Open the duty
 from 0.18 to 0.83 over two crossings and close it over the next two.
-Hold the notes through each half with gate 1. No retriggers for the pulses.
+Hold through all four crossings with gate 1. No retriggers for the pulses.
 
 **Spare tick.** The other clock runs at six steps per second. Set a
 rollscore return on each lead, dry at zero. Recall the real attacks of
@@ -168,6 +168,23 @@ next. Join them at normal pitch in sweep three, with shorter gates.
 Count each sweep from the wiper stroke. The odd group enters one step
 later. Repeat the last attack at step 39 and give it one step. Send the
 cuts through a short plate into the horns.
+
+**Subtract the clocks · v4.** Put a frequency shifter on each voice.
+Move both sides of a pair the same number of Hz. The tune changes but
+the pulse rate stays put. Every thirteen sixteenths, pick two adjacent
+harmonics of the bass note you want. Over F2 Bb2 G2 C3 twice, use ranks
+4 3 4 4 5 6 6 4 on the fast voice and 5 4 3 5 6 5 7 3 on the slow.
+
+Send both to one octave rectifier. A single voice would double in pitch.
+Together they also make the difference. Keep the bass from the return.
+For F2, one voice centres on 349.23 Hz, the other on 436.54 Hz. Their
+difference is 87.31 Hz.
+
+Pan the flat halves of both pairs left and the sharp halves right before
+the rectifier. Fold the result to mono afterwards. The 3.9 and 3 Hz
+offsets subtract too: the bass has lines 0.9 Hz either side of the root.
+That makes three pulses in the time the other two take to play thirteen
+and ten. Flip the fast pair and the offsets add instead.
 
 ## 06 · Between Wipes · v3
 
