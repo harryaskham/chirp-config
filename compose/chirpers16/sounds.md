@@ -1,5 +1,20 @@
 # The Rain Index: sound bank
 
+## 04 · Coin-Op Weather · v2
+
+**Play a tune with a clock.** In `train`, every strike is F#5 at the same
+starting phase, under two milliseconds of decay. Give it two inharmonic
+partials at 2.42 and 3.96. First expose four separate strikes at steps
+0, 3, 6 and 8. Accelerate by solving for the time of each successive
+cycle of an exponential frequency sweep. Keep fractional ticks.
+
+**Where the note comes from.** At 164.81 hits per second the lines in the
+spectrum are spaced an E3 apart. Use the time between hits to play C3, B2
+and G2 as well. Narrow the pan as the rim picks up speed. Fan it out again
+as it slows, sending the loose contacts to a five-sixteenth delay. To check,
+mute `edge` at 1:39.52. To transpose the four pitches up a semitone, divide
+the offsets within each burst by 2^(1/12). Leave the F#5 alone.
+
 ## 06 · Between Wipes · v2
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys

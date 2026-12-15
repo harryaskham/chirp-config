@@ -1,6 +1,7 @@
 """The Rain Index, 04. Coin-Op Weather: eleven small teeth turn a four-beat wheel."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -68,6 +69,81 @@ TUNE = [
 ]
 
 
+# The contact oscillator has one note. Its attacks, not its oscillator, play
+# the bass line. Keep real-valued tick offsets up to the nine-decimal score.
+ROW = TEETH * BAR
+SPIN = ROWS.index("fog") * ROW + ROW // 2
+RETURN = ROWS.index("change2") * ROW + ROW // 2
+LAP = TEETH * BEAT
+RATES = tuple(440 * 2 ** ((n - 69) / 12) for n in (52, 48, 47, 43))  # E3 C3 B2 G2
+STRIDE = (3, 3, 2, 3)
+TPS = BEAT * BPM / 60
+
+
+def train(events):
+    # A single key and gate. Let the finger lighten as the rim gathers speed.
+    def tap(at, speed):
+        level = 0.86 * (max(speed, 4) / 4) ** -0.125
+        events.append((at, "F#5", 0.29, level))
+
+    def run(start, reverse):
+        # One turn of the escapement, then an exponential change of speed.
+        span = 3 * LAP / 4
+        slow = TPS / (3 * S)
+        fast = RATES[0]
+        k = math.log(fast / slow) / span
+        points = [(i * S, slow) for i in (0, 3, 6, 8)]
+        for i in range(math.ceil((fast - slow) / (TPS * k))):
+            at = math.log1p(i * TPS * k / slow) / k
+            if at < span - TPS / fast:
+                points.append((LAP / 4 + at, slow + i * TPS * k))
+        for at, speed in points:
+            tap(start + (LAP - at if reverse else at), speed)
+
+    def sing(start, reverse, hold):
+        stride = STRIDE[::-1] if reverse else STRIDE
+        rates = RATES[::-1] if reverse else RATES
+        for width, rate in zip(stride, rates, strict=True):
+            step = TPS / rate
+            count = math.floor(width * BEAT * hold / step)
+            for i in range(count):
+                tap(start + step * i, rate)
+            start += width * BEAT
+
+    # The opening gives away the four gaps before anyone can name the notes.
+    for row in (0, 1, 3):
+        for offset in (0, 3, 6, 8):
+            tap(row * ROW + 3 * BAR + offset * S, TPS / (3 * S))
+    run(SPIN, False)
+    sing(SPIN + LAP, False, 0.94)
+    sing(SPIN + 2 * LAP, False, 0.48)
+    sing(RETURN, True, 0.94)
+    run(RETURN + LAP, True)
+
+
+def arc(points):
+    return {"points": [[f"{t / BEAT:g}b", value] for t, value in points]}
+
+
+def ride(src, value, depth):
+    return {"value": value, "mod": [{"src": "auto." + src, "amount": depth}]}
+
+
+# An answer under the pulse. Shift it up an octave on the second pass.
+CHANGE = [
+    (1, "E4", 6),
+    (3, "A3", 8),
+    (1, "G4", 12),
+    (6, "C4", 6),
+    (1, "D4", 7),
+    (4, "B3", 8),
+    (2, "G3", 6),
+    (6, "B3", 7),
+    (0, "F#4", 8),
+    (2, "G4", 6),
+]
+
+
 def score(events):
     out = []
     cursor = 0
@@ -102,7 +178,7 @@ def build():
         for bar, key in enumerate(HARMONY[section]):
             t = start + BAR * bar
             root, reply, chord, splash = VOICING[key]
-            # Swing only the offbeat fingers; the kick and the escapement stay put.
+            # Swing the offbeat fingers; the kick and the escapement stay put.
             swing = (0, 2, 4, 5, 6, 7, 6, 5, 4, 2, 0)[bar]
             fill = bar in (3, 7, 10)
             stop = BAR - BEAT if bar == 10 and section not in ("coin", "coin3") else BAR
@@ -167,9 +243,7 @@ def build():
                                 4,
                                 0.38 + 0.08 * ((j + row) % 3),
                             )
-            if not (
-                (opening and bar < 5) or (soft and bar < 8) or (closing and bar > 8)
-            ):
+            if not ((opening and bar < 5) or (soft and bar < 8) or (closing and bar > 8)):
                 if soft or (closing and bar >= 4):
                     hit("round", 0, root, BAR - 31, 0.52)
                 elif shuffle:
@@ -221,11 +295,7 @@ def build():
                 if phase not in (0, 3, 6, 8):
                     continue
                 j = (0, 3, 6, 8).index(phase)
-                if (
-                    (opening and bar < 3)
-                    or (closing and bar > 4)
-                    or (soft and (bar < 6 or j > 0))
-                ):
+                if (opening and bar < 3) or (closing and bar > 4) or (soft and (bar < 6 or j > 0)):
                     continue
                 if shuffle and j in (1, 3):
                     continue
@@ -259,6 +329,12 @@ def build():
                         0.39 + 0.09 * j if not reprise else 0.77 - 0.08 * j,
                     )
                 hit("rim", stop - BEAT, splash, 18, 0.58)
+            if (section in ("coin2", "coin4") and bar < 10) or (soft and bar in (3, 4)):
+                # The canary gets an answer underneath, an octave up on the return.
+                off, note, gate = CHANGE[bar]
+                if section == "coin4":
+                    note = note[:-1] + str(int(note[-1]) + 1)
+                hit("counter", off * S, note, gate * S, 0.64)
             if soft and bar in (4, 7, 10):
                 hit("rim", 0, splash, 27, 0.52)
             if closing and bar >= 4:
@@ -267,6 +343,30 @@ def build():
                 hit("tape", 0, n, BEAT * 2, 0.66)
                 if bar in (6, 8, 10):
                     hit("rim", BEAT, n, 18, 0.57)
+    # Halfway into the fog, make the clock visible. Don't let the usual
+    # pitches or the bottom two octaves explain the four notes for us.
+    for name in ("round", "spring", "copper", "nickel", "token", "rim", "canary"):
+        lanes[name][:] = [e for e in lanes[name] if not (SPIN <= e[0] < SPIN + 2 * LAP)]
+    train(lanes["edge"])
+    # When the clock comes back as a bass, drop the real bass and take
+    # the floor out from under it. Keep the rim counting five overhead.
+    for name in ("round", "spring", "copper", "token", "skip", "rim", "tin"):
+        lanes[name][:] = [e for e in lanes[name] if not RETURN <= e[0] < RETURN + 2 * LAP]
+    # Let the slowing spin conduct the kit. Every few strikes a different
+    # spring catches. At walking speed, answer all four with real kicks.
+    for name in ("tread", "palm"):
+        lanes[name][:] = [e for e in lanes[name] if not RETURN + LAP <= e[0] < RETURN + 2 * LAP]
+    unwind = sorted(e[0] for e in lanes["edge"] if RETURN + LAP <= e[0] <= RETURN + 2 * LAP)
+    for j, at in enumerate(reversed(unwind)):
+        if j in (1, 2, 3):  # The refund downbeat takes j=0.
+            lanes["tread"].append((at, "A1", 16, 0.94 - 0.063 * j))
+        elif j in (4, 6, 9, 13, 18, 24, 31, 39, 48, 58, 69, 81, 94, 108, 123, 139):
+            lanes["tin"].append((at, "B3", 3, 0.74 - j * 0.0016))
+    # A piano answers the second spin at each of its clipped ends.
+    for slot, note in ((7, "G3"), (19, "A3"), (29, "D4"), (39, "B3")):
+        lanes["tape"].append((SPIN + 2 * LAP + slot * S, note, BEAT, 0.63))
+    # Lift the pad midway through the fog. Let the speeding rim stand alone.
+    lanes["awning"][:] = [e for e in lanes["awning"] if not SPIN <= e[0] < SPIN + 2 * LAP]
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -352,12 +452,19 @@ def build():
         5,
         0.12,
         -13,
-        ["filter kind=peak cutoff=1640Hz q=1.75 gain=-4.6dB", "lp cutoff=6900"],
+        ["filter kind=peak cutoff=1640Hz q=1.75 gain=-6.6dB", "lp cutoff=6900"],
     )
-    track("tin", "nias-druri", -10, -0.18, fx=["hp cutoff=4700", "lp cutoff=13300"])
-    track(
-        "brush", "yami-iranmeylek", -9, 0.31, fx=["hp cutoff=3400", "lp cutoff=10300"]
-    )
+    track("tin", "nias-druri", -10, -0.18, fx=["hp cutoff=4350", "lp cutoff=11600"])
+    # In the two changes the tin is almost a continuous whistle. Let it
+    # retreat behind the rim, then open again for the quarters.
+    tin = tracks[-1]
+    dim = [(0, 0)]
+    for scene in ("change", "change2"):
+        start = ROWS.index(scene) * ROW
+        dim.extend([(start - BEAT, 0), (start, 1), (start + ROW - BEAT, 1), (start + ROW, 0)])
+    tin["auto"] = {"shade": arc(dim)}
+    tin["fx"].append({"type": "gain", "gain": ride("shade", "0dB", -4.8)})
+    track("brush", "yami-iranmeylek", -9, 0.31, fx=["hp cutoff=3400", "lp cutoff=10300"])
     track("token", "yami-vakong", -4, 0.13, -16, ["hp cutoff=160", "lp cutoff=3500"])
     track("stamp", "house-chord", -4, -0.09, fx=["hp cutoff=226", "lp cutoff=4300"])
     track("awning", "juno-pad", -12, 0.12, -15, ["hp cutoff=220", "lp cutoff=2400"])
@@ -377,6 +484,82 @@ def build():
         ],
     )
     track("tape", "tape-piano", -6, 0.16, -13)
+    contact = synth(
+        "A metal contact. Two milliseconds of a fixed-phase strike.",
+        [
+            "sine phase=0",
+            "sine phase=0 ratio=2.42 level=-8dB",
+            "sine phase=0 ratio=3.96 level=-13dB",
+        ],
+        "0.11ms 1.82ms 0 0.45ms",
+    )
+    rolling = [at for at, *_ in lanes["edge"] if SPIN <= at < SPIN + LAP][:16]
+    track(
+        "edge",
+        contact,
+        -4,
+        0,
+        None,
+        ["hp cutoff=92", "filter kind=peak cutoff=1260Hz q=1 gain=-3dB", "lp cutoff=4300"],
+    )
+    edge = tracks[-1]
+    edge["auto"] = {
+        "spin": arc(
+            [
+                (0, 0),
+                (SPIN, 0),
+                (SPIN + LAP, 1),
+                (SPIN + 3 * LAP, 1),
+                (RETURN, 1),
+                (RETURN + LAP, 1),
+                (RETURN + 2 * LAP, 0),
+                (END, 0),
+            ]
+        )
+    }
+    # Follow the first slow contacts across the tray, narrowing their arc.
+    path = [(t, (-1) ** i * (1 - i / 16)) for i, t in enumerate(rolling)]
+    path.extend([(SPIN + LAP, 0), (RETURN + LAP, 0)])
+    path.extend((RETURN + 2 * LAP - (t - SPIN), -v) for t, v in reversed(path[:16]))
+    edge["auto"]["angle"] = arc([(0, 0), (SPIN - BEAT, 0), *path, (RETURN + 2 * LAP + BEAT, 0)])
+    edge["pan"] = ride("angle", 0, 0.78)
+    edge["sends"] = {"tray": ride("spin", "-8dB", -5)}
+    edge["fx"].append({"type": "gain", "gain": ride("spin", "7dB", -4)})
+    reply = synth(
+        "A fluted answer under the canary.",
+        [
+            {"name": "glass", "ratio": 2.01, "audible": False},
+            {
+                "pm": [
+                    {
+                        "from": "glass",
+                        "depth": {"value": 0.14, "mod": [{"src": "env.warm", "amount": 1.1}]},
+                    }
+                ]
+            },
+            "sine ratio=0.5 level=-8dB",
+            "triangle cents=6 level=-11dB",
+        ],
+        "14ms 230ms 0.55 185ms",
+        env={"warm": "14ms 225ms 0.18 110ms"},
+    )
+    track("counter", reply, -10, -0.28, -14, ["hp cutoff=165", "lp cutoff=2700"])
+    reply = tracks[-1]
+    reply["auto"] = {
+        "lift": arc(
+            [(0, 0), (2 * ROW, 0), (3 * ROW, 1), (SPIN, 0), (7 * ROW, 0), (8 * ROW, 1), (END, 0)]
+        )
+    }
+    reply["sends"]["tray"] = ride("lift", "-19dB", 10)
+    reply["pan"] = ride("lift", -0.45, 0.88)
+    by_name = {tr["name"]: tr for tr in tracks}
+    by_name["awning"]["fx"] += ["filter kind=peak cutoff=385Hz q=1.2 gain=-1.7dB"]
+    by_name["palm"]["fx"] += ["transient attack=1.4 sustain=-2.5"]
+    by_name["palm"]["auto"] = {"shade": arc(dim)}
+    by_name["palm"]["fx"].append({"type": "gain", "gain": ride("shade", "0dB", -2.6)})
+    for name in ("stamp", "awning"):
+        by_name[name]["fx"].append("duck by=counter depth=-5dB release=143ms")
+    by_name["tape"]["fx"] = ["hp cutoff=96", "transient attack=2.2 sustain=-2.5"]
     assert not lanes
     return {
         "meta": {
@@ -385,7 +568,7 @@ def build():
             "album": "The Rain Index",
             "track": 4,
         },
-        "about": "Eleven teeth over four quarters. The coin returns as a little tune in C minor.",
+        "about": "A coin spins so fast that its edge sings. The slots pay out in C minor.",
         "tempo": BPM,
         "ceiling": "-1.2dB",
         "tail": "4s",
@@ -396,7 +579,17 @@ def build():
                     "hp cutoff=370",
                     "reverb kind=plate decay=1.65s mix=1 predelay=13ms",
                 ]
-            }
+            },
+            "tray": {
+                "fx": [
+                    "hp cutoff=460",
+                    "delay time=5/16 feedback=0.34 mix=1 ping_pong=true tone=2500",
+                    "tape warmth=0.55 mix=0.46",
+                    "hp cutoff=225",
+                    "reverb kind=chamber decay=2.33s mix=0.57",
+                    "duck by=canary depth=-7dB attack=6ms release=140ms",
+                ]
+            },
         },
         "tracks": tracks,
         "master": {
@@ -404,7 +597,9 @@ def build():
                 "hp cutoff=27",
                 "filter kind=peak cutoff=520Hz q=1 gain=-3.4dB",
                 "filter kind=peak cutoff=1650Hz q=1.18 gain=-2.3dB",
-                "gain gain=8.5dB",
+                "width width=1.22 mono_below=155",
+                "transient attack=1.7 sustain=-0.7",
+                "gain gain=9.1dB",
                 "limiter ceiling=-1.4dB release=98ms",
             ]
         },

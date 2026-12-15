@@ -81,7 +81,7 @@ the last two notes an octave down six times. At 3:22.14 it reaches up to play
 E4 A3 at the flute's pitch. The two bells come together under the flute's G4.
 The last B3 becomes the first note of the piano on Coin-Op Weather.
 
-## 04 · Coin-Op Weather · v1
+## 04 · Coin-Op Weather · v2
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -94,11 +94,23 @@ the first note. Turn the line up to A4 C5 D5 F#5 on every fourth revolution.
 Sixteen revolutions land on eleven bars: two four-bar sentences and a three-bar
 question. The kick holds still as the offbeats drift late, then straighten.
 
+**Canary.** Answer the pulse with a line on the other side of the beat:
+E4 A3 G4 C4 | D4 B3 G3 B3 | F#4 G4. Bring it back an octave up. Keep the
+last bar for the six close strokes of the refund.
+
+**Spin.** At 1:34.29 a single contact runs up from Coin's spacing to a buzz.
+At 1:39.52 the buzz sings E3 C3 B2 G2 with no change of key on the instrument.
+Hold those four rates for 3+3+2+3 beats, two octaves below the original.
+At 1:44.76 clip the ends short and let the piano fill the gaps.
+
 **Change.** At 1:02.86 the kick takes over the eleven and a rim counts five.
 At 2:47.62 the second kick moves from step 6 to 5 and a higher one answers on
 step 8 every other turn. Five high cuts use Up the Downpipe's shrinking gaps;
-the gaps widen on the return. Refund in C minor: the piano hands G4 Bb4 C5 G4
-to the first four notes of Umbrella Exchange.
+the gaps widen on the return. At 2:58.10 the bass drops out for G2 B2 C3 E3.
+At 3:03.33 unwind the clock. Tin follows sixteen of the contacts and the kick
+follows the final four. At 3:08.57 the fourth kick starts the refund.
+
+**Refund.** In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
 ## 05 · Umbrella Exchange · v2
 
