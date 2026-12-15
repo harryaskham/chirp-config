@@ -1,0 +1,31 @@
+{
+  "about": "Original yami/iranmeylek synth preset: sea-shell and dry-seed dance rattle, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "yami",
+        "yami": {
+          "kind": "iranmeylek",
+          "lanyu": 0.42,
+          "sustain": 0.32,
+          "spread": 0.63,
+          "yami": 0.6,
+          "bite": {
+            "value": 0.35,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.41
+              }
+            ]
+          },
+          "mivanwa": 0.54
+        }
+      }
+    ],
+    "amp": "3ms 83ms 0.24 52ms",
+    "env": {
+      "edge": "1ms 43ms 0 36ms"
+    }
+  }
+}

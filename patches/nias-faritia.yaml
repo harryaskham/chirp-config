@@ -1,0 +1,31 @@
+{
+  "about": "Original nias/faritia synth preset: small high-pitched brass bossed gong, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nias",
+        "nias": {
+          "kind": "faritia",
+          "bawomataluo": 0.5,
+          "sustain": 0.58,
+          "spread": 0.54,
+          "nias": 0.56,
+          "bite": {
+            "value": 0.39,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.37
+              }
+            ]
+          },
+          "maena": 0.56
+        }
+      }
+    ],
+    "amp": "1ms 214ms 0.34 211ms",
+    "env": {
+      "edge": "1ms 83ms 0 36ms"
+    }
+  }
+}

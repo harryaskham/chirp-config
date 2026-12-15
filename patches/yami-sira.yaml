@@ -1,0 +1,31 @@
+{
+  "about": "Original yami/sira synth preset: carved reed sea-breeze ceremonial flute, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "yami",
+        "yami": {
+          "kind": "sira",
+          "lanyu": 0.5,
+          "sustain": 0.67,
+          "spread": 0.67,
+          "yami": 0.56,
+          "bite": {
+            "value": 0.31,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.34
+              }
+            ]
+          },
+          "mivanwa": 0.56
+        }
+      }
+    ],
+    "amp": "34ms 290ms 0.71 170ms",
+    "env": {
+      "edge": "1ms 90ms 0 36ms"
+    }
+  }
+}

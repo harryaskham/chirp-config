@@ -1,0 +1,31 @@
+{
+  "about": "Original yami/vakong synth preset: hollowed coastal-wood pounding block, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "yami",
+        "yami": {
+          "kind": "vakong",
+          "lanyu": 0.48,
+          "sustain": 0.28,
+          "spread": 0.39,
+          "yami": 0.56,
+          "bite": {
+            "value": 0.39,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.35
+              }
+            ]
+          },
+          "mivanwa": 0.6
+        }
+      }
+    ],
+    "amp": "1ms 92ms 0.27 78ms",
+    "env": {
+      "edge": "1ms 29ms 0 36ms"
+    }
+  }
+}

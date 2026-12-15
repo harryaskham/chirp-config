@@ -1,0 +1,31 @@
+{
+  "about": "Original yami/tatala synth preset: carved plank-canoe hull ceremonial drum, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "yami",
+        "yami": {
+          "kind": "tatala",
+          "lanyu": 0.44,
+          "sustain": 0.46,
+          "spread": 0.27,
+          "yami": 0.54,
+          "bite": {
+            "value": 0.32,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.38
+              }
+            ]
+          },
+          "mivanwa": 0.6
+        }
+      }
+    ],
+    "amp": "2ms 177ms 0.42 100ms",
+    "env": {
+      "edge": "1ms 42ms 0 36ms"
+    }
+  }
+}

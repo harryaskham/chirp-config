@@ -1,0 +1,31 @@
+{
+  "about": "Original nias/gondra synth preset: tall cylindrical ceremonial drum, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nias",
+        "nias": {
+          "kind": "gondra",
+          "bawomataluo": 0.44,
+          "sustain": 0.64,
+          "spread": 0.37,
+          "nias": 0.54,
+          "bite": {
+            "value": 0.43,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.23
+              }
+            ]
+          },
+          "maena": 0.6
+        }
+      }
+    ],
+    "amp": "4ms 237ms 0.58 143ms",
+    "env": {
+      "edge": "1ms 67ms 0 36ms"
+    }
+  }
+}

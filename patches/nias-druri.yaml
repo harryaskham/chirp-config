@@ -1,0 +1,31 @@
+{
+  "about": "Original nias/druri synth preset: bamboo slit vibrating-tongue reed, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nias",
+        "nias": {
+          "kind": "druri",
+          "bawomataluo": 0.42,
+          "sustain": 0.52,
+          "spread": 0.48,
+          "nias": 0.6,
+          "bite": {
+            "value": 0.36,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.29
+              }
+            ]
+          },
+          "maena": 0.54
+        }
+      }
+    ],
+    "amp": "12ms 204ms 0.56 107ms",
+    "env": {
+      "edge": "1ms 52ms 0 36ms"
+    }
+  }
+}

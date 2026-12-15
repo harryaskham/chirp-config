@@ -1,0 +1,31 @@
+{
+  "about": "Original nias/fondrahi synth preset: slender warrior-ritual drum, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nias",
+        "nias": {
+          "kind": "fondrahi",
+          "bawomataluo": 0.48,
+          "sustain": 0.51,
+          "spread": 0.42,
+          "nias": 0.56,
+          "bite": {
+            "value": 0.4,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.34
+              }
+            ]
+          },
+          "maena": 0.6
+        }
+      }
+    ],
+    "amp": "3ms 163ms 0.49 124ms",
+    "env": {
+      "edge": "1ms 56ms 0 36ms"
+    }
+  }
+}

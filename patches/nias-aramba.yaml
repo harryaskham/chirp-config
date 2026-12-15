@@ -1,0 +1,31 @@
+{
+  "about": "Original nias/aramba synth preset: thick hammered bronze hanging gong, with an attack-brightness envelope.",
+  "synth": {
+    "layers": [
+      {
+        "type": "nias",
+        "nias": {
+          "kind": "aramba",
+          "bawomataluo": 0.46,
+          "sustain": 0.77,
+          "spread": 0.6,
+          "nias": 0.58,
+          "bite": {
+            "value": 0.34,
+            "mod": [
+              {
+                "src": "env.edge",
+                "amount": 0.41
+              }
+            ]
+          },
+          "maena": 0.58
+        }
+      }
+    ],
+    "amp": "3ms 385ms 0.47 360ms",
+    "env": {
+      "edge": "1ms 146ms 0 36ms"
+    }
+  }
+}
