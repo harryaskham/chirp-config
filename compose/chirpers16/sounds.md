@@ -1,5 +1,20 @@
 # The Rain Index: sound bank
 
+## 06 · Between Wipes · v2
+
+**Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
+for two twelve-band vocoders. Give each a pitched reed with a little edge:
+sine FM at 2.002:1, a detuned saw or square, and a triangle an octave down.
+One lane moves the FM depth, low-pass and send to a five-sixteenth throw.
+Let the vibraphone duck that return.
+
+**Take off the mask.** As the underpass approaches, lower the vocoder mix
+and compensate the reed level on the same lane. Bring the pan positions
+together, then fan the dry pair out. For a control, key both vocoders from
+`hub` instead. The kick is absent both at the gear change and in the tunnel.
+That key change takes the melody out of the first gap but leaves it in the
+second. To remove the pair from both, use `--mute left --mute right`.
+
 ## 07 · Pascal in the Gutters · v1
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.

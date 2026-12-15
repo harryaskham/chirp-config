@@ -56,6 +56,93 @@ VIEW = [
 HIGH = ("A4", "C5", "B4", "G4", "E4", "F4", "B4", "C5", "D5", "C5", "B4", "A4")
 
 
+# One phrase, passed across the glass. The last D leads back to the first G.
+# Two blades trade attacks after eight then five sixteenths. Take away the
+# blades and the same hands can finally meet in the middle of the bar.
+HANDLE = (
+    "G4",
+    "Bb4",
+    "C5",
+    "G4",
+    "F4",
+    "G4",
+    "Eb4",
+    "D4",
+    "Eb4",
+    "G4",
+    "Bb4",
+    "C5",
+    "Bb4",
+    "G4",
+    "C4",
+    "D4",
+)
+ANSWER = (
+    "G4",
+    "Bb4",
+    "D5",
+    "C5",
+    "Bb4",
+    "F4",
+    "A4",
+    "C5",
+    "G4",
+    "F4",
+    "D4",
+    "C4",
+    "Eb4",
+    "F4",
+    "G4",
+    "G3",
+)
+SCENE = SPAN * BAR
+BRIDGE = SCENES.index("underpass")
+RETURN = SCENES.index("low again")
+GEAR = SCENES.index("fast")
+
+
+def lower(note):
+    return note[:-1] + str(int(note[-1]) - 1)
+
+
+def curve(points):
+    return {"points": [[f"{t / Q:g}b", value] for t, value in points]}
+
+
+def move(lane, value, depth):
+    return {"value": value, "mod": [{"src": "auto." + lane, "amount": depth}]}
+
+
+def sing(lanes):
+    for row in (0, 1, GEAR, RETURN, RETURN + 1):
+        # A reflection at the start, then the whole handle. In fast, both halves.
+        # On the return they exchange the two halves.
+        for turn in range((2, 8, 16, 0, 16, 4)[row]):
+            line = HANDLE if (turn < 8) != (row == RETURN) else ANSWER
+            for side, phase in enumerate((0, 8)):
+                at = row * SCENE + (SPAN * turn + phase) * TICK
+                gate = (7 if side == 0 else 4) * TICK
+                hand = "right" if side else "left"
+                i = (2 * turn + side) % len(line)
+                note = line[i]
+                if row == RETURN + 1:
+                    note = note.replace("Bb", "B").replace("Eb", "E")
+                lanes[hand].append((at, note, gate, 0.74))
+    # The tunnel keeps the melody but has no motor. Four bars each way.
+    # Each hand takes half notes. Their quarter-note answers overlap.
+    for i, note in enumerate(HANDLE + ANSWER):
+        at = BRIDGE * SCENE + i * Q
+        name = "right" if i % 2 else "left"
+        gate = Q + (8 if i % 2 else 22)
+        # Stretch the distance to the next answer in the back half.
+        if i >= len(HANDLE) and i % 2 == 1:
+            push = (8, 12, 24, 6)[i // 2 % 4]
+            at += push
+            gate -= push
+            note = lower(note)
+        lanes[name].append((at, note, gate, 0.54 if i % 4 else 0.78))
+
+
 def score(events):
     words = []
     cursor = 0
@@ -98,13 +185,16 @@ def build():
             # build the pickup one motor stroke at a time.
             if tunnel:
                 add("sodium", 0, chord, BAR - 9, 0.48)
-                if b % 2 == 0:
+                if b in (0, 4, 8, 10, 12):
                     add("nylon", 4, dyad, 91, 0.59)
-                if b in (1, 3, 5, 7, 9):
+                if b in (5, 7):
+                    # Save the horn for the lower, dragging second voice.
+                    add("tail", 5, lower(HANDLE[(b - 1) * 2]), Q * 3, 0.54)
+                if b == 9:
                     add(
                         "horizon",
                         Q + 5,
-                        ("G4", "F4", "Eb4", "E4", "C4")[b // 2],
+                        "C4",
                         Q * 2,
                         0.55,
                     )
@@ -139,7 +229,7 @@ def build():
             groove = verse or (fast and b >= 3) or (intro and b >= 7) or (out and b < 6)
             if intro or verse or out:
                 # Arrest the sample on the upstroke. A different bank takes over
-                # before the cut, so the delay never gets a second downbeat.
+                # before the cut, so the delay misses the second downbeat.
                 if not intro or b < 7 or b % 2 == 0:
                     add(
                         "print",
@@ -160,7 +250,7 @@ def build():
                         continue
                     at = slot * TICK + (4 if slot % 2 else 0)
                     add("horizon", at, n, dur * TICK - 5, 0.71 if j == 0 else 0.60)
-                    if second and dur >= 4:
+                    if second and dur >= 4 and b >= 3:
                         add(
                             "tail",
                             at + 5,
@@ -168,7 +258,13 @@ def build():
                             dur * TICK - 8,
                             0.65,
                         )
-            if fast and b >= 2:
+            if fast and b < 3:
+                # A glimpse of the tunnel before the motor takes the downbeat.
+                # Same Ab voicing as the tunnel mouth, no sub under it.
+                add("sodium", 0, VOICES["AAE"[b]][2], BAR - 9, 0.45)
+                if b == 0:
+                    add("nylon", 4, VOICES["A"][3], 91, 0.59)
+            if fast and b >= 4:
                 # Pull the handle into a descending zipper; then unwind it.
                 reverse = b in (6, 9, 10, 11)
                 offsets = (0, 12, 29, 52, 82) if reverse else (0, 30, 53, 70, 82)
@@ -194,9 +290,7 @@ def build():
                 )
             if groove:
                 # Broken two and four. The snare is late even when the hats catch up.
-                kicks = ((0, 7, 10), (0, 3, 11), (0, 6, 9, 14), (2, 8, 11))[
-                    (b + int(second)) % 4
-                ]
+                kicks = ((0, 7, 10), (0, 3, 11), (0, 6, 9, 14), (2, 8, 11))[(b + int(second)) % 4]
                 if fast:
                     kicks = tuple(s for s in range(16) if (16 * b + s) % SPAN in (0, 8))
                 for j, s in enumerate(kicks):
@@ -234,7 +328,7 @@ def build():
                 add("sump", 9, root, 110, 0.56)
             for s in range(16):
                 # A blade leaves the stop at zero, hits the top at five,
-                # and sets out for home at eight. It never resets at a bar.
+                # and sets out for home at eight. Keep rolling across bars.
                 turn, phase = divmod(b * 16 + s, SPAN)
                 if phase == 0:
                     add("catch", s * TICK, "C3" if turn % 2 else "G2", 11, 0.8)
@@ -242,8 +336,7 @@ def build():
                     # the stop trade positions on the return from the tunnel.
                     if not second and turn % 2 == 0:
                         add("squeak", s * TICK, "G5" if not out else "A5", 9, 0.69)
-                    if not fast:
-                        add("away", s * TICK, "G3", 54, 0.62)
+                    add("away", s * TICK, "G3", 54, 0.75 if fast else 0.62)
                 if phase == 5 and not intro:
                     add("catch", s * TICK, "Bb3" if not out else "B3", 6, 0.56)
                 if phase == 8:
@@ -257,6 +350,7 @@ def build():
             if gap and not intro:
                 for j in range(6):
                     add("snap", limit - 24 + 4 * j, "rs", 3, 0.23 + 0.084 * j)
+    sing(lanes)
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -280,10 +374,10 @@ def build():
         return synth(
             "Filtered noise moving across the screen.",
             [{"type": "noise", "color": "white"}],
-            "95ms 236ms 0.23 75ms" if rise else "12ms 396ms 0.15 58ms",
+            "16ms 314ms 0.33 68ms" if rise else "6ms 396ms 0.22 58ms",
             env={"wipe": "465ms 40ms 1 46ms"},
             filters=[
-                "hp cutoff=580",
+                "hp cutoff=360",
                 {
                     "kind": "lp",
                     "cutoff": {
@@ -363,11 +457,9 @@ def build():
     )
     track("squeak", squeak, -13, 0.28, -18, ["hp cutoff=2250"])
     track("catch", "nias-fondrahi", -4, -0.12, -16, ["hp cutoff=236", "lp cutoff=3500"])
-    track("away", blade(True), -10, -0.52, -20)
-    track("back", blade(False), -13, 0.52, -20)
-    track(
-        "reset", "synthdrum-dfam", -9, -0.25, -16, ["hp cutoff=270", "lp cutoff=4000"]
-    )
+    track("away", blade(True), -15, -0.42, -20, ["transient attack=2.4 sustain=-1"])
+    track("back", blade(False), -16, 0.42, -20, ["transient attack=2.4 sustain=-1"])
+    track("reset", "synthdrum-dfam", -9, -0.25, -16, ["hp cutoff=270", "lp cutoff=4000"])
     track(
         "print",
         frame,
@@ -380,9 +472,7 @@ def build():
             "crush bits=11 rate=18000 mix=0.23",
         ],
     )
-    track(
-        "nylon", "acguitar-blanca", -9, 0.33, -13, ["hp cutoff=250", "lp cutoff=4200"]
-    )
+    track("nylon", "acguitar-blanca", -9, 0.33, -13, ["hp cutoff=250", "lp cutoff=4200"])
     track("sodium", "juno-pad", -13, 0.04, -14, ["hp cutoff=250", "lp cutoff=2500"])
     track("horizon", "bar-vibe", -13, 0.12, -15, ["hp cutoff=294", "lp cutoff=5400"])
     track(
@@ -391,8 +481,126 @@ def build():
         -10,
         -0.31,
         -16,
-        ["filter kind=peak cutoff=1450Hz q=1.2 gain=-2.6dB", "lp cutoff=3900"],
+        [
+            "filter kind=peak cutoff=1450Hz q=1.2 gain=-2.6dB",
+            "lp cutoff=4200",
+            "transient attack=3.4 sustain=-1.5",
+        ],
     )
+
+    a, b, c = (i * SCENE for i in (GEAR, BRIDGE, RETURN))
+    motor = curve(
+        [
+            (0, 1),
+            (a + 4 * BAR, 1),
+            (b - 3 * BAR, 0.88),
+            (b - Q, 0.24),
+            (b, 0),
+            (b + 8 * BAR, 0),
+            (c - Q, 1),
+            (c + 3 * BAR, 1),
+            (c + 8 * BAR, 0.86),
+            (END, 1),
+        ]
+    )
+    gleam = curve(
+        [
+            (0, 0.2),
+            (SCENE, 0.4),
+            (a - Q, 0.4),
+            (a, 1),
+            (a + 3 * BAR, 1),
+            (a + 6 * BAR, 0.6),
+            (b - Q, 1),
+            (b, 0.1),
+            (b + 4 * BAR, 0.45),
+            (b + 8 * BAR, 0.15),
+            (c, 0.7),
+            (c + SCENE, 0.45),
+            (END, 0),
+        ]
+    )
+    for i, (name, key) in enumerate((("left", "away"), ("right", "back"))):
+        reed = synth(
+            "FM reed, a bright edge and a triangle underneath. The blade shapes the note.",
+            [
+                "triangle ratio=0.5 level=-4dB",
+                "square ratio=1.003 level=-7dB" if i else "saw ratio=0.997 level=-7dB",
+                {"name": "lip", "ratio": 2.002, "audible": False},
+                {"pm": [{"from": "lip", "depth": move("gleam", 0.27, 1.85)}]},
+                "sine ratio=3.01 level=-14dB",
+            ],
+            "17ms 215ms 0.43 128ms",
+            filters=[{"kind": "lp", "cutoff": move("gleam", 1350, 2.35), "q": 0.87}],
+        )
+        track(
+            name,
+            reed,
+            -9,
+            0,
+            -16,
+            [
+                {
+                    "type": "vocoder",
+                    "key": key,
+                    "bands": 12,
+                    "release": "134ms",
+                    "attack": "3ms",
+                    "noise": 0.02,
+                    "mix": move("motor", 0, 1),
+                },
+                "hp cutoff=155",
+                "lp cutoff=4750",
+                {"type": "gain", "gain": move("motor", "-6dB", 8)},
+                "transient attack=2.2 sustain=-1",
+            ],
+        )
+        tr = tracks[-1]
+        tr["auto"] = {"motor": motor, "gleam": gleam}
+        tr["sends"]["lamp"] = move("gleam", "-20dB", 12)
+    # Close the picture down to a single line before the tunnel breaks open.
+    by_name = {tr["name"]: tr for tr in tracks}
+    for name, sign in (("left", -1), ("right", 1)):
+        tr = by_name[name]
+        tr["pan"] = move("glass", 0, sign * 0.74)
+        tr["auto"]["glass"] = curve(
+            [
+                (0, 0.55),
+                (a, 1),
+                (b - 4 * BAR, 0.7),
+                (b, 0),
+                (b + 4 * BAR, 0.18),
+                (b + 8 * BAR, 1),
+                (c, 0.7),
+                (c + SCENE, 0.42),
+                (END, 0),
+            ]
+        )
+    for name in ("horizon", "print"):
+        by_name[name]["fx"].append("duck by=tail depth=-4dB release=88ms")
+    # Push the answer into the light as the kick falls through the blades.
+    for name in ("left", "right"):
+        tr = by_name[name]
+        tr["auto"]["call"] = curve(
+            [
+                (0, 0.4),
+                (Q * 6, 0.4),
+                (SCENE, 0.12),
+                (a - Q, 0.12),
+                (a, 1),
+                (a + 3 * BAR, 1),
+                (a + 4 * BAR, 0.25),
+                (b - Q, 0.25),
+                (b, 0.56),
+                (b + 4 * BAR, 0.38),
+                (b + 8 * BAR, 0.9),
+                (c, 0.24),
+                (END, 0.18),
+            ]
+        )
+        tr["fx"].append({"type": "gain", "gain": move("call", "-2dB", 4.4)})
+    by_name["dust"]["pan"] = 0.13
+    by_name["sump"]["fx"] += ["filter kind=peak cutoff=117Hz q=1.3 gain=2dB"]
     assert not lanes
     return {
         "meta": {
@@ -401,7 +609,7 @@ def build():
             "track": 6,
             "artist": "chirpers",
         },
-        "about": "Thirteen sixteenths of rubber. The blue light ahead is already in the next tempo.",
+        "about": "Two reeds learn the wiper motor’s tune. Under the bridge they sing it freely.",
         "tempo": BPM,
         "event_stable": True,
         "tail": "5s",
@@ -413,14 +621,25 @@ def build():
                     "hp cutoff=310",
                     "reverb kind=room decay=1.12s mix=1 predelay=17ms",
                 ]
-            }
+            },
+            "lamp": {
+                "fx": [
+                    "hp cutoff=420",
+                    "delay time=5/16 feedback=0.29 mix=1 ping_pong=true tone=2800",
+                    "reverb kind=plate decay=1.18s predelay=11ms mix=0.33",
+                    "duck by=horizon depth=-8dB attack=5ms release=117ms",
+                ]
+            },
         },
         "master": {
             "fx": [
                 "hp cutoff=26",
                 "filter kind=peak cutoff=322Hz q=0.84 gain=-4.8dB",
                 "filter kind=peak cutoff=1530Hz q=0.78 gain=-3.4dB",
-                "gain gain=8dB",
+                "filter kind=lowshelf cutoff=48Hz gain=-2.2dB",
+                "width width=1.13 mono_below=145",
+                "transient attack=2 sustain=-1.4",
+                "gain gain=10.4dB",
                 "limiter ceiling=-1.3dB release=113ms",
             ]
         },

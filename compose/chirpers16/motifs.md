@@ -131,7 +131,7 @@ crossings at 117. Listen left from 3:30.26: G4 Bb4 C5 G4, the piano's last four
 notes on track 4 and the vibraphone's first four on track 6. The right pluck
 fills in Eb4 D4 Bb4.
 
-## 06 · Between Wipes · v1
+## 06 · Between Wipes · v2
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -139,15 +139,21 @@ square-and-sine bass. Each scene lasts thirteen bars: four, four, then five.
 
 **Wipers.** Count thirteen sixteenths across the bar line. The left blade opens
 on 0, taps the stop on 5; the right returns on 8. Sixteen sweeps per scene.
-At 1:09.33 the blades run dry. For three bars they have no kick; when it comes
-back at 1:17.33 the kick and bass follow the wipers on 0 and 8. A horn closes
-C Bb G Eb D into ever shorter gaps, then opens it backwards.
+Two FM reeds trade track 5's Handle plus a D. The outgoing blade shapes the
+odd notes, the returning blade the even ones. Leave eight sixteenths between
+hands on the way up, five on the way back. At 1:09.33 pull out the kick and
+bass for three bars. At 1:18 they catch the motor on its next upstroke. A horn
+closes C Bb G Eb D into shorter gaps, then opens it backwards.
 
-**Underpass.** At 1:44 the blades disappear. Nylon, a held pad and the slow
-vibraphone leave room for a motor that needs five tries to catch. At 2:18.67
-the horn doubles the long notes an octave down and the squeak swaps sides of
-the cycle. At 3:17.33 count six evenly spaced notes per bar. That is 135 bpm.
-At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
+**Underpass.** At 1:44 the blades disappear. The three chords from the gear
+change return. Meet in the centre and play the sixteen notes in quarters,
+without the motor. Open out to the sides. The right hand answers an octave
+lower and drags by 8, 12, 24 then 6 ticks, with 48 to a quarter.
+
+**Restart.** Five tries to catch. At 2:18.67 swap the two phrases and move the
+squeak to the return stroke. The horn doubles long notes an octave down from
+the fourth bar. At 3:17.33 count six evenly spaced notes per bar. That is 135
+bpm. At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
 
 ## 07 · Pascal in the Gutters · v2
 
