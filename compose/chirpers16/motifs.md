@@ -117,3 +117,24 @@ At 0:26.67 a tracker voice spits it out; at 1:53.78 a horn stretches it fourfold
 **High water.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with fragments;
 at 2:50.67 the full tune, the horn and the eleven-step line come together. Land
 on a single F with A C E B above it.
+
+## 09 · The Negative of Rain · v1
+
+**Slot brief.** Granular interlude in C# minor, opening out into E major.
+Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
+decay. After four bars of bare intervals, let the middle of the chord develop.
+
+**Exposure.** Capture the piano after ¾ of a beat, alternating ⅞ and 1¼ beats
+in the drum passages. From 3:20 the shutter opens a beat earlier. At 0:35 a
+hanging gong starts counting every three beats. Listen for it under the changes
+of metre implied by the bass. A hull drum follows it 1/16 of a beat late.
+
+**Contact sheet.** Take Coin from track 4 into E: E5 C#5 B4 G#4. At 1:02.50
+play the four notes in 3+3+2+3 sixteenths. At step 11 reflect the pitches and
+put the short gap second. One side is bright, the other distant. Repeat at the
+ends of bars 24, 36 and 56. In the final four bars the glass falls a beat late.
+
+**Silver.** At 2:46.67 the bass stops walking for four bars. Against the E1
+pedal, fit thirteen wisps into each bar, with the accent crossing the barline.
+Then lift the flute to E5 C#5 B4 G#4 in long notes. Return to the bare interval;
+the bass rises from E1 to E2 and the flute rests on E4.

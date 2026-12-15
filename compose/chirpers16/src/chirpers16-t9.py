@@ -1,0 +1,317 @@
+"""The Rain Index, 09. The Negative of Rain: a five-beat photograph, slowly developed."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 72
+BAR = 5
+# The slow shutter opens around an empty centre. Four bars to one exposure.
+LENGTH = 4
+FORM = [
+    ("silver", 2, "CCAB", 0.28),
+    ("print", 2, "CABE", 0.48),
+    ("ghost", 2, "AFCB", 0.64),
+    ("negative", 1, "FFAG", 0.20),
+    ("red", 2, "CAEB", 0.72),
+    ("light", 3, "EABC", 0.95),
+    ("after", 2, "FAEB", 0.53),
+    ("wash", 2, "AAEE", 0.24),
+]
+END = sum(n for _, n, _, _ in FORM) * LENGTH * BAR
+# Root, fifth, piano exposure, high trace of the chord to keep after the freeze.
+COLOURS = {
+    "C": ("C#2", "G#2", "E3,G#3,B3,D#4", "G#3,B3"),
+    "A": ("A1", "E2", "C#3,G#3,B3,E4", "G#3,E4"),
+    "B": ("B1", "F#2", "D#3,F#3,A3,C#4", "F#3,C#4"),
+    "E": ("E2", "B2", "B2,G#3,B3,F#4", "G#3,F#4"),
+    "F": ("F#1", "C#2", "A2,E3,A3,C#4", "A3,E4"),
+    "G": ("G#1", "D#2", "B2,F#3,B3,D#4", "B3,D#4"),
+}
+# The first four pitches are the Coin contour in E, with the C and G sharpened.
+SHADOW = ["E5", "C#5", "B4", "G#4"]
+# The tune arrives in pieces, then against the frozen chord in a different register.
+POSITIVE = [
+    [(1.5, "G#4", 1.31), (3, "F#4", 0.61), (3.875, "E4", 1.03)],
+    [(1.5, "B3", 0.66), (2.5, "C#4", 1.74)],
+    [(1.5, "E4", 0.69), (2.5, "G#4", 1.03), (4, "B4", 0.78)],
+    [(0.5, "A4", 1.78), (2.75, "F#4", 0.62), (3.75, "E4", 1.06)],
+]
+
+
+def score(events):
+    out = []
+    end = 0
+    for t, pitch, length, loud in sorted(events):
+        gap = round(t - end, 8)
+        if gap < 0 or t + length > END:
+            raise ValueError((pitch, t, length, end))
+        if gap:
+            out.append(f"R/{gap:.9g}b")
+        out.append(f"{pitch}/{length:.9g}b@{loud:.3f}")
+        end = t + length
+    if end < END:
+        out.append(f"R/{END - end:.9g}b")
+    return " ".join(out)
+
+
+def build_song():
+    lanes = defaultdict(list)
+    freeze = []
+    aperture = []
+
+    def play(name, t, pitch, length, velocity):
+        lanes[name].append((t, pitch, length, velocity))
+
+    def control(at, val):
+        freeze.append([f"{at:g}b", val])
+
+    bar = 0
+    for section, count, keys, amount in FORM:
+        for row in range(count):
+            for j, key in enumerate(keys):
+                t = bar * BAR
+                root, fifth, chord, upper = COLOURS[key]
+                bright = section in ("red", "light")
+                drums = bright or section in ("ghost", "after")
+                last = j == LENGTH - 1 and row == count - 1
+                end = last and section == "wash"
+                aperture.append([f"{t}b", round(amount * (0.88 + j * 0.04), 4)])
+                # Lock the last two seconds of tape. Keep the dry attack of the next
+                # voicing separate; on the return the ice clears a full beat earlier.
+                hold = 3.94 if section in ("after", "wash") else 4.94
+                control(t, 0)
+                shutter = 0.75 if not drums else (1.25 if j % 2 else 0.875)
+                control(t + shutter - 0.0625, 0)
+                control(t + shutter, 1)
+                control(t + hold - 0.0625, 1)
+                control(t + hold, 0)
+                # Begin and end on bare intervals, opening the aperture in the second phrase.
+                bare = (section == "silver" and not row) or (section == "wash" and row)
+                play("film", t, upper if bare else chord, 1.84, 0.41 + 0.24 * amount)
+                if not bare or end:
+                    play("trace", t + 2.125, upper, 1.76 if not end else 1.39, 0.45 + 0.12 * amount)
+                if section not in ("negative", "red") and not end:
+                    # The reflection falls a beat behind in the second half of the wash.
+                    dt = 3.5 if section == "wash" and row else 2.5
+                    play("drop", t + dt, SHADOW[j], 0.81 if not bright else 0.32, 0.68)
+                    if section == "light" and row == 1:
+                        # Two reflections, the last a descending octave.
+                        pitch = SHADOW[j][:-1] + str(int(SHADOW[j][-1]) - 1)
+                        play("drop", t + 3.75, pitch, 0.22, 0.44)
+                if section in ("print", "ghost", "red", "light", "after"):
+                    for i, (off, note, length) in enumerate(POSITIVE[j]):
+                        if section == "print" and i > row:
+                            continue
+                        if section == "after" and j == 3:
+                            continue
+                        if section == "ghost" and row == 1 and j < 2:
+                            continue
+                        if section == "light" and row == 2:
+                            # Open the last chorus out to the fifth, with the high B held.
+                            if i == 0:
+                                play("image", t + 0.5, SHADOW[j], 2.75, 0.72)
+                            continue
+                        play("image", t + off, note, length, 0.58 + 0.08 * (i == 0))
+                if section == "light" and row == 2:
+                    # Contact sheet. The missing pulses move along the strip of nine cuts.
+                    for slot in range(9):
+                        if slot % 4 != j:
+                            play("contact", t + 0.125 + slot * 0.5, SHADOW[slot % 4], 0.11, 0.48)
+                if section in ("ghost", "negative", "light", "wash") and not end:
+                    # A low reed slowly folds the top line under itself.
+                    pitch = ("G#3", "B3", "C#4", "E4")[j]
+                    play("reed", t + 0.35, pitch, 2.56 if not bright else 1.76, 0.51)
+                if section in ("light", "after") or (section == "print" and row):
+                    play("veil", t + 0.25, upper, 3.89, 0.62 if bright else 0.46)
+                if end:
+                    play("floor", t, root, 3.36, 0.47)
+                    play("image", t + 1.5, "E4", 2.37, 0.62)
+                    play("bronze", t + 1.5, "B2", 0.52, 0.41)
+                    bar += 1
+                    continue
+                # The pulse first appears as changes in the duration of the bass note.
+                if bare:
+                    if section == "wash":
+                        play("floor", t, "E1", 3.57, 0.34)
+                elif section == "negative":
+                    if not j % 2:
+                        play("floor", t, root, 3.0, 0.29)
+                elif section == "light" and row == 1:
+                    # Change the ground under the reflected melody: E beneath all four chords.
+                    play("floor", t, "E1", 4.54, 0.76)
+                elif drums:
+                    play("floor", t, root, 1.62, 0.77 if bright else 0.62)
+                    play("floor", t + 2.5, root, 1.95, 0.65 if bright else 0.53)
+                else:
+                    play("floor", t, root, 4.44 if section != "print" else 3.53, 0.45)
+                if bright:
+                    play("pull", t + 1.875, fifth, 0.48, 0.68)
+                    if j % 2:
+                        play("pull", t + 4.375, fifth, 0.42, 0.60)
+                # Three against five. The bronze appears first; drum and echoes join in stages.
+                if section != "silver" and not (section == "wash" and row):
+                    for beat in range(BAR):
+                        k = t + beat
+                        if k % 3:
+                            continue
+                        high = k % 6 == 3
+                        play("bronze", k, "C#3" if high else "B2", 0.46, 0.65 if drums else 0.45)
+                        if drums:
+                            play("hull", k + 0.0625, "E3" if high else "B2", 0.18, 0.76)
+                            if not last:
+                                play("tongue", k + 0.75, "G#4" if high else "E4", 0.16, 0.58)
+                        if bright:
+                            play("split", k + 0.5, "C#4", 0.18, 0.55)
+                if drums and not last and not (section == "after" and row):
+                    for off in [0, 1.75, 3.5] if bright and j % 2 else [0, 2.5]:
+                        play("kick", t + off, "k", 0.25, 0.87 if bright else 0.66)
+                    if bright or section == "after":
+                        play("back", t + 2.535, "s", 0.19, 0.8)
+                        if section == "light" and row:
+                            play("back", t + 4.625, "rs", 0.11, 0.51)
+                if not bare and section not in ("negative", "wash"):
+                    # Run through a changing number of spokes, tightening up around the pedal.
+                    counts = {
+                        "silver": 2,
+                        "print": 3,
+                        "ghost": 5,
+                        "red": 7,
+                        "light": (9, 13, 7)[row],
+                        "after": 3,
+                    }
+                    n = counts[section]
+                    for tick in range(n):
+                        phase = (tick + 0.5) / n
+                        size = 0.125 if n > 7 else 0.19
+                        accent = 0.27 if (tick + bar) % 3 == 0 else 0
+                        play("silver", t + round(phase * BAR, 5), "G5", size, 0.39 + accent)
+                if last and section in ("print", "ghost", "red", "after"):
+                    # Coin split 3+3+2+3. Read its negative in the echo: 3+2+3+3.
+                    for off, note in zip((0, 0.75, 1.5, 2), SHADOW, strict=True):
+                        play("contact", t + off, note, 0.185, 0.66)
+                    for off, note in zip((2.75, 3.5, 4, 4.75), reversed(SHADOW), strict=True):
+                        play("contact", t + off, note, 0.133, 0.5)
+                bar += 1
+    assert bar * BAR == END
+    tracks = []
+
+    def part(name, patch, gain, pan=0, wet=None, fx=(), auto=None):
+        track = {
+            "name": name,
+            "patch": patch,
+            "score": score(lanes.pop(name)),
+            "gain": f"{gain}dB",
+            "pan": pan,
+        }
+        if auto:
+            track["auto"] = {k: {"points": v} for k, v in auto.items()}
+        if fx:
+            track["fx"] = list(fx)
+        if wet is not None:
+            track["sends"] = {"bath": f"{wet}dB"}
+        tracks.append(track)
+
+    # Still frame and moving image share a narrow strip of the upper midrange.
+    cloud = {
+        "type": "granular",
+        "kind": "cloud",
+        "size": 0.66,
+        "spread": 0.84,
+        "feedback": 0.18,
+        "density": {"value": 0.6, "mod": [{"src": "auto.open", "amount": 0.39}]},
+        "pitch": 0,
+        "freeze": {"value": 0, "mod": [{"src": "auto.ice", "amount": 1}]},
+        "mix": 0.84,
+    }
+    part(
+        "film",
+        "piano-felt",
+        -12,
+        -0.07,
+        -10,
+        ["hp cutoff=190", cloud, "lp cutoff=4900"],
+        {"open": aperture, "ice": freeze},
+    )
+    part("trace", "pad-glass", -12, 0.13, -12, ["hp cutoff=190", "lp cutoff=4400"])
+    part("veil", "mellotron-strings", -13, -0.14, -13, ["hp cutoff=230", "lp cutoff=2450"])
+    part("drop", "microsound-glass", -7, 0.27, -10, ["hp cutoff=310"])
+    part(
+        "image",
+        "yami-sira",
+        -10,
+        0.08,
+        -10,
+        [
+            "hp cutoff=170",
+            "lp cutoff=3250",
+            "delay time=3/16 feedback=0.28 mix=0.20 ping_pong=true tone=2450",
+        ],
+    )
+    part("reed", "nias-druri", 4, -0.17, -12, ["hp cutoff=126", "lp cutoff=2550"])
+    part("contact", "granular-dx-cloud", -10, 0.21, -15, ["hp cutoff=410", "lp cutoff=5300"])
+    part("bronze", "nias-aramba", -9, -0.23, -11, ["hp cutoff=135", "lp cutoff=3300"])
+    part("hull", "yami-tatala", -6, 0.19, -16, ["hp cutoff=85"])
+    part("tongue", "nias-faritia", -8, 0.37, -14, ["hp cutoff=270", "lp cutoff=5500"])
+    part("split", "yami-vakong", 1, -0.25, -15, ["hp cutoff=255"])
+    sub = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2 level=-6dB", "sine ratio=3 level=-12dB"],
+            "amp": "a=74ms d=590ms s=0.72 r=540ms",
+            "filters": ["lp cutoff=198 q=0.70"],
+        }
+    }
+    part(
+        "floor",
+        sub,
+        -9,
+        fx=[
+            "hp cutoff=26",
+            {"type": "pump", "on": "kick.k", "depth": "-4dB", "attack": "1ms", "release": "170ms"},
+        ],
+    )
+    part("pull", "808", -3, fx=["lp cutoff=710"])
+    part("kick", "909", -2)
+    part("back", "909", 2, -0.08, -13)
+    air = {
+        "synth": {
+            "layers": [{"type": "noise", "color": "white", "level": 0.56}],
+            "amp": "a=21ms d=85ms s=0.51 r=145ms",
+        }
+    }
+    part("silver", air, -8, -0.04, -14, ["hp cutoff=5800", "lp cutoff=17300"])
+    assert not lanes
+    return {
+        "meta": {
+            "title": "The Negative of Rain",
+            "artist": "chirpers",
+            "album": "The Rain Index",
+            "track": 9,
+        },
+        "about": "Frozen piano and a three-beat pulse in five. From C# minor to E.",
+        "tempo": [{"at": "0b", "bpm": BPM, "meter": "5/4"}],
+        "event_stable": True,
+        "ceiling": "-1.2dB",
+        "tail": "4s",
+        "buses": {
+            "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]}
+        },
+        "tracks": tracks,
+        "master": {
+            "fx": [
+                "hp cutoff=26",
+                "filter kind=lowshelf cutoff=120Hz gain=2.4dB",
+                "filter kind=peak cutoff=235Hz q=1.15 gain=-4.5dB",
+                "filter kind=peak cutoff=730Hz q=1.13 gain=-0.5dB",
+                "gain gain=10.5dB",
+                "limiter ceiling=-1.3dB release=120ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    default = Path(__file__).resolve().parents[3] / "songs/chirpers16-t9.yaml"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    out.write_text(json.dumps(build_song(), indent=2) + "\n")
