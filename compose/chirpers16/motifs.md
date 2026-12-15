@@ -118,6 +118,27 @@ At 0:26.67 a tracker voice spits it out; at 1:53.78 a horn stretches it fourfold
 at 2:50.67 the full tune, the horn and the eleven-step line come together. Land
 on a single F with A C E B above it.
 
+## 08 · One Stair Missing · v1
+
+**Slot brief.** Instrumental footwork between two slower songs. Start on the
+F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
+the feet remember 135 and the hands find 72. Nine bars in 4/4 make one flight:
+36 fast beats, 30 heels at the old tempo or 16 steps at the new one.
+
+**Stairs.** On the mbira, take A4 C5 B4 G4 E4 F4 from High water. Miss one
+step in each of the first sixteen flights, moving the gap. At 0:31.67 the six
+notes make it through intact. In ten gaps three glass notes answer the silence.
+On the far side, sharpen C, G and F. Split fast triplets between two harps;
+on each early landing the electric piano cuts a beat into 3, 4, 5, 6 or 7 pieces.
+
+**Heels.** At 0:13.33 a low wooden tap settles into the previous song's pulse.
+In the rushes let a toe fall halfway between some heel strikes. Cut away the
+inner hat figures at 0:53.33, then bring them back at 1:46.67 with the new key.
+
+**Below.** At 3:33.33 fill the gaps. After B4 G#4, repeat G#4 F#4 E4 B3 C#4
+six times. These are six measures of the next song's 5/4. The felt piano
+arrives on G#3 B3, the interval that opens The Negative of Rain.
+
 ## 09 · The Negative of Rain · v1
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.

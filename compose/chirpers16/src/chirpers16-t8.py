@@ -1,0 +1,365 @@
+"""The Rain Index, 08. One Stair Missing — two staircases in the same space."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 162
+STEP = 9 / 4  # A single beat of The Negative of Rain at 72 bpm.
+FLIGHT = 9 * 4
+# Eighteen flights. On the landing the kicks turn to face the other way.
+FORM = [
+    ("tiles", "FDGCFDGAF", 0.25),
+    ("run", "FDGCFDGCA", 0.64),
+    ("skip", "DAGFDGCAA", 0.77),
+    ("rail", "AGDFAAEBA", 0.38),
+    ("double", "AEQXAEQBA", 0.93),
+    ("hole", "XXABQQABX", 0.27),
+    ("race", "QABXQABEX", 0.98),
+    ("turn", "AEXBQABXX", 0.66),
+    ("below", "XXABQABXX", 0.16),
+]
+END = len(FORM) * 2 * FLIGHT
+# Index by bass note. X and Q stand for C# and F# minor.
+KEYS = {
+    "F": ("F1", "C2", "A3,C4,E4,B4", "A3,E4"),
+    "G": ("G1", "D2", "B3,D4,E4,A4", "B3,E4"),
+    "A": ("A1", "E2", "G#3,B3,C#4,E4", "C#4,E4"),
+    "D": ("D2", "A2", "F3,A3,C4,E4", "A3,C4"),
+    "C": ("C2", "G2", "G3,B3,D4,E4", "B3,E4"),
+    "B": ("B1", "F#2", "F#3,A3,C#4,D#4", "A3,D#4"),
+    "X": ("C#2", "G#2", "E3,G#3,B3,D#4", "G#3,B3"),
+    "Q": ("F#1", "C#2", "A3,C#4,E4,G#4", "A3,E4"),
+    "E": ("E1", "B1", "G#3,B3,E4,F#4", "B3,F#4"),
+}
+# Begin with six notes of High water. Sharpen C, G and F on the far side.
+WEST = ["A4", "C5", "B4", "G4", "E4", "F4"]
+EAST = ["A4", "C#5", "B4", "G#4", "E4", "F#4"]
+KICKS = [(0, 4, 8, 10), (0, 2, 5, 9), (0, 5, 6, 11), (0, 3, 8)]
+
+
+def score(events):
+    out = []
+    prev = 0
+    for at, note, length, velocity in sorted(events):
+        gap = round(at - prev, 9)
+        if gap < 0 or at + length > END:
+            raise ValueError((note, at, length, prev))
+        if gap:
+            out.append(f"R/{gap:.11g}b")
+        out.append(f"{note}/{length:.11g}b@{velocity:.3f}")
+        prev = at + length
+    if prev < END:
+        out.append(f"R/{END - prev:.11g}b")
+    return " ".join(out)
+
+
+def build_song():
+    parts = defaultdict(list)
+    arc = []
+
+    def play(part, at, note, dur, vel):
+        parts[part].append((round(at, 8), note, dur, vel))
+
+    for section, (name, harmony, energy) in enumerate(FORM):
+        low = name in ("tiles", "rail", "hole", "below")
+        hot = name in ("skip", "double", "race")
+        for half in range(2):
+            start = (section * 2 + half) * FLIGHT
+            # Sixteen steps end exactly at the next flight. There is one missing stair.
+            missing = (section * 3 + half * 5 + 2) % 16
+            for i in range(16):
+                t = start + i * STEP
+                direction = -1 if name in ("rail", "turn") else 1
+                frame = EAST if section >= 4 or (section == 3 and half) else WEST
+                pitch = frame[direction * i % len(frame)]
+                if name == "below":
+                    # After two pickup notes the last six measures are in the next track's five.
+                    count = half * 16 + i
+                    pitch = (
+                        ("B4", "G#4")[count]
+                        if count < 2
+                        else ("G#4", "F#4", "E4", "B3", "C#4")[(count - 2) % 5]
+                    )
+                if name == "below" or i != missing:
+                    play("rail", t, pitch, 0.84 if low else 0.29, 0.74 if i % 4 == 0 else 0.55)
+                    if name not in ("hole", "below"):
+                        play("knock", t, "B2" if i % 2 else "F#3", 0.16, 0.72)
+                elif not low:
+                    # A bassless flutter where the next step ought to be.
+                    for n in range(3):
+                        play("spring", t + (n + 1) / 6, frame[(i - n) % 6], 0.094, 0.64 - n * 0.09)
+                if name == "below" and count >= 2 and (count - 2) % 5 == 0:
+                    colour = "XABQAX"[(count - 2) // 5]
+                    root, _, chord, _ = KEYS[colour]
+                    play("bed", t, chord, STEP * 4.45, 0.40)
+                    play("floor", t, root, STEP * 4.63, 0.47)
+                    play("negative", t, "G#3,B3" if colour == "X" else KEYS[colour][3], 2.5, 0.50)
+                if name == "below" and count < 22 and count % 5 in (2, 4):
+                    play("boot", t, "k", 0.25, 0.54)
+            if name == "below":
+                continue
+            # A pair of shoes still walking at 135. Thirty strides, sixteen rail notes
+            # and nine fast bars all fit this flight. The two walkers part at the hole.
+            if name in ("tiles", "skip", "double", "race", "turn"):
+                for stride in range(30):
+                    if name == "turn" and half and stride >= 15:
+                        break
+                    foot = start + stride * 6 / 5
+                    if name != "tiles" or half or not stride % 2:
+                        play("heel", foot, "F3" if stride % 3 else "C3", 0.26, 0.75)
+                    if hot and stride % 5 not in (1, 4):
+                        play("heel", foot + 0.6, "C4", 0.13, 0.58)
+            for bar in range(9):
+                t = start + bar * 4
+                arc.append([f"{t}b", round(energy * (0.75 + 0.25 * (bar % 3) / 2), 4)])
+                root, fifth, chord, dyad = KEYS[harmony[bar]]
+                landing = bar == 8
+                left = (section + half + bar) % 2
+                row = EAST if section >= 4 or (section == 3 and half) else WEST
+                # Switch the hands with each bar, not the panning.
+                if name != "hole" or half:
+                    gaps = (bar + 2 * half + section) % 6
+                    for slot in range(12):
+                        if (
+                            slot % 6 == gaps
+                            or (low and slot % 3)
+                            or (not hot and slot in (2, 7, 10))
+                        ):
+                            continue
+                        if landing and slot >= 6:
+                            continue
+                        pos = (slot + 3 * (bar % 2)) % 6
+                        hand = "left" if (slot + left) % 2 else "right"
+                        play(
+                            hand,
+                            t + slot / 3,
+                            row[pos],
+                            0.148 if hot else 0.225,
+                            (0.81 if slot % 3 == 0 else 0.53) * (0.78 if low else 1),
+                        )
+                if landing:
+                    # One beat cut into equal shards. Lengthen by one shard each time round.
+                    shards = 3 + (section * 2 + half) % 5
+                    for k in range(shards):
+                        play("edit", t + 2 + k / shards, row[(5 - k) % 6], 0.081, 0.83 - 0.05 * k)
+                    if name not in ("tiles", "hole"):
+                        play("back", t + 3.75, "rs", 0.085, 0.73)
+                    continue
+                if low or name == "turn":
+                    play("bed", t + 0.125, chord, 3.46, 0.44 if low else 0.59)
+                if name in ("rail", "hole", "turn") or (name == "tiles" and bar < 4):
+                    play("negative", t + 0.25, dyad, 2.14, 0.54)
+                if name in ("run", "skip", "double", "race", "turn"):
+                    for k in (2, 7, 10) if hot else (2, 8):
+                        play("stab", t + k / 3, dyad if k != 7 else chord, 0.21, 0.64)
+                if name in ("run", "rail", "double", "race", "turn"):
+                    phrase = [
+                        [(0.25, 1, 1.35), (2.25, 2, 1.54)],
+                        [(0, 3, 0.77), (1, 4, 0.56), (2, 5, 1.74)],
+                        [(0.5, 0, 0.82), (1.5, 2, 0.52), (2.25, 1, 1.46)],
+                        [(0.25, 3, 0.92), (1.5, 4, 2.17)],
+                    ][bar % 4]
+                    for n, (off, idx, span) in enumerate(phrase):
+                        if name == "run" and not half and n:
+                            continue
+                        pitch = row[idx]
+                        if name == "turn" and half:
+                            pitch = pitch[:-1] + str(int(pitch[-1]) - 1)
+                        play("ribbon", t + off, pitch, span, 0.72 - 0.06 * n)
+                if low:
+                    if name != "hole" or half:
+                        play("floor", t, root, 3.62, 0.47)
+                else:
+                    play("floor", t, root, 1.31, 0.79)
+                    play("floor", t + 2, root, 1.55, 0.66)
+                    play("lift", t + 1.45, fifth, 0.43, 0.69)
+                    if hot:
+                        play("lift", t + 3.66, root, 0.25, 0.70)
+                if not low or (name == "tiles" and half):
+                    for slot in KICKS[(bar + half) % 4]:
+                        if not hot and slot in (2, 6, 10):
+                            continue
+                        nudge = 0.061 if slot in (4, 5, 8) and half else 0
+                        play("boot", t + slot / 3 + nudge, "k", 0.192, 0.88 if not slot else 0.73)
+                    clap = 1.91 if name == "race" else 2.083
+                    play("back", t + clap, "cp", 0.145, 0.83)
+                    if hot:
+                        # Two dry shoe clicks just ahead of the clap, then a ghost snare.
+                        for off in (1.25, 1.5):
+                            play("back", t + off, "rs", 0.091, 0.68 if off == 1.25 else 0.56)
+                        if bar % 2:
+                            play("back", t + 3.52, "s", 0.12, 0.54)
+                if hot:
+                    # Three taps per beat on a sixteenth grid against the thirds. Open a gap
+                    # on alternate sides of the backbeat; in Skip, leave the inner pair out.
+                    for group in range(4):
+                        taps = (0, 1, 3) if (group + bar) % 2 else (0, 2, 3)
+                        if name == "skip" and group in (1, 2):
+                            continue
+                        for cell in taps:
+                            idx = group * 4 + cell
+                            if (idx + 16 * bar) % 9 == 0:
+                                continue
+                            play("dust", t + idx / 4, "C5", 0.092, 0.62 if cell == 0 else 0.42)
+                elif name not in ("rail", "hole"):
+                    for k in [1, 3, 5, 6, 7]:
+                        # The left foot is late in Run, early in Turn. Harps keep strict thirds.
+                        lean = -0.083 if name == "turn" else 0.093
+                        shift = lean * (1 if half else 0.72) if k % 2 else 0
+                        play("dust", t + k / 2 + shift, "C5", 0.136, 0.63 if k % 2 else 0.42)
+    tracks = []
+
+    def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
+        lane = {
+            "name": name,
+            "patch": patch,
+            "score": score(parts.pop(name)),
+            "gain": f"{gain}dB",
+            "pan": pan,
+        }
+        if send is not None:
+            lane["sends"] = {"shaft": f"{send}dB"}
+        if fx:
+            lane["fx"] = list(fx)
+        if auto:
+            lane["auto"] = {auto: {"points": arc}}
+        tracks.append(lane)
+
+    part(
+        "left",
+        "radiolab-wireharp",
+        -14,
+        -0.41,
+        -13,
+        ["hp cutoff=280", "filter kind=peak cutoff=1470Hz q=1.1 gain=-4dB", "lp cutoff=3550"],
+    )
+    part("right", "folkharp-paraguayan", -11, 0.28, -14, ["hp cutoff=280", "lp cutoff=4200"])
+    part("knock", {"extends": "tiv-indyer"}, -5, -0.075, -15, ["hp cutoff=120", "lp cutoff=2100"])
+    part("rail", "chime-mbira", -2, 0.06, -11, ["hp cutoff=240", "lp cutoff=3350"])
+    heel = {
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=1.82 level=-6dB",
+                "sine ratio=3.11 level=-11dB",
+                {"type": "noise", "color": "white", "level": 0.085},
+            ],
+            "amp": "a=1ms d=48ms s=0.09 r=55ms",
+            "filters": ["hp cutoff=104", "lp cutoff=2300"],
+        }
+    }
+    part("heel", heel, -5, 0.16, -17)
+    part(
+        "spring",
+        "glassharp-glassmarimba",
+        -5,
+        0.22,
+        -13,
+        ["hp cutoff=440", "delay time=3/16 feedback=0.26 mix=0.26 ping_pong=true tone=3500"],
+    )
+    part(
+        "edit",
+        "dx-epiano",
+        -2,
+        -0.23,
+        -12,
+        [
+            "hp cutoff=315",
+            (
+                "glitchbox kind=tensor activity=0.73 size=0.27 tone=0.62 "
+                "pitch=0.61 spread=0.81 mix=0.36"
+            ),
+        ],
+    )
+    part("stab", "analog-juno", -9, 0.18, -16, ["hp cutoff=260", "lp cutoff=2640"])
+    part("bed", "juno-pad", -10, -0.06, -13, ["hp cutoff=165", "lp cutoff=2250"])
+    part("negative", "piano-felt", -11, 0.12, -13, ["hp cutoff=155", "lp cutoff=2400"])
+    lead = {
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=2.0017 level=-10dB",
+                "sine ratio=3 level=-17dB",
+                {"wave": "saw", "ratio": 0.999, "level": "-15dB"},
+            ],
+            "filters": [
+                {
+                    "kind": "lp",
+                    "cutoff": {"value": 740, "mod": [{"src": "auto.width", "amount": 1.8}]},
+                    "q": 0.86,
+                }
+            ],
+            "amp": "a=17ms d=160ms s=0.67 r=250ms",
+        }
+    }
+    part(
+        "ribbon",
+        lead,
+        -11,
+        -0.07,
+        -10,
+        ["hp cutoff=175", "delay time=1/8 feedback=0.26 mix=0.22 ping_pong=true tone=2350"],
+        "width",
+    )
+    sub = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2 level=-6.2dB", "sine ratio=3 level=-13dB"],
+            "amp": "a=26ms d=510ms s=0.77 r=225ms",
+            "filters": ["lp cutoff=195 q=0.68"],
+        }
+    }
+    part(
+        "floor",
+        sub,
+        -8,
+        fx=[
+            "hp cutoff=26",
+            {"type": "pump", "on": "boot.k", "depth": "-3dB", "attack": "1ms", "release": "95ms"},
+        ],
+    )
+    part("lift", "bbd-juno-bass", -4, fx=["hp cutoff=52", "lp cutoff=880"])
+    part("boot", "909", -1)
+    part("back", "909", 6.5, 0.08, -16, ["lp cutoff=5800"])
+    noise = {
+        "synth": {
+            "layers": [{"type": "noise", "color": "white", "level": 0.5}],
+            "amp": "a=1ms d=31ms s=0.17 r=38ms",
+        }
+    }
+    part("dust", noise, -2.5, -0.09, -17, ["hp cutoff=3900", "lp cutoff=14300"])
+    assert not parts
+    return {
+        "meta": {
+            "title": "One Stair Missing",
+            "artist": "chirpers",
+            "album": "The Rain Index",
+            "track": 8,
+        },
+        "about": "A missing step in a pair of harps. Below the footwork, a slower stair in five.",
+        "tempo": BPM,
+        "event_stable": True,
+        "tail": "3s",
+        "ceiling": "-1.2dB",
+        "buses": {
+            "shaft": {"fx": ["hp cutoff=245", "reverb kind=hall decay=2.1s mix=1 predelay=19ms"]}
+        },
+        "tracks": tracks,
+        "master": {
+            "fx": [
+                "hp cutoff=26",
+                "filter kind=lowshelf cutoff=112Hz gain=1.8dB",
+                "filter kind=peak cutoff=400Hz q=1.05 gain=-3.8dB",
+                "filter kind=peak cutoff=1560Hz q=1.3 gain=-3.6dB",
+                "gain gain=9dB",
+                "limiter ceiling=-1.3dB release=92ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    default = Path(__file__).resolve().parents[3] / "songs/chirpers16-t8.yaml"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    out.write_text(json.dumps(build_song(), indent=2) + "\n")
