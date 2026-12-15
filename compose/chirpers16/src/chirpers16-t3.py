@@ -1,6 +1,7 @@
 """The Rain Index, 03 — The Tidemark. A pair of clocks on an ebbing tide."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -145,6 +146,63 @@ def negative(parts):
             t = start + i * 5.5 + offset
             parts["foam"].append((t - 1.25, "G4", 1.25, 0.54 + 0.084 * (i % 4)))
     return {name: curve(points) for name, points in pitch.items()}
+
+
+# At the turn the right hand arrives a bar early. Rebuild the five
+# absent strokes out of the time between echoes of the bell and the pedal.
+HIGH = TURN * LAP
+MELT = (1, 3, 6)
+DRAIN = (2, 5, 7)
+MIDI = (59, 61, 64, 66, 69, 67, 64, 62)
+
+
+def surf(rising):
+    heads = []
+    bps = BPM / 60
+    for j, i in enumerate((0, 4, 7)):
+        at = HIGH + AT[i]
+        # The seventh stroke is E again. Tie the last D back to itself.
+        root = MIDI[(MELT if rising else DRAIN)[j]]
+        hz = 440 * 2 ** ((root - 69) / 12)
+        source = at - BAR if rising else HIGH
+        # Take a different facet of each bell's attack for the return.
+        depth = (13.5, 8.5, 25)[j] if rising else 44
+        loud = ((0.85, 0.60, 0.79) if rising else (2.1, 2.1, 1.78))[j]
+        next_note = HIGH + AT[(4, 7, 0)[j]] - BAR if j < 2 else HIGH + LAP
+        duration = BAR if rising else next_note - at
+        limit = duration - 0.075
+        # Build out from the collision so the accelerating head lands
+        # on the left hand. Each new interval is a little wider.
+        offset = 0.075
+        width = 1 / hz
+        while offset < limit:
+            when = at + (-offset if rising else offset)
+            if offset > min(0.79, duration * 0.39):
+                width *= 1.115
+            size = min(width * 1.17, 0.012)
+            u = offset / duration
+            heads.append(
+                {
+                    "at": f"{when:.10f}b",
+                    "from": f"{source + depth * bps / 1000:.9f}b",
+                    "len": f"{size * 1000:.6f}ms",
+                    "level": min(3.5, loud * (width * hz) ** 0.25),
+                    "fade": f"{size * 310:.6f}ms",
+                    "pan": 0.86 * math.tanh(4.8 * (u - (0.45 if rising else 0.30))),
+                }
+            )
+            offset += bps * width
+    heads.sort(key=lambda e: float(e["at"][:-1]))
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=185",
+            "lp cutoff=640" if rising else "lp cutoff=2950",
+            "gain gain=1.8dB" if rising else "gain gain=.4dB",
+            "reverb kind=chamber decay=1.42s predelay=25ms mix=.22",
+        ]
+    }
 
 
 def build_song():
@@ -444,6 +502,24 @@ def build_song():
     current["auto"] = {"wind": curve(wind), "cover": cover}
     current["fx"].append({"type": "gain", "gain": ride("cover", "0dB", -6.5)})
     current["pan"] = ride("wind", -0.94, 1.88)
+    floor = by_name["bed"]
+    floor["auto"] = {
+        "sink": curve(
+            [
+                (0, 0),
+                (HIGH, 0),
+                (HIGH + 0.4, 0.12),
+                (HIGH + BAR, 1),
+                (HIGH + 3 * BAR, 1),
+                (HIGH + LAP - 0.75, 0),
+                (END, 0),
+            ]
+        )
+    }
+    floor["fx"].append({"type": "gain", "gain": ride("sink", "0dB", -14)})
+    for name, bus in (("tide", "rush"), ("bed", "ebb")):
+        tr = by_name[name]
+        tr.setdefault("sends", {})[bus] = "0dB"
     assert not parts
     return {
         "meta": {
@@ -458,6 +534,8 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "3s",
         "buses": {
+            "rush": surf(True),
+            "ebb": surf(False),
             "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]},
             "basin": {
                 "fx": [

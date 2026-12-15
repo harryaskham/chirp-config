@@ -76,7 +76,7 @@ or right then left. On the return flip the pans and open the stick send
 by 10 dB. To take either line apart, change its source stroke, not the
 notes of the plucked tune.
 
-## 03 · The Tidemark · v3
+## 03 · The Tidemark · v4
 
 **Play the empty steps.** Use a short noise attack with no oscillator:
 pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
@@ -95,6 +95,24 @@ stereo delay, then tape and chamber. Duck the return from the flute. Give
 the thumb a breath of white noise high-passed at 5.9 kHz. Start it 1¼ beats
 early and let the attack take nearly the whole note. Pull it back by
 6.5 dB as the bass drops out.
+
+**A bouncing ball becomes a note · v4.** Send the right bell to `rush`
+and the low sine to `ebb`. Fold each send to mono. On the first, take
+13.5 ms into the B3, 8.5 ms into A4 and 25 ms into D4. On the second,
+use the same point 44 ms into the G1 for all three answers. Duck the
+floor by 14 dB after taking the print. Let the prints keep ringing.
+
+On each side of the left bell leave a gap of 0.075 beats. Work out from
+there. Space taps one period apart at the note you want. Stretch each to
+1.17 periods, up to 12 ms. After the held note, multiply the interval by
+1.115 each time. Play the bell side in towards the gap and the bass side
+out. Pan each tap according to how far it is from the gap. Low-pass the
+bell at 640 Hz to tuck in the third harmonic, the bass at 2950 Hz to let
+the taps through. Put both in short chambers.
+
+Test it on the first B. Take a semitone off the length of each interval
+by dividing by the twelfth root of two. The C# becomes D. Transpose the
+grains instead and the C# stays put.
 
 ## 04 · Coin-Op Weather · v3
 
