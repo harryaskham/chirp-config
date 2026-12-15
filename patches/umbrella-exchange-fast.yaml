@@ -13,10 +13,28 @@
   "layers": [
    {
     "level": "-6dB",
+    "pan": {
+     "mod": [
+      {
+       "amount": -0.98,
+       "src": "auto.double"
+      }
+     ],
+     "value": 0
+    },
     "ratio": 1.483400276788093
    },
    {
     "level": "-11dB",
+    "pan": {
+     "mod": [
+      {
+       "amount": -0.98,
+       "src": "auto.double"
+      }
+     ],
+     "value": 0
+    },
     "pulsar": {
      "drive": 0.12,
      "duty": {
@@ -36,10 +54,28 @@
    },
    {
     "level": "-6dB",
+    "pan": {
+     "mod": [
+      {
+       "amount": 0.98,
+       "src": "auto.double"
+      }
+     ],
+     "value": 0
+    },
     "ratio": 1.5132138769652699
    },
    {
     "level": "-11dB",
+    "pan": {
+     "mod": [
+      {
+       "amount": 0.98,
+       "src": "auto.double"
+      }
+     ],
+     "value": 0
+    },
     "pulsar": {
      "drive": 0.12,
      "duty": {
@@ -59,5 +95,5 @@
    }
   ]
  },
- "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Umbrella Exchange v3 (track fast): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`teeth`): give the track that plays it `auto: {teeth: \u2026}`, as the song does."
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Umbrella Exchange v4 (track fast): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`double`, `teeth`): give the track that plays it `auto: {double: \u2026}`, as the song does."
 }
