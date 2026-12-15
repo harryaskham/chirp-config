@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v3
+## 01 · A Drop Out of Place · v4
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -18,6 +18,17 @@ gap between attacks shrinks from a quarter beat to a sixteenth.
 line to F#5 D5 C#5 A4 B4. A frame drum steps by seven sixteenths against it. Outside
 the wheel, reset it one sixteenth earlier on each sheet of a section. A soft
 3+3+2 spray and five quick rim hits at the end of a bar cut across that pulse.
+
+**One key · v4.** At 0:37.75 hold D3. The piano picks out A3 F#3 E3 C#3 B2
+A2 D3 in steps of seven eighths. At 0:50 hold D4 instead. The line rises an
+octave and locks onto seven strokes of the frame drum. Leave the hat out.
+At 0:56.125 hold D5. Double speed again. Let the last three notes fall
+through the gap in the beat before the little roll.
+
+At 3:23.875 hold D4 and D5 together into Pool. The low hand plays the same
+line once while the high hand goes down it and back up, with the attacks
+turning into swells on the way back. The high A meets the A5 that starts
+Pool half a beat later.
 
 **Strip · v3.** A4 F#4 E4 C#4 B3 A3 D4 on four struck bells and three wooden
 bars. At 1:01 the first little fall hides this whole phrase in half a second.

@@ -1,6 +1,6 @@
 # The Rain Index: sound bank
 
-## 01 · A Drop Out of Place · v3
+## 01 · A Drop Out of Place · v4
 
 **The strip.** Make a two-second song inside the song. Leave the first
 half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
@@ -18,6 +18,25 @@ three passes. It finishes before the first forward attack.
 pulse first in score order, then last pad to first. Open the stereo image
 as they meet. The bass head sends to an octave-up delay and plate. Close
 the send before tap five. Duck the return with the head itself.
+
+**A piano that plays itself · v4.** In `tine_clock`, tune seven tines to
+the strip. Give each a round body and a short metallic ring at 3.013 times
+the frequency. The two sets of seven fit in fourteen additive layers.
+
+To make the A sound first, give it neighbours on either side, separated
+by 1/12.25 Hz at D4. Take a falling exponential minus a faster one for the
+hammer. Move it to the first stroke and use its cosine coefficients as
+signed weights. Put the F# seven sixteenths later by changing the weights
+around F#. Continue across all seven tines. Restore each layer's level
+with the square root of the sum of squared weights. The engine normalises
+each band separately.
+
+Now hold D4 for 12¼ beats. The waves add up into seven strikes. Hold the
+octave above for as long. Each spacing has doubled too. Seven strikes in
+half the time, then their mirror image because cosines are even. No sample
+or reverse switch. Pan the bodies down the keyboard and throw the short
+rings to alternate sides. To hear a chord instead, set every strike to
+the first time and trim 6 dB.
 
 ## 02 · Up the Downpipe · v3
 

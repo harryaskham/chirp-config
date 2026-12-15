@@ -1,6 +1,7 @@
 """The Rain Index, 01. A Drop Out of Place. Generate from the song's arithmetic."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -101,6 +102,73 @@ PADS = (
     "D5",
     "D#5",
 )
+
+
+# One D makes a wheel. Each tine has a ring of near neighbours.
+# Their amplitude differences encode a soft hammer in a cosine series.
+STEP = 7 / 4
+TURN = STEP * len(MELODY)
+BLOCK = ZIP - SHEET
+FOLD = BLOCK + TURN
+MIRROR = start_of("pool") - TURN
+SLOW = BLOCK - 2 * TURN
+RING = [
+    (SLOW, "D3", 2 * TURN),
+    (BLOCK, "D4", TURN),
+    (FOLD, "D5", TURN / 2),
+    (MIRROR, "D4,D5", TURN),
+]
+
+
+def tine_clock():
+    layers = []
+    half = TURN * 60 / BPM
+    root = 440 * 2 ** (-7 / 12)
+    for j, semi in enumerate((7, 4, 2, -1, -3, -5, 0)):
+        strike = (1 + j * STEP) * 60 / BPM - 0.066
+        for partial, weight, order in ((1, 1, 81), (3.013, 0.42, 65)):
+            centre = root * 2 ** (semi / 12) * partial
+            band = []
+            for k in range(-order, order + 1):
+                w = math.pi * k / half
+                # A decaying strike minus its short attack. The reflected
+                # attack plays backwards in the other half of the period.
+                fall = 5.8 if partial == 1 else 13
+                hammer = 1 / (fall + 1j * w) - 1 / (85 + 1j * w)
+                delay = complex(math.cos(w * strike), -math.sin(w * strike))
+                gain = (delay * hammer).real * weight / half
+                band.append([round((centre + k / (2 * half)) / root, 10), round(gain, 9)])
+            # Restore the band energy after the patch normalises its partials.
+            power = math.sqrt(sum(g * g for _, g in band))
+            # Pass the body down the keyboard and throw the much shorter
+            # metallic edge across it, alternating left and right.
+            pan = (3 - j) * 0.13 if partial == 1 else (-1) ** j * 0.79
+            layers.append({"type": "additive", "level": power, "partials": band, "pan": pan})
+    return {"synth": {"layers": layers, "amp": "a=24ms d=0s s=1 r=15ms"}, "play": {"gate": 1}}
+
+
+def keyboard(lanes):
+    # Keep the frame, lose the hat. On the return the second half
+    # of one held D5 turns back towards the first note of Pool.
+    for t, note, length in RING:
+        lanes["tines"].append((t, note, length, 0.81))
+    lanes["keys"][:] = [e for e in lanes["keys"] if not SLOW <= e[0] < BLOCK or e[1].count(",") > 1]
+    for name in ("hat", "keys"):
+        lanes[name][:] = [
+            e for e in lanes[name] if not BLOCK <= e[0] < ZIP and not MIRROR <= e[0] < MIRROR + TURN
+        ]
+    return {
+        "speed": {
+            "points": [
+                ["0b", 0],
+                [f"{BLOCK}b", 0],
+                [f"{FOLD}b", 1],
+                [f"{ZIP}b", 0],
+                [f"{MIRROR}b", 1],
+                [f"{MIRROR + TURN}b", 0],
+            ]
+        }
+    }
 
 
 def matrix():
@@ -438,6 +506,7 @@ def build_song():
         base += count * SHEET
     assert base == END
     travel = play_tape(lanes, bursts)
+    speed = keyboard(lanes)
     tracks = []
 
     def track(name, patch, gain, pan=0, room=None, fx=(), **extra):
@@ -586,6 +655,15 @@ def build_song():
         "play": {"gate": 1},
     }
     track("wheel", pads, 3.5, 0.54, -14, ["hp cutoff=107", "lp cutoff=4500"])
+    track(
+        "tines",
+        tine_clock(),
+        -4,
+        ride("auto.speed", 0.32, -0.56),
+        -16,
+        ["hp cutoff=86"],
+        auto=speed,
+    )
     assert not lanes
     return {
         "meta": {
