@@ -402,7 +402,26 @@ before the turn and takes a fresh one just after. See `procession` and
 `shoes` in the generator. For comparison drop each bus to −120 dB after
 its effects, keeping the dry strikes in place.
 
-## 09 · The Negative of Rain · v4
+## 09 · The Negative of Rain · v5
+
+**The radio · v5.** Tune two receivers to 96 Hz. Send the frozen piano
+to one and the hanging gong to the other. On each use a Bode shifter
+to subtract the difference between the string you want and 96 Hz.
+Alternate the strings at the piano, the two strokes C#3 and B2 at the
+gong. Use three band-passes in series at 96 Hz, Q 28. Before them
+trim the piano by 68 dB and the gong by 61 dB to allow for their gain.
+
+One stop now fits the whole tune. At 48 kHz, 250 samples are half a
+cycle at 96 Hz. On the piano receiver put that delay half wet without
+feedback as the gong strikes. Open it again before the next beat. Sum
+the two receivers. Restore the four pitches with one more shifter.
+Slide into the next one over the last 0.15 beat. Keep the metal of the
+original strokes in the hall.
+
+To check who plays what, remove the last shift: both players should
+hover around 96 Hz. Add 8 Hz instead and the tune moves 8 Hz, not
+a fixed musical interval. Bypass the stop and the two fight for the
+same note on every third beat.
 
 **Lantern.** Send the gong to a high-pass at 65 Hz and two low-passes at
 155 and 162 Hz. Capture the filtered strikes with rollscore, dry at zero.

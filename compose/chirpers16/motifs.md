@@ -435,15 +435,26 @@ right. Give each clap as many hat strokes as there are strides in its gap.
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
 
-## 09 · The Negative of Rain · v4
+## 09 · The Negative of Rain · v5
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
 decay. After four bars of bare intervals, let the middle of the chord develop.
 
+**The radio · v5.** Carry the last four knocks of One Stair Missing
+through the cut. Play them an octave lower: F#3 E3 B2 C#3, once a beat.
+Five turns against four bars. Find the tune in the frozen piano. At 0:02.50
+let a gong take the C#. Give it every third note from there. Two players
+can share the line because one reads it forwards and the other backwards:
+C#3 B2 E3 F#3. The glass above them drops E5 C#5 B4 G#4, one per bar.
+
+At 0:16.67 turn the radio off. The gong carries on at the same pace,
+but now it has two notes instead of four. Listen for the same four
+knocks on the left just before the mirror.
+
 **Exposure.** Capture the piano after ¾ of a beat, alternating ⅞ and 1¼ beats
-in the drum passages. From 3:20 the shutter opens a beat earlier. At 0:35 a
-hanging gong starts counting every three beats. Listen for it under the changes
+in the drum passages. From 3:20 the shutter opens a beat earlier. At 0:35 the
+second gong takes over the three-beat count. Listen for it under the changes
 of metre implied by the bass. A hull drum follows it 1/16 of a beat late
 in the drum passages. At the wide mirror, give the gong two bars without it.
 

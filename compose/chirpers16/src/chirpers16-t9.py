@@ -273,6 +273,97 @@ def notches(name):
     return patch, fx, auto
 
 
+# A narrow receiver on the piano. Tune one string of the dyad down
+# to 96 Hz, reject its neighbour, then bring the strand back at the
+# pitch of the last four knocks of One Stair Missing, an octave lower.
+def radio(parts):
+    keys = ((56, 59), (56, 59), (56, 64), (54, 61))
+    rail = (54, 52, 47, 49)
+    pick = []
+    air = []
+    blank = [["0b", 0]]
+    drift = []
+
+    def hz(n):
+        return 440 * 2 ** ((n - 69) / 12)
+
+    for i, pair in enumerate(keys):
+        for j in range(BAR):
+            t = i * BAR + j
+            source = hz(pair[(i + j) % 2])
+            dest = hz(rail[t % 4])
+            if t and t % 3 == 0:
+                blank.extend(
+                    [
+                        [f"{t - 0.16:g}b", 0],
+                        [f"{t - 0.025:g}b", 1],
+                        [f"{t + 0.77:g}b", 1],
+                        [f"{t + 0.95:g}b", 0],
+                    ]
+                )
+            drift.extend([[f"{t}b", t % 2], [f"{t + 0.62:g}b", t % 2]])
+            for points, value in ((pick, 96 - source), (air, dest - 96)):
+                points.extend([[f"{t}b", value], [f"{t + 0.85:g}b", value]])
+    ring = parts["reply"]
+    ring["auto"] = {"receive": {"points": [["0b", 1], ["19.72b", 1], ["20b", 0]]}}
+    ring["sends"]["coil"] = ride("receive", "-100dB", 100)
+    film = parts["film"]
+    film["auto"]["receive"] = {"points": [["0b", 1], ["19.72b", 1], ["20b", 0]]}
+    film["sends"]["dial"] = ride("receive", "-100dB", 100)
+
+    # Mix both with a local oscillator, then select the same narrow band.
+    # Pressure on each five-beat phrase comes after the two radios join.
+    def feeder(source, pad, extra):
+        return {
+            "auto": {"tune": {"points": [[t, (v + 240) / 240] for t, v in source]}, **extra},
+            "fx": [
+                "width width=0",
+                {"type": "freqshift", "kind": "bode", "shift": ride("tune", -240, 240), "mix": 1},
+                f"gain gain={pad}dB",
+                *["bp cutoff=96 q=28"] * 3,
+            ],
+            "out": "voice",
+            "gain": "0dB",
+        }
+
+    hand = []
+    for t in range(3, 20, 3):
+        carrier = hz(47 + 2 * ((t // 3) % 2))
+        hand.extend([[f"{t - 0.35:g}b", 96 - carrier], [f"{t + 1:g}b", 96 - carrier]])
+    coil = feeder(hand, -61, {})
+    dial = feeder(pick, -68, {"blank": {"points": blank}})
+    # Stop the piano at the intermediate frequency. The same half-period
+    # erases all six notes, even though the two sides change pitch.
+    dial["fx"].append(
+        {
+            "type": "delay",
+            "time": f"{250.5 / 48:.8f}ms",
+            "feedback": 0,
+            "mix": ride("blank", 0, 0.5),
+        }
+    )
+    lift = []
+    for t, level in enumerate((0, 4, 3, 3, 10, 3, 3, 3, 7, 5, 8, 7, 6, 9, 2, 4, 6, 5, 4, 5)):
+        lift.extend([[f"{t}b", level / 10], [f"{t + 0.8:g}b", level / 10]])
+    voice = {
+        "auto": {
+            "panorama": {"points": drift},
+            "lift": {"points": lift},
+            "shut": {"points": [["0b", 1], ["19.72b", 1], ["20b", 0]]},
+            "play": {"points": [[t, v / 100] for t, v in air]},
+        },
+        "fx": [
+            {"type": "gain", "gain": ride("shut", "-100dB", 100)},
+            {"type": "gain", "gain": ride("lift", "-3dB", 10)},
+            {"type": "freqshift", "kind": "bode", "shift": ride("play", 0, 100), "mix": 1},
+            "hp cutoff=90",
+            "lp cutoff=1200",
+        ],
+        "pan": ride("panorama", -0.36, 0.72),
+    }
+    return {"dial": dial, "coil": coil, "voice": voice}
+
+
 def build_song():
     lanes = defaultdict(list)
     freeze = []
@@ -612,6 +703,11 @@ def build_song():
     for k in ("strip", "plate"):
         patch, fx, auto = notches(k)
         part(k, patch, -18 if k == "strip" else -21, 0, -24, fx, auto)
+    # The gong plays two notes. On the dial you get four in reverse order.
+    for t in range(3, 42, 3):
+        pitch = ("B2", "C#3")[(t // 3) % 2]
+        play("reply", t, pitch, 0.55, 0.64 if t < 20 else 0.47)
+    part("reply", "nias-aramba", -8, -0.21, -13, ["hp cutoff=88", "lp cutoff=3350"])
     assert not lanes
     return {
         "meta": {
@@ -626,6 +722,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "4s",
         "buses": {
+            **radio({t["name"]: t for t in tracks}),
             "lens": lens(),
             "lantern": lantern(),
             "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]},
