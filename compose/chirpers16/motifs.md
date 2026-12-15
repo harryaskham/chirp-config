@@ -199,7 +199,7 @@ the C beats 40. They meet every 13 and 10 pulses. Leave out the hats
 and chain until 2:40, then let them play against the fifth on the way
 into the dance.
 
-## 06 · Between Wipes · v2
+## 06 · Between Wipes · v3
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -217,6 +217,23 @@ closes C Bb G Eb D into shorter gaps, then opens it backwards.
 change return. Meet in the centre and play the sixteen notes in quarters,
 without the motor. Open out to the sides. The right hand answers an octave
 lower and drags by 8, 12, 24 then 6 ticks, with 48 to a quarter.
+
+**The shrinking tunnel · v3.** Four sweeps take thirteen beats. At 1:54.67
+play the sixteen notes of Handle again in that time, against the dragging
+answer. Put eight ticks between hands and five back, counting eight per
+beat here. At 2:03.33 hold G Bb D F for the three beats left over, one
+note coming in every half beat.
+
+At 2:05.33 the answer loses its drag and takes eight beats. Read the notes
+in the opposite order each time, in five beats, then three, two and one.
+Keep all sixteen attacks. Leave the last beat to the decay.
+
+**Weather.** Five drops announce the gear change. Leave a hole around
+the first kick at 1:18, including the second half of its bass note.
+Pass the lead between the hands every four sweeps. Bring the right hand
+closer going into the tunnel. One drop breaks the spell at 1:50.93.
+Spread eight and then thirteen drops over thirteen beats each. Put
+twenty-one in twelve beats to catch the end of the shrinking answer.
 
 **Restart.** Five tries to catch. At 2:18.67 swap the two phrases and move the
 squeak to the return stroke. The horn doubles long notes an octave down from

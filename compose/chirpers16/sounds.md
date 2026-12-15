@@ -92,7 +92,7 @@ Count each sweep from the wiper stroke. The odd group enters one step
 later. Repeat the last attack at step 39 and give it one step. Send the
 cuts through a short plate into the horns.
 
-## 06 · Between Wipes · v2
+## 06 · Between Wipes · v3
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -106,6 +106,30 @@ together, then fan the dry pair out. For a control, key both vocoders from
 `hub` instead. The kick is absent both at the gear change and in the tunnel.
 That key change takes the melody out of the first gap but leaves it in the
 second. To remove the pair from both, use `--mute left --mute right`.
+
+**Pass the recording on · v3.** Give each reed its own send, `arch` or
+`vault`. Capture after the vocoder. In the tunnel the vocoder is dry.
+Collapse the capture to mono, then swap sides for Handle. For the answer
+read the right hand at double speed up an octave. Place the cuts on the
+half beat, taking the audio from the late attacks. No grid correction
+to the player's part.
+
+Each further insert reads the previous insert's output. Take the front
+of each note, reverse the order and tighten the spacing. Do not reverse
+the sound. Leave the dry path on after the first insert so each generation
+gets through. Zero the gesture levels of the five-beat version and the
+three, two and one vanish too.
+
+**The held chord.** Use the same 20 ms trick as One Stair Missing on the
+four strokes at beats 172, 173 plus a sixth, 174 and 181 plus a sixth.
+G4 Bb3 D5 F3. Raise the second and fourth an octave. The last head enters
+a beat and a half after the first. Close the four together.
+
+**Rain from one hat.** On `mist`, steal an open hat before the gear change
+and one before the tunnel. Switch between forward and reverse at different
+speeds. In the tunnel leave the last drop in each group intact as the
+source of the next group. Filter above 5.4 kHz and put it through a short
+plate. The drummer need not play inside the tunnel.
 
 ## 07 · Pascal in the Gutters · v3
 

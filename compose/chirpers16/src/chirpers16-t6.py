@@ -157,6 +157,143 @@ def score(events):
     return " ".join(words)
 
 
+def fold_tunnel(lanes, hand):
+    # A sweep is eight sixteenths out and five back. Start a new
+    # clock as soon as the two reeds have played the handle in quarters.
+    start = BRIDGE * SCENE
+    split = start + 4 * BAR
+    turn = split + 4 * BAR
+    pool = []
+    for name in ("left", "right"):
+        pool.extend(e for e in lanes[name] if start <= e[0] < turn)
+    pool.sort()
+    assert len(pool) == 32
+
+    def fold(at, src, span, speed, pan, level):
+        return {
+            "at": f"{at:.9f}b",
+            "from": f"{src:.9f}b",
+            "len": f"{span:.9f}b",
+            "speed": speed,
+            "pitch": 12 if speed == 2 else 0,
+            "pan": pan,
+            "level": level,
+            "fade": "6ms",
+        }
+
+    heads = []
+    for i, (tick, _, length, _) in enumerate(pool):
+        if i % 2 != hand:
+            continue
+        side = 1 if i % 2 else -1
+        if tick < split:
+            # Eight pairs. Put the same eight-to-five gaps inside each.
+            pair = i // 2
+            t = split / Q + (pair * SPAN + (8 if i % 2 else 0)) / 8
+            heads.append(fold(t, tick / Q, 0.39 if i % 2 else 0.65, 1, -side * 0.9, 1.17))
+        else:
+            # Undo the right player's human delay and octave. Keep the
+            # shortened gates.
+            up = i % 2
+            speed = 2 if up else 1
+            t = turn / Q + (i - 16) / 2
+            heads.append(
+                fold(
+                    t,
+                    tick / Q,
+                    min(0.43, length / Q / speed),
+                    speed,
+                    side * 0.92,
+                    1.86 if hand else 1.36,
+                )
+            )
+    # In the three beats that remain, a Gm7 rises out of the answer.
+    # The head moves back a whole number of cycles every 20 ms, so
+    # the reed holds its pitch while the air inside it slows down.
+    for j, index in enumerate((0, 1, 2, 9)):
+        if index % 2 != hand:
+            continue
+        tick, note, _, _ = pool[16 + index]
+        source = {"G4": 392, "Bb3": 233.082, "D5": 587.33, "F3": 174.614}[note]
+        goal = source * (2 if hand else 1)
+        speed = (goal % 50) / source
+        span = 3 - j / 2
+        sustain = fold(turn / Q - span, tick / Q + 0.11, span - 0.08, speed, (j - 1.5) * 0.5, 1.2)
+        sustain.update(pitch=12 if hand else 0, fade="85ms")
+        heads.append(sustain)
+    chain = ["width width=0", {"type": "rollscore", "dry": 0, "gestures": heads}]
+    # Every crop below reads the output of the previous pair of heads.
+    # Play all sixteen attacks in less and less time, alternating direction.
+    prev = turn / Q
+    span = 8
+    for reverse, beats in enumerate((5, 3, 2, 1), 1):
+        heads = []
+        for i in range(16):
+            if (i + reverse) % 2 != hand:
+                continue
+            at = prev + span + i * beats / 16
+            source = prev + (15 - i) * span / 16
+            heads.append(fold(at, source, beats / 16 * 0.86, 1, 0, 1.1))
+        chain.append({"type": "rollscore", "dry": 1, "gestures": heads})
+        prev += span
+        span = beats
+    assert prev + span + 1 == RETURN * SCENE / Q
+    chain.extend(["hp cutoff=140", "lp cutoff=4900"])
+    return {"fx": chain}
+
+
+def drops(lanes):
+    # Catch the open hat before the tunnel and leave the drummer outside.
+    # Each flight inherits the last drop of the preceding flight.
+    start = BRIDGE * SCENE / Q
+    source = max(t / Q for t, k, _, _ in lanes["dust"] if k == "oh" and t / Q < start)
+    fx = ["width width=0"]
+    for generation, count in enumerate((5, 8, 13, 21)):
+        at = start + generation * SPAN
+        drops = []
+        for j in range(count):
+            donor = j == count - 1
+            # Two tips of the same leaf: down from one edge or back
+            # towards the other. The centre drop stays intact.
+            reverse = j % 2 and not donor
+            tilt = (j * 5 % 13) - 6 if not donor else 0
+            rate = 2 ** (tilt / 12)
+            offset = 0.133 if reverse else 0
+            duration = 0.14 if donor else 0.09 / rate
+            drops.append(
+                {
+                    "at": f"{at + j * (SPAN - (generation == 3)) / count:.9f}b",
+                    "from": f"{source + offset:.9f}b",
+                    "len": f"{duration:.9f}b",
+                    "pitch": tilt,
+                    "speed": -rate if reverse else rate,
+                    "level": 1 if donor else 0.86,
+                    "pan": 0 if donor else 0.94 if reverse else -0.94,
+                    "fade": "4ms",
+                }
+            )
+        source = float(drops[-1]["at"][:-1])
+        if not generation:
+            # Give the five tips to the gear change. Let the reeds meet
+            # in still air. One drop near the end recalls the five.
+            early = GEAR * SCENE / Q
+            hat = max(t / Q for t, k, _, _ in lanes["dust"] if k == "oh" and t / Q < early)
+            donor = drops[-1]
+            drops = [
+                {
+                    **e,
+                    "at": f"{early + j * SPAN / count:.9f}b",
+                    "from": f"{hat + (0.133 if e['speed'] < 0 else 0):.9f}b",
+                }
+                for j, e in enumerate(drops)
+            ] + [donor]
+        fx.append({"type": "rollscore", "dry": int(generation > 0), "gestures": drops})
+    fx.extend(
+        ["hp cutoff=5400", "reverb kind=plate decay=0.64s mix=0.36 predelay=12ms", "gain gain=1dB"]
+    )
+    return {"fx": fx}
+
+
 def build():
     lanes = defaultdict(list)
     for row, scene in enumerate(SCENES):
@@ -351,6 +488,15 @@ def build():
                 for j in range(6):
                     add("snap", limit - 24 + 4 * j, "rs", 3, 0.23 + 0.084 * j)
     sing(lanes)
+    mist = drops(lanes)
+    passage = {name: fold_tunnel(lanes, i) for i, name in enumerate(("arch", "vault"))}
+    # Bare upstroke. The first hat waits for the new bass to speak.
+    hit = GEAR * SCENE + 4 * SPAN * TICK
+    for name in ("dust", "squeak", "reset"):
+        lanes[name][:] = [n for n in lanes[name] if not hit - Q <= n[0] < hit + Q]
+    # Shorten the bass just after the first bare kick. A half-beat of
+    # air, then the answering note takes the weight.
+    lanes["sump"] = [(t, n, 19 if t == hit + 1 else span, v) for t, n, span, v in lanes["sump"]]
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -599,7 +745,29 @@ def build():
             ]
         )
         tr["fx"].append({"type": "gain", "gain": move("call", "-2dB", 4.4)})
+        # Four motor turns are thirteen beats. Pass the foreground
+        # between hands every four turns; reverse the lead at restart.
+        weight = [(0, 0), (a + 3 * BAR, 0)]
+        for scene, lead in ((a, "left"), (c, "right")):
+            if scene == c:
+                weight.append((scene - Q, 0))
+            for group in range(int(scene == a), 4):
+                open_at = scene + group * SPAN * Q
+                close_at = open_at + SPAN * Q
+                pressure = 1 if (name == lead) == (group % 2 == 0) else 0.61
+                weight.extend([(open_at, pressure), (close_at - Q, pressure)])
+            weight.append((scene + SCENE, 0))
+        weight.append((END, 0))
+        tr["auto"]["weight"] = curve(weight)
+        tr["fx"].append({"type": "gain", "gain": move("weight", "0dB", 8.5)})
+        tr["sends"]["arch" if name == "left" else "vault"] = "0dB"
+    near = by_name["right"]
+    near["auto"]["near"] = curve(
+        [(0, 0), (b - 5 * BAR, 0), (b - BAR, 1), (b, 1), (b + Q, 0), (END, 0)]
+    )
+    near["fx"].append({"type": "gain", "gain": move("near", "0dB", 3.6)})
     by_name["dust"]["pan"] = 0.13
+    by_name["dust"]["sends"] = {"mist": "0dB"}
     by_name["sump"]["fx"] += ["filter kind=peak cutoff=117Hz q=1.3 gain=2dB"]
     assert not lanes
     return {
@@ -616,6 +784,8 @@ def build():
         "ceiling": "-1.2dB",
         "tracks": tracks,
         "buses": {
+            **passage,
+            "mist": mist,
             "road": {
                 "fx": [
                     "hp cutoff=310",
