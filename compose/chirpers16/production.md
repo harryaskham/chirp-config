@@ -19,6 +19,12 @@ Use the live engine now. Read its existing `sample`, `cloud`, `morph`, `pvoc`, `
 
 Use your own original prints, same seed. Include the lead-in and consequence. `--b-at` moves the second input cue when the form changed. `stereo.wav` is A then B in random order with a half-second gap; open `key.json` after comparing. `mono.wav` and `small.wav` preserve the same trims and order. Small is a 250 Hz–6 kHz mono stress test, not a handset emulator. The receipt includes peak-to-loudness and low-band fold loss. Do not normalize the two halves again. Use `listen.py ask … --ab 'A|B=/tmp/unique-pair/stereo.wav'` for an ear question on an enabled album, or give eco the pair, the cue, versions and one short question. Keep writing. Mark measurements as such.
 
+## All ten at v3 — 15 Dec, c6b195e48
+
+Compared with the earlier snapshot below, the ten songs now use 33 buses rather than 10. Track strips declaring automation went from 13/161 to 61/195. Six songs read back live audio with Rollscore. These counts describe the wiring, not the quality. On the archived prints (all ten song files matched this commit), `tools/printspace.py` puts the median swing in stereo width within a track at 8.0 dB, up from 6.2 dB (P90−P10 of side/mid, active 3 s windows). On One Stair Missing that swing went from 4.2 to 9.0 dB. Compare 0:33 with 3:09. The range of high-band widths **between** tracks remains fairly tight: −10.4 to −4.2 dB. Different prints and seeds, not a controlled effect comparison.
+
+All ten master chains still end in gain → limiter. Does an alternative master preserve the next attack or let the return ring more clearly? Try an equal-loudness comparison at the end of a busy section and again on the quietest passage. Keep the simpler chain if it wins.
+
 ## Where the first ten prints agree too much
 
 As of `aa8849b5a` (t1/3/5/7 v2; others v1), all ten songs declare one bus: high-pass into reverb. All ten written master strips end in gain into limiter. Thirteen of 161 track strips declare `auto` (not a count of all modulation). There are other ways to build a record.
