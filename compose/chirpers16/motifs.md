@@ -100,7 +100,7 @@ step 8 every other turn. Five high cuts use Up the Downpipe's shrinking gaps;
 the gaps widen on the return. Refund in C minor: the piano hands G4 Bb4 C5 G4
 to the first four notes of Umbrella Exchange.
 
-## 05 · Umbrella Exchange · v1
+## 05 · Umbrella Exchange · v2
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -118,6 +118,18 @@ crossings. The full acceleration starts at 1:40 and again at 2:53.33.
 **Stop light.** The opener's fall becomes G4 Eb4 D4 Bb3 Ab3 on a muted trumpet at
 1:20. Keep the original 0, ¾, 2, 3½, 4¼ beat spacing. A second horn holds through
 the short bar; the two leads wait for the light to change.
+
+**On green · v2.** Give the second horn the lead through the lights. Its three
+lines are G3 Bb3 C4 A3 G3 | C4 D4 Eb4 G4 F4 | Eb4 G4 C5 Bb4 A4. Hold the middle
+note across the change to 5/8. The trumpet marks the gaps in the last two lines.
+The horn gives its A4 to the left synth at 1:40.
+
+**Two clocks · v2.** At 1:20 try four sweeps of the wipers from Between Wipes.
+On the slower clock (90 bpm) count thirteen sixteenths: a block on 0 and 5, a
+reed on 8. At 2:06.67 start again. Forty sweeps take the same time as thirteen
+crossings at 117. Listen left from 3:30.26: G4 Bb4 C5 G4, the piano's last four
+notes on track 4 and the vibraphone's first four on track 6. The right pluck
+fills in Eb4 D4 Bb4.
 
 ## 06 · Between Wipes · v1
 

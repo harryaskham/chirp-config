@@ -66,6 +66,21 @@ def build_song():
     def play(name, at, note, duration, velocity):
         lanes[name].append((at, note, duration, velocity))
 
+    # Let the car start before the exchange ends. The next song's quarter lasts
+    # 1.3 of ours. Forty sweeps of thirteen sixteenths fit thirteen crossings.
+    wiper = BPM / 90 / 4
+    seam = END - 13 * STRIDE
+    assert 40 * 13 * wiper == 13 * STRIDE
+
+    def sweep(origin, cycle):
+        t = origin + cycle * 13 * wiper
+        strength = 0.82 if not cycle % 4 else 0.62
+        play("open", t, "G3", 0.47, strength)
+        play("open", t + 5 * wiper, "Bb3", 0.16, 0.45)
+        play("shut", t + 8 * wiper, "D3", 0.61, strength)
+
+    for cycle in range(40):
+        sweep(seam, cycle)
     step = 0
     for section, count, harmony, colour in FORM:
         for row in range(count):
@@ -75,7 +90,13 @@ def build_song():
             full = section in ("trade", "run", "dance")
             mirror = section in ("turn", "dance")
             melody = SUN if section == "run" else REPLY if row % 3 == 1 and not sparse else HOOK
-            if section in ("lights", "wait", "turn", "home"):
+            if section == "home":
+                # Bring out the four notes shared with the pieces on either side.
+                melody = (*HOOK[:2], "G4 Eb4 Bb4", "D4 C5 Bb4 G4")
+            if section == "lights" and not row:
+                for cycle in range(4):
+                    sweep(start, cycle)
+            if section in ("lights", "wait", "turn", "home") and not (section == "lights" and row):
                 # The umbrella shuts. A trumpet answers the opener in the space left behind.
                 for i, pitch in enumerate(FALL):
                     off = (0, 0.75, 2, 3.5, 4.25)[i]
@@ -89,15 +110,32 @@ def build_song():
                         0.68 + 0.11 * (i == 0),
                     )
             if section in ("lights", "turn", "run"):
-                # A real counter-line, the long notes tie across the hinge.
-                for dt, note, hold in (
-                    (0.5, "G3", 2.6),
-                    (3.75, "Bb3", 1.1),
-                    (5.25, "C4", 2.8),
-                    (8.5, "A3", 1.35),
-                    (10.25, "G3", 2.1),
+                # Invert the falling trumpet with the second horn. On green it
+                # reaches above the lead and hands the A natural into the run.
+                notes = ("G3", "Bb3", "C4", "A3", "G3")
+                if section == "lights":
+                    notes = (
+                        notes,
+                        ("C4", "D4", "Eb4", "G4", "F4"),
+                        ("Eb4", "G4", "C5", "Bb4", "A4"),
+                    )[row]
+                for note, (dt, hold) in zip(
+                    notes,
+                    (
+                        (0.5, 2.6),
+                        (3.75, 1.1),
+                        (5.25, 2.8),
+                        (8.5, 1.35),
+                        (10.25, 2.1),
+                    ),
+                    strict=True,
                 ):
-                    play("lining", start + dt, note, hold, 0.64)
+                    play("lining", start + dt, note, hold, 0.73 if section == "lights" else 0.59)
+                if section == "lights" and row:
+                    for dt, pitch in zip(
+                        (0.125, 3.25, 5, 8.25, 10), ("C4", "D4", "Eb4", "F4", "G4"), strict=True
+                    ):
+                        play("signal", start + dt, pitch, 0.23, 0.54)
             if full or section == "walk":
                 # A five-sixteenth spring runs through all four meters.
                 for tick in range(int(STRIDE * 4)):
@@ -257,8 +295,10 @@ def build_song():
             "filters": ["lp cutoff=215 q=0.7"],
         }
     }
+    part("open", "yami-vakong", -3, -0.39, -13, ["hp cutoff=190", "lp cutoff=3000"])
+    part("shut", "nias-druri", -7.5, 0.4, -12, ["hp cutoff=155", "lp cutoff=3650"])
     part("yellow", "acid-sh101", -7, -0.25, -15, ["hp cutoff=175", "lp cutoff=4250"])
-    part("blue", pick, -11.5, 0.28, -13, ["hp cutoff=175"], "lamp")
+    part("blue", pick, -10.5, 0.28, -13, ["hp cutoff=175"], "lamp")
     # A small pitch-following brass signal; the delayed notes fit inside the answering bars.
     signal = {
         "synth": {
@@ -283,7 +323,7 @@ def build_song():
     part(
         "signal",
         signal,
-        -1,
+        1,
         0.08,
         -10,
         [
@@ -292,7 +332,7 @@ def build_song():
             "delay time=3/16 feedback=0.28 mix=0.27 ping_pong=true tone=2180",
         ],
     )
-    part("lining", "selkup-parang", -12, -0.10, -11, ["hp cutoff=166", "lp cutoff=2700"])
+    part("lining", "selkup-parang", -11, -0.10, -11, ["hp cutoff=166", "lp cutoff=2700"])
     part("roof", "bellows-air-organ", -11, 0.09, -16, ["hp cutoff=157", "lp cutoff=2150"], "sw")
     part("door", "bellows-air-clavichord", -11, -0.08, -14, ["hp cutoff=165"], "beb")
     part(
@@ -307,7 +347,7 @@ def build_song():
     part("rubber", "acid-reese", -4, fx=["hp cutoff=68", "lp cutoff=960"])
     part("kick", "909", -2)
     part("snap", "909", 4, -0.07, -13)
-    part("tick", "909", 11, 0.17, fx=["lp cutoff=14200"])
+    part("tick", "909", 9.5, 0.17, fx=["lp cutoff=9900"])
     part("spring", "dub-spring-bongo", -12, 0.24, -14, ["hp cutoff=270", "lp cutoff=1150"])
     part(
         "zip",
@@ -318,7 +358,7 @@ def build_song():
         ["glitchbox kind=tensor activity=0.83 size=0.15 tone=0.66 pitch=0.71 spread=0.78 mix=0.41"],
     )
     part("frame", "chamorro-haggan", -4, -0.25, -15, ["hp cutoff=110"])
-    part("chain", "makonde-njuga", -9.5, 0.18, -14, ["hp cutoff=2150", "lp cutoff=12800"])
+    part("chain", "makonde-njuga", -12, 0.18, -14, ["hp cutoff=2150", "lp cutoff=10200"])
     paper = {
         "synth": {
             "layers": [{"type": "noise", "color": "white", "level": 0.48}],
@@ -347,9 +387,10 @@ def build_song():
             "fx": [
                 "hp cutoff=26",
                 "filter kind=lowshelf cutoff=125Hz gain=2.2dB",
-                "filter kind=peak cutoff=590Hz q=0.8 gain=-3dB",
-                "filter kind=peak cutoff=1410Hz q=2 gain=-4dB",
-                "filter kind=highshelf cutoff=6850Hz gain=1.5dB",
+                "filter kind=peak cutoff=420Hz q=1.1 gain=-4.4dB",
+                "filter kind=peak cutoff=1410Hz q=2 gain=-4.8dB",
+                "filter kind=peak cutoff=2540Hz q=1.8 gain=-1.8dB",
+                "filter kind=highshelf cutoff=6650Hz gain=1dB",
                 "gain gain=9dB",
                 "limiter ceiling=-1.3dB release=84ms",
             ]
