@@ -323,7 +323,7 @@ first climbs a third below it. The other goes the opposite way.
 Keep the voices out of the hall. As the five low notes approach,
 dip the scrape, horn and pad by 6.5 dB at 1.92 kHz.
 
-## 08 · One Stair Missing · v3
+## 08 · One Stair Missing · v4
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -338,6 +338,26 @@ through tape. Let the dry thumb push that return down 12 dB. Bring the dry
 voice forward as the chord folds up. For a solo on pin 901887e0 include the
 inner track as well: `--solo wake --solo iron`. To hear what the bar loses,
 use `--mute clack --mute wake --mute choir --mute swell` on the full song.
+
+**The missing fundamental · v4.** On `well`, take F1 from the start of
+each of the first two flights. Pass it twice through a narrow band at
+43.65 Hz. For a missing note two octaves below the rail at frequency f,
+read the filtered bass at f/2. Multiply by a sine at (n + ½) × f.
+The pair that comes out is n × f and (n + 1) × f. Move n through
+1 3 6 8 6 7 8 11 | 10 11 7 8 9 6 5 1. The two lines move in the same
+direction even when the bass goes the other way. Keep the carrier steady
+on each step. Switch during the gap between reads.
+
+On `cellar`, take the F1 six strides before the turn. Read all sixteen
+pairs from it in reverse order. Rectify the pair with an octave folder,
+then low-pass twice at 198 Hz. That brings f out as a real bass note.
+Raise the carrier by a fifth of its frequency: the pair moves but its
+spacing stays put. Raise F1 to F#1 instead: the centre stays put and
+the bass goes up a semitone.
+
+Make room at the second gap by pulling the kick and iron parts back.
+At the slow chord carve 355 Hz out of the four sustaining heads. Narrow
+the hall return over the last two beats of the song.
 
 **Catch a live chord · v3.** On the rail send, play the actual strike through
 three overlapping heads on `echo`. The second opens on E4. The third runs

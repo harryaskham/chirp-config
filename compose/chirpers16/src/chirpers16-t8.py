@@ -1,6 +1,7 @@
 """The Rain Index, 08. One Stair Missing — two staircases in the same space."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -274,6 +275,122 @@ def shoes(parts):
     }
 
 
+def flight_curve(points):
+    return {"points": [[f"{u:.7f}b", v] for u, v in points]}
+
+
+def ride(name, base, depth):
+    return {"value": base, "mod": [{"src": "auto." + name, "amount": depth}]}
+
+
+def forecast(parts, absent, below=False):
+    holes = [i * STEP for i in range(32) if i * STEP not in {x[0] for x in parts["rail"]}]
+    # Take the bass out from under both gaps. The two F1s at the
+    # doors become two sets of eight answers, one per old stride.
+    if not below:
+        for name in ("floor", "bed", "negative"):
+            parts[name][:] = [
+                x for x in parts[name] if not any(h - 1 <= x[0] < h + 8 * STRIDE for h in holes)
+            ]
+    root = 440 * 2 ** ((pitch("F1") - 9) / 12)
+    heads = []
+    carrier = [(0, 0)]
+    # Each read is an octave below the implied bass. The two products
+    # of the ring are adjacent members of its harmonic series.
+    pivot = TURN + FLIGHT / 2
+    # At the turn, read the F1 six strides before the landing. Rectify the
+    # pair to expose its spacing. Let that take the place of the old sub.
+    if below:
+        parts["floor"][:] = [x for x in parts["floor"] if not pivot <= x[0] < pivot + FLIGHT / 2]
+    for i in reversed(range(16)) if below else range(16):
+        key = absent[i]
+        start = pivot + (15 - i) * STRIDE if below else holes[i // 8] + (i % 8) * STRIDE
+        semi = pitch(key) - 36 - pitch("F1")
+        speed = 2 ** (semi / 12)
+        # Take two flights in the same time. The bass doubles back,
+        # but both bright tones have to go up, then both have to go down.
+        ranks = (1, 3, 6, 8, 6, 7, 8, 11, 10, 11, 7, 8, 9, 6, 5, 1)
+        rank = ranks[i]
+        f = 2 * root * speed
+        hz = f * (rank + 0.5)
+        value = math.log2(hz / 80) / 5
+        carrier.extend([(start - 0.03, value), (start + 1.08, value)])
+        reach = min(i, 15 - i) / 7
+        pos = (1 if i % 2 else -1) * 0.61 * reach
+        gain = (1.56 - 0.3 * reach) * (1 if i < 8 else 1.08)
+        if i in (0, 15):
+            gain = 1.19
+        if i in (8, 9):
+            gain = 1.78
+        if below:
+            heads.append(cut(start, pivot - 6 * STRIDE + 0.48, 1.035, semi, speed, 1.65, 0, 31))
+            continue
+        heads.append(
+            cut(
+                start,
+                i // 8 * FLIGHT + 0.62,
+                1.04,
+                semi,
+                speed,
+                gain,
+                pos,
+                44,
+            )
+        )
+    return {
+        "auto": {"lift": flight_curve(carrier)},
+        "fx": [
+            "filter kind=bp cutoff=43.65Hz q=6",
+            "filter kind=bp cutoff=43.65Hz q=6",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            {"type": "ring", "freq": ride("lift", 80, 5), "mix": 1},
+            "hp cutoff=55",
+            "gain gain=-26dB",
+            *(
+                [
+                    "wavefold kind=octave folds=0.05 symmetry=0 spread=0 mix=1",
+                    "hp cutoff=51",
+                    "lp cutoff=198",
+                    "lp cutoff=198",
+                    "gain gain=2dB",
+                ]
+                if below
+                else []
+            ),
+        ],
+    }
+
+
+def balance_steps(tracks):
+    voices = {tr["name"]: tr for tr in tracks}
+    voices["floor"].setdefault("sends", {})["well"] = "0dB"
+    voices["floor"]["sends"]["cellar"] = "0dB"
+    for name in ("boot", "wake", "choir", "swell", "floor"):
+        tr = voices[name]
+        tr.setdefault("auto", {})["hush"] = flight_curve(
+            [(0, 0), (51.45, 0), (51.75, 1), (54, 1), (54.34, 0)]
+        )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": ride("hush", "0dB", -7.5)})
+    for name in ("wake", "choir", "swell", "rail"):
+        tr = voices[name]
+        tr["auto"]["stone"] = flight_curve([(0, 0), (359, 0), (360, 1), (396, 1), (397, 0)])
+        tr["fx"].append(
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 355,
+                "q": 1.2,
+                "gain": ride("stone", "0dB", -3.4),
+            }
+        )
+    for name in ("boot", "floor", "left", "right"):
+        tr = voices[name]
+        tr.setdefault("auto", {})["top"] = flight_curve(
+            [(0, 0), (521.75, 0), (522, 1), (539.72, 1), (540, 0)]
+        )
+        tr.setdefault("fx", []).append({"type": "gain", "gain": ride("top", "0dB", -2.5)})
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -437,7 +554,9 @@ def build_song():
                         shift = lean * (1 if half else 0.72) if k % 2 else 0
                         play("dust", t + k / 2 + shift, "C5", 0.136, 0.63 if k % 2 else 0.42)
     remember(parts, play)
+    well = forecast(parts, absent)
     lost = procession(parts, absent)
+    cellar = forecast(parts, absent, below=True)
     shoes_bus = shoes(parts)
     tracks = []
 
@@ -651,6 +770,7 @@ def build_song():
         lane["fx"].append(
             {"type": "gain", "gain": {"value": "-2dB", "mod": [{"src": "auto.bloom", "amount": 4}]}}
         )
+    balance_steps(tracks)
     assert not parts
     return {
         "meta": {
@@ -666,10 +786,19 @@ def build_song():
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
+            "well": well,
+            "cellar": cellar,
             "echo": live_chords(),
             "lost": lost,
             "shoes": shoes_bus,
-            "shaft": {"fx": ["hp cutoff=245", "reverb kind=hall decay=2.1s mix=1 predelay=19ms"]},
+            "shaft": {
+                "auto": {"close": flight_curve([(0, 0), (646, 0), (648, 1)])},
+                "fx": [
+                    "hp cutoff=245",
+                    "reverb kind=hall decay=2.1s mix=1 predelay=19ms",
+                    {"type": "width", "mono_below": 0, "width": ride("close", 1, -0.88)},
+                ],
+            },
             "stairs": {
                 "fx": [
                     "hp cutoff=330",

@@ -371,7 +371,7 @@ Let three scrapes pass. At 3:23 the long voice sings High water, one note
 per scrape. At 3:38.67 give the last five bars to A3 C4 G3 E3 F3, the
 mbira's missing-stair figure down an octave. Let the low F meet the horn.
 
-## 08 · One Stair Missing · v3
+## 08 · One Stair Missing · v4
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -383,6 +383,16 @@ each of the first sixteen flights. Move the gap. Three glass notes answer
 nine gaps. The iron tine harmonises ten. On the far side, sharpen C, G and F.
 The harps split fast triplets; on each early landing the electric piano cuts
 a beat into 3, 4, 5, 6 or 7 pieces.
+
+**Count the space between · v4.** At 0:01.67 two whistles climb eight
+steps together. At 0:19.17 they come down eight. Trade sides at 135 bpm.
+The distance between them plays a different tune: B C F E, B C C A,
+B G# C# A, E G# F# A. Those are the sixteen notes missing from the rail.
+Give away the low B and A at the ends. Hide the fourteen in between.
+
+At 3:06.67 the thumb plays that tune out loud. On the turn at 3:13.33
+take the written bass away. Walk the pairs in reverse order and make
+their difference the new bass. On the last step, B meets the band again.
 
 **Stairwell.** At 0:30, stop the band on E4. Play fifteen taps from the iron
 sample, closing the gaps by one fortieth of a beat each time. Catch the thumb
