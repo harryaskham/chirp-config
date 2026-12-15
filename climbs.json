@@ -10954,7 +10954,7 @@
     {
       "id": "chirpers16-t3",
       "song": "songs/chirpers16-t3.yaml",
-      "reference": "chirpers — Track 3 (untitled)",
+      "reference": "chirpers — The Tidemark",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t3 OUT.wav",
@@ -10974,7 +10974,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 3 (untitled)",
+        "title": "The Tidemark",
         "track": 3,
         "year": 2026
       },
