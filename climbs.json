@@ -11028,7 +11028,7 @@
     {
       "id": "chirpers16-t5",
       "song": "songs/chirpers16-t5.yaml",
-      "reference": "chirpers — Track 5 (untitled)",
+      "reference": "chirpers — Umbrella Exchange",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t5 OUT.wav",
@@ -11048,7 +11048,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 5 (untitled)",
+        "title": "Umbrella Exchange",
         "track": 5,
         "year": 2026
       },
