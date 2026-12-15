@@ -116,12 +116,26 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+filter.cutoff` | 2 | 2 | `95` in 2; `68` in 5 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 2, 5 |  |
 
+## `bar-vibe`: 2 songs, 2 tracks; as it comes in tracks 6, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `294` in 6; `220` in 9 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 6, 9 |  |
+
 ## `bellows-air-cello`: 2 songs, 2 tracks; as it comes in tracks 3, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `55` in 3; `80` in 10 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 3, 10 |  |
+
+## `bellows-air-jazz_brush`: 2 songs, 2 tracks; as it comes in tracks 3, 9
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `240` in 3; `300` in 9 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 3, 9 |  |
 
 ## `chamorro-belembao`: 2 songs, 2 tracks; as it comes in tracks 1, 2
 
