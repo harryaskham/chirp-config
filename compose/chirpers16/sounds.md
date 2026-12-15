@@ -19,7 +19,7 @@ pulse first in score order, then last pad to first. Open the stereo image
 as they meet. The bass head sends to an octave-up delay and plate. Close
 the send before tap five. Duck the return with the head itself.
 
-## 02 · Up the Downpipe · v2
+## 02 · Up the Downpipe · v3
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -38,6 +38,24 @@ the instant each one starts. Disable tape pitch to separate the clocks.
 and white noise. Set `down: true`, duck them from the stick. Throw the
 skin, stick and plucks across a stereo delay of seven 32nds, then tape
 and plate. The reed clears space in the return when it comes back in.
+
+**A bow made of skin · v3.** Send the low drum to `hair`. At each break
+catch stroke five with rollscore. Start 1.2 ms into it. Play a 4.8 ms sliver
+for each slip of a bow. E3 means 164.81 slips a second. Every slip reads
+the source at its original speed and pitch. Start a shade flat and bring
+in vibrato as the stroke opens. Move the contact point 0.64 ms across
+the attack, reversing on the way back. A 7 ms sweep bent the short notes.
+
+For the second phrase start 4 ms deeper and take 3 ms. Work the pressure
+in groups of 3+2+2 sixteenths. Ease off near the end of each seven.
+Take out the middle two turns of the plucks. Leave the edges to frame it.
+
+**Rosin.** Catch the fourth hit, on the stick, 1.2 ms from the attack.
+The same trick with 2.3 ms of wood gives a much shorter answer in contrary
+motion. The two MIDI numbers add to 111. Throw each pair left then right
+or right then left. On the return flip the pans and open the stick send
+by 10 dB. To take either line apart, change its source stroke, not the
+notes of the plucked tune.
 
 ## 03 · The Tidemark · v3
 

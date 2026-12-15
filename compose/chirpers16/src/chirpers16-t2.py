@@ -1,6 +1,7 @@
 """The Rain Index 02: Up the Downpipe. A bass line climbing against gravity."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -191,6 +192,109 @@ def score(events):
     if cursor < END:
         tokens.append(f"R/{(END - cursor) / Q:.9f}b")
     return " ".join(tokens)
+
+
+BOW = (52, 47, 49, 45, 42)  # E3 B2 C#3 A2 F#2
+HIGH = (47, 52, 50, 54, 57)  # Turn the intervals upside down about the opening pair.
+SEVEN = Q * 7 // 4
+
+
+def horsehair():
+    # A bow catches and releases. Each slip here is a few milliseconds
+    # of the real low skin: the last of the five opening drum strokes.
+    # Move the contact point through the attack as the arm comes back.
+    heads = []
+    bps = BPM / 60
+    for start, phrase in ((scene("spray"), BOW), (BREAK, HIGH)):
+        skin = (start + SEVEN) / Q
+        t = (start + 2 * SEVEN) / Q
+        for lap in range(2):
+            for i, (midi, width) in enumerate(zip(phrase, (2, 1, 2, 1, 2), strict=True)):
+                freq = 440 * 2 ** ((midi - 69) / 12)
+                span = width * SEVEN / Q
+                dur = span - 0.19
+                x = 0
+                while x < dur:
+                    u = x / dur
+                    direction = 1 - u if (i + lap) % 2 else u
+                    # Approach the note flat, vibrato on long strokes.
+                    vibrato = 0.14 * math.sin(2 * math.pi * 5.1 * x / bps) * u
+                    step = bps / (freq * 2 ** ((vibrato - 0.35 * math.exp(-x * 15)) / 12))
+                    # Set the bow closer to the bridge on the way back.
+                    # A wide scan bends short notes sharp or flat.
+                    source = skin + (0.0012 + 0.00064 * direction + 0.004 * lap) * bps
+                    pressure = min(1, x / 0.26, (dur - x) / 0.17) * (
+                        0.73 + 0.27 * math.sin(math.pi * u)
+                    )
+                    # On the second pass the hand changes pressure at
+                    # 3 + 2 + 2, not on the kit's offbeats.
+                    if lap:
+                        phase = x % 1.75
+                        off = phase - (0 if phase < 0.75 else 0.75 if phase < 1.25 else 1.25)
+                        pressure *= (0.4 + 0.75 * math.exp(-off * 5)) * max(
+                            0.24, min(1, (1.21 - phase) * 6)
+                        )
+                    heads.append(
+                        {
+                            "at": f"{t + x:.9f}b",
+                            "from": f"{source:.9f}b",
+                            "len": "3ms" if lap else "4.8ms",
+                            "fade": ".61ms" if lap else "1.3ms",
+                            "level": round((0.53 if lap else 0.25) * pressure, 5),
+                            "pan": round(0.67 * (2 * direction - 1), 4),
+                        }
+                    )
+                    x += step
+                t += span
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=54",
+            "lp cutoff=2250",
+            "reverb kind=chamber decay=0.94s mix=0.23 predelay=18ms",
+            "gain gain=-1dB",
+        ]
+    }
+
+
+def rosin():
+    # The fourth strike in the break is the stick. Draw a shorter line
+    # from its tip in the gaps of the second phrase, in contrary motion.
+    heads = []
+    bps = BPM / 60
+    for start, phrase in ((scene("spray"), HIGH), (BREAK, BOW)):
+        source = (start + 27) / Q
+        t = (start + 10 * SEVEN) / Q
+        for i, (midi, width) in enumerate(zip(phrase, (2, 1, 2, 1, 2), strict=True)):
+            rate = 440 * 2 ** ((midi + 12 - 69) / 12)
+            for j in range(width):
+                # One pair of fingers answers three changes of pressure.
+                x = 0
+                while x < 0.63:
+                    u = x / 0.63
+                    heads.append(
+                        {
+                            "at": f"{t + 1 + x:.9f}b",
+                            "from": f"{source + 0.0012 * bps:.9f}b",
+                            "len": "2.3ms",
+                            "fade": ".54ms",
+                            "tone": 0.62,
+                            "level": round(0.68 * (1 - u) ** 0.68 * min(1, x / 0.04), 5),
+                            "pan": (0.47 if start < BREAK else -0.69) * (-1) ** (i + j),
+                        }
+                    )
+                    x += bps / rate
+                t += SEVEN / Q
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=174",
+            "lp cutoff=3200",
+            "gain gain=7dB",
+        ]
+    }
 
 
 def song():
@@ -417,6 +521,8 @@ def song():
         start += bars * BAR
     assert start == END
     fly(notes)
+    for at in (scene("spray"), BREAK):
+        notes["rung"][:] = [e for e in notes["rung"] if not at + TURN <= e[0] < at + 3 * TURN]
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -613,7 +719,7 @@ def song():
             "risset": {"cycle": "8b", "layers": 4, "length": "16b", "pitch": True, "down": True},
             "patch": spray,
             "pan": -0.19,
-            "gain": "-5.5dB",
+            "gain": "-3dB",
             "sends": {"flue": "-15dB"},
             "fx": ["hp cutoff=1500", "lp cutoff=8900", "duck by=stick depth=-8dB release=78ms"],
         }
@@ -713,6 +819,11 @@ def song():
         tr = by_name[name]
         tr["auto"] = {"shade": shade}
         tr["fx"].append({"type": "gain", "gain": ride("shade", "0dB", -4)})
+    by_name["chest"]["sends"]["hair"] = "0dB"
+    # The first answer sits behind the low string. Reach past it on
+    # the return, where the reed and the full kit start up again.
+    by_name["stick"]["auto"]["reach"] = lane([(0, 0), (BREAK - BAR, 0), (BREAK, 1), (END, 1)])
+    by_name["stick"]["sends"]["rosin"] = ride("reach", "-10dB", 10)
     assert not notes
     return {
         "meta": {
@@ -728,6 +839,8 @@ def song():
         "tail": "4s",
         "ceiling": "-1.2dB",
         "buses": {
+            "hair": horsehair(),
+            "rosin": rosin(),
             "well": {
                 "fx": [
                     "hp cutoff=335",

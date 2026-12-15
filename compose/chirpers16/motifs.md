@@ -49,7 +49,7 @@ to the top of the chord three quarters of a beat later. End with A4 F#4 E4 D4.
 missing B4 arrives at 3:36.75 over D and starts the next song. Track 10 takes
 the chord apart again.
 
-## 02 · Up the Downpipe · v2
+## 02 · Up the Downpipe · v3
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -69,6 +69,16 @@ and a single beat of four, six or eight stitches. The rim follows the seven.
 back. At 0:45.71 the stick and skin answer the glass in gaps of 6, 9, 12, 15
 ticks. Give the seven to the kick. Pluck E4 B3 C#4 A3 F#3 over it. Let the
 first four notes fall into the sub, spaced three, four, then five sevens apart.
+
+**Bow and stick · v3.** At 0:46.96 let the last skin stroke sing the plucked
+line an octave down. E3 B2 C#3 A2 F#2. Count two, one, two, one, two sevens.
+Play it twice. At 0:52.32 the stick answers B3 E4 D4 F#4 A4. Repeat the
+long notes as two short ones. Start each reply four sixteenths into a seven,
+as the bow lifts.
+
+At 2:41.25 turn the bow upside down: B2 E3 D3 F#3 A3. Let the stick take
+the old bow line an octave up at 2:46.61. The two voices exchange lines,
+not registers. Give the stick more room against the returning reed.
 
 **Spiral.** At 1:40 take the bass, chords and reed away. At 1:42.86 a
 sustained B starts gliding up. Play the five notes of the bass line as the
