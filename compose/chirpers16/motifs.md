@@ -346,7 +346,7 @@ squeak to the return stroke. The horn doubles long notes an octave down from
 the fourth bar. At 3:17.33 count six evenly spaced notes per bar. That is 135
 bpm. At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
 
-## 07 · Pascal in the Gutters · v4
+## 07 · Pascal in the Gutters · v5
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -364,6 +364,26 @@ except under the pipe solo. The snare stays in four. The last wave drops D4
 an octave. From track 2 take the glass climb's shrinking gaps of 15, 12, 9, 6
 ticks per 24-tick beat. Use D4 F4 G4 A4 C5. At 0:26.67 a tracker voice spits
 it out; at 1:53.78 a horn stretches it fourfold.
+
+**Eleven into seventeen · v5.** At 2:36.44 cut the horn, bass and pad.
+One sixteenth later the kick starts the scraper's clock without the
+scraper. Leave a gap between the foot and the high note it sets off.
+Play three notes per kick, counting 4+4+3 sixteenths. Go left, right,
+left on the way up and right, left, right on the way down.
+
+    B4 C5 D5 | C5 B4 A4     three times
+
+Take ten sixteenths to breathe. At 2:45 the log picks up the tune.
+Keep its strokes where the triangle puts them. They are seventeen
+sixteenths apart now. Widen the three steps to 6+6+5. Underneath,
+bring back the middle of the kick solo backwards, an octave lower:
+
+    B4 C5 D5 | C5 B4 A4 | B4 C5 D5
+    D4 C4 B3 | A3 B3 C4 | D4 C4 B3
+
+Let the low notes enter first. The last D5 lands over B3 before
+the tune returns at 2:50.67. Count the upper notes from the kick:
+eighteen plus nine, one third of the fast voice still to come.
 
 **High water · v2.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with
 fragments. At 2:50.67 the full tune, horn and pipe meet. On the third note

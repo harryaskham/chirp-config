@@ -307,7 +307,7 @@ speeds. In the tunnel leave the last drop in each group intact as the
 source of the next group. Filter above 5.4 kHz and put it through a short
 plate. The drummer need not play inside the tunnel.
 
-## 07 · Pascal in the Gutters · v4
+## 07 · Pascal in the Gutters · v5
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -362,6 +362,26 @@ left and 28–54 on the right, 10.7 ms ahead of the live voice. The
 first climbs a third below it. The other goes the opposite way.
 Keep the voices out of the hall. As the five low notes approach,
 dip the scrape, horn and pad by 6.5 dB at 1.92 kHz.
+
+**Four locks · v5.** The same four strings play the whole solo.
+Take a short send from each of six kicks, then three log strokes.
+Fold to mono. High-pass at 390 Hz, low-pass at 675 Hz. Put two
+sympathetic banks in series, each tuned to B4 C5 D5 A4 with 4.5 s
+decay. The second bank holds the sound up for the third note.
+
+Each string has a switch that silences it. At 48 kHz use delays
+of 1215, 963, 1839 and 1473 frames respectively. Set feedback to
+zero. Half wet puts a string against a copy close to an odd number
+of half-periods late. They cancel. Pick long enough delays that
+the neighbouring notes get through. To play B4, leave its delay
+dry and put the other three half wet. Change switches in the gap
+between notes. Bring the level up after the echoes have settled.
+
+Lift the ends of the phrases into a compressor. Pan the notes
+before recording them. For the low answers read the fifth, fourth
+and third kick phrases in reverse order, each note backwards at
+half speed. Start each head on the new grid, a little before the
+high note comes through. Pull the last B3 back to leave D5 clear.
 
 ## 08 · One Stair Missing · v4
 

@@ -361,6 +361,138 @@ def braid():
     }
 
 
+def locks(notes):
+    # Start the next wave's eleven-step foot pattern under the island.
+    start = origin("island") + 8 * BAR
+    strokes = [t / 4 for t in range(start * 4, (start + 4 * BAR) * 4) if t % 11 == 1]
+    assert len(strokes) == 6
+    notes["boot"].extend((t, "k", 0.18, 0.9) for t in strokes)
+    # The last three single answers are seventeen sixteenths apart.
+    replies = [min(t for t, *_ in notes["log"] if t >= origin("song") - i * BAR) for i in (4, 3, 2)]
+    assert replies[2] - replies[1] == replies[1] - replies[0] == 17 / 4
+    for k in ("reed", "floor", "haze"):
+        notes[k][:] = [e for e in notes[k] if not start <= e[0] < origin("song")]
+    return strokes, replies
+
+
+def lane(points):
+    return {"points": [[f"{t:.5f}b", v] for t, v in points]}
+
+
+def gates(tracks, strokes, replies):
+    for tr in tracks:
+        key = tr["name"]
+        if key not in ("boot", "log"):
+            continue
+        points = [(0, 0)]
+        for t in strokes if key == "boot" else replies:
+            points.extend([(t - 0.025, 0), (t, 1), (t + 0.03, 1), (t + 0.05, 0)])
+        tr.setdefault("auto", {})["knock"] = lane(points)
+        tr.setdefault("sends", {})["lock"] = ride("knock", "-120dB", 120)
+
+
+def sluice(strokes, replies):
+    # Four fixed strings. Choose one by removing the other three.
+    # A half-wet echo an odd number of half-periods late nulls its string.
+    # Pick longer delays so neighbouring strings survive the cancellation.
+    keys = ("B4", "C5", "D5", "A4")
+    sample = (1215, 963, 1839, 1473)
+    melody = [pitch for row in THEME[2:] for _, pitch, _ in row]
+    calls = strokes + replies
+    phrases = [melody[i % 2 * 3 : i % 2 * 3 + 3] for i in range(len(calls))]
+    times = []
+    pitches = []
+    level = [(0, 0)]
+    banks = []
+    for i, (t, phrase) in enumerate(zip(calls, phrases, strict=True)):
+        width = 4 if i < len(strokes) else 6
+        for j, p in enumerate(phrase):
+            a = t + j * width / 4
+            b = a + (width - int(j == 2)) / 4
+            times.append(a)
+            pitches.append(p)
+            boost = ((10, 12, 24) if i < 6 else (20, 31, 42))[j]
+            if i == 2 and j < 2:
+                boost += 8
+            if i == 7:
+                boost -= (1, 9, 14)[j]
+            if i == 8 and j != 2:
+                boost -= 4
+            level.extend(
+                [
+                    (a + 0.3, 0),
+                    (a + 0.36, (55 + boost - 1) / 100),
+                    (b - 0.15, (55 + boost + 3) / 100),
+                    (b - 0.02, 0),
+                ]
+            )
+            open_cell(banks, a, int((i + j) % 2))
+    fx = [
+        "width width=0",
+        "hp cutoff=390",
+        "lp cutoff=675",
+        {
+            "type": "sympathetic",
+            "notes": " ".join(keys),
+            "decay": "4.5s",
+            "tune_sounding": True,
+            "mix": 1,
+        },
+    ]
+    fx.append(fx[-1].copy())
+    auto = {"bank": {"points": banks}}
+    for key, n in zip(keys, sample, strict=True):
+        points = []
+        for t, p in zip(times, pitches, strict=True):
+            open_cell(points, t, int(key != p))
+        auto[key] = {"points": points}
+        fx.append(
+            {
+                "type": "delay",
+                "time": f"{(n + 0.25) / 48:.6f}ms",
+                "feedback": 0,
+                "mix": ride(key, 0, 0.5),
+            }
+        )
+
+    auto["bloom"] = lane(level)
+    fx.extend(
+        [
+            "bp cutoff=510 q=2.5",
+            "bp cutoff=510 q=2.5",
+            {"type": "gain", "gain": ride("bloom", "-55dB", 100)},
+            "compressor threshold=-22dB ratio=4 attack=3ms release=65ms makeup=3dB",
+        ]
+    )
+    # Lift three middle calls back out of the strings. In the long
+    # answer, lead each log note with its mirror at half tape speed.
+    heads = []
+    for t, src in zip(replies, strokes[2:5][::-1], strict=True):
+        for j in range(3):
+            u = t + j * 6 / 4
+            stop = src + min(3 - j, 11 / 4)
+            heads.append(
+                {
+                    "at": f"{u:g}b",
+                    "from": f"{stop - 0.075:g}b",
+                    "len": f"{(stop - 0.375 - src - (2 - j)) * 2:g}b",
+                    "fade": "44ms",
+                    "pitch": -12,
+                    "speed": -0.5,
+                    # Lead on the first syllable. Yield to the
+                    # live log on the next two, especially the last D.
+                    "level": (0.53, 0.39, 0.3 if t == replies[-1] else 0.4)[j],
+                }
+            )
+    fx.extend(
+        [
+            {"type": "pan", "pan": ride("bank", -0.39, 0.78)},
+            {"type": "rollscore", "dry": 1, "gestures": heads},
+        ]
+    )
+    return {"fx": fx, "auto": auto, "sends": {"well": "-12dB"}}
+
+
 def build_song():
     notes = defaultdict(list)
     motion = []
@@ -517,6 +649,7 @@ def build_song():
     assert played == len(solo)
     returns, switches = triangle(notes)
     crossing(notes)
+    strokes, replies = locks(notes)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -668,6 +801,7 @@ def build_song():
     tracks[-1]["auto"] = shift
     part("branch", pebble(), -4.5, 0, -17, returns)
     tracks[-1]["auto"] = switches
+    gates(tracks, strokes, replies)
     assert not notes
     return {
         "meta": {
@@ -682,6 +816,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "event_stable": True,
         "buses": {
+            "lock": sluice(strokes, replies),
             "canon": braid(),
             "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]},
         },

@@ -11118,15 +11118,14 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t7 OUT.wav",
       "best": {
-        "score": 97.63,
-        "version": "v4",
-        "commit": "see git log songs/chirpers16-t7.yaml",
-        "judged": true
+        "score": 97.93,
+        "version": "v5",
+        "commit": "see git log songs/chirpers16-t7.yaml"
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 4,
+      "rounds": 5,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -11144,7 +11143,7 @@
         "note": "COMPOSE (track, 180-540 s): TRACK 7 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): generative and polymetric (Autechre-ish): a rule system that evolves, but resolves into something you can follow. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-15T16:24:47Z",
+        "at": "2026-12-15T21:58:07Z",
         "who": "chirper-zero"
       }
     },
