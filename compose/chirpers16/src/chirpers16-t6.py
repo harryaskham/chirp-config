@@ -1,6 +1,7 @@
 """The Rain Index, track 6. Between Wipes — three speeds on the same glass."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -294,6 +295,110 @@ def drops(lanes):
     return {"fx": fx}
 
 
+def pass_by(lanes, bend=2):
+    split = BRIDGE * SCENE + 4 * BAR
+    echo = [e for e in lanes["right"] if split <= e[0] < split + 4 * BAR]
+    call = split - 2 * Q
+    lanes["tail"].append((call, "D3", 2 * Q, 0.87))
+    heads = []
+    # A car draws level with us for half a beat. Quantise the Doppler
+    # shift to a tone each way. Integrate the speed to keep phase across
+    # the two ramps. Alternate who overtakes whom.
+    root = 440 * 2 ** ((50 - 69) / 12)
+    for i, (t, n, _, _) in enumerate(echo):
+        ratio = 2 ** ({"Bb3": 8, "C4": 10, "F3": 3, "C3": -2, "G2": -7}[n] / 12)
+        sign = 1 if i % 2 == 0 else -1
+        for j in range(-32, 56):
+            dt = 1 / 64
+            x = j * dt
+            side = (x - 0.125) / math.hypot(x - 0.125, 0.28)
+            away = x > 0.375
+            distance = max(-0.125 - x, x - 0.375, 0)
+            slope = 2 ** ((-bend if away else bend) / 12) - 1
+            ramp = min(distance, 0.1875)
+            speed = min(2, ratio * (1 + slope * ramp / 0.1875))
+            travel = distance - ramp + ramp**2 / (2 * 0.1875)
+            pos = 0.97 + ratio * (x + (1 if away else -1) * slope * travel)
+            # Fold at whole cycles inside the steady part of the call.
+            period = BPM / 60 / root
+            pos = 0.15 + (pos - 0.15) % (48 * period)
+            heads.append(
+                {
+                    "at": f"{t / Q + x - dt:.9f}b",
+                    "from": f"{call / Q + pos - speed * dt:.9f}b",
+                    "len": f"{2 * dt:.9f}b",
+                    "speed": speed,
+                    "pitch": 12 * math.log2(speed),
+                    "pan": 0.23 + sign * 0.735 * side,
+                    "level": 2.15
+                    * min(1, ratio**0.8)
+                    * (1 - 0.85 * distance)
+                    * min(1, (j + 32) / 8, (55 - j) / 8),
+                    "tone": 0.64,
+                    "fade": f"{dt:.9f}b",
+                }
+            )
+    return {
+        "lane": {
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": heads},
+                "hp cutoff=64",
+                "lp cutoff=365",
+                "gain gain=12dB",
+            ]
+        }
+    }
+
+
+def glass(tracks):
+    start = BRIDGE * SCENE
+    split = start + 4 * BAR
+    close = split + 4 * BAR
+    reed = tracks["right"]
+    # Back away from the window. Compensate on the capture so the
+    # next five folds carry the answer at its old strength.
+    reed["auto"]["yield"] = curve([(0, 0), (split, 0), (split + Q, 1), (close, 1), (close + Q, 0)])
+    reed["fx"].append({"type": "gain", "gain": move("yield", "0dB", -15)})
+    reed["sends"]["vault"] = move("yield", "0dB", 15)
+    horn = tracks["tail"]
+    horn.setdefault("auto", {})["dash"] = curve(
+        [(0, 0), (start, 0), (split, 1), (close, 1), (close + Q, 0)]
+    )
+    horn["pan"] = move("dash", -0.31, 0.69)
+    horn["sends"]["lane"] = "0dB"
+    horn["fx"].append(
+        {
+            "type": "filter",
+            "kind": "peak",
+            "cutoff": 1350,
+            "q": 0.75,
+            "gain": move("dash", "0dB", -7),
+        }
+    )
+    for name in ("left", "right", "sodium"):
+        voice = tracks[name]
+        voice.setdefault("auto", {})["roof"] = curve(
+            [
+                (0, 0),
+                (start - Q, 0),
+                (start, 1),
+                (split, 1),
+                (split + Q, 0 if name == "right" else 1),
+                (close, 0),
+            ]
+        )
+        voice.setdefault("fx", []).append(
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 1380,
+                "q": 1,
+                "gain": move("roof", "0dB", -4.8),
+            }
+        )
+
+
 def build():
     lanes = defaultdict(list)
     for row, scene in enumerate(SCENES):
@@ -324,9 +429,6 @@ def build():
                 add("sodium", 0, chord, BAR - 9, 0.48)
                 if b in (0, 4, 8, 10, 12):
                     add("nylon", 4, dyad, 91, 0.59)
-                if b in (5, 7):
-                    # Save the horn for the lower, dragging second voice.
-                    add("tail", 5, lower(HANDLE[(b - 1) * 2]), Q * 3, 0.54)
                 if b == 9:
                     add(
                         "horizon",
@@ -489,6 +591,7 @@ def build():
                     add("snap", limit - 24 + 4 * j, "rs", 3, 0.23 + 0.084 * j)
     sing(lanes)
     mist = drops(lanes)
+    traffic = pass_by(lanes)
     passage = {name: fold_tunnel(lanes, i) for i, name in enumerate(("arch", "vault"))}
     # Bare upstroke. The first hat waits for the new bass to speak.
     hit = GEAR * SCENE + 4 * SPAN * TICK
@@ -769,6 +872,7 @@ def build():
     by_name["dust"]["pan"] = 0.13
     by_name["dust"]["sends"] = {"mist": "0dB"}
     by_name["sump"]["fx"] += ["filter kind=peak cutoff=117Hz q=1.3 gain=2dB"]
+    glass(by_name)
     assert not lanes
     return {
         "meta": {
@@ -785,6 +889,7 @@ def build():
         "tracks": tracks,
         "buses": {
             **passage,
+            **traffic,
             "mist": mist,
             "road": {
                 "fx": [

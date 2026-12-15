@@ -213,7 +213,7 @@ offsets subtract too: the bass has lines 0.9 Hz either side of the root.
 That makes three pulses in the time the other two take to play thirteen
 and ten. Flip the fast pair and the offsets add instead.
 
-## 06 · Between Wipes · v3
+## 06 · Between Wipes · v4
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -227,6 +227,21 @@ together, then fan the dry pair out. For a control, key both vocoders from
 `hub` instead. The kick is absent both at the gear change and in the tunnel.
 That key change takes the melody out of the first gap but leaves it in the
 second. To remove the pair from both, use `--mute left --mute right`.
+
+**One car in eight places · v4.** Take D3 at beat 170 on the Imorod
+horn. Read the drone under the shell through 88 overlapping heads per
+pass on `lane`. Step by a 64th of a beat and fade over the same time.
+For the tune, run the tape at the target frequency divided by D3.
+Approach two semitones up, brake over three sixteenths of a beat, stay
+level from an eighth before the late attack to three eighths after it,
+then fall two semitones. Use the area under that speed curve to set the
+read position. Wrap by 48 cycles of D3 so the heads agree on phase.
+Change direction in the stereo picture on each pass. Keep the tape
+running forwards. Roll off the shell above 365 Hz.
+
+Pull the right reed down 15 dB for the horn and add 15 dB to its send
+on the same lane. Without that second move the right half of every
+fold retreats along with the player.
 
 **Pass the recording on · v3.** Give each reed its own send, `arch` or
 `vault`. Capture after the vocoder. In the tunnel the vocoder is dry.

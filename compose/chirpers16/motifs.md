@@ -268,7 +268,7 @@ new bass line: F2 Bb2 G2 C3, twice. Count three pulses below each group
 of thirteen and ten. The bass turns every thirteen sixteenths, not at
 the bar lines. The written bass comes back with the dance.
 
-## 06 · Between Wipes · v3
+## 06 · Between Wipes · v4
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -286,6 +286,13 @@ closes C Bb G Eb D into shorter gaps, then opens it backwards.
 change return. Meet in the centre and play the sixteen notes in quarters,
 without the motor. Open out to the sides. The right hand answers an octave
 lower and drags by 8, 12, 24 then 6 ticks, with 48 to a quarter.
+
+**Passing lane · v4.** At 1:53.33 one low horn holds D3 for two beats.
+As the first fold starts, let that one call take the right hand's late
+notes. Bb3 C4 F3 C4 | F3 C3 F3 G2. Each one comes towards you a tone
+sharp, holds the tune for half a beat, then falls a tone as it passes.
+Alternate left to right and right to left. Leave the reed playing behind
+the horn. When the road clears, give both hands back to the reeds.
 
 **The shrinking tunnel · v3.** Four sweeps take thirteen beats. At 1:54.67
 play the sixteen notes of Handle again in that time, against the dragging
