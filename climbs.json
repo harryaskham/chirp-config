@@ -11221,7 +11221,7 @@
     {
       "id": "chirpers16-t10",
       "song": "songs/chirpers16-t10.yaml",
-      "reference": "chirpers — Track 10 (untitled)",
+      "reference": "chirpers — The Sky in Every Window",
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t10 OUT.wav",
@@ -11241,7 +11241,7 @@
       "meta": {
         "artist": "chirpers",
         "album": "The Rain Index",
-        "title": "Track 10 (untitled)",
+        "title": "The Sky in Every Window",
         "track": 10,
         "year": 2026
       },
