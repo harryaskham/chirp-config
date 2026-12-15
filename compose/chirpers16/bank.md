@@ -21,8 +21,14 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `coin-op-weather-copper` | Coin-Op Weather v1 (track copper) | Half-damped coin with a falling contact pitch. |
 | `coin-op-weather-counter` | Coin-Op Weather v2 (track counter) | A fluted answer under the canary. |
 | `coin-op-weather-edge` | Coin-Op Weather v2 (track edge) | A metal contact. Two milliseconds of a fixed-phase strike. |
+| `coin-op-weather-far` | Coin-Op Weather v3 (track far) | One fixed-phase tooth of the low spring. |
+| `coin-op-weather-five` | Coin-Op Weather v3 (track five) | One fixed-phase tooth of the low spring. |
+| `coin-op-weather-four` | Coin-Op Weather v3 (track four) | One fixed-phase tooth of the low spring. |
+| `coin-op-weather-near` | Coin-Op Weather v3 (track near) | One fixed-phase tooth of the low spring. |
 | `coin-op-weather-round` | Coin-Op Weather v1 (track round) | Round bass under the syncopated spring. |
+| `coin-op-weather-three` | Coin-Op Weather v3 (track three) | One fixed-phase tooth of the low spring. |
 | `coin-op-weather-tread` | Coin-Op Weather v1 (track tread) | Rubber kick with a pitch kink and a short papery click. |
+| `coin-op-weather-two` | Coin-Op Weather v3 (track two) | One fixed-phase tooth of the low spring. |
 | `one-stair-missing-dust` | One Stair Missing v1 (track dust) |  |
 | `one-stair-missing-floor` | One Stair Missing v1 (track floor) |  |
 | `one-stair-missing-heel` | One Stair Missing v1 (track heel) |  |

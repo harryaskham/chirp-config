@@ -1,0 +1,24 @@
+{
+ "about": "One fixed-phase tooth of the low spring. BANKED by tools/patchbank.py (15 Dec 2026) from Coin-Op Weather v3 (track near): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.13ms",
+   "d": "3.7ms",
+   "r": "0.4ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "phase": 0.0
+   },
+   {
+    "level": "-8dB",
+    "phase": 0.0,
+    "ratio": 1.47
+   }
+  ]
+ }
+}
