@@ -1,6 +1,7 @@
 """The Rain Index, 10. The Sky in Every Window — a duet with a shared middle note."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -118,6 +119,109 @@ def score(events):
     return " ".join(out)
 
 
+def panes(count):
+    # Five and six swells to a bar with no envelopes on the beat.
+    # Each half of a unison goes out of tune by half the pulse rate.
+    # Fold it before panning so the pulse survives a mono speaker.
+    heads = []
+    for start in (BLACKOUT, SKY, SKY + SHEET):
+        for row in (1, 3):
+            t = start + row * BAR
+            tune = (row == 1) == (count == 5)
+            if not tune:
+                # B3 from the first stroke. A3 from the second answer's bow.
+                phrases = [(0, 6, 47, 0, 59)] if row == 1 else [(0, 6, 45, 14.25, 57)]
+            elif row == 1:
+                phrases = [
+                    (0.5, 0.84, 52, 3, 54),
+                    (1.5, 0.45, 54, 3, 54),
+                    (2.25, 1.1, 57, 2.25, 57),
+                    (3.75, 2.11, 61, 0, 59),
+                ]
+            else:
+                phrases = [
+                    (0.25, 1.43, 62, 15.75, 61),
+                    (2, 0.63, 64, 12.5, 52),
+                    (3, 1.18, 69, 14.25, 57),
+                    (4.5, 1.25, 71, 15.75, 61),
+                ]
+            for at, length, key, off, midi in phrases:
+                hz = 440 * 2 ** ((key - 69) / 12)
+                source = 440 * 2 ** ((midi - 69) / 12)
+                # Keep successive grains in phase. Use the positive
+                # remainder: a negative speed also reverses the grain.
+                speed = (hz % 50) / source
+                pos = start + off + 0.12
+                heads.append(
+                    {
+                        "at": f"{t + at:g}b",
+                        "from": f"{pos:.9f}b",
+                        "len": f"{length:g}b",
+                        "speed": speed,
+                        "pitch": key - midi,
+                        "level": {
+                            52: 1.25,
+                            54: 2,
+                            57: 1.4,
+                            61: 1.85,
+                            62: 3,
+                            64: 0.81,
+                            69: 1.48,
+                            71: 2.9,
+                        }[key]
+                        if tune
+                        else 1.39,
+                        "fade": "45ms",
+                    }
+                )
+    return {
+        "pan": -0.76 if count == 5 else 0.76,
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            {
+                "type": "freqshift",
+                "kind": "dual",
+                "shift": count * BPM / (120 * BAR),
+                "mix": 1,
+                "spread": 0,
+            },
+            "width width=0",
+            "hp cutoff=81",
+            "lp cutoff=2400",
+        ],
+    }
+
+
+def reverse_rain():
+    # The glass harp's bright second partial is slightly sharp. Pull it
+    # onto D5 from five directions. All the strikes land on the horn.
+    drops = []
+    for i, (off, note) in enumerate(zip(FALL, (69, 66, 64, 61, 59), strict=True)):
+        speed = 2 ** ((74 - note - 12) / 12) / 1.01
+        length = 0.53 / speed
+        drops.append(
+            {
+                "at": f"{END - BAR - length:.9f}b",
+                "from": f"{END - 2 * BAR + off + 0.53:g}b",
+                "len": f"{length:.9f}b",
+                "speed": -speed,
+                "pitch": 12 * math.log2(speed),
+                "pan": (i - 2) * 0.43,
+                "level": 0.38 + i * 0.035,
+                "fade": "6ms",
+            }
+        )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": drops},
+            "hp cutoff=360",
+            "lp cutoff=1950",
+        ]
+    }
+
+
 def build_song():
     voices = defaultdict(list)
     light = []
@@ -214,7 +318,8 @@ def build_song():
                     for i, offset in enumerate(FALL):
                         play("rain", t + offset, RAIN[i], 0.51, 0.75 - i * 0.05)
                 if bar == 4:
-                    play("keys", t, "F#3,A3,D4,E4", 3.0, 0.43)
+                    play("keys", t, "F#3,A3,E4", 3.0, 0.43)
+                    play("centre", t - 1, "C#4", 0.86, 0.49)
                     play("centre", t, "D4", 4.13, 0.55)
                 play("floor", t, root, 3.6 if bar < 4 else 3.25, 0.47 if bar < 4 else 0.38)
                 continue
@@ -451,6 +556,11 @@ def build_song():
         ]
     )
     bow["sends"] = {"five": ride("arches", -72, 75.5), "six": ride("arches", -72, 76)}
+    bow["auto"]["roof"] = lane(
+        [(0, 0), (SKY - 1, 0), (SKY, 1), (SKY + 2 * SHEET, 1), (SKY + 2 * SHEET + 1, 0)]
+    )
+    for name in ("west", "east"):
+        bow["sends"][name] = ride("roof", 0, 7.5)
     # When the answering voices come near, move the old hall behind them.
     for name in ("window", "horizon", "keys", "choir"):
         tr = by_name[name]
@@ -471,6 +581,19 @@ def build_song():
     # Let the middle note cut through both bells, rather than turning the horn up.
     for name in ("rain", "ebb"):
         by_name[name]["fx"].append("duck by=centre depth=-5dB attack=4ms release=95ms")
+    by_name["rain"]["sends"]["silver"] = "0dB"
+    # The first two sheets of Sky are calls. Make space inside the
+    # response bars. Leave the third sheet for the full tune.
+    holes = [(0, 0)]
+    for base in (SKY, SKY + SHEET):
+        for row in (1, 3):
+            t = base + row * BAR
+            holes.extend([(t - 0.25, 0), (t, 1), (t + BAR - 0.25, 1), (t + BAR, 0)])
+    holes.append((END, 0))
+    for name in ("choir", "horizon", "prism", "lamp", "coin"):
+        tr = by_name[name]
+        tr.setdefault("auto", {})["opening"] = lane(holes)
+        tr.setdefault("fx", []).append({"type": "gain", "gain": ride("opening", 0, -7)})
     by_name["mist"]["fx"] += ["transient attack=3.2 sustain=-2.8"]
     by_name["clap"]["fx"] += ["transient attack=2 sustain=-3.4", "lp cutoff=7350"]
     by_name["floor"]["fx"] += ["gain gain=-1.5dB"]
@@ -519,6 +642,9 @@ def build_song():
         "ceiling": "-1.2dB",
         "buses": {
             "atrium": {"fx": ["hp cutoff=290", "reverb kind=hall decay=2.68s mix=1 predelay=31ms"]},
+            "silver": reverse_rain(),
+            "west": panes(5),
+            "east": panes(6),
             "five": gallery(5, 7, -0.82, 74),
             "six": gallery(6, 12, 0.82, 58),
         },

@@ -263,7 +263,7 @@ Read backwards into beats 241, 243, 245 and 247, swapping sides. Use 0.73
 beats for the near pickup and 1.52 for the others. Give them a chamber
 after the heads. The low piano supplies the attacks where the tape stops.
 
-## 10 · The Sky in Every Window · v2
+## 10 · The Sky in Every Window · v3
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -276,3 +276,26 @@ Ride both sends together with `arches`. Let a little through at the first
 crossing. Bring the far players up close in the blackout and again on the
 roof. The long echoes run on into the next section when the send closes.
 To test the room, set the two bus gains to zero. Don't mute the cello.
+
+**Two panes · v3.** The five and six beat delays stay. Take two more
+sends from the bow. Let a little of each of the notes inside the call
+stand for a different note in the answer. In rollscore set pitch in
+semitones and speed to (target Hz modulo 50) divided by source Hz. Each
+20 ms the next grain starts in phase. Use the positive remainder. Going
+backwards reverses the grain too. Give the held note the octave below.
+
+Now split each mono return into two copies. Shift one up and the other
+down 0.75 Hz on the west bus and 0.9 Hz on the east. Fold each side to
+mono before panning. The two copies beat at twice the shift. In a bar of
+6/4 at 108 that is five and six pulses. Set both shifts to zero to feel
+what the detuning plays. Change the first B3 to C4 to unsettle the first
+answer without touching the next.
+
+On the roof send 7.5 dB more bow to the panes. In each answer dip the
+choir, pad, electric piano, mbira and wire harp by 7 dB. Leave the beat
+and the crossing bells in place.
+
+**Silver.** Let the falling glass notes inhale together. Their bright
+partial is about 2.02 times the root. Read 0.53 beat of each backwards
+at the speed that takes that partial to D5. Move the start of each pass
+so all five attacks end at beat 594. Leave the C# in front of the rush.
