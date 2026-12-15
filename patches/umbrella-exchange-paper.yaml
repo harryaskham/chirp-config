@@ -1,0 +1,20 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "16ms",
+   "d": "45ms",
+   "r": "58ms",
+   "s": 0.39
+  },
+  "layers": [
+   {
+    "level": 0.48,
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Umbrella Exchange v1 (track paper): every extends and override resolved, so it stands by itself."
+}

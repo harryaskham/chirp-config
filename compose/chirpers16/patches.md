@@ -5,6 +5,68 @@ A field is what a song set on top of the patch: an override (or its own patch's 
 for an effect a track adds after the patch. AGREED: one value on more than half of the patch's tracks, in three
 songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2`. The rest each song chose.
 
+## `909`: 6 songs, 16 tracks; as it comes in tracks 1, 2, 3, 4, 5, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 6 | 3 | `8000` in 2; `225` in 2; `9500` in 2; `370` in 2; `1640Hz` in 4; `14200` in 5 |  |
+| `+filter.kind` | 3 | 2 | `hp` in 2; `peak` in 4 |  |
+| `+filter.gain` | 1 | 1 | `-4.6dB` in 4 |  |
+| `+filter.q` | 1 | 1 | `1.75` in 4 |  |
+
+## `selkup-tyldy`: 3 songs, 3 tracks; as it comes in tracks 1, 3, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+glitchbox.activity` | 2 | 2 | `0.65` in 1; `0.83` in 5 |  |
+| `+glitchbox.kind` | 2 | 2 | `tensor` in 1, 5 |  |
+| `+glitchbox.mix` | 2 | 2 | `0.46` in 1; `0.41` in 5 |  |
+| `+glitchbox.pitch` | 2 | 2 | `0.65` in 1; `0.71` in 5 |  |
+| `+glitchbox.size` | 2 | 2 | `0.26` in 1; `0.15` in 5 |  |
+| `+glitchbox.tone` | 2 | 2 | `0.65` in 1; `0.66` in 5 |  |
+| `+glitchbox.spread` | 1 | 1 | `0.74` in 1 |  |
+| `+filter.cutoff` | 1 | 1 | `600` in 3 |  |
+| `+filter.kind` | 1 | 1 | `hp` in 3 |  |
+
+## `808`: 2 songs, 2 tracks; as it comes in tracks 1, 7
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+pump.attack` | 1 | 1 | `1ms` in 1 |  |
+| `+pump.depth` | 1 | 1 | `-4dB` in 1 |  |
+| `+pump.on` | 1 | 1 | `kick.k` in 1 |  |
+| `+pump.release` | 1 | 1 | `110ms` in 1 |  |
+| `+filter.cutoff` | 1 | 1 | `33` in 7 |  |
+| `+filter.kind` | 1 | 1 | `hp` in 7 |  |
+
+## `acid-reese`: 2 songs, 2 tracks; as it comes in tracks 2, 5
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `95` in 2; `68` in 5 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 2, 5 |  |
+
+## `chamorro-belembao`: 2 songs, 2 tracks; as it comes in tracks 1, 2
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `165` in 1; `340` in 2 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 2 |  |
+
+## `chamorro-piao`: 2 songs, 2 tracks; as it comes in tracks 2, 3
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `5200` in 2; `180` in 3 |  |
+| `+filter.kind` | 1 | 1 | `hp` in 3 |  |
+
+## `juno-pad`: 2 songs, 2 tracks; as it comes in tracks 3, 4
+
+| field | tracks | songs | values (the songs) | |
+|---|---|---|---|---|
+| `+filter.cutoff` | 2 | 2 | `145` in 3; `220` in 4 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 3, 4 |  |
+
 ## `makonde-dimbila`: 2 songs, 2 tracks; as it comes in tracks 1, 3
 
 | field | tracks | songs | values (the songs) | |
@@ -25,17 +87,10 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+glitchbox.tone` | 1 | 1 | `0.63` in 3 |  |
 | `+filter.cutoff` | 1 | 1 | `4800` in 3 |  |
 
-## `selkup-tyldy`: 2 songs, 2 tracks; as it comes in tracks 1, 3
+## `pad-glass`: 2 songs, 2 tracks; as it comes in tracks 1, 2
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+glitchbox.activity` | 1 | 1 | `0.65` in 1 |  |
-| `+glitchbox.kind` | 1 | 1 | `tensor` in 1 |  |
-| `+glitchbox.mix` | 1 | 1 | `0.46` in 1 |  |
-| `+glitchbox.pitch` | 1 | 1 | `0.65` in 1 |  |
-| `+glitchbox.size` | 1 | 1 | `0.26` in 1 |  |
-| `+glitchbox.spread` | 1 | 1 | `0.74` in 1 |  |
-| `+glitchbox.tone` | 1 | 1 | `0.65` in 1 |  |
-| `+filter.cutoff` | 1 | 1 | `600` in 3 |  |
-| `+filter.kind` | 1 | 1 | `hp` in 3 |  |
+| `+filter.cutoff` | 2 | 2 | `320` in 1; `370` in 2 |  |
+| `+filter.kind` | 2 | 2 | `hp` in 1, 2 |  |
 

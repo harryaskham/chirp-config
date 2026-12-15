@@ -1,0 +1,31 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "29ms",
+   "d": "440ms",
+   "r": "265ms",
+   "s": 0.73
+  },
+  "filters": [
+   {
+    "cutoff": 205,
+    "q": 0.73
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-5.7dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-13dB",
+    "ratio": 3.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Pascal in the Gutters v1 (track floor): every extends and override resolved, so it stands by itself."
+}

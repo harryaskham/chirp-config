@@ -1,0 +1,61 @@
+{
+ "about": "A soft pulse lead opens its filter on the first eighth. BANKED by tools/patchbank.py (15 Dec 2026) from Coin-Op Weather v1 (track canary): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "21ms",
+   "d": "235ms",
+   "r": "164ms",
+   "s": 0.53
+  },
+  "env": {
+   "light": {
+    "a": "86ms",
+    "d": "259ms",
+    "r": "165ms",
+    "s": 0.19
+   }
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.68,
+       "src": "env.light"
+      }
+     ],
+     "value": 834
+    },
+    "q": 0.78
+   }
+  ],
+  "layers": [
+   {
+    "wave": "pulse",
+    "width": {
+     "mod": [
+      {
+       "amount": 0.16,
+       "src": "lfo.air"
+      }
+     ],
+     "value": 0.37
+    }
+   },
+   {
+    "cents": 8.0,
+    "level": "-7dB",
+    "wave": "triangle"
+   }
+  ],
+  "lfo": {
+   "air": {
+    "rate": "4.3hz",
+    "wave": "triangle"
+   }
+  }
+ }
+}

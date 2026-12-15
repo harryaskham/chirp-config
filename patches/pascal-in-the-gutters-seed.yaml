@@ -1,0 +1,31 @@
+{
+ "about": "Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv). BANKED by tools/patchbank.py (15 Dec 2026) from Pascal in the Gutters v1 (track seed): every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "gain": "-4.9dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "2ms",
+   "d": "180ms",
+   "r": "170ms",
+   "s": 0.74
+  },
+  "layers": [
+   {
+    "tiv": {
+     "benue": 0.56,
+     "bite": 0.46,
+     "kind": "ichegher",
+     "sustain": 0.66
+    },
+    "type": "tiv"
+   }
+  ]
+ }
+}
