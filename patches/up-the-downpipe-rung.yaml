@@ -1,0 +1,50 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "117ms",
+   "r": "88ms",
+   "s": 0.2
+  },
+  "env": {
+   "pluck": {
+    "a": "2ms",
+    "d": "69ms",
+    "r": "15ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "audible": false,
+    "name": "shell",
+    "ratio": 2.02
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 1.6,
+         "src": "env.pluck"
+        }
+       ],
+       "value": 0.14
+      },
+      "from": "shell"
+     }
+    ]
+   },
+   {
+    "cents": -4.0,
+    "level": "-11dB",
+    "wave": "triangle"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Up the Downpipe v2 (track rung): every extends and override resolved, so it stands by itself."
+}

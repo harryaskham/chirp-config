@@ -1,0 +1,30 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.2ms",
+   "d": "34ms",
+   "r": "26ms",
+   "s": 0.03
+  },
+  "layers": [
+   {
+    "level": "-5dB",
+    "phase": 0.0,
+    "ratio": 5.39
+   },
+   {
+    "level": "-11dB",
+    "phase": 0.0,
+    "ratio": 8.37
+   },
+   {
+    "level": "-3dB",
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Up the Downpipe v2 (track spray): every extends and override resolved, so it stands by itself."
+}

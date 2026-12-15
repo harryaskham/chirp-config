@@ -45,14 +45,23 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-sky-in-every-window-mist` | The Sky in Every Window v1 (track mist) |  |
 | `the-sky-in-every-window-window` | The Sky in Every Window v1 (track window) |  |
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
+| `the-tidemark-foam` | The Tidemark v3 (track foam) |  |
 | `the-tidemark-froth` | The Tidemark v1 (track froth) |  |
+| `the-tidemark-salt` | The Tidemark v3 (track salt) |  |
+| `the-tidemark-sand` | The Tidemark v3 (track sand) |  |
 | `the-tidemark-tide` | The Tidemark v1 (track tide) |  |
 | `the-tidemark-wood` | The Tidemark v2 (track wood) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `umbrella-exchange-blue` | Umbrella Exchange v1 (track blue) |  |
 | `umbrella-exchange-floor` | Umbrella Exchange v1 (track floor) |  |
 | `umbrella-exchange-paper` | Umbrella Exchange v1 (track paper) |  |
 | `umbrella-exchange-signal` | Umbrella Exchange v1 (track signal) |  |
+| `up-the-downpipe-chest` | Up the Downpipe v2 (track chest) |  |
+| `up-the-downpipe-coil` | Up the Downpipe v2 (track coil) |  |
 | `up-the-downpipe-glass` | Up the Downpipe v1 (track glass) |  |
 | `up-the-downpipe-pipe` | Up the Downpipe v1 (track pipe) |  |
+| `up-the-downpipe-ratchet` | Up the Downpipe v2 (track ratchet) |  |
 | `up-the-downpipe-reed` | Up the Downpipe v1 (track reed) |  |
+| `up-the-downpipe-rung` | Up the Downpipe v2 (track rung) |  |
+| `up-the-downpipe-spray` | Up the Downpipe v2 (track spray) |  |
+| `up-the-downpipe-stick` | Up the Downpipe v2 (track stick) |  |
 | `up-the-downpipe-wick` | Up the Downpipe v1 (track wick) |  |

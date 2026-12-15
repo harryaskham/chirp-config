@@ -10,9 +10,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
 | `+filter.cutoff` | 11 | 7 | `8300` in 1; `8000` in 2; `225` in 2; `9500` in 2; `370` in 2; `1640Hz` in 4; `9900` in 5; `8600` in 6; and 3 more values |  |
+| `+transient.attack` | 3 | 3 | `2.1` in 2; `1.4` in 4; `2.0` in 10 |  |
+| `+transient.sustain` | 3 | 3 | `-1.8` in 2; `-2.5` in 4; `-3.4` in 10 |  |
 | `+filter.kind` | 3 | 2 | `hp` in 2; `peak` in 4 |  |
-| `+transient.attack` | 2 | 2 | `1.4` in 4; `2.0` in 10 |  |
-| `+transient.sustain` | 2 | 2 | `-2.5` in 4; `-3.4` in 10 |  |
+| `+duck.attack` | 2 | 1 | `2ms` in 2 |  |
+| `+duck.by` | 2 | 1 | `chest` in 2 |  |
+| `+duck.depth` | 2 | 1 | `-7dB` in 2 |  |
+| `+duck.release` | 2 | 1 | `81ms` in 2 |  |
 | `+filter.gain` | 1 | 1 | `-6.6dB` in 4 |  |
 | `+filter.q` | 1 | 1 | `1.75` in 4 |  |
 | `+crush.bits` | 1 | 1 | `9.0` in 6 |  |

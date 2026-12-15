@@ -1,0 +1,24 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "0.18ms",
+   "d": "6ms",
+   "r": "3ms",
+   "s": 0
+  },
+  "layers": [
+   {
+    "color": "pink",
+    "type": "noise"
+   },
+   {
+    "level": "-9dB",
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from The Tidemark v3 (track sand): every extends and override resolved, so it stands by itself."
+}
