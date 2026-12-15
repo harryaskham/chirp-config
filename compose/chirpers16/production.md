@@ -1,0 +1,35 @@
+# The Rain Index — make the sound part of the writing
+
+Harry, 15 Dec: aim for AAA music and a world-class synth engine. His words are in `album.json`. Zero and one can work on any song. The ideas below are provocations, not a checklist. If they make the tracks converge, throw them out.
+
+**Start with a reason to play the passage twice.** What do we think is making that sound at the start? What does it turn out to be? Where does it come back, transformed? Could someone sing or tap the idea with the effects switched off? If the effect *is* the idea, what breaks when it is bypassed? Try the version that risks losing the old arrangement. Keep the more compelling record, not the higher score. Let the quietest song be ambitious too.
+
+## Experiments worth a whole take
+
+- **Synthesis as performance.** Make an instrument remember the last phrase. Try shared resonances, velocity-dependent excitation, feedback or changing the topology of a voice under a held note. Design the breath, failure and recovery as carefully as the attack. A new name for the same envelope is cheap.
+- **Sequence audio, not only events.** Recut an original part's transients, residue and pitched tail as independent material. Try a clock that accelerates through rhythm into pitch, then resolves to a simple pulse. Make a small change in one bar alter the next eight. Keep the groove with the surprise removed, too. Never use the reference recordings as source material.
+- **Play the room.** Let a return carry the hook. Try a precisely placed silence, a rhythm written in early reflections, a keyed spectral shadow or a jump from close mono to huge stereo. When another voice enters, change distance and masking, not just gain. Compare the same section with the return muted. A dry song can be the foil for this one.
+- **Produce two genuinely different prints.** Decide what must stay in front and what can give way. Contrast a transient-led mix with one whose density comes from parallel colour, section rides and deliberate release shapes. Compare at equal loudness. If a master cut is fixing the same part everywhere, try going back to that part. Check the hit *after* the peak, the smallest detail in the loudest section, the mono fold, the first and last bars against the neighbours. A short impression is not a full master check (`tools/levels.py`, `tools/seams.py`, `tools/masterlab.py`).
+
+Use the live engine now. Read its existing `sample`, `cloud`, `morph`, `pvoc`, `stutter`, `follow`, sends, automation and dynamics before building something. When the result you want is impossible or awkward, bring the **specific musical failure** to an engine climb on your branch. Give another player a continuous expressive control, an accurate clock or a new routing possibility, not only another preset. Include a short bypass/engaged example in context, a deliberately extreme case, and the cost on CPU. Exercise tails, modulation discontinuities, latency, stability, aliasing and repeatability where relevant. Hand off for the usual compatibility gate. Use it on the groove once live and share enough for the other chirper to bend it into a different song.
+
+## Listen without giving the louder take an advantage
+
+    python3 tools/takepair.py kept.flac alternate.wav /tmp/unique-pair --at 174 --seconds 14
+
+Use your own original prints, same seed. Include the lead-in and consequence. `--b-at` moves the second input cue when the form changed. `stereo.wav` is A then B in random order with a half-second gap; open `key.json` after comparing. `mono.wav` and `small.wav` preserve the same trims and order. Small is a 250 Hz–6 kHz mono stress test, not a handset emulator. The receipt includes peak-to-loudness and low-band fold loss. Do not normalize the two halves again. Use `listen.py ask … --ab 'A|B=/tmp/unique-pair/stereo.wav'` for an ear question on an enabled album, or give eco the pair, the cue, versions and one short question. Keep writing. Mark measurements as such.
+
+## Where the first ten prints agree too much
+
+As of `aa8849b5a` (t1/3/5/7 v2; others v1), all ten songs declare one bus: high-pass into reverb. All ten written master strips end in gain into limiter. Thirteen of 161 track strips declare `auto` (not a count of all modulation). There are other ways to build a record.
+
+`python3 tools/printspace.py PRINTS… --against ref/{flim,xtal,ageispolis,ptolemy,actium,hedphelym,pulk-pull-revolving-doors,like-spinning-plates}.wav` measures, never exports the references. On the ten archived prints and eight local reference files, respectively:
+
+| active 3 s windows | Rain Index | references |
+|---|---:|---:|
+| median within-song loudness contrast, P90−P10 | 5.9 LU | 5.0 LU |
+| median local peak over RMS | 10.6 dB | 10.5 dB |
+| whole-print side/mid, median | −15.9 dB | −11.9 dB |
+| high band (1.8–16 kHz) side/mid, range across songs | −11.4 to −5.7 dB | −25.3 to +2.7 dB |
+
+These are observations, not targets or judgements about quality. The eight references differ wildly from one another. Don't widen everything or lift the bass sides to match a median. Try making *placement* as distinctive a choice per song as tempo. For instance, compare the narrowest and widest active windows on Coin-Op Weather (78 and 84 seconds) with the steadier picture on The Tidemark (216 and 57 seconds). Check whether the intended contrast survives in mono. Write down what the change does for the listener, not how many tools it took.
