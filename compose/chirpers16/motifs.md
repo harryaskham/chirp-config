@@ -53,7 +53,7 @@ and a single beat of four, six or eight stitches. The rim follows the seven.
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
 
-## 03 · The Tidemark · v1
+## 03 · The Tidemark · v2
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -69,6 +69,17 @@ A4 and D4 against a low G. Put the sixteenths back one by one. A wooden drum cou
 five eighths against the bow-harp's seven; a pair of six-click edits uses G and A.
 At 3:25.71 the bells meet in unison. At 3:34.29 the left bell plays the opening
 track's fall forwards, spaced twice as far apart in beats.
+
+**Change hands · v2.** At 1:00 and 2:34.29 the next track's Coin slows to
+eleven eighths. Count 3+3+2+3. Start from E5 C#5 B4 G4 and turn up to A4 C#5 D5 F#5
+every fourth time. Split alternate notes between a high mbira on the left and a
+slit log an octave down on the right. Trade places after four turns and stop
+after eight. At 2:51.07 the C# becomes C natural, pointing into track 4.
+
+**Breath · v2.** From 2:00 let the cello finish seven flute phrases. It takes
+the last two notes an octave down six times. At 3:22.14 it reaches up to play
+E4 A3 at the flute's pitch. The two bells come together under the flute's G4.
+The last B3 becomes the first note of the piano on Coin-Op Weather.
 
 ## 04 · Coin-Op Weather · v1
 

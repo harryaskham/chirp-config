@@ -104,6 +104,28 @@ def build_song():
                     [0, 0.75, 2, 3.5, 4.25], ["A4", "F#4", "E4", "C#4", "B3"], strict=True
                 ):
                     hit("fixed", start + 2 * dt, pitch, 0.49, 0.72 - 0.07 * dt)
+            # Track four's Coin in A Mixolydian and slow motion. Eight turns in 44 beats.
+            # Swap the mbira and log after four turns; drop to C natural on the way out.
+            if section in ("ripple", "break") and not row:
+                for turn in range(8):
+                    cycle = start + turn * 11 / 2
+                    coins = ("E5", "C#5", "B4", "G4")
+                    if turn % 4 == 3:
+                        coins = ("A4", "C#5", "D5", "F#5")
+                    if section == "break" and turn >= 4:
+                        coins = (coins[0], "C5", *coins[2:])
+                    for j, offset in enumerate((0, 3, 6, 8)):
+                        high = (j + turn // 4 + int(section == "break")) % 2
+                        pitch = coins[j][:-1] + str(int(coins[j][-1]) - (1 - high))
+                        name = "bead" if high else "wood"
+                        hit(
+                            name,
+                            cycle + offset / 2,
+                            pitch,
+                            0.22 if high else 0.48,
+                            0.70 if not j else 0.56,
+                        )
+            pass_on = section == "out" or (section == "break" and row % 2) or section == "meet"
             if section in ("in", "out", "break", "meet") and not (section == "in" and not row):
                 index = (row + (2 if section == "out" else 0)) % len(ARCS)
                 if section == "meet":
@@ -111,7 +133,15 @@ def build_song():
                 for j, (off, pitch, duration) in enumerate(ARCS[index]):
                     if lap == RETURN and j:
                         continue
-                    hit("breath", start + off, pitch, duration, 0.57 + 0.08 * (j % 3))
+                    # The fourth and fifth notes used to be in the flute. Pass them
+                    # down one octave and bring them back to pitch at the meeting.
+                    if pass_on and j >= 3:
+                        answer = (
+                            pitch if section == "meet" else pitch[:-1] + str(int(pitch[-1]) - 1)
+                        )
+                        hit("cello", start + off, answer, duration, 0.68 if j == 3 else 0.61)
+                    else:
+                        hit("breath", start + off, pitch, duration, 0.57 + 0.08 * (j % 3))
             if section in ("ripple", "out", "break"):
                 # This five-eighth drum runs through the bar lines. Its phase survives each lap.
                 for k in range(LAP * 2):
@@ -140,7 +170,9 @@ def build_song():
                     continue
                 # The bass and cello interleave, leaving space for the bell fundamentals.
                 hit("bed", t, root, 2.57 if open_water else 1.91, 0.48 if open_water else 0.72)
-                if not open_water or (section == "slack" and bar % 2 == 0):
+                if (not open_water and not (pass_on and bar >= 2)) or (
+                    section == "slack" and bar % 2 == 0
+                ):
                     hit("cello", t + 1.25, answer, 1.54, 0.66 if bar % 2 else 0.56)
                 if lap and section != "shore" and lap != RETURN:
                     hit(
@@ -150,7 +182,7 @@ def build_song():
                         2.34 if not crest else 1.58,
                         0.51 + 0.06 * (bar % 2),
                     )
-                if section in ("ripple", "break", "meet"):
+                if section in ("ripple", "break", "meet") and not (crest and bar % 2 == row % 2):
                     hit("window", t + 0.75, light, 0.83 if crest else 1.62, 0.68)
                     if bar % 2 and crest:
                         hit("window", t + 2.375, light.split(",")[0], 0.27, 0.47)
@@ -225,11 +257,13 @@ def build_song():
             "amp": "a=9ms d=90ms s=0.37 r=87ms",
         }
     }
-    part("fixed", "bellows-air-celesta", -10.5, -0.49, -12, ["hp cutoff=200", "lp cutoff=6100"])
-    part("tide", bell, -9.2, 0.53, -9, ["hp cutoff=200", "lp cutoff=6300"], "colour")
-    part("bed", sub, -9.2, fx=["hp cutoff=29"])
+    part("bead", "chime-mbira", -1.5, -0.32, -12, ["hp cutoff=380", "lp cutoff=4400"])
+    part("wood", {"extends": "tiv-indyer"}, -9.5, 0.36, -13, ["hp cutoff=160", "lp cutoff=2300"])
+    part("fixed", "bellows-air-celesta", -11.5, -0.49, -12, ["hp cutoff=200", "lp cutoff=5100"])
+    part("tide", bell, -10.2, 0.53, -9, ["hp cutoff=200", "lp cutoff=6300"], "colour")
+    part("bed", sub, -9.7, fx=["hp cutoff=29"])
     part("cello", "bellows-air-cello", -9, -0.08, -16, ["hp cutoff=55", "lp cutoff=1450"], "pos")
-    part("breath", "chamorro-piao", -9, 0.06, -9, ["hp cutoff=180", "lp cutoff=3400"])
+    part("breath", "chamorro-piao", -9, 0.06, -9, ["hp cutoff=180", "lp cutoff=2750"])
     part("cloud", "juno-pad", -12, 0.04, -15, ["hp cutoff=145", "lp cutoff=1850"])
     part("window", "bellows-air-dx_tines", -10, -0.17, -10, ["hp cutoff=235"], "idx")
     part("heart", "909", -2)
@@ -258,7 +292,7 @@ def build_song():
             "lp cutoff=4800",
         ],
     )
-    part("froth", air, -4.5, -0.17, -15, ["hp cutoff=5900", "lp cutoff=15100"])
+    part("froth", air, -6, -0.17, -15, ["hp cutoff=5900", "lp cutoff=16700"])
     assert not parts
     return {
         "meta": {
@@ -280,11 +314,11 @@ def build_song():
             "fx": [
                 "hp cutoff=26",
                 "filter kind=lowshelf cutoff=135Hz gain=2.6dB",
-                "filter kind=peak cutoff=95Hz q=1.7 gain=-1.8dB",
-                "filter kind=peak cutoff=288Hz q=1.5 gain=-1.8dB",
-                "filter kind=peak cutoff=740Hz q=0.94 gain=-0.7dB",
+                "filter kind=peak cutoff=95Hz q=1.7 gain=-2.4dB",
+                "filter kind=peak cutoff=345Hz q=1.25 gain=-4.6dB",
+                "filter kind=peak cutoff=1410Hz q=1.9 gain=-1.6dB",
                 "filter kind=highshelf cutoff=5200Hz gain=0.7dB",
-                "gain gain=9dB",
+                "gain gain=9.6dB",
                 "limiter ceiling=-1.3dB release=110ms",
             ]
         },
