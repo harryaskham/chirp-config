@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v2
+## 01 · A Drop Out of Place · v3
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -15,9 +15,24 @@ reverse alternate falls and let the middle note splinter into seven clicks. The
 gap between attacks shrinks from a quarter beat to a sixteenth.
 
 **Waterline.** Try the cell over D–F#m–G–A–Bm, then start on B and change the top
-line to F#5 D5 C#5 A4 B4. A frame drum steps by seven sixteenths against it. Reset
-its phase one sixteenth earlier on each five-bar sheet within a section. A soft
+line to F#5 D5 C#5 A4 B4. A frame drum steps by seven sixteenths against it. Outside
+the wheel, reset it one sixteenth earlier on each sheet of a section. A soft
 3+3+2 spray and five quick rim hits at the end of a bar cut across that pulse.
+
+**Strip · v3.** A4 F#4 E4 C#4 B3 A3 D4 on four struck bells and three wooden
+bars. At 1:01 the first little fall hides this whole phrase in half a second.
+The two outer drops have the room to themselves. Play the strip eleven times
+through the edit, once more at 2:46. The fifth tap stays in the centre.
+
+**Wheel · v3.** At 1:02.5 cut the seven attacks apart. Put one on each frame
+drum stroke. A lap takes seven times seven sixteenths. Four laps, 49 beats,
+without resetting at the sheet. Keep the frame left and the cuts right.
+At 2:50 walk the same wheel backwards. Let Ebb and the horn pass through it.
+
+**Leader · v3.** At 2:30 play the same strip sixteen times slower. Hear the
+three wooden taps backwards first. At 2:32 the first A returns as A2 above
+a kick. Give the next tap to the snare. Double speed each time: 16, 8, 4, 2,
+1 beats. At 2:45.5 hand the rhythm back to the kit.
 
 **Return · v2.** The closer's D4 horn sounds over D2 at the start. At 1:29.75
 and 2:49.75, start the celesta half a beat before the change. It plays Ebb from

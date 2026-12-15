@@ -1,5 +1,24 @@
 # The Rain Index: sound bank
 
+## 01 · A Drop Out of Place · v3
+
+**The strip.** Make a two-second song inside the song. Leave the first
+half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
+last three sixteenths for marimba with progressively less tube resonance.
+No room on the tape. Keep 20 ms free before the next onset for releases.
+
+**Four tape heads.** Give all four the same strip and root C4. Keep the
+gate at one. No time stretch. Play C6 for a tiny roll. Play C2 up to C6 for
+the bass and its acceleration. Alternate the sides on each run. A third
+head goes backwards two octaves higher in the blank leader of the first
+three passes. It finishes before the first forward attack.
+
+**The cut.** Divide the fourth head into sixteen pads. Take 4, 8, 10,
+12, 13, 14 and 15 counting from zero. Use the frame's seven-sixteenth
+pulse first in score order, then last pad to first. Open the stereo image
+as they meet. The bass head sends to an octave-up delay and plate. Close
+the send before tap five. Duck the return with the head itself.
+
 ## 02 · Up the Downpipe · v2
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats

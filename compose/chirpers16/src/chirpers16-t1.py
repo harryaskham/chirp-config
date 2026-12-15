@@ -66,9 +66,178 @@ def score(events):
     return " ".join(tokens)
 
 
+def start_of(name):
+    return SHEET * sum(n for _, n in FORM[: [s for s, _ in FORM].index(name)])
+
+
+ZIP = start_of("zip")
+LIFT = start_of("lift")
+# Four beats of tape, including the leader. A C6 key plays them in one beat;
+# C2 takes four bars. One score for the tiny edit and its slow bass answer.
+BITE = (1, 2, 2.5, 3, 3.25, 3.5, 3.75)
+MELODY = tuple(lower(n) for n in FALL) + ("A3", "D4")
+TAPE = 4
+# The run occupies 16 + 8 + 4 + 2 + 1 beats. The next drop waits one beat.
+LENGTHS = (16, 8, 4, 2, 1)
+REELS = [(LIFT + sum(LENGTHS[:i]), 2 + i) for i in range(len(LENGTHS))]
+REJOIN = LIFT + sum(LENGTHS)
+SUN = start_of("sun")
+# C4 selects slice zero, not a concert pitch.
+PADS = (
+    "C4",
+    "C#4",
+    "D4",
+    "D#4",
+    "E4",
+    "F4",
+    "F#4",
+    "G4",
+    "G#4",
+    "A4",
+    "A#4",
+    "B4",
+    "C5",
+    "C#5",
+    "D5",
+    "D#5",
+)
+
+
+def matrix():
+    def strike(ratio, depth, decay, noise):
+        return {
+            "synth": {
+                "layers": [
+                    {"name": "edge", "audible": False, "ratio": ratio},
+                    {"pm": [{"from": "edge", "depth": ride("env.hit", 0.01, depth)}]},
+                    "sine ratio=2.01 level=-13dB",
+                    {"type": "noise", "color": "pink", "level": f"{noise}dB"},
+                ],
+                "env": {"hit": "0.4ms 19ms 0 3ms"},
+                "amp": f"0.65ms {decay}ms 0.04 10ms",
+            },
+            "play": {"gate": 1},
+        }
+
+    def block(mallet, tube):
+        bar = {"kind": "marimba", "mallet": mallet, "tube": tube, "decay": 0.47, "shimmer": 0.08}
+        return {
+            "synth": {
+                "layers": [{"type": "bar", "bar": bar}, "sine level=-9dB"],
+                "amp": "1ms 77ms 0.12 12ms",
+            },
+            "play": {"gate": 1},
+        }
+
+    # From bell to wood. The end of each stroke leaves a sliver of unplayed
+    # tape before the next attack. No ambience is printed onto the strip.
+    voices = (
+        ("pin", strike(3.5, 1.5, 205, -34)),
+        ("cup", strike(2.36, 0.89, 178, -32)),
+        ("reedtip", strike(1.99, 1.1, 163, -29)),
+        ("rim", strike(4.16, 0.72, 95, -27)),
+        ("box", block(0.81, 0.92)),
+        ("heel", block(0.6, 0.54)),
+        ("knock", block(0.35, 0.25)),
+    )
+    tracks = []
+    stops = BITE[1:] + (TAPE,)
+    for i, (name, patch) in enumerate(voices):
+        at = BITE[i]
+        gate = min(0.69, stops[i] - at - 0.04)
+        tracks.append(
+            {
+                "name": name,
+                "patch": patch,
+                "score": f"R/{at}b {MELODY[i]}/{gate:g}b@0.87 R/{TAPE - at - gate:g}b",
+            }
+        )
+    return {"tempo": BPM, "tail": "0s", "event_stable": True, "tracks": tracks}
+
+
+def ride(name, value, amount):
+    return {"value": value, "mod": [{"src": name, "amount": amount}]}
+
+
+def play_tape(lanes, bursts):
+    # Empty the first cell so it can show the join. At the lift slow
+    # the edit into the bass and let the kit borrow its attacks.
+    for name in (
+        "bass",
+        "kick",
+        "hat",
+        "shell",
+        "frame",
+        "back",
+        "teeth",
+        "water",
+        "keys",
+        "spray",
+    ):
+        lanes[name][:] = [
+            e for e in lanes[name] if not ZIP <= e[0] < ZIP + CELL and not LIFT <= e[0] < REJOIN
+        ]
+    for name in ("drop", "elsewhere"):
+        lanes[name][:] = [e for e in lanes[name] if not LIFT < e[0] < REJOIN]
+    pan = {"zipper": [(0, 0.5)], "keel": [(0, 0.5)]}
+
+    def run(head, t, octave, way):
+        rate = 2 ** (octave - 4)
+        lanes[head].append((t, "C" + str(octave), TAPE / rate, 0.86))
+        p = pan[head]
+        for i, off in enumerate(BITE):
+            where = (0.16, 0.84, 0.25, 0.74, 0.5, 0.22, 0.8)[i]
+            now = t + off / rate
+            p.extend(
+                [(now - 0.08 / rate, p[-1][1]), (now - 0.015 / rate, where if way else 1 - where)]
+            )
+
+    # Cut at the sixteenths. The frame locks onto the seven of the wheel,
+    # which keeps turning across the sheet boundaries. Each time it comes
+    # around, a different note meets the bar. On the way home rewind it.
+    for start, reverse in ((ZIP + CELL, False), (SUN, True)):
+        step = 7 / 4
+        n = BAR * len(BITE)
+        lanes["frame"][:] = [e for e in lanes["frame"] if not start <= e[0] < start + n * step]
+        for j in range(n):
+            k = j % len(BITE)
+            pos = -1 - k if reverse else k
+            pad = PADS[round(len(PADS) / TAPE * BITE[pos])]
+            level = (0.85, 0.63, 0.71, 0.69, 0.96, 0.91, 1)[pos]
+            at = start + j * step
+            lanes["wheel"].append((at, pad, 0.239, level))
+            lanes["frame"].append(
+                (at, "A3" if j % 2 else "D4", 0.104, 0.91 if j % 4 == 0 else 0.76)
+            )
+    for i, t in enumerate(bursts):
+        if not LIFT <= t < REJOIN:
+            run("zipper", t, 6, not i % 2)
+    for i, (t, octave) in enumerate(REELS):
+        run("keel", t, octave, not i % 2)
+        rate = 2 ** (octave - 4)
+        # The leader takes a quarter of the reel. Fill its space with a
+        # backwards copy moving four times as fast, up to the treble limit.
+        if octave <= 4:
+            lanes["returning"].append((t, "C" + str(octave + 2), 1 / rate, 0.88))
+        # Thicken the low attacks first; let the frame and rim take over.
+        for j, off in enumerate(BITE):
+            at = t + off / rate
+            if i < 2 and j in (0, 2, 4, 6):
+                lanes["kick"].append((at, "k", 0.21, 0.91 if j == 0 else 0.74))
+            if i < 3 and j in (1, 3, 5):
+                lanes["back"].append((at + 0.025, "s", 0.18, 0.77 - 0.09 * i))
+            if i < 4 and j != 4:
+                lanes["frame"].append((at, "A3" if j % 2 else "D4", 0.082, 0.67))
+    return {
+        name: {"travel": {"points": [[f"{t:.7f}b", v] for t, v in events]}}
+        for name, events in pan.items()
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     sweep = []
+    bursts = []
 
     def play(name, time, pitch, length, level):
         lanes[name].append((time, pitch, length, level))
@@ -145,9 +314,8 @@ def build_song():
                     else:
                         play("drop", when, note, 0.39 if open_air else 0.22, vel)
                     if splice and i == 2:
-                        # Binary subdivisions collapse to the length of one click.
-                        for j, dt in enumerate((0.25, 0.50, 0.625, 0.75, 0.8125, 0.875, 0.9375)):
-                            play("pixel", when + dt, lower(note), 0.05, 0.86 - 0.064 * j)
+                        # One revolution of the strip in a beat.
+                        bursts.append(when)
                     if section == "sun" and i in ((0, 2, 4) if last else (0, 4)):
                         play("ice", when + 0.125, note, 0.31, 0.60 + 0.06 * row)
                 if section in ("street", "sun") and turn in (1, 3):
@@ -269,6 +437,7 @@ def build_song():
                         play("teeth", t + 3 + j / 5, "rs", 0.066, 0.44 + j * 0.094)
         base += count * SHEET
     assert base == END
+    travel = play_tape(lanes, bursts)
     tracks = []
 
     def track(name, patch, gain, pan=0, room=None, fx=(), **extra):
@@ -353,7 +522,21 @@ def build_song():
     track("back", "909", 1, 0.04, -15)
     track("hat", "909", 9, -0.16, fx=["lp cutoff=8300"])
     track("teeth", "909", 2, 0.36, -13)
-    track("frame", "selkup-pyngyr", 0.5, -0.34, -13, ["hp cutoff=155"])
+    # In the street let the frame lead. Open the two sides when the
+    # slices take its rhythm, then return to the single drum at the seam.
+    reach = [(0, 0), (SHEET * 2 - 1, 0), (SHEET * 2, 0.6), (ZIP - 4, 0.6)]
+    for t in (ZIP + CELL, SUN):
+        reach.extend([(t - 1, 0), (t, 1), (t + 48, 1), (t + 49, 0)])
+    spread = {"open": {"points": [[f"{t}b", v] for t, v in reach]}}
+    track(
+        "frame",
+        "selkup-pyngyr",
+        0.5,
+        ride("auto.open", -0.34, -0.18),
+        -13,
+        ["hp cutoff=155", {"type": "gain", "gain": ride("auto.open", "0dB", 3.6)}],
+        auto=spread,
+    )
     track("shell", "chamorro-kaskabet", -10, 0.40, -13, ["hp cutoff=850", "lp cutoff=6900"])
     spray = {
         "synth": {
@@ -362,6 +545,47 @@ def build_song():
         }
     }
     track("spray", spray, -4, 0.26, -16, ["hp cutoff=5700", "lp cutoff=11400"])
+    reel = {
+        "synth": {
+            "layers": [{"type": "sample", "song": "strip", "root": "C4"}],
+            "amp": "1ms 0 1 2ms",
+        },
+        "play": {"gate": 1},
+    }
+    for head, gain in (("zipper", -0.5), ("keel", -2)):
+        track(
+            head,
+            reel,
+            gain,
+            ride("auto.travel", -1, 2),
+            auto=travel[head],
+            fx=["lp cutoff=9700"],
+        )
+    # Throw the early notes over the gap in the kick. Leave the fifth
+    # strike and everything after it off the send.
+    keel = tracks[-1]
+    throw = [(0, 0)]
+    for t, octave in REELS:
+        rate = 2 ** (octave - 4)
+        throw.extend([(t, 0), (t + 0.85 / rate, 1), (t + 2.83 / rate, 1), (t + 3.12 / rate, 0)])
+    keel["auto"]["throw"] = {"points": [[f"{t:g}b", v] for t, v in throw]}
+    keel["sends"] = {"canopy": ride("auto.throw", "-90dB", 84)}
+    backwards = {
+        "synth": {
+            "layers": [{"type": "sample", "song": "strip", "root": "C4", "reverse": True}],
+            "amp": "3ms 0 1 3ms",
+        },
+        "play": {"gate": 1},
+    }
+    track("returning", backwards, -4, 0.31, -14, ["hp cutoff=97", "lp cutoff=6600"])
+    pads = {
+        "synth": {
+            "layers": [{"type": "sample", "root": "C4", "song": "strip", "slices": len(PADS)}],
+            "amp": "1ms 99ms 0.53 7ms",
+        },
+        "play": {"gate": 1},
+    }
+    track("wheel", pads, 3.5, 0.54, -14, ["hp cutoff=107", "lp cutoff=4500"])
     assert not lanes
     return {
         "meta": {
@@ -375,8 +599,18 @@ def build_song():
         "event_stable": True,
         "ceiling": "-1.2dB",
         "tail": "2s",
+        "songs": {"strip": matrix()},
         "buses": {
-            "rain": {"fx": ["hp cutoff=260", "reverb kind=hall decay=2.7s mix=1 predelay=28ms"]}
+            "canopy": {
+                "fx": [
+                    "hp cutoff=110",
+                    "pitch semitones=12 mix=1",
+                    "delay time=3/16 feedback=0.34 ping_pong=true mix=1 tone=2800",
+                    "reverb kind=plate decay=2.4s mix=0.49",
+                    "duck by=keel depth=-7dB attack=4ms release=130ms",
+                ]
+            },
+            "rain": {"fx": ["hp cutoff=260", "reverb kind=hall decay=2.7s mix=1 predelay=28ms"]},
         },
         "tracks": tracks,
         "master": {
@@ -387,6 +621,7 @@ def build_song():
                 "filter kind=peak cutoff=710Hz q=0.78 gain=-3.5dB",
                 "filter kind=peak cutoff=7650Hz q=2.5 gain=1.9dB",
                 "filter kind=highshelf cutoff=5300Hz gain=0.6dB",
+                "width width=1.15 mono_below=120",
                 "gain gain=8.5dB",
                 "limiter ceiling=-1.3dB release=90ms",
             ]

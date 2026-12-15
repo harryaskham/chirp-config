@@ -10893,15 +10893,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t1 OUT.wav",
       "best": {
-        "score": 99.3,
-        "version": "v2",
+        "score": 98.83,
+        "version": "v3",
         "commit": "see git log songs/chirpers16-t1.yaml",
         "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 2,
+      "rounds": 3,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -10919,7 +10919,7 @@
         "note": "COMPOSE (opener, 180-540 s): TRACK 1 (OPENER). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): clicks-and-cuts overture: the album's material arriving as fragments, edits and micro-loops that lock into a groove. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-15T02:36:57Z",
+        "at": "2026-12-15T09:42:08Z",
         "who": "chirper-zero"
       }
     },
