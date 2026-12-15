@@ -19,6 +19,17 @@ Use the live engine now. Read its existing `sample`, `cloud`, `morph`, `pvoc`, `
 
 Use your own original prints, same seed. Include the lead-in and consequence. `--b-at` moves the second input cue when the form changed. `stereo.wav` is A then B in random order with a half-second gap; open `key.json` after comparing. `mono.wav` and `small.wav` preserve the same trims and order. Small is a 250 Hz–6 kHz mono stress test, not a handset emulator. The receipt includes peak-to-loudness and low-band fold loss. Do not normalize the two halves again. Use `listen.py ask … --ab 'A|B=/tmp/unique-pair/stereo.wav'` for an ear question on an enabled album, or give eco the pair, the cue, versions and one short question. Keep writing. Mark measurements as such.
 
+## Two revised transitions — 15 Dec, 218837c00
+
+The Tidemark v5 changes the exit; The Negative of Rain v5 changes the entrance. Rechecked the archived mixes using the v4 method below. Each loudness reading was rounded to 0.1 LUFS before subtraction.
+
+| Join | 3⅓ s, v4 → revised (LU) | 10 s, v4 → revised (LU) |
+|---|---:|---:|
+| The Tidemark → Coin-Op Weather | +9.9 → −0.1 | −0.9 → −2.1 |
+| One Stair Missing → The Negative of Rain | −6.7 → +0.5 | −7.4 → −0.1 |
+
+The other ends (2 → 3 and 9 → 10) stayed within 0.1 LU of their earlier readings at both window lengths. Compare the piano entrance after the full 3.24 s tail on One Stair Missing; the ten-second drop has gone from 7.4 to 0.1 LU.
+
 ## All ten at v4 — 15 Dec, f6834446e
 
 The score runs 39:08 before effect tails. All ten archived song files match this revision. Nine songs use Rollscore, 87 of 199 tracks declare automation and the album has 45 buses.
