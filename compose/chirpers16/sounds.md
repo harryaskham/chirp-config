@@ -20,6 +20,26 @@ and white noise. Set `down: true`, duck them from the stick. Throw the
 skin, stick and plucks across a stereo delay of seven 32nds, then tape
 and plate. The reed clears space in the return when it comes back in.
 
+## 03 · The Tidemark · v3
+
+**Play the empty steps.** Use a short noise attack with no oscillator:
+pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
+hands. On the left, run it through a wet tube resonator. On the right,
+use strings. Set both to E3. The hands change sides as the bass recedes.
+
+**Tune between taps.** Give each hand its own root lane. Start moving a
+quarter beat before the strike and arrive 100 ms early. One side retunes
+while the other rings. The lane offsets in semitones are −5 −3 0 2 5 3 0 −2.
+Lower the second step to −4 when Coin takes C natural. Let the decay grow
+from 0.68 to 0.99. To transpose Ebb, change the two resonators' tuning,
+not the strikes. Try +2 against the same pitches in Coin.
+
+**Flood the basin.** Send the thumb and both hands to an eleven-sixteenth
+stereo delay, then tape and chamber. Duck the return from the flute. Give
+the thumb a breath of white noise high-passed at 5.9 kHz. Start it 1¼ beats
+early and let the attack take nearly the whole note. Pull it back by
+6.5 dB as the bass drops out.
+
 ## 04 · Coin-Op Weather · v2
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same

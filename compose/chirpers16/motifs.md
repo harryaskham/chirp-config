@@ -67,7 +67,7 @@ plucks step down an octave every two bars while the drums come back in.
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
 
-## 03 · The Tidemark · v2
+## 03 · The Tidemark · v3
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -89,6 +89,20 @@ eleven eighths. Count 3+3+2+3. Start from E5 C#5 B4 G4 and turn up to A4 C#5 D5 
 every fourth time. Split alternate notes between a high mbira on the left and a
 slit log an octave down on the right. Trade places after four turns and stop
 after eight. At 2:51.07 the C# becomes C natural, pointing into track 4.
+The flute follows at 2:56.79. Soften the four C#s in the bells but let them keep
+their pitches and their places in the canon.
+
+**The gaps · v3.** Coin strikes on eighths 0, 3, 6 and 8. At 2:34.29
+play Ebb an octave down on the other seven: 1, 2, 4, 5, 7, 9, 10. Continue
+the tune across the joins. Eight turns of Coin fit seven complete Ebbs.
+The last three Ebbs have C natural. At 2:50 lose the bass and let a pair
+of resonating drums trade sides. Lengthen the mbira strokes from 0.22
+to 1.86 beats throughout the return.
+
+**Foam · v3.** Before each passage, try the seven gaps on their own:
+the first seven notes of Ebb, then the same notes in reverse. Swell into
+the first thumb stroke of each turn. At 3:05.71 take the thumb and log
+away. Play their four strokes on the kick and answer in the gaps once more.
 
 **Breath · v2.** From 2:00 let the cello finish seven flute phrases. It takes
 the last two notes an octave down six times. At 3:22.14 it reaches up to play

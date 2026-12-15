@@ -72,6 +72,81 @@ def lane(events):
     return " ".join(parts)
 
 
+COIN = (0, 3, 6, 8)
+GAPS = tuple(i for i in range(11) if i not in COIN)
+TURNS = len(THEME)
+RIPPLE = LAP * sum(n for _, n in FORM[:2])
+BACK = LAP * sum(n for _, n in FORM[:5])
+LAND = BACK + TURNS * 11 / 2
+assert BACK == 216 and LAND == 260 and len(GAPS) == 7
+
+
+def curve(points):
+    return {"points": [[f"{t:g}b", v] for t, v in points]}
+
+
+def ride(name, value, amount):
+    return {"value": value, "mod": [{"src": "auto." + name, "amount": amount}]}
+
+
+def negative(parts):
+    # The four attacks and seven rests fill eleven eighths. Across eight
+    # turns the rests sing Ebb seven times, starting one note earlier each turn.
+    # All the strikes are noise. Tune a pipe on one side, strings on the other.
+    contour = (-5, -3, 0, 2, 5, 3, 0, -2)  # semitones from E3
+    pitch = {name: [(0, 0)] for name in ("salt", "sand")}
+
+    def tap(t, pos, hand, vel, lower=False):
+        name = ("salt", "sand")[hand]
+        offset = contour[pos] - (lower and pos == 1)
+        parts[name].append((t, "E3", 0.19, vel))
+        # Retune while the other side rings. The 100 ms before each
+        # strike lets the physical model settle to the next pitch.
+        bends = pitch[name]
+        bends.extend([(t - 0.25, bends[-1][1]), (t - 0.14, (offset + 5) / 10)])
+
+    # Before Coin, cast a shadow of each attack it will leave out.
+    # The second time read the same shadow in reverse.
+    for n, at in enumerate((RIPPLE, BACK)):
+        for i, slot in enumerate(GAPS):
+            pos = 6 - i if n else i
+            tap(at - (11 - slot) / 2, pos, (i + n) % 2, 0.31 + 0.052 * i)
+    for turn in range(TURNS):
+        for beat, slot in enumerate(GAPS):
+            pos = (turn * len(GAPS) + beat) % TURNS
+            t = BACK + (turn * 11 + slot) / 2
+            tap(t, pos, pos % 2, LOUD[pos], turn >= 4)
+    # Let the drums repeat the figure once in the open at the far side,
+    # with a low thud on the four places formerly occupied by Coin.
+    for i, slot in enumerate(GAPS):
+        tap(LAND + slot / 2, 6 - i, i % 2, 0.77 - 0.057 * i, True)
+    for name in ("heart", "brush", "froth", "chip", "splice", "clay", "cloud", "window"):
+        parts[name][:] = [e for e in parts[name] if not BACK <= e[0] < LAND + 5.5]
+    for slot in COIN:
+        parts["heart"].append((LAND + slot / 2, "k", 0.34, 0.79 if slot else 0.96))
+    # Take out the bass but keep the two notes of the cello's answer.
+    for name in ("bed", "cello"):
+        parts[name][:] = [
+            e
+            for e in parts[name]
+            if not BACK + 22 <= e[0] < LAND
+            or (name == "cello" and e[0] in (BACK + 3 * LAP + 7, BACK + 3 * LAP + 8))
+        ]
+    # The flute hears the changed third and takes it from the mbira.
+    parts["breath"] = [
+        (t, "C5" if BACK + 22 <= t < LAND and key == "C#5" else key, length, v)
+        for t, key, length, v in parts["breath"]
+    ]
+    # Draw the high air in towards Coin. In the second passage let it
+    # anticipate the *other* hand. Cut it off as the thumb strikes.
+    for start in (RIPPLE, BACK):
+        for i in range(TURNS):
+            offset = 1.5 if (i >= 4) == (start == BACK) else 0
+            t = start + i * 5.5 + offset
+            parts["foam"].append((t - 1.25, "G4", 1.25, 0.54 + 0.084 * (i % 4)))
+    return {name: curve(points) for name, points in pitch.items()}
+
+
 def build_song():
     parts = defaultdict(list)
     motion = []
@@ -114,7 +189,7 @@ def build_song():
                         coins = ("A4", "C#5", "D5", "F#5")
                     if section == "break" and turn >= 4:
                         coins = (coins[0], "C5", *coins[2:])
-                    for j, offset in enumerate((0, 3, 6, 8)):
+                    for j, offset in enumerate(COIN):
                         high = (j + turn // 4 + int(section == "break")) % 2
                         pitch = coins[j][:-1] + str(int(coins[j][-1]) - (1 - high))
                         name = "bead" if high else "wood"
@@ -122,7 +197,7 @@ def build_song():
                             name,
                             cycle + offset / 2,
                             pitch,
-                            0.22 if high else 0.48,
+                            (1.86 if section == "break" else 0.22) if high else 0.48,
                             0.70 if not j else 0.56,
                         )
             pass_on = section == "out" or (section == "break" and row % 2) or section == "meet"
@@ -201,6 +276,7 @@ def build_song():
                         hit("froth", t + slot / 4, "E5", 0.12, 0.46 + 0.18 * (slot == 9))
             lap += 1
     assert lap * LAP == END
+    root_lane = negative(parts)
     tracks = []
 
     def part(name, patch, db, pan=0, send=None, fx=(), auto=None):
@@ -292,7 +368,82 @@ def build_song():
             "lp cutoff=4800",
         ],
     )
-    part("froth", air, -6, -0.17, -15, ["hp cutoff=5900", "lp cutoff=16700"])
+    part("froth", air, -9, -0.17, -15, ["hp cutoff=5900", "lp cutoff=14000"])
+    # A seed against a hollow tube. The stroke has no pitched layer.
+    seed = {
+        "synth": {
+            "layers": [
+                {"type": "noise", "color": "pink"},
+                {"type": "noise", "color": "white", "level": "-9dB"},
+            ],
+            "amp": "0.18ms 6ms 0 3ms",
+        }
+    }
+    for name, kind, pan in (("salt", "tube", -0.53), ("sand", "string", 0.53)):
+        part(
+            name,
+            seed,
+            -11 if name == "salt" else -10,
+            pan,
+            -15,
+            [
+                {
+                    "type": "resonator",
+                    "kind": kind,
+                    "freq": 164.813778,
+                    "spread": 0.55,
+                    "tune": ride("root", -5, 10),
+                    "decay": ride("lift", 0.68, 0.31),
+                    "bright": 0.44,
+                    "mix": 1,
+                },
+                "hp cutoff=95",
+                "lp cutoff=3350",
+            ],
+        )
+        skin = tracks[-1]
+        skin["auto"] = {
+            "root": root_lane[name],
+            "lift": curve(
+                [(0, 0), (BACK, 0), (BACK + 22, 0.68), (LAND - 5.5, 1), (LAND + 5.5, 0.28)]
+            ),
+            "cross": curve([(0, 0), (BACK + 19, 0), (BACK + 25, 1), (LAND, 1), (LAND + 5.5, 0.5)]),
+        }
+        skin["pan"] = ride("cross", pan, -2 * pan)
+        skin["sends"]["basin"] = ride("lift", "-19dB", 11)
+    by_name = {t["name"]: t for t in tracks}
+    by_name["bead"]["auto"] = {
+        "reach": curve([(0, 0), (BACK - 1, 0), (BACK, 0.3), (BACK + 22, 0.67), (LAND, 1)])
+    }
+    by_name["bead"]["sends"]["basin"] = ride("reach", "-62dB", 55)
+    # Keep the phasing bells in tune with themselves. Pull the four C#s
+    # into the background against the new C in the mbira, flute and tube bank.
+    for voice in ("fixed", "tide"):
+        shade = [(0, 0)]
+        for lap in range(BACK // LAP + 2, BACK // LAP + 4):
+            lag = DRIFT * (RETURN - lap) if voice == "tide" else 0
+            at = lap * LAP + AT[1] - lag
+            shade.extend([(at - 0.19, 0), (at - 0.02, 1), (at + 0.35, 1), (at + 0.84, 0)])
+        tr = by_name[voice]
+        tr.setdefault("auto", {})["veil"] = curve(shade)
+        tr["fx"].append({"type": "gain", "gain": ride("veil", "0dB", -10)})
+    foam = {
+        "synth": {"layers": [{"type": "noise", "color": "white"}], "amp": "865ms 12ms 1 11ms"},
+        "play": {"gate": 1.0},
+    }
+    part("foam", foam, -17, 0.0, -19, ["hp cutoff=5900", "lp cutoff=14600"])
+    current = tracks[-1]
+    wind = [(0, 0.5)]
+    for at in (RIPPLE, BACK):
+        wind.extend([(at - 2, 0.5), (at, 0.87), (at + 19, 0.87), (at + 24, 0.13), (at + 44, 0.5)])
+    # Let the first swell stay under the busy kit, open it as the drums
+    # disappear, then pull it back with the bass at the crossing.
+    cover = curve(
+        [(0, 0.49), (BACK - 3, 0.49), (BACK - 1.5, 0), (BACK + 18, 0), (BACK + 22, 1), (LAND, 1)]
+    )
+    current["auto"] = {"wind": curve(wind), "cover": cover}
+    current["fx"].append({"type": "gain", "gain": ride("cover", "0dB", -6.5)})
+    current["pan"] = ride("wind", -0.94, 1.88)
     assert not parts
     return {
         "meta": {
@@ -307,7 +458,17 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "3s",
         "buses": {
-            "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]}
+            "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]},
+            "basin": {
+                "fx": [
+                    "hp cutoff=167",
+                    "delay time=11/16 feedback=0.23 ping_pong=true mix=1 tone=2750",
+                    "tape warmth=0.34 mix=0.42",
+                    "hp cutoff=168",
+                    "reverb kind=chamber decay=2.2s mix=0.48",
+                    "duck by=breath depth=-7dB attack=6ms release=243ms",
+                ]
+            },
         },
         "tracks": tracks,
         "master": {
@@ -317,8 +478,9 @@ def build_song():
                 "filter kind=peak cutoff=95Hz q=1.7 gain=-2.4dB",
                 "filter kind=peak cutoff=345Hz q=1.25 gain=-4.6dB",
                 "filter kind=peak cutoff=1410Hz q=1.9 gain=-1.6dB",
-                "filter kind=highshelf cutoff=5200Hz gain=0.7dB",
-                "gain gain=9.6dB",
+                "filter kind=highshelf cutoff=6800Hz gain=1.25dB",
+                "width width=1.16 mono_below=142",
+                "gain gain=10.1dB",
                 "limiter ceiling=-1.3dB release=110ms",
             ]
         },
