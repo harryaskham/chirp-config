@@ -390,7 +390,7 @@ right. Give each clap as many hat strokes as there are strides in its gap.
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
 
-## 09 · The Negative of Rain · v3
+## 09 · The Negative of Rain · v4
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -417,14 +417,27 @@ around 3:20, when the freeze starts letting go early.
 
 **Fold · v3.** At 1:44.17 listen under the gong for E3 C#3 B2 G#2, cut
 from its own low B. Put the four attacks on sixteenths 0, 3, 6 and 8.
-Fold them back into the second half of the bar, tails first. Over three
-bars the contour goes down, up, down. The gong plays on in three.
+Fold them back into the second half of the bar, tails first. Over four
+bars the contour goes down, up, down, up. Carry the fourth fold into
+Red at 1:56.67. The gong plays on in three. Leave the folded bass out
+of the next bar and lift the flute.
+
+**The negative · v4.** At 2:05 strike all four notes of Coin together.
+Take away E5, then C#5, then B4, then G#4. Give the flute each missing
+note. Count 3+3+2+2 beats. At 2:13.33 reverse the switches and the tune.
+Now you hear one pitch at a time, rising in half the time the flute took
+to come down. Read it down twice at twice that speed again. The strings
+keep ringing through all four bars without a fresh attack.
 
 **Wide mirror · v3.** Give the vibraphone seven, five, three and one beats
 to reach 3:20. Catch the four attacks together there. Let each tail swell
 backwards into a felt piano key two octaves down: C#2 B1 E2 F#2. Keep the
 downbeats on the frozen piano and the three-beat clock on the gong. At
 3:28.33 bring the band back and let the glass take the answer two bars late.
+
+**Second negative · v4.** On that return strike F#4 E4 B3 C#4 together
+on the left. Take each pitch away as the right-hand glass bows it.
+On B3 erase the tail of the glass C# too.
 
 **Silver · v2.** At 2:46.67 the bass stops walking for four bars. Against the
 E1 pedal, fit thirteen brush strokes into each bar. Accent every third stroke

@@ -319,11 +319,11 @@ before the turn and takes a fresh one just after. See `procession` and
 `shoes` in the generator. For comparison drop each bus to −120 dB after
 its effects, keeping the dry strikes in place.
 
-## 09 · The Negative of Rain · v3
+## 09 · The Negative of Rain · v4
 
 **Lantern.** Send the gong to a high-pass at 65 Hz and two low-passes at
 155 and 162 Hz. Capture the filtered strikes with rollscore, dry at zero.
-Use the B2 at beat 120 for the bar at 125, then 126 for 130 and 132 for 135.
+Use the B2 at beat 120 for the bar at 125, then 126 for 130, 132 for 135 and 138 for 140.
 The source steps by six while the read head steps by five. Tune by +5, +2,
 0 and −3 semitones. Match the speed to the pitch ratio.
 
@@ -336,6 +336,23 @@ the first 0.58 beats of the four pickups together, each at its own pan.
 Read backwards into beats 241, 243, 245 and 247, swapping sides. Use 0.73
 beats for the near pickup and 1.52 for the others. Give them a chamber
 after the heads. The low piano supplies the attacks where the tape stops.
+
+**Four stops · v4.** Keep the chord steady. Give each string a sine
+and two quiet odd harmonics. Put four delays in series, feedback zero.
+At 48 kHz the stops for E5 C#5 B4 G#4 are 2439, 1169, 2770 and 867 samples.
+Each delay is close to an odd number of half cycles for one pitch and
+near whole cycles for the other three. Half wet cancels the pitch and
+its odd harmonics. Dry lets it through.
+
+Close one stop and use the flute to fill the gap. The flute sounds
+two octaves above its key. When it rests, open one stop and close
+the other three. Lift that print by 6 dB. Move the switches while
+the sound dips, then let the pitch bloom on its own side of the room.
+
+For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
+2338-sample stop again on the bowed glass as it moves from C# to B.
+Pull the glass out of the big hall for the change. Leave the first
+mirror clear.
 
 ## 10 · The Sky in Every Window · v3
 

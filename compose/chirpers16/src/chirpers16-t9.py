@@ -112,10 +112,10 @@ def lantern():
     # The beat becomes a bass melody. Capture a fresh B every six beats.
     # Four varispeed heads play Coin from it. Flip the middle contour.
     lines = []
-    for bar in range(3):
+    for bar in range(4):
         t = NEG + BAR * (bar + 1)
         for i, tick in enumerate((0, 3, 6, 8)):
-            k = 3 - i if bar == 1 else i
+            k = 3 - i if bar % 2 else i
             at = t + tick / 4
             last = NEG + 6 * bar
             pitch = (5, 2, 0, -3)[k]
@@ -177,6 +177,100 @@ def develop(lanes):
         bass = note[:-1] + str(int(note[-1]) - 2)
         lanes["develop"].append((WIDE + distance, bass, 1.61, 0.75 + 0.05 * i))
         lanes["mirror"].append((WIDE + 2 * BAR + distance, note, 1.42, 0.64 - 0.04 * i))
+
+
+RED = start("red")
+PRINT = RED + 2 * BAR
+WINDOW = WIDE + 2 * BAR
+
+
+def expose(lanes):
+    # The fourth fold meets Red. A single bar for the breath and the piano.
+    for k in ("trace", "pull", "floor", "kick", "back", "tongue", "split", "brush"):
+        lanes[k][:] = [e for e in lanes[k] if not RED <= e[0] < PRINT]
+    for k in ("trace", "pull", "tongue", "split", "image"):
+        lanes[k][:] = [e for e in lanes[k] if not PRINT <= e[0] < PRINT + 4 * BAR]
+    # Sing what the held chord omits. The flute leaves before the
+    # positive print takes over. Give the second negative to the glass.
+    for pitch, step, size in zip(SHADOW, (0, 3, 6, 8), (3, 3, 2, 2), strict=True):
+        # Sira's air column runs at four times the played frequency.
+        finger = pitch[:-1] + str(int(pitch[-1]) - 2)
+        lanes["image"].append((PRINT + step + 0.24, finger, size - 0.55, 0.84))
+    for k in ("trace", "veil", "drop", "image"):
+        lanes[k][:] = [e for e in lanes[k] if not WINDOW <= e[0] < WINDOW + 2 * BAR]
+    for k, t, chord, n in [("strip", PRINT, SHADOW, 4 * BAR), ("plate", WINDOW, LEFT, 2 * BAR)]:
+        lanes[k].append((t, ",".join(chord), n - 0.15, 0.68))
+
+
+def notches(name):
+    # Leave the strings vibrating. For each string find a delay which
+    # is half a cycle out for it and near whole cycles for the rest.
+    # At equal mix it vanishes. So do all its odd partials.
+    wide = name == "plate"
+    samples = (1751, 3131, 3789, 2338) if wide else (2439, 1169, 2770, 867)
+    # (time, exposed note, negative). Start on a full chord at the glass.
+    sequence = []
+    if wide:
+        sequence.append((WINDOW, -1, True))
+        for i, lag in enumerate(DELAYS):
+            sequence.append((WINDOW + lag, i, True))
+    else:
+        for i, step in enumerate((0, 3, 6, 8)):
+            sequence.append((PRINT + step, i, True))
+        for i, step in enumerate((0, 2, 4, 7)):
+            sequence.append((PRINT + 2 * BAR + step / 2, 3 - i, False))
+        for half in range(2):
+            for i, step in enumerate((0, 3, 6, 8)):
+                sequence.append((PRINT + 3 * BAR + half * BAR / 2 + step / 4, i, False))
+    fx = []
+    auto = {}
+    for i, count in enumerate(samples):
+        k = f"stop{i}"
+        # Delay truncates to whole samples. Aim at the bin centre at 48 kHz.
+        time = f"{(count + 0.5) / 48:.8f}ms"
+        fx.append({"type": "delay", "time": time, "feedback": 0, "mix": ride(k, 0, 0.5)})
+        auto[k] = []
+    auto.update(swing=[], lift=[])
+    for t, index, invert in sorted(sequence):
+        for k, points in auto.items():
+            if k == "swing":
+                val = (0.15, 0.81, 0.36, 0.9)[index] if not wide else 0.08
+            elif k == "lift":
+                val = 0 if invert else 1
+            else:
+                val = int((int(k[-1]) == index) == invert)
+            if not points:
+                points.append(["0b", val])
+            if val != points[-1][1]:
+                points.extend([[f"{t - 0.13:g}b", points[-1][1]], [f"{t - 0.015:g}b", val]])
+    fx.extend(
+        [
+            {"type": "gain", "gain": ride("lift", "0dB", 6)},
+            {"type": "pan", "pan": ride("swing", -1, 2)},
+        ]
+    )
+    # Take a breath at each change. After the stop opens the pitch
+    # stays, but the sound rises and falls like a bellows.
+    vapour = [["0b", 1]]
+    for t, _, negative in sorted(sequence):
+        vapour.extend(
+            [
+                [f"{t - 0.14:g}b", 1],
+                [f"{t - 0.042:g}b", 0],
+                [f"{t + 0.095:g}b", 0.46],
+                [f"{t + (0.42 if negative else 0.21):g}b", 1],
+            ]
+        )
+    auto["breath"] = vapour
+    fx.insert(-1, {"type": "gain", "gain": ride("breath", "-16dB", 16)})
+    patch = {
+        "synth": {
+            "layers": ["sine", "sine ratio=3 level=-16dB", "sine ratio=5 level=-27dB"],
+            "amp": "a=85ms d=1s s=1 r=97ms",
+        },
+        "play": {"gate": 1},
+    }
+    return patch, fx, auto
 
 
 def build_song():
@@ -335,6 +429,7 @@ def build_song():
                 bar += 1
     assert bar * BAR == END
     develop(lanes)
+    expose(lanes)
     tracks = []
 
     def part(name, patch, gain, pan=0, wet=None, fx=(), auto=None):
@@ -389,6 +484,40 @@ def build_song():
             "filter kind=peak cutoff=3180Hz q=1.3 gain=-2.4dB",
             "delay time=3/16 feedback=0.28 mix=0.20 ping_pong=true tone=2450",
         ],
+    )
+    tracks[-1]["auto"] = {
+        "wind": {
+            "points": [
+                ["0b", 0],
+                [f"{PRINT - 0.25:g}b", 0],
+                [f"{PRINT:g}b", 1],
+                [f"{PRINT + 2 * BAR:g}b", 1],
+                [f"{PRINT + 2 * BAR + 0.6:g}b", 0],
+            ]
+        }
+    }
+    tracks[-1]["auto"]["alone"] = {
+        "points": [
+            ["0b", 0],
+            [f"{RED}b", 0],
+            [f"{RED + BAR}b", 1],
+            [f"{PRINT - 0.38:g}b", 1],
+            [f"{PRINT:g}b", 0],
+        ]
+    }
+    tracks[-1]["fx"].append({"type": "gain", "gain": ride("alone", "0dB", 6)})
+    # Keep the breath but bring the fundamental through the open stop.
+    tracks[-1]["fx"].extend(
+        [
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 495,
+                "q": 0.86,
+                "gain": ride("wind", "0dB", 16),
+            },
+            {"type": "gain", "gain": ride("wind", "0dB", 7)},
+        ]
     )
     part("reed", "nias-druri", 4, -0.17, -12, ["hp cutoff=126", "lp cutoff=2550"])
     part("contact", "granular-dx-cloud", -10, 0.21, -15, ["hp cutoff=410", "lp cutoff=5300"])
@@ -449,6 +578,40 @@ def build_song():
         "points": [["0b", 0], [f"{WIDE}b", 0], [f"{WIDE + 2 * BAR}b", 1], [f"{WIDE + 4 * BAR}b", 0]]
     }
     tracks[-1]["pan"] = ride("dusk", 0.45, 0.35)
+    # The glass holds its C# into B. Put the same stop on it as on
+    # the strings. Let the first tail recede as the new key arrives.
+    hand = tracks[-1]
+    hand["sends"]["bath"] = ride("dusk", "-12dB", -27)
+    hand["auto"]["erase"] = {
+        "points": [
+            ["0b", 0],
+            [f"{WINDOW + 2.72:g}b", 0],
+            [f"{WINDOW + 3:g}b", 1],
+            [f"{WINDOW + 4.8:g}b", 1],
+            [f"{WINDOW + 5.1:g}b", 0],
+        ]
+    }
+    hand["fx"].extend(
+        [
+            {
+                "type": "delay",
+                "time": f"{2338.5 / 48:.8f}ms",
+                "feedback": 0,
+                "mix": ride("erase", 0, 0.5),
+            },
+            {"type": "gain", "gain": ride("dusk", "0dB", 7)},
+            {
+                "type": "filter",
+                "kind": "peak",
+                "cutoff": 247,
+                "q": 11,
+                "gain": ride("erase", "0dB", 10),
+            },
+        ]
+    )
+    for k in ("strip", "plate"):
+        patch, fx, auto = notches(k)
+        part(k, patch, -18 if k == "strip" else -21, 0, -24, fx, auto)
     assert not lanes
     return {
         "meta": {
