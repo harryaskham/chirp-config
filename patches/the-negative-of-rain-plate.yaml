@@ -1,0 +1,25 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "85ms",
+   "d": "1s",
+   "r": "97ms"
+  },
+  "layers": [
+   {},
+   {
+    "level": "-16dB",
+    "ratio": 3.0
+   },
+   {
+    "level": "-27dB",
+    "ratio": 5.0
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from The Negative of Rain v4 (track plate): every extends and override resolved, so it stands by itself."
+}

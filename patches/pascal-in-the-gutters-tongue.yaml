@@ -1,0 +1,32 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "3ms",
+   "d": "33ms",
+   "r": "14ms",
+   "s": 0.39
+  },
+  "layers": [
+   {},
+   {
+    "level": "-12dB",
+    "ratio": 2.0
+   },
+   {
+    "level": "-3dB",
+    "phoneme": {
+     "bend": 0.08,
+     "breath": 0.12,
+     "kind": "klatt",
+     "vibrato": 0.0,
+     "vowel": 0.55
+    },
+    "type": "phoneme"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Pascal in the Gutters v4 (track tongue): every extends and override resolved, so it stands by itself."
+}

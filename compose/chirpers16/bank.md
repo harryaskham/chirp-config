@@ -45,8 +45,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pascal-in-the-gutters-scrape` | Pascal in the Gutters v1 (track scrape) | Middle Belt Nigeria Tiv carved hardwood notched scraper and clapper (type: tiv). |
 | `pascal-in-the-gutters-seed` | Pascal in the Gutters v1 (track seed) | Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv). |
 | `pascal-in-the-gutters-skin` | Pascal in the Gutters v1 (track skin) | Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv). |
+| `pascal-in-the-gutters-tongue` | Pascal in the Gutters v4 (track tongue) |  |
 | `the-negative-of-rain-floor` | The Negative of Rain v1 (track floor) |  |
+| `the-negative-of-rain-plate` | The Negative of Rain v4 (track plate) |  |
 | `the-negative-of-rain-silver` | The Negative of Rain v1 (track silver) |  |
+| `the-negative-of-rain-strip` | The Negative of Rain v4 (track strip) |  |
 | `the-sky-in-every-window-centre` | The Sky in Every Window v1 (track centre) | Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). |
 | `the-sky-in-every-window-floor` | The Sky in Every Window v1 (track floor) |  |
 | `the-sky-in-every-window-log` | The Sky in Every Window v1 (track log) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
