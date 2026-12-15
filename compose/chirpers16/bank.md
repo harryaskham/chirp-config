@@ -52,9 +52,11 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-tidemark-tide` | The Tidemark v1 (track tide) |  |
 | `the-tidemark-wood` | The Tidemark v2 (track wood) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `umbrella-exchange-blue` | Umbrella Exchange v1 (track blue) |  |
+| `umbrella-exchange-fast` | Umbrella Exchange v3 (track fast) |  |
 | `umbrella-exchange-floor` | Umbrella Exchange v1 (track floor) |  |
 | `umbrella-exchange-paper` | Umbrella Exchange v1 (track paper) |  |
 | `umbrella-exchange-signal` | Umbrella Exchange v1 (track signal) |  |
+| `umbrella-exchange-slow` | Umbrella Exchange v3 (track slow) |  |
 | `up-the-downpipe-chest` | Up the Downpipe v2 (track chest) |  |
 | `up-the-downpipe-coil` | Up the Downpipe v2 (track coil) |  |
 | `up-the-downpipe-glass` | Up the Downpipe v1 (track glass) |  |

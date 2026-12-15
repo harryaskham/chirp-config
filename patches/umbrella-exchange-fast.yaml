@@ -1,0 +1,63 @@
+{
+ "play": {
+  "event_stable": true,
+  "gate": 1.0
+ },
+ "synth": {
+  "amp": {
+   "a": "23ms",
+   "d": "180ms",
+   "r": "159ms",
+   "s": 0.92
+  },
+  "layers": [
+   {
+    "level": "-6dB",
+    "ratio": 1.483400276788093
+   },
+   {
+    "level": "-11dB",
+    "pulsar": {
+     "drive": 0.12,
+     "duty": {
+      "mod": [
+       {
+        "amount": 0.65,
+        "src": "auto.teeth"
+       }
+      ],
+      "value": 0.18
+     },
+     "jitter": 0.0,
+     "morph": 0.34
+    },
+    "ratio": 1.483400276788093,
+    "type": "pulsar"
+   },
+   {
+    "level": "-6dB",
+    "ratio": 1.5132138769652699
+   },
+   {
+    "level": "-11dB",
+    "pulsar": {
+     "drive": 0.12,
+     "duty": {
+      "mod": [
+       {
+        "amount": 0.65,
+        "src": "auto.teeth"
+       }
+      ],
+      "value": 0.18
+     },
+     "jitter": 0.0,
+     "morph": 0.34
+    },
+    "ratio": 1.5132138769652699,
+    "type": "pulsar"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from Umbrella Exchange v3 (track fast): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`teeth`): give the track that plays it `auto: {teeth: \u2026}`, as the song does."
+}
