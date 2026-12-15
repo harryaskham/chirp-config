@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v1
+## 01 · A Drop Out of Place · v2
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -19,10 +19,20 @@ line to F#5 D5 C#5 A4 B4. A frame drum steps by seven sixteenths against it. Res
 its phase one sixteenth earlier on each five-bar sheet within a section. A soft
 3+3+2 spray and five quick rim hits at the end of a bar cut across that pulse.
 
-**Return.** At 2:50 ice bells double the first, third and fifth drops an eighth of
-a beat late. At 3:32 the electric piano stacks A4 F#4 E4 C#4 B3 on a B bass; the
-missing B4 arrives at 3:36.75 over D. A possible hinge for the closer: pull the
-chord back into five separate falling notes.
+**Return · v2.** The closer's D4 horn sounds over D2 at the start. At 1:29.75
+and 2:49.75, start the celesta half a beat before the change. It plays Ebb from
+track 3, in six against Rain index in five. At 1:31 and 2:51 the horn takes E4
+under the falling E5. At 3:06 the FM voice leaves its E5 out too. For the first
+three sheets of the return, ice bells shadow drops one and five an eighth of a
+beat late. In the fourth sheet the third drop gets its shadow back.
+
+**Handoff · v2.** From 1:50 the bow steals the bass's second note in one bar,
+then two, three, four per sheet. Lift each stolen note to octave three and leap
+to the top of the chord three quarters of a beat later. End with A4 F#4 E4 D4.
+
+**Pool.** At 3:32 the electric piano stacks A4 F#4 E4 C#4 B3 on a B bass. The
+missing B4 arrives at 3:36.75 over D and starts the next song. Track 10 takes
+the chord apart again.
 
 ## 02 · Up the Downpipe · v1
 

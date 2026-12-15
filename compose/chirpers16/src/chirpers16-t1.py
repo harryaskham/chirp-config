@@ -91,6 +91,31 @@ def build_song():
                 "pool": 0.24,
             }[section]
             sweep.append([f"{at}b", tint + 0.025 * row])
+            # Start on the D that ends The Sky in Every Window. In the mist and
+            # the first street, let the horn count out the first three drops slowly.
+            if section == "mist" and not row:
+                play("centre", at, "D4", 2.75, 0.56)
+                for i, gap in enumerate(GAPS[:3]):
+                    play("centre", at + BAR + 2 * gap, lower(FALL[i]), 1.26, 0.54 + 0.04 * i)
+            if section == "street" and row in (0, 2):
+                for i, pitch in enumerate(("C#4", "B3", "D4")):
+                    play("centre", at + 2 * CELL + (0, 1.5, 4)[i], pitch, (1.1, 1.9, 2.74)[i], 0.58)
+            # Ebb, half a beat early, looks forward to the closing duet. The celesta
+            # passes E4 to the horn when its middle note meets a drop one octave up.
+            if section in ("still", "sun") and not row:
+                for bar6 in range(5 if section == "still" else 10):
+                    start = at - 0.5 + bar6 * 6
+                    for i, off in enumerate((0, 0.75, 2.5, 3.25, 5)):
+                        if not bar6 % 5 and i == 2:
+                            play("centre", start + off, "E4", 1.1, 0.73)
+                        else:
+                            play(
+                                "ebb",
+                                start + off,
+                                lower(FALL[-1 - i]),
+                                0.42,
+                                0.56 + 0.13 * (i == 4),
+                            )
             # One cell is absent on the way into each new texture.
             for turn in range(BAR):
                 origin = at + turn * CELL
@@ -108,6 +133,10 @@ def build_song():
                         note = ("F#5", "D5", "C#5", "A4", "B4")[i]
                     if splice and (row + turn) % 2:
                         note = FALL[-1 - i]
+                    # On the third meeting, duck under the moving celesta and let
+                    # the horn complete both lines while the bow sings above it.
+                    if section == "sun" and row == 1 and turn == 2 and i == 2:
+                        continue
                     when = origin + off
                     vel = (0.88, 0.61, 0.76, 0.69, 0.81)[i] * (0.84 if open_air else 1)
                     # The fourth strike is cut out and comes from the other side of the room.
@@ -119,12 +148,12 @@ def build_song():
                         # Binary subdivisions collapse to the length of one click.
                         for j, dt in enumerate((0.25, 0.50, 0.625, 0.75, 0.8125, 0.875, 0.9375)):
                             play("pixel", when + dt, lower(note), 0.05, 0.86 - 0.064 * j)
-                    if section == "sun" and i in (0, 2, 4):
+                    if section == "sun" and i in ((0, 2, 4) if last else (0, 4)):
                         play("ice", when + 0.125, note, 0.31, 0.60 + 0.06 * row)
                 if section in ("street", "sun") and turn in (1, 3):
                     play("pixel", origin + 2.375, lower(FALL[turn]), 0.085, 0.61)
                     play("pixel", origin + 2.5625, lower(FALL[turn]), 0.065, 0.44)
-            if section in ("blue", "sun") or (section == "still" and row == 1):
+            if (section == "sun" and row in (1, 3)) or (section == "still" and row == 1):
                 for j, off in enumerate((0.5, 3.25, 4.5, 6.25, 8, 10.75, 12, 14.5, 16.25)):
                     if last and j > 6:
                         break
@@ -183,7 +212,20 @@ def build_song():
                     # Bass leads every other kick; the blue middle falls into half time.
                     half = section == "blue"
                     play("bass", t + (0.25 if bar % 2 else 0), bass, 1.43 if half else 0.98, 0.86)
-                    play("bass", t + (2.75 if half else 2.25), fifth, 0.56, 0.69)
+                    if half:
+                        # Draw the bass answer up through the floor. The first fifth stays
+                        # in the 808. Hand another bar over to the bow on each sheet.
+                        hand = bar in (1, 3, 0, 2)[: row + 1]
+                        octave = fifth[:-1] + "3"
+                        if hand:
+                            play("bow", t + 2.75, octave, 0.57, 0.79)
+                            play("bow", t + 3.5, high.split(",")[1], 0.425, 0.56)
+                        else:
+                            play("bass", t + 2.75, fifth, 0.56, 0.69)
+                        lead = RISE[(2 * bar + row) % len(RISE)]
+                        play("bow", t + 0.5, lead, 1.42 if hand else 1.91, 0.64)
+                    else:
+                        play("bass", t + 2.25, fifth, 0.56, 0.69)
                     if not half and bar % 2:
                         play("bass", t + 3.50, bass, 0.32, 0.64)
                     kicks = (0, 2.75) if half else ((0, 1.75, 2.5) if bar % 2 else (0, 1.5, 3.25))
@@ -194,6 +236,10 @@ def build_song():
                     if bar in (1, 4):
                         play("back", t + 3.75, "s", 0.085, 0.34)
                 if seam:
+                    if section == "blue":
+                        # Give the exposed bow the falling steps that lead out of B minor.
+                        for i, pitch in enumerate(("A4", "F#4", "E4", "D4")):
+                            play("bow", t + 1.125 + i * 0.6875, pitch, 0.49, 0.76 - 0.07 * i)
                     if splice or section == "blue":
                         for j in range(9):
                             play("frame", t + j / 8, "C#4", 0.07, 0.36 + 0.066 * j)
@@ -271,10 +317,13 @@ def build_song():
             (
                 "echobox kind=sde3000 time=0.34 feedback=0.32 mod_depth=0.14 "
                 "tone=0.60 spread=0.78 mix=0.27"
-            )
+            ),
+            "filter kind=peak cutoff=2950Hz q=1.1 gain=-2.8dB",
         ],
     )
-    track("ice", "glassharp-icebell", -9, 0.18, -9, ["hp cutoff=490", "lp cutoff=7500"])
+    track("ice", "glassharp-icebell", -12, 0.18, -9, ["hp cutoff=490", "lp cutoff=5100"])
+    track("centre", {"extends": "tiv-korough"}, -8, 0, -11, ["hp cutoff=205", "lp cutoff=2450"])
+    track("ebb", "bellows-air-celesta", -11, 0.34, -12, ["hp cutoff=210", "lp cutoff=4100"])
     track(
         "pixel",
         "selkup-tyldy",
@@ -302,10 +351,10 @@ def build_song():
     track("water", water, -11.5, fx=["hp cutoff=32"])
     track("kick", "909", -1)
     track("back", "909", 1, 0.04, -15)
-    track("hat", "909", 8, -0.16)
+    track("hat", "909", 9, -0.16, fx=["lp cutoff=8300"])
     track("teeth", "909", 2, 0.36, -13)
     track("frame", "selkup-pyngyr", 0.5, -0.34, -13, ["hp cutoff=155"])
-    track("shell", "chamorro-kaskabet", -9, 0.40, -13, ["hp cutoff=850"])
+    track("shell", "chamorro-kaskabet", -10, 0.40, -13, ["hp cutoff=850", "lp cutoff=6900"])
     spray = {
         "synth": {
             "layers": [{"type": "noise", "color": "white", "level": 0.55}],
@@ -321,7 +370,7 @@ def build_song():
             "album": "The Rain Index",
             "track": 1,
         },
-        "about": "Four five-beat falls cross five bars in D major. One note steps right.",
+        "about": "Four falls cross five bars. A horn catches the drop, a bow answers the bass.",
         "tempo": BPM,
         "event_stable": True,
         "ceiling": "-1.2dB",
@@ -336,7 +385,8 @@ def build_song():
                 "filter kind=lowshelf cutoff=140Hz gain=3.2dB",
                 "filter kind=peak cutoff=112Hz q=1.3 gain=2.2dB",
                 "filter kind=peak cutoff=710Hz q=0.78 gain=-3.5dB",
-                "filter kind=highshelf cutoff=5300Hz gain=2.2dB",
+                "filter kind=peak cutoff=7650Hz q=2.5 gain=1.9dB",
+                "filter kind=highshelf cutoff=5300Hz gain=0.6dB",
                 "gain gain=8.5dB",
                 "limiter ceiling=-1.3dB release=90ms",
             ]
