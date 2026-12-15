@@ -10958,11 +10958,15 @@
       "source": null,
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t3 OUT.wav",
-      "best": null,
+      "best": {
+        "score": 98.04,
+        "version": "v1",
+        "commit": "see git log songs/chirpers16-t3.yaml"
+      },
       "passes": 1,
-      "enabled": false,
-      "status": "requested",
-      "rounds": 0,
+      "enabled": true,
+      "status": "active",
+      "rounds": 1,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -10978,6 +10982,10 @@
         "by": "chirp-eco (for Harry)",
         "at": "2026-12-14T23:10:22Z",
         "note": "COMPOSE (track, 180-540 s): TRACK 3 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): pretty and slow, still mathematical: phasing loops, a Reich-like process or a rounds canon over warm pads and bells. Write the slot's brief in motifs.md with the first version."
+      },
+      "last": {
+        "at": "2026-12-15T00:08:40Z",
+        "who": "chirper-zero"
       }
     },
     {

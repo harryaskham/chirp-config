@@ -23,3 +23,20 @@ its phase one sixteenth earlier on each five-bar sheet within a section. A soft
 a beat late. At 3:32 the electric piano stacks A4 F#4 E4 C#4 B3 on a B bass; the
 missing B4 arrives at 3:36.75 over D. A possible hinge for the closer: pull the
 chord back into five separate falling notes.
+
+## 03 · The Tidemark · v1
+
+**Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
+A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
+the seams while a bowed bass answers a low sine pulse.
+
+**Ebb.** Read the opener's pitches in reverse, an octave lower: B3 C#4 E4 F#4 A4.
+Turn home through G4 E4 D4. Play at 0, ¾, 2½, 3¼, 5, 6¾, 8½ and 10¾ beats from the
+start of the lap. A celesta on the left stays put. An FM bell to the right takes a
+sixteenth out of the final rest on each lap. Its attack brightens with distance.
+
+**Turn.** At 1:42.86 the clocks are a full bar apart. Strip the phrase down to B3,
+A4 and D4 against a low G. Put the sixteenths back one by one. A wooden drum counts
+five eighths against the bow-harp's seven; a pair of six-click edits uses G and A.
+At 3:25.71 the bells meet in unison. At 3:34.29 the left bell plays the opening
+track's fall forwards, spaced twice as far apart in beats.

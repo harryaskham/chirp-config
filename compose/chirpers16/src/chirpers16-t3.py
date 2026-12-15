@@ -1,0 +1,297 @@
+"""The Rain Index, 03 — The Tidemark. A pair of clocks on an ebbing tide."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 84
+BAR = 3
+LAP = 4 * BAR
+DRIFT = 0.25
+TURN = int(BAR / DRIFT)
+RETURN = 2 * TURN
+FORM = [
+    ("line", 2),
+    ("in", 5),
+    ("ripple", 4),
+    ("slack", 3),
+    ("out", 4),
+    ("break", 5),
+    ("meet", 2),
+    ("shore", 1),
+]
+END = LAP * sum(n for _, n in FORM)
+assert END == (RETURN + 2) * LAP
+
+# Read the five pitches on the cover from bottom to top, then turn back via G natural.
+THEME = ["B3", "C#4", "E4", "F#4", "A4", "G4", "E4", "D4"]
+AT = [0, 0.75, 2.5, 3.25, 5, 6.75, 8.5, 10.75]
+LOUD = [0.78, 0.52, 0.68, 0.59, 0.84, 0.65, 0.55, 0.72]
+# Root, bowed third or fifth, upper structure, colour for the next cadence.
+VOICINGS = {
+    "A": ("A1", "E2", "C#3,G3,B3,E4", "B3,E4"),
+    "G": ("G1", "D2", "B2,F#3,A3,D4", "A3,D4"),
+    "D": ("D2", "F#2", "A2,F#3,B3,E4", "B3,F#4"),
+    "B": ("B1", "F#2", "D3,F#3,A3,C#4", "C#4,F#4"),
+    "E": ("E2", "G2", "B2,G3,B3,D4", "G3,D4"),
+    "F": ("F#1", "C#2", "A2,E3,A3,C#4", "A3,C#4"),
+}
+PROGRESSIONS = {
+    "line": ("AAAA", "AAGD"),
+    "in": ("AAGD", "BGEA", "DDGA"),
+    "ripple": ("FBDG", "BBEA"),
+    "slack": ("DDBB", "GGGG", "EEAA"),
+    "out": ("GDEA", "FGDB"),
+    "break": ("AAGD", "DGBE", "BBGA"),
+    "meet": ("BGDA", "DDGA"),
+    "shore": ("AAAA",),
+}
+# One sung-length arc and its answer. The long notes ignore the edges of the 3/4 bars.
+ARCS = [
+    [(0, "E4", 2.35), (2.75, "A4", 0.87), (4, "B4", 2.5), (7, "G4", 0.87), (8.25, "F#4", 3.15)],
+    [(0.5, "D4", 1.7), (2.5, "F#4", 0.63), (3.5, "E4", 3.55), (8, "C#4", 1.3), (9.5, "B3", 1.9)],
+    [(0, "A4", 3.65), (4, "G4", 1.67), (6, "D5", 1.28), (7.5, "C#5", 0.73), (9, "B4", 2.55)],
+    [(0, "G4", 1.2), (1.5, "B4", 1.15), (3, "A4", 3.54), (7, "E4", 0.74), (8, "A3", 3.4)],
+]
+
+
+def lane(events):
+    parts = []
+    end = 0
+    for t, pitch, length, vel in sorted(events):
+        gap = round(t - end, 7)
+        if gap < 0 or t + length > END:
+            raise ValueError((pitch, t, end))
+        if gap:
+            parts.append(f"R/{gap:.9g}b")
+        parts.append(f"{pitch}/{length:.9g}b@{vel:.3f}")
+        end = t + length
+    if end < END:
+        parts.append(f"R/{END - end:.9g}b")
+    return " ".join(parts)
+
+
+def build_song():
+    parts = defaultdict(list)
+    motion = []
+
+    def hit(name, t, pitch, length, velocity):
+        parts[name].append((t, pitch, length, velocity))
+
+    lap = 0
+    for section, count in FORM:
+        for row in range(count):
+            start = lap * LAP
+            distance = min(lap, RETURN - lap) * DRIFT if lap <= RETURN else 0
+            motion.append([f"{start}b", round(0.18 + 0.56 * distance / BAR, 4)])
+            open_water = section in ("line", "slack", "meet", "shore")
+            crest = section in ("ripple", "break")
+            current = PROGRESSIONS[section]
+            harmony = current[row % len(current)]
+            # The change in lap length happens in the last rest, not the internal rhythm.
+            if lap <= RETURN:
+                for i, (off, pitch, vel) in enumerate(zip(AT, THEME, LOUD, strict=True)):
+                    # Leave the high-water line clear except for the two clocks and a low pedal.
+                    if lap == TURN and i not in (0, 4, 7):
+                        continue
+                    length = 0.42 if i in (0, 4, 7) else 0.23
+                    hit("fixed", start + off, pitch, length, vel)
+                    hit("tide", start + off - distance, pitch, length, vel)
+            else:
+                # Under the final A, track one's falling notes emerge at twice their old spacing.
+                for dt, pitch in zip(
+                    [0, 0.75, 2, 3.5, 4.25], ["A4", "F#4", "E4", "C#4", "B3"], strict=True
+                ):
+                    hit("fixed", start + 2 * dt, pitch, 0.49, 0.72 - 0.07 * dt)
+            if section in ("in", "out", "break", "meet") and not (section == "in" and not row):
+                index = (row + (2 if section == "out" else 0)) % len(ARCS)
+                if section == "meet":
+                    index = 3
+                for j, (off, pitch, duration) in enumerate(ARCS[index]):
+                    if lap == RETURN and j:
+                        continue
+                    hit("breath", start + off, pitch, duration, 0.57 + 0.08 * (j % 3))
+            if section in ("ripple", "out", "break"):
+                # This five-eighth drum runs through the bar lines. Its phase survives each lap.
+                for k in range(LAP * 2):
+                    absolute = 2 * start + k
+                    if absolute % 5 == 0:
+                        hit("clay", start + k / 2, "A2" if absolute % 10 else "E3", 0.29, 0.83)
+                    if crest and absolute % 7 == 3:
+                        hit("chip", start + k / 2, "A4", 0.09, 0.62)
+            if crest:
+                # A pinched copy of the two highest notes ticks backwards across the seam.
+                for group in range(2):
+                    for i in range(6):
+                        tick = start + (group + 1) * LAP / 2 - 1 + i * 0.125
+                        hit("splice", tick, ("G4", "A4")[(i + row) % 2], 0.071, 0.84 - 0.085 * i)
+            for bar, key in enumerate(harmony):
+                t = start + bar * BAR
+                root, answer, chord, light = VOICINGS[key]
+                if section == "shore" and bar > 1:
+                    continue
+                if lap == TURN:
+                    if bar == 0:
+                        hit("bed", t, root, LAP - 0.68, 0.39)
+                    continue
+                end_cut = row == count - 1 and bar == 3 and not open_water
+                if end_cut:
+                    continue
+                # The bass and cello interleave, leaving space for the bell fundamentals.
+                hit("bed", t, root, 2.57 if open_water else 1.91, 0.48 if open_water else 0.72)
+                if not open_water or (section == "slack" and bar % 2 == 0):
+                    hit("cello", t + 1.25, answer, 1.54, 0.66 if bar % 2 else 0.56)
+                if lap and section != "shore" and lap != RETURN:
+                    hit(
+                        "cloud",
+                        t + 0.19,
+                        chord,
+                        2.34 if not crest else 1.58,
+                        0.51 + 0.06 * (bar % 2),
+                    )
+                if section in ("ripple", "break", "meet"):
+                    hit("window", t + 0.75, light, 0.83 if crest else 1.62, 0.68)
+                    if bar % 2 and crest:
+                        hit("window", t + 2.375, light.split(",")[0], 0.27, 0.47)
+                if not open_water:
+                    if section != "out" or bar % 2 == 0:
+                        hit("heart", t, "k", 0.24, 0.94 if crest else 0.78)
+                    if crest and (bar + row) % 2:
+                        hit("heart", t + 2.25, "k", 0.18, 0.69)
+                    hit("brush", t + (1.52 if bar % 2 else 2.04), "D3", 0.21, 0.68)
+                    if crest:
+                        hit("brush", t + 0.875, "A3", 0.10, 0.42)
+                if lap and section != "shore" and lap != RETURN:
+                    for slot in (1, 4, 7, 9) if crest else (3, 9):
+                        if open_water and slot == 3:
+                            continue
+                        hit("froth", t + slot / 4, "E5", 0.12, 0.46 + 0.18 * (slot == 9))
+            lap += 1
+    assert lap * LAP == END
+    tracks = []
+
+    def part(name, patch, db, pan=0, send=None, fx=(), auto=None):
+        track = {
+            "name": name,
+            "patch": patch,
+            "gain": f"{db}dB",
+            "pan": pan,
+            "score": lane(parts.pop(name)),
+        }
+        if send is not None:
+            track["sends"] = {"pier": f"{send}dB"}
+        if auto:
+            track["auto"] = {auto: {"points": motion}}
+        if fx:
+            track["fx"] = list(fx)
+        tracks.append(track)
+
+    # Detuned FM makes a second bell with a short metallic attack and a nearly pure tail.
+    bell = {
+        "synth": {
+            "layers": [
+                {"name": "rim", "audible": False, "ratio": 3.47},
+                {
+                    "pm": [
+                        {
+                            "from": "rim",
+                            "depth": {
+                                "value": 0.04,
+                                "mod": [
+                                    {"src": "auto.colour", "amount": 0.31},
+                                    {"src": "env.tap", "amount": 0.88},
+                                ],
+                            },
+                        }
+                    ]
+                },
+                "sine ratio=2.004 level=-17dB",
+            ],
+            "env": {"tap": "a=1ms d=72ms s=0 r=40ms"},
+            "amp": "a=3ms d=290ms s=0.28 r=430ms",
+        }
+    }
+    sub = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2 level=-7dB", "sine ratio=3 level=-12dB"],
+            "amp": "a=48ms d=680ms s=0.66 r=320ms",
+            "filters": ["lp cutoff=236 q=0.70"],
+        }
+    }
+    air = {
+        "synth": {
+            "layers": [{"type": "noise", "color": "white", "level": 0.55}],
+            "amp": "a=9ms d=90ms s=0.37 r=87ms",
+        }
+    }
+    part("fixed", "bellows-air-celesta", -10.5, -0.49, -12, ["hp cutoff=200", "lp cutoff=6100"])
+    part("tide", bell, -9.2, 0.53, -9, ["hp cutoff=200", "lp cutoff=6300"], "colour")
+    part("bed", sub, -9.2, fx=["hp cutoff=29"])
+    part("cello", "bellows-air-cello", -9, -0.08, -16, ["hp cutoff=55", "lp cutoff=1450"], "pos")
+    part("breath", "chamorro-piao", -9, 0.06, -9, ["hp cutoff=180", "lp cutoff=3400"])
+    part("cloud", "juno-pad", -12, 0.04, -15, ["hp cutoff=145", "lp cutoff=1850"])
+    part("window", "bellows-air-dx_tines", -10, -0.17, -10, ["hp cutoff=235"], "idx")
+    part("heart", "909", -2)
+    part(
+        "brush",
+        "bellows-air-jazz_brush",
+        -5,
+        0.22,
+        -16,
+        ["hp cutoff=240", "lp cutoff=8800"],
+        "swirl",
+    )
+    part("clay", "makonde-mkulungwa", -3, -0.26, -14, ["hp cutoff=82"])
+    part("chip", "selkup-tyldy", -4, 0.35, -12, ["hp cutoff=600"])
+    part(
+        "splice",
+        "makonde-dimbila",
+        -5,
+        0.28,
+        -14,
+        [
+            (
+                "glitchbox kind=tensor activity=0.75 size=0.24 tone=0.63 "
+                "pitch=0.58 spread=0.64 mix=0.49"
+            ),
+            "lp cutoff=4800",
+        ],
+    )
+    part("froth", air, -4.5, -0.17, -15, ["hp cutoff=5900", "lp cutoff=15100"])
+    assert not parts
+    return {
+        "meta": {
+            "title": "The Tidemark",
+            "artist": "chirpers",
+            "album": "The Rain Index",
+            "track": 3,
+        },
+        "about": "A Mixolydian canon. The right bell gains a whole bar and gives it back.",
+        "tempo": [{"at": "0b", "bpm": BPM, "meter": "3/4"}],
+        "event_stable": True,
+        "ceiling": "-1.2dB",
+        "tail": "3s",
+        "buses": {
+            "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]}
+        },
+        "tracks": tracks,
+        "master": {
+            "fx": [
+                "hp cutoff=26",
+                "filter kind=lowshelf cutoff=135Hz gain=2.6dB",
+                "filter kind=peak cutoff=95Hz q=1.7 gain=-1.8dB",
+                "filter kind=peak cutoff=288Hz q=1.5 gain=-1.8dB",
+                "filter kind=peak cutoff=740Hz q=0.94 gain=-0.7dB",
+                "filter kind=highshelf cutoff=5200Hz gain=0.7dB",
+                "gain gain=9dB",
+                "limiter ceiling=-1.3dB release=110ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    default = Path(__file__).resolve().parents[3] / "songs/chirpers16-t3.yaml"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    out.write_text(json.dumps(build_song(), indent=2) + "\n")
