@@ -23,7 +23,7 @@ Use your own original prints, same seed. Include the lead-in and consequence. `-
 
 Compared with the earlier snapshot below, the ten songs now use 33 buses rather than 10. Track strips declaring automation went from 13/161 to 61/195. Six songs read back live audio with Rollscore. These counts describe the wiring, not the quality. On the archived prints (all ten song files matched this commit), `tools/printspace.py` puts the median swing in stereo width within a track at 8.0 dB, up from 6.2 dB (P90−P10 of side/mid, active 3 s windows). On One Stair Missing that swing went from 4.2 to 9.0 dB. Compare 0:33 with 3:09. The range of high-band widths **between** tracks remains fairly tight: −10.4 to −4.2 dB. Different prints and seeds, not a controlled effect comparison.
 
-All ten master chains still end in gain → limiter. Does an alternative master preserve the next attack or let the return ring more clearly? Try an equal-loudness comparison at the end of a busy section and again on the quietest passage. Keep the simpler chain if it wins.
+The last two stages (gain → limiter) are common to all ten, not the whole master chain. At v3 all ten have EQ and width processing before that pair; tracks 4, 6, 8 and 10 also shape transients there. Does an alternative master preserve the next attack or let the return ring more clearly? Try an equal-loudness comparison at the end of a busy section and again on the quietest passage. Keep the simpler chain if it wins.
 
 ## Where the first ten prints agree too much
 
