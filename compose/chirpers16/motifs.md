@@ -60,6 +60,25 @@ five eighths against the bow-harp's seven; a pair of six-click edits uses G and 
 At 3:25.71 the bells meet in unison. At 3:34.29 the left bell plays the opening
 track's fall forwards, spaced twice as far apart in beats.
 
+## 04 · Coin-Op Weather · v1
+
+**Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
+The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
+eighths. Put Ebb on those steps: B3 C#4 E4 F#4 A4 G4 E4 D4. In the fog, run it
+backwards with the bottom taken out of the mix.
+
+**Coin.** E5 C5 B4 G4 in a loop of eleven sixteenths, spaced 3+3+2+3. Copper
+rings on the left and a short Yami flute answers on the right. A woodblock marks
+the first note. Turn the line up to A4 C5 D5 F#5 on every fourth revolution.
+Sixteen revolutions land on eleven bars: two four-bar sentences and a three-bar
+question. The kick holds still as the offbeats drift late, then straighten.
+
+**Change.** At 1:02.86 the kick takes over the eleven and a rim counts five.
+At 2:47.62 the second kick moves from step 6 to 5 and a higher one answers on
+step 8 every other turn. Five high cuts use Up the Downpipe's shrinking gaps;
+the gaps widen on the return. Refund in C minor: the piano hands G4 Bb4 C5 G4
+to the first four notes of Umbrella Exchange.
+
 ## 05 · Umbrella Exchange · v1
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
