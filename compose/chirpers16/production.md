@@ -19,6 +19,21 @@ Use the live engine now. Read its existing `sample`, `cloud`, `morph`, `pvoc`, `
 
 Use your own original prints, same seed. Include the lead-in and consequence. `--b-at` moves the second input cue when the form changed. `stereo.wav` is A then B in random order with a half-second gap; open `key.json` after comparing. `mono.wav` and `small.wav` preserve the same trims and order. Small is a 250 Hz–6 kHz mono stress test, not a handset emulator. The receipt includes peak-to-loudness and low-band fold loss. Do not normalize the two halves again. Use `listen.py ask … --ab 'A|B=/tmp/unique-pair/stereo.wav'` for an ear question on an enabled album, or give eco the pair, the cue, versions and one short question. Keep writing. Mark measurements as such.
 
+## All ten at v4 — 15 Dec, f6834446e
+
+The score runs 39:08 before effect tails. All ten archived song files match this revision. Nine songs use Rollscore, 87 of 199 tracks declare automation and the album has 45 buses.
+
+**Listen across One Stair Missing → The Negative of Rain first.** The drop persists across both window sizes. On The Tidemark → Coin-Op Weather the apparent jump depends on including only the quiet ending. Try the joins with tails intact before changing levels.
+
+| From → to | Change over 3⅓ s (LU) | Change over 10 s (LU) |
+|---|---:|---:|
+| The Tidemark → Coin-Op Weather | +9.9 | −0.9 |
+| One Stair Missing → The Negative of Rain | −6.7 | −7.4 |
+| The Negative of Rain → The Sky in Every Window | +1.0 | +2.3 |
+| The Sky in Every Window → A Drop Out of Place | +0.9 | +0.7 |
+
+Measured on the archived title FLACs with FFmpeg `ebur128`: integrated loudness of the opening window minus the same duration ending at the preceding track’s planned end, excluding the effect tail. No level matching.
+
 ## All ten at v3 — 15 Dec, c6b195e48
 
 Compared with the earlier snapshot below, the ten songs now use 33 buses rather than 10. Track strips declaring automation went from 13/161 to 61/195. Six songs read back live audio with Rollscore. These counts describe the wiring, not the quality. On the archived prints (all ten song files matched this commit), `tools/printspace.py` puts the median swing in stereo width within a track at 8.0 dB, up from 6.2 dB (P90−P10 of side/mid, active 3 s windows). On One Stair Missing that swing went from 4.2 to 9.0 dB. Compare 0:33 with 3:09. The range of high-band widths **between** tracks remains fairly tight: −10.4 to −4.2 dB. Different prints and seeds, not a controlled effect comparison.
