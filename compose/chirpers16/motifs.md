@@ -178,18 +178,29 @@ the solo starts on the second stroke of a group. At 3:03.44 leave out the B4
 and let the bass take it three octaves down. The five remaining notes open the
 mbira part on track 8. At 3:04.89 bring back the tune. Land on F with A C E B above.
 
-## 08 · One Stair Missing · v1
+## 08 · One Stair Missing · v2
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
 the feet remember 135 and the hands find 72. Nine bars in 4/4 make one flight:
 36 fast beats, 30 heels at the old tempo or 16 steps at the new one.
 
-**Stairs.** On the mbira, take A4 C5 B4 G4 E4 F4 from High water. Miss one
-step in each of the first sixteen flights, moving the gap. At 0:31.67 the six
-notes make it through intact. In ten gaps three glass notes answer the silence.
-On the far side, sharpen C, G and F. Split fast triplets between two harps;
-on each early landing the electric piano cuts a beat into 3, 4, 5, 6 or 7 pieces.
+**Stairs · v2.** From High water take A4 C5 B4 G4 E4 F4. Miss one step in
+each of the first sixteen flights. Move the gap. Three glass notes answer
+nine gaps. The iron tine harmonises ten. On the far side, sharpen C, G and F.
+The harps split fast triplets; on each early landing the electric piano cuts
+a beat into 3, 4, 5, 6 or 7 pieces.
+
+**Stairwell.** At 0:30, stop the band on E4. Cut the attack of that note into
+fifteen taps, closing the gaps by one fortieth of a beat each time. Pull the
+ring apart into a low B on the left and an E on the right. Reverse it for G.
+At 0:31.67 the room falls away. Give the six notes to the thumb alone. Bring
+the other players back at 0:36.67.
+
+**Underneath.** At 2:13.33 stretch the fifteen taps to four times their span
+against the sharpened tune. At 2:20 the bass calls six times, every three
+beats. The right hand answers each call one 135 bpm stride later. Double the
+speed of the taps at 2:40. At 3:26.67 run them backwards into the last gap.
 
 **Heels.** At 0:13.33 a low wooden tap settles into the previous song's pulse.
 In the rushes let a toe fall halfway between some heel strikes. Cut away the

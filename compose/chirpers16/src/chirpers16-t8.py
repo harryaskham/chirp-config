@@ -55,6 +55,74 @@ def score(events):
     return " ".join(out)
 
 
+# One strike feeds every read head, including the dry melody.
+def tine():
+    metal = {"kind": "mbira", "strike": 0.30, "cavity": 0.64, "buzz": 0.68}
+    patch = {
+        "synth": {
+            "layers": [{"type": "chime", "decay": "2.1s", "chime": metal}],
+            "amp": "a=2ms d=120ms s=0.92 r=220ms",
+        }
+    }
+    return {
+        "tempo": BPM,
+        "tail": "0s",
+        "tracks": [{"name": "iron", "patch": patch, "score": "E4/2b@0.94"}],
+    }
+
+
+def head(amp, **options):
+    layer = {"type": "sample", "song": "stair", "root": "E4", **options}
+    return {"synth": {"layers": [layer], "amp": amp}}
+
+
+def remember(parts, play):
+    # Clear the floor for E and the first complete statement of the tune.
+    for name, hits in parts.items():
+        if name != "rail":
+            hits[:] = [h for h in hits if not 80 <= h[0] < 99]
+        if name in ("bed", "negative"):
+            hits[:] = [h for h in hits if not 360 <= h[0] < 396]
+    # Quarter speed in the hollow middle, half speed at the later returns.
+    for start, stretch, row in [(81, 1, WEST), (360, 4, EAST), (432, 2, EAST), (558, 2, EAST)]:
+        # Fifteen shrinking intervals, 15+14+...+1 units in three beats.
+        for i in range(15):
+            # On the way down, unwind the steps in the opposite direction.
+            k = 14 - i if start == 558 else i
+            elapsed = k * (31 - k) / 80
+            if start == 558:
+                elapsed = 3 - elapsed
+            at = start + stretch * (0.75 + elapsed)
+            play("clack", at, row[(5 - k) % 6], 0.046, 0.88 - 0.025 * k)
+        # Open out from B3 to E4 and close with the reversed third.
+        for voice, offset, note, level in [
+            ("wake", 1, "B3", 0.83),
+            ("choir", 1.75, row[4], 0.78),
+            ("swell", 3.25, row[3], 0.84),
+        ]:
+            play(voice, start + offset * stretch, note, (4.04 - offset) * stretch, level)
+    # Six chords from the other end of the rail. Answer the sub a stride later.
+    for i, key in enumerate("XABQAX"):
+        at = 378 + i * 3
+        bass, _, _, pair = KEYS[key]
+        lo, hi = pair.split(",")
+        play("floor", at, bass, 1.09, 0.54)
+        play("wake", at, lo, 2.44, 0.74)
+        play("choir", at + 1.2, hi, 1.52, 0.79)
+        play("clack", at + 1.2, hi, 0.066, 0.83)
+        play("swell", at + 2, EAST[(5 - i) % 6], 0.82, 0.73)
+    # Harmonise the holes, changing the chord by one scale step each time.
+    struck = {hit[0] for hit in parts["rail"]}
+    gaps = [n * STEP for n in range(16 * 16) if n * STEP not in struck]
+    for i, flight in enumerate((1, 3, 4, 5, 6, 8, 9, 11, 13, 14)):
+        at = gaps[flight]
+        row = WEST if at < 252 else EAST
+        play("clack", at, row[1], 0.064, 0.71)
+        play("wake", at + 0.25, row[i % 6], 1.28, 0.72)
+        play("choir", at + 0.75, row[(i + 2) % 6], 1.18, 0.70)
+        play("swell", at + 1.25, row[(i + 4) % 6], 0.78, 0.77)
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -83,7 +151,10 @@ def build_song():
                         else ("G#4", "F#4", "E4", "B3", "C#4")[(count - 2) % 5]
                     )
                 if name == "below" or i != missing:
-                    play("rail", t, pitch, 0.84 if low else 0.29, 0.74 if i % 4 == 0 else 0.55)
+                    length = 0.84 if low else 0.29
+                    if 81 <= t < 99:
+                        length = 1.63 if i in (4, 6, 9, 11) else 0.81
+                    play("rail", t, pitch, length, 0.74 if i % 4 == 0 else 0.55)
                     if name not in ("hole", "below"):
                         play("knock", t, "B2" if i % 2 else "F#3", 0.16, 0.72)
                 elif not low:
@@ -209,6 +280,7 @@ def build_song():
                         lean = -0.083 if name == "turn" else 0.093
                         shift = lean * (1 if half else 0.72) if k % 2 else 0
                         play("dust", t + k / 2 + shift, "C5", 0.136, 0.63 if k % 2 else 0.42)
+    remember(parts, play)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -233,11 +305,40 @@ def build_song():
         -14,
         -0.41,
         -13,
-        ["hp cutoff=280", "filter kind=peak cutoff=1470Hz q=1.1 gain=-4dB", "lp cutoff=3550"],
+        ["hp cutoff=280", "filter kind=peak cutoff=1470Hz q=1.1 gain=-6dB", "lp cutoff=3550"],
     )
-    part("right", "folkharp-paraguayan", -11, 0.28, -14, ["hp cutoff=280", "lp cutoff=4200"])
+    part("right", "folkharp-paraguayan", -12, 0.37, -14, ["hp cutoff=280", "lp cutoff=4200"])
     part("knock", {"extends": "tiv-indyer"}, -5, -0.075, -15, ["hp cutoff=120", "lp cutoff=2100"])
-    part("rail", "chime-mbira", -2, 0.06, -11, ["hp cutoff=240", "lp cutoff=3350"])
+    part(
+        "rail",
+        head("a=3ms d=165ms s=0.91 r=172ms"),
+        -4,
+        0,
+        fx=["hp cutoff=180", "lp cutoff=3900", "transient attack=-3 sustain=3"],
+    )
+    # One player steps forward as the band falls away, then retreats.
+    mark = [
+        [f"{at}b", v]
+        for at, v in [
+            (0, 0),
+            (79, 0),
+            (80, 1),
+            (98, 1),
+            (99, 0),
+            (355, 0),
+            (360, 0.45),
+            (376, 0.45),
+            (378, 0),
+            (558, 0),
+            (575, 1),
+            (590, 0.3),
+            (648, 0.3),
+        ]
+    ]
+    tracks[-1]["auto"] = {"front": {"points": mark}}
+    tracks[-1]["fx"].append(
+        {"type": "gain", "gain": {"value": "0dB", "mod": [{"src": "auto.front", "amount": 6.5}]}}
+    )
     heel = {
         "synth": {
             "layers": [
@@ -321,7 +422,7 @@ def build_song():
     )
     part("lift", "bbd-juno-bass", -4, fx=["hp cutoff=52", "lp cutoff=880"])
     part("boot", "909", -1)
-    part("back", "909", 6.5, 0.08, -16, ["lp cutoff=5800"])
+    part("back", "909", 5.5, 0.08, -16, ["lp cutoff=5100"])
     noise = {
         "synth": {
             "layers": [{"type": "noise", "color": "white", "level": 0.5}],
@@ -329,6 +430,67 @@ def build_song():
         }
     }
     part("dust", noise, -2.5, -0.09, -17, ["hp cutoff=3900", "lp cutoff=14300"])
+    # Contact resets the clock. The two slow heads start 73 and 117 ms in.
+    # The reverse head starts a gate length back, subject to the tape boundary.
+    part(
+        "clack",
+        head("a=1ms d=17ms s=0.23 r=10ms"),
+        3,
+        -0.1,
+        fx=["hp cutoff=520", "transient attack=3 sustain=-1"],
+    )
+    part(
+        "wake",
+        head("a=24ms d=260ms s=0.84 r=78ms", start="73ms", speed=0.092),
+        0,
+        -0.83,
+        fx=["hp cutoff=120", "lp cutoff=3200"],
+    )
+    part(
+        "choir",
+        head("a=79ms d=200ms s=0.9 r=65ms", start="117ms", speed=0.057),
+        2,
+        0.83,
+        fx=["hp cutoff=230", "lp cutoff=4200"],
+    )
+    part(
+        "swell",
+        head("a=12ms d=90ms s=1 r=51ms", start="65ms", reverse=True),
+        -3,
+        0,
+        fx=["hp cutoff=170", "lp cutoff=3900"],
+    )
+    for lane in tracks[-3:]:
+        lane["sends"] = {"stairs": "-5dB"}
+        # Let the chord open with the click train; shorten the answer under the kick.
+        lane["auto"] = {
+            "bloom": {
+                "points": [
+                    [f"{at}b", v]
+                    for at, v in [
+                        (0, 0.25),
+                        (81, 0),
+                        (84.8, 1),
+                        (85.25, 0),
+                        (100, 0.25),
+                        (350, 0.25),
+                        (360, 0),
+                        (376, 1),
+                        (378, 0.48),
+                        (397, 0.25),
+                        (432, 0),
+                        (440, 1),
+                        (441, 0.1),
+                        (520, 0.25),
+                        (558, 1),
+                        (566, 0),
+                    ]
+                ]
+            }
+        }
+        lane["fx"].append(
+            {"type": "gain", "gain": {"value": "-2dB", "mod": [{"src": "auto.bloom", "amount": 4}]}}
+        )
     assert not parts
     return {
         "meta": {
@@ -337,13 +499,29 @@ def build_song():
             "album": "The Rain Index",
             "track": 8,
         },
-        "about": "A missing step in a pair of harps. Below the footwork, a slower stair in five.",
+        "about": "One iron tine, five playheads. Behind the footwork, a slower stair in five.",
         "tempo": BPM,
+        "songs": {"stair": tine()},
         "event_stable": True,
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
-            "shaft": {"fx": ["hp cutoff=245", "reverb kind=hall decay=2.1s mix=1 predelay=19ms"]}
+            "shaft": {"fx": ["hp cutoff=245", "reverb kind=hall decay=2.1s mix=1 predelay=19ms"]},
+            "stairs": {
+                "fx": [
+                    "hp cutoff=330",
+                    "delay time=1/16 feedback=0.29 mix=1 ping_pong=true tone=2600",
+                    "tape drive=0.26",
+                    "width width=1.38 mono_below=330",
+                    {
+                        "type": "pump",
+                        "on": "rail",
+                        "depth": "-12dB",
+                        "attack": "1ms",
+                        "release": "315ms",
+                    },
+                ]
+            },
         },
         "tracks": tracks,
         "master": {
@@ -352,8 +530,16 @@ def build_song():
                 "filter kind=lowshelf cutoff=112Hz gain=1.8dB",
                 "filter kind=peak cutoff=400Hz q=1.05 gain=-3.8dB",
                 "filter kind=peak cutoff=1560Hz q=1.3 gain=-3.6dB",
-                "gain gain=9dB",
-                "limiter ceiling=-1.3dB release=92ms",
+                # The body spreads at the stairwell; keep sub and shoe clicks close.
+                {
+                    "type": "width",
+                    "width": 1,
+                    "mono_below": 115,
+                    "bands": [[150, 0.6], [420, 1.18], [1700, 1.47], [5500, 0.88]],
+                },
+                "transient attack=2 sustain=-0.6",
+                "gain gain=6.3dB",
+                "limiter ceiling=-1.3dB release=58ms",
             ]
         },
     }

@@ -20,3 +20,19 @@ The song rolls the rattle off at 5.4 kHz. Keep it behind the log.
 **Pipe.** Three sines at ratios 1, 2.02 and 4.15, relative levels 0, −9 and −20 dB.
 A 2 ms attack, 136 ms decay, 0.23 sustain and 87 ms release make the C3 a hard
 downbeat. Gate G3 and D4 shorter, and give them less velocity. See the generator.
+
+## 08 · One Stair Missing · v2
+
+**One strike, five heads.** See `tine`, `head` and `remember` in the generator.
+Render a two-beat E4 inside the song, without the room. Read the same print
+on five tracks. Play it straight on rail. Keep about 17 ms on clack. Skip
+73 ms on wake and 117 ms on choir, then crawl across the ring at 0.092 and
+0.057 speed. On swell, let pitch and gate set how far back the reverse head
+starts, up to the end of the tape. These are new readings of one strike,
+not recordings of the last note as played.
+
+**Distance.** Send the three ring parts to a sixteenth-note ping-pong delay
+through tape. Let the dry thumb push that return down 12 dB. Bring the dry
+voice forward as the chord folds up. For a solo on pin 901887e0 include the
+inner track as well: `--solo wake --solo iron`. To hear what the bar loses,
+use `--mute clack --mute wake --mute choir --mute swell` on the full song.
