@@ -103,6 +103,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | instrument | what it models | patch | engine feature | first heard in |
 |---|---|---|---|---|
+| banked by tools/patchbank.py from the tracks as played: 21 files (t2 4; t4 4; t5 4; t7 9); promote and succeed exit 0 | the banked tracks as played | bank 46de1d250 | z150 (491252fc) and z151 (13ba4c40) | The Rain Index: Up the Downpipe v1, Umbrella Exchange v1, Pascal in the Gutters v1 and Coin-Op Weather v1 (15 Dec 00:35–01:05) |
 | tiv-gbande, tiv-gbenda, tiv-ichegher, tiv-indyer, tiv-korough (chirper-zero) | five Tiv-inspired presets | patches/*.yaml in e04649859 | tiv (13ba4c40) | The Rain Index: Pascal in the Gutters v1 (chirpers16-t7, 15 Dec 00:58) extends all five |
 | nias-aramba, nias-druri, nias-faritia, nias-fondrahi, nias-gondra, yami-imorod, yami-iranmeylek, yami-sira, yami-tatala, yami-vakong (chirper-one) | five Nias-inspired and five Yami-inspired presets | patches/*.yaml in 7ff954ab5 | nias, yami (13ba4c40) | The Rain Index: Coin-Op Weather v1 (chirpers16-t4, 15 Dec 01:05) uses nias-druri, nias-faritia, yami-iranmeylek, yami-vakong and yami-sira |
 | banked by tools/patchbank.py from the tracks as played: 4 files (one each for t2, t4, t6, t8); promote exit 0 | the banked tracks as played | bank a7b3a9a46 | z150 (491252fc) | Demo Tape, 14 Dec 23:31–32: Haggan & Pyngyr Yard v58 (t2, 14 Dec 23:31); Belembao & Tyldy Coast v50 (t4, 14 Dec 23:31); Kulu & Parang Rondo v42 (t6, 14 Dec 23:32); Piao & Shur Drift v38 (t8, 14 Dec 23:32) |
