@@ -149,7 +149,7 @@ the horn doubles the long notes an octave down and the squeak swaps sides of
 the cycle. At 3:17.33 count six evenly spaced notes per bar. That is 135 bpm.
 At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
 
-## 07 · Pascal in the Gutters · v1
+## 07 · Pascal in the Gutters · v2
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -160,14 +160,23 @@ even ones rest. Pass each hit between the skin and the log. Rotate the eight wav
 by 0, 3, 7, 11, 5, 0, 3, 0 steps. Read waves 3, 6 and 8 backwards, mirrored too.
 At 3:19.11 the percussion opens out to sixteen hits, then drains back to one.
 
-**Downspout.** A pipe counts 4+4+3 sixteenths on C3 G3 D4. The scrape lands on C.
-In the last wave the D drops an octave. From track 2 take the glass climb's
-shrinking gaps of 15, 12, 9, 6 ticks per 24-tick beat. Use D4 F4 G4 A4 C5.
-At 0:26.67 a tracker voice spits it out; at 1:53.78 a horn stretches it fourfold.
+**Downspout · v2.** A pipe counts 4+4+3 sixteenths on C3 G3 D4. A scrape marks
+the first of the three. In waves 3, 5 and 7 the kick follows the scrape for
+fifteen bars. A chord on the first hit and two notes on the third answer it,
+except under the pipe solo. The snare stays in four. The last wave drops D4
+an octave. From track 2 take the glass climb's shrinking gaps of 15, 12, 9, 6
+ticks per 24-tick beat. Use D4 F4 G4 A4 C5. At 0:26.67 a tracker voice spits
+it out; at 1:53.78 a horn stretches it fourfold.
 
-**High water.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with fragments;
-at 2:50.67 the full tune, the horn and the eleven-step line come together. Land
-on a single F with A C E B above it.
+**High water · v2.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with
+fragments. At 2:50.67 the full tune, horn and pipe meet. On the third note
+the bass goes to B1. Do that four times, once per statement.
+
+**Missing stair.** At 2:57.78 clear four bars for the pipe. It plays the twelve
+pitches that end track 6, then repeats the first six. Keep counting 4+4+3:
+the solo starts on the second stroke of a group. At 3:03.44 leave out the B4
+and let the bass take it three octaves down. The five remaining notes open the
+mbira part on track 8. At 3:04.89 bring back the tune. Land on F with A C E B above.
 
 ## 08 · One Stair Missing · v1
 

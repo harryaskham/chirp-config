@@ -72,6 +72,12 @@ def build_song():
     def play(name, at, pitch, size, v):
         notes[name].append((at, pitch, size, v))
 
+    # Eighteen pipe strokes carry the tune and the opening of the next track.
+    # The one missing stair (B) goes to the bass instead of the pipe.
+    high_water = [pitch for row in THEME for _, pitch, _ in row]
+    stair = high_water[:6]
+    solo = high_water + stair
+    played = 0
     for wave, (section, changes, rotate, light) in enumerate(FORM):
         soft = section in ("seed", "glass", "island", "river")
         rush = section in ("spill", "flood", "song")
@@ -80,6 +86,9 @@ def build_song():
             count = wave * SLOTS + bar
             t = count * BAR
             last = bar == SLOTS - 1
+            feature = section == "song" and len(THEME) <= bar < 2 * len(THEME)
+            clock = section in ("divide", "spill", "flood", "song", "river")
+            pivot = section == "song" and bar % len(THEME) == 0
             row = SLOTS - bar - 1 if reverse else bar
             taps = grid(row, rotate, reverse)
             kind = changes[bar // 2]
@@ -96,20 +105,33 @@ def build_song():
                     0.148,
                     (0.84 if n == 0 else 0.5 + 0.08 * (slot % 4)) * (0.57 if soft else 1),
                 )
-                if rush and n % 3 == 0:
+                if rush and not feature and n % 3 == 0:
                     play("glass", t + slot / 4 + 0.0625, CLIMB[(slot + wave) % 5], 0.104, 0.65)
-            if section in ("divide", "spill", "flood", "song", "river"):
+            if clock:
                 # One dry scrape every eleven sixteenths; the wrap is independent of the triangle.
                 for slot in range(SLOTS):
                     phase = (count * SLOTS + slot - 1) % 11
                     if phase == 0:
                         play("scrape", t + slot / 4, "A3", 0.18, 0.77)
-                    # A tuned drainpipe counts 4+4+3. Its last note falls one octave
-                    # on the way out. Hold the changing chords against this fixed pedal.
+                    # A tuned drainpipe counts 4+4+3, even through the four-bar solo.
+                    # Its last note falls an octave on the way out.
                     if phase in (0, 4, 8) and not (section == "river" and bar >= 8):
                         last_pitch = "D3" if section == "river" else "D4"
                         note, vel = {0: ("C3", 0.87), 4: ("G3", 0.63), 8: (last_pitch, 0.53)}[phase]
-                        play("pipe", t + slot / 4, note, 0.42 if not phase else 0.22, vel)
+                        if feature:
+                            if played == len(high_water) + 2:
+                                play("floor", t + slot / 4, "B1", 1.32, 0.76)
+                            else:
+                                play(
+                                    "pipe",
+                                    t + slot / 4,
+                                    solo[played],
+                                    0.55,
+                                    0.92 if not played % 3 else 0.77,
+                                )
+                            played += 1
+                        else:
+                            play("pipe", t + slot / 4, note, 0.42 if not phase else 0.22, vel)
             if not soft and not last:
                 for slot in (1, 4, 7, 9, 12, 15):
                     if slot not in taps:
@@ -124,7 +146,7 @@ def build_song():
                 play("floor", t, "F1", 2.58, 0.48)
                 play("haze", t, "A3,C4,E4,B4", 2.3, 0.46)
                 continue
-            if section in ("seed", "divide", "glass", "song", "river"):
+            if not feature and section in ("seed", "divide", "glass", "song", "river"):
                 # Initially reveal fragments. Later keep the missing notes too.
                 for i, (off, pitch, length) in enumerate(THEME[bar % len(THEME)]):
                     partial = section in ("seed", "divide")
@@ -133,11 +155,11 @@ def build_song():
                     if section == "river" and bar >= 12:
                         pitch = pitch[:-1] + str(int(pitch[-1]) - 1)
                     play("line", t + off, pitch, length, 0.72 - 0.075 * i)
-            if section in ("island", "flood", "song") and bar % 4 == 0:
+            if not feature and section in ("island", "flood", "song") and bar % 4 == 0:
                 # Pace the borrowed climb four times slower on a horn. Its last note hangs.
                 for i, off in enumerate((0, 2.5, 4.5, 6, 7)):
                     play("reed", t + off, CLIMB[i], (1.84, 1.53, 1.04, 0.75, 2.93)[i], 0.64)
-            if section in ("spill", "flood", "song") and bar % 4 == 2:
+            if not feature and section in ("spill", "flood", "song") and bar % 4 == 2:
                 for i, pitch in enumerate(reversed(CLIMB)):
                     play("wire", t + 0.25 + i * 0.75, pitch, 0.22, 0.57 + i * 0.067)
             if section == "island" and bar < 5:
@@ -146,27 +168,57 @@ def build_song():
                 continue
             if section in ("seed", "island", "glass", "river", "song"):
                 play("haze", t + 0.125, chord, 3.33, 0.34 if soft else 0.58)
-            if not soft or section == "glass":
-                for off in [0.75, 2.25, 3.5] if rush else [0.75, 2.5]:
-                    play("blip", t + off, dyad if off != 2.25 else chord, 0.23, 0.61)
+            # In the rush, put two short answering chords on the pipe clock.
+            if rush and not feature:
+                for k in range(SLOTS):
+                    phase = (count * SLOTS + k - 1) % 11
+                    if phase in (0, 8):
+                        play(
+                            "blip",
+                            t + k / 4,
+                            chord if phase == 0 else dyad,
+                            0.28,
+                            0.78 if not phase else 0.61,
+                        )
+            elif not feature and (not soft or section == "glass"):
+                for off in (0.75, 2.5):
+                    play("blip", t + off, dyad, 0.23, 0.61)
             # Pitched attacks fill the gaps around the low pedal.
             if soft:
                 play("floor", t, root, 2.63 if bar % 2 else 3.27, 0.35)
             else:
-                play("floor", t, root, 1.26, 0.78)
-                play("floor", t + 2.25, root, 1.05, 0.68)
-                play("arc", t + 1.5, fifth, 0.48, 0.71)
-                play("arc", t + 3.48, root, 0.42, 0.68)
+                if not (feature and bar % len(THEME) == len(THEME) - 1):
+                    play("floor", t, root, 1.26, 0.78)
+                # The third note of High water, a B natural above F, becomes a
+                # bass pivot beneath each statement. Move it with the pipe.
+                if pivot:
+                    play("floor", t + (1.75 if feature else 2.5), "B1", 1.28, 0.73)
+                else:
+                    play("floor", t + 2.25, root, 1.05, 0.68)
+                if not feature:
+                    play("arc", t + 1.5, fifth, 0.48, 0.71)
+                    play("arc", t + 3.48, root, 0.42, 0.68)
             if not soft or (section == "river" and bar < 8):
-                for off in [0, 1.75, 2.75] if rush and bar % 2 else [0, 2.5]:
-                    play("boot", t + off, "k", 0.16, 0.95 if off == 0 else 0.75)
+                # Catch the scraper with one foot. Keep the other on the bar line,
+                # unless the two steps are a sixteenth apart. The snare stays in four.
+                if rush:
+                    steps = [k for k in range(SLOTS) if (count * SLOTS + k - 1) % 11 == 0]
+                    if (count * SLOTS - 1) % 11 not in (0, 1, 10):
+                        play("boot", t, "k", 0.16, 0.73)
+                    for k in steps:
+                        play("boot", t + k / 4, "k", 0.18, 0.95)
+                else:
+                    for off in (0, 2.5):
+                        play("boot", t + off, "k", 0.16, 0.95 if off == 0 else 0.75)
                 if section != "river":
                     play("cut", t + 2.025, "s", 0.15, 0.90)
                     if rush:
                         play("cut", t + 3.75, "rs", 0.09, 0.55)
             if section != "island":
+                # Keep air in four against the eleven; round off the sixteenth pickups.
                 for tick in [2, 6, 10, 14] if soft else [2, 5, 6, 10, 13, 14, 15]:
-                    play("hiss", t + tick / 4, "C5", 0.12, 0.55 if tick % 2 else 0.73)
+                    play("hiss", t + tick / 4, "C5", 0.12, 0.49 if tick % 2 else 0.72)
+    assert played == len(solo)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -190,8 +242,8 @@ def build_song():
 
     part("skin", tiv("gbande"), -3, 0.30, -14, ["hp cutoff=100", "lp cutoff=3450"])
     part("log", tiv("indyer"), -3, -0.33, -15, ["hp cutoff=115", "lp cutoff=3450"])
-    part("scrape", tiv("gbenda"), -7, 0.24, -14, ["hp cutoff=525", "lp cutoff=6700"])
-    part("seed", tiv("ichegher"), -13, -0.22, -15, ["hp cutoff=980", "lp cutoff=5400"])
+    part("scrape", tiv("gbenda"), -4.5, 0.24, -14, ["hp cutoff=525", "lp cutoff=7800"])
+    part("seed", tiv("ichegher"), -14.5, -0.22, -15, ["hp cutoff=980", "lp cutoff=5400"])
     part("reed", tiv("korough"), -10, -0.07, -10, ["hp cutoff=220", "lp cutoff=2750"])
     # A soft round first partial with a brighter pair stretched by three cents.
     voice = {
@@ -221,7 +273,7 @@ def build_song():
         "aperture",
     )
     part("haze", "wavechip-spc700", -14, -0.08, -12, ["hp cutoff=180", "lp cutoff=3200"])
-    part("blip", "vector-prophet", -13, 0.16, -14, ["hp cutoff=235", "lp cutoff=2800"])
+    part("blip", "vector-prophet", -10.5, 0.16, -14, ["hp cutoff=235", "lp cutoff=2800"])
     part(
         "wire",
         "wavechip-paula",
@@ -259,17 +311,17 @@ def build_song():
             "amp": "a=2ms d=136ms s=0.23 r=87ms",
         }
     }
-    part("pipe", pipe, -7, -0.08, -16, ["hp cutoff=83"])
+    part("pipe", pipe, -4.5, -0.25, -14, ["hp cutoff=83"])
     part("arc", "808", -4, fx=["hp cutoff=33"])
     part("boot", "909", -1)
     part("cut", "909", 3, 0.06, -14)
     air = {
         "synth": {
             "layers": [{"type": "noise", "color": "white", "level": 0.48}],
-            "amp": "a=8ms d=75ms s=0.42 r=73ms",
+            "amp": "a=5ms d=68ms s=0.35 r=65ms",
         }
     }
-    part("hiss", air, -6.5, -0.14, -17, ["hp cutoff=5400", "lp cutoff=15700"])
+    part("hiss", air, -6.5, 0.19, -17, ["hp cutoff=4850", "lp cutoff=15500"])
     assert not notes
     return {
         "meta": {
