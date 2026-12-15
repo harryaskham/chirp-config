@@ -65,6 +65,137 @@ def score(events):
     return " ".join(out)
 
 
+def origin(section):
+    return next(i for i, wave in enumerate(FORM) if wave[0] == section) * SLOTS * BAR
+
+
+def ride(name, base, amount):
+    return {"value": base, "mod": [{"src": "auto." + name, "amount": amount}]}
+
+
+def open_cell(points, t, value):
+    # Move the switches during the gap before an attack.
+    if not points:
+        points.append(["0b", value])
+    if value != points[-1][1]:
+        points.extend([[f"{t - 0.03:g}b", points[-1][1]], [f"{t - 0.01:g}b", value]])
+
+
+def hz(pitch):
+    step = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}[pitch[0]]
+    return 440 * 2 ** (step / 12 + int(pitch[-1]) - 4)
+
+
+def triangle(notes):
+    # Over GF(2), (1+x)^(2^k) = 1+x^(2^k). For each set bit
+    # apply one splitter with a single echo at the bit's distance.
+    bits = (1, 2, 4, 8)
+    branch = defaultdict(list)
+    song = [p for line in THEME for _, p, _ in line]
+    stair = song[:2] + song[3:6]
+    # Give each column a pitch from High water and the four-note
+    # tag. The river keeps the intervals an octave below, then
+    # leaves them behind when the five-note stair comes into focus.
+    columns = song + stair[1:]
+    for section, melody in (
+        ("glass", [song[0]] * SLOTS),
+        ("river", [song[0]] * (SLOTS - len(stair)) + stair),
+    ):
+        for i, note in enumerate(melody):
+            t = origin(section) + i * BAR
+            row = i if section == "glass" else SLOTS - 1 - i
+            for bit in bits:
+                open_cell(branch[f"tap{bit}"], t, int(bool(row & bit)))
+            # Each echo changes bank. The parity of the column's
+            # set bits is the number of crossings modulo two.
+            for j, target in enumerate(columns):
+                start = t + j / 4
+                lift = (hz(target) - hz(song[0])) * (1 if section == "glass" else 0.5)
+                if section == "river" and i >= SLOTS - len(stair):
+                    lift = 0
+                # Settle the shifter during the gap, not during the attack.
+                open_cell(branch["shift"], start - 0.09, round(lift / 256, 7))
+                open_cell(branch["bank"], start, j.bit_count() % 2)
+            # Round off dense rows a little; keep the first hit.
+            notes["branch"].append(
+                (
+                    t,
+                    note if section == "glass" else note[:-1] + str(int(note[-1]) - 1),
+                    0.12,
+                    0.94 - 0.061 * row.bit_count(),
+                )
+            )
+        # Centre the shifter before the long rest. Otherwise the first
+        # A in the river bends up from the previous wave's last F.
+        open_cell(branch["shift"], origin(section) + SLOTS * BAR, 0)
+    fx = []
+    for bit in bits:
+        name = f"tap{bit}"
+        fx.extend(
+            [
+                {
+                    "type": "delay",
+                    "time": f"{bit / 4:g}b",
+                    "feedback": 0,
+                    "mix": ride(name, 0, 0.5),
+                },
+                {"type": "gain", "gain": ride(name, "0dB", 6.020599913)},
+            ]
+        )
+    fx.extend(
+        [
+            {
+                "type": "freqshift",
+                "kind": "bode",
+                "mix": 1,
+                "shift": ride("shift", 0, 256),
+                "spread": 0,
+            },
+            {"type": "pan", "pan": ride("bank", -0.7, 1.4)},
+        ]
+    )
+    # Drop the chord stabs before the full row. Let the last five
+    # low notes stand clear of the lead.
+    notes["blip"][:] = [
+        e for e in notes["blip"] if not origin("glass") + 8 * BAR <= e[0] < origin("flood")
+    ]
+    # Slacken the sung line over the accelerating glass. It overtakes
+    # the droplets in the river. The odd clock keeps running.
+    for name in ("line", "haze"):
+        notes[name][:] = [
+            e
+            for e in notes[name]
+            if not origin("glass") + 8 * BAR <= e[0] < origin("flood")
+            and not origin("river") <= e[0] < END - BAR
+        ]
+    for i, pitch in enumerate(song[::3]):
+        notes["line"].append((origin("glass") + (8 + 2 * i) * BAR, pitch, 5.25, 0.52))
+    # Three scrapes alone, twelve with the tune, then a free breath
+    # before the low stair. Derive the starts from the player's clock.
+    rakes = [e[0] for e in notes["scrape"] if e[0] >= origin("river")]
+    for t, pitch in zip(rakes[3 : 3 + len(song)], song, strict=True):
+        notes["line"].append((t, pitch, 2.38, 0.54))
+    river = next(changes for name, changes, _, _ in FORM if name == "river")
+    for i, kind in enumerate(river[:6]):
+        t = origin("river") + 2 * i * BAR
+        notes["haze"].append((t, VOICES[kind][3], 6.78, 0.39))
+    return fx, {k: {"points": v} for k, v in branch.items()}
+
+
+def pebble():
+    return {
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=2.015 level=-9dB",
+                "sine ratio=3.91 level=-14dB",
+                "sine ratio=6.4 level=-21dB",
+            ],
+            "amp": "a=1.3ms d=32ms s=0.21 r=11ms",
+        }
+    }
+
+
 def build_song():
     notes = defaultdict(list)
     motion = []
@@ -219,6 +350,7 @@ def build_song():
                 for tick in [2, 6, 10, 14] if soft else [2, 5, 6, 10, 13, 14, 15]:
                     play("hiss", t + tick / 4, "C5", 0.12, 0.49 if tick % 2 else 0.72)
     assert played == len(solo)
+    returns, switches = triangle(notes)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -321,7 +453,31 @@ def build_song():
             "amp": "a=5ms d=68ms s=0.35 r=65ms",
         }
     }
-    part("hiss", air, -6.5, 0.19, -17, ["hp cutoff=4850", "lp cutoff=15500"])
+    # Let the offbeats recede as the pitches come into focus. The
+    # eleven-step scrape takes the upper register in the last wave.
+    mist = [
+        (0, 0),
+        (origin("glass") - BAR, 0),
+        (origin("glass"), 0.46),
+        (origin("glass") + 8 * BAR, 1),
+        (origin("flood") - 0.25, 1),
+        (origin("flood"), 0),
+        (origin("river") - BAR, 0),
+        (origin("river"), 0.58),
+        (END - 5 * BAR, 1),
+        (END, 1),
+    ]
+    part(
+        "hiss",
+        air,
+        -6.5,
+        0.19,
+        -17,
+        ["hp cutoff=4850", "lp cutoff=15500", {"type": "gain", "gain": ride("mist", "0dB", -6.5)}],
+    )
+    tracks[-1]["auto"] = {"mist": {"points": [[f"{t:g}b", v] for t, v in mist]}}
+    part("branch", pebble(), -4.5, 0, -17, returns)
+    tracks[-1]["auto"] = switches
     assert not notes
     return {
         "meta": {
@@ -345,6 +501,7 @@ def build_song():
                 "filter kind=lowshelf cutoff=119Hz gain=2.2dB",
                 "filter kind=peak cutoff=560Hz q=0.78 gain=-3dB",
                 "filter kind=peak cutoff=1510Hz q=1.18 gain=-1.75dB",
+                "width width=1.16 mono_below=145",
                 "gain gain=9.5dB",
                 "limiter ceiling=-1.3dB release=88ms",
             ]

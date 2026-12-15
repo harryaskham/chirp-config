@@ -107,7 +107,7 @@ together, then fan the dry pair out. For a control, key both vocoders from
 That key change takes the melody out of the first gap but leaves it in the
 second. To remove the pair from both, use `--mute left --mute right`.
 
-## 07 · Pascal in the Gutters · v1
+## 07 · Pascal in the Gutters · v3
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -127,6 +127,21 @@ The song rolls the rattle off at 5.4 kHz. Keep it behind the log.
 **Pipe.** Three sines at ratios 1, 2.02 and 4.15, relative levels 0, −9 and −20 dB.
 A 2 ms attack, 136 ms decay, 0.23 sustain and 87 ms release make the C3 a hard
 downbeat. Gate G3 and D4 shorter, and give them less velocity. See the generator.
+
+**Two banks.** Strike one short drop at each downbeat. Four delays in
+series have zero feedback and times of one, two, four and eight sixteenths.
+Switch on the delays that add up to the row number, counting from zero.
+At each active stage use a half-wet mix and restore 6.02 dB immediately.
+For row 5 the first and third stages make hits at 0, 1, 4 and 5. This is
+Pascal's triangle modulo two: each delay doubles the pattern so far.
+
+Give each column a frequency offset from A4. A single-sideband shifter
+after the delays moves the fundamental to the tune and shifts each upper
+partial by the same number of Hz. Move the control in the gap before the
+hit and centre it before the long rest. Pan left for an even number of
+delay passes, right for odd. The full row goes L R R L R L L R, then
+its opposite. In the river halve the offsets for A3 and take them out
+for the last five notes. Pull the offbeat hiss back by up to 6.5 dB.
 
 ## 08 · One Stair Missing · v2
 
