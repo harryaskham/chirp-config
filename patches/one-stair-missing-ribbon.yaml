@@ -1,0 +1,44 @@
+{
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "17ms",
+   "d": "160ms",
+   "r": "250ms",
+   "s": 0.67
+  },
+  "filters": [
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 1.8,
+       "src": "auto.width"
+      }
+     ],
+     "value": 740
+    },
+    "q": 0.86
+   }
+  ],
+  "layers": [
+   {},
+   {
+    "level": "-10dB",
+    "ratio": 2.0017
+   },
+   {
+    "level": "-17dB",
+    "ratio": 3.0
+   },
+   {
+    "level": "-15dB",
+    "ratio": 0.999,
+    "wave": "saw"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (15 Dec 2026) from One Stair Missing v1 (track ribbon): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`width`): give the track that plays it `auto: {width: \u2026}`, as the song does."
+}

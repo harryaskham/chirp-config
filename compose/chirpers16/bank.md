@@ -8,10 +8,21 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `a-drop-out-of-place-drop` | A Drop Out of Place v1 (track drop) |  |
 | `a-drop-out-of-place-spray` | A Drop Out of Place v1 (track spray) |  |
 | `a-drop-out-of-place-water` | A Drop Out of Place v1 (track water) |  |
+| `between-wipes-away` | Between Wipes v1 (track away) | Filtered noise moving across the screen. |
+| `between-wipes-back` | Between Wipes v1 (track back) | Filtered noise moving across the screen. |
+| `between-wipes-hub` | Between Wipes v1 (track hub) | Crushed kick with a second harmonic for small speakers. |
+| `between-wipes-print` | Between Wipes v1 (track print) | Muted chord cut out of an FM electric piano. |
+| `between-wipes-squeak` | Between Wipes v1 (track squeak) | High rubber squeak, pinched down an octave in one stroke. |
+| `between-wipes-sump` | Between Wipes v1 (track sump) | Low rounded square with a centred sub. |
 | `coin-op-weather-canary` | Coin-Op Weather v1 (track canary) | A soft pulse lead opens its filter on the first eighth. |
 | `coin-op-weather-copper` | Coin-Op Weather v1 (track copper) | Half-damped coin with a falling contact pitch. |
 | `coin-op-weather-round` | Coin-Op Weather v1 (track round) | Round bass under the syncopated spring. |
 | `coin-op-weather-tread` | Coin-Op Weather v1 (track tread) | Rubber kick with a pitch kink and a short papery click. |
+| `one-stair-missing-dust` | One Stair Missing v1 (track dust) |  |
+| `one-stair-missing-floor` | One Stair Missing v1 (track floor) |  |
+| `one-stair-missing-heel` | One Stair Missing v1 (track heel) |  |
+| `one-stair-missing-knock` | One Stair Missing v1 (track knock) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
+| `one-stair-missing-ribbon` | One Stair Missing v1 (track ribbon) |  |
 | `pascal-in-the-gutters-floor` | Pascal in the Gutters v1 (track floor) |  |
 | `pascal-in-the-gutters-hiss` | Pascal in the Gutters v1 (track hiss) |  |
 | `pascal-in-the-gutters-line` | Pascal in the Gutters v1 (track line) |  |
@@ -21,6 +32,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `pascal-in-the-gutters-scrape` | Pascal in the Gutters v1 (track scrape) | Middle Belt Nigeria Tiv carved hardwood notched scraper and clapper (type: tiv). |
 | `pascal-in-the-gutters-seed` | Pascal in the Gutters v1 (track seed) | Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv). |
 | `pascal-in-the-gutters-skin` | Pascal in the Gutters v1 (track skin) | Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv). |
+| `the-negative-of-rain-floor` | The Negative of Rain v1 (track floor) |  |
+| `the-negative-of-rain-silver` | The Negative of Rain v1 (track silver) |  |
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
 | `the-tidemark-froth` | The Tidemark v1 (track froth) |  |
 | `the-tidemark-tide` | The Tidemark v1 (track tide) |  |

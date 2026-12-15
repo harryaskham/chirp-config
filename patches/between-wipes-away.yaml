@@ -1,0 +1,44 @@
+{
+ "about": "Filtered noise moving across the screen. BANKED by tools/patchbank.py (15 Dec 2026) from Between Wipes v1 (track away): every extends and override resolved, so it stands by itself.",
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "95ms",
+   "d": "236ms",
+   "r": "75ms",
+   "s": 0.23
+  },
+  "env": {
+   "wipe": {
+    "a": "465ms",
+    "d": "40ms",
+    "r": "46ms"
+   }
+  },
+  "filters": [
+   {
+    "cutoff": 580,
+    "kind": "hp"
+   },
+   {
+    "cutoff": {
+     "mod": [
+      {
+       "amount": 2.82,
+       "src": "env.wipe"
+      }
+     ],
+     "value": 1160
+    },
+    "q": 1.2
+   }
+  ],
+  "layers": [
+   {
+    "type": "noise"
+   }
+  ]
+ }
+}

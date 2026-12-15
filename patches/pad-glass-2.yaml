@@ -1,0 +1,69 @@
+{
+ "about": "Glass pad: an FM bell-glass tone that blooms in slowly, with chorus and a long hall. Ambient fields and neo-classical beds. BANKED by tools/patchbank.py (15 Dec 2026) from `pad-glass` as the songs left it: a `filter` after the patch's own effects, as A Drop Out of Place's `sky` has it ({\"cutoff\": 320, \"kind\": \"hp\"}). The songs that use `pad-glass`: tracks 1, 2, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "fx": [
+  {
+   "mix": 0.35,
+   "rate": 0.3,
+   "type": "chorus"
+  },
+  {
+   "decay": "4.5s",
+   "mix": 0.38,
+   "predelay": "30ms",
+   "type": "reverb"
+  },
+  {
+   "cutoff": 320,
+   "kind": "hp",
+   "type": "filter"
+  }
+ ],
+ "gain": "-10dB",
+ "play": {
+  "gate": 1.0,
+  "vel_sens": 0.3
+ },
+ "synth": {
+  "amp": {
+   "a": "500ms",
+   "d": "1s",
+   "r": "1.6s",
+   "s": 0.85
+  },
+  "env": {
+   "glint": {
+    "a": "600ms",
+    "d": "2s",
+    "r": "1.5s",
+    "s": 0.3
+   }
+  },
+  "layers": [
+   {
+    "audible": false,
+    "name": "mod",
+    "ratio": 3.5
+   },
+   {
+    "pm": [
+     {
+      "depth": {
+       "mod": [
+        {
+         "amount": 0.6,
+         "src": "env.glint"
+        }
+       ],
+       "value": 0.15
+      },
+      "from": "mod"
+     }
+    ]
+   },
+   {
+    "level": "-14dB",
+    "ratio": 2.0
+   }
+  ]
+ }
+}
