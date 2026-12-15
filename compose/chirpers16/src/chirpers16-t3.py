@@ -205,6 +205,112 @@ def surf(rising):
     }
 
 
+# The last D of the canon at unison. The cello is already offstage.
+MEET = RETURN * LAP
+BOW = MEET - LAP + 8
+SHORE = MEET + LAP
+
+
+def shells(tracks):
+    tr = tracks["cello"]
+    tr["sends"]["shell"] = "0dB"
+    bed = tracks["bed"]
+    bed["auto"]["leave"] = curve(
+        [(0, 0), (MEET, 0), (MEET + BAR, 1), (SHORE - 0.25, 1), (SHORE, 0)]
+    )
+    bed["fx"].append({"type": "gain", "gain": ride("leave", "0dB", -8)})
+    reed = tracks["window"]
+    reed["auto"]["leave"] = curve([(0, 0), (MEET - 0.5, 0), (MEET, 1), (SHORE, 1)])
+    reed["fx"].append({"type": "gain", "gain": ride("leave", "0dB", -14)})
+    # The last two drops speak over the return. Don't lift their tails.
+    bell = tracks["fixed"]
+    pick = [(0, 0)]
+    for off in (7, 8.5):
+        t = SHORE + off
+        pick.extend([(t - 0.14, 0), (t, 1), (t + 0.295, 1), (t + 0.57, 0)])
+    bell["auto"]["shore"] = curve(pick)
+    bell["fx"].append({"type": "gain", "gain": ride("shore", "0dB", 3.25)})
+    tape = []
+
+    # The cello answers backwards, turning each delay into an advance.
+    for i in range(6):
+        dt = 3 * BAR - AT[6 - i]
+        span = AT[6 - i] - AT[5 - i]
+        rate = -440 * 2 ** ((MIDI[7 - i] - 81) / 12) / 219.45
+        tape.append(
+            {
+                "at": f"{MEET + dt:.7f}b",
+                "from": f"{BOW + 2.86}b",
+                "len": f"{span * 0.84:.8f}b",
+                "speed": rate,
+                "pitch": 12 * math.log2(-rate),
+                "fade": "98ms",
+                "level": 1.08,
+                "pan": (-1) ** i * 0.48,
+            }
+        )
+
+    # Stretch two cycles from A3 into D4. Repeat at an exact period
+    # so that the eleven readers below can share one phase reference.
+    d = 440 * 2 ** (-7 / 12)
+    bps = BPM / 60
+    at = SHORE - BAR
+    rate = d / 219.45
+    for i in range(int((BAR - 0.04) * d / bps)):
+        tape.append(
+            {
+                "at": f"{at + i * bps / d:.10f}b",
+                "from": f"{BOW + 1.221:.9f}b",
+                "len": f"{2 / d:.9f}s",
+                "fade": f"{1 / d:.9f}s",
+                "speed": rate,
+                "pitch": 12 * math.log2(rate),
+                "level": 1.18 * min(1, (BAR - i * bps / d) * 5, i / 16),
+            }
+        )
+    # The first tape now plays through the second. Eleven almost identical
+    # tunings. Their phase offsets spell Coin without cutting the bow.
+    reply = []
+    count = len(COIN) + len(GAPS)
+    step = 1 / 6
+    period = count * step
+    for j, n in enumerate((66, 64, 61)):
+        start = END - (3 - j) * period
+        for side in range(-(count // 2), count // 2 + 1):
+            coeff = (
+                sum(
+                    complex(math.cos(x), math.sin(x))
+                    for slot in COIN
+                    for x in [-math.tau * side * (slot + 0.5) / count]
+                )
+                / count
+            )
+            angle = math.atan2(coeff.imag, coeff.real) % math.tau
+            speed = (440 * 2 ** ((n - 69) / 12) + side * bps / period) / d
+            reply.append(
+                {
+                    "at": f"{start:.9f}b",
+                    "from": f"{at + 0.21 + bps * angle / (math.tau * d):.10f}b",
+                    "len": f"{period / bps:.9f}s",
+                    "fade": "18ms",
+                    "speed": speed,
+                    "pitch": 12 * math.log2(speed),
+                    "level": 1.44 * abs(coeff),
+                    "pan": 0.57 * (1 - j),
+                }
+            )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "gestures": tape, "dry": 0},
+            {"type": "rollscore", "gestures": reply, "dry": 1},
+            "hp cutoff=85",
+            "lp cutoff=2350",
+            "gain gain=2dB",
+        ]
+    }
+
+
 def build_song():
     parts = defaultdict(list)
     motion = []
@@ -534,6 +640,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "3s",
         "buses": {
+            "shell": shells(by_name),
             "rush": surf(True),
             "ebb": surf(False),
             "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]},

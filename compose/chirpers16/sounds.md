@@ -89,7 +89,7 @@ move the centre to B4. Split by ±2.45 Hz. At 168 bpm the 4.9 Hz difference
 gives seven swells over four beats. The rhythm lives between the notes,
 so keep some of each side in both speakers.
 
-## 03 · The Tidemark · v4
+## 03 · The Tidemark · v5
 
 **Play the empty steps.** Use a short noise attack with no oscillator:
 pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
@@ -126,6 +126,27 @@ the taps through. Put both in short chambers.
 Test it on the first B. Take a semitone off the length of each interval
 by dividing by the twelfth root of two. The C# becomes D. Transpose the
 grains instead and the C# stays put.
+
+**Print the bow twice · v5.** At unison, pull the bass back 8 dB and
+the tines 14 dB. On `shell` read the A3 bow stroke backwards at six
+speeds. To play the tape straight through a grain boundary, set pitch
+to twelve times the base-two log of the absolute speed. For the D4,
+play two cycles of the bow at a time, overlapping by one cycle.
+Start each pair at the same point, beat 285.221. This keeps a steady
+D even if the player bows the A a few cents sharp.
+
+Now feed that D to a second rollscore. Each note is eleven copies
+sounding together. Tune the middle one to the note; space its neighbours
+by one cycle per turn of Coin, or 8.4/11 Hz. For each tuning, take
+the Fourier coefficient of four peaks at the centres of slots 0, 3,
+6 and 8. Its magnitude sets gain. To set phase, move the read point by
+the corresponding fraction of one D cycle. The copies add up on the
+four strokes and cancel between them. Move the read points, not the
+trigger times, to put all four strokes a sixteenth later.
+
+Lift the last C# and B on the celesta by 3.25 dB at the attack. To
+remove the rhythm without losing the long D, zero the levels of the
+second bank. To remove both, mute the whole return.
 
 ## 04 · Coin-Op Weather · v4
 

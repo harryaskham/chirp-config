@@ -113,7 +113,7 @@ beat seven times in the empty bar. Bring the band back on B at 3:02.86.
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
 
-## 03 · The Tidemark · v4
+## 03 · The Tidemark · v5
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -164,6 +164,17 @@ away. Play their four strokes on the kick and answer in the gaps once more.
 the last two notes an octave down six times. At 3:22.14 it reaches up to play
 E4 A3 at the flute's pitch. The two bells come together under the flute's G4.
 The last B3 becomes the first note of the piano on Coin-Op Weather.
+
+**The last coin · v5.** At 3:26.07, while both bells play Ebb together,
+let the cello answer in reverse: D3 E3 G3 A3 F#3 E3. At 3:32.14
+turn the last A3 it bowed into one D4. Start that D before the bells
+get there. Hold it for nearly a bar.
+
+Leave the five falling drops in place. At 3:38.93 the D comes back as
+F#4 E4 C#4, right to left. Let each note beat out Coin once, three times
+as fast as the mbira played it. Count 3+3+2+3 in sixteenths at 126.
+The left bell reaches B3 while the other line is still on E4. Let the
+piano on track four have the B3 that finishes the second descent.
 
 ## 04 · Coin-Op Weather · v4
 
