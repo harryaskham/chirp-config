@@ -11,13 +11,13 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 11 | 7 | `8300` in 1; `8000` in 2; `225` in 2; `9500` in 2; `370` in 2; `1640Hz` in 4; `9900` in 5; `8600` in 6; and 3 more values |  |
 | `+filter.kind` | 3 | 2 | `hp` in 2; `peak` in 4 |  |
-| `+filter.gain` | 1 | 1 | `-4.6dB` in 4 |  |
+| `+transient.attack` | 2 | 2 | `1.4` in 4; `2.0` in 10 |  |
+| `+transient.sustain` | 2 | 2 | `-2.5` in 4; `-3.4` in 10 |  |
+| `+filter.gain` | 1 | 1 | `-6.6dB` in 4 |  |
 | `+filter.q` | 1 | 1 | `1.75` in 4 |  |
 | `+crush.bits` | 1 | 1 | `9.0` in 6 |  |
 | `+crush.mix` | 1 | 1 | `0.45` in 6 |  |
 | `+crush.rate` | 1 | 1 | `14000` in 6 |  |
-| `+transient.attack` | 1 | 1 | `2.0` in 10 |  |
-| `+transient.sustain` | 1 | 1 | `-3.4` in 10 |  |
 
 ## `808`: 4 songs, 4 tracks; as it comes in tracks 1, 7, 9, 10
 
@@ -36,6 +36,9 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 4 | 4 | `145` in 3; `220` in 4; `250` in 6; `165` in 8 |  |
 | `+filter.kind` | 4 | 4 | `hp` in 3, 4, 6, 8 | AGREED |
+| `+duck.by` | 1 | 1 | `counter` in 4 |  |
+| `+duck.depth` | 1 | 1 | `-5dB` in 4 |  |
+| `+duck.release` | 1 | 1 | `143ms` in 4 |  |
 
 ## `tiv-indyer`: 4 songs, 4 tracks; as it comes in tracks 3, 7, 8, 10
 
@@ -59,7 +62,7 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `4700` in 4; `155` in 5; `126` in 9 |  |
+| `+filter.cutoff` | 3 | 3 | `4350` in 4; `155` in 5; `126` in 9 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 4, 5, 9 | AGREED |
 
 ## `pad-glass`: 3 songs, 3 tracks; as it comes in tracks 1, 2, 9

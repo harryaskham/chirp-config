@@ -19,6 +19,8 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `between-wipes-sump` | Between Wipes v1 (track sump) | Low rounded square with a centred sub. |
 | `coin-op-weather-canary` | Coin-Op Weather v1 (track canary) | A soft pulse lead opens its filter on the first eighth. |
 | `coin-op-weather-copper` | Coin-Op Weather v1 (track copper) | Half-damped coin with a falling contact pitch. |
+| `coin-op-weather-counter` | Coin-Op Weather v2 (track counter) | A fluted answer under the canary. |
+| `coin-op-weather-edge` | Coin-Op Weather v2 (track edge) | A metal contact. Two milliseconds of a fixed-phase strike. |
 | `coin-op-weather-round` | Coin-Op Weather v1 (track round) | Round bass under the syncopated spring. |
 | `coin-op-weather-tread` | Coin-Op Weather v1 (track tread) | Rubber kick with a pitch kink and a short papery click. |
 | `one-stair-missing-dust` | One Stair Missing v1 (track dust) |  |
