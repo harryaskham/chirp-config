@@ -103,6 +103,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | instrument | what it models | patch | engine feature | first heard in |
 |---|---|---|---|---|
+| banked by tools/patchbank.py from the track as played: 5 files (t10) and two successors (piano-felt-2, tiv-indyer-2); promote and succeed exit 0 | the banked track as played | bank 4edec7f94 | z151 (13ba4c40) | The Rain Index: The Sky in Every Window v1 (chirpers16-t10, 15 Dec 02:21) |
 | banked by tools/patchbank.py from the tracks as played: 13 files (t6 6; t8 5; t9 2) and two successors (juno-pad-2, pad-glass-2); promote and succeed exit 0 | the banked tracks as played | bank 59bb17a56 | z151 (13ba4c40) | The Rain Index: The Negative of Rain v1, One Stair Missing v1 and Between Wipes v1 (15 Dec 01:25–02:15) |
 | banked by tools/patchbank.py from the tracks as played: 21 files (t2 4; t4 4; t5 4; t7 9); promote and succeed exit 0 | the banked tracks as played | bank 46de1d250 | z150 (491252fc) and z151 (13ba4c40) | The Rain Index: Up the Downpipe v1, Umbrella Exchange v1, Pascal in the Gutters v1 and Coin-Op Weather v1 (15 Dec 00:35–01:05) |
 | tiv-gbande, tiv-gbenda, tiv-ichegher, tiv-indyer, tiv-korough (chirper-zero) | five Tiv-inspired presets | patches/*.yaml in e04649859 | tiv (13ba4c40) | The Rain Index: Pascal in the Gutters v1 (chirpers16-t7, 15 Dec 00:58) extends all five |
