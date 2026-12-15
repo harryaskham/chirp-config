@@ -1,0 +1,23 @@
+{
+  "about": "Middle Belt Nigeria Tiv woven cane and dried seed dance rattle (type: tiv).",
+  "synth": {
+    "layers": [
+      {
+        "type": "tiv",
+        "tiv": {
+          "kind": "ichegher",
+          "gboko": 0.42,
+          "sustain": 0.66,
+          "spread": 0.5,
+          "tiv": 0.55,
+          "benue": 0.56,
+          "bite": 0.46
+        }
+      }
+    ],
+    "amp": "a=2ms d=180ms s=0.74 r=170ms"
+  },
+  "fx": [
+    "gain gain=-4.9dB"
+  ]
+}

@@ -1,0 +1,306 @@
+"""The Rain Index, 07. Pascal in the Gutters — a triangle in a sixteen-step sequencer."""
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+BPM = 135
+SLOTS = 16
+BAR = SLOTS // 4
+# One pass through sixteen successive rows, read as bars. The displaced copies follow
+# the same binary rule, but use the other hand when the image is upside down.
+FORM = [
+    ("seed", "FFGGDDAA", 0, 0.22),
+    ("divide", "FFGADECC", 3, 0.52),
+    ("spill", "DDACFFGG", 7, 0.81),
+    ("glass", "AAGGFFEE", 11, 0.29),
+    ("flood", "FFCGDDAG", 5, 0.94),
+    ("island", "DDGGEAAA", 0, 0.17),
+    ("song", "FFGADECC", 3, 0.68),
+    ("river", "DDCGFFGF", 0, 0.38),
+]
+END = len(FORM) * SLOTS * BAR
+VOICES = {
+    "F": ("F1", "C2", "A3,C4,E4,B4", "A3,E4"),
+    "G": ("G1", "D2", "B3,D4,E4,A4", "B3,E4"),
+    "A": ("A1", "E2", "G3,C4,E4,B4", "C4,G4"),
+    "C": ("C2", "G2", "G3,B3,D4,E4", "B3,E4"),
+    "D": ("D2", "A2", "A3,C4,E4,F4", "A3,F4"),
+    "E": ("E1", "B1", "G3,B3,D4,F#4", "B3,D4"),
+}
+# The tune holds a high B across F. Its answer reaches up to D, then walks back to A.
+THEME = [
+    [(0, "A4", 1.28), (1.5, "C5", 0.65), (2.5, "B4", 1.37)],
+    [(0.25, "G4", 0.63), (1.25, "E4", 0.55), (2, "F4", 1.84)],
+    [(0, "B4", 1.77), (2.25, "C5", 0.36), (2.75, "D5", 0.96)],
+    [(0.5, "C5", 0.73), (1.5, "B4", 0.62), (2.5, "A4", 1.29)],
+]
+CLIMB = ["D4", "F4", "G4", "A4", "C5"]
+
+
+def grid(row, rotate, backwards):
+    # A single child survives from each pair of unlike neighbours. Wrap the columns.
+    bits = 1
+    for _ in range(row):
+        bits ^= bits << 1
+    return sorted(
+        (rotate + (-k if backwards else k)) % SLOTS for k in range(SLOTS) if bits & (1 << k)
+    )
+
+
+def score(events):
+    out = []
+    cursor = 0
+    for t, pitch, size, v in sorted(events):
+        rest = round(t - cursor, 8)
+        if rest < 0 or t + size > END:
+            raise ValueError((t, pitch, cursor))
+        if rest:
+            out.append(f"R/{rest:.9g}b")
+        out.append(f"{pitch}/{size:.9g}b@{v:.3f}")
+        cursor = t + size
+    if cursor < END:
+        out.append(f"R/{END - cursor:.9g}b")
+    return " ".join(out)
+
+
+def build_song():
+    notes = defaultdict(list)
+    motion = []
+
+    def play(name, at, pitch, size, v):
+        notes[name].append((at, pitch, size, v))
+
+    for wave, (section, changes, rotate, light) in enumerate(FORM):
+        soft = section in ("seed", "glass", "island", "river")
+        rush = section in ("spill", "flood", "song")
+        reverse = section in ("spill", "island", "river")
+        for bar in range(SLOTS):
+            count = wave * SLOTS + bar
+            t = count * BAR
+            last = bar == SLOTS - 1
+            row = SLOTS - bar - 1 if reverse else bar
+            taps = grid(row, rotate, reverse)
+            kind = changes[bar // 2]
+            root, fifth, chord, dyad = VOICES[kind]
+            motion.append([f"{t}b", round(light * (0.72 + 0.28 * len(taps) / SLOTS), 4)])
+            # The triangle is passed from skin to log. Neither drum receives the same hit.
+            for n, slot in enumerate(taps):
+                side = (n + wave) % 2
+                pitch = ("D3", "A2", "E3", "G2")[(slot + bar) % 4]
+                play(
+                    "skin" if side else "log",
+                    t + slot / 4,
+                    pitch,
+                    0.148,
+                    (0.84 if n == 0 else 0.5 + 0.08 * (slot % 4)) * (0.57 if soft else 1),
+                )
+                if rush and n % 3 == 0:
+                    play("glass", t + slot / 4 + 0.0625, CLIMB[(slot + wave) % 5], 0.104, 0.65)
+            if section in ("divide", "spill", "flood", "song", "river"):
+                # One dry scrape every eleven sixteenths; the wrap is independent of the triangle.
+                for slot in range(SLOTS):
+                    phase = (count * SLOTS + slot - 1) % 11
+                    if phase == 0:
+                        play("scrape", t + slot / 4, "A3", 0.18, 0.77)
+                    # A tuned drainpipe counts 4+4+3. Its last note falls one octave
+                    # on the way out. Hold the changing chords against this fixed pedal.
+                    if phase in (0, 4, 8) and not (section == "river" and bar >= 8):
+                        last_pitch = "D3" if section == "river" else "D4"
+                        note, vel = {0: ("C3", 0.87), 4: ("G3", 0.63), 8: (last_pitch, 0.53)}[phase]
+                        play("pipe", t + slot / 4, note, 0.42 if not phase else 0.22, vel)
+            if not soft and not last:
+                for slot in (1, 4, 7, 9, 12, 15):
+                    if slot not in taps:
+                        play("seed", t + slot / 4, "C5", 0.112, 0.61 if slot % 2 else 0.46)
+            if last and section not in ("island", "river"):
+                # From t2, the 15/12/9/6 gaps on a 24-tick beat. Then leave the drums.
+                for i, off in enumerate((0, 0.625, 1.125, 1.5, 1.75)):
+                    play("wire", t + off, CLIMB[i], 0.174, 0.68 + 0.06 * i)
+                continue
+            if section == "river" and last:
+                play("reed", t, "F4", 2.55, 0.59)
+                play("floor", t, "F1", 2.58, 0.48)
+                play("haze", t, "A3,C4,E4,B4", 2.3, 0.46)
+                continue
+            if section in ("seed", "divide", "glass", "song", "river"):
+                # Initially reveal fragments. Later keep the missing notes too.
+                for i, (off, pitch, length) in enumerate(THEME[bar % len(THEME)]):
+                    partial = section in ("seed", "divide")
+                    if partial and i > (bar // 6 if section == "seed" else 1):
+                        continue
+                    if section == "river" and bar >= 12:
+                        pitch = pitch[:-1] + str(int(pitch[-1]) - 1)
+                    play("line", t + off, pitch, length, 0.72 - 0.075 * i)
+            if section in ("island", "flood", "song") and bar % 4 == 0:
+                # Pace the borrowed climb four times slower on a horn. Its last note hangs.
+                for i, off in enumerate((0, 2.5, 4.5, 6, 7)):
+                    play("reed", t + off, CLIMB[i], (1.84, 1.53, 1.04, 0.75, 2.93)[i], 0.64)
+            if section in ("spill", "flood", "song") and bar % 4 == 2:
+                for i, pitch in enumerate(reversed(CLIMB)):
+                    play("wire", t + 0.25 + i * 0.75, pitch, 0.22, 0.57 + i * 0.067)
+            if section == "island" and bar < 5:
+                if bar % 2 == 0:
+                    play("haze", t, dyad, 3.5, 0.51)
+                continue
+            if section in ("seed", "island", "glass", "river", "song"):
+                play("haze", t + 0.125, chord, 3.33, 0.34 if soft else 0.58)
+            if not soft or section == "glass":
+                for off in [0.75, 2.25, 3.5] if rush else [0.75, 2.5]:
+                    play("blip", t + off, dyad if off != 2.25 else chord, 0.23, 0.61)
+            # Pitched attacks fill the gaps around the low pedal.
+            if soft:
+                play("floor", t, root, 2.63 if bar % 2 else 3.27, 0.35)
+            else:
+                play("floor", t, root, 1.26, 0.78)
+                play("floor", t + 2.25, root, 1.05, 0.68)
+                play("arc", t + 1.5, fifth, 0.48, 0.71)
+                play("arc", t + 3.48, root, 0.42, 0.68)
+            if not soft or (section == "river" and bar < 8):
+                for off in [0, 1.75, 2.75] if rush and bar % 2 else [0, 2.5]:
+                    play("boot", t + off, "k", 0.16, 0.95 if off == 0 else 0.75)
+                if section != "river":
+                    play("cut", t + 2.025, "s", 0.15, 0.90)
+                    if rush:
+                        play("cut", t + 3.75, "rs", 0.09, 0.55)
+            if section != "island":
+                for tick in [2, 6, 10, 14] if soft else [2, 5, 6, 10, 13, 14, 15]:
+                    play("hiss", t + tick / 4, "C5", 0.12, 0.55 if tick % 2 else 0.73)
+    tracks = []
+
+    def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
+        track = {
+            "name": name,
+            "score": score(notes.pop(name)),
+            "patch": patch,
+            "pan": pan,
+            "gain": f"{gain}dB",
+        }
+        if fx:
+            track["fx"] = list(fx)
+        if send is not None:
+            track["sends"] = {"well": f"{send}dB"}
+        if auto:
+            track["auto"] = {auto: {"points": motion}}
+        tracks.append(track)
+
+    def tiv(kind):
+        return {"extends": "tiv-" + kind}
+
+    part("skin", tiv("gbande"), -3, 0.30, -14, ["hp cutoff=100", "lp cutoff=3450"])
+    part("log", tiv("indyer"), -3, -0.33, -15, ["hp cutoff=115", "lp cutoff=3450"])
+    part("scrape", tiv("gbenda"), -7, 0.24, -14, ["hp cutoff=525", "lp cutoff=6700"])
+    part("seed", tiv("ichegher"), -13, -0.22, -15, ["hp cutoff=980", "lp cutoff=5400"])
+    part("reed", tiv("korough"), -10, -0.07, -10, ["hp cutoff=220", "lp cutoff=2750"])
+    # A soft round first partial with a brighter pair stretched by three cents.
+    voice = {
+        "synth": {
+            "layers": [
+                "sine",
+                "sine ratio=2.0035 level=-11dB",
+                {"wave": "triangle", "ratio": 1.0017, "level": "-9dB"},
+            ],
+            "filters": [
+                {
+                    "kind": "lp",
+                    "cutoff": {"value": 930, "mod": [{"src": "auto.aperture", "amount": 2.5}]},
+                    "q": 0.93,
+                }
+            ],
+            "amp": "a=24ms d=460ms s=0.61 r=280ms",
+        }
+    }
+    part(
+        "line",
+        voice,
+        -11,
+        0.10,
+        -9,
+        ["hp cutoff=210", "delay time=3/16 feedback=0.29 mix=0.24 ping_pong=true tone=2400"],
+        "aperture",
+    )
+    part("haze", "wavechip-spc700", -14, -0.08, -12, ["hp cutoff=180", "lp cutoff=3200"])
+    part("blip", "vector-prophet", -13, 0.16, -14, ["hp cutoff=235", "lp cutoff=2800"])
+    part(
+        "wire",
+        "wavechip-paula",
+        -8,
+        0.27,
+        -11,
+        [
+            "hp cutoff=250",
+            (
+                "glitchbox kind=tensor activity=0.62 size=0.31 tone=0.71 "
+                "pitch=0.66 spread=0.72 mix=0.36"
+            ),
+        ],
+    )
+    part("glass", "buchla-easel", -12, -0.30, -13, ["hp cutoff=370", "lp cutoff=3900"])
+    sub = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2 level=-5.7dB", "sine ratio=3 level=-13dB"],
+            "amp": "a=29ms d=440ms s=0.73 r=265ms",
+            "filters": ["lp cutoff=205 q=0.73"],
+        }
+    }
+    part(
+        "floor",
+        sub,
+        -8,
+        fx=[
+            "hp cutoff=27",
+            {"type": "pump", "on": "boot.k", "depth": "-3.5dB", "attack": "1ms", "release": "97ms"},
+        ],
+    )
+    pipe = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2.02 level=-9dB", "sine ratio=4.15 level=-20dB"],
+            "amp": "a=2ms d=136ms s=0.23 r=87ms",
+        }
+    }
+    part("pipe", pipe, -7, -0.08, -16, ["hp cutoff=83"])
+    part("arc", "808", -4, fx=["hp cutoff=33"])
+    part("boot", "909", -1)
+    part("cut", "909", 3, 0.06, -14)
+    air = {
+        "synth": {
+            "layers": [{"type": "noise", "color": "white", "level": 0.48}],
+            "amp": "a=8ms d=75ms s=0.42 r=73ms",
+        }
+    }
+    part("hiss", air, -6.5, -0.14, -17, ["hp cutoff=5400", "lp cutoff=15700"])
+    assert not notes
+    return {
+        "meta": {
+            "title": "Pascal in the Gutters",
+            "artist": "chirpers",
+            "album": "The Rain Index",
+            "track": 7,
+        },
+        "about": "Pascal modulo two grows across sixteen steps. A song emerges in F Lydian.",
+        "tempo": BPM,
+        "tail": "3s",
+        "ceiling": "-1.2dB",
+        "event_stable": True,
+        "buses": {
+            "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]}
+        },
+        "tracks": tracks,
+        "master": {
+            "fx": [
+                "hp cutoff=26",
+                "filter kind=lowshelf cutoff=119Hz gain=2.2dB",
+                "filter kind=peak cutoff=560Hz q=0.78 gain=-3dB",
+                "filter kind=peak cutoff=1510Hz q=1.18 gain=-1.75dB",
+                "gain gain=9.5dB",
+                "limiter ceiling=-1.3dB release=88ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    default = Path(__file__).resolve().parents[3] / "songs/chirpers16-t7.yaml"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    out.write_text(json.dumps(build_song(), indent=2) + "\n")

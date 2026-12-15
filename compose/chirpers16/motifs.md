@@ -78,3 +78,23 @@ crossings. The full acceleration starts at 1:40 and again at 2:53.33.
 **Stop light.** The opener's fall becomes G4 Eb4 D4 Bb3 Ab3 on a muted trumpet at
 1:20. Keep the original 0, ¾, 2, 3½, 4¼ beat spacing. A second horn holds through
 the short bar; the two leads wait for the light to change.
+
+## 07 · Pascal in the Gutters · v1
+
+**Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
+hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
+
+**Runoff.** Start with one sounded sixteenth. On the next row, sound a slot if
+exactly one of that slot and its left neighbour sounded. Odd coefficients hit;
+even ones rest. Pass each hit between the skin and the log. Rotate the eight waves
+by 0, 3, 7, 11, 5, 0, 3, 0 steps. Read waves 3, 6 and 8 backwards, mirrored too.
+At 3:19.11 the percussion opens out to sixteen hits, then drains back to one.
+
+**Downspout.** A pipe counts 4+4+3 sixteenths on C3 G3 D4. The scrape lands on C.
+In the last wave the D drops an octave. From track 2 take the glass climb's
+shrinking gaps of 15, 12, 9, 6 ticks per 24-tick beat. Use D4 F4 G4 A4 C5.
+At 0:26.67 a tracker voice spits it out; at 1:53.78 a horn stretches it fourfold.
+
+**High water.** A4 C5 B4 | G4 E4 F4 | B4 C5 D5 | C5 B4 A4. Start with fragments;
+at 2:50.67 the full tune, the horn and the eleven-step line come together. Land
+on a single F with A C E B above it.

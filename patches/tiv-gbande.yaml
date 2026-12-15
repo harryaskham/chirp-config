@@ -1,0 +1,23 @@
+{
+  "about": "Middle Belt Nigeria Tiv double-headed hardwood dance drum (type: tiv).",
+  "synth": {
+    "layers": [
+      {
+        "type": "tiv",
+        "tiv": {
+          "kind": "gbande",
+          "gboko": 0.42,
+          "sustain": 0.64,
+          "spread": 0.44,
+          "tiv": 0.52,
+          "benue": 0.58,
+          "bite": 0.48
+        }
+      }
+    ],
+    "amp": "a=2ms d=175ms s=0.68 r=160ms"
+  },
+  "fx": [
+    "gain gain=-4.7dB"
+  ]
+}
