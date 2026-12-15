@@ -5,6 +5,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 
 | name | from | what |
 |---|---|---|
+| `a-drop-out-of-place-centre` | A Drop Out of Place v2 (track centre) | Middle Belt Nigeria Tiv side-blown antelope-horn ceremonial trumpet (type: tiv). |
 | `a-drop-out-of-place-drop` | A Drop Out of Place v1 (track drop) |  |
 | `a-drop-out-of-place-spray` | A Drop Out of Place v1 (track spray) |  |
 | `a-drop-out-of-place-water` | A Drop Out of Place v1 (track water) |  |
@@ -42,6 +43,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `the-tidemark-bed` | The Tidemark v1 (track bed) |  |
 | `the-tidemark-froth` | The Tidemark v1 (track froth) |  |
 | `the-tidemark-tide` | The Tidemark v1 (track tide) |  |
+| `the-tidemark-wood` | The Tidemark v2 (track wood) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `umbrella-exchange-blue` | Umbrella Exchange v1 (track blue) |  |
 | `umbrella-exchange-floor` | Umbrella Exchange v1 (track floor) |  |
 | `umbrella-exchange-paper` | Umbrella Exchange v1 (track paper) |  |

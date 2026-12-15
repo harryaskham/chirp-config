@@ -1,0 +1,47 @@
+{
+ "about": "Original nias/druri synth preset: bamboo slit vibrating-tongue reed, with an attack-brightness envelope. BANKED by tools/patchbank.py (15 Dec 2026) from `nias-druri` as the songs left it: a `filter` after the patch's own effects, as Coin-Op Weather's `tin` has it ({\"cutoff\": 4700, \"kind\": \"hp\"}). The songs that use `nias-druri`: tracks 4, 5, 9. A RULE'S SUCCESSOR, NOT HEARD: every extends and override resolved, so it stands by itself.",
+ "synth": {
+  "amp": {
+   "a": "12ms",
+   "d": "204ms",
+   "r": "107ms",
+   "s": 0.56
+  },
+  "env": {
+   "edge": {
+    "a": "1ms",
+    "d": "52ms",
+    "r": "36ms",
+    "s": 0
+   }
+  },
+  "layers": [
+   {
+    "nias": {
+     "bite": {
+      "mod": [
+       {
+        "amount": 0.29,
+        "src": "env.edge"
+       }
+      ],
+      "value": 0.36
+     },
+     "kind": "druri",
+     "maena": 0.54,
+     "nias": 0.6,
+     "spread": 0.48,
+     "sustain": 0.52
+    },
+    "type": "nias"
+   }
+  ]
+ },
+ "fx": [
+  {
+   "cutoff": 4700,
+   "kind": "hp",
+   "type": "filter"
+  }
+ ]
+}
