@@ -1,0 +1,363 @@
+"""The Rain Index, 05. Umbrella Exchange — one tune, two hands, four uneven strides."""
+
+import json
+import sys
+from collections import defaultdict
+from itertools import accumulate
+from pathlib import Path
+
+BPM = 117
+STEPS = (7, 7, 5, 7)
+CORNERS = tuple(accumulate(STEPS, initial=0))
+STRIDE = CORNERS[-1] / 2
+# Section, number of crossings, harmony in eighth-note groups, filter movement.
+FORM = [
+    ("shelter", 3, "CCBG", 0.28),
+    ("walk", 5, "CEBF", 0.52),
+    ("trade", 4, "CABG", 0.82),
+    ("lights", 3, "EFDC", 0.33),
+    ("run", 5, "CFBD", 0.70),
+    ("wait", 2, "AAEG", 0.15),
+    ("turn", 4, "FBGC", 0.57),
+    ("dance", 5, "CEFC", 0.94),
+    ("home", 1, "BFGC", 0.24),
+]
+END = STRIDE * sum(count for _, count, _, _ in FORM)
+# C minor. F9 and Dm7 open the natural sixth, held back for the change of light.
+CHORDS = {
+    "C": ("C2", "G2", "Eb3,G3,Bb3,D4", "G3,D4"),
+    "A": ("Ab1", "Eb2", "C3,G3,Bb3,Eb4", "G3,Eb4"),
+    "B": ("Bb1", "F2", "D3,F3,A3,C4", "F3,C4"),
+    "E": ("Eb2", "Bb2", "D3,G3,Bb3,F4", "G3,F4"),
+    "G": ("G1", "D2", "D3,F3,Bb3,Eb4", "Bb3,D4"),
+    "F": ("F1", "C2", "Eb3,A3,C4,G4", "A3,Eb4"),
+    "D": ("D2", "A2", "C3,F3,A3,E4", "A3,E4"),
+}
+# Each group can be sung in one breath. The hinge is the five between the sevens.
+TAPS = ((0, 2, 3, 5), (0, 1, 3, 5), (0, 2, 3), (0, 2, 4, 5))
+HOOK = ("G4 Bb4 C5 G4", "F4 G4 Eb4 D4", "Eb4 G4 Bb4", "C5 Bb4 G4 C4")
+REPLY = ("C4 Eb4 F4 G4", "Bb4 D5 C5 G4", "F4 Eb4 D4", "G4 F4 Eb4 C4")
+SUN = ("A4 C5 D5 C5", "G4 F4 Eb4 D4", "F4 G4 A4", "Bb4 A4 G4 F4")
+# Track one's descending shape at a different scale degree: G, Eb, D, Bb, Ab.
+FALL = ("G4", "Eb4", "D4", "Bb3", "Ab3")
+
+
+def score(events):
+    cursor = 0
+    tokens = []
+    for t, note, length, level in sorted(events):
+        rest = round(t - cursor, 8)
+        if rest < 0 or t + length > END:
+            raise ValueError((t, note, cursor))
+        if rest:
+            tokens.append(f"R/{rest:.9g}b")
+        tokens.append(f"{note}/{length:.9g}b@{level:.3f}")
+        cursor = t + length
+    if cursor < END:
+        tokens.append(f"R/{END - cursor:.9g}b")
+    return " ".join(tokens)
+
+
+def build_song():
+    lanes = defaultdict(list)
+    tempo = []
+    motion = []
+
+    def play(name, at, note, duration, velocity):
+        lanes[name].append((at, note, duration, velocity))
+
+    step = 0
+    for section, count, harmony, colour in FORM:
+        for row in range(count):
+            start = step * STRIDE
+            motion.append([f"{start:g}b", round(colour + row * 0.012, 3)])
+            sparse = section in ("shelter", "lights", "wait", "home")
+            full = section in ("trade", "run", "dance")
+            mirror = section in ("turn", "dance")
+            melody = SUN if section == "run" else REPLY if row % 3 == 1 and not sparse else HOOK
+            if section in ("lights", "wait", "turn", "home"):
+                # The umbrella shuts. A trumpet answers the opener in the space left behind.
+                for i, pitch in enumerate(FALL):
+                    off = (0, 0.75, 2, 3.5, 4.25)[i]
+                    if section == "turn":
+                        off = 6.5 + off
+                    play(
+                        "signal",
+                        start + off,
+                        pitch,
+                        0.39 if i < 4 else 1.25,
+                        0.68 + 0.11 * (i == 0),
+                    )
+            if section in ("lights", "turn", "run"):
+                # A real counter-line, the long notes tie across the hinge.
+                for dt, note, hold in (
+                    (0.5, "G3", 2.6),
+                    (3.75, "Bb3", 1.1),
+                    (5.25, "C4", 2.8),
+                    (8.5, "A3", 1.35),
+                    (10.25, "G3", 2.1),
+                ):
+                    play("lining", start + dt, note, hold, 0.64)
+            if full or section == "walk":
+                # A five-sixteenth spring runs through all four meters.
+                for tick in range(int(STRIDE * 4)):
+                    absolute = int(start * 4) + tick
+                    if absolute % 5 == 2:
+                        play(
+                            "spring",
+                            start + tick / 4,
+                            "C4" if absolute % 10 == 2 else "G4",
+                            0.098,
+                            0.68,
+                        )
+            if full:
+                # At the short bar a stolen half-beat is chopped in 2, 3, 4, 5 then 6.
+                cuts = 2 + row
+                for j in range(cuts):
+                    play(
+                        "zip",
+                        start + CORNERS[3] / 2 - 0.5 + j / (2 * cuts),
+                        "G4" if j % 2 else "C5",
+                        0.26 / cuts,
+                        0.82 - j * 0.052,
+                    )
+            for bar, beats in enumerate(STEPS):
+                t = start + CORNERS[bar] / 2
+                span = beats / 2
+                meter = f"{beats}/8"
+                if not tempo or tempo[-1]["meter"] != meter:
+                    tempo.append({"at": f"{t:g}b", "bpm": BPM, "meter": meter})
+                root, fifth, chord, dyad = CHORDS[harmony[bar]]
+                stop = bar == 3 and row == count - 1 and not sparse
+                if stop:
+                    # Discard the last bar of drums, not the phrase's destination.
+                    play("door", t, dyad, 0.68, 0.68)
+                    play("zip", t + 2.5, "G4", 0.09, 0.75)
+                exposed = section == "shelter" and row < 2
+                active = not (section in ("wait", "lights") or (section == "home" and bar < 2))
+                if active:
+                    for j, (at, note) in enumerate(
+                        zip(TAPS[bar], melody[bar].split(), strict=True)
+                    ):
+                        index = sum(len(g) for g in TAPS[:bar]) + j
+                        side = row if exposed else (index + int(mirror)) % 2
+                        until = TAPS[bar][j + 1] if j + 1 < len(TAPS[bar]) else beats
+                        gate = 0.74 if not full else 0.57
+                        if section == "home" and bar == 3 and j == 3:
+                            gate = 0.95
+                        play(
+                            ("yellow", "blue")[side],
+                            t + at / 2,
+                            note,
+                            (until - at) * gate / 2,
+                            0.82 if j == 0 else 0.58 + 0.09 * (index % 3),
+                        )
+                if stop:
+                    continue
+                bare = section == "wait" or (section == "shelter" and not row)
+                if not bare or bar % 2 == 0:
+                    play(
+                        "floor", t, root, span - 0.23 if sparse else 1.11, 0.38 if sparse else 0.86
+                    )
+                if not sparse:
+                    play("rubber", t + 0.75, fifth, 0.55, 0.62)
+                    play("rubber", t + span - 0.75, root, 0.54, 0.82)
+                    play("floor", t + span - 1, root, 0.66, 0.62)
+                if section != "shelter" or row:
+                    play(
+                        "door",
+                        t + 0.25,
+                        dyad if full else chord,
+                        span - 0.62 if sparse else 0.52,
+                        0.49 if sparse else 0.69,
+                    )
+                    if full and beats == 7:
+                        play("door", t + 2, chord, 0.29, 0.52)
+                if section in ("wait", "lights", "turn", "dance"):
+                    play("roof", t, chord, span - 0.34, 0.62 if sparse else 0.44)
+                if not sparse:
+                    play("kick", t, "k", 0.20, 0.93)
+                    if (bar + row) % 3 != 0:
+                        play("kick", t + span - 0.75, "k", 0.15, 0.71)
+                    play("snap", t + (1 if beats == 5 else 1.5) + 0.028, "cp", 0.135, 0.86)
+                    if full:
+                        play("snap", t + span - 0.25, "s", 0.096, 0.39)
+                    for k in range(beats):
+                        if (k + row + bar) % 4 == 0:
+                            continue
+                        swing = 0.032 * (row % 3) if k % 2 else 0
+                        play("tick", t + k / 2 + 0.25 + swing, "h", 0.093, 0.49 + 0.18 * (k % 2))
+                # Two paper flicks in the short bar; the fast sections keep both in the sevens.
+                if section in ("shelter", "walk", "trade", "turn", "dance", "lights"):
+                    play("paper", t + 0.71, "G4", 0.19 if full else 0.32, 0.61)
+                    if beats == 5 or full:
+                        play("paper", t + span - 0.23, "G4", 0.16, 0.49)
+                if section not in ("home", "wait") and not bare:
+                    for j in (0, 1):
+                        play(
+                            "frame",
+                            t + (0.5 if not j else span - 0.5),
+                            "Eb3" if j else "C3",
+                            0.21,
+                            0.55 if j else 0.78,
+                        )
+                if full or section == "turn":
+                    for k in (1, 4, 7) if beats == 5 else (1, 4, 7, 10, 12):
+                        play("chain", t + k / 4, "C5", 0.085, 0.48 if k % 2 else 0.63)
+            step += 1
+    assert step * STRIDE == END
+    tracks = []
+
+    def part(name, patch, gain, pan=0, room=None, fx=(), auto=None):
+        entry = {
+            "name": name,
+            "score": score(lanes.pop(name)),
+            "gain": f"{gain}dB",
+            "pan": pan,
+            "patch": patch,
+        }
+        if room is not None:
+            entry["sends"] = {"arcade": f"{room}dB"}
+        if fx:
+            entry["fx"] = list(fx)
+        if auto:
+            entry["auto"] = {auto: {"points": motion}}
+        tracks.append(entry)
+
+    # A velocity-sensitive rubber pick. The square's duty cycle follows the street lights.
+    pick = {
+        "synth": {
+            "layers": [
+                {
+                    "wave": "pulse",
+                    "width": {"value": 0.18, "mod": [{"src": "auto.lamp", "amount": 0.29}]},
+                    "level": "-7dB",
+                },
+                "sine",
+                "sine ratio=2.004 level=-10dB",
+            ],
+            "env": {"p": "a=2ms d=125ms s=0.11 r=40ms"},
+            "filters": [
+                {
+                    "kind": "lp",
+                    "cutoff": {
+                        "value": 690,
+                        "mod": [{"src": "env.p", "amount": 2.7}, {"src": "vel", "amount": 0.62}],
+                    },
+                    "q": 1.3,
+                }
+            ],
+            "amp": "a=4ms d=165ms s=0.38 r=105ms",
+        }
+    }
+    floor = {
+        "synth": {
+            "layers": ["sine", "sine ratio=2 level=-5dB", "sine ratio=3 level=-12dB"],
+            "amp": "a=22ms d=390ms s=0.62 r=260ms",
+            "filters": ["lp cutoff=215 q=0.7"],
+        }
+    }
+    part("yellow", "acid-sh101", -7, -0.25, -15, ["hp cutoff=175", "lp cutoff=4250"])
+    part("blue", pick, -11.5, 0.28, -13, ["hp cutoff=175"], "lamp")
+    # A small pitch-following brass signal; the delayed notes fit inside the answering bars.
+    signal = {
+        "synth": {
+            "layers": [
+                {
+                    "type": "brass",
+                    "brass": {
+                        "kind": "trumpet",
+                        "mute": "harmon",
+                        "air": 0.65,
+                        "lip": 0.59,
+                        "plunger": 0.22,
+                        "flare": 0.63,
+                        "growl": 0.05,
+                        "tongue": 0.57,
+                    },
+                }
+            ],
+            "amp": "a=17ms d=130ms s=0.74 r=150ms",
+        }
+    }
+    part(
+        "signal",
+        signal,
+        -1,
+        0.08,
+        -10,
+        [
+            "hp cutoff=200",
+            "lp cutoff=3600",
+            "delay time=3/16 feedback=0.28 mix=0.27 ping_pong=true tone=2180",
+        ],
+    )
+    part("lining", "selkup-parang", -12, -0.10, -11, ["hp cutoff=166", "lp cutoff=2700"])
+    part("roof", "bellows-air-organ", -11, 0.09, -16, ["hp cutoff=157", "lp cutoff=2150"], "sw")
+    part("door", "bellows-air-clavichord", -11, -0.08, -14, ["hp cutoff=165"], "beb")
+    part(
+        "floor",
+        floor,
+        -9,
+        fx=[
+            "hp cutoff=27",
+            {"type": "pump", "on": "kick.k", "depth": "-3dB", "attack": "2ms", "release": "115ms"},
+        ],
+    )
+    part("rubber", "acid-reese", -4, fx=["hp cutoff=68", "lp cutoff=960"])
+    part("kick", "909", -2)
+    part("snap", "909", 4, -0.07, -13)
+    part("tick", "909", 11, 0.17, fx=["lp cutoff=14200"])
+    part("spring", "dub-spring-bongo", -12, 0.24, -14, ["hp cutoff=270", "lp cutoff=1150"])
+    part(
+        "zip",
+        "selkup-tyldy",
+        -5,
+        -0.36,
+        -13,
+        ["glitchbox kind=tensor activity=0.83 size=0.15 tone=0.66 pitch=0.71 spread=0.78 mix=0.41"],
+    )
+    part("frame", "chamorro-haggan", -4, -0.25, -15, ["hp cutoff=110"])
+    part("chain", "makonde-njuga", -9.5, 0.18, -14, ["hp cutoff=2150", "lp cutoff=12800"])
+    paper = {
+        "synth": {
+            "layers": [{"type": "noise", "color": "white", "level": 0.48}],
+            "amp": "a=16ms d=45ms s=0.39 r=58ms",
+        }
+    }
+    part("paper", paper, -5, -0.24, -17, ["hp cutoff=5950", "lp cutoff=13200"])
+    assert not lanes
+    return {
+        "meta": {
+            "title": "Umbrella Exchange",
+            "artist": "chirpers",
+            "album": "The Rain Index",
+            "track": 5,
+        },
+        "about": "Four strides of seven, seven, five and seven eighths. Two hands carry one tune.",
+        "tempo": tempo,
+        "event_stable": True,
+        "ceiling": "-1.2dB",
+        "tail": "3s",
+        "tracks": tracks,
+        "buses": {
+            "arcade": {"fx": ["hp cutoff=275", "reverb kind=room decay=1.3s mix=1 predelay=15ms"]}
+        },
+        "master": {
+            "fx": [
+                "hp cutoff=26",
+                "filter kind=lowshelf cutoff=125Hz gain=2.2dB",
+                "filter kind=peak cutoff=590Hz q=0.8 gain=-3dB",
+                "filter kind=peak cutoff=1410Hz q=2 gain=-4dB",
+                "filter kind=highshelf cutoff=6850Hz gain=1.5dB",
+                "gain gain=9dB",
+                "limiter ceiling=-1.3dB release=84ms",
+            ]
+        },
+    }
+
+
+if __name__ == "__main__":
+    default = Path(__file__).resolve().parents[3] / "songs/chirpers16-t5.yaml"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    out.write_text(json.dumps(build_song(), indent=2) + "\n")

@@ -59,3 +59,22 @@ A4 and D4 against a low G. Put the sixteenths back one by one. A wooden drum cou
 five eighths against the bow-harp's seven; a pair of six-click edits uses G and A.
 At 3:25.71 the bells meet in unison. At 3:34.29 the left bell plays the opening
 track's fall forwards, spaced twice as far apart in beats.
+
+## 05 · Umbrella Exchange · v1
+
+**Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
+117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
+back the fourth downbeat early. The F9 lifts the tune towards C Dorian.
+
+**Handle.** G Bb C G | F G Eb D | Eb G Bb | C Bb G C. The first G is G4; land on C4.
+Within each bar, count eighths from zero: 0 2 3 5 | 0 1 3 5 | 0 2 3 | 0 2 4 5.
+The left synth carries the tune, then the right pluck takes it. At 0:13.33 they
+alternate notes. At 2:26.67 the voices exchange parts. Follow the first G to hear it.
+
+**Catch.** A spring bongo walks by five sixteenths. In the last half-beat of 5/8,
+a bow-harp subdivides the catch into two, three, four, five and six on successive
+crossings. The full acceleration starts at 1:40 and again at 2:53.33.
+
+**Stop light.** The opener's fall becomes G4 Eb4 D4 Bb3 Ab3 on a muted trumpet at
+1:20. Keep the original 0, ¾, 2, 3½, 4¼ beat spacing. A second horn holds through
+the short bar; the two leads wait for the light to change.
