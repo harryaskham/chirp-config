@@ -34,7 +34,7 @@ to the top of the chord three quarters of a beat later. End with A4 F#4 E4 D4.
 missing B4 arrives at 3:36.75 over D and starts the next song. Track 10 takes
 the chord apart again.
 
-## 02 · Up the Downpipe · v1
+## 02 · Up the Downpipe · v2
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -49,6 +49,20 @@ reed, in shrinking gaps of 15, 12, 9, 6 ticks. The D returns above the B in each
 the strong note every seven bars. Let the sparks thin out until the air is all
 that marks the cycle. Underneath, cut a backbeat into half-time, five-hit flurries
 and a single beat of four, six or eight stitches. The rim follows the seven.
+
+**Rungs.** A low skin follows the seven and inverts its accent on the way
+back. At 0:45.71 the stick and skin answer the glass in gaps of 6, 9, 12, 15
+ticks. Give the seven to the kick. Pluck E4 B3 C#4 A3 F#3 over it. Let the
+first four notes fall into the sub, spaced three, four, then five sevens apart.
+
+**Spiral.** At 1:40 take the bass, chords and reed away. At 1:42.86 a
+sustained B starts gliding up. Play the five notes of the bass line as the
+glide crosses them. Climb an octave each time: B2, B3, B4, then B5 E6 A6.
+At 1:54.29 drop to B1. Let the reed show the outline of the tune again.
+
+**Spray.** At 2:40 the second answer starts like the first, but the clock
+runs backwards. Give the five bass attacks to the kick at 2:42.86. The
+plucks step down an octave every two bars while the drums come back in.
 
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.

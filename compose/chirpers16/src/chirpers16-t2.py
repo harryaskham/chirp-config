@@ -69,6 +69,116 @@ KICKS = [
 SNARES = [(4, 12), (4, 14), (4, 12), (4, 11), (4, 13), (4, 12), (4, 12), (4, 10)]
 
 
+# An octave per two bars. The five notes of the bass ascent are not on a
+# regular grid: hit each one at the instant the moving pitch passes through it.
+def scene(name):
+    i = [key for key, _ in FORM].index(name)
+    return sum(n for _, n in FORM[:i]) * BAR
+
+
+TURN = 2 * BAR
+AIR = scene("air")
+BREAK = scene("overflow")
+STEPS = tuple(n * TURN // 12 for n in (0, 3, 5, 8, 10))
+
+
+def lane(points):
+    return {"points": [[f"{t / Q:g}b", v] for t, v in points]}
+
+
+def ride(name, value, amount):
+    return {"value": value, "mod": [{"src": "auto." + name, "amount": amount}]}
+
+
+def fly(notes):
+    # Four turns out of the water. The plucks climb in register, thinning
+    # to B, E and A. At the next B, give the note back to the sub.
+    for turn in range(4):
+        at = AIR + TURN * turn
+        for i, (off, note) in enumerate(zip(STEPS, RISE, strict=True)):
+            if turn == 3 and i % 2:
+                continue
+            pitch = note[:-1] + str(int(note[-1]) + turn + 1)
+            notes["rung"].append((at + off, pitch, 22 if i in (0, 2) else 15, 0.8 - i * 0.042))
+    notes["coil"].append((AIR, "B3", TURN * 4, 0.72))
+
+    # Seed the staircase at the first gear change. The answer comes on the
+    # other side of the second stop. The shrinking gaps open back out.
+    for at in (scene("spray"), BREAK):
+        for i, off in enumerate((0, 6, 15, 27, 42)):
+            drum = "stick" if i % 2 else "chest"
+            notes[drum].append((at + off, "B2" if drum == "chest" else "B3", 5, 0.68 + 0.06 * i))
+    for turn in range(4):
+        at = BREAK + turn * TURN
+        for i, off in enumerate(STEPS):
+            if turn or i >= 2:
+                drum = "chest" if (turn + i) % 2 else "stick"
+                notes[drum].append((at + off, "B2" if drum == "chest" else "B3", 6, 0.81))
+                if turn > 0 and i in (0, 2, 4):
+                    notes["rung"].append(
+                        (at + off, RISE[i][:-1] + str(int(RISE[i][-1]) + 4 - turn), 13, 0.68)
+                    )
+    # Strip the old harmony and floor from the moving pitch. Put the break
+    # back in, one piece at a time, after both five-note stops.
+    for name in ("pipe", "vellum", "air", "reed", "wood", "glass", "wick"):
+        notes[name][:] = [e for e in notes[name] if not AIR <= e[0] < AIR + TURN * 4]
+    for name in ("kick", "snare", "hats", "skid", "ghost", "stitch", "zip"):
+        for at, length in ((scene("spray"), BAR), (BREAK, 2 * TURN)):
+            notes[name][:] = [e for e in notes[name] if not at <= e[0] < at + length]
+    # Let a big low skin pull against the four. Every seventh sixteenth,
+    # including the ones where the rim has dropped out. Give the last
+    # two bars of each run back to the stop. The return inverts the accent.
+    for name in ("roof", "run", "runback", "lift"):
+        at = scene(name)
+        length = (dict(FORM)[name] - 2) * BAR
+        for k, start in enumerate(range(at, at + length, 7 * Q // 4)):
+            if name == "lift" and start < at + 4 * BAR:
+                continue
+            high = (k % 4 == 1) ^ (name == "runback")
+            notes["chest"].append((start, "D3" if high else "B2", 7, 0.86 if high else 0.74))
+    # Behind the second throw, keep the sub for a bar, then drop it. The
+    # stick line opens out under falling metal. The kick takes the five
+    # offsets from the bass. Bring the reed back with the snare.
+    for name in ("air", "vellum", "reed", "wick", "glass", "wood"):
+        notes[name][:] = [e for e in notes[name] if not BREAK <= e[0] < BREAK + 2 * TURN]
+    notes["pipe"][:] = [e for e in notes["pipe"] if not BREAK + BAR <= e[0] < BREAK + TURN]
+    for i, off in enumerate((0, 18, 42, 60, 78)):
+        notes["kick"].append((BREAK + TURN + off, "k", 6, 0.95 - 0.04 * i))
+    # Leave the kit and the seven-step pings for two bars before the glide.
+    for name in ("pipe", "vellum", "reed", "air", "zip"):
+        notes[name][:] = [e for e in notes[name] if not AIR - TURN <= e[0] < AIR]
+    # Give the seven its own break. After a bar of skin and stick,
+    # keep the hats in four, but let the low drum take every seventh
+    # sixteenth. Strip the harmony back to glass. Four long bass notes
+    # arrive at widening intervals before the regular line returns.
+    spray = scene("spray")
+    lift = scene("lift")
+    for name in ("pipe", "vellum", "zip", "kick", "snare"):
+        until = lift if name in ("kick", "vellum") else spray + 8 * BAR
+        notes[name][:] = [e for e in notes[name] if not spray <= e[0] < until]
+    for step, note in zip((1, 4, 8, 13), ("E2", "B1", "C#2", "A1"), strict=True):
+        notes["pipe"].append((spray + step * 7 * Q // 4, note, Q * 3, 0.64))
+    for j, at in enumerate(range(spray, lift - BAR, 7 * Q // 4)):
+        if at >= spray + BAR:
+            notes["kick"].append((at, "k", 6, 0.96 if j % 4 == 0 else 0.82))
+            if j % 4 in (0, 3):
+                notes["stick"].append((at + 3 * Q // 4, "E3", 5, 0.74))
+    # A two-bar plucked tune in the gap above the kick.
+    for i in range(4):
+        for j, note in enumerate(("E4", "B3", "C#4", "A3", "F#3")):
+            if i == 2 and j in (0, 1):
+                continue
+            off = (0, 42, 72, 102, 150)[j]
+            notes["rung"].append((spray + i * TURN + off, note, 26 if j % 2 else 16, 0.7))
+    # Open up from the two-bar pluck into the full eight bars of reed.
+    # Let the old snare count the first four bars in half time.
+    for name in ("pipe", "zip", "vellum"):
+        notes[name][:] = [e for e in notes[name] if not lift - BAR <= e[0] < lift]
+    landing = AIR + 4 * TURN
+    notes["pipe"][:] = [e for e in notes["pipe"] if not landing <= e[0] < landing + BAR]
+    notes["pipe"].append((landing, "B1", Q * 2, 0.71))
+
+
 def score(events):
     cursor = 0
     tokens = []
@@ -113,9 +223,7 @@ def song():
                             )
                         )
                     if beat == 2 and not last:
-                        notes["glass"].append(
-                            (t + at, "E5" if j < 9 else "B4", 6, 0.42)
-                        )
+                        notes["glass"].append((t + at, "E5" if j < 9 else "B4", 6, 0.42))
                 continue
             key = CHANGES[section][i % len(CHANGES[section])]
             root, fifth, chord = CHORD[key]
@@ -128,7 +236,7 @@ def song():
                     notes[name].append((t + at, key, min(length, stop - at), vel))
 
             half = cut or (high and row == 0) or (end and i < 4)
-            full = home or cut or high or (intro and i >= 5) or (end and i < 4)
+            full = home or cut or high or intro or (end and i < 4)
             # Before each new break, pull the hook out of the floorboards.
             # Two bare bars: stopped time, then the ascent in a different colour.
             if home and i >= bars - 2:
@@ -156,9 +264,7 @@ def song():
                                 0.78,
                             )
                 continue
-            mirror = ((home or section == "overflow") and bar == 0) or (
-                intro and i == 2
-            )
+            mirror = ((home or section == "overflow") and bar == 0) or (intro and i == 2)
             if mirror:
                 for j, at in enumerate((0, 18, 42, 60, 78)):
                     put(
@@ -168,7 +274,7 @@ def song():
                         (15, 20, 15, 14, 16)[j],
                         0.88 - 0.05 * (j % 2),
                     )
-            elif mist or intro:
+            elif mist:
                 if i > 0 and (i % 2 == 0 or i > bars // 2):
                     put("pipe", 6, root, 64, 0.57)
             else:
@@ -227,9 +333,7 @@ def song():
                     cycle, phase = divmod(i * 16 + s, 7)
                     if phase not in (0, 3, 5):
                         continue
-                    if ((intro or mist or half) and phase) or (
-                        home and phase == 5 and row < 2
-                    ):
+                    if ((intro or mist or half) and phase) or (home and phase == 5 and row < 2):
                         continue
                     if mist and (i < 6 or cycle % 2):
                         continue
@@ -256,7 +360,7 @@ def song():
                 x = (bar + row * 3 + (1 if section == "runback" else 0)) % 8
                 fill = i % 4 == 3 or last
                 for j, step in enumerate((0, 7, 13) if half else KICKS[x]):
-                    if (fill and step > 10) or (intro and j > 0):
+                    if (fill and step > 10) or (intro and j > 0 and i < 2):
                         continue
                     put("kick", step * 6, "k", 5, 0.98 if j == 0 else 0.84)
                 for step in (8,) if half else SNARES[x]:
@@ -298,11 +402,7 @@ def song():
                         )
                         if j % 3 == 0:
                             put("ghost", at, "s", 2, 0.53)
-                elif (
-                    cut
-                    or section == "overflow"
-                    or (section == "runback" and i % 3 == 0)
-                ):
+                elif cut or section == "overflow" or (section == "runback" and i % 3 == 0):
                     for j in range(5):
                         put(
                             "stitch",
@@ -316,6 +416,7 @@ def song():
                     put("stitch", 6 + j * 5, "B3", 3, 0.20 + 0.048 * j)
         start += bars * BAR
     assert start == END
+    fly(notes)
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -404,7 +505,10 @@ def song():
         0.07,
         -10,
         [
-            "echobox kind=sde3000 time=0.27 feedback=0.28 mod_depth=0.19 tone=0.45 spread=0.66 mix=0.21"
+            (
+                "echobox kind=sde3000 time=0.27 feedback=0.28 mod_depth=0.19 "
+                "tone=0.45 spread=0.66 mix=0.21"
+            )
         ],
     )
     track("halo", "chamorro-piao", -8, -0.21, -10, ["lp cutoff=5200"])
@@ -427,7 +531,7 @@ def song():
     track("snare", "909", 3, 0.04, -17, ["lp cutoff=8000"])
     track("ghost", "909", 8, -0.23, -15, ["hp cutoff=225", "lp cutoff=5700"])
     track("hats", "909", 6, 0.19, fx=["lp cutoff=9500"])
-    track("skid", "909", 3, 0.32, -13, ["hp cutoff=370", "lp cutoff=7000"])
+    track("skid", "909", 6, 0.27, -13, ["hp cutoff=370", "lp cutoff=7000"])
     track(
         "stitch",
         "synthdrum-machinedrum",
@@ -436,6 +540,179 @@ def song():
         -12,
         ["hp cutoff=320", "lp cutoff=4200"],
     )
+    rung = synth(
+        [
+            {"name": "shell", "ratio": 2.02, "audible": False},
+            {
+                "pm": [
+                    {
+                        "from": "shell",
+                        "depth": {"value": 0.14, "mod": [{"src": "env.pluck", "amount": 1.6}]},
+                    }
+                ]
+            },
+            "triangle cents=-4 level=-11dB",
+        ],
+        "3ms 117ms 0.2 88ms",
+        env={"pluck": "2ms 69ms 0 15ms"},
+    )
+    coil = synth(
+        [
+            {
+                "type": "shepard",
+                "shepard": {"octaves": 9, "cycle": "8b", "center": 396, "width": 1.05},
+            }
+        ],
+        "85ms 603ms 0.8 93ms",
+    )
+    track("rung", rung, -5.5, -0.36, -16, ["hp cutoff=122", "lp cutoff=4300"])
+    # Hold through the last A#. The default gate cuts 1.6 beats off this note.
+    coil["play"] = {"gate": 1.0}
+    track("coil", coil, -15.5, 0.04, -11, ["hp cutoff=114"])
+    # Risset copies of the seven-step clock. Each hit is tuned like tape.
+    # At t=0, copies start one octave apart. Four copies keep the central
+    # one at concert pitch; in eight beats its rate and pitch both double.
+    clack = synth(
+        [
+            "sine phase=0",
+            "triangle ratio=2.01 level=-7dB",
+            "sine ratio=5.02 level=-8dB",
+            {"type": "noise", "color": "pink", "level": "-19dB"},
+        ],
+        "0.5ms 58ms 0.02 23ms",
+        drive=0.23,
+    )
+    tracks.append(
+        {
+            "name": "ratchet",
+            "at": f"{AIR / Q:g}b",
+            "score": "B3/0.75b@0.94 B3/0.5b@0.58 B3/0.5b@0.72",
+            "risset": {"cycle": "8b", "layers": 4, "length": "32b", "pitch": True},
+            "patch": clack,
+            "pan": 0.44,
+            "gain": "-4dB",
+            "sends": {"well": "-17dB"},
+            "fx": ["hp cutoff=114", "lp cutoff=4250"],
+        }
+    )
+    # Reverse the clock in the reply. Seven grains of metal take the
+    # same space as the three strokes on the way up.
+    spray = synth(
+        [
+            "sine ratio=5.39 phase=0 level=-5dB",
+            "sine ratio=8.37 phase=0 level=-11dB",
+            {"type": "noise", "color": "white", "level": "-3dB"},
+        ],
+        "0.2ms 34ms 0.03 26ms",
+    )
+    tracks.append(
+        {
+            "name": "spray",
+            "at": f"{BREAK / Q:g}b",
+            "score": " ".join(f"B4/0.25b@{v}" for v in (0.91, 0.28, 0.52, 0.8, 0.46, 0.74, 0.35)),
+            "risset": {"cycle": "8b", "layers": 4, "length": "16b", "pitch": True, "down": True},
+            "patch": spray,
+            "pan": -0.19,
+            "gain": "-5.5dB",
+            "sends": {"flue": "-15dB"},
+            "fx": ["hp cutoff=1500", "lp cutoff=8900", "duck by=stick depth=-8dB release=78ms"],
+        }
+    )
+    chest = synth(
+        [
+            "sine phase=0",
+            "sine ratio=1.52 level=-9dB",
+            "triangle ratio=2.03 level=-10dB",
+        ],
+        "0.6ms 96ms 0.17 52ms",
+        env={"tap": "0.2ms 35ms 0 15ms"},
+        pitch={"value": 0, "mod": [{"src": "env.tap", "amount": 19}]},
+        drive=0.34,
+    )
+    stick = synth(
+        [
+            "sine ratio=2.41",
+            "triangle ratio=4.03 level=-9dB",
+            {"type": "noise", "color": "pink", "level": "-7dB"},
+        ],
+        "0.4ms 53ms 0.11 26ms",
+        drive=0.33,
+    )
+    track("chest", chest, -2, -0.09, -19, ["hp cutoff=78", "transient attack=3.2 sustain=-2"])
+    track("stick", stick, -4, 0.27, -14, ["hp cutoff=295", "lp cutoff=3640"])
+    by_name = {t["name"]: t for t in tracks}
+    for name in ("rung", "chest", "stick"):
+        tr = by_name[name]
+        tr["auto"] = {
+            "throw": lane(
+                [
+                    (0, 0),
+                    (scene("spray"), 0.35),
+                    (AIR, 0.5),
+                    (AIR + 3 * TURN, 1),
+                    (AIR + 4 * TURN, 0.3),
+                    (BREAK, 0.91),
+                    (BREAK + 4 * TURN, 0.33),
+                    (END, 0),
+                ]
+            )
+        }
+        tr["sends"]["flue"] = ride("throw", "-24dB", 17)
+    by_name["coil"]["auto"] = {
+        "breath": lane(
+            [
+                (0, 0),
+                (AIR, 0),
+                (AIR + TURN, 1),
+                (AIR + TURN * 2, 0.62),
+                (AIR + TURN * 3, 0.94),
+                (AIR + TURN * 4, 0),
+            ]
+        )
+    }
+    by_name["coil"]["fx"].append({"type": "gain", "gain": ride("breath", "-4dB", 6.5)})
+    by_name["skid"]["fx"].append("filter kind=peak cutoff=2800Hz q=1.05 gain=-1.6dB")
+    # The seven slices the break without stealing a note from it.
+    for name in ("ghost", "hats", "vellum"):
+        by_name[name]["fx"].append("duck by=chest depth=-7dB attack=2ms release=81ms")
+    by_name["chest"]["auto"]["answer"] = lane(
+        [
+            (0, 0),
+            (BREAK - BAR, 0),
+            (BREAK, 1),
+            (BREAK + TURN, 1),
+            (BREAK + 2 * TURN, 0.4),
+            (BREAK + 4 * TURN, 0.35),
+            (END, 0),
+        ]
+    )
+    by_name["chest"]["fx"].append({"type": "gain", "gain": ride("answer", "-1dB", 3)})
+    # Each octave moves the plucks through the centre to the other side.
+    move = [(0, 0), (AIR - BAR, 0)]
+    for n in range(5):
+        move.append((AIR + TURN * n, n % 2))
+    move.extend([(BREAK, 1), (BREAK + TURN * 4, 0), (END, 0)])
+    by_name["rung"]["auto"]["flight"] = lane(move)
+    by_name["rung"]["pan"] = ride("flight", -0.68, 1.36)
+    by_name["snare"]["fx"].append("transient attack=2.1 sustain=-1.8")
+    by_name["air"]["fx"].append("filter kind=peak cutoff=530Hz q=1.2 gain=-2.5dB")
+    # Darken the cut-up kit under the plucked five and restore it as the
+    # bass figure comes back. Keep the bright rim in the other sections.
+    spray_at = scene("spray")
+    shade = lane(
+        [
+            (0, 0),
+            (spray_at - Q, 0),
+            (spray_at, 1),
+            (spray_at + 7 * BAR, 1),
+            (spray_at + 9 * BAR, 0),
+            (END, 0),
+        ]
+    )
+    for name in ("wick", "hats", "ghost", "skid", "stitch"):
+        tr = by_name[name]
+        tr["auto"] = {"shade": shade}
+        tr["fx"].append({"type": "gain", "gain": ride("shade", "0dB", -4)})
     assert not notes
     return {
         "meta": {
@@ -444,7 +721,7 @@ def song():
             "album": "The Rain Index",
             "track": 2,
         },
-        "about": "A five-drop fall turned upside down. The broken beat folds exactly in half for The Tidemark.",
+        "about": "The five notes climb the same staircase four times while the drums speed up.",
         "tempo": BPM,
         "event_stable": True,
         # Leave the room its decay before the silent guard at the end.
@@ -456,7 +733,17 @@ def song():
                     "hp cutoff=335",
                     "reverb kind=hall decay=1.9s mix=1 predelay=24ms",
                 ]
-            }
+            },
+            "flue": {
+                "fx": [
+                    "hp cutoff=275",
+                    "delay time=7/32 feedback=0.36 mix=1 ping_pong=true tone=2850",
+                    "tape warmth=0.5 mix=0.38",
+                    "hp cutoff=224",
+                    "reverb kind=plate decay=1.72s mix=0.49",
+                    "duck by=reed depth=-8dB attack=8ms release=129ms",
+                ]
+            },
         },
         "tracks": tracks,
         "master": {
@@ -465,7 +752,8 @@ def song():
                 "filter kind=peak cutoff=500Hz q=1.27 gain=-5dB",
                 "filter kind=peak cutoff=1440Hz q=1.25 gain=-4.1dB",
                 "filter kind=highshelf cutoff=6400Hz gain=2dB",
-                "gain gain=8dB",
+                "width width=1.23 mono_below=170",
+                "gain gain=8.6dB",
                 "limiter ceiling=-1.4dB release=85ms",
             ]
         },

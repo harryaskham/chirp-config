@@ -1,5 +1,25 @@
 # The Rain Index: sound bank
 
+## 02 · Up the Downpipe · v2
+
+**A pitched clock.** Start the Shepard tone on a multiple of eight beats
+because its phase follows song time. Set its cycle to eight beats, the
+centre to 396 Hz and the gate to 1. The default gate loses the last 1.6
+beats of a 32-beat hold. Give each semitone sixteen ticks at 24 ppq.
+Strike a pluck at steps 0, 3, 5, 8 and 10, then cross the stereo field
+in the other direction on the next turn.
+
+**The other half of the instrument.** Play B3 as three taps lasting
+3+2+2 sixteenths. Set `risset` to four layers, eight beats per cycle and
+`pitch: true`. When a copy doubles in speed it also climbs an octave. The
+attacks land on a curve, but the pitches agree with the held glide at
+the instant each one starts. Disable tape pitch to separate the clocks.
+
+**In reply.** Change to seven short B4 strikes with inharmonic partials
+and white noise. Set `down: true`, duck them from the stick. Throw the
+skin, stick and plucks across a stereo delay of seven 32nds, then tape
+and plate. The reed clears space in the return when it comes back in.
+
 ## 04 · Coin-Op Weather · v2
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
