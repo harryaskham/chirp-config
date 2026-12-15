@@ -177,3 +177,25 @@ ends of bars 24, 36 and 56. In the final four bars the glass falls a beat late.
 pedal, fit thirteen wisps into each bar, with the accent crossing the barline.
 Then lift the flute to E5 C#5 B4 G#4 in long notes. Return to the bare interval;
 the bass rises from E1 to E2 and the flute rests on E4.
+
+## 10 · The Sky in Every Window · v1
+
+**Slot brief.** Turn the opening song's last stack into a duet. Start on the
+E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
+a dotted quarter here at 108 is a quarter there. Count six beats to a bar,
+five bars to a sheet. Let the last low D point back to the first track.
+
+**Crossing.** Bring Rain index down an octave. Wait half a beat, then play
+A4 F#4 E4 C#4 B3 at offsets 0, ¾, 2, 3½, 4¼, repeating every five beats on the
+left. From beat zero on the right play Ebb: B3 C#4 E4 F#4 A4 at 0, ¾, 2½, 3¼, 5,
+repeating every six. Both players leave out the E4 when they meet. A horn in
+the middle takes that one note. First meeting at 1:08.06, twelve in the song.
+
+**Window.** B4 A4 F#4 | E4 F#4 A4 C#5 | B4 F#4 E4 | D4 E4 A4 B4 | C#5 B4 A4 C#4.
+Let it out a note per bar, then two, then sing it through. At 2:30 the lights
+go out. Bring the tune back an octave down. At 4:41.81 the last fall turns up
+to D5 instead. Underneath, break Coin into six quickening cuts and count seven
+sixteenths on a slit log.
+
+**One.** At 5:23.33 the felt piano stacks the five notes from track 1 over B.
+At 5:26.67 the bell drops them one by one over D. At 5:30 the horn lands on D4.
