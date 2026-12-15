@@ -9,10 +9,12 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `a-drop-out-of-place-drop` | A Drop Out of Place v1 (track drop) |  |
 | `a-drop-out-of-place-spray` | A Drop Out of Place v1 (track spray) |  |
 | `a-drop-out-of-place-water` | A Drop Out of Place v1 (track water) |  |
-| `between-wipes-away` | Between Wipes v1 (track away) | Filtered noise moving across the screen. |
-| `between-wipes-back` | Between Wipes v1 (track back) | Filtered noise moving across the screen. |
+| `between-wipes-away` | Between Wipes v2 (track away) | Filtered noise moving across the screen. |
+| `between-wipes-back` | Between Wipes v2 (track back) | Filtered noise moving across the screen. |
 | `between-wipes-hub` | Between Wipes v1 (track hub) | Crushed kick with a second harmonic for small speakers. |
+| `between-wipes-left` | Between Wipes v2 (track left) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
 | `between-wipes-print` | Between Wipes v1 (track print) | Muted chord cut out of an FM electric piano. |
+| `between-wipes-right` | Between Wipes v2 (track right) | FM reed, a bright edge and a triangle underneath. The blade shapes the note. |
 | `between-wipes-squeak` | Between Wipes v1 (track squeak) | High rubber squeak, pinched down an octave in one stroke. |
 | `between-wipes-sump` | Between Wipes v1 (track sump) | Low rounded square with a centred sub. |
 | `coin-op-weather-canary` | Coin-Op Weather v1 (track canary) | A soft pulse lead opens its filter on the first eighth. |

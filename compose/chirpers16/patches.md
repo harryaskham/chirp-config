@@ -16,6 +16,8 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 | `+crush.bits` | 1 | 1 | `9.0` in 6 |  |
 | `+crush.mix` | 1 | 1 | `0.45` in 6 |  |
 | `+crush.rate` | 1 | 1 | `14000` in 6 |  |
+| `+transient.attack` | 1 | 1 | `2.0` in 10 |  |
+| `+transient.sustain` | 1 | 1 | `-3.4` in 10 |  |
 
 ## `808`: 4 songs, 4 tracks; as it comes in tracks 1, 7, 9, 10
 
@@ -46,8 +48,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 3 | 3 | `210` in 1; `200` in 3; `215` in 10 |  |
+| `+filter.cutoff` | 3 | 3 | `210` in 1; `200` in 3; `235` in 10 |  |
 | `+filter.kind` | 3 | 3 | `hp` in 1, 3, 10 | AGREED |
+| `+duck.attack` | 1 | 1 | `4ms` in 10 |  |
+| `+duck.by` | 1 | 1 | `centre` in 10 |  |
+| `+duck.depth` | 1 | 1 | `-5dB` in 10 |  |
+| `+duck.release` | 1 | 1 | `95ms` in 10 |  |
 
 ## `nias-druri`: 3 songs, 3 tracks; as it comes in tracks 4, 5, 9
 
@@ -115,13 +121,18 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 |---|---|---|---|---|
 | `+filter.cutoff` | 2 | 2 | `294` in 6; `220` in 9 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 6, 9 |  |
+| `+duck.by` | 1 | 1 | `tail` in 6 |  |
+| `+duck.depth` | 1 | 1 | `-4dB` in 6 |  |
+| `+duck.release` | 1 | 1 | `88ms` in 6 |  |
 
 ## `bellows-air-cello`: 2 songs, 2 tracks; as it comes in tracks 3, 10
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `55` in 3; `80` in 10 |  |
+| `+filter.cutoff` | 2 | 2 | `55` in 3; `115` in 10 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 3, 10 |  |
+| `+transient.attack` | 1 | 1 | `1.8` in 10 |  |
+| `+transient.sustain` | 1 | 1 | `-1.4` in 10 |  |
 
 ## `bellows-air-jazz_brush`: 2 songs, 2 tracks; as it comes in tracks 3, 9
 
@@ -169,8 +180,12 @@ songs or more: that is what `patchbank.py succeed` puts in the successor `NAME-2
 
 | field | tracks | songs | values (the songs) | |
 |---|---|---|---|---|
-| `+filter.cutoff` | 2 | 2 | `490` in 1; `250` in 10 |  |
+| `+filter.cutoff` | 2 | 2 | `490` in 1; `270` in 10 |  |
 | `+filter.kind` | 2 | 2 | `hp` in 1, 10 |  |
+| `+duck.attack` | 1 | 1 | `4ms` in 10 |  |
+| `+duck.by` | 1 | 1 | `centre` in 10 |  |
+| `+duck.depth` | 1 | 1 | `-5dB` in 10 |  |
+| `+duck.release` | 1 | 1 | `95ms` in 10 |  |
 
 ## `makonde-dimbila`: 2 songs, 2 tracks; as it comes in tracks 1, 3
 
