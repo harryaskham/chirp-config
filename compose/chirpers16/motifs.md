@@ -98,6 +98,24 @@ crossings. The full acceleration starts at 1:40 and again at 2:53.33.
 1:20. Keep the original 0, ¾, 2, 3½, 4¼ beat spacing. A second horn holds through
 the short bar; the two leads wait for the light to change.
 
+## 06 · Between Wipes · v1
+
+**Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
+vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
+square-and-sine bass. Each scene lasts thirteen bars: four, four, then five.
+
+**Wipers.** Count thirteen sixteenths across the bar line. The left blade opens
+on 0, taps the stop on 5; the right returns on 8. Sixteen sweeps per scene.
+At 1:09.33 the blades run dry. For three bars they have no kick; when it comes
+back at 1:17.33 the kick and bass follow the wipers on 0 and 8. A horn closes
+C Bb G Eb D into ever shorter gaps, then opens it backwards.
+
+**Underpass.** At 1:44 the blades disappear. Nylon, a held pad and the slow
+vibraphone leave room for a motor that needs five tries to catch. At 2:18.67
+the horn doubles the long notes an octave down and the squeak swaps sides of
+the cycle. At 3:17.33 count six evenly spaced notes per bar. That is 135 bpm.
+At 3:22.67 the vibraphone plays High water from track 7 over F Lydian.
+
 ## 07 · Pascal in the Gutters · v1
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
