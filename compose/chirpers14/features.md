@@ -103,6 +103,7 @@ go under new names (`tools/libguard.py`). The groove's pin is in `tools/groove-p
 
 | instrument | what it models | patch | engine feature | first heard in |
 |---|---|---|---|---|
+| banked by tools/patchbank.py: pascal-in-the-gutters-hiss updated; promote and succeed exit 0 | the banked track as played | bank 1cba34e84 | z151 (13ba4c40) | The Rain Index: Pascal in the Gutters v2 (15 Dec 03:30) |
 | banked by tools/patchbank.py: a-drop-out-of-place-centre and the-tidemark-wood; new successors bellows-air-celesta-2, chime-mbira-2, nias-druri-2, tiv-korough-2 and yami-vakong-2; updated tiv-indyer-2 | the banked tracks as played | bank c1c68a087 | z151 (13ba4c40) | The Rain Index: A Drop Out of Place v2, The Tidemark v2 and Umbrella Exchange v2 (15 Dec 02:36–03:07) |
 | banked by tools/patchbank.py from the track as played: 5 files (t10) and two successors (piano-felt-2, tiv-indyer-2); promote and succeed exit 0 | the banked track as played | bank 4edec7f94 | z151 (13ba4c40) | The Rain Index: The Sky in Every Window v1 (chirpers16-t10, 15 Dec 02:21) |
 | banked by tools/patchbank.py from the tracks as played: 13 files (t6 6; t8 5; t9 2) and two successors (juno-pad-2, pad-glass-2); promote and succeed exit 0 | the banked tracks as played | bank 59bb17a56 | z151 (13ba4c40) | The Rain Index: The Negative of Rain v1, One Stair Missing v1 and Between Wipes v1 (15 Dec 01:25–02:15) |
