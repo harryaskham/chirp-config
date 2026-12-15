@@ -302,6 +302,114 @@ def play_tape(lanes, bursts):
     }
 
 
+def lane(points):
+    return {"points": [[f"{t:.6f}b", v] for t, v in points]}
+
+
+def thread(tines):
+    # The seventh hammer in the double-speed run is D5.
+    strike = FOLD + (1 + STEP * (len(MELODY) - 1)) / 2
+    # Give sixty-four cycles of the tine exactly one eighth
+    # of a frame stroke: seven thirty-seconds of a beat.
+    frames = round(48000 * 60 / BPM * STEP / 8)
+    take = strike + 0.09
+    tines["auto"]["catch"] = lane(
+        [(0, 0), (strike - 0.18, 0), (strike - 0.12, 1), (strike + 0.15, 1), (strike + 0.2, 0)]
+    )
+    tines["sends"]["spindle"] = ride("auto.catch", "-120dB", 120)
+    # Leave a single cycle out of every sixty-four.
+    auto = {
+        "hold": lane(
+            [
+                (0, 0),
+                (take - 0.01, 0),
+                (take, 1),
+                (ZIP + CELL + TURN, 1),
+                (ZIP + CELL + TURN + 0.1, 0),
+            ]
+        )
+    }
+    fx = [
+        "width width=0",
+        "bp cutoff=587.33 q=10",
+        "bp cutoff=587.33 q=10",
+        "gain gain=-40dB",
+        {
+            "type": "freeze",
+            "hold": ride("auto.hold", 0, 1),
+            "size": f"{(frames + 0.25) / 48:.6f}ms",
+        },
+        "waveset mode=omit n=16 max=3ms",
+        "waveset mode=omit n=4 max=36ms",
+    ]
+    source = {"fx": fx, "auto": auto, "out": "answer", "sends": {"spokes": "0dB"}}
+    auto = {}
+    # Each tap echoes two spokes later. Leave the resonators running
+    # across the silences between pulses on this return.
+    fx = ["delay time=218.75ms feedback=0.09 mix=0.16"]
+    # Read out the seven pitches as harmonics of that pulse.
+    rows = (48, 40, 36, 30, 27, 24, 32)
+    pitch = [(0, 0)]
+    light = [
+        (0, 0),
+        (strike + 0.4, 0),
+        (strike + 0.72, 0.89),
+        (ZIP - 0.15, 0.86),
+        (ZIP + 1.76, 0.85),
+        (ZIP + 1.96, 0.50),
+        (ZIP + 3.05, 0.50),
+        (ZIP + 3.43, 0.86),
+        (ZIP + 4.74, 0.78),
+        (ZIP + 4.9, 0),
+    ]
+    sides = []
+    for i, n in enumerate(reversed(rows)):
+        t = ZIP + CELL + i * STEP
+        h = math.log2(n / 32)
+        pitch.extend([(t - 0.14, h), (t + STEP - 0.23, h)])
+        raise_by = (0, 1, 2, 0, 3, 2, 4)[i]
+        high = (104 + raise_by) / 108
+        light.extend([(t, 0), (t + 0.25, high), (t + 1.14, high), (t + 1.48, 0)])
+        sides.extend([(t, i % 2), (t + 1.49, i % 2)])
+    auto["note"] = lane(pitch)
+    auto["ring"] = lane(light)
+    fx.extend(
+        [
+            {
+                "type": "filter",
+                "kind": "bp",
+                "cutoff": ride("auto.note", 32 * 48000 / frames, 1),
+                "q": 32,
+            }
+        ]
+        * 3
+    )
+    fx.extend(["gain gain=-90dB", {"type": "gain", "gain": ride("auto.ring", "-69dB", 108)}])
+    auto["sides"] = lane(sides)
+    answer = {"fx": fx, "auto": auto, "pan": ride("auto.sides", -0.26, 0.52)}
+    start = ZIP + CELL
+    # The tine supplies eight ticks per stroke. Count the five drops
+    # straight through seven strokes. Tick 56 comes round to one.
+    motor = [(0, 0), (start, 0)]
+    swing = []
+    for tick in range(len(rows) * 8):
+        t = start + (tick + 1) * STEP / 8
+        v = (1, 0.84, 0.90, 0.75, 0.94)[tick % CELL]
+        motor.extend([(t - 0.154, v), (t - 0.006, v)])
+        swing.append((t - 0.02, (tick % CELL) / (CELL - 1)))
+    motor.append((start + TURN + 0.04, 0))
+    spokes = {
+        "auto": {"motor": lane(motor), "spin": lane(swing)},
+        "fx": [
+            "hp cutoff=400",
+            "lp cutoff=5200",
+            {"type": "gain", "gain": ride("auto.motor", "-90dB", 103)},
+        ],
+        "pan": ride("auto.spin", 0.74, -1.48),
+    }
+    return {"spindle": source, "answer": answer, "spokes": spokes}
+
+
 def build_song():
     lanes = defaultdict(list)
     sweep = []
@@ -664,6 +772,16 @@ def build_song():
         ["hp cutoff=86"],
         auto=speed,
     )
+    spindle = thread(tracks[-1])
+    # Let the low voice answer between the taps of the wheel.
+    for tr in tracks:
+        if tr["name"] in ("kick", "bass", "water"):
+            yield_to = []
+            for i in range(len(MELODY)):
+                t = ZIP + CELL + i * STEP
+                yield_to.extend([(t + 0.08, 0), (t + 0.31, 1), (t + 1.13, 1), (t + 1.53, 0)])
+            tr.setdefault("auto", {})["lift"] = lane(yield_to)
+            tr.setdefault("fx", []).append({"type": "gain", "gain": ride("auto.lift", "0dB", -5)})
     assert not lanes
     return {
         "meta": {
@@ -679,6 +797,7 @@ def build_song():
         "tail": "2s",
         "songs": {"strip": matrix()},
         "buses": {
+            **spindle,
             "canopy": {
                 "fx": [
                     "hp cutoff=110",

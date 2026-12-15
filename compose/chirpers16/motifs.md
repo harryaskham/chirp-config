@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v4
+## 01 · A Drop Out of Place · v5
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -29,6 +29,20 @@ At 3:23.875 hold D4 and D5 together into Pool. The low hand plays the same
 line once while the high hand goes down it and back up, with the attacks
 turning into swells on the way back. The high A meets the A5 that starts
 Pool half a beat later.
+
+**The thread · v5.** Follow the last high D at 0:59. It keeps
+ringing an octave down. Duck it under the tiny roll at 1:01.
+At 1:02.5 the frame pulls two lines out of the ring. The wood
+and bells go down. The low voice goes up through the same
+notes in reverse order. Let the tap speak before the swell.
+
+    A4  F#4  E4  C#4  B3  A3   D4
+    D4   A3  B3  C#4  E4  F#4  A4
+
+Meet on C# in the middle. Above them, count eight clicks to
+each stroke of the drum. The loud one comes every five clicks
+on the right. The fifth is on the left. Eleven groups of five
+and one more on the right. Leave the next lap to the wheel.
 
 **Strip · v3.** A4 F#4 E4 C#4 B3 A3 D4 on four struck bells and three wooden
 bars. At 1:01 the first little fall hides this whole phrase in half a second.

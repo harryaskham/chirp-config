@@ -1,6 +1,6 @@
 # The Rain Index: sound bank
 
-## 01 · A Drop Out of Place · v4
+## 01 · A Drop Out of Place · v5
 
 **The strip.** Make a two-second song inside the song. Leave the first
 half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
@@ -37,6 +37,24 @@ half the time, then their mirror image because cosines are even. No sample
 or reverse switch. Pan the bodies down the keyboard and throw the short
 rings to alternate sides. To hear a chord instead, set every strike to
 the first time and trim 6 dB.
+
+**The spindle · v5.** Catch the final D5 of the fast run.
+Take the middle of the stereo image and pass it twice through
+a band around D5. Hold 5250 frames at 48 kHz, close to 64 cycles.
+Keep one positive-going cycle in sixteen, then one in four of
+those. That gives a click every 109.375 ms. Split the output.
+
+On one side, bring up the clicks for a lap. Turn each group of
+five from right to left, with accents on one, three and five.
+On the other, echo each click two clicks later. Three narrow
+filters in series pick out one harmonic at a time. Count from
+the click rate, not from D5. Harmonic 32 gives the D below
+the held note. Then 32, 24, 27, 30, 36, 40 and 48 answer the
+wheel. The tuning comes from the drum interval, so the third
+is a little low against the bell. Ease the kick and bass back
+5 dB as each note comes up, then put them back for the tap.
+Try passing twice as many clicks. The B drops out. It was
+harmonic 27, the odd number in the row.
 
 ## 02 · Up the Downpipe · v4
 
