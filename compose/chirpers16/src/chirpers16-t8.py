@@ -94,13 +94,6 @@ def remember(parts, play):
                 elapsed = 3 - elapsed
             at = start + stretch * (0.75 + elapsed)
             play("clack", at, row[(5 - k) % 6], 0.046, 0.88 - 0.025 * k)
-        # Open out from B3 to E4 and close with the reversed third.
-        for voice, offset, note, level in [
-            ("wake", 1, "B3", 0.83),
-            ("choir", 1.75, row[4], 0.78),
-            ("swell", 3.25, row[3], 0.84),
-        ]:
-            play(voice, start + offset * stretch, note, (4.04 - offset) * stretch, level)
     # Six chords from the other end of the rail. Answer the sub a stride later.
     for i, key in enumerate("XABQAX"):
         at = 378 + i * 3
@@ -123,9 +116,168 @@ def remember(parts, play):
         play("swell", at + 1.25, row[(i + 4) % 6], 0.78, 0.77)
 
 
+def pitch(note):
+    # Semitones from C4.
+    return (
+        (int(note[-1]) - 4) * 12
+        + {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[note[0]]
+        + note.count("#")
+    )
+
+
+def cut(at, source, span, semi, speed, level, pan, fade=9):
+    return {
+        "at": f"{at:g}b",
+        "from": f"{source:g}b",
+        "len": f"{span:g}b",
+        "pitch": semi,
+        "speed": speed,
+        "level": level,
+        "pan": pan,
+        "fade": f"{fade}ms",
+    }
+
+
+def live_chords():
+    # Heads launch every 20 ms on this pin. Keep the fundamental in
+    # phase from one grain to the next by skipping whole cycles.
+    # Let upper partials beat; this is a buzzing piece of iron.
+    def hz(key):
+        return 440 * 2 ** ((pitch(key) - 9) / 12)
+
+    heads = []
+    for t, k, root in [(81, 1, "E4"), (360, 4, "A4"), (432, 2, "A4"), (558, 2, "E4")]:
+        third = {81: "G4", 360: "C#5"}.get(t, "G#4")
+        for dt, key, start, cycles, pan, level in [
+            (1, "A3" if k == 4 else "B3", 0.08, 4, -0.95, 1.45),
+            (1.75, "E4", 0.11, 6, 0.94, 1.65),
+            (3.25, third, 0.48, 10 if k == 4 else 6, 0.04, 1.3),
+        ]:
+            rate = (hz(key) - 50 * cycles) / hz(root)
+            # The third runs backwards, ending in the attack.
+            if dt == 3.25:
+                rate = -rate
+                start = 0.15 + 0.79 * k * abs(rate)
+            heads.append(
+                cut(
+                    t + dt * k,
+                    t + start,
+                    (4.04 - dt) * k,
+                    pitch(key) - pitch(root),
+                    rate,
+                    level,
+                    pan,
+                    25,
+                )
+            )
+    return {
+        "fx": [
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=125",
+            "lp cutoff=4100",
+            "width width=1.12 mono_below=155",
+            "gain gain=-4.8dB",
+        ]
+    }
+
+
+TURN = 2 * FLIGHT * next(i for i, row in enumerate(FORM) if row[0] == "turn")
+STRIDE = BPM / 135
+
+
+def procession(parts, absent):
+    # The holes in sixteen flights give sixteen pitches. At the old tempo
+    # the distance from the first to the last is exactly half a flight.
+    assert 2 * (len(absent) - 1) * STRIDE == FLIGHT
+    rail = {t: key for t, key, _, _ in parts["rail"]}
+    heads = []
+    for i, note in enumerate(absent + absent[-2::-1]):
+        t = TURN + i * STRIDE
+        # The west bank's white notes have gone. Retune the sharpened
+        # keys instead. Take the last matching stroke with time to ring.
+        key = {"C5": "C#5", "F4": "F#4", "G4": "G#4"}.get(note, note)
+        # A reversed cut needs history for its pickup and the read offset.
+        latest = t - (0.78 if i <= 15 else 1.36)
+        last = max(at for at, n in rail.items() if n == key and at <= latest)
+        semi = pitch(note) - pitch(key)
+        speed = 2 ** (semi / 12)
+        pan = 0.83 if i % 2 else -0.83
+        if i <= 15:
+            heads.append(cut(t, last, 0.64, semi, speed, 2.71, pan, 3))
+        else:
+            # Let the attack arrive at the heel, rather than leave it.
+            heads.append(cut(t - 0.64, last + 0.64 * speed, 0.64, semi, -speed, 3.1, pan, 3))
+    for name in ("ribbon", "stab", "back", "lift", "dust", "bed", "negative"):
+        parts[name][:] = [e for e in parts[name] if not TURN <= e[0] < TURN + FLIGHT]
+    # Restore one clap just beyond the pivot to seed the descent.
+    play_at = TURN + FLIGHT / 2 + 0.083
+    parts["back"].append((play_at, "cp", 0.145, 0.83))
+    for name in ("boot", "left", "right", "floor"):
+        parts[name][:] = [e for e in parts[name] if not TURN <= e[0] < TURN + FLIGHT / 2]
+    # The sub changes key under each reversed clap. The final stride
+    # crosses the clap on the landing and finds the band again.
+    for i, root in enumerate(("B1", "C2", "F1", "E1", "A1")):
+        steps = 5 - i
+        t = TURN + FLIGHT / 2 - STRIDE * steps * (steps + 1) / 2
+        parts["floor"].append((t, root, STRIDE * steps * 0.68, 0.48 + i * 0.05))
+    return {
+        "fx": [
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=170",
+            "reverb kind=room decay=0.8s mix=0.14 predelay=19ms",
+            "gain gain=3dB",
+        ]
+    }
+
+
+def shoes(parts):
+    # One clap, with its air, before the band stops. Fit a triangle
+    # of five strides into the ascent, then walk the gaps backwards
+    # using a fresh clap after the pivot.
+    top = TURN + FLIGHT / 2
+    snaps = [t for t, key, _, _ in parts["back"] if key == "cp"]
+    before = max(t for t in snaps if t < TURN)
+    after = min(t for t in snaps if t > top)
+    events = []
+    for i in range(1, 6):
+        gap = STRIDE * i * (i + 1) / 2
+        # Five fans of hat strokes, losing one stroke per landing.
+        # Widen the intervals on the way up and close them on the way back.
+        for n in range(i):
+            delay = 0.22 + n * (n + 1) * 0.035
+            level = 0.65 - 0.048 * n
+            for t in (top - gap + delay, top + gap - delay):
+                parts["dust"].append((round(t, 8), "C5", 0.055, level))
+        duration = 0.36 + 0.074 * i
+        rate = 2 ** (-i / 12)
+        events.append(
+            cut(
+                top - gap + 0.84 - duration,
+                before + duration * rate,
+                duration,
+                -i,
+                -rate,
+                1.12,
+                -0.8,
+                3,
+            )
+        )
+        events.append(cut(top + gap - 0.36, after, duration, -i, rate, 1.12, 0.8, 3))
+    return {
+        "fx": [
+            {"type": "rollscore", "dry": 0, "gestures": events},
+            "hp cutoff=260",
+            "lp cutoff=6200",
+            "reverb kind=chamber decay=1.6s mix=.31 predelay=19ms",
+            "gain gain=3dB",
+        ]
+    }
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
+    absent = []
 
     def play(part, at, note, dur, vel):
         parts[part].append((round(at, 8), note, dur, vel))
@@ -150,8 +302,12 @@ def build_song():
                         if count < 2
                         else ("G#4", "F#4", "E4", "B3", "C#4")[(count - 2) % 5]
                     )
+                if name != "below" and i == missing:
+                    absent.append(pitch)
                 if name == "below" or i != missing:
                     length = 0.84 if low else 0.29
+                    if t == 432:
+                        length = 0.84
                     if 81 <= t < 99:
                         length = 1.63 if i in (4, 6, 9, 11) else 0.81
                     play("rail", t, pitch, length, 0.74 if i % 4 == 0 else 0.55)
@@ -281,6 +437,8 @@ def build_song():
                         shift = lean * (1 if half else 0.72) if k % 2 else 0
                         play("dust", t + k / 2 + shift, "C5", 0.136, 0.63 if k % 2 else 0.42)
     remember(parts, play)
+    lost = procession(parts, absent)
+    shoes_bus = shoes(parts)
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -339,6 +497,7 @@ def build_song():
     tracks[-1]["fx"].append(
         {"type": "gain", "gain": {"value": "0dB", "mod": [{"src": "auto.front", "amount": 6.5}]}}
     )
+    tracks[-1]["sends"] = {"echo": "0dB", "lost": "0dB"}
     heel = {
         "synth": {
             "layers": [
@@ -423,6 +582,7 @@ def build_song():
     part("lift", "bbd-juno-bass", -4, fx=["hp cutoff=52", "lp cutoff=880"])
     part("boot", "909", -1)
     part("back", "909", 5.5, 0.08, -16, ["lp cutoff=5100"])
+    tracks[-1]["sends"]["shoes"] = "0dB"
     noise = {
         "synth": {
             "layers": [{"type": "noise", "color": "white", "level": 0.5}],
@@ -506,6 +666,9 @@ def build_song():
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
+            "echo": live_chords(),
+            "lost": lost,
+            "shoes": shoes_bus,
             "shaft": {"fx": ["hp cutoff=245", "reverb kind=hall decay=2.1s mix=1 predelay=19ms"]},
             "stairs": {
                 "fx": [

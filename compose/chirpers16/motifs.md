@@ -264,7 +264,7 @@ Let three scrapes pass. At 3:23 the long voice sings High water, one note
 per scrape. At 3:38.67 give the last five bars to A3 C4 G3 E3 F3, the
 mbira's missing-stair figure down an octave. Let the low F meet the horn.
 
-## 08 · One Stair Missing · v2
+## 08 · One Stair Missing · v3
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -277,20 +277,31 @@ nine gaps. The iron tine harmonises ten. On the far side, sharpen C, G and F.
 The harps split fast triplets; on each early landing the electric piano cuts
 a beat into 3, 4, 5, 6 or 7 pieces.
 
-**Stairwell.** At 0:30, stop the band on E4. Cut the attack of that note into
-fifteen taps, closing the gaps by one fortieth of a beat each time. Pull the
-ring apart into a low B on the left and an E on the right. Reverse it for G.
+**Stairwell.** At 0:30, stop the band on E4. Play fifteen taps from the iron
+sample, closing the gaps by one fortieth of a beat each time. Catch the thumb
+as played. Pull its ring apart into B3 and E4. Reverse the tail for G4.
 At 0:31.67 the room falls away. Give the six notes to the thumb alone. Bring
 the other players back at 0:36.67.
 
 **Underneath.** At 2:13.33 stretch the fifteen taps to four times their span
-against the sharpened tune. At 2:20 the bass calls six times, every three
+over A3 E4 C#5. At 2:20 the bass calls six times, every three
 beats. The right hand answers each call one 135 bpm stride later. Double the
 speed of the taps at 2:40. At 3:26.67 run them backwards into the last gap.
 
 **Heels.** At 0:13.33 a low wooden tap settles into the previous song's pulse.
 In the rushes let a toe fall halfway between some heel strikes. Cut away the
 inner hat figures at 0:53.33, then bring them back at 1:46.67 with the new key.
+
+**All the gaps · v3.** At 3:06.67 the tune is the sixteen notes the thumb
+did not play. Walk B C F E, B C C A, B G# C# A, E G# F# A in the old shoes.
+Fifteen strides at 135 bpm put the last A halfway up the flight. At 3:13.33
+turn back. The kick and harps rejoin. Read the other fifteen strokes backwards
+so the attack comes at the heel. Finish on B at 3:20.
+
+**Underfoot.** Five low calls, B C F E A, lasting a fraction of each gap.
+Count down five strides, four, three, two, one to the turn. With each call
+a clap runs backwards on the left. At the turn catch a new clap for the
+right. Give each clap as many hat strokes as there are strides in its gap.
 
 **Below.** At 3:33.33 fill the gaps. After B4 G#4, repeat G#4 F#4 E4 B3 C#4
 six times. These are six measures of the next song's 5/4. The felt piano

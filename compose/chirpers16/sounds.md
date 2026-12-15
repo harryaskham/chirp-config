@@ -143,7 +143,7 @@ delay passes, right for odd. The full row goes L R R L R L L R, then
 its opposite. In the river halve the offsets for A3 and take them out
 for the last five notes. Pull the offbeat hiss back by up to 6.5 dB.
 
-## 08 · One Stair Missing · v2
+## 08 · One Stair Missing · v3
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -158,6 +158,28 @@ through tape. Let the dry thumb push that return down 12 dB. Bring the dry
 voice forward as the chord folds up. For a solo on pin 901887e0 include the
 inner track as well: `--solo wake --solo iron`. To hear what the bar loses,
 use `--mute clack --mute wake --mute choir --mute swell` on the full song.
+
+**Catch a live chord · v3.** On the rail send, play the actual strike through
+three overlapping heads on `echo`. The second opens on E4. The third runs
+backwards. In the long chord the A3 and C#5 surround E4. Lower the velocity
+of the thumb at beat 81 and the chord falls with it. Leave the fifteen
+contacts independent so the gaps still close in the quiet version.
+
+**Tune the stretch.** At 20 ms between grains, take the target frequency,
+subtract a whole multiple of 50 Hz and divide by the source frequency.
+For E4 to B3 that is (246.94 − 200) / 329.63. Set pitch to −5 semitones.
+Each new head starts four cycles behind where the previous head would be.
+Pick a cycle count that keeps the read inside the stroke. Negate the speed
+for reverse. This locks the fundamental and lets the metal above it beat.
+
+**Lost and found.** On `lost`, recover each absent pitch from the latest
+usable strike of the corresponding key. Flatten C# and F# where the earlier
+tune needs the naturals. Here speed follows pitch, so the grain boundaries
+disappear. On the way back, allow for the pickup and the read offset before
+choosing the source. The `shoes` send on the backbeat reverses the clap
+before the turn and takes a fresh one just after. See `procession` and
+`shoes` in the generator. For comparison drop each bus to −120 dB after
+its effects, keeping the dry strikes in place.
 
 ## 09 · The Negative of Rain · v3
 
