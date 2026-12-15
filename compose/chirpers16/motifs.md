@@ -271,7 +271,7 @@ inner hat figures at 0:53.33, then bring them back at 1:46.67 with the new key.
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
 
-## 09 · The Negative of Rain · v2
+## 09 · The Negative of Rain · v3
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -280,7 +280,8 @@ decay. After four bars of bare intervals, let the middle of the chord develop.
 **Exposure.** Capture the piano after ¾ of a beat, alternating ⅞ and 1¼ beats
 in the drum passages. From 3:20 the shutter opens a beat earlier. At 0:35 a
 hanging gong starts counting every three beats. Listen for it under the changes
-of metre implied by the bass. A hull drum follows it 1/16 of a beat late.
+of metre implied by the bass. A hull drum follows it 1/16 of a beat late
+in the drum passages. At the wide mirror, give the gong two bars without it.
 
 **Contact sheet.** Take Coin from track 4 into E: E5 C#5 B4 G#4. At 1:02.50
 play the four notes in 3+3+2+3 sixteenths. At step 11 reflect the pitches and
@@ -294,6 +295,17 @@ side of 1:06.67, let the two C#s face each other. Bowed glass on the right
 plays the notes backwards. Give it one bar with the piano and gong before
 the bass and drums come in at 1:10.83. Stretch the mirror to twice its width
 around 3:20, when the freeze starts letting go early.
+
+**Fold · v3.** At 1:44.17 listen under the gong for E3 C#3 B2 G#2, cut
+from its own low B. Put the four attacks on sixteenths 0, 3, 6 and 8.
+Fold them back into the second half of the bar, tails first. Over three
+bars the contour goes down, up, down. The gong plays on in three.
+
+**Wide mirror · v3.** Give the vibraphone seven, five, three and one beats
+to reach 3:20. Catch the four attacks together there. Let each tail swell
+backwards into a felt piano key two octaves down: C#2 B1 E2 F#2. Keep the
+downbeats on the frozen piano and the three-beat clock on the gong. At
+3:28.33 bring the band back and let the glass take the answer two bars late.
 
 **Silver · v2.** At 2:46.67 the bass stops walking for four bars. Against the
 E1 pedal, fit thirteen brush strokes into each bar. Accent every third stroke

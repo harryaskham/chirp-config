@@ -126,6 +126,24 @@ voice forward as the chord folds up. For a solo on pin 901887e0 include the
 inner track as well: `--solo wake --solo iron`. To hear what the bar loses,
 use `--mute clack --mute wake --mute choir --mute swell` on the full song.
 
+## 09 · The Negative of Rain · v3
+
+**Lantern.** Send the gong to a high-pass at 65 Hz and two low-passes at
+155 and 162 Hz. Capture the filtered strikes with rollscore, dry at zero.
+Use the B2 at beat 120 for the bar at 125, then 126 for 130 and 132 for 135.
+The source steps by six while the read head steps by five. Tune by +5, +2,
+0 and −3 semitones. Match the speed to the pitch ratio.
+
+For the return, read from the far end of each cut at the negative speed.
+Move it to the other side and end it as far before the barline as its first
+attack came after the downbeat. A 0.46-beat gate leaves a gap at the fold.
+
+**Lens.** Send the left vibraphone to a mono capture. At beat 240 read
+the first 0.58 beats of the four pickups together, each at its own pan.
+Read backwards into beats 241, 243, 245 and 247, swapping sides. Use 0.73
+beats for the near pickup and 1.52 for the others. Give them a chamber
+after the heads. The low piano supplies the attacks where the tape stops.
+
 ## 10 · The Sky in Every Window · v2
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,

@@ -11196,14 +11196,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t9 OUT.wav",
       "best": {
-        "score": 97.86,
-        "version": "v2",
-        "commit": "see git log songs/chirpers16-t9.yaml"
+        "score": 97.41,
+        "version": "v3",
+        "commit": "see git log songs/chirpers16-t9.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 2,
+      "rounds": 3,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -11221,7 +11222,7 @@
         "note": "COMPOSE (track, 180-540 s): TRACK 9 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): granular / drone interlude that grows into a build: freeze, clouds, a slowly revealed pulse. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-15T03:47:56Z",
+        "at": "2026-12-15T10:08:19Z",
         "who": "chirper-zero"
       }
     },

@@ -56,6 +56,129 @@ def score(events):
     return " ".join(out)
 
 
+def start(name):
+    first = next(i for i, row in enumerate(FORM) if row[0] == name)
+    return sum(count * LENGTH * BAR for _, count, _, _ in FORM[:first])
+
+
+WIDE = start("after")
+NEG = start("negative")
+LEFT = ("F#4", "E4", "B3", "C#4")
+DELAYS = (7, 5, 3, 1)
+
+
+def ride(name, base, amount):
+    return {"value": base, "mod": [{"src": "auto." + name, "amount": amount}]}
+
+
+def head(at, source, duration, speed, pan, level, pitch=0, fade="8ms"):
+    return {
+        "at": f"{at:g}b",
+        "from": f"{source:g}b",
+        "len": f"{duration:g}b",
+        "speed": speed,
+        "pitch": pitch,
+        "level": level,
+        "pan": pan,
+        "fade": fade,
+    }
+
+
+def lens():
+    # The four left-hand strikes arrive at the hinge together. Then
+    # play each envelope backwards into a different bass piano key.
+    lines = []
+    for lag, side in zip(DELAYS, (0.78, -0.69, 0.57, -0.46), strict=True):
+        source = WIDE - lag
+        # The last pickup has a beat of history, not a beat and a half.
+        length = min(1.52, lag - 0.27)
+        lines.append(head(WIDE, source, 0.58, 1, side, 1.11, fade="4ms"))
+        lines.append(
+            head(WIDE + lag - length, source + length, length, -1, -side, 2.24, fade="4ms")
+        )
+    return {
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": lines},
+            "hp cutoff=132",
+            "lp cutoff=4900",
+            "reverb kind=chamber decay=1.45s mix=0.19 predelay=22ms",
+            "gain gain=1.5dB",
+        ]
+    }
+
+
+def lantern():
+    # The beat becomes a bass melody. Capture a fresh B every six beats.
+    # Four varispeed heads play Coin from it. Flip the middle contour.
+    lines = []
+    for bar in range(3):
+        t = NEG + BAR * (bar + 1)
+        for i, tick in enumerate((0, 3, 6, 8)):
+            k = 3 - i if bar == 1 else i
+            at = t + tick / 4
+            last = NEG + 6 * bar
+            pitch = (5, 2, 0, -3)[k]
+            speed = 2 ** (pitch / 12)
+            side = (-1) ** i * 0.42
+            duration = 0.46
+            lines.append(head(at, last, duration, speed, side, 1.75, pitch, fade="12ms"))
+            # Fold the tape at the middle of the bar. Each reversed
+            # note ends as far from the fold as the original began.
+            lines.append(
+                head(
+                    t + BAR - tick / 4 - duration,
+                    last + duration * speed,
+                    duration,
+                    -speed,
+                    -side,
+                    1.36,
+                    pitch,
+                    fade="12ms",
+                )
+            )
+    return {
+        "fx": [
+            "hp cutoff=65",
+            "lp cutoff=155",
+            "lp cutoff=162",
+            {"type": "rollscore", "dry": 0, "gestures": lines},
+            "gain gain=18dB",
+        ]
+    }
+
+
+def develop(lanes):
+    # Keep the downbeat piano and the gong's three against five.
+    # Bring the sub back after two bars, as the glass takes over.
+    for name in (
+        "floor",
+        "pull",
+        "kick",
+        "back",
+        "silver",
+        "brush",
+        "hull",
+        "split",
+        "tongue",
+        "veil",
+        "drop",
+        "reed",
+        "image",
+        "contact",
+        "trace",
+    ):
+        lanes[name][:] = [e for e in lanes[name] if not WIDE <= e[0] < WIDE + 2 * BAR]
+    for name in ("pull", "split", "back", "silver", "brush", "contact"):
+        lanes[name][:] = [e for e in lanes[name] if not WIDE - DELAYS[0] <= e[0] < WIDE]
+    # Hand the glass answer down two octaves. The treble glass arrives
+    # after the low player as the room opens up again.
+    for i, (note, distance) in enumerate(zip(LEFT, DELAYS, strict=True)):
+        bass = note[:-1] + str(int(note[-1]) - 2)
+        lanes["develop"].append((WIDE + distance, bass, 1.61, 0.75 + 0.05 * i))
+        lanes["mirror"].append((WIDE + 2 * BAR + distance, note, 1.42, 0.64 - 0.04 * i))
+
+
 def build_song():
     lanes = defaultdict(list)
     freeze = []
@@ -78,10 +201,11 @@ def build_song():
                 # downbeat of Ghost. Stretch the same mirror across the return.
                 if section in ("ghost", "after") and not (row or j):
                     unit = 1 if section == "ghost" else 2
-                    for i, pitch in enumerate(("F#4", "E4", "B3", "C#4")):
-                        delta = (3.5 - i) * unit
+                    for i, pitch in enumerate(LEFT):
+                        delta = DELAYS[i] * unit / 2
                         play("source", t - delta, pitch, 0.61 * unit, 0.69 - 0.04 * i)
-                        play("mirror", t + delta, pitch, 0.78 * unit, 0.54 + 0.04 * i)
+                        if section == "ghost":
+                            play("mirror", t + delta, pitch, 0.78, 0.54 + 0.04 * i)
                 suspended = section == "ghost" and not (row or j)
                 drums = bright or (section in ("ghost", "after") and not suspended)
                 last = j == LENGTH - 1 and row == count - 1
@@ -210,6 +334,7 @@ def build_song():
                         play("contact", t + off, note, 0.133, 0.5)
                 bar += 1
     assert bar * BAR == END
+    develop(lanes)
     tracks = []
 
     def part(name, patch, gain, pan=0, wet=None, fx=(), auto=None):
@@ -268,6 +393,7 @@ def build_song():
     part("reed", "nias-druri", 4, -0.17, -12, ["hp cutoff=126", "lp cutoff=2550"])
     part("contact", "granular-dx-cloud", -10, 0.21, -15, ["hp cutoff=410", "lp cutoff=5300"])
     part("bronze", "nias-aramba", -9, -0.23, -11, ["hp cutoff=135", "lp cutoff=3300"])
+    tracks[-1]["sends"]["lantern"] = "0dB"
     part("hull", "yami-tatala", -6, 0.19, -16, ["hp cutoff=85"])
     part("tongue", "nias-faritia", -8, 0.37, -14, ["hp cutoff=270", "lp cutoff=5500"])
     part("split", "yami-vakong", 1, -0.25, -15, ["hp cutoff=255"])
@@ -307,6 +433,8 @@ def build_song():
         {"swirl": aperture},
     )
     part("source", "bar-vibe", -13, -0.45, -11, ["hp cutoff=220", "lp cutoff=3550"])
+    tracks[-1]["sends"]["lens"] = "0dB"
+    part("develop", "piano-felt", -9.5, 0.07, -11, ["hp cutoff=38", "lp cutoff=2850"])
     part(
         "mirror",
         "bellows-air-cristal_bowed",
@@ -316,6 +444,11 @@ def build_song():
         ["hp cutoff=210", "lp cutoff=2900"],
         {"bow": aperture},
     )
+    # Move the bowed glass further right as it takes back the phrase.
+    tracks[-1]["auto"]["dusk"] = {
+        "points": [["0b", 0], [f"{WIDE}b", 0], [f"{WIDE + 2 * BAR}b", 1], [f"{WIDE + 4 * BAR}b", 0]]
+    }
+    tracks[-1]["pan"] = ride("dusk", 0.45, 0.35)
     assert not lanes
     return {
         "meta": {
@@ -330,7 +463,9 @@ def build_song():
         "ceiling": "-1.2dB",
         "tail": "4s",
         "buses": {
-            "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]}
+            "lens": lens(),
+            "lantern": lantern(),
+            "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]},
         },
         "tracks": tracks,
         "master": {
@@ -339,6 +474,7 @@ def build_song():
                 "filter kind=lowshelf cutoff=90Hz gain=3.1dB",
                 "filter kind=peak cutoff=221Hz q=1.25 gain=-6.3dB",
                 "filter kind=peak cutoff=730Hz q=1.13 gain=-0.5dB",
+                "width width=1.16 mono_below=132",
                 "gain gain=10.5dB",
                 "limiter ceiling=-1.3dB release=120ms",
             ]
