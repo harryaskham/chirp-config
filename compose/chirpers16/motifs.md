@@ -24,6 +24,25 @@ a beat late. At 3:32 the electric piano stacks A4 F#4 E4 C#4 B3 on a B bass; the
 missing B4 arrives at 3:36.75 over D. A possible hinge for the closer: pull the
 chord back into five separate falling notes.
 
+## 02 · Up the Downpipe · v1
+
+**Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
+4/4, D into B minor. Turn the first track's rain upside down, then let the last
+nine bars turn into six bars of The Tidemark's 84 bpm 3/4 without changing tempo.
+
+**Up the downpipe.** Mirror the opener's −3, −2, −3, −2 semitones as B1 D2 E2
+G2 A2 in the sub. Strike at ticks 0, 18, 42, 60, 78 (24 per quarter). Just before
+the two big edits the drums stop and the climb escapes into the glass, then the
+reed, in shrinking gaps of 15, 12, 9, 6 ticks. The D returns above the B in each.
+
+**Current.** Seven sixteenths split 3+2+2. A glass ping and a wooden bow trade
+the strong note every seven bars. Let the sparks thin out until the air is all
+that marks the cycle. Underneath, cut a backbeat into half-time, five-hit flurries
+and a single beat of four, six or eight stitches. The rim follows the seven.
+
+**Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
+bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
+
 ## 03 · The Tidemark · v1
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
