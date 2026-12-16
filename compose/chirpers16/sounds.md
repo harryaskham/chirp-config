@@ -1,6 +1,6 @@
 # The Rain Index: sound bank
 
-## 01 · A Drop Out of Place · v5
+## 01 · A Drop Out of Place · v6
 
 **The strip.** Make a two-second song inside the song. Leave the first
 half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
@@ -55,6 +55,29 @@ is a little low against the bell. Ease the kick and bass back
 5 dB as each note comes up, then put them back for the tap.
 Try passing twice as many clicks. The B drops out. It was
 harmonic 27, the odd number in the row.
+
+**Prism · v6.** Play a nine-beat chord. No repeat attacks.
+Give each pitch fifteen strings, the middle one in tune and seven
+each side spaced 8/35 Hz apart. They gain one turn on their neighbour
+in 4.375 seconds. For a note due two seconds in, wind each string back
+16/35 of a turn from its neighbour. They come into phase there. Weight
+the strings 1 2 3 4 5 6 7 8 7 6 5 4 3 2 1 to soften the gaps.
+
+Start seven banks in the middle. Space their swells 625 ms apart.
+Add a brighter mode that peaks a little ahead. Bend its starting
+phases into a parabola, changing the bend's sign on alternate notes.
+A second clock runs seven times as fast: three banks around B5,
+its near octave and a high glass mode. The 1.6 Hz spacing makes the
+tap come back every 625 ms without hitting the key again.
+
+For the slow line, space five swells 875 ms apart. Turn all their
+strings half a turn in the right ear. Print left and right separately
+and pan the readers, not the sources: the sample layer folds each
+source to mono. Take a little plate and fade the return before B4.
+
+Reverse the starting phases to play both tunes backwards. Double
+the spacing of the strings to get fourteen against ten. Line up
+the phases instead and the two tunes shrink to the ends of the chord.
 
 ## 02 · Up the Downpipe · v5
 

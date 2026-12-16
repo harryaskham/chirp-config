@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v5
+## 01 · A Drop Out of Place · v6
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -73,6 +73,20 @@ to the top of the chord three quarters of a beat later. End with A4 F#4 E4 D4.
 **Pool.** At 3:32 the electric piano stacks A4 F#4 E4 C#4 B3 on a B bass. The
 missing B4 arrives at 3:36.75 over D and starts the next song. Track 10 takes
 the chord apart again.
+
+**Two ways out · v6.** Stay on that electric piano chord. At 3:32
+the whole stack starts to ring in stereo. Subtract right from left
+and the five notes of the chord come out in order. Add the channels
+and the song changes. Now it's the first seven pings of Up the
+Downpipe with a little B5 tap before each one.
+
+    Centre     F#4  A4  C#5  D5  F#4  F#4  A4    every 625 ms
+    Sides        A4     F#4  E4      C#4   B3    every 875 ms
+
+The slower five belong to the opener. The faster seven already
+keep the next song's time: seven sixteenths at 168 bpm fit into
+five here. The two lines cross at 3:34.25 on D5 and E4. Let them
+run out. Leave the missing B4 to the drop at 3:36.75.
 
 ## 02 · Up the Downpipe · v5
 

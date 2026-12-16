@@ -410,6 +410,64 @@ def thread(tines):
     return {"spindle": source, "answer": answer, "spokes": spokes}
 
 
+STACK = END - SHEET + BAR
+CENTRE = STACK + 4.5
+HORIZON = 5 * STEP
+NEXT_GLASS = ("F#4", "A4", "C#5", "D5", "F#4", "F#4", "A4")
+
+
+def facets(hand):
+    tracks = []
+
+    # Wind each string back by the phase it will gain on its neighbour.
+    # Triangular weights give the squared sinc shape of each swell.
+    # Lean the edge modes alternately up and down into the body.
+    def comb(name, pitch, hz, focus, period, level, bend=0):
+        layers = []
+        for k in range(-7, 8):
+            f = hz + k * BPM / (60 * period)
+            phase = (0.5 if hand == "image" else 0) - k * focus / period + bend * k * k
+            layers.append(
+                {"fixed": round(f, 9), "phase": round(phase % 1, 9), "level": (8 - abs(k)) / 64}
+            )
+        tracks.append(
+            {
+                "name": name,
+                "score": f"{pitch}/9b@0.85",
+                "gain": f"{level}dB",
+                "patch": {
+                    "synth": {"layers": layers, "amp": "25ms 0s 1 18ms"},
+                    "play": {"gate": 1},
+                },
+            }
+        )
+
+    east = hand == "east"
+    pitches = NEXT_GLASS if east else tuple(lower(p) for p in FALL)
+    semis = {"A4": 0, "F#4": -3, "C#5": 4, "D5": 5, "E4": -5, "C#4": -8, "B3": -10}
+    for i, pitch in enumerate(pitches):
+        focus = CENTRE - STACK + (i - len(pitches) // 2) * HORIZON / len(pitches)
+        f = 440 * 2 ** (semis[pitch] / 12)
+        comb(f"pane{i}", pitch, f, focus, HORIZON, 0)
+        comb(
+            f"edge{i}",
+            pitch,
+            f * (3.01 if east else 2.003),
+            focus - 0.14,
+            HORIZON,
+            -14 if east else -11,
+            0.006 * (-1) ** i,
+        )
+    if east:
+        # One pin beating seven times. Anticipate the centre by 40 ms.
+        step = HORIZON / len(pitches)
+        for j, (partial, power) in enumerate(((1, -9), (2.006, -10), (4.31, -13))):
+            comb(
+                f"pin{j}", "B5", 440 * 2 ** (14 / 12) * partial, CENTRE - STACK - 0.08, step, power
+            )
+    return {"tempo": BPM, "tail": "0s", "event_stable": True, "tracks": tracks}
+
+
 def build_song():
     lanes = defaultdict(list)
     sweep = []
@@ -773,6 +831,34 @@ def build_song():
         auto=speed,
     )
     spindle = thread(tracks[-1])
+    for tr in tracks:
+        if tr["name"] in ("keys", "water"):
+            tr.setdefault("auto", {})["ebbout"] = lane(
+                [(0, 0), (STACK, 0), (STACK + 0.56, 1), (STACK + 8, 1), (STACK + 9, 0)]
+            )
+            tr.setdefault("fx", []).append(
+                {
+                    "type": "gain",
+                    "gain": ride("auto.ebbout", "0dB", -7 if tr["name"] == "water" else -10),
+                }
+            )
+    # Keep the two reflected copies separate through sampling. Each
+    # embedded score renders to mono, so put the split on the reader.
+    for hand, gain in (("east", -10), ("west", -20)):
+        play(hand, STACK, "C4", 9, 0.85)
+        chord = {
+            "synth": {
+                "layers": [
+                    {"type": "sample", "song": src, "root": "C4", "pan": pan}
+                    for src, pan in (
+                        [("east", 0)] if hand == "east" else [("west", -1), ("image", 1)]
+                    )
+                ],
+                "amp": "8ms 0s 1 10ms",
+            },
+            "play": {"gate": 1},
+        }
+        track(hand, chord, gain, out="prism")
     # Let the low voice answer between the taps of the wheel.
     for tr in tracks:
         if tr["name"] in ("kick", "bass", "water"):
@@ -795,9 +881,17 @@ def build_song():
         "event_stable": True,
         "ceiling": "-1.2dB",
         "tail": "2s",
-        "songs": {"strip": matrix()},
+        "songs": {"strip": matrix(), **{s: facets(s) for s in ("east", "west", "image")}},
         "buses": {
             **spindle,
+            "prism": {
+                "auto": {"fade": lane([(0, 0), (STACK + 8.46, 0), (STACK + 8.93, 1)])},
+                "fx": [
+                    "hp cutoff=170",
+                    "reverb kind=plate decay=.31s mix=.075 predelay=9ms",
+                    {"type": "gain", "gain": ride("auto.fade", "0dB", -72)},
+                ],
+            },
             "canopy": {
                 "fx": [
                     "hp cutoff=110",
