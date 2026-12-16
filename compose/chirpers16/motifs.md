@@ -289,7 +289,7 @@ slips a quarter beat later with each of the first three answers. Give
 the time back over the next three. On the last E and A at 3:22.14
 give the bow back to the tape.
 
-## 04 · Coin-Op Weather · v6
+## 04 · Coin-Op Weather · v7
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -364,6 +364,17 @@ knock it flat and the last one starts the refund.
 **Refund.** At 3:08.57 keep two of the six springs. Play E2 C2 B1 G1,
 answering each note an octave up. Turn it round: G Bb C G, high then low.
 In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
+
+**Three folds · v7.** At 2:17.14 take the canary's button line on a bandoneón.
+Give it space between the pulls. At 2:24.76 let the last long A stay in the
+machine. When the piano takes the tune an octave down, the A comes back as
+three notes at once.
+
+Make four turns of the eleven teeth. A C E, G B D, E G B, D F# A. The teeth
+still go 3+3+2+3. At each step let a different voice go first. Start together,
+open the fan to a third of a beat between the outside voices and close it
+again. In eleven beats the fan has come home, a beat ahead of the next bar.
+Leave the pulse in charge of the next E.
 
 ## 05 · Umbrella Exchange · v7
 

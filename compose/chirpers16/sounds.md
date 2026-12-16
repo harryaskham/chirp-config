@@ -301,7 +301,7 @@ its compressor from the bow, open up the top and lengthen the decay
 on release. Ride its return up 0.19, 0.44, 0.69, 0.69, 0.44 and
 0.19 beats after the ends of the six answers.
 
-## 04 · Coin-Op Weather · v6
+## 04 · Coin-Op Weather · v7
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -385,6 +385,23 @@ through each note to lose the odd harmonics. Reverse that motion for the
 second eleven beats. Mute either pin to keep the low octave throughout.
 As the kick lands, give both pins a little more body around 106 Hz
 and cut the box sound at 350 Hz. Ease out of both moves after 22 beats.
+
+**Three folds · v7.** Play the right hand on a single free reed. Let a softer
+octave speak underneath. A button taps a short bar, with the noise of leather
+under the tap. Follow the distance between buttons and keep a running count
+of the air used. Reverse before the folds run out. On a close pair of notes
+the closing valve leaves enough pressure to start the next reed early in its
+swell. Give the player a fresh grip after a long rest.
+
+Send two short reflections across the case at 11.3 and 21.9 ms. Hold down a
+third, darker return from a plate while the player is pushing. Lift the return
+and open the top of the decay in the gaps.
+
+For the chord, take three pieces of the same A, starting a little farther in
+on every stroke of 3+3+2+3. Keep the tape moving at one speed. Change pitch
+inside each pair of overlapping grains. Flip the pan on alternate turns.
+Let the piano duck the chord but lean into the second and eighth strokes
+so they still answer it.
 
 ## 05 · Umbrella Exchange · v7
 

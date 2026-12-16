@@ -582,6 +582,265 @@ def payout(pickups, tin, returns):
     }
 
 
+def squeeze_patch():
+    def brass(chamber, level, sag, air, valve):
+        return {
+            "type": "reed",
+            "level": level,
+            "reed": {
+                "chamber": chamber,
+                "ranks": "single",
+                "bellows": ride("wind", 0.78, 1),
+                "bright": ride("shutter", 0.52, 1),
+                "bite": ride("edge", 0.48, 1),
+                "air": air,
+                "valve": valve,
+                "sag": sag,
+            },
+        }
+
+    return {
+        "fx": ["gain gain=4.39dB"],
+        "synth": {
+            "amp": "a=7ms d=340ms s=.77 r=119ms",
+            "layers": [
+                brass("bandoneon", ride("palm", "0dB", 12), 19, 0.41, 0.47),
+                {
+                    **brass("accordion", ride("heel", "-16dB", 13), 31, 0.12, 0.09),
+                    "semi": -12,
+                    "cents": -3,
+                },
+                {
+                    "type": "modal",
+                    "modes": "bar",
+                    "semi": -10.4,
+                    "decay": "46ms",
+                    "bright": 0.33,
+                    "strike": 0.44,
+                    "level": ride("key", "-22dB", 24),
+                },
+                {"type": "noise", "color": "brown", "level": ride("hide", "-39dB", 28)},
+            ],
+        },
+    }
+
+
+def concertina(rows, prior=None, reset=False):
+    location = {"D4": 0, "E4": 1, "F#4": 3, "G4": 2, "A4": 5, "B4": 4, "C5": 6, "D5": 8}
+    points = []
+    stop = 0
+    stored = 0.0
+    extension = 0.41
+    direction = 1
+    index = 0
+    for j, (tick, n, length, velocity) in enumerate(rows):
+        a = tick / BEAT
+        d = length / BEAT
+        rest = a - stop
+        stop = a + d
+        if rest > 2.1 or reset:
+            stored = 0.0
+            extension = 0.41
+            direction = 1
+            index = location[n]
+        # Change stroke before running out of room. Leave the hand on the grille.
+        expense = (0.11 + 0.18 * d) * velocity
+        turn = not 0.06 < extension + direction * expense < 0.94
+        if turn:
+            direction = -direction
+        distance = abs(index - location[n])
+        index = location[n]
+        carry = stored * math.exp(-rest * 60 / BPM / 1.85)
+        grip = 0.76 + 0.32 * carry - 0.024 * turn - 0.006 * distance
+        body = 0.73 + 0.14 * velocity + 0.035 * direction - 0.09 * abs(extension - 0.5)
+        attack = 0.39 + 0.52 * carry - 0.044 * turn + 0.19 * (rest > 2.1)
+        hole = 0.45 + 0.21 * direction + 0.1 * (extension - 0.5)
+
+        def put(t, p, b, h, v, f, k, r, a=a):
+            points.append((a + t, p - 0.78, b - 0.48, h - 0.52, v, f, k, r))
+
+        for t in (-0.058, 0.012):
+            put(
+                t,
+                grip,
+                0.47 + 0.42 * carry,
+                hole,
+                attack,
+                0.13 * direction,
+                0.37 * carry + 0.014 * distance,
+                0.47 * carry,
+            )
+        put(
+            0.065,
+            grip + 0.027,
+            0.54 + 0.28 * carry,
+            hole + 0.06,
+            0.84 * attack,
+            0.09 * direction,
+            0.13,
+            0.22,
+        )
+        put(
+            0.143,
+            0.53 * body + 0.47 * grip,
+            0.49 + 0.09 * direction,
+            hole + 0.1,
+            0.42 * attack,
+            0.034,
+            -0.25,
+            0.015,
+        )
+        for k in range(1, 9):
+            u = k / 8
+            t = 0.143 + u * (d - 0.19)
+            tremor = 0.028 * math.sin(2 * math.pi * t * (4.2 + extension) * 60 / BPM) * u
+            arch = math.sin(math.pi * u)
+            put(
+                t,
+                body + 0.058 * arch - 0.18 * u**4 + tremor,
+                0.29 + 0.25 * arch + 0.12 * direction,
+                hole + 0.15 * arch - 0.1 * u,
+                0.064 * arch - 0.09 * u + tremor,
+                0.17 * arch - 0.07 * direction,
+                -0.78,
+                -0.44 + 0.13 * arch,
+            )
+        put(d + 0.02, 0.41, 0.16, hole * 0.42, -0.16, -0.14, -0.38, 0.28 if turn else 0.04)
+        put(d + 0.12, 0.18, 0.08, 0.16, -0.39, -0.44, -0.73, -0.58)
+        closure = velocity * (0.08 if j == prior else 1.0)
+        stored = (0.54 + 0.14 * direction + 0.12 * extension + 0.14 * carry) * closure
+        extension += direction * expense
+    return {
+        name: {"points": [[f"{r[0]:.8f}b", round(r[i], 7)] for r in points]}
+        for i, name in enumerate(("wind", "edge", "shutter", "palm", "heel", "key", "hide"), 1)
+    }
+
+
+def organ(still=False):
+    # The A from the last bar before the piano. Fold its sustain into eleven beats.
+    # Am, G, Em, D. Three voices tilt out of a chord and back on the fourth lap.
+    source = 7 * ROW / BEAT - BAR / BEAT
+    chords = ((0, 3, 7), (-2, 2, 5), (-5, -2, 2), (-7, -3, 0))
+    out = []
+    for j in range(len(chords) * len(STRIDE)):
+        bar, step = divmod(j, 4)
+        base = source + 4 + (bar * TEETH + sum(STRIDE[:step])) / 4
+        for i, pitch in enumerate(chords[bar]):
+            slot = (i + step) % 3
+            slip = (min(j, 15 - j) / 7) * slot * 0.17
+            out.append(
+                {
+                    "at": f"{base + (0 if still else slip):.8f}b",
+                    "from": f"{source + 0.38 + 0.27 * i + 0.083 * step:.8f}b",
+                    "len": "0.32b",
+                    "speed": 1,
+                    "pitch": pitch,
+                    "pan": (-0.69, 0.13, 0.76)[i] * (-1) ** bar,
+                    "tone": 0.71 + 0.1 * i,
+                    # Lean into the two teeth under the piano's C and A.
+                    "level": (0.91, 1.13, 1.34)[slot] * {1: 1.85, 7: 2.93}.get(j, 1),
+                    "fade": ".032b",
+                }
+            )
+    return sorted(out, key=lambda x: x["at"])
+
+
+def shutters(rows, tracks, returns):
+    # Keep the old pulse on its own track. Catch its line on a second manual.
+    def lane(points):
+        return {"points": [[f"{b:.8f}b", v] for b, v in points]}
+
+    pulse = next(t for t in tracks if t["name"] == "canary")
+    pulse.setdefault("auto", {})["swap"] = lane(
+        [(0, 0), (287, 0), (287.8, 1), (323.97, 1), (324, 0)]
+    )
+    pulse["fx"].append({"type": "gain", "gain": ride("swap", "0dB", -110)})
+    tracks.append(
+        {
+            "name": "sigh",
+            "patch": squeeze_patch(),
+            "score": score(rows),
+            "auto": concertina(rows),
+            "gain": pulse["gain"],
+            "pan": pulse["pan"],
+            "out": "case",
+            "sends": {"oak": "-2dB", "zinc": "-3dB", "vault": "-2dB", "fan": "0dB"},
+        }
+    )
+    throw = []
+    air = []
+    for j, (tick, _, length, _) in enumerate(rows):
+        a = tick / BEAT
+        end = a + length / BEAT
+        nxt = rows[j + 1][0] / BEAT if j + 1 < len(rows) else 325
+        gap = nxt - end
+        extent = 1 if gap > 0.47 else 0.31
+        throw.extend(
+            [
+                (a - 0.048, 0),
+                (end - 0.034, 0),
+                (end + min(0.13, 0.45 * gap), extent),
+                (end + min(0.79, 0.68 * gap), 0.76 * extent),
+            ]
+        )
+        air.extend([(a - 0.048, 0.19), (end, 0.36 * extent), (end + min(0.63, 0.64 * gap), extent)])
+    throw.append((325, 0))
+    air.append((325, 0.14))
+
+    def wall(ms, pan, hz):
+        return {
+            "gain": "-9dB",
+            "pan": pan,
+            "fx": [
+                "width width=0",
+                "hp cutoff=176",
+                f"delay time={ms}ms feedback=.07 tone={hz} mix=1",
+            ],
+        }
+
+    returns.update(
+        {
+            "case": {
+                "gain": "2dB",
+                "fx": [
+                    "hp cutoff=134",
+                    "lp cutoff=6220",
+                    "filter kind=peak cutoff=1130Hz q=1.24 gain=-2dB",
+                    "compressor threshold=-28dB ratio=1.8 attack=17ms release=76ms",
+                ],
+            },
+            "oak": wall(11.3, 0.74, 2650),
+            "zinc": wall(21.9, -0.86, 4900),
+            "vault": {
+                "auto": {"vent": lane(air), "spill": lane(throw)},
+                "gain": ride("spill", "-17dB", 21),
+                "fx": [
+                    "hp cutoff=270",
+                    {
+                        "type": "plate",
+                        "kind": "lex224",
+                        "mix": 1,
+                        "decay": ride("vent", 0.21, 0.5),
+                        "damp": ride("vent", 0.78, -0.48),
+                        "spread": 0.92,
+                    },
+                    "compressor key=case threshold=-45dB ratio=8 attack=1ms release=71ms",
+                ],
+            },
+            "fan": {
+                "gain": "3dB",
+                "fx": [
+                    "width width=0",
+                    {"type": "rollscore", "dry": 0, "gestures": organ()},
+                    "hp cutoff=203",
+                    "reverb kind=chamber decay=.42s mix=.23 predelay=15ms",
+                    "compressor key=tape threshold=-36dB ratio=4 attack=2ms release=68ms",
+                ],
+            },
+        }
+    )
+
+
 def build():
     lanes = defaultdict(list)
     for row, section in enumerate(ROWS):
@@ -810,6 +1069,7 @@ def build():
         lanes[name][:] = [e for e in lanes[name] if not REFUND <= e[0] < REFUND + 2 * LAP]
     for name in ("stamp", "copper", "nickel", "token"):
         lanes[name][:] = [e for e in lanes[name] if not DRIVE + 2 * LAP <= e[0] < DRIVE + 3 * LAP]
+    phrase = sorted(e for e in lanes["canary"] if 288 * BEAT <= e[0] < 324 * BEAT)
     tracks = []
 
     def track(name, patch, gain, pan=0, send=None, fx=()):
@@ -1105,6 +1365,7 @@ def build():
     returns = throat(edge)
     bellows(by_name["tape"], returns)
     payout(pickups, by_name["tin"], returns)
+    shutters(phrase, tracks, returns)
     assert not lanes
     return {
         "meta": {
