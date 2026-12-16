@@ -1,0 +1,131 @@
+{
+ "fx": [
+  {
+   "gain": "-1.51dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "8ms",
+   "d": "320ms",
+   "r": "170ms",
+   "s": 0.84
+  },
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "auto.force"
+      }
+     ],
+     "value": "-7dB"
+    },
+    "type": "upright",
+    "upright": {
+     "bend": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.slide"
+       }
+      ],
+      "value": 0
+     },
+     "body": 0.72,
+     "bow": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.hair"
+       }
+      ],
+      "value": 0.08
+     },
+     "bright": 0.79,
+     "slap": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.snap"
+       }
+      ],
+      "value": 0.21
+     },
+     "spread": 0.26,
+     "sustain": 0.78
+    }
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 10.0,
+       "src": "auto.core"
+      }
+     ],
+     "value": "-1.5dB"
+    }
+   },
+   {
+    "bright": 0.16,
+    "decay": "65ms",
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "auto.knock"
+      }
+     ],
+     "value": "-20dB"
+    },
+    "modes": "bar",
+    "semi": 12,
+    "type": "modal"
+   },
+   {
+    "color": "brown",
+    "level": {
+     "mod": [
+      {
+       "amount": 18.0,
+       "src": "auto.skin"
+      }
+     ],
+     "value": "-33dB"
+    },
+    "type": "noise"
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "auto.force"
+      }
+     ],
+     "value": "-14dB"
+    },
+    "ratio": 3.002
+   },
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 8.0,
+       "src": "auto.core"
+      }
+     ],
+     "value": "-9dB"
+    },
+    "ratio": 2.0004
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (16 Dec 2026) from One Stair Missing v8 (track maple): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`core`, `force`, `hair`, `knock`, `skin`, `slide`, `snap`): give the track that plays it `auto: {core: \u2026}`, as the song does."
+}

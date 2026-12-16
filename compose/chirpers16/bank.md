@@ -30,6 +30,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `coin-op-weather-four` | Coin-Op Weather v3 (track four) | One fixed-phase tooth of the low spring. |
 | `coin-op-weather-near` | Coin-Op Weather v3 (track near) | One fixed-phase tooth of the low spring. |
 | `coin-op-weather-round` | Coin-Op Weather v1 (track round) | Round bass under the syncopated spring. |
+| `coin-op-weather-sigh` | Coin-Op Weather v7 (track sigh) |  |
 | `coin-op-weather-three` | Coin-Op Weather v3 (track three) | One fixed-phase tooth of the low spring. |
 | `coin-op-weather-tread` | Coin-Op Weather v1 (track tread) | Rubber kick with a pitch kink and a short papery click. |
 | `coin-op-weather-two` | Coin-Op Weather v3 (track two) | One fixed-phase tooth of the low spring. |
@@ -39,6 +40,7 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `one-stair-missing-jack` | One Stair Missing v7 (track jack) |  |
 | `one-stair-missing-knock` | One Stair Missing v1 (track knock) | Middle Belt Nigeria Tiv giant mahogany ceremonial slit-log drum (type: tiv). |
 | `one-stair-missing-lever` | One Stair Missing v7 (track lever) |  |
+| `one-stair-missing-maple` | One Stair Missing v8 (track maple) |  |
 | `one-stair-missing-ribbon` | One Stair Missing v1 (track ribbon) |  |
 | `pascal-in-the-gutters-branch` | Pascal in the Gutters v3 (track branch) |  |
 | `pascal-in-the-gutters-floor` | Pascal in the Gutters v1 (track floor) |  |

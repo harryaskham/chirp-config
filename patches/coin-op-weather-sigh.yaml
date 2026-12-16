@@ -1,0 +1,146 @@
+{
+ "fx": [
+  {
+   "gain": "4.39dB",
+   "type": "gain"
+  }
+ ],
+ "play": {
+  "event_stable": true
+ },
+ "synth": {
+  "amp": {
+   "a": "7ms",
+   "d": "340ms",
+   "r": "119ms",
+   "s": 0.77
+  },
+  "layers": [
+   {
+    "level": {
+     "mod": [
+      {
+       "amount": 12.0,
+       "src": "auto.palm"
+      }
+     ],
+     "value": "0dB"
+    },
+    "reed": {
+     "air": 0.41,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.wind"
+       }
+      ],
+      "value": 0.78
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.edge"
+       }
+      ],
+      "value": 0.48
+     },
+     "bright": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.shutter"
+       }
+      ],
+      "value": 0.52
+     },
+     "chamber": "bandoneon",
+     "ranks": "single",
+     "sag": 19.0,
+     "valve": 0.47
+    },
+    "type": "reed"
+   },
+   {
+    "cents": -3.0,
+    "level": {
+     "mod": [
+      {
+       "amount": 13.0,
+       "src": "auto.heel"
+      }
+     ],
+     "value": "-16dB"
+    },
+    "reed": {
+     "air": 0.12,
+     "bellows": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.wind"
+       }
+      ],
+      "value": 0.78
+     },
+     "bite": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.edge"
+       }
+      ],
+      "value": 0.48
+     },
+     "bright": {
+      "mod": [
+       {
+        "amount": 1.0,
+        "src": "auto.shutter"
+       }
+      ],
+      "value": 0.52
+     },
+     "chamber": "accordion",
+     "ranks": "single",
+     "sag": 31.0,
+     "valve": 0.09
+    },
+    "semi": -12,
+    "type": "reed"
+   },
+   {
+    "bright": 0.33,
+    "decay": "46ms",
+    "level": {
+     "mod": [
+      {
+       "amount": 24.0,
+       "src": "auto.key"
+      }
+     ],
+     "value": "-22dB"
+    },
+    "modes": "bar",
+    "semi": -10.4,
+    "strike": 0.44,
+    "type": "modal"
+   },
+   {
+    "color": "brown",
+    "level": {
+     "mod": [
+      {
+       "amount": 28.0,
+       "src": "auto.hide"
+      }
+     ],
+     "value": "-39dB"
+    },
+    "type": "noise"
+   }
+  ]
+ },
+ "about": "BANKED by tools/patchbank.py (16 Dec 2026) from Coin-Op Weather v7 (track sigh): every extends and override resolved, so it stands by itself. IT READS THE TRACK'S AUTOMATION (`edge`, `heel`, `hide`, `key`, `palm`, `shutter`, `wind`): give the track that plays it `auto: {edge: \u2026}`, as the song does."
+}
