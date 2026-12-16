@@ -568,7 +568,7 @@ twelve notes in one bar, back in order and two octaves up. The last
 A6 drops into the A4 on the downbeat. Leave the rush of sixteen hits
 to the original pair of hands and the five notes of the glass climb.
 
-## 08 · One Stair Missing · v6
+## 08 · One Stair Missing · v7
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -645,6 +645,14 @@ five on both lines together.
 At 3:30 the thumb misses the rail. Leave that step to the piano.
 Turn the tape over and let the E cross from left to right for its
 three pulses. The thumb catches the next F#.
+
+**The second hammer · v7.** At 1:20 the lower hand leaves C# for B.
+Hold the upper E in the ear, but strike it again. Each hand gets
+a different weight from the last chord. Repeat the eight bars
+after a bar without piano. At 2:26.76 start the next flight with the
+same G# and B twice. Let the echo lean towards the second pair.
+Do it again with A and E. On the last A and D# let the room take
+over from both hands. At 2:40 give the beat back to the tine.
 
 ## 09 · The Negative of Rain · v6
 

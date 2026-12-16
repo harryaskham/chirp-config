@@ -530,6 +530,200 @@ def inlay(tracks, lost):
     return relay
 
 
+def wire_hz(k):
+    step = {"G#3": -13, "A3": -12, "B3": -10, "C4": -9, "C#4": -8, "D#4": -6, "E4": -5, "F#4": -3}
+    return 440 * 2 ** (step[k] / 12)
+
+
+def pressure(notes, hand, carry=True):
+    # Keep the fundamental and next mode at the hammer, not the released voice's gain.
+    # A note held by the other finger also sets the bridge in motion.
+    motion = {}
+    out = []
+    for at, keys, dur, vel in notes:
+        now = at / (BPM / 60)
+        key = keys.split(",")[hand]
+        f = wire_hz(key)
+        speed = 0.0
+        energy = 0.0
+        for k, (last, v, length) in motion.items():
+            dt = now - last
+            ring = v * math.exp(-dt * 1.24 - max(0, dt - length) * 1.12)
+            if ring < 0.001:
+                continue
+            phase = math.tau * wire_hz(k) * dt
+            if k == key:
+                speed = ring * (math.cos(phase) + 0.38 * math.cos(phase * 2.003))
+                energy += ring
+            else:
+                # Motion transferred through the bridge, strongest at a shared partial.
+                cents = min(
+                    abs(1200 * math.log2(f * m / (wire_hz(k) * n)))
+                    for m in range(1, 5)
+                    for n in range(1, 5)
+                )
+                energy += ring * (0.12 + 0.43 * math.exp(-cents / 38))
+        rebound = min(1, energy * 6) if carry else 0.0
+        incoming = vel - 0.98 * speed if carry else vel
+        force = max(0.1, min(0.96, incoming * 0.91 + rebound * 0.65))
+        out.append((at, key, dur, vel, force, rebound))
+        for k in keys.split(","):
+            motion[k] = (now, vel, dur / (BPM / 60))
+    return out
+
+
+def action(notes, hand, write, carry=True):
+    # Hard contact drives the wire and opens the lid. On the rebound the key has
+    # less travel. Ease the damper up again as the next hammer gets close.
+    felt = []
+    bite = []
+    lift = []
+    played = []
+    for t, k, d, v, force, r in pressure(notes, hand, carry):
+        played.append((t, k, d, v))
+        felt.extend(
+            [
+                (t - 0.035, force),
+                (t + 0.03, force),
+                (t + 0.25, 0.28 * force),
+                (t + d - 0.03, 0.18 * force),
+            ]
+        )
+        bite.extend(
+            [
+                (t - 0.035, force),
+                (t + 0.025, force),
+                (t + 0.13, 0.34 * force),
+                (t + d, 0.08 * force),
+            ]
+        )
+        lift.extend(
+            [
+                (t - 0.035, 0.76 + 0.20 * r),
+                (t + d - 0.12, 0.85 + 0.12 * r),
+                (t + d + 0.04, 0.18 + 0.55 * r),
+            ]
+        )
+    cloth = {
+        "kind": "felt",
+        "hardness": 0.51,
+        "detune": 0.58,
+        "mech": 0.86,
+        "spread": 0.45,
+        "lid": ride("felt", 0.29, 0.70),
+        "pedal": ride("lift", 0, 1),
+    }
+    wire = {
+        "kind": "dulcimer",
+        "courses": 3,
+        "strike_pos": 0.146,
+        "hardness": 0.45,
+        "detune": 1.85,
+        "damper": 0.72,
+        "mech": 0.39,
+        "decay": 0.67,
+    }
+    patch = {
+        "synth": {
+            "layers": [
+                {"type": "piano", "piano": cloth},
+                {"type": "struck", "struck": wire, "level": ride("bite", "-19dB", 24)},
+            ],
+            "amp": "1ms 0 1 1050ms",
+        }
+    }
+    return {
+        "name": ("jack", "lever")[hand],
+        "patch": patch,
+        "score": write(played),
+        "auto": {
+            "felt": flight_curve(felt),
+            "bite": flight_curve(bite),
+            "lift": flight_curve(lift),
+        },
+        "pan": (-0.16, 0.19)[hand],
+        "gain": "-11dB",
+        "out": "spruce",
+        "fx": [{"type": "filter", "kind": "lp", "cutoff": ride("felt", 1290, 2.48), "q": 0.64}],
+    }
+
+
+def bridge():
+    return {
+        "gain": "-1.4dB",
+        "fx": [
+            "hp cutoff=112",
+            {
+                "type": "sympathetic",
+                "notes": "G#3 A3 B3 C4 C#4 D#4 E4 F#4",
+                "tune_sounding": True,
+                "mix": 0.059,
+                "decay": "2.8s",
+            },
+            "soundboard kind=grand size=0.49 damp=0.41 air=0.47 wood=0.58 spread=0.72 mix=0.013",
+            "lp cutoff=5800",
+        ],
+    }
+
+
+def stairwell(notes):
+    # Two walls, heard across the landing, then through the open stair.
+    walls = {}
+    for name, pan, lag, roof in [("plaster", -0.79, 10.7, 4900), ("lath", 0.87, 23.4, 3280)]:
+        walls[name] = {
+            "pan": pan,
+            "fx": ["hp cutoff=185", f"lp cutoff={roof}", f"delay time={lag}ms feedback=0 mix=1"],
+        }
+    send = []
+    openings = []
+    for i, (t, _, d, _) in enumerate(notes):
+        release = t + d
+        end = i == len(notes) - 1 or notes[i + 1][0] - t > 4.1
+        rise = 1 if end else 0.44 if notes[i + 1][1] == notes[i][1] else 0.18
+        send.extend(
+            [(t - 0.02, 0), (t + 0.08, rise), (release - 0.54, 0.84 * rise), (release + 0.19, 0)]
+        )
+        openings.extend(
+            [
+                (t - 0.03, 0.12),
+                (t + 0.41, rise),
+                (release + 0.07, rise),
+                (release + 1.59, rise * 0.53),
+            ]
+        )
+    walls["brass"] = {
+        "auto": {"gap": flight_curve(openings)},
+        "fx": [
+            "hp cutoff=245",
+            "lp cutoff=5600",
+            {
+                "type": "plate",
+                "kind": "emt140",
+                "drive": 0.42,
+                "damp": ride("gap", 0.52, -0.29),
+                "decay": ride("gap", 0.16, 0.23),
+                "predelay": 0.044,
+                "spread": 0.88,
+                "mix": 1,
+            },
+            "hp cutoff=258",
+            "lp cutoff=4750",
+            {
+                "type": "compressor",
+                "key": "spruce",
+                "threshold": "-37dB",
+                "ratio": 5,
+                "attack": "1.2ms",
+                "release": "184ms",
+            },
+        ],
+    }
+    body = bridge()
+    body["auto"] = {"throw": flight_curve(send)}
+    body["sends"] = {"plaster": "-15dB", "lath": "-17dB", "brass": ride("throw", "-11dB", 13)}
+    return {"spruce": body, **walls}
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -793,7 +987,18 @@ def build_song():
     )
     part("stab", "analog-juno", -9, 0.18, -16, ["hp cutoff=260", "lp cutoff=2640"])
     part("bed", "juno-pad", -10, -0.06, -13, ["hp cutoff=165", "lp cutoff=2250"])
+    # From the rail and from the hole, let two hammers play the same dyads.
+    # Keep the felt events intact for the electronic reflection at the turn.
+    spans = [(6 * FLIGHT, 8 * FLIGHT), (11 * FLIGHT, 12 * FLIGHT)]
+    touches = sorted(n for n in parts["negative"] if any(a <= n[0] < b for a, b in spans))
     part("negative", "piano-felt", -11, 0.12, -13, ["hp cutoff=155", "lp cutoff=2400"])
+    strip = tracks[-1]
+    strip["auto"] = {
+        "cover": flight_curve(
+            [(0, 0)] + [p for a, b in spans for p in [(a - 0.08, 0), (a, 1), (b, 1), (b + 0.08, 0)]]
+        )
+    }
+    strip["fx"].append({"type": "gain", "gain": ride("cover", "0dB", -120)})
     lead = {
         "synth": {
             "layers": [
@@ -941,6 +1146,7 @@ def build_song():
         }
     )
     assert not parts
+    tracks.extend(action(touches, i, score) for i in range(2))
     return {
         "meta": {
             "title": "One Stair Missing",
@@ -956,6 +1162,7 @@ def build_song():
         "ceiling": "-1.2dB",
         "buses": {
             **inlay(tracks, lost),
+            **stairwell(touches),
             "well": well,
             "cellar": cellar,
             "echo": live_chords(),

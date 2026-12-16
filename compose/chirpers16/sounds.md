@@ -602,7 +602,7 @@ reading back from 36. Both heads run at −2 and up an octave. Mute the
 first read to lose both turns. Set the three delays equal to hear the
 twelve notes become four chords. Let the chamber follow the heads.
 
-## 08 · One Stair Missing · v6
+## 08 · One Stair Missing · v7
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -696,6 +696,27 @@ through the quiet part of the beat together.
 Route the returning whistle through `porch`. Close it for the E
 and move the felt to its side of the stairs. Leave the harps and
 the three short spring notes in the gap.
+
+**The second hammer · v7.** In two passages replace the sound of
+`negative`, not its written chords. Split the dyads between `jack`
+and `lever`. In `pressure`, estimate how fast the wire is coming
+back towards each hammer from two decaying modes. The other key
+contributes more when low partials coincide. Follow the release
+as well as the strike. This is score memory, not audio feedback.
+
+For a hard contact, bring up three struck wire courses under the
+felt and let more of the top through. Close that filter before
+the damper falls. The two hands meet on `spruce`: open strings
+tuned to these keys, then a grand board at 0.013 mix. At 0.52
+the board all but swallowed the attack in the first bench.
+
+A left wall at 10.7 ms and a darker right one at 23.4 ms precede
+a moving steel plate. Feed the plate harder before a repeat and
+harder again on the way into a gap. Back off the damping and
+lengthen the decay at the same time. Key the compressor from
+the piano, after the plate in the return path. For comparison
+change the sends on `spruce` to `{"shaft": "-13dB"}`. That puts
+the new hands back in the previous hall.
 
 ## 09 · The Negative of Rain · v6
 
