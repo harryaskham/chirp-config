@@ -630,6 +630,258 @@ def helix(ignition):
     }
 
 
+def fast_nylon(events):
+    start = GEAR * SCENE + 4 * BAR
+    return sorted(x for x in events if start <= x[0] < (GEAR + 1) * SCENE)
+
+
+def fret(name):
+    letter = name[:-1]
+    return 12 * (int(name[-1]) + 1) + (
+        "C",
+        "Db",
+        "D",
+        "Eb",
+        "E",
+        "F",
+        "Gb",
+        "G",
+        "Ab",
+        "A",
+        "Bb",
+        "B",
+    ).index(letter)
+
+
+def stroke_patch(high):
+    return {
+        "synth": {
+            "amp": "a=1.5ms d=160ms s=0.84 r=170ms",
+            "pitch": move("bend", 0, 1),
+            "layers": [
+                {
+                    "type": "acguitar",
+                    "acguitar": {
+                        "kind": "blanca",
+                        "pick": 0.87 if high else 0.38,
+                        "sustain": 0.73 if high else 0.81,
+                        "spread": 0.35,
+                        "pickpos": move("bridge", 0.5, 1),
+                        "mute": move("pad", 0.07, 1),
+                        "body": move("wood", 0.72, 1),
+                    },
+                }
+            ],
+        }
+    }
+
+
+def hands(events, reset=False, straight=False):
+    events = fast_nylon(events)
+    assert len(events) == 9
+    parts = []
+    for high, name in enumerate(("flesh", "nail")):
+        last = 0
+        reach = 0
+        fatigue = 0
+        notes = []
+        gestures = []
+        for i, (at, chord, length, velocity) in enumerate(events):
+            strings = chord.split(",")
+            n = strings[high]
+            place = fret(n) - (64 if high else 59)
+            # A wide stretch costs more than moving two fingers in parallel.
+            spread = fret(strings[1]) - fret(strings[0])
+            travel = place - last if i and not reset else 0
+            hand = math.tanh((travel + reach) / 4.7)
+            down = i % 2 == 0
+            lead = down != bool(high)
+            # The old chord onset is the centre of the two contacts.
+            gap = 0.012 + 0.005 * spread + 0.003 * (i % 3)
+            lag = 0 if straight else gap * (0.5 - int(lead))
+            attack = at + lag * Q
+            stop = at + length - Q * (0.12 * fatigue + 0.025 * (not lead) + 0.055 * max(0, hand))
+            accent = velocity + (0.085 if lead else -0.027) - 0.044 * fatigue
+            notes.append((attack, n, stop - attack, accent))
+            pos = 0.59 + (0.086 if high else -0.064) + 0.17 * hand + (0.068 if down else -0.046)
+            # The two delay lines speak sharp here. Keep the little attack glide.
+            trim = 0.152 - 0.004 * (fret(n) - 60)
+            damp = 0.025 + 0.082 * fatigue + 0.026 * abs(hand)
+            height = 0.115 * hand - 0.043 * fatigue
+
+            def row(t, pos, mute, body, offset, gestures=gestures, trim=trim):
+                gestures.append((t / Q, pos - 0.5, mute - 0.07, body - 0.72, offset - trim))
+
+            row(attack - 0.1 * Q, pos, damp, 0.75 - 0.2 * hand, height)
+            row(attack + 0.018 * Q, pos, damp, 0.75 - 0.2 * hand, height)
+            row(attack + 0.088 * Q, pos - 0.073, 0.028, 0.93 - 0.16 * fatigue, 0.41 * height)
+            row(attack + 0.27 * Q, 0.56 + 0.23 * hand, 0.032, 0.72, -0.037 * hand)
+            row(stop - 0.19 * Q, 0.38 + 0.26 * hand, 0.12, 0.62, -0.012 * fatigue)
+            row(stop - 0.041 * Q, 0.5, 0.48 + 0.33 * fatigue, 0.5, -0.073 + 0.042 * hand)
+            row(stop + 0.07 * Q, 0.5, 0.91, 0.36, -0.086)
+            if not reset:
+                reach = 0.38 * reach + 0.46 * travel
+                fatigue = 0.48 * fatigue + 0.25 * abs(hand) + 0.25 * min(1, spread / 5)
+                last = place
+        auto = {
+            lane: {"points": [[f"{r[0]:.9f}b", round(r[j], 7)] for r in gestures]}
+            for j, lane in enumerate(("bridge", "pad", "wood", "bend"), 1)
+        }
+        parts.append(
+            {
+                "name": name,
+                "patch": stroke_patch(high),
+                "gain": "-11.5dB",
+                "pan": 0.33,
+                "score": score(notes),
+                "auto": auto,
+            }
+        )
+    return parts
+
+
+def rainbox(tracks, nylon, events):
+    dyads = fast_nylon(events)
+    first = dyads[0][0] / Q
+    last = dyads[-1][0] / Q
+
+    def lane(points):
+        return {"points": [[f"{t:.9f}b", round(v, 7)] for t, v in points]}
+
+    nylon["auto"]["hands"] = lane(
+        [(0, 0), (first - 0.23, 0), (first - 0.12, 1), (last + 1.04, 1), (last + 1.41, 0)]
+    )
+    nylon["fx"].append({"type": "gain", "gain": move("hands", "0dB", -120)})
+    # Winding up, the pad gets five counts and the nail gets eight.
+    # Unwind in the opposite order. The second delay completes thirteen.
+    pads = [(0, 0)]
+    picks = [(0, 0)]
+    tension = [(0, 0)]
+    throw = [(0, 0)]
+    for i, (tick, _, length, _) in enumerate(dyads):
+        a = tick / Q
+        b = a + length / Q
+        for j, part in enumerate((pads, picks)):
+            part.extend([(a - 0.37, part[-1][1]), (a - 0.11, (i + j) % 2)])
+        tension.extend(
+            [
+                (a - 0.03, 0.08),
+                (a + 0.22, 0.93 if i % 2 else 0.63),
+                (b - 0.14, 0.43),
+                (b + 0.18, 0.11),
+            ]
+        )
+        throw.extend(
+            [
+                (a - 0.10, 0),
+                (a + 0.11, 0.08),
+                (b - 0.4, 0.42),
+                (b - 0.1, 1),
+                (b + 0.28, 0.51),
+                (b + 0.48, 0),
+            ]
+        )
+    # Twice the sub and its double strike in unison with the returning nail.
+    # Leave the kick in place; let the double give way more than the sub.
+    lift = [(0, 0)]
+    for tick, _, _, _ in dyads[1::4]:
+        strike = tick / Q + 5 / 4
+        lift.extend(
+            [(strike - 0.14, 0), (strike - 0.05, 1), (strike + 0.43, 1), (strike + 0.61, 0)]
+        )
+    for tr in tracks:
+        if tr["name"] in ("sump", "rind"):
+            tr.setdefault("auto", {})["lift"] = lane(lift)
+            depth = -5.5 if tr["name"] == "sump" else -7
+            tr.setdefault("fx", []).append({"type": "gain", "gain": move("lift", "0dB", depth)})
+    parts = hands(events)
+    for j, tr in enumerate(parts):
+        tr["out"] = "seat"
+        tr["auto"]["reverse"] = lane((pads, picks)[j])
+        tr["pan"] = (-0.24, 0.31)[j]
+        tr["sends"] = {"five": move("reverse", "-1dB", -79), "eight": move("reverse", "-80dB", 79)}
+        tracks.append(tr)
+
+    def wall(time, pan, hz):
+        return {
+            "gain": "-11dB",
+            "pan": pan,
+            "fx": ["hp cutoff=258", f"delay time={time}ms mix=1 feedback=0.06 tone={hz}"],
+        }
+
+    def blade(n, pan, dest):
+        return {
+            "pan": pan,
+            "gain": "2dB",
+            "out": "corners",
+            "fx": [
+                "width width=0",
+                "hp cutoff=240",
+                f"delay time={n}/16 feedback=0 mix=1 tone=5400",
+            ],
+            "sends": {dest: "0dB"},
+        }
+
+    def latch(n):
+        return {
+            "out": "latch",
+            "fx": ["width width=0", f"delay time={n}/16 feedback=0 mix=1 tone=3600"],
+        }
+
+    return {
+        "seat": {
+            "out": "clutch",
+            "fx": [
+                "hp cutoff=143",
+                "lp cutoff=7600",
+                "filter kind=peak cutoff=760Hz gain=-1.2dB q=1.1",
+            ],
+            "sends": {"screen": "0dB", "mirror": "0dB", "velvet": "0dB"},
+        },
+        "screen": wall(6.7, -0.84, 2970),
+        "mirror": wall(16.2, 0.71, 2120),
+        "velvet": {
+            "auto": {"tension": lane(tension), "toss": lane(throw)},
+            "gain": move("toss", "-12dB", 13),
+            "fx": [
+                "hp cutoff=250",
+                {
+                    "type": "plate",
+                    "kind": "emt140",
+                    "decay": move("tension", 0.14, 0.31),
+                    "damp": move("tension", 0.65, -0.47),
+                    "spread": 0.88,
+                    "mix": 1,
+                },
+                "lp cutoff=5200",
+                "compressor key=seat threshold=-37dB ratio=5 attack=1ms release=115ms",
+            ],
+        },
+        "five": blade(5, -1, "plus8"),
+        "eight": blade(8, 1, "plus5"),
+        # The master narrows the bass with two poles. Compensate the
+        # low-mid side phase on the blades, not on the through signal.
+        "corners": {
+            "fx": [
+                "filter kind=peak cutoff=740Hz q=0.96 gain=3dB",
+                "width width=0.43 mono_below=100 bass_width=1",
+                "width width=2 mono_below=off",
+            ],
+        },
+        "plus8": latch(8),
+        "plus5": latch(5),
+        "latch": {
+            "gain": "-5dB",
+            "fx": [
+                "hp cutoff=172",
+                "spring kind=accutronics decay=0.54 dwell=0.42 drip=0.88 tone=0.74 mix=0.39",
+                "lp cutoff=4100",
+                "width width=0",
+            ],
+        },
+    }
+
+
 def build():
     lanes = defaultdict(list)
     for row, scene in enumerate(SCENES):
@@ -952,6 +1204,7 @@ def build():
             "crush bits=11 rate=18000 mix=0.23",
         ],
     )
+    chords = list(lanes["nylon"])
     track("nylon", "acguitar-blanca", -9, 0.33, -13, ["hp cutoff=250", "lp cutoff=4200"])
     track("sodium", "juno-pad", -13, 0.04, -14, ["hp cutoff=250", "lp cutoff=2500"])
     track("horizon", "bar-vibe", -13, 0.12, -15, ["hp cutoff=294", "lp cutoff=5400"])
@@ -1167,6 +1420,7 @@ def build():
         "ceiling": "-1.2dB",
         "tracks": tracks,
         "buses": {
+            **rainbox(tracks, by_name["nylon"], chords),
             **passage,
             **traffic,
             **ignition,

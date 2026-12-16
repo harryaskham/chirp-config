@@ -409,7 +409,7 @@ of D. Meet on the high D. The horn finishes the arch, then hands A4
 to the left synth. When the arch comes round again at 3:16.92 in
 the dance, the bass has pulled those two Cs back up to pitch.
 
-## 06 · Between Wipes · v6
+## 06 · Between Wipes · v7
 
 **Slot brief.** Wonky glitch-hop at 90 bpm. Bring the umbrella into a car. A
 vibraphone slows down track 5's G4 Bb4 C5 G4. Crushed drums lag behind a warm
@@ -488,6 +488,18 @@ twelve, eleven and ten. The last one is already at the new speed.
 At 3:17.33 the motor catches the drum. Keep ten fifteenths per step.
 Lose the rasp and let the attacks come earlier. Move from G minor to
 the notes of F Lydian. Cut the E short and give the A to the vibraphone.
+
+**Two fingers · v7.** At 1:21.43 the guitar takes the blades' part.
+Play nine pairs. Alternate the direction of the stroke. Give the low
+note to the pad of the finger and the high one to the nail.
+
+    F  Eb  D  C  Gb  C   Eb  E  C
+    Bb G   F  D  Bb  Eb  G   A  D
+
+Let the first note of each pair come back on the left after five
+sixteenths. Give the other eight, on the right. At thirteen, strike
+the stop in the middle with both notes, still a finger's width
+apart. The last pair reaches the stop inside the underpass.
 
 ## 07 · Pascal in the Gutters · v6
 

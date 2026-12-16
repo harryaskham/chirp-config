@@ -422,7 +422,7 @@ Let the floor, chords, horns, frame and paper dip 12 dB under each
 pass. Keep their room sends. A separate short chamber on the wheel
 lets the new notes follow the old ones back out to the street.
 
-## 06 · Between Wipes · v6
+## 06 · Between Wipes · v7
 
 **Rubber as a mouth.** The noise sweeps on `away` and `back` are also keys
 for two twelve-band vocoders. Give each a pitched reed with a little edge:
@@ -522,6 +522,27 @@ Swap back on each new bar.
 On `belt` swing both gears across the windscreen. Push the
 first five swells through a parallel Serge fold on `burr`.
 Cut back to the smooth motor for the two bars of six.
+
+**Two fingers · v7.** On the nine late chords before the tunnel,
+close the old nylon pair. Play two Blanca strings independently.
+Keep the centre of each stroke where the chord was. The wider the
+interval, the longer it takes to get across. Travel from the previous
+grip changes where the fingers catch the string and how far the attack
+starts from pitch. Carry part of that movement into the following
+stroke. The wider stretches tire the hand. Stop the note sooner.
+
+Put the windscreen 6.7 ms away and the mirror 16.2. Feed an EMT plate
+from the two fingers together. Key its compressor from the seat. Let
+the high end and decay follow the stroke and lift the return as the
+palm comes down.
+
+On each stroke swap the sends to five and eight sixteenths. Give the
+two returns a lift around 740 Hz. Turn the low mids outwards before
+the master pulls the bass in. On the second and sixth strokes the
+sub and its double meet the nail at the left edge. Let them dip there,
+without moving the kick. Pass each blade to the other delay in parallel
+with the wide returns. Both paths now take thirteen sixteenths. Put
+that sound through a short spring and close it to the centre.
 
 ## 07 · Pascal in the Gutters · v6
 
