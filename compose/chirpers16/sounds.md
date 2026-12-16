@@ -1,6 +1,6 @@
 # The Rain Index: sound bank
 
-## 01 · A Drop Out of Place · v6
+## 01 · A Drop Out of Place · v7
 
 **The strip.** Make a two-second song inside the song. Leave the first
 half second blank. Fire four FM attacks at beats 1, 2, 2½, 3. Leave the
@@ -78,6 +78,24 @@ source to mono. Take a little plate and fade the return before B4.
 Reverse the starting phases to play both tunes backwards. Double
 the spacing of the strings to get fourteen against ten. Line up
 the phases instead and the two tunes shrink to the ends of the chord.
+
+**The orange bar · v7.** Keep a separate memory for each mallet and
+each bar. Give the right one the high C-sharp. A wide leap costs
+some rebound. The pressure in the grip crosses hands; the wood keeps
+moving after the hand has left. Let the time since the last touch of
+that bar change the gourd and how far the pitch bends on impact.
+
+Mix the struck hardwood and gourd with a slower bar mode just below
+pitch, a short inharmonic knock and a puff of dark noise. Vary the
+force of the preceding blow in the model without changing that printed
+note. Compare the next attack, then clear the memory to check the null.
+
+Reflect the mallets off a rail at 9.6 ms and a blind at 19.4 ms. Duck
+a separate plate under the strike. Let the long gaps open the return.
+Reduce the damping as the decay grows. Take the five attacks before
+the room, fold to mono and play at half speed. Take two notes from
+each end, play the middle E once in the centre and cross the other
+four. Stop that E 35 ms before the horn. Keep the chamber tail.
 
 ## 02 · Up the Downpipe · v6
 

@@ -468,6 +468,281 @@ def facets(hand):
     return {"tempo": BPM, "tail": "0s", "event_stable": True, "tracks": tracks}
 
 
+def harvest():
+    # Rotate from the fourth drop to the head, then let go from the head.
+    result = []
+    for lap in range(8):
+        for i in sorted((3 - j) % 5 for j in range(5 - abs(lap - 4))):
+            when = SUN + lap * CELL + GAPS[i]
+            if lap == 6 and i == 2:
+                continue  # the horn supplies E
+            note = lower(FALL[i])
+            if i == 3 and lap != 4:
+                note = FALL[i]
+            force = (0.8, 0.56, 0.72, 0.69, 0.77)[i] - 0.08 * (lap in (2, 6)) + 0.05 * (lap == 4)
+            result.append((when, note, 0.26 if i == 3 else 0.38, round(force, 3)))
+    return result
+
+
+def hollow():
+    # The felt bends briefly above a much slower harmonic decay. Separate
+    # bar and gourd from the inharmonic knock of the rubber on the bar.
+    def src(k, x, d):
+        return ride("auto." + k, x, d)
+
+    return {
+        "fx": ["gain gain=-6.13dB"],
+        "synth": {
+            "amp": "a=1.8ms d=194ms s=.76 r=185ms",
+            "pitch": src("flex", 0, 1),
+            "layers": [
+                {
+                    "type": "makonde",
+                    "level": src("seat", "0dB", 10),
+                    "makonde": {
+                        "kind": "dimbila",
+                        "mueda": 0.035,
+                        "spread": 0.18,
+                        "sustain": 0.56,
+                        "bite": src("tap", 0.44, 1),
+                        "makonde": src("grain", 0.56, 1),
+                        "ruvuma": src("bowl", 0.54, 1),
+                    },
+                },
+                {
+                    "type": "modal",
+                    "modes": "bar",
+                    "decay": "490ms",
+                    "strike": 0.36,
+                    "bright": 0.53,
+                    "semi": -0.035,
+                    "level": src("oak", "-13dB", 12),
+                },
+                {
+                    "type": "modal",
+                    "modes": "glock",
+                    "decay": "52ms",
+                    "strike": 0.68,
+                    "bright": 0.4,
+                    "semi": 7.3,
+                    "level": src("rubber", "-18dB", 16),
+                },
+                {"type": "noise", "color": "brown", "level": src("dust", "-32dB", 22)},
+            ],
+        },
+    }
+
+
+def carry(notes, prior=None, reset=False):
+    # Leave the bar ringing until touched again; the two sticks are not
+    # interchangeable. The last grip and the last landing move the wrist.
+    ring = {}
+    sticks = [(3, 0), (12, 0)]
+    rows = []
+    end = notes[0][0]
+    grip = 0
+    for j, (at, key, _, vel) in enumerate(notes):
+        pos = {"B3": 0, "C#4": 2, "E4": 5, "F#4": 7, "A4": 10, "C#5": 14}[key]
+        lapsed = at - end
+        end = at
+        if reset or lapsed > 2.5:
+            sticks = [(3, 0), (12, 0)]
+            ring = {}
+            grip = 0
+        hand = j % 2 if pos < 12 else 1
+        last, bounce = sticks[hand]
+        travel = abs(pos - last) / 14
+        beat, force = ring.get(key, (at, 0))
+        tail = force * math.exp(-(at - beat) * 0.19)
+        spring = bounce * math.exp(-0.36 * lapsed)
+        press = grip * math.exp(-0.51 * lapsed)
+        load = 0.62 * vel + 0.38 * press + 0.21 * spring - 0.13 * travel
+        point = 0.23 + 0.38 * travel + 0.16 * hand + 0.14 * tail
+        seat = 1.18 * press + 0.27 * spring - 0.51 - 0.11 * tail
+        bowl = 0.4 + 0.4 * tail + 0.12 * (1 - hand)
+
+        def put(t, h, b, r, a, s, o, k, d, at=at):
+            rows.append((at + t, h - 0.56, b - 0.54, r - 0.44, a, s, o, k, d))
+
+        for dt in (-0.032, 0.005):
+            put(
+                dt,
+                0.34 + 0.64 * point,
+                bowl - 0.17,
+                0.16 + 0.83 * load,
+                0.31 * load - 0.12 * tail,
+                seat,
+                0.17 * tail,
+                0.65 * load - 0.23 * travel,
+                0.28 + 0.46 * load,
+            )
+        put(
+            0.026,
+            0.17 + 0.54 * point,
+            bowl,
+            0.32,
+            0.02,
+            seat * 0.94,
+            0.19 + 0.25 * tail,
+            0.35 * load - 0.3,
+            0.14,
+        )
+        put(
+            0.065,
+            0.08 + 0.37 * point,
+            bowl + 0.12,
+            0.09,
+            -0.045,
+            seat * 0.42,
+            0.22 + 0.38 * tail,
+            -0.54,
+            -0.35,
+        )
+        put(0.145, 0.18 + 0.24 * point, bowl + 0.07, 0.035, 0.08, 0.109, 0.15, -0.79, -0.78)
+        put(0.265, 0.14, bowl - 0.13, 0.018, 0.074, -0.21 * tail, -0.19, -0.91, -0.88)
+        put(0.54, 0.05, 0.18, 0.01, 0.005, -0.39, -0.61, -0.96, -0.95)
+        strike = 0.18 * vel if prior == j else vel
+        grip = strike * (0.8 + 0.21 * travel) + 0.12 * press
+        sticks[hand] = (pos, strike * (1 - 0.51 * travel) + 0.09 * spring)
+        ring[key] = (at, strike + 0.15 * tail)
+    names = ("grain", "bowl", "tap", "flex", "seat", "oak", "rubber", "dust")
+    return {
+        k: {"points": [[f"{r[0]:.6f}b", round(r[j], 6)] for r in rows]}
+        for j, k in enumerate(names, 1)
+    }
+
+
+def tide():
+    # Aim through the missing E. The fast clock takes one pitch in the time
+    # of five sixteenths, the slow clock takes seven. Share the middle note.
+    middle = SUN + 6 * CELL + 2 - 0.375
+    wood = [n for n in harvest() if SUN + SHEET <= n[0] < SUN + SHEET + CELL]
+    assert len(wood) == 5
+    lines = []
+    for side, step in ((-1, STEP), (1, CELL / 4)):
+        group = []
+        for k in range(-2, 3):
+            if not k and side == 1:
+                continue
+            a = middle + k * step
+            src = wood[2 - side * k][0]
+            group.append(
+                {
+                    "at": f"{a:g}b",
+                    "from": f"{src + 0.004:g}b",
+                    "speed": 0.5,
+                    "pitch": -12,
+                    "len": "0.305b" if not k else "0.49b",
+                    "level": 1.3 if not k else 1.03,
+                    "pan": side * 0.71 if k else 0,
+                    "fade": "4ms",
+                }
+            )
+        lines.append(group)
+    return lines
+
+
+def stoop(tracks):
+    # Move the notes, not the delay tail. Leave the bright shadow in place.
+    new = harvest()
+    for tr in tracks:
+        if tr["name"] not in ("drop", "elsewhere"):
+            continue
+        marks = [(0, 0)]
+        for t, key, _, _ in new:
+            if (key.startswith("C#")) != (tr["name"] == "elsewhere"):
+                continue
+            marks.extend([(t - 0.17, 0), (t - 0.026, 1), (t + 0.41, 1), (t + 0.55, 0)])
+        tr.setdefault("auto", {})["loan"] = lane(marks)
+        tr.setdefault("fx", []).insert(0, {"type": "gain", "gain": ride("auto.loan", "0dB", -120)})
+    # The right stick catches the orange C#5. Both take the lower notes.
+    sends = {"rail": "0dB", "blind": "0dB", "canal": "0dB", "seven": "0dB", "five": "0dB"}
+    tracks.append(
+        {
+            "name": "plank",
+            "score": score(new),
+            "patch": hollow(),
+            "auto": carry(new),
+            "gain": "-4dB",
+            "pan": 0.48,
+            "sends": sends,
+            "out": "ledge",
+        }
+    )
+    tail = [(0, 0)]
+    drip = [(0, 0.1)]
+    for i, (a, n, _, _) in enumerate(new):
+        leave = i == len(new) - 1 or new[i + 1][0] - a > 1.5
+        end = 1.03 if leave else 0.44
+        tail.extend(
+            [
+                (a - 0.06, 0),
+                (a + 0.08, 0.22),
+                (a + 0.24, 1 if leave else 0.64),
+                (a + end, 0.78 if leave else 0.36),
+                (a + end + 0.18, 0),
+            ]
+        )
+        drip.extend(
+            [(a - 0.05, 0.14), (a + 0.32, 0.88 if n.startswith("C#") else 0.43), (a + end, 0.63)]
+        )
+
+    def wall(ms, pan, shade):
+        return {
+            "gain": "-11.5dB",
+            "pan": pan,
+            "fx": [
+                "width width=0",
+                "hp cutoff=233",
+                f"delay time={ms}ms feedback=.13 mix=1 tone={shade}",
+            ],
+        }
+
+    def low(group):
+        return {
+            "gain": "-4dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "gestures": group, "dry": 0},
+                "hp cutoff=94",
+                "lp cutoff=4100",
+                "reverb kind=chamber decay=.54s mix=.18 predelay=19ms",
+            ],
+        }
+
+    slow, fast = tide()
+    return {
+        "ledge": {
+            "gain": "-1dB",
+            "fx": [
+                "hp cutoff=147",
+                "lp cutoff=8200",
+                "filter kind=peak cutoff=2850Hz q=1.4 gain=-2dB",
+            ],
+        },
+        "rail": wall(9.6, -0.93, 4320),
+        "blind": wall(19.4, 0.58, 1960),
+        "canal": {
+            "gain": ride("auto.fling", "-22dB", 24),
+            "auto": {"fling": lane(tail), "drip": lane(drip)},
+            "fx": [
+                "hp cutoff=289",
+                {
+                    "type": "plate",
+                    "kind": "lex224",
+                    "mix": 1,
+                    "spread": 0.91,
+                    "decay": ride("auto.drip", 0.23, 0.49),
+                    "damp": ride("auto.drip", 0.68, -0.41),
+                },
+                "compressor key=ledge threshold=-43dB ratio=8 attack=.9ms release=74ms",
+            ],
+        },
+        "seven": low(slow),
+        "five": low(fast),
+    }
+
+
 def build_song():
     lanes = defaultdict(list)
     sweep = []
@@ -884,6 +1159,7 @@ def build_song():
         "songs": {"strip": matrix(), **{s: facets(s) for s in ("east", "west", "image")}},
         "buses": {
             **spindle,
+            **stoop(tracks),
             "prism": {
                 "auto": {"fade": lane([(0, 0), (STACK + 8.46, 0), (STACK + 8.93, 1)])},
                 "fx": [

@@ -2,7 +2,7 @@
 
 Shared themes, riffs, rhythmic cells and harmonic ideas that tie the album together. Add yours when you compose a track (name, where it lives, how it is written: notes/rhythm), and say when you quote or transform another track's motif.
 
-## 01 · A Drop Out of Place · v6
+## 01 · A Drop Out of Place · v7
 
 **Slot brief.** Open with clicks and cuts. Let scattered notes find a groove, then
 let the listener recognise the whole tune in a single chord. 120 bpm, 4/4, D major
@@ -87,6 +87,24 @@ The slower five belong to the opener. The faster seven already
 keep the next song's time: seven sixteenths at 168 bpm fit into
 five here. The two lines cross at 3:34.25 on D5 and E4. Let them
 run out. Leave the missing B4 to the drop at 3:36.75.
+
+**The orange bar · v7.** At 2:50 follow the wooden fourth note of
+each fall. It starts to collect the others from the bright left hand.
+Count one, two, three, four. At 3:00 all five land on the wood.
+
+                       C#5
+                   E4  C#5
+              F#4  E4  C#5
+          A4  F#4  E4  C#5
+          A4  F#4  E4  C#4  B3
+
+Let the wood give the notes back in the opposite order. When the
+count returns to three, leave the middle space for the horn at 3:06.
+
+Meanwhile, the five wooden notes have slipped an octave down. On
+the left, take seven sixteenths to go from A3 to F#3. On the right,
+take five to go from B2 to C#3. Both paths reach E3 just before
+the horn's E4. Leave a hole, then continue through each other.
 
 ## 02 · Up the Downpipe · v6
 
