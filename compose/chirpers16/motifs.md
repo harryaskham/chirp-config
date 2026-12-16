@@ -612,7 +612,7 @@ without resetting at the barline. Then lift the flute to E5 C#5 B4 G#4 in
 long notes. Return to the bare interval; the bass rises from E1 to E2 and
 the flute rests on E4. Track 10 opens on those two notes and the G#3 F#4 dyad.
 
-## 10 · The Sky in Every Window · v4
+## 10 · The Sky in Every Window · v5
 
 **Slot brief.** Turn the opening song's last stack into a duet. Start on the
 E2, E4 and G#3 F#4 of The Negative of Rain. Its 72 bpm lives on in the mbira:
@@ -654,6 +654,14 @@ rolls. Count five on one side and six on the other. Keep that proportion
 as they speed up. At 4:36.81 the bass takes D2 and E2. At 4:38.33 the
 drum takes A2 and B2. The two rolls have become the two notes of a minor
 third. Hand the tune back to the synth for the turn up to D5.
+
+**The horn interrupts · v5.** At 4:33.33 the bass player leaves out two Gs.
+The kick has already started to sing them. Take the E the horn played at
+4:28.06 and hold it down near B3 for three beats, then near D4 for three.
+Count five throbs over the first G, six over the second. The horn and
+drum trade sides at the halfway point. Neither plays those eleven attacks.
+The two Gs come apart into D E on the bass and A B on the accelerating
+drum. Let the whole band back in over the last rising D5.
 
 **One.** At 5:23.33 the felt piano stacks the five notes from track 1 over B.
 At 5:26.67 the bell drops them one by one over D. At 5:29.44

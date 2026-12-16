@@ -333,6 +333,118 @@ def open_sky(by_name):
     )
 
 
+def eaves(tracks):
+    # Where the kick starts learning to sing: two Gs, each with a
+    # reply from the horn that took the missing E at the crossing.
+    start = SKY + 2 * SHEET + 2 * BAR
+    drum = []
+    horn = []
+    for i, count in enumerate((5, 6)):
+        t = start + i * BAR / 2
+        # The fifth and sixth harmonics of the kick are roughly B and D.
+        # Put the horn five then six cycles ahead inside three beats.
+        hz = 440 * 2 ** (-38 / 12)
+        for j in range(round(hz * 1.53)):
+            drum.append(
+                {
+                    "at": f"{t + j * BPM / 60 / hz:.9f}b",
+                    "from": f"{start - 1.75 + 0.0108:.9f}b",
+                    "len": "4.4ms",
+                    "fade": "1.55ms",
+                    "level": min(1, (j + 1) / 4, (round(hz * 1.53) - j) / 8),
+                }
+            )
+        base = 440 * 2 ** (-5 / 12)
+        target = (hz + BPM / 60 / (BAR / 2)) * count
+        horn.append(
+            {
+                "at": f"{t:g}b",
+                "from": f"{start - 9.22 + (0.0028, 0.00235)[i]:.6f}b",
+                "len": "2.85b",
+                "speed": (target % 50) / base,
+                "pitch": 12 * math.log2(target / base),
+                "fade": "72ms",
+                "level": 1,
+            }
+        )
+    tracks["kick"].setdefault("sends", {})["eaves"] = "0dB"
+    tracks["centre"].setdefault("sends", {})["blare"] = "0dB"
+    out = lane([(0, 0), (start + 2.9, 0), (start + 3, 1)])
+    mid = {"value": hz * 5, "mod": [{"src": "auto.out", "amount": math.log2(6 / 5)}]}
+    for name in (
+        "window",
+        "coin",
+        "prism",
+        "lamp",
+        "rain",
+        "ebb",
+        "horizon",
+        "log",
+        "mist",
+        "choir",
+    ):
+        tracks[name]["out"] = "shutter"
+    curtain = lane(
+        [
+            (0, 0),
+            (start - 0.12, 0),
+            (start, 1),
+            (start + 5.75, 1),
+            (start + 6, 0),
+            (start + 11.91, 0),
+            (start + 12, 0.55),
+            (start + 14, 0.55),
+            (start + 17.25, 0),
+        ]
+    )
+    for name in ("kick", "clap", "floor", "under"):
+        tracks[name]["out"] = "balcony"
+    reentry = lane(
+        [
+            (0, 0),
+            (start - 0.09, 0),
+            (start, 0.48),
+            (start + 2.75, 0.48),
+            (start + 3, 1),
+            (start + 5.75, 1),
+            (start + 6, 0),
+            (start + 11.96, 0),
+            (start + 12, 0.39),
+            (start + 14.5, 0.39),
+            (start + 17.5, 0),
+        ]
+    )
+    return {
+        "balcony": {"auto": {"reentry": reentry}, "gain": ride("reentry", 0, -9)},
+        "shutter": {"auto": {"curtain": curtain}, "gain": ride("curtain", 0, -6)},
+        "eaves": {
+            "out": "porch",
+            "sends": {"lintel": "0dB"},
+            "fx": [{"type": "rollscore", "dry": 0, "gestures": drum}],
+        },
+        "porch": {"fx": ["hp cutoff=31", "lp cutoff=95", "gain gain=5dB"]},
+        "lintel": {
+            "auto": {"out": out},
+            "pan": {"value": -0.25, "mod": [{"src": "auto.out", "amount": 0.50}]},
+            "fx": [
+                {"type": "filter", "kind": "bp", "cutoff": mid, "q": 25},
+                {"type": "filter", "kind": "bp", "cutoff": mid, "q": 25},
+                {"type": "gain", "gain": ride("out", -39.5, 6.9)},
+            ],
+        },
+        "blare": {
+            "auto": {"out": out},
+            "pan": {"value": 0.25, "mod": [{"src": "auto.out", "amount": -0.50}]},
+            "fx": [
+                "width width=0",
+                "filter kind=bp cutoff=329.63 q=8",
+                {"type": "rollscore", "dry": 0, "gestures": horn},
+                {"type": "gain", "gain": ride("out", -14.5, 1.4)},
+            ],
+        },
+    }
+
+
 def build_song():
     voices = defaultdict(list)
     light = []
@@ -520,6 +632,8 @@ def build_song():
         ):
             events[:] = [e for e in events if not BLACKOUT - 1.5 <= e[0] < BLACKOUT]
     replies = reveal(voices)
+    rung = SKY + 2 * SHEET + 2 * BAR
+    voices["floor"][:] = [e for e in voices["floor"] if not rung <= e[0] < rung + BAR]
     tracks = []
 
     def part(name, patch, gain, pan=0, send=None, fx=(), auto=None):
@@ -757,6 +871,7 @@ def build_song():
             "atrium": {"fx": ["hp cutoff=290", "reverb kind=hall decay=2.68s mix=1 predelay=31ms"]},
             "silver": reverse_rain(),
             **replies,
+            **eaves(by_name),
             "west": panes(5),
             "east": panes(6),
             "five": gallery(5, 7, -0.82, 74),

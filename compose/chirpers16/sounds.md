@@ -597,7 +597,7 @@ For F#4 E4 B3 C#4 use 1751, 3131, 3789 and 2338 samples. Use the
 Pull the glass out of the big hall for the change. Leave the first
 mirror clear.
 
-## 10 · The Sky in Every Window · v4
+## 10 · The Sky in Every Window · v5
 
 **Make the empty bars sing.** In the generator, `gallery` takes a clock,
 pitch, side and grain. Send the bowed line to two buses. Delay five beats
@@ -644,6 +644,23 @@ crosses the bass E. At beat 501 hold the
 rates at 91⅔ and 110 Hz. Take both up two semitones on the next note.
 Mute the source kick to lose the chord too. To keep the chord without
 the run up, set the gesture levels before beat 501 to zero.
+
+**One rhythm between two instruments · v5.** Read 4.4 ms from the kick
+at beat 490¼, starting 6 ms into the strike. Fire it 75 times at 49 Hz.
+Repeat three beats later. Split the stream: keep the bottom in the
+middle, take two narrow passes at the fifth harmonic on the left.
+Move them to the sixth on the right when the G repeats.
+
+On the facing side, take the E4 the two bells gave to the horn.
+Pick out its fundamental before the tape heads. Put it 3 Hz above
+the fifth partial of the roll, then 3.6 Hz above the sixth. Set the
+advance by the same 50 Hz remainder as the panes. Move the read point
+by a fraction of a cycle so the swells fall inside the bar. Cut either
+line to lose the pulse. Double the detuning to hear ten then twelve.
+
+Pull the kit back further for the six. Let the two quickening rolls
+through on sends. Ease back into the full beat at 4:40 on two rides,
+one for the bottom and another for the bells, harmony and tune.
 
 **Silver.** Let the falling glass notes inhale together. Their bright
 partial is about 2.02 times the root. Read 0.53 beat of each backwards
