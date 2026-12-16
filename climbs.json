@@ -11043,14 +11043,15 @@
       "owner": null,
       "metric": "python3 tools/compscore.py chirpers16-t5 OUT.wav",
       "best": {
-        "score": 98.04,
-        "version": "v5",
-        "commit": "see git log songs/chirpers16-t5.yaml"
+        "score": 98.0,
+        "version": "v6",
+        "commit": "see git log songs/chirpers16-t5.yaml",
+        "judged": true
       },
       "passes": 1,
       "enabled": true,
       "status": "active",
-      "rounds": 5,
+      "rounds": 6,
       "priority": 1.0,
       "genre": "glitchy, mathy, complex electronic (varied, a different flavour each song)",
       "mode": "compose",
@@ -11068,7 +11069,7 @@
         "note": "COMPOSE (track, 180-540 s): TRACK 5 (TRACK). Original electronic music, glitchy, mathy and complex but aesthetically pleasing; differ clearly from the other slots. chirp-eco's seed suggestion only (change it freely): math electronica with played-sounding instruments (the new layer kinds): odd meters, interlocking hockets, a melody that can be sung. Write the slot's brief in motifs.md with the first version."
       },
       "last": {
-        "at": "2026-12-15T21:33:34Z",
+        "at": "2026-12-16T05:38:38Z",
         "who": "chirper-zero"
       }
     },

@@ -269,7 +269,7 @@ second eleven beats. Mute either pin to keep the low octave throughout.
 As the kick lands, give both pins a little more body around 106 Hz
 and cut the box sound at 350 Hz. Ease out of both moves after 22 beats.
 
-## 05 · Umbrella Exchange · v5
+## 05 · Umbrella Exchange · v6
 
 **Teeth.** Centre two sine oscillators on G4, one 3.9 Hz sharp and one
 3.9 Hz flat. Do the same at C4 with a 3 Hz offset. The difference in
@@ -322,6 +322,26 @@ shifter, move the pan and dip the level between notes. Keep the head
 fades short: five passes can swallow the start of the last high A.
 Pull the bass, kick, roof and both leads back for each short bar.
 When the fast pair stays put, the solo disappears.
+
+**The wheel · v6.** Keep a strip of air from the trumpet's D4 and
+a narrower strip of grain from the horn's G4 half a beat later.
+Take the trumpet *after* rectifying, smoothing and compressing it;
+take the horn *before* rectifying it. The two strips are 2.65 ms
+and 1.62 ms long. Repeat once per turn of a low D (36.71 Hz).
+Across 51 turns, let the left strip give way to the right.
+
+Read this tape once with four heads a quarter-turn apart. Everything
+but the multiples of four cancels on a steady pulse. Six heads a
+sixth of a turn apart give the sixth harmonic instead. Use 4 6 8
+over the first five eighths. Thirteen beats later read the same
+tape with 6 7 8 7 6. Leave speed and pitch alone. The seventh lands
+at 257 Hz instead of 262. For a broken version, spread the heads
+14 percent further apart. Four then favours the seventh, and the
+arch comes out a step lower in the harmonic series.
+
+Let the floor, chords, horns, frame and paper dip 12 dB under each
+pass. Keep their room sends. A separate short chamber on the wheel
+lets the new notes follow the old ones back out to the street.
 
 ## 06 · Between Wipes · v5
 

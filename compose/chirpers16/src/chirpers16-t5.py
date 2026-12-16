@@ -366,6 +366,87 @@ def canopy(tracks):
             tr.setdefault("fx", []).append({"type": "gain", "gain": ride("duck", "0dB", -depth)})
 
 
+def valves(tracks):
+    first = LIGHTS + STRIDE + CORNERS[2] / 2
+    rate = 440 * 2 ** ((26 - 69) / 12)
+    period = BPM / 60 / rate
+    start = first - 2.78
+    parts = {tr["name"]: tr for tr in tracks}
+    buses = {}
+    for src, name, at, length, pan, pre, volume in (
+        ("signal", "mouth", first - 3.7188, 2.65, -0.55, 28, 9),
+        ("lining", "bell", first - 3.1915, 1.62, 0.46, 17, -1),
+    ):
+        # One sliver from each horn, a new pair each time the low D turns.
+        parts[src]["sends"][name] = "0dB"
+        hits = []
+        for j in range(51):
+            t = start + period * j
+            swap = max(0, min(1, (j - 7) / 35))
+            value = swap if src == "lining" else 1 - swap
+            if value:
+                hits.append(
+                    {
+                        "at": f"{t:.9f}b",
+                        "from": f"{at - length * BPM / 120000:.9f}b",
+                        "len": f"{length}ms",
+                        "fade": f"{length * 0.45}ms",
+                        "level": value**0.92,
+                    }
+                )
+        rect = [f"gain gain={pre}dB", "wavefold kind=octave folds=.05 symmetry=0 spread=0 mix=1"]
+        shutter = {"type": "rollscore", "dry": 0, "gestures": hits}
+        # The wide pulse follows the trumpet envelope. Leave the teeth on the narrow one.
+        if src == "signal":
+            reed = [
+                *rect,
+                "lp cutoff=140",
+                "lp cutoff=140",
+                "compressor threshold=-32dB ratio=8 attack=.4ms release=9ms makeup=10dB",
+                shutter,
+            ]
+        else:
+            reed = [shutter, *rect]
+        buses[name] = {
+            "out": "wheel",
+            "pan": pan,
+            "fx": ["width width=0", *reed, f"gain gain={volume}dB"],
+        }
+    # On the first pass open the fifth. A crossing later, read the very
+    # same revolutions in five steps, including the natural seventh.
+    heads = []
+    for row, (counts, widths) in enumerate((((4, 6, 8), (2, 2, 1)), ((6, 7, 8, 7, 6), (1,) * 5))):
+        elapsed = 0
+        for count, width in zip(counts, widths, strict=True):
+            for j in range(count):
+                heads.append(
+                    {
+                        "at": f"{first + row * STRIDE + elapsed:g}b",
+                        "from": f"{start + 0.08 + elapsed - j * period / count:.9f}b",
+                        "len": f"{width / 2 - 0.01:g}b",
+                        "fade": "28ms",
+                        "level": 1.48 if count == 4 else 1,
+                    }
+                )
+            elapsed += width / 2
+    buses["wheel"] = {
+        "fx": [
+            {"type": "rollscore", "dry": 0, "gestures": heads},
+            "hp cutoff=130",
+            "lp cutoff=1100",
+            "reverb kind=chamber decay=.55s predelay=24ms mix=.13",
+        ]
+    }
+    for n in ("floor", "lining", "signal", "roof", "door", "frame", "paper"):
+        parts[n]["out"] = "park"
+    points = [(0, 0)]
+    for t in (first, first + STRIDE):
+        points.extend([(t - 0.24, 0), (t, 1), (t + 2.46, 1), (t + 2.66, 0)])
+    dip = lane(points)
+    buses["park"] = {"auto": {"pause": dip}, "gain": ride("pause", "0dB", -12)}
+    return buses
+
+
 def build_song():
     lanes = defaultdict(list)
     tempo = []
@@ -735,6 +816,7 @@ def build_song():
         "tail": "3s",
         "tracks": tracks,
         "buses": {
+            **valves(tracks),
             "awning": awning(),
             "under": {
                 "auto": {

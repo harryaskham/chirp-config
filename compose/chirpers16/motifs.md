@@ -276,7 +276,7 @@ follows the final four. At 3:08.57 the fourth kick starts the refund.
 answering each note an octave up. Turn it round: G Bb C G, high then low.
 In C minor, the piano hands G4 Bb4 C5 G4 to the first four notes of Umbrella Exchange.
 
-## 05 · Umbrella Exchange · v5
+## 05 · Umbrella Exchange · v6
 
 **Slot brief.** A skipping C minor tune for two people sheltering under one umbrella.
 117 bpm. Walk 7/8, 7/8, 5/8, 7/8; repeat 32 times. The missing two eighths bring
@@ -347,6 +347,15 @@ The first two bars make one arch. On the fourth time, play the arch
 in a single bar an octave higher. On the fifth, stretch the falling
 answer down to C. Trade sides on each note. Give the bow-harp the
 last half-beat against it, then let the two leads take back the tune.
+
+**The wheel · v6.** At 1:30.26 the horns slip out from under the
+chords. In the five eighths, count two, two, one: D3 A3 D4. They
+start in the trumpet on the left and end in the horn on the right.
+At 1:36.92 the very same breath goes by again. This time take five
+even steps: A3 C4 D4 C4 A3. The Cs sit low, at the seventh harmonic
+of D. Meet on the high D. The horn finishes the arch, then hands A4
+to the left synth. When the arch comes round again at 3:16.92 in
+the dance, the bass has pulled those two Cs back up to pitch.
 
 ## 06 · Between Wipes · v5
 
