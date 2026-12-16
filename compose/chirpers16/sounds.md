@@ -544,7 +544,7 @@ without moving the kick. Pass each blade to the other delay in parallel
 with the wide returns. Both paths now take thirteen sixteenths. Put
 that sound through a short spring and close it to the centre.
 
-## 07 · Pascal in the Gutters · v6
+## 07 · Pascal in the Gutters · v7
 
 **Triangle kit.** Five new Tiv-inspired synth patches on pin 13ba4c40, not samples.
 The layer names are preset labels. Extend the patches and put extra filters and
@@ -642,6 +642,24 @@ head at beat 28, reading back from 25⅓. Take that result at beat 44,
 reading back from 36. Both heads run at −2 and up an octave. Mute the
 first read to lose both turns. Set the three delays equal to hear the
 twelve notes become four chords. Let the chamber follow the heads.
+
+**Opposite hands · v7.** The Tiv drum and log each keep the force of
+their last blow. The hands share grip and travel. A short gap leaves
+the skin tight. A long reach shifts the contact across the head.
+Soften the preceding blow in the model without changing the score:
+the next pitch fall, contact and grain change together.
+
+Pair gbande with a second head coupled through air. Give indyer a short
+free bar. Keep both close, with a little white noise under the tip.
+Lower the barrel resonance on the low G so the bend settles back on
+the bottom mode. When the reed and haze leave, ride the pair and the
+returns down 3.2 dB together for the exposed bar.
+Send both to two walls at 11.4 and 19.7 ms. Duck a separate Lex plate
+from the close pair. Lift the return and open the decay into long gaps.
+
+Take 96 ms from each log stroke, fold to mono and run it back at twice
+speed. Finish 3 ms past the missing grid point one bar later. These
+27 short reads need no pitch correction. The tape gives the octave.
 
 ## 08 · One Stair Missing · v7
 

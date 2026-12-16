@@ -1,6 +1,7 @@
 """The Rain Index, 07. Pascal in the Gutters — a triangle in a sixteen-step sequencer."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -627,6 +628,269 @@ def mill(tracks):
     return buses
 
 
+BANK = origin("island")
+STOP = BANK + 8 * BAR
+
+
+def knuckles(wood):
+    # Keep the Tiv voice. Let a second head or a short free bar take the blow.
+    core = {
+        "type": "tiv",
+        "tiv": {
+            "kind": "indyer" if wood else "gbande",
+            "gboko": 0.04,
+            "sustain": 0.45 if wood else 0.51,
+            "spread": 0.23,
+            "tiv": ride("edge", 0.53, 1),
+            "bite": ride("touch", 0.48, 1),
+            "benue": ride("case", 0.56, 1),
+        },
+    }
+    tip = {
+        "strike": ride("radius", 0.4, 1),
+        "level": ride("contact", "-8dB" if wood else "-7dB", 13),
+    }
+    if wood:
+        tip.update(
+            type="modal", modes="glock", semi=26.4, bright=0.83, tilt=0.1, damp=0.42, decay="123ms"
+        )
+    else:
+        tip.update(
+            type="drum",
+            beater="stick",
+            contact=0.6,
+            decay="0.225s",
+            sharp=47,
+            reso=1.16,
+            reso_level=0.71,
+            damp=0.28,
+            cavity=0.37,
+            air=0.48,
+            shell=0.48,
+            shell_hz=388,
+            slap=0.76,
+            tune_sounding=True,
+            tune_exact=True,
+        )
+    grit = {"type": "noise", "color": "white", "level": ride("grit", "-47dB", 38)}
+    return {
+        "synth": {
+            "layers": [core, tip, grit],
+            "pitch": ride("pull", 0, 1),
+            "amp": "a=0.52ms d=131ms s=0.43 r=120ms" if wood else "a=0.69ms d=156ms s=0.55 r=145ms",
+        },
+        "fx": ["gain gain=-2.4dB" if wood else "gain gain=-4.7dB"],
+    }
+
+
+def strokes(drums, reset=False, soft=None):
+    # Each surface recovers on its own clock. The effort shared between the
+    # hands lasts a little longer than the vibration of either drum.
+    queue = sorted(
+        (a, j, n, v) for j, part in enumerate(drums) for a, n, _, v in part if BANK <= a < STOP
+    )
+    assert len(queue) == 54
+    state = [0.0, 0.0]
+    previous = BANK
+    reach = 0.5
+    grip = 0.0
+    rows = [[], []]
+    for i, (a, j, n, v) in enumerate(queue):
+        gap = a - previous
+        state = [q * math.exp(-gap / tau) for q, tau in zip(state, (0.83, 0.53), strict=True)]
+        grip *= math.exp(-gap / 1.08)
+        zone = 0.09 + 0.7 * math.log2(hz(n) / 98)
+        travel = 0 if reset else (zone - reach) * math.exp(-gap / 1.6)
+        rebound = state[j]
+        carry = state[1 - j]
+        force = v * 1.6
+        bite = 0.43 + 0.53 * force - 0.27 * rebound + 0.13 * travel
+        edge = 0.23 + 0.45 * zone + 0.36 * grip + 0.16 * travel
+        body = 0.83 - 0.28 * zone - 0.19 * carry
+        # The barrel pull on the low skin note can leave the second mode
+        # on top after the bend. Keep the chamber lower on that stroke.
+        if not j and n == "G2":
+            body -= 0.32
+        radius = 0.14 + 0.56 * zone + 0.16 * travel + 0.24 * carry
+        stretch = 0.47 * rebound + 0.54 * carry - 0.19 * travel
+        contact = 0.12 + 0.43 * force - 0.4 * grip + 0.20 * travel
+
+        def touch(dt, e, b, c, r, p, h, g, rows=rows, j=j, a=a):
+            rows[j].append((a + dt, e - 0.53, b - 0.48, c - 0.56, r - 0.4, p, h, g))
+
+        for dt in (-0.024, 0.006):
+            touch(dt, edge, bite, body, radius, stretch, contact, bite)
+        touch(
+            0.024,
+            edge + 0.09,
+            bite * 0.86,
+            body - 0.07,
+            radius,
+            0.7 * stretch,
+            contact - 0.08,
+            bite * 0.51,
+        )
+        touch(
+            0.068,
+            edge * 0.76,
+            bite * 0.3,
+            body + 0.10,
+            radius + 0.03,
+            0.23 * stretch,
+            contact - 0.30,
+            0.12,
+        )
+        touch(
+            0.136,
+            edge * 0.51,
+            0.09,
+            (0.54 if not j and n == "G2" else 0.79),
+            radius,
+            -0.12 * grip,
+            contact - 0.62,
+            0,
+        )
+        touch(0.259, 0.28, 0.06, 0.51, radius, -0.09 * grip, -0.89, 0)
+        previous = a
+        if not reset:
+            blow = force * (0.16 if i == soft else 1)
+            state[j] = 0.34 * rebound + 0.84 * blow
+            grip = 0.46 * grip + 0.64 * blow
+            reach = zone
+    return [
+        {
+            k: lane([(r[0], round(r[m], 6)) for r in table])
+            for m, k in enumerate(("edge", "touch", "case", "radius", "pull", "contact", "grit"), 1)
+        }
+        for table in rows
+    ]
+
+
+def lost_columns(drums):
+    cells = {a for part in drums for a, *_ in part}
+    absent = sorted(a for a in cells if BANK <= a < STOP and a + BAR not in cells)
+    assert absent == [a for a, *_ in drums[1] if BANK <= a < STOP]
+    returns = []
+    for i, a in enumerate(absent):
+        # End the reversed attack in the missing cell. A tape octave:
+        # the read head and the audio travel together at twice the speed.
+        returns.append(
+            {
+                "at": f"{a + BAR - 0.101:.5f}b",
+                "from": f"{a + 0.216:.5f}b",
+                "len": "0.108b",
+                "speed": -2,
+                "pitch": 12,
+                "fade": "1.8ms",
+                "level": round(0.61 + 0.39 * (a - BANK) / (STOP - BANK), 4),
+                "pan": (0.87, -0.79)[i % 2],
+                "tone": 0.88,
+            }
+        )
+    return returns
+
+
+def banks(tracks, drums):
+    touch = strokes(drums)
+    mute = [(0, 0), (BANK - 0.084, 0), (BANK - 0.012, 1), (STOP - 0.3, 1), (STOP - 0.1, 0)]
+    for j, name in enumerate(("hide", "lip")):
+        src = tracks[j]
+        assert src["name"] == ("skin", "log")[j]
+        src["auto"]["rest"] = lane(mute)
+        src["fx"].append({"type": "gain", "gain": ride("rest", "0dB", -120)})
+        part = [x for x in drums[j] if BANK <= x[0] < STOP]
+        sends = {"mud": "-1dB", "brick": "-1dB", "shower": "-1dB"}
+        if j:
+            sends["missing"] = "0dB"
+        tracks.append(
+            {
+                "name": name,
+                "score": score(part),
+                "patch": knuckles(j),
+                "gain": "-3dB",
+                "pan": (0.30, -0.33)[j],
+                "auto": touch[j],
+                "out": "yard",
+                "sends": sends,
+            }
+        )
+    # Open the plate for the empty spaces, then close it before the foot takes over.
+    taps = sorted(a for part in drums for a, *_ in part if BANK <= a < STOP)
+    throw = [(0, 0)]
+    flashes = [(0, 0)]
+    for a, b in zip(taps, taps[1:] + [STOP], strict=True):
+        gap = b - a
+        room = min(1, (gap - 0.25) / 1.5)
+        flashes.extend(
+            [(a - 0.025, 0.15), (a + 0.062, 0.25 + 0.68 * room), (b - 0.061, 0.35 + 0.55 * room)]
+        )
+        throw.extend([(a, 0), (a + 0.11, 0.25 + 0.75 * room), (b - 0.048, 0.15 + 0.43 * room)])
+    throw.append((STOP + 0.5, 0))
+
+    def wall(ms, pan, tone):
+        return {
+            "gain": "-10dB",
+            "pan": pan,
+            "fx": [
+                "width width=0",
+                "hp cutoff=210",
+                f"delay time={ms}ms feedback=0.09 mix=1 tone={tone}",
+            ],
+        }
+
+    rooms = {
+        "yard": {"fx": ["hp cutoff=83", "lp cutoff=7950"]},
+        "mud": wall(11.4, -0.81, 2470),
+        "brick": wall(19.7, 0.89, 4620),
+        "shower": {
+            "gain": ride("throw", "-13dB", 17),
+            "auto": {"throw": lane(throw), "open": lane(flashes)},
+            "fx": [
+                "hp cutoff=205",
+                {
+                    "type": "plate",
+                    "kind": "lex224",
+                    "mix": 1,
+                    "spread": 0.94,
+                    "decay": ride("open", 0.14, 0.41),
+                    "damp": ride("open", 0.72, -0.52),
+                },
+                "lp cutoff=6950",
+                "compressor key=yard threshold=-40dB ratio=6 attack=1ms release=74ms",
+            ],
+        },
+        "missing": {
+            "gain": "5dB",
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "gestures": lost_columns(drums), "dry": 0},
+                "hp cutoff=230",
+                "lp cutoff=7200",
+            ],
+        },
+    }
+    # The reed and haze both leave in bar four. Ride pair and returns
+    # together: keep the lost columns in proportion to the original hits.
+    for bus in rooms.values():
+        bus["out"] = "terrace"
+    alone = BANK + 3 * BAR
+    rooms["terrace"] = {
+        "gain": ride("four", "0dB", -3.2),
+        "auto": {
+            "four": lane(
+                [
+                    (0, 0),
+                    (alone - 0.16, 0),
+                    (alone - 0.013, 1),
+                    (alone + BAR - 0.18, 1),
+                    (alone + BAR - 0.012, 0),
+                ]
+            )
+        },
+    }
+    return rooms
+
+
 def build_song():
     notes = defaultdict(list)
     motion = []
@@ -805,6 +1069,7 @@ def build_song():
     def tiv(kind):
         return {"extends": "tiv-" + kind}
 
+    drums = [list(notes[k]) for k in ("skin", "log")]
     part("skin", tiv("gbande"), -3, 0.30, -14, ["hp cutoff=100", "lp cutoff=3450"])
     part("log", tiv("indyer"), -3, -0.33, -15, ["hp cutoff=115", "lp cutoff=3450"])
     part("scrape", tiv("gbenda"), -4.5, 0.24, -14, ["hp cutoff=525", "lp cutoff=7800"])
@@ -951,6 +1216,7 @@ def build_song():
         "event_stable": True,
         "buses": {
             **mill(tracks),
+            **banks(tracks, drums),
             "lock": sluice(strokes, replies),
             "canon": braid(),
             "well": {"fx": ["hp cutoff=255", "reverb kind=hall decay=2.5s mix=1 predelay=23ms"]},

@@ -501,7 +501,7 @@ sixteenths. Give the other eight, on the right. At thirteen, strike
 the stop in the middle with both notes, still a finger's width
 apart. The last pair reaches the stop inside the underpass.
 
-## 07 · Pascal in the Gutters · v6
+## 07 · Pascal in the Gutters · v7
 
 **Slot brief.** A rule grows into a song in F Lydian, then recedes to a single
 hit. Eight waves of 16 bars, 4/4 at 135 bpm. Each bar is a row of Pascal's triangle.
@@ -589,6 +589,17 @@ double speed an octave higher. At 0:19.56 turn it over again. All
 twelve notes in one bar, back in order and two octaves up. The last
 A6 drops into the A4 on the downbeat. Leave the rush of sixteen hits
 to the original pair of hands and the five notes of the glass climb.
+
+**Lost columns · v7.** At 2:22.22 start with sixteen blows to the bar.
+One hand on skin, the other on the log. Keep the same triangle running
+backwards. Each column the log plays in one bar disappears in the next.
+Put a high copy in that hole. It runs backwards into the missing blow,
+first from the right bank, then from the left.
+
+At 2:27.56 the two hands are out on their own. Four slow beats, with
+the last bar's four log strokes coming back between them. Let the room
+grow as the hands part. The foot comes in at 2:36.44. One high stroke
+still owes an answer. It comes back at 2:37.33.
 
 ## 08 · One Stair Missing · v7
 
