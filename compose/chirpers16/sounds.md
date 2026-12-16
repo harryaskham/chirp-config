@@ -561,7 +561,7 @@ before the turn and takes a fresh one just after. See `procession` and
 `shoes` in the generator. For comparison drop each bus to −120 dB after
 its effects, keeping the dry strikes in place.
 
-## 09 · The Negative of Rain · v5
+## 09 · The Negative of Rain · v6
 
 **The radio · v5.** Tune two receivers to 96 Hz. Send the frozen piano
 to one and the hanging gong to the other. On each use a Bode shifter
@@ -581,6 +581,24 @@ To check who plays what, remove the last shift: both players should
 hover around 96 Hz. Add 8 Hz instead and the tune moves 8 Hz, not
 a fixed musical interval. Bypass the stop and the two fight for the
 same note on every third beat.
+
+**Two shutters · v6.** Catch the second partial of each aramba
+0.15 beat into its stroke. Hold the old C# at 250 Hz and the new B
+at 253.12 Hz. Their sum swells 3.12 times a second, thirteen times
+in a bar of five at 72. Add them again with the C# delayed by 2 ms,
+half a cycle at 250 Hz. The new sum fills the gaps in the first.
+
+Keep both sums out of the mix. Let the second open a gate on the C#
+gong and a grain of the silver hiss. Let the first gate the B gong
+and a grain of brush. With either gong missing both gates stay shut.
+Take the delay out and the two sides strike together.
+
+On each side shift the gong to the notes of its tune before the gate.
+The two shifts leave the timing signals alone. Let the gates make
+the attacks, even as both sides stay on B at the end. Pan them through
+each other. Bring the hiss and brush up 4 dB as the hands cross and
+pull them back for the six Bs. Take eight dry parts down 17 dB and
+let their room play on.
 
 **Lantern.** Send the gong to a high-pass at 65 Hz and two low-passes at
 155 and 162 Hz. Capture the filtered strikes with rollscore, dry at zero.

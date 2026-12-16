@@ -1,6 +1,7 @@
 """The Rain Index, 09. The Negative of Rain: a five-beat photograph, slowly developed."""
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -364,6 +365,104 @@ def radio(parts):
     return {"dial": dial, "coil": coil, "voice": voice}
 
 
+def rake(parts):
+    # Give one bar to a pair of shutters. Both follow the same two
+    # gongs. Delay one gong by half a period to hear the other side.
+    first = start("print") + BAR / 2
+    speed = 13 * BPM / 60 / BAR
+    buses = {}
+    for tr, name, at, hz, tone, pad in (
+        ("reply", "tin", first - 3.35, 277.6, 250, -34),
+        ("bronze", "copper", first - 0.35, 246.8, 250 + speed, -34),
+    ):
+        parts[tr]["sends"][name] = "0dB"
+        line = head(first - 0.25, at, BAR + 0.5, 0, 0, 1, 12 * math.log2(250 / hz))
+        buses[name] = {
+            "out": "sun",
+            "sends": {"shade" if tr == "bronze" else "invert": "0dB"},
+            "fx": [
+                "width width=0",
+                f"bp cutoff={hz} q=24",
+                {"type": "rollscore", "dry": 0, "gestures": [line]},
+                "bp cutoff=250 q=22",
+                f"freqshift kind=bode shift={tone - 250:g} mix=1",
+                f"gain gain={pad}dB",
+            ],
+        }
+    buses["invert"] = {"fx": ["delay time=2ms feedback=0 mix=1"], "out": "shade"}
+    for name in ("sun", "shade"):
+        buses[name] = {"gain": "-120dB", "fx": ["width width=0"]}
+    # The last hiss before the brush and the brush itself.
+    for tr, name, key, src, at, pan, db in (
+        ("silver", "rake", "shade", first - 1.63, first - 0.12, -0.69, 16),
+        ("brush", "silk", "sun", first + 0.04, first + 0.12, 0.78, 13),
+    ):
+        parts[tr]["sends"][name] = "0dB"
+        stroke = head(at, src, first + BAR - at, 0, 0, 1, -5, fade="36ms")
+        turn = [["0b", 0], [f"{first:g}b", 0], [f"{first + BAR:g}b", 1]]
+        # Opposite paths through the chord, meeting twice on B.
+        down = name == "rake"
+        pitch = (76, 73, 71, 68, 64, 68, 71) if down else (64, 68, 71, 73, 76, 73, 71)
+        source, root, side, colour = (
+            ("tin", 250, "paper", "dye") if down else ("copper", 250 + speed, "flint", "spark")
+        )
+        buses[source]["sends"][colour] = "0dB"
+        bends = []
+        for n, (l, r) in enumerate(
+            zip((0, 3, 5, 6, 7, 8, 10), (3, 5, 6, 7, 8, 10, 13), strict=True)
+        ):
+            note = (440 * 2 ** ((pitch[n] - 69) / 12) - root) / 430
+            for u in (l + 0.02, r - 0.06):
+                bends.append([f"{first + u * BAR / 13:.7f}b", note])
+        buses[colour] = {
+            "auto": {"line": {"points": [["0b", bends[0][1]], *bends]}},
+            "out": side,
+            "fx": [{"type": "freqshift", "kind": "bode", "shift": ride("line", 0, 430), "mix": 1}],
+            "gain": "6dB",
+        }
+        # Let the hiss bloom where the two lines cross, then fall back under the six Bs.
+        bloom = [["0b", 0]]
+        for i, value in ((0, 0), (5, 1), (8, 1), (10, 0), (13, 0)):
+            bloom.append([f"{first + i * BAR / 13:.7f}b", value])
+        buses[name] = {
+            "out": side,
+            "auto": {"bloom": {"points": bloom}},
+            "fx": [
+                "width width=0",
+                {"type": "rollscore", "dry": 0, "gestures": [stroke]},
+                {"type": "gain", "gain": ride("bloom", f"{db - 10}dB", 4)},
+            ],
+        }
+        buses[side] = {
+            "auto": {
+                "turn": {"points": turn},
+                "edge": {
+                    "points": [
+                        ["0b", 0],
+                        [f"{first - 0.01:g}b", 0],
+                        [f"{first + 0.02:g}b", 1],
+                        [f"{first + BAR - 0.03:g}b", 1],
+                        [f"{first + BAR:g}b", 0],
+                    ]
+                },
+            },
+            "gain": ride("edge", "-96dB", 101),
+            "pan": ride("turn", pan, -2 * pan),
+            "fx": [f"gate threshold=-23.55dB attack=2ms hold=1ms release=14ms key={key}"],
+        }
+    for tr in ("floor", "film", "trace", "drop", "image", "bronze", "brush", "silver"):
+        parts[tr]["out"] = "tray"
+    dip = [
+        ["0b", 0],
+        [f"{first - 0.45:g}b", 0],
+        [f"{first - 0.06:g}b", 1],
+        [f"{first + BAR:g}b", 1],
+        [f"{first + BAR + 0.20:g}b", 0],
+    ]
+    buses["tray"] = {"auto": {"dip": {"points": dip}}, "gain": ride("dip", "0dB", -17)}
+    return buses
+
+
 def build_song():
     lanes = defaultdict(list)
     freeze = []
@@ -723,6 +822,7 @@ def build_song():
         "tail": "4s",
         "buses": {
             **radio({t["name"]: t for t in tracks}),
+            **rake({t["name"]: t for t in tracks}),
             "lens": lens(),
             "lantern": lantern(),
             "bath": {"fx": ["hp cutoff=210", "reverb kind=hall decay=3.9s mix=1 predelay=38ms"]},

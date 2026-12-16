@@ -555,7 +555,7 @@ starts its six measures in five, the whistle has given away the tune.
 six times. These are six measures of the next song's 5/4. The felt piano
 arrives on G#3 B3, the interval that opens The Negative of Rain.
 
-## 09 · The Negative of Rain · v5
+## 09 · The Negative of Rain · v6
 
 **Slot brief.** Granular interlude in C# minor, opening out into E major.
 Sixty-four bars of 5/4 at 72 bpm. Freeze the felt piano on every downbeat's
@@ -577,6 +577,18 @@ in the drum passages. From 3:20 the shutter opens a beat earlier. At 0:35 the
 second gong takes over the three-beat count. Listen for it under the changes
 of metre implied by the bass. A hull drum follows it 1/16 of a beat late
 in the drum passages. At the wide mirror, give the gong two bars without it.
+
+**Two shutters · v6.** At 0:35 the second gong takes the beat. Half
+a beat later pull the band back and keep the last two gongs ringing.
+Give one the silver hiss, the other the brush. Thirteen strokes each,
+taking turns. One little tune starts on E5, the other an octave below.
+Move the high one from left to right and the low one the other way.
+
+Count the pairs 3 2 1 1 1 2 3. Start on the octave, close to a fourth,
+meet on B, cross, open to the octave upside down. Close to a fourth
+again and finish on six Bs. The falling glass C# at 0:39.58 ends the
+exchange. When the brush takes thirteen alone at 2:46.67 it has half
+the speed of those two hands together.
 
 **Contact sheet.** Take Coin from track 4 into E: E5 C#5 B4 G#4. At 1:02.50
 play the four notes in 3+3+2+3 sixteenths. At step 11 reflect the pitches and
