@@ -4,7 +4,9 @@ ten days there, and restart-groove.sh refuses to start without its pin).
 
   python3 tools/tests/test_pinstore.py      (from ~/.config/chirp; under a second)
 """
+import gzip
 import os
+from pathlib import Path
 import shutil
 import subprocess
 import sys
@@ -49,6 +51,46 @@ class PinStore(unittest.TestCase):
         self.assertTrue(os.access(self.pin, os.X_OK))
         self.assertEqual(os.stat(self.pin).st_mode & 0o222, 0)   # pins are read-only, as adoption leaves them
         self.assertEqual([n for n in os.listdir(self.pins) if ".part-" in n], [])
+
+    def pack_fixture(self):
+        self.assertTrue(P.keep(self.pin, self.store)[0])
+        stored = Path(self.store) / Path(self.pin).name
+        packed = stored.parent / 'packed' / (stored.name + '.gz')
+        packed.parent.mkdir()
+        packed.write_bytes(gzip.compress(stored.read_bytes()))
+        stored.unlink()
+        return stored, packed
+
+    def test_packed_pin_round_trip_and_keep(self):
+        stored, packed = self.pack_fixture()
+        want = P.sha(self.pin)
+        self.assertEqual(P.seal(self.store), [])
+        line, = P.listing(self.store)
+        self.assertTrue(line.endswith('packed  ok'))
+        self.assertTrue(P.keep(self.pin, self.store)[0])
+        self.assertFalse(stored.exists())
+        shutil.rmtree(self.pins)
+        self.assertTrue(P.restore(self.pin, self.store)[0])
+        self.assertEqual(P.sha(self.pin), want)
+        self.assertEqual(os.stat(self.pin).st_mode & 0o777, 0o555)
+        self.assertEqual(os.listdir(self.pins), [stored.name])
+        os.chmod(self.pin, 0o755)
+        Path(self.pin).write_bytes(b'other build')
+        self.assertFalse(P.keep(self.pin, self.store)[0])
+        self.assertFalse(stored.exists())
+        self.assertTrue(packed.exists())
+
+    def test_packed_pin_requires_valid_stream_and_original_digest(self):
+        stored, packed = self.pack_fixture()
+        original = packed.read_bytes()
+        os.unlink(self.pin)
+        for bad in [original[:-3], b'not gzip', gzip.compress(b'wrong build'), original]:
+            if bad == original:
+                Path(str(stored) + '.sha256').unlink()
+            packed.write_bytes(bad)
+            self.assertFalse(P.restore(self.pin, self.store)[0])
+            self.assertEqual(os.listdir(self.pins), [])
+            self.assertIn('DOES NOT MATCH', P.listing(self.store)[0])
 
     def test_restore_leaves_a_present_pin_alone(self):
         before = os.stat(self.pin).st_mtime_ns
