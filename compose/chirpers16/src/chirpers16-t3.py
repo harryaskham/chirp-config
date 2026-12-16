@@ -311,6 +311,130 @@ def shells(tracks):
     }
 
 
+def shoal(tracks):
+    # The fourth harmonic of a bowed F#2. One continuous note.
+    bps = BPM / 60
+    count = len(COIN + GAPS)
+    turn = count / 2
+    start = RIPPLE - turn
+    root = 440 * 2 ** (-5 / 12)
+    src = 369.1
+    tracks["cello"]["sends"]["shoal"] = "0dB"
+    bow = {
+        "at": f"{start - 1.5}b",
+        "from": f"{start - 5.04}b",
+        "len": f"{turn + 3.55}b",
+        "pitch": 12 * math.log2(root / src),
+        "speed": (root % 50) / src,
+        "fade": "85ms",
+    }
+    taps = {}
+    buses = {
+        "shoal": {
+            "out": "oar0",
+            "sends": taps,
+            "fx": [
+                "width width=0",
+                "filter kind=bp cutoff=369.1 q=18",
+                {"type": "rollscore", "dry": 0, "gestures": [bow]},
+            ],
+        }
+    }
+    for k in range(count // 2 + 1):
+        # Each sideband gets its phase from a short bend before the fader opens.
+        coeff = (
+            sum(
+                complex(math.cos(a), math.sin(a))
+                for slot in COIN
+                for a in [-math.tau * k * (slot + 0.5) / count]
+            )
+            / count
+        )
+        phase = math.atan2(coeff.imag, coeff.real) / math.tau
+        rate = k * bps / turn
+        lead = (phase * bps - rate * 0.125) / 0.75
+        # Over the last two gaps bring the phase to an integer, then stop.
+        left = 0.85
+        brake = RIPPLE - left
+        used = phase + (turn - left) * rate / bps
+        middle = 2 * (round(used + rate * left / 2 / bps) - used) * bps / left - rate / 2
+        points = [
+            (0, 0),
+            (start - 1.25, 0),
+            (start - 1, lead),
+            (start - 0.5, lead),
+            (start - 0.25, 0),
+            (start, rate),
+            (brake, rate),
+            (brake + left / 2, middle),
+            (RIPPLE, 0),
+        ]
+        gain = 20 * math.log10(abs(coeff) * (2 if k else 1))
+        name = f"oar{k}"
+        if k:
+            taps[name] = "0dB"
+        buses[name] = {
+            "auto": {"bend": curve([(t, 0.5 + v / 6) for t, v in points])},
+            "gain": f"{gain:.6f}dB",
+            "out": "weir",
+            "fx": [
+                {"type": "freqshift", "kind": "dual", "shift": ride("bend", -3, 6), "mix": 1},
+                "width width=0.33",
+            ],
+        }
+    # Make room at the head of each hand. First a wooden E, then C# on the thumb.
+    for name, bus, offset, db in (("wood", "hull", 0, 3.8), ("bead", "pearl", 1.5, 6.25)):
+        t = RIPPLE + offset
+        tracks[name]["out"] = bus
+        catch = curve([(0, 0), (t - 0.1, 0), (t, 1), (t + 0.21, 1), (t + 0.55, 0)])
+        buses[bus] = {"auto": {"catch": catch}, "gain": ride("catch", "0dB", db)}
+    swell = curve(
+        [
+            (0, 0),
+            (start - 0.12, 0),
+            (start, 0.954),
+            (start + 0.64, 0.954),
+            (start + 1.1, 0.94),
+            (RIPPLE - 0.93, 0.94),
+            (RIPPLE - 0.16, 0.8),
+            (RIPPLE + 0.28, 0.74),
+            (RIPPLE + 0.94, 0.84),
+            (RIPPLE + 1.36, 0.84),
+            (RIPPLE + 1.55, 0),
+        ]
+    )
+    rise = curve([(0, 0), (RIPPLE + 0.28, 0), (RIPPLE + 0.53, 0.11), (RIPPLE + 0.94, 1)])
+    buses["weir"] = {
+        "auto": {"swell": swell, "rise": rise},
+        "gain": ride("swell", "-72dB", 76),
+        "fx": [
+            {
+                "type": "freqshift",
+                "kind": "bode",
+                "shift": ride("rise", 0, 440 * 2 ** (4 / 12) - root),
+                "mix": 1,
+            },
+            "hp cutoff=170",
+            "lp cutoff=1420",
+        ],
+    }
+    for name in ("bed", "cloud", "tide", "fixed", "breath", "brush", "heart", "froth", "cello"):
+        tracks[name]["out"] = "inlet"
+    hollow = curve(
+        [
+            (0, 0),
+            (start - 0.25, 0),
+            (start, 1),
+            (RIPPLE - 0.3, 1),
+            (RIPPLE, 0.36),
+            (RIPPLE + 1.6, 0.36),
+            (RIPPLE + 2, 0),
+        ]
+    )
+    buses["inlet"] = {"auto": {"hollow": hollow}, "gain": ride("hollow", "0dB", -9)}
+    return buses
+
+
 def build_song():
     parts = defaultdict(list)
     motion = []
@@ -641,6 +765,7 @@ def build_song():
         "tail": "3s",
         "buses": {
             "shell": shells(by_name),
+            **shoal(by_name),
             "rush": surf(True),
             "ebb": surf(False),
             "pier": {"fx": ["hp cutoff=220", "reverb kind=hall decay=3.3s mix=1 predelay=31ms"]},

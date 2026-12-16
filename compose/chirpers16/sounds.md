@@ -125,7 +125,7 @@ Route the dry snare, rim and stitches through `grate`.
 Ease them back 7 dB and bring the wood up 3.5 dB without
 changing the room sends. Release both moves under the E.
 
-## 03 · The Tidemark · v5
+## 03 · The Tidemark · v6
 
 **Play the empty steps.** Use a short noise attack with no oscillator:
 pink with white 9 dB below it, 0.18 ms attack and 6 ms decay. Alternate
@@ -184,6 +184,24 @@ Lift the last C# and B on the celesta by 3.25 dB at the attack. To
 remove the rhythm without losing the long D, zero the levels of the
 second bank. To remove both, mute the whole return.
 
+**Row together · v6.** On `shoal` pick out 369.1 Hz, the fourth partial
+of the bowed F#2 at beat 73¼. Take a single long read at E4. For each
+20 ms hop advance by the fractional part of E4 in Hz divided by 50,
+in cycles of the source. That keeps the bow in tune while
+drawing the stroke out past the first thumb attack.
+
+Send the read to six dual frequency shifters. One stays put. The others
+make five pairs, one to five cycles sharp and flat per eleven eighths.
+Use the Fourier weights of the same four peaks as in the last Coin,
+one per frequency. Each pair shares a gain. Before the fader opens,
+bend each pair briefly so the area under the bend gives its starting
+phase. Narrow the stereo pairs to a third of their width.
+
+Over the last 0.85 beat bring each shifter to zero. Choose the rate
+halfway through that slide so the accumulated phase ends on a whole
+cycle. The notes agree in pitch and phase. A final shifter after the
+sum slides the E up to C#. Stop that slide to stay on E. Lift the two
+dry attacks after the sends so the echoes keep their old level.
 ## 04 · Coin-Op Weather · v5
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same

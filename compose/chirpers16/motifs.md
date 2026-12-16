@@ -141,7 +141,7 @@ its old pace underneath.
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.
 
-## 03 · The Tidemark · v5
+## 03 · The Tidemark · v6
 
 **Slot brief.** Slow phasing canon, two small bells against warm pads. 84 bpm, 3/4,
 A Mixolydian. A four-bar lap breathes in and out over 104 bars. A flute sings across
@@ -175,6 +175,15 @@ slit log an octave down on the right. Trade places after four turns and stop
 after eight. At 2:51.07 the C# becomes C natural, pointing into track 4.
 The flute follows at 2:56.79. Soften the four C#s in the bells but let them keep
 their pitches and their places in the canon.
+
+**Before the hands · v6.** At 0:56.07 let the bow play Coin over the
+seven gaps. Hold the same stroke through the four swells. Pull the bass
+back early so the swells and the rests trade places in the foreground.
+
+At 1:00 the slit log hits E4. Bring the eleven tunings of the bow
+together on its note. Slide them up to C#5 and let go just as the
+mbira takes it at 1:01.07. At the end of the piece the bow does the
+opposite: one note fans out to play Coin three times as fast.
 
 **The gaps · v3.** Coin strikes on eighths 0, 3, 6 and 8. At 2:34.29
 play Ebb an octave down on the other seven: 1, 2, 4, 5, 7, 9, 10. Continue
