@@ -736,7 +736,7 @@ Take 96 ms from each log stroke, fold to mono and run it back at twice
 speed. Finish 3 ms past the missing grid point one bar later. These
 27 short reads need no pitch correction. The tape gives the octave.
 
-## 08 · One Stair Missing · v7
+## 08 · One Stair Missing · v8
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -851,6 +851,24 @@ lengthen the decay at the same time. Key the compressor from
 the piano, after the plate in the return path. For comparison
 change the sends on `spruce` to `{"shaft": "-13dB"}`. That puts
 the new hands back in the previous hall.
+
+**Before the hammer · v8.** Give the six low calls to `maple`.
+Keep a sine core and two slightly stretched partials under a plucked
+upright. A short bar mode marks the fingerboard. In `pulls`, take
+the distance from the last stop and the tension left by the finger
+into the first 56 ms of the next note. Carry less across strings.
+Let a little bow pressure grow as the pluck runs out.
+
+Feed each pull to a separate pair of sympathetic strings, tuned
+to three times the bass frequency and just above it. Close the
+input as the high tine arrives. Ride the return up as the input
+closes. Move the pairs from alternate sides towards the middle.
+On the last pair, hold the return up until the felt keys take it.
+
+Keep the 8.4 and 23.5 ms reflections apart from the steel plate.
+Compress the plate from the bass body. On calls two, four and six
+open the return, lengthen the decay and ease off the damping.
+The piano board keys the wire returns, not the plate.
 
 ## 09 · The Negative of Rain · v7
 

@@ -663,7 +663,7 @@ the last bar's four log strokes coming back between them. Let the room
 grow as the hands part. The foot comes in at 2:36.44. One high stroke
 still owes an answer. It comes back at 2:37.33.
 
-## 08 · One Stair Missing · v7
+## 08 · One Stair Missing · v8
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -748,6 +748,19 @@ after a bar without piano. At 2:26.76 start the next flight with the
 same G# and B twice. Let the echo lean towards the second pair.
 Do it again with A and E. On the last A and D# let the room take
 over from both hands. At 2:40 give the beat back to the tine.
+
+**Before the hammer · v8.** At 2:20 the upright calls six times.
+Count three quick beats between pulls, or two and a half slow steps.
+The high tine still comes in one slow step late. Now it finds a
+second pitch coming up out of the bass. Follow that middle line.
+
+    Pull       C#2     A1     B1    F#1     A1    C#2
+    Wire       G#3     E3    F#3    C#3     E3    G#3
+    High        B3     E4    D#4     E4     E4     B3
+
+The E and E line up twice. At the sixth call, let the G# ring
+across the bar. The felt keys take G# and B together at 2:26.76.
+The pitches stay put and the material changes under them.
 
 ## 09 · The Negative of Rain · v7
 

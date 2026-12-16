@@ -724,6 +724,255 @@ def stairwell(notes):
     return {"spruce": body, **walls}
 
 
+def back_patch():
+    wood = {
+        "kind": "upright",
+        "body": 0.72,
+        "bright": 0.79,
+        "sustain": 0.78,
+        "spread": 0.26,
+        "slap": ride("snap", 0.21, 1),
+        "bow": ride("hair", 0.08, 1),
+        "bend": ride("slide", 0, 1),
+    }
+    return {
+        "synth": {
+            "amp": "a=8ms d=320ms s=.84 r=170ms",
+            "layers": [
+                {"type": "upright", "upright": wood, "level": ride("force", "-7dB", 12)},
+                {
+                    "wave": "sine",
+                    "level": ride("core", "-1.5dB", 10),
+                },
+                {
+                    "type": "modal",
+                    "modes": "bar",
+                    "semi": 12,
+                    "decay": "65ms",
+                    "strike": 0.3,
+                    "bright": 0.16,
+                    "level": ride("knock", "-20dB", 18),
+                },
+                {"type": "noise", "color": "brown", "level": ride("skin", "-33dB", 18)},
+                {"wave": "sine", "ratio": 3.002, "level": ride("force", "-14dB", 13)},
+                {"wave": "sine", "ratio": 2.0004, "level": ride("core", "-9dB", 8)},
+            ],
+        },
+        "fx": ["gain gain=-1.51dB"],
+    }
+
+
+def pulls(rows, prior=None, reset=False):
+    points = []
+    after = 0
+    old = None
+    fret = 0
+    load = 0
+    for i, (a, n, d, v) in enumerate(rows):
+        base = "E1" if pitch(n) < pitch("A1") else "A1"
+        stop = pitch(n) - pitch(base)
+        if reset or a - after > 3:
+            old = None
+            fret = stop
+            load = 0
+        travel = abs(fret - stop)
+        same = old == base
+        palm = load * math.exp(-(a - after) / 5) * (0.95 if same else 0.72)
+        finger = (-1) ** i
+        rise = 0.18 + 0.59 * palm - 0.012 * travel
+        slide = math.copysign(min(0.14, 0.021 * travel), fret - stop) if travel else 0.019
+        for dt, force, hair, bend, slap, wire, key, rub in [
+            (-0.21, -0.39, 0, 0, 0, -0.2, -0.5, -0.65),
+            (
+                -0.07,
+                rise,
+                0.04,
+                slide,
+                0.19 + 0.63 * palm,
+                0.11 + 0.23 * palm,
+                0.16 + 0.31 * palm,
+                0.14 + 0.06 * travel,
+            ),
+            (
+                0.012,
+                rise,
+                0.04,
+                slide,
+                0.19 + 0.63 * palm,
+                0.11 + 0.23 * palm,
+                0.16 + 0.31 * palm,
+                0.14 + 0.06 * travel,
+            ),
+            (0.066, rise * 0.9, 0.09, slide * 0.4, 0.15 + 0.22 * palm, 0.05, 0.01, 0.05),
+            (0.152, 0.17, 0.08, 0.01 * finger, 0.02, -0.04, -0.36, -0.11),
+            (0.34, 0.13, 0.12, 0.013 * finger, 0, -0.12, -0.73, -0.48),
+            (0.69, 0.045, 0.23 + 0.1 * finger, -0.008 * finger, -0.1, -0.15, -0.73, -0.66),
+            (0.92, -0.033, 0.24 - 0.1 * finger, 0.013 * finger, -0.12, -0.18, -0.73, -0.49),
+            (d, -0.18, 0.07, -0.046, -0.16, -0.28, -0.68, -0.16),
+            (d + 0.23, -0.36, 0, -0.1, -0.2, -0.46, -0.81, -0.22),
+            (d + 0.55, -0.55, 0, 0, -0.21, -0.67, -0.85, -0.81),
+        ]:
+            # The next pull starts against tension left by the previous finger.
+            # It takes the fingertip about 50 ms to seat and set its own weight.
+            contact = min(1, max(0, (0.152 - dt) / 0.085)) if -0.07 <= dt else 0
+            tension = (palm - 0.31) * contact if i else 0
+            points.append(
+                (
+                    a + dt,
+                    force + tension * 0.76,
+                    hair,
+                    bend,
+                    slap,
+                    wire + tension * 0.88,
+                    key + tension * 0.56,
+                    rub,
+                )
+            )
+        after = a + d
+        load = (
+            (0.9 + 0.14 * (not stop) + 0.14 * palm + 0.09 * finger)
+            * v
+            * (0.05 if prior == i else 1)
+        )
+        old = base
+        fret = stop
+    return {
+        name: flight_curve([(row[0], round(row[j], 7)) for row in points])
+        for j, name in enumerate(("force", "hair", "slide", "snap", "core", "knock", "skin"), 1)
+    }
+
+
+def open_strings(tracks, rows, high=False):
+    voices = {t["name"]: t for t in tracks}
+    # Hand the six calls over, then give the next downbeat back to the sub.
+    for name, g in [("floor", -120), ("wake", -4.5)]:
+        t = voices[name]
+        t["auto"]["foot"] = flight_curve(
+            [(0, 0), (377.5, 0), (377.98, 1), (395.85, 1), (395.99, 0)]
+        )
+        t["fx"].append({"type": "gain", "gain": ride("foot", "0dB", g)})
+    room = {
+        "belly": {
+            # The last pull is lighter against the raised damper.
+            "auto": {
+                "weight": flight_curve(
+                    [
+                        (0, 0),
+                        (377.94, 0),
+                        (378, 0.81),
+                        (380, 0.81),
+                        (381, 0.55),
+                        (383, 0.55),
+                        (384, 1),
+                        (386, 1),
+                        (387, 0.92),
+                        (392, 0.92),
+                        (393, 0),
+                        (396, 0),
+                    ]
+                )
+            },
+            "gain": ride("weight", "0dB", 2.65),
+            "fx": [
+                "hp cutoff=29",
+                "lp cutoff=3780",
+                "filter kind=peak cutoff=244Hz q=1.32 gain=-2.9dB",
+                "compressor threshold=-24dB ratio=1.75 attack=16ms release=89ms",
+            ],
+        }
+    }
+    sends = {"wall": "-2dB", "flag": "-3dB", "basin": "-4dB"}
+    spill = []
+    damp = []
+    # Three periods in the length of one bass cycle. Retune the bank by changing
+    # which damper is up. Give each wire its own pair of air and board modes.
+    for i, (a, n, _, _) in enumerate(rows):
+        target = 440 * 2 ** ((pitch(n) - 9) / 12) * (4 if high else 3)
+        key = f"damper{i}"
+        sends[key] = "0dB"
+        arrival = a + STRIDE
+        hush = a + (3.27 if i == 5 else 2.92)
+        opened = flight_curve([(0, 0), (a - 0.033, 0), (a, 1), (a + 1.09, 1), (a + 1.26, 0)])
+        shade = flight_curve(
+            [
+                (0, 0),
+                (arrival - 0.09, 0),
+                (arrival + 0.04, 0.93),
+                (a + 1.8, 1),
+                (hush - 0.24, 0.99 if i == 5 else 0.93),
+                (hush, 0),
+            ]
+        )
+        room[key] = {
+            "auto": {"input": opened, "release": shade},
+            "pan": (-1) ** i * (0.52 - 0.087 * i),
+            "gain": ride("release", "-112dB", (91, 89, 87, 88, 87, 92)[i]),
+            "fx": [
+                {"type": "gain", "gain": ride("input", "-114dB", 114)},
+                "width width=0",
+                f"filter kind=bp cutoff={target:.6f}Hz q=8",
+                {
+                    "type": "sympathetic",
+                    "notes": f"{target:.6f}hz {target * 1.0019:.6f}hz",
+                    "tune_sounding": True,
+                    "decay": "3.1s",
+                    "mix": 1,
+                },
+                "hp cutoff=115",
+                "soundboard kind=grand size=.44 wood=.62 damp=.53 air=.36 mix=.17",
+                "compressor key=spruce threshold=-40dB ratio=6 attack=1ms release=76ms",
+            ],
+        }
+        spill.extend(
+            [
+                (a - 0.05, 0),
+                (a + 0.94, 0),
+                (a + 1.25, 1 if i in (1, 3, 5) else 0.39),
+                (a + 2.39, 0.83 if i in (1, 3, 5) else 0.23),
+                (a + 2.92, 0),
+            ]
+        )
+        damp.extend([(a - 0.05, 0), (a + 0.72, 0.14), (a + 2.1, 1 if i in (1, 3, 5) else 0.42)])
+    for name, ms, pan, f in [("wall", 8.4, -0.71, 2310), ("flag", 23.5, 0.84, 3650)]:
+        room[name] = {
+            "pan": pan,
+            "gain": "-10dB",
+            "fx": [
+                "hp cutoff=97",
+                "width width=0",
+                f"delay time={ms}ms feedback=.12 tone={f} mix=1",
+            ],
+        }
+    room["basin"] = {
+        "auto": {"pedal": flight_curve(spill), "breath": flight_curve(damp)},
+        "gain": ride("pedal", "-19dB", 21),
+        "fx": [
+            "hp cutoff=117",
+            {
+                "type": "plate",
+                "kind": "emt140",
+                "spread": 0.91,
+                "mix": 1,
+                "decay": ride("breath", 0.15, 0.51),
+                "damp": ride("breath", 0.77, -0.42),
+            },
+            "compressor key=belly threshold=-46dB ratio=7 attack=.9ms release=63ms",
+        ],
+    }
+    tracks.append(
+        {
+            "name": "maple",
+            "gain": voices["floor"]["gain"],
+            "patch": back_patch(),
+            "score": score(rows),
+            "auto": pulls(rows),
+            "out": "belly",
+            "sends": sends,
+        }
+    )
+    return room
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -1033,6 +1282,7 @@ def build_song():
             "filters": ["lp cutoff=195 q=0.68"],
         }
     }
+    calls = sorted(row for row in parts["floor"] if 378 <= row[0] < 396)
     part(
         "floor",
         sub,
@@ -1163,6 +1413,7 @@ def build_song():
         "buses": {
             **inlay(tracks, lost),
             **stairwell(touches),
+            **open_strings(tracks, calls),
             "well": well,
             "cellar": cellar,
             "echo": live_chords(),
