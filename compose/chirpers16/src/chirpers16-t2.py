@@ -498,9 +498,78 @@ def ratchet(tracks):
         "wires": drum,
         "pawl": clock,
         "split": source,
-        "chime": chime,
+        "chime": {**chime, "sends": {"siphon": "0dB", "runoff": "0dB"}},
         "grate": down,
         "ledge": lift,
+    }
+
+
+def siphon(tracks):
+    head = scene("drain")
+
+    # Carry the three notes of the answer past the kit. Read the same
+    # three beats at 3/4, 3/5 and 1/2 speed. The other head starts at
+    # the far end, goes backwards and takes the speeds in reverse order.
+    def pull(widths, direction):
+        length = 0
+        reads = []
+        for width in widths:
+            speed = 3 / width
+            reads.append(
+                {
+                    "at": f"{head / Q + length:g}b",
+                    "from": f"{head / Q - (4 if direction == 1 else 1):g}b",
+                    "len": f"{width}b",
+                    "speed": speed * direction,
+                    "pitch": 12 * math.log2(speed),
+                    "fade": "7ms",
+                    "level": 1,
+                }
+            )
+            length += width
+        return {"type": "rollscore", "dry": 0, "gestures": reads}
+
+    for name in ("pipe", "kick", "glass", "vellum"):
+        tracks[name]["out"] = "basin"
+    end = head + 15 * Q
+    # Start on the same E, then open out to two octaves on the last E.
+    fan = [(head, 0), (head + Q, 0), (head + 2 * Q, 0.53), (head + 6 * Q, 0.72), (end - Q, 1)]
+    return {
+        "siphon": {
+            "out": "wash",
+            "auto": {"fan": lane(fan)},
+            "pan": ride("fan", -0.05, -0.73),
+            "fx": [pull((4, 5, 6), 1), "width width=0", "gain gain=5dB"],
+        },
+        # The octave turns the low E at the head of the return into
+        # the near unison at the top. Leave the upper note rougher.
+        "runoff": {
+            "out": "wash",
+            "auto": {"fan": lane(fan)},
+            "pan": ride("fan", 0.05, 0.67),
+            "fx": [
+                pull((6, 5, 4), -1),
+                "width width=0",
+                "gain gain=9dB",
+                "wavefold kind=octave folds=.05 symmetry=0 spread=0 mix=1",
+                "hp cutoff=560",
+                "hp cutoff=560",
+                "gain gain=-2dB",
+            ],
+        },
+        "wash": {
+            "auto": {"rim": lane([(0, 0), (end, 0), (end + Q // 2, 1)])},
+            "fx": [
+                "reverb kind=chamber decay=.49s predelay=19ms mix=.12",
+                {"type": "gain", "gain": ride("rim", "0dB", -90)},
+            ],
+        },
+        "basin": {
+            "auto": {
+                "empty": lane([(0, 0), (head, 0), (head + Q // 3, 1), (end - Q // 2, 1), (end, 0)])
+            },
+            "gain": ride("empty", "0dB", -9),
+        },
     }
 
 
@@ -1067,6 +1136,7 @@ def song():
         "ceiling": "-1.2dB",
         "buses": {
             **ratchet(by_name),
+            **siphon(by_name),
             "hair": horsehair(),
             "rosin": rosin(),
             "well": {

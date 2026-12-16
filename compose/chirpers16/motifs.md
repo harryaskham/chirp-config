@@ -88,7 +88,7 @@ keep the next song's time: seven sixteenths at 168 bpm fit into
 five here. The two lines cross at 3:34.25 on D5 and E4. Let them
 run out. Leave the missing B4 to the drop at 3:36.75.
 
-## 02 · Up the Downpipe · v5
+## 02 · Up the Downpipe · v6
 
 **Slot brief.** A fast, hand-cut two-step with a slow tune inside it. 168 bpm,
 4/4, D into B minor. Turn the first track's rain upside down, then let the last
@@ -151,6 +151,21 @@ Then it starts on the answer. Count the notes, not the gaps.
 The last three keep the pace of the four. Leave the fourth
 beat to the band. Listen for the reed playing the answer at
 its old pace underneath.
+
+**Siphon · v6.** Keep the A F# E from the last three snare notes.
+At 3:08.57 put a finger on each end of the phrase and pull.
+On the left it falls, each group taking a beat longer. On the
+right it plays backwards and takes a beat less each time.
+
+    Left     4 beats     5 beats     6 beats
+             E5 C#5 B4   C5 A4 G4    A4 F#4 E4
+    Right    6 beats     5 beats     4 beats
+             E5 F#5 A5   G5 A5 C6    B5 C#6 E6
+
+The notes in the middle group run a little sharp. The two lines
+begin together on E and open out to two octaves. Let the bass
+and kick have the last beat. At 3:14.29 the wood takes D4, a
+step below the lower E, and the song falls into slow threes.
 
 **Handoff.** At 3:14.29, lose the drums. D4 F#4 E4 C#4 B3 A3 fall one per slow
 bar over D–Em–Bm–G–Em–A. Keep the open G in the last chord for A Mixolydian.

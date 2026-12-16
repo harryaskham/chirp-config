@@ -79,7 +79,7 @@ Reverse the starting phases to play both tunes backwards. Double
 the spacing of the strings to get fourteen against ten. Line up
 the phases instead and the two tunes shrink to the ends of the chord.
 
-## 02 · Up the Downpipe · v5
+## 02 · Up the Downpipe · v6
 
 **A pitched clock.** Start the Shepard tone on a multiple of eight beats
 because its phase follows song time. Set its cycle to eight beats, the
@@ -147,6 +147,24 @@ but the beating stick decides when they start and stop.
 Route the dry snare, rim and stitches through `grate`.
 Ease them back 7 dB and bring the wood up 3.5 dB without
 changing the room sends. Release both moves under the E.
+
+**Siphon · v6.** Take the pitched snare after its gate. Read
+beats 524–527 three times from each end. Match grain pitch to
+tape speed: three quarters, three fifths, one half. Run the
+other head backwards at one half, three fifths, three quarters.
+The gate's short first stroke gives away the direction.
+
+Collapse each read to mono. On the backwards head, rectify the
+wave to put its tune an octave up, then high-pass twice at 560 Hz.
+The near unison is a trick of the ratios. Three quarters of A5
+is 660 Hz. Half of E5, doubled, comes within a hertz of it.
+At the far end the same notes have traded places and the ratio
+is just over four to one.
+
+Start close together. Open the pan under the second pair and
+keep going until the last E. Send both heads to the same short
+chamber. Ease the dry kick, pipe, glass and keys back 9 dB under
+the crossing. Restore them a beat before the six slow notes.
 
 ## 03 · The Tidemark · v6
 
