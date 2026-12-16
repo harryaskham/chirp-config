@@ -87,4 +87,5 @@ resolved and self-contained: `patch: NAME` on a track gives the instrument as th
 | `up-the-downpipe-rung` | Up the Downpipe v2 (track rung) |  |
 | `up-the-downpipe-spray` | Up the Downpipe v2 (track spray) |  |
 | `up-the-downpipe-stick` | Up the Downpipe v2 (track stick) |  |
+| `up-the-downpipe-string` | Up the Downpipe v7 (track string) |  |
 | `up-the-downpipe-wick` | Up the Downpipe v1 (track wick) |  |
