@@ -464,7 +464,7 @@ and third kick phrases in reverse order, each note backwards at
 half speed. Start each head on the new grid, a little before the
 high note comes through. Pull the last B3 back to leave D5 clear.
 
-## 08 · One Stair Missing · v4
+## 08 · One Stair Missing · v5
 
 **One strike, five heads.** See `tine`, `head` and `remember` in the generator.
 Render a two-beat E4 inside the song, without the room. Read the same print
@@ -499,6 +499,27 @@ the bass goes up a semitone.
 Make room at the second gap by pulling the kick and iron parts back.
 At the slow chord carve 355 Hz out of the four sustaining heads. Narrow
 the hall return over the last two beats of the song.
+
+**The turn in five · v5.** Take a third-generation sound. The tine
+on the rail has already come back in reverse on `lost`. On `riser`
+catch the B at beat 539.9. Stop the head. With a 20 ms grain interval,
+ten cycles per hop give 500 Hz. Shift that line to five thirds of the
+desired frequency. Multiply by a sine at 5, 4, 3, 2 and 1 Hz, half a
+second each. The two sidebands meet and separate twice per cycle.
+That's the rhythm. Run the multiplier a little fast before the first
+attack to start on a zero crossing.
+
+Feed this to `ferry` as one continuous sound. Run the whole bar
+backwards at three fifths speed with pitch following speed.
+The gaps grow by five thirds. The two rates cancel in the pitches.
+Take away the multiplier to keep the notes but lose the rhythm.
+Take away the frequency shift to keep the rhythm on one note
+in each direction.
+
+At 3:20 let the A bass dip by 5 dB while the B is ringing.
+Ease into a 1380 Hz cut after the opening join. Dip the kick
+at 49 Hz under the first part of the descending staircase.
+That keeps the low drum out of the way of the two whistles.
 
 **Catch a live chord · v3.** On the rail send, play the actual strike through
 three overlapping heads on `echo`. The second opens on E4. The third runs

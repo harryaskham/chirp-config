@@ -480,7 +480,7 @@ Let three scrapes pass. At 3:23 the long voice sings High water, one note
 per scrape. At 3:38.67 give the last five bars to A3 C4 G3 E3 F3, the
 mbira's missing-stair figure down an octave. Let the low F meet the horn.
 
-## 08 · One Stair Missing · v4
+## 08 · One Stair Missing · v5
 
 **Slot brief.** Instrumental footwork between two slower songs. Start on the
 F1 that ends Pascal in the Gutters. Keep the fast tempo at 162 bpm, but let
@@ -528,6 +528,19 @@ so the attack comes at the heel. Finish on B at 3:20.
 Count down five strides, four, three, two, one to the turn. With each call
 a clap runs backwards on the left. At the turn catch a new clap for the
 right. Give each clap as many hat strokes as there are strides in its gap.
+
+**The turn in five · v5.** At 3:20 let the returning A bass dip
+under the B. Save a piece of that last B from the thumb. At 3:25.83
+a high whistle on the left takes five steps at 120. Each step loses
+one pulse. At 3:28.33 it turns right, down and backwards at 72.
+
+    Left     5     4     3     2     1    pulses
+    Right    1     2     3     4     5
+             G#4   F#4   E4    B3    C#4
+
+One bar in five at 120 and one at 72 take the same time as fifteen
+heels at 135. Leave the last slow step to the rail. When the thumb
+starts its six measures in five, the whistle has given away the tune.
 
 **Below.** At 3:33.33 fill the gaps. After B4 G#4, repeat G#4 F#4 E4 B3 C#4
 six times. These are six measures of the next song's 5/4. The felt piano

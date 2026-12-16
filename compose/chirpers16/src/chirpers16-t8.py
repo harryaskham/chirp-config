@@ -391,6 +391,72 @@ def balance_steps(tracks):
         tr.setdefault("fx", []).append({"type": "gain", "gain": ride("top", "0dB", -2.5)})
 
 
+def riser(lost):
+    # The last of the returning strokes is the first missing note, B.
+    # Let the ring answer in five on the way out. Split the distance
+    # between the lines into five pulses, four, three, two and one.
+    lost["sends"] = {"riser": "0dB"}
+    # Come in one slow step early. Give the landing back to the rail.
+    start = TURN + FLIGHT * 1.5 - STEP
+    unit = STEP * 3 / 5
+    stem = []
+    tone = []
+    # Bring the multiplier to a zero crossing on the first downbeat.
+    rate = [
+        (start - 2.701, math.log2(5) / 3),
+        (start - 2.7, math.log2(5.57) / 3),
+        (start - 0.001, math.log2(5.57) / 3),
+    ]
+    for i, note in enumerate(("C#4", "B3", "E4", "F#4", "G#4")):
+        a = start + i * unit
+        f = 440 * 2 ** ((pitch(note) - 9) / 12)
+        speed = 0
+        stem.append(
+            cut(a, TURN + FLIGHT - 0.1, unit, 12 * math.log2(500 / 493.883), speed, 1, 0, 14)
+        )
+        for pts, v in ((tone, f / 600), (rate, math.log2(5 - i) / 3)):
+            pts.extend([(a, v), (a + unit - 0.001, v)])
+    return {
+        "riser": {
+            "sends": {"ferry": "0dB"},
+            "pan": -0.48,
+            "auto": {"tone": flight_curve(tone), "rate": flight_curve(rate)},
+            "fx": [
+                "width width=0",
+                "filter kind=bp cutoff=493.883 q=12",
+                {"type": "rollscore", "gestures": stem, "dry": 0},
+                {"type": "freqshift", "kind": "bode", "shift": ride("tone", -500, 1000), "mix": 1},
+                {"type": "ring", "freq": ride("rate", 1, 3), "mix": 1},
+                "gain gain=-20.5dB",
+            ],
+        },
+        "ferry": {
+            "pan": 0.73,
+            "auto": {"drop": flight_curve([(0, 0), (569.25, 0), (571.5, 0.6)])},
+            "gain": ride("drop", "5dB", -6.5),
+            "fx": [
+                "width width=0",
+                {
+                    "type": "rollscore",
+                    "dry": 0,
+                    "gestures": [
+                        cut(
+                            start + 5 * unit + 0.085,
+                            start + 5 * unit - 0.051,
+                            5 * STEP - 0.13,
+                            12 * math.log2(0.6),
+                            -0.6,
+                            1,
+                            0,
+                            22,
+                        )
+                    ],
+                },
+            ],
+        },
+    }
+
+
 def build_song():
     parts = defaultdict(list)
     arc = []
@@ -771,6 +837,36 @@ def build_song():
             {"type": "gain", "gain": {"value": "-2dB", "mod": [{"src": "auto.bloom", "amount": 4}]}}
         )
     balance_steps(tracks)
+    for voice in tracks:
+        if voice["name"] == "floor":
+            voice["auto"]["under"] = flight_curve(
+                [(0, 0), (539.97, 0), (540, 1), (540.95, 1), (541.3, 0)]
+            )
+            voice["fx"].append({"type": "gain", "gain": ride("under", "0dB", -5)})
+        if voice["name"] == "boot":
+            voice["auto"]["feather"] = flight_curve(
+                [(0, 0), (51.7, 0), (51.94, 1), (58.75, 1), (59, 0)]
+            )
+            voice["fx"].append(
+                {
+                    "type": "filter",
+                    "kind": "peak",
+                    "cutoff": 49,
+                    "q": 1.1,
+                    "gain": ride("feather", "0dB", -3.5),
+                }
+            )
+    # Leave the opening F1 and first three pairs alone. Soften the top steps.
+    well["auto"]["high"] = flight_curve([(0, 0), (9.04, 0), (9.3, 1), (62, 1), (63, 0)])
+    well["fx"].append(
+        {
+            "type": "filter",
+            "kind": "peak",
+            "cutoff": 1380,
+            "q": 1.6,
+            "gain": ride("high", "0dB", -2.65),
+        }
+    )
     assert not parts
     return {
         "meta": {
@@ -786,6 +882,7 @@ def build_song():
         "tail": "3s",
         "ceiling": "-1.2dB",
         "buses": {
+            **riser(lost),
             "well": well,
             "cellar": cellar,
             "echo": live_chords(),
