@@ -204,7 +204,7 @@ as fast as the mbira played it. Count 3+3+2+3 in sixteenths at 126.
 The left bell reaches B3 while the other line is still on E4. Let the
 piano on track four have the B3 that finishes the second descent.
 
-## 04 · Coin-Op Weather · v4
+## 04 · Coin-Op Weather · v5
 
 **Slot brief.** Microhouse in A Dorian, 126 bpm, 4/4. Let a worn piano count
 The Tidemark's 84 bpm over the new pulse. One slow quarter now lasts three
@@ -232,6 +232,19 @@ Coin-Op Weather. Put Coin and Weath on the left and Op and er on the
 right. Cut the air between Coin and Op. Let it slip out of the gaps in
 the next two syllables. The last breath runs into the motor. Hold back the
 chords and bass until the piano has given its first answer.
+
+**The keys catch it · v5.** Give the four lost ends of the spin
+to G3 A3 D4 B3 on the worn piano. Each key answers with a higher,
+broken version of the syllable that went before it. Start each
+reply on the right and move across with every new pulse.
+
+    1:45.60   G   Coin     one long call
+    1:47.02   A   Op       two
+    1:48.21   D   Weath    three
+    1:49.40   B   er       six quick cuts
+
+Let the six get away before the springs arrive. The same count
+comes back as pitch on the wheel: one, two, three, six.
 
 **Six springs · v3.** At 1:50.00 leave the kit turning and take out the
 bass, chords and Coin. Start on a low G. Split one pulse into two, then

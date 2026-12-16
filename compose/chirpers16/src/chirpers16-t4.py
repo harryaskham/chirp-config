@@ -425,6 +425,82 @@ def pause(tracks):
         )
 
 
+def bellows(piano, returns):
+    # Pass the spinning coin's four syllables to the four piano keys.
+    # Read a shorter version of each from the lip bus into a silent key.
+    syllables = []
+    taps = []
+    sides = []
+    push = []
+    # Each key sheds more teeth. The sixth tooth hands off to the wheel.
+    for slot, m, count, span in [
+        (7, 55, 1, 0.89),
+        (19, 57, 2, 0.89),
+        (29, 62, 3, 0.66),
+        (39, 59, 6, 0.72),
+    ]:
+        note = (SPIN + 2 * LAP + slot * S) / BEAT
+        step = BPM / 60 / (440 * 2 ** ((m + 12 - 69) / 12))
+        for j in range(count):
+            start = note + 0.09 + span * j / count
+            cycles = math.floor(span * 0.53 / count / step)
+            weight = {1: 0.06, 2: 1, 3: 0.3, 6: (0.25, 0.63, 0.55, 0.27, 0, 0)[j % 6]}[count]
+            for pts, value in ((sides, (-1) ** j), (push, weight)):
+                pts.extend(
+                    [((start - 0.004) * BEAT, value), ((start + span * 0.74 / count) * BEAT, value)]
+                )
+            for k in range(cycles):
+                taps.append(
+                    {
+                        "at": f"{start + k * step:.9f}b",
+                        "from": f"{note + 0.0525:.6f}b",
+                        "len": "1.57ms",
+                        "fade": ".18ms",
+                        "level": round(0.9 * (1 - k / cycles) ** 0.35, 6),
+                    }
+                )
+    t = SPIN / BEAT + LAP / BEAT
+    for i, (slot, width) in enumerate(zip((7, 19, 29, 39), STRIDE, strict=True)):
+        note = SPIN / BEAT + 2 * LAP / BEAT + slot / 4
+        at = note + 0.015
+        span = (0.98, 0.98, 0.61, 0.96)[i]
+        syllables.append(
+            {
+                "at": f"{at:g}b",
+                "from": f"{t + (0.33 if i == 2 else 0.08):g}b",
+                "len": f"{span:g}b",
+                "speed": 2,
+                "fade": "9ms",
+                "level": 2,
+            }
+        )
+        t += width
+    returns["lip"]["sends"] = {"bellows": "0dB"}
+    returns["bellows"] = {
+        "gain": "-120dB",
+        "fx": ["width width=0", {"type": "rollscore", "dry": 0, "gestures": syllables}],
+    }
+    piano.setdefault("sends", {})["pallet"] = "0dB"
+    returns["pallet"] = {
+        "auto": {"sides": arc(sides), "push": arc(push)},
+        "pan": ride("sides", 0, 0.52),
+        "fx": [
+            "width width=0",
+            {"type": "rollscore", "dry": 0, "gestures": taps},
+            "hp cutoff=245",
+            {
+                "type": "vocoder",
+                "key": "bellows",
+                "bands": 24,
+                "attack": "2ms",
+                "release": "22ms",
+                "mix": 1,
+            },
+            {"type": "gain", "gain": ride("push", "-17.1dB", 11)},
+        ],
+    }
+
+
 def build():
     lanes = defaultdict(list)
     for row, section in enumerate(ROWS):
@@ -820,7 +896,18 @@ def build():
             (END, 0),
         ]
     )
+    # Let the rim lose weight across each clipped note, before the key answers.
+    repeat = SPIN + 2 * LAP
+    tip = [(0, 0), (repeat, 0)]
+    for n in STRIDE:
+        tip.extend(
+            [(repeat + 3, 0.34), (repeat + n * BEAT * 0.33, 1), (repeat + n * BEAT * 0.75, 1)]
+        )
+        repeat += n * BEAT
+        tip.append((repeat, 0))
     edge["fx"].append({"type": "gain", "gain": ride("push", "0dB", 6)})
+    edge["out"] = "brim"
+    brim = {"auto": {"tip": arc(tip)}, "gain": ride("tip", "0dB", -4.5)}
     coil = synth(
         "One fixed-phase tooth of the low spring.",
         ["sine phase=0", "sine phase=0 ratio=1.47 level=-8dB"],
@@ -934,6 +1021,7 @@ def build():
     by_name["tape"]["fx"] = ["hp cutoff=96", "transient attack=2.2 sustain=-2.5"]
     pause(by_name)
     returns = throat(edge)
+    bellows(by_name["tape"], returns)
     assert not lanes
     return {
         "meta": {
@@ -949,6 +1037,7 @@ def build():
         "event_stable": True,
         "buses": {
             **returns,
+            "brim": brim,
             "alley": {
                 "fx": [
                     "hp cutoff=370",

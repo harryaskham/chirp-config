@@ -184,7 +184,7 @@ Lift the last C# and B on the celesta by 3.25 dB at the attack. To
 remove the rhythm without losing the long D, zero the levels of the
 second bank. To remove both, mute the whole return.
 
-## 04 · Coin-Op Weather · v4
+## 04 · Coin-Op Weather · v5
 
 **Play a tune with a clock.** In `train`, every strike is F#5 at the same
 starting phase, under two milliseconds of decay. Give it two inharmonic
@@ -210,6 +210,22 @@ the tray and bend each one by up to three semitones. Read backwards
 from the far edge of the hit for the intake. Turn round and let the
 attack through for the stops. Keep the third and fourth bursts apart
 so the heads have room to finish. Both returns go quiet on beat 220.
+
+**The keys catch it · v5.** Keep a second copy of the four vowels
+on the silent bus `bellows`. Read each at twice the speed without
+moving its pitch. Start the third read further inside the vowel
+to miss the stop. Send the four piano keys to `pallet`.
+
+Take 1.57 ms from each key, 25 ms into the note. Repeat that slice
+at twice the key's frequency. Those tiny reads make the carrier.
+Stop and start it in groups of one, two, three and six. Shape it
+with the 24 bands of the earlier vowel. Bypass the vocoder and
+the little buzz still plays the tune. Move the read back before
+the piano key and it falls away.
+
+Pan after the vocoder. Alternate right and left within each group.
+Let the dry edge fall across each clipped note on `brim`, after
+the send to the tray. The old room keeps ringing under the springs.
 
 **Six springs · v3.** Use a second contact at F#4 with a longer decay
 and a quieter partial at 1.47 times the frequency. Use the same patch,
